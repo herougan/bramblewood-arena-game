@@ -1,0 +1,21 @@
+{
+ "_about": "SKMAP2-CARDS re-ranks (tools/skmap2/autotune_2026_12_13.js)",
+ "cards": {
+  "gravel-mole": {
+   "rarity": "uncommon",
+   "why": "card power 81 (common band 35-60) with no room inside the budget band: re-ranked uncommon"
+  },
+  "harp-seal-pup": {
+   "rarity": "uncommon",
+   "why": "card power 77 (common band 35-60) with no room inside the budget band: re-ranked uncommon"
+  },
+  "tarantula-hawk": {
+   "rarity": "common",
+   "why": "card power 44 (uncommon band 45-68) with no room inside the budget band: re-ranked common"
+  },
+  "thornwood-palisade": {
+   "rarity": "uncommon",
+   "why": "card power 47 (rare band 52-75) with no room inside the budget band: re-ranked uncommon"
+  }
+ }
+}

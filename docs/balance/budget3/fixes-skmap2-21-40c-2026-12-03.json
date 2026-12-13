@@ -1,0 +1,43 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids tarantula-hawk,thornwood-palisade --tag skmap2-21-40c; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "thornwood-palisade",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 11
+   },
+   "to": {
+    "attack": 1,
+    "health": 11
+   },
+   "before": "L1 101%! L3 94% L10 100%!",
+   "after": "L1 87% L3 81% L10 90%",
+   "note": "over L1 101%! L3 94% L10 100%! -> L1 87% L3 81% L10 90%; 2/11 -> 1/11 (skills and their levels kept).",
+   "why": "L1 101% of N 21.04 (cap 2 34%), S 4.26: thorns 5.08, counterattack -0.82",
+   "pkg": "skmap2-21-40c"
+  },
+  {
+   "id": "tarantula-hawk",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 103%! L3 97% L10 93%",
+   "after": "L1 78% L3 73% L10 74%",
+   "note": "over L1 103%! L3 97% L10 93% -> L1 78% L3 73% L10 74%; 3/8 -> 2/6 (skills and their levels kept).",
+   "why": "L1 103% of N 19.87 (cap 2 40%), S 3.57: wither 3.57",
+   "pkg": "skmap2-21-40c"
+  }
+ ],
+ "flags": []
+}

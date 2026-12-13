@@ -1,0 +1,7224 @@
+{
+ "generated": "2026-12-13",
+ "games": 100,
+ "mode": "open",
+ "filler": [
+  "warren-scout",
+  "fawn-scout",
+  "bee-sentry",
+  "mouse-sapper",
+  "poison-dart-croaker"
+ ],
+ "bands": {
+  "starter": [
+   0.2,
+   0.48
+  ],
+  "common": [
+   0.35,
+   0.6
+  ],
+  "uncommon": [
+   0.45,
+   0.68
+  ],
+  "quest": [
+   0.45,
+   0.68
+  ],
+  "rare": [
+   0.52,
+   0.75
+  ],
+  "veryrare": [
+   0.56,
+   0.8
+  ],
+  "superrare": [
+   0.6,
+   0.84
+  ],
+  "epic": [
+   0.62,
+   0.87
+  ],
+  "heroic": [
+   0.64,
+   0.89
+  ],
+  "unique": [
+   0.66,
+   0.92
+  ],
+  "questunique": [
+   0.66,
+   0.92
+  ],
+  "legendary": [
+   0.7,
+   0.97
+  ],
+  "mythic": [
+   0.72,
+   1
+  ],
+  "ancient": [
+   0.75,
+   1
+  ]
+ },
+ "method": {
+  "basic": "k copies of the card + filler vs 20 filler; seeds 7700 + 131g",
+  "advanced": "same test deck vs a 20-card deck drawn per game from the top pool (min(4, rarity copy limit) copies, top-rank caps)",
+  "count": "a game counts only if the test side played the card at least once (winRate / advRate over played games; winRateAll over all games)",
+  "lowSampleUnder": 20,
+  "workers": 2,
+  "seconds": {
+   "basic": 393,
+   "total": 827
+  }
+ },
+ "advanced": {
+  "seed": 2211,
+  "topShare": 0.2,
+  "poolCards": 20,
+  "restFrom": null,
+  "poolFrom": "docs/balance/card-balance.json (2026-12-10, 100 games)",
+  "pool": [
+   "adder",
+   "adder-ambusher",
+   "alley-cat",
+   "alpine-marmot",
+   "alpine-swift",
+   "anaconda-coil",
+   "andean-hillstar",
+   "apollo-butterfly",
+   "arctic-cod",
+   "arctic-tern",
+   "ash-cloud-condor",
+   "ash-moth",
+   "ashwing-ptarmigan",
+   "aye-aye-prowler",
+   "baby-bat",
+   "battlement-heron",
+   "bee-drone",
+   "blind-cave-fish",
+   "blobfish",
+   "box-turtle",
+   "bramblewood-macaque",
+   "bullet-ant-sentry",
+   "caddisfly-casemaker",
+   "carrion-crow",
+   "carrion-fly-swarm",
+   "cave-bat-swarm",
+   "cave-centipede",
+   "cave-cricket",
+   "cave-flitter",
+   "cave-olm",
+   "cave-pseudoscorpion",
+   "cave-swiftlet",
+   "chipmunk-stockpiler",
+   "cinder-gecko",
+   "clap-net-trapper",
+   "cobalt-talon-captain",
+   "cobalt-talon-skirmisher",
+   "common-eider",
+   "crimson-wing-duelist-cadet",
+   "crimson-wing-duelmaster",
+   "demo-panda",
+   "dolphin-knight",
+   "drongo-mocker",
+   "duckling-squadron",
+   "dune-packrat",
+   "dust-hyena",
+   "eagle-owl-quartermaster",
+   "elephant",
+   "ember-centipede",
+   "ember-jackal",
+   "fen-mink",
+   "feral-tomcat",
+   "field-crow",
+   "field-mouse",
+   "fleetfootd",
+   "ford-black-stork",
+   "ford-crane",
+   "ford-giant-salamander",
+   "ford-polecat",
+   "ford-wels-catfish",
+   "fruit-bat",
+   "fungus-gnat-cloud",
+   "gale-swift",
+   "ghost-crayfish",
+   "giant-clam",
+   "gilded-swan-knight",
+   "glass-frog",
+   "glintsnatch-magpie",
+   "gold-throated-acolyte",
+   "golden-eagle-diver",
+   "goliath-birdeater",
+   "grave-grin-hyena",
+   "gravel-mole",
+   "green-backed-firecrown",
+   "greenland-shark",
+   "guano-beetle",
+   "helmeted-otter",
+   "hoatzin",
+   "honeyjoe-brewer",
+   "hooded-pitohui",
+   "ibex-rockcaller",
+   "ice-crawler",
+   "ice-fish",
+   "ice-petrel",
+   "inkcloud-squid",
+   "inkcoat-jaguar",
+   "lantern-bearer",
+   "lemming-swarm",
+   "long-billed-starthroat",
+   "magma-salamander",
+   "marching-elephant",
+   "marmot-stonecutter",
+   "mire-rat",
+   "missingno",
+   "mist-net-otter",
+   "moon-jelly",
+   "moonshell-snail",
+   "mountain-goat-climber",
+   "mountain-hare",
+   "newt-doctor",
+   "night-monkey-lookout",
+   "obsidian-lich",
+   "oilbird",
+   "old-shell",
+   "old-willow-of-the-ford",
+   "optio-of-the-ford",
+   "ossuary-lammergeier",
+   "otter-centurion",
+   "otter-lantern-bearer",
+   "otter-royal-guard",
+   "otter-scout",
+   "owl-fletcher",
+   "pack-mule",
+   "pangolin-roller",
+   "pike-lancer",
+   "pinecone-crossbill",
+   "plains-zebra",
+   "pond-paddler",
+   "porcupine-roller",
+   "praying-mantis-striker",
+   "prefect-of-rivergate",
+   "prospector-mole",
+   "puddle-skimmer",
+   "pumice-beetle",
+   "puppeteer-imp",
+   "raccoon-bandit",
+   "raven-scout",
+   "red-billed-chough",
+   "reef-admiral",
+   "rinkhals-spitter",
+   "river-dolphin",
+   "riverbed-diver",
+   "rivergate-drummer",
+   "rivergate-sapper",
+   "rivergate-toll-keeper",
+   "riverstone-slinger",
+   "rockslide-ram",
+   "ruby-throat-duelist",
+   "sand-flinger-antlion",
+   "shellwright-apprentice",
+   "slow-loris",
+   "snapstick-turtle",
+   "snow-ermine",
+   "snowshoe-hare",
+   "spectral-tarsier",
+   "sperm-whale-elder",
+   "star-nosed-mole",
+   "sulfur-cinder-moth",
+   "sulfur-vent-crab",
+   "sunbittern-strider",
+   "sunfeather-gatewarden",
+   "sunfeather-nectar-steward",
+   "sunspire-choirmother",
+   "sunspire-sky-sovereign",
+   "sunspire-skyguide",
+   "swordbill-challenger",
+   "tardigrade",
+   "tax-collector-teal",
+   "teatime-toad",
+   "the-contradiction",
+   "thistle-baron",
+   "thornvine-lasher",
+   "tide-spirit",
+   "tobasco-drakon",
+   "toucan-courier",
+   "trapdoor-spider",
+   "truce-swan",
+   "tsetse-drainer",
+   "tusked-vanguard",
+   "upside-down-bat",
+   "ur-elk",
+   "vampire-bat",
+   "village-miller",
+   "voidfeather-scout",
+   "voltwing-bat",
+   "wandering-mage",
+   "whale-shark",
+   "whip-spider",
+   "yeti-chieftain"
+  ],
+  "measured": 162,
+  "complete": true,
+  "matchSeeds": "102202 + 131g"
+ },
+ "rows": [
+  {
+   "id": "acorn-pelter-squirrel",
+   "name": "Acorn-pelter Squirrel",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 1,
+   "health": 4,
+   "skills": [
+    "arrow"
+   ],
+   "winRate": 59,
+   "advRate": 8,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 59,
+   "winRateAll": 59,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 8,
+    "rateAll": 8
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.62,
+    "S": 7.62,
+    "x1": 14.62,
+    "x2": 18.52,
+    "N2": 81.54,
+    "ok": true
+   }
+  },
+  {
+   "id": "anvilwhisker-otter",
+   "name": "Anvilwhisker Otter",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 1,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "salvage",
+    "triggers"
+   ],
+   "winRate": 38.3,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 18,
+   "winRateAll": 49,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.6,
+    "S": 4.95,
+    "x1": 31.95,
+    "x2": 66.13,
+    "N2": 185.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "apollo-butterfly",
+   "name": "Apollo Butterfly",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 4,
+   "skills": [
+    "flying",
+    "enfeeble"
+   ],
+   "winRate": 55,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 55,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.79,
+    "S": 3.46,
+    "x1": 17.26,
+    "x2": 14.03,
+    "N2": 90.6,
+    "ok": true
+   }
+  },
+  {
+   "id": "arctic-fox-raider",
+   "name": "Arctic Fox",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "evasive",
+    "pounce",
+    "brittle"
+   ],
+   "winRate": 76,
+   "advRate": 7.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 76,
+   "winRateAll": 76,
+   "adv": {
+    "played": 97,
+    "games": 100,
+    "playedShare": 0.97,
+    "wins": 7,
+    "rateAll": 8
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.69,
+    "S": 9.28,
+    "x1": 22.26,
+    "x2": 33.33,
+    "N2": 143.59,
+    "ok": true
+   }
+  },
+  {
+   "id": "arctic-tern",
+   "name": "Arctic Tern",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 7,
+   "skills": [
+    "flying",
+    "diurnal"
+   ],
+   "winRate": 96,
+   "advRate": 19,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 96,
+   "winRateAll": 96,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 19,
+    "rateAll": 19
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.49,
+    "S": 1.12,
+    "x1": 23.2,
+    "x2": 29.29,
+    "N2": 141.59,
+    "ok": true
+   }
+  },
+  {
+   "id": "armored-mastiff",
+   "name": "Armored Mastiff",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 3,
+   "attack": 5,
+   "health": 16,
+   "skills": [
+    "helmet"
+   ],
+   "winRate": 42.6,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 20,
+   "winRateAll": 51,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 40.3,
+    "S": 0.28,
+    "x1": 31.28,
+    "x2": 80.02,
+    "N2": 283.31,
+    "ok": true
+   }
+  },
+  {
+   "id": "ashwing-ptarmigan",
+   "name": "Rock Ptarmigan",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "flying",
+    "evasive",
+    "dart"
+   ],
+   "winRate": 71,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 71,
+   "winRateAll": 71,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.92,
+    "S": 1.56,
+    "x1": 21.1,
+    "x2": 20.15,
+    "N2": 145.9,
+    "ok": true
+   }
+  },
+  {
+   "id": "badger-sapper",
+   "name": "Badger Sapper",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 11,
+   "skills": [
+    "siege"
+   ],
+   "winRate": 36.2,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 17,
+   "winRateAll": 48,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 38.84,
+    "S": 1.98,
+    "x1": 24.98,
+    "x2": 44.98,
+    "N2": 263.16,
+    "ok": true
+   }
+  },
+  {
+   "id": "badger-stonemason",
+   "name": "Badger Stonemason",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 13,
+   "skills": [
+    "quarrying"
+   ],
+   "winRate": 54,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 54,
+   "winRateAll": 54,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 3,
+    "rateAll": 4
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 25.94,
+    "S": 3.6,
+    "x1": 25.6,
+    "x2": 42.24,
+    "N2": 117.38,
+    "ok": true
+   }
+  },
+  {
+   "id": "badger-trench-digger",
+   "name": "Badger Trench Digger",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 2,
+   "attack": 5,
+   "health": 18,
+   "skills": [
+    "guardian",
+    "excavate"
+   ],
+   "winRate": 63.8,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 30,
+   "winRateAll": 61,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 37.44,
+    "S": 4.32,
+    "x1": 37.32,
+    "x2": 94.67,
+    "N2": 244.53,
+    "ok": true
+   }
+  },
+  {
+   "id": "basalt-boar",
+   "name": "Wild Boar",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 6,
+   "skills": [
+    "corrode"
+   ],
+   "winRate": 47,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 47,
+   "winRateAll": 47,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.34,
+    "S": 0.04,
+    "x1": 18.04,
+    "x2": 24,
+    "N2": 130.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "bearded-seal",
+   "name": "Bearded Seal",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "tide",
+    "inspiring"
+   ],
+   "winRate": 60,
+   "advRate": 9.4,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 60,
+   "winRateAll": 60,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 9,
+    "rateAll": 10
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.08,
+    "S": 6.4,
+    "x1": 24.4,
+    "x2": 37.24,
+    "N2": 168.51,
+    "ok": true
+   }
+  },
+  {
+   "id": "beetle-battering-ram",
+   "name": "Beetle Battering-Ram",
+   "rarity": "veryrare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 14,
+   "skills": [
+    "nocturnal",
+    "puncture"
+   ],
+   "winRate": 44,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 44,
+   "winRateAll": 44,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 37.33,
+    "S": 8.65,
+    "x1": 34.65,
+    "x2": 74.71,
+    "N2": 243.09,
+    "ok": true
+   }
+  },
+  {
+   "id": "beluga",
+   "name": "Beluga",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "tide",
+    "arrow"
+   ],
+   "winRate": 57,
+   "advRate": 9.4,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 57,
+   "winRateAll": 57,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 9,
+    "rateAll": 10
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 36.63,
+    "S": 5.2,
+    "x1": 22.2,
+    "x2": 30.76,
+    "N2": 234.06,
+    "ok": true
+   }
+  },
+  {
+   "id": "bison-bulldozer",
+   "name": "American Bison",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "pounce",
+    "guardian"
+   ],
+   "winRate": 33,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 33,
+   "winRateAll": 33,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.5,
+    "S": 1.55,
+    "x1": 20.55,
+    "x2": 30.6,
+    "N2": 80.64,
+    "ok": true
+   }
+  },
+  {
+   "id": "bloodscent-shark",
+   "name": "Bloodscent Shark",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 2,
+   "attack": 5,
+   "health": 14,
+   "skills": [
+    "devour"
+   ],
+   "winRate": 38.3,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 18,
+   "winRateAll": 49,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.07,
+    "S": 2,
+    "x1": 31,
+    "x2": 71,
+    "N2": 179.41,
+    "ok": true
+   }
+  },
+  {
+   "id": "blue-ringed-octopus",
+   "name": "Blue-ringed Octopus",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "octolash",
+    "poison"
+   ],
+   "winRate": 68,
+   "advRate": 11.5,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 68,
+   "winRateAll": 68,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 11,
+    "rateAll": 12
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 39.66,
+    "S": 11.89,
+    "x1": 28.89,
+    "x2": 59.34,
+    "N2": 274.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "boar-rampager",
+   "name": "Boar Rampager",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "sweep",
+    "gorge"
+   ],
+   "winRate": 60,
+   "advRate": 3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 60,
+   "winRateAll": 60,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 3,
+    "rateAll": 3
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 37.56,
+    "S": 10.21,
+    "x1": 25.21,
+    "x2": 44.06,
+    "N2": 246.1,
+    "ok": true
+   }
+  },
+  {
+   "id": "bowhead-whale",
+   "name": "Bowhead Whale",
+   "rarity": "veryrare",
+   "cost": 3,
+   "wait": 3,
+   "attack": 6,
+   "health": 25,
+   "skills": [
+    "tide"
+   ],
+   "winRate": 50,
+   "advRate": 0,
+   "played": 2,
+   "games": 100,
+   "playedShare": 0.02,
+   "wins": 1,
+   "winRateAll": 46,
+   "lowSample": true,
+   "adv": {
+    "played": 1,
+    "games": 100,
+    "playedShare": 0.01,
+    "wins": 0,
+    "rateAll": 4,
+    "lowSample": true
+   },
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 50.46,
+    "S": 0.5,
+    "x1": 43.5,
+    "x2": 150.06,
+    "N2": 444.17,
+    "ok": true
+   }
+  },
+  {
+   "id": "bramblewood-macaque",
+   "name": "Bramblewood Macaque",
+   "rarity": "rare",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "dart"
+   ],
+   "winRate": 92,
+   "advRate": 16,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 92,
+   "winRateAll": 92,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 16,
+    "rateAll": 16
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.56,
+    "S": 1.56,
+    "x1": 18.56,
+    "x2": 24.61,
+    "N2": 129.56,
+    "ok": true
+   }
+  },
+  {
+   "id": "cape-buffalo-bulwark",
+   "name": "Cape Buffalo Bulwark",
+   "rarity": "rare",
+   "cost": 2,
+   "wait": 2,
+   "attack": 6,
+   "health": 16,
+   "skills": [
+    "bludgeon"
+   ],
+   "winRate": 53.2,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 25,
+   "winRateAll": 56,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 39.78,
+    "S": 4.85,
+    "x1": 38.85,
+    "x2": 101.88,
+    "N2": 276.05,
+    "ok": true
+   }
+  },
+  {
+   "id": "carrion-beetle",
+   "name": "Carrion Beetle",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 12,
+   "skills": [
+    "refining",
+    "triggers"
+   ],
+   "winRate": 45,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 45,
+   "winRateAll": 45,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 33.88,
+    "S": 2.3,
+    "x1": 23.3,
+    "x2": 37.32,
+    "N2": 200.24,
+    "ok": true
+   }
+  },
+  {
+   "id": "carrion-crow",
+   "name": "Carrion Crow",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "scavenge",
+    "flying"
+   ],
+   "winRate": 82,
+   "advRate": 4,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 82,
+   "winRateAll": 82,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 4,
+    "rateAll": 4
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.62,
+    "S": 2.99,
+    "x1": 18.17,
+    "x2": 16.04,
+    "N2": 81.54,
+    "ok": true
+   }
+  },
+  {
+   "id": "caustic-scorpion",
+   "name": "Scorpion",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 15,
+   "skills": [
+    "poison"
+   ],
+   "winRate": 49,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 49,
+   "winRateAll": 49,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.45,
+    "S": 2.72,
+    "x1": 26.72,
+    "x2": 46.85,
+    "N2": 141.2,
+    "ok": true
+   }
+  },
+  {
+   "id": "cave-swiftlet",
+   "name": "Cave Swiftlet",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 9,
+   "skills": [
+    "flying",
+    "blind",
+    "triggers"
+   ],
+   "winRate": 98,
+   "advRate": 26,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 98,
+   "winRateAll": 98,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 26,
+    "rateAll": 26
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.86,
+    "S": 5.25,
+    "x1": 25.95,
+    "x2": 31.73,
+    "N2": 145.29,
+    "ok": true
+   }
+  },
+  {
+   "id": "cave-warlord",
+   "name": "Cave Warlord",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 3,
+   "attack": 5,
+   "health": 18,
+   "skills": [
+    "hibernate"
+   ],
+   "winRate": 59.6,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 28,
+   "winRateAll": 59,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 40.3,
+    "S": 0.9,
+    "x1": 33.9,
+    "x2": 90.2,
+    "N2": 283.31,
+    "ok": true
+   }
+  },
+  {
+   "id": "chamois-leaper",
+   "name": "Chamois",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "pounce",
+    "mountainClimber"
+   ],
+   "winRate": 50,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 50,
+   "winRateAll": 50,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.78,
+    "S": 4.57,
+    "x1": 21.57,
+    "x2": 29.22,
+    "N2": 176.18,
+    "ok": true
+   }
+  },
+  {
+   "id": "chilli-parrot",
+   "name": "Chilli Parrot",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "blast"
+   ],
+   "winRate": 51,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 51,
+   "winRateAll": 51,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 3,
+    "rateAll": 4
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.51,
+    "S": 2.97,
+    "x1": 19.97,
+    "x2": 26.21,
+    "N2": 141.79,
+    "ok": true
+   }
+  },
+  {
+   "id": "cinder-hornet",
+   "name": "European Hornet",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 0,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "flying",
+    "daunt",
+    "blast"
+   ],
+   "winRate": 46.8,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 22,
+   "winRateAll": 53,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.17,
+    "S": 5.61,
+    "x1": 26.31,
+    "x2": 32.71,
+    "N2": 128.78,
+    "ok": true
+   }
+  },
+  {
+   "id": "cleaner-wrasse",
+   "name": "Cleaner Wrasse",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 12,
+   "skills": [
+    "cure",
+    "triggers"
+   ],
+   "winRate": 31,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 31,
+   "winRateAll": 31,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 34.12,
+    "S": 0.68,
+    "x1": 21.68,
+    "x2": 36.12,
+    "N2": 203.08,
+    "ok": true
+   }
+  },
+  {
+   "id": "cliff-swallow",
+   "name": "Cliff Swallow",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "flying",
+    "masonry"
+   ],
+   "winRate": 28,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 28,
+   "winRateAll": 28,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.87,
+    "S": 1.2,
+    "x1": 17.76,
+    "x2": 16.92,
+    "N2": 68.87,
+    "ok": true
+   }
+  },
+  {
+   "id": "coral-current-eel",
+   "name": "Coral Current Eel",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "tide",
+    "blast"
+   ],
+   "winRate": 76,
+   "advRate": 11.5,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 76,
+   "winRateAll": 76,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 11,
+    "rateAll": 12
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.45,
+    "S": 8.32,
+    "x1": 21.32,
+    "x2": 31.31,
+    "N2": 80.26,
+    "ok": true
+   }
+  },
+  {
+   "id": "coral-reef-shark",
+   "name": "Coral Reef Shark",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 1,
+   "attack": 4,
+   "health": 12,
+   "skills": [
+    "tide",
+    "momentum"
+   ],
+   "winRate": 46.8,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 22,
+   "winRateAll": 53,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 37.74,
+    "S": 2,
+    "x1": 26,
+    "x2": 49,
+    "N2": 248.46,
+    "ok": true
+   }
+  },
+  {
+   "id": "cuttlefish-illusionist",
+   "name": "Common Cuttlefish",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "tide",
+    "mimic"
+   ],
+   "winRate": 35,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 35,
+   "winRateAll": 35,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.95,
+    "S": 5.5,
+    "x1": 20.5,
+    "x2": 25.56,
+    "N2": 189.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "deep-cave-troll",
+   "name": "Cave Bear",
+   "rarity": "common",
+   "cost": 3,
+   "wait": 2,
+   "attack": 5,
+   "health": 15,
+   "skills": [
+    "mighty",
+    "pulverise"
+   ],
+   "winRate": 50,
+   "advRate": 0,
+   "played": 2,
+   "games": 100,
+   "playedShare": 0.02,
+   "wins": 1,
+   "winRateAll": 46,
+   "lowSample": true,
+   "adv": {
+    "played": 1,
+    "games": 100,
+    "playedShare": 0.01,
+    "wins": 0,
+    "rateAll": 4,
+    "lowSample": true
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 39.43,
+    "S": 5.05,
+    "x1": 35.05,
+    "x2": 81.38,
+    "N2": 271.21,
+    "ok": true
+   }
+  },
+  {
+   "id": "dromedary",
+   "name": "Dromedary",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "dry",
+    "rage",
+    "triggers"
+   ],
+   "winRate": 64,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 64,
+   "winRateAll": 64,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.45,
+    "S": 7.46,
+    "x1": 27.46,
+    "x2": 46.91,
+    "N2": 141.2,
+    "ok": true
+   }
+  },
+  {
+   "id": "drowned-matriarch",
+   "name": "The Drowned Matriarch",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "tide",
+    "leader",
+    "ink"
+   ],
+   "winRate": 55,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 55,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 3,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.69,
+    "S": 0.86,
+    "x1": 27.86,
+    "x2": 60.18,
+    "N2": 143.59,
+    "ok": true
+   }
+  },
+  {
+   "id": "dung-beetle",
+   "name": "Dung Beetle",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 4,
+   "skills": [
+    "decay"
+   ],
+   "winRate": 57,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 57,
+   "winRateAll": 57,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 14.09,
+    "S": 5.77,
+    "x1": 12.77,
+    "x2": 12.32,
+    "N2": 34.63,
+    "ok": true
+   }
+  },
+  {
+   "id": "dynamite-packrat",
+   "name": "Packrat",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 0,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "dynamite"
+   ],
+   "winRate": null,
+   "advRate": null,
+   "played": 0,
+   "games": 100,
+   "playedShare": 0,
+   "wins": 0,
+   "winRateAll": 10,
+   "lowSample": true,
+   "adv": {
+    "played": 0,
+    "games": 100,
+    "playedShare": 0,
+    "wins": 0,
+    "rateAll": 0,
+    "lowSample": true
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "unplayed",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.56,
+    "S": 2.34,
+    "x1": 20.34,
+    "x2": 28.37,
+    "N2": 81.09,
+    "ok": true
+   }
+  },
+  {
+   "id": "electric-ray",
+   "name": "Electric Ray",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "tide",
+    "arrow"
+   ],
+   "winRate": 62,
+   "advRate": 5.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 62,
+   "winRateAll": 62,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 5,
+    "rateAll": 6
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 6.74,
+    "x1": 18.74,
+    "x2": 23.36,
+    "N2": 101.07,
+    "ok": true
+   }
+  },
+  {
+   "id": "ember-centipede",
+   "name": "Giant Centipede",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "poison",
+    "sharpen"
+   ],
+   "winRate": 92,
+   "advRate": 14,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 92,
+   "winRateAll": 92,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 14,
+    "rateAll": 14
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 30.5,
+    "S": 7.73,
+    "x1": 19.73,
+    "x2": 26.94,
+    "N2": 162.28,
+    "ok": true
+   }
+  },
+  {
+   "id": "ember-jackal",
+   "name": "Ember Jackal",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "twinStrike",
+    "injured"
+   ],
+   "winRate": 75,
+   "advRate": 6.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 75,
+   "winRateAll": 75,
+   "adv": {
+    "played": 99,
+    "games": 100,
+    "playedShare": 0.99,
+    "wins": 6,
+    "rateAll": 6
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.92,
+    "S": 6.75,
+    "x1": 20.75,
+    "x2": 27.39,
+    "N2": 145.9,
+    "ok": true
+   }
+  },
+  {
+   "id": "ember-wisp",
+   "name": "Ember Firefly",
+   "rarity": "rare",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "immolation"
+   ],
+   "winRate": 41,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 41,
+   "winRateAll": 41,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 15.26,
+    "S": -0.35,
+    "x1": 11.65,
+    "x2": 11.97,
+    "N2": 34.53,
+    "ok": true
+   }
+  },
+  {
+   "id": "ent",
+   "name": "Barn Owl",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "flying",
+    "carrion",
+    "triggers"
+   ],
+   "winRate": 72,
+   "advRate": 13.5,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 72,
+   "winRateAll": 72,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 13,
+    "rateAll": 14
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 33.65,
+    "S": 5.88,
+    "x1": 21.06,
+    "x2": 22.44,
+    "N2": 197.53,
+    "ok": true
+   }
+  },
+  {
+   "id": "fire-chaser-beetle",
+   "name": "Fire-chaser Beetle",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "flying",
+    "blast",
+    "refining"
+   ],
+   "winRate": 61,
+   "advRate": 4.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 61,
+   "winRateAll": 61,
+   "adv": {
+    "played": 97,
+    "games": 100,
+    "playedShare": 0.97,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 33.88,
+    "S": 5.92,
+    "x1": 22.48,
+    "x2": 25.32,
+    "N2": 200.24,
+    "ok": true
+   }
+  },
+  {
+   "id": "flagellant-vulture",
+   "name": "Flagellant Vulture",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "carrion"
+   ],
+   "winRate": 67,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 67,
+   "winRateAll": 67,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.78,
+    "S": 2.68,
+    "x1": 21.68,
+    "x2": 31.8,
+    "N2": 176.18,
+    "ok": true
+   }
+  },
+  {
+   "id": "frost-hare-sprinter",
+   "name": "Frost Hare Sprinter",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 4,
+   "skills": [
+    "evasive",
+    "frostbite"
+   ],
+   "winRate": 59,
+   "advRate": 3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 59,
+   "winRateAll": 59,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 3,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 12.92,
+    "S": 0.19,
+    "x1": 11.99,
+    "x2": 9.45,
+    "N2": 29.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "frostbitten-wolverine",
+   "name": "Frostbitten Wolverine",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 10,
+   "skills": [
+    "frostbite",
+    "twinStrike"
+   ],
+   "winRate": 53,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 53,
+   "winRateAll": 53,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 26.64,
+    "S": 8.08,
+    "x1": 24.08,
+    "x2": 36.32,
+    "N2": 123.8,
+    "ok": true
+   }
+  },
+  {
+   "id": "fruit-bat-familiar",
+   "name": "Fruit-bat Familiar",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "blind"
+   ],
+   "winRate": 50,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 50,
+   "winRateAll": 50,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.51,
+    "S": 2.25,
+    "x1": 20.25,
+    "x2": 28.27,
+    "N2": 141.79,
+    "ok": true
+   }
+  },
+  {
+   "id": "fumarole-ibex",
+   "name": "Fumarole Ibex",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 13,
+   "skills": [
+    "pounce",
+    "mountainClimber",
+    "loyal"
+   ],
+   "winRate": 65,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 65,
+   "winRateAll": 65,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.68,
+    "S": 3.21,
+    "x1": 25.21,
+    "x2": 41.58,
+    "N2": 153.67,
+    "ok": true
+   }
+  },
+  {
+   "id": "geode-scorpion",
+   "name": "Geode Scorpion",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 12,
+   "skills": [
+    "stunOnHit"
+   ],
+   "winRate": 62,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 62,
+   "winRateAll": 62,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 39.43,
+    "S": 0.68,
+    "x1": 24.68,
+    "x2": 48.12,
+    "N2": 271.21,
+    "ok": true
+   }
+  },
+  {
+   "id": "giant-clam",
+   "name": "Giant Clam",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "tide",
+    "delivery",
+    "armor"
+   ],
+   "winRate": 88,
+   "advRate": 16.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 88,
+   "winRateAll": 88,
+   "adv": {
+    "played": 99,
+    "games": 100,
+    "playedShare": 0.99,
+    "wins": 16,
+    "rateAll": 16
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.28,
+    "S": 5.14,
+    "x1": 25.14,
+    "x2": 39.6,
+    "N2": 129.82,
+    "ok": true
+   }
+  },
+  {
+   "id": "glacier-wolf-pack",
+   "name": "Glacier Wolf Pack",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 1,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "bleed",
+    "brittle"
+   ],
+   "winRate": 48.9,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 23,
+   "winRateAll": 54,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 34,
+    "S": 8.02,
+    "x1": 28.02,
+    "x2": 49.08,
+    "N2": 201.66,
+    "ok": true
+   }
+  },
+  {
+   "id": "glass-octopus",
+   "name": "Glass Octopus",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 10,
+   "skills": [
+    "mimic"
+   ],
+   "winRate": 44,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 44,
+   "winRateAll": 44,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "raid",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.62,
+    "S": 5,
+    "x1": 27,
+    "x2": 46.25,
+    "N2": 153.05,
+    "ok": true
+   }
+  },
+  {
+   "id": "glasswing-moth",
+   "name": "Glasswing Moth",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "brittle"
+   ],
+   "winRate": 78,
+   "advRate": 7,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 78,
+   "winRateAll": 78,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 7,
+    "rateAll": 7
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 23.66,
+    "S": 3.15,
+    "x1": 17.15,
+    "x2": 18.48,
+    "N2": 97.65,
+    "ok": true
+   }
+  },
+  {
+   "id": "goblin-shark",
+   "name": "Sling-jaw Goblin Shark",
+   "rarity": "rare",
+   "cost": 2,
+   "wait": 3,
+   "attack": 6,
+   "health": 19,
+   "skills": [
+    "devour"
+   ],
+   "winRate": 48.9,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 23,
+   "winRateAll": 54,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 42.64,
+    "S": 2,
+    "x1": 39,
+    "x2": 115,
+    "N2": 317.17,
+    "ok": true
+   }
+  },
+  {
+   "id": "golden-eagle-diver",
+   "name": "Golden Eagle",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "flying",
+    "diurnal",
+    "daunt",
+    "pounce"
+   ],
+   "winRate": 64,
+   "advRate": 7.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 64,
+   "winRateAll": 64,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 7,
+    "rateAll": 7
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 25.94,
+    "S": 8.9,
+    "x1": 25.46,
+    "x2": 36.36,
+    "N2": 117.38,
+    "ok": true
+   }
+  },
+  {
+   "id": "golden-pheasant",
+   "name": "Golden Pheasant",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "embolden"
+   ],
+   "winRate": 56,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 56,
+   "winRateAll": 56,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 33.18,
+    "S": 4.7,
+    "x1": 23.7,
+    "x2": 35.52,
+    "N2": 192.05,
+    "ok": true
+   }
+  },
+  {
+   "id": "goose-sentry",
+   "name": "Goose Sentry",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 13,
+   "skills": [
+    "taunt",
+    "haste"
+   ],
+   "winRate": 28,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 28,
+   "winRateAll": 28,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.34,
+    "S": 2.48,
+    "x1": 24.48,
+    "x2": 40.54,
+    "N2": 130.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "gravel-mole",
+   "name": "Gravel Mole",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 5,
+   "skills": [
+    "armor",
+    "prospecting"
+   ],
+   "winRate": 81,
+   "advRate": 21,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 81,
+   "winRateAll": 81,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 21,
+    "rateAll": 21
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.93,
+    "S": 4.2,
+    "x1": 18.2,
+    "x2": 19.41,
+    "N2": 136.08,
+    "ok": true
+   }
+  },
+  {
+   "id": "great-barracuda",
+   "name": "Great Barracuda",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "tide",
+    "momentum",
+    "triggers"
+   ],
+   "winRate": 55,
+   "advRate": 4.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 55,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 4,
+    "rateAll": 4
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 35.28,
+    "S": 3.2,
+    "x1": 22.2,
+    "x2": 32.56,
+    "N2": 217.13,
+    "ok": true
+   }
+  },
+  {
+   "id": "greenland-shark",
+   "name": "Greenland Shark",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 3,
+   "attack": 4,
+   "health": 22,
+   "skills": [
+    "tide"
+   ],
+   "winRate": 58,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 58,
+   "winRateAll": 58,
+   "adv": {
+    "played": 99,
+    "games": 100,
+    "playedShare": 0.99,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 41.82,
+    "S": 0.5,
+    "x1": 34.5,
+    "x2": 88.06,
+    "N2": 305.09,
+    "ok": true
+   }
+  },
+  {
+   "id": "grey-seal-bull",
+   "name": "Grey Seal",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "tide",
+    "guardian",
+    "armor"
+   ],
+   "winRate": 32,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 32,
+   "winRateAll": 32,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.25,
+    "S": 2.83,
+    "x1": 22.83,
+    "x2": 35,
+    "N2": 102.58,
+    "ok": true
+   }
+  },
+  {
+   "id": "grindstone-boar",
+   "name": "Grindstone Boar",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 12,
+   "skills": [
+    "rend",
+    "corrode"
+   ],
+   "winRate": 48,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 48,
+   "winRateAll": 48,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.98,
+    "S": 1.04,
+    "x1": 22.04,
+    "x2": 36.27,
+    "N2": 146.51,
+    "ok": true
+   }
+  },
+  {
+   "id": "hammerhead-shark",
+   "name": "Hammerhead Shark",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 12,
+   "skills": [
+    "tide",
+    "pounce",
+    "overwhelm"
+   ],
+   "winRate": 40.4,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 19,
+   "winRateAll": 50,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 40.95,
+    "S": 3.86,
+    "x1": 27.86,
+    "x2": 51.72,
+    "N2": 292.53,
+    "ok": true
+   }
+  },
+  {
+   "id": "harbor-seal",
+   "name": "Harbor Seal",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "tide",
+    "evasive",
+    "triggers"
+   ],
+   "winRate": 72,
+   "advRate": 4.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 72,
+   "winRateAll": 72,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 4,
+    "rateAll": 4
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.91,
+    "S": 0.95,
+    "x1": 23.37,
+    "x2": 35.63,
+    "N2": 156.06,
+    "ok": true
+   }
+  },
+  {
+   "id": "harp-seal-pup",
+   "name": "Harp Seal",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 9,
+   "skills": [],
+   "winRate": 77,
+   "advRate": 6,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 77,
+   "winRateAll": 77,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 6,
+    "rateAll": 6
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.11,
+    "S": 0,
+    "x1": 15,
+    "x2": 18,
+    "N2": 101.4,
+    "ok": true
+   }
+  },
+  {
+   "id": "himalayan-jumping-spider",
+   "name": "Himalayan Jumping Spider",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "pounce",
+    "mountainClimber"
+   ],
+   "winRate": 64,
+   "advRate": 3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 64,
+   "winRateAll": 64,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 3,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.19,
+    "S": 1.81,
+    "x1": 16.81,
+    "x2": 18.82,
+    "N2": 102.08,
+    "ok": true
+   }
+  },
+  {
+   "id": "hollow-belly-rat",
+   "name": "Brown Rat",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 11,
+   "skills": [
+    "siege"
+   ],
+   "winRate": 62,
+   "advRate": 5.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 62,
+   "winRateAll": 62,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 5,
+    "rateAll": 6
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 25.71,
+    "S": 0.99,
+    "x1": 23.99,
+    "x2": 44.25,
+    "N2": 115.31,
+    "ok": true
+   }
+  },
+  {
+   "id": "honey-badger-fury",
+   "name": "Honey Badger",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 3,
+   "health": 5,
+   "skills": [
+    "pounce",
+    "mining"
+   ],
+   "winRate": 46,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 46,
+   "winRateAll": 46,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.69,
+    "S": 8.35,
+    "x1": 22.35,
+    "x2": 32.43,
+    "N2": 143.59,
+    "ok": true
+   }
+  },
+  {
+   "id": "horned-lizard",
+   "name": "Horned Lizard",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "arrow"
+   ],
+   "winRate": 49,
+   "advRate": 5.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 49,
+   "winRateAll": 49,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 5,
+    "rateAll": 6
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 3.53,
+    "x1": 20.53,
+    "x2": 27.12,
+    "N2": 101.07,
+    "ok": true
+   }
+  },
+  {
+   "id": "humpback-elder",
+   "name": "Humpback Whale",
+   "rarity": "common",
+   "cost": 3,
+   "wait": 3,
+   "attack": 4,
+   "health": 16,
+   "skills": [
+    "tide",
+    "inspiring",
+    "wave"
+   ],
+   "winRate": 50,
+   "advRate": 0,
+   "played": 2,
+   "games": 100,
+   "playedShare": 0.02,
+   "wins": 1,
+   "winRateAll": 46,
+   "lowSample": true,
+   "adv": {
+    "played": 1,
+    "games": 100,
+    "playedShare": 0.01,
+    "wins": 0,
+    "rateAll": 4,
+    "lowSample": true
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 50,
+    "S": 8.55,
+    "x1": 36.55,
+    "x2": 82.28,
+    "N2": 436.11,
+    "ok": true
+   }
+  },
+  {
+   "id": "ice-crawler",
+   "name": "Ice Crawler",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 1,
+   "health": 10,
+   "skills": [
+    "dart"
+   ],
+   "winRate": 66,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 66,
+   "winRateAll": 66,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 26.99,
+    "S": 4.22,
+    "x1": 17.22,
+    "x2": 14.45,
+    "N2": 127.08,
+    "ok": true
+   }
+  },
+  {
+   "id": "ice-petrel",
+   "name": "Snow Petrel",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "arrow",
+    "frostbite"
+   ],
+   "winRate": 93,
+   "advRate": 27.6,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 93,
+   "winRateAll": 93,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 27,
+    "rateAll": 27
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.08,
+    "S": 9.73,
+    "x1": 23.73,
+    "x2": 39.67,
+    "N2": 168.51,
+    "ok": true
+   }
+  },
+  {
+   "id": "ice-worm",
+   "name": "Ice Worm",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 3,
+   "skills": [
+    "swarm",
+    "brittle"
+   ],
+   "winRate": 52,
+   "advRate": 5,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 52,
+   "winRateAll": 52,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 5,
+    "rateAll": 5
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 23.2,
+    "S": 9.46,
+    "x1": 15.46,
+    "x2": 25.37,
+    "N2": 93.89,
+    "ok": true
+   }
+  },
+  {
+   "id": "icefletch-fox",
+   "name": "Icefletch Fox",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "arrow",
+    "evasive"
+   ],
+   "winRate": 74,
+   "advRate": 6.3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 74,
+   "winRateAll": 74,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 6,
+    "rateAll": 7
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.08,
+    "S": 5.25,
+    "x1": 20.59,
+    "x2": 23.41,
+    "N2": 168.51,
+    "ok": true
+   }
+  },
+  {
+   "id": "kamchatka-bear",
+   "name": "Kamchatka Bear",
+   "rarity": "veryrare",
+   "cost": 2,
+   "wait": 1,
+   "attack": 5,
+   "health": 14,
+   "skills": [
+    "pounce",
+    "sharpen"
+   ],
+   "winRate": 57.4,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 27,
+   "winRateAll": 58,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 39.6,
+    "S": 5.93,
+    "x1": 34.93,
+    "x2": 78.79,
+    "N2": 273.56,
+    "ok": true
+   }
+  },
+  {
+   "id": "kelpborn-otter",
+   "name": "Kelpborn Otter",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 2,
+   "skills": [
+    "tide",
+    "blast"
+   ],
+   "winRate": 44,
+   "advRate": 2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 44,
+   "winRateAll": 44,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 2,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 12.92,
+    "S": 4.39,
+    "x1": 12.39,
+    "x2": 8.82,
+    "N2": 29.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "land-iguana",
+   "name": "Land Iguana",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 17,
+   "skills": [
+    "dry",
+    "harden"
+   ],
+   "winRate": 42.6,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 20,
+   "winRateAll": 51,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 41.65,
+    "S": 7.02,
+    "x1": 36.02,
+    "x2": 80.32,
+    "N2": 302.61,
+    "ok": true
+   }
+  },
+  {
+   "id": "lava-lizard",
+   "name": "Lava Lizard",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "speed",
+    "immolation"
+   ],
+   "winRate": 41,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 41,
+   "winRateAll": 41,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 33.65,
+    "S": -0.35,
+    "x1": 20.56,
+    "x2": 29.49,
+    "N2": 197.53,
+    "ok": true
+   }
+  },
+  {
+   "id": "lemming-swarm",
+   "name": "Lemming",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "swarm",
+    "offspring"
+   ],
+   "winRate": 92,
+   "advRate": 42,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 92,
+   "winRateAll": 92,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 42,
+    "rateAll": 42
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 23.2,
+    "S": 3.13,
+    "x1": 16.52,
+    "x2": 16.45,
+    "N2": 93.89,
+    "ok": true
+   }
+  },
+  {
+   "id": "leopard-seal",
+   "name": "Leopard Seal",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 5,
+   "health": 14,
+   "skills": [
+    "hunter"
+   ],
+   "winRate": 59,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 59,
+   "winRateAll": 59,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 3,
+    "rateAll": 3
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.49,
+    "S": 0.51,
+    "x1": 29.51,
+    "x2": 70.07,
+    "N2": 172.98,
+    "ok": true
+   }
+  },
+  {
+   "id": "limpet-clinger",
+   "name": "Limpet",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 0,
+   "health": 8,
+   "skills": [
+    "tide",
+    "armor"
+   ],
+   "winRate": 19,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 19,
+   "winRateAll": 19,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 12.92,
+    "S": 4.2,
+    "x1": 12.2,
+    "x2": 4.41,
+    "N2": 29.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "magma-titan",
+   "name": "Cape Buffalo",
+   "rarity": "common",
+   "cost": 3,
+   "wait": 2,
+   "attack": 5,
+   "health": 19,
+   "skills": [
+    "pulverise"
+   ],
+   "winRate": 50,
+   "advRate": 0,
+   "played": 2,
+   "games": 100,
+   "playedShare": 0.02,
+   "wins": 1,
+   "winRateAll": 46,
+   "lowSample": true,
+   "adv": {
+    "played": 1,
+    "games": 100,
+    "playedShare": 0.01,
+    "wins": 0,
+    "rateAll": 4,
+    "lowSample": true
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 39.43,
+    "S": 0.26,
+    "x1": 34.26,
+    "x2": 95.02,
+    "N2": 271.21,
+    "ok": true
+   }
+  },
+  {
+   "id": "magpie-collector",
+   "name": "Magpie Collector",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 11,
+   "skills": [
+    "flying",
+    "barter"
+   ],
+   "winRate": 47,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 47,
+   "winRateAll": 47,
+   "adv": {
+    "played": 97,
+    "games": 100,
+    "playedShare": 0.97,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.25,
+    "S": 0.47,
+    "x1": 23.93,
+    "x2": 30.42,
+    "N2": 181.43,
+    "ok": true
+   }
+  },
+  {
+   "id": "malachite-golem",
+   "name": "Glyptodon",
+   "rarity": "rare",
+   "cost": 2,
+   "wait": 3,
+   "attack": 5,
+   "health": 19,
+   "skills": [
+    "armor",
+    "stunOnHit"
+   ],
+   "winRate": null,
+   "advRate": null,
+   "played": 0,
+   "games": 100,
+   "playedShare": 0,
+   "wins": 0,
+   "winRateAll": 47,
+   "lowSample": true,
+   "adv": {
+    "played": 0,
+    "games": 100,
+    "playedShare": 0,
+    "wins": 0,
+    "rateAll": 1,
+    "lowSample": true
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "unplayed",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 48.01,
+    "S": 3.01,
+    "x1": 37.01,
+    "x2": 97.27,
+    "N2": 402.09,
+    "ok": true
+   }
+  },
+  {
+   "id": "marmot-stonecutter",
+   "name": "Marmot Stonecutter",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "quarrying"
+   ],
+   "winRate": 43,
+   "advRate": 2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 43,
+   "winRateAll": 43,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 2,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.62,
+    "S": 3.6,
+    "x1": 17.6,
+    "x2": 19.24,
+    "N2": 81.54,
+    "ok": true
+   }
+  },
+  {
+   "id": "marsh-gas-toad",
+   "name": "Marsh Gas Toad",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 10,
+   "skills": [
+    "dynamite"
+   ],
+   "winRate": 41,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 41,
+   "winRateAll": 41,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.34,
+    "S": 2.34,
+    "x1": 18.34,
+    "x2": 21.37,
+    "N2": 130.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "meerkat-burrower",
+   "name": "Meerkat",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "keenSense"
+   ],
+   "winRate": 63,
+   "advRate": 2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 63,
+   "winRateAll": 63,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 2,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.44,
+    "S": 0.18,
+    "x1": 27.18,
+    "x2": 60.01,
+    "N2": 151.19,
+    "ok": true
+   }
+  },
+  {
+   "id": "meerkat-sentry",
+   "name": "Meerkat Sentry",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "pack",
+    "embolden"
+   ],
+   "winRate": 50,
+   "advRate": 16.7,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 50,
+   "winRateAll": 50,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 16,
+    "rateAll": 17
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.44,
+    "S": 11.2,
+    "x1": 28.2,
+    "x2": 55.36,
+    "N2": 151.19,
+    "ok": true
+   }
+  },
+  {
+   "id": "moat-snapper",
+   "name": "Moat Snapper",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 12,
+   "skills": [
+    "bulwark",
+    "counterattack"
+   ],
+   "winRate": 44.7,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 21,
+   "winRateAll": 52,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 36.51,
+    "S": 6.36,
+    "x1": 30.36,
+    "x2": 58.11,
+    "N2": 232.53,
+    "ok": true
+   }
+  },
+  {
+   "id": "moon-jelly",
+   "name": "Moon Jelly",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 7,
+   "skills": [
+    "tide",
+    "triggers"
+   ],
+   "winRate": 86,
+   "advRate": 20,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 86,
+   "winRateAll": 86,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 20,
+    "rateAll": 20
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.75,
+    "S": 1.62,
+    "x1": 17.62,
+    "x2": 21.66,
+    "N2": 68.04,
+    "ok": true
+   }
+  },
+  {
+   "id": "moonlit-assassin-bug",
+   "name": "Moonlit Assassin Bug",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 11,
+   "skills": [
+    "wither"
+   ],
+   "winRate": 72,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 72,
+   "winRateAll": 72,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 33.65,
+    "S": 3.57,
+    "x1": 26.57,
+    "x2": 47.19,
+    "N2": 197.53,
+    "ok": true
+   }
+  },
+  {
+   "id": "moray-ambusher",
+   "name": "Moray Eel",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 2,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "stealth",
+    "pounce",
+    "tide"
+   ],
+   "winRate": 17,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 17,
+   "winRateAll": 17,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.28,
+    "S": 10.33,
+    "x1": 23.33,
+    "x2": 40.68,
+    "N2": 129.82,
+    "ok": true
+   }
+  },
+  {
+   "id": "mouse-sapper",
+   "name": "Mouse Sapper",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "dynamite"
+   ],
+   "winRate": 76,
+   "advRate": 15,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 76,
+   "winRateAll": 76,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 15,
+    "rateAll": 15
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.44,
+    "S": 2.34,
+    "x1": 27.34,
+    "x2": 53.37,
+    "N2": 151.19,
+    "ok": true
+   }
+  },
+  {
+   "id": "mud-dauber-wasp",
+   "name": "Mud Dauber",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "masonry"
+   ],
+   "winRate": 29,
+   "advRate": 1.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 29,
+   "winRateAll": 29,
+   "adv": {
+    "played": 92,
+    "games": 100,
+    "playedShare": 0.92,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 16.07,
+    "S": 1.2,
+    "x1": 12.2,
+    "x2": 10.36,
+    "N2": 45.05,
+    "ok": true
+   }
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "name": "Naked Mole-rat Digger",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "excavate"
+   ],
+   "winRate": 71,
+   "advRate": 8.3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 71,
+   "winRateAll": 71,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 8,
+    "rateAll": 9
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 34.35,
+    "S": 5,
+    "x1": 24,
+    "x2": 36.25,
+    "N2": 205.83,
+    "ok": true
+   }
+  },
+  {
+   "id": "nautiloid",
+   "name": "Nautiloid",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 11,
+   "skills": [
+    "armor",
+    "pierce"
+   ],
+   "winRate": 67,
+   "advRate": 9.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 67,
+   "winRateAll": 67,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 9,
+    "rateAll": 9
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.62,
+    "S": 4,
+    "x1": 27,
+    "x2": 48,
+    "N2": 153.05,
+    "ok": true
+   }
+  },
+  {
+   "id": "night-watchman",
+   "name": "Night Watchman",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 5,
+   "skills": [
+    "flying",
+    "carrion"
+   ],
+   "winRate": 99,
+   "advRate": 66,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 99,
+   "winRateAll": 99,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 66,
+    "rateAll": 66
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": false,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 25.53,
+    "S": 4.62,
+    "x1": 15.66,
+    "x2": 12.24,
+    "N2": 113.7,
+    "ok": true
+   }
+  },
+  {
+   "id": "nightshade-moth",
+   "name": "Nightshade Moth",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 0,
+   "attack": 1,
+   "health": 7,
+   "skills": [
+    "flying",
+    "nocturnal",
+    "paralysisPowder",
+    "enfeeble"
+   ],
+   "winRate": 38.3,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 18,
+   "winRateAll": 49,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.17,
+    "S": 10.64,
+    "x1": 24.44,
+    "x2": 37.96,
+    "N2": 128.78,
+    "ok": true
+   }
+  },
+  {
+   "id": "nudibranch",
+   "name": "Nudibranch",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "daunt",
+    "tide"
+   ],
+   "winRate": 45,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 45,
+   "winRateAll": 45,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 3.14,
+    "x1": 20.14,
+    "x2": 26.46,
+    "N2": 77.22,
+    "ok": true
+   }
+  },
+  {
+   "id": "octopus-tactician",
+   "name": "Common Octopus",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 10,
+   "skills": [
+    "tide",
+    "octolash"
+   ],
+   "winRate": 66,
+   "advRate": 6.3,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 31,
+   "winRateAll": 62,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 30.9,
+    "S": 7.64,
+    "x1": 29.64,
+    "x2": 54.59,
+    "N2": 166.56,
+    "ok": true
+   }
+  },
+  {
+   "id": "ore-smelter-mole",
+   "name": "Ore-Smelter Mole",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "armor",
+    "delivery"
+   ],
+   "winRate": 46,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 46,
+   "winRateAll": 46,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 33.18,
+    "S": 3.27,
+    "x1": 22.27,
+    "x2": 32.67,
+    "N2": 192.05,
+    "ok": true
+   }
+  },
+  {
+   "id": "ossuary-lammergeier",
+   "name": "Lammergeier",
+   "rarity": "superrare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "flying",
+    "carrion",
+    "pierce"
+   ],
+   "winRate": 79,
+   "advRate": 9.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 79,
+   "winRateAll": 79,
+   "adv": {
+    "played": 99,
+    "games": 100,
+    "playedShare": 0.99,
+    "wins": 9,
+    "rateAll": 9
+   },
+   "band": [
+    60,
+    84
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 35.28,
+    "S": 2.98,
+    "x1": 29.2,
+    "x2": 43.62,
+    "N2": 217.13,
+    "ok": true
+   }
+  },
+  {
+   "id": "pale-oryx",
+   "name": "Arabian Oryx",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "dry",
+    "pierce",
+    "desperado"
+   ],
+   "winRate": 46,
+   "advRate": 2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 46,
+   "winRateAll": 46,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 2,
+    "rateAll": 2
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 5.17,
+    "x1": 23.17,
+    "x2": 33.68,
+    "N2": 101.07,
+    "ok": true
+   }
+  },
+  {
+   "id": "pangolin-roller",
+   "name": "Pangolin Roller",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "excavate"
+   ],
+   "winRate": 96,
+   "advRate": 34.3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 96,
+   "winRateAll": 96,
+   "adv": {
+    "played": 99,
+    "games": 100,
+    "playedShare": 0.99,
+    "wins": 34,
+    "rateAll": 34
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.78,
+    "S": 4.32,
+    "x1": 31.32,
+    "x2": 64.67,
+    "N2": 176.18,
+    "ok": true
+   }
+  },
+  {
+   "id": "pika-hoarder",
+   "name": "Pika",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 4,
+   "skills": [
+    "delivery"
+   ],
+   "winRate": 44,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 44,
+   "winRateAll": 44,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 15.96,
+    "S": 2.5,
+    "x1": 12.5,
+    "x2": 9.56,
+    "N2": 44.43,
+    "ok": true
+   }
+  },
+  {
+   "id": "pincushion-urchin",
+   "name": "Pincushion Urchin",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 0,
+   "health": 7,
+   "skills": [
+    "tide",
+    "thorns"
+   ],
+   "winRate": 21,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 21,
+   "winRateAll": 21,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 18.35,
+    "S": 3.72,
+    "x1": 10.72,
+    "x2": 3.46,
+    "N2": 58.74,
+    "ok": true
+   }
+  },
+  {
+   "id": "pinecone-crossbill",
+   "name": "Red Crossbill",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 4,
+   "skills": [
+    "flying",
+    "arrow"
+   ],
+   "winRate": 58,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 58,
+   "winRateAll": 58,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 3,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.77,
+    "S": 7.62,
+    "x1": 21.42,
+    "x2": 25.56,
+    "N2": 107.03,
+    "ok": true
+   }
+  },
+  {
+   "id": "polar-bear",
+   "name": "Polar Bear",
+   "rarity": "veryrare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 16,
+   "skills": [
+    "ambush",
+    "hibernate"
+   ],
+   "winRate": 94,
+   "advRate": 23.5,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 94,
+   "winRateAll": 94,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 23,
+    "rateAll": 23
+   },
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 37.79,
+    "S": 2.32,
+    "x1": 30.32,
+    "x2": 65.35,
+    "N2": 249.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "porcupine-roller",
+   "name": "Porcupine Roller",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "dart"
+   ],
+   "winRate": 99,
+   "advRate": 24,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 99,
+   "winRateAll": 99,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 24,
+    "rateAll": 24
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 25.07,
+    "S": 4.32,
+    "x1": 17.32,
+    "x2": 18.67,
+    "N2": 109.64,
+    "ok": true
+   }
+  },
+  {
+   "id": "prospector-mole",
+   "name": "Prospector Mole",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "prospecting"
+   ],
+   "winRate": 38,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 38,
+   "winRateAll": 38,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.08,
+    "S": 0.5,
+    "x1": 19.5,
+    "x2": 30.06,
+    "N2": 168.51,
+    "ok": true
+   }
+  },
+  {
+   "id": "puffin-diver",
+   "name": "Atlantic Puffin",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "tide"
+   ],
+   "winRate": 40,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 40,
+   "winRateAll": 40,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.87,
+    "S": 0.93,
+    "x1": 18.93,
+    "x2": 27.22,
+    "N2": 68.87,
+    "ok": true
+   }
+  },
+  {
+   "id": "pumice-beetle",
+   "name": "Pumice Beetle",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "harden",
+    "triggers"
+   ],
+   "winRate": 79,
+   "advRate": 4.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 79,
+   "winRateAll": 79,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 4,
+    "rateAll": 4
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.51,
+    "S": 7.26,
+    "x1": 19.26,
+    "x2": 25.18,
+    "N2": 141.79,
+    "ok": true
+   }
+  },
+  {
+   "id": "purple-sea-urchin",
+   "name": "Purple Sea Urchin",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "tide",
+    "thorns"
+   ],
+   "winRate": 45,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 45,
+   "winRateAll": 45,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 16.72,
+    "S": 3.72,
+    "x1": 14.72,
+    "x2": 13.46,
+    "N2": 48.77,
+    "ok": true
+   }
+  },
+  {
+   "id": "quarry-mole",
+   "name": "European Mole",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "foraging"
+   ],
+   "winRate": 55,
+   "advRate": 4.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 55,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 23.61,
+    "S": 3.36,
+    "x1": 21.36,
+    "x2": 29.82,
+    "N2": 97.24,
+    "ok": true
+   }
+  },
+  {
+   "id": "quarry-troll",
+   "name": "Quarry Troll",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "keenSense",
+    "mining"
+   ],
+   "winRate": 46,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 46,
+   "winRateAll": 46,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 38.03,
+    "S": 5.58,
+    "x1": 32.58,
+    "x2": 67.78,
+    "N2": 252.3,
+    "ok": true
+   }
+  },
+  {
+   "id": "quill-volley",
+   "name": "Quill Volley",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 0,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "dart"
+   ],
+   "winRate": 66,
+   "advRate": 6.3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 66,
+   "winRateAll": 66,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 6,
+    "rateAll": 7
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.39,
+    "S": 4.32,
+    "x1": 21.32,
+    "x2": 28.67,
+    "N2": 150.68,
+    "ok": true
+   }
+  },
+  {
+   "id": "raccoon-bandit",
+   "name": "Raccoon Bandit",
+   "rarity": "rare",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "nocturnal",
+    "bounty"
+   ],
+   "winRate": 66,
+   "advRate": 6,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 66,
+   "winRateAll": 66,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 6,
+    "rateAll": 6
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.63,
+    "S": 5.15,
+    "x1": 23.15,
+    "x2": 33.63,
+    "N2": 121.54,
+    "ok": true
+   }
+  },
+  {
+   "id": "raccoon-warlord",
+   "name": "Raccoon Warlord",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 3,
+   "attack": 4,
+   "health": 16,
+   "skills": [
+    "bounty",
+    "nocturnal"
+   ],
+   "winRate": 44.7,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 21,
+   "winRateAll": 52,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 44.04,
+    "S": 3.41,
+    "x1": 31.41,
+    "x2": 66.91,
+    "N2": 338.34,
+    "ok": true
+   }
+  },
+  {
+   "id": "raven-scout",
+   "name": "Raven Scout",
+   "rarity": "rare",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 5,
+   "skills": [
+    "flying",
+    "scavenge"
+   ],
+   "winRate": 62,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 62,
+   "winRateAll": 62,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 18.06,
+    "S": 2.99,
+    "x1": 14.03,
+    "x2": 9.14,
+    "N2": 48.36,
+    "ok": true
+   }
+  },
+  {
+   "id": "ravenous-wolverine",
+   "name": "Wolverine",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 0,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "injured",
+    "triggers"
+   ],
+   "winRate": 73,
+   "advRate": 16.7,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 73,
+   "winRateAll": 73,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 16,
+    "rateAll": 17
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.92,
+    "S": 5.92,
+    "x1": 20.92,
+    "x2": 26.76,
+    "N2": 145.9,
+    "ok": true
+   }
+  },
+  {
+   "id": "reef-manta-glider",
+   "name": "Reef Manta Ray",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "evasive",
+    "wave",
+    "tide"
+   ],
+   "winRate": 31.9,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 15,
+   "winRateAll": 46,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 36.57,
+    "S": 2.65,
+    "x1": 23.89,
+    "x2": 33.62,
+    "N2": 233.3,
+    "ok": true
+   }
+  },
+  {
+   "id": "reef-shark",
+   "name": "Reef Shark",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 3,
+   "attack": 5,
+   "health": 14,
+   "skills": [
+    "tide",
+    "bleed",
+    "pierce"
+   ],
+   "winRate": 51.1,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 24,
+   "winRateAll": 55,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 35.87,
+    "S": 5.67,
+    "x1": 34.67,
+    "x2": 78.04,
+    "N2": 224.45,
+    "ok": true
+   }
+  },
+  {
+   "id": "ringed-seal",
+   "name": "Ringed Seal",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "tide"
+   ],
+   "winRate": 43,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 43,
+   "winRateAll": 43,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.91,
+    "S": 0.5,
+    "x1": 20.5,
+    "x2": 33.06,
+    "N2": 156.06,
+    "ok": true
+   }
+  },
+  {
+   "id": "river-mink",
+   "name": "American Mink",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "tide",
+    "blast"
+   ],
+   "winRate": 61,
+   "advRate": 7.3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 61,
+   "winRateAll": 61,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 7,
+    "rateAll": 8
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.95,
+    "S": 4.39,
+    "x1": 22.39,
+    "x2": 31.82,
+    "N2": 189.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "rock-pool-starfish",
+   "name": "Common Starfish",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "tide",
+    "diurnal",
+    "regen"
+   ],
+   "winRate": 77,
+   "advRate": 17,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 77,
+   "winRateAll": 77,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 17,
+    "rateAll": 17
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 17.42,
+    "S": 6.11,
+    "x1": 17.11,
+    "x2": 19.33,
+    "N2": 52.94,
+    "ok": true
+   }
+  },
+  {
+   "id": "rockslide-ram",
+   "name": "Bighorn Sheep",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "fortify",
+    "bludgeon"
+   ],
+   "winRate": 53.2,
+   "advRate": 2.9,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 25,
+   "winRateAll": 56,
+   "adv": {
+    "played": 35,
+    "games": 100,
+    "playedShare": 0.35,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.13,
+    "S": 13.91,
+    "x1": 30.91,
+    "x2": 72.37,
+    "N2": 180.09,
+    "ok": true
+   }
+  },
+  {
+   "id": "salamander-pyromancer",
+   "name": "Salamander Pyromancer",
+   "rarity": "epic",
+   "cost": 1,
+   "wait": 3,
+   "attack": 4,
+   "health": 17,
+   "skills": [
+    "blast"
+   ],
+   "winRate": 69,
+   "advRate": 8.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 69,
+   "winRateAll": 69,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 8,
+    "rateAll": 8
+   },
+   "band": [
+    62,
+    87
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 47.89,
+    "S": 4.42,
+    "x1": 33.42,
+    "x2": 72.88,
+    "N2": 400.08,
+    "ok": true
+   }
+  },
+  {
+   "id": "sandfish",
+   "name": "Sandfish",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "invisible"
+   ],
+   "winRate": 53,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 53,
+   "winRateAll": 53,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 3,
+    "rateAll": 4
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.87,
+    "S": 1.64,
+    "x1": 19.64,
+    "x2": 27.67,
+    "N2": 68.87,
+    "ok": true
+   }
+  },
+  {
+   "id": "sandstorm-roc",
+   "name": "Griffon Vulture",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 2,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "pounce",
+    "triggers"
+   ],
+   "winRate": 40.4,
+   "advRate": 3.1,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 19,
+   "winRateAll": 50,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.31,
+    "S": 3.65,
+    "x1": 30.65,
+    "x2": 63.33,
+    "N2": 182.11,
+    "ok": true
+   }
+  },
+  {
+   "id": "scree-goat",
+   "name": "Mountain Goat",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "pounce",
+    "mountainClimber"
+   ],
+   "winRate": 52,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 52,
+   "winRateAll": 52,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.89,
+    "S": 3.21,
+    "x1": 28.21,
+    "x2": 54.58,
+    "N2": 188.71,
+    "ok": true
+   }
+  },
+  {
+   "id": "sea-bass",
+   "name": "Sea Bass",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "tide",
+    "wave",
+    "swarm"
+   ],
+   "winRate": 40,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 40,
+   "winRateAll": 40,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.87,
+    "S": 5.78,
+    "x1": 19.78,
+    "x2": 24.35,
+    "N2": 68.87,
+    "ok": true
+   }
+  },
+  {
+   "id": "sea-cucumber",
+   "name": "Sea Cucumber",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "skills": [
+    "tide",
+    "regen"
+   ],
+   "winRate": 57,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 57,
+   "winRateAll": 57,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 3,
+    "rateAll": 4
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 2.8,
+    "x1": 20.8,
+    "x2": 28.96,
+    "N2": 77.22,
+    "ok": true
+   }
+  },
+  {
+   "id": "sea-hare",
+   "name": "Sea Hare",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "smokeBomb"
+   ],
+   "winRate": 56,
+   "advRate": 7,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 56,
+   "winRateAll": 56,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 7,
+    "rateAll": 7
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 16.72,
+    "S": 0.8,
+    "x1": 15.8,
+    "x2": 18.16,
+    "N2": 48.77,
+    "ok": true
+   }
+  },
+  {
+   "id": "sea-turtle-elder",
+   "name": "Green Sea Turtle",
+   "rarity": "common",
+   "cost": 2,
+   "wait": 3,
+   "attack": 4,
+   "health": 11,
+   "skills": [
+    "tide",
+    "armor",
+    "inspiring"
+   ],
+   "winRate": 42.6,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 20,
+   "winRateAll": 51,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.83,
+    "S": 6.79,
+    "x1": 29.79,
+    "x2": 55.53,
+    "N2": 188.02,
+    "ok": true
+   }
+  },
+  {
+   "id": "selkie-wavebinder",
+   "name": "Selkie Wavebinder",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "tide",
+    "blast"
+   ],
+   "winRate": 66,
+   "advRate": 6.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 66,
+   "winRateAll": 66,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 6,
+    "rateAll": 6
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 38.49,
+    "S": 4.39,
+    "x1": 29.39,
+    "x2": 56.82,
+    "N2": 258.44,
+    "ok": true
+   }
+  },
+  {
+   "id": "shingle-urchin",
+   "name": "Shingle Urchin",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "tide",
+    "thorns"
+   ],
+   "winRate": 27,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 27,
+   "winRateAll": 27,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 3.72,
+    "x1": 15.72,
+    "x2": 15.46,
+    "N2": 77.22,
+    "ok": true
+   }
+  },
+  {
+   "id": "skull-vulture",
+   "name": "Skull Vulture",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "flying",
+    "nocturnal",
+    "carnage"
+   ],
+   "winRate": 55,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 55,
+   "winRateAll": 55,
+   "adv": {
+    "played": 97,
+    "games": 100,
+    "playedShare": 0.97,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.07,
+    "S": 4.3,
+    "x1": 22.24,
+    "x2": 23.94,
+    "N2": 101.07,
+    "ok": true
+   }
+  },
+  {
+   "id": "skunk-gasser",
+   "name": "Skunk Gasser",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 17,
+   "skills": [
+    "smokeBomb"
+   ],
+   "winRate": 46,
+   "advRate": 4.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 46,
+   "winRateAll": 46,
+   "adv": {
+    "played": 97,
+    "games": 100,
+    "playedShare": 0.97,
+    "wins": 4,
+    "rateAll": 5
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.48,
+    "S": 0.8,
+    "x1": 23.8,
+    "x2": 34.16,
+    "N2": 184.03,
+    "ok": true
+   }
+  },
+  {
+   "id": "smoke-raccoon",
+   "name": "Smokescreen Raccoon",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 13,
+   "skills": [
+    "smokeBomb"
+   ],
+   "winRate": 58,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 58,
+   "winRateAll": 58,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 3,
+    "rateAll": 4
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.48,
+    "S": 0.8,
+    "x1": 22.8,
+    "x2": 39.16,
+    "N2": 184.03,
+    "ok": true
+   }
+  },
+  {
+   "id": "snow-bunting-archer",
+   "name": "Snow Bunting Archer",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "arrow",
+    "swarm"
+   ],
+   "winRate": 49,
+   "advRate": 6.3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 49,
+   "winRateAll": 49,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 6,
+    "rateAll": 7
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.08,
+    "S": 11.26,
+    "x1": 23.26,
+    "x2": 43.7,
+    "N2": 168.51,
+    "ok": true
+   }
+  },
+  {
+   "id": "snow-ermine",
+   "name": "Snow Ermine",
+   "rarity": "uncommon",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "evasive",
+    "dart"
+   ],
+   "winRate": 96,
+   "advRate": 23,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 96,
+   "winRateAll": 96,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 23,
+    "rateAll": 23
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.37,
+    "S": 4.22,
+    "x1": 18.38,
+    "x2": 18.61,
+    "N2": 103.6,
+    "ok": true
+   }
+  },
+  {
+   "id": "squires-mount",
+   "name": "Squire's Mount",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "haste"
+   ],
+   "winRate": 67,
+   "advRate": 2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 67,
+   "winRateAll": 67,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 2,
+    "rateAll": 2
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.68,
+    "S": 2.08,
+    "x1": 27.08,
+    "x2": 53.08,
+    "N2": 153.67,
+    "ok": true
+   }
+  },
+  {
+   "id": "stag-beetle",
+   "name": "Stag Beetle",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "armor",
+    "sweep"
+   ],
+   "winRate": 61,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 61,
+   "winRateAll": 61,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 3,
+    "rateAll": 4
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.22,
+    "S": 5.92,
+    "x1": 25.92,
+    "x2": 41.76,
+    "N2": 138.92,
+    "ok": true
+   }
+  },
+  {
+   "id": "tapir",
+   "name": "Lowland Tapir",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 4,
+   "health": 12,
+   "skills": [
+    "gorge",
+    "triggers"
+   ],
+   "winRate": 95,
+   "advRate": 40,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 95,
+   "winRateAll": 95,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 40,
+    "rateAll": 40
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.89,
+    "S": 8.19,
+    "x1": 32.19,
+    "x2": 64.77,
+    "N2": 188.71,
+    "ok": true
+   }
+  },
+  {
+   "id": "tarantula-hawk",
+   "name": "Tarantula Hawk",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "wither"
+   ],
+   "winRate": 44,
+   "advRate": 3.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 44,
+   "winRateAll": 44,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 3,
+    "rateAll": 4
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 3.57,
+    "x1": 20.57,
+    "x2": 27.19,
+    "N2": 77.22,
+    "ok": true
+   }
+  },
+  {
+   "id": "termite-mound",
+   "name": "Termite Mound",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 0,
+   "health": 14,
+   "skills": [
+    "armor",
+    "arrow"
+   ],
+   "winRate": 57,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 57,
+   "winRateAll": 57,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.78,
+    "S": 6.48,
+    "x1": 20.48,
+    "x2": 10.5,
+    "N2": 176.18,
+    "ok": true
+   }
+  },
+  {
+   "id": "thornwood-palisade",
+   "name": "Hedgehog",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 11,
+   "skills": [
+    "counterattack",
+    "thorns"
+   ],
+   "winRate": 47,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 47,
+   "winRateAll": 47,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.21,
+    "S": 4.26,
+    "x1": 21.26,
+    "x2": 26.54,
+    "N2": 86.05,
+    "ok": true
+   }
+  },
+  {
+   "id": "thorny-devil",
+   "name": "Thorny Devil",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 2,
+   "attack": 3,
+   "health": 11,
+   "skills": [
+    "thorns",
+    "guardian"
+   ],
+   "winRate": 59,
+   "advRate": 2.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 59,
+   "winRateAll": 59,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 2,
+    "rateAll": 3
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 25.42,
+    "S": 5.08,
+    "x1": 25.08,
+    "x2": 39.45,
+    "N2": 112.72,
+    "ok": true
+   }
+  },
+  {
+   "id": "tidepool-trapper-crab",
+   "name": "Tidepool Trapper Crab",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "hunter",
+    "crabClaws"
+   ],
+   "winRate": 54,
+   "advRate": 3,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 54,
+   "winRateAll": 54,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 3,
+    "rateAll": 3
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 12.92,
+    "S": 0.61,
+    "x1": 11.61,
+    "x2": 10.09,
+    "N2": 29.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "timber-wolf-pack",
+   "name": "Grey Wolf",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 9,
+   "skills": [
+    "pack",
+    "ambush"
+   ],
+   "winRate": 63,
+   "advRate": 13.5,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 63,
+   "winRateAll": 63,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 13,
+    "rateAll": 14
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.77,
+    "S": 7.92,
+    "x1": 22.92,
+    "x2": 33.68,
+    "N2": 107.03,
+    "ok": true
+   }
+  },
+  {
+   "id": "tithe-collector",
+   "name": "Tithe Collector",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 12,
+   "skills": [
+    "barter"
+   ],
+   "winRate": 19,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 19,
+   "winRateAll": 19,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.93,
+    "S": 0.47,
+    "x1": 21.47,
+    "x2": 36.06,
+    "N2": 136.08,
+    "ok": true
+   }
+  },
+  {
+   "id": "trebuchet-crew",
+   "name": "Trebuchet Crew",
+   "rarity": "uncommon",
+   "cost": 2,
+   "wait": 3,
+   "attack": 0,
+   "health": 31,
+   "skills": [
+    "puncture"
+   ],
+   "winRate": 27.7,
+   "advRate": 0,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 13,
+   "winRateAll": 44,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 0,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 41.47,
+    "S": 7.1,
+    "x1": 38.1,
+    "x2": 12.6,
+    "N2": 300,
+    "ok": true
+   }
+  },
+  {
+   "id": "voltaic-eel",
+   "name": "Electric Eel",
+   "rarity": "rare",
+   "cost": 2,
+   "wait": 0,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "tide",
+    "speed",
+    "blast"
+   ],
+   "winRate": 74.5,
+   "advRate": 15.6,
+   "played": 47,
+   "games": 100,
+   "playedShare": 0.47,
+   "wins": 35,
+   "winRateAll": 66,
+   "adv": {
+    "played": 32,
+    "games": 100,
+    "playedShare": 0.32,
+    "wins": 5,
+    "rateAll": 6
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 34.17,
+    "S": 8.32,
+    "x1": 31.69,
+    "x2": 54.21,
+    "N2": 203.68,
+    "ok": true
+   }
+  },
+  {
+   "id": "walrus-icebreaker",
+   "name": "Walrus",
+   "rarity": "veryrare",
+   "cost": 1,
+   "wait": 2,
+   "attack": 5,
+   "health": 12,
+   "skills": [
+    "embolden"
+   ],
+   "winRate": 58,
+   "advRate": 10.2,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 58,
+   "winRateAll": 58,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 10,
+    "rateAll": 10
+   },
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 37.79,
+    "S": 4.7,
+    "x1": 31.7,
+    "x2": 65.52,
+    "N2": 249.12,
+    "ok": true
+   }
+  },
+  {
+   "id": "war-hound",
+   "name": "War Hound",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 15,
+   "skills": [
+    "guardian"
+   ],
+   "winRate": 53,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 53,
+   "winRateAll": 53,
+   "adv": {
+    "played": 98,
+    "games": 100,
+    "playedShare": 0.98,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 29.68,
+    "S": 0,
+    "x1": 27,
+    "x2": 60,
+    "N2": 153.67,
+    "ok": true
+   }
+  },
+  {
+   "id": "whale-shark",
+   "name": "Whale Shark",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 3,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "armor",
+    "daunt",
+    "tide"
+   ],
+   "winRate": 89,
+   "advRate": 10.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 89,
+   "winRateAll": 89,
+   "adv": {
+    "played": 99,
+    "games": 100,
+    "playedShare": 0.99,
+    "wins": 10,
+    "rateAll": 10
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 34.58,
+    "S": 6.76,
+    "x1": 31.76,
+    "x2": 63.42,
+    "N2": 208.6,
+    "ok": true
+   }
+  },
+  {
+   "id": "whip-spider",
+   "name": "Whip Spider",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 6,
+   "skills": [
+    "ambush",
+    "arrow"
+   ],
+   "winRate": 50,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 50,
+   "winRateAll": 50,
+   "adv": {
+    "played": 97,
+    "games": 100,
+    "playedShare": 0.97,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 32.95,
+    "S": 5.57,
+    "x1": 20.57,
+    "x2": 25.76,
+    "N2": 189.39,
+    "ok": true
+   }
+  },
+  {
+   "id": "wolfsbane-harrier",
+   "name": "Wolfsbane Harrier",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 10,
+   "skills": [
+    "pack"
+   ],
+   "winRate": 54,
+   "advRate": 10.4,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 54,
+   "winRateAll": 54,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 10,
+    "rateAll": 11
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "map",
+   "startsAt0": false,
+   "budget": {
+    "N": 31.08,
+    "S": 6.5,
+    "x1": 22.5,
+    "x2": 30.56,
+    "N2": 168.51,
+    "ok": true
+   }
+  },
+  {
+   "id": "woodpecker-finch",
+   "name": "Woodpecker Finch",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "skills": [
+    "flying",
+    "salvage",
+    "triggers"
+   ],
+   "winRate": 49,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 49,
+   "winRateAll": 49,
+   "adv": {
+    "played": 97,
+    "games": 100,
+    "playedShare": 0.97,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 28.51,
+    "S": 4.95,
+    "x1": 28.41,
+    "x2": 39.25,
+    "N2": 141.79,
+    "ok": true
+   }
+  },
+  {
+   "id": "woodpecker-sapper",
+   "name": "Woodpecker Sapper",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 1,
+   "health": 14,
+   "skills": [
+    "puncture"
+   ],
+   "winRate": 29,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 29,
+   "winRateAll": 29,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 1,
+    "rateAll": 2
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 27.34,
+    "S": 7.1,
+    "x1": 24.1,
+    "x2": 26.6,
+    "N2": 130.39,
+    "ok": true
+   }
+  }
+ ]
+}

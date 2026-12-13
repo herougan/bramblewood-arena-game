@@ -1,0 +1,2516 @@
+{
+ "counts": {
+  "weak": 17,
+  "ok": 138,
+  "strong": 18,
+  "unplayed": 2
+ },
+ "rows": [
+  {
+   "id": "acorn-pelter-squirrel",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/4",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "anvilwhisker-otter",
+   "verdict": "ok",
+   "win": 38.3,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/15",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "apollo-butterfly",
+   "verdict": "ok",
+   "win": 55,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/4",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "arctic-tern",
+   "verdict": "ok",
+   "win": 60,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "armored-mastiff",
+   "verdict": "ok",
+   "win": 42.6,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "5/16",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ashwing-ptarmigan",
+   "verdict": "ok",
+   "win": 71,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "2/6",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "badger-sapper",
+   "verdict": "ok",
+   "win": 36.2,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "badger-stonemason",
+   "verdict": "ok",
+   "win": 54,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/13",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "badger-trench-digger",
+   "verdict": "ok",
+   "win": 48.9,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "5/16",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "basalt-boar",
+   "verdict": "ok",
+   "win": 47,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/6",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "bearded-seal",
+   "verdict": "ok",
+   "win": 60,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/9",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "beetle-battering-ram",
+   "verdict": "ok",
+   "win": 80,
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "stats": "4/16",
+   "rarity": "veryrare",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "beluga",
+   "verdict": "ok",
+   "win": 57,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/8",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "blue-ringed-octopus",
+   "verdict": "ok",
+   "win": 68,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/8",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "boar-rampager",
+   "verdict": "ok",
+   "win": 60,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/6",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cape-buffalo-bulwark",
+   "verdict": "ok",
+   "win": 53.2,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "6/16",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "carrion-beetle",
+   "verdict": "ok",
+   "win": 45,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/12",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "carrion-crow",
+   "verdict": "ok",
+   "win": 42,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/5",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "caustic-scorpion",
+   "verdict": "ok",
+   "win": 49,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/15",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cave-swiftlet",
+   "verdict": "ok",
+   "win": 54,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/4",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cave-warlord",
+   "verdict": "ok",
+   "win": 59.6,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "5/18",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "chamois-leaper",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/8",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "chilli-parrot",
+   "verdict": "ok",
+   "win": 51,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/8",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cinder-hornet",
+   "verdict": "ok",
+   "win": 46.8,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/6",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cleaner-wrasse",
+   "verdict": "ok",
+   "win": 65.7,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/14",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "collared-lizard-firekeeper",
+   "verdict": "ok",
+   "win": 53,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/5",
+   "rarity": "common",
+   "file": "cardpow-b0-20-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "common-wasp",
+   "verdict": "ok",
+   "win": 60,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/5",
+   "rarity": "common",
+   "file": "cardpow-b0-20-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "coral-current-eel",
+   "verdict": "ok",
+   "win": 68,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "2/6",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "coral-reef-shark",
+   "verdict": "ok",
+   "win": 46.8,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/12",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cuttlefish-illusionist",
+   "verdict": "ok",
+   "win": 35,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/6",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "deep-cave-troll",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "5/15",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "dromedary",
+   "verdict": "ok",
+   "win": 64,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/11",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "drowned-matriarch",
+   "verdict": "ok",
+   "win": 55,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/15",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "dung-beetle",
+   "verdict": "ok",
+   "win": 57,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "1/4",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "elderhorn-monarch",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "5/20",
+   "rarity": "common",
+   "file": "cardpow-b0-20-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "electric-ray",
+   "verdict": "ok",
+   "win": 62,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ember-jackal",
+   "verdict": "ok",
+   "win": 75,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "2/8",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ember-wisp",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "2/7",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ent",
+   "verdict": "ok",
+   "win": 72,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "2/5",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "fire-chaser-beetle",
+   "verdict": "ok",
+   "win": 61,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "flagellant-vulture",
+   "verdict": "ok",
+   "win": 67,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/10",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "frost-hare-sprinter",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/4",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "frostbitten-wolverine",
+   "verdict": "ok",
+   "win": 53,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/10",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "fruit-bat-familiar",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/9",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "fumarole-ibex",
+   "verdict": "ok",
+   "win": 65,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/13",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "geode-scorpion",
+   "verdict": "ok",
+   "win": 62,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/12",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "glacier-wolf-pack",
+   "verdict": "ok",
+   "win": 48.9,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "goblin-shark",
+   "verdict": "ok",
+   "win": 53.5,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "6/22",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "golden-eagle-diver",
+   "verdict": "ok",
+   "win": 64,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "golden-pheasant",
+   "verdict": "ok",
+   "win": 56,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/10",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "goose-sentry",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/15",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "great-barracuda",
+   "verdict": "ok",
+   "win": 55,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/10",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "greenland-shark",
+   "verdict": "ok",
+   "win": 58,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/22",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "grindstone-boar",
+   "verdict": "ok",
+   "win": 48,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/12",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "hammerhead-shark",
+   "verdict": "ok",
+   "win": 40.4,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/12",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "himalayan-jumping-spider",
+   "verdict": "ok",
+   "win": 55,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "hollow-belly-rat",
+   "verdict": "ok",
+   "win": 62,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/11",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": true,
+   "stale": false
+  },
+  {
+   "id": "honey-badger-fury",
+   "verdict": "ok",
+   "win": 46,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/5",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "horned-lizard",
+   "verdict": "ok",
+   "win": 49,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/8",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "humpback-elder",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/16",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ice-worm",
+   "verdict": "ok",
+   "win": 52,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/3",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ironclaw-fiddler",
+   "verdict": "ok",
+   "win": 55.3,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "5/16",
+   "rarity": "rare",
+   "file": "cardpow-b0-20-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "kamchatka-bear",
+   "verdict": "ok",
+   "win": 57.4,
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "stats": "5/14",
+   "rarity": "veryrare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "kelpborn-otter",
+   "verdict": "ok",
+   "win": 44,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/2",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "land-iguana",
+   "verdict": "ok",
+   "win": 46.7,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/19",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "lava-lizard",
+   "verdict": "ok",
+   "win": 64,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/10",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "leopard-seal",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "5/14",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "lotus-frog",
+   "verdict": "ok",
+   "win": 48,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/9",
+   "rarity": "uncommon",
+   "file": "cardpow-b0-20-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "magma-titan",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "5/19",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "magpie-collector",
+   "verdict": "ok",
+   "win": 47,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/11",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "marmot-stonecutter",
+   "verdict": "ok",
+   "win": 43,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/8",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "marsh-gas-toad",
+   "verdict": "ok",
+   "win": 41,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/10",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "marula-elephant",
+   "verdict": "ok",
+   "win": 55.3,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/17",
+   "rarity": "uncommon",
+   "file": "cardpow-b0-20-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "meerkat-burrower",
+   "verdict": "ok",
+   "win": 45,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r3-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "meerkat-sentry",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/8",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "moonlit-assassin-bug",
+   "verdict": "ok",
+   "win": 72,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/11",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "mouse-sapper",
+   "verdict": "ok",
+   "win": 51,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/8",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "naked-mole-rat-digger",
+   "verdict": "ok",
+   "win": 71,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/10",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "nautiloid",
+   "verdict": "ok",
+   "win": 67,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/11",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "nectar-vintner",
+   "verdict": "ok",
+   "win": 58,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/4",
+   "rarity": "common",
+   "file": "cardpow-b0-20-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "nightshade-moth",
+   "verdict": "ok",
+   "win": 38.3,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "nudibranch",
+   "verdict": "ok",
+   "win": 45,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/8",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "octopus-tactician",
+   "verdict": "ok",
+   "win": 66,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/10",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ore-smelter-mole",
+   "verdict": "ok",
+   "win": 46,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/10",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ossuary-lammergeier",
+   "verdict": "ok",
+   "win": 79,
+   "band": [
+    60,
+    84
+   ],
+   "stats": "3/10",
+   "rarity": "superrare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "otter-ferryman",
+   "verdict": "ok",
+   "win": 36,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/6",
+   "rarity": "common",
+   "file": "cardpow-b0-20-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "otter-netmender",
+   "verdict": "ok",
+   "win": 41.3,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/3",
+   "rarity": "common",
+   "file": "cardpow-b0-20-r3-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "pale-oryx",
+   "verdict": "ok",
+   "win": 46,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/9",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "pangolin-roller",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/8",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "pika-hoarder",
+   "verdict": "ok",
+   "win": 44,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/4",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "pinecone-crossbill",
+   "verdict": "ok",
+   "win": 58,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/4",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "plains-zebra",
+   "verdict": "ok",
+   "win": 49,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "1/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b0-20-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "polar-bear",
+   "verdict": "ok",
+   "win": 74,
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "stats": "4/9",
+   "rarity": "veryrare",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "prospector-mole",
+   "verdict": "ok",
+   "win": 38,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/10",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "puffin-diver",
+   "verdict": "ok",
+   "win": 40,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/9",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "purple-sea-urchin",
+   "verdict": "ok",
+   "win": 45,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/5",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "quarry-mole",
+   "verdict": "ok",
+   "win": 55,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/9",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "quarry-troll",
+   "verdict": "ok",
+   "win": 46,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/15",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "quill-volley",
+   "verdict": "ok",
+   "win": 66,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/8",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "raccoon-bandit",
+   "verdict": "ok",
+   "win": 66,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/9",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "raccoon-warlord",
+   "verdict": "ok",
+   "win": 44.7,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/16",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "raven-scout",
+   "verdict": "ok",
+   "win": 62,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "1/5",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ravenous-wolverine",
+   "verdict": "ok",
+   "win": 73,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/6",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "reef-manta-glider",
+   "verdict": "ok",
+   "win": 44.4,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "reef-shark",
+   "verdict": "ok",
+   "win": 51.1,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "5/14",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ringed-seal",
+   "verdict": "ok",
+   "win": 43,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "river-mink",
+   "verdict": "ok",
+   "win": 61,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/9",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "rockslide-ram",
+   "verdict": "ok",
+   "win": 53.2,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/8",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "salamander-pyromancer",
+   "verdict": "ok",
+   "win": 69,
+   "band": [
+    62,
+    87
+   ],
+   "stats": "4/17",
+   "rarity": "epic",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "sandfish",
+   "verdict": "ok",
+   "win": 53,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/9",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "sandstorm-roc",
+   "verdict": "ok",
+   "win": 40.4,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/15",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "sawfish",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/7",
+   "rarity": "uncommon",
+   "file": "cardpow-b0-20-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "scree-goat",
+   "verdict": "ok",
+   "win": 52,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/13",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "sea-bass",
+   "verdict": "ok",
+   "win": 40,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/8",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "sea-cucumber",
+   "verdict": "ok",
+   "win": 57,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/9",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "sea-hare",
+   "verdict": "ok",
+   "win": 56,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/6",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "sea-turtle-elder",
+   "verdict": "ok",
+   "win": 42.6,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "4/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "selkie-wavebinder",
+   "verdict": "ok",
+   "win": 66,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/13",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "skull-vulture",
+   "verdict": "ok",
+   "win": 55,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/7",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "skunk-gasser",
+   "verdict": "ok",
+   "win": 46,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/17",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "smoke-raccoon",
+   "verdict": "ok",
+   "win": 58,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/13",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "snow-bunting-archer",
+   "verdict": "ok",
+   "win": 49,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "squires-mount",
+   "verdict": "ok",
+   "win": 67,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/13",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "stag-beetle",
+   "verdict": "ok",
+   "win": 61,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/11",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "tapir",
+   "verdict": "ok",
+   "win": 61.7,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/7",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "termite-mound",
+   "verdict": "ok",
+   "win": 57,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "0/14",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "thorny-devil",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/11",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "tidepool-trapper-crab",
+   "verdict": "ok",
+   "win": 54,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/5",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "timber-wolf-pack",
+   "verdict": "ok",
+   "win": 48,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "tithe-collector",
+   "verdict": "ok",
+   "win": 57.7,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/14",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "voltaic-eel",
+   "verdict": "ok",
+   "win": 74.5,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/10",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "walrus-icebreaker",
+   "verdict": "ok",
+   "win": 58,
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "stats": "5/12",
+   "rarity": "veryrare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "war-hound",
+   "verdict": "ok",
+   "win": 53,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/15",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "warhorse-charger",
+   "verdict": "ok",
+   "win": 36.2,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/18",
+   "rarity": "common",
+   "file": "cardpow-b0-20-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "water-vole",
+   "verdict": "ok",
+   "win": 36,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/4",
+   "rarity": "common",
+   "file": "cardpow-b0-20-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "whale-shark",
+   "verdict": "ok",
+   "win": 59,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/8",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "whip-spider",
+   "verdict": "ok",
+   "win": 50,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "wolfsbane-harrier",
+   "verdict": "ok",
+   "win": 54,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/10",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "woodpecker-finch",
+   "verdict": "ok",
+   "win": 49,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/8",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "bramblewood-macaque",
+   "verdict": "strong",
+   "win": 92,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "3/8",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ember-centipede",
+   "verdict": "strong",
+   "win": 82,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/5",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "fruit-bat",
+   "verdict": "strong",
+   "win": 65,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/8",
+   "rarity": "common",
+   "file": "cardpow-b0-20-r3-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "giant-clam",
+   "verdict": "strong",
+   "win": 88,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "glasswing-moth",
+   "verdict": "strong",
+   "win": 86,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "gravel-mole",
+   "verdict": "strong",
+   "win": 81,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/5",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "harbor-seal",
+   "verdict": "strong",
+   "win": 65,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "harp-seal-pup",
+   "verdict": "strong",
+   "win": 77,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/9",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ice-crawler",
+   "verdict": "strong",
+   "win": 65,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/9",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "ice-petrel",
+   "verdict": "strong",
+   "win": 71,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "1/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "icefletch-fox",
+   "verdict": "strong",
+   "win": 74,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/7",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "lemming-swarm",
+   "verdict": "strong",
+   "win": 81,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/5",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "mayfly-dancer",
+   "verdict": "strong",
+   "win": 92.7,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "1/7",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "moon-jelly",
+   "verdict": "strong",
+   "win": 86,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": true,
+   "stale": false
+  },
+  {
+   "id": "night-watchman",
+   "verdict": "strong",
+   "win": 99,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "1/5",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "paper-wasp",
+   "verdict": "strong",
+   "win": 89.3,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/4",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "porcupine-roller",
+   "verdict": "strong",
+   "win": 99,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "pumice-beetle",
+   "verdict": "strong",
+   "win": 79,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "rock-pool-starfish",
+   "verdict": "strong",
+   "win": 77,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/5",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": true,
+   "stale": false
+  },
+  {
+   "id": "snow-ermine",
+   "verdict": "strong",
+   "win": 86,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "1/6",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "dynamite-packrat",
+   "verdict": "unplayed",
+   "win": null,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "3/9",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "malachite-golem",
+   "verdict": "unplayed",
+   "win": null,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "5/19",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "arctic-fox-raider",
+   "verdict": "weak",
+   "win": 49.7,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "1/5",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "bison-bulldozer",
+   "verdict": "weak",
+   "win": 33,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/10",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "bloodscent-shark",
+   "verdict": "weak",
+   "win": 40,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "5/15",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "bowhead-whale",
+   "verdict": "weak",
+   "win": 16.7,
+   "band": [
+    56.00000000000001,
+    80
+   ],
+   "stats": "6/25",
+   "rarity": "veryrare",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "chuckwalla-waterbearer",
+   "verdict": "weak",
+   "win": 34.7,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/6",
+   "rarity": "common",
+   "file": "cardpow-b0-20-r5-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "cliff-swallow",
+   "verdict": "weak",
+   "win": 34,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "glass-octopus",
+   "verdict": "weak",
+   "win": 50,
+   "band": [
+    52,
+    75
+   ],
+   "stats": "4/12",
+   "rarity": "rare",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "grey-seal-bull",
+   "verdict": "weak",
+   "win": 32,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "3/11",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "limpet-clinger",
+   "verdict": "weak",
+   "win": 19,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "0/8",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "moat-snapper",
+   "verdict": "weak",
+   "win": 39.4,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "4/17",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r3-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "moray-ambusher",
+   "verdict": "weak",
+   "win": 17,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "mud-dauber-wasp",
+   "verdict": "weak",
+   "win": 31,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/8",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "pincushion-urchin",
+   "verdict": "weak",
+   "win": 21,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "0/7",
+   "rarity": "common",
+   "file": "cardpow-b21-40-a.json",
+   "owner": true,
+   "stale": false
+  },
+  {
+   "id": "shingle-urchin",
+   "verdict": "weak",
+   "win": 35,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "2/8",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "tarantula-hawk",
+   "verdict": "weak",
+   "win": 34.2,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "2/8",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "thornwood-palisade",
+   "verdict": "weak",
+   "win": 42,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "1/13",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r2-300.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "trebuchet-crew",
+   "verdict": "weak",
+   "win": 24.4,
+   "band": [
+    45,
+    68
+   ],
+   "stats": "0/34",
+   "rarity": "uncommon",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  },
+  {
+   "id": "woodpecker-sapper",
+   "verdict": "weak",
+   "win": 22,
+   "band": [
+    35,
+    60
+   ],
+   "stats": "1/17",
+   "rarity": "common",
+   "file": "cardpow-b21-40-r1.json",
+   "owner": false,
+   "stale": false
+  }
+ ]
+}

@@ -35,3 +35,10 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   Budget fits skmap2-21-40 (29 cards; Pincushion Urchin an owner card, flagged) and -21-40b (Meerkat Sentry). tools/skmap2/check_2026_12_13.js: copies, list, ladder OK on
   the new maps. Survey after: every featured skill on 0-40 has 2+ list carriers in a fight except Map 0 Foraging (1; starters stay vanilla), Map 16 Fork (SKMAP1-2,
   octopi only), Fossil (a tag, no skill). Not done: Scout Camp has 4 fights, Frozen Crown 6 (adding fights un-clears saved maps; owner call). Next: card power.
+- 20:45 card power, Maps 21-40 (162 cards listed there, 100 games: docs/balance/skmap2/cardpow-b21-40-a.json): 104 ok / 31 strong / 25 weak / 2 unplayed.
+  Tuned in 3 rounds (autotune r1, round 2 midpoints where 100 games flipped across the band, round 3; 300-game reads r2/r3); re-ranks skipped where Uncommon would read
+  under the budget and the fit up makes it stronger (Gravel Mole, Harp Seal back to Common). Cards first obtained on Maps 0-20 (Moray Eel, Grey Seal, Giant Clam,
+  Limpet, American Bison) and owner cards (Moon Jelly, Pincushion Urchin, Common Starfish) not retuned (road / owner rule).
+  Summary (latest read per card, tools/skmap2/powsum_2026_12_13.py -> docs/balance/skmap2/cardpow-summary-2026-12-13.json): 175 non-owner cards: 138 ok / 18 strong /
+  17 weak / 2 unplayed (Dynamite Packrat, Malachite Golem; Bowhead Whale plays 6 of 300). Most of the rest sit at the budget's floor or cap (conflicts, as SKMAP1's).
+  Tiny carriers (300 games): Paper Wasp 89, Mayfly Dancer 93, both at the budget floor (62% / 66%): no stat room; cost and Wait raise N too. Owner call needed (Tiny's price).

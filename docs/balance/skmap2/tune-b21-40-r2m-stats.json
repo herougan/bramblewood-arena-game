@@ -1,0 +1,57 @@
+{
+ "why": "into its rarity band (card power, round 2: midpoints where 100 games flipped across the band)",
+ "stats": {
+  "arctic-fox-raider": [
+   1,
+   5
+  ],
+  "bowhead-whale": [
+   6,
+   25
+  ],
+  "cleaner-wrasse": [
+   3,
+   14
+  ],
+  "ember-wisp": [
+   2,
+   7
+  ],
+  "goblin-shark": [
+   6,
+   22
+  ],
+  "meerkat-burrower": [
+   4,
+   14
+  ],
+  "moat-snapper": [
+   4,
+   15
+  ],
+  "pangolin-roller": [
+   3,
+   8
+  ],
+  "polar-bear": [
+   4,
+   9
+  ],
+  "tapir": [
+   2,
+   7
+  ],
+  "tarantula-hawk": [
+   2,
+   8
+  ],
+  "thornwood-palisade": [
+   1,
+   13
+  ],
+  "tithe-collector": [
+   3,
+   14
+  ]
+ }
+}
