@@ -116,7 +116,7 @@ const dig = (e, P, id, ev)=>{ e.debugSpawnCard(P, so, 1, id, 'left', {}, ev || [
   const r = G.bosslvl1Boss(boss), early = G.roadCurveFights(m6).find(n=> n.key !== '17-8');
   // 2026-12-03 (TESTFIX25): ROAD50 phase 2b (owner 12-03 08:25, the road curve falls after Map 20) set Map 22's fights' Enemy levels (17-8: 2.5;
   // the skirmish average 4.25 -> 1.875), so the boss unit's level is read from that average on the same curve (was 5.22)
-  const want = Math.max(G.roadEnemyLevelExact(boss) || 0, B.bosslvl1LevelOf(B.bosslvl1Exp(r ? r.avg : 0) + B.bosslvl1Bonus(22)));
+  const want = Math.max(G.roadEnemyLevelExact(boss) || 0, B.bosslvl1LevelOf(B.bosslvl1Exp(r ? r.avg : 0) + B.bosslvl1Bonus(G.mapNumberOf('m6')))); // 2026-12-13 (MAPS3): Wolfsbane Tundra moved to Map 43, its step follows the number
   ok(r && r.ids.includes('walrus-icebreaker') && r.level === want && !G.bosslvl1Boss(early), `6. Map 22: the boss fight 17-8 fields Walrus Icebreaker at Lv ${r && r.level} (skirmish average ${r && r.avg} + the Map 22 step); an earlier fight has no boss unit`);
   G.resetOverlay(); const d = G.levelledEnemyDeck(boss, boss.deck), lv = Object.keys(d).filter(k=> k.startsWith('walrus-icebreaker@lv')).map(k=> +k.split('@lv')[1]);
   ok(lv.length && lv.every(L=> L >= Math.floor(r.level) && L <= Math.ceil(r.level)) && r.level >= G.roadEnemyLevelExact(boss), `6. its copies fight at Lv ${Math.floor(r.level)}-${Math.ceil(r.level)} (${lv.join(', ')}; Lv 5-6 before ROAD50), the deck at the road's ${G.roadEnemyLevelExact(boss)}`); }

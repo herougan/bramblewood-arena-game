@@ -26,6 +26,11 @@ const CONCEPTS = {
   '17:expose': { name: 'Savanna Oxpecker', animal: 'oxpecker', family: 'bird', element: 'physical', rarity: 'common', role: 'An oxpecker picking at a rhino: a small body whose hits strip the target\'s hiding (Expose), nothing else.' },
   '10:siege': { name: 'Briar Rhino Beetle', animal: 'rhinoceros beetle', family: 'insect', element: 'physical', rarity: 'common', role: 'A beetle that rams the hedge walls: Siege, no other skill (2026-12-01, MAPORDER1-D: the Siege carriers sit on later maps).' },
   '17:pack': { name: 'Savanna Wild Dog', animal: 'African wild dog', family: 'canid', element: 'physical', rarity: 'common', role: 'A savanna hunter that runs with its kin: Pack, no other skill (2026-12-01, MAPORDER1-D: the Pack carrier, Dhole Runner, opens on the Canopy, Map 18).' },
+  // 2026-12-13 (MAPS3): the four 0-20 touch-up skills of the owner's table, now in MAP_FOCUS_SKILLS, have no card on their map yet
+  '4:wet': { name: 'Dripping Pond Newt', animal: 'newt', family: 'amphibian', element: 'water', rarity: 'common', role: 'A newt hauling itself out of the lily pads: its hits leave Wet, no other skill.' },
+  '13:sweepWide': { name: 'Mangrove Sweep Crab', animal: 'fiddler crab', family: 'crustacean', element: 'physical', rarity: 'uncommon', role: 'A mangrove crab with one huge swinging claw: Cleave in its wide form (Sweep), no other skill.' },
+  '16:recoil': { name: 'Long Grass Kicker', animal: 'zebra', family: 'equid', element: 'physical', rarity: 'common', role: 'A grass-plain kicker whose hits throw it back: Recoil, no other skill.' },
+  '17:overwhelm': { name: 'Savanna Stampede Calf', animal: 'wildebeest', family: 'bovid', element: 'physical', rarity: 'uncommon', role: 'A wildebeest in a running herd: Stampede, no other skill.' },
   '22:momentum': { name: 'Floe Wolverine', animal: 'wolverine', family: 'mustelid', element: 'physical', rarity: 'rare', role: 'A tundra scrapper that finishes what the cold started: Momentum, no other skill (no card carries Momentum yet).' } };
 // 2026-11-25 (MAPEXEC1): To remove carriers that stay on purpose ("<mapId>:<cardId>" -> why): the row skill needs this card, or no list can take it (an owner call)
 const KEEPS = {

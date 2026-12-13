@@ -12,13 +12,13 @@ const MAPS = B.G.CONQUEST_MAPS, by = id=> MAPS.find(m=> m.id === id), mains = MA
 // 1. the order (MAPORDER2): ids by number, reserved and endless slots
 // 2026-12-12 (MAPS2, owner 12-12 01:57): the owner's Maps 0-40 order (Caves & Alcoves 9, Briar Garden 10, Tranquil Glade 11 ... six new maps, the Open Blue after 40 at 43)
 const R = 'R', ORDER = ['m1','mf','mq','mb','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd',
-  'mt','m6','mi','m22','m10','mv','m21','mbb','mcm','mrf','mo','mwg','mjr','mdd','msf','msn','m3','m9','me','m11','m23','m24','mj',R,R,R,R,R,R,'tw'];
-const NEWMAPS = ['mtg','mcm','mrf','mdd','msf','msn']; // empty map-pools entries until the next card package
-ok(mains.length === 51, `51 main slots, Maps 0-50 (${mains.length})`);
+  'mt','mfs','mtp','mv','msr','mcq','mbs','mpc','mdv','mtr','mbc','mrf','mkf','mdd','msf','mbk','mfj','m21','m3','m11','m23','m24','m6','mi','m22','m10','mbb','mcm','mo','tw','mwg','mjr','msn','m9','me','mj',R,R,R,R,R,R]; // 2026-12-13 (MAPS3, owner table SKMAP2): Maps 21-40 follow the table, the 13 maps no longer in 0-40 follow Goldfeather Keep, the Babel Spire stays Map 50
+const NEWMAPS = ['mtg','mcm','mrf','mdd','msf','msn','mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj']; // empty map-pools entries until the next card package
+ok(mains.length === 63 && B.G.mapNumberOf('tw') === 50, `63 main slots (MAPS3), the Babel Spire stays Map 50 (${mains.length})`);
 ORDER.forEach((id, i)=>{ const m = mains[i]; if(!m) return ok(false, `Map ${i} exists`);
   if(id === R) ok(m.reserved && !m.nodes.length, `Map ${i} is a Reserved slot (${m.id})`); else ok(m.id === id && !m.reserved, `Map ${i} is ${id} (${m.id})`); });
 ['mq','mp','mo','mj','my','mpd','mi','mv','m9','me','mwg','mbb','mjr',...NEWMAPS].forEach(id=> ok(by(id) && !by(id).sub && !by(id).entry && by(id).shieldMap == null, `${id} is a main map (no sub / entry / shieldMap)`));
-ok(B.G.mapNumberOf('mpd') === 20 && B.G.mapNumberOf('m11') === 40 && B.G.mapNumberOf('mjr') === 33 && B.G.mapNumberOf('m24') === 42 && B.G.mapNumberOf('mj') === 43, 'Pale Desert 20, Sundered Peak 40, Jungle River 33, Goldfeather Keep 42, Open Blue 43 (MAPS2)' /* 2026-12-05 (BIOME2-B): Maps 34-36 are Waterfall Gorge, Bamboo Forest, Jungle River */);
+ok(B.G.mapNumberOf('mpd') === 20 && B.G.mapNumberOf('m11') === 40 && B.G.mapNumberOf('mjr') === 52 && B.G.mapNumberOf('m24') === 42 && B.G.mapNumberOf('mj') === 56, 'Pale Desert 20, Sundered Peak 40, Jungle River 52, Goldfeather Keep 42, Open Blue 56 (MAPS3)' /* 2026-12-05 (BIOME2-B): Maps 34-36 are Waterfall Gorge, Bamboo Forest, Jungle River */);
 
 // 2. the chain: each playable main map opens after the previous playable one (reserved and endless slots are passed over)
 let prev = null; mains.forEach((m, i)=>{ if(i === 0){ ok(!m.unlockAfter, 'Map 0 needs nothing'); prev = m.id; return; }

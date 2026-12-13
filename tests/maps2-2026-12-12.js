@@ -16,14 +16,14 @@ vm.runInContext(names.map(B.grab).join('\n') + '\nthis.api = {loadConquestProgre
 vm.runInContext(['mapNumberOf', 'skirmishCode'].map(B.grab).join('\n') + '\nthis.code = skirmishCode;', ctx);
 const A = ctx.api, code = ctx.code;
 // 1. the order, by number
-const ORDER = ['m1','mf','mq','mb','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd','mt','m6','mi','m22','m10','mv','m21','mbb','mcm','mrf','mo','mwg','mjr','mdd','msf','msn','m3','m9','me','m11'];
+const ORDER = ['m1','mf','mq','mb','mp','mc','mw','m8','mu','m4','mh','mtg','mr','mk','m2','m7','ml','m5','my','md','mpd','mt']; // 2026-12-13 (MAPS3): Maps 0-21 only; Maps 22 and up follow the owner's table, tested in tests/maps3-2026-12-13.js
 ORDER.forEach((id, i) => ok(mains[i] && mains[i].id === id && B.G.mapNumberOf(id) === i, `Map ${i} is ${id} (${mains[i] && mains[i].id})`));
-ok(by('mh').name === 'Briar Garden' && by('mtg').name === 'Tranquil Glade' && by('mj').name === 'The Open Blue' && B.G.mapNumberOf('mj') === 43, 'Briar Garden renamed, Tranquil Glade new, the Open Blue is Map 43 (after Map 40)');
-ok(mains.length === 51 && mains[50].id === 'tw', 'the Babel Spire stays Map 50 (51 main slots)');
+ok(by('mh').name === 'Briar Garden' && by('mtg') && by('mj').name === 'The Open Blue', 'Briar Garden renamed, the Glade (Windfall Orchard since MAPS3) kept, the Open Blue kept (its number: tests/maps3)');
+ok(mains.length === 63 && mains[50].id === 'tw', 'the Babel Spire stays Map 50 (63 main slots since MAPS3)');
 ok(['mtg', 'mcm', 'mrf', 'mdd', 'msf', 'msn'].every(id => by(id) && by(id).nodes.length === 7 && by(id).nodes[6].kind !== 'skirmish' && by(id).nodes.every(x => x.deck && Object.keys(x.deck).length)), 'six new maps: seven fights each, a boss slot, decks that are not empty');
 const keys = mains.flatMap(m => m.nodes.map(x => m.id + ':' + x.key)); ok(new Set(keys).size === keys.length, 'every fight id (mapId:key) is unique');
 // 2. skirmish codes are computed from position
-ok(code('m4', '8-1') === '9-1' && code('mo', by('mo').nodes[0].key) === '31-1' && code('mtg', by('mtg').nodes[0].key) === '11-1', 'codes follow position: Caves 9-1, Old Bramble 31-1, Tranquil Glade 11-1');
+ok(code('m4', '8-1') === '9-1' && code('mtg', by('mtg').nodes[0].key) === '11-1', 'codes follow position: Caves 9-1, Windfall Orchard 11-1 (later maps: tests/maps3)');
 // 3. old saves
 const fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'maps2-old-saves-2026-12-12.json'), 'utf8'));
 const allIds = new Set(MAPS.flatMap(m => m.nodes.map(x => m.id + ':' + x.key)));
@@ -40,6 +40,6 @@ fx.saves.forEach(s => {
 { Object.keys(store).forEach(k => delete store[k]); const p = A.loadConquestProgress(); ok(p.maps2 === 1 && !p.keepOpen, 'a new save needs no migration');
   const s = fx.saves[1]; store[KEY] = JSON.stringify({completed: s.completed, raidUnlocked: [], ranks: {}}); const q = A.loadConquestProgress(), n1 = (q.keepOpen || []).length; const r = A.loadConquestProgress(); ok((r.keepOpen || []).length === n1, 'a migrated save is not migrated twice'); }
 // 5. on the new chain alone: Tranquil Glade opens when the Briar Garden is cleared, the Open Blue after Goldfeather Keep
-ok(by('mtg').unlockAfter === 'mh' && by('mr').unlockAfter === 'mtg' && by('mj').unlockAfter === 'm24' && by('m23').unlockAfter === 'm11', 'chain: Briar Garden -> Tranquil Glade -> Redwood Deep; Sundered Peak -> Goldfeather Siege; Goldfeather Keep -> Open Blue');
+ok(by('mtg').unlockAfter === 'mh' && by('mr').unlockAfter === 'mtg' && by('m23').unlockAfter === 'm11', 'chain: Briar Garden -> Windfall Orchard -> Redwood Giants; Sundered Peak -> Goldfeather Siege');
 console.log(`maps2-2026-12-12: ${n - fail} of ${n} passed`);
 process.exit(fail ? 1 : 0);
