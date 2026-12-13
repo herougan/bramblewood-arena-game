@@ -461,31 +461,6 @@
    "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 0.38): scale n, v x N^pow"
   },
   {
-   "id": "barter",
-   "kind": "set",
-   "old": 1,
-   "value": 0.47,
-   "scale": "fixed",
-   "conf": "high",
-   "pts": [
-    {
-     "key": "barter",
-     "n": true,
-     "w": 2,
-     "W": 0.4664,
-     "ci": {
-      "m": 0.4664,
-      "lo": 0.2094,
-      "hi": 1.0735
-     },
-     "price": 1,
-     "fights": 200,
-     "conf": "high"
-    }
-   ],
-   "why": ""
-  },
-  {
    "id": "bedrock",
    "kind": "kept",
    "old": 0.3,
@@ -561,10 +536,51 @@
    "note": "bleed=3: measured 6.79 [6.43, 7.69], the canon curve gives 6.61 (kept: two canon points fix the curve)"
   },
   {
+   "id": "blind",
+   "kind": "set",
+   "old": 2.25,
+   "oldPow": 0.36,
+   "value": 2.25,
+   "pow": 0.364,
+   "scale": "n",
+   "conf": "high",
+   "pts": [
+    {
+     "key": "blind=1",
+     "n": 1,
+     "w": 1,
+     "W": 2.2454,
+     "ci": {
+      "m": 2.2454,
+      "lo": 1.2561,
+      "hi": 2.48
+     },
+     "price": 1.49,
+     "fights": 800,
+     "conf": "high"
+    },
+    {
+     "key": "blind=2",
+     "n": 2,
+     "w": 1,
+     "W": 2.89,
+     "ci": {
+      "m": 2.89,
+      "lo": 2.0521,
+      "hi": 3.0715
+     },
+     "price": 1.49,
+     "fights": 200,
+     "conf": "high"
+    }
+   ],
+   "why": "v x N^pow fitted in log space"
+  },
+  {
    "id": "bludgeon",
    "kind": "set",
-   "old": 3.95,
-   "value": 4.41,
+   "old": 4.85,
+   "value": 4.63,
    "scale": "fixed",
    "conf": "high",
    "pts": [
@@ -581,9 +597,23 @@
      "price": 3.95,
      "fights": 1000,
      "conf": "high"
+    },
+    {
+     "key": "bludgeon=1",
+     "n": 1,
+     "w": 1,
+     "W": 4.8536,
+     "ci": {
+      "m": 4.8536,
+      "lo": 4.0076,
+      "hi": 5.1759
+     },
+     "price": 3.95,
+     "fights": 400,
+     "conf": "high"
     }
    ],
-   "why": ""
+   "why": "least squares over 2 N"
   },
   {
    "id": "bola",
@@ -1085,10 +1115,11 @@
   },
   {
    "id": "counterattack",
-   "kind": "kept",
-   "old": 0,
-   "fit": -6.43,
-   "note": "reads nothing on the vanilla carriers (-6.43 <= 0.3): kept",
+   "kind": "set",
+   "old": -0.82,
+   "value": -3.63,
+   "scale": "fixed",
+   "conf": "high",
    "pts": [
     {
      "key": "counterattack",
@@ -1103,8 +1134,23 @@
      "price": 0,
      "fights": 400,
      "conf": "high"
+    },
+    {
+     "key": "counterattack=1",
+     "n": 1,
+     "w": 1,
+     "W": -0.8223,
+     "ci": {
+      "m": -0.8223,
+      "lo": -1.4498,
+      "hi": -0.4997
+     },
+     "price": 0,
+     "fights": 400,
+     "conf": "high"
     }
-   ]
+   ],
+   "why": "least squares over 2 N"
   },
   {
    "id": "cower",
@@ -1770,6 +1816,20 @@
      "price": 4,
      "fights": 400,
      "conf": "high"
+    },
+    {
+     "key": "dry=1",
+     "n": 1,
+     "w": 1,
+     "W": 0.2646,
+     "ci": {
+      "m": 0.2646,
+      "lo": 0.1179,
+      "hi": 0.7
+     },
+     "price": 4,
+     "fights": 200,
+     "conf": "high"
     }
    ]
   },
@@ -2118,8 +2178,9 @@
   {
    "id": "excavate",
    "kind": "set",
-   "old": 2.5,
-   "value": 4.1,
+   "old": 4.32,
+   "value": 4.32,
+   "pow": 0.927,
    "scale": "n",
    "conf": "high",
    "pts": [
@@ -2136,9 +2197,23 @@
      "price": 5,
      "fights": 1000,
      "conf": "high"
+    },
+    {
+     "key": "excavate=1",
+     "n": 1,
+     "w": 1,
+     "W": 4.3152,
+     "ci": {
+      "m": 4.3152,
+      "lo": 2.9442,
+      "hi": 5.32
+     },
+     "price": 2,
+     "fights": 200,
+     "conf": "high"
     }
    ],
-   "why": ""
+   "why": "a power curve fits its 2 N better than its 'n' scale (squared error 0 vs 0.04): scale n, v x N^pow"
   },
   {
    "id": "executioner",
@@ -3506,22 +3581,21 @@
   },
   {
    "id": "immolation",
-   "kind": "kept",
-   "old": 0,
-   "fit": -0.49,
-   "note": "reads nothing on the vanilla carriers (-0.49 <= 0.3): kept",
+   "kind": "same",
+   "old": -0.35,
+   "fit": -0.35,
    "pts": [
     {
      "key": "immolation=1",
      "n": 1,
-     "w": 2,
-     "W": -0.4936,
+     "w": 1,
+     "W": -0.3492,
      "ci": {
-      "m": -0.4936,
-      "lo": -0.7625,
-      "hi": -0.2589
+      "m": -0.3492,
+      "lo": -0.5935,
+      "hi": -0.1416
      },
-     "price": 0,
+     "price": -0.39,
      "fights": 1000,
      "conf": "high"
     }
@@ -4514,23 +4588,23 @@
    "id": "offspring",
    "kind": "set",
    "old": 0,
-   "value": 0.54,
+   "value": 0.8,
    "scale": "fixed",
-   "conf": "medium",
+   "conf": "high",
    "pts": [
     {
      "key": "offspring=1",
      "n": 1,
      "w": 5,
-     "W": 0.5444,
+     "W": 0.8004,
      "ci": {
-      "m": 0.5444,
-      "lo": -0.2074,
-      "hi": 1.3248
+      "m": 0.8004,
+      "lo": 0.429,
+      "hi": 1.204
      },
-     "price": 0.38,
-     "fights": 200,
-     "conf": "medium"
+     "price": 0.365,
+     "fights": 1000,
+     "conf": "high"
     }
    ],
    "why": ""
@@ -7084,6 +7158,28 @@
    "why": "2026-10-31 (SKILL2): the canon point sweep 2 = 5.08 kept (5.08); the curve v x N^pow refitted through it from sweep=3 6.82 [6.37, 7.83]; sweep=4 7.65 [7.2, 8.71]; sweep=5 8.2 [7.74, 9.29] (was n pow 0.501, which gave 6.22 / 7.19 / 8.04)"
   },
   {
+   "id": "sweepWide",
+   "kind": "same",
+   "old": 3.59,
+   "fit": 3.59,
+   "pts": [
+    {
+     "key": "sweepWide=1",
+     "n": 1,
+     "w": 1,
+     "W": 3.5888,
+     "ci": {
+      "m": 3.5888,
+      "lo": 2.8227,
+      "hi": 4.5516
+     },
+     "price": 3,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "swipe",
    "kind": "set",
    "old": 5.25,
@@ -7386,8 +7482,8 @@
   {
    "id": "tiny",
    "kind": "set",
-   "old": 2.44,
-   "value": 1.82,
+   "old": 0.43,
+   "value": 2.47,
    "scale": "fixed",
    "conf": "high",
    "pts": [
@@ -7409,15 +7505,15 @@
      "key": "tiny",
      "n": true,
      "w": 2,
-     "W": 1.5144,
+     "W": 2.4867,
      "ci": {
-      "m": 1.5144,
-      "lo": 0.1689,
-      "hi": 2.7435
+      "m": 2.4867,
+      "lo": 1.8539,
+      "hi": 2.9976
      },
-     "price": 2.44,
-     "fights": 200,
-     "conf": "low"
+     "price": 0.43,
+     "fights": 400,
+     "conf": "high"
     }
    ],
    "why": "least squares over 2 N"
@@ -7980,6 +8076,28 @@
    ]
   },
   {
+   "id": "wet",
+   "kind": "same",
+   "old": 0.06,
+   "fit": 0.06,
+   "pts": [
+    {
+     "key": "wet=1",
+     "n": 1,
+     "w": 1,
+     "W": 0.0611,
+     "ci": {
+      "m": 0.0611,
+      "lo": 0,
+      "hi": 0.19
+     },
+     "price": 0.5,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
    "id": "wither",
    "kind": "set",
    "old": 2.9,
@@ -8209,31 +8327,6 @@
       "hi": 2.7127
      },
      "price": 2.79,
-     "fights": 200,
-     "conf": "high"
-    }
-   ]
-  },
-  {
-   "id": "spawner",
-   "kind": "set",
-   "old": 1,
-   "mult": 1.03,
-   "pts": [
-    {
-     "key": "spawner={\"defId\":\"anadromous-fry\",\"count\":1}",
-     "n": {
-      "defId": "anadromous-fry",
-      "count": 1
-     },
-     "w": 2,
-     "W": 12.326,
-     "ci": {
-      "m": 12.326,
-      "lo": 9.7003,
-      "hi": 14.8833
-     },
-     "price": 12,
      "fights": 200,
      "conf": "high"
     }

@@ -241155,6 +241155,94 @@
    "statBase": 18.75,
    "measuredAt": "2026-12-13T03:10:18.083Z",
    "seconds": 55
+  },
+  "global|tiny": {
+   "key": "tiny",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "tiny",
+   "class": "keyword",
+   "kind": "measure",
+   "n": true,
+   "nCards": 2,
+   "cards": [
+    "mayfly-dancer",
+    "paper-wasp"
+   ],
+   "fights": 400,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 2.5561,
+     "lo": 1.3427,
+     "hi": 3.219
+    },
+    {
+     "fights": 400,
+     "m": 2.4867,
+     "lo": 1.8539,
+     "hi": 2.9976
+    }
+   ],
+   "fingerprint": "c926690edb43",
+   "canonRate": {
+    "m": 0.021,
+    "lo": 0.0176,
+    "hi": 0.0241
+   },
+   "statRate": {
+    "m": 0.0209,
+    "lo": 0.0149,
+    "hi": 0.0269
+   },
+   "kappa": {
+    "m": 0.9918,
+    "lo": 0.7456,
+    "hi": 1.292
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.0105,
+    "worthStat": {
+     "m": -0.503,
+     "lo": -1.2537,
+     "hi": 0.0364
+    }
+   },
+   "test": {
+    "effects": {
+     "tiny": true
+    },
+    "gain": 0.0505,
+    "worth": {
+     "m": 2.3994,
+     "lo": 1.8172,
+     "hi": 3.1026
+    },
+    "worthRuler": {
+     "m": 2.4867,
+     "lo": 1.8539,
+     "hi": 2.9976
+    },
+    "worthStat": {
+     "m": 2.4192,
+     "lo": 1.6831,
+     "hi": 3.4545
+    },
+    "price": 0.43,
+    "net": 2.0567,
+    "verdict": "under-priced",
+    "between": [
+     "armor 1 (2.33)",
+     "poison 1 (2.72)"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-13T14:48:45.348Z",
+   "seconds": 799
   }
  }
 }
