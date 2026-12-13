@@ -5541,12 +5541,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Saat dimainkan, ambil kartu Fosil dari dekmu (jika tak ada, kartu acak dari buanganmu).",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Saat dimainkan, ambil {n} kartu Fosil dari dekmu (jika tak ada, kartu acak dari buanganmu).",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Fosil adalah kartu bertanda Fosil. Jika tangan penuh, Fosil yang diambil dibakar jadi 1 Kayu.",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Sekali per ronde, membalas penyerang jarak dekat yang ia selamati. Menyerang sendiri hanya jika tak ada musuh di depannya.",
  "Its hits Blind the target for a round (it misses half its swings).": "Serangannya membutakan target selama satu ronde (separuh ayunannya meleset).",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "Serangannya membutakan target selama {n} ronde (separuh ayunannya meleset).",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Unit dengan Indra Tajam, Ekolokasi, atau Serangan Pasti tak bisa dibutakan.",
  "{name} sweeps the whole row.": "{name} menyapu seluruh baris.",
  "{name} digs up {card}.": "{name} menggali {card}.",
  "{name} digs up a card.": "{name} menggali sebuah kartu.",
- "{name} digs, but finds nothing.": "{name} menggali, tapi tak menemukan apa-apa."
+ "{name} digs, but finds nothing.": "{name} menggali, tapi tak menemukan apa-apa.",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Sekali per ronde, membalas penyerang jarak dekat yang ia selamati. Menyerang sendiri hanya jika tak ada musuh di depan."
 }

@@ -5540,12 +5540,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Kapag nilaro, bumunot ng Fossil na card mula sa deck mo (kung wala, isang random na card mula sa itinapon).",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Kapag nilaro, bumunot ng {n} Fossil na card mula sa deck mo (kung wala, mga random na card mula sa itinapon).",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Ang Fossil ay card na may Fossil na tag. Kapag puno ang kamay, sinusunog ang nabunot na Fossil para sa 1 Kahoy.",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Minsan bawat round, gumaganti sa umatakeng malapitan na nalampasan nito. Kusang aatake lang kapag walang kaaway sa harap nito.",
  "Its hits Blind the target for a round (it misses half its swings).": "Binubulag ng mga tama nito ang target nang isang round (sumasablay ang kalahati ng hampas nito).",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "Binubulag ng mga tama nito ang target nang {n} round (sumasablay ang kalahati ng hampas nito).",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Hindi mabubulag ang mga yunit na may Keen Sense, Ekolokasyon o Tiyak na Tama.",
  "{name} sweeps the whole row.": "Winalis ni {name} ang buong hanay.",
  "{name} digs up {card}.": "Nahukay ni {name} ang {card}.",
  "{name} digs up a card.": "May nahukay na card si {name}.",
- "{name} digs, but finds nothing.": "Naghukay si {name}, pero walang nakita."
+ "{name} digs, but finds nothing.": "Naghukay si {name}, pero walang nakita.",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Minsan bawat round, gumaganti sa umatakeng malapitan na nalampasan nito. Kusang aatake lang kapag walang kaharap na kaaway."
 }

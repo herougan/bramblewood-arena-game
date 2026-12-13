@@ -5542,12 +5542,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "낼 때 덱에서 화석 카드 1장을 뽑아요 (없으면 버린 카드에서 무작위 1장).",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "낼 때 덱에서 화석 카드 {n}장을 뽑아요 (없으면 버린 카드에서 무작위로).",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "화석은 화석 태그가 붙은 카드예요. 손패가 가득하면 뽑은 화석은 태워져 목재 1이 돼요.",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "라운드마다 한 번, 근접 공격을 받고 살아남으면 공격자에게 반격해요. 맞은편에 적이 없을 때만 스스로 공격해요.",
  "Its hits Blind the target for a round (it misses half its swings).": "공격이 대상을 1라운드 동안 실명시켜요 (공격의 절반이 빗나가요).",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "공격이 대상을 {n}라운드 동안 실명시켜요 (공격의 절반이 빗나가요).",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "날카로운 감각, 반향정위, 필중을 가진 유닛은 실명되지 않아요.",
  "{name} sweeps the whole row.": "{name}이(가) 줄 전체를 휩쓸어요.",
  "{name} digs up {card}.": "{name}이(가) {card}을(를) 파냈어요.",
  "{name} digs up a card.": "{name}이(가) 카드 1장을 파냈어요.",
- "{name} digs, but finds nothing.": "{name}이(가) 땅을 팠지만 아무것도 못 찾았어요."
+ "{name} digs, but finds nothing.": "{name}이(가) 땅을 팠지만 아무것도 못 찾았어요.",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "라운드마다 한 번, 근접 공격을 받고 살아남으면 공격자에게 반격해요. 맞은편에 적이 없을 때만 스스로 공격해요."
 }

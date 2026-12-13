@@ -5539,12 +5539,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Al jugarse, roba una carta Fósil de tu mazo (si no hay, una carta al azar de tu descarte).",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Al jugarse, roba {n} cartas Fósil de tu mazo (si no hay, cartas al azar de tu descarte).",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Un Fósil es una carta con la etiqueta Fósil. Con la mano llena, un Fósil robado se quema por 1 Madera.",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Una vez por ronda, devuelve el golpe a un atacante cuerpo a cuerpo al que sobrevive. Solo ataca por sí misma si no tiene enemigo enfrente.",
  "Its hits Blind the target for a round (it misses half its swings).": "Sus golpes ciegan al objetivo durante una ronda (falla la mitad de sus golpes).",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "Sus golpes ciegan al objetivo durante {n} rondas (falla la mitad de sus golpes).",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Las unidades con Sentido agudo, Ecolocalización o Golpe certero no pueden ser cegadas.",
  "{name} sweeps the whole row.": "{name} barre toda la fila.",
  "{name} digs up {card}.": "{name} desentierra {card}.",
  "{name} digs up a card.": "{name} desentierra una carta.",
- "{name} digs, but finds nothing.": "{name} cava, pero no encuentra nada."
+ "{name} digs, but finds nothing.": "{name} cava, pero no encuentra nada.",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Una vez por ronda, devuelve el golpe a un atacante cuerpo a cuerpo al que sobrevive. Solo ataca sola sin enemigo enfrente."
 }

@@ -5539,12 +5539,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Beim Ausspielen ziehst du eine Fossil-Karte aus deinem Deck (sonst eine zufällige aus deinem Ablagestapel).",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Beim Ausspielen ziehst du {n} Fossil-Karten aus deinem Deck (sonst zufällige aus deinem Ablagestapel).",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Ein Fossil ist eine Karte mit dem Fossil-Etikett. Bei voller Hand wird ein gezogenes Fossil für 1 Holz verbrannt.",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Einmal pro Runde schlägt sie einen Nahkampf-Angreifer zurück, den sie überlebt. Greift von selbst nur an, wenn ihr kein Gegner gegenübersteht.",
  "Its hits Blind the target for a round (it misses half its swings).": "Seine Treffer blenden das Ziel eine Runde lang (es verfehlt die Hälfte seiner Schläge).",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "Seine Treffer blenden das Ziel {n} Runden lang (es verfehlt die Hälfte seiner Schläge).",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Einheiten mit Scharfer Sinn, Echoortung oder Sicherer Treffer können nicht geblendet werden.",
  "{name} sweeps the whole row.": "{name} fegt durch die ganze Reihe.",
  "{name} digs up {card}.": "{name} gräbt {card} aus.",
  "{name} digs up a card.": "{name} gräbt eine Karte aus.",
- "{name} digs, but finds nothing.": "{name} gräbt, findet aber nichts."
+ "{name} digs, but finds nothing.": "{name} gräbt, findet aber nichts.",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Einmal pro Runde schlägt sie einen überlebten Nahkampf-Angreifer zurück. Greift selbst nur an, wenn kein Gegner gegenübersteht."
 }

@@ -5540,12 +5540,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "打出時，從牌組抽一張化石牌（若沒有，則從棄牌堆隨機取回一張）。",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "打出時，從牌組抽{n}張化石牌（若沒有，則從棄牌堆隨機取回）。",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "化石是帶有化石標籤的牌。手牌滿時，抽到的化石會被燒掉換1木材。",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "每回合一次，承受近戰攻擊並存活後反擊攻擊者。只有對面沒有敵人時才主動攻擊。",
  "Its hits Blind the target for a round (it misses half its swings).": "它的攻擊使目標致盲1回合（其攻擊有一半會落空）。",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "它的攻擊使目標致盲{n}回合（其攻擊有一半會落空）。",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "擁有敏銳感知、回聲定位或必中的單位不會被致盲。",
  "{name} sweeps the whole row.": "{name}橫掃整排。",
  "{name} digs up {card}.": "{name}挖出了{card}。",
  "{name} digs up a card.": "{name}挖出了一張牌。",
- "{name} digs, but finds nothing.": "{name}挖了挖，什麼也沒找到。"
+ "{name} digs, but finds nothing.": "{name}挖了挖，什麼也沒找到。",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "每回合一次，承受近戰攻擊並存活後反擊攻擊者。只有對面沒有敵人時才主動攻擊。"
 }

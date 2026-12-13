@@ -5540,12 +5540,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "Jouée, piochez une carte Fossile dans votre deck (sinon, une carte au hasard de votre défausse).",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "Jouée, piochez {n} cartes Fossile dans votre deck (sinon, des cartes au hasard de votre défausse).",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "Un Fossile est une carte avec l’étiquette Fossile. Main pleine, un Fossile pioché est brûlé contre 1 Bois.",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "Une fois par manche, riposte contre un attaquant au corps à corps qu’elle survit. N’attaque d’elle-même que si aucun ennemi ne lui fait face.",
  "Its hits Blind the target for a round (it misses half its swings).": "Ses coups aveuglent la cible pendant une manche (elle rate la moitié de ses coups).",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "Ses coups aveuglent la cible pendant {n} manches (elle rate la moitié de ses coups).",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "Les unités avec Sens aiguisé, Écholocation ou Coup sûr ne peuvent pas être aveuglées.",
  "{name} sweeps the whole row.": "{name} balaie toute la rangée.",
  "{name} digs up {card}.": "{name} déterre {card}.",
  "{name} digs up a card.": "{name} déterre une carte.",
- "{name} digs, but finds nothing.": "{name} creuse, mais ne trouve rien."
+ "{name} digs, but finds nothing.": "{name} creuse, mais ne trouve rien.",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "Une fois par manche, riposte à un attaquant au corps à corps qu’elle survit. N’attaque seule que sans ennemi en face."
 }

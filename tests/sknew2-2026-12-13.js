@@ -109,7 +109,7 @@ const NAMES = {wet:'Wet', sweepWide:'Sweep', excavate:'Excavate', unearth:'Unear
     'ui.sk-counterattack', 'ui.skn-blind', 'ui.sk-blind-1', 'ui.sk-blind', 'ui.sk-blind-codex', 'ui.skn-fragile', 'ui.skn-frail', 'ui.sknew2-log-sweep', 'ui.sknew2-log-excavate', 'ui.sknew2-log-excavate-foe', 'ui.sknew2-log-excavate-none'];
   KEYS.forEach(k=>{ const m = texts.match(new RegExp('"' + k.replace(/[.]/g, '\\.') + '": "((?:[^"\\\\]|\\\\.)*)"')); ok(!!m, 'TX ' + k); if(!m) return; const en = JSON.parse('"' + m[1] + '"').replace(/^[^\w{(]+/u, '');
     LANGS.forEach(l=> ok(packs[l][en] && (packs[l][en] !== en || ['Sweep', 'Fragile'].includes(en)) && (en.match(/\{\w+\}/g) || []).every(p=> packs[l][en].includes(p)), `8. ${l}: ${k}`)); });
-  ok(/"ui\.sk-counterattack": "Once a round, strikes back at a melee attacker/.test(texts) && /"ui\.sk-excavate-1": "When played, draw a Fossil card/.test(texts), '8. Counterattack and Excavate read their new rules');
+  ok(/"ui\.sk-counterattack": "Once a round, hits back a melee attacker/.test(texts) && /"ui\.sk-excavate-1": "When played, draw a Fossil card/.test(texts), '8. Counterattack and Excavate read their new rules');
   ok(/## [^\n]*Package SKNEW2/.test(rd('docs/CHANGELOG.md')), '8. CHANGELOG entry'); }
 
 // ================= 9. browser (admin): the Codex lists all thirteen under their names =================

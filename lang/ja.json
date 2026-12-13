@@ -5540,12 +5540,12 @@
  "When played, draw a Fossil card from your deck (if none, a random card from your discard).": "プレイ時、デッキから化石カードを1枚引く（なければ捨て札からランダムに1枚）。",
  "When played, draw {n} Fossil cards from your deck (if none, random cards from your discard).": "プレイ時、デッキから化石カードを{n}枚引く（なければ捨て札からランダムに）。",
  "A Fossil is a card with the Fossil tag. With a full hand, a drawn Fossil is burnt for 1 Lumber.": "化石とは化石タグを持つカード。手札が満杯なら、引いた化石は燃やして木材1になる。",
- "Once a round, strikes back at a melee attacker it survives. Swings on its own only if no enemy faces it.": "1ラウンドに1回、近接攻撃を受けて生き残ると攻撃者に反撃する。正面に敵がいないときだけ自分から攻撃する。",
  "Its hits Blind the target for a round (it misses half its swings).": "その攻撃は対象を1ラウンド暗闇にする（攻撃の半分が外れる）。",
  "Its hits Blind the target for {n} rounds (it misses half its swings).": "その攻撃は対象を{n}ラウンド暗闇にする（攻撃の半分が外れる）。",
  "Units with Keen Sense, Echolocation or True Strike can't be Blinded.": "鋭い感覚・エコーロケーション・必中を持つユニットは暗闇にならない。",
  "{name} sweeps the whole row.": "{name}が列全体をなぎ払う。",
  "{name} digs up {card}.": "{name}が{card}を掘り出す。",
  "{name} digs up a card.": "{name}がカードを1枚掘り出す。",
- "{name} digs, but finds nothing.": "{name}は掘ったが何も見つからない。"
+ "{name} digs, but finds nothing.": "{name}は掘ったが何も見つからない。",
+ "Once a round, hits back a melee attacker it survives. Swings itself only with no enemy facing it.": "1ラウンドに1回、近接攻撃を受けて生き残ると攻撃者に反撃する。正面に敵がいないときだけ自分から攻撃する。"
 }
