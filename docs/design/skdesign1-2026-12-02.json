@@ -1,5 +1,5 @@
 {
- "_about": "SKDESIGN1 (2026-12-02, owner 20:27: \"design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance\"): the CPU deck of every built fight on Maps 0-40 chosen for flavour (fight name, the map's animals, the run's focus skills, the fields). Per fight: theme, leaders, show (the card the fight panel shows), deck, mech (mechanics a player should notice). Checked and written by tools/skdesign1_apply_2026_12_02.js; docs/design/skdesign1-2026-12-02.md is generated from this file.",
+ "_about": "SKDESIGN1 (2026-12-02, owner 20:27: \"design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance\"): the CPU deck of every built fight on Maps 0-40 chosen for flavour (fight name, the map's animals, the run's focus skills, the fields). Per fight: theme, leaders, show (the card the fight panel shows), deck, mech (mechanics a player should notice). Checked and written by tools/skdesign1_apply_2026_12_02.js; docs/design/skdesign1-2026-12-02.md is generated from this file. 2026-12-13 (CONSIST1): the leaders and shows of 30 fights follow the game again after the late-card swaps (each such fight carries a consist1 note).",
  "intro": "# SKDESIGN1: skirmish decks by flavour, Maps 0-40 (2026-12-02)\n\nOwner 2026-12-02 20:27: \"design first, issue to skirmishes first, rebalance later - in a sense flavour first, before balance\". Every built fight on Maps 0-40 (main and side maps; not the tutorial, the endless floors or reserved maps) has a CPU deck chosen for flavour: the fight's name, the map's own animals, the run's focus skills (`MAP_FOCUS_SKILLS`) and its fields (`canonical/map-fields.json`). Deck sizes and fight levels are as they were: balance comes later (no road measure ran).\n\n**Rules kept** (`tests/skir1-2026-11-11.js`, checked by `tools/skdesign1_apply_2026_12_02.js check`): cards from the fight's own pool, copy caps, K14, 5-6 different cards a skirmish and 5-7 an elite or boss, first-clear cards kept, a card in at most half a map's fights, two-card families apart, the map's mix. **Leaders:** none on Map 0-1 skirmishes (SK); from Map 2 every skirmish names one leader that fits its name and is not also in its deck (owner 12-01 22:43, SKLEAD1: a non-natural leader shows \"Skirmish Leader\"); an elite or boss leads with its named unit, which also sits in its deck when it can be dealt (LEAD; the boss's copies take BOSSLVL1's level step); a named unit on no list (out of play) leads from reserve only. **The boss unit** appears in none of its map's other fights (owner 12-01 00:13).\n\nMany leaders are cards from outside the map's list (any card may lead): the named animal where the list has none (Stable Colt for Colt Meadow, Moray Ambusher for Moray Ambush, Marsh-gas Toad for Toad Hollow, Permafrost Mammoth for the Rimeheart Mammoth, Obsidian Lich for the Lich's Kiln). Natural leaders lead their own fights where the game has them: the Thistle Baron, the Old Shell, Old Snapjaw, the Drowned Matriarch, the Pride Queen, the Wolfsbane Alpha, the Echo Matriarch. A reward card plays only in the fight that gives it (or as an elite's named leader), so most maps lean on their commons.\n\n**Not changed:** the Map 3 faction Ambush (`AMBUSH_DECKS`: each faction's war-band, already themed), deck sizes, fight levels, fields, rewards. **Tests:** `tests/skir1-2026-11-11.js` keeps every deck rule (its 3 old deck-rule failures are fixed); its leader and showcase pins name SKIR1's 11-11 picks, so they fail where this design changed them (reported, not loosened). `tests/lead-2026-10-23.js`'s BAL19-1 line (a skirmish leader from its deck) now reads the owner's SKLEAD1.\n\nEach map below: a note, then fight | theme | leader | deck | mechanics shown | fields.",
  "outro": "## Notes on Maps 21-40 (untuned, not in tests/skir1)\n\n- The use cap (a card in at most half a map's fights) is exceeded on Maps 26-36 where the lists are thin (Quiet Summit, Rimefire Caldera, Eye of the Volcano, The Deep Dark, The Aerie Vault); K14, the pools and first-clear cards hold everywhere.\n- Cliff Ledge's Sky Ambush (Map 26) cannot stay on inside K14: the list holds too few flyers. Three boons were already off before (Second Burrow 12-3, Wild Rage 13-4, Restless Dead 20-4).\n\n## Owner calls (filed in docs/decisions.json)\n\n- **SKDESIGN1-1** Fight names that no animal on the map fits (Raccoon Heist, Frost Vanguard, Sloth Boughs, Reaver's Hollow, The Frost Yeti King, The Blessed Avatar): rename them to their decks, or keep.\n- **SKDESIGN1-2** Strong leaders the flavour picks (the Thistle Baron on Map 1, the Ossuary Lammergeier on 20-A-1, the Stonedrop Vulture as the Roost Mother) and three bosses that lead from reserve (no level step for boss copies): keep for the balance pass, or swap.",
  "maps": {
@@ -144,7 +144,7 @@
     "1-A-1": {
      "theme": "mice and springtails in the clover",
      "leaders": [
-      "field-crow"
+      "jay-pilferer"
      ],
      "show": "field-mouse",
      "deck": {
@@ -154,7 +154,8 @@
       "field-mouse": 1,
       "honey-bee": 1
      },
-     "mech": "Plunder (the mouse, the crow), Swarm"
+     "mech": "Plunder (the mouse, the crow), Swarm",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was field-crow / field-mouse): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "1-A-2": {
      "theme": "flyers on straight lines through the storm; the Rodent King, its reward, rides along",
@@ -243,7 +244,7 @@
     "15-2": {
      "theme": "squires and hounds escort the road",
      "leaders": [
-      "squires-mount"
+      "mallard-marauder"
      ],
      "show": "pronghorn-racer",
      "deck": {
@@ -253,7 +254,8 @@
       "grass-viper": 3,
       "elderhorn-monarch": 2
      },
-     "mech": "Swift strikes first (First Blood), Guardian collies"
+     "mech": "Swift strikes first (First Blood), Guardian collies",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was squires-mount / pronghorn-racer): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "15-3": {
      "theme": "a stoat's ambush in the tall grass",
@@ -421,7 +423,7 @@
     "3-1": {
      "theme": "seabirds nesting on the goats' ledge",
      "leaders": [
-      "mountain-goat-climber"
+      "razorbill"
      ],
      "show": "puffin-diver",
      "deck": {
@@ -432,7 +434,8 @@
       "limpet-clinger": 1,
       "gull-thief": 1
      },
-     "mech": "Swift, Guardian flock; Windy tailwinds for flyers"
+     "mech": "Swift, Guardian flock; Windy tailwinds for flyers",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was mountain-goat-climber / puffin-diver): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "3-2": {
      "theme": "hawks keep watch over the fog",
@@ -499,9 +502,9 @@
     "3-6": {
      "theme": "goats cross the pass under the rockfall",
      "leaders": [
-      "mountain-goat-climber"
+      "razorbill"
      ],
-     "show": "mountain-goat-climber",
+     "show": "razorbill",
      "deck": {
       "mountain-goat-climber": 2,
       "puffin-diver": 4,
@@ -510,7 +513,8 @@
       "cormorant": 3,
       "chipmunk-cavalry": 1
      },
-     "mech": "Evasive and Anchor (the goats), Arrow (hawks); rocks spare the flyers"
+     "mech": "Evasive and Anchor (the goats), Arrow (hawks); rocks spare the flyers",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was mountain-goat-climber / mountain-goat-climber): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "3-7": {
      "theme": "the Gannet Queen's colony in the gale",
@@ -538,7 +542,7 @@
      "leaders": [
       "victoria-regia"
      ],
-     "show": "pond-algae",
+     "show": "water-vole",
      "deck": {
       "pond-algae": 4,
       "grass-snake": 4,
@@ -546,12 +550,13 @@
       "water-shrew": 3,
       "duck-paddler": 1
      },
-     "mech": "Bloom (algae copies), Venomous"
+     "mech": "Bloom (algae copies), Venomous",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was victoria-regia / pond-algae): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "2-A-2": {
      "theme": "the mallard's row past the beavers' dam",
      "leaders": [
-      "mallard-marauder"
+      "duck-paddler"
      ],
      "show": "beaver-lumberjack",
      "deck": {
@@ -562,7 +567,8 @@
       "water-shrew": 2,
       "duck-paddler": 1
      },
-     "mech": "Delivery (lumberjacks, the engineer), Venomous shrews"
+     "mech": "Delivery (lumberjacks, the engineer), Venomous shrews",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was mallard-marauder / beaver-lumberjack): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "2-A-3": {
      "theme": "beavers build the dam in the fog",
@@ -665,7 +671,7 @@
     "5-2": {
      "theme": "the toads' hollow in the fog",
      "leaders": [
-      "marsh-gas-toad"
+      "lotus-frog"
      ],
      "show": "crocodile-ambusher",
      "deck": {
@@ -676,7 +682,8 @@
       "muskrat-reedgatherer": 1,
       "marsh-mallow-hare": 1
      },
-     "mech": "Leech, Constrict and Bleed (crocodiles)"
+     "mech": "Leech, Constrict and Bleed (crocodiles)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was marsh-gas-toad / crocodile-ambusher): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "5-3": {
      "theme": "venom among the cypress roots and black caimans",
@@ -696,7 +703,7 @@
     "5-4": {
      "theme": "snappers in the tidal reeds",
      "leaders": [
-      "box-turtle"
+      "nutria-reedcutter"
      ],
      "show": "swamp-alligator",
      "deck": {
@@ -707,7 +714,8 @@
       "mudflat-godwit": 2,
       "muskrat-reedgatherer": 1
      },
-     "mech": "Intimidate and Bleed (gators)"
+     "mech": "Intimidate and Bleed (gators)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was box-turtle / swamp-alligator): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "5-5": {
      "theme": "gators slide in",
@@ -727,9 +735,9 @@
     "5-6": {
      "theme": "the bog behemoth wallows",
      "leaders": [
-      "bog-behemoth"
+      "cottonmouth-matriarch"
      ],
-     "show": "bog-behemoth",
+     "show": "cottonmouth-matriarch",
      "deck": {
       "bog-behemoth": 2,
       "mudpuppy": 4,
@@ -739,7 +747,8 @@
       "cottonmouth-matriarch": 2,
       "muskrat-reedgatherer": 1
      },
-     "mech": "Taunt and Guardian (the behemoth), Cure and Regeneration"
+     "mech": "Taunt and Guardian (the behemoth), Cure and Regeneration",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was bog-behemoth / bog-behemoth): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "5-7": {
      "theme": "Old Snapjaw's court in the fever",
@@ -1041,7 +1050,7 @@
     "12-4": {
      "theme": "spiders and ladybirds under the thornvine arch",
      "leaders": [
-      "strangler-vine"
+      "briarback-hedgehog"
      ],
      "show": "gallery-orb-weaver",
      "deck": {
@@ -1051,7 +1060,8 @@
       "clover-butterfly": 3,
       "bison-bulldozer": 3
      },
-     "mech": "Poison Barbs, Web"
+     "mech": "Poison Barbs, Web",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was strangler-vine / gallery-orb-weaver): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "12-5": {
      "theme": "the quillbacks hold the gate",
@@ -1156,7 +1166,7 @@
     "13-4": {
      "theme": "boars and devils wallow in the rain",
      "leaders": [
-      "berserker-boar"
+      "grizzly-vanguard"
      ],
      "show": "roosevelt-elk",
      "deck": {
@@ -1166,7 +1176,8 @@
       "feral-tomcat": 4,
       "anhinga-spearbird": 4
      },
-     "mech": "Carrion (devils), Twin Strike (grizzlies)"
+     "mech": "Carrion (devils), Twin Strike (grizzlies)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was berserker-boar / roosevelt-elk): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "13-5": {
      "theme": "the badgers' setts",
@@ -1218,9 +1229,9 @@
     "13-8": {
      "theme": "the great stag lords it in the redwood fog",
      "leaders": [
-      "elderhorn-monarch"
+      "roosevelt-elk"
      ],
-     "show": "elderhorn-monarch",
+     "show": "roosevelt-elk",
      "deck": {
       "elderhorn-monarch": 2,
       "owl-nightwatch": 4,
@@ -1229,7 +1240,8 @@
       "pine-marten": 3,
       "beaver-feller": 3
      },
-     "mech": "Cleave and Guardian (the Stag-Lord), Stealth owls, Pierce, Carnage (the raven)"
+     "mech": "Cleave and Guardian (the Stag-Lord), Stealth owls, Pierce, Carnage (the raven)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was elderhorn-monarch / elderhorn-monarch): a card first obtainable after the map left the fight (docs/design/consist1/)"
     }
    }
   },
@@ -1426,7 +1438,7 @@
      "leaders": [
       "lionfish"
      ],
-     "show": "shoal-shark",
+     "show": "nurse-shark",
      "deck": {
       "muskrat-lodgekeeper": 3,
       "clownfish-scout": 3,
@@ -1434,7 +1446,8 @@
       "conger-eel": 2,
       "pond-algae": 2
      },
-     "mech": "Delivery (the lodgekeeper), Poison Barbs"
+     "mech": "Delivery (the lodgekeeper), Poison Barbs",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was lionfish / shoal-shark): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "4-2": {
      "theme": "a ring of claws and tentacles",
@@ -1649,9 +1662,9 @@
     "10-9": {
      "theme": "the Orca Vanguard King's pod",
      "leaders": [
-      "orca-vanguard"
+      "kraken-spawnling"
      ],
-     "show": "orca-vanguard",
+     "show": "kraken-spawnling",
      "deck": {
       "orca-vanguard": 3,
       "reef-shark": 4,
@@ -1661,7 +1674,8 @@
       "moon-jelly": 2,
       "giant-clam": 1
      },
-     "mech": "Wave and Pack (the orcas), Fork (the giant octopus); two units washed a round"
+     "mech": "Wave and Pack (the orcas), Fork (the giant octopus); two units washed a round",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was orca-vanguard / orca-vanguard): a card first obtainable after the map left the fight (docs/design/consist1/)"
     }
    }
   },
@@ -1773,7 +1787,7 @@
     "14-2": {
      "theme": "hyenas feed on exposed prey",
      "leaders": [
-      "grave-grin-hyena"
+      "dust-hyena"
      ],
      "show": "dust-hyena",
      "deck": {
@@ -1784,7 +1798,8 @@
       "tasmanian-devil": 1,
       "crocodile-ambusher": 1
      },
-     "mech": "Carnage (hyenas) on Exposed prey (cobras), Snipe"
+     "mech": "Carnage (hyenas) on Exposed prey (cobras), Snipe",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was grave-grin-hyena / dust-hyena): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "14-3": {
      "theme": "monkeys pelt you from the canopy",
@@ -1805,7 +1820,7 @@
     "14-4": {
      "theme": "watchers shoot from above",
      "leaders": [
-      "toucan-courier"
+      "hoopoe-herald"
      ],
      "show": "spitting-cobra",
      "deck": {
@@ -1816,7 +1831,8 @@
       "plains-zebra": 1,
       "crocodile-ambusher": 1
      },
-     "mech": "Arrow and Snipe, Expose (the cobra)"
+     "mech": "Arrow and Snipe, Expose (the cobra)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was toucan-courier / spitting-cobra): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "14-5": {
      "theme": "giraffes lead the vanguard",
@@ -1838,7 +1854,7 @@
     "14-6": {
      "theme": "a jaguar runs through the burning grass",
      "leaders": [
-      "inkcoat-jaguar"
+      "tallgrass-serval"
      ],
      "show": "spitting-cobra",
      "deck": {
@@ -1850,7 +1866,8 @@
       "crocodile-ambusher": 1,
       "bramble-sprout": 1
      },
-     "mech": "Snipe and Expose (cobras, hoopoes); the jaguar's Invisible from reserve"
+     "mech": "Snipe and Expose (cobras, hoopoes); the jaguar's Invisible from reserve",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was inkcoat-jaguar / spitting-cobra): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "14-7": {
      "theme": "the cheetah matriarch's hunt",
@@ -1908,7 +1925,7 @@
     "14-A-2": {
      "theme": "dholes hunt under the strangler fig",
      "leaders": [
-      "strangler-fig-sapling"
+      "velvet-worm"
      ],
      "show": "dhole-runner",
      "deck": {
@@ -1919,12 +1936,13 @@
       "hoopoe-herald": 1,
       "mosquito-cloud": 1
      },
-     "mech": "Pack (dholes), Cleave and Guardian (the silverback)"
+     "mech": "Pack (dholes), Cleave and Guardian (the silverback)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was strangler-fig-sapling / dhole-runner): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "14-A-3": {
      "theme": "frogs in the rain",
      "leaders": [
-      "poison-dart-frog"
+      "camouflage-frog"
      ],
      "show": "camouflage-frog",
      "deck": {
@@ -1935,7 +1953,8 @@
       "silverback-brawler": 2,
       "dhole-runner": 2
      },
-     "mech": "Evasive frogs that grow on kills; the Rain heals"
+     "mech": "Evasive frogs that grow on kills; the Rain heals",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was poison-dart-frog / camouflage-frog): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "14-A-4": {
      "theme": "silverbacks drum in the storm",
@@ -1995,7 +2014,7 @@
     "18-2": {
      "theme": "scorpions and antlions on the hot flats",
      "leaders": [
-      "obsidian-scorpion"
+      "caustic-scorpion"
      ],
      "show": "caustic-scorpion",
      "deck": {
@@ -2006,7 +2025,8 @@
       "bison-bulldozer": 1,
       "badger-lumberjack": 1
      },
-     "mech": "Trap (antlions), poison on death (scorpions); Quicksand takes the weak"
+     "mech": "Trap (antlions), poison on death (scorpions); Quicksand takes the weak",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was obsidian-scorpion / caustic-scorpion): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "18-3": {
      "theme": "what the web catches in the sand",
@@ -2043,9 +2063,9 @@
     "18-5": {
      "theme": "scorpions nest in the obsidian",
      "leaders": [
-      "obsidian-scorpion"
+      "caustic-scorpion"
      ],
-     "show": "obsidian-scorpion",
+     "show": "caustic-scorpion",
      "deck": {
       "obsidian-scorpion": 3,
       "nightjar-drifter": 4,
@@ -2054,14 +2074,15 @@
       "armadillo-guard": 4,
       "bison-bulldozer": 1
      },
-     "mech": "Venomous and Armor (the obsidian scorpions), Trap (pits, nightjars), Shield (armadillos)"
+     "mech": "Venomous and Armor (the obsidian scorpions), Trap (pits, nightjars), Shield (armadillos)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was obsidian-scorpion / obsidian-scorpion): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "18-6": {
      "theme": "the komodo's wallow",
      "leaders": [
-      "komodo-warlord"
+      "frillneck-duelist"
      ],
-     "show": "komodo-warlord",
+     "show": "frillneck-duelist",
      "deck": {
       "komodo-warlord": 2,
       "sunbittern-strider": 3,
@@ -2071,7 +2092,8 @@
       "bison-bulldozer": 1,
       "balloon-archer": 1
      },
-     "mech": "Venomous and Gash (the komodo), Expose"
+     "mech": "Venomous and Gash (the komodo), Expose",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was komodo-warlord / komodo-warlord): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "18-7": {
      "theme": "the Sand Widow Queen's pits",
@@ -2144,7 +2166,7 @@
     "18-A-4": {
      "theme": "packrats and lizards in the warrens",
      "leaders": [
-      "meerkat-burrower"
+      "dune-packrat"
      ],
      "show": "dune-packrat",
      "deck": {
@@ -2154,7 +2176,8 @@
       "pale-oryx": 3,
       "caustic-scorpion": 1
      },
-     "mech": "Plunder and Delivery (packrats), Thorns (lizards)"
+     "mech": "Plunder and Delivery (packrats), Thorns (lizards)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was meerkat-burrower / dune-packrat): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "18-A-5": {
      "theme": "vultures follow the caravan road",
@@ -2244,7 +2267,7 @@
     "16-1": {
      "theme": "an ermine follows the snowshoe tracks",
      "leaders": [
-      "snow-ermine"
+      "icefletch-fox"
      ],
      "show": "snowshoe-hare",
      "deck": {
@@ -2255,12 +2278,13 @@
       "farm-dog": 1,
       "raft-spider": 1
      },
-     "mech": "Offspring (hares), Ambush (owls at night)"
+     "mech": "Offspring (hares), Ambush (owls at night)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was snow-ermine / snowshoe-hare): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "16-2": {
      "theme": "crossbills drop the pinecones",
      "leaders": [
-      "pinecone-sapper"
+      "acorn-pelter-squirrel"
      ],
      "show": "pinecone-crossbill",
      "deck": {
@@ -2271,12 +2295,13 @@
       "snowshoe-hare": 3,
       "siege-rhino": 1
      },
-     "mech": "Rend (the halberdier), Arrow (crossbills)"
+     "mech": "Rend (the halberdier), Arrow (crossbills)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was pinecone-sapper / pinecone-crossbill): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "16-3": {
      "theme": "wolves stalk the elk crossing",
      "leaders": [
-      "ur-elk"
+      "woodland-caribou"
      ],
      "show": "woodland-caribou",
      "deck": {
@@ -2287,12 +2312,13 @@
       "cone-cutter-squirrel": 4,
       "farm-dog": 1
      },
-     "mech": "Momentum and Sturdy (caribou), Ambush (owls); Snow Veil"
+     "mech": "Momentum and Sturdy (caribou), Ambush (owls); Snow Veil",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was ur-elk / woodland-caribou): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "16-4": {
      "theme": "a lynx in the long night",
      "leaders": [
-      "snow-leopard"
+      "taiga-lynx"
      ],
      "show": "owl-sentinel",
      "deck": {
@@ -2303,7 +2329,8 @@
       "raft-spider": 1,
       "mallard-halberdier": 1
      },
-     "mech": "Lone Wolf (the lynx), Ambush and Keen Sense at night"
+     "mech": "Lone Wolf (the lynx), Ambush and Keen Sense at night",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was snow-leopard / owl-sentinel): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "16-5": {
      "theme": "the timber wolf pack runs",
@@ -2342,9 +2369,9 @@
     "16-7": {
      "theme": "the Wolfsbane Alpha howls up its pack",
      "leaders": [
-      "wolfsbane-alpha"
+      "timber-wolf-pack"
      ],
-     "show": "wolfsbane-alpha",
+     "show": "timber-wolf-pack",
      "deck": {
       "wolfsbane-alpha": 2,
       "timber-wolf-pack": 4,
@@ -2354,7 +2381,8 @@
       "pinecone-crossbill": 3,
       "farm-dog": 1
      },
-     "mech": "Wound and Bleed (the Alpha), Momentum and Ambush (the pack); Frigid x2"
+     "mech": "Wound and Bleed (the Alpha), Momentum and Ambush (the pack); Frigid x2",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was wolfsbane-alpha / wolfsbane-alpha): a card first obtainable after the map left the fight (docs/design/consist1/)"
     }
    }
   },
@@ -3039,7 +3067,7 @@
     "19-1": {
      "theme": "a berserker's warband",
      "leaders": [
-      "badger-berserker"
+      "honey-badger-fury"
      ],
      "show": "basalt-boar",
      "deck": {
@@ -3050,7 +3078,8 @@
       "armadillo-guard": 1,
       "dune-jackal": 1
      },
-     "mech": "Daunt and Swarm (hornets), Recoil (boars), Delivery (finches)"
+     "mech": "Daunt and Swarm (hornets), Recoil (boars), Delivery (finches)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was badger-berserker / basalt-boar): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "19-2": {
      "theme": "quillbacks line the ash",
@@ -3088,9 +3117,9 @@
     "19-4": {
      "theme": "a secretary bird marks its prey from the ash",
      "leaders": [
-      "secretary-bird-stomper"
+      "chilli-parrot"
      ],
-     "show": "secretary-bird-stomper",
+     "show": "chilli-parrot",
      "deck": {
       "secretary-bird-stomper": 2,
       "woodpecker-finch": 4,
@@ -3100,7 +3129,8 @@
       "dune-jackal": 1,
       "basalt-boar": 2
      },
-     "mech": "Encore (the stomper), Daunt"
+     "mech": "Encore (the stomper), Daunt",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was secretary-bird-stomper / secretary-bird-stomper): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "19-5": {
      "theme": "finches keep the sky-scraper's watch",
@@ -3122,9 +3152,9 @@
     "19-6": {
      "theme": "the wild yak king sweats in the heat",
      "leaders": [
-      "yeti"
+      "glacier-yak"
      ],
-     "show": "yeti",
+     "show": "glacier-yak",
      "deck": {
       "yeti": 2,
       "anvilwhisker-otter": 3,
@@ -3134,7 +3164,8 @@
       "elderhorn-monarch": 1,
       "caldera-snow-leopard": 1
      },
-     "mech": "Daunt and Bulwark (the yak king), Crack, Armourer at Level 4 (the otter, its reward)"
+     "mech": "Daunt and Bulwark (the yak king), Crack, Armourer at Level 4 (the otter, its reward)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was yeti / yeti): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "m3-c1": {
      "theme": "boars and otters at the crossing",
@@ -3671,7 +3702,7 @@
     "8-5": {
      "theme": "the blind things of the sulfur path",
      "leaders": [
-      "sulfur-cinder-moth"
+      "ghost-crayfish"
      ],
      "show": "star-nosed-mole",
      "deck": {
@@ -3681,7 +3712,8 @@
       "gallery-orb-weaver": 3,
       "glow-worm": 1
      },
-     "mech": "Blind units swing double (Blind Fury on purblind moles)"
+     "mech": "Blind units swing double (Blind Fury on purblind moles)",
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was sulfur-cinder-moth / star-nosed-mole): a card first obtainable after the map left the fight (docs/design/consist1/)"
     },
     "8-6": {
      "theme": "orb weavers in the glowworm deep",

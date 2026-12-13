@@ -12742,7 +12742,6 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mi:17-A-2': 'glacier-yak', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mi:17-A-3': 'lemming-swarm', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mv:11-A-3': 'chipmunk-hoarder', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
-  'm9:19-A-2': 'pumice-beetle', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm9:19-A-3': 'lava-lizard', // 2026-12-02 (NEWCARDS4): was smoke-raccoon, off the list (biome swap) 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm9:19-A-4': 'firefly-swarm', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm9:19-A-5': 'ember-centipede', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
@@ -12768,7 +12767,6 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mi:17-A-1': 'badger-berserker', // 2026-12-13 (CONSIST1): was arc-bat, off the map's list (GD-5): the fight's leader, a pack card new on the list
   'm21:21-1': 'mountain-goat-climber', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mtg:25-1': 'swamp-rabbit', // 2026-12-13 (CONSIST1): Map 11 Windfall Orchard 25-1 Clover Path: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mtg:25-2': 'seed-cache-squirrel', // 2026-12-13 (CONSIST1): Map 11 Windfall Orchard 25-2 Nursery Warren: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mtg:25-3': 'stag-knight', // 2026-12-13 (CONSIST1): Map 11 Windfall Orchard 25-3 Fawn Hollow: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mtg:25-4': 'common-wasp', // 2026-12-13 (CONSIST1): Map 11 Windfall Orchard 25-4 Dewfall Meadow: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mfs:61-1': 'bearded-seal', // 2026-12-13 (CONSIST1): Map 22 Frostbitten Shore 61-1 Slush Line: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
@@ -12784,13 +12782,11 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mcq:64-3': 'tithe-collector', // 2026-12-13 (CONSIST1): Map 26 Copper Quarry 64-3 The Assay Office: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mcq:64-5': 'prospector-mole', // 2026-12-13 (CONSIST1): Map 26 Copper Quarry 64-5 Flooded Shaft: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbs:65-1': 'meerkat-sentry', // 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-1 The Picket Line: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mbs:65-2': 'armored-mastiff', // 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-2 Mud Ford: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbs:65-3': 'goose-sentry', // 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-3 Burnt Farmstead: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbs:65-5': 'squires-mount', // 2026-12-13 (CONSIST1): Map 27 The Border Skirmish 65-5 Supply Wagons: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mpc:66-2': 'mud-dauber-wasp', // 2026-12-13 (CONSIST1): Map 28 Painted Canyon 66-2 Ochre Wall: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mpc:66-3': 'himalayan-jumping-spider', // 2026-12-13 (CONSIST1): Map 28 Painted Canyon 66-3 Ledge Path: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mpc:66-4': 'cliff-swallow', // 2026-12-13 (CONSIST1): Map 28 Painted Canyon 66-4 Dry Wash: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mdv:67-1': 'porcupine-roller', // 2026-12-13 (CONSIST1): Map 29 Death Valley 67-1 Salt Flat: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mdv:67-2': 'thorny-devil', // 2026-12-13 (CONSIST1): Map 29 Death Valley 67-2 Cracked Clay: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mdv:67-3': 'tarantula-hawk', // 2026-12-13 (CONSIST1): Map 29 Death Valley 67-3 Ghost Well: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mtr:68-1': 'basalt-boar', // 2026-12-13 (CONSIST1): Map 30 The Tar Pits 68-1 The Black Seep: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
@@ -12806,11 +12802,9 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mkf:70-4': 'river-mink', // 2026-12-13 (CONSIST1): Map 33 Kelp Forest 70-4 The Mimic's Grove: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mdd:28-1': 'leaf-chameleon', // 2026-12-13 (CONSIST1): Map 34 The Jungle 28-1 Amber Light: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mdd:28-2': 'night-monkey-lookout', // 2026-12-13 (CONSIST1): Map 34 The Jungle 28-2 Vine Crossing: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mdd:28-3': 'mirrorhide-mutant', // 2026-12-13 (CONSIST1): Map 34 The Jungle 28-3 The Mimic Bough: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mdd:28-5': 'spectral-tarsier', // 2026-12-13 (CONSIST1): Map 34 The Jungle 28-5 Spider Silk: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'msf:29-1': 'aye-aye-prowler', // 2026-12-13 (CONSIST1): Map 35 The Cenote 29-1 Aerial Roots: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'msf:29-2': 'paper-wasp', // 2026-12-13 (CONSIST1): Map 35 The Cenote 29-2 The Wasp Gallery: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'msf:29-3': 'slow-loris', // 2026-12-13 (CONSIST1): Map 35 The Cenote 29-3 Hollow Trunk: a pack card new on the map's list (GD-5 house pattern of Maps 0-21) (was chained-binturong, first obtainable on a later map)
   'msf:29-5': 'fruit-bat-familiar', // 2026-12-13 (CONSIST1): Map 35 The Cenote 29-5 Moonlit Boughs: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbk:71-1': 'marsh-gas-toad', // 2026-12-13 (CONSIST1): Map 36 The Broken Siege 71-1 The Siege Road: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mbk:71-2': 'chilli-parrot', // 2026-12-13 (CONSIST1): Map 36 The Broken Siege 71-2 Toppled Tower: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
@@ -12819,9 +12813,8 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mfj:72-2': 'glasswing-moth', // 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-2 Cliff Ledge: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mfj:72-3': 'ice-worm', // 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-3 The Narrows: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mfj:72-5': 'frost-hare-sprinter', // 2026-12-13 (CONSIST1): Map 37 The Frozen Fjord 72-5 Whale Song: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'm21:21-3': 'alpine-swift', // 2026-12-13 (CONSIST1): Map 38 The Frozen Crown 21-3 Cloud Ledge: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'm3:m3-c1': 'pinecone-sapper', // 2026-12-13 (CONSIST1): Map 39 Ashen Slopes m3-c1 Ashen X: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mk:9-5': 'ironclaw-fiddler', // 2026-12-13 (CONSIST1): moved from 9-2, which pays its exclusive Archerfish (GD-5: no pack card on top of an exclusive); the Fiddler is in this fight's deck
+  'ml:15-3': 'grass-tick', // 2026-12-13 (CONSIST1): Map 16 The Long Grass 15-3 Stoat Ambush: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
 };
 /* GD5-TABLE-END */
 // 2026-10-23 (package RW3, owner on GD2-4: "A Skirmish must always give either a pack of that 'season', a faction pack or a skirmish exclusive
@@ -12847,7 +12840,6 @@ const SKIRMISH_FIRST_PACKS = {
   'mlb:22-LB-3': {kind:'free', id:'gold'}, // 2026-12-04 (FIXC3): as above
   'mlb:22-LB-4': {kind:'faction', id:'mine'}, // 2026-12-04 (FIXC3): as above
   'mlb:22-LB-5': {kind:'free', id:'gold'}, // 2026-12-04 (FIXC3): as above
-  'm4:8-1': {kind:'free', id:'gold'}, // 2026-12-01 (MAPORDER1-D): no pack card of the list left (RW3 GD2-4)
   'mlb:22-LB-6': {kind:'faction', id:'mine'}, // 2026-12-01 (MAPORDER1-D): no pack card of the list left (RW3 GD2-4)
   'mlb:22-LB-7': {kind:'free', id:'gold'}, // 2026-12-01 (MAPORDER1-D): no pack card of the list left (RW3 GD2-4)
   'mlb:22-LB-8': {kind:'faction', id:'mine'}, // 2026-12-01 (MAPORDER1-D): no pack card of the list left (RW3 GD2-4)

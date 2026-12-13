@@ -1,0 +1,10 @@
+{
+ "_about": "CONSIST1 (2026-12-13) follow-up: the Quarry Mole stays on Caves & Alcoves' list (and the Briar Garden's) as RW3 placed it (tests/rw3 48) and becomes obtainable there: the first-clear card of 8-1 (Roost Flurry), which paid the fallback gold pack; The Long Grass's 15-3 (Stoat Ambush), its old slot, pays the Grass Tick of its deck, a pack card new on the list.",
+ "source": {"quarry-mole": "m4:8-1"},
+ "freePack": {"m4:8-1": null},
+ "firstPack": {"ml:15-3": "grass-tick"},
+ "lists": {
+  "m4": {"add": ["quarry-mole"], "why": "back on Caves & Alcoves' list: 8-1's first-clear card now, so obtainable on Map 9 (RW3 48 placed it here)"},
+  "mh": {"add": ["quarry-mole"], "why": "back on the Briar Garden's list: obtainable from Map 9 now"}
+ }
+}

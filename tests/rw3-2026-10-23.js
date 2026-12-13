@@ -172,13 +172,14 @@ ok(/DROP_CHANCE_CAP/.test(fnSrc('ticketedDungeonDropChance')) && !/DROP_CHANCE_C
   ok(!noExcl.length, `5. every main map has a skirmish-exclusive card (${noExcl.join(', ')})`);
   const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'rw3-first-rewards-2026-10-23.json'), 'utf8'));
   // 2026-11-19 (TESTFIX6): BAL9 (11-02) and DATAFIX (11-18) moved reward slots to cards new on their map; a card they moved says so in its note
-  plan.moves.forEach(x=> ok(defs[x.id] && (JSON.stringify(defs[x.id].source) === JSON.stringify(x.to) || /\(DATAFIX\): source map \S+ \S+ -> |\(MAPORDER1-D\): source map \S+ \S+ -> |\(MAPORDER1-D\): PACKS2 |BAL9 rewards: reward slot \S+ released/.test(defs[x.id].creatorNote || '') /* 2026-12-01 (MAPORDER1-D): CARDMAP1 moved a reward to the map that lists it */), `5. ${x.id} is ${x.node}'s exclusive now (${JSON.stringify(defs[x.id] && defs[x.id].source)})`));
+  plan.moves.forEach(x=> ok(defs[x.id] && (JSON.stringify(defs[x.id].source) === JSON.stringify(x.to) || /\(DATAFIX\): source map \S+ \S+ -> |\(MAPORDER1-D\): source map \S+ \S+ -> |\(MAPORDER1-D\): PACKS2 |BAL9 rewards: reward slot \S+ released|\(CONSIST1\): the first-clear card of /.test(defs[x.id].creatorNote || '') /* 2026-12-13 (CONSIST1): a late card made the reward of its first Maps 0-40 list map, its note says so */ /* 2026-12-01 (MAPORDER1-D): CARDMAP1 moved a reward to the map that lists it */), `5. ${x.id} is ${x.node}'s exclusive now (${JSON.stringify(defs[x.id] && defs[x.id].source)})`));
   const perMap = {}; plan.moves.filter(x=> /GD2-3/.test(x.why)).forEach(x=> perMap[x.map] = (perMap[x.map] || 0) + 1);
   ok(Object.values(perMap).every(n=> n >= 1 && n <= 2), `5. 1-2 cards moved out of the packs on each map that had no exclusive (${JSON.stringify(perMap)})`);
   // 48 (RP3): the Quarry Mole
   const qm = defs['quarry-mole'];
   // 2026-12-01 (MAPORDER1-D, CARDMAP1-3 a): the Quarry Mole (Keen Sense, the Evasive counter) is the Long Grass's 15-3 reward (Map 3), not Caves & Alcoves' 8-1 (now Map 33)
-  ok(qm && qm.source && qm.source.kind === 'map' && qm.source.id === 'ml' && qm.source.node === '15-3', '48. the Quarry Mole is the first-clear card of 15-3 (The Long Grass), not Base');
+  // 2026-12-13 (CONSIST1): its first-clear slot moved to Caves & Alcoves 8-1, the first map whose list holds it (was 15-3, The Long Grass: a Map 9 card players got on Map 16)
+  ok(qm && qm.source && qm.source.kind === 'map' && qm.source.id === 'm4' && qm.source.node === '8-1', '48. the Quarry Mole is the first-clear card of 8-1 (Caves & Alcoves), not Base');
   ok(pools.m4.cards.includes('quarry-mole') && !pools.mf.cards.includes('quarry-mole'), '48. it moved from Thistlewood\'s pool to Caves & Alcoves\'');
   const m4 = G.CONQUEST_MAPS.find(m=> m.id === 'm4'), n81 = m4.nodes.find(n=> n.key === '8-1'), mf = G.CONQUEST_MAPS.find(m=> m.id === 'mf');
   // 2026-12-03 (TESTFIX24): SKDESIGN1 (owner 12-02 20:27, flavour first) re-carded 8-1 (Roost Flurry: bats and cave cards; its dated comment): it no longer fields the mole
