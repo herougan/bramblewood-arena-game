@@ -656,6 +656,7 @@ const ENG36_STATUS = {
 };
 ACTION_KEYS.push('grantFastForward');
 ACTION_KEYS.push('forage');
+ACTION_KEYS.push('layTile');
 ACTION_KEYS.push('grantShield');
 function makeSimEngine(CARD_DEFS, rnd, opts){
   if(SKILL_PARAMS_LIB && CARD_DEFS) SKILL_PARAMS_LIB.expandDefsInPlace(CARD_DEFS);
@@ -1763,6 +1764,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function fogMiss(attCard){
     if(!field || field.id!=='fog' || !attCard) return false;
     const d = CARD_DEFS[attCard.defId]; if(d && d.effects && d.effects.flying) return false;
+    if(tileN(ownerPidOfCard(attCard), attCard, 'highGround')) return false;
     return rnd() < (Number(rules.fogOdds) > 0 ? Math.min(100, Number(rules.fogOdds)) / 100 : 1/3);
   }
   let curPlayers = null;
@@ -2489,6 +2491,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     c.inBloom = false;
     if(e.bloomWhen && typeof e.bloomWhen === 'object'){ const b = bloomStateOf(e.bloomWhen); if(b.on){ c.inBloom = true; a += b.atk; h += b.hp; if(b.grant) addGrant(b.grant); } }
     if(c.boon === 'risingTide' && tideRising()){ addGrant({quick:true}); a += 1; }
+    { const tg = tileGrantOf(c, pid); if(tg){ const g = {}; Object.keys(tg).forEach(k=>{ if(tg[k] || e[k] || (grant && grant[k])) g[k] = tg[k]; }); if(Object.keys(g).length) grant = Object.assign(grant || {}, g); } }
     return [a, h, grant];
   }
   const BLOOM_CONDS = ['tide', 'ebb', 'night', 'day', 'twilight', 'wind', 'wet', 'dark', 'heat', 'frost', 'fullmoon', 'rain', 'sunny'];
@@ -3751,7 +3754,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     ['left','center','right'].forEach(s=> opponent.row[s].forEach(c=>{
       if(c.hp>0 && c.chained) maybeBreakChain(players, sideOf, otherId(playerId), c, stats, events, {kind:'enemySpawn'});
     }));
-    springHazards(players, sideOf, playerId, boardCard, stats, events);
     springAmbush(players, sideOf, playerId, boardCard, stats, events);
     settleArrivalDeaths(players, sideOf, stats, events);
     readyOnArrival(players, sideOf, playerId, boardCard, stats, events);
@@ -3780,7 +3782,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     ['left','center','right'].forEach(s=> opponent.row[s].forEach(c=>{
       if(c.hp>0 && c.chained) maybeBreakChain(players, sideOf, otherId(playerId), c, stats, events, {kind:'enemySpawn'});
     }));
-    springHazards(players, sideOf, playerId, boardCard, stats, events);
     springAmbush(players, sideOf, playerId, boardCard, stats, events);
     settleArrivalDeaths(players, sideOf, stats, events);
     readyOnArrival(players, sideOf, playerId, boardCard, stats, events);
@@ -4116,7 +4117,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     ['left','center','right'].forEach(s=> opp.row[s].forEach(c=>{
       if(c.hp>0 && c.chained) maybeBreakChain(players, sideOf, otherId(playerId), c, stats, events, {kind:'enemySpawn'});
     }));
-    springHazards(players, sideOf, playerId, boardCard, stats, events);
     springAmbush(players, sideOf, playerId, boardCard, stats, events);
     settleArrivalDeaths(players, sideOf, stats, events);
     readyOnArrival(players, sideOf, playerId, boardCard, stats, events);
@@ -4126,6 +4126,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function fireDamageAction(players, sideOf, ownerId, attDefId, amount, dmgType, target, stats, events, killCredit, attUid, shot, armored){
     const e40Arrow = eng40ArrowNow; eng40ArrowNow = false;
     if(shot && e40Arrow && attUid != null && typeof amount === 'number' && amount > 0) amount += eng34FletchOf(players[ownerId]);
+    if(shot && attUid != null && typeof amount === 'number' && amount > 0 && players[ownerId]){ const hg = allBoardCards(players[ownerId]).find(x=> x && x.uid === attUid); if(hg) amount += tileN(ownerId, hg, 'highGround'); }
     const inspA = (shot && inspMover && attUid != null && attUid === inspMover.uid && typeof amount === 'number' && amount > 0) ? (inspMover.inspired||0) : 0; if(inspA > 0) amount += inspA;
     if(shot && target && target.kind === 'card' && target.card){ const rf = reflectShotOf(players, sideOf, ownerId, target.card, events);
       if(rf) return fireDamageAction(players, sideOf, rf.pid, rf.src.defId, amount, dmgType, rf.target, stats, events, killCredit, rf.src.uid, false, armored); }
@@ -4181,34 +4182,49 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function trueSightOf(viewer){ if(!viewer) return false; const d = typeof viewer === 'string' ? CARD_DEFS[viewer] : CARD_DEFS[viewer.defId]; return !!(d && d.effects && d.effects.keenEye); }
   function preyAlert(c){ if(!c || !effectsOf(c).prey || !curPlayers) return false; const foe = curPlayers[otherId(ownerPidOfCard(c))];
     return !!foe && allBoardCards(foe).some(x=> x && !x.gap && x.hp > 0 && effectsOf(x).predator); }
-  const hazards = {};
-  function getHazards(){ const o = {}; Object.keys(hazards).forEach(k=> o[k] = Object.assign({}, hazards[k])); return o; }
-  function layHazard(pid, slot, kind, n, src, sideOf, events){
-    if(!slotMode || !Number.isInteger(slot) || !(n > 0)) return false;
-    const k = pid + ':s' + slot, h = hazards[k] || (hazards[k] = {}); h[kind] = Math.max(h[kind]||0, n);
-    if(recordEvents && events) events.push({type:'hazardSet', kind, n, pid, slot, side:sideOf(pid), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null});
-    return true;
-  }
-  function springHazards(players, sideOf, pid, card, stats, events){
-    if(!slotMode || !card || !Number.isInteger(card.slot) || !(card.hp > 0)) return;
-    const k = pid + ':s' + card.slot, h = hazards[k]; if(!h) return; delete hazards[k];
-    [['trap', 'physical'], ['scorch', 'heat']].forEach(([kind, dt])=>{ if(!(h[kind] > 0) || !(card.hp > 0)) return;
-      const dmg = damageCardFlat(card, h[kind], dt); ensureStat(stats, sideOf(pid), card.defId).taken += dmg;
-      if(recordEvents && events) events.push({type:'hazardSprung', kind, side:sideOf(pid), pid, slot:card.slot, uid:card.uid, defId:card.defId, dmg, dmgType:dt, mods:dnModsFor(card.uid)}); });
-    if(!(card.hp > 0)) removeDeadCards(players, sideOf, {}, stats, events);
-  }
-  const EQ_DEF = {equipTurns:1, weaponMaster:1, weaponMasterStats:1, pry:1, hazardRounds:3, ice:1, lava:2, poison:1, gas:1, rubble:1, iceEdge:6, iceChain:6};
-  const EQ_KINDS = ['ice', 'lava', 'poison', 'gas', 'rubble'];
+  function getHazards(){ const o = {}; Object.keys(floors).forEach(k=>{ const f = floors[k]; if(!f.once) return; const h = o[k] || (o[k] = {}); h[f.kind] = f.n; if(f.hidden) h.hiddenBy = f.by; }); return o; }
+  const EQ_DEF = {equipTurns:1, weaponMaster:1, weaponMasterStats:1, pry:1, hazardRounds:3, ice:1, lava:2, poison:1, gas:1, rubble:1, iceEdge:6, iceChain:6,
+    trap:W2_DEF.trap, scorch:W2_DEF.slashBurn, deepWater:1, mud:1, highGround:1, spores:1, camouflage:1, stage:1  };
+  const TILE_KINDS = {
+    ice: {}, rubble: {target:'enemyEmpty'}, lava: {trigs:[{on:'onRoundStart', do:'damage', dmgType:'heat'}]},
+    poison: {trigs:[{on:'onEnterSlot', do:'poison'}, {on:'onRoundStart', do:'poison'}]}, gas: {flyers:true, trigs:[{on:'onRoundStart', do:'poison'}]},
+    trap: {once:true, flyers:true, trigs:[{on:'onEnterSlot', do:'damage', dmgType:'physical'}]}, scorch: {once:true, flyers:true, trigs:[{on:'onEnterSlot', do:'damage', dmgType:'heat'}]},
+    deepWater: {trigs:[{on:'onEnterSlot', do:'status', status:'wet'}, {on:'onRoundStart', do:'damage', dmgType:'water', notTide:true}]},
+    mud: {trigs:[{on:'onEnterSlot', do:'wait'}], grant:{quick:false, swift:false, pounce:false}},
+    highGround: {flyers:true}, spores: {flyers:true, wind:true, trigs:[{on:'onEnterSlot', do:'status', status:'confused'}, {on:'onRoundStart', do:'status', status:'confused'}]},
+    camouflage: {flyers:true, grant:{stealth:true}}, stage: {flyers:true, grant:{encore:true}}};
+  const TILE_ALIAS = {hotCoal:'lava', poisonPool:'poison', confusionSpores:'spores'};
+  const tileKind = k=> TILE_ALIAS[k] || k;
+  const EQ_KINDS = Object.keys(TILE_KINDS);
   const eqN = (v, d)=> v === true || v == null ? d : Math.max(0, Number(v) || 0);
   const floors = {};
   function getFloors(){ const o = {}; Object.keys(floors).forEach(k=> o[k] = Object.assign({}, floors[k])); return o; }
   function floorAt(pid, slot){ return floors[pid + ':s' + slot] || null; }
   function isEquipDef(d){ return !!(d && d.cardType === 'equipment'); }
   function isHazardDef(d){ return !!(d && (d.cardType === 'hazard' || (d.cardType === 'spell' && d.hazard))); }
-  function hazardOf(d){ const h = (d && d.hazard) || {}, kind = EQ_KINDS.includes(h.kind) ? h.kind : 'rubble', n = eqN(h.n, EQ_DEF[kind]);
-    const trigs = Array.isArray(h.triggers) ? h.triggers.filter(t=> t && t.on && t.do).map(t=> Object.assign({who:'self'}, t, {amount: eqN(t.amount, n)})) : (EQ_HZ_TRIGS[kind] || []).map(t=> Object.assign({who:'self', amount:n}, t));
-    return {kind, n, rounds: Math.max(1, Math.round(eqN(h.rounds, EQ_DEF.hazardRounds)) || 1), target: h.target || (kind === 'rubble' ? 'enemyEmpty' : 'any'), triggers: trigs, flyers: h.flyers != null ? !!h.flyers : kind === 'gas'}; }
-  const EQ_HZ_TRIGS = {lava:[{on:'onRoundStart', do:'damage', dmgType:'heat'}], poison:[{on:'onEnterSlot', do:'poison'}, {on:'onRoundStart', do:'poison'}], gas:[{on:'onRoundStart', do:'poison'}]};
+  function hazardOf(d){ const h = (d && d.hazard) || {}, k0 = tileKind(h.kind), kind = TILE_KINDS[k0] ? k0 : 'rubble', row = TILE_KINDS[kind], n = eqN(h.n, EQ_DEF[kind]);
+    const trigs = Array.isArray(h.triggers) ? h.triggers.filter(t=> t && t.on && t.do).map(t=> Object.assign({who:'self'}, t, {amount: eqN(t.amount, n)})) : (row.trigs || []).map(t=> Object.assign({who:'self', amount:n}, t));
+    return {kind, n, rounds: Math.max(1, Math.round(eqN(h.rounds, EQ_DEF.hazardRounds)) || 1), target: h.target || row.target || 'any', triggers: trigs, flyers: h.flyers != null ? !!h.flyers : !!row.flyers}; }
+  function layTile(pid, slot, kind, n, src, sideOf, events, o){
+    o = o || {}; kind = tileKind(kind); const row = TILE_KINDS[kind];
+    if(!slotMode || !row || !Number.isInteger(slot) || !(pid === 1 || pid === 2)) return false;
+    n = eqN(n, EQ_DEF[kind]); if(!(n > 0)) return false;
+    const by = o.by != null ? o.by : src ? ownerPidOfCard(src) : otherId(pid), once = !!row.once, k = pid + ':s' + slot, old = floors[k];
+    let rounds = o.rounds === null || (once && o.rounds === undefined) ? null : Math.max(1, Math.round(eqN(o.rounds, EQ_DEF.hazardRounds)) || 1);
+    if(old && old.kind === kind){ n = Math.max(old.n, n); rounds = old.rounds == null || rounds == null ? null : Math.max(old.rounds, rounds); }
+    const f = floors[k] = {kind, n, rounds, by, defId: o.defId || (src ? src.defId : null)};
+    if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true;
+    if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
+      : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined});
+    return true;
+  }
+  function tileUnder(pid, c){ if(!slotMode || !c || !Number.isInteger(c.slot)) return null; const f = floorAt(pid, c.slot); return f && !floorImmune(c, f) ? f : null; }
+  function tileGrantOf(c, pid){ const f = tileUnder(pid, c), g = f && TILE_KINDS[f.kind] && TILE_KINDS[f.kind].grant; return g && !(f.kind === 'camouflage' && c._camoSpent) ? g : null; }
+  function tileN(pid, c, kind){ const f = tileUnder(pid, c); return f && f.kind === kind ? f.n : 0; }
+  function tileStatus(c, st, n){
+    if(st === 'wet'){ if(c.water > 0 || c.cageOf || relictOf(c) || !eng36Lands(c, 'soak')) return false; c.water = 1; if(c.burn > 0) c.burn = 0; return true; }
+    if(st === 'confused'){ if(!eng36Lands(c, 'confuse')) return false; c.confused = Math.max(c.confused || 0, n); return true; }
+    return false; }
   function eqTamperProof(defId){ const d = CARD_DEFS[defId]; return !!(d && d.equip && d.equip.tamperProof); }
   function equipTurnsOf(d){ const e = (d && d.equip) || {}; return Math.max(0, Math.round(eqN(e.turns, EQ_DEF.equipTurns))); }
   function eqSlotsOf(pl){ return pl ? (pl.eqSlots || (pl.eqSlots = {})) : {}; }
@@ -4273,24 +4289,29 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const floorImmune = (c, f)=> f && f.flyers ? false : (isFlyingCard(c) || climbs(c));
   function floorTrigs(players, sideOf, pid, f, c, hook, stats, events){
     if(!f || !c || !(c.hp > 0) || floorImmune(c, f)) return;
-    (f.triggers || []).filter(t=> t.on === hook).forEach(t=>{ if(!(c.hp > 0)) return; const n = eqN(t.amount, f.n); if(!(n > 0)) return;
+    (f.triggers || (TILE_KINDS[f.kind] || {}).trigs || []).filter(t=> t.on === hook).forEach(t=>{ if(!(c.hp > 0) || (t.notTide && isTide(c))) return; const n = eqN(t.amount, f.n); if(!(n > 0)) return;
       const ev = {type:'floorTick', kind:f.kind, hook, side:sideOf(pid), pid, slot:c.slot, uid:c.uid, defId:c.defId, action:t.do};
       if(t.do === 'damage'){ ev.dmg = damageCardFlat(c, n, t.dmgType || 'physical'); ev.dmgType = t.dmgType || 'physical'; ev.mods = dnModsFor(c.uid);   ensureStat(stats, sideOf(pid), c.defId).taken += ev.dmg; }
       else if(t.do === 'poison'){ ev.poison = addPoison(c, n); if(!(ev.poison > 0)) return; }
       else if(t.do === 'bleed'){ if(isGhost(c)) return; c.bleed = (c.bleed || 0) + n; ev.bleed = n; }
+      else if(t.do === 'status'){ if(!tileStatus(c, t.status, n)) return; ev.status = t.status; ev.n = n; }
+      else if(t.do === 'wait'){ c.wait = (c.wait || 0) + n; ev.wait = n; }
       else return;
-      if(recordEvents && events) events.push(ev); });
+      if(recordEvents && events) events.push(f.once ? Object.assign({}, ev, {type:'hazardSprung', mods: dnModsFor(c.uid)}) : ev); });
   }
   function floorScan(players, sideOf, stats, events){
-    let list = slotEntries(players, '_eqAt');
+    let list = slotEntries(players, '_eqAt'), grants = false, died = false;
     for(let pass = 0; pass < EQ_DEF.iceChain && list.length; pass++){
       const next = [];
       for(const en of list){ const c = en.card, pl = players[en.pid]; if(!(c.hp > 0) || c.slot !== en.to) continue;
         runCustomTriggers(players, sideOf, en.pid, c, CARD_DEFS[c.defId], 'onEnterSlot', stats || {}, events, {movedCard: c, enteredSlot: en.to, fresh: en.fresh});
         const lone = loneEquipAt(pl, en.to);
         if(lone && eqCarrier(c)){ delete pl.eqSlots[en.to]; eqMeet(players, sideOf, en.pid, c, lone.defId, events, 'pickup', lone.dur, lone.lives); }
+        c._camoSpent = false;
+        if(!grants && [en.from, en.to].some(s=> Number.isInteger(s) && (TILE_KINDS[(floorAt(en.pid, s) || {}).kind] || {}).grant)) grants = true;
         const f = floorAt(en.pid, en.to); if(!f) continue;
-        floorTrigs(players, sideOf, en.pid, f, c, 'onEnterSlot', stats, events);
+        floorTrigs(players, sideOf, en.pid, f, c, 'onEnterSlot', stats, events); if(!(c.hp > 0)) died = true;
+        if(f.once && floors[en.pid + ':s' + en.to] === f) delete floors[en.pid + ':s' + en.to];
         if(f.kind === 'ice' && c.hp > 0 && !floorImmune(c, f) && !stuckFast(c, sideOf(en.pid), 'slide', events) && !c.cageOf){
           const live = new Set(allBoardCards(pl).filter(x=> x && x !== c && !x.gap && x.hp > 0).flatMap(unitSlots));
           const free = d=> Math.abs(en.to + d) <= EQ_DEF.iceEdge && !live.has(en.to + d);
@@ -4302,6 +4323,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
             next.push({pid:en.pid, card:c, from:s0, to:c.slot, fresh:false}); } } }
       list = next;
     }
+    if(died) removeDeadCards(players, sideOf, {}, stats || {}, events);
+    if(grants){ try{ syncPhaseStats(players, sideOf, events); }catch(e){} }
   }
   function eqRoundStart(players, round, sideOf, stats, events){
     [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl) return;
@@ -4309,8 +4332,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!slotMode) return;
     let hurt = false;
     Object.keys(floors).forEach(k=>{ const f = floors[k], pid = Number(k.split(':')[0]), slot = Number(k.split(':s')[1]), pl = players[pid]; if(!pl) return;
+      if(windNow && (TILE_KINDS[f.kind] || {}).wind){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot, why:'wind'}); return; }
       const c = allLive(pl).find(x=> x.slot === slot);
       if(c){ floorTrigs(players, sideOf, pid, f, c, 'onRoundStart', stats, events); hurt = hurt || !(c.hp > 0); }
+      if(f.rounds == null) return;
       f.rounds -= 1;
       if(f.rounds <= 0){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot}); } });
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events);
@@ -4334,8 +4359,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     pl.hand.splice(pl.hand.findIndex(x=> x.uid === handUid), 1);
     pl.lumber -= costOfCard(h.defId); payOreCosts(pl, h.defId); markPlayed(pl); pl.cardsPlayedEver = (pl.cardsPlayedEver || 0) + 1;
     pl.graveyard.push({defId:h.defId}); ensureStat(stats, sideOf(pid), h.defId).played++;
-    floors[tpid + ':s' + slot] = {kind:hz.kind, n:hz.n, rounds:hz.rounds, by:pid, defId:h.defId, triggers:hz.triggers, flyers:hz.flyers};
-    if(recordEvents && events) events.push({type:'floorSet', kind:hz.kind, n:hz.n, rounds:hz.rounds, side:sideOf(pid), targetSide:sideOf(tpid), pid:tpid, slot, defId:h.defId});
+    layTile(tpid, slot, hz.kind, hz.n, null, sideOf, events, {by:pid, rounds:hz.rounds, triggers:hz.triggers, flyers:hz.flyers, defId:h.defId});
     return true;
   }
   function eqArrowBonus(pl){ if(!pl) return 0; let n = 0; allLive(pl).forEach(c=>{ const e = effectsOf(c); if(e.weaponMaster && !c.cageOf) n += eqN(e.weaponMaster, EQ_DEF.weaponMaster); }); return n; }
@@ -4377,7 +4401,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return {pid:foeId, slot:open[0], score: 2.5};
   }
   function aiHazardWorth(players, aiId, defId){ const p = aiHazardPick(players, aiId, defId); return p ? p.score : -99; }
-  const EQ_API = {getFloors, floorAt, equipSlotsFor, placeEquipment, hazardTargets, placeHazard, hazardOf, slotEntries, floorScan, eqArrowBonus, aiHazardPick, EQ_DEF, loneEquipAt,
+  const EQ_API = {layTile, TILE_KINDS, TILE_ALIAS, tileGrantOf  , getFloors, floorAt, equipSlotsFor, placeEquipment, hazardTargets, placeHazard, hazardOf, slotEntries, floorScan, eqArrowBonus, aiHazardPick, EQ_DEF, loneEquipAt,
     get EQ2_DEF(){ return EQ2_DEF; }, eqDurMaxOf, eq2Wear, parasiteTargets, parasiteReach, isParasiteDef, eq2ParasitePick, eq2DivePick  };
   const EQ2_DEF = {durByRarity:{common:3, uncommon:3, quest:3, rare:4, veryrare:4, superrare:4, epic:5, heroic:5, unique:5, questunique:5, legendary:5, mythic:5},
     durDefault:5, hitWear:1, acidWear:2, corrodeWear:2, dive:1, bolster:2, breakChance:0.5  };
@@ -5339,7 +5363,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(recordEvents && events) events.push({type:'absoluteZero', side:sideOf(pid), uid:card.uid, defId:card.defId, targetSide:sideOf(tpid), hits:hit.map(c=> c.uid)});
       hit.forEach(c=>{ if(!eng36Lands(c, 'freeze')) return;   c.frozen = Math.max(c.frozen||0, 1);
         if(recordEvents && events) events.push({type:'statusFx', kind:'freeze', side:sideOf(pid), attDefId:card.defId, attUid:card.uid, targetSide:sideOf(tpid), targetDefId:c.defId, targetUid:c.uid, absoluteZero:true}); }); }
-    if(e.trap && slotMode && Number.isInteger(card.slot) && !frontCardAt(foe, card.slot)) layHazard(tpid, card.slot, 'trap', w2N(card, 'trap'), card, sideOf, events);
+    if(e.trap && slotMode && Number.isInteger(card.slot) && !frontCardAt(foe, card.slot)) layTile(tpid, card.slot, 'trap', w2N(card, 'trap'), card, sideOf, events, {by:pid});
   }
   function tauntTargetOf(myCols, enemyCols, myCol){
     const L = prongLanes(myCols, enemyCols, myCol);
@@ -5738,7 +5762,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(def.effects.skyfall){
       fireMissile(players, sideOf, playerId, boardCard, {amount:def.effects.skyfall, dmgType:'physical'}, stats, events, true);
     }
-    if(def.effects.pounce){
+    if(def.effects.pounce && !((tileGrantOf(boardCard, playerId) || {}).pounce === false)){
       const pScale = def.effects.pounce === 'attack' || def.effects.pounce === 'health' ? def.effects.pounce : null;
       let pAmt = pScale === 'attack' ? Math.max(0, effAtk(boardCard)) : pScale === 'health' ? Math.max(0, boardCard.hp|0) : (Number(def.effects.pounce)||0);
       if(pAmt > 0 || canopyPounceBonus()){ pAmt += canopyPounceBonus(); if(rules.tallGrass && !quietOn()) pAmt *= 2; }
@@ -6336,6 +6360,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const who = t.who || 'self', sub = t.sub || 'adjacent', n = Math.max(1, Math.round(Number(t.amount)||1));
           if(who === 'self'){ if(eng23GrantFF(boardCard, n) && recordEvents && events) events.push({type:'statusFx', kind:'grantFastForward', side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide:mySide, targetDefId:boardCard.defId, targetUid:boardCard.uid, amount:n}); }
           else applyTargetedStatus(players, sideOf, playerId, boardCard, who === 'enemy' ? 'ally' : who, sub, n, stats, events, mySide, 'grantFastForward', c=>{ eng23GrantFF(c, n); });
+          break;
+        }
+        case 'layTile': {
+          const subj = t.sub === 'subject' && trigSubject && Number.isInteger(trigSubject.slot) ? trigSubject : null;
+          const tp = subj ? ownerPidOfCard(subj) : (t.who === 'self' || t.who === 'ally') ? playerId : otherId(playerId), s0 = subj ? subj.slot : boardCard && boardCard.slot;
+          if(!Number.isInteger(s0)) break;
+          const rowN = Math.max(1, Math.min(3, Math.round(Number(t.row) || 1)));
+          [s0, s0 + 1, s0 - 1].slice(0, rowN).forEach(s=>{ if(t.empty && frontCardAt(players[tp], s)) return;
+            layTile(tp, s, t.kind || t.tile, t.amount, boardCard, sideOf, events, {by:playerId, rounds:t.rounds}); });
           break;
         }
         case 'addWait': {
@@ -8402,6 +8435,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const mainHalf = !!(forkPlan && forkPlan.main.half);
       const fkTag = o=> forkPlan ? Object.assign(o, {fork:true, prong:forkPlan.kind, forkSwing:forkPlan.id, forkLine:forkPlan.main.off, half: mainHalf || undefined}) : o;
       if(!target || tipsyMiss){ runOnAttackPost(players, sideOf, a, attDef, stats, events);   pending = pickNextAttacker(); continue; }
+      if(!a.att._camoSpent && tileGrantOf(a.att, a.attId) && tileUnder(a.attId, a.att).kind === 'camouflage'){ a.att._camoSpent = 1; }
       if(a.att.invisible > 0){ a.att.invisible = 0; if(recordEvents && events) events.push({type:'statusEnd', status:'invisible', side:sideOf(a.attId), uid:a.att.uid, defId:a.att.defId, attacked:true}); }
       const dmgType = (a.att.chilli > 0 && attackDmgType(attDef) !== 'magic') ? 'heat' : attackDmgType(attDef);
       const mySide = sideOf(a.attId);
@@ -8624,7 +8658,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           a.att._eng27Kill = combatNo;
           if(!a.att.duelWon){ a.att.duelWon = true; trDirty = true; }
           if(attDef.effects && attDef.effects.bloodlust && slotMode && (rowSwing || !resTarget) && defCard.slot === a.att.slot) a.att._bloodlustKill = true;
-          if(attDef.effects && attDef.effects.slashBurn) layHazard(a.enemyId, defCard.slot, 'scorch', w2N(attDef, 'slashBurn'), a.att, sideOf, events);
+          if(attDef.effects && attDef.effects.slashBurn) layTile(a.enemyId, defCard.slot, 'scorch', w2N(attDef, 'slashBurn'), a.att, sideOf, events, {by:a.attId});
           if(attDef.effects && attDef.effects.overwhelm){
             const overkill = dmg - hpBeforeHit;
             if(overkill>0){
@@ -8746,6 +8780,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         frenziedAgain = true;
       }
       runOnAttackPost(players, sideOf, a, attDef, stats, events);
+      if(a.att._camoSpent === 1){ a.att._camoSpent = true; try{ syncPhaseStats(players, sideOf, events); }catch(e){} }
       reflowAfterKills(killCreditKeysAtTurnStart);
       if(a.att._bloodlustKill){ a.att._bloodlustKill = false; if(a.att.hp > 0) bloodlustLeap(players, sideOf, a.attId, a.att, stats, events); if(a.reserve) a.slot = a.att.slot; }
       watchScan(players, sideOf, stats, events);
@@ -27498,7 +27533,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=82db9482f9", "es": "assets/lang/es.js?v=6d1283a250", "fr": "assets/lang/fr.js?v=a3e402a388", "id": "assets/lang/id.js?v=06daaadb6f", "it": "assets/lang/it.js?v=d7dfa476a2", "ja": "assets/lang/ja.js?v=5c98096213", "ko": "assets/lang/ko.js?v=ced04cfcd6", "pt": "assets/lang/pt.js?v=bcfda85a28", "ta": "assets/lang/ta.js?v=e36a92613c", "tl": "assets/lang/tl.js?v=0ff13bc40a", "zh-Hans": "assets/lang/zh-Hans.js?v=2e08db9e58", "zh-Hant": "assets/lang/zh-Hant.js?v=71a0e58bb6"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1a48875adf", "es": "assets/lang/es.js?v=a56197a223", "fr": "assets/lang/fr.js?v=ec25fb0ac8", "id": "assets/lang/id.js?v=4725c124a6", "it": "assets/lang/it.js?v=c62ecf3aea", "ja": "assets/lang/ja.js?v=a3954be0db", "ko": "assets/lang/ko.js?v=1c5faf3d70", "pt": "assets/lang/pt.js?v=4a9dbc48d4", "ta": "assets/lang/ta.js?v=d994efea1c", "tl": "assets/lang/tl.js?v=e96f2c9c81", "zh-Hans": "assets/lang/zh-Hans.js?v=8c6099b284", "zh-Hant": "assets/lang/zh-Hant.js?v=25690bda6e"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29222,18 +29257,18 @@ const TEXT =  {
   "ui.eq-equipped": "⚒️ Equipped: {name} (+{a}/+{h}{grant})",
   "ui.eq-lone-tip": "{name} lies here: the next unit in this slot picks it up. It blocks nothing.",
   "ui.eq-kind-ice": "Ice Floor",
-  "ui.eq-kind-lava": "Lava Floor",
-  "ui.eq-kind-poison": "Poison Floor",
+  "ui.eq-kind-lava": "Hot Coal",
+  "ui.eq-kind-poison": "Poison Pool",
   "ui.eq-kind-gas": "Toxic Gas",
   "ui.eq-kind-rubble": "Rubble",
-  "ui.eq-floor-ice": "Ice Floor, {r} rounds left: a unit that comes in slides one slot on",
-  "ui.eq-floor-lava": "Lava Floor, {r} rounds left: {n} fire a round to the unit here (not flyers)",
-  "ui.eq-floor-poison": "Poison Floor, {r} rounds left: Poison {n} on coming in and every round (not flyers)",
-  "ui.eq-floor-gas": "Toxic Gas, {r} rounds left: Poison {n} every round, flyers too",
-  "ui.eq-floor-rubble": "Rubble, {r} rounds left: this row's side can't play a card here",
+  "ui.eq-floor-ice": "Ice Floor: a unit that comes in slides one slot on",
+  "ui.eq-floor-lava": "Hot Coal: {n} fire a round to the unit here (not flyers)",
+  "ui.eq-floor-poison": "Poison Pool: Poison {n} on coming in and every round (not flyers)",
+  "ui.eq-floor-gas": "Toxic Gas: Poison {n} every round, flyers too",
+  "ui.eq-floor-rubble": "Rubble: the slot is blocked; this row's side can't play a card here",
   "ui.eq-hz-ice": "Ice Floor on one slot for {r} rounds: a unit that comes in slides one slot on.",
-  "ui.eq-hz-lava": "Lava Floor on one slot for {r} rounds: {n} fire a round to the unit there (not flyers).",
-  "ui.eq-hz-poison": "Poison Floor on one slot for {r} rounds: Poison {n} on coming in and every round (not flyers).",
+  "ui.eq-hz-lava": "Hot Coal on one slot for {r} rounds: {n} fire a round to the unit there (not flyers).",
+  "ui.eq-hz-poison": "Poison Pool on one slot for {r} rounds: Poison {n} on coming in and every round (not flyers).",
   "ui.eq-hz-gas": "Toxic Gas on one slot for {r} rounds: Poison {n} every round, flyers too.",
   "ui.eq-hz-rubble": "Rubble on an empty enemy slot for {r} rounds: they can't play a card there.",
   "ui.eq-hz-how": "Drop it on a slot, yours or the enemy's. It uses your play.",
@@ -31981,7 +32016,35 @@ const TEXT =  {
   "ui.subfac-dune-chorus-blurb": "Desert lizards who trade and sing across the dunes.",
   "ui.subfac-all": "All clans",
   "ui.subfac-filter": "Clan",
-  "ui.subfac-filter-tip": "Show only the cards of one subfaction"
+  "ui.subfac-filter-tip": "Show only the cards of one subfaction",
+  "ui.tiles1-kind-trap": "Trap",
+  "ui.tiles1-kind-deep-water": "Deep Water",
+  "ui.tiles1-kind-mud": "Mud",
+  "ui.tiles1-kind-high-ground": "High Ground",
+  "ui.tiles1-kind-spores": "Confusion Spores",
+  "ui.tiles1-kind-camouflage": "Camouflage",
+  "ui.tiles1-kind-stage": "Stage",
+  "ui.eq-floor-trap": "Trap: the next unit that comes in takes {n}",
+  "ui.eq-floor-scorch": "Hot Coal: the next unit that comes in takes {n} fire",
+  "ui.eq-floor-deep-water": "Deep Water: a unit here is Wet and takes {n} water a round (not Tide units or flyers)",
+  "ui.eq-floor-mud": "Mud: Wait +{n} on coming in; no Quick, Swift or Pounce here (not flyers)",
+  "ui.eq-floor-high-ground": "High Ground: shots from here deal {n} more; no misses in fog",
+  "ui.eq-floor-spores": "Confusion Spores: Confused on coming in and every round; the wind blows them away",
+  "ui.eq-floor-camouflage": "Camouflage: Stealth until it first swings from here",
+  "ui.eq-floor-stage": "Stage: Encore while it stands here (one more swing after a kill)",
+  "ui.tiles1-left": "{r} rounds left",
+  "ui.tiles1-all-fight": "all fight",
+  "ui.tiles1-log-set-all": "{icon} {side}: {kind} on a slot for the whole fight.",
+  "ui.tiles1-log-wet": "{icon} {unit} is soaked in the {kind}.",
+  "ui.tiles1-log-confused": "{icon} {unit} breathes the {kind}: Confused.",
+  "ui.tiles1-log-wait": "{icon} {unit} sinks into the {kind}: Wait +{n}.",
+  "ui.tiles1-log-wind": "🌬️ The wind blows the {kind} away.",
+  "ui.tiles1-log-trap-set": "🪤 {who} sets a trap ({n}).",
+  "ui.tiles1-log-scorch-set": "🔥 Hot coal where {unit} made its kill ({n} to the next unit that comes in).",
+  "ui.tiles1-log-trap-sprung": "🪤 Snap! {unit} steps into a trap ({dmg}).",
+  "ui.tiles1-log-scorch-sprung": "🔥 {unit} steps onto hot coal ({dmg}).",
+  "ui.tiles1-act-lay": "Lay Tile",
+  "ui.tiles1-act-lay-desc": "Lays a tile with number N on the enemy slot facing it, or on its own slot."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
