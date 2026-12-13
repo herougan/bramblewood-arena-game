@@ -954,6 +954,46 @@
    }
   },
   {
+   "id": "ammonite-fossil",
+   "name": "Ammonite",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 1,
+   "health": 5,
+   "skills": [],
+   "winRate": 23,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 23,
+   "winRateAll": 23,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.03,
+    "S": 0,
+    "x1": 8,
+    "x2": 5,
+    "N2": 84.66,
+    "ok": true
+   }
+  },
+  {
    "id": "anaconda-coil",
    "name": "Green Anaconda",
    "rarity": "rare",
@@ -6925,6 +6965,49 @@
    }
   },
   {
+   "id": "chuckwalla-waterbearer",
+   "name": "Chuckwalla Waterbearer",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 6,
+   "skills": [
+    "dry",
+    "nursing"
+   ],
+   "winRate": 40,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 40,
+   "winRateAll": 40,
+   "adv": {
+    "played": 95,
+    "games": 100,
+    "playedShare": 0.95,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.91,
+    "S": 6.91,
+    "x1": 18.91,
+    "x2": 23.94,
+    "N2": 91.56,
+    "ok": true
+   }
+  },
+  {
    "id": "cinder-gecko",
    "name": "Tokay Gecko",
    "rarity": "common",
@@ -7220,6 +7303,49 @@
     "x1": 21.68,
     "x2": 36.12,
     "N2": 101.07,
+    "ok": true
+   }
+  },
+  {
+   "id": "cliff-swallow",
+   "name": "Cliff Swallow",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "flying",
+    "masonry"
+   ],
+   "winRate": 34,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 34,
+   "winRateAll": 34,
+   "adv": {
+    "played": 96,
+    "games": 100,
+    "playedShare": 0.96,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.77,
+    "S": 1.2,
+    "x1": 19.14,
+    "x2": 19.68,
+    "N2": 107.03,
     "ok": true
    }
   },
@@ -7614,6 +7740,48 @@
    }
   },
   {
+   "id": "collared-lizard-firekeeper",
+   "name": "Collared Lizard Firekeeper",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 1,
+   "health": 5,
+   "skills": [
+    "arrow"
+   ],
+   "winRate": 61,
+   "advRate": 1.1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 61,
+   "winRateAll": 61,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 19.11,
+    "S": 6.68,
+    "x1": 14.68,
+    "x2": 16.16,
+    "N2": 63.71,
+    "ok": true
+   }
+  },
+  {
    "id": "collector-urchin",
    "name": "Collector Urchin",
    "rarity": "uncommon",
@@ -7784,6 +7952,48 @@
     "x1": 19.15,
     "x2": 20.05,
     "N2": 81.54,
+    "ok": true
+   }
+  },
+  {
+   "id": "common-wasp",
+   "name": "Common Wasp",
+   "rarity": "common",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 5,
+   "skills": [
+    "pounce"
+   ],
+   "winRate": 71,
+   "advRate": 1,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 71,
+   "winRateAll": 71,
+   "adv": {
+    "played": 100,
+    "games": 100,
+    "playedShare": 1,
+    "wins": 1,
+    "rateAll": 1
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 14.56,
+    "S": 1.55,
+    "x1": 12.55,
+    "x2": 10.6,
+    "N2": 36.98,
     "ok": true
    }
   },
@@ -9408,6 +9618,46 @@
     "x1": 20.5,
     "x2": 26.56,
     "N2": 91.56,
+    "ok": true
+   }
+  },
+  {
+   "id": "dire-wolf-fossil",
+   "name": "Dire Wolf Bones",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 1,
+   "health": 4,
+   "skills": [],
+   "winRate": 21,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 21,
+   "winRateAll": 21,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.03,
+    "S": 0,
+    "x1": 7,
+    "x2": 4,
+    "N2": 84.66,
     "ok": true
    }
   },
@@ -16485,6 +16735,48 @@
    }
   },
   {
+   "id": "green-shield-bug",
+   "name": "Green Shield Bug",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 7,
+   "skills": [
+    "shield"
+   ],
+   "winRate": 45,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 45,
+   "winRateAll": 45,
+   "adv": {
+    "played": 93,
+    "games": 100,
+    "playedShare": 0.93,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.5,
+    "S": 0,
+    "x1": 17.6,
+    "x2": 25.8,
+    "N2": 80.64,
+    "ok": true
+   }
+  },
+  {
    "id": "greenland-shark",
    "name": "Greenland Shark",
    "rarity": "rare",
@@ -21539,6 +21831,46 @@
    }
   },
   {
+   "id": "mammoth-fossil",
+   "name": "Frozen Mammoth Calf",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 1,
+   "health": 6,
+   "skills": [],
+   "winRate": 23,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 23,
+   "winRateAll": 23,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.73,
+    "S": 0,
+    "x1": 9,
+    "x2": 6,
+    "N2": 106.69,
+    "ok": true
+   }
+  },
+  {
    "id": "man-o-war",
    "name": "Man o' War",
    "rarity": "rare",
@@ -22563,6 +22895,46 @@
     "ok": true
    },
    "note": "measured at Lv 1 (starts at Lv 0: its first level is a major +10% step)"
+  },
+  {
+   "id": "megalodon-fossil",
+   "name": "Megalodon Tooth",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 1,
+   "skills": [],
+   "winRate": 26,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 26,
+   "winRateAll": 26,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 24.73,
+    "S": 0,
+    "x1": 7,
+    "x2": 2,
+    "N2": 106.69,
+    "ok": true
+   }
   },
   {
    "id": "miasma",
@@ -23751,6 +24123,48 @@
     "x1": 27.34,
     "x2": 53.37,
     "N2": 151.19,
+    "ok": true
+   }
+  },
+  {
+   "id": "mud-dauber-wasp",
+   "name": "Mud Dauber",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 8,
+   "skills": [
+    "masonry"
+   ],
+   "winRate": 31,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 31,
+   "winRateAll": 31,
+   "adv": {
+    "played": 93,
+    "games": 100,
+    "playedShare": 0.93,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 20.98,
+    "S": 1.2,
+    "x1": 15.2,
+    "x2": 16.36,
+    "N2": 76.78,
     "ok": true
    }
   },
@@ -30010,6 +30424,46 @@
    }
   },
   {
+   "id": "raptor-fossil",
+   "name": "Raptor Skeleton",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 2,
+   "skills": [],
+   "winRate": 26,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 26,
+   "winRateAll": 26,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.03,
+    "S": 0,
+    "x1": 8,
+    "x2": 4,
+    "N2": 84.66,
+    "ok": true
+   }
+  },
+  {
    "id": "raven-harbinger",
    "name": "Raven Harbinger",
    "rarity": "common",
@@ -32201,6 +32655,46 @@
     "x1": 20.83,
     "x2": 23.45,
     "N2": 80.22,
+    "ok": true
+   }
+  },
+  {
+   "id": "sabretooth-fossil",
+   "name": "Sabre-tooth Skull",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 3,
+   "skills": [],
+   "winRate": 27,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 27,
+   "winRateAll": 27,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.03,
+    "S": 0,
+    "x1": 9,
+    "x2": 6,
+    "N2": 84.66,
     "ok": true
    }
   },
@@ -39076,6 +39570,46 @@
    }
   },
   {
+   "id": "trilobite-fossil",
+   "name": "Trilobite",
+   "rarity": "common",
+   "cost": 1,
+   "wait": 0,
+   "attack": 1,
+   "health": 3,
+   "skills": [],
+   "winRate": 21,
+   "advRate": 0,
+   "played": 100,
+   "games": 100,
+   "playedShare": 1,
+   "wins": 21,
+   "winRateAll": 21,
+   "adv": {
+    "played": 88,
+    "games": 100,
+    "playedShare": 0.88,
+    "wins": 0,
+    "rateAll": 0
+   },
+   "band": [
+    35,
+    60
+   ],
+   "verdict": "weak",
+   "locked": true,
+   "source": "pack",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.03,
+    "S": 0,
+    "x1": 6,
+    "x2": 3,
+    "N2": 84.66,
+    "ok": true
+   }
+  },
+  {
    "id": "triumvirate",
    "name": "Triumphvirate",
    "rarity": "epic",
@@ -39640,7 +40174,7 @@
   },
   {
    "id": "ur-elk",
-   "name": "Ür-Elk",
+   "name": "\u00dcr-Elk",
    "rarity": "veryrare",
    "cost": 1,
    "wait": 3,
@@ -41873,6 +42407,28 @@
     "N2": 77.22,
     "ok": false
    }
+  }
+ ],
+ "merged": [
+  {
+   "date": "2026-12-13",
+   "package": "CONSIST1",
+   "note": "rows for the 13 pool cards the 12-10 run predates (SKMAP2 new cards and the fossils, intended weak: recorded, not tuned); node tools/card_balance.js 100 --workers=2 --only=<ids>, same games and seeds",
+   "ids": [
+    "ammonite-fossil",
+    "chuckwalla-waterbearer",
+    "cliff-swallow",
+    "collared-lizard-firekeeper",
+    "common-wasp",
+    "dire-wolf-fossil",
+    "green-shield-bug",
+    "mammoth-fossil",
+    "megalodon-fossil",
+    "mud-dauber-wasp",
+    "raptor-fossil",
+    "sabretooth-fossil",
+    "trilobite-fossil"
+   ]
   }
  ]
 }
