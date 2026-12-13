@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e91dc0e1faef', BUILD_CARD_HASH = '57a59308b0b8adf7ffd7fabd5565b581b3e8b8cf7f69c6ca77baa3e0daf86459';
+const BUILD_ID = '43bf37d1fb98', BUILD_CARD_HASH = '57a59308b0b8adf7ffd7fabd5565b581b3e8b8cf7f69c6ca77baa3e0daf86459';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -39080,11 +39080,13 @@ function w2HazardMark(h){
   return out.join('');
 }
 const EQ_FLOOR_ICON = {ice:'🧊', lava:'🔥', poison:'🫧', gas:'☁️', rubble:'🪨', trap:'🪤', scorch:'🔥', deepWater:'🌊', mud:'🟤', highGround:'⛰️', spores:'🍄', camouflage:'🌿', stage:'🎭'};
-const TILES1_KEY = {deepWater:'deep-water', highGround:'high-ground'};
-const EQ_KIND_NAME = {}, EQ_FLOOR_TIP = {};
-Object.keys(EQ_FLOOR_ICON).forEach(k=>{ const key = TILES1_KEY[k] || k;
-  EQ_KIND_NAME[k] = ()=> TX(k === 'scorch' ? 'ui.eq-kind-lava' : ['ice', 'lava', 'poison', 'gas', 'rubble'].includes(k) ? 'ui.eq-kind-' + k : 'ui.tiles1-kind-' + key);
-  EQ_FLOOR_TIP[k] = f=> TX('ui.eq-floor-' + key, {n:f.n}) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });
+const EQ_KIND_NAME = {ice:()=> TX('ui.eq-kind-ice'), lava:()=> TX('ui.eq-kind-lava'), poison:()=> TX('ui.eq-kind-poison'), gas:()=> TX('ui.eq-kind-gas'), rubble:()=> TX('ui.eq-kind-rubble'),
+  trap:()=> TX('ui.tiles1-kind-trap'), scorch:()=> TX('ui.eq-kind-lava'), deepWater:()=> TX('ui.tiles1-kind-deep-water'), mud:()=> TX('ui.tiles1-kind-mud'), highGround:()=> TX('ui.tiles1-kind-high-ground'),
+  spores:()=> TX('ui.tiles1-kind-spores'), camouflage:()=> TX('ui.tiles1-kind-camouflage'), stage:()=> TX('ui.tiles1-kind-stage')};
+const EQ_FLOOR_RULE = {ice:f=> TX('ui.eq-floor-ice'), lava:f=> TX('ui.eq-floor-lava', {n:f.n}), poison:f=> TX('ui.eq-floor-poison', {n:f.n}), gas:f=> TX('ui.eq-floor-gas', {n:f.n}), rubble:f=> TX('ui.eq-floor-rubble'),
+  trap:f=> TX('ui.eq-floor-trap', {n:f.n}), scorch:f=> TX('ui.eq-floor-scorch', {n:f.n}), deepWater:f=> TX('ui.eq-floor-deep-water', {n:f.n}), mud:f=> TX('ui.eq-floor-mud', {n:f.n}), highGround:f=> TX('ui.eq-floor-high-ground', {n:f.n}),
+  spores:f=> TX('ui.eq-floor-spores'), camouflage:f=> TX('ui.eq-floor-camouflage'), stage:f=> TX('ui.eq-floor-stage')};
+const EQ_FLOOR_TIP = {}; Object.keys(EQ_FLOOR_RULE).forEach(k=>{ EQ_FLOOR_TIP[k] = f=> EQ_FLOOR_RULE[k](f) + (f.once ? '' : ' · ' + (f.rounds == null ? TX('ui.tiles1-all-fight') : TX('ui.tiles1-left', {r:f.rounds}))); });
 function tiles1Hidden(by){ const m = matchState; return by != null && !!m && by !== viewerHandPid(m); }
 const EQ_HZ_TEXT = {ice:h=> TX('ui.eq-hz-ice', {r:h.rounds}), lava:h=> TX('ui.eq-hz-lava', {r:h.rounds, n:h.n}), poison:h=> TX('ui.eq-hz-poison', {r:h.rounds, n:h.n}),
   gas:h=> TX('ui.eq-hz-gas', {r:h.rounds, n:h.n}), rubble:h=> TX('ui.eq-hz-rubble', {r:h.rounds})};
@@ -39115,13 +39117,13 @@ function eqLogText(ev, nm){
     case 'equipReady': return {cls:'gold', text: TX('ui.eq-log-equip-ready', {unit: nm(ev.defId), item: nm(ev.equipDefId), a: ev.attack, h: ev.health})};
     case 'equipLaid': return {cls:'', text: TX('ui.eq-log-laid', {side: sideLabel(ev.side), item: nm(ev.equipDefId)})};
     case 'equipDrop': return {cls:'', text: TX('ui.eq-log-drop', {item: nm(ev.equipDefId), unit: nm(ev.fromDefId)})};
-    case 'floorSet': return ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1) ? {cls:'', text:''} : {cls:'', text: TX(ev.rounds == null ? 'ui.tiles1-log-set-all' : 'ui.eq-log-floor-set', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)(), r: ev.rounds})};
-    case 'floorTick': { const k = {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', unit: nm(ev.defId), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()};
-      if(ev.action === 'status') return {cls:'', text: TX(ev.status === 'wet' ? 'ui.tiles1-log-wet' : 'ui.tiles1-log-confused', k)};
-      if(ev.action === 'wait') return {cls:'', text: TX('ui.tiles1-log-wait', Object.assign(k, {n: ev.wait}))};
-      return ev.dmg != null ? {cls:'', text: TX('ui.eq-log-tick-dmg', Object.assign(k, {n: ev.dmg}))} : {cls:'poison', text: TX('ui.eq-log-tick-poison', Object.assign(k, {n: ev.poison || ev.bleed || 0}))}; }
+    case 'floorSet': return ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1) ? {cls:'', text:''} : {cls:'', text: ev.rounds == null ? TX('ui.tiles1-log-set-all', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()}) : TX('ui.eq-log-floor-set', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', side: sideLabel(ev.side), kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)(), r: ev.rounds})};
+    case 'floorTick': { const icon = EQ_FLOOR_ICON[ev.kind] || '⚠️', unit = nm(ev.defId), kind = (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)();
+      if(ev.action === 'status') return {cls:'', text: ev.status === 'wet' ? TX('ui.tiles1-log-wet', {icon, unit, kind}) : TX('ui.tiles1-log-confused', {icon, unit, kind})};
+      if(ev.action === 'wait') return {cls:'', text: TX('ui.tiles1-log-wait', {icon, unit, kind, n: ev.wait})};
+      return ev.dmg != null ? {cls:'', text: TX('ui.eq-log-tick-dmg', {icon, unit, n: ev.dmg, kind})} : {cls:'poison', text: TX('ui.eq-log-tick-poison', {icon, unit, n: ev.poison || ev.bleed || 0, kind})}; }
     case 'floorSlide': return {cls:'', text: TX('ui.eq-log-slide', {unit: nm(ev.defId)})};
-    case 'floorEnd': return {cls:'', text: TX(ev.why === 'wind' ? 'ui.tiles1-log-wind' : 'ui.eq-log-end', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()})};
+    case 'floorEnd': return {cls:'', text: ev.why === 'wind' ? TX('ui.tiles1-log-wind', {kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()}) : TX('ui.eq-log-end', {icon: EQ_FLOOR_ICON[ev.kind] || '⚠️', kind: (EQ_KIND_NAME[ev.kind] || EQ_KIND_NAME.rubble)()})};
   }
   return null;
 }
@@ -39748,7 +39750,7 @@ function w2LogText(ev, nm){
     case 'toxinTick': return {cls:'poison', text:`☣️ ${nm(ev.defId)} takes ${dnLogNum(ev.dmg, ev)} from Toxin.`};
     case 'strangleTick': return {cls:'', text:`🪢 ${nm(ev.defId)} is squeezed for ${dnLogNum(ev.dmg, ev)}.`};
     case 'hazardSet': return ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1) ? {cls:'', text:''} : {cls:'', text: ev.kind === 'trap' ? TX('ui.tiles1-log-trap-set', {who: ev.srcDefId ? nm(ev.srcDefId) : sideLabel(ev.side), n: ev.n}) : TX('ui.tiles1-log-scorch-set', {unit: nm(ev.srcDefId), n: ev.n})};
-    case 'hazardSprung': return {cls:'', text: TX(ev.kind === 'trap' ? 'ui.tiles1-log-trap-sprung' : 'ui.tiles1-log-scorch-sprung', {unit: nm(ev.defId), dmg: dnLogNum(ev.dmg, ev)})};
+    case 'hazardSprung': return {cls:'', text: ev.kind === 'trap' ? TX('ui.tiles1-log-trap-sprung', {unit: nm(ev.defId), dmg: dnLogNum(ev.dmg, ev)}) : TX('ui.tiles1-log-scorch-sprung', {unit: nm(ev.defId), dmg: dnLogNum(ev.dmg, ev)})};
     case 'poisonGas': return {cls:'poison', text:`😷 ${nm(ev.defId)} lets out a poison gas: ${ev.hits.length} enemy unit${ev.hits.length === 1 ? '' : 's'} +${ev.n} ☠.`};
     case 'absoluteZero': return {cls:'', text:`🧊 Absolute Zero! ${nm(ev.defId)} freezes ${ev.hits.length} enemy unit${ev.hits.length === 1 ? '' : 's'} for the round.`};
     case 'nova': return {cls:'', text:`🔮 ${nm(ev.defId)} bursts into a Nova: ${ev.n} magic damage to every enemy unit.`};

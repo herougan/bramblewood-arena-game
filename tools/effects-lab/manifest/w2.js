@@ -49,6 +49,11 @@ R({id:'sk-trap-set', stage:'board', inGameHook:HOOK + 'hazardSet → SkillFX.tra
 R({id:'sk-trap-snap', stage:'board', inGameHook:HOOK + 'hazardSprung → SkillFX.trapSnap on the card just played there', variants:[
   {key:'A', label:'Trap: jaws snap shut', play:ctx=>{ const t = foe(ctx)[1]; ctx.float(t, '🪤 -5', 'dmg'); ctx.sound('bite'); S().trapSnap(t, {kind:'trap'}); return ctx.wait(900); }},
   {key:'B', label:'Burning ground flares under it', play:ctx=>{ const t = foe(ctx)[1]; ctx.float(t, '🔥 -3', 'dmg'); S().trapSnap(t, {kind:'scorch'}); return ctx.wait(900); }}]});
+// TILES1-CORE (2026-12-13): a tile laid (its icon pops on the slot), a tile's status or Wait on its unit, a strong wind clearing a tile (eqVfx in arena_app.js)
+R({id:'tile-laid-status-wind', stage:'board', inGameHook:'eqVfx (arena_app.js): floorSet → the icon pops on the slot; floorTick {action status | wait} → a float on the unit; floorEnd {why wind} → a gust puff and swipeTone', variants:[
+  {key:'A', label:'Deep Water laid, the unit in it soaked (💧)', play:ctx=>{ const t = foe(ctx)[1]; ctx.float(t, '🌊', 'buff'); return ctx.wait(500).then(()=>{ ctx.float(t, '🌊 💧', 'debuff'); return ctx.wait(1000); }); }},
+  {key:'B', label:'Confusion Spores (😵‍💫), Mud (⏳+1)', play:ctx=>{ const t = foe(ctx)[0], u = foe(ctx)[2]; ctx.float(t, '🍄 😵‍💫', 'debuff'); ctx.float(u, '🟤 ⏳+1', 'debuff'); return ctx.wait(1200); }},
+  {key:'C', label:'A strong wind blows the spores away', play:ctx=>{ const t = foe(ctx)[1]; ctx.sound('swipeTone'); ctx.float(t, '🌬️', 'buff'); return ctx.wait(1000); }}]});
 R({id:'sk-nova', stage:'board', inGameHook:HOOK + 'nova (on death) → SkillFX.nova; each hit is an ordinary magic hit', variants:[
   {key:'A', label:'A violet ring bursts; orbs strike every enemy unit', play:ctx=>{ const fs = foe(ctx); S().nova(mine(ctx)[1], fs, {onEachImpact:el=> ctx.float(el, '-3', '')}); return ctx.wait(1200); }}]});
 R({id:'sk-crystallise', stage:'board', inGameHook:HOOK + 'spawn {kind crystal} → SkillFX.crystalForm; the crystal keeps the .is-crystal tint', variants:[
