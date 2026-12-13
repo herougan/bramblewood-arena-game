@@ -68,3 +68,7 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
 - 23:15 final GitHub runs at 5bba3a529: road measure skmap2-final (200 games) run 49102573130; CI tests run 49102575225.
 - 23:25 The Border Skirmish trimmed to 12 new cards (plan-fixes-b.json: Meerkat off its list). New-card counts on 21-40 (cards first listed there / list): 21 14/19, 22 12/14, 23 7/11, 24 19/26, 25 9/13, 26 8/12, 27 12/12, 28 6/11, 29 9/13, 30 6/12, 31 9/14, 32 10/16, 33 9/12, 34 15/15, 35 9/13, 36 10/13, 37 10/14, 38 10/20, 39 13/26, 40 11/27: Maps 21, 24, 34, 39 (SKMAP1's lists + carriers) are over 12 (owner call: trim).
 - 23:40 road final (GitHub 49102573130 at 5bba3a529, 200 games): main 142: 79 in band / 90 within 10 / 12 beyond 20 (before 82 / 90 / 13); map means 57-86%; no map under 10% (Tutorial T-4 6%): no boost. Worst maps by mean gap: 9 Caves & Alcoves, 2 Clovermead, 1 Thistlewood, 17 Savanna Reaches.
+- 00:30 CI at 5bba3a529 (run 49102575225): 85 failing vs 83 at the base; new: unit-themes (regenerated after, f5c9d03e4), card-matrix (the test-driven fixes changed 13 cards
+  after the golden update), fx1207 (passes locally at HEAD: 91/91, a CI timing flake), vfxc (Bludgeon has no look yet). Fixed vs base: tut2, trench.
+  Card matrix re-run: 0 failures, 648 diffs (the shown ones all hold one of the 13 cards changed since 11da81d0a), 66 stalemates; golden updated (final; the 11da81d0a
+  update is superseded). Left: temp branch skmap2-base on origin (deleting it was refused through the proxy).
