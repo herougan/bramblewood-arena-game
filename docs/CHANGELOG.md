@@ -1,3 +1,10 @@
+## 2026-12-13 Package SUBFAC1 (the subfaction skeleton, not dedicated)
+- Branch `batch-1214`; owner 12-13 17:55 ("Thoughts only. Can create skeleton but don't dedicate yet"). `SUBFACTIONS` registry in `arena_app.js` (Thieves' Guild, The Kindlers, The Lantern Athenaeum, The Hollow Tithe, The Dune Chorus: icon, name, blurb as TX keys) and a card field `subfaction`, separate from `faction` (faction packs, tracks, map pools, rewards and the road never read it).
+- Codex: a "Clan" filter beside Series and one group per clan (bands and advancement views). `cardSeriesOf` no longer counts a subfaction card as Factions (the retired Greenhood idea).
+- Five new cards, not obtainable (no list, pack, reward or skirmish; `unattainable` + `awaitingSource`), budget-fit at their first map (`tools/subfac1_2026_12_13.js`): Raccoon Burglar 4/12 (Map 15), Firehawk 2/7 (17), Owl Scholar 4/13 (20), Tithe-Taker 4/13 (30), Barking Gecko Elder 3/10 (19). Art list `/home/claude/briefs/art-subfac1.json`.
+- Joined with no other change: Dread Bell, Hollow Oath-Keeper, Bone Diviner, Tithe Collector, Puppeteer Imp (Hollow Tithe); Chuckwalla Waterbearer, Collared Lizard Firekeeper, Horned Lizard (Dune Chorus).
+- Texts in 12 packs (`tools/i18n_2026-12-13_subfac1.py`); test `tests/subfac1-2026-12-13.js`. To drop a clan: delete its row in `SUBFACTIONS`.
+
 ## 2026-12-13 Package VFXFIX1 (Bludgeon gets a look)
 - Bludgeon's blow now wheels 🔨 round the target and shakes it (`SkillFX.stunStars`, as Stagger; no new look), then the existing "−1⚔ · broken" float. Catalogue row, Effects Lab `st-bludgeon-hit`; fixes the VFXC test's word-only check.
 

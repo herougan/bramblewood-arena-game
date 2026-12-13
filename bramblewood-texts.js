@@ -4365,7 +4365,20 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sknew2-log-sweep": "{name} sweeps the whole row.",
   "ui.sknew2-log-excavate": "{name} digs up {card}.",
   "ui.sknew2-log-excavate-foe": "{name} digs up a card.",
-  "ui.sknew2-log-excavate-none": "{name} digs, but finds nothing."
+  "ui.sknew2-log-excavate-none": "{name} digs, but finds nothing.",
+  "ui.subfac-thieves-guild": "Thieves' Guild",
+  "ui.subfac-kindlers": "The Kindlers",
+  "ui.subfac-lantern-athenaeum": "The Lantern Athenaeum",
+  "ui.subfac-hollow-tithe": "The Hollow Tithe",
+  "ui.subfac-dune-chorus": "The Dune Chorus",
+  "ui.subfac-thieves-guild-blurb": "Raccoons, magpies and rats who take what you will not miss.",
+  "ui.subfac-kindlers-blurb": "Firehawks and fire-keepers who answer to the flame.",
+  "ui.subfac-lantern-athenaeum-blurb": "Owls and glowing things who keep the lamps and the lore.",
+  "ui.subfac-hollow-tithe-blurb": "Devils and night-things who collect what is owed.",
+  "ui.subfac-dune-chorus-blurb": "Desert lizards who trade and sing across the dunes.",
+  "ui.subfac-all": "All clans",
+  "ui.subfac-filter": "Clan",
+  "ui.subfac-filter-tip": "Show only the cards of one subfaction"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

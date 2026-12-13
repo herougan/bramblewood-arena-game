@@ -5384,6 +5384,8 @@ function easterEggSectionOf(){ return {key:'easteregg', order:[9989,0,0,''], lab
 function codexViewSectionOf(d, view){
   if(isEasterEgg(d) && easterEggsShown() /* GD2 */ && !['skirmish', 'pack', 'event', 'unassigned'].includes(view) && !codexFlatById) return easterEggSectionOf();
   if(view==='tiers') return codexSectionOf(d);
+  const sf = (view === 'bands' || view === 'advance') && subfactionOf(d); // SUBFAC1 (2026-12-13): a clan's cards sit together, after the maps and packs
+  if(sf) return {key:'sub-' + sf, order:[8, Object.keys(SUBFACTIONS).indexOf(sf), 0, ''], label:SUBFACTIONS[sf].icon + ' ' + SUBFACTIONS[sf].name(), tip:SUBFACTIONS[sf].blurb()};
   const src = packViewSourceOf(d); // PACK1
   if(view==='all'){
     if(src.kind==='smith') return codexSmithSection();
@@ -8484,7 +8486,7 @@ let neKeepFiltersOnce = false;
 function resetPageFilters(){
   const z = f=>{ try{ f(); }catch(e){} };
   z(()=>{ const all = uiStickyAll(); let ch = false; Object.keys(all).forEach(p=>{ const o = all[p]; if(o && typeof o === 'object') NE_FILTER_KEYS.forEach(k=>{ if(k in o){ delete o[k]; ch = true; } }); }); if(ch) localStorage.setItem(UI_FILTERS_KEY, JSON.stringify(all)); });
-  z(()=>{ Object.assign(codexFilter, {archetype:'', animal:'', phylum:'', rarity:'', series:'', mechLine:'', kind:'', skills:[]}); });
+  z(()=>{ Object.assign(codexFilter, {archetype:'', animal:'', phylum:'', rarity:'', series:'', sub:'', mechLine:'', kind:'', skills:[]}); });
   z(()=>{ Object.assign(deckCfState, {archetype:'', animal:'', phylum:'', rarity:'', mechLine:'', skills:[]}); });
   z(()=>{ forgeFilter = 'all'; }); z(()=>{ forgeDeckScope = 'all'; });
   z(()=>{ Object.assign(brambleFilter, {origin:'', fx:'', own:''}); }); z(()=>{ Market.rarity = ''; });
@@ -8539,11 +8541,22 @@ function cardKindOf(d){ if(!d) return 'base'; if(d.kind === 'baby') return 'baby
 function cardSeriesOf(d){
   if(!d) return '';
   if(d.series != null && d.series !== '') return /^\d+$/.test(String(d.series)) ? 'series' + d.series : String(d.series);
-  if(isFactionPoolDef(d) || d.subfaction) return 'factions';
+  if(isFactionPoolDef(d)) return 'factions'; // 2026-12-13 (SUBFAC1): a subfaction card is not in the Factions set (was `|| d.subfaction`, the retired Greenhood idea)
   if(d.token || d.hero || d.test || d.cardType === 'materia' || isEasterEgg(d) || isUnattainable(d)) return '';
   return cardObtainMap(d) <= 40 ? 'series0' : '';
 }
 function cardSeriesLabel(k){ return k === 'factions' ? TX('ui.packs4c-factions') : /^series\d+$/.test(k) ? TX('ui.packs4c-series-n', {n: k.slice(6)}) : ''; }
+// 2026-12-13 (package SUBFAC1; owner 17:55: "skeleton, don't dedicate yet"; docs/design/subfactions-2026-12-13.md): the subfactions, a grouping beside the factions. A card's `subfaction`
+// (one id, cards.json) is separate from `faction`: faction packs, tracks (FACTION2_TRACK), map pools, rewards and the road never read it. Names and blurbs are TX keys (literal, keyify).
+// To drop one clan, delete its row (its cards keep the field and simply show no group).
+const SUBFACTIONS = {
+  'thieves-guild': {icon: '🦝', name: ()=> TX('ui.subfac-thieves-guild'), blurb: ()=> TX('ui.subfac-thieves-guild-blurb')},
+  'kindlers': {icon: '🔥', name: ()=> TX('ui.subfac-kindlers'), blurb: ()=> TX('ui.subfac-kindlers-blurb')},
+  'lantern-athenaeum': {icon: '🏮', name: ()=> TX('ui.subfac-lantern-athenaeum'), blurb: ()=> TX('ui.subfac-lantern-athenaeum-blurb')},
+  'hollow-tithe': {icon: '😈', name: ()=> TX('ui.subfac-hollow-tithe'), blurb: ()=> TX('ui.subfac-hollow-tithe-blurb')},
+  'dune-chorus': {icon: '🦎', name: ()=> TX('ui.subfac-dune-chorus'), blurb: ()=> TX('ui.subfac-dune-chorus-blurb')},
+};
+function subfactionOf(d){ return d && d.subfaction && SUBFACTIONS[d.subfaction] ? d.subfaction : ''; }
 function cardSeriesChipHTML(d){ const k = cardSeriesOf(d); return k ? `<span class="cd-chip cd-series" title="${escapeAttr(TX('ui.packs4c-chip-tip'))}">${escapeHtml(cardSeriesLabel(k))}</span>` : ''; }
 const CARD_KIND_ICON = {base: '🃏', baby: '🍼', faction: '🚩'};
 // the keys spelled out (tools/text/keyify.py drops TX keys whose names are built at run time)
@@ -8833,6 +8846,7 @@ function renderCodex(){
       ${phylaUnlocked() ? `<select id="cxPhylum" aria-label="${escapeAttr(TX('ui.tx-phylum'))}"><option value="">🧬 ${escapeHtml(TX('ui.tx-all-phyla'))}</option>${[...new Set(Object.values(SPECIES_PHYLUM))].sort().map(ph=> `<option value="${ph}" ${codexFilter.phylum===ph?'selected':''}>${PHYLUM_ICON[ph]||'🧬'} ${ph}</option>`).join('')}</select>` : ''}
       <select id="cxRarity" aria-label="${escapeAttr(TX('ui.codex-all-rarities'))}"><option value="">${escapeHtml(TX('ui.codex-all-rarities'))}</option>${(()=>{ const have = new Set(Object.values(defs).map(d=> d.rarity || 'common')); return RARITY_DEFS.filter(r=> have.has(r.key)).map(r=> `<option value="${r.key}" ${codexFilter.rarity===r.key?'selected':''}>${escapeHtml(r.label)}</option>`).join(''); })()}</select>${'' /* 2026-10-18 (package C): the album's rarity filter */}
       <select id="cxSeries" aria-label="${escapeAttr(TX('ui.packs4c-series'))}" title="${escapeAttr(TX('ui.packs4c-series-tip'))}">${[['', TX('ui.packs4c-all-series')], ['series0', TX('ui.packs4c-series-0')], ['factions', TX('ui.packs4c-factions')]].map(([k, l])=> `<option value="${k}" ${(codexFilter.series||'')===k?'selected':''}>${escapeHtml(l)}</option>`).join('')}</select>${'' /* 2026-12-06 (PACKS4-C): the set, beside Rarity */}
+      <select id="cxSub" aria-label="${escapeAttr(TX('ui.subfac-filter'))}" title="${escapeAttr(TX('ui.subfac-filter-tip'))}">${[['', TX('ui.subfac-all')]].concat(Object.keys(SUBFACTIONS).map(k=> [k, SUBFACTIONS[k].icon + ' ' + SUBFACTIONS[k].name()])).map(([k, l])=> `<option value="${k}" ${(codexFilter.sub||'')===k?'selected':''}>${escapeHtml(l)}</option>`).join('')}</select>${'' /* SUBFAC1 (2026-12-13): the clan filter */}
       <button type="button" class="btn small cx-skill-btn" id="cxSkillBtn" aria-expanded="false" aria-controls="cxSkillPanel">✨ ${escapeHtml(TX('ui.codex-skill-filter'))}<b class="cx-fcount" ${codexSkillsChosen().length ? '' : 'hidden'}>${codexSkillsChosen().length}</b></button>
       <div class="cx-skill-panel" id="cxSkillPanel" hidden></div>${'' /* 2026-10-18 (package C, owner 23:21): the skill filter */}
       <select id="cxMechLine" title="Archetype (resource line) filter"><option value="">All archetypes</option>${Object.entries(MECH_LINE_LABEL).filter(([k])=>k!=='none').map(([k,label])=>`<option value="${k}" ${codexFilter.mechLine===k?'selected':''}>${label}</option>`).join('')}</select>
@@ -8884,6 +8898,7 @@ function renderCodex(){
     document.getElementById('codexGrid').classList.toggle('full-art', codexViewMode==='full');
     if((was === 'album') !== (codexViewMode === 'album')) renderCodexGrid(); // 2026-10-18 (package C): album <-> grid redraws
   });
+  { const su = document.getElementById('cxSub'); if(su) su.addEventListener('change', e=>{ codexFilter.sub = e.target.value; codexFilterBadge(); renderCodexGrid(); }); } // SUBFAC1 (2026-12-13)
   { const se = document.getElementById('cxSeries'); if(se) se.addEventListener('change', e=>{ codexFilter.series = e.target.value; codexFilterBadge(); renderCodexGrid(); }); } // 2026-12-06 (PACKS4-C)
   { const ra = document.getElementById('cxRarity'); if(ra) ra.addEventListener('change', e=>{ codexFilter.rarity = e.target.value; codexFilterBadge(); renderCodexGrid(); }); }
   wireCodexSkillFilter();
@@ -9113,7 +9128,7 @@ function codexShownDef(id, d){
 // gold ring (.u4-set), so a narrowed list is visible at a glance (Codex: types, animals, phyla, rarities, archetypes; Brambles:
 // effects, Owned / Not owned). Single-choice chips (card types, Base level / My best, Brambles' origins, the Forge's filters) carry
 // a ✓ while chosen (CSS only).
-const U4_FILTER_SELECTS = ['cxArch', 'cxAnimal', 'cxPhylum', 'cxRarity', 'cxSeries', 'cxMechLine', 'brFx', 'brOwn'];
+const U4_FILTER_SELECTS = ['cxArch', 'cxAnimal', 'cxPhylum', 'cxRarity', 'cxSeries', 'cxSub', 'cxMechLine', 'brFx', 'brOwn'];
 function u4MarkSelect(sel){ if(sel && sel.options && sel.options.length) sel.classList.toggle('u4-set', sel.selectedIndex > 0); }
 function u4WireToggles(root){
   if(!root) return;
@@ -9163,6 +9178,7 @@ function renderCodexGrid(keepPage){
   if(codexFilter.phylum && phylaUnlocked()) ids = ids.filter(id=> phylumOf(defs[id]).split(' & ').includes(codexFilter.phylum));
   if(codexFilter.animal) ids = ids.filter(id=> animalGroupOf(defs[id].animal) === codexFilter.animal); // 2026-10-19 (package UT): the animal filter
   if(codexFilter.rarity) ids = ids.filter(id=> (defs[id].rarity || 'common') === codexFilter.rarity); // 2026-10-18 (package C): the album's rarity filter
+  if(codexFilter.sub) ids = ids.filter(id=> defs[id].subfaction === codexFilter.sub); // SUBFAC1 (2026-12-13)
   if(codexFilter.series) ids = ids.filter(id=> cardSeriesOf(defs[id]) === codexFilter.series); // 2026-12-06 (PACKS4-C): the Series select
   { const want = codexSkillsChosen(); if(want.length){ ids = ids.filter(id=> want.every(k=> ui18CardMatchesPick(defs[id], k))); } } // 2026-11-03 (package UI18): the mystery entry, and a skill a card only gets at a later level // 2026-10-18 (package C): every skill picked; 2026-10-21 (package TX): a family (Diurnal = Diurnal {…}) or a group, never a skill still "?"
   // 2026-09-26 (#1, "add a sort view to codex"): added Rarity (by RARITY_DEFS' own defined
@@ -9408,7 +9424,7 @@ function cardHasSkill(d, key, p){
   const e = (d && d.effects) || {}; p = p === undefined ? skillDefOf(key) : p;
   try{ return p && p.get ? p.get(e) !== undefined : (e[key] != null && e[key] !== false); }catch(_){ return false; }
 }
-function codexFilterCount(){ return [codexFilter.archetype, codexFilter.animal, codexFilter.mechLine, codexFilter.rarity, codexFilter.series, codexSkillsChosen().length ? 1 : '', (codexFilter.groupBy && codexFilter.groupBy!=='advance') ? 1 : '', codexViewMode==='full' ? 1 : ''].filter(Boolean).length; }
+function codexFilterCount(){ return [codexFilter.archetype, codexFilter.animal, codexFilter.mechLine, codexFilter.rarity, codexFilter.series, codexFilter.sub, codexSkillsChosen().length ? 1 : '', (codexFilter.groupBy && codexFilter.groupBy!=='advance') ? 1 : '', codexViewMode==='full' ? 1 : ''].filter(Boolean).length; }
 function codexFilterBadge(){
   const t = document.getElementById('cxFiltersToggle'); if(!t) return; const n = codexFilterCount(); let b = t.querySelector('.cx-fcount');
   if(!n){ if(b) b.remove(); return; } if(!b){ b = document.createElement('b'); b.className = 'cx-fcount'; t.append(' ', b); } b.textContent = n;

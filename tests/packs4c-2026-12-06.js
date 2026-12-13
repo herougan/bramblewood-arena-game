@@ -22,7 +22,7 @@ const firstOf = (pred)=> ids.map(i=> D[i]).find(pred);
 const pool = ids.filter(i=> D[i].source && D[i].source.kind === 'pack' && Number(D[i].source.tier) === 11);
 { ok(F.cardSeriesOf(D['honey-bee']) === 'series0', '1. Honey Bee (starter) is Series 0: ' + F.cardSeriesOf(D['honey-bee']));
   ok(pool.length && pool.every(i=> F.cardSeriesOf(D[i]) === 'factions'), '1. every Factions-pool card is Factions');
-  ok(F.cardSeriesOf(Object.assign({}, D['honey-bee'], {subfaction: 'greenhood'})) === 'factions', '1. a subfaction card is Factions');
+  ok(F.cardSeriesOf(Object.assign({}, D['honey-bee'], {subfaction: 'kindlers'})) === 'series0', '1. a subfaction card is not Factions (SUBFAC1 2026-12-13: separate from faction)');
   ok(F.cardSeriesOf(Object.assign({}, pool.length ? D[pool[0]] : {}, {series: 0})) === 'series0', '1. the owner series field wins over the Factions pool');
   ok(F.cardSeriesOf(Object.assign({}, D['honey-bee'], {series: 1})) === 'series1', '1. series 1 reads series1');
   const pk = ids.map(i=> D[i]).filter(d=> d.source && d.source.kind === 'pack' && [1, 2, 3, 4, 5, 98, 99].includes(Number(d.source.tier)) && F.cardSeriesOf(d));

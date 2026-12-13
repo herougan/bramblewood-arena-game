@@ -27498,7 +27498,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7b2de764ea", "es": "assets/lang/es.js?v=4fec132af6", "fr": "assets/lang/fr.js?v=144f5fbe92", "id": "assets/lang/id.js?v=d18e9ee542", "it": "assets/lang/it.js?v=fe89c1f0c6", "ja": "assets/lang/ja.js?v=b7255587d7", "ko": "assets/lang/ko.js?v=b797c26197", "pt": "assets/lang/pt.js?v=47f06f57a7", "ta": "assets/lang/ta.js?v=66f5ecaaa4", "tl": "assets/lang/tl.js?v=078c5b7373", "zh-Hans": "assets/lang/zh-Hans.js?v=be77075190", "zh-Hant": "assets/lang/zh-Hant.js?v=33b65a83ef"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=82db9482f9", "es": "assets/lang/es.js?v=6d1283a250", "fr": "assets/lang/fr.js?v=a3e402a388", "id": "assets/lang/id.js?v=06daaadb6f", "it": "assets/lang/it.js?v=d7dfa476a2", "ja": "assets/lang/ja.js?v=5c98096213", "ko": "assets/lang/ko.js?v=ced04cfcd6", "pt": "assets/lang/pt.js?v=bcfda85a28", "ta": "assets/lang/ta.js?v=e36a92613c", "tl": "assets/lang/tl.js?v=0ff13bc40a", "zh-Hans": "assets/lang/zh-Hans.js?v=2e08db9e58", "zh-Hant": "assets/lang/zh-Hant.js?v=71a0e58bb6"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31968,7 +31968,20 @@ const TEXT =  {
   "ui.sknew2-log-sweep": "{name} sweeps the whole row.",
   "ui.sknew2-log-excavate": "{name} digs up {card}.",
   "ui.sknew2-log-excavate-foe": "{name} digs up a card.",
-  "ui.sknew2-log-excavate-none": "{name} digs, but finds nothing."
+  "ui.sknew2-log-excavate-none": "{name} digs, but finds nothing.",
+  "ui.subfac-thieves-guild": "Thieves' Guild",
+  "ui.subfac-kindlers": "The Kindlers",
+  "ui.subfac-lantern-athenaeum": "The Lantern Athenaeum",
+  "ui.subfac-hollow-tithe": "The Hollow Tithe",
+  "ui.subfac-dune-chorus": "The Dune Chorus",
+  "ui.subfac-thieves-guild-blurb": "Raccoons, magpies and rats who take what you will not miss.",
+  "ui.subfac-kindlers-blurb": "Firehawks and fire-keepers who answer to the flame.",
+  "ui.subfac-lantern-athenaeum-blurb": "Owls and glowing things who keep the lamps and the lore.",
+  "ui.subfac-hollow-tithe-blurb": "Devils and night-things who collect what is owed.",
+  "ui.subfac-dune-chorus-blurb": "Desert lizards who trade and sing across the dunes.",
+  "ui.subfac-all": "All clans",
+  "ui.subfac-filter": "Clan",
+  "ui.subfac-filter-tip": "Show only the cards of one subfaction"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
