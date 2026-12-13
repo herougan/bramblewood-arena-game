@@ -4,6 +4,24 @@ _Generated from `decisions.json` (2026-12-13). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**CONSIST1-1. The Thistle Baron leads Map 1's elite, but players get him on Map 21** · Decide · Balance · asked 2026-12-13
+- Every other Maps 0-40 fight now shows only cards a player can have by then (the other 124 late entries were made obtainable earlier or swapped). The Baron (Heroic, a Star Path card from Map 21) is 1-5's namesake from your flavour pass, so he was kept.
+  - a) Keep him: a preview of a later card
+  - b) Swap him for a Map 1 card and rename the fight
+- **Default:** a
+
+**CONSIST1-3. Anvilwhisker Otter: Scrap Yard reward, not the Wild Yak King's** · Decide · Balance · asked 2026-12-14
+- BAL12-6 a made the otter the Wild Yak King's (Map 39, 19-6) reward. Your Maps 0-40 table lists it earlier, on the Scrap Yard (Map 36) as a Salvage carrier, so CONSIST1 made it the Scrap Yard's 71-3 reward; the Land Iguana pays 19-6.
+  - a) Keep: Scrap Yard reward
+  - b) Back to 19-6, and off the Scrap Yard list
+- **Default:** a
+
+**CONSIST1-2. 3 skirmish rewards are also your pack picks** · Decide · Balance · asked 2026-12-13
+- Boar Rampager (Map 34 fight 28-6), Red-tailed Hawk (Map 11, 25-7) and Muntjac (Map 47, 35-2) are first-clear rewards and in your pack extras (Packs 2 / 2 / 1). Your rule: a skirmish reward is never a pack card.
+  - a) Pack cards only: their fights pay another card of the map
+  - b) Rewards only: out of the packs
+- **Default:** a
+
 **PRICE1-1. 8 of your fliers are over budget at Flying x1.38** · Decide · Balance · asked 2026-12-13
 - Flying's home-map measure raised its price (x1.19 -> 1.38); 87 cards were re-fit. Your cards were not touched: Owl Sentinel 113%, Bee Forager 107%, Hawk Arrowkeeper 106%, Ford Kingfisher 105%, Eagle-Owl Quartermaster 103%, Gull Thief 101%, Red-billed Chough 100%, Bee Knight 103%. The tests hold them for you.
   - a) Keep them as they are (outside the budget on purpose)

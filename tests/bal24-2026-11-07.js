@@ -22,8 +22,10 @@ const size = d => Object.values(d).reduce((t, k) => t + k, 0);
 // ---- 1. the simulated ladder ----
 const pro = J('canonical/pro-skirmishes.json'), set = J('docs/balance/ref/ref-ladder.json');
 ok(fs.existsSync(path.join(ROOT, 'tools', 'bal24', 'ladder_sim_2026_11_07.js')), 'the simulator tool exists');
-const ids = Object.keys(pro.maps).filter(id => pro.maps[id].map <= 20);
-ok(ids.length === 36, 'Maps 0-20 and their side maps: ' + ids.length + ' PRO entries');
+// 2026-12-14 (CONSIST1): pro-skirmishes.json carries the MAPS3 numbers now, and 12 of the 36 maps BAL24 simulated (the old Maps 0-20 and
+// their side maps) sit past Map 20 (pro-skirmishes.json consist1.renamed); the 36 are the simulated ladders, and every Maps 0-20 entry is one of them
+const band = Object.keys(pro.maps).filter(id => pro.maps[id].map <= 20), ids = Object.keys(pro.maps).filter(id => set.ladder[id] && set.ladder[id].source === 'bal24-sim');
+ok(ids.length === 36 && band.every(id => ids.includes(id)), 'Maps 0-20 and their side maps: ' + ids.length + ' PRO entries (' + band.length + ' on Maps 0-20 now, all simulated)');
 let differ = 0, compared = 0;
 for (const id of ids) {
   const L = set.ladder[id]; ok(L && L.source === 'bal24-sim', id + ': a simulated ladder'); if (!L || L.source !== 'bal24-sim') continue;
@@ -62,16 +64,18 @@ const MK = mm ? JSON.parse(mm[1]) : { marks: {} };
   fs.readdirSync(dir).filter(f => /^pro-ease-.*\.json$/.test(f)).forEach(f => { let d; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { return; } const r = (d.settings || {}).refs || [];
     if (r.includes('map') && r.some(x => /^ladder-/.test(x)) && (!best || (d.generated || '') > (best.d.generated || ''))) best = { f, d }; });
   ok(!!best && MK.file === 'docs/balance/' + best.f, 'the marks come from the newest pro_ease file with the ladder (' + (best && best.f) + ')');
-  if (best) { const rows = {}; best.d.rows.forEach(r => (rows[r.id] = rows[r.id] || []).push(r)); let n = 0, wpro = 0;
+  // 2026-12-14 (CONSIST1): rows join a deck by map id and deck id, and a re-keyed deck also reads its old id's rows (idWas), as assemble_arena.py does
+  if (best) { const rows = {}; best.d.rows.forEach(r => { const k = r.mapId + '|' + r.id; (rows[k] = rows[k] || []).push(r); }); let n = 0, wpro = 0;
+    const rowsOf = (mid, e) => (rows[mid + '|' + e.id] || []).concat(e.idWas ? rows[mid + '|' + e.idWas] || [] : []);
     for (const id of ids) { const m = pro.maps[id];
       for (const [decks, sfx, weak] of [[(m.bpro && m.bpro.length ? m.bpro : m.pro) || [], '-SK', false], [m.wpro || [], '-WK', true]]) { if (!decks.length) continue;
-        const key = decks[0].id.replace(/-[BW]?PRO-\d+$/, '') + sfx, rs = decks.flatMap(e => rows[e.id] || []), lad = rs.filter(r => /^ladder-/.test(r.ref)), mp = rs.filter(r => r.ref === 'map');
+        const key = decks[0].id.replace(/-[BW]?PRO-\d+$/, '') + sfx, rs = decks.flatMap(e => rowsOf(id, e)), lad = rs.filter(r => /^ladder-/.test(r.ref)), mp = rs.filter(r => r.ref === 'map');
         // 2026-11-11 (SKIR1): decks SKIR1 searched under new ids (the Old Bramble's first BPRO) have no rows in a ladder file older than them
         if (!lad.length && decks.every(e => (e.source || {}).package === 'SKIR1')) { console.log('  · ' + key + ': SKIR1 decks, not in ' + best.f + ' yet'); continue; }
         if (!lad.length) { ok(false, key + ': no ladder rows in ' + best.f); continue; } n++; if (weak) wpro++;
         const win = Math.round(lad.reduce((t, r) => t + r.losses, 0) / lad.reduce((t, r) => t + r.n, 0) * 1000) / 1000, mref = Math.round(mp.reduce((t, r) => t + r.wins, 0) / mp.reduce((t, r) => t + r.n, 0) * 1000) / 1000;
         // the flag is per deck: any PRO / BPRO deck the Map reference beats over 85% (N-SK), any WPRO deck under 50% (N-WK)
-        const judged = weak ? decks : (m.pro || []).concat(m.bpro || []), hit = judged.map(e => { const rs = (rows[e.id] || []).filter(r => r.ref === 'map'); return rs.length ? [e.id, Math.round(rs.reduce((t, r) => t + r.wins, 0) / rs.reduce((t, r) => t + r.n, 0) * 1000) / 1000] : null; }).filter(x => x && (weak ? x[1] < 0.5 : x[1] > 0.85));
+        const judged = weak ? decks : (m.pro || []).concat(m.bpro || []), hit = judged.map(e => { const rs = rowsOf(id, e).filter(r => r.ref === 'map'); return rs.length ? [e.id, Math.round(rs.reduce((t, r) => t + r.wins, 0) / rs.reduce((t, r) => t + r.n, 0) * 1000) / 1000] : null; }).filter(x => x && (weak ? x[1] < 0.5 : x[1] > 0.85));
         const flag = hit.length ? (weak ? 'strong' : 'weak') : null, got = MK.marks[key] || {};
         ok(Math.abs(got.win - win) < 0.0011 && Math.abs(got.mapRef - mref) < 0.0011 && got.flag === flag && JSON.stringify(got.flagDecks) === JSON.stringify(hit.map(x => x[0])), `${key}: baked mark ${JSON.stringify(got)} = win ${win}, Map reference ${mref}, flag ${flag} ${hit.map(x => x[0])}`); } }
     ok(n >= 60 && wpro >= 30, `marks for every N-SK and N-WK of Maps 0-20 (${n}, ${wpro} N-WK)`); } }

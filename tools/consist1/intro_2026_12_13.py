@@ -18,6 +18,10 @@ for mid, rows in sug.items():
     for r in rows:
         w = re.sub(r'^Map \d+, [^:]+:', 'Map %d, %s:' % (num[mid], name[mid]), r['why']); w = re.sub(r'^Map \d+(?=:)', 'Map %d' % num[mid], w)
         if w != r['why']: r['why'] = w; fixed += 1
+# 2026-12-14 (CONSIST1, tests/ui30 #16): a rerun drops this script's own rows first, and a skill on any row (an earlier or a later map) or the
+# map's own intro keyword is never picked again
+for mid in [m for m, rows in sug.items() if rows and all('featured in the owner' in r['why'] for r in rows) or (not rows and m in num)]: del sug[mid]
+kw = json.load(open('canonical/map-keywords.json', encoding='utf-8'))['keywords']
 seen = {}
 for mid in sorted(sug, key=lambda m: num.get(m, 999)):
     for r in sug[mid]: seen.setdefault(r['skill'], num.get(mid, 999))
@@ -28,13 +32,13 @@ for mid in sorted((m for m in num if num[m] <= 40), key=lambda m: num[m]):
     for f in feats.get(mid, []):
         if not f['keys']: continue
         k = f['keys'][0]
-        if k in seen and seen[k] <= num[mid]: continue
+        if k in seen or k == kw.get(mid): continue
         n = len(f['list']); rows.append({'skill': k, 'why': f"Map {num[mid]}, {name[mid]}: {f['name']}, featured in the owner's Maps 0-40 table ({n} card{'s' if n != 1 else ''} on the list)"})
         seen[k] = num[mid]
     sug[mid] = rows; added.append(f"{mid} ({num[mid]}): {', '.join(r['skill'] for r in rows) or 'none new'}")
 ordered = dict(sorted(sug.items(), key=lambda kv: num.get(kv[0], 999)))
 d['suggestions'] = ordered
-d['_about'] = d['_about'].rstrip() + ' 2026-12-13 (CONSIST1): rows for the 21 Maps 0-40 that had none, from the owner\'s featured skills (canonical/map-skills.json); "Map N" follows MAPS3 (tools/consist1/intro_2026_12_13.py).'
+if 'CONSIST1' not in d['_about']: d['_about'] = d['_about'].rstrip() + ' 2026-12-13 (CONSIST1): rows for the 21 Maps 0-40 that had none, from the owner\'s featured skills (canonical/map-skills.json); "Map N" follows MAPS3 (tools/consist1/intro_2026_12_13.py).'
 print('why numbers fixed', fixed); print('\n'.join(added))
 if not DRY:
     raw = open(P, encoding='utf-8').read()

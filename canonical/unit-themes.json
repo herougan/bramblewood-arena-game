@@ -1322,35 +1322,35 @@
   "units": 967,
   "live": 963,
   "pool": 4,
-  "proposed": 127,
+  "proposed": 126,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
-   "type": 627,
-   "home map": 154,
-   "fights": 61,
+   "type": 623,
+   "home map": 159,
+   "fights": 60,
    "fallback": 71,
    "name": 23,
    "manual": 22,
    "other": 9
   },
   "biome": {
-   "river": 104,
-   "desert-glass": 48,
+   "river": 103,
+   "desert-glass": 49,
    "reef-ocean": 68,
    "meadow-forest": 169,
-   "mountain-sky": 51,
+   "mountain-sky": 50,
    "taiga": 19,
    "village-keep": 51,
-   "jungle": 39,
+   "jungle": 41,
    "redwood": 13,
-   "maze-briar": 15,
+   "maze-briar": 14,
    "fungal": 8,
    "volcanic-ash": 69,
    "coast": 41,
-   "caves": 51,
+   "caves": 52,
    "swamp": 73,
-   "long-grass": 13,
+   "long-grass": 12,
    "tundra-ice": 40,
    "cliffs": 49,
    "savanna": 29,
@@ -2630,15 +2630,17 @@
     "Canid"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "mbs"
+    ],
     "fights": {
      "mbs": 10,
      "mrf": 9
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "fights mostly on village-keep",
+    "biome": "home map mbs",
     "family": "species Canid",
     "faction": "Dog / Cat"
    }
@@ -7665,8 +7667,8 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "maze-briar",
-    "desert-glass"
+    "desert-glass",
+    "maze-briar"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -7696,14 +7698,16 @@
     "Rodent"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "mdv"
+    ],
     "fights": {
      "mdv": 9
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "type Porcupine; fights mostly on desert-glass",
+    "biome": "home map mdv; type Porcupine",
     "family": "species Rodent",
     "faction": "craft folk type"
    }
@@ -16742,7 +16746,6 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "long-grass",
     "caves"
    ],
    "family": "mammal",
@@ -16752,8 +16755,8 @@
    "subtype": null,
    "faction": "hollow-kin",
    "size": "small",
-   "stage": 3,
-   "firstMap": 16,
+   "stage": 2,
+   "firstMap": 9,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -16774,15 +16777,16 @@
    ],
    "maps": {
     "home": [
-     "ml"
+     "m4"
     ],
     "fights": {
+     "m4": 1,
      "mcq": 9
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map ml; type Cave",
+    "biome": "home map m4",
     "family": "species Rodent",
     "faction": "Cave + mole / bat / salamander"
    }
@@ -27428,8 +27432,8 @@
    "status": "live",
    "rarity": "rare",
    "biomes": [
-    "mountain-sky",
-    "jungle"
+    "jungle",
+    "mountain-sky"
    ],
    "family": "mammal",
    "sub": "Mammal",
@@ -27459,14 +27463,16 @@
     "Mammal"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "mdd"
+    ],
     "fights": {
      "mdd": 6
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "type Mountain; fights mostly on jungle",
+    "biome": "home map mdd; type Mountain",
     "family": "species Mammal",
     "faction": "default"
    }
@@ -30628,8 +30634,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "river",
-    "jungle"
+    "jungle",
+    "river"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -30664,14 +30670,16 @@
     "Insect"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "msf"
+    ],
     "fights": {
      "msf": 13
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "type River; fights mostly on jungle",
+    "biome": "home map msf; type River",
     "family": "species Insect",
     "faction": "default"
    }
@@ -31740,7 +31748,7 @@
     "home": [],
     "fights": {
      "mu": 6,
-     "m4": 4,
+     "m4": 3,
      "mtr": 10,
      "muc": 12
     }
@@ -39334,14 +39342,16 @@
     "Bird"
    ],
    "maps": {
-    "home": [],
+    "home": [
+     "m21"
+    ],
     "fights": {
      "m21": 19
     }
    },
-   "source": "pack",
+   "source": "map",
    "why": {
-    "biome": "type Mountain",
+    "biome": "home map m21",
     "family": "species Bird",
     "faction": "default"
    }
@@ -60655,97 +60665,6 @@
     "biome": "Caddisfly Casemaker's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Caddisfly Casemaker",
     "faction": "from Caddisfly Casemaker"
-   }
-  },
-  {
-   "id": "elder-ford-dragonfly",
-   "name": "Old Ford Dragonfly",
-   "internalName": "Elder Ford Dragonfly",
-   "nameProposal": true,
-   "icon": "🪰",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "river",
-    "meadow-forest"
-   ],
-   "family": "insect",
-   "sub": "Insect",
-   "animal": "dragonfly",
-   "animalGroup": "dragonfly",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 4,
-   "firstMap": 49,
-   "body": {
-    "cost": 1,
-    "wait": 1,
-    "attack": 2,
-    "health": 12,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Insect",
-    "River",
-    "Insect"
-   ],
-   "maps": {
-    "home": [
-     "mo"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "elder",
-    "of": "ford-dragonfly",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
-    "eff": {
-     "attack": 2,
-     "health": 3
-    },
-    "N": 23.32,
-    "N2": 94.87,
-    "x1": 18,
-    "x2": 24,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.8,
-      "health": 2
-     },
-     "cost": 1,
-     "wait": 1,
-     "attack": 2,
-     "health": 8
-    },
-    "baseSkills": [
-     [
-      "flying",
-      null
-     ],
-     [
-      "speed",
-      "kind swift"
-     ]
-    ],
-    "map": "mo",
-    "mapName": "The Old Bramble",
-    "mapNo": 49
-   },
-   "why": {
-    "biome": "Ford Dragonfly's ground, later on The Old Bramble (Map 49)",
-    "family": "from Ford Dragonfly",
-    "faction": "from Ford Dragonfly"
    }
   },
   {

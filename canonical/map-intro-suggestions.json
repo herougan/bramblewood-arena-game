@@ -209,16 +209,7 @@
     "why": "Map 21, Pinewood Taiga: the first of the wolf packs (1 card)"
    }
   ],
-  "mfs": [
-   {
-    "skill": "iceBolt",
-    "why": "Map 22, Frostbitten Shore: Ice Bolt, featured in the owner's Maps 0-40 table (2 cards on the list)"
-   },
-   {
-    "skill": "hibernate",
-    "why": "Map 22, Frostbitten Shore: Hibernate, featured in the owner's Maps 0-40 table (2 cards on the list)"
-   }
-  ],
+  "mfs": [],
   "mtp": [
    {
     "skill": "regen",
@@ -295,10 +286,6 @@
   ],
   "mpc": [
    {
-    "skill": "mountainClimber",
-    "why": "Map 28, Painted Canyon: Mountain Climber, featured in the owner's Maps 0-40 table (4 cards on the list)"
-   },
-   {
     "skill": "enfeeble",
     "why": "Map 28, Painted Canyon: Enfeeble, featured in the owner's Maps 0-40 table (2 cards on the list)"
    },
@@ -343,10 +330,6 @@
    {
     "skill": "harbinger",
     "why": "Map 31, Bone Canyon: Harbinger, featured in the owner's Maps 0-40 table (2 cards on the list)"
-   },
-   {
-    "skill": "carrion",
-    "why": "Map 31, Bone Canyon: Carrion, featured in the owner's Maps 0-40 table (3 cards on the list)"
    }
   ],
   "mrf": [
