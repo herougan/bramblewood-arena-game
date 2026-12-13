@@ -1,0 +1,247 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-13T22:00:42.662Z",
+ "map": {
+  "id": "ms",
+  "num": 6,
+  "name": "The Sunken Grove"
+ },
+ "level": 1,
+ "pool": [
+  "constrictor-coil",
+  "cottonmouth-matriarch",
+  "crocodile-ambusher",
+  "cypress-root-lurker",
+  "hedgehog-herbalist",
+  "mudpuppy",
+  "muskrat-reedgatherer",
+  "newt-doctor",
+  "nutria-reedcutter",
+  "river-carp",
+  "swamp-alligator"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|ms",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:5-A-1",
+   "label": "vs 5-A-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:5-A-2",
+   "label": "vs 5-A-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:5-A-3",
+   "label": "vs 5-A-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:5-A-4",
+   "label": "vs 5-A-4 boss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 5-A-1's field"
+  },
+  {
+   "key": "mirror|ref:road15",
+   "label": "vs reference deck (Map 15) under 5-A-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 5-A-3's field"
+  }
+ ],
+ "steps": 7,
+ "moves": 3,
+ "games": 2072,
+ "seconds": 37,
+ "weak": [
+  {
+   "deck": {
+    "constrictor-coil": 4,
+    "crocodile-ambusher": 4,
+    "cypress-root-lurker": 4,
+    "hedgehog-herbalist": 3,
+    "river-carp": 1,
+    "swamp-alligator": 4
+   },
+   "score": 0.0476,
+   "ci": [
+    0.0156,
+    0.0797
+   ],
+   "vsRef": 0.0278,
+   "refWins": 0.9722,
+   "labels": [
+    "big (19 copies at 1+ Lumber, average 1.6)",
+    "bleed x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:5-A-1",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-A-2",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-A-3",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-A-4",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road15",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "constrictor-coil": 4,
+    "cottonmouth-matriarch": 3,
+    "crocodile-ambusher": 4,
+    "cypress-root-lurker": 4,
+    "muskrat-reedgatherer": 3,
+    "swamp-alligator": 2
+   },
+   "score": 0.1429,
+   "ci": [
+    0.0904,
+    0.1954
+   ],
+   "vsRef": 0.1667,
+   "refWins": 0.8333,
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 1.4)",
+    "evasion x7",
+    "bleed x6"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:5-A-1",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-A-2",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-A-3",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-A-4",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road15",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.2083,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "5-A-BPRO-1",
+  "deck": {
+   "cottonmouth-matriarch": 3,
+   "mudpuppy": 4,
+   "muskrat-reedgatherer": 3,
+   "nutria-reedcutter": 4,
+   "peat-cutter-vole": 4,
+   "swamp-alligator": 2
+  },
+  "score": 0.6845,
+  "ci": [
+   0.6182,
+   0.7508
+  ],
+  "vsRef": 0.5694,
+  "refWins": 0.4306,
+  "labels": [
+   "swarm (15 copies at 0 Lumber)",
+   "economy (4 resource makers)"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:5-A-1",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-A-2",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-A-3",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-A-4",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road15",
+    "p": 0.4583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.6667,
+    "n": 24
+   }
+  ]
+ }
+}
