@@ -15335,8 +15335,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 0,
-    "health": 5,
+    "attack": 1,
+    "health": 2,
     "dmg": "physical",
     "resist": []
    },
@@ -30643,14 +30643,14 @@
    "animalGroup": "mayfly",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 4,
    "firstMap": 35,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 7,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -32242,14 +32242,14 @@
    "animalGroup": "wasp",
    "subtype": null,
    "faction": "hives",
-   "size": "small",
+   "size": "tiny",
    "stage": 4,
    "firstMap": 35,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 3,
-    "health": 4,
+    "attack": 2,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
