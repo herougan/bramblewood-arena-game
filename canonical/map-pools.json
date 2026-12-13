@@ -220,7 +220,8 @@
   "2026-12-13 CONSIST1 drop sparrow-chick off mv: first obtainable after the Scout Camp (Sparrow Chick and Ibex Rockcaller on Map 46, Chamois Leaper now Painted Canyon's reward, Map 28); the camp's four fights already pay; no featured-skill carrier",
   "2026-12-13 CONSIST1 drop ibex-rockcaller off mv: first obtainable after the Scout Camp (Sparrow Chick and Ibex Rockcaller on Map 46, Chamois Leaper now Painted Canyon's reward, Map 28); the camp's four fights already pay; no featured-skill carrier",
   "2026-12-13 CONSIST1 drop chamois-leaper off mv: first obtainable after the Scout Camp (Sparrow Chick and Ibex Rockcaller on Map 46, Chamois Leaper now Painted Canyon's reward, Map 28); the camp's four fights already pay; no featured-skill carrier",
-  "2026-12-13 CONSIST1 add glacier-yak on m3 special: The Wild Yak King leads with a yak obtainable by Map 39 (the Wild Yak card is first obtainable on Map 46)"
+  "2026-12-13 CONSIST1 add glacier-yak on m3 special: The Wild Yak King leads with a yak obtainable by Map 39 (the Wild Yak card is first obtainable on Map 46)",
+  "2026-12-13 CONSIST1 add hedgerow-shrew on m1: Map 0 features Foraging (canonical/map-skills.json) and had one carrier on its list; the hedge shrew of Map 1's list, same pack and obtain map (Map 0)"
  ],
  "maps": {
   "m1": {
@@ -238,7 +239,8 @@
     "worker-ant",
     "pond-trout",
     "farm-dog",
-    "house-cat"
+    "house-cat",
+    "hedgerow-shrew"
    ],
    "submaps": {
     "mtut12": [

@@ -1,0 +1,4 @@
+{
+ "_about": "CONSIST1 (2026-12-13) item 6: Map 0's featured Foraging had one list carrier (Duck Paddler; the starters stay vanilla). The Hedgerow Shrew (Common, Foraging, a Pack 1 card first obtainable on Map 0 already) joins Map 0's list: same pack, same obtain map, no fight changed. Fork on Map 16 is left as it is (decision SKMAP1-2, octopus-only, open).",
+ "lists": {"m1": {"add": ["hedgerow-shrew"], "why": "Map 0 features Foraging (canonical/map-skills.json) and had one carrier on its list; the hedge shrew of Map 1's list, same pack and obtain map (Map 0)"}}
+}

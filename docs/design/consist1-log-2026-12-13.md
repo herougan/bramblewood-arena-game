@@ -12,7 +12,7 @@ Next step: item 1 card power of the moved cards (bash tools/skmap2/cardpow_2026_
 - [ ] 3 pro-skirmishes.json re-key
 - [ ] 4 packs (map-picks, pack-bonus-suggestions, pack-plan)
 - [ ] 5 biome data (map-fields, intro suggestions, layouts Map 2, MAP_MUSIC m21)
-- [ ] 6 skills (Foraging 2nd carrier; Fork left as is, SKMAP1-2)
+- [x] 6 skills: hedgerow-shrew on Map 0's list (plan-skills.json; same pack, obtain map 0, no fight changed); Fork left (SKMAP1-2 open)
 - [ ] 7 balance data (card-balance / card-power rows)
 - [ ] 8 old names in player text
 - [ ] 9 hub Biomes tab

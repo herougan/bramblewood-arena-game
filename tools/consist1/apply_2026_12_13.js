@@ -3,7 +3,7 @@
 //   source   {card: "mapId:node"}       the card becomes that fight's skirmish-exclusive first-clear card (cards.json source {kind:'map', id, node})
 //   firstPack {"mapId:node": card|null} SKIRMISH_FIRST_PACK_CARDS rows (added, replaced, or removed with null)
 //   freePack {"mapId:node": pack|null}  SKIRMISH_FIRST_PACKS rows; autoFree: an old source fight left paying nothing gets its season's pack (RW3 GD2-4)
-//   lists    {mapId: {del, specialAdd, specialDel, why}}   canonical/map-pools.json (a dated _changes line each)
+//   lists    {mapId: {add, del, specialAdd, specialDel, why}}   canonical/map-pools.json (a dated _changes line each)
 //   fights   {"mapId:key": {swap, deck, leaders, showcase, name, icon, why}}   the fight line in arena_app.js, scoped to its map, with a dated note
 // Checks before writing (--dry prints only): a pack card paid once, on its map's pool, a pack source; the swaps find their cards.
 //   node tools/consist1/apply_2026_12_13.js <plan.json> [--dry]
@@ -60,6 +60,7 @@ Object.keys(fp).forEach(k => { if (((exclAt[k] || []).length || fpc[k]) && FP[k]
 // ---- 4. lists
 const listChanges = [];
 Object.entries(plan.lists || {}).forEach(([mid, v]) => { const e = pools[mid]; if (!e) return errs.push('lists: no pool ' + mid);
+  (v.add || []).forEach(id => { if (!by[id]) return errs.push('lists: no card ' + id); if (e.cards.includes(id)) return; e.cards.push(id); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 add ${id} on ${mid}: ${v.why}`); });
   (v.del || []).forEach(id => { const i = e.cards.indexOf(id); if (i < 0) return errs.push(`lists ${mid}: ${id} not on the list`); e.cards.splice(i, 1); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 drop ${id} off ${mid}: ${v.why}`); });
   (v.specialDel || []).forEach(id => { const i = (e.special || []).indexOf(id); if (i < 0) return errs.push(`lists ${mid}: ${id} not on special`); e.special.splice(i, 1); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 drop ${id} off ${mid} special: ${v.why}`); });
   (v.specialAdd || []).forEach(id => { if (!by[id]) return errs.push('lists: no card ' + id); e.special = e.special || []; if (!e.special.includes(id)) e.special.push(id); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 add ${id} on ${mid} special: ${v.why}`); }); });
