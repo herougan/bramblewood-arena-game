@@ -15362,7 +15362,7 @@ function playReferenceGame(ctx, g, maxMs){
   return {win: !!(over && b && !a), loss: !!(over && a && !b), rounds: r, hpLeft: Math.max(0, P[1].hq.hp) / P[1].hq.maxHp, timedOut};
 }
 function simulateReferenceFight(){ return ensureGroup("admin").then(()=> simulateReferenceFight.apply(this, arguments)); }
-const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.579cf57213.js"} ;
+const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.e792a84fbc.js"} ;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }

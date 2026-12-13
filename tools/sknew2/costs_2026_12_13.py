@@ -39,9 +39,9 @@ for i, (key, n, scale, extra) in ITEMS.items():
     if 'pow' in o: r['pow'] = o['pow']
     elif 'pow' in r and scale != 'n': del r['pow']
     r.update(extra)
-    s = s.replace(line, json.dumps(r, ensure_ascii=False, separators=(',', ':')) + trail)
+    s = s.replace(line, '  ' + json.dumps(r, ensure_ascii=False, separators=(',', ':')) + trail)
 # Dry: readings recorded, price kept (a terrain skill: its home map's reading)
 m = row_of('dry'); line = m.group(0); trail = ',' if line.endswith(',') else ''; r = json.loads(line.rstrip(','))
 r['sknew2'] = OVERRIDE.get('dry', {}).get('why', '')
-s = s.replace(line, json.dumps(r, ensure_ascii=False, separators=(',', ':')) + trail)
+s = s.replace(line, '  ' + json.dumps(r, ensure_ascii=False, separators=(',', ':')) + trail)
 open(P, 'w').write(s); json.load(open(P)); print('ok')
