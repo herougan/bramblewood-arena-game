@@ -42,3 +42,8 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   Summary (latest read per card, tools/skmap2/powsum_2026_12_13.py -> docs/balance/skmap2/cardpow-summary-2026-12-13.json): 175 non-owner cards: 138 ok / 18 strong /
   17 weak / 2 unplayed (Dynamite Packrat, Malachite Golem; Bowhead Whale plays 6 of 300). Most of the rest sit at the budget's floor or cap (conflicts, as SKMAP1's).
   Tiny carriers (300 games): Paper Wasp 89, Mayfly Dancer 93, both at the budget floor (62% / 66%): no stat room; cost and Wait raise N too. Owner call needed (Tiny's price).
+- 21:05 texts: tools/skmap2/i18n_2026_12_13.py (12 card names, 12 flavour lines, the 8 renamed fights; 12 packs; game-texts.xlsx regenerated). Art list: 12 new cards
+  in /home/claude/briefs/art29-cards.json (every other card on a Maps 0-40 list has art). MAP_FOCUS_SKILLS re-derived (tools/mapfocus_from_skills_2026_12_13.js --apply):
+  22 + Ice Bolt, 30 + Scavenger, 36 + Salvager, 40 + Refinement; 37 Fragile -> brittleHit (the carriers' key); 31 Excavate still unmatched (no alias in the tool), Fossil a tag.
+  Road mid (GitHub 49093253183, bands 0-20 only): main 142: 74 in band / 86 within 10 / 14 beyond 20 (before 82 / 90 / 13): The Long Grass easier (Recoil's self-damage:
+  15-3 70 -> 92, 15-5 66 -> 85, 15-7 38.5 -> 61.5), Windfall 25-6 44 -> 66.5, Lilypad 2-A-5 73.5 -> 56, Mangrove 9-3 83 -> 66.5. Report only (owner 12-12 01:56).
