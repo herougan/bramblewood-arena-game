@@ -587,21 +587,24 @@ def _bal24_marks(pro):
     if not best: return out
     out["file"], out["generated"] = os.path.relpath(best[0], SCRATCH), best[1].get("generated")
     rows = {}
-    for r in best[1].get("rows") or []: rows.setdefault(r["id"], []).append(r)
+    # 2026-12-13 (CONSIST1): rows join a deck by (map id, deck id); a deck re-keyed to the MAPS3 order also finds the rows of its old id (idWas),
+    # and an old id that another map's deck now carries is not read for it (e.g. 9-PRO-1 was Mangrove Shallows', now Caves & Alcoves')
+    for r in best[1].get("rows") or []: rows.setdefault((r.get("mapId"), r["id"]), []).append(r)
+    rows_of = lambda mid, e: rows.get((mid, e["id"]), []) + (rows.get((mid, e["idWas"]), []) if e.get("idWas") else [])
     for mid, m in (pro.get("maps") or {}).items():
         sk, wk = m.get("bpro") or m.get("pro") or [], m.get("wpro") or []
         for decks, sfx, weak in ((sk, "-SK", False), (wk, "-WK", True)):
             if not decks: continue
             key = _re.sub(r"-[BW]?PRO-\d+$", "", decks[0]["id"]) + sfx
-            lad = [r for e in decks for r in rows.get(e["id"], []) if str(r.get("ref", "")).startswith("ladder-")]
-            mp = [r for e in decks for r in rows.get(e["id"], []) if r.get("ref") == "map"]
+            lad = [r for e in decks for r in rows_of(mid, e) if str(r.get("ref", "")).startswith("ladder-")]
+            mp = [r for e in decks for r in rows_of(mid, e) if r.get("ref") == "map"]
             if not lad and not mp: continue
             win = round(sum(r["losses"] for r in lad) / sum(r["n"] for r in lad), 3) if lad else None
             mref = round(sum(r["wins"] for r in mp) / sum(r["n"] for r in mp), 3) if mp else None
             # the flag is per deck: N-SK is TOO WEAK when any of the map's strong decks (PRO and BPRO, BAL21-2's 7-PRO-4 / 20-A-PRO-2 are PRO
             # decks) is beaten by the Map reference over 85%; N-WK is TOO STRONG when any WPRO deck holds it under 50%
             judged = (m.get("pro") or []) + (m.get("bpro") or []) if not weak else wk
-            per = [(e["id"], [r for r in rows.get(e["id"], []) if r.get("ref") == "map"]) for e in judged]
+            per = [(e["id"], [r for r in rows_of(mid, e) if r.get("ref") == "map"]) for e in judged]
             per = [(i, round(sum(r["wins"] for r in rs) / sum(r["n"] for r in rs), 3)) for i, rs in per if rs]
             hit = [(i, p) for i, p in per if (p > BAL24_RULE["skEasy"] if not weak else p < BAL24_RULE["wkStrong"])]
             out["marks"][key] = {"win": win, "n": sum(r["n"] for r in lad), "mapRef": mref, "flag": ("strong" if weak else "weak") if hit else None,

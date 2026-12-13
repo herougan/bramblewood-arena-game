@@ -9,7 +9,7 @@ Next step: item 1 card power of the moved cards (bash tools/skmap2/cardpow_2026_
 ## Steps
 - [x] 1 rewards / obtain maps: applied (plan docs/design/consist1/plan-rewards.json, tool tools/consist1/apply_2026_12_13.js), obtain maps regenerated, 5 budget fits (fixes-consist1); card power pending
 - [x] 2 pond-algae on 2-A-3 -> muskrat-reedgatherer (+ plan-rewards-b.json: mk:9-2 pack card to 9-5, m6:17-1 / mi:17-A-1 off-list rows)
-- [ ] 3 pro-skirmishes.json re-key
+- [x] 3 pro-skirmishes.json re-keyed (tools/consist1/pro_rekey_2026_12_13.js: map / name / side, deck ids by the PRO tool's rule, idWas, later; 10 entries beyond Map 40 flagged, none dropped); assemble's PRO marks join (map id, id | idWas); tests/pro pins for Gannet Cliffs re-pointed (MC = its key). tests/pro: 774 failing before -> 480 after (all left: stale decks on the SKMAP lists, rebake needed: consist1.offList, 35 maps)
 - [ ] 4 packs (map-picks, pack-bonus-suggestions, pack-plan)
 - [ ] 5 biome data (map-fields, intro suggestions, layouts Map 2, MAP_MUSIC m21)
 - [x] 6 skills: hedgerow-shrew on Map 0's list (plan-skills.json; same pack, obtain map 0, no fight changed); Fork left (SKMAP1-2 open)
