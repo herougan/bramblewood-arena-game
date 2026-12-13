@@ -1,0 +1,2105 @@
+{
+ "_about": "SKMAP2-CARDS (2026-12-13) Maps 21-40: carriers for every featured skill (2+ on the list, in a fight), the twelve new maps' lists and 7 fights, the fossil cards (owner 12-13 17:11), Frozen Crown / Ashen Slopes / Taiga clean-ups (off-biome cards out), the Watchtowers' and the Cenote's old fort / fig fight names renamed. Cards from maps now after 40 are added to the new lists and stay on their old ones.",
+ "new": [
+  {
+   "id": "cliff-swallow",
+   "name": "Cliff Swallow",
+   "animal": "cliff swallow",
+   "icon": "🐦",
+   "rarity": "common",
+   "attack": 1,
+   "health": 4,
+   "effects": {
+    "flying": true,
+    "masonry": 1
+   },
+   "species": [
+    "Bird"
+   ],
+   "archetypes": [
+    "Bird",
+    "Mountain"
+   ],
+   "map": "mpc",
+   "like": "pinecone-crossbill",
+   "levelBonus": {
+    "4": {
+     "health": 1
+    },
+    "8": {
+     "health": 1
+    },
+    "10": {
+     "attack": 1
+    }
+   },
+   "flavor": "It builds its nest of mud pellets under the overhang, one beakful at a time.",
+   "why": "Masonry carrier of Painted Canyon (mud nests on the canyon walls)"
+  },
+  {
+   "id": "mud-dauber-wasp",
+   "name": "Mud Dauber",
+   "animal": "mud dauber wasp",
+   "icon": "🐝",
+   "rarity": "common",
+   "attack": 2,
+   "health": 5,
+   "effects": {
+    "masonry": 1
+   },
+   "species": [
+    "Insect"
+   ],
+   "archetypes": [
+    "Insect",
+    "Desert"
+   ],
+   "map": "mpc",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "3": {
+     "health": 1
+    },
+    "6": {
+     "health": 1
+    },
+    "9": {
+     "health": 1
+    }
+   },
+   "flavor": "It plasters little clay tubes along the rock and fills each one with spiders.",
+   "why": "Masonry carrier of Painted Canyon (clay nests)"
+  },
+  {
+   "id": "sabretooth-fossil",
+   "name": "Sabre-tooth Skull",
+   "animal": "sabre-toothed cat",
+   "icon": "🦴",
+   "rarity": "common",
+   "attack": 2,
+   "health": 3,
+   "effects": {},
+   "species": [
+    "Fossil"
+   ],
+   "archetypes": [
+    "Desert",
+    "Fossil"
+   ],
+   "tags": [
+    "Fossil"
+   ],
+   "map": "mtr",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "Two great fangs still grin out of the tar.",
+   "why": "a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8)"
+  },
+  {
+   "id": "dire-wolf-fossil",
+   "name": "Dire Wolf Bones",
+   "animal": "dire wolf",
+   "icon": "🦴",
+   "rarity": "common",
+   "attack": 1,
+   "health": 4,
+   "effects": {},
+   "species": [
+    "Fossil"
+   ],
+   "archetypes": [
+    "Desert",
+    "Fossil"
+   ],
+   "tags": [
+    "Fossil"
+   ],
+   "map": "mtr",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "A whole pack went into the pool after one stuck horse.",
+   "why": "a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8)"
+  },
+  {
+   "id": "trilobite-fossil",
+   "name": "Trilobite",
+   "animal": "trilobite",
+   "icon": "🪲",
+   "rarity": "common",
+   "attack": 1,
+   "health": 3,
+   "effects": {},
+   "species": [
+    "Fossil"
+   ],
+   "archetypes": [
+    "Desert",
+    "Fossil"
+   ],
+   "tags": [
+    "Fossil"
+   ],
+   "map": "mbc",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "It rolled up to wait out the bad times. That was a long time ago.",
+   "why": "a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8)"
+  },
+  {
+   "id": "ammonite-fossil",
+   "name": "Ammonite",
+   "animal": "ammonite",
+   "icon": "🐚",
+   "rarity": "common",
+   "attack": 0,
+   "health": 6,
+   "effects": {},
+   "species": [
+    "Fossil"
+   ],
+   "archetypes": [
+    "Desert",
+    "Fossil"
+   ],
+   "tags": [
+    "Fossil"
+   ],
+   "map": "mbc",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "A stone spiral, coiled tighter than any snail.",
+   "why": "a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8)"
+  },
+  {
+   "id": "raptor-fossil",
+   "name": "Raptor Skeleton",
+   "animal": "raptor",
+   "icon": "🦴",
+   "rarity": "common",
+   "attack": 2,
+   "health": 2,
+   "effects": {},
+   "species": [
+    "Fossil"
+   ],
+   "archetypes": [
+    "Desert",
+    "Fossil"
+   ],
+   "tags": [
+    "Fossil"
+   ],
+   "map": "mbc",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "Even as bones, it looks like it is about to pounce.",
+   "why": "a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8)"
+  },
+  {
+   "id": "megalodon-fossil",
+   "name": "Megalodon Tooth",
+   "animal": "megalodon",
+   "icon": "🦴",
+   "rarity": "common",
+   "attack": 2,
+   "health": 2,
+   "effects": {},
+   "species": [
+    "Fossil"
+   ],
+   "archetypes": [
+    "Ocean",
+    "Fossil"
+   ],
+   "tags": [
+    "Fossil"
+   ],
+   "map": "mkf",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "A tooth as big as your paw, dropped among the kelp.",
+   "why": "a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8)"
+  },
+  {
+   "id": "mammoth-fossil",
+   "name": "Frozen Mammoth Calf",
+   "animal": "woolly mammoth",
+   "icon": "🦣",
+   "rarity": "common",
+   "attack": 1,
+   "health": 5,
+   "effects": {},
+   "species": [
+    "Fossil"
+   ],
+   "archetypes": [
+    "Tundra",
+    "Frost",
+    "Fossil"
+   ],
+   "tags": [
+    "Fossil"
+   ],
+   "map": "mfj",
+   "like": "dune-jackal",
+   "levelBonus": {
+    "5": {
+     "health": 1
+    },
+    "10": {
+     "health": 1
+    }
+   },
+   "flavor": "The ice kept it whole, fur and all.",
+   "why": "a fossil card (card tag Fossil, the one Excavate draws), deliberately weak, no budget fit (owner 12-13 17:11: Maps 30-40 hold 6-8)"
+  }
+ ],
+ "cards": {
+  "polar-bear": {
+   "set": {
+    "hibernate": true
+   },
+   "why": "Hibernate carrier of Frostbitten Shore (a denning bear)"
+  },
+  "sea-cucumber": {
+   "del": [
+    "triggers"
+   ],
+   "set": {
+    "regen": 1
+   },
+   "why": "Regenerate carrier of The Tide Pools (it regrows its own insides)"
+  },
+  "nudibranch": {
+   "del": [
+    "sequestration",
+    "immunity"
+   ],
+   "set": {
+    "daunt": {
+     "v": 1,
+     "lasts": "lasting"
+    },
+    "tide": true
+   },
+   "why": "Weaken carrier of The Tide Pools (stolen stingers); Sequestration is on no list"
+  },
+  "shingle-urchin": {
+   "del": [
+    "anchor"
+   ],
+   "set": {
+    "thorns": 1
+   },
+   "why": "a Tide Pools urchin; Anchor is on no list"
+  },
+  "coral-current-eel": {
+   "del": [
+    "electricity",
+    "wave"
+   ],
+   "set": {
+    "blast": {
+     "v": 1,
+     "type": "shock"
+    }
+   },
+   "why": "Electric Blast carrier of Storm Reef"
+  },
+  "voltaic-eel": {
+   "del": [
+    "electricity"
+   ],
+   "set": {
+    "blast": {
+     "v": 1,
+     "type": "shock"
+    }
+   },
+   "why": "Electric Blast carrier of Storm Reef"
+  },
+  "great-barracuda": {
+   "del": [
+    "pounce"
+   ],
+   "set": {
+    "momentum": true
+   },
+   "why": "Momentum carrier of Storm Reef (bursts of speed)"
+  },
+  "coral-reef-shark": {
+   "del": [
+    "pierce",
+    "overwhelm"
+   ],
+   "set": {
+    "momentum": true
+   },
+   "why": "Momentum carrier of Storm Reef"
+  },
+  "bloodscent-shark": {
+   "del": [
+    "hemorrhage"
+   ],
+   "set": {
+    "devour": {
+     "attack": 2,
+     "health": 2
+    }
+   },
+   "why": "Devour carrier of Storm Reef; Hemorrhage is a special (boss) skill"
+  },
+  "goblin-shark": {
+   "del": [
+    "gash"
+   ],
+   "set": {
+    "devour": {
+     "attack": 2,
+     "health": 2
+    }
+   },
+   "why": "Devour carrier of Storm Reef (its sling jaw); Gash is on no list"
+  },
+  "scree-goat": {
+   "set": {
+    "mountainClimber": true
+   },
+   "why": "Mountain Climber carrier of Painted Canyon"
+  },
+  "tarantula-hawk": {
+   "del": [
+    "primed"
+   ],
+   "set": {
+    "wither": 1
+   },
+   "why": "Wither carrier of Death Valley (its sting); Primed is on no list"
+  },
+  "pangolin-roller": {
+   "del": [
+    "sturdy"
+   ],
+   "set": {
+    "excavate": 1
+   },
+   "why": "Excavate carrier of Bone Canyon (it digs); Sturdy is on no list"
+  },
+  "badger-trench-digger": {
+   "del": [
+    "lastStand"
+   ],
+   "set": {
+    "excavate": 1
+   },
+   "why": "Excavate carrier of Bone Canyon (badgers dig up bones)"
+  },
+  "moat-snapper": {
+   "del": [
+    "armor"
+   ],
+   "set": {
+    "counterattack": true
+   },
+   "why": "Counterattack carrier of The Watchtowers (a snapping turtle bites back)"
+  },
+  "thornwood-palisade": {
+   "stats": [
+    2,
+    14
+   ],
+   "why": "Counterattack carrier of The Watchtowers (a curled hedgehog): a 0-Attack card never strikes back, so 2 Attack"
+  },
+  "cuttlefish-illusionist": {
+   "del": [
+    "stealth"
+   ],
+   "set": {
+    "mimic": true
+   },
+   "why": "Mimic carrier of Kelp Forest (a cuttlefish copies its surroundings)"
+  },
+  "glass-octopus": {
+   "del": [
+    "stealth"
+   ],
+   "set": {
+    "mimic": true
+   },
+   "why": "Mimic carrier of Kelp Forest"
+  },
+  "kelpborn-otter": {
+   "set": {
+    "blast": {
+     "v": 1,
+     "type": "water"
+    }
+   },
+   "why": "Water Blast carrier of Kelp Forest (a sea otter's splash)"
+  },
+  "tapir": {
+   "del": [
+    "tide"
+   ],
+   "set": {
+    "gorge": true
+   },
+   "why": "Gorge carrier of The Jungle (it gorges on fallen fruit)"
+  },
+  "fruit-bat-familiar": {
+   "del": [
+    "inherentDarkness"
+   ],
+   "set": {
+    "blind": 1
+   },
+   "why": "Blind carrier of The Cenote (a swoop out of the dark)"
+  },
+  "cave-swiftlet": {
+   "del": [
+    "keenSense"
+   ],
+   "set": {
+    "blind": 1
+   },
+   "why": "Blind carrier of The Cenote (a whirling flock)"
+  },
+  "lava-lizard": {
+   "del": [
+    "temper"
+   ],
+   "set": {
+    "immolation": 1
+   },
+   "why": "Immolation carrier of Ashen Slopes; Temper is a special skill"
+  },
+  "rockslide-ram": {
+   "del": [
+    "pounce"
+   ],
+   "set": {
+    "bludgeon": true
+   },
+   "why": "Bludgeon carrier of The Border Skirmish (a ram's head-butt)"
+  },
+  "cape-buffalo-bulwark": {
+   "del": [
+    "triggers"
+   ],
+   "set": {
+    "bludgeon": true
+   },
+   "why": "Bludgeon carrier of The Border Skirmish (a buffalo's boss of horn)"
+  }
+ },
+ "lists": {
+  "mt": {
+   "add": [
+    "timber-wolf-pack",
+    "wolfsbane-harrier",
+    "icefletch-fox",
+    "snow-bunting-archer"
+   ],
+   "del": [
+    "farm-dog",
+    "siege-rhino"
+   ]
+  },
+  "mfs": {
+   "add": [
+    "ice-petrel",
+    "beluga",
+    "polar-bear",
+    "cave-warlord",
+    "ringed-seal",
+    "harp-seal-pup",
+    "harbor-seal",
+    "bearded-seal",
+    "walrus-icebreaker",
+    "arctic-tern",
+    "greenland-shark",
+    "lemming-swarm",
+    "puffin-diver",
+    "grey-seal-bull"
+   ]
+  },
+  "mtp": {
+   "add": [
+    "rock-pool-starfish",
+    "sea-cucumber",
+    "moon-jelly",
+    "nudibranch",
+    "tidepool-trapper-crab",
+    "pincushion-urchin",
+    "sea-hare",
+    "cleaner-wrasse",
+    "blue-ringed-octopus",
+    "shingle-urchin",
+    "giant-clam",
+    "limpet-clinger"
+   ]
+  },
+  "mv": {
+   "add": [
+    "pinecone-crossbill",
+    "acorn-pelter-squirrel",
+    "smoke-raccoon",
+    "skunk-gasser",
+    "raccoon-bandit",
+    "raccoon-warlord"
+   ]
+  },
+  "msr": {
+   "add": [
+    "voltaic-eel",
+    "coral-current-eel",
+    "great-barracuda",
+    "coral-reef-shark",
+    "bloodscent-shark",
+    "goblin-shark",
+    "hammerhead-shark",
+    "reef-manta-glider",
+    "humpback-elder",
+    "whale-shark",
+    "nautiloid",
+    "sea-turtle-elder",
+    "electric-ray",
+    "reef-shark"
+   ]
+  },
+  "mcq": {
+   "add": [
+    "honey-badger-fury",
+    "quarry-troll",
+    "badger-stonemason",
+    "marmot-stonecutter",
+    "gravel-mole",
+    "prospector-mole",
+    "tithe-collector",
+    "magpie-collector",
+    "ore-smelter-mole",
+    "badger-sapper",
+    "pika-hoarder",
+    "quarry-mole"
+   ]
+  },
+  "mbs": {
+   "add": [
+    "squires-mount",
+    "goose-sentry",
+    "woodpecker-sapper",
+    "trebuchet-crew",
+    "beetle-battering-ram",
+    "meerkat-sentry",
+    "meerkat-burrower",
+    "golden-pheasant",
+    "cape-buffalo-bulwark",
+    "rockslide-ram",
+    "war-hound",
+    "armored-mastiff"
+   ]
+  },
+  "mpc": {
+   "add": [
+    "scree-goat",
+    "himalayan-jumping-spider",
+    "fumarole-ibex",
+    "nightshade-moth",
+    "apollo-butterfly",
+    "cliff-swallow",
+    "mud-dauber-wasp",
+    "golden-eagle-diver",
+    "horned-lizard",
+    "chamois-leaper",
+    "skull-vulture"
+   ]
+  },
+  "mdv": {
+   "add": [
+    "bramblewood-macaque",
+    "ashwing-ptarmigan",
+    "quill-volley",
+    "porcupine-roller",
+    "ravenous-wolverine",
+    "ember-jackal",
+    "moonlit-assassin-bug",
+    "tarantula-hawk",
+    "thorny-devil",
+    "sandfish",
+    "pale-oryx",
+    "caustic-scorpion",
+    "dromedary"
+   ]
+  },
+  "mtr": {
+   "add": [
+    "raven-scout",
+    "carrion-crow",
+    "basalt-boar",
+    "grindstone-boar",
+    "sabretooth-fossil",
+    "dire-wolf-fossil",
+    "dung-beetle",
+    "flagellant-vulture",
+    "sandstorm-roc",
+    "timber-wolf-pack",
+    "skull-vulture",
+    "bison-bulldozer"
+   ]
+  },
+  "mbc": {
+   "add": [
+    "pangolin-roller",
+    "badger-trench-digger",
+    "trilobite-fossil",
+    "ammonite-fossil",
+    "raptor-fossil",
+    "ent",
+    "night-watchman",
+    "ossuary-lammergeier",
+    "naked-mole-rat-digger",
+    "flagellant-vulture",
+    "sabretooth-fossil",
+    "dire-wolf-fossil",
+    "ravenous-wolverine",
+    "skull-vulture"
+   ]
+  },
+  "mrf": {
+   "add": [
+    "thornwood-palisade",
+    "ember-centipede",
+    "kamchatka-bear"
+   ],
+   "del": [
+    "goose-sentry"
+   ]
+  },
+  "mkf": {
+   "add": [
+    "cuttlefish-illusionist",
+    "glass-octopus",
+    "selkie-wavebinder",
+    "kelpborn-otter",
+    "octopus-tactician",
+    "leopard-seal",
+    "sea-bass",
+    "river-mink",
+    "megalodon-fossil",
+    "harbor-seal",
+    "purple-sea-urchin",
+    "moray-ambusher"
+   ]
+  },
+  "mdd": {
+   "add": [
+    "boar-rampager"
+   ]
+  },
+  "msf": {
+   "add": [
+    "cave-swiftlet"
+   ]
+  },
+  "mbk": {
+   "add": [
+    "anvilwhisker-otter",
+    "woodpecker-finch",
+    "marsh-gas-toad",
+    "dynamite-packrat",
+    "mouse-sapper",
+    "cinder-hornet",
+    "chilli-parrot",
+    "termite-mound",
+    "whip-spider",
+    "stag-beetle",
+    "hollow-belly-rat",
+    "badger-sapper",
+    "beetle-battering-ram"
+   ]
+  },
+  "mfj": {
+   "add": [
+    "snow-ermine",
+    "ice-crawler",
+    "ice-worm",
+    "glacier-wolf-pack",
+    "glasswing-moth",
+    "bowhead-whale",
+    "frost-hare-sprinter",
+    "frostbitten-wolverine",
+    "mammoth-fossil",
+    "arctic-fox-raider",
+    "beluga",
+    "ringed-seal",
+    "walrus-icebreaker",
+    "greenland-shark"
+   ]
+  },
+  "m21": {
+   "del": [
+    "clownfish-scout",
+    "strangler-fig-sapling"
+   ]
+  },
+  "m3": {
+   "add": [
+    "deep-cave-troll",
+    "magma-titan",
+    "malachite-golem",
+    "geode-scorpion",
+    "pumice-beetle",
+    "land-iguana",
+    "ember-wisp",
+    "lava-lizard"
+   ],
+   "del": [
+    "polar-bear",
+    "dune-jackal"
+   ]
+  },
+  "m11": {
+   "add": [
+    "salamander-pyromancer",
+    "fire-chaser-beetle",
+    "carrion-beetle"
+   ]
+  }
+ },
+ "decks": {
+  "16-3": {
+   "farm-dog": "icefletch-fox"
+  },
+  "16-4": {
+   "carrion-crow": "snow-bunting-archer"
+  },
+  "16-5": {
+   "snowshoe-hare": "timber-wolf-pack",
+   "farm-dog": "wolfsbane-harrier"
+  },
+  "16-6": {
+   "siege-rhino": "icefletch-fox"
+  },
+  "16-7": {
+   "farm-dog": "wolfsbane-harrier"
+  },
+  "11-A-2": {
+   "marmot-stonecutter": "pinecone-crossbill"
+  },
+  "11-A-3": {
+   "gangrenous-leech": "skunk-gasser"
+  },
+  "11-A-1": {
+   "badger-stonemason": "smoke-raccoon"
+  },
+  "11-A-4": {
+   "frostbitten-wolverine": "raccoon-bandit",
+   "chipmunk-hoarder": "raccoon-warlord"
+  },
+  "27-3": {
+   "goose-sentry": "ember-centipede"
+  },
+  "27-5": {
+   "goose-sentry": "thornwood-palisade"
+  },
+  "27-7": {
+   "goose-sentry": "ember-centipede"
+  },
+  "28-6": {
+   "leaf-chameleon": "boar-rampager"
+  },
+  "29-2": {
+   "kinkajou-lurker": "cave-swiftlet"
+  },
+  "21-4": {
+   "clownfish-scout": "snowcock"
+  },
+  "19-1": {
+   "dune-jackal": "pumice-beetle"
+  },
+  "19-4": {
+   "dune-jackal": "ember-wisp"
+  },
+  "19-5": {
+   "basalt-boar": "magma-titan"
+  },
+  "19-3": {
+   "obsidian-scorpion": "geode-scorpion"
+  },
+  "19-6": {
+   "basalt-boar": "land-iguana"
+  },
+  "19-2": {
+   "cinder-hornet": "lava-lizard",
+   "marsh-gas-toad": "deep-cave-troll"
+  },
+  "20-3": {
+   "ash-moth": "fire-chaser-beetle"
+  },
+  "20-7": {
+   "vampire-roost": "carrion-beetle"
+  },
+  "20-5": {
+   "sand-widow": "salamander-pyromancer"
+  }
+ },
+ "rename": {
+  "27-2": {
+   "name": "Gate Tower"
+  },
+  "27-4": {
+   "name": "The Signal Fire"
+  },
+  "27-5": {
+   "name": "The Lookout Stair"
+  },
+  "27-6": {
+   "name": "The Wall Walk"
+  },
+  "27-7": {
+   "name": "The Tower Warden"
+  },
+  "29-4": {
+   "name": "The Sinkhole Edge"
+  },
+  "29-6": {
+   "name": "The Still Water"
+  },
+  "29-7": {
+   "name": "The Cenote Warden"
+  }
+ },
+ "decksSet": {
+  "21-6": {
+   "deck": {
+    "alpine-swift": 4,
+    "bar-headed-goose-leader": 4,
+    "eyrie-warden": 1,
+    "glacier-yak": 4,
+    "peak-condor": 1,
+    "stonedrop-vulture": 1,
+    "alpine-marmot": 4
+   },
+   "showcase": "glacier-yak",
+   "note": "2026-12-13 (SKMAP2-CARDS): the Strangler Fig Sapling left the Frozen Crown (a jungle tree on a summit): Alpine Marmot in its place"
+  },
+  "61-1": {
+   "deck": {
+    "ringed-seal": 4,
+    "lemming-swarm": 4,
+    "puffin-diver": 3,
+    "harp-seal-pup": 3
+   },
+   "leaders": [
+    "ringed-seal"
+   ],
+   "showcase": "lemming-swarm",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "61-2": {
+   "deck": {
+    "harbor-seal": 4,
+    "harp-seal-pup": 4,
+    "grey-seal-bull": 3,
+    "arctic-tern": 3,
+    "ice-petrel": 2
+   },
+   "leaders": [
+    "bearded-seal"
+   ],
+   "showcase": "harbor-seal",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "61-3": {
+   "deck": {
+    "cave-warlord": 3,
+    "polar-bear": 1,
+    "lemming-swarm": 4,
+    "ringed-seal": 4,
+    "ice-petrel": 3
+   },
+   "leaders": [
+    "cave-warlord"
+   ],
+   "showcase": "cave-warlord",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "61-4": {
+   "deck": {
+    "beluga": 3,
+    "ice-petrel": 4,
+    "bearded-seal": 3,
+    "puffin-diver": 4,
+    "harbor-seal": 3
+   },
+   "leaders": [
+    "beluga"
+   ],
+   "showcase": "beluga",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "61-5": {
+   "deck": {
+    "walrus-icebreaker": 1,
+    "arctic-tern": 4,
+    "ringed-seal": 4,
+    "lemming-swarm": 4,
+    "grey-seal-bull": 3,
+    "ice-petrel": 2
+   },
+   "leaders": [
+    "walrus-icebreaker"
+   ],
+   "showcase": "arctic-tern",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "61-6": {
+   "deck": {
+    "polar-bear": 2,
+    "harp-seal-pup": 4,
+    "bearded-seal": 4,
+    "beluga": 3,
+    "ice-petrel": 3,
+    "cave-warlord": 2
+   },
+   "leaders": [
+    "polar-bear"
+   ],
+   "showcase": "polar-bear",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "61-7": {
+   "deck": {
+    "polar-bear": 2,
+    "walrus-icebreaker": 2,
+    "greenland-shark": 3,
+    "beluga": 3,
+    "ice-petrel": 4,
+    "cave-warlord": 3,
+    "harbor-seal": 3
+   },
+   "leaders": [
+    "greenland-shark"
+   ],
+   "showcase": "walrus-icebreaker",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "62-1": {
+   "deck": {
+    "limpet-clinger": 4,
+    "rock-pool-starfish": 4,
+    "tidepool-trapper-crab": 4,
+    "pincushion-urchin": 3
+   },
+   "leaders": [
+    "tidepool-trapper-crab"
+   ],
+   "showcase": "rock-pool-starfish",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "62-2": {
+   "deck": {
+    "moon-jelly": 4,
+    "nudibranch": 3,
+    "cleaner-wrasse": 3,
+    "sea-hare": 4,
+    "giant-clam": 2
+   },
+   "leaders": [
+    "nudibranch"
+   ],
+   "showcase": "nudibranch",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "62-3": {
+   "deck": {
+    "tidepool-trapper-crab": 4,
+    "giant-clam": 3,
+    "shingle-urchin": 4,
+    "sea-cucumber": 3,
+    "limpet-clinger": 2
+   },
+   "leaders": [
+    "sea-cucumber"
+   ],
+   "showcase": "sea-cucumber",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "62-4": {
+   "deck": {
+    "rock-pool-starfish": 5,
+    "moon-jelly": 4,
+    "pincushion-urchin": 4,
+    "cleaner-wrasse": 3
+   },
+   "leaders": [
+    "rock-pool-starfish"
+   ],
+   "showcase": "rock-pool-starfish",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "62-5": {
+   "deck": {
+    "shingle-urchin": 4,
+    "pincushion-urchin": 4,
+    "sea-cucumber": 4,
+    "nudibranch": 3,
+    "sea-hare": 3
+   },
+   "leaders": [
+    "shingle-urchin"
+   ],
+   "showcase": "shingle-urchin",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "62-6": {
+   "deck": {
+    "blue-ringed-octopus": 2,
+    "giant-clam": 4,
+    "moon-jelly": 4,
+    "tidepool-trapper-crab": 4,
+    "cleaner-wrasse": 4
+   },
+   "leaders": [
+    "blue-ringed-octopus"
+   ],
+   "showcase": "giant-clam",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "62-7": {
+   "deck": {
+    "blue-ringed-octopus": 3,
+    "sea-cucumber": 4,
+    "nudibranch": 4,
+    "rock-pool-starfish": 4,
+    "shingle-urchin": 3,
+    "moon-jelly": 2
+   },
+   "leaders": [
+    "blue-ringed-octopus"
+   ],
+   "showcase": "blue-ringed-octopus",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "63-1": {
+   "deck": {
+    "reef-manta-glider": 4,
+    "sea-turtle-elder": 4,
+    "electric-ray": 4,
+    "hammerhead-shark": 3
+   },
+   "leaders": [
+    "electric-ray"
+   ],
+   "showcase": "reef-manta-glider",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "63-2": {
+   "deck": {
+    "humpback-elder": 3,
+    "coral-reef-shark": 4,
+    "reef-manta-glider": 4,
+    "nautiloid": 2,
+    "sea-turtle-elder": 3
+   },
+   "leaders": [
+    "coral-reef-shark"
+   ],
+   "showcase": "coral-reef-shark",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "63-3": {
+   "deck": {
+    "voltaic-eel": 3,
+    "coral-current-eel": 3,
+    "electric-ray": 4,
+    "reef-manta-glider": 3,
+    "whale-shark": 3
+   },
+   "leaders": [
+    "voltaic-eel"
+   ],
+   "showcase": "voltaic-eel",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "63-4": {
+   "deck": {
+    "great-barracuda": 3,
+    "bloodscent-shark": 4,
+    "hammerhead-shark": 4,
+    "nautiloid": 3,
+    "sea-turtle-elder": 3
+   },
+   "leaders": [
+    "great-barracuda"
+   ],
+   "showcase": "great-barracuda",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "63-5": {
+   "deck": {
+    "coral-reef-shark": 4,
+    "great-barracuda": 3,
+    "voltaic-eel": 3,
+    "humpback-elder": 4,
+    "reef-shark": 4
+   },
+   "leaders": [
+    "coral-reef-shark"
+   ],
+   "showcase": "reef-shark",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "63-6": {
+   "deck": {
+    "goblin-shark": 3,
+    "bloodscent-shark": 4,
+    "coral-current-eel": 3,
+    "whale-shark": 3,
+    "electric-ray": 4,
+    "reef-shark": 1
+   },
+   "leaders": [
+    "goblin-shark"
+   ],
+   "showcase": "goblin-shark",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "63-7": {
+   "deck": {
+    "goblin-shark": 3,
+    "voltaic-eel": 3,
+    "coral-reef-shark": 4,
+    "great-barracuda": 3,
+    "humpback-elder": 3,
+    "bloodscent-shark": 4
+   },
+   "leaders": [
+    "goblin-shark"
+   ],
+   "showcase": "goblin-shark",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "64-1": {
+   "deck": {
+    "marmot-stonecutter": 4,
+    "gravel-mole": 4,
+    "pika-hoarder": 4,
+    "quarry-mole": 3
+   },
+   "leaders": [
+    "marmot-stonecutter"
+   ],
+   "showcase": "gravel-mole",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "64-2": {
+   "deck": {
+    "ore-smelter-mole": 4,
+    "prospector-mole": 4,
+    "badger-stonemason": 3,
+    "pika-hoarder": 4
+   },
+   "leaders": [
+    "prospector-mole"
+   ],
+   "showcase": "ore-smelter-mole",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "64-3": {
+   "deck": {
+    "tithe-collector": 4,
+    "magpie-collector": 4,
+    "gravel-mole": 4,
+    "marmot-stonecutter": 4
+   },
+   "leaders": [
+    "magpie-collector"
+   ],
+   "showcase": "tithe-collector",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "64-4": {
+   "deck": {
+    "honey-badger-fury": 4,
+    "quarry-troll": 4,
+    "badger-sapper": 4,
+    "badger-stonemason": 4,
+    "quarry-mole": 2
+   },
+   "leaders": [
+    "quarry-troll"
+   ],
+   "showcase": "honey-badger-fury",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "64-5": {
+   "deck": {
+    "prospector-mole": 4,
+    "quarry-mole": 4,
+    "gravel-mole": 3,
+    "ore-smelter-mole": 3,
+    "magpie-collector": 2
+   },
+   "leaders": [
+    "gravel-mole"
+   ],
+   "showcase": "prospector-mole",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "64-6": {
+   "deck": {
+    "ore-smelter-mole": 4,
+    "quarry-troll": 4,
+    "honey-badger-fury": 4,
+    "tithe-collector": 3,
+    "badger-sapper": 3
+   },
+   "leaders": [
+    "ore-smelter-mole"
+   ],
+   "showcase": "quarry-troll",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "64-7": {
+   "deck": {
+    "quarry-troll": 4,
+    "badger-stonemason": 4,
+    "honey-badger-fury": 4,
+    "magpie-collector": 4,
+    "prospector-mole": 2,
+    "badger-sapper": 2
+   },
+   "leaders": [
+    "badger-stonemason"
+   ],
+   "showcase": "quarry-troll",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "65-1": {
+   "deck": {
+    "meerkat-sentry": 4,
+    "meerkat-burrower": 4,
+    "woodpecker-sapper": 4,
+    "goose-sentry": 3
+   },
+   "leaders": [
+    "meerkat-sentry"
+   ],
+   "showcase": "meerkat-sentry",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "65-2": {
+   "deck": {
+    "cape-buffalo-bulwark": 2,
+    "armored-mastiff": 4,
+    "meerkat-sentry": 4,
+    "golden-pheasant": 3,
+    "woodpecker-sapper": 3
+   },
+   "leaders": [
+    "cape-buffalo-bulwark"
+   ],
+   "showcase": "golden-pheasant",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "65-3": {
+   "deck": {
+    "war-hound": 3,
+    "armored-mastiff": 4,
+    "goose-sentry": 4,
+    "rockslide-ram": 3,
+    "meerkat-burrower": 2
+   },
+   "leaders": [
+    "war-hound"
+   ],
+   "showcase": "rockslide-ram",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "65-4": {
+   "deck": {
+    "golden-pheasant": 3,
+    "squires-mount": 3,
+    "trebuchet-crew": 3,
+    "meerkat-sentry": 4,
+    "woodpecker-sapper": 4,
+    "war-hound": 1
+   },
+   "leaders": [
+    "golden-pheasant"
+   ],
+   "showcase": "trebuchet-crew",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "65-5": {
+   "deck": {
+    "squires-mount": 3,
+    "rockslide-ram": 4,
+    "goose-sentry": 4,
+    "meerkat-burrower": 4,
+    "armored-mastiff": 2
+   },
+   "leaders": [
+    "squires-mount"
+   ],
+   "showcase": "squires-mount",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "65-6": {
+   "deck": {
+    "beetle-battering-ram": 2,
+    "cape-buffalo-bulwark": 3,
+    "war-hound": 3,
+    "trebuchet-crew": 3,
+    "meerkat-sentry": 4,
+    "rockslide-ram": 3
+   },
+   "leaders": [
+    "beetle-battering-ram"
+   ],
+   "showcase": "beetle-battering-ram",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "65-7": {
+   "deck": {
+    "cape-buffalo-bulwark": 3,
+    "beetle-battering-ram": 2,
+    "squires-mount": 3,
+    "golden-pheasant": 3,
+    "rockslide-ram": 4,
+    "woodpecker-sapper": 2,
+    "war-hound": 3
+   },
+   "leaders": [
+    "cape-buffalo-bulwark"
+   ],
+   "showcase": "cape-buffalo-bulwark",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "66-1": {
+   "deck": {
+    "cliff-swallow": 4,
+    "horned-lizard": 3,
+    "chamois-leaper": 4,
+    "apollo-butterfly": 3
+   },
+   "leaders": [
+    "chamois-leaper"
+   ],
+   "showcase": "cliff-swallow",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "66-2": {
+   "deck": {
+    "mud-dauber-wasp": 4,
+    "cliff-swallow": 4,
+    "himalayan-jumping-spider": 4,
+    "nightshade-moth": 3
+   },
+   "leaders": [
+    "mud-dauber-wasp"
+   ],
+   "showcase": "mud-dauber-wasp",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "66-3": {
+   "deck": {
+    "scree-goat": 4,
+    "himalayan-jumping-spider": 4,
+    "golden-eagle-diver": 3,
+    "skull-vulture": 4
+   },
+   "leaders": [
+    "scree-goat"
+   ],
+   "showcase": "scree-goat",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "66-4": {
+   "deck": {
+    "horned-lizard": 4,
+    "nightshade-moth": 4,
+    "mud-dauber-wasp": 4,
+    "skull-vulture": 4
+   },
+   "leaders": [
+    "horned-lizard"
+   ],
+   "showcase": "nightshade-moth",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "66-5": {
+   "deck": {
+    "fumarole-ibex": 3,
+    "cliff-swallow": 4,
+    "apollo-butterfly": 4,
+    "scree-goat": 4,
+    "golden-eagle-diver": 3
+   },
+   "leaders": [
+    "fumarole-ibex"
+   ],
+   "showcase": "fumarole-ibex",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "66-6": {
+   "deck": {
+    "golden-eagle-diver": 4,
+    "chamois-leaper": 4,
+    "mud-dauber-wasp": 4,
+    "nightshade-moth": 3,
+    "himalayan-jumping-spider": 3
+   },
+   "leaders": [
+    "golden-eagle-diver"
+   ],
+   "showcase": "golden-eagle-diver",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "66-7": {
+   "deck": {
+    "fumarole-ibex": 3,
+    "scree-goat": 4,
+    "golden-eagle-diver": 4,
+    "cliff-swallow": 3,
+    "mud-dauber-wasp": 3,
+    "horned-lizard": 3
+   },
+   "leaders": [
+    "fumarole-ibex"
+   ],
+   "showcase": "scree-goat",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "67-1": {
+   "deck": {
+    "sandfish": 4,
+    "porcupine-roller": 4,
+    "caustic-scorpion": 4,
+    "ember-jackal": 2
+   },
+   "leaders": [
+    "ember-jackal"
+   ],
+   "showcase": "sandfish",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "67-2": {
+   "deck": {
+    "thorny-devil": 4,
+    "quill-volley": 3,
+    "pale-oryx": 4,
+    "dromedary": 4
+   },
+   "leaders": [
+    "thorny-devil"
+   ],
+   "showcase": "thorny-devil",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "67-3": {
+   "deck": {
+    "moonlit-assassin-bug": 3,
+    "tarantula-hawk": 4,
+    "caustic-scorpion": 4,
+    "sandfish": 4,
+    "bramblewood-macaque": 2
+   },
+   "leaders": [
+    "tarantula-hawk"
+   ],
+   "showcase": "moonlit-assassin-bug",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "67-4": {
+   "deck": {
+    "ravenous-wolverine": 3,
+    "ember-jackal": 3,
+    "porcupine-roller": 4,
+    "thorny-devil": 4,
+    "dromedary": 3
+   },
+   "leaders": [
+    "ravenous-wolverine"
+   ],
+   "showcase": "ember-jackal",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "67-5": {
+   "deck": {
+    "ashwing-ptarmigan": 3,
+    "bramblewood-macaque": 3,
+    "pale-oryx": 4,
+    "quill-volley": 3,
+    "tarantula-hawk": 4,
+    "sandfish": 1
+   },
+   "leaders": [
+    "ashwing-ptarmigan"
+   ],
+   "showcase": "bramblewood-macaque",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "67-6": {
+   "deck": {
+    "moonlit-assassin-bug": 3,
+    "ravenous-wolverine": 3,
+    "tarantula-hawk": 4,
+    "thorny-devil": 4,
+    "ashwing-ptarmigan": 3,
+    "caustic-scorpion": 2
+   },
+   "leaders": [
+    "moonlit-assassin-bug"
+   ],
+   "showcase": "tarantula-hawk",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "67-7": {
+   "deck": {
+    "quill-volley": 3,
+    "ember-jackal": 3,
+    "bramblewood-macaque": 3,
+    "moonlit-assassin-bug": 3,
+    "pale-oryx": 4,
+    "dromedary": 4
+   },
+   "leaders": [
+    "pale-oryx"
+   ],
+   "showcase": "quill-volley",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "68-1": {
+   "deck": {
+    "carrion-crow": 4,
+    "basalt-boar": 4,
+    "dung-beetle": 3,
+    "bison-bulldozer": 3
+   },
+   "leaders": [
+    "carrion-crow"
+   ],
+   "showcase": "basalt-boar",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "68-2": {
+   "deck": {
+    "grindstone-boar": 4,
+    "raven-scout": 3,
+    "skull-vulture": 4,
+    "sabretooth-fossil": 2,
+    "carrion-crow": 3
+   },
+   "leaders": [
+    "grindstone-boar"
+   ],
+   "showcase": "grindstone-boar",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "68-3": {
+   "deck": {
+    "timber-wolf-pack": 4,
+    "dire-wolf-fossil": 2,
+    "sabretooth-fossil": 2,
+    "basalt-boar": 4,
+    "dung-beetle": 4
+   },
+   "leaders": [
+    "timber-wolf-pack"
+   ],
+   "showcase": "timber-wolf-pack",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "68-4": {
+   "deck": {
+    "raven-scout": 3,
+    "carrion-crow": 4,
+    "flagellant-vulture": 4,
+    "skull-vulture": 4,
+    "sandstorm-roc": 2
+   },
+   "leaders": [
+    "flagellant-vulture"
+   ],
+   "showcase": "raven-scout",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "68-5": {
+   "deck": {
+    "grindstone-boar": 4,
+    "basalt-boar": 4,
+    "bison-bulldozer": 4,
+    "dung-beetle": 3,
+    "sandstorm-roc": 3
+   },
+   "leaders": [
+    "bison-bulldozer"
+   ],
+   "showcase": "grindstone-boar",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "68-6": {
+   "deck": {
+    "flagellant-vulture": 4,
+    "raven-scout": 3,
+    "grindstone-boar": 4,
+    "timber-wolf-pack": 4,
+    "dire-wolf-fossil": 3
+   },
+   "leaders": [
+    "sandstorm-roc"
+   ],
+   "showcase": "flagellant-vulture",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "68-7": {
+   "deck": {
+    "sandstorm-roc": 4,
+    "basalt-boar": 4,
+    "grindstone-boar": 4,
+    "raven-scout": 3,
+    "flagellant-vulture": 4,
+    "sabretooth-fossil": 1
+   },
+   "leaders": [
+    "sandstorm-roc"
+   ],
+   "showcase": "sandstorm-roc",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "69-1": {
+   "deck": {
+    "trilobite-fossil": 3,
+    "ammonite-fossil": 3,
+    "badger-trench-digger": 4,
+    "skull-vulture": 4
+   },
+   "leaders": [
+    "badger-trench-digger"
+   ],
+   "showcase": "badger-trench-digger",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "69-2": {
+   "deck": {
+    "pangolin-roller": 3,
+    "badger-trench-digger": 4,
+    "raptor-fossil": 3,
+    "trilobite-fossil": 2,
+    "flagellant-vulture": 3
+   },
+   "leaders": [
+    "pangolin-roller"
+   ],
+   "showcase": "pangolin-roller",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "69-3": {
+   "deck": {
+    "naked-mole-rat-digger": 3,
+    "sabretooth-fossil": 3,
+    "dire-wolf-fossil": 2,
+    "skull-vulture": 4,
+    "ravenous-wolverine": 3
+   },
+   "leaders": [
+    "naked-mole-rat-digger"
+   ],
+   "showcase": "naked-mole-rat-digger",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "69-4": {
+   "deck": {
+    "ent": 3,
+    "night-watchman": 4,
+    "skull-vulture": 4,
+    "flagellant-vulture": 4
+   },
+   "leaders": [
+    "ent"
+   ],
+   "showcase": "ent",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "69-5": {
+   "deck": {
+    "ossuary-lammergeier": 1,
+    "flagellant-vulture": 4,
+    "ravenous-wolverine": 3,
+    "night-watchman": 4,
+    "badger-trench-digger": 4,
+    "ammonite-fossil": 2
+   },
+   "leaders": [
+    "ossuary-lammergeier"
+   ],
+   "showcase": "ossuary-lammergeier",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "69-6": {
+   "deck": {
+    "pangolin-roller": 3,
+    "naked-mole-rat-digger": 3,
+    "raptor-fossil": 3,
+    "sabretooth-fossil": 3,
+    "trilobite-fossil": 2,
+    "ent": 3,
+    "badger-trench-digger": 2
+   },
+   "leaders": [
+    "naked-mole-rat-digger"
+   ],
+   "showcase": "pangolin-roller",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "69-7": {
+   "deck": {
+    "ossuary-lammergeier": 1,
+    "pangolin-roller": 3,
+    "badger-trench-digger": 4,
+    "ent": 3,
+    "flagellant-vulture": 4,
+    "raptor-fossil": 3,
+    "ammonite-fossil": 2
+   },
+   "leaders": [
+    "ossuary-lammergeier"
+   ],
+   "showcase": "ossuary-lammergeier",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "70-1": {
+   "deck": {
+    "purple-sea-urchin": 4,
+    "sea-bass": 4,
+    "moray-ambusher": 3,
+    "harbor-seal": 3
+   },
+   "leaders": [
+    "moray-ambusher"
+   ],
+   "showcase": "sea-bass",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "70-2": {
+   "deck": {
+    "cuttlefish-illusionist": 4,
+    "sea-bass": 4,
+    "purple-sea-urchin": 4,
+    "river-mink": 3
+   },
+   "leaders": [
+    "cuttlefish-illusionist"
+   ],
+   "showcase": "cuttlefish-illusionist",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "70-3": {
+   "deck": {
+    "kelpborn-otter": 4,
+    "river-mink": 4,
+    "harbor-seal": 4,
+    "sea-bass": 3
+   },
+   "leaders": [
+    "kelpborn-otter"
+   ],
+   "showcase": "kelpborn-otter",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "70-4": {
+   "deck": {
+    "glass-octopus": 3,
+    "cuttlefish-illusionist": 4,
+    "octopus-tactician": 4,
+    "moray-ambusher": 4
+   },
+   "leaders": [
+    "glass-octopus"
+   ],
+   "showcase": "glass-octopus",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "70-5": {
+   "deck": {
+    "selkie-wavebinder": 3,
+    "leopard-seal": 3,
+    "kelpborn-otter": 4,
+    "purple-sea-urchin": 4,
+    "sea-bass": 3,
+    "megalodon-fossil": 1
+   },
+   "leaders": [
+    "selkie-wavebinder"
+   ],
+   "showcase": "selkie-wavebinder",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "70-6": {
+   "deck": {
+    "leopard-seal": 3,
+    "harbor-seal": 4,
+    "river-mink": 4,
+    "cuttlefish-illusionist": 4,
+    "octopus-tactician": 3
+   },
+   "leaders": [
+    "leopard-seal"
+   ],
+   "showcase": "leopard-seal",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "70-7": {
+   "deck": {
+    "octopus-tactician": 4,
+    "glass-octopus": 3,
+    "selkie-wavebinder": 3,
+    "leopard-seal": 3,
+    "kelpborn-otter": 4,
+    "moray-ambusher": 3
+   },
+   "leaders": [
+    "octopus-tactician"
+   ],
+   "showcase": "octopus-tactician",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "71-1": {
+   "deck": {
+    "hollow-belly-rat": 4,
+    "marsh-gas-toad": 4,
+    "cinder-hornet": 4,
+    "badger-sapper": 3
+   },
+   "leaders": [
+    "hollow-belly-rat"
+   ],
+   "showcase": "marsh-gas-toad",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "71-2": {
+   "deck": {
+    "stag-beetle": 3,
+    "chilli-parrot": 4,
+    "termite-mound": 4,
+    "hollow-belly-rat": 4
+   },
+   "leaders": [
+    "stag-beetle"
+   ],
+   "showcase": "chilli-parrot",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "71-3": {
+   "deck": {
+    "anvilwhisker-otter": 4,
+    "woodpecker-finch": 4,
+    "badger-sapper": 4,
+    "stag-beetle": 3
+   },
+   "leaders": [
+    "anvilwhisker-otter"
+   ],
+   "showcase": "woodpecker-finch",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "71-4": {
+   "deck": {
+    "whip-spider": 4,
+    "termite-mound": 4,
+    "cinder-hornet": 4,
+    "marsh-gas-toad": 4,
+    "chilli-parrot": 2
+   },
+   "leaders": [
+    "whip-spider"
+   ],
+   "showcase": "whip-spider",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "71-5": {
+   "deck": {
+    "dynamite-packrat": 4,
+    "mouse-sapper": 4,
+    "marsh-gas-toad": 4,
+    "hollow-belly-rat": 4
+   },
+   "leaders": [
+    "dynamite-packrat"
+   ],
+   "showcase": "dynamite-packrat",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "71-6": {
+   "deck": {
+    "beetle-battering-ram": 2,
+    "mouse-sapper": 4,
+    "woodpecker-finch": 4,
+    "whip-spider": 4,
+    "anvilwhisker-otter": 4
+   },
+   "leaders": [
+    "beetle-battering-ram"
+   ],
+   "showcase": "beetle-battering-ram",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "71-7": {
+   "deck": {
+    "beetle-battering-ram": 2,
+    "stag-beetle": 3,
+    "dynamite-packrat": 4,
+    "chilli-parrot": 4,
+    "whip-spider": 3,
+    "anvilwhisker-otter": 4
+   },
+   "leaders": [
+    "stag-beetle"
+   ],
+   "showcase": "beetle-battering-ram",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "72-1": {
+   "deck": {
+    "ringed-seal": 4,
+    "ice-crawler": 4,
+    "snow-ermine": 3,
+    "frost-hare-sprinter": 3
+   },
+   "leaders": [
+    "snow-ermine"
+   ],
+   "showcase": "ice-crawler",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "72-2": {
+   "deck": {
+    "glasswing-moth": 4,
+    "frost-hare-sprinter": 4,
+    "ice-worm": 4,
+    "arctic-fox-raider": 2
+   },
+   "leaders": [
+    "arctic-fox-raider"
+   ],
+   "showcase": "glasswing-moth",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "72-3": {
+   "deck": {
+    "beluga": 3,
+    "greenland-shark": 2,
+    "ringed-seal": 4,
+    "ice-worm": 4,
+    "ice-crawler": 2,
+    "mammoth-fossil": 1
+   },
+   "leaders": [
+    "greenland-shark"
+   ],
+   "showcase": "beluga",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "72-4": {
+   "deck": {
+    "glacier-wolf-pack": 4,
+    "ice-worm": 4,
+    "arctic-fox-raider": 3,
+    "glasswing-moth": 4
+   },
+   "leaders": [
+    "glacier-wolf-pack"
+   ],
+   "showcase": "glacier-wolf-pack",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "72-5": {
+   "deck": {
+    "bowhead-whale": 1,
+    "beluga": 3,
+    "ringed-seal": 4,
+    "snow-ermine": 4,
+    "ice-crawler": 4
+   },
+   "leaders": [
+    "bowhead-whale"
+   ],
+   "showcase": "bowhead-whale",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "72-6": {
+   "deck": {
+    "frostbitten-wolverine": 4,
+    "glacier-wolf-pack": 4,
+    "walrus-icebreaker": 2,
+    "snow-ermine": 4,
+    "ice-worm": 4
+   },
+   "leaders": [
+    "frostbitten-wolverine"
+   ],
+   "showcase": "frostbitten-wolverine",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  },
+  "72-7": {
+   "deck": {
+    "bowhead-whale": 2,
+    "walrus-icebreaker": 2,
+    "greenland-shark": 3,
+    "glacier-wolf-pack": 4,
+    "frostbitten-wolverine": 4,
+    "arctic-fox-raider": 3,
+    "glasswing-moth": 2
+   },
+   "leaders": [
+    "bowhead-whale"
+   ],
+   "showcase": "bowhead-whale",
+   "note": "2026-12-13 (SKMAP2-CARDS, owner table 12-13): deck from the map's own list, its featured skills shown"
+  }
+ }
+}

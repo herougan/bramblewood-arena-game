@@ -2,6 +2,7 @@
 // 2026-12-13 (package SKMAP2-CARDS): tools/skmap1/decks_2026_12_12.js for the owner's 12-13 table; a plan's deck swaps / whole decks into arena_app.js.
 //   plan.decks.<node key>: {<old card>: <new card>, ...}   every copy of old becomes new (counts add up when new is in the deck already)
 //   plan.decksSet.<node key>: {deck, leaders, showcase, name, icon, note}   the whole deck (the twelve new maps' fights); name / icon rename the fight
+//   plan.rename.<node key>: {name, icon, showcase, leaders}                the fight line only
 // Shield and Health are not touched. Node keys repeat across maps (e.g. "61-1"), so a key may be written "<mapId>:<key>".
 //   node tools/skmap2/decks_2026_12_13.js <plan.json> [--dry]
 const fs = require('fs'), path = require('path');
@@ -16,6 +17,8 @@ Object.entries(plan.decks || {}).forEach(([k, sw]) => { const {n} = find(k), d =
   edits.push({key: n.key, deck: d}); console.log(k, JSON.stringify(n.deck), '->', JSON.stringify(d)); });
 const lines = [];
 Object.entries(plan.decksSet || {}).forEach(([k, v]) => { const {m, n} = find(k); edits.push({key: n.key, deck: v.deck}); lines.push([m.id, n.key, v]); console.log(k, 'set', JSON.stringify(v)); });
+// plan.rename.<node key>: {name, icon, showcase, leaders}   the fight line only (no deck change)
+Object.entries(plan.rename || {}).forEach(([k, v]) => { const {m, n} = find(k); lines.push([m.id, n.key, v]); console.log(k, 'rename', JSON.stringify(v)); });
 // writeNodeEdits matches by key: refuse a key that repeats among the edited maps' nodes
 const n = B.writeNodeEdits(edits, !DRY);
 if (!DRY && lines.length) { const APP = path.join(__dirname, '..', '..', 'arena_app.js'); let s = fs.readFileSync(APP, 'utf8');

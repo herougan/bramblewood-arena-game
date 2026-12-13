@@ -1,0 +1,63 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids meerkat-sentry --tag skmap2-21-40b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "meerkat-sentry",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "pack": 3,
+       "embolden": {
+        "v": 3,
+        "when": "hit"
+       }
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "pack": 3,
+       "embolden": {
+        "v": 3,
+        "when": "hit"
+       }
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 96% L3 96% L10 105%!",
+   "after": "L1 96% L3 90% L10 92%",
+   "note": "over L1 96% L3 96% L10 105%! -> L1 96% L3 90% L10 92%; 3/8 -> 3/8; levelBonus 3:0/2 4:0/1 7:0/0 10:1/1 -> 4:0/1 7:0/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 105% of N 38.9 (cap 2 45%), S 16.9: pack 8.21, embolden 4.7, emboldenHit 3.99",
+   "pkg": "skmap2-21-40b"
+  }
+ ],
+ "flags": []
+}

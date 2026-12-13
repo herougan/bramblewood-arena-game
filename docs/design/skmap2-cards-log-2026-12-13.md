@@ -26,3 +26,12 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   Fruit Bat 3/10 -> 2/8 (65 at 300 games, strong at the budget floor: conflict), Otter Ferryman 3/7 -> 2/6, Otter Netmender 2/4 -> 1/3 (41 at 300), Plains Zebra 2/7 -> 1/6,
   Sawfish 2/9 -> 2/7, Green Frog 3/8 -> 3/9, Warhorse Charger 3/13 -> 3/18 (Recoil's price is negative), Common Wasp Twin Strike 1/2 (18) -> Pounce 2/5,
   Chuckwalla Waterbearer -> Common, Dry + Nursing 2/6 (34.7 at 300, the band edge; Dry is priced on its home map and idles in the card test). Next: band 21-40 plan.
+- 19:45 band 21-40 applied (plan docs/design/skmap2/plan-21-40.json from gen-plan-21-40.py, + plan-21-40b.json): the twelve new maps' lists (11-14 cards, 6-12 new each)
+  and 7 fights (decks from their own lists, leaders / showcase from the list); carriers on 21 (Pack, Ice Arrow), 24 (Serrated Arrow, Smoke Bomb, Bounty), 32 (Sharpen,
+  Counterattack), 34 (Gorge), 35 (Blind), 39 (Pulverise, Petrify, Harden, Immolation), 40 (Fire Blast, Refinement); 9 new cards (Cliff Swallow, Mud Dauber, 7 fossils:
+  Sabre-tooth Skull, Dire Wolf Bones, Trilobite, Ammonite, Raptor Skeleton, Megalodon Tooth, Frozen Mammoth Calf; on refit.ownerCards as intended-weak);
+  off-biome cards out: Taiga (Farm Dog, Armoured Rhino), Frozen Crown (Clownfish, Strangler Fig Sapling), Ashen Slopes (Polar Bear, Golden Jackal); civilised trimmed to 1:
+  Taiga, Watchtowers (Goose Sentry -> The Border Skirmish); Watchtowers 27-2/4/5/6/7 and Cenote 29-4/6/7 renamed (no more fort / fig names).
+  Budget fits skmap2-21-40 (29 cards; Pincushion Urchin an owner card, flagged) and -21-40b (Meerkat Sentry). tools/skmap2/check_2026_12_13.js: copies, list, ladder OK on
+  the new maps. Survey after: every featured skill on 0-40 has 2+ list carriers in a fight except Map 0 Foraging (1; starters stay vanilla), Map 16 Fork (SKMAP1-2,
+  octopi only), Fossil (a tag, no skill). Not done: Scout Camp has 4 fights, Frozen Crown 6 (adding fights un-clears saved maps; owner call). Next: card power.
