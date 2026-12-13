@@ -210,7 +210,8 @@
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-21-40b.json: m2 +drowned-matriarch -",
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/balance/skmap2/tune-b21-40-r1-rank.json: ",
   "2026-12-13 (SKMAP2-CARDS): owner table 12-13, /tmp/sk2c/p-urelk.json: mbs +ur-elk -",
-  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-fixes.json: mtp + -nudibranch; msr + -nautiloid; mdv +fennec-fox -sandfish; mtr +corpse-flower-beetle -dung-beetle"
+  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-fixes.json: mtp + -nudibranch; msr + -nautiloid; mdv +fennec-fox -sandfish; mtr +corpse-flower-beetle -dung-beetle",
+  "2026-12-13 (SKMAP2-CARDS): owner table 12-13, docs/design/skmap2/plan-fixes-b.json: mbs + -meerkat-burrower"
  ],
  "maps": {
   "m1": {
@@ -1670,7 +1671,6 @@
     "trebuchet-crew",
     "beetle-battering-ram",
     "meerkat-sentry",
-    "meerkat-burrower",
     "golden-pheasant",
     "cape-buffalo-bulwark",
     "rockslide-ram",

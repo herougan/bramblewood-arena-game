@@ -65,3 +65,5 @@ If resumed after a restart: read this log first, then `git log --oneline -15`.
   word-only look) off the Tar Pits for the Burying Beetle. Still failing and new: vfxc (Bludgeon on Maps 0-40 has no look yet: a VFX item). Failing as on the base:
   skspread1 (Map 0), level-curve, budget2 (cinder-stoker, alpine-marmot, voltwing-bat, glass-frog, red-panda, salp: unchanged cards), faction2 (track view), forge-curve (gain).
   v3 card power of the new cards: Common Wasp 50.7, Firekeeper 48 ok; Chuckwalla 31.9, Cliff Swallow 28, Mud Dauber 23.1 weak at the budget cap (Masonry idles in the test).
+- 23:15 final GitHub runs at 5bba3a529: road measure skmap2-final (200 games) run 49102573130; CI tests run 49102575225.
+- 23:25 The Border Skirmish trimmed to 12 new cards (plan-fixes-b.json: Meerkat off its list). New-card counts on 21-40 (cards first listed there / list): 21 14/19, 22 12/14, 23 7/11, 24 19/26, 25 9/13, 26 8/12, 27 12/12, 28 6/11, 29 9/13, 30 6/12, 31 9/14, 32 10/16, 33 9/12, 34 15/15, 35 9/13, 36 10/13, 37 10/14, 38 10/20, 39 13/26, 40 11/27: Maps 21, 24, 34, 39 (SKMAP1's lists + carriers) are over 12 (owner call: trim).
