@@ -11,6 +11,7 @@
 - Five new cards, not obtainable (no list, pack, reward or skirmish; `unattainable` + `awaitingSource`), budget-fit at their first map (`tools/subfac1_2026_12_13.js`): Raccoon Burglar 4/12 (Map 15), Firehawk 2/7 (17), Owl Scholar 4/13 (20), Tithe-Taker 4/13 (30), Barking Gecko Elder 3/10 (19). Art list `/home/claude/briefs/art-subfac1.json`.
 - Joined with no other change: Dread Bell, Hollow Oath-Keeper, Bone Diviner, Tithe Collector, Puppeteer Imp (Hollow Tithe); Chuckwalla Waterbearer, Collared Lizard Firekeeper, Horned Lizard (Dune Chorus).
 - Texts in 12 packs (`tools/i18n_2026-12-13_subfac1.py`); test `tests/subfac1-2026-12-13.js`. To drop a clan: delete its row in `SUBFACTIONS`.
+- SUBFAC1b (the seven GitHub full-run failures it left): tithe-taker and firehawk rows in `tools/animal_tags.py`, Marsupial a mammal in `tools/unit_themes.js` (animal-tags, unit-themes regenerated); the five cards rated (`card_balance.js --only`, `cardpow1_2026_11_16.js`); ghost decks skip the five unobtainable clan cards (`fieldable`, trench right part back to 27%). Tests re-pointed, not loosened: codex-book (SUBFACTIONS in its stub), ne (the `sub` filter reset), keywords-2026-10-15r (Owl Scholar is Illuminate by design), animal-tags 4 (reads the external app script).
 
 ## 2026-12-13 Package VFXFIX1 (Bludgeon gets a look)
 - Bludgeon's blow now wheels 🔨 round the target and shakes it (`SkillFX.stunStars`, as Stagger; no new look), then the existing "−1⚔ · broken" float. Catalogue row, Effects Lab `st-bludgeon-hit`; fixes the VFXC test's word-only check.

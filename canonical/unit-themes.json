@@ -1319,34 +1319,34 @@
   }
  ],
  "counts": {
-  "units": 967,
-  "live": 963,
+  "units": 972,
+  "live": 968,
   "pool": 4,
   "proposed": 126,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
-   "type": 640,
+   "type": 643,
    "home map": 141,
    "fights": 61,
-   "fallback": 71,
+   "fallback": 73,
    "name": 23,
    "manual": 22,
    "other": 9
   },
   "biome": {
    "river": 106,
-   "meadow-forest": 170,
+   "meadow-forest": 172,
    "reef-ocean": 72,
-   "desert-glass": 41,
-   "mountain-sky": 55,
+   "desert-glass": 42,
+   "mountain-sky": 56,
    "taiga": 18,
    "village-keep": 45,
    "jungle": 38,
    "redwood": 13,
    "maze-briar": 15,
    "fungal": 8,
-   "volcanic-ash": 75,
+   "volcanic-ash": 76,
    "coast": 39,
    "caves": 53,
    "swamp": 71,
@@ -1358,8 +1358,8 @@
    "pale-desert": 3
   },
   "family": {
-   "mammal": 370,
-   "bird": 181,
+   "mammal": 372,
+   "bird": 183,
    "insect": 93,
    "arachnid": 19,
    "worm": 15,
@@ -1368,7 +1368,7 @@
    "elemental": 4,
    "fish": 59,
    "construct": 12,
-   "reptile": 59,
+   "reptile": 60,
    "mollusc": 29,
    "amphibian": 30,
    "spirit-undead": 15,
@@ -1381,26 +1381,26 @@
   },
   "faction": {
    "otters": 43,
-   "beasts": 160,
-   "wild": 490,
+   "beasts": 162,
+   "wild": 491,
    "hives": 23,
    "dogs-cats": 14,
    "spirits": 19,
    "supporting-folk": 83,
-   "road-folk": 19,
+   "road-folk": 20,
    "ecclesia": 14,
    "hollow-kin": 16,
    "tidefolk": 6,
    "great-beasts": 10,
    "hummingbirds": 44,
-   "ashen-choir": 14,
+   "ashen-choir": 15,
    "goldfeather": 7,
    "greenhood": 1,
    "gnawed": 4
   },
   "animalGroup": {
    "otter": 43,
-   "owl": 13,
+   "owl": 14,
    "dolphin": 3,
    "bee": 11,
    "scorpion": 3,
@@ -1418,7 +1418,7 @@
    "fly": 8,
    "butterfly": 4,
    "hedgehog": 8,
-   "lizard": 23,
+   "lizard": 24,
    "bear": 12,
    "heron": 14,
    "seahorse": 2,
@@ -1427,7 +1427,7 @@
    "fish": 35,
    "shark": 10,
    "porcupine": 5,
-   "raccoon": 7,
+   "raccoon": 8,
    "badger": 11,
    "crocodile": 6,
    "crow": 13,
@@ -1448,7 +1448,7 @@
    "rabbit": 16,
    "sloth": 4,
    "duck": 19,
-   "hawk": 4,
+   "hawk": 5,
    "salamander": 17,
    "wasp": 5,
    "toucan": 1,
@@ -1504,7 +1504,7 @@
    "roadrunner": 1,
    "hagfish": 1,
    "mayfly": 1,
-   "marsupial": 1,
+   "marsupial": 2,
    "shrimp": 5,
    "woodpecker": 3,
    "monotreme": 2,
@@ -53205,6 +53205,253 @@
    "why": {
     "biome": "type Tundra",
     "family": "species Megafauna",
+    "faction": "default"
+   }
+  },
+  {
+   "id": "raccoon-burglar",
+   "name": "Raccoon Burglar",
+   "icon": "🦝",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "meadow-forest"
+   ],
+   "family": "mammal",
+   "sub": "Procyonid",
+   "animal": "raccoon",
+   "animalGroup": "raccoon",
+   "subtype": null,
+   "faction": "road-folk",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 12,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "pickpocket",
+     null
+    ]
+   ],
+   "types": [
+    "Raccoon",
+    "Procyonid"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "usual ground of Raccoon",
+    "family": "species Procyonid",
+    "faction": "mouse / rat / raccoon"
+   }
+  },
+  {
+   "id": "firehawk",
+   "name": "Firehawk",
+   "icon": "🔥",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "mountain-sky",
+    "volcanic-ash"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "hawk",
+   "animalGroup": "hawk",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "small",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 2,
+    "health": 7,
+    "dmg": "heat",
+    "resist": []
+   },
+   "skills": [
+    [
+     "flying",
+     null
+    ],
+    [
+     "arrow",
+     "v 1, type fire, form bolt"
+    ]
+   ],
+   "types": [
+    "Eagle",
+    "Volcanic",
+    "Bird"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Eagle; type Volcanic",
+    "family": "species Bird",
+    "faction": "hunter type / name"
+   }
+  },
+  {
+   "id": "owl-scholar",
+   "name": "Owl Scholar",
+   "icon": "🦉",
+   "status": "live",
+   "rarity": "rare",
+   "biomes": [
+    "meadow-forest"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "owl",
+   "animalGroup": "owl",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 13,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "illuminate",
+     null
+    ]
+   ],
+   "types": [
+    "Owl",
+    "Bird"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "usual ground of Bird",
+    "family": "species Bird",
+    "faction": "hunter type / name"
+   }
+  },
+  {
+   "id": "tithe-taker",
+   "name": "Tithe-Taker",
+   "icon": "😈",
+   "status": "live",
+   "rarity": "rare",
+   "biomes": [
+    "volcanic-ash"
+   ],
+   "family": "mammal",
+   "sub": "Marsupial",
+   "animal": "tasmanian devil",
+   "animalGroup": "marsupial",
+   "subtype": null,
+   "faction": "ashen-choir",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 13,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "bleed",
+     1
+    ]
+   ],
+   "types": [
+    "Devil",
+    "Marsupial"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Devil",
+    "family": "species Marsupial",
+    "faction": "Devil / Imp type"
+   }
+  },
+  {
+   "id": "barking-gecko-elder",
+   "name": "Barking Gecko Elder",
+   "icon": "🦎",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "desert-glass"
+   ],
+   "family": "reptile",
+   "sub": "Reptile",
+   "animal": "gecko",
+   "animalGroup": "lizard",
+   "subtype": null,
+   "faction": "wild",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 10,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "dry",
+     null
+    ]
+   ],
+   "types": [
+    "Desert",
+    "Reptile",
+    "Reptile"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Desert",
+    "family": "species Reptile",
     "faction": "default"
    }
   },

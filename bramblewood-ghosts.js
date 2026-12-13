@@ -40,7 +40,7 @@ function capOf(d){ const r = (d && d.rarity) || 'common'; if(RARITY_MAX_COPIES[r
 function rankOverErrors(defs, deck, leaders){ const B = Bud(); if(!B) return [];
   return B.deckRankOver(deck, defs, leaders).map(o=> `${o.n} ${o.rank} cards, the deck limit is ${o.cap}`); }
 function rankBlocks(defs, deck, id, leaders){ const B = Bud(); return B ? B.deckRankBlock(deck, id, defs, leaders) : null; }
-function fieldable(defs){ return Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && !(defs[id].hallOfFame) && !defs[id].pool).sort(); } // + !pool (2026-10-19, package AN: unplaced candidates)
+function fieldable(defs){ return Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && !(defs[id].hallOfFame) && !defs[id].pool && !(defs[id].subfaction && defs[id].unattainable && defs[id].numericId >= 9627)).sort(); } // + !pool (2026-10-19, package AN: unplaced candidates) // + not SUBFAC1's five new clan cards (2026-12-13, SUBFAC1b: unobtainable, so no player deck holds them; they re-drew every ghost deck and the trench's right part hit 40% overwhelm)
 
 // Rough stand-alone strength of one card — only used to pick stage-appropriate ghost decks.
 function cardPower(d){

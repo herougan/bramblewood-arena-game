@@ -4891,6 +4891,84 @@
    "forBudget": -28.5
   },
   {
+   "id": "barking-gecko-elder",
+   "name": "Barking Gecko Elder",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 10,
+   "skills": [
+    "dry"
+   ],
+   "winRate": 49.5,
+   "advRate": 4.9,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 198,
+   "winRateAll": 49.5,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 19.5,
+    "rateAll": 4.9
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "ok",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 4,
+    "x1": 23,
+    "x2": 34,
+    "N2": 77.22,
+    "ok": false
+   },
+   "map": 0,
+   "rarityClass": "uncommon",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     109.5
+    ],
+    "day": [
+     94,
+     43.5
+    ],
+    "night": [
+     90,
+     45
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     10
+    ],
+    "day": [
+     94,
+     4.5
+    ],
+    "night": [
+     90,
+     5
+    ]
+   },
+   "N": 21.04,
+   "scope": "extra",
+   "power": 27.2,
+   "expected": 34.6,
+   "forBudget": -7.4
+  },
+  {
    "id": "barkplate-beetle",
    "name": "Barkplate Beetle",
    "rarity": "uncommon",
@@ -23471,6 +23549,85 @@
    "power": 61.5,
    "expected": 37.9,
    "forBudget": 23.6
+  },
+  {
+   "id": "firehawk",
+   "name": "Firehawk",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 7,
+   "skills": [
+    "flying",
+    "arrow"
+   ],
+   "winRate": 81.5,
+   "advRate": 19.6,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 326,
+   "winRateAll": 81.5,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 78.5,
+    "rateAll": 19.6
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 6.68,
+    "x1": 24.62,
+    "x2": 30.48,
+    "N2": 77.22,
+    "ok": false
+   },
+   "map": 0,
+   "rarityClass": "uncommon",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     179.5
+    ],
+    "day": [
+     94,
+     72.5
+    ],
+    "night": [
+     90,
+     74
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     38
+    ],
+    "day": [
+     94,
+     19.5
+    ],
+    "night": [
+     90,
+     21
+    ]
+   },
+   "N": 21.04,
+   "scope": "extra",
+   "power": 50.6,
+   "expected": 34.6,
+   "forBudget": 16
   },
   {
    "id": "firetail-trickster",
@@ -50260,6 +50417,84 @@
    "forBudget": -25.9
   },
   {
+   "id": "owl-scholar",
+   "name": "Owl Scholar",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "illuminate"
+   ],
+   "winRate": 86.4,
+   "advRate": 14.4,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 345.5,
+   "winRateAll": 86.4,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 57.5,
+    "rateAll": 14.4
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.21,
+    "S": 0.81,
+    "x1": 25.81,
+    "x2": 52.16,
+    "N2": 86.05,
+    "ok": false
+   },
+   "map": 0,
+   "rarityClass": "rare",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     190.5
+    ],
+    "day": [
+     94,
+     81
+    ],
+    "night": [
+     90,
+     74
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     24
+    ],
+    "day": [
+     94,
+     18.5
+    ],
+    "night": [
+     90,
+     15
+    ]
+   },
+   "N": 22.21,
+   "scope": "extra",
+   "power": 50.4,
+   "expected": 35.4,
+   "forBudget": 15
+  },
+  {
    "id": "owl-sentinel",
    "name": "Owl Sentinel",
    "rarity": "common",
@@ -56313,6 +56548,84 @@
    "power": 65.7,
    "expected": 39.7,
    "forBudget": 26
+  },
+  {
+   "id": "raccoon-burglar",
+   "name": "Raccoon Burglar",
+   "rarity": "uncommon",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 12,
+   "skills": [
+    "pickpocket"
+   ],
+   "winRate": 82.5,
+   "advRate": 10.4,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 330,
+   "winRateAll": 82.5,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 41.5,
+    "rateAll": 10.4
+   },
+   "band": [
+    45,
+    68
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 21.04,
+    "S": 0.02,
+    "x1": 24.02,
+    "x2": 48,
+    "N2": 77.22,
+    "ok": false
+   },
+   "map": 0,
+   "rarityClass": "uncommon",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     179
+    ],
+    "day": [
+     94,
+     78
+    ],
+    "night": [
+     90,
+     73
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     21
+    ],
+    "day": [
+     94,
+     10.5
+    ],
+    "night": [
+     90,
+     10
+    ]
+   },
+   "N": 21.04,
+   "scope": "extra",
+   "power": 46.5,
+   "expected": 34.6,
+   "forBudget": 11.9
   },
   {
    "id": "raccoon-nightcrew",
@@ -73297,6 +73610,84 @@
    "ratedOn": "2026-11-30"
   },
   {
+   "id": "tithe-taker",
+   "name": "Tithe-Taker",
+   "rarity": "rare",
+   "cost": 1,
+   "wait": 1,
+   "attack": 4,
+   "health": 13,
+   "skills": [
+    "bleed"
+   ],
+   "winRate": 95.9,
+   "advRate": 27.1,
+   "played": 400,
+   "games": 400,
+   "playedShare": 1,
+   "wins": 383.5,
+   "winRateAll": 95.9,
+   "adv": {
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 108.5,
+    "rateAll": 27.1
+   },
+   "band": [
+    52,
+    75
+   ],
+   "verdict": "strong",
+   "locked": true,
+   "source": "base",
+   "startsAt0": false,
+   "budget": {
+    "N": 22.21,
+    "S": 2.89,
+    "x1": 27.89,
+    "x2": 54.09,
+    "N2": 86.05,
+    "ok": false
+   },
+   "map": 0,
+   "rarityClass": "rare",
+   "measuredAt": 1,
+   "byPhase": {
+    "cycle": [
+     216,
+     208.5
+    ],
+    "day": [
+     94,
+     89
+    ],
+    "night": [
+     90,
+     86
+    ]
+   },
+   "advByPhase": {
+    "cycle": [
+     216,
+     53
+    ],
+    "day": [
+     94,
+     29.5
+    ],
+    "night": [
+     90,
+     26
+    ]
+   },
+   "N": 22.21,
+   "scope": "extra",
+   "power": 61.5,
+   "expected": 35.4,
+   "forBudget": 26.1
+  },
+  {
    "id": "tobasco-drakon",
    "name": "Habanero Drakon",
    "rarity": "rare",
@@ -79361,7 +79752,7 @@
  "scope": {
   "maxMap": 20,
   "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
-  "cards": 1007,
+  "cards": 1012,
   "maps0to20": 423,
   "extraFrom": "CARDPOW3 2026-12-04: Maps 0-20 scope re-rated (fresh pool and fit), then every card a player can own past Map 20 (--scope=all --only); 312 rows no player can own kept from the report before (marked ratedOn)"
  },
@@ -79868,6 +80259,17 @@
     "raptor-fossil",
     "sabretooth-fossil",
     "trilobite-fossil"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "games": 400,
+   "cards": [
+    "barking-gecko-elder",
+    "firehawk",
+    "owl-scholar",
+    "raccoon-burglar",
+    "tithe-taker"
    ]
   }
  ],

@@ -1,7 +1,7 @@
 {
  "about": "CARDPOW1 (2026-11-16): every playable card, budget fill B / N at Levels 1-10 (the card editor's reading at each level: statsAtLevel, effectsAtLevel, N at the first map) and the card power test. tools/cardpow1/cardpow1_2026_11_16.js",
  "built": "2026-11-16",
- "commit": "11da81d0a",
+ "commit": "a9c72bbfc",
  "band": [
   85,
   100
@@ -17,25 +17,25 @@
   "scope": {
    "maxMap": 20,
    "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
-   "cards": 1007,
+   "cards": 1012,
    "maps0to20": 423,
    "extraFrom": "CARDPOW3 2026-12-04: Maps 0-20 scope re-rated (fresh pool and fit), then every card a player can own past Map 20 (--scope=all --only); 312 rows no player can own kept from the report before (marked ratedOn)"
   }
  },
  "missingPrices": {},
  "summary": {
-  "cards": 1000,
+  "cards": 1005,
   "inPlay": 771,
   "maps0to20InPlay": 395,
   "inBand": 570,
   "under": 338,
-  "over": 64,
+  "over": 69,
   "inPlayOutside": 287,
   "maps0to20Outside": 89,
   "jumps": 193,
   "stalls": 349,
   "noPrice": 0,
-  "powerRated": 983,
+  "powerRated": 988,
   "powerMissing": [
    "abbey-goose",
    "blessed-avatar",
@@ -1938,6 +1938,138 @@
     "lowSample": false
    },
    "proposal": ""
+  },
+  {
+   "id": "barking-gecko-elder",
+   "name": "Barking Gecko Elder",
+   "kind": "creature",
+   "rarity": "uncommon",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 3,
+   "health": 10,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Dry",
+   "levelSkills": "",
+   "fillL1": 109.3,
+   "fillL5": 103.7,
+   "fillL10": 107,
+   "N1": 21.04,
+   "B1": 23,
+   "S1": 4,
+   "cap2L1": true,
+   "verdict": "over",
+   "gainedL1to10": "1/4",
+   "curve": [
+    {
+     "L": 1,
+     "A": 3,
+     "H": 10,
+     "N": 21.04,
+     "B": 23,
+     "fill": 109.3,
+     "ok": false
+    },
+    {
+     "L": 2,
+     "A": 3,
+     "H": 10,
+     "N": 21.8,
+     "B": 23,
+     "fill": 105.5,
+     "ok": false
+    },
+    {
+     "L": 3,
+     "A": 3,
+     "H": 10,
+     "N": 22.56,
+     "B": 23,
+     "fill": 102,
+     "ok": false
+    },
+    {
+     "L": 4,
+     "A": 3,
+     "H": 12,
+     "N": 23.33,
+     "B": 25,
+     "fill": 107.2,
+     "ok": false
+    },
+    {
+     "L": 5,
+     "A": 3,
+     "H": 12,
+     "N": 24.1,
+     "B": 25,
+     "fill": 103.7,
+     "ok": false
+    },
+    {
+     "L": 6,
+     "A": 3,
+     "H": 12,
+     "N": 24.88,
+     "B": 25,
+     "fill": 100.5,
+     "ok": false
+    },
+    {
+     "L": 7,
+     "A": 3,
+     "H": 14,
+     "N": 25.67,
+     "B": 27,
+     "fill": 105.2,
+     "ok": false
+    },
+    {
+     "L": 8,
+     "A": 3,
+     "H": 14,
+     "N": 26.46,
+     "B": 27,
+     "fill": 102,
+     "ok": false
+    },
+    {
+     "L": 9,
+     "A": 3,
+     "H": 14,
+     "N": 27.25,
+     "B": 27,
+     "fill": 99.1,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 4,
+     "H": 14,
+     "N": 28.05,
+     "B": 30,
+     "fill": 107,
+     "ok": false
+    }
+   ],
+   "jumps": [],
+   "stalls": [],
+   "flags": [
+    "B1 over 109.3%"
+   ],
+   "owner": false,
+   "power": {
+    "n": -2,
+    "adv": -45,
+    "forBudget": -7.4,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "3/10 -> 2/9 (90.3% at L1)"
   },
   {
    "id": "barnacle-fortress",
@@ -12977,6 +13109,138 @@
     "lowSample": false
    },
    "proposal": ""
+  },
+  {
+   "id": "firehawk",
+   "name": "Firehawk",
+   "kind": "creature",
+   "rarity": "uncommon",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 2,
+   "health": 7,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Flying, Fire Bolt",
+   "levelSkills": "",
+   "fillL1": 117,
+   "fillL5": 107.9,
+   "fillL10": 112.4,
+   "N1": 21.04,
+   "B1": 24.62,
+   "S1": 6.68,
+   "cap2L1": true,
+   "verdict": "over",
+   "gainedL1to10": "0/5",
+   "curve": [
+    {
+     "L": 1,
+     "A": 2,
+     "H": 7,
+     "N": 21.04,
+     "B": 24.62,
+     "fill": 117,
+     "ok": false
+    },
+    {
+     "L": 2,
+     "A": 2,
+     "H": 7,
+     "N": 21.8,
+     "B": 24.62,
+     "fill": 112.9,
+     "ok": false
+    },
+    {
+     "L": 3,
+     "A": 2,
+     "H": 7,
+     "N": 22.56,
+     "B": 24.62,
+     "fill": 109.1,
+     "ok": false
+    },
+    {
+     "L": 4,
+     "A": 2,
+     "H": 8,
+     "N": 23.33,
+     "B": 26,
+     "fill": 111.4,
+     "ok": false
+    },
+    {
+     "L": 5,
+     "A": 2,
+     "H": 8,
+     "N": 24.1,
+     "B": 26,
+     "fill": 107.9,
+     "ok": false
+    },
+    {
+     "L": 6,
+     "A": 2,
+     "H": 8,
+     "N": 24.88,
+     "B": 26,
+     "fill": 104.5,
+     "ok": false
+    },
+    {
+     "L": 7,
+     "A": 2,
+     "H": 10,
+     "N": 25.67,
+     "B": 28.76,
+     "fill": 112,
+     "ok": false
+    },
+    {
+     "L": 8,
+     "A": 2,
+     "H": 10,
+     "N": 26.46,
+     "B": 28.76,
+     "fill": 108.7,
+     "ok": false
+    },
+    {
+     "L": 9,
+     "A": 2,
+     "H": 10,
+     "N": 27.25,
+     "B": 28.76,
+     "fill": 105.5,
+     "ok": false
+    },
+    {
+     "L": 10,
+     "A": 2,
+     "H": 12,
+     "N": 28.05,
+     "B": 31.52,
+     "fill": 112.4,
+     "ok": false
+    }
+   ],
+   "jumps": [],
+   "stalls": [],
+   "flags": [
+    "B1 over 117%"
+   ],
+   "owner": false,
+   "power": {
+    "n": 30,
+    "adv": -30,
+    "forBudget": 16,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "2/7 -> 1/6 (90.8% at L1)"
   },
   {
    "id": "fleetfootd",
@@ -26441,6 +26705,138 @@
    "proposal": ""
   },
   {
+   "id": "owl-scholar",
+   "name": "Owl Scholar",
+   "kind": "creature",
+   "rarity": "rare",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 4,
+   "health": 13,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Illuminate",
+   "levelSkills": "",
+   "fillL1": 116.2,
+   "fillL5": 109.4,
+   "fillL10": 111,
+   "N1": 22.21,
+   "B1": 25.81,
+   "S1": 0.81,
+   "cap2L1": true,
+   "verdict": "over",
+   "gainedL1to10": "1/4",
+   "curve": [
+    {
+     "L": 1,
+     "A": 4,
+     "H": 13,
+     "N": 22.21,
+     "B": 25.81,
+     "fill": 116.2,
+     "ok": false
+    },
+    {
+     "L": 2,
+     "A": 4,
+     "H": 13,
+     "N": 23,
+     "B": 25.81,
+     "fill": 112.2,
+     "ok": false
+    },
+    {
+     "L": 3,
+     "A": 4,
+     "H": 13,
+     "N": 23.8,
+     "B": 25.81,
+     "fill": 108.4,
+     "ok": false
+    },
+    {
+     "L": 4,
+     "A": 4,
+     "H": 15,
+     "N": 24.61,
+     "B": 27.81,
+     "fill": 113,
+     "ok": false
+    },
+    {
+     "L": 5,
+     "A": 4,
+     "H": 15,
+     "N": 25.42,
+     "B": 27.81,
+     "fill": 109.4,
+     "ok": false
+    },
+    {
+     "L": 6,
+     "A": 4,
+     "H": 15,
+     "N": 26.24,
+     "B": 27.81,
+     "fill": 106,
+     "ok": false
+    },
+    {
+     "L": 7,
+     "A": 4,
+     "H": 17,
+     "N": 27.06,
+     "B": 29.81,
+     "fill": 110.2,
+     "ok": false
+    },
+    {
+     "L": 8,
+     "A": 4,
+     "H": 17,
+     "N": 27.89,
+     "B": 29.81,
+     "fill": 106.9,
+     "ok": false
+    },
+    {
+     "L": 9,
+     "A": 4,
+     "H": 17,
+     "N": 28.72,
+     "B": 29.81,
+     "fill": 103.8,
+     "ok": false
+    },
+    {
+     "L": 10,
+     "A": 5,
+     "H": 17,
+     "N": 29.56,
+     "B": 32.81,
+     "fill": 111,
+     "ok": false
+    }
+   ],
+   "jumps": [],
+   "stalls": [],
+   "flags": [
+    "B1 over 116.2%"
+   ],
+   "owner": false,
+   "power": {
+    "n": 35,
+    "adv": -36,
+    "forBudget": 15,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "4/13 -> 3/12 (98.2% at L1)"
+  },
+  {
    "id": "oyster-bank",
    "name": "Oyster Bank",
    "kind": "creature",
@@ -30320,6 +30716,138 @@
     "lowSample": false
    },
    "proposal": ""
+  },
+  {
+   "id": "raccoon-burglar",
+   "name": "Raccoon Burglar",
+   "kind": "creature",
+   "rarity": "uncommon",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 4,
+   "health": 12,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Pickpocket",
+   "levelSkills": "",
+   "fillL1": 114.2,
+   "fillL5": 108,
+   "fillL10": 110.6,
+   "N1": 21.04,
+   "B1": 24.02,
+   "S1": 0.02,
+   "cap2L1": true,
+   "verdict": "over",
+   "gainedL1to10": "1/4",
+   "curve": [
+    {
+     "L": 1,
+     "A": 4,
+     "H": 12,
+     "N": 21.04,
+     "B": 24.02,
+     "fill": 114.2,
+     "ok": false
+    },
+    {
+     "L": 2,
+     "A": 4,
+     "H": 12,
+     "N": 21.8,
+     "B": 24.02,
+     "fill": 110.2,
+     "ok": false
+    },
+    {
+     "L": 3,
+     "A": 4,
+     "H": 12,
+     "N": 22.56,
+     "B": 24.02,
+     "fill": 106.5,
+     "ok": false
+    },
+    {
+     "L": 4,
+     "A": 4,
+     "H": 14,
+     "N": 23.33,
+     "B": 26.02,
+     "fill": 111.5,
+     "ok": false
+    },
+    {
+     "L": 5,
+     "A": 4,
+     "H": 14,
+     "N": 24.1,
+     "B": 26.02,
+     "fill": 108,
+     "ok": false
+    },
+    {
+     "L": 6,
+     "A": 4,
+     "H": 14,
+     "N": 24.88,
+     "B": 26.02,
+     "fill": 104.6,
+     "ok": false
+    },
+    {
+     "L": 7,
+     "A": 4,
+     "H": 16,
+     "N": 25.67,
+     "B": 28.02,
+     "fill": 109.2,
+     "ok": false
+    },
+    {
+     "L": 8,
+     "A": 4,
+     "H": 16,
+     "N": 26.46,
+     "B": 28.02,
+     "fill": 105.9,
+     "ok": false
+    },
+    {
+     "L": 9,
+     "A": 4,
+     "H": 16,
+     "N": 27.25,
+     "B": 28.02,
+     "fill": 102.8,
+     "ok": false
+    },
+    {
+     "L": 10,
+     "A": 5,
+     "H": 16,
+     "N": 28.05,
+     "B": 31.02,
+     "fill": 110.6,
+     "ok": false
+    }
+   ],
+   "jumps": [],
+   "stalls": [],
+   "flags": [
+    "B1 over 114.2%"
+   ],
+   "owner": false,
+   "power": {
+    "n": 31,
+    "adv": -40,
+    "forBudget": 11.9,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "4/12 -> 3/12 (99.9% at L1)"
   },
   {
    "id": "raft-spider",
@@ -38851,6 +39379,138 @@
     "lowSample": false
    },
    "proposal": "3/8 -> 2/8 (89.3% at L1)"
+  },
+  {
+   "id": "tithe-taker",
+   "name": "Tithe-Taker",
+   "kind": "creature",
+   "rarity": "rare",
+   "map": 0,
+   "obtainable": false,
+   "lists": [],
+   "baseLevel": 1,
+   "attack": 4,
+   "health": 13,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Bleed 1",
+   "levelSkills": "",
+   "fillL1": 125.6,
+   "fillL5": 117.6,
+   "fillL10": 118,
+   "N1": 22.21,
+   "B1": 27.89,
+   "S1": 2.89,
+   "cap2L1": true,
+   "verdict": "over",
+   "gainedL1to10": "1/4",
+   "curve": [
+    {
+     "L": 1,
+     "A": 4,
+     "H": 13,
+     "N": 22.21,
+     "B": 27.89,
+     "fill": 125.6,
+     "ok": false
+    },
+    {
+     "L": 2,
+     "A": 4,
+     "H": 13,
+     "N": 23,
+     "B": 27.89,
+     "fill": 121.3,
+     "ok": false
+    },
+    {
+     "L": 3,
+     "A": 4,
+     "H": 13,
+     "N": 23.8,
+     "B": 27.89,
+     "fill": 117.2,
+     "ok": false
+    },
+    {
+     "L": 4,
+     "A": 4,
+     "H": 15,
+     "N": 24.61,
+     "B": 29.89,
+     "fill": 121.5,
+     "ok": false
+    },
+    {
+     "L": 5,
+     "A": 4,
+     "H": 15,
+     "N": 25.42,
+     "B": 29.89,
+     "fill": 117.6,
+     "ok": false
+    },
+    {
+     "L": 6,
+     "A": 4,
+     "H": 15,
+     "N": 26.24,
+     "B": 29.89,
+     "fill": 113.9,
+     "ok": false
+    },
+    {
+     "L": 7,
+     "A": 4,
+     "H": 17,
+     "N": 27.06,
+     "B": 31.89,
+     "fill": 117.8,
+     "ok": false
+    },
+    {
+     "L": 8,
+     "A": 4,
+     "H": 17,
+     "N": 27.89,
+     "B": 31.89,
+     "fill": 114.3,
+     "ok": false
+    },
+    {
+     "L": 9,
+     "A": 4,
+     "H": 17,
+     "N": 28.72,
+     "B": 31.89,
+     "fill": 111,
+     "ok": false
+    },
+    {
+     "L": 10,
+     "A": 5,
+     "H": 17,
+     "N": 29.56,
+     "B": 34.89,
+     "fill": 118,
+     "ok": false
+    }
+   ],
+   "jumps": [],
+   "stalls": [],
+   "flags": [
+    "B1 over 125.6%"
+   ],
+   "owner": false,
+   "power": {
+    "n": 45,
+    "adv": -23,
+    "forBudget": 26.1,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "4/13 -> 3/10 (98.6% at L1)"
   },
   {
    "id": "trickster-fox",
@@ -91721,147 +92381,6 @@
    "proposal": "2/8 -> 3/8 (95.3% at L1)"
   },
   {
-   "id": "meerkat-burrower",
-   "name": "Meerkat",
-   "kind": "creature",
-   "rarity": "common",
-   "map": 21,
-   "obtainable": true,
-   "lists": [
-    "Map 27",
-    "Map 41"
-   ],
-   "baseLevel": 1,
-   "attack": 3,
-   "health": 11,
-   "wait": 1,
-   "lumber": 1,
-   "skills": "Darksight",
-   "levelSkills": "",
-   "fillL1": 81.5,
-   "fillL5": 74.8,
-   "fillL10": 88.8,
-   "N1": 24.77,
-   "B1": 20.18,
-   "S1": 0.18,
-   "cap2L1": true,
-   "verdict": "under",
-   "gainedL1to10": "2/3",
-   "curve": [
-    {
-     "L": 1,
-     "A": 3,
-     "H": 11,
-     "N": 24.77,
-     "B": 20.18,
-     "fill": 81.5,
-     "ok": true
-    },
-    {
-     "L": 2,
-     "A": 3,
-     "H": 11,
-     "N": 25.65,
-     "B": 20.18,
-     "fill": 78.7,
-     "ok": true
-    },
-    {
-     "L": 3,
-     "A": 3,
-     "H": 12,
-     "N": 26.54,
-     "B": 21.18,
-     "fill": 79.8,
-     "ok": true
-    },
-    {
-     "L": 4,
-     "A": 3,
-     "H": 12,
-     "N": 27.43,
-     "B": 21.18,
-     "fill": 77.2,
-     "ok": true
-    },
-    {
-     "L": 5,
-     "A": 3,
-     "H": 12,
-     "N": 28.32,
-     "B": 21.18,
-     "fill": 74.8,
-     "ok": true
-    },
-    {
-     "L": 6,
-     "A": 3,
-     "H": 12,
-     "N": 29.22,
-     "B": 21.18,
-     "fill": 72.5,
-     "ok": true
-    },
-    {
-     "L": 7,
-     "A": 3,
-     "H": 12,
-     "N": 30.13,
-     "B": 21.18,
-     "fill": 70.3,
-     "ok": true
-    },
-    {
-     "L": 8,
-     "A": 3,
-     "H": 12,
-     "N": 31.04,
-     "B": 21.18,
-     "fill": 68.2,
-     "ok": true
-    },
-    {
-     "L": 9,
-     "A": 3,
-     "H": 12,
-     "N": 31.95,
-     "B": 21.18,
-     "fill": 66.3,
-     "ok": true
-    },
-    {
-     "L": 10,
-     "A": 5,
-     "H": 14,
-     "N": 32.87,
-     "B": 29.18,
-     "fill": 88.8,
-     "ok": true
-    }
-   ],
-   "jumps": [
-    "L9->L10 +22.5"
-   ],
-   "stalls": [
-    "L9 66.3% (15.2 under its L1 fill)"
-   ],
-   "flags": [
-    "B1 under 81.5%",
-    "B2 jump: L9->L10 +22.5",
-    "B2 stall: L9 66.3% (15.2 under its L1 fill)"
-   ],
-   "owner": false,
-   "power": {
-    "n": 34,
-    "adv": -6,
-    "forBudget": 24.3,
-    "played": 400,
-    "games": 400,
-    "lowSample": false
-   },
-   "proposal": "3/11 -> 3/12 (85.5% at L1)"
-  },
-  {
    "id": "meerkat-sentry",
    "name": "Meerkat Sentry",
    "kind": "creature",
@@ -118000,6 +118519,146 @@
     "lowSample": false
    },
    "proposal": ""
+  },
+  {
+   "id": "meerkat-burrower",
+   "name": "Meerkat",
+   "kind": "creature",
+   "rarity": "common",
+   "map": 41,
+   "obtainable": true,
+   "lists": [
+    "Map 41"
+   ],
+   "baseLevel": 1,
+   "attack": 3,
+   "health": 11,
+   "wait": 1,
+   "lumber": 1,
+   "skills": "Darksight",
+   "levelSkills": "",
+   "fillL1": 68.5,
+   "fillL5": 63,
+   "fillL10": 75,
+   "N1": 29.44,
+   "B1": 20.18,
+   "S1": 0.18,
+   "cap2L1": true,
+   "verdict": "under",
+   "gainedL1to10": "2/3",
+   "curve": [
+    {
+     "L": 1,
+     "A": 3,
+     "H": 11,
+     "N": 29.44,
+     "B": 20.18,
+     "fill": 68.5,
+     "ok": true
+    },
+    {
+     "L": 2,
+     "A": 3,
+     "H": 11,
+     "N": 30.47,
+     "B": 20.18,
+     "fill": 66.2,
+     "ok": true
+    },
+    {
+     "L": 3,
+     "A": 3,
+     "H": 12,
+     "N": 31.51,
+     "B": 21.18,
+     "fill": 67.2,
+     "ok": true
+    },
+    {
+     "L": 4,
+     "A": 3,
+     "H": 12,
+     "N": 32.55,
+     "B": 21.18,
+     "fill": 65.1,
+     "ok": true
+    },
+    {
+     "L": 5,
+     "A": 3,
+     "H": 12,
+     "N": 33.6,
+     "B": 21.18,
+     "fill": 63,
+     "ok": true
+    },
+    {
+     "L": 6,
+     "A": 3,
+     "H": 12,
+     "N": 34.65,
+     "B": 21.18,
+     "fill": 61.1,
+     "ok": true
+    },
+    {
+     "L": 7,
+     "A": 3,
+     "H": 12,
+     "N": 35.7,
+     "B": 21.18,
+     "fill": 59.3,
+     "ok": true
+    },
+    {
+     "L": 8,
+     "A": 3,
+     "H": 12,
+     "N": 36.76,
+     "B": 21.18,
+     "fill": 57.6,
+     "ok": true
+    },
+    {
+     "L": 9,
+     "A": 3,
+     "H": 12,
+     "N": 37.83,
+     "B": 21.18,
+     "fill": 56,
+     "ok": true
+    },
+    {
+     "L": 10,
+     "A": 5,
+     "H": 14,
+     "N": 38.9,
+     "B": 29.18,
+     "fill": 75,
+     "ok": true
+    }
+   ],
+   "jumps": [
+    "L9->L10 +19"
+   ],
+   "stalls": [
+    "L9 56% (12.5 under its L1 fill)"
+   ],
+   "flags": [
+    "B1 under 68.5%",
+    "B2 jump: L9->L10 +19",
+    "B2 stall: L9 56% (12.5 under its L1 fill)"
+   ],
+   "owner": false,
+   "power": {
+    "n": 34,
+    "adv": -6,
+    "forBudget": 24.3,
+    "played": 400,
+    "games": 400,
+    "lowSample": false
+   },
+   "proposal": "3/11 -> 4/13 (85.5% at L1)"
   },
   {
    "id": "migration-leader",

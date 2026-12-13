@@ -8944,7 +8944,7 @@ function capOf(d){ const r = (d && d.rarity) || 'common'; if(RARITY_MAX_COPIES[r
 function rankOverErrors(defs, deck, leaders){ const B = Bud(); if(!B) return [];
   return B.deckRankOver(deck, defs, leaders).map(o=> `${o.n} ${o.rank} cards, the deck limit is ${o.cap}`); }
 function rankBlocks(defs, deck, id, leaders){ const B = Bud(); return B ? B.deckRankBlock(deck, id, defs, leaders) : null; }
-function fieldable(defs){ return Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && !(defs[id].hallOfFame) && !defs[id].pool).sort(); }
+function fieldable(defs){ return Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && !(defs[id].hallOfFame) && !defs[id].pool && !(defs[id].subfaction && defs[id].unattainable && defs[id].numericId >= 9627)).sort(); }
 function cardPower(d){
   const fx = Object.keys(d.effects||{}).length;
   return ((d.attack||0) + (d.health||0)*0.45 + fx*1.5) / (1 + 0.3*(d.wait||0)) - 0.6*(d.cost||0);
