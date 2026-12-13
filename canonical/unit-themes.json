@@ -1338,7 +1338,7 @@
    "river": 106,
    "meadow-forest": 170,
    "reef-ocean": 71,
-   "desert-glass": 33,
+   "desert-glass": 32,
    "mountain-sky": 54,
    "taiga": 18,
    "village-keep": 46,
@@ -1350,8 +1350,8 @@
    "coast": 39,
    "caves": 54,
    "swamp": 70,
+   "tundra-ice": 42,
    "long-grass": 10,
-   "tundra-ice": 41,
    "cliffs": 49,
    "savanna": 29,
    "mangrove": 12,
@@ -2463,7 +2463,6 @@
     "home": [],
     "fights": {
      "mt": 17,
-     "mfs": 3,
      "msr": 3,
      "mcq": 6,
      "mbs": 6,
@@ -5469,7 +5468,7 @@
      "mr": 16,
      "m5": 1,
      "mt": 10,
-     "mfs": 6,
+     "mfs": 3,
      "msr": 3,
      "mcq": 6,
      "mbs": 6,
@@ -5915,7 +5914,7 @@
     "home": [],
     "fights": {
      "ml": 15,
-     "mfs": 7,
+     "mfs": 11,
      "msr": 3,
      "mcq": 7,
      "mbs": 7,
@@ -6157,7 +6156,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "desert-glass"
+    "tundra-ice"
    ],
    "family": "reptile",
    "sub": "Reptile",
@@ -6194,7 +6193,7 @@
     "home": [],
     "fights": {
      "ml": 16,
-     "mfs": 11,
+     "mfs": 13,
      "msr": 3,
      "mcq": 7,
      "mbs": 7,
@@ -6206,7 +6205,7 @@
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on desert-glass",
+    "biome": "fights mostly on tundra-ice",
     "family": "species Reptile",
     "faction": "hunter type / name"
    }
@@ -7516,7 +7515,7 @@
     "fights": {
      "ml": 13,
      "mt": 1,
-     "mfs": 6,
+     "mfs": 9,
      "mcq": 4,
      "mbs": 4,
      "mpc": 1,
@@ -9068,7 +9067,7 @@
     "fights": {
      "ml": 19,
      "m5": 1,
-     "mfs": 11,
+     "mfs": 15,
      "mcq": 8,
      "mbs": 8,
      "mdv": 8,
@@ -10982,7 +10981,7 @@
     "home": [],
     "fights": {
      "mt": 15,
-     "mfs": 8,
+     "mfs": 4,
      "msr": 4,
      "mcq": 8,
      "mbs": 8,
@@ -24225,7 +24224,6 @@
     "fights": {
      "m5": 6,
      "mt": 1,
-     "mfs": 1,
      "mif": 1,
      "msr": 1,
      "mcq": 1,
@@ -28693,7 +28691,7 @@
     ],
     "fights": {
      "ml": 12,
-     "mfs": 4,
+     "mfs": 8,
      "mcq": 4,
      "mbs": 4,
      "mdv": 4,
@@ -29718,7 +29716,7 @@
     "home": [],
     "fights": {
      "ml": 19,
-     "mfs": 8,
+     "mfs": 11,
      "msr": 3,
      "mcq": 4,
      "mbs": 4,
@@ -34349,7 +34347,7 @@
     "home": [],
     "fights": {
      "mt": 18,
-     "mfs": 6,
+     "mfs": 3,
      "msr": 3,
      "mcq": 9,
      "mbs": 9,
@@ -37800,7 +37798,6 @@
      "mp": 10,
      "mw": 5,
      "mt": 2,
-     "mfs": 1,
      "mtp": 10,
      "msr": 1,
      "mcq": 1,
@@ -46001,7 +45998,6 @@
     "home": [],
     "fights": {
      "mt": 21,
-     "mfs": 3,
      "msr": 3,
      "mcq": 7,
      "mbs": 7,
