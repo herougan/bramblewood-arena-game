@@ -2777,6 +2777,9 @@
   "gorge",
   "hardenHit",
   "emboldenHit",
-  "hasteAura"
+  "hasteAura",
+  "wet",
+  "sweepWide",
+  "unearth"
  ]
 }
