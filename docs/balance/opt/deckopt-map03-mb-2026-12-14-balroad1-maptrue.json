@@ -1,0 +1,1989 @@
+{
+ "tool": "tools/opt/deckopt.js",
+ "version": "2.4.0 (2026-10-28, BAL7: --seed-ref)",
+ "generated": "2026-12-13T18:43:38.537Z",
+ "map": {
+  "id": "mb",
+  "num": 3,
+  "name": "Pebble Beach"
+ },
+ "level": 1,
+ "settings": {
+  "mode": "map-true",
+  "seedRef": false,
+  "faction": false,
+  "rarityCap": "map",
+  "cap": "uncommon",
+  "seed": "bramble",
+  "budget": 16000,
+  "budgetFrom": "budget",
+  "method": "ga",
+  "restarts": 2,
+  "nicheRadius": 5,
+  "nicheCap": 2,
+  "neighbours": 10,
+  "patience": 3,
+  "dgmax": 16,
+  "distinctRadius": 6,
+  "distinctWindow": 0.1,
+  "ladderCore": 10,
+  "crossShare": 0.3,
+  "roadWeight": 0.25,
+  "ai": 1,
+  "owned": "plan",
+  "crossPool": "rules",
+  "submaps": true,
+  "pop": 16,
+  "children": 32,
+  "g0": 2,
+  "gmax": 32,
+  "screenCopies": 3,
+  "beeTank": false,
+  "minutes": null,
+  "workers": 2
+ },
+ "reproduce": "node tools/opt/deckopt.js --map mb --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+ "pools": {
+  "mode": "map-true",
+  "cap": "uncommon",
+  "subsOpen": [],
+  "phase1": 76,
+  "mapCards": [
+   "anvil-thrush",
+   "collector-urchin",
+   "conch-crawler",
+   "conch-herald",
+   "driftwood-crab",
+   "duck-paddler",
+   "fiddler-crab-swarm",
+   "gull-thief",
+   "hedgerow-shrew",
+   "limpet-clinger",
+   "open-ocean-hermit-crab",
+   "oystercatcher",
+   "purple-sea-urchin",
+   "robin-redbreast",
+   "rock-pool-starfish",
+   "sea-turtle-elder",
+   "tide-pool-crab"
+  ],
+  "owned": [
+   "acorn-chipmunk",
+   "ant-scout",
+   "bee-forager",
+   "bee-knight",
+   "bee-sentry",
+   "bramble-sprout",
+   "buck-brawler",
+   "burrow-rabbit",
+   "chipmunk-cavalry",
+   "chipmunk-forager",
+   "cobalt-talon-fledgling",
+   "cottontail",
+   "courier-pigeon",
+   "cricket-drummer",
+   "crimson-wing-recruit",
+   "crossed-eyes",
+   "dormouse",
+   "duckling",
+   "earthworm",
+   "ember-tetra",
+   "farm-dog",
+   "field-mouse",
+   "fleetfootd",
+   "forager-ant",
+   "garden-snail",
+   "grey-seal-bull",
+   "greyplume-fledgling",
+   "guppy",
+   "harvest-mouse",
+   "hedgehog-scout",
+   "honey-bee",
+   "house-cat",
+   "land-tiller",
+   "lucky-hopper",
+   "meadow-frog",
+   "meadow-rabbit",
+   "meerkat-wayfarer",
+   "mole-cricket-megaphone",
+   "mosswing-laborer",
+   "opossum-faker",
+   "otter-guard",
+   "otter-kit",
+   "otter-paddler",
+   "pond-duck",
+   "pond-trout",
+   "puddle-skimmer",
+   "rabbit-kit",
+   "river-carp",
+   "riverwing-envoy",
+   "rodent-king",
+   "sheep",
+   "silver-minnow",
+   "skylark",
+   "slow-worm",
+   "soldier-ant",
+   "spitfire-sawfly-grubs",
+   "terrier-pup",
+   "woodcock-lookout",
+   "worker-ant"
+  ],
+  "phase2": 78,
+  "wholeSpectrum": 80,
+  "excluded": [
+   {
+    "reason": "first obtainable after this map",
+    "n": 9,
+    "ids": [
+     "alley-cat",
+     "briarback-hedgehog",
+     "field-vole",
+     "jay-pilferer",
+     "paper-wasp",
+     "pincushion-urchin",
+     "red-backed-salamander",
+     "springtail-hopper",
+     "tidepool-trapper-crab"
+    ]
+   },
+   {
+    "reason": "not obtainable (not in the progression plan or an earlier map's cards)",
+    "n": 2,
+    "ids": [
+     "octopus-tactician",
+     "raccoon-nightcrew"
+    ]
+   },
+   {
+    "reason": "over the map's rarity cap (uncommon)",
+    "n": 2,
+    "ids": [
+     "otter-centurion",
+     "tunnel-ant"
+    ]
+   }
+  ]
+ },
+ "candidates": {
+  "rules": "tools/opt/phase2-rules.json",
+  "facts": {
+   "biome": "coast",
+   "kinBiomes": [
+    "caves",
+    "mangrove",
+    "reef-ocean"
+   ],
+   "terrainTypes": [
+    "Coastal",
+    "Ocean"
+   ],
+   "mapTypes": [
+    "Bird 5",
+    "Coastal 11",
+    "Crustacean 6",
+    "Echinoderm 3",
+    "Field 3",
+    "Mollusc 2",
+    "Ocean 3",
+    "Reptile 2"
+   ],
+   "mapMechanics": [
+    "armor 10",
+    "guard 3",
+    "rally 3",
+    "tide 11"
+   ],
+   "field": [
+    "aiGuardLethal",
+    "beachMap",
+    "bossGimmick",
+    "field",
+    "highTide",
+    "phase:cycle",
+    "phase:day",
+    "saltMap",
+    "tide",
+    "tideSpout",
+    "wet"
+   ],
+   "coreCards": 19
+  },
+  "minScore": 1,
+  "minScoreAsked": 3,
+  "qualified": 2,
+  "cut": 0,
+  "list": [
+   {
+    "id": "kittiwake-flock",
+    "name": "Kittiwake",
+    "rarity": "common",
+    "obtainMap": 3,
+    "score": 7,
+    "reasons": [
+     "biome coast",
+     "terrain type Coastal",
+     "type Coastal (11 map cards)",
+     "type Bird (5 map cards)",
+     "animal group gull (like Herring Gull)",
+     "guard skills (3 map cards)"
+    ]
+   },
+   {
+    "id": "fulmar-spitter",
+    "name": "Fulmar Spitter",
+    "rarity": "uncommon",
+    "obtainMap": 3,
+    "score": 5,
+    "reasons": [
+     "biome coast",
+     "terrain type Coastal",
+     "type Coastal (11 map cards)",
+     "type Bird (5 map cards)"
+    ]
+   }
+  ],
+  "excluded": [
+   {
+    "reason": "a later fight's leader",
+    "n": 1,
+    "e": [
+     "razorbill"
+    ]
+   },
+   {
+    "reason": "a later fight's showcased card",
+    "n": 1,
+    "e": [
+     "puffin-diver"
+    ]
+   },
+   {
+    "reason": "map rule: a SPECIAL-tier card, not on the map's list (PROLIST-1, owner 2026-11-22)",
+    "n": 2,
+    "e": [
+     "old-shell",
+     "salvager-hermit-crab"
+    ]
+   },
+   {
+    "reason": "map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 48,
+    "e": [
+     "birdlime-dauber",
+     "clap-net-trapper",
+     "cobalt-talon-honour-guard",
+     "cobalt-talon-skirmisher",
+     "crimson-wing-drumcaller",
+     "crimson-wing-duelist-cadet"
+    ]
+   },
+   {
+    "reason": "map rule: first obtainable after this map",
+    "n": 206,
+    "e": [
+     "abyss-lantern-squid",
+     "abyssal-ink",
+     "alley-cat",
+     "alpine-marmot",
+     "alpine-salamander",
+     "alpine-swift"
+    ]
+   },
+   {
+    "reason": "map rule: not obtainable (not in the progression plan or an earlier map's cards)",
+    "n": 350,
+    "e": [
+     "abbey-goose",
+     "acacia-giraffe",
+     "acorn-pelter-squirrel",
+     "adder",
+     "alpha-howler",
+     "alpine-avalanche"
+    ]
+   },
+   {
+    "reason": "map rule: over the map's rarity cap (uncommon)",
+    "n": 303,
+    "e": [
+     "adder-ambusher",
+     "alligator-gar",
+     "anaconda-coil",
+     "andean-hillstar",
+     "antler-skirmisher",
+     "arc-bat"
+    ]
+   },
+   {
+    "reason": "plan bucket unsorted",
+    "n": 5,
+    "e": [
+     "chapel-tortoise",
+     "glintsnatch-magpie",
+     "glowing-gecko",
+     "hellbender",
+     "vampire-finch"
+    ]
+   }
+  ],
+  "belowScore": 0
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:2-1",
+   "kind": "mirror",
+   "node": "2-1",
+   "label": "vs 2-1 skirmish's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet"
+  },
+  {
+   "key": "mirror|fight:2-2",
+   "kind": "mirror",
+   "node": "2-2",
+   "label": "vs 2-2 skirmish's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase day, saltMap, terrain Tideline T1, wet"
+  },
+  {
+   "key": "mirror|fight:2-3",
+   "kind": "mirror",
+   "node": "2-3",
+   "label": "vs 2-3 skirmish's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, field fog, phase cycle, saltMap, terrain Tideline T1, tide, wet"
+  },
+  {
+   "key": "mirror|fight:2-4",
+   "kind": "mirror",
+   "node": "2-4",
+   "label": "vs 2-4 skirmish's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, terrain Tideline T1, tide, tideSpout, wet"
+  },
+  {
+   "key": "mirror|fight:2-5",
+   "kind": "mirror",
+   "node": "2-5",
+   "label": "vs 2-5 elite's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, bossGimmick shellUp, field fog, highTide, phase cycle, saltMap, terrain Tideline T2 (Shell 1), tide, wet"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "kind": "mirror",
+   "node": "2-1",
+   "label": "vs reference starter deck under 2-1's field",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet"
+  },
+  {
+   "key": "mirror|ref:road3",
+   "kind": "mirror",
+   "node": "2-2",
+   "label": "vs reference deck (Map 3) under 2-2's field",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase day, saltMap, terrain Tideline T1, wet"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "kind": "mirror",
+   "node": "2-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, field fog, phase cycle, saltMap, terrain Tideline T1, tide, wet"
+  },
+  {
+   "key": "road|2-1",
+   "kind": "road",
+   "node": "2-1",
+   "label": "2-1 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet"
+  },
+  {
+   "key": "road|2-2",
+   "kind": "road",
+   "node": "2-2",
+   "label": "2-2 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase day, saltMap, terrain Tideline T1, wet"
+  },
+  {
+   "key": "road|2-3",
+   "kind": "road",
+   "node": "2-3",
+   "label": "2-3 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, field fog, phase cycle, saltMap, terrain Tideline T1, tide, wet"
+  },
+  {
+   "key": "road|2-4",
+   "kind": "road",
+   "node": "2-4",
+   "label": "2-4 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, terrain Tideline T1, tide, tideSpout, wet"
+  },
+  {
+   "key": "road|2-5",
+   "kind": "road",
+   "node": "2-5",
+   "label": "2-5 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, beachMap, bossGimmick shellUp, field fog, highTide, phase cycle, saltMap, terrain Tideline T2 (Shell 1), tide, wet"
+  },
+  {
+   "key": "neutral|fight:2-1",
+   "kind": "mirror",
+   "node": "2-1",
+   "label": "vs 2-1 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:2-2",
+   "kind": "mirror",
+   "node": "2-2",
+   "label": "vs 2-2 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:2-3",
+   "kind": "mirror",
+   "node": "2-3",
+   "label": "vs 2-3 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:2-4",
+   "kind": "mirror",
+   "node": "2-4",
+   "label": "vs 2-4 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:2-5",
+   "kind": "mirror",
+   "node": "2-5",
+   "label": "vs 2-5 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:starter",
+   "kind": "mirror",
+   "node": "2-1",
+   "label": "vs reference starter deck under 2-1's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:road3",
+   "kind": "mirror",
+   "node": "2-2",
+   "label": "vs reference deck (Map 3) under 2-2's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:expected",
+   "kind": "mirror",
+   "node": "2-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  }
+ ],
+ "throughput": {
+  "games": 25626,
+  "seconds": 457.5,
+  "gamesPerSecond": 56,
+  "workers": 2,
+  "sessions": 1
+ },
+ "phase1": {
+  "search": {
+   "method": "ga",
+   "games": 13572,
+   "gens": 3,
+   "restarts": 2,
+   "runs": [
+    {
+     "best": "acorn-chipmunk:1,conch-herald:1,crimson-wing-recruit:3,fleetfootd:4,house-cat:1,land-tiller:1,meadow-frog:1,meadow-rabbit:2,opossum-faker:2,rock-pool-starfish:4",
+     "f": 0.616,
+     "gens": 2,
+     "games": 8086,
+     "top": [
+      "acorn-chipmunk:1,conch-herald:1,crimson-wing-recruit:3,fleetfootd:4,house-cat:1,land-tiller:1,meadow-frog:1,meadow-rabbit:2,opossum-faker:2,rock-pool-starfish:4",
+      "anvil-thrush:1,bee-knight:1,burrow-rabbit:1,cobalt-talon-fledgling:1,conch-herald:2,cottontail:1,driftwood-crab:1,ember-tetra:1,fiddler-crab-swarm:1,fleetfootd:2,forager-ant:1,greyplume-fledgling:1,house-cat:1,lucky-hopper:1,rock-pool-starfish:4",
+      "bee-forager:4,bee-knight:4,burrow-rabbit:1,collector-urchin:1,crossed-eyes:1,fleetfootd:4,meerkat-wayfarer:1,open-ocean-hermit-crab:1,opossum-faker:1,spitfire-sawfly-grubs:1,tide-pool-crab:1",
+      "bee-forager:4,bee-knight:4,burrow-rabbit:1,collector-urchin:1,conch-crawler:1,cottontail:1,crossed-eyes:1,fleetfootd:4,guppy:1,spitfire-sawfly-grubs:1,tide-pool-crab:1"
+     ]
+    },
+    {
+     "best": "bee-forager:1,bee-sentry:1,conch-herald:3,courier-pigeon:1,cricket-drummer:1,crossed-eyes:1,duckling:1,farm-dog:1,harvest-mouse:1,hedgehog-scout:1,hedgerow-shrew:1,lucky-hopper:1,open-ocean-hermit-crab:1,puddle-skimmer:1,purple-sea-urchin:1,rabbit-kit:1,soldier-ant:1,terrier-pup:1",
+     "f": 0.479,
+     "gens": 1,
+     "games": 5486,
+     "top": [
+      "bee-forager:1,bee-sentry:1,conch-herald:3,courier-pigeon:1,cricket-drummer:1,crossed-eyes:1,duckling:1,farm-dog:1,harvest-mouse:1,hedgehog-scout:1,hedgerow-shrew:1,lucky-hopper:1,open-ocean-hermit-crab:1,puddle-skimmer:1,purple-sea-urchin:1,rabbit-kit:1,soldier-ant:1,terrier-pup:1",
+      "bee-forager:1,burrow-rabbit:1,collector-urchin:1,crossed-eyes:1,earthworm:1,ember-tetra:1,fiddler-crab-swarm:1,fleetfootd:1,harvest-mouse:1,limpet-clinger:1,meadow-frog:1,meerkat-wayfarer:1,open-ocean-hermit-crab:1,otter-guard:1,otter-kit:1,rock-pool-starfish:1,sea-turtle-elder:1,terrier-pup:1,tide-pool-crab:1,woodcock-lookout:1",
+      "bee-forager:1,bee-sentry:1,chipmunk-cavalry:1,ember-tetra:1,field-mouse:2,fleetfootd:1,grey-seal-bull:1,lucky-hopper:2,mole-cricket-megaphone:2,open-ocean-hermit-crab:1,oystercatcher:1,puddle-skimmer:1,rabbit-kit:2,robin-redbreast:1,rodent-king:1,worker-ant:1",
+      "bee-knight:1,bee-sentry:1,burrow-rabbit:2,collector-urchin:1,cricket-drummer:1,crimson-wing-recruit:1,crossed-eyes:2,farm-dog:1,field-mouse:2,grey-seal-bull:1,gull-thief:1,lucky-hopper:1,otter-guard:1,rock-pool-starfish:1,rodent-king:1,sea-turtle-elder:1,spitfire-sawfly-grubs:1"
+     ]
+    }
+   ]
+  },
+  "best": {
+   "name": "optimum (map cards)",
+   "deck": {
+    "acorn-chipmunk": 1,
+    "conch-herald": 1,
+    "crimson-wing-recruit": 3,
+    "fleetfootd": 4,
+    "house-cat": 1,
+    "land-tiller": 1,
+    "meadow-frog": 1,
+    "meadow-rabbit": 2,
+    "opossum-faker": 2,
+    "rock-pool-starfish": 4
+   },
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "crimson-wing-recruit",
+     "name": "Crimson Recruit",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "meadow-rabbit",
+     "name": "Meadow Rabbit",
+     "copies": 2,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "opossum-faker",
+     "name": "Virginia Opossum",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "acorn-chipmunk",
+     "name": "Acorn Chipmunk",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "house-cat",
+     "name": "House Cat",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "land-tiller",
+     "name": "Land Tiller",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "meadow-frog",
+     "name": "Meadow Frog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.612,
+   "ci": [
+    0.583,
+    0.641
+   ],
+   "mirror": 0.686,
+   "road": 0.391,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:2-1",
+     "label": "vs 2-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.859,
+     "lo": 0.754,
+     "hi": 0.924,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-2",
+     "label": "vs 2-2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-3",
+     "label": "vs 2-3 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.844,
+     "lo": 0.736,
+     "hi": 0.913,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-4",
+     "label": "vs 2-4 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.813,
+     "lo": 0.7,
+     "hi": 0.889,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-5",
+     "label": "vs 2-5 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.422,
+     "lo": 0.309,
+     "hi": 0.544,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.797,
+     "lo": 0.683,
+     "hi": 0.877,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.391,
+     "lo": 0.281,
+     "hi": 0.513,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.375,
+     "lo": 0.267,
+     "hi": 0.497,
+     "n": 64
+    },
+    {
+     "entry": "road|2-1",
+     "label": "2-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.703,
+     "lo": 0.582,
+     "hi": 0.801,
+     "n": 64
+    },
+    {
+     "entry": "road|2-2",
+     "label": "2-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.578,
+     "lo": 0.456,
+     "hi": 0.691,
+     "n": 64
+    },
+    {
+     "entry": "road|2-3",
+     "label": "2-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.188,
+     "lo": 0.111,
+     "hi": 0.3,
+     "n": 64
+    },
+    {
+     "entry": "road|2-4",
+     "label": "2-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.406,
+     "lo": 0.295,
+     "hi": 0.529,
+     "n": 64
+    },
+    {
+     "entry": "road|2-5",
+     "label": "2-5 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.078,
+     "lo": 0.034,
+     "hi": 0.17,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-1",
+     "label": "vs 2-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.734,
+     "lo": 0.615,
+     "hi": 0.827,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-2",
+     "label": "vs 2-2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-3",
+     "label": "vs 2-3 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-4",
+     "label": "vs 2-4 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-5",
+     "label": "vs 2-5 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.5,
+     "lo": 0.381,
+     "hi": 0.619,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 2-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.703,
+     "lo": 0.582,
+     "hi": 0.801,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.328,
+     "lo": 0.226,
+     "hi": 0.45,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.422,
+     "lo": 0.309,
+     "hi": 0.544,
+     "n": 64
+    }
+   ]
+  }
+ },
+ "phase2": {
+  "search": {
+   "method": "ga",
+   "games": 5044,
+   "gens": 2,
+   "restarts": 1,
+   "runs": [
+    {
+     "best": "conch-herald:2,driftwood-crab:2,fleetfootd:4,kittiwake-flock:3,land-tiller:1,meadow-rabbit:2,opossum-faker:2,rock-pool-starfish:4",
+     "f": 0.71,
+     "gens": 2,
+     "games": 5044,
+     "top": [
+      "conch-herald:2,driftwood-crab:2,fleetfootd:4,kittiwake-flock:3,land-tiller:1,meadow-rabbit:2,opossum-faker:2,rock-pool-starfish:4",
+      "conch-crawler:1,conch-herald:1,crimson-wing-recruit:1,fleetfootd:4,kittiwake-flock:4,land-tiller:1,meadow-rabbit:2,opossum-faker:2,rock-pool-starfish:4",
+      "conch-herald:1,crimson-wing-recruit:3,fleetfootd:4,guppy:1,house-cat:1,land-tiller:1,meadow-frog:1,meadow-rabbit:2,opossum-faker:2,rock-pool-starfish:4",
+      "anvil-thrush:1,bee-forager:1,bee-knight:1,burrow-rabbit:2,cobalt-talon-fledgling:1,conch-herald:2,cottontail:1,driftwood-crab:1,ember-tetra:1,fleetfootd:2,forager-ant:1,greyplume-fledgling:1,lucky-hopper:1,rock-pool-starfish:4"
+     ]
+    }
+   ]
+  },
+  "screenBaseline": 0.616,
+  "screened": 2,
+  "topSwaps": [
+   {
+    "card": "kittiwake-flock",
+    "name": "Kittiwake",
+    "rarity": "common",
+    "obtainMap": 3,
+    "copies": 3,
+    "out": [
+     "acorn-chipmunk",
+     "crimson-wing-recruit",
+     "crimson-wing-recruit"
+    ],
+    "score": 0.652,
+    "delta": 0.036,
+    "n": 32
+   },
+   {
+    "card": "fulmar-spitter",
+    "name": "Fulmar Spitter",
+    "rarity": "uncommon",
+    "obtainMap": 3,
+    "copies": 3,
+    "out": [
+     "acorn-chipmunk",
+     "crimson-wing-recruit",
+     "crimson-wing-recruit"
+    ],
+    "score": 0.603,
+    "delta": -0.013,
+    "n": 32
+   }
+  ],
+  "best": {
+   "name": "optimum (map cards + candidates)",
+   "deck": {
+    "conch-herald": 2,
+    "driftwood-crab": 2,
+    "fleetfootd": 4,
+    "kittiwake-flock": 3,
+    "land-tiller": 1,
+    "meadow-rabbit": 2,
+    "opossum-faker": 2,
+    "rock-pool-starfish": 4
+   },
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "copies": 3,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "meadow-rabbit",
+     "name": "Meadow Rabbit",
+     "copies": 2,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "opossum-faker",
+     "name": "Virginia Opossum",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "land-tiller",
+     "name": "Land Tiller",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.668,
+   "ci": [
+    0.639,
+    0.697
+   ],
+   "mirror": 0.719,
+   "road": 0.516,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:2-1",
+     "label": "vs 2-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.844,
+     "lo": 0.736,
+     "hi": 0.913,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-2",
+     "label": "vs 2-2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-3",
+     "label": "vs 2-3 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.875,
+     "lo": 0.772,
+     "hi": 0.935,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-4",
+     "label": "vs 2-4 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.766,
+     "lo": 0.649,
+     "hi": 0.853,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-5",
+     "label": "vs 2-5 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.656,
+     "lo": 0.534,
+     "hi": 0.761,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.828,
+     "lo": 0.718,
+     "hi": 0.901,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.422,
+     "lo": 0.309,
+     "hi": 0.544,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.391,
+     "lo": 0.281,
+     "hi": 0.513,
+     "n": 64
+    },
+    {
+     "entry": "road|2-1",
+     "label": "2-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.766,
+     "lo": 0.649,
+     "hi": 0.853,
+     "n": 64
+    },
+    {
+     "entry": "road|2-2",
+     "label": "2-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.734,
+     "lo": 0.615,
+     "hi": 0.827,
+     "n": 64
+    },
+    {
+     "entry": "road|2-3",
+     "label": "2-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.469,
+     "lo": 0.352,
+     "hi": 0.589,
+     "n": 64
+    },
+    {
+     "entry": "road|2-4",
+     "label": "2-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.344,
+     "lo": 0.239,
+     "hi": 0.466,
+     "n": 64
+    },
+    {
+     "entry": "road|2-5",
+     "label": "2-5 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.266,
+     "lo": 0.173,
+     "hi": 0.385,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-1",
+     "label": "vs 2-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.844,
+     "lo": 0.736,
+     "hi": 0.913,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-2",
+     "label": "vs 2-2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-3",
+     "label": "vs 2-3 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-4",
+     "label": "vs 2-4 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.859,
+     "lo": 0.754,
+     "hi": 0.924,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-5",
+     "label": "vs 2-5 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.5,
+     "lo": 0.381,
+     "hi": 0.619,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 2-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.797,
+     "lo": 0.683,
+     "hi": 0.877,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.359,
+     "lo": 0.253,
+     "hi": 0.482,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.641,
+     "lo": 0.518,
+     "hi": 0.747,
+     "n": 64
+    }
+   ]
+  },
+  "gainOverPhase1": 0.056
+ },
+ "optimum": "phase2",
+ "optima": [
+  {
+   "i": 0,
+   "deck": {
+    "conch-herald": 2,
+    "driftwood-crab": 2,
+    "fleetfootd": 4,
+    "kittiwake-flock": 3,
+    "land-tiller": 1,
+    "meadow-rabbit": 2,
+    "opossum-faker": 2,
+    "rock-pool-starfish": 4
+   },
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "copies": 3,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "meadow-rabbit",
+     "name": "Meadow Rabbit",
+     "copies": 2,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "opossum-faker",
+     "name": "Virginia Opossum",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "land-tiller",
+     "name": "Land Tiller",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.668,
+   "ci": [
+    0.639,
+    0.697
+   ],
+   "copiesApartFromOptimum": 0
+  },
+  {
+   "i": 1,
+   "deck": {
+    "conch-herald": 1,
+    "crimson-wing-recruit": 3,
+    "fleetfootd": 4,
+    "guppy": 1,
+    "house-cat": 1,
+    "land-tiller": 1,
+    "meadow-frog": 1,
+    "meadow-rabbit": 2,
+    "opossum-faker": 2,
+    "rock-pool-starfish": 4
+   },
+   "cards": [
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "crimson-wing-recruit",
+     "name": "Crimson Recruit",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "meadow-rabbit",
+     "name": "Meadow Rabbit",
+     "copies": 2,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "opossum-faker",
+     "name": "Virginia Opossum",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "guppy",
+     "name": "Guppy",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "house-cat",
+     "name": "House Cat",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "land-tiller",
+     "name": "Land Tiller",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "meadow-frog",
+     "name": "Meadow Frog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.618,
+   "ci": [
+    0.59,
+    0.646
+   ],
+   "copiesApartFromOptimum": 6
+  },
+  {
+   "i": 2,
+   "deck": {
+    "anvil-thrush": 1,
+    "bee-forager": 1,
+    "bee-knight": 1,
+    "burrow-rabbit": 2,
+    "cobalt-talon-fledgling": 1,
+    "conch-herald": 2,
+    "cottontail": 1,
+    "driftwood-crab": 1,
+    "ember-tetra": 1,
+    "fleetfootd": 2,
+    "forager-ant": 1,
+    "greyplume-fledgling": 1,
+    "lucky-hopper": 1,
+    "rock-pool-starfish": 4
+   },
+   "cards": [
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "burrow-rabbit",
+     "name": "Burrow Rabbit",
+     "copies": 2,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "bee-knight",
+     "name": "Western Honey Bee",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cobalt-talon-fledgling",
+     "name": "Cobalt Fledgling",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cottontail",
+     "name": "Cottontail",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "ember-tetra",
+     "name": "Ember Tetra",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "forager-ant",
+     "name": "Forager Ant",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "greyplume-fledgling",
+     "name": "Greyplume Fledgling",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.583,
+   "ci": [
+    0.553,
+    0.613
+   ],
+   "copiesApartFromOptimum": 11
+  }
+ ],
+ "optimaH2H": [
+  [
+   null,
+   {
+    "p": 0.613,
+    "elo": 80,
+    "n": 80
+   },
+   {
+    "p": 0.588,
+    "elo": 61,
+    "n": 80
+   }
+  ],
+  [
+   {
+    "p": 0.387,
+    "elo": -80,
+    "n": 80
+   },
+   null,
+   {
+    "p": 0.625,
+    "elo": 89,
+    "n": 80
+   }
+  ],
+  [
+   {
+    "p": 0.413,
+    "elo": -61,
+    "n": 80
+   },
+   {
+    "p": 0.375,
+    "elo": -89,
+    "n": 80
+   },
+   null
+  ]
+ ],
+ "optimaConsidered": 12,
+ "ladder": null,
+ "road": [
+  {
+   "node": "2-1",
+   "kind": "skirmish",
+   "target": 0.9,
+   "optimum": 0.766,
+   "ci": [
+    0.649,
+    0.853
+   ],
+   "n": 64
+  },
+  {
+   "node": "2-2",
+   "kind": "skirmish",
+   "target": 0.8,
+   "optimum": 0.734,
+   "ci": [
+    0.615,
+    0.827
+   ],
+   "n": 64
+  },
+  {
+   "node": "2-3",
+   "kind": "skirmish",
+   "target": 0.7,
+   "optimum": 0.469,
+   "ci": [
+    0.352,
+    0.589
+   ],
+   "n": 64
+  },
+  {
+   "node": "2-4",
+   "kind": "skirmish",
+   "target": 0.6,
+   "optimum": 0.344,
+   "ci": [
+    0.239,
+    0.466
+   ],
+   "n": 64
+  },
+  {
+   "node": "2-5",
+   "kind": "elite",
+   "target": 0.4,
+   "optimum": 0.266,
+   "ci": [
+    0.173,
+    0.385
+   ],
+   "n": 64
+  }
+ ],
+ "fieldImpact": [
+  {
+   "opponent": "fight:2-1",
+   "node": "2-1",
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet",
+   "withField": 0.844,
+   "noField": 0.844,
+   "delta": 0,
+   "ci": [
+    -0.126,
+    0.126
+   ]
+  },
+  {
+   "opponent": "fight:2-2",
+   "node": "2-2",
+   "rules": "aiGuardLethal, beachMap, phase day, saltMap, terrain Tideline T1, wet",
+   "withField": 0.969,
+   "noField": 1,
+   "delta": -0.031,
+   "ci": [
+    -0.074,
+    0.011
+   ]
+  },
+  {
+   "opponent": "fight:2-3",
+   "node": "2-3",
+   "rules": "aiGuardLethal, beachMap, field fog, phase cycle, saltMap, terrain Tideline T1, tide, wet",
+   "withField": 0.875,
+   "noField": 0.953,
+   "delta": -0.078,
+   "ci": [
+    -0.174,
+    0.018
+   ]
+  },
+  {
+   "opponent": "fight:2-4",
+   "node": "2-4",
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, terrain Tideline T1, tide, tideSpout, wet",
+   "withField": 0.766,
+   "noField": 0.859,
+   "delta": -0.094,
+   "ci": [
+    -0.228,
+    0.041
+   ]
+  },
+  {
+   "opponent": "fight:2-5",
+   "node": "2-5",
+   "rules": "aiGuardLethal, beachMap, bossGimmick shellUp, field fog, highTide, phase cycle, saltMap, terrain Tideline T2 (Shell 1), tide, wet",
+   "withField": 0.656,
+   "noField": 0.5,
+   "delta": 0.156,
+   "ci": [
+    -0.013,
+    0.325
+   ]
+  },
+  {
+   "opponent": "ref:starter",
+   "node": "2-1",
+   "rules": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet",
+   "withField": 0.828,
+   "noField": 0.797,
+   "delta": 0.031,
+   "ci": [
+    -0.104,
+    0.166
+   ]
+  },
+  {
+   "opponent": "ref:road3",
+   "node": "2-2",
+   "rules": "aiGuardLethal, beachMap, phase day, saltMap, terrain Tideline T1, wet",
+   "withField": 0.422,
+   "noField": 0.359,
+   "delta": 0.063,
+   "ci": [
+    -0.106,
+    0.231
+   ]
+  },
+  {
+   "opponent": "ref:expected",
+   "node": "2-3",
+   "rules": "aiGuardLethal, beachMap, field fog, phase cycle, saltMap, terrain Tideline T1, tide, wet",
+   "withField": 0.391,
+   "noField": 0.641,
+   "delta": -0.25,
+   "ci": [
+    -0.418,
+    -0.082
+   ]
+  }
+ ],
+ "gap": [
+  {
+   "opponent": "fight:2-1",
+   "label": "2-1 skirmish's deck",
+   "kind": "skirmish",
+   "node": "2-1",
+   "target": 0.9,
+   "h2h": 0.844,
+   "h2hCI": [
+    0.736,
+    0.913
+   ],
+   "elo": 293,
+   "eloCI": [
+    178,
+    408
+   ],
+   "n": 64,
+   "asPlayer": 0.379,
+   "optimumSame": 0.65,
+   "pointsBelow": 27.1,
+   "pointsCI": 5.3
+  },
+  {
+   "opponent": "fight:2-2",
+   "label": "2-2 skirmish's deck",
+   "kind": "skirmish",
+   "node": "2-2",
+   "target": 0.8,
+   "h2h": 0.969,
+   "h2hCI": [
+    0.893,
+    0.991
+   ],
+   "elo": 597,
+   "eloCI": [
+    369,
+    824
+   ],
+   "n": 64,
+   "asPlayer": 0.217,
+   "optimumSame": 0.637,
+   "pointsBelow": 42,
+   "pointsCI": 4.9
+  },
+  {
+   "opponent": "fight:2-3",
+   "label": "2-3 skirmish's deck",
+   "kind": "skirmish",
+   "node": "2-3",
+   "target": 0.7,
+   "h2h": 0.875,
+   "h2hCI": [
+    0.772,
+    0.935
+   ],
+   "elo": 338,
+   "eloCI": [
+    212,
+    464
+   ],
+   "n": 64,
+   "asPlayer": 0.266,
+   "optimumSame": 0.647,
+   "pointsBelow": 38.1,
+   "pointsCI": 5.1
+  },
+  {
+   "opponent": "fight:2-4",
+   "label": "2-4 skirmish's deck",
+   "kind": "skirmish",
+   "node": "2-4",
+   "target": 0.6,
+   "h2h": 0.766,
+   "h2hCI": [
+    0.649,
+    0.853
+   ],
+   "elo": 206,
+   "eloCI": [
+    107,
+    305
+   ],
+   "n": 64,
+   "asPlayer": 0.437,
+   "optimumSame": 0.658,
+   "pointsBelow": 22.1,
+   "pointsCI": 5.3
+  },
+  {
+   "opponent": "fight:2-5",
+   "label": "2-5 elite's deck",
+   "kind": "elite",
+   "node": "2-5",
+   "target": 0.4,
+   "h2h": 0.656,
+   "h2hCI": [
+    0.534,
+    0.761
+   ],
+   "elo": 112,
+   "eloCI": [
+    24,
+    201
+   ],
+   "n": 64,
+   "asPlayer": 0.658,
+   "optimumSame": 0.669,
+   "pointsBelow": 1.1,
+   "pointsCI": 5
+  },
+  {
+   "opponent": "ref:starter",
+   "label": "reference starter deck under 2-1's field",
+   "kind": "reference",
+   "node": "2-1",
+   "target": null,
+   "h2h": 0.828,
+   "h2hCI": [
+    0.718,
+    0.901
+   ],
+   "elo": 273,
+   "eloCI": [
+    162,
+    384
+   ],
+   "n": 64,
+   "asPlayer": 0.441,
+   "optimumSame": 0.651,
+   "pointsBelow": 21,
+   "pointsCI": 5.6
+  },
+  {
+   "opponent": "ref:road3",
+   "label": "reference deck (Map 3) under 2-2's field",
+   "kind": "reference",
+   "node": "2-2",
+   "target": null,
+   "h2h": 0.422,
+   "h2hCI": [
+    0.309,
+    0.544
+   ],
+   "elo": -55,
+   "eloCI": [
+    -140,
+    31
+   ],
+   "n": 64,
+   "asPlayer": 0.816,
+   "optimumSame": 0.693,
+   "pointsBelow": -12.3,
+   "pointsCI": 4.6
+  },
+  {
+   "opponent": "ref:expected",
+   "label": "expected player deck (expectedPlayerDeck) under 2-3's field",
+   "kind": "reference",
+   "node": "2-3",
+   "target": null,
+   "h2h": 0.391,
+   "h2hCI": [
+    0.281,
+    0.513
+   ],
+   "elo": -77,
+   "eloCI": [
+    -164,
+    9
+   ],
+   "n": 64,
+   "asPlayer": 0.682,
+   "optimumSame": 0.697,
+   "pointsBelow": 1.5,
+   "pointsCI": 5.2
+  }
+ ]
+}

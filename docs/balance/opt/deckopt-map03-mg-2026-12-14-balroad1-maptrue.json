@@ -1,0 +1,2287 @@
+{
+ "tool": "tools/opt/deckopt.js",
+ "version": "2.4.0 (2026-10-28, BAL7: --seed-ref)",
+ "generated": "2026-12-13T18:56:26.279Z",
+ "map": {
+  "id": "mg",
+  "num": 3,
+  "name": "Smugglers' Grotto",
+  "side": "mb",
+  "opensOn": 8
+ },
+ "level": 1,
+ "settings": {
+  "mode": "map-true",
+  "seedRef": false,
+  "faction": false,
+  "rarityCap": "map",
+  "cap": "uncommon",
+  "seed": "bramble",
+  "budget": 16000,
+  "budgetFrom": "budget",
+  "method": "ga",
+  "restarts": 2,
+  "nicheRadius": 5,
+  "nicheCap": 2,
+  "neighbours": 10,
+  "patience": 3,
+  "dgmax": 16,
+  "distinctRadius": 6,
+  "distinctWindow": 0.1,
+  "ladderCore": 10,
+  "crossShare": 0.3,
+  "roadWeight": 0.25,
+  "ai": 1,
+  "owned": "plan",
+  "crossPool": "rules",
+  "submaps": true,
+  "pop": 16,
+  "children": 32,
+  "g0": 2,
+  "gmax": 32,
+  "screenCopies": 3,
+  "beeTank": false,
+  "minutes": null,
+  "workers": 2
+ },
+ "reproduce": "node tools/opt/deckopt.js --map mg --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+ "pools": {
+  "mode": "map-true",
+  "cap": "uncommon",
+  "subsOpen": [],
+  "phase1": 138,
+  "mapCards": [
+   "anvil-thrush",
+   "collector-urchin",
+   "conch-crawler",
+   "conch-herald",
+   "driftwood-crab",
+   "duck-paddler",
+   "fiddler-crab-swarm",
+   "gull-thief",
+   "hedgerow-shrew",
+   "limpet-clinger",
+   "octopus-tactician",
+   "open-ocean-hermit-crab",
+   "oystercatcher",
+   "pincushion-urchin",
+   "purple-sea-urchin",
+   "raccoon-nightcrew",
+   "robin-redbreast",
+   "rock-pool-starfish",
+   "sea-turtle-elder",
+   "tide-pool-crab"
+  ],
+  "owned": [
+   "acorn-chipmunk",
+   "anhinga-spearbird",
+   "ant-scout",
+   "barkplate-beetle",
+   "beachcomber-sanderling",
+   "beaver-builder",
+   "beaver-lumberjack",
+   "bee-forager",
+   "bee-knight",
+   "bee-sentry",
+   "bombardier-beetle",
+   "booming-bittern",
+   "bramble-sprout",
+   "briarback-hedgehog",
+   "buck-brawler",
+   "burrow-rabbit",
+   "buzzed-chipmunk",
+   "caiman-hatchling",
+   "chipmunk-cavalry",
+   "chipmunk-forager",
+   "cobalt-talon-fledgling",
+   "constrictor-coil",
+   "cormorant",
+   "cottontail",
+   "courier-pigeon",
+   "cricket-drummer",
+   "crimson-wing-recruit",
+   "crocodile-ambusher",
+   "crossed-eyes",
+   "cypress-root-lurker",
+   "diving-bell-spider",
+   "dormouse",
+   "duckling",
+   "dung-beetle",
+   "eagle-sharpshooter",
+   "earthworm",
+   "ember-tetra",
+   "farm-dog",
+   "fen-mink",
+   "field-mouse",
+   "fire-ant-raft",
+   "fleetfootd",
+   "forager-ant",
+   "fulmar-spitter",
+   "fungus-gnat-cloud",
+   "gannet-nestweaver",
+   "garden-snail",
+   "giant-water-bug",
+   "grass-snake",
+   "great-crested-grebe",
+   "great-skua",
+   "grey-seal-bull",
+   "greyplume-fledgling",
+   "guppy",
+   "harvest-mouse",
+   "hawk-arrowkeeper",
+   "hawthorn-shieldbug",
+   "hedgehog-scout",
+   "honey-bee",
+   "house-cat",
+   "kittiwake-flock",
+   "lamprey",
+   "land-tiller",
+   "lodge-engineer",
+   "lotus-frog",
+   "lucky-hopper",
+   "marsh-harrier",
+   "marsh-mallow-hare",
+   "matamata",
+   "meadow-frog",
+   "meadow-rabbit",
+   "meerkat-wayfarer",
+   "mole-cricket-megaphone",
+   "mosswing-laborer",
+   "mudpuppy",
+   "muskrat-reedgatherer",
+   "myxozoan",
+   "nutria-reedcutter",
+   "old-sturgeon",
+   "opossum-faker",
+   "otter-guard",
+   "otter-kit",
+   "otter-paddler",
+   "peak-condor",
+   "peat-cutter-vole",
+   "peregrine-stooper",
+   "plague-gnat-cloud",
+   "planarian-splitter",
+   "pond-algae",
+   "pond-duck",
+   "pond-trout",
+   "puddle-skimmer",
+   "puffin-diver",
+   "pyrenean-desman",
+   "rabbit-kit",
+   "raft-spider",
+   "razorbill",
+   "river-carp",
+   "riverwing-envoy",
+   "riverworks-bastion",
+   "rodent-king",
+   "rot-swollen-carcass",
+   "shallows-fry",
+   "sheep",
+   "shell-drop-gull",
+   "silver-minnow",
+   "skylark",
+   "slow-worm",
+   "soldier-ant",
+   "spitfire-sawfly-grubs",
+   "swamp-alligator",
+   "terrier-pup",
+   "trident-caiman",
+   "truffle-piglet",
+   "water-shrew",
+   "water-vole",
+   "woodcock-lookout",
+   "worker-ant"
+  ],
+  "phase2": 142,
+  "wholeSpectrum": 154,
+  "excluded": [
+   {
+    "reason": "first obtainable after this map",
+    "n": 24,
+    "ids": [
+     "alley-cat",
+     "bogfire-newt",
+     "box-turtle",
+     "carrion-beetle",
+     "dam-keeper-beaver",
+     "field-vole",
+     "jay-pilferer",
+     "leafcutter-gardener",
+     "mayfly-dancer",
+     "moat-snapper",
+     "mosquito-cloud",
+     "muskrat-lodgekeeper",
+     "newt-doctor",
+     "nightjar-drifter",
+     "paper-wasp",
+     "platypus-spur",
+     "red-backed-salamander",
+     "red-billed-chough",
+     "river-mink",
+     "signal-crayfish",
+     "sparrow-chick",
+     "springtail-hopper",
+     "the-gannet-queen",
+     "tidepool-trapper-crab"
+    ]
+   },
+   {
+    "reason": "over the map's rarity cap (uncommon)",
+    "n": 10,
+    "ids": [
+     "alligator-gar",
+     "anaconda-coil",
+     "barrow-leech-bat",
+     "cottonmouth-matriarch",
+     "greater-siren",
+     "old-snapjaw",
+     "otter-centurion",
+     "pine-marten",
+     "tunnel-ant",
+     "wolf-spider-mother"
+    ]
+   }
+  ]
+ },
+ "candidates": {
+  "rules": "tools/opt/phase2-rules.json",
+  "facts": {
+   "biome": "caves",
+   "kinBiomes": [
+    "coast",
+    "fungal",
+    "volcanic-ash"
+   ],
+   "terrainTypes": [
+    "Cave"
+   ],
+   "mapTypes": [
+    "Bird 5",
+    "Coastal 11",
+    "Coral Reef 2",
+    "Crustacean 5",
+    "Echinoderm 4",
+    "Field 3",
+    "Mollusc 2",
+    "Ocean 5"
+   ],
+   "mapMechanics": [
+    "armor 8",
+    "guard 2",
+    "rally 2",
+    "spite 2",
+    "tide 14"
+   ],
+   "field": [
+    "aiGuardLethal",
+    "bossGimmick",
+    "dark",
+    "phase:off",
+    "tide",
+    "tideAs"
+   ],
+   "coreCards": 21
+  },
+  "minScore": 1,
+  "minScoreAsked": 3,
+  "qualified": 4,
+  "cut": 0,
+  "list": [
+   {
+    "id": "coffer-mimic",
+    "name": "Coffer Mimic",
+    "rarity": "uncommon",
+    "obtainMap": 8,
+    "score": 5,
+    "reasons": [
+     "biome caves",
+     "terrain type Cave",
+     "animal group crab (like Conch Herald)",
+     "spite skills (2 map cards)"
+    ]
+   },
+   {
+    "id": "millipede-hauler",
+    "name": "Millipede",
+    "rarity": "uncommon",
+    "obtainMap": 8,
+    "score": 4,
+    "reasons": [
+     "biome caves",
+     "terrain type Cave",
+     "armor skills (8 map cards)"
+    ]
+   },
+   {
+    "id": "cave-pseudoscorpion",
+    "name": "Pseudoscorpion",
+    "rarity": "common",
+    "obtainMap": 8,
+    "score": 3,
+    "reasons": [
+     "biome caves",
+     "terrain type Cave"
+    ]
+   },
+   {
+    "id": "guano-beetle",
+    "name": "Guano Beetle",
+    "rarity": "common",
+    "obtainMap": 8,
+    "score": 3,
+    "reasons": [
+     "biome caves",
+     "terrain type Cave"
+    ]
+   }
+  ],
+  "excluded": [
+   {
+    "reason": "a later fight's leader",
+    "n": 3,
+    "e": [
+     "gallery-orb-weaver",
+     "ghost-crayfish",
+     "stalactite-golem"
+    ]
+   },
+   {
+    "reason": "a later fight's showcased card",
+    "n": 2,
+    "e": [
+     "cave-olm",
+     "star-nosed-mole"
+    ]
+   },
+   {
+    "reason": "map rule: a SPECIAL-tier card, not on the map's list (PROLIST-1, owner 2026-11-22)",
+    "n": 2,
+    "e": [
+     "old-shell",
+     "salvager-hermit-crab"
+    ]
+   },
+   {
+    "reason": "map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 48,
+    "e": [
+     "birdlime-dauber",
+     "clap-net-trapper",
+     "cobalt-talon-honour-guard",
+     "cobalt-talon-skirmisher",
+     "crimson-wing-drumcaller",
+     "crimson-wing-duelist-cadet"
+    ]
+   },
+   {
+    "reason": "map rule: first obtainable after this map",
+    "n": 156,
+    "e": [
+     "abyss-lantern-squid",
+     "abyssal-ink",
+     "alley-cat",
+     "alpine-marmot",
+     "alpine-salamander",
+     "alpine-swift"
+    ]
+   },
+   {
+    "reason": "map rule: not obtainable (not in the progression plan or an earlier map's cards)",
+    "n": 324,
+    "e": [
+     "abbey-goose",
+     "acacia-giraffe",
+     "acorn-pelter-squirrel",
+     "adder",
+     "alpha-howler",
+     "alpine-avalanche"
+    ]
+   },
+   {
+    "reason": "map rule: only in a road fight's deck, not on the map's list",
+    "n": 1,
+    "e": [
+     "moon-jelly"
+    ]
+   },
+   {
+    "reason": "map rule: over the map's rarity cap (uncommon)",
+    "n": 303,
+    "e": [
+     "adder-ambusher",
+     "alligator-gar",
+     "anaconda-coil",
+     "andean-hillstar",
+     "antler-skirmisher",
+     "arc-bat"
+    ]
+   },
+   {
+    "reason": "plan bucket nest",
+    "n": 7,
+    "e": [
+     "egg-beast",
+     "egg-bird",
+     "egg-bug",
+     "egg-otter",
+     "egg-scaly",
+     "egg-water"
+    ]
+   },
+   {
+    "reason": "plan bucket unsorted",
+    "n": 6,
+    "e": [
+     "chapel-tortoise",
+     "corpse-flower-beetle",
+     "glintsnatch-magpie",
+     "glowing-gecko",
+     "hellbender",
+     "vampire-finch"
+    ]
+   }
+  ],
+  "belowScore": 0
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:2-B-1",
+   "kind": "mirror",
+   "node": "2-B-1",
+   "label": "vs 2-B-1 skirmish's deck",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|fight:2-B-2",
+   "kind": "mirror",
+   "node": "2-B-2",
+   "label": "vs 2-B-2 elite's deck",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|fight:2-B-3",
+   "kind": "mirror",
+   "node": "2-B-3",
+   "label": "vs 2-B-3 elite's deck",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|fight:2-B-4",
+   "kind": "mirror",
+   "node": "2-B-4",
+   "label": "vs 2-B-4 elite's deck",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, bossGimmick inkCloud, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|fight:mg-c1",
+   "kind": "mirror",
+   "node": "mg-c1",
+   "label": "vs mg-c1 skirmish's deck",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1, tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|fight:mg-c2",
+   "kind": "mirror",
+   "node": "mg-c2",
+   "label": "vs mg-c2 skirmish's deck",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1, tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "kind": "mirror",
+   "node": "2-B-1",
+   "label": "vs reference starter deck under 2-B-1's field",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|ref:road8",
+   "kind": "mirror",
+   "node": "2-B-2",
+   "label": "vs reference deck (Map 8) under 2-B-2's field",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "kind": "mirror",
+   "node": "2-B-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field",
+   "weight": 0.083,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "road|2-B-1",
+   "kind": "road",
+   "node": "2-B-1",
+   "label": "2-B-1 as the game builds it",
+   "weight": 0.042,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, tide, tideAs coveTide"
+  },
+  {
+   "key": "road|2-B-2",
+   "kind": "road",
+   "node": "2-B-2",
+   "label": "2-B-2 as the game builds it",
+   "weight": 0.042,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "road|2-B-3",
+   "kind": "road",
+   "node": "2-B-3",
+   "label": "2-B-3 as the game builds it",
+   "weight": 0.042,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "road|2-B-4",
+   "kind": "road",
+   "node": "2-B-4",
+   "label": "2-B-4 as the game builds it",
+   "weight": 0.042,
+   "neutral": false,
+   "rules": "aiGuardLethal, bossGimmick inkCloud, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide"
+  },
+  {
+   "key": "road|mg-c1",
+   "kind": "road",
+   "node": "mg-c1",
+   "label": "mg-c1 as the game builds it",
+   "weight": 0.042,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1, tide, tideAs coveTide"
+  },
+  {
+   "key": "road|mg-c2",
+   "kind": "road",
+   "node": "mg-c2",
+   "label": "mg-c2 as the game builds it",
+   "weight": 0.042,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1, tide, tideAs coveTide"
+  },
+  {
+   "key": "neutral|fight:2-B-1",
+   "kind": "mirror",
+   "node": "2-B-1",
+   "label": "vs 2-B-1 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:2-B-2",
+   "kind": "mirror",
+   "node": "2-B-2",
+   "label": "vs 2-B-2 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:2-B-3",
+   "kind": "mirror",
+   "node": "2-B-3",
+   "label": "vs 2-B-3 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:2-B-4",
+   "kind": "mirror",
+   "node": "2-B-4",
+   "label": "vs 2-B-4 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:mg-c1",
+   "kind": "mirror",
+   "node": "mg-c1",
+   "label": "vs mg-c1 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:mg-c2",
+   "kind": "mirror",
+   "node": "mg-c2",
+   "label": "vs mg-c2 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:starter",
+   "kind": "mirror",
+   "node": "2-B-1",
+   "label": "vs reference starter deck under 2-B-1's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:road8",
+   "kind": "mirror",
+   "node": "2-B-2",
+   "label": "vs reference deck (Map 8) under 2-B-2's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:expected",
+   "kind": "mirror",
+   "node": "2-B-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  }
+ ],
+ "throughput": {
+  "games": 27360,
+  "seconds": 554.4,
+  "gamesPerSecond": 49.3,
+  "workers": 2,
+  "sessions": 1
+ },
+ "phase1": {
+  "search": {
+   "method": "ga",
+   "games": 12210,
+   "gens": 2,
+   "restarts": 2,
+   "runs": [
+    {
+     "best": "chipmunk-forager:1,cricket-drummer:1,fleetfootd:1,giant-water-bug:1,gull-thief:4,octopus-tactician:2,open-ocean-hermit-crab:5,raccoon-nightcrew:4,terrier-pup:1",
+     "f": 0.697,
+     "gens": 1,
+     "games": 6090,
+     "top": [
+      "chipmunk-forager:1,cricket-drummer:1,fleetfootd:1,giant-water-bug:1,gull-thief:4,octopus-tactician:2,open-ocean-hermit-crab:5,raccoon-nightcrew:4,terrier-pup:1",
+      "burrow-rabbit:1,chipmunk-forager:1,conch-herald:1,courier-pigeon:1,cypress-root-lurker:1,fen-mink:1,fiddler-crab-swarm:2,gull-thief:4,meadow-frog:1,myxozoan:1,octopus-tactician:3,pincushion-urchin:2,river-carp:1",
+      "chipmunk-forager:1,cottontail:1,earthworm:1,fen-mink:1,giant-water-bug:2,gull-thief:4,honey-bee:1,limpet-clinger:1,octopus-tactician:2,opossum-faker:1,raccoon-nightcrew:4,sea-turtle-elder:1",
+      "chipmunk-forager:1,driftwood-crab:4,fen-mink:1,giant-water-bug:1,gull-thief:4,limpet-clinger:1,octopus-tactician:2,pincushion-urchin:2,raccoon-nightcrew:4"
+     ]
+    },
+    {
+     "best": "barkplate-beetle:1,conch-herald:1,courier-pigeon:1,ember-tetra:1,fiddler-crab-swarm:1,giant-water-bug:1,gull-thief:1,hedgehog-scout:1,house-cat:1,lucky-hopper:1,marsh-harrier:1,meadow-frog:2,mudpuppy:1,peat-cutter-vole:1,pyrenean-desman:2,rabbit-kit:1,slow-worm:1,tide-pool-crab:1",
+     "f": 0.671,
+     "gens": 1,
+     "games": 6120,
+     "top": [
+      "barkplate-beetle:1,conch-herald:1,courier-pigeon:1,ember-tetra:1,fiddler-crab-swarm:1,giant-water-bug:1,gull-thief:1,hedgehog-scout:1,house-cat:1,lucky-hopper:1,marsh-harrier:1,meadow-frog:2,mudpuppy:1,peat-cutter-vole:1,pyrenean-desman:2,rabbit-kit:1,slow-worm:1,tide-pool-crab:1",
+      "booming-bittern:1,cypress-root-lurker:1,eagle-sharpshooter:1,fulmar-spitter:1,giant-water-bug:1,great-crested-grebe:1,gull-thief:1,hedgehog-scout:1,kittiwake-flock:1,lucky-hopper:1,matamata:1,meadow-frog:2,muskrat-reedgatherer:1,nutria-reedcutter:1,octopus-tactician:1,old-sturgeon:1,puffin-diver:1,purple-sea-urchin:1,slow-worm:1",
+      "bee-knight:1,booming-bittern:1,ember-tetra:1,fiddler-crab-swarm:1,giant-water-bug:1,grey-seal-bull:1,gull-thief:1,mole-cricket-megaphone:1,nutria-reedcutter:1,octopus-tactician:2,open-ocean-hermit-crab:2,oystercatcher:1,pond-duck:1,puffin-diver:1,pyrenean-desman:1,rabbit-kit:1,raccoon-nightcrew:1,razorbill:1",
+      "anhinga-spearbird:1,anvil-thrush:1,buzzed-chipmunk:1,cobalt-talon-fledgling:1,conch-herald:1,diving-bell-spider:1,fiddler-crab-swarm:1,grey-seal-bull:1,gull-thief:1,marsh-mallow-hare:1,mole-cricket-megaphone:1,nutria-reedcutter:1,octopus-tactician:1,otter-paddler:2,pond-duck:1,puffin-diver:1,pyrenean-desman:1,rabbit-kit:1,worker-ant:1"
+     ]
+    }
+   ]
+  },
+  "best": {
+   "name": "optimum (map cards)",
+   "deck": {
+    "chipmunk-forager": 1,
+    "cricket-drummer": 1,
+    "fleetfootd": 1,
+    "giant-water-bug": 1,
+    "gull-thief": 4,
+    "octopus-tactician": 2,
+    "open-ocean-hermit-crab": 5,
+    "raccoon-nightcrew": 4,
+    "terrier-pup": 1
+   },
+   "cards": [
+    {
+     "id": "open-ocean-hermit-crab",
+     "name": "Hermit Crab",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "gull-thief",
+     "name": "Herring Gull",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "raccoon-nightcrew",
+     "name": "Raccoon Nightcrew",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "octopus-tactician",
+     "name": "Common Octopus",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "chipmunk-forager",
+     "name": "Chipmunk",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-water-bug",
+     "name": "Giant Water Bug",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "terrier-pup",
+     "name": "Terrier Pup",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.671,
+   "ci": [
+    0.644,
+    0.698
+   ],
+   "mirror": 0.724,
+   "road": 0.513,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:2-B-1",
+     "label": "vs 2-B-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-B-2",
+     "label": "vs 2-B-2 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-B-3",
+     "label": "vs 2-B-3 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-B-4",
+     "label": "vs 2-B-4 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.734,
+     "lo": 0.615,
+     "hi": 0.827,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:mg-c1",
+     "label": "vs mg-c1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.609,
+     "lo": 0.487,
+     "hi": 0.719,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:mg-c2",
+     "label": "vs mg-c2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.703,
+     "lo": 0.582,
+     "hi": 0.801,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-B-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.641,
+     "lo": 0.518,
+     "hi": 0.747,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "label": "vs reference deck (Map 8) under 2-B-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.375,
+     "lo": 0.267,
+     "hi": 0.497,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.578,
+     "lo": 0.456,
+     "hi": 0.691,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-1",
+     "label": "2-B-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.813,
+     "lo": 0.7,
+     "hi": 0.889,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-2",
+     "label": "2-B-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.891,
+     "lo": 0.791,
+     "hi": 0.946,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-3",
+     "label": "2-B-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.594,
+     "lo": 0.471,
+     "hi": 0.705,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-4",
+     "label": "2-B-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.266,
+     "lo": 0.173,
+     "hi": 0.385,
+     "n": 64
+    },
+    {
+     "entry": "road|mg-c1",
+     "label": "mg-c1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.172,
+     "lo": 0.099,
+     "hi": 0.282,
+     "n": 64
+    },
+    {
+     "entry": "road|mg-c2",
+     "label": "mg-c2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.344,
+     "lo": 0.239,
+     "hi": 0.466,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-1",
+     "label": "vs 2-B-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-2",
+     "label": "vs 2-B-2 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-3",
+     "label": "vs 2-B-3 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-4",
+     "label": "vs 2-B-4 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.766,
+     "lo": 0.649,
+     "hi": 0.853,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:mg-c1",
+     "label": "vs mg-c1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.531,
+     "lo": 0.411,
+     "hi": 0.648,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:mg-c2",
+     "label": "vs mg-c2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.484,
+     "lo": 0.366,
+     "hi": 0.604,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 2-B-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.672,
+     "lo": 0.55,
+     "hi": 0.774,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road8",
+     "label": "vs reference deck (Map 8) under 2-B-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.438,
+     "lo": 0.323,
+     "hi": 0.559,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.266,
+     "lo": 0.173,
+     "hi": 0.385,
+     "n": 64
+    }
+   ]
+  }
+ },
+ "phase2": {
+  "search": {
+   "method": "ga",
+   "games": 6450,
+   "gens": 2,
+   "restarts": 1,
+   "runs": [
+    {
+     "best": "briarback-hedgehog:1,cave-pseudoscorpion:5,chipmunk-forager:1,giant-water-bug:1,gull-thief:4,hedgehog-scout:1,octopus-tactician:2,pincushion-urchin:2,plague-gnat-cloud:1,rot-swollen-carcass:1,trident-caiman:1",
+     "f": 0.909,
+     "gens": 2,
+     "games": 6450,
+     "top": [
+      "briarback-hedgehog:1,cave-pseudoscorpion:5,chipmunk-forager:1,giant-water-bug:1,gull-thief:4,hedgehog-scout:1,octopus-tactician:2,pincushion-urchin:2,plague-gnat-cloud:1,rot-swollen-carcass:1,trident-caiman:1",
+      "booming-bittern:1,briarback-hedgehog:1,cave-pseudoscorpion:5,chipmunk-forager:1,cottontail:1,cricket-drummer:1,duckling:1,fiddler-crab-swarm:1,octopus-tactician:3,open-ocean-hermit-crab:2,plague-gnat-cloud:2,trident-caiman:1",
+      "cave-pseudoscorpion:4,cottontail:1,cricket-drummer:1,fleetfootd:1,giant-water-bug:1,gull-thief:4,octopus-tactician:3,open-ocean-hermit-crab:4,shell-drop-gull:1",
+      "cave-pseudoscorpion:3,chipmunk-forager:1,cricket-drummer:1,giant-water-bug:1,gull-thief:4,octopus-tactician:2,open-ocean-hermit-crab:4,raccoon-nightcrew:4"
+     ]
+    }
+   ]
+  },
+  "screenBaseline": 0.697,
+  "screened": 4,
+  "topSwaps": [
+   {
+    "card": "cave-pseudoscorpion",
+    "name": "Pseudoscorpion",
+    "rarity": "common",
+    "obtainMap": 8,
+    "copies": 3,
+    "out": [
+     "fleetfootd",
+     "terrier-pup",
+     "open-ocean-hermit-crab"
+    ],
+    "score": 0.806,
+    "delta": 0.109,
+    "n": 32
+   },
+   {
+    "card": "guano-beetle",
+    "name": "Guano Beetle",
+    "rarity": "common",
+    "obtainMap": 8,
+    "copies": 3,
+    "out": [
+     "fleetfootd",
+     "terrier-pup",
+     "open-ocean-hermit-crab"
+    ],
+    "score": 0.676,
+    "delta": -0.021,
+    "n": 32
+   },
+   {
+    "card": "coffer-mimic",
+    "name": "Coffer Mimic",
+    "rarity": "uncommon",
+    "obtainMap": 8,
+    "copies": 3,
+    "out": [
+     "fleetfootd",
+     "terrier-pup",
+     "open-ocean-hermit-crab"
+    ],
+    "score": 0.583,
+    "delta": -0.113,
+    "n": 2
+   },
+   {
+    "card": "millipede-hauler",
+    "name": "Millipede",
+    "rarity": "uncommon",
+    "obtainMap": 8,
+    "copies": 3,
+    "out": [
+     "fleetfootd",
+     "terrier-pup",
+     "open-ocean-hermit-crab"
+    ],
+    "score": 0.583,
+    "delta": -0.113,
+    "n": 2
+   }
+  ],
+  "best": {
+   "name": "optimum (map cards + candidates)",
+   "deck": {
+    "briarback-hedgehog": 1,
+    "cave-pseudoscorpion": 5,
+    "chipmunk-forager": 1,
+    "giant-water-bug": 1,
+    "gull-thief": 4,
+    "hedgehog-scout": 1,
+    "octopus-tactician": 2,
+    "pincushion-urchin": 2,
+    "plague-gnat-cloud": 1,
+    "rot-swollen-carcass": 1,
+    "trident-caiman": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "gull-thief",
+     "name": "Herring Gull",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "octopus-tactician",
+     "name": "Common Octopus",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "pincushion-urchin",
+     "name": "Pincushion Urchin",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "briarback-hedgehog",
+     "name": "Briarback Hedgehog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "chipmunk-forager",
+     "name": "Chipmunk",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-water-bug",
+     "name": "Giant Water Bug",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "plague-gnat-cloud",
+     "name": "Gnat",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "rot-swollen-carcass",
+     "name": "Blowfly Maggots",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "trident-caiman",
+     "name": "Trident Caiman",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.901,
+   "ci": [
+    0.882,
+    0.92
+   ],
+   "mirror": 0.905,
+   "road": 0.891,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:2-B-1",
+     "label": "vs 2-B-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-B-2",
+     "label": "vs 2-B-2 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-B-3",
+     "label": "vs 2-B-3 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:2-B-4",
+     "label": "vs 2-B-4 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:mg-c1",
+     "label": "vs mg-c1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.938,
+     "lo": 0.85,
+     "hi": 0.975,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:mg-c2",
+     "label": "vs mg-c2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.891,
+     "lo": 0.791,
+     "hi": 0.946,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-B-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "label": "vs reference deck (Map 8) under 2-B-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.719,
+     "lo": 0.599,
+     "hi": 0.814,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.766,
+     "lo": 0.649,
+     "hi": 0.853,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-1",
+     "label": "2-B-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-2",
+     "label": "2-B-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-3",
+     "label": "2-B-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "road|2-B-4",
+     "label": "2-B-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.797,
+     "lo": 0.683,
+     "hi": 0.877,
+     "n": 64
+    },
+    {
+     "entry": "road|mg-c1",
+     "label": "mg-c1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.875,
+     "lo": 0.772,
+     "hi": 0.935,
+     "n": 64
+    },
+    {
+     "entry": "road|mg-c2",
+     "label": "mg-c2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.719,
+     "lo": 0.599,
+     "hi": 0.814,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-1",
+     "label": "vs 2-B-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-2",
+     "label": "vs 2-B-2 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-3",
+     "label": "vs 2-B-3 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:2-B-4",
+     "label": "vs 2-B-4 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:mg-c1",
+     "label": "vs mg-c1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:mg-c2",
+     "label": "vs mg-c2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.859,
+     "lo": 0.754,
+     "hi": 0.924,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 2-B-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road8",
+     "label": "vs reference deck (Map 8) under 2-B-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.828,
+     "lo": 0.718,
+     "hi": 0.901,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.672,
+     "lo": 0.55,
+     "hi": 0.774,
+     "n": 64
+    }
+   ]
+  },
+  "gainOverPhase1": 0.23
+ },
+ "optimum": "phase2",
+ "optima": [
+  {
+   "i": 0,
+   "deck": {
+    "briarback-hedgehog": 1,
+    "cave-pseudoscorpion": 5,
+    "chipmunk-forager": 1,
+    "giant-water-bug": 1,
+    "gull-thief": 4,
+    "hedgehog-scout": 1,
+    "octopus-tactician": 2,
+    "pincushion-urchin": 2,
+    "plague-gnat-cloud": 1,
+    "rot-swollen-carcass": 1,
+    "trident-caiman": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "gull-thief",
+     "name": "Herring Gull",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "octopus-tactician",
+     "name": "Common Octopus",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "pincushion-urchin",
+     "name": "Pincushion Urchin",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "briarback-hedgehog",
+     "name": "Briarback Hedgehog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "chipmunk-forager",
+     "name": "Chipmunk",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-water-bug",
+     "name": "Giant Water Bug",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "plague-gnat-cloud",
+     "name": "Gnat",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "rot-swollen-carcass",
+     "name": "Blowfly Maggots",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "trident-caiman",
+     "name": "Trident Caiman",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.901,
+   "ci": [
+    0.882,
+    0.92
+   ],
+   "copiesApartFromOptimum": 0
+  },
+  {
+   "i": 1,
+   "deck": {
+    "booming-bittern": 1,
+    "briarback-hedgehog": 1,
+    "cave-pseudoscorpion": 5,
+    "chipmunk-forager": 1,
+    "cottontail": 1,
+    "cricket-drummer": 1,
+    "duckling": 1,
+    "fiddler-crab-swarm": 1,
+    "octopus-tactician": 3,
+    "open-ocean-hermit-crab": 2,
+    "plague-gnat-cloud": 2,
+    "trident-caiman": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "octopus-tactician",
+     "name": "Common Octopus",
+     "copies": 3,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "open-ocean-hermit-crab",
+     "name": "Hermit Crab",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "plague-gnat-cloud",
+     "name": "Gnat",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "booming-bittern",
+     "name": "Eurasian Bittern",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "briarback-hedgehog",
+     "name": "Briarback Hedgehog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "chipmunk-forager",
+     "name": "Chipmunk",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cottontail",
+     "name": "Cottontail",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "duckling",
+     "name": "Duckling",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fiddler-crab-swarm",
+     "name": "Fiddler Crab Swarm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "trident-caiman",
+     "name": "Trident Caiman",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.873,
+   "ci": [
+    0.853,
+    0.893
+   ],
+   "copiesApartFromOptimum": 9
+  },
+  {
+   "i": 2,
+   "deck": {
+    "cave-pseudoscorpion": 4,
+    "cottontail": 1,
+    "cricket-drummer": 1,
+    "fleetfootd": 1,
+    "giant-water-bug": 1,
+    "gull-thief": 4,
+    "octopus-tactician": 3,
+    "open-ocean-hermit-crab": 4,
+    "shell-drop-gull": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "gull-thief",
+     "name": "Herring Gull",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "open-ocean-hermit-crab",
+     "name": "Hermit Crab",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "octopus-tactician",
+     "name": "Common Octopus",
+     "copies": 3,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "cottontail",
+     "name": "Cottontail",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-water-bug",
+     "name": "Giant Water Bug",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "shell-drop-gull",
+     "name": "Shell-drop Gull",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.878,
+   "ci": [
+    0.857,
+    0.898
+   ],
+   "copiesApartFromOptimum": 9
+  }
+ ],
+ "optimaH2H": [
+  [
+   null,
+   {
+    "p": 0.615,
+    "elo": 81,
+    "n": 96
+   },
+   {
+    "p": 0.604,
+    "elo": 73,
+    "n": 96
+   }
+  ],
+  [
+   {
+    "p": 0.385,
+    "elo": -81,
+    "n": 96
+   },
+   null,
+   {
+    "p": 0.5,
+    "elo": 0,
+    "n": 96
+   }
+  ],
+  [
+   {
+    "p": 0.396,
+    "elo": -73,
+    "n": 96
+   },
+   {
+    "p": 0.5,
+    "elo": 0,
+    "n": 96
+   },
+   null
+  ]
+ ],
+ "optimaConsidered": 12,
+ "ladder": null,
+ "road": [
+  {
+   "node": "2-B-1",
+   "kind": "skirmish",
+   "target": 0.9,
+   "optimum": 0.984,
+   "ci": [
+    0.917,
+    0.997
+   ],
+   "n": 64
+  },
+  {
+   "node": "2-B-2",
+   "kind": "elite",
+   "target": 0.825,
+   "optimum": 0.984,
+   "ci": [
+    0.917,
+    0.997
+   ],
+   "n": 64
+  },
+  {
+   "node": "2-B-3",
+   "kind": "elite",
+   "target": 0.75,
+   "optimum": 0.984,
+   "ci": [
+    0.917,
+    0.997
+   ],
+   "n": 64
+  },
+  {
+   "node": "2-B-4",
+   "kind": "elite",
+   "target": 0.675,
+   "optimum": 0.797,
+   "ci": [
+    0.683,
+    0.877
+   ],
+   "n": 64
+  },
+  {
+   "node": "mg-c1",
+   "kind": "skirmish",
+   "target": 0.6,
+   "optimum": 0.875,
+   "ci": [
+    0.772,
+    0.935
+   ],
+   "n": 64
+  },
+  {
+   "node": "mg-c2",
+   "kind": "skirmish",
+   "target": 0.4,
+   "optimum": 0.719,
+   "ci": [
+    0.599,
+    0.814
+   ],
+   "n": 64
+  }
+ ],
+ "fieldImpact": [
+  {
+   "opponent": "fight:2-B-1",
+   "node": "2-B-1",
+   "rules": "aiGuardLethal, dark dark, phase off, tide, tideAs coveTide",
+   "withField": 0.969,
+   "noField": 1,
+   "delta": -0.031,
+   "ci": [
+    -0.074,
+    0.011
+   ]
+  },
+  {
+   "opponent": "fight:2-B-2",
+   "node": "2-B-2",
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide",
+   "withField": 0.984,
+   "noField": 1,
+   "delta": -0.016,
+   "ci": [
+    -0.046,
+    0.015
+   ]
+  },
+  {
+   "opponent": "fight:2-B-3",
+   "node": "2-B-3",
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide",
+   "withField": 1,
+   "noField": 1,
+   "delta": 0,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "opponent": "fight:2-B-4",
+   "node": "2-B-4",
+   "rules": "aiGuardLethal, bossGimmick inkCloud, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide",
+   "withField": 0.953,
+   "noField": 1,
+   "delta": -0.047,
+   "ci": [
+    -0.099,
+    0.005
+   ]
+  },
+  {
+   "opponent": "fight:mg-c1",
+   "node": "mg-c1",
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1, tide, tideAs coveTide",
+   "withField": 0.938,
+   "noField": 1,
+   "delta": -0.062,
+   "ci": [
+    -0.122,
+    -0.003
+   ]
+  },
+  {
+   "opponent": "fight:mg-c2",
+   "node": "mg-c2",
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1, tide, tideAs coveTide",
+   "withField": 0.891,
+   "noField": 0.859,
+   "delta": 0.031,
+   "ci": [
+    -0.083,
+    0.146
+   ]
+  },
+  {
+   "opponent": "ref:starter",
+   "node": "2-B-1",
+   "rules": "aiGuardLethal, dark dark, phase off, tide, tideAs coveTide",
+   "withField": 0.922,
+   "noField": 0.922,
+   "delta": 0,
+   "ci": [
+    -0.093,
+    0.093
+   ]
+  },
+  {
+   "opponent": "ref:road8",
+   "node": "2-B-2",
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide",
+   "withField": 0.719,
+   "noField": 0.828,
+   "delta": -0.109,
+   "ci": [
+    -0.253,
+    0.034
+   ]
+  },
+  {
+   "opponent": "ref:expected",
+   "node": "2-B-3",
+   "rules": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush), tide, tideAs coveTide",
+   "withField": 0.766,
+   "noField": 0.672,
+   "delta": 0.094,
+   "ci": [
+    -0.061,
+    0.249
+   ]
+  }
+ ],
+ "gap": [
+  {
+   "opponent": "fight:2-B-1",
+   "label": "2-B-1 skirmish's deck",
+   "kind": "skirmish",
+   "node": "2-B-1",
+   "target": 0.9,
+   "h2h": 0.969,
+   "h2hCI": [
+    0.893,
+    0.991
+   ],
+   "elo": 597,
+   "eloCI": [
+    369,
+    824
+   ],
+   "n": 64,
+   "asPlayer": 0.294,
+   "optimumSame": 0.895,
+   "pointsBelow": 60.1,
+   "pointsCI": 4.2
+  },
+  {
+   "opponent": "fight:2-B-2",
+   "label": "2-B-2 elite's deck",
+   "kind": "elite",
+   "node": "2-B-2",
+   "target": 0.825,
+   "h2h": 0.984,
+   "h2hCI": [
+    0.917,
+    0.997
+   ],
+   "elo": 720,
+   "eloCI": [
+    417,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.18,
+   "optimumSame": 0.893,
+   "pointsBelow": 71.3,
+   "pointsCI": 3.9
+  },
+  {
+   "opponent": "fight:2-B-3",
+   "label": "2-B-3 elite's deck",
+   "kind": "elite",
+   "node": "2-B-3",
+   "target": 0.75,
+   "h2h": 1,
+   "h2hCI": [
+    0.943,
+    1
+   ],
+   "elo": 842,
+   "eloCI": [
+    489,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.163,
+   "optimumSame": 0.892,
+   "pointsBelow": 72.9,
+   "pointsCI": 4
+  },
+  {
+   "opponent": "fight:2-B-4",
+   "label": "2-B-4 elite's deck",
+   "kind": "elite",
+   "node": "2-B-4",
+   "target": 0.675,
+   "h2h": 0.953,
+   "h2hCI": [
+    0.871,
+    0.984
+   ],
+   "elo": 523,
+   "eloCI": [
+    332,
+    715
+   ],
+   "n": 64,
+   "asPlayer": 0.497,
+   "optimumSame": 0.896,
+   "pointsBelow": 39.9,
+   "pointsCI": 4.6
+  },
+  {
+   "opponent": "fight:mg-c1",
+   "label": "mg-c1 skirmish's deck",
+   "kind": "skirmish",
+   "node": "mg-c1",
+   "target": 0.6,
+   "h2h": 0.938,
+   "h2hCI": [
+    0.85,
+    0.975
+   ],
+   "elo": 470,
+   "eloCI": [
+    301,
+    640
+   ],
+   "n": 64,
+   "asPlayer": 0.57,
+   "optimumSame": 0.898,
+   "pointsBelow": 32.8,
+   "pointsCI": 4.7
+  },
+  {
+   "opponent": "fight:mg-c2",
+   "label": "mg-c2 skirmish's deck",
+   "kind": "skirmish",
+   "node": "mg-c2",
+   "target": 0.4,
+   "h2h": 0.891,
+   "h2hCI": [
+    0.791,
+    0.946
+   ],
+   "elo": 364,
+   "eloCI": [
+    231,
+    497
+   ],
+   "n": 64,
+   "asPlayer": 0.608,
+   "optimumSame": 0.902,
+   "pointsBelow": 29.4,
+   "pointsCI": 4.5
+  },
+  {
+   "opponent": "ref:starter",
+   "label": "reference starter deck under 2-B-1's field",
+   "kind": "reference",
+   "node": "2-B-1",
+   "target": null,
+   "h2h": 0.922,
+   "h2hCI": [
+    0.83,
+    0.966
+   ],
+   "elo": 429,
+   "eloCI": [
+    275,
+    582
+   ],
+   "n": 64,
+   "asPlayer": 0.442,
+   "optimumSame": 0.899,
+   "pointsBelow": 45.7,
+   "pointsCI": 4.8
+  },
+  {
+   "opponent": "ref:road8",
+   "label": "reference deck (Map 8) under 2-B-2's field",
+   "kind": "reference",
+   "node": "2-B-2",
+   "target": null,
+   "h2h": 0.719,
+   "h2hCI": [
+    0.599,
+    0.814
+   ],
+   "elo": 163,
+   "eloCI": [
+    69,
+    257
+   ],
+   "n": 64,
+   "asPlayer": 0.778,
+   "optimumSame": 0.918,
+   "pointsBelow": 13.9,
+   "pointsCI": 3.9
+  },
+  {
+   "opponent": "ref:expected",
+   "label": "expected player deck (expectedPlayerDeck) under 2-B-3's field",
+   "kind": "reference",
+   "node": "2-B-3",
+   "target": null,
+   "h2h": 0.766,
+   "h2hCI": [
+    0.649,
+    0.853
+   ],
+   "elo": 206,
+   "eloCI": [
+    107,
+    305
+   ],
+   "n": 64,
+   "asPlayer": 0.679,
+   "optimumSame": 0.913,
+   "pointsBelow": 23.4,
+   "pointsCI": 4.2
+  }
+ ]
+}

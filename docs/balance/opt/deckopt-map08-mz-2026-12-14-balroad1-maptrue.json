@@ -1,0 +1,1927 @@
+{
+ "tool": "tools/opt/deckopt.js",
+ "version": "2.4.0 (2026-10-28, BAL7: --seed-ref)",
+ "generated": "2026-12-13T20:06:47.036Z",
+ "map": {
+  "id": "mz",
+  "num": 8,
+  "name": "The Mycelium Deep",
+  "side": "mu",
+  "opensOn": 10
+ },
+ "level": 1,
+ "settings": {
+  "mode": "map-true",
+  "seedRef": false,
+  "faction": false,
+  "rarityCap": "map",
+  "cap": "rare",
+  "seed": "bramble",
+  "budget": 16000,
+  "budgetFrom": "budget",
+  "method": "ga",
+  "restarts": 2,
+  "nicheRadius": 5,
+  "nicheCap": 2,
+  "neighbours": 10,
+  "patience": 3,
+  "dgmax": 16,
+  "distinctRadius": 6,
+  "distinctWindow": 0.1,
+  "ladderCore": 10,
+  "crossShare": 0.3,
+  "roadWeight": 0.25,
+  "ai": 1,
+  "owned": "plan",
+  "crossPool": "rules",
+  "submaps": true,
+  "pop": 16,
+  "children": 32,
+  "g0": 2,
+  "gmax": 32,
+  "screenCopies": 3,
+  "beeTank": false,
+  "minutes": null,
+  "workers": 2
+ },
+ "reproduce": "node tools/opt/deckopt.js --map mz --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+ "pools": {
+  "mode": "map-true",
+  "cap": "rare",
+  "subsOpen": [],
+  "phase1": 173,
+  "mapCards": [
+   "amber-cicada",
+   "baby-horned-capybara",
+   "bog-behemoth",
+   "bombardier-beetle",
+   "compost-grub",
+   "corpse-flower-beetle",
+   "cypress-root-lurker",
+   "earthworm",
+   "fire-salamander",
+   "fungal-colossus",
+   "fungus-gnat-cloud",
+   "hawthorn-shieldbug",
+   "lamprey",
+   "leopard-slug",
+   "millipede-hauler",
+   "phoenix-mushrooms",
+   "plague-gnat-cloud",
+   "planarian-splitter",
+   "pond-algae",
+   "puffball-bombardier",
+   "rootworm-colony",
+   "rot-swollen-carcass"
+  ],
+  "owned": [
+   "acorn-chipmunk",
+   "alligator-gar",
+   "anhinga-spearbird",
+   "ant-scout",
+   "barkplate-beetle",
+   "barrow-leech-bat",
+   "beachcomber-sanderling",
+   "beaver-builder",
+   "beaver-lumberjack",
+   "bee-forager",
+   "bee-knight",
+   "bee-sentry",
+   "booming-bittern",
+   "bramble-sprout",
+   "briarback-hedgehog",
+   "buck-brawler",
+   "burrow-rabbit",
+   "buzzed-chipmunk",
+   "caiman-hatchling",
+   "cave-bat-swarm",
+   "cave-flitter",
+   "cave-olm",
+   "cave-pseudoscorpion",
+   "chipmunk-cavalry",
+   "chipmunk-forager",
+   "cobalt-talon-fledgling",
+   "coffer-mimic",
+   "collector-urchin",
+   "conch-crawler",
+   "conch-herald",
+   "constrictor-coil",
+   "cormorant",
+   "cottonmouth-matriarch",
+   "cottontail",
+   "courier-pigeon",
+   "cricket-drummer",
+   "crimson-wing-recruit",
+   "crocodile-ambusher",
+   "crossed-eyes",
+   "diving-bell-spider",
+   "dormouse",
+   "driftwood-crab",
+   "duck-paddler",
+   "duckling",
+   "dung-beetle",
+   "eagle-sharpshooter",
+   "echo-screecher",
+   "elephant-nose-fish",
+   "ember-tetra",
+   "farm-dog",
+   "fen-mink",
+   "fiddler-crab-swarm",
+   "field-mouse",
+   "fire-ant-raft",
+   "fleetfootd",
+   "forager-ant",
+   "fulmar-spitter",
+   "gallery-orb-weaver",
+   "gannet-nestweaver",
+   "garden-snail",
+   "ghost-crayfish",
+   "giant-cave-huntsman",
+   "giant-water-bug",
+   "glow-worm",
+   "glowworm-cluster",
+   "grass-snake",
+   "great-crested-grebe",
+   "great-skua",
+   "greater-siren",
+   "grey-seal-bull",
+   "greyplume-fledgling",
+   "guano-beetle",
+   "gull-thief",
+   "guppy",
+   "harvest-mouse",
+   "hawk-arrowkeeper",
+   "hedgehog-scout",
+   "hedgerow-shrew",
+   "honey-bee",
+   "house-cat",
+   "kittiwake-flock",
+   "land-tiller",
+   "limpet-clinger",
+   "lodge-engineer",
+   "lotus-frog",
+   "lucky-hopper",
+   "marsh-harrier",
+   "marsh-mallow-hare",
+   "matamata",
+   "meadow-frog",
+   "meadow-rabbit",
+   "meerkat-wayfarer",
+   "mole-cricket-megaphone",
+   "mosswing-laborer",
+   "mudflat-godwit",
+   "mudpuppy",
+   "muskrat-reedgatherer",
+   "myxozoan",
+   "nutria-reedcutter",
+   "old-snapjaw",
+   "old-sturgeon",
+   "open-ocean-hermit-crab",
+   "opossum-faker",
+   "otter-guard",
+   "otter-kit",
+   "otter-paddler",
+   "oystercatcher",
+   "peak-condor",
+   "peat-cutter-vole",
+   "peregrine-stooper",
+   "pincushion-urchin",
+   "pine-marten",
+   "pond-duck",
+   "pond-trout",
+   "puddle-skimmer",
+   "puffin-diver",
+   "purple-sea-urchin",
+   "pyrenean-desman",
+   "quarry-mole",
+   "rabbit-kit",
+   "raft-spider",
+   "razorbill",
+   "river-carp",
+   "riverwing-envoy",
+   "riverworks-bastion",
+   "robin-redbreast",
+   "rock-pool-starfish",
+   "rodent-king",
+   "sea-turtle-elder",
+   "shallows-fry",
+   "sheep",
+   "shell-drop-gull",
+   "silver-minnow",
+   "skylark",
+   "slow-worm",
+   "soldier-ant",
+   "spitfire-sawfly-grubs",
+   "stalactite-golem",
+   "star-nosed-mole",
+   "swamp-alligator",
+   "terrier-pup",
+   "tide-pool-crab",
+   "trident-caiman",
+   "truffle-piglet",
+   "tunnel-ant",
+   "vampire-bat",
+   "water-shrew",
+   "water-vole",
+   "wolf-spider-mother",
+   "woodcock-lookout",
+   "worker-ant"
+  ],
+  "phase2": 173,
+  "wholeSpectrum": 181,
+  "excluded": [
+   {
+    "reason": "a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 1,
+    "ids": [
+     "otter-centurion"
+    ]
+   },
+   {
+    "reason": "first obtainable after this map",
+    "n": 46,
+    "ids": [
+     "alley-cat",
+     "anaconda-coil",
+     "anvil-thrush",
+     "archerfish",
+     "baby-bat",
+     "banded-sea-krait",
+     "bogfire-newt",
+     "box-turtle",
+     "carrion-beetle",
+     "cave-centipede",
+     "cave-cricket",
+     "cinder-gecko",
+     "dam-keeper-beaver",
+     "dynamite-packrat",
+     "electric-catfish",
+     "field-vole",
+     "fishing-cat",
+     "grotto-lobster",
+     "horseshoe-crab",
+     "ironclaw-fiddler",
+     "jay-pilferer",
+     "leafcutter-gardener",
+     "mangrove-manatee",
+     "mayfly-dancer",
+     "moat-snapper",
+     "mosquito-cloud",
+     "muskrat-lodgekeeper",
+     "newt-doctor",
+     "nightjar-drifter",
+     "paper-wasp",
+     "piranha-shoal",
+     "platypus-spur",
+     "proboscis-monkey",
+     "red-backed-salamander",
+     "red-billed-chough",
+     "river-mink",
+     "sea-hare",
+     "signal-crayfish",
+     "sparrow-chick",
+     "springtail-hopper",
+     "subterraneaner",
+     "sunbittern-strider",
+     "the-gannet-queen",
+     "tidepool-trapper-crab",
+     "vampire-bat-nurse",
+     "whip-spider"
+    ]
+   }
+  ]
+ },
+ "candidates": {
+  "rules": "tools/opt/phase2-rules.json",
+  "facts": {
+   "biome": "fungal",
+   "kinBiomes": [
+    "caves",
+    "swamp"
+   ],
+   "terrainTypes": [
+    "Flora",
+    "Forest",
+    "Rainforest",
+    "Taiga"
+   ],
+   "mapTypes": [
+    "Amphibian 2",
+    "Annelid 4",
+    "Cave 3",
+    "Forest 5",
+    "Fungi 3",
+    "Insect 7",
+    "Mushroom 3",
+    "Pond 2",
+    "Swamp 4",
+    "Worm 4"
+   ],
+   "mapMechanics": [
+    "armor 3",
+    "guard 4"
+   ],
+   "field": [
+    "aiGuardLethal",
+    "boon",
+    "dark",
+    "phase:off",
+    "sporeCloud",
+    "sporeCloudAs",
+    "woods"
+   ],
+   "coreCards": 24
+  },
+  "minScore": 1,
+  "minScoreAsked": 3,
+  "qualified": 0,
+  "cut": 0,
+  "list": [],
+  "excluded": [
+   {
+    "reason": "map rule: a SPECIAL-tier card, not on the map's list (PROLIST-1, owner 2026-11-22)",
+    "n": 1,
+    "e": [
+     "sleepless-shrew"
+    ]
+   },
+   {
+    "reason": "map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 65,
+    "e": [
+     "andean-hillstar",
+     "birdlime-dauber",
+     "clap-net-trapper",
+     "cobalt-talon-honour-guard",
+     "cobalt-talon-skirmisher",
+     "crimson-wing-drumcaller"
+    ]
+   },
+   {
+    "reason": "map rule: first obtainable after this map",
+    "n": 199,
+    "e": [
+     "abyss-lantern-squid",
+     "abyssal-ink",
+     "alley-cat",
+     "alpine-marmot",
+     "alpine-salamander",
+     "alpine-swift"
+    ]
+   },
+   {
+    "reason": "map rule: not obtainable (not in the progression plan or an earlier map's cards)",
+    "n": 429,
+    "e": [
+     "abbey-goose",
+     "acacia-giraffe",
+     "acorn-pelter-squirrel",
+     "adder",
+     "adder-ambusher",
+     "alpha-howler"
+    ]
+   },
+   {
+    "reason": "map rule: over the map's rarity cap (rare)",
+    "n": 108,
+    "e": [
+     "ashmantle-fiend",
+     "beetle-battering-ram",
+     "black-dragon",
+     "blue-dragon",
+     "bowhead-whale",
+     "bucketknee-wolf"
+    ]
+   },
+   {
+    "reason": "plan bucket nest",
+    "n": 7,
+    "e": [
+     "egg-beast",
+     "egg-bird",
+     "egg-bug",
+     "egg-otter",
+     "egg-scaly",
+     "egg-water"
+    ]
+   },
+   {
+    "reason": "plan bucket unsorted",
+    "n": 11,
+    "e": [
+     "chapel-tortoise",
+     "glintsnatch-magpie",
+     "glowing-gecko",
+     "hellbender",
+     "lichen-tortoise",
+     "magnet"
+    ]
+   }
+  ],
+  "belowScore": 1
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:7-A-1",
+   "kind": "mirror",
+   "node": "7-A-1",
+   "label": "vs 7-A-1 skirmish's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, woods"
+  },
+  {
+   "key": "mirror|fight:7-A-2",
+   "kind": "mirror",
+   "node": "7-A-2",
+   "label": "vs 7-A-2 skirmish's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, boon hiveChorus, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "mirror|fight:7-A-3",
+   "kind": "mirror",
+   "node": "7-A-3",
+   "label": "vs 7-A-3 elite's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "mirror|fight:7-A-4",
+   "kind": "mirror",
+   "node": "7-A-4",
+   "label": "vs 7-A-4 elite's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "mirror|fight:7-A-5",
+   "kind": "mirror",
+   "node": "7-A-5",
+   "label": "vs 7-A-5 boss's deck",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "kind": "mirror",
+   "node": "7-A-1",
+   "label": "vs reference starter deck under 7-A-1's field",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, woods"
+  },
+  {
+   "key": "mirror|ref:road10",
+   "kind": "mirror",
+   "node": "7-A-2",
+   "label": "vs reference deck (Map 10) under 7-A-2's field",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, boon hiveChorus, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "kind": "mirror",
+   "node": "7-A-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 7-A-3's field",
+   "weight": 0.094,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "road|7-A-1",
+   "kind": "road",
+   "node": "7-A-1",
+   "label": "7-A-1 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, woods"
+  },
+  {
+   "key": "road|7-A-2",
+   "kind": "road",
+   "node": "7-A-2",
+   "label": "7-A-2 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, boon hiveChorus, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "road|7-A-3",
+   "kind": "road",
+   "node": "7-A-3",
+   "label": "7-A-3 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "road|7-A-4",
+   "kind": "road",
+   "node": "7-A-4",
+   "label": "7-A-4 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "road|7-A-5",
+   "kind": "road",
+   "node": "7-A-5",
+   "label": "7-A-5 as the game builds it",
+   "weight": 0.05,
+   "neutral": false,
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "neutral|fight:7-A-1",
+   "kind": "mirror",
+   "node": "7-A-1",
+   "label": "vs 7-A-1 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:7-A-2",
+   "kind": "mirror",
+   "node": "7-A-2",
+   "label": "vs 7-A-2 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:7-A-3",
+   "kind": "mirror",
+   "node": "7-A-3",
+   "label": "vs 7-A-3 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:7-A-4",
+   "kind": "mirror",
+   "node": "7-A-4",
+   "label": "vs 7-A-4 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:7-A-5",
+   "kind": "mirror",
+   "node": "7-A-5",
+   "label": "vs 7-A-5 boss's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:starter",
+   "kind": "mirror",
+   "node": "7-A-1",
+   "label": "vs reference starter deck under 7-A-1's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:road10",
+   "kind": "mirror",
+   "node": "7-A-2",
+   "label": "vs reference deck (Map 10) under 7-A-2's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:expected",
+   "kind": "mirror",
+   "node": "7-A-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 7-A-3's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  }
+ ],
+ "throughput": {
+  "games": 24392,
+  "seconds": 365.9,
+  "gamesPerSecond": 66.7,
+  "workers": 2,
+  "sessions": 2
+ },
+ "phase1": {
+  "search": {
+   "method": "ga",
+   "games": 18408,
+   "gens": 5,
+   "restarts": 2,
+   "runs": [
+    {
+     "best": "bee-forager:4,cave-pseudoscorpion:4,dormouse:3,guano-beetle:1,harvest-mouse:1,peak-condor:1,wolf-spider-mother:3,worker-ant:3",
+     "f": 0.869,
+     "gens": 2,
+     "games": 8190,
+     "top": [
+      "bee-forager:4,cave-pseudoscorpion:4,dormouse:3,guano-beetle:1,harvest-mouse:1,peak-condor:1,wolf-spider-mother:3,worker-ant:3",
+      "baby-horned-capybara:1,cave-pseudoscorpion:4,cricket-drummer:1,fiddler-crab-swarm:1,glowworm-cluster:1,harvest-mouse:1,land-tiller:1,marsh-mallow-hare:1,peak-condor:1,pond-algae:1,pond-duck:1,pond-trout:1,star-nosed-mole:1,truffle-piglet:1,wolf-spider-mother:3",
+      "cave-pseudoscorpion:2,dormouse:2,duck-paddler:1,great-skua:1,guano-beetle:1,lotus-frog:1,meerkat-wayfarer:1,riverwing-envoy:4,vampire-bat:1,wolf-spider-mother:3,worker-ant:3",
+      "cave-pseudoscorpion:1,dormouse:2,duck-paddler:2,great-skua:1,guano-beetle:1,lotus-frog:1,meerkat-wayfarer:1,riverwing-envoy:4,vampire-bat:1,wolf-spider-mother:3,worker-ant:3"
+     ]
+    },
+    {
+     "best": "cave-olm:1,cave-pseudoscorpion:5,crossed-eyes:1,duck-paddler:1,fiddler-crab-swarm:1,giant-cave-huntsman:1,hedgerow-shrew:1,house-cat:1,leopard-slug:1,lotus-frog:1,pond-duck:1,puffball-bombardier:2,pyrenean-desman:1,star-nosed-mole:1,vampire-bat:1",
+     "f": 0.805,
+     "gens": 3,
+     "games": 10218,
+     "top": [
+      "cave-olm:1,cave-pseudoscorpion:5,crossed-eyes:1,duck-paddler:1,fiddler-crab-swarm:1,giant-cave-huntsman:1,hedgerow-shrew:1,house-cat:1,leopard-slug:1,lotus-frog:1,pond-duck:1,puffball-bombardier:2,pyrenean-desman:1,star-nosed-mole:1,vampire-bat:1",
+      "anhinga-spearbird:2,bee-knight:1,cave-flitter:1,cave-pseudoscorpion:5,dormouse:1,duck-paddler:1,giant-cave-huntsman:1,guano-beetle:1,hedgerow-shrew:1,house-cat:1,lotus-frog:1,star-nosed-mole:1,trident-caiman:1,vampire-bat:1,wolf-spider-mother:1",
+      "anhinga-spearbird:2,cave-pseudoscorpion:5,cypress-root-lurker:1,dormouse:1,open-ocean-hermit-crab:4,star-nosed-mole:5,truffle-piglet:1,vampire-bat:1",
+      "anhinga-spearbird:2,cave-flitter:1,cave-pseudoscorpion:5,crossed-eyes:1,dormouse:1,driftwood-crab:1,gallery-orb-weaver:1,hedgerow-shrew:1,lamprey:1,open-ocean-hermit-crab:1,pyrenean-desman:1,rock-pool-starfish:1,star-nosed-mole:1,truffle-piglet:1,vampire-bat:1"
+     ]
+    }
+   ]
+  },
+  "best": {
+   "name": "optimum (map cards)",
+   "deck": {
+    "bee-forager": 4,
+    "cave-pseudoscorpion": 4,
+    "dormouse": 3,
+    "guano-beetle": 1,
+    "harvest-mouse": 1,
+    "peak-condor": 1,
+    "wolf-spider-mother": 3,
+    "worker-ant": 3
+   },
+   "cards": [
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 4,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "dormouse",
+     "name": "Dormouse",
+     "copies": 3,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "worker-ant",
+     "name": "Wood Ant",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "harvest-mouse",
+     "name": "Harvest Mouse",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "peak-condor",
+     "name": "Peak Condor",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.867,
+   "ci": [
+    0.848,
+    0.887
+   ],
+   "mirror": 0.855,
+   "road": 0.903,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:7-A-1",
+     "label": "vs 7-A-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:7-A-2",
+     "label": "vs 7-A-2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:7-A-3",
+     "label": "vs 7-A-3 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:7-A-4",
+     "label": "vs 7-A-4 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:7-A-5",
+     "label": "vs 7-A-5 boss's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 7-A-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road10",
+     "label": "vs reference deck (Map 10) under 7-A-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.281,
+     "lo": 0.186,
+     "hi": 0.401,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 7-A-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.859,
+     "lo": 0.754,
+     "hi": 0.924,
+     "n": 64
+    },
+    {
+     "entry": "road|7-A-1",
+     "label": "7-A-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "road|7-A-2",
+     "label": "7-A-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "road|7-A-3",
+     "label": "7-A-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "road|7-A-4",
+     "label": "7-A-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.719,
+     "lo": 0.599,
+     "hi": 0.814,
+     "n": 64
+    },
+    {
+     "entry": "road|7-A-5",
+     "label": "7-A-5 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:7-A-1",
+     "label": "vs 7-A-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:7-A-2",
+     "label": "vs 7-A-2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.781,
+     "lo": 0.666,
+     "hi": 0.865,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:7-A-3",
+     "label": "vs 7-A-3 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.875,
+     "lo": 0.772,
+     "hi": 0.935,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:7-A-4",
+     "label": "vs 7-A-4 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.844,
+     "lo": 0.736,
+     "hi": 0.913,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:7-A-5",
+     "label": "vs 7-A-5 boss's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.828,
+     "lo": 0.718,
+     "hi": 0.901,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 7-A-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road10",
+     "label": "vs reference deck (Map 10) under 7-A-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.375,
+     "lo": 0.267,
+     "hi": 0.497,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 7-A-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.563,
+     "lo": 0.441,
+     "hi": 0.677,
+     "n": 64
+    }
+   ]
+  }
+ },
+ "phase2": {
+  "search": {
+   "method": "ga",
+   "games": 0,
+   "skipped": "no candidates"
+  },
+  "screenBaseline": 0.869,
+  "screened": 0,
+  "topSwaps": [],
+  "best": null,
+  "gainOverPhase1": 0
+ },
+ "optimum": "phase1",
+ "optima": [
+  {
+   "i": 0,
+   "deck": {
+    "bee-forager": 4,
+    "cave-pseudoscorpion": 4,
+    "dormouse": 3,
+    "guano-beetle": 1,
+    "harvest-mouse": 1,
+    "peak-condor": 1,
+    "wolf-spider-mother": 3,
+    "worker-ant": 3
+   },
+   "cards": [
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 4,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "dormouse",
+     "name": "Dormouse",
+     "copies": 3,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "worker-ant",
+     "name": "Wood Ant",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "harvest-mouse",
+     "name": "Harvest Mouse",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "peak-condor",
+     "name": "Peak Condor",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.867,
+   "ci": [
+    0.848,
+    0.887
+   ],
+   "copiesApartFromOptimum": 0
+  },
+  {
+   "i": 1,
+   "deck": {
+    "baby-horned-capybara": 1,
+    "cave-pseudoscorpion": 4,
+    "cricket-drummer": 1,
+    "fiddler-crab-swarm": 1,
+    "glowworm-cluster": 1,
+    "harvest-mouse": 1,
+    "land-tiller": 1,
+    "marsh-mallow-hare": 1,
+    "peak-condor": 1,
+    "pond-algae": 1,
+    "pond-duck": 1,
+    "pond-trout": 1,
+    "star-nosed-mole": 1,
+    "truffle-piglet": 1,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "baby-horned-capybara",
+     "name": "Capybara",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fiddler-crab-swarm",
+     "name": "Fiddler Crab Swarm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "glowworm-cluster",
+     "name": "Glowworm Cluster",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "harvest-mouse",
+     "name": "Harvest Mouse",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "land-tiller",
+     "name": "Land Tiller",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "marsh-mallow-hare",
+     "name": "Brown Hare",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "peak-condor",
+     "name": "Peak Condor",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "pond-algae",
+     "name": "Pond Algae",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "pond-duck",
+     "name": "Pond Duck",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "pond-trout",
+     "name": "Brown Trout",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "truffle-piglet",
+     "name": "Pig",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.854,
+   "ci": [
+    0.833,
+    0.875
+   ],
+   "copiesApartFromOptimum": 11
+  },
+  {
+   "i": 2,
+   "deck": {
+    "cave-pseudoscorpion": 2,
+    "dormouse": 2,
+    "duck-paddler": 1,
+    "great-skua": 1,
+    "guano-beetle": 1,
+    "lotus-frog": 1,
+    "meerkat-wayfarer": 1,
+    "riverwing-envoy": 4,
+    "vampire-bat": 1,
+    "wolf-spider-mother": 3,
+    "worker-ant": 3
+   },
+   "cards": [
+    {
+     "id": "riverwing-envoy",
+     "name": "Riverwing Envoy",
+     "copies": 4,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "worker-ant",
+     "name": "Wood Ant",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "dormouse",
+     "name": "Dormouse",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "great-skua",
+     "name": "Great Skua",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "lotus-frog",
+     "name": "Green Frog",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "meerkat-wayfarer",
+     "name": "Meerkat Wayfarer",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "vampire-bat",
+     "name": "Vampire Bat",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.812,
+   "ci": [
+    0.79,
+    0.834
+   ],
+   "copiesApartFromOptimum": 9
+  },
+  {
+   "i": 3,
+   "deck": {
+    "cave-olm": 1,
+    "cave-pseudoscorpion": 5,
+    "crossed-eyes": 1,
+    "duck-paddler": 1,
+    "fiddler-crab-swarm": 1,
+    "giant-cave-huntsman": 1,
+    "hedgerow-shrew": 1,
+    "house-cat": 1,
+    "leopard-slug": 1,
+    "lotus-frog": 1,
+    "pond-duck": 1,
+    "puffball-bombardier": 2,
+    "pyrenean-desman": 1,
+    "star-nosed-mole": 1,
+    "vampire-bat": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "puffball-bombardier",
+     "name": "Puffball",
+     "copies": 2,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "crossed-eyes",
+     "name": "Rock Pigeon",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fiddler-crab-swarm",
+     "name": "Fiddler Crab Swarm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-cave-huntsman",
+     "name": "Huntsman Spider",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hedgerow-shrew",
+     "name": "Common Shrew",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "house-cat",
+     "name": "House Cat",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "leopard-slug",
+     "name": "Leopard Slug",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "lotus-frog",
+     "name": "Green Frog",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "pond-duck",
+     "name": "Pond Duck",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "pyrenean-desman",
+     "name": "Pyrenean Desman",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "vampire-bat",
+     "name": "Vampire Bat",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.797,
+   "ci": [
+    0.774,
+    0.819
+   ],
+   "copiesApartFromOptimum": 16
+  }
+ ],
+ "optimaH2H": [
+  [
+   null,
+   {
+    "p": 0.588,
+    "elo": 61,
+    "n": 80
+   },
+   {
+    "p": 0.513,
+    "elo": 9,
+    "n": 80
+   },
+   {
+    "p": 0.663,
+    "elo": 117,
+    "n": 80
+   }
+  ],
+  [
+   {
+    "p": 0.412,
+    "elo": -61,
+    "n": 80
+   },
+   null,
+   {
+    "p": 0.613,
+    "elo": 80,
+    "n": 80
+   },
+   {
+    "p": 0.8,
+    "elo": 241,
+    "n": 80
+   }
+  ],
+  [
+   {
+    "p": 0.487,
+    "elo": -9,
+    "n": 80
+   },
+   {
+    "p": 0.387,
+    "elo": -80,
+    "n": 80
+   },
+   null,
+   {
+    "p": 0.663,
+    "elo": 117,
+    "n": 80
+   }
+  ],
+  [
+   {
+    "p": 0.338,
+    "elo": -117,
+    "n": 80
+   },
+   {
+    "p": 0.2,
+    "elo": -241,
+    "n": 80
+   },
+   {
+    "p": 0.338,
+    "elo": -117,
+    "n": 80
+   },
+   null
+  ]
+ ],
+ "optimaConsidered": 8,
+ "ladder": null,
+ "road": [
+  {
+   "node": "7-A-1",
+   "kind": "skirmish",
+   "target": 0.9,
+   "optimum": 1,
+   "ci": [
+    0.943,
+    1
+   ],
+   "n": 64
+  },
+  {
+   "node": "7-A-2",
+   "kind": "skirmish",
+   "target": 0.8,
+   "optimum": 0.906,
+   "ci": [
+    0.81,
+    0.956
+   ],
+   "n": 64
+  },
+  {
+   "node": "7-A-3",
+   "kind": "elite",
+   "target": 0.7,
+   "optimum": 0.984,
+   "ci": [
+    0.917,
+    0.997
+   ],
+   "n": 64
+  },
+  {
+   "node": "7-A-4",
+   "kind": "elite",
+   "target": 0.6,
+   "optimum": 0.719,
+   "ci": [
+    0.599,
+    0.814
+   ],
+   "n": 64
+  },
+  {
+   "node": "7-A-5",
+   "kind": "boss",
+   "target": 0.4,
+   "optimum": 0.906,
+   "ci": [
+    0.81,
+    0.956
+   ],
+   "n": 64
+  }
+ ],
+ "fieldImpact": [
+  {
+   "opponent": "fight:7-A-1",
+   "node": "7-A-1",
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, woods",
+   "withField": 1,
+   "noField": 1,
+   "delta": 0,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "opponent": "fight:7-A-2",
+   "node": "7-A-2",
+   "rules": "aiGuardLethal, boon hiveChorus, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T1, woods",
+   "withField": 0.906,
+   "noField": 0.781,
+   "delta": 0.125,
+   "ci": [
+    0.001,
+    0.249
+   ]
+  },
+  {
+   "opponent": "fight:7-A-3",
+   "node": "7-A-3",
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods",
+   "withField": 1,
+   "noField": 0.875,
+   "delta": 0.125,
+   "ci": [
+    0.044,
+    0.206
+   ]
+  },
+  {
+   "opponent": "fight:7-A-4",
+   "node": "7-A-4",
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods",
+   "withField": 0.922,
+   "noField": 0.844,
+   "delta": 0.078,
+   "ci": [
+    -0.032,
+    0.189
+   ]
+  },
+  {
+   "opponent": "fight:7-A-5",
+   "node": "7-A-5",
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods",
+   "withField": 0.969,
+   "noField": 0.828,
+   "delta": 0.141,
+   "ci": [
+    0.039,
+    0.242
+   ]
+  },
+  {
+   "opponent": "ref:starter",
+   "node": "7-A-1",
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, woods",
+   "withField": 0.906,
+   "noField": 0.906,
+   "delta": 0,
+   "ci": [
+    -0.101,
+    0.101
+   ]
+  },
+  {
+   "opponent": "ref:road10",
+   "node": "7-A-2",
+   "rules": "aiGuardLethal, boon hiveChorus, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T1, woods",
+   "withField": 0.281,
+   "noField": 0.375,
+   "delta": -0.094,
+   "ci": [
+    -0.256,
+    0.068
+   ]
+  },
+  {
+   "opponent": "ref:expected",
+   "node": "7-A-3",
+   "rules": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, terrain Old Woods T2 (Regen 1), woods",
+   "withField": 0.859,
+   "noField": 0.563,
+   "delta": 0.297,
+   "ci": [
+    0.148,
+    0.445
+   ]
+  }
+ ],
+ "gap": [
+  {
+   "opponent": "fight:7-A-1",
+   "label": "7-A-1 skirmish's deck",
+   "kind": "skirmish",
+   "node": "7-A-1",
+   "target": 0.9,
+   "h2h": 1,
+   "h2hCI": [
+    0.943,
+    1
+   ],
+   "elo": 842,
+   "eloCI": [
+    489,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.022,
+   "optimumSame": 0.854,
+   "pointsBelow": 83.1,
+   "pointsCI": 2.4
+  },
+  {
+   "opponent": "fight:7-A-2",
+   "label": "7-A-2 skirmish's deck",
+   "kind": "skirmish",
+   "node": "7-A-2",
+   "target": 0.8,
+   "h2h": 0.906,
+   "h2hCI": [
+    0.81,
+    0.956
+   ],
+   "elo": 394,
+   "eloCI": [
+    252,
+    536
+   ],
+   "n": 64,
+   "asPlayer": 0.672,
+   "optimumSame": 0.863,
+   "pointsBelow": 19.1,
+   "pointsCI": 4
+  },
+  {
+   "opponent": "fight:7-A-3",
+   "label": "7-A-3 elite's deck",
+   "kind": "elite",
+   "node": "7-A-3",
+   "target": 0.7,
+   "h2h": 1,
+   "h2hCI": [
+    0.943,
+    1
+   ],
+   "elo": 842,
+   "eloCI": [
+    489,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.324,
+   "optimumSame": 0.854,
+   "pointsBelow": 52.9,
+   "pointsCI": 4
+  },
+  {
+   "opponent": "fight:7-A-4",
+   "label": "7-A-4 elite's deck",
+   "kind": "elite",
+   "node": "7-A-4",
+   "target": 0.6,
+   "h2h": 0.922,
+   "h2hCI": [
+    0.83,
+    0.966
+   ],
+   "elo": 429,
+   "eloCI": [
+    275,
+    582
+   ],
+   "n": 64,
+   "asPlayer": 0.664,
+   "optimumSame": 0.862,
+   "pointsBelow": 19.8,
+   "pointsCI": 4.4
+  },
+  {
+   "opponent": "fight:7-A-5",
+   "label": "7-A-5 boss's deck",
+   "kind": "boss",
+   "node": "7-A-5",
+   "target": 0.4,
+   "h2h": 0.969,
+   "h2hCI": [
+    0.893,
+    0.991
+   ],
+   "elo": 597,
+   "eloCI": [
+    369,
+    824
+   ],
+   "n": 64,
+   "asPlayer": 0.38,
+   "optimumSame": 0.857,
+   "pointsBelow": 47.7,
+   "pointsCI": 4.2
+  },
+  {
+   "opponent": "ref:starter",
+   "label": "reference starter deck under 7-A-1's field",
+   "kind": "reference",
+   "node": "7-A-1",
+   "target": null,
+   "h2h": 0.906,
+   "h2hCI": [
+    0.81,
+    0.956
+   ],
+   "elo": 394,
+   "eloCI": [
+    252,
+    536
+   ],
+   "n": 64,
+   "asPlayer": 0.367,
+   "optimumSame": 0.863,
+   "pointsBelow": 49.6,
+   "pointsCI": 4.3
+  },
+  {
+   "opponent": "ref:road10",
+   "label": "reference deck (Map 10) under 7-A-2's field",
+   "kind": "reference",
+   "node": "7-A-2",
+   "target": null,
+   "h2h": 0.281,
+   "h2hCI": [
+    0.186,
+    0.401
+   ],
+   "elo": -163,
+   "eloCI": [
+    -257,
+    -69
+   ],
+   "n": 64,
+   "asPlayer": 0.956,
+   "optimumSame": 0.928,
+   "pointsBelow": -2.8,
+   "pointsCI": 2.6
+  },
+  {
+   "opponent": "ref:expected",
+   "label": "expected player deck (expectedPlayerDeck) under 7-A-3's field",
+   "kind": "reference",
+   "node": "7-A-3",
+   "target": null,
+   "h2h": 0.859,
+   "h2hCI": [
+    0.754,
+    0.924
+   ],
+   "elo": 314,
+   "eloCI": [
+    194,
+    434
+   ],
+   "n": 64,
+   "asPlayer": 0.452,
+   "optimumSame": 0.868,
+   "pointsBelow": 41.6,
+   "pointsCI": 4.3
+  }
+ ]
+}
