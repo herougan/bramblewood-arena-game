@@ -1,0 +1,780 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2026-12-13T23:14:50.257Z",
+ "fingerprint": "898d3a5b391d",
+ "map": {
+  "id": "mb",
+  "num": 3,
+  "name": "Pebble Beach"
+ },
+ "level": 1,
+ "pool": [
+  "anvil-thrush",
+  "bee-forager",
+  "bramble-sprout",
+  "burrow-rabbit",
+  "collector-urchin",
+  "conch-crawler",
+  "conch-herald",
+  "driftwood-crab",
+  "duck-paddler",
+  "duckling",
+  "fiddler-crab-swarm",
+  "fleetfootd",
+  "garden-snail",
+  "grey-seal-bull",
+  "gull-thief",
+  "hedgehog-scout",
+  "hedgerow-shrew",
+  "limpet-clinger",
+  "meadow-frog",
+  "open-ocean-hermit-crab",
+  "oystercatcher",
+  "pond-duck",
+  "purple-sea-urchin",
+  "river-carp",
+  "robin-redbreast",
+  "rock-pool-starfish",
+  "sea-turtle-elder",
+  "terrier-pup",
+  "tide-pool-crab"
+ ],
+ "poolNames": [
+  "Song Thrush",
+  "Bee Forager",
+  "Bramble Sprout",
+  "Burrow Rabbit",
+  "Collector Urchin",
+  "Conch",
+  "Conch Herald",
+  "Driftwood Crab",
+  "Duck Paddler",
+  "Duckling",
+  "Fiddler Crab Swarm",
+  "Fleetfoot'd",
+  "Garden Snail",
+  "Grey Seal",
+  "Herring Gull",
+  "Hedgehog Scout",
+  "Common Shrew",
+  "Limpet",
+  "Meadow Frog",
+  "Hermit Crab",
+  "Oystercatcher",
+  "Pond Duck",
+  "Purple Sea Urchin",
+  "Common Carp",
+  "Robin Redbreast",
+  "Common Starfish",
+  "Green Sea Turtle",
+  "Terrier Pup",
+  "Tide Pool Crab"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "anvil-thrush",
+   "collector-urchin",
+   "conch-crawler",
+   "conch-herald",
+   "driftwood-crab",
+   "duck-paddler",
+   "fiddler-crab-swarm",
+   "gull-thief",
+   "hedgerow-shrew",
+   "limpet-clinger",
+   "open-ocean-hermit-crab",
+   "oystercatcher",
+   "purple-sea-urchin",
+   "robin-redbreast",
+   "rock-pool-starfish",
+   "sea-turtle-elder",
+   "tide-pool-crab"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 12000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:2-1",
+   "label": "vs 2-1 skirmish's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:2-2",
+   "label": "vs 2-2 skirmish's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:2-3",
+   "label": "vs 2-3 skirmish's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:2-4",
+   "label": "vs 2-4 skirmish's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:2-5",
+   "label": "vs 2-5 elite's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 2-1's field",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|ref:road3",
+   "label": "vs reference deck (Map 3) under 2-2's field",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+   "weight": 0.125
+  }
+ ],
+ "focuses": [
+  {
+   "id": "economy",
+   "label": "economy (resource makers)",
+   "cards": [
+    "driftwood-crab",
+    "gull-thief"
+   ],
+   "need": 6
+  },
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "conch-herald",
+    "driftwood-crab",
+    "grey-seal-bull",
+    "oystercatcher",
+    "sea-turtle-elder"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "anvil-thrush",
+    "bee-forager",
+    "bramble-sprout",
+    "burrow-rabbit",
+    "collector-urchin",
+    "conch-crawler",
+    "duck-paddler",
+    "duckling",
+    "fiddler-crab-swarm",
+    "fleetfootd",
+    "garden-snail",
+    "gull-thief",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "limpet-clinger",
+    "meadow-frog",
+    "open-ocean-hermit-crab",
+    "pond-duck",
+    "purple-sea-urchin",
+    "river-carp",
+    "robin-redbreast",
+    "rock-pool-starfish",
+    "terrier-pup",
+    "tide-pool-crab"
+   ],
+   "need": 14
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "economy",
+   "steps": 11,
+   "moves": 4,
+   "games": 3008,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "big",
+   "steps": 12,
+   "moves": 8,
+   "games": 3248,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "swarm",
+   "steps": 12,
+   "moves": 7,
+   "games": 3248,
+   "apartFromEarlier": 10
+  },
+  {
+   "focus": "open",
+   "steps": 11,
+   "moves": 5,
+   "games": 3008,
+   "apartFromEarlier": 13
+  }
+ ],
+ "apart": 6,
+ "seconds": 272,
+ "games": 13024,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.4)",
+    "tide x20",
+    "armor x9"
+   ],
+   "deck": {
+    "collector-urchin": 2,
+    "conch-herald": 4,
+    "fleetfootd": 3,
+    "grey-seal-bull": 4,
+    "open-ocean-hermit-crab": 3,
+    "rock-pool-starfish": 4
+   },
+   "cards": [
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "grey-seal-bull",
+     "name": "Grey Seal",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "open-ocean-hermit-crab",
+     "name": "Hermit Crab",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "collector-urchin",
+     "name": "Collector Urchin",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.7604,
+   "ci": [
+    0.7143,
+    0.8065
+   ],
+   "avgLumber": 0.4,
+   "avgWait": 0.9,
+   "curve": {
+    "0": 12,
+    "1": 8
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 20
+    },
+    {
+     "f": "armor",
+     "n": 9
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:2-1",
+     "label": "vs 2-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-2",
+     "label": "vs 2-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-3",
+     "label": "vs 2-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-4",
+     "label": "vs 2-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-5",
+     "label": "vs 2-5 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-1's field",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+     "p": 0.2917,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "swarm (16 copies at 0 Lumber)",
+    "tide x15",
+    "armor x9"
+   ],
+   "deck": {
+    "conch-herald": 3,
+    "driftwood-crab": 1,
+    "duckling": 4,
+    "fleetfootd": 4,
+    "limpet-clinger": 4,
+    "tide-pool-crab": 4
+   },
+   "cards": [
+    {
+     "id": "duckling",
+     "name": "Duckling",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "limpet-clinger",
+     "name": "Limpet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "tide-pool-crab",
+     "name": "Tide Pool Crab",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "copies": 1,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7188,
+   "ci": [
+    0.6663,
+    0.7712
+   ],
+   "avgLumber": 0.2,
+   "avgWait": 0.2,
+   "curve": {
+    "0": 16,
+    "1": 4
+   },
+   "resourceMakers": 1,
+   "families": [
+    {
+     "f": "tide",
+     "n": 15
+    },
+    {
+     "f": "armor",
+     "n": 9
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:2-1",
+     "label": "vs 2-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-2",
+     "label": "vs 2-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-3",
+     "label": "vs 2-3 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-4",
+     "label": "vs 2-4 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-5",
+     "label": "vs 2-5 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+     "p": 0.4167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (16 copies at 0 Lumber)",
+    "tide x19",
+    "armor x7"
+   ],
+   "deck": {
+    "collector-urchin": 3,
+    "conch-herald": 4,
+    "hedgehog-scout": 1,
+    "meadow-frog": 4,
+    "rock-pool-starfish": 4,
+    "tide-pool-crab": 4
+   },
+   "cards": [
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "meadow-frog",
+     "name": "Meadow Frog",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "tide-pool-crab",
+     "name": "Tide Pool Crab",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "collector-urchin",
+     "name": "Collector Urchin",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "copies": 1,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.6771,
+   "ci": [
+    0.6226,
+    0.7316
+   ],
+   "avgLumber": 0.2,
+   "avgWait": 0.55,
+   "curve": {
+    "0": 16,
+    "1": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 19
+    },
+    {
+     "f": "armor",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:2-1",
+     "label": "vs 2-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-2",
+     "label": "vs 2-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-3",
+     "label": "vs 2-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-4",
+     "label": "vs 2-4 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-5",
+     "label": "vs 2-5 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-1's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+     "p": 0.25,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 13
+  },
+  {
+   "focus": "economy",
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.4)",
+    "economy (8 resource makers)",
+    "tide x12",
+    "flying x8"
+   ],
+   "deck": {
+    "collector-urchin": 2,
+    "driftwood-crab": 4,
+    "fleetfootd": 4,
+    "gull-thief": 4,
+    "oystercatcher": 4,
+    "rock-pool-starfish": 2
+   },
+   "cards": [
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "gull-thief",
+     "name": "Herring Gull",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "oystercatcher",
+     "name": "Oystercatcher",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "collector-urchin",
+     "name": "Collector Urchin",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.6354,
+   "ci": [
+    0.5767,
+    0.6941
+   ],
+   "avgLumber": 0.4,
+   "avgWait": 0.6,
+   "curve": {
+    "0": 12,
+    "1": 8
+   },
+   "resourceMakers": 8,
+   "families": [
+    {
+     "f": "tide",
+     "n": 12
+    },
+    {
+     "f": "flying",
+     "n": 8
+    },
+    {
+     "f": "armor",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:2-1",
+     "label": "vs 2-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-2",
+     "label": "vs 2-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-3",
+     "label": "vs 2-3 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-4",
+     "label": "vs 2-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-5",
+     "label": "vs 2-5 elite's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road3",
+     "label": "vs reference deck (Map 3) under 2-2's field",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-3's field",
+     "p": 0.2083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 15
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mb --pool anvil-thrush,bee-forager,bramble-sprout,burrow-rabbit,collector-urchin,conch-crawler,conch-herald,driftwood-crab,duck-paddler,duckling,fiddler-crab-swarm,fleetfootd,garden-snail,grey-seal-bull,gull-thief,hedgehog-scout,hedgerow-shrew,limpet-clinger,meadow-frog,open-ocean-hermit-crab,oystercatcher,pond-duck,purple-sea-urchin,river-carp,robin-redbreast,rock-pool-starfish,sea-turtle-elder,terrier-pup,tide-pool-crab --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor anvil-thrush,collector-urchin,conch-crawler,conch-herald,driftwood-crab,duck-paddler,fiddler-crab-swarm,gull-thief,hedgerow-shrew,limpet-clinger,open-ocean-hermit-crab,oystercatcher,purple-sea-urchin,robin-redbreast,rock-pool-starfish,sea-turtle-elder,tide-pool-crab --anchor-min 10 --level 1 --mode map-true"
+}
