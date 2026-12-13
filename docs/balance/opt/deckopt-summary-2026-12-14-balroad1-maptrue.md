@@ -1416,3 +1416,72 @@ Excluded: a later fight's leader 2; a later fight's showcased card 2; a map's SP
 | ref:road18 @ 14-A-2: aiGuardLethal, field rain, phase cycle, tangledRoots, tangledRootsAs lianas, terrain Old Woods T1, woods | 35.9% | 60.9% | -25 [-41.8, -8.2] |
 | ref:expected @ 14-A-3: aiGuardLethal, field rain, phase cycle, terrain Old Woods T1, woods | 81.3% | 87.5% | -6.2 [-18.8, 6.3] |
 
+## Map 19: The Singing Dunes (`md`), your level 1
+
+- Throughput: 29434 games in 499.2 s = **59 games/s** (2 workers). Search: ga, budget 16000 games (13396 map cards, 2 generations, 2 restarts; 6902 with the candidates). Reproduce: `node tools/opt/deckopt.js --map md --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true`
+- Pool: 316 cards (20 map cards + 296 owned by then); phase 2 318 (+2 candidates).
+- Mode: **map-true**, rarity cap **veryrare** (the highest of the map's fights); submaps open by then: none. Left out: a faction card (PRO3: left out of PRO pools; --faction keeps them) 4 (nectar-vintner, otter-centurion, otter-ferryman, otter-netmender); first obtainable after this map 69 (alley-cat, alpine-marmot, alpine-salamander, alpine-swift, anaconda-coil, apollo-butterfly, ...); over the map's rarity cap (veryrare) 1 (lyrebird-mimic).
+
+Phase 2 candidates: **2** (score >= 1, lowered from 3 to reach 2). Map: biome desert-glass (kin pale-desert), terrain types -, field aiGuardLethal, boon, field, glassStorm, heatLevel, phase:cycle, quicksand, sandstorm, weatherMap, wind, windfall, unit types Ants 2, Arachnid 3, Bird 4, Desert 12, Felid 2, Field 2, Insect 5, Reptile 3, Rodent 2, Village 2, skill families armor 2, guard 4, poison 2, ranged 3, spite 2, strike-first 7.
+
+| Card | rarity | obtainable | score | why |
+|---|---|---|---|---|
+| Moon Jerboa | uncommon | Map 19 | 4 | biome desert-glass; type Desert (12 map cards); type Rodent (2 map cards) |
+| Rabid Jackal | uncommon | Map 19 | 2 | animal group jackal (like Golden Jackal); poison skills (2 map cards) |
+
+Excluded: a later fight's leader 2; map rule: a SPECIAL-tier card, not on the map's list (PROLIST-1, owner 2026-11-22) 1; map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them) 73; map rule: first obtainable after this map 120; map rule: not obtainable (not in the progression plan or an earlier map's cards) 385; map rule: over the map's rarity cap (veryrare) 66; plan bucket materia 6; plan bucket nest 7; plan bucket raid 4; plan bucket smith 1; plan bucket unsorted 11.
+
+- **Optimum (map cards)**: score 74.5% [72.2%, 76.8%], mirror 81.9%, road 52.5%: 4x Golden Jackal, 3x Chuckwalla Waterbearer, 3x Millipede (owned), 3x Wolf Spider (owned), 2x Common Kestrel, 2x Sand Cat, 2x Cheetah, 1x Antlion
+- With the candidates: no deck beat the map-card optimum.
+- Best candidate swaps into the map-card optimum: Moon Jerboa x3 -6.3; Rabid Jackal x3 -7.1
+
+**Distinct optima** (at least 6 copies apart, within 10 points of the best, from 11 decks the searches ended on): 3
+
+0. 74.5% [72.2%, 76.8%], 0 copies from the optimum: 4x Golden Jackal, 3x Chuckwalla Waterbearer, 3x Millipede (owned), 3x Wolf Spider (owned), 2x Common Kestrel, 2x Sand Cat, 2x Cheetah, 1x Antlion
+1. 74.2% [71.9%, 76.4%], 6 copies from the optimum: 3x Antlion, 3x Chuckwalla Waterbearer, 3x Wolf Spider (owned), 2x Scorpion, 2x Common Kestrel, 2x Great Crested Grebe (owned), 2x Sand Cat, 2x Cheetah, 1x Millipede (owned)
+2. 72% [69.7%, 74.3%], 6 copies from the optimum: 4x Golden Jackal, 4x Millipede (owned), 3x Wolf Spider (owned), 2x Common Kestrel, 2x Cheetah, 1x Cone Snail (owned), 1x Tomcat (owned), 1x Hercules Beetle (owned), 1x Monarch Butterfly (owned), 1x Common Carp (owned)
+
+| row vs column (fair h2h, the map's fields) | 0 | 1 | 2 |
+|---|---|---|---|
+| 0 | - | 48.2% (-12) | 53.6% (+25) |
+| 1 | 51.8% (+12) | - | 50% (+0) |
+| 2 | 46.4% (-25) | 50% (+0) | - |
+
+- **Fight decks vs the optimum:** Elo gap median 273 (163 to 597); as your deck they score 18.1 to 38.7 points below the optimum.
+
+| Opponent deck | fair h2h of the optimum | Elo gap | its own score as your deck | pts below optimum | road target |
+|---|---|---|---|---|---|
+| 18-1 skirmish's deck | 96.9% [89.3%-99.1%] | 597 [369, 824] | 41.4% | 31.3 ±4.5 | 90% |
+| 18-2 skirmish's deck | 71.9% [59.9%-81.4%] | 163 [69, 257] | 40% | 34.8 ±4.5 | 84% |
+| 18-3 skirmish's deck | 85.9% [75.4%-92.4%] | 314 [194, 434] | 55.5% | 18.1 ±4.4 | 78% |
+| 18-4 skirmish's deck | 81.3% [70%-88.9%] | 255 [147, 362] | 48.2% | 25.8 ±4.6 | 72% |
+| 18-5 elite's deck | 82.8% [71.8%-90.1%] | 273 [162, 384] | 35.2% | 38.7 ±4.6 | 66% |
+| 18-6 elite's deck | 84.4% [73.6%-91.3%] | 293 [178, 408] | 50.6% | 23.1 ±4.7 | 60% |
+| 18-7 miniboss's deck | 78.1% [66.6%-86.5%] | 221 [120, 323] | 48% | 26.2 ±4.7 | 40% |
+| reference starter deck under 18-1's field | 100% [94.3%-100%] | ≥842 [489, ∞] | 13.5% | 59 ±4 | - |
+| reference deck (Map 19) under 18-2's field | 37.5% [26.7%-49.7%] | -89 [-176, -2] | 71% | 6.5 ±4.4 | - |
+| expected player deck (expectedPlayerDeck) under 18-3's field | 100% [94.3%-100%] | ≥842 [489, ∞] | 14.4% | 58.1 ±3.7 | - |
+
+| Fight (as the game builds it) | optimum wins | road-curve target |
+|---|---|---|
+| 18-1 skirmish | 82.8% [71.8%-90.1%] | 90% |
+| 18-2 skirmish | 48.4% [36.6%-60.4%] | 84% |
+| 18-3 skirmish | 57.8% [45.6%-69.1%] | 78% |
+| 18-4 skirmish | 45.3% [33.7%-57.4%] | 72% |
+| 18-5 elite | 56.3% [44.1%-67.7%] | 66% |
+| 18-6 elite | 60.9% [48.7%-71.9%] | 60% |
+| 18-7 miniboss | 15.6% [8.7%-26.4%] | 40% |
+
+| Field (fight) | optimum with field | without | impact |
+|---|---|---|---|
+| fight:18-1 @ 18-1: aiGuardLethal, phase cycle, sandstorm, weatherMap, wind windy, windfall | 96.9% | 73.4% | +23.4 [11.8, 35.1] |
+| fight:18-2 @ 18-2: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, quicksand 2, weatherMap, wind windy, windfall | 71.9% | 85.9% | -14.1 [-28, -0.1] |
+| fight:18-3 @ 18-3: aiGuardLethal, phase cycle, quicksand 2, sandstorm, weatherMap, wind windy, windfall | 85.9% | 53.1% | +32.8 [17.9, 47.7] |
+| fight:18-4 @ 18-4: aiGuardLethal, boon sandVeil, field heatwave, heatLevel 1, phase cycle, sandstorm, weatherMap, wind windy, windfall | 81.3% | 84.4% | -3.1 [-16.2, 9.9] |
+| fight:18-5 @ 18-5: aiGuardLethal, glassStorm, phase cycle, quicksand 2, weatherMap, wind windy, windfall | 82.8% | 95.3% | -12.5 [-23.1, -1.9] |
+| fight:18-6 @ 18-6: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, sandstorm, weatherMap, wind windy, windfall | 84.4% | 70.3% | +14.1 [-0.2, 28.4] |
+| fight:18-7 @ 18-7: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, quicksand 3, sandstorm, weatherMap, wind windy, windfall | 78.1% | 81.3% | -3.1 [-17.1, 10.8] |
+| ref:starter @ 18-1: aiGuardLethal, phase cycle, sandstorm, weatherMap, wind windy, windfall | 100% | 42.2% | +57.8 [45.7, 69.9] |
+| ref:road19 @ 18-2: aiGuardLethal, field heatwave, heatLevel 1, phase cycle, quicksand 2, weatherMap, wind windy, windfall | 37.5% | 12.5% | +25 [10.6, 39.4] |
+| ref:expected @ 18-3: aiGuardLethal, phase cycle, quicksand 2, sandstorm, weatherMap, wind windy, windfall | 100% | 46.9% | +53.1 [40.9, 65.4] |
+
