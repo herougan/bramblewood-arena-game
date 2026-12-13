@@ -129,7 +129,8 @@
   // carries the survivors already (tools/skaud1/apply.js); the engine still knows the old keys, so a test def written with one still runs.
   const sn = (v, d)=> v === true || v == null ? d : (typeof v === 'object' && !Array.isArray(v) ? sn(v.v, d) : (Number(v) || d));
   const trg = (on, act)=> ({triggers: [Object.assign({on}, act)]});
-  const DROP = ('poisonous crit blind silence stymie majesty scatterbrained drunk nightblind cower bolster shieldwall unfortify spellward mach ' +
+  // SKNEW2 (2026-12-13, decision SKMAP2-1 a): Blind is a listed skill again (Blind N: its hits Blind the target N rounds), so it left the drop list
+  const DROP = ('poisonous crit silence stymie majesty scatterbrained drunk nightblind cower bolster shieldwall unfortify spellward mach ' +
     'atheist antiAirOnly hydra immortal corpsefeeder retribution harvest glean lumberFeast creative arson sabotage mulligan satiety shedding spotter ' +
     'skitter converge formation sociable isolation banana doubleTime spoils stench pearlBed onReadyGold drought frost salt season bedrock forged ' +
     'almanac riled scarcity fullHand lean foeFullHand foeLean foeScarcity grantSkill venomous bloom bloomWhen swimmer swimmerGrant hiveMind ' +

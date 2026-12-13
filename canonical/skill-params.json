@@ -1462,6 +1462,32 @@
    "stat": null,
    "ability": null,
    "about": "SKNEW1 (2026-12-12, decision SKMAP1-1 a): Blast N, Bolt's area form. Every 2nd round it is Ready, its bolt hits the target (the enemy facing it, else the nearest) and both units beside it, each with its Bolt kind's rule: the plain key is Ice Blast; type fire / water / poison / shock = Fire / Water / Poison / Electric Blast."
+  },
+  "sweep": {
+   "params": {},
+   "kinds": {
+    "form": {
+     "wide": "sweepWide"
+    }
+   },
+   "default": "Cleave 1: its swing also hits the enemy units on the target's left and right for 1",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "Cleave N (key sweep; renamed from Sweep 2026-10-13, key kept). SKNEW2 (2026-12-13, decision SKMAP2-1 a, the owner's Maps 0-40 table: \"Cleave + Sweep\" on Map 13): form wide = Sweep N (key sweepWide), its swing also deals N (default 1) to every other enemy in the target's row."
+  },
+  "excavate": {
+   "params": {},
+   "kinds": {
+    "kind": {
+     "raise": "unearth"
+    }
+   },
+   "default": "Excavate 1: when played, draw a Fossil card from your deck (if none, a random card from your discard)",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "SKNEW2 (2026-12-13, decision SKMAP2-1 a, the owner's Maps 0-40 table: Fossil and Excavate on Map 31): Excavate N, when played, N digs: a Fossil card (card tag \"Fossil\") from your deck, else a random card from your discard. kind raise = Unearth N (key unearth): MAPORDER1-E's Excavate, N graveyard creatures come back as Fossils (half stats, no skills, Wait 1, tokens)."
   }
  },
  "_aboutKinds": "ENG39 (2026-11-09, owner decision DES2-3 a): a family may list kinds, its named versions: {\"<selector>\": {\"<value>\": \"<old key>\"}}. On a card the old skill is written as the family key with the selector, e.g. \"daunt\": {\"v\": 1, \"lasts\": \"lasting\"} (was \"weaken\": 1), \"carnage\": {\"v\": 5, \"who\": \"any\"} (was \"requiem\": 5); a kind that is itself a family keeps its parts (\"arrow\": {\"v\": 3, \"swings\": \"never\", \"style\": \"drop\"}). A kind named by two selectors at once is listed in \"kindSets\": [{\"match\": {\"type\": \"fire\", \"form\": \"bolt\"}, \"key\": \"fireBolt\"}]. Expanding gives back the old key, so its rule and its price are unchanged; old keys still read. A card that holds two versions of one family keeps the second as its old key."

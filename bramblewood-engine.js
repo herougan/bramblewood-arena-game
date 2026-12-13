@@ -2908,6 +2908,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(ok('toxin')) w2OnHit(att, ad, t, dmg, side, tSide, events, aStat); // Toxin, Weaken, Bulldoze, Tangleweed, Strangle
     if(ok('web') && e.web && alive()) webUnit(att, t, numN(e.web, S17_DEF.web), side, tSide, events);
     if(ok('brittle') && e.brittleHit && alive()) brittleUnit(att, t, numN(e.brittleHit, 1), side, tSide, events); // SKNEW1 (2026-12-12, TOKSK1): Embrittle {when: hit}
+    if(ok('wet') && e.wet && alive()) sknew2Wet(att, t, side, tSide, events); // SKNEW2 (2026-12-13): Wet
     if(ok('wither') && e.wither && alive()) applyWither(attPid, att, t, numN(e.wither, 1), sideOf, events);
     if(ok('wound') && e.wound && alive()) applyWound(attPid, att, t, numN(e.wound, 1), sideOf, events);
     ['freeze', 'sleep', 'paralyze', 'stunOnHit', 'blind', 'tipsy', 'confuse', 'shock', 'stagger'].forEach(k=>{ if(ok(k) && e[k] && alive()) rollStatusOnHit(k === 'confuse' ? 'confuse' : k, e[k], t, side, att, sideOf, tPid, events); });
@@ -4773,6 +4774,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let duration = (typeof cfg==='object') ? Math.max(1, Number(cfg.duration)||1) : 1;
     // Stun N (2026-10-16, user: "Stun N: 1/3 chance to Stun a card for N turns - Default 1."): a 1 in 3 chance for N rounds.
     if(kind==='stunOnHit'){ chance = 100/3; duration = stunRoundsOf(cfg); }
+    if(kind==='blind' && typeof cfg !== 'object'){ chance = 100; duration = Math.max(1, numN(cfg, 1)); } // SKNEW2 (2026-12-13, SKMAP2-1 a): Blind N, a sure Blind for N rounds (the old {chance, duration} Blinding still rolls)
     // ENG36 (2026-11-08): Resist -50 points, Weakness +50, Immune never (a unit with no such entry rolls exactly as before)
     let eng36Rolled = false;
     { const sk = ENG36_HIT_KEY[kind], rel = sk && chance > 0 ? eng36Rel(defCard, sk) : null;
@@ -5036,17 +5038,18 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && events) events.push({type:'statusFx', kind:'spite', side:sideOf(victimOwnerId), attDefId:victim.defId, attUid:victim.uid, targetSide:sideOf(otherId(victimOwnerId)), targetDefId:src.defId, targetUid:src.uid, amount:d});
     if(src.hp <= 0 && killCredit){ killCredit[src.uid] = killCredit[src.uid] || new Set(); killCredit[src.uid].add(statKey(sideOf(victimOwnerId), victim.defId)); }
   }
-  // Counterattack: when a ready Counterattack unit is hit by an enemy unit and survives, it strikes the enemy unit in front
-  // of it once (its Attack, through the normal damage pipeline). A counterattack never sets off another counterattack.
-  function counterStrike(players, sideOf, ownerId, card, stats, events, killCredit){
+  // Counterattack: when a ready Counterattack unit is hit by an enemy unit's melee swing and survives, it strikes the attacker back once (its
+  // Attack, through the normal damage pipeline), once a round. A counterattack never sets off another counterattack.
+  // SKNEW2 (2026-12-13, decision SKMAP2-1 a: "the first time each round it is hit by a melee swing, it strikes the attacker back"): once a round
+  // (card.counterRound), at the attacker, melee swings only (the caller passes the attacker for a melee swing, null for a ranged one). Was: every
+  // hit, at the unit facing it (TS 2026-10-19: in a raid, the closest enemy in its column). SKN1's hold rule (counterHolds) is unchanged.
+  function counterStrike(players, sideOf, ownerId, card, stats, events, killCredit, attacker){
     const cd = CARD_DEFS[card.defId];
     if(!cd || !cd.effects || !cd.effects.counterattack || card.hp <= 0 || card.wait > 0 || card.stunned || card.frozen > 0 || dozing(card)) return;
-    let opp = opposingCardOf(players, ownerId, card);
-    // 2026-10-19 (package TS): in a raid (RESERVE_ACTS) it strikes the closest enemy in its column, any row (rowTargetAt, the rule every
-    // row's swing follows since RX), so a counter from the middle or back row, or at a striker there, isn't lost.
-    if((!opp || !opp.card || opp.card.hp <= 0) && RESERVE_ACTS && slotMode){ const rt = rowTargetAt(players[otherId(ownerId)], card.slot); opp = rt ? {card: rt.card} : null; }
-    if(!opp || !opp.card || opp.card.hp <= 0) return;
+    if(!attacker || attacker.gap || !(attacker.hp > 0) || inRitual(attacker) || card.counterRound === combatNo) return;
+    let opp = {card: attacker};
     const amt = effAtk(card); if(!(amt > 0)) return;
+    card.counterRound = combatNo;
     if(confusedFumbles(card, sideOf(ownerId), events, 'counter')) return; // Confused (2026-10-19, package FZ): the counter fumbles 1 in 2
     // ENG9 (2026-10-26, owner on EN8-1: "Counter-attack CAN be redirected however."): the counter is a plain strike, so a Guardian beside
     // the unit it strikes may step in (redirectToGuardian: Ready, not Bound, never for a Thorns unit). Thorns itself is still never redirected.
@@ -6736,6 +6739,37 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function isGorgeDef(d){ return !!(d && d.effects && d.effects.gorge && !d.cardType && !d.field); }
   function noPlayDef(d){ return isTinyDef(d) || isGorgeDef(d); }
   // ==== end of Package SKNEW1 helpers ====
+  // ==== Package SKNEW2 (2026-12-13, decision SKMAP2-1 a: the owner's Maps 0-40 table, docs/design/skmap2-2026-12-13.md on batch-1023e) ====
+  //   Wet            its landed melee hits leave the target Wet (the water hit's soak, ENG20 / SKILLS3-7: shock +1 and the Wet chain; a fire hit dries it
+  //                  and lights no Burn; Burn on it goes out). Not on a castle, a Relict, or a unit Immune to Soak (Resist: 1 in 2).
+  //   Sweep N        Cleave {form: wide} (key sweepWide): its swing also deals N (default 1) to every other enemy in the target's row (the combat loop, beside Cleave).
+  //   Excavate N     when played: draws a Fossil card (card tag "Fossil") from your deck, else a random card from your discard (graveyard), N times.
+  //                  MAPORDER1-E's rule (N graveyard creatures back as Fossil tokens) is its kind {kind: raise}, key unearth (Unearth N).
+  //   Counterattack  once a round, a melee swing it survives: it strikes the attacker back (counterStrike; was every hit, at the unit facing it).
+  //   Blind N        (key blind, back from SKAUD1's drop) its hits Blind the target N rounds, always (rollStatusOnHit); the old {chance, duration} form still rolls.
+  function isFossilDef(d){ return !!(d && Array.isArray(d.tags) && d.tags.some(t=> /^fossil$/i.test(String(t)))); }
+  function sknew2Wet(att, t, side, tSide, events){
+    if(!att || !t || !(t.hp > 0) || t.kind === 'hq' || t.gap || t.cageOf || relictOf(t) || t.water > 0 || !eng36Lands(t, 'soak')) return false;
+    const ev = (kind, amount, extra)=>{ if(recordEvents && events) events.push(Object.assign({type:'statusFx', kind, side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount, wetSkill:true}, extra || {})); };
+    if(t.burn > 0){ t.burn = 0; ev('en20Douse', 1); } t.water = 1; ev('en20Soak', 1, {total: 1}); return true; }
+  // Excavate: one dig a count. A Fossil in the deck (at random among them) comes to the hand (a full hand: it is burnt for 1 Lumber, as an overdraw);
+  // none: a random card of the discard (graveyard) comes back to the hand (a full hand: it stays). Events draw {excavate: 'deck' | 'grave'} and
+  // statusFx 'excavate' {from, drewDefId} on the digger (none found: from 'none').
+  function sknew2Excavate(players, sideOf, pid, src, n, stats, events){
+    const pl = players[pid], side = sideOf(pid); if(!pl || !src) return 0; let got = 0;
+    const fx = (from, defId)=>{ if(recordEvents && events) events.push({type:'statusFx', kind:'excavate', side, attDefId:src.defId, attUid:src.uid, targetSide:side, targetDefId:src.defId, targetUid:src.uid, from, drewDefId:defId || undefined}); };
+    for(let k = 0; k < n; k++){
+      const fos = (pl.deck || []).map((id, i)=> ({id, i})).filter(x=> isFossilDef(CARD_DEFS[x.id]));
+      if(fos.length){ const p = eng38Pick(fos); pl.deck.splice(p.i, 1); fx('deck', p.id);
+        if(pl.hand.length >= MAX_HAND){ pl.graveyard.push({defId:p.id}); pl.lumber += 1; if(recordEvents && events) events.push({type:'overdraw', side, defId:p.id, lumber:1, excavate:'deck'}); got++; continue; }
+        const hc = {uid:uidCounter++, defId:p.id}; pl.hand.push(hc); ensureStat(stats || {}, side, p.id).drawn++; got++;
+        if(recordEvents && events) events.push({type:'draw', side, defId:p.id, uid:hc.uid, excavate:'deck'}); continue; }
+      if(!(pl.graveyard || []).length || pl.hand.length >= MAX_HAND){ fx('none'); break; }
+      const i = Math.floor(rnd() * pl.graveyard.length), g = pl.graveyard.splice(i, 1)[0]; fx('grave', g.defId);
+      const hc = {uid:uidCounter++, defId:g.defId}; pl.hand.push(hc); ensureStat(stats || {}, side, g.defId).drawn++; got++;
+      if(recordEvents && events) events.push({type:'draw', side, defId:g.defId, uid:hc.uid, excavate:'grave'}); }
+    return got; }
+  // ==== end of Package SKNEW2 helpers ====
   const sk1HasHook = (c, hook)=> !!(c && trigsOf(CARD_DEFS[c.defId]).some(t=> t.on === hook));
   // On Hit: a landed melee hit, after its own Poison (the old Expose passive's place). While these run, the hit has already landed:
   // the status skips its own dodge roll, the caster's skill Bleed tick and the target's On Attacked (the hit gave those already).
@@ -7065,9 +7099,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const EN8_DEF = {stonecutterN:1, stonecutterEvery:2, prospectorN:1, fellingN:1, pearlBedN:1, pearlN:1 /* ENG19 */, salvageN:1, salvageMult:2, scavengeN:1, coppiceN:1, driftwoodN:1, windfallLumber:1};
   let en8TrigMemo = null;
   function en8Trigs(e, list, def){
-    if(!e || !(e.stonecutter || e.prospector || e.felling || e.midas || e.pearlBed || e.pearl || e.stockpile || e.revive || e.excavate || e.delivery || e.tribeDelivery)) return list;
+    if(!e || !(e.stonecutter || e.prospector || e.felling || e.midas || e.pearlBed || e.pearl || e.stockpile || e.revive || e.excavate || e.unearth /* SKNEW2 */ || e.delivery || e.tribeDelivery)) return list;
     const waits = !!(def && Number(def.wait) > 0); // Pearl (ENG19; Pearl Bed before): a Wait 0 card is Ready as it lands (the engine fires no On Ready for it), so it pays On Play
-    if(!en8TrigMemo) en8TrigMemo = new WeakMap(); const key = [e.stonecutter, e.prospector, e.felling, e.pearlBed, e.pearl, e.stockpile, e.revive, e.excavate, waits, e.delivery, e.deliveryRes, e.midas, e.tribeDelivery, e.tribeDeliveryRes].join('|'), m = en8TrigMemo.get(e);
+    if(!en8TrigMemo) en8TrigMemo = new WeakMap(); const key = [e.stonecutter, e.prospector, e.felling, e.pearlBed, e.pearl, e.stockpile, e.revive, e.excavate, e.unearth, waits, e.delivery, e.deliveryRes, e.midas, e.tribeDelivery, e.tribeDeliveryRes].join('|'), m = en8TrigMemo.get(e);
     if(m && m.src === list && m.key === key) return m.out;
     const out = list.slice(), N = (k, d)=> numN(e[k], d);
     if(e.stonecutter) out.push({on:'perTurn', do:'gain', resource:'stone', amount:N('stonecutter', EN8_DEF.stonecutterN), every:EN8_DEF.stonecutterEvery, keyword:'stonecutter'});
@@ -7086,7 +7120,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Stockpile N (ENG9, 2026-10-26, owner EN6-6: "On ready ... is a classic. We need a named skill for this"): On Ready, gain N Lumber, once
     // (its first upkeep Ready; a Wait 0 unit's first upkeep since ENG9). Then it leaves the card (spendOnReady). Name: call ENG9-2.
     if(e.revive) out.push({on:'onSpawn', do:'revive', count:N('revive', 1), keyword:'revive'}); // Revive N (ENG9): On Play, the action (reviveFromGrave)
-    if(e.excavate) out.push({on:'onSpawn', do:'revive', count:N('excavate', 1), fossil:true, keyword:'excavate'}); // Excavate N (MAPORDER1-E): Revive's Fossil kind
+    // SKNEW2 (2026-12-13, decision SKMAP2-1 a): Excavate N draws a Fossil card (sknew2Excavate); MAPORDER1-E's rule (Revive's Fossil kind) is Unearth N, its kind {kind: raise}
+    if(e.excavate) out.push({on:'onSpawn', do:'excavate', count:N('excavate', 1), keyword:'excavate'});
+    if(e.unearth) out.push({on:'onSpawn', do:'revive', count:N('unearth', 1), fossil:true, keyword:'unearth'});
     if(e.stockpile) out.push({on:'onReady', do:'gain', resource:'lumber', amount:N('stockpile', 1), keyword:'stockpile'});
     // Delivery {X} (ENG22, 2026-11-03, owner DESIGN1-6: "Maybe call it Delivery {}, like Stockpile {}. Advanced versions (rarely used) of the
     // skill would go past the default of lumber and maybe be like stone or pearls. E.g. Delivery {Pearl x1}."): the one keyword for "a
@@ -8870,7 +8906,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           break;
         }
         case 'drawCard': draw(pl, t.count||1, mySide, stats, events); break;
-        case 'revive': reviveFromGrave(players, sideOf, playerId, boardCard, Math.max(1, Math.round(Number(t.count || t.amount) || 1)), stats, events, !!t.fossil); break; // ENG9 (2026-10-26); t.fossil: Excavate (MAPORDER1-E)
+        case 'revive': reviveFromGrave(players, sideOf, playerId, boardCard, Math.max(1, Math.round(Number(t.count || t.amount) || 1)), stats, events, !!t.fossil); break; // ENG9 (2026-10-26); t.fossil: Unearth (MAPORDER1-E's Excavate; SKNEW2)
+        case 'excavate': sknew2Excavate(players, sideOf, playerId, boardCard, Math.max(1, Math.round(Number(t.count || t.amount) || 1)), stats, events); break; // SKNEW2 (2026-12-13): Excavate N
         // Exile from your graveyard (2026-10-09, the active Exile zone): each card moved gives its owner 1 Echo.
         case 'exileGrave': {
           for(let k=0; k<(t.count||1) && pl.graveyard.length; k++){
@@ -9537,6 +9574,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // Ink about one dodged swing a Ready enemy, up to 3
     if(e.sonar) v += foes.filter(c=>{ const fe = effectsOf(c); return c.smoke > 0 || fe.stealth || fe.shadow; }).length * 0.75 + (field && field.id === 'fog' && !e.flying ? 1 : 0);
     if(e.ink) v += Math.min(3, foes.filter(ready).length) * 0.4;
+    // SKNEW2 (2026-12-13): Wet by the shock its side brings (each Wet target takes +1 from it); Sweep by the enemies beside its target; Excavate by what
+    // it would dig up (a Fossil in the deck, else a discard to take back); Counterattack by the enemies that swing in melee; Blind by the enemy's hardest hitter
+    if(e.wet) v += Math.min(3, mine.filter(c=>{ const ce = effectsOf(c); return CARD_DEFS[c.defId] && (CARD_DEFS[c.defId].dmgType === 'shock' || ce.shockBolt || ce.shockBlast || ce.electricity || ce.chainLightning); }).length) * 0.5;
+    if(e.sweepWide) v += Math.min(4, Math.max(0, foes.length - 1)) * 0.3 * numN(e.sweepWide, 1);
+    if(e.excavate) v += (ai.deck.some(id=> isFossilDef(CARD_DEFS[id])) ? 1 : (ai.graveyard || []).length ? 0.6 : -0.5) * numN(e.excavate, 1);
+    if(e.counterattack) v += Math.min(3, foes.filter(c=> (c.atk || 0) > 0 && !rangedSwingOf(effectsOf(c))).length) * 0.3;
+    if(typeof e.blind === 'number' || e.blind === true) v += Math.min(8, foes.reduce((m, c)=> Math.max(m, c.atk || 0), 0)) * 0.1;
     return v; }
   // Can this board unit swing at whatever faces it this round? (2026-10-18, the smartest CPU's look across the board.)
   function aiCanSwing(c){ return !!c && (c.atk || 0) > 0 && !(c.wait > 0) && !c.chained && !inRitual(c) /* ENG-RC1 */ && !c.stunned && !(c.frozen > 0) && !dozing(c) && !(c.paralyzed > 0) && !c.cageOf; }
@@ -12532,7 +12576,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(!nullHit){
         ichorSplash(players, sideOf, a.enemyId, defCard, a.att, stats, events, killCredit); // Ichor (2026-10-14)
         applySpite(players, sideOf, a.enemyId, defCard, a.att, dmg, stats, events, killCredit);
-        counterStrike(players, sideOf, a.enemyId, defCard, stats, events, killCredit);
+        counterStrike(players, sideOf, a.enemyId, defCard, stats, events, killCredit, eng40MeleeSwing(a.att, attDef) ? a.att : null); // SKNEW2: the attacker, a melee swing only
         }
         // (Reflect's old melee rule, a Reflect% chance to throw a hit's full damage back at the attacker, is gone since 2026-10-17:
         // Reflect bounces shots now, see reflectShotOf.)
@@ -12592,6 +12636,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(e40M) w2OnHit(a.att, attDef, defCard, dmg, mySide, sideOf(a.enemyId), events, aStat); // Venomous, Toxin, Weaken, Bulldoze, Tangleweed, Strangle (2026-10-16)
         if(e40M && attDef.effects && attDef.effects.web && defCard.hp > 0) webUnit(a.att, defCard, numN(attDef.effects.web, S17_DEF.web), mySide, sideOf(a.enemyId), events); // Web N (2026-10-17)
         if(e40M && attDef.effects && attDef.effects.brittleHit && defCard.hp > 0) brittleUnit(a.att, defCard, numN(attDef.effects.brittleHit, 1), mySide, sideOf(a.enemyId), events); /* SKNEW1: {when: hit} */ // Embrittle N (2026-10-19, package GI; DEC20-SKILLS: gives Fragile)
+        if(e40M && attDef.effects && attDef.effects.wet && defCard.hp > 0) sknew2Wet(a.att, defCard, mySide, sideOf(a.enemyId), events); // SKNEW2 (2026-12-13): Wet, its hits leave the target Wet
         if(!nullHit){ wiltOnHit(defCard, sideOf(a.enemyId), events); inkOnHit(defCard, sideOf(a.enemyId), events); } // Wilting (2026-10-16): the unit that was hit; + Ink (ECHO1, 2026-12-12)
         if(attDef.effects && attDef.effects.wave && defCard.hp>0) waveHit(players, sideOf, otherId(a.enemyId), a.att, defCard, events, stats, killCredit); // Wave (2026-10-14): push it a column; 2026-10-18: its crash kills go in this swing's book, swept with the swing
         if(e40M && attDef.effects && attDef.effects.wither && defCard.hp>0) applyWither(otherId(a.enemyId), a.att, defCard, numN(attDef.effects.wither, 1), sideOf, events); // Wither N (2026-10-14)
@@ -12751,6 +12796,23 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         }
       }
       if(sweepN) sweepStrike(cleave[1].col, 'right');
+      // SKNEW2 (2026-12-13, decision SKMAP2-1 a): Sweep N (Cleave {form: wide}, key sweepWide): every other enemy in the target's row takes N (default 1),
+      // each with its own miss and dodge and the melee riders, as Cleave's sides; an empty column is skipped. One statusFx 'sweepWide' on the attacker,
+      // then hit / evaded {sweepWide, quake} (the Earthquake's jolt look: no lunge, no projectile).
+      { const swV = attDef.effects && attDef.effects.sweepWide, swN = swV && target && target.kind === 'card' ? numN(swV, 1) : 0;
+        if(swN > 0){ const rowC = target.reserveRow ? ritualOut(rowColsOf(players[a.enemyId], target.reserveRow)) : liveEnemyCols, tSide = sideOf(a.enemyId);
+          const list = Object.keys(rowC).map(Number).filter(c=> c !== target.col).sort((x, y)=> x - y).map(c=> rowC[c])
+            .filter(en=> en && en.kind === 'card' && en.card && en.card.hp > 0 && !en.card.gap && en.card !== target.card);
+          if(list.length && recordEvents && events) events.push({type:'statusFx', kind:'sweepWide', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:mySide, targetDefId:a.att.defId, targetUid:a.att.uid, amount:swN});
+          const tag = o=> Object.assign(o, {sweepWide:true, quake:true});
+          list.forEach(en=>{ const c = en.card; if(!(c.hp > 0)) return; if(hugeTailOf(c) != null){ if(struck.has(c)) return; struck.add(c); }
+            if(extraHitBlind(c)){ if(recordEvents && events) events.push({type:'blindMiss', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetKind:'sweep', targetUid:c.uid, sweepDir:'wide', sweepWide:true}); return; }
+            if(!combatHitLands(a.att, c, true)){ if(recordEvents && events) events.push(tag({type:'evaded', reason:lastMissReason, side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid})); return; }
+            const r2 = damageCard(c, swN, dmgType, null); aStat.dealt += r2.dmg; ensureStat(stats, tSide, c.defId).taken += r2.dmg;
+            inspMark(a.att); if(recordEvents && events) events.push(tag({type:'hit', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:tSide, targetDefId:c.defId, targetUid:c.uid, mods:dnModsFor(c.uid), dmg:r2.dmg, dmgType, armorBlocked:r2.armorBlocked, armorSoaked:r2.armorSoaked||0}));
+            maybeBreakChain(players, sideOf, a.enemyId, c, stats, events, {kind:'damage', amount:r2.dmg + (r2.armorSoaked||0)});
+            eng34MeleeHit(players, sideOf, otherId(a.enemyId), a.att, c, r2.dmg, events, killCredit, 'sweep', null, {stats, elemental: r2.elementalAmount > 0});
+            if(!killCredit[c.uid]) killCredit[c.uid] = new Set(); killCredit[c.uid].add(statKey(mySide, a.att.defId)); }); } }
       // ENGPREV2 (2026-12-08): the lashes and the path are swingExtras' (the preview's), picked here after the hit as before
       const late = swingExtras(players, a, attDef, aim, liveOwnCols, liveSelf, 'after'), lashes = late.filter(x=> x.why === 'octolash');
       // Octolash (2026-10-15, user: "if something can miss, it can miss when cleaving, forking, pitchforking, etc."): every lash rolls its

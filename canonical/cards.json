@@ -52519,7 +52519,10 @@
       "Cave"
     ],
     "effects": {
-      "excavate": 2
+      "excavate": {
+        "v": 2,
+        "kind": "raise"
+      }
     },
     "levelSkills": {
       "2": {

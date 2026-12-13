@@ -465,7 +465,10 @@
   "emboldenHit": "none",
   "enfeebleHit": "none",
   "brittleHit": "none",
-  "hasteAura": "none"
+  "hasteAura": "none",
+  "wet": "none",
+  "sweepWide": "melee",
+  "unearth": "none"
  },
  "swing": [
   "boomerang",
@@ -546,7 +549,8 @@
   "wound": "melee",
   "crack": "any",
   "enfeebleHit": "melee",
-  "brittleHit": "melee"
+  "brittleHit": "melee",
+  "wet": "melee"
  },
  "against": {
   "armor": "any",
@@ -638,6 +642,9 @@
   "slashBurn": "a burning slot",
   "stealth": "its swing, aimed at the bramble",
   "sweep": "Cleave: its swing's side hits",
+  "sweepWide": "Sweep (SKNEW2, 2026-12-13): Cleave's wide form, its swing's hits on every other enemy in the target's row",
+  "wet": "SKNEW2 (2026-12-13): rides every melee hit (leaves Wet); no hit of its own",
+  "unearth": "SKNEW2 (2026-12-13): MAPORDER1-E's Excavate (Revive's Fossil kind), On Play: no hit of its own",
   "swipe": "rides its swing (steals Lumber)",
   "tornado": "a remote fling on arrival",
   "trap": "a trap laid in a slot",
@@ -651,7 +658,7 @@
   "weaponMaster": "ENG40: its arrow bonus as Fletcher's: arrows only (see fletcher)",
   "wound": "MAPORDER1-E (2026-12-01): rides the melee hit, as Wither",
   "crack": "MAPORDER1-E (2026-12-01): rides every hit and shot (SKILLDIST1: a drop shot carries it); strips Shield before the damage",
-  "excavate": "MAPORDER1-E (2026-12-01): On Play, Revive's Fossil kind: no hit of its own",
+  "excavate": "SKNEW2 (2026-12-13): On Play, draws a Fossil card (else a card from the discard): no hit of its own (MAPORDER1-E's rule is Unearth)",
   "prepare": "PREPARE1 (2026-12-02): On Play, a waiting ally loses Wait: no hit of its own",
   "huge": "HUGE1 (2026-12-02): a body two slots wide: no hit of its own (its swing is the plain lane attack); BLOOM2 (2026-12-12): it also takes the next turn's play",
   "tiny": "BLOOM2 (2026-12-12): playing it uses no play: no hit of its own",
