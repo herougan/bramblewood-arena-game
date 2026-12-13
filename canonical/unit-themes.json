@@ -1322,7 +1322,7 @@
   "units": 967,
   "live": 963,
   "pool": 4,
-  "proposed": 125,
+  "proposed": 126,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
@@ -2684,7 +2684,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbs": 10,
+     "mbs": 14,
      "mrf": 7
     }
    },
@@ -25683,7 +25683,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbs": 14
+     "mbs": 16
     }
    },
    "source": "pack",
@@ -26655,8 +26655,7 @@
    "rarity": "common",
    "biomes": [
     "desert-glass",
-    "savanna",
-    "village-keep"
+    "savanna"
    ],
    "family": "mammal",
    "sub": "Herpestid",
@@ -26665,8 +26664,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 4,
-   "firstMap": 27,
+   "stage": 1,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -26688,13 +26687,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mbs": 10
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "type Desert; type Savanna; fights mostly on village-keep",
+    "biome": "type Desert; type Savanna",
     "family": "species Herpestid",
     "faction": "default"
    }
@@ -31038,7 +31035,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbs": 13,
+     "mbs": 17,
      "mrf": 8
     }
    },
@@ -46872,13 +46869,13 @@
    "animalGroup": "buffalo",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 27,
    "body": {
     "cost": 2,
     "wait": 2,
-    "attack": 6,
+    "attack": 5,
     "health": 16,
     "dmg": "physical",
     "resist": []
@@ -55298,6 +55295,94 @@
     "biome": "Scorpion's ground, later on The Pale Desert (Map 20)",
     "family": "from Scorpion",
     "faction": "from Scorpion"
+   }
+  },
+  {
+   "id": "dire-meerkat-burrower",
+   "name": "Pale Meerkat",
+   "internalName": "Dire Meerkat",
+   "nameProposal": true,
+   "icon": "🐿️",
+   "status": "proposed",
+   "rarity": "uncommon",
+   "biomes": [
+    "desert-glass",
+    "savanna",
+    "pale-desert"
+   ],
+   "family": "mammal",
+   "sub": "Herpestid",
+   "animal": "meerkat",
+   "animalGroup": "mongoose",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 20,
+   "body": {
+    "cost": 2,
+    "wait": 1,
+    "attack": 3,
+    "health": 11,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Desert",
+    "Savanna",
+    "Herpestid"
+   ],
+   "maps": {
+    "home": [
+     "mpd"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "meerkat-burrower",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 1
+    },
+    "N": 25.89,
+    "N2": 116.93,
+    "x1": 20,
+    "x2": 33,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 1,
+     "attack": 3,
+     "health": 13
+    },
+    "baseSkills": [
+     [
+      "keenSense",
+      "sees dark"
+     ]
+    ],
+    "map": "mpd",
+    "mapName": "The Pale Desert",
+    "mapNo": 20
+   },
+   "why": {
+    "biome": "Meerkat's ground, later on The Pale Desert (Map 20)",
+    "family": "from Meerkat",
+    "faction": "from Meerkat"
    }
   },
   {
