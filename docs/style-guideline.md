@@ -319,6 +319,16 @@ Generate at 128×128 (Pro returns four variations) with background removal OFF, 
 with the clearest silhouette and the most distinct story beat, and crop it with
 `art_staging/crop.py`.
 
+## 10. Scene art: three kinds, three cameras (owner 2026-12-14 15:25)
+Owner: "Battlefield background art - kind of see the environment around you. Battlefield art - zoomed in, just looking at the floors, decorated thematically, for creatures to look like they literally are standing on the ground. Map art - High level view - almost like an isometric view." And: the battlefield "should look like Art - 'Grounds' except more 'wide' ... It's not looking from top down, but straight ahead" (today's floors are wrong: they look straight ahead).
+| Kind | Where it shows | Camera | Content | Never |
+|---|---|---|---|---|
+| **Battlefield floor** | under the cards, the central board | looking DOWN at the ground (top-down / steep three-quarter), like art/grounds, but wide (about 2.2:1) | the map's ground, decorated by theme (stones, roots, shells, puddles, flowers) mostly near the edges; a calm open middle the cards stand on | a horizon, sky, an eye-level scene, a road through the middle |
+| **Battlefield background** | the environment around the board, and the screen's overall backdrop + colour grading (e.g. Coral Current's coral and water) | eye level, the place around you | the biome's landscape and landmarks; frames the board; varied structure per map | a road through the middle; the same layout map after map |
+| **Map art** | the conquest map / map cards | high level, almost isometric | the whole place from above with its landmarks, readable at small size; higher resolution than 256x144 | eye-level scenes, a centre road |
+Every map's three pictures share palette and landmarks so they read as one place. Previews with card boxes are separate review items; the art files never carry slots.
+ART30's wide floors (12-14) are eye-level scenes, so they are not floors; The Watchtowers, The Broken Siege, Kelp Forest and The Jungle (owner liked) are candidates for battlefield backgrounds.
+
 ## Before you ship a visual/UX change, verify:
 
 1. Every new color is a token, defined in all three required places (bare `:root`, the
