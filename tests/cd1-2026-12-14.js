@@ -5,6 +5,7 @@
 //   2. the rules of the moment, evaluated from the block: the slam threshold (6+ or a kill, never a blocked blow or a castle hit), the hit-stop's 60-90 ms
 //   3. the built page at 390 px, a real fight board: a 7 blow freezes GSAP, flashes the tile, kicks the field and slams its number; a 4 blow does none of it; a kill does;
 //      at 2x and in Effects style Minimal no freeze; in reduced motion nothing; the felling castle blow freezes, plays at half speed, vignettes, then the hold lets go at 1x
+//   4. moment 2, a boss's entrance (Map 25's Reef Tyrant): the banner wears the map's theme colours, lasts 1.4 s, a tap clears it at once, the tremor lands with it; reduced motion: still, gone on time
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..');
@@ -28,6 +29,11 @@ ok(!/filter\s*:|mix-blend-mode|animation\s*:/.test((T.match(/\.cd1-[a-z]+\{[^}]*
   ok(['slam', 'kill', 'finale'].every(k=> man.includes(`entry('${k}'`)) && (()=>{ try{ new Function(man); return true; }catch(e){ return false; } })(), 'Lab: the three entries (slam, kill, finale); the manifest parses');
   ok(['CD1_SLAM_DMG', 'cd1Calm', 'cd1IsSlam', 'cd1StopMs', 'cd1Slam', 'cd1Flash', 'cd1KickAt', 'cd1Kick', 'cd1Fells', 'cd1Finale', 'cd1Vignette', 'hitStop', 'shakeStrengthForHit', 'dnFitBatch'].every(f=> new RegExp('^' + f + '$', 'm').test(extra)), 'Lab: the functions are copied in (fx-src-extra.txt)'); }
 ok(/package CD1/.test(rd('docs/effects-catalogue.md')) && /`finalBlow`/.test(rd('docs/sfx-cue-sheet.md')) && /Package CD1/.test(rd('docs/CHANGELOG.md')) && /tests\/cd1-2026-12-14\.js/.test(rd('tests/run-all.sh')), 'catalogue, cue sheet, CHANGELOG, run-all.sh');
+{ const bb = A.slice(A.indexOf('// CD1_BOSS:BEGIN'), A.indexOf('// CD1_BOSS:END')), be = A.slice(A.indexOf('function bossEntrance(node, lair){'), A.indexOf('function bossEntrance(node, lair){') + 3000);
+  ok(bb.length > 800 && /const CD1_BOSS_MS = 1400;/.test(bb) && /G\.THEMES\[k\]/.test(bb) && /addEventListener\('pointerdown', skip, true\)/.test(bb), 'boss: the CD1_BOSS block (1.4 s, the map theme, a tap in capture)');
+  ok(/card\.className = 'boss-title' \+ \(lair \? ' is-lair' : ' cd1-bt'\)/.test(be) && /if\(!lair\) card\.style\.cssText = cd1BossTheme\(node\);/.test(be) && /cd1BossLife\(card, lair \? 3500 : CD1_BOSS_MS\)/.test(be) && /duration:\.6, delay:\.16/.test(be), 'boss: bossEntrance wears the theme, lives 1.4 s (the lair 3.5 s), its tremor lands with the band');
+  ok(/animation:bossTitle 1\.4s/.test(T) && /\.boss-title\.cd1-bt\{color:var\(--bt-ink/.test(T) && /\.boss-title\.cd1-bt::after\{[^}]*animation:cd1BtShine \.65s/.test(T) && !/infinite/.test(T.slice(T.indexOf('.boss-title.cd1-bt{'), T.indexOf('@keyframes cd1BtShine'))), 'boss CSS: 1.4 s, the themed band, one shine (no loop)');
+  ok(['CD1_BOSS_MS', 'cd1BossMap', 'cd1BossTheme', 'cd1BossLife'].every(f=> new RegExp('^' + f + '$', 'm').test(rd('tools/effects-lab/fx-src-extra.txt'))), 'Lab: the boss functions are copied in (bossEntrance plays there)'); }
 
 // ---- 2. the rules, evaluated from the block
 const S = {};
@@ -114,6 +120,26 @@ const FELL = `(async()=>{ const m = matchState, me = m.players[1].row.center[0];
     ok(r.ts.length === 1 && r.vignette === 0, `page: at 2x the felling blow plays at speed, no slow motion (${JSON.stringify(r.ts)})`);
     await pg.evaluate(()=>{ matchState.speedMult = 1; });
     await pg.close();
+    // moment 2: Map 25's boss, its versus opener closed by a tap; then the banner
+    const BOSS = (tap)=> `(async()=>{ document.querySelectorAll('.boss-title').forEach(x=> x.remove()); if(matchState) try{ quitMatch && quitMatch(); }catch(e){}
+      switchTab('play'); startConquestMatch('msr', '63-7', {skipEnergyCost:true}); const t0 = performance.now(); while(!document.querySelector('.vs-opener') && performance.now() - t0 < 8000) await new Promise(r=> setTimeout(r, 30));
+      await new Promise(r=> setTimeout(r, 300)); const op = document.querySelector('.vs-opener'); if(op) op.click();
+      let t1 = performance.now(); while(!document.querySelector('.boss-title') && performance.now() - t1 < 4000) await new Promise(r=> setTimeout(r, 10));
+      const b = document.querySelector('.boss-title'); if(!b) return {none: true}; const tIn = performance.now(), bf = document.getElementById('battlefieldEl');
+      const a = b.getAnimations().find(x=> x.animationName === 'bossTitle'), th = FX.G.THEMES[FX.G.themeOf({id:'msr', biome: MAP_BIOME_OF.msr})];
+      const out = {cls: b.className, bta: b.style.getPropertyValue('--bt-a').trim(), want: th && th.a, dur: a ? a.effect.getTiming().duration : null, tremor: typeof gsap !== 'undefined' ? gsap.getTweensOf(bf).length : 0};
+      if(${tap}){ await new Promise(r=> setTimeout(r, 300)); document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); }
+      while(document.querySelector('.boss-title') && performance.now() - tIn < 4000) await new Promise(r=> setTimeout(r, 10));
+      out.life = Math.round(performance.now() - tIn); return out; })()`;
+    { const bp = await b.newPage({viewport: {width: 390, height: 844}}); bp.on('pageerror', e=> errs.push(String(e))); await bp.addInitScript(SKIP); await bp.goto(`http://127.0.0.1:${port}/`);
+      await bp.waitForFunction(()=> typeof startConquestMatch === 'function' && typeof cd1BossLife === 'function' && window.FX && FX.G && FX.G.THEMES, null, {timeout: 120000}); await bp.evaluate(OWNJS);
+      let r = await bp.evaluate(BOSS(false));
+      ok(!r.none && /\bcd1-bt\b/.test(r.cls) && r.bta && r.bta === r.want, `boss: the Reef Tyrant's band wears Storm Reef's theme (${r.bta} = reef ${r.want})`);
+      ok(r.dur === 1400 && r.life >= 1300 && r.life <= 1900, `boss: the banner sweeps in 1.4 s and is gone (${r.dur} ms, gone after ${r.life} ms)`);
+      ok(r.tremor >= 1, `boss: the ground trembles (${r.tremor} tween on the board)`);
+      await bp.waitForTimeout(500); r = await bp.evaluate(BOSS(true));
+      ok(!r.none && r.life >= 280 && r.life <= 800, `boss: a tap clears the banner at once (gone ${r.life} ms after it came, the tap at 300 ms)`);
+      await bp.close(); }
     const rp = await open(true);
     r = await rp.evaluate(BLOW(9));
     ok(r.minTs === 1 && r.flash === 0 && r.kick === 0 && r.slamNum === 0, `page: reduced motion: no freeze, flash, kick or slam (${JSON.stringify(r)})`);

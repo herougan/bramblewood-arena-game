@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '01676c38047b', BUILD_CARD_HASH = '18311afb0e73116f3f46736d38206930803ca3a8396e0d05721382f402afbe7d';
+const BUILD_ID = 'faa90127a1d7', BUILD_CARD_HASH = '18311afb0e73116f3f46736d38206930803ca3a8396e0d05721382f402afbe7d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -24025,20 +24025,37 @@ function textFxHTML(text, kind){
   const parts = typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter().segment(t)].map(x=> x.segment) : [...t];
   return `<span class="tfx tfx-dance"><span class="sr-only">${escapeHtml(t)}</span>${parts.map((ch, i)=> `<span aria-hidden="true" style="--i:${i}">${ch === ' ' ? '&nbsp;' : escapeHtml(ch)}</span>`).join('')}</span>`;
 }
+const CD1_BOSS_MS = 1400;
+function cd1BossMap(node){ try{ const all = typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : [], mid = matchState && matchState.conquestNode && matchState.conquestNode.mapId;
+  return all.find(m=> (m.nodes || []).includes(node)) || all.find(m=> mid && m.id === mid) || null; }catch(e){ return null; } }
+function cd1BossTheme(node){
+  const map = cd1BossMap(node), G = window.FX && FX.G; if(!map || !G || !G.THEMES || !G.themeOf) return '';
+  const B = typeof MAP_BIOME_OF !== 'undefined' ? MAP_BIOME_OF : {}, own = G.themeOf({id: map.id, biome: B[map.id]}), k = own === 'forest' && map.parent ? G.themeOf({id: map.parent, biome: B[map.parent]}) : own, t = G.THEMES[k];
+  return t ? `--bt-a:${t.a}; --bt-b:${t.b}; --bt-trim:${t.trim}; --bt-glow:${t.glow}; --bt-ink:${t.ink};` : '';
+}
+function cd1BossLife(card, ms){
+  let gone = false; const skip = ()=> end(true);
+  const end = fast=>{ if(gone) return; gone = true; document.removeEventListener('pointerdown', skip, true);
+    if(fast && card.animate && !reducedMotion()){ const a = card.animate([{opacity:0, transform:'translateX(10%)'}], {duration:180, easing:'ease-in', fill:'forwards'}); a.onfinish = a.oncancel = ()=> card.remove(); setTimeout(()=> card.remove(), 800); }
+    else card.remove(); };
+  document.addEventListener('pointerdown', skip, true); setTimeout(()=> end(false), ms);
+  return end;
+}
 function bossEntrance(node, lair){
   if(!node || !fxAtLeast('low')) return;
   try{ SoundKit.bossRumble && SoundKit.bossRumble(); }catch(e){}
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bf = document.getElementById('battlefieldEl');
-  const card = document.createElement('div'); card.className = 'boss-title' + (lair ? ' is-lair' : ''); card.setAttribute('role', 'status');
+  const card = document.createElement('div'); card.className = 'boss-title' + (lair ? ' is-lair' : ' cd1-bt'); card.setAttribute('role', 'status');
+  if(!lair) card.style.cssText = cd1BossTheme(node);
   const fxName = k=> typeof textFxHTML === 'function' ? textFxHTML(node.name, k) : escapeHtml(node.name);
   card.innerHTML = lair ? `<span class="bt-kicker">${escapeHtml(TX('ui.fl1-title'))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('flicker')}</span><span class="bt-sub">${escapeHtml(TX('ui.fl1-sub'))}</span>`
     : `<span class="bt-kicker">${escapeHtml((KIND_LABEL[node.kind]||'Boss').replace(/^\S+\s/, ''))}</span><span class="bt-name">${escapeHtml(node.icon||'')} ${fxName('jiggle')}</span>`;
-  (bf || document.body).appendChild(card); setTimeout(()=> card.remove(), lair ? 3500 : 1900);
+  (bf || document.body).appendChild(card); cd1BossLife(card, lair ? 3500 : CD1_BOSS_MS);
   try{ fxHook('bossEntrance', node, lair); }catch(e){}
   try{ fxHook('bossArrive', node, lair); }catch(e){}
   if(reduce || !hasGsap() || !fxAtLeast('med')) return;
-  if(bf){ gsap.fromTo(bf, {x:0, y:0}, {keyframes:[{x:-7, y:3}, {x:6, y:-2}, {x:-4, y:2}, {x:3, y:-1}, {x:0, y:0}], duration:.55, ease:'none', clearProps:'x,y'}); }
+  if(bf){ gsap.fromTo(bf, {x:0, y:0}, {keyframes:[{x:-9, y:4}, {x:8, y:-3}, {x:-5, y:2}, {x:3, y:-1}, {x:0, y:0}], duration:.6, delay:.16, ease:'none', clearProps:'x,y'}); }
   const castle = hqTileEl('B'); if(castle){
     const r = castle.getBoundingClientRect();
     for(let i = 0; i < 9; i++){

@@ -342,3 +342,7 @@ hitStop
 shakeStrengthForHit
 dnFitQueue
 dnFitBatch
+CD1_BOSS_MS
+cd1BossMap
+cd1BossTheme
+cd1BossLife
