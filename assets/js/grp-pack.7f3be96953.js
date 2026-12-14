@@ -151,7 +151,7 @@ function openPackAnimation(pack, opened, opts){
     return `<button type="button" class="po2-card ${teaseOf(r.id)} ${r.isNew?'is-new':''}" data-i="${i}" style="--rarity-a:${rA}; --rarity-b:${rB}" aria-label="Card ${i+1} of ${o.results.length}, face down">
       ${'' 
 }${detailCardHTML(d, {tag:'span', face:'back', focus:false, tile: poTile(Object.assign({}, d, {locked:false}), {editable:false, extraClass: pullClass(r, d)}) + (r.shiny ? '<span class="shiny-mark" title="Shiny">✦</span>' : ''), alias:{spin:'po2-flip', front:'po2-front', back:'po2-back'}})}
-      ${r.isNew || r.seenNew ? `<span class="po2-new" aria-hidden="true">${r.seenNew ? `<b>${escapeHtml(TX('results.new'))}</b>` : `<b class="ui23-get">${escapeHtml(TX('ui.ui23-get'))}</b>`}</span>` : ''  }${r.count > 1 ? `<span class="po2-stackn" aria-label="${r.count} copies">×${r.count}</span>` : ''}${r.count > 1 ? Array.from({length: Math.min(3, r.count - 1)}, (_, j)=> `<span class="po2-copy" style="--j:${j + 1}" aria-hidden="true">${poTile(Object.assign({}, d, {locked:false}), {editable:false, extraClass: pullClass(r, d)})}</span>`).join('') : ''} /* 2026-12-14 (package UIFIX1214): a stack's copies are the card's own face, fanned behind it once it is up (were blank backs over it) */${r.bonusCopy ? `<span class="po2-bonus-copy" aria-hidden="true">${poTile(Object.assign({}, d, {locked:false}), {editable:false, extraClass: pullClass(r, d)})}</span><span class="po2-bonus-tag" aria-hidden="true"><b>Bonus!</b><small>+1 copy</small></span>` : ''}${teaseOf(r.id)==='tease-legend' ? '<span class="po2-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ''}
+      ${r.isNew || r.seenNew ? `<span class="po2-new" aria-hidden="true">${r.seenNew ? `<b>${escapeHtml(TX('results.new'))}</b>` : `<b class="ui23-get">${escapeHtml(TX('ui.ui23-get'))}</b>`}</span>` : ''  }${r.count > 1 ? `<span class="po2-stackn" aria-label="${r.count} copies">×${r.count}</span>` : ''}${r.bonusCopy ? `<span class="po2-bonus-copy" aria-hidden="true">${poTile(Object.assign({}, d, {locked:false}), {editable:false, extraClass: pullClass(r, d)})}</span><span class="po2-bonus-tag" aria-hidden="true"><b>Bonus!</b><small>+1 copy</small></span>` : ''}${teaseOf(r.id)==='tease-legend' ? '<span class="po2-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ''}
       <span class="po2-rar" aria-hidden="true">${escapeHtml(rarityLabelOf(d.rarity||'common'))}</span>
     </button>`; }).join('');
   let deckO = null;
@@ -190,6 +190,10 @@ function openPackAnimation(pack, opened, opts){
     const reveal = c=>{
       if(!c || c.classList.contains('is-revealed')) return;
       c.classList.add('is-revealed'); dcSetFace(c, 'front'); sfx('cardFlip');
+      { const rr = deckO.results[+c.dataset.i], dd = defOf(rr.id), deck = c.parentNode;
+        if(rr.count > 1 && deck){ const w = document.createElement('div'); w.className = 'po2-copies'; w.setAttribute('aria-hidden', 'true'); c._poCopies = w;
+          w.innerHTML = Array.from({length: Math.min(3, rr.count - 1)}, (_, j)=> `<span class="po2-copy" style="--j:${j + 1}">${poTile(Object.assign({}, dd, {locked:false}), {editable:false, extraClass: pullClass(rr, dd)})}</span>`).join('');
+          deck.appendChild(w); later(()=>{ if(w.isConnected && !c.classList.contains('is-collected')) w.classList.add('is-up'); }, reduce ? 0 : 650); } }
       const r = deckO.results[+c.dataset.i], d = defOf(r.id);
       sfx('packReveal', tierOf(r.id));
       fxHook('packCardRevealed', c, r, d);
@@ -214,6 +218,7 @@ function openPackAnimation(pack, opened, opts){
     };
     const collect = c=>{
       if(!c || c.classList.contains('is-collected')) return;
+      if(c._poCopies){ c._poCopies.classList.remove('is-up'); const w = c._poCopies; c._poCopies = null; later(()=> w.remove(), 300); }
       const got = overlay.querySelector('#poGot');
       const r = deckO.results[+c.dataset.i];
       const [ra] = rarityStops(defOf(r.id).rarity||'common');

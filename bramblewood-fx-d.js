@@ -1494,18 +1494,16 @@ M.revealShiny = function(card){
     .add(()=>{ if(art) art.style.filter = ''; burstAt(c.x, c.y, 10, ['#fff', '#ffd6f6', '#d6f6ff'], {r0:30, r1:90, size:4, dur:.8}); textPop(c.x, lblY(c), '✦ SHINY', {color:'#fff', textShadow:'0 0 8px #ff7bd5, 0 0 12px #7bd5ff', fontSize:'18px'}, {hold:.6}); })
     .to({}, {duration:.9}));
 };
-// ---- duplicate (pack-duplicate): two ghost copies slam in behind with a thunk, "+1 copy" chip, dust motes ----
+// ---- duplicate (pack-duplicate): a thunk, the "x N" chip and dust motes; the copies themselves are the opener's own face fan under the card ----
+// 2026-12-15 (package PACKFIX2, owner: "the copies still have nothing on them. (I think we meant to hide it behind the main card"): the two blank brown ghost boxes this slammed in sat on <body> above the opener, so they covered the revealed card (the blank brown cards; first reported 2026-10-17). They are gone; arena_app.js draws the copies (.po2-copies) under the card.
 M.revealDuplicate = function(card, opts){
   opts = opts || {}; const g = G(), t = cardTile(card); if(!t || !g) return Promise.resolve(); packCss(); const c = centre(t);
-  const ghosts = [1, 2].map(k=>{ const gh = layer('fxd-box'); gh.style.cssText += 'border-radius:12px; background:linear-gradient(160deg, #5a4a3a, #3a2e22); box-shadow:inset 0 0 0 2px rgba(255,230,180,.35), 0 3px 6px rgba(0,0,0,.4); z-index:1180;';
-    g.set(gh, {left:c.r.left, top:c.r.top, width:c.w, height:c.h, x:k*7, y:-k*5, rotation:k*3, opacity:0, scale:1.15}); return gh; });
   const n = Math.max(2, opts.count || 2);
-  return new Promise(res=> g.timeline({onComplete:()=>{ ghosts.forEach(x=> x.remove()); res(); }})
-    .to(ghosts, {opacity:.9, scale:1, duration:.16, ease:'power3.in', stagger:.09})
+  return new Promise(res=> g.timeline({onComplete:res})
     .add(()=>{ snd('woodKnock'); shake(t, 2, .1); }, .17).add(()=> snd('woodKnock'), .26)
     .add(()=>{ textPop(c.r.right - 6, c.r.bottom - 10, '×' + n, {color:'#fff', fontSize:'18px', background:'#3a2e22', padding:'2px 8px', borderRadius:'999px', boxShadow:'0 0 0 2px #e8c070'}, {hold:.8});
       burstAt(c.x, c.y + c.h*.3, 8, ['#d8c8ff', '#fff', '#b8a0ff'], {r0:20, r1:60, fall:-50, size:4, dur:1}); }, .3)
-    .to(ghosts, {opacity:0, x:0, y:0, rotation:0, duration:.35}, '+=.7'));
+    .to({}, {duration:.7}));
 };
 // ---- pack dressing per pack type (pack-faction A/B, pack-mystery, pack-pity) ----
 const FACTION_LOOK = {otter:{seal:'#a8463c', ring:'#c98a3e', ico:'🦦', wrap:'river'}, hummingbird:{seal:'#3a6fae', ring:'#f6e2c0', ico:'🌺', wrap:'feather'},

@@ -1,3 +1,8 @@
+## 2026-12-15 Package PACKFIX2 - no blank brown cards over a pulled card (owner 23:12: "the copies still have nothing on them. (I think we meant to hide it behind the main card")
+- Cause: the pack opener's "duplicate" effect (`M.revealDuplicate`, `bramblewood-fx-d.js`) slammed two blank brown ghost boxes onto `<body>` above the opener (z 1180-1199), so for about a second they covered a revealed x2+ card (the same bug as 2026-10-17; UIFIX1214 only fixed the copies inside the card). The ghosts are gone; its thunk, x N chip and dust stay.
+- The copies are now the card's own face in their own layer under it in the deck (`.po2-copies`, z 99, the card 100), added when the card is revealed, shown once the turn has landed, removed when it is collected; a leaked source comment that printed on the card is gone too.
+- Checked in Chromium at 390 and 1366 px; WebKit could not be installed here (download blocked). Shots: `docs/screens/PACKFIX2/`.
+
 ## 2026-12-14 Package HUBDEC2 - a decision card holds its pictures (owner 23:12: "keep all context required to answer the card IN the card")
 - A decision's `images` now show inside its card in the hub's Actions list (own scrollable frame, "100 %" / open full size, loaded when the card opens; saved as small webp under `.hub/review/dec/`; a missing file stops the build naming the decision). UILAYOUT1-1 carries the six UI directions (one sheet each: map, battle, codex, deck editor, PC/iPad; `docs/review/img/uilayout-*.webp`, made by rendering the canvas boards headlessly) and NAV3-1 its mockup sheets (`nav3-sheet-*.webp`). Test `tests/hubdec2-2026-12-14.js`.
 

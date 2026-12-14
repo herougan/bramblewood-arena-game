@@ -19760,15 +19760,12 @@ M.revealShiny = function(card){
 };
 M.revealDuplicate = function(card, opts){
   opts = opts || {}; const g = G(), t = cardTile(card); if(!t || !g) return Promise.resolve(); packCss(); const c = centre(t);
-  const ghosts = [1, 2].map(k=>{ const gh = layer('fxd-box'); gh.style.cssText += 'border-radius:12px; background:linear-gradient(160deg, #5a4a3a, #3a2e22); box-shadow:inset 0 0 0 2px rgba(255,230,180,.35), 0 3px 6px rgba(0,0,0,.4); z-index:1180;';
-    g.set(gh, {left:c.r.left, top:c.r.top, width:c.w, height:c.h, x:k*7, y:-k*5, rotation:k*3, opacity:0, scale:1.15}); return gh; });
   const n = Math.max(2, opts.count || 2);
-  return new Promise(res=> g.timeline({onComplete:()=>{ ghosts.forEach(x=> x.remove()); res(); }})
-    .to(ghosts, {opacity:.9, scale:1, duration:.16, ease:'power3.in', stagger:.09})
+  return new Promise(res=> g.timeline({onComplete:res})
     .add(()=>{ snd('woodKnock'); shake(t, 2, .1); }, .17).add(()=> snd('woodKnock'), .26)
     .add(()=>{ textPop(c.r.right - 6, c.r.bottom - 10, '×' + n, {color:'#fff', fontSize:'18px', background:'#3a2e22', padding:'2px 8px', borderRadius:'999px', boxShadow:'0 0 0 2px #e8c070'}, {hold:.8});
       burstAt(c.x, c.y + c.h*.3, 8, ['#d8c8ff', '#fff', '#b8a0ff'], {r0:20, r1:60, fall:-50, size:4, dur:1}); }, .3)
-    .to(ghosts, {opacity:0, x:0, y:0, rotation:0, duration:.35}, '+=.7'));
+    .to({}, {duration:.7}));
 };
 const FACTION_LOOK = {otter:{seal:'#a8463c', ring:'#c98a3e', ico:'🦦', wrap:'river'}, hummingbird:{seal:'#3a6fae', ring:'#f6e2c0', ico:'🌺', wrap:'feather'},
   road:{seal:'#8a6a3a', ring:'#e8d0a0', ico:'🧳'}, beast:{seal:'#7a4a2a', ring:'#c8a070', ico:'🐾'}, hive:{seal:'#b08a1a', ring:'#ffd45a', ico:'🐝'}, deep:{seal:'#2a5a7a', ring:'#9fd8ff', ico:'🌊'}, folk:{seal:'#5a7a3a', ring:'#e8e0a0', ico:'🌾'}};

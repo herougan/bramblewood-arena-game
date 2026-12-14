@@ -3375,11 +3375,12 @@
   .po2-bonus-tag small{font:800 10px/1.2 'Baloo 2', system-ui, sans-serif; opacity:.8;}
   .po2-card.is-bonus:not(.is-collected) .po2-bonus-tag{animation:po2BonusTag .5s cubic-bezier(.3,1.7,.5,1) forwards;}
   @keyframes po2BonusTag{0%{transform:translateX(-50%) scale(0) rotate(-6deg); opacity:0;} 100%{transform:translateX(-50%) scale(1) rotate(-6deg); opacity:1;}}
-  /* 2026-12-14 (package UIFIX1214): ×N copies fan out behind the revealed card, with its face; never over it */
-  .po2-card .po2-copy{position:absolute; inset:0; z-index:-1; border-radius:6%; opacity:0; pointer-events:none; transition:opacity .25s ease .3s; transform:translate(calc(var(--j) * 5%), calc(var(--j) * -3%)) rotate(calc(var(--j) * 2.5deg)); box-shadow:0 6px 12px rgba(0,0,0,.35);}
-  .po2-card .po2-copy > .card-tile{width:100% !important; height:100% !important; margin:0 !important;}
-  .po2-card.is-revealed:not(.is-collected) .po2-copy{opacity:1;}
-  @media (prefers-reduced-motion: reduce){ .po2-card .po2-copy{transition:none;} }
+  /* 2026-12-15 (package PACKFIX2): ×N copies are the card's own face, fanned out in their own layer under the revealed card (z 99, the card is 100), shown only after the turn has landed; nothing sits over it */
+  .po2-copies{position:absolute; inset:0; z-index:99; pointer-events:none; opacity:0; transition:opacity .25s ease;}
+  .po2-copies.is-up{opacity:1;}
+  .po2-copies .po2-copy{position:absolute; inset:0; border-radius:6%; transform:translate(calc(var(--j) * 5%), calc(var(--j) * -3%)) rotate(calc(var(--j) * 2.5deg)); box-shadow:0 6px 12px rgba(0,0,0,.35);}
+  .po2-copies .po2-copy > .card-tile{width:100% !important; height:100% !important; margin:0 !important;}
+  @media (prefers-reduced-motion: reduce){ .po2-copies{transition:none;} }
   .po2-mini{position:relative;}
   .po2-mini .po2-mini-x{position:absolute; right:-5px; top:-7px; z-index:3; font:900 10px/1.2 'Baloo 2', system-ui, sans-serif; padding:0 5px; border-radius:999px; background:#ffd56e; color:#3a2200; box-shadow:0 1px 0 #a86a00;}
   @media (prefers-reduced-motion: reduce){ .po2-card .po2-bonus-copy{transition:none;} .po2-card.is-bonus .po2-bonus-tag{animation-duration:.01s;} }
