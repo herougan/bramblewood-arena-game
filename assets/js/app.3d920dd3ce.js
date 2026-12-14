@@ -2923,7 +2923,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '12b6b298d32a', BUILD_CARD_HASH = '5c03d6db4f20c748389db96a8e059b6f82595df25ac9b130fb856e6b99974360';
+const BUILD_ID = '9aef100fd039', BUILD_CARD_HASH = '5c03d6db4f20c748389db96a8e059b6f82595df25ac9b130fb856e6b99974360';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -8895,7 +8895,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mpd:18-A-7': 'dune-jackal-scout',
   'mi:17-A-2': 'glacier-yak',
   'mi:17-A-3': 'lemming-swarm',
-  'mv:11-A-3': 'chipmunk-hoarder',
+  'mv:11-A-3': 'quill-flinger-porcupine',
   'm9:19-A-3': 'lava-lizard',
   'm9:19-A-4': 'firefly-swarm',
   'm9:19-A-5': 'ember-centipede',
@@ -8951,7 +8951,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mkf:70-3': 'kelpborn-otter',
   'mkf:70-4': 'river-mink',
   'mdd:28-1': 'leaf-chameleon',
-  'mdd:28-2': 'night-monkey-lookout',
+  'mdd:28-2': 'webspire-sentinel',
   'mdd:28-5': 'spectral-tarsier',
   'msf:29-1': 'aye-aye-prowler',
   'msf:29-2': 'paper-wasp',

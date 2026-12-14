@@ -12784,7 +12784,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mpd:18-A-7': 'dune-jackal-scout', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mi:17-A-2': 'glacier-yak', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mi:17-A-3': 'lemming-swarm', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
-  'mv:11-A-3': 'chipmunk-hoarder', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
+  'mv:11-A-3': 'quill-flinger-porcupine', // 2026-12-15 (BALDEC1): Map 24 The Scout Camp 11-A-3 The High Roost: a pack card new on the map's list (GD-5 house pattern of Maps 0-21) (was chipmunk-hoarder, first obtainable on a later map)
   'm9:19-A-3': 'lava-lizard', // 2026-12-02 (NEWCARDS4): was smoke-raccoon, off the list (biome swap) 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm9:19-A-4': 'firefly-swarm', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'm9:19-A-5': 'ember-centipede', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
@@ -12844,7 +12844,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mkf:70-3': 'kelpborn-otter', // 2026-12-13 (CONSIST1): Map 33 Kelp Forest 70-3 Otter Raft: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mkf:70-4': 'river-mink', // 2026-12-13 (CONSIST1): Map 33 Kelp Forest 70-4 The Mimic's Grove: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mdd:28-1': 'leaf-chameleon', // 2026-12-13 (CONSIST1): Map 34 The Jungle 28-1 Amber Light: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mdd:28-2': 'night-monkey-lookout', // 2026-12-13 (CONSIST1): Map 34 The Jungle 28-2 Vine Crossing: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
+  'mdd:28-2': 'webspire-sentinel', // 2026-12-15 (BALDEC1): Map 34 The Jungle 28-2 Vine Crossing: a pack card new on the map's list (GD-5 house pattern of Maps 0-21) (was night-monkey-lookout, first obtainable on a later map)
   'mdd:28-5': 'spectral-tarsier', // 2026-12-13 (CONSIST1): Map 34 The Jungle 28-5 Spider Silk: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'msf:29-1': 'aye-aye-prowler', // 2026-12-13 (CONSIST1): Map 35 The Cenote 29-1 Aerial Roots: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'msf:29-2': 'paper-wasp', // 2026-12-13 (CONSIST1): Map 35 The Cenote 29-2 The Wasp Gallery: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)

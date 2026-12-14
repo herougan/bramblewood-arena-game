@@ -649,7 +649,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.forge-upgrades-blurb": "Upgrade the Forge itself: its tier (how far it can temper), your max Energy and the key ring for the Dailies.",
   "ui.budget-nmult-plain": "No abilities: N × {k}.",
   "ui.budget-nmult-light": "Only light abilities (Flying, Tide, day and night): N × {k}.",
-  "ui.budget-nmult-fragile": "Fragile: both scores × {k} (more stats for a card that takes double damage).",
   "ui.budget-lab-nmult": "N multipliers: no abilities × {plain}, only light abilities × {light}. Fragile is not one: it multiplies both scores by {fragile} instead.",
   "ui.budget-scale": "Then all of N × {scale}.",
   "ui.budget-formula": "N = (Base + Level/{lin}) × (1 + Level/{div}); Level 0: Base − {zero}. Base = {base} + Rarity + {w}×Wait + {w2}×Wait² + {l}×Lumber + {l2}×Lumber² + {rt}×Ritual + {mc}×Map.",

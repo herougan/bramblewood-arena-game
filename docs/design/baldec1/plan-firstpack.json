@@ -1,0 +1,4 @@
+{
+ "_about": "BALDEC1 (2026-12-15): two first-clear pack cards left their map's list with SKMAP2-4's trim (GD-5: a first-clear pack card is a basic-pack card of the map's own pool): 11-A-3's Chipmunk Hoarder -> Quill-flinger Porcupine (the Scout Camp's own pack card), 28-2's Night Monkey Lookout -> Webspire Sentinel (a Jungle common pack card no other fight pays).",
+ "firstPack": {"mv:11-A-3": "quill-flinger-porcupine", "mdd:28-2": "webspire-sentinel"}
+}
