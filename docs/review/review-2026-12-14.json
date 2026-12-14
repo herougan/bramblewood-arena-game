@@ -120,10 +120,20 @@
           ]
         },
         {
-          "title": "10. Art audits (your 15:11 question)",
+          "title": "10. Art audits: the tool is built, first report done",
           "lines": [
-            "qa.py over every art file by kind -> one report; a vision pass on contact sheets per kind (body plan, matches its card or map, near-duplicates, zoom and crop, watermarks); missing art from the data.",
-            "Results as flags in the hub Art tab; you mark redo or keep; redo lists become art packages; run before each release."
+            "One command checks every picture (tools/art/audit.py, about 3 minutes; run before each release): sizes and palette, missing / unused / duplicate art, floors that are not top-down, map art with a road down the middle, plus a look at a contact sheet per kind.",
+            "First run: 331 pictures flagged (143 redo, 188 to review). All 92 battle floors are eye-level scenes, not views down at the ground; they fit the background kind instead.",
+            "Map art: about 40 are noise textures with no landmarks, 17 are side views with a road across the middle; the near-isometric ones (Arena, Death Valley, Frozen Reach, the Jungle set, Pale Desert) are the style to keep.",
+            "Bugs found: the Canopy floor picture is missing; 16 cards have no source art file; 5 stray map files; 30 board frames unused. Cards were only scanned at small size (leg counts not checked); 8 cards hold a weapon or tool to review.",
+            "See the hub's Art tab, 'Audit flags', grouped by kind with each picture."
+          ],
+          "docs": [
+            "docs/art-audit/audit-2026-12-14.md"
+          ],
+          "decisions": [
+            "ARTAUDIT1-1",
+            "ARTAUDIT1-2"
           ]
         },
         {
