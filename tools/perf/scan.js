@@ -185,7 +185,7 @@ async function shard(name){
     else if(/^fights-(390|1366)-(medium|med|high)$/.test(name)){ const [, c, fx] = name.split('-'); rows = await runFights(S, b, +c, fx === 'med' ? 'medium' : fx); }
     else throw new Error('unknown shard ' + name);
   } finally { await b.close(); S.srv.close(); }
-  fs.mkdirSync(PARTS, {recursive: true}); fs.writeFileSync(path.join(PARTS, name + '.json'), JSON.stringify({shard: name, date: DATE, seconds: Math.round((Date.now() - t0) / 1000), rows}, null, 1));
+  fs.mkdirSync(PARTS, {recursive: true}); fs.writeFileSync(path.join(PARTS, name + '.json'), JSON.stringify({shard: name, date: DATE, seconds: Math.round((Date.now() - t0) / 1000), load_avg_end: require('os').loadavg().map(x=> Math.round(x * 10) / 10), rows}, null, 1));
   console.log('shard', name, 'done in', Math.round((Date.now() - t0) / 1000), 's');
 }
 const ALL = ['load', 'screens-390', 'screens-1366', 'fights-390-med', 'fights-390-high', 'fights-1366-med', 'fights-1366-high'];
