@@ -39,8 +39,29 @@ def build(root, out, decisions, E, txt, open_items, md_inline=None):
     linked = set()
     asof = (R.get('asof') or '')[:10]
     # --- decision body, shown inside a review row or as its own row
+    def dec_imgs(i):
+        # 2026-12-14 (HUBDEC2, owner 23:12: "keep all context required to answer the card IN the card"): a decision's `images` ([{src: repo path, caption}]) show inside its card,
+        # each in its own scrollable frame, loaded when the card opens; saved small (max 1600 px, webp) under review/dec/; a missing file stops the build naming the decision
+        o = ''
+        for im in i.get('images') or []:
+            src = os.path.join(root, im['src'])
+            if not os.path.exists(src): raise SystemExit(f'hub build: decision {i["id"]} images: {im["src"]} does not exist')
+            name = re.sub(r'[^A-Za-z0-9]+', '-', os.path.splitext(im['src'])[0]).strip('-') + '.webp'
+            os.makedirs(os.path.join(out, 'review', 'dec'), exist_ok=True)
+            dst = os.path.join(out, 'review', 'dec', name)
+            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+                from PIL import Image
+                with Image.open(src) as pic:
+                    pic = pic.convert('RGB')
+                    if pic.width > 1600: pic = pic.resize((1600, round(pic.height * 1600 / pic.width)))
+                    pic.save(dst, quality=78, method=6)
+            u = 'review/dec/' + name
+            o += (f'<figure class="rv-fig dec-fig"><div class="rv-bar"><button type="button" class="rv-fit" aria-pressed="false">100 %</button> <a href="{u}" target="_blank" rel="noopener">Open full size ↗</a></div>'
+                  f'<div class="rv-frame"><img data-src="{u}" alt="{E(im["caption"])}" decoding="async"></div><figcaption>{E(im["caption"])}</figcaption></figure>')
+        return o
     def dec_body(i):
         b = f'<p class="dec-body">{E(i["body"])}</p>' if i.get('body') else ''
+        b += dec_imgs(i)
         if i.get('options') and i.get('status') != 'DONE': b += '<ul class="dec-opts">' + ''.join(f'<li>{E(o)}</li>' for o in i['options']) + '</ul>'
         if i.get('default') and i.get('status') != 'DONE': b += f'<p class="dec-def"><b>Default:</b> {E(i["default"])}</p>'
         if i.get('outcome'): b += f'<p class="dec-out"><b>Outcome:</b> {E(i["outcome"])}</p>'

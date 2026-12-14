@@ -102,8 +102,8 @@
     const rf = e.target.closest('.rv-fit'); if(rf){ const f = rf.closest('.rv-fig').querySelector('.rv-frame'); const on = f.classList.toggle('fit'); rf.setAttribute('aria-pressed', on); rf.textContent = on ? 'Fit' : '100 %'; return; }
     const t = e.target.closest('a[data-tab]'); if(t){ e.preventDefault(); show(t.dataset.tab); }
   }, true);
-  // 2026-12-14 (REVIEW1): a review item's pictures load when it opens
-  document.addEventListener('toggle', e=>{ const d = e.target; if(d.matches && d.matches('details.ar') && d.open) d.querySelectorAll('img[data-src]').forEach(i=>{ i.src = i.dataset.src; i.removeAttribute('data-src'); }); }, true);
+  // 2026-12-14 (REVIEW1, HUBDEC2): a review item's, and a decision card's, pictures load when it opens
+  document.addEventListener('toggle', e=>{ const d = e.target; if(d.matches && d.matches('details.ar, details.dec-card') && d.open) d.querySelectorAll('img[data-src]').forEach(i=>{ if(!d.matches('details.dec-card') && i.closest('details.dec-card:not([open])')) return; i.src = i.dataset.src; i.removeAttribute('data-src'); }); }, true);
   // a <details class="lz" data-src> fills itself from that file the first time it opens (the Actions tab's every-section list)
   document.addEventListener('toggle', e=>{ const d = e.target; if(!d.matches || !d.matches('details.lz') || !d.open || d.dataset.done) return; d.dataset.done = 1;
     try{ d.querySelector('.lz-b').innerHTML = hubGet(d.dataset.src); }catch(err){ d.querySelector('.lz-b').textContent = 'Could not load ' + d.dataset.src; } }, true);
