@@ -4,7 +4,7 @@
 # (cards, fields and card frames are lossy thumbnails: art/cards alone is 37 MB; maps, areas, NPCs, raids, FX and Forge are pixel-exact).
 # build(root, out_dir, cards, maps, bf) -> dict written to lazy/artgal.json: {'tabs': [{id, title, note, k, km, sheets: {name: [w, h]}, items: [...]}]}.
 # An item: n (title), f (file), w, h (the file's size), sh (sheet), x, y, cw, ch (its tile in the sheet), g (group label), u (a note, optional).
-import os, glob
+import os, glob, json
 from PIL import Image
 
 SHELF = 1100   # a native-size sheet is shelf-packed to this width
@@ -95,6 +95,17 @@ def build(root, out_dir, cards, maps, bf):
     tab('raids', 'Raids', 'art/raids: the raid bosses.' + (' Not shown (not a PNG): ' + ', '.join(skipped) + '.' if skipped else ''), 1, 1, it, sh)
     fx = [(f, 'FX') for f in _png(A('fx'))] + [(f, 'Forge') for f in _png(A('forge'))]; gof = dict(fx)
     it, sh = native('fx', 'ag-fx.webp', [f for f, _ in fx], group=lambda f: gof[f]); tab('fx', 'FX and Forge', 'art/fx (arrows) and art/forge (anvil, background).', 2, 2, it, sh)
+    # --- audit flags (2026-12-14, ARTAUDIT1): the newest docs/art-audit/audit-<date>.json, one group per kind, read-only (the hub has no mark-for-redo store yet)
+    af = sorted(glob.glob(os.path.join(root, 'docs', 'art-audit', 'audit-*.json')))
+    if af:
+        ad = json.load(open(af[-1], encoding='utf-8')); rows = [r for r in ad['rows'] if os.path.exists(os.path.join(root, r['path']))]
+        ims = [(r['path'], Image.open(os.path.join(root, r['path'])).convert('RGBA')) for r in rows]; pos, size = _grid(out_dir, 'ag-audit.webp', ims, 96, 16, 70)
+        items = [{'n': _name(r['path']), 'f': r['path'], 'w': im.width, 'h': im.height, 'sh': 'ag-audit.webp', 'x': pos[r['path']][0], 'y': pos[r['path']][1], 'cw': 96, 'ch': 96,
+                  'g': '%s (%d)' % (r['kind'], sum(1 for o in rows if o['kind'] == r['kind'])), 'q': r['path'] + ' ' + r['action'] + ' ' + r['vision'],
+                  'u': 'Suggested: %s. %s' % (r['action'], ' | '.join(([r['vision']] if r['vision'] else []) + r['checks'])[:600])} for r, (_, im) in zip(rows, ims)]
+        items.sort(key=lambda i: (i['g'], i['f']))
+        tab('audit', 'Audit flags', 'tools/art/audit.py (%s): %d flagged files with a picture, grouped by kind; the click shows the checks and the suggested action (redo / review / keep). Read-only: tell Claude which to redo. %d more rows have no file (see docs/art-audit/audit-%s.md).'
+            % (ad['date'], len(items), len(ad['rows']) - len(rows), ad['date']), 1, 1, items, {'ag-audit.webp': list(size)})
     # --- waiting: art not wired into the game yet
     wf = []
     for base, lab in ((A('staging'), 'Staging'), (A('candidates'), 'Candidates')):

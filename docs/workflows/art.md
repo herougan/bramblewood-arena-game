@@ -37,5 +37,8 @@ Each skill gives the exact size and crop the game uses, the look rules, the gene
 - Look before shipping. `python3 tools/shot.py --screen codex` (or `--js` to open a card) gives 390 px and 1366 px shots in `tests/out/shots/`. View them, don't just generate them.
 - For many images, build one contact sheet (a grid PNG) and view that once instead of each image.
 
+## Art audit (ARTAUDIT1, 2026-12-14)
+Run before each release, and after any art batch: `nice -n 19 python3 tools/art/audit.py` (about 3 minutes; `--no-qa --no-sheets` is 5 seconds). It reuses `tools/art/qa.py` for the measures, then checks the data (art the game names but the repo lacks, shared or identical pictures, orphans), the kind fit of docs/style-guideline.md section 10 (floors that look eye-level, map art with a centre road or a repeated layout) and writes contact sheets to `docs/art-audit/sheets/`. Then look at every sheet and write what is wrong, per picture, to `docs/art-audit/vision-<date>.json` (`{path: {kind, note, action: redo|keep|review}}`); run the audit again to merge it into `audit-<date>.json` / `.md`. The hub's Art tab shows the flags (Audit flags, read-only). Say which sheets you could not judge (cards at 96 px cannot show leg counts).
+
 ## Done when
 The picture passed `tools/art/qa.py` (any warn explained), the owner picked it from the sheet, the art is in place in all three spots, the brief is updated, the shot is viewed, and rejected cards are cleared or re-queued.

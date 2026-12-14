@@ -1,0 +1,872 @@
+{
+ "art/battlefields/m1-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m1.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m10.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m11.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m2-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m21.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m22.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m23.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m24.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m3.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m4.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m5-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m5.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m6.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m7-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m7.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m8-2.png": {
+  "kind": "floor",
+  "note": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+  "action": "review"
+ },
+ "art/battlefields/m8.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/m9.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mabyss.png": {
+  "kind": "floor",
+  "note": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+  "action": "review"
+ },
+ "art/battlefields/marena.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mb-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mb.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mbc.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mbk.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mbs.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mc-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mc.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mcm.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mcq.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/md-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/md.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mdd.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mdg.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mdv.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/me.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mf-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mf.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mfj.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mfr.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mfs.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mg.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mh-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mh.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mi.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mj-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mj.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mj1.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mj2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mj3.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mj4.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mjd.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mk-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mk.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mkf.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/ml-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/ml.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mlb.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mm.png": {
+  "kind": "floor",
+  "note": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+  "action": "review"
+ },
+ "art/battlefields/mn.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mo-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mo.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mp-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mp.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mpc.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mpd.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mq-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mq.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mr-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mr.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mrf.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/ms.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/msf.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/msn.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/msr.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mt.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mtg.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mtp.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mtr.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mtut.png": {
+  "kind": "floor",
+  "note": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+  "action": "review"
+ },
+ "art/battlefields/mu-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mu.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/muc.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mv.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mw-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mw.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mx.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/my-2.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/my.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/mz.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/battlefields/tw.png": {
+  "kind": "floor",
+  "note": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+  "action": "redo"
+ },
+ "art/maps/m1.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m10.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m11.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m2.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m21.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m22.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m23.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m24.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m3.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m4.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m5.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m6.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m7.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m8.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/m9.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mabyss.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mb.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mbc.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mbk.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mbs.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mc.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mcm.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mcq.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/md.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mdd.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/me.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mf.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mfj.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mfs.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mg.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mh.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mj.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mk.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mkf.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/ml.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mp.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mpc.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mq.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mr.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mrf.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/msf.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/msn.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/msr.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mt.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mtg.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mtp.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mtr.png": {
+  "kind": "map",
+  "note": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+  "action": "redo"
+ },
+ "art/maps/mtut.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mu.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mw.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/my.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mz.png": {
+  "kind": "map",
+  "note": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+  "action": "redo"
+ },
+ "art/maps/mi.png": {
+  "kind": "map",
+  "note": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+  "action": "review"
+ },
+ "art/maps/mn.png": {
+  "kind": "map",
+  "note": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+  "action": "review"
+ },
+ "art/maps/mo.png": {
+  "kind": "map",
+  "note": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+  "action": "review"
+ },
+ "art/maps/ms.png": {
+  "kind": "map",
+  "note": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+  "action": "review"
+ },
+ "art/maps/mv.png": {
+  "kind": "map",
+  "note": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+  "action": "review"
+ },
+ "art/maps/mx.png": {
+  "kind": "map",
+  "note": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+  "action": "review"
+ },
+ "art/fields/ashy.png": {
+  "kind": "field",
+  "note": "greyscale, off the warm palette",
+  "action": "review"
+ },
+ "art/fields/ashrain.png": {
+  "kind": "field",
+  "note": "greyscale, off the warm palette",
+  "action": "review"
+ },
+ "art/fields/absolute.png": {
+  "kind": "field",
+  "note": "almost black, little reads at 68 px",
+  "action": "review"
+ },
+ "art/fields/pitch.png": {
+  "kind": "field",
+  "note": "almost black with two eyes, little reads at 68 px",
+  "action": "review"
+ },
+ "art/boardframes/pine-bark.png": {
+  "kind": "boardframe",
+  "note": "a whole landscape fills the middle: not a ring around an open board",
+  "action": "review"
+ },
+ "art/boardframes/feather.png": {
+  "kind": "boardframe",
+  "note": "a whole landscape fills the middle: not a ring around an open board",
+  "action": "review"
+ },
+ "art/npc/golem.png": {
+  "kind": "portrait",
+  "note": "flat grey background, no scenic background (CLAUDE.md: every picture has a background)",
+  "action": "redo"
+ },
+ "art/scenes/river-floor.png": {
+  "kind": "scene",
+  "note": "dark rim and padding around the picture (not full bleed)",
+  "action": "review"
+ },
+ "art/cards/bramblewood-macaque.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: monkey with a blade in its hand, upright like a person (weapon, hands)",
+  "action": "redo"
+ },
+ "art/cards/wandering-mage.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: mouse upright in a wizard hat holding a staff (clothes, hands)",
+  "action": "review"
+ },
+ "art/cards/tusked-vanguard.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: boar upright with a shield (hands, human stance)",
+  "action": "review"
+ },
+ "art/cards/war-drum-mandrill.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: mandrill upright beating a drum (hands)",
+  "action": "review"
+ },
+ "art/cards/petal-fletcher.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: hummingbird with a bow (weapon held)",
+  "action": "review"
+ },
+ "art/cards/strange-materia.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: a purple disc on black, no creature, no scene",
+  "action": "review"
+ },
+ "art/cards/lava-waders.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: a pair of boots only, no animal",
+  "action": "review"
+ },
+ "art/cards/imperator-of-rivergate.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: armoured humanoid figure",
+  "action": "review"
+ },
+ "art/cards/tithe-collector.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: dark upright figure, hard to read",
+  "action": "review"
+ },
+ "art/cards/the-sixfold.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: a red sigil, no creature",
+  "action": "review"
+ },
+ "art/cards/anvilwhisker-otter.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: otter upright holding a stone / tool (hands)",
+  "action": "review"
+ },
+ "art/cards/badger-sapper.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: badger upright with a tool",
+  "action": "review"
+ },
+ "art/cards/badger-stonemason.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: badger upright with a tool",
+  "action": "review"
+ },
+ "art/cards/marshal-of-rivergate.png": {
+  "kind": "card",
+  "note": "seen on a 96 px sheet: otter upright in armour and cape",
+  "action": "review"
+ },
+ "art/cards/ant-hill.png": {
+  "kind": "card",
+  "note": "near-duplicate of colony (both a dirt mound, same framing)",
+  "action": "review"
+ },
+ "art/cards/colony.png": {
+  "kind": "card",
+  "note": "near-duplicate of ant-hill (both a dirt mound, same framing)",
+  "action": "review"
+ }
+}

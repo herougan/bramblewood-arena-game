@@ -1,3 +1,6 @@
+## 2026-12-14 Package ARTAUDIT1 - art audit tool
+- `tools/art/audit.py`: one command for the pre-release art audit (qa.py measures, data checks, floor / map kind-fit hints, labelled contact sheets, a json + md report); the hub's Art tab has an Audit flags view (read-only); `docs/workflows/art.md` says how and when; first report in `docs/art-audit/` (331 flagged rows, 92 of 92 floors eye-level). Test `tests/artaudit1-2026-12-14.js`.
+
 ## 2026-12-14 Package REVIEW1 - hub Actions tab: For your review
 - New top block in the hub Actions tab from `docs/review/review-*.json` (`tools/hub/review_block.py`): collapsible groups and items with chips, decision chips that jump to the Decisions list, and each picture in its own scrollable frame (fit / 100 %, open full size, lazy load). Pictures copied to `.hub/review/`; items join the search.
 

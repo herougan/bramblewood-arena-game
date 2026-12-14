@@ -1,0 +1,2914 @@
+{
+ "date": "2026-12-14",
+ "rows": [
+  {
+   "path": "art/battlefields/mo-2.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (16-30 px): crop it off",
+    "qa ring_std: edge variety (flat backdrop?) 0.0 (golden worst 19.0)",
+    "qa text: letter-like marks, 5 in a row at row y=54 x=92-114 (native px): look for text"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m10.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mv",
+    "qa duplicate: near-duplicate of art/maps/mv.png (hash distance 0)",
+    "qa style: style distance 5.0 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m6.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mi",
+    "qa duplicate: near-duplicate of art/maps/mi.png (hash distance 0)",
+    "qa style: style distance 4.3 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mf.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mo",
+    "qa duplicate: near-duplicate of art/maps/mo.png (hash distance 0)",
+    "qa style: style distance 3.8 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m1.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 37; grounds stay under 25 / 30)",
+    "qa margin: grey gutter on 3+ sides (6-8 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m21.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 51; bright top over dark bottom 56; grounds stay under 25 / 30)",
+    "qa stray: stray pixels/1000 10.96 (golden worst 3.02)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m22.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 73; grounds stay under 25 / 30)",
+    "qa margin: grey gutter on 3+ sides (4-10 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m3.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 28; bright top over dark bottom 63; grounds stay under 25 / 30)",
+    "qa margin: grey gutter on 3+ sides (4-4 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m5.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 59; grounds stay under 25 / 30)",
+    "qa margin: grey gutter on 3+ sides (4-6 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m6.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 61; bright top over dark bottom 68; grounds stay under 25 / 30)",
+    "qa margin: grey gutter on 3+ sides (4-6 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m7.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; grounds stay under 25 / 30)",
+    "qa text: letter-like marks, 5 in a row at row y=13 x=1-15 (native px): look for text"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/md-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 77; bright top over dark bottom 32; grounds stay under 25 / 30)",
+    "qa margin: grey gutter on 3+ sides (6-8 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mf.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; bright top over dark bottom 57; grounds stay under 25 / 30)",
+    "qa text: letter-like marks, 5 in a row at row y=117 x=40-62 (native px): look for text"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mk.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-6 px): crop it off",
+    "qa text: letter-like marks, 5 in a row at row y=14 x=3-29 (native px): look for text"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/ml-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 69; grounds stay under 25 / 30)",
+    "qa text: letter-like marks, 5 in a row at row y=28 x=17-30 (native px): look for text"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mp.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; grounds stay under 25 / 30)",
+    "qa margin: grey gutter on 3+ sides (4-4 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mt.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 34; grounds stay under 25 / 30)",
+    "qa stray: stray pixels/1000 11.40 (golden worst 3.02)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m11.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mx",
+    "qa duplicate: near-duplicate of art/maps/mx.png (hash distance 0)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m4.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mn",
+    "qa duplicate: near-duplicate of art/maps/mn.png (hash distance 0)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mw.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as ms",
+    "qa duplicate: near-duplicate of art/maps/ms.png (hash distance 0)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m1-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 46; bright top over dark bottom 35; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m10.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 29; bright top over dark bottom 111; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m2-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 31; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 34; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m23.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 38; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m4.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-8 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m5-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 38; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m7-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m8.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 56; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mb-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 48; bright top over dark bottom 83; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mb.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 47; bright top over dark bottom 59; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mbc.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 34; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mbk.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 61; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mbs.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; bright top over dark bottom 111; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mc-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 43; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mc.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 59; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mcm.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 92; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mcq.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 46; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/md.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 91; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mdg.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 41; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mdv.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 33; bright top over dark bottom 61; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/me.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 33; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mf-2.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-8 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mfj.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mfr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 78; bright top over dark bottom 43; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mfs.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 42; bright top over dark bottom 83; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mh.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 49; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mi.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 51; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mj-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 42; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mj1.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-4 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mj2.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (6-12 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mj3.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 48; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mj4.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-6 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mk-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/ml.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 114; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mo.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-10 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mp-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 32; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mpc.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 29; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mpd.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 57; bright top over dark bottom 69; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mq-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 49; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mq.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 55; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mr-2.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (8-16 px): crop it off"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 32; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mrf.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 55; bright top over dark bottom 87; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/ms.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 34; bright top over dark bottom 87; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/msn.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 25; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/msr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 44; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mtg.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 32; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mtp.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 33; bright top over dark bottom 52; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mtr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 38; bright top over dark bottom 73; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mx.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 43; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/my-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 29; bright top over dark bottom 65; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/my.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 46; bright top over dark bottom 41; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/tw.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 34; grounds stay under 25 / 30)"
+   ],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m1.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 6.1 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m2.png",
+   "kind": "map",
+   "checks": [
+    "qa text: letter-like marks, 6 in a row at row y=9 x=57-102 (native px): look for text"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m21.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 5.4 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m5.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 4.4 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mabyss.png",
+   "kind": "map",
+   "checks": [
+    "qa band: banding/1000 2.32 (golden worst 0.00)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mb.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 5.1 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mc.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 4.4 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/md.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 5.5 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mh.png",
+   "kind": "map",
+   "checks": [
+    "qa band: banding/1000 5.59 (golden worst 0.00)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/ml.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 5.6 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mp.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 4.8 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mq.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 6.2 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/msr.png",
+   "kind": "map",
+   "checks": [
+    "qa text: letter-like marks, 7 in a row at row y=119 x=120-154 (native px): look for text"
+   ],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mtut.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 6.0 (warn 2.2)"
+   ],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/npc/golem.png",
+   "kind": "portrait",
+   "checks": [
+    "qa background: 48% transparent: needs a full background"
+   ],
+   "vision": "flat grey background, no scenic background (CLAUDE.md: every picture has a background)",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m11.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m24.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/m9.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/marena.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mdd.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mg.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mh-2.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mj.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mjd.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mkf.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mlb.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mn.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/msf.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mu-2.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mu.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/muc.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mv.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mw-2.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mw.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mz.png",
+   "kind": "floor",
+   "checks": [],
+   "vision": "eye-level scene (sky / horizon / wall of trees or rock behind), not a view down at the ground; a 256 square cover-cropped on the 2.2:1 board is zoomed in. Fits the background kind better",
+   "action": "redo"
+  },
+  {
+   "path": "art/cards/bramblewood-macaque.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: monkey with a blade in its hand, upright like a person (weapon, hands)",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m22.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m23.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m24.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m3.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m7.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m8.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/m9.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mbc.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mbk.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mbs.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mcm.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mcq.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mdd.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/me.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mfj.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mfs.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mg.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mj.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mk.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mkf.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mpc.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mr.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mrf.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/msf.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/msn.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mt.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mtg.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mtp.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mtr.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "eye-level side view with the road running straight across the middle (railroaded), not a high near-isometric view",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mu.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/my.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mz.png",
+   "kind": "map",
+   "checks": [],
+   "vision": "procedural noise texture with scattered dots: no landmarks, not isometric, reads as a flat colour at small size",
+   "action": "redo"
+  },
+  {
+   "path": "art/scenes/canopy-floor.png",
+   "kind": "scene",
+   "checks": [
+    "data: SCENE_OF_MAP names it, file missing"
+   ],
+   "vision": "",
+   "action": "redo"
+  },
+  {
+   "path": "art/maps/mi.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m6",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id",
+    "qa duplicate: near-duplicate of art/maps/m6.png (hash distance 0)",
+    "qa style: style distance 4.3 (warn 2.2)"
+   ],
+   "vision": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mo.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mf",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id",
+    "qa duplicate: near-duplicate of art/maps/mf.png (hash distance 0)",
+    "qa style: style distance 3.8 (warn 2.2)"
+   ],
+   "vision": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mv.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m10",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id",
+    "qa duplicate: near-duplicate of art/maps/m10.png (hash distance 0)",
+    "qa style: style distance 5.0 (warn 2.2)"
+   ],
+   "vision": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mn.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m4",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id",
+    "qa duplicate: near-duplicate of art/maps/m4.png (hash distance 0)"
+   ],
+   "vision": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/ms.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mw",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id",
+    "qa duplicate: near-duplicate of art/maps/mw.png (hash distance 0)"
+   ],
+   "vision": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mx.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m11",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id",
+    "qa duplicate: near-duplicate of art/maps/m11.png (hash distance 0)"
+   ],
+   "vision": "tinted copy of another map (same layout; the game draws it via MAP_ART_DERIVED), the file itself is unused",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mabyss.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; grounds stay under 25 / 30)",
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/strange-materia.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 50% transparent: needs a full background",
+    "qa style: style distance 5.1 (warn 2.2)"
+   ],
+   "vision": "seen on a 96 px sheet: a purple disc on black, no creature, no scene",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m8-2.png",
+   "kind": "floor",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (12-32 px): crop it off"
+   ],
+   "vision": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mm.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 72; grounds stay under 25 / 30)"
+   ],
+   "vision": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mtut.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 30; bright top over dark bottom 47; grounds stay under 25 / 30)"
+   ],
+   "vision": "closest to a floor (higher camera, a clearing in front) but still has a backdrop band behind it",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/feather.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "a whole landscape fills the middle: not a ring around an open board",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/pine-bark.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "a whole landscape fills the middle: not a ring around an open board",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/lava-waders.png",
+   "kind": "card",
+   "checks": [
+    "qa band: banding/1000 19.01 (golden worst 4.43)"
+   ],
+   "vision": "seen on a 96 px sheet: a pair of boots only, no animal",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/wandering-mage.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 67% transparent: needs a full background"
+   ],
+   "vision": "seen on a 96 px sheet: mouse upright in a wizard hat holding a staff (clothes, hands)",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/absolute.png",
+   "kind": "field",
+   "checks": [
+    "qa read: readability at 68 px 15.7 (golden worst 39.0)"
+   ],
+   "vision": "almost black, little reads at 68 px",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/river-floor.png",
+   "kind": "scene",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (7-7 px): crop it off"
+   ],
+   "vision": "dark rim and padding around the picture (not full bleed)",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/acid.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)",
+    "qa thin: centre strip inside the drawn ring (0-1) 0.79 (golden worst 0.38)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/brick.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)",
+    "qa thin: centre strip inside the drawn ring (0-1) 0.92 (golden worst 0.38)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/sandy-beach.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)",
+    "qa seam: seam where the edge repeats (x) 48.5 (golden worst 7.4)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/alley-cat.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)",
+    "qa stray: stray pixels/1000 13.16 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/ant-hill.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "near-duplicate of colony (both a dirt mound, same framing)",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/anvilwhisker-otter.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: otter upright holding a stone / tool (hands)",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/armored-mastiff.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)",
+    "qa stray: stray pixels/1000 10.64 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/badger-sapper.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: badger upright with a tool",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/badger-stonemason.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: badger upright with a tool",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/bramblewood-lynx.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)",
+    "qa stray: stray pixels/1000 10.27 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/colony.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "near-duplicate of ant-hill (both a dirt mound, same framing)",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/imperator-of-rivergate.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: armoured humanoid figure",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/mangrove-kingfisher.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 9% transparent: needs a full background",
+    "qa margin: grey gutter on 3+ sides (2-4 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/marshal-of-rivergate.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: otter upright in armour and cape",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/obsidian-scorpion.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 46% transparent: needs a full background",
+    "qa stray: stray pixels/1000 8.69 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/opah.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (16-24 px): crop it off",
+    "qa ring_std: edge variety (flat backdrop?) 0.0 (golden worst 31.4)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/otter-scout.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)",
+    "qa stray: stray pixels/1000 11.09 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/petal-fletcher.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: hummingbird with a bow (weapon held)",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/raccoon-bandit.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 33% transparent: needs a full background",
+    "qa margin: grey gutter on 3+ sides (11-12 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/rockslide-ram.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 20% transparent: needs a full background",
+    "qa size: 89x89, needs 256x256"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/terrier-pup.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)",
+    "qa stray: stray pixels/1000 13.29 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/the-sixfold.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: a red sigil, no creature",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/tithe-collector.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: dark upright figure, hard to read",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/tusked-vanguard.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: boar upright with a shield (hands, human stance)",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/war-drum-mandrill.png",
+   "kind": "card",
+   "checks": [],
+   "vision": "seen on a 96 px sheet: mandrill upright beating a drum (hands)",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/war-panther.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)",
+    "qa stray: stray pixels/1000 13.04 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/ashrain.png",
+   "kind": "field",
+   "checks": [],
+   "vision": "greyscale, off the warm palette",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/ashy.png",
+   "kind": "field",
+   "checks": [],
+   "vision": "greyscale, off the warm palette",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/pitch.png",
+   "kind": "field",
+   "checks": [],
+   "vision": "almost black with two eyes, little reads at 68 px",
+   "action": "review"
+  },
+  {
+   "path": "art/areas/smith.png",
+   "kind": "icon",
+   "checks": [
+    "qa text: letter-like marks, 6 in a row at row y=7 x=45-93 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/autumn-leaf.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/bamboo.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/bone.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/bramble.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/cloud-stone.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/coral.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/crystal.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/driftwood.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/glow-moss.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/gold.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/honeycomb.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/ice.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/kelp.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/lava-rock.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/lily-pond.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/metal.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/moss.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/mud.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/obsidian.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/root.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/sand.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/snow.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/stone.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/thorn.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/wood.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/adder-ambusher.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.26 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/apollo-butterfly.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.57 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/arctic-fox-raider.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=71 x=16-41 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/ash-cloud-condor.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/bee-forager.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.59 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/bee-swarmling.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/beetle-grunt.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=119 x=43-60 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/berserker-boar.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 24% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/blue-ringed-octopus.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.24 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/boar-rampager.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 39% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/bog-behemoth.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 20% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/bramble-sprout.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 25% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/buck-brawler.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 29% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/cataphract-destrier.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 26% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/caustic-scorpion.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/cave-warlord.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 27% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/chipmunk-forager.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 20% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/chipmunk-hoarder.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 33% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/cinder-skeleton.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 41% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/clownfish-scout.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 7 in a row at row y=99 x=8-72 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/colossal-squid.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-10 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/compost-grub.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 13% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/coral-polyp-colony.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=32 x=8-50 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/cricket-drummer.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 44% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/crossed-eyes.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 7 in a row at row y=18 x=5-42 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/daily-post.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=108 x=1-33 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/dendrogaster.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-6 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/duckling.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (2-2 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/field-vole.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 8.69 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/forager-ant.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/fox-kit.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 36% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/gangrenous-leech.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 36% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/gannet-nestweaver.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 14.68 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/gatling-hog.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.69 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/giant-tube-worm.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (8-16 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/glacier-wolf-pack.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/glow-worm.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.51 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/gold-throat-elder.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 10.52 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/golden-eagle-diver.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=86 x=42-72 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/great-horned-owl.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/great-skua.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=244 x=190-233 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/grizzly-vanguard.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 19% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/hummingbird-needler.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 14% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/ice-petrel.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=212 x=27-66 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/jaguar-stalker.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/kittiwake-flock.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 10.27 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/leafy-sea-dragon.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (14-14 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/lemming-swarm.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.64 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/leopard-seal.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=94 x=104-138 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/lucky-hopper.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 40% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/magma-vent.png",
+   "kind": "card",
+   "checks": [
+    "qa band: banding/1000 14.81 (golden worst 4.43)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/magma-wraith.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 40% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/man-o-war.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=33 x=1-35 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/mangrove-manatee.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=100 x=0-30 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/mantis-shrimp.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 12.00 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/meadow-rabbit.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.86 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/mire-rat.png",
+   "kind": "card",
+   "checks": [
+    "qa band: banding/1000 15.50 (golden worst 4.43)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/mist-net-otter.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=180 x=47-72 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/mudpuppy.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 6 in a row at row y=24 x=97-125 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/nautiloid.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.07 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/net-thrower.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=38 x=6-32 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/netmender-harpoon.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=210 x=72-106 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/oarfish.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-8 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/okapi.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-6 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/old-snapjaw.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (6-8 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/old-sturgeon.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 12.09 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/otter-kit.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (6-12 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/otter-shieldback.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/pack-rat-looter.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 35% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/parrotfish.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 12.28 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/phoenix-fledgling.png",
+   "kind": "card",
+   "checks": [
+    "qa size: 89x89, needs 256x256"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/pistol-shrimp.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.13 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/pronghorn-racer.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=244 x=6-33 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/pufferfish-bulwark.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 10.79 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/quillguard.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 24% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/rabbit-kit.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 13.53 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/raccoon-warlord.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 20% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/raft-spider.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=29 x=157-193 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/reef-shark.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.00 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/rodent-king.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 24% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/salp.png",
+   "kind": "card",
+   "checks": [
+    "qa band: banding/1000 15.16 (golden worst 4.43)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/salvager-hermit-crab.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 10.96 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/silverback-brawler.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/skull-vulture.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 42% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/squires-mount.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 47% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/talon-archer.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 24% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/thorn-shrike.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 9.76 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/trapdoor-spider.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 16% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/tunnel-wyrm.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/vampire-squid.png",
+   "kind": "card",
+   "checks": [
+    "qa read: readability at 68 px 19.4 (golden worst 58.4)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/victoria-regia.png",
+   "kind": "card",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-6 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/vigil-owl.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 6 in a row at row y=183 x=107-144 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/warhorse-charger.png",
+   "kind": "card",
+   "checks": [
+    "qa background: 35% transparent: needs a full background"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/wolfsbane-alpha.png",
+   "kind": "card",
+   "checks": [
+    "qa read: readability at 68 px 19.8 (golden worst 58.4)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/woodland-caribou.png",
+   "kind": "card",
+   "checks": [
+    "qa stray: stray pixels/1000 10.39 (golden worst 2.46)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/wrong-way-salmon.png",
+   "kind": "card",
+   "checks": [
+    "qa text: letter-like marks, 5 in a row at row y=0 x=29-62 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/blindfury.png",
+   "kind": "field",
+   "checks": [
+    "qa stray: stray pixels/1000 19.78 (golden worst 4.00)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/hail.png",
+   "kind": "field",
+   "checks": [
+    "qa text: letter-like marks, 6 in a row at row y=97 x=94-162 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/midsummer.png",
+   "kind": "field",
+   "checks": [
+    "qa stray: stray pixels/1000 16.06 (golden worst 4.00)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/thunderstorm.png",
+   "kind": "field",
+   "checks": [
+    "qa stray: stray pixels/1000 17.38 (golden worst 4.00)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/wildfire.png",
+   "kind": "field",
+   "checks": [
+    "qa stray: stray pixels/1000 18.33 (golden worst 4.00)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/fields/wildrage.png",
+   "kind": "field",
+   "checks": [
+    "qa stray: stray pixels/1000 14.30 (golden worst 4.00)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/grounds/m1.png",
+   "kind": "ground",
+   "checks": [
+    "qa text: letter-like marks, 9 in a row at row y=85 x=27-77 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mfr.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj1.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj2.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj3.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj4.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mpd.png",
+   "kind": "map",
+   "checks": [
+    "qa style: style distance 7.0 (warn 2.2)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/cave-floor.png",
+   "kind": "scene",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (3-3 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/meadow-floor.png",
+   "kind": "scene",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (2-3 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/mushroom-bg.png",
+   "kind": "scene",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (4-5 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/reef-floor.png",
+   "kind": "scene",
+   "checks": [
+    "qa text: letter-like marks, 6 in a row at row y=108 x=63-92 (native px): look for text"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/savanna-floor.png",
+   "kind": "scene",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (3-4 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/springs-bg.png",
+   "kind": "scene",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (3-4 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/scenes/taiga-floor.png",
+   "kind": "scene",
+   "checks": [
+    "qa margin: grey gutter on 3+ sides (2-2 px): crop it off"
+   ],
+   "vision": "",
+   "action": "review"
+  }
+ ],
+ "warn_only": {
+  "card": 562,
+  "portrait": 2,
+  "field": 49,
+  "floor": 25,
+  "scene": 6,
+  "boardframe": 13,
+  "cardframe": 13,
+  "map": 18,
+  "icon": 3
+ }
+}
