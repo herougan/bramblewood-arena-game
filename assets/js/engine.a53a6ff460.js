@@ -27584,7 +27584,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5b99bdc41f", "es": "assets/lang/es.js?v=e40e57c302", "fr": "assets/lang/fr.js?v=a652d8e63c", "id": "assets/lang/id.js?v=3255f34a4e", "it": "assets/lang/it.js?v=f9717c14fc", "ja": "assets/lang/ja.js?v=31db45884f", "ko": "assets/lang/ko.js?v=04abc992f7", "pt": "assets/lang/pt.js?v=6972401e1f", "ta": "assets/lang/ta.js?v=37b6cafab5", "tl": "assets/lang/tl.js?v=b0aea95a20", "zh-Hans": "assets/lang/zh-Hans.js?v=1718b5f3e3", "zh-Hant": "assets/lang/zh-Hant.js?v=30c33dcb77"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5717259c68", "es": "assets/lang/es.js?v=f527778384", "fr": "assets/lang/fr.js?v=0ba9e290b5", "id": "assets/lang/id.js?v=fbeedfffbe", "it": "assets/lang/it.js?v=1a3d7e3b4a", "ja": "assets/lang/ja.js?v=9324df61af", "ko": "assets/lang/ko.js?v=008923d570", "pt": "assets/lang/pt.js?v=52b88dd40e", "ta": "assets/lang/ta.js?v=334c8b2484", "tl": "assets/lang/tl.js?v=91c72901d5", "zh-Hans": "assets/lang/zh-Hans.js?v=23db1b0bbd", "zh-Hant": "assets/lang/zh-Hant.js?v=1f02659cc5"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32097,26 +32097,26 @@ const TEXT =  {
   "ui.tiles1-act-lay-desc": "Lays a tile with number N on the enemy slot facing it, or on its own slot.",
   "ui.tf20-gator-name": "Gator Channels",
   "ui.tf20-gator-short": "{n} slots a side: Deep Water",
-  "ui.tf20-gator": "{n} slots on each side are Deep Water all fight: a unit there is Wet and takes 1 water a round, unless it has Tide or flies.",
+  "ui.tf20-gator": "{n} slots a side are Deep Water: Wet, and 1 water a round unless Tide or Flying.",
   "ui.tf20-gator-codex": "The same columns on both sides, picked as the fight starts.",
   "ui.tf20-stalactites-name": "Stalactites",
   "ui.tf20-stalactites-short": "A stalactite may fall ({n}%)",
-  "ui.tf20-stalactites": "From round 2, {n}% chance a round: a stalactite falls on a unit for 2 (not Flying units), and its slot turns to Rubble.",
-  "ui.tf20-rubble-codex": "Rubble lasts 3 rounds: that side can't play a card into the slot; a unit already there stays.",
+  "ui.tf20-stalactites": "From round 2, {n}% a round: a stalactite hits a unit for 2 and its slot turns to Rubble.",
+  "ui.tf20-rubble-codex": "Flying units are clear of it. Rubble lasts 3 rounds: that side can't play a card into the slot; a unit already there stays.",
   "ui.tf20-timberfall-name": "Timberfall",
   "ui.tf20-timberfall-short": "A redwood may fall ({n}%)",
-  "ui.tf20-timberfall": "From round 2, {n}% chance a round: a redwood falls along a column, 4 to the units there on both sides (not Flying units), and both slots turn to Rubble.",
+  "ui.tf20-timberfall": "From round 2, {n}% a round: a redwood falls along a column: 4 to both sides, both slots Rubble.",
   "ui.tf20-mudflats-name": "Mud Flats",
   "ui.tf20-mudflats-short": "At Ebb, {n} slots a side: Mud",
-  "ui.tf20-mudflats": "The Tide comes and goes. At each Ebb, {n} slots on each side turn to Mud for the round: a unit there waits 1 more round and loses Swift and Pounce.",
-  "ui.tf20-mudflats-codex": "The same columns each Ebb, on both sides. A unit standing there when the mud comes sinks in too.",
+  "ui.tf20-mudflats": "At each Ebb, {n} slots a side turn to Mud: Wait +1, and no Swift or Pounce there.",
+  "ui.tf20-mudflats-codex": "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.",
   "ui.tf20-branches-name": "High Branches",
   "ui.tf20-branches-short": "{n} slots a side: High Ground",
-  "ui.tf20-branches": "{n} slots on each side are High Ground all fight: shots from there deal 1 more, and units there never miss in fog.",
+  "ui.tf20-branches": "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.",
   "ui.tf20-chill-name": "Desert Chill",
   "ui.tf20-chill-short": "Frigid by night",
-  "ui.tf20-chill": "By night, the desert freezes: each round one random unit a side gets a freeze counter (+1 on its clock). Units that resist cold are spared.",
-  "ui.tf20-chill-codex": "By day it rests. Units weak to cold also take 1.",
+  "ui.tf20-chill": "By night, each round one random unit a side gets a freeze counter (+1 on its clock).",
+  "ui.tf20-chill-codex": "By day it rests. Units that resist cold are spared; units weak to cold also take 1.",
   "ui.tf20-grade-2": "{name} II",
   "ui.tf20-grade-3": "{name} III",
   "ui.tf20-tall-grass": "Stealth units attack first. Pounce deals double damage.",
