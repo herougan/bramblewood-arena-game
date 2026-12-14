@@ -93,3 +93,12 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
 - 23:55 field plan applied (tools/balroad3_fields_2026_12_14.py -> docs/design/field3-2026-12-01.json -> canonical/map-fields.json): 16 fights
   (0-3, 3-4, 4-3, 4-4, 4-6, 7-7, 8-5, 9-4, 9-5, 9-7, 17-1, 17-2, 18-3, 18-4, 19-4); tests field3 3929/3929, tiles1-fields20 134/134.
   The lock is held by another agent's job (decks1 auto.sh) since 23:46; the swap checks, 10-7 probes and the bake wait.
+- 00:05 (12-15) the lock is held by DECKS1 (another agent's one-hold run, about 1.75 h from 23:46), so the fresh-seed checks of the swaps moved to
+  GitHub: balroad3-f1 (run 49328823443, seeds 5100, 200 games, at a40f2e802: fields only) and balroad3-f2 (run 49329099530, the same seeds, at
+  a1bc4facd: the 20 trial swaps). Kept (closes 2+ on fresh seeds; docs/balance/balroad3-fixes.jsonl, applied with dated notes): 10-2 98.5 -> 87.5
+  (84), 11-4 87 -> 81 (72), 13-7 61.5 -> 44 (40), 14-4 89 -> 85 (67.5), 14-6 71 -> 56.5 (60), 15-3 96.5 -> 75.5 (81.4), 15-7 81.5 -> 60.5 (64.3),
+  16-5 84.5 -> 71.5 (66), 16-7 51 -> 38 (40), 18-5 57.5 -> 31 (40), 6-3 90.5 -> 64.5 (68), 6-5 92 -> 90 (66), 9-2 98 -> 80 (85), 9-8 69 -> 39.5
+  (40), 4-2 96.5 -> 83 (84; River Dolphin x2 for Green Frog x2, decision SKPREM1-3). Dropped: 13-5 (74.5 -> 77.5), 14-5 (+1), 6-2 (+1), 9-6 (+1.5).
+  15-5's Clownfish move (85.5 -> 69.5) would put the Clownfish in 7 of Map 15's fights (skir1: 6): Reef Shark x1 -> Giant Clam x1 instead
+  (seeds 7300 85 -> 73; fresh check in the next GitHub run). skir1_rules: no new break, Map 18's 5 mix breaks gone; lead 732/745 as before.
+  The local queue (vs_run.sh, the 4-2 search) was stopped as GitHub did its work.
