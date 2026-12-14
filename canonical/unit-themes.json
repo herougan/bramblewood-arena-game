@@ -1322,7 +1322,7 @@
   "units": 972,
   "live": 968,
   "pool": 4,
-  "proposed": 126,
+  "proposed": 125,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
@@ -4046,7 +4046,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 20,
+     "m7": 15,
      "msr": 10,
      "mjd": 4,
      "mj": 1,
@@ -5582,7 +5582,7 @@
     "home": [],
     "fights": {
      "mh": 3,
-     "mtg": 9
+     "mtg": 12
     }
    },
    "source": "pack",
@@ -5796,7 +5796,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 8
+     "mtg": 7
     }
    },
    "source": "pack",
@@ -6254,7 +6254,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 2,
-   "firstMap": 6,
+   "firstMap": 7,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -6276,7 +6276,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 3,
      "m8": 17,
      "m11": 4,
      "ms": 10
@@ -6389,7 +6388,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 7,
+     "m4": 9,
      "mn": 2
     }
    },
@@ -6928,11 +6927,11 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 8,
+     "ml": 7,
      "m11": 6,
      "m6": 1,
      "mx": 3,
-     "muc": 7
+     "muc": 6
     }
    },
    "source": "pack",
@@ -7467,9 +7466,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 13,
+     "ml": 14,
      "mt": 1,
-     "muc": 9
+     "muc": 10
     }
    },
    "source": "pack",
@@ -8494,8 +8493,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 4,
+   "firstMap": 18,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -8520,7 +8519,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "my": 2
+    }
    },
    "source": "pack",
    "why": {
@@ -9343,7 +9344,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 6,
+     "m7": 13,
      "muc": 6
     }
    },
@@ -9456,7 +9457,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 3,
+     "m2": 4,
      "mkf": 10
     }
    },
@@ -10305,7 +10306,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 26,
+     "m4": 23,
      "mn": 2,
      "m11": 4,
      "m9": 3,
@@ -11322,7 +11323,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "mangrove"
+    "mangrove",
+    "caves"
    ],
    "family": "reptile",
    "sub": "Reptile",
@@ -11359,13 +11361,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 9,
+     "mk": 6,
      "muc": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Mangrove",
+    "biome": "type Mangrove; fights mostly on caves",
     "family": "species Reptile",
     "faction": "hunter type / name"
    }
@@ -11475,7 +11477,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 1
+     "mk": 4
     }
    },
    "source": "pack",
@@ -12950,7 +12952,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 15,
+     "m2": 13,
      "m7": 14,
      "mj": 1,
      "muc": 6
@@ -13575,7 +13577,7 @@
     "fights": {
      "mf": 4,
      "mh": 5,
-     "mtg": 14
+     "mtg": 12
     }
    },
    "source": "map",
@@ -26012,7 +26014,7 @@
      "mh"
     ],
     "fights": {
-     "mh": 9,
+     "mh": 7,
      "mcm": 8,
      "muc": 12
     }
@@ -27325,7 +27327,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 7
+     "mh": 11
     }
    },
    "source": "pack",
@@ -28732,8 +28734,7 @@
    "status": "live",
    "rarity": "veryrare",
    "biomes": [
-    "meadow-forest",
-    "jungle"
+    "meadow-forest"
    ],
    "family": "mammal",
    "sub": "Canid",
@@ -28742,8 +28743,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "large",
-   "stage": 4,
-   "firstMap": 18,
+   "stage": 1,
+   "firstMap": 3,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -28769,13 +28770,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "my": 2
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "type Forest; fights mostly on jungle",
+    "biome": "type Forest",
     "family": "species Canid",
     "faction": "hunter type / name"
    },
@@ -29423,7 +29422,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 5,
+     "m2": 6,
      "mcq": 8,
      "m10": 2
     }
@@ -29633,8 +29632,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 19,
-     "muc": 11
+     "ml": 17,
+     "muc": 7
     }
    },
    "source": "pack",
@@ -30147,7 +30146,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 22
+     "mp": 20
     }
    },
    "source": "pack",
@@ -30594,14 +30593,14 @@
    "animalGroup": "mayfly",
    "subtype": null,
    "faction": "wild",
-   "size": "tiny",
+   "size": "small",
    "stage": 4,
    "firstMap": 35,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 0,
-    "attack": 1,
-    "health": 4,
+    "attack": 2,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -32191,13 +32190,13 @@
    "animalGroup": "wasp",
    "subtype": null,
    "faction": "hives",
-   "size": "tiny",
+   "size": "small",
    "stage": 4,
    "firstMap": 35,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 0,
-    "attack": 2,
+    "attack": 3,
     "health": 3,
     "dmg": "physical",
     "resist": []
@@ -34587,7 +34586,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 4
+     "mw": 9
     }
    },
    "source": "pack",
@@ -37226,7 +37225,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 6
+     "mw": 5
     }
    },
    "source": "map",
@@ -38119,7 +38118,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 23,
+     "m4": 21,
      "muc": 9
     }
    },
@@ -38235,7 +38234,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 2,
+     "m4": 5,
      "mjd": 11
     }
    },
@@ -38856,7 +38855,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 17
+     "m7": 14
     }
    },
    "source": "pack",
@@ -39025,7 +39024,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 17,
+     "m7": 18,
      "mtp": 10,
      "mj": 2
     }
@@ -41417,7 +41416,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 16,
+     "mh": 14,
      "m6": 1,
      "muc": 9
     }
@@ -42112,7 +42111,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15,
+     "mw": 14,
      "mk": 1,
      "ms": 9
     }
@@ -51440,12 +51439,12 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 2,
     "attack": 5,
-    "health": 12,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -51462,7 +51461,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mp": 2
+    }
    },
    "source": "pack",
    "why": {
@@ -52313,8 +52314,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 7,
-     "muc": 4
+     "ml": 9,
+     "muc": 8
     }
    },
    "source": "pack",
@@ -56030,96 +56031,6 @@
    }
   },
   {
-   "id": "dire-howler-monkey",
-   "name": "Sundered Howler Monkey",
-   "internalName": "Dire Howler Monkey",
-   "nameProposal": true,
-   "icon": "🐒",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "jungle",
-    "volcanic-ash"
-   ],
-   "family": "mammal",
-   "sub": "Primate",
-   "animal": "howler monkey",
-   "animalGroup": "monkey",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 4,
-   "firstMap": 40,
-   "body": {
-    "cost": 1,
-    "wait": 0,
-    "attack": 1,
-    "health": 12,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Rainforest",
-    "Primate"
-   ],
-   "maps": {
-    "home": [
-     "m11"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "howler-monkey",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 1.71
-    },
-    "N": 19.33,
-    "N2": 65.18,
-    "x1": 15,
-    "x2": 12,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 0,
-     "attack": 1,
-     "health": 11
-    },
-    "baseSkills": [
-     [
-      "nocturnal",
-      null
-     ],
-     [
-      "intimidate",
-      1
-     ]
-    ],
-    "map": "m11",
-    "mapName": "The Sundered Peak",
-    "mapNo": 40
-   },
-   "why": {
-    "biome": "Howler Monkey's ground, later on The Sundered Peak (Map 40)",
-    "family": "from Howler Monkey",
-    "faction": "from Howler Monkey"
-   }
-  },
-  {
    "id": "dire-thornvine-lasher",
    "name": "Sundered Thornvine Lasher",
    "internalName": "Dire Thornvine Lasher",
@@ -59487,10 +59398,10 @@
    "stage": 4,
    "firstMap": 56,
    "body": {
-    "cost": 3,
+    "cost": 2,
     "wait": 2,
     "attack": 5,
-    "health": 13,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -59513,17 +59424,17 @@
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
-    "lumber": 2,
+    "lumber": 1,
     "wait": 0,
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.08
+     "health": 1.11
     },
-    "N": 36,
-    "N2": 226.08,
-    "x1": 28,
-    "x2": 65,
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 50,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -59533,8 +59444,8 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 5,
-     "health": 14
+     "attack": 6,
+     "health": 13
     },
     "baseSkills": [
      [

@@ -107,3 +107,7 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   seeds 5100 (balroad3-f3, run 49330424561): 102 / 117 / 4 (balroad3-f1, fields only: 89 / 103 / 8). 15-5's Giant Clam: 85.5 -> 78.5 fresh
   (72.9), kept (note filled in). Beyond 20 on 9100: 14-5 +32.5, 10-7 +29, 10-6 +25.5, 17-7 -26, 6-5 +25, 2-4 +21, 14-4 +20.5.
   (The 23:55 line's "16 fights" is 15.)
+- 00:40 CI tests at 7c00f8914 (run 49331570779): 92 failing vs 87 at 7aaab793e; new: bal2 (6-3's Cottonmouth x3 is a Rare in a normal skirmish
+  before Map 10), unit-themes (regenerated now), e5det / fx1206 / adminreq1 (browser checks on index.html, not rebuilt since the data changes:
+  rebuild queued under the lock). 6-3 now takes the search's other move, Raft Spider x4 -> Fire Ant x4 (seeds 7300 93.5 -> 85; fresh check on
+  GitHub, only=6-3); bal2 208/208, skir1_rules no new break.
