@@ -1,0 +1,760 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2026-12-14T00:16:37.926Z",
+ "fingerprint": "898d3a5b391d",
+ "map": {
+  "id": "my",
+  "num": 18,
+  "name": "The Canopy"
+ },
+ "level": 1,
+ "pool": [
+  "amber-cicada",
+  "barkplate-beetle",
+  "bolas-spider",
+  "camouflage-frog",
+  "dhole-matriarch",
+  "dhole-runner",
+  "diving-bell-spider",
+  "dust-hyena",
+  "fishing-cat",
+  "fungus-gnat-cloud",
+  "glasswing-butterfly",
+  "gloom-gibbon",
+  "hoopoe-herald",
+  "howler-monkey",
+  "ironback-gorilla",
+  "jaguar-stalker",
+  "kinkajou-lurker",
+  "leopard-slug",
+  "mangrove-manatee",
+  "marula-monkey",
+  "mosquito-cloud",
+  "proboscis-monkey",
+  "siege-rhino",
+  "silverback-brawler",
+  "stoat-cutthroat",
+  "talon-archer",
+  "velvet-worm",
+  "wolf-spider-mother"
+ ],
+ "poolNames": [
+  "Cicada",
+  "Bark Beetle",
+  "Bolas Spider",
+  "Camouflage Frog",
+  "Dhole Matriarch",
+  "Dhole",
+  "Diving Bell Spider",
+  "Spotted Hyena",
+  "Fishing Cat",
+  "Fungus Gnat",
+  "Glasswing Butterfly",
+  "Gloom Gibbon",
+  "Hoopoe",
+  "Howler Monkey",
+  "Ironback Gorilla",
+  "Jaguar",
+  "Kinkajou",
+  "Leopard Slug",
+  "Manatee",
+  "Vervet Monkey",
+  "Mosquito",
+  "Proboscis Monkey",
+  "Armoured Rhino",
+  "Mountain Gorilla",
+  "Stoat",
+  "Red-tailed Hawk",
+  "Velvet Worm",
+  "Wolf Spider"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "amber-cicada",
+   "bolas-spider",
+   "camouflage-frog",
+   "dhole-matriarch",
+   "dhole-runner",
+   "fishing-cat",
+   "glasswing-butterfly",
+   "gloom-gibbon",
+   "howler-monkey",
+   "ironback-gorilla",
+   "jaguar-stalker",
+   "kinkajou-lurker",
+   "mosquito-cloud",
+   "proboscis-monkey",
+   "silverback-brawler",
+   "velvet-worm"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 12000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:14-A-1",
+   "label": "vs 14-A-1 skirmish's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:14-A-2",
+   "label": "vs 14-A-2 skirmish's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:14-A-3",
+   "label": "vs 14-A-3 skirmish's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:14-A-4",
+   "label": "vs 14-A-4 elite's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|fight:14-A-5",
+   "label": "vs 14-A-5 miniboss's deck",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 14-A-1's field",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|ref:road18",
+   "label": "vs reference deck (Map 18) under 14-A-2's field",
+   "weight": 0.125
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 14-A-3's field",
+   "weight": 0.125
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "amber-cicada",
+    "barkplate-beetle",
+    "bolas-spider",
+    "camouflage-frog",
+    "dhole-matriarch",
+    "dhole-runner",
+    "diving-bell-spider",
+    "fishing-cat",
+    "glasswing-butterfly",
+    "gloom-gibbon",
+    "ironback-gorilla",
+    "jaguar-stalker",
+    "kinkajou-lurker",
+    "mangrove-manatee",
+    "marula-monkey",
+    "proboscis-monkey",
+    "siege-rhino",
+    "silverback-brawler",
+    "stoat-cutthroat",
+    "talon-archer",
+    "velvet-worm",
+    "wolf-spider-mother"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "dust-hyena",
+    "fungus-gnat-cloud",
+    "hoopoe-herald",
+    "howler-monkey",
+    "leopard-slug",
+    "mosquito-cloud"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:cleave",
+   "label": "cleave (skill family)",
+   "cards": [
+    "fishing-cat",
+    "jaguar-stalker",
+    "silverback-brawler",
+    "stoat-cutthroat"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 12,
+   "moves": 6,
+   "games": 3104,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 12,
+   "moves": 5,
+   "games": 3024,
+   "apartFromEarlier": 12
+  },
+  {
+   "focus": "family:cleave",
+   "steps": 14,
+   "moves": 5,
+   "games": 3056,
+   "apartFromEarlier": 10
+  },
+  {
+   "focus": "open",
+   "steps": 12,
+   "moves": 5,
+   "games": 3168,
+   "apartFromEarlier": 8
+  }
+ ],
+ "apart": 6,
+ "seconds": 195,
+ "games": 12864,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (12 copies at 1+ Lumber, average 0.6)",
+    "night x8"
+   ],
+   "deck": {
+    "glasswing-butterfly": 3,
+    "hoopoe-herald": 4,
+    "howler-monkey": 4,
+    "kinkajou-lurker": 4,
+    "siege-rhino": 2,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "howler-monkey",
+     "name": "Howler Monkey",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "kinkajou-lurker",
+     "name": "Kinkajou",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "glasswing-butterfly",
+     "name": "Glasswing Butterfly",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Armoured Rhino",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.9062,
+   "ci": [
+    0.8693,
+    0.9432
+   ],
+   "avgLumber": 0.6,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 8,
+    "1": 12
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "night",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:14-A-1",
+     "label": "vs 14-A-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-2",
+     "label": "vs 14-A-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-3",
+     "label": "vs 14-A-3 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-4",
+     "label": "vs 14-A-4 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-5",
+     "label": "vs 14-A-5 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 14-A-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road18",
+     "label": "vs reference deck (Map 18) under 14-A-2's field",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 14-A-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 8
+  },
+  {
+   "focus": "family:cleave",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.5)",
+    "cleave x9",
+    "night x8"
+   ],
+   "deck": {
+    "dust-hyena": 3,
+    "fishing-cat": 3,
+    "howler-monkey": 4,
+    "jaguar-stalker": 3,
+    "leopard-slug": 4,
+    "stoat-cutthroat": 3
+   },
+   "cards": [
+    {
+     "id": "howler-monkey",
+     "name": "Howler Monkey",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "leopard-slug",
+     "name": "Leopard Slug",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "fishing-cat",
+     "name": "Fishing Cat",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "jaguar-stalker",
+     "name": "Jaguar",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.875,
+   "ci": [
+    0.8309,
+    0.9191
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 11,
+    "1": 9
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "cleave",
+     "n": 9
+    },
+    {
+     "f": "night",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:14-A-1",
+     "label": "vs 14-A-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-2",
+     "label": "vs 14-A-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-3",
+     "label": "vs 14-A-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-4",
+     "label": "vs 14-A-4 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-5",
+     "label": "vs 14-A-5 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 14-A-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road18",
+     "label": "vs reference deck (Map 18) under 14-A-2's field",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 14-A-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (15 copies at 0 Lumber)",
+    "economy (4 resource makers)",
+    "night x10"
+   ],
+   "deck": {
+    "dust-hyena": 4,
+    "howler-monkey": 3,
+    "kinkajou-lurker": 3,
+    "leopard-slug": 4,
+    "mosquito-cloud": 4,
+    "siege-rhino": 2
+   },
+   "cards": [
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "leopard-slug",
+     "name": "Leopard Slug",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "mosquito-cloud",
+     "name": "Mosquito",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "howler-monkey",
+     "name": "Howler Monkey",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "kinkajou-lurker",
+     "name": "Kinkajou",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Armoured Rhino",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.8437,
+   "ci": [
+    0.7984,
+    0.8891
+   ],
+   "avgLumber": 0.25,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "night",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:14-A-1",
+     "label": "vs 14-A-1 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-2",
+     "label": "vs 14-A-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-3",
+     "label": "vs 14-A-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-4",
+     "label": "vs 14-A-4 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-5",
+     "label": "vs 14-A-5 miniboss's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 14-A-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road18",
+     "label": "vs reference deck (Map 18) under 14-A-2's field",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 14-A-3's field",
+     "p": 0.8333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.6)",
+    "night x8"
+   ],
+   "deck": {
+    "barkplate-beetle": 3,
+    "dust-hyena": 3,
+    "hoopoe-herald": 4,
+    "howler-monkey": 4,
+    "jaguar-stalker": 2,
+    "kinkajou-lurker": 4
+   },
+   "cards": [
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "howler-monkey",
+     "name": "Howler Monkey",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "kinkajou-lurker",
+     "name": "Kinkajou",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "barkplate-beetle",
+     "name": "Bark Beetle",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "jaguar-stalker",
+     "name": "Jaguar",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8333,
+   "ci": [
+    0.7838,
+    0.8829
+   ],
+   "avgLumber": 0.6,
+   "avgWait": 0.6,
+   "curve": {
+    "0": 11,
+    "1": 6,
+    "2": 3
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "night",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:14-A-1",
+     "label": "vs 14-A-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-2",
+     "label": "vs 14-A-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-3",
+     "label": "vs 14-A-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-4",
+     "label": "vs 14-A-4 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-5",
+     "label": "vs 14-A-5 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 14-A-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road18",
+     "label": "vs reference deck (Map 18) under 14-A-2's field",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 14-A-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map my --pool amber-cicada,barkplate-beetle,bolas-spider,camouflage-frog,dhole-matriarch,dhole-runner,diving-bell-spider,dust-hyena,fishing-cat,fungus-gnat-cloud,glasswing-butterfly,gloom-gibbon,hoopoe-herald,howler-monkey,ironback-gorilla,jaguar-stalker,kinkajou-lurker,leopard-slug,mangrove-manatee,marula-monkey,mosquito-cloud,proboscis-monkey,siege-rhino,silverback-brawler,stoat-cutthroat,talon-archer,velvet-worm,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:cleave,open --anchor amber-cicada,bolas-spider,camouflage-frog,dhole-matriarch,dhole-runner,fishing-cat,glasswing-butterfly,gloom-gibbon,howler-monkey,ironback-gorilla,jaguar-stalker,kinkajou-lurker,mosquito-cloud,proboscis-monkey,silverback-brawler,velvet-worm --anchor-min 10 --level 1 --mode map-true"
+}
