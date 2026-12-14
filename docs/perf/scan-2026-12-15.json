@@ -1,0 +1,3566 @@
+{
+ "date": "2026-12-15",
+ "tool": "node tools/perf/scan.js",
+ "formula": "cost = max(TBT of the first open, TBT warm) + 0.5 x jank (390 px, 4x); load weight = kB x 0.89 ms (fast 4G)",
+ "shards": [
+  {
+   "shard": "fights-1366-high",
+   "seconds": 93
+  },
+  {
+   "shard": "fights-1366-med",
+   "seconds": 83
+  },
+  {
+   "shard": "fights-390-high",
+   "seconds": 102
+  },
+  {
+   "shard": "fights-390-med",
+   "seconds": 101
+  },
+  {
+   "shard": "load",
+   "seconds": 37
+  },
+  {
+   "shard": "screens-1366",
+   "seconds": 124
+  },
+  {
+   "shard": "screens-390",
+   "seconds": 203
+  }
+ ],
+ "top15": [
+  {
+   "rank": 1,
+   "name": "shop: pack opening",
+   "group": "LAG1",
+   "cost_ms": 9564,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "shop: pack opening",
+    "group": "LAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 1566,
+    "first_open_cpu_ms": 4347,
+    "wall_ms": 7828,
+    "cpu_ms": 7640,
+    "script_ms": 1469,
+    "tbt_ms": 5856,
+    "long_tasks": 24,
+    "max_task_ms": 2345,
+    "style_ms": 1335.1,
+    "style_n": 58,
+    "layout_ms": 816.9,
+    "layout_n": 28,
+    "paint_ms": 912.3,
+    "frames": 15,
+    "frame_p50": 350,
+    "frame_p95": 2949.9,
+    "frames_over_50": 15,
+    "jank_ms": 7416,
+    "heap_mb": 25.7,
+    "dom_nodes": 1703
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "shop: pack opening",
+    "group": "LAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 248,
+    "first_open_cpu_ms": 1778,
+    "wall_ms": 5396,
+    "cpu_ms": 1998,
+    "script_ms": 161,
+    "tbt_ms": 468,
+    "long_tasks": 6,
+    "max_task_ms": 406,
+    "style_ms": 298.6,
+    "style_n": 73,
+    "layout_ms": 67,
+    "layout_n": 27,
+    "paint_ms": 86.9,
+    "frames": 41,
+    "frame_p50": 100,
+    "frame_p95": 200,
+    "frames_over_50": 39,
+    "jank_ms": 4715,
+    "heap_mb": 25.9,
+    "dom_nodes": 1735
+   },
+   "profile_entry": [
+    {
+     "name": "frame",
+     "ms": 1092
+    },
+    {
+     "name": "openPackAnimation",
+     "ms": 738
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 310
+    },
+    {
+     "name": "ambLoop",
+     "ms": 129
+    },
+    {
+     "name": "refreshEnergyHud",
+     "ms": 106
+    },
+    {
+     "name": "sched",
+     "ms": 101
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "frame app.js:48737",
+     "ms": 1045
+    },
+    {
+     "name": "focus [native]",
+     "ms": 439
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 274
+    },
+    {
+     "name": "querySelector [native]",
+     "ms": 82
+    },
+    {
+     "name": "buildCardDefs app.js:3101",
+     "ms": 69
+    },
+    {
+     "name": "setItem [native]",
+     "ms": 61
+    },
+    {
+     "name": "createOscillator [native]",
+     "ms": 44
+    },
+    {
+     "name": "querySelectorAll [native]",
+     "ms": 32
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "focus <- showPack:95",
+     "ms": 439
+    },
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 82
+    },
+    {
+     "name": "querySelectorAll <- ux1207TabFades:45203",
+     "ms": 31
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 24
+    },
+    {
+     "name": "getBoundingClientRect <- mfxGeo:18423",
+     "ms": 5
+    },
+    {
+     "name": "querySelectorAll <- ?",
+     "ms": 1
+    }
+   ],
+   "code": [
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "openPackAnimation",
+     "at": "arena_app.js:66606"
+    },
+    {
+     "fn": "ambLoop",
+     "at": "bramblewood-fx-e.js:118"
+    },
+    {
+     "fn": "focus",
+     "at": null
+    }
+   ],
+   "fix": "The opener builds its sound at the first reveal: SoundKit `mk` / `sched` creates a PeriodicWave and a StereoPanner per note on the main thread (createPeriodicWave + createStereoPanner = 600 ms self at 1x). Pre-render the pack stings once (OfflineAudioContext, cached buffers as `osc2buf` already does) or reuse one panner and wave per timbre; also `focus()` in showPack forces a layout (use focus({preventScroll:true}) after the first frame).",
+   "expected_gain": "300-1200 ms of main thread at 4x in the first second of an opening; the long tasks over 100 ms there",
+   "note": ""
+  },
+  {
+   "rank": 2,
+   "name": "fight, one turn (worst of Maps 1 / 10 / 20 x Effects Medium / High: fight map 20 (medium))",
+   "group": "LAG1",
+   "cost_ms": 5604,
+   "at_390_4x": {
+    "shard": "fights-390-med",
+    "name": "fight map 20 (medium) one turn",
+    "group": "LAG1",
+    "cfg": 390,
+    "map": 20,
+    "fx": "medium",
+    "started": "mpd 18-A-3",
+    "wall_ms": 11922,
+    "cpu_ms": 10436,
+    "script_ms": 2021,
+    "tbt_ms": 2772,
+    "long_tasks": 26,
+    "max_task_ms": 1037,
+    "style_ms": 1723.6,
+    "style_n": 635,
+    "layout_ms": 978.3,
+    "layout_n": 183,
+    "paint_ms": 525.1,
+    "frames": 338,
+    "frame_p50": 16.7,
+    "frame_p95": 83.4,
+    "frames_over_50": 26,
+    "jank_ms": 5664,
+    "heap_mb": 28.1,
+    "dom_nodes": 1310,
+    "played": true,
+    "over": false
+   },
+   "at_1366_1x": {
+    "shard": "fights-1366-med",
+    "name": "fight map 20 (medium) one turn",
+    "group": "LAG1",
+    "cfg": 1366,
+    "map": 20,
+    "fx": "medium",
+    "started": "mpd 18-A-3",
+    "wall_ms": 9368,
+    "cpu_ms": 4006,
+    "script_ms": 635,
+    "tbt_ms": 397,
+    "long_tasks": 9,
+    "max_task_ms": 257,
+    "style_ms": 684.2,
+    "style_n": 599,
+    "layout_ms": 307.1,
+    "layout_n": 541,
+    "paint_ms": 409.3,
+    "frames": 295,
+    "frame_p50": 16.7,
+    "frame_p95": 83.3,
+    "frames_over_50": 22,
+    "jank_ms": 4348,
+    "heap_mb": 37.6,
+    "dom_nodes": 1308,
+    "played": true,
+    "over": false
+   },
+   "profile_entry": [
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 1633
+    },
+    {
+     "name": "resolveRoundCore",
+     "ms": 1401
+    },
+    {
+     "name": "playCardByUid",
+     "ms": 1014
+    },
+    {
+     "name": "updateRoot",
+     "ms": 423
+    },
+    {
+     "name": "afterPlayerAction",
+     "ms": 257
+    },
+    {
+     "name": "run",
+     "ms": 187
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "getBoundingClientRect [native]",
+     "ms": 1216
+    },
+    {
+     "name": "querySelectorAll [native]",
+     "ms": 823
+    },
+    {
+     "name": "Qd index.html:12901",
+     "ms": 382
+    },
+    {
+     "name": "getImageData [native]",
+     "ms": 228
+    },
+    {
+     "name": "get clientWidth [native]",
+     "ms": 162
+    },
+    {
+     "name": "vis3PipSource app.js:39052",
+     "ms": 122
+    },
+    {
+     "name": "(garbage collector) [native]",
+     "ms": 99
+    },
+    {
+     "name": "renderBoard app.js:29473",
+     "ms": 92
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "getBoundingClientRect <- tick:33117",
+     "ms": 639
+    },
+    {
+     "name": "querySelectorAll <- tick:33117",
+     "ms": 608
+    },
+    {
+     "name": "getImageData <- vis3PipOffset:39064",
+     "ms": 228
+    },
+    {
+     "name": "get clientWidth <- fitTopRowControls:28613",
+     "ms": 162
+    },
+    {
+     "name": "getBoundingClientRect <- renderBoard:29473",
+     "ms": 126
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 99
+    }
+   ],
+   "code": [
+    {
+     "fn": "resolveRoundCore",
+     "at": "arena_app.js:49375"
+    },
+    {
+     "fn": "playCardByUid",
+     "at": "arena_app.js:46967"
+    },
+    {
+     "fn": "updateRoot",
+     "at": null
+    },
+    {
+     "fn": "getBoundingClientRect",
+     "at": null
+    },
+    {
+     "fn": "querySelectorAll",
+     "at": null
+    }
+   ],
+   "variants": [
+    {
+     "setup": "fight map 20 (medium) one turn",
+     "cost_ms": 5604,
+     "p4x": "CPU 10436 TBT 2772 long 26 (max 1037) p95 83.4 jank 5664",
+     "p1x": "CPU 4006 TBT 397 long 9 p95 83.3"
+    },
+    {
+     "setup": "fight map 10 (high) one turn",
+     "cost_ms": 5537,
+     "p4x": "CPU 9516 TBT 2630 long 22 (max 474) p95 100.1 jank 5814",
+     "p1x": "CPU 3881 TBT 216 long 5 p95 50.1"
+    },
+    {
+     "setup": "fight map 1 (high) one turn",
+     "cost_ms": 5527,
+     "p4x": "CPU 11952 TBT 2163 long 34 (max 648) p95 83.4 jank 6728",
+     "p1x": "CPU 5320 TBT 256 long 6 p95 50"
+    },
+    {
+     "setup": "fight map 20 (high) one turn",
+     "cost_ms": 5284,
+     "p4x": "CPU 10302 TBT 2369 long 32 (max 624) p95 99.9 jank 5830",
+     "p1x": "CPU 9493 TBT 3932 long 49 p95 400"
+    },
+    {
+     "setup": "fight map 1 (medium) one turn",
+     "cost_ms": 5158,
+     "p4x": "CPU 11214 TBT 2301 long 24 (max 660) p95 66.7 jank 5713",
+     "p1x": "CPU 4992 TBT 200 long 4 p95 50"
+    },
+    {
+     "setup": "fight map 10 (medium) one turn",
+     "cost_ms": 4968,
+     "p4x": "CPU 9501 TBT 2269 long 29 (max 581) p95 83.4 jank 5397",
+     "p1x": "CPU 3775 TBT 227 long 3 p95 50"
+    }
+   ],
+   "fix": "boardSnapGuard's per-frame loop (arena_app.js boardSnapGuard, `tick`) runs for 2.5 s after every wake and reads getBoundingClientRect / getComputedStyle / gsap.getProperty for every hand tile and board card, interleaved with gsap writes (forced layout each frame). Read all rects in one pass, then write; sample every 3rd frame (or only on a MutationObserver of the rows); skip a card with a running tween without reading it. Then fitTopRowControls (clientWidth reads each render), vis3PipOffset (canvas getImageData per new pip source; cache is per class, extend to the image) and drawFlipVfx / captureBoardCardRects (one rect read per card; batch with the snap guard's).",
+   "expected_gain": "about 40% of the main-thread time of a played turn at 4x (getBoundingClientRect alone 0.7-2.5 s per turn there); long tasks over 500 ms should drop to under 150 ms",
+   "note": ""
+  },
+  {
+   "rank": 3,
+   "name": "forge",
+   "group": "CODEXLAG1",
+   "cost_ms": 5136,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "forge",
+    "group": "CODEXLAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 3219,
+    "first_open_cpu_ms": 4552,
+    "wall_ms": 4365,
+    "cpu_ms": 4304,
+    "script_ms": 650,
+    "tbt_ms": 3126,
+    "long_tasks": 15,
+    "max_task_ms": 1188,
+    "style_ms": 527.9,
+    "style_n": 20,
+    "layout_ms": 488.3,
+    "layout_n": 48,
+    "paint_ms": 799.1,
+    "frames": 9,
+    "frame_p50": 266.6,
+    "frame_p95": 1816.6,
+    "frames_over_50": 9,
+    "jank_ms": 3833,
+    "heap_mb": 27.7,
+    "dom_nodes": 1985
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "forge",
+    "group": "CODEXLAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 792,
+    "first_open_cpu_ms": 1337,
+    "wall_ms": 3172,
+    "cpu_ms": 1033,
+    "script_ms": 84,
+    "tbt_ms": 405,
+    "long_tasks": 4,
+    "max_task_ms": 276,
+    "style_ms": 209.8,
+    "style_n": 23,
+    "layout_ms": 142.4,
+    "layout_n": 52,
+    "paint_ms": 131.5,
+    "frames": 16,
+    "frame_p50": 133.3,
+    "frame_p95": 900,
+    "frames_over_50": 14,
+    "jank_ms": 2983,
+    "heap_mb": 27.2,
+    "dom_nodes": 1981
+   },
+   "profile_entry": [
+    {
+     "name": "switchTab",
+     "ms": 914
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 364
+    },
+    {
+     "name": "frame",
+     "ms": 195
+    },
+    {
+     "name": "ambLoop",
+     "ms": 83
+    },
+    {
+     "name": "refreshEnergyHud",
+     "ms": 57
+    },
+    {
+     "name": "f",
+     "ms": 42
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "frame app.js:48737",
+     "ms": 191
+    },
+    {
+     "name": "(anonymous) app.js:3118",
+     "ms": 157
+    },
+    {
+     "name": "renderForge app.js:42669",
+     "ms": 105
+    },
+    {
+     "name": "querySelector [native]",
+     "ms": 89
+    },
+    {
+     "name": "resume [native]",
+     "ms": 80
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 70
+    },
+    {
+     "name": "setItem [native]",
+     "ms": 66
+    },
+    {
+     "name": "renderCodex app.js:6076",
+     "ms": 56
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 60
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 52
+    },
+    {
+     "name": "get scrollWidth <- ux1207TabFades:45203",
+     "ms": 33
+    },
+    {
+     "name": "querySelector <- run:28141",
+     "ms": 23
+    },
+    {
+     "name": "querySelectorAll <- ?",
+     "ms": 23
+    },
+    {
+     "name": "get scrollWidth <- ?",
+     "ms": 17
+    }
+   ],
+   "code": [
+    {
+     "fn": "switchTab",
+     "at": "arena_app.js:69020"
+    },
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "ambLoop",
+     "at": "bramblewood-fx-e.js:118"
+    },
+    {
+     "fn": "renderForge",
+     "at": "arena_app.js:61634"
+    }
+   ],
+   "fix": "The Forge page draws with `scan` (getClientRects on every tile to find the visible ones) and several scrollWidth reads in ux1207TabFades; build tiles first, then measure once with IntersectionObserver instead of per-tile getClientRects; the page-enter fade should not read layout.",
+   "expected_gain": "300-800 ms of first-open blocking at 4x",
+   "note": ""
+  },
+  {
+   "rank": 4,
+   "name": "profile",
+   "group": "CODEXLAG1",
+   "cost_ms": 4821,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "profile",
+    "group": "CODEXLAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 2988,
+    "first_open_cpu_ms": 4612,
+    "wall_ms": 3968,
+    "cpu_ms": 3874,
+    "script_ms": 816,
+    "tbt_ms": 2693,
+    "long_tasks": 15,
+    "max_task_ms": 713,
+    "style_ms": 309.6,
+    "style_n": 20,
+    "layout_ms": 210.8,
+    "layout_n": 9,
+    "paint_ms": 636.4,
+    "frames": 10,
+    "frame_p50": 283.4,
+    "frame_p95": 1300,
+    "frames_over_50": 10,
+    "jank_ms": 3666,
+    "heap_mb": 29.3,
+    "dom_nodes": 2456
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "profile",
+    "group": "CODEXLAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 1067,
+    "first_open_cpu_ms": 2352,
+    "wall_ms": 3210,
+    "cpu_ms": 1078,
+    "script_ms": 138,
+    "tbt_ms": 311,
+    "long_tasks": 4,
+    "max_task_ms": 197,
+    "style_ms": 87.7,
+    "style_n": 29,
+    "layout_ms": 59.3,
+    "layout_n": 22,
+    "paint_ms": 197.3,
+    "frames": 21,
+    "frame_p50": 116.7,
+    "frame_p95": 383.3,
+    "frames_over_50": 20,
+    "jank_ms": 3083,
+    "heap_mb": 27.7,
+    "dom_nodes": 2444
+   },
+   "profile_entry": [
+    {
+     "name": "switchTab",
+     "ms": 1082
+    },
+    {
+     "name": "frame",
+     "ms": 384
+    },
+    {
+     "name": "ambLoop",
+     "ms": 159
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 135
+    },
+    {
+     "name": "refreshEnergyHud",
+     "ms": 89
+    },
+    {
+     "name": "sched",
+     "ms": 72
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "frame app.js:48737",
+     "ms": 304
+    },
+    {
+     "name": "cos2StripHTML app.js:35315",
+     "ms": 207
+    },
+    {
+     "name": "querySelector [native]",
+     "ms": 135
+    },
+    {
+     "name": "(anonymous) app.js:16490",
+     "ms": 84
+    },
+    {
+     "name": "(anonymous) app.js:3118",
+     "ms": 83
+    },
+    {
+     "name": "renderProfile app.js:47583",
+     "ms": 68
+    },
+    {
+     "name": "escapeHtml app.js:7756",
+     "ms": 60
+    },
+    {
+     "name": "querySelectorAll [native]",
+     "ms": 57
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 126
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 53
+    },
+    {
+     "name": "querySelectorAll <- ux1207TabFades:45203",
+     "ms": 34
+    },
+    {
+     "name": "get scrollWidth <- ux1207TabFades:45203",
+     "ms": 14
+    },
+    {
+     "name": "querySelectorAll <- refreshEnergyButtons:10874",
+     "ms": 11
+    },
+    {
+     "name": "getClientRects <- visible:32155",
+     "ms": 11
+    }
+   ],
+   "code": [
+    {
+     "fn": "switchTab",
+     "at": "arena_app.js:69020"
+    },
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "ambLoop",
+     "at": "bramblewood-fx-e.js:118"
+    },
+    {
+     "fn": "cos2StripHTML",
+     "at": "arena_app.js:52197"
+    }
+   ],
+   "fix": "The leaf / mote canvas (arena_app.js:69692, `frame` of the atmosphere scene) runs every animation frame on every non-fight screen at Effects High: mapCovered querySelector, clearRect and 20-60 drawImage calls. Run it at 30 fps (the guardrail says ambient 30), stop it while a full-page screen (Codex, Forge, Deck, Shop) covers the sky, and keep the cached `document.body.dataset.atmo` check out of the hot path.",
+   "expected_gain": "about 25-35% of the CPU of an idle non-fight screen at 4x (400-1,100 ms per 3-5 s window)",
+   "note": ""
+  },
+  {
+   "rank": 5,
+   "name": "nest",
+   "group": "CODEXLAG1",
+   "cost_ms": 4083,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "nest",
+    "group": "CODEXLAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 950,
+    "first_open_cpu_ms": 2840,
+    "wall_ms": 3926,
+    "cpu_ms": 3851,
+    "script_ms": 889,
+    "tbt_ms": 2291,
+    "long_tasks": 22,
+    "max_task_ms": 581,
+    "style_ms": 500.5,
+    "style_n": 18,
+    "layout_ms": 125.1,
+    "layout_n": 9,
+    "paint_ms": 429.2,
+    "frames": 7,
+    "frame_p50": 350,
+    "frame_p95": 1266.6,
+    "frames_over_50": 7,
+    "jank_ms": 3583,
+    "heap_mb": 27.2,
+    "dom_nodes": 2063
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "nest",
+    "group": "CODEXLAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 267,
+    "first_open_cpu_ms": 1488,
+    "wall_ms": 3111,
+    "cpu_ms": 940,
+    "script_ms": 82,
+    "tbt_ms": 161,
+    "long_tasks": 2,
+    "max_task_ms": 136,
+    "style_ms": 73.8,
+    "style_n": 35,
+    "layout_ms": 16.6,
+    "layout_n": 8,
+    "paint_ms": 75,
+    "frames": 29,
+    "frame_p50": 66.7,
+    "frame_p95": 616.6,
+    "frames_over_50": 18,
+    "jank_ms": 2649,
+    "heap_mb": 27.2,
+    "dom_nodes": 2059
+   },
+   "profile_entry": [
+    {
+     "name": "frame",
+     "ms": 719
+    },
+    {
+     "name": "sched",
+     "ms": 344
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 201
+    },
+    {
+     "name": "ambLoop",
+     "ms": 197
+    },
+    {
+     "name": "refreshEnergyHud",
+     "ms": 138
+    },
+    {
+     "name": "switchTab",
+     "ms": 110
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "frame app.js:48737",
+     "ms": 707
+    },
+    {
+     "name": "querySelector [native]",
+     "ms": 178
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 112
+    },
+    {
+     "name": "connect [native]",
+     "ms": 86
+    },
+    {
+     "name": "setItem [native]",
+     "ms": 80
+    },
+    {
+     "name": "querySelectorAll [native]",
+     "ms": 74
+    },
+    {
+     "name": "createOscillator [native]",
+     "ms": 64
+    },
+    {
+     "name": "createBiquadFilter [native]",
+     "ms": 62
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 158
+    },
+    {
+     "name": "querySelectorAll <- ux1207TabFades:45203",
+     "ms": 32
+    },
+    {
+     "name": "querySelectorAll <- ?",
+     "ms": 30
+    },
+    {
+     "name": "querySelector <- eggChoiceBusy:23442",
+     "ms": 17
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 16
+    },
+    {
+     "name": "querySelectorAll <- refreshEnergyButtons:10874",
+     "ms": 9
+    }
+   ],
+   "code": [
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "sched",
+     "at": null
+    },
+    {
+     "fn": "ambLoop",
+     "at": "bramblewood-fx-e.js:118"
+    },
+    {
+     "fn": "querySelector",
+     "at": null
+    }
+   ],
+   "fix": "The leaf / mote canvas (arena_app.js:69692, `frame` of the atmosphere scene) runs every animation frame on every non-fight screen at Effects High: mapCovered querySelector, clearRect and 20-60 drawImage calls. Run it at 30 fps (the guardrail says ambient 30), stop it while a full-page screen (Codex, Forge, Deck, Shop) covers the sky, and keep the cached `document.body.dataset.atmo` check out of the hot path.",
+   "expected_gain": "about 25-35% of the CPU of an idle non-fight screen at 4x (400-1,100 ms per 3-5 s window)",
+   "note": ""
+  },
+  {
+   "rank": 6,
+   "name": "load: first-screen page weight, cold cache (390 px)",
+   "group": "LOADCUT1",
+   "cost_ms": 4072,
+   "at_390_4x": {
+    "transfer_kb": 4575.5,
+    "requests": 91,
+    "by_type_kb": {
+     "Stylesheet": 0.7,
+     "Document": 524,
+     "Font": 102.4,
+     "Image": 1459,
+     "Script": 2489.4
+    },
+    "top_files": [
+     {
+      "u": "/assets/js/app.198cc8eb93.js",
+      "kb": 1697.7
+     },
+     {
+      "u": "/assets/js/engine.c3014681de.js",
+      "kb": 791.7
+     },
+     {
+      "u": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+      "kb": 652.1
+     },
+     {
+      "u": "/index.html",
+      "kb": 524
+     },
+     {
+      "u": "/assets/cards/caustic-scorpion.png?v=5d8a6b84c1",
+      "kb": 31.9
+     },
+     {
+      "u": "/assets/cards/scraper-of-skies.webp?v=380999ff93",
+      "kb": 25.6
+     }
+    ]
+   },
+   "code": [
+    {
+     "fn": "/assets/js/app.198cc8eb93.js",
+     "at": "1697.7 kB"
+    },
+    {
+     "fn": "/assets/js/engine.c3014681de.js",
+     "at": "791.7 kB"
+    },
+    {
+     "fn": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+     "at": "652.1 kB"
+    }
+   ],
+   "fix": "2.5 MB of the first screen is script (app 1.7 MB + engine 0.8 MB compressed): split the Codex, Forge, Shop, Dungeon and map-art code and the engine's text/AI parts into files loaded on first visit (the loader already has grp-pack / grp-admin groups), and load the 650 kB emoji atlas only for the tiers that show it (fluent-atlas.webp lossless -> lossy q80 halves it).",
+   "expected_gain": "first-screen transfer 4.6 MB -> about 2.5 MB; 0.9 MB less to parse",
+   "note": ""
+  },
+  {
+   "rank": 7,
+   "name": "home",
+   "group": "LAG1",
+   "cost_ms": 3889,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "home",
+    "group": "LAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 2731,
+    "first_open_cpu_ms": 3735,
+    "wall_ms": 2938,
+    "cpu_ms": 2728,
+    "script_ms": 1019,
+    "tbt_ms": 1151,
+    "long_tasks": 16,
+    "max_task_ms": 429,
+    "style_ms": 175.4,
+    "style_n": 38,
+    "layout_ms": 11.5,
+    "layout_n": 8,
+    "paint_ms": 61.7,
+    "frames": 31,
+    "frame_p50": 50.1,
+    "frame_p95": 433.4,
+    "frames_over_50": 16,
+    "jank_ms": 2316,
+    "heap_mb": 21.1,
+    "dom_nodes": 976
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "home",
+    "group": "LAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 101,
+    "first_open_cpu_ms": 936,
+    "wall_ms": 2528,
+    "cpu_ms": 423,
+    "script_ms": 57,
+    "tbt_ms": 0,
+    "long_tasks": 0,
+    "max_task_ms": 44,
+    "style_ms": 39.4,
+    "style_n": 53,
+    "layout_ms": 6.7,
+    "layout_n": 9,
+    "paint_ms": 17.3,
+    "frames": 46,
+    "frame_p50": 50,
+    "frame_p95": 100,
+    "frames_over_50": 20,
+    "jank_ms": 1748,
+    "heap_mb": 29.6,
+    "dom_nodes": 972
+   },
+   "profile_entry": [
+    {
+     "name": "updateRoot",
+     "ms": 999
+    },
+    {
+     "name": "switchTab",
+     "ms": 868
+    },
+    {
+     "name": "ambLoop",
+     "ms": 312
+    },
+    {
+     "name": "victory",
+     "ms": 241
+    },
+    {
+     "name": "frame",
+     "ms": 206
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 134
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "Qd index.html:12901",
+     "ms": 309
+    },
+    {
+     "name": "mapCanvasGap app.js:5950",
+     "ms": 273
+    },
+    {
+     "name": "switchTab app.js:48268",
+     "ms": 217
+    },
+    {
+     "name": "_renderCSSTransforms index.html:12901",
+     "ms": 133
+    },
+    {
+     "name": "buildCardDefs app.js:3101",
+     "ms": 124
+    },
+    {
+     "name": "(anonymous) app.js:4037",
+     "ms": 119
+    },
+    {
+     "name": "render index.html:12901",
+     "ms": 115
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 106
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 42
+    },
+    {
+     "name": "querySelectorAll <- ux1207TabFades:45203",
+     "ms": 14
+    },
+    {
+     "name": "getBoundingClientRect <- A.tick:20483",
+     "ms": 12
+    },
+    {
+     "name": "querySelector <- ok:2930",
+     "ms": 10
+    },
+    {
+     "name": "getBoundingClientRect <- mfxGeo:18423",
+     "ms": 6
+    },
+    {
+     "name": "querySelector <- run:28141",
+     "ms": 5
+    }
+   ],
+   "code": [
+    {
+     "fn": "updateRoot",
+     "at": null
+    },
+    {
+     "fn": "switchTab",
+     "at": "arena_app.js:69020"
+    },
+    {
+     "fn": "ambLoop",
+     "at": "bramblewood-fx-e.js:118"
+    },
+    {
+     "fn": "Qd",
+     "at": null
+    },
+    {
+     "fn": "mapCanvasGap",
+     "at": "arena_app.js:8663"
+    }
+   ],
+   "fix": "checkGameVersion -> cardDataIntact hashes the card data with a JS sha256 on the first Home visit (about 250 ms at 4x, engine.js sha256). Hash in the worker or with crypto.subtle (async, native) and only after idle; mapCanvasGap and mapCovered's querySelector run on every frame of the map loops: cache for 250 ms (mapCovered does; mapCanvasGap does not).",
+   "expected_gain": "250-400 ms of blocking at the first paint of Home at 4x",
+   "note": ""
+  },
+  {
+   "rank": 8,
+   "name": "codex skills",
+   "group": "CODEXLAG1",
+   "cost_ms": 3727,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "codex skills",
+    "group": "CODEXLAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 2744,
+    "first_open_cpu_ms": 4616,
+    "wall_ms": 3312,
+    "cpu_ms": 2857,
+    "script_ms": 508,
+    "tbt_ms": 672,
+    "long_tasks": 10,
+    "max_task_ms": 299,
+    "style_ms": 360.7,
+    "style_n": 90,
+    "layout_ms": 112.8,
+    "layout_n": 8,
+    "paint_ms": 63.1,
+    "frames": 80,
+    "frame_p50": 16.7,
+    "frame_p95": 216.6,
+    "frames_over_50": 9,
+    "jank_ms": 1966,
+    "heap_mb": 23.5,
+    "dom_nodes": 1177
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "codex skills",
+    "group": "CODEXLAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 131,
+    "first_open_cpu_ms": 671,
+    "wall_ms": 3035,
+    "cpu_ms": 952,
+    "script_ms": 85,
+    "tbt_ms": 0,
+    "long_tasks": 0,
+    "max_task_ms": 40,
+    "style_ms": 57.7,
+    "style_n": 134,
+    "layout_ms": 6.9,
+    "layout_n": 11,
+    "paint_ms": 9.1,
+    "frames": 127,
+    "frame_p50": 16.7,
+    "frame_p95": 33.4,
+    "frames_over_50": 3,
+    "jank_ms": 916,
+    "heap_mb": 25.3,
+    "dom_nodes": 1211
+   },
+   "profile_entry": [
+    {
+     "name": "switchTab",
+     "ms": 1525
+    },
+    {
+     "name": "frame",
+     "ms": 456
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 171
+    },
+    {
+     "name": "ambLoop",
+     "ms": 84
+    },
+    {
+     "name": "sched",
+     "ms": 74
+    },
+    {
+     "name": "run",
+     "ms": 56
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "(anonymous) app.js:7993",
+     "ms": 920
+    },
+    {
+     "name": "frame app.js:48737",
+     "ms": 391
+    },
+    {
+     "name": "(anonymous) app.js:1963",
+     "ms": 212
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 79
+    },
+    {
+     "name": "querySelector [native]",
+     "ms": 78
+    },
+    {
+     "name": "bookDraw app.js:8028",
+     "ms": 38
+    },
+    {
+     "name": "querySelectorAll [native]",
+     "ms": 38
+    },
+    {
+     "name": "setItem [native]",
+     "ms": 36
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 79
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 33
+    },
+    {
+     "name": "querySelectorAll <- ?",
+     "ms": 20
+    },
+    {
+     "name": "querySelectorAll <- ux1207TabFades:45203",
+     "ms": 13
+    },
+    {
+     "name": "querySelectorAll <- run:2931",
+     "ms": 5
+    },
+    {
+     "name": "querySelector <- run:28141",
+     "ms": 0
+    }
+   ],
+   "code": [
+    {
+     "fn": "switchTab",
+     "at": "arena_app.js:69020"
+    },
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "ambLoop",
+     "at": "bramblewood-fx-e.js:118"
+    },
+    {
+     "fn": "requestAnimationFrame",
+     "at": null
+    }
+   ],
+   "fix": "The leaf / mote canvas (arena_app.js:69692, `frame` of the atmosphere scene) runs every animation frame on every non-fight screen at Effects High: mapCovered querySelector, clearRect and 20-60 drawImage calls. Run it at 30 fps (the guardrail says ambient 30), stop it while a full-page screen (Codex, Forge, Deck, Shop) covers the sky, and keep the cached `document.body.dataset.atmo` check out of the hot path.",
+   "expected_gain": "about 25-35% of the CPU of an idle non-fight screen at 4x (400-1,100 ms per 3-5 s window)",
+   "note": ""
+  },
+  {
+   "rank": 9,
+   "name": "deck editor",
+   "group": "CODEXLAG1",
+   "cost_ms": 3033,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "deck editor",
+    "group": "CODEXLAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 202,
+    "first_open_cpu_ms": 2643,
+    "wall_ms": 3632,
+    "cpu_ms": 3200,
+    "script_ms": 619,
+    "tbt_ms": 1491,
+    "long_tasks": 15,
+    "max_task_ms": 617,
+    "style_ms": 428,
+    "style_n": 36,
+    "layout_ms": 88.3,
+    "layout_n": 8,
+    "paint_ms": 299,
+    "frames": 28,
+    "frame_p50": 50.1,
+    "frame_p95": 516.6,
+    "frames_over_50": 14,
+    "jank_ms": 3083,
+    "heap_mb": 21.4,
+    "dom_nodes": 1097
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "deck editor",
+    "group": "CODEXLAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 9,
+    "first_open_cpu_ms": 570,
+    "wall_ms": 3036,
+    "cpu_ms": 694,
+    "script_ms": 85,
+    "tbt_ms": 0,
+    "long_tasks": 0,
+    "max_task_ms": 41,
+    "style_ms": 65.5,
+    "style_n": 121,
+    "layout_ms": 3.5,
+    "layout_n": 8,
+    "paint_ms": 11.6,
+    "frames": 118,
+    "frame_p50": 16.7,
+    "frame_p95": 33.4,
+    "frames_over_50": 2,
+    "jank_ms": 1065,
+    "heap_mb": 24,
+    "dom_nodes": 1093
+   },
+   "profile_entry": [
+    {
+     "name": "frame",
+     "ms": 479
+    },
+    {
+     "name": "sched",
+     "ms": 121
+    },
+    {
+     "name": "switchTab",
+     "ms": 114
+    },
+    {
+     "name": "ambLoop",
+     "ms": 76
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 63
+    },
+    {
+     "name": "run",
+     "ms": 43
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "frame app.js:48737",
+     "ms": 457
+    },
+    {
+     "name": "querySelector [native]",
+     "ms": 57
+    },
+    {
+     "name": "createGain [native]",
+     "ms": 31
+    },
+    {
+     "name": "createBiquadFilter [native]",
+     "ms": 27
+    },
+    {
+     "name": "querySelectorAll [native]",
+     "ms": 27
+    },
+    {
+     "name": "resume [native]",
+     "ms": 24
+    },
+    {
+     "name": "createPeriodicWave [native]",
+     "ms": 24
+    },
+    {
+     "name": "setItem [native]",
+     "ms": 24
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 57
+    },
+    {
+     "name": "createPeriodicWave <- wave:5092",
+     "ms": 24
+    },
+    {
+     "name": "querySelectorAll <- ux1207TabFades:45203",
+     "ms": 14
+    },
+    {
+     "name": "querySelectorAll <- rel3CloseOnTabChange:13889",
+     "ms": 8
+    },
+    {
+     "name": "querySelectorAll <- run:2931",
+     "ms": 5
+    },
+    {
+     "name": "get scrollWidth <- ux1207TabFades:45203",
+     "ms": 2
+    }
+   ],
+   "code": [
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "sched",
+     "at": null
+    },
+    {
+     "fn": "switchTab",
+     "at": "arena_app.js:69020"
+    },
+    {
+     "fn": "querySelector",
+     "at": null
+    }
+   ],
+   "fix": "The leaf / mote canvas (arena_app.js:69692, `frame` of the atmosphere scene) runs every animation frame on every non-fight screen at Effects High: mapCovered querySelector, clearRect and 20-60 drawImage calls. Run it at 30 fps (the guardrail says ambient 30), stop it while a full-page screen (Codex, Forge, Deck, Shop) covers the sky, and keep the cached `document.body.dataset.atmo` check out of the hot path.",
+   "expected_gain": "about 25-35% of the CPU of an idle non-fight screen at 4x (400-1,100 ms per 3-5 s window)",
+   "note": ""
+  },
+  {
+   "rank": 10,
+   "name": "shop",
+   "group": "CODEXLAG1",
+   "cost_ms": 2998,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "shop",
+    "group": "CODEXLAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 1698,
+    "first_open_cpu_ms": 3272,
+    "wall_ms": 3725,
+    "cpu_ms": 3567,
+    "script_ms": 405,
+    "tbt_ms": 1443,
+    "long_tasks": 16,
+    "max_task_ms": 488,
+    "style_ms": 615.7,
+    "style_n": 63,
+    "layout_ms": 45,
+    "layout_n": 7,
+    "paint_ms": 190.8,
+    "frames": 56,
+    "frame_p50": 33.3,
+    "frame_p95": 216.7,
+    "frames_over_50": 13,
+    "jank_ms": 2599,
+    "heap_mb": 22.8,
+    "dom_nodes": 1675
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "shop",
+    "group": "CODEXLAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 478,
+    "first_open_cpu_ms": 1210,
+    "wall_ms": 3610,
+    "cpu_ms": 1857,
+    "script_ms": 106,
+    "tbt_ms": 723,
+    "long_tasks": 4,
+    "max_task_ms": 595,
+    "style_ms": 212.2,
+    "style_n": 40,
+    "layout_ms": 22.7,
+    "layout_n": 9,
+    "paint_ms": 77.8,
+    "frames": 32,
+    "frame_p50": 49.9,
+    "frame_p95": 733.2,
+    "frames_over_50": 8,
+    "jank_ms": 3065,
+    "heap_mb": 30.3,
+    "dom_nodes": 1709
+   },
+   "profile_entry": [
+    {
+     "name": "frame",
+     "ms": 690
+    },
+    {
+     "name": "switchTab",
+     "ms": 341
+    },
+    {
+     "name": "run",
+     "ms": 163
+    },
+    {
+     "name": "ambLoop",
+     "ms": 135
+    },
+    {
+     "name": "sched",
+     "ms": 117
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 83
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "frame app.js:48737",
+     "ms": 669
+    },
+    {
+     "name": "setItem [native]",
+     "ms": 108
+    },
+    {
+     "name": "querySelector [native]",
+     "ms": 80
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 79
+    },
+    {
+     "name": "(anonymous) app.js:45892",
+     "ms": 50
+    },
+    {
+     "name": "createGain [native]",
+     "ms": 38
+    },
+    {
+     "name": "cardObtainableFrom app.js:3342",
+     "ms": 37
+    },
+    {
+     "name": "connect [native]",
+     "ms": 36
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 72
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 29
+    },
+    {
+     "name": "getBoundingClientRect <- mfxGeo:18423",
+     "ms": 13
+    },
+    {
+     "name": "get scrollWidth <- ux1207TabFades:45203",
+     "ms": 7
+    },
+    {
+     "name": "querySelector <- MutationObserver.observe.childList:45873",
+     "ms": 6
+    },
+    {
+     "name": "querySelector <- nav4Tier1Sync:45193",
+     "ms": 1
+    }
+   ],
+   "code": [
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "switchTab",
+     "at": "arena_app.js:69020"
+    },
+    {
+     "fn": "run",
+     "at": "bramblewood-cinematic.js:72"
+    },
+    {
+     "fn": "setItem",
+     "at": null
+    }
+   ],
+   "fix": "The leaf / mote canvas (arena_app.js:69692, `frame` of the atmosphere scene) runs every animation frame on every non-fight screen at Effects High: mapCovered querySelector, clearRect and 20-60 drawImage calls. Run it at 30 fps (the guardrail says ambient 30), stop it while a full-page screen (Codex, Forge, Deck, Shop) covers the sky, and keep the cached `document.body.dataset.atmo` check out of the hot path.",
+   "expected_gain": "about 25-35% of the CPU of an idle non-fight screen at 4x (400-1,100 ms per 3-5 s window)",
+   "note": ""
+  },
+  {
+   "rank": 11,
+   "name": "conquest map",
+   "group": "LAG1",
+   "cost_ms": 2996,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "conquest map",
+    "group": "LAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 1596,
+    "first_open_cpu_ms": 3180,
+    "wall_ms": 3428,
+    "cpu_ms": 3077,
+    "script_ms": 466,
+    "tbt_ms": 1480,
+    "long_tasks": 18,
+    "max_task_ms": 327,
+    "style_ms": 456.6,
+    "style_n": 43,
+    "layout_ms": 40.9,
+    "layout_n": 14,
+    "paint_ms": 97.1,
+    "frames": 26,
+    "frame_p50": 83.3,
+    "frame_p95": 250.1,
+    "frames_over_50": 18,
+    "jank_ms": 2799,
+    "heap_mb": 26.4,
+    "dom_nodes": 987
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "conquest map",
+    "group": "LAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 23,
+    "first_open_cpu_ms": 1051,
+    "wall_ms": 3036,
+    "cpu_ms": 1150,
+    "script_ms": 78,
+    "tbt_ms": 0,
+    "long_tasks": 0,
+    "max_task_ms": 34,
+    "style_ms": 87.6,
+    "style_n": 75,
+    "layout_ms": 3.6,
+    "layout_n": 12,
+    "paint_ms": 8.8,
+    "frames": 66,
+    "frame_p50": 50,
+    "frame_p95": 83.3,
+    "frames_over_50": 15,
+    "jank_ms": 1931,
+    "heap_mb": 19.3,
+    "dom_nodes": 981
+   },
+   "profile_entry": [
+    {
+     "name": "Music2.render.then.busy",
+     "ms": 575
+    },
+    {
+     "name": "frame",
+     "ms": 523
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 253
+    },
+    {
+     "name": "ambLoop",
+     "ms": 147
+    },
+    {
+     "name": "switchTab",
+     "ms": 133
+    },
+    {
+     "name": "mfxGeo",
+     "ms": 40
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "mapCanvasGap app.js:5950",
+     "ms": 484
+    },
+    {
+     "name": "render app.js:5129",
+     "ms": 180
+    },
+    {
+     "name": "(anonymous) app.js:5145",
+     "ms": 168
+    },
+    {
+     "name": "hall app.js:5125",
+     "ms": 142
+    },
+    {
+     "name": "(anonymous) app.js:5060",
+     "ms": 139
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 95
+    },
+    {
+     "name": "getBoundingClientRect [native]",
+     "ms": 44
+    },
+    {
+     "name": "drawImage [native]",
+     "ms": 44
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "getBoundingClientRect <- mfxGeo:18423",
+     "ms": 43
+    },
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 30
+    },
+    {
+     "name": "get scrollWidth <- renderConquestSubTab:20978",
+     "ms": 11
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 7
+    },
+    {
+     "name": "querySelectorAll <- ?",
+     "ms": 4
+    },
+    {
+     "name": "querySelector <- run:28141",
+     "ms": 1
+    }
+   ],
+   "code": [
+    {
+     "fn": "Music2.render.then.busy",
+     "at": null
+    },
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "ambLoop",
+     "at": "bramblewood-fx-e.js:118"
+    },
+    {
+     "fn": "mapCanvasGap",
+     "at": "arena_app.js:8663"
+    },
+    {
+     "fn": "render",
+     "at": "bramblewood-ui-story.js:212"
+    }
+   ],
+   "fix": "Two costs on the first map visit: `mapCanvasGap` is the top self-time function (about 480 ms at 4x in a 3 s window: a one-line function, so it is called in a hot loop, the map canvas particle / path loop or the map's resize read; compute it once per resize and per Effects change), and the music's synth (`Music2.render` -> OfflineAudioContext, arena_app.js:5060-5145) renders its loop on the main thread when the map's tune first plays (render it in idle slices, or ahead during the loading screen). mfxGeo reads getBoundingClientRect for each map overlay each frame: cache until resize.",
+   "expected_gain": "about 600-900 ms less blocking on first map open at 4x",
+   "note": ""
+  },
+  {
+   "rank": 12,
+   "name": "load: main thread blocked while the page boots (390 px, 4x)",
+   "group": "LOADCUT1",
+   "cost_ms": 1771,
+   "at_390_4x": {
+    "tbt_ms": 1771,
+    "long_tasks": 18,
+    "max_task_ms": 649,
+    "cpu_ms": 5523,
+    "script_ms": 2103,
+    "style_ms": 561,
+    "layout_ms": 237,
+    "tti_proxy_ms": 5928,
+    "fcp_ms": 568,
+    "ready_ms": 2954,
+    "load_ms": 2934,
+    "heap_mb": 22.3,
+    "dom_nodes": 539
+   },
+   "code": [
+    {
+     "fn": "boot of arena_app.js / engine (see tests/e2e/boot_perf.py --trace)",
+     "at": null
+    }
+   ],
+   "fix": "Boot runs one 600 ms+ task at 4x: card-defs build (buildCardDefs), the tile caches and module init all in the first task. Split the boot into idle slices (scheduler.postTask / requestIdleCallback with a 50 ms budget) so the first paint is not blocked; defer the Codex, Forge and Shop builders until their first visit (lazy init).",
+   "expected_gain": "boot blocking 1.8 s -> under 600 ms at 4x; time to interactive 5.9 s -> about 3 s",
+   "note": ""
+  },
+  {
+   "rank": 13,
+   "name": "codex cards",
+   "group": "CODEXLAG1",
+   "cost_ms": 1539,
+   "at_390_4x": {
+    "shard": "screens-390",
+    "name": "codex cards",
+    "group": "CODEXLAG1",
+    "cfg": 390,
+    "first_open_tbt_ms": 906,
+    "first_open_cpu_ms": 3062,
+    "wall_ms": 3334,
+    "cpu_ms": 2709,
+    "script_ms": 412,
+    "tbt_ms": 439,
+    "long_tasks": 5,
+    "max_task_ms": 345,
+    "style_ms": 336.4,
+    "style_n": 135,
+    "layout_ms": 118.9,
+    "layout_n": 51,
+    "paint_ms": 151.4,
+    "frames": 125,
+    "frame_p50": 16.7,
+    "frame_p95": 50,
+    "frames_over_50": 6,
+    "jank_ms": 1266,
+    "heap_mb": 26.7,
+    "dom_nodes": 1848
+   },
+   "at_1366_1x": {
+    "shard": "screens-1366",
+    "name": "codex cards",
+    "group": "CODEXLAG1",
+    "cfg": 1366,
+    "first_open_tbt_ms": 155,
+    "first_open_cpu_ms": 916,
+    "wall_ms": 3059,
+    "cpu_ms": 735,
+    "script_ms": 64,
+    "tbt_ms": 28,
+    "long_tasks": 2,
+    "max_task_ms": 69,
+    "style_ms": 49.6,
+    "style_n": 83,
+    "layout_ms": 19,
+    "layout_n": 58,
+    "paint_ms": 22.6,
+    "frames": 76,
+    "frame_p50": 33.3,
+    "frame_p95": 83.3,
+    "frames_over_50": 10,
+    "jank_ms": 1781,
+    "heap_mb": 22.5,
+    "dom_nodes": 1848
+   },
+   "profile_entry": [
+    {
+     "name": "switchTab",
+     "ms": 620
+    },
+    {
+     "name": "frame",
+     "ms": 404
+    },
+    {
+     "name": "(native / GSAP / anonymous only)",
+     "ms": 107
+    },
+    {
+     "name": "sched",
+     "ms": 89
+    },
+    {
+     "name": "Music2.render.then.busy",
+     "ms": 73
+    },
+    {
+     "name": "ambLoop",
+     "ms": 54
+    }
+   ],
+   "profile_self": [
+    {
+     "name": "frame app.js:48737",
+     "ms": 359
+    },
+    {
+     "name": "getBoundingClientRect [native]",
+     "ms": 172
+    },
+    {
+     "name": "requestAnimationFrame [native]",
+     "ms": 62
+    },
+    {
+     "name": "albumLayout app.js:6794",
+     "ms": 60
+    },
+    {
+     "name": "render app.js:5129",
+     "ms": 59
+    },
+    {
+     "name": "(garbage collector) [native]",
+     "ms": 41
+    },
+    {
+     "name": "txTypeGroups app.js:6620",
+     "ms": 35
+    },
+    {
+     "name": "renderCodex app.js:6076",
+     "ms": 31
+    }
+   ],
+   "profile_callers": [
+    {
+     "name": "getBoundingClientRect <- measureAR:6848",
+     "ms": 148
+    },
+    {
+     "name": "(garbage collector) <- ?",
+     "ms": 41
+    },
+    {
+     "name": "querySelector <- mapCovered:5952",
+     "ms": 26
+    },
+    {
+     "name": "getBoundingClientRect <- mfxGeo:18423",
+     "ms": 23
+    },
+    {
+     "name": "querySelectorAll <- ux1207TabFades:45203",
+     "ms": 4
+    },
+    {
+     "name": "querySelectorAll <- res4TrailRefreshBadges:47287",
+     "ms": 1
+    }
+   ],
+   "code": [
+    {
+     "fn": "switchTab",
+     "at": "arena_app.js:69020"
+    },
+    {
+     "fn": "frame",
+     "at": null
+    },
+    {
+     "fn": "sched",
+     "at": null
+    },
+    {
+     "fn": "getBoundingClientRect",
+     "at": null
+    }
+   ],
+   "fix": "albumLayout / measureAR (arena_app.js:9826) read getBoundingClientRect after the album is drawn, forcing layout of 1,800 nodes; measure the slot once from CSS variables or one sleeve, and draw the open spread in the same frame. abilityBadges runs for every sleeve on open: cache its HTML per card id like the tiles.",
+   "expected_gain": "first open 1.2 s -> under 600 ms blocking at 4x",
+   "note": ""
+  },
+  {
+   "rank": 14,
+   "name": "load: script app.*.js (1697.7 kB compressed, parsed and run at boot)",
+   "group": "LOADCUT1",
+   "cost_ms": 1511,
+   "at_390_4x": {
+    "kb": 1697.7,
+    "boot_script_ms": 2103,
+    "boot_cpu_ms": 5523
+   },
+   "code": [
+    {
+     "fn": "/assets/js/app.198cc8eb93.js",
+     "at": "1697.7 kB"
+    }
+   ],
+   "fix": "Split by first use: Codex, Forge, Shop, Dungeon, map and raid code and the engine's AI and text parts into files loaded on first visit (the loader already has grp-pack and grp-admin groups); parse cost at boot is script_ms in the load row.",
+   "expected_gain": "0.5-1 MB less to download and about 30% less boot script time",
+   "note": ""
+  },
+  {
+   "rank": 15,
+   "name": "load: script engine.*.js (791.7 kB compressed, parsed and run at boot)",
+   "group": "LOADCUT1",
+   "cost_ms": 705,
+   "at_390_4x": {
+    "kb": 791.7,
+    "boot_script_ms": 2103,
+    "boot_cpu_ms": 5523
+   },
+   "code": [
+    {
+     "fn": "/assets/js/engine.c3014681de.js",
+     "at": "791.7 kB"
+    }
+   ],
+   "fix": "Split by first use: Codex, Forge, Shop, Dungeon, map and raid code and the engine's AI and text parts into files loaded on first visit (the loader already has grp-pack and grp-admin groups); parse cost at boot is script_ms in the load row.",
+   "expected_gain": "0.5-1 MB less to download and about 30% less boot script time",
+   "note": ""
+  }
+ ],
+ "all_rows": [
+  {
+   "shard": "fights-1366-high",
+   "name": "fight map 1 (high) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 1,
+   "fx": "high",
+   "started": "mf 1-3",
+   "wall_ms": 5005,
+   "cpu_ms": 1318,
+   "script_ms": 70,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 26,
+   "style_ms": 345.9,
+   "style_n": 277,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 277,
+   "frame_p50": 16.7,
+   "frame_p95": 33.3,
+   "frames_over_50": 2,
+   "jank_ms": 417,
+   "heap_mb": 23.5,
+   "dom_nodes": 1082
+  },
+  {
+   "shard": "fights-1366-high",
+   "name": "fight map 1 (high) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 1,
+   "fx": "high",
+   "started": "mf 1-3",
+   "wall_ms": 10899,
+   "cpu_ms": 5320,
+   "script_ms": 789,
+   "tbt_ms": 256,
+   "long_tasks": 6,
+   "max_task_ms": 244,
+   "style_ms": 1295.2,
+   "style_n": 967,
+   "layout_ms": 265.5,
+   "layout_n": 679,
+   "paint_ms": 459.2,
+   "frames": 398,
+   "frame_p50": 16.7,
+   "frame_p95": 50,
+   "frames_over_50": 19,
+   "jank_ms": 4246,
+   "heap_mb": 36.5,
+   "dom_nodes": 1293,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-1366-high",
+   "name": "fight map 10 (high) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 10,
+   "fx": "high",
+   "started": "mh 12-3",
+   "wall_ms": 5005,
+   "cpu_ms": 771,
+   "script_ms": 55,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 31,
+   "style_ms": 270.4,
+   "style_n": 301,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 301,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 1,
+   "jank_ms": 85,
+   "heap_mb": 32.3,
+   "dom_nodes": 1057
+  },
+  {
+   "shard": "fights-1366-high",
+   "name": "fight map 10 (high) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 10,
+   "fx": "high",
+   "started": "mh 12-3",
+   "wall_ms": 8455,
+   "cpu_ms": 3881,
+   "script_ms": 566,
+   "tbt_ms": 216,
+   "long_tasks": 5,
+   "max_task_ms": 171,
+   "style_ms": 749,
+   "style_n": 712,
+   "layout_ms": 226.8,
+   "layout_n": 815,
+   "paint_ms": 458.5,
+   "frames": 344,
+   "frame_p50": 16.7,
+   "frame_p95": 50.1,
+   "frames_over_50": 21,
+   "jank_ms": 2715,
+   "heap_mb": 27.7,
+   "dom_nodes": 1313,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-1366-high",
+   "name": "fight map 20 (high) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 20,
+   "fx": "high",
+   "started": "mpd 18-A-3",
+   "wall_ms": 5006,
+   "cpu_ms": 837,
+   "script_ms": 74,
+   "tbt_ms": 1,
+   "long_tasks": 1,
+   "max_task_ms": 51,
+   "style_ms": 79.4,
+   "style_n": 287,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 286,
+   "frame_p50": 16.7,
+   "frame_p95": 16.8,
+   "frames_over_50": 0,
+   "jank_ms": 252,
+   "heap_mb": 33.8,
+   "dom_nodes": 1050
+  },
+  {
+   "shard": "fights-1366-high",
+   "name": "fight map 20 (high) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 20,
+   "fx": "high",
+   "started": "mpd 18-A-3",
+   "wall_ms": 12369,
+   "cpu_ms": 9493,
+   "script_ms": 1908,
+   "tbt_ms": 3932,
+   "long_tasks": 49,
+   "max_task_ms": 430,
+   "style_ms": 1448.3,
+   "style_n": 390,
+   "layout_ms": 680.8,
+   "layout_n": 447,
+   "paint_ms": 1222.6,
+   "frames": 116,
+   "frame_p50": 50,
+   "frame_p95": 400,
+   "frames_over_50": 46,
+   "jank_ms": 9864,
+   "heap_mb": 29.3,
+   "dom_nodes": 1309,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-1366-med",
+   "name": "fight map 1 (medium) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 1,
+   "fx": "medium",
+   "started": "mf 1-3",
+   "wall_ms": 5004,
+   "cpu_ms": 1107,
+   "script_ms": 49,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 19,
+   "style_ms": 323.9,
+   "style_n": 299,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 299,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 18,
+   "heap_mb": 21.6,
+   "dom_nodes": 1064
+  },
+  {
+   "shard": "fights-1366-med",
+   "name": "fight map 1 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 1,
+   "fx": "medium",
+   "started": "mf 1-3",
+   "wall_ms": 10558,
+   "cpu_ms": 4992,
+   "script_ms": 957,
+   "tbt_ms": 200,
+   "long_tasks": 4,
+   "max_task_ms": 167,
+   "style_ms": 967,
+   "style_n": 1051,
+   "layout_ms": 274.3,
+   "layout_n": 525,
+   "paint_ms": 414.9,
+   "frames": 483,
+   "frame_p50": 16.7,
+   "frame_p95": 50,
+   "frames_over_50": 16,
+   "jank_ms": 2433,
+   "heap_mb": 29.2,
+   "dom_nodes": 1276,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-1366-med",
+   "name": "fight map 10 (medium) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 10,
+   "fx": "medium",
+   "started": "mh 12-3",
+   "wall_ms": 5002,
+   "cpu_ms": 821,
+   "script_ms": 60,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 26,
+   "style_ms": 178.6,
+   "style_n": 294,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 294,
+   "frame_p50": 16.7,
+   "frame_p95": 16.8,
+   "frames_over_50": 0,
+   "jank_ms": 101,
+   "heap_mb": 30.6,
+   "dom_nodes": 1057
+  },
+  {
+   "shard": "fights-1366-med",
+   "name": "fight map 10 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 10,
+   "fx": "medium",
+   "started": "mh 12-3",
+   "wall_ms": 8730,
+   "cpu_ms": 3775,
+   "script_ms": 622,
+   "tbt_ms": 227,
+   "long_tasks": 3,
+   "max_task_ms": 177,
+   "style_ms": 655.3,
+   "style_n": 693,
+   "layout_ms": 229.1,
+   "layout_n": 676,
+   "paint_ms": 410.6,
+   "frames": 352,
+   "frame_p50": 16.7,
+   "frame_p95": 50,
+   "frames_over_50": 11,
+   "jank_ms": 2799,
+   "heap_mb": 37.7,
+   "dom_nodes": 1313,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-1366-med",
+   "name": "fight map 20 (medium) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 5028,
+   "cpu_ms": 803,
+   "script_ms": 83,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 24,
+   "style_ms": 62.8,
+   "style_n": 272,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 270,
+   "frame_p50": 16.7,
+   "frame_p95": 33.3,
+   "frames_over_50": 1,
+   "jank_ms": 550,
+   "heap_mb": 23,
+   "dom_nodes": 1050
+  },
+  {
+   "shard": "fights-1366-med",
+   "name": "fight map 20 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 9368,
+   "cpu_ms": 4006,
+   "script_ms": 635,
+   "tbt_ms": 397,
+   "long_tasks": 9,
+   "max_task_ms": 257,
+   "style_ms": 684.2,
+   "style_n": 599,
+   "layout_ms": 307.1,
+   "layout_n": 541,
+   "paint_ms": 409.3,
+   "frames": 295,
+   "frame_p50": 16.7,
+   "frame_p95": 83.3,
+   "frames_over_50": 22,
+   "jank_ms": 4348,
+   "heap_mb": 37.6,
+   "dom_nodes": 1308,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-390-high",
+   "name": "fight map 1 (high) idle",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 1,
+   "fx": "high",
+   "started": "mf 1-3",
+   "wall_ms": 5009,
+   "cpu_ms": 2757,
+   "script_ms": 185,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 18,
+   "style_ms": 1146.5,
+   "style_n": 302,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 300,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 1,
+   "heap_mb": 27.6,
+   "dom_nodes": 1082
+  },
+  {
+   "shard": "fights-390-high",
+   "name": "fight map 1 (high) one turn",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 1,
+   "fx": "high",
+   "started": "mf 1-3",
+   "wall_ms": 12753,
+   "cpu_ms": 11952,
+   "script_ms": 2269,
+   "tbt_ms": 2163,
+   "long_tasks": 34,
+   "max_task_ms": 648,
+   "style_ms": 3266.3,
+   "style_n": 811,
+   "layout_ms": 833.3,
+   "layout_n": 176,
+   "paint_ms": 429.8,
+   "frames": 338,
+   "frame_p50": 33.2,
+   "frame_p95": 83.4,
+   "frames_over_50": 36,
+   "jank_ms": 6728,
+   "heap_mb": 26.7,
+   "dom_nodes": 1296,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-390-high",
+   "name": "fight map 10 (high) idle",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 10,
+   "fx": "high",
+   "started": "mh 12-3",
+   "wall_ms": 5013,
+   "cpu_ms": 1829,
+   "script_ms": 200,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 21,
+   "style_ms": 524,
+   "style_n": 302,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 300,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 1,
+   "heap_mb": 25.5,
+   "dom_nodes": 1057
+  },
+  {
+   "shard": "fights-390-high",
+   "name": "fight map 10 (high) one turn",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 10,
+   "fx": "high",
+   "started": "mh 12-3",
+   "wall_ms": 10826,
+   "cpu_ms": 9516,
+   "script_ms": 1935,
+   "tbt_ms": 2630,
+   "long_tasks": 22,
+   "max_task_ms": 474,
+   "style_ms": 2401.8,
+   "style_n": 590,
+   "layout_ms": 798.6,
+   "layout_n": 148,
+   "paint_ms": 461.2,
+   "frames": 272,
+   "frame_p50": 16.7,
+   "frame_p95": 100.1,
+   "frames_over_50": 31,
+   "jank_ms": 5814,
+   "heap_mb": 27.1,
+   "dom_nodes": 1314,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-390-high",
+   "name": "fight map 20 (high) idle",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "high",
+   "started": "mpd 18-A-3",
+   "wall_ms": 5013,
+   "cpu_ms": 1142,
+   "script_ms": 180,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 18,
+   "style_ms": 198,
+   "style_n": 303,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 300,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 18,
+   "heap_mb": 35.1,
+   "dom_nodes": 1050
+  },
+  {
+   "shard": "fights-390-high",
+   "name": "fight map 20 (high) one turn",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "high",
+   "started": "mpd 18-A-3",
+   "wall_ms": 11671,
+   "cpu_ms": 10302,
+   "script_ms": 2086,
+   "tbt_ms": 2369,
+   "long_tasks": 32,
+   "max_task_ms": 624,
+   "style_ms": 2642.4,
+   "style_n": 637,
+   "layout_ms": 829.8,
+   "layout_n": 176,
+   "paint_ms": 548.1,
+   "frames": 322,
+   "frame_p50": 16.7,
+   "frame_p95": 99.9,
+   "frames_over_50": 36,
+   "jank_ms": 5830,
+   "heap_mb": 37.3,
+   "dom_nodes": 1310,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-390-med",
+   "name": "fight map 1 (medium) idle",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 1,
+   "fx": "medium",
+   "started": "mf 1-3",
+   "wall_ms": 5023,
+   "cpu_ms": 1967,
+   "script_ms": 172,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 14,
+   "style_ms": 583,
+   "style_n": 303,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 301,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 1,
+   "heap_mb": 21.7,
+   "dom_nodes": 1064
+  },
+  {
+   "shard": "fights-390-med",
+   "name": "fight map 1 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 1,
+   "fx": "medium",
+   "started": "mf 1-3",
+   "wall_ms": 12780,
+   "cpu_ms": 11214,
+   "script_ms": 2323,
+   "tbt_ms": 2301,
+   "long_tasks": 24,
+   "max_task_ms": 660,
+   "style_ms": 2643,
+   "style_n": 871,
+   "layout_ms": 968.8,
+   "layout_n": 190,
+   "paint_ms": 573.3,
+   "frames": 396,
+   "frame_p50": 16.7,
+   "frame_p95": 66.7,
+   "frames_over_50": 32,
+   "jank_ms": 5713,
+   "heap_mb": 32.4,
+   "dom_nodes": 1278,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-390-med",
+   "name": "fight map 10 (medium) idle",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 10,
+   "fx": "medium",
+   "started": "mh 12-3",
+   "wall_ms": 5009,
+   "cpu_ms": 1911,
+   "script_ms": 212,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 22,
+   "style_ms": 514.2,
+   "style_n": 300,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 300,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 18,
+   "heap_mb": 33.6,
+   "dom_nodes": 1057
+  },
+  {
+   "shard": "fights-390-med",
+   "name": "fight map 10 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 10,
+   "fx": "medium",
+   "started": "mh 12-3",
+   "wall_ms": 10716,
+   "cpu_ms": 9501,
+   "script_ms": 1918,
+   "tbt_ms": 2269,
+   "long_tasks": 29,
+   "max_task_ms": 581,
+   "style_ms": 1969.9,
+   "style_n": 607,
+   "layout_ms": 822.8,
+   "layout_n": 147,
+   "paint_ms": 603.1,
+   "frames": 292,
+   "frame_p50": 16.7,
+   "frame_p95": 83.4,
+   "frames_over_50": 33,
+   "jank_ms": 5397,
+   "heap_mb": 27.6,
+   "dom_nodes": 1315,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "fights-390-med",
+   "name": "fight map 20 (medium) idle",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 5011,
+   "cpu_ms": 1026,
+   "script_ms": 151,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 11,
+   "style_ms": 214.9,
+   "style_n": 302,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 301,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 1,
+   "heap_mb": 28.5,
+   "dom_nodes": 1050
+  },
+  {
+   "shard": "fights-390-med",
+   "name": "fight map 20 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 11922,
+   "cpu_ms": 10436,
+   "script_ms": 2021,
+   "tbt_ms": 2772,
+   "long_tasks": 26,
+   "max_task_ms": 1037,
+   "style_ms": 1723.6,
+   "style_n": 635,
+   "layout_ms": 978.3,
+   "layout_n": 183,
+   "paint_ms": 525.1,
+   "frames": 338,
+   "frame_p50": 16.7,
+   "frame_p95": 83.4,
+   "frames_over_50": 26,
+   "jank_ms": 5664,
+   "heap_mb": 28.1,
+   "dom_nodes": 1310,
+   "played": true,
+   "over": false
+  },
+  {
+   "shard": "load",
+   "name": "load (cold cache)",
+   "group": "LOADCUT1",
+   "cfg": 390,
+   "runs": 3,
+   "ready_ms": 2954,
+   "fcp_ms": 568,
+   "load_ms": 2934,
+   "tti_proxy_ms": 5928,
+   "tbt_ms": 1771,
+   "long_tasks": 18,
+   "max_task_ms": 649,
+   "cpu_ms": 5523,
+   "script_ms": 2103,
+   "style_ms": 561,
+   "style_n": 159,
+   "layout_ms": 237,
+   "layout_n": 49,
+   "heap_mb": 22.3,
+   "dom_nodes": 539,
+   "transfer_kb": 4575.5,
+   "requests": 91,
+   "by_type_kb": {
+    "Stylesheet": 0.7,
+    "Document": 524,
+    "Font": 102.4,
+    "Image": 1459,
+    "Script": 2489.4
+   },
+   "top_files": [
+    {
+     "u": "/assets/js/app.198cc8eb93.js",
+     "kb": 1697.7
+    },
+    {
+     "u": "/assets/js/engine.c3014681de.js",
+     "kb": 791.7
+    },
+    {
+     "u": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+     "kb": 652.1
+    },
+    {
+     "u": "/index.html",
+     "kb": 524
+    },
+    {
+     "u": "/assets/cards/caustic-scorpion.png?v=5d8a6b84c1",
+     "kb": 31.9
+    },
+    {
+     "u": "/assets/cards/scraper-of-skies.webp?v=380999ff93",
+     "kb": 25.6
+    },
+    {
+     "u": "/assets/cards/bee-drone.webp?v=eeda1c7e02",
+     "kb": 24.8
+    },
+    {
+     "u": "/assets/maps/msn.png?v=75994be300",
+     "kb": 22
+    },
+    {
+     "u": "/assets/maps/msf.png?v=292655ea92",
+     "kb": 21.8
+    },
+    {
+     "u": "/assets/maps/mdd.png?v=bae518a778",
+     "kb": 21.3
+    }
+   ]
+  },
+  {
+   "shard": "load",
+   "name": "load (cold cache)",
+   "group": "LOADCUT1",
+   "cfg": 1366,
+   "runs": 3,
+   "ready_ms": 1126,
+   "fcp_ms": 144,
+   "load_ms": 1103,
+   "tti_proxy_ms": 3286,
+   "tbt_ms": 349,
+   "long_tasks": 6,
+   "max_task_ms": 164,
+   "cpu_ms": 1699,
+   "script_ms": 784,
+   "style_ms": 102,
+   "style_n": 98,
+   "layout_ms": 149,
+   "layout_n": 45,
+   "heap_mb": 25.7,
+   "dom_nodes": 539,
+   "transfer_kb": 4575.5,
+   "requests": 91,
+   "by_type_kb": {
+    "Stylesheet": 0.7,
+    "Document": 524,
+    "Font": 102.4,
+    "Image": 1459,
+    "Script": 2489.4
+   },
+   "top_files": [
+    {
+     "u": "/assets/js/app.198cc8eb93.js",
+     "kb": 1697.7
+    },
+    {
+     "u": "/assets/js/engine.c3014681de.js",
+     "kb": 791.7
+    },
+    {
+     "u": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+     "kb": 652.1
+    },
+    {
+     "u": "/index.html",
+     "kb": 524
+    },
+    {
+     "u": "/assets/cards/caustic-scorpion.png?v=5d8a6b84c1",
+     "kb": 31.9
+    },
+    {
+     "u": "/assets/cards/scraper-of-skies.webp?v=380999ff93",
+     "kb": 25.6
+    },
+    {
+     "u": "/assets/cards/bee-drone.webp?v=eeda1c7e02",
+     "kb": 24.8
+    },
+    {
+     "u": "/assets/maps/msn.png?v=75994be300",
+     "kb": 22
+    },
+    {
+     "u": "/assets/maps/msf.png?v=292655ea92",
+     "kb": 21.8
+    },
+    {
+     "u": "/assets/maps/mdd.png?v=bae518a778",
+     "kb": 21.3
+    }
+   ]
+  },
+  {
+   "shard": "screens-1366",
+   "name": "home",
+   "group": "LAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 101,
+   "first_open_cpu_ms": 936,
+   "wall_ms": 2528,
+   "cpu_ms": 423,
+   "script_ms": 57,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 44,
+   "style_ms": 39.4,
+   "style_n": 53,
+   "layout_ms": 6.7,
+   "layout_n": 9,
+   "paint_ms": 17.3,
+   "frames": 46,
+   "frame_p50": 50,
+   "frame_p95": 100,
+   "frames_over_50": 20,
+   "jank_ms": 1748,
+   "heap_mb": 29.6,
+   "dom_nodes": 972,
+   "tab": "home",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "conquest map",
+   "group": "LAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 23,
+   "first_open_cpu_ms": 1051,
+   "wall_ms": 3036,
+   "cpu_ms": 1150,
+   "script_ms": 78,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 34,
+   "style_ms": 87.6,
+   "style_n": 75,
+   "layout_ms": 3.6,
+   "layout_n": 12,
+   "paint_ms": 8.8,
+   "frames": 66,
+   "frame_p50": 50,
+   "frame_p95": 83.3,
+   "frames_over_50": 15,
+   "jank_ms": 1931,
+   "heap_mb": 19.3,
+   "dom_nodes": 981,
+   "tab": "play",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "deck editor",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 9,
+   "first_open_cpu_ms": 570,
+   "wall_ms": 3036,
+   "cpu_ms": 694,
+   "script_ms": 85,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 41,
+   "style_ms": 65.5,
+   "style_n": 121,
+   "layout_ms": 3.5,
+   "layout_n": 8,
+   "paint_ms": 11.6,
+   "frames": 118,
+   "frame_p50": 16.7,
+   "frame_p95": 33.4,
+   "frames_over_50": 2,
+   "jank_ms": 1065,
+   "heap_mb": 24,
+   "dom_nodes": 1093,
+   "tab": "deck",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "codex cards",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 155,
+   "first_open_cpu_ms": 916,
+   "wall_ms": 3059,
+   "cpu_ms": 735,
+   "script_ms": 64,
+   "tbt_ms": 28,
+   "long_tasks": 2,
+   "max_task_ms": 69,
+   "style_ms": 49.6,
+   "style_n": 83,
+   "layout_ms": 19,
+   "layout_n": 58,
+   "paint_ms": 22.6,
+   "frames": 76,
+   "frame_p50": 33.3,
+   "frame_p95": 83.3,
+   "frames_over_50": 10,
+   "jank_ms": 1781,
+   "heap_mb": 22.5,
+   "dom_nodes": 1848,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "codex skills",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 131,
+   "first_open_cpu_ms": 671,
+   "wall_ms": 3035,
+   "cpu_ms": 952,
+   "script_ms": 85,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 40,
+   "style_ms": 57.7,
+   "style_n": 134,
+   "layout_ms": 6.9,
+   "layout_n": 11,
+   "paint_ms": 9.1,
+   "frames": 127,
+   "frame_p50": 16.7,
+   "frame_p95": 33.4,
+   "frames_over_50": 3,
+   "jank_ms": 916,
+   "heap_mb": 25.3,
+   "dom_nodes": 1211,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "shop",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 478,
+   "first_open_cpu_ms": 1210,
+   "wall_ms": 3610,
+   "cpu_ms": 1857,
+   "script_ms": 106,
+   "tbt_ms": 723,
+   "long_tasks": 4,
+   "max_task_ms": 595,
+   "style_ms": 212.2,
+   "style_n": 40,
+   "layout_ms": 22.7,
+   "layout_n": 9,
+   "paint_ms": 77.8,
+   "frames": 32,
+   "frame_p50": 49.9,
+   "frame_p95": 733.2,
+   "frames_over_50": 8,
+   "jank_ms": 3065,
+   "heap_mb": 30.3,
+   "dom_nodes": 1709,
+   "tab": "shop",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "shop: pack opening",
+   "group": "LAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 248,
+   "first_open_cpu_ms": 1778,
+   "wall_ms": 5396,
+   "cpu_ms": 1998,
+   "script_ms": 161,
+   "tbt_ms": 468,
+   "long_tasks": 6,
+   "max_task_ms": 406,
+   "style_ms": 298.6,
+   "style_n": 73,
+   "layout_ms": 67,
+   "layout_n": 27,
+   "paint_ms": 86.9,
+   "frames": 41,
+   "frame_p50": 100,
+   "frame_p95": 200,
+   "frames_over_50": 39,
+   "jank_ms": 4715,
+   "heap_mb": 25.9,
+   "dom_nodes": 1735,
+   "tab": "shop",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "forge",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 792,
+   "first_open_cpu_ms": 1337,
+   "wall_ms": 3172,
+   "cpu_ms": 1033,
+   "script_ms": 84,
+   "tbt_ms": 405,
+   "long_tasks": 4,
+   "max_task_ms": 276,
+   "style_ms": 209.8,
+   "style_n": 23,
+   "layout_ms": 142.4,
+   "layout_n": 52,
+   "paint_ms": 131.5,
+   "frames": 16,
+   "frame_p50": 133.3,
+   "frame_p95": 900,
+   "frames_over_50": 14,
+   "jank_ms": 2983,
+   "heap_mb": 27.2,
+   "dom_nodes": 1981,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "nest",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 267,
+   "first_open_cpu_ms": 1488,
+   "wall_ms": 3111,
+   "cpu_ms": 940,
+   "script_ms": 82,
+   "tbt_ms": 161,
+   "long_tasks": 2,
+   "max_task_ms": 136,
+   "style_ms": 73.8,
+   "style_n": 35,
+   "layout_ms": 16.6,
+   "layout_n": 8,
+   "paint_ms": 75,
+   "frames": 29,
+   "frame_p50": 66.7,
+   "frame_p95": 616.6,
+   "frames_over_50": 18,
+   "jank_ms": 2649,
+   "heap_mb": 27.2,
+   "dom_nodes": 2059,
+   "tab": "nest",
+   "landed": true
+  },
+  {
+   "shard": "screens-1366",
+   "name": "profile",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 1067,
+   "first_open_cpu_ms": 2352,
+   "wall_ms": 3210,
+   "cpu_ms": 1078,
+   "script_ms": 138,
+   "tbt_ms": 311,
+   "long_tasks": 4,
+   "max_task_ms": 197,
+   "style_ms": 87.7,
+   "style_n": 29,
+   "layout_ms": 59.3,
+   "layout_n": 22,
+   "paint_ms": 197.3,
+   "frames": 21,
+   "frame_p50": 116.7,
+   "frame_p95": 383.3,
+   "frames_over_50": 20,
+   "jank_ms": 3083,
+   "heap_mb": 27.7,
+   "dom_nodes": 2444,
+   "tab": "profile",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "home",
+   "group": "LAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 2731,
+   "first_open_cpu_ms": 3735,
+   "wall_ms": 2938,
+   "cpu_ms": 2728,
+   "script_ms": 1019,
+   "tbt_ms": 1151,
+   "long_tasks": 16,
+   "max_task_ms": 429,
+   "style_ms": 175.4,
+   "style_n": 38,
+   "layout_ms": 11.5,
+   "layout_n": 8,
+   "paint_ms": 61.7,
+   "frames": 31,
+   "frame_p50": 50.1,
+   "frame_p95": 433.4,
+   "frames_over_50": 16,
+   "jank_ms": 2316,
+   "heap_mb": 21.1,
+   "dom_nodes": 976,
+   "tab": "home",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "conquest map",
+   "group": "LAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 1596,
+   "first_open_cpu_ms": 3180,
+   "wall_ms": 3428,
+   "cpu_ms": 3077,
+   "script_ms": 466,
+   "tbt_ms": 1480,
+   "long_tasks": 18,
+   "max_task_ms": 327,
+   "style_ms": 456.6,
+   "style_n": 43,
+   "layout_ms": 40.9,
+   "layout_n": 14,
+   "paint_ms": 97.1,
+   "frames": 26,
+   "frame_p50": 83.3,
+   "frame_p95": 250.1,
+   "frames_over_50": 18,
+   "jank_ms": 2799,
+   "heap_mb": 26.4,
+   "dom_nodes": 987,
+   "tab": "play",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "deck editor",
+   "group": "CODEXLAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 202,
+   "first_open_cpu_ms": 2643,
+   "wall_ms": 3632,
+   "cpu_ms": 3200,
+   "script_ms": 619,
+   "tbt_ms": 1491,
+   "long_tasks": 15,
+   "max_task_ms": 617,
+   "style_ms": 428,
+   "style_n": 36,
+   "layout_ms": 88.3,
+   "layout_n": 8,
+   "paint_ms": 299,
+   "frames": 28,
+   "frame_p50": 50.1,
+   "frame_p95": 516.6,
+   "frames_over_50": 14,
+   "jank_ms": 3083,
+   "heap_mb": 21.4,
+   "dom_nodes": 1097,
+   "tab": "deck",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "codex cards",
+   "group": "CODEXLAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 906,
+   "first_open_cpu_ms": 3062,
+   "wall_ms": 3334,
+   "cpu_ms": 2709,
+   "script_ms": 412,
+   "tbt_ms": 439,
+   "long_tasks": 5,
+   "max_task_ms": 345,
+   "style_ms": 336.4,
+   "style_n": 135,
+   "layout_ms": 118.9,
+   "layout_n": 51,
+   "paint_ms": 151.4,
+   "frames": 125,
+   "frame_p50": 16.7,
+   "frame_p95": 50,
+   "frames_over_50": 6,
+   "jank_ms": 1266,
+   "heap_mb": 26.7,
+   "dom_nodes": 1848,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "codex skills",
+   "group": "CODEXLAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 2744,
+   "first_open_cpu_ms": 4616,
+   "wall_ms": 3312,
+   "cpu_ms": 2857,
+   "script_ms": 508,
+   "tbt_ms": 672,
+   "long_tasks": 10,
+   "max_task_ms": 299,
+   "style_ms": 360.7,
+   "style_n": 90,
+   "layout_ms": 112.8,
+   "layout_n": 8,
+   "paint_ms": 63.1,
+   "frames": 80,
+   "frame_p50": 16.7,
+   "frame_p95": 216.6,
+   "frames_over_50": 9,
+   "jank_ms": 1966,
+   "heap_mb": 23.5,
+   "dom_nodes": 1177,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "shop",
+   "group": "CODEXLAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 1698,
+   "first_open_cpu_ms": 3272,
+   "wall_ms": 3725,
+   "cpu_ms": 3567,
+   "script_ms": 405,
+   "tbt_ms": 1443,
+   "long_tasks": 16,
+   "max_task_ms": 488,
+   "style_ms": 615.7,
+   "style_n": 63,
+   "layout_ms": 45,
+   "layout_n": 7,
+   "paint_ms": 190.8,
+   "frames": 56,
+   "frame_p50": 33.3,
+   "frame_p95": 216.7,
+   "frames_over_50": 13,
+   "jank_ms": 2599,
+   "heap_mb": 22.8,
+   "dom_nodes": 1675,
+   "tab": "shop",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "shop: pack opening",
+   "group": "LAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 1566,
+   "first_open_cpu_ms": 4347,
+   "wall_ms": 7828,
+   "cpu_ms": 7640,
+   "script_ms": 1469,
+   "tbt_ms": 5856,
+   "long_tasks": 24,
+   "max_task_ms": 2345,
+   "style_ms": 1335.1,
+   "style_n": 58,
+   "layout_ms": 816.9,
+   "layout_n": 28,
+   "paint_ms": 912.3,
+   "frames": 15,
+   "frame_p50": 350,
+   "frame_p95": 2949.9,
+   "frames_over_50": 15,
+   "jank_ms": 7416,
+   "heap_mb": 25.7,
+   "dom_nodes": 1703,
+   "tab": "shop",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "forge",
+   "group": "CODEXLAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 3219,
+   "first_open_cpu_ms": 4552,
+   "wall_ms": 4365,
+   "cpu_ms": 4304,
+   "script_ms": 650,
+   "tbt_ms": 3126,
+   "long_tasks": 15,
+   "max_task_ms": 1188,
+   "style_ms": 527.9,
+   "style_n": 20,
+   "layout_ms": 488.3,
+   "layout_n": 48,
+   "paint_ms": 799.1,
+   "frames": 9,
+   "frame_p50": 266.6,
+   "frame_p95": 1816.6,
+   "frames_over_50": 9,
+   "jank_ms": 3833,
+   "heap_mb": 27.7,
+   "dom_nodes": 1985,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "nest",
+   "group": "CODEXLAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 950,
+   "first_open_cpu_ms": 2840,
+   "wall_ms": 3926,
+   "cpu_ms": 3851,
+   "script_ms": 889,
+   "tbt_ms": 2291,
+   "long_tasks": 22,
+   "max_task_ms": 581,
+   "style_ms": 500.5,
+   "style_n": 18,
+   "layout_ms": 125.1,
+   "layout_n": 9,
+   "paint_ms": 429.2,
+   "frames": 7,
+   "frame_p50": 350,
+   "frame_p95": 1266.6,
+   "frames_over_50": 7,
+   "jank_ms": 3583,
+   "heap_mb": 27.2,
+   "dom_nodes": 2063,
+   "tab": "nest",
+   "landed": true
+  },
+  {
+   "shard": "screens-390",
+   "name": "profile",
+   "group": "CODEXLAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 2988,
+   "first_open_cpu_ms": 4612,
+   "wall_ms": 3968,
+   "cpu_ms": 3874,
+   "script_ms": 816,
+   "tbt_ms": 2693,
+   "long_tasks": 15,
+   "max_task_ms": 713,
+   "style_ms": 309.6,
+   "style_n": 20,
+   "layout_ms": 210.8,
+   "layout_n": 9,
+   "paint_ms": 636.4,
+   "frames": 10,
+   "frame_p50": 283.4,
+   "frame_p95": 1300,
+   "frames_over_50": 10,
+   "jank_ms": 3666,
+   "heap_mb": 29.3,
+   "dom_nodes": 2456,
+   "tab": "profile",
+   "landed": true
+  }
+ ],
+ "load": [
+  {
+   "shard": "load",
+   "name": "load (cold cache)",
+   "group": "LOADCUT1",
+   "cfg": 390,
+   "runs": 3,
+   "ready_ms": 2954,
+   "fcp_ms": 568,
+   "load_ms": 2934,
+   "tti_proxy_ms": 5928,
+   "tbt_ms": 1771,
+   "long_tasks": 18,
+   "max_task_ms": 649,
+   "cpu_ms": 5523,
+   "script_ms": 2103,
+   "style_ms": 561,
+   "style_n": 159,
+   "layout_ms": 237,
+   "layout_n": 49,
+   "heap_mb": 22.3,
+   "dom_nodes": 539,
+   "transfer_kb": 4575.5,
+   "requests": 91,
+   "by_type_kb": {
+    "Stylesheet": 0.7,
+    "Document": 524,
+    "Font": 102.4,
+    "Image": 1459,
+    "Script": 2489.4
+   },
+   "top_files": [
+    {
+     "u": "/assets/js/app.198cc8eb93.js",
+     "kb": 1697.7
+    },
+    {
+     "u": "/assets/js/engine.c3014681de.js",
+     "kb": 791.7
+    },
+    {
+     "u": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+     "kb": 652.1
+    },
+    {
+     "u": "/index.html",
+     "kb": 524
+    },
+    {
+     "u": "/assets/cards/caustic-scorpion.png?v=5d8a6b84c1",
+     "kb": 31.9
+    },
+    {
+     "u": "/assets/cards/scraper-of-skies.webp?v=380999ff93",
+     "kb": 25.6
+    },
+    {
+     "u": "/assets/cards/bee-drone.webp?v=eeda1c7e02",
+     "kb": 24.8
+    },
+    {
+     "u": "/assets/maps/msn.png?v=75994be300",
+     "kb": 22
+    },
+    {
+     "u": "/assets/maps/msf.png?v=292655ea92",
+     "kb": 21.8
+    },
+    {
+     "u": "/assets/maps/mdd.png?v=bae518a778",
+     "kb": 21.3
+    }
+   ]
+  },
+  {
+   "shard": "load",
+   "name": "load (cold cache)",
+   "group": "LOADCUT1",
+   "cfg": 1366,
+   "runs": 3,
+   "ready_ms": 1126,
+   "fcp_ms": 144,
+   "load_ms": 1103,
+   "tti_proxy_ms": 3286,
+   "tbt_ms": 349,
+   "long_tasks": 6,
+   "max_task_ms": 164,
+   "cpu_ms": 1699,
+   "script_ms": 784,
+   "style_ms": 102,
+   "style_n": 98,
+   "layout_ms": 149,
+   "layout_n": 45,
+   "heap_mb": 25.7,
+   "dom_nodes": 539,
+   "transfer_kb": 4575.5,
+   "requests": 91,
+   "by_type_kb": {
+    "Stylesheet": 0.7,
+    "Document": 524,
+    "Font": 102.4,
+    "Image": 1459,
+    "Script": 2489.4
+   },
+   "top_files": [
+    {
+     "u": "/assets/js/app.198cc8eb93.js",
+     "kb": 1697.7
+    },
+    {
+     "u": "/assets/js/engine.c3014681de.js",
+     "kb": 791.7
+    },
+    {
+     "u": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+     "kb": 652.1
+    },
+    {
+     "u": "/index.html",
+     "kb": 524
+    },
+    {
+     "u": "/assets/cards/caustic-scorpion.png?v=5d8a6b84c1",
+     "kb": 31.9
+    },
+    {
+     "u": "/assets/cards/scraper-of-skies.webp?v=380999ff93",
+     "kb": 25.6
+    },
+    {
+     "u": "/assets/cards/bee-drone.webp?v=eeda1c7e02",
+     "kb": 24.8
+    },
+    {
+     "u": "/assets/maps/msn.png?v=75994be300",
+     "kb": 22
+    },
+    {
+     "u": "/assets/maps/msf.png?v=292655ea92",
+     "kb": 21.8
+    },
+    {
+     "u": "/assets/maps/mdd.png?v=bae518a778",
+     "kb": 21.3
+    }
+   ]
+  }
+ ]
+}

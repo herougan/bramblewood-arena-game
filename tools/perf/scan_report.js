@@ -20,13 +20,20 @@ module.exports = function(date){
   for(const [name, m] of Object.entries(by)){
     const p = m[390], q = m[1366], main = p || q, c = p ? cost(p) : 3 * cost(q), prof = (p && p.profile) || (q && q.profile) || {self: [], entry: []};
     const fns = prof.entry.map(e=> e.name).filter(n=> !/native|^\(/.test(n)).slice(0, 3).concat(prof.self.map(e=> e.name.replace(/ .*/, '')).filter(n=> /^[A-Za-z_$]/.test(n) && !/native/.test(n)).slice(0, 2));
-    items.push({name, group: main.group, cost_ms: Math.round(c), at_390_4x: p && slim(p), at_1366_1x: q && slim(q), profile_entry: prof.entry, profile_self: prof.self,
+    items.push({name, group: main.group, cost_ms: Math.round(c), at_390_4x: p && slim(p), at_1366_1x: q && slim(q), profile_entry: prof.entry, profile_self: prof.self, profile_callers: prof.callers || [],
       code: [...new Set(fns)].map(f=> ({fn: f, at: where(f)})).filter(x=> x.at || true).slice(0, 5)});
   }
   for(const r of good.filter(r=> r.group === 'LOADCUT1')){
     if(r.cfg === 390) items.push({name: 'load: main thread blocked while the page boots (390 px, 4x)', group: 'LOADCUT1', cost_ms: r.tbt_ms, at_390_4x: {tbt_ms: r.tbt_ms, long_tasks: r.long_tasks, max_task_ms: r.max_task_ms, cpu_ms: r.cpu_ms, script_ms: r.script_ms, style_ms: r.style_ms, layout_ms: r.layout_ms, tti_proxy_ms: r.tti_proxy_ms, fcp_ms: r.fcp_ms, ready_ms: r.ready_ms, load_ms: r.load_ms, heap_mb: r.heap_mb, dom_nodes: r.dom_nodes}, code: [{fn: 'boot of arena_app.js / engine (see tests/e2e/boot_perf.py --trace)', at: null}]});
     items.push({name: `load: first-screen page weight, cold cache (${r.cfg} px)`, group: 'LOADCUT1', cost_ms: Math.round(r.transfer_kb * 0.89), [r.cfg === 390 ? 'at_390_4x' : 'at_1366_1x']: {transfer_kb: r.transfer_kb, requests: r.requests, by_type_kb: r.by_type_kb, top_files: r.top_files.slice(0, 6)}, code: r.top_files.slice(0, 3).map(f=> ({fn: f.u, at: f.kb + ' kB'}))});
   }
+  // the six fight setups of one kind (Maps 1 / 10 / 20 x Medium / High) are one slowdown: keep the worst as the item, list the rest as variants
+  const fightItems = items.filter(i=> /^fight map/.test(i.name)), kinds = {};
+  fightItems.forEach(i=> (kinds[i.name.replace(/^fight map \d+ \((medium|high)\) /, '')] = kinds[i.name.replace(/^fight map \d+ \((medium|high)\) /, '')] || []).push(i));
+  for(const [k, a] of Object.entries(kinds)){ a.sort((x, y)=> y.cost_ms - x.cost_ms); const w = a[0], vs = a.map(i=> { const p = i.at_390_4x || {}, q = i.at_1366_1x || {}; return {setup: i.name, cost_ms: i.cost_ms, p4x: `CPU ${p.cpu_ms} TBT ${p.tbt_ms} long ${p.long_tasks} (max ${p.max_task_ms}) p95 ${p.frame_p95} jank ${p.jank_ms}`, p1x: q.cpu_ms === undefined ? 'n/a' : `CPU ${q.cpu_ms} TBT ${q.tbt_ms} long ${q.long_tasks} p95 ${q.frame_p95}`}; });
+    items.splice(items.indexOf(w), 1, Object.assign({}, w, {name: 'fight, ' + k + ' (worst of Maps 1 / 10 / 20 x Effects Medium / High: ' + w.name.replace(/ (idle|one turn)$/, '') + ')', variants: vs})); a.slice(1).forEach(i=> items.splice(items.indexOf(i), 1)); }
+  const l390 = good.find(r=> r.group === 'LOADCUT1' && r.cfg === 390);
+  if(l390) l390.top_files.slice(0, 3).filter(f=> /\.js/.test(f.u)).forEach(f=> items.push({name: 'load: script ' + f.u.split('/').pop().replace(/\.[0-9a-f]{10}\./, '.*.') + ' (' + f.kb + ' kB compressed, parsed and run at boot)', group: 'LOADCUT1', cost_ms: Math.round(f.kb * 0.89), at_390_4x: {kb: f.kb, boot_script_ms: l390.script_ms, boot_cpu_ms: l390.cpu_ms}, code: [{fn: f.u, at: f.kb + ' kB'}]}));
   const dedupe = items.filter(i=> !(/page weight/.test(i.name) && /1366/.test(i.name) && items.some(j=> /page weight.*390/.test(j.name) && Math.abs(j.cost_ms - i.cost_ms) < 40)));
   dedupe.sort((a, b)=> b.cost_ms - a.cost_ms);
   const top = dedupe.slice(0, 15).map((it, i)=>{
@@ -45,7 +52,7 @@ module.exports = function(date){
     if(!gi.length) L.push('No item of this group in the top 15.', '');
     for(const t of gi){ const a = t.at_390_4x, d = t.at_1366_1x, f = x=> x ? (x.cpu_ms !== undefined && x.frame_p95 !== undefined ? `CPU ${x.cpu_ms} ms, TBT ${x.tbt_ms}, long tasks ${x.long_tasks} (max ${x.max_task_ms}), frames p50 ${x.frame_p50} / p95 ${x.frame_p95}, jank ${x.jank_ms} ms, style ${x.style_ms} ms x${x.style_n}, layout ${x.layout_ms} ms x${x.layout_n}, heap ${x.heap_mb} MB, ${x.dom_nodes} nodes` : JSON.stringify(x)) : 'n/a';
       L.push(`### ${t.rank}. ${t.name}  (cost ${t.cost_ms} ms)`, `- Phone 390 px / 4x: ${f(a)}`, `- Desktop 1366 px: ${f(d)}`, `- Likely code: ${t.code.map(c=> c.fn + (c.at ? ' (' + c.at + ')' : '')).join('; ') || 'n/a'}`,
-        `- Profile (self ms): ${(t.profile_self || []).slice(0, 5).map(s=> s.name + ' ' + s.ms).join('; ') || 'n/a'}`, `- Fix: ${t.fix}${t.expected_gain ? ' Expected gain: ' + t.expected_gain : ''}`, ''); }
+        ...(t.variants ? ['- All setups: ' + t.variants.map(v=> `${v.setup}: ${v.p4x} | 1x ${v.p1x}`).join(' ;; ')] : []), `- Profile (self ms): ${(t.profile_self || []).slice(0, 5).map(s=> s.name + ' ' + s.ms).join('; ') || 'n/a'}`, `- Layout reads / queries by caller (ms, built app.js line): ${(t.profile_callers || []).slice(0, 5).map(s=> s.name + ' ' + s.ms).join('; ') || 'n/a'}`, `- Fix (proposed, not applied): ${t.fix}${t.expected_gain ? ' Expected gain: ' + t.expected_gain : ''}`, ''); }
   }
   L.push('## Load detail', '', '| px | ready | FCP | load | last long task (TTI proxy) | boot TBT | long tasks | CPU | transfer | requests | heap |', '|---|---|---|---|---|---|---|---|---|---|---|');
   load.forEach(r=> L.push(`| ${r.cfg}${r.cfg === 390 ? ' (4x)' : ''} | ${r.ready_ms} | ${r.fcp_ms} | ${r.load_ms} | ${r.tti_proxy_ms} | ${r.tbt_ms} | ${r.long_tasks} (max ${r.max_task_ms}) | ${r.cpu_ms} | ${r.transfer_kb} kB | ${r.requests} | ${r.heap_mb} MB |`));
