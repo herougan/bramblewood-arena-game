@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-13T23:28:27.212Z",
- "fingerprint": "898d3a5b391d",
+ "generated": "2026-12-14T17:55:16.961Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "mc",
   "num": 5,
@@ -30,8 +30,6 @@
   "mosswing-laborer",
   "muskrat-reedgatherer",
   "oystercatcher",
-  "peak-condor",
-  "peregrine-stooper",
   "puffin-diver",
   "razorbill",
   "riverwing-envoy",
@@ -60,8 +58,6 @@
   "Mosswing",
   "Muskrat",
   "Oystercatcher",
-  "Peak Condor",
-  "Peregrine Falcon",
   "Atlantic Puffin",
   "Razorbill",
   "Riverwing Envoy",
@@ -85,8 +81,6 @@
    "hawk-arrowkeeper",
    "kittiwake-flock",
    "limpet-clinger",
-   "peak-condor",
-   "peregrine-stooper",
    "puffin-diver",
    "razorbill",
    "shell-drop-gull"
@@ -175,8 +169,6 @@
     "grey-seal-bull",
     "hawk-arrowkeeper",
     "oystercatcher",
-    "peak-condor",
-    "peregrine-stooper",
     "puffin-diver",
     "razorbill",
     "tunnel-ant"
@@ -215,53 +207,60 @@
  "searches": [
   {
    "focus": "economy",
-   "steps": 10,
-   "moves": 6,
-   "games": 3260,
+   "steps": 9,
+   "moves": 4,
+   "games": 3060,
    "apartFromEarlier": null
   },
   {
    "focus": "big",
    "steps": 9,
    "moves": 4,
-   "games": 3080,
-   "apartFromEarlier": 10
+   "games": 3060,
+   "apartFromEarlier": 12
   },
   {
    "focus": "swarm",
-   "steps": 9,
+   "steps": 10,
    "moves": 5,
-   "games": 3100,
-   "apartFromEarlier": 11
+   "games": 3260,
+   "apartFromEarlier": 8
   },
   {
    "focus": "open",
    "steps": 9,
-   "moves": 4,
-   "games": 3100,
-   "apartFromEarlier": 9
+   "moves": 7,
+   "games": 3020,
+   "apartFromEarlier": 12
   }
  ],
  "apart": 6,
- "seconds": 218,
- "games": 13180,
+ "seconds": 229,
+ "games": 13040,
  "decks": [
   {
    "focus": "big",
    "labels": [
-    "big (14 copies at 1+ Lumber, average 0.7)",
-    "flying x17",
-    "strike-first x8"
+    "big (10 copies at 1+ Lumber, average 0.5)",
+    "flying x10",
+    "swarm x7"
    ],
    "deck": {
-    "grey-seal-bull": 3,
-    "gull-thief": 2,
-    "hawk-arrowkeeper": 3,
+    "bee-forager": 2,
+    "conch-herald": 3,
+    "hawk-arrowkeeper": 4,
     "kittiwake-flock": 4,
-    "peak-condor": 4,
-    "peregrine-stooper": 4
+    "limpet-clinger": 4,
+    "tunnel-ant": 3
    },
    "cards": [
+    {
+     "id": "hawk-arrowkeeper",
+     "name": "Hawk Arrowkeeper",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
     {
      "id": "kittiwake-flock",
      "name": "Kittiwake",
@@ -270,68 +269,57 @@
      "rarity": "common"
     },
     {
-     "id": "peak-condor",
-     "name": "Peak Condor",
+     "id": "limpet-clinger",
+     "name": "Limpet",
      "copies": 4,
-     "cost": 1,
+     "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "peregrine-stooper",
-     "name": "Peregrine Falcon",
-     "copies": 4,
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "copies": 3,
      "cost": 1,
      "rarity": "uncommon"
     },
     {
-     "id": "grey-seal-bull",
-     "name": "Grey Seal",
+     "id": "tunnel-ant",
+     "name": "Tunnel Ant",
      "copies": 3,
      "cost": 1,
-     "rarity": "common"
+     "rarity": "rare"
     },
     {
-     "id": "hawk-arrowkeeper",
-     "name": "Hawk Arrowkeeper",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "gull-thief",
-     "name": "Herring Gull",
+     "id": "bee-forager",
+     "name": "Bee Forager",
      "copies": 2,
      "cost": 0,
-     "rarity": "common"
+     "rarity": "starter"
     }
    ],
-   "score": 0.875,
+   "score": 0.7875,
    "ci": [
-    0.8355,
-    0.9145
+    0.7401,
+    0.8349
    ],
-   "avgLumber": 0.7,
-   "avgWait": 0.65,
+   "avgLumber": 0.5,
+   "avgWait": 0.5,
    "curve": {
-    "0": 6,
-    "1": 14
+    "0": 10,
+    "1": 10
    },
-   "resourceMakers": 2,
+   "resourceMakers": 0,
    "families": [
     {
      "f": "flying",
-     "n": 17
+     "n": 10
     },
     {
-     "f": "strike-first",
-     "n": 8
-    },
-    {
-     "f": "ranged",
+     "f": "swarm",
      "n": 7
     },
     {
-     "f": "guard",
+     "f": "tide",
      "n": 7
     }
    ],
@@ -339,13 +327,13 @@
     {
      "entry": "mirror|fight:3-1",
      "label": "vs 3-1 skirmish's deck",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-2",
      "label": "vs 3-2 skirmish's deck",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     },
     {
@@ -357,160 +345,19 @@
     {
      "entry": "mirror|fight:3-4",
      "label": "vs 3-4 skirmish's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:3-5",
-     "label": "vs 3-5 elite's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:3-6",
-     "label": "vs 3-6 elite's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:3-7",
-     "label": "vs 3-7 boss's deck",
      "p": 0.7917,
      "n": 24
     },
     {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 3-1's field",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road5",
-     "label": "vs reference deck (Map 5) under 3-2's field",
-     "p": 0.625,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 3-3's field",
-     "p": 0.8333,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 9
-  },
-  {
-   "focus": "economy",
-   "labels": [
-    "big (14 copies at 1+ Lumber, average 0.7)",
-    "economy (8 resource makers)",
-    "flying x16"
-   ],
-   "deck": {
-    "driftwood-crab": 4,
-    "gull-thief": 4,
-    "hawk-arrowkeeper": 4,
-    "kittiwake-flock": 2,
-    "oystercatcher": 3,
-    "peregrine-stooper": 3
-   },
-   "cards": [
-    {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "gull-thief",
-     "name": "Herring Gull",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "hawk-arrowkeeper",
-     "name": "Hawk Arrowkeeper",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "oystercatcher",
-     "name": "Oystercatcher",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "peregrine-stooper",
-     "name": "Peregrine Falcon",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.85,
-   "ci": [
-    0.8084,
-    0.8916
-   ],
-   "avgLumber": 0.7,
-   "avgWait": 0.55,
-   "curve": {
-    "0": 6,
-    "1": 14
-   },
-   "resourceMakers": 8,
-   "families": [
-    {
-     "f": "flying",
-     "n": 16
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:3-1",
-     "label": "vs 3-1 skirmish's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:3-2",
-     "label": "vs 3-2 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:3-3",
-     "label": "vs 3-3 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:3-4",
-     "label": "vs 3-4 skirmish's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
      "entry": "mirror|fight:3-5",
      "label": "vs 3-5 elite's deck",
-     "p": 0.8333,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-6",
      "label": "vs 3-6 elite's deck",
-     "p": 1,
+     "p": 0.7917,
      "n": 24
     },
     {
@@ -522,7 +369,156 @@
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 3-1's field",
-     "p": 0.7917,
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road5",
+     "label": "vs reference deck (Map 5) under 3-2's field",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 3-3's field",
+     "p": 0.625,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 12
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)",
+    "flying x16",
+    "tide x8"
+   ],
+   "deck": {
+    "bee-forager": 2,
+    "cormorant": 4,
+    "hawk-arrowkeeper": 2,
+    "kittiwake-flock": 4,
+    "limpet-clinger": 4,
+    "razorbill": 4
+   },
+   "cards": [
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "limpet-clinger",
+     "name": "Limpet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "razorbill",
+     "name": "Razorbill",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "hawk-arrowkeeper",
+     "name": "Hawk Arrowkeeper",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7583,
+   "ci": [
+    0.7078,
+    0.8089
+   ],
+   "avgLumber": 0.3,
+   "avgWait": 0.5,
+   "curve": {
+    "0": 14,
+    "1": 6
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "flying",
+     "n": 16
+    },
+    {
+     "f": "tide",
+     "n": 8
+    },
+    {
+     "f": "day",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:3-1",
+     "label": "vs 3-1 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-2",
+     "label": "vs 3-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-3",
+     "label": "vs 3-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-4",
+     "label": "vs 3-4 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-5",
+     "label": "vs 3-5 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-6",
+     "label": "vs 3-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-7",
+     "label": "vs 3-7 boss's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 3-1's field",
+     "p": 0.625,
      "n": 24
     },
     {
@@ -534,27 +530,36 @@
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 3-3's field",
-     "p": 0.7917,
+     "p": 0.7083,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 15
+   "copiesApartFromOpen": 16
   },
   {
-   "focus": "swarm",
+   "focus": "economy",
    "labels": [
-    "swarm (14 copies at 0 Lumber)",
-    "flying x12"
+    "big (12 copies at 1+ Lumber, average 0.6)",
+    "economy (7 resource makers)",
+    "flying x14",
+    "guard x7"
    ],
    "deck": {
-    "gannet-nestweaver": 2,
+    "chipmunk-cavalry": 3,
+    "driftwood-crab": 3,
+    "gannet-nestweaver": 4,
+    "great-skua": 2,
     "hawk-arrowkeeper": 4,
-    "hedgehog-scout": 4,
-    "kittiwake-flock": 4,
-    "peregrine-stooper": 2,
-    "riverwing-envoy": 4
+    "kittiwake-flock": 4
    },
    "cards": [
+    {
+     "id": "gannet-nestweaver",
+     "name": "Northern Gannet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
     {
      "id": "hawk-arrowkeeper",
      "name": "Hawk Arrowkeeper",
@@ -563,13 +568,6 @@
      "rarity": "common"
     },
     {
-     "id": "hedgehog-scout",
-     "name": "Hedgehog Scout",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
      "id": "kittiwake-flock",
      "name": "Kittiwake",
      "copies": 4,
@@ -577,152 +575,149 @@
      "rarity": "common"
     },
     {
-     "id": "riverwing-envoy",
-     "name": "Riverwing Envoy",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "gannet-nestweaver",
-     "name": "Northern Gannet",
-     "copies": 2,
-     "cost": 0,
+     "id": "chipmunk-cavalry",
+     "name": "Chipmunk Cavalry",
+     "copies": 3,
+     "cost": 1,
      "rarity": "common"
     },
     {
-     "id": "peregrine-stooper",
-     "name": "Peregrine Falcon",
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "great-skua",
+     "name": "Great Skua",
      "copies": 2,
      "cost": 1,
-     "rarity": "uncommon"
+     "rarity": "common"
     }
    ],
-   "score": 0.8375,
+   "score": 0.7542,
    "ci": [
-    0.7931,
-    0.8819
+    0.7035,
+    0.8048
    ],
-   "avgLumber": 0.3,
-   "avgWait": 0.3,
+   "avgLumber": 0.6,
+   "avgWait": 0.65,
    "curve": {
-    "0": 14,
-    "1": 6
+    "0": 8,
+    "1": 12
    },
-   "resourceMakers": 2,
+   "resourceMakers": 7,
    "families": [
     {
      "f": "flying",
-     "n": 12
+     "n": 14
+    },
+    {
+     "f": "guard",
+     "n": 7
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:3-1",
      "label": "vs 3-1 skirmish's deck",
-     "p": 0.9167,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-2",
      "label": "vs 3-2 skirmish's deck",
-     "p": 0.9583,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-3",
      "label": "vs 3-3 skirmish's deck",
-     "p": 0.9583,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-4",
      "label": "vs 3-4 skirmish's deck",
-     "p": 0.8333,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-5",
      "label": "vs 3-5 elite's deck",
-     "p": 0.75,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-6",
      "label": "vs 3-6 elite's deck",
-     "p": 0.9583,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-7",
      "label": "vs 3-7 boss's deck",
-     "p": 0.6667,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 3-1's field",
-     "p": 0.75,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|ref:road5",
      "label": "vs reference deck (Map 5) under 3-2's field",
-     "p": 0.6667,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 3-3's field",
-     "p": 0.9167,
+     "p": 0.7083,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 13
+   "copiesApartFromOpen": 17
   },
   {
    "focus": "open",
    "labels": [
-    "big (12 copies at 1+ Lumber, average 0.6)",
-    "flying x16",
-    "guard x8"
+    "big (13 copies at 1+ Lumber, average 0.8)",
+    "flying x10",
+    "ranged x7"
    ],
    "deck": {
+    "beachcomber-sanderling": 4,
     "bee-forager": 3,
-    "gannet-nestweaver": 1,
-    "great-skua": 4,
-    "grey-seal-bull": 4,
-    "kittiwake-flock": 4,
-    "peregrine-stooper": 4
+    "conch-herald": 4,
+    "eagle-sharpshooter": 4,
+    "grey-seal-bull": 2,
+    "hawk-arrowkeeper": 3
    },
    "cards": [
     {
-     "id": "great-skua",
-     "name": "Great Skua",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "grey-seal-bull",
-     "name": "Grey Seal",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake",
+     "id": "beachcomber-sanderling",
+     "name": "Sanderling",
      "copies": 4,
      "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "peregrine-stooper",
-     "name": "Peregrine Falcon",
+     "id": "conch-herald",
+     "name": "Conch Herald",
      "copies": 4,
      "cost": 1,
      "rarity": "uncommon"
+    },
+    {
+     "id": "eagle-sharpshooter",
+     "name": "Quivered Eagle",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
     },
     {
      "id": "bee-forager",
@@ -732,40 +727,52 @@
      "rarity": "starter"
     },
     {
-     "id": "gannet-nestweaver",
-     "name": "Northern Gannet",
-     "copies": 1,
-     "cost": 0,
+     "id": "hawk-arrowkeeper",
+     "name": "Hawk Arrowkeeper",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "grey-seal-bull",
+     "name": "Grey Seal",
+     "copies": 2,
+     "cost": 1,
      "rarity": "common"
     }
    ],
-   "score": 0.8375,
+   "score": 0.7375,
    "ci": [
-    0.7948,
-    0.8802
+    0.6867,
+    0.7883
    ],
-   "avgLumber": 0.6,
-   "avgWait": 0.65,
+   "avgLumber": 0.85,
+   "avgWait": 0.75,
    "curve": {
-    "0": 8,
-    "1": 12
+    "0": 7,
+    "1": 9,
+    "2": 4
    },
-   "resourceMakers": 1,
+   "resourceMakers": 0,
    "families": [
     {
      "f": "flying",
-     "n": 16
+     "n": 10
     },
     {
-     "f": "guard",
-     "n": 8
+     "f": "ranged",
+     "n": 7
+    },
+    {
+     "f": "tide",
+     "n": 6
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:3-1",
      "label": "vs 3-1 skirmish's deck",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     },
     {
@@ -777,37 +784,37 @@
     {
      "entry": "mirror|fight:3-3",
      "label": "vs 3-3 skirmish's deck",
-     "p": 1,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-4",
      "label": "vs 3-4 skirmish's deck",
-     "p": 0.8333,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-5",
      "label": "vs 3-5 elite's deck",
-     "p": 0.9167,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-6",
      "label": "vs 3-6 elite's deck",
-     "p": 0.875,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:3-7",
      "label": "vs 3-7 boss's deck",
-     "p": 0.8333,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 3-1's field",
-     "p": 0.875,
+     "p": 0.625,
      "n": 24
     },
     {
@@ -819,12 +826,12 @@
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 3-3's field",
-     "p": 0.625,
+     "p": 0.4583,
      "n": 24
     }
    ],
    "copiesApartFromOpen": 0
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map mc --pool beachcomber-sanderling,bee-forager,chipmunk-cavalry,cobalt-talon-fledgling,conch-crawler,conch-herald,cormorant,crimson-wing-recruit,driftwood-crab,eagle-sharpshooter,gannet-nestweaver,great-skua,grey-seal-bull,gull-thief,hawk-arrowkeeper,hedgehog-scout,kittiwake-flock,limpet-clinger,mosswing-laborer,muskrat-reedgatherer,oystercatcher,peak-condor,peregrine-stooper,puffin-diver,razorbill,riverwing-envoy,shell-drop-gull,tunnel-ant --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor beachcomber-sanderling,chipmunk-cavalry,conch-herald,cormorant,eagle-sharpshooter,gannet-nestweaver,great-skua,grey-seal-bull,gull-thief,hawk-arrowkeeper,kittiwake-flock,limpet-clinger,peak-condor,peregrine-stooper,puffin-diver,razorbill,shell-drop-gull --anchor-min 10 --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map mc --pool beachcomber-sanderling,bee-forager,chipmunk-cavalry,cobalt-talon-fledgling,conch-crawler,conch-herald,cormorant,crimson-wing-recruit,driftwood-crab,eagle-sharpshooter,gannet-nestweaver,great-skua,grey-seal-bull,gull-thief,hawk-arrowkeeper,hedgehog-scout,kittiwake-flock,limpet-clinger,mosswing-laborer,muskrat-reedgatherer,oystercatcher,puffin-diver,razorbill,riverwing-envoy,shell-drop-gull,tunnel-ant --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor beachcomber-sanderling,chipmunk-cavalry,conch-herald,cormorant,eagle-sharpshooter,gannet-nestweaver,great-skua,grey-seal-bull,gull-thief,hawk-arrowkeeper,kittiwake-flock,limpet-clinger,puffin-diver,razorbill,shell-drop-gull --anchor-min 10 --level 1 --mode map-true"
 }

@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-13T19:31:11.671Z",
- "fingerprint": "4d5fb55328e5",
+ "generated": "2026-12-14T18:11:37.889Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "mu",
   "num": 8,
@@ -14,11 +14,9 @@
   "bog-behemoth",
   "corpse-flower-beetle",
   "cypress-root-lurker",
-  "earthworm",
   "fire-salamander",
   "fungus-gnat-cloud",
   "hawthorn-shieldbug",
-  "lamprey",
   "leopard-slug",
   "millipede-hauler",
   "phoenix-mushrooms",
@@ -32,11 +30,9 @@
   "Bog Behemoth",
   "Burying Beetle",
   "Black Caiman",
-  "Earthworm",
   "Fire Salamander",
   "Fungus Gnat",
   "Hawthorn Shieldbug",
-  "Lamprey",
   "Leopard Slug",
   "Millipede",
   "Honey Fungus",
@@ -111,7 +107,6 @@
    "label": "swarm (0-Lumber cards)",
    "cards": [
     "baby-horned-capybara",
-    "earthworm",
     "fungus-gnat-cloud",
     "leopard-slug",
     "pond-algae",
@@ -148,47 +143,47 @@
  "searches": [
   {
    "focus": "swarm",
-   "steps": 6,
-   "moves": 3,
-   "games": 1728,
+   "steps": 5,
+   "moves": 2,
+   "games": 1638,
    "apartFromEarlier": null
   },
   {
    "focus": "family:guard",
    "steps": 5,
-   "moves": 4,
-   "games": 1656,
-   "apartFromEarlier": 8
-  },
-  {
-   "focus": "family:armor",
-   "steps": 6,
-   "moves": 4,
-   "games": 1692,
+   "moves": 3,
+   "games": 1584,
    "apartFromEarlier": 10
   },
   {
-   "focus": "open",
+   "focus": "family:armor",
    "steps": 5,
-   "moves": 4,
-   "games": 1602,
-   "apartFromEarlier": 7
+   "moves": 2,
+   "games": 1512,
+   "apartFromEarlier": 8
+  },
+  {
+   "focus": "open",
+   "steps": 6,
+   "moves": 3,
+   "games": 1728,
+   "apartFromEarlier": 6
   }
  ],
  "apart": 6,
- "seconds": 122,
- "games": 7254,
+ "seconds": 166,
+ "games": 7038,
  "decks": [
   {
    "focus": "swarm",
    "labels": [
-    "swarm (14 copies at 0 Lumber)",
+    "swarm (15 copies at 0 Lumber)",
     "night x7"
    ],
    "deck": {
+    "amber-cicada": 2,
+    "baby-horned-capybara": 3,
     "fire-salamander": 3,
-    "fungus-gnat-cloud": 2,
-    "lamprey": 3,
     "leopard-slug": 4,
     "pond-algae": 4,
     "puffball-bombardier": 4
@@ -216,6 +211,13 @@
      "rarity": "uncommon"
     },
     {
+     "id": "baby-horned-capybara",
+     "name": "Capybara",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
      "id": "fire-salamander",
      "name": "Fire Salamander",
      "copies": 3,
@@ -223,30 +225,156 @@
      "rarity": "uncommon"
     },
     {
-     "id": "lamprey",
-     "name": "Lamprey",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat",
+     "id": "amber-cicada",
+     "name": "Cicada",
      "copies": 2,
-     "cost": 0,
+     "cost": 1,
      "rarity": "uncommon"
     }
    ],
-   "score": 0.7917,
+   "score": 0.7593,
    "ci": [
-    0.7385,
-    0.8448
+    0.7056,
+    0.8129
    ],
-   "avgLumber": 0.3,
-   "avgWait": 0.75,
+   "avgLumber": 0.25,
+   "avgWait": 1.2,
    "curve": {
-    "0": 14,
-    "1": 6
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "night",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:7-1",
+     "label": "vs 7-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-2",
+     "label": "vs 7-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-3",
+     "label": "vs 7-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-4",
+     "label": "vs 7-4 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-5",
+     "label": "vs 7-5 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-6",
+     "label": "vs 7-6 miniboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 7-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "label": "vs reference deck (Map 8) under 7-2's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 7-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 6
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "night x7"
+   ],
+   "deck": {
+    "baby-horned-capybara": 4,
+    "cypress-root-lurker": 1,
+    "fire-salamander": 3,
+    "leopard-slug": 4,
+    "planarian-splitter": 4,
+    "pond-algae": 4
+   },
+   "cards": [
+    {
+     "id": "baby-horned-capybara",
+     "name": "Capybara",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "leopard-slug",
+     "name": "Leopard Slug",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "planarian-splitter",
+     "name": "Planarian",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "pond-algae",
+     "name": "Pond Algae",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "fire-salamander",
+     "name": "Fire Salamander",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "cypress-root-lurker",
+     "name": "Black Caiman",
+     "copies": 1,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7546,
+   "ci": [
+    0.7002,
+    0.809
+   ],
+   "avgLumber": 0.4,
+   "avgWait": 1.05,
+   "curve": {
+    "0": 12,
+    "1": 8
    },
    "resourceMakers": 0,
    "families": [
@@ -265,182 +393,49 @@
     {
      "entry": "mirror|fight:7-2",
      "label": "vs 7-2 skirmish's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:7-3",
-     "label": "vs 7-3 skirmish's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:7-4",
-     "label": "vs 7-4 skirmish's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:7-5",
-     "label": "vs 7-5 elite's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:7-6",
-     "label": "vs 7-6 miniboss's deck",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 7-1's field",
-     "p": 0.6667,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road8",
-     "label": "vs reference deck (Map 8) under 7-2's field",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 7-3's field",
-     "p": 0.75,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 7
-  },
-  {
-   "focus": "open",
-   "labels": [
-    "night x6"
-   ],
-   "deck": {
-    "corpse-flower-beetle": 3,
-    "fire-salamander": 2,
-    "hawthorn-shieldbug": 3,
-    "lamprey": 4,
-    "leopard-slug": 4,
-    "pond-algae": 4
-   },
-   "cards": [
-    {
-     "id": "lamprey",
-     "name": "Lamprey",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "leopard-slug",
-     "name": "Leopard Slug",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "pond-algae",
-     "name": "Pond Algae",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "corpse-flower-beetle",
-     "name": "Burying Beetle",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "hawthorn-shieldbug",
-     "name": "Hawthorn Shieldbug",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "fire-salamander",
-     "name": "Fire Salamander",
-     "copies": 2,
-     "cost": 1,
-     "rarity": "uncommon"
-    }
-   ],
-   "score": 0.7639,
-   "ci": [
-    0.7095,
-    0.8183
-   ],
-   "avgLumber": 0.6,
-   "avgWait": 0.95,
-   "curve": {
-    "0": 8,
-    "1": 12
-   },
-   "resourceMakers": 0,
-   "families": [
-    {
-     "f": "night",
-     "n": 6
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:7-1",
-     "label": "vs 7-1 skirmish's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:7-2",
-     "label": "vs 7-2 skirmish's deck",
-     "p": 0.75,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:7-3",
-     "label": "vs 7-3 skirmish's deck",
-     "p": 0.5417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:7-4",
-     "label": "vs 7-4 skirmish's deck",
      "p": 0.9167,
      "n": 24
     },
     {
+     "entry": "mirror|fight:7-3",
+     "label": "vs 7-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-4",
+     "label": "vs 7-4 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
      "entry": "mirror|fight:7-5",
      "label": "vs 7-5 elite's deck",
-     "p": 0.875,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-6",
      "label": "vs 7-6 miniboss's deck",
-     "p": 0.5833,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 7-1's field",
-     "p": 0.7917,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|ref:road8",
      "label": "vs reference deck (Map 8) under 7-2's field",
-     "p": 0.7917,
+     "p": 0.5833,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 7-3's field",
-     "p": 0.7917,
+     "p": 0.875,
      "n": 24
     }
    ],
@@ -449,18 +444,23 @@
   {
    "focus": "family:guard",
    "labels": [
-    "guard x8",
-    "night x7"
+    "guard x8"
    ],
    "deck": {
+    "amber-cicada": 4,
     "cypress-root-lurker": 4,
-    "fire-salamander": 3,
     "hawthorn-shieldbug": 4,
     "leopard-slug": 4,
-    "pond-algae": 3,
-    "puffball-bombardier": 2
+    "puffball-bombardier": 4
    },
    "cards": [
+    {
+     "id": "amber-cicada",
+     "name": "Cicada",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
     {
      "id": "cypress-root-lurker",
      "name": "Black Caiman",
@@ -483,106 +483,88 @@
      "rarity": "common"
     },
     {
-     "id": "fire-salamander",
-     "name": "Fire Salamander",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "pond-algae",
-     "name": "Pond Algae",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
      "id": "puffball-bombardier",
      "name": "Puffball",
-     "copies": 2,
+     "copies": 4,
      "cost": 0,
      "rarity": "uncommon"
     }
    ],
-   "score": 0.7361,
+   "score": 0.6713,
    "ci": [
-    0.6819,
-    0.7903
+    0.6143,
+    0.7283
    ],
-   "avgLumber": 0.55,
-   "avgWait": 1.2,
+   "avgLumber": 0.6,
+   "avgWait": 1.6,
    "curve": {
-    "0": 9,
-    "1": 11
+    "0": 8,
+    "1": 12
    },
    "resourceMakers": 0,
    "families": [
     {
      "f": "guard",
      "n": 8
-    },
-    {
-     "f": "night",
-     "n": 7
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:7-1",
      "label": "vs 7-1 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-2",
      "label": "vs 7-2 skirmish's deck",
-     "p": 0.875,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-3",
      "label": "vs 7-3 skirmish's deck",
-     "p": 0.4167,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-4",
      "label": "vs 7-4 skirmish's deck",
-     "p": 0.9583,
+     "p": 0.4167,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-5",
      "label": "vs 7-5 elite's deck",
-     "p": 0.7917,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-6",
      "label": "vs 7-6 miniboss's deck",
-     "p": 0.5833,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 7-1's field",
-     "p": 0.5417,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|ref:road8",
      "label": "vs reference deck (Map 8) under 7-2's field",
-     "p": 0.7917,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 7-3's field",
-     "p": 0.875,
+     "p": 0.9167,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 8
+   "copiesApartFromOpen": 15
   },
   {
    "focus": "family:armor",
@@ -590,26 +572,33 @@
     "armor x8"
    ],
    "deck": {
-    "amber-cicada": 2,
-    "fungus-gnat-cloud": 2,
+    "amber-cicada": 4,
+    "baby-horned-capybara": 4,
     "hawthorn-shieldbug": 4,
-    "leopard-slug": 4,
+    "leopard-slug": 1,
     "millipede-hauler": 4,
-    "puffball-bombardier": 4
+    "puffball-bombardier": 3
    },
    "cards": [
+    {
+     "id": "amber-cicada",
+     "name": "Cicada",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "baby-horned-capybara",
+     "name": "Capybara",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
     {
      "id": "hawthorn-shieldbug",
      "name": "Hawthorn Shieldbug",
      "copies": 4,
      "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "leopard-slug",
-     "name": "Leopard Slug",
-     "copies": 4,
-     "cost": 0,
      "rarity": "common"
     },
     {
@@ -622,35 +611,28 @@
     {
      "id": "puffball-bombardier",
      "name": "Puffball",
-     "copies": 4,
+     "copies": 3,
      "cost": 0,
      "rarity": "uncommon"
     },
     {
-     "id": "amber-cicada",
-     "name": "Cicada",
-     "copies": 2,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat",
-     "copies": 2,
+     "id": "leopard-slug",
+     "name": "Leopard Slug",
+     "copies": 1,
      "cost": 0,
-     "rarity": "uncommon"
+     "rarity": "common"
     }
    ],
-   "score": 0.7269,
+   "score": 0.588,
    "ci": [
-    0.676,
-    0.7777
+    0.53,
+    0.6459
    ],
-   "avgLumber": 0.5,
-   "avgWait": 1.3,
+   "avgLumber": 0.6,
+   "avgWait": 1.6,
    "curve": {
-    "0": 10,
-    "1": 10
+    "0": 8,
+    "1": 12
    },
    "resourceMakers": 0,
    "families": [
@@ -663,49 +645,49 @@
     {
      "entry": "mirror|fight:7-1",
      "label": "vs 7-1 skirmish's deck",
-     "p": 0.75,
+     "p": 0.7917,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-2",
      "label": "vs 7-2 skirmish's deck",
-     "p": 0.9583,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-3",
      "label": "vs 7-3 skirmish's deck",
-     "p": 0.7083,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-4",
      "label": "vs 7-4 skirmish's deck",
-     "p": 1,
+     "p": 0.4167,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-5",
      "label": "vs 7-5 elite's deck",
-     "p": 0.7917,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-6",
      "label": "vs 7-6 miniboss's deck",
-     "p": 0.7917,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 7-1's field",
-     "p": 0.25,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|ref:road8",
      "label": "vs reference deck (Map 8) under 7-2's field",
-     "p": 0.4167,
+     "p": 0.1667,
      "n": 24
     },
     {
@@ -715,8 +697,8 @@
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 13
+   "copiesApartFromOpen": 15
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map mu --pool amber-cicada,baby-horned-capybara,bog-behemoth,corpse-flower-beetle,cypress-root-lurker,earthworm,fire-salamander,fungus-gnat-cloud,hawthorn-shieldbug,lamprey,leopard-slug,millipede-hauler,phoenix-mushrooms,planarian-splitter,pond-algae,puffball-bombardier --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus swarm,family:guard,family:armor,open --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map mu --pool amber-cicada,baby-horned-capybara,bog-behemoth,corpse-flower-beetle,cypress-root-lurker,fire-salamander,fungus-gnat-cloud,hawthorn-shieldbug,leopard-slug,millipede-hauler,phoenix-mushrooms,planarian-splitter,pond-algae,puffball-bombardier --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus swarm,family:guard,family:armor,open --level 1 --mode map-true"
 }

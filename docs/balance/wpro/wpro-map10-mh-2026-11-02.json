@@ -1,6 +1,6 @@
 {
  "tool": "tools/opt/wpro_2026_11_02.js",
- "generated": "2026-12-13T22:03:31.169Z",
+ "generated": "2026-12-14T18:12:20.171Z",
  "map": {
   "id": "mh",
   "num": 10,
@@ -24,6 +24,7 @@
   "land-tiller",
   "quarry-mole",
   "quillguard",
+  "robin-redbreast",
   "roe-deer",
   "terrier-pup"
  ],
@@ -82,133 +83,60 @@
   }
  ],
  "steps": 5,
- "moves": 3,
- "games": 2380,
- "seconds": 34,
+ "moves": 2,
+ "games": 2360,
+ "seconds": 40,
  "weak": [
   {
    "deck": {
-    "barkplate-beetle": 3,
-    "barrow-leech-bat": 3,
-    "briarback-hedgehog": 3,
-    "fawn-scout": 3,
-    "gallery-orb-weaver": 4,
-    "roe-deer": 4
-   },
-   "score": 0.075,
-   "ci": [
-    0.0425,
-    0.1075
-   ],
-   "vsRef": 0.0694,
-   "refWins": 0.9306,
-   "labels": [
-    "big (17 copies at 1+ Lumber, average 1.0)",
-    "evasion x7",
-    "spite x6"
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:12-1",
-     "p": 0.125,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-2",
-     "p": 0.1667,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-3",
-     "p": 0.1667,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-4",
-     "p": 0.0417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-5",
-     "p": 0.0417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-6",
-     "p": 0,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-7",
-     "p": 0,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "p": 0.125,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road10",
-     "p": 0.0417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "p": 0.0417,
-     "n": 24
-    }
-   ]
-  },
-  {
-   "deck": {
+    "anvil-thrush": 3,
     "barkplate-beetle": 4,
+    "bison-bulldozer": 4,
     "briarback-hedgehog": 4,
-    "cunning-vixen": 4,
-    "gallery-orb-weaver": 4,
+    "gallery-orb-weaver": 1,
     "roe-deer": 4
    },
-   "score": 0.1708,
+   "score": 0.1167,
    "ci": [
-    0.1269,
-    0.2147
+    0.0787,
+    0.1546
    ],
-   "vsRef": 0.0139,
-   "refWins": 0.9861,
+   "vsRef": 0.0833,
+   "refWins": 0.9167,
    "labels": [
-    "big (20 copies at 1+ Lumber, average 1.2)",
-    "evasion x8",
+    "big (17 copies at 1+ Lumber, average 1.1)",
+    "guard x8",
     "spite x8"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:12-1",
-     "p": 0.3333,
+     "p": 0.4167,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-2",
-     "p": 0.2917,
+     "p": 0.125,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-3",
-     "p": 0.0833,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-4",
-     "p": 0.2083,
+     "p": 0,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-5",
-     "p": 0.2917,
+     "p": 0.0417,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-6",
-     "p": 0.4167,
+     "p": 0.125,
      "n": 24
     },
     {
@@ -218,7 +146,7 @@
     },
     {
      "entry": "mirror|ref:starter",
-     "p": 0,
+     "p": 0.1667,
      "n": 24
     },
     {
@@ -228,7 +156,7 @@
     },
     {
      "entry": "mirror|ref:expected",
-     "p": 0.0417,
+     "p": 0.0833,
      "n": 24
     }
    ]
@@ -237,54 +165,54 @@
  "strong": {
   "id": "10-BPRO-1",
   "deck": {
-   "alpine-marmot": 4,
-   "anvil-thrush": 1,
-   "barkplate-beetle": 4,
-   "briarback-hedgehog": 4,
-   "eyrie-warden": 4,
-   "fawn-scout": 3
+   "bison-bulldozer": 4,
+   "field-crow": 4,
+   "garden-tiger-moth": 4,
+   "hedgerow-shrew": 1,
+   "ladybird-guard": 3,
+   "terrier-pup": 4
   },
-  "score": 0.1875,
+  "score": 0.6,
   "ci": [
-   0.1405,
-   0.2345
+   0.5469,
+   0.6531
   ],
-  "vsRef": 0.1111,
-  "refWins": 0.8889,
+  "vsRef": 0.4306,
+  "refWins": 0.5694,
   "labels": [
-   "big (12 copies at 1+ Lumber, average 1.2)",
+   "swarm (16 copies at 0 Lumber)",
    "guard x8",
-   "spite x8"
+   "flying x8"
   ],
   "perOpponent": [
    {
     "entry": "mirror|fight:12-1",
-    "p": 0.4167,
+    "p": 0.7917,
     "n": 24
    },
    {
     "entry": "mirror|fight:12-2",
-    "p": 0.0417,
+    "p": 0.9583,
     "n": 24
    },
    {
     "entry": "mirror|fight:12-3",
-    "p": 0.125,
+    "p": 0.5417,
     "n": 24
    },
    {
     "entry": "mirror|fight:12-4",
-    "p": 0.3333,
+    "p": 0.375,
     "n": 24
    },
    {
     "entry": "mirror|fight:12-5",
-    "p": 0.1667,
+    "p": 0.9167,
     "n": 24
    },
    {
     "entry": "mirror|fight:12-6",
-    "p": 0.2083,
+    "p": 0.875,
     "n": 24
    },
    {
@@ -294,17 +222,17 @@
    },
    {
     "entry": "mirror|ref:starter",
-    "p": 0.2083,
+    "p": 0.375,
     "n": 24
    },
    {
     "entry": "mirror|ref:road10",
-    "p": 0,
+    "p": 0.3333,
     "n": 24
    },
    {
     "entry": "mirror|ref:expected",
-    "p": 0.125,
+    "p": 0.5833,
     "n": 24
    }
   ]

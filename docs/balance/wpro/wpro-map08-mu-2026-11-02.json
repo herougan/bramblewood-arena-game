@@ -1,6 +1,6 @@
 {
  "tool": "tools/opt/wpro_2026_11_02.js",
- "generated": "2026-12-13T22:01:52.643Z",
+ "generated": "2026-12-14T18:13:09.120Z",
  "map": {
   "id": "mu",
   "num": 8,
@@ -13,11 +13,9 @@
   "bog-behemoth",
   "corpse-flower-beetle",
   "cypress-root-lurker",
-  "earthworm",
   "fire-salamander",
   "fungus-gnat-cloud",
   "hawthorn-shieldbug",
-  "lamprey",
   "leopard-slug",
   "millipede-hauler",
   "phoenix-mushrooms",
@@ -76,44 +74,44 @@
   }
  ],
  "steps": 5,
- "moves": 2,
- "games": 2106,
- "seconds": 37,
+ "moves": 0,
+ "games": 2214,
+ "seconds": 46,
  "weak": [
   {
    "deck": {
+    "amber-cicada": 4,
+    "baby-horned-capybara": 1,
     "bog-behemoth": 4,
-    "cypress-root-lurker": 4,
-    "earthworm": 4,
-    "lamprey": 2,
-    "phoenix-mushrooms": 3,
-    "planarian-splitter": 3
+    "fungus-gnat-cloud": 4,
+    "hawthorn-shieldbug": 4,
+    "phoenix-mushrooms": 3
    },
-   "score": 0.0417,
+   "score": 0.1019,
    "ci": [
-    0.0154,
-    0.0679
+    0.0664,
+    0.1373
    ],
-   "vsRef": 0.0417,
-   "refWins": 0.9583,
+   "vsRef": 0.0278,
+   "refWins": 0.9722,
    "labels": [
-    "big (7 copies at 2+ Lumber, average 1.4)",
+    "big (7 copies at 2+ Lumber, average 1.3)",
     "guard x8"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:7-1",
-     "p": 0,
+     "p": 0.0833,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-2",
-     "p": 0.125,
+     "p": 0.5,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-3",
-     "p": 0,
+     "p": 0.0833,
      "n": 24
     },
     {
@@ -123,12 +121,12 @@
     },
     {
      "entry": "mirror|fight:7-5",
-     "p": 0.125,
+     "p": 0.0417,
      "n": 24
     },
     {
      "entry": "mirror|fight:7-6",
-     "p": 0,
+     "p": 0.125,
      "n": 24
     },
     {
@@ -143,7 +141,74 @@
     },
     {
      "entry": "mirror|ref:expected",
-     "p": 0.0417,
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "bog-behemoth": 3,
+    "corpse-flower-beetle": 2,
+    "fungus-gnat-cloud": 4,
+    "hawthorn-shieldbug": 4,
+    "phoenix-mushrooms": 3,
+    "puffball-bombardier": 4
+   },
+   "score": 0.2222,
+   "ci": [
+    0.1709,
+    0.2736
+   ],
+   "vsRef": 0.125,
+   "refWins": 0.875,
+   "labels": [
+    "guard x7"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:7-1",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-2",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-3",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-4",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-5",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.1667,
      "n": 24
     }
    ]
@@ -152,42 +217,43 @@
  "strong": {
   "id": "8-BPRO-1",
   "deck": {
-   "camouflage-frog": 3,
-   "cypress-root-lurker": 4,
-   "fungus-gnat-cloud": 4,
-   "hawthorn-shieldbug": 2,
-   "puffball-bombardier": 4,
-   "rot-swollen-carcass": 3
+   "fire-salamander": 3,
+   "fungus-gnat-cloud": 2,
+   "lamprey": 3,
+   "leopard-slug": 4,
+   "pond-algae": 4,
+   "puffball-bombardier": 4
   },
-  "score": 0.2546,
+  "score": 0.6481,
   "ci": [
-   0.2058,
-   0.3035
+   0.5871,
+   0.7092
   ],
-  "vsRef": 0.0833,
-  "refWins": 0.9167,
+  "vsRef": 0.5694,
+  "refWins": 0.4306,
   "labels": [
-   "guard x6"
+   "swarm (14 copies at 0 Lumber)",
+   "night x7"
   ],
   "perOpponent": [
    {
     "entry": "mirror|fight:7-1",
-    "p": 0.2917,
+    "p": 0.8333,
     "n": 24
    },
    {
     "entry": "mirror|fight:7-2",
-    "p": 0.75,
+    "p": 0.875,
     "n": 24
    },
    {
     "entry": "mirror|fight:7-3",
-    "p": 0.2083,
+    "p": 0.75,
     "n": 24
    },
    {
     "entry": "mirror|fight:7-4",
-    "p": 0.1667,
+    "p": 0.5,
     "n": 24
    },
    {
@@ -197,22 +263,22 @@
    },
    {
     "entry": "mirror|fight:7-6",
-    "p": 0.0417,
+    "p": 0.5833,
     "n": 24
    },
    {
     "entry": "mirror|ref:starter",
-    "p": 0.0833,
+    "p": 0.5833,
     "n": 24
    },
    {
     "entry": "mirror|ref:road8",
-    "p": 0.125,
+    "p": 0.4583,
     "n": 24
    },
    {
     "entry": "mirror|ref:expected",
-    "p": 0.0417,
+    "p": 0.6667,
     "n": 24
    }
   ]

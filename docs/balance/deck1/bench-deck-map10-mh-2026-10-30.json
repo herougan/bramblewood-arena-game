@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-13T23:55:50.133Z",
- "fingerprint": "898d3a5b391d",
+ "generated": "2026-12-14T18:05:18.550Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "mh",
   "num": 10,
@@ -25,6 +25,7 @@
   "giant-cave-huntsman",
   "guano-beetle",
   "hawthorn-shieldbug",
+  "hedgehog-scout",
   "hedgerow-shrew",
   "ladybird-guard",
   "land-tiller",
@@ -35,9 +36,9 @@
   "quillguard",
   "robin-redbreast",
   "roe-deer",
-  "slow-worm",
   "terrier-pup",
   "vampire-bat",
+  "water-shrew",
   "wolf-spider-mother"
  ],
  "poolNames": [
@@ -57,6 +58,7 @@
   "Huntsman Spider",
   "Guano Beetle",
   "Hawthorn Shieldbug",
+  "Hedgehog Scout",
   "Common Shrew",
   "Ladybird",
   "Land Tiller",
@@ -67,9 +69,9 @@
   "Porcupine",
   "Robin Redbreast",
   "Roe Deer",
-  "Slow-worm",
   "Terrier Pup",
   "Vampire Bat",
+  "Water Shrew",
   "Wolf Spider"
  ],
  "rule": {
@@ -93,6 +95,7 @@
    "land-tiller",
    "quarry-mole",
    "quillguard",
+   "robin-redbreast",
    "roe-deer",
    "terrier-pup"
   ],
@@ -191,14 +194,15 @@
     "fungus-gnat-cloud",
     "garden-tiger-moth",
     "guano-beetle",
+    "hedgehog-scout",
     "hedgerow-shrew",
     "ladybird-guard",
     "land-tiller",
     "mudpuppy",
     "robin-redbreast",
-    "slow-worm",
     "terrier-pup",
-    "vampire-bat"
+    "vampire-bat",
+    "water-shrew"
    ],
    "need": 14
   },
@@ -206,7 +210,6 @@
    "id": "family:flying",
    "label": "flying (skill family)",
    "cards": [
-    "anvil-thrush",
     "barrow-leech-bat",
     "bee-forager",
     "clover-butterfly",
@@ -229,76 +232,74 @@
   {
    "focus": "big",
    "steps": 9,
-   "moves": 6,
-   "games": 3040,
+   "moves": 5,
+   "games": 3100,
    "apartFromEarlier": null
   },
   {
    "focus": "swarm",
    "steps": 10,
-   "moves": 5,
-   "games": 3260,
-   "apartFromEarlier": 12
+   "moves": 6,
+   "games": 3240,
+   "apartFromEarlier": 11
   },
   {
    "focus": "family:flying",
-   "steps": 9,
-   "moves": 5,
-   "games": 3000,
-   "apartFromEarlier": 7
+   "steps": 10,
+   "moves": 3,
+   "games": 3240,
+   "apartFromEarlier": 8
   },
   {
    "focus": "open",
    "steps": 9,
-   "moves": 5,
-   "games": 3000,
-   "apartFromEarlier": 10
+   "moves": 3,
+   "games": 3060,
+   "apartFromEarlier": 14
   }
  ],
  "apart": 6,
- "seconds": 168,
- "games": 12940,
+ "seconds": 189,
+ "games": 13280,
  "decks": [
   {
    "focus": "open",
    "labels": [
-    "swarm (14 copies at 0 Lumber)",
-    "guard x11",
-    "flying x6"
+    "big (10 copies at 1+ Lumber, average 0.5)"
    ],
    "deck": {
-    "fungus-gnat-cloud": 3,
-    "garden-tiger-moth": 3,
-    "mudpuppy": 4,
+    "fawn-scout": 3,
+    "field-crow": 4,
+    "guano-beetle": 3,
+    "quarry-mole": 4,
     "quillguard": 3,
-    "terrier-pup": 4,
     "wolf-spider-mother": 3
    },
    "cards": [
     {
-     "id": "mudpuppy",
-     "name": "Mudpuppy",
+     "id": "field-crow",
+     "name": "Hooded Crow",
      "copies": 4,
      "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "terrier-pup",
-     "name": "Terrier Pup",
+     "id": "quarry-mole",
+     "name": "European Mole",
      "copies": 4,
-     "cost": 0,
+     "cost": 1,
      "rarity": "common"
     },
     {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat",
+     "id": "fawn-scout",
+     "name": "White-tailed Deer",
      "copies": 3,
      "cost": 0,
-     "rarity": "uncommon"
+     "rarity": "rare"
     },
     {
-     "id": "garden-tiger-moth",
-     "name": "Garden Tiger Moth",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "copies": 3,
      "cost": 0,
      "rarity": "common"
@@ -318,13 +319,149 @@
      "rarity": "rare"
     }
    ],
-   "score": 0.8875,
+   "score": 0.8167,
    "ci": [
-    0.8496,
-    0.9254
+    0.7745,
+    0.8588
+   ],
+   "avgLumber": 0.5,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 10,
+    "1": 10
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:12-1",
+     "label": "vs 12-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-2",
+     "label": "vs 12-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-3",
+     "label": "vs 12-3 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-4",
+     "label": "vs 12-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-5",
+     "label": "vs 12-5 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-6",
+     "label": "vs 12-6 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-7",
+     "label": "vs 12-7 boss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 12-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road10",
+     "label": "vs reference deck (Map 10) under 12-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 12-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)",
+    "guard x14",
+    "spite x6"
+   ],
+   "deck": {
+    "briarback-hedgehog": 3,
+    "garden-tiger-moth": 3,
+    "mudpuppy": 4,
+    "quillguard": 3,
+    "terrier-pup": 4,
+    "vampire-bat": 3
+   },
+   "cards": [
+    {
+     "id": "mudpuppy",
+     "name": "Mudpuppy",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "terrier-pup",
+     "name": "Terrier Pup",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "briarback-hedgehog",
+     "name": "Briarback Hedgehog",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "garden-tiger-moth",
+     "name": "Garden Tiger Moth",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "quillguard",
+     "name": "Porcupine",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "vampire-bat",
+     "name": "Vampire Bat",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8083,
+   "ci": [
+    0.7639,
+    0.8528
    ],
    "avgLumber": 0.3,
-   "avgWait": 0.65,
+   "avgWait": 0.8,
    "curve": {
     "0": 14,
     "1": 6
@@ -333,10 +470,18 @@
    "families": [
     {
      "f": "guard",
-     "n": 11
+     "n": 14
+    },
+    {
+     "f": "spite",
+     "n": 6
     },
     {
      "f": "flying",
+     "n": 6
+    },
+    {
+     "f": "night",
      "n": 6
     }
    ],
@@ -362,351 +507,64 @@
     {
      "entry": "mirror|fight:12-4",
      "label": "vs 12-4 skirmish's deck",
-     "p": 0.9583,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-5",
      "label": "vs 12-5 elite's deck",
-     "p": 0.9583,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-6",
      "label": "vs 12-6 elite's deck",
-     "p": 0.75,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-7",
      "label": "vs 12-7 boss's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 12-1's field",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road10",
-     "label": "vs reference deck (Map 10) under 12-2's field",
      "p": 0.6667,
      "n": 24
     },
     {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 12-3's field",
-     "p": 0.8333,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 0
-  },
-  {
-   "focus": "swarm",
-   "labels": [
-    "swarm (14 copies at 0 Lumber)",
-    "flying x8"
-   ],
-   "deck": {
-    "field-crow": 4,
-    "garden-tiger-moth": 4,
-    "hedgerow-shrew": 2,
-    "ladybird-guard": 4,
-    "quarry-mole": 3,
-    "wolf-spider-mother": 3
-   },
-   "cards": [
-    {
-     "id": "field-crow",
-     "name": "Hooded Crow",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "garden-tiger-moth",
-     "name": "Garden Tiger Moth",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "ladybird-guard",
-     "name": "Ladybird",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "quarry-mole",
-     "name": "European Mole",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "wolf-spider-mother",
-     "name": "Wolf Spider",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
-     "id": "hedgerow-shrew",
-     "name": "Common Shrew",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.8625,
-   "ci": [
-    0.8206,
-    0.9044
-   ],
-   "avgLumber": 0.3,
-   "avgWait": 0.3,
-   "curve": {
-    "0": 14,
-    "1": 6
-   },
-   "resourceMakers": 0,
-   "families": [
-    {
-     "f": "flying",
-     "n": 8
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:12-1",
-     "label": "vs 12-1 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-2",
-     "label": "vs 12-2 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-3",
-     "label": "vs 12-3 skirmish's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-4",
-     "label": "vs 12-4 skirmish's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-5",
-     "label": "vs 12-5 elite's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-6",
-     "label": "vs 12-6 elite's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-7",
-     "label": "vs 12-7 boss's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 12-1's field",
-     "p": 0.7917,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|ref:road10",
      "label": "vs reference deck (Map 10) under 12-2's field",
-     "p": 0.75,
+     "p": 0.375,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 12-3's field",
-     "p": 0.7083,
+     "p": 0.7917,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 14
+   "copiesApartFromOpen": 17
   },
   {
    "focus": "family:flying",
    "labels": [
-    "swarm (14 copies at 0 Lumber)",
-    "flying x10"
+    "swarm (16 copies at 0 Lumber)",
+    "flying x10",
+    "night x7"
    ],
    "deck": {
-    "field-crow": 4,
-    "fungus-gnat-cloud": 2,
+    "fungus-gnat-cloud": 3,
     "garden-tiger-moth": 4,
-    "giant-cave-huntsman": 3,
-    "hedgerow-shrew": 4,
-    "wolf-spider-mother": 3
-   },
-   "cards": [
-    {
-     "id": "field-crow",
-     "name": "Hooded Crow",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "garden-tiger-moth",
-     "name": "Garden Tiger Moth",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "hedgerow-shrew",
-     "name": "Common Shrew",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "giant-cave-huntsman",
-     "name": "Huntsman Spider",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
-     "id": "wolf-spider-mother",
-     "name": "Wolf Spider",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "uncommon"
-    }
-   ],
-   "score": 0.8625,
-   "ci": [
-    0.8212,
-    0.9038
-   ],
-   "avgLumber": 0.3,
-   "avgWait": 0.45,
-   "curve": {
-    "0": 14,
-    "1": 6
-   },
-   "resourceMakers": 0,
-   "families": [
-    {
-     "f": "flying",
-     "n": 10
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:12-1",
-     "label": "vs 12-1 skirmish's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-2",
-     "label": "vs 12-2 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-3",
-     "label": "vs 12-3 skirmish's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-4",
-     "label": "vs 12-4 skirmish's deck",
-     "p": 0.75,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-5",
-     "label": "vs 12-5 elite's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-6",
-     "label": "vs 12-6 elite's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:12-7",
-     "label": "vs 12-7 boss's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 12-1's field",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road10",
-     "label": "vs reference deck (Map 10) under 12-2's field",
-     "p": 0.625,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 12-3's field",
-     "p": 0.8333,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 12
-  },
-  {
-   "focus": "big",
-   "labels": [
-    "big (8 copies at 1+ Lumber, average 0.4)",
-    "flying x8",
-    "guard x7"
-   ],
-   "deck": {
-    "field-crow": 4,
-    "garden-tiger-moth": 4,
-    "giant-cave-huntsman": 3,
     "mudpuppy": 4,
-    "quillguard": 3,
-    "roe-deer": 2
+    "quarry-mole": 4,
+    "terrier-pup": 2,
+    "vampire-bat": 3
    },
    "cards": [
-    {
-     "id": "field-crow",
-     "name": "Hooded Crow",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
     {
      "id": "garden-tiger-moth",
      "name": "Garden Tiger Moth",
@@ -722,31 +580,186 @@
      "rarity": "common"
     },
     {
-     "id": "giant-cave-huntsman",
-     "name": "Huntsman Spider",
-     "copies": 3,
+     "id": "quarry-mole",
+     "name": "European Mole",
+     "copies": 4,
      "cost": 1,
-     "rarity": "rare"
+     "rarity": "common"
     },
     {
-     "id": "quillguard",
-     "name": "Porcupine",
+     "id": "fungus-gnat-cloud",
+     "name": "Fungus Gnat",
      "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
-     "id": "roe-deer",
-     "name": "Roe Deer",
-     "copies": 2,
-     "cost": 1,
+     "cost": 0,
      "rarity": "uncommon"
+    },
+    {
+     "id": "vampire-bat",
+     "name": "Vampire Bat",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "terrier-pup",
+     "name": "Terrier Pup",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
     }
    ],
-   "score": 0.7917,
+   "score": 0.725,
    "ci": [
-    0.7438,
-    0.8395
+    0.673,
+    0.777
+   ],
+   "avgLumber": 0.2,
+   "avgWait": 0.55,
+   "curve": {
+    "0": 16,
+    "1": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "flying",
+     "n": 10
+    },
+    {
+     "f": "night",
+     "n": 7
+    },
+    {
+     "f": "guard",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:12-1",
+     "label": "vs 12-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-2",
+     "label": "vs 12-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-3",
+     "label": "vs 12-3 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-4",
+     "label": "vs 12-4 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-5",
+     "label": "vs 12-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-6",
+     "label": "vs 12-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:12-7",
+     "label": "vs 12-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 12-1's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road10",
+     "label": "vs reference deck (Map 10) under 12-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 12-3's field",
+     "p": 0.7083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 16
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.4)",
+    "guard x7"
+   ],
+   "deck": {
+    "anvil-thrush": 4,
+    "briarback-hedgehog": 4,
+    "field-crow": 2,
+    "mudpuppy": 3,
+    "quarry-mole": 4,
+    "vampire-bat": 3
+   },
+   "cards": [
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "briarback-hedgehog",
+     "name": "Briarback Hedgehog",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "quarry-mole",
+     "name": "European Mole",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "mudpuppy",
+     "name": "Mudpuppy",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "vampire-bat",
+     "name": "Vampire Bat",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "field-crow",
+     "name": "Hooded Crow",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7125,
+   "ci": [
+    0.6621,
+    0.7629
    ],
    "avgLumber": 0.4,
    "avgWait": 0.9,
@@ -756,10 +769,6 @@
    },
    "resourceMakers": 0,
    "families": [
-    {
-     "f": "flying",
-     "n": 8
-    },
     {
      "f": "guard",
      "n": 7
@@ -775,60 +784,60 @@
     {
      "entry": "mirror|fight:12-2",
      "label": "vs 12-2 skirmish's deck",
-     "p": 0.9167,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-3",
      "label": "vs 12-3 skirmish's deck",
-     "p": 0.9167,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-4",
      "label": "vs 12-4 skirmish's deck",
-     "p": 0.7083,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-5",
      "label": "vs 12-5 elite's deck",
-     "p": 0.8333,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-6",
      "label": "vs 12-6 elite's deck",
-     "p": 0.7917,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:12-7",
      "label": "vs 12-7 boss's deck",
-     "p": 0.7083,
+     "p": 0.375,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 12-1's field",
-     "p": 0.8333,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|ref:road10",
      "label": "vs reference deck (Map 10) under 12-2's field",
-     "p": 0.4167,
+     "p": 0.3333,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 12-3's field",
-     "p": 0.8333,
+     "p": 0.75,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 10
+   "copiesApartFromOpen": 14
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map mh --pool anvil-thrush,barkplate-beetle,barrow-leech-bat,bee-forager,bison-bulldozer,briarback-hedgehog,clover-butterfly,cunning-vixen,fawn-scout,field-crow,fungus-gnat-cloud,gallery-orb-weaver,garden-tiger-moth,giant-cave-huntsman,guano-beetle,hawthorn-shieldbug,hedgerow-shrew,ladybird-guard,land-tiller,millipede-hauler,mudpuppy,planarian-splitter,quarry-mole,quillguard,robin-redbreast,roe-deer,slow-worm,terrier-pup,vampire-bat,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:flying,open --anchor anvil-thrush,barkplate-beetle,barrow-leech-bat,bison-bulldozer,briarback-hedgehog,clover-butterfly,cunning-vixen,fawn-scout,field-crow,gallery-orb-weaver,garden-tiger-moth,hedgerow-shrew,ladybird-guard,land-tiller,quarry-mole,quillguard,roe-deer,terrier-pup --anchor-min 10 --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map mh --pool anvil-thrush,barkplate-beetle,barrow-leech-bat,bee-forager,bison-bulldozer,briarback-hedgehog,clover-butterfly,cunning-vixen,fawn-scout,field-crow,fungus-gnat-cloud,gallery-orb-weaver,garden-tiger-moth,giant-cave-huntsman,guano-beetle,hawthorn-shieldbug,hedgehog-scout,hedgerow-shrew,ladybird-guard,land-tiller,millipede-hauler,mudpuppy,planarian-splitter,quarry-mole,quillguard,robin-redbreast,roe-deer,terrier-pup,vampire-bat,water-shrew,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:flying,open --anchor anvil-thrush,barkplate-beetle,barrow-leech-bat,bison-bulldozer,briarback-hedgehog,clover-butterfly,cunning-vixen,fawn-scout,field-crow,gallery-orb-weaver,garden-tiger-moth,hedgerow-shrew,ladybird-guard,land-tiller,quarry-mole,quillguard,robin-redbreast,roe-deer,terrier-pup --anchor-min 10 --level 1 --mode map-true"
 }

@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-13T19:20:42.146Z",
- "fingerprint": "4d5fb55328e5",
+ "generated": "2026-12-14T18:07:12.977Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "m8",
   "num": 7,
@@ -11,11 +11,9 @@
  "pool": [
   "alligator-gar",
   "barrow-leech-bat",
-  "booming-bittern",
   "constrictor-coil",
   "crocodile-ambusher",
   "cypress-root-lurker",
-  "lamprey",
   "matamata",
   "mosquito-cloud",
   "myxozoan",
@@ -27,11 +25,9 @@
  "poolNames": [
   "Alligator Gar",
   "Common Vampire Bat",
-  "Eurasian Bittern",
   "Burmese Python",
   "Nile Crocodile",
   "Black Caiman",
-  "Lamprey",
   "Matamata",
   "Mosquito",
   "Myxozoan",
@@ -129,15 +125,15 @@
    "cards": [
     "alligator-gar",
     "crocodile-ambusher",
-    "mosquito-cloud",
-    "swamp-alligator"
+    "mosquito-cloud"
    ],
    "need": 8
   },
   {
-   "id": "family:armor",
-   "label": "armor (skill family)",
+   "id": "family:evasion",
+   "label": "evasion (skill family)",
    "cards": [
+    "crocodile-ambusher",
     "matamata",
     "swamp-alligator"
    ],
@@ -155,50 +151,57 @@
    "focus": "big",
    "steps": 4,
    "moves": 2,
-   "games": 1672,
+   "games": 1628,
    "apartFromEarlier": null
   },
   {
    "focus": "family:bleed",
    "steps": 4,
-   "moves": 2,
-   "games": 1650,
-   "apartFromEarlier": 11
+   "moves": 3,
+   "games": 1562,
+   "apartFromEarlier": 10
   },
   {
-   "focus": "family:armor",
-   "steps": 4,
-   "moves": 4,
-   "games": 1540,
+   "focus": "family:evasion",
+   "steps": 6,
+   "moves": 1,
+   "games": 1804,
    "apartFromEarlier": 6
   },
   {
    "focus": "open",
-   "steps": 4,
-   "moves": 3,
-   "games": 1694,
-   "apartFromEarlier": 8
+   "steps": 5,
+   "moves": 2,
+   "games": 1650,
+   "apartFromEarlier": 6
   }
  ],
  "apart": 6,
- "seconds": 96,
- "games": 7260,
+ "seconds": 112,
+ "games": 7348,
  "decks": [
   {
-   "focus": "open",
+   "focus": "family:bleed",
    "labels": [
     "economy (4 resource makers)",
-    "bleed x7"
+    "bleed x8"
    ],
    "deck": {
     "alligator-gar": 3,
-    "lamprey": 3,
+    "crocodile-ambusher": 1,
+    "matamata": 4,
     "mosquito-cloud": 4,
-    "myxozoan": 2,
     "peat-cutter-vole": 4,
     "trident-caiman": 4
    },
    "cards": [
+    {
+     "id": "matamata",
+     "name": "Matamata",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
     {
      "id": "mosquito-cloud",
      "name": "Mosquito",
@@ -228,73 +231,67 @@
      "rarity": "rare"
     },
     {
-     "id": "lamprey",
-     "name": "Lamprey",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "myxozoan",
-     "name": "Myxozoan",
-     "copies": 2,
-     "cost": 0,
+     "id": "crocodile-ambusher",
+     "name": "Nile Crocodile",
+     "copies": 1,
+     "cost": 2,
      "rarity": "common"
     }
    ],
-   "score": 0.7765,
+   "score": 0.8258,
    "ci": [
-    0.7325,
-    0.8205
+    0.7842,
+    0.8673
    ],
-   "avgLumber": 0.5,
-   "avgWait": 0.9,
+   "avgLumber": 0.65,
+   "avgWait": 1.45,
    "curve": {
-    "0": 10,
-    "1": 10
+    "0": 8,
+    "1": 11,
+    "2": 1
    },
    "resourceMakers": 4,
    "families": [
     {
      "f": "bleed",
-     "n": 7
+     "n": 8
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:6-1",
      "label": "vs 6-1 skirmish's deck",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-2",
      "label": "vs 6-2 skirmish's deck",
-     "p": 0.625,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-3",
      "label": "vs 6-3 skirmish's deck",
-     "p": 0.9167,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-4",
      "label": "vs 6-4 skirmish's deck",
-     "p": 0.75,
+     "p": 0.7917,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-5",
      "label": "vs 6-5 elite's deck",
-     "p": 0.8333,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-6",
      "label": "vs 6-6 elite's deck",
-     "p": 0.7917,
+     "p": 0.8333,
      "n": 24
     },
     {
@@ -318,31 +315,178 @@
     {
      "entry": "mirror|ref:road7",
      "label": "vs reference deck (Map 7) under 6-2's field",
-     "p": 0.25,
+     "p": 0.4167,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 6-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 6
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "economy (4 resource makers)",
+    "flying x6"
+   ],
+   "deck": {
+    "barrow-leech-bat": 2,
+    "cypress-root-lurker": 4,
+    "matamata": 4,
+    "mosquito-cloud": 4,
+    "peat-cutter-vole": 4,
+    "trident-caiman": 2
+   },
+   "cards": [
+    {
+     "id": "cypress-root-lurker",
+     "name": "Black Caiman",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "matamata",
+     "name": "Matamata",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "mosquito-cloud",
+     "name": "Mosquito",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "peat-cutter-vole",
+     "name": "Peat-cutter Vole",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "barrow-leech-bat",
+     "name": "Common Vampire Bat",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "trident-caiman",
+     "name": "Trident Caiman",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7689,
+   "ci": [
+    0.7255,
+    0.8124
+   ],
+   "avgLumber": 0.6,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 8,
+    "1": 12
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "flying",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:6-1",
+     "label": "vs 6-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:6-2",
+     "label": "vs 6-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:6-3",
+     "label": "vs 6-3 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:6-4",
+     "label": "vs 6-4 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:6-5",
+     "label": "vs 6-5 elite's deck",
      "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:6-6",
+     "label": "vs 6-6 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:6-7",
+     "label": "vs 6-7 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:6-8",
+     "label": "vs 6-8 miniboss's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 6-1's field",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road7",
+     "label": "vs reference deck (Map 7) under 6-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 6-3's field",
+     "p": 0.8333,
      "n": 24
     }
    ],
    "copiesApartFromOpen": 0
   },
   {
-   "focus": "family:bleed",
+   "focus": "family:evasion",
    "labels": [
     "economy (4 resource makers)",
-    "bleed x10"
+    "bleed x9",
+    "evasion x8"
    ],
    "deck": {
     "alligator-gar": 3,
+    "constrictor-coil": 3,
     "crocodile-ambusher": 4,
     "matamata": 4,
-    "mosquito-cloud": 3,
-    "peat-cutter-vole": 4,
-    "trident-caiman": 2
+    "mosquito-cloud": 2,
+    "peat-cutter-vole": 4
    },
    "cards": [
     {
@@ -374,188 +518,40 @@
      "rarity": "rare"
     },
     {
-     "id": "mosquito-cloud",
-     "name": "Mosquito",
+     "id": "constrictor-coil",
+     "name": "Burmese Python",
      "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "trident-caiman",
-     "name": "Trident Caiman",
-     "copies": 2,
-     "cost": 1,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.7159,
-   "ci": [
-    0.6692,
-    0.7626
-   ],
-   "avgLumber": 0.85,
-   "avgWait": 1.7,
-   "curve": {
-    "0": 7,
-    "1": 9,
-    "2": 4
-   },
-   "resourceMakers": 4,
-   "families": [
-    {
-     "f": "bleed",
-     "n": 10
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:6-1",
-     "label": "vs 6-1 skirmish's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:6-2",
-     "label": "vs 6-2 skirmish's deck",
-     "p": 0.625,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:6-3",
-     "label": "vs 6-3 skirmish's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:6-4",
-     "label": "vs 6-4 skirmish's deck",
-     "p": 0.6667,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:6-5",
-     "label": "vs 6-5 elite's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:6-6",
-     "label": "vs 6-6 elite's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:6-7",
-     "label": "vs 6-7 elite's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:6-8",
-     "label": "vs 6-8 miniboss's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 6-1's field",
-     "p": 0.375,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road7",
-     "label": "vs reference deck (Map 7) under 6-2's field",
-     "p": 0.2083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 6-3's field",
-     "p": 0.6667,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 8
-  },
-  {
-   "focus": "family:armor",
-   "labels": [
-    "economy (4 resource makers)",
-    "bleed x10",
-    "armor x8"
-   ],
-   "deck": {
-    "alligator-gar": 3,
-    "cypress-root-lurker": 2,
-    "matamata": 4,
-    "mosquito-cloud": 3,
-    "peat-cutter-vole": 4,
-    "swamp-alligator": 4
-   },
-   "cards": [
-    {
-     "id": "matamata",
-     "name": "Matamata",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "peat-cutter-vole",
-     "name": "Peat-cutter Vole",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "swamp-alligator",
-     "name": "American Alligator",
-     "copies": 4,
      "cost": 2,
      "rarity": "common"
     },
     {
-     "id": "alligator-gar",
-     "name": "Alligator Gar",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
      "id": "mosquito-cloud",
      "name": "Mosquito",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "cypress-root-lurker",
-     "name": "Black Caiman",
      "copies": 2,
-     "cost": 1,
+     "cost": 0,
      "rarity": "common"
     }
    ],
-   "score": 0.7083,
+   "score": 0.7311,
    "ci": [
-    0.6608,
-    0.7558
+    0.6855,
+    0.7766
    ],
-   "avgLumber": 0.85,
-   "avgWait": 1.5,
+   "avgLumber": 1.05,
+   "avgWait": 1.8,
    "curve": {
-    "0": 7,
-    "1": 9,
-    "2": 4
+    "0": 6,
+    "1": 7,
+    "2": 7
    },
    "resourceMakers": 4,
    "families": [
     {
      "f": "bleed",
-     "n": 10
+     "n": 9
     },
     {
-     "f": "armor",
+     "f": "evasion",
      "n": 8
     }
    ],
@@ -563,13 +559,13 @@
     {
      "entry": "mirror|fight:6-1",
      "label": "vs 6-1 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-2",
      "label": "vs 6-2 skirmish's deck",
-     "p": 0.75,
+     "p": 0.8333,
      "n": 24
     },
     {
@@ -581,19 +577,19 @@
     {
      "entry": "mirror|fight:6-4",
      "label": "vs 6-4 skirmish's deck",
-     "p": 0.6667,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-5",
      "label": "vs 6-5 elite's deck",
-     "p": 0.8333,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-6",
      "label": "vs 6-6 elite's deck",
-     "p": 0.7083,
+     "p": 0.7917,
      "n": 24
     },
     {
@@ -605,25 +601,25 @@
     {
      "entry": "mirror|fight:6-8",
      "label": "vs 6-8 miniboss's deck",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 6-1's field",
-     "p": 0.375,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|ref:road7",
      "label": "vs reference deck (Map 7) under 6-2's field",
-     "p": 0.2083,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 6-3's field",
-     "p": 0.625,
+     "p": 0.7083,
      "n": 24
     }
    ],
@@ -632,16 +628,17 @@
   {
    "focus": "big",
    "labels": [
-    "big (8 copies at 2+ Lumber, average 1.2)",
-    "economy (4 resource makers)"
+    "big (8 copies at 2+ Lumber, average 0.8)",
+    "economy (4 resource makers)",
+    "bleed x8"
    ],
    "deck": {
-    "booming-bittern": 1,
     "constrictor-coil": 4,
+    "crocodile-ambusher": 4,
+    "matamata": 1,
     "mosquito-cloud": 4,
-    "peat-cutter-vole": 4,
-    "rot-swollen-carcass": 4,
-    "trident-caiman": 3
+    "myxozoan": 3,
+    "peat-cutter-vole": 4
    },
    "cards": [
     {
@@ -652,6 +649,13 @@
      "rarity": "common"
     },
     {
+     "id": "crocodile-ambusher",
+     "name": "Nile Crocodile",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
      "id": "mosquito-cloud",
      "name": "Mosquito",
      "copies": 4,
@@ -666,112 +670,109 @@
      "rarity": "common"
     },
     {
-     "id": "rot-swollen-carcass",
-     "name": "Blowfly Maggots",
-     "copies": 4,
-     "cost": 3,
-     "rarity": "common"
-    },
-    {
-     "id": "trident-caiman",
-     "name": "Trident Caiman",
+     "id": "myxozoan",
+     "name": "Myxozoan",
      "copies": 3,
-     "cost": 1,
+     "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "booming-bittern",
-     "name": "Eurasian Bittern",
+     "id": "matamata",
+     "name": "Matamata",
      "copies": 1,
      "cost": 1,
      "rarity": "uncommon"
     }
    ],
-   "score": 0.6515,
+   "score": 0.4848,
    "ci": [
-    0.5994,
-    0.7036
+    0.4326,
+    0.5371
    ],
-   "avgLumber": 1.2,
-   "avgWait": 1.35,
+   "avgLumber": 0.85,
+   "avgWait": 1.3,
    "curve": {
-    "0": 8,
-    "1": 4,
-    "2": 4,
-    "3": 4
+    "0": 11,
+    "1": 1,
+    "2": 8
    },
    "resourceMakers": 4,
-   "families": [],
+   "families": [
+    {
+     "f": "bleed",
+     "n": 8
+    }
+   ],
    "perOpponent": [
     {
      "entry": "mirror|fight:6-1",
      "label": "vs 6-1 skirmish's deck",
-     "p": 0.875,
+     "p": 0.5833,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-2",
      "label": "vs 6-2 skirmish's deck",
-     "p": 0.5,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-3",
      "label": "vs 6-3 skirmish's deck",
-     "p": 0.9167,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-4",
      "label": "vs 6-4 skirmish's deck",
-     "p": 0.5,
+     "p": 0.2083,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-5",
      "label": "vs 6-5 elite's deck",
-     "p": 0.625,
+     "p": 0.375,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-6",
      "label": "vs 6-6 elite's deck",
-     "p": 0.7917,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-7",
      "label": "vs 6-7 elite's deck",
-     "p": 0.7083,
+     "p": 0.5833,
      "n": 24
     },
     {
      "entry": "mirror|fight:6-8",
      "label": "vs 6-8 miniboss's deck",
-     "p": 0.875,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 6-1's field",
-     "p": 0.5833,
+     "p": 0.2917,
      "n": 24
     },
     {
      "entry": "mirror|ref:road7",
      "label": "vs reference deck (Map 7) under 6-2's field",
-     "p": 0.2083,
+     "p": 0,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 6-3's field",
-     "p": 0.5833,
+     "p": 0.375,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 9
+   "copiesApartFromOpen": 11
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map m8 --pool alligator-gar,barrow-leech-bat,booming-bittern,constrictor-coil,crocodile-ambusher,cypress-root-lurker,lamprey,matamata,mosquito-cloud,myxozoan,peat-cutter-vole,rot-swollen-carcass,swamp-alligator,trident-caiman --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:bleed,family:armor,open --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map m8 --pool alligator-gar,barrow-leech-bat,constrictor-coil,crocodile-ambusher,cypress-root-lurker,matamata,mosquito-cloud,myxozoan,peat-cutter-vole,rot-swollen-carcass,swamp-alligator,trident-caiman --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:bleed,family:evasion,open --level 1 --mode map-true"
 }
