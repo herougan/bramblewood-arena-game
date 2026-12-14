@@ -2244,7 +2244,7 @@
      the following few ticks, not a single instant. */
   .next-turn-sign{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
     pointer-events:none; font-family:'Baloo 2'; font-weight:800; font-size:40px; letter-spacing:.03em;
-    color:var(--wait); text-shadow:0 0 6px var(--bg), 0 0 14px var(--bg), 0 0 30px color-mix(in srgb, var(--bg) 70%, transparent), 0 2px 0 color-mix(in srgb, var(--bg) 60%, transparent); /* 2026-12-14 (package NEXTTURN1, owner 15:11): a halo (the page bg colour, so it is light in light mode and dark in dark mode) under the dark blue text */
+    color:var(--wait); text-shadow:0 0 4px #fffaf0, 0 0 10px rgba(255,248,228,.95), 0 0 24px rgba(255,244,214,.75), 0 2px 0 rgba(0,0,0,.25); /* 2026-12-14 (package NEXTTURN1, owner 15:11: "a lighter glow underneath, to highlight its dark blue text"): a light warm halo in every theme (the dark boards are where the blue got lost) */
     animation:nextTurnSignIn 280ms cubic-bezier(.2,.9,.25,1.4) forwards, nextTurnPulse 620ms ease-in-out 280ms infinite;}
   .next-turn-sign.next-turn-sign-out{animation:nextTurnSignOut 220ms ease-in forwards;}
   @keyframes nextTurnSignIn{0%{opacity:0; transform:scale(2.6);} 60%{opacity:1; transform:scale(.92);} 100%{opacity:1; transform:scale(1);}}
