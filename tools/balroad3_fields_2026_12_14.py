@@ -15,13 +15,14 @@ FIGHTS = {
     '3': {'2-4': ['midsummer', 'tideSpout']},          # 3-4: tide+tideSpout; 40.5 -> 69; 41 -> 70.5 (60)
     '4': {'2-A-3': ['thunderstorm'],                   # 4-3 Beaver Dam: fog; 94 -> 77; 94.5 -> 70.5 (78)
           '2-A-4': ['fog', 'stillWater'],              # 4-4 Pike Shallows: stillWater+rain; 69.5 -> 74; 65.5 -> 70.5 (72)
-          '2-A-6': ['stillWater', 'thunderstorm']},    # 4-6 The Lodge: stillWater+fog; 74.5 -> 58; 78.5 -> 66.5 (60)
+          '2-A-6': ['rain', 'thunderstorm']},          # 4-6 The Lodge: stillWater+fog; 74.5 -> 53; 78.5 -> 54 (60) (stillWater+thunderstorm is the boss 4-7's set)
     '7': {'6-7': ['eyesInWater', 'fog']},              # 7-7: eyesInWater+tangledRoots; 39.5 -> 51; 45 -> 57.5 (60)
     '8': {'7-5': ['rain', 'sporeCloud']},              # 8-5: funkySpores+rain; 43 -> 59; 43 -> 55.5 (60)
     '9': {'8-4': ['dark', 'stalactites'],              # 9-4: dark+echoes; 96 -> 87; 93.5 -> 90 (75)
           '8-5': ['dark', 'echoes'],                   # 9-5: sulphurFumes+stalactites; 74 -> 50; 78 -> 49 (60)
           '8-7': ['stalactites', 'sulphurFumes']},     # 9-7 The Roost Above: stalactites+echoes; 78.5 -> 58; 76.5 -> 59.5 (60)
-    '12': {'13-7': ['fog', 'rain']},                   # 12-7 The King's Den: fog+timberFair; 47.5 -> 64; 56.5 -> 62 (60)
+    '17': {'14-1': ['thunderstorm'],                   # 17-1 Zebra Stampede: windy; 94 -> 88.5; 94 -> 84.5 (90): frees Windy for 17-2
+           '14-2': ['windy']},                         # 17-2 Hyena Chorus: heatwave; 76 -> 89.5; 67.5 -> 89 (85) (decision BALROAD1-2: the field reached it, leader kept)
     '18': {'14-A-3': ['undergrowth'],                  # 18-3: rain; 83.5 -> 69; 77 -> 65.5 (70)
            '14-A-4': ['highBranches', 'undergrowth']}, # 18-4 Drum Circle: highBranches+rain; 76.5 -> 65; 71 -> 57 (60)
     '19': {'18-4': ['heatwave', 'quicksand']},         # 19-4: sandstorm+heatwave; 86.5 -> 74; 76.5 -> 67 (62)
@@ -36,7 +37,7 @@ def main():
             assert key in m['fights'], (num, key)
             assert all(x in m['pool'] for x in ids), (num, key, ids, m['pool'])
             m['fights'][key] = ids
-    d['_meta']['balroad3'] = ('2026-12-14 (BALROAD3): fights of Maps 0, 3, 4, 7, 8, 9, 12, 18, 19 take other fields of their own map\'s pool '
+    d['_meta']['balroad3'] = ('2026-12-14 (BALROAD3): fights of Maps 0, 3, 4, 7, 8, 9, 17, 18, 19 take other fields of their own map\'s pool '
                               'toward the road curve after the rebuilt Map reference decks (tools/balroad3_fields_2026_12_14.py); pools, field numbers and bosses unchanged.')
     open(SRC, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
     subprocess.check_call([sys.executable, os.path.join(ROOT, 'tools/field3_apply.py')])

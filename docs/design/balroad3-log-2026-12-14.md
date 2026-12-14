@@ -75,3 +75,21 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
 - 23:10 SKPREM1-3 applied: River Dolphin a basic-pack card of Lilypad Reach and on its list (docs/design/balroad3/plan-lilypad.json via
   tools/consist1/apply_2026_12_13.js; obtain maps regenerated: Map 1, a tier-1 pack card), re-fit to that budget 5/12 -> 5/9 (L1 97%;
   docs/balance/budget3/fixes-balroad3-lily-2026-12-03.json). The bake runs Lilypad Reach (mp) and Briar Garden (mh) last.
+- 23:20 coordinator: owner rule 12-14 23:12 (a map's first fight shows exactly 1 new skill; later fights spread the rest; SKSPREAD1 enforces it
+  after this package). This package touches no first fight (X-1) deck; field moves change no skill.
+- 23:25 swap searches round 2 so far (seeds 7300): 15-7 79.5 -> 64.5 (64.3), 15-3 97 -> 80 (81.4), 15-5 85 -> 73 (72.9) (all three bring the
+  Clownfish Scout: joint reuse check before applying), 14-6 75.5 -> 61.5 (60), 16-5 84.5 -> 69 (66), 13-7 58.5 -> 41.5 (40), 16-7 -> 41 (40),
+  14-4 90.5 -> 83.5 (67.5); no move: 10-6 (83.5, t60).
+- 23:45 10-7: the Thornvine Lasher on Briar Garden's list would need its budget fit at Map 7 (its tier-2 pack's map): 3/8 -> 2/6 (L1 106% ->
+  82%), too weak to lift 10-7; reverted (nothing committed). Probing Hedgehog Matron (Rare, 3/10, Shield on spawn; in band at Map 10) and
+  Monarch Butterfly (Rare, 2/10 Flying Poison) in 10-7's deck instead (dec107.sh).
+- 23:45 round 2 searches done: 9-2 99.5 -> 82.5 (85), 9-6 76 -> 66.5 (65), 13-5 78.5 -> 72.5 (66), 11-4 90 -> 80 (72), 10-2 98 -> 88.5 (84);
+  no move: 14-3 (85, t75), 1-5 (58, t40), 17-7 (35, t60), 17-8 (33, t40: in band on 7300), 20-9 (35.5, t40: in band on 7300). Fresh-seed
+  checks of every RESULT queued (vs_run.sh: ver_swaps_0/1.sh, vs0/vs1.log); 4-2 search with the River Dolphin queued (swaps/4-2.log).
+- 23:50 fieldver2 (fresh 5100): 4-6 rain+thunderstorm 78.5 -> 54 (60), kept; 12-7 rain+timberFair 56.5 -> 70 (60), worse: 12-7 left as it is;
+  17-1 thunderstorm 94 -> 84.5 (90, in band) frees Windy for 17-2: 67.5 -> 89 (85) on 5100, 89.5 on 7300, leader kept (decision BALROAD1-2:
+  the field, the smallest lever, reaches it; Bramble Sprout leading would give 82 / 93.5 with Windy). 10-7 Thornvine x3 + leading 59.5 -> 55 on
+  5100 (not taken, see 23:45).
+- 23:55 field plan applied (tools/balroad3_fields_2026_12_14.py -> docs/design/field3-2026-12-01.json -> canonical/map-fields.json): 16 fights
+  (0-3, 3-4, 4-3, 4-4, 4-6, 7-7, 8-5, 9-4, 9-5, 9-7, 17-1, 17-2, 18-3, 18-4, 19-4); tests field3 3929/3929, tiles1-fields20 134/134.
+  The lock is held by another agent's job (decks1 auto.sh) since 23:46; the swap checks, 10-7 probes and the bake wait.
