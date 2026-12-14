@@ -53,7 +53,8 @@ defs['c13-tsetse'] = {id:'c13-tsetse', name:'tsetse form', attack:2, health:40, 
   const enfN = defs['c13-tsetse'].effects.enfeebleHit;
   ok(t.feeble === enfN, `Tsetse Drainer's Enfeeble form: its hit leaves ${enfN} Feeble tokens (${t.feeble})`); }
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-ally', 0, ev); put(e, P, 1, 'drongo-mocker', 0, ev).wait = 0; e.debugSpawnCard(P, so, 1, 'c13-ally', 'right', {}, ev);
-  ok(t.atk === 0 && ev.some(x=> x.type === 'statusFx' && x.kind === 'weaken'), 'Drongo Mocker: an ally played (once it is ready) Weakens an enemy'); }
+  // 2026-12-15 (BALDEC1, WEAKEN1-1 a): Weaken never takes Attack below 1, so the 1-Attack target keeps 1 (was 0); the Weaken still lands
+  ok(t.atk === 1 && ev.some(x=> x.type === 'statusFx' && x.kind === 'weaken'), 'Drongo Mocker: an ally played (once it is ready) Weakens an enemy (never below 1)'); }
 [['cape-buffalo-bulwark', 'sturdy'], ['bar-headed-goose-leader', 'swift']].forEach(([id, sk])=>{ const {e, P} = mk(); const ev = []; put(e, P, 1, id, 0, ev).wait = 0; e.debugSpawnCard(P, so, 1, 'c13-ally', 'right', {}, ev); const a = all(P[1]).reduce((m, x)=> (!m || x.uid > m.uid) ? x : m, null);
   ok(a.eng27Granted && a.eng27Granted[sk] === true, id + ': an ally played is granted ' + sk); });
 console.log(`content13: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

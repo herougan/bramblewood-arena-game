@@ -1,0 +1,8 @@
+{
+ "_about": "BALDEC1 (2026-12-15) correction to plan-trim.json: Eyrie Warden, Peak Condor and Stonedrop Vulture already sit on The Frozen Crown's list (m21, Map 38, alpine; MAPEXEC1 11-25 moved them off Eyrie Heights), and Hooded Pitohui on The Cenote's (msf, Map 35, forest), so they leave Map 24 / Map 34 for those lists and are not added to Eyrie Heights / Bamboo Forest (MAPEXEC1's ops stand). Applied by tools/consist1/apply_2026_12_13.js --stamp '2026-12-15 (BALDEC1)'.",
+ "lists": {
+  "m10": {"del": ["eyrie-warden", "peak-condor", "stonedrop-vulture"], "why": "BALDEC1 correction: they already sit on The Frozen Crown's list (Map 38, alpine; MAPEXEC1 took them off Eyrie Heights)"},
+  "mbb": {"del": ["hooded-pitohui"], "why": "BALDEC1 correction: it already sits on The Cenote's list (Map 35, forest)"}
+ },
+ "pack": {"eyrie-warden": "m21", "hooded-pitohui": "msf"}
+}

@@ -293,7 +293,11 @@
   "2026-12-15 (BALDEC1) drop bogfire-newt off m3: Ashen Slopes (ash) 13 -> 12: to The Sundered Peak, the next ash map",
   "2026-12-15 (BALDEC1) add bogfire-newt on m11: BALDEC1 (SKMAP2-4 a): from m3",
   "2026-12-15 (BALDEC1) drop old-sturgeon off mfs: Frostbitten Shore (tundra) 13 -> 12 (SKPREM1 took it to 13): to The Frozen Fjord, the next tundra map",
-  "2026-12-15 (BALDEC1) add old-sturgeon on mfj: BALDEC1 (SKMAP2-4 a): from mfs"
+  "2026-12-15 (BALDEC1) add old-sturgeon on mfj: BALDEC1 (SKMAP2-4 a): from mfs",
+  "2026-12-15 (BALDEC1) drop eyrie-warden off m10: BALDEC1 correction: they already sit on The Frozen Crown's list (Map 38, alpine; MAPEXEC1 took them off Eyrie Heights)",
+  "2026-12-15 (BALDEC1) drop peak-condor off m10: BALDEC1 correction: they already sit on The Frozen Crown's list (Map 38, alpine; MAPEXEC1 took them off Eyrie Heights)",
+  "2026-12-15 (BALDEC1) drop stonedrop-vulture off m10: BALDEC1 correction: they already sit on The Frozen Crown's list (Map 38, alpine; MAPEXEC1 took them off Eyrie Heights)",
+  "2026-12-15 (BALDEC1) drop hooded-pitohui off mbb: BALDEC1 correction: it already sits on The Cenote's list (Map 35, forest)"
  ],
  "maps": {
   "m1": {
@@ -988,17 +992,14 @@
     "gannet-nestweaver",
     "peregrine-stooper",
     "pika-hoarder",
-    "peak-condor",
     "beaver-lumberjack",
     "eagle-sharpshooter",
     "kittiwake-flock",
     "ossuary-lammergeier",
     "flagellant-vulture",
     "glasswing-moth",
-    "eyrie-warden",
     "alpine-salamander",
-    "chipmunk-hoarder",
-    "stonedrop-vulture"
+    "chipmunk-hoarder"
    ],
    "submaps": {
     "muc": [
@@ -1423,8 +1424,7 @@
     "bamboo-pit-viper",
     "takin",
     "rainmaker-frog",
-    "quill-volley",
-    "hooded-pitohui"
+    "quill-volley"
    ],
    "submaps": {},
    "special": []
