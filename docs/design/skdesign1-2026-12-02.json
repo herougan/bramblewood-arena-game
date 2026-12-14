@@ -4122,7 +4122,7 @@
      "leaders": [
       "swamp-alligator"
      ],
-     "show": "swamp-alligator",
+     "show": "constrictor-coil",
      "deck": {
       "crocodile-ambusher": 4,
       "constrictor-coil": 4,
@@ -4131,7 +4131,7 @@
       "muskrat-reedgatherer": 2
      },
      "mech": "Constrict and Bleed, Leech",
-     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was swamp-alligator / crocodile-ambusher): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was swamp-alligator / swamp-alligator): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "5-A-3": {
      "theme": "leeches and black caimans at the moss weir",
