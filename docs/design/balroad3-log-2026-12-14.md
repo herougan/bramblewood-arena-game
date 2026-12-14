@@ -32,3 +32,11 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   Starfish -> Echo Screecher. Records docs/balance/balroad3/ref-decks-{a,b,c}.json.
 - 21:58 DECK1 plan refreshed for 19 maps (mf mq mb mg mp mc mw ms m8 mu mh mtg mr mk m2 m7 ml md mpd) and the bpro2 plan for Maps 1-8, 10-16
   (no games). Next: bake the reference decks, GitHub road measure balroad3-1, then the PRO / BPRO / WPRO runs.
+- 22:00 reference decks baked (tools/road50/bake_ref_decks.js; dated note in arena_app.js above levelMixDeck), rebuilt, committed 15a24eebb, pushed.
+  Maps 1-21 now hold only cards owned there (refcheck.js); Map 24's deck (beyond 20) still holds walk-pool cards: left.
+- 22:03 GitHub road balroad3-1 (run 49304093459, 200 games, at 15a24eebb, new reference decks): main 142: 77 in band / 87 within 10 / 10 beyond 20
+  (before 98 / 113 / 3). The honest decks are stronger on Map 6 (Fleetfoot'd x4: 6-2..6-5 +6 to +15), Map 9 (+5 to +35), Map 14 (+9 to +22),
+  Map 18 (+3 to +24), 15-3 / 15-5 / 15-7, 13-5 / 13-7, 16-5 / 16-7; harder on 7-7 (56 -> 41.5), 17-7 (56 -> 34), 20-8, 19-5.
+- 22:03 PRO bake started in the background: /home/claude/balroad3-work/bake.sh (per map DECK1 run, bpro2 run, wpro run, each under the lock;
+  done list bake-done.txt; resume: re-run the script). Then: deck1 / bpro2 / wpro apply, checks, rebuild, tests 'pro' and bal11-wk.
+- 22:10 field sweeps (lever a) for 44 off-band non-boss fights: sweep_run.sh (two lanes under the lock, logs sweeps/<code>.log, resumable).
