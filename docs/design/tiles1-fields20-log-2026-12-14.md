@@ -39,4 +39,7 @@ the orchard trio (Map 11: Windfall, Harvest Moon, Wasp Nest) waits for TILES1-8 
   fields did not change moved 0.0. Moved >10: 7-5 +27.5, 5-7 +21, 9-6 +19.5, 10-8 +17.5, 13-7 -16.5, 5-1 +16, 5-3 +16, 5-5 +15.5, 9-5 +15.5, 10-5 +12.5,
   1-5 +12 (CHANGELOG lists names). Rows: /home/claude/tf20-scratch/skirmish-pass-fields20-1.jsonl. Re-tune: balance-analyst.
 - Owner call filed: TILES1-13 (Rubble from a fall: 3 rounds, default a). decisions.md regenerated (it was behind decisions.json).
-- GitHub unit tier: run 49210929267 (push of 71f01f85d) - see below.
+- GitHub unit tier: run 49210929267 (push of 71f01f85d): 88 failing vs 83 in CD1's run 49200458026 (783e7d142; 5d83a82e6's own run stopped at
+  Playwright). +6 there: adminreq1, perf1205c (pass locally, at base too: runner noise), audit1 (engine-text budget), fx1207 (climbsPast count),
+  vfx1207 (FIELD_AS 29), vfx5 (5-1's Swamp Fever): the last four were this package's, fixed / re-pointed in 3092ad149. -1: perf1205.
+  Failing names: /home/claude/tf20-scratch/cur-fail.txt, reference ref-fail-cd1.txt; helper fails.sh <run-id>. Re-run on 3092ad149: see below.
