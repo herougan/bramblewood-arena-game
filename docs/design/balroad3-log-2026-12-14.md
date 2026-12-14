@@ -40,3 +40,22 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
 - 22:03 PRO bake started in the background: /home/claude/balroad3-work/bake.sh (per map DECK1 run, bpro2 run, wpro run, each under the lock;
   done list bake-done.txt; resume: re-run the script). Then: deck1 / bpro2 / wpro apply, checks, rebuild, tests 'pro' and bal11-wk.
 - 22:10 field sweeps (lever a) for 44 off-band non-boss fights: sweep_run.sh (two lanes under the lock, logs sweeps/<code>.log, resumable).
+- 22:20 coordinator: the owner delegated balance calls (12-14 22:14); four decided rows copied from batch-1023e into docs/decisions.json and added
+  to this package: BALROAD1-1 a (trench right part Health 1350), BALROAD1-2 a (stronger leader / list card for 10-7, weaker for 17-2),
+  SKPREM1-3 (an existing card for Lilypad Reach within Map 4's premier skills, chosen by the road; brief item 4 superseded), PRICE2-2 b
+  (Paper Wasp, Mayfly Dancer cost 1 Lumber, re-fit). Engine / data rulings (WEAKEN1-1, ECHO1-1, TILES1-6, SKMAP1-5, SKPREM1-1, CARDNEW3-1,
+  SKMAP2-4) are for a follow-up package.
+- 22:25 PRICE2-2 b applied: cost 0 -> 1, re-fit by tools/budget3/fit_2026_12_03.js --ids paper-wasp,mayfly-dancer --tag balroad3-tiny (fix list
+  docs/balance/budget3/fixes-balroad3-tiny-2026-12-03.json): Paper Wasp 2/3 -> 3/3 (L1 65%), Mayfly Dancer 1/4 -> 2/6 (L1 82%). Both are
+  Strangler Fig (Map 35) cards: no Maps 0-20 deck holds them. BALROAD1-1 a: canonical/raids.json right part trench castleHp 1250 -> 1350 (a note
+  on the part). tests/trench to run after both (the Tiny cards are in the ghost decks).
+- 22:30 field sweeps done (44 fights, sweeps/*.log, 200 games, seeds 7300; matrix.js). Out of the field lever's reach: Map 6 (6-2..6-5 every pair
+  >= +12), 10-6 (>= +22), 14-4 (>= +19), 2-2 / 2-4, 1-2 (rain +11 clashes with 1-3), 11-2 / 11-4, 13-5, 15-3 / 15-7, 16-5 (midsummer+tallGrass
+  repeats 16-4), 5-5, 9-2 (no Darkness: >= 95). Field plan (fresh seeds next, fieldver.sh): 0-3 rain+timberFair (-5), 3-4 midsummer+tideSpout
+  (+9 from -19.5), 4-3 thunderstorm (-1), 4-4 fog+stillWater (+2), 4-6 stillWater+thunderstorm (-2), 7-7 eyesInWater+fog (-9 from -20.5),
+  8-5 rain+sporeCloud (-1 from -17), 9-4 dark+stalactites (+12 from +21), 9-5 dark+echoes (-10 from +14), 9-7 stalactites+sulphurFumes (-2 from
+  +18.5), 12-7 fog+rain (+4 from -12.5), 18-3 undergrowth (-1 from +13.5), 18-4 highBranches+undergrowth (+5 from +16.5), 19-4 heatwave+quicksand
+  (+12 from +24.5), 20-8 mirage+quicksand (+4 from -13.5); gaps on seeds 7300. 17-2 windy (+5) and 17-7 heatwave+thunderstorm (-5) repeat the
+  fight before: 17-1 / 17-6 swept to see whether they can move.
+- 22:35 swap searches (swaps_run.sh, swapsearch.js now with --dir: only swaps toward the target by stat score) for 6-5 6-3 14-5 9-8 | 6-4 6-2 18-5;
+  6-4: only 9 legal one-step moves under skir1 (all Nutria in), none closes 2+.

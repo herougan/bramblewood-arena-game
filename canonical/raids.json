@@ -81,7 +81,8 @@
               "every": 3
             }
           ],
-          "castleHp": 1250
+          "castleHp": 1350,
+          "note": "2026-12-14 (BALROAD3, decision BALROAD1-1 a): 1250 -> 1350; PRICE2's re-fits re-drew the ghost decks and overwhelmed this part in 34% of 300 fights (tests/trench.js limit 30%); 1350 gives about 16%."
         },
         "cost": {
           "energy": 3

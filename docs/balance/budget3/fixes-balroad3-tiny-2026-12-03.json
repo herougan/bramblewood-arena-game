@@ -1,0 +1,43 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids paper-wasp,mayfly-dancer --tag balroad3-tiny; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "mayfly-dancer",
+   "status": "under",
+   "map": 35,
+   "from": {
+    "attack": 1,
+    "health": 4
+   },
+   "to": {
+    "attack": 2,
+    "health": 6
+   },
+   "before": "L1 54% L3 56% L10 66%",
+   "after": "L1 82% L3 81% L10 86%",
+   "note": "under L1 54% L3 56% L10 66% -> L1 82% L3 81% L10 86%; 1/4 -> 2/6 (skills and their levels kept).",
+   "why": "L1 54% of N 25.42 (cap 2 9%), S 4.17: tiny 4.17",
+   "pkg": "balroad3-tiny"
+  },
+  {
+   "id": "paper-wasp",
+   "status": "under",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 3
+   },
+   "to": {
+    "attack": 3,
+    "health": 3
+   },
+   "before": "L1 53% L3 54% L10 52%",
+   "after": "L1 65% L3 65% L10 62%",
+   "note": "under L1 53% L3 54% L10 52% -> L1 65% L3 65% L10 62%; 2/3 -> 3/3 (skills and their levels kept).",
+   "why": "L1 53% of N 24.72 (cap 2 10%), S 4.17: tiny 4.17",
+   "pkg": "balroad3-tiny"
+  }
+ ],
+ "flags": []
+}
