@@ -1,0 +1,72 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-14T20:53:37.601Z",
+ "finished": "2026-12-14T20:53:40.366Z",
+ "durationSec": 2.8,
+ "args": [
+  "--dry"
+ ],
+ "head": "270e5993f",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "91a9f6309c",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 789,
+  "pushed out": 3,
+  "rule-clean": 2,
+  "flagged": 1,
+  "out of play (not touched)": 0,
+  "outside before (left)": 118,
+  "applied": 0
+ },
+ "changed": [
+  {
+   "id": "voltwing-bat",
+   "field": "attack/health (dry)",
+   "old": "1/3",
+   "new": "1/4",
+   "kind": "lift"
+  },
+  {
+   "id": "drowned-matriarch",
+   "field": "attack/health (dry)",
+   "old": "4/15",
+   "new": "4/13",
+   "kind": "trim"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "carrion-fly-swarm",
+   "why": "1/2 -> 1/3 proposed (lift): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "1/2",
+    "to": "1/3",
+    "kind": "lift",
+    "useBefore": 0.63,
+    "useNow": 0.59,
+    "useAfter": 0.69
+   }
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-15-0453.json"
+}

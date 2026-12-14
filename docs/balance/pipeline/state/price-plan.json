@@ -2769,6 +2769,29 @@
    "why": ""
   },
   {
+   "id": "fragile",
+   "kind": "kept",
+   "old": 0,
+   "fit": -1.94,
+   "note": "reads nothing on the vanilla carriers (-1.94 <= 0.3): kept",
+   "pts": [
+    {
+     "key": "fragile=1",
+     "n": 1,
+     "w": 1,
+     "W": -1.9447,
+     "ci": {
+      "m": -1.9447,
+      "lo": -2.9483,
+      "hi": -1.4464
+     },
+     "price": 0,
+     "fights": 400,
+     "conf": "medium"
+    }
+   ]
+  },
+  {
    "id": "freeze",
    "kind": "set",
    "old": 0.55,
@@ -3004,6 +3027,31 @@
       "hi": 4.6535
      },
      "price": 4.29,
+     "fights": 200,
+     "conf": "high"
+    }
+   ],
+   "why": ""
+  },
+  {
+   "id": "guard",
+   "kind": "set",
+   "old": 6.5,
+   "value": 3.91,
+   "scale": "n",
+   "conf": "high",
+   "pts": [
+    {
+     "key": "guard=1",
+     "n": 1,
+     "w": 1,
+     "W": 3.91,
+     "ci": {
+      "m": 3.91,
+      "lo": 3.156,
+      "hi": 4.8667
+     },
+     "price": 6.5,
      "fights": 200,
      "conf": "high"
     }
@@ -3626,25 +3674,28 @@
   },
   {
    "id": "ink",
-   "kind": "same",
+   "kind": "set",
    "old": 0.2,
-   "fit": 0.2,
+   "value": 2.38,
+   "scale": "fixed",
+   "conf": "high",
    "pts": [
     {
      "key": "ink=1",
      "n": 1,
      "w": 1,
-     "W": 0.1983,
+     "W": 2.3815,
      "ci": {
-      "m": 0.1983,
-      "lo": -0.1018,
-      "hi": 0.6807
+      "m": 2.3815,
+      "lo": 1.4587,
+      "hi": 2.8196
      },
-     "price": 1,
-     "fights": 200,
+     "price": 0.2,
+     "fights": 400,
      "conf": "high"
     }
-   ]
+   ],
+   "why": ""
   },
   {
    "id": "inspiring",
@@ -7482,7 +7533,7 @@
   {
    "id": "tiny",
    "kind": "set",
-   "old": 0.43,
+   "old": 4.17,
    "value": 2.47,
    "scale": "fixed",
    "conf": "high",
@@ -8190,20 +8241,20 @@
    "id": "armourer",
    "kind": "set",
    "old": 1,
-   "mult": 1.21,
+   "mult": 1.35,
    "pts": [
     {
-     "key": "armourer=1",
-     "n": 1,
+     "key": "armourer=2",
+     "n": 2,
      "w": 1,
-     "W": 1.5165,
+     "W": 4.038,
      "ci": {
-      "m": 1.5165,
-      "lo": 1.2363,
-      "hi": 1.8693
+      "m": 4.038,
+      "lo": 3.2348,
+      "hi": 4.9933
      },
-     "price": 1.25,
-     "fights": 1000,
+     "price": 3,
+     "fights": 200,
      "conf": "high"
     }
    ]
@@ -8327,6 +8378,28 @@
       "hi": 2.7127
      },
      "price": 2.79,
+     "fights": 200,
+     "conf": "high"
+    }
+   ]
+  },
+  {
+   "id": "weaponsmith",
+   "kind": "set",
+   "old": 1,
+   "mult": 0.95,
+   "pts": [
+    {
+     "key": "weaponsmith=1",
+     "n": 1,
+     "w": 1,
+     "W": 5.9819,
+     "ci": {
+      "m": 5.9819,
+      "lo": 4.8441,
+      "hi": 7.1737
+     },
+     "price": 6.3,
      "fights": 200,
      "conf": "high"
     }

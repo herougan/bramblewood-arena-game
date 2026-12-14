@@ -3,11 +3,11 @@
  "built": "2026-10-31",
  "base": "641db7a8",
  "counts": {
-  "inPlay": 788,
-  "outOfPlay": 202,
-  "inPlayPushed": 2,
+  "inPlay": 789,
+  "outOfPlay": 201,
+  "inPlayPushed": 3,
   "outPushed": 0,
-  "outsideBefore": 119,
+  "outsideBefore": 118,
   "outsideBeforeIds": [
    "bee-drone",
    "ant-warrior (out of play)",
@@ -74,12 +74,11 @@
    "mongoose-duelist (out of play)",
    "moon-jerboa (out of play)",
    "werebadger (out of play)",
-   "tasmanian-devil (out of play)",
    "lovebird (out of play)",
    "rimefire-salamander (out of play)",
+   "eagle-owl-quartermaster",
    "sandfish (out of play)",
    "pincushion-urchin",
-   "peregrine-stooper",
    "fulmar-spitter (out of play)",
    "giant-water-bug (out of play)",
    "cave-pseudoscorpion",
@@ -203,6 +202,43 @@
     "x1": 19.7,
     "x2": 22.08,
     "cap2": 0.14
+   }
+  },
+  {
+   "id": "drowned-matriarch",
+   "name": "The Drowned Matriarch",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "4/15",
+   "old": {
+    "use": 0.97,
+    "N": 28.69,
+    "x1": 27.86,
+    "S": 0.86,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.05,
+    "N": 28.69,
+    "x1": 30.04,
+    "x2": 62.31,
+    "N2": 143.59,
+    "S": 3.04,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 4,
+   "health": 13,
+   "to": "4/13",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 28.69,
+    "x1": 28.04,
+    "x2": 54.31,
+    "cap2": 0.38
    }
   }
  ],

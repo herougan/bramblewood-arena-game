@@ -27248,87 +27248,6 @@
    "measuredAt": "2026-12-05T23:58:24.243Z",
    "seconds": 27
   },
-  "global|armourer=1": {
-   "key": "armourer=1",
-   "ctx": "global",
-   "bramble": 15,
-   "id": "armourer",
-   "class": "shorthand",
-   "kind": "measure",
-   "n": 1,
-   "nCards": 1,
-   "cards": [
-    "caddisfly-casemaker"
-   ],
-   "fights": 1000,
-   "converged": true,
-   "stages": [
-    {
-     "fights": 1000,
-     "m": 1.5165,
-     "lo": 1.2363,
-     "hi": 1.8693
-    }
-   ],
-   "fingerprint": "b53829426b33",
-   "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
-   },
-   "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
-   },
-   "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
-   },
-   "placebo": {
-    "effects": {
-     "skill2Placebo": true
-    },
-    "gain": 0.0052,
-    "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
-    }
-   },
-   "test": {
-    "effects": {
-     "armourer": 1
-    },
-    "gain": 0.0484,
-    "worth": {
-     "m": 1.5381,
-     "lo": 1.3292,
-     "hi": 1.7498
-    },
-    "worthRuler": {
-     "m": 1.5165,
-     "lo": 1.2363,
-     "hi": 1.8693
-    },
-    "worthStat": {
-     "m": 1.4516,
-     "lo": 1.2018,
-     "hi": 1.7131
-    },
-    "price": 1.25,
-    "net": 0.2665,
-    "verdict": "within its interval",
-    "between": [
-     "shell 2 (0.57)",
-     "quick (2.23)"
-    ]
-   },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:56:39.910Z",
-   "seconds": 79
-  },
   "global|arrow=3": {
    "key": "arrow=3",
    "ctx": "global",
@@ -239471,36 +239390,30 @@
    "nCards": 0,
    "cards": [],
    "fights": 400,
-   "converged": false,
+   "converged": true,
    "stages": [
-    {
-     "fights": 200,
-     "m": 2.3457,
-     "lo": 0.57,
-     "hi": 2.95
-    },
     {
      "fights": 400,
      "m": 2.3815,
-     "lo": 1.3035,
-     "hi": 2.8375
+     "lo": 1.4587,
+     "hi": 2.8196
     }
    ],
-   "fingerprint": "6c915b13834e",
+   "fingerprint": "08299f567710",
    "canonRate": {
     "m": 0.0229,
     "lo": 0.0196,
-    "hi": 0.0261
+    "hi": 0.0262
    },
    "statRate": {
     "m": 0.022,
-    "lo": 0.0167,
-    "hi": 0.0281
+    "lo": 0.0162,
+    "hi": 0.0276
    },
    "kappa": {
     "m": 0.9609,
-    "lo": 0.7504,
-    "hi": 1.2146
+    "lo": 0.7522,
+    "hi": 1.1943
    },
    "placebo": {
     "effects": {
@@ -239509,8 +239422,8 @@
     "gain": -0.015,
     "worthStat": {
      "m": -0.6818,
-     "lo": -1.4621,
-     "hi": -0.1346
+     "lo": -1.4182,
+     "hi": -0.1773
     }
    },
    "test": {
@@ -239520,18 +239433,18 @@
     "gain": 0.0505,
     "worth": {
      "m": 2.2057,
-     "lo": 1.6439,
-     "hi": 2.7953
+     "lo": 1.6137,
+     "hi": 2.8247
     },
     "worthRuler": {
      "m": 2.3815,
-     "lo": 1.3035,
-     "hi": 2.8375
+     "lo": 1.4587,
+     "hi": 2.8196
     },
     "worthStat": {
      "m": 2.2955,
-     "lo": 1.5579,
-     "hi": 3.28
+     "lo": 1.5401,
+     "hi": 3.1933
     },
     "price": 0.2,
     "net": 2.1815,
@@ -239542,8 +239455,8 @@
     ]
    },
    "statBase": 16.8,
-   "measuredAt": "2026-12-14T20:36:54.944Z",
-   "seconds": 875
+   "measuredAt": "2026-12-14T20:51:42.355Z",
+   "seconds": 571
   },
   "map9|sonar=1": {
    "key": "sonar=1",
@@ -241661,6 +241574,88 @@
    "statBase": 16.8,
    "measuredAt": "2026-12-14T20:38:45.393Z",
    "seconds": 22
+  },
+  "global@eng50|armourer=1": {
+   "key": "armourer=1",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "armourer",
+   "class": "shorthand",
+   "kind": "measure",
+   "n": 1,
+   "nCards": 1,
+   "cards": [
+    "caddisfly-casemaker"
+   ],
+   "fights": 1000,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 1000,
+     "m": 1.5165,
+     "lo": 1.2363,
+     "hi": 1.8693
+    }
+   ],
+   "fingerprint": "b53829426b33",
+   "canonRate": {
+    "m": 0.0315,
+    "lo": 0.029,
+    "hi": 0.0335
+   },
+   "statRate": {
+    "m": 0.0334,
+    "lo": 0.0292,
+    "hi": 0.0371
+   },
+   "kappa": {
+    "m": 1.0596,
+    "lo": 0.9535,
+    "hi": 1.1793
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": 0.0052,
+    "worthStat": {
+     "m": 0.1549,
+     "lo": -0.1202,
+     "hi": 0.3679
+    }
+   },
+   "test": {
+    "effects": {
+     "armourer": 1
+    },
+    "gain": 0.0484,
+    "worth": {
+     "m": 1.5381,
+     "lo": 1.3292,
+     "hi": 1.7498
+    },
+    "worthRuler": {
+     "m": 1.5165,
+     "lo": 1.2363,
+     "hi": 1.8693
+    },
+    "worthStat": {
+     "m": 1.4516,
+     "lo": 1.2018,
+     "hi": 1.7131
+    },
+    "price": 1.25,
+    "net": 0.2665,
+    "verdict": "within its interval",
+    "between": [
+     "shell 2 (0.57)",
+     "quick (2.23)"
+    ]
+   },
+   "statBase": 19,
+   "measuredAt": "2026-11-20T22:56:39.910Z",
+   "seconds": 79,
+   "note": "2026-12-15 (BALDEC1): moved out of the global context: it measured ENG50's rule (allies played come in +0/+N), not the owner's new Armourer (ARMOURER2-1)."
   }
  }
 }

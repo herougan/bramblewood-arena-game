@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-13T14:49:14.646Z",
+ "savedAt": "2026-12-14T20:52:43.112Z",
  "constants": {
   "cap2SScale": 0.5,
   "missMultBy": {
@@ -1285,12 +1285,25 @@
   },
   "shorthands": {
    "armourer": {
-    "trigger": "onAllyPlayed",
+    "trigger": "perTurn",
     "action": "buff",
     "field": "amount2",
     "theoretical": true,
-    "measuredWhy": "estimate, not measured; on no card yet",
-    "note": "2026-11-17 (package ENG50, owner 11-17 23:14 / 23:36, OWN-1117-2 / REDESIGN3-1; 4-round rule, estimate): Armourer N = On Ally Played (2.5) x Buff +0/+N (0.5 a Health point): 1.25 a point. A reactive trigger, so only while the Armourer is Ready, as the owner's (When ready)."
+    "measuredWhy": "estimate until BALDEC1's measure",
+    "note": "2026-12-15 (package BALDEC1, decision ARMOURER2-1, the owner's rule: \"Armourer: +N Health every turn to a random ally\"; 4-round rule, estimate): Armourer N = On Turn Start (3, while Ready) x Buff +0/+N (0.5 a Health point): 1.5 a point; a random other ally, none: nothing.",
+    "eng50Was": {
+     "trigger": "onAllyPlayed",
+     "note": "2026-11-17 (ENG50): On Ally Played (2.5) x Buff +0/+N: 1.25 a point (allies you play come in +0/+N)"
+    }
+   },
+   "weaponsmith": {
+    "kindOf": "armourer.stat=atk",
+    "trigger": "perTurn",
+    "action": "buff",
+    "field": "amount",
+    "theoretical": true,
+    "measuredWhy": "estimate until BALDEC1's measure",
+    "note": "2026-12-15 (package BALDEC1, decision ARMOURER2-1, the owner's rule: \"Weaponsmith: +N Attack every turn to a random ally\"; 4-round rule, estimate): Weaponsmith N = On Turn Start (3, while Ready) x Buff +N/+0 (2.1 an Attack point)."
    },
    "tribeDelivery": {
     "trigger": "onAllyPlayed",
@@ -2118,13 +2131,13 @@
     "id": "tiny",
     "label": "Tiny",
     "scale": "fixed",
-    "value": 0.43,
-    "measuredS": 0.43,
-    "measuredConf": "low",
+    "value": 4.17,
+    "measuredS": 4.17,
+    "measuredConf": "high",
     "ownerSet": false,
-    "pricedAt": "2026-12-13 (package PRICE1)",
+    "pricedAt": "2026-12-13 (package PRICE2)",
     "note": "2026-12-12 (package BLOOM2, owner 01:05: \"Tiny -> Doesn't take up a 'turn play'\"; 00:15-00:30: \"As many as Lumber allows\"): Tiny, playing it uses no play (any number a turn as Lumber allows). On no card yet.",
-    "measuredHow": "2026-12-13 (PRICE1): tools/pipeline/run.sh measure --map 35 --only-file docs/balance/price1/items-tiny.json --fights 200,400,700,1000,2000 (home map The Strangler Fig; carriers soldier-ant, glass-golem, blessed-avatar, rivergate-recruit, riverwing-envoy, otter-shieldback; bramble 15): worth 0.4346 [0.2958, 1.5193] at 2000 fights (stages 1.51 / 1.72 / 1.19 / 0.38 / 0.43; se 0.31, just wide); value = worth. measures.json map35|tiny",
+    "measuredHow": "2026-12-13 (PRICE2): tools/pipeline/run.sh measure --only tiny --ctx-tag cost0 --carriers riverwing-envoy,pond-trout,farm-dog,house-cat (vanilla cards that cost 0 Lumber with Wait 0, as both Tiny cards do; bramble 15; game fingerprint of measure-2026-12-13-2254.json): worth 4.171 [3.2516, 5.4398] at 400 fights, converged; measures.json global@cost0|tiny. Tiny's worth hangs on the card's Lumber and Wait (any number a turn as Lumber allows): the canon's global carriers (0-1 Lumber, Wait 0-2) read 2.49 (globalReading); priced on the reading that matches its carriers, as PRICE1 priced home-map readings (SKMAP1-3 c). A Tiny card that costs Lumber reads lower",
     "bloom2Was": {
      "value": 2.44,
      "measuredS": 2.44,
@@ -2132,9 +2145,25 @@
      "pricedAt": "2026-12-12 (package BLOOM2)",
      "measuredHow": "2026-12-12 (BLOOM2): tools/pipeline/run.sh measure --skills tiny=1 (ad hoc item, on no card; the canon's vanilla carriers, bramble 15, global context, game fingerprint 4d9803cc3b76; the CPU puts its Tiny cards down besides its play): worth 2.4361 [1.6885, 3.0988] at 400 fights, converged. docs/balance/pipeline/measures.json key global|tiny=1."
     },
-    "measuredSE": 0.31,
-    "prevValue": 2.44,
-    "appliedAt": "2026-12-13 (package PRICE1, SKMAP1-3 c; owner 2026-12-06 11:43: measured skill prices apply without asking)"
+    "measuredSE": 0.56,
+    "prevValue": 0.43,
+    "appliedAt": "2026-12-13 (package PRICE2; owner 2026-12-06 11:43: measured skill prices apply without asking)",
+    "price1Was": {
+     "value": 0.43,
+     "measuredS": 0.43,
+     "measuredConf": "low",
+     "measuredSE": 0.31,
+     "pricedAt": "2026-12-13 (package PRICE1)",
+     "measuredHow": "2026-12-13 (PRICE1): tools/pipeline/run.sh measure --map 35 --only-file docs/balance/price1/items-tiny.json --fights 200,400,700,1000,2000 (home map The Strangler Fig; carriers soldier-ant, glass-golem, blessed-avatar, rivergate-recruit, riverwing-envoy, otter-shieldback; bramble 15): worth 0.4346 [0.2958, 1.5193] at 2000 fights (stages 1.51 / 1.72 / 1.19 / 0.38 / 0.43; se 0.31, just wide); value = worth. measures.json map35|tiny",
+     "appliedAt": "2026-12-13 (package PRICE1, SKMAP1-3 c; owner 2026-12-06 11:43: measured skill prices apply without asking)"
+    },
+    "globalReading": {
+     "value": 2.47,
+     "measuredS": 2.49,
+     "measuredConf": "high",
+     "measuredSE": 0.29,
+     "measuredHow": "2026-12-13 (PRICE2): tools/pipeline/run.sh measure --only tiny (global context, the canon's vanilla carriers, bramble 15, game fingerprint c926690edb43): worth 2.4867 [1.8539, 2.9976] at 400 fights, converged (stages 2.56 / 2.49); measures.json global|tiny. value = the price tool's least squares over the two global readings (this one and BLOOM2's tiny=1, 2.44 at 400 fights; run.sh price --dry, docs/balance/pipeline/price-2026-12-13-2249.json). PRICE1's home-map reading (Map 35, 0.43 [0.30, 1.52] at 2000 fights) stayed wide, and the carriers priced on it read strong at the budget floor (card power 300 games: Paper Wasp 89, Mayfly Dancer 93)"
+    }
    },
    {
     "id": "desperado",
@@ -8806,6 +8835,15 @@
     "measuredHow": "2026-10-21 (BF6): tools/skill_worth.js --world=half (baselines 1/4 W1, 2/7 W2, 3/11 W3, brambles 50), 30 games a point; median of S / N over N = 1, 2, 4",
     "prevValue": 4.1,
     "appliedAt": "2026-10-21 (BF6: measured in the halved world; the owner's 10-19 rule, \"apply measured worth\")"
+   },
+   {
+    "id": "guard",
+    "label": "Guard",
+    "scale": "n",
+    "value": 6.5,
+    "theoretical": true,
+    "measuredWhy": "estimate until BALDEC1's measure",
+    "note": "2026-12-15 (package BALDEC1, decision ARMOURER2-1, the owner's rule: \"Allies adjacent to it have +N armor and HP\"; estimate): Shieldwall's Armor N on the allies beside it (5 a point, measured BF6) + Health N on them (up to 2 x 0.75 present x 1 a Health point = 1.5): 6.5 a point."
    },
    {
     "id": "intimidate",
