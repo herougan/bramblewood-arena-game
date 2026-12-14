@@ -11,11 +11,10 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
   - c) Leave the test failing while the trench is benched
 - **Default:** a
 
-**BALROAD1-2. Five road fights card swaps cannot reach** · Decide · Road · asked 2026-12-14
-- Swaps inside each map's list do not bring these into band. 9-7 The Roost Above 11.5% (target 60): 73% without its Vampire Bat leader. 9-1 Roost Flurry 60% (90): 87% without its Echo Matriarch leader. 2-4 Harvest Mice 100% (60), 10-7 The Briar Queen 75.5% (40) and 12-4 Bear Wallow 96.5% (75): still 82-100% with their lists' strongest cards (other fights' rewards left out).
-  - a) New leaders: a weaker Map 9 card for 9-7 and 9-1, a stronger list card for 2-4, 10-7 and 12-4; I re-measure
-  - b) A stronger card on Map 2's, 10's and 12's lists (your pick)
-  - c) Leave them
+**BALROAD1-2. Two road fights fields and card swaps cannot reach** · Decide · Road · asked 2026-12-14
+- BALROAD2 moved fields inside each map's pool and swapped cards: 9-7 now 51.5% (target 60), 9-1 86% (90), 2-4 67.5% (60), 12-4 82.5% (75). Two stay beyond 20: 10-7 The Briar Queen 63.5% (40): every Map 10 field pair 70-80%, best list swap 55.5% on fresh seeds; 17-2 Hyena Chorus 62.5% (85): no free field (17-1 plays Windy), best swap +4.7 over four seed sets.
+  - a) New leaders or list cards: a stronger one for 10-7, a weaker one for 17-2; I re-measure
+  - b) Leave them
 - **Default:** a
 
 **PRICE2-2. Tiny cards are still strong at the budget floor** · Decide · Balance · asked 2026-12-13

@@ -1,3 +1,9 @@
+## 2026-12-14 Package BALROAD2: Maps 0-20 re-tuned after the new fields
+- **Road (Maps 0-20, 142 fights, 200 games each, GitHub):** in band 80 -> 114, within 10 points 92 -> 125, beyond 20 points 12 -> 2 (before run 49220773626, after 49240510582). 45 fights moved, 42 of them closer to their target.
+- **Fields:** 29 fights take other fields from their own map's list (Maps 2, 5, 7, 9, 10, 12, 13, 15-18, 20); no field's rules, no map's list and no boss changed. The Roost fights on Map 9 lose the Darkness their bats ruled in (9-7 The Roost Above 11.5% -> 51.5%, 9-1 Roost Flurry 58.5% -> 86%); 12-7 The King's Den 31% -> 57.5%; the Pale Desert's fights re-shuffled (20-8 The Dry Well 38.5% -> 60%).
+- **Decks:** 21 road fights swap cards inside their map's list (leaders, first-clear cards and deck size kept), mostly where Swamp Fever and River Rapids had left (Map 6 Gator Slide 92.5% -> 72.5%, Old Snapjaw 66.5% -> 45%; 8-5 The Oath Ring 95.5% -> 55.5%; 2-4 Harvest Mice 100% -> 67.5%).
+- **Still off (owner call BALROAD1-2):** 10-7 The Briar Queen 63.5% (target 40) and 17-2 Hyena Chorus 62.5% (target 85).
+
 ## 2026-12-14 Package TILES1-FIELDS20 (tiles plan, package 2): the Maps 0-20 fields that lay tiles
 - **Gator Channels (Map 6):** 2 slots a side are Deep Water all fight: a unit there is Wet and takes 1 water a round unless it is Tide or Flying.
 - **Stalactites (Map 9, replaces Cave-in):** from round 2, 1 in 4 a round a stalactite drops on a unit for 2 (Flyers are clear of it) and its slot turns to Rubble for 3 rounds. The Caves boss drops them 1 in 2.

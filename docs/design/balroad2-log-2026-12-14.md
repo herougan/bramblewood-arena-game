@@ -8,9 +8,9 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
 - [x] 0. Road before on GitHub: run 49220773626 (tag balroad2-0, 200 games, 314f94988): main 142: 80 in band / 92 within 10 / 12 beyond 20;
   side 15: 8 / 9 / 5 (docs/balance/skirmish-pass-balroad2-0.jsonl). Same as fields20-1 but 6-5 92.5 (-1.5) and 6-7 66.5 (+5).
 - [x] 1. List the fights TILES1-FIELDS20 moved and those off band; read how fight fields are chosen
-- [ ] 2. Fixes: field choice, then deck swaps; each checked on fresh seeds locally
-- [ ] 3. Re-check BALROAD1-2's five fights (9-7, 9-1, 2-4, 10-7, 12-4); trench test only if touched
-- [ ] 4. Road after on GitHub (tag balroad2-1); smoke; tests naming changed decks / fields; card-matrix; CHANGELOG
+- [x] 2. Fixes: field choice (29 fights), then deck swaps (21 fights); each checked on fresh seeds locally
+- [x] 3. Re-check BALROAD1-2's five fights (9-7, 9-1, 2-4, 10-7, 12-4); trench test only if touched (not touched: no raid data changed)
+- [x] 4. Road after on GitHub (balroad2-4); smoke; tests naming changed decks / fields; card-matrix; CHANGELOG
 
 ## Notes
 - 2026-12-14: restart right after start; nothing was done before this log (HEAD 314f94988, clean).
@@ -61,3 +61,8 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
   (node tools/unit_themes.js; the swaps moved its road counts), passes; lead 13 -> 14: 11-4's swap left its Fox Kit leader at 1 copy (SKLEAD1).
   11-4 back to its own deck (balroad2-fixes3.jsonl): under SKLEAD1 the best swap is 87.5 -> 86 on fresh seeds (no move); lead 13 again.
   swapsearch.js now skips SKLEAD1 breaks. Smoke 7/7.
+- Final road, GitHub run 49240510582 (balroad2-4, 200 games): main 142: 114 in band / 125 within 10 / 2 beyond 20 (before 80 / 92 / 12);
+  side 15: 8 / 9 / 5 (unchanged). 45 fights moved, 42 closer; further: 15-4 (0.9 -> 3.6 off), 15-5 (7.6 -> 8.1), 17-2 (-17 -> -22.5 on 9100;
+  +4.7 pooled over 7300 / 5100 / 6100 / 9100, kept). Beyond 20: 10-7 The Briar Queen 63.5 (40), 17-2 Hyena Chorus 62.5 (85).
+  BALROAD1-2's five: 9-7 11.5 -> 51.5, 9-1 58.5 -> 86, 2-4 100 -> 67.5, 12-4 92 -> 82.5, 10-7 75.5 -> 63.5. Decision BALROAD1-2 rewritten to
+  the two left (10-7, 17-2); decisions.md regenerated. Card matrix: 0 failures, 0 golden diffs (207 s). CHANGELOG entry. DONE.
