@@ -94,7 +94,9 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
   // Maps 0-10 carries plain Daunt (Daunt {lasts} is Weaken / Stench, other skills); the main ids in road order as REF_DECK_SETS mainOf
   const M10 = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf('m10'); // 2026-12-03 (TESTFIX24): Eyrie Heights' number since MAPORDER1-B
   // 2026-12-13 (PRICE1): the owner's 12-12 Maps 0-40 picks (canonical/map-skills.json) feature Daunt on no map (SKMAP1: a skill on no list); the re-derived table follows
-  ok(!Object.values(T).some(r=> r.includes('daunt')) && !Object.values(J('canonical/map-skills.json').maps).some(r=> (r.featured || []).includes('Daunt')), `9. Daunt is on no row of the map skill table, as the 12-12 plan (it was on Eyrie Heights' row, Map ${M10})`);
+  // 2026-12-15 (BALDEC1, decision SKPREM1-1 a): Daunt, on the owner's Golden Eagle, joins the table on the first map that shows it: The Scout Camp (Map 24)
+  { const MS = J('canonical/map-skills.json').maps, rows = Object.keys(T).filter(n=> T[n].includes('daunt'));
+    ok(JSON.stringify(rows) === JSON.stringify([String(MS.mv.number)]) && MS.mv.featured.includes('Daunt') && Object.keys(MS).filter(k=> (MS[k].featured || []).includes('Daunt')).join() === 'mv', `9. Daunt is on one row of the map skill table, The Scout Camp's (SKPREM1-1 a): ${rows.join()}`); }
   // 2026-12-08 (TESTFIX39): the early main maps by today's numbers (MAPORDER1-B / MAPORDER3 / BIOME2-B moved them; m4 is Map 33 now): every main map before Eyrie Heights
   const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, pools = J('canonical/map-pools.json').maps, early = LB.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.endless && !m.tower && LB.mapNumberOf(m.id) != null && LB.mapNumberOf(m.id) < M10).map(m=> m.id);
   const plainDaunt = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {}), Object.values(c.levelBonus || {}).map(r=> r.skills || {})).some(x=> x.daunt != null && !(x.daunt && typeof x.daunt === 'object' && x.daunt.lasts));

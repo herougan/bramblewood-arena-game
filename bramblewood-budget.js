@@ -433,9 +433,10 @@ const CANOPY_UPTIME = 0.4;
 // of single-target attacks of those kinds over the live cards on the map lists, each card weighted by the lists it is on
 // (tools/tut2_canopy_share_2026_10_30.js). 2026-12-01 (MAPORDER1-E): re-derived on the CARDMAP1 lists and SKILLVAR1 lines, 171 of 820 = 0.209 -> 0.21.
 // 2026-12-10 (RDTEST): re-derived on the redesign-1210 cards and lists, 176 of 888 = 0.198 -> 0.20.
-// 2026-12-15 (BALDEC1, decision SKMAP1-5 a): re-derived on the SKMAP1 lists, 221 of 1043 = 0.212 -> 0.21 (no re-measure, as on 10-30).
+// 2026-12-15 (BALDEC1, decision SKMAP1-5 a: re-derive, no re-measure, as on 10-30): the 12-12 SKMAP1 lists gave 221 of 1043 = 0.212; on today's
+// lists (SKMAP2 / SKPREM1 / BALDEC1 moves) tools/tut2_canopy_share_2026_10_30.js reads 241 of 1216 = 0.198, so the re-derived share stays 0.20.
 // cfg.canopyShare overrides it.
-const CANOPY_SHARE = 0.21;
+const CANOPY_SHARE = 0.20;
 function canopyMultOf(e, cfg){ if(!e || !e.canopyCover || e.evasive || e.flying) return 1; const sh = cfg && cfg.canopyShare != null ? +cfg.canopyShare : CANOPY_SHARE; return 1 + (missMultFor('evasive', cfg) - 1) * CANOPY_UPTIME * sh; } // TUT2: x CANOPY_SHARE
 // Slow (2026-10-30, package TUT2, owner ENG13-2: "maybe just sloth titan, old-growth tortoise and garden snail ... The price should be *0.85
 // instead. So it has more budget!"): a multiplier on the card's skill cost, not a flat price (ENG13 priced it -0.8): a Slow card's other

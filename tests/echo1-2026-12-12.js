@@ -64,8 +64,9 @@ function swings(att, tgt, R, opt){ opt = opt || {}; const {e, P} = mk(opt.rules,
   const inked = ev.filter(x=> x.type === 'statusFx' && x.kind === 'smokeScreen' && x.ink);
   ok(inked.length === 3 && [k, L, Rr].every(c=> inked.some(x=> x.targetUid === c.uid)) && !inked.some(x=> x.targetUid === far.uid) && inked.every(x=> x.attUid === k.uid && x.amount === 1),
     `2. the first hit: it and the two allies beside it are hidden in Smoke 1, no one further (${inked.length} events)`);
-  ok(k.inkUsed && !(k.smoke > 0) && !(L.smoke > 0), '2. until its side\'s next turn: the upkeep after the combat clears it');
-  const ev2 = []; fight(e, P, ev2, 1); ok(!ev2.some(x=> x.ink), '2. once a fight: the next hit squirts nothing'); }
+  // 2026-12-15 (BALDEC1, decision ECHO1-1 b): through the end of the next round (was: the upkeep after the combat cleared it)
+  ok(k.inkUsed && k.smoke === 1 && L.smoke === 1, '2. through the next round: the upkeep after the combat keeps it');
+  const ev2 = []; fight(e, P, ev2, 1); ok(!ev2.some(x=> x.ink), '2. once a fight: the next hit squirts nothing'); ok(!(k.smoke > 0) && !(L.smoke > 0), '2. the next round\'s upkeep clears it'); }
 { // the swings after the first meet the Smoke: 1 in 2 miss; Echolocation hears through
   const tally = att=>{ let miss = 0, sw = 0; for(let s = 1; s <= 30; s++){ const {e, P} = mk(null, s); put(e, P, 2, 'e-ink', 0); put(e, P, 2, 'e-wall', -1); put(e, P, 2, 'e-wall', 1);
       put(e, P, 1, att, -1); put(e, P, 1, att, 0); put(e, P, 1, att, 1); const ev = []; fight(e, P, ev, 1);

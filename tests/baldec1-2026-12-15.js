@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-12-15 (package BALDEC1): the decided rules built (owner delegation 12-14 22:14 and his 23:12 answers).
 // 1 Guard / Armourer / Weaponsmith (ARMOURER2-1), 2 Weaken never below 1 (WEAKEN1-1), 3 Ink's Smoke through the next round (ECHO1-1),
-// 4 Fragile a priced skill, fragileUse Purblind's only (TILES1-6), 5 CANOPY_SHARE 0.21 (SKMAP1-5), 6 the owner's skills on his map table
+// 4 Fragile a priced skill, fragileUse Purblind's only (TILES1-6), 5 CANOPY_SHARE re-derived (SKMAP1-5: stays 0.20 on today's lists), 6 the owner's skills on his map table
 // (SKPREM1-1), 7 Maps 22 / 24 / 34 / 39 at 12 new cards (SKMAP2-4), 8 prices, registry, texts, determinism.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -64,7 +64,7 @@ ok(JSON.stringify(SP.expand({armourer:{v:3, stat:'atk'}})) === '{"weaponsmith":3
 // ================= 4-5. Fragile and the canopy share (TILES1-6, SKMAP1-5) =================
 ok(BB.fragileUseOf({fragile:true}, BB.DEFAULTS) === 1 && BB.fragileUseOf({purblind:true}, BB.DEFAULTS) === 0.7, 'fragileUse: Purblind only, Fragile no longer');
 { const fr = (J('canonical/skill-costs.json').skills || []).find(s=> s.id === 'fragile'); ok(fr && fr.value < 0 && /BALDEC1/.test(fr.appliedAt || ''), `Fragile is a measured negative skill (${fr && fr.value})`); }
-ok(/const CANOPY_SHARE = 0\.21;/.test(rd('bramblewood-budget.js')), 'CANOPY_SHARE 0.21');
+ok(/const CANOPY_SHARE = 0\.20;/.test(rd('bramblewood-budget.js')) && /241 of 1216 = 0\.198/.test(rd('bramblewood-budget.js')), 'CANOPY_SHARE re-derived on today\'s lists: 0.198 -> stays 0.20 (SKMAP1-5 a\'s method; its 12-12 lists read 0.212)');
 
 // ================= 6. the owner's skills on his map table (SKPREM1-1 a) =================
 { const M = J('canonical/map-skills.json').maps, want = {mf:['Slow'], mp:['Thanatosis'], m2:['Poison Barbs'], mt:['Expose', 'Prepare'], mv:['Daunt'], msf:['Chained', 'Inherent Darkness']};

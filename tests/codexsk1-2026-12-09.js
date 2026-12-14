@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), log = fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8');
 const NAMES = [/* 2026-12-12 (ECHO1): Ink and Echolocation are built (keys ink, sonar), so they left Planned */ 'Symbiosis {Type}', 'Sentinel', 'Autotomy', 'Brood Parasite', 'Migration', 'Mobbing', 'Imprint', 'Last Sting', 'Death Roll', 'Bait Ball', 'Infest', 'Overwhelm', /* 2026-12-12 (SKNEW1): Fester and Gorge are built (Fester: the Parasite's second feed, key fester; Gorge: the owner's 12-09 rule), so they left Planned */
-  'Fight or Flight – {A} or {B}', 'Sniff Out N', 'Shoo', 'Burrow Back', 'Burrs N', 'Trailblaze N', 'Magpie', 'Mentor N – Guard / Fang', 'Hush', 'Clean Kill', 'Muffle']; // 2026-12-09 (package SKILLLIST2): +12
+  'Fight or Flight – {A} or {B}', 'Sniff Out N', 'Shoo', 'Burrow Back', 'Burrs N', 'Trailblaze N', 'Magpie', 'Hush', 'Clean Kill', 'Muffle']; // 2026-12-09 (package SKILLLIST2): +12; 2026-12-15 (BALDEC1, ARMOURER2-1): Mentor built as Guard / Armourer / Weaponsmith, so it left
 const FAV = ['Symbiosis {Type}', 'Sentinel']; // 2026-12-12 (ECHO1): Ink and Echolocation built
 ok(/## [^\n]*Package CODEXSK1/.test(log), 'changelog entry');
 const texts = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8');
