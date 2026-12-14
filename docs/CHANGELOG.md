@@ -7,6 +7,7 @@
 - **Detail:** Hot Coal's slot no longer runs a brightness filter loop (a per-card filter the effects guardrails ban); its embers are its life now.
 - Off in reduced motion, Effects style Minimal and at any speed above 1x (hit-stop's gate was above 1.5x); the flash, kick and vignette at Effects Medium+. Looks only: no rule, engine, CPU or event-order change.
 - Code `CD1_HIT`, `CD1_BOSS`, `CD1_TILES` blocks (`arena_app.js`), CSS `.cd1-*` / `.df-slam` / `.boss-title.cd1-bt`, cues `finalBlow`, `mudSplat`, Lab `manifest/cd1.js` (fun-cd1-*), catalogue, cue sheet. Test `tests/cd1-2026-12-14.js`. Log `docs/design/cd1-log-2026-12-14.md`.
+- **PERFCD1:** measured the big-blow look on a phone board (390 px, 4x CPU, 3 mirror bosses of 9-attack units, 2 rounds, medians of 3) against 4a4c08d20: no change in frame p50 / p95, long tasks or CPU time, so no code change. **Map colours:** FX.G's map table now has the 16 maps MAPS3 added or renamed (Cenote water, Storm Reef reef, deserts and canyons desert, Tar Pits / Broken Siege volcano, Frostbitten Shore / Frozen Fjord tundra...), so their boss banners and effects no longer fall back to forest green.
 
 ## 2026-12-14 Package BALROAD1 (balance after the release: road swaps, PRO / BPRO / WPRO rebake, trench, unit themes)
 - Branch `batch-1214`. Log `docs/design/balroad1-log-2026-12-14.md`; road `docs/balance/skirmish-pass-balroad1-1.jsonl` (before) -> `-4.jsonl` (after); swaps `docs/balance/balroad1-final-fixes*.jsonl`.

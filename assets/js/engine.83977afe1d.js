@@ -23563,6 +23563,8 @@ const THEME_OF = {m1:'forest', mtut:'meadow', mf:'forest', mq:'meadow', mb:'beac
   mr:'forest', m5:'savanna', my:'forest', ml:'meadow', mt:'tundra', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert'  , m3:'volcano', m11:'volcano', m9:'forge',
   me:'volcano', mx:'volcano', m21:'night', mo:'forest',
   m22:'frostfire', m23:'castle', m24:'castle',
+  mtg:'meadow', mfs:'tundra', mtp:'beach', msr:'reef', mcq:'desert', mbs:'castle', mpc:'desert', mdv:'desert', mtr:'volcano', mbc:'desert',
+  mrf:'castle', mkf:'water', mdd:'forest', msf:'water', mbk:'volcano', mfj:'tundra',
   mm:'dungeon'};
 const BIOME_THEME = {forest:'forest', meadow:'meadow', beach:'beach', water:'water', reef:'reef', swamp:'swamp', cave:'cave', alpine:'alpine',
   tundra:'tundra', savanna:'savanna', ash:'volcano', forge:'forge'};
