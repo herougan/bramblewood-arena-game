@@ -17,6 +17,7 @@
   "crushingDepths",
   "crushingDepthsAs",
   "dark",
+  "desertChill",
   "field",
   "firstBlood",
   "fogOdds",
@@ -27,6 +28,7 @@
   "frostbite",
   "funkySpores",
   "funkySporesEvery",
+  "gatorChannels",
   "glassStorm",
   "graspingBriars",
   "graspingBriarsCount",
@@ -36,11 +38,11 @@
   "hauntedCount",
   "heatLevel",
   "heavyWind",
+  "highBranches",
   "highTide",
   "highTideAs",
   "icefall",
   "landslide",
-  "landslideAs",
   "landslideDmg",
   "lavaSpout",
   "lavaSpoutAs",
@@ -51,6 +53,7 @@
   "mirageAs",
   "misty",
   "mistyAs",
+  "mudFlats",
   "permaTide",
   "permaTideAs",
   "phase",
@@ -65,6 +68,7 @@
   "sporeCloud",
   "sporeCloudAs",
   "sporeCloudCount",
+  "stalactites",
   "sulphurFumes",
   "swampFever",
   "tallGrass",
@@ -77,6 +81,7 @@
   "tide",
   "tideAs",
   "tideSpout",
+  "timberfall",
   "tunnelWind",
   "twilight",
   "twilightAs",
@@ -171,8 +176,7 @@
    "pool": [
     "twilight",
     "midsummer",
-    "rain",
-    "timberFair"
+    "rain"
    ],
    "fights": {
     "1-1": {
@@ -239,15 +243,11 @@
     },
     "1-5": {
      "fields": [
-      "twilight",
-      "timberFair"
+      "twilight"
      ],
-     "tuned": [
-      "timberFair"
-     ],
+     "tuned": [],
      "rules": {
       "twilight": true,
-      "lumberEvery": 2,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -702,18 +702,18 @@
    "map": 6,
    "name": "Gatorback Swamp",
    "pool": [
-    "swampFever",
-    "fog",
+    "gatorChannels",
     "cypressKnees",
+    "fog",
     "tide"
    ],
    "fights": {
     "5-1": {
      "fields": [
-      "swampFever"
+      "gatorChannels"
      ],
      "rules": {
-      "swampFever": 50,
+      "gatorChannels": 2,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -741,12 +741,12 @@
     "5-3": {
      "fields": [
       "cypressKnees",
-      "swampFever"
+      "gatorChannels"
      ],
      "rules": {
       "tangledRoots": true,
       "tangledRootsAs": "cypressKnees",
-      "swampFever": 50,
+      "gatorChannels": 2,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -773,11 +773,11 @@
     },
     "5-5": {
      "fields": [
-      "swampFever",
+      "gatorChannels",
       "tide"
      ],
      "rules": {
-      "swampFever": 50,
+      "gatorChannels": 2,
       "tide": true,
       "misty": false,
       "dark": false,
@@ -808,14 +808,15 @@
     },
     "5-7": {
      "fields": [
-      "swampFever",
+      "gatorChannels",
+      "cypressKnees",
       "tide"
      ],
-     "tuned": [
-      "swampFever"
-     ],
+     "tuned": [],
      "rules": {
-      "swampFever": 75,
+      "gatorChannels": 2,
+      "tangledRoots": true,
+      "tangledRootsAs": "cypressKnees",
       "tide": true,
       "misty": false,
       "dark": false,
@@ -982,8 +983,8 @@
    "name": "The Morel Hollow",
    "pool": [
     "sporeCloud",
+    "funkySpores",
     "longNight",
-    "swampFever25",
     "rain"
    ],
    "fights": {
@@ -1004,10 +1005,10 @@
     },
     "7-2": {
      "fields": [
-      "swampFever25"
+      "funkySpores"
      ],
      "rules": {
-      "swampFever": 25,
+      "funkySpores": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1053,12 +1054,12 @@
     },
     "7-5": {
      "fields": [
-      "swampFever25",
-      "longNight"
+      "funkySpores",
+      "rain"
      ],
      "rules": {
-      "swampFever": 25,
-      "phase": "night",
+      "funkySpores": 1,
+      "field": "rain",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1096,7 +1097,7 @@
    "name": "Caves & Alcoves",
    "pool": [
     "dark",
-    "caveIn",
+    "stalactites",
     "sulphurFumes",
     "echoes"
    ],
@@ -1104,12 +1105,11 @@
     "8-1": {
      "fields": [
       "dark",
-      "caveIn"
+      "stalactites"
      ],
      "rules": {
       "dark": "dark",
-      "landslide": 25,
-      "landslideAs": "caveIn",
+      "stalactites": 25,
       "misty": false,
       "wind": false,
       "permaTide": false,
@@ -1120,12 +1120,11 @@
     },
     "8-2": {
      "fields": [
-      "caveIn",
+      "stalactites",
       "echoes"
      ],
      "rules": {
-      "landslide": 25,
-      "landslideAs": "caveIn",
+      "stalactites": 25,
       "haunted": true,
       "hauntedAs": "echoes",
       "misty": false,
@@ -1173,12 +1172,11 @@
     "8-5": {
      "fields": [
       "sulphurFumes",
-      "caveIn"
+      "stalactites"
      ],
      "rules": {
       "sulphurFumes": 1,
-      "landslide": 25,
-      "landslideAs": "caveIn",
+      "stalactites": 25,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1225,16 +1223,15 @@
     "8-8": {
      "fields": [
       "dark",
-      "caveIn"
+      "stalactites"
      ],
      "tuned": [
-      "caveIn",
-      "dark"
+      "dark",
+      "stalactites"
      ],
      "rules": {
       "dark": "pitch",
-      "landslide": 50,
-      "landslideAs": "caveIn",
+      "stalactites": 50,
       "misty": false,
       "wind": false,
       "permaTide": false,
@@ -1247,7 +1244,7 @@
   },
   "mh": {
    "map": 10,
-   "name": "The Briar Glade",
+   "name": "Briar Garden",
    "pool": [
     "graspingBriars",
     "rookRow",
@@ -1503,6 +1500,7 @@
    "map": 12,
    "name": "Redwood Giants",
    "pool": [
+    "timberfall",
     "fernThicket",
     "fog",
     "rain",
@@ -1527,9 +1525,11 @@
     },
     "13-2": {
      "fields": [
+      "timberfall",
       "fog"
      ],
      "rules": {
+      "timberfall": 25,
       "field": "fog",
       "misty": false,
       "dark": false,
@@ -1560,9 +1560,11 @@
     },
     "13-4": {
      "fields": [
+      "timberfall",
       "rain"
      ],
      "rules": {
+      "timberfall": 25,
       "field": "rain",
       "misty": false,
       "dark": false,
@@ -1610,13 +1612,13 @@
     },
     "13-7": {
      "fields": [
-      "fernThicket",
-      "rain"
+      "timberfall",
+      "fernThicket"
      ],
      "rules": {
+      "timberfall": 25,
       "undergrowth": true,
       "undergrowthAs": "fernThicket",
-      "field": "rain",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1628,15 +1630,14 @@
     },
     "13-8": {
      "fields": [
-      "fernThicket",
+      "timberfall",
       "fog"
      ],
      "tuned": [
       "fog"
      ],
      "rules": {
-      "undergrowth": true,
-      "undergrowthAs": "fernThicket",
+      "timberfall": 25,
       "field": "fog",
       "fogOdds": 50,
       "misty": false,
@@ -1654,17 +1655,18 @@
    "map": 13,
    "name": "Mangrove Shallows",
    "pool": [
+    "mudFlats",
     "tide",
     "mangroveRoots",
-    "fog",
-    "swampFever25"
+    "fog"
    ],
    "fights": {
     "9-1": {
      "fields": [
-      "tide"
+      "mudFlats"
      ],
      "rules": {
+      "mudFlats": 2,
       "tide": true,
       "misty": false,
       "dark": false,
@@ -1710,10 +1712,11 @@
     },
     "9-4": {
      "fields": [
-      "tide",
+      "mudFlats",
       "mangroveRoots"
      ],
      "rules": {
+      "mudFlats": 2,
       "tide": true,
       "tangledRoots": true,
       "tangledRootsAs": "mangroveRoots",
@@ -1729,12 +1732,12 @@
     "9-5": {
      "fields": [
       "mangroveRoots",
-      "swampFever25"
+      "fog"
      ],
      "rules": {
       "tangledRoots": true,
       "tangledRootsAs": "mangroveRoots",
-      "swampFever": 25,
+      "field": "fog",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1746,12 +1749,13 @@
     },
     "9-6": {
      "fields": [
-      "fog",
-      "swampFever25"
+      "mudFlats",
+      "fog"
      ],
      "rules": {
+      "mudFlats": 2,
+      "tide": true,
       "field": "fog",
-      "swampFever": 25,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1764,8 +1768,8 @@
     "9-7": {
      "fields": [
       "tide",
-      "mangroveRoots",
-      "fog"
+      "mudFlats",
+      "mangroveRoots"
      ],
      "tuned": [
       "tide"
@@ -1773,9 +1777,9 @@
      "rules": {
       "tide": true,
       "highTide": true,
+      "mudFlats": 2,
       "tangledRoots": true,
       "tangledRootsAs": "mangroveRoots",
-      "field": "fog",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1790,23 +1794,22 @@
    "map": 14,
    "name": "The Sea Grotto",
    "pool": [
-    "seaSurge",
+    "slippery",
     "tide",
-    "dark",
-    "slippery"
+    "dark"
    ],
    "fights": {
     "4-1": {
      "fields": [
-      "seaSurge"
+      "slippery"
      ],
      "rules": {
-      "permaTide": true,
-      "rapids": true,
-      "permaTideAs": "seaSurge",
+      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
+      "permaTide": false,
+      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -1829,51 +1832,52 @@
     },
     "4-3": {
      "fields": [
-      "seaSurge",
-      "slippery"
+      "slippery",
+      "tide"
      ],
      "rules": {
-      "permaTide": true,
-      "rapids": true,
-      "permaTideAs": "seaSurge",
       "slippery": 30,
+      "tide": true,
       "misty": false,
       "dark": false,
       "wind": false,
+      "permaTide": false,
+      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
     },
     "4-4": {
      "fields": [
-      "seaSurge",
+      "slippery",
       "dark"
      ],
      "rules": {
-      "permaTide": true,
-      "rapids": true,
-      "permaTideAs": "seaSurge",
+      "slippery": 30,
       "dark": "dark",
       "misty": false,
       "wind": false,
+      "permaTide": false,
+      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
     },
     "4-5": {
      "fields": [
-      "seaSurge",
-      "slippery"
+      "slippery",
+      "tide",
+      "dark"
      ],
      "tuned": [],
      "rules": {
-      "permaTide": true,
-      "rapids": true,
-      "permaTideAs": "seaSurge",
       "slippery": 30,
+      "tide": true,
+      "dark": "dark",
       "misty": false,
-      "dark": false,
       "wind": false,
+      "permaTide": false,
+      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -1886,8 +1890,7 @@
    "pool": [
     "awash",
     "tide",
-    "thunderstorm",
-    "rapids"
+    "thunderstorm"
    ],
    "fights": {
     "10-1": {
@@ -1907,14 +1910,15 @@
     },
     "10-2": {
      "fields": [
-      "rapids"
+      "thunderstorm"
      ],
      "rules": {
-      "permaTide": true,
-      "rapids": true,
+      "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
+      "permaTide": false,
+      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -1953,16 +1957,17 @@
     },
     "10-5": {
      "fields": [
-      "rapids",
+      "tide",
       "thunderstorm"
      ],
      "rules": {
-      "permaTide": true,
-      "rapids": true,
+      "tide": true,
       "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
+      "permaTide": false,
+      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -2001,16 +2006,15 @@
     },
     "10-8": {
      "fields": [
-      "awash",
-      "rapids"
+      "awash"
      ],
      "rules": {
       "awash": true,
-      "permaTide": true,
-      "rapids": true,
       "misty": false,
       "dark": false,
       "wind": false,
+      "permaTide": false,
+      "rapids": false,
       "highTide": false,
       "tideSpout": false
      }
@@ -2042,18 +2046,17 @@
    "map": 16,
    "name": "The Long Grass",
    "pool": [
-    "prairieGrass",
+    "tallGrass",
     "midsummer",
     "windy"
    ],
    "fights": {
     "15-1": {
      "fields": [
-      "prairieGrass"
+      "tallGrass"
      ],
      "rules": {
-      "undergrowth": true,
-      "undergrowthAs": "prairieGrass",
+      "tallGrass": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2094,11 +2097,12 @@
     },
     "15-4": {
      "fields": [
-      "prairieGrass"
+      "tallGrass",
+      "midsummer"
      ],
      "rules": {
-      "undergrowth": true,
-      "undergrowthAs": "prairieGrass",
+      "tallGrass": true,
+      "phase": "day",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2126,12 +2130,11 @@
     },
     "15-6": {
      "fields": [
-      "prairieGrass",
+      "tallGrass",
       "windy"
      ],
      "rules": {
-      "undergrowth": true,
-      "undergrowthAs": "prairieGrass",
+      "tallGrass": true,
       "wind": "windy",
       "misty": false,
       "dark": false,
@@ -2143,7 +2146,7 @@
     },
     "15-7": {
      "fields": [
-      "prairieGrass",
+      "tallGrass",
       "midsummer",
       "windy"
      ],
@@ -2151,8 +2154,7 @@
       "windy"
      ],
      "rules": {
-      "undergrowth": true,
-      "undergrowthAs": "prairieGrass",
+      "tallGrass": true,
       "phase": "day",
       "wind": "gale",
       "misty": false,
@@ -2317,18 +2319,18 @@
    "map": 18,
    "name": "The Canopy",
    "pool": [
+    "highBranches",
     "undergrowth",
-    "rain",
-    "thunderstorm",
-    "lianas"
+    "lianas",
+    "rain"
    ],
    "fights": {
     "14-A-1": {
      "fields": [
-      "undergrowth"
+      "highBranches"
      ],
      "rules": {
-      "undergrowth": true,
+      "highBranches": 2,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2373,12 +2375,12 @@
     },
     "14-A-4": {
      "fields": [
-      "undergrowth",
-      "thunderstorm"
+      "highBranches",
+      "undergrowth"
      ],
      "rules": {
+      "highBranches": 2,
       "undergrowth": true,
-      "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2390,17 +2392,15 @@
     },
     "14-A-5": {
      "fields": [
+      "highBranches",
       "undergrowth",
-      "rain",
-      "thunderstorm"
+      "rain"
      ],
-     "tuned": [
-      "thunderstorm"
-     ],
+     "tuned": [],
      "rules": {
+      "highBranches": 2,
       "undergrowth": true,
       "field": "rain",
-      "thunderstorm": 2,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2547,19 +2547,18 @@
    "map": 20,
    "name": "The Pale Desert",
    "pool": [
-    "heatwave",
-    "sandstorm",
     "mirage",
+    "desertChill",
+    "heatwave2",
     "quicksand"
    ],
    "fights": {
     "18-A-1": {
      "fields": [
-      "heatwave"
+      "desertChill"
      ],
      "rules": {
-      "field": "heatwave",
-      "heatLevel": 1,
+      "desertChill": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2571,12 +2570,12 @@
     },
     "18-A-2": {
      "fields": [
-      "heatwave",
+      "heatwave2",
       "mirage"
      ],
      "rules": {
       "field": "heatwave",
-      "heatLevel": 1,
+      "heatLevel": 2,
       "mirage": true,
       "misty": false,
       "dark": false,
@@ -2589,11 +2588,11 @@
     },
     "18-A-3": {
      "fields": [
-      "sandstorm",
+      "desertChill",
       "mirage"
      ],
      "rules": {
-      "sandstorm": true,
+      "desertChill": true,
       "mirage": true,
       "misty": false,
       "dark": false,
@@ -2606,13 +2605,13 @@
     },
     "18-A-4": {
      "fields": [
-      "sandstorm",
-      "heatwave"
+      "heatwave2",
+      "desertChill"
      ],
      "rules": {
-      "sandstorm": true,
       "field": "heatwave",
-      "heatLevel": 1,
+      "heatLevel": 2,
+      "desertChill": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2658,11 +2657,11 @@
     },
     "18-A-7": {
      "fields": [
-      "sandstorm",
+      "desertChill",
       "quicksand"
      ],
      "rules": {
-      "sandstorm": true,
+      "desertChill": true,
       "quicksand": 2,
       "misty": false,
       "dark": false,
@@ -2676,12 +2675,12 @@
     "18-A-8": {
      "fields": [
       "heatwave2",
-      "sandstorm"
+      "quicksand"
      ],
      "rules": {
       "field": "heatwave",
       "heatLevel": 2,
-      "sandstorm": true,
+      "quicksand": 2,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2693,12 +2692,12 @@
     },
     "18-A-9": {
      "fields": [
-      "heatwave",
+      "heatwave2",
       "quicksand",
       "mirage"
      ],
      "tuned": [
-      "heatwave",
+      "heatwave2",
       "quicksand"
      ],
      "rules": {

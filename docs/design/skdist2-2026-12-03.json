@@ -1985,7 +1985,6 @@
    ],
    "tallGrass": [
     "stealth",
-    "backstab",
     "pounce"
    ],
    "firstBlood": [
@@ -2158,7 +2157,24 @@
    "blackWater": [],
    "tunnelWind": [
     "flying"
-   ]
+   ],
+   "gatorChannels": [
+    "tide",
+    "flying"
+   ],
+   "stalactites": [
+    "flying"
+   ],
+   "timberfall": [
+    "flying"
+   ],
+   "mudFlats": [
+    "tide",
+    "swift",
+    "pounce"
+   ],
+   "highBranches": [],
+   "desertChill": []
   },
   "boons": {
    "venomGlands": [

@@ -531,7 +531,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(defId && ((CARD_DEFS[defId] || {}).effects || {}).huge) return legalSlots(pl).filter(sl=> hugeRoom(pl, sl - 1, occ) || hugeRoom(pl, sl + 1, occ));
     // A cage (Caged Fight) takes its slot but isn't one of your cards: it doesn't open the slots beside it.
     const own = new Set(); allBoardCards(pl).forEach(c=>{ if(c.hp>0 && !c.cageOf) unitSlots(c).forEach(sl=> own.add(sl)); }); // + a Huge unit's tail opens the slot beyond it (HUGE1)
-    if(own.size===0) return (occ.has(0) ? [-1, 1].filter(n=> !occ.has(n)) : [0]).filter(sl=> !eqRubbleBlocks(pl, sl) && inSlotCols(sl)); // + Rubble (EQ, 2026-10-19); + slotCols (AR3)
+    if(own.size===0){ const free = sl=> !occ.has(sl) && !eqRubbleBlocks(pl, sl) && inSlotCols(sl);
+      const c0 = (occ.has(0) ? [-1, 1].filter(n=> !occ.has(n)) : [0]).filter(sl=> !eqRubbleBlocks(pl, sl) && inSlotCols(sl)); // + Rubble (EQ, 2026-10-19); + slotCols (AR3)
+      // TILES1-FIELDS20 (2026-12-14): a side with no unit and Rubble where it would start (a stalactite's, a fallen redwood's) starts in the
+      // nearest free slots instead, so a field's Rubble never leaves it with nowhere to play
+      for(let d = 1; !c0.length && d <= 6; d++) [-d, d].forEach(sl=>{ if(free(sl)) c0.push(sl); });
+      return c0; }
     const out = new Set();
     own.forEach(sl=>{ [sl-1, sl+1].forEach(n=>{ if(!occ.has(n)) out.add(n); }); });
     if(!occ.has(0)) out.add(0); // the centre is always open (2026-10-19, BU)
@@ -1752,31 +1757,19 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     } else if(getTide() === 'ebb' && recordEvents && events) events.push({type:'tide', tide:'ebb', round});
     en20DryWeather(players, sideOf, events); // SKILLS3-7 (2026-11-27): dry weather dries every unit, before the water wets the units in it
     en20TideWater(players, sideOf, events); // the units in the water (and under Rain) are Wet
+    fieldTilesTick(players, round, sideOf, stats, events, fPause); // TILES1-FIELDS20 (2026-12-14): Gator Channels, High Branches, Mud Flats' Ebb
     { const stV = statusSnap(players); volcanoTick(players, round, sideOf, stats, events, fPause); pushStatusEnds(stV, players, sideOf, events); } // 2026-10-15: petrification wearing off (2026-10-19: no hazards while the field is broken)
     if(rules.swampFever && round > 1 && !fPause) swampFeverTick(players, sideOf, events); // Swamp Fever (2026-10-15)
     if(rules.bossGimmick && round > 1) bossGimmickTick(players, round, sideOf, stats, events); // CONTENT11 (2026-11-05, IDEA-EARLY-2): the boss's own act, not the field's (a broken field doesn't stop it)
     if(round > 1){ proliferateTick(players, sideOf, events); miasmaTick(players, sideOf, events); } // Proliferate N (2026-10-19, package GI): a unit's skill, not the field's; + Miasma N (ENGSK1208)
     if(round > 1 && !fPause) fieldEffects2Tick(players, round, sideOf, stats, events); // Field effects 2 (2026-10-16)
+    // TILES1-FIELDS20 (2026-12-14, owner's design session 12-13, Map 20: "Desert Chill* (NEW: Frigid by night)"): Frigid's chill on the
+    // rounds of the night only, under its own key (the fight's one weather field is the day's Scorching).
+    if(rules.desertChill && round > 1 && !fPause && getPhase() === 'night') frostTick(players, sideOf, stats, events, 'desertChill');
     if(!field) return;
     const f = field.id;
     if(f === 'frozen'){
-      // 2026-10-12 (user: the Tundra's frost grows fight by fight): rules.frostWait (Wait added, default 1), rules.frostCount
-      // (units chilled per side, default 1), rules.frostResist (enemy types the frost can't touch), rules.frostbite (an enemy
-      // unit that gets chilled gains +N/+N). Units that resist cold are never chilled; Frostbite N on a card does the same.
-      // D66 (2026-10-13, user: "Chill increases wait in units ... number of targets increases. Wait is always (1). For those
-      // vulnerable, they ... take wait + take a little ice damage"): the frost's level (frostWait / frostCount, 1–3) is how many
-      // units a side get chilled; each gets +1 Wait. Units weak to cold also take 1 ice damage.
-      const fc = Math.max(1, Number(rules.frostCount)||1, Number(rules.frostWait)||1), immune = new Set(rules.frostResist||[]);
-      let iced = false;
-      [1,2].forEach(pid=>{ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbsPast(c, sideOf(pid), f, events)) return false; /* Mountain Climber (2026-10-16) */ if(pid === 2 && immune.size && txIsAny(d, immune)) return false; /* 2026-10-21 (package TX) */ return true; });
-        // Freeze counters (2026-10-14, user: "Freeze - instead of giving a +Wait, it gives a freeze counter. The clock DOES +1. But
-        // it looks icy"): the chill is a freeze counter now, not +1 Wait; it holds the unit exactly as long (see endOfRoundUpkeep).
-        for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!eng36Lands(c, 'freeze')) continue; /* ENG36 (2026-11-08) */ c.frozen = (c.frozen||0) + 1;
-          const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
-          if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
-          const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
-          if(fb > 0){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1; /* PIPS4 (2026-12-11): the chills so far, for its pip; no rule reads it */ if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); } } });
-      if(iced) removeDeadCards(players, sideOf, {}, stats, events);
+      frostTick(players, sideOf, stats, events, f);
     } else if(f === 'heatwave' && scorchingOn()){ // ENG11 (2026-10-27, K10): only by day, or every round where there is no day or night
       // D66 (2026-10-13, user: "Scorch does fire damage to non resistance ... The damage increases, number of targets increases
       // ... For those vulnerable, they take double fire damage"): level L (rules.heatLevel, 1–3): L+1 random units a side take
@@ -1869,6 +1862,62 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return keys.length ? {cols, col: keys[Math.floor(rnd()*keys.length)]} : null; }
   // ENG24 (2026-11-04, RELICT-1): the field's round-start ticks pick from and hit only the units that are not Relicts
   function fieldUnits(pl){ return liveUnits(pl).filter(c=> !relictOf(c)); }
+  // Frigid's chill (the weather field 'frozen'; TILES1-FIELDS20 2026-12-14: moved here unchanged so Desert Chill runs it by night, key 'desertChill').
+  function frostTick(players, sideOf, stats, events, f){
+      // 2026-10-12 (user: the Tundra's frost grows fight by fight): rules.frostWait (Wait added, default 1), rules.frostCount
+      // (units chilled per side, default 1), rules.frostResist (enemy types the frost can't touch), rules.frostbite (an enemy
+      // unit that gets chilled gains +N/+N). Units that resist cold are never chilled; Frostbite N on a card does the same.
+      // D66 (2026-10-13, user: "Chill increases wait in units ... number of targets increases. Wait is always (1). For those
+      // vulnerable, they ... take wait + take a little ice damage"): the frost's level (frostWait / frostCount, 1–3) is how many
+      // units a side get chilled; each gets +1 Wait. Units weak to cold also take 1 ice damage.
+      const fc = Math.max(1, Number(rules.frostCount)||1, Number(rules.frostWait)||1), immune = new Set(rules.frostResist||[]);
+      let iced = false;
+      [1,2].forEach(pid=>{ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbsPast(c, sideOf(pid), f, events)) return false; /* Mountain Climber (2026-10-16) */ if(pid === 2 && immune.size && txIsAny(d, immune)) return false; /* 2026-10-21 (package TX) */ return true; });
+        // Freeze counters (2026-10-14, user: "Freeze - instead of giving a +Wait, it gives a freeze counter. The clock DOES +1. But
+        // it looks icy"): the chill is a freeze counter now, not +1 Wait; it holds the unit exactly as long (see endOfRoundUpkeep).
+        for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!eng36Lands(c, 'freeze')) continue; /* ENG36 (2026-11-08) */ c.frozen = (c.frozen||0) + 1;
+          const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
+          if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
+          const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
+          if(fb > 0){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1; /* PIPS4 (2026-12-11): the chills so far, for its pip; no rule reads it */ if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); } } });
+      if(iced) removeDeadCards(players, sideOf, {}, stats, events);
+  }
+  // ---- TILES1-FIELDS20 (2026-12-14, TILESPLAN1 row 2; owner's design session 12-13, MAPS 0-40 fields column): the fields that lay tiles,
+  // through layTile (TILES1-CORE). TILES1-8 is YET; its default (a) is used: "N slots a side" = N columns picked with the fight's seed the
+  // first time the field acts, the same columns on both sides, from the five middle ones (-2..2). The field's tiles stay all fight; the
+  // Rubble a fall leaves lasts EQ_DEF.hazardRounds (3, a Rockfall's), so a row is never walled off for good.
+  //   rules.gatorChannels N (true = 2)  Gator Channels (Map 6): at the fight's start N columns a side are Deep Water.
+  //   rules.highBranches N (true = 2)   High Branches (Map 18): at the start N columns a side are High Ground.
+  //   rules.mudFlats N (true = 2)       Mud Flats (Map 13): at every Ebb N columns a side are Mud for that round; a unit standing there sinks
+  //                                     in (Mud's Wait +1). Its field row brings the Tide (rules.tide).
+  //   rules.stalactites P (true = 25)   Stalactites (Map 9, Cave-in's place): from round 2, P% a round, one falls on a slot that holds a unit:
+  //                                     2 to it (Flyers and Mountain Climbers are clear of it) and that slot turns to Rubble.
+  //   rules.timberfall P (true = 25)    Timberfall (Map 12): from round 2, P% a round, a redwood falls along a column that holds a unit: 4 to
+  //                                     the units there on both sides (not Flyers or Mountain Climbers), both slots Rubble.
+  //   rules.desertChill (true)          Desert Chill (Map 20): Frigid's chill (frostTick) on the rounds of the night only.
+  const F20_DEF = {cols:2, span:2, odds:25, stalactite:2, timber:4};
+  const f20Cols = {};
+  function f20N(v){ return Math.max(1, Math.min(2 * F20_DEF.span + 1, Math.round(fxN(v, F20_DEF.cols)) || F20_DEF.cols)); }
+  function f20ColsOf(key){ if(f20Cols[key]) return f20Cols[key]; const pool = [], out = [];
+    for(let s = -F20_DEF.span; s <= F20_DEF.span; s++) if(inSlotCols(s)) pool.push(s);
+    for(let k = 0, n = f20N(rules[key]); k < n && pool.length; k++) out.push(pool.splice(Math.floor(rnd()*pool.length), 1)[0]);
+    return (f20Cols[key] = out.sort((a, b)=> a - b)); }
+  // lay a field's tile on its columns, both sides; the unit already standing there takes the tile's entering triggers (it sinks into the mud)
+  function f20Lay(players, sideOf, stats, events, field, kind, cols, rounds){
+    let grant = false, died = false;
+    cols.forEach(slot=> [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl || !layTile(pid, slot, kind, null, null, sideOf, events, {by:pid, rounds, field})) return;
+      const c = allLive(pl).find(x=> x.slot === slot && !x.cageOf); if(!c) return; if((TILE_KINDS[kind] || {}).grant) grant = true;
+      floorTrigs(players, sideOf, pid, floorAt(pid, slot), c, 'onEnterSlot', stats, events); if(!(c.hp > 0)) died = true; }));
+    if(died) removeDeadCards(players, sideOf, {}, stats, events);
+    if(grant){ try{ syncPhaseStats(players, sideOf, events); }catch(e){} } }
+  // the tiles a field lays at a round's start: the channels and the branches once (round 1), the mud on each Ebb
+  function fieldTilesTick(players, round, sideOf, stats, events, paused){
+    if(!slotMode) return;
+    const lay = (key, kind, rounds)=>{ const cols = f20ColsOf(key); if(!cols.length) return; if(recordEvents && events) events.push({type:'fieldTick', field:key, round, kind, cols:cols.slice()}); f20Lay(players, sideOf, stats, events, key, kind, cols, rounds); };
+    if(round === 1 && rules.gatorChannels) lay('gatorChannels', 'deepWater', null);
+    if(round === 1 && rules.highBranches) lay('highBranches', 'highGround', null);
+    if(rules.mudFlats && !paused && getTide() === 'ebb') lay('mudFlats', 'mud', 1);
+  }
   function fieldEffects2Tick(players, round, sideOf, stats, events){
     const ev = o=>{ if(recordEvents && events) events.push(o); };
     let hurt = false;
@@ -1913,6 +1962,22 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'icefall', events) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'icefall', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'cold', 'icefallHit')); } }
+    // TILES1-FIELDS20 (2026-12-14): Stalactites (one slot: 2, then Rubble) and Timberfall (a column, both sides: 4, then Rubble); see F20_DEF.
+    const f20Unit = (cb, pid)=>{ const en = cb.cols[pid] && cb.cols[pid][cb.col]; return en && en.kind === 'card' && en.card && en.card.hp > 0 && !en.card.cageOf ? en.card : null; };
+    const f20Rubble = (pid, col, key)=>{ if(players[pid]) layTile(pid, col, 'rubble', null, null, sideOf, events, {by:pid, rounds:EQ_DEF.hazardRounds, field:key}); };
+    if(rules.stalactites && rnd() < Math.min(100, fxN(rules.stalactites, F20_DEF.odds)) / 100){ const cb = columnBurst(players);
+      const sides = cb ? [1,2].filter(pid=> f20Unit(cb, pid)) : [];
+      if(sides.length){ const pid = sides.length > 1 ? sides[Math.floor(rnd()*sides.length)] : sides[0], c = f20Unit(cb, pid);
+        const clear = effectsOf(c).flying || climbsPast(c, sideOf(pid), 'stalactites', events);
+        ev({type:'fieldTick', field:'stalactites', round, amount:F20_DEF.stalactite, side:sideOf(pid), col:cb.col, uid:c.uid, defId:c.defId, clear: clear || undefined});
+        if(!clear) hit(pid, c, F20_DEF.stalactite, 'physical', 'stalactiteHit', {col:cb.col});
+        f20Rubble(pid, cb.col, 'stalactites'); } }
+    if(rules.timberfall && rnd() < Math.min(100, fxN(rules.timberfall, F20_DEF.odds)) / 100){ const cb = columnBurst(players);
+      if(cb){ const victims = [];
+        [1,2].forEach(pid=>{ const c = f20Unit(cb, pid); if(c && !effectsOf(c).flying && !climbsPast(c, sideOf(pid), 'timberfall', events)) victims.push([pid, c]); });
+        ev({type:'fieldTick', field:'timberfall', round, amount:F20_DEF.timber, col:cb.col, uids:victims.map(v=> v[1].uid)});
+        victims.forEach(([pid, c])=> hit(pid, c, F20_DEF.timber, 'physical', 'timberfallHit', {col:cb.col}));
+        [1,2].forEach(pid=> f20Rubble(pid, cb.col, 'timberfall')); } }
     // Crushing Depths: N (5) water damage to every unit; Tide units and Swimmers take half (rounded down); water Resist halves it again.
     if(rules.crushingDepths){ const n = crushingN(); ev({type:'fieldTick', field:'crushingDepths', round, amount:n});
       // 2026-10-22 (package FX2, owner: "if x < 0.5, 0; else 1 ... Only round once"): a Tide unit or Swimmer takes an exact half and water
@@ -6143,9 +6208,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let rounds = o.rounds === null || (once && o.rounds === undefined) ? null : Math.max(1, Math.round(eqN(o.rounds, EQ_DEF.hazardRounds)) || 1);
     if(old && old.kind === kind){ n = Math.max(old.n, n); rounds = old.rounds == null || rounds == null ? null : Math.max(old.rounds, rounds); }
     const f = floors[k] = {kind, n, rounds, by, defId: o.defId || (src ? src.defId : null)};
-    if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true;
+    if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true; if(o.field) f.field = o.field; // TILES1-FIELDS20: a field's tile (the CPU keeps out of the bad ones)
     if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(pid), bySide:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
-      : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined});
+      : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined, field: o.field || undefined /* TILES1-FIELDS20: a field's tile (its header event logs it) */});
     return true;
   }
   // the tile under a live unit that acts on it (not one it is above), or null; tileGrantOf: the skills that tile gives while it stands there
@@ -6288,7 +6353,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c){ floorTrigs(players, sideOf, pid, f, c, 'onRoundStart', stats, events); hurt = hurt || !(c.hp > 0); }
       if(f.rounds == null) return; // TILES1-CORE: a field's tile stays all fight (a once tile until it is sprung)
       f.rounds -= 1;
-      if(f.rounds <= 0){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot}); } });
+      if(f.rounds <= 0){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot, field: f.field || undefined /* TILES1-FIELDS20 */}); } });
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events);
   }
   // where a hazard card may go: [{pid, slot}] over the board's columns (both sides; Rubble only the foe's empty legal-or-not slots)
@@ -7106,7 +7171,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function fieldPaused(){ return fieldBreakUntil >= 0 && turnNo <= fieldBreakUntil; }
   function fieldBreak(sideOf, pid, card, n, events){ fieldBreakUntil = Math.max(fieldBreakUntil, turnNo + n);
     if(recordEvents && events) events.push({type:'fieldBreak', side:sideOf(pid), defId:card.defId, uid:card.uid, rounds:n, until:fieldBreakUntil}); }
-  function fieldHazardRules(){ return ['swampFever', 'tideSpout', 'leylines2', 'leylines3', 'sulphurFumes', 'ashRain', 'arrowSlits', 'landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'awash', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'wildfire' /* FX4 */, 'quicksand' /* ENG16 */, 'funkySpores', 'icefall' /* FIELD3 */].filter(k=> rules[k]).concat(volcanoOn() || rules.eruption ? ['volcano'] : []); }
+  function fieldHazardRules(){ return ['swampFever', 'tideSpout', 'leylines2', 'leylines3', 'sulphurFumes', 'ashRain', 'arrowSlits', 'landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'awash', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'wildfire' /* FX4 */, 'quicksand' /* ENG16 */, 'stalactites', 'timberfall', 'mudFlats', 'desertChill' /* TILES1-FIELDS20 */, 'funkySpores', 'icefall' /* FIELD3 */].filter(k=> rules[k]).concat(volcanoOn() || rules.eruption ? ['volcano'] : []); }
   // Kin Rally N: On Ally Played (Kin): that ally gets +N/+N. Pack Howl N: On Ally Played (Wolf): Bleed N on the enemy facing it. Both are
   // ordinary On Ally Played triggers (off while Waiting, Stunned, Frozen or Asleep; Confused fumbles; the layer cap) built from the
   // keyword; "that ally" is the trigger's subject (sub:'subject' / 'subjectFacing', and filterKin, in runCustomTriggers).
@@ -9540,6 +9605,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // what faces it kills it this round, while a safer legal slot exists (the smartest weighs it in its own score).
     const prayN = prayerNOf({defId});
     if(prayN > 0 && !aiSmartest()){ const safe = legal.filter(sl=>{ const f = across(sl); return !f || !aiCanSwing(f) || (f.atk || 0) < hp; }); if(safe.length) legal = safe; }
+    // TILES1-FIELDS20 (2026-12-14): every CPU level keeps a unit out of a field's Deep Water (unless it is Tide or Flying) and a field's Mud
+    // (unless Flying) while a dry slot is legal; a tile a card laid is not read here (as before)
+    { const bad = sl=>{ const f = floorAt(aiId, sl); if(!f || !f.field || (d.effects || {}).flying) return false; return f.kind === 'mud' || (f.kind === 'deepWater' && !isTideDef(d)); };
+      const dry = legal.filter(sl=> !bad(sl)); if(dry.length && dry.length < legal.length) legal = dry; }
     const open = legal.filter(sl=> !across(sl));
     if(foe.hq && open.length){
       const already = allLive(ai).filter(c=> !(c.wait > 0) && !c.stunned && !across(c.slot)).reduce((t, c)=> t + Math.max(0, c.atk || 0), 0);

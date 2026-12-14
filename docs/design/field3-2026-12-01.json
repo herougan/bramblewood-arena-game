@@ -10,7 +10,8 @@
   "pending": "maps marked pending:true have no fights yet; their node keys are placeholders",
   "field4": "2026-12-03 (FIELD4, owner 12-03 15:18: \"There shouldnt be field effects with effects that reference a skill that hasnt premiered yet.\"): fields whose Environment text names a skill not yet premiered on the road (tools/skdist2_premieres.py) swapped for built fields of the map's identity or moved later: Map 1 Undergrowth -> Twilight (boss: Timber Fair every 2 rounds); Map 3 Tall Grass / First Blood -> Undergrowth signature, Windy, Cloudy (boss: Windy -> Gale); Maps 11, 18, 40 High Canopy -> Undergrowth (Bounty from Map 41); Map 18 Tall Grass -> Tangled Roots; Map 17 First Blood -> Thunderstorm (boss: Scorching II); Map 19 keeps its Sandstorm and Grit-storm (PACKS3b, FIELD4-1 a: Dune Jackal gains Dry, so Dry premieres on Map 19; the boss tune Blinding -> Quicksand 3, as Blinding names Keen Sense, Sonar and Storm); Map 23 Icefall -> Frigid, Icefall moves to Map 26 for Hail; Maps 16, 33, 35 Fog of War -> Underwater Currents, Haunted, Spore Cloud (True Sight on no card); Map 37 Leylines I -> Tangled Roots. Audit: docs/design/skdist2-2026-12-03.md section 7.",
   "biome3": "2026-12-06 (BIOME3, owner BIOMESURVEY1-3): every map holds a field no other map plays (tests/biome3-2026-12-06.js). A renamed field is a built rule under the map's own name: its rules carry <key>As = its id (arena_app.js FIELD_AS gives the name, icon and art) and \"as\" names the FIELD3 id it renames.",
-  "consist1": "2026-12-13 (CONSIST1): keys are the map numbers after MAPS3 (were the FIELD3 order); placeholders r18-r22 dropped; Map 11 and the twelve SKMAP2 maps of 22-37 have pools and fights (tools/consist1/fields_2026_12_13.py)"
+  "consist1": "2026-12-13 (CONSIST1): keys are the map numbers after MAPS3 (were the FIELD3 order); placeholders r18-r22 dropped; Map 11 and the twelve SKMAP2 maps of 22-37 have pools and fights (tools/consist1/fields_2026_12_13.py)",
+  "tiles1f20": "2026-12-14 (TILES1-FIELDS20, owner design session 12-13): Gator Channels (6), Stalactites (9, was Cave-in), Timberfall (12), Mud Flats (13), High Branches (18), Desert Chill (20); pools of Maps 1, 6, 8, 13-16, 18, 20 as his list; Scorching II on Map 20; tools/tiles1f20_fields_2026_12_14.py. The orchard trio (Map 11) waits for TILES1-8 / -9."
  },
  "_fields": {
   "misty": {
@@ -79,7 +80,7 @@
    "built": true
   },
   "heatwave": {
-   "name": "Scorching I",
+   "name": "Scorching",
    "rules": {
     "field": "heatwave",
     "heatLevel": 1
@@ -450,12 +451,12 @@
    "built": true
   },
   "funkySpores": {
-   "name": "Funky Spores (NEW)",
+   "name": "Funky Spores",
    "rules": {
     "funkySpores": 1
    },
-   "slot": "NEW",
-   "built": false
+   "slot": "-",
+   "built": true
   },
   "icefall": {
    "name": "Icefall (NEW)",
@@ -645,16 +646,6 @@
    "built": true,
    "as": "lavaSpout"
   },
-  "caveIn": {
-   "name": "Cave-in",
-   "rules": {
-    "landslide": 25,
-    "landslideAs": "caveIn"
-   },
-   "slot": "-",
-   "built": true,
-   "as": "landslide"
-  },
   "waterfallSpray": {
    "name": "Waterfall Spray",
    "rules": {
@@ -772,6 +763,55 @@
    },
    "slot": "I",
    "built": true
+  },
+  "gatorChannels": {
+   "name": "Gator Channels",
+   "rules": {
+    "gatorChannels": 2
+   },
+   "slot": "-",
+   "built": true
+  },
+  "stalactites": {
+   "name": "Stalactites",
+   "rules": {
+    "stalactites": 25
+   },
+   "slot": "-",
+   "built": true
+  },
+  "timberfall": {
+   "name": "Timberfall",
+   "rules": {
+    "timberfall": 25
+   },
+   "slot": "-",
+   "built": true
+  },
+  "mudFlats": {
+   "name": "Mud Flats",
+   "rules": {
+    "mudFlats": 2,
+    "tide": true
+   },
+   "slot": "T",
+   "built": true
+  },
+  "highBranches": {
+   "name": "High Branches",
+   "rules": {
+    "highBranches": 2
+   },
+   "slot": "-",
+   "built": true
+  },
+  "desertChill": {
+   "name": "Desert Chill",
+   "rules": {
+    "desertChill": true
+   },
+   "slot": "-",
+   "built": true
   }
  },
  "0": {
@@ -815,8 +855,7 @@
   "pool": [
    "twilight",
    "midsummer",
-   "rain",
-   "timberFair"
+   "rain"
   ],
   "fights": {
    "1-1": [
@@ -836,14 +875,9 @@
   "boss": {
    "node": "1-5",
    "picks": [
-    "twilight",
-    "timberFair"
+    "twilight"
    ],
-   "tuned": {
-    "timberFair": {
-     "lumberEvery": 2
-    }
-   }
+   "tuned": {}
   }
  },
  "2": {
@@ -1013,27 +1047,27 @@
   "mapId": "mw",
   "name": "Gatorback Swamp",
   "pool": [
-   "swampFever",
-   "fog",
+   "gatorChannels",
    "cypressKnees",
+   "fog",
    "tide"
   ],
   "fights": {
    "5-1": [
-    "swampFever"
+    "gatorChannels"
    ],
    "5-2": [
     "fog"
    ],
    "5-3": [
     "cypressKnees",
-    "swampFever"
+    "gatorChannels"
    ],
    "5-4": [
     "tide"
    ],
    "5-5": [
-    "swampFever",
+    "gatorChannels",
     "tide"
    ],
    "5-6": [
@@ -1044,14 +1078,11 @@
   "boss": {
    "node": "5-7",
    "picks": [
-    "swampFever",
+    "gatorChannels",
+    "cypressKnees",
     "tide"
    ],
-   "tuned": {
-    "swampFever": {
-     "swampFever": 75
-    }
-   }
+   "tuned": {}
   }
  },
  "7": {
@@ -1108,8 +1139,8 @@
   "name": "The Morel Hollow",
   "pool": [
    "sporeCloud",
+   "funkySpores",
    "longNight",
-   "swampFever25",
    "rain"
   ],
   "fights": {
@@ -1117,7 +1148,7 @@
     "sporeCloud"
    ],
    "7-2": [
-    "swampFever25"
+    "funkySpores"
    ],
    "7-3": [
     "sporeCloud",
@@ -1128,8 +1159,8 @@
     "sporeCloud"
    ],
    "7-5": [
-    "swampFever25",
-    "longNight"
+    "funkySpores",
+    "rain"
    ]
   },
   "boss": {
@@ -1151,17 +1182,17 @@
   "name": "Caves & Alcoves",
   "pool": [
    "dark",
-   "caveIn",
+   "stalactites",
    "sulphurFumes",
    "echoes"
   ],
   "fights": {
    "8-1": [
     "dark",
-    "caveIn"
+    "stalactites"
    ],
    "8-2": [
-    "caveIn",
+    "stalactites",
     "echoes"
    ],
    "8-3": [
@@ -1174,7 +1205,7 @@
    ],
    "8-5": [
     "sulphurFumes",
-    "caveIn"
+    "stalactites"
    ],
    "8-6": [
     "echoes",
@@ -1189,21 +1220,21 @@
    "node": "8-8",
    "picks": [
     "dark",
-    "caveIn"
+    "stalactites"
    ],
    "tuned": {
     "dark": {
      "dark": "pitch"
     },
-    "caveIn": {
-     "landslide": 50
+    "stalactites": {
+     "stalactites": 50
     }
    }
   }
  },
  "10": {
   "mapId": "mh",
-  "name": "The Briar Glade",
+  "name": "Briar Garden",
   "pool": [
    "graspingBriars",
    "rookRow",
@@ -1292,6 +1323,7 @@
   "mapId": "mr",
   "name": "Redwood Giants",
   "pool": [
+   "timberfall",
    "fernThicket",
    "fog",
    "rain",
@@ -1302,6 +1334,7 @@
     "fernThicket"
    ],
    "13-2": [
+    "timberfall",
     "fog"
    ],
    "13-3": [
@@ -1309,6 +1342,7 @@
     "timberFair"
    ],
    "13-4": [
+    "timberfall",
     "rain"
    ],
    "13-5": [
@@ -1320,14 +1354,14 @@
     "timberFair"
    ],
    "13-7": [
-    "fernThicket",
-    "rain"
+    "timberfall",
+    "fernThicket"
    ]
   },
   "boss": {
    "node": "13-8",
    "picks": [
-    "fernThicket",
+    "timberfall",
     "fog"
    ],
    "tuned": {
@@ -1341,14 +1375,14 @@
   "mapId": "mk",
   "name": "Mangrove Shallows",
   "pool": [
+   "mudFlats",
    "tide",
    "mangroveRoots",
-   "fog",
-   "swampFever25"
+   "fog"
   ],
   "fights": {
    "9-1": [
-    "tide"
+    "mudFlats"
    ],
    "9-2": [
     "mangroveRoots"
@@ -1358,24 +1392,24 @@
     "fog"
    ],
    "9-4": [
-    "tide",
+    "mudFlats",
     "mangroveRoots"
    ],
    "9-5": [
     "mangroveRoots",
-    "swampFever25"
+    "fog"
    ],
    "9-6": [
-    "fog",
-    "swampFever25"
+    "mudFlats",
+    "fog"
    ]
   },
   "boss": {
    "node": "9-7",
    "picks": [
     "tide",
-    "mangroveRoots",
-    "fog"
+    "mudFlats",
+    "mangroveRoots"
    ],
    "tuned": {
     "tide": {
@@ -1388,33 +1422,33 @@
   "mapId": "m2",
   "name": "The Sea Grotto",
   "pool": [
-   "seaSurge",
+   "slippery",
    "tide",
-   "dark",
-   "slippery"
+   "dark"
   ],
   "fights": {
    "4-1": [
-    "seaSurge"
+    "slippery"
    ],
    "4-2": [
     "tide",
     "dark"
    ],
    "4-3": [
-    "seaSurge",
-    "slippery"
+    "slippery",
+    "tide"
    ],
    "4-4": [
-    "seaSurge",
+    "slippery",
     "dark"
    ]
   },
   "boss": {
    "node": "4-5",
    "picks": [
-    "seaSurge",
-    "slippery"
+    "slippery",
+    "tide",
+    "dark"
    ],
    "tuned": {}
   }
@@ -1425,15 +1459,14 @@
   "pool": [
    "awash",
    "tide",
-   "thunderstorm",
-   "rapids"
+   "thunderstorm"
   ],
   "fights": {
    "10-1": [
     "awash"
    ],
    "10-2": [
-    "rapids"
+    "thunderstorm"
    ],
    "10-3": [
     "tide"
@@ -1443,7 +1476,7 @@
     "tide"
    ],
    "10-5": [
-    "rapids",
+    "tide",
     "thunderstorm"
    ],
    "10-6": [
@@ -1454,8 +1487,7 @@
     "thunderstorm"
    ],
    "10-8": [
-    "awash",
-    "rapids"
+    "awash"
    ]
   },
   "boss": {
@@ -1475,13 +1507,13 @@
   "mapId": "ml",
   "name": "The Long Grass",
   "pool": [
-   "prairieGrass",
+   "tallGrass",
    "midsummer",
    "windy"
   ],
   "fights": {
    "15-1": [
-    "prairieGrass"
+    "tallGrass"
    ],
    "15-2": [
     "windy"
@@ -1490,21 +1522,22 @@
     "midsummer"
    ],
    "15-4": [
-    "prairieGrass"
+    "tallGrass",
+    "midsummer"
    ],
    "15-5": [
     "windy",
     "midsummer"
    ],
    "15-6": [
-    "prairieGrass",
+    "tallGrass",
     "windy"
    ]
   },
   "boss": {
    "node": "15-7",
    "picks": [
-    "prairieGrass",
+    "tallGrass",
     "midsummer",
     "windy"
    ],
@@ -1569,14 +1602,14 @@
   "mapId": "my",
   "name": "The Canopy",
   "pool": [
+   "highBranches",
    "undergrowth",
-   "rain",
-   "thunderstorm",
-   "lianas"
+   "lianas",
+   "rain"
   ],
   "fights": {
    "14-A-1": [
-    "undergrowth"
+    "highBranches"
    ],
    "14-A-2": [
     "lianas",
@@ -1586,22 +1619,18 @@
     "rain"
    ],
    "14-A-4": [
-    "undergrowth",
-    "thunderstorm"
+    "highBranches",
+    "undergrowth"
    ]
   },
   "boss": {
    "node": "14-A-5",
    "picks": [
+    "highBranches",
     "undergrowth",
-    "rain",
-    "thunderstorm"
+    "rain"
    ],
-   "tuned": {
-    "thunderstorm": {
-     "thunderstorm": 2
-    }
-   }
+   "tuned": {}
   }
  },
  "19": {
@@ -1656,26 +1685,26 @@
   "mapId": "mpd",
   "name": "The Pale Desert",
   "pool": [
-   "heatwave",
-   "sandstorm",
    "mirage",
+   "desertChill",
+   "heatwave2",
    "quicksand"
   ],
   "fights": {
    "18-A-1": [
-    "heatwave"
+    "desertChill"
    ],
    "18-A-2": [
-    "heatwave",
+    "heatwave2",
     "mirage"
    ],
    "18-A-3": [
-    "sandstorm",
+    "desertChill",
     "mirage"
    ],
    "18-A-4": [
-    "sandstorm",
-    "heatwave"
+    "heatwave2",
+    "desertChill"
    ],
    "18-A-5": [
     "heatwave2"
@@ -1685,23 +1714,23 @@
     "mirage"
    ],
    "18-A-7": [
-    "sandstorm",
+    "desertChill",
     "quicksand"
    ],
    "18-A-8": [
     "heatwave2",
-    "sandstorm"
+    "quicksand"
    ]
   },
   "boss": {
    "node": "18-A-9",
    "picks": [
-    "heatwave",
+    "heatwave2",
     "quicksand",
     "mirage"
    ],
    "tuned": {
-    "heatwave": {
+    "heatwave2": {
      "heatLevel": 3
     },
     "quicksand": {

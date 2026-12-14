@@ -6622,6 +6622,17 @@ const SoundKit = (()=>{
     // 2026-12-14 (package CD1): a unit wades into Mud: a wet squelch, a low plop, a little drip
     mudSplat(){ fnoise(0.16, 0.12, {type:'lowpass', freq:700, freqEnd:180, attack:0.004}); sweep(180, 70, 0.14, 'sine', 0.1, 0.01);
       fnoise(0.08, 0.05, {type:'bandpass', freq:1600, freqEnd:900, q:1.4, attack:0.002, delay:0.05, crackle:0.05}); tone(320, 0.05, 'triangle', 0.03, 0.09); },
+    // 2026-12-14 (package TILES1-FIELDS20): the tile fields' cues. Gator Channels: water floods in along the channels (a low rising swell, a slosh)
+    channelsRise(){ fnoise(0.5, 0.07, {type:'lowpass', freq:300, freqEnd:900, q:0.9, attack:0.08}); sweep(110, 190, 0.4, 'sine', 0.06, 0.05); fnoise(0.12, 0.05, {type:'bandpass', freq:1200, freqEnd:700, q:1.2, attack:0.004, delay:0.32}); },
+    // High Branches: boughs creak and leaves rustle overhead
+    branchRustle(){ sweep(240, 180, 0.22, 'triangle', 0.035); fnoise(0.35, 0.045, {type:'highpass', freq:3200, freqEnd:2200, q:0.7, attack:0.03, crackle:0.04, delay:0.08}); },
+    // Stalactites: a crack high up, a short whistle down, a stony thud
+    stalactiteDrop(){ tone(2600, 0.03, 'square', 0.025); sweep(1400, 420, 0.18, 'sine', 0.03, 0.03); fnoise(0.14, 0.13, {type:'lowpass', freq:900, freqEnd:150, attack:0.003, delay:0.2}); tone(95, 0.16, 'sine', 0.09, 0.2); },
+    // Timberfall: a long creak as the redwood leans, then the trunk lands with a deep boom and a scatter of twigs
+    timberFall(){ sweep(150, 95, 0.55, 'sawtooth', 0.03); fnoise(0.3, 0.16, {type:'lowpass', freq:500, freqEnd:80, attack:0.004, delay:0.55}); tone(55, 0.5, 'sine', 0.14, 0.55);
+      fnoise(0.25, 0.04, {type:'bandpass', freq:2200, freqEnd:1200, q:1, crackle:0.08, attack:0.01, delay:0.62}); },
+    // Desert Chill: the night wind over the salt (a soft falling hiss) and a thin frost chime
+    nightChill(){ fnoise(0.45, 0.04, {type:'bandpass', freq:1800, freqEnd:700, q:0.8, attack:0.1}); tone(1500, 0.07, 'sine', 0.04, 0.2); tone(1900, 0.09, 'sine', 0.035, 0.26); },
     // Castle falls: a long rumble with stones settling.
     castleCollapse(){
       fnoise(1.4, 0.16, {type:'lowpass', freq:220, freqEnd:70, q:0.8, attack:0.05});
@@ -8195,7 +8206,7 @@ function fieldHoverHTML(){
     extra.push('Units that resist cold are never chilled.');
   }
   const left = f.rounds != null ? `${f.rounds} ${f.rounds===1 ? 'round' : 'rounds'} left, then it clears.` : ''; // 2026-10-14: no "lasts the whole fight"
-  return `<div class="field-hover"><div class="fh-head"><span class="fh-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(f.name)}</b></div><p>${keywordizeHTML(escapeHtml(f.text))}</p>${rowsHTML}${extra.map(t=> `<p>${keywordizeHTML(escapeHtml(t))}</p>`).join('')}${left ? `<p class="fh-left">${escapeHtml(left)}</p>` : ""}<p class="fh-note">A field card played by either side replaces it for a few rounds.</p></div>`;
+  return `<div class="field-hover"><div class="fh-head"><span class="fh-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(fieldGradeName(f.name, weatherGradeOf(f.id, matchFieldRules(m))))}</b></div><p>${keywordizeHTML(escapeHtml(f.text))}</p>${rowsHTML}${extra.map(t=> `<p>${keywordizeHTML(escapeHtml(t))}</p>`).join('')}${left ? `<p class="fh-left">${escapeHtml(left)}</p>` : ""}<p class="fh-note">A field card played by either side replaces it for a few rounds.</p></div>`;
 }
 function castleHoverHTML(hqSide){
   const m = matchState; if(!m) return '';
@@ -22585,7 +22596,7 @@ function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeo
 function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
 function fieldRowState(key){ if(key === 'boon'){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24) */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
 // Rows that are in force from the first round (no event to wait for) count as happening when the fight starts.
-const FIELD_ROWS_AT_START = new Set(['boon' /* 2026-10-24 (package DF3): a selfish boon */, 'quietContemplation' /* 2026-10-19 (package RV): in force all fight */, 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar' /* 2026-10-21 (package FOG): in force all fight */, 'tunnelWind' /* BIOME3 (2026-12-06) */]); // + field effects 2 that have no event of their own (2026-10-16); Ashy all fight and the Volcano Glow (2026-10-17)
+const FIELD_ROWS_AT_START = new Set(['boon' /* 2026-10-24 (package DF3): a selfish boon */, 'quietContemplation' /* 2026-10-19 (package RV): in force all fight */, 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar' /* 2026-10-21 (package FOG): in force all fight */, 'tunnelWind' /* BIOME3 (2026-12-06) */, 'gatorChannels', 'highBranches' /* TILES1-FIELDS20 (2026-12-14): their tiles lie there from the start */]); // + field effects 2 that have no event of their own (2026-10-16); Ashy all fight and the Volcano Glow (2026-10-17)
 // Volcano hazards with odds (2026-10-14, user: "Volcano: Lava Tide, Petrification, Eruption - 1%, 2%, 3% (Hovering says 'Very Low'),
 // 10/12/14% (Low), 20/22/24% (Medium), 45/50/55 and increasing (1/2 chance), 60 and above, (High)"). rules.volcano is the level;
 // rules.lavaTideChance / petrifyChance / eruptionChance override one hazard (0–100). The engine rolls them (volcanoTick); the
@@ -22626,7 +22637,7 @@ const FIELD2 = {
   mirage:        {icon:'🪞', name:'Mirage', editor:'mirage', short:'An Illusion appears each round', text:TX('ui.fx-mirage'), codex:TX('ui.fxx-mirage')},
   canopy:        {icon:'🌳', name:'High Canopy', editor:'canopy', short:'Pounce +2, Swift dodge, no Flying dodge', text:TX('ui.fx-canopy')},
   undergrowth:   {icon:'🌿', name:'Undergrowth', editor:'undergrowth', short:'Pounce +2, Swift dodge', text:'Thick cover: Pounce deals +2 damage, and Swift and Quick units are Evasive.'},
-  tallGrass:     {icon:'🌾', name:'Tall Grass', editor:'tallgrass', short:'Stealth first; Backstab, Pounce ×2', text:'Stealth units attack first. Backstab hits and Pounce deal double damage.'},
+  tallGrass:     {icon:'🌾', name:'Tall Grass', editor:'tallgrass', short:TX('ui.tf20-tall-grass-short'), text:TX('ui.tf20-tall-grass'), codex:TX('ui.tf20-tall-grass-codex')}, // TILES1-FIELDS20 (2026-12-14): Tall Grass is Map 16's own now; Backstab (first on Map 34) moved to the Codex line (FIELD4)
   slippery:      {icon:'⛸️', name:'Slippery', editor:'slippery', short:'Swings and triggers fail 1 in 2', text:TX('ui.fx-slippery')},
   glassStorm:    {icon:'💎', name:'Grit-storm', editor:'glassstorm', short:'Sandstorm, plus 1 glass a round', text:TX('ui.fx-glass-storm'), codex:TX('ui.fxx-glass-storm')},
   hail:          {icon:'🌨️', name:'Hail', editor:'hail', short:'1 ice damage a round', text:'Each round from round 2, every unit takes 1 ice damage.'},
@@ -22685,6 +22696,23 @@ Object.assign(FIELD2, {
   icefall:      {icon:'🧊', name:TX('ui.f3-icefall-name'), editor:'icefall', short:TX('ui.f3-icefall-short', {n: 25}), text:TX('ui.f3-icefall', {n: 25})},
   seasons:      {icon:'🍂', name:TX('ui.fx-name-seasons'), editor:'seasons', short:TX('ui.fx-seasons-short'), text:TX('ui.fx-seasons', {n: 6} /* ENG9 (2026-10-26, owner EN6-4): 6 rounds a season */), codex:TX('ui.fxx-seasons')},
 });
+// TILES1-FIELDS20 (2026-12-14, owner's design session 12-13, MAPS 0-40 fields): the fields that lay tiles (rules: the engine's fieldTilesTick, the
+// Stalactites / Timberfall part of fieldEffects2Tick, Desert Chill's frostTick by night). A number in the text is the fight's (fieldConditionRows).
+Object.assign(FIELD2, {
+  gatorChannels:{icon:'🐊', name:TX('ui.tf20-gator-name'), editor:'gatorchannels', short:TX('ui.tf20-gator-short', {n: 2}), text:TX('ui.tf20-gator', {n: 2}), codex:TX('ui.tf20-gator-codex')},
+  stalactites:  {icon:'🪨', name:TX('ui.tf20-stalactites-name'), editor:'stalactites', short:TX('ui.tf20-stalactites-short', {n: 25}), text:TX('ui.tf20-stalactites', {n: 25}), codex:TX('ui.tf20-rubble-codex')},
+  timberfall:   {icon:'🌲', name:TX('ui.tf20-timberfall-name'), editor:'timberfall', short:TX('ui.tf20-timberfall-short', {n: 25}), text:TX('ui.tf20-timberfall', {n: 25}), codex:TX('ui.tf20-rubble-codex')},
+  mudFlats:     {icon:'🟫', name:TX('ui.tf20-mudflats-name'), editor:'mudflats', short:TX('ui.tf20-mudflats-short', {n: 2}), text:TX('ui.tf20-mudflats', {n: 2}), codex:TX('ui.tf20-mudflats-codex')},
+  highBranches: {icon:'🌳', name:TX('ui.tf20-branches-name'), editor:'highbranches', short:TX('ui.tf20-branches-short', {n: 2}), text:TX('ui.tf20-branches', {n: 2}), codex:TX('ui.tf20-gator-codex')},
+  desertChill:  {icon:'🥶', name:TX('ui.tf20-chill-name'), editor:'desertchill', short:TX('ui.tf20-chill-short'), text:TX('ui.tf20-chill'), codex:TX('ui.tf20-chill-codex')},
+});
+// TILES1-FIELDS20: the fight's own number in a tile field's row (its slots a side, its odds)
+const TF20_N = {gatorChannels:['ui.tf20-gator', 2], highBranches:['ui.tf20-branches', 2], mudFlats:['ui.tf20-mudflats', 2], stalactites:['ui.tf20-stalactites', 25], timberfall:['ui.tf20-timberfall', 25]};
+function tf20RowN(k, v){ const d = TF20_N[k][1], n = v === true ? d : Math.round(Number(v)) || d; return k === 'stalactites' || k === 'timberfall' ? Math.min(100, n) : Math.max(1, Math.min(5, n)); }
+// the owner's grades (design session 12-13 FIELDS: "the base level has no numeral (Spring Rain); stronger versions are II, III ..."): a row's or a
+// weather card's name with its numeral; the pack keys "{name} II" / "{name} III" let the page translate the name inside it
+function weatherGradeOf(id, r){ r = r || {}; if(id === 'heatwave') return Math.max(1, Math.min(3, Number(r.heatLevel) || 1)); if(id === 'frozen') return Math.max(1, Number(r.frostCount) || 1, Number(r.frostWait) || 1); if(id === 'fog') return Number(r.fogOdds) >= 50 ? 2 : 1; return 1; } // the weather card's grade (Scorching II, Frigid II, Thick Fog II)
+function fieldGradeName(name, g){ g = Math.round(Number(g) || 1); if(!(g > 1)) return name; return g <= 3 ? TX('ui.tf20-grade-' + g, {name}) : name + ' ' + (['IV', 'V', 'VI'][g - 4] || g); }
 // BIOME3 (2026-12-06, owner BIOMESURVEY1-3): a built rule under a map's own name. rules.<key>As names the entry (canonical/map-fields.json, a side map's
 // mapField or node rules); fieldConditionRows swaps the row's name and icon (and its text where the base's words don't fit). art: a base picture that fits, else the icon.
 const FIELD_AS = {
@@ -22696,7 +22724,7 @@ const FIELD_AS = {
   fernThicket:{icon:'🌱', name:TX('ui.b3-fern-thicket'), art:'undergrowth'}, prairieGrass:{icon:'🌾', name:TX('ui.b3-prairie-grass'), art:'undergrowth'},
   oceanSwell:{icon:'〰️', name:TX('ui.b3-ocean-swell'), art:'awash'}, driftingFloes:{icon:'🧊', name:TX('ui.b3-drifting-floes')},
   thinIce:{icon:'🧊', name:TX('ui.b3-thin-ice'), art:'slippery'}, geyser:{icon:'♨️', name:TX('ui.b3-geyser'), text:TX('ui.b3-geyser-text')},
-  caveIn:{icon:'🪨', name:TX('ui.b3-cave-in'), art:'landslide'}, waterfallSpray:{icon:'💦', name:TX('ui.b3-waterfall-spray'), art:'misty'}, burrowDust:{icon:'🌫️', name:TX('ui.b3-burrow-dust')},
+  waterfallSpray:{icon:'💦', name:TX('ui.b3-waterfall-spray'), art:'misty'}, burrowDust:{icon:'🌫️', name:TX('ui.b3-burrow-dust')},
   floodedForest:{icon:'🌊', name:TX('ui.b3-flooded-forest'), art:'hightide'}, jungleDusk:{icon:'🌇', name:TX('ui.b3-jungle-dusk'), art:'twilight'},
   glowingFungi:{icon:'🍄', name:TX('ui.b3-glowing-fungi'), art:'sporecloud'}, puffballs:{icon:'🍄', name:TX('ui.b3-puffballs'), art:'sporecloud'},
   monsoon:{icon:'⛈️', name:TX('ui.b3-monsoon'), art:'thunderstorm'}, coveTide:{icon:'🐚', name:TX('ui.b3-cove-tide'), art:'tide'}, risingWater:{icon:'💧', name:TX('ui.b3-rising-water'), art:'tide'},
@@ -22757,11 +22785,13 @@ function fieldConditionRows(r){
     // 2026-10-17: a number on Crushing Depths or Hail is its damage (the raid's Crushing Depths is 2), so the card says that number.
     if(k === 'fogOfWar' && r.fogPeek){ add(k, f.icon, TX('ui.fx-name-fog-peek'), TX('ui.fx-fog-peek'), '', TX('ui.fx-fog-peek-short'), f.codex); return; } // 2026-10-21 (package FOG): the advanced peek
     // FIELD3 (2026-12-01): a boss's tuned numbers on the card: "×N" units a side, a 2-bolt storm, Funky Spores' N and E, Icefall's odds
-    if(k === 'funkySpores'){ const fn = Math.max(1, Number(r.funkySpores) || 1), fe = Math.max(1, Number(r.funkySporesEvery) || 2); add(k, f.icon, fn > 1 ? f.name + ' ×' + fn : f.name, TX('ui.f3-funky', {n: fn, e: fe}), '', TX('ui.f3-funky-short', {e: fe}), f.codex); return; }
+    // TILES1-FIELDS20 (2026-12-14): the grade is the row's numeral (row.grade, named at the end), was " ×N" on the name
+    if(k === 'funkySpores'){ const fn = Math.max(1, Number(r.funkySpores) || 1), fe = Math.max(1, Number(r.funkySporesEvery) || 2); add(k, f.icon, f.name, TX('ui.f3-funky', {n: fn, e: fe}), '', TX('ui.f3-funky-short', {e: fe}), f.codex).grade = fn; return; }
     if(k === 'icefall'){ const io = Number(r.icefall) > 0 ? Number(r.icefall) : 25; add(k, f.icon, f.name, TX('ui.f3-icefall', {n: io}), '', TX('ui.f3-icefall-short', {n: io})); return; }
     const f3n = Math.round(Number(r[k + 'Count']) || 1), f3x = f3n > 1 ? ' ×' + f3n : '', f3t = f3n > 1 ? ' ' + TX('ui.f3-count', {n: f3n}) : '';
-    if(k === 'thunderstorm' && (Number(r.thunderstorm) > 1 || f3x)){ const tn = Number(r.thunderstorm) > 1 ? Number(r.thunderstorm) : 1; add(k, f.icon, f.name + f3x, TX('ui.fx-thunderstorm', {n: tn}) + f3t, '', TX('ui.fx-thunderstorm-short', {n: tn}) + f3x, f.codex); return; }
-    if(f3x){ add(k, f.icon, f.name + f3x, f.text + f3t, '', f.short + f3x, f.codex); return; }
+    if(k === 'thunderstorm' && (Number(r.thunderstorm) > 1 || f3x)){ const tn = Number(r.thunderstorm) > 1 ? Number(r.thunderstorm) : 1; add(k, f.icon, f.name, TX('ui.fx-thunderstorm', {n: tn}) + f3t, '', TX('ui.fx-thunderstorm-short', {n: tn}) + f3x, f.codex).grade = Math.max(tn, f3n); return; }
+    if(f3x){ add(k, f.icon, f.name, f.text + f3t, '', f.short + f3x, f.codex).grade = f3n; return; }
+    if(TF20_N[k]){ const tn = tf20RowN(k, r[k]); add(k, f.icon, f.name, TX(TF20_N[k][0], {n: tn}), '', TX(TF20_N[k][0] + '-short', {n: tn}), f.codex); return; } // TILES1-FIELDS20: its slots a side or its odds
     const n = Number(r[k]), dflt = {crushingDepths:1, hail:1}[k]; // 2026-10-22 (package FX): both 1 by default
     if(dflt && n > 0 && n !== dflt){ add(k, f.icon, f.name, f.text.replace(dflt + ' water damage', n + ' water damage').replace(dflt + ' ice damage', n + ' ice damage'), '', f.short.replace(String(dflt), String(n)), f.codex); return; }
     add(k, f.icon, f.name, f.text, '', f.short, f.codex); });
@@ -22776,7 +22806,8 @@ function fieldConditionRows(r){
   if(r.boon && boonDefOf(r.boon)){ const row = add('boon', boonDefOf(r.boon).icon, boonName(r.boon), boonShortText(r.boon), '', boonName(r.boon)); row.selfish = r.boon; } // PL1 (2026-10-24): the short words
   if(r.bossGimmick && bossGimmickDefOf(r.bossGimmick)){ const id = r.bossGimmick; const row = add(bossGimmickRowKey(id), bossGimmickDefOf(id).icon, TX('ui.c11-' + id + '-name'), TX('ui.c11-' + id), TX('ui.c11-boss-tag'), TX('ui.c11-' + id + '-name')); row.bossGimmick = id; } // CONTENT11 (2026-11-05, IDEA-EARLY-2): the boss's own gimmick, "?" until it first happens
   // BIOME3 (2026-12-06): a renamed field keeps its row key (pips, logs, seen state) and shows the map's name; a boss's "×N" stays
-  rows.forEach(row=>{ const id = r[row.key + 'As'], a = FIELD_AS[id]; if(!a) return; row.as = id; row.icon = a.icon; row.name = a.name + ((String(row.name).match(/ ×\d+$/) || [''])[0]); if(a.text) row.text = a.text; });
+  rows.forEach(row=>{ const id = r[row.key + 'As'], a = FIELD_AS[id]; if(!a) return; row.as = id; row.icon = a.icon; row.name = a.name; if(a.text) row.text = a.text; });
+  rows.forEach(row=>{ if(row.key === 'gale') row.grade = 2; if(row.grade > 1) row.name = fieldGradeName(row.name, row.grade); }); // TILES1-FIELDS20 (2026-12-14): the grade's numeral, after a map's own name (Owl Calls II); Gale is the wind's II (owner 12-13: Windy / Gale II / Heavy Wind III)
   return rows;
 }
 // ---- Selfish boons (2026-10-24, package DF3; DF-3, owner 22:23 #6 "only in challenge skirmishes", 01:57 "marked with a redder outline").
@@ -22882,6 +22913,7 @@ function noteFieldEvent(ev){
   // Field effects 2 (2026-10-16): each row is learned the first time it does something.
   else if(ev.type === 'fieldTick' && ['landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars' /* ENG10 */, 'quicksand' /* ENG16 */].includes(ev.field)) hit = markFieldRow(ev.field); // + package GI (2026-10-19)
   else if(ev.type === 'fieldTick' && (ev.field === 'funkySpores' || ev.field === 'icefall')) hit = markFieldRow(ev.field); // FIELD3 (2026-12-01)
+  else if(ev.type === 'fieldTick' && ['stalactites', 'timberfall', 'mudFlats', 'desertChill', 'gatorChannels', 'highBranches'].includes(ev.field)) hit = markFieldRow(ev.field); // TILES1-FIELDS20 (2026-12-14)
   else if(ev.type === 'fieldTick' && ev.field === 'leylines') hit = markFieldRow('leylines3');
   else if(ev.type === 'lumber' && ev.leylines && r.leylines2) hit = markFieldRow('leylines2');
   else if(ev.type === 'tide' && r.tide) hit = markFieldRow('tide');
@@ -41131,6 +41163,7 @@ const FIELD_EFFECTS = [
   {id:'scorching3',group:'field', icon:'🔥', name:'Scorching III', weird:3, cost:1, rules:{field:'heatwave', heatLevel:3}, text:FIELD2_SCORCHING3_TEXT, editorOnly:true},
   ...Object.keys(FIELD2).map(k=>{ const f = FIELD2[k], rules = {}; rules[k] = true;
     if(k === 'undergrowth') rules.canopy = false; if(k === 'canopy') rules.undergrowth = false; // the two canopy strengths replace each other
+    if(k === 'mudFlats') rules.tide = true; // TILES1-FIELDS20 (2026-12-14): the mud comes with the Tide's Ebb
     return {id:f.editor, group:k, icon:f.icon, name:f.name, weird: /^(slippery|consternation|mirage|leylines3)$/.test(k) ? 4 : 3, cost:1, rules, text:f.text, editorOnly:true, oneOff: k === 'glassStorm' || undefined}; }),
   {id:'fogofwarpeek', group:'fogOfWar', icon:'🌫️', name:TX('ui.fx-name-fog-peek'), weird:3, cost:1, rules:{fogOfWar:true, fogPeek:true}, text:TX('ui.fx-fog-peek'), editorOnly:true}, // 2026-10-21 (package FOG): the sub-option; it replaces plain Fog of War (same group)
   {id:'double',    group:'actions', icon:'⚡', name:'Double Time',   weird:4, cost:2, rules:{actions:2}, text:'Each side plays 2 cards a turn.'},
@@ -41237,7 +41270,7 @@ function arenaExtraRows(rs){
 function arenaAllRows(rs){
   const r = (rs && rs.rules) || {}, rows = [];
   if(r.field && r.field !== 'none'){ const f = FIELD_EFFECTS.find(x=> x.group === 'field' && x.rules.field === r.field) || {}; const ft = (typeof FIELD_TEXT !== 'undefined' && FIELD_TEXT[r.field]) || {};
-    rows.push({key:'field:' + r.field, icon: f.icon || ft.icon || '🌦️', name: (ft.name || f.name || r.field), text: ft.text || f.text || '', short: ({frozen:'A card a side gets +1 Wait', fog:'Attacks miss 1 in 3', rain:'Units heal 2 a round', heatwave:'Units take 1 a round', moon:'Full Moon all fight'})[r.field] || '', art: FIELD_EFFECT_ART_KEY[r.field]}); }
+    rows.push({key:'field:' + r.field, icon: f.icon || ft.icon || '🌦️', name: fieldGradeName(ft.name || f.name || r.field, weatherGradeOf(r.field, r)) /* TILES1-FIELDS20: its grade */, text: ft.text || f.text || '', short: ({frozen:'A card a side gets +1 Wait', fog:'Attacks miss 1 in 3', rain:'Units heal 2 a round', heatwave:'Units take 1 a round', moon:'Full Moon all fight'})[r.field] || '', art: FIELD_EFFECT_ART_KEY[r.field]}); }
   const named = rs && rs.portent ? rs.portent.effects.some(f=> f.id === 'daynight') : rs && rs.id === 'standard';
   if(named && r.phase === 'cycle' && !(Number(r.phaseLen) === 1)) rows.push({key:'daynight', icon:'🌗', name:'Day and Night', text:`Day and night trade places every ${Number(r.phaseLen) || 3} rounds. Draw +1 on each new Day.`, short:'They trade every 3 rounds', art:'twilight'});
   return rows.concat(fieldConditionRows(r), arenaExtraRows(rs));
@@ -50888,6 +50921,9 @@ const FIELD_ART = {
   emberborn:{art:'art/fields/emberborn.png'}, siegetrain:{art:'art/fields/siegetrain.png'}, venomglands:{art:'art/fields/venomglands.png'}, skyambush:{art:'art/fields/skyambush.png'},
 };
 FIELD_ART.funkyspores = FIELD_ART.sporecloud; FIELD_ART.icefall = FIELD_ART.hail; // FIELD3 (2026-12-01): Funky Spores and Icefall borrow Spore Cloud's and Hail's pictures
+// TILES1-FIELDS20 (2026-12-14): the six tile fields' own scenes (/home/claude/briefs/art-fields20.json lists them; art comes later: until a file
+// exists the card shows its icon)
+['gatorchannels', 'stalactites', 'timberfall', 'mudflats', 'highbranches', 'desertchill'].forEach(k=>{ FIELD_ART[k] = {art:'art/fields/' + k + '.png'}; });
 function fieldArtKeyOfRow(row, fr){
   fr = fr || {}; const k = row && row.key;
   if(row && row.as) return (FIELD_AS[row.as] || {}).art || null; // BIOME3 (2026-12-06): a renamed field's own picture or its icon, never its base's (Haunted's ghosts)
@@ -50907,7 +50943,7 @@ function fieldArtOf(key){ const a = key && FIELD_ART[key]; return a && a.art && 
 const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon'};
 /* 2026-11-28 (UIPOLISH1 #5, owner: "a context pip on non-passive field effects: play, pitch, die, per turn; it lights when it triggers, then fades"): per turn, on play / cast, pitch, die. The
    rows below are the ones the engine fires (fieldTick); the Environment card lights them (envCardsFire) and the pip glows with it. */
-const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall' /* FIELD3 */, 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
+const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall' /* FIELD3 */, 'stalactites', 'timberfall', 'mudFlats', 'desertChill' /* TILES1-FIELDS20 */, 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
   'frostbite', 'tide', 'highTide', 'windfall', 'enemyOre' /* VFX5 */].map(k=> [k, '⏱']).concat([['psychicDampener', '⬆️'], ['freezing', '⬆️'], ['bossSurge', '⬆️'] /* VFX5 */]));
 // 2026-11-30 (package VFX5): a boss gimmick that acts every N rounds wears ⏱ too
 function fieldPipOf(row){ if(!row) return ''; if(FIELD_PIP[row.key]) return FIELD_PIP[row.key]; const g = row.bossGimmick && bossGimmickDefOf(row.bossGimmick); return g && g.every ? '⏱' : ''; }
@@ -50940,6 +50976,7 @@ function fieldEffectCardHTML(m){
   const id = fieldEffectOf(m), f = id && m.engine.getField(); if(!f) return '';
   const left = f.rounds != null ? ` · ${f.rounds} ${f.rounds===1 ? 'round' : 'rounds'} left` : '';
   const fr0 = matchFieldRules(m) || {}; if(id === 'fog' && Number(fr0.fogOdds) > 0) f.text = TX('ui.f3-fog-odds', {n: Number(fr0.fogOdds)}); // FIELD3 (2026-12-01): the Stag-Lord's thicker fog
+  f.name = fieldGradeName(f.name, weatherGradeOf(id, fr0)); // TILES1-FIELDS20 (2026-12-14): Scorching II, Thick Fog II ... (the owner's grades)
   const def = {id:'__field', name: f.name, icon: f.icon, art: fieldArtOf(FIELD_EFFECT_ART_KEY[id]), rarity:'common', field:{label: f.rounds != null ? `🌐 ${f.rounds} left` : '🌐 Field', title: f.text}};
   return matchFieldTileHTML(def, `field-weather env-card field-${id}`, `tabindex="0" data-fieldhover="1" aria-label="${escapeAttr('Field effect, ' + f.name + ': ' + f.text + left)}"`,
     `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<span class="env-pip" aria-label="Acts every round">⏱</span>` : '')); // 2026-11-30 (package VFX5): the same pip as the field rows (was a 🕐 tab that never lit); no title, so the emoji set draws it
@@ -53755,6 +53792,7 @@ function logText(ev){
   { const w8 = en8LogText(ev, nm); if(w8) return w8; } // EN8 (2026-10-24): the resource skills, Pearls, Windfall, the bramble's mend
   { const w6 = en6LogText(ev, nm); if(w6) return w6; } // EN6 (2026-10-24): Hibernate, the season, – bramble
   { const g3 = sk3LogText(ev, nm); if(g3) return g3; } // package SK3 skills (2026-10-19)
+  { const t20 = tf20LogText(ev, nm); if(t20) return t20; } // TILES1-FIELDS20 (2026-12-14): the tile fields (before EQ's: a field's tiles log once, by its header)
   { const q = eqLogText(ev, nm); if(q) return q; } // package EQ: equipment on the slots, slot hazards (2026-10-19)
   { const q = eq2LogText(ev, nm); if(q) return q; } // package EQ2 (2026-10-24): breaks, Dive, Parasite, the Beak Strike
   { const f3 = field3LogText(ev, nm); if(f3) return f3; } // FIELD3 (2026-12-01): Funky Spores, Icefall
@@ -56450,6 +56488,7 @@ function fieldTickRowKey(ev, r){
   if(f === 'ashy') return 'ashyAfter';
   if(f === 'thunderHit') return 'thunderstorm';
   if(f === 'icefallHit') return 'icefall'; // FIELD3
+  if(f === 'stalactiteHit') return 'stalactites'; if(f === 'timberfallHit') return 'timberfall'; // TILES1-FIELDS20
   return f;
 }
 // A selfish boon at work (2026-10-24, package DF3): its Environment card straightens and shines (envCardsFire), and the unit it helped
@@ -57866,6 +57905,52 @@ function field3Vfx(ev){
     if(cards.length && !reducedMotion() && fxAtLeast('low') && window.FX && FX.A && FX.A.landslide) try{ FX.A.landslide(cards, {host: document.getElementById('battlefieldEl'), ice: true}); }catch(e){} return; }
   if(ev.field === 'icefallHit'){ const el = boardCardEl(ev.uid); if(rc && ev.dmg > 0) rc.hp = Math.max(0, (rc.hp||0) - ev.dmg); try{ updateCardHpDisplay(ev.uid); }catch(e){}
     if(el) try{ dnFloat(el, ev.dmg, {type:'cold', mods: ev.mods}); shakeEl(el); }catch(e){} }
+}
+// ==== TILES1-FIELDS20 (2026-12-14): the tile fields on the board (rules: the engine's fieldTilesTick, fieldEffects2Tick, frostTick). The tiles
+// themselves keep TILES1-CORE's marks and CD1's living looks; here a field's own moment: one log line, one look, its own SoundKit cue.
+const TF20_FIELDS = new Set(['gatorChannels', 'highBranches', 'mudFlats', 'stalactites', 'stalactiteHit', 'timberfall', 'timberfallHit', 'desertChill']);
+function tf20LogText(ev, nm){
+  if(!ev) return null;
+  if((ev.type === 'floorSet' || ev.type === 'floorEnd') && ev.field) return {cls:'', text:''}; // a field's tiles: its header line says it
+  if(ev.type !== 'fieldTick' || !TF20_FIELDS.has(ev.field)) return null; const n = (ev.cols || []).length;
+  switch(ev.field){
+    case 'gatorChannels': return {cls:'', text:TX('ui.tf20-log-gator', {n})};
+    case 'highBranches': return {cls:'', text:TX('ui.tf20-log-branches', {n})};
+    case 'mudFlats': return {cls:'', text:TX('ui.tf20-log-mud', {n})};
+    case 'stalactites': return {cls:'', text:TX(ev.clear ? 'ui.tf20-log-stalactite-clear' : 'ui.tf20-log-stalactite', {name: nm(ev.defId)})};
+    case 'stalactiteHit': return {cls:'', text:TX('ui.tf20-log-stalactite-hit', {name: nm(ev.defId), n: dnLogNum(ev.dmg, ev)})};
+    case 'timberfall': return {cls:'', text:TX('ui.tf20-log-timber')};
+    case 'timberfallHit': return {cls:'', text:TX('ui.tf20-log-timber-hit', {name: nm(ev.defId), n: dnLogNum(ev.dmg, ev)})};
+    case 'desertChill': return {cls:'', text:TX('ui.tf20-log-chill', {name: nm(ev.defId)})};
+  }
+  return null;
+}
+// a ring on each slot a field covers (both sides), staggered left to right: water for the channels, leaves for the branches; mud splats
+function tf20Rings(ev, color, mud){
+  if(!vfx7Draws()) return; const cols = ev.cols || [];
+  cols.forEach((sl, i)=> [1, 2].forEach(pid=>{ const u = tiles1UnitAt(pid, sl), el = w2CellEl(pid, sl) || (u && boardCardEl(u.uid)); if(!el) return;
+    if(mud){ if(!u) cd1MudSplat(el); return; } // a unit standing there splats with its own Wait (eqVfx)
+    vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.12, sp = vfx7Speed();
+      fx1206Node('fx1206-ring', x, y, [{transform:'scale(.3, .12)', opacity:0}, {transform:'scale(1, .38)', opacity:.9, offset:.25}, {transform:'scale(2.2, .8)', opacity:0}], 620/sp, (90*i + 40*(pid - 1))/sp).style.setProperty('--c', color); }); }));
+}
+function tf20Vfx(ev){
+  if(!ev || ev.type !== 'fieldTick' || !TF20_FIELDS.has(ev.field) || !matchState) return; const m = matchState, F = window.SkillFX, bf = document.getElementById('battlefieldEl');
+  const snd = k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} }, fx = ()=> !reducedMotion() && fxAtLeast('low');
+  const rc = ev.uid != null && m.replayCards ? m.replayCards[ev.uid] : null;
+  switch(ev.field){
+    case 'gatorChannels': snd('channelsRise'); if(fx()) tf20Rings(ev, '#3f9bd6'); return;
+    case 'highBranches': snd('branchRustle'); if(fx()) tf20Rings(ev, '#5f9a3c'); return;
+    case 'mudFlats': snd('mudSplat'); if(fx()) tf20Rings(ev, '#7a5230', true); return;
+    case 'stalactites': { snd('stalactiteDrop'); const el = boardCardEl(ev.uid); if(ev.clear){ if(el) try{ floatText(el, '🪽', 'quick'); }catch(e){} return; }
+      if(el && fx() && window.FX && FX.A && FX.A.landslide) try{ FX.A.landslide([el], {host:bf, spire:true}); }catch(e){} return; }
+    case 'timberfall': { snd('timberFall'); const els = (ev.uids || []).map(u=> boardCardEl(u)).filter(Boolean); [1, 2].forEach(pid=>{ if(!tiles1UnitAt(pid, ev.col)){ const c = w2CellEl(pid, ev.col); if(c) els.push(c); } });
+      if(els.length && fx() && window.FX && FX.A && FX.A.landslide) try{ FX.A.landslide(els, {host:bf, log:true}); }catch(e){}
+      if(bf && fx()){ bf.classList.remove('erupt-rumble'); void bf.offsetWidth; bf.classList.add('erupt-rumble'); setTimeout(()=> bf.classList.remove('erupt-rumble'), 700); } return; }
+    case 'stalactiteHit': case 'timberfallHit': { const el = boardCardEl(ev.uid); if(rc && ev.dmg > 0) rc.hp = Math.max(0, (rc.hp||0) - ev.dmg); try{ updateCardHpDisplay(ev.uid); }catch(e){}
+      if(el) try{ dnFloat(el, ev.dmg, {type:'physical', mods: ev.mods}); shakeEl(el); }catch(e){} return; }
+    case 'desertChill': { const el = boardCardEl(ev.uid); if(rc) rc.frozen = (rc.frozen||0) + 1; if(skillFxOnce('tf20chill' + (ev.round || ''))) snd('nightChill');
+      if(el && F && F.frostChill && fx()) try{ F.frostChill(el); }catch(e){} try{ updateCardStatusDisplay(ev.uid); }catch(e){} return; }
+  }
 }
 // ==== Package SK2 (2026-10-19): the board's side of the economy and structure skills (rules: the SK2 block in bramblewood-engine.js):
 // the Berry / scavenge / salvage chips, battle-log lines and floats. Every string is a TX key. A replay card (replayCardLike) carries no
@@ -59524,6 +59609,7 @@ function renderVfxForEvent(ev){
   try{ sk3Vfx(ev); }catch(e){} // package SK3 skills (2026-10-19)
   try{ giVfx(ev); }catch(e){} // package GI skills and fields (2026-10-19)
   try{ field3Vfx(ev); }catch(e){} // FIELD3 (2026-12-01): Funky Spores' warp and poison, Icefall
+  try{ tf20Vfx(ev); }catch(e){} // TILES1-FIELDS20 (2026-12-14): the tile fields' moments
   try{ sk1Vfx(ev); }catch(e){} // package SK1 skills (2026-10-19)
   try{ sknew1Vfx(ev); }catch(e){} // SKNEW1 (2026-12-12): Haste, Temper, Sharpen, Endurance, Hibernate's waking, a Dart's flight
   try{ sknew2Vfx(ev); }catch(e){} // SKNEW2 (2026-12-13): Sweep's call-out, Excavate's dig
