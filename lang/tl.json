@@ -5669,5 +5669,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "May sarili itong Alon. Parehong mga hanay sa bawat Kati, sa dalawang panig; lumulubog din ang yunit na naroon pagdating ng putik.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "{n} puwesto bawat panig ay Mataas na Lupa: +1 ang tira ng yunit doon at hindi ito nagmimintis sa ulap.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "Sa gabi, bawat round, isang random na yunit bawat panig ang nakakakuha ng freeze counter (+1 sa orasan nito).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Sa araw, nagpapahinga ito. Ligtas ang lumalaban sa lamig; tinatamaan din ng 1 ang mahina sa lamig."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Sa araw, nagpapahinga ito. Ligtas ang lumalaban sa lamig; tinatamaan din ng 1 ang mahina sa lamig.",
+ "Each turn, a random ally gains +{n} Health.": "Bawat turno, may +{n} Buhay ang isang random na kakampi.",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "Kapag Handa lang (hindi Naghihintay, hilo, nagyeyelo o tulog). Mananatili ito buong laban.",
+ "Weaponsmith": "Panday ng Sandata",
+ "Each turn, a random ally gains +{n} Attack.": "Bawat turno, may +{n} Atake ang isang random na kakampi.",
+ "Guard": "Bantay",
+ "Allies beside it have +{n} Armor and +{n} Health.": "May +{n} Baluti at +{n} Buhay ang mga kakampi sa tabi nito.",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Habang buhay ito. Kapag wala na, may natitira silang kahit 1 Buhay. Nagdaragdag ang dalawang Bantay.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Sa unang tama rito bawat laban, nagtatago ito at ang mga kakampi sa tabi sa Usok hanggang matapos ang susunod na round.",
+ "It never takes Attack below 1.": "Hindi nito ibinababa ang Atake sa ilalim ng 1.",
+ "Take N Attack from a chosen target for good, never below 1.": "Bawasan nang tuluyan ng N Atake ang napiling target, hindi bababa sa 1."
 }

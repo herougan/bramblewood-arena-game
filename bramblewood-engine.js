@@ -7179,17 +7179,20 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function trigsOf(def){
     const e = def && def.effects; if(!e) return []; const base = Array.isArray(e.triggers) ? e.triggers : [];
     const s3 = sk3Sig(e); // Package SK3 (2026-10-19): Spawner, Harbinger, Corpsefeeder, Warcry, Stench, Silence / Stymie / Exhaust / Petrify
-    if(!e.kinRally && !e.packHowl && !e.milling && !e.quarry && !e.smelter && !e.refining && !e.masonry && !e.disarm && !e.pickpocket /* SKAUD1 */ && !e.armourer /* ENG50 */ && !s3) return en8Trigs(e, bxTrigs(e, sk1Trigs(e, base)), def); // + Milling, Quarry, Smelter (2026-10-19, package SK2 / SK2b); + the SK1 keyword shorthands; + Archer (BX, 2026-10-21)
-    const m = giTrigMemo.get(e); if(m && m.base === base && m.kr === e.kinRally && m.ph === e.packHowl && m.ml === e.milling && m.qu === e.quarry && m.sm === econSig(e) && m.dz === (e.disarm || e.pickpocket) && m.ar === e.armourer && m.s3 === s3) return en8Trigs(e, bxTrigs(e, sk1Trigs(e, m.list)), def);
+    if(!e.kinRally && !e.packHowl && !e.milling && !e.quarry && !e.smelter && !e.refining && !e.masonry && !e.disarm && !e.pickpocket /* SKAUD1 */ && !e.armourer /* ENG50 */ && !e.weaponsmith /* BALDEC1 */ && !s3) return en8Trigs(e, bxTrigs(e, sk1Trigs(e, base)), def); // + Milling, Quarry, Smelter (2026-10-19, package SK2 / SK2b); + the SK1 keyword shorthands; + Archer (BX, 2026-10-21)
+    const m = giTrigMemo.get(e); if(m && m.base === base && m.kr === e.kinRally && m.ph === e.packHowl && m.ml === e.milling && m.qu === e.quarry && m.sm === econSig(e) && m.dz === (e.disarm || e.pickpocket) && m.ar === e.armourer && m.ws === e.weaponsmith && m.s3 === s3) return en8Trigs(e, bxTrigs(e, sk1Trigs(e, m.list)), def);
     const list = base.slice(); if(s3) sk3Trigs(e, list);
     if(e.kinRally){ const n = numN(e.kinRally, 1); list.push({on:'onAllyPlayed', do:'buff', who:'ally', sub:'subject', amount:n, amount2:n, filterKin:true, keyword:'kinRally'}); }
-    // Armourer N (ENG50, 2026-11-17, owner 11-17 23:36, REDESIGN3-1: "(When ready) Played allied cards come with +0/+N"): On Ally Played, Buff the
-    // played ally +0/+N. A reactive trigger, so only while it is Ready (not Waiting, Stunned, Frozen or Asleep), as the owner's "(When ready)".
-    if(e.armourer) list.push({on:'onAllyPlayed', do:'buff', who:'ally', sub:'subject', amount2:numN(e.armourer, 1), keyword:'armourer'});
+    // Armourer N / Weaponsmith N (BALDEC1, 2026-12-15, decision ARMOURER2-1, the owner's 12-14 23:12 rule: "Armourer: +N Health every turn to a
+    // random ally; Weaponsmith: +N Attack every turn to a random ally"): On Turn Start (Per Turn: only while Ready, as every such skill), Buff a
+    // random other ally +0/+N (Armourer) or +N/+0 (Weaponsmith) for good; no other ally, nothing. Weaponsmith is Armourer {stat: atk}
+    // (canonical/skill-params.json). Was ENG50's Armourer (11-17): On Ally Played, the played ally +0/+N.
+    if(e.armourer) list.push({on:'perTurn', do:'buff', who:'ally', sub:'random', amount2:numN(e.armourer, 1), keyword:'armourer'});
+    if(e.weaponsmith) list.push({on:'perTurn', do:'buff', who:'ally', sub:'random', amount:numN(e.weaponsmith, 1), keyword:'weaponsmith'});
     if(e.packHowl) list.push({on:'onAllyPlayed', do:'bleed', who:'enemy', sub:'subjectFacing', amount:numN(e.packHowl, 1), filterArchetype:'Wolf', keyword:'packHowl'});
     if(e.milling) list.push({on:'perTurn', do:'gain', resource:'lumber', amount:numN(e.milling, SK2.millingN), keyword:'milling'}); // Milling N (2026-10-19, package SK2): On Turn Start × Gain N Lumber
     sk2EconomyTrigs(e, list); // Quarry N, Smelter N (2026-10-19, SK2b): On Turn Start × Gain, with a price (t.pay)
-    giTrigMemo.set(e, {base, kr:e.kinRally, ph:e.packHowl, ml:e.milling, qu:e.quarry, sm:econSig(e), dz:(e.disarm || e.pickpocket), ar:e.armourer, s3, list}); return en8Trigs(e, bxTrigs(e, sk1Trigs(e, list)), def);
+    giTrigMemo.set(e, {base, kr:e.kinRally, ph:e.packHowl, ml:e.milling, qu:e.quarry, sm:econSig(e), dz:(e.disarm || e.pickpocket), ar:e.armourer, ws:e.weaponsmith, s3, list}); return en8Trigs(e, bxTrigs(e, sk1Trigs(e, list)), def);
   }
   // ==== EN8 (2026-10-24, owner 22:28 #2: "We need to build up our stonecutter, prospector, felling, salvage, scavenger, coppice, windfall,
   // driftwood skills! (default 1). Shellfish (new) can create 'Pearls' which can be used as stone OR wood."; decision LUM-1). The resource
@@ -7436,17 +7439,21 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       liveAll.forEach(c=>{ const want = Math.min(SK3_DEF.ampCap, amp.get(c) || 0); if((c._sk3Amp||0) !== want){ c._sk3Amp = want; sk3Apply(c); } });
       // 2026-10-21 (package BF6, owner 15:15: "War Banner: passive increase in attack while this unit is present"): War Banner is Attack
       // only now (+N/+0, the old passive Rally's aura); Herald keeps +N/+N.
+      // BALDEC1 (2026-12-15, decision ARMOURER2-1, the owner's rule: "Allies adjacent to it have +N armor and HP"): Guard N, an aura: the
+      // allies right beside it have +N Armor (read live with Shieldwall's, sk3ArmorOf0) and +N Health (here, with Herald's Health, moved as a
+      // difference: ENG20-5, losing it never kills) while it lives. Two Guards beside one ally add up.
+      const guardHp = new Map(); liveAll.forEach(g=>{ const e = fx(g); if(!e.guard) return; const n = numN(e.guard, 1); sk3Beside(pl, g).forEach(x=> guardHp.set(x, (guardHp.get(x)||0) + n)); });
       live.forEach(c=>{ const e = fx(c); const ban = bannerSum - (e.banner ? sk3N(e, 'banner') : 0); let her = 0;
         if(c.isLeader || c.gladiatorLeader || e.leader) live.forEach(h=>{ if(h !== c && fx(h).herald) her += sk3N(fx(h), 'herald'); });
-        const b = ban + her;
+        const b = ban + her, hpAura = her + (guardHp.get(c) || 0);
         const da = b - (c._sk3Atk || 0); if(da){ c.atk = Math.max(0, (c.atk||0) + da); c.baseAtk = Math.max(0, (c.baseAtk||0) + da); c._sk3Atk = b; }
-        const dh = her - (c._sk3Hp || 0); if(dh){ c.maxHp = Math.max(1, (c.maxHp||c.hp) + dh); c.hp = en20HpAfter(c.hp, c.maxHp, c._sk3Hp || 0, her); /* ENG20-5 */ c._sk3Hp = her; } });
+        const dh = hpAura - (c._sk3Hp || 0); if(dh){ c.maxHp = Math.max(1, (c.maxHp||c.hp) + dh); c.hp = en20HpAfter(c.hp, c.maxHp, c._sk3Hp || 0, hpAura); /* ENG20-5 */ c._sk3Hp = hpAura; } });
       // a unit that left an aura's reach above keeps nothing: the dead are skipped, and the next sync of a live one evens it out
     });
   }
   function sk3ArmorOf(c){ return sk3ArmorOf0(c) + ((c && c.kind !== 'hq' && c.tempered) || 0); } // + Tempered N (SKNEW1, 2026-12-12: Temper's token)
   function sk3ArmorOf0(c){ if(!c || c.kind === 'hq' || !curPlayers) return 0; const pid = pidOfLive(c); if(!pid) return 0; let n = 0;
-    sk3Beside(curPlayers[pid], c).forEach(x=>{ const e = effectsOf(x); if(e.shieldwall) n += sk3N(e, 'shieldwall'); }); return n; }
+    sk3Beside(curPlayers[pid], c).forEach(x=>{ const e = effectsOf(x); if(e.shieldwall) n += sk3N(e, 'shieldwall'); if(e.guard) n += numN(e.guard, 1); /* BALDEC1: Guard's Armor */ }); return n; }
   // Spotter: c's side has a live Spotter (pid given, or c's own side).
   function sk3SideSpots(pid){ const pl = curPlayers && curPlayers[pid]; return !!(pl && allBoardCards(pl).some(x=> sk3Live(x) && effectsOf(x).spotter)); }
   function sk3Spotted(att){ const pid = att ? pidOfLive(att) : 0; return !!pid && sk3SideSpots(pid); }
@@ -7809,14 +7816,19 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // ECHO1 (2026-12-12, owner's Maps 0-40 plan: Ink on Map 14, The Sea Grotto): the first hit it takes each fight (a swing, a shot or a skill that lands
   // and it lives; the same hits as Wilting), it squirts ink: it and the allies beside it get Smoke 1 (Smoke's own rule: enemy swings at them miss 1 in 2;
-  // Echolocation, True Strike and Exposed see through) until its side's next turn (no _smokeJustSet: the next upkeep clears it). A longer Smoke stays.
+  // Echolocation, True Strike and Exposed see through) through the end of the next round (BALDEC1, 2026-12-15, decision ECHO1-1 b: as Smoke
+  // Screen's and a Smoke Bomb's: Smoke 1 marked just-set, so the upkeep that ends this round keeps it and the next one clears it; was until its
+  // side's next turn). A longer Smoke stays as it is (not marked, so it is not lengthened).
   // Events: statusFx smokeScreen {ink: true}, one a unit (the app's Smoke Screen look and log).
   function inkOnHit(c, side, events){
     if(!c || !(c.hp > 0) || c.inkUsed || !effectsOf(c).ink) return; c.inkUsed = true;
     const pid = pidOfLive(c), pl = pid && curPlayers ? curPlayers[pid] : null;
-    [c].concat(pl ? besideOf(pl, c) : []).forEach(x=>{ x.smoke = Math.max(x.smoke||0, 1);
+    [c].concat(pl ? besideOf(pl, c) : []).forEach(x=>{ if(!((x.smoke||0) > 1)){ x.smoke = 1; x._smokeJustSet = true; }
       if(recordEvents && events) events.push({type:'statusFx', kind:'smokeScreen', ink:true, side, attDefId:c.defId, attUid:c.uid, targetSide:side, targetDefId:x.defId, targetUid:x.uid, amount:1, total:x.smoke}); });
   }
+  // BALDEC1 (2026-12-15, decision WEAKEN1-1 a): Weaken never takes Attack below 1 (two 0-Attack units facing each other never ended a fight:
+  // the card-matrix stalemates). A unit already at 0 stays at 0. Returns the Attack taken. The skill (on hit) and the action share it.
+  function weakenTake(c, n){ const k = Math.min(Math.max(0, n||0), Math.max(0, (c.atk||0) - 1)); if(k > 0){ c.atk -= k; c.baseAtk = Math.max(0, (c.baseAtk||0) - k); } return k; }
   // The melee on-hit skills of this batch (called once per landed swing, after Bludgeon).
   function w2OnHit(att, attDef, t, dmg, side, tSide, events, aStat){
     const e = (attDef && attDef.effects) || {};
@@ -7825,7 +7837,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // poisonOn) and needs damage through like it.
     if(t && t.hp > 0 && e.toxin && resistFactor(t.defId, 'poison', attDef) !== 0 && !immunityOf(t) /* ENG24 */){ const n = w2N(attDef, 'toxin'); t.toxin = (t.toxin||0) + n;
       if(recordEvents && events) events.push({type:'statusFx', kind:'toxin', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n, total:t.toxin}); }
-    if(t && t.hp > 0 && e.weaken){ const n = Math.min(w2N(attDef, 'weaken'), Math.max(0, t.atk||0)); if(n > 0){ t.atk -= n; t.baseAtk = Math.max(0, (t.baseAtk||0) - n);
+    if(t && t.hp > 0 && e.weaken){ const n = weakenTake(t, w2N(attDef, 'weaken')); if(n > 0){
       if(recordEvents && events) events.push({type:'statusFx', kind:'weaken', side, attDefId:att.defId, attUid:att.uid, targetSide:tSide, targetDefId:t.defId, targetUid:t.uid, amount:n}); } }
     // BIOME3 (2026-12-06, owner 21:56): Bulldoze no longer shoves (+N Wait on a Ready target, 2026-10-16); its swing ploughs on to the centre (resolveCombat).
     if(t && t.hp > 0 && e.tangle) tangleUnit(att, t, w2N(attDef, 'tangle'), side, tSide, events); // ENG9 (2026-10-26, G25): Tangled (was Bound)
@@ -9216,7 +9228,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // ENG50 (2026-11-17, owner 11-17 23:14, OWN-1117-2: "All need action forms too, e.g. Weaken 1 on Ally Spawn"): the token actions and Weaken.
         //   Rend N      N Vulnerable tokens on the target; the Rend N skill is On Hit: Rend N
         //   Enfeeble N  N Feeble tokens on the target; the Enfeeble N skill is On Hit: Enfeeble N
-        //   Weaken N    takes N Attack from the target for good (the Weaken skill's on-hit rule, as an action; never below 0)
+        //   Weaken N    takes N Attack from the target for good (the Weaken skill's on-hit rule, as an action; never below 1 since BALDEC1)
         // An enemy target dodges as for every status action (applyTargetedStatus); Resist / Immune Vulnerable or Feeble hold the tokens off.
         // Tokens add, up to 3 (addTokens, SKILLS3-9). sub 'around' (rendAround, SKILLS3-B): every unit beside it and the enemy facing it, no dodge (an area).
         case 'rend': case 'enfeeble': {
@@ -9247,7 +9259,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         case 'dart': sknew1Dart(players, sideOf, playerId, boardCard, t.kind || 'dart', numN(t.amount, SKNEW1.dartN[t.kind || 'dart'] || 1), stats, events); break; // SKNEW1 (2026-12-12)
         case 'weaken': {
           const who = t.who || 'enemy', sub = t.sub || (t.target==='all'?'all':t.target==='random'?'random':'adjacent'), wn = numN(t.amount, 1);
-          applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, wn, stats, events, mySide, 'weaken', c=>{ const n = Math.min(wn, Math.max(0, c.atk||0)); c.atk -= n; c.baseAtk = Math.max(0, (c.baseAtk||0) - n); });
+          applyTargetedStatus(players, sideOf, playerId, boardCard, who, sub, wn, stats, events, mySide, 'weaken', c=>{ weakenTake(c, wn); }); // BALDEC1: never below 1 Attack
           break;
         }
         // Grant {who} {what} (ENG50, 2026-11-17, owner OWN-1117-2: "Sturdy and Mighty only as card passives (granting them via Grant {})"): the
@@ -9684,10 +9696,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let v = 0;
     if(e.kinRally){ const n = numN(e.kinRally, 1); v += ai.hand.filter(h=> h.defId !== defId && sharesType(probe, {defId:h.defId})).length * n * 1.0; }
     if(e.packHowl){ const n = numN(e.packHowl, 1); v += ai.hand.filter(h=> isWolf(h.defId)).length * n * 0.8; }
-    // ENG50 (2026-11-17): Armourer N first, then the units it arms (+0/+N each, about half a point a Health point; 0 for every other card)
-    if(e.armourer) v += Math.min(3, ai.hand.filter(h=> h.defId !== defId && !(CARD_DEFS[h.defId] || {}).cardType).length) * numN(e.armourer, 1) * 0.5;
+    // BALDEC1 (2026-12-15, decision ARMOURER2-1, the owner's rule): Armourer N (+0/+N) and Weaponsmith N (+N/+0) arm a random ally each Ready
+    // turn: about 2 turns ahead counted, Health half a point, Attack a point; a quarter of it with no ally on the board yet. Guard N: the allies
+    // beside its slot get +N Armor and +N Health while it lives (counted for the allies standing now, up to 2). 0 for every other card.
+    // (Was ENG50's Armourer: the units played after it, +0/+N each, and a Ready Armourer arming this card as it arrives.)
+    { const arm = (e.armourer ? numN(e.armourer, 1) * 0.5 : 0) + (e.weaponsmith ? numN(e.weaponsmith, 1) : 0); if(arm) v += arm * 2 * (mine.length ? 1 : 0.25); }
+    if(e.guard) v += Math.min(2, mine.length) * numN(e.guard, 1) * 0.75;
     mine.forEach(c=>{ const ce = effectsOf(c); if(!ready(c)) return;
-      if(ce.armourer) v += numN(ce.armourer, 1) * 0.5; // ENG50: a Ready Armourer arms this one as it arrives
       if(ce.kinRally && sharesType(c, probe)) v += numN(ce.kinRally, 1) * 1.5;
       if(ce.packHowl && isWolf(defId)) v += numN(ce.packHowl, 1); });
     if(e.proliferate) v += Math.min(numN(e.proliferate, 1), foes.filter(c=> c.poison > 0).length) * 0.75;

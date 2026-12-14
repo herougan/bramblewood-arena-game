@@ -5671,5 +5671,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "இது தன் சொந்த அலையைக் கொண்டுவரும். ஒவ்வொரு இறக்கத்திலும் அதே நிரல்கள், இரு பக்கங்களிலும்; சேறு வரும்போது அங்கே நிற்கும் அலகும் மூழ்கும்.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "ஒரு பக்கத்திற்கு {n} இடங்கள் மேட்டு நிலம்: அங்குள்ள அலகின் எய்தல் 1 அதிகம், பனிமூட்டத்தில் தவறாது.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "இரவில், ஒவ்வொரு சுற்றும் ஒரு பக்கத்திற்கு ஒரு சீரற்ற அலகு உறைவுக் குறி பெறும் (அதன் கடிகாரத்தில் +1).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "பகலில் ஓய்வெடுக்கும். குளிரைத் தாங்கும் அலகுகள் தப்பும்; குளிருக்குப் பலவீனமானவற்றுக்கு 1 சேதமும்."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "பகலில் ஓய்வெடுக்கும். குளிரைத் தாங்கும் அலகுகள் தப்பும்; குளிருக்குப் பலவீனமானவற்றுக்கு 1 சேதமும்.",
+ "Each turn, a random ally gains +{n} Health.": "ஒவ்வொரு முறையும், ஒரு சீரற்ற கூட்டாளி +{n} உயிர் பெறும்.",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "தயாராக இருக்கும்போது மட்டும் (காத்திருப்பு, மயக்கம், உறைவு, உறக்கம் இல்லாதபோது). பெற்றது சண்டை முழுவதும் இருக்கும்.",
+ "Weaponsmith": "ஆயுதக் கொல்லர்",
+ "Each turn, a random ally gains +{n} Attack.": "ஒவ்வொரு முறையும், ஒரு சீரற்ற கூட்டாளி +{n} தாக்குதல் பெறும்.",
+ "Guard": "காவல்",
+ "Allies beside it have +{n} Armor and +{n} Health.": "அருகிலுள்ள கூட்டாளிகளுக்கு +{n} கவசம், +{n} உயிர்.",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "இது உயிருடன் இருக்கும் வரை. இது போனதும், அவற்றுக்கு குறைந்தது 1 உயிர் இருக்கும். இரண்டு காவல்கள் கூடும்.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "ஒவ்வொரு சண்டையிலும் முதலில் தாக்கப்படும்போது, இதுவும் அருகிலுள்ள கூட்டாளிகளும் அடுத்த சுற்றின் முடிவு வரை புகையில் மறையும்.",
+ "It never takes Attack below 1.": "இது தாக்குதலை 1-க்குக் கீழே குறைக்காது.",
+ "Take N Attack from a chosen target for good, never below 1.": "தேர்ந்த இலக்கிடமிருந்து N தாக்குதலை நிரந்தரமாக எடு, 1-க்குக் கீழே அல்ல."
 }

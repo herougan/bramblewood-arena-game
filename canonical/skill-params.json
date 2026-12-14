@@ -26,7 +26,7 @@
   "sees": "what it senses through: dark = darkness only (Darksight); default also Blind, Fog, Shadow",
   "hold": "how it holds: full = the target does nothing (Constrict); bind = Bound only, no squeeze (Tangleweed)",
   "shots": "true = its shots act twice too (Double Time)",
-  "stat": "the stat it grows: hp = Health (Spoils)",
+  "stat": "the stat it grows: hp = Health (Spoils); atk = Attack (Weaponsmith)",
   "range": "how far it counts allies: 2 = within 2 slots (Sociable); default adjacent",
   "type": "the shot's damage type: fire, ice, acid, poison, shock (default: a plain arrow, physical)",
   "form": "bolt = a bolt (Speed 1, before the rest swing); default an arrow (Speed 0, after the swings)",
@@ -1244,6 +1244,19 @@
    "stat": null,
    "ability": null,
    "about": "Momentum N. stat hp = Spoils (+0/+N on a creature kill). (ENG39, decision DES2-3)"
+  },
+  "armourer": {
+   "params": {},
+   "kinds": {
+    "stat": {
+     "atk": "weaponsmith"
+    }
+   },
+   "default": "+0/+1 to a random ally every turn",
+   "number": 1,
+   "stat": null,
+   "ability": null,
+   "about": "Armourer N: every turn (while Ready) a random other ally gets +0/+N for good. stat atk = Weaponsmith (+N/+0). (BALDEC1 2026-12-15, the owner's rule, decision ARMOURER2-1)"
   },
   "felling": {
    "params": {},

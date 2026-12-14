@@ -5669,5 +5669,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "Il amène sa propre Marée. Les mêmes colonnes à chaque Reflux, des deux côtés ; une unité déjà là quand la boue arrive s'enlise aussi.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "{n} cases par camp en Hauteur : une unité là tire pour 1 de plus et ne rate jamais dans le brouillard.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "La nuit, chaque round, une unité au hasard par camp reçoit un marqueur de gel (+1 sur son horloge).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Le jour, il se repose. Les unités qui résistent au froid sont épargnées ; les unités faibles au froid subissent aussi 1."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Le jour, il se repose. Les unités qui résistent au froid sont épargnées ; les unités faibles au froid subissent aussi 1.",
+ "Each turn, a random ally gains +{n} Health.": "À chaque tour, un allié au hasard gagne +{n} de Santé.",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "Seulement si Prête (pas en Attente, étourdie, gelée ou endormie). Le gain reste tout le combat.",
+ "Weaponsmith": "Forgeron",
+ "Each turn, a random ally gains +{n} Attack.": "À chaque tour, un allié au hasard gagne +{n} d’Attaque.",
+ "Guard": "Garde",
+ "Allies beside it have +{n} Armor and +{n} Health.": "Ses alliés voisins ont +{n} d’Armure et +{n} de Santé.",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Tant qu’elle vit. Quand elle part, ils gardent au moins 1 de Santé. Deux Gardes s’additionnent.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Au premier coup reçu dans un combat, lui et ses alliés voisins se cachent dans la Fumée jusqu’à la fin du prochain tour.",
+ "It never takes Attack below 1.": "Il ne fait jamais descendre l’Attaque sous 1.",
+ "Take N Attack from a chosen target for good, never below 1.": "Retire N d’Attaque à une cible choisie, pour de bon, jamais sous 1."
 }

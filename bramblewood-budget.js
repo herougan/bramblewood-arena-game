@@ -34,7 +34,7 @@
 //     cap 1  f × ((2A + H) × m + S)       ≤ N
 //     cap 2  f × (A·H × m + S·|S|)        ≤ (N/3)²
 //   m = missMult (1.5) per half-miss skill, now on the stat terms only, not on S (was (2A + H + S) × m and (A·H + S·|S|) × m); f = fragileUse
-//   (0.7) for a Fragile card, else 1, on the whole left side of both caps, so a Fragile card gets more stats. It replaces BF5's fragileMult
+//   (0.7) for a Fragile card (BALDEC1 2026-12-15: Purblind only; Fragile is a measured negative skill now), else 1, on the whole left side of both caps, so a Fragile card gets more stats. It replaces BF5's fragileMult
 //   (N × 0.75), which shrank N, the opposite of the intent; nMultOf no longer reads Fragile. A quality priced by a multiplier costs 0 as a
 //   skill (canonical/skill-costs.json: Fragile, Blind, Evasive, Swift, Flying, Shadow at 0).
 //
@@ -369,7 +369,7 @@ function formulaParts(cfg){ const g = k=> num(cfg, k), t = (k, label)=> (g(k) ==
   // BF7 (2026-10-22): the half-miss m on the stat terms only; Fragile's f on the whole left side (capScores)
   return {cap1: `(${g('attackWeight')}A + H)×m + S ≤ N` /* BUDGET2 (2026-10-31) */, cap2: `A·H×m + S·|S| ≤ ${g('cap2Mult')}×(N/3)²` /* BF6 (owner 15:15); BF7 m on the stats only */, n: `N = ${pre}(Base + Level/${g('levelLinDiv')}) × (1 + Level/${g('levelDiv')})`, zero: `Level 0: ${pre}(Base − ${g('zeroPenalty')})`, scale: k, plain: g('plainBonus'), light: g('lightBonus'), fragile: g('fragileUse'),
     miss: `m = ${g('missMult')} per half-miss skill (Evasive, Swift, Shadow; Flying ${MISS_MULT_BY.flying}), on the stats only, not on S` /* BF7; BF10 Flying */,
-    fragileText: `Fragile, Purblind: both left sides × ${g('fragileUse')} (more stats for a card that takes double damage or swings blind)` /* BF7 */,
+    fragileText: `Purblind: both left sides × ${g('fragileUse')} (more stats for a card that swings blind); Fragile is a priced skill (BALDEC1)` /* BF7; BALDEC1 2026-12-15 */,
     context: `Context skills ({…}): ${CONTEXT_MULT} × S of the skills in their braces` /* CX2 */,
     shield: `H counts a unit's own Shield as ${g('shieldPerHealth')} Health a point` /* FIN2-c (2026-10-26) */,
     base: `Base = ${g('base')} + ${t('perRarity', 'Rarity')} + ${g('perWait')}×Wait + ${g('perWait2')}×Wait² + ${g('perLumber')}×Lumber + ${g('perLumber2')}×Lumber² + ${t('perRitual', 'Ritual')} + ${g('perMap')}×Map`}; }
@@ -433,8 +433,9 @@ const CANOPY_UPTIME = 0.4;
 // of single-target attacks of those kinds over the live cards on the map lists, each card weighted by the lists it is on
 // (tools/tut2_canopy_share_2026_10_30.js). 2026-12-01 (MAPORDER1-E): re-derived on the CARDMAP1 lists and SKILLVAR1 lines, 171 of 820 = 0.209 -> 0.21.
 // 2026-12-10 (RDTEST): re-derived on the redesign-1210 cards and lists, 176 of 888 = 0.198 -> 0.20.
+// 2026-12-15 (BALDEC1, decision SKMAP1-5 a): re-derived on the SKMAP1 lists, 221 of 1043 = 0.212 -> 0.21 (no re-measure, as on 10-30).
 // cfg.canopyShare overrides it.
-const CANOPY_SHARE = 0.20;
+const CANOPY_SHARE = 0.21;
 function canopyMultOf(e, cfg){ if(!e || !e.canopyCover || e.evasive || e.flying) return 1; const sh = cfg && cfg.canopyShare != null ? +cfg.canopyShare : CANOPY_SHARE; return 1 + (missMultFor('evasive', cfg) - 1) * CANOPY_UPTIME * sh; } // TUT2: x CANOPY_SHARE
 // Slow (2026-10-30, package TUT2, owner ENG13-2: "maybe just sloth titan, old-growth tortoise and garden snail ... The price should be *0.85
 // instead. So it has more budget!"): a multiplier on the card's skill cost, not a flat price (ENG13 priced it -0.8): a Slow card's other
@@ -450,7 +451,10 @@ function missMultOf(effects, cfg){ const e = XP(effects) || {}; let x = 1; /* EN
 const SKITTER_UPTIME = 0.56, SKITTER_MISS_MULT = 1.1;
 // BF7 (2026-10-22, owner: "things that must be less than N have a x0.7 multiplier!"): f, fragileUse (0.7) for a Fragile card, else 1.
 // BF8 (2026-10-22, owner: "Purblind will be 0.7x"): a Purblind card (blind itself) takes the same f; Fragile and Purblind together multiply.
-function fragileUseOf(effects, cfg){ const e = effects || {}, f = num(cfg, 'fragileUse'); let x = 1; if(e.fragile) x *= f; if(e.purblind) x *= f; return x; }
+// BALDEC1 (2026-12-15, decision TILES1-6 a, Claude's call under the owner's 12-14 22:14 balance delegation): Fragile no longer takes f; it is
+// priced as a measured skill (a negative S in canonical/skill-costs.json, "fragile"), as Injured is. f (fragileUse) is Purblind's alone now
+// (owner BF8). No card carries either today, so no card moved.
+function fragileUseOf(effects, cfg){ const e = effects || {}, f = num(cfg, 'fragileUse'); let x = 1; if(e.purblind) x *= f; return x; }
 // The two caps' left sides (BF7, 2026-10-22), the one copy every check calls (tools/skill_costs.js budget, the game's sbCheck, the hub):
 // {m, f, x1: f × ((2A + H) × m + S), x2: f × (A·H × m + S·|S|)}; cap 1 is x1 ≤ N, cap 2 x2 ≤ (N/3)². A is the Attack that counts (an
 // Archer's is 0, the caller's rule). opts.m / opts.f stand in for the card's own (a caller that knows only the multiplier).

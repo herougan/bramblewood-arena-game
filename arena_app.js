@@ -2211,19 +2211,24 @@ PASSIVE_DEFS.push(
 Object.assign(SKILL_ICON, {sleepPowder:'😴', poisonPowder:'🍄'}); // none shared with another skill
 // ==== ENG50 (2026-11-17, owner 11-17 23:14 / 23:36, decisions OWN-1117-2 and REDESIGN3-1; rules in bramblewood-engine.js (ENG50), prices in
 // canonical/skill-costs.json): Paralysis Powder N (the third powder: Stun N), Rend N (Vulnerable tokens: takes x2), Enfeeble N (Feeble tokens:
-// deals x0.5), Armourer N (while Ready, each ally you play comes in +0/+N); the actions Rend, Enfeeble, Weaken and Grant {who} {what}.
+// deals x0.5), Armourer N (while Ready, each ally you play comes in +0/+N; BALDEC1 2026-12-15: +N Health to a random ally every turn); the actions Rend, Enfeeble, Weaken and Grant {who} {what}.
 // Rend and Enfeeble are not featured on Maps 0-20.
 PASSIVE_DEFS.push(
   {key:'paralysisPowder', category:'evergreen', label:TX('ui.skn-paralysis-powder'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-paralysis-powder', {n: numOr(v, 1)})},
   {key:'rend', category:'evergreen', label:TX('ui.skn-rend'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-rend', {n: numOr(v, 1)}), codexNote:TX('ui.sk-rend-codex')},
   {key:'enfeeble', category:'evergreen', label:TX('ui.skn-enfeeble'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-enfeeble', {n: numOr(v, 1)}), codexNote:TX('ui.sk-enfeeble-codex')},
-  {key:'armourer', category:'passive', label:TX('ui.skn-armourer'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-armourer', {n: numOr(v, 1)}), codexNote:TX('ui.sk-armourer-codex')});
+  {key:'armourer', category:'passive', label:TX('ui.skn-armourer'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-armourer', {n: numOr(v, 1)}), codexNote:TX('ui.sk-armourer-codex')},
+  // BALDEC1 (2026-12-15, decision ARMOURER2-1, the owner's 12-14 23:12 rule): Armourer is +N Health to a random ally every turn (was: allies you
+  // play come in +0/+N); Weaponsmith (Armourer {stat: atk}) +N Attack the same way; Guard N, an aura: the allies beside it have +N Armor and +N Health.
+  {key:'weaponsmith', category:'passive', label:TX('ui.skn-weaponsmith'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-weaponsmith', {n: numOr(v, 1)}), codexNote:TX('ui.sk-armourer-codex')},
+  {key:'guard', category:'passive', label:TX('ui.skn-guard'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-guard', {n: numOr(v, 1)}), codexNote:TX('ui.sk-guard-codex')});
 ACTION_DEFS.push(
   {key:'rend', label:TX('ui.act-rend'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-rend-desc')},
   {key:'enfeeble', label:TX('ui.act-enfeeble'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-enfeeble-desc')},
   {key:'weaken', label:TX('ui.act-weaken'), fields:['amount','who','sub','targets'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-weaken-desc')},
   {key:'grant', label:TX('ui.act-grant'), fields:['grantSkill','who','sub','targets'], whoOptions:['ally','self','kin'], subOptions:['adjacent','random','furthest','all'], desc:TX('ui.act-grant-desc')});
-Object.assign(SKILL_ICON, {paralysisPowder:'⚡', rend:'💔', enfeeble:'🪶', armourer:'⚒️'});
+Object.assign(SKILL_ICON, {paralysisPowder:'⚡', rend:'💔', enfeeble:'🪶', armourer:'⚒️', weaponsmith:'🛠️', guard:'⛑️' /* BALDEC1 */});
+sk1Patch(PASSIVE_DEFS, 'weaken', {codexNote:TX('ui.sk-weaken-codex')}); // BALDEC1 (2026-12-15, decision WEAKEN1-1 a): never below 1 Attack
 // ==== FOCUS2 (2026-11-20, owner 00:39: "regarding our 2x and halvers (4 skills total) - we need 4 skills to apply them"; rules in bramblewood-engine.js
 // (FOCUS2), prices in canonical/skill-costs.json): Harden N / Embolden N (On Hit since SKILLS3-10: an ally beside it gets N Sturdy / Mighty tokens), the
 // Harden / Embolden actions; Enfeeble N's Feeble. Tokens: one off each round, new ones add up to 3 (SKILLS3-9, 2026-11-27).
@@ -11308,6 +11313,7 @@ function skillBookKeys(){
   list.forEach(p=>{ const f = first.get(p.label); if(!f){ const o = {key:p.key}; first.set(p.label, o); kept.push(o); return; } if(/Grant$/.test(f.key) && !/Grant$/.test(p.key)) f.key = p.key; });
   const keys = kept.map(o=> o.key); skillKeysMemo = {sig, keys}; return keys;
 }
+// 2026-12-15 (BALDEC1, decision ARMOURER2-1): Mentor left the list: built as the owner's Guard / Armourer / Weaponsmith.
 // 2026-12-09 (package SKILLLIST2, owner 21:30): the SKILLGAP1 picks. 2026-12-09 (package CODEXSK1, owner 23:27/23:30): skills planned but on no card; Codex-only (never seen counts, deck building, the editor or the engine). Add a name here + one TX line `ui.codexsk1-<id>`. fav = owner favourite, tbc = effect still open (+ its note key).
 const PLANNED_SKILLS = [
   {id:'symbiosis', name:'Symbiosis {Type}', fav:1}, {id:'sentinel', name:'Sentinel', fav:1}, /* ECHO1 (2026-12-12): Ink and Echolocation are built (keys ink, sonar) */
@@ -11317,7 +11323,7 @@ const PLANNED_SKILLS = [
   {id:'fightorflight', name:'Fight or Flight – {A} or {B}'}, {id:'sniffout', name:'Sniff Out N'},
   {id:'shoo', name:'Shoo'}, // bounce: the owner checks it doesn't feel like Exile (SKILLGAP1 picks 12-09)
   {id:'burrowback', name:'Burrow Back'}, {id:'burrs', name:'Burrs N'}, {id:'trailblaze', name:'Trailblaze N'}, {id:'magpie', name:'Magpie'}, /* SKNEW1 (2026-12-12): Gorge is built (key gorge) */
-  {id:'mentor', name:'Mentor N – Guard / Fang'}, {id:'hush', name:'Hush'}, {id:'cleankill', name:'Clean Kill'}, {id:'muffle', name:'Muffle'}
+  {id:'hush', name:'Hush'}, {id:'cleankill', name:'Clean Kill'}, {id:'muffle', name:'Muffle'}
 ];
 function plannedSkillEntries(){
   return PLANNED_SKILLS.slice().sort((a, b)=> a.name.localeCompare(b.name)).map(p=>{ const txt = p.tbc ? TX('ui.codexsk1-tbc') + ' ' + TX('ui.codexsk1-' + p.tbc) : TX('ui.codexsk1-' + p.id);
@@ -38053,7 +38059,7 @@ function sbSkillCost(effects, cfg){
 }
 // The ×1.5 per half-miss skill the card has (they stack in the engine, so they stack here). Since 2026-10-22 (BF7) it multiplies the stat terms only (sbCheck).
 function sbMissMult(d, cfg){ const e = (d && d.effects) || {}, m = cfg.missMult == null ? 1.5 : cfg.missMult; const by = (typeof BramblewoodBudget !== 'undefined' && BramblewoodBudget.MISS_MULT_BY) || {}; let x = 1; (cfg.halfMiss || SB_HALF_MISS).forEach(k=>{ if(e[k]) x *= (by[k] != null ? by[k] : m); }); return x; } // 2026-10-23 (BF10): per-skill multipliers (Flying x1.4) from the budget helper
-// 2026-10-22 (package BF7, owner: "things that must be less than N have a x0.7 multiplier!"): Fragile's f (fragileUse, 0.7) on both caps' left sides, else 1
+// 2026-10-22 (package BF7, owner: "things that must be less than N have a x0.7 multiplier!"): Fragile's f (fragileUse, 0.7) on both caps' left sides, else 1 (2026-12-15 BALDEC1: Purblind's only; Fragile is a priced skill)
 function sbFragileUse(d, cfg){ const g = cfg && cfg.fragileUse != null ? cfg.fragileUse : SB_V3_DEFAULTS.fragileUse; return BramblewoodBudget.fragileUseOf((d && d.effects) || {}, {fragileUse: g}); }
 function sbRarityRank(k){ const ladder = RARITY_DEFS.filter(r=> !r.as).map(r=> r.key), d = RARITY_DEFS.find(r=> r.key === k); return Math.max(0, ladder.indexOf(d && d.as ? d.as : (k || 'common'))); }
 // N for a card at a level (v3, 2026-10-17).
@@ -38096,7 +38102,7 @@ function sbFormulaText(cfg){ const g = k=> cfg[k] == null ? SB_V3_DEFAULTS[k] : 
 // 2026-10-21 (BF5, owner): the card's N multiplier, one line when it isn't 1: no abilities x plainBonus, only light ones x lightBonus; Fragile (BF7, 2026-10-22) is no longer one: its x0.7 is on the caps (sbFragileUse)
 function sbNMultLine(d, warnOnly){ const B = BramblewoodBudget, cfg = Object.assign({}, SB_V3_DEFAULTS, (typeof sbLoad === 'function' ? sbLoad() : {})), e = (d && d.effects) || {}, a = B.abilitiesOf(e), g = k=> cfg[k] == null ? SB_V3_DEFAULTS[k] : cfg[k], out = [];
   if(!a.length) out.push(TX('ui.budget-nmult-plain', {k: g('plainBonus')})); else if(a.every(x=> B.LIGHT.includes(x))) out.push(TX('ui.budget-nmult-light', {k: g('lightBonus')}));
-  if(a.includes('fragile')) out.push(TX('ui.budget-nmult-fragile', {k: g('fragileUse')})); // 2026-10-22 (BF7): Fragile is x0.7 on both caps' left sides now, not N x fragileMult; the TX words were reworded by RW
+  // 2026-12-15 (BALDEC1, TILES1-6 a): Fragile is a priced (negative) skill now, not x fragileUse on the caps, so its line is gone (was BF7's x0.7 line)
   // 2026-10-21 (package TR, owner HB2-1): the two-skill rule's count, where it is over two (plain Flying, Tide, Diurnal, Nocturnal don't count; several count 1)
   const n2 = B.skillCountOf ? B.skillCountOf(e) : a.length, warn = n2 > 2 ? `<small style="color:var(--danger, #c0392b); display:block">${escapeHtml(TX('ui.budget-two-skills', {n: n2}))}</small>` : '';
   return (out.length && !warnOnly ? `<small style="color:var(--ink-muted); display:block">${escapeHtml(out.join(' '))}</small>` : '') + warn; } // UI19 (2026-11-04): warnOnly = the editor keeps the two-skill warning, not the explanation
@@ -58819,7 +58825,7 @@ const FX1206 = {
   excavate: {sk:['unearth', 'excavate'], c:'#e2cf9f', cue:'fossilDig', at:0}, // SKNEW2 (2026-12-13): the Fossils rising are Unearth's now (MAPORDER1-E's Excavate)
   skyfall:  {sk:['skyfall', '.ab-trig'], c:'#d9c7a8', cue:'skyWhistle', at:0},
   kinRally: {sk:['kinRally'], c:'#ffd27a', cue:'kinHorn', at:280},
-  armourer: {sk:['armourer'], c:'#d6e6f2', cue:'armourTing', at:280},
+  armourer: {sk:['armourer', 'weaponsmith'], c:'#d6e6f2', cue:'armourTing', at:280}, // BALDEC1 (2026-12-15): + Weaponsmith (its Attack the same glint)
   grant:    {sk:['.ab-trig'], c:'#ffc1ea', cue:'grantChime', at:280},
   darkness: {sk:['inherentDarkness'], c:'#b98cff', cue:'darkTick', at:400},
   coreEvil: {sk:['coreEvil'], c:'#b98cff', cue:'darkTick', at:0},
@@ -58930,8 +58936,10 @@ function fx1206Vfx(ev){
     if(fx1206Draws()){ const tag = m.pendingBolt = {uid:ev.attUid, element:'skyfall'}; Promise.resolve().then(()=>{ if(m.pendingBolt === tag) m.pendingBolt = null; }); } }
   else if(T === 'equipLaid' && ev.forged && ev.byUid != null) kind = 'forge';
   else if(T === 'spawn' && ev.kind === 'revive' && ev.fossil) kind = 'excavate';
-  else if(T === 'namedBuff' && ev.attUid != null && ev.targetUid != null && String(ev.attUid) !== String(ev.targetUid) && s.ally === String(ev.attUid)){ const f = fx(ev.attDefId);
-    if(f.kinRally && ev.amount > 0 && ev.amount === ev.amount2) kind = 'kinRally'; else if(f.armourer && !(ev.amount > 0) && ev.amount2 > 0) kind = 'armourer'; }
+  else if(T === 'namedBuff' && ev.attUid != null && ev.targetUid != null && String(ev.attUid) !== String(ev.targetUid)){ const f = fx(ev.attDefId);
+    if(s.ally === String(ev.attUid) && f.kinRally && ev.amount > 0 && ev.amount === ev.amount2) kind = 'kinRally';
+    // BALDEC1 (2026-12-15): Armourer (+0/+N) and Weaponsmith (+N/+0) arm a random ally on their turn (no play sets them off now): the spark runs to the ally
+    else if((f.armourer && !(ev.amount > 0) && ev.amount2 > 0) || (f.weaponsmith && ev.amount > 0 && !(ev.amount2 > 0))) kind = 'armourer'; }
   else if(T === 'statusFx' && ev.kind === 'grant' && ev.attUid != null && ev.targetUid != null && String(ev.attUid) !== String(ev.targetUid)) kind = 'grant';
   else if(T === 'devilry' && ev.pitch && fx(ev.defId).coreEvil) kind = 'coreEvil';
   else if(T === 'devilry' && !ev.pitch && ev.uid != null && fx(ev.defId).inherentDarkness && Number(ev.amount) === n1(fx(ev.defId).inherentDarkness)) kind = 'darkness';
@@ -58939,7 +58947,7 @@ function fx1206Vfx(ev){
   else if(T === 'climb' && ev.uid != null){ const seen = s.climb || (s.climb = new Set()), ck = ev.uid + ':' + m.round; if(seen.has(ck)) return; seen.add(ck); kind = 'climb'; } // FX1207: once a unit a round (a volcano round can pass it by three times)
   if(!kind) return;
   FX1206_SEEN.add(ev); if(fxLevel() === 'none' || document.hidden) return;
-  const k = FX1206[kind], sp = Math.max(1, m.speedMult || 1), rm = reducedMotion(), o = {level:fxLevel(), speed:sp, toAlly: kind === 'grant' && s.ally !== String(ev.attUid)};
+  const k = FX1206[kind], sp = Math.max(1, m.speedMult || 1), rm = reducedMotion(), o = {level:fxLevel(), speed:sp, toAlly: (kind === 'grant' && s.ally !== String(ev.attUid)) || kind === 'armourer' /* BALDEC1 */};
   let cueAt = k.at/sp;
   if(kind === 'skyfall'){ o.impact = eighthHitAtMs(ev); cueAt = Math.max(0, o.impact - Math.max(160, Math.min(o.impact, 380/sp))); } // the whistle as the rock starts to fall
   fx1206Later(()=>{ if(matchState !== m) return; let a = null, b = null;

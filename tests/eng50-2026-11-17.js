@@ -113,7 +113,7 @@ ok(/"id": "ENG50-1"/.test(rd('docs/decisions.json')), 'decision ENG50-1 asks whe
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-hit4', 0); const ev = []; put(e, P, 1, 'e50-weakenAct', 0, ev);
   ok(t.atk === 2 && ev.some(x=> fxOf('weaken', t.uid)(x) && x.amount === 2), `On Spawn: Weaken 2 takes 2 Attack from the enemy facing it (${t.atk})`); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-hit4', 0); put(e, P, 1, 'e50-weakenAlly', -1); put(e, P, 1, 'e50-dummy', 1); ok(t.atk === 3, `Weaken 1 on Ally Played (the owner's example) (${t.atk})`); }
-{ const {e, P} = mk(); const t = put(e, P, 2, 'e50-swing', 0); const ev = []; put(e, P, 1, 'e50-weakenAct', 0, ev); ok(t.atk === 0, 'never below 0'); }
+{ const {e, P} = mk(); const t = put(e, P, 2, 'e50-swing', 0); const ev = []; put(e, P, 1, 'e50-weakenAct', 0, ev); ok(t.atk === 1, 'never below 1 (BALDEC1, WEAKEN1-1 a; was 0)'); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-dummy', 0); put(e, P, 1, 'e50-rendAct', 0); ok(t.vulnerable === 2, 'the Rend action: 2 Vulnerable tokens'); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-dummy', 0); put(e, P, 1, 'e50-enfAct', 0); ok(t.feeble === 2, 'the Enfeeble action: 2 Feeble tokens'); }
 { const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js');
@@ -142,13 +142,10 @@ ok(/"id": "ENG50-1"/.test(rd('docs/decisions.json')), 'decision ENG50-1 asks whe
   ok(h1 === 5 && h4 === 6 && h10 === 8, `Bulwark's Log Wall: 0/5 at Level 1, 0/6 at 4, 0/8 at 10 (${h1}, ${h4}, ${h10})`); }
 
 // ================= 8. Armourer N =================
+// 2026-12-15 (BALDEC1, decision ARMOURER2-1, the owner's rule): Armourer is +N Health to a random ally every turn while Ready (was: allies played come
+// in +0/+N); its rules and price are tested in tests/baldec1-2026-12-15.js. Here: a played ally no longer comes in armed.
 { const {e, P} = mk(); put(e, P, 1, 'e50-arm', -1); const ev = []; e.debugSpawnCard(P, so, 1, 'e50-swing', 'right', {}, ev); const c = newest(P[1]);
-  ok(c.maxHp === 502 && c.hp === 502 && ev.some(x=> x.type === 'namedBuff' && x.targetUid === c.uid && x.amount2 === 2), `Armourer 2: an ally played while it is Ready comes in +0/+2 (${c.maxHp})`); }
-{ const {e, P} = mk(); put(e, P, 1, 'e50-armWait', -1); e.debugSpawnCard(P, so, 1, 'e50-swing', 'right', {}, []); const c = newest(P[1]); ok(c.maxHp === 500, 'not while the Armourer is Waiting'); }
-{ const {e, P} = mk(); const a = put(e, P, 1, 'e50-arm', -1); a.stunned = 1; e.debugSpawnCard(P, so, 1, 'e50-swing', 'right', {}, []); ok(newest(P[1]).maxHp === 500, 'nor while it is Stunned'); }
-{ const {e, P} = mk(); put(e, P, 1, 'e50-arm', -2); put(e, P, 1, 'e50-spawner', 0); const tok = all(P[1]).find(c=> c.defId === 'e50-dummy'); ok(tok && tok.maxHp === 500, 'a summoned token is not a played card: no Health'); }
-{ const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), b = T.budget({id:'x', attack:1, health:3, effects:{armourer:2}, rarity:'common', level:1});
-  ok(!b.missing.length && b.S === 2.5, `Armourer priced as On Ally Played x Buff +0/+N: 1.25 a point (${b.S})`); }
+  ok(c.maxHp === 500 && !ev.some(x=> x.type === 'namedBuff'), `Armourer: a played ally comes in as it is (BALDEC1) (${c.maxHp})`); }
 
 // ================= 9. the Awash field reads Underwater Currents =================
 { const app = rd('arena_app.js'); ok(/awash:\s+\{icon:'〰️', name:'Underwater Currents'/.test(app), 'the Awash field\'s name on screen is Underwater Currents');

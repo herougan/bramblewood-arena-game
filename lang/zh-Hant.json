@@ -5669,5 +5669,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "它自帶潮汐。每次退潮都是同樣的列，兩方相同；泥沼出現時站在那裡的單位也會陷入。",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "每方 {n} 格為高地：此處單位射擊多 1 點，在霧中不會落空。",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "夜晚每回合，每方隨機一個單位獲得一個冰凍標記（時鐘 +1）。",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "白天它會停歇。抗寒單位不受影響；怕冷的單位還會受到 1 點傷害。"
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "白天它會停歇。抗寒單位不受影響；怕冷的單位還會受到 1 點傷害。",
+ "Each turn, a random ally gains +{n} Health.": "每回合，隨機一個友軍生命+{n}。",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "僅在就緒時（非等待、暈眩、冰凍或睡眠）。加成持續整場戰鬥。",
+ "Weaponsmith": "武器匠",
+ "Each turn, a random ally gains +{n} Attack.": "每回合，隨機一個友軍攻擊+{n}。",
+ "Guard": "守衛",
+ "Allies beside it have +{n} Armor and +{n} Health.": "身旁的友軍護甲+{n}、生命+{n}。",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "牠在場時生效。牠離場後，牠們至少保留1點生命。兩個守衛可疊加。",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "每場戰鬥第一次被擊中時，它和身旁的友軍躲進煙霧，持續到下一回合結束。",
+ "It never takes Attack below 1.": "攻擊永遠不會被降到1以下。",
+ "Take N Attack from a chosen target for good, never below 1.": "永久奪走所選目標N點攻擊，最低降到1。"
 }

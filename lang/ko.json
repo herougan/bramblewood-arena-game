@@ -5671,5 +5671,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "자체 물결이 함께 와요. 썰물마다 같은 열, 양쪽 모두. 진흙이 올 때 그곳에 있는 유닛도 빠져요.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "편마다 {n}칸이 고지대: 그곳 유닛은 사격 +1, 안개 속에서도 빗나가지 않아요.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "밤에는 매 라운드 편마다 무작위 유닛 하나가 빙결 카운터를 얻어요 (시계 +1).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "낮에는 쉬어요. 냉기 저항 유닛은 무사하고, 냉기에 약한 유닛은 1 피해도 받아요."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "낮에는 쉬어요. 냉기 저항 유닛은 무사하고, 냉기에 약한 유닛은 1 피해도 받아요.",
+ "Each turn, a random ally gains +{n} Health.": "매 턴, 무작위 아군 하나가 체력 +{n}을 얻어요.",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "준비된 때만 (대기·기절·빙결·수면 중엔 안 돼요). 얻은 건 전투 내내 남아요.",
+ "Weaponsmith": "무기장인",
+ "Each turn, a random ally gains +{n} Attack.": "매 턴, 무작위 아군 하나가 공격 +{n}을 얻어요.",
+ "Guard": "호위",
+ "Allies beside it have +{n} Armor and +{n} Health.": "옆의 아군은 방어구 +{n}, 체력 +{n}.",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "살아 있는 동안. 사라져도 체력은 1 이상 남아요. 호위 둘은 더해져요.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "매 전투 처음 맞으면, 자신과 옆의 아군이 다음 라운드가 끝날 때까지 연기 속에 숨어요.",
+ "It never takes Attack below 1.": "공격력을 1 아래로는 낮추지 않아요.",
+ "Take N Attack from a chosen target for good, never below 1.": "고른 대상의 공격력을 N 영구히 빼앗아요. 1 아래로는 안 돼요."
 }

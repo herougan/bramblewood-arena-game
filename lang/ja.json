@@ -5669,5 +5669,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "潮の満ち引きを伴う。引き潮ごとに同じ列、両側とも。泥が来たときそこにいるユニットも沈む。",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "各側{n}マスが高台：そこのユニットは射撃+1、霧でも外れない。",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "夜は毎ラウンド、各側ランダムな1体が凍結カウンターを得る（時計+1）。",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "昼は休む。寒さに耐性のあるユニットは無事、寒さに弱いユニットは1ダメージも受ける。"
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "昼は休む。寒さに耐性のあるユニットは無事、寒さに弱いユニットは1ダメージも受ける。",
+ "Each turn, a random ally gains +{n} Health.": "毎ターン、ランダムな味方1体の体力+{n}。",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "準備完了の時のみ（待機・スタン・凍結・睡眠中は無効）。上昇は戦闘中ずっと続く。",
+ "Weaponsmith": "武器職人",
+ "Each turn, a random ally gains +{n} Attack.": "毎ターン、ランダムな味方1体の攻撃+{n}。",
+ "Guard": "護衛",
+ "Allies beside it have +{n} Armor and +{n} Health.": "隣の味方はアーマー+{n}、体力+{n}。",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "これが生きている間。いなくなっても体力は1以上残る。護衛2体は重なる。",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "各戦闘で初めて攻撃を受けると、自身と隣の味方が次のラウンドの終わりまで煙に隠れる。",
+ "It never takes Attack below 1.": "攻撃を1未満には下げない。",
+ "Take N Attack from a chosen target for good, never below 1.": "選んだ対象の攻撃をN永続的に下げる（1未満にはならない）。"
 }

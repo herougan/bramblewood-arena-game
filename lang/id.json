@@ -5670,5 +5670,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "Ia membawa Pasang sendiri. Kolom yang sama tiap Surut, di kedua sisi; unit yang berdiri di sana saat lumpur datang ikut terbenam.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "{n} petak per sisi jadi Dataran Tinggi: unit di sana menembak +1 dan tak pernah meleset dalam kabut.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "Di malam hari, tiap ronde satu unit acak per sisi mendapat penanda beku (+1 pada jamnya).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Di siang hari ia diam. Unit yang tahan dingin selamat; unit yang lemah terhadap dingin juga terkena 1."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Di siang hari ia diam. Unit yang tahan dingin selamat; unit yang lemah terhadap dingin juga terkena 1.",
+ "Each turn, a random ally gains +{n} Health.": "Tiap giliran, satu sekutu acak mendapat +{n} Nyawa.",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "Hanya saat Siap (tidak Menunggu, pingsan, beku, atau tidur). Tambahannya bertahan sepanjang pertarungan.",
+ "Weaponsmith": "Pandai Senjata",
+ "Each turn, a random ally gains +{n} Attack.": "Tiap giliran, satu sekutu acak mendapat +{n} Serangan.",
+ "Guard": "Pengawal",
+ "Allies beside it have +{n} Armor and +{n} Health.": "Sekutu di sampingnya mendapat +{n} Zirah dan +{n} Nyawa.",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Selama ia hidup. Saat ia pergi, mereka tetap punya minimal 1 Nyawa. Dua Pengawal bertambah.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Saat pertama terkena tiap pertarungan, ia dan sekutu di sampingnya bersembunyi dalam Asap sampai akhir ronde berikutnya.",
+ "It never takes Attack below 1.": "Tidak pernah menurunkan Serangan di bawah 1.",
+ "Take N Attack from a chosen target for good, never below 1.": "Ambil N Serangan dari target pilihan untuk selamanya, tidak di bawah 1."
 }

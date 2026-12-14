@@ -5668,5 +5668,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "Es bringt seine eigene Flut. Bei jeder Ebbe dieselben Spalten, auf beiden Seiten; eine Einheit, die dort steht, wenn der Schlamm kommt, sinkt auch ein.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "{n} Plätze je Seite sind Anhöhe: Eine Einheit dort schießt für 1 mehr und verfehlt nie im Nebel.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "Nachts bekommt jede Runde eine zufällige Einheit je Seite einen Frostmarker (+1 auf ihrer Uhr).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Tagsüber ruht sie. Kälteresistente Einheiten bleiben verschont; kälteschwache erleiden auch 1."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Tagsüber ruht sie. Kälteresistente Einheiten bleiben verschont; kälteschwache erleiden auch 1.",
+ "Each turn, a random ally gains +{n} Health.": "Jeden Zug erhält ein zufälliger Verbündeter +{n} Leben.",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "Nur wenn bereit (nicht wartend, betäubt, gefroren oder schlafend). Der Bonus bleibt den ganzen Kampf.",
+ "Weaponsmith": "Waffenschmied",
+ "Each turn, a random ally gains +{n} Attack.": "Jeden Zug erhält ein zufälliger Verbündeter +{n} Angriff.",
+ "Guard": "Wache",
+ "Allies beside it have +{n} Armor and +{n} Health.": "Verbündete daneben haben +{n} Rüstung und +{n} Leben.",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Solange sie lebt. Fällt sie, behalten sie mindestens 1 Leben. Zwei Wachen zählen zusammen.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Beim ersten Treffer im Kampf verstecken es und die Verbündeten daneben sich bis zum Ende der nächsten Runde im Rauch.",
+ "It never takes Attack below 1.": "Es senkt den Angriff nie unter 1.",
+ "Take N Attack from a chosen target for good, never below 1.": "Nimmt einem gewählten Ziel dauerhaft N Angriff, nie unter 1."
 }

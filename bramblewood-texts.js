@@ -3758,8 +3758,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-enfeeble": "Its hits make the target Feeble (deals half) for {n} rounds.",
   "ui.sk-enfeeble-codex": "On Hit: Enfeeble N. Repeats add, up to 3 rounds. Feeble itself adds nothing more. Cleanse removes it.",
   "ui.skn-armourer": "Armourer",
-  "ui.sk-armourer": "While Ready, each ally you play comes in with +0/+{n}.",
-  "ui.sk-armourer-codex": "Not while Waiting, Stunned, Frozen or Asleep. Only cards you play, not summons.",
+  "ui.sk-armourer": "Each turn, a random ally gains +{n} Health.",
+  "ui.sk-armourer-codex": "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.",
   "ui.act-rend": "Rend",
   "ui.act-rend-desc": "Make a chosen target Vulnerable (takes double) for N rounds.",
   "ui.act-rend-text": "give {who} {n} Vulnerable",
@@ -3767,7 +3767,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.act-enfeeble-desc": "Make a chosen target Feeble (deals half) for N rounds.",
   "ui.act-enfeeble-text": "make {who} Feeble for {n} rounds",
   "ui.act-weaken": "Weaken",
-  "ui.act-weaken-desc": "Take N Attack from a chosen target for good.",
+  "ui.act-weaken-desc": "Take N Attack from a chosen target for good, never below 1.",
   "ui.act-weaken-text": "take {n} Attack from {who} for good",
   "ui.act-grant": "Grant",
   "ui.act-grant-desc": "Give a skill to itself, an ally or every ally for the rest of the fight.",
@@ -4342,7 +4342,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-echolocation": "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.",
   "ui.sk-echolocation-codex": "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.",
   "ui.skn-ink": "Ink",
-  "ui.sk-ink": "When first hit each fight, it and the allies beside it hide in Smoke until the next turn.",
+  "ui.sk-ink": "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.",
   "ui.sk-ink-codex": "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.",
   "ui.echo1-log-ink": "🦑 {name} is hidden in ink.",
   "ui.skn-wet": "Wet",
@@ -4441,7 +4441,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.tf20-log-stalactite-hit": "🪨 {name} takes {n} from the stalactite.",
   "ui.tf20-log-timber": "🌲 Timber! A redwood falls along a column; both slots turn to Rubble.",
   "ui.tf20-log-timber-hit": "🌲 {name} takes {n} from the falling redwood.",
-  "ui.tf20-log-chill": "🥶 The desert night bites: {name} gets a freeze counter."
+  "ui.tf20-log-chill": "🥶 The desert night bites: {name} gets a freeze counter.",
+  "ui.skn-weaponsmith": "Weaponsmith",
+  "ui.sk-weaponsmith": "Each turn, a random ally gains +{n} Attack.",
+  "ui.skn-guard": "Guard",
+  "ui.sk-guard": "Allies beside it have +{n} Armor and +{n} Health.",
+  "ui.sk-guard-codex": "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.",
+  "ui.sk-weaken-codex": "It never takes Attack below 1."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -5670,5 +5670,15 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "Porta la sua Marea. Le stesse colonne a ogni Riflusso, su entrambi i lati; anche un'unità già lì quando arriva il fango sprofonda.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "{n} spazi per parte sono Altura: un'unità lì tira per 1 in più e non manca mai nella nebbia.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "Di notte, ogni round un'unità a caso per parte riceve un segnalino di gelo (+1 sul suo orologio).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Di giorno riposa. Le unità che resistono al freddo sono risparmiate; quelle deboli al freddo subiscono anche 1."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "Di giorno riposa. Le unità che resistono al freddo sono risparmiate; quelle deboli al freddo subiscono anche 1.",
+ "Each turn, a random ally gains +{n} Health.": "Ogni turno, un alleato a caso ottiene +{n} Salute.",
+ "Only while Ready (not Waiting, Stunned, Frozen or Asleep). The gain stays all fight.": "Solo se Pronta (non in Attesa, stordita, congelata o addormentata). Il bonus dura tutto lo scontro.",
+ "Weaponsmith": "Fabbro",
+ "Each turn, a random ally gains +{n} Attack.": "Ogni turno, un alleato a caso ottiene +{n} Attacco.",
+ "Guard": "Guardia",
+ "Allies beside it have +{n} Armor and +{n} Health.": "Gli alleati accanto hanno +{n} Armatura e +{n} Salute.",
+ "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Finché vive. Quando se ne va, restano con almeno 1 Salute. Due Guardie si sommano.",
+ "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Al primo colpo subito in uno scontro, lui e gli alleati accanto si nascondono nel Fumo fino alla fine del prossimo round.",
+ "It never takes Attack below 1.": "Non porta mai l’Attacco sotto 1.",
+ "Take N Attack from a chosen target for good, never below 1.": "Toglie N di Attacco a un bersaglio scelto, per sempre, mai sotto 1."
 }
