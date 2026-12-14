@@ -1,501 +1,208 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-09). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-14). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
 
-**CONSIST1-1. The Thistle Baron leads Map 1's elite, but players get him on Map 21** · Decide · Balance · asked 2026-12-13
+**IMPROVE1-2. Where did you hear "4 horsemen of Claude"?** · Decide · Workflow · asked 2026-12-14
+- Your 15:09 ask names "the 4 horsemen of claude". No source was found; the best guess is skills, subagents, hooks and MCP, which AGENTTOOLS1 and HOOKS1 already cover. Only you know where the phrase came from.
+  - a) Tell me where (a link, a video or a name)
+  - b) Drop it; the guess is fine
+- **Default:** b
+
+**PIXELLAB-1. Top up PixelLab for the scene-art run? (a purchase: yours only)** · Decide · Art · asked 2026-12-14
+- The scene-art run (ARTRUN1) redraws about 120 pictures for 41 maps: floors, backgrounds, map art. PixelLab is spent; your free Gemini and ChatGPT limits give about 5 pictures a day, so Maps 0-20 floors take about two weeks and all 41 maps about six. Claude never buys; a top-up is yours alone.
+  - a) Stay on the free limits (floors for Maps 0-20 first)
+  - b) I top up PixelLab (Claude then uses it through your Chrome)
+- **Default:** a
+
+## Decided
+
+**SKSPREAD2-1. New skills: one in a map's first fight, the rest spread** · Decide · Skills · asked 2026-12-14 · decided a
+- SKSPREAD1 (12-07) spread a map's premiere skills over its first few fights, but Maps 1, 2 and 8 kept 3 in fight 1 for their showcase cards, so the first fight could show several tutorial messages.
+  - a) A map's first fight shows exactly 1 new skill; the rest appear in different later fights
+  - b) Keep SKSPREAD1's showcase exceptions
+- **Default:** a
+
+**SUBFAC1-1. Four or five subfactions?** · Decide · Cards · asked 2026-12-14 · decided a
+- Your Step 7 says 4 subfactions but lists 5 clans (Thieves' Guild, Kindlers, Lantern Athenaeum, Hollow Tithe, Dune Chorus); the skeleton has all 5.
+  - a) Five, as listed
+  - b) Four (say which goes)
+- **Default:** a
+
+**NATURE1-1. One-word names for three TBC skills; Islands** · Decide · Skills · asked 2026-12-14 · decided a
+- Your rule: no double-word skills. Renames proposed: Brood Parasite -> Cuckoo / Foist; Snap Trap -> Snap / Jaws; Tool Use -> Anvil / Tinker. Islands (a habitat) has no map slot on 0-40.
+  - a) Cuckoo, Snap, Anvil; Islands waits for Maps 41+
+  - b) Foist, Jaws, Tinker
+  - c) Other names
+- **Default:** a
+
+**CODEXDISC1-1. Shop cards: seen once the shop opens?** · Decide · UI · asked 2026-12-12 · decided a
+- Undiscovered skills read (?) everywhere. Open: do the cards in the shop's pool count as seen (their skills shown) once the shop opens?
+  - a) Yes, once the shop opens
+  - b) Only once the player owns one
+- **Default:** a
+
+**IMPORT1-1. Map decor spots (~spot rows) after the map moves** · Decide · Maps · asked 2026-12-13 · decided a
+- IMPORT1 re-keyed VFX7_MAPS by map id, but the ~spot: layout rows still sit under the old map numbers, so some spots show on the wrong map.
+  - a) Move each spot's row to its spot's new map
+  - b) Leave them
+- **Default:** a
+
+**CARDNEW2-1. Mad Hatterpillar and the Green Shield Bug as built?** · Decide · Cards · asked 2026-12-11 · decided a
+- Built: Mad Hatterpillar (Map 36, Helmet + Molting) and Green Shield Bug (Map 9, Shield + Guardian). Open: Hatterpillar earlier with Molting + Swarm instead of Helmet? Did you mean the existing Hawthorn Shieldbug (Map 8)?
+  - a) Keep both as built
+  - b) Hatterpillar earlier with Swarm
+  - c) Replace the Green Shield Bug with the Hawthorn Shieldbug
+- **Default:** a
+
+**SKPREM1-1. Your card designs use skills your Maps 0-40 table does not list** · Decide · Balance · asked 2026-12-14 · decided a
+- Kept on your cards (their maps still show them as To remove): Slow (Slow-worm, Grass Snake), Thanatosis (Grass Snake), Poison Barbs (Lion's Mane Jelly, Rootworm Colony, Pincushion Urchin), Rampart (Riverworks Bastion), Expose and Prepare (Owl Sentinel), Daunt (Golden Eagle), Chained (Chained Binturong), Inherent Darkness (Fruit-bat Familiar). On other cards they were swapped for table skills; Cull, Rend, Warning Colours, Detonate, Proliferate, Darksight, Invisible and Backstab now sit on no card.
+  - a) Add the ones you want to your table, on the first map that shows them
+  - b) Swap them on your cards too
+  - c) Keep them as exceptions
+- **Default:** a
+
+**SKPREM1-2. Cards everyone owns from the start carry later skills** · Decide · Balance · asked 2026-12-14 · decided a
+- Map 0 starters learn later skills at Level 1-2 (Duckling Diurnal, Earthworm Regenerate, Minnow and Duck Paddler Tide, Honey Bee Diurnal, Bee Knight Flying + Diurnal): kept under your rule that a starter's ability shows '?' until introduced. Bee Forager, Bee Sentry (Flying) and Beaver Lumberjack (Pierce) left Maps 1 / 4 for Maps 11 / 11 / 14, but they are Base cards every player already holds.
+  - a) Keep as is
+  - b) Make the three Base cards unlock on their new maps
+  - c) Remove the later skills from these cards
+- **Default:** a
+
+**SKPREM1-3. Lilypad Reach needs a card: which?** · Decide · Cards · asked 2026-12-14 · decided a
+- SKPREM1 moved cards with later skills off Map 4; its list has 9 cards and nothing as strong as the Sturgeon that left (fights 4-2, 4-3 stay too easy). Your rule: a card's skills are Map 4's premier skills (Delivery, Water Bolt, Wet) or earlier ones.
+  - a) Claude proposes 2-3 new pond cards within the rule for you to pick
+  - b) You name the animal
+- **Default:** a) Claude proposes 2-3 new pond cards within the rule for you to pick
+
+**IMPROVE1-1. Which coding-help ideas do we adopt?** · Decide · Workflow · asked 2026-12-14 · decided his own: open-source tools, no courses
+- Researched: free Anthropic Academy courses (you sign up yourself), a browser MCP for a local Claude Code on your Mac, two tools from awesome-claude-code, and a 15-minute daily routine for your free Gemini, ChatGPT and Grok in your signed-in Chrome (art drafts, second reviews of diffs, lookups). Claude never types keys or buys anything. Also: where did you hear "4 horsemen of Claude"?
+  - a) All five: Claude runs the daily routine in your Chrome when it is awake; you take the courses
+  - b) Only the daily free-quota routine
+  - c) Only the courses and tools, no routine
+  - d) None for now
+- **Default:** a) All five: Claude runs the daily routine in your Chrome when it is awake; you take the courses
+
+**QUICK-1. Quick or Swift in the Codex?** · Decide · Skills · asked 2026-12-12 · decided a
+- Quick was folded into Swift on 11-18 (SKAUD1), so the Codex skips Quick; Hasten still grants Quick in fights, and your 12-11 sheet lists Quick.
+  - a) Rename Swift to Quick (one skill, your name)
+  - b) Bring Quick back as its own skill
+  - c) Keep Swift; Hasten grants Swift
+- **Default:** a) Rename Swift to Quick (one skill, your name)
+
+**IMPROVE2-1. Keep the work queue in the repo, plus a morning check-in?** · Decide · Workflow · asked 2026-12-14 · decided b, with check-ins every 2 hours
+- Server restarts lose 'what was running' because briefs and the queue live outside the repo. Proposal: a queue file and the briefs in the repo (it is public on GitHub; briefs hold no secrets, but they show plans), a resume script, and a daily morning check-in that restarts stopped work. The check-in never merges, releases or writes live data.
+  - a) Queue and briefs in the repo + morning check-in
+  - b) Queue in the repo, briefs stay private + morning check-in
+  - c) Scripts only, no check-in
+  - d) Leave as is
+- **Default:** b) Queue in the repo, briefs stay private + morning check-in
+
+**IMPROVE1B-1. Add guard hooks and checks from open-source kits?** · Decide · Workflow · asked 2026-12-14 · decided a
+- We have no Claude Code hooks, so the hard rules rely on memory. Proposed, written by us: a guard hook (blocks hand edits to generated files, pushes outside a release, token reads, live Supabase writes), a syntax check after each JS edit, a skill-file check in the tests, a security-review skill for the package reviewer, and a fixed report format for agents.
+  - a) All five
+  - b) All but the guard hook (nothing that blocks Claude)
+  - c) None for now
+- **Default:** a) All five
+
+**ARTAUDIT1-1. Redo the floors and the weak map art?** · Decide · Art · asked 2026-12-14 · decided a
+- All 92 battle floors are eye-level scenes (they fit the background kind, not the floor). About 57 map pictures are noise textures or side views with a road across the middle. Proposal: the scene-art run (pilot approach) redraws floors top-down and map art near-isometric, Maps 0-20 first; today's floors become backgrounds. Art comes from your free Gemini and ChatGPT limits (about 5 a day) unless PixelLab is topped up by you.
+  - a) Yes: Maps 0-20 first, free limits only
+  - b) Yes, and you top up PixelLab for speed
+  - c) Floors only for now
+  - d) Not yet
+- **Default:** a) Yes: Maps 0-20 first, free limits only
+
+**ARTAUDIT1-2. Unused art: 30 board frames and 5 stray map pictures** · Decide · Art · asked 2026-12-14 · decided a
+- Only the Morel Hollow's board frame is in use; 30 more sit unused (two hold whole landscapes). 5 map pictures (mfr, mj1-mj4) are used by nothing, though they are among the best near-isometric ones.
+  - a) Keep them; use mfr and mj1-mj4 as style references for the map redo
+  - b) Remove the unused frames; keep the 5 maps as references
+  - c) Wire the frames into their maps again
+- **Default:** a) Keep them; use mfr and mj1-mj4 as style references for the map redo
+
+**PROFILE-1. Which profile cards take the map's art?** · Decide · UI · asked 2026-12-14 · decided a
+- Today the fight's opener puts the battlefield art behind both cards, yours and the rival's. You suggested only the enemy's.
+  - a) Only CPU rivals take the map's art; your card and a PvP player's show what that player chose
+  - b) Both sides take the map's art (as today)
+- **Default:** a) Only CPU rivals take the map's art; your card and a PvP player's show what that player chose
+
+**PROFILE-2. When can players edit their profile card?** · Decide · UI · asked 2026-12-14 · decided a
+- Two sizes: a large card (Profile page, editable) and a small one derived from it (fight opener, lists). Early on the game changes your card for you as you grow (faction joined, estate bought, ranks), each change also becoming an option.
+  - a) Locked until the estate (Map 11); the game updates it before then
+  - b) Locked until faction rank 2
+  - c) Editable from the start
+- **Default:** a) Locked until the estate (Map 11); the game updates it before then
+
+**PROFILE-3. A CPU rival's card: which picture of the map?** · Decide · Art · asked 2026-12-14 · decided a
+- Today it shows the battle floor (top-down ground), which reads oddly on a card. The map's background (eye level) or its map art (near-isometric) shows the place.
+  - a) A portrait crop of the map's background art
+  - b) The map art (near-isometric)
+  - c) A fourth picture per map made for cards
+- **Default:** a) A portrait crop of the map's background art
+
+**BALROAD1-1. Trench right part: ghosts overwhelm it too often** · Decide · Raids · asked 2026-12-14 · decided a
+- tests/trench.js fails: the right part is overwhelmed in 11 of its 30 test fights (limit 30%). PRICE2's three re-fits (Honey Bee, Mayfly Dancer, Paper Wasp) re-drew the ghost decks: 8 of 30 before. Over 300 fights it is 34% (left part 23%). Leaving unobtainable cards out of ghost decks raises it to 40-44%; no card fit explains it. Raising the right part's trench Health does: 1300 gives 25% (test 30%), 1350 16% (test 20%).
+  - a) Right part trench Health 1350
+  - b) 1300 (like the left part; the test sits on its limit)
+  - c) Leave the test failing while the trench is benched
+- **Default:** a
+
+**BALROAD1-2. Two road fights fields and card swaps cannot reach** · Decide · Road · asked 2026-12-14 · decided a
+- BALROAD2 moved fields inside each map's pool and swapped cards: 9-7 now 51.5% (target 60), 9-1 86% (90), 2-4 67.5% (60), 12-4 82.5% (75). Two stay beyond 20: 10-7 The Briar Queen 63.5% (40): every Map 10 field pair 70-80%, best list swap 55.5% on fresh seeds; 17-2 Hyena Chorus 62.5% (85): no free field (17-1 plays Windy), best swap +4.7 over four seed sets.
+  - a) New leaders or list cards: a stronger one for 10-7, a weaker one for 17-2; I re-measure
+  - b) Leave them
+- **Default:** a
+
+**PRICE2-2. Tiny cards are still strong at the budget floor** · Decide · Balance · asked 2026-12-13 · decided b
+- Tiny is worth 4.2 stat points on a free card (2.5 on a 1-Lumber one), so it is priced 4.17 now and both Tiny cards were trimmed to the budget floor: Paper Wasp 2/3 reads 78, Mayfly Dancer 1/4 reads 72 (uncommon band 45-68). All 8 copies go down on turn 1 because they cost nothing.
+  - a) Keep them (budget wins, conflict listed)
+  - b) Give each a Lumber cost of 1 (fewer at once; re-fit after)
+  - c) Re-rank both Rare (band 52-75)
+- **Default:** a
+
+**TILES1-13. Stalactites and Timberfall: how long their Rubble lasts** · Decide · Maps · asked 2026-12-14 · decided a
+- A falling stalactite (Map 9) or redwood (Map 12) leaves Rubble: that side can't play into the slot. Lasting all fight, it could wall a unit in for good (both slots beside it blocked), so the package uses 3 rounds, a Rockfall card's.
+  - a) 3 rounds (as built)
+  - b) All fight, like the fields' other tiles
+  - c) Another length (tell me)
+- **Default:** a) 3 rounds (as built)
+
+**CONSIST1-1. The Thistle Baron leads Map 1's elite, but players get him on Map 21** · Decide · Balance · asked 2026-12-13 · decided a
 - Every other Maps 0-40 fight now shows only cards a player can have by then (the other 124 late entries were made obtainable earlier or swapped). The Baron (Heroic, a Star Path card from Map 21) is 1-5's namesake from your flavour pass, so he was kept.
   - a) Keep him: a preview of a later card
   - b) Swap him for a Map 1 card and rename the fight
 - **Default:** a
 
-**CONSIST1-3. Anvilwhisker Otter: Scrap Yard reward, not the Wild Yak King's** · Decide · Balance · asked 2026-12-14
+**CONSIST1-3. Anvilwhisker Otter: Scrap Yard reward, not the Wild Yak King's** · Decide · Balance · asked 2026-12-14 · decided a
 - BAL12-6 a made the otter the Wild Yak King's (Map 39, 19-6) reward. Your Maps 0-40 table lists it earlier, on the Scrap Yard (Map 36) as a Salvage carrier, so CONSIST1 made it the Scrap Yard's 71-3 reward; the Land Iguana pays 19-6.
   - a) Keep: Scrap Yard reward
   - b) Back to 19-6, and off the Scrap Yard list
 - **Default:** a
 
-**CONSIST1-2. 3 skirmish rewards are also your pack picks** · Decide · Balance · asked 2026-12-13
+**CONSIST1-2. 3 skirmish rewards are also your pack picks** · Decide · Balance · asked 2026-12-13 · decided a
 - Boar Rampager (Map 34 fight 28-6), Red-tailed Hawk (Map 11, 25-7) and Muntjac (Map 47, 35-2) are first-clear rewards and in your pack extras (Packs 2 / 2 / 1). Your rule: a skirmish reward is never a pack card.
   - a) Pack cards only: their fights pay another card of the map
   - b) Rewards only: out of the packs
 - **Default:** a
 
-**PRICE1-1. 8 of your fliers are over budget at Flying x1.38** · Decide · Balance · asked 2026-12-13
+**PRICE1-1. 8 of your fliers are over budget at Flying x1.38** · Decide · Balance · asked 2026-12-13 · decided a
 - Flying's home-map measure raised its price (x1.19 -> 1.38); 87 cards were re-fit. Your cards were not touched: Owl Sentinel 113%, Bee Forager 107%, Hawk Arrowkeeper 106%, Ford Kingfisher 105%, Eagle-Owl Quartermaster 103%, Gull Thief 101%, Red-billed Chough 100%, Bee Knight 103%. The tests hold them for you.
   - a) Keep them as they are (outside the budget on purpose)
   - b) Trim them by the refit's proposal (1-3 Health each)
 - **Default:** a
 
-**ECHO1-1. Ink: Smoke until the next turn, or through the next round?** · Decide · Balance · asked 2026-12-12
+**ECHO1-1. Ink: Smoke until the next turn, or through the next round?** · Decide · Balance · asked 2026-12-12 · decided b
 - Ink is built as briefed: the first hit each fight hides the unit and the allies beside it in Smoke until the next turn, so only the rest of that round's swings can miss (1 in 2). It measures 0.20 stat points, about one dodged swing a fight. Smoke Screen's usual Smoke lasts through the next round as well.
   - a) Keep it until the next turn (built, priced 0.20)
   - b) Through the end of the next round, as Smoke Screen (re-measure the price)
 - **Default:** a
 
-**SKMAP1-2. Fork on The Long Grass vs "Fork is for octopi only"** · Decide · Balance · asked 2026-12-12
+**SKMAP1-2. Fork on The Long Grass vs "Fork is for octopi only"** · Decide · Balance · asked 2026-12-12 · decided a
 - The 0-40 plan put Fork on Map 16 (the Long Grass, oryx horns). Your 11-23 rule says Fork is for octopi only, so Map 16 has no Fork carrier. The two octopi with Fork (Kraken Spawnling, Drowned Matriarch) sit on Map 14.
   - a) Keep Fork octopus-only: feature it on The Sea Grotto (14)
   - b) Allow Fork on horned grazers: give it to an oryx / antelope on Map 16
 - **Default:** a
-
-**SKMAP1-5. Canopy Cover share 0.20 -> 0.21?** · Decide · Balance · asked 2026-12-12
-- The new map lists put more attackers under Canopy Cover: 221 of 1043 = 0.212, past the budget's 0.20 by more than the test's 0.01. CANOPY_SHARE is a budget constant, so it waits for you; tut2 fails until then.
-  - a) Set CANOPY_SHARE to 0.21 (re-derived, no re-measure, as on 10-30)
-  - b) Keep 0.20
-- **Default:** a
-
-**SKMAP1-4. First sightings with invented names (32 cards)** · Decide · Content · asked 2026-12-12
-- The new map order and lists made 32 cards the first of their animal (e.g. Skull Vulture, Gloom Gibbon, Glacial Ape-King). NAME1 gives a first sighting its plain name; these keep their names for now (kept-pending), with the plain name noted.
-  - a) Rename them to plain names in one naming batch (12 languages)
-  - b) Keep the invented names
-- **Default:** a
-
-**BLOOM2-2. Huge: two slots and the lost turn** · Decide · Rules · asked 2026-12-12
-- Huge now takes the next turn's play, as asked. Its older rule stays too: two slots on an open board (HUGE1). Together they measure -2.59 stat points (the two slots alone measured 0). Only the Sperm Whale Elder (Map 32) carries Huge.
-  - a) Keep both (as built)
-  - b) Drop the two slots: Huge is only the lost turn
-- **Default:** a
-
-**CARDNEW3-1. Map 11's Carrion lost its card** · Decide · Cards · asked 2026-12-12
-- The Carrion Fly traded Carrion 2 for Bloom (Another dies): two skills at most (Swarm + Bloom). It was the only Map 11 card carrying Carrion, a skill on Map 11's focus row (Bleed, Carrion, Evasive).
-  - a) Bloom takes Carrion's place on Map 11's row
-  - b) Keep Carrion on the row; give it to another Map 11 card
-  - c) The fly keeps Carrion and drops Swarm
-- **Default:** a
-
-**SKMAP1-1. New skills: build them as proposed?** · Decide · Skills · asked 2026-12-12
-- Dart: when played, one shot with its token (Sleep Dart: Sleep 2). Blast: every 2nd upkeep its Bolt also hits both neighbours. Endurance: the first killing hit leaves it at 1 Health. Temper / Sharpen: on Ready an ally beside it gets +N Armor / +N Attack for the fight. Natural Leader: may lead a deck; Loyal counts it. Hibernate (my addition, 27): sleeps 2 rounds, wakes healed with +1/+1. Corrode: hits strip 1 Armor for good. Acid: a Bolt kind, ignores Armor, double to Structures.
-  - a) Build as proposed
-  - b) Change some (say which)
-- **Default:** a) Build as proposed
-
-**LEADBUFF-1. Roguelite mode: do boons work on Leaders?** · Decide · Roguelite · asked 2026-12-13
-- Rewards can grant boons (Awakenings, stat buffs). a) Army only: boons never touch the Leader, and a Leader never rejoins the army. b) All boons work on Leaders, and Leaders swap in and out freely. c) Two pools: Leader boons (Banners, Commands) for Leaders, army boons for the army; a Leader may step back into the army but leaves its Leader boons and sits out one map.
-  - a) Army only, Leaders locked
-  - b) Everything works on Leaders, free swaps
-  - c) Two pools, step back with a cost
-- **Default:** c) Two pools, step back with a cost
-
-**SKMAP2-1. Skills new in your chat #2 table: build them like this?** · Decide · Skills · asked 2026-12-13
-- Wet: hits leave Wet 1 (+1 from shock, fire halved). Dry: the engine's heat guard as a listed skill. Sweep: Cleave's wide form, also 1 to every enemy in the target's row. Excavate: when played, draw a Fossil (else a card from your discard). Counterattack: the first melee hit each round, it strikes back. Bludgeon, Immolation, Blind, Fragile: existing engine rules listed as skills. Fossil, Evolution, Scrap, Regenerable: placeholders.
-  - a) Build as proposed
-  - b) Change some (say which)
-- **Default:** a) Build as proposed
-
-**VILLAGE-1. Village money: Koin beside Maple Leaves, or instead?** · Decide · Economy · asked 2026-12-13
-- The village pays in Koin (house taxes, sales, building costs). Maple Leaves are the game's gold today. Two golds are clearer per system but one more number to learn; one gold keeps the shop and the village in one economy.
-  - a) Koin is separate: village-only money; the Market swaps it with Maple Leaves
-  - b) No Koin: the village uses Maple Leaves
-- **Default:** a) Koin is separate: village-only money; the Market swaps it with Maple Leaves
-
-**SKMAP2-3. The Scout Camp has 4 fights, The Frozen Crown 6** · Decide · Maps · asked 2026-12-13
-- Every other map has 7. Adding fights to these two would make them count as not cleared for players who already cleared them, so the card pass left them.
-  - a) Keep 4 and 6 for now
-  - b) Add fights up to 7 (those maps reopen for players who cleared them)
-- **Default:** a) Keep 4 and 6 for now
-
-**SKMAP2-4. Maps 21, 24, 34, 39: too many new cards** · Decide · Cards · asked 2026-12-13
-- Your rule is 5-12 new cards a map. Pinewood Taiga (21), The Scout Camp (24), The Jungle (34) and Ashen Slopes (39) have 13-19, mostly cards moved from the maps now after 40.
-  - a) Trim each to 12; the extras move to a later map in their biome
-  - b) Keep them
-- **Default:** a) Trim each to 12; the extras move to a later map in their biome
-
-**WEAKEN1-1. Weaken: a floor at 1 Attack?** · Decide · Battle rules · asked 2026-12-13
-- Weaken can take a 1-Attack card to 0, and two 0-Attack cards facing each other never end the fight (card-matrix stalemates, e.g. Clinging Leech).
-  - a) Weaken never takes Attack below 1
-  - b) Keep it as it is
-- **Default:** a) Weaken never takes Attack below 1
-
-**TILES1-1. Tile skills: when, where, how long** · Decide · Skills · asked 2026-12-13
-- Your notes say what each tile does and that most skills make 1 tile (specials a row of 1-3), but not when a skill lays it, on which slot, or for how long.
-  - a) The plan's table: On Play, On Hit or On Death, mostly on the enemy slot facing it; skill tiles last 3 rounds, field tiles all fight.
-  - b) All on play, on the enemy slot facing it, 3 rounds.
-  - c) Another rule (tell me).
-- **Default:** a) The plan's table: On Play, On Hit or On Death, mostly on the enemy slot facing it; skill tiles last 3 rounds, field tiles all fight.
-
-**TILES1-2. Counterattack: round cap and return fire** · Decide · Battle rules · asked 2026-12-13
-- New Counterattack never swings on its own and returns attacks. Open: how often, and what its ranged return answers.
-  - a) Once a round. No ranged attack: it answers an adjacent melee swing with its swing. With one: it answers any swing or shot that hits it with its first ranged attack.
-  - b) As a, but every attack (no round cap).
-  - c) As a, but the ranged return answers shots only; melee swings still get its swing.
-- **Default:** a) Once a round. No ranged attack: it answers an adjacent melee swing with its swing. With one: it answers any swing or shot that hits it with its first ranged attack.
-
-**TILES1-3. Cleave: how hard the side hits are** · Decide · Skills · asked 2026-12-13
-- Cleave becomes the passive that replaces the normal swing: it hits the target and both neighbours. 19 cards carry Cleave; their prices and the road move either way.
-  - a) Full Attack on each of the three.
-  - b) Full Attack on the target, half (rounded once) on each side.
-  - c) Another split (tell me).
-- **Default:** a) Full Attack on each of the three.
-
-**TILES1-4. Smoke: one rule or two** · Decide · Battle rules · asked 2026-12-13
-- Your Smoke tile: can't be targeted by shots, its own attacks miss 1 in 2. Today's Smoke status (Ink, Smoke Screen) is the opposite: attacks at it miss 1 in 2.
-  - a) Two rules: the tile is Smoke; the old status keeps its rule under a new name (Haze).
-  - b) One Smoke: Ink and Smoke Screen take the tile's rule too (Ink loses most of its use against melee).
-- **Default:** a) Two rules: the tile is Smoke; the old status keeps its rule under a new name (Haze).
-
-**TILES1-5. Wet, Blind, Fragile: the bare name is the permanent status** · Decide · Skills · asked 2026-12-13
-- Your notes make Wet, Dry, Blind, Fragile and Mighty permanent status passives. Today's package SKNEW2 built Wet and Blind N as on-hit skills (on no card) and called the self Fragile 'Frail'.
-  - a) The bare names are the permanent passives; the on-hit forms stay as kinds named Soaking N and Blinding N; Embrittle stays the on-hit Fragile.
-  - b) The bare names are the passives; the on-hit Wet and Blind are retired.
-- **Default:** a) The bare names are the permanent passives; the on-hit forms stay as kinds named Soaking N and Blinding N; Embrittle stays the on-hit Fragile.
-
-**TILES1-6. Fragile's price once it is linear** · Decide · Balance · asked 2026-12-13
-- Fragile becomes +N damage on each hit taken (was x2). Its price sits in the budget formula (fragileUse 0.7 on the caps), and budget constants change only with your call.
-  - a) Price Fragile as a measured (negative) skill and retire fragileUse.
-  - b) Keep fragileUse 0.7 on the caps.
-- **Default:** a) Price Fragile as a measured (negative) skill and retire fragileUse.
-
-**TILES1-7. Field grades and the damage cap** · Decide · Maps · asked 2026-12-13
-- Grades (II, III) are stronger forms. The settled cap: a field that hits every unit deals 1 a unit a round. Most grades already raise reach (more units, higher odds). Hail II is the one that would need 2.
-  - a) A grade raises reach, never the per-unit tick: Hail II = Hail plus 1 Freeze counter on one unit a side each round.
-  - b) A grade may raise the tick: Hail II = 2 to every unit.
-- **Default:** a) A grade raises reach, never the per-unit tick: Hail II = Hail plus 1 Freeze counter on one unit a side each round.
-
-**TILES1-8. Field rules your notes leave open** · Decide · Maps · asked 2026-12-13
-- No rule given for: Windfall, Harvest Moon, Ice Floes, Unstable Shafts, Tar Seep, Entrenched, Fortified Bramble, Urchin Barrens, Sinkhole Pool, Light Shafts; the odds of Stalactites, Timberfall, Fossil Beds; whether '2 slots' means a side; Flash Flood's 'bottom row'.
-  - a) The plan's proposals (section 3): '2 slots' = 2 a side on mirrored columns; Flash Flood on both front rows.
-  - b) You write them; the fields wait.
-- **Default:** a) The plan's proposals (section 3): '2 slots' = 2 a side on mirrored columns; Flash Flood on both front rows.
-
-**TILES1-9. Windfall: the name is taken** · Decide · Maps · asked 2026-12-13
-- A built rule is already called Windfall (both sides +1 Lumber after a storm round, on the windy maps up to Map 20). Your orchard field (Map 11) uses the name.
-  - a) The orchard field is Windfall; the old rule becomes Storm Harvest.
-  - b) The orchard field is Fallen Fruit; the old rule keeps Windfall.
-- **Default:** a) The orchard field is Windfall; the old rule becomes Storm Harvest.
-
-**TILES1-10. Which slots face a bramble** · Decide · Battle rules · asked 2026-12-13
-- Several brambles act on 'the unit facing it', 'the slot in front', '2 slots in front' or 'your 2 middle slots'. A bramble has no slot of its own.
-  - a) The centre slot (0) faces it; its 2 front slots are 0 and +1.
-  - b) Its 2 front slots are -1 and +1 (the centre's neighbours).
-  - c) The centre slot and one beside it, picked by the fight's seed.
-- **Default:** a) The centre slot (0) faces it; its 2 front slots are 0 and +1.
-
-**TILES1-11. Bramble rules your list leaves open** · Decide · Cards · asked 2026-12-13
-- Open: Hardy N on a bramble; Leech, Echolocation and Kin Rally on a bramble; when Bone Pit's Excavate digs; two different effects both named Toll.
-  - a) The plan's proposals (section 7): Hardy N = N Shield at the start; Excavate on round 1; Toll Bridge's reads Bridge Toll; Leech, Echolocation and Kin Rally as written there.
-  - b) You write them; those brambles wait.
-- **Default:** a) The plan's proposals (section 7): Hardy N = N Shield at the start; Excavate on round 1; Toll Bridge's reads Bridge Toll; Leech, Echolocation and Kin Rally as written there.
-
-**TILES1-12. Bramble effect numbers: yours as written?** · Decide · Cards · asked 2026-12-13
-- A few of your bramble numbers are the values from before ENG24 raised every bramble effect by 2 (Herb Refinery 3 / 2 / 1 is 5 / 4 / 3 today; Farmstead +1 Lumber; Hidden Nest 2 Hatchlings). Your Health numbers were set with them.
-  - a) Your numbers as written (with your Health)
-  - b) Keep today's +2 values where yours are the older ones
-- **Default:** a) Your numbers as written (with your Health)
-
-**PRICEMC1-1. Mountain Climber's price: 4 -> 0.26?** · Approve · Balance · asked 2026-12-11
-- Measured on its home maps as SKILL2-4 asks: Map 21 -0.26, Map 25 0.35, Map 26 0.89, Map 32 0.14 (globally 0.26). All far below its price of 4. The price tool never lowers a terrain skill by itself, so this is your call. The redesign branch uses 0.26, which lets Fumarole Ibex (3/13) fit.
-  - a) 0.26 (global, as on the branch)
-  - b) 0.9 (its best home map, Map 26)
-  - c) keep 4: Fumarole Ibex goes back under cap
-- **Default:** b
-
-**3D1-1. Which 3D trial first?** · Choose · Art · asked 2026-12-11
-- No GPU here (2 CPUs, 8 GB); Blender's Python module downloads fine, nothing bought. Options are trials, each a few hours to a day.
-  - a) a Blender-rendered marketing clip for the social pipeline (~2 h)
-  - b) one pre-rendered pixel sprite, the Golden Eagle (~1 agent-day)
-  - c) both, a first
-  - d) not now
-- **Default:** a
-
-**TESTDEBT1-1. Two cards you cut on 11-01 are listed again** · Decide · Cards · asked 2026-12-11
-- BIOME2-C put Caiman Hatchling back on Gatorback Swamp (Map 6) and Archerfish on Mangrove Shallows (Map 12, the 9-2 skirmish reward). You cut both on 11-01.
-  - a) Keep them; we note why on the list
-  - b) Take them off; 9-2 gets another reward
-- **Default:** b
-
-**SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09
-- Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
-  - a) Apply all
-  - b) Only the merges inside my picks
-  - c) All but the ones I strike
-- **Default:** a
-
-**SKDIST3-2. Spread your picks over Maps 0-40** · Decide · Skills · asked 2026-12-09
-- 79 distinct picks + Bounty: 56 premiere on Maps 0-20, 24 on 21-40, at most two new a map (your 0, 1, 3, 17, 18 keep theirs). Moves: Ambush 6, Twin Strike 10, Carrion 11, Keen Sense 12, Ink 14, Stun 15, Leech 16, Intimidate 19, Rage 20, Freeze 21, Embrittle 22, Wither, Immolation 24, Bounty 29, Fortify, Loyal 40. Bolts ride free as Arrow kinds: water and shock 12, poison 16, sleep 17, fire 20, bleed 21, frost 22, acid 31.
-  - a) Take it
-  - b) Intimidate stays on 6, Ambush to 21
-  - c) I'll edit the map table
-- **Default:** a
-
-**ELEM1-1. One extra per element** · Decide · Skills · asked 2026-12-09
-- Fire: Burn (built), and fire thaws Frozen. Water: Wet (built), now +1 from frost as well as shock. Shock: each hit arcs 1 to a unit beside its target, chaining through Wet units; Shocked folds into Fragile. Frost: Freeze (built). Acid: each hit takes 1 Armor for the fight (in place of Corrode) and deals double to Structures. Poison: stacks (built). Decay: a Decaying unit can't heal; its Attack loss goes.
-  - a) All seven
-  - b) All but water's frost bonus
-  - c) Acid and decay now, the rest later
-- **Default:** a
-
-**ARMOURER2-1. Armourer: one name, a defence and an attack kind** · Decide · Skills · asked 2026-12-09
-- One family keeps the pool lean. Mentor N – Guard: each ally you play comes in with +0/+N (today's Armourer). Mentor N – Fang: +N/+0. Same rule as now: only while it is Ready; summons don't count.
-  - a) Mentor – Guard / Fang
-  - b) Muster N – Health / Attack
-  - c) two names: Den Mother N / Pack Alpha N
-  - d) keep Armourer, add Armourer – Attack
-- **Default:** a
-
-**NULLIFY1-1. Nullifying skills: three new categories** · Decide · Skills · asked 2026-12-09
-- Entry: Hush (the next enemy card's On Emerge does nothing; was 'Startle'). Death: Clean Kill (units it kills skip On Perish). Auras: Muffle (the enemy facing it gives no Leader / Banner / Mentor bonus while it lives). Silence and Spellward already cover ongoing skills and aimed skills.
-  - a) all three
-  - b) Hush and Clean Kill only
-  - c) other names (say which)
-- **Default:** a
-
-**TRACK1-1. Apply the player analytics tables ("apply it")** · Approve · Supabase · asked 2026-12-09
-- supabase/proposed/track1-2026-12-09.sql adds a private analytics area. Players can only add events, through one rate-limited function, and can never read them. It also adds daily totals for your dashboard, a 90-day purge and a "Delete my stats" function, and turns on pg_cron for the two nightly jobs. I tested it on a local copy. No existing data changes. Players see nothing until the client package, which starts with the consent switch.
-  - a) Apply it.
-  - b) Not yet.
-- **Default:** a
-
-**TRACK1-2. Game stats consent: ask everyone, or only the EU / UK?** · Decide · Privacy · asked 2026-12-09
-- EU / UK law needs a yes before any stats. I recommend asking everyone the same way, off until they say yes. That is one code path with no location guessing; it is the plain route under Singapore's PDPA and the store rules, and it fits "not scummy". The cost is fewer players in the numbers. Under 16: no stats anywhere. Offers get their own 18+ switch later.
-  - a) Ask everyone; off until yes.
-  - b) Ask in the EU / EEA / UK / Switzerland; elsewhere on, with a first-run notice and the Settings switch.
-- **Default:** a
-
-**TRACK1-3. Offer guardrails as firm rules** · Decide · Finance · asked 2026-12-09
-- Internal offers only pick which product to show. Firm rules: 1) no offers unless the player confirms 18+; 2) none within 10 minutes of a loss, never in a fight or on a result screen; 3) at most 1 a day and 8 a month; 4) none after S$50 spent in 30 days, and spending never makes offers more frequent; 5) the same price for everyone; 6) a 20% holdout on every offer; 7) no fake timers, and pack odds shown; 8) opting out stops it all.
-  - a) Firm as listed.
-  - b) Firm, with other numbers (say which).
-- **Default:** a
-
-**SKILLGAP1-2. New skills on Maps 21-40: your table or the old rule?** · Decide · Skills · asked 2026-12-09
-- The settled rule (10-21 RP) says Maps 21-40 only reuse skills learnt on 0-20. Your skill x biome table and BAND1 premiere skills on 25-35. Pick one so placements stop conflicting.
-  - a) your table wins: premieres allowed on 21-40
-  - b) old rule: new skills only on 0-20 and 41+
-- **Default:** a
-
-**MUSIC4-1. Warm music: live sampler, pre-rendered tracks, or both** · Decide · Audio · asked 2026-12-09
-- A: real CC0 orchestra samples played live by a small sampler (1.4 MB once, adapts to the fight). B: the same music pre-rendered and mastered (about 750 kB per minute per track, fixed). Both: B for menu and camp, A for fights. Listen on the page first.
-  - a) A live
-  - b) B pre-rendered
-  - c) both
-  - d) neither: keep tuning today's
-- **Default:** a
-
-**UILAYOUT1-1. Which whole-game UI direction** · Decide · UI · asked 2026-12-09
-- Six directions on the canvas: Thumb Dock (one bottom dock, nothing on top), Trail Ring (map is home, a ring of places), Field Journal (every screen a journal page), Rail + Sheet (side rail on iPad / PC, bottom sheet on phone), Camp Hub (home is the camp scene), Card Table (navigation as a fan of cards). Mixes are fine (say which parts).
-  - a) Thumb Dock
-  - b) Trail Ring
-  - c) Field Journal
-  - d) Rail + Sheet
-  - e) Camp Hub
-  - f) Card Table
-- **Default:** d
-
-**AIPIPE1-1. Bug tracker for the code agents** · Decide · Tech · asked 2026-12-09
-- You mentioned Jira. GitHub Issues is free and already holds the repo; an agent triages each issue into a package. Jira's free plan needs an account you would create.
-  - a) GitHub Issues
-  - b) Jira (you create it)
-- **Default:** a
-
-**AIPIPE1-2. OmniRoute for bulk side jobs** · Decide · Tech · asked 2026-12-09
-- OmniRoute (free, open source) runs on your machine and routes to free model tiers. Use it for captions, translation drafts, persona panels, prompt drafts. Rules: official free tiers on your own keys only; no private code or player data through it (free tiers may log prompts). You install it and add keys; I can't create accounts.
-  - a) yes, with those rules
-  - b) not now
-- **Default:** a
-
-**AIPIPE1-3. How to estimate feature NPS before players** · Decide · Design · asked 2026-12-09
-- Phase 1 (now): similarity to praised / complained aspects in Steam reviews of close games, a persona panel rating each feature, and fun metrics from our road simulations. Phase 2 (playtest): an in-game NPS question and per-feature thumbs (a Supabase table: your 'apply it').
-  - a) both phases
-  - b) phase 1 only for now
-  - c) wait for real players
-- **Default:** a
-
-**BAND1-1. Maps 40-50: alchemy, then tech, then both** · Decide · Biomes · asked 2026-12-09
-- Your 23:45 note: 40-50 is tech & alchemy before magic. Proposal: alchemy from nature on 41-44 (brews, rot and toxins in the ash), tech from the army that fled on 45-48 (scrap, siege, gear), both in the cities on 49-50. Both strands pay Stone or Metal, or fizzle, the habit mana takes over at 51.
-  - a) as proposed
-  - b) mix both strands on every map
-  - c) I'll redraw it
-- **Default:** a
-
-**BAND1-2. Effects for Enable, Flux, Overclock, Fester, Infest** · Decide · Skills · asked 2026-12-09
-- Enable {X}: on Emerge pay 1 Stone, an ally beside it gets gear {X}. Flux N: Masonry / Refining cost N less Lumber. Overclock: once, Structures beside it act twice this round, then it is Stunned. Fester: its hits stop the target's statuses wearing down. Infest: when a status ticks on its target, each unit beside gets 1 of it.
-  - a) take all five
-  - b) take some (tell me which)
-  - c) I'll write them
-- **Default:** a
-
-**BAND1-3. Brew as the spells' rehearsal; Mana as a 4th tier** · Decide · Skills · asked 2026-12-09
-- Brew {X} (Map 42): on Ready pay 1 Stone, an ally beside it gets {X} (Cure 2, Regenerate 1, Sturdy a round, Quick); fizzles free. Greater Brew (49) pays 2 for double. It teaches 'pay or fizzle' before spells cost mana at 51. Separately: is Mana a fourth resource tier above Stone / Metal?
-  - a) Brew yes, Mana a 4th tier
-  - b) Brew yes, Mana its own track
-  - c) no Brew
-- **Default:** a
-
-**BAND1-4. Maps 20-40: five moves** · Decide · Biomes · asked 2026-12-09
-- Fixes for the same lead three maps running and theme labels with no skill under them: War's core (Formation + Helmet) on 30; Excavate 28 → 31 (Fossils in the karst caves); Alpha 34 → 35 (beside Evolute); Echolocation premieres on 32 (the Oilbird); Keen Sense a light on 25.
-  - a) all five
-  - b) some (tell me which)
-  - c) wait for my 20-40 pass
-- **Default:** c
-
-**SPELL1-1. How greater spells are named** · Decide · Skills · asked 2026-12-09
-- You asked for something funnier than Fire I, II, III. Three styles: a critter scale (Mouse Fire, Badger Fire, Bear Fire), kitchen measures (a Pinch, a Pot, a Cauldron of Fire) or manners (a Polite, Rude, Outrageous Fireball). The critter scale fits an animal world and stays short on a card. Internally each spell keeps a 'greater than' link either way.
-  - a) critter scale
-  - b) kitchen measures
-  - c) manners
-  - d) plain I / II / III
-- **Default:** a
-
-**FRAG1-1. Fold Vulnerable into Fragile?** · Decide · Skills · asked 2026-12-09
-- Rend gives Vulnerable tokens: x2 damage taken, one wears off each upkeep. Embrittle gives Fragile tokens, which do the same. Two names for one status. Folding: Rend gives Fragile, Vulnerable goes away (Shock stays the 50% one). Engine-only, no card stats change.
-  - a) fold into Fragile
-  - b) keep both
-- **Default:** a
-
-**SKCOUNT1-1. How many skills a card may carry** · Decide · Cards · asked 2026-12-08
-- Two rules disagree: BAL34-2 (a) says about 2.5 on average; your 11-10 call says "2-3 skills, strictly". Six cards carry 4 today (Owl Fletcher, Owl Sentinel, Great Horned Owl, Eagle Diver, Cave Flitter, Echo Screecher: Flying + a day / night key + two more).
-  - a) 2-3 strictly: trim those six
-  - b) 2.5 on average: they may stay
-  - c) Day / night keys don't count
-- **Default:** c
-
-**DAUNT3-1. When Daunt first appears** · Decide · Skills · asked 2026-12-08
-- You said 11-25 "daunt can stay, at eyrie heights" (Map 25). BIOME2-C gave Pistol Shrimp and Flashlight Fish Daunt 2 at Level 2 on The Sea Grotto (Map 13). Your design pass sheet has "Daunt, Invisible ride free as kinds" on Map 12. The overnight redesign (not shipped) took Daunt off both: its first carrier there is on Map 25, i.e. option b.
-  - a) Follow the sheet: Daunt as a kind from Map 12
-  - b) Keep the 11-25 rule: no Daunt before Map 25
-- **Default:** a
-
-**ART26-1. Which new board frames to switch on** · Pick · Art · asked 2026-12-07
-- Six new frame candidates in the Morel Hollow style: lily pond, autumn leaf, cloud stone, honeycomb, driftwood, bramble. Only Morel Hollow's frame is on today (your 12-06 call). Pick any to switch on, and say which map each goes to if not the suggested one (lily pond: a pond map, honeycomb: a bee map, driftwood: a beach map, cloud stone: a sky map, autumn leaf: a forest map, bramble: Old Bramble).
-  - a) None: keep only Morel Hollow's
-  - b) Switch on the ones I name, on the suggested maps
-  - c) All six on the suggested maps
-- **Default:** a
-
-**LORD1-1. The Lord set and where each sits** · Decide · Skills · asked 2026-12-06
-- 17 Lords on Maps 0-40, one map each (Herbalist +1). New: Ring of Horns (your all-allies Armor), Slipstream (Flying), Provisioner (Delivery, Foraging), Lead Hunter (Pounce), Quillmaster (Thorns), Gravedigger (On Perish), Bloodletter (Bleed), Colony Queen (Swarm). Built, now classed as Lords: Moonpull (Tide), Shock Attunement, Amplifier. Each sits on a map with 2+ cards of its family.
-  - a) This set and these homes
-  - b) Only the new ones for the families you listed (On Perish, Swarm, Bleed, Armor, Flying)
-  - c) Keep the 6 Lords
-- **Default:** a
-
-**LORD1-2. The bird height map** · Decide · Maps · asked 2026-12-06
-- Frigate Rock: a tropical sea stack, the advanced Gannet Cliffs (boobies are the gannets' cousins; frigatebirds rob them in the air). A side map of Gannet Cliffs that opens after Map 12; Dogfighter lives here. Own field Updraft: flyers are Quick. Nothing is displaced.
-  - a) Side map Frigate Rock
-  - b) Retheme The Canopy (18) as a main bird map
-  - c) No bird map; Dogfighter stays on Gannet Cliffs
-- **Default:** a
-
-**LORD1-3. When Ring of Horns fires** · Decide · Skills · asked 2026-12-06
-- Your signature-lord on the Musk Ox Matriarch (Wolfsbane Tundra): every ally +1 Armor for a round.
-  - a) On Emerge
-  - b) Once a fight, the first time it is Struck
-  - c) Every 3rd round
-- **Default:** a
-
-**RARPOW1-2. Power creep after Map 20** · Decide · Balance · asked 2026-12-06
-- Against your targets, Maps 1-20 cards sit on the line (median -0.2), but Maps 21-30 are 12 points over and 31-40 13 over: the budget's map term grows cards faster than your -10 to +10 slope. Starters sit 24 under even with their -5.
-  - a) Lower the budget's map term to your slope, then re-fit Maps 21-40 down once cards and skills settle
-  - b) Keep it; over-levels and the RPG layers carry the gap
-  - c) Re-measure at 400 games first, then decide
-- **Default:** a
-
-**BIOME4-1. Maps 21-45: Volcano at 40, pensive 41-45** · Decide · Maps · asked 2026-12-06
-- The volcano run moves to 37-40 and ends at the Sundered Peak, with the Volcano Lair as the submap inside (natural lava tubes). Rimefire Springs leaves the peaks for the taiga lowland (24: hot springs in snow, Frostfen folded in). Then Bamboo 28, a caravan market town 29 and a Legion river fort 30 (gear on natural animals), caves 31, gorge 32, Jungle River 33, Deep Jungle 34-36. 41-45: five quiet maps in the ash after the eruption. Goldfeather and two cities move to 46-49.
-  - a) This lineup
-  - b) As a), but keep the caves at 33: two new natural maps at 29-30, the market and fort as side maps, one Deep Jungle map
-  - c) Keep today's 21-36; add the volcano finale at 40 as a new map, Deep Jungle 37-39
-- **Default:** a
-
-**BIOME4-2. The Wandering leader joins by itself** · Decide · Combat · asked 2026-12-06
-- Today your leader waits beside the board and you pay to summon it. Proposal: on Maps 41-45 the Wandering Wizard walks onto your side at the start of every fight, free and without using your play, even when it is not in your deck. Your own leader still waits as usual. If it falls it is gone for that fight. After 45 it is an ordinary leader card.
-  - a) Maps 41-45 only, beside your own leader
-  - b) Always: a Wandering leader you choose as leader starts on the board, free, on every map
-  - c) Both a) and b)
-- **Default:** a
-
-**BIOME4-3. The Wandering Wizard at Map 41** · Decide · Cards · asked 2026-12-06
-- The held Wandering Mage (a cat in a starry hat, 4/15, Leader; planned as Map 51's free leader) becomes the Wandering Wizard. At the start of fight 41-1 it joins you in a short scene, like the Traveller in the tutorial, and the card is yours (1 copy, Level 1). Its attacks deal magic damage, though the magic era starts at 51.
-  - a) A gift at 41-1, keeps its magic damage
-  - b) A gift at 41-1, plain damage until Map 51, then magic
-  - c) Earned: the first-clear reward of Map 40's final fight
-- **Default:** a
-
-**BIOMESURVEY1-1. When the factions arrive** · Decide · Maps · asked 2026-12-06
-- Maps 0-40 stay natural. Evomax and fossils start there as planned, with natural carriers (Stem 31 to Chrysalis 40; Excavate 35, Relict 38). Sub-factions show only as flavour cards on their home maps until their side maps on 41-50. Scrapper opens with the Scrap Yard (45); Devilry comes through the Ashen Choir cult (61-65), learnt at 66; Ecclesia at 77. Cards on 0-40 are Series 0; each line gets its own category when its maps open.
-  - a) This timeline
-  - b) Sub-faction side maps already on 21-40 (natural animals)
-  - c) No faction hints before 41, Evomax and fossils included
-- **Default:** a
-
-**BIOMESURVEY1-2. Civilised cards on Maps 0-40 (CIV1)** · Decide · Cards · asked 2026-12-06
-- Civilised: a society's animal shown by gear on its body (barding, harness, pack saddle), natural pose, never upright. Today 33 list slots: on the curve for 0-20, about 28 short on 21-40. Plan: 0.5 a map on average at Map 0, rising to 2.5 at Map 40; 12 new cards, 7 re-arts; civilised majorities on the Long Grass (16), Smugglers' Grotto, a new war camp off the Savanna and an optional Legion ford.
-  - a) This plan
-  - b) 50% chance of 1 early, 0-2.5 at random later
-  - c) Civilised cards only on the civilised maps
-- **Default:** a
-
-**SKILLSURVEY1-1. Basic skills for Maps 0-10** · Decide · Skills · asked 2026-12-06
-- Maps 0-10 premiere 40 skills and 8 trigger forms (cap: 2 a map, about 22); Lord and Signature skills (Thanatosis, Octolash, Proliferate) are held apart. Keep 29 basics (Swarm, Guardian, Armor, Pounce, Arrow, Venomous, Bleed, Strangle, Carrion ...). Move Cure, Web, 💀 Spawn and Empower to Maps 11-20. Rampart, Twin Strike, Bulldoze and Leech go later. Trigger forms wait until after Map 20 (⬆️ Draw stays). That makes 46 by Map 20 (SKILLDIST1 planned about 50).
-  - a) This split (section 4)
-  - b) The same, but keep today's trigger forms
-  - c) Keep today's premieres
-- **Default:** a
-
-**SKILLSURVEY1-2. Fold near-duplicate skills into families** · Decide · Skills · asked 2026-12-06
-- 13 families absorb their near-twins as kinds that ride free, as the arrows do: Gash into Bleed, Poison Barbs into Thorns, Fork into Cleave, Puncture into Siege, Momentum and Carnage into Empower, Offspring and Spawner into Spawn, Exploit, Mighty and Sturdy into the x2 tokens, Shell into Armor, Invisible into Evasive, Daunt into Intimidate, and others. Engine rules stay; only premiere counts and names change.
-  - a) Fold all 13
-  - b) Fold only the one-card skills
-  - c) Keep them separate
-- **Default:** a
-
-**SKILLSURVEY1-3. Plain commons; fun skills on Rare and up** · Decide · Cards · asked 2026-12-06
-- 42 of the 88 early commons carry two skills or a trigger. On Maps 2-10, 2 of 100 new cards are plain. 12 fun skills sit on Commons (Twin Strike, Fork, Backstab, Immunity ...). On Maps 0-10, a Common gets at most one skill and 2-3 commons a map stay plain (light flags allowed). Maps 11-40 keep 1-2 plain cards a map. Fun skills go on Rare and up.
-  - a) Adopt
-  - b) Plain commons on Maps 0-3 only
-  - c) Leave the cards
-- **Default:** a
-
-**BUDGETF1-1. Change the Wait / Lumber terms of the budget?** · Decide · Balance · asked 2026-12-04
-- Re-rated on the road's terms (15-Health brambles, 6 copies each, Levels 1 and 10), BUDGETF1's cut does not hold: Wait's credit is within 20% of its cost. Lumber is the gap: one Lumber costs a card about 9.5 stat points, credited 3.2. Stats barely lift Lumber 2+ cards (each Lumber is a pitched card), so no budget term fixes those.
-  - a) perLumber 2.5 → 8, Wait kept: 18 cards lifted now, 380 under 85% until a buff pass.
-  - b) BUDGETF1's terms (228 over budget): not supported.
-  - c) No change; Lumber 2+ costs go to your redesign.
-- **Default:** c
-
-**CPU2-1. Run the turn planner on the road CPU** · Decide · Engine · asked 2026-11-28
-- Road fights on Maps 0-20 use the Basic CPU, which skips the turn planner (your note #26 asks for it; A1, not built). Measured: with it, players win 2.9 ± 0.4 points less on Basic fights; road 107 → 84 of 131 in band, mostly Map 1 (1-2 drops 32). Map 1 would need a retune first.
-  - a) Planner at Basic, noise kept; retune
-  - b) Add a Smart-lite level between Basic and Smart
-  - c) Leave it
-- **Default:** a
-
-**ECON1-1. Packs cost Leaves only (no Gold Leaves)?** · Decide · Economy · asked 2026-11-22
-- With Leaves only (Pouch 80, Chest 100, Case 125 for 5 cards) a free player can buy every pack and holds 51-69% of the next map's strong deck. Keeping a Gold Leaves part leaves free players on Pouches, about 17-20%. Phase 2 builds the default; design: docs/design/econ1-2026-11-22.md.
-  - a) Leaves only
-  - b) Keep a Gold Leaves part (Chest +10, Case +18)
-- **Default:** a
-
-**CHEAT2-1. Apply the cheat-detection SQL ("apply it")** · Approve · Supabase · asked 2026-11-16
-- supabase/proposed/cheat2-2026-11-16.sql. A: the old market functions let two accounts create Leaves (urgent fix). B-G: a flags table, fight hand-in checks, daily reward caps, burst notes, ranked-draw rules, six functions hardened. All only flag; players see nothing. H is separate. Needs your "apply it".
-  - a) Apply A-G.
-  - b) Apply A only.
-  - c) Not yet.
-- **Default:** a
-
-**NET1-2. When to upgrade hosting plans** · Decide · Network · asked 2026-11-12
-- After NET1 the first limits are Supabase Free's realtime (200 connections: about 200 players signed in at once) and Vercel Hobby's 100 GB a month (about 650 daily players at one release a day). Nothing is bought; this only sets the trigger. Limits quoted from memory; re-check before buying.
-  - a) Supabase Pro near 150 players online; Vercel Pro near 80 GB a month.
-  - b) Other thresholds.
-- **Default:** a
-
-**GUIDE1-1. Claude Code hooks (needs your yes)** · Decide · Tools · asked 2026-11-11
-- Three hooks in .claude/settings.json: check a .js file's syntax after each edit; block reading the huge generated files (cards.json, index.html, language packs) and print the jq / grep way instead; warn on edits to generated files. They save tokens and catch broken edits. It is a settings change, so I wait for you.
-  - a) Add all three.
-  - b) Only the syntax check.
-  - c) None.
-- **Default:** a
-
-**DESK2-1. Steam demo scope** · Decide · Desktop · asked 2026-11-11
-- The desktop app now runs the game fully offline (single-player). A Steam demo needs a cut-off point.
-  - a) Maps 0-5 and their side maps.
-  - b) Maps 0-10.
-  - c) Another cut (tell me).
-- **Default:** a
-
-## Decided
 
 **SKMAP1-3. Card power vs the skill budget: which wins when they disagree?** · Decide · Balance · asked 2026-12-12
 - Of the 244 cards this package changed, 33 cannot sit in both the card power band and the budget band (mostly fliers, Tiny and Spawner strong at the budget floor; Barter, Wither-style support weak at its ceiling). I kept the budget band (its tests gate) and re-ranked where that fitted.
@@ -504,11 +211,36 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - c) Re-price Flying, Tiny, Spawner and Barter from their measures, then re-fit
 - **Default:** c
 
+**SKMAP1-5. Canopy Cover share 0.20 -> 0.21?** · Decide · Balance · asked 2026-12-12 · decided a
+- The new map lists put more attackers under Canopy Cover: 221 of 1043 = 0.212, past the budget's 0.20 by more than the test's 0.01. CANOPY_SHARE is a budget constant, so it waits for you; tut2 fails until then.
+  - a) Set CANOPY_SHARE to 0.21 (re-derived, no re-measure, as on 10-30)
+  - b) Keep 0.20
+- **Default:** a
+
+**SKMAP1-4. First sightings with invented names (32 cards)** · Decide · Content · asked 2026-12-12 · decided a
+- The new map order and lists made 32 cards the first of their animal (e.g. Skull Vulture, Gloom Gibbon, Glacial Ape-King). NAME1 gives a first sighting its plain name; these keep their names for now (kept-pending), with the plain name noted.
+  - a) Rename them to plain names in one naming batch (12 languages)
+  - b) Keep the invented names
+- **Default:** a
+
 **BLOOM2-1. Bloom's price after the clone rule** · Decide · Balance · asked 2026-12-12
 - Bloom's copy is now a clone (no +N/+N). The budget formula still prices the old bonus (S = 3p x1.5, ENG26-3 a) plus a second body. Measured Bloom {Day}, clone rule: 6.3 stat points [4.9, 8.8] against 28.1 on its carriers (ENG26: 7.2 vs 25.7). The formula over-prices Bloom about 4x, so Bloom cards sit under-statted.
   - a) Drop the bonus term (CONTEXT_MULT_BY.bloomCopy 1.5 -> 0); keep the second-body share
   - b) Price Bloom by its measure only (S = the measured worth, odds by condition)
   - c) Leave it for now
+- **Default:** a
+
+**BLOOM2-2. Huge: two slots and the lost turn** · Decide · Rules · asked 2026-12-12 · decided a
+- Huge now takes the next turn's play, as asked. Its older rule stays too: two slots on an open board (HUGE1). Together they measure -2.59 stat points (the two slots alone measured 0). Only the Sperm Whale Elder (Map 32) carries Huge.
+  - a) Keep both (as built)
+  - b) Drop the two slots: Huge is only the lost turn
+- **Default:** a
+
+**CARDNEW3-1. Map 11's Carrion lost its card** · Decide · Cards · asked 2026-12-12 · decided b
+- The Carrion Fly traded Carrion 2 for Bloom (Another dies): two skills at most (Swarm + Bloom). It was the only Map 11 card carrying Carrion, a skill on Map 11's focus row (Bleed, Carrion, Evasive).
+  - a) Bloom takes Carrion's place on Map 11's row
+  - b) Keep Carrion on the row; give it to another Map 11 card
+  - c) The fly keeps Carrion and drops Swarm
 - **Default:** a
 
 **REDESIGN1210-1. Ship the overnight card redesign?** · Approve · Cards · asked 2026-12-10
@@ -517,6 +249,25 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - b) ship after changes (say which)
   - c) not yet
 - **Default:** a
+
+**SKMAP1-1. New skills: build them as proposed?** · Decide · Skills · asked 2026-12-12 · decided a
+- Dart: when played, one shot with its token (Sleep Dart: Sleep 2). Blast: every 2nd upkeep its Bolt also hits both neighbours. Endurance: the first killing hit leaves it at 1 Health. Temper / Sharpen: on Ready an ally beside it gets +N Armor / +N Attack for the fight. Natural Leader: may lead a deck; Loyal counts it. Hibernate (my addition, 27): sleeps 2 rounds, wakes healed with +1/+1. Corrode: hits strip 1 Armor for good. Acid: a Bolt kind, ignores Armor, double to Structures.
+  - a) Build as proposed
+  - b) Change some (say which)
+- **Default:** a) Build as proposed
+
+**LEADBUFF-1. Roguelite mode: do boons work on Leaders?** · Decide · Roguelite · asked 2026-12-13 · decided c without the step back
+- Rewards can grant boons (Awakenings, stat buffs). a) Army only: boons never touch the Leader, and a Leader never rejoins the army. b) All boons work on Leaders, and Leaders swap in and out freely. c) Two pools: Leader boons (Banners, Commands) for Leaders, army boons for the army; a Leader may step back into the army but leaves its Leader boons and sits out one map.
+  - a) Army only, Leaders locked
+  - b) Everything works on Leaders, free swaps
+  - c) Two pools, step back with a cost
+- **Default:** c) Two pools, step back with a cost
+
+**SKMAP2-1. Skills new in your chat #2 table: build them like this?** · Decide · Skills · asked 2026-12-13 · decided a
+- Wet: hits leave Wet 1 (+1 from shock, fire halved). Dry: the engine's heat guard as a listed skill. Sweep: Cleave's wide form, also 1 to every enemy in the target's row. Excavate: when played, draw a Fossil (else a card from your discard). Counterattack: the first melee hit each round, it strikes back. Bludgeon, Immolation, Blind, Fragile: existing engine rules listed as skills. Fossil, Evolution, Scrap, Regenerable: placeholders.
+  - a) Build as proposed
+  - b) Change some (say which)
+- **Default:** a) Build as proposed
 
 **COUNTER2-1. Counterattack: drop the old hold rule?** · Decide · Skills · asked 2026-12-13
 - Your 11-16 rule: a Counterattack card doesn't swing on its own while an enemy faces it; it only strikes back. With that rule it measures as a drawback (price -0.82), so it would weaken The Watchtowers' cards. Your new table lists Counterattack as a featured skill on Map 32.
@@ -530,15 +281,190 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - b) Make Sharpen special like Temper (boss / lord cards only)
 - **Default:** a) Keep Sharpen featured on 32 (normal carriers); Temper stays special
 
+**VILLAGE-1. Village money: Koin beside Maple Leaves, or instead?** · Decide · Economy · asked 2026-12-13 · decided a, one-way
+- The village pays in Koin (house taxes, sales, building costs). Maple Leaves are the game's gold today. Two golds are clearer per system but one more number to learn; one gold keeps the shop and the village in one economy.
+  - a) Koin is separate: village-only money; the Market swaps it with Maple Leaves
+  - b) No Koin: the village uses Maple Leaves
+- **Default:** a) Koin is separate: village-only money; the Market swaps it with Maple Leaves
+
+**SKMAP2-3. The Scout Camp has 4 fights, The Frozen Crown 6** · Decide · Maps · asked 2026-12-13 · decided a
+- Every other map has 7. Adding fights to these two would make them count as not cleared for players who already cleared them, so the card pass left them.
+  - a) Keep 4 and 6 for now
+  - b) Add fights up to 7 (those maps reopen for players who cleared them)
+- **Default:** a) Keep 4 and 6 for now
+
+**SKMAP2-4. Maps 21, 24, 34, 39: too many new cards** · Decide · Cards · asked 2026-12-13 · decided a
+- Your rule is 5-12 new cards a map. Pinewood Taiga (21), The Scout Camp (24), The Jungle (34) and Ashen Slopes (39) have 13-19, mostly cards moved from the maps now after 40.
+  - a) Trim each to 12; the extras move to a later map in their biome
+  - b) Keep them
+- **Default:** a) Trim each to 12; the extras move to a later map in their biome
+
+**WEAKEN1-1. Weaken: a floor at 1 Attack?** · Decide · Battle rules · asked 2026-12-13 · decided a
+- Weaken can take a 1-Attack card to 0, and two 0-Attack cards facing each other never end the fight (card-matrix stalemates, e.g. Clinging Leech).
+  - a) Weaken never takes Attack below 1
+  - b) Keep it as it is
+- **Default:** a) Weaken never takes Attack below 1
+
+**TILES1-1. Tile skills: when, where, how long** · Decide · Skills · asked 2026-12-13 · decided a
+- Your notes say what each tile does and that most skills make 1 tile (specials a row of 1-3), but not when a skill lays it, on which slot, or for how long.
+  - a) The plan's table: On Play, On Hit or On Death, mostly on the enemy slot facing it; skill tiles last 3 rounds, field tiles all fight.
+  - b) All on play, on the enemy slot facing it, 3 rounds.
+  - c) Another rule (tell me).
+- **Default:** a) The plan's table: On Play, On Hit or On Death, mostly on the enemy slot facing it; skill tiles last 3 rounds, field tiles all fight.
+
+**TILES1-2. Counterattack: round cap and return fire** · Decide · Battle rules · asked 2026-12-13 · decided a
+- New Counterattack never swings on its own and returns attacks. Open: how often, and what its ranged return answers.
+  - a) Once a round. No ranged attack: it answers an adjacent melee swing with its swing. With one: it answers any swing or shot that hits it with its first ranged attack.
+  - b) As a, but every attack (no round cap).
+  - c) As a, but the ranged return answers shots only; melee swings still get its swing.
+- **Default:** a) Once a round. No ranged attack: it answers an adjacent melee swing with its swing. With one: it answers any swing or shot that hits it with its first ranged attack.
+
+**TILES1-3. Cleave: how hard the side hits are** · Decide · Skills · asked 2026-12-13 · decided b
+- Cleave becomes the passive that replaces the normal swing: it hits the target and both neighbours. 19 cards carry Cleave; their prices and the road move either way.
+  - a) Full Attack on each of the three.
+  - b) Full Attack on the target, half (rounded once) on each side.
+  - c) Another split (tell me).
+- **Default:** a) Full Attack on each of the three.
+
+**TILES1-4. Smoke: one rule or two** · Decide · Battle rules · asked 2026-12-13 · decided a
+- Your Smoke tile: can't be targeted by shots, its own attacks miss 1 in 2. Today's Smoke status (Ink, Smoke Screen) is the opposite: attacks at it miss 1 in 2.
+  - a) Two rules: the tile is Smoke; the old status keeps its rule under a new name (Haze).
+  - b) One Smoke: Ink and Smoke Screen take the tile's rule too (Ink loses most of its use against melee).
+- **Default:** a) Two rules: the tile is Smoke; the old status keeps its rule under a new name (Haze).
+
+**TILES1-5. Wet, Blind, Fragile: the bare name is the permanent status** · Decide · Skills · asked 2026-12-13 · decided a
+- Your notes make Wet, Dry, Blind, Fragile and Mighty permanent status passives. Today's package SKNEW2 built Wet and Blind N as on-hit skills (on no card) and called the self Fragile 'Frail'.
+  - a) The bare names are the permanent passives; the on-hit forms stay as kinds named Soaking N and Blinding N; Embrittle stays the on-hit Fragile.
+  - b) The bare names are the passives; the on-hit Wet and Blind are retired.
+- **Default:** a) The bare names are the permanent passives; the on-hit forms stay as kinds named Soaking N and Blinding N; Embrittle stays the on-hit Fragile.
+
+**TILES1-6. Fragile's price once it is linear** · Decide · Balance · asked 2026-12-13 · decided a
+- Fragile becomes +N damage on each hit taken (was x2). Its price sits in the budget formula (fragileUse 0.7 on the caps), and budget constants change only with your call.
+  - a) Price Fragile as a measured (negative) skill and retire fragileUse.
+  - b) Keep fragileUse 0.7 on the caps.
+- **Default:** a) Price Fragile as a measured (negative) skill and retire fragileUse.
+
+**TILES1-7. Field grades and the damage cap** · Decide · Maps · asked 2026-12-13 · decided a
+- Grades (II, III) are stronger forms. The settled cap: a field that hits every unit deals 1 a unit a round. Most grades already raise reach (more units, higher odds). Hail II is the one that would need 2.
+  - a) A grade raises reach, never the per-unit tick: Hail II = Hail plus 1 Freeze counter on one unit a side each round.
+  - b) A grade may raise the tick: Hail II = 2 to every unit.
+- **Default:** a) A grade raises reach, never the per-unit tick: Hail II = Hail plus 1 Freeze counter on one unit a side each round.
+
+**TILES1-8. Field rules your notes leave open** · Decide · Maps · asked 2026-12-13 · decided a
+- No rule given for: Windfall, Harvest Moon, Ice Floes, Unstable Shafts, Tar Seep, Entrenched, Fortified Bramble, Urchin Barrens, Sinkhole Pool, Light Shafts; the odds of Stalactites, Timberfall, Fossil Beds; whether '2 slots' means a side; Flash Flood's 'bottom row'.
+  - a) The plan's proposals (section 3): '2 slots' = 2 a side on mirrored columns; Flash Flood on both front rows.
+  - b) You write them; the fields wait.
+- **Default:** a) The plan's proposals (section 3): '2 slots' = 2 a side on mirrored columns; Flash Flood on both front rows.
+
+**TILES1-9. Windfall: the name is taken** · Decide · Maps · asked 2026-12-13 · decided a
+- A built rule is already called Windfall (both sides +1 Lumber after a storm round, on the windy maps up to Map 20). Your orchard field (Map 11) uses the name.
+  - a) The orchard field is Windfall; the old rule becomes Storm Harvest.
+  - b) The orchard field is Fallen Fruit; the old rule keeps Windfall.
+- **Default:** a) The orchard field is Windfall; the old rule becomes Storm Harvest.
+
+**TILES1-10. Which slots face a bramble** · Decide · Battle rules · asked 2026-12-13 · decided a
+- Several brambles act on 'the unit facing it', 'the slot in front', '2 slots in front' or 'your 2 middle slots'. A bramble has no slot of its own.
+  - a) The centre slot (0) faces it; its 2 front slots are 0 and +1.
+  - b) Its 2 front slots are -1 and +1 (the centre's neighbours).
+  - c) The centre slot and one beside it, picked by the fight's seed.
+- **Default:** a) The centre slot (0) faces it; its 2 front slots are 0 and +1.
+
+**TILES1-11. Bramble rules your list leaves open** · Decide · Cards · asked 2026-12-13 · decided a
+- Open: Hardy N on a bramble; Leech, Echolocation and Kin Rally on a bramble; when Bone Pit's Excavate digs; two different effects both named Toll.
+  - a) The plan's proposals (section 7): Hardy N = N Shield at the start; Excavate on round 1; Toll Bridge's reads Bridge Toll; Leech, Echolocation and Kin Rally as written there.
+  - b) You write them; those brambles wait.
+- **Default:** a) The plan's proposals (section 7): Hardy N = N Shield at the start; Excavate on round 1; Toll Bridge's reads Bridge Toll; Leech, Echolocation and Kin Rally as written there.
+
+**TILES1-12. Bramble effect numbers: yours as written?** · Decide · Cards · asked 2026-12-13 · decided a
+- A few of your bramble numbers are the values from before ENG24 raised every bramble effect by 2 (Herb Refinery 3 / 2 / 1 is 5 / 4 / 3 today; Farmstead +1 Lumber; Hidden Nest 2 Hatchlings). Your Health numbers were set with them.
+  - a) Your numbers as written (with your Health)
+  - b) Keep today's +2 values where yours are the older ones
+- **Default:** a) Your numbers as written (with your Health)
+
+**PRICEMC1-1. Mountain Climber's price: 4 -> 0.26?** · Approve · Balance · asked 2026-12-11 · decided a
+- Measured on its home maps as SKILL2-4 asks: Map 21 -0.26, Map 25 0.35, Map 26 0.89, Map 32 0.14 (globally 0.26). All far below its price of 4. The price tool never lowers a terrain skill by itself, so this is your call. The redesign branch uses 0.26, which lets Fumarole Ibex (3/13) fit.
+  - a) 0.26 (global, as on the branch)
+  - b) 0.9 (its best home map, Map 26)
+  - c) keep 4: Fumarole Ibex goes back under cap
+- **Default:** b
+
+**3D1-1. Which 3D trial first?** · Choose · Art · asked 2026-12-11 · decided d
+- No GPU here (2 CPUs, 8 GB); Blender's Python module downloads fine, nothing bought. Options are trials, each a few hours to a day.
+  - a) a Blender-rendered marketing clip for the social pipeline (~2 h)
+  - b) one pre-rendered pixel sprite, the Golden Eagle (~1 agent-day)
+  - c) both, a first
+  - d) not now
+- **Default:** a
+
+**TESTDEBT1-1. Two cards you cut on 11-01 are listed again** · Decide · Cards · asked 2026-12-11 · decided a for the Archerfish, b for the Caiman Hatchling
+- BIOME2-C put Caiman Hatchling back on Gatorback Swamp (Map 6) and Archerfish on Mangrove Shallows (Map 12, the 9-2 skirmish reward). You cut both on 11-01.
+  - a) Keep them; we note why on the list
+  - b) Take them off; 9-2 gets another reward
+- **Default:** b
+
+**SKDIST3-1. Merge duplicate skills as kinds of one family** · Decide · Skills · asked 2026-12-09 · decided superseded
+- Kinds keep their rule and price (ENG39). Arrow: Snipe, Bola. Cleave: Fork, Trident, Octolash, Bulldoze. Pounce: Lightning. Immolation: Dynamite. Thorns: Poison Barbs, Durian, Ichor. Siege: Puncture. Spawn: Offspring, Bulwark. Plunder: Pickpocket. Delivery: Forestry, Quarrying, Prospecting. Rage: Desperado, Last Stand. Twin Strike: Coffee. Speed: Hasten. Cull: Dogfighter, King Slayer. Regenerate with Nursing. Time of day. One family per x2 / x0.5 token (Rend into Embrittle). Stun: Paralyze (now stuns), Petrify. Wither: Wound. Corrode retired.
+  - a) Apply all
+  - b) Only the merges inside my picks
+  - c) All but the ones I strike
+- **Default:** a
+
+**SKDIST3-2. Spread your picks over Maps 0-40** · Decide · Skills · asked 2026-12-09 · decided superseded
+- 79 distinct picks + Bounty: 56 premiere on Maps 0-20, 24 on 21-40, at most two new a map (your 0, 1, 3, 17, 18 keep theirs). Moves: Ambush 6, Twin Strike 10, Carrion 11, Keen Sense 12, Ink 14, Stun 15, Leech 16, Intimidate 19, Rage 20, Freeze 21, Embrittle 22, Wither, Immolation 24, Bounty 29, Fortify, Loyal 40. Bolts ride free as Arrow kinds: water and shock 12, poison 16, sleep 17, fire 20, bleed 21, frost 22, acid 31.
+  - a) Take it
+  - b) Intimidate stays on 6, Ambush to 21
+  - c) I'll edit the map table
+- **Default:** a
+
+**ELEM1-1. One extra per element** · Decide · Skills · asked 2026-12-09 · decided a, but Shocked stays its own status
+- Fire: Burn (built), and fire thaws Frozen. Water: Wet (built), now +1 from frost as well as shock. Shock: each hit arcs 1 to a unit beside its target, chaining through Wet units; Shocked folds into Fragile. Frost: Freeze (built). Acid: each hit takes 1 Armor for the fight (in place of Corrode) and deals double to Structures. Poison: stacks (built). Decay: a Decaying unit can't heal; its Attack loss goes.
+  - a) All seven
+  - b) All but water's frost bonus
+  - c) Acid and decay now, the rest later
+- **Default:** a
+
 **CORRODE1-1. Retire Corrode, Bounty back in the skill list** · Decide · Skills · asked 2026-12-09
 - Owner: "1. Bounty is still a skill. Just that we might have to rethink it. Add it back. 2. Corrode: too similar to weak. Retire for now, I think - we'll reconfigure it later." Corrode is off every card and list; Acid still applies it as a status. Its three cards (Black Dragon, Glass Octopus, Scorpion) take Weaken at the same levels and numbers. Bounty is a Codex skill again; it plays as before.
   - done
 - **Default:** done
 
+**ARMOURER2-1. Armourer: one name, a defence and an attack kind** · Decide · Skills · asked 2026-12-09 · decided his own: Guard / Armourer / Weaponsmith
+- One family keeps the pool lean. Mentor N – Guard: each ally you play comes in with +0/+N (today's Armourer). Mentor N – Fang: +N/+0. Same rule as now: only while it is Ready; summons don't count.
+  - a) Mentor – Guard / Fang
+  - b) Muster N – Health / Attack
+  - c) two names: Den Mother N / Pack Alpha N
+  - d) keep Armourer, add Armourer – Attack
+- **Default:** a
+
+**NULLIFY1-1. Nullifying skills: three new categories** · Decide · Skills · asked 2026-12-09 · decided a
+- Entry: Hush (the next enemy card's On Emerge does nothing; was 'Startle'). Death: Clean Kill (units it kills skip On Perish). Auras: Muffle (the enemy facing it gives no Leader / Banner / Mentor bonus while it lives). Silence and Spellward already cover ongoing skills and aimed skills.
+  - a) all three
+  - b) Hush and Clean Kill only
+  - c) other names (say which)
+- **Default:** a
+
 **SKILLRULE1. New skills don't dilute the pool** · Rule · Skills · asked 2026-12-09
 - Owner: "Future skills will aim not to dilute the pool. Each skill will be significantly strong, even at the outset." A new skill is clearly strong at Level 1 and fills a role no existing skill or kind fills; variants are kinds of one family (ENG35).
   - settled
 - **Default:** settled
+
+**TRACK1-1. Apply the player analytics tables ("apply it")** · Approve · Supabase · asked 2026-12-09 · decided a
+- supabase/proposed/track1-2026-12-09.sql adds a private analytics area. Players can only add events, through one rate-limited function, and can never read them. It also adds daily totals for your dashboard, a 90-day purge and a "Delete my stats" function, and turns on pg_cron for the two nightly jobs. I tested it on a local copy. No existing data changes. Players see nothing until the client package, which starts with the consent switch.
+  - a) Apply it.
+  - b) Not yet.
+- **Default:** a
+
+**TRACK1-2. Game stats consent: ask everyone, or only the EU / UK?** · Decide · Privacy · asked 2026-12-09 · decided his own: game stats on, device stats asked by region
+- EU / UK law needs a yes before any stats. I recommend asking everyone the same way, off until they say yes. That is one code path with no location guessing; it is the plain route under Singapore's PDPA and the store rules, and it fits "not scummy". The cost is fewer players in the numbers. Under 16: no stats anywhere. Offers get their own 18+ switch later.
+  - a) Ask everyone; off until yes.
+  - b) Ask in the EU / EEA / UK / Switzerland; elsewhere on, with a first-run notice and the Settings switch.
+- **Default:** a
+
+**TRACK1-3. Offer guardrails as firm rules** · Decide · Finance · asked 2026-12-09 · decided a
+- Internal offers only pick which product to show. Firm rules: 1) no offers unless the player confirms 18+; 2) none within 10 minutes of a loss, never in a fight or on a result screen; 3) at most 1 a day and 8 a month; 4) none after S$50 spent in 30 days, and spending never makes offers more frequent; 5) the same price for everyone; 6) a 20% holdout on every offer; 7) no fake timers, and pack odds shown; 8) opting out stops it all.
+  - a) Firm as listed.
+  - b) Firm, with other numbers (say which).
+- **Default:** a
 
 **SKILLGAP1-1. Core skills missing for Maps 0-40: which to plan** · Decide · Skills · asked 2026-12-09
 - Combat keywords are covered; the card layer is thin. 1 Fight or Flight (choose one on play), 2 Sniff Out N (look at top N, take 1), 3 Shoo / Burrow Back (back to hand), 4 Lethal (any hit kills a creature), 5 Burrs N (junk cards in the enemy deck), 6 Startle (cancel the next enemy On Emerge), 7 Trailblaze N (next ally costs N less), 8 Magpie (copy a card from the enemy hand).
@@ -547,11 +473,96 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - c) pick (say which)
 - **Default:** a
 
+**SKILLGAP1-2. New skills on Maps 21-40: your table or the old rule?** · Decide · Skills · asked 2026-12-09 · decided a
+- The settled rule (10-21 RP) says Maps 21-40 only reuse skills learnt on 0-20. Your skill x biome table and BAND1 premiere skills on 25-35. Pick one so placements stop conflicting.
+  - a) your table wins: premieres allowed on 21-40
+  - b) old rule: new skills only on 0-20 and 41+
+- **Default:** a
+
 **SECDB1-1. Apply the database security fixes ("apply it")** · Approve · Supabase · asked 2026-12-09
 - supabase/proposed/secdb1-2026-12-09.sql closes the scan's holes: a new account setting its own rating; one script ending the weekly raid; any player giving themselves any card; the ranked host naming the winner (both players now agree); an old raid RPC; new functions open by default. It drops 7 old backup tables after exporting them. Players see nothing; ranked needs a client update before launch. Apply CHEAT2 A first.
   - a) Apply it all (vacuum #16 at a quiet hour).
   - b) Apply the small ones only: 12, 2, 20, 19.
   - c) Not yet.
+- **Default:** a
+
+**MUSIC4-1. Warm music: live sampler, pre-rendered tracks, or both** · Decide · Audio · asked 2026-12-09 · decided c
+- A: real CC0 orchestra samples played live by a small sampler (1.4 MB once, adapts to the fight). B: the same music pre-rendered and mastered (about 750 kB per minute per track, fixed). Both: B for menu and camp, A for fights. Listen on the page first.
+  - a) A live
+  - b) B pre-rendered
+  - c) both
+  - d) neither: keep tuning today's
+- **Default:** a
+
+**UILAYOUT1-1. Which whole-game UI direction** · Decide · UI · asked 2026-12-09 · decided d
+- Six directions on the canvas: Thumb Dock (one bottom dock, nothing on top), Trail Ring (map is home, a ring of places), Field Journal (every screen a journal page), Rail + Sheet (side rail on iPad / PC, bottom sheet on phone), Camp Hub (home is the camp scene), Card Table (navigation as a fan of cards). Mixes are fine (say which parts).
+  - a) Thumb Dock
+  - b) Trail Ring
+  - c) Field Journal
+  - d) Rail + Sheet
+  - e) Camp Hub
+  - f) Card Table
+- **Default:** d
+
+**AIPIPE1-1. Bug tracker for the code agents** · Decide · Tech · asked 2026-12-09 · decided a
+- You mentioned Jira. GitHub Issues is free and already holds the repo; an agent triages each issue into a package. Jira's free plan needs an account you would create.
+  - a) GitHub Issues
+  - b) Jira (you create it)
+- **Default:** a
+
+**AIPIPE1-2. OmniRoute for bulk side jobs** · Decide · Tech · asked 2026-12-09 · decided b
+- OmniRoute (free, open source) runs on your machine and routes to free model tiers. Use it for captions, translation drafts, persona panels, prompt drafts. Rules: official free tiers on your own keys only; no private code or player data through it (free tiers may log prompts). You install it and add keys; I can't create accounts.
+  - a) yes, with those rules
+  - b) not now
+- **Default:** a
+
+**AIPIPE1-3. How to estimate feature NPS before players** · Decide · Design · asked 2026-12-09 · decided a, phase 2 inside FRICTION1
+- Phase 1 (now): similarity to praised / complained aspects in Steam reviews of close games, a persona panel rating each feature, and fun metrics from our road simulations. Phase 2 (playtest): an in-game NPS question and per-feature thumbs (a Supabase table: your 'apply it').
+  - a) both phases
+  - b) phase 1 only for now
+  - c) wait for real players
+- **Default:** a
+
+**BAND1-1. Maps 40-50: alchemy, then tech, then both** · Decide · Biomes · asked 2026-12-09 · decided a
+- Your 23:45 note: 40-50 is tech & alchemy before magic. Proposal: alchemy from nature on 41-44 (brews, rot and toxins in the ash), tech from the army that fled on 45-48 (scrap, siege, gear), both in the cities on 49-50. Both strands pay Stone or Metal, or fizzle, the habit mana takes over at 51.
+  - a) as proposed
+  - b) mix both strands on every map
+  - c) I'll redraw it
+- **Default:** a
+
+**BAND1-2. Effects for Enable, Flux, Overclock, Fester, Infest** · Decide · Skills · asked 2026-12-09 · decided a, except Fester
+- Enable {X}: on Emerge pay 1 Stone, an ally beside it gets gear {X}. Flux N: Masonry / Refining cost N less Lumber. Overclock: once, Structures beside it act twice this round, then it is Stunned. Fester: its hits stop the target's statuses wearing down. Infest: when a status ticks on its target, each unit beside gets 1 of it.
+  - a) take all five
+  - b) take some (tell me which)
+  - c) I'll write them
+- **Default:** a
+
+**BAND1-3. Brew as the spells' rehearsal; Mana as a 4th tier** · Decide · Skills · asked 2026-12-09 · decided b
+- Brew {X} (Map 42): on Ready pay 1 Stone, an ally beside it gets {X} (Cure 2, Regenerate 1, Sturdy a round, Quick); fizzles free. Greater Brew (49) pays 2 for double. It teaches 'pay or fizzle' before spells cost mana at 51. Separately: is Mana a fourth resource tier above Stone / Metal?
+  - a) Brew yes, Mana a 4th tier
+  - b) Brew yes, Mana its own track
+  - c) no Brew
+- **Default:** a
+
+**BAND1-4. Maps 20-40: five moves** · Decide · Biomes · asked 2026-12-09 · decided superseded (c)
+- Fixes for the same lead three maps running and theme labels with no skill under them: War's core (Formation + Helmet) on 30; Excavate 28 → 31 (Fossils in the karst caves); Alpha 34 → 35 (beside Evolute); Echolocation premieres on 32 (the Oilbird); Keen Sense a light on 25.
+  - a) all five
+  - b) some (tell me which)
+  - c) wait for my 20-40 pass
+- **Default:** c
+
+**SPELL1-1. How greater spells are named** · Decide · Skills · asked 2026-12-09 · decided a
+- You asked for something funnier than Fire I, II, III. Three styles: a critter scale (Mouse Fire, Badger Fire, Bear Fire), kitchen measures (a Pinch, a Pot, a Cauldron of Fire) or manners (a Polite, Rude, Outrageous Fireball). The critter scale fits an animal world and stays short on a card. Internally each spell keeps a 'greater than' link either way.
+  - a) critter scale
+  - b) kitchen measures
+  - c) manners
+  - d) plain I / II / III
+- **Default:** a
+
+**FRAG1-1. Fold Vulnerable into Fragile?** · Decide · Skills · asked 2026-12-09 · decided a
+- Rend gives Vulnerable tokens: x2 damage taken, one wears off each upkeep. Embrittle gives Fragile tokens, which do the same. Two names for one status. Folding: Rend gives Fragile, Vulnerable goes away (Shock stays the 50% one). Engine-only, no card stats change.
+  - a) fold into Fragile
+  - b) keep both
 - **Default:** a
 
 **ENGSK1208-1. Desperado: how it reads 25% and its 2x** · Decide · Skills · asked 2026-12-08 · decided 2026-12-08
@@ -578,12 +589,81 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - a) as built
 - **Default:** a
 
+**SKCOUNT1-1. How many skills a card may carry** · Decide · Cards · asked 2026-12-08 · decided c
+- Two rules disagree: BAL34-2 (a) says about 2.5 on average; your 11-10 call says "2-3 skills, strictly". Six cards carry 4 today (Owl Fletcher, Owl Sentinel, Great Horned Owl, Eagle Diver, Cave Flitter, Echo Screecher: Flying + a day / night key + two more).
+  - a) 2-3 strictly: trim those six
+  - b) 2.5 on average: they may stay
+  - c) Day / night keys don't count
+- **Default:** c
+
+**DAUNT3-1. When Daunt first appears** · Decide · Skills · asked 2026-12-08 · decided b
+- You said 11-25 "daunt can stay, at eyrie heights" (Map 25). BIOME2-C gave Pistol Shrimp and Flashlight Fish Daunt 2 at Level 2 on The Sea Grotto (Map 13). Your design pass sheet has "Daunt, Invisible ride free as kinds" on Map 12. The overnight redesign (not shipped) took Daunt off both: its first carrier there is on Map 25, i.e. option b.
+  - a) Follow the sheet: Daunt as a kind from Map 12
+  - b) Keep the 11-25 rule: no Daunt before Map 25
+- **Default:** a
+
 **DESP1-1. What Desperado does at 25% Health or less** · Decide · Skills · asked 2026-12-07 · decided 2026-12-08
 - Rage (Map 45): below half Health, 2x Attack and takes half. Your Desperado idea: at 25% or less, Twin Strike and takes half. Twin Strike is close to 2x Attack, so (a) is Rage with a lower trigger. (b) keeps the last-gasp feel but makes it the reckless one: Twin Strike, and its hits ignore Armor and Shield, with no damage cut.
   - a) Twin Strike + takes half (your idea)
   - b) Twin Strike + its hits ignore Armor and Shield (no damage cut)
   - c) Twin Strike only
 - **Default:** b
+
+**ART26-1. Which new board frames to switch on** · Pick · Art · asked 2026-12-07 · decided a
+- Six new frame candidates in the Morel Hollow style: lily pond, autumn leaf, cloud stone, honeycomb, driftwood, bramble. Only Morel Hollow's frame is on today (your 12-06 call). Pick any to switch on, and say which map each goes to if not the suggested one (lily pond: a pond map, honeycomb: a bee map, driftwood: a beach map, cloud stone: a sky map, autumn leaf: a forest map, bramble: Old Bramble).
+  - a) None: keep only Morel Hollow's
+  - b) Switch on the ones I name, on the suggested maps
+  - c) All six on the suggested maps
+- **Default:** a
+
+**LORD1-1. The Lord set and where each sits** · Decide · Skills · asked 2026-12-06 · decided a
+- 17 Lords on Maps 0-40, one map each (Herbalist +1). New: Ring of Horns (your all-allies Armor), Slipstream (Flying), Provisioner (Delivery, Foraging), Lead Hunter (Pounce), Quillmaster (Thorns), Gravedigger (On Perish), Bloodletter (Bleed), Colony Queen (Swarm). Built, now classed as Lords: Moonpull (Tide), Shock Attunement, Amplifier. Each sits on a map with 2+ cards of its family.
+  - a) This set and these homes
+  - b) Only the new ones for the families you listed (On Perish, Swarm, Bleed, Armor, Flying)
+  - c) Keep the 6 Lords
+- **Default:** a
+
+**LORD1-2. The bird height map** · Decide · Maps · asked 2026-12-06 · decided a
+- Frigate Rock: a tropical sea stack, the advanced Gannet Cliffs (boobies are the gannets' cousins; frigatebirds rob them in the air). A side map of Gannet Cliffs that opens after Map 12; Dogfighter lives here. Own field Updraft: flyers are Quick. Nothing is displaced.
+  - a) Side map Frigate Rock
+  - b) Retheme The Canopy (18) as a main bird map
+  - c) No bird map; Dogfighter stays on Gannet Cliffs
+- **Default:** a
+
+**LORD1-3. When Ring of Horns fires** · Decide · Skills · asked 2026-12-06 · decided a
+- Your signature-lord on the Musk Ox Matriarch (Wolfsbane Tundra): every ally +1 Armor for a round.
+  - a) On Emerge
+  - b) Once a fight, the first time it is Struck
+  - c) Every 3rd round
+- **Default:** a
+
+**RARPOW1-2. Power creep after Map 20** · Decide · Balance · asked 2026-12-06 · decided a
+- Against your targets, Maps 1-20 cards sit on the line (median -0.2), but Maps 21-30 are 12 points over and 31-40 13 over: the budget's map term grows cards faster than your -10 to +10 slope. Starters sit 24 under even with their -5.
+  - a) Lower the budget's map term to your slope, then re-fit Maps 21-40 down once cards and skills settle
+  - b) Keep it; over-levels and the RPG layers carry the gap
+  - c) Re-measure at 400 games first, then decide
+- **Default:** a
+
+**BIOME4-1. Maps 21-45: Volcano at 40, pensive 41-45** · Decide · Maps · asked 2026-12-06 · decided superseded
+- The volcano run moves to 37-40 and ends at the Sundered Peak, with the Volcano Lair as the submap inside (natural lava tubes). Rimefire Springs leaves the peaks for the taiga lowland (24: hot springs in snow, Frostfen folded in). Then Bamboo 28, a caravan market town 29 and a Legion river fort 30 (gear on natural animals), caves 31, gorge 32, Jungle River 33, Deep Jungle 34-36. 41-45: five quiet maps in the ash after the eruption. Goldfeather and two cities move to 46-49.
+  - a) This lineup
+  - b) As a), but keep the caves at 33: two new natural maps at 29-30, the market and fort as side maps, one Deep Jungle map
+  - c) Keep today's 21-36; add the volcano finale at 40 as a new map, Deep Jungle 37-39
+- **Default:** a
+
+**BIOME4-2. The Wandering leader joins by itself** · Decide · Combat · asked 2026-12-06 · decided a
+- Today your leader waits beside the board and you pay to summon it. Proposal: on Maps 41-45 the Wandering Wizard walks onto your side at the start of every fight, free and without using your play, even when it is not in your deck. Your own leader still waits as usual. If it falls it is gone for that fight. After 45 it is an ordinary leader card.
+  - a) Maps 41-45 only, beside your own leader
+  - b) Always: a Wandering leader you choose as leader starts on the board, free, on every map
+  - c) Both a) and b)
+- **Default:** a
+
+**BIOME4-3. The Wandering Wizard at Map 41** · Decide · Cards · asked 2026-12-06 · decided b
+- The held Wandering Mage (a cat in a starry hat, 4/15, Leader; planned as Map 51's free leader) becomes the Wandering Wizard. At the start of fight 41-1 it joins you in a short scene, like the Traveller in the tutorial, and the card is yours (1 copy, Level 1). Its attacks deal magic damage, though the magic era starts at 51.
+  - a) A gift at 41-1, keeps its magic damage
+  - b) A gift at 41-1, plain damage until Map 51, then magic
+  - c) Earned: the first-clear reward of Map 40's final fight
+- **Default:** a
 
 **RARPOW1-1. Card power targets: rarity, map, over-level, starters** · Rule · Balance · asked 2026-12-06 · decided 2026-12-06
 - Power score 0-100, 50 = average. Super Rare 45-55; each rarity step up or down moves the band 2.5 (Legendary 55-65, Common 35-45). Map offset: Map 0 -10 to Map 100 +10 (0.2 a map; owner edit 12:26, against power creep). Over-level 1 (Level 11): Maps 0-20 catch up to Maps 21-40, and each over-level thins the gap. Starter cards -5 more, the gap 10% smaller each over-level. A target, not a gate.
@@ -675,6 +755,20 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) Live is casual until fights are replayed; the plan only, nothing changes before MODES1 is built after CHEAT2-1.
 
+**BIOMESURVEY1-1. When the factions arrive** · Decide · Maps · asked 2026-12-06 · decided superseded
+- Maps 0-40 stay natural. Evomax and fossils start there as planned, with natural carriers (Stem 31 to Chrysalis 40; Excavate 35, Relict 38). Sub-factions show only as flavour cards on their home maps until their side maps on 41-50. Scrapper opens with the Scrap Yard (45); Devilry comes through the Ashen Choir cult (61-65), learnt at 66; Ecclesia at 77. Cards on 0-40 are Series 0; each line gets its own category when its maps open.
+  - a) This timeline
+  - b) Sub-faction side maps already on 21-40 (natural animals)
+  - c) No faction hints before 41, Evomax and fossils included
+- **Default:** a
+
+**BIOMESURVEY1-2. Civilised cards on Maps 0-40 (CIV1)** · Decide · Cards · asked 2026-12-06 · decided superseded
+- Civilised: a society's animal shown by gear on its body (barding, harness, pack saddle), natural pose, never upright. Today 33 list slots: on the curve for 0-20, about 28 short on 21-40. Plan: 0.5 a map on average at Map 0, rising to 2.5 at Map 40; 12 new cards, 7 re-arts; civilised majorities on the Long Grass (16), Smugglers' Grotto, a new war camp off the Savanna and an optional Legion ford.
+  - a) This plan
+  - b) 50% chance of 1 early, 0-2.5 at random later
+  - c) Civilised cards only on the civilised maps
+- **Default:** a
+
 **BIOMESURVEY1-3. A field of its own on every map** · Decide · Maps · asked 2026-12-06 · decided 2026-12-06
 - 12 maps repeat other maps' fields (4, 6, 10, 11, 12, 18, 24, 26, 32, 34, 35, 36), and the Long Grass lost its Tall Grass. Haunted (ghosts) sits on 5 natural maps. Proposal: the field swaps in the survey (built fields, plus the planned Icefall and Funky Spores) and Haunted renamed (Owl Calls, Wolf Howl, Echoes ...), same rule. Maps 0-20 then need a road re-measure.
   - a) Swaps and renames
@@ -682,6 +776,27 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - c) Keep today's fields
 - **Default:** a
 - **Outcome:** Owner 12-06 11:43: "BIOMESURVEY1-3: one each map. b is not good enough for duplicate effects. Each map can share field effects BUT there must be 1 unique one at least." Every map keeps at least one field of its own; sharing others is fine (BIOME3).
+
+**SKILLSURVEY1-1. Basic skills for Maps 0-10** · Decide · Skills · asked 2026-12-06 · decided superseded
+- Maps 0-10 premiere 40 skills and 8 trigger forms (cap: 2 a map, about 22); Lord and Signature skills (Thanatosis, Octolash, Proliferate) are held apart. Keep 29 basics (Swarm, Guardian, Armor, Pounce, Arrow, Venomous, Bleed, Strangle, Carrion ...). Move Cure, Web, 💀 Spawn and Empower to Maps 11-20. Rampart, Twin Strike, Bulldoze and Leech go later. Trigger forms wait until after Map 20 (⬆️ Draw stays). That makes 46 by Map 20 (SKILLDIST1 planned about 50).
+  - a) This split (section 4)
+  - b) The same, but keep today's trigger forms
+  - c) Keep today's premieres
+- **Default:** a
+
+**SKILLSURVEY1-2. Fold near-duplicate skills into families** · Decide · Skills · asked 2026-12-06 · decided superseded
+- 13 families absorb their near-twins as kinds that ride free, as the arrows do: Gash into Bleed, Poison Barbs into Thorns, Fork into Cleave, Puncture into Siege, Momentum and Carnage into Empower, Offspring and Spawner into Spawn, Exploit, Mighty and Sturdy into the x2 tokens, Shell into Armor, Invisible into Evasive, Daunt into Intimidate, and others. Engine rules stay; only premiere counts and names change.
+  - a) Fold all 13
+  - b) Fold only the one-card skills
+  - c) Keep them separate
+- **Default:** a
+
+**SKILLSURVEY1-3. Plain commons; fun skills on Rare and up** · Decide · Cards · asked 2026-12-06 · decided a, new cards only
+- 42 of the 88 early commons carry two skills or a trigger. On Maps 2-10, 2 of 100 new cards are plain. 12 fun skills sit on Commons (Twin Strike, Fork, Backstab, Immunity ...). On Maps 0-10, a Common gets at most one skill and 2-3 commons a map stay plain (light flags allowed). Maps 11-40 keep 1-2 plain cards a map. Fun skills go on Rare and up.
+  - a) Adopt
+  - b) Plain commons on Maps 0-3 only
+  - c) Leave the cards
+- **Default:** a
 
 **ROAD56-1. Savanna, Taiga and Tundra fights too hard for the rebuilt reference decks** · Decide · Balance · asked 2026-12-05 · decided 2026-12-06
 - The old Map 17-23 reference decks held cards a player can't own there (Otter Centurion x4, Kelpmask Sea Dragon, Dust Hyena) and 4 copies of Rares. Rebuilt the MAPORDER3 way, they are legal but weaker: Savanna Reaches fell from -11 to -42, Taiga and Tundra to -28 / -34. Two rounds of swaps and Shield cuts recovered part; 17-6, 17-7, 22-1, 22-3, 22-7, 22-8, 21-4 stay 30-60 too hard: their lists have no weaker cards and Shield is already 0.
@@ -755,6 +870,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - c) Keep today's prices.
 - **Default:** a
 - **Outcome:** Owner 12-06 11:43: "SKILL repricing can always happen as we go. don't need to ask me. When there's update- just update." a) apply the measured prices (PRICE4); his cards keep their skills (FOLD9-1 rule).
+
+**BUDGETF1-1. Change the Wait / Lumber terms of the budget?** · Decide · Balance · asked 2026-12-04 · decided c
+- Re-rated on the road's terms (15-Health brambles, 6 copies each, Levels 1 and 10), BUDGETF1's cut does not hold: Wait's credit is within 20% of its cost. Lumber is the gap: one Lumber costs a card about 9.5 stat points, credited 3.2. Stats barely lift Lumber 2+ cards (each Lumber is a pitched card), so no budget term fixes those.
+  - a) perLumber 2.5 → 8, Wait kept: 18 cards lifted now, 380 under 85% until a buff pass.
+  - b) BUDGETF1's terms (228 over budget): not supported.
+  - c) No change; Lumber 2+ costs go to your redesign.
+- **Default:** c
 
 **ROAD54-1. Road fights the allowed levers can't fix** · Decide · Balance · asked 2026-12-04 · decided 2026-12-04
 - Two more rounds (Shield up to the rule, themed swaps, grown decks) moved 4-A-2 into band and 4-A-4 / 12-4 / 14-3 closer, but 16 of 151 Maps 0-20 fights stay 20+ off. Too hard: 10-1 30%, 11-7 23%, 14-6 29%, 4-A-4 33%, 17-6 42%, 14-1 47%. Too easy: 2-4 100%, 3-5 96%, 18-3 95%, 7-A-3 91%, 7-3 89%, 3-7 88%, 19-7 74%. On most, every legal swap moves the wrong way (the deck is already its list's weakest or strongest).
@@ -1397,6 +1519,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** c
 - **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → c) Not now, after ARCH1-5
 
+**CPU2-1. Run the turn planner on the road CPU** · Decide · Engine · asked 2026-11-28 · decided a, after BALROAD3
+- Road fights on Maps 0-20 use the Basic CPU, which skips the turn planner (your note #26 asks for it; A1, not built). Measured: with it, players win 2.9 ± 0.4 points less on Basic fights; road 107 → 84 of 131 in band, mostly Map 1 (1-2 drops 32). Map 1 would need a retune first.
+  - a) Planner at Basic, noise kept; retune
+  - b) Add a Smart-lite level between Basic and Smart
+  - c) Leave it
+- **Default:** a
+
 **CPU2-2. Should the CPU read On Death skills** · Decide · Engine · asked 2026-11-28 · decided 2026-12-01
 - No CPU term reads On Death. It feeds Rend units and ignores Sting, Alarm, Brood. Reading them makes ARCH1-2's death cards matter, and the CPU slightly stronger.
   - a) Read them in kill and doom checks
@@ -1943,6 +2072,12 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - b) Leave them; the rule only warns
 - **Default:** a
 - **Outcome:** Claude decided (your words 2026-12-01 22:43: "Clear all my decisions and decide by yourself. Those critical you can leave to me, max 10.") → superseded by the map rebuild (CARDMAP1 lists, MAPORDER1-D)
+
+**ECON1-1. Packs cost Leaves only (no Gold Leaves)?** · Decide · Economy · asked 2026-11-22 · decided a
+- With Leaves only (Pouch 80, Chest 100, Case 125 for 5 cards) a free player can buy every pack and holds 51-69% of the next map's strong deck. Keeping a Gold Leaves part leaves free players on Pouches, about 17-20%. Phase 2 builds the default; design: docs/design/econ1-2026-11-22.md.
+  - a) Leaves only
+  - b) Keep a Gold Leaves part (Chest +10, Case +18)
+- **Default:** a
 
 **ECON1-2. Faction packs: 3 cards or 5?** · Decide · Economy · asked 2026-11-22 · decided 2026-12-01
 - Basic packs go to 5 cards (your call). Faction packs are paced so their first Rare lands on Map 14; 5 cards would bring faction cards about 1.7x as fast and need that gate retuned.
@@ -2533,6 +2668,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - c) Leave them.
 - **Default:** a
 - **Outcome:** Claude's call (owner 11-19 22:18: settle the easy decisions): Closed as superseded: REDESIGN3 / FOLD6 refit the Maps 0-20 cards within budget().ok; what is left is CARDPOW2-1.
+
+**CHEAT2-1. Apply the cheat-detection SQL ("apply it")** · Approve · Supabase · asked 2026-11-16 · decided a, without block F
+- supabase/proposed/cheat2-2026-11-16.sql. A: the old market functions let two accounts create Leaves (urgent fix). B-G: a flags table, fight hand-in checks, daily reward caps, burst notes, ranked-draw rules, six functions hardened. All only flag; players see nothing. H is separate. Needs your "apply it".
+  - a) Apply A-G.
+  - b) Apply A only.
+  - c) Not yet.
+- **Default:** a
 
 **ARROW1-1. Arrows and Bolts are one skill each; Arrows slow, Bolts fast** · Decide · Skills · asked 2026-11-16 · decided 2026-11-16
 - All arrow variants (serrated/bleed, poison, sleep, paralysis and other status arrows, fire, electric, water and other elements) count as one skill; the same for bolts. Arrows fire slower than normal (speed 0), Bolts faster (speed 2). Arrow (Flaming) is Map 20's skill; Fire Bolt goes on the Dragon Lair map. Some list skills may sit on submaps instead of Maps 0-20.
@@ -3208,6 +3350,12 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - b) Not yet.
 - **Default:** a
 
+**NET1-2. When to upgrade hosting plans** · Decide · Network · asked 2026-11-12 · decided a, as alert points
+- After NET1 the first limits are Supabase Free's realtime (200 connections: about 200 players signed in at once) and Vercel Hobby's 100 GB a month (about 650 daily players at one release a day). Nothing is bought; this only sets the trigger. Limits quoted from memory; re-check before buying.
+  - a) Supabase Pro near 150 players online; Vercel Pro near 80 GB a month.
+  - b) Other thresholds.
+- **Default:** a
+
 **NET1-3. Next network steps** · Decide · Network · asked 2026-11-12 · decided 2026-11-19
 - Three changes would cut load further: open realtime only on the Friends, Arena and co-op screens; split index.html into cached files so a release doesn't re-download all 5 MB; let the server pick ghost opponents (a sign-in reads up to 3,000 rows).
   - a) Do all three next.
@@ -3310,6 +3458,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** Claude's call (owner 11-19 22:18: settle the easy decisions): a) Keep them as SPECIAL leaders there (not obtainable from those fights). No change.
 
+**GUIDE1-1. Claude Code hooks (needs your yes)** · Decide · Tools · asked 2026-11-11 · decided a
+- Three hooks in .claude/settings.json: check a .js file's syntax after each edit; block reading the huge generated files (cards.json, index.html, language packs) and print the jq / grep way instead; warn on edits to generated files. They save tokens and catch broken edits. It is a settings change, so I wait for you.
+  - a) Add all three.
+  - b) Only the syntax check.
+  - c) None.
+- **Default:** a
+
 **SKIR1-1. K14 reads the new lists** · Decide · Balance · asked 2026-11-11 · decided 2026-11-19
 - K14 (carried cards 1 copy, 6 in all) took 'own card' from each card's old source map. Under the new lists Ashen Spurn had 2 own cards and Map 1 had 5. Now a card first listed on a map counts as that map's own.
   - a) Keep.
@@ -3379,6 +3534,13 @@ _Generated from `decisions.json` (2026-12-09). The hub has a searchable, filtera
   - b) Deal from the 100.
 - **Default:** a
 - **Outcome:** Claude's call (owner 11-19 22:18: settle the easy decisions): a) Keep dealing the 10. SKWK3 rebuilt the 10 on today's cards.
+
+**DESK2-1. Steam demo scope** · Decide · Desktop · asked 2026-11-11 · decided a
+- The desktop app now runs the game fully offline (single-player). A Steam demo needs a cut-off point.
+  - a) Maps 0-5 and their side maps.
+  - b) Maps 0-10.
+  - c) Another cut (tell me).
+- **Default:** a
 
 **DESK2-2. Packs for guests on desktop** · Decide · Desktop · asked 2026-11-11 · decided 2026-12-01
 - Offline, a guest can't open Shop packs today ("Sign in to open packs"), because packs are server-checked.
