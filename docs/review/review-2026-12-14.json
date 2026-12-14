@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 21:55",
+  "asof": "2026-12-14 22:10",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -83,9 +83,83 @@
           ]
         },
         {
-          "title": "11. NEXT TURN banner: a light glow under the dark blue text",
+          "title": "11. NEXT TURN glow and strong red pills: built for the next update",
           "lines": [
-            "Queued right after the balance re-tune; checked on desktop and phone, light and dark."
+            "NEXT TURN has a light warm glow under the dark blue text, in every theme (NEXTTURN1).",
+            "Your 15:32 note: the map-skill pills use the strong red, not the weak red.",
+            "Goes live with the next release."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "🖥️ UI and layout: your asks still open",
+      "items": [
+        {
+          "title": "Conquest map: a moving background, no overlaps, no skirmish plot (your 15:25, SS#1)",
+          "lines": [
+            "Queued as CONQ1, right after the next release: a 2.5D parallax background per region.",
+            "Fix the elements that stack over each other; remove the skirmish-positions dot strip from each map card."
+          ]
+        },
+        {
+          "title": "Profile cards: a large one and a small one (your 19:25)",
+          "lines": [
+            "You edit the large card and it sets the small one; map art only on CPU rivals' cards; editing unlocks later, and before that the game grows it for you.",
+            "Built as PROFILE1 once you answer the three decisions."
+          ],
+          "decisions": [
+            "PROFILE-1",
+            "PROFILE-2",
+            "PROFILE-3"
+          ]
+        },
+        {
+          "title": "How each picture sits on screen (your 15:25, SS#2 and SS#3)",
+          "lines": [
+            "Battle floor: looking down at the ground, wide. Background: the place around the board at eye level, plus the colour grade. Map art: high level, near-isometric. Profile card art is a fourth kind.",
+            "No card slots in any picture. Written into the style guide (section 10); the scene-art pilot shows all three kinds for 3 maps; the full run waits for your yes."
+          ]
+        },
+        {
+          "title": "Phones feel squeezed: the UI/UX revamp for phone, iPad and PC (your 12-03)",
+          "lines": [
+            "Shipped so far: the three layout frames (NAV3) and one nav map with one top bar (NAV4).",
+            "The full revamp of every screen waits behind the card redesign pass, as you set on 12-03. The 10+ designs per page (item 3 above) feed it."
+          ]
+        },
+        {
+          "title": "Smaller UI fixes still open",
+          "lines": [
+            "Map node panel: \"This map's cards\" as name pills.",
+            "Phones (390 px): the sign-in banner sits over the node panel.",
+            "The brand tile, and the first 0.8 s dim when a page opens."
+          ]
+        },
+        {
+          "title": "Huge cards should look huge (your 12-12 00:15)",
+          "lines": [
+            "Today a Huge card is a normal-width card shifted across its two slots, so it reads as a normal card in a wide gap.",
+            "Option: a real wide two-slot card. Your idea of a Huge cost that also takes next turn's summon is kept; Tiny (needs no summon, as many as Lumber allows) is not built yet."
+          ],
+          "decisions": [
+            "BLOOM2-2"
+          ]
+        },
+        {
+          "title": "Quick is missing from the Codex (your 12-12 00:20)",
+          "lines": [
+            "Quick was folded into Swift on 11-18, so the Codex skips it; Hasten still grants Quick in fights.",
+            "Your call: bring Quick back, rename Swift to Quick, or keep Swift."
+          ],
+          "decisions": [
+            "QUICK-1"
+          ]
+        },
+        {
+          "title": "Everything else",
+          "lines": [
+            "The 📋 Backlog list further down this tab shows every open item in the action items (178), by section."
           ]
         }
       ]
@@ -303,11 +377,11 @@
           ]
         },
         {
-          "title": "Wide battlefields (fixes the zoomed-in look)",
+          "title": "Wide battlefields: held after your 15:25 note",
           "lines": [
-            "Cause: the floors were 256 px squares stretched ~5x on a wide board, showing only a middle band.",
-            "41 new wide floors (344x192) with a farther camera; 33 from PixelLab, 8 from Gemini (softer: Tide Pools, Storm Reef, Ashen Slopes show it most).",
-            "Next package (BF2) puts them in the game with the display change, plus the 6 field pictures."
+            "Cause of the zoomed-in look: the floors were 256 px squares stretched ~5x on a wide board, showing only a middle band.",
+            "41 wide floors (344x192) were drawn, but at eye level; you said floors look down at the ground like Grounds, so they are not going in as floors (BF2 held).",
+            "Floors are redone top-down in the scene-art run (pilot above); these 41 may serve as backgrounds."
           ],
           "images": [
             {
