@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids barrow-leech-bat --tag skprem1-0-20b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "barrow-leech-bat",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 2,
+    "health": 9
+   },
+   "to": {
+    "attack": 2,
+    "health": 8
+   },
+   "before": "L1 104%! L3 97% L10 105%!",
+   "after": "L1 97% L3 90% L10 100%",
+   "note": "over L1 104%! L3 97% L10 105%! -> L1 97% L3 90% L10 100%; 2/9 -> 2/8 (skills and their levels kept).",
+   "why": "L1 104% of N 18.88 (cap 2 40%), S -1.05: parasite -2.66, nocturnal 1.61",
+   "pkg": "skprem1-0-20b"
+  }
+ ],
+ "flags": []
+}
