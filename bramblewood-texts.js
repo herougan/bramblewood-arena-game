@@ -1285,7 +1285,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.fxx-bishop-path": "On the slant: half a step or one column to the side, as with interlocked ranks, Fork prongs, Backstab and Crab Claws.",
   "ui.fx-mirage": "From round 2, each player gets a 1/1 Illusion beside one of their units every round.",
   "ui.fxx-mirage": "None if both slots are taken. The Illusion copies only Flying, Tide, Swimmer, Haste and Speed.",
-  "ui.fx-canopy": "Treetops: Pounce +2 damage, Swift and Quick units Evasive, no Flying dodge, Bounty +1.",
+  "ui.fx-canopy": "Treetops: Pounce +2 damage, Quick units Evasive, no Flying dodge, Bounty +1.",
   "ui.fx-slippery": "Ice everywhere: attacks at units miss 1 in 2; triggers and on-hit effects fail 1 in 2.",
   "ui.fx-glass-storm": "Sandstorm and random wind; from round 2, every unit takes 1 glass damage a round.",
   "ui.fxx-glass-storm": "Sandstorm: attacks miss 1 in 4, except from Dry units.",
@@ -1675,7 +1675,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk3-harbinger": "Whenever another unit dies, on either side, it gains +{n}/+{n} (up to {cap} a round).",
   "ui.sk3-harbinger-codex": "An On Any Death trigger: off while it is Waiting, Stunned, Frozen or Asleep.",
   "ui.sk3-spotter": "While it lives, your units' attacks, shots and skills can't miss or be dodged.",
-  "ui.sk3-spotter-codex": "Evasive, Swift, Flying, Smoke, fog, darkness, Blind and Invisible don't stop them. A Legendary dodge still rolls, as for True Strike.",
+  "ui.sk3-spotter-codex": "Evasive, Quick, Flying, Smoke, fog, darkness, Blind and Invisible don't stop them. A Legendary dodge still rolls, as for True Strike.",
   "ui.sk3-silence": "Its attacks Silence the target for {n} rounds.",
   "ui.sk3-silence-1": "Its attacks Silence the target for a round.",
   "ui.sk3-silence-codex": "Silenced: its skills and triggers are off; its Attack and Health stay. Unlike Freeze or Sleep, it still swings.",
@@ -1823,7 +1823,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-sentry": "When an enemy enters one of the 3 slots facing it, deal {n} damage to it.",
   "ui.sk-sentry-codex": "On Enemy Enters (Facing): Damage N. Played, spawned, stepping up or moved in. Off while Waiting, Stunned, Frozen or Asleep.",
   "ui.sk-expose": "Its hits strip the target's hiding for {n} rounds: Invisible, Evasive, Smoke and Shadow stop working.",
-  "ui.sk-expose-codex": "On Hit: Expose N. A Stealth unit is blocked as anyone is. Flying and Swift still dodge.",
+  "ui.sk-expose-codex": "On Hit: Expose N. A Stealth unit is blocked as anyone is. Flying and Quick still dodge.",
   "ui.sk-exploit": "Its hits put {n} Exploit tokens on the target: each later hit on it deals 1 more.",
   "ui.sk-exploit-codex": "On Hit: Exploit N. Each hit uses one token, shots too; Poison and Bleed ticks don't. Armor still counts.",
   "ui.sk-siege": "Deals {n} more damage to Structures and to the enemy bramble.",
@@ -4387,7 +4387,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.eq-floor-trap": "Trap: the next unit that comes in takes {n}",
   "ui.eq-floor-scorch": "Hot Coal: the next unit that comes in takes {n} fire",
   "ui.eq-floor-deep-water": "Deep Water: a unit here is Wet and takes {n} water a round (not Tide units or flyers)",
-  "ui.eq-floor-mud": "Mud: Wait +{n} on coming in; no Quick, Swift or Pounce here (not flyers)",
+  "ui.eq-floor-mud": "Mud: Wait +{n} on coming in; no Quick or Pounce here (not flyers)",
   "ui.eq-floor-high-ground": "High Ground: shots from here deal {n} more; no misses in fog",
   "ui.eq-floor-spores": "Confusion Spores: Confused on coming in and every round; the wind blows them away",
   "ui.eq-floor-camouflage": "Camouflage: Stealth until it first swings from here",
@@ -4418,7 +4418,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.tf20-timberfall": "From round 2, {n}% a round: a redwood falls along a column: 4 to both sides, both slots Rubble.",
   "ui.tf20-mudflats-name": "Mud Flats",
   "ui.tf20-mudflats-short": "At Ebb, {n} slots a side: Mud",
-  "ui.tf20-mudflats": "At each Ebb, {n} slots a side turn to Mud: Wait +1, and no Swift or Pounce there.",
+  "ui.tf20-mudflats": "At each Ebb, {n} slots a side turn to Mud: Wait +1, and no Quick or Pounce there.",
   "ui.tf20-mudflats-codex": "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.",
   "ui.tf20-branches-name": "High Branches",
   "ui.tf20-branches-short": "{n} slots a side: High Ground",
@@ -4446,7 +4446,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skn-guard": "Guard",
   "ui.sk-guard": "Allies beside it have +{n} Armor and +{n} Health.",
   "ui.sk-guard-codex": "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.",
-  "ui.sk-weaken-codex": "It never takes Attack below 1."
+  "ui.sk-weaken-codex": "It never takes Attack below 1.",
+  "ui.skn-quick": "Quick",
+  "ui.sk-quick": "Always attacks first, and dodges half the attacks from units without Quick."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
