@@ -1,0 +1,73 @@
+{
+ "road": {
+  "21": {
+   "pool": 106,
+   "score": 70.2,
+   "repaired": [
+    "blue-ringed-octopus x1 -> wolf-spider-mother x1",
+    "rock-pool-starfish x1 -> banded-sea-krait x1"
+   ],
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    },
+    {
+     "id": "monarch-wingblade",
+     "name": "Monarch Butterfly",
+     "n": 1
+    },
+    {
+     "id": "crimson-wing-duelist-cadet",
+     "name": "Crimson Wing Duelist Cadet",
+     "n": 1
+    },
+    {
+     "id": "savanna-cheetah",
+     "name": "Cheetah",
+     "n": 2
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 1
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "name": "Common Kestrel",
+     "n": 2
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe",
+     "n": 3
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "n": 1
+    },
+    {
+     "id": "banded-sea-krait",
+     "name": "Banded Sea Krait",
+     "n": 1
+    }
+   ],
+   "level": 4.08,
+   "generated": "2026-12-14"
+  }
+ },
+ "note": "Map reference decks, a record (tools/skirmish_pass.js decks --pool=road --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.",
+ "pool": "road: Base + every earlier main map's reward cards"
+}
