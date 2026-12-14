@@ -5676,7 +5676,7 @@
  "Guard": "Wache",
  "Allies beside it have +{n} Armor and +{n} Health.": "Verbündete daneben haben +{n} Rüstung und +{n} Leben.",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Solange sie lebt. Fällt sie, behalten sie mindestens 1 Leben. Zwei Wachen zählen zusammen.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Beim ersten Treffer im Kampf verstecken es und die Verbündeten daneben sich bis zum Ende der nächsten Runde im Rauch.",
  "It never takes Attack below 1.": "Es senkt den Angriff nie unter 1.",
- "Take N Attack from a chosen target for good, never below 1.": "Nimmt einem gewählten Ziel dauerhaft N Angriff, nie unter 1."
+ "Take N Attack from a chosen target for good, never below 1.": "Nimmt einem gewählten Ziel dauerhaft N Angriff, nie unter 1.",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "Beim ersten Treffer im Kampf verstecken es und die Verbündeten daneben sich bis zum Ende der nächsten Runde im Rauch."
 }

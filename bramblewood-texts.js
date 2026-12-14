@@ -4342,7 +4342,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-echolocation": "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.",
   "ui.sk-echolocation-codex": "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.",
   "ui.skn-ink": "Ink",
-  "ui.sk-ink": "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.",
+  "ui.sk-ink": "When first hit each fight, it and the allies beside it hide in Smoke through the next round.",
   "ui.sk-ink-codex": "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.",
   "ui.echo1-log-ink": "🦑 {name} is hidden in ink.",
   "ui.skn-wet": "Wet",

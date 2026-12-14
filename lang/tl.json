@@ -5677,7 +5677,7 @@
  "Guard": "Bantay",
  "Allies beside it have +{n} Armor and +{n} Health.": "May +{n} Baluti at +{n} Buhay ang mga kakampi sa tabi nito.",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Habang buhay ito. Kapag wala na, may natitira silang kahit 1 Buhay. Nagdaragdag ang dalawang Bantay.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Sa unang tama rito bawat laban, nagtatago ito at ang mga kakampi sa tabi sa Usok hanggang matapos ang susunod na round.",
  "It never takes Attack below 1.": "Hindi nito ibinababa ang Atake sa ilalim ng 1.",
- "Take N Attack from a chosen target for good, never below 1.": "Bawasan nang tuluyan ng N Atake ang napiling target, hindi bababa sa 1."
+ "Take N Attack from a chosen target for good, never below 1.": "Bawasan nang tuluyan ng N Atake ang napiling target, hindi bababa sa 1.",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "Sa unang tama rito bawat laban, nagtatago ito at ang mga kakampi sa tabi sa Usok hanggang matapos ang susunod na round."
 }

@@ -5679,7 +5679,7 @@
  "Guard": "காவல்",
  "Allies beside it have +{n} Armor and +{n} Health.": "அருகிலுள்ள கூட்டாளிகளுக்கு +{n} கவசம், +{n} உயிர்.",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "இது உயிருடன் இருக்கும் வரை. இது போனதும், அவற்றுக்கு குறைந்தது 1 உயிர் இருக்கும். இரண்டு காவல்கள் கூடும்.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "ஒவ்வொரு சண்டையிலும் முதலில் தாக்கப்படும்போது, இதுவும் அருகிலுள்ள கூட்டாளிகளும் அடுத்த சுற்றின் முடிவு வரை புகையில் மறையும்.",
  "It never takes Attack below 1.": "இது தாக்குதலை 1-க்குக் கீழே குறைக்காது.",
- "Take N Attack from a chosen target for good, never below 1.": "தேர்ந்த இலக்கிடமிருந்து N தாக்குதலை நிரந்தரமாக எடு, 1-க்குக் கீழே அல்ல."
+ "Take N Attack from a chosen target for good, never below 1.": "தேர்ந்த இலக்கிடமிருந்து N தாக்குதலை நிரந்தரமாக எடு, 1-க்குக் கீழே அல்ல.",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "ஒவ்வொரு சண்டையிலும் முதலில் தாக்கப்படும்போது, இதுவும் அருகிலுள்ள கூட்டாளிகளும் அடுத்த சுற்றின் முடிவு வரை புகையில் மறையும்."
 }

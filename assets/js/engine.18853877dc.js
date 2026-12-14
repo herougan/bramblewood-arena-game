@@ -27584,7 +27584,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3ee45b35bd", "es": "assets/lang/es.js?v=9c5db239f6", "fr": "assets/lang/fr.js?v=ab05059d3b", "id": "assets/lang/id.js?v=d4687aa50a", "it": "assets/lang/it.js?v=bfe40690e7", "ja": "assets/lang/ja.js?v=f2c5ced367", "ko": "assets/lang/ko.js?v=c2d12ee4b1", "pt": "assets/lang/pt.js?v=1e6bfd96d0", "ta": "assets/lang/ta.js?v=a2a06bca7b", "tl": "assets/lang/tl.js?v=b0bd4b961c", "zh-Hans": "assets/lang/zh-Hans.js?v=badc3aa5c5", "zh-Hant": "assets/lang/zh-Hant.js?v=6d41f11630"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=dce73c1eea", "es": "assets/lang/es.js?v=52c62fa40f", "fr": "assets/lang/fr.js?v=7fee529f2e", "id": "assets/lang/id.js?v=4e16be4ddb", "it": "assets/lang/it.js?v=e6de449e19", "ja": "assets/lang/ja.js?v=3849057dc1", "ko": "assets/lang/ko.js?v=160181a603", "pt": "assets/lang/pt.js?v=1ad818c904", "ta": "assets/lang/ta.js?v=fc958f1210", "tl": "assets/lang/tl.js?v=6560be1ce5", "zh-Hans": "assets/lang/zh-Hans.js?v=ae5d7af72c", "zh-Hant": "assets/lang/zh-Hant.js?v=010ae3837b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32031,7 +32031,7 @@ const TEXT =  {
   "ui.sk-echolocation": "Darkness, Blind, Smoke and Fog never make it miss. A Stealth enemy facing it can't slip past.",
   "ui.sk-echolocation-codex": "Flying and Shadow targets too, and it can't be Blinded. Evasive still dodges it: finding Evasive units is Keen Sense's.",
   "ui.skn-ink": "Ink",
-  "ui.sk-ink": "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.",
+  "ui.sk-ink": "When first hit each fight, it and the allies beside it hide in Smoke through the next round.",
   "ui.sk-ink-codex": "In Smoke, enemy swings at them miss 1 in 2. Echolocation and True Strike see through it.",
   "ui.echo1-log-ink": "🦑 {name} is hidden in ink.",
   "ui.skn-wet": "Wet",

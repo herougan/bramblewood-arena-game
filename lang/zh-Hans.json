@@ -5677,7 +5677,7 @@
  "Guard": "守卫",
  "Allies beside it have +{n} Armor and +{n} Health.": "身旁的友军护甲+{n}、生命+{n}。",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "它在场时生效。它离场后，它们至少保留1点生命。两个守卫可叠加。",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "每场战斗第一次被击中时，它和身旁的友军躲进烟雾，持续到下一回合结束。",
  "It never takes Attack below 1.": "攻击永远不会被降到1以下。",
- "Take N Attack from a chosen target for good, never below 1.": "永久夺走所选目标N点攻击，最低降到1。"
+ "Take N Attack from a chosen target for good, never below 1.": "永久夺走所选目标N点攻击，最低降到1。",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "每场战斗第一次被击中时，它和身旁的友军躲进烟雾，持续到下一回合结束。"
 }

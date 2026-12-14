@@ -5678,7 +5678,7 @@
  "Guard": "Pengawal",
  "Allies beside it have +{n} Armor and +{n} Health.": "Sekutu di sampingnya mendapat +{n} Zirah dan +{n} Nyawa.",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Selama ia hidup. Saat ia pergi, mereka tetap punya minimal 1 Nyawa. Dua Pengawal bertambah.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Saat pertama terkena tiap pertarungan, ia dan sekutu di sampingnya bersembunyi dalam Asap sampai akhir ronde berikutnya.",
  "It never takes Attack below 1.": "Tidak pernah menurunkan Serangan di bawah 1.",
- "Take N Attack from a chosen target for good, never below 1.": "Ambil N Serangan dari target pilihan untuk selamanya, tidak di bawah 1."
+ "Take N Attack from a chosen target for good, never below 1.": "Ambil N Serangan dari target pilihan untuk selamanya, tidak di bawah 1.",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "Saat pertama terkena tiap pertarungan, ia dan sekutu di sampingnya bersembunyi dalam Asap sampai akhir ronde berikutnya."
 }

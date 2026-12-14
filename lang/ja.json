@@ -5677,7 +5677,7 @@
  "Guard": "護衛",
  "Allies beside it have +{n} Armor and +{n} Health.": "隣の味方はアーマー+{n}、体力+{n}。",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "これが生きている間。いなくなっても体力は1以上残る。護衛2体は重なる。",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "各戦闘で初めて攻撃を受けると、自身と隣の味方が次のラウンドの終わりまで煙に隠れる。",
  "It never takes Attack below 1.": "攻撃を1未満には下げない。",
- "Take N Attack from a chosen target for good, never below 1.": "選んだ対象の攻撃をN永続的に下げる（1未満にはならない）。"
+ "Take N Attack from a chosen target for good, never below 1.": "選んだ対象の攻撃をN永続的に下げる（1未満にはならない）。",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "各戦闘で初めて攻撃を受けると、自身と隣の味方が次のラウンドの終わりまで煙に隠れる。"
 }

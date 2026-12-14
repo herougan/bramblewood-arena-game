@@ -90,7 +90,7 @@ ok(/const CANOPY_SHARE = 0\.21;/.test(rd('bramblewood-budget.js')), 'CANOPY_SHAR
 { const app = rd('arena_app.js'); ok(/\{key:'weaponsmith', category:'passive', label:TX\('ui\.skn-weaponsmith'\)/.test(app) && /\{key:'guard', category:'passive', label:TX\('ui\.skn-guard'\)/.test(app) && /weaponsmith:'🛠️', guard:'⛑️'/.test(app), 'registry and icons');
   ok(/armourer: \{sk:\['armourer', 'weaponsmith'\]/.test(app) && /f\.weaponsmith && ev\.amount > 0/.test(app), 'the smiths\' buff has its look (FX1206 armourer, toward the ally)'); }
 { const T = require('../bramblewood-texts.js'), TX = T.TEXT || T; const keys = ['ui.skn-weaponsmith', 'ui.sk-weaponsmith', 'ui.skn-guard', 'ui.sk-guard', 'ui.sk-guard-codex', 'ui.sk-weaken-codex', 'ui.sk-armourer', 'ui.sk-ink', 'ui.act-weaken-desc'];
-  ok(keys.every(k=> TX[k]), 'TX keys'); ok(/Health/.test(TX['ui.sk-armourer']) && /next round/.test(TX['ui.sk-ink']) && /below 1/.test(TX['ui.act-weaken-desc']), 'the changed lines say the new rules');
+  ok(keys.every(k=> TX[k]), 'TX keys'); ok(/Health/.test(TX['ui.sk-armourer']) && /through the next round/.test(TX['ui.sk-ink']) && /below 1/.test(TX['ui.act-weaken-desc']), 'the changed lines say the new rules');
   ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(l=>{ const pk = J('lang/' + l + '.json'); ok(keys.every(k=> pk[TX[k]] && pk[TX[k]] !== TX[k]), l + ' pack rows'); }); }
 { const run = seed=>{ const {e, P} = mk(seed); put(e, P, 1, 'b1-arm', -1); put(e, P, 1, 'b1-ws', 1); put(e, P, 1, 'b1-guard', 0); put(e, P, 1, 'b1-dummy', 2); put(e, P, 2, 'b1-hit5', 0); put(e, P, 2, 'b1-weaken2', 1);
     const out = []; for(let r = 1; r <= 4; r++) out.push(fight(e, P, r)); return JSON.stringify(out); };

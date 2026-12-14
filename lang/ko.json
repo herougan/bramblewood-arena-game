@@ -5679,7 +5679,7 @@
  "Guard": "호위",
  "Allies beside it have +{n} Armor and +{n} Health.": "옆의 아군은 방어구 +{n}, 체력 +{n}.",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "살아 있는 동안. 사라져도 체력은 1 이상 남아요. 호위 둘은 더해져요.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "매 전투 처음 맞으면, 자신과 옆의 아군이 다음 라운드가 끝날 때까지 연기 속에 숨어요.",
  "It never takes Attack below 1.": "공격력을 1 아래로는 낮추지 않아요.",
- "Take N Attack from a chosen target for good, never below 1.": "고른 대상의 공격력을 N 영구히 빼앗아요. 1 아래로는 안 돼요."
+ "Take N Attack from a chosen target for good, never below 1.": "고른 대상의 공격력을 N 영구히 빼앗아요. 1 아래로는 안 돼요.",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "매 전투 처음 맞으면, 자신과 옆의 아군이 다음 라운드가 끝날 때까지 연기 속에 숨어요."
 }

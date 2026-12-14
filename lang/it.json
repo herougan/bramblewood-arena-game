@@ -5678,7 +5678,7 @@
  "Guard": "Guardia",
  "Allies beside it have +{n} Armor and +{n} Health.": "Gli alleati accanto hanno +{n} Armatura e +{n} Salute.",
  "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.": "Finché vive. Quando se ne va, restano con almeno 1 Salute. Due Guardie si sommano.",
- "When first hit each fight, it and the allies beside it hide in Smoke until the end of the next round.": "Al primo colpo subito in uno scontro, lui e gli alleati accanto si nascondono nel Fumo fino alla fine del prossimo round.",
  "It never takes Attack below 1.": "Non porta mai l’Attacco sotto 1.",
- "Take N Attack from a chosen target for good, never below 1.": "Toglie N di Attacco a un bersaglio scelto, per sempre, mai sotto 1."
+ "Take N Attack from a chosen target for good, never below 1.": "Toglie N di Attacco a un bersaglio scelto, per sempre, mai sotto 1.",
+ "When first hit each fight, it and the allies beside it hide in Smoke through the next round.": "Al primo colpo subito in uno scontro, lui e gli alleati accanto si nascondono nel Fumo fino alla fine del prossimo round."
 }
