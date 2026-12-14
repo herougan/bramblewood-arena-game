@@ -72,7 +72,7 @@ const leaderBlock = between('// DECK_LEADER_SY2:BEGIN', '// DECK_LEADER_SY2:END'
 ok(leaderBlock.length > 1000, '0. the DECK_LEADER_SY2 block is there');
 // 2026-10-19 (package SY2): the real deck switch and the three legacy saves (the SY harness stubbed switchActiveDeck, which hid the bug)
 const appFns = ['genDeckId', 'loadMyDecks', 'saveMyDecks', 'loadActiveDeckId', 'saveActiveDeckId', 'setMainDeck', 'createNewDeck', 'renameDeck', 'deleteDeck',
-  'cloudPushDecks', 'deckSyncFlush', 'deckSyncRetrySoon', 'deckSyncPull', 'deckSyncOnWake', 'setDeckSyncState', 'renderDeckSyncInd',
+  'cloudPushDecks', 'deckSyncFlush', 'deckSyncRetrySoon', 'deckSyncPull', 'deckSyncOnWake', 'setDeckSyncState',
   'deckTotal', 'saveMyDeck', 'saveMyCharacter', 'saveMyLeader', 'syncActiveDeckFromGlobals', 'switchActiveDeck'];
 appFns.forEach(f=> ok(fnSrc(f), `arena_app.js has ${f}`));
 let clock = Date.parse('2026-10-19T11:00:00Z');
@@ -270,13 +270,10 @@ ok(/try\{ await deckSyncPull\('load'\); \}catch\(e\)\{\}/.test(fnSrc('cloudPullS
   ok(c2.rows.filter(r=> r.profile_id === 'u-2222').length === 1, '6. (they go up to the new account instead)');
   const c3 = makeCloud(); const G = makeDevice(c3, {signedIn: false}); G.D.createNewDeck(); await G.tick(); await G.D.deckSyncPull('load'); await settle();
   ok(c3.rows.length === 0 && c3.ops.length === 0 && G.D.state === 'idle', '6. a guest sends nothing and the indicator stays hidden'); }
-const ind = fnSrc('renderDeckSyncInd');
-ok(/accountChip/.test(ind) && /insertAdjacentElement\('afterend'/.test(ind) && /el\.hidden = s === 'idle'/.test(ind), '6. the indicator sits after the account chip, hidden for a guest');
-ok(/\.sync-ind\{/.test(tpl) && /\.sync-ind\[data-state="syncing"\]/.test(tpl) && /prefers-reduced-motion[^\n]*sync-ind/.test(tpl) && /max-width: ?(600|560)px\)\{ \.sync-ind \.sync-ind-txt\{display:none;\}/.test(tpl) /* 2026-12-03 (TESTFIX24): UISWEEP3 (11-27) moved the phone breakpoint to 560 px */,
-  '6. its CSS: a dot per state, calm with reduced motion, the dot alone on a phone');
-const KEYS = ['ui.sy-synced', 'ui.sy-syncing', 'ui.sy-offline', 'ui.sy-synced-tip', 'ui.sy-syncing-tip', 'ui.sy-offline-tip', 'toast.sy-deck-deleted-elsewhere'];
+// 2026-12-14 (UIFIX1214): the top-right indicator is gone (owner); the sync itself stays
+ok(!/renderDeckSyncInd|deckSyncInd/.test(src) && !/\.sync-ind/.test(tpl), '6. no sync indicator in the code or the CSS');
+const KEYS = ['toast.sy-deck-deleted-elsewhere'];
 KEYS.forEach(k=> ok(typeof TEXT[k] === 'string' && src.includes(`TX('${k}'`), `${k} is a TX key the code uses`));
-ok(TEXT['ui.sy-synced'] === 'Synced ✓' && TEXT['ui.sy-syncing'] === 'Syncing…' && TEXT['ui.sy-offline'] === 'Offline', '6. the three states read Synced ✓ / Syncing… / Offline');
 const LEAD = /^[\s \p{Extended_Pictographic}\p{So}\p{Sk}️‍↻→←▸▾•·★☆✓✕✗⚡]*/u;
 const core = v=> v.trim().replace(LEAD, '').replace(/[\s:]+$/, '');
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(c=>{ const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8'));

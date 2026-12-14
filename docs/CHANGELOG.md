@@ -1,3 +1,6 @@
+## 2026-12-14 Package UIFIX1214 - pack copies fan behind the card; no sync indicator
+- Pack opening: a x2-x4 stack now shows its copies as the card's own face, fanned behind the revealed card (never over it); `.po2-copy` (arena_app.js `cardsHTML`, arena_template.html). The deck sync indicator by the account chip is gone (`renderDeckSyncInd`, `.sync-ind`); the sync itself and its state stay. Its texts stay in the packs. Tutorial default Otter deck: River Carp x2 replaces the Otter Centurion (FACTION2-4 applied live).
+
 ## 2026-12-14 Package APPLY1 - SQL waiting on "apply it": checked and prepared (not applied yet)
 - Every proposal in `supabase/proposed/` was checked against the live database (read-only). 7 are still needed and ready: CHEAT2 B-E + G, the raid cap 250, the raid shards column, the deck sync columns, free_coop_code, the tutorial row without the Otter Centurion (FACTION2-4) and TRACK1. Skipped: CHEAT2 F (SECDB1 #9 replaces it), SIDE1 map picks (stale: the picks are folded), ARENA10 (nothing uses the table yet), SECDB1 #19 / #16 (held / owner). The rest were done or superseded. The order, verification and rollback for each are in `supabase/proposed/apply1-2026-12-14.md`; the old definitions and the old tutorial row are saved in `supabase/backups/apply1-20261214-old-definitions.sql`. Players see nothing until the steps are applied.
 
