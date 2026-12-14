@@ -68,7 +68,7 @@
     "1-1": {
      "theme": "shrews, rabbits and cavalry scout the hedge",
      "leaders": [],
-     "show": "chipmunk-cavalry",
+     "show": "hedgehog-scout",
      "deck": {
       "cricket-drummer": 4,
       "hedgerow-shrew": 4,
@@ -77,7 +77,8 @@
       "terrier-pup": 3,
       "cottontail": 1
      },
-     "mech": "Inspiring (drummers), Guardian (cavalry, terriers)"
+     "mech": "Inspiring (drummers), Guardian (cavalry, terriers)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was none / chipmunk-cavalry): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "1-2": {
      "theme": "the cricket chorus under the midsummer sun",
@@ -96,7 +97,7 @@
     "1-3": {
      "theme": "burrowers hold a line in the rain",
      "leaders": [],
-     "show": "terrier-pup",
+     "show": "soldier-ant",
      "deck": {
       "terrier-pup": 4,
       "slow-worm": 4,
@@ -104,7 +105,8 @@
       "hedgerow-shrew": 4,
       "bramble-sprout": 4
      },
-     "mech": "Guardian (terriers), Thorns (sprouts), Slow worms"
+     "mech": "Guardian (terriers), Thorns (sprouts), Slow worms",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was none / terrier-pup): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "1-4": {
      "theme": "thorny sappers dig under the hedge",
@@ -146,7 +148,7 @@
      "leaders": [
       "jay-pilferer"
      ],
-     "show": "field-mouse",
+     "show": "chipmunk-cavalry",
      "deck": {
       "puddle-skimmer": 2,
       "springtail-hopper": 3,
@@ -155,7 +157,8 @@
       "honey-bee": 1
      },
      "mech": "Plunder (the mouse, the crow), Swarm",
-     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was field-crow / field-mouse): a card first obtainable after the map left the fight (docs/design/consist1/)"
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was field-crow / field-mouse): a card first obtainable after the map left the fight (docs/design/consist1/)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was jay-pilferer / field-mouse): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "1-A-2": {
      "theme": "flyers on straight lines through the storm; the Rodent King, its reward, rides along",
@@ -193,7 +196,7 @@
      "leaders": [
       "rodent-king"
      ],
-     "show": "field-mouse",
+     "show": "terrier-pup",
      "deck": {
       "field-mouse": 4,
       "land-tiller": 2,
@@ -202,7 +205,8 @@
       "chipmunk-cavalry": 1,
       "cottontail": 1
      },
-     "mech": "Plunder (a mouse raid on your Lumber), Forestry"
+     "mech": "Plunder (a mouse raid on your Lumber), Forestry",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was rodent-king / field-mouse): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "1-A-5": {
      "theme": "the Old Hare's meadow court",
@@ -341,9 +345,9 @@
     "2-1": {
      "theme": "gulls raid the rock pools' crabs",
      "leaders": [
-      "gull-thief"
+      "oystercatcher"
      ],
-     "show": "tide-pool-crab",
+     "show": "fiddler-crab-swarm",
      "deck": {
       "rock-pool-starfish": 4,
       "tide-pool-crab": 4,
@@ -351,14 +355,15 @@
       "limpet-clinger": 4,
       "conch-crawler": 4
      },
-     "mech": "Armor and Shield shells, Tide"
+     "mech": "Armor and Shield shells, Tide",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was gull-thief / tide-pool-crab): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-2": {
      "theme": "a gang of gulls and shorebirds at midsummer",
      "leaders": [
       "shell-drop-gull"
      ],
-     "show": "gull-thief",
+     "show": "oystercatcher",
      "deck": {
       "gull-thief": 4,
       "oystercatcher": 4,
@@ -367,7 +372,8 @@
       "tide-pool-crab": 3,
       "duck-paddler": 1
      },
-     "mech": "Pierce (beaks), Lumber stolen on attack (gulls); Diurnal starfish all day"
+     "mech": "Pierce (beaks), Lumber stolen on attack (gulls); Diurnal starfish all day",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was shell-drop-gull / gull-thief): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-3": {
      "theme": "a row of hermit crabs in the sea fret",
@@ -442,7 +448,7 @@
      "leaders": [
       "hawk-arrowkeeper"
      ],
-     "show": "peak-condor",
+     "show": "eagle-sharpshooter",
      "deck": {
       "shell-drop-gull": 3,
       "peak-condor": 3,
@@ -450,7 +456,8 @@
       "beachcomber-sanderling": 2,
       "puffin-diver": 2
      },
-     "mech": "Arrow (gulls and condors shoot over the fog)"
+     "mech": "Arrow (gulls and condors shoot over the fog)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was hawk-arrowkeeper / peak-condor): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "3-3": {
      "theme": "flyers ride out the rockfall",
@@ -471,7 +478,7 @@
     "3-4": {
      "theme": "raptors circle the thermals",
      "leaders": [
-      "peak-condor"
+      "hawk-arrowkeeper"
      ],
      "show": "eagle-sharpshooter",
      "deck": {
@@ -481,14 +488,15 @@
       "shell-drop-gull": 3,
       "beachcomber-sanderling": 2
      },
-     "mech": "Arrow (the sharpshooter, its reward), Swift and Pounce (peregrines); Windy tailwinds"
+     "mech": "Arrow (the sharpshooter, its reward), Swift and Pounce (peregrines); Windy tailwinds",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was peak-condor / eagle-sharpshooter): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "3-5": {
      "theme": "falcons stoop on the fog",
      "leaders": [
-      "peregrine-stooper"
+      "eagle-sharpshooter"
      ],
-     "show": "peregrine-stooper",
+     "show": "eagle-sharpshooter",
      "deck": {
       "peregrine-stooper": 4,
       "peak-condor": 3,
@@ -497,7 +505,8 @@
       "cormorant": 3,
       "kittiwake-flock": 3
      },
-     "mech": "Pounce (stooping dives), Arrow over the fog"
+     "mech": "Pounce (stooping dives), Arrow over the fog",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was peregrine-stooper / peregrine-stooper): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "3-6": {
      "theme": "goats cross the pass under the rockfall",
@@ -558,7 +567,7 @@
      "leaders": [
       "duck-paddler"
      ],
-     "show": "beaver-lumberjack",
+     "show": "beaver-builder",
      "deck": {
       "lodge-engineer": 2,
       "beaver-lumberjack": 3,
@@ -568,14 +577,15 @@
       "duck-paddler": 1
      },
      "mech": "Delivery (lumberjacks, the engineer), Venomous shrews",
-     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was mallard-marauder / beaver-lumberjack): a card first obtainable after the map left the fight (docs/design/consist1/)"
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was mallard-marauder / beaver-lumberjack): a card first obtainable after the map left the fight (docs/design/consist1/)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was duck-paddler / beaver-lumberjack): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-A-3": {
      "theme": "beavers build the dam in the fog",
      "leaders": [
       "riverworks-bastion"
      ],
-     "show": "beaver-lumberjack",
+     "show": "beaver-builder",
      "deck": {
       "beaver-lumberjack": 4,
       "muskrat-reedgatherer": 4,
@@ -583,12 +593,13 @@
       "lodge-engineer": 3,
       "water-shrew": 3
      },
-     "mech": "Delivery (lumberjacks, engineers), Venomous shrews and spiders"
+     "mech": "Delivery (lumberjacks, engineers), Venomous shrews and spiders",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was riverworks-bastion / beaver-lumberjack): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-A-4": {
      "theme": "the old sturgeon's shallows",
      "leaders": [
-      "old-sturgeon"
+      "grass-snake"
      ],
      "show": "raft-spider",
      "deck": {
@@ -598,14 +609,15 @@
       "lodge-engineer": 1,
       "duck-paddler": 1
      },
-     "mech": "Venomous (spiders, shrews), Tide"
+     "mech": "Venomous (spiders, shrews), Tide",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was old-sturgeon / raft-spider): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-A-5": {
      "theme": "a chorus of poison croakers",
      "leaders": [
       "poison-dart-croaker"
      ],
-     "show": "water-shrew",
+     "show": "lotus-frog",
      "deck": {
       "water-shrew": 4,
       "raft-spider": 4,
@@ -614,14 +626,15 @@
       "mallard-marauder": 2,
       "beaver-lumberjack": 3
      },
-     "mech": "Venomous chorus, Bloom; the Croaker leads from reserve"
+     "mech": "Venomous chorus, Bloom; the Croaker leads from reserve",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was poison-dart-croaker / water-shrew): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-A-6": {
      "theme": "the engineers' lodge",
      "leaders": [
       "lodge-engineer"
      ],
-     "show": "old-sturgeon",
+     "show": "raft-spider",
      "deck": {
       "lodge-engineer": 3,
       "beaver-lumberjack": 4,
@@ -630,7 +643,8 @@
       "old-sturgeon": 3,
       "pond-algae": 3
      },
-     "mech": "Delivery and Forestry, Pounce and Lumber on a kill (mallards)"
+     "mech": "Delivery and Forestry, Pounce and Lumber on a kill (mallards)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was lodge-engineer / old-sturgeon): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-A-7": {
      "theme": "the Lodge Matriarch behind her dam",
@@ -673,7 +687,7 @@
      "leaders": [
       "lotus-frog"
      ],
-     "show": "crocodile-ambusher",
+     "show": "swamp-alligator",
      "deck": {
       "bog-leech": 3,
       "nutria-reedcutter": 3,
@@ -683,7 +697,8 @@
       "marsh-mallow-hare": 1
      },
      "mech": "Leech, Constrict and Bleed (crocodiles)",
-     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was marsh-gas-toad / crocodile-ambusher): a card first obtainable after the map left the fight (docs/design/consist1/)"
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was marsh-gas-toad / crocodile-ambusher): a card first obtainable after the map left the fight (docs/design/consist1/)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was lotus-frog / crocodile-ambusher): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "5-3": {
      "theme": "venom among the cypress roots and black caimans",
@@ -776,7 +791,7 @@
      "leaders": [
       "barrow-leech-bat"
      ],
-     "show": "lamprey",
+     "show": "myxozoan",
      "deck": {
       "lamprey": 4,
       "venomlord-serpent": 4,
@@ -785,14 +800,15 @@
       "pond-algae": 1,
       "crocodile-ambusher": 1
      },
-     "mech": "Parasite and Leech (lampreys), Bleed (mosquitoes), Immunity (the viper)"
+     "mech": "Parasite and Leech (lampreys), Bleed (mosquitoes), Immunity (the viper)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was barrow-leech-bat / lamprey): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "6-2": {
      "theme": "an ambush from the snaring roots",
      "leaders": [
       "crocodile-ambusher"
      ],
-     "show": "booming-bittern",
+     "show": "trident-caiman",
      "deck": {
       "booming-bittern": 4,
       "trident-caiman": 4,
@@ -801,14 +817,15 @@
       "lamprey": 3,
       "cypress-root-lurker": 1
      },
-     "mech": "Intimidate 2 (the bittern), Reach (caimans), Constrict"
+     "mech": "Intimidate 2 (the bittern), Reach (caimans), Constrict",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was crocodile-ambusher / booming-bittern): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "6-3": {
      "theme": "the marsh's night chorus",
      "leaders": [
       "cane-toad"
      ],
-     "show": "booming-bittern",
+     "show": "myxozoan",
      "deck": {
       "booming-bittern": 4,
       "rot-swollen-carcass": 4,
@@ -817,7 +834,8 @@
       "swamp-alligator": 1,
       "pond-algae": 1
      },
-     "mech": "Intimidate (the bittern), Parasite (blowfly maggots poison their killer)"
+     "mech": "Intimidate (the bittern), Parasite (blowfly maggots poison their killer)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was cane-toad / booming-bittern): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "6-4": {
      "theme": "mosquitoes over the root snares",
@@ -1005,7 +1023,7 @@
     "12-1": {
      "theme": "the hedge's small folk",
      "leaders": [
-      "field-mouse"
+      "hedgerow-shrew"
      ],
      "show": "ladybird-guard",
      "deck": {
@@ -1015,7 +1033,8 @@
       "gallery-orb-weaver": 4,
       "hedgerow-shrew": 1
      },
-     "mech": "Poison Barbs, Taunt; butterflies above the briars"
+     "mech": "Poison Barbs, Taunt; butterflies above the briars",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was field-mouse / ladybird-guard): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "12-2": {
      "theme": "hedgehogs and a vixen on the quill path",
@@ -3857,7 +3876,7 @@
     "10-B-2": {
      "theme": "centipedes in the crushing dark",
      "leaders": [
-      "old-sturgeon"
+      "reef-shark"
      ],
      "show": "cave-centipede",
      "deck": {
@@ -3868,7 +3887,8 @@
       "riptide-eel": 1,
       "pincushion-urchin": 1
      },
-     "mech": "Venomous and Pounce (centipedes, its reward), Wave"
+     "mech": "Venomous and Pounce (centipedes, its reward), Wave",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was orca-vanguard / cave-centipede): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "10-B-3": {
      "theme": "a cuttlefish's ink wall",
@@ -3941,16 +3961,17 @@
     "2-B-3": {
      "theme": "a moon jelly lights the glowing pool",
      "leaders": [
-      "moon-jelly"
+      "pincushion-urchin"
      ],
-     "show": "moon-jelly",
+     "show": "pincushion-urchin",
      "deck": {
       "moon-jelly": 2,
       "pincushion-urchin": 4,
       "limpet-clinger": 3,
       "driftwood-crab": 4
      },
-     "mech": "Poison Barbs, Poison on death (the jelly), Armor (the driftwood crab, its reward)"
+     "mech": "Poison Barbs, Poison on death (the jelly), Armor (the driftwood crab, its reward)",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was moon-jelly / moon-jelly): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "2-B-4": {
      "theme": "the Grotto Keeper's den",
@@ -4101,7 +4122,7 @@
      "leaders": [
       "swamp-alligator"
      ],
-     "show": "crocodile-ambusher",
+     "show": "swamp-alligator",
      "deck": {
       "crocodile-ambusher": 4,
       "constrictor-coil": 4,
@@ -4109,7 +4130,8 @@
       "river-carp": 2,
       "muskrat-reedgatherer": 2
      },
-     "mech": "Constrict and Bleed, Leech"
+     "mech": "Constrict and Bleed, Leech",
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was swamp-alligator / crocodile-ambusher): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
     },
     "5-A-3": {
      "theme": "leeches and black caimans at the moss weir",

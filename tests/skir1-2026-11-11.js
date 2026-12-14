@@ -46,7 +46,10 @@ const SWAPS = J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\
 const BIOME2_OPS = J('docs/balance/biome2c/list-ops-2026-12-06.json').ops; // 2026-12-06 (BIOME2-C): the adds / removes of BIOME2-B and -C
 // 2026-12-10 (RDTEST): + the dated card adds "<date> <PKG> <map> (Map N) cards: + a, + b (why)" (the redesign's RD0-RD34 adds), read as tests/list1 reads them
 const ADDS = J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\d\d-\d\d) [A-Z][A-Z0-9-]* (\S+) \(Map \d+\) cards: ((?:\+ [a-z0-9-]+(?:, )?)+)/)).filter(x => x && x[1] >= '2026-12-06').map(x => [x[2], x[3].match(/[a-z0-9-]+/g)]);
-const cm1Now = k => BIOME2_OPS.filter(o => o.map === k).reduce((l, o) => o.op === 'remove' ? l.filter(x => x !== o.id) : l.includes(o.id) ? l : l.concat(o.id), SWAPS.reduce((l, [, , mid, a, b]) => mid === k ? l.map(x => x === a ? b : x) : l, cm1[k].map(id => SV3[id] || id))).concat(...ADDS.filter(([m]) => m === k).map(([, ids]) => ids));
+// 2026-12-14 (SKPREM1): + its dated list moves "<date> (SKPREM1) add|drop <id> on|off <map>[/<submap>]: why" (a card moved to its skill's premiere map)
+const SKP = J('canonical/map-pools.json')._changes.map(x => x.match(/^\d{4}-\d\d-\d\d \(SKPREM1\) (add|drop) (\S+) (?:on|off) (?:\S+\/)?([a-z0-9-]+):/)).filter(Boolean);
+const cm1Now0 = k => BIOME2_OPS.filter(o => o.map === k).reduce((l, o) => o.op === 'remove' ? l.filter(x => x !== o.id) : l.includes(o.id) ? l : l.concat(o.id), SWAPS.reduce((l, [, , mid, a, b]) => mid === k ? l.map(x => x === a ? b : x) : l, cm1[k].map(id => SV3[id] || id))).concat(...ADDS.filter(([m]) => m === k).map(([, ids]) => ids));
+const cm1Now = k => SKP.filter(([, , , m]) => m === k).reduce((l, [, op, id]) => op === 'drop' ? l.filter(x => x !== id) : l.includes(id) ? l : l.concat(id), cm1Now0(k));
 const keptCard = id => D[id] && (D[id].kind === 'baby' || D[id].rarity === 'starter' || !D[id].source || D[id].source.kind === 'base');
 const parentOf = s => Object.keys(pools).find(t => (pools[t].submaps || {})[s]);
 Object.entries(S3.side).forEach(([sid, r]) => { if (cm1[sid]) { const l = parentOf(sid) ? pools[parentOf(sid)].submaps[sid] : (pools[sid] || {}).cards || [], want = cm1Now(sid);
