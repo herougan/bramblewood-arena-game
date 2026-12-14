@@ -1,0 +1,18 @@
+{
+ "_about": "SKPREM1 (2026-12-14): the Inkcoat Jaguar read 15 (Very Rare band 56-80) with Stealth at 3/12: Ambush 2 in its place (a jaguar waits at the water's edge), stats back to 5/13 for the budget fit.",
+ "cards": {
+  "inkcoat-jaguar": {
+   "del": [
+    "stealth"
+   ],
+   "set": {
+    "ambush": 2
+   },
+   "stats": [
+    5,
+    13
+   ],
+   "why": "card power 15 with Stealth (its budget price cut it to 3/12): Ambush 2 instead, a jaguar waits at the water's edge"
+  }
+ }
+}

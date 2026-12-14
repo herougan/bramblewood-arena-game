@@ -1,0 +1,4 @@
+{
+ "_about": "SKPREM1 (2026-12-14): the Chained Binturong keeps Chained (its name's mechanic; a skill on no row of the owner's table, listed for his call) and its 4/10.",
+ "cards": {"chained-binturong": {"set": {"chained": {"breakOn": "damage", "amount": 4}}, "stats": [4, 10], "why": "Chained restored: the card is named for it (listed for the owner: Chained is on no row of his table)"}}
+}
