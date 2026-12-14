@@ -4046,7 +4046,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 20,
+     "m7": 24,
      "msr": 10,
      "mjd": 1,
      "mj": 1,
@@ -5474,7 +5474,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mr": 22,
+     "mr": 18,
      "m5": 1,
      "mt": 10,
      "muc": 9
@@ -5745,11 +5745,11 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 6,
+     "ml": 5,
      "mif": 4,
      "m24": 14,
      "m6": 5,
-     "muc": 5
+     "muc": 3
     }
    },
    "source": "pack",
@@ -5906,8 +5906,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 15,
-     "muc": 8
+     "ml": 11
     }
    },
    "source": "pack",
@@ -6174,7 +6173,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 16
+     "ml": 17,
+     "muc": 2
     }
    },
    "source": "pack",
@@ -6391,7 +6391,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 4,
+     "m4": 6,
      "mn": 2
     }
    },
@@ -6451,7 +6451,7 @@
      "m4"
     ],
     "fights": {
-     "m4": 4,
+     "m4": 3,
      "mn": 2
     }
    },
@@ -6877,9 +6877,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 17,
+     "ml": 12,
      "m6": 1,
-     "muc": 11
+     "muc": 9
     }
    },
    "source": "pack",
@@ -7097,7 +7097,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 10,
+     "mu": 6,
      "muc": 4
     }
    },
@@ -7473,7 +7473,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 13,
+     "ml": 16,
      "mt": 1,
      "muc": 12
     }
@@ -10312,7 +10312,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 29,
+     "m4": 25,
      "mn": 2,
      "m11": 4,
      "m9": 3,
@@ -14033,7 +14033,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 9,
+     "m7": 8,
      "msr": 6,
      "mjd": 1,
      "mj": 1
@@ -16780,7 +16780,7 @@
      "m4"
     ],
     "fights": {
-     "m4": 1,
+     "m4": 4,
      "mcq": 9
     }
    },
@@ -25624,7 +25624,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 9,
+     "mpd": 12,
      "mdv": 9
     }
    },
@@ -26739,11 +26739,12 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 2,
+     "m7": 4,
      "mtp": 14,
      "mi": 1,
      "mj": 1,
-     "mg": 1
+     "mg": 1,
+     "muc": 6
     }
    },
    "source": "pack",
@@ -29674,8 +29675,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 19,
-     "muc": 9
+     "ml": 21,
+     "muc": 11
     }
    },
    "source": "pack",
@@ -31747,7 +31748,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 6,
+     "mu": 10,
      "m4": 3,
      "mtr": 10,
      "muc": 12
@@ -32165,7 +32166,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 5
+     "m7": 2
     }
    },
    "source": "pack",
@@ -38192,7 +38193,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 24,
+     "m4": 23,
      "muc": 9
     }
    },
@@ -42463,7 +42464,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 20,
+     "mpd": 17,
      "mn": 3,
      "mcm": 5
     }
@@ -45739,8 +45740,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 15,
-     "muc": 6
+     "m7": 13
     }
    },
    "source": "pack",
@@ -46489,7 +46489,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 1,
+     "m4": 2,
      "mn": 3,
      "mo": 6
     }
@@ -52339,7 +52339,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 4
+     "ml": 8,
+     "muc": 8
     }
    },
    "source": "pack",
@@ -52608,7 +52609,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "redwood"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -52617,8 +52619,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 3,
+   "firstMap": 12,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -52640,11 +52642,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mr": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field",
+    "biome": "type Field; fights mostly on redwood",
     "family": "species Insect",
     "faction": "default"
    }
