@@ -7,7 +7,7 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
 ## Steps
 - [x] 0. Road before on GitHub: run 49220773626 (tag balroad2-0, 200 games, 314f94988): main 142: 80 in band / 92 within 10 / 12 beyond 20;
   side 15: 8 / 9 / 5 (docs/balance/skirmish-pass-balroad2-0.jsonl). Same as fields20-1 but 6-5 92.5 (-1.5) and 6-7 66.5 (+5).
-- [ ] 1. List the fights TILES1-FIELDS20 moved and those off band; read how fight fields are chosen
+- [x] 1. List the fights TILES1-FIELDS20 moved and those off band; read how fight fields are chosen
 - [ ] 2. Fixes: field choice, then deck swaps; each checked on fresh seeds locally
 - [ ] 3. Re-check BALROAD1-2's five fights (9-7, 9-1, 2-4, 10-7, 12-4); trench test only if touched
 - [ ] 4. Road after on GitHub (tag balroad2-1); smoke; tests naming changed decks / fields; card-matrix; CHANGELOG
@@ -27,3 +27,7 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
   20-8 40 -> desertChill+quicksand 61.5 (t60); 20-4 63 -> mirage+heatwave2 73.5 (t77.1). 15-2 99 -> tide 89 (t85.7). 18-4 43.5 -> highBranches+lianas 68 (t60).
   No field list reaches: Map 6 (6-3 >= 91, 6-5 >= 91.5, 6-7 >= 65.5), 8-5 >= 86.5, 8-2 >= 93, 13-4 >= 78, 13-6 >= 77, 12-4 >= 84.5, 10-7 >= 69.5,
   2-4 >= 87.5, 15-8 >= 70, 18-1 73.5-79.5: deck swaps next (lever b).
+- Sweep 2 (67 more fights: every main fight 8+ off, and all of Maps 6, 8, 9, 12, 13, 15, 18, 20): sweep3.log / sweep4.log; matrix.js prints
+  a map's fights x field lists. Field plan (31 fights, /home/claude/br2-scratch/fieldplan.json): kept each map's pool in use, the tile field in
+  3+ fights, the tests' pinned fights (5-1, 9-8 boss, 12-2, 13-1, 18-1, 20-1, 20-2), the Tide-spout fight 3-4, bosses unchanged.
+  Verifying on fresh seeds 5100 (ver0.log / ver1.log), then apply through docs/design/field3-2026-12-01.json + tools/field3_apply.py.
