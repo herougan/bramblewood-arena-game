@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 16:30",
+  "asof": "2026-12-14 16:40",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -216,11 +216,11 @@
           ]
         },
         {
-          "title": "Balance: road 79 -> 87 fights in band, then a re-tune after the tile fields",
+          "title": "Balance: road 79 -> 114 fights in band (Maps 0-20)",
           "lines": [
-            "BALROAD1: ten enemy-deck swaps; road Maps 0-20 79/90/11 -> 87/98/5 (in band / within 10 / beyond 20 of 142).",
-            "Reference decks (PRO / BPRO / WPRO) rebuilt for 24 maps on the new numbers.",
-            "The tile fields then moved 11 fights (79/92/12); BALROAD2 is re-tuning now (fields from each map's own pool, then deck swaps).",
+            "BALROAD1: ten enemy-deck swaps (79/90/11 -> 87/98/5); reference decks rebuilt for 24 maps.",
+            "The tile fields moved fights (80/92/12); BALROAD2 then re-tuned: 29 fights use other fields from their own map's pool, 21 deck swaps -> 114 in band / 125 within 10 / 2 beyond 20 of 142.",
+            "Caves & Alcoves fixed by its fields (9-7 11.5 -> 51.5); left: 10-7 The Briar Queen (63.5 vs 40) and 17-2 Hyena Chorus (62.5 vs 85).",
             "Tiny repriced 0.43 -> 4.17 by its measure; Paper Wasp and Mayfly Dancer still strong at the budget floor."
           ],
           "decisions": [
