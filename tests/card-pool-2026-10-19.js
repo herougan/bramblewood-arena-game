@@ -63,7 +63,7 @@ const snakes = pool.filter(c=> /sea (snake|krait)/i.test(c.name));
 ok(snakes.length >= 1 && snakes.every(c=> c.effects.tide && (c.effects.poison || c.effects.venomous)), '1. owner: sea snakes, Poison (or Venomous) and Tide (Swimmer = Tide)');
 const spider = pool.find(c=> c.id === 'giant-cave-huntsman');
 // 2026-11-16 (TESTFIX5): BF6 (10-21, the halved coefficients) took its Poison ("a huntsman spider hunts"); Pounce stays
-ok(spider && ['rare', 'veryrare', 'epic'].includes(spider.rarity) && (spider.effects.poison || /BF6[^.]*took poison/.test(spider.creatorNote || '')) && spider.effects.pounce && /owner request/i.test(spider.creatorNote), '1. owner 23:32: the scary spider (Rare+, Pounce; Poison until BF6), flagged owner request');
+ok(spider && ['rare', 'veryrare', 'epic'].includes(spider.rarity) && (spider.effects.poison || /BF6[^.]*took poison/.test(spider.creatorNote || '')) && (spider.effects.pounce || spider.effects.ambush /* 2026-12-14 (SKPREM1): Pounce premieres on Map 11, the huntsman is Map 9's: it strikes from Ambush */) && /owner request/i.test(spider.creatorNote), '1. owner 23:32: the scary spider (Rare+, Pounce or Ambush; Poison until BF6), flagged owner request');
 ['Mink', 'Water Vole', 'Muskrat', 'Water Shrew', 'Desman', 'Grey Seal'].forEach(w=> ok(pool.some(c=> c.name.includes(w)), `1. a temperate water-going mammal: ${w}`));
 const liveNames = new Set(live.map(c=> c.name.toLowerCase())), liveIds = new Set(live.map(c=> c.id));
 { const unplaced = live.filter(c=> !placedOf[c.id]); const n2 = new Set(unplaced.map(c=> c.name.toLowerCase())), i2 = new Set(unplaced.map(c=> c.id));
