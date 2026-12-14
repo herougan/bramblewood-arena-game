@@ -107,7 +107,7 @@ const H_ = k=> k + 'Hit';
 { const SPX = require('../bramblewood-skillparams.js'), cards = J('canonical/cards.json').map(c=> SPX.expandDef(c)), by = Object.fromEntries(cards.map(c=> [c.id, c]));
   // 2026-12-07 (TESTFIX33): FOLD9b (owner FOLD9-1 b, 12-06 11:30) folded his Bittern redesign, Enfeeble 1 back on; re-pointed to the card's dated FOLD9b line
   const bit = by['booming-bittern'], fold9b = /\(FOLD9b, FOLD9-1 b[^)]*\):[^\n]*Enfeeble 1/.test(bit.creatorNote || '');
-  ok(!by['ladybird-guard'].effects.harden && by['ladybird-guard'].effects.poisonBarbs === 1 && (fold9b ? bit.effects[H_('enfeeble')] === 1 : !bit.effects[H_('enfeeble')]), '6. CARDVET1a: Ladybird Guard Poison Barbs 1 (no Harden), Bittern without Enfeeble (FOLD9b: the owner\'s Enfeeble 1)');
+  ok(!by['ladybird-guard'].effects.harden && (by['ladybird-guard'].effects.poisonBarbs === 1 || by['ladybird-guard'].effects.thorns === 1 /* 2026-12-14 (SKPREM1): Poison Barbs is on no row of the owner's table: Thorns 1 */) && (fold9b ? bit.effects[H_('enfeeble')] === 1 : !bit.effects[H_('enfeeble')]), '6. CARDVET1a: Ladybird Guard Poison Barbs 1 (no Harden), Bittern without Enfeeble (FOLD9b: the owner\'s Enfeeble 1)');
   const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), BB = require('../bramblewood-budget.js');
   const pct = d=> Math.max(...[1, SC.levelOf(d)].map(L=> { const b = T.budget(d, {level: L}); return Math.max(b.x1 / b.N, b.x2 / b.N2); })) * 100;
   Object.entries(CARRIERS).forEach(([k, ids])=> ids.forEach(id=>{ const d = by[id];

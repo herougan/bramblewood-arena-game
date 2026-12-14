@@ -115,7 +115,7 @@ const killOne = (e, P, pid)=>{ const v = all(P[pid]).find(c=> c.defId === 'k-dum
   // 2026-12-10 (RDTEST): the redesign (RD1) moved the Leopard Slug and the Banana Slug to Regenerate (Carrion premieres on Map 11, after their maps); RD2 gave the Dune Jackal Carrion 1 for its Expose: 10 cards
   // 2026-12-12 (SKMAP1-CARDS): Carrion premieres on Eyrie Heights (Map 25, canonical/map-skills.json): the earlier maps' Carrion cards left it (Dune Jackal, Corpse Flower
   // and Guano Beetles, Greenland Shark, Ice Crawler, Fire-chaser and Carrion Beetles: the Carrion Fly had already moved to Bloom, owner 12-11), Eyrie's Flagellant Vulture came in: 3 cards, named
-  ok(car.map(c=> c.id).sort().join(',') === 'flagellant-vulture,ossuary-lammergeier,tasmanian-devil' && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 3 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
+  ok(car.map(c=> c.id).sort().join(',') === 'ossuary-lammergeier,tasmanian-devil' /* 2026-12-14 (SKPREM1): the Flagellant Vulture is the Tar Pits' (Map 30) Scavenger now, Carrion premieres on Map 31 */ && car.every(c=> typeof c.effects.carrion === 'number' && !c.effects.carrionDo), `4. the 2 Carrion cards keep their plain numbers (heal self N): ${car.map(c=> c.id + ' ' + c.effects.carrion).join(', ')}`); }
 
 // ================= 5. Registry, texts, prices =================
 { const app = rd('arena_app.js'), tx = rd('bramblewood-texts.js'), costs = J('canonical/skill-costs.json'), dl = J('canonical/skill-delivery.json');

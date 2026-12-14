@@ -1,0 +1,7 @@
+{
+ "_about": "SKPREM1 (2026-12-14): two skirmishes back to 5 different cards (tests/bal3 road-deck rules): Wing Lines (1-A-2) adds a Land Tiller for one Skylark; Cypress Roots (5-3) splits the Nile Crocodile's old slot to Nutrias, not more Alligators.",
+ "fights": {
+  "mq:1-A-2": {"deck": {"courier-pigeon": 3, "rodent-king": 2, "skylark": 3, "chipmunk-cavalry": 2, "land-tiller": 1}, "why": "bal3: 5 different cards in a skirmish"},
+  "mw:5-3": {"deck": {"cypress-root-lurker": 4, "swamp-alligator": 2, "nutria-reedcutter": 3, "marsh-mallow-hare": 4, "raft-spider": 4}, "why": "bal3: 5 different cards in a skirmish"}
+ }
+}

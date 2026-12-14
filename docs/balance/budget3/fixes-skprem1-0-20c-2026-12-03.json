@@ -1,0 +1,44 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids opossum-faker --tag skprem1-0-20c; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "opossum-faker",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 85% L3 80% L10 106%!",
+   "after": "L1 85% L3 80% L10 98%",
+   "note": "over L1 85% L3 80% L10 106%! -> L1 85% L3 80% L10 98%; 3/9 -> 3/9; levelBonus 4:0/2 7:0/2 10:1/0 -> 7:0/2 10:1/0 (skills and their levels kept).",
+   "why": "L10 106% of N 26.84 (cap 2 44%), S 3.36: foraging 3.36",
+   "pkg": "skprem1-0-20c"
+  }
+ ],
+ "flags": []
+}

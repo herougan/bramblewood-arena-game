@@ -1745,7 +1745,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 5,
+     "m2": 4,
      "m7": 1,
      "mjd": 2,
      "muc": 3
@@ -6891,8 +6891,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "long-grass",
-    "volcanic-ash"
+    "long-grass"
    ],
    "family": "mammal",
    "sub": "Equid",
@@ -6928,16 +6927,16 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 3,
+     "ml": 8,
      "m11": 6,
      "m6": 1,
      "mx": 3,
-     "muc": 4
+     "muc": 7
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Horse; fights mostly on volcanic-ash",
+    "biome": "type Horse",
     "family": "species Equid",
     "faction": "default"
    }
@@ -7244,7 +7243,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 7,
+     "mq": 8,
      "mtg": 7
     }
    },
@@ -7467,9 +7466,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 16,
+     "ml": 13,
      "mt": 1,
-     "muc": 12
+     "muc": 9
     }
    },
    "source": "pack",
@@ -8080,7 +8079,7 @@
      "mc"
     ],
     "fights": {
-     "mc": 1,
+     "mc": 2,
      "muc": 1
     }
    },
@@ -9923,7 +9922,7 @@
     ],
     "fights": {
      "mw": 1,
-     "ms": 5,
+     "ms": 9,
      "mm": 150
     }
    },
@@ -9978,10 +9977,10 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 21,
+     "mw": 18,
      "m8": 2,
      "m10": 4,
-     "ms": 5,
+     "ms": 3,
      "mm": 10
     }
    },
@@ -12030,7 +12029,7 @@
     "home": [],
     "fights": {
      "mb": 5,
-     "mg": 15
+     "mg": 12
     }
    },
    "source": "pack",
@@ -12634,7 +12633,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mg": 14
+     "mg": 18
     }
    },
    "source": "pack",
@@ -12950,7 +12949,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 16,
+     "m2": 15,
      "m7": 14,
      "mj": 1,
      "muc": 6
@@ -15878,7 +15877,7 @@
      "m1": 8,
      "mb": 1,
      "mp": 2,
-     "m2": 2
+     "m2": 3
     }
    },
    "source": null,
@@ -17938,8 +17937,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "river",
-    "mountain-sky"
+    "river"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -17975,13 +17973,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 1,
+     "m2": 2,
      "m10": 2
     }
    },
    "source": null,
    "why": {
-    "biome": "type Beaver; fights mostly on mountain-sky",
+    "biome": "type Beaver",
     "family": "species Rodent",
     "faction": "craft folk type"
    }
@@ -20624,7 +20622,7 @@
      "mb"
     ],
     "fights": {
-     "mb": 2
+     "mb": 3
     }
    },
    "source": "map",
@@ -22468,7 +22466,7 @@
      "mb"
     ],
     "fights": {
-     "mb": 6
+     "mb": 8
     }
    },
    "source": "map",
@@ -29634,7 +29632,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 21,
+     "ml": 19,
      "muc": 11
     }
    },
@@ -30148,7 +30146,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 21
+     "mp": 22
     }
    },
    "source": "pack",
@@ -30200,7 +30198,7 @@
     "fights": {
      "mw": 11,
      "mu": 8,
-     "m2": 3,
+     "m2": 2,
      "mz": 4,
      "muc": 13
     }
@@ -34588,8 +34586,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 4,
-     "ms": 3
+     "mw": 7
     }
    },
    "source": "pack",
@@ -34647,7 +34644,7 @@
     "home": [],
     "fights": {
      "mo": 6,
-     "ms": 2
+     "ms": 3
     }
    },
    "source": "pack",
@@ -35676,7 +35673,7 @@
      "mp"
     ],
     "fights": {
-     "mp": 6
+     "mp": 5
     }
    },
    "source": "map",
@@ -36330,10 +36327,10 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 13,
-     "mc": 2,
+     "mb": 12,
+     "mc": 1,
      "mtp": 8,
-     "mg": 20
+     "mg": 19
     }
    },
    "source": "pack",
@@ -41260,7 +41257,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 13,
+     "m2": 10,
      "mm": 150,
      "muc": 12
     }
@@ -43134,7 +43131,7 @@
      "mb"
     ],
     "fights": {
-     "mb": 4
+     "mb": 2
     }
    },
    "source": "map",
@@ -50964,7 +50961,7 @@
    "rarity": "common",
    "biomes": [
     "reef-ocean",
-    "caves"
+    "river"
    ],
    "family": "fish",
    "sub": "Fish",
@@ -51001,13 +50998,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 7,
+     "m2": 11,
      "muc": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Ocean; fights mostly on caves",
+    "biome": "type Ocean; fights mostly on river",
     "family": "species Fish",
     "faction": "hunter type / name"
    }
@@ -52416,7 +52413,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 8
+     "mq": 7
     }
    },
    "source": "pack",
@@ -54672,20 +54669,20 @@
    }
   },
   {
-   "id": "dire-driftwood-crab",
-   "name": "Mangrove Driftwood Crab",
-   "internalName": "Dire Driftwood Crab",
+   "id": "dire-conch-herald",
+   "name": "Mangrove Conch Herald",
+   "internalName": "Dire Conch Herald",
    "nameProposal": true,
-   "icon": "🦀",
+   "icon": "🐚",
    "status": "proposed",
-   "rarity": "uncommon",
+   "rarity": "rare",
    "biomes": [
     "coast",
     "mangrove"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
-   "animal": "crab",
+   "animal": "hermit crab",
    "animalGroup": "crab",
    "subtype": null,
    "faction": "wild",
@@ -54695,15 +54692,14 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 2,
-    "health": 14,
+    "attack": 3,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
     "Coastal",
-    "Crustacean",
     "Crustacean"
    ],
    "maps": {
@@ -54715,7 +54711,7 @@
    "source": null,
    "variant": {
     "tier": "dire",
-    "of": "driftwood-crab",
+    "of": "conch-herald",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -54723,13 +54719,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1,
-     "health": 1.75
+     "attack": 1.5,
+     "health": 1.5
     },
-    "N": 25.89,
-    "N2": 116.93,
-    "x1": 20,
-    "x2": 28,
+    "N": 27.11,
+    "N2": 128.21,
+    "x1": 21,
+    "x2": 36,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54744,12 +54740,12 @@
     },
     "baseSkills": [
      [
-      "armor",
-      1
+      "tide",
+      null
      ],
      [
-      "trigger",
-      "onAttacked→gain 1"
+      "inspiring",
+      2
      ]
     ],
     "map": "mk",
@@ -54757,17 +54753,17 @@
     "mapNo": 13
    },
    "why": {
-    "biome": "Driftwood Crab's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Driftwood Crab",
-    "faction": "from Driftwood Crab"
+    "biome": "Conch Herald's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from Conch Herald",
+    "faction": "from Conch Herald"
    }
   },
   {
-   "id": "elder-conch-herald",
-   "name": "Mangrove Conch Herald",
-   "internalName": "Elder Conch Herald",
+   "id": "elder-driftwood-crab",
+   "name": "Mangrove Driftwood Crab",
+   "internalName": "Elder Driftwood Crab",
    "nameProposal": true,
-   "icon": "🐚",
+   "icon": "🦀",
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
@@ -54776,7 +54772,7 @@
    ],
    "family": "crustacean",
    "sub": "Crustacean",
-   "animal": "hermit crab",
+   "animal": "crab",
    "animalGroup": "crab",
    "subtype": null,
    "faction": "wild",
@@ -54794,6 +54790,7 @@
    "skills": [],
    "types": [
     "Coastal",
+    "Crustacean",
     "Crustacean"
    ],
    "maps": {
@@ -54805,7 +54802,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "conch-herald",
+    "of": "driftwood-crab",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -54834,12 +54831,12 @@
     },
     "baseSkills": [
      [
-      "tide",
-      null
+      "armor",
+      1
      ],
      [
-      "inspiring",
-      2
+      "trigger",
+      "onAttacked→gain 1"
      ]
     ],
     "map": "mk",
@@ -54847,9 +54844,9 @@
     "mapNo": 13
    },
    "why": {
-    "biome": "Conch Herald's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Conch Herald",
-    "faction": "from Conch Herald"
+    "biome": "Driftwood Crab's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from Driftwood Crab",
+    "faction": "from Driftwood Crab"
    }
   },
   {
