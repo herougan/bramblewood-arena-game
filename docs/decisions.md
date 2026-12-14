@@ -4,24 +4,18 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
 
 ## Waiting on you
 
-**BALROAD1-1. Trench right part: ghosts overwhelm it too often** · Decide · Raids · asked 2026-12-14
-- tests/trench.js fails: the right part is overwhelmed in 11 of its 30 test fights (limit 30%). PRICE2's three re-fits (Honey Bee, Mayfly Dancer, Paper Wasp) re-drew the ghost decks: 8 of 30 before. Over 300 fights it is 34% (left part 23%). Leaving unobtainable cards out of ghost decks raises it to 40-44%; no card fit explains it. Raising the right part's trench Health does: 1300 gives 25% (test 30%), 1350 16% (test 20%).
-  - a) Right part trench Health 1350
-  - b) 1300 (like the left part; the test sits on its limit)
-  - c) Leave the test failing while the trench is benched
+**SKPREM1-1. Your card designs use skills your Maps 0-40 table does not list** · Decide · Balance · asked 2026-12-14
+- Kept on your cards (their maps still show them as To remove): Slow (Slow-worm, Grass Snake), Thanatosis (Grass Snake), Poison Barbs (Lion's Mane Jelly, Rootworm Colony, Pincushion Urchin), Rampart (Riverworks Bastion), Expose and Prepare (Owl Sentinel), Daunt (Golden Eagle), Chained (Chained Binturong), Inherent Darkness (Fruit-bat Familiar). On other cards they were swapped for table skills; Cull, Rend, Warning Colours, Detonate, Proliferate, Darksight, Invisible and Backstab now sit on no card.
+  - a) Add the ones you want to your table, on the first map that shows them
+  - b) Swap them on your cards too
+  - c) Keep them as exceptions
 - **Default:** a
 
-**BALROAD1-2. Two road fights fields and card swaps cannot reach** · Decide · Road · asked 2026-12-14
-- BALROAD2 moved fields inside each map's pool and swapped cards: 9-7 now 51.5% (target 60), 9-1 86% (90), 2-4 67.5% (60), 12-4 82.5% (75). Two stay beyond 20: 10-7 The Briar Queen 63.5% (40): every Map 10 field pair 70-80%, best list swap 55.5% on fresh seeds; 17-2 Hyena Chorus 62.5% (85): no free field (17-1 plays Windy), best swap +4.7 over four seed sets.
-  - a) New leaders or list cards: a stronger one for 10-7, a weaker one for 17-2; I re-measure
-  - b) Leave them
-- **Default:** a
-
-**PRICE2-2. Tiny cards are still strong at the budget floor** · Decide · Balance · asked 2026-12-13
-- Tiny is worth 4.2 stat points on a free card (2.5 on a 1-Lumber one), so it is priced 4.17 now and both Tiny cards were trimmed to the budget floor: Paper Wasp 2/3 reads 78, Mayfly Dancer 1/4 reads 72 (uncommon band 45-68). All 8 copies go down on turn 1 because they cost nothing.
-  - a) Keep them (budget wins, conflict listed)
-  - b) Give each a Lumber cost of 1 (fewer at once; re-fit after)
-  - c) Re-rank both Rare (band 52-75)
+**SKPREM1-2. Cards everyone owns from the start carry later skills** · Decide · Balance · asked 2026-12-14
+- Map 0 starters learn later skills at Level 1-2 (Duckling Diurnal, Earthworm Regenerate, Minnow and Duck Paddler Tide, Honey Bee Diurnal, Bee Knight Flying + Diurnal): kept under your rule that a starter's ability shows '?' until introduced. Bee Forager, Bee Sentry (Flying) and Beaver Lumberjack (Pierce) left Maps 1 / 4 for Maps 11 / 11 / 14, but they are Base cards every player already holds.
+  - a) Keep as is
+  - b) Make the three Base cards unlock on their new maps
+  - c) Remove the later skills from these cards
 - **Default:** a
 
 **CONSIST1-1. The Thistle Baron leads Map 1's elite, but players get him on Map 21** · Decide · Balance · asked 2026-12-13
@@ -523,6 +517,42 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**SKPREM1-3. Lilypad Reach needs a card: which?** · Decide · Cards · asked 2026-12-14 · decided a
+- SKPREM1 moved cards with later skills off Map 4; its list has 9 cards and nothing as strong as the Sturgeon that left (fights 4-2, 4-3 stay too easy). Your rule: a card's skills are Map 4's premier skills (Delivery, Water Bolt, Wet) or earlier ones.
+  - a) Claude proposes 2-3 new pond cards within the rule for you to pick
+  - b) You name the animal
+- **Default:** a) Claude proposes 2-3 new pond cards within the rule for you to pick
+- **Outcome:** BALROAD3 2026-12-14: the River Dolphin (Tide) joins Lilypad Reach as a basic-pack card, re-fit 5/12 -> 5/9; 4-2 Duck Row 96.5 -> 83 (84) with 2 of them. Nutria, Planarian, Glass Frog, Irradiated Axolotl and Bog Behemoth lifted 4-2 / 4-3 less.
+
+**BALROAD1-1. Trench right part: ghosts overwhelm it too often** · Decide · Raids · asked 2026-12-14 · decided a
+- tests/trench.js fails: the right part is overwhelmed in 11 of its 30 test fights (limit 30%). PRICE2's three re-fits (Honey Bee, Mayfly Dancer, Paper Wasp) re-drew the ghost decks: 8 of 30 before. Over 300 fights it is 34% (left part 23%). Leaving unobtainable cards out of ghost decks raises it to 40-44%; no card fit explains it. Raising the right part's trench Health does: 1300 gives 25% (test 30%), 1350 16% (test 20%).
+  - a) Right part trench Health 1350
+  - b) 1300 (like the left part; the test sits on its limit)
+  - c) Leave the test failing while the trench is benched
+- **Default:** a
+- **Outcome:** BALROAD3 2026-12-14: canonical/raids.json right part trench castleHp 1350; tests/trench passes on CI (run 49317645006).
+
+**BALROAD1-2. Two road fights fields and card swaps cannot reach** · Decide · Road · asked 2026-12-14 · decided a
+- BALROAD2 moved fields inside each map's pool and swapped cards: 9-7 now 51.5% (target 60), 9-1 86% (90), 2-4 67.5% (60), 12-4 82.5% (75). Two stay beyond 20: 10-7 The Briar Queen 63.5% (40): every Map 10 field pair 70-80%, best list swap 55.5% on fresh seeds; 17-2 Hyena Chorus 62.5% (85): no free field (17-1 plays Windy), best swap +4.7 over four seed sets.
+  - a) New leaders or list cards: a stronger one for 10-7, a weaker one for 17-2; I re-measure
+  - b) Leave them
+- **Default:** a
+- **Outcome:** BALROAD3 2026-12-15: 17-2 reaches its target by a field move (Windy; 17-1 takes Thunderstorm): 67.5 -> 89 on fresh seeds, its Hyena leader kept. 10-7: no existing card within Map 10's skills and budget lifts The Briar Queen (Thornvine Lasher would fit as 2/6; Hedgehog Matron, Monarch Butterfly, Woodland Brawler, other leaders: 57-65 against 65.5 on seeds 7300); left at 69%.
+
+**BALROAD3-1. Reference decks held cards players cannot own there** · Decide · Road · asked 2026-12-14 · decided a
+- The Map reference decks of Maps 1, 6, 7 and 9-21 held cards first owned later (Common Starfish and Peregrine Falcon after SKPREM1, Barn Owl, Blue-ringed Octopus, Strangler Fig, Soldier Ant; Map 9 a late map's whole deck since MAPS2).
+  - a) Swap only the stale cards for the best owned card (Map 9 rebuilt), then re-tune the road
+  - b) Rebuild every deck with the search
+- **Default:** a
+
+**PRICE2-2. Tiny cards are still strong at the budget floor** · Decide · Balance · asked 2026-12-13 · decided b
+- Tiny is worth 4.2 stat points on a free card (2.5 on a 1-Lumber one), so it is priced 4.17 now and both Tiny cards were trimmed to the budget floor: Paper Wasp 2/3 reads 78, Mayfly Dancer 1/4 reads 72 (uncommon band 45-68). All 8 copies go down on turn 1 because they cost nothing.
+  - a) Keep them (budget wins, conflict listed)
+  - b) Give each a Lumber cost of 1 (fewer at once; re-fit after)
+  - c) Re-rank both Rare (band 52-75)
+- **Default:** a
+- **Outcome:** BALROAD3 2026-12-14: both cost 1 Lumber; re-fit Paper Wasp 2/3 -> 3/3, Mayfly Dancer 1/4 -> 2/6 (docs/balance/budget3/fixes-balroad3-tiny-2026-12-03.json).
 
 **SKMAP1-3. Card power vs the skill budget: which wins when they disagree?** · Decide · Balance · asked 2026-12-12
 - Of the 244 cards this package changed, 33 cannot sit in both the card power band and the budget band (mostly fliers, Tiny and Spawner strong at the budget floor; Barter, Wither-style support weak at its ceiling). I kept the budget band (its tests gate) and re-ranked where that fitted.

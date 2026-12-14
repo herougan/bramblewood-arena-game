@@ -1,6 +1,6 @@
 {
  "tool": "tools/opt/wpro_2026_11_02.js",
- "generated": "2026-12-13T21:56:56.979Z",
+ "generated": "2026-12-14T17:27:54.793Z",
  "map": {
   "id": "mb",
   "num": 3,
@@ -15,16 +15,12 @@
   "driftwood-crab",
   "duck-paddler",
   "fiddler-crab-swarm",
-  "gull-thief",
   "hedgerow-shrew",
   "limpet-clinger",
   "open-ocean-hermit-crab",
   "oystercatcher",
   "purple-sea-urchin",
-  "robin-redbreast",
-  "rock-pool-starfish",
-  "sea-turtle-elder",
-  "tide-pool-crab"
+  "sea-turtle-elder"
  ],
  "rule": {
   "maxUnique": 6,
@@ -73,40 +69,40 @@
   }
  ],
  "steps": 6,
- "moves": 2,
- "games": 2224,
- "seconds": 52,
+ "moves": 3,
+ "games": 2144,
+ "seconds": 65,
  "weak": [
   {
    "deck": {
-    "anvil-thrush": 4,
-    "duck-paddler": 4,
+    "anvil-thrush": 2,
+    "collector-urchin": 4,
+    "duck-paddler": 2,
     "fiddler-crab-swarm": 4,
-    "gull-thief": 4,
-    "tide-pool-crab": 4
+    "limpet-clinger": 4,
+    "open-ocean-hermit-crab": 4
    },
-   "score": 0.0677,
+   "score": 0.099,
    "ci": [
-    0.0331,
-    0.1023
+    0.0578,
+    0.1401
    ],
-   "vsRef": 0.0139,
-   "refWins": 0.9861,
+   "vsRef": 0.0417,
+   "refWins": 0.9583,
    "labels": [
     "swarm (20 copies at 0 Lumber)",
-    "economy (4 resource makers)",
-    "armor x8",
-    "guard x8"
+    "armor x16",
+    "tide x16"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:2-1",
-     "p": 0.0833,
+     "p": 0.2083,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-2",
-     "p": 0.1667,
+     "p": 0.0833,
      "n": 24
     },
     {
@@ -116,17 +112,17 @@
     },
     {
      "entry": "mirror|fight:2-4",
-     "p": 0.0833,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-5",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
-     "p": 0.0417,
+     "p": 0.0833,
      "n": 24
     },
     {
@@ -136,52 +132,50 @@
     },
     {
      "entry": "mirror|ref:expected",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     }
    ]
   },
   {
    "deck": {
-    "anvil-thrush": 2,
+    "anvil-thrush": 4,
     "collector-urchin": 4,
-    "duck-paddler": 4,
     "fiddler-crab-swarm": 4,
-    "gull-thief": 4,
-    "rock-pool-starfish": 2
+    "open-ocean-hermit-crab": 4,
+    "oystercatcher": 4
    },
-   "score": 0.1458,
+   "score": 0.1615,
    "ci": [
-    0.1025,
-    0.1892
+    0.1161,
+    0.2068
    ],
    "vsRef": 0.0556,
    "refWins": 0.9444,
    "labels": [
-    "swarm (20 copies at 0 Lumber)",
-    "economy (4 resource makers)",
-    "tide x10",
-    "armor x8"
+    "swarm (16 copies at 0 Lumber)",
+    "tide x16",
+    "armor x12"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:2-1",
-     "p": 0.1667,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-2",
-     "p": 0.5833,
+     "p": 0.0833,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-3",
-     "p": 0.1667,
+     "p": 0.125,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-4",
-     "p": 0.0833,
+     "p": 0.375,
      "n": 24
     },
     {
@@ -196,12 +190,12 @@
     },
     {
      "entry": "mirror|ref:road3",
-     "p": 0.0417,
+     "p": 0,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     }
    ]
@@ -210,64 +204,64 @@
  "strong": {
   "id": "3-BPRO-1",
   "deck": {
-   "conch-crawler": 4,
-   "gull-thief": 4,
-   "hedgerow-shrew": 3,
-   "oystercatcher": 1,
-   "pincushion-urchin": 4,
-   "puddle-skimmer": 4
+   "conch-herald": 4,
+   "fiddler-crab-swarm": 1,
+   "limpet-clinger": 4,
+   "open-ocean-hermit-crab": 3,
+   "robin-redbreast": 4,
+   "rock-pool-starfish": 4
   },
-  "score": 0.2656,
+  "score": 0.6771,
   "ci": [
-   0.2168,
-   0.3144
+   0.627,
+   0.7272
   ],
-  "vsRef": 0.125,
-  "refWins": 0.875,
+  "vsRef": 0.2917,
+  "refWins": 0.7083,
   "labels": [
-   "swarm (19 copies at 0 Lumber)",
-   "economy (4 resource makers)",
-   "tide x9"
+   "swarm (16 copies at 0 Lumber)",
+   "tide x16",
+   "armor x8"
   ],
   "perOpponent": [
    {
     "entry": "mirror|fight:2-1",
-    "p": 0.0833,
+    "p": 0.9583,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-2",
-    "p": 0.875,
+    "p": 1,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-3",
-    "p": 0.4167,
+    "p": 0.7917,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-4",
-    "p": 0.375,
+    "p": 0.9167,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-5",
-    "p": 0,
+    "p": 0.875,
     "n": 24
    },
    {
     "entry": "mirror|ref:starter",
-    "p": 0.2917,
+    "p": 0.3333,
     "n": 24
    },
    {
     "entry": "mirror|ref:road3",
-    "p": 0,
+    "p": 0.2083,
     "n": 24
    },
    {
     "entry": "mirror|ref:expected",
-    "p": 0.0833,
+    "p": 0.3333,
     "n": 24
    }
   ]

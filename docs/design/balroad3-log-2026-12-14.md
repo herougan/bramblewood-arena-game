@@ -120,3 +120,9 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   with Thornvine Lasher's Map 7 fit (2/6) no existing card within Map 10's skills and budget lifts The Briar Queen: left as it is (say so).
   Round 3 searches (no --dir): 17-7 no legal move closes 2+; 6-5 and 14-4 finishing; the rest of round 3 stopped to wrap up (owner: release
   when done).
+- 01:35 round 3: 6-5 and 14-4 no further move. Final road on GitHub (balroad3-3, run 49348497898, 200 games, seeds 9100, at c48032df0): main 142:
+  97 in band / 109 within 10 / 7 beyond 20 (side 15: 8 / 9 / 6); only 6-3 moved against balroad3-2 (the bal2-safe Fire Ant: 66 -> 86.5, t68).
+  Beyond 20: 14-5 72.5 (40), 10-7 69 (40), 17-7 34 (60), 10-6 85.5 (60), 6-5 91 (66), 2-4 81 (60), 14-4 88 (67.5). Worst maps by mean gap:
+  6 Gatorback Swamp 13.4, 14 The Sea Grotto 13.0, 10 Briar Garden 12.8, 2 Clovermead 12.0, 1 Thistlewood 10.5.
+- 01:35 decisions.json: outcomes on BALROAD1-1 / BALROAD1-2 / SKPREM1-3 / PRICE2-2, new DONE row BALROAD3-1 (the reference-deck repair, under the
+  owner's 22:14 delegation); decisions.md regenerated (tools/hub/build_hub.py's _dec_md).
