@@ -1105,13 +1105,13 @@
    "fights": {
     "8-1": {
      "fields": [
-      "stalactites",
-      "echoes"
+      "echoes",
+      "sulphurFumes"
      ],
      "rules": {
-      "stalactites": 25,
       "haunted": true,
       "hauntedAs": "echoes",
+      "sulphurFumes": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -1123,13 +1123,15 @@
     },
     "8-2": {
      "fields": [
-      "dark",
-      "stalactites"
+      "stalactites",
+      "echoes"
      ],
      "rules": {
-      "dark": "dark",
       "stalactites": 25,
+      "haunted": true,
+      "hauntedAs": "echoes",
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -1911,10 +1913,10 @@
     },
     "10-2": {
      "fields": [
-      "tide"
+      "thunderstorm"
      ],
      "rules": {
-      "tide": true,
+      "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2131,14 +2133,15 @@
     },
     "15-6": {
      "fields": [
-      "tallGrass",
-      "windy"
+      "midsummer",
+      "tallGrass"
      ],
      "rules": {
+      "phase": "day",
       "tallGrass": true,
-      "wind": "windy",
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -2243,12 +2246,11 @@
     },
     "14-5": {
      "fields": [
-      "heatwave",
+      "thunderstorm",
       "windy"
      ],
      "rules": {
-      "field": "heatwave",
-      "heatLevel": 1,
+      "thunderstorm": 1,
       "wind": "windy",
       "misty": false,
       "dark": false,
