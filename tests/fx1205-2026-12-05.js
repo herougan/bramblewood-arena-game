@@ -89,7 +89,9 @@ const EVENTS = [
   const b = await pw().chromium.launch({executablePath: EXE}); const errs = [];
   const open = async(reduce)=>{ const pg = await b.newPage({viewport: {width: 390, height: 844}, reducedMotion: reduce ? 'reduce' : 'no-preference'});
     pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
-    await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && window.FX && FX.V && FX.V.rmEvent, null, {timeout: 120000}); await pg.evaluate(OWNJS); await pg.evaluate(OPEN); return pg; };
+    await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && window.FX && FX.V && FX.V.rmEvent, null, {timeout: 120000}); await pg.evaluate(OWNJS); await pg.evaluate(OPEN);
+    // 2026-12-14 (SKPREM1): the Slow Loris lost Feeble (on no row of the owner's table); the test gives it back on this page only, so the look still has its Feeble unit
+    await pg.evaluate(()=>{ const d = CARD_DEFS_BASELINE['slow-loris']; if(d && !(d.effects || {}).feeble){ d.effects = Object.assign({}, d.effects, {feeble: true}); if(typeof invalidateCardDefs === 'function') invalidateCardDefs(); } }); return pg; };
   const board = (pg, k)=> pg.evaluate(([mine, theirs])=> window.__board(mine, theirs), k === 'A' ? BOARD_A : BOARD_B);
   const level = (pg, l)=> pg.evaluate(l=>{ localStorage.setItem('bramblewood_fx_level', l); applyFxLevel(); }, l);
   // run js, wait, then wait for the count to settle; returns {n: nodes, thr: threads, fl: flashes, snd: cues}

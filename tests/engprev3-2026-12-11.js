@@ -7,6 +7,8 @@
 //   node tests/engprev3-2026-12-11.js
 // Reads: bramblewood-engine.js, canonical/cards.json, bramblewood-budget.js
 'use strict';
+// 2026-12-14 (SKPREM1): the Backstab example is the Great Horned Owl and the Fork example the test card Swipe (the Aye-aye Prowler forages now, the Giant Pacific Octopus
+// lost Fork: Fork premieres on Map 16, the octopus is a Map 14 card)
 const H = require('./lib/harness.js');
 const E = H.Engine, defs = H.loadCardDefs();
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
@@ -29,7 +31,7 @@ const struck = (ev, uid)=> ev.filter(e=> e.attUid === uid && (e.type === 'hit' |
 const FOE3 = [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}];
 const CASES = [ // [reason, A (the unit first), B, random]
   ['stealth', [{id: 'fawn-scout', slot: 0}], [{id: 'antler-skirmisher', slot: 0}, {id: 'sheep', slot: 1}]],
-  ['backstab', [{id: 'aye-aye-prowler', slot: 1}], [{id: 'antler-skirmisher', slot: -1}]],
+  ['backstab', [{id: 'great-horned-owl', slot: 1}], [{id: 'antler-skirmisher', slot: -1}]],
   ['taunt', [{id: 'acorn-chipmunk', slot: 0}], [{id: 'antler-skirmisher', slot: 0}, {id: 'sheep', slot: 1}]],
   ['trident', [{id: 'swordfish-spearman', slot: 0}], FOE3],
   ['across', [{id: 'otter-centurion', slot: 0}], [{id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}], false, 'ranged (Boomerang)'],

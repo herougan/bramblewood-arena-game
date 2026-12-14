@@ -1,0 +1,6 @@
+{
+ "_about": "SKPREM1 (2026-12-14): Cypress Roots (5-3) without the Rare Cottonmouth (tests/bal2: no Rare in a normal skirmish before Map 10); its Venom Glands boon (half the deck Reptiles or Venomous) holds with 3 Burmese Pythons in the Nile Crocodile's old slot.",
+ "fights": {
+  "mw:5-3": {"swap": {"cottonmouth-matriarch": "constrictor-coil"}, "why": "bal2: no Rare in a skirmish before Map 10; the boon's Reptiles"}
+ }
+}

@@ -61,7 +61,7 @@ async function browser() {
         m.remove.forEach(r => { if (r.kind === 'move' && roadRarityStep(defs[r.card].rarity) > roadRarityStep(roadRevealedCap(r.to))) out.push(m.n + ' ' + r.card + ' over the cap on Map ' + r.to); }); }); return out; }, S);
     ok(!bad.length, '3. suggested cards carry the skill and fit the cap ' + bad.slice(0, 4).join('; '));
     // the section
-    const sid = S.maps.find(m => m.add.some(a => a.cards.length) && m.remove.length);
+    const sid = S.maps.find(m => m.add.some(a => a.cards.length) && m.remove.length) || S.maps.slice().sort((a, b) => b.remove.length - a.remove.length)[0]; // 2026-12-14 (SKPREM1): no Map 0-20 has a To add with cards and a To remove now; the map with the most To remove rows
     // 2026-12-01 (MAPORDER1-A): the build now carries the owner's folded picks (canonical/map-picks.json, MAPEXEC1's swaps among them), which answer
     // most rows; the section is measured on no picks, as it was before the fold (no live rows in the test browser)
     const r0 = await pg.evaluate(id => { adminModeEnabled = true; localStorage.removeItem('bramblewood_ms1_done'); for (const k in ui37Picks) delete ui37Picks[k]; pk1OpenMapCards(id); return { rows: document.querySelectorAll('#ms1Swaps .ms1-row').length, btns: document.querySelectorAll('#ms1Swaps [data-ms1-act]').length, tiles: document.querySelectorAll('#ms1Swaps .rv1-tile, #ms1Swaps .ui38-concept').length }; }, sid.id);
