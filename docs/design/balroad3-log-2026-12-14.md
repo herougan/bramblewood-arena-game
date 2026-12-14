@@ -102,3 +102,8 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   15-5's Clownfish move (85.5 -> 69.5) would put the Clownfish in 7 of Map 15's fights (skir1: 6): Reef Shark x1 -> Giant Clam x1 instead
   (seeds 7300 85 -> 73; fresh check in the next GitHub run). skir1_rules: no new break, Map 18's 5 mix breaks gone; lead 732/745 as before.
   The local queue (vs_run.sh, the 4-2 search) was stopped as GitHub did its work.
+- 00:15 GitHub balroad3-2 (run 49330413473, 200 games, seeds 9100, at 0688ba874: new reference decks + 15 field moves + 16 swaps + River
+  Dolphin): main 142: 98 in band / 110 within 10 / 7 beyond 20 (balroad3-1 77 / 87 / 10; skprem1-7 98 / 113 / 3 on the stale decks). Fresh
+  seeds 5100 (balroad3-f3, run 49330424561): 102 / 117 / 4 (balroad3-f1, fields only: 89 / 103 / 8). 15-5's Giant Clam: 85.5 -> 78.5 fresh
+  (72.9), kept (note filled in). Beyond 20 on 9100: 14-5 +32.5, 10-7 +29, 10-6 +25.5, 17-7 -26, 6-5 +25, 2-4 +21, 14-4 +20.5.
+  (The 23:55 line's "16 fights" is 15.)
