@@ -297,6 +297,8 @@ _n_open = sum(len(x) for _, x in _open)
 for k, (t, it) in enumerate(_open):
     SEARCH.append(['Action items', t, f'{len(it)} open', _txt(' '.join(it))[:3000], {'tab': 'actions', 'el': f'todo-{k}'}])
 _todo = ''.join(f'<li class="todo-s" id="todo-{k}"><span class="todo-t">{E(t)}</span><ul>' + ''.join(f'<li>{x}</li>' for x in it) + '</ul></li>' for k, (t, it) in enumerate(_open))
+import review_block as RVB  # 2026-12-14 (REVIEW1): the Actions tab's review block
+_rv_html, _rv_search = RVB.build(ROOT, OUT, DECISIONS, E, _txt); SEARCH.extend(_rv_search)
 _ai_date = HX.git_date(ROOT, 'docs/action-items.md')
 _built = datetime.date.today().isoformat()
 actions_html = (
@@ -304,6 +306,7 @@ actions_html = (
   f'<p>Hub built {_built} · action items changed {E(_ai_date)} · <a href="https://bramblewood-arena.vercel.app" target="_blank" rel="noopener">🎮 Play the live game ↗</a></p>'
   '<p class="act-road"><small>Roadmap:</small> Prototype → <b>Balance (now)</b> → Content and polish → Closed playtest → Open beta → Launch</p></div>'
   f'<p class="act-bal" id="act-bal">⚖️ {E(BAL_LINE)} <a href="#biomes" data-tab="biomes">Per map in 🗺️ Biomes →</a></p>'
+  + _rv_html +
   f'<section class="act-s" id="act-dec"><h3 class="act-h">🗳️ Open decisions <small>{len(_open_dec)}</small></h3>'
   '<p class="note">Reply in chat with the id and your choice, e.g. "E1 yes".</p>'
   '<div class="dec-bar"><div class="dec-seg dec-grp" id="decGrp" role="group" aria-label="Decision group"><button data-g="game" aria-pressed="true">🎮 Game <b id="gYETgame"></b></button><button data-g="other" aria-pressed="false">🏗️ Other <b id="gYETother"></b></button></div>'

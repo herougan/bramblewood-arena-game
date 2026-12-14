@@ -262,3 +262,18 @@ section.aq ul:not(.aq-l){font-size:14px;}
 .dc-a{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
 @media (max-width:640px){ .dc-r{flex-direction:column; align-items:stretch;} .dc-a{justify-content:flex-start;} }
 #p-docs > .subpane{border-top:3px solid var(--accent); scroll-margin-top:46px;}
+/* 2026-12-14 (REVIEW1): Actions tab, "For your review" (groups > items > picture frames) */
+.rv-grp{margin:0 0 10px; border:1px solid var(--line); border-radius:12px; background:var(--surface);}
+.rv-grp>summary{cursor:pointer; padding:9px 12px; font:800 16px Nunito,system-ui,sans-serif;} .rv-grp>summary small{color:var(--ink-muted); font-weight:700;}
+.rv-item{margin:0 10px 8px; border:1px solid var(--line); border-radius:10px; background:var(--bg);}
+.rv-item>summary{cursor:pointer; padding:7px 10px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px;} .rv-t{font-weight:800; flex:1 1 220px;}
+.rv-chip{font:700 12px Nunito,system-ui,sans-serif; background:var(--surface-2); color:var(--ink-muted); border-radius:999px; padding:1px 8px; margin-left:4px;} .rv-ask{background:var(--mid-bg); color:var(--mid);}
+.rv-item>:not(summary){margin-left:12px; margin-right:12px;} .rv-lines{padding-left:20px; margin:6px 12px;} .rv-askt{margin-top:4px; margin-bottom:4px;}
+.rv-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; margin-bottom:6px;}
+.rv-dec{font-size:13px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:2px 10px; color:var(--link); text-decoration:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rv-doc{font-size:12.5px; background:var(--surface-2); padding:1px 6px; border-radius:4px; overflow-wrap:anywhere;} .rv-link{font-size:14px; color:var(--link);}
+.rv-fig{margin-top:8px; margin-bottom:10px;} .rv-bar{display:flex; gap:12px; align-items:center; font-size:13px; margin-bottom:4px;}
+.rv-fit{font:700 12px Nunito,system-ui,sans-serif; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:2px 10px; cursor:pointer;}
+.rv-frame{border:2px solid var(--line); border-radius:8px; max-height:60vh; overflow:auto; background:var(--surface-2);} .rv-frame img{display:block; max-width:none;} .rv-frame.fit img{max-width:100%; height:auto;}
+.rv-bar a{color:var(--link);}
+.rv-fig figcaption{font-size:13px; color:var(--ink-muted); margin-top:4px;}
