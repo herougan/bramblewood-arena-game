@@ -1,0 +1,286 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-14T18:13:09.120Z",
+ "map": {
+  "id": "mu",
+  "num": 8,
+  "name": "The Morel Hollow"
+ },
+ "level": 1,
+ "pool": [
+  "amber-cicada",
+  "baby-horned-capybara",
+  "bog-behemoth",
+  "corpse-flower-beetle",
+  "cypress-root-lurker",
+  "fire-salamander",
+  "fungus-gnat-cloud",
+  "hawthorn-shieldbug",
+  "leopard-slug",
+  "millipede-hauler",
+  "phoenix-mushrooms",
+  "planarian-splitter",
+  "pond-algae",
+  "puffball-bombardier"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mu",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:7-1",
+   "label": "vs 7-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:7-2",
+   "label": "vs 7-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:7-3",
+   "label": "vs 7-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:7-4",
+   "label": "vs 7-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:7-5",
+   "label": "vs 7-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:7-6",
+   "label": "vs 7-6 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 7-1's field"
+  },
+  {
+   "key": "mirror|ref:road8",
+   "label": "vs reference deck (Map 8) under 7-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 7-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 0,
+ "games": 2214,
+ "seconds": 46,
+ "weak": [
+  {
+   "deck": {
+    "amber-cicada": 4,
+    "baby-horned-capybara": 1,
+    "bog-behemoth": 4,
+    "fungus-gnat-cloud": 4,
+    "hawthorn-shieldbug": 4,
+    "phoenix-mushrooms": 3
+   },
+   "score": 0.1019,
+   "ci": [
+    0.0664,
+    0.1373
+   ],
+   "vsRef": 0.0278,
+   "refWins": 0.9722,
+   "labels": [
+    "big (7 copies at 2+ Lumber, average 1.3)",
+    "guard x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:7-1",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-2",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-3",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-4",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-5",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "bog-behemoth": 3,
+    "corpse-flower-beetle": 2,
+    "fungus-gnat-cloud": 4,
+    "hawthorn-shieldbug": 4,
+    "phoenix-mushrooms": 3,
+    "puffball-bombardier": 4
+   },
+   "score": 0.2222,
+   "ci": [
+    0.1709,
+    0.2736
+   ],
+   "vsRef": 0.125,
+   "refWins": 0.875,
+   "labels": [
+    "guard x7"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:7-1",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-2",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-3",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-4",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-5",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:7-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.1667,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "8-BPRO-1",
+  "deck": {
+   "fire-salamander": 3,
+   "fungus-gnat-cloud": 2,
+   "lamprey": 3,
+   "leopard-slug": 4,
+   "pond-algae": 4,
+   "puffball-bombardier": 4
+  },
+  "score": 0.6481,
+  "ci": [
+   0.5871,
+   0.7092
+  ],
+  "vsRef": 0.5694,
+  "refWins": 0.4306,
+  "labels": [
+   "swarm (14 copies at 0 Lumber)",
+   "night x7"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:7-1",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:7-2",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:7-3",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:7-4",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:7-5",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:7-6",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road8",
+    "p": 0.4583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.6667,
+    "n": 24
+   }
+  ]
+ }
+}

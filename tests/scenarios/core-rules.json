@@ -19,8 +19,8 @@
    "A":[{"id":"otter-centurion","wait":0}], "B":[{"id":"ent","hp":60,"attack":0}],
    "expect":[{"event":"hit","where":{"attDefId":"otter-centurion"},"min":1}, {"castle":"B","eq":30}]},
 
-  {"name":"Flying dodges some ground attacks (about 1 in 2)", "note":"2026-11-06 (CONTENT12): Honey Bee flies; the Bee Warden (bee-knight) flies only from Level 1 since the owner's live edit folded in", "rounds":20, "hqHp":{"A":300,"B":300},
-   "A":[{"id":"pond-trout","wait":0,"hp":500}], "B":[{"id":"honey-bee","hp":500}],
+  {"name":"Flying dodges some ground attacks (about 1 in 2)", "note":"2026-11-06 (CONTENT12): Honey Bee flies; the Bee Warden (bee-knight) flies only from Level 1 since the owner's live edit folded in. 2026-12-14 (SKPREM1): the Northern Gannet (Flying premieres on Map 5; the Honey Bee, a Map 0 card, no longer flies)", "rounds":20, "hqHp":{"A":300,"B":300},
+   "A":[{"id":"pond-trout","wait":0,"hp":500}], "B":[{"id":"gannet-nestweaver","hp":500}],
    "expect":[{"event":"evaded","min":3}, {"event":"hit","where":{"attDefId":"pond-trout"},"min":3}]},
 
   {"name":"Poison ticks every round", "rounds":8, "hqHp":{"A":60,"B":60},
@@ -31,8 +31,8 @@
    "A":[{"id":"otter-centurion","wait":0,"hp":200}], "B":[{"id":"quill-thorn-boar","hp":200,"attack":0}],
    "expect":[{"event":"thorns","min":1}]},
 
-  {"name":"Bleed ticks on the bled card", "rounds":8, "hqHp":{"A":60,"B":60},
-   "A":[{"id":"swamp-alligator","hp":200,"wait":0}], "B":[{"id":"duck-paddler","hp":200,"wait":0}],
+  {"name":"Bleed ticks on the bled card", "note":"2026-12-14 (SKPREM1): the Nile Crocodile (the American Alligator, a Map 6 card, lost Bleed: it premieres on Map 7)", "rounds":8, "hqHp":{"A":60,"B":60},
+   "A":[{"id":"crocodile-ambusher","hp":200,"wait":0}], "B":[{"id":"duck-paddler","hp":200,"wait":0}],
    "expect":[{"event":"bleedTick","min":1}]},
 
   {"name":"A dead card leaves the board", "rounds":6, "hqHp":{"A":60,"B":60},

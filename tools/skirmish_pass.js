@@ -29,6 +29,7 @@
 //        writes them into arena_app.js (WINRATE_REF_DECKS) and docs/balance/skirmish-pass-decks.json (the report); rebuild index.html after
 //        (2026-12-03, ROAD50) --pool=walk: from the cards the BAL24 players hold there (packs, rewards, faction track; see walkPoolAt);
 //        --out=<file>: the decks go to that record only, arena_app.js untouched (Maps 25-50: tools/road50/ref_decks.sh)
+//        (2026-12-14, BALROAD3) --repair: keep each map's current deck and swap only the cards a player cannot hold there (see buildRoadDeck)
 //   node tools/skirmish_pass.js measure [games=40] [shard nshards] [--tag=before] [--only=a,b] [--seed=K] [--ref=ref2]   (PREF: a reference set)
 //        appends one JSON line per fight to docs/balance/skirmish-pass-<tag>.jsonl (resumable; delete a fight's line to re-measure
 //        it). Seeds 9100 + 37g, or K + 37g with --seed (the pass's "fresh seeds" check used 5100).
@@ -60,6 +61,7 @@ const opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); ret
 const ONLY = opt('only', '').split(',').filter(Boolean);
 const LO = 0.12, HI = 0.92; // the pass's band: not always losable, not auto-winnable
 const KEEP_CURRENT = argv.includes('--keep'); // decks: the map's current deck is a candidate (2026-10-19, package CB)
+const REPAIR = argv.includes('--repair'); // decks: swap only the cards not held there (2026-12-14, BALROAD3)
 const TUNE_SEED = +opt('seed', 7300);
 // tune's trials play other seeds than measure's (9100), so a fix isn't fitted to the seeds it is reported on
 
@@ -142,6 +144,18 @@ function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
   // predates (Maps 1-24's decks hold 4 of some Rares, e.g. Otter Centurion)
   const cap = id=> Math.min(4, DCAP[CARD_DEFS_BASELINE[id].rarity] || 10, G.maxCopiesForRarity(CARD_DEFS_BASELINE[id].rarity), POOL_KIND === 'walk' ? walkPoolAt(mapNo)[id] || 0 : 4);
   const fill = start=>{ const deck = Object.assign({}, start||{}); let n = deckSize(deck); for(const id of ids){ if(deck[id]) continue; const k = Math.min(cap(id), 20 - n); if(k <= 0) break; deck[id] = k; n += k; } return deck; };
+  // 2026-12-14 (BALROAD3): --repair keeps the map's current deck and replaces only the cards a player cannot hold there, copy for copy,
+  // each by the owned card (of the 12 strongest not in the deck) that scores best on the map's fights at 24 games a fight; a card under its
+  // copy cap leaves the rest to fill(). SKPREM1 made the Common Starfish and the Peregrine Falcon Map 23 / 24 pack cards; a deck that is more
+  // than half stale (MAPS2's re-key left Map 9 a late map's deck) is built anew below.
+  const cur0 = REPAIR && G.WINRATE_REF_DECKS.road[mapNo] ? Object.assign({}, G.WINRATE_REF_DECKS.road[mapNo]) : null, own0 = new Set(ids), staleOf = d=> Object.keys(d).filter(id=> !own0.has(id));
+  if(cur0 && staleOf(cur0).reduce((t, id)=> t + cur0[id], 0) <= 10){
+    const sc24 = d=> fightsOfMap.reduce((t, f)=> t + measure(f, null, 24, 4100, d).win, 0), swaps = []; let d0 = cur0, s0 = null;
+    for(const out of staleOf(cur0).sort((a, b)=> cur0[b] - cur0[a] || (a < b ? -1 : 1))){ const base = Object.assign({}, d0); delete base[out]; let bst = null;
+      for(const inn of ids.filter(id=> !base[id]).slice(0, 12)){ const t = fill(Object.assign({}, base, {[inn]: Math.min(cur0[out], cap(inn))})), sc = sc24(t); if(!bst || sc > bst.sc) bst = {sc, t, inn}; }
+      d0 = bst.t; s0 = bst.sc; swaps.push(`${out} x${cur0[out]} -> ${bst.inn} x${bst.t[bst.inn]}`); }
+    return {pool: ids.length, score: s0 == null ? null : Math.round(s0 / fightsOfMap.length * 10) / 10, repaired: swaps, cards: Object.entries(d0).map(([id, n])=> ({id, name: CARD_DEFS_BASELINE[id].name, n}))};
+  }
   let deck = fill();
   if(Object.keys(deck).filter(id=> (CARD_DEFS_BASELINE[id].cost||0) >= 2).length >= 2){ const lum = ids.filter(isLumberMaker).slice(0, 2); deck = fill(Object.fromEntries(lum.map(id=> [id, Math.min(3, cap(id))]))); }
   const score = d=> fightsOfMap.reduce((t, f)=> t + measure(f, null, 12, 4100, d).win, 0);
@@ -515,7 +529,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     const prev = rep.road[pk] || (road[pk] ? asCards(road[pk]) : null);
     const built = buildRoadDeck(no, fm, 900 + no, prev); built.level = G.referencePlayerLevel(no); built.generated = new Date().toISOString().slice(0, 10);
     rep.road[no] = built; road[no] = Object.fromEntries(built.cards.map(c=> [c.id, c.n]));
-    console.log(`Map ${no}: ${built.score}% on its own fights at Lv ${built.level}, pool ${built.pool}, ${((Date.now()-t)/1000).toFixed(0)}s:`, built.cards.map(c=> `${c.n}x ${c.name}`).join(', '));
+    console.log(`Map ${no}: ${built.score}% on its own fights at Lv ${built.level}, pool ${built.pool}, ${((Date.now()-t)/1000).toFixed(0)}s:`, built.cards.map(c=> `${c.n}x ${c.name}`).join(', '), built.repaired ? '| repaired: ' + (built.repaired.join('; ') || 'nothing stale') : '');
     fs.writeFileSync(REP_FILE, JSON.stringify(rep, null, 1) + '\n'); if(OUT_FILE) continue;
     const app = fs.readFileSync(APP, 'utf8'), line = 'const WINRATE_REF_DECKS = ' + JSON.stringify({starter: G.WINRATE_REF_DECKS.starter, road}) + ';';
     if(!/^const WINRATE_REF_DECKS = .*;$/m.test(app)) throw new Error('arena_app.js: no WINRATE_REF_DECKS line');

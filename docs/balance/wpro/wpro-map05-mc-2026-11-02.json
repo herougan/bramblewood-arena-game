@@ -1,0 +1,238 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-13T21:59:24.007Z",
+ "map": {
+  "id": "mc",
+  "num": 5,
+  "name": "Gannet Cliffs"
+ },
+ "level": 1,
+ "pool": [
+  "beachcomber-sanderling",
+  "chipmunk-cavalry",
+  "conch-herald",
+  "cormorant",
+  "eagle-sharpshooter",
+  "gannet-nestweaver",
+  "great-skua",
+  "grey-seal-bull",
+  "gull-thief",
+  "hawk-arrowkeeper",
+  "kittiwake-flock",
+  "limpet-clinger",
+  "peak-condor",
+  "peregrine-stooper",
+  "puffin-diver",
+  "razorbill",
+  "shell-drop-gull"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mc",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:3-1",
+   "label": "vs 3-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:3-2",
+   "label": "vs 3-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:3-3",
+   "label": "vs 3-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:3-4",
+   "label": "vs 3-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:3-5",
+   "label": "vs 3-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:3-6",
+   "label": "vs 3-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:3-7",
+   "label": "vs 3-7 boss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 3-1's field"
+  },
+  {
+   "key": "mirror|ref:road5",
+   "label": "vs reference deck (Map 5) under 3-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 3-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2240,
+ "seconds": 39,
+ "weak": [
+  {
+   "deck": {
+    "beachcomber-sanderling": 4,
+    "chipmunk-cavalry": 4,
+    "kittiwake-flock": 4,
+    "limpet-clinger": 4,
+    "puffin-diver": 2,
+    "razorbill": 2
+   },
+   "score": 0.4125,
+   "ci": [
+    0.3531,
+    0.4719
+   ],
+   "vsRef": 0.375,
+   "refWins": 0.625,
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.4)",
+    "guard x8",
+    "tide x6"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:3-1",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-2",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-3",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-4",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-5",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-6",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:3-7",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road5",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.375,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "5-BPRO-1",
+  "deck": {
+   "chipmunk-cavalry": 4,
+   "conch-herald": 2,
+   "cormorant": 4,
+   "kittiwake-flock": 4,
+   "peregrine-stooper": 2,
+   "shell-drop-gull": 4
+  },
+  "score": 0.7,
+  "ci": [
+   0.6481,
+   0.7519
+  ],
+  "vsRef": 0.5833,
+  "refWins": 0.4167,
+  "labels": [
+   "big (8 copies at 1+ Lumber, average 0.4)",
+   "flying x14",
+   "guard x8"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:3-1",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:3-2",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:3-3",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:3-4",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:3-5",
+    "p": 0.4167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:3-6",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:3-7",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.4167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road5",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.5,
+    "n": 24
+   }
+  ]
+ }
+}

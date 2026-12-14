@@ -2234,7 +2234,7 @@
      the following few ticks, not a single instant. */
   .next-turn-sign{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
     pointer-events:none; font-family:'Baloo 2'; font-weight:800; font-size:40px; letter-spacing:.03em;
-    color:var(--wait); text-shadow:0 0 18px color-mix(in srgb, var(--wait) 55%, transparent), 0 3px 0 rgba(0,0,0,.35);
+    color:var(--wait); text-shadow:0 0 4px #fffaf0, 0 0 10px rgba(255,248,228,.95), 0 0 24px rgba(255,244,214,.75), 0 2px 0 rgba(0,0,0,.25); /* 2026-12-14 (package NEXTTURN1, owner 15:11: "a lighter glow underneath, to highlight its dark blue text"): a light warm halo in every theme (the dark boards are where the blue got lost) */
     animation:nextTurnSignIn 280ms cubic-bezier(.2,.9,.25,1.4) forwards, nextTurnPulse 620ms ease-in-out 280ms infinite;}
   .next-turn-sign.next-turn-sign-out{animation:nextTurnSignOut 220ms ease-in forwards;}
   @keyframes nextTurnSignIn{0%{opacity:0; transform:scale(2.6);} 60%{opacity:1; transform:scale(.92);} 100%{opacity:1; transform:scale(1);}}
@@ -2984,10 +2984,21 @@
   /* Boss entrance title card (2026-10-07): see bossEntrance(). */
   .boss-title{position:absolute; left:0; right:0; top:42%; z-index:40; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:2px;
     padding:12px 0; background:linear-gradient(90deg, transparent, rgba(20,8,4,.82) 18%, rgba(20,8,4,.82) 82%, transparent); color:#ffe2b8;
-    animation:bossTitle 1.85s cubic-bezier(.2,.8,.3,1) forwards;}
+    animation:bossTitle 1.4s cubic-bezier(.2,.8,.3,1) forwards;} /* 2026-12-14 (package CD1): 1.4 s, the band lands with a slam at 12% */
   .boss-title .bt-kicker{font:800 12px 'Baloo 2', system-ui, sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#ff9a6a;}
   .boss-title .bt-name{font:900 clamp(26px, 4.4vw, 44px)/1 'Baloo 2', system-ui, sans-serif; text-shadow:0 3px 0 rgba(0,0,0,.5), 0 0 18px rgba(255,120,60,.45);}
-  @keyframes bossTitle{0%{opacity:0; transform:translateX(-14%) scaleY(.6);} 14%{opacity:1; transform:translateX(0) scaleY(1);} 80%{opacity:1; transform:translateX(2%);} 100%{opacity:0; transform:translateX(12%);}}
+  @keyframes bossTitle{0%{opacity:0; transform:translateX(-22%) scaleY(.4);} 12%{opacity:1; transform:translateX(1.5%) scaleY(1.08);} 18%{transform:translateX(0) scaleY(1);} 78%{opacity:1; transform:translateX(1.5%);} 100%{opacity:0; transform:translateX(16%);}}
+  /* 2026-12-14 (package CD1): the band in its map's colours (cd1BossTheme sets --bt-*; without them the old dark red), trim lines above and below, a shine across once;
+     clip-path keeps the shine inside the band's width and lets the name's glow out above and below */
+  .boss-title.cd1-bt{color:var(--bt-ink, #ffe2b8); clip-path:inset(-40px 0);
+    background:linear-gradient(90deg, transparent, var(--bt-trim, #ff9a6a) 18%, var(--bt-trim, #ff9a6a) 82%, transparent) top / 100% 2px no-repeat,
+      linear-gradient(90deg, transparent, var(--bt-trim, #ff9a6a) 18%, var(--bt-trim, #ff9a6a) 82%, transparent) bottom / 100% 2px no-repeat,
+      linear-gradient(90deg, transparent, color-mix(in srgb, var(--bt-b, #140804) 78%, #000) 14%, color-mix(in srgb, var(--bt-a, #2a1208) 72%, #000) 50%, color-mix(in srgb, var(--bt-b, #140804) 78%, #000) 86%, transparent);}
+  .boss-title.cd1-bt .bt-kicker{color:var(--bt-trim, #ff9a6a);}
+  .boss-title.cd1-bt .bt-name{text-shadow:0 3px 0 rgba(0,0,0,.55), 0 0 18px var(--bt-glow, #ff7840), 0 0 34px color-mix(in srgb, var(--bt-glow, #ff7840) 45%, transparent);}
+  .boss-title.cd1-bt::after{content:''; position:absolute; top:0; bottom:0; left:-24%; width:18%; pointer-events:none; background:linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); animation:cd1BtShine .65s .2s ease-out both;}
+  @keyframes cd1BtShine{to{translate:720% 0;}}
+  @media (prefers-reduced-motion: reduce){ .boss-title.cd1-bt::after{display:none;} }
   @media (prefers-reduced-motion: reduce){ .boss-title{animation:none; opacity:1;} }
   /* 2026-12-01 (package TEXTFX1): text effects (arena_app.js textFxHTML): translate / rotate / scale / opacity and a sliding background only (no filter, no transform for GSAP to fight); still under reduced motion and Effects Off */
   .tfx{display:inline-block;}
@@ -9645,6 +9656,7 @@
   .dmg-float.heat{--g1:#fff2d8; --g2:#ff8a2a; --edge:#2a0c02;}
   .dmg-float.shock{--g1:#fff3a0; --g2:#ffc414; --edge:#0c1a4a;} /* lightning: electric yellow on deep blue (2026-10-16) */
   .dmg-float.heavy{font-size:46px; --g2:#ff3d2e;}
+  .dmg-float.df-slam:not(.heavy):not(.crit){font-size:42px;} /* 2026-12-14 (package CD1): a 6+ blow or a kill settles bigger too */
   .dmg-float.hq-big{font-size:44px;}
   .dmg-float.blocked{--g1:#f2f6ff; --g2:#8fb0d8; --edge:#0e1a2c;}
   .dmg-float.poison, .dmg-float.poison-tick{--g1:#efffd8; --g2:#7bd63c; --edge:#0f2405;}
@@ -9684,6 +9696,7 @@
     /* (2026-10-30 CS-A: the 104 × 130 phone size is gone; the slots are the Full size) */
     .dt-info h2{text-align:center;} .ds-arch{justify-content:center;} }
   @media (max-width:560px){ .dmg-float{font-size:24px !important;} .dmg-float.heavy, .dmg-float.hq-big{font-size:30px !important;} .dmg-float::before{-webkit-text-stroke:5px var(--edge);} }
+  @media (max-width:560px){ .dmg-float.df-slam:not(.heavy):not(.crit){font-size:28px !important;} } /* 2026-12-14 (package CD1) */
 
   /* Card detail (2026-10-05): two columns like the Hero Hall. */
   .card-detail-card{width:min(820px,100%) !important;}
@@ -11373,6 +11386,50 @@
 .fx-float-host > .fx10-xeye{font:900 25px/1 system-ui, sans-serif; color:#2a2a2a; text-shadow:0 0 2px #fff, 0 0 4px #fff;}
 .fx-float-host > .fx10-ghost{width:28px; height:32px; border-radius:50% 50% 28% 28% / 60% 60% 40% 40%; box-shadow:0 0 8px 2px rgba(255,255,255,.7);
   background:radial-gradient(circle at 36% 40%, #2a2a33 0 2px, transparent 2.5px), radial-gradient(circle at 64% 40%, #2a2a33 0 2px, transparent 2.5px), linear-gradient(#fff, #e4e9f2);}
+/* 2026-12-14 (package CD1): a big blow's impact frame (the tile white for two frames) and the felling blow's slow-motion frame (a vignette, two letterbox bars); no filter, no blend, moved by WAAPI */
+.cd1-flash{position:absolute; inset:0; z-index:30; border-radius:inherit; background:#fff; opacity:0; pointer-events:none;}
+.cd1-vignette{position:fixed; inset:0; z-index:590; pointer-events:none; opacity:0; overflow:hidden; background:radial-gradient(ellipse 80% 72% at 50% 45%, rgba(20,10,4,0) 46%, rgba(20,10,4,.7) 100%);}
+.cd1-vignette > .cd1-bar{position:absolute; left:0; right:0; top:0; height:5vh; background:#120a04;}
+.cd1-vignette > .cd1-bar.is-low{top:auto; bottom:0;}
+/* 2026-12-14 (package CD1): the living tiles (arena_app.js CD1_TILES). One .cd1-tile per tile, behind the card (.board-card is isolated: z-index -1 paints under the tile and over
+   the slot; the Stage's light falls over it), spilling past the card's edges so the look shows around a unit; two pseudo-elements a tile, transform / translate / opacity only, no blurred
+   shadow on a moving piece (glows are gradients: a blurred shadow made the 4x-CPU phone frame rate drop by half with ten tiles), periods that divide 12 s
+   (cd1TilePhase keeps them in phase when a row is re-drawn). None at Effects Low / None; still in reduced motion. */
+.board-card > .cd1-tile{position:absolute; z-index:-1; left:-14%; right:-14%; bottom:-9%; height:34%; pointer-events:none; visibility:visible;}
+.board-card > .cd1-tile::before, .board-card > .cd1-tile::after{content:''; position:absolute;}
+.board-card > .cd1-t-deepWater{left:-24%; right:-24%; bottom:-17%; height:32%;}
+.cd1-t-deepWater::before, .cd1-t-deepWater::after{inset:0; border-radius:50%; background:radial-gradient(closest-side, rgba(110,180,255,0) 72%, rgba(110,180,255,.35) 80%, rgba(215,242,255,.95) 87%, rgba(110,180,255,.4) 93%, rgba(110,180,255,0) 100%); opacity:.5; animation:cd1Ripple 3s ease-out infinite;}
+.cd1-t-deepWater::after{animation-delay:-1.5s;}
+.board-card > .cd1-t-lava{left:-18%; right:-18%; bottom:-6%; height:72%;}
+.cd1-t-lava::before, .cd1-t-lava::after{bottom:2%; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle, #fff1c2 0 14%, #ffb347 26%, rgba(255,120,30,.6) 44%, rgba(255,110,20,0) 70%); opacity:.85; animation:cd1Ember 2s ease-in infinite;}
+.cd1-t-lava::before{left:1%;} .cd1-t-lava::after{right:3%; animation-duration:2.4s; animation-delay:-1.2s;}
+.board-card > .cd1-t-spores{bottom:auto; top:-24%; height:42%;}
+.cd1-t-spores::before, .cd1-t-spores::after{top:32%; width:34px; height:34px; border-radius:50%; background:radial-gradient(circle, rgba(232,196,255,.95), rgba(196,146,240,.5) 55%, rgba(190,140,235,0) 72%); opacity:.6; animation:cd1Puff 3s ease-out infinite;}
+.cd1-t-spores::before{left:22%;} .cd1-t-spores::after{right:20%; animation-delay:-1.5s;}
+.board-card > .cd1-t-highGround{bottom:-2%; height:60%;}
+.cd1-t-highGround::before, .cd1-t-highGround::after{bottom:8%; width:14px; height:14px; border-left:3px solid rgba(246,250,228,.95); border-top:3px solid rgba(246,250,228,.95); rotate:45deg; opacity:.5; animation:cd1Lift 2.4s ease-out infinite;}
+.cd1-t-highGround::before{left:3%;} .cd1-t-highGround::after{right:3%; animation-delay:-1.2s;}
+.board-card > .cd1-t-camouflage{left:-16%; right:-16%; bottom:-6%; height:60%;}
+.cd1-t-camouflage::before, .cd1-t-camouflage::after{bottom:48%; width:36px; height:19px; border-radius:0 100% 0 100%; background:linear-gradient(135deg, #9ad874, #3d8a3a); opacity:.85; animation:cd1Leaf 3s ease-in-out infinite alternate;}
+.cd1-t-camouflage::before{left:0; transform-origin:100% 100%;} .cd1-t-camouflage::after{right:0; transform-origin:0 100%; scale:-1 1; animation-delay:-1.5s;}
+.board-card > .cd1-t-stage{z-index:3; left:-8%; right:-8%; top:-30%; bottom:-14%; height:auto;}
+.cd1-t-stage::before{left:14%; right:14%; top:0; bottom:8%; background:linear-gradient(180deg, rgba(255,246,210,.05), rgba(255,236,170,.2) 40%, rgba(255,226,150,.26)); clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%); transform-origin:50% 0; opacity:.75; animation:cd1Spot 3s ease-in-out infinite alternate;}
+.cd1-t-stage::after{left:4%; right:4%; bottom:0; height:15%; border-radius:50%; background:radial-gradient(ellipse, rgba(255,236,170,.55), rgba(255,220,140,.18) 55%, rgba(255,220,140,0) 72%); opacity:.8; animation:cd1Pool 3s ease-in-out infinite alternate;}
+@keyframes cd1Ripple{0%{transform:scale(.35); opacity:0;} 18%{opacity:.9;} 100%{transform:scale(1.1); opacity:0;}}
+@keyframes cd1Ember{0%{transform:translate(0, 0) scale(1); opacity:0;} 12%{opacity:1;} 100%{transform:translate(4px, -52px) scale(.4); opacity:0;}}
+@keyframes cd1Puff{0%{transform:translateY(10px) scale(.35); opacity:0;} 20%{opacity:.95;} 100%{transform:translateY(-16px) scale(1.5); opacity:0;}}
+@keyframes cd1Lift{0%{translate:0 6px; opacity:0;} 25%{opacity:.95;} 100%{translate:0 -40px; opacity:0;}}
+@keyframes cd1Leaf{0%{transform:rotate(-14deg); opacity:.6;} 50%{opacity:1;} 100%{transform:rotate(12deg); opacity:.75;}}
+@keyframes cd1Spot{from{transform:rotate(-3deg); opacity:.6;} to{transform:rotate(3deg); opacity:.95;}}
+@keyframes cd1Pool{from{transform:translateX(-4%); opacity:.6;} to{transform:translateX(4%); opacity:.95;}}
+html[data-fx="low"] .board-card > .cd1-tile, html[data-fx="none"] .board-card > .cd1-tile{display:none;}
+html.bw-resolving .board-card > .cd1-tile::before, html.bw-resolving .board-card > .cd1-tile::after{animation-play-state:paused;} /* they rest while a round plays out (its own looks run then) */
+@media (prefers-reduced-motion: reduce){ .board-card > .cd1-tile::before, .board-card > .cd1-tile::after{animation:none;} }
+/* the once-looks (cd1MudSplat, cd1TrapSnap): fx1206 nodes */
+.fx1206.cd1-mud{width:9px; height:7px; border-radius:50% 50% 45% 45%; background:radial-gradient(circle at 35% 30%, #a77a4c, #5c3a1e 70%); box-shadow:0 1px 0 rgba(0,0,0,.35);}
+.fx1206.cd1-jaw{width:40px; height:12px; background:linear-gradient(180deg, #b6bec8, #5b6470);
+  clip-path:polygon(0 100%, 0 40%, 8% 0, 16% 40%, 24% 0, 32% 40%, 40% 0, 48% 40%, 56% 0, 64% 40%, 72% 0, 80% 40%, 88% 0, 96% 40%, 100% 40%, 100% 100%);}
+.fx1206.cd1-jaw.is-up{scale:1 -1;}
 /* 2026-12-05 (package FX1206): the overlays of arena_app.js fx1206Look, fixed and centred on their point, moved by WAAPI (transform / opacity only) */
 .fx1206{position:fixed; left:0; top:0; z-index:1200; pointer-events:none; translate:-50% -50%; --c:#fff;}
 .fx1206-ring{width:26px; height:26px; border-radius:50%; border:2px solid var(--c); box-shadow:0 0 8px 1px var(--c), inset 0 0 6px var(--c);}
@@ -15851,7 +15908,7 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 .ui30-sugg{background:#2f6fd0;}
 .uiq2-legend{display:flex; flex-wrap:wrap; gap:3px 5px; margin:0 0 5px; font:700 11px/1.5 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted);}
 .uiq2-legend span{display:inline-block; padding:0 6px; border-radius:6px; border:1px solid var(--surface-border); color:var(--ink);}
-.uiq2-legend .is-new{border-color:#c62828; background:color-mix(in srgb, #c62828 28%, var(--bg));} .uiq2-legend .is-have{border-color:#2e8b57; background:color-mix(in srgb, #2e9e5b 28%, var(--bg));}
+.uiq2-legend .is-new{border-color:#c62828; background:#c62828; color:#fff;} .uiq2-legend .is-have{border-color:#2e8b57; background:color-mix(in srgb, #2e9e5b 28%, var(--bg));}
 .uiq2-legend .is-sugg{border-color:#2f6fd0; background:color-mix(in srgb, #3b7de0 24%, var(--bg));} .uiq2-legend .is-carried{background:color-mix(in srgb, #8a8f99 16%, var(--bg));}
 /* 2026-11-20 (UIQ2b): pills wrap to a second line instead of being cut; the legend is a compact 4-across row (2x2 on a phone) */
 .ui19-sk[data-eng35-key] .ui19-sk-main{white-space:normal; overflow:visible; text-overflow:clip;}
@@ -15868,14 +15925,15 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-new.is-focus-remove{background:linear-gradient(90deg, #c62828 50%, #2b2b2b 50%); border-color:#555; border-left-color:#c62828; color:#fff;} /* 2026-12-06 (MAPSKILL): left half = what it is (New, red), right half = what it becomes (removed, black) */
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-focus-remove .ui19-sk-main b{color:#fff;}
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-carried, .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-other{border-color:var(--surface-border); border-style:solid; background:color-mix(in srgb, #8a8f99 16%, var(--bg)); color:var(--ink); opacity:1;}
-.uiq2-legend .is-add{border-color:#2f6fd0; border-left-color:#c62828; background:linear-gradient(90deg, color-mix(in srgb, #c62828 40%, var(--bg)) 50%, color-mix(in srgb, #2f6fd0 40%, var(--bg)) 50%);}
-.uiq2-legend .is-rem{border-color:#555; border-left-color:#c62828; background:linear-gradient(90deg, color-mix(in srgb, #c62828 60%, var(--bg)) 50%, #2b2b2b 50%); color:#fff;}
+.uiq2-legend .is-add{border-color:#2f6fd0; border-left-color:#c62828; background:linear-gradient(90deg, #c62828 50%, #2f6fd0 50%); color:#fff;}
+.uiq2-legend .is-rem{border-color:#555; border-left-color:#c62828; background:linear-gradient(90deg, #c62828 50%, #2b2b2b 50%); color:#fff;}
 .uiq2-legend{grid-template-columns:repeat(3, auto);}
 @media (max-width:560px){ .uiq2-legend{grid-template-columns:1fr 1fr;} }
 /* 2026-11-26 (FIXPACK1, owner 11-25 00:16): Suggest New! (on no earlier map: adding it makes it New!) = blue with a red edge and its own pill; Suggested (carried) stays plain blue */
-.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sug-new{background:linear-gradient(90deg, color-mix(in srgb, #3b7de0 40%, var(--bg)) 50%, color-mix(in srgb, #c62828 40%, var(--bg)) 50%); border-color:#c62828; border-left-color:#2f6fd0;} /* 2026-12-06 (MAPSKILL): Suggest New = blue (suggested) | red (becomes New) */
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sug-new{background:linear-gradient(90deg, #2f6fd0 50%, #c62828 50%); border-color:#c62828; border-left-color:#2f6fd0; color:#fff;}
+.pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sug-new .ui19-sk-main b, .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sug-new .ui19-sk-main small{color:#fff;} .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-sug-new .ui28-sug{background:#fff; color:#2f6fd0; box-shadow:none;} /* 2026-12-14 (package NEXTTURN1, owner 15:32): the red half is the strong red of the NEW! pills, not a 40% mix */ /* 2026-12-06 (MAPSKILL): Suggest New = blue (suggested) | red (becomes New) */
 .ui28-sug.is-sug-new{background:#2f6fd0; box-shadow:0 0 0 1.5px #c62828;}
-.uiq2-legend .is-sugnew{border-color:#c62828; border-left-color:#2f6fd0; background:linear-gradient(90deg, color-mix(in srgb, #3b7de0 40%, var(--bg)) 50%, color-mix(in srgb, #c62828 40%, var(--bg)) 50%);}
+.uiq2-legend .is-sugnew{border-color:#c62828; border-left-color:#2f6fd0; background:linear-gradient(90deg, #2f6fd0 50%, #c62828 50%); color:#fff;}
 /* 2026-12-06 (MAPSKILL): Don't include = black (a rule forbids it here); Lord / Signature = yellow border, Signature with a shiny top-right corner; Suggest Lord inner pill */
 .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-dni{background:#2b2b2b; border-color:#555; color:#fff;} .pk1-mc-overlay .ui19-sk-list .ui19-sk.is-dni .ui19-sk-main b{color:#fff;}
 .ui35-pill.is-dni{background:#fff; color:#2b2b2b;} .ui35-pill.is-sug-lord{background:#f2c200; color:#2b2b2b;}

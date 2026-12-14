@@ -1,0 +1,37 @@
+{
+ "why": "into its rarity band (card power) inside the budget band",
+ "stats": {
+  "flagellant-vulture": [
+   3,
+   8
+  ],
+  "grindstone-boar": [
+   3,
+   10
+  ],
+  "hooded-pitohui": [
+   1,
+   6
+  ],
+  "raven-scout": [
+   1,
+   9
+  ],
+  "ravenous-wolverine": [
+   2,
+   7
+  ],
+  "rockslide-ram": [
+   2,
+   10
+  ],
+  "slow-loris": [
+   2,
+   5
+  ],
+  "tasmanian-devil": [
+   2,
+   7
+  ]
+ }
+}

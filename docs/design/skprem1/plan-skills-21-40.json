@@ -1,0 +1,29 @@
+{
+ "_about": "SKPREM1 (2026-12-14, owner 12-14 15:32) Maps 21-40 skill redesigns, the same rule as plan-skills-0-20.json: later skills replaced or dropped; skills on no row of the owner's table (Cull, Darksight, Daunt, Rend, Invisible, Backstab, Warning Colours, Chained, Feeble, Detonate, Freeze) replaced the same way on non-owner cards. Kept: a when-hit Embolden / Enfeeble (the Embolden / Enfeeble family), Unearth (Excavate's raise form), the Egyptian Vulture's stone-drop Arrow; owner designs (Owl Sentinel, Pincushion Urchin, Golden Eagle's Daunt) and the test-pinned Fruit-bat Familiar. Applied by tools/skmap2/apply_2026_12_13.py --stamp '2026-12-14 (SKPREM1, owner 12-14 15:32: premier skills)'.",
+ "cards": {
+  "raven-scout": {"del": ["scavenge"], "set": {"keenSense": true}, "why": "Scavenger premieres on Map 30 (it is the Redwood Giants' 13-8 reward): Keen Sense (Map 12), a scout's eye"},
+  "flagellant-vulture": {"del": ["carrion"], "set": {"scavenge": 1}, "why": "Carrion premieres on Map 31 (it is the Tar Pits' 68-7 reward): Scavenger 1, Map 30's premiere (a vulture picks the field clean)"},
+  "walrus-icebreaker": {"del": ["embolden"], "set": {"bulldoze": 1}, "why": "Embolden premieres on Map 27: Bulldoze 1 (Map 17), an icebreaker's shove"},
+  "snow-leopard": {"del": ["mountainClimber"], "why": "Mountain Climber premieres on Map 28 (it is the Scout Camp's 11-A-1 reward); Ambush kept"},
+  "ravenous-wolverine": {"lvlDel": ["carrion"], "lvlSet": {"2": {"rage": true}}, "why": "Carrion (Level 2) premieres on Map 31: Rage from Level 2 (Map 20), a wolverine's fury"},
+  "rockslide-ram": {"del": ["fortify"], "set": {"armor": 1}, "why": "Fortify premieres on Map 32: Armor 1 (its horned skull); Bludgeon kept"},
+  "blind-cave-fish": {"del": ["keenSense"], "set": {"nocturnal": 1}, "why": "Darksight is on no row of the owner's table: Nocturnal 1 (Map 7), a fish of the dark"},
+  "tidepool-trapper-crab": {"del": ["hunter"], "why": "Cull is on no row of the owner's table; Crab Claws kept"},
+  "goblin-shark": {"lvlDel": ["hunter"], "why": "Cull (Level 2) is on no row of the owner's table; Devour kept"},
+  "whale-shark": {"del": ["daunt"], "why": "Daunt is on no row of the owner's table (a whale shark is a gentle filter feeder); Armor and Tide kept"},
+  "quarry-troll": {"del": ["keenSense"], "why": "Darksight is on no row of the owner's table; Mining kept"},
+  "grindstone-boar": {"del": ["rend"], "set": {"bulldoze": 1}, "why": "Rend is on no row of the owner's table: Bulldoze 1 (Map 17), a boar's charge; Corrode kept"},
+  "naked-mole-rat-digger": {"lvlDel": ["keenSense"], "why": "Darksight (Level 2) is on no row of the owner's table; Unearth / Excavate kept (Map 31)"},
+  "leopard-seal": {"del": ["hunter"], "set": {"ambush": 2}, "why": "Cull is on no row of the owner's table: Ambush 2 (Map 6), a leopard seal waits under the ice edge"},
+  "hooded-pitohui": {"del": ["warningColours"], "ren": {"warningColours": "thorns"}, "set": {"thorns": 2}, "why": "Warning Colours is on no row of the owner's table: Thorns 2 (its toxic feathers), 3 at Level 7"},
+  "inkcoat-jaguar": {"del": ["invisible"], "ren": {"backstab": "pounce"}, "set": {"stealth": true}, "why": "Invisible and Backstab are on no row of the owner's table: Stealth (Map 10) and Pounce from Level 3 (Map 11)"},
+  "kakapo": {"lvlDel": ["invisible"], "lvlSet": {"3": {"stealth": true}}, "why": "Invisible is on no row of the owner's table: Stealth from Level 3 (Map 10), a kakapo freezes into the moss"},
+  "spectral-tarsier": {"lvlDel": ["keenSense"], "why": "Darksight (Level 2) is on no row of the owner's table; Nocturnal and Ambush kept"},
+  "aye-aye-prowler": {"del": ["backstab"], "ren": {"backstab": "foraging"}, "set": {"foraging": 1}, "why": "Backstab is on no row of the owner's table: Foraging 1 (Map 0), an aye-aye taps for grubs; 2 at Level 4, 3 at Level 10"},
+  "chained-binturong": {"del": ["chained"], "why": "Chained is on no row of the owner's table; Rage kept"},
+  "slow-loris": {"del": ["feeble"], "why": "Feeble is on no row of the owner's table; Venomous kept"},
+  "bogfire-newt": {"del": ["detonate"], "why": "Detonate is on no row of the owner's table; Venomous kept"},
+  "obsidian-scorpion": {"del": ["rend"], "set": {"pierce": 3}, "why": "Rend is on no row of the owner's table: Pierce 3 (Map 13), a glass-sharp sting; Venomous kept"},
+  "rimeheart-colossus": {"lvlDel": ["freeze"], "why": "Freeze (Level 3) is on no row of the owner's table; Armor and Huge kept"}
+ }
+}

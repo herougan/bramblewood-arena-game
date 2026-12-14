@@ -1,6 +1,6 @@
 {
  "tool": "tools/opt/wpro_2026_11_02.js",
- "generated": "2026-11-02T07:31:20.800Z",
+ "generated": "2026-12-13T21:54:48.487Z",
  "map": {
   "id": "m1",
   "num": 0,
@@ -9,20 +9,17 @@
  "level": 1,
  "pool": [
   "ant-scout",
-  "beaver-lumberjack",
-  "bee-forager",
-  "bee-sentry",
   "chipmunk-forager",
-  "chipmunk-skirmisher",
   "cottontail",
   "crossed-eyes",
   "duck-paddler",
   "earthworm",
+  "farm-dog",
+  "hedgerow-shrew",
   "honey-bee",
   "house-cat",
+  "pond-trout",
   "silver-minnow",
-  "soldier-ant",
-  "terrier-pup",
   "worker-ant"
  ],
  "rule": {
@@ -33,7 +30,7 @@
  },
  "settings": {
   "seed": "wpro|m1",
-  "budget": 1200,
+  "budget": 1600,
   "finalGames": 24,
   "apart": 6
  },
@@ -63,39 +60,38 @@
    "label": "vs expected player deck (expectedPlayerDeck) under 0-2's field"
   }
  ],
- "steps": 5,
+ "steps": 8,
  "moves": 2,
- "games": 1440,
- "seconds": 23,
+ "games": 1968,
+ "seconds": 32,
  "weak": [
   {
    "deck": {
-    "beaver-lumberjack": 3,
-    "bee-forager": 1,
-    "bee-sentry": 4,
-    "chipmunk-forager": 4,
+    "cottontail": 4,
+    "crossed-eyes": 4,
+    "duck-paddler": 4,
     "earthworm": 4,
-    "worker-ant": 4
+    "honey-bee": 4
    },
-   "score": 0.0694,
+   "score": 0.1806,
    "ci": [
-    0.0299,
-    0.109
+    0.1249,
+    0.2362
    ],
-   "vsRef": 0.125,
-   "refWins": 0.875,
+   "vsRef": 0.2083,
+   "refWins": 0.7917,
    "labels": [
     "midrange (average 0.0 Lumber)"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:0-1",
-     "p": 0.1667,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|fight:0-2",
-     "p": 0,
+     "p": 0.0833,
      "n": 24
     },
     {
@@ -105,7 +101,59 @@
     },
     {
      "entry": "mirror|fight:0-4",
-     "p": 0,
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.2083,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "chipmunk-forager": 4,
+    "crossed-eyes": 4,
+    "duck-paddler": 4,
+    "earthworm": 4,
+    "hedgerow-shrew": 2,
+    "honey-bee": 2
+   },
+   "score": 0.2292,
+   "ci": [
+    0.1687,
+    0.2896
+   ],
+   "vsRef": 0.1042,
+   "refWins": 0.8958,
+   "labels": [
+    "midrange (average 0.0 Lumber)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:0-1",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:0-2",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:0-3",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:0-4",
+     "p": 0.125,
      "n": 24
     },
     {
@@ -115,7 +163,7 @@
     },
     {
      "entry": "mirror|ref:expected",
-     "p": 0.2083,
+     "p": 0.1667,
      "n": 24
     }
    ]
@@ -125,27 +173,26 @@
   "id": "0-BPRO-1",
   "deck": {
    "ant-scout": 4,
-   "bee-forager": 4,
-   "chipmunk-skirmisher": 2,
-   "honey-bee": 4,
-   "soldier-ant": 4,
-   "worker-ant": 2
+   "bee-sentry": 3,
+   "cottontail": 4,
+   "farm-dog": 1,
+   "house-cat": 4,
+   "soldier-ant": 4
   },
-  "score": 0.8472,
+  "score": 0.7569,
   "ci": [
-   0.7918,
-   0.9027
+   0.7027,
+   0.8111
   ],
-  "vsRef": 0.8958,
-  "refWins": 0.1042,
+  "vsRef": 0.375,
+  "refWins": 0.625,
   "labels": [
-   "swarm x12",
-   "flying x8"
+   "midrange (average 0.0 Lumber)"
   ],
   "perOpponent": [
    {
     "entry": "mirror|fight:0-1",
-    "p": 0.9167,
+    "p": 1,
     "n": 24
    },
    {
@@ -155,22 +202,22 @@
    },
    {
     "entry": "mirror|fight:0-3",
-    "p": 0.5833,
+    "p": 0.9583,
     "n": 24
    },
    {
     "entry": "mirror|fight:0-4",
-    "p": 0.875,
+    "p": 0.9167,
     "n": 24
    },
    {
     "entry": "mirror|ref:starter",
-    "p": 0.875,
+    "p": 0.4167,
     "n": 24
    },
    {
     "entry": "mirror|ref:expected",
-    "p": 0.9167,
+    "p": 0.3333,
     "n": 24
    }
   ]

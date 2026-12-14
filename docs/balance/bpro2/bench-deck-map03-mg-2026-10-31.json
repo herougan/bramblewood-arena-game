@@ -1,0 +1,295 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2026-12-14T17:35:04.648Z",
+ "fingerprint": "546803da2dea",
+ "map": {
+  "id": "mg",
+  "num": 3,
+  "name": "Smugglers' Grotto"
+ },
+ "level": 1,
+ "pool": [
+  "driftwood-crab",
+  "limpet-clinger",
+  "octopus-tactician",
+  "open-ocean-hermit-crab",
+  "pincushion-urchin",
+  "raccoon-nightcrew"
+ ],
+ "poolNames": [
+  "Driftwood Crab",
+  "Limpet",
+  "Common Octopus",
+  "Hermit Crab",
+  "Pincushion Urchin",
+  "Raccoon Nightcrew"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:2-B-1",
+   "label": "vs 2-B-1 skirmish's deck",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|fight:2-B-2",
+   "label": "vs 2-B-2 elite's deck",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|fight:2-B-3",
+   "label": "vs 2-B-3 elite's deck",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|fight:2-B-4",
+   "label": "vs 2-B-4 elite's deck",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|fight:mg-c1",
+   "label": "vs mg-c1 skirmish's deck",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|fight:mg-c2",
+   "label": "vs mg-c2 skirmish's deck",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 2-B-1's field",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|ref:road8",
+   "label": "vs reference deck (Map 8) under 2-B-2's field",
+   "weight": 0.1111
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field",
+   "weight": 0.1111
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "driftwood-crab",
+    "octopus-tactician",
+    "raccoon-nightcrew"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:tide",
+   "label": "tide (skill family)",
+   "cards": [
+    "limpet-clinger",
+    "octopus-tactician",
+    "open-ocean-hermit-crab",
+    "pincushion-urchin"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:armor",
+   "label": "armor (skill family)",
+   "cards": [
+    "driftwood-crab",
+    "limpet-clinger",
+    "open-ocean-hermit-crab"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 47,
+   "moves": 11,
+   "games": 1566,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "family:tide",
+   "steps": 161,
+   "moves": 34,
+   "games": 1134,
+   "apartFromEarlier": 0
+  },
+  {
+   "focus": "family:armor",
+   "steps": 82,
+   "moves": 16,
+   "games": 666,
+   "apartFromEarlier": 0
+  },
+  {
+   "focus": "open",
+   "steps": 41,
+   "moves": 8,
+   "games": 486,
+   "apartFromEarlier": 0
+  }
+ ],
+ "apart": 6,
+ "seconds": 114,
+ "games": 3996,
+ "decks": [
+  {
+   "focus": "big + family:tide + family:armor + open",
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.6)",
+    "tide x16",
+    "armor x8"
+   ],
+   "deck": {
+    "limpet-clinger": 4,
+    "octopus-tactician": 4,
+    "open-ocean-hermit-crab": 4,
+    "pincushion-urchin": 4,
+    "raccoon-nightcrew": 4
+   },
+   "cards": [
+    {
+     "id": "limpet-clinger",
+     "name": "Limpet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "octopus-tactician",
+     "name": "Common Octopus",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "open-ocean-hermit-crab",
+     "name": "Hermit Crab",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "pincushion-urchin",
+     "name": "Pincushion Urchin",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "raccoon-nightcrew",
+     "name": "Raccoon Nightcrew",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7083,
+   "ci": [
+    0.6512,
+    0.7655
+   ],
+   "avgLumber": 0.6,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 12,
+    "1": 4,
+    "2": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 16
+    },
+    {
+     "f": "armor",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:2-B-1",
+     "label": "vs 2-B-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-B-2",
+     "label": "vs 2-B-2 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-B-3",
+     "label": "vs 2-B-3 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-B-4",
+     "label": "vs 2-B-4 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:mg-c1",
+     "label": "vs mg-c1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:mg-c2",
+     "label": "vs mg-c2 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-B-1's field",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "label": "vs reference deck (Map 8) under 2-B-2's field",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field",
+     "p": 0.4167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mg --pool driftwood-crab,limpet-clinger,octopus-tactician,open-ocean-hermit-crab,pincushion-urchin,raccoon-nightcrew --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,family:armor,open --level 1 --mode map-true"
+}

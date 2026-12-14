@@ -1319,47 +1319,47 @@
   }
  ],
  "counts": {
-  "units": 967,
-  "live": 963,
+  "units": 972,
+  "live": 968,
   "pool": 4,
-  "proposed": 126,
+  "proposed": 125,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
-   "type": 623,
-   "home map": 159,
-   "fights": 60,
-   "fallback": 71,
+   "type": 630,
+   "home map": 155,
+   "fights": 64,
+   "fallback": 69,
    "name": 23,
    "manual": 22,
    "other": 9
   },
   "biome": {
-   "river": 103,
-   "desert-glass": 49,
+   "river": 104,
+   "desert-glass": 50,
    "reef-ocean": 68,
-   "meadow-forest": 169,
-   "mountain-sky": 50,
+   "meadow-forest": 170,
+   "mountain-sky": 53,
    "taiga": 19,
-   "village-keep": 51,
+   "village-keep": 50,
    "jungle": 41,
    "redwood": 13,
-   "maze-briar": 14,
+   "maze-briar": 15,
    "fungal": 8,
-   "volcanic-ash": 69,
+   "volcanic-ash": 70,
    "coast": 41,
    "caves": 52,
-   "swamp": 73,
-   "long-grass": 12,
+   "swamp": 71,
+   "long-grass": 13,
    "tundra-ice": 40,
-   "cliffs": 49,
+   "cliffs": 48,
    "savanna": 29,
    "mangrove": 14,
    "pale-desert": 3
   },
   "family": {
-   "mammal": 370,
-   "bird": 181,
+   "mammal": 372,
+   "bird": 183,
    "insect": 93,
    "arachnid": 19,
    "worm": 15,
@@ -1368,7 +1368,7 @@
    "elemental": 4,
    "fish": 59,
    "construct": 12,
-   "reptile": 59,
+   "reptile": 60,
    "mollusc": 29,
    "amphibian": 30,
    "spirit-undead": 15,
@@ -1381,26 +1381,26 @@
   },
   "faction": {
    "otters": 43,
-   "beasts": 160,
-   "wild": 490,
+   "beasts": 162,
+   "wild": 491,
    "hives": 23,
    "dogs-cats": 14,
    "spirits": 19,
    "supporting-folk": 83,
-   "road-folk": 19,
+   "road-folk": 20,
    "ecclesia": 14,
    "hollow-kin": 16,
    "tidefolk": 6,
    "great-beasts": 10,
    "hummingbirds": 44,
-   "ashen-choir": 14,
+   "ashen-choir": 15,
    "goldfeather": 7,
    "greenhood": 1,
    "gnawed": 4
   },
   "animalGroup": {
    "otter": 43,
-   "owl": 13,
+   "owl": 14,
    "dolphin": 3,
    "bee": 11,
    "scorpion": 3,
@@ -1418,7 +1418,7 @@
    "fly": 8,
    "butterfly": 4,
    "hedgehog": 8,
-   "lizard": 23,
+   "lizard": 24,
    "bear": 12,
    "heron": 14,
    "seahorse": 2,
@@ -1427,7 +1427,7 @@
    "fish": 35,
    "shark": 10,
    "porcupine": 5,
-   "raccoon": 7,
+   "raccoon": 8,
    "badger": 11,
    "crocodile": 6,
    "crow": 13,
@@ -1448,7 +1448,7 @@
    "rabbit": 16,
    "sloth": 4,
    "duck": 19,
-   "hawk": 4,
+   "hawk": 5,
    "salamander": 17,
    "wasp": 5,
    "toucan": 1,
@@ -1504,7 +1504,7 @@
    "roadrunner": 1,
    "hagfish": 1,
    "mayfly": 1,
-   "marsupial": 1,
+   "marsupial": 2,
    "shrimp": 5,
    "woodpecker": 3,
    "monotreme": 2,
@@ -1581,7 +1581,7 @@
    "changeling": 3
   },
   "base": 27,
-  "nonPlayer": 17,
+  "nonPlayer": 16,
   "belowBase": 0
  },
  "units": [
@@ -1745,7 +1745,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 5,
+     "m2": 4,
      "m7": 1,
      "mjd": 2,
      "muc": 3
@@ -2147,7 +2147,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 2
+     "mf": 11
     }
    },
    "source": "pack",
@@ -2554,7 +2554,7 @@
    "faction": "dogs-cats",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -2576,7 +2576,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 10,
+     "mq": 3,
      "mh": 1
     }
    },
@@ -3227,13 +3227,17 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 5,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
      "inspiring",
+     1
+    ],
+    [
+     "diurnal",
      1
     ]
    ],
@@ -3335,7 +3339,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 5,
+    "health": 10,
     "dmg": "physical",
     "resist": [
      "poison"
@@ -3349,10 +3353,6 @@
     [
      "poison",
      1
-    ],
-    [
-     "poisonBarbs",
-     2
     ]
    ],
    "types": [
@@ -4046,9 +4046,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 20,
+     "m7": 15,
      "msr": 10,
-     "mjd": 1,
+     "mjd": 4,
      "mj": 1,
      "muc": 9
     }
@@ -4105,7 +4105,7 @@
      "mh"
     ],
     "fights": {
-     "mh": 8,
+     "mh": 11,
      "m3": 1,
      "muc": 8
     }
@@ -4416,7 +4416,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 2,
-   "firstMap": 6,
+   "firstMap": 7,
    "body": {
     "cost": 2,
     "wait": 3,
@@ -4442,11 +4442,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 17,
      "m8": 10,
-     "m5": 3,
+     "m5": 4,
      "m11": 2,
-     "ms": 8,
      "mm": 5
     }
    },
@@ -4473,14 +4471,14 @@
    "animalGroup": "crow",
    "subtype": null,
    "faction": "beasts",
-   "size": "tiny",
+   "size": "small",
    "stage": 3,
    "firstMap": 12,
    "body": {
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 5,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -4490,8 +4488,8 @@
      null
     ],
     [
-     "scavenge",
-     1
+     "keenSense",
+     null
     ]
    ],
    "types": [
@@ -5474,7 +5472,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mr": 22,
+     "mr": 18,
      "m5": 1,
      "mt": 10,
      "muc": 9
@@ -5584,7 +5582,7 @@
     "home": [],
     "fights": {
      "mh": 3,
-     "mtg": 6
+     "mtg": 12
     }
    },
    "source": "pack",
@@ -5745,11 +5743,11 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 6,
+     "ml": 5,
      "mif": 4,
      "m24": 14,
      "m6": 5,
-     "muc": 5
+     "muc": 3
     }
    },
    "source": "pack",
@@ -5798,7 +5796,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 8
+     "mtg": 7
     }
    },
    "source": "pack",
@@ -5906,8 +5904,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 15,
-     "muc": 8
+     "ml": 11
     }
    },
    "source": "pack",
@@ -5924,8 +5921,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "river",
-    "village-keep"
+    "river"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -5961,13 +5957,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 4,
+     "mp": 18,
      "mrf": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Beaver; fights mostly on village-keep",
+    "biome": "type Beaver",
     "family": "species Rodent",
     "faction": "craft folk type"
    }
@@ -6062,7 +6058,7 @@
      "mp"
     ],
     "fights": {
-     "mp": 11,
+     "mp": 16,
      "m23": 1,
      "m24": 4
     }
@@ -6174,7 +6170,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 16
+     "ml": 17,
+     "muc": 2
     }
    },
    "source": "pack",
@@ -6257,7 +6254,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 2,
-   "firstMap": 7,
+   "firstMap": 6,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -6279,9 +6276,10 @@
    "maps": {
     "home": [],
     "fights": {
+     "mw": 3,
      "m8": 17,
      "m11": 4,
-     "ms": 6
+     "ms": 10
     }
    },
    "source": "pack",
@@ -6334,7 +6332,7 @@
      "m8"
     ],
     "fights": {
-     "m8": 9
+     "m8": 11
     }
    },
    "source": "map",
@@ -6391,7 +6389,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 4,
+     "m4": 9,
      "mn": 2
     }
    },
@@ -6451,7 +6449,7 @@
      "m4"
     ],
     "fights": {
-     "m4": 4,
+     "m4": 3,
      "mn": 2
     }
    },
@@ -6586,7 +6584,7 @@
    "faction": "road-folk",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -6607,9 +6605,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mq": 8
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -6877,9 +6873,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 17,
+     "ml": 11,
      "m6": 1,
-     "muc": 11
+     "muc": 8
     }
    },
    "source": "pack",
@@ -6896,8 +6892,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "long-grass",
-    "volcanic-ash"
+    "long-grass"
    ],
    "family": "mammal",
    "sub": "Equid",
@@ -6933,16 +6928,16 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 3,
+     "ml": 7,
      "m11": 6,
      "m6": 1,
      "mx": 3,
-     "muc": 4
+     "muc": 6
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Horse; fights mostly on volcanic-ash",
+    "biome": "type Horse",
     "family": "species Equid",
     "faction": "default"
    }
@@ -6979,8 +6974,8 @@
      null
     ],
     [
-     "pierce",
-     3
+     "wet",
+     null
     ]
    ],
    "types": [
@@ -7097,8 +7092,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 10,
-     "muc": 4
+     "mu": 4
     }
    },
    "source": "pack",
@@ -7200,7 +7194,7 @@
      "mq"
     ],
     "fights": {
-     "mq": 3,
+     "mq": 4,
      "mtg": 6
     }
    },
@@ -7250,7 +7244,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 11,
+     "mq": 8,
      "mtg": 7
     }
    },
@@ -7473,9 +7467,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 13,
+     "ml": 14,
      "mt": 1,
-     "muc": 12
+     "muc": 10
     }
    },
    "source": "pack",
@@ -7981,7 +7975,8 @@
    "rarity": "common",
    "biomes": [
     "cliffs",
-    "mountain-sky"
+    "mountain-sky",
+    "caves"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -8019,13 +8014,14 @@
      "mc"
     ],
     "fights": {
-     "mc": 3,
-     "mtut": 2
+     "mc": 9,
+     "mtut": 2,
+     "muc": 12
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map mc; type Eagle",
+    "biome": "home map mc; type Eagle; fights mostly on caves",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -8084,7 +8080,7 @@
      "mc"
     ],
     "fights": {
-     "mc": 1,
+     "mc": 2,
      "muc": 1
     }
    },
@@ -8498,8 +8494,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 4,
+   "firstMap": 18,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -8524,7 +8520,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "my": 2
+    }
    },
    "source": "pack",
    "why": {
@@ -8801,7 +8799,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 28,
+     "m5": 24,
      "muc": 24
     }
    },
@@ -8984,8 +8982,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "savanna",
-    "long-grass"
+    "savanna"
    ],
    "family": "mammal",
    "sub": "Equid",
@@ -8995,7 +8992,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 3,
-   "firstMap": 16,
+   "firstMap": 17,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -9021,15 +9018,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 19,
-     "m5": 1,
-     "muc": 12
+     "m5": 1
     }
    },
    "source": "pack",
    "enemyOnly": true,
    "why": {
-    "biome": "type Savanna; fights mostly on long-grass",
+    "biome": "type Savanna",
     "family": "species Equid",
     "faction": "default"
    }
@@ -9350,7 +9345,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 1
+     "m7": 13,
+     "muc": 6
     }
    },
    "source": "pack",
@@ -9462,7 +9458,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 3,
+     "m2": 4,
      "mkf": 10
     }
    },
@@ -9792,19 +9788,19 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 2,
-    "health": 8,
+    "attack": 3,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "fortify",
-     "armor 1"
-    ],
-    [
      "bludgeon",
      null
+    ],
+    [
+     "armor",
+     1
     ]
    ],
    "types": [
@@ -9842,8 +9838,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -9873,12 +9869,11 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 15,
      "mv": 1,
      "m21": 3,
      "m10": 19,
      "m9": 3,
-     "muc": 18
+     "muc": 6
     }
    },
    "source": "pack",
@@ -9929,8 +9924,8 @@
      "mw"
     ],
     "fights": {
-     "mw": 9,
-     "ms": 5,
+     "mw": 1,
+     "ms": 9,
      "mm": 150
     }
    },
@@ -9973,8 +9968,8 @@
      2
     ],
     [
-     "bleed",
-     1
+     "ambush",
+     2
     ]
    ],
    "types": [
@@ -9985,10 +9980,10 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 13,
+     "mw": 18,
      "m8": 2,
      "m10": 4,
-     "ms": 5,
+     "ms": 3,
      "mm": 10
     }
    },
@@ -10246,8 +10241,8 @@
      null
     ],
     [
-     "keenSense",
-     "sees dark"
+     "nocturnal",
+     1
     ]
    ],
    "types": [
@@ -10312,7 +10307,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 29,
+     "m4": 23,
      "mn": 2,
      "m11": 4,
      "m9": 3,
@@ -10580,8 +10575,8 @@
      2
     ],
     [
-     "rend",
-     "v 1, when play"
+     "pierce",
+     3
     ]
    ],
    "types": [
@@ -11007,7 +11002,7 @@
    "faction": "wild",
    "size": "tiny",
    "stage": 1,
-   "firstMap": 3,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -11036,9 +11031,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mb": 8
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -11055,7 +11048,7 @@
    "rarity": "common",
    "biomes": [
     "coast",
-    "caves"
+    "cliffs"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -11091,16 +11084,14 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 7,
-     "mc": 2,
+     "mc": 7,
      "mtut": 2,
-     "mg": 10,
      "muc": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on caves",
+    "biome": "type Coastal; fights mostly on cliffs",
     "family": "species Bird",
     "faction": "default"
    }
@@ -11316,7 +11307,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 4
+     "mk": 7
     }
    },
    "source": "pack",
@@ -11333,7 +11324,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "mangrove"
+    "mangrove",
+    "caves"
    ],
    "family": "reptile",
    "sub": "Reptile",
@@ -11370,13 +11362,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 14,
+     "mk": 6,
      "muc": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Mangrove",
+    "biome": "type Mangrove; fights mostly on caves",
     "family": "species Reptile",
     "faction": "hunter type / name"
    }
@@ -11429,7 +11421,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 4
+     "mb": 8
     }
    },
    "source": "pack",
@@ -11486,7 +11478,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 1
+     "mk": 4
     }
    },
    "source": "pack",
@@ -11793,8 +11785,8 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 3,
-    "health": 6,
+    "attack": 2,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -12041,7 +12033,7 @@
     "home": [],
     "fights": {
      "mb": 5,
-     "mg": 15
+     "mg": 12
     }
    },
    "source": "pack",
@@ -12645,7 +12637,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mg": 10
+     "mg": 18
     }
    },
    "source": "pack",
@@ -12772,7 +12764,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "mountain-sky"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -12781,8 +12773,8 @@
    "subtype": null,
    "faction": "supporting-folk",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 24,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -12803,11 +12795,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mv": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Chipmunk",
+    "biome": "fights mostly on mountain-sky",
     "family": "species Rodent",
     "faction": "craft folk type"
    }
@@ -12829,7 +12823,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -12851,8 +12845,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 16,
-     "mq": 1,
+     "mq": 4,
      "mc": 1
     }
    },
@@ -12943,15 +12936,11 @@
     "cost": 3,
     "wait": 2,
     "attack": 4,
-    "health": 15,
+    "health": 17,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
-    [
-     "fork",
-     null
-    ],
     [
      "ink",
      null
@@ -12964,7 +12953,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 16,
+     "m2": 13,
      "m7": 14,
      "mj": 1,
      "muc": 6
@@ -13345,7 +13334,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "village-keep"
+    "long-grass"
    ],
    "family": "mammal",
    "sub": "Felid",
@@ -13354,8 +13343,8 @@
    "subtype": null,
    "faction": "dogs-cats",
    "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 3,
+   "firstMap": 16,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -13380,11 +13369,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "ml": 8
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Cat",
+    "biome": "fights mostly on long-grass",
     "family": "species Felid",
     "faction": "Dog / Cat"
    }
@@ -13534,7 +13525,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "my": 13
+     "my": 11
     }
    },
    "source": "pack",
@@ -13587,7 +13578,7 @@
     "fights": {
      "mf": 4,
      "mh": 5,
-     "mtg": 14
+     "mtg": 12
     }
    },
    "source": "map",
@@ -13936,7 +13927,7 @@
    "name": "Common Vampire Bat",
    "icon": "🦇",
    "status": "live",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "biomes": [
     "caves",
     "volcanic-ash"
@@ -13954,7 +13945,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -13966,6 +13957,10 @@
     [
      "parasite",
      null
+    ],
+    [
+     "nocturnal",
+     1
     ]
    ],
    "types": [
@@ -14011,7 +14006,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 6,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
@@ -14021,8 +14016,8 @@
      null
     ],
     [
-     "blast",
-     "v 1, type shock"
+     "arrow",
+     "v 1, type shock, form bolt"
     ]
    ],
    "types": [
@@ -14033,7 +14028,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 9,
+     "m7": 8,
      "msr": 6,
      "mjd": 1,
      "mj": 1
@@ -14738,10 +14733,6 @@
    },
    "skills": [
     [
-     "hunter",
-     "v 1, vs wet"
-    ],
-    [
      "crabClaws",
      null
     ]
@@ -14846,10 +14837,6 @@
     [
      "poison",
      1
-    ],
-    [
-     "detonate",
-     null
     ]
    ],
    "types": [
@@ -15335,8 +15322,8 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 0,
-    "health": 5,
+    "attack": 1,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -15354,7 +15341,7 @@
     "home": [],
     "fights": {
      "m1": 7,
-     "mf": 3
+     "mf": 9
     }
    },
    "source": "pack",
@@ -15382,7 +15369,7 @@
    "faction": "hives",
    "size": "tiny",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 0,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -15407,9 +15394,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mf": 2
-    }
+    "fights": {}
    },
    "source": null,
    "base": true,
@@ -15435,8 +15420,8 @@
    "subtype": null,
    "faction": "hives",
    "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -15458,7 +15443,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 2
+     "mtg": 4
     }
    },
    "source": null,
@@ -15896,7 +15881,7 @@
      "m1": 8,
      "mb": 1,
      "mp": 2,
-     "m2": 2
+     "m2": 3
     }
    },
    "source": null,
@@ -15990,7 +15975,7 @@
     "fights": {
      "m1": 4,
      "mf": 1,
-     "mq": 1,
+     "mq": 2,
      "mtg": 3
     }
    },
@@ -16780,7 +16765,7 @@
      "m4"
     ],
     "fights": {
-     "m4": 1,
+     "m4": 4,
      "mcq": 9
     }
    },
@@ -17500,7 +17485,7 @@
      "mf"
     ],
     "fights": {
-     "mf": 4
+     "mf": 8
     }
    },
    "source": "map",
@@ -17848,10 +17833,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mf": 4,
-     "mq": 1
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -17968,8 +17950,8 @@
    "subtype": null,
    "faction": "supporting-folk",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 3,
+   "firstMap": 14,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -17995,8 +17977,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 17,
-     "m2": 1,
+     "m2": 2,
      "m10": 2
     }
    },
@@ -18035,10 +18016,6 @@
    },
    "skills": [
     [
-     "flying",
-     null
-    ],
-    [
      "trigger",
      "onSpawn→drawCard"
     ],
@@ -18054,7 +18031,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 6
+     "mq": 4
     }
    },
    "source": "pack",
@@ -19572,8 +19549,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 7,
-     "mh": 2,
+     "mq": 3,
+     "mh": 3,
      "m24": 1,
      "muc": 3
     }
@@ -19732,7 +19709,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 1
+     "mk": 2
     }
    },
    "source": "pack",
@@ -19751,7 +19728,7 @@
    "biomes": [
     "river",
     "village-keep",
-    "caves"
+    "mangrove"
    ],
    "family": "mammal",
    "sub": "Mustelid",
@@ -19784,13 +19761,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 2,
+     "mk": 7,
      "muc": 6
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Otter; type Village; fights mostly on caves",
+    "biome": "type Otter; type Village; fights mostly on mangrove",
     "family": "species Mustelid",
     "faction": "Otter type"
    }
@@ -20045,7 +20022,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 5,
+     "m5": 4,
      "mo": 6,
      "m9": 5,
      "muc": 6
@@ -20649,7 +20626,7 @@
      "mb"
     ],
     "fights": {
-     "mb": 2
+     "mb": 3
     }
    },
    "source": "map",
@@ -22198,13 +22175,13 @@
    "animalGroup": "beetle",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "medium",
    "stage": 1,
    "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
+    "attack": 3,
     "health": 10,
     "dmg": "physical",
     "resist": []
@@ -22213,10 +22190,6 @@
     [
      "nocturnal",
      1
-    ],
-    [
-     "evasive",
-     null
     ]
    ],
    "types": [
@@ -22497,7 +22470,7 @@
      "mb"
     ],
     "fights": {
-     "mb": 6
+     "mb": 8
     }
    },
    "source": "map",
@@ -22847,10 +22820,6 @@
    },
    "skills": [
     [
-     "keenSense",
-     "sees dark"
-    ],
-    [
      "mining",
      1
     ]
@@ -23161,17 +23130,17 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "rend",
-     "v 1, when play"
+     "corrode",
+     1
     ],
     [
-     "corrode",
+     "bulldoze",
      1
     ]
    ],
@@ -23465,8 +23434,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 4,
-   "firstMap": 28,
+   "stage": 3,
+   "firstMap": 17,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -23496,6 +23465,7 @@
    "maps": {
     "home": [],
     "fights": {
+     "m5": 4,
      "mpc": 8,
      "mtr": 8,
      "mbc": 12
@@ -25624,7 +25594,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 9,
+     "mpd": 12,
      "mdv": 9
     }
    },
@@ -26045,7 +26015,7 @@
      "mh"
     ],
     "fights": {
-     "mh": 9,
+     "mh": 7,
      "mcm": 8,
      "muc": 12
     }
@@ -26463,7 +26433,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 12
+     "mh": 9
     }
    },
    "source": "pack",
@@ -26711,8 +26681,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 2,
-   "firstMap": 8,
+   "stage": 4,
+   "firstMap": 23,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -26739,11 +26709,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 2,
      "mtp": 14,
      "mi": 1,
-     "mj": 1,
-     "mg": 1
+     "mj": 1
     }
    },
    "source": "pack",
@@ -26831,7 +26799,7 @@
    },
    "skills": [
     [
-     "pounce",
+     "ambush",
      1
     ]
    ],
@@ -27133,7 +27101,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 4,
+     "m4": 3,
      "m22": 13,
      "m9": 3,
      "mlb": 150
@@ -27238,12 +27206,8 @@
    },
    "skills": [
     [
-     "keenSense",
-     "sees dark"
-    ],
-    [
-     "stem",
-     null
+     "nocturnal",
+     1
     ]
    ],
    "types": [
@@ -27328,7 +27292,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "swamp"
+    "maze-briar"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -27337,8 +27301,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 2,
+   "firstMap": 10,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -27363,11 +27327,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mh": 11
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Raven",
+    "biome": "fights mostly on maze-briar",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -27782,9 +27748,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 8,
+     "mu": 9,
      "mz": 4,
-     "muc": 4
+     "muc": 10
     }
    },
    "source": "pack",
@@ -28182,7 +28148,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "my": 6
+     "my": 7
     }
    },
    "source": "pack",
@@ -28594,7 +28560,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 5
+     "mq": 9
     }
    },
    "source": "pack",
@@ -28769,8 +28735,7 @@
    "status": "live",
    "rarity": "veryrare",
    "biomes": [
-    "meadow-forest",
-    "jungle"
+    "meadow-forest"
    ],
    "family": "mammal",
    "sub": "Canid",
@@ -28779,8 +28744,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "large",
-   "stage": 4,
-   "firstMap": 18,
+   "stage": 1,
+   "firstMap": 3,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -28806,13 +28771,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "my": 2
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "type Forest; fights mostly on jungle",
+    "biome": "type Forest",
     "family": "species Canid",
     "faction": "hunter type / name"
    },
@@ -28914,7 +28877,7 @@
    },
    "skills": [
     [
-     "backstab",
+     "foraging",
      1
     ]
    ],
@@ -28980,7 +28943,7 @@
     ],
     "fights": {
      "m5": 2,
-     "my": 3
+     "my": 4
     }
    },
    "source": "map",
@@ -29379,29 +29342,25 @@
    "animalGroup": "mole",
    "subtype": null,
    "faction": "supporting-folk",
-   "size": "small",
+   "size": "tiny",
    "stage": 2,
    "firstMap": 9,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 3,
-    "health": 7,
+    "attack": 1,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "purblind",
-     null
-    ],
-    [
-     "keenSense",
-     "sees dark"
-    ],
-    [
      "speed",
      "kind swift"
+    ],
+    [
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -29464,7 +29423,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 5,
+     "m2": 6,
      "mcq": 8,
      "m10": 2
     }
@@ -29674,8 +29633,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 19,
-     "muc": 9
+     "ml": 17,
+     "muc": 7
     }
    },
    "source": "pack",
@@ -29832,7 +29791,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "my": 8
+     "my": 9
     }
    },
    "source": "pack",
@@ -30176,10 +30135,6 @@
    },
    "skills": [
     [
-     "pounce",
-     2
-    ],
-    [
      "wet",
      null
     ]
@@ -30192,7 +30147,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 4
+     "mp": 20
     }
    },
    "source": "pack",
@@ -30242,9 +30197,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 6,
-     "mu": 8,
-     "m2": 4,
+     "mw": 11,
+     "mu": 10,
+     "m2": 2,
      "mz": 4,
      "muc": 13
     }
@@ -30348,7 +30303,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 13,
+     "mk": 9,
      "msr": 12,
      "muc": 9
     }
@@ -30538,16 +30493,12 @@
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 3,
-    "health": 7,
+    "attack": 2,
+    "health": 5,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
-    [
-     "feeble",
-     null
-    ],
     [
      "poison",
      1
@@ -30647,10 +30598,10 @@
    "stage": 4,
    "firstMap": 35,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 0,
-    "attack": 1,
-    "health": 7,
+    "attack": 2,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -30804,12 +30755,12 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 2,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -30833,7 +30784,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Forest",
     "family": "species Mammal",
@@ -31092,7 +31042,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 4,
+     "mt": 19,
      "m6": 28,
      "muc": 12
     }
@@ -31747,7 +31697,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 6,
+     "mu": 10,
      "m4": 3,
      "mtr": 10,
      "muc": 12
@@ -32165,7 +32115,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 5
+     "m7": 3
     }
    },
    "source": "pack",
@@ -32182,7 +32132,6 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "swamp",
     "river"
    ],
    "family": "fish",
@@ -32192,8 +32141,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 2,
-   "firstMap": 7,
+   "stage": 3,
+   "firstMap": 14,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -32214,16 +32163,14 @@
     "Fish"
    ],
    "maps": {
-    "home": [
-     "m8"
-    ],
+    "home": [],
     "fights": {
-     "m8": 14
+     "m2": 1
     }
    },
-   "source": "map",
+   "source": "pack",
    "why": {
-    "biome": "home map m8; type River",
+    "biome": "type River",
     "family": "species Fish",
     "faction": "default"
    }
@@ -32248,10 +32195,10 @@
    "stage": 4,
    "firstMap": 35,
    "body": {
-    "cost": 0,
+    "cost": 1,
     "wait": 0,
     "attack": 3,
-    "health": 4,
+    "health": 3,
     "dmg": "physical",
     "resist": []
    },
@@ -32308,10 +32255,6 @@
    },
    "skills": [
     [
-     "pounce",
-     1
-    ],
-    [
      "guardian",
      null
     ]
@@ -32324,7 +32267,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 16,
+     "mh": 13,
      "md": 2,
      "mtr": 7,
      "m23": 4
@@ -32709,8 +32652,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "volcanic-ash",
-    "fungal"
+    "volcanic-ash"
    ],
    "family": "amphibian",
    "sub": "Amphibian",
@@ -32725,7 +32667,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 9,
+    "health": 8,
     "dmg": "physical",
     "resist": [
      "heat"
@@ -32733,12 +32675,12 @@
    },
    "skills": [
     [
-     "poisonBarbs",
-     1
-    ],
-    [
      "nocturnal",
      null
+    ],
+    [
+     "thorns",
+     1
     ]
    ],
    "types": [
@@ -32749,13 +32691,14 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 5,
-     "mx": 4
+     "mu": 9,
+     "mx": 4,
+     "muc": 8
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Volcanic; fights mostly on fungal",
+    "biome": "type Volcanic",
     "family": "species Amphibian",
     "faction": "default"
    }
@@ -32827,21 +32770,21 @@
    "animalGroup": "vulture",
    "subtype": null,
    "faction": "ashen-choir",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 30,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "carrion",
-     2
+     "scavenge",
+     1
     ]
    ],
    "types": [
@@ -32995,8 +32938,8 @@
    },
    "skills": [
     [
-     "hunter",
-     "v 1, vs weaker"
+     "ambush",
+     2
     ]
    ],
    "types": [
@@ -33254,10 +33197,6 @@
    },
    "skills": [
     [
-     "mountainClimber",
-     null
-    ],
-    [
      "ambush",
      2
     ]
@@ -33468,8 +33407,8 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 2,
-    "health": 8,
+    "attack": 3,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -33479,8 +33418,8 @@
      1
     ],
     [
-     "snipe",
-     2
+     "keenSense",
+     null
     ]
    ],
    "types": [
@@ -33579,12 +33518,12 @@
    },
    "skills": [
     [
-     "chained",
-     "breakOn damage, amount 4"
-    ],
-    [
      "rage",
      null
+    ],
+    [
+     "chained",
+     "breakOn damage, amount 4"
     ]
    ],
    "types": [
@@ -34586,7 +34525,7 @@
     "home": [],
     "fights": {
      "m4": 25,
-     "mh": 15,
+     "mh": 11,
      "md": 3,
      "mn": 5,
      "mz": 2,
@@ -34615,14 +34554,14 @@
    "animalGroup": "snake",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "small",
    "stage": 2,
    "firstMap": 6,
    "body": {
     "cost": 1,
     "wait": 2,
     "attack": 3,
-    "health": 11,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -34634,6 +34573,10 @@
     [
      "ambush",
      3
+    ],
+    [
+     "poison",
+     1
     ]
    ],
    "types": [
@@ -34644,7 +34587,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 5
+     "mw": 6
     }
    },
    "source": "pack",
@@ -34702,7 +34645,7 @@
     "home": [],
     "fights": {
      "mo": 6,
-     "ms": 2
+     "ms": 3
     }
    },
    "source": "pack",
@@ -34864,8 +34807,8 @@
    },
    "skills": [
     [
-     "embolden",
-     "v 1, who ally"
+     "bulldoze",
+     1
     ]
    ],
    "types": [
@@ -35452,7 +35395,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 7
+     "mp": 10
     }
    },
    "source": "pack",
@@ -35696,14 +35639,14 @@
    "animalGroup": "snake",
    "subtype": null,
    "faction": "beasts",
-   "size": "small",
+   "size": "medium",
    "stage": 1,
    "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 8,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -35731,7 +35674,7 @@
      "mp"
     ],
     "fights": {
-     "mp": 3
+     "mp": 5
     }
    },
    "source": "map",
@@ -35764,13 +35707,13 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 5,
+    "health": 4,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "poisonBarbs",
+     "thorns",
      1
     ]
    ],
@@ -35832,8 +35775,7 @@
     "home": [],
     "fights": {
      "mf": 14,
-     "mh": 3,
-     "mtg": 4,
+     "mh": 2,
      "muc": 3
     }
    },
@@ -35940,7 +35882,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 2
+     "mf": 9
     }
    },
    "source": "pack",
@@ -35957,7 +35899,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "maze-briar"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -35966,8 +35909,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 2,
+   "firstMap": 10,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -35994,13 +35937,12 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 1,
-     "mb": 1
+     "mh": 1
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field",
+    "biome": "type Field; fights mostly on maze-briar",
     "family": "species Bird",
     "faction": "default"
    }
@@ -36012,7 +35954,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "caves"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -36021,8 +35964,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 3,
+   "firstMap": 16,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -36048,11 +35991,14 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "ml": 4,
+     "muc": 8
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field",
+    "biome": "type Field; fights mostly on caves",
     "family": "species Rodent",
     "faction": "default"
    }
@@ -36106,7 +36052,7 @@
      "mtp": 11,
      "mjd": 1,
      "mi": 1,
-     "mg": 17
+     "mg": 21
     }
    },
    "source": "pack",
@@ -36132,8 +36078,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 4,
+   "firstMap": 23,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -36161,17 +36107,14 @@
     "Echinoderm"
    ],
    "maps": {
-    "home": [
-     "mb"
-    ],
+    "home": [],
     "fights": {
-     "mb": 8,
      "mtp": 12
     }
    },
-   "source": "map",
+   "source": "pack",
    "why": {
-    "biome": "home map mb",
+    "biome": "type Coastal",
     "family": "species Echinoderm",
     "faction": "default"
    }
@@ -36198,15 +36141,11 @@
     "cost": 1,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
-    [
-     "flying",
-     null
-    ],
     [
      "tide",
      null
@@ -36389,10 +36328,10 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 13,
-     "mc": 2,
+     "mb": 12,
+     "mc": 1,
      "mtp": 8,
-     "mg": 17
+     "mg": 19
     }
    },
    "source": "pack",
@@ -36518,7 +36457,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "coast"
+    "coast",
+    "caves"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -36559,15 +36499,15 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 1,
+     "mc": 4,
      "m2": 3,
      "m10": 3,
-     "muc": 3
+     "muc": 15
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal",
+    "biome": "type Coastal; fights mostly on caves",
     "family": "species Bird",
     "faction": "default"
    }
@@ -36579,9 +36519,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "cliffs",
-    "mountain-sky",
-    "caves"
+    "mountain-sky"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -36591,7 +36529,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -36620,17 +36558,12 @@
     "Bird"
    ],
    "maps": {
-    "home": [
-     "mc"
-    ],
-    "fights": {
-     "mc": 3,
-     "muc": 12
-    }
+    "home": [],
+    "fights": {}
    },
-   "source": "map",
+   "source": "pack",
    "why": {
-    "biome": "home map mc; type Mountain; fights mostly on caves",
+    "biome": "type Mountain",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -36815,7 +36748,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "river"
+    "river",
+    "redwood"
    ],
    "family": "mammal",
    "sub": "Mammal",
@@ -36824,8 +36758,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 3,
+   "firstMap": 12,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -36847,12 +36781,12 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 16
+     "mr": 1
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type River",
+    "biome": "type River; fights mostly on redwood",
     "family": "species Mammal",
     "faction": "default"
    }
@@ -36978,7 +36912,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 4,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 3,
@@ -37008,10 +36942,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mp": 23,
-     "mjd": 3
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -37232,7 +37163,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m8": 16,
+     "m8": 20,
      "my": 4
     }
    },
@@ -37295,7 +37226,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 4
+     "mw": 9
     }
    },
    "source": "map",
@@ -37353,7 +37284,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 3,
+     "mw": 6,
      "mr": 4,
      "mk": 2,
      "mm": 100
@@ -37437,8 +37368,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 2,
-   "firstMap": 7,
+   "stage": 1,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -37467,16 +37398,12 @@
     "Bird"
    ],
    "maps": {
-    "home": [
-     "m8"
-    ],
-    "fights": {
-     "m8": 8
-    }
+    "home": [],
+    "fights": {}
    },
-   "source": "map",
+   "source": "pack",
    "why": {
-    "biome": "home map m8",
+    "biome": "type Swamp",
     "family": "species Bird",
     "faction": "default"
    }
@@ -37741,7 +37668,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 7,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -37751,8 +37678,8 @@
      null
     ],
     [
-     "poison",
-     1
+     "wet",
+     null
     ]
    ],
    "types": [
@@ -37763,8 +37690,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 10,
-     "mw": 8,
+     "mp": 21,
+     "mw": 12,
      "mt": 2
     }
    },
@@ -37816,9 +37743,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 7,
+     "mu": 6,
      "mz": 15,
-     "muc": 4
+     "muc": 2
     }
    },
    "source": "pack",
@@ -37927,8 +37854,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 3,
-     "muc": 6
+     "mu": 1,
+     "muc": 2
     }
    },
    "source": "pack",
@@ -38084,7 +38011,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 6
+     "mq": 10
     }
    },
    "source": "pack",
@@ -38192,7 +38119,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 24,
+     "m4": 21,
      "muc": 9
     }
    },
@@ -38308,7 +38235,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 2,
+     "m4": 5,
      "mjd": 11
     }
    },
@@ -38405,12 +38332,12 @@
    },
    "skills": [
     [
-     "pounce",
-     2
-    ],
-    [
      "speed",
      "kind swift"
+    ],
+    [
+     "ambush",
+     2
     ]
    ],
    "types": [
@@ -38645,7 +38572,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "my": 2,
+     "my": 1,
      "m23": 1
     }
    },
@@ -38815,7 +38742,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 3
+     "mk": 4
     }
    },
    "source": "pack",
@@ -38929,7 +38856,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 17
+     "m7": 14
     }
    },
    "source": "pack",
@@ -39009,14 +38936,14 @@
    "animalGroup": "fish",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "medium",
    "stage": 3,
    "firstMap": 14,
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 7,
+    "attack": 3,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -39024,10 +38951,6 @@
     [
      "tide",
      null
-    ],
-    [
-     "poisonBarbs",
-     2
     ],
     [
      "poison",
@@ -39102,7 +39025,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 15,
+     "m7": 18,
      "mtp": 10,
      "mj": 2
     }
@@ -39210,10 +39133,6 @@
    "skills": [
     [
      "armor",
-     2
-    ],
-    [
-     "daunt",
      2
     ],
     [
@@ -39480,7 +39399,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 24,
+   "firstMap": 28,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -39507,7 +39426,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "mv": 4,
      "mpc": 7,
      "m21": 2,
      "m10": 13,
@@ -39724,10 +39642,10 @@
    "maps": {
     "home": [],
     "fights": {
-     "mu": 13,
-     "m4": 4,
+     "mu": 10,
+     "m4": 3,
      "mz": 6,
-     "muc": 12
+     "muc": 6
     }
    },
    "source": "pack",
@@ -39810,21 +39728,17 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 2,
-   "firstMap": 10,
+   "stage": 1,
+   "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 1,
     "attack": 1,
-    "health": 6,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
-    [
-     "flying",
-     null
-    ],
     [
      "foraging",
      1
@@ -39838,7 +39752,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 3,
+     "mb": 5,
+     "mh": 2,
      "mv": 3,
      "m10": 3,
      "muc": 4
@@ -41290,7 +41205,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 12,
+     "mk": 11,
      "muc": 9
     }
    },
@@ -41343,7 +41258,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 13,
+     "m2": 10,
      "mm": 150,
      "muc": 12
     }
@@ -41502,7 +41417,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 16,
+     "mh": 14,
      "m6": 1,
      "muc": 9
     }
@@ -42197,9 +42112,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15,
+     "mw": 14,
      "mk": 1,
-     "ms": 8
+     "ms": 9
     }
    },
    "source": "pack",
@@ -42463,7 +42378,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 20,
+     "mpd": 17,
      "mn": 3,
      "mcm": 5
     }
@@ -43160,7 +43075,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mr": 16,
+     "mr": 15,
      "muc": 6
     }
    },
@@ -43217,7 +43132,7 @@
      "mb"
     ],
     "fights": {
-     "mb": 4
+     "mb": 2
     }
    },
    "source": "map",
@@ -43539,9 +43454,9 @@
      "mu"
     ],
     "fights": {
-     "mu": 1,
+     "mu": 2,
      "mz": 8,
-     "muc": 2
+     "muc": 4
     }
    },
    "source": "map",
@@ -43955,7 +43870,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mp": 16,
+     "mp": 19,
      "mw": 2,
      "ms": 5
     }
@@ -45203,7 +45118,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m8": 13
+     "m8": 11
     }
    },
    "source": "pack",
@@ -45294,11 +45209,11 @@
    },
    "skills": [
     [
-     "pounce",
+     "armor",
      1
     ],
     [
-     "armor",
+     "ambush",
      1
     ]
    ],
@@ -45592,7 +45507,7 @@
    "rarity": "common",
    "biomes": [
     "coast",
-    "caves"
+    "cliffs"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -45629,13 +45544,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 12,
+     "mc": 16,
      "muc": 16
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on caves",
+    "biome": "type Coastal; fights mostly on cliffs",
     "family": "species Bird",
     "faction": "default"
    }
@@ -45739,8 +45654,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 15,
-     "muc": 6
+     "m7": 13
     }
    },
    "source": "pack",
@@ -45859,8 +45773,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest",
-    "taiga"
+    "meadow-forest"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -45869,8 +45782,8 @@
    "subtype": null,
    "faction": "supporting-folk",
    "size": "tiny",
-   "stage": 4,
-   "firstMap": 21,
+   "stage": 1,
+   "firstMap": 4,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -45892,13 +45805,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mt": 4
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "type Forest; fights mostly on taiga",
+    "biome": "type Forest",
     "family": "species Rodent",
     "faction": "craft folk type"
    }
@@ -45910,7 +45821,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "taiga"
+    "taiga",
+    "mountain-sky"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -45920,7 +45832,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 21,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -45947,13 +45859,12 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 21,
      "mv": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Taiga",
+    "biome": "type Taiga; fights mostly on mountain-sky",
     "family": "species Bird",
     "faction": "default"
    }
@@ -46017,7 +45928,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "tundra-ice"
+    "tundra-ice",
+    "taiga"
    ],
    "family": "mammal",
    "sub": "Canid",
@@ -46054,13 +45966,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 2,
+     "mt": 12,
      "m6": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Tundra",
+    "biome": "type Tundra; fights mostly on taiga",
     "family": "species Canid",
     "faction": "hunter type / name"
    }
@@ -46436,7 +46348,6 @@
      "mtg"
     ],
     "fights": {
-     "mtg": 3,
      "msf": 10,
      "mwg": 8
     }
@@ -46489,7 +46400,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 1,
+     "m4": 2,
      "mn": 3,
      "mo": 6
     }
@@ -47051,15 +46962,15 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "attack": 2,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "nocturnal",
-     null
+     "foraging",
+     1
     ]
    ],
    "types": [
@@ -47227,11 +47138,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mf": 8
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "usual ground of Insect",
+    "biome": "fights mostly on meadow-forest",
     "family": "species Insect",
     "faction": "default"
    }
@@ -47358,7 +47271,7 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 3,
+    "attack": 2,
     "health": 8,
     "dmg": "physical",
     "resist": []
@@ -47366,6 +47279,10 @@
    "skills": [
     [
      "thorns",
+     1
+    ],
+    [
+     "diurnal",
      1
     ]
    ],
@@ -47988,7 +47905,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 15,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -48248,8 +48165,8 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 3,
-    "health": 8,
+    "attack": 1,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
@@ -48259,7 +48176,7 @@
      null
     ],
     [
-     "warningColours",
+     "thorns",
      2
     ]
    ],
@@ -48358,8 +48275,8 @@
    "body": {
     "cost": 1,
     "wait": 1,
-    "attack": 5,
-    "health": 13,
+    "attack": 3,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -48369,7 +48286,7 @@
      "1/0"
     ],
     [
-     "invisible",
+     "ambush",
      2
     ]
    ],
@@ -50892,7 +50809,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -50918,7 +50835,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mb": 8
+    }
    },
    "source": "pack",
    "why": {
@@ -51043,7 +50962,7 @@
    "rarity": "common",
    "biomes": [
     "reef-ocean",
-    "caves"
+    "river"
    ],
    "family": "fish",
    "sub": "Fish",
@@ -51080,13 +50999,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 7,
+     "m2": 11,
      "muc": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Ocean; fights mostly on caves",
+    "biome": "type Ocean; fights mostly on river",
     "family": "species Fish",
     "faction": "hunter type / name"
    }
@@ -51521,12 +51440,12 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 2,
     "attack": 5,
-    "health": 12,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -51543,7 +51462,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mp": 2
+    }
    },
    "source": "pack",
    "why": {
@@ -51876,7 +51797,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "river"
+    "river",
+    "swamp"
    ],
    "family": "sea-invertebrate",
    "sub": "Cnidaria",
@@ -51885,8 +51807,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -51912,11 +51834,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m8": 18
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type River",
+    "biome": "type River; fights mostly on swamp",
     "family": "species Cnidaria",
     "faction": "default"
    }
@@ -52020,7 +51944,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 3,
+     "mb": 10,
      "mkf": 12
     }
    },
@@ -52164,10 +52088,6 @@
     "resist": []
    },
    "skills": [
-    [
-     "slow",
-     null
-    ],
     [
      "taunt",
      null
@@ -52339,7 +52259,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "ml": 4
+     "ml": 9,
+     "muc": 9
     }
    },
    "source": "pack",
@@ -52356,7 +52277,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "long-grass"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -52365,8 +52287,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 1,
-   "firstMap": 3,
+   "stage": 3,
+   "firstMap": 16,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -52392,11 +52314,14 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "ml": 9,
+     "muc": 8
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field",
+    "biome": "type Field; fights mostly on long-grass",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -52472,15 +52397,15 @@
    "body": {
     "cost": 0,
     "wait": 1,
-    "attack": 2,
-    "health": 5,
+    "attack": 1,
+    "health": 6,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "flying",
-     null
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [
@@ -52491,7 +52416,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 4
+     "mq": 7
     }
    },
    "source": "pack",
@@ -52608,7 +52533,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "redwood"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -52617,8 +52543,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 3,
+   "firstMap": 12,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -52640,11 +52566,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mr": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Field",
+    "biome": "type Field; fights mostly on redwood",
     "family": "species Insect",
     "faction": "default"
    }
@@ -53233,6 +53161,253 @@
    }
   },
   {
+   "id": "raccoon-burglar",
+   "name": "Raccoon Burglar",
+   "icon": "🦝",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "meadow-forest"
+   ],
+   "family": "mammal",
+   "sub": "Procyonid",
+   "animal": "raccoon",
+   "animalGroup": "raccoon",
+   "subtype": null,
+   "faction": "road-folk",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 12,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "pickpocket",
+     null
+    ]
+   ],
+   "types": [
+    "Raccoon",
+    "Procyonid"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "usual ground of Raccoon",
+    "family": "species Procyonid",
+    "faction": "mouse / rat / raccoon"
+   }
+  },
+  {
+   "id": "firehawk",
+   "name": "Firehawk",
+   "icon": "🔥",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "mountain-sky",
+    "volcanic-ash"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "hawk",
+   "animalGroup": "hawk",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "small",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 2,
+    "health": 7,
+    "dmg": "heat",
+    "resist": []
+   },
+   "skills": [
+    [
+     "flying",
+     null
+    ],
+    [
+     "arrow",
+     "v 1, type fire, form bolt"
+    ]
+   ],
+   "types": [
+    "Eagle",
+    "Volcanic",
+    "Bird"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Eagle; type Volcanic",
+    "family": "species Bird",
+    "faction": "hunter type / name"
+   }
+  },
+  {
+   "id": "owl-scholar",
+   "name": "Owl Scholar",
+   "icon": "🦉",
+   "status": "live",
+   "rarity": "rare",
+   "biomes": [
+    "meadow-forest"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "owl",
+   "animalGroup": "owl",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 13,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "illuminate",
+     null
+    ]
+   ],
+   "types": [
+    "Owl",
+    "Bird"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "usual ground of Bird",
+    "family": "species Bird",
+    "faction": "hunter type / name"
+   }
+  },
+  {
+   "id": "tithe-taker",
+   "name": "Tithe-Taker",
+   "icon": "😈",
+   "status": "live",
+   "rarity": "rare",
+   "biomes": [
+    "volcanic-ash"
+   ],
+   "family": "mammal",
+   "sub": "Marsupial",
+   "animal": "tasmanian devil",
+   "animalGroup": "marsupial",
+   "subtype": null,
+   "faction": "ashen-choir",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 4,
+    "health": 13,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "bleed",
+     1
+    ]
+   ],
+   "types": [
+    "Devil",
+    "Marsupial"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Devil",
+    "family": "species Marsupial",
+    "faction": "Devil / Imp type"
+   }
+  },
+  {
+   "id": "barking-gecko-elder",
+   "name": "Barking Gecko Elder",
+   "icon": "🦎",
+   "status": "live",
+   "rarity": "uncommon",
+   "biomes": [
+    "desert-glass"
+   ],
+   "family": "reptile",
+   "sub": "Reptile",
+   "animal": "gecko",
+   "animalGroup": "lizard",
+   "subtype": null,
+   "faction": "wild",
+   "size": "medium",
+   "stage": null,
+   "firstMap": null,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 10,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [
+    [
+     "dry",
+     null
+    ]
+   ],
+   "types": [
+    "Desert",
+    "Reptile",
+    "Reptile"
+   ],
+   "maps": {
+    "home": [],
+    "fights": {}
+   },
+   "source": null,
+   "enemyOnly": true,
+   "why": {
+    "biome": "type Desert",
+    "family": "species Reptile",
+    "faction": "default"
+   }
+  },
+  {
    "id": "dire-cave-olm",
    "name": "Peakroot Olm",
    "internalName": "Dire Cave Olm",
@@ -53305,12 +53480,8 @@
     },
     "baseSkills": [
      [
-      "keenSense",
-      "sees dark"
-     ],
-     [
-      "stem",
-      null
+      "nocturnal",
+      1
      ]
     ],
     "map": "m11",
@@ -53960,7 +54131,7 @@
    "nameProposal": true,
    "icon": "🦇",
    "status": "proposed",
-   "rarity": "superrare",
+   "rarity": "veryrare",
    "biomes": [
     "caves",
     "volcanic-ash"
@@ -53977,8 +54148,8 @@
    "body": {
     "cost": 2,
     "wait": 1,
-    "attack": 2,
-    "health": 17,
+    "attack": 3,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -54005,13 +54176,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1,
-     "health": 1.7
+     "attack": 1.5,
+     "health": 1.63
     },
-    "N": 29.57,
-    "N2": 152.53,
-    "x1": 23,
-    "x2": 34,
+    "N": 28.34,
+    "N2": 140.11,
+    "x1": 22,
+    "x2": 39,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54022,7 +54193,7 @@
      "cost": 2,
      "wait": 1,
      "attack": 4,
-     "health": 15
+     "health": 14
     },
     "baseSkills": [
      [
@@ -54032,6 +54203,10 @@
      [
       "parasite",
       null
+     ],
+     [
+      "nocturnal",
+      1
      ]
     ],
     "map": "m11",
@@ -54227,13 +54402,13 @@
    }
   },
   {
-   "id": "elder-peregrine-stooper",
-   "name": "Eyrie Peregrine Falcon",
-   "internalName": "Elder Peregrine Falcon",
+   "id": "elder-eagle-sharpshooter",
+   "name": "Eyrie Quivered Eagle",
+   "internalName": "Elder Quivered Eagle",
    "nameProposal": true,
    "icon": "🦅",
    "status": "proposed",
-   "rarity": "veryrare",
+   "rarity": "rare",
    "biomes": [
     "cliffs",
     "mountain-sky",
@@ -54241,25 +54416,24 @@
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "peregrine falcon",
-   "animalGroup": "falcon",
+   "animal": "eagle",
+   "animalGroup": "eagle",
    "subtype": null,
    "faction": "beasts",
    "size": "large",
    "stage": 4,
    "firstMap": 46,
    "body": {
-    "cost": 2,
-    "wait": 1,
+    "cost": 3,
+    "wait": 2,
     "attack": 4,
-    "health": 10,
+    "health": 16,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
-    "Mountain",
-    "Bird",
+    "Eagle",
     "Bird"
    ],
    "maps": {
@@ -54271,7 +54445,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "peregrine-stooper",
+    "of": "eagle-sharpshooter",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -54280,12 +54454,12 @@
     "rarityStep": 2,
     "eff": {
      "attack": 2,
-     "health": 2
+     "health": 2.67
     },
-    "N": 28.34,
-    "N2": 140.11,
-    "x1": 22,
-    "x2": 40,
+    "N": 36,
+    "N2": 226.08,
+    "x1": 28,
+    "x2": 64,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54293,10 +54467,10 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 2,
-     "wait": 1,
+     "cost": 3,
+     "wait": 2,
      "attack": 4,
-     "health": 10
+     "health": 12
     },
     "baseSkills": [
      [
@@ -54304,12 +54478,8 @@
       null
      ],
      [
-      "speed",
-      "kind swift"
-     ],
-     [
-      "pounce",
-      1
+      "arrow",
+      3
      ]
     ],
     "map": "m10",
@@ -54317,9 +54487,9 @@
     "mapNo": 46
    },
    "why": {
-    "biome": "Peregrine Falcon's ground, later on Eyrie Heights (Map 46)",
-    "family": "from Peregrine Falcon",
-    "faction": "from Peregrine Falcon"
+    "biome": "Quivered Eagle's ground, later on Eyrie Heights (Map 46)",
+    "family": "from Quivered Eagle",
+    "faction": "from Quivered Eagle"
    }
   },
   {
@@ -54419,7 +54589,7 @@
    "rarity": "rare",
    "biomes": [
     "coast",
-    "caves",
+    "cliffs",
     "mangrove"
    ],
    "family": "bird",
@@ -54502,13 +54672,103 @@
    }
   },
   {
-   "id": "dire-driftwood-crab",
+   "id": "dire-conch-herald",
+   "name": "Mangrove Conch Herald",
+   "internalName": "Dire Conch Herald",
+   "nameProposal": true,
+   "icon": "🐚",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "coast",
+    "mangrove"
+   ],
+   "family": "crustacean",
+   "sub": "Crustacean",
+   "animal": "hermit crab",
+   "animalGroup": "crab",
+   "subtype": null,
+   "faction": "wild",
+   "size": "medium",
+   "stage": 3,
+   "firstMap": 13,
+   "body": {
+    "cost": 2,
+    "wait": 1,
+    "attack": 3,
+    "health": 12,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Coastal",
+    "Crustacean"
+   ],
+   "maps": {
+    "home": [
+     "mk"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "conch-herald",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1.5,
+     "health": 1.5
+    },
+    "N": 27.11,
+    "N2": 128.21,
+    "x1": 21,
+    "x2": 36,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 1,
+     "attack": 3,
+     "health": 12
+    },
+    "baseSkills": [
+     [
+      "tide",
+      null
+     ],
+     [
+      "inspiring",
+      2
+     ]
+    ],
+    "map": "mk",
+    "mapName": "Mangrove Shallows",
+    "mapNo": 13
+   },
+   "why": {
+    "biome": "Conch Herald's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from Conch Herald",
+    "faction": "from Conch Herald"
+   }
+  },
+  {
+   "id": "elder-driftwood-crab",
    "name": "Mangrove Driftwood Crab",
-   "internalName": "Dire Driftwood Crab",
+   "internalName": "Elder Driftwood Crab",
    "nameProposal": true,
    "icon": "🦀",
    "status": "proposed",
-   "rarity": "uncommon",
+   "rarity": "rare",
    "biomes": [
     "coast",
     "mangrove"
@@ -54519,14 +54779,14 @@
    "animalGroup": "crab",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "large",
    "stage": 3,
    "firstMap": 13,
    "body": {
     "cost": 2,
-    "wait": 1,
-    "attack": 2,
-    "health": 14,
+    "wait": 2,
+    "attack": 3,
+    "health": 16,
     "dmg": "physical",
     "resist": []
    },
@@ -54544,33 +54804,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "dire",
+    "tier": "elder",
     "of": "driftwood-crab",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
+    "wait": 1,
+    "rarityStep": 2,
     "eff": {
-     "attack": 1,
-     "health": 1.75
+     "attack": 1.5,
+     "health": 2
     },
-    "N": 25.89,
-    "N2": 116.93,
-    "x1": 20,
-    "x2": 28,
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 48,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.4,
-      "health": 1.5
+      "attack": 1.8,
+      "health": 2
      },
      "cost": 2,
-     "wait": 1,
-     "attack": 3,
-     "health": 12
+     "wait": 2,
+     "attack": 4,
+     "health": 16
     },
     "baseSkills": [
      [
@@ -54590,100 +54850,6 @@
     "biome": "Driftwood Crab's ground, later on Mangrove Shallows (Map 13)",
     "family": "from Driftwood Crab",
     "faction": "from Driftwood Crab"
-   }
-  },
-  {
-   "id": "elder-tide-pool-crab",
-   "name": "Mangrove Tide Pool Crab",
-   "internalName": "Elder Tide Pool Crab",
-   "nameProposal": true,
-   "icon": "🦀",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "coast",
-    "mangrove"
-   ],
-   "family": "crustacean",
-   "sub": "Crustacean",
-   "animal": "crab",
-   "animalGroup": "crab",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 3,
-   "firstMap": 13,
-   "body": {
-    "cost": 1,
-    "wait": 1,
-    "attack": 2,
-    "health": 12,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Coastal",
-    "Crustacean"
-   ],
-   "maps": {
-    "home": [
-     "mk"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "elder",
-    "of": "tide-pool-crab",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
-    "eff": {
-     "attack": 2,
-     "health": 3
-    },
-    "N": 23.32,
-    "N2": 94.87,
-    "x1": 18,
-    "x2": 24,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.8,
-      "health": 2
-     },
-     "cost": 1,
-     "wait": 1,
-     "attack": 2,
-     "health": 8
-    },
-    "baseSkills": [
-     [
-      "tide",
-      null
-     ],
-     [
-      "armor",
-      1
-     ],
-     [
-      "shield",
-      3
-     ]
-    ],
-    "map": "mk",
-    "mapName": "Mangrove Shallows",
-    "mapNo": 13
-   },
-   "why": {
-    "biome": "Tide Pool Crab's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Tide Pool Crab",
-    "faction": "from Tide Pool Crab"
    }
   },
   {
@@ -55146,21 +55312,22 @@
    }
   },
   {
-   "id": "elder-rock-pool-starfish",
-   "name": "Mangrove Common Starfish",
-   "internalName": "Elder Common Starfish",
+   "id": "elder-purple-sea-urchin",
+   "name": "Mangrove Purple Sea Urchin",
+   "internalName": "Elder Purple Sea Urchin",
    "nameProposal": true,
-   "icon": "⭐",
+   "icon": "🌰",
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
     "coast",
+    "reef-ocean",
     "mangrove"
    ],
    "family": "sea-invertebrate",
    "sub": "Echinoderm",
-   "animal": "starfish",
-   "animalGroup": "starfish",
+   "animal": "sea urchin",
+   "animalGroup": "urchin",
    "subtype": null,
    "faction": "wild",
    "size": "large",
@@ -55177,6 +55344,7 @@
    "skills": [],
    "types": [
     "Coastal",
+    "Ocean",
     "Echinoderm"
    ],
    "maps": {
@@ -55188,7 +55356,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "rock-pool-starfish",
+    "of": "purple-sea-urchin",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -55221,11 +55389,7 @@
       null
      ],
      [
-      "diurnal",
-      2
-     ],
-     [
-      "regen",
+      "thorns",
       1
      ]
     ],
@@ -55234,9 +55398,9 @@
     "mapNo": 13
    },
    "why": {
-    "biome": "Common Starfish's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Common Starfish",
-    "faction": "from Common Starfish"
+    "biome": "Purple Sea Urchin's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from Purple Sea Urchin",
+    "faction": "from Purple Sea Urchin"
    }
   },
   {
@@ -55868,96 +56032,6 @@
    }
   },
   {
-   "id": "dire-howler-monkey",
-   "name": "Sundered Howler Monkey",
-   "internalName": "Dire Howler Monkey",
-   "nameProposal": true,
-   "icon": "🐒",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "jungle",
-    "volcanic-ash"
-   ],
-   "family": "mammal",
-   "sub": "Primate",
-   "animal": "howler monkey",
-   "animalGroup": "monkey",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 4,
-   "firstMap": 40,
-   "body": {
-    "cost": 1,
-    "wait": 0,
-    "attack": 1,
-    "health": 12,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Rainforest",
-    "Primate"
-   ],
-   "maps": {
-    "home": [
-     "m11"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "howler-monkey",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 1.71
-    },
-    "N": 19.33,
-    "N2": 65.18,
-    "x1": 15,
-    "x2": 12,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 0,
-     "attack": 1,
-     "health": 11
-    },
-    "baseSkills": [
-     [
-      "nocturnal",
-      null
-     ],
-     [
-      "intimidate",
-      1
-     ]
-    ],
-    "map": "m11",
-    "mapName": "The Sundered Peak",
-    "mapNo": 40
-   },
-   "why": {
-    "biome": "Howler Monkey's ground, later on The Sundered Peak (Map 40)",
-    "family": "from Howler Monkey",
-    "faction": "from Howler Monkey"
-   }
-  },
-  {
    "id": "dire-thornvine-lasher",
    "name": "Sundered Thornvine Lasher",
    "internalName": "Dire Thornvine Lasher",
@@ -56399,6 +56473,96 @@
    }
   },
   {
+   "id": "dire-field-crow",
+   "name": "Redwood Hooded Crow",
+   "internalName": "Dire Hooded Crow",
+   "nameProposal": true,
+   "icon": "🐦‍⬛",
+   "status": "proposed",
+   "rarity": "uncommon",
+   "biomes": [
+    "maze-briar",
+    "redwood"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "crow",
+   "animalGroup": "crow",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "small",
+   "stage": 3,
+   "firstMap": 12,
+   "body": {
+    "cost": 1,
+    "wait": 0,
+    "attack": 3,
+    "health": 5,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Raven",
+    "Bird"
+   ],
+   "maps": {
+    "home": [
+     "mr"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "field-crow",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1.5,
+     "health": 1.67
+    },
+    "N": 18.1,
+    "N2": 57.15,
+    "x1": 14,
+    "x2": 15,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 1,
+     "wait": 0,
+     "attack": 3,
+     "health": 5
+    },
+    "baseSkills": [
+     [
+      "flying",
+      null
+     ],
+     [
+      "plunder",
+      "v 1, res lumber"
+     ]
+    ],
+    "map": "mr",
+    "mapName": "Redwood Giants",
+    "mapNo": 12
+   },
+   "why": {
+    "biome": "Hooded Crow's ground, later on Redwood Giants (Map 12)",
+    "family": "from Hooded Crow",
+    "faction": "from Hooded Crow"
+   }
+  },
+  {
    "id": "dire-clover-butterfly",
    "name": "Redwood Clouded Yellow",
    "internalName": "Dire Clouded Yellow",
@@ -56803,7 +56967,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 2.33
+     "health": 1.4
     },
     "N": 22.09,
     "N2": 85.12,
@@ -56819,13 +56983,9 @@
      "cost": 1,
      "wait": 1,
      "attack": 1,
-     "health": 9
+     "health": 15
     },
     "baseSkills": [
-     [
-      "flying",
-      null
-     ],
      [
       "foraging",
       1
@@ -56842,36 +57002,37 @@
    }
   },
   {
-   "id": "elder-courier-pigeon",
-   "name": "Old Courier Pigeon",
-   "internalName": "Elder Courier Pigeon",
+   "id": "elder-jay-pilferer",
+   "name": "Old Eurasian Jay",
+   "internalName": "Elder Eurasian Jay",
    "nameProposal": true,
-   "icon": "🕊️",
+   "icon": "🐦",
    "status": "proposed",
-   "rarity": "veryrare",
+   "rarity": "rare",
    "biomes": [
     "meadow-forest"
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "pigeon",
-   "animalGroup": "pigeon",
+   "animal": "jay",
+   "animalGroup": "crow",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "large",
    "stage": 4,
    "firstMap": 49,
    "body": {
-    "cost": 1,
+    "cost": 2,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
    "skills": [],
    "types": [
     "Bird",
+    "Forest",
     "Bird"
    ],
    "maps": {
@@ -56883,7 +57044,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "courier-pigeon",
+    "of": "jay-pilferer",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -56891,13 +57052,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 3,
-     "health": 5
+     "attack": 1.5,
+     "health": 1.5
     },
-    "N": 24.54,
-    "N2": 105.05,
-    "x1": 19,
-    "x2": 30,
+    "N": 27.11,
+    "N2": 128.21,
+    "x1": 21,
+    "x2": 36,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -56905,113 +57066,14 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 1,
-     "wait": 1,
-     "attack": 2,
-     "health": 4
-    },
-    "baseSkills": [
-     [
-      "flying",
-      null
-     ],
-     [
-      "trigger",
-      "onSpawn→drawCard"
-     ],
-     [
-      "nursing",
-      1
-     ]
-    ],
-    "map": "mo",
-    "mapName": "The Old Bramble",
-    "mapNo": 49
-   },
-   "why": {
-    "biome": "Courier Pigeon's ground, later on The Old Bramble (Map 49)",
-    "family": "from Courier Pigeon",
-    "faction": "from Courier Pigeon"
-   }
-  },
-  {
-   "id": "dire-hawthorn-shieldbug",
-   "name": "Old Hawthorn Shieldbug",
-   "internalName": "Dire Hawthorn Shieldbug",
-   "nameProposal": true,
-   "icon": "🪲",
-   "status": "proposed",
-   "rarity": "uncommon",
-   "biomes": [
-    "meadow-forest",
-    "fungal"
-   ],
-   "family": "insect",
-   "sub": "Insect",
-   "animal": "shieldbug",
-   "animalGroup": "shieldbug",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 4,
-   "firstMap": 49,
-   "body": {
-    "cost": 2,
-    "wait": 1,
-    "attack": 3,
-    "health": 11,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Insect",
-    "Field",
-    "Insect"
-   ],
-   "maps": {
-    "home": [
-     "mo"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "hawthorn-shieldbug",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 1.22
-    },
-    "N": 25.89,
-    "N2": 116.93,
-    "x1": 20,
-    "x2": 33,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
      "cost": 2,
      "wait": 1,
      "attack": 4,
-     "health": 12
+     "health": 13
     },
     "baseSkills": [
      [
-      "guardian",
-      null
-     ],
-     [
-      "armor",
+      "foraging",
       1
      ]
     ],
@@ -57020,19 +57082,19 @@
     "mapNo": 49
    },
    "why": {
-    "biome": "Hawthorn Shieldbug's ground, later on The Old Bramble (Map 49)",
-    "family": "from Hawthorn Shieldbug",
-    "faction": "from Hawthorn Shieldbug"
+    "biome": "Eurasian Jay's ground, later on The Old Bramble (Map 49)",
+    "family": "from Eurasian Jay",
+    "faction": "from Eurasian Jay"
    }
   },
   {
-   "id": "elder-fungus-gnat-cloud",
+   "id": "dire-fungus-gnat-cloud",
    "name": "Old Fungus Gnat",
-   "internalName": "Elder Fungus Gnat",
+   "internalName": "Dire Fungus Gnat",
    "nameProposal": true,
    "icon": "🦟",
    "status": "proposed",
-   "rarity": "veryrare",
+   "rarity": "rare",
    "biomes": [
     "meadow-forest",
     "fungal"
@@ -57043,14 +57105,14 @@
    "animalGroup": "gnat",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "small",
    "stage": 4,
    "firstMap": 49,
    "body": {
     "cost": 1,
-    "wait": 1,
+    "wait": 0,
     "attack": 3,
-    "health": 10,
+    "health": 6,
     "dmg": "poison",
     "resist": []
    },
@@ -57068,33 +57130,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "fungus-gnat-cloud",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
      "attack": 3,
-     "health": 5
+     "health": 3
     },
-    "N": 24.54,
-    "N2": 105.05,
-    "x1": 19,
-    "x2": 30,
+    "N": 19.33,
+    "N2": 65.18,
+    "x1": 15,
+    "x2": 18,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 1,
-     "wait": 1,
-     "attack": 2,
-     "health": 4
+     "wait": 0,
+     "attack": 1,
+     "health": 3
     },
     "baseSkills": [
      [
@@ -57114,6 +57176,97 @@
     "biome": "Fungus Gnat's ground, later on The Old Bramble (Map 49)",
     "family": "from Fungus Gnat",
     "faction": "from Fungus Gnat"
+   }
+  },
+  {
+   "id": "elder-hawthorn-shieldbug",
+   "name": "Old Hawthorn Shieldbug",
+   "internalName": "Elder Hawthorn Shieldbug",
+   "nameProposal": true,
+   "icon": "🪲",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "meadow-forest",
+    "fungal"
+   ],
+   "family": "insect",
+   "sub": "Insect",
+   "animal": "shieldbug",
+   "animalGroup": "shieldbug",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 49,
+   "body": {
+    "cost": 2,
+    "wait": 2,
+    "attack": 4,
+    "health": 13,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Insect",
+    "Field",
+    "Insect"
+   ],
+   "maps": {
+    "home": [
+     "mo"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "hawthorn-shieldbug",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 1.33,
+     "health": 1.44
+    },
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 52,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 2,
+     "wait": 2,
+     "attack": 5,
+     "health": 15
+    },
+    "baseSkills": [
+     [
+      "guardian",
+      null
+     ],
+     [
+      "armor",
+      1
+     ]
+    ],
+    "map": "mo",
+    "mapName": "The Old Bramble",
+    "mapNo": 49
+   },
+   "why": {
+    "biome": "Hawthorn Shieldbug's ground, later on The Old Bramble (Map 49)",
+    "family": "from Hawthorn Shieldbug",
+    "faction": "from Hawthorn Shieldbug"
    }
   },
   {
@@ -57274,10 +57427,6 @@
      "health": 15
     },
     "baseSkills": [
-     [
-      "pounce",
-      1
-     ],
      [
       "guardian",
       null
@@ -58164,106 +58313,13 @@
    }
   },
   {
-   "id": "dire-peak-condor",
-   "name": "Frozen Peak Condor",
-   "internalName": "Dire Peak Condor",
-   "nameProposal": true,
-   "icon": "🦤",
-   "status": "proposed",
-   "rarity": "uncommon",
-   "biomes": [
-    "mountain-sky"
-   ],
-   "family": "bird",
-   "sub": "Bird",
-   "animal": "condor",
-   "animalGroup": "vulture",
-   "subtype": null,
-   "faction": "wild",
-   "size": "small",
-   "stage": 4,
-   "firstMap": 38,
-   "body": {
-    "cost": 2,
-    "wait": 1,
-    "attack": 2,
-    "health": 14,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Mountain",
-    "Bird"
-   ],
-   "maps": {
-    "home": [
-     "m21"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "peak-condor",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 2,
-     "health": 3.5
-    },
-    "N": 25.89,
-    "N2": 116.93,
-    "x1": 20,
-    "x2": 28,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 2,
-     "wait": 1,
-     "attack": 1,
-     "health": 6
-    },
-    "baseSkills": [
-     [
-      "arrow",
-      2
-     ],
-     [
-      "flying",
-      null
-     ],
-     [
-      "pounce",
-      2
-     ]
-    ],
-    "map": "m21",
-    "mapName": "The Frozen Crown",
-    "mapNo": 38
-   },
-   "why": {
-    "biome": "Peak Condor's ground, later on The Frozen Crown (Map 38)",
-    "family": "from Peak Condor",
-    "faction": "from Peak Condor"
-   }
-  },
-  {
-   "id": "elder-eagle-diver",
+   "id": "dire-eagle-diver",
    "name": "Frozen Eagle Diver",
-   "internalName": "Elder Eagle Diver",
+   "internalName": "Dire Eagle Diver",
    "nameProposal": true,
    "icon": "🦅",
    "status": "proposed",
-   "rarity": "superrare",
+   "rarity": "veryrare",
    "biomes": [
     "mountain-sky"
    ],
@@ -58273,14 +58329,14 @@
    "animalGroup": "eagle",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 38,
    "body": {
     "cost": 2,
-    "wait": 2,
-    "attack": 4,
-    "health": 15,
+    "wait": 1,
+    "attack": 3,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -58297,33 +58353,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "eagle-diver",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
-     "attack": 2,
-     "health": 2.14
+     "attack": 1.5,
+     "health": 1.86
     },
-    "N": 34.17,
-    "N2": 203.68,
-    "x1": 27,
-    "x2": 60,
+    "N": 28.34,
+    "N2": 140.11,
+    "x1": 22,
+    "x2": 39,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 2,
-     "wait": 2,
-     "attack": 4,
-     "health": 14
+     "wait": 1,
+     "attack": 3,
+     "health": 11
     },
     "baseSkills": [
      [
@@ -58351,6 +58407,100 @@
     "biome": "Eagle Diver's ground, later on The Frozen Crown (Map 38)",
     "family": "from Eagle Diver",
     "faction": "from Eagle Diver"
+   }
+  },
+  {
+   "id": "elder-peregrine-stooper",
+   "name": "Frozen Peregrine Falcon",
+   "internalName": "Elder Peregrine Falcon",
+   "nameProposal": true,
+   "icon": "🦅",
+   "status": "proposed",
+   "rarity": "veryrare",
+   "biomes": [
+    "mountain-sky"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "peregrine falcon",
+   "animalGroup": "falcon",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 38,
+   "body": {
+    "cost": 2,
+    "wait": 1,
+    "attack": 4,
+    "health": 10,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Mountain",
+    "Bird",
+    "Bird"
+   ],
+   "maps": {
+    "home": [
+     "m21"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "peregrine-stooper",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 2,
+     "health": 2
+    },
+    "N": 28.34,
+    "N2": 140.11,
+    "x1": 22,
+    "x2": 40,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 2,
+     "wait": 1,
+     "attack": 4,
+     "health": 10
+    },
+    "baseSkills": [
+     [
+      "flying",
+      null
+     ],
+     [
+      "speed",
+      "kind swift"
+     ],
+     [
+      "pounce",
+      1
+     ]
+    ],
+    "map": "m21",
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
+   },
+   "why": {
+    "biome": "Peregrine Falcon's ground, later on The Frozen Crown (Map 38)",
+    "family": "from Peregrine Falcon",
+    "faction": "from Peregrine Falcon"
    }
   },
   {
@@ -58547,8 +58697,8 @@
    "body": {
     "cost": 3,
     "wait": 1,
-    "attack": 3,
-    "health": 16,
+    "attack": 4,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -58574,13 +58724,13 @@
     "wait": 0,
     "rarityStep": 1,
     "eff": {
-     "attack": 1.5,
-     "health": 2
+     "attack": 1.33,
+     "health": 1.44
     },
     "N": 31.41,
     "N2": 172.1,
     "x1": 25,
-    "x2": 48,
+    "x2": 52,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -58590,17 +58740,17 @@
      },
      "cost": 3,
      "wait": 1,
-     "attack": 3,
-     "health": 12
+     "attack": 4,
+     "health": 14
     },
     "baseSkills": [
      [
-      "fortify",
-      "armor 1"
-     ],
-     [
       "bludgeon",
       null
+     ],
+     [
+      "armor",
+      1
      ]
     ],
     "map": "m21",
@@ -59249,10 +59399,10 @@
    "stage": 4,
    "firstMap": 56,
    "body": {
-    "cost": 3,
+    "cost": 2,
     "wait": 2,
     "attack": 5,
-    "health": 13,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -59275,17 +59425,17 @@
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
-    "lumber": 2,
+    "lumber": 1,
     "wait": 0,
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.08
+     "health": 1.11
     },
-    "N": 36,
-    "N2": 226.08,
-    "x1": 28,
-    "x2": 65,
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 50,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -59295,8 +59445,8 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 5,
-     "health": 14
+     "attack": 6,
+     "health": 13
     },
     "baseSkills": [
      [
@@ -59590,104 +59740,13 @@
    }
   },
   {
-   "id": "dire-moon-jelly",
-   "name": "Open Moon Jelly",
-   "internalName": "Dire Moon Jelly",
-   "nameProposal": true,
-   "icon": "🪼",
-   "status": "proposed",
-   "rarity": "uncommon",
-   "biomes": [
-    "reef-ocean",
-    "coast"
-   ],
-   "family": "sea-invertebrate",
-   "sub": "Cnidaria",
-   "animal": "jellyfish",
-   "animalGroup": "jellyfish",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 4,
-   "firstMap": 56,
-   "body": {
-    "cost": 1,
-    "wait": 1,
-    "attack": 3,
-    "health": 8,
-    "dmg": "poison",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Ocean",
-    "Coral Reef",
-    "Cnidaria"
-   ],
-   "maps": {
-    "home": [
-     "mj"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "moon-jelly",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 1.14
-    },
-    "N": 22.09,
-    "N2": 85.12,
-    "x1": 17,
-    "x2": 24,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 1,
-     "attack": 4,
-     "health": 9
-    },
-    "baseSkills": [
-     [
-      "tide",
-      null
-     ],
-     [
-      "trigger",
-      "onDeath→poison 1"
-     ]
-    ],
-    "map": "mj",
-    "mapName": "The Open Blue",
-    "mapNo": 56
-   },
-   "why": {
-    "biome": "Moon Jelly's ground, later on The Open Blue (Map 56)",
-    "family": "from Moon Jelly",
-    "faction": "from Moon Jelly"
-   }
-  },
-  {
-   "id": "elder-man-o-war",
+   "id": "dire-man-o-war",
    "name": "Open Man o' War",
-   "internalName": "Elder Man o' War",
+   "internalName": "Dire Man o' War",
    "nameProposal": true,
    "icon": "🪼",
    "status": "proposed",
-   "rarity": "superrare",
+   "rarity": "veryrare",
    "biomes": [
     "reef-ocean"
    ],
@@ -59697,14 +59756,14 @@
    "animalGroup": "jellyfish",
    "subtype": null,
    "faction": "wild",
-   "size": "huge",
+   "size": "large",
    "stage": 4,
    "firstMap": 56,
    "body": {
     "cost": 2,
-    "wait": 3,
-    "attack": 5,
-    "health": 16,
+    "wait": 2,
+    "attack": 4,
+    "health": 14,
     "dmg": "physical",
     "resist": []
    },
@@ -59722,33 +59781,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "man-o-war",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
-     "attack": 1.25,
-     "health": 1.6
+     "attack": 1,
+     "health": 1.4
     },
-    "N": 39.38,
-    "N2": 270.53,
-    "x1": 31,
-    "x2": 80,
+    "N": 32.94,
+    "N2": 189.28,
+    "x1": 26,
+    "x2": 56,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 2,
-     "wait": 3,
-     "attack": 7,
-     "health": 17
+     "wait": 2,
+     "attack": 6,
+     "health": 14
     },
     "baseSkills": [
      [
@@ -59768,6 +59827,92 @@
     "biome": "Man o' War's ground, later on The Open Blue (Map 56)",
     "family": "from Man o' War",
     "faction": "from Man o' War"
+   }
+  },
+  {
+   "id": "elder-supernova-jelly",
+   "name": "Open Supernova Jelly",
+   "internalName": "Elder Supernova Jelly",
+   "nameProposal": true,
+   "icon": "🪼",
+   "status": "proposed",
+   "rarity": "superrare",
+   "biomes": [
+    "reef-ocean"
+   ],
+   "family": "sea-invertebrate",
+   "sub": "Cnidaria",
+   "animal": "jellyfish",
+   "animalGroup": "jellyfish",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 56,
+   "body": {
+    "cost": 2,
+    "wait": 2,
+    "attack": 3,
+    "health": 18,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Ocean",
+    "Elemental",
+    "Cnidaria"
+   ],
+   "maps": {
+    "home": [
+     "mj"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "supernova-jelly",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 1.5,
+     "health": 2.25
+    },
+    "N": 34.17,
+    "N2": 203.68,
+    "x1": 27,
+    "x2": 54,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 2,
+     "wait": 2,
+     "attack": 4,
+     "health": 16
+    },
+    "baseSkills": [
+     [
+      "nova",
+      3
+     ]
+    ],
+    "map": "mj",
+    "mapName": "The Open Blue",
+    "mapNo": 56
+   },
+   "why": {
+    "biome": "Supernova Jelly's ground, later on The Open Blue (Map 56)",
+    "family": "from Supernova Jelly",
+    "faction": "from Supernova Jelly"
    }
   },
   {
@@ -59932,10 +60077,6 @@
      "health": 13
     },
     "baseSkills": [
-     [
-      "pounce",
-      2
-     ],
      [
       "wet",
       null
@@ -60668,99 +60809,13 @@
    }
   },
   {
-   "id": "dire-water-shrew",
-   "name": "Mangrove Water Shrew",
-   "internalName": "Dire Water Shrew",
-   "nameProposal": true,
-   "icon": "🐁",
-   "status": "proposed",
-   "rarity": "uncommon",
-   "biomes": [
-    "river",
-    "mangrove"
-   ],
-   "family": "mammal",
-   "sub": "Mammal",
-   "animal": "shrew",
-   "animalGroup": "shrew",
-   "subtype": null,
-   "faction": "wild",
-   "size": "small",
-   "stage": 3,
-   "firstMap": 13,
-   "body": {
-    "cost": 1,
-    "wait": 0,
-    "attack": 1,
-    "health": 11,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "River",
-    "Mammal"
-   ],
-   "maps": {
-    "home": [
-     "mk"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "water-shrew",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 2.2
-    },
-    "N": 18.1,
-    "N2": 57.15,
-    "x1": 14,
-    "x2": 11,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 0,
-     "attack": 1,
-     "health": 8
-    },
-    "baseSkills": [
-     [
-      "nocturnal",
-      1
-     ]
-    ],
-    "map": "mk",
-    "mapName": "Mangrove Shallows",
-    "mapNo": 13
-   },
-   "why": {
-    "biome": "Water Shrew's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Water Shrew",
-    "faction": "from Water Shrew"
-   }
-  },
-  {
-   "id": "elder-water-vole",
+   "id": "dire-water-vole",
    "name": "Mangrove Water Vole",
-   "internalName": "Elder Water Vole",
+   "internalName": "Dire Water Vole",
    "nameProposal": true,
    "icon": "🐀",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "biomes": [
     "river",
     "meadow-forest",
@@ -60772,14 +60827,14 @@
    "animalGroup": "vole",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 3,
    "firstMap": 13,
    "body": {
     "cost": 1,
-    "wait": 1,
-    "attack": 3,
-    "health": 9,
+    "wait": 0,
+    "attack": 2,
+    "health": 8,
     "dmg": "physical",
     "resist": []
    },
@@ -60797,33 +60852,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "water-vole",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
-     "attack": 1.5,
-     "health": 2.25
+     "attack": 1,
+     "health": 2
     },
-    "N": 23.32,
-    "N2": 94.87,
-    "x1": 18,
-    "x2": 27,
+    "N": 18.1,
+    "N2": 57.15,
+    "x1": 14,
+    "x2": 16,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 1,
-     "wait": 1,
-     "attack": 4,
-     "health": 8
+     "wait": 0,
+     "attack": 3,
+     "health": 6
     },
     "baseSkills": [
      [
@@ -60846,6 +60901,98 @@
    }
   },
   {
+   "id": "elder-ford-capybara",
+   "name": "Old Ford Capybara",
+   "internalName": "Elder Ford Capybara",
+   "nameProposal": true,
+   "icon": "🦫",
+   "status": "proposed",
+   "rarity": "veryrare",
+   "biomes": [
+    "river",
+    "swamp",
+    "meadow-forest"
+   ],
+   "family": "mammal",
+   "sub": "Rodent",
+   "animal": "capybara",
+   "animalGroup": "rodent",
+   "subtype": null,
+   "faction": "wild",
+   "size": "huge",
+   "stage": 4,
+   "firstMap": 49,
+   "body": {
+    "cost": 2,
+    "wait": 2,
+    "attack": 4,
+    "health": 14,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "River",
+    "Swamp",
+    "Rodent"
+   ],
+   "maps": {
+    "home": [
+     "mo"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "ford-capybara",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 1,
+     "health": 1.08
+    },
+    "N": 32.94,
+    "N2": 189.28,
+    "x1": 26,
+    "x2": 56,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 2,
+     "wait": 2,
+     "attack": 5,
+     "health": 15
+    },
+    "baseSkills": [
+     [
+      "taunt",
+      null
+     ],
+     [
+      "nursing",
+      2
+     ]
+    ],
+    "map": "mo",
+    "mapName": "The Old Bramble",
+    "mapNo": 49
+   },
+   "why": {
+    "biome": "Ford Capybara's ground, later on The Old Bramble (Map 49)",
+    "family": "from Ford Capybara",
+    "faction": "from Ford Capybara"
+   }
+  },
+  {
    "id": "dire-grass-snake",
    "name": "Kelp Water Snake",
    "internalName": "Dire Grass Snake",
@@ -60863,7 +61010,7 @@
    "animalGroup": "snake",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "large",
    "stage": 3,
    "firstMap": 13,
    "body": {
@@ -60898,7 +61045,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.5
+     "health": 1.2
     },
     "N": 27.11,
     "N2": 128.21,
@@ -60914,7 +61061,7 @@
      "cost": 2,
      "wait": 1,
      "attack": 4,
-     "health": 12
+     "health": 13
     },
     "baseSkills": [
      [
@@ -60950,6 +61097,7 @@
    "rarity": "uncommon",
    "biomes": [
     "river",
+    "swamp",
     "mangrove"
    ],
    "family": "sea-invertebrate",
@@ -61792,7 +61940,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.57
+     "health": 1.1
     },
     "N": 25.89,
     "N2": 116.93,
@@ -61808,7 +61956,7 @@
      "cost": 2,
      "wait": 1,
      "attack": 4,
-     "health": 11
+     "health": 12
     },
     "baseSkills": [
      [
@@ -61816,8 +61964,8 @@
       null
      ],
      [
-      "poison",
-      1
+      "wet",
+      null
      ]
     ],
     "map": "m8",
@@ -61926,21 +62074,22 @@
    }
   },
   {
-   "id": "elder-booming-bittern",
-   "name": "Mangrove Eurasian Bittern",
-   "internalName": "Elder Eurasian Bittern",
+   "id": "elder-mudflat-godwit",
+   "name": "Old Tideflat Godwit",
+   "internalName": "Elder Mudflat Godwit",
    "nameProposal": true,
-   "icon": "🦤",
+   "icon": "🐦",
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
     "swamp",
+    "coast",
     "mangrove"
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "bittern",
-   "animalGroup": "heron",
+   "animal": "godwit",
+   "animalGroup": "wader",
    "subtype": null,
    "faction": "wild",
    "size": "large",
@@ -61956,8 +62105,8 @@
    },
    "skills": [],
    "types": [
-    "Swamp",
     "Bird",
+    "Coastal",
     "Bird"
    ],
    "maps": {
@@ -61969,7 +62118,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "booming-bittern",
+    "of": "mudflat-godwit",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -61977,8 +62126,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 2,
-     "health": 2.17
+     "attack": 1.33,
+     "health": 1.63
     },
     "N": 31.71,
     "N2": 175.41,
@@ -61993,21 +62142,13 @@
      },
      "cost": 2,
      "wait": 2,
-     "attack": 4,
-     "health": 12
+     "attack": 5,
+     "health": 15
     },
     "baseSkills": [
      [
-      "intimidate",
-      2
-     ],
-     [
-      "enfeeble",
-      "v 1, when hit"
-     ],
-     [
-      "nocturnal",
-      2
+      "tide",
+      "gives {\"flood\":{\"attack\":2,\"health\":2,\"evasive\":true},\"ebb\":{\"armor\":2}}"
      ]
     ],
     "map": "mk",
@@ -62015,103 +62156,15 @@
     "mapNo": 13
    },
    "why": {
-    "biome": "Eurasian Bittern's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Eurasian Bittern",
-    "faction": "from Eurasian Bittern"
+    "biome": "Mudflat Godwit's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from Mudflat Godwit",
+    "faction": "from Mudflat Godwit"
    }
   },
   {
-   "id": "dire-lamprey",
-   "name": "Mangrove Lamprey",
-   "internalName": "Dire Lamprey",
-   "nameProposal": true,
-   "icon": "🐟",
-   "status": "proposed",
-   "rarity": "uncommon",
-   "biomes": [
-    "swamp",
-    "river",
-    "mangrove"
-   ],
-   "family": "fish",
-   "sub": "Fish",
-   "animal": "lamprey",
-   "animalGroup": "lamprey",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 3,
-   "firstMap": 13,
-   "body": {
-    "cost": 2,
-    "wait": 0,
-    "attack": 2,
-    "health": 11,
-    "dmg": "shock",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Fish",
-    "River",
-    "Fish"
-   ],
-   "maps": {
-    "home": [
-     "mk"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "lamprey",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1,
-     "health": 1.38
-    },
-    "N": 21.9,
-    "N2": 83.67,
-    "x1": 17,
-    "x2": 22,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 2,
-     "wait": 0,
-     "attack": 3,
-     "health": 11
-    },
-    "baseSkills": [
-     [
-      "sap",
-      null
-     ]
-    ],
-    "map": "mk",
-    "mapName": "Mangrove Shallows",
-    "mapNo": 13
-   },
-   "why": {
-    "biome": "Lamprey's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Lamprey",
-    "faction": "from Lamprey"
-   }
-  },
-  {
-   "id": "elder-alligator-gar",
-   "name": "Mangrove Alligator Gar",
-   "internalName": "Elder Alligator Gar",
+   "id": "dire-alligator-gar",
+   "name": "Swampmire Gar",
+   "internalName": "Dire Alligator Gar",
    "nameProposal": true,
    "icon": "🐟",
    "status": "proposed",
@@ -62126,14 +62179,14 @@
    "animalGroup": "fish",
    "subtype": null,
    "faction": "beasts",
-   "size": "huge",
+   "size": "large",
    "stage": 3,
    "firstMap": 13,
    "body": {
     "cost": 2,
-    "wait": 3,
+    "wait": 2,
     "attack": 4,
-    "health": 17,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -62151,33 +62204,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "alligator-gar",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
      "attack": 1.33,
-     "health": 1.7
+     "health": 1.3
     },
-    "N": 36.93,
-    "N2": 237.91,
-    "x1": 29,
-    "x2": 68,
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 52,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 2,
-     "wait": 3,
-     "attack": 5,
-     "health": 19
+     "wait": 2,
+     "attack": 4,
+     "health": 15
     },
     "baseSkills": [
      [
@@ -62566,9 +62619,9 @@
    }
   },
   {
-   "id": "dire-crocodile-ambusher",
-   "name": "Mangrove Nile Crocodile",
-   "internalName": "Dire Nile Crocodile",
+   "id": "dire-swamp-alligator",
+   "name": "Mangrove American Alligator",
+   "internalName": "Dire American Alligator",
    "nameProposal": true,
    "icon": "🐊",
    "status": "proposed",
@@ -62579,108 +62632,18 @@
    ],
    "family": "reptile",
    "sub": "Reptile",
-   "animal": "crocodile",
-   "animalGroup": "crocodile",
-   "subtype": null,
-   "faction": "beasts",
-   "size": "large",
-   "stage": 3,
-   "firstMap": 13,
-   "body": {
-    "cost": 3,
-    "wait": 3,
-    "attack": 5,
-    "health": 16,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Reptile",
-    "Reptile"
-   ],
-   "maps": {
-    "home": [
-     "mk"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "crocodile-ambusher",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1.25,
-     "health": 1.33
-    },
-    "N": 39.99,
-    "N2": 278.97,
-    "x1": 31,
-    "x2": 80,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 3,
-     "wait": 3,
-     "attack": 6,
-     "health": 18
-    },
-    "baseSkills": [
-     [
-      "bleed",
-      1
-     ],
-     [
-      "ambush",
-      4
-     ]
-    ],
-    "map": "mk",
-    "mapName": "Mangrove Shallows",
-    "mapNo": 13
-   },
-   "why": {
-    "biome": "Nile Crocodile's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Nile Crocodile",
-    "faction": "from Nile Crocodile"
-   }
-  },
-  {
-   "id": "elder-swamp-alligator",
-   "name": "Mangrove American Alligator",
-   "internalName": "Elder American Alligator",
-   "nameProposal": true,
-   "icon": "🐊",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "swamp",
-    "mangrove"
-   ],
-   "family": "reptile",
-   "sub": "Reptile",
    "animal": "alligator",
    "animalGroup": "crocodile",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 3,
    "firstMap": 13,
    "body": {
     "cost": 3,
-    "wait": 3,
-    "attack": 5,
-    "health": 17,
+    "wait": 2,
+    "attack": 4,
+    "health": 15,
     "dmg": "physical",
     "resist": []
    },
@@ -62698,8 +62661,98 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "swamp-alligator",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1.33,
+     "health": 1.67
+    },
+    "N": 34.78,
+    "N2": 211.02,
+    "x1": 27,
+    "x2": 60,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 3,
+     "wait": 2,
+     "attack": 4,
+     "health": 14
+    },
+    "baseSkills": [
+     [
+      "armor",
+      2
+     ],
+     [
+      "ambush",
+      2
+     ]
+    ],
+    "map": "mk",
+    "mapName": "Mangrove Shallows",
+    "mapNo": 13
+   },
+   "why": {
+    "biome": "American Alligator's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from American Alligator",
+    "faction": "from American Alligator"
+   }
+  },
+  {
+   "id": "elder-constrictor-coil",
+   "name": "Mangrove Burmese Python",
+   "internalName": "Elder Burmese Python",
+   "nameProposal": true,
+   "icon": "🐍",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "swamp",
+    "mangrove"
+   ],
+   "family": "reptile",
+   "sub": "Reptile",
+   "animal": "python",
+   "animalGroup": "snake",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "huge",
+   "stage": 3,
+   "firstMap": 13,
+   "body": {
+    "cost": 3,
+    "wait": 3,
+    "attack": 5,
+    "health": 17,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Snake",
+    "Reptile"
+   ],
+   "maps": {
+    "home": [
+     "mk"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "constrictor-coil",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -62707,8 +62760,8 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.67,
-     "health": 1.89
+     "attack": 1.25,
+     "health": 1.55
     },
     "N": 41.21,
     "N2": 296.25,
@@ -62723,16 +62776,12 @@
      },
      "cost": 3,
      "wait": 3,
-     "attack": 5,
+     "attack": 7,
      "health": 18
     },
     "baseSkills": [
      [
-      "armor",
-      2
-     ],
-     [
-      "bleed",
+      "strangle",
       1
      ]
     ],
@@ -62741,9 +62790,9 @@
     "mapNo": 13
    },
    "why": {
-    "biome": "American Alligator's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from American Alligator",
-    "faction": "from American Alligator"
+    "biome": "Burmese Python's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from Burmese Python",
+    "faction": "from Burmese Python"
    }
   },
   {
@@ -63722,8 +63771,7 @@
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
-    "volcanic-ash",
-    "fungal"
+    "volcanic-ash"
    ],
    "family": "amphibian",
    "sub": "Amphibian",
@@ -63768,7 +63816,7 @@
     "rarityStep": 1,
     "eff": {
      "attack": 1,
-     "health": 1.33
+     "health": 1.5
     },
     "N": 27.11,
     "N2": 128.21,
@@ -63784,16 +63832,16 @@
      "cost": 2,
      "wait": 1,
      "attack": 4,
-     "health": 13
+     "health": 12
     },
     "baseSkills": [
      [
-      "poisonBarbs",
-      1
-     ],
-     [
       "nocturnal",
       null
+     ],
+     [
+      "thorns",
+      1
      ]
     ],
     "map": "m11",
@@ -64531,46 +64579,13 @@
  ],
  "nonPlayer": [
   {
-   "id": "goliath-tentacle~boss",
-   "name": "Crushing Tentacle",
-   "kind": "raid-boss-unit",
-   "audience": "non-player",
-   "raid": "goliath",
-   "parts": [
-    "left"
-   ],
-   "of": "goliath-tentacle",
-   "animal": "octopus",
-   "subtype": null,
-   "statsFrom": "multipliers",
-   "mult": {
-    "attack": "+1",
-    "health": "×(1.5 + 1.5·r), r = the part's Health still standing",
-    "rarity": "epic",
-    "fresh": "bossHpBonusMax Health on a fresh raid (RaidM.bossHpBonus)"
-   },
-   "bossHpBonusMax": 55,
-   "body": {
-    "cost": 2,
-    "wait": 3,
-    "attack": 6,
-    "health": {
-     "fresh": 55,
-     "nearlyDown": 23
-    }
-   },
-   "art": {
-    "ownArt": false,
-    "uses": "art/cards/goliath-tentacle.png"
-   }
-  },
-  {
    "id": "kraken-spawnling~boss",
    "name": "Kraken Brute",
    "kind": "raid-boss-unit",
    "audience": "non-player",
    "raid": "goliath",
    "parts": [
+    "left",
     "right"
    ],
    "of": "kraken-spawnling",
@@ -64590,7 +64605,7 @@
     "attack": 5,
     "health": {
      "fresh": 55,
-     "nearlyDown": 23
+     "nearlyDown": 26
     }
    },
    "art": {

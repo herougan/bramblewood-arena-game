@@ -58,7 +58,8 @@ ok(app.includes('.concat(animalChipsHTML(d))'), '4. the card detail shows the an
 ['ui.codex-all-animals', 'ui.codex-animal-filter', 'ui.codex-animal-tip', 'ui.codex-subtype-tip', 'ui.codex-base-chip', 'ui.codex-base-tip'].concat(SUBTYPES.map(s=> 'ui.subtype-' + s))
   .forEach(k=> ok(tx.includes('"' + k + '":') && app.includes("TX('" + k + "'"), `4. TX key ${k} exists and is used`));
 ok(/sub_once\(app_src, "__ANIMAL_GROUPS__"/.test(rd('assemble_arena.py')), '4. the build inlines the animal groups');
-if(fs.existsSync(path.join(ROOT, 'index.html'))) ok(/const ANIMAL_GROUPS = \{"[A-Za-z]/.test(rd('index.html')), '4. index.html carries the animal groups');
+if(fs.existsSync(path.join(ROOT, 'index.html'))) { const pg = rd('index.html'), m = pg.match(/id="bwAppBlock" src="([^"]+)"/); // 2026-12-13 SUBFAC1b: since PERF1205d the app block is the external script index.html names (as tests/cardpow1 reads it)
+  ok(/const ANIMAL_GROUPS = \{"[A-Za-z]/.test(pg + (m ? rd(m[1]) : '')), '4. index.html carries the animal groups'); }
 
 // 5. the tutorial's copies at Level 0
 const m = app.match(/\/\/ TUTORIAL_LEVEL0_UT:BEGIN[\s\S]*?\/\/ TUTORIAL_LEVEL0_UT:END/);

@@ -5,10 +5,11 @@
 #        (uuid from the id, the next free numericId, cost / wait / levelBonus / levelSkills copied from the card `like`, a pack card of `map`)
 #   a Factions-pack card (source tier 11) or a skirmish-reward card (source kind map) placed on a list keeps its source (the faction pool, its reward);
 #   lists.<mapId>.del also takes the card out of that list only (decks: tools/skmap2/decks_2026_12_13.js).
-#   python3 tools/skmap2/apply_2026_12_13.py docs/design/skmap2/plan-<band>.json [--dry]
+#   python3 tools/skmap2/apply_2026_12_13.py docs/design/skmap2/plan-<band>.json [--dry] [--stamp '<date> (<pkg>)']
+#   2026-12-14 (SKPREM1): cards.<id>.lvlSet {L: {key: value}} adds a skill learnt at Level L (levelSkills)
 import json, sys, collections, hashlib, copy
 plan = json.load(open(sys.argv[1], encoding='utf-8')); DRY = '--dry' in sys.argv
-STAMP = '2026-12-13 (SKMAP2-CARDS, owner table 12-13)'
+STAMP = sys.argv[sys.argv.index('--stamp') + 1] if '--stamp' in sys.argv else '2026-12-13 (SKMAP2-CARDS, owner table 12-13)'  # 2026-12-14 (SKPREM1): --stamp for another package's plan
 cards = json.load(open('canonical/cards.json', encoding='utf-8')); by = {c['id']: c for c in cards}
 pools = json.load(open('canonical/map-pools.json', encoding='utf-8'))
 log = []
@@ -54,6 +55,8 @@ for cid, ch in plan.get('cards', {}).items():
         del e[k]; lvl_drop(c, k, ren.get(k))
     for k in ch.get('lvlDel', []): lvl_drop(c, k)
     for k, v in ch.get('set', {}).items(): e[k] = v
+    for L, kv in ch.get('lvlSet', {}).items():  # 2026-12-14 (SKPREM1): a skill learnt at Level L (levelSkills)
+        t = c.get('levelSkills') or {}; t.setdefault(str(L), {}).update(kv); c['levelSkills'] = t
     for k in ('rarity', 'name', 'archetypes', 'tags', 'flavor'):
         if k in ch: c[k] = ch[k]
     if ch.get('stats'): c['attack'], c['health'] = ch['stats']
@@ -77,6 +80,6 @@ for mid, ch in plan.get('lists', {}).items():
             c['creatorNote'] = (c.get('creatorNote') or '').rstrip() + f' {STAMP}: placed on the {mid} list (a pack card of that map).'
 if not DRY:
     open('canonical/cards.json', 'w').write(json.dumps(cards, indent=2, ensure_ascii=True) + '\n')
-    pools.setdefault('_changes', []).append(f"2026-12-13 (SKMAP2-CARDS): owner table 12-13, {sys.argv[1]}: " + '; '.join(f"{k} +{','.join(v.get('add', []))} -{','.join(v.get('del', []))}" for k, v in plan.get('lists', {}).items()))
+    if plan.get('lists'): pools.setdefault('_changes', []).append(f"{STAMP}: {sys.argv[1]}: " + '; '.join(f"{k} +{','.join(v.get('add', []))} -{','.join(v.get('del', []))}" for k, v in plan.get('lists', {}).items()))
     open('canonical/map-pools.json', 'w', encoding='utf-8').write(json.dumps(pools, ensure_ascii=False, indent=1) + '\n')
 print(('dry: ' if DRY else '') + f"{len(log)} cards edited / added, lists {sorted(plan.get('lists', {}))}")

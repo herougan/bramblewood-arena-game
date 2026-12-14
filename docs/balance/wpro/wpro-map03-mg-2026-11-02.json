@@ -1,0 +1,213 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-14T17:39:51.890Z",
+ "map": {
+  "id": "mg",
+  "num": 3,
+  "name": "Smugglers' Grotto"
+ },
+ "level": 1,
+ "pool": [
+  "driftwood-crab",
+  "limpet-clinger",
+  "octopus-tactician",
+  "open-ocean-hermit-crab",
+  "pincushion-urchin",
+  "raccoon-nightcrew"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mg",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:2-B-1",
+   "label": "vs 2-B-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:2-B-2",
+   "label": "vs 2-B-2 elite's deck"
+  },
+  {
+   "key": "mirror|fight:2-B-3",
+   "label": "vs 2-B-3 elite's deck"
+  },
+  {
+   "key": "mirror|fight:2-B-4",
+   "label": "vs 2-B-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:mg-c1",
+   "label": "vs mg-c1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:mg-c2",
+   "label": "vs mg-c2 skirmish's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 2-B-1's field"
+  },
+  {
+   "key": "mirror|ref:road8",
+   "label": "vs reference deck (Map 8) under 2-B-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 2-B-3's field"
+  }
+ ],
+ "steps": 25,
+ "moves": 7,
+ "games": 1962,
+ "seconds": 67,
+ "weak": [
+  {
+   "deck": {
+    "driftwood-crab": 4,
+    "limpet-clinger": 4,
+    "open-ocean-hermit-crab": 4,
+    "pincushion-urchin": 4,
+    "raccoon-nightcrew": 4
+   },
+   "score": 0.4583,
+   "ci": [
+    0.4024,
+    0.5142
+   ],
+   "vsRef": 0.2222,
+   "refWins": 0.7778,
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.4)",
+    "economy (4 resource makers)",
+    "armor x12",
+    "tide x12"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:2-B-1",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-B-2",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-B-3",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-B-4",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:mg-c1",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:mg-c2",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road8",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0417,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "2-B-BPRO-1",
+  "deck": {
+   "driftwood-crab": 2,
+   "gull-thief": 4,
+   "octopus-tactician": 4,
+   "pincushion-urchin": 4,
+   "raccoon-nightcrew": 4,
+   "rock-pool-starfish": 2
+  },
+  "score": 0.8333,
+  "ci": [
+   0.786,
+   0.8807
+  ],
+  "vsRef": 0.7361,
+  "refWins": 0.2639,
+  "labels": [
+   "big (10 copies at 1+ Lumber, average 0.7)",
+   "economy (6 resource makers)",
+   "tide x10"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:2-B-1",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:2-B-2",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:2-B-3",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:2-B-4",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:mg-c1",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:mg-c2",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road8",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.6667,
+    "n": 24
+   }
+  ]
+ }
+}

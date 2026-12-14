@@ -1,0 +1,830 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2026-12-14T00:02:47.349Z",
+ "fingerprint": "898d3a5b391d",
+ "map": {
+  "id": "mk",
+  "num": 13,
+  "name": "Mangrove Shallows"
+ },
+ "level": 1,
+ "pool": [
+  "alligator-gar",
+  "anhinga-spearbird",
+  "archerfish",
+  "banded-sea-krait",
+  "booming-bittern",
+  "cottonmouth-matriarch",
+  "driftwood-crab",
+  "electric-catfish",
+  "electric-ray",
+  "fishing-cat",
+  "giant-cave-huntsman",
+  "great-crested-grebe",
+  "grey-seal-bull",
+  "horseshoe-crab",
+  "ironclaw-fiddler",
+  "leafy-sea-dragon",
+  "mangrove-kingfisher",
+  "mangrove-manatee",
+  "mangrove-monitor",
+  "mangrove-mudskipper",
+  "mudpuppy",
+  "newt-doctor",
+  "nutria-reedcutter",
+  "old-sturgeon",
+  "proboscis-monkey",
+  "redwood-woodpecker",
+  "sawfish",
+  "swordfish-spearman",
+  "talon-archer",
+  "wolf-spider-mother",
+  "yellow-bellied-sea-snake"
+ ],
+ "poolNames": [
+  "Alligator Gar",
+  "Anhinga",
+  "Archerfish",
+  "Banded Sea Krait",
+  "Eurasian Bittern",
+  "Cottonmouth",
+  "Driftwood Crab",
+  "Electric Catfish",
+  "Electric Ray",
+  "Fishing Cat",
+  "Huntsman Spider",
+  "Great Crested Grebe",
+  "Grey Seal",
+  "Horseshoe Crab",
+  "Fiddler Crab",
+  "Leafy Sea Dragon",
+  "Kingfisher",
+  "Manatee",
+  "Water Monitor",
+  "Mudskipper",
+  "Mudpuppy",
+  "Eastern Newt",
+  "Nutria",
+  "Sturgeon",
+  "Proboscis Monkey",
+  "Pileated Woodpecker",
+  "Sawfish",
+  "Swordfish",
+  "Red-tailed Hawk",
+  "Wolf Spider",
+  "Yellow-bellied Sea Snake"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "alligator-gar",
+   "anhinga-spearbird",
+   "archerfish",
+   "banded-sea-krait",
+   "booming-bittern",
+   "driftwood-crab",
+   "electric-catfish",
+   "electric-ray",
+   "fishing-cat",
+   "horseshoe-crab",
+   "ironclaw-fiddler",
+   "leafy-sea-dragon",
+   "mangrove-kingfisher",
+   "mangrove-manatee",
+   "mangrove-monitor",
+   "mangrove-mudskipper",
+   "nutria-reedcutter",
+   "proboscis-monkey",
+   "sawfish"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 12000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:9-1",
+   "label": "vs 9-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:9-2",
+   "label": "vs 9-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:9-3",
+   "label": "vs 9-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:9-4",
+   "label": "vs 9-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:9-5",
+   "label": "vs 9-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:9-6",
+   "label": "vs 9-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:9-7",
+   "label": "vs 9-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 9-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road13",
+   "label": "vs reference deck (Map 13) under 9-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 9-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "economy",
+   "label": "economy (resource makers)",
+   "cards": [
+    "driftwood-crab",
+    "talon-archer"
+   ],
+   "need": 6
+  },
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "alligator-gar",
+    "anhinga-spearbird",
+    "archerfish",
+    "banded-sea-krait",
+    "booming-bittern",
+    "cottonmouth-matriarch",
+    "driftwood-crab",
+    "electric-catfish",
+    "electric-ray",
+    "fishing-cat",
+    "giant-cave-huntsman",
+    "great-crested-grebe",
+    "grey-seal-bull",
+    "horseshoe-crab",
+    "ironclaw-fiddler",
+    "leafy-sea-dragon",
+    "mangrove-kingfisher",
+    "mangrove-manatee",
+    "mangrove-monitor",
+    "old-sturgeon",
+    "proboscis-monkey",
+    "redwood-woodpecker",
+    "sawfish",
+    "swordfish-spearman",
+    "talon-archer",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "mangrove-mudskipper",
+    "mudpuppy",
+    "newt-doctor",
+    "nutria-reedcutter"
+   ],
+   "need": 14
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "economy",
+   "steps": 9,
+   "moves": 4,
+   "games": 3020,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "big",
+   "steps": 9,
+   "moves": 5,
+   "games": 3080,
+   "apartFromEarlier": 10
+  },
+  {
+   "focus": "swarm",
+   "steps": 10,
+   "moves": 3,
+   "games": 3100,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "open",
+   "steps": 10,
+   "moves": 4,
+   "games": 3220,
+   "apartFromEarlier": 7
+  }
+ ],
+ "apart": 6,
+ "seconds": 173,
+ "games": 13060,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (12 copies at 1+ Lumber, average 0.6)"
+   ],
+   "deck": {
+    "banded-sea-krait": 3,
+    "electric-catfish": 3,
+    "mangrove-mudskipper": 4,
+    "newt-doctor": 4,
+    "sawfish": 3,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "mangrove-mudskipper",
+     "name": "Mudskipper",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "banded-sea-krait",
+     "name": "Banded Sea Krait",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "electric-catfish",
+     "name": "Electric Catfish",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "sawfish",
+     "name": "Sawfish",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8708,
+   "ci": [
+    0.8343,
+    0.9074
+   ],
+   "avgLumber": 0.6,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 8,
+    "1": 12
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:9-1",
+     "label": "vs 9-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-2",
+     "label": "vs 9-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-3",
+     "label": "vs 9-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-4",
+     "label": "vs 9-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-5",
+     "label": "vs 9-5 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-6",
+     "label": "vs 9-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-7",
+     "label": "vs 9-7 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 9-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road13",
+     "label": "vs reference deck (Map 13) under 9-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 9-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.5)",
+    "tide x8",
+    "heal x7"
+   ],
+   "deck": {
+    "electric-catfish": 3,
+    "mangrove-kingfisher": 3,
+    "mangrove-mudskipper": 4,
+    "mudpuppy": 4,
+    "newt-doctor": 3,
+    "sawfish": 3
+   },
+   "cards": [
+    {
+     "id": "mangrove-mudskipper",
+     "name": "Mudskipper",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "mudpuppy",
+     "name": "Mudpuppy",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "electric-catfish",
+     "name": "Electric Catfish",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mangrove-kingfisher",
+     "name": "Kingfisher",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "sawfish",
+     "name": "Sawfish",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.8708,
+   "ci": [
+    0.834,
+    0.9077
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 11,
+    "1": 9
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 8
+    },
+    {
+     "f": "heal",
+     "n": 7
+    },
+    {
+     "f": "cleave",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:9-1",
+     "label": "vs 9-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-2",
+     "label": "vs 9-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-3",
+     "label": "vs 9-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-4",
+     "label": "vs 9-4 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-5",
+     "label": "vs 9-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-6",
+     "label": "vs 9-6 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-7",
+     "label": "vs 9-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 9-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road13",
+     "label": "vs reference deck (Map 13) under 9-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 9-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "economy",
+   "labels": [
+    "big (16 copies at 1+ Lumber, average 0.8)",
+    "economy (6 resource makers)",
+    "ranged x9"
+   ],
+   "deck": {
+    "driftwood-crab": 4,
+    "electric-catfish": 3,
+    "electric-ray": 4,
+    "newt-doctor": 4,
+    "talon-archer": 2,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "driftwood-crab",
+     "name": "Driftwood Crab",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "electric-ray",
+     "name": "Electric Ray",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "electric-catfish",
+     "name": "Electric Catfish",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.8375,
+   "ci": [
+    0.7923,
+    0.8827
+   ],
+   "avgLumber": 0.8,
+   "avgWait": 1,
+   "curve": {
+    "0": 4,
+    "1": 16
+   },
+   "resourceMakers": 6,
+   "families": [
+    {
+     "f": "ranged",
+     "n": 9
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:9-1",
+     "label": "vs 9-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-2",
+     "label": "vs 9-2 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-3",
+     "label": "vs 9-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-4",
+     "label": "vs 9-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-5",
+     "label": "vs 9-5 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-6",
+     "label": "vs 9-6 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-7",
+     "label": "vs 9-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 9-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road13",
+     "label": "vs reference deck (Map 13) under 9-2's field",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 9-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (15 copies at 0 Lumber)",
+    "heal x8",
+    "tide x7"
+   ],
+   "deck": {
+    "mangrove-kingfisher": 3,
+    "mangrove-monitor": 2,
+    "mangrove-mudskipper": 3,
+    "mudpuppy": 4,
+    "newt-doctor": 4,
+    "nutria-reedcutter": 4
+   },
+   "cards": [
+    {
+     "id": "mudpuppy",
+     "name": "Mudpuppy",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "nutria-reedcutter",
+     "name": "Nutria",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "mangrove-kingfisher",
+     "name": "Kingfisher",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mangrove-mudskipper",
+     "name": "Mudskipper",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "mangrove-monitor",
+     "name": "Water Monitor",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7833,
+   "ci": [
+    0.7383,
+    0.8283
+   ],
+   "avgLumber": 0.25,
+   "avgWait": 0.9,
+   "curve": {
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "heal",
+     "n": 8
+    },
+    {
+     "f": "tide",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:9-1",
+     "label": "vs 9-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-2",
+     "label": "vs 9-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-3",
+     "label": "vs 9-3 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-4",
+     "label": "vs 9-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-5",
+     "label": "vs 9-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-6",
+     "label": "vs 9-6 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:9-7",
+     "label": "vs 9-7 miniboss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 9-1's field",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road13",
+     "label": "vs reference deck (Map 13) under 9-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 9-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mk --pool alligator-gar,anhinga-spearbird,archerfish,banded-sea-krait,booming-bittern,cottonmouth-matriarch,driftwood-crab,electric-catfish,electric-ray,fishing-cat,giant-cave-huntsman,great-crested-grebe,grey-seal-bull,horseshoe-crab,ironclaw-fiddler,leafy-sea-dragon,mangrove-kingfisher,mangrove-manatee,mangrove-monitor,mangrove-mudskipper,mudpuppy,newt-doctor,nutria-reedcutter,old-sturgeon,proboscis-monkey,redwood-woodpecker,sawfish,swordfish-spearman,talon-archer,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor alligator-gar,anhinga-spearbird,archerfish,banded-sea-krait,booming-bittern,driftwood-crab,electric-catfish,electric-ray,fishing-cat,horseshoe-crab,ironclaw-fiddler,leafy-sea-dragon,mangrove-kingfisher,mangrove-manatee,mangrove-monitor,mangrove-mudskipper,nutria-reedcutter,proboscis-monkey,sawfish --anchor-min 10 --level 1 --mode map-true"
+}

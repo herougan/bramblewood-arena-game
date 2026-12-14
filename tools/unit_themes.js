@@ -102,7 +102,7 @@ const SPECIES_FAMILY = {Insect:'insect', Arachnid:'arachnid', Myriapod:'myriapod
   // 2026-10-21 (package TT): package TX's species names (bramblewood-taxonomy.js: a Cephalopod is a Mollusc; Cnidarian is now Cnidaria)
   Cephalopod:'mollusc', Cnidaria:'sea-invertebrate', Tunicate:'sea-invertebrate' /* 2026-12-06 BIOME2-C: the Salp */};
 const MAMMALS = ['Mustelid', 'Rodent', 'Canid', 'Primate', 'Bat', 'Lagomorph', 'Felid', 'Feline', 'Bovine', 'Cervid', 'Suid', 'Ursid', 'Cetacean', 'Procyonid', 'Equid', 'Xenarthran',
-  'Pinniped', 'Erinaceid', 'Herpestid', 'Megafauna', 'Hyaenid', 'Mammal'];
+  'Pinniped', 'Erinaceid', 'Herpestid', 'Megafauna', 'Hyaenid', 'Mammal', 'Marsupial' /* 2026-12-13 SUBFAC1b */];
 MAMMALS.forEach(s=> SPECIES_FAMILY[s] = 'mammal');
 // The Elemental species is a grab bag: its names say what each one is.
 const ELEMENTAL_NAME = [[/\b(fungal|puffball|morel|mushroom|spore|mycel|toadstool)/i, 'fungus'], [/\b(ent|willow|sprout|vine|treant|lasher|root|pinecone|rafflesia)\b/i, 'plant'],

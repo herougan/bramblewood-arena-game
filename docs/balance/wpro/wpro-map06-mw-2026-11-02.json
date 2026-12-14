@@ -1,0 +1,233 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-14T18:51:34.079Z",
+ "map": {
+  "id": "mw",
+  "num": 6,
+  "name": "Gatorback Swamp"
+ },
+ "level": 1,
+ "pool": [
+  "anhinga-spearbird",
+  "constrictor-coil",
+  "cottonmouth-matriarch",
+  "cypress-root-lurker",
+  "fire-ant-raft",
+  "marsh-mallow-hare",
+  "mudpuppy",
+  "muskrat-reedgatherer",
+  "nutria-reedcutter",
+  "planarian-splitter",
+  "raft-spider",
+  "swamp-alligator"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mw",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:5-1",
+   "label": "vs 5-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:5-2",
+   "label": "vs 5-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:5-3",
+   "label": "vs 5-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:5-4",
+   "label": "vs 5-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:5-5",
+   "label": "vs 5-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:5-6",
+   "label": "vs 5-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:5-7",
+   "label": "vs 5-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 5-1's field"
+  },
+  {
+   "key": "mirror|ref:road6",
+   "label": "vs reference deck (Map 6) under 5-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 5-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2280,
+ "seconds": 48,
+ "weak": [
+  {
+   "deck": {
+    "anhinga-spearbird": 4,
+    "constrictor-coil": 4,
+    "fire-ant-raft": 3,
+    "planarian-splitter": 3,
+    "raft-spider": 2,
+    "swamp-alligator": 4
+   },
+   "score": 0.1625,
+   "ci": [
+    0.1186,
+    0.2064
+   ],
+   "vsRef": 0.0833,
+   "refWins": 0.9167,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.4)",
+    "tide x9",
+    "evasion x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:5-1",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-2",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-3",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-4",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-5",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-6",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:5-7",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0417,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "6-BPRO-1",
+  "deck": {
+   "anhinga-spearbird": 4,
+   "constrictor-coil": 1,
+   "cottonmouth-matriarch": 3,
+   "mudpuppy": 4,
+   "nutria-reedcutter": 4,
+   "planarian-splitter": 4
+  },
+  "score": 0.6125,
+  "ci": [
+   0.5561,
+   0.6689
+  ],
+  "vsRef": 0.4861,
+  "refWins": 0.5139,
+  "labels": [
+   "big (12 copies at 1+ Lumber, average 0.7)",
+   "tide x8",
+   "evasion x7"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:5-1",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-2",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-3",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-4",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-5",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-6",
+    "p": 0.375,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:5-7",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road6",
+    "p": 0.2083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.5417,
+    "n": 24
+   }
+  ]
+ }
+}

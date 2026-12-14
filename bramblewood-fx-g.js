@@ -112,6 +112,9 @@ const THEME_OF = {m1:'forest', mtut:'meadow', mf:'forest', mq:'meadow', mb:'beac
   mr:'forest', m5:'savanna', my:'forest', ml:'meadow', mt:'tundra', m6:'tundra', mi:'tundra', md:'desert', mpd:'desert' /* the Pale Desert, 2026-10-18 (package PD) */, m3:'volcano', m11:'volcano', m9:'forge',
   me:'volcano', mx:'volcano', m21:'night', mo:'forest',
   m22:'frostfire', m23:'castle', m24:'castle', // 2026-10-17: the Rimefire Caldera, the Goldfeather Siege, Goldfeather Keep
+  // 2026-12-14 (package PERFCD1): the maps MAPS3 added or renamed (their MAP_SEASON rows in bramblewood-ui-world.js) fell back to forest green (the Cenote read forest)
+  mtg:'meadow', mfs:'tundra', mtp:'beach', msr:'reef', mcq:'desert', mbs:'castle', mpc:'desert', mdv:'desert', mtr:'volcano', mbc:'desert',
+  mrf:'castle', mkf:'water', mdd:'forest', msf:'water', mbk:'volcano', mfj:'tundra',
   mm:'dungeon'}; // Murgle Mayhem, the first daily dungeon (2026-10-16, was 'swamp')
 const BIOME_THEME = {forest:'forest', meadow:'meadow', beach:'beach', water:'water', reef:'reef', swamp:'swamp', cave:'cave', alpine:'alpine',
   tundra:'tundra', savanna:'savanna', ash:'volcano', forge:'forge'};

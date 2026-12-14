@@ -1,0 +1,2804 @@
+{
+ "tool": "tools/opt/deckopt.js",
+ "version": "2.4.0 (2026-10-28, BAL7: --seed-ref)",
+ "generated": "2026-12-13T20:33:49.404Z",
+ "map": {
+  "id": "mr",
+  "num": 12,
+  "name": "Redwood Giants"
+ },
+ "level": 1,
+ "settings": {
+  "mode": "map-true",
+  "seedRef": false,
+  "faction": false,
+  "rarityCap": "map",
+  "cap": "veryrare",
+  "seed": "bramble",
+  "budget": 16000,
+  "budgetFrom": "budget",
+  "method": "ga",
+  "restarts": 2,
+  "nicheRadius": 5,
+  "nicheCap": 2,
+  "neighbours": 10,
+  "patience": 3,
+  "dgmax": 16,
+  "distinctRadius": 6,
+  "distinctWindow": 0.1,
+  "ladderCore": 10,
+  "crossShare": 0.3,
+  "roadWeight": 0.25,
+  "ai": 1,
+  "owned": "plan",
+  "crossPool": "rules",
+  "submaps": true,
+  "pop": 16,
+  "children": 32,
+  "g0": 2,
+  "gmax": 32,
+  "screenCopies": 3,
+  "beeTank": false,
+  "minutes": null,
+  "workers": 2
+ },
+ "reproduce": "node tools/opt/deckopt.js --map mr --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+ "pools": {
+  "mode": "map-true",
+  "cap": "veryrare",
+  "subsOpen": [],
+  "phase1": 195,
+  "mapCards": [
+   "amber-cicada",
+   "badger-lumberjack",
+   "banana-slug",
+   "bear-cub",
+   "beaver-feller",
+   "grass-snake",
+   "green-shield-bug",
+   "grizzly-vanguard",
+   "monarch-wingblade",
+   "pine-marten",
+   "redwood-woodpecker",
+   "roosevelt-elk"
+  ],
+  "owned": [
+   "acorn-chipmunk",
+   "alligator-gar",
+   "anhinga-spearbird",
+   "ant-scout",
+   "antler-skirmisher",
+   "barkplate-beetle",
+   "barrow-leech-bat",
+   "beachcomber-sanderling",
+   "beaver-builder",
+   "beaver-lumberjack",
+   "bee-forager",
+   "bee-knight",
+   "bee-sentry",
+   "bog-behemoth",
+   "bombardier-beetle",
+   "booming-bittern",
+   "bramble-sprout",
+   "briarback-hedgehog",
+   "buck-brawler",
+   "burrow-rabbit",
+   "buzzed-chipmunk",
+   "caiman-hatchling",
+   "cave-bat-swarm",
+   "cave-flitter",
+   "cave-olm",
+   "cave-pseudoscorpion",
+   "chipmunk-cavalry",
+   "chipmunk-forager",
+   "clover-butterfly",
+   "cobalt-talon-fledgling",
+   "coffer-mimic",
+   "collector-urchin",
+   "colossal-squid",
+   "common-wasp",
+   "compost-grub",
+   "conch-crawler",
+   "conch-herald",
+   "constrictor-coil",
+   "cormorant",
+   "corpse-flower-beetle",
+   "cottonmouth-matriarch",
+   "cottontail",
+   "courier-pigeon",
+   "cricket-drummer",
+   "crimson-wing-recruit",
+   "crocodile-ambusher",
+   "crossed-eyes",
+   "cunning-vixen",
+   "cypress-root-lurker",
+   "diving-bell-spider",
+   "dormouse",
+   "driftwood-crab",
+   "duck-paddler",
+   "duckling",
+   "dung-beetle",
+   "eagle-sharpshooter",
+   "earthworm",
+   "echo-screecher",
+   "elephant-nose-fish",
+   "ember-tetra",
+   "farm-dog",
+   "fawn-scout",
+   "fen-mink",
+   "fiddler-crab-swarm",
+   "field-crow",
+   "field-mouse",
+   "fire-ant-raft",
+   "fleetfootd",
+   "forager-ant",
+   "fox-kit",
+   "fruit-bat",
+   "fulmar-spitter",
+   "fungus-gnat-cloud",
+   "gallery-orb-weaver",
+   "gannet-nestweaver",
+   "garden-snail",
+   "ghost-crayfish",
+   "giant-cave-huntsman",
+   "giant-water-bug",
+   "glow-worm",
+   "glowworm-cluster",
+   "great-crested-grebe",
+   "great-skua",
+   "greater-siren",
+   "grey-seal-bull",
+   "greyplume-fledgling",
+   "guano-beetle",
+   "gull-thief",
+   "guppy",
+   "harvest-mouse",
+   "hawk-arrowkeeper",
+   "hawthorn-shieldbug",
+   "hedgehog-scout",
+   "hedgerow-shrew",
+   "honey-bee",
+   "house-cat",
+   "jackrabbit-sprinter",
+   "jay-pilferer",
+   "kittiwake-flock",
+   "ladybird-guard",
+   "lamprey",
+   "land-tiller",
+   "limpet-clinger",
+   "lodge-engineer",
+   "lotus-frog",
+   "lucky-hopper",
+   "marsh-harrier",
+   "marsh-mallow-hare",
+   "matamata",
+   "meadow-frog",
+   "meadow-rabbit",
+   "meerkat-wayfarer",
+   "millipede-hauler",
+   "mole-cricket-megaphone",
+   "mosswing-laborer",
+   "mudflat-godwit",
+   "mudpuppy",
+   "muskrat-reedgatherer",
+   "myxozoan",
+   "nutria-reedcutter",
+   "old-snapjaw",
+   "old-sturgeon",
+   "open-ocean-hermit-crab",
+   "opossum-faker",
+   "otter-guard",
+   "otter-kit",
+   "otter-paddler",
+   "oystercatcher",
+   "parrotfish",
+   "peak-condor",
+   "peat-cutter-vole",
+   "peregrine-stooper",
+   "phoenix-mushrooms",
+   "pincushion-urchin",
+   "plague-gnat-cloud",
+   "planarian-splitter",
+   "pond-algae",
+   "pond-duck",
+   "pond-trout",
+   "puddle-skimmer",
+   "puffball-bombardier",
+   "puffin-diver",
+   "purple-sea-urchin",
+   "pyrenean-desman",
+   "quarry-mole",
+   "quillguard",
+   "rabbit-kit",
+   "raft-spider",
+   "razorbill",
+   "river-carp",
+   "riverwing-envoy",
+   "riverworks-bastion",
+   "robin-redbreast",
+   "rock-pool-starfish",
+   "rodent-king",
+   "roe-deer",
+   "rot-swollen-carcass",
+   "sea-turtle-elder",
+   "seed-cache-squirrel",
+   "shallows-fry",
+   "sheep",
+   "shell-drop-gull",
+   "silver-minnow",
+   "skylark",
+   "slow-worm",
+   "soldier-ant",
+   "spitfire-sawfly-grubs",
+   "stag-knight",
+   "stalactite-golem",
+   "star-nosed-mole",
+   "swamp-alligator",
+   "talon-archer",
+   "terrier-pup",
+   "tide-pool-crab",
+   "trident-caiman",
+   "truffle-piglet",
+   "tunnel-ant",
+   "vampire-bat",
+   "water-shrew",
+   "water-vole",
+   "wolf-spider-mother",
+   "woodcock-lookout",
+   "worker-ant"
+  ],
+  "phase2": 200,
+  "wholeSpectrum": 215,
+  "excluded": [
+   {
+    "reason": "a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 2,
+    "ids": [
+     "nectar-vintner",
+     "otter-centurion"
+    ]
+   },
+   {
+    "reason": "first obtainable after this map",
+    "n": 75,
+    "ids": [
+     "alley-cat",
+     "alpine-marmot",
+     "alpine-salamander",
+     "alpine-swift",
+     "anaconda-coil",
+     "anvil-thrush",
+     "apollo-butterfly",
+     "archerfish",
+     "baby-bat",
+     "baby-horned-capybara",
+     "balloon-archer",
+     "banded-sea-krait",
+     "bison-bulldozer",
+     "blue-ringed-octopus",
+     "bogfire-newt",
+     "box-turtle",
+     "carrion-beetle",
+     "cave-centipede",
+     "cave-cricket",
+     "chamois-leaper",
+     "cinder-gecko",
+     "cleaner-wrasse",
+     "cone-snail",
+     "crown-of-thorns-star",
+     "dam-keeper-beaver",
+     "dynamite-packrat",
+     "eagle-owl-quartermaster",
+     "electric-catfish",
+     "electric-ray",
+     "field-vole",
+     "fire-salamander",
+     "fishing-cat",
+     "garden-tiger-moth",
+     "giant-clam",
+     "great-barracuda",
+     "grotto-lobster",
+     "horseshoe-crab",
+     "ibex-rockcaller",
+     "ironclaw-fiddler",
+     "leafcutter-gardener",
+     "leopard-slug",
+     "lionfish",
+     "lions-mane-jelly",
+     "mangrove-manatee",
+     "mantis-shrimp",
+     "mayfly-dancer",
+     "moat-snapper",
+     "mosquito-cloud",
+     "mountain-hare",
+     "muskrat-lodgekeeper",
+     "newt-doctor",
+     "nightjar-drifter",
+     "paper-wasp",
+     "piranha-shoal",
+     "platypus-spur",
+     "proboscis-monkey",
+     "red-backed-salamander",
+     "red-billed-chough",
+     "river-mink",
+     "sawfish",
+     "sea-cucumber",
+     "sea-hare",
+     "signal-crayfish",
+     "sparrow-chick",
+     "springtail-hopper",
+     "subterraneaner",
+     "sunbittern-strider",
+     "swamp-rabbit",
+     "swordfish-spearman",
+     "the-gannet-queen",
+     "tidepool-trapper-crab",
+     "vampire-bat-nurse",
+     "whale-shark",
+     "whip-spider",
+     "yellow-bellied-sea-snake"
+    ]
+   }
+  ]
+ },
+ "candidates": {
+  "rules": "tools/opt/phase2-rules.json",
+  "facts": {
+   "biome": "redwood",
+   "kinBiomes": [
+    "maze-briar",
+    "meadow-forest",
+    "taiga"
+   ],
+   "terrainTypes": [
+    "Flora",
+    "Forest",
+    "Rainforest",
+    "Taiga"
+   ],
+   "mapTypes": [
+    "Bear 2",
+    "Bird 4",
+    "Forest 5",
+    "Insect 3",
+    "Mustelid 2",
+    "Ursid 2"
+   ],
+   "mapMechanics": [
+    "evasion 2",
+    "guard 5",
+    "strike-first 2",
+    "tide 2"
+   ],
+   "field": [
+    "aiGuardLethal",
+    "field",
+    "fogOdds",
+    "lumberEvery",
+    "phase:cycle",
+    "undergrowth",
+    "undergrowthAs",
+    "woods"
+   ],
+   "coreCards": 16
+  },
+  "minScore": 1,
+  "minScoreAsked": 3,
+  "qualified": 5,
+  "cut": 0,
+  "list": [
+   {
+    "id": "fox-sharpshot",
+    "name": "Fox Sharpshot",
+    "rarity": "common",
+    "obtainMap": 12,
+    "score": 2,
+    "reasons": [
+     "kin biome meadow-forest",
+     "animal group fox (like Sergeant Bramblefox)"
+    ]
+   },
+   {
+    "id": "hedge-weasel",
+    "name": "Least Weasel",
+    "rarity": "uncommon",
+    "obtainMap": 12,
+    "score": 2,
+    "reasons": [
+     "kin biome meadow-forest",
+     "type Mustelid (2 map cards)"
+    ]
+   },
+   {
+    "id": "bramble-hoglet",
+    "name": "Bramble Hoglet",
+    "rarity": "common",
+    "obtainMap": 12,
+    "score": 1,
+    "reasons": [
+     "kin biome maze-briar"
+    ]
+   },
+   {
+    "id": "gatling-hog",
+    "name": "Gatling Hog",
+    "rarity": "rare",
+    "obtainMap": 12,
+    "score": 1,
+    "reasons": [
+     "kin biome maze-briar"
+    ]
+   },
+   {
+    "id": "pigeon-peon",
+    "name": "Pigeon Peon",
+    "rarity": "common",
+    "obtainMap": 12,
+    "score": 1,
+    "reasons": [
+     "type Bird (4 map cards)"
+    ]
+   }
+  ],
+  "excluded": [
+   {
+    "reason": "a map's SPECIAL tier",
+    "n": 1,
+    "e": [
+     "thorn-shrike"
+    ]
+   },
+   {
+    "reason": "map rule: a SPECIAL-tier card, not on the map's list (PROLIST-1, owner 2026-11-22)",
+    "n": 3,
+    "e": [
+     "owl-nightwatch",
+     "raven-scout",
+     "sergeant-bramblefox"
+    ]
+   },
+   {
+    "reason": "map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 73,
+    "e": [
+     "andean-hillstar",
+     "birdlime-dauber",
+     "clap-net-trapper",
+     "cobalt-talon-honour-guard",
+     "cobalt-talon-skirmisher",
+     "crimson-wing-drumcaller"
+    ]
+   },
+   {
+    "reason": "map rule: first obtainable after this map",
+    "n": 195,
+    "e": [
+     "abyss-lantern-squid",
+     "alley-cat",
+     "alpine-marmot",
+     "alpine-salamander",
+     "alpine-swift",
+     "anaconda-coil"
+    ]
+   },
+   {
+    "reason": "map rule: not obtainable (not in the progression plan or an earlier map's cards)",
+    "n": 431,
+    "e": [
+     "abbey-goose",
+     "acacia-giraffe",
+     "acorn-pelter-squirrel",
+     "adder",
+     "adder-ambusher",
+     "alpha-howler"
+    ]
+   },
+   {
+    "reason": "map rule: over the map's rarity cap (veryrare)",
+    "n": 66,
+    "e": [
+     "ashmantle-fiend",
+     "black-dragon",
+     "blue-dragon",
+     "bumblebee-queen",
+     "caldera-wyrm",
+     "cathedral-eagle"
+    ]
+   },
+   {
+    "reason": "plan bucket materia",
+    "n": 6,
+    "e": [
+     "abyssal-ink",
+     "ember-core",
+     "iron-shard",
+     "river-pearl",
+     "strange-materia",
+     "tempering-stone"
+    ]
+   },
+   {
+    "reason": "plan bucket nest",
+    "n": 7,
+    "e": [
+     "egg-beast",
+     "egg-bird",
+     "egg-bug",
+     "egg-otter",
+     "egg-scaly",
+     "egg-water"
+    ]
+   },
+   {
+    "reason": "plan bucket smith",
+    "n": 1,
+    "e": [
+     "lava-waders"
+    ]
+   },
+   {
+    "reason": "plan bucket unsorted",
+    "n": 11,
+    "e": [
+     "chapel-tortoise",
+     "glintsnatch-magpie",
+     "glowing-gecko",
+     "hellbender",
+     "lichen-tortoise",
+     "magnet"
+    ]
+   }
+  ],
+  "belowScore": 0
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:13-1",
+   "kind": "mirror",
+   "node": "13-1",
+   "label": "vs 13-1 skirmish's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "mirror|fight:13-2",
+   "kind": "mirror",
+   "node": "13-2",
+   "label": "vs 13-2 skirmish's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "mirror|fight:13-3",
+   "kind": "mirror",
+   "node": "13-3",
+   "label": "vs 13-3 skirmish's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, lumberEvery 3, phase cycle, terrain Old Woods T1, undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "mirror|fight:13-4",
+   "kind": "mirror",
+   "node": "13-4",
+   "label": "vs 13-4 skirmish's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, field rain, phase cycle, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "mirror|fight:13-5",
+   "kind": "mirror",
+   "node": "13-5",
+   "label": "vs 13-5 elite's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "mirror|fight:13-6",
+   "kind": "mirror",
+   "node": "13-6",
+   "label": "vs 13-6 elite's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, field rain, lumberEvery 3, phase cycle, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "mirror|fight:13-7",
+   "kind": "mirror",
+   "node": "13-7",
+   "label": "vs 13-7 elite's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, field rain, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "mirror|fight:13-8",
+   "kind": "mirror",
+   "node": "13-8",
+   "label": "vs 13-8 miniboss's deck",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, field fog, fogOdds 50, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "kind": "mirror",
+   "node": "13-1",
+   "label": "vs reference starter deck under 13-1's field",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "mirror|ref:road12",
+   "kind": "mirror",
+   "node": "13-2",
+   "label": "vs reference deck (Map 12) under 13-2's field",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "kind": "mirror",
+   "node": "13-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 13-3's field",
+   "weight": 0.068,
+   "neutral": false,
+   "rules": "aiGuardLethal, lumberEvery 3, phase cycle, terrain Old Woods T1, undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "road|13-1",
+   "kind": "road",
+   "node": "13-1",
+   "label": "13-1 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "road|13-2",
+   "kind": "road",
+   "node": "13-2",
+   "label": "13-2 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "road|13-3",
+   "kind": "road",
+   "node": "13-3",
+   "label": "13-3 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, lumberEvery 3, phase cycle, terrain Old Woods T1, undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "road|13-4",
+   "kind": "road",
+   "node": "13-4",
+   "label": "13-4 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, field rain, phase cycle, terrain Old Woods T1, woods"
+  },
+  {
+   "key": "road|13-5",
+   "kind": "road",
+   "node": "13-5",
+   "label": "13-5 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "road|13-6",
+   "kind": "road",
+   "node": "13-6",
+   "label": "13-6 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, field rain, lumberEvery 3, phase cycle, terrain Old Woods T2 (Regen 1), woods"
+  },
+  {
+   "key": "road|13-7",
+   "kind": "road",
+   "node": "13-7",
+   "label": "13-7 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, field rain, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "road|13-8",
+   "kind": "road",
+   "node": "13-8",
+   "label": "13-8 as the game builds it",
+   "weight": 0.031,
+   "neutral": false,
+   "rules": "aiGuardLethal, field fog, fogOdds 50, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods"
+  },
+  {
+   "key": "neutral|fight:13-1",
+   "kind": "mirror",
+   "node": "13-1",
+   "label": "vs 13-1 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:13-2",
+   "kind": "mirror",
+   "node": "13-2",
+   "label": "vs 13-2 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:13-3",
+   "kind": "mirror",
+   "node": "13-3",
+   "label": "vs 13-3 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:13-4",
+   "kind": "mirror",
+   "node": "13-4",
+   "label": "vs 13-4 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:13-5",
+   "kind": "mirror",
+   "node": "13-5",
+   "label": "vs 13-5 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:13-6",
+   "kind": "mirror",
+   "node": "13-6",
+   "label": "vs 13-6 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:13-7",
+   "kind": "mirror",
+   "node": "13-7",
+   "label": "vs 13-7 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:13-8",
+   "kind": "mirror",
+   "node": "13-8",
+   "label": "vs 13-8 miniboss's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:starter",
+   "kind": "mirror",
+   "node": "13-1",
+   "label": "vs reference starter deck under 13-1's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:road12",
+   "kind": "mirror",
+   "node": "13-2",
+   "label": "vs reference deck (Map 12) under 13-2's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:expected",
+   "kind": "mirror",
+   "node": "13-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 13-3's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  }
+ ],
+ "throughput": {
+  "games": 35992,
+  "seconds": 505.4,
+  "gamesPerSecond": 71.2,
+  "workers": 2,
+  "sessions": 1
+ },
+ "phase1": {
+  "search": {
+   "method": "ga",
+   "games": 15352,
+   "gens": 2,
+   "restarts": 2,
+   "runs": [
+    {
+     "best": "bombardier-beetle:1,caiman-hatchling:2,cave-flitter:1,cottontail:1,cricket-drummer:1,field-crow:1,glow-worm:1,hawk-arrowkeeper:1,plague-gnat-cloud:1,river-carp:3,skylark:1,talon-archer:1,trident-caiman:1,wolf-spider-mother:3,woodcock-lookout:1",
+     "f": 0.73,
+     "gens": 1,
+     "games": 7638,
+     "top": [
+      "bombardier-beetle:1,caiman-hatchling:2,cave-flitter:1,cottontail:1,cricket-drummer:1,field-crow:1,glow-worm:1,hawk-arrowkeeper:1,plague-gnat-cloud:1,river-carp:3,skylark:1,talon-archer:1,trident-caiman:1,wolf-spider-mother:3,woodcock-lookout:1",
+      "anhinga-spearbird:1,beaver-feller:1,cave-pseudoscorpion:5,corpse-flower-beetle:1,crossed-eyes:1,fiddler-crab-swarm:5,meadow-frog:1,mosswing-laborer:1,oystercatcher:1,rock-pool-starfish:1,wolf-spider-mother:2",
+      "bee-knight:1,bog-behemoth:1,buck-brawler:1,cave-pseudoscorpion:5,cormorant:1,crossed-eyes:1,greater-siren:1,hedgehog-scout:1,jay-pilferer:2,mole-cricket-megaphone:1,monarch-wingblade:1,opossum-faker:1,shell-drop-gull:1,wolf-spider-mother:1,woodcock-lookout:1",
+      "conch-crawler:1,cricket-drummer:1,diving-bell-spider:1,field-crow:1,lotus-frog:1,otter-paddler:1,razorbill:1,river-carp:3,rock-pool-starfish:1,rodent-king:1,skylark:1,tunnel-ant:3,wolf-spider-mother:3,woodcock-lookout:1"
+     ]
+    },
+    {
+     "best": "cave-pseudoscorpion:2,crocodile-ambusher:1,fiddler-crab-swarm:1,giant-cave-huntsman:1,giant-water-bug:1,hawthorn-shieldbug:1,jay-pilferer:1,meadow-frog:1,meerkat-wayfarer:1,rabbit-kit:1,redwood-woodpecker:1,stalactite-golem:1,star-nosed-mole:5,swamp-alligator:1,talon-archer:1",
+     "f": 0.678,
+     "gens": 1,
+     "games": 7714,
+     "top": [
+      "cave-pseudoscorpion:2,crocodile-ambusher:1,fiddler-crab-swarm:1,giant-cave-huntsman:1,giant-water-bug:1,hawthorn-shieldbug:1,jay-pilferer:1,meadow-frog:1,meerkat-wayfarer:1,rabbit-kit:1,redwood-woodpecker:1,stalactite-golem:1,star-nosed-mole:5,swamp-alligator:1,talon-archer:1",
+      "bee-forager:1,bombardier-beetle:1,bramble-sprout:1,cave-olm:2,chipmunk-cavalry:1,cottontail:1,courier-pigeon:1,giant-cave-huntsman:1,lamprey:1,meadow-rabbit:1,muskrat-reedgatherer:1,purple-sea-urchin:1,river-carp:1,seed-cache-squirrel:1,soldier-ant:1,talon-archer:1,wolf-spider-mother:1,woodcock-lookout:1,worker-ant:1",
+      "beaver-feller:1,bombardier-beetle:1,cave-flitter:1,cave-olm:2,chipmunk-cavalry:1,dormouse:1,earthworm:1,fen-mink:1,gallery-orb-weaver:1,ghost-crayfish:1,grass-snake:1,ladybird-guard:1,purple-sea-urchin:1,river-carp:1,seed-cache-squirrel:1,star-nosed-mole:1,talon-archer:1,wolf-spider-mother:1,worker-ant:1",
+      "bombardier-beetle:1,chipmunk-cavalry:1,earthworm:1,fleetfootd:2,fungus-gnat-cloud:1,gallery-orb-weaver:1,ghost-crayfish:1,grass-snake:1,ladybird-guard:1,marsh-mallow-hare:1,oystercatcher:1,peregrine-stooper:1,quarry-mole:1,river-carp:1,rock-pool-starfish:1,seed-cache-squirrel:1,skylark:1,tunnel-ant:1,wolf-spider-mother:1"
+     ]
+    }
+   ]
+  },
+  "best": {
+   "name": "optimum (map cards)",
+   "deck": {
+    "bombardier-beetle": 1,
+    "caiman-hatchling": 2,
+    "cave-flitter": 1,
+    "cottontail": 1,
+    "cricket-drummer": 1,
+    "field-crow": 1,
+    "glow-worm": 1,
+    "hawk-arrowkeeper": 1,
+    "plague-gnat-cloud": 1,
+    "river-carp": 3,
+    "skylark": 1,
+    "talon-archer": 1,
+    "trident-caiman": 1,
+    "wolf-spider-mother": 3,
+    "woodcock-lookout": 1
+   },
+   "cards": [
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "caiman-hatchling",
+     "name": "Caiman Hatchling",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "bombardier-beetle",
+     "name": "Bombardier Beetle",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cave-flitter",
+     "name": "Cave Flitter",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cottontail",
+     "name": "Cottontail",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "field-crow",
+     "name": "Hooded Crow",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "glow-worm",
+     "name": "Glow-worm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hawk-arrowkeeper",
+     "name": "Hawk Arrowkeeper",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "plague-gnat-cloud",
+     "name": "Gnat",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "skylark",
+     "name": "Skylark",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 1,
+     "rarity": "veryrare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "trident-caiman",
+     "name": "Trident Caiman",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "woodcock-lookout",
+     "name": "Woodcock Lookout",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.745,
+   "ci": [
+    0.722,
+    0.768
+   ],
+   "mirror": 0.786,
+   "road": 0.623,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:13-1",
+     "label": "vs 13-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-2",
+     "label": "vs 13-2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.875,
+     "lo": 0.772,
+     "hi": 0.935,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-3",
+     "label": "vs 13-3 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.688,
+     "lo": 0.566,
+     "hi": 0.788,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-4",
+     "label": "vs 13-4 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.891,
+     "lo": 0.791,
+     "hi": 0.946,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-5",
+     "label": "vs 13-5 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.766,
+     "lo": 0.649,
+     "hi": 0.853,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-6",
+     "label": "vs 13-6 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.813,
+     "lo": 0.7,
+     "hi": 0.889,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-7",
+     "label": "vs 13-7 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.609,
+     "lo": 0.487,
+     "hi": 0.719,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-8",
+     "label": "vs 13-8 miniboss's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 13-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.781,
+     "lo": 0.666,
+     "hi": 0.865,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road12",
+     "label": "vs reference deck (Map 12) under 13-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.406,
+     "lo": 0.295,
+     "hi": 0.529,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 13-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "road|13-1",
+     "label": "13-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "road|13-2",
+     "label": "13-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.797,
+     "lo": 0.683,
+     "hi": 0.877,
+     "n": 64
+    },
+    {
+     "entry": "road|13-3",
+     "label": "13-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.5,
+     "lo": 0.381,
+     "hi": 0.619,
+     "n": 64
+    },
+    {
+     "entry": "road|13-4",
+     "label": "13-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.828,
+     "lo": 0.718,
+     "hi": 0.901,
+     "n": 64
+    },
+    {
+     "entry": "road|13-5",
+     "label": "13-5 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.438,
+     "lo": 0.323,
+     "hi": 0.559,
+     "n": 64
+    },
+    {
+     "entry": "road|13-6",
+     "label": "13-6 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.594,
+     "lo": 0.471,
+     "hi": 0.705,
+     "n": 64
+    },
+    {
+     "entry": "road|13-7",
+     "label": "13-7 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.328,
+     "lo": 0.226,
+     "hi": 0.45,
+     "n": 64
+    },
+    {
+     "entry": "road|13-8",
+     "label": "13-8 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.547,
+     "lo": 0.426,
+     "hi": 0.663,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-1",
+     "label": "vs 13-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-2",
+     "label": "vs 13-2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.875,
+     "lo": 0.772,
+     "hi": 0.935,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-3",
+     "label": "vs 13-3 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.813,
+     "lo": 0.7,
+     "hi": 0.889,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-4",
+     "label": "vs 13-4 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.844,
+     "lo": 0.736,
+     "hi": 0.913,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-5",
+     "label": "vs 13-5 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.703,
+     "lo": 0.582,
+     "hi": 0.801,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-6",
+     "label": "vs 13-6 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.75,
+     "lo": 0.632,
+     "hi": 0.84,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-7",
+     "label": "vs 13-7 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.344,
+     "lo": 0.239,
+     "hi": 0.466,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-8",
+     "label": "vs 13-8 miniboss's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 13-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.563,
+     "lo": 0.441,
+     "hi": 0.677,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road12",
+     "label": "vs reference deck (Map 12) under 13-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.313,
+     "lo": 0.212,
+     "hi": 0.434,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 13-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.688,
+     "lo": 0.566,
+     "hi": 0.788,
+     "n": 64
+    }
+   ]
+  }
+ },
+ "phase2": {
+  "search": {
+   "method": "ga",
+   "games": 8474,
+   "gens": 2,
+   "restarts": 1,
+   "runs": [
+    {
+     "best": "bombardier-beetle:1,buck-brawler:1,cave-pseudoscorpion:5,cormorant:1,farm-dog:1,hawk-arrowkeeper:1,mole-cricket-megaphone:1,pigeon-peon:3,skylark:1,talon-archer:1,wolf-spider-mother:3,woodcock-lookout:1",
+     "f": 0.889,
+     "gens": 2,
+     "games": 8474,
+     "top": [
+      "bombardier-beetle:1,buck-brawler:1,cave-pseudoscorpion:5,cormorant:1,farm-dog:1,hawk-arrowkeeper:1,mole-cricket-megaphone:1,pigeon-peon:3,skylark:1,talon-archer:1,wolf-spider-mother:3,woodcock-lookout:1",
+      "bombardier-beetle:1,caiman-hatchling:1,cave-pseudoscorpion:5,cricket-drummer:1,field-crow:1,gannet-nestweaver:1,hawk-arrowkeeper:1,meadow-frog:1,pigeon-peon:1,river-carp:3,rock-pool-starfish:1,talon-archer:1,wolf-spider-mother:2",
+      "bombardier-beetle:1,caiman-hatchling:1,cave-pseudoscorpion:5,cricket-drummer:1,diving-bell-spider:1,field-crow:1,hawk-arrowkeeper:1,peak-condor:1,river-carp:3,rock-pool-starfish:1,talon-archer:1,trident-caiman:1,wolf-spider-mother:2",
+      "bee-forager:3,booming-bittern:1,caiman-hatchling:1,cave-pseudoscorpion:5,cormorant:1,crossed-eyes:1,greater-siren:1,hedgehog-scout:1,jay-pilferer:2,mole-cricket-megaphone:1,monarch-wingblade:1,rock-pool-starfish:1,wolf-spider-mother:1"
+     ]
+    }
+   ]
+  },
+  "screenBaseline": 0.73,
+  "screened": 5,
+  "topSwaps": [
+   {
+    "card": "pigeon-peon",
+    "name": "Pigeon Peon",
+    "rarity": "common",
+    "obtainMap": 12,
+    "copies": 3,
+    "out": [
+     "plague-gnat-cloud",
+     "cottontail",
+     "caiman-hatchling"
+    ],
+    "score": 0.787,
+    "delta": 0.057,
+    "n": 32
+   },
+   {
+    "card": "bramble-hoglet",
+    "name": "Bramble Hoglet",
+    "rarity": "common",
+    "obtainMap": 12,
+    "copies": 3,
+    "out": [
+     "plague-gnat-cloud",
+     "cottontail",
+     "caiman-hatchling"
+    ],
+    "score": 0.736,
+    "delta": 0.006,
+    "n": 32
+   },
+   {
+    "card": "fox-sharpshot",
+    "name": "Fox Sharpshot",
+    "rarity": "common",
+    "obtainMap": 12,
+    "copies": 3,
+    "out": [
+     "plague-gnat-cloud",
+     "cottontail",
+     "caiman-hatchling"
+    ],
+    "score": 0.652,
+    "delta": -0.078,
+    "n": 2
+   },
+   {
+    "card": "gatling-hog",
+    "name": "Gatling Hog",
+    "rarity": "rare",
+    "obtainMap": 12,
+    "copies": 3,
+    "out": [
+     "plague-gnat-cloud",
+     "cottontail",
+     "caiman-hatchling"
+    ],
+    "score": 0.618,
+    "delta": -0.112,
+    "n": 2
+   },
+   {
+    "card": "hedge-weasel",
+    "name": "Least Weasel",
+    "rarity": "uncommon",
+    "obtainMap": 12,
+    "copies": 3,
+    "out": [
+     "plague-gnat-cloud",
+     "cottontail",
+     "caiman-hatchling"
+    ],
+    "score": 0.599,
+    "delta": -0.13,
+    "n": 2
+   }
+  ],
+  "best": {
+   "name": "optimum (map cards + candidates)",
+   "deck": {
+    "bombardier-beetle": 1,
+    "buck-brawler": 1,
+    "cave-pseudoscorpion": 5,
+    "cormorant": 1,
+    "farm-dog": 1,
+    "hawk-arrowkeeper": 1,
+    "mole-cricket-megaphone": 1,
+    "pigeon-peon": 3,
+    "skylark": 1,
+    "talon-archer": 1,
+    "wolf-spider-mother": 3,
+    "woodcock-lookout": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "pigeon-peon",
+     "name": "Pigeon Peon",
+     "copies": 3,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "bombardier-beetle",
+     "name": "Bombardier Beetle",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "buck-brawler",
+     "name": "Buck Brawler",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "farm-dog",
+     "name": "Farm Dog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hawk-arrowkeeper",
+     "name": "Hawk Arrowkeeper",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "mole-cricket-megaphone",
+     "name": "Mole Cricket Megaphone",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "skylark",
+     "name": "Skylark",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 1,
+     "rarity": "veryrare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "woodcock-lookout",
+     "name": "Woodcock Lookout",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.889,
+   "ci": [
+    0.873,
+    0.906
+   ],
+   "mirror": 0.911,
+   "road": 0.826,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:13-1",
+     "label": "vs 13-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-2",
+     "label": "vs 13-2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-3",
+     "label": "vs 13-3 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-4",
+     "label": "vs 13-4 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-5",
+     "label": "vs 13-5 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-6",
+     "label": "vs 13-6 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-7",
+     "label": "vs 13-7 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.734,
+     "lo": 0.615,
+     "hi": 0.827,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:13-8",
+     "label": "vs 13-8 miniboss's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 13-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road12",
+     "label": "vs reference deck (Map 12) under 13-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.609,
+     "lo": 0.487,
+     "hi": 0.719,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 13-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "road|13-1",
+     "label": "13-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "road|13-2",
+     "label": "13-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "road|13-3",
+     "label": "13-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.797,
+     "lo": 0.683,
+     "hi": 0.877,
+     "n": 64
+    },
+    {
+     "entry": "road|13-4",
+     "label": "13-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.938,
+     "lo": 0.85,
+     "hi": 0.975,
+     "n": 64
+    },
+    {
+     "entry": "road|13-5",
+     "label": "13-5 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.797,
+     "lo": 0.683,
+     "hi": 0.877,
+     "n": 64
+    },
+    {
+     "entry": "road|13-6",
+     "label": "13-6 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.875,
+     "lo": 0.772,
+     "hi": 0.935,
+     "n": 64
+    },
+    {
+     "entry": "road|13-7",
+     "label": "13-7 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.531,
+     "lo": 0.411,
+     "hi": 0.648,
+     "n": 64
+    },
+    {
+     "entry": "road|13-8",
+     "label": "13-8 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.75,
+     "lo": 0.632,
+     "hi": 0.84,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-1",
+     "label": "vs 13-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-2",
+     "label": "vs 13-2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-3",
+     "label": "vs 13-3 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-4",
+     "label": "vs 13-4 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-5",
+     "label": "vs 13-5 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.969,
+     "lo": 0.893,
+     "hi": 0.991,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-6",
+     "label": "vs 13-6 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-7",
+     "label": "vs 13-7 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.859,
+     "lo": 0.754,
+     "hi": 0.924,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:13-8",
+     "label": "vs 13-8 miniboss's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 13-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.938,
+     "lo": 0.85,
+     "hi": 0.975,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road12",
+     "label": "vs reference deck (Map 12) under 13-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.641,
+     "lo": 0.518,
+     "hi": 0.747,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 13-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.891,
+     "lo": 0.791,
+     "hi": 0.946,
+     "n": 64
+    }
+   ]
+  },
+  "gainOverPhase1": 0.144
+ },
+ "optimum": "phase2",
+ "optima": [
+  {
+   "i": 0,
+   "deck": {
+    "bombardier-beetle": 1,
+    "buck-brawler": 1,
+    "cave-pseudoscorpion": 5,
+    "cormorant": 1,
+    "farm-dog": 1,
+    "hawk-arrowkeeper": 1,
+    "mole-cricket-megaphone": 1,
+    "pigeon-peon": 3,
+    "skylark": 1,
+    "talon-archer": 1,
+    "wolf-spider-mother": 3,
+    "woodcock-lookout": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "pigeon-peon",
+     "name": "Pigeon Peon",
+     "copies": 3,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "bombardier-beetle",
+     "name": "Bombardier Beetle",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "buck-brawler",
+     "name": "Buck Brawler",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "farm-dog",
+     "name": "Farm Dog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hawk-arrowkeeper",
+     "name": "Hawk Arrowkeeper",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "mole-cricket-megaphone",
+     "name": "Mole Cricket Megaphone",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "skylark",
+     "name": "Skylark",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 1,
+     "rarity": "veryrare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "woodcock-lookout",
+     "name": "Woodcock Lookout",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.889,
+   "ci": [
+    0.873,
+    0.906
+   ],
+   "copiesApartFromOptimum": 0
+  },
+  {
+   "i": 1,
+   "deck": {
+    "bombardier-beetle": 1,
+    "caiman-hatchling": 1,
+    "cave-pseudoscorpion": 5,
+    "cricket-drummer": 1,
+    "field-crow": 1,
+    "gannet-nestweaver": 1,
+    "hawk-arrowkeeper": 1,
+    "meadow-frog": 1,
+    "pigeon-peon": 1,
+    "river-carp": 3,
+    "rock-pool-starfish": 1,
+    "talon-archer": 1,
+    "wolf-spider-mother": 2
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 2,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "bombardier-beetle",
+     "name": "Bombardier Beetle",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "caiman-hatchling",
+     "name": "Caiman Hatchling",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "field-crow",
+     "name": "Hooded Crow",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "gannet-nestweaver",
+     "name": "Northern Gannet",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hawk-arrowkeeper",
+     "name": "Hawk Arrowkeeper",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "meadow-frog",
+     "name": "Meadow Frog",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "pigeon-peon",
+     "name": "Pigeon Peon",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": false,
+     "outOfMap": true
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 1,
+     "rarity": "veryrare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.865,
+   "ci": [
+    0.847,
+    0.883
+   ],
+   "copiesApartFromOptimum": 9
+  },
+  {
+   "i": 2,
+   "deck": {
+    "bee-forager": 3,
+    "booming-bittern": 1,
+    "caiman-hatchling": 1,
+    "cave-pseudoscorpion": 5,
+    "cormorant": 1,
+    "crossed-eyes": 1,
+    "greater-siren": 1,
+    "hedgehog-scout": 1,
+    "jay-pilferer": 2,
+    "mole-cricket-megaphone": 1,
+    "monarch-wingblade": 1,
+    "rock-pool-starfish": 1,
+    "wolf-spider-mother": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 3,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "jay-pilferer",
+     "name": "Eurasian Jay",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "booming-bittern",
+     "name": "Eurasian Bittern",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "caiman-hatchling",
+     "name": "Caiman Hatchling",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "cormorant",
+     "name": "Cormorant",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "crossed-eyes",
+     "name": "Rock Pigeon",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "greater-siren",
+     "name": "Greater Siren",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "mole-cricket-megaphone",
+     "name": "Mole Cricket Megaphone",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "monarch-wingblade",
+     "name": "Monarch Butterfly",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "rock-pool-starfish",
+     "name": "Common Starfish",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.804,
+   "ci": [
+    0.784,
+    0.825
+   ],
+   "copiesApartFromOptimum": 12
+  }
+ ],
+ "optimaH2H": [
+  [
+   null,
+   {
+    "p": 0.602,
+    "elo": 72,
+    "n": 128
+   },
+   {
+    "p": 0.648,
+    "elo": 106,
+    "n": 128
+   }
+  ],
+  [
+   {
+    "p": 0.398,
+    "elo": -72,
+    "n": 128
+   },
+   null,
+   {
+    "p": 0.602,
+    "elo": 72,
+    "n": 128
+   }
+  ],
+  [
+   {
+    "p": 0.352,
+    "elo": -106,
+    "n": 128
+   },
+   {
+    "p": 0.398,
+    "elo": -72,
+    "n": 128
+   },
+   null
+  ]
+ ],
+ "optimaConsidered": 12,
+ "ladder": null,
+ "road": [
+  {
+   "node": "13-1",
+   "kind": "skirmish",
+   "target": 0.9,
+   "optimum": 1,
+   "ci": [
+    0.943,
+    1
+   ],
+   "n": 64
+  },
+  {
+   "node": "13-2",
+   "kind": "skirmish",
+   "target": 0.85,
+   "optimum": 0.922,
+   "ci": [
+    0.83,
+    0.966
+   ],
+   "n": 64
+  },
+  {
+   "node": "13-3",
+   "kind": "skirmish",
+   "target": 0.8,
+   "optimum": 0.797,
+   "ci": [
+    0.683,
+    0.877
+   ],
+   "n": 64
+  },
+  {
+   "node": "13-4",
+   "kind": "skirmish",
+   "target": 0.75,
+   "optimum": 0.938,
+   "ci": [
+    0.85,
+    0.975
+   ],
+   "n": 64
+  },
+  {
+   "node": "13-5",
+   "kind": "elite",
+   "target": 0.7,
+   "optimum": 0.797,
+   "ci": [
+    0.683,
+    0.877
+   ],
+   "n": 64
+  },
+  {
+   "node": "13-6",
+   "kind": "elite",
+   "target": 0.65,
+   "optimum": 0.875,
+   "ci": [
+    0.772,
+    0.935
+   ],
+   "n": 64
+  },
+  {
+   "node": "13-7",
+   "kind": "elite",
+   "target": 0.6,
+   "optimum": 0.531,
+   "ci": [
+    0.411,
+    0.648
+   ],
+   "n": 64
+  },
+  {
+   "node": "13-8",
+   "kind": "miniboss",
+   "target": 0.4,
+   "optimum": 0.75,
+   "ci": [
+    0.632,
+    0.84
+   ],
+   "n": 64
+  }
+ ],
+ "fieldImpact": [
+  {
+   "opponent": "fight:13-1",
+   "node": "13-1",
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs fernThicket, woods",
+   "withField": 0.969,
+   "noField": 1,
+   "delta": -0.031,
+   "ci": [
+    -0.074,
+    0.011
+   ]
+  },
+  {
+   "opponent": "fight:13-2",
+   "node": "13-2",
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T1, woods",
+   "withField": 0.922,
+   "noField": 0.922,
+   "delta": 0,
+   "ci": [
+    -0.093,
+    0.093
+   ]
+  },
+  {
+   "opponent": "fight:13-3",
+   "node": "13-3",
+   "rules": "aiGuardLethal, lumberEvery 3, phase cycle, terrain Old Woods T1, undergrowth, undergrowthAs fernThicket, woods",
+   "withField": 0.953,
+   "noField": 1,
+   "delta": -0.047,
+   "ci": [
+    -0.099,
+    0.005
+   ]
+  },
+  {
+   "opponent": "fight:13-4",
+   "node": "13-4",
+   "rules": "aiGuardLethal, field rain, phase cycle, terrain Old Woods T1, woods",
+   "withField": 0.984,
+   "noField": 0.984,
+   "delta": 0,
+   "ci": [
+    -0.043,
+    0.043
+   ]
+  },
+  {
+   "opponent": "fight:13-5",
+   "node": "13-5",
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods",
+   "withField": 0.922,
+   "noField": 0.969,
+   "delta": -0.047,
+   "ci": [
+    -0.125,
+    0.031
+   ]
+  },
+  {
+   "opponent": "fight:13-6",
+   "node": "13-6",
+   "rules": "aiGuardLethal, field rain, lumberEvery 3, phase cycle, terrain Old Woods T2 (Regen 1), woods",
+   "withField": 0.969,
+   "noField": 0.984,
+   "delta": -0.016,
+   "ci": [
+    -0.068,
+    0.037
+   ]
+  },
+  {
+   "opponent": "fight:13-7",
+   "node": "13-7",
+   "rules": "aiGuardLethal, field rain, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods",
+   "withField": 0.734,
+   "noField": 0.859,
+   "delta": -0.125,
+   "ci": [
+    -0.263,
+    0.013
+   ]
+  },
+  {
+   "opponent": "fight:13-8",
+   "node": "13-8",
+   "rules": "aiGuardLethal, field fog, fogOdds 50, phase cycle, terrain Old Woods T2 (Regen 1), undergrowth, undergrowthAs fernThicket, woods",
+   "withField": 0.984,
+   "noField": 1,
+   "delta": -0.016,
+   "ci": [
+    -0.046,
+    0.015
+   ]
+  },
+  {
+   "opponent": "ref:starter",
+   "node": "13-1",
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs fernThicket, woods",
+   "withField": 0.969,
+   "noField": 0.938,
+   "delta": 0.031,
+   "ci": [
+    -0.042,
+    0.104
+   ]
+  },
+  {
+   "opponent": "ref:road12",
+   "node": "13-2",
+   "rules": "aiGuardLethal, field fog, phase cycle, terrain Old Woods T1, woods",
+   "withField": 0.609,
+   "noField": 0.641,
+   "delta": -0.031,
+   "ci": [
+    -0.199,
+    0.136
+   ]
+  },
+  {
+   "opponent": "ref:expected",
+   "node": "13-3",
+   "rules": "aiGuardLethal, lumberEvery 3, phase cycle, terrain Old Woods T1, undergrowth, undergrowthAs fernThicket, woods",
+   "withField": 1,
+   "noField": 0.891,
+   "delta": 0.109,
+   "ci": [
+    0.033,
+    0.186
+   ]
+  }
+ ],
+ "gap": [
+  {
+   "opponent": "fight:13-1",
+   "label": "13-1 skirmish's deck",
+   "kind": "skirmish",
+   "node": "13-1",
+   "target": 0.9,
+   "h2h": 0.969,
+   "h2hCI": [
+    0.893,
+    0.991
+   ],
+   "elo": 597,
+   "eloCI": [
+    369,
+    824
+   ],
+   "n": 64,
+   "asPlayer": 0.26,
+   "optimumSame": 0.884,
+   "pointsBelow": 62.3,
+   "pointsCI": 3.9
+  },
+  {
+   "opponent": "fight:13-2",
+   "label": "13-2 skirmish's deck",
+   "kind": "skirmish",
+   "node": "13-2",
+   "target": 0.85,
+   "h2h": 0.922,
+   "h2hCI": [
+    0.83,
+    0.966
+   ],
+   "elo": 429,
+   "eloCI": [
+    275,
+    582
+   ],
+   "n": 64,
+   "asPlayer": 0.63,
+   "optimumSame": 0.887,
+   "pointsBelow": 25.7,
+   "pointsCI": 3.9
+  },
+  {
+   "opponent": "fight:13-3",
+   "label": "13-3 skirmish's deck",
+   "kind": "skirmish",
+   "node": "13-3",
+   "target": 0.8,
+   "h2h": 0.953,
+   "h2hCI": [
+    0.871,
+    0.984
+   ],
+   "elo": 523,
+   "eloCI": [
+    332,
+    715
+   ],
+   "n": 64,
+   "asPlayer": 0.423,
+   "optimumSame": 0.885,
+   "pointsBelow": 46.2,
+   "pointsCI": 4.2
+  },
+  {
+   "opponent": "fight:13-4",
+   "label": "13-4 skirmish's deck",
+   "kind": "skirmish",
+   "node": "13-4",
+   "target": 0.75,
+   "h2h": 0.984,
+   "h2hCI": [
+    0.917,
+    0.997
+   ],
+   "elo": 720,
+   "eloCI": [
+    417,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.314,
+   "optimumSame": 0.882,
+   "pointsBelow": 56.9,
+   "pointsCI": 4
+  },
+  {
+   "opponent": "fight:13-5",
+   "label": "13-5 elite's deck",
+   "kind": "elite",
+   "node": "13-5",
+   "target": 0.7,
+   "h2h": 0.922,
+   "h2hCI": [
+    0.83,
+    0.966
+   ],
+   "elo": 429,
+   "eloCI": [
+    275,
+    582
+   ],
+   "n": 64,
+   "asPlayer": 0.384,
+   "optimumSame": 0.887,
+   "pointsBelow": 50.3,
+   "pointsCI": 4
+  },
+  {
+   "opponent": "fight:13-6",
+   "label": "13-6 elite's deck",
+   "kind": "elite",
+   "node": "13-6",
+   "target": 0.65,
+   "h2h": 0.969,
+   "h2hCI": [
+    0.893,
+    0.991
+   ],
+   "elo": 597,
+   "eloCI": [
+    369,
+    824
+   ],
+   "n": 64,
+   "asPlayer": 0.436,
+   "optimumSame": 0.884,
+   "pointsBelow": 44.7,
+   "pointsCI": 4.1
+  },
+  {
+   "opponent": "fight:13-7",
+   "label": "13-7 elite's deck",
+   "kind": "elite",
+   "node": "13-7",
+   "target": 0.6,
+   "h2h": 0.734,
+   "h2hCI": [
+    0.615,
+    0.827
+   ],
+   "elo": 177,
+   "eloCI": [
+    81,
+    272
+   ],
+   "n": 64,
+   "asPlayer": 0.727,
+   "optimumSame": 0.901,
+   "pointsBelow": 17.4,
+   "pointsCI": 3.4
+  },
+  {
+   "opponent": "fight:13-8",
+   "label": "13-8 miniboss's deck",
+   "kind": "miniboss",
+   "node": "13-8",
+   "target": 0.4,
+   "h2h": 0.984,
+   "h2hCI": [
+    0.917,
+    0.997
+   ],
+   "elo": 720,
+   "eloCI": [
+    417,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.21,
+   "optimumSame": 0.882,
+   "pointsBelow": 67.2,
+   "pointsCI": 3.9
+  },
+  {
+   "opponent": "ref:starter",
+   "label": "reference starter deck under 13-1's field",
+   "kind": "reference",
+   "node": "13-1",
+   "target": null,
+   "h2h": 0.969,
+   "h2hCI": [
+    0.893,
+    0.991
+   ],
+   "elo": 597,
+   "eloCI": [
+    369,
+    824
+   ],
+   "n": 64,
+   "asPlayer": 0.374,
+   "optimumSame": 0.884,
+   "pointsBelow": 51,
+   "pointsCI": 4.1
+  },
+  {
+   "opponent": "ref:road12",
+   "label": "reference deck (Map 12) under 13-2's field",
+   "kind": "reference",
+   "node": "13-2",
+   "target": null,
+   "h2h": 0.609,
+   "h2hCI": [
+    0.487,
+    0.719
+   ],
+   "elo": 77,
+   "eloCI": [
+    -9,
+    164
+   ],
+   "n": 64,
+   "asPlayer": 0.894,
+   "optimumSame": 0.91,
+   "pointsBelow": 1.6,
+   "pointsCI": 2.8
+  },
+  {
+   "opponent": "ref:expected",
+   "label": "expected player deck (expectedPlayerDeck) under 13-3's field",
+   "kind": "reference",
+   "node": "13-3",
+   "target": null,
+   "h2h": 1,
+   "h2hCI": [
+    0.943,
+    1
+   ],
+   "elo": 842,
+   "eloCI": [
+    489,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.288,
+   "optimumSame": 0.881,
+   "pointsBelow": 59.3,
+   "pointsCI": 3.8
+  }
+ ]
+}

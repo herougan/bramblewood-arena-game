@@ -658,7 +658,7 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Glade",
+     "mapName": "Briar Garden",
      "era": "0-20",
      "look": "engraved line pattern",
      "exists": "holo-etched",
@@ -1362,7 +1362,7 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Glade",
+     "mapName": "Briar Garden",
      "era": "0-20",
      "look": "brambles with red berries",
      "exists": "art/boardframes/thorn.png",
@@ -1535,7 +1535,7 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Glade",
+     "mapName": "Briar Garden",
      "era": "0-20",
      "look": "Briar Glade shot 2",
      "exists": "art/battlefields/mh-2.png",
@@ -2652,7 +2652,7 @@
       "detail": "reach Rating 1600"
      },
      "map": 10,
-     "mapName": "The Briar Glade",
+     "mapName": "Briar Garden",
      "era": "0-20",
      "look": "title chip",
      "exists": "AVATAR_TITLES",
@@ -3481,7 +3481,7 @@
       "detail": "reach Sapling rank"
      },
      "map": 10,
-     "mapName": "The Briar Glade",
+     "mapName": "Briar Garden",
      "era": "0-20",
      "look": "rabbit with star eyes",
      "exists": "",
@@ -4183,7 +4183,7 @@
       "detail": ""
      },
      "map": 10,
-     "mapName": "The Briar Glade",
+     "mapName": "Briar Garden",
      "era": "0-20",
      "look": "flowers under a glassy panel",
      "exists": "",

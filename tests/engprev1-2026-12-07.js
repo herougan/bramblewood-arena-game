@@ -6,6 +6,8 @@
 //   node tests/engprev1-2026-12-07.js --no-page  unit cases only
 // Reads: bramblewood-engine.js, canonical/cards.json, bramblewood-budget.js, arena_app.js, index.html, docs/CHANGELOG.md, tests/run-all.sh
 'use strict';
+// 2026-12-14 (SKPREM1): the Backstab example is the Great Horned Owl and the Fork example the test card Swipe (the Aye-aye Prowler forages now, the Giant Pacific Octopus
+// lost Fork: Fork premieres on Map 16, the octopus is a Map 14 card)
 const fs = require('fs'), path = require('path'), http = require('http');
 const H = require('./lib/harness.js');
 const ROOT = H.ROOT, E = H.Engine, defs = H.loadCardDefs();
@@ -41,9 +43,9 @@ const spots = res=> res ? res.targets.map(t=> t.kind === 'card' ? t.slot + ':' +
   ok(r2 && r2.reason === 'taunt' && keys(r2) === String(b.uidAt(2, 1)), 'taunt: it draws a swing that was going to the bramble too');
   ok(r3 && r3.reason === 'castle', 'taunt reaches one column only: two columns away the swing goes to the bramble (' + (r3 && r3.reason) + ')'); }
 { const b = board([], [{id: 'acorn-chipmunk', slot: -1}]);
-  const r = b.eng.swingTargets(b.players, 1, 1, 'aye-aye-prowler');
+  const r = b.eng.swingTargets(b.players, 1, 1, 'great-horned-owl');
   ok(r && r.reason === 'backstab' && keys(r) === String(b.uidAt(2, -1)), 'backstab: nothing across, it strikes the nearest unit, never the bramble (' + JSON.stringify(r) + ')');
-  const e = board([], []), r2 = e.eng.swingTargets(e.players, 1, 0, 'aye-aye-prowler');
+  const e = board([], []), r2 = e.eng.swingTargets(e.players, 1, 0, 'great-horned-owl');
   ok(r2 && r2.reason === 'backstab' && r2.targets.length === 0, 'backstab with no enemy unit: it holds its swing (no target)'); }
 { const b = board([], [{id: 'acorn-chipmunk', slot: 0}, {id: 'sheep', slot: 1}]);
   const r = b.eng.swingTargets(b.players, 1, 0, 'fawn-scout');
@@ -78,14 +80,14 @@ const spots = res=> res ? res.targets.map(t=> t.kind === 'card' ? t.slot + ':' +
 // ---- 2. read-only: no draw from the fight's RNG, no event, the board unchanged
 { const b = board([{id: 'acorn-chipmunk', slot: 0, tipsy: 1}], [{id: 'acorn-chipmunk', slot: -1}, {id: 'sheep', slot: 1}, {id: 'acorn-chipmunk', slot: 0}]);
   const snap = JSON.stringify(b.players), d0 = b.draws();
-  ['acorn-chipmunk', 'aye-aye-prowler', 'mist-net-otter', 'swordfish-spearman', 'village-miller', 'tidepool-trapper-crab', 'kraken-spawnling', 'fawn-scout'].forEach(id=> b.eng.swingTargets(b.players, 1, 2, id));
+  ['acorn-chipmunk', 'great-horned-owl', 'mist-net-otter', 'swordfish-spearman', 'village-miller', 'tidepool-trapper-crab', 'test-skill-swipe', 'fawn-scout'].forEach(id=> b.eng.swingTargets(b.players, 1, 2, id));
   b.eng.swingTargets(b.players, 1, 0);
   ok(b.draws() === d0, 'swingTargets draws nothing from the fight\'s RNG (' + (b.draws() - d0) + ' draws)');
   ok(JSON.stringify(b.players) === snap, 'swingTargets leaves the board as it was'); }
 // a diver about to strike (Dive's branch) and a Fork unit on the board: the preview neither lands the diver nor moves the Fork swing counter
-{ const A = [{id: 'acorn-chipmunk', slot: -1, diveAloft: -1, diveMode: 'fly'}, {id: 'kraken-spawnling', slot: 1}], B = [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}];
+{ const A = [{id: 'acorn-chipmunk', slot: -1, diveAloft: -1, diveMode: 'fly'}, {id: 'test-skill-swipe', slot: 1}], B = [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}];
   const x = board(A, B, 77), y = board(A, B, 77), snap = JSON.stringify(x.players), d0 = x.draws();
-  const dv = x.eng.swingTargets(x.players, 1, -1), fk = x.eng.swingTargets(x.players, 1, 1); x.eng.swingTargets(x.players, 1, 2, 'kraken-spawnling');
+  const dv = x.eng.swingTargets(x.players, 1, -1), fk = x.eng.swingTargets(x.players, 1, 1); x.eng.swingTargets(x.players, 1, 2, 'test-skill-swipe');
   ok(dv && dv.reason === 'dive' && fk && fk.reason === 'fork', 'the diver previews as dive, the Fork unit as fork (' + (dv && dv.reason) + ', ' + (fk && fk.reason) + ')');
   ok(JSON.stringify(x.players) === snap && x.draws() === d0, 'the diver is still aloft and nothing was drawn');
   const ids = bb=>{ const ev = []; bb.eng.resolveCombat(bb.players, H.sideOf, {}, ev, 2); return ev.filter(e=> e.type === 'forkSwing').map(e=> e.swing).join(','); };
@@ -97,14 +99,14 @@ const CASES = [
   ['across', [{id: 'acorn-chipmunk', slot: 0}], [{id: 'antler-skirmisher', slot: 0}]],
   ['castle', [{id: 'acorn-chipmunk', slot: 1}], [{id: 'antler-skirmisher', slot: 0}]],
   ['taunt', [{id: 'acorn-chipmunk', slot: 0}], [{id: 'antler-skirmisher', slot: 0}, {id: 'sheep', slot: 1, hp: 30, maxHp: 30}]],
-  ['backstab', [{id: 'aye-aye-prowler', slot: 1}], [{id: 'antler-skirmisher', slot: -1}]],
+  ['backstab', [{id: 'great-horned-owl', slot: 1}], [{id: 'antler-skirmisher', slot: -1}]],
   ['stealth', [{id: 'fawn-scout', slot: 0}], [{id: 'antler-skirmisher', slot: 0}]],
   ['trident', [{id: 'swordfish-spearman', slot: 0}], [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}]],
   ['reach', [{id: 'mist-net-otter', slot: 0}], [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 1}]],
   ['tipsy', [{id: 'acorn-chipmunk', slot: 0, tipsy: 2}], [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}]],
   ['claws', [{id: 'tidepool-trapper-crab', slot: 0}], [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 1}]],
   ['pitchfork', [{id: 'village-miller', slot: 0}], [{id: 'antler-skirmisher', slot: -2}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 2}]],
-  ['fork', [{id: 'kraken-spawnling', slot: 0}], [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}]],
+  ['fork', [{id: 'test-skill-swipe', slot: 0}], [{id: 'antler-skirmisher', slot: -1}, {id: 'antler-skirmisher', slot: 0}, {id: 'antler-skirmisher', slot: 1}]],
 ];
 CASES.forEach(([name, A, B])=>{
   const seen = new Set(); let bad = null, reason = null, landed = null;

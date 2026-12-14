@@ -1,0 +1,307 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-13T22:06:40.629Z",
+ "map": {
+  "id": "ml",
+  "num": 16,
+  "name": "The Long Grass"
+ },
+ "level": 1,
+ "pool": [
+  "border-collie",
+  "burrowing-owl",
+  "cataphract-destrier",
+  "elderhorn-monarch",
+  "feral-tomcat",
+  "field-vole",
+  "fox-warchief",
+  "gale-swift",
+  "grass-tick",
+  "grass-viper",
+  "mallard-marauder",
+  "plains-zebra",
+  "pronghorn-racer",
+  "quarry-mole",
+  "tsetse-drainer",
+  "warhorse-charger"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|ml",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:15-1",
+   "label": "vs 15-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:15-2",
+   "label": "vs 15-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:15-3",
+   "label": "vs 15-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:15-4",
+   "label": "vs 15-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:15-5",
+   "label": "vs 15-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:15-6",
+   "label": "vs 15-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:15-7",
+   "label": "vs 15-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 15-1's field"
+  },
+  {
+   "key": "mirror|ref:road16",
+   "label": "vs reference deck (Map 16) under 15-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 1,
+ "games": 2300,
+ "seconds": 34,
+ "weak": [
+  {
+   "deck": {
+    "cataphract-destrier": 4,
+    "elderhorn-monarch": 4,
+    "fox-warchief": 4,
+    "grass-tick": 4,
+    "pronghorn-racer": 4
+   },
+   "score": 0.0667,
+   "ci": [
+    0.0396,
+    0.0937
+   ],
+   "vsRef": 0.0278,
+   "refWins": 0.9722,
+   "labels": [
+    "big (8 copies at 3+ Lumber, average 2.0)",
+    "strike-first x8",
+    "cleave x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:15-1",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-2",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-3",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-4",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-5",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road16",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "border-collie": 1,
+    "elderhorn-monarch": 4,
+    "fox-warchief": 4,
+    "grass-tick": 4,
+    "quarry-mole": 4,
+    "tsetse-drainer": 3
+   },
+   "score": 0.1667,
+   "ci": [
+    0.1272,
+    0.2062
+   ],
+   "vsRef": 0.0694,
+   "refWins": 0.9306,
+   "labels": [
+    "big (4 copies at 3+ Lumber, average 1.4)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:15-1",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-2",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-3",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-4",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-5",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-6",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road16",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0417,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "16-BPRO-1",
+  "deck": {
+   "bramblewood-lynx": 3,
+   "dust-hyena": 3,
+   "fawn-scout": 3,
+   "hoopoe-herald": 4,
+   "plains-zebra": 4,
+   "village-miller": 3
+  },
+  "score": 0.8875,
+  "ci": [
+   0.8518,
+   0.9232
+  ],
+  "vsRef": 0.8611,
+  "refWins": 0.1389,
+  "labels": [
+   "swarm (17 copies at 0 Lumber)",
+   "evasion x10"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:15-1",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:15-2",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:15-3",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:15-4",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:15-5",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:15-6",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:15-7",
+    "p": 0.5833,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 1,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road16",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.9583,
+    "n": 24
+   }
+  ]
+ }
+}

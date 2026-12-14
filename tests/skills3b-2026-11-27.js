@@ -113,7 +113,7 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   // 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a (Maps 21-40 forms) puts the first form on Fumarole Ibex (Map 27); no other card carries one
   // 2026-12-05 (TESTFIX29): SKDIST2-1's Maps 21-40 plan (plan21to40, applied by SKDIST3) moves ⬆️ Rend off Fumarole Ibex (Pounce + Mountain Climber) onto
   // Grindstone Boar (⬆️ Rend + Crack) and Obsidian Scorpion (Venomous + ⬆️ Rend); no other card carries a form; was Fumarole Ibex alone
-  ok(cards.filter(has).map(c=> c.id).sort().join() === 'grindstone-boar,obsidian-scorpion', '2. the cards with a ⬆️ / 💀 form: Grindstone Boar and Obsidian Scorpion (SKDIST2-1; SKILLVAR1-1 a put the first on Fumarole Ibex) ' + cards.filter(has).map(c=> c.id).join()); void pools; }
+  ok(cards.filter(has).map(c=> c.id).sort().join() === '' /* 2026-12-14 (SKPREM1): Rend is on no row of the owner's Maps 0-40 table; the Grindstone Boar charges (Bulldoze), the Obsidian Scorpion pierces (decision SKPREM1-1) */, '2. no card carries a ⬆️ / 💀 form now (SKPREM1; was Grindstone Boar and Obsidian Scorpion) ' + cards.filter(has).map(c=> c.id).join()); void pools; }
 
 // ================= 3. Wet yes / no, water vs Burn, fire vs Wet, dry weather, the shock chain (SKILLS3-7) =================
 { const {e, P} = mk(); const t = put(e, P, 2, 's3-dummy', 0), src = put(e, P, 1, 's3-hit1', 0);
@@ -191,7 +191,7 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   const TX = require('../bramblewood-texts.js').TEXT, pk = J('lang/ko.json');
   ok(['ui.skn-warning-colours', 'ui.sk-warning-colours', 'ui.sk-warning-colours-codex', 'ui.s3b-log-wc', 'ui.s3b-log-wc-avoid'].every(k=> TX[k] && pk[TX[k].replace(/^⚠️\s*/, '')]), '5. texts, translated (ko)');
   ok(/\{key:'warningColours', category:'passive', label:`💀 \$\{TX\('ui\.skn-warning-colours'\)\}`/.test(app) && /ev\.kind === 'warningColours'\)\{/.test(app) && /ev\.kind === 'wcAvoid'\) return/.test(app), '5. the app: its entry (💀 Warning Colours), the board and the log');
-  ok(J('canonical/skill-delivery.json').delivery.warningColours === 'none' && J('canonical/skill-counters.json').noCounter.includes('warningColours') && J('canonical/cards.json').filter(c=> (c.effects || {}).warningColours).map(c=> c.id).join() === 'hooded-pitohui', '5. delivery, counters; one card: the Hooded Pitohui (NEWCARDS3, 2026-12-01)'); }
+  ok(J('canonical/skill-delivery.json').delivery.warningColours === 'none' && J('canonical/skill-counters.json').noCounter.includes('warningColours') && J('canonical/cards.json').filter(c=> (c.effects || {}).warningColours).map(c=> c.id).join() === '' /* 2026-12-14 (SKPREM1): Warning Colours is on no row of the owner's Maps 0-40 table; the Hooded Pitohui has Thorns (decision SKPREM1-1) */, '5. delivery, counters; no card now (SKPREM1; was the Hooded Pitohui, NEWCARDS3)'); }
 
 // ================= determinism: the same seed replays the same fight with the new rules =================
 { const run = ()=>{ const {e, P} = mk(99); put(e, P, 1, 's3-shock2', 0); put(e, P, 1, 's3-rendAround', 1); put(e, P, 1, 's3-attShock', -1); ['s3-tide', 's3-tide', 's3-wc'].forEach((id, i)=> put(e, P, 2, id, i - 1)); put(e, P, 2, 's3-dog', 2);

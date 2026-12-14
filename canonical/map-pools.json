@@ -223,7 +223,57 @@
   "2026-12-13 CONSIST1 add glacier-yak on m3 special: The Wild Yak King leads with a yak obtainable by Map 39 (the Wild Yak card is first obtainable on Map 46)",
   "2026-12-13 CONSIST1 m1 (Map 0) cards: + hedgerow-shrew (Map 0 features Foraging (canonical/map-skills.json) and had one carrier on its list; the hedge shrew of Map 1's list, same pack and obtain map (Map 0))",
   "2026-12-13 CONSIST1 add quarry-mole on m4: back on Caves & Alcoves' list: 8-1's first-clear card now, so obtainable on Map 9 (RW3 48 placed it here)",
-  "2026-12-13 CONSIST1 add quarry-mole on mh: back on the Briar Garden's list: obtainable from Map 9 now"
+  "2026-12-13 CONSIST1 add quarry-mole on mh: back on the Briar Garden's list: obtainable from Map 9 now",
+  "2026-12-14 (SKPREM1) drop chipmunk-cavalry off mf: owner cards whose skills premiere later (Guardian 2, Flying 5, Nursing 2, Nocturnal 7, Venomous 6) move to that map or a later one",
+  "2026-12-14 (SKPREM1) drop terrier-pup off mf: owner cards whose skills premiere later (Guardian 2, Flying 5, Nursing 2, Nocturnal 7, Venomous 6) move to that map or a later one",
+  "2026-12-14 (SKPREM1) drop robin-redbreast off mf: owner cards whose skills premiere later (Guardian 2, Flying 5, Nursing 2, Nocturnal 7, Venomous 6) move to that map or a later one",
+  "2026-12-14 (SKPREM1) drop bee-forager off mf: owner cards whose skills premiere later (Guardian 2, Flying 5, Nursing 2, Nocturnal 7, Venomous 6) move to that map or a later one",
+  "2026-12-14 (SKPREM1) drop bee-sentry off mf: owner cards whose skills premiere later (Guardian 2, Flying 5, Nursing 2, Nocturnal 7, Venomous 6) move to that map or a later one",
+  "2026-12-14 (SKPREM1) drop dormouse off mf: owner cards whose skills premiere later (Guardian 2, Flying 5, Nursing 2, Nocturnal 7, Venomous 6) move to that map or a later one",
+  "2026-12-14 (SKPREM1) add terrier-pup on mq: Field Mouse (Plunder 10, Pickpocket 18), Robin (Flying 5), Dormouse (Nocturnal 7) move on; the Terrier Pup (Guardian, Map 2's premiere) comes from Map 1",
+  "2026-12-14 (SKPREM1) drop field-mouse off mq: Field Mouse (Plunder 10, Pickpocket 18), Robin (Flying 5), Dormouse (Nocturnal 7) move on; the Terrier Pup (Guardian, Map 2's premiere) comes from Map 1",
+  "2026-12-14 (SKPREM1) drop robin-redbreast off mq: Field Mouse (Plunder 10, Pickpocket 18), Robin (Flying 5), Dormouse (Nocturnal 7) move on; the Terrier Pup (Guardian, Map 2's premiere) comes from Map 1",
+  "2026-12-14 (SKPREM1) drop dormouse off mq: Field Mouse (Plunder 10, Pickpocket 18), Robin (Flying 5), Dormouse (Nocturnal 7) move on; the Terrier Pup (Guardian, Map 2's premiere) comes from Map 1",
+  "2026-12-14 (SKPREM1) drop robin-redbreast off mb: Herring Gull (Flying 5), Common Starfish (Regenerate 23), Tide Pool Crab (Shield 12) and the Robin move on",
+  "2026-12-14 (SKPREM1) drop gull-thief off mb: Herring Gull (Flying 5), Common Starfish (Regenerate 23), Tide Pool Crab (Shield 12) and the Robin move on",
+  "2026-12-14 (SKPREM1) drop rock-pool-starfish off mb: Herring Gull (Flying 5), Common Starfish (Regenerate 23), Tide Pool Crab (Shield 12) and the Robin move on",
+  "2026-12-14 (SKPREM1) drop tide-pool-crab off mb: Herring Gull (Flying 5), Common Starfish (Regenerate 23), Tide Pool Crab (Shield 12) and the Robin move on",
+  "2026-12-14 (SKPREM1) drop gull-thief off mb/mg: Herring Gull (Flying 5), Common Starfish (Regenerate 23), Tide Pool Crab (Shield 12) and the Robin move on",
+  "2026-12-14 (SKPREM1) drop rock-pool-starfish off mb/mg: Herring Gull (Flying 5), Common Starfish (Regenerate 23), Tide Pool Crab (Shield 12) and the Robin move on",
+  "2026-12-14 (SKPREM1) drop water-shrew off mp: Water Shrew (Pounce 11), Sturgeon (Stampede 17), Beaver Lumberjack (Pierce 13) move on",
+  "2026-12-14 (SKPREM1) drop old-sturgeon off mp: Water Shrew (Pounce 11), Sturgeon (Stampede 17), Beaver Lumberjack (Pierce 13) move on",
+  "2026-12-14 (SKPREM1) drop beaver-lumberjack off mp: Water Shrew (Pounce 11), Sturgeon (Stampede 17), Beaver Lumberjack (Pierce 13) move on",
+  "2026-12-14 (SKPREM1) drop peak-condor off mc: Peak Condor and Peregrine Falcon (Pounce 11) move to the Scout Camp (Map 24), which lists them already",
+  "2026-12-14 (SKPREM1) drop peregrine-stooper off mc: Peak Condor and Peregrine Falcon (Pounce 11) move to the Scout Camp (Map 24), which lists them already",
+  "2026-12-14 (SKPREM1) drop crocodile-ambusher off mw: the Nile Crocodile keeps the owner's Bleed (Map 7): Sable Swampmire, which lists it already",
+  "2026-12-14 (SKPREM1) drop crocodile-ambusher off mw/ms: the Nile Crocodile keeps the owner's Bleed (Map 7): Sable Swampmire, which lists it already",
+  "2026-12-14 (SKPREM1) drop booming-bittern off m8: Eurasian Bittern (Intimidate 18) and Lamprey (Leech 9) move on",
+  "2026-12-14 (SKPREM1) drop lamprey off m8: Eurasian Bittern (Intimidate 18) and Lamprey (Leech 9) move on",
+  "2026-12-14 (SKPREM1) drop lamprey off mu: Lamprey (Leech 9) moves to the Sea Grotto",
+  "2026-12-14 (SKPREM1) drop old-sturgeon off m4/mjd: the Sturgeon (Stampede 17) moves to the Frostbitten Shore (Map 22); the Glimmer Depths open at Map 21",
+  "2026-12-14 (SKPREM1) add robin-redbreast on mh: Robin Redbreast (Flying 5, Diurnal 1): the garden bird of Briar Garden",
+  "2026-12-14 (SKPREM1) add bee-forager on mtg: Bee Forager (Flying 5, Nursing 2), Bee Sentry (Flying 5, Venomous 6), Dormouse (Nocturnal 7): orchard bees and the hazel dormouse",
+  "2026-12-14 (SKPREM1) add bee-sentry on mtg: Bee Forager (Flying 5, Nursing 2), Bee Sentry (Flying 5, Venomous 6), Dormouse (Nocturnal 7): orchard bees and the hazel dormouse",
+  "2026-12-14 (SKPREM1) add dormouse on mtg: Bee Forager (Flying 5, Nursing 2), Bee Sentry (Flying 5, Venomous 6), Dormouse (Nocturnal 7): orchard bees and the hazel dormouse",
+  "2026-12-14 (SKPREM1) add water-shrew on mr: Water Shrew (Nocturnal 7, Pounce 11, Venomous 6): the American water shrew of Pacific Northwest forest streams",
+  "2026-12-14 (SKPREM1) drop booming-bittern off mk: Eurasian Bittern (Intimidate 18) moves to the Tar Pits",
+  "2026-12-14 (SKPREM1) add lamprey on m2: Lamprey (Leech 9): the sea lamprey",
+  "2026-12-14 (SKPREM1) drop moon-jelly off m7: Moon Jelly (Weaken 23) moves to the Tide Pools, which list it already",
+  "2026-12-14 (SKPREM1) drop plains-zebra off ml: Plains Zebra (Stampede, Map 17's premiere) lives on the Savanna Reaches, which list it already",
+  "2026-12-14 (SKPREM1) add old-sturgeon on mfs: Sturgeon (Stampede 17): a sturgeon of the cold coasts",
+  "2026-12-14 (SKPREM1) add tide-pool-crab on mtp: Tide Pool Crab (Shield 12): the Tide Pools",
+  "2026-12-14 (SKPREM1) add field-mouse on mv: Field Mouse (Plunder 10, Pickpocket 18): a camp thief",
+  "2026-12-14 (SKPREM1) add booming-bittern on mtr: Eurasian Bittern (Intimidate 18): it booms over the tar marsh",
+  "2026-12-14 (SKPREM1) drop earthworm off mu: a Map 0 starter; Regenerate premieres on Map 23",
+  "2026-12-14 (SKPREM1) add earthworm on mu special: a Map 0 starter; Regenerate premieres on Map 23",
+  "2026-12-14 (SKPREM1): docs/design/skprem1/plan-lists-21-40.json: mbc +tasmanian-devil -",
+  "2026-12-14 (SKPREM1) drop pinecone-crossbill off mt: Serrated Arrow premieres on Map 24 (the Scout Camp lists both arrows' carriers), Scavenger on Map 30 (the Tar Pits list the crow)",
+  "2026-12-14 (SKPREM1) drop acorn-pelter-squirrel off mt: Serrated Arrow premieres on Map 24 (the Scout Camp lists both arrows' carriers), Scavenger on Map 30 (the Tar Pits list the crow)",
+  "2026-12-14 (SKPREM1) drop carrion-crow off mt: Serrated Arrow premieres on Map 24 (the Scout Camp lists both arrows' carriers), Scavenger on Map 30 (the Tar Pits list the crow)",
+  "2026-12-14 (SKPREM1) drop apollo-butterfly off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
+  "2026-12-14 (SKPREM1) drop badger-stonemason off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
+  "2026-12-14 (SKPREM1) drop marmot-stonecutter off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
+  "2026-12-14 (BALROAD3) add river-dolphin on mp: decision SKPREM1-3: Lilypad Reach's list was down to 9 cards with nothing as strong as the Sturgeon that left; the River Dolphin (Tide) fits Map 4's premier skills and brings 4-2 / 4-3 to their targets"
  ],
  "maps": {
   "m1": {
@@ -283,18 +333,12 @@
   "mf": {
    "cards": [
     "bramble-sprout",
-    "chipmunk-cavalry",
     "cricket-drummer",
-    "dormouse",
     "hedgehog-scout",
     "hedgerow-shrew",
     "slow-worm",
-    "terrier-pup",
     "opossum-faker",
-    "robin-redbreast",
     "spitfire-sawfly-grubs",
-    "bee-forager",
-    "bee-sentry",
     "soldier-ant",
     "mole-cricket-megaphone",
     "honey-bee"
@@ -311,7 +355,6 @@
    "cards": [
     "buck-brawler",
     "courier-pigeon",
-    "field-mouse",
     "land-tiller",
     "red-backed-salamander",
     "springtail-hopper",
@@ -320,10 +363,9 @@
     "rodent-king",
     "chipmunk-cavalry",
     "cottontail",
-    "robin-redbreast",
-    "dormouse",
     "jay-pilferer",
-    "skylark"
+    "skylark",
+    "terrier-pup"
    ],
    "submaps": {},
    "special": [
@@ -341,7 +383,6 @@
     "warhorse-charger",
     "border-collie",
     "grass-viper",
-    "plains-zebra",
     "mallard-marauder",
     "feral-tomcat",
     "field-vole",
@@ -356,17 +397,13 @@
    "cards": [
     "conch-crawler",
     "driftwood-crab",
-    "gull-thief",
     "limpet-clinger",
     "open-ocean-hermit-crab",
     "oystercatcher",
-    "rock-pool-starfish",
     "sea-turtle-elder",
-    "tide-pool-crab",
     "conch-herald",
     "duck-paddler",
     "hedgerow-shrew",
-    "robin-redbreast",
     "collector-urchin",
     "purple-sea-urchin",
     "fiddler-crab-swarm",
@@ -377,11 +414,9 @@
      "pincushion-urchin",
      "raccoon-nightcrew",
      "octopus-tactician",
-     "gull-thief",
      "limpet-clinger",
      "open-ocean-hermit-crab",
-     "driftwood-crab",
-     "rock-pool-starfish"
+     "driftwood-crab"
     ]
    },
    "special": [
@@ -397,11 +432,9 @@
     "eagle-sharpshooter",
     "gannet-nestweaver",
     "kittiwake-flock",
-    "peak-condor",
     "puffin-diver",
     "razorbill",
     "great-skua",
-    "peregrine-stooper",
     "chipmunk-cavalry",
     "limpet-clinger",
     "conch-herald",
@@ -420,14 +453,12 @@
     "muskrat-reedgatherer",
     "raft-spider",
     "riverworks-bastion",
-    "water-shrew",
     "grass-snake",
     "lodge-engineer",
-    "old-sturgeon",
-    "beaver-lumberjack",
     "duck-paddler",
     "water-vole",
-    "lotus-frog"
+    "lotus-frog",
+    "river-dolphin"
    ],
    "submaps": {},
    "special": []
@@ -435,7 +466,6 @@
   "mw": {
    "cards": [
     "cypress-root-lurker",
-    "crocodile-ambusher",
     "marsh-mallow-hare",
     "mudpuppy",
     "nutria-reedcutter",
@@ -460,7 +490,6 @@
      "mudpuppy",
      "nutria-reedcutter",
      "cypress-root-lurker",
-     "crocodile-ambusher",
      "cottonmouth-matriarch"
     ]
    },
@@ -473,10 +502,8 @@
   "m8": {
    "cards": [
     "rot-swollen-carcass",
-    "lamprey",
     "mosquito-cloud",
     "peat-cutter-vole",
-    "booming-bittern",
     "matamata",
     "trident-caiman",
     "alligator-gar",
@@ -515,8 +542,6 @@
     "puffball-bombardier",
     "corpse-flower-beetle",
     "cypress-root-lurker",
-    "earthworm",
-    "lamprey",
     "phoenix-mushrooms",
     "planarian-splitter",
     "fire-salamander",
@@ -541,7 +566,8 @@
    },
    "special": [
     "sleepless-shrew",
-    "wolf-spider-mother"
+    "wolf-spider-mother",
+    "earthworm"
    ]
   },
   "mh": {
@@ -563,7 +589,8 @@
     "roe-deer",
     "field-crow",
     "garden-tiger-moth",
-    "quarry-mole"
+    "quarry-mole",
+    "robin-redbreast"
    ],
    "submaps": {},
    "special": []
@@ -581,7 +608,8 @@
     "amber-cicada",
     "roosevelt-elk",
     "banana-slug",
-    "green-shield-bug"
+    "green-shield-bug",
+    "water-shrew"
    ],
    "submaps": {},
    "special": [
@@ -629,7 +657,6 @@
     "mangrove-manatee",
     "leafy-sea-dragon",
     "alligator-gar",
-    "booming-bittern",
     "driftwood-crab",
     "nutria-reedcutter",
     "anhinga-spearbird",
@@ -666,7 +693,8 @@
     "snapgun-shrimp",
     "nurse-shark",
     "flashlight-fish",
-    "drowned-matriarch"
+    "drowned-matriarch",
+    "lamprey"
    ],
    "submaps": {},
    "special": [
@@ -677,7 +705,6 @@
    "cards": [
     "giant-clam",
     "krill-swarm",
-    "moon-jelly",
     "reef-shark",
     "coral-polyp-colony",
     "crown-of-thorns-star",
@@ -837,7 +864,6 @@
     "bear-cub",
     "cone-cutter-squirrel",
     "owl-sentinel",
-    "pinecone-crossbill",
     "snowshoe-hare",
     "woodland-caribou",
     "mallard-halberdier",
@@ -846,8 +872,6 @@
     "grizzly-vanguard",
     "mallard-marauder",
     "dam-keeper-beaver",
-    "acorn-pelter-squirrel",
-    "carrion-crow",
     "raven-scout",
     "timber-wolf-pack",
     "wolfsbane-harrier",
@@ -1062,7 +1086,6 @@
     "owl-fletcher",
     "stonedrop-vulture",
     "snow-leopard",
-    "apollo-butterfly",
     "gale-swift",
     "eagle-owl-quartermaster",
     "golden-eagle-diver",
@@ -1071,15 +1094,14 @@
     "peregrine-stooper",
     "pika-hoarder",
     "alpine-salamander",
-    "marmot-stonecutter",
     "quill-flinger-porcupine",
-    "badger-stonemason",
     "pinecone-crossbill",
     "acorn-pelter-squirrel",
     "smoke-raccoon",
     "skunk-gasser",
     "raccoon-bandit",
-    "raccoon-warlord"
+    "raccoon-warlord",
+    "field-mouse"
    ],
    "submaps": {},
    "special": [
@@ -1335,7 +1357,6 @@
      "electric-ray",
      "horseshoe-crab",
      "pincushion-urchin",
-     "old-sturgeon",
      "orca-vanguard"
     ],
     "mlb": [
@@ -1494,7 +1515,10 @@
     "cottontail",
     "common-wasp",
     "fruit-bat",
-    "nectar-vintner"
+    "nectar-vintner",
+    "bee-forager",
+    "bee-sentry",
+    "dormouse"
    ],
    "submaps": {},
    "special": []
@@ -1613,7 +1637,8 @@
     "greenland-shark",
     "lemming-swarm",
     "puffin-diver",
-    "grey-seal-bull"
+    "grey-seal-bull",
+    "old-sturgeon"
    ],
    "submaps": {},
    "special": []
@@ -1630,7 +1655,8 @@
     "blue-ringed-octopus",
     "shingle-urchin",
     "giant-clam",
-    "limpet-clinger"
+    "limpet-clinger",
+    "tide-pool-crab"
    ],
    "submaps": {},
    "special": []
@@ -1739,7 +1765,8 @@
     "timber-wolf-pack",
     "skull-vulture",
     "bison-bulldozer",
-    "corpse-flower-beetle"
+    "corpse-flower-beetle",
+    "booming-bittern"
    ],
    "submaps": {},
    "special": []
@@ -1759,7 +1786,8 @@
     "sabretooth-fossil",
     "dire-wolf-fossil",
     "ravenous-wolverine",
-    "skull-vulture"
+    "skull-vulture",
+    "tasmanian-devil"
    ],
    "submaps": {},
    "special": []

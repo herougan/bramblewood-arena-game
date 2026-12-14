@@ -1,0 +1,2289 @@
+{
+ "tool": "tools/opt/deckopt.js",
+ "version": "2.4.0 (2026-10-28, BAL7: --seed-ref)",
+ "generated": "2026-12-13T22:29:10.089Z",
+ "map": {
+  "id": "ml",
+  "num": 16,
+  "name": "The Long Grass"
+ },
+ "level": 1,
+ "settings": {
+  "mode": "map-true",
+  "seedRef": false,
+  "faction": false,
+  "rarityCap": "map",
+  "cap": "veryrare",
+  "seed": "bramble",
+  "budget": 16000,
+  "budgetFrom": "budget",
+  "method": "ga",
+  "restarts": 2,
+  "nicheRadius": 5,
+  "nicheCap": 2,
+  "neighbours": 10,
+  "patience": 3,
+  "dgmax": 16,
+  "distinctRadius": 6,
+  "distinctWindow": 0.1,
+  "ladderCore": 10,
+  "crossShare": 0.3,
+  "roadWeight": 0.25,
+  "ai": 1,
+  "owned": "plan",
+  "crossPool": "rules",
+  "submaps": true,
+  "pop": 16,
+  "children": 32,
+  "g0": 2,
+  "gmax": 32,
+  "screenCopies": 3,
+  "beeTank": false,
+  "minutes": null,
+  "workers": 2
+ },
+ "reproduce": "node tools/opt/deckopt.js --map ml --seed bramble --budget 16000 --final-games 64 --method ga --level 1 --cross-share 0.3 --road-weight 0.25 --ladder none --mode map-true",
+ "pools": {
+  "mode": "map-true",
+  "cap": "veryrare",
+  "subsOpen": [],
+  "phase1": 276,
+  "mapCards": [
+   "border-collie",
+   "burrowing-owl",
+   "cataphract-destrier",
+   "elderhorn-monarch",
+   "feral-tomcat",
+   "field-vole",
+   "fox-warchief",
+   "gale-swift",
+   "grass-tick",
+   "grass-viper",
+   "mallard-marauder",
+   "plains-zebra",
+   "pronghorn-racer",
+   "quarry-mole",
+   "tsetse-drainer",
+   "warhorse-charger"
+  ],
+  "owned": [
+   "acorn-chipmunk",
+   "alligator-gar",
+   "amber-cicada",
+   "anhinga-spearbird",
+   "ant-scout",
+   "antler-skirmisher",
+   "anvil-thrush",
+   "archerfish",
+   "baby-horned-capybara",
+   "badger-lumberjack",
+   "banana-slug",
+   "banded-sea-krait",
+   "barkplate-beetle",
+   "barrow-leech-bat",
+   "beachcomber-sanderling",
+   "bear-cub",
+   "beaver-builder",
+   "beaver-feller",
+   "beaver-lumberjack",
+   "bee-forager",
+   "bee-knight",
+   "bee-sentry",
+   "bison-bulldozer",
+   "bog-behemoth",
+   "bombardier-beetle",
+   "booming-bittern",
+   "bramble-hoglet",
+   "bramble-sprout",
+   "briarback-hedgehog",
+   "buck-brawler",
+   "burrow-rabbit",
+   "buzzed-chipmunk",
+   "caiman-hatchling",
+   "cave-bat-swarm",
+   "cave-cricket",
+   "cave-flitter",
+   "cave-olm",
+   "cave-pseudoscorpion",
+   "chipmunk-cavalry",
+   "chipmunk-forager",
+   "clover-butterfly",
+   "clownfish-scout",
+   "cobalt-talon-fledgling",
+   "coffer-mimic",
+   "collector-urchin",
+   "colossal-squid",
+   "common-wasp",
+   "compost-grub",
+   "conch-crawler",
+   "conch-herald",
+   "cone-snail",
+   "conger-eel",
+   "constrictor-coil",
+   "coral-current-eel",
+   "coral-polyp-colony",
+   "cormorant",
+   "corpse-flower-beetle",
+   "cottonmouth-matriarch",
+   "cottontail",
+   "courier-pigeon",
+   "cricket-drummer",
+   "crimson-wing-recruit",
+   "crocodile-ambusher",
+   "crossed-eyes",
+   "crown-of-thorns-star",
+   "cunning-vixen",
+   "cypress-root-lurker",
+   "diving-bell-spider",
+   "dolphin-knight",
+   "dormouse",
+   "driftwood-crab",
+   "drowned-matriarch",
+   "duck-paddler",
+   "duckling",
+   "dung-beetle",
+   "eagle-sharpshooter",
+   "earthworm",
+   "echo-screecher",
+   "electric-catfish",
+   "electric-ray",
+   "elephant-nose-fish",
+   "ember-tetra",
+   "farm-dog",
+   "fawn-scout",
+   "fen-mink",
+   "fiddler-crab-swarm",
+   "field-crow",
+   "field-mouse",
+   "fire-ant-raft",
+   "fishing-cat",
+   "flashlight-fish",
+   "fleetfootd",
+   "forager-ant",
+   "fox-kit",
+   "fox-sharpshot",
+   "fruit-bat",
+   "fulmar-spitter",
+   "fungus-gnat-cloud",
+   "gallery-orb-weaver",
+   "gannet-nestweaver",
+   "garden-snail",
+   "garden-tiger-moth",
+   "gatling-hog",
+   "ghost-crayfish",
+   "giant-cave-huntsman",
+   "giant-clam",
+   "giant-water-bug",
+   "glow-worm",
+   "glowworm-cluster",
+   "grass-snake",
+   "great-crested-grebe",
+   "great-skua",
+   "greater-siren",
+   "green-shield-bug",
+   "grey-seal-bull",
+   "greyplume-fledgling",
+   "grizzly-vanguard",
+   "grotto-lobster",
+   "guano-beetle",
+   "gull-thief",
+   "guppy",
+   "harvest-mouse",
+   "hawk-arrowkeeper",
+   "hawthorn-shieldbug",
+   "hedge-weasel",
+   "hedgehog-herbalist",
+   "hedgehog-scout",
+   "hedgerow-shrew",
+   "honey-bee",
+   "horseshoe-crab",
+   "house-cat",
+   "ironclaw-fiddler",
+   "jackrabbit-sprinter",
+   "jay-pilferer",
+   "kittiwake-flock",
+   "kraken-spawnling",
+   "ladybird-guard",
+   "lamprey",
+   "land-tiller",
+   "leafy-sea-dragon",
+   "leopard-slug",
+   "limpet-clinger",
+   "lionfish",
+   "lions-mane-jelly",
+   "lodge-engineer",
+   "lotus-frog",
+   "lovebird",
+   "lucky-hopper",
+   "mangrove-kingfisher",
+   "mangrove-manatee",
+   "mangrove-monitor",
+   "mangrove-mudskipper",
+   "marsh-harrier",
+   "marsh-mallow-hare",
+   "marula-elephant",
+   "marula-monkey",
+   "matamata",
+   "meadow-frog",
+   "meadow-rabbit",
+   "meerkat-wayfarer",
+   "millipede-hauler",
+   "mole-cricket-megaphone",
+   "monarch-wingblade",
+   "mongoose-duelist",
+   "monitor-rambler",
+   "moon-jelly",
+   "moray-ambusher",
+   "mosquito-cloud",
+   "mosswing-laborer",
+   "mudflat-godwit",
+   "mudpuppy",
+   "muskrat-reedgatherer",
+   "myxozoan",
+   "newt-doctor",
+   "nurse-shark",
+   "nutria-reedcutter",
+   "old-snapjaw",
+   "old-sturgeon",
+   "open-ocean-hermit-crab",
+   "opossum-faker",
+   "otter-guard",
+   "otter-kit",
+   "otter-paddler",
+   "oystercatcher",
+   "parrotfish",
+   "peak-condor",
+   "peat-cutter-vole",
+   "peregrine-stooper",
+   "phoenix-mushrooms",
+   "pigeon-peon",
+   "pill-bug",
+   "pincushion-urchin",
+   "pine-marten",
+   "pistol-shrimp",
+   "plague-gnat-cloud",
+   "planarian-splitter",
+   "pond-algae",
+   "pond-duck",
+   "pond-trout",
+   "proboscis-monkey",
+   "puddle-skimmer",
+   "puffball-bombardier",
+   "puffin-diver",
+   "purple-sea-urchin",
+   "pyrenean-desman",
+   "quillguard",
+   "rabbit-kit",
+   "raft-spider",
+   "razorbill",
+   "red-backed-salamander",
+   "redwood-woodpecker",
+   "reef-shark",
+   "riptide-eel",
+   "river-carp",
+   "riverwing-envoy",
+   "riverworks-bastion",
+   "robin-redbreast",
+   "rock-pool-starfish",
+   "rodent-king",
+   "roe-deer",
+   "roosevelt-elk",
+   "rot-swollen-carcass",
+   "royal-flush-sea-slug",
+   "sawfish",
+   "sea-turtle-elder",
+   "seed-cache-squirrel",
+   "shallows-fry",
+   "sheep",
+   "shell-drop-gull",
+   "silver-minnow",
+   "skylark",
+   "slow-worm",
+   "snapgun-shrimp",
+   "soldier-ant",
+   "spitfire-sawfly-grubs",
+   "springbok-pronker",
+   "springtail-hopper",
+   "stag-knight",
+   "stalactite-golem",
+   "star-nosed-mole",
+   "swamp-alligator",
+   "swamp-rabbit",
+   "swift-fox",
+   "swordfish-spearman",
+   "talon-archer",
+   "tasmanian-devil",
+   "terrier-pup",
+   "thorn-shrike",
+   "tide-pool-crab",
+   "tidefolk-harpooner",
+   "trident-caiman",
+   "truffle-piglet",
+   "tunnel-ant",
+   "vampire-bat",
+   "water-shrew",
+   "water-vole",
+   "wolf-spider-mother",
+   "woodcock-lookout",
+   "worker-ant",
+   "yellow-bellied-sea-snake"
+  ],
+  "phase2": 277,
+  "wholeSpectrum": 297,
+  "excluded": [
+   {
+    "reason": "a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 4,
+    "ids": [
+     "nectar-vintner",
+     "otter-centurion",
+     "otter-ferryman",
+     "otter-netmender"
+    ]
+   },
+   {
+    "reason": "first obtainable after this map",
+    "n": 58,
+    "ids": [
+     "alley-cat",
+     "alpine-marmot",
+     "alpine-salamander",
+     "alpine-swift",
+     "anaconda-coil",
+     "apollo-butterfly",
+     "baby-bat",
+     "balloon-archer",
+     "blue-ringed-octopus",
+     "bogfire-newt",
+     "box-turtle",
+     "carrion-beetle",
+     "cave-centipede",
+     "chamois-leaper",
+     "cinder-gecko",
+     "cleaner-wrasse",
+     "dam-keeper-beaver",
+     "dynamite-packrat",
+     "eagle-owl-quartermaster",
+     "fire-salamander",
+     "grave-grin-hyena",
+     "great-barracuda",
+     "hoopoe-herald",
+     "ibex-rockcaller",
+     "krill-swarm",
+     "leafcutter-gardener",
+     "mantis-shrimp",
+     "margay",
+     "mayfly-dancer",
+     "meerkat-burrower",
+     "moat-snapper",
+     "mountain-hare",
+     "muntjac-barker",
+     "muskrat-lodgekeeper",
+     "nightjar-drifter",
+     "pangolin-roller",
+     "paper-wasp",
+     "pika-hoarder",
+     "piranha-shoal",
+     "platypus-spur",
+     "red-billed-chough",
+     "river-mink",
+     "sea-cucumber",
+     "sea-hare",
+     "signal-crayfish",
+     "skunk-gasser",
+     "sparrow-chick",
+     "spitting-cobra",
+     "stag-beetle",
+     "subterraneaner",
+     "sunbittern-strider",
+     "the-gannet-queen",
+     "tidepool-trapper-crab",
+     "vampire-bat-nurse",
+     "weaver-bird",
+     "whale-shark",
+     "whip-spider",
+     "woodpecker-sapper"
+    ]
+   },
+   {
+    "reason": "over the map's rarity cap (veryrare)",
+    "n": 1,
+    "ids": [
+     "lyrebird-mimic"
+    ]
+   }
+  ]
+ },
+ "candidates": {
+  "rules": "tools/opt/phase2-rules.json",
+  "facts": {
+   "biome": "long-grass",
+   "kinBiomes": [
+    "meadow-forest",
+    "village-keep"
+   ],
+   "terrainTypes": [
+    "Field",
+    "Flora",
+    "Village"
+   ],
+   "mapTypes": [
+    "Bird 3",
+    "Canid 2",
+    "Cervid 2",
+    "Deer 2",
+    "Equid 3",
+    "Field 4",
+    "Horse 2",
+    "Rodent 2"
+   ],
+   "mapMechanics": [
+    "cleave 5",
+    "evasion 3",
+    "strike-first 5"
+   ],
+   "field": [
+    "aiGuardLethal",
+    "phase:cycle",
+    "phase:day",
+    "undergrowth",
+    "undergrowthAs",
+    "wind"
+   ],
+   "coreCards": 16
+  },
+  "minScore": 1,
+  "minScoreAsked": 3,
+  "qualified": 1,
+  "cut": 0,
+  "list": [
+   {
+    "id": "lantern-spark-fly",
+    "name": "Lantern Spark Fly",
+    "rarity": "uncommon",
+    "obtainMap": 16,
+    "score": 1,
+    "reasons": [
+     "flying (field wind)"
+    ]
+   }
+  ],
+  "excluded": [
+   {
+    "reason": "a later fight's showcased card",
+    "n": 1,
+    "e": [
+     "dhole-runner"
+    ]
+   },
+   {
+    "reason": "map rule: a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "n": 73,
+    "e": [
+     "andean-hillstar",
+     "birdlime-dauber",
+     "clap-net-trapper",
+     "cobalt-talon-honour-guard",
+     "cobalt-talon-skirmisher",
+     "crimson-wing-drumcaller"
+    ]
+   },
+   {
+    "reason": "map rule: first obtainable after this map",
+    "n": 143,
+    "e": [
+     "alley-cat",
+     "alpine-marmot",
+     "alpine-salamander",
+     "alpine-swift",
+     "anaconda-coil",
+     "antlion-pit"
+    ]
+   },
+   {
+    "reason": "map rule: not obtainable (not in the progression plan or an earlier map's cards)",
+    "n": 402,
+    "e": [
+     "abbey-goose",
+     "acacia-giraffe",
+     "acorn-pelter-squirrel",
+     "adder",
+     "adder-ambusher",
+     "alpha-howler"
+    ]
+   },
+   {
+    "reason": "map rule: over the map's rarity cap (veryrare)",
+    "n": 66,
+    "e": [
+     "ashmantle-fiend",
+     "black-dragon",
+     "blue-dragon",
+     "bumblebee-queen",
+     "caldera-wyrm",
+     "cathedral-eagle"
+    ]
+   },
+   {
+    "reason": "met only in later boss fights",
+    "n": 1,
+    "e": [
+     "dhole-matriarch"
+    ]
+   },
+   {
+    "reason": "plan bucket materia",
+    "n": 6,
+    "e": [
+     "abyssal-ink",
+     "ember-core",
+     "iron-shard",
+     "river-pearl",
+     "strange-materia",
+     "tempering-stone"
+    ]
+   },
+   {
+    "reason": "plan bucket nest",
+    "n": 7,
+    "e": [
+     "egg-beast",
+     "egg-bird",
+     "egg-bug",
+     "egg-otter",
+     "egg-scaly",
+     "egg-water"
+    ]
+   },
+   {
+    "reason": "plan bucket raid",
+    "n": 4,
+    "e": [
+     "abyss-lantern-squid",
+     "glass-octopus",
+     "inkcloud-squid",
+     "vampire-squid"
+    ]
+   },
+   {
+    "reason": "plan bucket smith",
+    "n": 1,
+    "e": [
+     "lava-waders"
+    ]
+   },
+   {
+    "reason": "plan bucket unsorted",
+    "n": 13,
+    "e": [
+     "chapel-tortoise",
+     "glintsnatch-magpie",
+     "gloom-gibbon",
+     "glowing-gecko",
+     "hellbender",
+     "lichen-tortoise"
+    ]
+   }
+  ],
+  "belowScore": 0
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:15-1",
+   "kind": "mirror",
+   "node": "15-1",
+   "label": "vs 15-1 skirmish's deck",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass"
+  },
+  {
+   "key": "mirror|fight:15-2",
+   "kind": "mirror",
+   "node": "15-2",
+   "label": "vs 15-2 skirmish's deck",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy"
+  },
+  {
+   "key": "mirror|fight:15-3",
+   "kind": "mirror",
+   "node": "15-3",
+   "label": "vs 15-3 skirmish's deck",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T1"
+  },
+  {
+   "key": "mirror|fight:15-4",
+   "kind": "mirror",
+   "node": "15-4",
+   "label": "vs 15-4 skirmish's deck",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, undergrowth, undergrowthAs prairieGrass"
+  },
+  {
+   "key": "mirror|fight:15-5",
+   "kind": "mirror",
+   "node": "15-5",
+   "label": "vs 15-5 elite's deck",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), wind windy"
+  },
+  {
+   "key": "mirror|fight:15-6",
+   "kind": "mirror",
+   "node": "15-6",
+   "label": "vs 15-6 elite's deck",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind windy"
+  },
+  {
+   "key": "mirror|fight:15-7",
+   "kind": "mirror",
+   "node": "15-7",
+   "label": "vs 15-7 miniboss's deck",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind gale"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "kind": "mirror",
+   "node": "15-1",
+   "label": "vs reference starter deck under 15-1's field",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass"
+  },
+  {
+   "key": "mirror|ref:road16",
+   "kind": "mirror",
+   "node": "15-2",
+   "label": "vs reference deck (Map 16) under 15-2's field",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "kind": "mirror",
+   "node": "15-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field",
+   "weight": 0.075,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T1"
+  },
+  {
+   "key": "road|15-1",
+   "kind": "road",
+   "node": "15-1",
+   "label": "15-1 as the game builds it",
+   "weight": 0.036,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass"
+  },
+  {
+   "key": "road|15-2",
+   "kind": "road",
+   "node": "15-2",
+   "label": "15-2 as the game builds it",
+   "weight": 0.036,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy"
+  },
+  {
+   "key": "road|15-3",
+   "kind": "road",
+   "node": "15-3",
+   "label": "15-3 as the game builds it",
+   "weight": 0.036,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T1"
+  },
+  {
+   "key": "road|15-4",
+   "kind": "road",
+   "node": "15-4",
+   "label": "15-4 as the game builds it",
+   "weight": 0.036,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, undergrowth, undergrowthAs prairieGrass"
+  },
+  {
+   "key": "road|15-5",
+   "kind": "road",
+   "node": "15-5",
+   "label": "15-5 as the game builds it",
+   "weight": 0.036,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), wind windy"
+  },
+  {
+   "key": "road|15-6",
+   "kind": "road",
+   "node": "15-6",
+   "label": "15-6 as the game builds it",
+   "weight": 0.036,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind windy"
+  },
+  {
+   "key": "road|15-7",
+   "kind": "road",
+   "node": "15-7",
+   "label": "15-7 as the game builds it",
+   "weight": 0.036,
+   "neutral": false,
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind gale"
+  },
+  {
+   "key": "neutral|fight:15-1",
+   "kind": "mirror",
+   "node": "15-1",
+   "label": "vs 15-1 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:15-2",
+   "kind": "mirror",
+   "node": "15-2",
+   "label": "vs 15-2 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:15-3",
+   "kind": "mirror",
+   "node": "15-3",
+   "label": "vs 15-3 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:15-4",
+   "kind": "mirror",
+   "node": "15-4",
+   "label": "vs 15-4 skirmish's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:15-5",
+   "kind": "mirror",
+   "node": "15-5",
+   "label": "vs 15-5 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:15-6",
+   "kind": "mirror",
+   "node": "15-6",
+   "label": "vs 15-6 elite's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|fight:15-7",
+   "kind": "mirror",
+   "node": "15-7",
+   "label": "vs 15-7 miniboss's deck (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:starter",
+   "kind": "mirror",
+   "node": "15-1",
+   "label": "vs reference starter deck under 15-1's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:road16",
+   "kind": "mirror",
+   "node": "15-2",
+   "label": "vs reference deck (Map 16) under 15-2's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  },
+  {
+   "key": "neutral|ref:expected",
+   "kind": "mirror",
+   "node": "15-3",
+   "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field (no field effects)",
+   "weight": 0,
+   "neutral": true,
+   "rules": "Day, no field effects"
+  }
+ ],
+ "throughput": {
+  "games": 29498,
+  "seconds": 425.9,
+  "gamesPerSecond": 69.3,
+  "workers": 2,
+  "sessions": 1
+ },
+ "phase1": {
+  "search": {
+   "method": "ga",
+   "games": 12886,
+   "gens": 2,
+   "restarts": 2,
+   "runs": [
+    {
+     "best": "cave-pseudoscorpion:5,compost-grub:2,crocodile-ambusher:1,fiddler-crab-swarm:1,giant-clam:1,giant-water-bug:1,peat-cutter-vole:1,plains-zebra:1,riptide-eel:1,star-nosed-mole:5,swordfish-spearman:1",
+     "f": 0.873,
+     "gens": 1,
+     "games": 6970,
+     "top": [
+      "cave-pseudoscorpion:5,compost-grub:2,crocodile-ambusher:1,fiddler-crab-swarm:1,giant-clam:1,giant-water-bug:1,peat-cutter-vole:1,plains-zebra:1,riptide-eel:1,star-nosed-mole:5,swordfish-spearman:1",
+      "border-collie:4,cave-pseudoscorpion:2,dolphin-knight:3,gale-swift:4,plains-zebra:2,star-nosed-mole:5",
+      "cave-pseudoscorpion:5,dolphin-knight:3,fiddler-crab-swarm:5,gale-swift:2,star-nosed-mole:5",
+      "anhinga-spearbird:1,border-collie:4,cave-pseudoscorpion:3,colossal-squid:1,fen-mink:1,fruit-bat:1,jay-pilferer:1,mallard-marauder:1,moon-jelly:1,plains-zebra:4,proboscis-monkey:1,water-vole:1"
+     ]
+    },
+    {
+     "best": "burrowing-owl:1,cave-pseudoscorpion:5,dolphin-knight:3,field-mouse:1,gale-swift:2,lovebird:1,silver-minnow:1,slow-worm:1,star-nosed-mole:5",
+     "f": 0.867,
+     "gens": 1,
+     "games": 5916,
+     "top": [
+      "burrowing-owl:1,cave-pseudoscorpion:5,dolphin-knight:3,field-mouse:1,gale-swift:2,lovebird:1,silver-minnow:1,slow-worm:1,star-nosed-mole:5",
+      "cave-pseudoscorpion:5,dolphin-knight:3,fiddler-crab-swarm:5,gale-swift:2,star-nosed-mole:5",
+      "ant-scout:1,badger-lumberjack:1,burrow-rabbit:1,cave-pseudoscorpion:5,compost-grub:1,electric-catfish:1,gale-swift:2,gallery-orb-weaver:1,ironclaw-fiddler:1,lucky-hopper:2,marula-elephant:1,millipede-hauler:1,snapgun-shrimp:1,swordfish-spearman:1",
+      "anhinga-spearbird:1,baby-horned-capybara:1,burrowing-owl:1,conger-eel:1,dolphin-knight:1,field-crow:1,field-mouse:1,flashlight-fish:1,lovebird:1,matamata:1,nurse-shark:1,peak-condor:1,peat-cutter-vole:1,peregrine-stooper:1,quillguard:1,seed-cache-squirrel:1,sheep:1,silver-minnow:1,swamp-alligator:1,swordfish-spearman:1"
+     ]
+    }
+   ]
+  },
+  "best": {
+   "name": "optimum (map cards)",
+   "deck": {
+    "cave-pseudoscorpion": 5,
+    "compost-grub": 2,
+    "crocodile-ambusher": 1,
+    "fiddler-crab-swarm": 1,
+    "giant-clam": 1,
+    "giant-water-bug": 1,
+    "peat-cutter-vole": 1,
+    "plains-zebra": 1,
+    "riptide-eel": 1,
+    "star-nosed-mole": 5,
+    "swordfish-spearman": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "compost-grub",
+     "name": "Chafer Grub",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "crocodile-ambusher",
+     "name": "Nile Crocodile",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fiddler-crab-swarm",
+     "name": "Fiddler Crab Swarm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-clam",
+     "name": "Giant Clam",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-water-bug",
+     "name": "Giant Water Bug",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "peat-cutter-vole",
+     "name": "Peat-cutter Vole",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "plains-zebra",
+     "name": "Plains Zebra",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "riptide-eel",
+     "name": "Riptide Eel",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.859,
+   "ci": [
+    0.839,
+    0.878
+   ],
+   "mirror": 0.852,
+   "road": 0.879,
+   "perEntry": [
+    {
+     "entry": "mirror|fight:15-1",
+     "label": "vs 15-1 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:15-2",
+     "label": "vs 15-2 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:15-3",
+     "label": "vs 15-3 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.938,
+     "lo": 0.85,
+     "hi": 0.975,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:15-4",
+     "label": "vs 15-4 skirmish's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.875,
+     "lo": 0.772,
+     "hi": 0.935,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:15-5",
+     "label": "vs 15-5 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:15-6",
+     "label": "vs 15-6 elite's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "mirror|fight:15-7",
+     "label": "vs 15-7 miniboss's deck",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.719,
+     "lo": 0.599,
+     "hi": 0.814,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 15-1's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.938,
+     "lo": 0.85,
+     "hi": 0.975,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:road16",
+     "label": "vs reference deck (Map 16) under 15-2's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.359,
+     "lo": 0.253,
+     "hi": 0.482,
+     "n": 64
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field",
+     "kind": "mirror",
+     "neutral": false,
+     "p": 0.859,
+     "lo": 0.754,
+     "hi": 0.924,
+     "n": 64
+    },
+    {
+     "entry": "road|15-1",
+     "label": "15-1 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "road|15-2",
+     "label": "15-2 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "road|15-3",
+     "label": "15-3 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "road|15-4",
+     "label": "15-4 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.906,
+     "lo": 0.81,
+     "hi": 0.956,
+     "n": 64
+    },
+    {
+     "entry": "road|15-5",
+     "label": "15-5 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.859,
+     "lo": 0.754,
+     "hi": 0.924,
+     "n": 64
+    },
+    {
+     "entry": "road|15-6",
+     "label": "15-6 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "road|15-7",
+     "label": "15-7 as the game builds it",
+     "kind": "road",
+     "neutral": false,
+     "p": 0.594,
+     "lo": 0.471,
+     "hi": 0.705,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:15-1",
+     "label": "vs 15-1 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 1,
+     "lo": 0.943,
+     "hi": 1,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:15-2",
+     "label": "vs 15-2 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:15-3",
+     "label": "vs 15-3 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.938,
+     "lo": 0.85,
+     "hi": 0.975,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:15-4",
+     "label": "vs 15-4 skirmish's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:15-5",
+     "label": "vs 15-5 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.953,
+     "lo": 0.871,
+     "hi": 0.984,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:15-6",
+     "label": "vs 15-6 elite's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.922,
+     "lo": 0.83,
+     "hi": 0.966,
+     "n": 64
+    },
+    {
+     "entry": "neutral|fight:15-7",
+     "label": "vs 15-7 miniboss's deck (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.844,
+     "lo": 0.736,
+     "hi": 0.913,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:starter",
+     "label": "vs reference starter deck under 15-1's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.828,
+     "lo": 0.718,
+     "hi": 0.901,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:road16",
+     "label": "vs reference deck (Map 16) under 15-2's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.422,
+     "lo": 0.309,
+     "hi": 0.544,
+     "n": 64
+    },
+    {
+     "entry": "neutral|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field (no field effects)",
+     "kind": "mirror",
+     "neutral": true,
+     "p": 0.984,
+     "lo": 0.917,
+     "hi": 0.997,
+     "n": 64
+    }
+   ]
+  }
+ },
+ "phase2": {
+  "search": {
+   "method": "ga",
+   "games": 7310,
+   "gens": 2,
+   "restarts": 1,
+   "runs": [
+    {
+     "best": "cave-pseudoscorpion:5,compost-grub:2,crocodile-ambusher:1,fiddler-crab-swarm:1,giant-clam:1,giant-water-bug:1,peat-cutter-vole:1,plains-zebra:1,riptide-eel:1,star-nosed-mole:5,swordfish-spearman:1",
+     "f": 0.873,
+     "gens": 2,
+     "games": 7310,
+     "top": [
+      "cave-pseudoscorpion:5,compost-grub:2,crocodile-ambusher:1,fiddler-crab-swarm:1,giant-clam:1,giant-water-bug:1,peat-cutter-vole:1,plains-zebra:1,riptide-eel:1,star-nosed-mole:5,swordfish-spearman:1",
+      "cave-pseudoscorpion:5,compost-grub:2,fiddler-crab-swarm:1,lantern-spark-fly:3,peat-cutter-vole:1,plains-zebra:1,riptide-eel:1,star-nosed-mole:5,swordfish-spearman:1",
+      "anhinga-spearbird:1,bramble-hoglet:1,cave-pseudoscorpion:5,compost-grub:2,fen-mink:1,fiddler-crab-swarm:1,peat-cutter-vole:1,plains-zebra:4,proboscis-monkey:1,riptide-eel:1,star-nosed-mole:1,swordfish-spearman:1",
+      "anhinga-spearbird:1,border-collie:1,cataphract-destrier:1,cave-pseudoscorpion:4,duckling:1,dung-beetle:1,gale-swift:4,lotus-frog:1,plains-zebra:4,star-nosed-mole:2"
+     ]
+    }
+   ]
+  },
+  "screenBaseline": 0.873,
+  "screened": 1,
+  "topSwaps": [
+   {
+    "card": "lantern-spark-fly",
+    "name": "Lantern Spark Fly",
+    "rarity": "uncommon",
+    "obtainMap": 16,
+    "copies": 3,
+    "out": [
+     "crocodile-ambusher",
+     "giant-water-bug",
+     "giant-clam"
+    ],
+    "score": 0.872,
+    "delta": -0.001,
+    "n": 32
+   }
+  ],
+  "best": null,
+  "gainOverPhase1": 0
+ },
+ "optimum": "phase1",
+ "optima": [
+  {
+   "i": 0,
+   "deck": {
+    "cave-pseudoscorpion": 5,
+    "compost-grub": 2,
+    "crocodile-ambusher": 1,
+    "fiddler-crab-swarm": 1,
+    "giant-clam": 1,
+    "giant-water-bug": 1,
+    "peat-cutter-vole": 1,
+    "plains-zebra": 1,
+    "riptide-eel": 1,
+    "star-nosed-mole": 5,
+    "swordfish-spearman": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "compost-grub",
+     "name": "Chafer Grub",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "crocodile-ambusher",
+     "name": "Nile Crocodile",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fiddler-crab-swarm",
+     "name": "Fiddler Crab Swarm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-clam",
+     "name": "Giant Clam",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "giant-water-bug",
+     "name": "Giant Water Bug",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "peat-cutter-vole",
+     "name": "Peat-cutter Vole",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "plains-zebra",
+     "name": "Plains Zebra",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "riptide-eel",
+     "name": "Riptide Eel",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.859,
+   "ci": [
+    0.839,
+    0.878
+   ],
+   "copiesApartFromOptimum": 0
+  },
+  {
+   "i": 1,
+   "deck": {
+    "anhinga-spearbird": 1,
+    "bramble-hoglet": 1,
+    "cave-pseudoscorpion": 5,
+    "compost-grub": 2,
+    "fen-mink": 1,
+    "fiddler-crab-swarm": 1,
+    "peat-cutter-vole": 1,
+    "plains-zebra": 4,
+    "proboscis-monkey": 1,
+    "riptide-eel": 1,
+    "star-nosed-mole": 1,
+    "swordfish-spearman": 1
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "plains-zebra",
+     "name": "Plains Zebra",
+     "copies": 4,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "compost-grub",
+     "name": "Chafer Grub",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "anhinga-spearbird",
+     "name": "Anhinga",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "bramble-hoglet",
+     "name": "Bramble Hoglet",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fen-mink",
+     "name": "Fen Mink",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "fiddler-crab-swarm",
+     "name": "Fiddler Crab Swarm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "peat-cutter-vole",
+     "name": "Peat-cutter Vole",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "proboscis-monkey",
+     "name": "Proboscis Monkey",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "riptide-eel",
+     "name": "Riptide Eel",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "swordfish-spearman",
+     "name": "Swordfish",
+     "copies": 1,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.856,
+   "ci": [
+    0.837,
+    0.876
+   ],
+   "copiesApartFromOptimum": 7
+  },
+  {
+   "i": 2,
+   "deck": {
+    "anhinga-spearbird": 1,
+    "border-collie": 1,
+    "cataphract-destrier": 1,
+    "cave-pseudoscorpion": 4,
+    "duckling": 1,
+    "dung-beetle": 1,
+    "gale-swift": 4,
+    "lotus-frog": 1,
+    "plains-zebra": 4,
+    "star-nosed-mole": 2
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "gale-swift",
+     "name": "Common Swift",
+     "copies": 4,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "plains-zebra",
+     "name": "Plains Zebra",
+     "copies": 4,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "anhinga-spearbird",
+     "name": "Anhinga",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "cataphract-destrier",
+     "name": "Barded Horse",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "duckling",
+     "name": "Duckling",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "dung-beetle",
+     "name": "Dung Beetle",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "lotus-frog",
+     "name": "Green Frog",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.857,
+   "ci": [
+    0.838,
+    0.876
+   ],
+   "copiesApartFromOptimum": 13
+  },
+  {
+   "i": 3,
+   "deck": {
+    "burrowing-owl": 1,
+    "cave-pseudoscorpion": 5,
+    "dolphin-knight": 3,
+    "field-mouse": 1,
+    "gale-swift": 2,
+    "lovebird": 1,
+    "silver-minnow": 1,
+    "slow-worm": 1,
+    "star-nosed-mole": 5
+   },
+   "cards": [
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 5,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "dolphin-knight",
+     "name": "Helmeted Dolphin",
+     "copies": 3,
+     "rarity": "rare",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "gale-swift",
+     "name": "Common Swift",
+     "copies": 2,
+     "rarity": "common",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "burrowing-owl",
+     "name": "Burrowing Owl",
+     "copies": 1,
+     "rarity": "uncommon",
+     "inMapPool": true,
+     "owned": false,
+     "outOfMap": false
+    },
+    {
+     "id": "field-mouse",
+     "name": "Field Mouse",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "lovebird",
+     "name": "Lovebird",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "silver-minnow",
+     "name": "Minnow",
+     "copies": 1,
+     "rarity": "starter",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    },
+    {
+     "id": "slow-worm",
+     "name": "Slow-worm",
+     "copies": 1,
+     "rarity": "common",
+     "inMapPool": false,
+     "owned": true,
+     "outOfMap": false
+    }
+   ],
+   "score": 0.869,
+   "ci": [
+    0.851,
+    0.887
+   ],
+   "copiesApartFromOptimum": 10
+  }
+ ],
+ "optimaH2H": [
+  [
+   null,
+   {
+    "p": 0.661,
+    "elo": 116,
+    "n": 112
+   },
+   {
+    "p": 0.491,
+    "elo": -6,
+    "n": 112
+   },
+   {
+    "p": 0.375,
+    "elo": -89,
+    "n": 112
+   }
+  ],
+  [
+   {
+    "p": 0.339,
+    "elo": -116,
+    "n": 112
+   },
+   null,
+   {
+    "p": 0.446,
+    "elo": -37,
+    "n": 112
+   },
+   {
+    "p": 0.259,
+    "elo": -183,
+    "n": 112
+   }
+  ],
+  [
+   {
+    "p": 0.509,
+    "elo": 6,
+    "n": 112
+   },
+   {
+    "p": 0.554,
+    "elo": 37,
+    "n": 112
+   },
+   null,
+   {
+    "p": 0.464,
+    "elo": -25,
+    "n": 112
+   }
+  ],
+  [
+   {
+    "p": 0.625,
+    "elo": 89,
+    "n": 112
+   },
+   {
+    "p": 0.741,
+    "elo": 183,
+    "n": 112
+   },
+   {
+    "p": 0.536,
+    "elo": 25,
+    "n": 112
+   },
+   null
+  ]
+ ],
+ "optimaConsidered": 10,
+ "ladder": null,
+ "road": [
+  {
+   "node": "15-1",
+   "kind": "skirmish",
+   "target": 0.9,
+   "optimum": 1,
+   "ci": [
+    0.943,
+    1
+   ],
+   "n": 64
+  },
+  {
+   "node": "15-2",
+   "kind": "skirmish",
+   "target": 0.84,
+   "optimum": 0.953,
+   "ci": [
+    0.871,
+    0.984
+   ],
+   "n": 64
+  },
+  {
+   "node": "15-3",
+   "kind": "skirmish",
+   "target": 0.78,
+   "optimum": 0.922,
+   "ci": [
+    0.83,
+    0.966
+   ],
+   "n": 64
+  },
+  {
+   "node": "15-4",
+   "kind": "skirmish",
+   "target": 0.72,
+   "optimum": 0.906,
+   "ci": [
+    0.81,
+    0.956
+   ],
+   "n": 64
+  },
+  {
+   "node": "15-5",
+   "kind": "elite",
+   "target": 0.66,
+   "optimum": 0.859,
+   "ci": [
+    0.754,
+    0.924
+   ],
+   "n": 64
+  },
+  {
+   "node": "15-6",
+   "kind": "elite",
+   "target": 0.6,
+   "optimum": 0.922,
+   "ci": [
+    0.83,
+    0.966
+   ],
+   "n": 64
+  },
+  {
+   "node": "15-7",
+   "kind": "miniboss",
+   "target": 0.4,
+   "optimum": 0.594,
+   "ci": [
+    0.471,
+    0.705
+   ],
+   "n": 64
+  }
+ ],
+ "fieldImpact": [
+  {
+   "opponent": "fight:15-1",
+   "node": "15-1",
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass",
+   "withField": 1,
+   "noField": 1,
+   "delta": 0,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "opponent": "fight:15-2",
+   "node": "15-2",
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy",
+   "withField": 0.953,
+   "noField": 0.984,
+   "delta": -0.031,
+   "ci": [
+    -0.091,
+    0.029
+   ]
+  },
+  {
+   "opponent": "fight:15-3",
+   "node": "15-3",
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T1",
+   "withField": 0.938,
+   "noField": 0.938,
+   "delta": 0,
+   "ci": [
+    -0.084,
+    0.084
+   ]
+  },
+  {
+   "opponent": "fight:15-4",
+   "node": "15-4",
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, undergrowth, undergrowthAs prairieGrass",
+   "withField": 0.875,
+   "noField": 0.984,
+   "delta": -0.109,
+   "ci": [
+    -0.196,
+    -0.023
+   ]
+  },
+  {
+   "opponent": "fight:15-5",
+   "node": "15-5",
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), wind windy",
+   "withField": 0.953,
+   "noField": 0.953,
+   "delta": 0,
+   "ci": [
+    -0.073,
+    0.073
+   ]
+  },
+  {
+   "opponent": "fight:15-6",
+   "node": "15-6",
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind windy",
+   "withField": 0.922,
+   "noField": 0.922,
+   "delta": 0,
+   "ci": [
+    -0.093,
+    0.093
+   ]
+  },
+  {
+   "opponent": "fight:15-7",
+   "node": "15-7",
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T2 (Nursing 1), undergrowth, undergrowthAs prairieGrass, wind gale",
+   "withField": 0.719,
+   "noField": 0.844,
+   "delta": -0.125,
+   "ci": [
+    -0.267,
+    0.017
+   ]
+  },
+  {
+   "opponent": "ref:starter",
+   "node": "15-1",
+   "rules": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass",
+   "withField": 0.938,
+   "noField": 0.828,
+   "delta": 0.109,
+   "ci": [
+    0,
+    0.219
+   ]
+  },
+  {
+   "opponent": "ref:road16",
+   "node": "15-2",
+   "rules": "aiGuardLethal, phase cycle, terrain Open Meadow T1, wind windy",
+   "withField": 0.359,
+   "noField": 0.422,
+   "delta": -0.062,
+   "ci": [
+    -0.231,
+    0.106
+   ]
+  },
+  {
+   "opponent": "ref:expected",
+   "node": "15-3",
+   "rules": "aiGuardLethal, phase day, terrain Open Meadow T1",
+   "withField": 0.859,
+   "noField": 0.984,
+   "delta": -0.125,
+   "ci": [
+    -0.215,
+    -0.035
+   ]
+  }
+ ],
+ "gap": [
+  {
+   "opponent": "fight:15-1",
+   "label": "15-1 skirmish's deck",
+   "kind": "skirmish",
+   "node": "15-1",
+   "target": 0.9,
+   "h2h": 1,
+   "h2hCI": [
+    0.943,
+    1
+   ],
+   "elo": 842,
+   "eloCI": [
+    489,
+    842
+   ],
+   "n": 64,
+   "asPlayer": 0.088,
+   "optimumSame": 0.847,
+   "pointsBelow": 75.9,
+   "pointsCI": 3.2
+  },
+  {
+   "opponent": "fight:15-2",
+   "label": "15-2 skirmish's deck",
+   "kind": "skirmish",
+   "node": "15-2",
+   "target": 0.84,
+   "h2h": 0.953,
+   "h2hCI": [
+    0.871,
+    0.984
+   ],
+   "elo": 523,
+   "eloCI": [
+    332,
+    715
+   ],
+   "n": 64,
+   "asPlayer": 0.369,
+   "optimumSame": 0.851,
+   "pointsBelow": 48.1,
+   "pointsCI": 4.4
+  },
+  {
+   "opponent": "fight:15-3",
+   "label": "15-3 skirmish's deck",
+   "kind": "skirmish",
+   "node": "15-3",
+   "target": 0.78,
+   "h2h": 0.938,
+   "h2hCI": [
+    0.85,
+    0.975
+   ],
+   "elo": 470,
+   "eloCI": [
+    301,
+    640
+   ],
+   "n": 64,
+   "asPlayer": 0.41,
+   "optimumSame": 0.852,
+   "pointsBelow": 44.2,
+   "pointsCI": 4.5
+  },
+  {
+   "opponent": "fight:15-4",
+   "label": "15-4 skirmish's deck",
+   "kind": "skirmish",
+   "node": "15-4",
+   "target": 0.72,
+   "h2h": 0.875,
+   "h2hCI": [
+    0.772,
+    0.935
+   ],
+   "elo": 338,
+   "eloCI": [
+    212,
+    464
+   ],
+   "n": 64,
+   "asPlayer": 0.274,
+   "optimumSame": 0.857,
+   "pointsBelow": 58.3,
+   "pointsCI": 4.3
+  },
+  {
+   "opponent": "fight:15-5",
+   "label": "15-5 elite's deck",
+   "kind": "elite",
+   "node": "15-5",
+   "target": 0.66,
+   "h2h": 0.953,
+   "h2hCI": [
+    0.871,
+    0.984
+   ],
+   "elo": 523,
+   "eloCI": [
+    332,
+    715
+   ],
+   "n": 64,
+   "asPlayer": 0.381,
+   "optimumSame": 0.851,
+   "pointsBelow": 47,
+   "pointsCI": 4.4
+  },
+  {
+   "opponent": "fight:15-6",
+   "label": "15-6 elite's deck",
+   "kind": "elite",
+   "node": "15-6",
+   "target": 0.6,
+   "h2h": 0.922,
+   "h2hCI": [
+    0.83,
+    0.966
+   ],
+   "elo": 429,
+   "eloCI": [
+    275,
+    582
+   ],
+   "n": 64,
+   "asPlayer": 0.47,
+   "optimumSame": 0.853,
+   "pointsBelow": 38.3,
+   "pointsCI": 4.4
+  },
+  {
+   "opponent": "fight:15-7",
+   "label": "15-7 miniboss's deck",
+   "kind": "miniboss",
+   "node": "15-7",
+   "target": 0.4,
+   "h2h": 0.719,
+   "h2hCI": [
+    0.599,
+    0.814
+   ],
+   "elo": 163,
+   "eloCI": [
+    69,
+    257
+   ],
+   "n": 64,
+   "asPlayer": 0.653,
+   "optimumSame": 0.87,
+   "pointsBelow": 21.6,
+   "pointsCI": 4.2
+  },
+  {
+   "opponent": "ref:starter",
+   "label": "reference starter deck under 15-1's field",
+   "kind": "reference",
+   "node": "15-1",
+   "target": null,
+   "h2h": 0.938,
+   "h2hCI": [
+    0.85,
+    0.975
+   ],
+   "elo": 470,
+   "eloCI": [
+    301,
+    640
+   ],
+   "n": 64,
+   "asPlayer": 0.488,
+   "optimumSame": 0.852,
+   "pointsBelow": 36.4,
+   "pointsCI": 4.6
+  },
+  {
+   "opponent": "ref:road16",
+   "label": "reference deck (Map 16) under 15-2's field",
+   "kind": "reference",
+   "node": "15-2",
+   "target": null,
+   "h2h": 0.359,
+   "h2hCI": [
+    0.253,
+    0.482
+   ],
+   "elo": -100,
+   "eloCI": [
+    -188,
+    -13
+   ],
+   "n": 64,
+   "asPlayer": 0.861,
+   "optimumSame": 0.899,
+   "pointsBelow": 3.8,
+   "pointsCI": 3.5
+  },
+  {
+   "opponent": "ref:expected",
+   "label": "expected player deck (expectedPlayerDeck) under 15-3's field",
+   "kind": "reference",
+   "node": "15-3",
+   "target": null,
+   "h2h": 0.859,
+   "h2hCI": [
+    0.754,
+    0.924
+   ],
+   "elo": 314,
+   "eloCI": [
+    194,
+    434
+   ],
+   "n": 64,
+   "asPlayer": 0.446,
+   "optimumSame": 0.858,
+   "pointsBelow": 41.3,
+   "pointsCI": 4.5
+  }
+ ]
+}

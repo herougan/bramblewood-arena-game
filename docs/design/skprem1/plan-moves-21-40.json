@@ -1,0 +1,19 @@
+{
+ "_about": "SKPREM1 (2026-12-14) Maps 21-40 moves: cards SKMAP2 made the premier carriers of a later map but that also sat on an earlier list leave the earlier list (Red Crossbill and Acorn-pelter Squirrel: Serrated Arrow, Map 24; Carrion Crow: Scavenger, Map 30; Apollo Butterfly: Enfeeble, Map 28; Badger Stonemason and Marmot Stonecutter: Quarrying, Map 26); the earlier map's fights swap them for a card of the same list (sizes kept; Pinecone Drop's leader the Red Squirrel). Applied by tools/consist1/apply_2026_12_13.js --stamp '2026-12-14 (SKPREM1)'. The Tasmanian Devil (Carrion, on no list) joins Bone Canyon's list through plan-lists-21-40.json (tools/skmap2/apply_2026_12_13.py, which makes it a pack card of the map).",
+ "lists": {
+  "mt": {"del": ["pinecone-crossbill", "acorn-pelter-squirrel", "carrion-crow"], "why": "Serrated Arrow premieres on Map 24 (the Scout Camp lists both arrows' carriers), Scavenger on Map 30 (the Tar Pits list the crow)"},
+  "mv": {"del": ["apollo-butterfly", "badger-stonemason", "marmot-stonecutter"], "why": "Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)"}
+ },
+ "fights": {
+  "mt:16-1": {"swap": {"pinecone-crossbill": "snow-bunting-archer"}, "why": "Red Crossbill to Map 24"},
+  "mt:16-2": {"swap": {"pinecone-crossbill": "icefletch-fox"}, "leaders": ["cone-cutter-squirrel"], "showcase": "cone-cutter-squirrel", "why": "Red Crossbill and Acorn-pelter Squirrel (the leader) to Map 24"},
+  "mt:16-3": {"swap": {"pinecone-crossbill": "snow-bunting-archer"}, "why": "Red Crossbill to Map 24"},
+  "mt:16-4": {"swap": {"pinecone-crossbill": "icefletch-fox"}, "why": "Red Crossbill to Map 24"},
+  "mt:16-6": {"swap": {"pinecone-crossbill": "snow-bunting-archer"}, "why": "Red Crossbill to Map 24"},
+  "mt:16-7": {"swap": {"pinecone-crossbill": "snow-bunting-archer", "acorn-pelter-squirrel": "icefletch-fox"}, "why": "Red Crossbill and Acorn-pelter Squirrel to Map 24"},
+  "mv:11-A-1": {"swap": {"apollo-butterfly": "chipmunk-hoarder"}, "why": "Apollo Butterfly to Map 28"},
+  "mv:11-A-2": {"swap": {"apollo-butterfly": "chipmunk-hoarder"}, "why": "Apollo Butterfly to Map 28"},
+  "mv:11-A-3": {"swap": {"apollo-butterfly": "chipmunk-hoarder"}, "why": "Apollo Butterfly to Map 28"},
+  "mv:11-A-4": {"swap": {"apollo-butterfly": "chipmunk-hoarder"}, "why": "Apollo Butterfly to Map 28"}
+ }
+}

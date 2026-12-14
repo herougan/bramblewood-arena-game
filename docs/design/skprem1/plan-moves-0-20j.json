@@ -1,0 +1,7 @@
+{
+ "_about": "SKPREM1 (2026-12-14): Wing Lines (1-A-2) takes a Buck Brawler (the Land Tiller and the Rodent King are a two-card family); Cypress Roots (5-3) fields 3 of its leader, the Cottonmouth (its Venom Glands boon needs a Venomous card since the Raft Spider lost Venomous; SKLEAD1: a leader 3+ times).",
+ "fights": {
+  "mq:1-A-2": {"swap": {"land-tiller": "buck-brawler"}, "why": "skir1: Land Tiller + Rodent King a two-card family"},
+  "mw:5-3": {"swap": {"nutria-reedcutter": "cottonmouth-matriarch"}, "why": "skir1: the Venom Glands boon needs a Venomous card"}
+ }
+}

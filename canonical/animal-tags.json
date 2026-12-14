@@ -65,9 +65,9 @@
   }
  ],
  "counts": {
-  "cards": 1066,
-  "creatures": 967,
-  "tagged": 969,
+  "cards": 1071,
+  "creatures": 972,
+  "tagged": 974,
   "animals": 422,
   "groups": 163,
   "withSubtype": 100,
@@ -94,7 +94,7 @@
    "ee": 8,
    "flavor": 14,
    "icon": 67,
-   "name": 706,
+   "name": 711,
    "proposed": 20,
    "type": 99
   },
@@ -102,8 +102,8 @@
    "hummingbird": 44,
    "otter": 43,
    "fish": 35,
+   "lizard": 24,
    "beetle": 23,
-   "lizard": 23,
    "cat": 19,
    "turtle": 19,
    "fox": 19,
@@ -114,8 +114,8 @@
    "salamander": 17,
    "snake": 16,
    "rabbit": 16,
+   "owl": 14,
    "heron": 14,
-   "owl": 13,
    "spider": 13,
    "crow": 13,
    "songbird": 13,
@@ -11245,6 +11245,58 @@
    "creature": true,
    "animal": "mammoth",
    "group": "elephant",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "raccoon-burglar",
+   "name": "Raccoon Burglar",
+   "icon": "🦝",
+   "creature": true,
+   "animal": "raccoon",
+   "group": "raccoon",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "firehawk",
+   "name": "Firehawk",
+   "icon": "🔥",
+   "creature": true,
+   "animal": "hawk",
+   "group": "hawk",
+   "subtype": null,
+   "how": "name",
+   "note": "SUBFAC1: animal set in cards.json (the icon would say eagle)"
+  },
+  {
+   "id": "owl-scholar",
+   "name": "Owl Scholar",
+   "icon": "🦉",
+   "creature": true,
+   "animal": "owl",
+   "group": "owl",
+   "subtype": null,
+   "how": "name"
+  },
+  {
+   "id": "tithe-taker",
+   "name": "Tithe-Taker",
+   "icon": "😈",
+   "creature": true,
+   "animal": "tasmanian devil",
+   "group": "marsupial",
+   "subtype": null,
+   "how": "name",
+   "note": "SUBFAC1: animal set in cards.json"
+  },
+  {
+   "id": "barking-gecko-elder",
+   "name": "Barking Gecko Elder",
+   "icon": "🦎",
+   "creature": true,
+   "animal": "gecko",
+   "group": "lizard",
    "subtype": null,
    "how": "name"
   }

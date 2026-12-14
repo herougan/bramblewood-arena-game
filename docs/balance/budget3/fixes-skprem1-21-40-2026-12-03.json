@@ -1,0 +1,166 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids raven-scout,tidepool-trapper-crab,hooded-pitohui,inkcoat-jaguar,kakapo,chained-binturong,slow-loris --tag skprem1-21-40; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "tidepool-trapper-crab",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 62% L3 58% L10 59%",
+   "after": "L1 62% L3 63% L10 63%",
+   "note": "under L1 62% L3 58% L10 59% -> L1 62% L3 63% L10 63%; 2/5 -> 2/5; levelBonus 7:0/2 10:0/1 -> 2:0/1 7:0/2 10:0/1 (skills and their levels kept).",
+   "why": "L3 58% of N 19.14 (cap 2 16%), S 0.1: crabClaws 0.1",
+   "pkg": "skprem1-21-40"
+  },
+  {
+   "id": "slow-loris",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 3,
+      "skills": {
+       "poison": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 7,
+    "levelBonus": {
+     "7": {
+      "health": 3,
+      "skills": {
+       "poison": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 92% L3 86% L10 106%!",
+   "after": "L1 92% L3 86% L10 98%",
+   "note": "over L1 92% L3 86% L10 106%! -> L1 92% L3 86% L10 98%; 3/7 -> 3/7; levelBonus 4:0/2 7:0/3 10:1/0 -> 7:0/3 10:1/0 (skills and their levels kept).",
+   "why": "L10 106% of N 27.22 (cap 2 42%), S 4.75: poison 4.75",
+   "pkg": "skprem1-21-40"
+  },
+  {
+   "id": "chained-binturong",
+   "status": "over",
+   "map": 35,
+   "from": {
+    "attack": 4,
+    "health": 10
+   },
+   "to": {
+    "attack": 3,
+    "health": 6
+   },
+   "before": "L1 98% L3 96% L10 119%!",
+   "after": "L1 71% L3 70% L10 98%",
+   "note": "over L1 98% L3 96% L10 119%! -> L1 71% L3 70% L10 98%; 4/10 -> 3/6 (skills and their levels kept).",
+   "why": "L10 119% of N 33.7 (cap 2 59%), S 3.01: rage 3.01",
+   "pkg": "skprem1-21-40"
+  },
+  {
+   "id": "kakapo",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 4,
+    "health": 15
+   },
+   "to": {
+    "attack": 4,
+    "health": 12
+   },
+   "before": "L1 94% L3 107%! L10 102%!",
+   "after": "L1 85% L3 98% L10 95%",
+   "note": "over L1 94% L3 107%! L10 102%! -> L1 85% L3 98% L10 95%; 4/15 -> 4/12 (skills and their levels kept).",
+   "why": "L3 107% of N 36.42 (cap 2 41%), S 11.77: stealth 6.88, onDeath → drawCard 3.28, nocturnal 1.61",
+   "pkg": "skprem1-21-40"
+  },
+  {
+   "id": "hooded-pitohui",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 8
+   },
+   "to": {
+    "attack": 2,
+    "health": 7
+   },
+   "before": "L1 113%! L3 105%! L10 114%!",
+   "after": "L1 91% L3 85% L10 98%",
+   "note": "over L1 113%! L3 105%! L10 114%! -> L1 91% L3 85% L10 98%; 3/8 -> 2/7 (skills and their levels kept).",
+   "why": "L1 113% of N 25.36 (cap 2 35%), S 5.08: thorns 5.08",
+   "pkg": "skprem1-21-40"
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "status": "over",
+   "map": 34,
+   "from": {
+    "attack": 5,
+    "health": 13
+   },
+   "to": {
+    "attack": 3,
+    "health": 12
+   },
+   "before": "L1 112%! L3 116%! L10 113%!",
+   "after": "L1 89% L3 95% L10 97%",
+   "note": "over L1 112%! L3 116%! L10 113%! -> L1 89% L3 95% L10 97%; 5/13 -> 3/12 (skills and their levels kept).",
+   "why": "L1 112% of N 31.31 (cap 2 45%), S 6.9: stealth 6.88, nocturnal 0.02",
+   "pkg": "skprem1-21-40"
+  }
+ ],
+ "flags": [
+  {
+   "id": "raven-scout",
+   "status": "under",
+   "kind": "owner",
+   "why": "owner live edit holds its stats ({\"attack\":1,\"health\":null}): L3 58% of N 19.39 (cap 2 12%), S 0.27: keenSense 0.27"
+  }
+ ]
+}

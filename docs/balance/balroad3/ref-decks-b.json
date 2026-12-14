@@ -1,0 +1,304 @@
+{
+ "road": {
+  "16": {
+   "pool": 89,
+   "score": 77.4,
+   "repaired": [
+    "ent x3 -> wolf-spider-mother x3"
+   ],
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "bear-cub",
+     "name": "Bear Cub",
+     "n": 1
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "worker-ant",
+     "name": "Wood Ant",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    },
+    {
+     "id": "quillguard",
+     "name": "Porcupine",
+     "n": 3
+    },
+    {
+     "id": "cobalt-talon-skirmisher",
+     "name": "Cobalt Talon Skirmisher",
+     "n": 3
+    },
+    {
+     "id": "conch-herald",
+     "name": "Conch Herald",
+     "n": 1
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "n": 3
+    }
+   ],
+   "level": 3.18,
+   "generated": "2026-12-14"
+  },
+  "17": {
+   "pool": 91,
+   "score": 64.1,
+   "repaired": [
+    "ent x3 -> wolf-spider-mother x3",
+    "strangler-vine x1 -> fleetfootd x1"
+   ],
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "worker-ant",
+     "name": "Wood Ant",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 3
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "n": 3
+    },
+    {
+     "id": "monarch-wingblade",
+     "name": "Monarch Butterfly",
+     "n": 1
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "n": 3
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 1
+    }
+   ],
+   "level": 3.36,
+   "generated": "2026-12-14"
+  },
+  "18": {
+   "pool": 95,
+   "score": 83.4,
+   "repaired": [
+    "ent x3 -> wolf-spider-mother x3"
+   ],
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "n": 3
+    },
+    {
+     "id": "hedgehog-scout",
+     "name": "Hedgehog Scout",
+     "n": 3
+    },
+    {
+     "id": "monarch-wingblade",
+     "name": "Monarch Butterfly",
+     "n": 1
+    },
+    {
+     "id": "crimson-wing-duelist-cadet",
+     "name": "Crimson Wing Duelist Cadet",
+     "n": 1
+    },
+    {
+     "id": "amber-cicada",
+     "name": "Cicada",
+     "n": 1
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "n": 3
+    }
+   ],
+   "level": 3.54,
+   "generated": "2026-12-14"
+  },
+  "19": {
+   "pool": 98,
+   "score": 70.2,
+   "repaired": [
+    "ent x3 -> echo-screecher x3",
+    "rock-pool-starfish x1 -> puddle-skimmer x1"
+   ],
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    },
+    {
+     "id": "monarch-wingblade",
+     "name": "Monarch Butterfly",
+     "n": 1
+    },
+    {
+     "id": "crimson-wing-duelist-cadet",
+     "name": "Crimson Wing Duelist Cadet",
+     "n": 1
+    },
+    {
+     "id": "savanna-cheetah",
+     "name": "Cheetah",
+     "n": 2
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 1
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "n": 3
+    },
+    {
+     "id": "echo-screecher",
+     "name": "Echo Screecher",
+     "n": 3
+    },
+    {
+     "id": "puddle-skimmer",
+     "name": "Pond Skater",
+     "n": 1
+    }
+   ],
+   "level": 3.72,
+   "generated": "2026-12-14"
+  },
+  "20": {
+   "pool": 103,
+   "score": 63,
+   "repaired": [
+    "blue-ringed-octopus x1 -> talon-archer x1",
+    "rock-pool-starfish x1 -> echo-screecher x1"
+   ],
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 3
+    },
+    {
+     "id": "monarch-wingblade",
+     "name": "Monarch Butterfly",
+     "n": 1
+    },
+    {
+     "id": "crimson-wing-duelist-cadet",
+     "name": "Crimson Wing Duelist Cadet",
+     "n": 1
+    },
+    {
+     "id": "savanna-cheetah",
+     "name": "Cheetah",
+     "n": 2
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 1
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "name": "Common Kestrel",
+     "n": 2
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe",
+     "n": 3
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "n": 1
+    },
+    {
+     "id": "echo-screecher",
+     "name": "Echo Screecher",
+     "n": 1
+    }
+   ],
+   "level": 3.9,
+   "generated": "2026-12-14"
+  }
+ },
+ "note": "Map reference decks, a record (tools/skirmish_pass.js decks --pool=road --out); not in the game until baked into arena_app.js WINRATE_REF_DECKS.",
+ "pool": "road: Base + every earlier main map's reward cards"
+}

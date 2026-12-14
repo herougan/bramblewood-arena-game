@@ -162,7 +162,7 @@ ok(swings('kf-fence', 'kf-fly', 40) > 5, 'a Flyer is still out of reach half the
 { const {e, P} = mk(2); const K = put(e, P, 1, 'kf-keen', 0); const B = put(e, P, 2, 'kf-blinder', 0); for(let i = 0; i < 5; i++) e.debugAttack(P, so, B.uid, {}, []);
   ok(!(K.blind > 0), 'nothing can Blind it'); }
 // (BF5, two skills at most) the Ore-Smelter Mole and the Subterraneaner lost Keen Sense to the cut; the Quarry Mole keeps it
-{ const moles = ['star-nosed-mole'] /* 2026-12-01 (SKILLVAR1): quarry-mole → star-nosed-mole (the Quarry Mole's line is Foraging 1 now) */; ok(moles.every(id=> !!base[id].effects.keenSense /* 2026-12-01 (SKILLVAR1): Keen Sense is {sees:'dark'} since ENG28, not true */), 'the moles have Keen Sense (the Quarry Mole; BF5 cut the other two)'); }
+{ const moles = ['star-nosed-mole'] /* 2026-12-01 (SKILLVAR1): quarry-mole → star-nosed-mole (the Quarry Mole's line is Foraging 1 now) */; ok(moles.every(id=> !base[id].effects.keenSense && base[id].effects.foraging) /* 2026-12-14 (SKPREM1): Darksight (Keen Sense {sees:'dark'}) is on no row of the owner's Maps 0-40 table; the Star-nosed Mole forages instead */, 'the moles forage (the Star-nosed Mole; its Darksight went with SKPREM1)'); }
 
 // ---- 10. New cards from the list
 { const h = base['hammerhead-shark'], g = base['ironback-gorilla'];

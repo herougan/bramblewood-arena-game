@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-11-02T02:33:40.877Z",
- "fingerprint": "6035264fa026",
+ "generated": "2026-12-13T17:56:46.444Z",
+ "fingerprint": "ad53d74c13f2",
  "map": {
   "id": "m1",
   "num": 0,
@@ -10,41 +10,33 @@
  "level": 1,
  "pool": [
   "ant-scout",
-  "beaver-lumberjack",
-  "bee-forager",
-  "bee-sentry",
   "chipmunk-forager",
-  "chipmunk-skirmisher",
   "cottontail",
   "crossed-eyes",
   "duck-paddler",
-  "duckling",
   "earthworm",
+  "farm-dog",
+  "hedgerow-shrew",
   "honey-bee",
   "house-cat",
+  "pond-trout",
   "silver-minnow",
-  "soldier-ant",
-  "terrier-pup",
   "worker-ant"
  ],
  "poolNames": [
   "Ant Scout",
-  "Beaver Lumberjack",
-  "Bee Forager",
-  "Bee Sentry",
-  "Chipmunk Forager",
-  "Chipmunk Skirmisher",
+  "Chipmunk",
   "Cottontail",
-  "Crossed-Eyes",
+  "Rock Pigeon",
   "Duck Paddler",
-  "Duckling",
   "Earthworm",
+  "Farm Dog",
+  "Common Shrew",
   "Honey Bee",
   "House Cat",
-  "Silver Minnow",
-  "Soldier Ant",
-  "Terrier Pup",
-  "Worker Ant"
+  "Brown Trout",
+  "Minnow",
+  "Wood Ant"
  ],
  "rule": {
   "maxUnique": 6,
@@ -94,16 +86,6 @@
  ],
  "focuses": [
   {
-   "id": "family:flying",
-   "label": "flying (skill family)",
-   "cards": [
-    "bee-forager",
-    "bee-sentry",
-    "honey-bee"
-   ],
-   "need": 8
-  },
-  {
    "id": "open",
    "label": "open (the strongest deck)",
    "cards": null,
@@ -112,37 +94,28 @@
  ],
  "searches": [
   {
-   "focus": "family:flying",
-   "steps": 16,
-   "moves": 7,
-   "games": 3144,
-   "apartFromEarlier": null
-  },
-  {
    "focus": "open",
-   "steps": 15,
-   "moves": 4,
-   "games": 3000,
-   "apartFromEarlier": 10
+   "steps": 38,
+   "moves": 12,
+   "games": 6060,
+   "apartFromEarlier": null
   }
  ],
  "apart": 6,
- "seconds": 71,
- "games": 6336,
+ "seconds": 110,
+ "games": 6156,
  "decks": [
   {
-   "focus": "family:flying",
+   "focus": "open",
    "labels": [
-    "swarm x12",
-    "flying x8"
+    "midrange (average 0.0 Lumber)"
    ],
    "deck": {
     "ant-scout": 4,
-    "bee-forager": 4,
-    "chipmunk-skirmisher": 2,
-    "honey-bee": 4,
-    "soldier-ant": 4,
-    "worker-ant": 2
+    "farm-dog": 4,
+    "hedgerow-shrew": 4,
+    "house-cat": 4,
+    "worker-ant": 4
    },
    "cards": [
     {
@@ -153,155 +126,38 @@
      "rarity": "starter"
     },
     {
-     "id": "bee-forager",
-     "name": "Bee Forager",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "honey-bee",
-     "name": "Honey Bee",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
+     "id": "farm-dog",
+     "name": "Farm Dog",
      "copies": 4,
      "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "chipmunk-skirmisher",
-     "name": "Chipmunk Skirmisher",
-     "copies": 2,
+     "id": "hedgerow-shrew",
+     "name": "Common Shrew",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "house-cat",
+     "name": "House Cat",
+     "copies": 4,
      "cost": 0,
      "rarity": "common"
     },
     {
      "id": "worker-ant",
-     "name": "Worker Ant",
-     "copies": 2,
+     "name": "Wood Ant",
+     "copies": 4,
      "cost": 0,
      "rarity": "starter"
     }
    ],
-   "score": 0.7847,
+   "score": 0.7361,
    "ci": [
-    0.7234,
-    0.846
-   ],
-   "avgLumber": 0,
-   "avgWait": 0.2,
-   "curve": {
-    "0": 20
-   },
-   "resourceMakers": 0,
-   "families": [
-    {
-     "f": "swarm",
-     "n": 12
-    },
-    {
-     "f": "flying",
-     "n": 8
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:0-1",
-     "label": "vs 0-1 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:0-2",
-     "label": "vs 0-2 skirmish's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:0-3",
-     "label": "vs 0-3 skirmish's deck",
-     "p": 0.625,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:0-4",
-     "label": "vs 0-4 skirmish's deck",
-     "p": 0.5417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 0-1's field",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 0-2's field",
-     "p": 0.9167,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 10
-  },
-  {
-   "focus": "open",
-   "labels": [
-    "swarm x8"
-   ],
-   "deck": {
-    "ant-scout": 4,
-    "bee-forager": 4,
-    "chipmunk-skirmisher": 4,
-    "cottontail": 4,
-    "terrier-pup": 4
-   },
-   "cards": [
-    {
-     "id": "ant-scout",
-     "name": "Ant Scout",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "bee-forager",
-     "name": "Bee Forager",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "chipmunk-skirmisher",
-     "name": "Chipmunk Skirmisher",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "cottontail",
-     "name": "Cottontail",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "terrier-pup",
-     "name": "Terrier Pup",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.7014,
-   "ci": [
-    0.6327,
-    0.7701
+    0.6679,
+    0.8043
    ],
    "avgLumber": 0,
    "avgWait": 0,
@@ -309,12 +165,7 @@
     "0": 20
    },
    "resourceMakers": 0,
-   "families": [
-    {
-     "f": "swarm",
-     "n": 8
-    }
-   ],
+   "families": [],
    "perOpponent": [
     {
      "entry": "mirror|fight:0-1",
@@ -325,36 +176,36 @@
     {
      "entry": "mirror|fight:0-2",
      "label": "vs 0-2 skirmish's deck",
-     "p": 0.6667,
+     "p": 0.75,
      "n": 24
     },
     {
      "entry": "mirror|fight:0-3",
      "label": "vs 0-3 skirmish's deck",
-     "p": 0.625,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:0-4",
      "label": "vs 0-4 skirmish's deck",
-     "p": 0.375,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 0-1's field",
-     "p": 0.7917,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 0-2's field",
-     "p": 0.7917,
+     "p": 0.5,
      "n": 24
     }
    ],
    "copiesApartFromOpen": 0
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map m1 --pool ant-scout,beaver-lumberjack,bee-forager,bee-sentry,chipmunk-forager,chipmunk-skirmisher,cottontail,crossed-eyes,duck-paddler,duckling,earthworm,honey-bee,house-cat,silver-minnow,soldier-ant,terrier-pup,worker-ant --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus family:flying,open --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map m1 --pool ant-scout,chipmunk-forager,cottontail,crossed-eyes,duck-paddler,earthworm,farm-dog,hedgerow-shrew,honey-bee,house-cat,pond-trout,silver-minnow,worker-ant --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus open --level 1 --mode map-true"
 }

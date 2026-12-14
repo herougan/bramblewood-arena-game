@@ -1,0 +1,810 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2026-12-14T00:10:49.965Z",
+ "fingerprint": "898d3a5b391d",
+ "map": {
+  "id": "ml",
+  "num": 16,
+  "name": "The Long Grass"
+ },
+ "level": 1,
+ "pool": [
+  "anvil-thrush",
+  "border-collie",
+  "burrowing-owl",
+  "cataphract-destrier",
+  "elderhorn-monarch",
+  "feral-tomcat",
+  "field-vole",
+  "fishing-cat",
+  "fox-warchief",
+  "gale-swift",
+  "grass-tick",
+  "grass-viper",
+  "hawthorn-shieldbug",
+  "ladybird-guard",
+  "mallard-marauder",
+  "mudpuppy",
+  "newt-doctor",
+  "plains-zebra",
+  "pronghorn-racer",
+  "quarry-mole",
+  "redwood-woodpecker",
+  "robin-redbreast",
+  "star-nosed-mole",
+  "swordfish-spearman",
+  "talon-archer",
+  "tsetse-drainer",
+  "warhorse-charger",
+  "wolf-spider-mother"
+ ],
+ "poolNames": [
+  "Song Thrush",
+  "Border Collie",
+  "Burrowing Owl",
+  "Barded Horse",
+  "Elderhorn Monarch",
+  "Tomcat",
+  "Field Vole",
+  "Fishing Cat",
+  "Fox Warchief",
+  "Common Swift",
+  "Grass Tick",
+  "European Adder",
+  "Hawthorn Shieldbug",
+  "Ladybird",
+  "Mallard",
+  "Mudpuppy",
+  "Eastern Newt",
+  "Plains Zebra",
+  "Pronghorn",
+  "European Mole",
+  "Pileated Woodpecker",
+  "Robin Redbreast",
+  "Star-nosed Mole",
+  "Swordfish",
+  "Red-tailed Hawk",
+  "Tsetse Fly",
+  "Warhorse Charger",
+  "Wolf Spider"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "border-collie",
+   "burrowing-owl",
+   "cataphract-destrier",
+   "elderhorn-monarch",
+   "feral-tomcat",
+   "field-vole",
+   "fox-warchief",
+   "gale-swift",
+   "grass-tick",
+   "grass-viper",
+   "mallard-marauder",
+   "plains-zebra",
+   "pronghorn-racer",
+   "quarry-mole",
+   "tsetse-drainer",
+   "warhorse-charger"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 12000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:15-1",
+   "label": "vs 15-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:15-2",
+   "label": "vs 15-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:15-3",
+   "label": "vs 15-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:15-4",
+   "label": "vs 15-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:15-5",
+   "label": "vs 15-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:15-6",
+   "label": "vs 15-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:15-7",
+   "label": "vs 15-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 15-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road16",
+   "label": "vs reference deck (Map 16) under 15-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (3+ Lumber cards)",
+   "cards": [
+    "cataphract-destrier",
+    "elderhorn-monarch"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "anvil-thrush",
+    "feral-tomcat",
+    "field-vole",
+    "gale-swift",
+    "grass-tick",
+    "grass-viper",
+    "ladybird-guard",
+    "mudpuppy",
+    "newt-doctor",
+    "plains-zebra",
+    "robin-redbreast",
+    "star-nosed-mole"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:flying",
+   "label": "flying (skill family)",
+   "cards": [
+    "anvil-thrush",
+    "burrowing-owl",
+    "gale-swift",
+    "mallard-marauder",
+    "robin-redbreast",
+    "talon-archer",
+    "tsetse-drainer"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 9,
+   "moves": 3,
+   "games": 3200,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 9,
+   "moves": 4,
+   "games": 3140,
+   "apartFromEarlier": 12
+  },
+  {
+   "focus": "family:flying",
+   "steps": 10,
+   "moves": 4,
+   "games": 3240,
+   "apartFromEarlier": 9
+  },
+  {
+   "focus": "open",
+   "steps": 9,
+   "moves": 4,
+   "games": 3100,
+   "apartFromEarlier": 11
+  }
+ ],
+ "apart": 6,
+ "seconds": 176,
+ "games": 13320,
+ "decks": [
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (17 copies at 0 Lumber)",
+    "strike-first x12",
+    "cleave x8"
+   ],
+   "deck": {
+    "border-collie": 3,
+    "feral-tomcat": 4,
+    "gale-swift": 4,
+    "ladybird-guard": 2,
+    "robin-redbreast": 3,
+    "star-nosed-mole": 4
+   },
+   "cards": [
+    {
+     "id": "feral-tomcat",
+     "name": "Tomcat",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "gale-swift",
+     "name": "Common Swift",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "robin-redbreast",
+     "name": "Robin Redbreast",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "ladybird-guard",
+     "name": "Ladybird",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.8875,
+   "ci": [
+    0.8535,
+    0.9215
+   ],
+   "avgLumber": 0.15,
+   "avgWait": 0.15,
+   "curve": {
+    "0": 17,
+    "1": 3
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 12
+    },
+    {
+     "f": "cleave",
+     "n": 8
+    },
+    {
+     "f": "flying",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:15-1",
+     "label": "vs 15-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-2",
+     "label": "vs 15-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-3",
+     "label": "vs 15-3 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-4",
+     "label": "vs 15-4 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-5",
+     "label": "vs 15-5 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-6",
+     "label": "vs 15-6 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-7",
+     "label": "vs 15-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 15-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road16",
+     "label": "vs reference deck (Map 16) under 15-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "strike-first x7"
+   ],
+   "deck": {
+    "burrowing-owl": 4,
+    "feral-tomcat": 4,
+    "field-vole": 4,
+    "hawthorn-shieldbug": 3,
+    "ladybird-guard": 2,
+    "star-nosed-mole": 3
+   },
+   "cards": [
+    {
+     "id": "burrowing-owl",
+     "name": "Burrowing Owl",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "feral-tomcat",
+     "name": "Tomcat",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "field-vole",
+     "name": "Field Vole",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "hawthorn-shieldbug",
+     "name": "Hawthorn Shieldbug",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "ladybird-guard",
+     "name": "Ladybird",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.8875,
+   "ci": [
+    0.8534,
+    0.9216
+   ],
+   "avgLumber": 0.35,
+   "avgWait": 0.35,
+   "curve": {
+    "0": 13,
+    "1": 7
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:15-1",
+     "label": "vs 15-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-2",
+     "label": "vs 15-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-3",
+     "label": "vs 15-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-4",
+     "label": "vs 15-4 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-5",
+     "label": "vs 15-5 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-6",
+     "label": "vs 15-6 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-7",
+     "label": "vs 15-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 15-1's field",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road16",
+     "label": "vs reference deck (Map 16) under 15-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "family:flying",
+   "labels": [
+    "strike-first x11",
+    "flying x11"
+   ],
+   "deck": {
+    "anvil-thrush": 4,
+    "border-collie": 4,
+    "gale-swift": 4,
+    "mallard-marauder": 3,
+    "mudpuppy": 1,
+    "star-nosed-mole": 4
+   },
+   "cards": [
+    {
+     "id": "anvil-thrush",
+     "name": "Song Thrush",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "gale-swift",
+     "name": "Common Swift",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "star-nosed-mole",
+     "name": "Star-nosed Mole",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "mallard-marauder",
+     "name": "Mallard",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mudpuppy",
+     "name": "Mudpuppy",
+     "copies": 1,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.8792,
+   "ci": [
+    0.8444,
+    0.914
+   ],
+   "avgLumber": 0.35,
+   "avgWait": 0.45,
+   "curve": {
+    "0": 13,
+    "1": 7
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 11
+    },
+    {
+     "f": "flying",
+     "n": 11
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:15-1",
+     "label": "vs 15-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-2",
+     "label": "vs 15-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-3",
+     "label": "vs 15-3 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-4",
+     "label": "vs 15-4 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-5",
+     "label": "vs 15-5 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-6",
+     "label": "vs 15-6 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-7",
+     "label": "vs 15-7 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 15-1's field",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road16",
+     "label": "vs reference deck (Map 16) under 15-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 17
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (8 copies at 3+ Lumber, average 1.4)",
+    "strike-first x12",
+    "cleave x12"
+   ],
+   "deck": {
+    "cataphract-destrier": 4,
+    "elderhorn-monarch": 4,
+    "feral-tomcat": 4,
+    "gale-swift": 4,
+    "newt-doctor": 4
+   },
+   "cards": [
+    {
+     "id": "cataphract-destrier",
+     "name": "Barded Horse",
+     "copies": 4,
+     "cost": 4,
+     "rarity": "common"
+    },
+    {
+     "id": "elderhorn-monarch",
+     "name": "Elderhorn Monarch",
+     "copies": 4,
+     "cost": 3,
+     "rarity": "common"
+    },
+    {
+     "id": "feral-tomcat",
+     "name": "Tomcat",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "gale-swift",
+     "name": "Common Swift",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "newt-doctor",
+     "name": "Eastern Newt",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.4875,
+   "ci": [
+    0.4322,
+    0.5428
+   ],
+   "avgLumber": 1.4,
+   "avgWait": 1.8,
+   "curve": {
+    "0": 12,
+    "3": 4,
+    "4": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 12
+    },
+    {
+     "f": "cleave",
+     "n": 12
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:15-1",
+     "label": "vs 15-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-2",
+     "label": "vs 15-2 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-3",
+     "label": "vs 15-3 skirmish's deck",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-4",
+     "label": "vs 15-4 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-5",
+     "label": "vs 15-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-6",
+     "label": "vs 15-6 elite's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:15-7",
+     "label": "vs 15-7 miniboss's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 15-1's field",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road16",
+     "label": "vs reference deck (Map 16) under 15-2's field",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 15-3's field",
+     "p": 0.2917,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 16
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map ml --pool anvil-thrush,border-collie,burrowing-owl,cataphract-destrier,elderhorn-monarch,feral-tomcat,field-vole,fishing-cat,fox-warchief,gale-swift,grass-tick,grass-viper,hawthorn-shieldbug,ladybird-guard,mallard-marauder,mudpuppy,newt-doctor,plains-zebra,pronghorn-racer,quarry-mole,redwood-woodpecker,robin-redbreast,star-nosed-mole,swordfish-spearman,talon-archer,tsetse-drainer,warhorse-charger,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:flying,open --anchor border-collie,burrowing-owl,cataphract-destrier,elderhorn-monarch,feral-tomcat,field-vole,fox-warchief,gale-swift,grass-tick,grass-viper,mallard-marauder,plains-zebra,pronghorn-racer,quarry-mole,tsetse-drainer,warhorse-charger --anchor-min 10 --level 1 --mode map-true"
+}

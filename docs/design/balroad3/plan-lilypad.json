@@ -1,0 +1,5 @@
+{
+ "_about": "BALROAD3 (2026-12-14), decision SKPREM1-3 (decided under the owner's 12-14 22:14 delegation: an existing card within Map 4's premier skills, the road decides): the River Dolphin (Tide, Map 3's premier skill; the Amazon's river dolphin beside 4-1's Victoria Regia) becomes a basic-pack card of Lilypad Reach and joins its list (it stays on its old list as a carried card). Road probes (200 games, seeds 7300, one swap each, /home/claude/balroad3-work/lilyprobe.js): 4-3 Beaver Dam 94 -> River Dolphin 84 / Nutria 90 / Planarian 90-91 / Irradiated Axolotl 93 / Glass Frog 93 / Bog Behemoth 95 (target 78); 4-2 Duck Row 96 -> River Dolphin 84 / Nutria 89-90 / Glass Frog 95 (target 84). Applied by tools/consist1/apply_2026_12_13.js --stamp '2026-12-14 (BALROAD3)'.",
+ "pack": {"river-dolphin": "mp"},
+ "lists": {"mp": {"add": ["river-dolphin"], "why": "decision SKPREM1-3: Lilypad Reach's list was down to 9 cards with nothing as strong as the Sturgeon that left; the River Dolphin (Tide) fits Map 4's premier skills and brings 4-2 / 4-3 to their targets"}}
+}

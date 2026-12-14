@@ -1,0 +1,7 @@
+{
+ "_about": "SKPREM1 (2026-12-14): two leader repairs (SKLEAD1, tests/lead: a skirmish's named leader is in its deck 3+ times or not at all): the Crushing Dark (10-B-2) is led by its Reef Sharks (3 copies), Gator Hollow (5-A-2) keeps its Alligator leader out of the deck (the Nile Crocodile's slot goes to a Nutria).",
+ "fights": {
+  "mjd:10-B-2": {"leaders": ["reef-shark"], "why": "SKLEAD1: the leader in its deck 3+ times (the Sturgeon's 3 Reef Sharks)"},
+  "ms:5-A-2": {"swap": {"swamp-alligator": "nutria-reedcutter"}, "why": "SKLEAD1: the Alligator leads, so not 1 copy in the deck"}
+ }
+}

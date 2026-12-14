@@ -1,0 +1,205 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-13T22:08:02.076Z",
+ "map": {
+  "id": "my",
+  "num": 18,
+  "name": "The Canopy"
+ },
+ "level": 1,
+ "pool": [
+  "amber-cicada",
+  "bolas-spider",
+  "camouflage-frog",
+  "dhole-matriarch",
+  "dhole-runner",
+  "fishing-cat",
+  "glasswing-butterfly",
+  "gloom-gibbon",
+  "howler-monkey",
+  "ironback-gorilla",
+  "jaguar-stalker",
+  "kinkajou-lurker",
+  "mosquito-cloud",
+  "proboscis-monkey",
+  "silverback-brawler",
+  "velvet-worm"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|my",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:14-A-1",
+   "label": "vs 14-A-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:14-A-2",
+   "label": "vs 14-A-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:14-A-3",
+   "label": "vs 14-A-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:14-A-4",
+   "label": "vs 14-A-4 elite's deck"
+  },
+  {
+   "key": "mirror|fight:14-A-5",
+   "label": "vs 14-A-5 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 14-A-1's field"
+  },
+  {
+   "key": "mirror|ref:road18",
+   "label": "vs reference deck (Map 18) under 14-A-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 14-A-3's field"
+  }
+ ],
+ "steps": 6,
+ "moves": 1,
+ "games": 2112,
+ "seconds": 45,
+ "weak": [
+  {
+   "deck": {
+    "amber-cicada": 4,
+    "bolas-spider": 4,
+    "camouflage-frog": 1,
+    "dhole-runner": 4,
+    "proboscis-monkey": 3,
+    "silverback-brawler": 4
+   },
+   "score": 0.1979,
+   "ci": [
+    0.1507,
+    0.2451
+   ],
+   "vsRef": 0.0556,
+   "refWins": 0.9444,
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.2)"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:14-A-1",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-2",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-3",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-4",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:14-A-5",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road18",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0833,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "18-BPRO-1",
+  "deck": {
+   "amber-cicada": 4,
+   "bramblewood-macaque": 3,
+   "camouflage-frog": 4,
+   "fishing-cat": 3,
+   "jaguar-stalker": 2,
+   "kinkajou-lurker": 4
+  },
+  "score": 0.6823,
+  "ci": [
+   0.6309,
+   0.7337
+  ],
+  "vsRef": 0.4722,
+  "refWins": 0.5278,
+  "labels": [
+   "big (17 copies at 1+ Lumber, average 0.8)"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:14-A-1",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:14-A-2",
+    "p": 0.9583,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:14-A-3",
+    "p": 0.625,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:14-A-4",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:14-A-5",
+    "p": 0.8333,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.5417,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road18",
+    "p": 0,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.875,
+    "n": 24
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "_about": "SKPREM1 (2026-12-14): two more skir1 repairs after plan-moves-0-20d.json: the Lodge (2-A-6) without the starter Duck Paddler twice; the Grove Warden (5-A-4) leads Cottonmouths, so the Burmese Python stays in 3 of the side map's fights.",
+ "fights": {
+  "mp:2-A-6": {"deck": {"beaver-builder": 4, "lodge-engineer": 4, "muskrat-reedgatherer": 4, "lotus-frog": 4, "raft-spider": 4}, "why": "skir1: a card not of the map's own at most 1 copy (K14)"},
+  "ms:5-A-4": {"swap": {"constrictor-coil": "cottonmouth-matriarch"}, "why": "skir1: the Burmese Python in at most 3 of the side map's fights"}
+ }
+}

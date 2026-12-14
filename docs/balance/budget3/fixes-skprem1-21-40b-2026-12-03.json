@@ -1,0 +1,73 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids tidepool-trapper-crab,inkcoat-jaguar --tag skprem1-21-40b; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "tidepool-trapper-crab",
+   "status": "under",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 5
+   },
+   "to": {
+    "attack": 3,
+    "health": 5
+   },
+   "before": "L1 59% L3 59% L10 59%",
+   "after": "L1 74% L3 74% L10 71%",
+   "note": "under L1 59% L3 59% L10 59% -> L1 74% L3 74% L10 71%; 2/5 -> 3/5 (skills and their levels kept).",
+   "why": "L1 59% of N 18.99 (cap 2 16%), S 0.1: crabClaws 0.1",
+   "pkg": "skprem1-21-40b"
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "status": "over",
+   "map": 34,
+   "from": {
+    "attack": 5,
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 5,
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 94% L3 100% L10 100%!",
+   "after": "L1 94% L3 100% L10 98%",
+   "note": "over L1 94% L3 100% L10 100%! -> L1 94% L3 100% L10 98%; 5/13 -> 5/13; levelBonus 2:0/1 4:0/2 6:0/2 10:1/1 -> 2:0/1 4:0/1 6:0/2 10:1/1 (skills and their levels kept).",
+   "why": "L10 100% of N 41.31 (cap 2 40%), S 4.39: pounce 2.95, ambush 1.42, nocturnal 0.02",
+   "pkg": "skprem1-21-40b"
+  }
+ ],
+ "flags": []
+}
