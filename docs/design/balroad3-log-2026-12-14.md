@@ -112,3 +112,11 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   rebuild queued under the lock). 6-3 now takes the search's other move, Raft Spider x4 -> Fire Ant x4 (seeds 7300 93.5 -> 85; fresh check on
   GitHub, only=6-3); bal2 208/208, skir1_rules no new break.
 - 00:45 6-3 Fire Ant x4 on fresh seeds (GitHub balroad3-f4, run 49336469728, only 6-3): 90.5 -> 83 (68), kept.
+- 01:25 (12-15) DECKS1 released the lock at 01:21; the session was interrupted at 01:24 but no background job was lost (uptime 3:41). Done in the
+  bake: PRO / BPRO / WPRO Map 1, PRO + BPRO Map 3 (docs/balance/bpro2/bench-deck-map03-mb-2026-10-31.*: bake output, kept). The bake runs as
+  phases (bake2.sh JOBS=..., phases.txt): phase A = every map whose PRO / BPRO / WPRO decks break the map rule after SKPREM1 and Lilypad Reach;
+  phase B = the rest of the changed lists (decks still legal).
+- 01:25 10-7 (decision BALROAD1-2): Hedgehog Matron x3 65 (leading 61.5), Monarch Butterfly x3 64 (leading 57), both 72 (seeds 7300, from 65.5);
+  with Thornvine Lasher's Map 7 fit (2/6) no existing card within Map 10's skills and budget lifts The Briar Queen: left as it is (say so).
+  Round 3 searches (no --dir): 17-7 no legal move closes 2+; 6-5 and 14-4 finishing; the rest of round 3 stopped to wrap up (owner: release
+  when done).
