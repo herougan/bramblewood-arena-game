@@ -4154,7 +4154,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.b3-thin-ice": "Thin Ice",
   "ui.b3-geyser": "Geyser",
   "ui.b3-geyser-text": "From round 2, a geyser scalds a random column: 1 fire damage to the units there, both sides.",
-  "ui.b3-cave-in": "Cave-in",
   "ui.b3-waterfall-spray": "Waterfall Spray",
   "ui.b3-burrow-dust": "Burrow Dust",
   "ui.b3-flooded-forest": "Flooded Forest",

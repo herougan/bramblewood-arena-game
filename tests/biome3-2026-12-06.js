@@ -84,7 +84,8 @@ if(X){
   ok(Object.keys(texts).length >= 80, `3. ${Object.keys(texts).length} field names and texts checked`);
   // the row a renamed field builds: the map's name and icon on the base's key, the boss's ×N kept, the Geyser's own words
   const ow = X.fieldConditionRows({haunted: true, hauntedAs: 'owlCalls', hauntedCount: 2}).find(r=> r.key === 'haunted');
-  ok(ow && ow.as === 'owlCalls' && ow.icon === '🦉' && ow.name === TX('ui.b3-owl-calls') + ' ×2' && ow.text.startsWith(TEXT['ui.fx-haunted']), '3. Owl Calls: Haunted\'s rule and text, its own name and icon, ×2 kept (' + (ow && ow.name) + ')');
+  // 2026-12-14 (TILES1-FIELDS20, the owner's grades 12-13: "the base level has no numeral; stronger versions are II, III"): the boss's ×2 is its numeral II now
+  ok(ow && ow.as === 'owlCalls' && ow.icon === '🦉' && ow.name === TX('ui.tf20-grade-2', {name: TX('ui.b3-owl-calls')}) && ow.name === 'Owl Calls II' && ow.text.startsWith(TEXT['ui.fx-haunted']), '3. Owl Calls: Haunted\'s rule and text, its own name and icon, its grade II kept (' + (ow && ow.name) + ')');
   const gy = X.fieldConditionRows({lavaSpout: true, lavaSpoutAs: 'geyser'}).find(r=> r.key === 'lavaSpout');
   ok(gy && gy.name === 'Geyser' && gy.text === TEXT['ui.b3-geyser-text'] && !/lava/i.test(gy.text), '3. Geyser: its own words (no lava)');
   const st = X.fieldConditionRows({permaTide: true, permaTideAs: 'stillWater'}).find(r=> r.key === 'permaTide');
