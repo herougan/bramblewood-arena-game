@@ -10,7 +10,8 @@ const ROOT = path.join(__dirname, '..'), APP = path.join(ROOT, 'arena_app.js');
 const MS = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'map-skills.json'), 'utf8')).maps;
 // the plan's names the game spells otherwise (its label in brackets), each checked against a card on that map's list (--carried prints them)
 const ALIAS = { inspire: 'inspiring', 'sleep powder': 'sleepPowder', 'electric bolt': 'shockBolt' /* Spark */, spawn: 'spawner', tangle: 'tangle' /* Tangleweed */, 'fire bolt': 'fireBolt' /* Cinder */,
-  desparado: 'desperado', 'fire arrow': 'fireArrow' /* Arrow (Flaming) */, 'poison bolt': 'poisonBolt' /* Poison Spit */, scavenger: 'scavenge', 'ice bolt': 'iceBolt' /* Ice */, salvager: 'salvage', refinement: 'refining' };
+  desparado: 'desperado', 'fire arrow': 'fireArrow' /* Arrow (Flaming) */, 'poison bolt': 'poisonBolt' /* Poison Spit */, scavenger: 'scavenge', 'ice bolt': 'iceBolt' /* Ice */, salvager: 'salvage', refinement: 'refining',
+  excavate: 'excavate' /* 2026-12-14 (SKPREM1): its label is "⬆️ Excavate", so Map 31's row lacked it */ };
 const want = Object.values(MS).filter(r => r.number != null).map(r => ({ n: r.number, id: Object.keys(MS).find(k => MS[k] === r), names: (r.featured || []).map(s => s.replace(/\s*\(.*\)\s*$/, '').trim()) }));
 (async () => {
   const pw = require('playwright'), b = await pw.chromium.launch(process.env.BW_CHROMIUM ? { executablePath: process.env.BW_CHROMIUM } : {}), p = await b.newPage();
@@ -30,6 +31,6 @@ const want = Object.values(MS).filter(r => r.number != null).map(r => ({ n: r.nu
   if (!process.argv.includes('--apply')) return;
   const body = '{' + res.filter(r => r.keys.length).sort((a, b) => a.n - b.n).map(r => `${r.n}: [${r.keys.map(k => `'${k}'`).join(', ')}]`).join(', ') + '}';
   let t = fs.readFileSync(APP, 'utf8'); const re = /(const MAP_FOCUS_SKILLS = )(\{[^;\n]*?\})(;)( \/\/ )/; if (!re.test(t)) throw new Error('MAP_FOCUS_SKILLS not found');
-  t = t.replace(re, (m, a, old, c, d) => `${a}${body}${c}${d}2026-12-13 (PRICE1): re-derived from canonical/map-skills.json "featured" (tools/mapfocus_from_skills_2026_12_13.js; names by the game's labels, keys as the map's cards carry them) // `);
+  t = t.replace(re, (m, a, old, c, d) => `${a}${body}${c}${d}`); // 2026-12-14 (SKPREM1): the dated note is written once by hand, not again on each run
   fs.writeFileSync(APP, t); console.log('written: arena_app.js MAP_FOCUS_SKILLS');
 })().catch(e => { console.error(e); process.exit(1); });

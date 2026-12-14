@@ -5,7 +5,8 @@
 // the premier map of each skill (the first MAP_FOCUS_SKILLS row holding it, i.e. canonical/map-skills.json "featured"). Read inside the built game
 // (index.html) so keys, labels and lists are the game's own. Special / lord skills (MAP_SPECIAL_SKILL_NAMES, map-skills ridesAlong) are left
 // out (a later specials pass); a featured skill counts by its premiere even when it is also a map's special (Carnage, Bulwark ...). A skill on
-// no row is "unranked" (listed, not a violation).
+// no row is "unranked" (listed, not a violation). A when-hit Embolden / Enfeeble, Unearth (Excavate's raise form) and the never-swing Arrow (Archer)
+// count as their skill.
 //   node tools/skprem1/assign_2026_12_14.js [out.json]      default docs/design/skprem1/assign.json; prints violations per map
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -19,11 +20,12 @@ const rides = [].concat(...Object.values(MS).map(r => String(r.ridesAlong || '')
   await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForFunction(() => typeof mpEntry === 'function' && typeof ux8CardSkillKeys === 'function', null, { timeout: 120000 });
   const res = await p.evaluate(([rides]) => {
     const defs = getCardDefs(), fk = k => typeof eng35FusedKey === 'function' ? eng35FusedKey(k) : k, nm = k => codexSkillName(k);
+    const FAMILY = { emboldenHit: 'embolden', enfeebleHit: 'enfeeble', archer: 'arrow', unearth: 'excavate' }; // a when-hit / raise / never-swing form counts as its skill
     const prem = {}; Object.keys(MAP_FOCUS_SKILLS).map(Number).sort((a, b) => a - b).forEach(n => MAP_FOCUS_SKILLS[n].forEach(k => { if (prem[k] == null) prem[k] = n; }));
     const special = new Set([].concat(...Object.values(MAP_SPECIAL_SKILL_NAMES)).map(s => s.toLowerCase()).concat(rides));
     const keysOf = d => { const out = ux8CardSkillKeys(d).map(x => ({ key: x.key, lvl: x.lvl })), seen = new Set(out.map(x => x.key));
-      const lb = d.levelBonus || {}; Object.keys(lb).map(Number).sort((a, b) => a - b).forEach(L => { const s = (lb[L] || lb[String(L)] || {}).skills || {};
-        Object.keys(s).forEach(k0 => { const k = fk(k0); if (seen.has(k) || UI18_NOT_SKILL.has(k) || !skillValOn(s[k0])) return; const q = skillDefOf(k); if (!q || !q.label || q.retired) return; seen.add(k); out.push({ key: k, lvl: L, viaBonus: true }); }); });
+      // a skill only a levelBonus step brings (the game's effectsAtLevel at Levels 0-10, keys by ui18CardSkillKeys)
+      for (let L = 0; L <= 10; L++) ui18CardSkillKeys({ effects: effectsAtLevel(d, L) }).forEach(x => { if (!seen.has(x.key)) { seen.add(x.key); out.push({ key: x.key, lvl: L, viaBonus: true }); } });
       return out; };
     const mains = mainConquestMaps().map(m => ({ id: m.id, n: mapNumberOf(m.id) })).filter(x => x.n != null && x.n >= 0 && x.n <= 40).sort((a, b) => a.n - b.n);
     const firstMain = {}, firstAny = {};
@@ -32,7 +34,7 @@ const rides = [].concat(...Object.values(MS).map(r => String(r.ridesAlong || '')
       Object.values(e.submaps || {}).forEach(ids => (ids || []).forEach(c => { if (firstAny[c] == null || firstAny[c] > n) firstAny[c] = n; })); });
     const cards = Object.keys(defs).filter(id => firstMain[id] != null || firstAny[id] != null).filter(id => firstMain[id] != null || Math.max(firstAny[id], cardObtainMap(defs[id]) || 0) <= 40).map(id => { const d = defs[id];
       const ob = cardObtainMap(d), home = firstMain[id] != null ? firstMain[id] : Math.max(firstAny[id], ob || 0); // a submap-only card: from the map that unlocks it, or later if it is obtainable later (the Glimmer Depths open at Map 21)
-      const skills = keysOf(d).map(x => { const label = nm(x.key), sp = special.has(String(label).toLowerCase()), pm = prem[x.key];
+      const skills = keysOf(d).map(x => { const label = nm(x.key), sp = special.has(String(label).toLowerCase()), pm = prem[x.key] != null ? prem[x.key] : prem[FAMILY[x.key]];
         const cls = pm == null ? (sp ? 'special' : 'unranked') : pm > home ? 'later' : pm === home ? 'premier' : 'carried'; return Object.assign(x, { label, prem: pm == null ? null : pm, cls }); });
       return { id, name: d.name, rarity: d.rarity, kind: typeof cardKindOf === 'function' ? cardKindOf(d) : '', base: typeof cardBaseLevel === 'function' ? cardBaseLevel(d) : null,
         home, onMain: firstMain[id] != null, obtainInGame: ob, faction: typeof isFactionPoolDef === 'function' ? !!isFactionPoolDef(d) : false, skills }; });

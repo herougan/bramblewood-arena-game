@@ -1,0 +1,4 @@
+{
+ "_about": "SKPREM1 (2026-12-14) follow-up to plan-skills-21-40.json: the Inkcoat Jaguar's Backstab sat in its level table only (the first plan's rename did not reach it): Pounce 2 from Level 3 instead.",
+ "cards": {"inkcoat-jaguar": {"lvlDel": ["backstab"], "lvlSet": {"3": {"pounce": 2}}, "why": "Backstab (Levels 3-7) is on no row of the owner's table: Pounce 2 from Level 3 (Map 11)"}}
+}
