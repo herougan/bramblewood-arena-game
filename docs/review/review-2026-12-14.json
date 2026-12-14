@@ -1,16 +1,21 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 20:30",
+  "asof": "2026-12-14 21:55",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
       "items": [
         {
-          "title": "1. Better coders, and daily use of Gemini, Codex, Grok (free)",
+          "title": "1. Better coders, and daily use of Gemini, Codex, Grok (free): researched",
           "lines": [
-            "Recommend online programmes, MCP servers, GitHub projects and the \"4 horsemen of Claude\" (you: first and foremost, again and again).",
-            "Then a daily routine that uses your Gemini, Codex and Grok (free tier only) through your signed-in Chrome: no keys typed, nothing bought."
+            "Done (21:55): docs/design/improve1-better-coders-2026-12-14.md, about 2 pages, 16 sources.",
+            "Top 5: free Anthropic Academy courses (Claude Code in Action, Agent Skills, MCP); a browser MCP (Playwright or Chrome DevTools); skim awesome-claude-code, try 2 of its tools; Gemini daily for art drafts and a second look at diffs; ChatGPT free as a diff reviewer, Grok for lookups (15 min a day).",
+            "\"4 horsemen of Claude\": no clear source found. Best guess: skills, subagents, hooks, MCP. Where did you hear it?",
+            "Free-tier limits are unstable (Gemini cut free images; ChatGPT and Grok publish no caps)."
+          ],
+          "decisions": [
+            "IMPROVE1-1"
           ]
         },
         {
