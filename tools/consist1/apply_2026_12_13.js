@@ -3,7 +3,8 @@
 //   source   {card: "mapId:node"}       the card becomes that fight's skirmish-exclusive first-clear card (cards.json source {kind:'map', id, node})
 //   firstPack {"mapId:node": card|null} SKIRMISH_FIRST_PACK_CARDS rows (added, replaced, or removed with null)
 //   freePack {"mapId:node": pack|null}  SKIRMISH_FIRST_PACKS rows; autoFree: an old source fight left paying nothing gets its season's pack (RW3 GD2-4)
-//   lists    {mapId: {add, del, specialAdd, specialDel, why}}   canonical/map-pools.json (a dated _changes line each)
+//   lists    {mapId: {add, del, specialAdd, specialDel, sub: {submapId: {add, del}}, why}}   canonical/map-pools.json (a dated _changes line each)
+//   pack     {card: mapId}                 (SKPREM1) the card becomes a basic-pack card of that map;  --stamp '<date> (<pkg>)' names another package
 //   fights   {"mapId:key": {swap, deck, leaders, showcase, name, icon, why}}   the fight line in arena_app.js, scoped to its map, with a dated note
 // Checks before writing (--dry prints only): a pack card paid once, on its map's pool, a pack source; the swaps find their cards.
 //   node tools/consist1/apply_2026_12_13.js <plan.json> [--dry]
@@ -11,7 +12,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const B = require('../lib_bramble.js'), G = B.G;
 const plan = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), DRY = process.argv.includes('--dry');
-const STAMP = '2026-12-13 (CONSIST1)';
+const STAMP = process.argv.includes('--stamp') ? process.argv[process.argv.indexOf('--stamp') + 1] : '2026-12-13 (CONSIST1)'; // 2026-12-14 (SKPREM1): --stamp '<date> (<pkg>)' for another package's plan
 const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c => [c.id, c]));
 const poolsFile = J('canonical/map-pools.json'), pools = poolsFile.maps;
 let app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
@@ -34,6 +35,14 @@ Object.entries(plan.source || {}).forEach(([id, at]) => { const c = by[id], [mid
   const was = s.kind === 'map' ? `the reward of ${label(s.id, s.node)}` : `a ${s.kind} card${s.tier != null ? ' (tier ' + s.tier + ')' : ''}`;
   c.creatorNote = (c.creatorNote || '').replace(/\s*$/, '') + ` ${STAMP}: the first-clear card of ${label(mid, key)} (was ${was}), so it is obtainable on the first Maps 0-40 map that lists it.`;
   log.push(`source ${id}: ${JSON.stringify(s)} -> ${at}`); });
+
+// 2026-12-14 (SKPREM1): pack {card: mapId}: the card becomes a basic-pack card of that map (a first-clear card moved to a later map's list;
+// its old fight is then left paying nothing unless the plan names a firstPack / freePack row, or autoFree)
+Object.entries(plan.pack || {}).forEach(([id, mid]) => { const c = by[id]; if (!c) return errs.push('pack: no card ' + id); if (!pools[mid]) return errs.push('pack: no main map ' + mid);
+  const s = c.source || {}; oldSrc[id] = s; const tier = G.packTierOfMapNumber(G.mapNumberOf(mid)) || 1;
+  c.source = {kind: 'pack', tier, map: mid};
+  c.creatorNote = (c.creatorNote || '').replace(/\s*$/, '') + ` ${STAMP}: a basic-pack card of ${label(mid, '')} (was ${s.kind === 'map' ? 'the reward of ' + label(s.id, s.node) : 'a ' + s.kind + ' card'}).`;
+  log.push(`pack ${id}: ${JSON.stringify(s)} -> pack ${tier} ${mid}`); });
 
 // ---- 2. first-clear pack cards
 const fpc = Object.assign({}, FPC), fpcRows = {};
@@ -60,10 +69,13 @@ Object.keys(fp).forEach(k => { if (((exclAt[k] || []).length || fpc[k]) && FP[k]
 // ---- 4. lists
 const listChanges = [];
 Object.entries(plan.lists || {}).forEach(([mid, v]) => { const e = pools[mid]; if (!e) return errs.push('lists: no pool ' + mid);
-  (v.add || []).forEach(id => { if (!by[id]) return errs.push('lists: no card ' + id); if (e.cards.includes(id)) return; e.cards.push(id); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 add ${id} on ${mid}: ${v.why}`); });
-  (v.del || []).forEach(id => { const i = e.cards.indexOf(id); if (i < 0) return errs.push(`lists ${mid}: ${id} not on the list`); e.cards.splice(i, 1); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 drop ${id} off ${mid}: ${v.why}`); });
-  (v.specialDel || []).forEach(id => { const i = (e.special || []).indexOf(id); if (i < 0) return errs.push(`lists ${mid}: ${id} not on special`); e.special.splice(i, 1); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 drop ${id} off ${mid} special: ${v.why}`); });
-  (v.specialAdd || []).forEach(id => { if (!by[id]) return errs.push('lists: no card ' + id); e.special = e.special || []; if (!e.special.includes(id)) e.special.push(id); listChanges.push(`${STAMP.slice(0, 10)} CONSIST1 add ${id} on ${mid} special: ${v.why}`); }); });
+  (v.add || []).forEach(id => { if (!by[id]) return errs.push('lists: no card ' + id); if (e.cards.includes(id)) return; e.cards.push(id); listChanges.push(`${STAMP} add ${id} on ${mid}: ${v.why}`); });
+  (v.del || []).forEach(id => { const i = e.cards.indexOf(id); if (i < 0) return errs.push(`lists ${mid}: ${id} not on the list`); e.cards.splice(i, 1); listChanges.push(`${STAMP} drop ${id} off ${mid}: ${v.why}`); });
+  (v.specialDel || []).forEach(id => { const i = (e.special || []).indexOf(id); if (i < 0) return errs.push(`lists ${mid}: ${id} not on special`); e.special.splice(i, 1); listChanges.push(`${STAMP} drop ${id} off ${mid} special: ${v.why}`); });
+  Object.entries(v.sub || {}).forEach(([sm, w]) => { const l = (e.submaps || {})[sm]; if (!l) return errs.push(`lists ${mid}: no submap ${sm}`); // 2026-12-14 (SKPREM1): a submap's list
+    (w.del || []).forEach(id => { const i = l.indexOf(id); if (i < 0) return errs.push(`lists ${mid}/${sm}: ${id} not on the list`); l.splice(i, 1); listChanges.push(`${STAMP} drop ${id} off ${mid}/${sm}: ${v.why}`); });
+    (w.add || []).forEach(id => { if (!by[id]) return errs.push('lists: no card ' + id); if (!l.includes(id)) { l.push(id); listChanges.push(`${STAMP} add ${id} on ${mid}/${sm}: ${v.why}`); } }); });
+  (v.specialAdd || []).forEach(id => { if (!by[id]) return errs.push('lists: no card ' + id); e.special = e.special || []; if (!e.special.includes(id)) e.special.push(id); listChanges.push(`${STAMP} add ${id} on ${mid} special: ${v.why}`); }); });
 
 // ---- 5. fight lines
 const fightEdits = [];
@@ -109,6 +121,6 @@ fs.writeFileSync(path.join(ROOT, 'arena_app.js'), app);
 
 // ---- write cards.json (ASCII, indent 2) and map-pools.json (indent 1, UTF-8)
 const asciiJson = o => JSON.stringify(o, null, 2).replace(/[\u0080-￿]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')) + '\n';
-if (Object.keys(plan.source || {}).length) fs.writeFileSync(path.join(ROOT, 'canonical/cards.json'), asciiJson(cards));
+if (Object.keys(plan.source || {}).length || Object.keys(plan.pack || {}).length) fs.writeFileSync(path.join(ROOT, 'canonical/cards.json'), asciiJson(cards));
 if (listChanges.length) { poolsFile._changes = (poolsFile._changes || []).concat(listChanges); fs.writeFileSync(path.join(ROOT, 'canonical/map-pools.json'), JSON.stringify(poolsFile, null, 1) + '\n'); }
-console.log('written: arena_app.js' + (Object.keys(plan.source || {}).length ? ', canonical/cards.json' : '') + (listChanges.length ? ', canonical/map-pools.json' : ''));
+console.log('written: arena_app.js' + (Object.keys(plan.source || {}).length || Object.keys(plan.pack || {}).length ? ', canonical/cards.json' : '') + (listChanges.length ? ', canonical/map-pools.json' : ''));
