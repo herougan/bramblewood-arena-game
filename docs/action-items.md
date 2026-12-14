@@ -27,6 +27,9 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] EGG1 (minor, owner 15:09 item 6): an easter-egg card for the game "Peak" (an original nod, maybe a Bing Bong-like plush; not a copy of its art or character).
 
 ## ⚖️ Balance (Maps 0-20 first; ROAD56-1)
+- [ ] FLY1 (balance, from DECKS1 12-15): an all-Flying deck of mostly free cards ("Open Skies", Sunspire Sky-Sovereign leading) beat the Maps 15-20 PRO / BPRO decks 93% at equal Level 6 (592 games, fresh seeds); measure mass cheap Flying (Flying x1.38 per card may be cheap in numbers) and reprice if the road agrees (prices follow measures). Data: /home/claude/decks1/decks.md.
+- [ ] CPU-LUMBER1 (CPU, from DECKS1): dragons led badly in the leader screen (about 50%); the CPU seems to hold Lumber back to summon them. Check the leader-summon logic in the engine AI.
+- [x] DECKS1 (owner 23:12): 10 decks from his collection at Level 6, Vulnerable benched; files /home/claude/decks1/ (private, not in the repo); insert of 10 new deck rows prepared, waits for his in-app confirmation.
 - [ ] CPU2 (after the next balance package): the turn planner on the Basic CPU, noise kept, then a road re-tune (CPU2-1 a).
 - [ ] RARPOW2: every in-play Maps 0-40 card on the 0-100 power scale against its rarity band (RARPOW1-1, RARPOW1-2, RARITY1-1); rarity moves or number tunes by measure.
 - [ ] PRICE5: the prices still estimated, measured where they act: Wound, Masonry, Delivery {Stone / Uranium}, Huge (PRICE3b), Prepare N (PREPARE1), indirect skills in context (RESBENCH3), a field mix in the measure (FIELDMIX); applied by the repricing rule.
