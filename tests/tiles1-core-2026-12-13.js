@@ -129,7 +129,7 @@ ok(/ACTION_KEYS\.push\('layTile'\)/.test(rd('bramblewood-engine.js')), '4. layTi
   ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(l=>{ const p = JSON.parse(rd('lang/' + l + '.json'));
     const miss = keys.concat(['ui.eq-kind-lava', 'ui.eq-floor-rubble']).filter(k=>{ const en = TX[k] || '', v = p[en] || p[en.replace(/^[^\p{L}{]+/u, '')]; return !(typeof v === 'string' && v.length); }); // the packs key a line without its leading emoji
     ok(!miss.length, `6. the ${l} pack has every tile text (${miss.join(', ')})`); });
-  ok(/TILES1-CORE/.test(rd('docs/CHANGELOG.md').slice(0, 6000)), '6. a CHANGELOG entry');
+  ok(/\n## 2026-12-13 Package TILES1-CORE /.test(rd('docs/CHANGELOG.md')), '6. a CHANGELOG entry'); // 2026-12-14 (TILES1-FIELDS20): its own heading, anywhere (newer entries sit above it; was "TILES1-CORE" in the first 6000 characters)
   ok(/tiles1-core-2026-12-13\.js/.test(rd('tests/run-all.sh')), '6. run-all.sh runs this file'); }
 
 console.log(`tiles1-core: ${n - fail}/${n} checks passed`); process.exit(fail ? 1 : 0);

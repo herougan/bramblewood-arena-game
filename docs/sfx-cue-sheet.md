@@ -201,3 +201,14 @@ In `SoundKit` (`arena_app.js`), from `tone()` / `fnoise()` / `sweep()`.
 |---|---|---|---|
 | `finalBlow` | the castle blow that fells a bramble and ends the fight, as its slow motion starts (`cd1Finale`) | a 72 to 30 Hz sub boom with a low thud, a falling airy sweep (time stretching), a held 1.76 kHz ring and a fainter one above | 1.1 s |
 | `mudSplat` | a unit wades into Mud (its Wait on entering; `eqVfx`, with `cd1MudSplat`) | a low-passed wet squelch, a 180 to 70 Hz plop, a band-passed crackly drip, a small knock | 0.16 s |
+
+## TILES1-FIELDS20 cues (2026-12-14, package TILES1-FIELDS20)
+The tile fields of Maps 0-20 (`tf20Vfx` in `arena_app.js`); Mud Flats reuses CD1's `mudSplat`.
+
+| Cue | Trigger | Sound | Length |
+|---|---|---|---|
+| `channelsRise` | Gator Channels fill at the fight's start (`fieldTick gatorChannels`) | a low-passed swell opening 300 to 900 Hz, a 110 to 190 Hz rise, a short band-passed slosh | 0.5 s |
+| `branchRustle` | High Branches settle at the fight's start (`fieldTick highBranches`) | a 240 to 180 Hz creak, a high-passed crackly leaf rustle | 0.4 s |
+| `stalactiteDrop` | a stalactite falls (`fieldTick stalactites`) | a high crack, a 1.4 kHz to 420 Hz whistle down, a low-passed stony thud on a 95 Hz knock | 0.35 s |
+| `timberFall` | a redwood falls along a column (`fieldTick timberfall`) | a 150 to 95 Hz sawtooth creak, then a low-passed trunk boom on a 55 Hz sine and a crackly scatter of twigs | 1.1 s |
+| `nightChill` | Desert Chill freezes a unit by night (`fieldTick desertChill`, once a round) | a soft falling band-passed hiss (the night wind) and a thin two-note frost chime | 0.45 s |
