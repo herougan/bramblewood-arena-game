@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '69efb00a06fc', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
+const BUILD_ID = 'a798a475f935', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -2959,6 +2959,7 @@ function versionBanner(kind, text, btnLabel, onBtn){
 function cardDataIntact(){ return !BUILD_CARD_HASH || BUILD_CARD_HASH.startsWith('__') || !baselineCardHash() || baselineCardHash() === BUILD_CARD_HASH; }
 async function checkGameVersion(force){
   if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
+  if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} }
   if(!cardDataIntact()){
     versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', ()=> location.reload());
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'page'}); }catch(e){}
@@ -4698,6 +4699,8 @@ const SoundKit = (()=>{
     };
   }
   WARM = [K.victory, K.defeat, K.castleCollapse, K.healTone, K.death];
+  WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
+    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -5947,7 +5950,8 @@ function fxLevelShown(){ const v = fxLevelSetting(); return (fxStyle() === 'mini
 function fxLevel(){ return ui27Away() ? 'none' : fxLevelShown(); }
 function fxExplicit(){ try{ return FX_ORDER.includes(localStorage.getItem(FX_KEY)); }catch(e){ return false; } }
 function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l); }
-function mapCanvasGap(){ try{ return (innerWidth < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
+let mapGapAt = -1e9, mapGapV = 32;
+function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapV = (innerWidth < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ mapGapV = 32; } } return mapGapV; }
 let mapCoverAt = 0, mapCoverV = false;
 function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown();   }catch(e){} }
@@ -15480,7 +15484,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.c4337255bf.js", "pack": "assets/js/grp-pack.7f3be96953.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.c4337255bf.js", "pack": "assets/js/grp-pack.a89ebb469a.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -33114,51 +33118,61 @@ function glideFromRect(el, from){
   let awakeUntil = 0;
   window.addEventListener('resize', ()=> window.snapGuardWake && window.snapGuardWake());
   window.snapGuardWake = ()=>{ const now = performance.now(); if(now > awakeUntil) last = new WeakMap(); awakeUntil = now + 2500; };
+  let calmAt = 0, nFrame = 0;
+  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; };
   function tick(){
     requestAnimationFrame(tick);
     if(!matchState || !hasGsap()) return;
-    if(performance.now() > awakeUntil) return;
+    const now = performance.now(); if(now > awakeUntil) return;
+    if(now > calmAt && (++nFrame % 3)) return;
     const rows = document.querySelectorAll('#rowMine, #rowEnemy'); if(!rows.length) return;
+    const hand = [], cards = [];
     document.querySelectorAll('[data-hq], #handStrip .card-tile').forEach(el=>{
-      const r = el.getBoundingClientRect(); if(!r.width) return;
-      const prev = last.get(el);
       const busy = gsap.isTweening(el) || el.classList.contains('dragging') || (el.getAnimations && el.getAnimations().some(a=> a.playState==='running'));
-      if(prev && !busy && !prev.busy && Math.abs(r.width - prev.w) < 2){
+      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
+      hand.push(el);
+    });
+    rows.forEach(row=> row.querySelectorAll(':scope .board-card').forEach(el=>{
+      const busy = el.classList.contains('is-entering') || el.style.position==='absolute' || gsap.isTweening(el) || flippingEls.has(String(el.dataset.uid)) || getComputedStyle(el).position==='absolute';
+      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
+      cards.push(el);
+    }));
+    if(!hand.length && !cards.length) return;
+    const hr = hand.map(el=> el.getBoundingClientRect());
+    const inner = document.getElementById('battlefieldInner');
+    const rr = (inner || rows[0]).getBoundingClientRect();
+    const csc = inner && inner.offsetWidth > 0 ? (rr.width / inner.offsetWidth) || 1 : 1;
+    const cr = cards.map(el=>{ const r = el.getBoundingClientRect(), stray = !el.matches('.falling, .burning, .bleeding, .ghost-preview');
+      return {r, ox: stray ? (+gsap.getProperty(el, 'x') || 0) : 0, oy: stray ? (+gsap.getProperty(el, 'y') || 0) : 0, stray}; });
+    hand.forEach((el, i)=>{
+      const r = hr[i]; if(!r.width) return;
+      const prev = last.get(el);
+      if(prev && !prev.busy && Math.abs(r.width - prev.w) < 2){
         const dx = prev.x - r.left, dy = prev.y - r.top;
         if((Math.abs(dx) > 12 && Math.abs(dx) < 400) || (Math.abs(dy) > 12 && Math.abs(dy) < 120)){
           gsap.fromTo(el, {x:dx, y:dy}, {x:0, y:0, duration:.28, ease:'power2.out', clearProps:'x,y'});
           last.set(el, {x:prev.x, y:prev.y, w:r.width, busy:true}); return;
         }
       }
-      last.set(el, {x:r.left, y:r.top, w:r.width, busy});
+      last.set(el, {x:r.left, y:r.top, w:r.width, busy:false});
     });
-    const inner = document.getElementById('battlefieldInner');
-    const rr = (inner || rows[0]).getBoundingClientRect();
-    const csc = inner && inner.offsetWidth > 0 ? (rr.width / inner.offsetWidth) || 1 : 1;
-    rows.forEach(row=>{
-      row.querySelectorAll(':scope .board-card').forEach(el=>{
-        const r = el.getBoundingClientRect();
-        const pos = {x:(r.left - rr.left)/csc, y:(r.top - rr.top)/csc, w:r.width/csc};
-        const prev = last.get(el);
-        const busy = el.classList.contains('is-entering') || el.style.position==='absolute' || gsap.isTweening(el) || flippingEls.has(String(el.dataset.uid)) || getComputedStyle(el).position==='absolute';
-        if(!busy && !el.matches('.falling, .burning, .bleeding, .ghost-preview')){
-          const ox = +gsap.getProperty(el, 'x') || 0, oy = +gsap.getProperty(el, 'y') || 0;
-          if(Math.abs(ox) > 2 || Math.abs(oy) > 2){
-            gsap.to(el, {x:0, y:0, duration: Math.min(.24, .1 + Math.hypot(ox, oy)/1600), ease:'power2.out', clearProps:'x,y'});
-            last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy:true});
-            return;
-          }
+    cards.forEach((el, i)=>{
+      const q = cr[i], r = q.r, pos = {x:(r.left - rr.left)/csc, y:(r.top - rr.top)/csc, w:r.width/csc};
+      const prev = last.get(el);
+      if(q.stray && (Math.abs(q.ox) > 2 || Math.abs(q.oy) > 2)){
+        gsap.to(el, {x:0, y:0, duration: Math.min(.24, .1 + Math.hypot(q.ox, q.oy)/1600), ease:'power2.out', clearProps:'x,y'});
+        last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy:true});
+        return;
+      }
+      if(prev && !prev.busy && Math.abs(pos.w - prev.w) < 2){
+        const dx = prev.x - pos.x, dy = prev.y - pos.y;
+        if(Math.abs(dx) > 12 && Math.abs(dx) < Math.max(180, pos.w * 2.5) && Math.abs(dy) < 40){
+          gsap.fromTo(el, {x:dx}, {x:0, duration:Math.min(.32, .14 + Math.abs(dx)/2200), ease:'power2.out', clearProps:'x'});
+          last.set(el, {x:pos.x + dx, y:pos.y, w:pos.w, busy:true});
+          return;
         }
-        if(prev && !busy && Math.abs(pos.w - prev.w) < 2){
-          const dx = prev.x - pos.x, dy = prev.y - pos.y;
-          if(Math.abs(dx) > 12 && Math.abs(dx) < Math.max(180, pos.w * 2.5) && Math.abs(dy) < 40){
-            gsap.fromTo(el, {x:dx}, {x:0, duration:Math.min(.32, .14 + Math.abs(dx)/2200), ease:'power2.out', clearProps:'x'});
-            last.set(el, {x:pos.x + dx, y:pos.y, w:pos.w, busy:true});
-            return;
-          }
-        }
-        last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy});
-      });
+      }
+      last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy:false});
     });
   }
   requestAnimationFrame(tick);
@@ -48724,7 +48738,8 @@ function setAtmosphere(id){
   if(fx==='off' || reduce){ cv.hidden = true; return; }
   cv.hidden = false;
   const K = (fx==='moonlit' || fx==='golden') ? .5 : 1;
-  const fit = ()=>{ cv.width = Math.round(innerWidth*K); cv.height = Math.round(innerHeight*K); ctx.setTransform(K,0,0,K,0,0); };
+  let VW = innerWidth, VH = innerHeight;
+  const fit = ()=>{ VW = innerWidth; VH = innerHeight; cv.width = Math.round(VW*K); cv.height = Math.round(VH*K); ctx.setTransform(K,0,0,K,0,0); };
   if(cv._fit) window.removeEventListener('resize', cv._fit); cv._fit = fit; fit(); window.addEventListener('resize', fit);
   const N = fx==='rain' ? 140 : fx==='autumn' ? 26 : (id==='live' ? 26 : 48);
   const rnd = Math.random;
@@ -48738,20 +48753,20 @@ function setAtmosphere(id){
     if(document.body.dataset.atmo !== id) return;
     atmoRaf = requestAnimationFrame(frame);
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
-    if(inFight){ if(!paused){ ctx.clearRect(0,0,innerWidth,innerHeight); paused = true; document.body.classList.add('in-fight'); } return; }
+    if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return; }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }
-    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,innerWidth,innerHeight); cv._fxCleared = true; } return; } cv._fxCleared = false;
+    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return; } cv._fxCleared = false;
     if(document.hidden) return;
-    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,innerWidth,innerHeight); cv._coverCleared = true; } return; } cv._coverCleared = false;
+    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return; } cv._coverCleared = false;
     if(t - lastDraw < mapCanvasGap() - 3) return; lastDraw = t;
-    ctx.clearRect(0,0,innerWidth,innerHeight);
+    ctx.clearRect(0,0,VW,VH);
     ps.forEach((q,i)=>{
-      if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > innerHeight){ q.y = -20; q.x = rnd()*innerWidth + 60; }
+      if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > VH){ q.y = -20; q.x = rnd()*VW + 60; }
         ctx.strokeStyle = 'rgba(190,210,235,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - 3, q.y + 14); ctx.stroke(); }
-      else if(fx==='autumn'){ q.y += 1.4*q.v; q.x += Math.sin(t/900 + q.p)*1.6; if(q.y > innerHeight+20){ q.y = -20; q.x = rnd()*innerWidth; }
+      else if(fx==='autumn'){ q.y += 1.4*q.v; q.x += Math.sin(t/900 + q.p)*1.6; if(q.y > VH+20){ q.y = -20; q.x = rnd()*VW; }
         ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(Math.sin(t/700 + q.p)); ctx.globalAlpha = .75; ctx.font = (12 + q.s*4)+'px serif'; ctx.fillText(leaves[i%3], 0, 0); ctx.restore(); }
       else {
-        q.y -= 0.3*q.v; q.x += Math.sin(t/1400 + q.p)*0.6; if(q.y < -10){ q.y = innerHeight + 10; q.x = rnd()*innerWidth; }
+        q.y -= 0.3*q.v; q.x += Math.sin(t/1400 + q.p)*0.6; if(q.y < -10){ q.y = VH + 10; q.x = rnd()*VW; }
         const a = 0.35 + 0.35*Math.sin(t/(fx==='moonlit'?500:900) + q.p);
         const r = q.s*4; ctx.globalAlpha = Math.max(0, a); ctx.drawImage(moteImg, q.x - r, q.y - r, r*2, r*2); ctx.globalAlpha = 1; }
     });

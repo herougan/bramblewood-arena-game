@@ -24,13 +24,16 @@ const fxInit = fx=> `localStorage.setItem('bramblewood_fx_level','${fx}'); local
 // the page-side probe: frame gaps and long tasks, counted only while __sc.on
 const PROBE = `window.__sc = {on:false, frames:[], lt:[]}; try{ new PerformanceObserver(l=>{ if(__sc.on) l.getEntries().forEach(e=> __sc.lt.push(e.duration)); }).observe({entryTypes:['longtask']}); }catch(e){}
   (()=>{ let prev = 0; const f = t=>{ if(__sc.on && prev) __sc.frames.push(t - prev); prev = t; requestAnimationFrame(f); }; requestAnimationFrame(f); })();`;
+// 2026-12-15 (package LAG1): LAG1_COUNT=1 also counts getBoundingClientRect / getComputedStyle calls and the ms inside them in each window (rect_n, rect_ms, cs_n): a count does not move with the machine's load
+const COUNT = process.env.LAG1_COUNT ? `(()=>{ window.__cnt = {rn:0, rms:0, cn:0}; const g = Element.prototype.getBoundingClientRect; Element.prototype.getBoundingClientRect = function(){ const t = performance.now(); const r = g.call(this); __cnt.rn++; __cnt.rms += performance.now() - t; return r; };
+  const gc = window.getComputedStyle; window.getComputedStyle = function(){ __cnt.cn++; return gc.apply(this, arguments); }; })();` : '';
 const W = ms=> `await new Promise(r=> setTimeout(r, ${ms}));`;
 
 // ---- one measured window: trace + CPU profile + metrics around an in-page async expression ----
 async function windowed(cdp, pg, js, wantProfile){
   const evs = [], on = d=>{ for(const e of d.value) evs.push(e); }; cdp.on('Tracing.dataCollected', on);
   const m = async()=> Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x=> [x.name, x.value]));
-  await pg.evaluate("(()=>{ __sc.frames.length = 0; __sc.lt.length = 0; })()");
+  await pg.evaluate("(()=>{ __sc.frames.length = 0; __sc.lt.length = 0; if(window.__cnt){ __cnt.rn = 0; __cnt.rms = 0; __cnt.cn = 0; } })()");
   if(wantProfile){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 1000}); await cdp.send('Profiler.start'); }
   await cdp.send('Tracing.start', {transferMode: 'ReportEvents', traceConfig: {includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline']}});
   const m0 = await m(), t0 = Date.now();
@@ -38,6 +41,7 @@ async function windowed(cdp, pg, js, wantProfile){
   const wall = Date.now() - t0, m1 = await m();
   await new Promise(res=>{ cdp.once('Tracing.tracingComplete', res); cdp.send('Tracing.end'); }); cdp.off('Tracing.dataCollected', on);
   let prof = null; if(wantProfile){ prof = (await cdp.send('Profiler.stop')).profile; await cdp.send('Profiler.disable'); }
+  const window_cnt = await pg.evaluate("window.__cnt ? {rect_n: __cnt.rn, rect_ms: Math.round(__cnt.rms), cs_n: __cnt.cn} : {}");
   const P = await pg.evaluate("({f: __sc.frames.slice(), lt: __sc.lt.slice(), nodes: document.getElementsByTagName('*').length})");
   const main = new Set(evs.filter(e=> e.name === 'thread_name' && e.args && e.args.name === 'CrRendererMain').map(e=> e.pid + ':' + e.tid));
   const M = evs.filter(e=> e.ph === 'X' && main.has(e.pid + ':' + e.tid)), sum = nm=> M.filter(e=> e.name === nm).reduce((s, e)=> s + (e.dur || 0), 0) / 1000, cnt = nm=> M.filter(e=> e.name === nm).length;
@@ -46,7 +50,9 @@ async function windowed(cdp, pg, js, wantProfile){
     tbt_ms: Math.round(tasks.reduce((s, t)=> s + Math.max(0, t - 50), 0)), long_tasks: tasks.filter(t=> t > 50).length, max_task_ms: Math.round(Math.max(0, ...tasks)),
     style_ms: r1(sum('UpdateLayoutTree')), style_n: cnt('UpdateLayoutTree'), layout_ms: r1(sum('Layout')), layout_n: cnt('Layout'), paint_ms: r1(sum('Paint')),
     frames: fr.length, frame_p50: r1(fr[Math.floor(fr.length * .5)] || 0), frame_p95: r1(fr[Math.floor(fr.length * .95)] || 0), frames_over_50: fr.filter(x=> x > 50).length,
-    jank_ms: Math.round(fr.reduce((s, x)=> s + Math.max(0, x - 16.7), 0)), heap_mb: r1(m1.JSHeapUsedSize / 1e6), dom_nodes: P.nodes}, info);
+    jank_ms: Math.round(fr.reduce((s, x)=> s + Math.max(0, x - 16.7), 0)), heap_mb: r1(m1.JSHeapUsedSize / 1e6), dom_nodes: P.nodes}, window_cnt, info);
+  if(process.env.LAG1_COUNT){ const by = {}; M.forEach(e=>{ if(e.dur && e.name !== 'RunTask' && !/^(ThreadControllerImpl|RunMicrotasks|TimerFire|FunctionCall|EvaluateScript|FireAnimationFrame)/.test(e.name)) by[e.name] = (by[e.name] || 0) + e.dur / 1000; });
+    out.ev_top = Object.entries(by).sort((a, b)=> b[1] - a[1]).slice(0, 8).map(([k, v])=> k + ' ' + Math.round(v)).join(', '); }
   if(prof) out.profile = summarize(prof);
   return out;
 }
@@ -64,13 +70,13 @@ function summarize(profile){
   profile.samples.forEach((id, i)=>{ const cf = byId.get(id).callFrame; if(cf.url || !NAT.test(cf.functionName)) return; let p = parent.get(id), f = '?'; while(p){ const c = byId.get(p).callFrame; if(c.url && c.functionName && /assets\/js/.test(c.url) && !/^(Al|Qd)$/.test(c.functionName)){ f = c.functionName + ':' + (c.lineNumber + 1); break; } p = parent.get(p); }
     const k = cf.functionName + ' <- ' + f; callers[k] = (callers[k] || 0) + (dt[i] || 0) / 1000; });
   const top = (o, k)=> Object.entries(o).sort((a, b)=> b[1] - a[1]).slice(0, k).map(([name, ms])=> ({name, ms: Math.round(ms)}));
-  return {sampled_ms: Math.round(total), self: top(self, 8), entry: top(entry, 6), callers: top(callers, 6)};
+  return {sampled_ms: Math.round(total), self: top(self, +(process.env.SCAN_TOP || 8)), entry: top(entry, 6), callers: top(callers, 6)};
 }
 
 async function newPage(b, cfg, fx, init){
   const ctx = await b.newContext({viewport: {width: cfg.w, height: cfg.h}, isMobile: cfg.mobile, hasTouch: cfg.mobile}), pg = await ctx.newPage(), errs = [];
   pg.on('pageerror', e=> errs.push(String(e).slice(0, 120)));
-  await pg.addInitScript(SKIP + fxInit(fx) + INSTR + PROBE + (init || ''));
+  await pg.addInitScript(SKIP + fxInit(fx) + INSTR + PROBE + COUNT + (init || ''));
   return {ctx, pg, errs};
 }
 async function boot(S, pg){ await pg.goto('http://127.0.0.1:' + S.port + '/index.html'); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(2500); await pg.evaluate(OWN); await pg.waitForTimeout(500); }
@@ -126,15 +132,17 @@ async function runFights(S, b, c, fx){
         try{ skipTriggerLesson(); }catch(e){} const h = document.getElementById('toastHost'); if(h) h.remove(); window.showToast = ()=>{}; const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); ${W(800)} return matchState ? m.id + ' ' + key : 'no match'; })()`);
       await throttle(cdp, cfg.rate); await pg.waitForTimeout(1500 * cfg.rate);
       if(!/ /.test(started)){ rows.push({name, group: 'LAG1', cfg: c, error: 'fight did not start: ' + started}); await ctx.close(); continue; }
-      const idle = [], turn = [];
+      const idle = [], turn = [], awake = []; // 2026-12-15 (LAG1): LAG1_COUNT adds an 'awake' window: the snap guard woken on a resting board, 2.6 s
+
       for(let i = 0; i < N; i++){
-        idle.push(await windowed(cdp, pg, W(5000) + ' return {};', i === 0));
-        turn.push(await windowed(cdp, pg, `const m = matchState, pl = m.players[1], W = ms=> new Promise(r=> setTimeout(r, ms)); const c0 = pl.hand.find(h=> m.engine.canPlay(pl, h.defId, h.uid));
+        if(!process.env.LAG1_AWAKE_ONLY) idle.push(await windowed(cdp, pg, W(5000) + ' return {};', i === 0));
+        if(process.env.LAG1_COUNT) awake.push(await windowed(cdp, pg, `snapGuardWake(); ${W(2600)} return {};`, false));
+        if(!process.env.LAG1_AWAKE_ONLY) turn.push(await windowed(cdp, pg, `const m = matchState, pl = m.players[1], W = ms=> new Promise(r=> setTimeout(r, ms)); const c0 = pl.hand.find(h=> m.engine.canPlay(pl, h.defId, h.uid));
           if(c0){ await playCardByUid(c0.uid, 'left'); } await W(1200); const r0 = m.round, T0 = performance.now(); afterPlayerAction(1);
           while(m.round === r0 && !m.over && performance.now() - T0 < ${cfg.rate * 40000}) await W(50); for(let k = 0; k < 60 && m.resolving; k++) await W(50); return {played: !!c0, over: !!m.over};`, i === 0));
       }
       const pk = a=> a.slice().sort((x, y)=> x.tbt_ms - y.tbt_ms)[Math.floor((a.length - 1) / 2)];
-      for(const [lab, a] of [['idle', idle], ['one turn', turn]]){ const p = pk(a); rows.push(Object.assign({name: `${name} ${lab}`, group: 'LAG1', cfg: c, map: mapNo, fx, started}, p));
+      for(const [lab, a] of [['idle', idle], ['one turn', turn]].concat(awake.length ? [['awake', awake]] : []).filter(x=> x[1].length)){ const p = pk(a); rows.push(Object.assign({name: `${name} ${lab}`, group: 'LAG1', cfg: c, map: mapNo, fx, started}, p));
         console.log(' ', c, rows[rows.length - 1].name, `cpu ${p.cpu_ms} tbt ${p.tbt_ms} long ${p.long_tasks} p95 ${p.frame_p95} jank ${p.jank_ms}`); }
     }catch(e){ rows.push({name, group: 'LAG1', cfg: c, error: String(e).slice(0, 160)}); }
     if(errs.length) rows.push({name: name + ' page errors', group: 'info', cfg: c, errors: errs.slice(0, 5)});
@@ -149,7 +157,7 @@ async function runLoad(S, b){
     const cfg = CFG[c], reps = [];
     for(let i = 0; i < Math.max(N, 3); i++){
       const ctx = await b.newContext({viewport: {width: cfg.w, height: cfg.h}, isMobile: cfg.mobile, hasTouch: cfg.mobile}), pg = await ctx.newPage();
-      await pg.addInitScript(SKIP + fxInit('high') + INSTR + PROBE); const cdp = await ctx.newCDPSession(pg); await cdp.send('Performance.enable'); await cdp.send('Network.enable');
+      await pg.addInitScript(SKIP + fxInit('high') + INSTR + PROBE + COUNT); const cdp = await ctx.newCDPSession(pg); await cdp.send('Performance.enable'); await cdp.send('Network.enable');
       const res = {}; cdp.on('Network.responseReceived', e=> { res[e.requestId] = {u: e.response.url, t: e.type}; }); const enc = {}; cdp.on('Network.loadingFinished', e=> { enc[e.requestId] = e.encodedDataLength; });
       await cdp.send('Network.setCacheDisabled', {cacheDisabled: true}); await throttle(cdp, cfg.rate);
       const evs = [], on = d=>{ for(const e of d.value) evs.push(e); }; cdp.on('Tracing.dataCollected', on);

@@ -4545,6 +4545,7 @@ function versionBanner(kind, text, btnLabel, onBtn){
 function cardDataIntact(){ return !BUILD_CARD_HASH || BUILD_CARD_HASH.startsWith('__') || !baselineCardHash() || baselineCardHash() === BUILD_CARD_HASH; }
 async function checkGameVersion(force){
   if(typeof location === 'undefined' || !/^https?:/.test(location.protocol) || BUILD_ID.startsWith('__')) return null;
+  if(_baselineHash === null && IntegrityM && IntegrityM.cardDataHashAsync){ try{ const h = await IntegrityM.cardDataHashAsync(CARD_DEFS_BASELINE); if(_baselineHash === null) _baselineHash = h; }catch(e){} } // 2026-12-15 (package LAG1): the first hash natively (SubtleCrypto), not the 250 ms JS sha256 at 4x
   if(!cardDataIntact()){
     versionBanner('bad', 'This copy of the game’s card data is damaged. Reload to get a clean copy.', 'Reload', ()=> location.reload());
     try{ if(typeof cheat2Flag === 'function') cheat2Flag('card-hash', {where: 'page'}); }catch(e){} // CHEAT2 (2026-11-16): noted, the banner is as before
@@ -7019,6 +7020,10 @@ const SoundKit = (()=>{
     };
   }
   WARM = [K.victory, K.defeat, K.castleCollapse, K.healTone, K.death];
+  // 2026-12-15 (package LAG1): the pack opener's cues are baked in idle slices too (each is a few ms, the legendary shimmer's 0.9 s of noise 10+ ms at 1x), not inside the tear / reveal frames;
+  // twice for the noise cues (two takes per kind, fnoiseTake); the same buffers the cue would bake itself, so the sound is unchanged
+  WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
+    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -8660,7 +8665,9 @@ function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l)
 // 2026-12-05 (package PERF1205d, owner: "the lag starts the moment you enter the game"): the map's two always-on canvases (the ambience layer in
 // bramblewood-fx-e.js and #atmoCanvas) cost the most on a phone (both hidden: 932 -> 516 ms/s at CPU 4x). They draw at 20 fps under 768 px wide and at
 // Effects Low / Medium, 30 fps only on a wide screen at High, and stand still while a panel covers the map. Returns the minimum gap between draws in ms.
-function mapCanvasGap(){ try{ return (innerWidth < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
+// 2026-12-15 (package LAG1): worked out at most every 250 ms (innerWidth flushes layout; the map and mote loops ask on every frame: 0.5-1.2 s of a 3 s window at 4x)
+let mapGapAt = -1e9, mapGapV = 32;
+function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapV = (innerWidth < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ mapGapV = 32; } } return mapGapV; }
 let mapCoverAt = 0, mapCoverV = false;
 function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown(); /* UI27 #15: the setting, not the away state */ }catch(e){} }
@@ -49119,27 +49126,36 @@ function glideFromRect(el, from){
   let awakeUntil = 0;
   window.addEventListener('resize', ()=> window.snapGuardWake && window.snapGuardWake());
   window.snapGuardWake = ()=>{ const now = performance.now(); if(now > awakeUntil) last = new WeakMap(); awakeUntil = now + 2500; };
+  // 2026-12-15 (package LAG1, PERFSCAN1: getBoundingClientRect 1.2 s and querySelectorAll 0.8 s of a played turn at 4x, 26 long tasks): a card that is tweening
+  // or flipping is not measured (its rect is never compared: a busy frame blocks the next comparison anyway), every rect is read in one pass before any
+  // write (the snap fix-ups glide with gsap, which wrote between the reads), and once a second has passed with no wake only every 3rd frame is checked
+  // (every render wakes the guard, so a turn in progress keeps the full rate).
+  let calmAt = 0, nFrame = 0;
+  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; };
   function tick(){
     requestAnimationFrame(tick);
     if(!matchState || !hasGsap()) return;
-    if(performance.now() > awakeUntil) return;
+    const now = performance.now(); if(now > awakeUntil) return;
+    if(now > calmAt && (++nFrame % 3)) return;
     const rows = document.querySelectorAll('#rowMine, #rowEnemy'); if(!rows.length) return;
+    // ---- pass 1: who is busy (no layout read) ----
+    const hand = [], cards = [];
     // Castle tiles and hand cards (2026-10-05): measured against the viewport. They move only
     // when the page around them reflows (the play column widening for a zoomed-out board, the
     // pill row appearing), never on purpose, so any untweened sideways/vertical jump is a snap.
     document.querySelectorAll('[data-hq], #handStrip .card-tile').forEach(el=>{
-      const r = el.getBoundingClientRect(); if(!r.width) return;
-      const prev = last.get(el);
       const busy = gsap.isTweening(el) || el.classList.contains('dragging') || (el.getAnimations && el.getAnimations().some(a=> a.playState==='running'));
-      if(prev && !busy && !prev.busy && Math.abs(r.width - prev.w) < 2){
-        const dx = prev.x - r.left, dy = prev.y - r.top;
-        if((Math.abs(dx) > 12 && Math.abs(dx) < 400) || (Math.abs(dy) > 12 && Math.abs(dy) < 120)){
-          gsap.fromTo(el, {x:dx, y:dy}, {x:0, y:0, duration:.28, ease:'power2.out', clearProps:'x,y'});
-          last.set(el, {x:prev.x, y:prev.y, w:r.width, busy:true}); return;
-        }
-      }
-      last.set(el, {x:r.left, y:r.top, w:r.width, busy});
+      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
+      hand.push(el);
     });
+    rows.forEach(row=> row.querySelectorAll(':scope .board-card').forEach(el=>{
+      const busy = el.classList.contains('is-entering') || el.style.position==='absolute' || gsap.isTweening(el) || flippingEls.has(String(el.dataset.uid)) || getComputedStyle(el).position==='absolute';
+      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
+      cards.push(el);
+    }));
+    if(!hand.length && !cards.length) return;
+    // ---- pass 2: every read, no writes ----
+    const hr = hand.map(el=> el.getBoundingClientRect());
     // measured against the board's inner layer (which only the camera pan/zoom moves), not the
     // row: a row that changes width re-centres itself, carrying its cards with it
     const inner = document.getElementById('battlefieldInner');
@@ -49152,43 +49168,51 @@ function glideFromRect(el, from){
     // now read in the board's own (unscaled) px: divided by the inner layer's drawn scale (its box against its layout width), which
     // a zoom or pan never changes. A real reflow snap still reads as one.
     const csc = inner && inner.offsetWidth > 0 ? (rr.width / inner.offsetWidth) || 1 : 1;
-    rows.forEach(row=>{
-      row.querySelectorAll(':scope .board-card').forEach(el=>{
-        const r = el.getBoundingClientRect();
-        const pos = {x:(r.left - rr.left)/csc, y:(r.top - rr.top)/csc, w:r.width/csc};
-        const prev = last.get(el);
-        const busy = el.classList.contains('is-entering') || el.style.position==='absolute' || gsap.isTweening(el) || flippingEls.has(String(el.dataset.uid)) || getComputedStyle(el).position==='absolute';
-        // 2026-10-08 (snap test: "a landed card jumps ~50 px down"): a second render mid-entrance kills the
-        // drop-in and can leave the card's outer x/y offset behind with nothing animating it; whatever clears
-        // that offset later snaps the card into its slot. A resting card never keeps an offset on purpose,
-        // so glide any stray one home as soon as it's seen.
-        if(!busy && !el.matches('.falling, .burning, .bleeding, .ghost-preview')){
-          const ox = +gsap.getProperty(el, 'x') || 0, oy = +gsap.getProperty(el, 'y') || 0;
-          if(Math.abs(ox) > 2 || Math.abs(oy) > 2){
-            gsap.to(el, {x:0, y:0, duration: Math.min(.24, .1 + Math.hypot(ox, oy)/1600), ease:'power2.out', clearProps:'x,y'});
-            last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy:true});
-            return;
-          }
+    const cr = cards.map(el=>{ const r = el.getBoundingClientRect(), stray = !el.matches('.falling, .burning, .bleeding, .ghost-preview');
+      return {r, ox: stray ? (+gsap.getProperty(el, 'x') || 0) : 0, oy: stray ? (+gsap.getProperty(el, 'y') || 0) : 0, stray}; });
+    // ---- pass 3: decisions and writes ----
+    hand.forEach((el, i)=>{
+      const r = hr[i]; if(!r.width) return;
+      const prev = last.get(el);
+      if(prev && !prev.busy && Math.abs(r.width - prev.w) < 2){
+        const dx = prev.x - r.left, dy = prev.y - r.top;
+        if((Math.abs(dx) > 12 && Math.abs(dx) < 400) || (Math.abs(dy) > 12 && Math.abs(dy) < 120)){
+          gsap.fromTo(el, {x:dx, y:dy}, {x:0, y:0, duration:.28, ease:'power2.out', clearProps:'x,y'});
+          last.set(el, {x:prev.x, y:prev.y, w:r.width, busy:true}); return;
         }
-        // (2026-10-05) No "was animating last frame" exemption: an animation that ends normally
-        // ends where the card visibly is, so a jump on the frame it's released IS a snap (a Flip
-        // or entrance whose target went stale because the row changed mid-slide).
-        if(prev && !busy && Math.abs(pos.w - prev.w) < 2){
-          const dx = prev.x - pos.x, dy = prev.y - pos.y;
-          // (2026-10-05, "cards still rush to the right on victory") a jump of more than ~2 card
-          // widths isn't a reflow snap — it's a measurement taken while a Flip had every card
-          // stacked at the row's origin. Gliding that sent the whole row flying in from the side.
-          // (2026-10-08) widened from 1.6 to 2.5 card widths: on phones a token shifted two slots (160 px) and
-          // slipped past the old cap uncorrected.
-          if(Math.abs(dx) > 12 && Math.abs(dx) < Math.max(180, pos.w * 2.5) && Math.abs(dy) < 40){
-            // dx is in the board's own px (2026-10-24, BV: measured unscaled above), as the card's own x is.
-            gsap.fromTo(el, {x:dx}, {x:0, duration:Math.min(.32, .14 + Math.abs(dx)/2200), ease:'power2.out', clearProps:'x'});
-            last.set(el, {x:pos.x + dx, y:pos.y, w:pos.w, busy:true});
-            return;
-          }
+      }
+      last.set(el, {x:r.left, y:r.top, w:r.width, busy:false});
+    });
+    cards.forEach((el, i)=>{
+      const q = cr[i], r = q.r, pos = {x:(r.left - rr.left)/csc, y:(r.top - rr.top)/csc, w:r.width/csc};
+      const prev = last.get(el);
+      // 2026-10-08 (snap test: "a landed card jumps ~50 px down"): a second render mid-entrance kills the
+      // drop-in and can leave the card's outer x/y offset behind with nothing animating it; whatever clears
+      // that offset later snaps the card into its slot. A resting card never keeps an offset on purpose,
+      // so glide any stray one home as soon as it's seen.
+      if(q.stray && (Math.abs(q.ox) > 2 || Math.abs(q.oy) > 2)){
+        gsap.to(el, {x:0, y:0, duration: Math.min(.24, .1 + Math.hypot(q.ox, q.oy)/1600), ease:'power2.out', clearProps:'x,y'});
+        last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy:true});
+        return;
+      }
+      // (2026-10-05) No "was animating last frame" exemption: an animation that ends normally
+      // ends where the card visibly is, so a jump on the frame it's released IS a snap (a Flip
+      // or entrance whose target went stale because the row changed mid-slide).
+      if(prev && !prev.busy && Math.abs(pos.w - prev.w) < 2){
+        const dx = prev.x - pos.x, dy = prev.y - pos.y;
+        // (2026-10-05, "cards still rush to the right on victory") a jump of more than ~2 card
+        // widths isn't a reflow snap — it's a measurement taken while a Flip had every card
+        // stacked at the row's origin. Gliding that sent the whole row flying in from the side.
+        // (2026-10-08) widened from 1.6 to 2.5 card widths: on phones a token shifted two slots (160 px) and
+        // slipped past the old cap uncorrected.
+        if(Math.abs(dx) > 12 && Math.abs(dx) < Math.max(180, pos.w * 2.5) && Math.abs(dy) < 40){
+          // dx is in the board's own px (2026-10-24, BV: measured unscaled above), as the card's own x is.
+          gsap.fromTo(el, {x:dx}, {x:0, duration:Math.min(.32, .14 + Math.abs(dx)/2200), ease:'power2.out', clearProps:'x'});
+          last.set(el, {x:pos.x + dx, y:pos.y, w:pos.w, busy:true});
+          return;
         }
-        last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy});
-      });
+      }
+      last.set(el, {x:pos.x, y:pos.y, w:pos.w, busy:false});
     });
   }
   requestAnimationFrame(tick);
@@ -66717,7 +66741,8 @@ function openPackAnimation(pack, opened, opts){
     // A plain click (screen readers, switch access) tears it too; a real drag already did.
     strip.addEventListener('click', ()=>{ if(prog < 0.05) tear(); });
     if(!reduce){ later(()=> pk.classList.add('is-idle'), 300); }
-    strip.focus({preventScroll:true});
+    // 2026-12-15 (package LAG1): focus after the first frame (a sync focus() flushed the overlay's whole layout inside this task, then the rest of the setup dirtied it again)
+    requestAnimationFrame(()=>{ if(strip.isConnected) strip.focus({preventScroll:true}); });
   };
   // ---- 2. one card at a time ----
   const poPullAttrs = r=> r ? `data-pofoil="${r.foil ? 1 : 0}" data-pofinish="${escapeAttr(r.finish || '')}" data-poshiny="${r.shiny ? 1 : 0}"` : '';
@@ -69675,7 +69700,9 @@ function setAtmosphere(id){
   // 2026-12-05 (package PERF1205, owner: "the lag starts the moment you enter the game"): the soft motes (golden hour / moonlit; the live clock at dawn, dusk and night)
   // draw into a half-size backing store scaled up by CSS, a quarter of the pixels cleared, drawn and composited each frame at night. Rain and leaves keep full size (thin lines, emoji).
   const K = (fx==='moonlit' || fx==='golden') ? .5 : 1;
-  const fit = ()=>{ cv.width = Math.round(innerWidth*K); cv.height = Math.round(innerHeight*K); ctx.setTransform(K,0,0,K,0,0); };
+  // 2026-12-15 (package LAG1): the viewport size is read on resize only (window.innerWidth / innerHeight flush layout; the frame read them 3-6 times a frame)
+  let VW = innerWidth, VH = innerHeight;
+  const fit = ()=>{ VW = innerWidth; VH = innerHeight; cv.width = Math.round(VW*K); cv.height = Math.round(VH*K); ctx.setTransform(K,0,0,K,0,0); };
   if(cv._fit) window.removeEventListener('resize', cv._fit); cv._fit = fit; fit(); window.addEventListener('resize', fit);
   const N = fx==='rain' ? 140 : fx==='autumn' ? 26 : (id==='live' ? 26 : 48);
   const rnd = Math.random;
@@ -69693,20 +69720,20 @@ function setAtmosphere(id){
     if(document.body.dataset.atmo !== id) return;
     atmoRaf = requestAnimationFrame(frame);
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
-    if(inFight){ if(!paused){ ctx.clearRect(0,0,innerWidth,innerHeight); paused = true; document.body.classList.add('in-fight'); } return; }
+    if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return; }
     if(paused){ paused = false; document.body.classList.remove('in-fight'); }
-    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,innerWidth,innerHeight); cv._fxCleared = true; } return; } cv._fxCleared = false;
+    if(!fxAtLeast('med')){ if(!cv._fxCleared){ ctx.clearRect(0,0,VW,VH); cv._fxCleared = true; } return; } cv._fxCleared = false;
     if(document.hidden) return;
-    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,innerWidth,innerHeight); cv._coverCleared = true; } return; } cv._coverCleared = false; // 2026-12-05 (PERF1205d): nothing drawn under a panel on the map
+    if(document.body.dataset.tab === 'play' && mapCovered()){ if(!cv._coverCleared){ ctx.clearRect(0,0,VW,VH); cv._coverCleared = true; } return; } cv._coverCleared = false; // 2026-12-05 (PERF1205d): nothing drawn under a panel on the map
     if(t - lastDraw < mapCanvasGap() - 3) return; lastDraw = t;
-    ctx.clearRect(0,0,innerWidth,innerHeight);
+    ctx.clearRect(0,0,VW,VH);
     ps.forEach((q,i)=>{
-      if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > innerHeight){ q.y = -20; q.x = rnd()*innerWidth + 60; }
+      if(fx==='rain'){ q.y += 28*q.v; q.x -= 4*q.v; if(q.y > VH){ q.y = -20; q.x = rnd()*VW + 60; }
         ctx.strokeStyle = 'rgba(190,210,235,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - 3, q.y + 14); ctx.stroke(); }
-      else if(fx==='autumn'){ q.y += 1.4*q.v; q.x += Math.sin(t/900 + q.p)*1.6; if(q.y > innerHeight+20){ q.y = -20; q.x = rnd()*innerWidth; }
+      else if(fx==='autumn'){ q.y += 1.4*q.v; q.x += Math.sin(t/900 + q.p)*1.6; if(q.y > VH+20){ q.y = -20; q.x = rnd()*VW; }
         ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(Math.sin(t/700 + q.p)); ctx.globalAlpha = .75; ctx.font = (12 + q.s*4)+'px serif'; ctx.fillText(leaves[i%3], 0, 0); ctx.restore(); }
       else { // golden motes / moonlit fireflies
-        q.y -= 0.3*q.v; q.x += Math.sin(t/1400 + q.p)*0.6; if(q.y < -10){ q.y = innerHeight + 10; q.x = rnd()*innerWidth; }
+        q.y -= 0.3*q.v; q.x += Math.sin(t/1400 + q.p)*0.6; if(q.y < -10){ q.y = VH + 10; q.x = rnd()*VW; }
         const a = 0.35 + 0.35*Math.sin(t/(fx==='moonlit'?500:900) + q.p);
         const r = q.s*4; ctx.globalAlpha = Math.max(0, a); ctx.drawImage(moteImg, q.x - r, q.y - r, r*2, r*2); ctx.globalAlpha = 1; }
     });

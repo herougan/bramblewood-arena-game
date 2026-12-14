@@ -143,7 +143,7 @@ function openPackAnimation(pack, opened, opts){
     { const kb = e=>{ if(!strip.isConnected){ document.removeEventListener('keydown', kb, true); return; } if(e.key === 'Tab') strip.classList.add('is-kbd'); }; document.addEventListener('keydown', kb, true); }
     strip.addEventListener('click', ()=>{ if(prog < 0.05) tear(); });
     if(!reduce){ later(()=> pk.classList.add('is-idle'), 300); }
-    strip.focus({preventScroll:true});
+    requestAnimationFrame(()=>{ if(strip.isConnected) strip.focus({preventScroll:true}); });
   };
   const poPullAttrs = r=> r ? `data-pofoil="${r.foil ? 1 : 0}" data-pofinish="${escapeAttr(r.finish || '')}" data-poshiny="${r.shiny ? 1 : 0}"` : '';
   const cardsHTML = o=> o.results.map((r, i)=>{

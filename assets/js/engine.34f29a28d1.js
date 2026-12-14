@@ -10723,13 +10723,20 @@ function gameplayView(def){
   Object.keys(def || {}).forEach(k=>{ if(!COSMETIC.has(k)) out[k] = def[k]; });
   return out;
 }
-function cardDataHash(defs){
+function cardRows(defs){
   const list = Array.isArray(defs) ? defs : Object.keys(defs || {}).map(id=> Object.assign({id}, defs[id]));
   const SPL = (typeof BramblewoodSkillParams !== 'undefined' && BramblewoodSkillParams) || (()=>{ try{ return typeof require === 'function' ? require('./bramblewood-skillparams.js') : null; }catch(e){ return null; } })();
   const rows = list.filter(d=> d && !d.pool).map(d=> SPL ? SPL.expandDef(d) : d).map(gameplayView).sort((a,b)=> String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0);
-  return sha256(stableStringify(rows));
+  return rows;
 }
-const api = {stableStringify, sha256, gameplayView, cardDataHash, COSMETIC};
+function cardDataHash(defs){ return sha256(stableStringify(cardRows(defs))); }
+async function cardDataHashAsync(defs){
+  const text = stableStringify(cardRows(defs));
+  try{ if(typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined'){
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return Array.from(new Uint8Array(d), b=> b.toString(16).padStart(2, '0')).join(''); } }catch(e){}
+  return sha256(text);
+}
+const api = {stableStringify, sha256, gameplayView, cardDataHash, cardDataHashAsync, COSMETIC};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodIntegrity = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

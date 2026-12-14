@@ -54,7 +54,7 @@ function gameplayView(def){
   return out;
 }
 // defs: {id: def} or [def]. Returns the full 64-hex hash; show the first 12 to humans.
-function cardDataHash(defs){
+function cardRows(defs){
   const list = Array.isArray(defs) ? defs : Object.keys(defs || {}).map(id=> Object.assign({id}, defs[id]));
   // 2026-10-19 (package AN): pool cards ("pool": true, the owner's unplaced candidates) aren't in the build, so they aren't hashed:
   // canonical/cards.json (pool rows included) and the page (pool rows left out) give the same fingerprint.
@@ -63,10 +63,19 @@ function cardDataHash(defs){
   // (an Edge Function's own copy) the defs are hashed as they come.
   const SPL = (typeof BramblewoodSkillParams !== 'undefined' && BramblewoodSkillParams) || (()=>{ try{ return typeof require === 'function' ? require('./bramblewood-skillparams.js') : null; }catch(e){ return null; } })();
   const rows = list.filter(d=> d && !d.pool).map(d=> SPL ? SPL.expandDef(d) : d).map(gameplayView).sort((a,b)=> String(a.id) < String(b.id) ? -1 : String(a.id) > String(b.id) ? 1 : 0);
-  return sha256(stableStringify(rows));
+  return rows;
+}
+function cardDataHash(defs){ return sha256(stableStringify(cardRows(defs))); }
+// 2026-12-15 (package LAG1): the same hash through the browser's own SubtleCrypto (native, off the main thread), for the page's version check: the JS sha256 above blocked
+// about 250 ms at 4x on the first idle slice. Same text in, same 64 hex out (tests/lag1-2026-12-15.js); falls back to the JS one where there is no SubtleCrypto.
+async function cardDataHashAsync(defs){
+  const text = stableStringify(cardRows(defs));
+  try{ if(typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined'){
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return Array.from(new Uint8Array(d), b=> b.toString(16).padStart(2, '0')).join(''); } }catch(e){}
+  return sha256(text);
 }
 
-const api = {stableStringify, sha256, gameplayView, cardDataHash, COSMETIC};
+const api = {stableStringify, sha256, gameplayView, cardDataHash, cardDataHashAsync, COSMETIC};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodIntegrity = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

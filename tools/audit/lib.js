@@ -1,7 +1,7 @@
 'use strict';
 // 2026-12-06 (package AUDIT1): shared helpers for tools/audit (repo root, acorn, a static server with brotli like the live host, headless Chromium).
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), http = require('http');
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = process.env.AUDIT_ROOT ? path.resolve(process.env.AUDIT_ROOT) : path.resolve(__dirname, '..', '..'); // 2026-12-15 (package LAG1): AUDIT_ROOT serves another tree (a before-build) with the same tools
 const rawRead = fs.readFileSync.real || fs.readFileSync;
 function req(name){
   for(const p of [name, '/opt/npm-tools/node_modules/' + name, path.join(ROOT, 'tools/node_modules', name)]){ try{ return require(p); }catch(e){} }
