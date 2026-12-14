@@ -49,3 +49,9 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
   average); dropped 0-4, 1-2, 1-3, 2-2, 8-2, 11-2, 17-3 (under 2 points fresh), 7-5 (no move). Joint skir1 check: Raft Spider in 6 of Map 6's fights
   (at most 5): 6-7 left out of the apply; 21 applied (docs/balance/balroad2-fixes.jsonl, skirmish_pass apply). skir1 check: no new break, two old
   ones gone (11-6 Fruit Bat off its pool, 13-3 Electric Ray + Sawfish). Next: 6-7 search without Raft Spider; 10-7, 2-4, 17-2 a further 4 steps.
+- GitHub checkpoint balroad2-2 (run 49236027035; revised fields + 21 swaps): main 113 in band / 124 within 10 / 3 beyond 20.
+- Round 2 (swaps2/*.log): 6-7 without Raft Spider: Planarian x3 + Alligator x1 -> Anhinga x3 + Cottonmouth x1, 65.5 -> 52.5 fresh (41.5 tune);
+  2-4 Field Mouse x1 -> Cottontail x1, 76.5 -> 73 fresh; 10-7 and 17-2 no further move. Applied (docs/balance/balroad2-fixes2.jsonl); skir1 check: no new break.
+  17-2 on 9100 did not move (68 GitHub before, 62.5 after); over four seed sets the swap averages +4.4 toward the target: kept. Note: a probe's
+  rebuilt "old" deck plays other games than the file's (deck key order changes the draw order), so per-seed old/new pairs are noise-equivalent only.
+- Lever (c) not used: no field is over-tuned one way across fights (Thunderstorm makes 2-3 / 4-5 / 17-x much harder but 15-2 easier).
