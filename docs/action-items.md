@@ -57,7 +57,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] LAG1 (owner 12-05: "the game is very laggy ... Note the lag starts the moment you enter the game"): stage 1 PERFSCAN1 from boot to the first fight; stage 2 the fixes, each measured before / after.
 - [ ] CODEXLAG1 (owner 12-08: Codex lag): stage 1 PERFSCAN1 on the Codex (style recalc still about 600 ms cold at 4x); stage 2 the fixes, measured before / after.
 - [ ] LOADCUT1 (owner 12-06 21:44 item 10: cut load time and size further): stage 1 tools/audit/run.js with PERFSCAN1 (first load 4.16 MB, 3 s goal missed); stage 2 the cuts (NET2's cached split included), measured before / after.
-- [ ] TESTDEBT2: the failing unit tests on GitHub (87 at batch-1214), each fixed or re-pointed with its cause (docs/test-debt-2026-12-11.md), the fresh-profile default deck included.
+- [ ] TESTDEBT2: the failing unit tests on GitHub (87 at batch-1214), each fixed or re-pointed with its cause (docs/test-debt-2026-12-11.md), the fresh-profile default deck included. Also (12-15 TESTFIX1215): perf1205 / perf1205c paint counts swing around their limits on GitHub runners (73 vs 60 once, then a pass; local 18-20): rewrite both to count the animation's extra paints over a baseline measured in the same fight (same intent, stable on shared runners). CI after TESTFIX1215: 86 = the 85 known + perf1205.
 - [ ] SECREV2: a fresh security review: row policies and RPCs, the CSP, saves and anti-cheat; dependency and secret scanning on the repo; the Supabase advisors (read-only).
 - [ ] XPLAT1: the cross-platform builds updated with a release; the Steam demo is Maps 0-5 and their side maps (DESK2-1 a).
 
