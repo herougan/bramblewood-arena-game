@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 22:10",
+  "asof": "2026-12-14 22:45",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -46,11 +46,32 @@
           ]
         },
         {
-          "title": "3. Every page of the app: 10+ design examples each (25 pages)",
+          "title": "3. 10+ designs for each important page: done (13 pages, 130 designs)",
           "lines": [
-            "One action item per page: Home, Conquest map, Battle board, Deck editor, Codex (cards, skills, brambles, maps, reference), Shop, Nest, Forge, Flea Market, Inventory, Profile, Ranking, Achievements, Trail, Stomp, Wild Paths, Guild, Friends, the Play sub-tabs, Village, Admin."
+            "One design canvas, a page per screen: Home, Conquest map, Battle board, Deck editor, Codex cards, Codex skills, Shop, Forge, Nest, Inventory, Profile, Ranking, Village. Each opens with 'Today' (the current screen) and 10 phone designs, each with a note on what it changes.",
+            "Skipped as unessential (your 22:11 call): the other Codex tabs, Flea Market, Achievements, Trail, Stomp, Wild Paths, Guild, Friends, the Play sub-tabs, Admin.",
+            "Player names, ranking seasons and village costs are made-up examples. Pick the directions you like per page; they feed the UI/UX revamp."
           ],
-          "ask": "Your sentence ended at \"using\": Claude Design canvases, or another tool?"
+          "links": [
+            {
+              "href": "https://claude.ai/artifact/4xcHDgjcA2mnDFYyrb4kwM",
+              "label": "Open the page designs canvas"
+            }
+          ],
+          "images": [
+            {
+              "src": "page10-home.webp",
+              "caption": "Home: today + 10 designs"
+            },
+            {
+              "src": "page10-map.webp",
+              "caption": "Conquest map: today + 10 designs"
+            },
+            {
+              "src": "page10-battle.webp",
+              "caption": "Battle board: today + 10 designs"
+            }
+          ]
         },
         {
           "title": "4. A diagram skill: architecture, surfaces, API gateway, admin vs player: built",
