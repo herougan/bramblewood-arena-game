@@ -7765,13 +7765,12 @@ const LIVE_STATUS_ROUNDS = new Set(['shocked', 'staggered', 'frozen', 'asleep', 
 { const ex = LIVE_STATUS_ROWS.findIndex(r=> r[0] === 'exposed');
   LIVE_STATUS_ROWS.splice(ex + 1, 0, ['exploit', 'exploit', TX('ui.skn-exploit'), n=> TX('ui.ls-exploit', {n, s: n === 1 ? '' : 's'}), true]); }
 STATUS_KEYWORDS.push({k:'exploit', re:/\b(exploit(?:ed|s)?)\b/gi, cs:true, name:TX('ui.skn-exploit'), c:'#c0563b', text:TX('ui.st-exploit')}); // ENG39 (2026-11-09) showed its tokens as Vulnerable; ENG50 (2026-11-17, OWN-1117-2: "Exploit N: Exploit tokens") names them Exploit again
-// ENG50 (2026-11-17, OWN-1117-2): Rend's Vulnerable tokens (x2 on the next hit taken) and Enfeeble's Feeble tokens (x0.5 on the next hit dealt):
-// their lines under the unit's skills, glossary words, badges, floats and log lines.
+// ENG50 (2026-11-17, OWN-1117-2): Enfeeble's Feeble tokens: their lines under the unit's skills, glossary word, badges, floats and log lines. RULES2 (2026-12-15,
+// FRAG1-1 a): Vulnerable is benched (Rend gives Fragile): its row and badge show only a fight saved before; it left the glossary.
 { const ex = LIVE_STATUS_ROWS.findIndex(r=> r[0] === 'exploit');
   LIVE_STATUS_ROWS.splice(ex + 1, 0, ['vulnerable', 'vulnerable', TX('ui.stn-vulnerable'), n=> TX('ui.ls-vulnerable', {n, s: n === 1 ? '' : 's'}), true],
     ['feeble', 'feebleTokens', TX('ui.stn-feeble'), n=> TX('ui.ls-feeble', {n, s: n === 1 ? '' : 's'}), true]); }
-STATUS_KEYWORDS.push({k:'vulnerable', re:/\b(vulnerable)\b/gi, cs:true, name:TX('ui.stn-vulnerable'), c:'#c2185b', text:TX('ui.st-vulnerable')},
-  {k:'feebleTokens', re:/\b(feeble(?: tokens?)?)\b/gi, cs:true, name:TX('ui.stn-feeble'), c:'#8d6e63', text:TX('ui.st-feeble-tokens')}); // FOCUS2 (2026-11-20): Enfeeble's Feeble (rounds)
+STATUS_KEYWORDS.push({k:'feebleTokens', re:/\b(feeble(?: tokens?)?)\b/gi, cs:true, name:TX('ui.stn-feeble'), c:'#8d6e63', text:TX('ui.st-feeble-tokens')}); // FOCUS2 (2026-11-20): Enfeeble's Feeble (rounds)
 Object.assign(SKILL_TEXT, {
   sentry: v=> TX('ui.sk-sentry', {n: numOr(v, SK1_DEFAULTS.sentry)}),
   expose: v=> TX('ui.sk-expose', {n: numOr(v, SK1_DEFAULTS.expose)}),
@@ -7834,7 +7833,7 @@ function sk1LogText(ev, nm){
   if(ev.kind === 'exploit') return {cls:'', text:TX('ui.log-exploit', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1, s: s(ev.amount||1)})};
   if(ev.kind === 'exploitHit') return {cls:'', text:TX('ui.log-exploit-hit', {name: nm(ev.targetDefId), b: ev.bonus||1, n: ev.amount||0})};
   if(ev.kind === 'exploitFade') return {cls:'', text:TX('ui.log-exploit-fade', {name: nm(ev.targetDefId)})};
-  if(ev.kind === 'rend') return {cls:'', text:TX('ui.log-rend', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})}; // ENG50 (2026-11-17)
+  if(ev.kind === 'rend') return {cls:'', text:TX('ui.log-brittle', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})}; // ENG50 (2026-11-17); RULES2 (2026-12-15, FRAG1-1 a): Rend gives Fragile
   if(ev.kind === 'vulnHit') return {cls:'', text:TX('ui.log-vuln-hit', {name: nm(ev.targetDefId), n: ev.amount||0})};
   if(ev.kind === 'enfeeble') return {cls:'', text:TX('ui.log-enfeeble', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})};
   if(ev.kind === 'feebleHit') return {cls:'', text:TX('ui.log-feeble-hit', {name: nm(ev.targetDefId), n: ev.amount||0})}; // (a fight saved before FOCUS2: tokens)
@@ -7873,7 +7872,7 @@ function sk1Vfx(ev){
   // ENG50 (2026-11-17): the token marks reuse the Exploit float and sound (exposeTone); Grant floats its gift. SKILLS3-9 (2026-11-27): tokens add up to 3
   // (ev.total); vulnHit / feebleHit are a fight saved before it (a token used per hit).
   const tok3 = (f, n)=>{ if(rc) rc[f] = ev.total != null ? ev.total : Math.min(3, (rc[f]||0) + (n||1)); };
-  if(ev.kind === 'rend'){ tok3('vulnerable', ev.amount); fl(el, TX('ui.float-vulnerable'), 'debuff'); snd('rendMarkTone'); refresh(ev.targetUid); return; }
+  if(ev.kind === 'rend'){ tok3('brittle', ev.amount); fl(el, TX('ui.float-brittle'), 'debuff'); snd('rendMarkTone'); refresh(ev.targetUid); return; } // RULES2 (2026-12-15, FRAG1-1 a): Rend gives Fragile
   if(ev.kind === 'vulnHit'){ if(rc) rc.vulnerable = ev.amount||0; fl(el, '💔 ×2', 'debuff'); snd('vulnTick'); refresh(ev.targetUid); return; }
   if(ev.kind === 'enfeeble'){ tok3('feeble', ev.amount); fl(el, TX('ui.float-feeble'), 'debuff'); snd('enfeebleTone'); refresh(ev.targetUid); return; }
   // FOCUS2 (2026-11-20): Harden's Sturdy / Embolden's Mighty on an ally: its rounds, a float and a sound; statusEnd clears them (below)

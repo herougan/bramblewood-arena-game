@@ -374,7 +374,7 @@ const ENG36_STATUS = {
   shock: {icon: '🎯'}, stagger: {icon: '🥴'}, silence: {icon: '🚫'}, stymie: {icon: '⏳'}, exhaust: {icon: '😫'}, petrify: {icon: '🗿'}, stench: {icon: '🦨'},
   web: {icon: '🕸️'}, brittle: {icon: '🪟'} /* DEC20-SKILLS (2026-11-19, SKN1-13): Embrittle's Fragile */, daunt: {icon: '😨'}, scar: {icon: '🩹'}, corrode: {icon: '🧪'}, tangle: {icon: '🌿'}, bound: {icon: '🪢'},
   constrict: {icon: '🐍'}, soak: {icon: '💧'},
-  vulnerable: {icon: '💔'}, feeble: {icon: '🪶'} // ENG50 (2026-11-17): Rend's and Enfeeble's tokens
+  feeble: {icon: '🪶'} // ENG50 (2026-11-17): Enfeeble's tokens. RULES2 (2026-12-15, FRAG1-1 a): Vulnerable benched (Rend gives Fragile, brittle above)
 };
 ACTION_KEYS.push('grantFastForward'); // ENG23 (2026-11-04): Grant Fast-forward N (fast-forward tokens), on no card
 ACTION_KEYS.push('forage'); // ENG25 (2026-11-05, owner 23:35 #6): Forage N, the unit gathers N Berries (a full basket of 3 heals an ally 3)
@@ -4817,7 +4817,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // and Blind events, addPoison (Venom Immune). Self-inflicted states (Drunk, Purblind, Hibernate) are the card's own and are not gated.
   // (ENG36_STATUS, the list of statuses and their kind, is top-level beside ACTION_KEYS: the app's editor reads it too)
   const ENG36_PREFIX = 'status:';
-  const ENG36_ACT_KEY = {stun:'stun', rend:'vulnerable', enfeeble:'feeble' /* ENG50 (2026-11-17) */, brittle:'brittle' /* SKNEW1 */}; // applyTargetedStatus's sure statuses (Poison / Bleed land; their ticks are what Resist halves)
+  const ENG36_ACT_KEY = {stun:'stun', rend:'brittle' /* RULES2 (2026-12-15, FRAG1-1 a): Rend gives Fragile */, enfeeble:'feeble' /* ENG50 (2026-11-17) */, brittle:'brittle' /* SKNEW1 */}; // applyTargetedStatus's sure statuses (Poison / Bleed land; their ticks are what Resist halves)
   const ENG36_SK3_KEY = {silence:'silence', stymie:'stymie', exhaust:'exhaust', petrify:'petrify', vulnerable:'shock', stench:'stench'};
   const ENG36_HIT_KEY = {freeze:'freeze', sleep:'sleep', paralyze:'paralyze', stunOnHit:'stun', blind:'blind', tipsy:'tipsy', confuse:'confuse', shock:'shock', stagger:'stagger'};
   function eng36Rel(c, key){
@@ -6744,8 +6744,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(recordEvents && shieldEvents){ const pid = ownerPidOfCard(card), sd = shieldSideOf ? shieldSideOf(pid) : (pid===1 ? 'A' : 'B'); shieldEvents.push({type:'statusFx', kind:'exploitHit', side:sd, targetSide:sd, targetUid:card.uid, targetDefId:card.defId, amount:card.exploit, bonus:SK1_DEF.exploitBonus}); }
     return Math.max(0, Number(SK1_DEF.exploitBonus) || 0);
   }
-  // ==== Status tokens (ENG50 2026-11-17, OWN-1117-2; FOCUS2 2026-11-20; 2026-11-27 SKILLS3-B, decision SKILLS3-9): Vulnerable (c.vulnerable,
-  // takes x2: Rend), Feeble (c.feeble, deals x0.5: Enfeeble), Mighty (c.emboldened, deals x2: Embolden), Sturdy (c.hardened, takes x0.5: Harden).
+  // ==== Status tokens (ENG50 2026-11-17, OWN-1117-2; FOCUS2 2026-11-20; 2026-11-27 SKILLS3-B, decision SKILLS3-9): Fragile (c.brittle,
+  // takes x2: Embrittle and, since RULES2 2026-12-15 (FRAG1-1 a), Rend; c.vulnerable is only a saved fight's), Feeble (c.feeble, deals x0.5: Enfeeble), Mighty (c.emboldened, deals x2: Embolden), Sturdy (c.hardened, takes x0.5: Harden).
   // While any token remains every hit counts (a swing, a shot, a skill's damage; not a Poison / Bleed / Burn tick); hits spend none; one comes
   // off at each upkeep, not the upkeep of the round it was laid (the _JustSet convention); new tokens add, up to TOKEN_CAP. A token beside its
   // passive (Fragile, Feeble, Mighty, Sturdy) stays x2 / x0.5. Vulnerable and Feeble are physical (Cleanse removes them).
@@ -6753,7 +6753,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function addTokens(c, fld, n){ c[fld] = Math.min(TOKEN_CAP, (c[fld] || 0) + Math.max(0, Number(n) || 0)); c['_' + fld + 'JustSet'] = true; return c[fld]; }
   function eng50VulnUse(card){ if(!card || !(card.vulnerable > 0)) return 1; const e = (CARD_DEFS[card.defId] || {}).effects || {}; return fragileNow(e, card) ? 1 : 2; } // + Desperado (ENGSK1208)
   // The keyword shorthands (trigsOf appends them to a card's own triggers; memoised per effects object, like Kin Rally's).
-  // ENG50 (2026-11-17): + Rend N = On Hit: Rend N (Vulnerable N on the target), Enfeeble N = On Hit: Enfeeble N (Feeble on it); 1 by default.
+  // ENG50 (2026-11-17): + Rend N = On Hit: Rend N (N Fragile on the target, RULES2 2026-12-15), Enfeeble N = On Hit: Enfeeble N (Feeble on it); 1 by default.
   // 2026-11-27 (SKILLS3-B, SKILLS3-10): the ⬆️ / 💀 forms (kinds "when" in canonical/skill-params.json): a foe's status on the enemy facing it
   // (⬆️) or its killer (💀), an ally's on every ally beside it; rendAround (owner 11-27 11:22) on every unit beside or facing it, yours too.
   const SK3B_FORMS = {rendPlay:['onSpawn', 'rend', 'enemy', 'adjacent'], rendDeath:['onDeath', 'rend', 'killer'], rendAround:['onDeath', 'rend', 'any', 'around'],
@@ -7156,13 +7156,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // Miasma N (ENGSK1208, 2026-12-08, owner 23:16: "Increase the number of affected creatures' status tokens by 1"): from round 2, at each round
   // start while it is on the board (Waiting too), every enemy unit holding status tokens gets +N on each count it holds (MIASMA_KEYS; no new
-  // status; Vulnerable / Feeble keep their cap of 3). Enemies only, as Proliferate (the engine's status-spreading skill). One event a unit.
-  const MIASMA_KEYS = ['poison', 'bleed', 'burn', 'decay', 'corrode', 'frozen', 'exploit', 'vulnerable', 'feeble'];
+  // status; Fragile / Feeble keep their cap of 3). Enemies only, as Proliferate (the engine's status-spreading skill). One event a unit.
+  const MIASMA_KEYS = ['poison', 'bleed', 'burn', 'decay', 'corrode', 'frozen', 'exploit', 'brittle' /* RULES2 (2026-12-15, FRAG1-1 a): Fragile, Vulnerable's fold */, 'feeble'];
   function miasmaTick(players, sideOf, events){
     [1,2].forEach(pid=>{ const me = players[pid], foe = players[otherId(pid)]; if(!me || !foe) return;
       liveRowsOf(me).filter(c=> !c.cageOf && effectsOf(c).miasma).forEach(src=>{ const n = numN(effectsOf(src).miasma, 1);
         liveUnits(foe).forEach(t=>{ const keys = MIASMA_KEYS.filter(k=> (Number(t[k]) || 0) > 0); if(!keys.length) return; const totals = {};
-          keys.forEach(k=>{ t[k] = (k === 'vulnerable' || k === 'feeble') ? Math.min(TOKEN_CAP, t[k] + n) : t[k] + n; totals[k] = t[k]; });
+          keys.forEach(k=>{ t[k] = (k === 'brittle' || k === 'feeble') ? Math.min(TOKEN_CAP, t[k] + n) : t[k] + n; totals[k] = t[k]; });
           if(recordEvents && events) events.push({type:'statusFx', kind:'miasma', side:sideOf(pid), attDefId:src.defId, attUid:src.uid, targetSide:sideOf(otherId(pid)), targetDefId:t.defId, targetUid:t.uid, amount:n, totals}); }); }); });
   }
   // Field Breaker N: when it arrives, the field's round-start effects (fieldEffects2Tick, Swamp Fever, the Tide-spout and the volcano's
@@ -9226,13 +9226,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           break;
         }
         // ENG50 (2026-11-17, owner 11-17 23:14, OWN-1117-2: "All need action forms too, e.g. Weaken 1 on Ally Spawn"): the token actions and Weaken.
-        //   Rend N      N Vulnerable tokens on the target; the Rend N skill is On Hit: Rend N
+        //   Rend N      N Fragile tokens on the target (Embrittle's; RULES2 2026-12-15, FRAG1-1 a: Vulnerable benched); the Rend N skill is On Hit: Rend N
         //   Enfeeble N  N Feeble tokens on the target; the Enfeeble N skill is On Hit: Enfeeble N
         //   Weaken N    takes N Attack from the target for good (the Weaken skill's on-hit rule, as an action; never below 1 since BALDEC1)
-        // An enemy target dodges as for every status action (applyTargetedStatus); Resist / Immune Vulnerable or Feeble hold the tokens off.
+        // An enemy target dodges as for every status action (applyTargetedStatus); Resist / Immune Fragile or Feeble hold the tokens off.
         // Tokens add, up to 3 (addTokens, SKILLS3-9). sub 'around' (rendAround, SKILLS3-B): every unit beside it and the enemy facing it, no dodge (an area).
         case 'rend': case 'enfeeble': {
-          const who = t.who || 'enemy', sub = t.sub || (t.target==='all'?'all':t.target==='random'?'random':'adjacent'), tn = numN(t.amount, 1), fld = t.do === 'rend' ? 'vulnerable' : 'feeble';
+          const who = t.who || 'enemy', sub = t.sub || (t.target==='all'?'all':t.target==='random'?'random':'adjacent'), tn = numN(t.amount, 1), fld = t.do === 'rend' ? 'brittle' : 'feeble';
           if(sub === 'around'){ const opp = opposingCardOf(players, playerId, boardCard), got = adjacentOf(pl, boardCard).concat(opp && opp.card ? [opp.card] : []);
             got.forEach(c=>{ if(!c || c.gap || !(c.hp > 0) || c.cageOf || !eng36Lands(c, fld)) return; addTokens(c, fld, tn);
               if(recordEvents && events) events.push({type:'statusFx', kind:t.do, side:mySide, attDefId:boardCard.defId, attUid:boardCard.uid, targetSide: rowsUnitsOf(pl).includes(c) ? mySide : sideOf(otherId(playerId)), targetDefId:c.defId, targetUid:c.uid, amount:tn, total:c[fld]}); });
