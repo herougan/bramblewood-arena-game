@@ -45,4 +45,6 @@ the orchard trio (Map 11: Windfall, Harvest Moon, Wasp Nest) waits for TILES1-8 
   Failing names: /home/claude/tf20-scratch/cur-fail.txt, reference ref-fail-cd1.txt; helper fails.sh <run-id>. Re-run on 3092ad149: see below.
 - adea2d576: cosmetics rows say Briar Garden. 08189c5e3 / 0834d5bb2: the channels / branches lay at the first round start (a resumed fight's
   new engine lays them again; same RNG order at round 1, so the road is unchanged); test 134/134.
-- GitHub unit tier on 0834d5bb2: (pending at the time of writing; compare with ref-fail-cd1.txt via fails.sh)
+- GitHub unit tier on 0834d5bb2 (run 49215209760): 83 failing, as CD1's reference 49200458026 (83). New there: tiles1-core (its CHANGELOG
+  window: fixed in 7da424d00) and adminreq1 (passes locally at 5d83a82e6 and at HEAD: runner noise); fixed there: mobile-nav, perf1205 (noise).
+- 7da424d00: cue sheet; tiles1-core re-pointed. Final GitHub run: see the report.
