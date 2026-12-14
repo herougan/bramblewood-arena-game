@@ -126,3 +126,7 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   6 Gatorback Swamp 13.4, 14 The Sea Grotto 13.0, 10 Briar Garden 12.8, 2 Clovermead 12.0, 1 Thistlewood 10.5.
 - 01:35 decisions.json: outcomes on BALROAD1-1 / BALROAD1-2 / SKPREM1-3 / PRICE2-2, new DONE row BALROAD3-1 (the reference-deck repair, under the
   owner's 22:14 delegation); decisions.md regenerated (tools/hub/build_hub.py's _dec_md).
+- 02:00 CI at 1e826f5a0 (rebuilt; run 49349346435): 87 failing, as at 7aaab793e (docs/design/skprem1/ci-fails-head-7aaab793e.txt); new only
+  unit-themes (6-3's Fire Ant moved its counts: regenerated again), mobile-nav passes now. Card matrix (local, 215 s): 0 failures, 201 golden
+  diffs, every one from the three re-fit cards (their duels; the Cocoon's random Insect hatch; 10 random-deck matches), 61 stalemates as the
+  golden had: golden updated (tests/golden/card-matrix.json; before kept at /home/claude/balroad3-work/card-matrix-golden-before.json).

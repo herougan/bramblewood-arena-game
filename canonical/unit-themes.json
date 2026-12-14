@@ -6254,7 +6254,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 2,
-   "firstMap": 7,
+   "firstMap": 6,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -6276,6 +6276,7 @@
    "maps": {
     "home": [],
     "fights": {
+     "mw": 3,
      "m8": 17,
      "m11": 4,
      "ms": 10
@@ -34586,7 +34587,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 9
+     "mw": 6
     }
    },
    "source": "pack",
@@ -37225,7 +37226,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 5
+     "mw": 9
     }
    },
    "source": "map",
@@ -37690,7 +37691,7 @@
     "home": [],
     "fights": {
      "mp": 21,
-     "mw": 16,
+     "mw": 12,
      "mt": 2
     }
    },

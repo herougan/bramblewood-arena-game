@@ -1,6 +1,6 @@
 {
  "tool": "tools/opt/wpro_2026_11_02.js",
- "generated": "2026-12-13T21:58:42.742Z",
+ "generated": "2026-12-14T17:51:25.965Z",
  "map": {
   "id": "mp",
   "num": 4,
@@ -9,16 +9,14 @@
  "level": 1,
  "pool": [
   "beaver-builder",
-  "beaver-lumberjack",
   "duck-paddler",
   "grass-snake",
   "lodge-engineer",
   "lotus-frog",
   "muskrat-reedgatherer",
-  "old-sturgeon",
   "raft-spider",
+  "river-dolphin",
   "riverworks-bastion",
-  "water-shrew",
   "water-vole"
  ],
  "rule": {
@@ -76,73 +74,74 @@
   }
  ],
  "steps": 5,
- "moves": 1,
- "games": 2240,
- "seconds": 38,
+ "moves": 2,
+ "games": 2320,
+ "seconds": 47,
  "weak": [
   {
    "deck": {
+    "beaver-builder": 4,
     "grass-snake": 4,
-    "lodge-engineer": 4,
     "lotus-frog": 4,
-    "raft-spider": 4,
+    "river-dolphin": 4,
     "riverworks-bastion": 4
    },
-   "score": 0.0333,
+   "score": 0.1417,
    "ci": [
-    0.0114,
-    0.0553
+    0.0994,
+    0.1839
    ],
-   "vsRef": 0.0139,
-   "refWins": 0.9861,
+   "vsRef": 0.0694,
+   "refWins": 0.9306,
    "labels": [
-    "big (20 copies at 1+ Lumber, average 1.4)",
+    "big (16 copies at 1+ Lumber, average 1.0)",
+    "guard x8",
     "tide x8"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:2-A-1",
-     "p": 0.0417,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-2",
-     "p": 0,
+     "p": 0.0833,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-3",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-4",
-     "p": 0.0417,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-5",
-     "p": 0,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-6",
-     "p": 0,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:2-A-7",
      "p": 0.2083,
      "n": 24
     },
     {
+     "entry": "mirror|fight:2-A-7",
+     "p": 0.375,
+     "n": 24
+    },
+    {
      "entry": "mirror|ref:starter",
-     "p": 0.0417,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|ref:road4",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     },
     {
@@ -154,23 +153,24 @@
   },
   {
    "deck": {
-    "beaver-builder": 4,
-    "duck-paddler": 4,
+    "beaver-builder": 2,
+    "duck-paddler": 2,
+    "grass-snake": 4,
     "lodge-engineer": 4,
-    "lotus-frog": 4,
+    "river-dolphin": 4,
     "riverworks-bastion": 4
    },
-   "score": 0.0333,
+   "score": 0.1083,
    "ci": [
-    0.0108,
-    0.0559
+    0.0704,
+    0.1463
    ],
-   "vsRef": 0.0139,
-   "refWins": 0.9861,
+   "vsRef": 0.0556,
+   "refWins": 0.9444,
    "labels": [
-    "big (12 copies at 1+ Lumber, average 1.0)",
-    "ranged x8",
-    "guard x8"
+    "big (16 copies at 1+ Lumber, average 1.2)",
+    "tide x8",
+    "ranged x6"
    ],
    "perOpponent": [
     {
@@ -180,42 +180,42 @@
     },
     {
      "entry": "mirror|fight:2-A-2",
-     "p": 0,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-3",
-     "p": 0.0417,
+     "p": 0,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-4",
-     "p": 0,
+     "p": 0.0833,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-5",
-     "p": 0.125,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-6",
-     "p": 0.0417,
+     "p": 0.125,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-7",
-     "p": 0,
+     "p": 0.2917,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
-     "p": 0.0417,
+     "p": 0.125,
      "n": 24
     },
     {
      "entry": "mirror|ref:road4",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     },
     {
@@ -229,73 +229,74 @@
  "strong": {
   "id": "4-BPRO-1",
   "deck": {
+   "beaver-builder": 3,
    "beaver-lumberjack": 4,
+   "lotus-frog": 2,
+   "old-sturgeon": 4,
    "raft-spider": 4,
-   "riverworks-bastion": 4,
-   "snapstick-turtle": 4,
-   "water-shrew": 4
+   "water-vole": 3
   },
-  "score": 0.2667,
+  "score": 0.6708,
   "ci": [
-   0.2166,
-   0.3168
+   0.6195,
+   0.7221
   ],
-  "vsRef": 0.0972,
-  "refWins": 0.9028,
+  "vsRef": 0.4028,
+  "refWins": 0.5972,
   "labels": [
-   "big (12 copies at 1+ Lumber, average 0.8)",
-   "armor x8",
-   "tide x8"
+   "big (10 copies at 1+ Lumber, average 0.5)",
+   "tide x8",
+   "cleave x8"
   ],
   "perOpponent": [
    {
     "entry": "mirror|fight:2-A-1",
-    "p": 0.625,
+    "p": 0.9583,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-A-2",
-    "p": 0.25,
+    "p": 0.8333,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-A-3",
-    "p": 0.1667,
+    "p": 0.6667,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-A-4",
-    "p": 0.125,
+    "p": 0.7083,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-A-5",
-    "p": 0.25,
+    "p": 0.8333,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-A-6",
-    "p": 0.4583,
+    "p": 0.7917,
     "n": 24
    },
    {
     "entry": "mirror|fight:2-A-7",
-    "p": 0.5,
+    "p": 0.7083,
     "n": 24
    },
    {
     "entry": "mirror|ref:starter",
-    "p": 0.2917,
+    "p": 0.7083,
     "n": 24
    },
    {
     "entry": "mirror|ref:road4",
-    "p": 0,
+    "p": 0.0833,
     "n": 24
    },
    {
     "entry": "mirror|ref:expected",
-    "p": 0,
+    "p": 0.4167,
     "n": 24
    }
   ]

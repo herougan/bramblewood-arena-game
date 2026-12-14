@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-13T23:24:47.613Z",
- "fingerprint": "898d3a5b391d",
+ "generated": "2026-12-14T17:44:21.297Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "mp",
   "num": 4,
@@ -10,7 +10,6 @@
  "level": 1,
  "pool": [
   "beaver-builder",
-  "beaver-lumberjack",
   "bee-forager",
   "bramble-sprout",
   "conch-crawler",
@@ -20,23 +19,20 @@
   "fleetfootd",
   "grass-snake",
   "grey-seal-bull",
-  "guppy",
   "hedgehog-scout",
   "lodge-engineer",
   "lotus-frog",
   "meadow-frog",
   "muskrat-reedgatherer",
-  "old-sturgeon",
   "otter-guard",
+  "pond-duck",
   "raft-spider",
   "river-carp",
   "riverworks-bastion",
-  "water-shrew",
   "water-vole"
  ],
  "poolNames": [
   "Beaver",
-  "Beaver Lumberjack",
   "Bee Forager",
   "Bramble Sprout",
   "Conch",
@@ -46,18 +42,16 @@
   "Fleetfoot'd",
   "Grass Snake",
   "Grey Seal",
-  "Guppy",
   "Hedgehog Scout",
   "Lodge Engineer",
   "Green Frog",
   "Meadow Frog",
   "Muskrat",
-  "Sturgeon",
   "Otter Guard",
+  "Pond Duck",
   "Raft Spider",
   "Common Carp",
   "Riverworks Bastion",
-  "Water Shrew",
   "Water Vole"
  ],
  "rule": {
@@ -66,16 +60,13 @@
   "size": 20,
   "anchor": [
    "beaver-builder",
-   "beaver-lumberjack",
    "duck-paddler",
    "grass-snake",
    "lodge-engineer",
    "lotus-frog",
    "muskrat-reedgatherer",
-   "old-sturgeon",
    "raft-spider",
    "riverworks-bastion",
-   "water-shrew",
    "water-vole"
   ],
   "anchorMin": 10
@@ -149,7 +140,6 @@
     "grey-seal-bull",
     "lodge-engineer",
     "lotus-frog",
-    "old-sturgeon",
     "otter-guard",
     "raft-spider",
     "riverworks-bastion"
@@ -161,19 +151,17 @@
    "label": "swarm (0-Lumber cards)",
    "cards": [
     "beaver-builder",
-    "beaver-lumberjack",
     "bee-forager",
     "bramble-sprout",
     "conch-crawler",
     "duck-paddler",
     "duckling",
     "fleetfootd",
-    "guppy",
     "hedgehog-scout",
     "meadow-frog",
     "muskrat-reedgatherer",
+    "pond-duck",
     "river-carp",
-    "water-shrew",
     "water-vole"
    ],
    "need": 14
@@ -187,7 +175,6 @@
     "grass-snake",
     "grey-seal-bull",
     "meadow-frog",
-    "old-sturgeon",
     "raft-spider"
    ],
    "need": 8
@@ -204,59 +191,50 @@
    "focus": "big",
    "steps": 9,
    "moves": 4,
-   "games": 3000,
+   "games": 3060,
    "apartFromEarlier": null
   },
   {
    "focus": "swarm",
-   "steps": 9,
+   "steps": 10,
    "moves": 4,
-   "games": 3040,
-   "apartFromEarlier": 16
+   "games": 3020,
+   "apartFromEarlier": 8
   },
   {
    "focus": "family:tide",
-   "steps": 10,
+   "steps": 11,
    "moves": 4,
-   "games": 3380,
-   "apartFromEarlier": 12
+   "games": 3020,
+   "apartFromEarlier": 10
   },
   {
    "focus": "open",
    "steps": 10,
-   "moves": 5,
-   "games": 3280,
+   "moves": 6,
+   "games": 3100,
    "apartFromEarlier": 9
   }
  ],
  "apart": 6,
- "seconds": 294,
- "games": 13340,
+ "seconds": 267,
+ "games": 12840,
  "decks": [
   {
-   "focus": "open",
+   "focus": "big",
    "labels": [
-    "big (11 copies at 1+ Lumber, average 0.6)",
-    "economy (4 resource makers)",
-    "armor x8",
-    "tide x8"
+    "big (8 copies at 1+ Lumber, average 0.4)",
+    "tide x16"
    ],
    "deck": {
-    "beaver-lumberjack": 3,
-    "driftwood-crab": 4,
+    "beaver-builder": 2,
     "fleetfootd": 4,
-    "lotus-frog": 3,
-    "old-sturgeon": 4,
-    "river-carp": 2
+    "grass-snake": 4,
+    "meadow-frog": 4,
+    "pond-duck": 2,
+    "raft-spider": 4
    },
    "cards": [
-    {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
     {
      "id": "fleetfootd",
      "name": "Fleetfoot'd",
@@ -265,62 +243,57 @@
      "rarity": "uncommon"
     },
     {
-     "id": "old-sturgeon",
-     "name": "Sturgeon",
+     "id": "grass-snake",
+     "name": "Grass Snake",
      "copies": 4,
      "cost": 1,
      "rarity": "uncommon"
     },
     {
-     "id": "beaver-lumberjack",
-     "name": "Beaver Lumberjack",
-     "copies": 3,
+     "id": "meadow-frog",
+     "name": "Meadow Frog",
+     "copies": 4,
      "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "lotus-frog",
-     "name": "Green Frog",
-     "copies": 3,
+     "id": "raft-spider",
+     "name": "Raft Spider",
+     "copies": 4,
      "cost": 1,
-     "rarity": "uncommon"
+     "rarity": "common"
     },
     {
-     "id": "river-carp",
-     "name": "Common Carp",
+     "id": "beaver-builder",
+     "name": "Beaver",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "pond-duck",
+     "name": "Pond Duck",
      "copies": 2,
      "cost": 0,
      "rarity": "starter"
     }
    ],
-   "score": 0.675,
+   "score": 0.6375,
    "ci": [
-    0.626,
-    0.724
+    0.5919,
+    0.6831
    ],
-   "avgLumber": 0.55,
-   "avgWait": 1.2,
+   "avgLumber": 0.4,
+   "avgWait": 0.4,
    "curve": {
-    "0": 9,
-    "1": 11
+    "0": 12,
+    "1": 8
    },
-   "resourceMakers": 4,
+   "resourceMakers": 0,
    "families": [
     {
-     "f": "armor",
-     "n": 8
-    },
-    {
      "f": "tide",
-     "n": 8
-    },
-    {
-     "f": "strike-first",
-     "n": 7
-    },
-    {
-     "f": "cleave",
-     "n": 7
+     "n": 16
     }
    ],
    "perOpponent": [
@@ -333,19 +306,19 @@
     {
      "entry": "mirror|fight:2-A-2",
      "label": "vs 2-A-2 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-3",
      "label": "vs 2-A-3 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.2083,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-4",
      "label": "vs 2-A-4 skirmish's deck",
-     "p": 0.8333,
+     "p": 0.7917,
      "n": 24
     },
     {
@@ -357,13 +330,13 @@
     {
      "entry": "mirror|fight:2-A-6",
      "label": "vs 2-A-6 elite's deck",
-     "p": 0.7917,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-7",
      "label": "vs 2-A-7 elite's deck",
-     "p": 0.7083,
+     "p": 0.875,
      "n": 24
     },
     {
@@ -375,32 +348,31 @@
     {
      "entry": "mirror|ref:road4",
      "label": "vs reference deck (Map 4) under 2-A-2's field",
-     "p": 0.2083,
+     "p": 0.0833,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 2-A-3's field",
-     "p": 0.2083,
+     "p": 0.2917,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 0
+   "copiesApartFromOpen": 13
   },
   {
    "focus": "swarm",
    "labels": [
-    "swarm (14 copies at 0 Lumber)",
-    "tide x8",
-    "cleave x7"
+    "swarm (16 copies at 0 Lumber)",
+    "tide x8"
    ],
    "deck": {
     "beaver-builder": 4,
-    "beaver-lumberjack": 3,
-    "bee-forager": 3,
+    "bee-forager": 4,
+    "duck-paddler": 2,
     "fleetfootd": 4,
-    "old-sturgeon": 4,
-    "otter-guard": 2
+    "grass-snake": 4,
+    "pond-duck": 2
    },
    "cards": [
     {
@@ -411,6 +383,13 @@
      "rarity": "common"
     },
     {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
      "id": "fleetfootd",
      "name": "Fleetfoot'd",
      "copies": 4,
@@ -418,58 +397,43 @@
      "rarity": "uncommon"
     },
     {
-     "id": "old-sturgeon",
-     "name": "Sturgeon",
+     "id": "grass-snake",
+     "name": "Grass Snake",
      "copies": 4,
      "cost": 1,
      "rarity": "uncommon"
     },
     {
-     "id": "beaver-lumberjack",
-     "name": "Beaver Lumberjack",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "bee-forager",
-     "name": "Bee Forager",
-     "copies": 3,
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "copies": 2,
      "cost": 0,
      "rarity": "starter"
     },
     {
-     "id": "otter-guard",
-     "name": "Otter Guard",
+     "id": "pond-duck",
+     "name": "Pond Duck",
      "copies": 2,
-     "cost": 1,
-     "rarity": "uncommon"
+     "cost": 0,
+     "rarity": "starter"
     }
    ],
-   "score": 0.65,
+   "score": 0.6292,
    "ci": [
-    0.5963,
-    0.7037
+    0.5797,
+    0.6786
    ],
-   "avgLumber": 0.3,
-   "avgWait": 0.85,
+   "avgLumber": 0.2,
+   "avgWait": 0.3,
    "curve": {
-    "0": 14,
-    "1": 6
+    "0": 16,
+    "1": 4
    },
    "resourceMakers": 0,
    "families": [
     {
      "f": "tide",
      "n": 8
-    },
-    {
-     "f": "cleave",
-     "n": 7
-    },
-    {
-     "f": "ranged",
-     "n": 6
     }
    ],
    "perOpponent": [
@@ -482,188 +446,43 @@
     {
      "entry": "mirror|fight:2-A-2",
      "label": "vs 2-A-2 skirmish's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:2-A-3",
-     "label": "vs 2-A-3 skirmish's deck",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:2-A-4",
-     "label": "vs 2-A-4 skirmish's deck",
-     "p": 0.6667,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:2-A-5",
-     "label": "vs 2-A-5 elite's deck",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:2-A-6",
-     "label": "vs 2-A-6 elite's deck",
      "p": 0.75,
      "n": 24
     },
     {
-     "entry": "mirror|fight:2-A-7",
-     "label": "vs 2-A-7 elite's deck",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 2-A-1's field",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road4",
-     "label": "vs reference deck (Map 4) under 2-A-2's field",
-     "p": 0.3333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 2-A-3's field",
-     "p": 0.1667,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 9
-  },
-  {
-   "focus": "big",
-   "labels": [
-    "big (8 copies at 1+ Lumber, average 0.4)",
-    "tide x8",
-    "strike-first x8"
-   ],
-   "deck": {
-    "fleetfootd": 4,
-    "grey-seal-bull": 4,
-    "guppy": 1,
-    "lotus-frog": 4,
-    "muskrat-reedgatherer": 4,
-    "water-shrew": 3
-   },
-   "cards": [
-    {
-     "id": "fleetfootd",
-     "name": "Fleetfoot'd",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "grey-seal-bull",
-     "name": "Grey Seal",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "lotus-frog",
-     "name": "Green Frog",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "muskrat-reedgatherer",
-     "name": "Muskrat",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "water-shrew",
-     "name": "Water Shrew",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "guppy",
-     "name": "Guppy",
-     "copies": 1,
-     "cost": 0,
-     "rarity": "starter"
-    }
-   ],
-   "score": 0.4792,
-   "ci": [
-    0.4281,
-    0.5302
-   ],
-   "avgLumber": 0.4,
-   "avgWait": 0.8,
-   "curve": {
-    "0": 12,
-    "1": 8
-   },
-   "resourceMakers": 0,
-   "families": [
-    {
-     "f": "tide",
-     "n": 8
-    },
-    {
-     "f": "strike-first",
-     "n": 8
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:2-A-1",
-     "label": "vs 2-A-1 skirmish's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:2-A-2",
-     "label": "vs 2-A-2 skirmish's deck",
-     "p": 0.2083,
-     "n": 24
-    },
-    {
      "entry": "mirror|fight:2-A-3",
      "label": "vs 2-A-3 skirmish's deck",
-     "p": 0.375,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-4",
      "label": "vs 2-A-4 skirmish's deck",
-     "p": 0.5417,
+     "p": 0.75,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-5",
      "label": "vs 2-A-5 elite's deck",
-     "p": 0.375,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-6",
      "label": "vs 2-A-6 elite's deck",
-     "p": 0.625,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-7",
      "label": "vs 2-A-7 elite's deck",
-     "p": 0.6667,
+     "p": 0.7917,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 2-A-1's field",
-     "p": 0.875,
+     "p": 0.75,
      "n": 24
     },
     {
@@ -675,7 +494,7 @@
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 2-A-3's field",
-     "p": 0.1667,
+     "p": 0.2083,
      "n": 24
     }
    ],
@@ -684,40 +503,178 @@
   {
    "focus": "family:tide",
    "labels": [
-    "big (15 copies at 1+ Lumber, average 0.8)",
-    "economy (4 resource makers)",
-    "armor x8",
-    "tide x8"
+    "tide x9",
+    "guard x7"
    ],
    "deck": {
-    "driftwood-crab": 4,
-    "guppy": 1,
-    "lotus-frog": 3,
-    "muskrat-reedgatherer": 4,
-    "old-sturgeon": 4,
-    "raft-spider": 4
+    "beaver-builder": 3,
+    "bee-forager": 4,
+    "conch-crawler": 2,
+    "grass-snake": 3,
+    "grey-seal-bull": 4,
+    "water-vole": 4
    },
    "cards": [
     {
-     "id": "driftwood-crab",
-     "name": "Driftwood Crab",
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "grey-seal-bull",
+     "name": "Grey Seal",
      "copies": 4,
      "cost": 1,
      "rarity": "common"
     },
     {
-     "id": "muskrat-reedgatherer",
-     "name": "Muskrat",
+     "id": "water-vole",
+     "name": "Water Vole",
      "copies": 4,
      "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "old-sturgeon",
-     "name": "Sturgeon",
-     "copies": 4,
+     "id": "beaver-builder",
+     "name": "Beaver",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "grass-snake",
+     "name": "Grass Snake",
+     "copies": 3,
      "cost": 1,
      "rarity": "uncommon"
+    },
+    {
+     "id": "conch-crawler",
+     "name": "Conch",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.6,
+   "ci": [
+    0.5515,
+    0.6485
+   ],
+   "avgLumber": 0.35,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 13,
+    "1": 7
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 9
+    },
+    {
+     "f": "guard",
+     "n": 7
+    },
+    {
+     "f": "armor",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:2-A-1",
+     "label": "vs 2-A-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-A-2",
+     "label": "vs 2-A-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-A-3",
+     "label": "vs 2-A-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-A-4",
+     "label": "vs 2-A-4 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-A-5",
+     "label": "vs 2-A-5 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-A-6",
+     "label": "vs 2-A-6 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:2-A-7",
+     "label": "vs 2-A-7 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 2-A-1's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road4",
+     "label": "vs reference deck (Map 4) under 2-A-2's field",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 2-A-3's field",
+     "p": 0.0833,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "tide x11"
+   ],
+   "deck": {
+    "bee-forager": 4,
+    "conch-crawler": 4,
+    "grass-snake": 3,
+    "muskrat-reedgatherer": 3,
+    "raft-spider": 4,
+    "water-vole": 2
+   },
+   "cards": [
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "conch-crawler",
+     "name": "Conch",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
     },
     {
      "id": "raft-spider",
@@ -727,106 +684,109 @@
      "rarity": "common"
     },
     {
-     "id": "lotus-frog",
-     "name": "Green Frog",
+     "id": "grass-snake",
+     "name": "Grass Snake",
      "copies": 3,
      "cost": 1,
      "rarity": "uncommon"
     },
     {
-     "id": "guppy",
-     "name": "Guppy",
-     "copies": 1,
+     "id": "muskrat-reedgatherer",
+     "name": "Muskrat",
+     "copies": 3,
      "cost": 0,
-     "rarity": "starter"
-    }
-   ],
-   "score": 0.4542,
-   "ci": [
-    0.4008,
-    0.5075
-   ],
-   "avgLumber": 0.75,
-   "avgWait": 1.35,
-   "curve": {
-    "0": 5,
-    "1": 15
-   },
-   "resourceMakers": 4,
-   "families": [
-    {
-     "f": "armor",
-     "n": 8
+     "rarity": "common"
     },
     {
+     "id": "water-vole",
+     "name": "Water Vole",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.575,
+   "ci": [
+    0.5306,
+    0.6194
+   ],
+   "avgLumber": 0.35,
+   "avgWait": 0.7,
+   "curve": {
+    "0": 13,
+    "1": 7
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
      "f": "tide",
-     "n": 8
+     "n": 11
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:2-A-1",
      "label": "vs 2-A-1 skirmish's deck",
-     "p": 0.9583,
+     "p": 1,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-2",
      "label": "vs 2-A-2 skirmish's deck",
-     "p": 0.75,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-3",
      "label": "vs 2-A-3 skirmish's deck",
-     "p": 0.2917,
+     "p": 0.2083,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-4",
      "label": "vs 2-A-4 skirmish's deck",
-     "p": 0.5,
+     "p": 0.5833,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-5",
      "label": "vs 2-A-5 elite's deck",
-     "p": 0.25,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-6",
      "label": "vs 2-A-6 elite's deck",
-     "p": 0.4167,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:2-A-7",
      "label": "vs 2-A-7 elite's deck",
-     "p": 0.625,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 2-A-1's field",
-     "p": 0.5417,
+     "p": 0.75,
      "n": 24
     },
     {
      "entry": "mirror|ref:road4",
      "label": "vs reference deck (Map 4) under 2-A-2's field",
-     "p": 0.0417,
+     "p": 0,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 2-A-3's field",
-     "p": 0.1667,
+     "p": 0.0417,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 9
+   "copiesApartFromOpen": 0
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map mp --pool beaver-builder,beaver-lumberjack,bee-forager,bramble-sprout,conch-crawler,driftwood-crab,duck-paddler,duckling,fleetfootd,grass-snake,grey-seal-bull,guppy,hedgehog-scout,lodge-engineer,lotus-frog,meadow-frog,muskrat-reedgatherer,old-sturgeon,otter-guard,raft-spider,river-carp,riverworks-bastion,water-shrew,water-vole --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor beaver-builder,beaver-lumberjack,duck-paddler,grass-snake,lodge-engineer,lotus-frog,muskrat-reedgatherer,old-sturgeon,raft-spider,riverworks-bastion,water-shrew,water-vole --anchor-min 10 --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map mp --pool beaver-builder,bee-forager,bramble-sprout,conch-crawler,driftwood-crab,duck-paddler,duckling,fleetfootd,grass-snake,grey-seal-bull,hedgehog-scout,lodge-engineer,lotus-frog,meadow-frog,muskrat-reedgatherer,otter-guard,pond-duck,raft-spider,river-carp,riverworks-bastion,water-vole --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor beaver-builder,duck-paddler,grass-snake,lodge-engineer,lotus-frog,muskrat-reedgatherer,raft-spider,riverworks-bastion,water-vole --anchor-min 10 --level 1 --mode map-true"
 }
