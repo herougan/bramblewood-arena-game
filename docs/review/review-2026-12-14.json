@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 15:25",
+  "asof": "2026-12-14 15:50",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -182,6 +182,33 @@
     {
       "title": "🧪 Built for the next update (branch batch-1214, not live)",
       "items": [
+        {
+          "title": "Scene art, your three kinds: pilot (ART32, 6 of 9 pictures)",
+          "lines": [
+            "Floors look down at the ground (like Grounds, but wide); backgrounds are the place around you at eye level; map art is high level, near-isometric. The three of a map share palette and landmarks.",
+            "Made: Bramblewood Outskirts (floor, background, map), Coral Current (floor, background), Caves & Alcoves (floor). Free Gemini and ChatGPT limits stopped the rest (about 2-3 pictures a day each); PixelLab is spent.",
+            "Wide battlefields from ART30 stay out of the game (eye-level, not floors)."
+          ],
+          "ask": "Is this the direction? And for all 41 maps (about 120 pictures): top up PixelLab yourself, or go slowly on the free limits (about 5 a day), floors first?",
+          "images": [
+            {
+              "src": "art32-floors.webp",
+              "caption": "Floors (raw, no overlays)"
+            },
+            {
+              "src": "art32-backgrounds.webp",
+              "caption": "Backgrounds (raw)"
+            },
+            {
+              "src": "art32-maps.webp",
+              "caption": "Map art (raw)"
+            },
+            {
+              "src": "art32-preview.webp",
+              "caption": "Preview only: how a fight would look (card boxes drawn here, never on the art); desktop and phone"
+            }
+          ]
+        },
         {
           "title": "Balance: road 79 -> 87 fights in band, then a re-tune after the tile fields",
           "lines": [
