@@ -26,7 +26,7 @@ const A = rd('arena_app.js');
     Object.defineProperty(c, 'innerWidth', {get(){ c.reads++; return w; }}); vm.createContext(c); vm.runInContext(A.slice(i0, i1) + '\nthis.gap = mapCanvasGap;', c); return c; };
   let c = mk(1366, 'high'); let g = 0; for(let i = 0; i < 600; i++){ c.now = i * 16.7; g = c.gap(); }
   ok(g === 32 && c.reads <= 41 && c.reads >= 30, `mapCanvasGap: 600 frames (10 s) read innerWidth ${c.reads} times (was 600), 32 ms at High`);
-  c = mk(390, 'high'); ok(c.gap() === 48, 'mapCanvasGap: 48 under 768 px'); c = mk(1366, 'med'); ok(c.gap() === 48, 'mapCanvasGap: 48 below High');
+  c = mk(390, 'high'); ok(c.gap() === 48, 'mapCanvasGap: 48 under 768 px'); c = mk(1366, 'med'); ok(c.gap() === 48, 'mapCanvasGap: 48 below High'); c.fxLevelShown = ()=> 'high'; ok(c.gap() === 32, 'mapCanvasGap: the Effects level is read fresh');
   c = mk(1366, 'high'); c.gap(); c.now = 300; ok(c.gap() === 32 && c.reads === 2, 'mapCanvasGap: asked again after 250 ms');
 
   // ---- 3. the snap guard

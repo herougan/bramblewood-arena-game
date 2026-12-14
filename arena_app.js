@@ -8665,9 +8665,9 @@ function fxAtLeast(l){ return FX_ORDER.indexOf(fxLevel()) >= FX_ORDER.indexOf(l)
 // 2026-12-05 (package PERF1205d, owner: "the lag starts the moment you enter the game"): the map's two always-on canvases (the ambience layer in
 // bramblewood-fx-e.js and #atmoCanvas) cost the most on a phone (both hidden: 932 -> 516 ms/s at CPU 4x). They draw at 20 fps under 768 px wide and at
 // Effects Low / Medium, 30 fps only on a wide screen at High, and stand still while a panel covers the map. Returns the minimum gap between draws in ms.
-// 2026-12-15 (package LAG1): worked out at most every 250 ms (innerWidth flushes layout; the map and mote loops ask on every frame: 0.5-1.2 s of a 3 s window at 4x)
-let mapGapAt = -1e9, mapGapV = 32;
-function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapV = (innerWidth < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ mapGapV = 32; } } return mapGapV; }
+// 2026-12-15 (package LAG1): innerWidth is read at most every 250 ms (it flushes layout; the map and mote loops ask on every frame: 0.5-1.2 s of a 3 s window at 4x); the Effects level is read every time
+let mapGapAt = -1e9, mapGapW = 1366;
+function mapCanvasGap(){ const n = performance.now(); if(n - mapGapAt > 250){ mapGapAt = n; try{ mapGapW = innerWidth; }catch(e){} } try{ return (mapGapW < 768 || FX_ORDER.indexOf(fxLevelShown()) < 3) ? 48 : 32; }catch(e){ return 32; } }
 let mapCoverAt = 0, mapCoverV = false;
 function mapCovered(){ const n = performance.now(); if(n - mapCoverAt > 250){ mapCoverAt = n; try{ mapCoverV = !!document.querySelector('.modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage'); }catch(e){ mapCoverV = false; } } return mapCoverV; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown(); /* UI27 #15: the setting, not the away state */ }catch(e){} }
