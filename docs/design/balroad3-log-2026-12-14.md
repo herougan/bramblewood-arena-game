@@ -111,3 +111,4 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   before Map 10), unit-themes (regenerated now), e5det / fx1206 / adminreq1 (browser checks on index.html, not rebuilt since the data changes:
   rebuild queued under the lock). 6-3 now takes the search's other move, Raft Spider x4 -> Fire Ant x4 (seeds 7300 93.5 -> 85; fresh check on
   GitHub, only=6-3); bal2 208/208, skir1_rules no new break.
+- 00:45 6-3 Fire Ant x4 on fresh seeds (GitHub balroad3-f4, run 49336469728, only 6-3): 90.5 -> 83 (68), kept.
