@@ -1,2 +1,55 @@
-0 fields, 0 leaders re-baked
+m1: field misty, phase off -> field rain, misty, phase off
+mf: field aiGuardLethal, phase cycle, undergrowth, woods, terrain Old Woods T1 -> aiGuardLethal, phase cycle, twilight, woods, terrain Old Woods T1
+mq: field aiGuardLethal, phase cycle, thunderstorm, terrain Open Meadow T1 -> aiGuardLethal, cloudy, phase cycle, terrain Open Meadow T1
+mg: field aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (Ambush) -> aiGuardLethal, dark dark, phase off, tide, tideAs coveTide, terrain Deep Dark T2 (Ambush)
+mp: field aiGuardLethal, field rain, phase cycle, tide, wet, terrain Riverbank T2 (Inspiring 1) -> aiGuardLethal, field fog, permaTide, permaTideAs stillWater, phase cycle, wet, terrain Riverbank T2 (Inspiring 1)
+mc: field aiGuardLethal, phase cycle, wind windy, windfall, terrain High Crags T2 (Siege 1) -> aiGuardLethal, field fog, phase cycle, wind windy, windfall, terrain High Crags T2 (Siege 1)
+ms: field aiGuardLethal, phase cycle, swampFever 25, tide, terrain Sucking Mire T1 -> aiGuardLethal, phase cycle, swampFever 25, tide, tideAs risingWater, terrain Sucking Mire T1
+m8: field aiGuardLethal, phase night, terrain Sucking Mire T2 (Poison 1) -> aiGuardLethal, phase night, swampFever 50, terrain Sucking Mire T2 (Venomous 1)
+mu: field aiGuardLethal, phase cycle, sporeCloud, woods, terrain Old Woods T1 -> aiGuardLethal, phase night, woods, terrain Old Woods T1
+mz: field aiGuardLethal, dark dark, phase off, sporeCloud, woods, terrain Old Woods T2 (Regen 1) -> aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudAs puffballs, woods, terrain Old Woods T2 (Regen 1)
+7-A-BPRO-2: leader bombardier-beetle -> planarian-splitter
+m4: field aiGuardLethal, dark dark, landslide, phase off, terrain Deep Dark T1 -> aiGuardLethal, dark dark, landslideAs caveIn, phase off, terrain Deep Dark T1
+mn: field aiGuardLethal, mirage, phase off, terrain Deep Dark T1 -> aiGuardLethal, mirage, mirageAs reflections, phase off, terrain Deep Dark T1
+mr: field aiGuardLethal, canopy, phase cycle, woods, terrain Old Woods T2 (Regen 1) -> aiGuardLethal, field fog, phase cycle, undergrowth, undergrowthAs fernThicket, woods, terrain Old Woods T2 (Regen 1)
+mk: field aiGuardLethal, phase cycle, saltMap, tangledRoots, tide, wet, terrain Coral Shelf T2 (Thorns 1) -> aiGuardLethal, phase cycle, saltMap, tangledRoots, tangledRootsAs mangroveRoots, tide, wet, terrain Coral Shelf T2 (Thorns 1)
+m2: field aiGuardLethal, permaTide, phase cycle, rapids, wet, terrain Riverbank T2 (Inspiring 1) -> aiGuardLethal, permaTide, permaTideAs seaSurge, phase off, rapids, wet, terrain Riverbank T2 (Inspiring 1)
+m7: field aiGuardLethal, awash, phase cycle, saltMap, tide, wet, terrain Coral Shelf T1 -> aiGuardLethal, awash, phase cycle, saltMap, wet, terrain Coral Shelf T1
+ml: field aiGuardLethal, phase cycle, tallGrass, undergrowth, terrain Open Meadow T2 (Healing 1) -> aiGuardLethal, phase cycle, undergrowth, undergrowthAs prairieGrass, terrain Open Meadow T2 (Nursing 1)
+m5: field aiGuardLethal, firstBlood 1, phase cycle, weatherMap, terrain Hunting Grounds T2 (Momentum 1) -> aiGuardLethal, field heatwave, phase cycle, thunderstorm 1, weatherMap, terrain Hunting Grounds T2 (Momentum 1)
+my: field aiGuardLethal, canopy, field rain, phase cycle, woods, terrain Old Woods T2 (Regen 1) -> aiGuardLethal, field rain, phase cycle, undergrowth, woods, terrain Old Woods T2 (Regen 1)
+md: field aiGuardLethal, phase cycle, quicksand, sandstorm, weatherMap, wind windy, windfall, terrain Hunting Grounds T2 (Momentum 1) -> aiGuardLethal, field heatwave, heatLevel 1, phase cycle, sandstorm, weatherMap, wind windy, windfall
+mpd: field aiGuardLethal, field heatwave, heatLevel 2, hotMap, phase cycle, weatherMap -> aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cycle, weatherMap
+mt: field aiGuardLethal, coldMap, field frozen, phase night, terrain Frozen Waste T2 (Frostbite 1) -> aiGuardLethal, coldMap, field frozen, haunted, hauntedAs wolfHowl, phase night, terrain Frozen Waste T2 (Frostbite 1)
+21-BPRO-2: leader upside-down-bat -> mountain-hare
+mv: field aiGuardLethal, phase cycle, thunderstorm, wind gale, windfall, terrain High Crags T1 -> aiGuardLethal, icefall 25, phase cycle, thunderstorm 1, wind gale, terrain High Crags T1
+m21: field aiGuardLethal, phase cycle, terrain High Crags T2 (Siege 1) -> aiGuardLethal, phase day, terrain High Crags T2 (Siege 1)
+38-BPRO-3: leader eyrie-warden -> alpine-marmot
+m3: field aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cycle, wind windy, windfall, terrain Volcanic Ground T2 (the eruption) -> aiGuardLethal, ashy, crosswind 0.15, field heatwave, heatLevel 1, heavyWind 0.25, hotMap, phase cycle, wind windy, terrain Volcanic Ground T2 (the eruption)
+39-PRO-1: leader walrus-icebreaker -> ibex-rockcaller
+m11: field aiGuardLethal, ashyAfterEruption, eruption 0, hotMap, phase cycle, phaseDay 4, phaseNight 2, scorchedOverScorching, wind windy, windfall, terrain Volcanic Ground T2 (the eruption) -> aiGuardLethal, ashRain, ashyAfterEruption, crosswind 0.15, eruption 0, field heatwave, heavyWind 0.25, hotMap, phase cycle, phaseDay 4, phaseNight 2, wind windy, terrain Volcanic Ground T2 (the eruption)
+20-B-PRO-1: leader leafy-sea-dragon -> obsidian-scorpion
+20-B-PRO-3: leader giant-cave-huntsman -> stoat-cutthroat
+m6: field aiGuardLethal, coldMap, field frozen, freezing, frostResist ["Tundra","Frost","Taiga"], frostbite 1, phase cycle, terrain Frozen Waste T2 (Frostbite 1) -> aiGuardLethal, coldMap, crosswind 0.15, field frozen, frostResist ["Tundra","Frost","Taiga"], hail 1, heavyWind 0.25, phase cycle, wind windy, terrain Frozen Waste T2 (Frostbite 1)
+mi: field aiGuardLethal, coldMap, phase off, slippery 30, terrain Frozen Waste T1 -> aiGuardLethal, coldMap, dark dark, field frozen, phase off, terrain Frozen Waste T1
+44-PRO-4: leader leafy-sea-dragon -> wolf-spider-mother
+44-BPRO-4: leader beluga -> ice-crevasse-wolf
+m22: field aiGuardLethal, ashyAfterEruption, coldMap, eruption 0, field frozen, hotMap, phase cycle, phaseDay 4, phaseNight 2 -> aiGuardLethal, ashyAfterEruption, coldMap, eruption 0, field frozen, hotMap, lavaSpout, lavaSpoutAs geyser, phase cycle, phaseDay 4, phaseNight 2
+45-BPRO-2: leader ember-jackal -> secretary-bird-stomper
+m10: field aiGuardLethal, phase cycle, thunderstorm, wind gale, windfall, terrain High Crags T2 (Siege 1) -> aiGuardLethal, crosswind 0.15, heavyWind 0.25, phase cycle, thunderstorm 1, wind gale, terrain High Crags T2 (Siege 1)
+mo: field misty, phase off, tangledRoots, woods, terrain Old Woods T1 -> aiGuardLethal, haunted, hauntedAs owlCalls, phase night, tangledRoots, woods, terrain Old Woods T1
+49-PRO-1: leader - -> wolf-spider-mother
+49-PRO-2: leader - -> strangler-vine
+49-PRO-3: leader - -> bramblewood-lynx
+49-PRO-4: leader - -> ent
+49-BPRO-1: leader - -> quill-thorn-boar
+49-BPRO-2: leader - -> strangler-vine
+49-BPRO-3: leader - -> quill-thorn-boar
+m9: field aiGuardLethal, ashy, hotMap, phase cycle, terrain Basalt Floor T1 -> aiGuardLethal, field heatwave, hotMap, lavaSpout, phase cycle, sulphurFumes 1, terrain Basalt Floor T1
+54-BPRO-1: leader land-iguana -> obsidian-scorpion
+54-BPRO-2: leader land-iguana -> stoat-cutthroat
+me: field aiGuardLethal, ashyAfterEruption, eruption 2, hotMap, phase cycle, phaseDay 4, phaseNight 2, terrain Volcanic Ground T2 (the eruption) -> aiGuardLethal, ashyAfterEruption, eruption 0, haunted, hauntedAs tremors, hotMap, phase cycle, phaseDay 4, phaseNight 2, sulphurFumes 1, volcano low, terrain Volcanic Ground T2 (the eruption)
+mj: field aiGuardLethal, crushingDepths, dark pitch, phase off, saltMap, wet, terrain Coral Shelf T2 (Thorns 1) -> aiGuardLethal, crushingDepths, dark dark, highTide, phase off, saltMap, wet, terrain Coral Shelf T2 (Thorns 1)
+56-PRO-2: leader coral-polyp-colony -> alley-cat
+34 fields, 19 leaders re-baked
 -> canonical/pro-skirmishes.json (rebuild the game to bake it in)

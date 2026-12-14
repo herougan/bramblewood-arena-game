@@ -104,49 +104,28 @@
     "pro": [
      {
       "id": "0-PRO-1",
-      "focus": "family:flying",
-      "labels": [
-       "swarm x9",
-       "flying x8"
-      ],
-      "score": 0.7778,
-      "ci": [
-       0.713,
-       0.8426
-      ],
-      "deck": {
-       "ant-scout": 4,
-       "bee-forager": 4,
-       "chipmunk-skirmisher": 4,
-       "honey-bee": 4,
-       "soldier-ant": 1,
-       "terrier-pup": 3
-      },
-      "leaders": []
-     },
-     {
-      "id": "0-PRO-2",
       "focus": "open",
       "labels": [
        "midrange (average 0.0 Lumber)"
       ],
-      "score": 0.7292,
+      "score": 0.7778,
       "ci": [
-       0.6653,
-       0.793
+       0.7177,
+       0.8379
       ],
       "deck": {
-       "bee-sentry": 2,
-       "chipmunk-skirmisher": 2,
-       "duck-paddler": 4,
-       "river-carp": 4,
-       "terrier-pup": 4,
-       "worker-ant": 4
+       "ant-scout": 4,
+       "chipmunk-forager": 3,
+       "cottontail": 2,
+       "hedgerow-shrew": 3,
+       "meadow-frog": 4,
+       "meerkat-wayfarer": 4
       },
       "leaders": []
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mo": {
    "id": "mo",
@@ -438,49 +417,93 @@
     "pro": [
      {
       "id": "1-PRO-1",
-      "focus": "open",
+      "focus": "swarm",
       "labels": [
-       "swarm (17 copies at 0 Lumber)"
+       "swarm (15 copies at 0 Lumber)"
       ],
-      "score": 0.7604,
+      "score": 0.6042,
       "ci": [
-       0.7059,
-       0.8149
+       0.5369,
+       0.6714
       ],
       "deck": {
-       "bramble-sprout": 4,
-       "chipmunk-cavalry": 3,
-       "field-mouse": 3,
-       "harvest-mouse": 2,
-       "pond-duck": 4,
-       "terrier-pup": 4
+       "bee-forager": 4,
+       "bee-knight": 3,
+       "harvest-mouse": 4,
+       "honey-bee": 4,
+       "mole-cricket-megaphone": 1,
+       "spitfire-sawfly-grubs": 4
       },
       "leaders": []
      },
      {
       "id": "1-PRO-2",
-      "focus": "swarm",
+      "focus": "open",
       "labels": [
-       "swarm (16 copies at 0 Lumber)",
-       "strike-first x8"
+       "big (8 copies at 1 Lumber, average 0.4)",
+       "economy (4 resource makers)"
       ],
-      "score": 0.6823,
+      "score": 0.5937,
       "ci": [
-       0.6178,
-       0.7468
+       0.5334,
+       0.6541
       ],
       "deck": {
-       "ant-scout": 1,
+       "ant-scout": 2,
+       "forager-ant": 4,
+       "harvest-mouse": 4,
+       "hedgerow-shrew": 2,
+       "mole-cricket-megaphone": 4,
+       "spitfire-sawfly-grubs": 4
+      },
+      "leaders": []
+     },
+     {
+      "id": "1-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1 Lumber, average 0.4)"
+      ],
+      "score": 0.5625,
+      "ci": [
+       0.497,
+       0.628
+      ],
+      "deck": {
        "chipmunk-cavalry": 4,
-       "chipmunk-skirmisher": 3,
-       "field-mouse": 4,
-       "hedgerow-shrew": 4,
-       "meadow-rabbit": 4
+       "hedgerow-shrew": 2,
+       "honey-bee": 4,
+       "pond-trout": 4,
+       "soldier-ant": 2,
+       "spitfire-sawfly-grubs": 4
+      },
+      "leaders": []
+     },
+     {
+      "id": "1-PRO-4",
+      "focus": "family:flying",
+      "labels": [
+       "big (8 copies at 1 Lumber, average 0.4)",
+       "flying x8"
+      ],
+      "score": 0.5312,
+      "ci": [
+       0.4687,
+       0.5938
+      ],
+      "deck": {
+       "bee-sentry": 4,
+       "cricket-drummer": 2,
+       "meadow-rabbit": 2,
+       "opossum-faker": 4,
+       "robin-redbreast": 4,
+       "spitfire-sawfly-grubs": 4
       },
       "leaders": []
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mq": {
    "id": "mq",
@@ -592,73 +615,87 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map01-mq-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
     "pro": [
      {
-      "id": "1-A-PRO-1",
+      "id": "2-PRO-1",
       "focus": "open",
       "labels": [
-       "swarm (14 copies at 0 Lumber)"
-      ],
-      "score": 0.7656,
-      "ci": [
-       0.709,
-       0.8223
-      ],
-      "deck": {
-       "bramble-sprout": 4,
-       "cricket-drummer": 4,
-       "hawthorn-shieldbug": 2,
-       "mudpuppy": 4,
-       "planarian-splitter": 4,
-       "slow-worm": 2
-      },
-      "leaders": []
-     },
-     {
-      "id": "1-A-PRO-2",
-      "focus": "swarm",
-      "labels": [
-       "swarm (16 copies at 0 Lumber)"
-      ],
-      "score": 0.6771,
-      "ci": [
-       0.6217,
-       0.7325
-      ],
-      "deck": {
-       "cricket-drummer": 4,
-       "field-mouse": 3,
-       "field-vole": 4,
-       "hawthorn-shieldbug": 4,
-       "slow-worm": 3,
-       "vampire-bat": 2
-      },
-      "leaders": []
-     },
-     {
-      "id": "1-A-PRO-3",
-      "focus": "economy",
-      "labels": [
-       "economy (6 resource makers)"
+       "swarm (17 copies at 0 Lumber)"
       ],
       "score": 0.6719,
       "ci": [
-       0.6124,
-       0.7314
+       0.6212,
+       0.7226
       ],
       "deck": {
-       "badger-lumberjack": 3,
-       "bramble-sprout": 3,
-       "field-mouse": 4,
-       "leafcutter-gardener": 3,
-       "meadow-rabbit": 3,
-       "planarian-splitter": 4
+       "dormouse": 3,
+       "hedgerow-shrew": 4,
+       "jay-pilferer": 3,
+       "land-tiller": 4,
+       "puddle-skimmer": 4,
+       "red-backed-salamander": 2
       },
-      "leaders": []
+      "leaders": [
+       "puddle-skimmer"
+      ]
+     },
+     {
+      "id": "2-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)"
+      ],
+      "score": 0.651,
+      "ci": [
+       0.591,
+       0.7111
+      ],
+      "deck": {
+       "burrow-rabbit": 4,
+       "cricket-drummer": 2,
+       "hedgerow-shrew": 3,
+       "puddle-skimmer": 4,
+       "rodent-king": 3,
+       "springtail-hopper": 4
+      },
+      "leaders": [
+       "rodent-king"
+      ]
+     },
+     {
+      "id": "2-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "guard x11"
+      ],
+      "score": 0.625,
+      "ci": [
+       0.5672,
+       0.6828
+      ],
+      "deck": {
+       "chipmunk-cavalry": 4,
+       "dormouse": 4,
+       "field-mouse": 4,
+       "harvest-mouse": 1,
+       "lucky-hopper": 4,
+       "terrier-pup": 3
+      },
+      "leaders": [
+       "lucky-hopper"
+      ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "family:flying",
+     "score": 0.5104,
+     "why": "under 52.2%"
+    }
+   ]
   },
   "mb": {
    "id": "mb",
@@ -777,109 +814,112 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map02-mb-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map03-mb-2026-10-30.json",
     "pro": [
      {
-      "id": "2-PRO-1",
-      "focus": "open",
-      "labels": [
-       "swarm (16 copies at 0 Lumber)",
-       "tide x10"
-      ],
-      "score": 0.8073,
-      "ci": [
-       0.7578,
-       0.8567
-      ],
-      "deck": {
-       "conch-herald": 4,
-       "cricket-drummer": 4,
-       "driftwood-crab": 2,
-       "fleetfootd": 2,
-       "open-ocean-hermit-crab": 4,
-       "river-carp": 4
-      },
-      "leaders": [
-       "conch-herald"
-      ]
-     },
-     {
-      "id": "2-PRO-2",
+      "id": "3-PRO-1",
       "focus": "big",
       "labels": [
        "big (8 copies at 1+ Lumber, average 0.4)",
-       "economy (8 resource makers)",
-       "tide x10"
+       "tide x20",
+       "armor x9"
       ],
       "score": 0.7604,
       "ci": [
-       0.7104,
-       0.8104
+       0.7143,
+       0.8065
       ],
       "deck": {
-       "badger-lumberjack": 4,
-       "beaver-lumberjack": 4,
+       "collector-urchin": 2,
        "conch-herald": 4,
-       "duck-paddler": 2,
-       "fleetfootd": 2,
-       "pincushion-urchin": 4
+       "fleetfootd": 3,
+       "grey-seal-bull": 4,
+       "open-ocean-hermit-crab": 3,
+       "rock-pool-starfish": 4
       },
       "leaders": [
        "conch-herald"
       ]
      },
      {
-      "id": "2-PRO-3",
-      "focus": "economy",
+      "id": "3-PRO-2",
+      "focus": "open",
       "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (6 resource makers)",
-       "tide x12"
+       "swarm (16 copies at 0 Lumber)",
+       "tide x15",
+       "armor x9"
       ],
-      "score": 0.7552,
+      "score": 0.7188,
       "ci": [
-       0.7041,
-       0.8063
+       0.6663,
+       0.7712
       ],
       "deck": {
-       "badger-lumberjack": 2,
-       "bramble-sprout": 2,
-       "conch-herald": 4,
+       "conch-herald": 3,
+       "driftwood-crab": 1,
+       "duckling": 4,
        "fleetfootd": 4,
-       "gull-thief": 4,
-       "pincushion-urchin": 4
+       "limpet-clinger": 4,
+       "tide-pool-crab": 4
       },
       "leaders": [
        "conch-herald"
       ]
      },
      {
-      "id": "2-PRO-4",
+      "id": "3-PRO-3",
       "focus": "swarm",
       "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "tide x16",
-       "armor x8"
+       "swarm (16 copies at 0 Lumber)",
+       "tide x19",
+       "armor x7"
       ],
-      "score": 0.6667,
+      "score": 0.6771,
       "ci": [
-       0.6083,
-       0.7251
+       0.6226,
+       0.7316
       ],
       "deck": {
-       "bee-forager": 2,
-       "fiddler-crab-swarm": 4,
-       "fleetfootd": 4,
-       "grey-seal-bull": 4,
-       "open-ocean-hermit-crab": 4,
-       "oystercatcher": 2
+       "collector-urchin": 3,
+       "conch-herald": 4,
+       "hedgehog-scout": 1,
+       "meadow-frog": 4,
+       "rock-pool-starfish": 4,
+       "tide-pool-crab": 4
       },
       "leaders": [
-       "grey-seal-bull"
+       "conch-herald"
+      ]
+     },
+     {
+      "id": "3-PRO-4",
+      "focus": "economy",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "economy (8 resource makers)",
+       "tide x12",
+       "flying x8"
+      ],
+      "score": 0.6354,
+      "ci": [
+       0.5767,
+       0.6941
+      ],
+      "deck": {
+       "collector-urchin": 2,
+       "driftwood-crab": 4,
+       "fleetfootd": 4,
+       "gull-thief": 4,
+       "oystercatcher": 4,
+       "rock-pool-starfish": 2
+      },
+      "leaders": [
+       "fleetfootd"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mg": {
    "id": "mg",
@@ -982,111 +1022,94 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map02-mg-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map03-mg-2026-10-30.json",
     "pro": [
      {
       "id": "2-B-PRO-1",
-      "focus": "open",
+      "focus": "economy",
       "labels": [
-       "big (9 copies at 1+ Lumber, average 0.5)",
-       "economy (4 resource makers)",
-       "tide x9",
-       "flying x6"
+       "swarm (16 copies at 0 Lumber)",
+       "economy (6 resource makers)",
+       "tide x10",
+       "flying x10"
       ],
-      "score": 0.8571,
+      "score": 0.8148,
       "ci": [
-       0.8078,
-       0.9065
+       0.7685,
+       0.8611
       ],
       "deck": {
-       "conch-herald": 3,
-       "grey-seal-bull": 4,
+       "gannet-nestweaver": 3,
+       "gull-thief": 3,
        "kittiwake-flock": 4,
        "mudpuppy": 3,
-       "puffin-diver": 2,
-       "trash-panda-trickster": 4
+       "octopus-tactician": 4,
+       "open-ocean-hermit-crab": 3
       },
       "leaders": [
-       "grey-seal-bull"
+       "octopus-tactician"
       ]
      },
      {
       "id": "2-B-PRO-2",
       "focus": "swarm",
       "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (8 resource makers)",
-       "tide x10",
-       "guard x8"
+       "swarm (16 copies at 0 Lumber)",
+       "tide x14",
+       "flying x6"
       ],
-      "score": 0.8452,
+      "score": 0.8102,
       "ci": [
-       0.7977,
-       0.8927
+       0.7615,
+       0.8589
       ],
       "deck": {
-       "conch-crawler": 4,
-       "conch-herald": 2,
-       "grey-seal-bull": 4,
-       "mudpuppy": 2,
-       "nutria-reedcutter": 4,
-       "trash-panda-trickster": 4
+       "gull-thief": 2,
+       "kittiwake-flock": 4,
+       "limpet-clinger": 4,
+       "octopus-tactician": 4,
+       "pincushion-urchin": 3,
+       "rock-pool-starfish": 3
       },
       "leaders": [
-       "grey-seal-bull"
+       "octopus-tactician"
       ]
      },
      {
       "id": "2-B-PRO-3",
-      "focus": "big",
+      "focus": "open",
       "labels": [
-       "big (8 copies at 1+ Lumber, average 0.4)",
+       "swarm (14 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "flying x11",
        "tide x9"
       ],
-      "score": 0.8423,
+      "score": 0.8102,
       "ci": [
-       0.7912,
-       0.8933
+       0.7619,
+       0.8584
       ],
       "deck": {
-       "conch-herald": 4,
-       "grey-seal-bull": 4,
+       "bee-forager": 3,
+       "gull-thief": 4,
        "kittiwake-flock": 4,
-       "newt-doctor": 4,
-       "rock-pool-starfish": 1,
-       "trash-panda-trickster": 3
+       "octopus-tactician": 3,
+       "pincushion-urchin": 3,
+       "puffin-diver": 3
       },
       "leaders": [
-       "grey-seal-bull"
-      ]
-     },
-     {
-      "id": "2-B-PRO-4",
-      "focus": "economy",
-      "labels": [
-       "swarm (16 copies at 0 Lumber)",
-       "economy (9 resource makers)",
-       "tide x8"
-      ],
-      "score": 0.8274,
-      "ci": [
-       0.7787,
-       0.8761
-      ],
-      "deck": {
-       "driftwood-crab": 4,
-       "grey-seal-bull": 4,
-       "mudpuppy": 3,
-       "nutria-reedcutter": 1,
-       "pincushion-urchin": 4,
-       "trash-panda-trickster": 4
-      },
-      "leaders": [
-       "grey-seal-bull"
+       "octopus-tactician"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.6296,
+     "why": "under 66.5%"
+    }
+   ]
   },
   "mp": {
    "id": "mp",
@@ -1193,83 +1216,73 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map02-mp-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map04-mp-2026-10-30.json",
     "pro": [
      {
-      "id": "2-A-PRO-1",
+      "id": "4-PRO-1",
       "focus": "open",
       "labels": [
+       "big (11 copies at 1+ Lumber, average 0.6)",
        "economy (4 resource makers)",
-       "tide x12",
-       "guard x8"
+       "armor x8",
+       "tide x8"
       ],
-      "score": 0.8375,
+      "score": 0.675,
       "ci": [
-       0.7928,
-       0.8822
+       0.626,
+       0.724
       ],
       "deck": {
-       "box-turtle": 4,
-       "diving-bell-spider": 2,
-       "gannet-nestweaver": 4,
-       "grey-seal-bull": 4,
-       "muskrat-lodgekeeper": 4,
-       "river-mink": 2
+       "beaver-lumberjack": 3,
+       "driftwood-crab": 4,
+       "fleetfootd": 4,
+       "lotus-frog": 3,
+       "old-sturgeon": 4,
+       "river-carp": 2
       },
       "leaders": [
-       "grey-seal-bull"
+       "old-sturgeon"
       ]
      },
      {
-      "id": "2-A-PRO-2",
+      "id": "4-PRO-2",
       "focus": "swarm",
       "labels": [
        "swarm (14 copies at 0 Lumber)",
-       "tide x13"
+       "tide x8",
+       "cleave x7"
       ],
-      "score": 0.825,
+      "score": 0.65,
       "ci": [
-       0.7812,
-       0.8688
+       0.5963,
+       0.7037
       ],
       "deck": {
-       "box-turtle": 4,
-       "grey-seal-bull": 3,
-       "pyrenean-desman": 3,
-       "river-mink": 3,
-       "tidepool-trapper-crab": 3,
-       "water-vole": 4
+       "beaver-builder": 4,
+       "beaver-lumberjack": 3,
+       "bee-forager": 3,
+       "fleetfootd": 4,
+       "old-sturgeon": 4,
+       "otter-guard": 2
       },
       "leaders": [
-       "grey-seal-bull"
-      ]
-     },
-     {
-      "id": "2-A-PRO-3",
-      "focus": "economy",
-      "labels": [
-       "economy (8 resource makers)",
-       "tide x12"
-      ],
-      "score": 0.8125,
-      "ci": [
-       0.7652,
-       0.8598
-      ],
-      "deck": {
-       "diving-bell-spider": 4,
-       "driftwood-crab": 3,
-       "fiddler-crab-swarm": 4,
-       "lodge-engineer": 2,
-       "muskrat-lodgekeeper": 4,
-       "nutria-reedcutter": 3
-      },
-      "leaders": [
-       "lodge-engineer"
+       "old-sturgeon"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.4792,
+     "why": "under 52.5%"
+    },
+    {
+     "focus": "family:tide",
+     "score": 0.4542,
+     "why": "under 52.5%"
+    }
+   ]
   },
   "mc": {
    "id": "mc",
@@ -1386,111 +1399,110 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map03-mc-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map05-mc-2026-10-30.json",
     "pro": [
      {
-      "id": "3-PRO-1",
+      "id": "5-PRO-1",
       "focus": "big",
       "labels": [
-       "big (10 copies at 1 Lumber, average 0.5)",
-       "flying x14",
-       "strike-first x6"
+       "big (14 copies at 1+ Lumber, average 0.7)",
+       "flying x17",
+       "strike-first x8"
       ],
-      "score": 0.7458,
+      "score": 0.875,
       "ci": [
-       0.6971,
-       0.7946
+       0.8355,
+       0.9145
       ],
       "deck": {
-       "conch-crawler": 3,
-       "crimson-wing-recruit": 4,
-       "driftwood-crab": 3,
-       "golden-eagle-diver": 4,
+       "grey-seal-bull": 3,
+       "gull-thief": 2,
+       "hawk-arrowkeeper": 3,
+       "kittiwake-flock": 4,
        "peak-condor": 4,
-       "peregrine-stooper": 2
+       "peregrine-stooper": 4
       },
       "leaders": [
        "peregrine-stooper"
       ]
      },
      {
-      "id": "3-PRO-2",
+      "id": "5-PRO-2",
       "focus": "economy",
       "labels": [
-       "big (11 copies at 1 Lumber, average 0.6)",
-       "economy (6 resource makers)",
-       "flying x12",
-       "strike-first x7"
+       "big (14 copies at 1+ Lumber, average 0.7)",
+       "economy (8 resource makers)",
+       "flying x16"
       ],
-      "score": 0.7333,
+      "score": 0.85,
       "ci": [
-       0.6866,
-       0.7801
+       0.8084,
+       0.8916
       ],
       "deck": {
-       "conch-herald": 4,
        "driftwood-crab": 4,
-       "gannet-nestweaver": 2,
-       "golden-eagle-diver": 3,
-       "kittiwake-flock": 3,
-       "peregrine-stooper": 4
+       "gull-thief": 4,
+       "hawk-arrowkeeper": 4,
+       "kittiwake-flock": 2,
+       "oystercatcher": 3,
+       "peregrine-stooper": 3
       },
       "leaders": [
-       "conch-herald"
+       "peregrine-stooper"
       ]
      },
      {
-      "id": "3-PRO-3",
-      "focus": "open",
-      "labels": [
-       "big (8 copies at 1 Lumber, average 0.4)",
-       "flying x11",
-       "strike-first x7"
-      ],
-      "score": 0.6667,
-      "ci": [
-       0.6124,
-       0.7209
-      ],
-      "deck": {
-       "conch-crawler": 2,
-       "feral-tomcat": 3,
-       "gannet-nestweaver": 3,
-       "golden-eagle-diver": 4,
-       "peak-condor": 4,
-       "river-carp": 4
-      },
-      "leaders": [
-       "golden-eagle-diver"
-      ]
-     },
-     {
-      "id": "3-PRO-4",
+      "id": "5-PRO-3",
       "focus": "swarm",
       "labels": [
        "swarm (14 copies at 0 Lumber)",
-       "tide x6",
-       "strike-first x6"
+       "flying x12"
       ],
-      "score": 0.6125,
+      "score": 0.8375,
       "ci": [
-       0.559,
-       0.666
+       0.7931,
+       0.8819
       ],
       "deck": {
-       "bramble-sprout": 4,
-       "conch-crawler": 2,
-       "feral-tomcat": 4,
-       "peak-condor": 4,
+       "gannet-nestweaver": 2,
+       "hawk-arrowkeeper": 4,
+       "hedgehog-scout": 4,
+       "kittiwake-flock": 4,
        "peregrine-stooper": 2,
-       "pincushion-urchin": 4
+       "riverwing-envoy": 4
+      },
+      "leaders": [
+       "peregrine-stooper"
+      ]
+     },
+     {
+      "id": "5-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.6)",
+       "flying x16",
+       "guard x8"
+      ],
+      "score": 0.8375,
+      "ci": [
+       0.7948,
+       0.8802
+      ],
+      "deck": {
+       "bee-forager": 3,
+       "gannet-nestweaver": 1,
+       "great-skua": 4,
+       "grey-seal-bull": 4,
+       "kittiwake-flock": 4,
+       "peregrine-stooper": 4
       },
       "leaders": [
        "peregrine-stooper"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "m2": {
    "id": "m2",
@@ -1612,108 +1624,110 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map04-m2-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map14-m2-2026-10-30.json",
     "pro": [
      {
-      "id": "4-PRO-1",
-      "focus": "big",
+      "id": "14-PRO-1",
+      "focus": "swarm",
       "labels": [
-       "big (8 copies at 1+ Lumber, average 0.4)",
-       "tide x16"
+       "swarm (18 copies at 0 Lumber)",
+       "tide x16",
+       "guard x11"
       ],
-      "score": 0.9583,
+      "score": 0.8704,
       "ci": [
-       0.9319,
-       0.9848
-      ],
-      "deck": {
-       "duck-paddler": 2,
-       "ember-tetra": 4,
-       "fire-ant-raft": 4,
-       "muskrat-reedgatherer": 2,
-       "pyrenean-desman": 4,
-       "snapstick-turtle": 4
-      },
-      "leaders": [
-       "pyrenean-desman"
-      ]
-     },
-     {
-      "id": "4-PRO-2",
-      "focus": "open",
-      "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "tide x14"
-      ],
-      "score": 0.9271,
-      "ci": [
-       0.8915,
-       0.9626
+       0.8333,
+       0.9074
       ],
       "deck": {
        "conch-crawler": 4,
-       "ember-tetra": 4,
-       "fire-ant-raft": 2,
-       "gannet-nestweaver": 2,
-       "pond-algae": 4,
-       "snapstick-turtle": 4
+       "dolphin-knight": 3,
+       "flashlight-fish": 3,
+       "kittiwake-flock": 4,
+       "moray-ambusher": 2,
+       "mudpuppy": 4
       },
       "leaders": [
-       "fire-ant-raft"
+       "dolphin-knight"
       ]
      },
      {
-      "id": "4-PRO-3",
-      "focus": "swarm",
-      "labels": [
-       "swarm (20 copies at 0 Lumber)",
-       "economy (5 resource makers)",
-       "tide x8"
-      ],
-      "score": 0.8854,
-      "ci": [
-       0.8411,
-       0.9297
-      ],
-      "deck": {
-       "beaver-lumberjack": 2,
-       "bramble-sprout": 3,
-       "ember-tetra": 4,
-       "gannet-nestweaver": 3,
-       "pond-trout": 4,
-       "pyrenean-desman": 4
-      },
-      "leaders": [
-       "pyrenean-desman"
-      ]
-     },
-     {
-      "id": "4-PRO-4",
-      "focus": "economy",
+      "id": "14-PRO-2",
+      "focus": "family:guard",
       "labels": [
        "swarm (16 copies at 0 Lumber)",
-       "economy (9 resource makers)",
-       "tide x8"
+       "tide x13",
+       "guard x10"
       ],
-      "score": 0.849,
+      "score": 0.8287,
       "ci": [
-       0.7994,
-       0.8986
+       0.7871,
+       0.8703
       ],
       "deck": {
-       "beaver-lumberjack": 3,
-       "bramble-sprout": 3,
-       "ember-tetra": 4,
-       "fire-ant-raft": 4,
-       "gannet-nestweaver": 2,
-       "muskrat-reedgatherer": 4
+       "beaver-lumberjack": 4,
+       "dolphin-knight": 3,
+       "flashlight-fish": 2,
+       "kittiwake-flock": 3,
+       "moray-ambusher": 4,
+       "mudpuppy": 4
       },
       "leaders": [
-       "fire-ant-raft"
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "14-PRO-3",
+      "focus": "family:tide",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "tide x16",
+       "cleave x10"
+      ],
+      "score": 0.8241,
+      "ci": [
+       0.7829,
+       0.8653
+      ],
+      "deck": {
+       "beaver-lumberjack": 4,
+       "dolphin-knight": 3,
+       "flashlight-fish": 3,
+       "grass-snake": 3,
+       "mudpuppy": 4,
+       "old-sturgeon": 3
+      },
+      "leaders": [
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "14-PRO-4",
+      "focus": "open",
+      "labels": [
+       "tide x9",
+       "cleave x7"
+      ],
+      "score": 0.7824,
+      "ci": [
+       0.7374,
+       0.8274
+      ],
+      "deck": {
+       "beaver-lumberjack": 4,
+       "dolphin-knight": 3,
+       "pond-algae": 4,
+       "redwood-woodpecker": 3,
+       "swordfish-spearman": 3,
+       "yellow-bellied-sea-snake": 3
+      },
+      "leaders": [
+       "swordfish-spearman"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mw": {
    "id": "mw",
@@ -1825,78 +1839,90 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map05-mw-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map06-mw-2026-10-30.json",
     "pro": [
      {
-      "id": "5-PRO-1",
-      "focus": "economy",
+      "id": "6-PRO-1",
+      "focus": "family:tide",
       "labels": [
-       "economy (6 resource makers)"
+       "heal x11",
+       "tide x10"
       ],
-      "score": 0.8229,
+      "score": 0.775,
       "ci": [
-       0.7834,
-       0.8624
+       0.7294,
+       0.8206
       ],
       "deck": {
-       "anhinga-spearbird": 4,
-       "bog-leech": 2,
-       "driftwood-crab": 2,
-       "fen-mink": 4,
+       "bee-forager": 3,
+       "conch-crawler": 2,
        "fire-ant-raft": 4,
-       "nutria-reedcutter": 4
+       "marsh-mallow-hare": 4,
+       "mudpuppy": 4,
+       "tunnel-ant": 3
       },
       "leaders": [
-       "anhinga-spearbird"
+       "tunnel-ant"
       ]
      },
      {
-      "id": "5-PRO-2",
-      "focus": "open",
-      "labels": [
-       "economy (4 resource makers)"
-      ],
-      "score": 0.7958,
-      "ci": [
-       0.7552,
-       0.8365
-      ],
-      "deck": {
-       "anhinga-spearbird": 4,
-       "gannet-nestweaver": 4,
-       "grass-viper": 4,
-       "pyrenean-desman": 4,
-       "swamp-alligator": 4
-      },
-      "leaders": [
-       "anhinga-spearbird"
-      ]
-     },
-     {
-      "id": "5-PRO-3",
+      "id": "6-PRO-2",
       "focus": "swarm",
       "labels": [
-       "swarm (17 copies at 0 Lumber)"
+       "swarm (14 copies at 0 Lumber)",
+       "tide x15"
       ],
-      "score": 0.7792,
+      "score": 0.725,
       "ci": [
-       0.7341,
-       0.8242
+       0.6756,
+       0.7744
       ],
       "deck": {
-       "bog-leech": 4,
-       "box-turtle": 4,
-       "grass-viper": 4,
-       "guppy": 1,
-       "swamp-alligator": 3,
-       "water-vole": 4
+       "conch-crawler": 3,
+       "cottonmouth-matriarch": 2,
+       "fleetfootd": 4,
+       "mudpuppy": 4,
+       "raft-spider": 4,
+       "water-vole": 3
       },
       "leaders": [
-       "bog-leech"
+       "cottonmouth-matriarch"
+      ]
+     },
+     {
+      "id": "6-PRO-3",
+      "focus": "open",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "guard x8",
+       "tide x8"
+      ],
+      "score": 0.725,
+      "ci": [
+       0.6805,
+       0.7695
+      ],
+      "deck": {
+       "caiman-hatchling": 3,
+       "cottonmouth-matriarch": 1,
+       "cypress-root-lurker": 4,
+       "fleetfootd": 4,
+       "marsh-mallow-hare": 4,
+       "mudpuppy": 4
+      },
+      "leaders": [
+       "cottonmouth-matriarch"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.5792,
+     "why": "under 62.5%"
+    }
+   ]
   },
   "ms": {
    "id": "ms",
@@ -2001,49 +2027,75 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map05-ms-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map06-ms-2026-10-30.json",
     "pro": [
      {
       "id": "5-A-PRO-1",
-      "focus": "swarm",
+      "focus": "big",
       "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "ranged x6"
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "bleed x6",
+       "tide x6"
       ],
-      "score": 0.8512,
+      "score": 0.9107,
       "ci": [
-       0.8029,
-       0.8994
+       0.8702,
+       0.9512
       ],
       "deck": {
-       "alpine-marmot": 3,
-       "bog-leech": 4,
-       "eagle-owl-quartermaster": 3,
-       "grass-viper": 4,
+       "alligator-gar": 3,
        "hedgehog-herbalist": 3,
-       "otter-centurion": 3
+       "muskrat-reedgatherer": 4,
+       "newt-doctor": 4,
+       "swordfish-spearman": 3,
+       "vampire-bat": 3
       },
       "leaders": [
-       "hedgehog-herbalist"
+       "swordfish-spearman"
       ]
      },
      {
       "id": "5-A-PRO-2",
-      "focus": "family:poison",
+      "focus": "swarm",
       "labels": [
-       "poison x8"
+       "swarm (14 copies at 0 Lumber)",
+       "heal x8",
+       "tide x7"
       ],
-      "score": 0.8333,
+      "score": 0.9107,
       "ci": [
-       0.7845,
-       0.8822
+       0.8695,
+       0.9519
       ],
       "deck": {
-       "alley-cat": 3,
-       "alpine-marmot": 4,
-       "grass-viper": 4,
-       "hedgehog-herbalist": 2,
-       "venomlord-serpent": 4,
+       "anhinga-spearbird": 3,
+       "mudpuppy": 4,
+       "muskrat-reedgatherer": 4,
+       "newt-doctor": 4,
+       "planarian-splitter": 3,
+       "vampire-bat": 2
+      },
+      "leaders": [
+       "vampire-bat"
+      ]
+     },
+     {
+      "id": "5-A-PRO-3",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)"
+      ],
+      "score": 0.8869,
+      "ci": [
+       0.8432,
+       0.9307
+      ],
+      "deck": {
+       "baby-horned-capybara": 4,
+       "hedgehog-herbalist": 3,
+       "mudpuppy": 4,
+       "muskrat-reedgatherer": 3,
+       "vampire-bat": 3,
        "wolf-spider-mother": 3
       },
       "leaders": [
@@ -2051,30 +2103,33 @@
       ]
      },
      {
-      "id": "5-A-PRO-3",
-      "focus": "open",
+      "id": "5-A-PRO-4",
+      "focus": "family:tide",
       "labels": [
-       "midrange (average 0.5 Lumber)"
+       "big (9 copies at 1+ Lumber, average 0.6)",
+       "tide x8",
+       "heal x8"
       ],
-      "score": 0.8214,
+      "score": 0.8274,
       "ci": [
-       0.7674,
-       0.8755
+       0.7746,
+       0.8802
       ],
       "deck": {
-       "alpine-marmot": 4,
-       "blue-ringed-octopus": 3,
-       "bog-leech": 4,
-       "constrictor-coil": 2,
-       "eagle-owl-quartermaster": 3,
-       "mangrove-mudskipper": 4
+       "anhinga-spearbird": 4,
+       "banded-sea-krait": 3,
+       "mudpuppy": 4,
+       "newt-doctor": 4,
+       "river-carp": 3,
+       "swamp-alligator": 2
       },
       "leaders": [
-       "blue-ringed-octopus"
+       "banded-sea-krait"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "m8": {
    "id": "m8",
@@ -2190,82 +2245,91 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map06-m8-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map07-m8-2026-10-30.json",
     "pro": [
      {
-      "id": "6-PRO-1",
-      "focus": "economy",
+      "id": "7-PRO-1",
+      "focus": "open",
       "labels": [
-       "economy (8 resource makers)",
-       "poison x6"
+       "swarm (14 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "night x6"
       ],
-      "score": 0.9318,
+      "score": 0.9091,
       "ci": [
-       0.9055,
-       0.9581
+       0.8758,
+       0.9424
       ],
       "deck": {
-       "adder-ambusher": 3,
-       "camouflage-frog": 2,
-       "driftwood-crab": 4,
-       "heron-hag": 3,
-       "newt-doctor": 4,
-       "nutria-reedcutter": 4
+       "booming-bittern": 4,
+       "caiman-hatchling": 3,
+       "hedgehog-scout": 4,
+       "mudpuppy": 3,
+       "peat-cutter-vole": 4,
+       "trident-caiman": 2
       },
       "leaders": [
-       "adder-ambusher"
+       "booming-bittern"
       ]
      },
      {
-      "id": "6-PRO-2",
+      "id": "7-PRO-2",
       "focus": "swarm",
       "labels": [
        "swarm (14 copies at 0 Lumber)",
        "economy (4 resource makers)"
       ],
-      "score": 0.9205,
+      "score": 0.8826,
       "ci": [
-       0.8911,
-       0.9498
+       0.8462,
+       0.919
       ],
       "deck": {
-       "adder-ambusher": 3,
-       "anhinga-spearbird": 3,
-       "meadow-frog": 4,
-       "newt-doctor": 3,
-       "nutria-reedcutter": 4,
-       "raven-scout": 3
+       "booming-bittern": 4,
+       "mosquito-cloud": 2,
+       "mudpuppy": 4,
+       "peat-cutter-vole": 4,
+       "plague-gnat-cloud": 4,
+       "planarian-splitter": 2
       },
       "leaders": [
-       "adder-ambusher"
+       "planarian-splitter"
       ]
      },
      {
-      "id": "6-PRO-3",
-      "focus": "open",
+      "id": "7-PRO-3",
+      "focus": "economy",
       "labels": [
-       "tide x10",
-       "poison x7"
+       "economy (8 resource makers)",
+       "armor x7",
+       "strike-first x6"
       ],
-      "score": 0.875,
+      "score": 0.8144,
       "ci": [
-       0.8435,
-       0.9065
+       0.7738,
+       0.855
       ],
       "deck": {
-       "alligator-gar": 3,
-       "fire-ant-raft": 4,
-       "heron-hag": 3,
-       "marsh-wisp": 4,
-       "otter-centurion": 3,
-       "water-vole": 3
+       "caiman-hatchling": 3,
+       "driftwood-crab": 4,
+       "greater-siren": 3,
+       "matamata": 3,
+       "peat-cutter-vole": 4,
+       "trident-caiman": 3
       },
       "leaders": [
-       "alligator-gar"
+       "greater-siren"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.6402,
+     "why": "under 75.9%"
+    }
+   ]
   },
   "mu": {
    "id": "mu",
@@ -2383,110 +2447,87 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map07-mu-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map08-mu-2026-10-30.json",
     "pro": [
      {
-      "id": "7-PRO-1",
-      "focus": "big",
-      "labels": [
-       "big (11 copies at 1+ Lumber, average 0.6)",
-       "economy (4 resource makers)",
-       "evasion x7"
-      ],
-      "score": 0.912,
-      "ci": [
-       0.8766,
-       0.9475
-      ],
-      "deck": {
-       "bee-forager": 1,
-       "bombardier-beetle": 4,
-       "dung-beetle": 4,
-       "nutria-reedcutter": 4,
-       "owl-nightwatch": 4,
-       "tunnel-ant": 3
-      },
-      "leaders": [
-       "tunnel-ant"
-      ]
-     },
-     {
-      "id": "7-PRO-2",
+      "id": "8-PRO-1",
       "focus": "open",
       "labels": [
-       "big (8 copies at 1+ Lumber, average 0.4)",
-       "economy (8 resource makers)"
-      ],
-      "score": 0.8843,
-      "ci": [
-       0.8436,
-       0.9249
-      ],
-      "deck": {
-       "adder-ambusher": 3,
-       "corpse-flower-beetle": 2,
-       "dung-beetle": 4,
-       "leafcutter-gardener": 4,
-       "nutria-reedcutter": 4,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "corpse-flower-beetle"
-      ]
-     },
-     {
-      "id": "7-PRO-3",
-      "focus": "economy",
-      "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (6 resource makers)",
-       "poison x7",
-       "swarm x7"
-      ],
-      "score": 0.8519,
-      "ci": [
-       0.8076,
-       0.8961
-      ],
-      "deck": {
-       "adder-ambusher": 3,
-       "bee-forager": 4,
-       "bogfire-newt": 4,
-       "driftwood-crab": 2,
-       "leafcutter-gardener": 4,
-       "tunnel-ant": 3
-      },
-      "leaders": [
-       "adder-ambusher"
-      ]
-     },
-     {
-      "id": "7-PRO-4",
-      "focus": "swarm",
-      "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (4 resource makers)",
-       "swarm x7"
+       "midrange (average 0.3 Lumber)"
       ],
       "score": 0.838,
       "ci": [
-       0.7956,
-       0.8803
+       0.7922,
+       0.8837
       ],
       "deck": {
-       "bee-forager": 4,
-       "box-turtle": 3,
-       "compost-grub": 3,
-       "fire-ant-raft": 3,
-       "hawthorn-shieldbug": 3,
-       "leafcutter-gardener": 4
+       "baby-horned-capybara": 2,
+       "compost-grub": 4,
+       "mudpuppy": 3,
+       "pond-algae": 4,
+       "truffle-piglet": 4,
+       "wolf-spider-mother": 3
       },
       "leaders": [
-       "fire-ant-raft"
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "8-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "night x7"
+      ],
+      "score": 0.8194,
+      "ci": [
+       0.771,
+       0.8679
+      ],
+      "deck": {
+       "baby-horned-capybara": 4,
+       "fire-salamander": 3,
+       "leopard-slug": 4,
+       "nutria-reedcutter": 4,
+       "planarian-splitter": 3,
+       "pond-algae": 2
+      },
+      "leaders": [
+       "fire-salamander"
+      ]
+     },
+     {
+      "id": "8-PRO-3",
+      "focus": "family:armor",
+      "labels": [
+       "armor x8"
+      ],
+      "score": 0.7407,
+      "ci": [
+       0.6869,
+       0.7945
+      ],
+      "deck": {
+       "compost-grub": 3,
+       "gannet-nestweaver": 3,
+       "hawthorn-shieldbug": 4,
+       "leopard-slug": 3,
+       "millipede-hauler": 4,
+       "nutria-reedcutter": 3
+      },
+      "leaders": [
+       "millipede-hauler"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.6019,
+     "why": "under 68.8%"
+    }
+   ]
   },
   "mz": {
    "id": "mz",
@@ -2595,106 +2636,89 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map07-mz-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map08-mz-2026-10-30.json",
     "pro": [
      {
       "id": "7-A-PRO-1",
-      "focus": "big",
+      "focus": "open",
       "labels": [
-       "big (13 copies at 1+ Lumber, average 0.7)",
-       "economy (4 resource makers)"
+       "swarm (17 copies at 0 Lumber)",
+       "night x7"
       ],
-      "score": 0.8125,
+      "score": 0.8073,
       "ci": [
-       0.7635,
-       0.8615
+       0.7666,
+       0.848
       ],
       "deck": {
-       "alley-cat": 3,
+       "compost-grub": 3,
+       "ghost-crayfish": 3,
+       "leopard-slug": 4,
        "nutria-reedcutter": 4,
-       "owl-nightwatch": 4,
-       "planarian-splitter": 4,
-       "rootworm-colony": 4,
-       "wolf-spider-mother": 1
+       "plague-gnat-cloud": 3,
+       "vampire-bat": 3
       },
       "leaders": [
-       "wolf-spider-mother"
+       "vampire-bat"
       ]
      },
      {
       "id": "7-A-PRO-2",
-      "focus": "economy",
+      "focus": "swarm",
       "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (8 resource makers)"
+       "swarm (15 copies at 0 Lumber)",
+       "flying x7",
+       "night x7"
       ],
-      "score": 0.7865,
+      "score": 0.7813,
       "ci": [
-       0.7349,
-       0.838
+       0.7369,
+       0.8256
       ],
       "deck": {
-       "ant-warrior": 2,
-       "leafcutter-gardener": 4,
+       "fungus-gnat-cloud": 4,
+       "giant-cave-huntsman": 3,
+       "leopard-slug": 4,
        "mudpuppy": 4,
-       "nutria-reedcutter": 4,
-       "owl-nightwatch": 4,
-       "wolf-spider-mother": 2
+       "planarian-splitter": 2,
+       "vampire-bat": 3
       },
       "leaders": [
-       "wolf-spider-mother"
+       "giant-cave-huntsman"
       ]
      },
      {
       "id": "7-A-PRO-3",
-      "focus": "open",
+      "focus": "family:armor",
       "labels": [
-       "big (10 copies at 1+ Lumber, average 0.5)",
-       "economy (7 resource makers)"
+       "armor x8"
       ],
-      "score": 0.776,
+      "score": 0.724,
       "ci": [
-       0.7212,
-       0.8309
+       0.6744,
+       0.7736
       ],
       "deck": {
        "bombardier-beetle": 4,
-       "compost-grub": 2,
-       "leafcutter-gardener": 4,
-       "newt-doctor": 4,
-       "truffle-piglet": 3,
+       "compost-grub": 4,
+       "hawthorn-shieldbug": 4,
+       "nutria-reedcutter": 4,
+       "plague-gnat-cloud": 1,
        "wolf-spider-mother": 3
       },
       "leaders": [
        "wolf-spider-mother"
       ]
-     },
-     {
-      "id": "7-A-PRO-4",
-      "focus": "swarm",
-      "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (4 resource makers)"
-      ],
-      "score": 0.7292,
-      "ci": [
-       0.6776,
-       0.7808
-      ],
-      "deck": {
-       "alley-cat": 3,
-       "ant-warrior": 4,
-       "barkplate-beetle": 4,
-       "leafcutter-gardener": 4,
-       "otter-centurion": 3,
-       "owl-nightwatch": 2
-      },
-      "leaders": [
-       "otter-centurion"
-      ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.3385,
+     "why": "under 65.7%"
+    }
+   ]
   },
   "m4": {
    "id": "m4",
@@ -2819,110 +2843,108 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map08-m4-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map09-m4-2026-10-30.json",
     "pro": [
      {
-      "id": "8-PRO-1",
-      "focus": "big",
-      "labels": [
-       "big (9 copies at 1+ Lumber, average 0.5)",
-       "flying x10",
-       "night x7"
-      ],
-      "score": 0.9773,
-      "ci": [
-       0.9595,
-       0.9951
-      ],
-      "deck": {
-       "bee-forager": 3,
-       "dung-beetle": 4,
-       "echo-matriarch": 3,
-       "giant-cave-huntsman": 3,
-       "vampire-bat": 4,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "giant-cave-huntsman"
-      ]
-     },
-     {
-      "id": "8-PRO-2",
-      "focus": "family:flying",
+      "id": "9-PRO-1",
+      "focus": "open",
       "labels": [
        "big (8 copies at 1+ Lumber, average 0.4)",
-       "flying x16",
-       "night x7"
+       "flying x8"
       ],
-      "score": 0.9242,
+      "score": 0.9432,
       "ci": [
-       0.8948,
-       0.9537
+       0.9163,
+       0.9701
       ],
       "deck": {
        "bee-forager": 4,
-       "echo-screecher": 3,
-       "newt-doctor": 4,
-       "puffin-diver": 2,
-       "sulfur-cinder-moth": 3,
-       "vampire-bat": 4
+       "bombardier-beetle": 4,
+       "cave-flitter": 4,
+       "cave-pseudoscorpion": 4,
+       "hawthorn-shieldbug": 1,
+       "wolf-spider-mother": 3
       },
       "leaders": [
-       "echo-screecher"
+       "wolf-spider-mother"
       ]
      },
      {
-      "id": "8-PRO-3",
-      "focus": "open",
-      "labels": [
-       "big (10 copies at 1+ Lumber, average 0.5)",
-       "siege x6",
-       "flying x6"
-      ],
-      "score": 0.9205,
-      "ci": [
-       0.8892,
-       0.9517
-      ],
-      "deck": {
-       "dung-beetle": 3,
-       "echo-matriarch": 3,
-       "echo-screecher": 3,
-       "otter-centurion": 3,
-       "quarry-mole": 4,
-       "star-nosed-mole": 4
-      },
-      "leaders": [
-       "echo-matriarch"
-      ]
-     },
-     {
-      "id": "8-PRO-4",
+      "id": "9-PRO-2",
       "focus": "swarm",
       "labels": [
-       "swarm (17 copies at 0 Lumber)",
-       "flying x7",
-       "night x7"
+       "swarm (18 copies at 0 Lumber)",
+       "flying x10"
       ],
-      "score": 0.8826,
+      "score": 0.9394,
       "ci": [
-       0.8457,
-       0.9195
+       0.9127,
+       0.9661
       ],
       "deck": {
-       "alley-cat": 4,
-       "echo-screecher": 3,
-       "newt-doctor": 4,
-       "otter-centurion": 2,
-       "star-nosed-mole": 3,
-       "vampire-bat": 4
+       "bombardier-beetle": 2,
+       "cave-bat-swarm": 3,
+       "cave-flitter": 4,
+       "cave-pseudoscorpion": 4,
+       "star-nosed-mole": 4,
+       "vampire-bat": 3
       },
       "leaders": [
-       "otter-centurion"
+       "vampire-bat"
+      ]
+     },
+     {
+      "id": "9-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (11 copies at 1+ Lumber, average 0.6)",
+       "flying x7"
+      ],
+      "score": 0.9318,
+      "ci": [
+       0.9029,
+       0.9607
+      ],
+      "deck": {
+       "cave-pseudoscorpion": 3,
+       "echo-screecher": 4,
+       "gallery-orb-weaver": 4,
+       "gannet-nestweaver": 3,
+       "guano-beetle": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "9-PRO-4",
+      "focus": "economy",
+      "labels": [
+       "swarm (20 copies at 0 Lumber)",
+       "economy (8 resource makers)",
+       "flying x8"
+      ],
+      "score": 0.9242,
+      "ci": [
+       0.8953,
+       0.9532
+      ],
+      "deck": {
+       "cave-bat-swarm": 3,
+       "cave-flitter": 1,
+       "cave-pseudoscorpion": 4,
+       "gannet-nestweaver": 4,
+       "glowworm-cluster": 4,
+       "mudpuppy": 4
+      },
+      "leaders": [
+       "cave-bat-swarm"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mn": {
    "id": "mn",
@@ -3277,108 +3299,109 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map09-mk-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map13-mk-2026-10-30.json",
     "pro": [
      {
-      "id": "9-PRO-1",
-      "focus": "swarm",
-      "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "tide x10"
-      ],
-      "score": 0.9083,
-      "ci": [
-       0.874,
-       0.9427
-      ],
-      "deck": {
-       "archerfish": 2,
-       "fiddler-crab-swarm": 4,
-       "guppy": 3,
-       "newt-doctor": 4,
-       "pincushion-urchin": 3,
-       "sunbittern-strider": 4
-      },
-      "leaders": [
-       "sunbittern-strider"
-      ]
-     },
-     {
-      "id": "9-PRO-2",
+      "id": "13-PRO-1",
       "focus": "big",
       "labels": [
-       "big (10 copies at 1+ Lumber, average 0.5)",
-       "tide x16",
-       "armor x7"
+       "big (12 copies at 1+ Lumber, average 0.6)"
       ],
-      "score": 0.8792,
+      "score": 0.8708,
       "ci": [
-       0.8436,
-       0.9147
+       0.8343,
+       0.9074
       ],
       "deck": {
-       "alligator-gar": 3,
-       "fiddler-crab-swarm": 4,
-       "mangrove-manatee": 3,
+       "banded-sea-krait": 3,
+       "electric-catfish": 3,
        "mangrove-mudskipper": 4,
-       "sunbittern-strider": 4,
-       "water-vole": 2
+       "newt-doctor": 4,
+       "sawfish": 3,
+       "wolf-spider-mother": 3
       },
       "leaders": [
-       "mangrove-manatee"
+       "electric-catfish"
       ]
      },
      {
-      "id": "9-PRO-3",
-      "focus": "family:tide",
-      "labels": [
-       "swarm (18 copies at 0 Lumber)",
-       "tide x13",
-       "guard x6"
-      ],
-      "score": 0.875,
-      "ci": [
-       0.8384,
-       0.9116
-      ],
-      "deck": {
-       "fiddler-crab-swarm": 4,
-       "mangrove-mudskipper": 4,
-       "newt-doctor": 3,
-       "proboscis-monkey": 2,
-       "vampire-bat": 4,
-       "water-vole": 3
-      },
-      "leaders": [
-       "proboscis-monkey"
-      ]
-     },
-     {
-      "id": "9-PRO-4",
+      "id": "13-PRO-2",
       "focus": "open",
       "labels": [
-       "big (10 copies at 1+ Lumber, average 0.5)",
-       "tide x11"
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "tide x8",
+       "heal x7"
       ],
-      "score": 0.8083,
+      "score": 0.8708,
       "ci": [
-       0.7627,
-       0.854
+       0.834,
+       0.9077
       ],
       "deck": {
-       "mangrove-monitor": 2,
-       "otter-centurion": 3,
-       "pincushion-urchin": 4,
-       "proboscis-monkey": 4,
-       "sunbittern-strider": 4,
-       "water-vole": 3
+       "electric-catfish": 3,
+       "mangrove-kingfisher": 3,
+       "mangrove-mudskipper": 4,
+       "mudpuppy": 4,
+       "newt-doctor": 3,
+       "sawfish": 3
       },
       "leaders": [
-       "otter-centurion"
+       "electric-catfish"
+      ]
+     },
+     {
+      "id": "13-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "big (16 copies at 1+ Lumber, average 0.8)",
+       "economy (6 resource makers)",
+       "ranged x9"
+      ],
+      "score": 0.8375,
+      "ci": [
+       0.7923,
+       0.8827
+      ],
+      "deck": {
+       "driftwood-crab": 4,
+       "electric-catfish": 3,
+       "electric-ray": 4,
+       "newt-doctor": 4,
+       "talon-archer": 2,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "talon-archer"
+      ]
+     },
+     {
+      "id": "13-PRO-4",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "heal x8",
+       "tide x7"
+      ],
+      "score": 0.7833,
+      "ci": [
+       0.7383,
+       0.8283
+      ],
+      "deck": {
+       "mangrove-kingfisher": 3,
+       "mangrove-monitor": 2,
+       "mangrove-mudskipper": 3,
+       "mudpuppy": 4,
+       "newt-doctor": 4,
+       "nutria-reedcutter": 4
+      },
+      "leaders": [
+       "mangrove-kingfisher"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "m7": {
    "id": "m7",
@@ -3496,59 +3519,110 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map10-m7-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map15-m7-2026-10-30.json",
     "pro": [
      {
-      "id": "10-PRO-1",
-      "focus": "family:tide",
+      "id": "15-PRO-1",
+      "focus": "big",
       "labels": [
-       "economy (4 resource makers)",
-       "tide x12"
+       "big (11 copies at 1+ Lumber, average 0.6)",
+       "cleave x14",
+       "tide x13"
       ],
-      "score": 0.8924,
+      "score": 0.9375,
       "ci": [
-       0.863,
-       0.9217
+       0.9119,
+       0.9631
       ],
       "deck": {
-       "clownfish-scout": 4,
-       "coral-polyp-colony": 4,
-       "giant-cave-huntsman": 3,
-       "reef-shark": 4,
-       "sea-hare": 2,
-       "wolf-spider-mother": 3
+       "cone-snail": 3,
+       "dolphin-knight": 3,
+       "horseshoe-crab": 4,
+       "krill-swarm": 4,
+       "moon-jelly": 2,
+       "tidefolk-harpooner": 4
       },
       "leaders": [
-       "giant-cave-huntsman"
+       "dolphin-knight"
       ]
      },
      {
-      "id": "10-PRO-2",
-      "focus": "open",
+      "id": "15-PRO-2",
+      "focus": "swarm",
       "labels": [
        "swarm (14 copies at 0 Lumber)",
-       "tide x13",
-       "cleave x7"
+       "tide x13"
       ],
-      "score": 0.7917,
+      "score": 0.934,
       "ci": [
-       0.7541,
-       0.8293
+       0.9068,
+       0.9612
       ],
       "deck": {
-       "alley-cat": 3,
-       "mangrove-manatee": 2,
-       "parrotfish": 4,
-       "pincushion-urchin": 3,
-       "riptide-eel": 4,
-       "sea-hare": 4
+       "cone-snail": 3,
+       "coral-current-eel": 3,
+       "krill-swarm": 4,
+       "moon-jelly": 3,
+       "newt-doctor": 4,
+       "royal-flush-sea-slug": 3
+      },
+      "leaders": [
+       "coral-current-eel"
+      ]
+     },
+     {
+      "id": "15-PRO-3",
+      "focus": "family:tide",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "tide x20",
+       "guard x10"
+      ],
+      "score": 0.8993,
+      "ci": [
+       0.8684,
+       0.9302
+      ],
+      "deck": {
+       "coral-polyp-colony": 4,
+       "dolphin-knight": 3,
+       "krill-swarm": 4,
+       "mangrove-manatee": 3,
+       "mudpuppy": 4,
+       "yellow-bellied-sea-snake": 2
+      },
+      "leaders": [
+       "mangrove-manatee"
+      ]
+     },
+     {
+      "id": "15-PRO-4",
+      "focus": "open",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)",
+       "tide x20",
+       "guard x10"
+      ],
+      "score": 0.8924,
+      "ci": [
+       0.8599,
+       0.9248
+      ],
+      "deck": {
+       "clownfish-scout": 4,
+       "conch-crawler": 2,
+       "dolphin-knight": 3,
+       "krill-swarm": 4,
+       "mangrove-manatee": 3,
+       "mudpuppy": 4
       },
       "leaders": [
        "mangrove-manatee"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mj": {
    "id": "mj",
@@ -4322,105 +4396,109 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map12-mh-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map10-mh-2026-10-30.json",
     "pro": [
      {
-      "id": "12-PRO-1",
+      "id": "10-PRO-1",
       "focus": "open",
       "labels": [
-       "big (8 copies at 1+ Lumber, average 0.4)"
+       "swarm (14 copies at 0 Lumber)",
+       "guard x11",
+       "flying x6"
       ],
       "score": 0.8875,
       "ci": [
-       0.8491,
-       0.9259
+       0.8496,
+       0.9254
       ],
       "deck": {
-       "bramble-hoglet": 4,
-       "eagle-owl-quartermaster": 3,
-       "hawthorn-shieldbug": 2,
-       "hedgehog-scout": 4,
+       "fungus-gnat-cloud": 3,
+       "garden-tiger-moth": 3,
+       "mudpuppy": 4,
+       "quillguard": 3,
+       "terrier-pup": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "quillguard"
+      ]
+     },
+     {
+      "id": "10-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x8"
+      ],
+      "score": 0.8625,
+      "ci": [
+       0.8206,
+       0.9044
+      ],
+      "deck": {
+       "field-crow": 4,
+       "garden-tiger-moth": 4,
+       "hedgerow-shrew": 2,
+       "ladybird-guard": 4,
+       "quarry-mole": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "10-PRO-3",
+      "focus": "family:flying",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x10"
+      ],
+      "score": 0.8625,
+      "ci": [
+       0.8212,
+       0.9038
+      ],
+      "deck": {
+       "field-crow": 4,
+       "fungus-gnat-cloud": 2,
+       "garden-tiger-moth": 4,
+       "giant-cave-huntsman": 3,
        "hedgerow-shrew": 4,
        "wolf-spider-mother": 3
       },
       "leaders": [
-       "wolf-spider-mother"
+       "giant-cave-huntsman"
       ]
      },
      {
-      "id": "12-PRO-2",
-      "focus": "economy",
-      "labels": [
-       "big (10 copies at 1+ Lumber, average 0.5)",
-       "economy (8 resource makers)",
-       "flying x7",
-       "ranged x6"
-      ],
-      "score": 0.85,
-      "ci": [
-       0.8084,
-       0.8916
-      ],
-      "deck": {
-       "badger-lumberjack": 4,
-       "carrion-crow": 4,
-       "eagle-owl-quartermaster": 3,
-       "hedge-weasel": 3,
-       "otter-centurion": 3,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "wolf-spider-mother"
-      ]
-     },
-     {
-      "id": "12-PRO-3",
-      "focus": "swarm",
-      "labels": [
-       "swarm (14 copies at 0 Lumber)"
-      ],
-      "score": 0.8,
-      "ci": [
-       0.7514,
-       0.8486
-      ],
-      "deck": {
-       "eagle-owl-quartermaster": 2,
-       "field-mouse": 4,
-       "field-vole": 4,
-       "hedge-weasel": 2,
-       "hedgehog-scout": 4,
-       "mouse-sapper": 4
-      },
-      "leaders": [
-       "eagle-owl-quartermaster"
-      ]
-     },
-     {
-      "id": "12-PRO-4",
+      "id": "10-PRO-4",
       "focus": "big",
       "labels": [
-       "big (10 copies at 1+ Lumber, average 0.5)"
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "flying x8",
+       "guard x7"
       ],
-      "score": 0.7958,
+      "score": 0.7917,
       "ci": [
-       0.7496,
-       0.8421
+       0.7438,
+       0.8395
       ],
       "deck": {
-       "alpine-marmot": 4,
-       "eagle-owl-quartermaster": 2,
-       "hedgehog-scout": 4,
-       "hedgerow-shrew": 2,
-       "mouse-sapper": 4,
-       "nightjar-drifter": 4
+       "field-crow": 4,
+       "garden-tiger-moth": 4,
+       "giant-cave-huntsman": 3,
+       "mudpuppy": 4,
+       "quillguard": 3,
+       "roe-deer": 2
       },
       "leaders": [
-       "eagle-owl-quartermaster"
+       "quillguard"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "mr": {
    "id": "mr",
@@ -4530,104 +4608,109 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map13-mr-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map12-mr-2026-10-30.json",
     "pro": [
      {
-      "id": "13-PRO-1",
+      "id": "12-PRO-1",
       "focus": "economy",
       "labels": [
-       "big (16 copies at 1+ Lumber, average 0.8)",
-       "economy (8 resource makers)"
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "economy (7 resource makers)"
       ],
-      "score": 0.9545,
+      "score": 0.8106,
       "ci": [
-       0.9305,
-       0.9786
+       0.7709,
+       0.8503
       ],
       "deck": {
-       "fox-kit": 4,
-       "ibex-rockcaller": 2,
-       "redwood-woodpecker": 4,
-       "swift-fox": 3,
-       "truffle-piglet": 4,
+       "amber-cicada": 3,
+       "badger-lumberjack": 3,
+       "bear-cub": 4,
+       "beaver-feller": 4,
+       "vampire-bat": 3,
        "wolf-spider-mother": 3
       },
       "leaders": [
-       "ibex-rockcaller"
+       "wolf-spider-mother"
       ]
      },
      {
-      "id": "13-PRO-2",
-      "focus": "open",
-      "labels": [
-       "big (9 copies at 1+ Lumber, average 0.5)"
-      ],
-      "score": 0.875,
-      "ci": [
-       0.8371,
-       0.9129
-      ],
-      "deck": {
-       "alpine-marmot": 4,
-       "bramble-hoglet": 4,
-       "fawn-scout": 3,
-       "sergeant-bramblefox": 2,
-       "swift-fox": 4,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "sergeant-bramblefox"
-      ]
-     },
-     {
-      "id": "13-PRO-3",
+      "id": "12-PRO-2",
       "focus": "big",
       "labels": [
-       "big (12 copies at 1+ Lumber, average 0.8)"
+       "big (15 copies at 1+ Lumber, average 0.8)",
+       "economy (7 resource makers)",
+       "guard x14"
       ],
-      "score": 0.8561,
+      "score": 0.7424,
       "ci": [
-       0.8166,
-       0.8955
+       0.6968,
+       0.788
       ],
       "deck": {
-       "berserker-boar": 4,
-       "bramble-hoglet": 4,
-       "fox-kit": 4,
-       "ibex-rockcaller": 2,
-       "sergeant-bramblefox": 3,
+       "badger-lumberjack": 4,
+       "beaver-feller": 3,
+       "green-shield-bug": 4,
+       "hawthorn-shieldbug": 4,
+       "mudpuppy": 2,
        "wolf-spider-mother": 3
       },
       "leaders": [
-       "ibex-rockcaller"
+       "wolf-spider-mother"
       ]
      },
      {
-      "id": "13-PRO-4",
+      "id": "12-PRO-3",
       "focus": "swarm",
       "labels": [
        "swarm (14 copies at 0 Lumber)",
-       "ranged x6"
+       "guard x6"
       ],
-      "score": 0.8485,
+      "score": 0.7348,
       "ci": [
-       0.8074,
-       0.8896
+       0.6874,
+       0.7823
       ],
       "deck": {
-       "bramble-hoglet": 4,
-       "fawn-scout": 3,
-       "fox-kit": 4,
-       "swift-fox": 3,
-       "wolf-spider-mother": 3,
-       "woodcock-lookout": 3
+       "bear-cub": 4,
+       "beaver-feller": 3,
+       "green-shield-bug": 2,
+       "mudpuppy": 4,
+       "redwood-woodpecker": 4,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "vampire-bat"
+      ]
+     },
+     {
+      "id": "12-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (15 copies at 1+ Lumber, average 0.8)",
+       "economy (4 resource makers)",
+       "guard x8"
+      ],
+      "score": 0.7273,
+      "ci": [
+       0.683,
+       0.7715
+      ],
+      "deck": {
+       "badger-lumberjack": 4,
+       "bear-cub": 2,
+       "clover-butterfly": 3,
+       "green-shield-bug": 4,
+       "planarian-splitter": 4,
+       "wolf-spider-mother": 3
       },
       "leaders": [
        "wolf-spider-mother"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "m5": {
    "id": "m5",
@@ -4746,104 +4829,109 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map14-m5-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map17-m5-2026-10-30.json",
     "pro": [
      {
-      "id": "14-PRO-1",
+      "id": "17-PRO-1",
+      "focus": "open",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "strike-first x6"
+      ],
+      "score": 0.9053,
+      "ci": [
+       0.8728,
+       0.9378
+      ],
+      "deck": {
+       "bramble-sprout": 4,
+       "dust-hyena": 4,
+       "fen-mink": 4,
+       "hoopoe-herald": 3,
+       "savanna-cheetah": 2,
+       "spitting-cobra": 3
+      },
+      "leaders": [
+       "savanna-cheetah"
+      ]
+     },
+     {
+      "id": "17-PRO-2",
+      "focus": "big",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.5)",
+       "economy (7 resource makers)"
+      ],
+      "score": 0.8674,
+      "ci": [
+       0.829,
+       0.9058
+      ],
+      "deck": {
+       "badger-lumberjack": 4,
+       "bramble-sprout": 4,
+       "cone-snail": 4,
+       "dust-hyena": 3,
+       "hoopoe-herald": 3,
+       "savanna-cheetah": 2
+      },
+      "leaders": [
+       "savanna-cheetah"
+      ]
+     },
+     {
+      "id": "17-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.8)",
+       "economy (6 resource makers)",
+       "strike-first x7"
+      ],
+      "score": 0.8523,
+      "ci": [
+       0.8129,
+       0.8916
+      ],
+      "deck": {
+       "acacia-giraffe": 3,
+       "border-collie": 3,
+       "cunning-vixen": 4,
+       "dust-hyena": 4,
+       "fen-mink": 4,
+       "howdah-archers": 2
+      },
+      "leaders": [
+       "howdah-archers"
+      ]
+     },
+     {
+      "id": "17-PRO-4",
       "focus": "swarm",
       "labels": [
        "swarm (14 copies at 0 Lumber)",
        "economy (7 resource makers)"
       ],
-      "score": 0.8864,
+      "score": 0.8371,
       "ci": [
-       0.8505,
-       0.9222
+       0.7947,
+       0.8795
       ],
       "deck": {
+       "acacia-giraffe": 3,
+       "bramble-sprout": 4,
        "dust-hyena": 4,
-       "grave-grin-hyena": 4,
-       "hoopoe-herald": 3,
-       "ibex-rockcaller": 2,
-       "leafcutter-gardener": 3,
-       "weaver-bird": 4
-      },
-      "leaders": [
-       "ibex-rockcaller"
-      ]
-     },
-     {
-      "id": "14-PRO-2",
-      "focus": "economy",
-      "labels": [
-       "big (8 copies at 1+ Lumber, average 0.4)",
-       "economy (8 resource makers)"
-      ],
-      "score": 0.8826,
-      "ci": [
-       0.8456,
-       0.9195
-      ],
-      "deck": {
-       "dust-hyena": 4,
-       "grave-grin-hyena": 4,
-       "ibex-rockcaller": 2,
-       "leafcutter-gardener": 4,
-       "pangolin-roller": 4,
-       "savanna-cheetah": 2
-      },
-      "leaders": [
-       "ibex-rockcaller"
-      ]
-     },
-     {
-      "id": "14-PRO-3",
-      "focus": "open",
-      "labels": [
-       "big (12 copies at 1+ Lumber, average 0.6)"
-      ],
-      "score": 0.8788,
-      "ci": [
-       0.8438,
-       0.9138
-      ],
-      "deck": {
-       "blue-ringed-octopus": 3,
-       "grave-grin-hyena": 4,
+       "fen-mink": 2,
        "hoopoe-herald": 4,
-       "ibex-rockcaller": 2,
-       "lyrebird-mimic": 3,
-       "pangolin-roller": 4
+       "howdah-archers": 3
       },
       "leaders": [
-       "ibex-rockcaller"
-      ]
-     },
-     {
-      "id": "14-PRO-4",
-      "focus": "big",
-      "labels": [
-       "big (8 copies at 1+ Lumber, average 0.4)"
-      ],
-      "score": 0.8523,
-      "ci": [
-       0.8112,
-       0.8933
-      ],
-      "deck": {
-       "grave-grin-hyena": 4,
-       "hoopoe-herald": 4,
-       "pangolin-roller": 1,
-       "robin-redbreast": 4,
-       "springbok-pronker": 4,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "wolf-spider-mother"
+       "howdah-archers"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "my": {
    "id": "my",
@@ -4958,105 +5046,109 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map14-my-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map18-my-2026-10-30.json",
     "pro": [
      {
-      "id": "14-A-PRO-1",
-      "focus": "economy",
-      "labels": [
-       "big (13 copies at 1 Lumber, average 0.7)",
-       "economy (6 resource makers)"
-      ],
-      "score": 0.849,
-      "ci": [
-       0.8001,
-       0.8978
-      ],
-      "deck": {
-       "grave-grin-hyena": 3,
-       "leafcutter-gardener": 4,
-       "lovebird": 4,
-       "pangolin-roller": 4,
-       "redwood-woodpecker": 2,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "wolf-spider-mother"
-      ]
-     },
-     {
-      "id": "14-A-PRO-2",
-      "focus": "open",
-      "labels": [
-       "big (9 copies at 1 Lumber, average 0.5)",
-       "economy (4 resource makers)"
-      ],
-      "score": 0.8177,
-      "ci": [
-       0.7656,
-       0.8699
-      ],
-      "deck": {
-       "grave-grin-hyena": 4,
-       "hercules-beetle": 2,
-       "hoopoe-herald": 3,
-       "leafcutter-gardener": 4,
-       "pangolin-roller": 4,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "hercules-beetle"
-      ]
-     },
-     {
-      "id": "14-A-PRO-3",
-      "focus": "swarm",
-      "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (4 resource makers)"
-      ],
-      "score": 0.7292,
-      "ci": [
-       0.6732,
-       0.7852
-      ],
-      "deck": {
-       "grave-grin-hyena": 4,
-       "hoopoe-herald": 3,
-       "leafcutter-gardener": 4,
-       "squires-mount": 3,
-       "vampire-bat": 3,
-       "wolf-spider-mother": 3
-      },
-      "leaders": [
-       "squires-mount"
-      ]
-     },
-     {
-      "id": "14-A-PRO-4",
+      "id": "18-PRO-1",
       "focus": "big",
       "labels": [
-       "big (8 copies at 1 Lumber, average 0.4)"
+       "big (12 copies at 1+ Lumber, average 0.6)",
+       "night x8"
       ],
-      "score": 0.724,
+      "score": 0.9062,
       "ci": [
-       0.665,
-       0.7829
+       0.8693,
+       0.9432
       ],
       "deck": {
-       "apollo-butterfly": 4,
-       "grave-grin-hyena": 4,
+       "glasswing-butterfly": 3,
        "hoopoe-herald": 4,
-       "ibex-rockcaller": 2,
-       "kinkajou-lurker": 2,
-       "weaver-bird": 4
+       "howler-monkey": 4,
+       "kinkajou-lurker": 4,
+       "siege-rhino": 2,
+       "wolf-spider-mother": 3
       },
       "leaders": [
-       "ibex-rockcaller"
+       "siege-rhino"
+      ]
+     },
+     {
+      "id": "18-PRO-2",
+      "focus": "family:cleave",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "cleave x9",
+       "night x8"
+      ],
+      "score": 0.875,
+      "ci": [
+       0.8309,
+       0.9191
+      ],
+      "deck": {
+       "dust-hyena": 3,
+       "fishing-cat": 3,
+       "howler-monkey": 4,
+       "jaguar-stalker": 3,
+       "leopard-slug": 4,
+       "stoat-cutthroat": 3
+      },
+      "leaders": [
+       "stoat-cutthroat"
+      ]
+     },
+     {
+      "id": "18-PRO-3",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "night x10"
+      ],
+      "score": 0.8437,
+      "ci": [
+       0.7984,
+       0.8891
+      ],
+      "deck": {
+       "dust-hyena": 4,
+       "howler-monkey": 3,
+       "kinkajou-lurker": 3,
+       "leopard-slug": 4,
+       "mosquito-cloud": 4,
+       "siege-rhino": 2
+      },
+      "leaders": [
+       "siege-rhino"
+      ]
+     },
+     {
+      "id": "18-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.6)",
+       "night x8"
+      ],
+      "score": 0.8333,
+      "ci": [
+       0.7838,
+       0.8829
+      ],
+      "deck": {
+       "barkplate-beetle": 3,
+       "dust-hyena": 3,
+       "hoopoe-herald": 4,
+       "howler-monkey": 4,
+       "jaguar-stalker": 2,
+       "kinkajou-lurker": 4
+      },
+      "leaders": [
+       "jaguar-stalker"
       ]
      }
     ]
-   }
+   },
+   "leftOut": []
   },
   "ml": {
    "id": "ml",
@@ -5175,105 +5267,89 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map15-ml-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map16-ml-2026-10-30.json",
     "pro": [
      {
-      "id": "15-PRO-1",
-      "focus": "open",
+      "id": "16-PRO-1",
+      "focus": "swarm",
       "labels": [
-       "economy (4 resource makers)"
+       "swarm (17 copies at 0 Lumber)",
+       "strike-first x12",
+       "cleave x8"
       ],
-      "score": 0.8792,
+      "score": 0.8875,
       "ci": [
-       0.8403,
-       0.9181
+       0.8535,
+       0.9215
       ],
       "deck": {
        "border-collie": 3,
-       "dust-hyena": 4,
-       "grave-grin-hyena": 4,
-       "stable-colt": 4,
-       "stoat-cutthroat": 3,
-       "talon-archer": 2
+       "feral-tomcat": 4,
+       "gale-swift": 4,
+       "ladybird-guard": 2,
+       "robin-redbreast": 3,
+       "star-nosed-mole": 4
       },
       "leaders": [
-       "talon-archer"
+       "border-collie"
       ]
      },
      {
-      "id": "15-PRO-2",
-      "focus": "swarm",
+      "id": "16-PRO-2",
+      "focus": "open",
       "labels": [
-       "swarm (14 copies at 0 Lumber)",
-       "economy (6 resource makers)"
+       "strike-first x7"
       ],
-      "score": 0.8458,
+      "score": 0.8875,
       "ci": [
-       0.8027,
-       0.889
+       0.8534,
+       0.9216
       ],
       "deck": {
-       "dust-hyena": 3,
-       "hedge-weasel": 4,
-       "raccoon-bandit": 3,
-       "squires-mount": 3,
-       "stable-colt": 4,
-       "wolf-spider-mother": 3
+       "burrowing-owl": 4,
+       "feral-tomcat": 4,
+       "field-vole": 4,
+       "hawthorn-shieldbug": 3,
+       "ladybird-guard": 2,
+       "star-nosed-mole": 3
       },
       "leaders": [
-       "squires-mount"
+       "burrowing-owl"
       ]
      },
      {
-      "id": "15-PRO-3",
+      "id": "16-PRO-3",
       "focus": "family:flying",
       "labels": [
-       "economy (4 resource makers)",
-       "flying x9"
+       "strike-first x11",
+       "flying x11"
       ],
-      "score": 0.8417,
+      "score": 0.8792,
       "ci": [
-       0.8001,
-       0.8832
+       0.8444,
+       0.914
       ],
       "deck": {
+       "anvil-thrush": 4,
        "border-collie": 4,
-       "carrion-crow": 4,
-       "eagle-owl-quartermaster": 3,
-       "grave-grin-hyena": 4,
-       "talon-archer": 2,
-       "wolf-spider-mother": 3
+       "gale-swift": 4,
+       "mallard-marauder": 3,
+       "mudpuppy": 1,
+       "star-nosed-mole": 4
       },
       "leaders": [
-       "talon-archer"
-      ]
-     },
-     {
-      "id": "15-PRO-4",
-      "focus": "economy",
-      "labels": [
-       "economy (6 resource makers)",
-       "flying x6"
-      ],
-      "score": 0.7625,
-      "ci": [
-       0.7162,
-       0.8088
-      ],
-      "deck": {
-       "border-collie": 4,
-       "dust-hyena": 4,
-       "eagle-owl-quartermaster": 3,
-       "lodge-engineer": 2,
-       "robin-redbreast": 3,
-       "stable-colt": 4
-      },
-      "leaders": [
-       "eagle-owl-quartermaster"
+       "mallard-marauder"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.4875,
+     "why": "under 73.7%"
+    }
+   ]
   },
   "mt": {
    "id": "mt",
@@ -6058,78 +6134,91 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map18-md-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map19-md-2026-10-30.json",
     "pro": [
      {
-      "id": "18-PRO-1",
-      "focus": "economy",
-      "labels": [
-       "economy (8 resource makers)"
-      ],
-      "score": 0.975,
-      "ci": [
-       0.9552,
-       0.9948
-      ],
-      "deck": {
-       "antlion-pit": 4,
-       "dune-packrat": 4,
-       "dust-hyena": 4,
-       "ibex-rockcaller": 2,
-       "thorny-devil": 4,
-       "walrus-icebreaker": 2
-      },
-      "leaders": [
-       "walrus-icebreaker"
-      ]
-     },
-     {
-      "id": "18-PRO-2",
+      "id": "19-PRO-1",
       "focus": "open",
       "labels": [
-       "midrange (average 1.0 Lumber)"
+       "big (20 copies at 1+ Lumber, average 1.0)",
+       "economy (4 resource makers)"
       ],
-      "score": 0.9521,
+      "score": 0.8125,
       "ci": [
-       0.9257,
-       0.9785
+       0.7672,
+       0.8578
       ],
       "deck": {
        "antlion-pit": 4,
-       "bison-bulldozer": 4,
-       "dromedary": 4,
-       "eagle-owl-quartermaster": 2,
-       "ibex-rockcaller": 2,
-       "roadrunner-courier": 4
+       "badger-lumberjack": 4,
+       "caustic-scorpion": 4,
+       "giant-cave-huntsman": 3,
+       "sand-cat": 3,
+       "siege-rhino": 2
       },
       "leaders": [
-       "ibex-rockcaller"
+       "siege-rhino"
       ]
      },
      {
-      "id": "18-PRO-3",
-      "focus": "family:poison",
+      "id": "19-PRO-2",
+      "focus": "economy",
       "labels": [
-       "poison x8"
+       "big (20 copies at 1+ Lumber, average 1.0)",
+       "economy (6 resource makers)",
+       "strike-first x8",
+       "flying x6"
       ],
-      "score": 0.9458,
+      "score": 0.7167,
       "ci": [
-       0.9204,
-       0.9713
+       0.6643,
+       0.769
       ],
       "deck": {
-       "bison-bulldozer": 4,
-       "caustic-scorpion": 4,
-       "dromedary": 4,
-       "glimmer-spider": 4,
-       "thorny-devil": 4
+       "antlion-pit": 2,
+       "badger-lumberjack": 4,
+       "banded-sea-krait": 4,
+       "dune-jackal": 4,
+       "peregrine-stooper": 4,
+       "talon-archer": 2
       },
       "leaders": [
-       "caustic-scorpion"
+       "talon-archer"
+      ]
+     },
+     {
+      "id": "19-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (20 copies at 1+ Lumber, average 1.2)",
+       "strike-first x10"
+      ],
+      "score": 0.6708,
+      "ci": [
+       0.6151,
+       0.7265
+      ],
+      "deck": {
+       "banded-sea-krait": 3,
+       "collared-lizard-firekeeper": 3,
+       "frillneck-duelist": 4,
+       "gallery-orb-weaver": 4,
+       "peregrine-stooper": 4,
+       "siege-rhino": 2
+      },
+      "leaders": [
+       "siege-rhino"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "swarm",
+     "score": 0.5125,
+     "why": "under 66.3%"
+    }
+   ]
   },
   "mpd": {
    "id": "mpd",
@@ -6242,82 +6331,89 @@
     ]
    },
    "result": {
-    "file": "docs/balance/deck1/bench-deck-map18-mpd-2026-10-30.json",
+    "file": "docs/balance/deck1/bench-deck-map20-mpd-2026-10-30.json",
     "pro": [
      {
-      "id": "18-A-PRO-1",
-      "focus": "economy",
+      "id": "20-PRO-1",
+      "focus": "family:strike-first",
       "labels": [
-       "big (13 copies at 1+ Lumber, average 0.7)",
-       "economy (7 resource makers)"
+       "economy (4 resource makers)",
+       "strike-first x8"
       ],
-      "score": 0.8576,
+      "score": 0.7639,
       "ci": [
-       0.8195,
-       0.8958
+       0.7178,
+       0.81
       ],
       "deck": {
        "antlion-pit": 3,
-       "dune-packrat": 4,
-       "dust-hyena": 3,
-       "grave-grin-hyena": 4,
-       "roadrunner-courier": 4,
-       "squires-mount": 2
-      },
-      "leaders": [
-       "squires-mount"
-      ]
-     },
-     {
-      "id": "18-A-PRO-2",
-      "focus": "big",
-      "labels": [
-       "big (16 copies at 1+ Lumber, average 0.8)",
-       "economy (4 resource makers)"
-      ],
-      "score": 0.7882,
-      "ci": [
-       0.7432,
-       0.8332
-      ],
-      "deck": {
-       "antlion-pit": 3,
+       "barrel-cactus": 2,
+       "dune-packrat": 3,
        "dust-hyena": 4,
-       "ibex-rockcaller": 2,
-       "roadrunner-courier": 4,
-       "sandfish": 4,
-       "squires-mount": 3
+       "peregrine-stooper": 4,
+       "roadrunner-courier": 4
       },
       "leaders": [
-       "ibex-rockcaller"
+       "barrel-cactus"
       ]
      },
      {
-      "id": "18-A-PRO-3",
+      "id": "20-PRO-2",
       "focus": "open",
       "labels": [
-       "big (12 copies at 1+ Lumber, average 0.6)",
-       "economy (8 resource makers)"
+       "economy (4 resource makers)",
+       "poison x6"
       ],
-      "score": 0.7882,
+      "score": 0.7083,
       "ci": [
-       0.743,
-       0.8334
+       0.6625,
+       0.7542
       ],
       "deck": {
-       "antlion-pit": 4,
-       "dune-packrat": 4,
+       "dune-packrat": 3,
        "dust-hyena": 4,
-       "glasswing-moth": 4,
-       "ibex-rockcaller": 1,
+       "hoopoe-herald": 3,
+       "roadrunner-courier": 4,
+       "spitting-cobra": 3,
+       "yellow-bellied-sea-snake": 3
+      },
+      "leaders": [
+       "spitting-cobra"
+      ]
+     },
+     {
+      "id": "20-PRO-3",
+      "focus": "family:ranged",
+      "labels": [
+       "economy (4 resource makers)",
+       "ranged x10"
+      ],
+      "score": 0.6875,
+      "ci": [
+       0.6389,
+       0.7361
+      ],
+      "deck": {
+       "dune-packrat": 3,
+       "dust-hyena": 4,
+       "fire-hawk": 3,
+       "horned-lizard": 4,
+       "spitting-cobra": 3,
        "stoat-cutthroat": 3
       },
       "leaders": [
-       "ibex-rockcaller"
+       "spitting-cobra"
       ]
      }
     ]
-   }
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.566,
+     "why": "under 61.4%"
+    }
+   ]
   },
   "m3": {
    "id": "m3",
@@ -7499,6 +7595,106 @@
      "buck-brawler",
      "stag-knight"
     ]
+   },
+   "leftOut": [],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map11-mtg-2026-10-30.json",
+    "pro": [
+     {
+      "id": "11-PRO-1",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)"
+      ],
+      "score": 0.925,
+      "ci": [
+       0.8942,
+       0.9558
+      ],
+      "deck": {
+       "antler-skirmisher": 3,
+       "common-wasp": 4,
+       "cottontail": 4,
+       "fawn-scout": 3,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "antler-skirmisher"
+      ]
+     },
+     {
+      "id": "11-PRO-2",
+      "focus": "family:flying",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "flying x9"
+      ],
+      "score": 0.8792,
+      "ci": [
+       0.8443,
+       0.914
+      ],
+      "deck": {
+       "bee-forager": 4,
+       "common-wasp": 4,
+       "cottontail": 4,
+       "talon-archer": 2,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "talon-archer"
+      ]
+     },
+     {
+      "id": "11-PRO-3",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)"
+      ],
+      "score": 0.8625,
+      "ci": [
+       0.8273,
+       0.8977
+      ],
+      "deck": {
+       "common-wasp": 4,
+       "hawthorn-shieldbug": 4,
+       "hedgerow-shrew": 3,
+       "swamp-rabbit": 4,
+       "talon-archer": 2,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "talon-archer"
+      ]
+     },
+     {
+      "id": "11-PRO-4",
+      "focus": "big",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.5)",
+       "flying x6"
+      ],
+      "score": 0.8375,
+      "ci": [
+       0.7935,
+       0.8815
+      ],
+      "deck": {
+       "hedgerow-shrew": 4,
+       "jackrabbit-sprinter": 4,
+       "robin-redbreast": 3,
+       "seed-cache-squirrel": 3,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     }
+    ]
    }
   }
  },
@@ -7514,264 +7710,6 @@
   "finalGames": 24
  },
  "invalidOld": [
-  {
-   "map": "mf",
-   "id": "1-BPRO-1",
-   "kind": "bpro",
-   "cards": 7,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mf",
-   "id": "1-BPRO-2",
-   "kind": "bpro",
-   "cards": 5,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mf",
-   "id": "1-BPRO-3",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mf",
-   "id": "1-BPRO-4",
-   "kind": "bpro",
-   "cards": 5,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mq",
-   "id": "1-A-BPRO-1",
-   "kind": "bpro",
-   "cards": 5,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mg",
-   "id": "2-B-BPRO-1",
-   "kind": "bpro",
-   "cards": 11,
-   "over64": true,
-   "offList": [
-    "beaver-builder: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "sulfur-vent-crab: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mg",
-   "id": "2-B-BPRO-2",
-   "kind": "bpro",
-   "cards": 13,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mg",
-   "id": "2-B-BPRO-3",
-   "kind": "bpro",
-   "cards": 13,
-   "over64": true,
-   "offList": [
-    "sulfur-vent-crab: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mg",
-   "id": "2-B-BPRO-4",
-   "kind": "bpro",
-   "cards": 11,
-   "over64": true,
-   "offList": [
-    "sulfur-vent-crab: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mp",
-   "id": "2-A-BPRO-1",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": [
-    "mangrove-mudskipper: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "minnow-skitter: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mp",
-   "id": "2-A-BPRO-2",
-   "kind": "bpro",
-   "cards": 14,
-   "over64": true,
-   "offList": [
-    "mangrove-mudskipper: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "minnow-skitter: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "mudpuppy: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mp",
-   "id": "2-A-BPRO-3",
-   "kind": "bpro",
-   "cards": 14,
-   "over64": true,
-   "offList": [
-    "beaver-builder: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "camouflage-frog: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "minnow-skitter: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "mudpuppy: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mp",
-   "id": "2-A-BPRO-4",
-   "kind": "bpro",
-   "cards": 14,
-   "over64": true,
-   "offList": [
-    "mangrove-mudskipper: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "minnow-skitter: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "mudpuppy: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mc",
-   "id": "3-BPRO-1",
-   "kind": "bpro",
-   "cards": 9,
-   "over64": true,
-   "offList": [
-    "mountain-goat-climber: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mc",
-   "id": "3-BPRO-2",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m2",
-   "id": "4-BPRO-1",
-   "kind": "bpro",
-   "cards": 7,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m2",
-   "id": "4-BPRO-2",
-   "kind": "bpro",
-   "cards": 13,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m2",
-   "id": "4-BPRO-3",
-   "kind": "bpro",
-   "cards": 9,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m2",
-   "id": "4-BPRO-4",
-   "kind": "bpro",
-   "cards": 12,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "ms",
-   "id": "5-A-BPRO-1",
-   "kind": "bpro",
-   "cards": 15,
-   "over64": true,
-   "offList": [
-    "puddle-hopper: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "ms",
-   "id": "5-A-BPRO-2",
-   "kind": "bpro",
-   "cards": 14,
-   "over64": true,
-   "offList": [
-    "bog-behemoth: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "echo-keeper: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "ms",
-   "id": "5-A-BPRO-3",
-   "kind": "bpro",
-   "cards": 9,
-   "over64": true,
-   "offList": [
-    "echo-keeper: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "ms",
-   "id": "5-A-BPRO-4",
-   "kind": "bpro",
-   "cards": 11,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mz",
-   "id": "7-A-BPRO-1",
-   "kind": "bpro",
-   "cards": 11,
-   "over64": true,
-   "offList": [
-    "swarm-matriarch: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "trapdoor-spider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mz",
-   "id": "7-A-BPRO-2",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": [
-    "swarm-matriarch: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mz",
-   "id": "7-A-BPRO-3",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": [
-    "beetle-battering-ram: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "trapdoor-spider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mz",
-   "id": "7-A-BPRO-4",
-   "kind": "bpro",
-   "cards": 9,
-   "over64": true,
-   "offList": [
-    "trapdoor-spider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
   {
    "map": "mn",
    "id": "8-A-BPRO-1",
@@ -7809,42 +7747,6 @@
     "cave-bat-swarm: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
     "glowworm-cluster: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
     "swarm-matriarch: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "m7",
-   "id": "10-BPRO-1",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m7",
-   "id": "10-BPRO-2",
-   "kind": "bpro",
-   "cards": 5,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m7",
-   "id": "10-BPRO-3",
-   "kind": "bpro",
-   "cards": 11,
-   "over64": true,
-   "offList": [
-    "bloodscent-shark: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "m7",
-   "id": "10-BPRO-4",
-   "kind": "bpro",
-   "cards": 7,
-   "over64": true,
-   "offList": [
-    "bloodscent-shark: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
    ]
   },
   {
@@ -7953,137 +7855,6 @@
    ]
   },
   {
-   "map": "mh",
-   "id": "12-BPRO-1",
-   "kind": "bpro",
-   "cards": 5,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mh",
-   "id": "12-BPRO-2",
-   "kind": "bpro",
-   "cards": 7,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mh",
-   "id": "12-BPRO-3",
-   "kind": "bpro",
-   "cards": 8,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mh",
-   "id": "12-BPRO-4",
-   "kind": "bpro",
-   "cards": 7,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mr",
-   "id": "13-BPRO-1",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mr",
-   "id": "13-BPRO-2",
-   "kind": "bpro",
-   "cards": 8,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "mr",
-   "id": "13-BPRO-3",
-   "kind": "bpro",
-   "cards": 9,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m5",
-   "id": "14-BPRO-1",
-   "kind": "bpro",
-   "cards": 8,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m5",
-   "id": "14-BPRO-2",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m5",
-   "id": "14-BPRO-3",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "m5",
-   "id": "14-BPRO-4",
-   "kind": "bpro",
-   "cards": 10,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "my",
-   "id": "14-A-BPRO-1",
-   "kind": "bpro",
-   "cards": 8,
-   "over64": true,
-   "offList": [
-    "old-growth-tortoise: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "siege-rhino: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "ml",
-   "id": "15-BPRO-1",
-   "kind": "bpro",
-   "cards": 9,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "ml",
-   "id": "15-BPRO-2",
-   "kind": "bpro",
-   "cards": 11,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "ml",
-   "id": "15-BPRO-3",
-   "kind": "bpro",
-   "cards": 9,
-   "over64": true,
-   "offList": []
-  },
-  {
-   "map": "ml",
-   "id": "15-BPRO-4",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": true,
-   "offList": []
-  },
-  {
    "map": "m6",
    "id": "17-BPRO-1",
    "kind": "bpro",
@@ -8142,39 +7913,6 @@
    "cards": 10,
    "over64": true,
    "offList": []
-  },
-  {
-   "map": "mpd",
-   "id": "18-A-BPRO-1",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": true,
-   "offList": [
-    "cinder-gecko: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "trapdoor-spider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mpd",
-   "id": "18-A-BPRO-2",
-   "kind": "bpro",
-   "cards": 8,
-   "over64": true,
-   "offList": [
-    "cinder-gecko: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "trapdoor-spider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
-  },
-  {
-   "map": "mpd",
-   "id": "18-A-BPRO-3",
-   "kind": "bpro",
-   "cards": 8,
-   "over64": true,
-   "offList": [
-    "cinder-gecko: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
-    "trapdoor-spider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
-   ]
   },
   {
    "map": "m3",
@@ -8282,54 +8020,6 @@
    ]
   },
   {
-   "map": "m1",
-   "id": "0-BPRO-1",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": false,
-   "offList": []
-  },
-  {
-   "map": "m1",
-   "id": "0-BPRO-2",
-   "kind": "bpro",
-   "cards": 5,
-   "over64": false,
-   "offList": []
-  },
-  {
-   "map": "mw",
-   "id": "5-BPRO-1",
-   "kind": "bpro",
-   "cards": 5,
-   "over64": false,
-   "offList": []
-  },
-  {
-   "map": "mw",
-   "id": "5-BPRO-2",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": false,
-   "offList": []
-  },
-  {
-   "map": "mw",
-   "id": "5-BPRO-3",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": false,
-   "offList": []
-  },
-  {
-   "map": "mw",
-   "id": "5-BPRO-4",
-   "kind": "bpro",
-   "cards": 6,
-   "over64": false,
-   "offList": []
-  },
-  {
    "map": "mt",
    "id": "16-BPRO-1",
    "kind": "bpro",
@@ -8354,7 +8044,47 @@
    "offList": []
   },
   {
-   "map": "mb",
+   "map": "m1",
+   "id": "0-BPRO-1",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-3",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mq",
    "id": "2-BPRO-1",
    "kind": "bpro",
    "cards": 6,
@@ -8362,7 +8092,7 @@
    "offList": []
   },
   {
-   "map": "mb",
+   "map": "mq",
    "id": "2-BPRO-2",
    "kind": "bpro",
    "cards": 6,
@@ -8370,7 +8100,7 @@
    "offList": []
   },
   {
-   "map": "mb",
+   "map": "mq",
    "id": "2-BPRO-3",
    "kind": "bpro",
    "cards": 6,
@@ -8379,14 +8109,126 @@
   },
   {
    "map": "mb",
-   "id": "2-BPRO-4",
+   "id": "3-BPRO-1",
    "kind": "bpro",
    "cards": 6,
    "over64": false,
    "offList": []
   },
   {
-   "map": "m8",
+   "map": "mb",
+   "id": "3-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mb",
+   "id": "3-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mb",
+   "id": "3-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-3",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-4",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mp",
+   "id": "4-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mp",
+   "id": "4-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mp",
+   "id": "4-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mw",
    "id": "6-BPRO-1",
    "kind": "bpro",
    "cards": 6,
@@ -8394,7 +8236,7 @@
    "offList": []
   },
   {
-   "map": "m8",
+   "map": "mw",
    "id": "6-BPRO-2",
    "kind": "bpro",
    "cards": 6,
@@ -8402,7 +8244,7 @@
    "offList": []
   },
   {
-   "map": "m8",
+   "map": "mw",
    "id": "6-BPRO-3",
    "kind": "bpro",
    "cards": 6,
@@ -8410,15 +8252,39 @@
    "offList": []
   },
   {
-   "map": "m8",
+   "map": "mw",
    "id": "6-BPRO-4",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ms",
+   "id": "5-A-BPRO-1",
    "kind": "bpro",
    "cards": 6,
    "over64": false,
    "offList": []
   },
   {
-   "map": "mu",
+   "map": "ms",
+   "id": "5-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ms",
+   "id": "5-A-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m8",
    "id": "7-BPRO-1",
    "kind": "bpro",
    "cards": 6,
@@ -8426,7 +8292,7 @@
    "offList": []
   },
   {
-   "map": "mu",
+   "map": "m8",
    "id": "7-BPRO-2",
    "kind": "bpro",
    "cards": 6,
@@ -8434,7 +8300,7 @@
    "offList": []
   },
   {
-   "map": "mu",
+   "map": "m8",
    "id": "7-BPRO-3",
    "kind": "bpro",
    "cards": 6,
@@ -8442,7 +8308,15 @@
    "offList": []
   },
   {
-   "map": "m4",
+   "map": "m8",
+   "id": "7-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mu",
    "id": "8-BPRO-1",
    "kind": "bpro",
    "cards": 6,
@@ -8450,7 +8324,7 @@
    "offList": []
   },
   {
-   "map": "m4",
+   "map": "mu",
    "id": "8-BPRO-2",
    "kind": "bpro",
    "cards": 6,
@@ -8458,7 +8332,7 @@
    "offList": []
   },
   {
-   "map": "m4",
+   "map": "mu",
    "id": "8-BPRO-3",
    "kind": "bpro",
    "cards": 6,
@@ -8466,7 +8340,7 @@
    "offList": []
   },
   {
-   "map": "m4",
+   "map": "mu",
    "id": "8-BPRO-4",
    "kind": "bpro",
    "cards": 6,
@@ -8474,7 +8348,23 @@
    "offList": []
   },
   {
-   "map": "mk",
+   "map": "mz",
+   "id": "7-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mz",
+   "id": "7-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m4",
    "id": "9-BPRO-1",
    "kind": "bpro",
    "cards": 6,
@@ -8482,7 +8372,7 @@
    "offList": []
   },
   {
-   "map": "mk",
+   "map": "m4",
    "id": "9-BPRO-2",
    "kind": "bpro",
    "cards": 6,
@@ -8490,7 +8380,7 @@
    "offList": []
   },
   {
-   "map": "mk",
+   "map": "m4",
    "id": "9-BPRO-3",
    "kind": "bpro",
    "cards": 6,
@@ -8498,7 +8388,7 @@
    "offList": []
   },
   {
-   "map": "mk",
+   "map": "m4",
    "id": "9-BPRO-4",
    "kind": "bpro",
    "cards": 6,
@@ -8506,7 +8396,215 @@
    "offList": []
   },
   {
-   "map": "md",
+   "map": "mh",
+   "id": "10-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mh",
+   "id": "10-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mh",
+   "id": "10-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mh",
+   "id": "10-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m2",
+   "id": "14-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m2",
+   "id": "14-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m2",
+   "id": "14-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ml",
+   "id": "16-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ml",
+   "id": "16-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ml",
+   "id": "16-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "my",
    "id": "18-BPRO-1",
    "kind": "bpro",
    "cards": 6,
@@ -8514,7 +8612,7 @@
    "offList": []
   },
   {
-   "map": "md",
+   "map": "my",
    "id": "18-BPRO-2",
    "kind": "bpro",
    "cards": 6,
@@ -8523,9 +8621,57 @@
   },
   {
    "map": "md",
-   "id": "18-BPRO-3",
+   "id": "19-BPRO-1",
    "kind": "bpro",
    "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "md",
+   "id": "19-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "md",
+   "id": "19-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "md",
+   "id": "19-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mpd",
+   "id": "20-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mpd",
+   "id": "20-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mpd",
+   "id": "20-BPRO-3",
+   "kind": "bpro",
+   "cards": 5,
    "over64": false,
    "offList": []
   }

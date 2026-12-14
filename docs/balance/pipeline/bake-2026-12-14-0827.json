@@ -1,0 +1,352 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "bake",
+ "status": "ok",
+ "started": "2026-12-14T00:27:02.803Z",
+ "finished": "2026-12-14T00:27:04.621Z",
+ "durationSec": 1.8,
+ "args": [
+  "--no-bpro",
+  "--wait"
+ ],
+ "head": "19caaf4f5",
+ "inputs": {},
+ "counts": {
+  "fields re-baked": 34,
+  "leaders re-baked": 19
+ },
+ "changed": [
+  {
+   "id": "m1",
+   "field": "field",
+   "old": "misty, phase off",
+   "new": "field rain, misty, phase off"
+  },
+  {
+   "id": "mf",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, undergrowth, woods, terrain Old ",
+   "new": "aiGuardLethal, phase cycle, twilight, woods, terrain Old Woo"
+  },
+  {
+   "id": "mq",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, thunderstorm, terrain Open Meado",
+   "new": "aiGuardLethal, cloudy, phase cycle, terrain Open Meadow T1"
+  },
+  {
+   "id": "mg",
+   "field": "field",
+   "old": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T2 (A",
+   "new": "aiGuardLethal, dark dark, phase off, tide, tideAs coveTide, "
+  },
+  {
+   "id": "mp",
+   "field": "field",
+   "old": "aiGuardLethal, field rain, phase cycle, tide, wet, terrain R",
+   "new": "aiGuardLethal, field fog, permaTide, permaTideAs stillWater,"
+  },
+  {
+   "id": "mc",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, wind windy, windfall, terrain Hi",
+   "new": "aiGuardLethal, field fog, phase cycle, wind windy, windfall,"
+  },
+  {
+   "id": "ms",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, swampFever 25, tide, terrain Suc",
+   "new": "aiGuardLethal, phase cycle, swampFever 25, tide, tideAs risi"
+  },
+  {
+   "id": "m8",
+   "field": "field",
+   "old": "aiGuardLethal, phase night, terrain Sucking Mire T2 (Poison ",
+   "new": "aiGuardLethal, phase night, swampFever 50, terrain Sucking M"
+  },
+  {
+   "id": "mu",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, sporeCloud, woods, terrain Old W",
+   "new": "aiGuardLethal, phase night, woods, terrain Old Woods T1"
+  },
+  {
+   "id": "mz",
+   "field": "field",
+   "old": "aiGuardLethal, dark dark, phase off, sporeCloud, woods, terr",
+   "new": "aiGuardLethal, dark dark, phase off, sporeCloud, sporeCloudA"
+  },
+  {
+   "id": "7-A-BPRO-2",
+   "field": "leader",
+   "old": "bombardier-beetle",
+   "new": "planarian-splitter"
+  },
+  {
+   "id": "m4",
+   "field": "field",
+   "old": "aiGuardLethal, dark dark, landslide, phase off, terrain Deep",
+   "new": "aiGuardLethal, dark dark, landslideAs caveIn, phase off, ter"
+  },
+  {
+   "id": "mn",
+   "field": "field",
+   "old": "aiGuardLethal, mirage, phase off, terrain Deep Dark T1",
+   "new": "aiGuardLethal, mirage, mirageAs reflections, phase off, terr"
+  },
+  {
+   "id": "mr",
+   "field": "field",
+   "old": "aiGuardLethal, canopy, phase cycle, woods, terrain Old Woods",
+   "new": "aiGuardLethal, field fog, phase cycle, undergrowth, undergro"
+  },
+  {
+   "id": "mk",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, saltMap, tangledRoots, tide, wet",
+   "new": "aiGuardLethal, phase cycle, saltMap, tangledRoots, tangledRo"
+  },
+  {
+   "id": "m2",
+   "field": "field",
+   "old": "aiGuardLethal, permaTide, phase cycle, rapids, wet, terrain ",
+   "new": "aiGuardLethal, permaTide, permaTideAs seaSurge, phase off, r"
+  },
+  {
+   "id": "m7",
+   "field": "field",
+   "old": "aiGuardLethal, awash, phase cycle, saltMap, tide, wet, terra",
+   "new": "aiGuardLethal, awash, phase cycle, saltMap, wet, terrain Cor"
+  },
+  {
+   "id": "ml",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, tallGrass, undergrowth, terrain ",
+   "new": "aiGuardLethal, phase cycle, undergrowth, undergrowthAs prair"
+  },
+  {
+   "id": "m5",
+   "field": "field",
+   "old": "aiGuardLethal, firstBlood 1, phase cycle, weatherMap, terrai",
+   "new": "aiGuardLethal, field heatwave, phase cycle, thunderstorm 1, "
+  },
+  {
+   "id": "my",
+   "field": "field",
+   "old": "aiGuardLethal, canopy, field rain, phase cycle, woods, terra",
+   "new": "aiGuardLethal, field rain, phase cycle, undergrowth, woods, "
+  },
+  {
+   "id": "md",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, quicksand, sandstorm, weatherMap",
+   "new": "aiGuardLethal, field heatwave, heatLevel 1, phase cycle, san"
+  },
+  {
+   "id": "mpd",
+   "field": "field",
+   "old": "aiGuardLethal, field heatwave, heatLevel 2, hotMap, phase cy",
+   "new": "aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cy"
+  },
+  {
+   "id": "mt",
+   "field": "field",
+   "old": "aiGuardLethal, coldMap, field frozen, phase night, terrain F",
+   "new": "aiGuardLethal, coldMap, field frozen, haunted, hauntedAs wol"
+  },
+  {
+   "id": "21-BPRO-2",
+   "field": "leader",
+   "old": "upside-down-bat",
+   "new": "mountain-hare"
+  },
+  {
+   "id": "mv",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, thunderstorm, wind gale, windfal",
+   "new": "aiGuardLethal, icefall 25, phase cycle, thunderstorm 1, wind"
+  },
+  {
+   "id": "m21",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, terrain High Crags T2 (Siege 1)",
+   "new": "aiGuardLethal, phase day, terrain High Crags T2 (Siege 1)"
+  },
+  {
+   "id": "38-BPRO-3",
+   "field": "leader",
+   "old": "eyrie-warden",
+   "new": "alpine-marmot"
+  },
+  {
+   "id": "m3",
+   "field": "field",
+   "old": "aiGuardLethal, field heatwave, heatLevel 1, hotMap, phase cy",
+   "new": "aiGuardLethal, ashy, crosswind 0.15, field heatwave, heatLev"
+  },
+  {
+   "id": "39-PRO-1",
+   "field": "leader",
+   "old": "walrus-icebreaker",
+   "new": "ibex-rockcaller"
+  },
+  {
+   "id": "m11",
+   "field": "field",
+   "old": "aiGuardLethal, ashyAfterEruption, eruption 0, hotMap, phase ",
+   "new": "aiGuardLethal, ashRain, ashyAfterEruption, crosswind 0.15, e"
+  },
+  {
+   "id": "20-B-PRO-1",
+   "field": "leader",
+   "old": "leafy-sea-dragon",
+   "new": "obsidian-scorpion"
+  },
+  {
+   "id": "20-B-PRO-3",
+   "field": "leader",
+   "old": "giant-cave-huntsman",
+   "new": "stoat-cutthroat"
+  },
+  {
+   "id": "m6",
+   "field": "field",
+   "old": "aiGuardLethal, coldMap, field frozen, freezing, frostResist ",
+   "new": "aiGuardLethal, coldMap, crosswind 0.15, field frozen, frostR"
+  },
+  {
+   "id": "mi",
+   "field": "field",
+   "old": "aiGuardLethal, coldMap, phase off, slippery 30, terrain Froz",
+   "new": "aiGuardLethal, coldMap, dark dark, field frozen, phase off, "
+  },
+  {
+   "id": "44-PRO-4",
+   "field": "leader",
+   "old": "leafy-sea-dragon",
+   "new": "wolf-spider-mother"
+  },
+  {
+   "id": "44-BPRO-4",
+   "field": "leader",
+   "old": "beluga",
+   "new": "ice-crevasse-wolf"
+  },
+  {
+   "id": "m22",
+   "field": "field",
+   "old": "aiGuardLethal, ashyAfterEruption, coldMap, eruption 0, field",
+   "new": "aiGuardLethal, ashyAfterEruption, coldMap, eruption 0, field"
+  },
+  {
+   "id": "45-BPRO-2",
+   "field": "leader",
+   "old": "ember-jackal",
+   "new": "secretary-bird-stomper"
+  },
+  {
+   "id": "m10",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, thunderstorm, wind gale, windfal",
+   "new": "aiGuardLethal, crosswind 0.15, heavyWind 0.25, phase cycle, "
+  },
+  {
+   "id": "mo",
+   "field": "field",
+   "old": "misty, phase off, tangledRoots, woods, terrain Old Woods T1",
+   "new": "aiGuardLethal, haunted, hauntedAs owlCalls, phase night, tan"
+  },
+  {
+   "id": "49-PRO-1",
+   "field": "leader",
+   "old": "-",
+   "new": "wolf-spider-mother"
+  },
+  {
+   "id": "49-PRO-2",
+   "field": "leader",
+   "old": "-",
+   "new": "strangler-vine"
+  },
+  {
+   "id": "49-PRO-3",
+   "field": "leader",
+   "old": "-",
+   "new": "bramblewood-lynx"
+  },
+  {
+   "id": "49-PRO-4",
+   "field": "leader",
+   "old": "-",
+   "new": "ent"
+  },
+  {
+   "id": "49-BPRO-1",
+   "field": "leader",
+   "old": "-",
+   "new": "quill-thorn-boar"
+  },
+  {
+   "id": "49-BPRO-2",
+   "field": "leader",
+   "old": "-",
+   "new": "strangler-vine"
+  },
+  {
+   "id": "49-BPRO-3",
+   "field": "leader",
+   "old": "-",
+   "new": "quill-thorn-boar"
+  },
+  {
+   "id": "m9",
+   "field": "field",
+   "old": "aiGuardLethal, ashy, hotMap, phase cycle, terrain Basalt Flo",
+   "new": "aiGuardLethal, field heatwave, hotMap, lavaSpout, phase cycl"
+  },
+  {
+   "id": "54-BPRO-1",
+   "field": "leader",
+   "old": "land-iguana",
+   "new": "obsidian-scorpion"
+  },
+  {
+   "id": "54-BPRO-2",
+   "field": "leader",
+   "old": "land-iguana",
+   "new": "stoat-cutthroat"
+  },
+  {
+   "id": "me",
+   "field": "field",
+   "old": "aiGuardLethal, ashyAfterEruption, eruption 2, hotMap, phase ",
+   "new": "aiGuardLethal, ashyAfterEruption, eruption 0, haunted, haunt"
+  },
+  {
+   "id": "mj",
+   "field": "field",
+   "old": "aiGuardLethal, crushingDepths, dark pitch, phase off, saltMa",
+   "new": "aiGuardLethal, crushingDepths, dark dark, highTide, phase of"
+  },
+  {
+   "id": "56-PRO-2",
+   "field": "leader",
+   "old": "coral-polyp-colony",
+   "new": "alley-cat"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "BPRO rebuild skipped (--no-bpro)"
+ ],
+ "files": [
+  "canonical/pro-skirmishes.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/bake-2026-12-14-0827.json"
+}
