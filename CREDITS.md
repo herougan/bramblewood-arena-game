@@ -52,3 +52,4 @@ STACKS2 (2026-12-11) adapted a few practices into our own skills and workflow no
 - **Lauren Tan's pstack** (cursor/plugins, read via michael-denyer/pstack-claude), MIT: adversarial review, deslop, fixing the class of a repeated correction (`.claude/skills/interrogate`, the deslop step in `ship-change`). Ideas adapted, no code copied.
 - **mattpocock/skills** (Matt Pocock), MIT: root-cause debugging and the retro (`docs/workflows/engine.md` "Debugging", `.claude/skills/retro`). Ideas adapted, no code copied.
 
+- **ast-grep** (ast-grep contributors), MIT: installed by `tools/bin/get-ast-grep.sh` (binary not committed); used by `tools/agent/funcs.py` and `callers.py`. No code copied.

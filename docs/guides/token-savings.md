@@ -81,3 +81,4 @@ Done in TOOLS1 (2026-11-11): 1, 3, 4, 5, 10. Done in the stale-numbers fix: 11. 
 10. **DONE (TOOLS1).** **Merge tool**: `tools/merge/merge_pkg.sh` treats `docs/code-map.md` and `docs/guides/arena-app-index.md` as generated: when either conflicts it reruns `python3 tools/code_map.py` after the rest is merged, instead of stopping.
 11. **DONE** (commit 863c25c2). **CLAUDE.md numbers**: `arena_app.js` is about 66k lines; the smoke tier is 1-2 minutes.
 12. **Ponytail for local sessions**: the ruleset is already in `docs/workflows/code-quality.md`. It is not in the org's plugin catalog (searched 2026-11-11); install it on a local machine only if the owner wants it.
+- AST-based commands (functions about a topic, callers by function, tests for a topic): `docs/guides/agent-tools.md` (`bash tools/bin/get-ast-grep.sh` once).
