@@ -25,7 +25,8 @@ FIGHTS = {
            '14-2': ['windy']},                         # 17-2 Hyena Chorus: heatwave; 76 -> 89.5; 67.5 -> 89 (85) (decision BALROAD1-2: the field reached it, leader kept)
     '18': {'14-A-3': ['undergrowth'],                  # 18-3: rain; 83.5 -> 69; 77 -> 65.5 (70)
            '14-A-4': ['highBranches', 'undergrowth']}, # 18-4 Drum Circle: highBranches+rain; 76.5 -> 65; 71 -> 57 (60)
-    '19': {'18-4': ['heatwave', 'quicksand']},         # 19-4: sandstorm+heatwave; 86.5 -> 74; 76.5 -> 67 (62)
+    # 19-4 (heatwave+quicksand: 76.5 -> 67 fresh, t62) not taken: its Sand Veil boon needs the Sandstorm (tests/field4 4); the only other
+    # Sandstorm pair, quicksand+sandstorm, repeats 19-3's set
 }
 
 
@@ -37,7 +38,7 @@ def main():
             assert key in m['fights'], (num, key)
             assert all(x in m['pool'] for x in ids), (num, key, ids, m['pool'])
             m['fights'][key] = ids
-    d['_meta']['balroad3'] = ('2026-12-14 (BALROAD3): fights of Maps 0, 3, 4, 7, 8, 9, 17, 18, 19 take other fields of their own map\'s pool '
+    d['_meta']['balroad3'] = ('2026-12-14 (BALROAD3): fights of Maps 0, 3, 4, 7, 8, 9, 17, 18 take other fields of their own map\'s pool '
                               'toward the road curve after the rebuilt Map reference decks (tools/balroad3_fields_2026_12_14.py); pools, field numbers and bosses unchanged.')
     open(SRC, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
     subprocess.check_call([sys.executable, os.path.join(ROOT, 'tools/field3_apply.py')])

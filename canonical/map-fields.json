@@ -2472,13 +2472,13 @@
     },
     "18-4": {
      "fields": [
-      "heatwave",
-      "quicksand"
+      "sandstorm",
+      "heatwave"
      ],
      "rules": {
+      "sandstorm": true,
       "field": "heatwave",
       "heatLevel": 1,
-      "quicksand": 2,
       "misty": false,
       "dark": false,
       "permaTide": false,

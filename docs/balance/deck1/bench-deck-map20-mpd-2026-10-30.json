@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-14T00:23:27.074Z",
- "fingerprint": "898d3a5b391d",
+ "generated": "2026-12-14T18:50:03.598Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "mpd",
   "num": 20,
@@ -13,6 +13,7 @@
   "banded-sea-krait",
   "barrel-cactus",
   "caustic-scorpion",
+  "cottonmouth-matriarch",
   "dromedary",
   "dune-jackal",
   "dune-jackal-scout",
@@ -27,7 +28,6 @@
   "hoopoe-herald",
   "horned-lizard",
   "pale-oryx",
-  "peregrine-stooper",
   "pyroclast-wyrm",
   "roadrunner-courier",
   "siege-rhino",
@@ -43,6 +43,7 @@
   "Banded Sea Krait",
   "Barrel Cactus",
   "Scorpion",
+  "Cottonmouth",
   "Dromedary",
   "Golden Jackal",
   "Dune Jackal Scout",
@@ -57,7 +58,6 @@
   "Hoopoe",
   "Horned Lizard",
   "Arabian Oryx",
-  "Peregrine Falcon",
   "Pyroclast Wyrm",
   "Greater Roadrunner",
   "Armoured Rhino",
@@ -185,15 +185,14 @@
    "need": 8
   },
   {
-   "id": "family:strike-first",
-   "label": "strike-first (skill family)",
+   "id": "family:poison",
+   "label": "poison (skill family)",
    "cards": [
-    "dune-jackal",
-    "dust-devil-kestrel",
-    "frillneck-duelist",
-    "peregrine-stooper",
-    "roadrunner-courier",
-    "siege-rhino"
+    "banded-sea-krait",
+    "caustic-scorpion",
+    "cottonmouth-matriarch",
+    "spitting-cobra",
+    "yellow-bellied-sea-snake"
    ],
    "need": 8
   },
@@ -207,217 +206,64 @@
  "searches": [
   {
    "focus": "big",
-   "steps": 7,
-   "moves": 3,
-   "games": 3000,
+   "steps": 9,
+   "moves": 5,
+   "games": 3096,
    "apartFromEarlier": null
   },
   {
    "focus": "family:ranged",
    "steps": 8,
-   "moves": 5,
-   "games": 3096,
-   "apartFromEarlier": 14
-  },
-  {
-   "focus": "family:strike-first",
-   "steps": 8,
-   "moves": 4,
-   "games": 3096,
+   "moves": 3,
+   "games": 3000,
    "apartFromEarlier": 13
   },
   {
-   "focus": "open",
-   "steps": 8,
-   "moves": 4,
-   "games": 3240,
-   "apartFromEarlier": 9
-  }
- ],
- "apart": 6,
- "seconds": 182,
- "games": 13200,
- "decks": [
-  {
-   "focus": "family:strike-first",
-   "labels": [
-    "economy (4 resource makers)",
-    "strike-first x8"
-   ],
-   "deck": {
-    "antlion-pit": 3,
-    "barrel-cactus": 2,
-    "dune-packrat": 3,
-    "dust-hyena": 4,
-    "peregrine-stooper": 4,
-    "roadrunner-courier": 4
-   },
-   "cards": [
-    {
-     "id": "dust-hyena",
-     "name": "Spotted Hyena",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "peregrine-stooper",
-     "name": "Peregrine Falcon",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "roadrunner-courier",
-     "name": "Greater Roadrunner",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "antlion-pit",
-     "name": "Antlion",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "dune-packrat",
-     "name": "Dune Packrat",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
-     "id": "barrel-cactus",
-     "name": "Barrel Cactus",
-     "copies": 2,
-     "cost": 1,
-     "rarity": "rare"
-    }
-   ],
-   "score": 0.7639,
-   "ci": [
-    0.7178,
-    0.81
-   ],
-   "avgLumber": 0.8,
-   "avgWait": 0.5,
-   "curve": {
-    "0": 4,
-    "1": 16
-   },
-   "resourceMakers": 4,
-   "families": [
-    {
-     "f": "strike-first",
-     "n": 8
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:18-A-1",
-     "label": "vs 18-A-1 skirmish's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-2",
-     "label": "vs 18-A-2 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-3",
-     "label": "vs 18-A-3 skirmish's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-4",
-     "label": "vs 18-A-4 skirmish's deck",
-     "p": 0.625,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-5",
-     "label": "vs 18-A-5 skirmish's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-6",
-     "label": "vs 18-A-6 skirmish's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-7",
-     "label": "vs 18-A-7 skirmish's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-8",
-     "label": "vs 18-A-8 elite's deck",
-     "p": 0.4583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-A-9",
-     "label": "vs 18-A-9 worldboss's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 18-A-1's field",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road20",
-     "label": "vs reference deck (Map 20) under 18-A-2's field",
-     "p": 0.5417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 18-A-3's field",
-     "p": 0.75,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 9
+   "focus": "family:poison",
+   "steps": 9,
+   "moves": 7,
+   "games": 3168,
+   "apartFromEarlier": 8
   },
   {
    "focus": "open",
+   "steps": 8,
+   "moves": 6,
+   "games": 3240,
+   "apartFromEarlier": 10
+  }
+ ],
+ "apart": 6,
+ "seconds": 212,
+ "games": 13272,
+ "decks": [
+  {
+   "focus": "family:poison",
    "labels": [
-    "economy (4 resource makers)",
-    "poison x6"
+    "poison x10"
    ],
    "deck": {
+    "banded-sea-krait": 4,
     "dune-packrat": 3,
-    "dust-hyena": 4,
-    "hoopoe-herald": 3,
-    "roadrunner-courier": 4,
+    "dust-hyena": 3,
+    "hollow-belly-rat": 4,
     "spitting-cobra": 3,
     "yellow-bellied-sea-snake": 3
    },
    "cards": [
     {
-     "id": "dust-hyena",
-     "name": "Spotted Hyena",
+     "id": "banded-sea-krait",
+     "name": "Banded Sea Krait",
      "copies": 4,
-     "cost": 0,
+     "cost": 1,
      "rarity": "uncommon"
     },
     {
-     "id": "roadrunner-courier",
-     "name": "Greater Roadrunner",
+     "id": "hollow-belly-rat",
+     "name": "Brown Rat",
      "copies": 4,
      "cost": 1,
-     "rarity": "common"
+     "rarity": "uncommon"
     },
     {
      "id": "dune-packrat",
@@ -427,11 +273,11 @@
      "rarity": "rare"
     },
     {
-     "id": "hoopoe-herald",
-     "name": "Hoopoe",
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
      "copies": 3,
      "cost": 0,
-     "rarity": "common"
+     "rarity": "uncommon"
     },
     {
      "id": "spitting-cobra",
@@ -448,22 +294,22 @@
      "rarity": "rare"
     }
    ],
-   "score": 0.7083,
+   "score": 0.7917,
    "ci": [
-    0.6625,
-    0.7542
+    0.7486,
+    0.8347
    ],
-   "avgLumber": 0.65,
-   "avgWait": 0.6,
+   "avgLumber": 0.85,
+   "avgWait": 1,
    "curve": {
-    "0": 7,
-    "1": 13
+    "0": 3,
+    "1": 17
    },
-   "resourceMakers": 4,
+   "resourceMakers": 3,
    "families": [
     {
      "f": "poison",
-     "n": 6
+     "n": 10
     }
    ],
    "perOpponent": [
@@ -476,25 +322,176 @@
     {
      "entry": "mirror|fight:18-A-2",
      "label": "vs 18-A-2 skirmish's deck",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-3",
      "label": "vs 18-A-3 skirmish's deck",
-     "p": 0.6667,
+     "p": 0.75,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-4",
      "label": "vs 18-A-4 skirmish's deck",
-     "p": 0.5833,
+     "p": 0.7917,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-5",
      "label": "vs 18-A-5 skirmish's deck",
-     "p": 1,
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-6",
+     "label": "vs 18-A-6 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-7",
+     "label": "vs 18-A-7 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-8",
+     "label": "vs 18-A-8 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-9",
+     "label": "vs 18-A-9 worldboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 18-A-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road20",
+     "label": "vs reference deck (Map 20) under 18-A-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 18-A-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "rally x6"
+   ],
+   "deck": {
+    "dune-packrat": 3,
+    "dust-hyena": 3,
+    "fennec-fox": 3,
+    "hollow-belly-rat": 4,
+    "hoopoe-herald": 3,
+    "roadrunner-courier": 4
+   },
+   "cards": [
+    {
+     "id": "hollow-belly-rat",
+     "name": "Brown Rat",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "roadrunner-courier",
+     "name": "Greater Roadrunner",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "fennec-fox",
+     "name": "Fennec Fox",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7569,
+   "ci": [
+    0.7107,
+    0.8032
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 0.5,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "rally",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:18-A-1",
+     "label": "vs 18-A-1 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-2",
+     "label": "vs 18-A-2 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-3",
+     "label": "vs 18-A-3 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-4",
+     "label": "vs 18-A-4 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-A-5",
+     "label": "vs 18-A-5 skirmish's deck",
+     "p": 0.9167,
      "n": 24
     },
     {
@@ -506,13 +503,13 @@
     {
      "entry": "mirror|fight:18-A-7",
      "label": "vs 18-A-7 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-8",
      "label": "vs 18-A-8 elite's deck",
-     "p": 0.5417,
+     "p": 0.75,
      "n": 24
     },
     {
@@ -530,13 +527,13 @@
     {
      "entry": "mirror|ref:road20",
      "label": "vs reference deck (Map 20) under 18-A-2's field",
-     "p": 0.25,
+     "p": 0.375,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 18-A-3's field",
-     "p": 0.5,
+     "p": 0.875,
      "n": 24
     }
    ],
@@ -545,16 +542,18 @@
   {
    "focus": "family:ranged",
    "labels": [
+    "big (4 copies at 2+ Lumber, average 1.2)",
     "economy (4 resource makers)",
-    "ranged x10"
+    "ranged x10",
+    "poison x6"
    ],
    "deck": {
     "dune-packrat": 3,
     "dust-hyena": 4,
     "fire-hawk": 3,
-    "horned-lizard": 4,
+    "pyroclast-wyrm": 4,
     "spitting-cobra": 3,
-    "stoat-cutthroat": 3
+    "yellow-bellied-sea-snake": 3
    },
    "cards": [
     {
@@ -565,11 +564,11 @@
      "rarity": "uncommon"
     },
     {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
+     "id": "pyroclast-wyrm",
+     "name": "Pyroclast Wyrm",
      "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
+     "cost": 3,
+     "rarity": "common"
     },
     {
      "id": "dune-packrat",
@@ -593,54 +592,59 @@
      "rarity": "rare"
     },
     {
-     "id": "stoat-cutthroat",
-     "name": "Stoat",
+     "id": "yellow-bellied-sea-snake",
+     "name": "Yellow-bellied Sea Snake",
      "copies": 3,
      "cost": 1,
      "rarity": "rare"
     }
    ],
-   "score": 0.6875,
+   "score": 0.6701,
    "ci": [
-    0.6389,
-    0.7361
+    0.6222,
+    0.7181
    ],
-   "avgLumber": 0.8,
-   "avgWait": 1.1,
+   "avgLumber": 1.2,
+   "avgWait": 1.3,
    "curve": {
     "0": 4,
-    "1": 16
+    "1": 12,
+    "3": 4
    },
    "resourceMakers": 4,
    "families": [
     {
      "f": "ranged",
      "n": 10
+    },
+    {
+     "f": "poison",
+     "n": 6
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:18-A-1",
      "label": "vs 18-A-1 skirmish's deck",
-     "p": 0.875,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-2",
      "label": "vs 18-A-2 skirmish's deck",
-     "p": 0.875,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-3",
      "label": "vs 18-A-3 skirmish's deck",
-     "p": 0.5417,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-4",
      "label": "vs 18-A-4 skirmish's deck",
-     "p": 0.7083,
+     "p": 0.625,
      "n": 24
     },
     {
@@ -652,31 +656,31 @@
     {
      "entry": "mirror|fight:18-A-6",
      "label": "vs 18-A-6 skirmish's deck",
-     "p": 0.7083,
+     "p": 0.5,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-7",
      "label": "vs 18-A-7 skirmish's deck",
-     "p": 0.8333,
+     "p": 0.7917,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-8",
      "label": "vs 18-A-8 elite's deck",
-     "p": 0.5417,
+     "p": 0.5,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-9",
      "label": "vs 18-A-9 worldboss's deck",
-     "p": 0.5833,
+     "p": 0.5,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 18-A-1's field",
-     "p": 0.8333,
+     "p": 0.9167,
      "n": 24
     },
     {
@@ -688,26 +692,25 @@
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 18-A-3's field",
-     "p": 0.5417,
+     "p": 0.75,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 10
+   "copiesApartFromOpen": 14
   },
   {
    "focus": "big",
    "labels": [
     "big (8 copies at 2+ Lumber, average 1.4)",
-    "ranged x9",
-    "strike-first x6"
+    "cleave x6"
    ],
    "deck": {
+    "caustic-scorpion": 3,
     "dune-packrat": 3,
-    "dust-devil-kestrel": 2,
     "frillneck-duelist": 4,
     "hoopoe-herald": 4,
     "pyroclast-wyrm": 4,
-    "spitting-cobra": 3
+    "stoat-cutthroat": 2
    },
    "cards": [
     {
@@ -732,6 +735,13 @@
      "rarity": "common"
     },
     {
+     "id": "caustic-scorpion",
+     "name": "Scorpion",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
      "id": "dune-packrat",
      "name": "Dune Packrat",
      "copies": 3,
@@ -739,27 +749,20 @@
      "rarity": "rare"
     },
     {
-     "id": "spitting-cobra",
-     "name": "Spitting Cobra",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
-     "id": "dust-devil-kestrel",
-     "name": "Common Kestrel",
+     "id": "stoat-cutthroat",
+     "name": "Stoat",
      "copies": 2,
      "cost": 1,
-     "rarity": "veryrare"
+     "rarity": "rare"
     }
    ],
    "score": 0.566,
    "ci": [
-    0.5133,
-    0.6187
+    0.5145,
+    0.6174
    ],
    "avgLumber": 1.4,
-   "avgWait": 1.25,
+   "avgWait": 1.15,
    "curve": {
     "0": 4,
     "1": 8,
@@ -769,11 +772,7 @@
    "resourceMakers": 0,
    "families": [
     {
-     "f": "ranged",
-     "n": 9
-    },
-    {
-     "f": "strike-first",
+     "f": "cleave",
      "n": 6
     }
    ],
@@ -781,31 +780,31 @@
     {
      "entry": "mirror|fight:18-A-1",
      "label": "vs 18-A-1 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-2",
      "label": "vs 18-A-2 skirmish's deck",
-     "p": 0.75,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-3",
      "label": "vs 18-A-3 skirmish's deck",
-     "p": 0.7083,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-4",
      "label": "vs 18-A-4 skirmish's deck",
-     "p": 0.5417,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-5",
      "label": "vs 18-A-5 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.9167,
      "n": 24
     },
     {
@@ -817,42 +816,42 @@
     {
      "entry": "mirror|fight:18-A-7",
      "label": "vs 18-A-7 skirmish's deck",
-     "p": 0.5417,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-8",
      "label": "vs 18-A-8 elite's deck",
-     "p": 0.4167,
+     "p": 0.3333,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-A-9",
      "label": "vs 18-A-9 worldboss's deck",
-     "p": 0.5833,
+     "p": 0.375,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 18-A-1's field",
-     "p": 0.5833,
+     "p": 0.4167,
      "n": 24
     },
     {
      "entry": "mirror|ref:road20",
      "label": "vs reference deck (Map 20) under 18-A-2's field",
-     "p": 0.1667,
+     "p": 0.2083,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 18-A-3's field",
-     "p": 0.25,
+     "p": 0.5,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 11
+   "copiesApartFromOpen": 14
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map mpd --pool antlion-pit,banded-sea-krait,barrel-cactus,caustic-scorpion,dromedary,dune-jackal,dune-jackal-scout,dune-packrat,dust-devil-kestrel,dust-hyena,fennec-fox,field-vole,fire-hawk,frillneck-duelist,hollow-belly-rat,hoopoe-herald,horned-lizard,pale-oryx,peregrine-stooper,pyroclast-wyrm,roadrunner-courier,siege-rhino,skull-vulture,spitting-cobra,stoat-cutthroat,talon-archer,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,family:ranged,family:strike-first,open --anchor antlion-pit,barrel-cactus,caustic-scorpion,dromedary,dune-jackal,dune-jackal-scout,dune-packrat,dust-devil-kestrel,fennec-fox,fire-hawk,hollow-belly-rat,horned-lizard,pale-oryx,pyroclast-wyrm,roadrunner-courier,spitting-cobra --anchor-min 10 --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map mpd --pool antlion-pit,banded-sea-krait,barrel-cactus,caustic-scorpion,cottonmouth-matriarch,dromedary,dune-jackal,dune-jackal-scout,dune-packrat,dust-devil-kestrel,dust-hyena,fennec-fox,field-vole,fire-hawk,frillneck-duelist,hollow-belly-rat,hoopoe-herald,horned-lizard,pale-oryx,pyroclast-wyrm,roadrunner-courier,siege-rhino,skull-vulture,spitting-cobra,stoat-cutthroat,talon-archer,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,family:ranged,family:poison,open --anchor antlion-pit,barrel-cactus,caustic-scorpion,dromedary,dune-jackal,dune-jackal-scout,dune-packrat,dust-devil-kestrel,fennec-fox,fire-hawk,hollow-belly-rat,horned-lizard,pale-oryx,pyroclast-wyrm,roadrunner-courier,spitting-cobra --anchor-min 10 --level 1 --mode map-true"
 }

@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-13T23:10:16.560Z",
- "fingerprint": "898d3a5b391d",
+ "generated": "2026-12-14T18:20:49.620Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "mq",
   "num": 2,
@@ -15,25 +15,23 @@
   "buck-brawler",
   "burrow-rabbit",
   "chipmunk-cavalry",
+  "chipmunk-forager",
   "cottontail",
   "courier-pigeon",
   "cricket-drummer",
-  "dormouse",
+  "crossed-eyes",
   "duck-paddler",
-  "field-mouse",
   "harvest-mouse",
   "hedgehog-scout",
-  "hedgerow-shrew",
   "jay-pilferer",
   "land-tiller",
   "lucky-hopper",
+  "meadow-rabbit",
   "puddle-skimmer",
   "red-backed-salamander",
   "river-carp",
-  "robin-redbreast",
   "rodent-king",
   "skylark",
-  "slow-worm",
   "springtail-hopper",
   "terrier-pup"
  ],
@@ -44,25 +42,23 @@
   "Buck Brawler",
   "Burrow Rabbit",
   "Chipmunk Cavalry",
+  "Chipmunk",
   "Cottontail",
   "Courier Pigeon",
   "Field Cricket",
-  "Dormouse",
+  "Rock Pigeon",
   "Duck Paddler",
-  "Field Mouse",
   "Harvest Mouse",
   "Hedgehog Scout",
-  "Common Shrew",
   "Eurasian Jay",
   "Land Tiller",
   "Lucky Hopper",
+  "Meadow Rabbit",
   "Pond Skater",
   "Red-backed Salamander",
   "Common Carp",
-  "Robin Redbreast",
   "Rodent King",
   "Skylark",
-  "Slow-worm",
   "Springtail",
   "Terrier Pup"
  ],
@@ -75,17 +71,15 @@
    "chipmunk-cavalry",
    "cottontail",
    "courier-pigeon",
-   "dormouse",
-   "field-mouse",
    "jay-pilferer",
    "land-tiller",
    "lucky-hopper",
    "puddle-skimmer",
    "red-backed-salamander",
-   "robin-redbreast",
    "rodent-king",
    "skylark",
-   "springtail-hopper"
+   "springtail-hopper",
+   "terrier-pup"
   ],
   "anchorMin": 10
  },
@@ -159,35 +153,33 @@
     "bee-forager",
     "bramble-sprout",
     "burrow-rabbit",
+    "chipmunk-forager",
     "cottontail",
     "courier-pigeon",
     "cricket-drummer",
-    "dormouse",
+    "crossed-eyes",
     "duck-paddler",
-    "field-mouse",
     "harvest-mouse",
     "hedgehog-scout",
-    "hedgerow-shrew",
     "land-tiller",
+    "meadow-rabbit",
     "puddle-skimmer",
     "red-backed-salamander",
     "river-carp",
-    "robin-redbreast",
     "skylark",
-    "slow-worm",
     "springtail-hopper",
     "terrier-pup"
    ],
    "need": 14
   },
   {
-   "id": "family:flying",
-   "label": "flying (skill family)",
+   "id": "family:guard",
+   "label": "guard (skill family)",
    "cards": [
-    "bee-forager",
-    "courier-pigeon",
-    "robin-redbreast",
-    "skylark"
+    "chipmunk-cavalry",
+    "lucky-hopper",
+    "rodent-king",
+    "terrier-pup"
    ],
    "need": 8
   },
@@ -202,64 +194,51 @@
   {
    "focus": "big",
    "steps": 12,
-   "moves": 5,
-   "games": 3184,
+   "moves": 6,
+   "games": 3200,
    "apartFromEarlier": null
   },
   {
    "focus": "swarm",
    "steps": 12,
-   "moves": 5,
-   "games": 3008,
-   "apartFromEarlier": 20
+   "moves": 7,
+   "games": 3152,
+   "apartFromEarlier": 13
   },
   {
-   "focus": "family:flying",
+   "focus": "family:guard",
    "steps": 12,
-   "moves": 6,
-   "games": 3248,
-   "apartFromEarlier": 16
+   "moves": 5,
+   "games": 3088,
+   "apartFromEarlier": 7
   },
   {
    "focus": "open",
-   "steps": 11,
-   "moves": 8,
-   "games": 3008,
-   "apartFromEarlier": 13
+   "steps": 12,
+   "moves": 7,
+   "games": 3184,
+   "apartFromEarlier": 9
   }
  ],
  "apart": 6,
- "seconds": 256,
- "games": 12960,
+ "seconds": 243,
+ "games": 13136,
  "decks": [
   {
-   "focus": "open",
+   "focus": "swarm",
    "labels": [
-    "swarm (17 copies at 0 Lumber)"
+    "swarm (17 copies at 0 Lumber)",
+    "strike-first x8"
    ],
    "deck": {
-    "dormouse": 3,
-    "hedgerow-shrew": 4,
+    "bee-forager": 1,
     "jay-pilferer": 3,
-    "land-tiller": 4,
     "puddle-skimmer": 4,
-    "red-backed-salamander": 2
+    "river-carp": 4,
+    "skylark": 4,
+    "springtail-hopper": 4
    },
    "cards": [
-    {
-     "id": "hedgerow-shrew",
-     "name": "Common Shrew",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "land-tiller",
-     "name": "Land Tiller",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
     {
      "id": "puddle-skimmer",
      "name": "Pond Skater",
@@ -268,9 +247,23 @@
      "rarity": "uncommon"
     },
     {
-     "id": "dormouse",
-     "name": "Dormouse",
-     "copies": 3,
+     "id": "river-carp",
+     "name": "Common Carp",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "skylark",
+     "name": "Skylark",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "springtail-hopper",
+     "name": "Springtail",
+     "copies": 4,
      "cost": 0,
      "rarity": "common"
     },
@@ -282,311 +275,66 @@
      "rarity": "common"
     },
     {
-     "id": "red-backed-salamander",
-     "name": "Red-backed Salamander",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.6719,
-   "ci": [
-    0.6212,
-    0.7226
-   ],
-   "avgLumber": 0.15,
-   "avgWait": 0.3,
-   "curve": {
-    "0": 17,
-    "1": 3
-   },
-   "resourceMakers": 0,
-   "families": [],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:1-A-1",
-     "label": "vs 1-A-1 skirmish's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-2",
-     "label": "vs 1-A-2 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-3",
-     "label": "vs 1-A-3 skirmish's deck",
-     "p": 0.5833,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-4",
-     "label": "vs 1-A-4 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-5",
-     "label": "vs 1-A-5 elite's deck",
-     "p": 0.6667,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 1-A-1's field",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road2",
-     "label": "vs reference deck (Map 2) under 1-A-2's field",
-     "p": 0.2917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 1-A-3's field",
-     "p": 0.125,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 0
-  },
-  {
-   "focus": "swarm",
-   "labels": [
-    "swarm (17 copies at 0 Lumber)"
-   ],
-   "deck": {
-    "burrow-rabbit": 4,
-    "cricket-drummer": 2,
-    "hedgerow-shrew": 3,
-    "puddle-skimmer": 4,
-    "rodent-king": 3,
-    "springtail-hopper": 4
-   },
-   "cards": [
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "puddle-skimmer",
-     "name": "Pond Skater",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "springtail-hopper",
-     "name": "Springtail",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "hedgerow-shrew",
-     "name": "Common Shrew",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "rodent-king",
-     "name": "Rodent King",
-     "copies": 3,
-     "cost": 2,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Field Cricket",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.651,
-   "ci": [
-    0.591,
-    0.7111
-   ],
-   "avgLumber": 0.3,
-   "avgWait": 0.7,
-   "curve": {
-    "0": 17,
-    "2": 3
-   },
-   "resourceMakers": 0,
-   "families": [],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:1-A-1",
-     "label": "vs 1-A-1 skirmish's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-2",
-     "label": "vs 1-A-2 skirmish's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-3",
-     "label": "vs 1-A-3 skirmish's deck",
-     "p": 0.5833,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-4",
-     "label": "vs 1-A-4 skirmish's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:1-A-5",
-     "label": "vs 1-A-5 elite's deck",
-     "p": 0.5833,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 1-A-1's field",
-     "p": 0.75,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road2",
-     "label": "vs reference deck (Map 2) under 1-A-2's field",
-     "p": 0.3333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 1-A-3's field",
-     "p": 0.3333,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 13
-  },
-  {
-   "focus": "big",
-   "labels": [
-    "big (8 copies at 1+ Lumber, average 0.4)",
-    "guard x11"
-   ],
-   "deck": {
-    "chipmunk-cavalry": 4,
-    "dormouse": 4,
-    "field-mouse": 4,
-    "harvest-mouse": 1,
-    "lucky-hopper": 4,
-    "terrier-pup": 3
-   },
-   "cards": [
-    {
-     "id": "chipmunk-cavalry",
-     "name": "Chipmunk Cavalry",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "dormouse",
-     "name": "Dormouse",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "field-mouse",
-     "name": "Field Mouse",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "lucky-hopper",
-     "name": "Lucky Hopper",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "terrier-pup",
-     "name": "Terrier Pup",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "harvest-mouse",
-     "name": "Harvest Mouse",
+     "id": "bee-forager",
+     "name": "Bee Forager",
      "copies": 1,
      "cost": 0,
      "rarity": "starter"
     }
    ],
-   "score": 0.625,
+   "score": 0.7083,
    "ci": [
-    0.5672,
-    0.6828
+    0.6603,
+    0.7564
    ],
-   "avgLumber": 0.4,
-   "avgWait": 0,
+   "avgLumber": 0.15,
+   "avgWait": 0.6,
    "curve": {
-    "0": 12,
-    "1": 8
+    "0": 17,
+    "1": 3
    },
    "resourceMakers": 0,
    "families": [
     {
-     "f": "guard",
-     "n": 11
+     "f": "strike-first",
+     "n": 8
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:1-A-1",
      "label": "vs 1-A-1 skirmish's deck",
-     "p": 0.75,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-2",
      "label": "vs 1-A-2 skirmish's deck",
-     "p": 0.9583,
+     "p": 1,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-3",
      "label": "vs 1-A-3 skirmish's deck",
-     "p": 0.4583,
+     "p": 0.75,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-4",
      "label": "vs 1-A-4 skirmish's deck",
-     "p": 0.8333,
+     "p": 1,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-5",
      "label": "vs 1-A-5 elite's deck",
-     "p": 0.6667,
+     "p": 0.625,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 1-A-1's field",
-     "p": 0.8333,
+     "p": 0.875,
      "n": 24
     },
     {
@@ -598,41 +346,27 @@
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 1-A-3's field",
-     "p": 0.3333,
+     "p": 0.2917,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 17
+   "copiesApartFromOpen": 9
   },
   {
-   "focus": "family:flying",
+   "focus": "open",
    "labels": [
-    "swarm (20 copies at 0 Lumber)",
-    "flying x8"
+    "swarm (14 copies at 0 Lumber)",
+    "strike-first x8"
    ],
    "deck": {
-    "bee-forager": 4,
-    "cottontail": 4,
-    "hedgehog-scout": 2,
+    "harvest-mouse": 3,
+    "jay-pilferer": 3,
+    "land-tiller": 3,
+    "lucky-hopper": 3,
     "puddle-skimmer": 4,
-    "skylark": 4,
-    "terrier-pup": 2
+    "skylark": 4
    },
    "cards": [
-    {
-     "id": "bee-forager",
-     "name": "Bee Forager",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "cottontail",
-     "name": "Cottontail",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
     {
      "id": "puddle-skimmer",
      "name": "Pond Skater",
@@ -648,34 +382,49 @@
      "rarity": "common"
     },
     {
-     "id": "hedgehog-scout",
-     "name": "Hedgehog Scout",
-     "copies": 2,
+     "id": "harvest-mouse",
+     "name": "Harvest Mouse",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "jay-pilferer",
+     "name": "Eurasian Jay",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "land-tiller",
+     "name": "Land Tiller",
+     "copies": 3,
      "cost": 0,
      "rarity": "common"
     },
     {
-     "id": "terrier-pup",
-     "name": "Terrier Pup",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "common"
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
     }
    ],
-   "score": 0.5104,
+   "score": 0.6719,
    "ci": [
-    0.4558,
-    0.5651
+    0.6162,
+    0.7276
    ],
-   "avgLumber": 0,
+   "avgLumber": 0.3,
    "avgWait": 0.4,
    "curve": {
-    "0": 20
+    "0": 14,
+    "1": 6
    },
    "resourceMakers": 0,
    "families": [
     {
-     "f": "flying",
+     "f": "strike-first",
      "n": 8
     }
    ],
@@ -683,54 +432,304 @@
     {
      "entry": "mirror|fight:1-A-1",
      "label": "vs 1-A-1 skirmish's deck",
-     "p": 0.5417,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-2",
      "label": "vs 1-A-2 skirmish's deck",
-     "p": 0.9583,
+     "p": 1,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-3",
      "label": "vs 1-A-3 skirmish's deck",
-     "p": 0.25,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-4",
      "label": "vs 1-A-4 skirmish's deck",
-     "p": 0.8333,
+     "p": 0.9167,
      "n": 24
     },
     {
      "entry": "mirror|fight:1-A-5",
      "label": "vs 1-A-5 elite's deck",
-     "p": 0.75,
+     "p": 0.5833,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 1-A-1's field",
-     "p": 0.5833,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|ref:road2",
      "label": "vs reference deck (Map 2) under 1-A-2's field",
-     "p": 0.125,
+     "p": 0.375,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 1-A-3's field",
-     "p": 0.0417,
+     "p": 0.25,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 16
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.4)"
+   ],
+   "deck": {
+    "chipmunk-forager": 3,
+    "duck-paddler": 2,
+    "jay-pilferer": 4,
+    "lucky-hopper": 4,
+    "red-backed-salamander": 3,
+    "skylark": 4
+   },
+   "cards": [
+    {
+     "id": "jay-pilferer",
+     "name": "Eurasian Jay",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "skylark",
+     "name": "Skylark",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "chipmunk-forager",
+     "name": "Chipmunk",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "red-backed-salamander",
+     "name": "Red-backed Salamander",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "duck-paddler",
+     "name": "Duck Paddler",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "starter"
+    }
+   ],
+   "score": 0.6354,
+   "ci": [
+    0.5757,
+    0.6951
+   ],
+   "avgLumber": 0.4,
+   "avgWait": 0.45,
+   "curve": {
+    "0": 12,
+    "1": 8
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:1-A-1",
+     "label": "vs 1-A-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-2",
+     "label": "vs 1-A-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-3",
+     "label": "vs 1-A-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-4",
+     "label": "vs 1-A-4 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-5",
+     "label": "vs 1-A-5 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 1-A-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road2",
+     "label": "vs reference deck (Map 2) under 1-A-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 1-A-3's field",
+     "p": 0.3333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "family:guard",
+   "labels": [
+    "swarm (16 copies at 0 Lumber)",
+    "guard x8"
+   ],
+   "deck": {
+    "chipmunk-forager": 3,
+    "cricket-drummer": 2,
+    "lucky-hopper": 4,
+    "red-backed-salamander": 4,
+    "skylark": 3,
+    "terrier-pup": 4
+   },
+   "cards": [
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "red-backed-salamander",
+     "name": "Red-backed Salamander",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "terrier-pup",
+     "name": "Terrier Pup",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "chipmunk-forager",
+     "name": "Chipmunk",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "skylark",
+     "name": "Skylark",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "cricket-drummer",
+     "name": "Field Cricket",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.6146,
+   "ci": [
+    0.5534,
+    0.6758
+   ],
+   "avgLumber": 0.2,
+   "avgWait": 0.35,
+   "curve": {
+    "0": 16,
+    "1": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "guard",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:1-A-1",
+     "label": "vs 1-A-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-2",
+     "label": "vs 1-A-2 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-3",
+     "label": "vs 1-A-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-4",
+     "label": "vs 1-A-4 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:1-A-5",
+     "label": "vs 1-A-5 elite's deck",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 1-A-1's field",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road2",
+     "label": "vs reference deck (Map 2) under 1-A-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 1-A-3's field",
+     "p": 0.4167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,cottontail,courier-pigeon,cricket-drummer,dormouse,duck-paddler,field-mouse,harvest-mouse,hedgehog-scout,hedgerow-shrew,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,river-carp,robin-redbreast,rodent-king,skylark,slow-worm,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:flying,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,dormouse,field-mouse,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,robin-redbreast,rodent-king,skylark,springtail-hopper --anchor-min 10 --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map mq --pool acorn-chipmunk,bee-forager,bramble-sprout,buck-brawler,burrow-rabbit,chipmunk-cavalry,chipmunk-forager,cottontail,courier-pigeon,cricket-drummer,crossed-eyes,duck-paddler,harvest-mouse,hedgehog-scout,jay-pilferer,land-tiller,lucky-hopper,meadow-rabbit,puddle-skimmer,red-backed-salamander,river-carp,rodent-king,skylark,springtail-hopper,terrier-pup --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor buck-brawler,chipmunk-cavalry,cottontail,courier-pigeon,jay-pilferer,land-tiller,lucky-hopper,puddle-skimmer,red-backed-salamander,rodent-king,skylark,springtail-hopper,terrier-pup --anchor-min 10 --level 1 --mode map-true"
 }

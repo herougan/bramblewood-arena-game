@@ -1,0 +1,236 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2026-12-14T18:50:43.943Z",
+ "map": {
+  "id": "mtg",
+  "num": 11,
+  "name": "Windfall Orchard"
+ },
+ "level": 1,
+ "pool": [
+  "antler-skirmisher",
+  "bee-forager",
+  "bee-sentry",
+  "buck-brawler",
+  "common-wasp",
+  "cottontail",
+  "dormouse",
+  "fawn-scout",
+  "fruit-bat",
+  "hedgerow-shrew",
+  "jackrabbit-sprinter",
+  "lucky-hopper",
+  "roe-deer",
+  "seed-cache-squirrel",
+  "stag-knight",
+  "swamp-rabbit",
+  "talon-archer"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mtg",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:25-1",
+   "label": "vs 25-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:25-2",
+   "label": "vs 25-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:25-3",
+   "label": "vs 25-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:25-4",
+   "label": "vs 25-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:25-5",
+   "label": "vs 25-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:25-6",
+   "label": "vs 25-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:25-7",
+   "label": "vs 25-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 25-1's field"
+  },
+  {
+   "key": "mirror|ref:road11",
+   "label": "vs reference deck (Map 11) under 25-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 25-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 3,
+ "games": 2100,
+ "seconds": 38,
+ "weak": [
+  {
+   "deck": {
+    "buck-brawler": 4,
+    "hedgerow-shrew": 3,
+    "jackrabbit-sprinter": 4,
+    "roe-deer": 3,
+    "seed-cache-squirrel": 2,
+    "stag-knight": 4
+   },
+   "score": 0.125,
+   "ci": [
+    0.0886,
+    0.1614
+   ],
+   "vsRef": 0.1944,
+   "refWins": 0.8056,
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 1.3)",
+    "strike-first x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:25-1",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-2",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-3",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-4",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-5",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-6",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-7",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road11",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.5833,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "bee-sentry": 1,
+    "buck-brawler": 4,
+    "hedgerow-shrew": 3,
+    "jackrabbit-sprinter": 4,
+    "roe-deer": 4,
+    "swamp-rabbit": 4
+   },
+   "score": 0.2667,
+   "ci": [
+    0.2188,
+    0.3145
+   ],
+   "vsRef": 0.3056,
+   "refWins": 0.6944,
+   "labels": [
+    "big (12 copies at 1+ Lumber, average 0.8)",
+    "strike-first x8"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:25-1",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-2",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-3",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-4",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-5",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-6",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-7",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road11",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.7917,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": null
+}

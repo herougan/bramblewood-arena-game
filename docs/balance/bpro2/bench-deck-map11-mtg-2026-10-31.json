@@ -1,0 +1,754 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2026-12-14T18:46:29.714Z",
+ "fingerprint": "546803da2dea",
+ "map": {
+  "id": "mtg",
+  "num": 11,
+  "name": "Windfall Orchard"
+ },
+ "level": 1,
+ "pool": [
+  "antler-skirmisher",
+  "bee-forager",
+  "bee-sentry",
+  "buck-brawler",
+  "common-wasp",
+  "cottontail",
+  "dormouse",
+  "fawn-scout",
+  "fruit-bat",
+  "hedgerow-shrew",
+  "jackrabbit-sprinter",
+  "lucky-hopper",
+  "roe-deer",
+  "seed-cache-squirrel",
+  "stag-knight",
+  "swamp-rabbit",
+  "talon-archer"
+ ],
+ "poolNames": [
+  "Antler Skirmisher",
+  "Bee Forager",
+  "Bee Sentry",
+  "Buck Brawler",
+  "Common Wasp",
+  "Cottontail",
+  "Dormouse",
+  "White-tailed Deer",
+  "Fruit Bat",
+  "Common Shrew",
+  "Jackrabbit Sprinter",
+  "Lucky Hopper",
+  "Roe Deer",
+  "Grey Squirrel",
+  "Stag Champion",
+  "Swamp Rabbit",
+  "Red-tailed Hawk"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:25-1",
+   "label": "vs 25-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:25-2",
+   "label": "vs 25-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:25-3",
+   "label": "vs 25-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:25-4",
+   "label": "vs 25-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:25-5",
+   "label": "vs 25-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:25-6",
+   "label": "vs 25-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:25-7",
+   "label": "vs 25-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 25-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road11",
+   "label": "vs reference deck (Map 11) under 25-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 25-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "antler-skirmisher",
+    "buck-brawler",
+    "jackrabbit-sprinter",
+    "lucky-hopper",
+    "roe-deer",
+    "seed-cache-squirrel",
+    "stag-knight",
+    "talon-archer"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "bee-forager",
+    "bee-sentry",
+    "common-wasp",
+    "cottontail",
+    "dormouse",
+    "fawn-scout",
+    "fruit-bat",
+    "hedgerow-shrew",
+    "swamp-rabbit"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:flying",
+   "label": "flying (skill family)",
+   "cards": [
+    "bee-forager",
+    "bee-sentry",
+    "talon-archer"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 0,
+   "games": 1600,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 5,
+   "moves": 1,
+   "games": 1780,
+   "apartFromEarlier": 12
+  },
+  {
+   "focus": "family:flying",
+   "steps": 4,
+   "moves": 1,
+   "games": 1560,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "open",
+   "steps": 4,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": 14
+  }
+ ],
+ "apart": 6,
+ "seconds": 138,
+ "games": 7100,
+ "decks": [
+  {
+   "focus": "open",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.5)"
+   ],
+   "deck": {
+    "antler-skirmisher": 3,
+    "common-wasp": 3,
+    "cottontail": 4,
+    "hedgerow-shrew": 4,
+    "roe-deer": 4,
+    "talon-archer": 2
+   },
+   "cards": [
+    {
+     "id": "cottontail",
+     "name": "Cottontail",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "hedgerow-shrew",
+     "name": "Common Shrew",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "roe-deer",
+     "name": "Roe Deer",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "antler-skirmisher",
+     "name": "Antler Skirmisher",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "common-wasp",
+     "name": "Common Wasp",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.7958,
+   "ci": [
+    0.7513,
+    0.8403
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.45,
+   "curve": {
+    "0": 11,
+    "1": 9
+   },
+   "resourceMakers": 2,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:25-1",
+     "label": "vs 25-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-2",
+     "label": "vs 25-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-3",
+     "label": "vs 25-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-4",
+     "label": "vs 25-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-5",
+     "label": "vs 25-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-6",
+     "label": "vs 25-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-7",
+     "label": "vs 25-7 miniboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 25-1's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road11",
+     "label": "vs reference deck (Map 11) under 25-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 25-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (15 copies at 0 Lumber)",
+    "strike-first x6"
+   ],
+   "deck": {
+    "antler-skirmisher": 3,
+    "bee-sentry": 4,
+    "common-wasp": 4,
+    "fawn-scout": 3,
+    "jackrabbit-sprinter": 2,
+    "swamp-rabbit": 4
+   },
+   "cards": [
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "common-wasp",
+     "name": "Common Wasp",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "swamp-rabbit",
+     "name": "Swamp Rabbit",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "antler-skirmisher",
+     "name": "Antler Skirmisher",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "fawn-scout",
+     "name": "White-tailed Deer",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "jackrabbit-sprinter",
+     "name": "Jackrabbit Sprinter",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7042,
+   "ci": [
+    0.6539,
+    0.7544
+   ],
+   "avgLumber": 0.25,
+   "avgWait": 0.35,
+   "curve": {
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:25-1",
+     "label": "vs 25-1 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-2",
+     "label": "vs 25-2 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-3",
+     "label": "vs 25-3 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-4",
+     "label": "vs 25-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-5",
+     "label": "vs 25-5 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-6",
+     "label": "vs 25-6 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-7",
+     "label": "vs 25-7 miniboss's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 25-1's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road11",
+     "label": "vs reference deck (Map 11) under 25-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 25-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (10 copies at 1+ Lumber, average 0.5)"
+   ],
+   "deck": {
+    "bee-forager": 2,
+    "common-wasp": 4,
+    "lucky-hopper": 4,
+    "seed-cache-squirrel": 4,
+    "swamp-rabbit": 4,
+    "talon-archer": 2
+   },
+   "cards": [
+    {
+     "id": "common-wasp",
+     "name": "Common Wasp",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "seed-cache-squirrel",
+     "name": "Grey Squirrel",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "swamp-rabbit",
+     "name": "Swamp Rabbit",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.7,
+   "ci": [
+    0.6476,
+    0.7524
+   ],
+   "avgLumber": 0.5,
+   "avgWait": 0.1,
+   "curve": {
+    "0": 10,
+    "1": 10
+   },
+   "resourceMakers": 2,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:25-1",
+     "label": "vs 25-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-2",
+     "label": "vs 25-2 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-3",
+     "label": "vs 25-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-4",
+     "label": "vs 25-4 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-5",
+     "label": "vs 25-5 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-6",
+     "label": "vs 25-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-7",
+     "label": "vs 25-7 miniboss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 25-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road11",
+     "label": "vs reference deck (Map 11) under 25-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 25-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 15
+  },
+  {
+   "focus": "family:flying",
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.6)",
+    "flying x10",
+    "cleave x6"
+   ],
+   "deck": {
+    "antler-skirmisher": 3,
+    "bee-forager": 4,
+    "bee-sentry": 4,
+    "dormouse": 4,
+    "stag-knight": 3,
+    "talon-archer": 2
+   },
+   "cards": [
+    {
+     "id": "bee-forager",
+     "name": "Bee Forager",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "bee-sentry",
+     "name": "Bee Sentry",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "dormouse",
+     "name": "Dormouse",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "antler-skirmisher",
+     "name": "Antler Skirmisher",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "stag-knight",
+     "name": "Stag Champion",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.6542,
+   "ci": [
+    0.5978,
+    0.7106
+   ],
+   "avgLumber": 0.55,
+   "avgWait": 0.75,
+   "curve": {
+    "0": 12,
+    "1": 5,
+    "2": 3
+   },
+   "resourceMakers": 2,
+   "families": [
+    {
+     "f": "flying",
+     "n": 10
+    },
+    {
+     "f": "cleave",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:25-1",
+     "label": "vs 25-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-2",
+     "label": "vs 25-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-3",
+     "label": "vs 25-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-4",
+     "label": "vs 25-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-5",
+     "label": "vs 25-5 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-6",
+     "label": "vs 25-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:25-7",
+     "label": "vs 25-7 miniboss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 25-1's field",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road11",
+     "label": "vs reference deck (Map 11) under 25-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 25-3's field",
+     "p": 0.625,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 15
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mtg --pool antler-skirmisher,bee-forager,bee-sentry,buck-brawler,common-wasp,cottontail,dormouse,fawn-scout,fruit-bat,hedgerow-shrew,jackrabbit-sprinter,lucky-hopper,roe-deer,seed-cache-squirrel,stag-knight,swamp-rabbit,talon-archer --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true"
+}

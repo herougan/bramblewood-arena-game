@@ -1,6 +1,6 @@
 {
  "tool": "tools/opt/wpro_2026_11_02.js",
- "generated": "2026-12-13T22:04:16.079Z",
+ "generated": "2026-12-14T18:25:51.534Z",
  "map": {
   "id": "mr",
   "num": 12,
@@ -18,7 +18,8 @@
   "monarch-wingblade",
   "pine-marten",
   "redwood-woodpecker",
-  "roosevelt-elk"
+  "roosevelt-elk",
+  "water-shrew"
  ],
  "rule": {
   "maxUnique": 6,
@@ -78,123 +79,45 @@
    "label": "vs expected player deck (expectedPlayerDeck) under 13-3's field"
   }
  ],
- "steps": 5,
+ "steps": 4,
  "moves": 2,
- "games": 2530,
- "seconds": 43,
+ "games": 2266,
+ "seconds": 40,
  "weak": [
   {
    "deck": {
-    "banana-slug": 2,
+    "banana-slug": 3,
     "grass-snake": 4,
     "green-shield-bug": 4,
-    "grizzly-vanguard": 4,
-    "monarch-wingblade": 2,
+    "grizzly-vanguard": 2,
+    "monarch-wingblade": 3,
     "roosevelt-elk": 4
    },
-   "score": 0.0341,
+   "score": 0.1136,
    "ci": [
-    0.0123,
-    0.0559
+    0.0765,
+    0.1508
    ],
-   "vsRef": 0.0556,
-   "refWins": 0.9444,
+   "vsRef": 0.0972,
+   "refWins": 0.9028,
    "labels": [
-    "big (18 copies at 1+ Lumber, average 1.3)",
-    "guard x14"
+    "big (17 copies at 1+ Lumber, average 1.1)",
+    "guard x13"
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:13-1",
-     "p": 0,
+     "p": 0.0417,
      "n": 24
     },
     {
      "entry": "mirror|fight:13-2",
-     "p": 0.0417,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:13-3",
-     "p": 0.0417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:13-4",
-     "p": 0.0417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:13-5",
-     "p": 0,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:13-6",
-     "p": 0.0833,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:13-7",
-     "p": 0,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:13-8",
-     "p": 0,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "p": 0.0417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road12",
-     "p": 0,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "p": 0.125,
-     "n": 24
-    }
-   ]
-  },
-  {
-   "deck": {
-    "banana-slug": 4,
-    "beaver-feller": 4,
-    "grass-snake": 4,
-    "green-shield-bug": 4,
-    "roosevelt-elk": 4
-   },
-   "score": 0.1326,
-   "ci": [
-    0.0939,
-    0.1712
-   ],
-   "vsRef": 0.1528,
-   "refWins": 0.8472,
-   "labels": [
-    "big (12 copies at 1+ Lumber, average 0.8)",
-    "economy (4 resource makers)",
-    "guard x12"
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:13-1",
-     "p": 0.2917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:13-2",
-     "p": 0.125,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:13-3",
-     "p": 0.0833,
+     "p": 0.2083,
      "n": 24
     },
     {
@@ -204,7 +127,85 @@
     },
     {
      "entry": "mirror|fight:13-5",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:13-6",
      "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:13-7",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:13-8",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road12",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.1667,
+     "n": 24
+    }
+   ]
+  },
+  {
+   "deck": {
+    "banana-slug": 3,
+    "beaver-feller": 2,
+    "grass-snake": 4,
+    "monarch-wingblade": 3,
+    "roosevelt-elk": 4,
+    "water-shrew": 4
+   },
+   "score": 0.2538,
+   "ci": [
+    0.2043,
+    0.3032
+   ],
+   "vsRef": 0.2222,
+   "refWins": 0.7778,
+   "labels": [
+    "big (11 copies at 1+ Lumber, average 0.8)",
+    "guard x7"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:13-1",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:13-2",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:13-3",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:13-4",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:13-5",
+     "p": 0.25,
      "n": 24
     },
     {
@@ -219,12 +220,12 @@
     },
     {
      "entry": "mirror|fight:13-8",
-     "p": 0.1667,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
-     "p": 0.0833,
+     "p": 0.25,
      "n": 24
     },
     {
@@ -234,7 +235,7 @@
     },
     {
      "entry": "mirror|ref:expected",
-     "p": 0.375,
+     "p": 0.4167,
      "n": 24
     }
    ]
@@ -243,44 +244,43 @@
  "strong": {
   "id": "12-BPRO-1",
   "deck": {
+   "amber-cicada": 3,
+   "badger-lumberjack": 4,
    "beaver-feller": 4,
-   "bramblewood-lynx": 3,
-   "feral-tomcat": 4,
-   "grizzly-vanguard": 4,
-   "pika-hoarder": 4,
-   "pine-marten": 1
+   "monarch-wingblade": 3,
+   "pine-marten": 3,
+   "redwood-woodpecker": 3
   },
-  "score": 0.6174,
+  "score": 0.5909,
   "ci": [
-   0.5653,
-   0.6695
+   0.5372,
+   0.6446
   ],
   "vsRef": 0.5,
   "refWins": 0.5,
   "labels": [
-   "big (8 copies at 1+ Lumber, average 0.6)",
-   "economy (4 resource makers)",
-   "cleave x8"
+   "big (16 copies at 1+ Lumber, average 0.8)",
+   "economy (8 resource makers)"
   ],
   "perOpponent": [
    {
     "entry": "mirror|fight:13-1",
-    "p": 0.9167,
+    "p": 0.8333,
     "n": 24
    },
    {
     "entry": "mirror|fight:13-2",
-    "p": 0.5417,
+    "p": 0.4167,
     "n": 24
    },
    {
     "entry": "mirror|fight:13-3",
-    "p": 0.5,
+    "p": 0.625,
     "n": 24
    },
    {
     "entry": "mirror|fight:13-4",
-    "p": 0.8333,
+    "p": 0.625,
     "n": 24
    },
    {
@@ -290,32 +290,32 @@
    },
    {
     "entry": "mirror|fight:13-6",
-    "p": 0.6667,
+    "p": 0.7917,
     "n": 24
    },
    {
     "entry": "mirror|fight:13-7",
-    "p": 0.4167,
+    "p": 0.5,
     "n": 24
    },
    {
     "entry": "mirror|fight:13-8",
-    "p": 0.7917,
+    "p": 0.5833,
     "n": 24
    },
    {
     "entry": "mirror|ref:starter",
-    "p": 0.625,
+    "p": 0.75,
     "n": 24
    },
    {
     "entry": "mirror|ref:road12",
-    "p": 0.0833,
+    "p": 0.0417,
     "n": 24
    },
    {
     "entry": "mirror|ref:expected",
-    "p": 0.7917,
+    "p": 0.7083,
     "n": 24
    }
   ]

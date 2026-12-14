@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-13T20:17:46.164Z",
- "fingerprint": "898d3a5b391d",
+ "generated": "2026-12-14T18:30:42.303Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "m2",
   "num": 14,
@@ -20,6 +20,7 @@
   "grotto-lobster",
   "kittiwake-flock",
   "kraken-spawnling",
+  "lamprey",
   "lionfish",
   "lions-mane-jelly",
   "moray-ambusher",
@@ -42,6 +43,7 @@
   "European Lobster",
   "Kittiwake",
   "Giant Pacific Octopus",
+  "Lamprey",
   "Lionfish",
   "Lion's Mane Jelly",
   "Moray Eel",
@@ -147,16 +149,6 @@
    "need": 8
   },
   {
-   "id": "family:cleave",
-   "label": "cleave (skill family)",
-   "cards": [
-    "beaver-lumberjack",
-    "dolphin-knight",
-    "kraken-spawnling"
-   ],
-   "need": 8
-  },
-  {
    "id": "open",
    "label": "open (the strongest deck)",
    "cards": null,
@@ -166,55 +158,56 @@
  "searches": [
   {
    "focus": "swarm",
-   "steps": 5,
+   "steps": 7,
    "moves": 4,
-   "games": 1620,
+   "games": 2178,
    "apartFromEarlier": null
   },
   {
    "focus": "family:tide",
-   "steps": 6,
-   "moves": 3,
-   "games": 1710,
-   "apartFromEarlier": 10
-  },
-  {
-   "focus": "family:cleave",
-   "steps": 5,
+   "steps": 7,
    "moves": 2,
-   "games": 1530,
-   "apartFromEarlier": 13
+   "games": 2124,
+   "apartFromEarlier": 11
   },
   {
    "focus": "open",
-   "steps": 5,
-   "moves": 1,
-   "games": 1638,
-   "apartFromEarlier": 8
+   "steps": 7,
+   "moves": 3,
+   "games": 2250,
+   "apartFromEarlier": 10
   }
  ],
  "apart": 6,
- "seconds": 98,
- "games": 7074,
+ "seconds": 129,
+ "games": 6984,
  "decks": [
   {
-   "focus": "family:tide",
+   "focus": "swarm",
    "labels": [
-    "swarm (16 copies at 0 Lumber)",
-    "tide x10"
+    "swarm (14 copies at 0 Lumber)",
+    "tide x12",
+    "cleave x7"
    ],
    "deck": {
-    "conch-crawler": 3,
+    "beaver-lumberjack": 4,
+    "conch-crawler": 4,
     "dolphin-knight": 3,
-    "flashlight-fish": 4,
-    "lions-mane-jelly": 4,
-    "pika-hoarder": 4,
-    "snapgun-shrimp": 2
+    "flashlight-fish": 3,
+    "lionfish": 2,
+    "lions-mane-jelly": 4
    },
    "cards": [
     {
-     "id": "flashlight-fish",
-     "name": "Flashlight Fish",
+     "id": "beaver-lumberjack",
+     "name": "Beaver Lumberjack",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "conch-crawler",
+     "name": "Conch",
      "copies": 4,
      "cost": 0,
      "rarity": "common"
@@ -227,20 +220,6 @@
      "rarity": "uncommon"
     },
     {
-     "id": "pika-hoarder",
-     "name": "Pika",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "conch-crawler",
-     "name": "Conch",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
      "id": "dolphin-knight",
      "name": "Helmeted Dolphin",
      "copies": 3,
@@ -248,155 +227,27 @@
      "rarity": "rare"
     },
     {
-     "id": "snapgun-shrimp",
-     "name": "Snapgun Shrimp",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.8843,
-   "ci": [
-    0.8455,
-    0.923
-   ],
-   "avgLumber": 0.2,
-   "avgWait": 1,
-   "curve": {
-    "0": 16,
-    "1": 4
-   },
-   "resourceMakers": 0,
-   "families": [
-    {
-     "f": "tide",
-     "n": 10
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:4-1",
-     "label": "vs 4-1 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:4-2",
-     "label": "vs 4-2 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:4-3",
-     "label": "vs 4-3 elite's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:4-4",
-     "label": "vs 4-4 elite's deck",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:4-5",
-     "label": "vs 4-5 miniboss's deck",
-     "p": 0.5417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:m2-c1",
-     "label": "vs m2-c1 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 4-1's field",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road14",
-     "label": "vs reference deck (Map 14) under 4-2's field",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 4-3's field",
-     "p": 0.9167,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 11
-  },
-  {
-   "focus": "swarm",
-   "labels": [
-    "swarm (14 copies at 0 Lumber)",
-    "tide x16",
-    "guard x7"
-   ],
-   "deck": {
-    "conch-crawler": 3,
-    "dolphin-knight": 3,
-    "flashlight-fish": 4,
-    "kittiwake-flock": 4,
-    "lionfish": 4,
-    "moray-ambusher": 2
-   },
-   "cards": [
-    {
      "id": "flashlight-fish",
      "name": "Flashlight Fish",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake",
-     "copies": 4,
+     "copies": 3,
      "cost": 0,
      "rarity": "common"
     },
     {
      "id": "lionfish",
      "name": "Lionfish",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "conch-crawler",
-     "name": "Conch",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "dolphin-knight",
-     "name": "Helmeted Dolphin",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "rare"
-    },
-    {
-     "id": "moray-ambusher",
-     "name": "Moray Eel",
      "copies": 2,
      "cost": 1,
-     "rarity": "common"
+     "rarity": "uncommon"
     }
    ],
-   "score": 0.8796,
+   "score": 0.8472,
    "ci": [
-    0.8422,
-    0.9171
+    0.8078,
+    0.8867
    ],
    "avgLumber": 0.3,
-   "avgWait": 0.9,
+   "avgWait": 1.2,
    "curve": {
     "0": 14,
     "1": 6
@@ -405,10 +256,10 @@
    "families": [
     {
      "f": "tide",
-     "n": 16
+     "n": 12
     },
     {
-     "f": "guard",
+     "f": "cleave",
      "n": 7
     }
    ],
@@ -428,13 +279,151 @@
     {
      "entry": "mirror|fight:4-3",
      "label": "vs 4-3 elite's deck",
-     "p": 0.875,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:4-4",
      "label": "vs 4-4 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-5",
+     "label": "vs 4-5 miniboss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:m2-c1",
+     "label": "vs m2-c1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 4-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road14",
+     "label": "vs reference deck (Map 14) under 4-2's field",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 4-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "family:tide",
+   "labels": [
+    "tide x9",
+    "cleave x7"
+   ],
+   "deck": {
+    "beaver-lumberjack": 4,
+    "dolphin-knight": 3,
+    "flashlight-fish": 2,
+    "lamprey": 4,
+    "nurse-shark": 4,
+    "pika-hoarder": 3
+   },
+   "cards": [
+    {
+     "id": "beaver-lumberjack",
+     "name": "Beaver Lumberjack",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "lamprey",
+     "name": "Lamprey",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "nurse-shark",
+     "name": "Nurse Shark",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "dolphin-knight",
+     "name": "Helmeted Dolphin",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "pika-hoarder",
+     "name": "Pika",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "flashlight-fish",
+     "name": "Flashlight Fish",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7963,
+   "ci": [
+    0.7511,
+    0.8415
+   ],
+   "avgLumber": 0.4,
+   "avgWait": 0.85,
+   "curve": {
+    "0": 12,
+    "1": 8
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 9
+    },
+    {
+     "f": "cleave",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:4-1",
+     "label": "vs 4-1 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-2",
+     "label": "vs 4-2 skirmish's deck",
      "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-3",
+     "label": "vs 4-3 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:4-4",
+     "label": "vs 4-4 elite's deck",
+     "p": 0.7917,
      "n": 24
     },
     {
@@ -452,44 +441,46 @@
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 4-1's field",
-     "p": 0.9167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road14",
-     "label": "vs reference deck (Map 14) under 4-2's field",
      "p": 0.75,
      "n": 24
     },
     {
+     "entry": "mirror|ref:road14",
+     "label": "vs reference deck (Map 14) under 4-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 4-3's field",
-     "p": 0.9583,
+     "p": 0.9167,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 13
+   "copiesApartFromOpen": 11
   },
   {
    "focus": "open",
    "labels": [
-    "tide x11"
+    "swarm (15 copies at 0 Lumber)",
+    "tide x12",
+    "guard x7"
    ],
    "deck": {
-    "beaver-lumberjack": 2,
+    "beaver-lumberjack": 4,
     "dolphin-knight": 3,
-    "drowned-matriarch": 4,
+    "drowned-matriarch": 2,
     "flashlight-fish": 4,
-    "grotto-lobster": 3,
-    "snapgun-shrimp": 4
+    "grass-snake": 3,
+    "kittiwake-flock": 4
    },
    "cards": [
     {
-     "id": "drowned-matriarch",
-     "name": "The Drowned Matriarch",
+     "id": "beaver-lumberjack",
+     "name": "Beaver Lumberjack",
      "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
+     "cost": 0,
+     "rarity": "common"
     },
     {
      "id": "flashlight-fish",
@@ -499,8 +490,8 @@
      "rarity": "common"
     },
     {
-     "id": "snapgun-shrimp",
-     "name": "Snapgun Shrimp",
+     "id": "kittiwake-flock",
+     "name": "Kittiwake",
      "copies": 4,
      "cost": 0,
      "rarity": "common"
@@ -513,36 +504,44 @@
      "rarity": "rare"
     },
     {
-     "id": "grotto-lobster",
-     "name": "European Lobster",
+     "id": "grass-snake",
+     "name": "Grass Snake",
      "copies": 3,
      "cost": 1,
-     "rarity": "rare"
+     "rarity": "uncommon"
     },
     {
-     "id": "beaver-lumberjack",
-     "name": "Beaver Lumberjack",
+     "id": "drowned-matriarch",
+     "name": "The Drowned Matriarch",
      "copies": 2,
-     "cost": 0,
-     "rarity": "common"
+     "cost": 1,
+     "rarity": "uncommon"
     }
    ],
-   "score": 0.8287,
+   "score": 0.7731,
    "ci": [
-    0.7854,
-    0.872
+    0.7273,
+    0.819
    ],
-   "avgLumber": 0.35,
-   "avgWait": 1.35,
+   "avgLumber": 0.25,
+   "avgWait": 0.9,
    "curve": {
-    "0": 13,
-    "1": 7
+    "0": 15,
+    "1": 5
    },
    "resourceMakers": 0,
    "families": [
     {
      "f": "tide",
-     "n": 11
+     "n": 12
+    },
+    {
+     "f": "guard",
+     "n": 7
+    },
+    {
+     "f": "cleave",
+     "n": 7
     }
    ],
    "perOpponent": [
@@ -555,193 +554,54 @@
     {
      "entry": "mirror|fight:4-2",
      "label": "vs 4-2 skirmish's deck",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     },
     {
      "entry": "mirror|fight:4-3",
      "label": "vs 4-3 elite's deck",
-     "p": 0.6667,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:4-4",
      "label": "vs 4-4 elite's deck",
-     "p": 0.9583,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:4-5",
-     "label": "vs 4-5 miniboss's deck",
-     "p": 0.5417,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:m2-c1",
-     "label": "vs m2-c1 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 4-1's field",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road14",
-     "label": "vs reference deck (Map 14) under 4-2's field",
-     "p": 0.5,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 4-3's field",
-     "p": 0.9583,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 0
-  },
-  {
-   "focus": "family:cleave",
-   "labels": [
-    "tide x10",
-    "cleave x9"
-   ],
-   "deck": {
-    "beaver-lumberjack": 2,
-    "dolphin-knight": 3,
-    "drowned-matriarch": 3,
-    "duck-paddler": 4,
-    "flashlight-fish": 4,
-    "kraken-spawnling": 4
-   },
-   "cards": [
-    {
-     "id": "duck-paddler",
-     "name": "Duck Paddler",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
-    {
-     "id": "flashlight-fish",
-     "name": "Flashlight Fish",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "common"
-    },
-    {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "copies": 4,
-     "cost": 3,
-     "rarity": "common"
-    },
-    {
-     "id": "dolphin-knight",
-     "name": "Helmeted Dolphin",
-     "copies": 3,
-     "cost": 0,
-     "rarity": "rare"
-    },
-    {
-     "id": "drowned-matriarch",
-     "name": "The Drowned Matriarch",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "beaver-lumberjack",
-     "name": "Beaver Lumberjack",
-     "copies": 2,
-     "cost": 0,
-     "rarity": "common"
-    }
-   ],
-   "score": 0.7176,
-   "ci": [
-    0.6653,
-    0.7699
-   ],
-   "avgLumber": 0.75,
-   "avgWait": 1.35,
-   "curve": {
-    "0": 13,
-    "1": 3,
-    "3": 4
-   },
-   "resourceMakers": 0,
-   "families": [
-    {
-     "f": "tide",
-     "n": 10
-    },
-    {
-     "f": "cleave",
-     "n": 9
-    }
-   ],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:4-1",
-     "label": "vs 4-1 skirmish's deck",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:4-2",
-     "label": "vs 4-2 skirmish's deck",
      "p": 0.9167,
      "n": 24
     },
     {
-     "entry": "mirror|fight:4-3",
-     "label": "vs 4-3 elite's deck",
-     "p": 0.625,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:4-4",
-     "label": "vs 4-4 elite's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
      "entry": "mirror|fight:4-5",
      "label": "vs 4-5 miniboss's deck",
-     "p": 0.3333,
+     "p": 0.4167,
      "n": 24
     },
     {
      "entry": "mirror|fight:m2-c1",
      "label": "vs m2-c1 skirmish's deck",
-     "p": 0.9583,
+     "p": 1,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 4-1's field",
-     "p": 0.7083,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|ref:road14",
      "label": "vs reference deck (Map 14) under 4-2's field",
-     "p": 0.4167,
+     "p": 0.375,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 4-3's field",
-     "p": 0.6667,
+     "p": 0.875,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 8
+   "copiesApartFromOpen": 0
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map m2 --pool beaver-lumberjack,conch-crawler,conger-eel,dolphin-knight,drowned-matriarch,duck-paddler,flashlight-fish,grass-snake,grotto-lobster,kittiwake-flock,kraken-spawnling,lionfish,lions-mane-jelly,moray-ambusher,nurse-shark,pika-hoarder,pistol-shrimp,planarian-splitter,pond-algae,snapgun-shrimp --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus swarm,family:tide,family:cleave,open --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map m2 --pool beaver-lumberjack,conch-crawler,conger-eel,dolphin-knight,drowned-matriarch,duck-paddler,flashlight-fish,grass-snake,grotto-lobster,kittiwake-flock,kraken-spawnling,lamprey,lionfish,lions-mane-jelly,moray-ambusher,nurse-shark,pika-hoarder,pistol-shrimp,planarian-splitter,pond-algae,snapgun-shrimp --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus swarm,family:tide,open --level 1 --mode map-true"
 }

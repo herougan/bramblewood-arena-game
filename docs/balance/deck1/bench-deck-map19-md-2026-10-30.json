@@ -1,7 +1,7 @@
 {
  "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
- "generated": "2026-12-14T00:20:23.168Z",
- "fingerprint": "898d3a5b391d",
+ "generated": "2026-12-14T18:44:08.830Z",
+ "fingerprint": "546803da2dea",
  "map": {
   "id": "md",
   "num": 19,
@@ -29,7 +29,7 @@
   "gallery-orb-weaver",
   "giant-cave-huntsman",
   "hoopoe-herald",
-  "peregrine-stooper",
+  "ladybird-guard",
   "quillguard",
   "roadrunner-courier",
   "sand-cat",
@@ -63,7 +63,7 @@
   "Orb-weaver Spider",
   "Huntsman Spider",
   "Hoopoe",
-  "Peregrine Falcon",
+  "Ladybird",
   "Porcupine",
   "Greater Roadrunner",
   "Sand Cat",
@@ -194,7 +194,6 @@
     "frillneck-duelist",
     "gallery-orb-weaver",
     "giant-cave-huntsman",
-    "peregrine-stooper",
     "quillguard",
     "roadrunner-courier",
     "sand-cat",
@@ -216,6 +215,7 @@
     "chipmunk-forager",
     "dust-hyena",
     "hoopoe-herald",
+    "ladybird-guard",
     "worker-ant"
    ],
    "need": 14
@@ -230,59 +230,193 @@
  "searches": [
   {
    "focus": "economy",
-   "steps": 11,
+   "steps": 10,
    "moves": 5,
-   "games": 3220,
+   "games": 3160,
    "apartFromEarlier": null
   },
   {
    "focus": "big",
    "steps": 9,
    "moves": 5,
-   "games": 3000,
-   "apartFromEarlier": 13
+   "games": 3060,
+   "apartFromEarlier": 12
   },
   {
    "focus": "swarm",
-   "steps": 11,
-   "moves": 5,
-   "games": 3140,
+   "steps": 10,
+   "moves": 4,
+   "games": 3240,
    "apartFromEarlier": 18
   },
   {
    "focus": "open",
    "steps": 9,
-   "moves": 5,
+   "moves": 6,
    "games": 3160,
-   "apartFromEarlier": 14
+   "apartFromEarlier": 8
   }
  ],
  "apart": 6,
- "seconds": 223,
- "games": 13160,
+ "seconds": 242,
+ "games": 13260,
  "decks": [
   {
    "focus": "open",
    "labels": [
     "big (20 copies at 1+ Lumber, average 1.0)",
-    "economy (4 resource makers)"
+    "poison x11"
    ],
    "deck": {
-    "antlion-pit": 4,
-    "badger-lumberjack": 4,
+    "antlion-pit": 3,
+    "banded-sea-krait": 4,
     "caustic-scorpion": 4,
-    "giant-cave-huntsman": 3,
-    "sand-cat": 3,
-    "siege-rhino": 2
+    "sand-cat": 4,
+    "siege-rhino": 2,
+    "spitting-cobra": 3
    },
    "cards": [
     {
-     "id": "antlion-pit",
-     "name": "Antlion",
+     "id": "banded-sea-krait",
+     "name": "Banded Sea Krait",
      "copies": 4,
      "cost": 1,
      "rarity": "uncommon"
     },
+    {
+     "id": "caustic-scorpion",
+     "name": "Scorpion",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "sand-cat",
+     "name": "Sand Cat",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "antlion-pit",
+     "name": "Antlion",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "spitting-cobra",
+     "name": "Spitting Cobra",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Armoured Rhino",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.875,
+   "ci": [
+    0.8359,
+    0.9141
+   ],
+   "avgLumber": 1,
+   "avgWait": 1.55,
+   "curve": {
+    "1": 20
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "poison",
+     "n": 11
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:18-1",
+     "label": "vs 18-1 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-2",
+     "label": "vs 18-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-3",
+     "label": "vs 18-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-4",
+     "label": "vs 18-4 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-5",
+     "label": "vs 18-5 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-6",
+     "label": "vs 18-6 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:18-7",
+     "label": "vs 18-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 18-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road19",
+     "label": "vs reference deck (Map 19) under 18-2's field",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 18-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.0)",
+    "economy (4 resource makers)",
+    "poison x10",
+    "strike-first x6"
+   ],
+   "deck": {
+    "badger-lumberjack": 4,
+    "banded-sea-krait": 3,
+    "caustic-scorpion": 4,
+    "dune-jackal": 4,
+    "siege-rhino": 2,
+    "spitting-cobra": 3
+   },
+   "cards": [
     {
      "id": "badger-lumberjack",
      "name": "Badger Lumberjack",
@@ -298,18 +432,25 @@
      "rarity": "uncommon"
     },
     {
-     "id": "giant-cave-huntsman",
-     "name": "Huntsman Spider",
-     "copies": 3,
+     "id": "dune-jackal",
+     "name": "Golden Jackal",
+     "copies": 4,
      "cost": 1,
-     "rarity": "rare"
+     "rarity": "common"
     },
     {
-     "id": "sand-cat",
-     "name": "Sand Cat",
+     "id": "banded-sea-krait",
+     "name": "Banded Sea Krait",
      "copies": 3,
      "cost": 1,
      "rarity": "uncommon"
+    },
+    {
+     "id": "spitting-cobra",
+     "name": "Spitting Cobra",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
     },
     {
      "id": "siege-rhino",
@@ -319,160 +460,24 @@
      "rarity": "veryrare"
     }
    ],
-   "score": 0.8125,
+   "score": 0.7875,
    "ci": [
-    0.7672,
-    0.8578
+    0.7391,
+    0.8359
    ],
    "avgLumber": 1,
-   "avgWait": 1.55,
+   "avgWait": 1.35,
    "curve": {
     "1": 20
    },
    "resourceMakers": 4,
-   "families": [],
-   "perOpponent": [
-    {
-     "entry": "mirror|fight:18-1",
-     "label": "vs 18-1 skirmish's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-2",
-     "label": "vs 18-2 skirmish's deck",
-     "p": 0.875,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-3",
-     "label": "vs 18-3 skirmish's deck",
-     "p": 0.7917,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-4",
-     "label": "vs 18-4 skirmish's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-5",
-     "label": "vs 18-5 elite's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-6",
-     "label": "vs 18-6 elite's deck",
-     "p": 0.7083,
-     "n": 24
-    },
-    {
-     "entry": "mirror|fight:18-7",
-     "label": "vs 18-7 miniboss's deck",
-     "p": 0.8333,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:starter",
-     "label": "vs reference starter deck under 18-1's field",
-     "p": 1,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:road19",
-     "label": "vs reference deck (Map 19) under 18-2's field",
-     "p": 0.4167,
-     "n": 24
-    },
-    {
-     "entry": "mirror|ref:expected",
-     "label": "vs expected player deck (expectedPlayerDeck) under 18-3's field",
-     "p": 1,
-     "n": 24
-    }
-   ],
-   "copiesApartFromOpen": 0
-  },
-  {
-   "focus": "economy",
-   "labels": [
-    "big (20 copies at 1+ Lumber, average 1.0)",
-    "economy (6 resource makers)",
-    "strike-first x8",
-    "flying x6"
-   ],
-   "deck": {
-    "antlion-pit": 2,
-    "badger-lumberjack": 4,
-    "banded-sea-krait": 4,
-    "dune-jackal": 4,
-    "peregrine-stooper": 4,
-    "talon-archer": 2
-   },
-   "cards": [
-    {
-     "id": "badger-lumberjack",
-     "name": "Badger Lumberjack",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "banded-sea-krait",
-     "name": "Banded Sea Krait",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "dune-jackal",
-     "name": "Golden Jackal",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "common"
-    },
-    {
-     "id": "peregrine-stooper",
-     "name": "Peregrine Falcon",
-     "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "antlion-pit",
-     "name": "Antlion",
-     "copies": 2,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "talon-archer",
-     "name": "Red-tailed Hawk",
-     "copies": 2,
-     "cost": 1,
-     "rarity": "veryrare"
-    }
-   ],
-   "score": 0.7167,
-   "ci": [
-    0.6643,
-    0.769
-   ],
-   "avgLumber": 1,
-   "avgWait": 0.6,
-   "curve": {
-    "1": 20
-   },
-   "resourceMakers": 6,
    "families": [
     {
-     "f": "strike-first",
-     "n": 8
+     "f": "poison",
+     "n": 10
     },
     {
-     "f": "flying",
+     "f": "strike-first",
      "n": 6
     }
    ],
@@ -486,147 +491,152 @@
     {
      "entry": "mirror|fight:18-2",
      "label": "vs 18-2 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.75,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-3",
      "label": "vs 18-3 skirmish's deck",
-     "p": 0.7917,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-4",
      "label": "vs 18-4 skirmish's deck",
-     "p": 0.4167,
+     "p": 0.7917,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-5",
      "label": "vs 18-5 elite's deck",
-     "p": 0.7917,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-6",
      "label": "vs 18-6 elite's deck",
-     "p": 0.5,
+     "p": 0.875,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-7",
      "label": "vs 18-7 miniboss's deck",
-     "p": 0.5,
+     "p": 0.7917,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 18-1's field",
-     "p": 0.9167,
+     "p": 1,
      "n": 24
     },
     {
      "entry": "mirror|ref:road19",
      "label": "vs reference deck (Map 19) under 18-2's field",
-     "p": 0.7083,
+     "p": 0.4583,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 18-3's field",
-     "p": 1,
+     "p": 0.9583,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 14
+   "copiesApartFromOpen": 8
   },
   {
-   "focus": "big",
+   "focus": "economy",
    "labels": [
-    "big (20 copies at 1+ Lumber, average 1.2)",
-    "strike-first x10"
+    "big (20 copies at 1+ Lumber, average 1.0)",
+    "economy (6 resource makers)",
+    "ranged x8",
+    "strike-first x6"
    ],
    "deck": {
-    "banded-sea-krait": 3,
-    "collared-lizard-firekeeper": 3,
-    "frillneck-duelist": 4,
-    "gallery-orb-weaver": 4,
-    "peregrine-stooper": 4,
-    "siege-rhino": 2
+    "antlion-pit": 4,
+    "badger-lumberjack": 4,
+    "collared-lizard-firekeeper": 4,
+    "dune-jackal": 4,
+    "dust-devil-kestrel": 2,
+    "talon-archer": 2
    },
    "cards": [
     {
-     "id": "frillneck-duelist",
-     "name": "Frilled Lizard",
-     "copies": 4,
-     "cost": 2,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "gallery-orb-weaver",
-     "name": "Orb-weaver Spider",
+     "id": "antlion-pit",
+     "name": "Antlion",
      "copies": 4,
      "cost": 1,
      "rarity": "uncommon"
     },
     {
-     "id": "peregrine-stooper",
-     "name": "Peregrine Falcon",
+     "id": "badger-lumberjack",
+     "name": "Badger Lumberjack",
      "copies": 4,
-     "cost": 1,
-     "rarity": "uncommon"
-    },
-    {
-     "id": "banded-sea-krait",
-     "name": "Banded Sea Krait",
-     "copies": 3,
      "cost": 1,
      "rarity": "uncommon"
     },
     {
      "id": "collared-lizard-firekeeper",
      "name": "Collared Lizard Firekeeper",
-     "copies": 3,
+     "copies": 4,
      "cost": 1,
      "rarity": "common"
     },
     {
-     "id": "siege-rhino",
-     "name": "Armoured Rhino",
+     "id": "dune-jackal",
+     "name": "Golden Jackal",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "name": "Common Kestrel",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
      "copies": 2,
      "cost": 1,
      "rarity": "veryrare"
     }
    ],
-   "score": 0.6708,
+   "score": 0.7208,
    "ci": [
-    0.6151,
-    0.7265
+    0.6683,
+    0.7734
    ],
-   "avgLumber": 1.2,
-   "avgWait": 0.85,
+   "avgLumber": 1,
+   "avgWait": 0.7,
    "curve": {
-    "1": 16,
-    "2": 4
+    "1": 20
    },
-   "resourceMakers": 0,
+   "resourceMakers": 6,
    "families": [
     {
+     "f": "ranged",
+     "n": 8
+    },
+    {
      "f": "strike-first",
-     "n": 10
+     "n": 6
     }
    ],
    "perOpponent": [
     {
      "entry": "mirror|fight:18-1",
      "label": "vs 18-1 skirmish's deck",
-     "p": 0.8333,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-2",
      "label": "vs 18-2 skirmish's deck",
-     "p": 0.6667,
+     "p": 0.75,
      "n": 24
     },
     {
@@ -638,7 +648,7 @@
     {
      "entry": "mirror|fight:18-4",
      "label": "vs 18-4 skirmish's deck",
-     "p": 0.5417,
+     "p": 0.75,
      "n": 24
     },
     {
@@ -650,19 +660,19 @@
     {
      "entry": "mirror|fight:18-6",
      "label": "vs 18-6 elite's deck",
-     "p": 0.5,
+     "p": 0.7083,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-7",
      "label": "vs 18-7 miniboss's deck",
-     "p": 0.5833,
+     "p": 0.5417,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 18-1's field",
-     "p": 0.9167,
+     "p": 1,
      "n": 24
     },
     {
@@ -674,39 +684,40 @@
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 18-3's field",
-     "p": 0.9167,
+     "p": 1,
      "n": 24
     }
    ],
-   "copiesApartFromOpen": 18
+   "copiesApartFromOpen": 17
   },
   {
    "focus": "swarm",
    "labels": [
-    "swarm (15 copies at 0 Lumber)",
-    "economy (4 resource makers)"
+    "swarm (14 copies at 0 Lumber)",
+    "economy (4 resource makers)",
+    "strike-first x6"
    ],
    "deck": {
-    "chipmunk-forager": 4,
+    "ant-scout": 2,
     "dust-hyena": 4,
+    "frillneck-duelist": 4,
     "hoopoe-herald": 4,
-    "quillguard": 3,
     "siege-rhino": 2,
-    "worker-ant": 3
+    "worker-ant": 4
    },
    "cards": [
-    {
-     "id": "chipmunk-forager",
-     "name": "Chipmunk",
-     "copies": 4,
-     "cost": 0,
-     "rarity": "starter"
-    },
     {
      "id": "dust-hyena",
      "name": "Spotted Hyena",
      "copies": 4,
      "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "frillneck-duelist",
+     "name": "Frilled Lizard",
+     "copies": 4,
+     "cost": 2,
      "rarity": "uncommon"
     },
     {
@@ -717,16 +728,16 @@
      "rarity": "common"
     },
     {
-     "id": "quillguard",
-     "name": "Porcupine",
-     "copies": 3,
-     "cost": 1,
-     "rarity": "rare"
-    },
-    {
      "id": "worker-ant",
      "name": "Wood Ant",
-     "copies": 3,
+     "copies": 4,
+     "cost": 0,
+     "rarity": "starter"
+    },
+    {
+     "id": "ant-scout",
+     "name": "Ant Scout",
+     "copies": 2,
      "cost": 0,
      "rarity": "starter"
     },
@@ -738,19 +749,25 @@
      "rarity": "veryrare"
     }
    ],
-   "score": 0.5125,
+   "score": 0.4792,
    "ci": [
-    0.4557,
-    0.5693
+    0.4215,
+    0.5368
    ],
-   "avgLumber": 0.25,
-   "avgWait": 0.6,
+   "avgLumber": 0.5,
+   "avgWait": 0.5,
    "curve": {
-    "0": 15,
-    "1": 5
+    "0": 14,
+    "1": 2,
+    "2": 4
    },
    "resourceMakers": 4,
-   "families": [],
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 6
+    }
+   ],
    "perOpponent": [
     {
      "entry": "mirror|fight:18-1",
@@ -761,60 +778,60 @@
     {
      "entry": "mirror|fight:18-2",
      "label": "vs 18-2 skirmish's deck",
-     "p": 0.4583,
+     "p": 0.4167,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-3",
      "label": "vs 18-3 skirmish's deck",
-     "p": 0.25,
+     "p": 0.1667,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-4",
      "label": "vs 18-4 skirmish's deck",
-     "p": 0.3333,
+     "p": 0.5,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-5",
      "label": "vs 18-5 elite's deck",
-     "p": 0.5833,
+     "p": 0.6667,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-6",
      "label": "vs 18-6 elite's deck",
-     "p": 0.5,
+     "p": 0.25,
      "n": 24
     },
     {
      "entry": "mirror|fight:18-7",
      "label": "vs 18-7 miniboss's deck",
-     "p": 0.4167,
+     "p": 0.5,
      "n": 24
     },
     {
      "entry": "mirror|ref:starter",
      "label": "vs reference starter deck under 18-1's field",
-     "p": 0.9167,
+     "p": 0.8333,
      "n": 24
     },
     {
      "entry": "mirror|ref:road19",
      "label": "vs reference deck (Map 19) under 18-2's field",
-     "p": 0.375,
+     "p": 0.3333,
      "n": 24
     },
     {
      "entry": "mirror|ref:expected",
      "label": "vs expected player deck (expectedPlayerDeck) under 18-3's field",
-     "p": 0.9167,
+     "p": 0.75,
      "n": 24
     }
    ],
    "copiesApartFromOpen": 18
   }
  ],
- "reproduce": "node tools/bench/bench.js deck --map md --pool ant-scout,antlion-pit,armadillo-guard,badger-lumberjack,banded-sea-krait,barkplate-beetle,bombardier-beetle,caustic-scorpion,chipmunk-forager,chuckwalla-waterbearer,collared-lizard-firekeeper,dune-jackal,dust-devil-kestrel,dust-hyena,fire-ant-raft,fishing-cat,frillneck-duelist,gallery-orb-weaver,giant-cave-huntsman,hoopoe-herald,peregrine-stooper,quillguard,roadrunner-courier,sand-cat,sand-widow,savanna-cheetah,siege-rhino,spitting-cobra,stoat-cutthroat,talon-archer,wolf-spider-mother,worker-ant --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-scout,antlion-pit,armadillo-guard,badger-lumberjack,barkplate-beetle,bombardier-beetle,caustic-scorpion,chipmunk-forager,chuckwalla-waterbearer,collared-lizard-firekeeper,dune-jackal,dust-devil-kestrel,frillneck-duelist,gallery-orb-weaver,quillguard,roadrunner-courier,sand-cat,sand-widow,savanna-cheetah,worker-ant --anchor-min 10 --level 1 --mode map-true"
+ "reproduce": "node tools/bench/bench.js deck --map md --pool ant-scout,antlion-pit,armadillo-guard,badger-lumberjack,banded-sea-krait,barkplate-beetle,bombardier-beetle,caustic-scorpion,chipmunk-forager,chuckwalla-waterbearer,collared-lizard-firekeeper,dune-jackal,dust-devil-kestrel,dust-hyena,fire-ant-raft,fishing-cat,frillneck-duelist,gallery-orb-weaver,giant-cave-huntsman,hoopoe-herald,ladybird-guard,quillguard,roadrunner-courier,sand-cat,sand-widow,savanna-cheetah,siege-rhino,spitting-cobra,stoat-cutthroat,talon-archer,wolf-spider-mother,worker-ant --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor ant-scout,antlion-pit,armadillo-guard,badger-lumberjack,barkplate-beetle,bombardier-beetle,caustic-scorpion,chipmunk-forager,chuckwalla-waterbearer,collared-lizard-firekeeper,dune-jackal,dust-devil-kestrel,frillneck-duelist,gallery-orb-weaver,quillguard,roadrunner-courier,sand-cat,sand-widow,savanna-cheetah,worker-ant --anchor-min 10 --level 1 --mode map-true"
 }

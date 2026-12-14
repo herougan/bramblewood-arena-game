@@ -130,3 +130,15 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   unit-themes (6-3's Fire Ant moved its counts: regenerated again), mobile-nav passes now. Card matrix (local, 215 s): 0 failures, 201 golden
   diffs, every one from the three re-fit cards (their duels; the Cocoon's random Insect hatch; 10 random-deck matches), 61 stalemates as the
   golden had: golden updated (tests/golden/card-matrix.json; before kept at /home/claude/balroad3-work/card-matrix-golden-before.json).
+- 02:05 phase B reduced to the lists that gained cards (Briar Garden +Robin, Redwood Giants +Water Shrew, Sea Grotto +Lamprey, Clovermead +Terrier
+  Pup's WPRO, Windfall Orchard's first BPRO / WPRO): bake2.sh JOBS=PHASE_B2 (log bake-b.log), alongside phase A. Lists that only lost cards
+  their decks did not hold (Mangrove Shallows, The Long Grass, Gatorback Swamp, Sunken Grove, Gannet Cliffs, Sable Swampmire, Morel Hollow,
+  Coral Current) keep their legal decks.
+- 02:55 bake done (39 runs; bake-done.txt). Applied: deck1 apply (14 maps: mf mb mg mp mc m8 mq m7 m2 md mpd mh mr mtg), bpro2 apply (Maps 1-5, 7,
+  8, 10-12, 14, 15; Windfall Orchard's first BPRO), wpro apply (12 maps incl. Windfall Orchard's first WPRO); skill2_pro_rebake (14 fields, 4
+  leaders). Checks: deck1 check / pro_check: only mn (The Glimmer Depths, opens at Map 21) keeps its 7 problems (was 74 of 234 decks with
+  problems, now 7 of 233); bpro2 check ok; wpro check ok. Maps 0-20: PRO 89, BPRO 82, WPRO 41 decks.
+- 03:00 rebuilt; smoke 7/7; package tests: pro 120 sub-checks failing (SKPREM1 left 266; 131 at its base), deck1 12 (as after BALROAD1),
+  bal11-wk crashes as before BALROAD1 (pre-existing), skir1 26 (SKPREM1 28), lead 13 (as base), field3 / tiles1-fields20 / bal2 / trench /
+  unit-themes pass; field4 had a third failure: 19-4's Sand Veil boon needs the Sandstorm (my heatwave+quicksand dropped it): 19-4 back to
+  sandstorm+heatwave (field4 2 failures, as before); PRO fields re-baked again; rebuilt. Final GitHub road and CI next.
