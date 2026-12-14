@@ -1264,7 +1264,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.st-exposed": "its hiding is stripped: Invisible, Evasive, Smoke and Shadow don’t protect it.",
   "ui.st-irradiation": "each round, each token takes 1 Health, Attack or skill point; then 1 token wears off.",
   "ui.st-wet": "takes 1 more from lightning, which runs on to Wet neighbours. Fire or dry weather dries it.",
-  "ui.stx-wet": "Wet: a water hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.",
+  "ui.stx-wet": "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.",
   "ui.stx-poison": "Heals don’t touch it.",
   "ui.ls-bleed": "takes {n} damage as it attacks or uses skills; then −1 stack at the round's end.",
   "ui.ls-exposed": "no hiding for {n} more round{s}: Invisible, Evasive, Smoke and Shadow don’t protect it.",
@@ -3196,7 +3196,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ui32-edited": "Edited since rated: was {was}, now {now}.",
   "ui.ui32-no-skills": "no skills",
   "ui.ui32-triggers": "triggers",
-  "ui.eng20-burn-tip": "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water puts it out.",
+  "ui.eng20-burn-tip": "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.",
   "ui.eng20-wind-calm": "Calm",
   "ui.eng20-wind-calm-tip": "Calm: no wind",
   "ui.eng20-wind-heavy-back": "Heavy wind at your back",
@@ -4445,7 +4445,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sk-guard-codex": "While it lives. When it is gone, they keep at least 1 Health. Two Guards add up.",
   "ui.sk-weaken-codex": "It never takes Attack below 1.",
   "ui.skn-quick": "Quick",
-  "ui.sk-quick": "Always attacks first, and dodges half the attacks from units without Quick."
+  "ui.sk-quick": "Always attacks first, and dodges half the attacks from units without Quick.",
+  "ui.st-decay": "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.",
+  "ui.st-frozen": "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.",
+  "ui.rules2-stn-lightning": "Lightning",
+  "ui.rules2-st-lightning": "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.",
+  "ui.rules2-float-thaw": "Thawed",
+  "ui.rules2-log-thaw": "🔥 {name} thaws out.",
+  "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n})."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

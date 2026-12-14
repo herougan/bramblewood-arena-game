@@ -4394,7 +4394,6 @@
  "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S": "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S",
  "S: skill value, priced per skill: fixed, value × N, value × N^p, half rule, or trigger weight × value": "S: valor da habilidade, com preço por habilidade: fixo, valor × N, valor × N^p, regra da metade, ou peso do gatilho × valor",
  "Starting level: Base, Starter, Baby and quest cards 0, rewards 1. Worked out from the card, not edited.": "Nível inicial: cartas Base, Starter, Baby e de missão 0, recompensas 1. Calculado da carta, não editável.",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water puts it out.": "Queimadura {n}: 1 dano de fogo no início da rodada, Queimadura cai 1. Golpes de fogo somam 1. A água apaga.",
  "Power: win % vs filler decks, relative to median. Advanced: win % vs top-card decks, minus 50. Played games only.": "Poder: % de vitórias contra decks de enchimento, relativo à mediana. Avançado: % contra decks de cartas top, menos 50. Só partidas jogadas.",
  "Add a status. Resistance: half damage per tick, or -50 chance. Weakness: double, or +50. Immune: never lands.": "Adicionar um estado. Resistência: metade do dano por tique, ou -50 de chance. Fraqueza: dobro, ou +50. Imune: nunca acerta.",
  "Skills this map introduces: no earlier main map's main cards have them. Side maps and Other skills never count.": "Habilidades que este mapa introduz: nenhum mapa principal anterior as tem em suas cartas principais. Mapas secundários e Outras habilidades nunca contam.",
@@ -4792,7 +4791,6 @@
  "When played, the allies beside it are Mighty (deals double) for {n} rounds.": "Ao ser jogada, os aliados ao lado ficam Poderosos (causam o dobro) por {n} rondas.",
  "When it dies, the allies beside it are Mighty (deals double) for {n} rounds.": "Ao morrer, os aliados ao lado ficam Poderosos (causam o dobro) por {n} rondas.",
  "Wet: lightning deals 1 more and runs on to Wet units beside it. A fire hit or dry weather dries it.": "Molhada: o raio causa mais 1 e passa às unidades Molhadas ao lado. Um golpe de fogo ou tempo seco seca-a.",
- "Wet: a water hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Molhada: um golpe de água, estar na água (uma unidade Nadadora ou de Maré sempre; qualquer unidade não voadora com a Maré alta) ou a Chuva. Um silvado nunca fica Molhado.",
  "It is lightning: a Wet unit takes 1 more and passes it on to Wet units beside it; Resist halves it.": "É raio: uma unidade Molhada sofre mais 1 e passa-o às unidades Molhadas ao lado; a Resistência reduz a metade.",
  "{name} is soaked: Wet. 💧": "{name} fica encharcada: Molhada. 💧",
  "{name} is dried by the fire.": "{name} é seca pelo fogo.",
@@ -5680,5 +5678,14 @@
  "When it dies, every unit beside or facing it, yours too, is Fragile (takes double) for {n} rounds.": "Ao morrer, cada unidade ao lado ou à frente, as tuas também, fica Frágil (sofre o dobro) por {n} rondas.",
  "Remove up to N physical debuffs from a chosen target (this card by default): Bleed, Scar, Corrosion, Fragile (Embrittle, Rend), Exposed, Exploit, Feeble, Shocked, Staggered, shredded Armor, Daunt. Empty: all. Not Poison, Freeze or Stun.": "Remove até N enfraquecimentos físicos de um alvo escolhido (esta carta por defeito): Sangramento, Cicatriz, Corrosão, Frágil (Fragilizar, Rasgo), Exposto, Explorar, Fraco, Choque, Cambaleio, Armadura rasgada, Intimidação. Vazio: todos. Não Veneno, Congelamento nem Atordoamento.",
  "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Fragile, Feeble); Fragile and Feeble keep their cap.": "A partir da segunda ronda, no início de cada ronda, enquanto estiver no tabuleiro (em Espera também). Só crescem os estados que o inimigo já tem (Veneno, Sangramento, Queimadura, Decomposição, Corrosão, Congelamento, Explorar, Frágil, Fraco); Frágil e Fraco mantêm o seu limite.",
- "Vulnerable": "Vulnerável"
+ "Vulnerable": "Vulnerável",
+ "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "no início de cada ronda, sofre dano e perde Ataque igual às suas acumulações. Não pode curar-se.",
+ "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "não pode atacar e a sua Espera não desce. Um golpe de fogo descongela-a.",
+ "Lightning": "Raio",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "um golpe de raio de uma unidade também salta 1 para uma unidade ao lado do alvo. Uma unidade Molhada sofre mais 1 e passa-o às Molhadas ao lado.",
+ "Thawed": "Descongelada",
+ "{name} thaws out.": "{name} descongela.",
+ "Lightning arcs off {name} ({n}).": "O raio salta de {name} ({n}).",
+ "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Queimadura {n}: 1 dano de fogo no início da rodada, Queimadura cai 1. Golpes de fogo somam 1. A água ou um golpe de gelo apaga.",
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Molhada: um golpe de água ou de gelo, estar na água (uma unidade Nadadora ou de Maré sempre; qualquer unidade não voadora com a Maré alta) ou a Chuva. Um silvado nunca fica Molhado."
 }

@@ -4393,7 +4393,6 @@
  "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S": "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S",
  "S: skill value, priced per skill: fixed, value × N, value × N^p, half rule, or trigger weight × value": "S：スキル値。スキルごとの価格：固定、値 × N、値 × N^p、半分ルール、またはトリガー重み × 値",
  "Starting level: Base, Starter, Baby and quest cards 0, rewards 1. Worked out from the card, not edited.": "初期レベル：Base・Starter・Baby・クエストのカードは0、報酬は1。カードから算出され、編集不可。",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water puts it out.": "燃焼 {n}：ラウンド開始時に炎ダメージ1、燃焼は1減る。炎の攻撃で1増える。水で消える。",
  "Power: win % vs filler decks, relative to median. Advanced: win % vs top-card decks, minus 50. Played games only.": "強さ：フィラーデッキ相手の勝率 %、中央値との差。上級：上位カードのデッキ相手の勝率 % から50を引く。プレイした試合のみ。",
  "Add a status. Resistance: half damage per tick, or -50 chance. Weakness: double, or +50. Immune: never lands.": "状態を追加。耐性：1ティックのダメージ半減、または確率 -50。弱点：2倍、または +50。無効：決まらない。",
  "Skills this map introduces: no earlier main map's main cards have them. Side maps and Other skills never count.": "このマップが導入するスキル：以前のメインマップのメインカードにないもの。サイドマップとその他のスキルは数えない。",
@@ -4791,7 +4790,6 @@
  "When played, the allies beside it are Mighty (deals double) for {n} rounds.": "出したとき、隣の味方が{n}ラウンド怪力（与えるダメージ2倍）。",
  "When it dies, the allies beside it are Mighty (deals double) for {n} rounds.": "倒れると、隣の味方が{n}ラウンド怪力（与えるダメージ2倍）。",
  "Wet: lightning deals 1 more and runs on to Wet units beside it. A fire hit or dry weather dries it.": "濡れ：雷ダメージ+1、隣の濡れたユニットにも伝わる。炎の命中か乾いた天気で乾く。",
- "Wet: a water hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "濡れ：水の命中、水の中にいる（スイマーや潮ユニットは常に、潮が満ちている間は飛行しない全ユニット）、または雨。いばらは濡れない。",
  "It is lightning: a Wet unit takes 1 more and passes it on to Wet units beside it; Resist halves it.": "雷なので、濡れたユニットは+1を受け、隣の濡れたユニットにも伝える。耐性で半減。",
  "{name} is soaked: Wet. 💧": "{name}はずぶ濡れ：濡れ。💧",
  "{name} is dried by the fire.": "{name}は炎に乾かされた。",
@@ -5679,5 +5677,14 @@
  "When it dies, every unit beside or facing it, yours too, is Fragile (takes double) for {n} rounds.": "倒れると、隣と向かいのユニットすべて（味方も）が{n}ラウンドもろくなる（受けるダメージ2倍）。",
  "Remove up to N physical debuffs from a chosen target (this card by default): Bleed, Scar, Corrosion, Fragile (Embrittle, Rend), Exposed, Exploit, Feeble, Shocked, Staggered, shredded Armor, Daunt. Empty: all. Not Poison, Freeze or Stun.": "選んだ対象（既定はこのカード）の物理的な弱体を最大N個消す：出血、傷跡、腐食、もろい（脆化、引き裂き）、暴露、弱点突き、ひ弱、感電、よろめき、裂けた装甲、威圧。空欄：すべて。毒・凍結・スタンは除く。",
  "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Fragile, Feeble); Fragile and Feeble keep their cap.": "2ラウンド目から、各ラウンドの開始時、場にいる間（待機中も）。敵がすでに持つ状態だけが増える（毒、出血、炎上、腐敗、腐食、凍結、弱点、もろい、衰弱）。もろいと衰弱は上限のまま。",
- "Vulnerable": "脆弱化"
+ "Vulnerable": "脆弱化",
+ "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "毎ラウンド開始時、スタック数だけダメージを受け、攻撃が下がる。回復できない。",
+ "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "攻撃できず、待機も進まない。炎の命中で解ける。",
+ "Lightning": "雷",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "ユニットの雷の命中は、対象の隣のユニット1体にも1跳ねる。濡れたユニットは1多く受け、隣の濡れたユニットに伝える。",
+ "Thawed": "解凍",
+ "{name} thaws out.": "{name}が解けた。",
+ "Lightning arcs off {name} ({n}).": "雷が{name}から跳ねた（{n}）。",
+ "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "燃焼 {n}：ラウンド開始時に炎ダメージ1、燃焼は1減る。炎の攻撃で1増える。水か冷気の命中で消える。",
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "濡れ：水か冷気の命中、水の中にいる（スイマーや潮ユニットは常に、潮が満ちている間は飛行しない全ユニット）、または雨。いばらは濡れない。"
 }

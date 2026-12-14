@@ -4392,7 +4392,6 @@
  "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S": "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S",
  "S: skill value, priced per skill: fixed, value × N, value × N^p, half rule, or trigger weight × value": "S: Fertigkeitswert, je Fertigkeit bepreist: fest, Wert × N, Wert × N^p, Halbregel oder Auslösergewicht × Wert",
  "Starting level: Base, Starter, Baby and quest cards 0, rewards 1. Worked out from the card, not edited.": "Startstufe: Basis-, Starter-, Baby- und Questkarten 0, Belohnungen 1. Aus der Karte berechnet, nicht bearbeitbar.",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water puts it out.": "Brennen {n}: 1 Feuerschaden zu Rundenbeginn, Brennen sinkt um 1. Feuertreffer erhöhen um 1. Wasser löscht es.",
  "Power: win % vs filler decks, relative to median. Advanced: win % vs top-card decks, minus 50. Played games only.": "Stärke: Siegquote % gegen Füllerdecks, relativ zum Median. Fortgeschritten: % gegen Top-Kartendecks, minus 50. Nur gespielte Partien.",
  "Add a status. Resistance: half damage per tick, or -50 chance. Weakness: double, or +50. Immune: never lands.": "Status hinzufügen. Resistenz: halber Schaden pro Tick oder -50 Chance. Schwäche: doppelt oder +50. Immun: wirkt nie.",
  "Skills this map introduces: no earlier main map's main cards have them. Side maps and Other skills never count.": "Fertigkeiten, die diese Karte einführt: keine frühere Hauptkarte hat sie auf ihren Hauptkarten. Nebenkarten und Andere Fertigkeiten zählen nie.",
@@ -4790,7 +4789,6 @@
  "When played, the allies beside it are Mighty (deals double) for {n} rounds.": "Beim Ausspielen sind die Verbündeten daneben {n} Runden lang Mächtig (machen doppelt).",
  "When it dies, the allies beside it are Mighty (deals double) for {n} rounds.": "Stirbt sie, sind die Verbündeten daneben {n} Runden lang Mächtig (machen doppelt).",
  "Wet: lightning deals 1 more and runs on to Wet units beside it. A fire hit or dry weather dries it.": "Nass: Blitz macht 1 mehr und springt auf nasse Einheiten daneben über. Ein Feuertreffer oder trockenes Wetter trocknet sie.",
- "Wet: a water hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Nass: ein Wassertreffer, im Wasser stehen (eine Schwimmer- oder Flut-Einheit immer; jede nicht fliegende Einheit, solange die Flut steigt) oder Regen. Eine Dornenhecke ist nie nass.",
  "It is lightning: a Wet unit takes 1 more and passes it on to Wet units beside it; Resist halves it.": "Es ist Blitz: Eine nasse Einheit nimmt 1 mehr und gibt ihn an nasse Einheiten daneben weiter; Resistenz halbiert ihn.",
  "{name} is soaked: Wet. 💧": "{name} ist durchnässt: Nass. 💧",
  "{name} is dried by the fire.": "{name} wird vom Feuer getrocknet.",
@@ -5678,5 +5676,14 @@
  "When it dies, every unit beside or facing it, yours too, is Fragile (takes double) for {n} rounds.": "Stirbt sie, ist jede Einheit daneben oder gegenüber, auch deine, {n} Runden lang zerbrechlich (nimmt doppelt).",
  "Remove up to N physical debuffs from a chosen target (this card by default): Bleed, Scar, Corrosion, Fragile (Embrittle, Rend), Exposed, Exploit, Feeble, Shocked, Staggered, shredded Armor, Daunt. Empty: all. Not Poison, Freeze or Stun.": "Entfernt bis zu N körperliche Schwächungen von einem gewählten Ziel (standardmäßig diese Karte): Blutung, Narbe, Korrosion, Zerbrechlich (Versprödung, Zerreißen), Entblößt, Ausnutzen, Schwächlich, Schock, Taumeln, zerfetzte Rüstung, Einschüchterung. Leer: alle. Nicht Gift, Frost oder Betäubung.",
  "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Fragile, Feeble); Fragile and Feeble keep their cap.": "Ab der zweiten Runde, zu Beginn jeder Runde, solange es auf dem Feld ist (auch wartend). Nur Zustände, die ein Feind schon hat, wachsen (Gift, Blutung, Brand, Verfall, Korrosion, Frost, Ausnutzen, Zerbrechlich, Schwach); Zerbrechlich und Schwach behalten ihre Obergrenze.",
- "Vulnerable": "Verwundbar"
+ "Vulnerable": "Verwundbar",
+ "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "erleidet zu Beginn jeder Runde Schaden und verliert Angriff in Höhe seiner Stapel. Es kann nicht heilen.",
+ "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "kann nicht angreifen, und sein Warten läuft nicht ab. Ein Feuertreffer taut es auf.",
+ "Lightning": "Blitz",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "ein Blitztreffer einer Einheit springt auch mit 1 auf eine Einheit neben dem Ziel über. Eine nasse Einheit nimmt 1 mehr und gibt ihn an nasse Nachbarn weiter.",
+ "Thawed": "Aufgetaut",
+ "{name} thaws out.": "{name} taut auf.",
+ "Lightning arcs off {name} ({n}).": "Der Blitz springt von {name} über ({n}).",
+ "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Brennen {n}: 1 Feuerschaden zu Rundenbeginn, Brennen sinkt um 1. Feuertreffer erhöhen um 1. Wasser oder ein Frosttreffer löscht es.",
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Nass: ein Wasser- oder Frosttreffer, im Wasser stehen (eine Schwimmer- oder Flut-Einheit immer; jede nicht fliegende Einheit, solange die Flut steigt) oder Regen. Eine Dornenhecke ist nie nass."
 }

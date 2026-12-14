@@ -4393,7 +4393,6 @@
  "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S": "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S",
  "S: skill value, priced per skill: fixed, value × N, value × N^p, half rule, or trigger weight × value": "S：技能值，按技能定價：固定值、值 × N、值 × N^p、減半規則，或觸發權重 × 值",
  "Starting level: Base, Starter, Baby and quest cards 0, rewards 1. Worked out from the card, not edited.": "初始等級：Base、Starter、Baby 和任務卡為 0，獎勵卡為 1。由卡牌推算，不可編輯。",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water puts it out.": "燃燒 {n}：每回合開始受 1 點火焰傷害，燃燒減 1。火焰攻擊加 1。水可撲滅。",
  "Power: win % vs filler decks, relative to median. Advanced: win % vs top-card decks, minus 50. Played games only.": "強度：對陣普通填充牌組的勝率 %，相對於中位數。進階：對陣頂級卡牌組的勝率 % 減 50。僅計已出牌的對局。",
  "Add a status. Resistance: half damage per tick, or -50 chance. Weakness: double, or +50. Immune: never lands.": "新增狀態。抗性：每跳傷害減半，或機率 -50。弱點：加倍，或 +50。免疫：永不生效。",
  "Skills this map introduces: no earlier main map's main cards have them. Side maps and Other skills never count.": "本地圖引入的技能：之前主地圖的主卡都沒有。支線地圖和其他技能不計入。",
@@ -4791,7 +4790,6 @@
  "When played, the allies beside it are Mighty (deals double) for {n} rounds.": "打出時，身旁的友軍強力（造成雙倍傷害）{n}回合。",
  "When it dies, the allies beside it are Mighty (deals double) for {n} rounds.": "陣亡時，身旁的友軍強力（造成雙倍傷害）{n}回合。",
  "Wet: lightning deals 1 more and runs on to Wet units beside it. A fire hit or dry weather dries it.": "潮溼：雷電多造成1點，並傳給身旁的潮溼單位。火焰命中或乾燥天氣會使其變乾。",
- "Wet: a water hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "潮溼：被水命中、身處水中（游泳或潮汐單位始終如此；漲潮時任何不飛行的單位）或下雨。荊棘堡從不潮溼。",
  "It is lightning: a Wet unit takes 1 more and passes it on to Wet units beside it; Resist halves it.": "這是雷電：潮溼單位多受1點，並傳給身旁的潮溼單位；抗性減半。",
  "{name} is soaked: Wet. 💧": "{name}溼透了：潮溼。💧",
  "{name} is dried by the fire.": "{name}被火烤乾了。",
@@ -5679,5 +5677,14 @@
  "When it dies, every unit beside or facing it, yours too, is Fragile (takes double) for {n} rounds.": "陣亡時，身旁或對面的每個單位（包括你的）脆弱（受到雙倍傷害）{n}回合。",
  "Remove up to N physical debuffs from a chosen target (this card by default): Bleed, Scar, Corrosion, Fragile (Embrittle, Rend), Exposed, Exploit, Feeble, Shocked, Staggered, shredded Armor, Daunt. Empty: all. Not Poison, Freeze or Stun.": "移除所選目標（預設此卡）至多N個物理減益：流血、傷疤、腐蝕、脆弱（致脆、撕裂）、暴露、破綻、孱弱、感電、踉蹌、破損護甲、威嚇。留空：全部。不含中毒、冰凍和暈眩。",
  "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Fragile, Feeble); Fragile and Feeble keep their cap.": "從第二回合起，每回合開始時，只要它在場上（等待中也算）。只有敵人已有的狀態會增加（中毒、流血、灼燒、腐朽、腐蝕、冰凍、破綻、脆弱、虛弱）；脆弱和虛弱仍有上限。",
- "Vulnerable": "易傷"
+ "Vulnerable": "易傷",
+ "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "每輪開始時，受到等同於層數的傷害並失去等同於層數的攻擊。它無法治療。",
+ "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "無法攻擊，等待也不會減少。火焰命中會使其解凍。",
+ "Lightning": "閃電",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "單位的雷電命中還會跳向目標身旁的一個單位，造成1點傷害。潮溼單位多受1點，並傳給身旁的潮溼單位。",
+ "Thawed": "解凍",
+ "{name} thaws out.": "{name}解凍了。",
+ "Lightning arcs off {name} ({n}).": "雷電從{name}跳出（{n}）。",
+ "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "燃燒 {n}：每回合開始受 1 點火焰傷害，燃燒減 1。火焰攻擊加 1。水或冰霜命中可撲滅。",
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "潮溼：被水或冰霜命中、身處水中（游泳或潮汐單位始終如此；漲潮時任何不飛行的單位）或下雨。荊棘堡從不潮溼。"
 }

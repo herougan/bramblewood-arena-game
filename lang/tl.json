@@ -4393,7 +4393,6 @@
  "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S": "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S",
  "S: skill value, priced per skill: fixed, value × N, value × N^p, half rule, or trigger weight × value": "S: halaga ng kakayahan, may presyo bawat kakayahan: nakapirmi, halaga × N, halaga × N^p, tuntuning kalahati, o bigat ng trigger × halaga",
  "Starting level: Base, Starter, Baby and quest cards 0, rewards 1. Worked out from the card, not edited.": "Panimulang antas: Base, Starter, Baby at quest na card 0, gantimpala 1. Kinukuwenta mula sa card, hindi ine-edit.",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water puts it out.": "Pagkasunog {n}: 1 pinsala ng apoy sa simula ng round, bumababa ng 1 ang Pagkasunog. Dagdag 1 ang tama ng apoy. Pinapatay ito ng tubig.",
  "Power: win % vs filler decks, relative to median. Advanced: win % vs top-card decks, minus 50. Played games only.": "Lakas: % ng panalo vs filler na deck, kaugnay ng median. Advanced: % vs deck ng top card, bawas 50. Mga nilaro lang.",
  "Add a status. Resistance: half damage per tick, or -50 chance. Weakness: double, or +50. Immune: never lands.": "Magdagdag ng status. Resistensya: kalahating pinsala bawat tick, o -50 tsansa. Kahinaan: doble, o +50. Immune: hindi tatama.",
  "Skills this map introduces: no earlier main map's main cards have them. Side maps and Other skills never count.": "Mga kakayahang inilalabas ng mapang ito: wala nito sa mga pangunahing card ng naunang pangunahing mapa. Hindi binibilang ang side map at Iba pang kakayahan.",
@@ -4791,7 +4790,6 @@
  "When played, the allies beside it are Mighty (deals double) for {n} rounds.": "Kapag nilaro, Makapangyarihan (doble ang tama) ang mga katabing kakampi nang {n} round.",
  "When it dies, the allies beside it are Mighty (deals double) for {n} rounds.": "Kapag namatay, Makapangyarihan (doble ang tama) ang mga katabing kakampi nang {n} round.",
  "Wet: lightning deals 1 more and runs on to Wet units beside it. A fire hit or dry weather dries it.": "Basa: dagdag na 1 ang kidlat at tumutuloy sa mga katabing Basang unit. Natutuyo ito sa tama ng apoy o tuyong panahon.",
- "Wet: a water hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Basa: tama ng tubig, nasa tubig (laging ang Swimmer o Tide unit; anumang hindi lumilipad habang mataas ang Tide) o Ulan. Hindi kailanman Basa ang bramble.",
  "It is lightning: a Wet unit takes 1 more and passes it on to Wet units beside it; Resist halves it.": "Kidlat ito: dagdag na 1 sa Basang unit at ipinapasa sa mga katabing Basang unit; hinahati ng Resist.",
  "{name} is soaked: Wet. 💧": "Nabasa ang {name}: Basa. 💧",
  "{name} is dried by the fire.": "Natuyo ng apoy ang {name}.",
@@ -5679,5 +5677,14 @@
  "When it dies, every unit beside or facing it, yours too, is Fragile (takes double) for {n} rounds.": "Kapag namatay, Marupok (doble ang tinatanggap) ang bawat unit na katabi o kaharap nito, pati iyo, nang {n} round.",
  "Remove up to N physical debuffs from a chosen target (this card by default): Bleed, Scar, Corrosion, Fragile (Embrittle, Rend), Exposed, Exploit, Feeble, Shocked, Staggered, shredded Armor, Daunt. Empty: all. Not Poison, Freeze or Stun.": "Alisin ang hanggang N pisikal na debuff ng napiling target (ang kard na ito kung wala): Pagdurugo, Peklat, Kalawang, Marupok (Pamarupok, Punit), Nalantad, Samantalahin, Mahina, Kuryente, Pagsuray, punit na Baluti, Pananakot. Walang laman: lahat. Hindi Lason, Yelo o Pagkatigil.",
  "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Fragile, Feeble); Fragile and Feeble keep their cap.": "Mula sa ikalawang round, sa simula ng bawat round, habang nasa board ito (kahit naghihintay). Ang mga status lang na mayroon na ang kalaban ang lumalaki (Lason, Pagdurugo, Paso, Pagkabulok, Kalawang, Yelo, Exploit, Marupok, Mahina); may hangganan pa rin ang Marupok at Mahina.",
- "Vulnerable": "Bulnerable"
+ "Vulnerable": "Bulnerable",
+ "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "sa simula ng bawat round, napipinsala at nawawalan ng Atake na katumbas ng patong nito. Hindi ito gumagaling.",
+ "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "hindi makaatake, at hindi bumababa ang Hintay nito. Natutunaw ito sa tama ng apoy.",
+ "Lightning": "Kidlat",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "tumatalon din ng 1 ang tama ng kidlat ng isang unit sa unit na katabi ng target nito. Dagdag na 1 sa Basang unit at ipinapasa nito sa mga Basang katabi.",
+ "Thawed": "Natunaw",
+ "{name} thaws out.": "Natunaw si {name}.",
+ "Lightning arcs off {name} ({n}).": "Tumalon ang kidlat mula kay {name} ({n}).",
+ "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Pagkasunog {n}: 1 pinsala ng apoy sa simula ng round, bumababa ng 1 ang Pagkasunog. Dagdag 1 ang tama ng apoy. Pinapatay ito ng tubig o tama ng lamig.",
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Basa: tama ng tubig o lamig, nasa tubig (laging ang Swimmer o Tide unit; anumang hindi lumilipad habang mataas ang Tide) o Ulan. Hindi kailanman Basa ang bramble."
 }

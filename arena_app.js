@@ -3200,9 +3200,9 @@ const SKILL_COUNTER_EXTRA = {exileAns: '🌫 Exile'};
 const STATUS_KEYWORDS = [
   {k:'poison', re:/\b(venom(?:ed|s)?|envenom(?:ed|s)?|poison(?:ed|s)?)\b/gi /* ENG33: Venom */, name:'Poison', c:'#3fa535', text:TX('ui.st-poison'), codex:TX('ui.stx-poison')} /* 2026-10-18 (package D): terse */,
   {k:'bleed', re:/\b(bleed(?:ing|s)?|bled)\b/gi, name:'Bleed', c:'#d0344a', text:TX('ui.st-bleed')} /* 2026-10-18 (package D): terse */,
-  {k:'decay', re:/\b(decay(?:ing|s)?)\b/gi, name:'Decay', c:'#8d8a2e', text:'at the start of each round, takes damage and loses Attack equal to its stacks.'},
+  {k:'decay', re:/\b(decay(?:ing|s)?)\b/gi, name:'Decay', c:'#8d8a2e', text:TX('ui.st-decay')}, // RULES2 (2026-12-15, ELEM1-1 a): + it can't heal
   {k:'corrode', re:/\b(corrode[ds]?)\b/gi, name:'Corrode', c:'#b8732c', text:TX('ui.daunt2-corrode-st')}, // DAUNT2 (2026-11-24): ENG16's refresh rule
-  {k:'freeze', re:/\b(freez(?:e|es|ing)|frozen)\b/gi, /* + Freezes (2026-10-16 skill audit) */ name:'Frozen', c:'#3d9fd8', text:'can’t attack, and its Wait doesn’t tick down.'},
+  {k:'freeze', re:/\b(freez(?:e|es|ing)|frozen)\b/gi, /* + Freezes (2026-10-16 skill audit) */ name:'Frozen', c:'#3d9fd8', text:TX('ui.st-frozen')}, // RULES2 (2026-12-15, ELEM1-1 a): + a fire hit thaws it
   {k:'sleep', re:/\b(sleep|asleep)\b/gi, name:'Asleep', c:'#8a78d0', text:TX('ui.st-sleep')} /* 2026-10-18 (package D): Sleep N stacks up to N+1 */,
   {k:'paralyze', re:/\b(paraly[sz]ed?)\b/gi, name:'Paralyzed', c:'#c9a417', text:'each round, a coin flip decides whether it can act.'},
   {k:'stun', re:/\b(stun(?:ned|s)?)\b/gi, name:'Stunned', c:'#d08a1c', text:'skips its next attack, and its Wait doesn’t tick that round.'},
@@ -3225,6 +3225,7 @@ const STATUS_KEYWORDS = [
   // 2026-10-17 (user: "Wet units just take +N damage by default, for every wet counter. Can see this in codex instead."): the general Wet
   // rule (the engine's wetCountOf / wetShockBonus). cs: the game word only, so "wet ground" in plain prose stays plain.
   {k:'brittle', re:/\b(fragile)\b/gi, cs:true, name:TX('ui.eng36-st-brittle'), c:'#7fa7bf', text:TX('ui.st-brittle'), codex:TX('ui.stx-brittle')}, // 2026-10-19 (package GI): Frozen for Shatter; DEC20-SKILLS (2026-11-19, SKN1-13): Embrittle gives Fragile (x2 taken)
+  {k:'lightning', re:/\b(lightning(?= damage))\b/gi, name:TX('ui.rules2-stn-lightning'), c:'#22a7b8', text:TX('ui.rules2-st-lightning')}, // RULES2 (2026-12-15, ELEM1-1 a): the lightning element's arc
   {k:'wet', re:/\b(wet)\b/gi, cs:true, name:'Wet', c:'#2b8fcf', text:TX('ui.st-wet'), codex:TX('ui.stx-wet')} /* 2026-10-18 (package D): terse; where the water counts is in the Codex */, // 2026-10-18 (owner 15:05): the Flood wets every land unit, flyers stay dry
 ];
 // Keywords everywhere (2026-10-12, user: "Highlight keywords like pitch etc. Also, if the keyword has colour, give it some
@@ -37988,7 +37989,7 @@ function runCardCheck(host){
 //   Rarity part: +2 per rarity step on the main ladder (Starter 0, Common 1, Uncommon 2, Rare 3 … Mythic 10), so rarity 10 = +20
 //   (N 30); never more than +20. Quest and special rarities count as the tier they stand for.
 //   Score: (2×Attack + Health + Skills) and (Attack × Health + Skills), each ×1.5 for every skill that makes attacks at (or by)
-//   the card miss about half the time (SB_HALF_MISS: Evasive, Swift, Flying vs ground, Shadow, Blind); those skills cost 0 themselves.
+//   the card miss about half the time (SB_HALF_MISS: Evasive, Quick (key swift), Flying vs ground, Shadow, Blind); those skills cost 0 themselves.
 //   Check (2026-10-14, 22:50): Max(added score, multiplied score) ≤ N. Bounty costs 0.
 // Stat budget v3 (2026-10-17, user: "The N formula is changed. Now A*2 + B + Skills < N and A*B + Skills < (N/3)^2 And N is now
 // 20 + L*2 + Rarity + Wait * 6 + 0.5 * Wait^2 + Lumber * 4 + 0.4 * Lumber^2. Base Rarity defined as 0, Common as 1, and onwards."):
@@ -46807,6 +46808,7 @@ function en20StatusFx(ev, el, rc){ try{
   else if(k === 'en20Dry'){ if(rc) rc.water = ev.total; if(el && fix9WetShown()) floatText(el, '−💧', 'debuff'); }
   else if(k === 'en20Ignite'){ if(rc) rc.burn = ev.total; if(el) floatText(el, '🔥 ' + TX('ui.eng20-float-burn'), 'debuff'); }
   else if(k === 'en20Douse'){ if(rc) rc.burn = 0; if(el) floatText(el, '💧 ' + TX('ui.eng20-float-douse'), 'heal'); }
+  else if(k === 'en20Thaw'){ if(rc) rc.frozen = 0; if(el) floatText(el, '🔥 ' + TX('ui.rules2-float-thaw'), 'buff'); } // RULES2 (2026-12-15, ELEM1-1 a)
   else if(k === 'en20Roll'){ if(rc) rc.wait = (rc.wait||0) + (ev.amount||1); if(el){ floatText(el, '🤸 ' + TX('ui.eng20-float-roll'), 'quick'); try{ if(hasGsap() && !reducedMotion() && fxAtLeast('low')) gsap.fromTo(el, {rotation:0}, {rotation:360, duration:.6, ease:'power2.inOut', clearProps:'rotation'}); }catch(e){} } }
   else if(k === 'en20Glean'){ (ev.from || []).forEach(f=>{ const r = matchState && matchState.replayCards && matchState.replayCards[f.uid]; if(r) r.sk2Berries = 0; const fe = boardCardEl(f.uid); if(fe) floatText(fe, '🫐−' + f.n, 'debuff'); }); if(el) floatText(el, '🫐→💠' + ev.amount, 'buff'); }
   else if(k === 'en20LumberFeast'){ if(rc){ rc.atk = (rc.atk||0) + ev.amount; rc.hp = (rc.hp||0) + ev.amount; rc.maxHp = (rc.maxHp||0) + ev.amount; } if(el) floatText(el, `🪵−${ev.amount} +${ev.amount}/+${ev.amount}`, 'buff'); try{ updateCardAtkDisplay(ev.targetUid); updateCardHpDisplay(ev.targetUid); }catch(e){} }
@@ -53773,6 +53775,7 @@ function ui32FieldLog(ev, nm){
     case 'en20Douse': return {cls:'', text: TX('ui.ui32-log-douse', {name: t()})};
     case 'en20Ignite': return {cls:'', text: TX('ui.ui32-log-ignite', {name: t(), n: ev.total != null ? ev.total : n})};
     case 'en20Roll': return {cls:'', text: TX('ui.ui32-log-roll', {name: t(), n: n || 1})};
+    case 'en20Thaw': return {cls:'', text: TX('ui.rules2-log-thaw', {name: t()})}; // RULES2 (2026-12-15, ELEM1-1 a): fire thaws Frozen
     case 'en20Glean': return {cls:'heal', text: TX('ui.ui32-log-glean', {name: t(), n: n || 0})};
     case 'crosswind': return {cls:'', text: TX('ui.ui32-log-cross', {n: n || 0}), fieldKey:'cross'};
     case 'en20LumberFeast': return {cls:'gold', text: TX('ui.ui32-log-feast', {name: t(), n: n || 0})};
@@ -57816,6 +57819,7 @@ function giLogText(ev, nm){
   if(ev.type === 'statusFx' && ev.kind === 'sunder') return {cls:'', text:TX('ui.e10-log-sunder', {att: nm(ev.attDefId), name: nm(ev.targetDefId)})}; // ENG10 (PROP1-1)
   if(ev.type === 'statusFx' && ev.kind === 'dismantle') return {cls:'', text: ev.ok ? TX('ui.e10-log-dismantle', {att: nm(ev.attDefId)}) : TX('ui.e10-log-dismantle-miss', {att: nm(ev.attDefId)})}; // ENG10 (PROP1-1)
   if(ev.type === 'statusFx' && ev.kind === 'detonate') return {cls:'', text:TX('ui.c3-log-detonate', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount})}; // CONTENT3 (2026-10-26): Detonate N's ticks
+  if(ev.type === 'statusFx' && ev.kind === 'wetChain' && ev.arc) return {cls:'', text:TX('ui.rules2-log-arc', {name: nm(ev.targetDefId), n: ev.amount || 0})}; // RULES2 (2026-12-15, ELEM1-1 a): the lightning's arc
   if(ev.type === 'statusFx' && ev.kind === 'wetChain') return {cls:'', text:TX('ui.s3b-log-wet-chain', {name: nm(ev.targetDefId), n: (ev.uids || []).length})}; // SKILLS3-7 (2026-11-27)
   if(ev.type === 'statusFx' && ev.kind === 'warningColours') return {cls:'', text:TX('ui.s3b-log-wc', {name: nm(ev.attDefId), n: (ev.uids || []).length})}; // Warning Colours (SKILLS3-B)
   if(ev.type === 'statusFx' && ev.kind === 'wcAvoid') return {cls:'', text:TX('ui.s3b-log-wc-avoid', {att: nm(ev.attDefId), name: nm(ev.targetDefId)})};
@@ -57841,7 +57845,7 @@ function giVfx(ev){
     refresh(u); return; }
   // SKILLS3-7 (2026-11-27): the shock chain: a bolt from the Wet unit hit through each Wet unit linked to it, 1 shock each (Health down, the number floats)
   if(ev.type === 'statusFx' && ev.kind === 'wetChain'){ const uids = ev.uids || [], dm = ev.dmgs || [];
-    uids.forEach((u, i)=>{ const rc = rcOf(u); if(rc) rc.hp = Math.max(0, (rc.hp || 0) - (dm[i] || 0)); try{ updateCardHpDisplay(u); }catch(e){} fl(boardCardEl(u), `⚡💧 ${dm[i] || 0}`, 'debuff'); });
+    uids.forEach((u, i)=>{ const rc = rcOf(u); if(rc) rc.hp = Math.max(0, (rc.hp || 0) - (dm[i] || 0)); try{ updateCardHpDisplay(u); }catch(e){} fl(boardCardEl(u), `${ev.arc && !ev.wet ? '⚡' : '⚡💧'} ${dm[i] || 0}`, 'debuff'); }); // RULES2: a dry arc's float has no drop
     try{ const from = boardCardEl(ev.fromUid), to = uids.map(boardCardEl).filter(Boolean); if(window.FX && FX.V && FX.V.owns && FX.V.owns(ev)){ /* 2026-11-27 (VFX2): FX.V.shockHop hops unit to unit, with its own cue */ }
       else if(from && to.length && !reducedMotion() && window.SkillFX && SkillFX.lightning) SkillFX.lightning(from, to, {}); else SoundKit.shockTone && SoundKit.shockTone(); }catch(e){}
     return; }

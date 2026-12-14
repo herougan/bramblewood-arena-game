@@ -4393,7 +4393,6 @@
  "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S": "f × (A × H × m + s × |s|) ≤ {k} × (N/3)², s = {sc} × S",
  "S: skill value, priced per skill: fixed, value × N, value × N^p, half rule, or trigger weight × value": "S : valeur de compétence, au prix de chaque compétence : fixe, valeur × N, valeur × N^p, règle de moitié, ou poids du déclencheur × valeur",
  "Starting level: Base, Starter, Baby and quest cards 0, rewards 1. Worked out from the card, not edited.": "Niveau de départ : cartes Base, Starter, Baby et de quête 0, récompenses 1. Calculé depuis la carte, non modifiable.",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water puts it out.": "Brûlure {n} : 1 dégât de feu au début du round, Brûlure baisse de 1. Les coups de feu en ajoutent 1. L'eau l'éteint.",
  "Power: win % vs filler decks, relative to median. Advanced: win % vs top-card decks, minus 50. Played games only.": "Puissance : % de victoires contre des decks neutres, relatif à la médiane. Avancé : % contre des decks de top cartes, moins 50. Parties jouées seulement.",
  "Add a status. Resistance: half damage per tick, or -50 chance. Weakness: double, or +50. Immune: never lands.": "Ajouter un statut. Résistance : moitié de dégâts par tic, ou -50 de chance. Faiblesse : double, ou +50. Immunité : ne touche jamais.",
  "Skills this map introduces: no earlier main map's main cards have them. Side maps and Other skills never count.": "Compétences que cette carte introduit : aucune carte principale précédente ne les a sur ses cartes principales. Les cartes annexes et Autres compétences ne comptent jamais.",
@@ -4791,7 +4790,6 @@
  "When played, the allies beside it are Mighty (deals double) for {n} rounds.": "Quand elle est jouée, les alliés à côté sont Puissants (infligent double) pendant {n} manches.",
  "When it dies, the allies beside it are Mighty (deals double) for {n} rounds.": "À sa mort, les alliés à côté sont Puissants (infligent double) pendant {n} manches.",
  "Wet: lightning deals 1 more and runs on to Wet units beside it. A fire hit or dry weather dries it.": "Mouillée : la foudre inflige 1 de plus et passe aux unités Mouillées à côté. Un coup de feu ou un temps sec la sèche.",
- "Wet: a water hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Mouillée : un coup d’eau, être dans l’eau (une unité Nageuse ou Marée toujours ; toute unité non volante quand la Marée monte) ou la Pluie. Un roncier n’est jamais Mouillé.",
  "It is lightning: a Wet unit takes 1 more and passes it on to Wet units beside it; Resist halves it.": "C’est la foudre : une unité Mouillée subit 1 de plus et la transmet aux unités Mouillées à côté ; la Résistance la divise par deux.",
  "{name} is soaked: Wet. 💧": "{name} est trempée : Mouillée. 💧",
  "{name} is dried by the fire.": "{name} est séchée par le feu.",
@@ -5679,5 +5677,14 @@
  "When it dies, every unit beside or facing it, yours too, is Fragile (takes double) for {n} rounds.": "À sa mort, chaque unité à côté ou en face, les vôtres aussi, est Fragile (subit double) pendant {n} manches.",
  "Remove up to N physical debuffs from a chosen target (this card by default): Bleed, Scar, Corrosion, Fragile (Embrittle, Rend), Exposed, Exploit, Feeble, Shocked, Staggered, shredded Armor, Daunt. Empty: all. Not Poison, Freeze or Stun.": "Retire jusqu’à N affaiblissements physiques d’une cible choisie (cette carte par défaut) : Saignement, Cicatrice, Corrosion, Fragile (Fragiliser, Lacération), Exposé, Exploiter, Chétive, Choc, Chancelant, Armure déchirée, Intimidation. Vide : tous. Pas le Poison, le Gel ni l’Étourdissement.",
  "From the second round, at each round's start, while it is on the board (Waiting too). Only statuses an enemy already has grow (Poison, Bleed, Burn, Decay, Corrosion, Freeze, Exploit, Fragile, Feeble); Fragile and Feeble keep their cap.": "Dès la deuxième manche, au début de chaque manche, tant qu'il est sur le plateau (même en Attente). Seuls les statuts qu'un ennemi a déjà augmentent (Poison, Saignement, Brûlure, Pourriture, Corrosion, Gel, Exploit, Fragile, Faible) ; Fragile et Faible gardent leur plafond.",
- "Vulnerable": "Vulnérable"
+ "Vulnerable": "Vulnérable",
+ "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "au début de chaque tour, subit des dégâts et perd de l’Attaque égaux à ses cumuls. Elle ne peut pas guérir.",
+ "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "ne peut pas attaquer, et son Attente ne baisse pas. Un coup de feu la dégèle.",
+ "Lightning": "Foudre",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "un coup de foudre d’une unité saute aussi de 1 sur une unité à côté de sa cible. Une unité Mouillée subit 1 de plus et le passe aux unités Mouillées voisines.",
+ "Thawed": "Dégelée",
+ "{name} thaws out.": "{name} dégèle.",
+ "Lightning arcs off {name} ({n}).": "La foudre saute de {name} ({n}).",
+ "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Brûlure {n} : 1 dégât de feu au début du round, Brûlure baisse de 1. Les coups de feu en ajoutent 1. L'eau ou un coup de froid l'éteint.",
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Mouillée : un coup d’eau ou de froid, être dans l’eau (une unité Nageuse ou Marée toujours ; toute unité non volante quand la Marée monte) ou la Pluie. Un roncier n’est jamais Mouillé."
 }

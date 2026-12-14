@@ -3870,7 +3870,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(o.shell) shellUp(card);
     if(o.nul && card.hp <= 0) nullifyKill(card);
     if(o.dmgType === 'heat' || o.dmgType === 'water') en20Elements(card, y, o.dmgType, !!o.ignite); // ENG20 (2026-11-02): fire dries / lights, water soaks / douses
-    if(o.dmgType === 'shock' && y > 0 && wasWet) wetChainFrom(card, o.killerUid, o.killerDefId); // SKILLS3-7 (2026-11-27): the shock chain through Wet neighbours
+    if(o.dmgType === 'shock' && y > 0){ const chained = wasWet ? wetChainFrom(card, o.killerUid, o.killerDefId) : null; // SKILLS3-7 (2026-11-27): the shock chain through Wet neighbours
+      if(o.ignite) shockArcFrom(card, chained, o.killerUid, o.killerDefId); } // RULES2 (2026-12-15, ELEM1-1 a): a unit's lightning hit arcs 1 to a unit beside
     if(o.dmgType === 'cold') eng28Chill(card, y, !!o.ignite); // ENG28 (2026-11-07): frost damage plus 1 Freeze counter
     return {dmg, tempSoak};
   }
@@ -7965,7 +7966,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     t.wound = Math.max(t.wound||0, n); t._woundJustSet = true;
     if(recordEvents && events) events.push({type:'statusFx', kind:'wound', side:sideOf(pid), attDefId:att.defId, attUid:att.uid, targetSide:sideOf(otherId(pid)), targetDefId:t.defId, targetUid:t.uid, amount:t.wound});
   }
-  function noHeal(c){ return !!c && (c.wither > 0 || c.wound > 0); }
+  function noHeal(c){ return !!c && (c.wither > 0 || c.wound > 0 || c.decay > 0 /* RULES2 (2026-12-15, ELEM1-1 a): a Decaying unit can't heal */); }
   function applyWitherTicks(players, sideOf, stats, events){
     let any = false;
     [players[1], players[2]].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{ // + a raid's middle / back rows (2026-10-19, RR)
@@ -8146,6 +8147,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   //     burnPerHit (1) Burn (stacking; 1 fire at each round's start, one counter off a tick). Field fire lights nothing. A unit that resists fire
   //     (Resist, Immune, Dry) never burns. A water hit puts Burn out.
   //   Stop, Drop and Roll (effects.dropRoll): when it would start Burning it rolls instead: no Burn, Wait +1. The hit's damage still lands.
+  //   RULES2 (2026-12-15, decision ELEM1-1 a): any fire hit thaws a Frozen unit; a unit's frost hit puts Burn out and leaves it Wet (eng28Chill);
+  //     a unit's lightning hit arcs 1 to a unit beside its target (shockArcFrom); a Decaying unit can't heal (noHeal).
   const EN20 = Object.assign({burnRounds:2, burnPerHit:1 /* ENG28 (2026-11-07) */, burnDmg:1, rollWait:1, crossHp:2, heavyCrossHp:5, lumberFeastN:3} /* BIOME3 (2026-12-06): heavyHeadCut gone (a Headwind does nothing) */, (opts && opts.eng20) || {});
   function en20Ev(card, kind, extra){ if(!recordEvents || !shieldEvents || !card) return; const pid = ownerPidOfCard(card), side = shieldSideOf ? shieldSideOf(pid) : (pid===1 ? 'A' : 'B');
     shieldEvents.push(Object.assign({type:'statusFx', kind, side, attUid:card.uid, attDefId:card.defId, targetSide:side, targetUid:card.uid, targetDefId:card.defId}, extra || {})); }
@@ -8158,6 +8161,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(!(card.water > 0)){ card.water = 1; en20Ev(card, 'en20Soak', {amount: 1, total: 1}); }
       return; }
     if(dmgType !== 'heat') return;
+    if(card.frozen > 0 && card.hp > 0){ card.frozen = 0; card._frozenJustSet = false; en20Ev(card, 'en20Thaw'); } // RULES2 (2026-12-15, ELEM1-1 a): fire thaws Frozen
     if(card.water > 0){ card.water = 0; en20Ev(card, 'en20Dry', {amount: 1, total: 0}); return; } // SKILLS3-7: a fire hit on a Wet unit ends Wet and lights nothing
     if(!ignite || !(card.hp > 0) || resistFactor(card.defId, 'heat') < 1) return; // fire Resist / Immune (and Dry): it never burns
     if(effectsOf(card).dropRoll){ card.burn = 0; card.wait = (card.wait || 0) + EN20.rollWait; en20Ev(card, 'en20Roll', {amount: EN20.rollWait}); return; }
@@ -8172,6 +8176,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // (counters don't stack, so a unit hit every round is held, never locked for several). It replaces Ice Arrow / Ice's 1 in 2 roll.
   function eng28Chill(card, y, fromUnit){
     if(!card || card.kind === 'hq' || card.gap || !(y > 0) || !fromUnit || !(card.hp > 0) || card.cageOf) return;
+    // RULES2 (2026-12-15, decision ELEM1-1 a: "frost puts out Burn and adds 1 Wet"): the same frost hit puts Burn out and leaves it Wet (water's rule: Soak Resist / Immune hold the Wet off)
+    if(card.burn > 0){ card.burn = 0; en20Ev(card, 'en20Douse'); }
+    if(!(card.water > 0) && eng36Lands(card, 'soak')){ card.water = 1; en20Ev(card, 'en20Soak', {amount: 1, total: 1}); }
     if(resistFactor(card.defId, 'cold') < 1 || relictOf(card) || card.frozen > 0) return;
     if(!eng36Lands(card, 'freeze')) return; // ENG36 (2026-11-08)
     card.frozen = 1; en20Ev(card, 'freeze', {amount: 1, eng28: true});
@@ -8266,11 +8273,29 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(wetChainNow || !curPlayers) return; const pid = ownerPidOfCard(card), pl = curPlayers[pid]; if(!pl) return;
     const seen = new Set([card]), hits = [], queue = [card];
     while(queue.length){ const at = queue.shift(); adjacentOf(pl, at).forEach(c=>{ if(!c || seen.has(c) || c.gap || !(c.hp > 0) || c.cageOf || !isWetUnit(c)) return; seen.add(c); hits.push(c); queue.push(c); }); }
-    if(!hits.length) return; wetChainNow = true; const dmgs = [];
+    if(!hits.length) return hits; wetChainNow = true; const dmgs = [];
     try{ hits.forEach(c=>{ const hp0 = c.hp; damageCardFlat(c, 1, 'shock', attDefId || null, attUid != null ? attUid : null, {wetChain: true}); dmgs.push(Math.max(0, hp0 - c.hp)); }); } // damageCardFlat credits a kill to the attacker
     finally{ wetChainNow = false; }
     if(recordEvents && shieldEvents){ const sd = shieldSideOf ? shieldSideOf(pid) : (pid === 1 ? 'A' : 'B'), od = shieldSideOf ? shieldSideOf(otherId(pid)) : (pid === 1 ? 'B' : 'A');
       shieldEvents.push({type:'statusFx', kind:'wetChain', side:od, attUid: attUid != null ? attUid : null, attDefId: attDefId || null, targetSide:sd, targetUid:card.uid, targetDefId:card.defId, fromUid:card.uid, uids:hits.map(c=> c.uid), dmgs, amount:dmgs.reduce((a, b)=> a + b, 0)}); }
+    return hits;
+  }
+  // RULES2 (2026-12-15, decision ELEM1-1 a: "shock arcs 1 to a neighbour and chains through Wet"): a unit's lightning (shock) hit that lands
+  // (its swing, a bolt or shot at its target, a damage skill) arcs SHOCK_ARC to one unit beside the target on that side (a seeded pick, as
+  // Electricity's), never one the Wet chain just hit. The arc has the Wet rule (+1 on a Wet unit, then the chain through the Wet units beside
+  // it) and starts no arc; nor do spread hits (noShockArc: Electricity's arc, Chain Lightning's jumps, a Blast's side bolts, the Wet chain;
+  // field lightning has no attacker). Shown as a wetChain event {arc: true} (the board's bolt hop and Health).
+  const SHOCK_ARC = 1; let shockArcNow = false;
+  function noShockArc(fn){ const was = shockArcNow; shockArcNow = true; try{ return fn(); } finally{ shockArcNow = was; } }
+  function shockArcFrom(card, skip, attUid, attDefId){
+    if(shockArcNow || wetChainNow || !curPlayers || !card || card.kind === 'hq') return; const pid = ownerPidOfCard(card), pl = curPlayers[pid]; if(!pl) return;
+    const near = adjacentOf(pl, card).filter(c=> c && c !== card && !c.gap && c.hp > 0 && !c.cageOf && !(skip && skip.includes(c))); if(!near.length) return;
+    const arc = near[Math.floor(rnd() * near.length)], hp0 = arc.hp, wet = isWetUnit(arc);
+    const ev = recordEvents && shieldEvents ? {type:'statusFx', kind:'wetChain', arc:true, wet: wet || undefined, side: shieldSideOf ? shieldSideOf(otherId(pid)) : (pid === 1 ? 'B' : 'A'), attUid: attUid != null ? attUid : null, attDefId: attDefId || null,
+      targetSide: shieldSideOf ? shieldSideOf(pid) : (pid === 1 ? 'A' : 'B'), targetUid:card.uid, targetDefId:card.defId, fromUid:card.uid, uids:[arc.uid], dmgs:[0], amount:0} : null;
+    if(ev) shieldEvents.push(ev); // ahead of the chain the arc may start
+    noShockArc(()=> damageCardFlat(arc, SHOCK_ARC, 'shock', attDefId || null, attUid != null ? attUid : null, {shockArc: true}));
+    if(ev){ const d = Math.max(0, hp0 - arc.hp); ev.dmgs = [d]; ev.amount = d; }
   }
   // Electricity N: its landed hits arc to one enemy unit beside the target (a seeded pick) for N lightning (shock) damage (+ the Wet
   // rule above). 2026-10-17: the wet target's extra 1-damage zap and the arc's own +1 are gone (Wet is general now).
@@ -8280,7 +8305,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const wetA = arc ? wetCountOf(arc) : 0;
     if(recordEvents && events) events.push({type:'electricity', side:sideOf(pid), attUid:att.uid, attDefId:att.defId, targetSide:sideOf(tpid), targetUid:target.uid, arcUid: arc ? arc.uid : null, n, wetArc:wetA || undefined});
     const credit = c=>{ if(c.hp <= 0 && killCredit){ if(!killCredit[c.uid]) killCredit[c.uid] = new Set(); killCredit[c.uid].add(statKey(sideOf(pid), att.defId)); } };
-    if(arc){ skillAreaHit(players, sideOf, pid, att, arc, n, 'shock', stats, events, {electricity:true, arc:true, viaUid:target.uid, wet:wetA || undefined}); credit(arc); }
+    if(arc){ noShockArc(()=> skillAreaHit(players, sideOf, pid, att, arc, n, 'shock', stats, events, {electricity:true, arc:true, viaUid:target.uid, wet:wetA || undefined})); credit(arc); } // RULES2: an arc starts none
   }
   // Chain Lightning N (2026-10-17, user: "Voltaic Eel should have chain lighting as well"): every swing that connects sends lightning on
   // from the target: it jumps to an enemy unit beside a unit it has already struck (a seeded pick; the target counts, even if it just
@@ -8297,7 +8322,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       struck.push(c); jumps.push({c, via, wet: wetCountOf(c)});
     }
     if(recordEvents && events) events.push({type:'chainLightning', side:sideOf(pid), attUid:att.uid, attDefId:att.defId, targetSide:sideOf(tpid), targetUid:target.uid, uids:jumps.map(j=> j.c.uid), n});
-    jumps.forEach((j, i)=>{ skillAreaHit(players, sideOf, pid, att, j.c, n, 'shock', stats, events, {chainLightning:true, jump:i, viaUid:j.via.uid, wet:j.wet || undefined});
+    jumps.forEach((j, i)=>{ noShockArc(()=> skillAreaHit(players, sideOf, pid, att, j.c, n, 'shock', stats, events, {chainLightning:true, jump:i, viaUid:j.via.uid, wet:j.wet || undefined})); // RULES2: a jump arcs no more
       if(j.c.hp <= 0 && killCredit){ if(!killCredit[j.c.uid]) killCredit[j.c.uid] = new Set(); killCredit[j.c.uid].add(statKey(sideOf(pid), att.defId)); } });
   }
 
@@ -8785,7 +8810,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(helmetDeflects(target, sideOf(otherId(pid)), events)) return;
           let hitCard = null; shotBounced = false;
           if(shot.amount > 0 || target.kind !== 'card'){ const a0 = shot.amount > 0 ? shot.amount : shot.n, amt = (shot.structMult && target.kind === 'card' && isStructureCard(target.card)) ? a0 * shot.structMult : a0; /* SKNEW1: Acid x2 to Structures */
-            const fd = ()=> fireDamageAction(players, sideOf, pid, c.defId, amt, shot.dmgType, target, stats, events, killCredit, c.uid, true, !shot.pierce /* SKNEW1: Acid ignores Armor */); hitCard = eng40IsArrow(shot) ? eng40ArrowShot(fd) : fd(); } // true: a shot, Reflect bounces it (2026-10-17); ENG40: Fletcher on the arrows only
+            const fd = ()=> fireDamageAction(players, sideOf, pid, c.defId, amt, shot.dmgType, target, stats, events, killCredit, c.uid, true, !shot.pierce /* SKNEW1: Acid ignores Armor */); hitCard = eng40IsArrow(shot) ? eng40ArrowShot(fd) : (shot.blast && shot.noPull) ? noShockArc(fd) /* RULES2: a Blast's side bolts arc no more */ : fd(); } // true: a shot, Reflect bounces it (2026-10-17); ENG40: Fletcher on the arrows only
           else { // a no-damage spit (Poison Bolt): it can still be dodged (no Guardian since GD2)
             const rf = reflectShotOf(players, sideOf, pid, target.card, events); // Reflect (2026-10-17): the spit bounces back at the spitter's side
             if(rf){ if(rf.target.kind === 'hq'){ if(shot.status !== 'sleep' && shot.status !== 'stun') /* POWDER1: a bounced Sleeping Powder puff on the bramble does nothing; ENG50: nor a Paralysis Powder puff */ fireDamageAction(players, sideOf, rf.pid, rf.src.defId, shot.n, shot.dmgType, rf.target, stats, events, killCredit, rf.src.uid); }
