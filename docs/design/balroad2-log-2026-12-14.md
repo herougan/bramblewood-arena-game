@@ -44,3 +44,8 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
 - Deck swaps next: swapsearch.js (every one-step swap skir1_rules.ok allows; screen at 60 games, top 6 at 200, seeds 7300; then fresh 5100).
 - Swap searches running: /home/claude/br2-scratch/swaps_run.sh (two lanes, 30 fights, 4 greedy steps each, logs swaps/<code>.log; resumable:
   re-run the script, fights with a RESULT line are skipped). Then fresh seeds 5100, skirmish_pass apply, GitHub balroad2-2.
+- Swap searches done (30 fights, swaps/*.log); fresh seeds 5100 (vs0/vs1.log): 22 kept (1-4, 2-4, 2-5, 6-3, 6-5, 6-7, 7-6, 8-5, 9-3, 10-4, 10-7, 11-4,
+  11-6, 13-3, 13-4, 13-6, 15-2, 15-8, 17-2, 18-1, 18-2, 18-4; 15-8 / 18-4 overshoot on 5100 alone, checked on 6100 / 9100 too: they close 6 / 3 on
+  average); dropped 0-4, 1-2, 1-3, 2-2, 8-2, 11-2, 17-3 (under 2 points fresh), 7-5 (no move). Joint skir1 check: Raft Spider in 6 of Map 6's fights
+  (at most 5): 6-7 left out of the apply; 21 applied (docs/balance/balroad2-fixes.jsonl, skirmish_pass apply). skir1 check: no new break, two old
+  ones gone (11-6 Fruit Bat off its pool, 13-3 Electric Ray + Sawfish). Next: 6-7 search without Raft Spider; 10-7, 2-4, 17-2 a further 4 steps.
