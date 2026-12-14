@@ -72,7 +72,7 @@ if(X){
 { const floats = app.split('\n').filter(l=> /(floatText|fl)\(/.test(l) && /(['`]\s*[-−]\s*['`]?\s*\+\s*ev\.dmg|[-−]\$\{ev\.dmg\})/.test(l));
   ok(!floats.length, `3. no floating "-N" damage number on ev.dmg is left (${floats.length}: ${floats.map(l=> l.trim().slice(0, 60)).join(' | ')})`);
   ['☠️ -', '🩸 -', "'🪞 -'", '`🜏-', "'🦠 '+ev.dmg", '`☣️ -', '`🪢 -', '`⚙️ -', '`🏹-', '`💧-', '`☄️-'].forEach(t=> ok(!app.includes(t), `3. the old float "${t}" is gone`));
-  ok(/function dnFloat\(el, dmg, o\)/.test(app) && /dnFloat\(el, dmg, \{type: dmgType, crit, mods, blocked, fit: true\}\)/.test(app), '3. flashDmg and every other damage number share dnFloat');
+  ok(/function dnFloat\(el, dmg, o\)/.test(app) && /dnFloat\(el, dmg, \{type: dmgType, crit, mods, blocked, fit: true, slam\}\)/.test(app), '3. flashDmg and every other damage number share dnFloat'); // 2026-12-14 (package CD1): + the slam (a 6+ blow or a kill pops bigger)
   ok(/hq-big', fit:false\}\); \/\/ 2026-10-17: \+ the element's emoji; DN2/.test(app), "3. a bramble hit's number reads <type><number><mark> on its bar");
   ok(/\$\{ev\.crit && ev\.ambush\?' 💥 Crit!':''\}/.test(app), '3. the hit line drops "💥 Crit!" for the 💥 on its number (an Ambush keeps the words)');
   const fxf = R('bramblewood-fx-f.js'); ok(!/'🦑 −' \+ ev\.dmg/.test(fxf) && /window\.dnText\(ev\.dmg, 'physical'\)/.test(fxf), "3. the tentacle's stamp has no minus");

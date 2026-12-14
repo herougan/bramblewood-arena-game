@@ -1,0 +1,127 @@
+#!/usr/bin/env node
+// 2026-12-14 (package CD1, owner 12-13 23:36 "fun and HUGE to players. Attention to detail."): the creative director's moments.
+//   1. files: the CD1_HIT block (no filter / blend / loop / layout read), its hooks (the impact, the replay's castle-fell stop, the wind-up shake gone), the hit-stop's speed gate,
+//      the CSS, the cue, the Lab entries, the catalogue, CHANGELOG, run-all.sh
+//   2. the rules of the moment, evaluated from the block: the slam threshold (6+ or a kill, never a blocked blow or a castle hit), the hit-stop's 60-90 ms
+//   3. the built page at 390 px, a real fight board: a 7 blow freezes GSAP, flashes the tile, kicks the field and slams its number; a 4 blow does none of it; a kill does;
+//      at 2x and in Effects style Minimal no freeze; in reduced motion nothing; the felling castle blow freezes, plays at half speed, vignettes, then the hold lets go at 1x
+'use strict';
+const fs = require('fs'), path = require('path'), http = require('http');
+const ROOT = path.join(__dirname, '..');
+const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
+let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); return !!c; };
+
+// ---- 1. files
+const A = rd('arena_app.js'), T = rd('arena_template.html');
+const blk = A.slice(A.indexOf('// CD1_HIT:BEGIN'), A.indexOf('// CD1_HIT:END'));
+ok(blk.length > 2000 && A.indexOf('// CD1_HIT:END') > A.indexOf('// CD1_HIT:BEGIN'), 'app: the CD1_HIT block exists');
+ok(!/filter\s*:|mix-blend-mode|infinite|iterations|backdrop-filter|getComputedStyle|offsetWidth|offsetHeight|\.animate\(\[[^\]]*\b(width|height|left|top|margin)\s*:/.test(blk.replace(/\/\/[^\n]*/g, '')), 'app: the block has no filter, blend mode, loop or layout property');
+ok(/const cd1K = cd1Kill\(ev\), cd1S = cd1IsSlam\(ev, cd1K\);/.test(A) && /const cd1 = ev\.type==='hit' \? cd1Slam\(ev, targetEl, cd1K\) : cd1Finale\(ev\);/.test(A) && /if\(heavy && !cd1\) hitStop\(70\);/.test(A), 'app: the impact calls cd1Slam / cd1Finale, the plain hit-stop only when neither played');
+ok(/ev\.attDefId, cd1S \? \(cd1K \? 'kill' : 1\) : 0\)/.test(A) && /fit: true, slam\}\)/.test(A) && /slam: o\.slam\}\)/.test(A) && /if\(o\.slam && !calm\)\{ big = Math\.max\(big, o\.slam === 'kill' \? 2\.05 : 1\.85\); f\.classList\.add\('df-slam'\); \}/.test(A), 'app: the slam reaches the number (flashDmg -> dnFloat -> floatText)');
+ok(/await cd1FinaleHold\(m\);[^\n]*\n\s*const rest = mainEvents\.slice\(evIdx\+1\)/.test(A), "app: the replay's castle-fell stop waits for the slow motion");
+ok(/function bigBlowShake\(ev\)\{\n  if\(!ev\) return;\n  if\(ev\.type==='hit' \|\| ev\.type==='hitHQ'\) return;/.test(A), 'app: no shake at a blow\'s wind-up (it kicks at the impact)');
+ok(/if\(matchState && \(matchState\.speedMult\|\|1\) > 1\) return;/.test(A.slice(A.indexOf('function hitStop('), A.indexOf('function hitStop(') + 600)) && /if\(tok === hitStopTok\) gsap\.globalTimeline\.timeScale\(1\)/.test(A), 'app: no hit-stop above 1x; a newer freeze cancels an older release');
+ok(/finalBlow\(\)\{/.test(A) && /SoundKit\.finalBlow\(\)/.test(blk), 'app: the felling blow has its own cue (finalBlow)');
+ok(/\.cd1-flash\{position:absolute; inset:0; z-index:30;[^}]*background:#fff;/.test(T) && /\.cd1-vignette\{position:fixed; inset:0;/.test(T) && /\.dmg-float\.df-slam:not\(\.heavy\):not\(\.crit\)\{font-size:42px;\}/.test(T), 'CSS: the flash, the vignette, the slam size');
+ok(!/filter\s*:|mix-blend-mode|animation\s*:/.test((T.match(/\.cd1-[a-z]+\{[^}]*\}/g) || []).join('\n')), 'CSS: no filter, blend mode or CSS loop on the CD1 rules');
+{ const man = rd('tools/effects-lab/manifest/cd1.js'), extra = rd('tools/effects-lab/fx-src-extra.txt');
+  ok(['slam', 'kill', 'finale'].every(k=> man.includes(`entry('${k}'`)) && (()=>{ try{ new Function(man); return true; }catch(e){ return false; } })(), 'Lab: the three entries (slam, kill, finale); the manifest parses');
+  ok(['CD1_SLAM_DMG', 'cd1Calm', 'cd1IsSlam', 'cd1StopMs', 'cd1Slam', 'cd1Flash', 'cd1KickAt', 'cd1Kick', 'cd1Fells', 'cd1Finale', 'cd1Vignette', 'hitStop', 'shakeStrengthForHit', 'dnFitBatch'].every(f=> new RegExp('^' + f + '$', 'm').test(extra)), 'Lab: the functions are copied in (fx-src-extra.txt)'); }
+ok(/package CD1/.test(rd('docs/effects-catalogue.md')) && /`finalBlow`/.test(rd('docs/sfx-cue-sheet.md')) && /Package CD1/.test(rd('docs/CHANGELOG.md')) && /tests\/cd1-2026-12-14\.js/.test(rd('tests/run-all.sh')), 'catalogue, cue sheet, CHANGELOG, run-all.sh');
+
+// ---- 2. the rules, evaluated from the block
+const S = {};
+{ const src = blk.replace(/^\/\/.*$/gm, ''); const names = ['CD1_SLAM_DMG', 'cd1StopMs', 'cd1IsSlam'];
+  const pick = name=>{ const m = src.match(new RegExp(`(?:function ${name}\\([^)]*\\)\\{[^\\n]*\\}|const ${name} = [^;]*;)`)); return m ? m[0] : ''; };
+  const code = pick('CD1_SLAM_DMG').replace(/, CD1_SLOW = .*;$/, ';') + '\n' + pick('cd1StopMs') + '\n' + pick('cd1IsSlam') + '\nreturn {cd1StopMs, cd1IsSlam};';
+  try{ Object.assign(S, new Function(code)()); }catch(e){ ok(false, 'block: the rules evaluate (' + e.message + ')'); } }
+if(S.cd1StopMs){
+  ok(S.cd1StopMs(6) === 60 && S.cd1StopMs(10) === 76 && S.cd1StopMs(13) === 88 && S.cd1StopMs(40) === 90 && S.cd1StopMs(6, true) === 75 && S.cd1StopMs(40, true) === 90, 'rule: the hit-stop is 60-90 ms, scaled by the damage, a kill +15');
+  const h = (dmg, o)=> Object.assign({type:'hit', dmg}, o || {});
+  ok(!S.cd1IsSlam(h(5)) && S.cd1IsSlam(h(6)) && S.cd1IsSlam(h(14)), 'rule: a slam is a blow of 6+ (5 is not)');
+  ok(S.cd1IsSlam(h(2), true) && !S.cd1IsSlam(h(0), true), 'rule: a kill is a slam whatever its size (a 0 is not)');
+  ok(!S.cd1IsSlam(h(9, {armorBlocked:true})) && !S.cd1IsSlam({type:'hitHQ', dmg:12}) && !S.cd1IsSlam({type:'evaded', dmg:9}), 'rule: never a blocked blow, a castle hit (its own finale) or a miss');
+}
+
+// ---- 3. the built page
+function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }
+const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2'};
+const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_fx_level','high'); localStorage.setItem('bramblewood_fx_auto','off');"
+  + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
+const OWNJS = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');});"
+  + "saveEnergyState({current:60, lastRegenAt:Date.now()}); try{ refreshEnergyHud(); }catch(e){} window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
+// a board of two a side, the replay's snapshot set (so a kill reads), the castles' shown Health set
+const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConquestMatch('m1', '0-2'); await new Promise(r=> setTimeout(r, 2600));
+  const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 600));
+  const m = matchState, e = m.engine; m.resolving = true; [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
+  const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot; const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); });
+  put(1, [['gravel-mole', -1], ['fumarole-ibex', 0]]); put(2, [['ore-smelter-mole', -1], ['chamois-leaper', 0]]); m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
+  m.speedMult = 1; window.__cd1 = {stops: []}; const hs = hitStop; window.hitStop = ms=>{ window.__cd1.stops.push(ms); return hs(ms); }; return true; })()`;
+// one blow from our centre unit to theirs; samples GSAP's clock, the flash, the field's kick and the number until `ms`
+const BLOW = (dmg, o)=> `(async()=>{ const m = matchState, me = m.players[1].row.center[0], foe = m.players[2].row.center[0], o = ${JSON.stringify(o || {})};
+  m.replayCards = o.rcHp ? {[foe.uid]: {hp: o.rcHp, defId: foe.defId}} : null; window.__cd1.stops = []; document.querySelectorAll('.dmg-float').forEach(x=> x.remove());
+  const bf = document.querySelector('.battlefield'), out = {minTs: 1, flash: 0, kick: 0, slamNum: 0, nums: 0, endTs: 0};
+  renderVfxForEvent({type:'hit', side:'A', attDefId: me.defId, attUid: me.uid, targetSide:'B', targetDefId: foe.defId, targetUid: foe.uid, mods: [], dmg: ${dmg}, dmgType:'physical', armorBlocked: !!o.blocked});
+  const t0 = performance.now(); while(performance.now() - t0 < 1400){ out.minTs = Math.min(out.minTs, gsap.globalTimeline.timeScale()); out.flash = Math.max(out.flash, document.querySelectorAll('.cd1-flash').length);
+    out.kick = Math.max(out.kick, bf.getAnimations().filter(a=> a.effect && a.effect.getKeyframes().some(k=> k.translate && k.translate !== '0px 0px')).length);
+    const f = [...document.querySelectorAll('.dmg-float')]; out.nums = Math.max(out.nums, f.length); out.slamNum = Math.max(out.slamNum, f.filter(x=> x.classList.contains('df-slam')).length); await new Promise(r=> setTimeout(r, 8)); }
+  out.endTs = gsap.globalTimeline.timeScale(); out.stops = window.__cd1.stops.slice(); out.leftFlash = document.querySelectorAll('.cd1-flash').length; return out; })()`;
+// the felling castle blow: their castle down in the engine, 5 shown; samples the clock's phases, the vignette, the hold
+const FELL = `(async()=>{ const m = matchState, me = m.players[1].row.center[0]; m.players[2].hq.hp = 0; m.displayHqHp = {A: m.players[1].hq.hp, B: 5}; m.displayHqShield = {A: 0, B: 0}; m._cd1Fin = null; m._cd1Hold = null;
+  const out = {ts: [], vignette: 0, held: false, holdMs: 0, slowedNum: 0}, gtl = gsap.globalTimeline, set0 = gtl.timeScale, t0 = performance.now(); out.ts.push([0, gtl.timeScale()]);
+  gtl.timeScale = function(v){ if(arguments.length && out.ts[out.ts.length - 1][1] !== v) out.ts.push([Math.round(performance.now() - t0), v]); return set0.apply(gtl, arguments); }; // every change of GSAP's clock, when it is made (sampling misses on a loaded box)
+  renderVfxForEvent({type:'hitHQ', side:'A', attDefId: me.defId, attUid: me.uid, targetSide:'B', dmg: 6, dmgType:'physical'});
+  let tHold = 0; while(performance.now() - t0 < 2200){
+    out.vignette = Math.max(out.vignette, document.querySelectorAll('.cd1-vignette').length);
+    if(m._cd1Hold && !tHold){ tHold = performance.now(); out.held = true; cd1FinaleHold(m).then(()=>{ out.holdMs = Math.round(performance.now() - tHold); }); }
+    out.slowedNum = Math.max(out.slowedNum, [...document.querySelectorAll('.dmg-float')].filter(x=> x.getAnimations().some(a=> a.playbackRate === 0.5)).length);
+    await new Promise(r=> setTimeout(r, 8)); }
+  delete gtl.timeScale; out.endTs = gtl.timeScale(); out.leftVignette = document.querySelectorAll('.cd1-vignette').length; return out; })()`;
+(async()=>{
+  const srv = http.createServer((q, r)=>{ let p = decodeURIComponent(q.url.split('?')[0]); if(p === '/') p = '/index.html'; const f = path.join(ROOT, p);
+    fs.readFile(f, (e, d)=>{ if(e){ r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': TYPES[path.extname(f)] || 'application/octet-stream'}); r.end(d); }); });
+  await new Promise(r=> srv.listen(0, r)); const port = srv.address().port;
+  const b = await pw().chromium.launch({executablePath: EXE}); const errs = [];
+  const open = async(reduce)=>{ const pg = await b.newPage({viewport: {width: 390, height: 844}, reducedMotion: reduce ? 'reduce' : 'no-preference'});
+    pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
+    await pg.waitForFunction(()=> typeof startConquestMatch === 'function' && typeof cd1Slam === 'function' && typeof gsap !== 'undefined', null, {timeout: 120000}); await pg.evaluate(OWNJS); await pg.evaluate(OPEN); return pg; };
+  try{
+    const pg = await open(false);
+    let r = await pg.evaluate(BLOW(7));
+    ok(r.stops.length === 1 && r.stops[0] === 64 && r.minTs < 0.1 && r.endTs === 1, `page: a 7 blow freezes GSAP for 64 ms, then lets go (${JSON.stringify({stops: r.stops, minTs: r.minTs, endTs: r.endTs})})`);
+    ok(r.flash === 1 && r.leftFlash === 0, `page: its tile flashes white once, then the flash is gone (${r.flash}, left ${r.leftFlash})`);
+    ok(r.kick >= 1, `page: the field kicks (${r.kick})`);
+    ok(r.slamNum === 1, `page: its number slams in (df-slam: ${r.slamNum} of ${r.nums})`);
+    await pg.waitForTimeout(300); r = await pg.evaluate(BLOW(4));
+    ok(r.stops.length === 0 && r.minTs === 1 && r.flash === 0 && r.kick === 0 && r.slamNum === 0 && r.nums >= 1, `page: a 4 blow: no freeze, flash, kick or slam; its number shows (${JSON.stringify(r)})`);
+    await pg.waitForTimeout(300); r = await pg.evaluate(BLOW(3, {rcHp: 3}));
+    ok(r.stops[0] === 75 && r.flash === 1 && r.slamNum === 1, `page: a 3 blow that kills is a slam (stop ${r.stops[0]}, flash ${r.flash}, slam ${r.slamNum})`);
+    await pg.waitForTimeout(300); r = await pg.evaluate(BLOW(9, {blocked: true}));
+    ok(r.flash === 0 && r.slamNum === 0, `page: a blocked blow is no slam (${r.flash}, ${r.slamNum})`);
+    await pg.waitForTimeout(300); await pg.evaluate(()=>{ matchState.speedMult = 2; }); r = await pg.evaluate(BLOW(9));
+    ok(r.minTs === 1 && r.flash === 1 && r.slamNum === 1, `page: at 2x no freeze (GSAP stays at ${r.minTs}); the flash and the number stay`);
+    await pg.waitForTimeout(300); await pg.evaluate(()=>{ matchState.speedMult = 1; localStorage.setItem(FX_STYLE_KEY, 'minimal'); fxStyleCache = null; }); r = await pg.evaluate(BLOW(9));
+    ok(r.minTs === 1, `page: Effects style Minimal: no freeze (${r.minTs})`);
+    await pg.evaluate(()=>{ localStorage.setItem(FX_STYLE_KEY, 'classic'); fxStyleCache = null; });
+    await pg.waitForTimeout(300); r = await pg.evaluate(FELL);
+    const ph = r.ts.map(x=> x[1]);
+    ok(ph[0] === 1 && ph.includes(0.06) && ph.includes(0.5) && ph.indexOf(0.06) < ph.indexOf(0.5) && r.endTs === 1, `page: the felling blow: a freeze, then half speed, then 1x (${JSON.stringify(r.ts)})`);
+    { const i05 = r.ts.findIndex(x=> x[1] === 0.5), t05 = i05 < 0 ? 0 : r.ts[i05][0], t1 = ((i05 < 0 ? [] : r.ts.slice(i05)).find(x=> x[1] === 1) || [0])[0]; ok(t1 - t05 >= 560 && t1 - t05 <= 900, `page: the half speed lasts about 600 ms (${t1 - t05}; timers run late on a loaded box)`); }
+    ok(r.vignette === 1 && r.leftVignette === 0 && r.held && r.holdMs >= 300 && r.holdMs <= 1200, `page: the vignette shows and goes; the replay's hold lets go once it ends (${r.vignette}, held ${r.held} ${r.holdMs} ms)`);
+    ok(r.slowedNum >= 1, `page: the castle's number plays at half speed too (${r.slowedNum})`);
+    await pg.waitForTimeout(300); r = await pg.evaluate(FELL.replace("m._cd1Fin = null;", "m._cd1Fin = null; m.speedMult = 2;"));
+    ok(r.ts.length === 1 && r.vignette === 0, `page: at 2x the felling blow plays at speed, no slow motion (${JSON.stringify(r.ts)})`);
+    await pg.evaluate(()=>{ matchState.speedMult = 1; });
+    await pg.close();
+    const rp = await open(true);
+    r = await rp.evaluate(BLOW(9));
+    ok(r.minTs === 1 && r.flash === 0 && r.kick === 0 && r.slamNum === 0, `page: reduced motion: no freeze, flash, kick or slam (${JSON.stringify(r)})`);
+    await rp.waitForTimeout(300); r = await rp.evaluate(FELL);
+    ok(r.ts.length === 1 && r.vignette === 0, `page: reduced motion: no slow motion (${JSON.stringify(r.ts)})`);
+    await rp.close();
+    ok(errs.length === 0, 'page: no page errors' + (errs.length ? ': ' + errs[0] : ''));
+  }catch(e){ ok(false, 'page run: ' + (e && e.stack || e)); }
+  await b.close(); srv.close();
+  console.log(fail ? `cd1: ${fail} of ${n} FAILED` : `cd1: ${n} checks OK`); process.exit(fail ? 1 : 0);
+})();

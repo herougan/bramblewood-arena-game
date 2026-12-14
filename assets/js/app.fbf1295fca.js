@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e5d875f540eb', BUILD_CARD_HASH = '18311afb0e73116f3f46736d38206930803ca3a8396e0d05721382f402afbe7d';
+const BUILD_ID = '01676c38047b', BUILD_CARD_HASH = '18311afb0e73116f3f46736d38206930803ca3a8396e0d05721382f402afbe7d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -4450,6 +4450,11 @@ const SoundKit = (()=>{
     bushRustle(){
       fnoise(0.16, 0.035, {type:'bandpass', freq:4200, freqEnd:2600, q:0.8, crackle:0.03, attack:0.02});
       fnoise(0.2, 0.03, {type:'bandpass', freq:3400, freqEnd:5200, q:0.8, crackle:0.03, attack:0.03, delay:0.1});
+    },
+    finalBlow(){
+      sweep(72, 30, 0.9, 'sine', 0.17); fnoise(0.18, 0.09, {type:'lowpass', freq:900, freqEnd:120, attack:0.002});
+      fnoise(0.9, 0.04, {type:'bandpass', freq:2400, freqEnd:500, q:0.8, attack:0.06, delay:0.05}); sweep(880, 330, 0.85, 'triangle', 0.022, 0.06);
+      tone(1760, 1.0, 'sine', 0.016, 0.09); tone(2637, 0.7, 'sine', 0.008, 0.12);
     },
     castleCollapse(){
       fnoise(1.4, 0.16, {type:'lowpass', freq:220, freqEnd:70, q:0.8, attack:0.05});
@@ -33356,6 +33361,7 @@ async function resolveRoundCore(opts){
     if(ev._cleave === 'R' || (ev._cleave === 'M' && m._cl && m._cl.ri < 0)) m._cl = null;
     lastVfxKind = vfxKindOf(ev);
     if(over && (ev.type==='hitHQ' || (ev.type==='fieldTick' && ev.field==='volleyCastle')) && m.displayHqHp && (m.displayHqHp.A<=0 || m.displayHqHp.B<=0)){
+      await cd1FinaleHold(m);
       const rest = mainEvents.slice(evIdx+1); rest.forEach(e=> pushLog(e));
       const lateDeaths = rest.filter(e=> e.type==='death' && !e.revives && e.uid!=null && boardCardEl(e.uid));
       if(lateDeaths.length){
@@ -37502,6 +37508,7 @@ function floatText(el, text, cls, opts){
   const travel = 1;
   let big = calm ? 1.1 : classes.includes('crit') ? 1.75 : heavyHit ? 1.6 : 1.45;
   { const amt = /^[-+]?\d+$/.test(String(text).trim()) ? Math.abs(parseInt(text, 10)) : 0; if(!calm && amt >= 14) big = Math.max(big, 1.9); else if(!calm && amt > 0 && amt <= 2 && !classes.includes('crit')) big = 1.3; }
+  if(o.slam && !calm){ big = Math.max(big, o.slam === 'kill' ? 2.05 : 1.85); f.classList.add('df-slam'); }
   el.appendChild(f);
   if(o.fit) dnFitBatch(el, f, place); else place();
   function place(cw, fw){
@@ -38013,15 +38020,15 @@ function impactSquash(el, dmg){
     .to(tile, {scaleX:1, scaleY:1, y:0, duration:0.38, ease:'elastic.out(1, 0.45)', clearProps:'transform'});
 }
 function reducedMotion(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
-let hitStopUntil = 0;
+let hitStopUntil = 0, hitStopTok = 0;
 function hitStop(ms){
   if(!hasGsap() || reducedMotion()) return;
-  if(matchState && (matchState.speedMult||1) > 1.5) return;
+  if(matchState && (matchState.speedMult||1) > 1) return;
   if(typeof fxStyle === 'function' && fxStyle() === 'minimal') return;
   const now = performance.now(); if(now < hitStopUntil) return;
   hitStopUntil = now + ms + 120;
-  gsap.globalTimeline.timeScale(0.06);
-  setTimeout(()=> gsap.globalTimeline.timeScale(1), ms);
+  gsap.globalTimeline.timeScale(0.06); const tok = ++hitStopTok;
+  setTimeout(()=>{ if(tok === hitStopTok) gsap.globalTimeline.timeScale(1); }, ms);
 }
 const DangerPulse = (()=>{
   let timer = null, beating = false;
@@ -38132,7 +38139,7 @@ function dnFloat(el, dmg, o){
   const p = dmgFloatParts(dmg, o.type, !!o.crit, o.mods, !!o.blocked, o.glyph);
   const cls = ((o.cls != null && !(p.cls === 'blocked' || /\bcrit\b/.test(p.cls)) ? o.cls : p.cls) + (o.addCls ? ' ' + o.addCls : '')).trim();
   const onCard = !!(el.closest && el.closest('.board-card, .card-tile, .fx-float-host'));
-  floatText(el, p.text, cls, {post: p.post, postKey: p.mod, fit: o.fit != null ? !!o.fit : onCard, noIcon: true, critEl: p.critEl, heavy: !cls && (dmg||0) >= 8});
+  floatText(el, p.text, cls, {post: p.post, postKey: p.mod, fit: o.fit != null ? !!o.fit : onCard, noIcon: true, critEl: p.critEl, heavy: !cls && (dmg||0) >= 8, slam: o.slam});
   if(!o.silent) dnMarkSound(el, dnMarkSoundKey(o.mods, !!o.blocked, dmg));
 }
 const DN_MARK_CUE = {immune:'markImmune', blocked:'markBlocked', fragile:'markFragile', weak:'markWeak', shocked:'markShocked',
@@ -38155,11 +38162,11 @@ function dnMarkSound(el, key){
 }
 function dnText(dmg, type, mods, crit, blocked){ const p = dmgFloatParts(dmg, type, crit, mods, blocked); return p.text.replace(' ', '') + (p.post || ''); }
 try{ window.dnText = dnText; window.dnFloat = dnFloat; window.dnMarkOf = (mods, dmg)=> dnModKey(mods, false, dmg); }catch(e){}
-function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId){
+function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam){
   const el = boardCardEl(uid);
   if(!el) return;
   recoilEl(el, blocked ? 0.6 : crit ? 1.5 : 0.8 + Math.min(0.6, (dmg||1)/10));
-  dnFloat(el, dmg, {type: dmgType, crit, mods, blocked, fit: true});
+  dnFloat(el, dmg, {type: dmgType, crit, mods, blocked, fit: true, slam});
   hitExplosionVfx(uid, dmgType, attDefId);
   try{ const c = currentCardByUid(uid), d = c && getCardDefs()[c.defId]; if(d && d.effects && d.effects.flying && !blocked){ featherBurst(el); SoundKit.featherFlutter(); } }catch(e){}
 }
@@ -38646,7 +38653,7 @@ function battlefieldShake(t){
 }
 function bigBlowShake(ev){
   if(!ev) return;
-  if((ev.type==='hit' || ev.type==='hitHQ') && (ev.dmg||0) > 15){ battlefieldShake(shakeStrengthForHit(ev.dmg)); return; }
+  if(ev.type==='hit' || ev.type==='hitHQ') return;
   let hp = 0;
   const defs = getCardDefs();
   if(ev.type==='play' && !ev.reserve){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; hp = (rc && rc.maxHp) || ((defs[ev.defId]||{}).health) || 0; }
@@ -40709,6 +40716,64 @@ function vfx7End(kind, battlefield, tiles){
   (tiles || []).forEach(t=>{ const b = t && t.getBoundingClientRect(); if(b && b.width) n += vfx7Burst('castleDust', b, {level:fxLevel(), speed:sp, salt:9}); });
   return n;
 }
+const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:600, stop:90, push:1.035};
+function cd1Calm(){ return !hasGsap() || reducedMotion() || fxStyle() === 'minimal' || ((matchState && matchState.speedMult) || 1) > 1; }
+function cd1Kill(ev){ const rc = ev && ev.type === 'hit' && matchState && matchState.replayCards && matchState.replayCards[ev.targetUid]; return !!(rc && rc.hp > 0 && (ev.dmg || 0) > 0 && rc.hp - ev.dmg <= 0); }
+function cd1IsSlam(ev, kill){ const d = (ev && ev.dmg) || 0; return !!(ev && ev.type === 'hit' && !ev.armorBlocked && d > 0 && (d >= CD1_SLAM_DMG || kill)); }
+function cd1StopMs(dmg, kill){ return Math.min(90, 60 + Math.max(0, (dmg || 0) - CD1_SLAM_DMG)*4 + (kill ? 15 : 0)); }
+function cd1Slam(ev, el, kill){
+  if(!el || !cd1IsSlam(ev, kill)) return 0;
+  if(!cd1Calm()) hitStop(cd1StopMs(ev.dmg, kill));
+  if(vfx7Draws()){ cd1Flash(el, kill); cd1Kick(el, ev.dmg, kill); }
+  return 1;
+}
+function cd1Flash(el, kill){
+  const t = (el.querySelector && el.querySelector('.card-tile')) || el; if(!t || !t.animate) return 0;
+  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); t.appendChild(f);
+  const o = kill ? .95 : .85, a = f.animate([{opacity:o}, {opacity:o, offset:.3}, {opacity:0}], {duration: kill ? 150 : 110, easing:'ease-out'});
+  a.onfinish = a.oncancel = ()=> f.remove(); setTimeout(()=> f.remove(), 1000);
+  return 1;
+}
+const cd1KickAt = {t:0};
+function cd1Kick(el, dmg, kill){
+  const bf = document.querySelector('.battlefield'); if(!bf || !bf.animate) return 0;
+  const now = performance.now(); if(now - cd1KickAt.t < 150) return 0; cd1KickAt.t = now;
+  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? -1 : 1;
+  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  bf.animate([{translate:'0px 0px'}, {translate:P(sx, up*a), offset:.18}, {translate:P(-sx*.6, -up*a*.55), offset:.42}, {translate:P(sx*.3, up*a*.25), offset:.68}, {translate:'0px 0px'}],
+    {duration: 180 + 8*Math.min(d, 15) + 250*big, easing:'ease-out', composite:'add'});
+  return 1;
+}
+function cd1Fells(ev){
+  const m = matchState; if(!m || !ev || ev.type !== 'hitHQ' || !m.displayHqHp || !m.players) return false;
+  const pid = ev.targetSide === 'A' ? 1 : 2, hq = m.players[pid] && m.players[pid].hq, shown = m.displayHqHp[ev.targetSide];
+  if(!hq || hq.hp > 0 || !(shown > 0)) return false;
+  const sh = (m.displayHqShield && m.displayHqShield[ev.targetSide]) || 0;
+  return shown - Math.max(0, (ev.dmg || 0) - sh) <= 0;
+}
+function cd1Finale(ev){
+  const m = matchState; if(!cd1Fells(ev) || m._cd1Fin === m.round) return 0; m._cd1Fin = m.round;
+  if(cd1Calm() || (ev.boomerang && ui14BoomLethal(ev))) return 0;
+  const g = gsap.globalTimeline, S = CD1_SLOW, all = S.stop + S.ms, tok = ++hitStopTok, own = vfx7Draws() ? cd1Vignette(all, ev.targetSide) : []; let slowed = [];
+  hitStopUntil = performance.now() + all + 120; g.timeScale(0.06);
+  requestAnimationFrame(()=>{ try{ slowed = document.getAnimations().filter(a=> a.playState === 'running' && a.playbackRate === 1 && !own.includes(a) && !(window.CSSAnimation && a instanceof CSSAnimation) && !(window.CSSTransition && a instanceof CSSTransition)); slowed.forEach(a=> a.updatePlaybackRate(S.rate)); }catch(e){} });
+  m._cd1Hold = new Promise(res=> setTimeout(()=>{ if(tok === hitStopTok && g.timeScale() === 0.06) g.timeScale(S.rate);
+    setTimeout(()=>{ if(tok === hitStopTok && g.timeScale() === S.rate) g.timeScale(1); slowed.forEach(a=>{ try{ if(a.playState === 'running') a.updatePlaybackRate(1); }catch(e){} }); res(); }, S.ms); }, S.stop));
+  try{ SoundKit.finalBlow(); }catch(e){} try{ Ambience.duck(0.3, all + 300); }catch(e){}
+  return 2;
+}
+function cd1Vignette(ms, side){
+  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<i class="cd1-bar"></i><i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
+  const T = ms + 250, hold = (a, b)=> [a, Object.assign({}, b, {offset:.2}), Object.assign({}, b, {offset:.72}), a];
+  const out = [v.animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.7}, {opacity:0}], {duration:T, easing:'ease-out'})];
+  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${i ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
+  out[0].onfinish = out[0].oncancel = ()=> v.remove(); setTimeout(()=> v.remove(), ms + 2000);
+  const inner = document.getElementById('battlefieldInner'); if(!inner || !inner.animate) return out;
+  const s = CD1_SLOW.push, dy = side === 'A' ? -(s - 1)*inner.getBoundingClientRect().height : 0;
+  out.push(inner.animate(hold({scale:'1', translate:'0px 0px'}, {scale:String(s), translate:`0px ${dy.toFixed(1)}px`}), {duration:T, easing:'ease-in-out'}));
+  return out;
+}
+function cd1FinaleHold(m){ const h = m && m._cd1Hold; if(!h) return Promise.resolve(); m._cd1Hold = null; return Promise.race([h, sleep(1500)]); }
 const vfxcLive = {a:[]};
 const vfxcAt = {a:[]};
 const vfxcK = n=> fxAtLeast('high') ? n : Math.max(1, Math.round(n*.6));
@@ -41119,9 +41184,12 @@ function renderVfxForEvent(ev){
       if(ufx && !ev.ranged && !ev.armorBlocked && ufx.hit && ufx.hit!=='blunt'){
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
+      const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K);
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
-        if(heavy){ hitStop(70); try{ Ambience.duck(0.45, 350); }catch(e){} } }
+        const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev);
+        if(heavy && !cd1) hitStop(70);
+        if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack');
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
       if(ev.type==='hit') maybeSpeak(ev.attUid, 'onAttack');
@@ -41142,7 +41210,7 @@ function renderVfxForEvent(ev){
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null;
           const vn = ev.type === 'hit' ? fightSafe(()=> ui32VenomOnly(ev), 'ui32VenomOnly') : 0;
           if(vn > 0){ const tel = boardCardEl(ev.targetUid); if(tel){ try{ recoilEl(tel, 0.6); floatText(tel, TX('ui.en7-float-poison', {n: vn}), 'poison'); SoundKit.poisonApply(); }catch(e){} } }
-          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId);
+          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0);
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){}
           if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){}
           if(vn <= 0) try{ vfxcImpact(ev); }catch(e){}

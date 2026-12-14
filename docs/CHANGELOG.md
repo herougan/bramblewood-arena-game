@@ -1,3 +1,10 @@
+## 2026-12-14 Package CD1 (creative director, first pass): big blows land with weight
+- **A big blow feels big:** a unit hit of 6+ (or any kill) freezes the fight for 60-90 ms, flashes the target white for a frame, kicks the board toward the blow (scaled to the damage) and slams its number in bigger (a kill the biggest).
+- **The blow that ends the fight plays in slow motion:** the castle hit that fells a bramble freezes, then plays at half speed for 0.6 s under a vignette, letterbox bars and a small push-in, with its own `finalBlow` sound; the castle's fall and Victory / Defeat start after it, at full speed.
+- **Detail:** a hit's board shake now lands with the blow (it fired at the wind-up, before an archer had even loosed).
+- Off in reduced motion, Effects style Minimal and at any speed above 1x (hit-stop's gate was above 1.5x); the flash, kick and vignette at Effects Medium+. Looks only: no rule, engine, CPU or event-order change.
+- Code `CD1_HIT` block (`arena_app.js`), CSS `.cd1-*` / `.df-slam`, Lab `manifest/cd1.js`, catalogue, cue sheet. Test `tests/cd1-2026-12-14.js`. Log `docs/design/cd1-log-2026-12-14.md`.
+
 ## 2026-12-14 Package BALROAD1 (balance after the release: road swaps, PRO / BPRO / WPRO rebake, trench, unit themes)
 - Branch `batch-1214`. Log `docs/design/balroad1-log-2026-12-14.md`; road `docs/balance/skirmish-pass-balroad1-1.jsonl` (before) -> `-4.jsonl` (after); swaps `docs/balance/balroad1-final-fixes*.jsonl`.
 - **Road swaps (inside each map's list; leaders, first-clear cards and deck sizes kept; no Shield / Health change).** GitHub, 200 games, seeds 9100: 9-8 The Stalactite Warden 70.5 -> 36 (target 40), 15-5 Current Split 31 -> 68 (73), 20-5 Vulture Road 49.5 -> 74 (73), 8-4 Moonlit Gills 92 -> 71 (67.5), 16-3 Stoat Ambush 91.5 -> 77 (78), 16-7 The Horse-Lord 62.5 -> 46 (40), 16-5 Charge of the Warhorses 84.5 -> 78.5 (66), 15-6 Reef Shark Pack 48.5 -> 61.5 (68.6), 12-8 The Stag-Lord 27 -> 35 (40), 9-1 Roost Flurry 60 -> 61.5 (90). Each checked first on fresh seeds (5100) and against tests/skir1's rules; 13-4 was tried and reverted (no gain at 9100).

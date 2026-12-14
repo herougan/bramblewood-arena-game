@@ -6613,6 +6613,12 @@ const SoundKit = (()=>{
       fnoise(0.16, 0.035, {type:'bandpass', freq:4200, freqEnd:2600, q:0.8, crackle:0.03, attack:0.02});
       fnoise(0.2, 0.03, {type:'bandpass', freq:3400, freqEnd:5200, q:0.8, crackle:0.03, attack:0.03, delay:0.1});
     },
+    // 2026-12-14 (package CD1): the fight's felling blow in slow motion: a sub boom, time stretching (a falling sweep under an airy swell), a bright ring held over it
+    finalBlow(){
+      sweep(72, 30, 0.9, 'sine', 0.17); fnoise(0.18, 0.09, {type:'lowpass', freq:900, freqEnd:120, attack:0.002});
+      fnoise(0.9, 0.04, {type:'bandpass', freq:2400, freqEnd:500, q:0.8, attack:0.06, delay:0.05}); sweep(880, 330, 0.85, 'triangle', 0.022, 0.06);
+      tone(1760, 1.0, 'sine', 0.016, 0.09); tone(2637, 0.7, 'sine', 0.008, 0.12);
+    },
     // Castle falls: a long rumble with stones settling.
     castleCollapse(){
       fnoise(1.4, 0.16, {type:'lowpass', freq:220, freqEnd:70, q:0.8, attack:0.05});
@@ -49491,6 +49497,7 @@ async function resolveRoundCore(opts){
     // the instant a castle visibly hits 0, stop replaying the rest of the round's animations (they
     // still go in the log) and go straight to the Victory/Defeat beat below.
     if(over && (ev.type==='hitHQ' || (ev.type==='fieldTick' && ev.field==='volleyCastle')) && m.displayHqHp && (m.displayHqHp.A<=0 || m.displayHqHp.B<=0)){ // + a back-row strike on a castle (2026-10-18)
+      await cd1FinaleHold(m); // 2026-12-14 (package CD1): the felling blow's slow motion plays out first
       const rest = mainEvents.slice(evIdx+1); rest.forEach(e=> pushLog(e));
       // 2026-10-12 (user: "the enemy just placed a new card, and it disappears after i win"): a card that died in the
       // skipped tail of the round used to vanish at the final sync render. Those deaths now play together, quickly.
@@ -55082,6 +55089,7 @@ function floatText(el, text, cls, opts){
   const travel = 1; // 2026-12-07 (package VFXD): every pop rises the same 54 px (was 0.9-1.1 at random), so vfxcLane knows where it is and the lanes hold
   let big = calm ? 1.1 : classes.includes('crit') ? 1.75 : heavyHit ? 1.6 : 1.45;
   { const amt = /^[-+]?\d+$/.test(String(text).trim()) ? Math.abs(parseInt(text, 10)) : 0; if(!calm && amt >= 14) big = Math.max(big, 1.9); else if(!calm && amt > 0 && amt <= 2 && !classes.includes('crit')) big = 1.3; } // 2026-12-07 (package VFXC): the number's size follows its amount (14+ biggest, 1-2 smallest)
+  if(o.slam && !calm){ big = Math.max(big, o.slam === 'kill' ? 2.05 : 1.85); f.classList.add('df-slam'); } // 2026-12-14 (package CD1): a 6+ blow or a kill slams in bigger (a kill the biggest)
   el.appendChild(f);
   // 2026-11-13 (package PERF5, owner 23:47 #12 "damage number ... small frame drop"): a fitted number is measured together with the other numbers
   // of the same task, at its end (dnFitBatch: every read, one layout, then every start; still before the frame is drawn). Read right after its own
@@ -55742,15 +55750,15 @@ function impactSquash(el, dmg){
 function reducedMotion(){ return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
 // Hit-stop: every tween slows to a near-freeze for a few frames on the heaviest blows, so the hit
 // "lands". Only GSAP time is slowed; the event sequencer keeps its own clock, so nothing drifts.
-let hitStopUntil = 0;
+let hitStopUntil = 0, hitStopTok = 0; // hitStopTok: a newer freeze (or CD1's slow motion) cancels an older one's release
 function hitStop(ms){
   if(!hasGsap() || reducedMotion()) return;
-  if(matchState && (matchState.speedMult||1) > 1.5) return;   // fast-forward: no freezes
+  if(matchState && (matchState.speedMult||1) > 1) return;   // 2026-12-14 (package CD1, owner: "no hit-stop" at fast speeds): any speed above 1x, no freezes
   if(typeof fxStyle === 'function' && fxStyle() === 'minimal') return; // Effects style Minimal: no hit-stop (2026-10-17)
   const now = performance.now(); if(now < hitStopUntil) return;
   hitStopUntil = now + ms + 120;
-  gsap.globalTimeline.timeScale(0.06);
-  setTimeout(()=> gsap.globalTimeline.timeScale(1), ms);
+  gsap.globalTimeline.timeScale(0.06); const tok = ++hitStopTok;
+  setTimeout(()=>{ if(tok === hitStopTok) gsap.globalTimeline.timeScale(1); }, ms);
 }
 // Danger layer (2026-10-05, effects rec. S5): while your castle is under 25% a soft heartbeat plays
 // and the screen edge pulses red; under 10% it quickens.
@@ -55897,7 +55905,7 @@ function dnFloat(el, dmg, o){
   const p = dmgFloatParts(dmg, o.type, !!o.crit, o.mods, !!o.blocked, o.glyph);
   const cls = ((o.cls != null && !(p.cls === 'blocked' || /\bcrit\b/.test(p.cls)) ? o.cls : p.cls) + (o.addCls ? ' ' + o.addCls : '')).trim();
   const onCard = !!(el.closest && el.closest('.board-card, .card-tile, .fx-float-host'));
-  floatText(el, p.text, cls, {post: p.post, postKey: p.mod, fit: o.fit != null ? !!o.fit : onCard, noIcon: true, critEl: p.critEl, heavy: !cls && (dmg||0) >= 8});
+  floatText(el, p.text, cls, {post: p.post, postKey: p.mod, fit: o.fit != null ? !!o.fit : onCard, noIcon: true, critEl: p.critEl, heavy: !cls && (dmg||0) >= 8, slam: o.slam});
   if(!o.silent) dnMarkSound(el, dnMarkSoundKey(o.mods, !!o.blocked, dmg)); // 2026-10-23 (package SX): the mark's own cue, after the source's
 }
 // 2026-10-23 (package SX, owner #95): which damage-mark cue a number plays. Same order as the mark it draws (dnModKey: immune, full
@@ -55926,12 +55934,12 @@ function dnMarkSound(el, key){
 // A damage number's text for a stamp or a log (no element): '💥🪄14🦴' (DN2; 💥 since GD)
 function dnText(dmg, type, mods, crit, blocked){ const p = dmgFloatParts(dmg, type, crit, mods, blocked); return p.text.replace(' ', '') + (p.post || ''); }
 try{ window.dnText = dnText; window.dnFloat = dnFloat; window.dnMarkOf = (mods, dmg)=> dnModKey(mods, false, dmg); }catch(e){} // for FX.F's raid stamps
-function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId){ // + attDefId (GD2): a Fencer's 🤺 burst
+function flashDmg(uid, dmg, blocked, dmgType, crit, mods, attDefId, slam){ // + attDefId (GD2): a Fencer's 🤺 burst; + slam (CD1): 1 or 'kill', a bigger pop
   const el = boardCardEl(uid);
   if(!el) return;
   recoilEl(el, blocked ? 0.6 : crit ? 1.5 : 0.8 + Math.min(0.6, (dmg||1)/10));
   // 2026-10-22 (package DN): one format for every hit (was '🛡 0', '👊🔥 -12', '🔥 -5', '-5'); the colours stay with the same classes.
-  dnFloat(el, dmg, {type: dmgType, crit, mods, blocked, fit: true}); // DN2: through dnFloat (the elemental crit's look)
+  dnFloat(el, dmg, {type: dmgType, crit, mods, blocked, fit: true, slam}); // DN2: through dnFloat (the elemental crit's look)
   hitExplosionVfx(uid, dmgType, attDefId);
   try{ const c = currentCardByUid(uid), d = c && getCardDefs()[c.defId]; if(d && d.effects && d.effects.flying && !blocked){ featherBurst(el); SoundKit.featherFlutter(); } }catch(e){}
 }
@@ -56568,8 +56576,8 @@ function labSkillFx(ev){
 }
 // Screen shake (2026-10-14, user: "when summoning >20hp monsters - gradual more and more increase up to 200HP max." and "damage >15
 // in 1 hit, gradual more and more, till 100HP damage."): a unit with more than 20 max Health arriving shakes the battlefield, from a
-// tiny tremble at 21 to the full shake at 200; a single hit of more than 15 (on a unit or a castle) does the same from 16 to 100.
-// GSAP jitter on the battlefield (max ~10px), 250-600 ms, never twice within 150 ms; off with reduced motion and on Low/None effects.
+// tiny tremble at 21 to the full shake at 200. GSAP jitter on the battlefield (max ~10px), 250-600 ms, never twice within 150 ms; off
+// with reduced motion and on Low/None effects. A blow's kick is cd1Kick at its impact (shakeStrengthForHit grows it from 16 to 100).
 let lastBigShakeAt = 0;
 function shakeStrengthForArrival(hp){ hp = Number(hp)||0; return hp > 20 ? Math.min(1, (hp - 20) / 180) : 0; }
 function shakeStrengthForHit(dmg){ dmg = Number(dmg)||0; return dmg > 15 ? Math.min(1, (dmg - 15) / 85) : 0; }
@@ -56589,7 +56597,7 @@ function battlefieldShake(t){
 }
 function bigBlowShake(ev){
   if(!ev) return;
-  if((ev.type==='hit' || ev.type==='hitHQ') && (ev.dmg||0) > 15){ battlefieldShake(shakeStrengthForHit(ev.dmg)); return; }
+  if(ev.type==='hit' || ev.type==='hitHQ') return; // 2026-12-14 (package CD1): a blow shakes the field as it lands (cd1Kick, hqHitBigVfx's earthquake), not as its wind-up starts
   let hp = 0;
   const defs = getCardDefs();
   if(ev.type==='play' && !ev.reserve){ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; hp = (rc && rc.maxHp) || ((defs[ev.defId]||{}).health) || 0; }
@@ -59011,6 +59019,82 @@ function vfx7End(kind, battlefield, tiles){
   return n;
 }
 // VFX1207:END
+// CD1_HIT:BEGIN
+// 2026-12-14 (package CD1, owner 12-13 23:36 "fun and HUGE to players"): a big blow lands with weight. Looks only: the engine, the CPU and the replay's order never read any of it.
+// A unit hit of 6+ (or a kill): a 60-90 ms hit-stop, a white impact frame on the target, the field kicks toward the blow (scaled to the damage), the number slams in bigger (floatText o.slam).
+// The castle blow that fells a bramble: a 90 ms freeze, then 600 ms at half speed (GSAP and the running Web Animations) under a vignette, letterbox bars and a slight push-in; the end sign waits (cd1FinaleHold).
+// No hit-stop or slow motion in reduced motion, Effects style Minimal or above 1x; the flash, the kick and the vignette at Effects Medium+ (vfx7Draws).
+const CD1_SLAM_DMG = 6, CD1_SLOW = {rate:0.5, ms:600, stop:90, push:1.035};
+function cd1Calm(){ return !hasGsap() || reducedMotion() || fxStyle() === 'minimal' || ((matchState && matchState.speedMult) || 1) > 1; }
+// a kill: the replay's copy of the target before this blow (its hp is lowered later in the same impact)
+function cd1Kill(ev){ const rc = ev && ev.type === 'hit' && matchState && matchState.replayCards && matchState.replayCards[ev.targetUid]; return !!(rc && rc.hp > 0 && (ev.dmg || 0) > 0 && rc.hp - ev.dmg <= 0); }
+function cd1IsSlam(ev, kill){ const d = (ev && ev.dmg) || 0; return !!(ev && ev.type === 'hit' && !ev.armorBlocked && d > 0 && (d >= CD1_SLAM_DMG || kill)); }
+// 6 -> 60 ms, 10 -> 76, 13+ -> 88-90; a kill +15
+function cd1StopMs(dmg, kill){ return Math.min(90, 60 + Math.max(0, (dmg || 0) - CD1_SLAM_DMG)*4 + (kill ? 15 : 0)); }
+// 1 when the blow is a slam (the caller then skips the plain 8+ hit-stop)
+function cd1Slam(ev, el, kill){
+  if(!el || !cd1IsSlam(ev, kill)) return 0;
+  if(!cd1Calm()) hitStop(cd1StopMs(ev.dmg, kill));
+  if(vfx7Draws()){ cd1Flash(el, kill); cd1Kick(el, ev.dmg, kill); }
+  return 1;
+}
+// the impact frame: the target's tile goes white for two frames, then fades (one WAAPI opacity, no filter)
+function cd1Flash(el, kill){
+  const t = (el.querySelector && el.querySelector('.card-tile')) || el; if(!t || !t.animate) return 0;
+  const f = document.createElement('span'); f.className = 'cd1-flash'; f.setAttribute('aria-hidden', 'true'); t.appendChild(f);
+  const o = kill ? .95 : .85, a = f.animate([{opacity:o}, {opacity:o, offset:.3}, {opacity:0}], {duration: kill ? 150 : 110, easing:'ease-out'});
+  a.onfinish = a.oncancel = ()=> f.remove(); setTimeout(()=> f.remove(), 1000);
+  return 1;
+}
+// the field kicks toward the blow (a hit on the enemy row pushes it up, on yours down) and settles; a WAAPI `translate` (the compositor's), never twice within 150 ms.
+// 6 -> 2.4 px, 15 -> 3.8 px, then shakeStrengthForHit's 16-100 curve on top (owner 10-14: "gradual more and more, till 100"), 10 px at most; Medium 60%
+const cd1KickAt = {t:0};
+function cd1Kick(el, dmg, kill){
+  const bf = document.querySelector('.battlefield'); if(!bf || !bf.animate) return 0;
+  const now = performance.now(); if(now - cd1KickAt.t < 150) return 0; cd1KickAt.t = now;
+  const d = Math.max(0, dmg || 0), big = shakeStrengthForHit(d), k = fxAtLeast('high') ? 1 : .6, up = el.closest && el.closest('#rowEnemy, [data-row="enemy"]') ? -1 : 1;
+  const a = Math.min(10, 1.5 + .15*Math.min(d, 15) + 7.5*big + (kill ? 1 : 0))*k, sx = (Math.random() < .5 ? -1 : 1)*a*.35, P = (x, y)=> `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+  bf.animate([{translate:'0px 0px'}, {translate:P(sx, up*a), offset:.18}, {translate:P(-sx*.6, -up*a*.55), offset:.42}, {translate:P(sx*.3, up*a*.25), offset:.68}, {translate:'0px 0px'}],
+    {duration: 180 + 8*Math.min(d, 15) + 250*big, easing:'ease-out', composite:'add'});
+  return 1;
+}
+// the felling blow: this castle hit takes the shown Health to 0 and the engine's castle is down (the replay's own stop test, read before the blow)
+function cd1Fells(ev){
+  const m = matchState; if(!m || !ev || ev.type !== 'hitHQ' || !m.displayHqHp || !m.players) return false;
+  const pid = ev.targetSide === 'A' ? 1 : 2, hq = m.players[pid] && m.players[pid].hq, shown = m.displayHqHp[ev.targetSide];
+  if(!hq || hq.hp > 0 || !(shown > 0)) return false;
+  const sh = (m.displayHqShield && m.displayHqShield[ev.targetSide]) || 0;
+  return shown - Math.max(0, (ev.dmg || 0) - sh) <= 0;
+}
+// 2 when the slow motion plays (the caller then skips the plain castle hit-stop and duck); once a round
+function cd1Finale(ev){
+  const m = matchState; if(!cd1Fells(ev) || m._cd1Fin === m.round) return 0; m._cd1Fin = m.round;
+  if(cd1Calm() || (ev.boomerang && ui14BoomLethal(ev))) return 0; // a boomerang's last blow has its own slow flight home (UI14)
+  const g = gsap.globalTimeline, S = CD1_SLOW, all = S.stop + S.ms, tok = ++hitStopTok, own = vfx7Draws() ? cd1Vignette(all, ev.targetSide) : []; let slowed = [];
+  hitStopUntil = performance.now() + all + 120; g.timeScale(0.06);
+  requestAnimationFrame(()=>{ try{ slowed = document.getAnimations().filter(a=> a.playState === 'running' && a.playbackRate === 1 && !own.includes(a) && !(window.CSSAnimation && a instanceof CSSAnimation) && !(window.CSSTransition && a instanceof CSSTransition)); slowed.forEach(a=> a.updatePlaybackRate(S.rate)); }catch(e){} });
+  // the half speed runs S.ms from when it starts (a late timer never shortens it); a speed change or a quit meanwhile put the clock back to 1: leave it
+  m._cd1Hold = new Promise(res=> setTimeout(()=>{ if(tok === hitStopTok && g.timeScale() === 0.06) g.timeScale(S.rate);
+    setTimeout(()=>{ if(tok === hitStopTok && g.timeScale() === S.rate) g.timeScale(1); slowed.forEach(a=>{ try{ if(a.playState === 'running') a.updatePlaybackRate(1); }catch(e){} }); res(); }, S.ms); }, S.stop));
+  try{ SoundKit.finalBlow(); }catch(e){} try{ Ambience.duck(0.3, all + 300); }catch(e){}
+  return 2;
+}
+// the slow motion's frame: the screen's edge darkens, two letterbox bars slide in, and the board pushes in a little inside its frame (#battlefieldInner, about its own top-centre origin;
+// held to the bottom when your own castle falls), then all of it eases back. Returns its own animations (never slowed)
+function cd1Vignette(ms, side){
+  const v = document.createElement('div'); v.className = 'cd1-vignette'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<i class="cd1-bar"></i><i class="cd1-bar is-low"></i>'; document.body.appendChild(v);
+  const T = ms + 250, hold = (a, b)=> [a, Object.assign({}, b, {offset:.2}), Object.assign({}, b, {offset:.72}), a];
+  const out = [v.animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:1, offset:.7}, {opacity:0}], {duration:T, easing:'ease-out'})];
+  v.querySelectorAll('.cd1-bar').forEach((b, i)=> out.push(b.animate(hold({translate:`0 ${i ? 100 : -100}%`}, {translate:'0 0'}), {duration:T, easing:'ease-in-out'})));
+  out[0].onfinish = out[0].oncancel = ()=> v.remove(); setTimeout(()=> v.remove(), ms + 2000);
+  const inner = document.getElementById('battlefieldInner'); if(!inner || !inner.animate) return out;
+  const s = CD1_SLOW.push, dy = side === 'A' ? -(s - 1)*inner.getBoundingClientRect().height : 0;
+  out.push(inner.animate(hold({scale:'1', translate:'0px 0px'}, {scale:String(s), translate:`0px ${dy.toFixed(1)}px`}), {duration:T, easing:'ease-in-out'}));
+  return out;
+}
+// the replay's castle-fell stop waits for the slow motion, so the castle's fall and the end sign start at 1x
+function cd1FinaleHold(m){ const h = m && m._cd1Hold; if(!h) return Promise.resolve(); m._cd1Hold = null; return Promise.race([h, sleep(1500)]); }
+// CD1_HIT:END
 // VFXC:BEGIN
 // 2026-12-07 (package VFXC, owner 08:26 "beef up the sfx, vfx"): short looks for the Maps 0-40 skills that were word-only (Stampede, Ambush, Momentum, Recoil, Bulwark, Siege, Landslide,
 // Sun-shy, Purblind, Molting, Fencing, Pack, Pack Leader), each keyed to the skill's own event, drawn like VFX1207's nodes (fixed `.fx1206` spans, WAAPI transform / opacity, no filter /
@@ -59592,9 +59676,12 @@ function renderVfxForEvent(ev){
       if(ufx && !ev.ranged && !ev.armorBlocked && ufx.hit && ufx.hit!=='blunt'){ // the sound plays at any effects level (2026-10-17)
         try{ if(!reducedMotion() && fxAtLeast('low')) UnitFX.hitMark(ufx.hit, targetEl); if(SoundKit[ufx.hit]) SoundKit.at(targetEl, ()=> SoundKit[ufx.hit]()); }catch(e){}
       }
+      const cd1K = cd1Kill(ev), cd1S = cd1IsSlam(ev, cd1K); // 2026-12-14 (package CD1): a kill; a slam (6+ or a kill)
       { const heavy = ev.type==='hitHQ' || (ev.dmg||0) >= 8;
         if(ev.type==='hit') impactSquash(targetEl, ev.dmg||0);
-        if(heavy){ hitStop(70); try{ Ambience.duck(0.45, 350); }catch(e){} } }
+        const cd1 = ev.type==='hit' ? cd1Slam(ev, targetEl, cd1K) : cd1Finale(ev); // CD1: a big blow's weight; the felling blow's slow motion
+        if(heavy && !cd1) hitStop(70);
+        if(heavy && cd1 !== 2) try{ Ambience.duck(0.45, 350); }catch(e){} }
       if(ev.type==='hit' || ev.type==='hitHQ') maybeEmote(ev.attUid, 'attack'); // 2026-10-08 emotes
       if(ev.type==='hit' && ev.targetUid!=null) EMOTE_LAST_HIT.set(String(ev.targetUid), {by:ev.attUid, round:(matchState && matchState.round) || 0});
       if(ev.type==='hit') maybeSpeak(ev.attUid, 'onAttack'); // item 8's speech framework — melee-only, not HQ hits (no card face to bubble over)
@@ -59629,7 +59716,7 @@ function renderVfxForEvent(ev){
         { const bon = ev.type === 'hit' ? fightSafe(()=> ui14HitBonus(ev), 'ui14HitBonus') : null; // UI14 (JJ3): Cull and the like show their bonus as a second hit
           const vn = ev.type === 'hit' ? fightSafe(()=> ui32VenomOnly(ev), 'ui32VenomOnly') : 0; // UI32 (2026-11-07, owner 18:53 #2): a Venomous hit that does no damage shows the Venom it added, not "0"
           if(vn > 0){ const tel = boardCardEl(ev.targetUid); if(tel){ try{ recoilEl(tel, 0.6); floatText(tel, TX('ui.en7-float-poison', {n: vn}), 'poison'); SoundKit.poisonApply(); }catch(e){} } }
-          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2)
+          else flashDmg(ev.targetUid, bon ? ev.dmg - bon.n : ev.dmg, ev.armorBlocked, ev.dmgType, ev.crit && !ev.ambush, ev.mods, ev.attDefId, cd1S ? (cd1K ? 'kill' : 1) : 0); // + the mark (DN, 2026-10-22); + the attacker, a Fencer's 🤺 (GD2); + CD1's slam
           if(vn <= 0 && ev.type === 'hit' && Array.isArray(ev.mods) && ev.mods.includes('feeble')) try{ vfx7Feeble(boardCardEl(ev.attUid)); }catch(e){} // 2026-12-07 (package VFX1207): Feeble's sag
           if(vn <= 0) try{ vfx7Hit(boardCardEl(ev.targetUid), ev.dmg, {crit: ev.crit && !ev.ambush, blocked: ev.armorBlocked, type: ev.dmgType}); }catch(e){} // 2026-12-07 (package VFX1207): the blow's size on the target
           if(vn <= 0) try{ vfxcImpact(ev); }catch(e){} // 2026-12-07 (package VFXC): Ambush's slashes, Fencing's cross

@@ -9649,6 +9649,7 @@
   .dmg-float.heat{--g1:#fff2d8; --g2:#ff8a2a; --edge:#2a0c02;}
   .dmg-float.shock{--g1:#fff3a0; --g2:#ffc414; --edge:#0c1a4a;} /* lightning: electric yellow on deep blue (2026-10-16) */
   .dmg-float.heavy{font-size:46px; --g2:#ff3d2e;}
+  .dmg-float.df-slam:not(.heavy):not(.crit){font-size:42px;} /* 2026-12-14 (package CD1): a 6+ blow or a kill settles bigger too */
   .dmg-float.hq-big{font-size:44px;}
   .dmg-float.blocked{--g1:#f2f6ff; --g2:#8fb0d8; --edge:#0e1a2c;}
   .dmg-float.poison, .dmg-float.poison-tick{--g1:#efffd8; --g2:#7bd63c; --edge:#0f2405;}
@@ -9688,6 +9689,7 @@
     /* (2026-10-30 CS-A: the 104 × 130 phone size is gone; the slots are the Full size) */
     .dt-info h2{text-align:center;} .ds-arch{justify-content:center;} }
   @media (max-width:560px){ .dmg-float{font-size:24px !important;} .dmg-float.heavy, .dmg-float.hq-big{font-size:30px !important;} .dmg-float::before{-webkit-text-stroke:5px var(--edge);} }
+  @media (max-width:560px){ .dmg-float.df-slam:not(.heavy):not(.crit){font-size:28px !important;} } /* 2026-12-14 (package CD1) */
 
   /* Card detail (2026-10-05): two columns like the Hero Hall. */
   .card-detail-card{width:min(820px,100%) !important;}
@@ -11377,6 +11379,11 @@
 .fx-float-host > .fx10-xeye{font:900 25px/1 system-ui, sans-serif; color:#2a2a2a; text-shadow:0 0 2px #fff, 0 0 4px #fff;}
 .fx-float-host > .fx10-ghost{width:28px; height:32px; border-radius:50% 50% 28% 28% / 60% 60% 40% 40%; box-shadow:0 0 8px 2px rgba(255,255,255,.7);
   background:radial-gradient(circle at 36% 40%, #2a2a33 0 2px, transparent 2.5px), radial-gradient(circle at 64% 40%, #2a2a33 0 2px, transparent 2.5px), linear-gradient(#fff, #e4e9f2);}
+/* 2026-12-14 (package CD1): a big blow's impact frame (the tile white for two frames) and the felling blow's slow-motion frame (a vignette, two letterbox bars); no filter, no blend, moved by WAAPI */
+.cd1-flash{position:absolute; inset:0; z-index:30; border-radius:inherit; background:#fff; opacity:0; pointer-events:none;}
+.cd1-vignette{position:fixed; inset:0; z-index:590; pointer-events:none; opacity:0; overflow:hidden; background:radial-gradient(ellipse 80% 72% at 50% 45%, rgba(20,10,4,0) 46%, rgba(20,10,4,.7) 100%);}
+.cd1-vignette > .cd1-bar{position:absolute; left:0; right:0; top:0; height:5vh; background:#120a04;}
+.cd1-vignette > .cd1-bar.is-low{top:auto; bottom:0;}
 /* 2026-12-05 (package FX1206): the overlays of arena_app.js fx1206Look, fixed and centred on their point, moved by WAAPI (transform / opacity only) */
 .fx1206{position:fixed; left:0; top:0; z-index:1200; pointer-events:none; translate:-50% -50%; --c:#fff;}
 .fx1206-ring{width:26px; height:26px; border-radius:50%; border:2px solid var(--c); box-shadow:0 0 8px 1px var(--c), inset 0 0 6px var(--c);}
