@@ -180,7 +180,7 @@ declare
   mult numeric := 1;
   g int; gm int; d int; mt int;
   dg bigint; dgm bigint; dd bigint; dmt bigint;
-  strict boolean := public.cheat2_strict();
+  v_strict boolean := public.cheat2_strict();  -- 2026-12-14 APPLY: renamed from "strict", a reserved word in plpgsql (the first apply failed on it)
   paid jsonb;
 begin
   if uid is null then raise exception 'sign in required'; end if;
@@ -202,7 +202,7 @@ begin
   end if;
   -- CHEAT2 (1/2): a hand-in that failed a check (block C)
   if coalesce(f.reason, '') like 'check:%' then
-    if strict then
+    if v_strict then
       paid := jsonb_build_object('decided', true, 'paid', false, 'why', f.reason);
       update public.fight_sessions set rewarded_at = now(), reward = paid where id = p_session;
       return paid;
@@ -236,7 +236,7 @@ begin
     if dg + g > s.day_gold or dgm + gm > s.day_gems or dd + d > s.day_dust or dmt + mt > s.day_metal then
       perform public.cheat2_server_flag(uid, 'reward-day-cap', jsonb_build_object('session', p_session,
         'today', jsonb_build_object('gold', dg, 'gems', dgm, 'dust', dd, 'metal', dmt)));
-      if strict then
+      if v_strict then
         paid := '{"decided":true,"paid":false,"why":"daily cap"}'::jsonb;
         update public.fight_sessions set rewarded_at = now(), reward = paid where id = p_session;
         return paid;
