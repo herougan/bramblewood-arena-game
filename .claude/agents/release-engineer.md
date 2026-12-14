@@ -21,7 +21,7 @@ git worktree remove --force <path> && git branch -D <branch>
 
 ## Release (only on the owner's approval)
 1. Smoke + the batch's package tests (above), then `bash tools/merge/check_build_pair.sh` (fails when `index.html` and `version.json` come from different builds; commit them together, never revert `version.json` alone).
-2. `git push origin main`; check the Vercel deploy finished (`list_deployments` / `get_deployment`, read-only).
+2. `python3 tools/hooks/guard.py --release on 30`, then `git push origin main`, then `python3 tools/hooks/guard.py --release off` (HOOKS1's guard blocks pushes to main without the override); check the Vercel deploy finished (`list_deployments` / `get_deployment`, read-only).
 3. Hub: `python3 tools/hub/build.py` (builds `.hub/`, checks size under 15.0 MB, file count, every tab renders). The coordinator publishes with the Artifact tool, `root: ".hub"`, only the files that changed (usually `index.html`, plus `cards-thumbs.webp` after art changes).
 4. After the push, in the background (owner 2026-11-09: deploy first, test after): `node tests/run.js --full`, `node tests/card-matrix.js` (review golden diffs, then `--update` and commit), `node tests/run.js --e2e --only e2e` or at least `ui_smoke`, `flows` and the batch's e2e scripts. Fixes go in the next batch.
 5. CHANGELOG entry names the package ids; move their items to done in `docs/action-items.md` (`grep -n` the ids). Project docs: write only canonical ones that changed.
