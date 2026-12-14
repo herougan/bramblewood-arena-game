@@ -3225,7 +3225,7 @@ const STATUS_KEYWORDS = [
   // 2026-10-17 (user: "Wet units just take +N damage by default, for every wet counter. Can see this in codex instead."): the general Wet
   // rule (the engine's wetCountOf / wetShockBonus). cs: the game word only, so "wet ground" in plain prose stays plain.
   {k:'brittle', re:/\b(fragile)\b/gi, cs:true, name:TX('ui.eng36-st-brittle'), c:'#7fa7bf', text:TX('ui.st-brittle'), codex:TX('ui.stx-brittle')}, // 2026-10-19 (package GI): Frozen for Shatter; DEC20-SKILLS (2026-11-19, SKN1-13): Embrittle gives Fragile (x2 taken)
-  {k:'lightning', re:/\b(lightning(?= damage))\b/gi, name:TX('ui.rules2-stn-lightning'), c:'#22a7b8', text:TX('ui.rules2-st-lightning')}, // RULES2 (2026-12-15, ELEM1-1 a): the lightning element's arc
+  {k:'lightning', re:/\b(lightning(?= damage))\b/gi, name:TX('ui.rules2-stn-lightning'), c:'#22a7b8', text:TX('ui.rules2-st-lightning'), codex:TX('ui.rules2-stx-lightning')}, // RULES2 (2026-12-15, ELEM1-1 a): the lightning element's arc
   {k:'wet', re:/\b(wet)\b/gi, cs:true, name:'Wet', c:'#2b8fcf', text:TX('ui.st-wet'), codex:TX('ui.stx-wet')} /* 2026-10-18 (package D): terse; where the water counts is in the Codex */, // 2026-10-18 (owner 15:05): the Flood wets every land unit, flyers stay dry
 ];
 // Keywords everywhere (2026-10-12, user: "Highlight keywords like pitch etc. Also, if the keyword has colour, give it some

@@ -4449,10 +4449,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.st-decay": "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.",
   "ui.st-frozen": "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.",
   "ui.rules2-stn-lightning": "Lightning",
-  "ui.rules2-st-lightning": "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.",
+  "ui.rules2-st-lightning": "a unit’s lightning hit also arcs 1 to a unit beside its target.",
   "ui.rules2-float-thaw": "Thawed",
   "ui.rules2-log-thaw": "🔥 {name} thaws out.",
-  "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n})."
+  "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n}).",
+  "ui.rules2-stx-lightning": "A Wet unit takes 1 more and passes it on to the Wet units beside it."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

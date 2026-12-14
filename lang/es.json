@@ -5680,10 +5680,11 @@
  "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "al inicio de cada ronda, recibe daño y pierde Ataque igual a sus acumulaciones. No puede curarse.",
  "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "no puede atacar y su Espera no baja. Un golpe de fuego la descongela.",
  "Lightning": "Rayo",
- "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "un golpe de rayo de una unidad también salta 1 a una unidad junto a su objetivo. Una unidad Mojada recibe 1 más y lo pasa a las Mojadas de al lado.",
  "Thawed": "Descongelada",
  "{name} thaws out.": "{name} se descongela.",
  "Lightning arcs off {name} ({n}).": "El rayo salta de {name} ({n}).",
  "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Quemadura {n}: 1 daño de fuego al inicio de la ronda, Quemadura baja 1. Los golpes de fuego suman 1. El agua o un golpe de frío la apaga.",
- "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Mojada: un golpe de agua o de frío, estar en el agua (una unidad Nadadora o de Marea siempre; cualquier unidad no voladora con la Marea alta) o la Lluvia. Una zarza nunca está Mojada."
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Mojada: un golpe de agua o de frío, estar en el agua (una unidad Nadadora o de Marea siempre; cualquier unidad no voladora con la Marea alta) o la Lluvia. Una zarza nunca está Mojada.",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target.": "un golpe de rayo de una unidad también salta 1 a una unidad junto a su objetivo.",
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Una unidad Mojada recibe 1 más y lo pasa a las Mojadas de al lado."
 }

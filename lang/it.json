@@ -5682,10 +5682,11 @@
  "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "all'inizio di ogni round, subisce danni e perde Attacco pari ai suoi accumuli. Non può guarire.",
  "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "non può attaccare e la sua Attesa non scende. Un colpo di fuoco la scongela.",
  "Lightning": "Fulmine",
- "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "un colpo di fulmine di un’unità salta anche di 1 su un’unità accanto al bersaglio. Un’unità Bagnata subisce 1 in più e lo passa alle Bagnate vicine.",
  "Thawed": "Scongelata",
  "{name} thaws out.": "{name} si scongela.",
  "Lightning arcs off {name} ({n}).": "Il fulmine salta da {name} ({n}).",
  "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Bruciatura {n}: 1 danno da fuoco a inizio round, Bruciatura cala di 1. I colpi di fuoco aggiungono 1. L'acqua o un colpo di gelo la spegne.",
- "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Bagnata: un colpo d’acqua o di gelo, stare in acqua (un’unità Nuotatrice o di Marea sempre; ogni unità non volante con l’alta Marea) o la Pioggia. Un rovo non è mai Bagnato."
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Bagnata: un colpo d’acqua o di gelo, stare in acqua (un’unità Nuotatrice o di Marea sempre; ogni unità non volante con l’alta Marea) o la Pioggia. Un rovo non è mai Bagnato.",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target.": "un colpo di fulmine di un’unità salta anche di 1 su un’unità accanto al bersaglio.",
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Un’unità Bagnata subisce 1 in più e lo passa alle Bagnate vicine."
 }

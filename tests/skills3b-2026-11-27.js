@@ -57,9 +57,10 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
 
 // ================= 2. status tokens (SKILLS3-9) and the ladder (SKILLS3-10) =================
 { const {e, P} = mk(); const a = put(e, P, 1, 's3-rend1', 0), t = put(e, P, 2, 's3-dummy', 0);
-  swing(e, P, a); ok(t.vulnerable === 1 && t.hp === 498, '2. Rend 1: the hit lands (2), then 1 Vulnerable');
-  const ev = swing(e, P, a); ok(t.hp === 494 && t.vulnerable === 2 && !ev.some(fxOf('vulnHit')), `2. the next hit deals double (4) and spends none; it adds one (${500 - t.hp}, ${t.vulnerable})`);
-  swing(e, P, a); swing(e, P, a); ok(t.hp === 486 && t.vulnerable === 3, `2. every hit doubles while any remain; new tokens add, up to 3 (${t.vulnerable})`); }
+  // RULES2 (2026-12-15, FRAG1-1 a): Rend lays Fragile tokens (c.brittle); the Vulnerable token rules below still hold for a fight saved before
+  swing(e, P, a); ok(t.brittle === 1 && t.hp === 498, '2. Rend 1: the hit lands (2), then 1 Fragile');
+  const ev = swing(e, P, a); ok(t.hp === 494 && t.brittle === 2 && !ev.some(fxOf('vulnHit')), `2. the next hit deals double (4) and spends none; it adds one (${500 - t.hp}, ${t.brittle})`);
+  swing(e, P, a); swing(e, P, a); ok(t.hp === 486 && t.brittle === 3, `2. every hit doubles while any remain; new tokens add, up to 3 (${t.brittle})`); }
 { const {e, P} = mk(); const t = put(e, P, 2, 's3-dummy', 0); t.vulnerable = 2; t._vulnerableJustSet = true;
   const left = [1, 2, 3, 4].map(r=>{ fight(e, P, r); return t.vulnerable; }); ok(left.join() === '2,1,0,0', `2. one comes off each upkeep, not the round it was laid (${left})`); }
 { const {e, P} = mk(); const t = put(e, P, 2, 's3-dummy', 0); t.vulnerable = 1; t._vulnerableJustSet = true; const ev = []; put(e, P, 1, 's3-arrow1', 0);
@@ -77,21 +78,21 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   const ev0 = fight(e, P, 1); void ev0; ok(ally.emboldened >= 1, '2. Embolden 1: its hit gives the ally beside it Mighty');
   const h0 = t.hp; swing(e, P, ally); ok(h0 - t.hp === 4, `2. the Mighty ally deals double (${h0 - t.hp})`); void m; }
 // ⬆️ forms
-{ const {e, P} = mk(); const t = put(e, P, 2, 's3-dummy', 0), sp = []; put(e, P, 1, 's3-rendPlay', 0, sp); ok(t.vulnerable === 2 && sp.some(fxOf('rend', t.uid)), '2. ⬆️ Rend 2: the enemy facing it gets 2 Vulnerable when played'); }
+{ const {e, P} = mk(); const t = put(e, P, 2, 's3-dummy', 0), sp = []; put(e, P, 1, 's3-rendPlay', 0, sp); ok(t.brittle === 2 && sp.some(fxOf('rend', t.uid)), '2. ⬆️ Rend 2: the enemy facing it gets 2 Fragile when played'); }
 { const {e, P} = mk(); const t = put(e, P, 2, 's3-hit4', 0); put(e, P, 1, 's3-enfPlay', 0); ok(t.feeble === 1, '2. ⬆️ Enfeeble 1: the enemy facing it gets 1 Feeble'); }
 { const {e, P} = mk(); const l = put(e, P, 1, 's3-dummy', -1), r = put(e, P, 1, 's3-dummy', 1), far = put(e, P, 1, 's3-dummy', 2); put(e, P, 1, 's3-hardPlay', 0);
   ok(l.hardened === 2 && r.hardened === 2 && !(far.hardened > 0), '2. ⬆️ Harden 2: every ally beside it gets 2 Sturdy (not one further away)'); }
 { const {e, P} = mk(); const l = put(e, P, 1, 's3-hit2', -1); put(e, P, 1, 's3-embPlay', 0); ok(l.emboldened === 1, '2. ⬆️ Embolden 1: the ally beside it gets 1 Mighty'); }
 // 💀 forms: its killer / the allies beside it; the owner's around form hits both sides
 { const {e, P} = mk(); put(e, P, 1, 's3-rendDeath', 0); const k = put(e, P, 2, 's3-big', 0); const ev = swing(e, P, k);
-  ok(k.vulnerable === 2 && ev.some(fxOf('rend', k.uid)), `2. 💀 Rend 2: its killer gets 2 Vulnerable (${k.vulnerable})`); }
-{ const {e, P} = mk(); const d = put(e, P, 1, 's3-rendDeath', 0); put(e, P, 2, 's3-dummy', 0); e.debugDamage(P, so, d.uid, 10, {}, []); ok(!all(P[2]).some(c=> c.vulnerable > 0), '2. 💀 Rend: no killer (a plain wound), nothing'); }
+  ok(k.brittle === 2 && ev.some(fxOf('rend', k.uid)), `2. 💀 Rend 2: its killer gets 2 Fragile (${k.brittle})`); }
+{ const {e, P} = mk(); const d = put(e, P, 1, 's3-rendDeath', 0); put(e, P, 2, 's3-dummy', 0); e.debugDamage(P, so, d.uid, 10, {}, []); ok(!all(P[2]).some(c=> c.brittle > 0 || c.vulnerable > 0), '2. 💀 Rend: no killer (a plain wound), nothing'); }
 { const {e, P} = mk(); put(e, P, 1, 's3-enfDeath', 0); const k = put(e, P, 2, 's3-big', 0); swing(e, P, k); ok(k.feeble === 1, '2. 💀 Enfeeble 1: its killer gets 1 Feeble'); }
 { const {e, P} = mk(); const l = put(e, P, 1, 's3-dummy', -1); put(e, P, 1, 's3-hardDeath', 0); const k = put(e, P, 2, 's3-big', 0); swing(e, P, k); ok(l.hardened === 1 && !(k.hardened > 0), '2. 💀 Harden 1: the ally beside it gets 1 Sturdy as it dies'); }
 { const {e, P} = mk(); const l = put(e, P, 1, 's3-dummy', -1); put(e, P, 1, 's3-embDeath', 0); const k = put(e, P, 2, 's3-big', 0); swing(e, P, k); ok(l.emboldened === 1, '2. 💀 Embolden 1: the ally beside it gets 1 Mighty'); }
 { const {e, P} = mk(); const l = put(e, P, 1, 's3-dummy', -1), r = put(e, P, 1, 's3-dummy', 1); put(e, P, 1, 's3-rendAround', 0); const k = put(e, P, 2, 's3-big', 0), side = put(e, P, 2, 's3-dummy', 1);
-  const ev = swing(e, P, k); ok(l.vulnerable === 1 && r.vulnerable === 1 && k.vulnerable === 1 && !(side.vulnerable > 0) && ev.filter(fxOf('rend')).length === 3,
-    `2. 💀 Rend (around), owner 11-27 11:22: its own neighbours and the enemy facing it get 1 Vulnerable (${l.vulnerable}, ${r.vulnerable}, ${k.vulnerable}, ${side.vulnerable || 0})`); }
+  const ev = swing(e, P, k); ok(l.brittle === 1 && r.brittle === 1 && k.brittle === 1 && !(side.brittle > 0) && ev.filter(fxOf('rend')).length === 3,
+    `2. 💀 Rend (around), owner 11-27 11:22: its own neighbours and the enemy facing it get 1 Fragile (${l.brittle}, ${r.brittle}, ${k.brittle}, ${side.brittle || 0})`); }
 // prices, the family's kinds, registry and texts
 { const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), S = e=> T.budget({id:'x', attack:1, health:3, effects:e, rarity:'common', level:1});
   // 2026-12-12 (SKNEW1, TOKSK1): the On Hit prices moved with their rule to the {when: hit} kinds (enfeebleHit, hardenHit, emboldenHit), unchanged
@@ -137,11 +138,11 @@ const hitOn = (ev, uid)=> ev.filter(x=> x.type === 'hit' && x.targetUid === uid)
   const ev = swing(e, P, a);
   ok(500 - t.hp === 3, `3. a shock hit on a Wet unit deals 1 more (2 + 1 = ${500 - t.hp})`);
   ok(500 - w1.hp === 1 && 500 - w2.hp === 1, `3. 1 shock to every Wet unit linked to it, each once, no +1 (${500 - w1.hp}, ${500 - w2.hp})`);
-  ok(dry.hp === 500 && past.hp === 500, '3. a dry unit breaks the chain (the Wet one past it is not hit)');
+  ok(500 - dry.hp === 1 && past.hp === 500, '3. a dry unit breaks the chain (the Wet one past it is not hit); RULES2 (2026-12-15, ELEM1-1 a): the arc takes the dry one, 1');
   ok(mine.hp === 500, '3. only on the target\'s side');
   const wc = ev.find(x=> x.type === 'statusFx' && x.kind === 'wetChain'); ok(wc && wc.fromUid === t.uid && wc.uids.length === 2 && wc.dmgs.join() === '1,1', '3. one wetChain event for the board ({fromUid, uids, dmgs})'); }
 { const {e, P} = mk(); const a = put(e, P, 1, 's3-shock2', 0), t = put(e, P, 2, 's3-dummy', 0), w = put(e, P, 2, 's3-dummy', 1); w.water = 1; swing(e, P, a);
-  ok(500 - t.hp === 2 && w.hp === 500, '3. a dry target: no +1 and no chain'); }
+  ok(500 - t.hp === 2 && 500 - w.hp === 2, '3. a dry target: no +1 and no chain from it; RULES2 (2026-12-15, ELEM1-1 a): the arc reaches the Wet unit beside it (1 + 1)'); }
 { const {e, P} = mk(); const a = put(e, P, 1, 's3-fire1', 0), t = put(e, P, 2, 's3-dummy', 0); t.water = 1; swing(e, P, a); ok(t.water === 0 && !(t.burn > 0) && t.hp === 499, '3. a fire swing on a Wet unit: the damage lands, Wet ends, no Burn'); }
 { const ENG = rd('bramblewood-engine.js'), TX = require('../bramblewood-texts.js').TEXT, pk = J('lang/fr.json');
   ok(!/en20WaterDrain/.test(ENG) && !/waterMax/.test(ENG), '3. the round drain and the counters are gone');

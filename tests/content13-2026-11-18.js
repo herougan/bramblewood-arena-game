@@ -39,14 +39,14 @@ spec.forEach(id=>{ try{ const {e, P} = mk(); const ev = []; put(e, P, 1, id, 0, 
   ok(ev.length > 0 && P[2].hq.hp <= 500, id + ': plays a headless fight'); }catch(err){ ok(false, id + ' fight threw: ' + err.message); } });
 // triggers
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-dummy', 0, ev); put(e, P, 1, 'osprey-plunger', 0, ev);
-  ok(t.vulnerable === 1 && ev.some(x=> x.type === 'statusFx' && x.kind === 'rend' && x.targetUid === t.uid), 'Osprey Plunger: On Spawn Rend lands on the unit facing it'); }
+  ok(t.brittle === 1 && ev.some(x=> x.type === 'statusFx' && x.kind === 'rend' && x.targetUid === t.uid), 'Osprey Plunger: On Spawn Rend lands on the unit facing it (Fragile since RULES2, 2026-12-15)'); }
 // 2026-12-12 (SKMAP1-CARDS): the Fossa (Storm Night's Momentum) and the Tsetse Drainer (The Long Grass's Sleep Dart) left Rend and Enfeeble; their CONTENT13 forms
 // (Rend 2 on hit; Enfeeble {v: 2, when: hit}) are kept here as fixture cards, so the rules stay checked at the same numbers
 defs['c13-fossa'] = {id:'c13-fossa', name:'fossa form', attack:2, health:40, wait:0, cost:0, effects:{rend:2}};
 defs['c13-tsetse'] = {id:'c13-tsetse', name:'tsetse form', attack:2, health:40, wait:0, cost:0, effects:{enfeebleHit:2}}; // the expanded form of {v: 2, when: hit} (bramblewood-skillparams.js), as loadCardDefs hands the engine
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-dummy', 0, ev), f = put(e, P, 1, 'c13-fossa', 0, ev); e.debugAttack(P, so, f.uid, {}, ev);
   // 2026-12-03 (SHAPE1): Rend rose off 1 with the skill ladder (Rend 2 at Map 22); its hit leaves the card's own number of tokens
-  ok(t.vulnerable === defs['c13-fossa'].effects.rend, `Fossa Ambusher's Rend form: its hit leaves ${defs['c13-fossa'].effects.rend} Vulnerable tokens (${t.vulnerable})`); }
+  ok(t.brittle === defs['c13-fossa'].effects.rend, `Fossa Ambusher's Rend form: its hit leaves ${defs['c13-fossa'].effects.rend} Fragile tokens (${t.brittle}; RULES2 2026-12-15)`); }
 { const {e, P} = mk(); const ev = []; const t = put(e, P, 2, 'c13-dummy', 0, ev), f = put(e, P, 1, 'c13-tsetse', 0, ev); e.debugAttack(P, so, f.uid, {}, ev);
   // 2026-12-03 (SHAPE1): Enfeeble rose off 1 with the skill ladder; its hit leaves the card's own number of tokens
   // 2026-12-12 (SKNEW1, TOKSK1): the card writes its On Hit rule out ({"v": N, "when": "hit"}), so its N is the object's v

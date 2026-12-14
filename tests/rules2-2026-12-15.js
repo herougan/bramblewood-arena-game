@@ -91,7 +91,7 @@ ok(/Fragile/.test(TX['ui.sk-rend']) && !/Vulnerable/.test(TX['ui.sk-rend'] + TX[
 { const {e, P} = mk(); const u = put(e, P, 2, 'r2-regen', 0); u.hp = 400; u.decay = 2; const hp0 = u.hp; fight(e, P, 1); ok(u.hp < hp0, `3. a Decaying unit can't heal: Regeneration does nothing while it has Decay (${hp0} -> ${u.hp})`); }
 { const {e, P} = mk(); const u = put(e, P, 2, 'r2-regen', 0); u.hp = 400; fight(e, P, 1); ok(u.hp > 400, `3. without Decay it heals (${u.hp})`); }
 // player texts
-ok(/fire hit thaws/.test(TX['ui.st-frozen']) && /can’t heal/.test(TX['ui.st-decay']) && /frost hit puts it out/.test(TX['ui.eng20-burn-tip']) && /water or frost hit/.test(TX['ui.stx-wet']) && /arcs 1/.test(TX['ui.rules2-st-lightning']), '3. player texts: Frozen, Decay, Burn, Wet, Lightning');
+ok(/fire hit thaws/.test(TX['ui.st-frozen']) && /can’t heal/.test(TX['ui.st-decay']) && /frost hit puts it out/.test(TX['ui.eng20-burn-tip']) && /water or frost hit/.test(TX['ui.stx-wet']) && /arcs 1/.test(TX['ui.rules2-st-lightning']) && /Wet/.test(TX['ui.rules2-stx-lightning']), '3. player texts: Frozen, Decay, Burn, Wet, Lightning');
 ok(/\{k:'lightning', re:\/\\b\(lightning\(\?= damage\)\)\\b\/gi/.test(app) && /case 'en20Thaw': return/.test(app) && /else if\(k === 'en20Thaw'\)/.test(app) && /ev\.kind === 'wetChain' && ev\.arc\) return/.test(app), '3. the glossary, log and board lines for the new events');
 
 console.log(`rules2-2026-12-15: ${n - fail}/${n} passed`);

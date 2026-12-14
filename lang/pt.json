@@ -5682,10 +5682,11 @@
  "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "no início de cada ronda, sofre dano e perde Ataque igual às suas acumulações. Não pode curar-se.",
  "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "não pode atacar e a sua Espera não desce. Um golpe de fogo descongela-a.",
  "Lightning": "Raio",
- "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "um golpe de raio de uma unidade também salta 1 para uma unidade ao lado do alvo. Uma unidade Molhada sofre mais 1 e passa-o às Molhadas ao lado.",
  "Thawed": "Descongelada",
  "{name} thaws out.": "{name} descongela.",
  "Lightning arcs off {name} ({n}).": "O raio salta de {name} ({n}).",
  "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Queimadura {n}: 1 dano de fogo no início da rodada, Queimadura cai 1. Golpes de fogo somam 1. A água ou um golpe de gelo apaga.",
- "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Molhada: um golpe de água ou de gelo, estar na água (uma unidade Nadadora ou de Maré sempre; qualquer unidade não voadora com a Maré alta) ou a Chuva. Um silvado nunca fica Molhado."
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Molhada: um golpe de água ou de gelo, estar na água (uma unidade Nadadora ou de Maré sempre; qualquer unidade não voadora com a Maré alta) ou a Chuva. Um silvado nunca fica Molhado.",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target.": "um golpe de raio de uma unidade também salta 1 para uma unidade ao lado do alvo.",
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Uma unidade Molhada sofre mais 1 e passa-o às Molhadas ao lado."
 }

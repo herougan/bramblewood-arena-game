@@ -5681,10 +5681,11 @@
  "at the start of each round, takes damage and loses Attack equal to its stacks. It can’t heal.": "au début de chaque tour, subit des dégâts et perd de l’Attaque égaux à ses cumuls. Elle ne peut pas guérir.",
  "can’t attack, and its Wait doesn’t tick down. A fire hit thaws it.": "ne peut pas attaquer, et son Attente ne baisse pas. Un coup de feu la dégèle.",
  "Lightning": "Foudre",
- "a unit’s lightning hit also arcs 1 to a unit beside its target. A Wet unit takes 1 more and passes it on to the Wet units beside it.": "un coup de foudre d’une unité saute aussi de 1 sur une unité à côté de sa cible. Une unité Mouillée subit 1 de plus et le passe aux unités Mouillées voisines.",
  "Thawed": "Dégelée",
  "{name} thaws out.": "{name} dégèle.",
  "Lightning arcs off {name} ({n}).": "La foudre saute de {name} ({n}).",
  "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Brûlure {n} : 1 dégât de feu au début du round, Brûlure baisse de 1. Les coups de feu en ajoutent 1. L'eau ou un coup de froid l'éteint.",
- "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Mouillée : un coup d’eau ou de froid, être dans l’eau (une unité Nageuse ou Marée toujours ; toute unité non volante quand la Marée monte) ou la Pluie. Un roncier n’est jamais Mouillé."
+ "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Mouillée : un coup d’eau ou de froid, être dans l’eau (une unité Nageuse ou Marée toujours ; toute unité non volante quand la Marée monte) ou la Pluie. Un roncier n’est jamais Mouillé.",
+ "a unit’s lightning hit also arcs 1 to a unit beside its target.": "un coup de foudre d’une unité saute aussi de 1 sur une unité à côté de sa cible.",
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Une unité Mouillée subit 1 de plus et le passe aux unités Mouillées voisines."
 }
