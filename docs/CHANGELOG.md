@@ -1,4 +1,7 @@
 ## 2026-12-14 Package REVIEW1 - hub Actions tab: For your review
+- New top block in the hub Actions tab from `docs/review/review-*.json` (`tools/hub/review_block.py`): collapsible groups and items with chips, decision chips that jump to the Decisions list, and each picture in its own scrollable frame (fit / 100 %, open full size, lazy load). Pictures copied to `.hub/review/`; items join the search.
+
+## 2026-12-14 Package REVIEW1 - hub Actions tab: For your review
 - New top block in the hub Actions tab from `docs/review/review-*.json` (`tools/hub/review_block.py`): collapsible groups and items with chips, decision chips that jump to the Decisions list, and each picture in its own scrollable frame (fit / 100 ## 2026-12-11 Package RETRO1 - the retro's four checks
 - `tools/hub/build_hub.py` stops on a decision group other than game / architecture / finance (a bad group was committed twice: "tech" 12-09, "art" 12-11).
 - `docs/workflows/balance.md`: never bend a rule to get green (owner-card list only for the owner's cards, no test exemptions, a price-tool refusal becomes a decision).
