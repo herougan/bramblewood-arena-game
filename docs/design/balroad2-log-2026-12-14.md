@@ -36,3 +36,9 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
 - Field commit: 30 fights (tools/balroad2_fields_2026_12_14.py, numbers in its comments); canonical/map-fields.json rewritten by field3_apply.py.
   GitHub measure of it started: run 49226255258 (tag balroad2-1). Next: tests that read fields; deck swaps (swapsearch.js, skir1 rules) for the
   fights the fields cannot reach: Map 6 (6-3, 6-5, 6-7), 8-5, 8-2, 13-4, 13-6, 12-4, 10-7, 10-4, 2-4, 15-8, 18-1, 18-2, 17-2, 17-3.
+- GitHub balroad2-1 (run 49226255258, first plan of 30 fights): main 100 in band / 111 within 10 / 6 beyond 20 (from 80 / 92 / 12).
+  tests/field3 then failed 4 checks (no two fights in a row on one set: 15-2/15-3, 16-5/16-6, 17-4/17-5; 9-2 must stay without Darkness): plan
+  revised to 29 fights (9-1 echoes+sulphurFumes 82 fresh, 9-2 / 15-2 unchanged, 16-6 midsummer+tallGrass 65 / 65, 17-5 thunderstorm+windy 56 / 56);
+  field3 passes; field4 (2) and biome3 (3) fail as at TILES1's baseline (pre-existing). Committed with the rebuild.
+- 18-4 overshot on GitHub (73.5, t60; tune 66, fresh 68.5): deck swap to look at.
+- Deck swaps next: swapsearch.js (every one-step swap skir1_rules.ok allows; screen at 60 games, top 6 at 200, seeds 7300; then fresh 5100).
