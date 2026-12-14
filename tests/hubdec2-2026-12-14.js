@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
-const hub = fs.readFileSync(path.join(ROOT, '.hub', 'index.html'), 'utf8');
+const hub = require('./lib/hub-built')('hubdec2');
 const items = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'decisions.json'), 'utf8')).items.filter(i=> i.images && i.images.length);
 ok(items.length >= 10, `1. decisions with images (${items.length})`);
 ok(items.some(i=> i.id === 'UILAYOUT1-1' && i.images.length === 6), '1. UILAYOUT1-1 carries its six layouts');

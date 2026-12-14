@@ -1,3 +1,9 @@
+## 2026-12-15 Package TESTFIX1215 - five unit tests that began failing in CI with the 12-15 release
+- **cheat2:** `supabase/proposed/cheat2-2026-11-16.sql` had the plpgsql variable `strict` (reserved word; the 12-14 apply failed on it), now `v_strict` as in the APPLY1 file; the test checks that, and accepts CHEAT2-1 as DONE (it was decided on 12-14).
+- **game-texts:** UIFIX1214 removed the sync indicator but left its six `ui.sy-*` texts; removed them and their rows in the 12 packs; `docs/game-texts.xlsx` regenerated.
+- **hubact1 / hubdec2:** `.hub/` is gitignored, so CI had none; `tests/lib/hub-built.js` builds it with `tools/hub/build_hub.py` when missing (a failed build skips and says why).
+- **perf1205c:** passes here (18-20 paints; CI 73); the test now prints what was running when it fails, to find the CI cause.
+
 ## 2026-12-15 Package PACKFIX2 - no blank brown cards over a pulled card (owner 23:12: "the copies still have nothing on them. (I think we meant to hide it behind the main card")
 - Cause: the pack opener's "duplicate" effect (`M.revealDuplicate`, `bramblewood-fx-d.js`) slammed two blank brown ghost boxes onto `<body>` above the opener (z 1180-1199), so for about a second they covered a revealed x2+ card (the same bug as 2026-10-17; UIFIX1214 only fixed the copies inside the card). The ghosts are gone; its thunk, x N chip and dust stay.
 - The copies are now the card's own face in their own layer under it in the deck (`.po2-copies`, z 99, the card 100), added when the card is revealed, shown once the turn has landed, removed when it is collected; a leaked source comment that printed on the card is gone too.

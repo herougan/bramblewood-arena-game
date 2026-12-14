@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
-const hub = fs.readFileSync(path.join(ROOT, '.hub', 'index.html'), 'utf8');
+const hub = require('./lib/hub-built')('hubact1');
 const rows = [...hub.matchAll(/<details class="ar" id="ar-\d+" data-k="(\w+)" data-a="([^"]*)" data-d="([^"]*)" data-ids="([^"]*)"/g)].map(m=> ({k: m[1], a: m[2], d: m[3], ids: m[4].split(' ').filter(Boolean)}));
 ok(rows.length > 50, `1. the list has rows (${rows.length})`);
 const kinds = ['Ask', 'Decision', 'Built', 'Live', 'Design', 'Explore', 'Backlog'];

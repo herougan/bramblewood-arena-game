@@ -75,6 +75,7 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
   - a) Claude proposes 2-3 new pond cards within the rule for you to pick
   - b) You name the animal
 - **Default:** a) Claude proposes 2-3 new pond cards within the rule for you to pick
+- **Outcome:** BALROAD3 2026-12-14: the River Dolphin (Tide) joins Lilypad Reach as a basic-pack card, re-fit 5/12 -> 5/9; 4-2 Duck Row 96.5 -> 83 (84) with 2 of them. Nutria, Planarian, Glass Frog, Irradiated Axolotl and Bog Behemoth lifted 4-2 / 4-3 less.
 
 **IMPROVE1-1. Which coding-help ideas do we adopt?** · Decide · Workflow · asked 2026-12-14 · decided his own: open-source tools, no courses
 - Researched: free Anthropic Academy courses (you sign up yourself), a browser MCP for a local Claude Code on your Mac, two tools from awesome-claude-code, and a 15-minute daily routine for your free Gemini, ChatGPT and Grok in your signed-in Chrome (art drafts, second reviews of diffs, lookups). Claude never types keys or buys anything. Also: where did you hear "4 horsemen of Claude"?
@@ -147,12 +148,14 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
   - b) 1300 (like the left part; the test sits on its limit)
   - c) Leave the test failing while the trench is benched
 - **Default:** a
+- **Outcome:** BALROAD3 2026-12-14: canonical/raids.json right part trench castleHp 1350; tests/trench passes on CI (run 49317645006).
 
 **BALROAD1-2. Two road fights fields and card swaps cannot reach** · Decide · Road · asked 2026-12-14 · decided a
 - BALROAD2 moved fields inside each map's pool and swapped cards: 9-7 now 51.5% (target 60), 9-1 86% (90), 2-4 67.5% (60), 12-4 82.5% (75). Two stay beyond 20: 10-7 The Briar Queen 63.5% (40): every Map 10 field pair 70-80%, best list swap 55.5% on fresh seeds; 17-2 Hyena Chorus 62.5% (85): no free field (17-1 plays Windy), best swap +4.7 over four seed sets.
   - a) New leaders or list cards: a stronger one for 10-7, a weaker one for 17-2; I re-measure
   - b) Leave them
 - **Default:** a
+- **Outcome:** BALROAD3 2026-12-15: 17-2 reaches its target by a field move (Windy; 17-1 takes Thunderstorm): 67.5 -> 89 on fresh seeds, its Hyena leader kept. 10-7: no existing card within Map 10's skills and budget lifts The Briar Queen (Thornvine Lasher would fit as 2/6; Hedgehog Matron, Monarch Butterfly, Woodland Brawler, other leaders: 57-65 against 65.5 on seeds 7300); left at 69%.
 
 **PRICE2-2. Tiny cards are still strong at the budget floor** · Decide · Balance · asked 2026-12-13 · decided b
 - Tiny is worth 4.2 stat points on a free card (2.5 on a 1-Lumber one), so it is priced 4.17 now and both Tiny cards were trimmed to the budget floor: Paper Wasp 2/3 reads 78, Mayfly Dancer 1/4 reads 72 (uncommon band 45-68). All 8 copies go down on turn 1 because they cost nothing.
@@ -160,6 +163,7 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
   - b) Give each a Lumber cost of 1 (fewer at once; re-fit after)
   - c) Re-rank both Rare (band 52-75)
 - **Default:** a
+- **Outcome:** BALROAD3 2026-12-14: both cost 1 Lumber; re-fit Paper Wasp 2/3 -> 3/3, Mayfly Dancer 1/4 -> 2/6 (docs/balance/budget3/fixes-balroad3-tiny-2026-12-03.json).
 
 **TILES1-13. Stalactites and Timberfall: how long their Rubble lasts** · Decide · Maps · asked 2026-12-14 · decided a
 - A falling stalactite (Map 9) or redwood (Map 12) leaves Rubble: that side can't play into the slot. Lasting all fight, it could wall a unit in for good (both slots beside it blocked), so the package uses 3 rounds, a Rockfall card's.
@@ -9644,6 +9648,12 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
   - a) Copies still free.
   - b) Copies you own.
   - c) Copies in the deck.
+- **Default:** a
+
+**BALROAD3-1. Reference decks held cards players cannot own there** · Decide · Road · asked 2026-12-14 · decided a
+- The Map reference decks of Maps 1, 6, 7 and 9-21 held cards first owned later (Common Starfish and Peregrine Falcon after SKPREM1, Barn Owl, Blue-ringed Octopus, Strangler Fig, Soldier Ant; Map 9 a late map's whole deck since MAPS2).
+  - a) Swap only the stale cards for the best owned card (Map 9 rebuilt), then re-tune the road
+  - b) Rebuild every deck with the search
 - **Default:** a
 
 ## Stated rules · 2026-10-21

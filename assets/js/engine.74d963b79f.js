@@ -27581,7 +27581,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5717259c68", "es": "assets/lang/es.js?v=f527778384", "fr": "assets/lang/fr.js?v=0ba9e290b5", "id": "assets/lang/id.js?v=fbeedfffbe", "it": "assets/lang/it.js?v=1a3d7e3b4a", "ja": "assets/lang/ja.js?v=9324df61af", "ko": "assets/lang/ko.js?v=008923d570", "pt": "assets/lang/pt.js?v=52b88dd40e", "ta": "assets/lang/ta.js?v=334c8b2484", "tl": "assets/lang/tl.js?v=91c72901d5", "zh-Hans": "assets/lang/zh-Hans.js?v=23db1b0bbd", "zh-Hant": "assets/lang/zh-Hant.js?v=1f02659cc5"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=cd62396382", "es": "assets/lang/es.js?v=63499f4124", "fr": "assets/lang/fr.js?v=0a31e27c45", "id": "assets/lang/id.js?v=424eb2df29", "it": "assets/lang/it.js?v=36a5818ee0", "ja": "assets/lang/ja.js?v=cacb5f1bb8", "ko": "assets/lang/ko.js?v=70020e9efb", "pt": "assets/lang/pt.js?v=fe0fc2e6c6", "ta": "assets/lang/ta.js?v=6a1555e623", "tl": "assets/lang/tl.js?v=0370bd73c4", "zh-Hans": "assets/lang/zh-Hans.js?v=5304f23d84", "zh-Hant": "assets/lang/zh-Hant.js?v=e2ba7b98c4"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -29231,12 +29231,6 @@ const TEXT =  {
   "ui.float-field-break": "🧹 Field broken",
   "ui.brittle-tip": "Fragile for {n}: takes double damage",
   "ui.prayer-ward-tip": "Prayer Ward: Armor {n} while it holds Prayer tokens",
-  "ui.sy-synced": "Synced ✓",
-  "ui.sy-syncing": "Syncing…",
-  "ui.sy-offline": "Offline",
-  "ui.sy-synced-tip": "Your decks are saved to your account.",
-  "ui.sy-syncing-tip": "Saving your decks to your account…",
-  "ui.sy-offline-tip": "Offline. Your decks are safe here and sync later.",
   "toast.sy-deck-deleted-elsewhere": "The deck “{name}” was deleted on another device, so it's gone from here too.",
   "ui.mx-raid-shield": "Shield {n} (falls as the raid weakens)",
   "ui.mx-raid-shield-tip": "Shield on the boss's bramble: soaks hits before its Health.",

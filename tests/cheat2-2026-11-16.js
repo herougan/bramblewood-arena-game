@@ -194,9 +194,10 @@ ok(JSON.stringify(rec).length < 2000, 'the record is compact (' + JSON.stringify
   ok(/'save-edited'|kind ~ '\^\[a-z0-9-\]\{1,32\}\$'/.test(sql), 'the kinds the client sends fit the table (a-z0-9-, 32 chars)');
   ok(['save-edited', 'currency-jump', 'wallet-impossible', 'copies-impossible', 'fight-too-fast', 'fight-rounds', 'win-streak', 'deck-unowned', 'card-hash', 'clock-back', 'time-skew'].every(k=> /^[a-z0-9-]{1,32}$/.test(k) && src.includes("'" + k + "'")), 'every client kind is raised in the app and fits');
   ok(!/^\s*update public\.anticheat_settings set strict = true/m.test(sql), 'strict mode is only offered (commented out)');
+  ok(!/^\s+strict boolean :=/m.test(sql) && !/\bif strict then/.test(sql), 'no plpgsql variable named strict (reserved word; it is v_strict)');
   ok(fs.existsSync(path.join(ROOT, 'supabase/proposed/cheat2-2026-11-16.md')), 'the notes file is filed');
   const dec = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/decisions.json'), 'utf8')).items.find(x=> x.id === 'CHEAT2-1');
-  ok(dec && dec.status === 'YET' && dec.body.split(/\s+/).length < 100 && /apply it/i.test(dec.title), 'decision CHEAT2-1 asks for "apply it" in under 100 words');
+  ok(dec && (dec.status === 'YET' || dec.status === 'DONE') && dec.body.split(/\s+/).length < 100 && /apply it/i.test(dec.title), 'decision CHEAT2-1 asks for "apply it" in under 100 words');
   ok(/## 2026-11-1\d \(package CHEAT2/.test(fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8')), 'CHANGELOG entry');
   ok(/tests\/cheat2-2026-11-16\.js/.test(fs.readFileSync(path.join(ROOT, 'tests/run-all.sh'), 'utf8')), 'listed in run-all.sh');
 
