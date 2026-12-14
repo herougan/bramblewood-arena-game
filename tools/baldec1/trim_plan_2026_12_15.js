@@ -9,7 +9,7 @@ const path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const pools = require(path.join(ROOT, 'canonical/map-pools.json')).maps;
 const MOVES = { // old map -> {card: new map}
-  mv: {'eyrie-warden': 'm10', 'peregrine-stooper': 'm10', 'peak-condor': 'm10', 'alpine-salamander': 'm10', 'chipmunk-hoarder': 'm10', 'field-mouse': 'm10'},
+  mv: {'eyrie-warden': 'm10', 'peregrine-stooper': 'm10', 'peak-condor': 'm10', 'alpine-salamander': 'm10', 'chipmunk-hoarder': 'm10', 'stonedrop-vulture': 'm10'} /* field-mouse (an owner card) stays: at Map 46 its map term put it under the budget floor */,
   mdd: {'night-monkey-lookout': 'msf', 'bullet-ant-sentry': 'msf', 'hooded-pitohui': 'mbb'},
   m3: {'bogfire-newt': 'm11'},
   mfs: {'old-sturgeon': 'mfj'},

@@ -8,7 +8,7 @@
     "peak-condor",
     "alpine-salamander",
     "chipmunk-hoarder",
-    "field-mouse"
+    "stonedrop-vulture"
    ],
    "why": "The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map"
   },
@@ -19,7 +19,7 @@
     "peak-condor",
     "alpine-salamander",
     "chipmunk-hoarder",
-    "field-mouse"
+    "stonedrop-vulture"
    ],
    "why": "BALDEC1 (SKMAP2-4 a): from mv"
   },
@@ -82,15 +82,15 @@
   "mv:11-A-1": {
    "deck": {
     "snow-leopard": 2,
-    "stonedrop-vulture": 2,
     "gale-swift": 1,
     "anvil-thrush": 1,
     "smoke-raccoon": 4,
     "pinecone-crossbill": 4,
-    "pika-hoarder": 1
+    "field-mouse": 1,
+    "golden-eagle-diver": 2
    },
-   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> pika-hoarder x1)",
-   "showcase": "stonedrop-vulture"
+   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder, stonedrop-vulture moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> field-mouse x1; stonedrop-vulture -> golden-eagle-diver x2)",
+   "showcase": "smoke-raccoon"
   },
   "mv:11-A-2": {
    "deck": {
@@ -110,21 +110,25 @@
     "skunk-gasser": 3,
     "snow-leopard": 1,
     "pinecone-crossbill": 4,
-    "pika-hoarder": 1
+    "field-mouse": 1
    },
-   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> pika-hoarder x1)",
+   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> field-mouse x1)",
    "showcase": "skunk-gasser"
   },
   "mv:11-A-4": {
    "deck": {
-    "stonedrop-vulture": 4,
     "anvil-thrush": 1,
     "raccoon-bandit": 2,
     "raccoon-warlord": 4,
     "pinecone-crossbill": 4,
-    "pika-hoarder": 1
+    "field-mouse": 1,
+    "golden-eagle-diver": 4
    },
-   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> pika-hoarder x1)"
+   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder, stonedrop-vulture, stonedrop-vulture moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> field-mouse x1; stonedrop-vulture -> golden-eagle-diver x4)",
+   "leaders": [
+    "raccoon-warlord"
+   ],
+   "showcase": "raccoon-bandit"
   },
   "mdd:28-1": {
    "deck": {

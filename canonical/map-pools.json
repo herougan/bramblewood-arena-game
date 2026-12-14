@@ -273,7 +273,27 @@
   "2026-12-14 (SKPREM1) drop apollo-butterfly off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
   "2026-12-14 (SKPREM1) drop badger-stonemason off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
   "2026-12-14 (SKPREM1) drop marmot-stonecutter off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
-  "2026-12-14 (BALROAD3) add river-dolphin on mp: decision SKPREM1-3: Lilypad Reach's list was down to 9 cards with nothing as strong as the Sturgeon that left; the River Dolphin (Tide) fits Map 4's premier skills and brings 4-2 / 4-3 to their targets"
+  "2026-12-14 (BALROAD3) add river-dolphin on mp: decision SKPREM1-3: Lilypad Reach's list was down to 9 cards with nothing as strong as the Sturgeon that left; the River Dolphin (Tide) fits Map 4's premier skills and brings 4-2 / 4-3 to their targets",
+  "2026-12-15 (BALDEC1) drop eyrie-warden off mv: The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map",
+  "2026-12-15 (BALDEC1) drop peregrine-stooper off mv: The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map",
+  "2026-12-15 (BALDEC1) drop peak-condor off mv: The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map",
+  "2026-12-15 (BALDEC1) drop alpine-salamander off mv: The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map",
+  "2026-12-15 (BALDEC1) drop chipmunk-hoarder off mv: The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map",
+  "2026-12-15 (BALDEC1) drop stonedrop-vulture off mv: The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map",
+  "2026-12-15 (BALDEC1) add eyrie-warden on m10: BALDEC1 (SKMAP2-4 a): from mv",
+  "2026-12-15 (BALDEC1) add alpine-salamander on m10: BALDEC1 (SKMAP2-4 a): from mv",
+  "2026-12-15 (BALDEC1) add chipmunk-hoarder on m10: BALDEC1 (SKMAP2-4 a): from mv",
+  "2026-12-15 (BALDEC1) add stonedrop-vulture on m10: BALDEC1 (SKMAP2-4 a): from mv",
+  "2026-12-15 (BALDEC1) drop night-monkey-lookout off mdd: The Jungle (forest) 15 -> 12: to The Cenote / Bamboo Forest, later forest maps",
+  "2026-12-15 (BALDEC1) drop bullet-ant-sentry off mdd: The Jungle (forest) 15 -> 12: to The Cenote / Bamboo Forest, later forest maps",
+  "2026-12-15 (BALDEC1) drop hooded-pitohui off mdd: The Jungle (forest) 15 -> 12: to The Cenote / Bamboo Forest, later forest maps",
+  "2026-12-15 (BALDEC1) add night-monkey-lookout on msf: BALDEC1 (SKMAP2-4 a): from mdd",
+  "2026-12-15 (BALDEC1) add bullet-ant-sentry on msf: BALDEC1 (SKMAP2-4 a): from mdd",
+  "2026-12-15 (BALDEC1) add hooded-pitohui on mbb: BALDEC1 (SKMAP2-4 a): from mdd",
+  "2026-12-15 (BALDEC1) drop bogfire-newt off m3: Ashen Slopes (ash) 13 -> 12: to The Sundered Peak, the next ash map",
+  "2026-12-15 (BALDEC1) add bogfire-newt on m11: BALDEC1 (SKMAP2-4 a): from m3",
+  "2026-12-15 (BALDEC1) drop old-sturgeon off mfs: Frostbitten Shore (tundra) 13 -> 12 (SKPREM1 took it to 13): to The Frozen Fjord, the next tundra map",
+  "2026-12-15 (BALDEC1) add old-sturgeon on mfj: BALDEC1 (SKMAP2-4 a): from mfs"
  ],
  "maps": {
   "m1": {
@@ -974,7 +994,11 @@
     "kittiwake-flock",
     "ossuary-lammergeier",
     "flagellant-vulture",
-    "glasswing-moth"
+    "glasswing-moth",
+    "eyrie-warden",
+    "alpine-salamander",
+    "chipmunk-hoarder",
+    "stonedrop-vulture"
    ],
    "submaps": {
     "muc": [
@@ -1081,19 +1105,13 @@
   },
   "mv": {
    "cards": [
-    "chipmunk-hoarder",
-    "eyrie-warden",
     "owl-fletcher",
-    "stonedrop-vulture",
     "snow-leopard",
     "gale-swift",
     "eagle-owl-quartermaster",
     "golden-eagle-diver",
     "anvil-thrush",
-    "peak-condor",
-    "peregrine-stooper",
     "pika-hoarder",
-    "alpine-salamander",
     "quill-flinger-porcupine",
     "pinecone-crossbill",
     "acorn-pelter-squirrel",
@@ -1188,7 +1206,6 @@
     "chilli-parrot",
     "marsh-gas-toad",
     "dynamite-packrat",
-    "bogfire-newt",
     "deep-cave-troll",
     "magma-titan",
     "malachite-golem",
@@ -1277,7 +1294,8 @@
     "alpha-howler",
     "salamander-pyromancer",
     "fire-chaser-beetle",
-    "carrion-beetle"
+    "carrion-beetle",
+    "bogfire-newt"
    ],
    "submaps": {
     "mx": [
@@ -1405,7 +1423,8 @@
     "bamboo-pit-viper",
     "takin",
     "rainmaker-frog",
-    "quill-volley"
+    "quill-volley",
+    "hooded-pitohui"
    ],
    "submaps": {},
    "special": []
@@ -1572,11 +1591,8 @@
     "trapdoor-spider",
     "webspire-sentinel",
     "spectral-tarsier",
-    "night-monkey-lookout",
     "nightgrazer-tapir",
     "kakapo",
-    "hooded-pitohui",
-    "bullet-ant-sentry",
     "inkcoat-jaguar",
     "tapir",
     "boar-rampager"
@@ -1598,7 +1614,9 @@
     "kinkajou-lurker",
     "gloom-gibbon",
     "hooded-pitohui",
-    "cave-swiftlet"
+    "cave-swiftlet",
+    "night-monkey-lookout",
+    "bullet-ant-sentry"
    ],
    "submaps": {},
    "special": []
@@ -1637,8 +1655,7 @@
     "greenland-shark",
     "lemming-swarm",
     "puffin-diver",
-    "grey-seal-bull",
-    "old-sturgeon"
+    "grey-seal-bull"
    ],
    "submaps": {},
    "special": []
@@ -1844,7 +1861,8 @@
     "beluga",
     "ringed-seal",
     "walrus-icebreaker",
-    "greenland-shark"
+    "greenland-shark",
+    "old-sturgeon"
    ],
    "submaps": {},
    "special": []
