@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 16:40",
+  "asof": "2026-12-14 19:40",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -207,7 +207,7 @@
             },
             {
               "src": "art32-preview.webp",
-              "caption": "Preview only: how a fight would look (card boxes drawn here, never on the art); desktop and phone"
+              "caption": "Preview: background + floor as a fight would frame them, desktop and phone (no card slots)"
             },
             {
               "src": "art32-alt-palette.webp",
