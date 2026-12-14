@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 19:40",
+  "asof": "2026-12-14 20:30",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -213,6 +213,19 @@
               "src": "art32-alt-palette.webp",
               "caption": "Bramblewood Outskirts with a free palette (greens kept)"
             }
+          ]
+        },
+        {
+          "title": "Cards follow your premier skills (SKPREM1)",
+          "lines": [
+            "A card on map N carries only map N's premier skills plus earlier ones. Skills shown too early: Maps 0-20 13 -> 0, Maps 21-40 10 -> 0.",
+            "19 of your cards moved to their skills' premiere maps (not stripped); 57 other cards redesigned and refit. 6 Map 0 starters keep a later skill at Level 1-2 (your 11-03 starter rule).",
+            "Road dropped 114 -> 98 in band; BALROAD3 is re-tuning (reference decks rebaked first)."
+          ],
+          "decisions": [
+            "SKPREM1-1",
+            "SKPREM1-2",
+            "SKPREM1-3"
           ]
         },
         {
