@@ -1,0 +1,243 @@
+{
+  "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
+  "title": "For your review: work since 12-12",
+  "asof": "2026-12-14 15:10",
+  "groups": [
+    {
+      "title": "✅ Live now (released 12-14 01:15, main f834b6d)",
+      "items": [
+        {
+          "title": "Card redesign and the new skills",
+          "lines": [
+            "Your 12-10 card redesign shipped: new stats, skills and levels.",
+            "About 20 new skills, priced by their measures: Wet, Sweep, Excavate (old rule is Unearth), Blind, Fragile (old one is Frail), Counterattack, Echolocation, Ink and more.",
+            "Prices that moved most: Flying x1.38, Tiny, Barter, Bludgeon 3.95 -> 4.85.",
+            "Bludgeon got its own hammer effect."
+          ],
+          "decisions": ["PRICE1-1", "ECHO1-1", "SKMAP1-1", "SKMAP2-1", "BLOOM2-2", "PRICEMC1-1"]
+        },
+        {
+          "title": "Maps 0-40 rebuilt to your table",
+          "lines": [
+            "Your chat #2 order; 8 renames (Windfall Orchard, Redwood Giants, The Scout Camp, The Watchtowers, The Jungle, The Cenote, The Frozen Crown, Ashen Slopes).",
+            "12 new maps (22, 23, 25-31, 33, 36, 37) with art, fields and 7 fights; the 13 old maps moved after 40.",
+            "Old saves keep every opened map (73/73 checks); every map has its season."
+          ],
+          "decisions": ["SKMAP2-3", "SKMAP1-2", "SKMAP1-5"],
+          "images": [{"src": "skmap-0-40.webp", "caption": "The skill plan for Maps 0-40 (SKMAP1)"}],
+          "docs": ["docs/design/skmap2-2026-12-13.md"]
+        },
+        {
+          "title": "Cards for every map 0-40",
+          "lines": [
+            "Every featured skill has 2+ carriers in a fight on its map; Wet (4), Sweep (13), Recoil (16), Stampede (17), Dry (19) carriers added.",
+            "12 new cards, including 7 fossils (deliberately weak, Excavate draws them); otter village on 13, lizard tribe on 19.",
+            "Audit fixes: Maps 22-37 got first-clear rewards; 39 cards can now be won on the first map that shows them; no fight shows a card you can't own yet."
+          ],
+          "decisions": ["SKMAP2-4", "WEAKEN1-1", "CONSIST1-1", "CONSIST1-2", "CONSIST1-3", "SKMAP1-4", "CARDNEW3-1", "TESTDEBT1-1"],
+          "docs": ["docs/design/audit1-2026-12-13.md"]
+        },
+        {
+          "title": "Art in the release",
+          "lines": [
+            "71 card portraits (ART27b) and 12 more (ART29), drawn in PixelLab through your Chrome.",
+            "13 map backdrops and battle floors for the new maps (ART28; Storm Reef and Death Valley redone)."
+          ],
+          "images": [
+            {"src": "art29-portraits.webp", "caption": "ART29: the 12 new cards (7 fossils), beside 3 existing cards"},
+            {"src": "art27-portraits-1.webp", "caption": "ART27b portraits, sheet 1"},
+            {"src": "art27-portraits-2.webp", "caption": "ART27b portraits, sheet 2"},
+            {"src": "art27-portraits-3.webp", "caption": "ART27b portraits, sheet 3"},
+            {"src": "art28-maps.webp", "caption": "ART28: map backdrops and battle floors for the 13 new maps"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "🧪 Built for the next update (branch batch-1214, not live)",
+      "items": [
+        {
+          "title": "Balance: road 79 -> 87 fights in band, then a re-tune after the tile fields",
+          "lines": [
+            "BALROAD1: ten enemy-deck swaps; road Maps 0-20 79/90/11 -> 87/98/5 (in band / within 10 / beyond 20 of 142).",
+            "Reference decks (PRO / BPRO / WPRO) rebuilt for 24 maps on the new numbers.",
+            "The tile fields then moved 11 fights (79/92/12); BALROAD2 is re-tuning now (fields from each map's own pool, then deck swaps).",
+            "Tiny repriced 0.43 -> 4.17 by its measure; Paper Wasp and Mayfly Dancer still strong at the budget floor."
+          ],
+          "decisions": ["BALROAD1-1", "BALROAD1-2", "PRICE2-2"]
+        },
+        {
+          "title": "The tile engine and the Maps 0-20 tile fields",
+          "lines": [
+            "Tiles on slots: Deep Water, Hot Coal, Mud, High Ground, Rubble, Confusion Spores, Camouflage, Stage, Trap (now springs on any unit that comes in).",
+            "Fields: Gator Channels (6), Stalactites (9, replaces Cave-in), Timberfall (12), Mud Flats (13), High Branches (18), Desert Chill (20). The CPU keeps out of Deep Water and Mud.",
+            "Map 11's orchard trio waits for TILES1-8 and TILES1-9; your decision defaults are used elsewhere (reversible)."
+          ],
+          "decisions": ["TILES1-1", "TILES1-7", "TILES1-8", "TILES1-9", "TILES1-13"],
+          "images": [{"src": "art31-fields.webp", "caption": "ART31: pictures for the 6 new fields (top row + Desert Chill), beside 4 existing fields"}],
+          "docs": ["docs/design/tiles-fields-plan-2026-12-13.md"]
+        },
+        {
+          "title": "Big hits, boss entrances, living tiles (creative director, pass 1)",
+          "lines": [
+            "A hit of 6+ or a kill: a 60-90 ms freeze, a white flash, a board kick and a bigger number; the felling blow plays at half speed with letterbox bars and a push-in.",
+            "Bosses sweep in with a name band in their map's colours (every boss).",
+            "Tiles move: ripples, embers, spores, a lift, leaves, a spotlight; Mud splats, Traps snap.",
+            "Perf: no measurable cost on a 4x slowed phone."
+          ],
+          "images": [
+            {"src": "cd1-slam-phone.webp", "caption": "A big hit on phone: the white frame and the number slam"},
+            {"src": "cd1-felling-blow.webp", "caption": "The felling blow: vignette, letterbox bars, push-in"},
+            {"src": "cd1-boss-map25.webp", "caption": "Boss entrance, Map 25 (Storm Reef colours)"},
+            {"src": "cd1-bosses-phone.webp", "caption": "Boss entrances on phone: Maps 30, 35, 40"},
+            {"src": "cd1-tiles.webp", "caption": "The new tiles, moving"}
+          ]
+        },
+        {
+          "title": "Wide battlefields (fixes the zoomed-in look)",
+          "lines": [
+            "Cause: the floors were 256 px squares stretched ~5x on a wide board, showing only a middle band.",
+            "41 new wide floors (344x192) with a farther camera; 33 from PixelLab, 8 from Gemini (softer: Tide Pools, Storm Reef, Ashen Slopes show it most).",
+            "Next package (BF2) puts them in the game with the display change, plus the 6 field pictures."
+          ],
+          "images": [
+            {"src": "art30-pilot.webp", "caption": "Pilot: today's floor vs the new wide floor, desktop and phone"},
+            {"src": "art30-sheet-1.webp", "caption": "Maps 0-10"},
+            {"src": "art30-sheet-2.webp", "caption": "Maps 11-20"},
+            {"src": "art30-sheet-3.webp", "caption": "Maps 21-37 (+ Gatorback and the cave redone)"},
+            {"src": "art30-sheet-4.webp", "caption": "The last six (Gemini)"},
+            {"src": "art30-backdrops.webp", "caption": "Map backdrops for the 3 moved maps that had none"}
+          ]
+        },
+        {
+          "title": "Subfaction skeleton",
+          "lines": [
+            "5 clans with Codex groups and a Clan filter: Thieves' Guild, Kindlers, Lantern Athenaeum, Hollow Tithe, Dune Chorus.",
+            "One unobtainable card each (Raccoon Burglar, Firehawk, Owl Scholar, Tithe-Taker, Barking Gecko Elder); 8 existing cards joined their clan.",
+            "Your Step 7 says 4 subfactions but lists 5: dropping one is one line."
+          ],
+          "ask": "4 or 5 subfactions?",
+          "docs": ["docs/design/steps7-8-2026-12-13.md", "docs/design/subfactions-2026-12-13.md"]
+        }
+      ]
+    },
+    {
+      "title": "📝 Your design, saved (not built yet)",
+      "items": [
+        {
+          "title": "Design session steps 1-4: tiles, tile skills, fields, frames",
+          "lines": [
+            "Saved word for word; checked against the game (names and skills matched).",
+            "Plan: 10 build packages; Maps 0-20 complete after the first 4 (2 of them are built: the tile engine and the Maps 0-20 fields)."
+          ],
+          "decisions": ["TILES1-2", "TILES1-3", "TILES1-4", "TILES1-5", "TILES1-6"],
+          "docs": ["docs/design/design-session-2026-12-13.md", "docs/design/tiles-fields-plan-2026-12-13.md"]
+        },
+        {
+          "title": "Brambles (111: 48 in the game, 63 new)",
+          "lines": [
+            "Your list plus the 5 weak starters; 24 effects need new rules, 82 reuse built ones.",
+            "Built in the bramble packages after the tile work; art waits until the list is final."
+          ],
+          "decisions": ["TILES1-10", "TILES1-11", "TILES1-12"],
+          "docs": ["docs/design/brambles-2026-12-13.md"]
+        },
+        {
+          "title": "Nature pass (TBC) and the one-word names",
+          "lines": [
+            "Saved as TBC; Lure (Map 14) is in the Maps 0-20 skill package.",
+            "Rename picks: Brood Parasite -> Cuckoo / Foist; Snap Trap -> Snap / Jaws; Tool Use -> Anvil / Tinker.",
+            "Islands needs a map slot if you want it."
+          ],
+          "ask": "Pick the three names; Islands: yes or no, and where?",
+          "docs": ["docs/design/nature-pass-2026-12-13.md"]
+        },
+        {
+          "title": "Steps 7-8: subfactions (final) and the village (final draft)",
+          "lines": [
+            "Sharpen settled as a village lord skill (SKMAP2-2 closed); Chimera approved for 85-100.",
+            "Village: estate at Map 11, Hearthstone moves, three upgrade tracks, stations and masters, locations. Not built."
+          ],
+          "decisions": ["VILLAGE-1"],
+          "docs": ["docs/design/steps7-8-2026-12-13.md"]
+        },
+        {
+          "title": "Roguelite boons and augments",
+          "lines": [
+            "Collection augments + spirit attunement vs the much stronger roguelite boons; deck-builder proposals (min deck 8, start 10 + Leader, cards level up when played)."
+          ],
+          "decisions": ["LEADBUFF-1"],
+          "docs": ["docs/design/boons-2026-12-13.md"]
+        }
+      ]
+    },
+    {
+      "title": "🏡 The village picture",
+      "items": [
+        {
+          "title": "Pixel-art village (PixelLab), on the Your village canvas",
+          "lines": [
+            "One parallax scene, 21 building spots (5 homes, hall, guildhall, mill, well, market, workshop, barn, standing stones, 2 bramble walls, 6 plots); click to build or upgrade; morning, dusk, night.",
+            "Open: level 2-3 buildings are new designs, not upgrades of level 1; building pixels are finer than the landscape's.",
+            "Becomes a game screen once Step 8 is settled."
+          ],
+          "images": [
+            {"src": "village-full.webp", "caption": "Fully built"},
+            {"src": "village-empty.webp", "caption": "Start of the game"},
+            {"src": "village-sprites.webp", "caption": "The 21 building sprites"}
+          ],
+          "links": [{"href": "https://claude.ai/artifact/FBjZeheE2v5vhpu5JGE7kX", "label": "Open the Your village canvas"}]
+        }
+      ]
+    },
+    {
+      "title": "🔭 To explore: ways to improve (your 14:57 ask)",
+      "items": [
+        {
+          "title": "AI music",
+          "lines": [
+            "Today: the game's own music tracks and crossfades (MUSIC4); the ACE-Step trial is waiting for your yes.",
+            "To explore: open-source generators run off-Claude (ACE-Step, MusicGen, Stable Audio Open) with a per-biome prompt sheet; stems for battle intensity; a listening sheet you rate."
+          ],
+          "decisions": ["MUSIC4-1"]
+        },
+        {
+          "title": "AI art",
+          "lines": [
+            "Today: PixelLab in your Chrome (about 9 generations left), Gemini as the fallback, QA gate tools/art/qa.py.",
+            "To explore: the PixelLab MCP (you add the key in Claude desktop), consistent style references per art kind, a crispness fixer for Gemini output, true upgrade chains for buildings (image-to-image)."
+          ]
+        },
+        {
+          "title": "Agent workflows",
+          "lines": [
+            "Today: one code agent at a time, art beside it; server restarts every 1-2 hours stop agents, and resumes cost time.",
+            "To explore: per-package worktrees with automatic resume from logs, a scheduled check-in that restarts stopped agents, fewer long background runs (the 2-hour limit cost a rebake)."
+          ]
+        },
+        {
+          "title": "Balancing",
+          "lines": [
+            "Today: road measures on GitHub, card power, deck swaps, PRO / BPRO decks.",
+            "To explore: tune the field and deck of a fight together (the tile fields moved 11 fights), card power and road in one loop, Maps 21-40 once 0-20 holds."
+          ]
+        },
+        {
+          "title": "Code",
+          "lines": [
+            "Today: 82 older failing tests on GitHub (test debt), arena_app.js about 66k lines.",
+            "To explore: a test-debt sweep (TESTDEBT1-1), split arena_app.js by screen, faster smoke."
+          ],
+          "decisions": ["TESTDEBT1-1"]
+        },
+        {
+          "title": "Code security",
+          "lines": [
+            "Today: CodeQL runs on every push to main; the last security review was 10-08.",
+            "To explore: a fresh review (Supabase RLS and RPCs, the CSP, saves and anti-cheat), dependency and secret scanning on the repo, the advisors in Supabase (read-only)."
+          ]
+        }
+      ]
+    }
+  ]
+}

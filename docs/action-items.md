@@ -120,6 +120,14 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] Later (owner): side-map cards re-chosen (REFIT17-1, REFIT14-1, REFIT13-2)
 - [ ] Later (owner 22:41 #7, "eventually"): assign base and faction cards across the maps ("Next Faction Card" unlock), the map editor previews each
 
+- [ ] Owner 12-14 14:57: "Ok, so far, you have done alot of work for me, but i have not analysed it to make decisions yet. Summarise eveyrthing in the action items page + collapsable. next, all the images should be in its own 'iframe' within those action item windows so I can look through the items inside. Include htings like, \"Find ways to improve our AI music, AI art, agent workflows, balancing, code, code security\"" -> docs/review/review-2026-12-14.json (+ docs/review/img/) shown at the top of the hub's Actions tab (REVIEW1).
+- [ ] Explore: find ways to improve our AI music (owner 12-14 14:57).
+- [ ] Explore: find ways to improve our AI art (owner 12-14 14:57).
+- [ ] Explore: find ways to improve our agent workflows (owner 12-14 14:57).
+- [ ] Explore: find ways to improve our balancing (owner 12-14 14:57).
+- [ ] Explore: find ways to improve our code (owner 12-14 14:57).
+- [ ] Explore: find ways to improve our code security (owner 12-14 14:57).
+
 ## ⚖️ Balance (after cards and skills settle; ROAD56-1)
 - [ ] RARPOW1 (first pass done 12-06: docs/balance/rarpow1-2026-12-06.md; Maps 21-40 about 12 over the slope, decision RARPOW1-2): measure every in-play Maps 0-40 card on the 0-100 power scale against the owner's targets (RARPOW1-1: rarity band, map offset, starters -5); report the outliers and propose rarity moves or stat changes
 - [ ] RARITY2: map the card-testing ratings onto the 0-100 strength score (50 = average) and list every card outside its rarity band (RARITY1-1, owner 11:59); propose rarity moves or number tunes
