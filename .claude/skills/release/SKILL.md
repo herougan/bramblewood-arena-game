@@ -13,9 +13,13 @@ Workflow: `docs/workflows/release.md` (hub details, build stamp). Owner 2026-11-
 3. `bash tools/merge/check_build_pair.sh`: `index.html` and `version.json` must come from one build. Commit both together.
 
 ## Ship
+The guard hook (`tools/hooks/guard.py`, `.claude/settings.json`) blocks pushes to `main` and force pushes. Only after the owner approved this batch, open the release override for the push and close it right after:
 ```bash
+python3 tools/hooks/guard.py --release on 30          # flag file .claude/release-ok, expires in 30 min (default 120)
 git push origin main                                  # deploys https://bramblewood-arena.vercel.app
+python3 tools/hooks/guard.py --release off
 ```
+`BW_RELEASE=1` in the environment Claude Code starts with does the same for a whole session (the owner's choice, not an agent's).
 Check the deploy finished: Vercel `list_deployments` / `get_deployment` (read-only), or `bash tools/ci/deploy_status.sh` until it reads `success`.
 
 ## Live check (once Vercel reports the deploy ready)
@@ -43,7 +47,7 @@ Wait for the completion notice; do not poll with `tail`. Failures are fixed in t
 - Decisions the batch raised go into `docs/decisions.json` (body and options under 100 words).
 
 ## Never
-Push without approval, push per package, force-push `main`, edit generated files by hand, buy or upgrade anything (Vercel, Supabase, GitHub), print tokens, apply SQL (needs the owner's "apply it").
+Push without approval, push per package, force-push `main`, leave the release override on after the push, edit generated files by hand, buy or upgrade anything (Vercel, Supabase, GitHub), print tokens, apply SQL (needs the owner's "apply it").
 
 ## Report (under 12 lines)
 Commit pushed and deploy state, the runner's lines, hub built (size) and what was published, what runs in the background, failures with a one-line cause, then the balancing status line (road fights in band / within 10 / beyond 20, worst maps, open balance decisions, what runs next).

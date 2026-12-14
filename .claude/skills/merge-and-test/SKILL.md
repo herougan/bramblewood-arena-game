@@ -5,7 +5,7 @@ description: Use when a finished Bramblewood Arena package branch (an agent's wo
 
 # Merge a package branch and test it
 
-One branch at a time, in the order the agents finished. Workflow: `docs/workflows/release.md` ("Merge the batch"); tests: `docs/guides/testing.md`.
+One branch at a time, in the order the agents finished. Workflow: `docs/workflows/release.md` ("Merge the batch"); tests: `docs/guides/testing.md`. Merge only a branch whose agent reported `STATUS: DONE` (or `DONE_WITH_CONCERNS` after reading the concern) in the report format of `docs/briefs/TEMPLATE.md`; ask an agent that reported in another shape for that report first.
 
 ## 1. Merge
 ```bash

@@ -1,6 +1,6 @@
 ---
 name: art-battlefield
-description: Use when making, redoing or reviewing a Bramblewood Arena battle floor (art/battlefields/<map>.png and <map>-2.png, ART19_BF in arena_app.js) or a top-down ground (art/grounds). Exact size and the band the board shows, the calm play strip, camera, palette, the PixelLab route, a prompt template with the banned words built in, the import, the tools/art/qa.py gate and the owner's contact-sheet approval. Not for map backdrops (art-map) or ART16 scenes (art-scene).
+description: Use when making, redoing or reviewing a Bramblewood Arena battle floor (art/battlefields/{map}.png and {map}-2.png, ART19_BF in arena_app.js) or a top-down ground (art/grounds). Exact size and the band the board shows, the calm play strip, camera, palette, the PixelLab route, a prompt template with the banned words built in, the import, the tools/art/qa.py gate and the owner's contact-sheet approval. Not for map backdrops (art-map) or ART16 scenes (art-scene).
 ---
 
 # Battle floors and grounds

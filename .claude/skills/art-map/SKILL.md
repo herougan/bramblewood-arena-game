@@ -1,6 +1,6 @@
 ---
 name: art-map
-description: Use when making, redoing or reviewing a Bramblewood Arena map backdrop (art/maps/<id>.png, 256x144, the conquest map view and the battlefield fallback; MAP_ART_IDS in arena_app.js). Exact size and crop, the calm trail band, camera, palette, the generator route, a prompt template with the banned words built in, the import, the tools/art/qa.py gate and the owner's contact-sheet approval. Map stops draw emoji, not art (see art-icon).
+description: Use when making, redoing or reviewing a Bramblewood Arena map backdrop (art/maps/{id}.png, 256x144, the conquest map view and the battlefield fallback; MAP_ART_IDS in arena_app.js). Exact size and crop, the calm trail band, camera, palette, the generator route, a prompt template with the banned words built in, the import, the tools/art/qa.py gate and the owner's contact-sheet approval. Map stops draw emoji, not art (see art-icon).
 ---
 
 # Map backdrops

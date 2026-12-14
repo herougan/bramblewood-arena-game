@@ -14,7 +14,7 @@ A release is one push to `main`, which deploys the live site, plus one hub repub
 4. Look at the changed screens with `python3 tools/shot.py`.
 
 ## Ship
-1. `git push origin main`, then `bash tools/ci/deploy_status.sh` (the Deploy check run, below) until it reads `success`.
+1. `python3 tools/hooks/guard.py --release on 30`, `git push origin main`, `python3 tools/hooks/guard.py --release off` (the release override, below), then `bash tools/ci/deploy_status.sh` (the Deploy check run, below) until it reads `success`.
 2. Live check (after the push, once Vercel reports the deploy ready; 2026-12-11, STACKS2): `node tools/release/live_check.js --wait 120` (or `--url <preview>`). It opens the live page in headless Chromium and checks the build id against the site's `version.json`, console errors (the known cloud noise ignored, as in `tests/console1-2026-11-19.js`), the home screen and that one fight starts. Exit 0 / 1, 5 lines for the release report. FAIL goes first in the report; the owner decides about a revert.
 3. Hub: `python3 tools/hub/build.py` (see "The hub" below), then the coordinator publishes it with the Artifact tool. Publish only the files that changed.
 4. Project: write only the canonical docs that changed (the backlog, decisions, and a release note if needed). Each write clears every chat's cache in the Project.
@@ -44,3 +44,10 @@ The Master Hub is one page, `.hub/index.html` (gitignored), plus files beside it
 - `version.json` and `index.html` are one pair: never discard or revert `version.json` after a build. Commit both together.
 - Before every push to `main`, run `bash tools/merge/check_build_pair.sh`; it fails when the two builds differ (that mismatch made every page ask to update forever). `merge_pkg.sh` runs it too.
 
+
+## Guard hooks and the release override (2026-12-14, HOOKS1)
+`.claude/settings.json` runs two hooks in Claude Code sessions started in this repo (a session loads them at its start):
+- **`tools/hooks/guard.py`** (before a tool call) blocks, with the rule and the fix: Edit / Write of `index.html`, `assets/lang/*.js`, `docs/game-texts.xlsx`; `git push` to `main` (by name, `HEAD:main`, `:main`, `--all`, `--mirror`, or a bare `git push` whose target is `main`) and any force push (`-f`, `--force*`, `+ref`), unless the release override is on; reading `.env` or token / credential files (Read, Grep, or a Bash command naming an existing one); Supabase `execute_sql` / `apply_migration` through the MCP that writes and is not whole statements copied from a file in `supabase/proposed/`, `oneoff/`, `migrations/` or `backups/` (read-only SQL passes; when the hook cannot see the SQL it warns instead). Pushes of other branches pass. Blocks and warnings are logged to `.claude/hooks.log` (gitignored). A bug in the guard lets the call through.
+- **`tools/hooks/syntax_check.sh`** (after Edit / Write of a `.js` file) runs `node --check` and tells Claude when the file no longer parses. It never blocks.
+- **Release override**: `python3 tools/hooks/guard.py --release on [MINUTES]` writes `.claude/release-ok` (expires after MINUTES, default 120); `--release off` removes it; `--release status` prints it. `BW_RELEASE=1` in Claude Code's own environment does the same. Only the release step uses it, after the owner approved the batch.
+- Check: `node tests/hooks1-2026-12-14.js` (sample calls through the guard, the syntax hook, `tools/ci/check_skills.py`).

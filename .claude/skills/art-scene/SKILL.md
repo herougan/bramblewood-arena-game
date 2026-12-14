@@ -1,6 +1,6 @@
 ---
 name: art-scene
-description: Use when making, redoing or reviewing a Bramblewood Arena ART16 battle scene pair (art/scenes/<slug>-bg.png backdrop and <slug>-floor.png, SCENE_OF_MAP in arena_app.js). Exact size, where the board shows each half, camera, palette, the PixelLab route, a prompt template with the banned words built in, the import, the tools/art/qa.py gate and the owner's contact-sheet approval. Not for ART19 battle floors (art-battlefield).
+description: Use when making, redoing or reviewing a Bramblewood Arena ART16 battle scene pair (art/scenes/{slug}-bg.png backdrop and {slug}-floor.png, SCENE_OF_MAP in arena_app.js). Exact size, where the board shows each half, camera, palette, the PixelLab route, a prompt template with the banned words built in, the import, the tools/art/qa.py gate and the owner's contact-sheet approval. Not for ART19 battle floors (art-battlefield).
 ---
 
 # Battle scenes (backdrop + floor)

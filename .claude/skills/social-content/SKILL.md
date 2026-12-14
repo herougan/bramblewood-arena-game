@@ -1,6 +1,6 @@
 ---
 name: social-content
-description: Use when Bramblewood Arena needs TikTok or Instagram Reels posts - tutorials ("win your first fight", "what Quick does") or secrets - planned, written, designed and cut: "make social posts", "plan next week's TikToks", "produce post p03", "the content calendar". Runs planner (owner approves) -> copywriter -> designer -> video editor, with the commands. Produces files for the owner to upload; never posts, signs in or buys anything.
+description: Use when Bramblewood Arena needs TikTok or Instagram Reels posts - tutorials ("win your first fight", "what Quick does") or secrets - planned, written, designed and cut: "make social posts", "plan next week's TikToks", "produce post p03", "the content calendar". Runs planner (owner approves), then copywriter, designer and video editor, with the commands. Produces files for the owner to upload; never posts, signs in or buys anything.
 ---
 
 # Social content: plan, write, design, cut

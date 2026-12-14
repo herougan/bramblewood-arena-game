@@ -53,3 +53,9 @@ STACKS2 (2026-12-11) adapted a few practices into our own skills and workflow no
 - **mattpocock/skills** (Matt Pocock), MIT: root-cause debugging and the retro (`docs/workflows/engine.md` "Debugging", `.claude/skills/retro`). Ideas adapted, no code copied.
 
 - **ast-grep** (ast-grep contributors), MIT: installed by `tools/bin/get-ast-grep.sh` (binary not committed); used by `tools/agent/funcs.py` and `callers.py`. No code copied.
+
+HOOKS1 (2026-12-14) took these, in our own words:
+
+- **anthropics/claude-code-security-review** (© 2025 Anthropic), MIT: its `/security-review` prompt (diff only, report only findings over 80% sure, exploit scenario, false-positive exclusions), adapted and tuned to our Supabase and save risks in `.claude/skills/security-review`. Prompt adapted, no code copied.
+- **obra/superpowers** (Jesse Vincent), MIT: the agent report contract (DONE / DONE_WITH_CONCERNS / NEEDS_CONTEXT / BLOCKED) and the coordinator's ledger line (`docs/briefs/TEMPLATE.md`). Ideas adapted, no code copied.
+- **anthropics/skills**, the `skill-creator` skill, Apache 2.0: the rules a skill file must meet, checked by our own `tools/ci/check_skills.py`. Ideas adapted, no code copied.

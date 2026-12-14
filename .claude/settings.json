@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Read|Grep|Bash",
+        "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/tools/hooks/guard.py\"", "timeout": 10 }]
+      },
+      {
+        "matcher": "^mcp__.*[Ss]upabase.*__(execute_sql|apply_migration)$",
+        "hooks": [{ "type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/tools/hooks/guard.py\"", "timeout": 10 }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PROJECT_DIR}/tools/hooks/syntax_check.sh\"", "timeout": 30 }]
+      }
+    ]
+  }
+}

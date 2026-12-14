@@ -383,6 +383,7 @@ run node tests/eng37-2026-11-08.js   # 2026-11-08 (package ENG37, owner 09:27 #1
 run node tests/content18-2026-11-08.js   # 2026-11-08 (package CONTENT18, owner 10:52 #8 #12 #14, 09:27 #7): nine shooters (one per element, on no list, in budget), a Starpath-only card mark on each Wildpaths trail (Epic+, source starpath, granted on learning), the Canopy Bower (Rainforest / Savanna +1/+2) in The Canopy's fights, canopy fields, texts in 12 packs, art prompts
 # browser check for package CONTENT18: python3 tests/e2e/content18_2026_11_08.py (needs Playwright; not run by run.js): a star path card mark learned (the card granted, the Codex pill), the Canopy Bower in a Canopy fight; screenshots in docs/screens/content18/
 if [[ $fail == 0 ]]; then echo "ALL PASSED"; else echo "SOME SUITES FAILED"; fi
+run python3 tools/ci/check_skills.py   # 2026-12-14 (package HOOKS1): skill-file rules (frontmatter, kebab name = folder, description <= 1024 and no angle brackets, known keys); tests/run.js runs it inside tests/hooks1-2026-12-14.js
 exit $fail
 # browser check for package UI15 (owner #3 #4 #8 #11 #14): python3 tests/e2e/ui15_2026_11_02.py (needs Playwright; not run by run.js)
 # browser check for package RAID2: python3 tests/e2e/raid2_2026_11_05.py (needs Playwright; not run by run.js)
@@ -635,3 +636,4 @@ run node tests/sknew2-2026-12-13.js   # 2026-12-13 (package SKNEW2, decision SKM
 run node tests/maps3-2026-12-13.js   # 2026-12-13 (package MAPS3): Maps 21-40 in the owner's table order, 12 new maps, 8 renames, 13 maps after Map 40, the Babel Spire at 50, old saves (4 fixtures) keep every open and cleared map
 # browser check for package BLOOM2 part 3: python3 tests/e2e/hugetiny_2026_12_12.py (needs Playwright; not run by run.js): a real match, Huge's pill / toast / reason on the locked turn, Tiny cards down without ending it, Pass; screenshot docs/screens/bloom2/
 run node tests/artaudit1-2026-12-14.js   # 2026-12-14 (package ARTAUDIT1): tools/art/audit.py on a fixture finds a missing file, an orphan, a duplicate and a shared card picture; vision notes merge; the committed report and the hub's Audit flags tab exist
+run node tests/hooks1-2026-12-14.js   # 2026-12-14 (package HOOKS1): tools/hooks/guard.py on sample calls (generated-file edits, main / force / package-branch pushes with and without the release override, secret reads, Supabase write SQL via the MCP), syntax_check.sh reports a broken .js, tools/ci/check_skills.py, .claude/settings.json wiring
