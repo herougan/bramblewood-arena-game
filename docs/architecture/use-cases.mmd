@@ -1,0 +1,22 @@
+%% Use cases: admin vs player. Facts: .rpc names in arena_app.js, is_app_admin, supabase/migrations (admin_*).
+flowchart LR
+  classDef p fill:#3a2f1e,stroke:#d9a441,color:#fdf3dc
+  classDef a fill:#2b2a3a,stroke:#8a7fd0,color:#f2eefc
+  PL((Player)):::p
+  AD((Admin)):::a
+  subgraph Game
+    U1[Play map fights]
+    U2[Build decks, forge, collect]
+    U3[Trade on the market]
+    U4[Raids, coop rooms, guilds]
+    U5[Ranked and friend matches]
+    U6[Cloud save]
+  end
+  subgraph AdminTools[Admin only: is_app_admin]
+    A1[Overview and player list]
+    A2[Restart raid, raid damage]
+    A3[Card overrides, fold into cards.json]
+  end
+  PL --> U1 & U2 & U3 & U4 & U5 & U6
+  AD --> A1 & A2 & A3
+  AD -.->|also a player| U1

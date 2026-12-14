@@ -16,13 +16,30 @@
           ],
           "decisions": [
             "IMPROVE1-1"
+          ],
+          "docs": [
+            "docs/design/improve1-better-coders-2026-12-14.md"
           ]
         },
         {
-          "title": "2. Improve ourselves: memory and a semi-agentic workflow",
+          "title": "2. Improve ourselves: memory and a semi-agentic workflow: studied",
           "lines": [
-            "(a) How memory is kept today (CLAUDE.md, action items, decisions, logs, the Project), what matters most, what can be \"dumb\" automated.",
-            "(b) The semi-agentic workflow we can get (check-ins, auto-resume, queues, review gates), with architecture diagrams."
+            "Done (22:10): docs/design/improve2-memory-and-workflow-2026-12-14.md, with diagrams.",
+            "What matters most: your decisions and permissions, then the state of running work. That state is the weak spot: briefs and the work queue sit outside the repo, so a server restart loses 'what was running'.",
+            "Proposed, all small scripts: a queue file with one row per package; resume.py lists what to restart after a restart; a check that every running package has a log; a stale-doc check in the hub build; a morning check-in that runs them.",
+            "Your gates (releases, decisions, live data) stay where they are."
+          ],
+          "images": [
+            {
+              "src": "arch-memory-workflow.webp",
+              "caption": "Memory and workflow: today (top) and proposed (bottom)"
+            }
+          ],
+          "decisions": [
+            "IMPROVE2-1"
+          ],
+          "docs": [
+            "docs/design/improve2-memory-and-workflow-2026-12-14.md"
           ]
         },
         {
@@ -33,9 +50,33 @@
           "ask": "Your sentence ended at \"using\": Claude Design canvases, or another tool?"
         },
         {
-          "title": "4. A diagram skill: architecture, surfaces, API gateway, admin vs player",
+          "title": "4. A diagram skill: architecture, surfaces, API gateway, admin vs player: built",
           "lines": [
-            "Services and architecture, the surfaces (game, hub, Supabase, Vercel, GitHub Actions, Claude agents), an API-gateway view, use-case diagrams of admin vs player."
+            "The diagram skill (.claude/skills/diagram) draws from short text sources; one command renders them all (tools/diagram/render.sh).",
+            "Five diagrams in docs/architecture/: services, surfaces, request paths, admin vs player, memory and workflow.",
+            "There is no separate API gateway: Supabase's REST / RPC layer, sign-in and realtime play that role, and row policies plus the server functions do the checks.",
+            "Admin is a hidden view inside the game, open only to app admins; the fight-check server function is still a proposal (dashed)."
+          ],
+          "images": [
+            {
+              "src": "arch-services.webp",
+              "caption": "Services: the game, Supabase, GitHub, Vercel, the hub"
+            },
+            {
+              "src": "arch-surfaces.webp",
+              "caption": "Surfaces: where people and agents touch the game"
+            },
+            {
+              "src": "arch-request-paths.webp",
+              "caption": "Request paths (the API-gateway view)"
+            },
+            {
+              "src": "arch-use-cases.webp",
+              "caption": "Admin vs player use cases"
+            }
+          ],
+          "docs": [
+            ".claude/skills/diagram/SKILL.md"
           ]
         },
         {

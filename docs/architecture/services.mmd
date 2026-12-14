@@ -1,0 +1,29 @@
+%% Services and architecture. Facts: vercel.json, supabase/migrations, .github/workflows, tools/hub/build.py, electron/main.js.
+flowchart LR
+  classDef ext fill:#2b2a3a,stroke:#8a7fd0,color:#f2eefc
+  classDef own fill:#3a2f1e,stroke:#d9a441,color:#fdf3dc
+  classDef gh fill:#1f3a2b,stroke:#5fb37f,color:#e6f7ec
+  P[Player browser]:::own
+  V[Vercel: static game<br/>index.html + assets]:::ext
+  subgraph SB[Supabase xjctfwob...]
+    A[Auth: email, Google]:::ext
+    R[REST + RPC layer<br/>PostgREST, RLS]:::ext
+    DB[(Postgres:<br/>progress, market, coop,<br/>raids, overrides)]:::ext
+    RT[Realtime channels]:::ext
+    EF[Edge Function verify-fight<br/>PROPOSED, not deployed]:::ext
+  end
+  GH[GitHub: main + batch branches]:::gh
+  GA[GitHub Actions:<br/>tests, road measure,<br/>deploy check, CodeQL,<br/>desktop build, deck optimizer]:::gh
+  H[Hub artifact on claude.ai<br/>built by tools/hub/build.py]:::own
+  AG[Claude agents + skills]:::own
+  P -->|loads| V
+  P -->|sign in| A
+  P -->|RPC / tables| R --> DB
+  P <-->|live match, coop, inbox| RT
+  DB -.->|webhook, proposed| EF
+  AG -->|commit, push| GH
+  GH -->|push main deploys| V
+  GH --> GA
+  GA -.->|deploy check polls version.json| V
+  AG -->|build + publish| H
+  AG -->|read-only SQL, flagged writes| DB

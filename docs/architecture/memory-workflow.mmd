@@ -1,0 +1,24 @@
+%% Memory and the semi-agentic workflow, today vs proposed. Proposals are in docs/design/improve2-memory-and-workflow-2026-12-14.md.
+flowchart TB
+  classDef now fill:#3a2f1e,stroke:#d9a441,color:#fdf3dc
+  classDef new fill:#1f3a2b,stroke:#5fb37f,color:#e6f7ec
+  classDef gate fill:#4a1f2a,stroke:#d9546e,color:#fde6ea
+  subgraph Today
+    direction LR
+    O1[Owner message]:::now --> C1[Coordinator chat]:::now
+    C1 -->|brief file in /home/claude/briefs| W1[Package agent in a worktree]:::now
+    W1 --> R1[package-reviewer / interrogate]:::now
+    R1 --> M1[merge-and-test, same batch branch]:::now
+    M1 --> G1{{Owner: release, decisions, live data}}:::gate
+  end
+  subgraph Proposed
+    direction LR
+    Q[Queue file: one row per package,<br/>status + log path]:::new --> W2[Package agent]:::new
+    W2 -->|writes log as it works| L[Package log]:::new
+    L --> RS[resume.py: reads queue + logs,<br/>prints what to restart]:::new
+    S[Scheduled check-in:<br/>restart sweep, stale-doc check]:::new --> RS
+    W2 --> R2[package-reviewer / interrogate gate]:::new
+    R2 --> RB[Hub review block:<br/>owner sees diffs + results]:::new
+    RB --> G2{{Same owner gates}}:::gate
+  end
+  Today ~~~ Proposed

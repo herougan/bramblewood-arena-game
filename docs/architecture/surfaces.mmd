@@ -1,0 +1,16 @@
+%% Surfaces: who touches what. Facts: electron/, arena_template.html (view-admin), tools/hub, .claude/.
+flowchart TB
+  classDef s fill:#3a2f1e,stroke:#d9a441,color:#fdf3dc
+  classDef c fill:#2b2a3a,stroke:#8a7fd0,color:#f2eefc
+  CORE[One game build:<br/>index.html from assemble_arena.py]:::c
+  WEB[Game on the web<br/>bramblewood-arena.vercel.app]:::s
+  DESK[Desktop app: Electron<br/>loads app://bramblewood,<br/>Steam hooks in electron/steam.js]:::s
+  ADM[Admin view inside the game<br/>view-admin, shown when is_app_admin]:::s
+  HUB[Master Hub on claude.ai<br/>Actions, Cards, Biomes, Gallery,<br/>VFX, Docs]:::s
+  AGT[Claude agents and skills<br/>.claude/agents, .claude/skills]:::s
+  CORE --> WEB
+  CORE --> DESK
+  WEB --> ADM
+  AGT -->|build + republish| HUB
+  HUB -->|owner edits pulled back<br/>tools/hub/pull_*.md| AGT
+  AGT -->|code, docs, canonical/cards.json| CORE

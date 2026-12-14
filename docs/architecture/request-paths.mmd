@@ -1,0 +1,23 @@
+%% The "API gateway" view. There is no separate gateway service: Supabase's PostgREST layer
+%% (/rest/v1 tables, /rest/v1/rpc functions) plus Auth and Realtime play that role; row policies (RLS) and
+%% SECURITY DEFINER RPCs are the checks. Facts: arena_app.js (.rpc, .channel, auth), supabase/migrations.
+sequenceDiagram
+  participant G as Game (browser / Electron)
+  participant A as Supabase Auth
+  participant R as REST + RPC layer (the gateway role)
+  participant D as Postgres (RLS)
+  participant T as Realtime
+  G->>A: sign in (password, Google)
+  A-->>G: session token
+  G->>R: rpc start_fight (deck, cards hash)
+  R->>D: policy + function checks
+  D-->>R: seed
+  R-->>G: seed
+  G->>R: rpc submit_fight (record)
+  R->>D: store, rate limits
+  G->>R: rpc claim_fight_reward
+  R->>D: server-side reward rules
+  G->>T: subscribe live-match, coop-room, inbox
+  D-->>T: row changes
+  T-->>G: live updates
+  Note over G,R: Cloud save and card overrides use table calls with RLS. Admin calls (admin_overview, admin_list_players) fail unless is_app_admin
