@@ -47,6 +47,9 @@ Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte
 - [ ] IMPROVE-6 (minor) An easter-egg card for the game "Peak", maybe Bing Bong (an original nod, not a copy of its art or character design).
 - [ ] IMPROVE-7 Music suggestions from the open-source tools found earlier, with an example song for each map.
 - [ ] IMPROVE-8 PvP and ranking systems.
+- [ ] Owner 12-14 15:11 (verbatim): "1. How to do Art Audits? 2. \"NEXT TURN\" is not that visible. Maybe we add a lighter glow underneath, to highlight its dark blue text."
+- [ ] IMPROVE-10 Art audits: (1) tools/art/qa.py over every art file by kind (size, palette, outline, banding, stray pixels, letter-like marks, style distance to the golden set) -> one report; (2) a vision pass by Claude on contact sheets per kind (true body plan, matches its card / map, near-duplicates, zoom / crop like the battlefields, watermark); (3) missing or placeholder art from the data; (4) the results as flags in the hub Art tab, the owner marks redo / keep; (5) redo lists become art packages. Tool: tools/art/audit.py (new), run before each release.
+- [ ] NEXTTURN1 (UI, queued after BALROAD2): the "NEXT TURN" banner (.next-turn-sign, dark --wait blue on a dark board) gets a light halo underneath (a soft light glow / pill behind the text) so the dark blue reads; check on desktop and phone, light and dark, and the raid "last turn" variant.
 - [ ] IMPROVE-9 The currency flow system (sources, sinks, conversions; brings the 12-06 parked economy items back for this).
 
 ## 🎨 Design now: skills, biomes, creatures, cards (the current step)

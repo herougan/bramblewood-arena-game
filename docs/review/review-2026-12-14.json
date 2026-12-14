@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 15:20",
+  "asof": "2026-12-14 15:25",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -68,6 +68,19 @@
           ],
           "decisions": [
             "VILLAGE-1"
+          ]
+        },
+        {
+          "title": "10. Art audits (your 15:11 question)",
+          "lines": [
+            "qa.py over every art file by kind -> one report; a vision pass on contact sheets per kind (body plan, matches its card or map, near-duplicates, zoom and crop, watermarks); missing art from the data.",
+            "Results as flags in the hub Art tab; you mark redo or keep; redo lists become art packages; run before each release."
+          ]
+        },
+        {
+          "title": "11. NEXT TURN banner: a light glow under the dark blue text",
+          "lines": [
+            "Queued right after the balance re-tune; checked on desktop and phone, light and dark."
           ]
         }
       ]
