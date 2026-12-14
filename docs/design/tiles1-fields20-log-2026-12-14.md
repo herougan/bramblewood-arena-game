@@ -43,3 +43,6 @@ the orchard trio (Map 11: Windfall, Harvest Moon, Wasp Nest) waits for TILES1-8 
   Playwright). +6 there: adminreq1, perf1205c (pass locally, at base too: runner noise), audit1 (engine-text budget), fx1207 (climbsPast count),
   vfx1207 (FIELD_AS 29), vfx5 (5-1's Swamp Fever): the last four were this package's, fixed / re-pointed in 3092ad149. -1: perf1205.
   Failing names: /home/claude/tf20-scratch/cur-fail.txt, reference ref-fail-cd1.txt; helper fails.sh <run-id>. Re-run on 3092ad149: see below.
+- adea2d576: cosmetics rows say Briar Garden. 08189c5e3 / 0834d5bb2: the channels / branches lay at the first round start (a resumed fight's
+  new engine lays them again; same RNG order at round 1, so the road is unchanged); test 134/134.
+- GitHub unit tier on 0834d5bb2: (pending at the time of writing; compare with ref-fail-cd1.txt via fails.sh)
