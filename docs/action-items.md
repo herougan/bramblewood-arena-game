@@ -17,7 +17,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] UITOOLS1 (running): GitHub UI / UX tools found, tried and kept in the toolbelt; then PAGE10's page designs redone with them.
 
 ## 🎨 Design now: skills, biomes, creatures, cards (the current step)
-- [ ] BALDEC1 (after BALROAD3): Guard, Armourer and Weaponsmith as the owner wrote them (ARMOURER2-1); WEAKEN1-1, ECHO1-1 b, TILES1-6, SKMAP1-5, SKPREM1-1 a, CARDNEW3-1 b, SKMAP2-4; prices by measure, then the road.
+- [ ] BALDEC1 (after BALROAD3): Guard, Armourer and Weaponsmith as the owner wrote them (ARMOURER2-1); WEAKEN1-1, ECHO1-1 b, TILES1-6, SKMAP1-5, SKPREM1-1 a, CARDNEW3-1 b, SKMAP2-4; prices by measure, then the road. -> running 12-15 03:55 (engine-architect, batch-1215 in /home/claude/b1214, brief /home/claude/briefs/baldec1.md).
 - [ ] RULES2 (engine): Swift's label becomes Quick (QUICK-1 a); Vulnerable benched, Rend gives Fragile (FRAG1-1 a); the element extras: fire thaws Frozen, frost puts out Burn, shock arcs through Wet, decay stops healing (ELEM1-1); texts x12.
 - [ ] SKSPREAD2 (data): a map's first fight shows exactly 1 new skill, the rest spread over its later fights (SKSPREAD2-1, owner 23:12); ends SKSPREAD1's showcase exceptions on Maps 1, 2 and 8; road check of the moved fights.
 - [ ] DATA1214 (data): 32 first sightings renamed to plain names, x12 (SKMAP1-4 a); the Caiman Hatchling off Gatorback Swamp, the Archerfish stays (TESTDEBT1-1); ~spot rows moved to their new maps (IMPORT1-1); the skill-count test skips day / night keys (SKCOUNT1-1 c); shop-pool cards count as seen (CODEXDISC1-1).
@@ -53,7 +53,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] ARTFIX1: the art audit's fixes: the missing art/scenes/canopy-floor.png, 16 cards without a source art file, Lumber Rush's field art as a wide landscape, the 8 cards that hold a weapon or tool; tools/art/audit.py before each release.
 
 ## 🛠️ Tech: speed, tests, builds (notes: docs/architecture/notes.md)
-- [ ] PERFSCAN1 (stage 1 of the three asks below): an automatic slowdown finder: a headless run over every main screen at 4x CPU (long tasks, style and layout time, frame times, memory), plus Lighthouse / PageSpeed on the live site, one ranked report kept per release.
+- [ ] PERFSCAN1 (stage 1 of the three asks below): an automatic slowdown finder: a headless run over every main screen at 4x CPU (long tasks, style and layout time, frame times, memory), plus Lighthouse / PageSpeed on the live site, one ranked report kept per release. -> stage 1 running 12-15 03:55 (perf agent, brief /home/claude/briefs/perfscan1.md).
 - [ ] LAG1 (owner 12-05: "the game is very laggy ... Note the lag starts the moment you enter the game"): stage 1 PERFSCAN1 from boot to the first fight; stage 2 the fixes, each measured before / after.
 - [ ] CODEXLAG1 (owner 12-08: Codex lag): stage 1 PERFSCAN1 on the Codex (style recalc still about 600 ms cold at 4x); stage 2 the fixes, measured before / after.
 - [ ] LOADCUT1 (owner 12-06 21:44 item 10: cut load time and size further): stage 1 tools/audit/run.js with PERFSCAN1 (first load 4.16 MB, 3 s goal missed); stage 2 the cuts (NET2's cached split included), measured before / after.
