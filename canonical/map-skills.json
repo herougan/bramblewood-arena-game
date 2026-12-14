@@ -1,5 +1,5 @@
 {
- "_about": "Skills featured per map on Maps 0-40, from the owner's table (2026-12-13, package MAPS3, docs/design/skmap2-owner-table-2026-12-13.tsv): featured = the owner's skills; ridesAlong = his special / lord skills (reference only, boss-card ideas for later); placeholders = names with no engine rule yet. A featured skill should have at least 2 carriers in that map's list and appear in a skirmish deck there; before its map a keyword skill is a light (<= 2 cards a map), anything else not before it. Keyed by map id; 'number' is the position in the game's order. Maps 43 and up moved after Map 40 and keep their earlier rows. Tools and the next card package read this file; MAP_FOCUS_SKILLS in arena_app.js is derived from it by tools/mapfocus_from_skills_2026_12_13.js.",
+ "_about": "Skills featured per map on Maps 0-40, from the owner's table (2026-12-13, package MAPS3, docs/design/skmap2-owner-table-2026-12-13.tsv): featured = the owner's skills; ridesAlong = his special / lord skills (reference only, boss-card ideas for later); placeholders = names with no engine rule yet. A featured skill should have at least 2 carriers in that map's list and appear in a skirmish deck there; before its map a keyword skill is a light (<= 2 cards a map), anything else not before it. Keyed by map id; 'number' is the position in the game's order. Maps 43 and up moved after Map 40 and keep their earlier rows. Tools and the next card package read this file; MAP_FOCUS_SKILLS in arena_app.js is derived from it by tools/mapfocus_from_skills_2026_12_13.js. 2026-12-15 (BALDEC1, SKPREM1-1 a): 'added' on Maps 0-40 = the owner's card skills his table did not list, each on the first map that shows it (Rampart sits on no card).",
  "maps": {
   "m1": {
    "number": 0,
@@ -26,15 +26,18 @@
     "Inspire",
     "Diurnal"
    ],
-   "added": [],
+   "added": [
+    "Slow"
+   ],
    "featured": [
     "Thorns",
     "Inspire",
-    "Diurnal"
+    "Diurnal",
+    "Slow"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Slow (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
    "thematicAdditions": []
   },
   "mq": {
@@ -83,15 +86,18 @@
     "Water Bolt",
     "Wet"
    ],
-   "added": [],
+   "added": [
+    "Thanatosis"
+   ],
    "featured": [
     "Delivery",
     "Water Bolt",
-    "Wet"
+    "Wet",
+    "Thanatosis"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Thanatosis (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
    "thematicAdditions": []
   },
   "mc": {
@@ -277,15 +283,18 @@
     "Ink",
     "Stun"
    ],
-   "added": [],
+   "added": [
+    "Poison Barbs"
+   ],
    "featured": [
     "Wave",
     "Ink",
-    "Stun"
+    "Stun",
+    "Poison Barbs"
    ],
    "ridesAlong": "Pearl Bed; Pearl rides along",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Poison Barbs (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
    "thematicAdditions": []
   },
   "m7": {
@@ -414,15 +423,20 @@
     "Pack",
     "Ice Arrow"
    ],
-   "added": [],
+   "added": [
+    "Expose",
+    "Prepare"
+   ],
    "featured": [
     "Forestry",
     "Pack",
-    "Ice Arrow"
+    "Ice Arrow",
+    "Expose",
+    "Prepare"
    ],
    "ridesAlong": "Pack Leader",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Expose, Prepare (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
    "thematicAdditions": []
   },
   "mfs": {
@@ -468,16 +482,19 @@
     "Smoke Bomb",
     "Bounty"
    ],
-   "added": [],
+   "added": [
+    "Daunt"
+   ],
    "featured": [
     "Twin Shot",
     "Serrated Arrow",
     "Smoke Bomb",
-    "Bounty"
+    "Bounty",
+    "Daunt"
    ],
    "ridesAlong": "Fletcher, Esprit, Spotter",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Daunt (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
    "thematicAdditions": []
   },
   "msr": {
@@ -688,10 +705,15 @@
     "Tiny",
     "Blind"
    ],
-   "added": [],
+   "added": [
+    "Chained",
+    "Inherent Darkness"
+   ],
    "featured": [
     "Tiny",
-    "Blind"
+    "Blind",
+    "Chained",
+    "Inherent Darkness"
    ],
    "ridesAlong": "Hydra",
    "placeholders": [
@@ -708,7 +730,7 @@
      "note": ""
     }
    ],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Chained, Inherent Darkness (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
    "thematicAdditions": []
   },
   "mbk": {

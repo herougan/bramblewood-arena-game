@@ -11,7 +11,7 @@ const MS = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'map-skills.j
 // the plan's names the game spells otherwise (its label in brackets), each checked against a card on that map's list (--carried prints them)
 const ALIAS = { inspire: 'inspiring', 'sleep powder': 'sleepPowder', 'electric bolt': 'shockBolt' /* Spark */, spawn: 'spawner', tangle: 'tangle' /* Tangleweed */, 'fire bolt': 'fireBolt' /* Cinder */,
   desparado: 'desperado', 'fire arrow': 'fireArrow' /* Arrow (Flaming) */, 'poison bolt': 'poisonBolt' /* Poison Spit */, scavenger: 'scavenge', 'ice bolt': 'iceBolt' /* Ice */, salvager: 'salvage', refinement: 'refining',
-  excavate: 'excavate' /* 2026-12-14 (SKPREM1): its label is "⬆️ Excavate", so Map 31's row lacked it */ };
+  excavate: 'excavate' /* 2026-12-14 (SKPREM1): its label is "⬆️ Excavate", so Map 31's row lacked it */, prepare: 'prepare' /* 2026-12-15 (BALDEC1): its label is "⬆️ Prepare" */ };
 const want = Object.values(MS).filter(r => r.number != null).map(r => ({ n: r.number, id: Object.keys(MS).find(k => MS[k] === r), names: (r.featured || []).map(s => s.replace(/\s*\(.*\)\s*$/, '').trim()) }));
 (async () => {
   const pw = require('playwright'), b = await pw.chromium.launch(process.env.BW_CHROMIUM ? { executablePath: process.env.BW_CHROMIUM } : {}), p = await b.newPage();
