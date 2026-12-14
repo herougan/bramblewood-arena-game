@@ -142,3 +142,6 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   bal11-wk crashes as before BALROAD1 (pre-existing), skir1 26 (SKPREM1 28), lead 13 (as base), field3 / tiles1-fields20 / bal2 / trench /
   unit-themes pass; field4 had a third failure: 19-4's Sand Veil boon needs the Sandstorm (my heatwave+quicksand dropped it): 19-4 back to
   sandstorm+heatwave (field4 2 failures, as before); PRO fields re-baked again; rebuilt. Final GitHub road and CI next.
+- 03:05 final road on GitHub (balroad3-4, run 49367185306, 200 games, seeds 9100, at 17cbd1946): main 142: 96 in band / 108 within 10 / 7 beyond
+  20; side 15: 8 / 9 / 6. Only 19-4 moved against balroad3-3 (its Sandstorm back: 67.5 -> 79.5, t62). CHANGELOG entry written; CI on 17cbd1946
+  pending for the checks line.
