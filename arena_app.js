@@ -59069,7 +59069,7 @@ function vfx7Burst(id, box, o){
 // the looks a fight plays: its unique fields (a renamed field's FIELD_AS id, Tunnel Wind) and its main map's atmosphere
 function vfx7LooksFor(m){
   const ids = [];
-  try{ const rows = fieldConditionRows(matchFieldRules(m)); rows.forEach(r=>{ const id = r.as || (r.key === 'tunnelWind' ? 'tunnelWind' : null); if(id && VFX7_LOOKS[id] && !ids.includes(id)) ids.push(id); }); }catch(e){}
+  try{ const rows = fieldConditionRows(matchFieldRules(m)); rows.forEach(r=>{ const id = r.as || (r.key === 'tunnelWind' ? 'tunnelWind' : r.key === 'stalactites' ? 'caveIn' /* TILES1-FIELDS20 (2026-12-14): Stalactites took Cave-in's place on Map 9, and its falling dust */ : null); if(id && VFX7_LOOKS[id] && !ids.includes(id)) ids.push(id); }); }catch(e){}
   try{ const mid = m.conquestNode && m.conquestNode.mapId, cm = mid && (typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : []).find(x=> x.id === mid), a = cm && !cm.sub && VFX7_MAPS[mid]; if(a) ids.unshift(a); }catch(e){}
   return ids;
 }

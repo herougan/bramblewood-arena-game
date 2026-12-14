@@ -18,7 +18,7 @@ ok(blk.length > 5000 && A.indexOf('// VFX1207:END') > A.indexOf('// VFX1207:BEGI
 const lookKeys = [...blk.slice(blk.indexOf('const VFX7_LOOKS = {'), blk.indexOf('const VFX7_MAPS')).matchAll(/^  (\w+): *\[\{/gm)].map(m=> m[1]);
 const fa = A.slice(A.indexOf('const FIELD_AS = {'), A.indexOf('// the fight\'s renamed field for a rule key'));
 const fieldIds = [...fa.matchAll(/(\w+):\{icon:/g)].map(m=> m[1]);
-ok(fieldIds.length >= 30, 'FIELD_AS has its ' + fieldIds.length + ' renamed fields');
+ok(fieldIds.length >= 29, 'FIELD_AS has its ' + fieldIds.length + ' renamed fields'); // 2026-12-14 (TILES1-FIELDS20): 29, Cave-in left Maps 0-40 (owner 12-13; Stalactites took its place and its look)
 fieldIds.concat(['tunnelWind']).forEach(id=> ok(lookKeys.includes(id), `look: ${id} (a BIOME3 unique field) has its own look`));
 const mapsLit = (blk.match(/const VFX7_MAPS = \{([^}]*)\}/) || [, ''])[1], mapVals = [...mapsLit.matchAll(/(\w+):'(map\d+)'/g)]; // 2026-12-13 (IMPORT1, MAPS2b): keyed by map id
 ok(mapVals.length === 14, 'VFX7_MAPS has 14 maps (' + mapVals.length + ')');
