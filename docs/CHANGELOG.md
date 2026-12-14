@@ -1,3 +1,6 @@
+## 2026-12-14 Package NEXTTURN1: NEXT TURN halo; strong red in the map skill pills
+- **NEXT TURN banner:** a halo in the page background colour sits under the blue text (light in light mode, dark in dark mode), so it reads on any floor. **Map skill panel:** the red half of Suggest New / To add / To remove tiles and legend chips is the strong red of the NEW! pills (white text; was a 40-60% salmon mix).
+
 ## 2026-12-14 Package BALROAD2: Maps 0-20 re-tuned after the new fields
 - **Road (Maps 0-20, 142 fights, 200 games each, GitHub):** in band 80 -> 114, within 10 points 92 -> 125, beyond 20 points 12 -> 2 (before run 49220773626, after 49240510582). 45 fights moved, 42 of them closer to their target.
 - **Fields:** 29 fights take other fields from their own map's list (Maps 2, 5, 7, 9, 10, 12, 13, 15-18, 20); no field's rules, no map's list and no boss changed. The Roost fights on Map 9 lose the Darkness their bats ruled in (9-7 The Roost Above 11.5% -> 51.5%, 9-1 Roost Flurry 58.5% -> 86%); 12-7 The King's Den 31% -> 57.5%; the Pale Desert's fights re-shuffled (20-8 The Dry Well 38.5% -> 60%).
