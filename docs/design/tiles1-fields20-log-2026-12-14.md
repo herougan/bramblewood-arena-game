@@ -11,11 +11,11 @@ the orchard trio (Map 11: Windfall, Harvest Moon, Wasp Nest) waits for TILES1-8 
 - [x] 1. Read the code (fieldEffects2Tick, columnBurst, caveIn, field upkeep / frost, tide, map-fields, field3 tool, FIELD2 / FIELD_AS)
 - [x] 2. Engine: field tiles (Gator Channels, High Branches at the start; Mud Flats at Ebb), Stalactites, Timberfall, Desert Chill
 - [x] 3. Data: field3 design JSON + tools/field3_apply.py (pools of Maps 1, 6, 8, 9, 12, 13-16, 18, 20), Briar Garden
-- [~] 4. App: FIELD2 / FIELD_AS rows, grade numeral, fieldTick looks, log lines
+- [x] 4. App: FIELD2 / FIELD_AS rows, grade numeral, fieldTick looks, log lines
 - [x] 5. Texts x12 (tools/i18n_add.py)
-- [ ] 6. Art list /home/claude/briefs/art-fields20.json
-- [ ] 7. Tests: tests/tiles1-fields20-2026-12-14.js; field3, field4, biome3, maps3, field-effects, tiles1-core, cd1; smoke; card-matrix
-- [ ] 8. Road after (tag fields20-1), compare; CHANGELOG
+- [x] 6. Art list /home/claude/briefs/art-fields20.json
+- [x] 7. Tests: tests/tiles1-fields20-2026-12-14.js; field3, field4, biome3, maps3, field-effects, tiles1-core, cd1; smoke; card-matrix
+- [x] 8. Road after (tag fields20-1), compare; CHANGELOG
 
 ## Notes
 - Baseline at 5d83a82e6 (before any change): field3, maps3, field-effects, tiles1-core, cd1 pass (2 of them cached); field4 fails 2 checks
@@ -27,3 +27,16 @@ the orchard trio (Map 11: Windfall, Harvest Moon, Wasp Nest) waits for TILES1-8 
 - 41f223de0: engine + data (tools/tiles1f20_fields_2026_12_14.py) + app (FIELD2 rows, grade numerals, tf20LogText / tf20Vfx, 5 SoundKit cues,
   FX.A.landslide spire / log shapes) + 36 TX keys x12 (tools/i18n_2026-12-14_tiles1f20.json, --no-export: xlsx export still to run).
   Next: build, tests (field3/field4/biome3 re-points: ×N -> II), new test file, Lab entry + catalogue, art JSON, i18n_ui prune (Tall Grass literal).
+- 7c6ee9694 / 88b968689 / 71f01f85d: Lab manifest/tf20.js + catalogue; tests/tiles1-fields20-2026-12-14.js 132/132; the six field lines under 20 words
+  (tests/d-2026-10-19: package D's rule; details moved to the Codex lines), x12; rebuilt. Art list: /home/claude/briefs/art-fields20.json (6 pictures).
+- Tests (local): field3, maps3, field-effects, tiles1-core, cd1, d, i18n x3, game-texts, tiles1-fields20 pass; field4 (2 checks) and biome3 (3 checks)
+  fail as at the baseline (biome3: 17 maps without an own field, was 19: Maps 18 and 20 gained theirs). Smoke: 4 passed + 3 cached.
+  Package set scenarios|card-matrix|two-player|async-raid|raid|keywords: 37 passed, 2 cached, 3 failed (keywords-2026-10-14e, keywords-2026-10-15w3,
+  raidgate: pre-existing, named in the TILES1-CORE log). card-matrix passes against the golden: no --update.
+  13 more tests that read the maps / fields fail identically at 5d83a82e6 (worktree /home/claude/tf20-base): node-ids, level-curve, pale-desert,
+  rewards-pass, df3, winrate-panel, content4, content18, content17, side1, bal7 (same failure lines).
+- Road after: GitHub 49210460225 (tag fields20-1, HEAD 88b968689): main 79 in band (was 87), 92 within 10 (98), 12 beyond 20 (5). The 123 fights whose
+  fields did not change moved 0.0. Moved >10: 7-5 +27.5, 5-7 +21, 9-6 +19.5, 10-8 +17.5, 13-7 -16.5, 5-1 +16, 5-3 +16, 5-5 +15.5, 9-5 +15.5, 10-5 +12.5,
+  1-5 +12 (CHANGELOG lists names). Rows: /home/claude/tf20-scratch/skirmish-pass-fields20-1.jsonl. Re-tune: balance-analyst.
+- Owner call filed: TILES1-13 (Rubble from a fall: 3 rounds, default a). decisions.md regenerated (it was behind decisions.json).
+- GitHub unit tier: run 49210929267 (push of 71f01f85d) - see below.
