@@ -1,7 +1,7 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
   "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 15:50",
+  "asof": "2026-12-14 16:30",
   "groups": [
     {
       "title": "📌 New asks (12-14 15:09): how to improve",
@@ -183,10 +183,12 @@
       "title": "🧪 Built for the next update (branch batch-1214, not live)",
       "items": [
         {
-          "title": "Scene art, your three kinds: pilot (ART32, 6 of 9 pictures)",
+          "title": "Scene art, your three kinds: pilot (ART32, all 9 pictures)",
           "lines": [
             "Floors look down at the ground (like Grounds, but wide); backgrounds are the place around you at eye level; map art is high level, near-isometric. The three of a map share palette and landmarks.",
-            "Made: Bramblewood Outskirts (floor, background, map), Coral Current (floor, background), Caves & Alcoves (floor). Free Gemini and ChatGPT limits stopped the rest (about 2-3 pictures a day each); PixelLab is spent.",
+            "3 maps done: Bramblewood Outskirts, Coral Current, Caves & Alcoves (blue-teal crystals back). All through the house pixelizer.",
+            "The house 48-colour palette suits sea and cave maps but turns meadow greens muddy (Bramblewood Outskirts): the full run needs a palette per biome; the free-palette version is the last picture.",
+            "Free Gemini / ChatGPT limits are about 2-3 pictures a day each; PixelLab is spent.",
             "Wide battlefields from ART30 stay out of the game (eye-level, not floors)."
           ],
           "ask": "Is this the direction? And for all 41 maps (about 120 pictures): top up PixelLab yourself, or go slowly on the free limits (about 5 a day), floors first?",
@@ -206,6 +208,10 @@
             {
               "src": "art32-preview.webp",
               "caption": "Preview only: how a fight would look (card boxes drawn here, never on the art); desktop and phone"
+            },
+            {
+              "src": "art32-alt-palette.webp",
+              "caption": "Bramblewood Outskirts with a free palette (greens kept)"
             }
           ]
         },
