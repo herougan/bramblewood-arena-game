@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '3feee66ab927', BUILD_CARD_HASH = '18311afb0e73116f3f46736d38206930803ca3a8396e0d05721382f402afbe7d';
+const BUILD_ID = '61d427daf430', BUILD_CARD_HASH = '18311afb0e73116f3f46736d38206930803ca3a8396e0d05721382f402afbe7d';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17282,7 +17282,7 @@ const CONQUEST_MAPS = [
       { key:"25-1", kind:"skirmish", name:"Clover Path", icon:"🍀", leaders:["lucky-hopper"], showcase:"swamp-rabbit", deck:{"swamp-rabbit":4,"seed-cache-squirrel":4,"lucky-hopper":2,"cottontail":3,"hedgerow-shrew":4}, requires:[]   },
       { key:"25-2", kind:"skirmish", name:"Nursery Warren", icon:"🐇", leaders:["swamp-rabbit"], showcase:"jackrabbit-sprinter", deck:{"swamp-rabbit":4,"buck-brawler":3,"jackrabbit-sprinter":4,"seed-cache-squirrel":4,"nectar-vintner":3}, requires:["25-1"]   },
       { key:"25-3", kind:"skirmish", name:"Fawn Hollow", icon:"🦌", leaders:["roe-deer"], showcase:"stag-knight", deck:{"fawn-scout":3,"roe-deer":4,"stag-knight":4,"jackrabbit-sprinter":3,"seed-cache-squirrel":3}, requires:["25-2"]   },
-      { key:"25-4", kind:"skirmish", name:"Dewfall Meadow", icon:"💧", leaders:["fox-kit"], showcase:"fox-kit", deck:{"fox-kit":1,"jackrabbit-sprinter":4,"stag-knight":3,"common-wasp":3,"fawn-scout":3,"cottontail":3}  , requires:["25-3"]   },
+      { key:"25-4", kind:"skirmish", name:"Dewfall Meadow", icon:"💧", leaders:["fox-kit"], showcase:"fox-kit", deck:{"fox-kit":4,"jackrabbit-sprinter":4,"swamp-rabbit":3,"stag-knight":3,"common-wasp":3}    , requires:["25-3"]   },
       { key:"25-5", kind:"elite", name:"Hawk Shadow", icon:"🦅", leaders:["talon-archer"], showcase:"talon-archer", deck:{"talon-archer":1,"fox-kit":4,"antler-skirmisher":3,"buck-brawler":4,"roe-deer":3,"seed-cache-squirrel":4}, requires:["25-4"]   },
       { key:"25-6", kind:"elite", name:"The Quiet Stand", icon:"🌳", leaders:["antler-skirmisher"], showcase:"antler-skirmisher", deck:{"antler-skirmisher":3,"stag-knight":4,"roe-deer":4,"lucky-hopper":4,"seed-cache-squirrel":2,"fawn-scout":3}  , requires:["25-5"]   },
       { key:"25-7", kind:"miniboss", name:"The Doe Mother", icon:"👑", leaders:["roe-deer"], showcase:"roe-deer", deck:{"roe-deer":3,"fawn-scout":3,"stag-knight":3,"antler-skirmisher":3,"swamp-rabbit":3,"talon-archer":2,"jackrabbit-sprinter":3}, requires:["25-6"]   },

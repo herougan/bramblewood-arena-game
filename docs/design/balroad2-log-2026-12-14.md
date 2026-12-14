@@ -55,3 +55,9 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
   17-2 on 9100 did not move (68 GitHub before, 62.5 after); over four seed sets the swap averages +4.4 toward the target: kept. Note: a probe's
   rebuilt "old" deck plays other games than the file's (deck key order changes the draw order), so per-seed old/new pairs are noise-equivalent only.
 - Lever (c) not used: no field is over-tuned one way across fights (Thunderstorm makes 2-3 / 4-5 / 17-x much harder but 15-2 easier).
+- GitHub balroad2-3 (run 49237757117): main 115 in band / 126 within 10 / 2 beyond 20 (6-7 66.5 -> 45, 2-4 76 -> 67.5).
+- Package tests vs the base 314f94988 (worktree /home/claude/br2-base, same tests): pale-desert 1, rw3 2, biome3 3, field4 2, forge-curve 1,
+  level-curve 3, node-ids 100, thematic 7, content10 1 fail identically; skir1 31 -> 30 (9-3's two-card family gone); unit-themes regenerated
+  (node tools/unit_themes.js; the swaps moved its road counts), passes; lead 13 -> 14: 11-4's swap left its Fox Kit leader at 1 copy (SKLEAD1).
+  11-4 back to its own deck (balroad2-fixes3.jsonl): under SKLEAD1 the best swap is 87.5 -> 86 on fresh seeds (no move); lead 13 again.
+  swapsearch.js now skips SKLEAD1 breaks. Smoke 7/7.
