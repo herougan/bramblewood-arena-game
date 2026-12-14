@@ -128,12 +128,6 @@ def _dec_md(d):
         out += ['- ' + x for x in r.get('items') or []] + ['']
     return '\n'.join(out)
 open(os.path.join(ROOT, 'docs', 'decisions.md'), 'w', encoding='utf-8').write(_dec_md(DECISIONS))
-DECISIONS_HUB = dict(DECISIONS, items=[i for i in DECISIONS['items'] if i.get('status') == 'YET'])
-decisions_json = json.dumps(DECISIONS_HUB, ensure_ascii=False).replace('</', '<\\/')
-for it in DECISIONS_HUB['items']:
-    SEARCH.append(['Decision', f"{it['id']} · {it['title']}", '⏳ yet · ' + it.get('area', ''),
-                   ' '.join(str(it.get(k) or '') for k in ('body', 'default', 'outcome')) + ' ' + ' '.join(it.get('options') or []), {'tab': 'actions', 'dec': it['id']}])
-_open_dec = [i for i in DECISIONS['items'] if i['status'] == 'YET']
 
 # 5) The card data, read from the built game (tools/hub/card_data.js: Chromium over index.html), and the live admin rows (tools/hub/live_flags.json).
 def _card_data():
@@ -293,12 +287,8 @@ EDIT_INLINE = (f'const SC_SEED = {_js(_sc_seed)};\nconst SC_CARDS = {_js(_sc_car
 RD = HX.road(ROOT)
 BAL_LINE = HX.road_line(RD)
 _open = HX.open_items(ROOT, md_html)
-_n_open = sum(len(x) for _, x in _open)
-for k, (t, it) in enumerate(_open):
-    SEARCH.append(['Action items', t, f'{len(it)} open', _txt(' '.join(it))[:3000], {'tab': 'actions', 'el': f'todo-{k}'}])
-_todo = ''.join(f'<li class="todo-s" id="todo-{k}"><span class="todo-t">{E(t)}</span><ul>' + ''.join(f'<li>{x}</li>' for x in it) + '</ul></li>' for k, (t, it) in enumerate(_open))
-import review_block as RVB  # 2026-12-14 (REVIEW1): the Actions tab's review block
-_rv_html, _rv_search = RVB.build(ROOT, OUT, DECISIONS, E, _txt); SEARCH.extend(_rv_search)
+import review_block as RVB  # 2026-12-14 (HUBACT1): the Actions tab is one labelled list (review items, open decisions, backlog lines)
+_ar_html, _ar_search, _ar_docs, (_ar_kc, _ar_ac, _ar_n) = RVB.build(ROOT, OUT, DECISIONS, E, _txt, _open); SEARCH.extend(_ar_search)
 _ai_date = HX.git_date(ROOT, 'docs/action-items.md')
 _built = datetime.date.today().isoformat()
 actions_html = (
@@ -306,14 +296,9 @@ actions_html = (
   f'<p>Hub built {_built} · action items changed {E(_ai_date)} · <a href="https://bramblewood-arena.vercel.app" target="_blank" rel="noopener">🎮 Play the live game ↗</a></p>'
   '<p class="act-road"><small>Roadmap:</small> Prototype → <b>Balance (now)</b> → Content and polish → Closed playtest → Open beta → Launch</p></div>'
   f'<p class="act-bal" id="act-bal">⚖️ {E(BAL_LINE)} <a href="#biomes" data-tab="biomes">Per map in 🗺️ Biomes →</a></p>'
-  + _rv_html +
-  f'<section class="act-s" id="act-dec"><h3 class="act-h">🗳️ Open decisions <small>{len(_open_dec)}</small></h3>'
-  '<p class="note">Reply in chat with the id and your choice, e.g. "E1 yes".</p>'
-  '<div class="dec-bar"><div class="dec-seg dec-grp" id="decGrp" role="group" aria-label="Decision group"><button data-g="game" aria-pressed="true">🎮 Game <b id="gYETgame"></b></button><button data-g="other" aria-pressed="false">🏗️ Other <b id="gYETother"></b></button></div>'
-  '<input type="search" id="decQ" placeholder="Search decisions…" aria-label="Search decisions"></div>'
-  '<div id="decList" class="dec-list" aria-live="polite"></div></section>'
-  f'<section class="act-s" id="act-todo"><h3 class="act-h">📋 Backlog: open items <small>{_n_open}</small></h3><p class="note">The unchecked lines of docs/action-items.md, newest section first.</p><ul class="todo">{_todo}</ul>'
-  '</section></div>')
+  f'<section class="act-s" id="act-all" data-kinds="{E(json.dumps(_ar_kc))}" data-areas="{E(json.dumps(_ar_ac))}"><h3 class="act-h">📋 All actions <small>{_ar_n}</small></h3>'
+  '<p class="note">Review items, open decisions and the backlog in one list. Tap a label to filter (several labels of one kind add up; different kinds narrow). Decisions: reply in chat with the id and your choice, e.g. "E1 yes".</p>'
+  '<div id="arBar" class="ar-bar"></div>' + _ar_html + '</section></div>')
 
 # 9) 🗺️ Biomes
 BIOMES_HTML, _bm_search = HX.biomes(ROOT, CD, RD, WANTS, md_html); SEARCH.extend(_bm_search)
@@ -348,7 +333,9 @@ VFX_HTML = ('<div class="vxs" data-nofold><div class="dec-head"><h2>✨ Effects<
 VFX_BACK = '<p class="vx-back"><button type="button" class="btn sm" data-view="vfx">← All effects</button></p>'
 
 # 12) 📖 Docs: the index, and each rendered doc as a sub-pane (lazy).
-DOCS_HTML, _doc_bodies, _doc_search = HX.docs(ROOT, md_html, anchor, _txt, HX.skill_names(CD)); SEARCH.extend(_doc_search)
+DOCS_HTML, _doc_bodies, _doc_search = HX.docs(ROOT, md_html, anchor, _txt, HX.skill_names(CD), _ar_docs); SEARCH.extend(_doc_search)
+_slugs = {slug for slug, _, _ in _doc_bodies}  # 2026-12-14 (HUBACT1): a doc path in an Actions row opens its rendered page when the hub has one, else GitHub
+actions_html = re.sub(r'<a class="rv-doc" href="#docs" data-docref="([^"]+)">', lambda m: (f"<a class=\"rv-doc\" href=\"#docs\" data-go='{{\"tab\":\"docs\",\"sub\":\"doc-{HX._slug(m.group(1))}\"}}'>" if HX._slug(m.group(1)) in _slugs else f'<a class="rv-doc" href="{HX.GH}{m.group(1)}" target="_blank" rel="noopener">'), actions_html)
 DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hidden>' + lazy(f'<article class="doc"><p class="note">{E(f)} · <a href="{HX.GH}{E(f)}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="#docs" data-doc-top>↑ back to the list</a></p>{h}</article>') + '</div>' for slug, f, h in _doc_bodies)
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
@@ -393,39 +380,6 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <section class="panel fr" id="p-playground" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="VFX Playground" data-src="playground.html"></iframe></section>
 <section class="panel" id="p-docs" role="tabpanel" aria-labelledby="g-docs" hidden>{DOCS_HTML}{DOCS_PANES}</section>
 </main>
-<script>
-const DEC = {decisions_json};
-(function(){{
-  const items = DEC.items || [], esc = s=> String(s||'').replace(/[&<>"]/g, c=> ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]);
-  // 2026-10-29 (package HUBDEC1, owner: separate the meta decisions): sub-tabs by item.group (game / architecture / finance / idea; none = game),
-  // each with its own counts, area and type chips. The last sub-tab is remembered in localStorage. 2026-12-06 (HUB5X): inside 🎯 Actions.
-  const GROUPS = ['game', 'other'], grpOf = i=> (i.group && i.group !== 'game') ? 'other' : 'game';  // 2026-12-06 (HUB6): two groups, architecture / finance / ideas are 'Other'
-  let grp = 'game'; try {{ const g = localStorage.getItem('hubDecGroup'); if(GROUPS.includes(g)) grp = g; }} catch(e) {{}}
-  let st = 'YET', q = '';
-  const inGrp = ()=> items.filter(i=> grpOf(i)===grp);
-  const count = s=> inGrp().filter(i=> i.status===s).length;
-  function counts(){{ GROUPS.forEach(g=> {{ const l = items.filter(i=> grpOf(i)===g); document.getElementById('gYET'+g).textContent = l.filter(i=> i.status==='YET').length; }}); }}
-  function setGrp(g, keep){{ grp = g; try {{ localStorage.setItem('hubDecGroup', g); }} catch(e) {{}}
-    document.querySelectorAll('#decGrp button').forEach(x=> x.setAttribute('aria-pressed', x.dataset.g===g)); counts(); if(!keep) render(); }}
-  document.querySelectorAll('#decGrp button').forEach(b=> b.onclick = ()=> setGrp(b.dataset.g));
-  document.getElementById('decQ').oninput = e=>{{ q = e.target.value.trim().toLowerCase(); render(); }};
-  window.hubFindDecision = id=>{{ const hit = items.find(i=> i.id.toLowerCase()===String(id).toLowerCase()); if(hit && grpOf(hit)!==grp) setGrp(grpOf(hit), true);
-    st = 'ALL';
-    const inp = document.getElementById('decQ'); inp.value = id; q = id.toLowerCase(); render();
-    const card = [...document.querySelectorAll('#decList .dec-card')].find(c=> c.querySelector('.dec-id').textContent.toLowerCase()===q); if(card){{ card.open = true; card.classList.add('flash'); card.scrollIntoView({{block:'start'}}); }} }};
-  function render(){{
-    const list = inGrp().filter(i=> (st==='ALL' || i.status===st) && (!q || JSON.stringify(i).toLowerCase().includes(q)));
-    document.getElementById('decList').innerHTML = list.length ? list.map(i=> `<details class="dec-card ${{i.status==='DONE'?'done':''}}">
-      <summary class="dec-top"><span class="dec-id">${{esc(i.id)}}</span><span class="dec-title">${{esc(i.title)}}</span><span class="dec-meta"><span class="dec-tag">${{esc(i.kind)}}</span><span class="dec-tag">${{esc(i.area)}}</span></span></summary>
-      ${{i.body ? `<p class="dec-body">${{esc(i.body)}}</p>` : ''}}
-      ${{(i.options||[]).length && i.status!=='DONE' ? `<ul class="dec-opts">${{i.options.map(o=> `<li>${{esc(o)}}</li>`).join('')}}</ul>` : ''}}
-      ${{i.default && i.status!=='DONE' ? `<p class="dec-def"><b>Default:</b> ${{esc(i.default)}}</p>` : ''}}
-      ${{i.outcome ? `<p class="dec-out"><b>Outcome:</b> ${{esc(i.outcome)}}</p>` : ''}}
-      <div class="dec-date">Asked ${{esc(i.asked||'—')}}${{i.decided ? ' · decided ' + esc(i.decided) : ''}}</div></details>`).join('') : '<p class="dec-empty">Nothing matches.</p>';
-  }}
-  setGrp(grp, true); render();
-}})();
-</script>
 <script>const CARDS = {CARDS_JSON};
 {HUB_JS}
 {BF_INLINE}

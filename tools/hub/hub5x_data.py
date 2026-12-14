@@ -467,7 +467,7 @@ def relabel(html, sn):
     return ''.join(x if x.startswith('<') else pat.sub(sub, x) for x in re.split(r'(<[^>]*>)', html))
 
 
-def docs(root, md, anchor, txt, sn=None):
+def docs(root, md, anchor, txt, sn=None, extra=()):
     """(index html, [(slug, title, body html)], search rows)."""
     rows, bodies, search = [], [], []
     latest = [f for f in PIN_DOCS if os.path.exists(os.path.join(root, f))][:LATEST_N]
@@ -475,6 +475,7 @@ def docs(root, md, anchor, txt, sn=None):
         ln = ln.strip()
         if ln and ln not in latest and os.path.exists(os.path.join(root, ln)) and ln.count('/') == 2: latest.append(ln)
         if len(latest) >= LATEST_N: break
+    latest += [f for f in extra if f not in latest and f.endswith('.md')]  # 2026-12-14 (HUBACT1): docs the Actions rows link open in the hub
     groups = [('Canonical docs', [('docs/' + f, d) for f, d in CANON_DOCS]), ('Latest design and balance docs', [(f, '') for f in latest])]
     for g, items in groups:
         rows.append(f'<p class="dc-g">{E(g)}</p>')

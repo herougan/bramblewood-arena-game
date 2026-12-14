@@ -81,9 +81,8 @@
   // ---------- go: one place that opens any target (tab, view, sub-pane, element, card, decision, a map's cards) ----------
   hub.go = j=>{
     if(j.card){ openCard(j.card); return; }
-    if(j.dec){ show('actions'); if(window.hubFindDecision) window.hubFindDecision(j.dec); return; }
     if(j.map){ show('cards'); buildCards(); const s = $('cdM'); if(s){ s.value = j.map; st.m = s.value || '*'; render(); } $('p-cards').scrollTop = 0; return; }
-    show(j.tab); if(j.sub){ showSub(j.sub); } const p = $('p-' + (ALIAS[j.tab] || j.tab)); hubCollapse(p);
+    show(j.tab); if(j.sub){ showSub(j.sub); } if(j.el && window.hubActReveal) window.hubActReveal(j.el); const p = $('p-' + (ALIAS[j.tab] || j.tab)); hubCollapse(p);
     const el = j.el ? $(j.el) : j.sub ? $(j.sub) : null; if(!el){ if(p) p.scrollTop = 0; return; }
     for(let q = el; q; q = q.parentElement) if(q.tagName === 'DETAILS') q.open = true;
     el.scrollIntoView({block: 'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
@@ -100,12 +99,11 @@
       if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cp.dataset.copyText).then(()=> done('Copied'), ()=> done('Copy failed')); else done('Copy not available'); return; }
     const bm = e.target.closest('[data-bm]'); if(bm){ document.querySelectorAll('#bmList details.bm').forEach(d=>{ if(!d.hidden) d.open = bm.dataset.bm === 'open'; }); return; }
     const gb = e.target.closest('[data-grp]'); if(gb){ e.preventDefault(); show(grpLast[gb.dataset.grp] || GRP[gb.dataset.grp][0][0]); return; }
-    const rd = e.target.closest('a[data-dec]'); if(rd){ e.preventDefault(); if(window.hubFindDecision) window.hubFindDecision(rd.dataset.dec); return; }  // 2026-12-14 (REVIEW1)
     const rf = e.target.closest('.rv-fit'); if(rf){ const f = rf.closest('.rv-fig').querySelector('.rv-frame'); const on = f.classList.toggle('fit'); rf.setAttribute('aria-pressed', on); rf.textContent = on ? 'Fit' : '100 %'; return; }
     const t = e.target.closest('a[data-tab]'); if(t){ e.preventDefault(); show(t.dataset.tab); }
   }, true);
   // 2026-12-14 (REVIEW1): a review item's pictures load when it opens
-  document.addEventListener('toggle', e=>{ const d = e.target; if(d.matches && d.matches('details.rv-item') && d.open) d.querySelectorAll('img[data-src]').forEach(i=>{ i.src = i.dataset.src; i.removeAttribute('data-src'); }); }, true);
+  document.addEventListener('toggle', e=>{ const d = e.target; if(d.matches && d.matches('details.ar') && d.open) d.querySelectorAll('img[data-src]').forEach(i=>{ i.src = i.dataset.src; i.removeAttribute('data-src'); }); }, true);
   // a <details class="lz" data-src> fills itself from that file the first time it opens (the Actions tab's every-section list)
   document.addEventListener('toggle', e=>{ const d = e.target; if(!d.matches || !d.matches('details.lz') || !d.open || d.dataset.done) return; d.dataset.done = 1;
     try{ d.querySelector('.lz-b').innerHTML = hubGet(d.dataset.src); }catch(err){ d.querySelector('.lz-b').textContent = 'Could not load ' + d.dataset.src; } }, true);
@@ -269,4 +267,37 @@
   // a #view link opens that view; any other #id scrolls to it if it exists (doc anchors) and otherwise does nothing
   window.addEventListener('hashchange', ()=>{ const h = location.hash.slice(1); if(!h) return; if($('p-' + h) || ALIAS[h]) return show(h); const el = $(h); if(el) el.scrollIntoView(); });
   hub.start = ()=> show(location.hash.slice(1) || (()=>{ try{ return localStorage.getItem('hub.tab'); }catch(e){ return ''; } })() || 'actions');
+})();
+
+// 2026-12-14 (HUBACT1, owner: one big section with labels to filter by): the Actions list. Chips of one kind add up (OR), kinds narrow (AND);
+// the counts follow the other filters; the state is kept per viewer.
+(function(){
+  const sec = document.getElementById('act-all'); if(!sec) return;
+  const list = document.getElementById('arList'), bar = document.getElementById('arBar'), KEY = 'hubActFilter', rows = [...list.children];
+  const KO = ['Ask', 'Decision', 'Running', 'Built', 'Live', 'Design', 'Explore', 'Backlog'], esc = t=> String(t).replace(/[&<>"]/g, c=> ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const have = {k: new Set(rows.map(r=> r.dataset.k)), a: new Set(rows.map(r=> r.dataset.a))};
+  let S = {k: [], a: [], q: '', s: 'new'}; try{ Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+  S.k = (S.k || []).filter(x=> have.k.has(x)); S.a = (S.a || []).filter(x=> have.a.has(x));
+  const kinds = KO.filter(k=> have.k.has(k)), areas = [...have.a].sort();
+  const chip = (g, v)=> `<button type="button" class="ar-chip${g === 'k' ? ' k-' + v : ''}" data-g="${g}" data-v="${esc(v)}" aria-pressed="false">${esc(v)} <b></b></button>`;
+  bar.innerHTML = `<div class="ar-row" role="group" aria-label="Kind">${kinds.map(k=> chip('k', k)).join('')}</div><div class="ar-row" role="group" aria-label="Area">${areas.map(a=> chip('a', a)).join('')}</div>
+    <div class="ar-row cd-bar"><input type="search" id="arQ" placeholder="Search actions…" aria-label="Search actions" autocomplete="off"><select id="arS" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="kind">By kind</option><option value="az">A to Z</option></select><button type="button" class="ar-chip" id="arClr">Clear</button><span class="ar-n" id="arN" role="status" aria-live="polite"></span></div>`;
+  const q = document.getElementById('arQ'), so = document.getElementById('arS'); q.value = S.q || ''; so.value = S.s || 'new';
+  const ok = (r, skip)=> (skip === 'k' || !S.k.length || S.k.includes(r.dataset.k)) && (skip === 'a' || !S.a.length || S.a.includes(r.dataset.a)) && (!S.q || r.dataset.hay.includes(S.q.toLowerCase()));
+  const cmp = {new: (x, y)=> y.dataset.d.localeCompare(x.dataset.d), old: (x, y)=> (x.dataset.d || '~').localeCompare(y.dataset.d || '~'),
+    kind: (x, y)=> KO.indexOf(x.dataset.k) - KO.indexOf(y.dataset.k) || y.dataset.d.localeCompare(x.dataset.d), az: (x, y)=> x.querySelector('.ar-t').textContent.localeCompare(y.querySelector('.ar-t').textContent)};
+  function apply(){
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+    let n = 0; rows.forEach(r=>{ const v = ok(r); r.hidden = !v; if(v) n++; });
+    [...rows].sort(cmp[S.s] || cmp.new).forEach(r=> list.appendChild(r));
+    bar.querySelectorAll('.ar-chip[data-g]').forEach(b=>{ const g = b.dataset.g, v = b.dataset.v; b.setAttribute('aria-pressed', S[g].includes(v));
+      b.querySelector('b').textContent = rows.filter(r=> ok(r, g) && r.dataset[g] === v).length; });
+    document.getElementById('arN').textContent = n + ' of ' + rows.length + (n ? '' : ' · nothing matches');
+  }
+  bar.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return;
+    if(b.id === 'arClr'){ S.k = []; S.a = []; S.q = ''; q.value = ''; } else if(b.dataset.g){ const l = S[b.dataset.g], i = l.indexOf(b.dataset.v); i < 0 ? l.push(b.dataset.v) : l.splice(i, 1); }
+    apply(); });
+  q.oninput = ()=>{ S.q = q.value.trim(); apply(); }; so.onchange = ()=>{ S.s = so.value; apply(); };
+  window.hubActReveal = id=>{ const r = document.getElementById(id); if(r && r.hidden){ S.k = []; S.a = []; S.q = ''; q.value = ''; apply(); } };
+  apply();
 })();

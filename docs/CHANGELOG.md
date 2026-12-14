@@ -1,3 +1,6 @@
+## 2026-12-14 Package HUBACT1 - hub Actions tab: one labelled list
+- The Actions tab is one list (`tools/hub/review_block.py`, `hub_app.js`): review items, open decisions (shown once; inside the review row that links them) and backlog lines, each a collapsible row with a Kind label (Ask, Decision, Running, Built, Live, Design, Explore, Backlog), an Area label, a date and its ids. Label chips with counts (OR within a kind, AND across), search, sort, state kept per viewer. A doc path in a row opens the hub's rendered doc. Test `tests/hubact1-2026-12-14.js`; `hubdec1` now checks the Decision rows.
+
 ## 2026-12-14 Package ARTAUDIT1 - art audit tool
 - `tools/art/audit.py`: one command for the pre-release art audit (qa.py measures, data checks, floor / map kind-fit hints, labelled contact sheets, a json + md report); the hub's Art tab has an Audit flags view (read-only); `docs/workflows/art.md` says how and when; first report in `docs/art-audit/` (331 flagged rows, 92 of 92 floors eye-level). Test `tests/artaudit1-2026-12-14.js`.
 
