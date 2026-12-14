@@ -3,11 +3,11 @@
 Brief: /home/claude/briefs/balroad1.md. Branch batch-1214 in /home/claude/b1214 (start HEAD fcbaaaa06). Push after each commit, no force.
 
 ## Items
-1. tests/trench "right: overwhelmed too often (37%)": find the card changes, fix within the rules. — open
+1. tests/trench: cause found (PRICE2 step 2's three re-fits, not CONSIST1); no eligibility / fit lever; decision BALROAD1-1 (right part trench Health). Test still fails. — DONE (owner call)
 2. canonical/unit-themes.json regenerate + tests/unit-themes*. — DONE 01:58 (node tools/unit_themes.js; unit-themes-2026-10-19 passes)
-3. PRO / BPRO rebake for the 35 re-keyed maps (consist1.offList), Maps 0-20 first. — open
-4. Road swaps for the worst Maps 0-20 fights. — open
-5. Road measure on GitHub before / after; card-matrix; smoke; CHANGELOG. — open
+3. PRO / BPRO / WPRO rebake: Maps 0-20 done (21 offList maps + mtg / mz PRO); 14 maps beyond 20 left. — DONE for 0-20
+4. Road swaps: 10 fights moved; 5 left to decision BALROAD1-2. — DONE
+5. Road before / after (balroad1-1 -> balroad1-4), card matrix 0 diffs, smoke 7/7, CHANGELOG. — DONE
 
 ## Steps (newest last)
 - 01:43 start; machine idle.
