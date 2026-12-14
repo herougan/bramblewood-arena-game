@@ -12,13 +12,16 @@
             "Done (21:55): docs/design/improve1-better-coders-2026-12-14.md, about 2 pages, 16 sources.",
             "Top 5: free Anthropic Academy courses (Claude Code in Action, Agent Skills, MCP); a browser MCP (Playwright or Chrome DevTools); skim awesome-claude-code, try 2 of its tools; Gemini daily for art drafts and a second look at diffs; ChatGPT free as a diff reviewer, Grok for lookups (15 min a day).",
             "\"4 horsemen of Claude\": no clear source found. Best guess: skills, subagents, hooks, MCP. Where did you hear it?",
-            "Free-tier limits are unstable (Gemini cut free images; ChatGPT and Grok publish no caps)."
+            "Free-tier limits are unstable (Gemini cut free images; ChatGPT and Grok publish no caps).",
+            "Deeper pass (22:25, docs/design/improve1b-agentic-open-source-2026-12-14.md): 8 open-source projects read. Biggest gap: we have no Claude Code hooks, so the hard rules rely on memory. Top picks: a guard hook, a syntax check after each JS edit, a skill-file check, a security-review skill, a fixed agent report format."
           ],
           "decisions": [
-            "IMPROVE1-1"
+            "IMPROVE1-1",
+            "IMPROVE1B-1"
           ],
           "docs": [
-            "docs/design/improve1-better-coders-2026-12-14.md"
+            "docs/design/improve1-better-coders-2026-12-14.md",
+            "docs/design/improve1b-agentic-open-source-2026-12-14.md"
           ]
         },
         {
