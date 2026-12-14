@@ -351,3 +351,5 @@ cd1TileHTML
 cd1TilePhase
 cd1MudSplat
 cd1TrapSnap
+# 2026-12-14 (package TILES1-FIELDS20): the tile fields' ring (manifest/tf20.js)
+tf20Ring

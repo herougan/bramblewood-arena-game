@@ -57925,13 +57925,19 @@ function tf20LogText(ev, nm){
   }
   return null;
 }
+// a flat ring spreading at a slot's foot in the field's colour (the Effects Lab plays it too)
+function tf20Ring(el, color, delay){
+  if(!el || !vfx7Draws()) return 0;
+  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.12, sp = vfx7Speed();
+    fx1206Node('fx1206-ring', x, y, [{transform:'scale(.3, .12)', opacity:0}, {transform:'scale(1, .38)', opacity:.9, offset:.25}, {transform:'scale(2.2, .8)', opacity:0}], 620/sp, (delay || 0)/sp).style.setProperty('--c', color); });
+  return 1;
+}
 // a ring on each slot a field covers (both sides), staggered left to right: water for the channels, leaves for the branches; mud splats
 function tf20Rings(ev, color, mud){
   if(!vfx7Draws()) return; const cols = ev.cols || [];
   cols.forEach((sl, i)=> [1, 2].forEach(pid=>{ const u = tiles1UnitAt(pid, sl), el = w2CellEl(pid, sl) || (u && boardCardEl(u.uid)); if(!el) return;
     if(mud){ if(!u) cd1MudSplat(el); return; } // a unit standing there splats with its own Wait (eqVfx)
-    vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.12, sp = vfx7Speed();
-      fx1206Node('fx1206-ring', x, y, [{transform:'scale(.3, .12)', opacity:0}, {transform:'scale(1, .38)', opacity:.9, offset:.25}, {transform:'scale(2.2, .8)', opacity:0}], 620/sp, (90*i + 40*(pid - 1))/sp).style.setProperty('--c', color); }); }));
+    tf20Ring(el, color, 90*i + 40*(pid - 1)); }));
 }
 function tf20Vfx(ev){
   if(!ev || ev.type !== 'fieldTick' || !TF20_FIELDS.has(ev.field) || !matchState) return; const m = matchState, F = window.SkillFX, bf = document.getElementById('battlefieldEl');

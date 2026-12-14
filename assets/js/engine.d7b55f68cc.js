@@ -744,7 +744,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const occ = occupiedSlots(pl);
     if(defId && ((CARD_DEFS[defId] || {}).effects || {}).huge) return legalSlots(pl).filter(sl=> hugeRoom(pl, sl - 1, occ) || hugeRoom(pl, sl + 1, occ));
     const own = new Set(); allBoardCards(pl).forEach(c=>{ if(c.hp>0 && !c.cageOf) unitSlots(c).forEach(sl=> own.add(sl)); });
-    if(own.size===0) return (occ.has(0) ? [-1, 1].filter(n=> !occ.has(n)) : [0]).filter(sl=> !eqRubbleBlocks(pl, sl) && inSlotCols(sl));
+    if(own.size===0){ const free = sl=> !occ.has(sl) && !eqRubbleBlocks(pl, sl) && inSlotCols(sl);
+      const c0 = (occ.has(0) ? [-1, 1].filter(n=> !occ.has(n)) : [0]).filter(sl=> !eqRubbleBlocks(pl, sl) && inSlotCols(sl));
+      for(let d = 1; !c0.length && d <= 6; d++) [-d, d].forEach(sl=>{ if(free(sl)) c0.push(sl); });
+      return c0; }
     const out = new Set();
     own.forEach(sl=>{ [sl-1, sl+1].forEach(n=>{ if(!occ.has(n)) out.add(n); }); });
     if(!occ.has(0)) out.add(0);
@@ -1481,23 +1484,17 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     } else if(getTide() === 'ebb' && recordEvents && events) events.push({type:'tide', tide:'ebb', round});
     en20DryWeather(players, sideOf, events);
     en20TideWater(players, sideOf, events);
+    fieldTilesTick(players, round, sideOf, stats, events, fPause);
     { const stV = statusSnap(players); volcanoTick(players, round, sideOf, stats, events, fPause); pushStatusEnds(stV, players, sideOf, events); }
     if(rules.swampFever && round > 1 && !fPause) swampFeverTick(players, sideOf, events);
     if(rules.bossGimmick && round > 1) bossGimmickTick(players, round, sideOf, stats, events);
     if(round > 1){ proliferateTick(players, sideOf, events); miasmaTick(players, sideOf, events); }
     if(round > 1 && !fPause) fieldEffects2Tick(players, round, sideOf, stats, events);
+    if(rules.desertChill && round > 1 && !fPause && getPhase() === 'night') frostTick(players, sideOf, stats, events, 'desertChill');
     if(!field) return;
     const f = field.id;
     if(f === 'frozen'){
-      const fc = Math.max(1, Number(rules.frostCount)||1, Number(rules.frostWait)||1), immune = new Set(rules.frostResist||[]);
-      let iced = false;
-      [1,2].forEach(pid=>{ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbsPast(c, sideOf(pid), f, events)) return false;   if(pid === 2 && immune.size && txIsAny(d, immune)) return false;   return true; });
-        for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!eng36Lands(c, 'freeze')) continue;   c.frozen = (c.frozen||0) + 1;
-          const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
-          if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
-          const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
-          if(fb > 0){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1;   if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); } } });
-      if(iced) removeDeadCards(players, sideOf, {}, stats, events);
+      frostTick(players, sideOf, stats, events, f);
     } else if(f === 'heatwave' && scorchingOn()){
       const L = Math.max(1, Math.min(3, Number(rules.heatLevel)||1));
       [1,2].forEach(pid=>{ const cards = allLive(players[pid]).filter(c=> resistFactor(c.defId, 'heat') >= 1 && !climbsPast(c, sideOf(pid), f, events));
@@ -1570,6 +1567,38 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const keys = [...new Set([...Object.keys(cols[1]), ...Object.keys(cols[2])].map(Number))].sort((x, y)=> x - y);
     return keys.length ? {cols, col: keys[Math.floor(rnd()*keys.length)]} : null; }
   function fieldUnits(pl){ return liveUnits(pl).filter(c=> !relictOf(c)); }
+  function frostTick(players, sideOf, stats, events, f){
+      const fc = Math.max(1, Number(rules.frostCount)||1, Number(rules.frostWait)||1), immune = new Set(rules.frostResist||[]);
+      let iced = false;
+      [1,2].forEach(pid=>{ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbsPast(c, sideOf(pid), f, events)) return false;   if(pid === 2 && immune.size && txIsAny(d, immune)) return false;   return true; });
+        for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!eng36Lands(c, 'freeze')) continue;   c.frozen = (c.frozen||0) + 1;
+          const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
+          if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
+          const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
+          if(fb > 0){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1;   if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); } } });
+      if(iced) removeDeadCards(players, sideOf, {}, stats, events);
+  }
+  const F20_DEF = {cols:2, span:2, odds:25, stalactite:2, timber:4};
+  const f20Cols = {};
+  function f20N(v){ return Math.max(1, Math.min(2 * F20_DEF.span + 1, Math.round(fxN(v, F20_DEF.cols)) || F20_DEF.cols)); }
+  function f20ColsOf(key){ if(f20Cols[key]) return f20Cols[key]; const pool = [], out = [];
+    for(let s = -F20_DEF.span; s <= F20_DEF.span; s++) if(inSlotCols(s)) pool.push(s);
+    for(let k = 0, n = f20N(rules[key]); k < n && pool.length; k++) out.push(pool.splice(Math.floor(rnd()*pool.length), 1)[0]);
+    return (f20Cols[key] = out.sort((a, b)=> a - b)); }
+  function f20Lay(players, sideOf, stats, events, field, kind, cols, rounds){
+    let grant = false, died = false;
+    cols.forEach(slot=> [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl || !layTile(pid, slot, kind, null, null, sideOf, events, {by:pid, rounds, field})) return;
+      const c = allLive(pl).find(x=> x.slot === slot && !x.cageOf); if(!c) return; if((TILE_KINDS[kind] || {}).grant) grant = true;
+      floorTrigs(players, sideOf, pid, floorAt(pid, slot), c, 'onEnterSlot', stats, events); if(!(c.hp > 0)) died = true; }));
+    if(died) removeDeadCards(players, sideOf, {}, stats, events);
+    if(grant){ try{ syncPhaseStats(players, sideOf, events); }catch(e){} } }
+  function fieldTilesTick(players, round, sideOf, stats, events, paused){
+    if(!slotMode) return;
+    const lay = (key, kind, rounds)=>{ const cols = f20ColsOf(key); if(!cols.length) return; if(recordEvents && events) events.push({type:'fieldTick', field:key, round, kind, cols:cols.slice()}); f20Lay(players, sideOf, stats, events, key, kind, cols, rounds); };
+    if(round === 1 && rules.gatorChannels) lay('gatorChannels', 'deepWater', null);
+    if(round === 1 && rules.highBranches) lay('highBranches', 'highGround', null);
+    if(rules.mudFlats && !paused && getTide() === 'ebb') lay('mudFlats', 'mud', 1);
+  }
   function fieldEffects2Tick(players, round, sideOf, stats, events){
     const ev = o=>{ if(recordEvents && events) events.push(o); };
     let hurt = false;
@@ -1602,6 +1631,21 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'icefall', events) || victims.some(v=> v[1] === c)  ) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'icefall', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'cold', 'icefallHit')); } }
+    const f20Unit = (cb, pid)=>{ const en = cb.cols[pid] && cb.cols[pid][cb.col]; return en && en.kind === 'card' && en.card && en.card.hp > 0 && !en.card.cageOf ? en.card : null; };
+    const f20Rubble = (pid, col, key)=>{ if(players[pid]) layTile(pid, col, 'rubble', null, null, sideOf, events, {by:pid, rounds:EQ_DEF.hazardRounds, field:key}); };
+    if(rules.stalactites && rnd() < Math.min(100, fxN(rules.stalactites, F20_DEF.odds)) / 100){ const cb = columnBurst(players);
+      const sides = cb ? [1,2].filter(pid=> f20Unit(cb, pid)) : [];
+      if(sides.length){ const pid = sides.length > 1 ? sides[Math.floor(rnd()*sides.length)] : sides[0], c = f20Unit(cb, pid);
+        const clear = effectsOf(c).flying || climbsPast(c, sideOf(pid), 'stalactites', events);
+        ev({type:'fieldTick', field:'stalactites', round, amount:F20_DEF.stalactite, side:sideOf(pid), col:cb.col, uid:c.uid, defId:c.defId, clear: clear || undefined});
+        if(!clear) hit(pid, c, F20_DEF.stalactite, 'physical', 'stalactiteHit', {col:cb.col});
+        f20Rubble(pid, cb.col, 'stalactites'); } }
+    if(rules.timberfall && rnd() < Math.min(100, fxN(rules.timberfall, F20_DEF.odds)) / 100){ const cb = columnBurst(players);
+      if(cb){ const victims = [];
+        [1,2].forEach(pid=>{ const c = f20Unit(cb, pid); if(c && !effectsOf(c).flying && !climbsPast(c, sideOf(pid), 'timberfall', events)) victims.push([pid, c]); });
+        ev({type:'fieldTick', field:'timberfall', round, amount:F20_DEF.timber, col:cb.col, uids:victims.map(v=> v[1].uid)});
+        victims.forEach(([pid, c])=> hit(pid, c, F20_DEF.timber, 'physical', 'timberfallHit', {col:cb.col}));
+        [1,2].forEach(pid=> f20Rubble(pid, cb.col, 'timberfall')); } }
     if(rules.crushingDepths){ const n = crushingN(); ev({type:'fieldTick', field:'crushingDepths', round, amount:n});
       [1,2].forEach(pid=> fieldUnits(players[pid]).forEach(c=>{ const tide = isTide(c), both = tide && resistFactor(c.defId, 'water') < 1;
         const d = tide ? n / 2 : n;
@@ -4213,9 +4257,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let rounds = o.rounds === null || (once && o.rounds === undefined) ? null : Math.max(1, Math.round(eqN(o.rounds, EQ_DEF.hazardRounds)) || 1);
     if(old && old.kind === kind){ n = Math.max(old.n, n); rounds = old.rounds == null || rounds == null ? null : Math.max(old.rounds, rounds); }
     const f = floors[k] = {kind, n, rounds, by, defId: o.defId || (src ? src.defId : null)};
-    if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true;
+    if(o.triggers) f.triggers = o.triggers; f.flyers = o.flyers != null ? !!o.flyers : !!row.flyers; if(once) f.once = true; if(o.hidden) f.hidden = true; if(o.field) f.field = o.field;
     if(recordEvents && events) events.push(once ? {type:'hazardSet', kind, n, pid, slot, side:sideOf(pid), bySide:sideOf(by), srcUid: src ? src.uid : null, srcDefId: src ? src.defId : null, hidden: f.hidden || undefined}
-      : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined});
+      : {type:'floorSet', kind, n, rounds, side:sideOf(by), targetSide:sideOf(pid), pid, slot, defId:f.defId, srcUid: src ? src.uid : undefined, hidden: f.hidden || undefined, field: o.field || undefined  });
     return true;
   }
   function tileUnder(pid, c){ if(!slotMode || !c || !Number.isInteger(c.slot)) return null; const f = floorAt(pid, c.slot); return f && !floorImmune(c, f) ? f : null; }
@@ -4337,7 +4381,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(c){ floorTrigs(players, sideOf, pid, f, c, 'onRoundStart', stats, events); hurt = hurt || !(c.hp > 0); }
       if(f.rounds == null) return;
       f.rounds -= 1;
-      if(f.rounds <= 0){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot}); } });
+      if(f.rounds <= 0){ delete floors[k]; if(recordEvents && events) events.push({type:'floorEnd', kind:f.kind, side:sideOf(pid), pid, slot, field: f.field || undefined  }); } });
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events);
   }
   function hazardTargets(players, pid, defId){
@@ -4872,7 +4916,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function fieldPaused(){ return fieldBreakUntil >= 0 && turnNo <= fieldBreakUntil; }
   function fieldBreak(sideOf, pid, card, n, events){ fieldBreakUntil = Math.max(fieldBreakUntil, turnNo + n);
     if(recordEvents && events) events.push({type:'fieldBreak', side:sideOf(pid), defId:card.defId, uid:card.uid, rounds:n, until:fieldBreakUntil}); }
-  function fieldHazardRules(){ return ['swampFever', 'tideSpout', 'leylines2', 'leylines3', 'sulphurFumes', 'ashRain', 'arrowSlits', 'landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'awash', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars'  , 'wildfire'  , 'quicksand'  , 'funkySpores', 'icefall'  ].filter(k=> rules[k]).concat(volcanoOn() || rules.eruption ? ['volcano'] : []); }
+  function fieldHazardRules(){ return ['swampFever', 'tideSpout', 'leylines2', 'leylines3', 'sulphurFumes', 'ashRain', 'arrowSlits', 'landslide', 'crushingDepths', 'hail', 'glassStorm', 'lavaSpout', 'consternation', 'awash', 'mirage', 'haunted', 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars'  , 'wildfire'  , 'quicksand'  , 'stalactites', 'timberfall', 'mudFlats', 'desertChill'  , 'funkySpores', 'icefall'  ].filter(k=> rules[k]).concat(volcanoOn() || rules.eruption ? ['volcano'] : []); }
   const giTrigMemo = new WeakMap();
   function trigsOf(def){
     const e = def && def.effects; if(!e) return []; const base = Array.isArray(e.triggers) ? e.triggers : [];
@@ -6552,6 +6596,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const across = sl=> aiFront(foe, sl);
     const prayN = prayerNOf({defId});
     if(prayN > 0 && !aiSmartest()){ const safe = legal.filter(sl=>{ const f = across(sl); return !f || !aiCanSwing(f) || (f.atk || 0) < hp; }); if(safe.length) legal = safe; }
+    { const bad = sl=>{ const f = floorAt(aiId, sl); if(!f || !f.field || (d.effects || {}).flying) return false; return f.kind === 'mud' || (f.kind === 'deepWater' && !isTideDef(d)); };
+      const dry = legal.filter(sl=> !bad(sl)); if(dry.length && dry.length < legal.length) legal = dry; }
     const open = legal.filter(sl=> !across(sl));
     if(foe.hq && open.length){
       const already = allLive(ai).filter(c=> !(c.wait > 0) && !c.stunned && !across(c.slot)).reduce((t, c)=> t + Math.max(0, c.atk || 0), 0);
@@ -14643,12 +14689,14 @@ M.chargeRelease = function(el, o){
   return done(1100);
 };
 css('rocks', `.fxa-rock{width:22px; height:18px; border-radius:42% 58% 46% 54% / 52% 44% 56% 48%; background:radial-gradient(circle at 35% 30%, #b9ad9a, #7a6e5d 55%, #4b4236); box-shadow:inset -3px -3px 0 rgba(0,0,0,.25), 0 3px 4px rgba(0,0,0,.4);}
-.fxa-rock.fxa-ice{width:14px; height:24px; border-radius:20% 20% 50% 50% / 15% 15% 85% 85%; background:linear-gradient(160deg, #ffffff, #bfe6ff 45%, #5fa8e0); box-shadow:inset -2px -2px 0 rgba(40,90,150,.3), 0 0 6px rgba(190,230,255,.7);}`);  
+.fxa-rock.fxa-ice{width:14px; height:24px; border-radius:20% 20% 50% 50% / 15% 15% 85% 85%; background:linear-gradient(160deg, #ffffff, #bfe6ff 45%, #5fa8e0); box-shadow:inset -2px -2px 0 rgba(40,90,150,.3), 0 0 6px rgba(190,230,255,.7);}
+.fxa-rock.fxa-spire{width:12px; height:26px; border-radius:30% 30% 50% 50% / 12% 12% 88% 88%; background:linear-gradient(160deg, #d8d0c2, #9a8f7e 50%, #5e554a);}
+.fxa-rock.fxa-log{width:38px; height:12px; border-radius:6px; background:linear-gradient(#b07a45, #7a4d26 60%, #4f3015); box-shadow:inset -3px 0 0 #d9a86e, 0 3px 4px rgba(0,0,0,.35);}`);  
 M.landslide = function(cards, o){
   o = o || {}; const g = G(); const list = (cards || []).filter(Boolean); if(!g || !list.length) return done(0);
   const host = o.host ? o.host.getBoundingClientRect() : {top:Math.min(...list.map(e=> e.getBoundingClientRect().top)) - 120};
   list.slice(0, 6).forEach((el, i)=>{ const c = centre(tileOf(el));
-    for(let k = 0; k < 2; k++){ const r = P(o.ice ? 'fxa-rock fxa-ice' : 'fxa-rock', '', c.x + rnd(-c.w*.3, c.w*.3), host.top - 20, {scale:rnd(.8, 1.4), rotation:rnd(0, 180)}), ty = c.r.top + c.h*rnd(.3, .6), dx = rnd(-30, 30);
+    for(let k = 0; k < 2; k++){ const r = P(o.ice ? 'fxa-rock fxa-ice' : o.spire ? 'fxa-rock fxa-spire' : o.log ? 'fxa-rock fxa-log' : 'fxa-rock', '', c.x + rnd(-c.w*.3, c.w*.3), host.top - 20, {scale:rnd(.8, 1.4), rotation:rnd(0, 180)}), ty = c.r.top + c.h*rnd(.3, .6), dx = rnd(-30, 30);
       g.timeline({delay:i*.09 + k*.12, onComplete:()=> kill(r)}).to(r, {y:ty, rotation:'+=240', duration:.38, ease:'power2.in'})
         .add(()=>{ dust(r._gsap ? +g.getProperty(r, 'x') : c.x, ty, 60, 3); if(!k) nudge(el, [{y:0}, {y:7, o:.2}, {y:0}], 260); })
         .to(r, {y:`+=${-28}`, x:`+=${dx}`, duration:.16, ease:'power1.out'}).to(r, {y:`+=${60}`, x:`+=${dx}`, opacity:0, rotation:'+=120', duration:.3, ease:'power1.in'}); } });
@@ -27536,7 +27584,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c2f0557ec0", "es": "assets/lang/es.js?v=6d93404ded", "fr": "assets/lang/fr.js?v=8f2e0bdb7a", "id": "assets/lang/id.js?v=0132952bb1", "it": "assets/lang/it.js?v=883118edbd", "ja": "assets/lang/ja.js?v=51d94b1ae5", "ko": "assets/lang/ko.js?v=8ecd05de42", "pt": "assets/lang/pt.js?v=dfdbc61211", "ta": "assets/lang/ta.js?v=92849860f4", "tl": "assets/lang/tl.js?v=fe2f3928d5", "zh-Hans": "assets/lang/zh-Hans.js?v=7a6723e80a", "zh-Hant": "assets/lang/zh-Hant.js?v=67445798a7"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5b99bdc41f", "es": "assets/lang/es.js?v=e40e57c302", "fr": "assets/lang/fr.js?v=a652d8e63c", "id": "assets/lang/id.js?v=3255f34a4e", "it": "assets/lang/it.js?v=f9717c14fc", "ja": "assets/lang/ja.js?v=31db45884f", "ko": "assets/lang/ko.js?v=04abc992f7", "pt": "assets/lang/pt.js?v=6972401e1f", "ta": "assets/lang/ta.js?v=37b6cafab5", "tl": "assets/lang/tl.js?v=b0aea95a20", "zh-Hans": "assets/lang/zh-Hans.js?v=1718b5f3e3", "zh-Hant": "assets/lang/zh-Hant.js?v=30c33dcb77"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31795,7 +31843,6 @@ const TEXT =  {
   "ui.b3-thin-ice": "Thin Ice",
   "ui.b3-geyser": "Geyser",
   "ui.b3-geyser-text": "From round 2, a geyser scalds a random column: 1 fire damage to the units there, both sides.",
-  "ui.b3-cave-in": "Cave-in",
   "ui.b3-waterfall-spray": "Waterfall Spray",
   "ui.b3-burrow-dust": "Burrow Dust",
   "ui.b3-flooded-forest": "Flooded Forest",
@@ -32047,7 +32094,43 @@ const TEXT =  {
   "ui.tiles1-log-trap-sprung": "🪤 Snap! {unit} steps into a trap ({dmg}).",
   "ui.tiles1-log-scorch-sprung": "🔥 {unit} steps onto hot coal ({dmg}).",
   "ui.tiles1-act-lay": "Lay Tile",
-  "ui.tiles1-act-lay-desc": "Lays a tile with number N on the enemy slot facing it, or on its own slot."
+  "ui.tiles1-act-lay-desc": "Lays a tile with number N on the enemy slot facing it, or on its own slot.",
+  "ui.tf20-gator-name": "Gator Channels",
+  "ui.tf20-gator-short": "{n} slots a side: Deep Water",
+  "ui.tf20-gator": "{n} slots on each side are Deep Water all fight: a unit there is Wet and takes 1 water a round, unless it has Tide or flies.",
+  "ui.tf20-gator-codex": "The same columns on both sides, picked as the fight starts.",
+  "ui.tf20-stalactites-name": "Stalactites",
+  "ui.tf20-stalactites-short": "A stalactite may fall ({n}%)",
+  "ui.tf20-stalactites": "From round 2, {n}% chance a round: a stalactite falls on a unit for 2 (not Flying units), and its slot turns to Rubble.",
+  "ui.tf20-rubble-codex": "Rubble lasts 3 rounds: that side can't play a card into the slot; a unit already there stays.",
+  "ui.tf20-timberfall-name": "Timberfall",
+  "ui.tf20-timberfall-short": "A redwood may fall ({n}%)",
+  "ui.tf20-timberfall": "From round 2, {n}% chance a round: a redwood falls along a column, 4 to the units there on both sides (not Flying units), and both slots turn to Rubble.",
+  "ui.tf20-mudflats-name": "Mud Flats",
+  "ui.tf20-mudflats-short": "At Ebb, {n} slots a side: Mud",
+  "ui.tf20-mudflats": "The Tide comes and goes. At each Ebb, {n} slots on each side turn to Mud for the round: a unit there waits 1 more round and loses Swift and Pounce.",
+  "ui.tf20-mudflats-codex": "The same columns each Ebb, on both sides. A unit standing there when the mud comes sinks in too.",
+  "ui.tf20-branches-name": "High Branches",
+  "ui.tf20-branches-short": "{n} slots a side: High Ground",
+  "ui.tf20-branches": "{n} slots on each side are High Ground all fight: shots from there deal 1 more, and units there never miss in fog.",
+  "ui.tf20-chill-name": "Desert Chill",
+  "ui.tf20-chill-short": "Frigid by night",
+  "ui.tf20-chill": "By night, the desert freezes: each round one random unit a side gets a freeze counter (+1 on its clock). Units that resist cold are spared.",
+  "ui.tf20-chill-codex": "By day it rests. Units weak to cold also take 1.",
+  "ui.tf20-grade-2": "{name} II",
+  "ui.tf20-grade-3": "{name} III",
+  "ui.tf20-tall-grass": "Stealth units attack first. Pounce deals double damage.",
+  "ui.tf20-tall-grass-short": "Stealth first; Pounce ×2",
+  "ui.tf20-tall-grass-codex": "Backstab hits deal double damage too.",
+  "ui.tf20-log-gator": "🐊 Gator Channels: Deep Water on {n} slots a side.",
+  "ui.tf20-log-branches": "🌳 High Branches: High Ground on {n} slots a side.",
+  "ui.tf20-log-mud": "🟫 The Ebb bares the mud: Mud on {n} slots a side.",
+  "ui.tf20-log-stalactite": "🪨 A stalactite falls on {name}; the slot turns to Rubble.",
+  "ui.tf20-log-stalactite-clear": "🪨 A stalactite falls; {name} flies clear. The slot turns to Rubble.",
+  "ui.tf20-log-stalactite-hit": "🪨 {name} takes {n} from the stalactite.",
+  "ui.tf20-log-timber": "🌲 Timber! A redwood falls along a column; both slots turn to Rubble.",
+  "ui.tf20-log-timber-hit": "🌲 {name} takes {n} from the falling redwood.",
+  "ui.tf20-log-chill": "🥶 The desert night bites: {name} gets a freeze counter."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
