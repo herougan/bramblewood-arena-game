@@ -11,6 +11,44 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 ## How this file is arranged
 Open items sit under the roadmap milestones below (owner 12-06 11:43: "split hte action items by Roadmap milestone"). The dated sections further down keep the owner's messages word for word and the finished items.
 
+## 📌 Owner asks 12-14 15:09: suggestions on how to improve
+- [ ] Owner 12-14 15:09 (verbatim): "Now include the following work as action items: Suggestions on how to improve; 1. First and foremost, and reiterated time and time again, recommend online programmes, mcp, github projects, the \"4 horsemen of claude\", etc, to be better coders, then find ways to freely utilise my gemini & codex and maybe even grok (free version only) everyday, to maximise token usage. 2. Second, find ways to improve ourselves (a) improve the way you store memory, what's most important? What can be 'dumb' automated? (b) What kind of semi-agentic workflow can we get? With all those architecture diagrams 3. Each page of the app. (Each page is its own action item) - generate at least 10 different examples, using 4. Skill to create diagrams of our microservices and architecture and surfaces, and API gateway diagrams. And even use case diagrams of admin vs user. 5. Conquest Map format (+looking in the future, when Map 100+ unlocks, will there be an animation transforming the straight line/zig-zag down map to a world map with the nodes moving to their new locations and the string becoming very natural, Map Icons, Map art, Village art, Village icons, Battlefield art, battlefield background art (the art around the battlefield in the centre) 6. (Minor ones: a new easter egg card representing the game \"Peak\" - maybe bingbong) 7. Music suggestions - using what you have learned by investigating open source tools outside, and showing me examples of each map's song etc. 8. PVP system, ranking system etc 9. Currency flow system"
+- [ ] IMPROVE-1 Better coders: recommend online programmes, MCP servers, GitHub projects, the "4 horsemen of Claude" and the like (owner: "first and foremost, and reiterated time and time again"); then ways to use his Gemini, Codex and Grok (free tier only) every day to maximise token use (browser routes in his signed-in Chrome; no keys typed, nothing bought).
+- [ ] IMPROVE-2a Memory: how Claude stores project memory today (CLAUDE.md, action-items, decisions.json, logs, the Project), what matters most, and what can be "dumb" automated (generated summaries, check-in scripts, stale-doc checks).
+- [ ] IMPROVE-2b A semi-agentic workflow: what we can get (scheduled check-ins, auto-resume from logs, queues, review gates), drawn as architecture diagrams.
+- [ ] IMPROVE-3 Each page of the app gets at least 10 different design examples (the owner's sentence ends at "using": Claude Design canvases assumed; ask which tool if he meant another). One item per page:
+  - [ ] PAGE10 Home (renderHome): 10+ design examples.
+  - [ ] PAGE10 Conquest map (Play) (renderConquestSubTab): 10+ design examples.
+  - [ ] PAGE10 Battle board (the battle screen): 10+ design examples.
+  - [ ] PAGE10 Deck editor (renderDeckSection): 10+ design examples.
+  - [ ] PAGE10 Codex: cards (renderCodex): 10+ design examples.
+  - [ ] PAGE10 Codex: skills (renderSkillBook): 10+ design examples.
+  - [ ] PAGE10 Codex: brambles (bramblesTabHTML): 10+ design examples.
+  - [ ] PAGE10 Codex: maps (mapCodexHTML): 10+ design examples.
+  - [ ] PAGE10 Codex: reference / Hall of Fame (referenceHTML, hallOfFameTabHTML): 10+ design examples.
+  - [ ] PAGE10 Shop and packs (renderShop): 10+ design examples.
+  - [ ] PAGE10 Nest (renderNest): 10+ design examples.
+  - [ ] PAGE10 Promotion / Forge (renderPromotionPage): 10+ design examples.
+  - [ ] PAGE10 Flea Market (renderFleaMarket): 10+ design examples.
+  - [ ] PAGE10 Inventory (renderInventory): 10+ design examples.
+  - [ ] PAGE10 Profile (renderProfile): 10+ design examples.
+  - [ ] PAGE10 Ranking (renderRanking): 10+ design examples.
+  - [ ] PAGE10 Achievements (renderAchievementsPage): 10+ design examples.
+  - [ ] PAGE10 Trail (renderTrailPage): 10+ design examples.
+  - [ ] PAGE10 Stomp (renderStomp): 10+ design examples.
+  - [ ] PAGE10 Wild Paths (renderWildpaths): 10+ design examples.
+  - [ ] PAGE10 Guild (renderGuild): 10+ design examples.
+  - [ ] PAGE10 Friends (renderFriends): 10+ design examples.
+  - [ ] PAGE10 Dungeons, Arena, Practice, Raid, Autobattle, Sandbox (Play sub-tabs) (renderPlay sub-tabs): 10+ design examples.
+  - [ ] PAGE10 Village (new, Step 8) (not built): 10+ design examples.
+  - [ ] PAGE10 Admin (renderAdmin): 10+ design examples.
+- [ ] IMPROVE-4 A diagram skill: our services and architecture, the surfaces (game, hub, Supabase, Vercel, GitHub Actions, Claude agents), an API-gateway view, and use-case diagrams of admin vs player.
+- [ ] IMPROVE-5 Conquest map format, and the future Map 100+ moment: the zig-zag map animates into a world map, nodes glide to their places and the string relaxes into natural paths. Also map icons, map art, village art, village icons, battlefield art and the battlefield surround (the art around the central board).
+- [ ] IMPROVE-6 (minor) An easter-egg card for the game "Peak", maybe Bing Bong (an original nod, not a copy of its art or character design).
+- [ ] IMPROVE-7 Music suggestions from the open-source tools found earlier, with an example song for each map.
+- [ ] IMPROVE-8 PvP and ranking systems.
+- [ ] IMPROVE-9 The currency flow system (sources, sinks, conversions; brings the 12-06 parked economy items back for this).
+
 ## 🎨 Design now: skills, biomes, creatures, cards (the current step)
 - [x] Owner 12-11 22:31: "1. Add madhatter pillar, shield bug." -> two new cards on redesign-1210 (read as the Mad Hatterpillar, Uraba lugens, the caterpillar that stacks its old head capsules as a hat, and the Shield Bug, Pentatomidae; parent bugs guard their eggs and young). CARDNEW2 done (redesign-1210 b33455eab, 6c266570d): Mad Hatterpillar (common, cost 1, 3/11 Helmet -> 4/16 Helmet + Molting; Map 36 Jungle River, since Helmet premieres on Map 30; power 42%) and Green Shield Bug (common, cost 1, 3/7 Shield 2 -> 4/10 Shield 4 + Guardian; Map 9 The Briar Glade; power 41%; the Hawthorn Shieldbug already exists on Map 8). No art yet. Owner calls: Hatterpillar early with Molting + Swarm instead of Helmet? Did he mean the existing Hawthorn Shieldbug?
 - [ ] Owner 12-11 22:48: "add a carrion fly w/ bloom (when things die, that are not themselves*. The bloomed unit doesn't have bloom!)" -> asked (23:26 answers): "Wait I thought Bloom means to summon a copy?" (right: the game's Bloom is bloomCopy, a +1/+1 copy; the heal Bloom is a retired name; Claude's question quoted the wrong one) and "Give it to the Carrion Fly". CARDNEW3 (stopped by the owner 12-12 ~00:30, after 6 commits on redesign-1210 up to d1ea0357c: rule, card, card matrix, CHANGELOG, decision CARDNEW3-1; kept, not reverted, until he says): a new Bloom condition 'death' (another unit died since its last bloom), carrion-fly-swarm gains Bloom {death}, re-fit, Map 11 road re-measured.
