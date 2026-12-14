@@ -194,9 +194,10 @@ In `bramblewood-fx-v.js` (`CUES`, from `SoundKit.prim`); `candleCatch` and `rite
 - **Field beds** (Ambience `LAYERS`): `wind` (Frozen, Freezing, Icefall), `embers` (Heatwave, Wildfire, Scorched, Immolation), `insects` (Swamp Fever), `surf` (high tide).
 - Listen: `docs/audio/sfx1207-sampler.wav` (`node tools/audio/sfx_sampler.js`).
 
-## CD1 cue (2026-12-14, package CD1)
+## CD1 cues (2026-12-14, package CD1)
 In `SoundKit` (`arena_app.js`), from `tone()` / `fnoise()` / `sweep()`.
 
 | Cue | Trigger | Sound | Length |
 |---|---|---|---|
 | `finalBlow` | the castle blow that fells a bramble and ends the fight, as its slow motion starts (`cd1Finale`) | a 72 to 30 Hz sub boom with a low thud, a falling airy sweep (time stretching), a held 1.76 kHz ring and a fainter one above | 1.1 s |
+| `mudSplat` | a unit wades into Mud (its Wait on entering; `eqVfx`, with `cd1MudSplat`) | a low-passed wet squelch, a 180 to 70 Hz plop, a band-passed crackly drip, a small knock | 0.16 s |

@@ -1,10 +1,12 @@
-## 2026-12-14 Package CD1 (creative director, first pass): big blows land with weight
+## 2026-12-14 Package CD1 (creative director, first pass): big blows land with weight, boss entrances, living tiles
 - **A big blow feels big:** a unit hit of 6+ (or any kill) freezes the fight for 60-90 ms, flashes the target white for a frame, kicks the board toward the blow (scaled to the damage) and slams its number in bigger (a kill the biggest).
 - **The blow that ends the fight plays in slow motion:** the castle hit that fells a bramble freezes, then plays at half speed for 0.6 s under a vignette, letterbox bars and a small push-in, with its own `finalBlow` sound; the castle's fall and Victory / Defeat start after it, at full speed.
 - **Boss entrances:** the boss's name sweeps across in its map's colours (Storm Reef teal, Tar Pits olive, Cenote green, Sundered Peak ember...), slams down with the ground's tremor and is gone in 1.4 s; any tap clears it at once.
+- **The tiles are alive:** Deep Water ripples at a unit's feet, Hot Coal throws embers, Confusion Spores puff, High Ground lifts, Camouflage's leaves sway, the Stage throws a spotlight; Mud splats as a unit wades in (with its own squelch) and a Trap's jaws snap shut as it springs.
 - **Detail:** a hit's board shake now lands with the blow (it fired at the wind-up, before an archer had even loosed).
+- **Detail:** Hot Coal's slot no longer runs a brightness filter loop (a per-card filter the effects guardrails ban); its embers are its life now.
 - Off in reduced motion, Effects style Minimal and at any speed above 1x (hit-stop's gate was above 1.5x); the flash, kick and vignette at Effects Medium+. Looks only: no rule, engine, CPU or event-order change.
-- Code `CD1_HIT` and `CD1_BOSS` blocks (`arena_app.js`), CSS `.cd1-*` / `.df-slam` / `.boss-title.cd1-bt`, Lab `manifest/cd1.js`, catalogue, cue sheet. Test `tests/cd1-2026-12-14.js`. Log `docs/design/cd1-log-2026-12-14.md`.
+- Code `CD1_HIT`, `CD1_BOSS`, `CD1_TILES` blocks (`arena_app.js`), CSS `.cd1-*` / `.df-slam` / `.boss-title.cd1-bt`, cues `finalBlow`, `mudSplat`, Lab `manifest/cd1.js` (fun-cd1-*), catalogue, cue sheet. Test `tests/cd1-2026-12-14.js`. Log `docs/design/cd1-log-2026-12-14.md`.
 
 ## 2026-12-14 Package BALROAD1 (balance after the release: road swaps, PRO / BPRO / WPRO rebake, trench, unit themes)
 - Branch `batch-1214`. Log `docs/design/balroad1-log-2026-12-14.md`; road `docs/balance/skirmish-pass-balroad1-1.jsonl` (before) -> `-4.jsonl` (after); swaps `docs/balance/balroad1-final-fixes*.jsonl`.

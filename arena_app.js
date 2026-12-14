@@ -6619,6 +6619,9 @@ const SoundKit = (()=>{
       fnoise(0.9, 0.04, {type:'bandpass', freq:2400, freqEnd:500, q:0.8, attack:0.06, delay:0.05}); sweep(880, 330, 0.85, 'triangle', 0.022, 0.06);
       tone(1760, 1.0, 'sine', 0.016, 0.09); tone(2637, 0.7, 'sine', 0.008, 0.12);
     },
+    // 2026-12-14 (package CD1): a unit wades into Mud: a wet squelch, a low plop, a little drip
+    mudSplat(){ fnoise(0.16, 0.12, {type:'lowpass', freq:700, freqEnd:180, attack:0.004}); sweep(180, 70, 0.14, 'sine', 0.1, 0.01);
+      fnoise(0.08, 0.05, {type:'bandpass', freq:1600, freqEnd:900, q:1.4, attack:0.002, delay:0.05, crackle:0.05}); tone(320, 0.05, 'triangle', 0.03, 0.09); },
     // Castle falls: a long rumble with stones settling.
     castleCollapse(){
       fnoise(1.4, 0.16, {type:'lowpass', freq:220, freqEnd:70, q:0.8, attack:0.05});
@@ -43982,6 +43985,7 @@ function renderBoard(opts){
   if(needEnemy || needMine){ if(needEnemy) pl2SeatHpBars(rowEnemy); if(needMine) pl2SeatHpBars(rowMine); } // PL2 (2026-10-25): a flyer's Health bar rides in its .fly-body
   if(needEnemy) vis3CentrePips(rowEnemy); if(needMine) vis3CentrePips(rowMine); // VIS3 (2026-10-26, G8): each pip's glyph centred
   if(!m.over && !m.ending) pl2BounceAfterRedraw(pl2Snap, [needEnemy ? rowEnemy : null, needMine ? rowMine : null]); // PL2 (2026-10-25, #5)
+  if(needEnemy || needMine){ try{ cd1TilePhase(document.getElementById('battlefieldEl')); }catch(e){} } // 2026-12-14 (package CD1): re-drawn tiles keep their loops' phase
   if(needEnemy || needMine) fxHook('boardRowsBuilt', document.getElementById('battlefieldEl')); // batch D (2026-10-15, docs/effects-lab-contract.md): status looks back on rebuilt rows
   // Reserve rows (2026-10-12, raids as a full game): the same columns as the front rows, so a reserve sits right behind its unit.
   if(reserveRowsOf(m)){
@@ -57196,6 +57200,7 @@ function vis5HzSprung(ev, tries){
   try{ dnFloat(el, ev.dmg, {type: ev.dmgType || (ev.kind === 'trap' ? 'physical' : 'heat'), mods: ev.mods}); }catch(e){} // DN2: through dnFloat
   try{ SoundKit[ev.kind === 'trap' ? 'bite' : 'burnAway'](); }catch(e){} // 2026-12-09 (BUGS1): snd is local to other functions; here it threw and the cue never played
   vis5HzJolt(el, ev.kind);
+  if(ev.kind === 'trap') cd1TrapSnap(el); // 2026-12-14 (package CD1): the jaws snap shut
 }
 function vis5HzJolt(el, kind){
   const tile = (el.querySelector && el.querySelector('.card-tile')) || el;
@@ -57251,7 +57256,7 @@ function eqSlotMarks(pid, sl, c){
   const m = matchState; if(!m || !m.engine || !m.engine.floorAt) return '';
   const defs = getCardDefs(), pl = m.players[pid]; let out = '';
   const f = m.engine.floorAt(pid, sl);
-  if(f && !f.once && !(f.hidden && tiles1Hidden(f.by))) out += `<span class="eq-floor eq-floor-${f.kind}" title="${escapeAttr((EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f))}">${EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count
+  if(f && !f.once && !(f.hidden && tiles1Hidden(f.by))) out += `<span class="eq-floor eq-floor-${f.kind}" title="${escapeAttr((EQ_FLOOR_TIP[f.kind] || EQ_FLOOR_TIP.rubble)(f))}">${EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>` + cd1TileHTML(f.kind); // TILES1-CORE: a trap draws its own pip (w2HazardMark); a field's tile has no count. CD1: its living look
   const lone = m.engine.loneEquipAt ? m.engine.loneEquipAt(pl, sl) : null;
   if(lone){ const d = defs[lone.defId] || {}, mx = eq2DurMax(lone.defId), du = lone.dur != null ? lone.dur : mx; out += `<span class="eq-lone" title="${escapeAttr(TX('ui.eq-lone-tip', {name: d.name || lone.defId}) + ' ' + TX('ui.eq2-dur', {n: du, max: mx}))}">${d.icon || '⚒️'}${eq2PipsHTML(du, mx)}</span>`; } // + its durability (EQ2, 2026-10-24)
   if(c) out += eq2MarksHTML(pid, c); // 2026-10-24 (package EQ2): the carried piece with its durability pips, the Health bar, the Parasite (was the piece alone, read off the live unit)
@@ -57286,7 +57291,8 @@ function eqVfx(ev){
   else if(ev.type === 'floorTick' && ev.poison > 0){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ☠${ev.poison}`, 'poison'); }
   else if(ev.type === 'floorSlide'){ const el = boardCardEl(ev.uid); if(el) floatText(el, '⛸️', 'buff'); }
   // TILES1-CORE (2026-12-13): a tile's status or Wait on its unit, a tile laid (its icon pops on the slot), a tile blown away (a gust puff)
-  else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff'); }
+  else if(ev.type === 'floorTick' && (ev.action === 'status' || ev.action === 'wait')){ const el = boardCardEl(ev.uid); if(el) floatText(el, `${EQ_FLOOR_ICON[ev.kind] || ''} ${ev.status === 'wet' ? '💧' : ev.status === 'confused' ? '😵‍💫' : '⏳+' + (ev.wait || 1)}`, 'debuff');
+    if(el && ev.kind === 'mud' && ev.action === 'wait'){ cd1MudSplat(el); try{ SoundKit.at(el, ()=> SoundKit.mudSplat()); }catch(e){} } } // 2026-12-14 (package CD1): Mud splats as the unit wades in
   else if(ev.type === 'floorSet' && !(ev.hidden && tiles1Hidden(ev.side === 'B' ? 2 : 1))){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, EQ_FLOOR_ICON[ev.kind] || '⚠️', 'buff'); }
   else if(ev.type === 'floorEnd' && ev.why === 'wind'){ const el = w2CellEl(ev.pid, ev.slot) || boardCardEl((tiles1UnitAt(ev.pid, ev.slot) || {}).uid); if(el && fxAtLeast('low')) floatText(el, '🌬️', 'buff'); try{ SoundKit.swipeTone(); }catch(e){} }
 }
@@ -57321,7 +57327,7 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   st.textContent = `.board-card .eq-floor{position:absolute; left:4%; right:4%; bottom:3%; height:26%; border-radius:8px; display:flex; align-items:flex-end; justify-content:center; gap:2px; font-size:13px; line-height:1; padding-bottom:2px; visibility:visible; z-index:1; pointer-events:auto; box-shadow:inset 0 0 10px rgba(0,0,0,.25);}
   .board-card .eq-floor small{font-size:10px; font-weight:700; color:#fff; text-shadow:0 1px 2px #000;}
   .eq-floor-ice{background:linear-gradient(180deg, rgba(190,235,255,.15), rgba(150,215,255,.6));}
-  .eq-floor-lava{background:linear-gradient(180deg, rgba(255,150,40,.1), rgba(255,90,20,.65)); animation:eqLava 1.6s ease-in-out infinite alternate;}
+  .eq-floor-lava{background:linear-gradient(180deg, rgba(255,150,40,.1), rgba(255,90,20,.65));} /* 2026-12-14 (package CD1): its life is the embers (.cd1-t-lava), not a filter loop */
   .eq-floor-poison{background:linear-gradient(180deg, rgba(110,210,90,.1), rgba(80,170,60,.6));}
   .board-card .eq-floor-gas{top:6%; height:auto; background:radial-gradient(ellipse at 50% 60%, rgba(210,225,100,.45), rgba(170,190,70,.12) 70%, transparent); align-items:flex-start; padding-top:3px;}
   .eq-floor-rubble{background:linear-gradient(180deg, rgba(150,130,105,.25), rgba(110,92,70,.8));}
@@ -57331,12 +57337,11 @@ document.addEventListener('click', e=>{ const t = e.target && e.target.closest &
   .board-card .eq-floor-spores{top:6%; height:auto; background:radial-gradient(ellipse at 50% 60%, rgba(200,150,230,.45), rgba(170,120,210,.12) 70%, transparent); align-items:flex-start; padding-top:3px;}
   .eq-floor-camouflage{background:linear-gradient(180deg, rgba(90,160,80,.12), rgba(55,120,50,.65));}
   .eq-floor-stage{background:linear-gradient(180deg, rgba(230,170,80,.12), rgba(170,60,50,.65));}
-  @keyframes eqLava{from{filter:brightness(.9);} to{filter:brightness(1.25);}}
   .board-card .eq-lone{position:absolute; left:50%; bottom:30%; transform:translateX(-50%); font-size:20px; visibility:visible; z-index:2; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
   .board-card .eq-under{position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); font-size:13px; line-height:16px; padding:0 4px; border-radius:8px; background:rgba(45,32,20,.88); border:1px solid rgba(255,214,140,.6); visibility:visible; z-index:4;}
   .board-card .eq-under.is-equipping{animation:eqEquip 0.9s ease-in-out infinite alternate;}
   @keyframes eqEquip{from{opacity:.45;} to{opacity:1;}}
-  @media (prefers-reduced-motion: reduce){ .eq-floor-lava, .board-card .eq-under.is-equipping{animation:none;} }
+  @media (prefers-reduced-motion: reduce){ .board-card .eq-under.is-equipping{animation:none;} }
   .board-card[data-uid] > .eq-floor{left:-5px; right:auto; top:auto; bottom:-9px; height:auto; padding:2px 5px; z-index:5; border:1px solid rgba(255,255,255,.35); align-items:center;}
   .board-card.slot-target:has(> .eq-floor, > .eq-lone){opacity:1;}
   body:not(.bw-holding) .board-card.slot-target:has(> .eq-floor, > .eq-lone){border-color:transparent; background:none;}
@@ -59119,6 +59124,35 @@ function cd1Vignette(ms, side){
 // the replay's castle-fell stop waits for the slow motion, so the castle's fall and the end sign start at 1x
 function cd1FinaleHold(m){ const h = m && m._cd1Hold; if(!h) return Promise.resolve(); m._cd1Hold = null; return Promise.race([h, sleep(1500)]); }
 // CD1_HIT:END
+// CD1_TILES:BEGIN
+// 2026-12-14 (package CD1): the TILES1-CORE tiles live. Six loop on their slot (CSS in arena_template.html: one .cd1-tile behind the card, two pseudo-elements, transform /
+// opacity only; Effects Medium+): Deep Water ripples, Hot Coal throws embers, Confusion Spores puff, High Ground lifts, Camouflage's leaves sway, the Stage has its spotlight.
+// Two play once: Mud splats as a unit wades in (its Wait), a Trap's jaws snap shut as it springs.
+const CD1_TILE_LIVE = {deepWater:1, lava:1, spores:1, highGround:1, camouflage:1, stage:1};
+function cd1TileHTML(kind){ return CD1_TILE_LIVE[kind] ? `<span class="cd1-tile cd1-t-${kind}" aria-hidden="true"></span>` : ''; }
+// a re-drawn row re-creates its tiles: their loops go on in phase with the page clock (every period divides 12 s), not from their start
+function cd1TilePhase(root){ const t = (root || document).querySelectorAll('.cd1-tile'); t.forEach(el=>{ try{ el.getAnimations({subtree:true}).forEach(a=>{ if(a.startTime !== 0) a.startTime = 0; }); }catch(e){} }); return t.length; }
+// Mud: a ring of mud at the unit's feet and drops thrown up and out (4, 6 at High)
+function cd1MudSplat(el){
+  if(!el || !vfx7Draws()) return 0; const n = fxAtLeast('high') ? 6 : 4;
+  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), z = Math.max(.8, r.width/100), S = v=> `scale(${v}, ${(v*.34).toFixed(2)})`;
+    fx1206Node('fx1206-ring', x, y, [{transform:S(.3), opacity:0}, {transform:S(1), opacity:.95, offset:.18}, {transform:S(2.4), opacity:0}], 420/sp, 0).style.setProperty('--c', '#7a5230');
+    for(let i = 0; i < n; i++){ const a = Math.PI*(1.1 + .8*i/(n - 1)), d = (24 + 10*(i % 2))*z, dx = Math.cos(a)*d, dy = Math.sin(a)*d*.7;
+      fx1206Node('cd1-mud', x, y - 4, [{transform:'translate(0px, 0px) scale(.4)', opacity:0}, {transform:`translate(${(dx*.6).toFixed(1)}px, ${(dy - 10*z).toFixed(1)}px) scale(1)`, opacity:1, offset:.4},
+        {transform:`translate(${dx.toFixed(1)}px, ${(dy*.3 + 6).toFixed(1)}px) scale(.7, .45)`, opacity:0}], 480/sp, 20*i/sp, '', 'cubic-bezier(.3,.6,.5,1)'); } });
+  return n;
+}
+// a Trap: two toothed jaws slam shut at the unit's feet (90 ms), rattle, fade; a pale ring where they meet
+function cd1TrapSnap(el){
+  if(!el || !vfx7Draws()) return 0;
+  vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.26, sp = vfx7Speed(), z = Math.max(.8, r.width/100).toFixed(2); // at its feet, above the stat row
+    [-1, 1].forEach(u=>{ const T = (dy, rot, dx)=> `translate(${dx || 0}px, ${(dy*z).toFixed(1)}px) rotate(${rot}deg) scale(${z})`;
+      fx1206Node('cd1-jaw' + (u < 0 ? ' is-up' : ''), x, y, [{transform:T(u*13, u*24), opacity:0}, {transform:T(u*13, u*24), opacity:1, offset:.05, easing:'cubic-bezier(.7,0,1,.6)'}, {transform:T(0, 0), opacity:1, offset:.14},
+        {transform:T(0, 0, -2), opacity:1, offset:.22}, {transform:T(0, 0, 2), opacity:1, offset:.3}, {transform:T(0, 0), opacity:1, offset:.72}, {transform:T(u*-3, 0), opacity:0}], 640/sp, 0, '', 'linear'); }); // the slam eases in (its own segment), the rest is linear
+    fx1206Node('fx1206-ring', x, y, [{transform:'scale(.3)', opacity:0}, {transform:'scale(.3)', opacity:0, offset:.13}, {transform:'scale(.9)', opacity:1, offset:.2}, {transform:'scale(2)', opacity:0}], 640/sp, 0).style.setProperty('--c', '#e8eef5'); });
+  return 3;
+}
+// CD1_TILES:END
 // VFXC:BEGIN
 // 2026-12-07 (package VFXC, owner 08:26 "beef up the sfx, vfx"): short looks for the Maps 0-40 skills that were word-only (Stampede, Ambush, Momentum, Recoil, Bulwark, Siege, Landslide,
 // Sun-shy, Purblind, Molting, Fencing, Pack, Pack Leader), each keyed to the skill's own event, drawn like VFX1207's nodes (fixed `.fx1206` spans, WAAPI transform / opacity, no filter /

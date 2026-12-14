@@ -11395,6 +11395,45 @@
 .cd1-vignette{position:fixed; inset:0; z-index:590; pointer-events:none; opacity:0; overflow:hidden; background:radial-gradient(ellipse 80% 72% at 50% 45%, rgba(20,10,4,0) 46%, rgba(20,10,4,.7) 100%);}
 .cd1-vignette > .cd1-bar{position:absolute; left:0; right:0; top:0; height:5vh; background:#120a04;}
 .cd1-vignette > .cd1-bar.is-low{top:auto; bottom:0;}
+/* 2026-12-14 (package CD1): the living tiles (arena_app.js CD1_TILES). One .cd1-tile per tile, behind the card (.board-card is isolated: z-index -1 paints under the tile and over
+   the slot; the Stage's light falls over it), spilling past the card's edges so the look shows around a unit; two pseudo-elements a tile, transform / translate / opacity only, no blurred
+   shadow on a moving piece (glows are gradients: a blurred shadow made the 4x-CPU phone frame rate drop by half with ten tiles), periods that divide 12 s
+   (cd1TilePhase keeps them in phase when a row is re-drawn). None at Effects Low / None; still in reduced motion. */
+.board-card > .cd1-tile{position:absolute; z-index:-1; left:-14%; right:-14%; bottom:-9%; height:34%; pointer-events:none; visibility:visible;}
+.board-card > .cd1-tile::before, .board-card > .cd1-tile::after{content:''; position:absolute;}
+.board-card > .cd1-t-deepWater{left:-24%; right:-24%; bottom:-17%; height:32%;}
+.cd1-t-deepWater::before, .cd1-t-deepWater::after{inset:0; border-radius:50%; background:radial-gradient(closest-side, rgba(110,180,255,0) 72%, rgba(110,180,255,.35) 80%, rgba(215,242,255,.95) 87%, rgba(110,180,255,.4) 93%, rgba(110,180,255,0) 100%); opacity:.5; animation:cd1Ripple 3s ease-out infinite;}
+.cd1-t-deepWater::after{animation-delay:-1.5s;}
+.board-card > .cd1-t-lava{left:-18%; right:-18%; bottom:-6%; height:72%;}
+.cd1-t-lava::before, .cd1-t-lava::after{bottom:2%; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle, #fff1c2 0 14%, #ffb347 26%, rgba(255,120,30,.6) 44%, rgba(255,110,20,0) 70%); opacity:.85; animation:cd1Ember 2s ease-in infinite;}
+.cd1-t-lava::before{left:1%;} .cd1-t-lava::after{right:3%; animation-duration:2.4s; animation-delay:-1.2s;}
+.board-card > .cd1-t-spores{bottom:auto; top:-24%; height:42%;}
+.cd1-t-spores::before, .cd1-t-spores::after{top:32%; width:34px; height:34px; border-radius:50%; background:radial-gradient(circle, rgba(232,196,255,.95), rgba(196,146,240,.5) 55%, rgba(190,140,235,0) 72%); opacity:.6; animation:cd1Puff 3s ease-out infinite;}
+.cd1-t-spores::before{left:22%;} .cd1-t-spores::after{right:20%; animation-delay:-1.5s;}
+.board-card > .cd1-t-highGround{bottom:-2%; height:60%;}
+.cd1-t-highGround::before, .cd1-t-highGround::after{bottom:8%; width:14px; height:14px; border-left:3px solid rgba(246,250,228,.95); border-top:3px solid rgba(246,250,228,.95); rotate:45deg; opacity:.5; animation:cd1Lift 2.4s ease-out infinite;}
+.cd1-t-highGround::before{left:3%;} .cd1-t-highGround::after{right:3%; animation-delay:-1.2s;}
+.board-card > .cd1-t-camouflage{left:-16%; right:-16%; bottom:-6%; height:60%;}
+.cd1-t-camouflage::before, .cd1-t-camouflage::after{bottom:48%; width:36px; height:19px; border-radius:0 100% 0 100%; background:linear-gradient(135deg, #9ad874, #3d8a3a); opacity:.85; animation:cd1Leaf 3s ease-in-out infinite alternate;}
+.cd1-t-camouflage::before{left:0; transform-origin:100% 100%;} .cd1-t-camouflage::after{right:0; transform-origin:0 100%; scale:-1 1; animation-delay:-1.5s;}
+.board-card > .cd1-t-stage{z-index:3; left:-8%; right:-8%; top:-30%; bottom:-14%; height:auto;}
+.cd1-t-stage::before{left:14%; right:14%; top:0; bottom:8%; background:linear-gradient(180deg, rgba(255,246,210,.05), rgba(255,236,170,.2) 40%, rgba(255,226,150,.26)); clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%); transform-origin:50% 0; opacity:.75; animation:cd1Spot 3s ease-in-out infinite alternate;}
+.cd1-t-stage::after{left:4%; right:4%; bottom:0; height:15%; border-radius:50%; background:radial-gradient(ellipse, rgba(255,236,170,.55), rgba(255,220,140,.18) 55%, rgba(255,220,140,0) 72%); opacity:.8; animation:cd1Pool 3s ease-in-out infinite alternate;}
+@keyframes cd1Ripple{0%{transform:scale(.35); opacity:0;} 18%{opacity:.9;} 100%{transform:scale(1.1); opacity:0;}}
+@keyframes cd1Ember{0%{transform:translate(0, 0) scale(1); opacity:0;} 12%{opacity:1;} 100%{transform:translate(4px, -52px) scale(.4); opacity:0;}}
+@keyframes cd1Puff{0%{transform:translateY(10px) scale(.35); opacity:0;} 20%{opacity:.95;} 100%{transform:translateY(-16px) scale(1.5); opacity:0;}}
+@keyframes cd1Lift{0%{translate:0 6px; opacity:0;} 25%{opacity:.95;} 100%{translate:0 -40px; opacity:0;}}
+@keyframes cd1Leaf{0%{transform:rotate(-14deg); opacity:.6;} 50%{opacity:1;} 100%{transform:rotate(12deg); opacity:.75;}}
+@keyframes cd1Spot{from{transform:rotate(-3deg); opacity:.6;} to{transform:rotate(3deg); opacity:.95;}}
+@keyframes cd1Pool{from{transform:translateX(-4%); opacity:.6;} to{transform:translateX(4%); opacity:.95;}}
+html[data-fx="low"] .board-card > .cd1-tile, html[data-fx="none"] .board-card > .cd1-tile{display:none;}
+html.bw-resolving .board-card > .cd1-tile::before, html.bw-resolving .board-card > .cd1-tile::after{animation-play-state:paused;} /* they rest while a round plays out (its own looks run then) */
+@media (prefers-reduced-motion: reduce){ .board-card > .cd1-tile::before, .board-card > .cd1-tile::after{animation:none;} }
+/* the once-looks (cd1MudSplat, cd1TrapSnap): fx1206 nodes */
+.fx1206.cd1-mud{width:9px; height:7px; border-radius:50% 50% 45% 45%; background:radial-gradient(circle at 35% 30%, #a77a4c, #5c3a1e 70%); box-shadow:0 1px 0 rgba(0,0,0,.35);}
+.fx1206.cd1-jaw{width:40px; height:12px; background:linear-gradient(180deg, #b6bec8, #5b6470);
+  clip-path:polygon(0 100%, 0 40%, 8% 0, 16% 40%, 24% 0, 32% 40%, 40% 0, 48% 40%, 56% 0, 64% 40%, 72% 0, 80% 40%, 88% 0, 96% 40%, 100% 40%, 100% 100%);}
+.fx1206.cd1-jaw.is-up{scale:1 -1;}
 /* 2026-12-05 (package FX1206): the overlays of arena_app.js fx1206Look, fixed and centred on their point, moved by WAAPI (transform / opacity only) */
 .fx1206{position:fixed; left:0; top:0; z-index:1200; pointer-events:none; translate:-50% -50%; --c:#fff;}
 .fx1206-ring{width:26px; height:26px; border-radius:50%; border:2px solid var(--c); box-shadow:0 0 8px 1px var(--c), inset 0 0 6px var(--c);}

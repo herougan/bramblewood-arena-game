@@ -346,3 +346,8 @@ CD1_BOSS_MS
 cd1BossMap
 cd1BossTheme
 cd1BossLife
+CD1_TILE_LIVE
+cd1TileHTML
+cd1TilePhase
+cd1MudSplat
+cd1TrapSnap

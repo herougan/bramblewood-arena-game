@@ -6,6 +6,8 @@
 //   3. the built page at 390 px, a real fight board: a 7 blow freezes GSAP, flashes the tile, kicks the field and slams its number; a 4 blow does none of it; a kill does;
 //      at 2x and in Effects style Minimal no freeze; in reduced motion nothing; the felling castle blow freezes, plays at half speed, vignettes, then the hold lets go at 1x
 //   4. moment 2, a boss's entrance (Map 25's Reef Tyrant): the banner wears the map's theme colours, lasts 1.4 s, a tap clears it at once, the tremor lands with it; reduced motion: still, gone on time
+//   5. moment 3, the living tiles: six loops (one span behind the card, two pseudo-elements, transform / opacity, periods that divide 12 s, kept in phase on a re-draw), none at Low,
+//      still in reduced motion; Mud's splat and the Trap's snap; Hot Coal's filter loop gone
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..');
@@ -34,6 +36,20 @@ ok(/package CD1/.test(rd('docs/effects-catalogue.md')) && /`finalBlow`/.test(rd(
   ok(/card\.className = 'boss-title' \+ \(lair \? ' is-lair' : ' cd1-bt'\)/.test(be) && /if\(!lair\) card\.style\.cssText = cd1BossTheme\(node\);/.test(be) && /cd1BossLife\(card, lair \? 3500 : CD1_BOSS_MS\)/.test(be) && /duration:\.6, delay:\.16/.test(be), 'boss: bossEntrance wears the theme, lives 1.4 s (the lair 3.5 s), its tremor lands with the band');
   ok(/animation:bossTitle 1\.4s/.test(T) && /\.boss-title\.cd1-bt\{color:var\(--bt-ink/.test(T) && /\.boss-title\.cd1-bt::after\{[^}]*animation:cd1BtShine \.65s/.test(T) && !/infinite/.test(T.slice(T.indexOf('.boss-title.cd1-bt{'), T.indexOf('@keyframes cd1BtShine'))), 'boss CSS: 1.4 s, the themed band, one shine (no loop)');
   ok(['CD1_BOSS_MS', 'cd1BossMap', 'cd1BossTheme', 'cd1BossLife'].every(f=> new RegExp('^' + f + '$', 'm').test(rd('tools/effects-lab/fx-src-extra.txt'))), 'Lab: the boss functions are copied in (bossEntrance plays there)'); }
+
+{ const tb = A.slice(A.indexOf('// CD1_TILES:BEGIN'), A.indexOf('// CD1_TILES:END')), live = (tb.match(/const CD1_TILE_LIVE = \{([^}]*)\}/) || [, ''])[1];
+  ok(['deepWater', 'lava', 'spores', 'highGround', 'camouflage', 'stage'].every(k=> new RegExp('\\b' + k + ':1\\b').test(live)) && !/mud|trap/.test(live), 'tiles: the six loops (CD1_TILE_LIVE); Mud and the Trap play once');
+  ok(!/filter\s*:|mix-blend-mode|getComputedStyle|offsetWidth|offsetHeight/.test(tb.replace(/\/\/[^\n]*/g, '')), 'tiles: the block has no filter, blend mode or layout read');
+  ok(/\+ cd1TileHTML\(f\.kind\); \/\/ TILES1-CORE/.test(A) && /if\(el && ev\.kind === 'mud' && ev\.action === 'wait'\)\{ cd1MudSplat\(el\); try\{ SoundKit\.at\(el, \(\)=> SoundKit\.mudSplat\(\)\); \}catch\(e\)\{\} \}/.test(A) && /if\(ev\.kind === 'trap'\) cd1TrapSnap\(el\);/.test(A) && /cd1TilePhase\(document\.getElementById\('battlefieldEl'\)\)/.test(A), 'tiles: the hooks (eqSlotMarks, Mud\'s Wait, the Trap springing, the rows re-drawn)');
+  ok(/mudSplat\(\)\{/.test(A) && !/eqLava|filter:brightness/.test(A.slice(A.indexOf('(function eqStyles()'), A.indexOf('(function eqStyles()') + 6000)), 'tiles: the mudSplat cue; Hot Coal\'s filter loop is gone (its life is the embers)');
+  const tcss = T.slice(T.indexOf('.board-card > .cd1-tile{'), T.indexOf('/* the once-looks (cd1MudSplat, cd1TrapSnap)'));
+  ok(tcss.length > 1500 && !/filter\s*:|mix-blend-mode|:has\(/.test(tcss), 'tiles CSS: no filter, blend mode or :has');
+  const kfs = [...tcss.matchAll(/@keyframes (cd1\w+)\{([\s\S]*?\})\}/g)];
+  ok(kfs.length === 7 && kfs.every(([, , body])=> [...body.matchAll(/([a-z-]+)\s*:/g)].every(m=> ['transform', 'translate', 'opacity'].includes(m[1]))), 'tiles CSS: seven keyframes, transform / translate / opacity only (' + kfs.map(k=> k[1]).join(', ') + ')');
+  const per = [...tcss.matchAll(/animation:cd1\w+ ([\d.]+)s[^;]*?infinite( alternate)?/g)].map(m=> Math.round(parseFloat(m[1])*1000*(m[2] ? 2 : 1))).concat([...tcss.matchAll(/animation-duration:([\d.]+)s/g)].map(m=> Math.round(parseFloat(m[1])*1000)));
+  ok(per.length >= 8 && per.every(ms=> 12000 % ms === 0), 'tiles CSS: every loop\'s period divides 12 s (' + per.join(', ') + ' ms)');
+  ok(/html\[data-fx="low"\] \.board-card > \.cd1-tile, html\[data-fx="none"\] \.board-card > \.cd1-tile\{display:none;\}/.test(T) && /@media \(prefers-reduced-motion: reduce\)\{ \.board-card > \.cd1-tile::before, \.board-card > \.cd1-tile::after\{animation:none;\} \}/.test(T), 'tiles CSS: none at Low / None, still in reduced motion');
+  ok(['CD1_TILE_LIVE', 'cd1TileHTML', 'cd1TilePhase', 'cd1MudSplat', 'cd1TrapSnap'].every(f=> new RegExp('^' + f + '$', 'm').test(rd('tools/effects-lab/fx-src-extra.txt'))) && /id:'fun-cd1-tiles'/.test(rd('tools/effects-lab/manifest/cd1.js')) && /id:'fun-cd1-mud'/.test(rd('tools/effects-lab/manifest/cd1.js')) && /id:'fun-cd1-trap'/.test(rd('tools/effects-lab/manifest/cd1.js')), 'Lab: the tile functions copied in; fun-cd1-tiles, -mud, -trap'); }
 
 // ---- 2. the rules, evaluated from the block
 const S = {};
@@ -119,6 +135,25 @@ const FELL = `(async()=>{ const m = matchState, me = m.players[1].row.center[0];
     await pg.waitForTimeout(300); r = await pg.evaluate(FELL.replace("m._cd1Fin = null;", "m._cd1Fin = null; m.speedMult = 2;"));
     ok(r.ts.length === 1 && r.vignette === 0, `page: at 2x the felling blow plays at speed, no slow motion (${JSON.stringify(r.ts)})`);
     await pg.evaluate(()=>{ matchState.speedMult = 1; });
+    // moment 3: tiles on the board (two under units, one on an empty slot), a re-draw, Effects Low, Mud's Wait, a Trap springing
+    const TILES = `(async()=>{ const m = matchState, e = m.engine, so = pid=> pid === 1 ? 'A' : 'B'; [[2, -1, 'deepWater'], [2, 0, 'stage'], [2, 2, 'spores'], [1, 0, 'lava']].forEach(([pid, sl, k])=> e.layTile(pid, sl, k, 1, null, so, [], {by:1, rounds:null}));
+      lastBoardSig[1] = lastBoardSig[2] = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 300));
+      const at = (pid, sl)=> document.querySelector('[data-w2cell="' + pid + ':s' + sl + '"], #' + (pid === 1 ? 'rowMine' : 'rowEnemy') + ' .board-card[data-uid="' + ((m.players[pid].row.left.concat(m.players[pid].row.center, m.players[pid].row.right).find(c=> c.slot === sl) || {}).uid) + '"]');
+      const t = [...document.querySelectorAll('#battlefieldEl .cd1-tile')], out = {n: t.length, kinds: t.map(x=> x.className.split('cd1-t-')[1]).sort().join(','), anims: t.map(x=> x.getAnimations({subtree:true}).filter(a=> a.playState === 'running').length),
+        underUnit: !!(at(2, -1) && at(2, -1).querySelector(':scope > .cd1-t-deepWater')), empty: !!document.querySelector('.board-card.empty-slot > .cd1-t-spores'), vis: t.length ? getComputedStyle(document.querySelector('.cd1-t-spores')).visibility : ''};
+      lastBoardSig[1] = lastBoardSig[2] = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 120));
+      const t2 = [...document.querySelectorAll('#battlefieldEl .cd1-tile')]; out.fresh = t2.length && t2.every(x=> !t.includes(x)); out.phase = t2.flatMap(x=> x.getAnimations({subtree:true})).every(a=> a.startTime === 0);
+      localStorage.setItem('bramblewood_fx_level', 'low'); applyFxLevel(); out.low = getComputedStyle(t2[0]).display; localStorage.setItem('bramblewood_fx_level', 'high'); applyFxLevel();
+      const foe = m.players[2].row.center[0], el = boardCardEl(foe.uid); document.querySelectorAll('.fx1206').forEach(x=> x.remove());
+      renderVfxForEvent({type:'floorTick', kind:'mud', hook:'onEnterSlot', side:'B', pid:2, slot:foe.slot, uid:foe.uid, defId:foe.defId, action:'wait', wait:1}); await new Promise(r=> setTimeout(r, 120)); out.mud = document.querySelectorAll('.cd1-mud').length;
+      vis5HzSprung({type:'hazardSprung', kind:'trap', side:'B', pid:2, slot:foe.slot, uid:foe.uid, defId:foe.defId, dmg:2, dmgType:'physical', mods:[]}); await new Promise(r=> setTimeout(r, 120)); out.jaws = document.querySelectorAll('.cd1-jaw').length;
+      await new Promise(r=> setTimeout(r, 1200)); out.left = document.querySelectorAll('.cd1-mud, .cd1-jaw').length; return out; })()`;
+    r = await pg.evaluate(TILES);
+    ok(r.n === 4 && r.kinds === 'deepWater,lava,spores,stage' && r.anims.every(x=> x === 2), `tiles: four tiles live, two loops each (${r.kinds}; ${r.anims})`);
+    ok(r.underUnit && r.empty && r.vis === 'visible', `tiles: one under a unit, one on an empty slot (visible there: ${r.vis})`);
+    ok(r.fresh && r.phase, `tiles: a re-drawn row's tiles are new, their loops on the page clock (startTime 0: ${r.phase})`);
+    ok(r.low === 'none', `tiles: none at Effects Low (${r.low})`);
+    ok(r.mud === 6 && r.jaws === 2 && r.left === 0, `tiles: Mud's Wait splats (${r.mud} drops at High), a Trap's jaws snap (${r.jaws}), both gone after (${r.left})`);
     await pg.close();
     // moment 2: Map 25's boss, its versus opener closed by a tap; then the banner
     const BOSS = (tap)=> `(async()=>{ document.querySelectorAll('.boss-title').forEach(x=> x.remove()); if(matchState) try{ quitMatch && quitMatch(); }catch(e){}
@@ -128,7 +163,7 @@ const FELL = `(async()=>{ const m = matchState, me = m.players[1].row.center[0];
       const b = document.querySelector('.boss-title'); if(!b) return {none: true}; const tIn = performance.now(), bf = document.getElementById('battlefieldEl');
       const a = b.getAnimations().find(x=> x.animationName === 'bossTitle'), th = FX.G.THEMES[FX.G.themeOf({id:'msr', biome: MAP_BIOME_OF.msr})];
       const out = {cls: b.className, bta: b.style.getPropertyValue('--bt-a').trim(), want: th && th.a, dur: a ? a.effect.getTiming().duration : null, tremor: typeof gsap !== 'undefined' ? gsap.getTweensOf(bf).length : 0};
-      if(${tap}){ await new Promise(r=> setTimeout(r, 300)); document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); }
+      if(${tap}){ await new Promise(r=> setTimeout(r, 300)); out.tapAt = Math.round(performance.now() - tIn); document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true})); }
       while(document.querySelector('.boss-title') && performance.now() - tIn < 4000) await new Promise(r=> setTimeout(r, 10));
       out.life = Math.round(performance.now() - tIn); return out; })()`;
     { const bp = await b.newPage({viewport: {width: 390, height: 844}}); bp.on('pageerror', e=> errs.push(String(e))); await bp.addInitScript(SKIP); await bp.goto(`http://127.0.0.1:${port}/`);
@@ -138,13 +173,17 @@ const FELL = `(async()=>{ const m = matchState, me = m.players[1].row.center[0];
       ok(r.dur === 1400 && r.life >= 1300 && r.life <= 1900, `boss: the banner sweeps in 1.4 s and is gone (${r.dur} ms, gone after ${r.life} ms)`);
       ok(r.tremor >= 1, `boss: the ground trembles (${r.tremor} tween on the board)`);
       await bp.waitForTimeout(500); r = await bp.evaluate(BOSS(true));
-      ok(!r.none && r.life >= 280 && r.life <= 800, `boss: a tap clears the banner at once (gone ${r.life} ms after it came, the tap at 300 ms)`);
+      ok(!r.none && r.life - r.tapAt >= 150 && r.life - r.tapAt <= 650 && r.life < 1300, `boss: a tap clears the banner at once (gone ${r.life - r.tapAt} ms after the tap, at ${r.tapAt} ms; a 180 ms slide out; timers run late on a loaded box)`);
       await bp.close(); }
     const rp = await open(true);
     r = await rp.evaluate(BLOW(9));
     ok(r.minTs === 1 && r.flash === 0 && r.kick === 0 && r.slamNum === 0, `page: reduced motion: no freeze, flash, kick or slam (${JSON.stringify(r)})`);
     await rp.waitForTimeout(300); r = await rp.evaluate(FELL);
     ok(r.ts.length === 1 && r.vignette === 0, `page: reduced motion: no slow motion (${JSON.stringify(r.ts)})`);
+    r = await rp.evaluate(`(async()=>{ const m = matchState, e = m.engine; e.layTile(2, -1, 'deepWater', 1, null, pid=> pid === 1 ? 'A' : 'B', [], {by:1, rounds:null}); lastBoardSig[1] = lastBoardSig[2] = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 300));
+      const t = document.querySelector('.cd1-t-deepWater'); const el = boardCardEl(m.players[2].row.center[0].uid); cd1MudSplat(el); cd1TrapSnap(el); await new Promise(r=> setTimeout(r, 100));
+      return {tile: !!t, anims: t ? t.getAnimations({subtree:true}).length : -1, once: document.querySelectorAll('.cd1-mud, .cd1-jaw').length}; })()`);
+    ok(r.tile && r.anims === 0 && r.once === 0, `tiles: reduced motion: the tile stands still (${r.anims} loops), no splat or snap (${r.once})`);
     await rp.close();
     ok(errs.length === 0, 'page: no page errors' + (errs.length ? ': ' + errs[0] : ''));
   }catch(e){ ok(false, 'page run: ' + (e && e.stack || e)); }

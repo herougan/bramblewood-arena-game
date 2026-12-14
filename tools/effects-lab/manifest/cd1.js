@@ -1,4 +1,4 @@
-// Package CD1 (2026-12-14, owner 12-13 23:36 "fun and HUGE to players"): the creative director's moments (arena_app.js CD1_HIT and CD1_BOSS blocks). Ids fun-cd1-<moment>;
+// Package CD1 (2026-12-14, owner 12-13 23:36 "fun and HUGE to players"): the creative director's moments (arena_app.js CD1_HIT, CD1_BOSS and CD1_TILES blocks). Ids fun-cd1-<moment>;
 // key CD1 (High), CD1M (Medium: the kick at 60%), CD1L (Low / reduced motion: what is left).
 (function(W){
 const R = FXLAB.register;
@@ -32,4 +32,17 @@ const boss = (ctx, b, tap)=>{ if(typeof bossEntrance !== 'function') return; Lab
   if(tap) setTimeout(()=> document.body.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})), 450); return ctx.wait(1700); };
 R({id:'fun-cd1-boss', name:'Boss entrance: the name sweeps in its map\'s colours', area:'combat-attack', trigger:'the versus opener closes on a boss fight (Maps 5, 10, 15, 20, 25, 30, 35, 40 ...): the band in the map theme\'s colours lands with the tremor, a shine runs across, gone in 1.4 s; a tap clears it', stage:'board', inGameHook:'showVersusOpener close -> bossEntrance (cd1BossTheme, cd1BossLife)', variants:
   BOSSES.map(b=> ({key:'M' + b[0], label:'Map ' + b[0] + ': ' + b[1] + ' (' + b[3] + ')', play:ctx=> boss(ctx, b, false)})).concat([{key:'TAP', label:'A tap at 0.45 s clears it at once', play:ctx=> boss(ctx, BOSSES[0], true)}])});
+// moment 3: the TILES1-CORE tiles live (CD1_TILES): the six loops on a stage card's slot, and the two once-looks
+const TILES = [['deepWater', 'DW', 'Deep Water: slow ripples at the feet'], ['lava', 'HC', 'Hot Coal: embers rise at its sides'], ['spores', 'SP', 'Confusion Spores: puffs over the card'],
+  ['highGround', 'HG', 'High Ground: a faint lift at its sides'], ['camouflage', 'CA', 'Camouflage: leaves sway at its sides'], ['stage', 'ST', 'Stage: a spotlight on the unit']];
+const tile = (ctx, k)=>{ if(typeof cd1TileHTML !== 'function') return; const host = ctx.board.foe[1], empty = ctx.board.foe[2];
+  [host, empty].forEach(el=>{ if(el) el.insertAdjacentHTML('beforeend', cd1TileHTML(k)); }); try{ cd1TilePhase(ctx.root); }catch(e){}
+  return ctx.wait(4000).then(()=> document.querySelectorAll('.fxl-stage .cd1-tile, .cd1-tile').forEach(x=> x.remove())); };
+R({id:'fun-cd1-tiles', name:'Living tiles: each tile moves like what it is', area:'field', trigger:'a TILES1-CORE tile lies on a slot (eqSlotMarks): its loop behind the card (Effects Medium+; still in reduced motion)', stage:'board', inGameHook:'eqSlotMarks -> cd1TileHTML; renderBoard -> cd1TilePhase', variants:
+  TILES.map(([k, key, label])=> ({key, label, play:ctx=> tile(ctx, k)}))});
+R({id:'fun-cd1-mud', name:'Mud: a splat as a unit wades in', area:'field', trigger:"floorTick {kind:'mud', action:'wait'} (Mud's Wait on entering): a mud ring and drops, the mudSplat cue", stage:'board', inGameHook:'eqVfx -> cd1MudSplat', variants:[
+  {key:'CD1', label:'CD1 · High: a ring and six drops', play:ctx=>{ if(typeof cd1MudSplat !== 'function') return; return keep(c=>{ cd1MudSplat(c.board.foe[1]); try{ SoundKit.mudSplat(); }catch(e){} }, 'high', 900, ctx); }},
+  {key:'CD1M', label:'CD1 · Medium: four drops', play:ctx=>{ if(typeof cd1MudSplat !== 'function') return; return keep(c=>{ cd1MudSplat(c.board.foe[1]); }, 'med', 900, ctx); }}]});
+R({id:'fun-cd1-trap', name:'Trap: the jaws snap shut', area:'field', trigger:"hazardSprung {kind:'trap'}: two toothed jaws slam together at the unit's feet, rattle and fade (with the old jolt, number and bite)", stage:'board', inGameHook:'vis5HzSprung -> cd1TrapSnap', variants:[
+  {key:'CD1', label:'CD1 · the snap', play:ctx=>{ if(typeof cd1TrapSnap !== 'function') return; return keep(c=>{ cd1TrapSnap(c.board.foe[1]); try{ SoundKit.bite(); }catch(e){} }, 'high', 900, ctx); }}]});
 })(window);
