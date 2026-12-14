@@ -145,3 +145,8 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
 - 03:05 final road on GitHub (balroad3-4, run 49367185306, 200 games, seeds 9100, at 17cbd1946): main 142: 96 in band / 108 within 10 / 7 beyond
   20; side 15: 8 / 9 / 6. Only 19-4 moved against balroad3-3 (its Sandstorm back: 67.5 -> 79.5, t62). CHANGELOG entry written; CI on 17cbd1946
   pending for the checks line.
+- 03:35 CI at 17cbd1946 (run 49367187983): 85 failing vs 87 at 7aaab793e; nothing new; bal11-wk and card-matrix pass again
+  (docs/design/balroad3-ci-fails-17cbd1946.txt). CHANGELOG checks line filled. DONE. Next (not this package): the fights no field or legal
+  swap reaches (14-5, 10-7, 10-6, 6-5, 14-4, 2-4 too easy; 17-7 too hard) want a Shield / Health lever or list cards; phase B's legal-deck maps
+  (Mangrove Shallows, Long Grass, Gatorback Swamp, Sunken Grove, Gannet Cliffs, Sable Swampmire, Morel Hollow, Coral Current) could be re-searched;
+  PRO marks (pro_ease) and the BAL13 summary not re-run; Map 24's reference deck still holds walk-pool cards (beyond 20).
