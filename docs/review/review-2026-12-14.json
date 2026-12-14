@@ -1,168 +1,138 @@
 {
   "_about": "2026-12-14 (owner 14:57: \"Summarise everything in the action items page + collapsable ... all the images should be in its own 'iframe' within those action item windows\"). The hub's Actions tab shows this file at the top: one collapsible group per heading, one collapsible item per entry, its pictures in their own scrollable frames. Pictures in docs/review/img/. Decisions are ids in docs/decisions.json (the Decisions tab has their options).",
-  "title": "For your review: work since 12-12",
-  "asof": "2026-12-14 22:45",
+  "title": "For your review: work since 12-12 (after TRIAGE1)",
+  "asof": "2026-12-14 23:45",
   "groups": [
     {
-      "title": "📌 New asks (12-14 15:09): how to improve",
+      "title": "📌 New asks (12-14 23:12-23:30): in progress",
       "items": [
         {
-          "title": "1. Better coders, and daily use of Gemini, Codex, Grok (free): researched",
+          "title": "Release when the map card changes are done (your 23:30): RELEASE1214",
           "lines": [
-            "Done (21:55): docs/design/improve1-better-coders-2026-12-14.md, about 2 pages, 16 sources.",
-            "Top 5: free Anthropic Academy courses (Claude Code in Action, Agent Skills, MCP); a browser MCP (Playwright or Chrome DevTools); skim awesome-claude-code, try 2 of its tools; Gemini daily for art drafts and a second look at diffs; ChatGPT free as a diff reviewer, Grok for lookups (15 min a day).",
-            "\"4 horsemen of Claude\": no clear source found. Best guess: skills, subagents, hooks, MCP. Where did you hear it?",
-            "Free-tier limits are unstable (Gemini cut free images; ChatGPT and Grok publish no caps).",
-            "Deeper pass (22:25, docs/design/improve1b-agentic-open-source-2026-12-14.md): 8 open-source projects read. Biggest gap: we have no Claude Code hooks, so the hard rules rely on memory. Top picks: a guard hook, a syntax check after each JS edit, a skill-file check, a security-review skill, a fixed agent report format."
-          ],
-          "decisions": [
-            "IMPROVE1-1",
-            "IMPROVE1B-1"
-          ],
-          "docs": [
-            "docs/design/improve1-better-coders-2026-12-14.md",
-            "docs/design/improve1b-agentic-open-source-2026-12-14.md"
+            "Approved: the next update goes live once the road re-tune after the map card changes is done, with the Guard / Armourer / Weaponsmith package if it is ready; then the hub.",
+            "In it: the subfaction skeleton, the tile engine and the Maps 0-20 tile fields, Tiny repriced, three road passes (79 -> 114 fights in band before SKPREM1), big hits and boss entrances, the NEXT TURN glow, cards on your premier skills."
           ]
         },
         {
-          "title": "2. Improve ourselves: memory and a semi-agentic workflow: studied",
+          "title": "Apply it: the waiting SQL (APPLY1)",
+          "decisions": [
+            "TRACK1-1",
+            "CHEAT2-1"
+          ],
           "lines": [
-            "Done (22:10): docs/design/improve2-memory-and-workflow-2026-12-14.md, with diagrams.",
-            "What matters most: your decisions and permissions, then the state of running work. That state is the weak spot: briefs and the work queue sit outside the repo, so a server restart loses 'what was running'.",
-            "Proposed, all small scripts: a queue file with one row per package; resume.py lists what to restart after a restart; a check that every running package has a log; a stale-doc check in the hub build; a morning check-in that runs them.",
-            "Your gates (releases, decisions, live data) stay where they are."
+            "Your 23:12 \"Apply it\" covers the analytics tables (TRACK1-1) and the cheat checks B-E and G (CHEAT2-1; F never, the live SECDB1 #9 covers it).",
+            "Each was checked against the live database first, with backups and a rollback ready. A bug in the cheat SQL was fixed (\"strict\" as a variable name, renamed v_strict).",
+            "The database steps wait for your confirmations in the app."
+          ]
+        },
+        {
+          "title": "Claude hooks (HOOKS1)",
+          "decisions": [
+            "IMPROVE1B-1",
+            "GUIDE1-1"
+          ],
+          "lines": [
+            "Your \"Claude hooks OK\": a guard hook (no hand edits to generated files, no push outside a release, no token reads, no live writes), a syntax check after each JS edit, a skill-file check, a security-review skill, one report format for agents."
+          ]
+        },
+        {
+          "title": "10 strong decks from your collection at Level 6 (DECKS1)",
+          "decisions": [
+            "FRAG1-1"
+          ],
+          "lines": [
+            "Built from the cards your account owns, each counted at Level 6; Vulnerable benched, Fragile kept (your 23:12)."
+          ]
+        },
+        {
+          "title": "Pack opening copies and the sync pill (UIFIX1214)",
+          "lines": [
+            "The x4 copies go behind the main card instead of showing blank on top of it; the \"synced\" pill at the top right is removed."
+          ]
+        },
+        {
+          "title": "UI / UX tools from GitHub, then the page designs again (UITOOLS1)",
+          "lines": [
+            "Open-source UI / UX tools found and tried, the good ones kept in the toolbelt; then the 13 page designs are redone with them."
           ],
           "images": [
             {
-              "src": "arch-memory-workflow.webp",
-              "caption": "Memory and workflow: today (top) and proposed (bottom)"
+              "src": "page10-home.webp",
+              "caption": "Home: today and the first designs"
+            },
+            {
+              "src": "page10-map.webp",
+              "caption": "Conquest map designs"
+            },
+            {
+              "src": "page10-battle.webp",
+              "caption": "Battle board designs"
             }
-          ],
-          "decisions": [
-            "IMPROVE2-1"
-          ],
-          "docs": [
-            "docs/design/improve2-memory-and-workflow-2026-12-14.md"
-          ]
-        },
-        {
-          "title": "3. 10+ designs for each important page: done (13 pages, 130 designs)",
-          "lines": [
-            "One design canvas, a page per screen: Home, Conquest map, Battle board, Deck editor, Codex cards, Codex skills, Shop, Forge, Nest, Inventory, Profile, Ranking, Village. Each opens with 'Today' (the current screen) and 10 phone designs, each with a note on what it changes.",
-            "Skipped as unessential (your 22:11 call): the other Codex tabs, Flea Market, Achievements, Trail, Stomp, Wild Paths, Guild, Friends, the Play sub-tabs, Admin.",
-            "Player names, ranking seasons and village costs are made-up examples. Pick the directions you like per page; they feed the UI/UX revamp."
           ],
           "links": [
             {
               "href": "https://claude.ai/artifact/4xcHDgjcA2mnDFYyrb4kwM",
               "label": "Open the page designs canvas"
             }
-          ],
-          "images": [
-            {
-              "src": "page10-home.webp",
-              "caption": "Home: today + 10 designs"
-            },
-            {
-              "src": "page10-map.webp",
-              "caption": "Conquest map: today + 10 designs"
-            },
-            {
-              "src": "page10-battle.webp",
-              "caption": "Battle board: today + 10 designs"
-            }
           ]
         },
         {
-          "title": "4. A diagram skill: architecture, surfaces, API gateway, admin vs player: built",
-          "lines": [
-            "The diagram skill (.claude/skills/diagram) draws from short text sources; one command renders them all (tools/diagram/render.sh).",
-            "Five diagrams in docs/architecture/: services, surfaces, request paths, admin vs player, memory and workflow.",
-            "There is no separate API gateway: Supabase's REST / RPC layer, sign-in and realtime play that role, and row policies plus the server functions do the checks.",
-            "Admin is a hidden view inside the game, open only to app admins; the fight-check server function is still a proposal (dashed)."
+          "title": "Skirmishes: one new skill in a map's first fight (SKSPREAD2)",
+          "decisions": [
+            "SKSPREAD2-1"
           ],
-          "images": [
-            {
-              "src": "arch-services.webp",
-              "caption": "Services: the game, Supabase, GitHub, Vercel, the hub"
-            },
-            {
-              "src": "arch-surfaces.webp",
-              "caption": "Surfaces: where people and agents touch the game"
-            },
-            {
-              "src": "arch-request-paths.webp",
-              "caption": "Request paths (the API-gateway view)"
-            },
-            {
-              "src": "arch-use-cases.webp",
-              "caption": "Admin vs player use cases"
-            }
+          "lines": [
+            "A map's first fight shows exactly 1 new skill; its other new skills appear in different later fights, so no fight opens with two tutorial messages.",
+            "Maps 1, 2 and 8 lose their showcase exception; the moved fights get a road check."
+          ]
+        },
+        {
+          "title": "Guard, Armourer and Weaponsmith as you wrote them (BALDEC1)",
+          "decisions": [
+            "ARMOURER2-1"
+          ],
+          "lines": [
+            "Guard: allies beside it +N Armor and +N Health. Armourer: +N Health to a random ally every turn. Weaponsmith: +N Attack to a random ally every turn.",
+            "Priced by measure, carriers placed, then the road; after the road re-tune that is running now."
+          ]
+        },
+        {
+          "title": "Statistics: game stats on, device stats asked by region (TRACK1C)",
+          "decisions": [
+            "TRACK1-2"
+          ],
+          "lines": [
+            "Game statistics (fights, maps, decks, taps) need no consent; device statistics (phone model and the like) are asked for, by each region's rules.",
+            "Built after the analytics tables are applied."
+          ]
+        },
+        {
+          "title": "Open-source tools for our agents; check-ins every 2 hours (AGENTTOOLS1)",
+          "decisions": [
+            "IMPROVE1-1",
+            "IMPROVE2-1"
           ],
           "docs": [
-            ".claude/skills/diagram/SKILL.md"
-          ]
-        },
-        {
-          "title": "5. Conquest map format and the Map 100+ world-map moment",
-          "lines": [
-            "The zig-zag map animates into a world map: nodes glide to their places, the string relaxes into natural paths.",
-            "Also map icons, map art, village art and icons, battlefield art and the art around the central board."
-          ]
-        },
-        {
-          "title": "6. (minor) An easter-egg card for the game \"Peak\"",
-          "lines": [
-            "An original nod to it (maybe a Bing Bong-like plush), not a copy of its art or character."
-          ]
-        },
-        {
-          "title": "7. Music suggestions with an example song per map",
-          "lines": [
-            "From the open-source tools found earlier (ACE-Step, MusicGen, Stable Audio Open and the like)."
+            "docs/design/agenttools1-2026-12-14.md"
           ],
-          "decisions": [
-            "MUSIC4-1"
+          "lines": [
+            "No courses (your 23:14). Adopted: ast-grep commands that find functions, callers and the tests for a change in the 66k-line game file (60-85x fewer tokens). Rejected after a trial: a code-index server (misses functions, costs context).",
+            "Check-ins every 2 hours resume stopped work; they never merge, release or write live data. The rest of the plan is under To explore: \"AI, agents and workflow in one plan\"."
           ]
         },
         {
-          "title": "8. PvP and ranking systems",
-          "lines": [
-            "Design pass first, then the build."
-          ]
-        },
-        {
-          "title": "9. Currency flow system",
-          "lines": [
-            "Sources, sinks and conversions; brings the parked economy items back for this (and VILLAGE-1, Koin)."
-          ],
-          "decisions": [
-            "VILLAGE-1"
-          ]
-        },
-        {
-          "title": "10. Art audits: the tool is built, first report done",
-          "lines": [
-            "One command checks every picture (tools/art/audit.py, about 3 minutes; run before each release): sizes and palette, missing / unused / duplicate art, floors that are not top-down, map art with a road down the middle, plus a look at a contact sheet per kind.",
-            "First run: 331 pictures flagged (143 redo, 188 to review). All 92 battle floors are eye-level scenes, not views down at the ground; they fit the background kind instead.",
-            "Map art: about 40 are noise textures with no landmarks, 17 are side views with a road across the middle; the near-isometric ones (Arena, Death Valley, Frozen Reach, the Jungle set, Pale Desert) are the style to keep.",
-            "Bugs found: the Canopy floor picture is missing; 16 cards have no source art file; 5 stray map files; 30 board frames unused. Cards were only scanned at small size (leg counts not checked); 8 cards hold a weapon or tool to review.",
-            "See the hub's Art tab, 'Audit flags', grouped by kind with each picture."
-          ],
+          "title": "Every open decision decided for you (TRIAGE1)",
           "docs": [
-            "docs/art-audit/audit-2026-12-14.md"
+            "docs/architecture/notes.md",
+            "docs/design/parked-ideas-2026-12-14.md"
           ],
-          "decisions": [
-            "ARTAUDIT1-1",
-            "ARTAUDIT1-2"
-          ]
-        },
-        {
-          "title": "11. NEXT TURN glow and strong red pills: built for the next update",
           "lines": [
-            "NEXT TURN has a light warm glow under the dark blue text, in every theme (NEXTTURN1).",
-            "Your 15:32 note: the map-skill pills use the strong red, not the weak red.",
-            "Goes live with the next release."
+            "70 were open: 62 decided by Claude, each card says why; 8 were your own answers (apply it, hooks, statistics, Guard / Armourer / Weaponsmith, Vulnerable, no courses). Two stay open, only you can answer: where \"4 horsemen of Claude\" comes from, and a PixelLab top-up (a purchase).",
+            "Art and UI: floors and map art redone, Maps 0-20 first, on free limits; only the Morel Hollow frame; map art only on CPU rivals' profile cards; editing your card from the estate (Map 11); the UI direction is Rail + Sheet.",
+            "Skills: Swift is renamed Quick; Cleave hits the sides for half; the Smoke tile and the old Smoke status (now Haze) are two rules; fire, frost, shock and decay each get an extra; Hush, Clean Kill and Muffle wait for a later pass.",
+            "Economy and players: packs in Leaves only; Koin is village money, one way into Leaves; the offer guardrails are firm.",
+            "Eight older skill and map plans were superseded by your 12-13 Maps 0-40 table.",
+            "The Actions list went from 177 open lines to 48 items; architecture notes and parked ideas moved to the two docs below. To change any decision, reply with its id and your choice."
           ]
         }
       ]
@@ -173,15 +143,15 @@
         {
           "title": "Conquest map: a moving background, no overlaps, no skirmish plot (your 15:25, SS#1)",
           "lines": [
-            "Queued as CONQ1, right after the next release: a 2.5D parallax background per region.",
-            "Fix the elements that stack over each other; remove the skirmish-positions dot strip from each map card."
+            "Queued as CONQ1 after the release: a 2.5D moving background per region; nothing stacked over anything; the skirmish-positions dot strip removed.",
+            "Later, at Map 100+: the zig-zag map turns into a world map (CONQ2)."
           ]
         },
         {
           "title": "Profile cards: a large one and a small one (your 19:25)",
           "lines": [
-            "You edit the large card and it sets the small one; map art only on CPU rivals' cards; editing unlocks later, and before that the game grows it for you.",
-            "Built as PROFILE1 once you answer the three decisions."
+            "Decided: map art only on CPU rivals' cards (a portrait crop of the map background); your card and a PvP player's show what that player chose.",
+            "Editing unlocks at the estate (Map 11); before that the game grows your card for you. Built as PROFILE1."
           ],
           "decisions": [
             "PROFILE-1",
@@ -192,30 +162,31 @@
         {
           "title": "How each picture sits on screen (your 15:25, SS#2 and SS#3)",
           "lines": [
-            "Battle floor: looking down at the ground, wide. Background: the place around the board at eye level, plus the colour grade. Map art: high level, near-isometric. Profile card art is a fourth kind.",
-            "No card slots in any picture. Written into the style guide (section 10); the scene-art pilot shows all three kinds for 3 maps; the full run waits for your yes."
+            "Battle floor: looking down at the ground, wide. Background: the place around the board at eye level, plus the colour grade. Map art: high level, near-isometric. Profile card art is a fourth kind. No card slots in any picture (style guide section 10).",
+            "Decided: the pilot's direction, a palette per biome, floors first on the free limits (ARTRUN1)."
           ]
         },
         {
           "title": "Phones feel squeezed: the UI/UX revamp for phone, iPad and PC (your 12-03)",
           "lines": [
             "Shipped so far: the three layout frames (NAV3) and one nav map with one top bar (NAV4).",
-            "The full revamp of every screen waits behind the card redesign pass, as you set on 12-03. The 10+ designs per page (item 3 above) feed it."
+            "Decided: Rail + Sheet (a side rail on iPad / PC, a bottom sheet on phone). The revamp (UIUX1) comes after the card design step, from the page designs and the new UI tools."
+          ],
+          "decisions": [
+            "UILAYOUT1-1"
           ]
         },
         {
           "title": "Smaller UI fixes still open",
           "lines": [
-            "Map node panel: \"This map's cards\" as name pills.",
-            "Phones (390 px): the sign-in banner sits over the node panel.",
-            "The brand tile, and the first 0.8 s dim when a page opens."
+            "UISMALL1: the map node panel's \"This map's cards\" as name pills; the sign-in banner over the node panel on phones; the brand tile; the first 0.8 s dim when a page opens."
           ]
         },
         {
           "title": "Huge cards should look huge (your 12-12 00:15)",
           "lines": [
             "Today a Huge card is a normal-width card shifted across its two slots, so it reads as a normal card in a wide gap.",
-            "Option: a real wide two-slot card. Your idea of a Huge cost that also takes next turn's summon is kept; Tiny (needs no summon, as many as Lumber allows) is not built yet."
+            "Decided: Huge keeps both rules (two slots and the next turn's play); it gets a real wide two-slot card (HUGELOOK1). Tiny (no play used, as many as Lumber allows) is built."
           ],
           "decisions": [
             "BLOOM2-2"
@@ -224,8 +195,8 @@
         {
           "title": "Quick is missing from the Codex (your 12-12 00:20)",
           "lines": [
-            "Quick was folded into Swift on 11-18, so the Codex skips it; Hasten still grants Quick in fights.",
-            "Your call: bring Quick back, rename Swift to Quick, or keep Swift."
+            "Quick was folded into Swift on 11-18, so the Codex skipped it while Hasten still granted Quick.",
+            "Decided: Swift is renamed Quick, the word the rules already use (Tailwind, Hasten) and yours (RULES2)."
           ],
           "decisions": [
             "QUICK-1"
@@ -234,7 +205,7 @@
         {
           "title": "Everything else",
           "lines": [
-            "The 📋 Backlog list further down this tab shows every open item in the action items (178), by section."
+            "The rest of the open list shows below: 48 items, one line each, filterable by label."
           ]
         }
       ]
@@ -342,10 +313,9 @@
             "Floors look down at the ground (like Grounds, but wide); backgrounds are the place around you at eye level; map art is high level, near-isometric. The three of a map share palette and landmarks.",
             "3 maps done: Bramblewood Outskirts, Coral Current, Caves & Alcoves (blue-teal crystals back). All through the house pixelizer.",
             "The house 48-colour palette suits sea and cave maps but turns meadow greens muddy (Bramblewood Outskirts): the full run needs a palette per biome; the free-palette version is the last picture.",
-            "Free Gemini / ChatGPT limits are about 2-3 pictures a day each; PixelLab is spent.",
-            "Wide battlefields from ART30 stay out of the game (eye-level, not floors)."
+            "Wide battlefields from ART30 stay out of the game (eye-level, not floors).",
+            "Decided (your 23:12: \"Merely make the choice\"): this direction with a palette per biome; floors first, Maps 0-20, on the free limits (ARTRUN1). A PixelLab top-up stays yours to choose (open decision PIXELLAB-1)."
           ],
-          "ask": "Is this the direction? And for all 41 maps (about 120 pictures): top up PixelLab yourself, or go slowly on the free limits (about 5 a day), floors first?",
           "images": [
             {
               "src": "art32-floors.webp",
@@ -388,7 +358,8 @@
             "BALROAD1: ten enemy-deck swaps (79/90/11 -> 87/98/5); reference decks rebuilt for 24 maps.",
             "The tile fields moved fights (80/92/12); BALROAD2 then re-tuned: 29 fights use other fields from their own map's pool, 21 deck swaps -> 114 in band / 125 within 10 / 2 beyond 20 of 142.",
             "Caves & Alcoves fixed by its fields (9-7 11.5 -> 51.5); left: 10-7 The Briar Queen (63.5 vs 40) and 17-2 Hyena Chorus (62.5 vs 85).",
-            "Tiny repriced 0.43 -> 4.17 by its measure; Paper Wasp and Mayfly Dancer still strong at the budget floor."
+            "Tiny repriced 0.43 -> 4.17 by its measure; Paper Wasp and Mayfly Dancer still strong at the budget floor.",
+            "Now: the re-tune after the map card changes is running; the release goes out after it (your 23:30)."
           ],
           "decisions": [
             "BALROAD1-1",
@@ -401,7 +372,7 @@
           "lines": [
             "Tiles on slots: Deep Water, Hot Coal, Mud, High Ground, Rubble, Confusion Spores, Camouflage, Stage, Trap (now springs on any unit that comes in).",
             "Fields: Gator Channels (6), Stalactites (9, replaces Cave-in), Timberfall (12), Mud Flats (13), High Branches (18), Desert Chill (20). The CPU keeps out of Deep Water and Mud.",
-            "Map 11's orchard trio waits for TILES1-8 and TILES1-9; your decision defaults are used elsewhere (reversible)."
+            "Map 11's orchard trio is decided (TILES1-8, TILES1-9 a) and comes next; the other defaults are now decisions."
           ],
           "decisions": [
             "TILES1-1",
@@ -490,12 +461,39 @@
           "lines": [
             "5 clans with Codex groups and a Clan filter: Thieves' Guild, Kindlers, Lantern Athenaeum, Hollow Tithe, Dune Chorus.",
             "One unobtainable card each (Raccoon Burglar, Firehawk, Owl Scholar, Tithe-Taker, Barking Gecko Elder); 8 existing cards joined their clan.",
-            "Your Step 7 says 4 subfactions but lists 5: dropping one is one line."
+            "Decided: five subfactions, as your Step 7 lists them."
           ],
-          "ask": "4 or 5 subfactions?",
           "docs": [
             "docs/design/steps7-8-2026-12-13.md",
             "docs/design/subfactions-2026-12-13.md"
+          ],
+          "decisions": [
+            "SUBFAC1-1"
+          ]
+        },
+        {
+          "title": "NEXT TURN glow and strong red pills (NEXTTURN1)",
+          "lines": [
+            "NEXT TURN has a light warm glow under the dark blue text, in every theme (NEXTTURN1).",
+            "Your 15:32 note: the map-skill pills use the strong red, not the weak red.",
+            "Goes live with the next release."
+          ]
+        },
+        {
+          "title": "Art audits: the tool and the first report (ARTAUDIT1)",
+          "lines": [
+            "One command checks every picture (tools/art/audit.py, about 3 minutes; run before each release): sizes and palette, missing / unused / duplicate art, floors that are not top-down, map art with a road down the middle, plus a look at a contact sheet per kind.",
+            "First run: 331 pictures flagged (143 redo, 188 to review). All 92 battle floors are eye-level scenes, not views down at the ground; they fit the background kind instead.",
+            "Map art: about 40 are noise textures with no landmarks, 17 are side views with a road across the middle; the near-isometric ones (Arena, Death Valley, Frozen Reach, the Jungle set, Pale Desert) are the style to keep.",
+            "Bugs found: the Canopy floor picture is missing; 16 cards have no source art file; 5 stray map files; 30 board frames unused. Cards were only scanned at small size (leg counts not checked); 8 cards hold a weapon or tool to review.",
+            "Decided: floors and map art redone (ARTRUN1); unused frames and stray maps kept as references. The bugs it found are ARTFIX1."
+          ],
+          "docs": [
+            "docs/art-audit/audit-2026-12-14.md"
+          ],
+          "decisions": [
+            "ARTAUDIT1-1",
+            "ARTAUDIT1-2"
           ]
         }
       ]
@@ -539,13 +537,14 @@
         {
           "title": "Nature pass (TBC) and the one-word names",
           "lines": [
-            "Saved as TBC; Lure (Map 14) is in the Maps 0-20 skill package.",
-            "Rename picks: Brood Parasite -> Cuckoo / Foist; Snap Trap -> Snap / Jaws; Tool Use -> Anvil / Tinker.",
-            "Islands needs a map slot if you want it."
+            "Saved as TBC; Lure (Map 14) is in the Maps 0-20 tile package.",
+            "Decided: Cuckoo, Snap, Anvil; Islands waits for the Maps 41-50 pass."
           ],
-          "ask": "Pick the three names; Islands: yes or no, and where?",
           "docs": [
             "docs/design/nature-pass-2026-12-13.md"
+          ],
+          "decisions": [
+            "NATURE1-1"
           ]
         },
         {
@@ -582,7 +581,7 @@
           "title": "Pixel-art village (PixelLab), on the Your village canvas",
           "lines": [
             "One parallax scene, 21 building spots (5 homes, hall, guildhall, mill, well, market, workshop, barn, standing stones, 2 bramble walls, 6 plots); click to build or upgrade; morning, dusk, night.",
-            "Open: level 2-3 buildings are new designs, not upgrades of level 1; building pixels are finer than the landscape's.",
+            "Decided: levels 2-3 redrawn as upgrades of level 1, building pixels matched to the landscape, when the village becomes a screen (VILLAGE5).",
             "Becomes a game screen once Step 8 is settled."
           ],
           "images": [
@@ -609,54 +608,56 @@
       ]
     },
     {
-      "title": "🔭 To explore: ways to improve (your 14:57 ask)",
+      "title": "🔭 To explore: the proposals (your 23:12: one item each)",
       "items": [
         {
-          "title": "AI music",
-          "lines": [
-            "Today: the game's own music tracks and crossfades (MUSIC4); the ACE-Step trial is waiting for your yes.",
-            "To explore: open-source generators run off-Claude (ACE-Step, MusicGen, Stable Audio Open) with a per-biome prompt sheet; stems for battle intensity; a listening sheet you rate."
+          "title": "Economy in one plan (ECONPLAN1)",
+          "decisions": [
+            "VILLAGE-1",
+            "ECON1-1",
+            "TRACK1-3"
           ],
+          "lines": [
+            "Currencies, sources, sinks and the village Koin in one proposal: the ECONPLAN1 line below. It runs as written unless you object."
+          ]
+        },
+        {
+          "title": "AI, agents and workflow in one plan (AGENT2)",
+          "decisions": [
+            "AIPIPE1-1",
+            "AIPIPE1-2",
+            "AIPIPE1-3"
+          ],
+          "lines": [
+            "Hooks, agent tools, surviving restarts, GitHub Issues, your free Gemini / ChatGPT / Grok in Chrome: the AGENT2 line below."
+          ]
+        },
+        {
+          "title": "AI capability: music, art, voice (AICAP1)",
           "decisions": [
             "MUSIC4-1"
-          ]
-        },
-        {
-          "title": "AI art",
-          "lines": [
-            "Today: PixelLab in your Chrome (about 9 generations left), Gemini as the fallback, QA gate tools/art/qa.py.",
-            "To explore: the PixelLab MCP (you add the key in Claude desktop), consistent style references per art kind, a crispness fixer for Gemini output, true upgrade chains for buildings (image-to-image)."
-          ]
-        },
-        {
-          "title": "Agent workflows",
-          "lines": [
-            "Today: one code agent at a time, art beside it; server restarts every 1-2 hours stop agents, and resumes cost time.",
-            "To explore: per-package worktrees with automatic resume from logs, a scheduled check-in that restarts stopped agents, fewer long background runs (the 2-hour limit cost a rebake)."
-          ]
-        },
-        {
-          "title": "Balancing",
-          "lines": [
-            "Today: road measures on GitHub, card power, deck swaps, PRO / BPRO decks.",
-            "To explore: tune the field and deck of a fight together (the tile fields moved 11 fights), card power and road in one loop, Maps 21-40 once 0-20 holds."
-          ]
-        },
-        {
-          "title": "Code",
-          "lines": [
-            "Today: 82 older failing tests on GitHub (test debt), arena_app.js about 66k lines.",
-            "To explore: a test-debt sweep (TESTDEBT1-1), split arena_app.js by screen, faster smoke."
           ],
-          "decisions": [
-            "TESTDEBT1-1"
+          "lines": [
+            "Open-source music models with a rating page, the art pipeline per kind, voice only if wanted: the AICAP1 line below."
           ]
         },
         {
-          "title": "Code security",
+          "title": "Speed: an automatic slowdown finder, then one staged fix per ask (PERFSCAN1)",
           "lines": [
-            "Today: CodeQL runs on every push to main; the last security review was 10-08.",
-            "To explore: a fresh review (Supabase RLS and RPCs, the CSP, saves and anti-cheat), dependency and secret scanning on the repo, the advisors in Supabase (read-only)."
+            "Stage 1 for each ask: one ranked slowdown report over every main screen at 4x CPU, plus Lighthouse on the live site.",
+            "Stage 2, measured before / after: the lag from the moment you enter the game (LAG1), the Codex lag (CODEXLAG1), load time and size (LOADCUT1)."
+          ]
+        },
+        {
+          "title": "Friction in players: what to measure, then a display for you (FRICTION1)",
+          "lines": [
+            "What to measure, how it shows in the hub, then your call: the FRICTION1 line below."
+          ]
+        },
+        {
+          "title": "Code security: a fresh review (SECREV2)",
+          "lines": [
+            "Row policies and RPCs, the CSP, saves and anti-cheat; dependency and secret scanning; the Supabase advisors (read-only). The last full review was 10-08."
           ]
         }
       ]
