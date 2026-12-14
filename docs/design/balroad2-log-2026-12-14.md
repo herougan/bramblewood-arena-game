@@ -1,0 +1,29 @@
+# BALROAD2 log (2026-12-14)
+
+Re-tune Maps 0-20 after TILES1-FIELDS20. Brief: `/home/claude/briefs/balroad2.md`. Branch batch-1214, worktree /home/claude/b1214
+(start HEAD 314f94988). Push after each commit, no force. Levers in order: (a) fight field choice from the map's pool, (b) deck swaps
+from the map's own list (skir1 rules), (c) a field's own numbers only if clearly over-tuned across several fights.
+
+## Steps
+- [x] 0. Road before on GitHub: run 49220773626 (tag balroad2-0, 200 games, 314f94988): main 142: 80 in band / 92 within 10 / 12 beyond 20;
+  side 15: 8 / 9 / 5 (docs/balance/skirmish-pass-balroad2-0.jsonl). Same as fields20-1 but 6-5 92.5 (-1.5) and 6-7 66.5 (+5).
+- [ ] 1. List the fights TILES1-FIELDS20 moved and those off band; read how fight fields are chosen
+- [ ] 2. Fixes: field choice, then deck swaps; each checked on fresh seeds locally
+- [ ] 3. Re-check BALROAD1-2's five fights (9-7, 9-1, 2-4, 10-7, 12-4); trench test only if touched
+- [ ] 4. Road after on GitHub (tag balroad2-1); smoke; tests naming changed decks / fields; card-matrix; CHANGELOG
+
+## Notes
+- 2026-12-14: restart right after start; nothing was done before this log (HEAD 314f94988, clean).
+- Numbering: fight codes are the summaries' (code); the brief's moved list is in node keys (key 7-5 = code 8-5 The Oath Ring, key 10-8 = code 15-8).
+- Field changes per fight (5d83a82e6 -> now, canonical/map-fields.json): most of the easier moves come from Swamp Fever leaving (6-1, 6-3, 6-5, 6-7,
+  8-2, 8-5, 13-5, 13-6) and River Rapids leaving (15-2, 15-5, 15-8), not from the new tile fields; 12-7 harder with Timberfall.
+- Tools (outside the repo, /home/claude/br2-scratch): probe.js = one fight through G.simulateReferenceFight with another field list (rules from
+  tools/field3_apply.py fight_rules) and / or deck swaps; sweep.sh = every same-size field list of the map's pool. Tune seeds 7300, fresh 5100,
+  GitHub measure 9100.
+- Step 1 field sweeps (200 games, seeds 7300): sweep1.log / sweep2.log in /home/claude/br2-scratch (25 fights).
+- Field sweeps (seeds 7300, 200 games), the field lever's reach: 9-7 dark+sulphurFumes 8.5 -> stalactites+echoes 52 / sulphurFumes+echoes 48 (t60);
+  9-1 dark+stalactites 60 -> sulphurFumes+echoes 84.5 / stalactites+echoes 83.5 (t90): the Dark field is what the Roost's bats win in (BALROAD1-2's
+  leader finding). 12-7 31.5 -> timberfall+fog 57 (t60). 20-3 82 -> desertChill+quicksand 71.5 (t71.4); 20-7 82.5 -> desertChill+heatwave2 64.5 (t64.3);
+  20-8 40 -> desertChill+quicksand 61.5 (t60); 20-4 63 -> mirage+heatwave2 73.5 (t77.1). 15-2 99 -> tide 89 (t85.7). 18-4 43.5 -> highBranches+lianas 68 (t60).
+  No field list reaches: Map 6 (6-3 >= 91, 6-5 >= 91.5, 6-7 >= 65.5), 8-5 >= 86.5, 8-2 >= 93, 13-4 >= 78, 13-6 >= 77, 12-4 >= 84.5, 10-7 >= 69.5,
+  2-4 >= 87.5, 15-8 >= 70, 18-1 73.5-79.5: deck swaps next (lever b).
