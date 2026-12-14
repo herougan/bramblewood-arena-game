@@ -1,0 +1,25 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids river-dolphin --tag balroad3-lily; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "river-dolphin",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 5,
+    "health": 12
+   },
+   "to": {
+    "attack": 5,
+    "health": 9
+   },
+   "before": "L1 109%! L3 106%! L10 105%!",
+   "after": "L1 97% L3 95% L10 96%",
+   "note": "over L1 109%! L3 106%! L10 105%! -> L1 97% L3 95% L10 96%; 5/12 -> 5/9 (skills and their levels kept).",
+   "why": "L1 109% of N 25.65 (cap 2 53%), S 0.93: tide 0.93",
+   "pkg": "balroad3-lily"
+  }
+ ],
+ "flags": []
+}

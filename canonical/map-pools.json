@@ -272,7 +272,8 @@
   "2026-12-14 (SKPREM1) drop carrion-crow off mt: Serrated Arrow premieres on Map 24 (the Scout Camp lists both arrows' carriers), Scavenger on Map 30 (the Tar Pits list the crow)",
   "2026-12-14 (SKPREM1) drop apollo-butterfly off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
   "2026-12-14 (SKPREM1) drop badger-stonemason off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
-  "2026-12-14 (SKPREM1) drop marmot-stonecutter off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)"
+  "2026-12-14 (SKPREM1) drop marmot-stonecutter off mv: Enfeeble premieres on Map 28 (Painted Canyon lists the butterfly), Quarrying on Map 26 (Copper Quarry lists both)",
+  "2026-12-14 (BALROAD3) add river-dolphin on mp: decision SKPREM1-3: Lilypad Reach's list was down to 9 cards with nothing as strong as the Sturgeon that left; the River Dolphin (Tide) fits Map 4's premier skills and brings 4-2 / 4-3 to their targets"
  ],
  "maps": {
   "m1": {
@@ -456,7 +457,8 @@
     "lodge-engineer",
     "duck-paddler",
     "water-vole",
-    "lotus-frog"
+    "lotus-frog",
+    "river-dolphin"
    ],
    "submaps": {},
    "special": []

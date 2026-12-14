@@ -59,3 +59,19 @@ commit, no force. Scratch (outside the repo): /home/claude/balroad3-work. If res
   fight before: 17-1 / 17-6 swept to see whether they can move.
 - 22:35 swap searches (swaps_run.sh, swapsearch.js now with --dir: only swaps toward the target by stat score) for 6-5 6-3 14-5 9-8 | 6-4 6-2 18-5;
   6-4: only 9 legal one-step moves under skir1 (all Nutria in), none closes 2+.
+- 22:50 fresh seeds 5100 (fieldver.sh, 200 games): 0-3 67.5 -> 61 (60), 3-4 41 -> 70.5 (60), 4-3 94.5 -> 70.5 (78), 4-4 65.5 -> 70.5 (72),
+  4-6 78.5 -> 66.5 (60), 7-7 45 -> 57.5 (60), 8-5 43 -> 55.5 (60), 9-4 93.5 -> 90 (75), 9-5 78 -> 49 (60), 9-7 76.5 -> 59.5 (60), 12-7 56.5 -> 62
+  (60), 18-3 77 -> 65.5 (70), 18-4 71 -> 57 (60), 19-4 76.5 -> 67 (62); 20-8 49.5 -> 69 (60) closes only 1.5: dropped. tests/field3 then failed
+  2: 4-6's stillWater+thunderstorm repeats the boss 4-7's set, and fog+rain both set the field (12-7). Replacements on fresh seeds next
+  (fieldver2.sh): 4-6 rain+thunderstorm, 12-7 rain+timberFair; 17-1 thunderstorm (88.5 on 7300, t90) frees Windy for 17-2.
+- 22:55 swap searches round 1 (seeds 7300, 200 games): 6-3 94 -> 67.5 (68; Constrictor Coil x3 -> Cottonmouth x3), 6-2 96 -> 90 (84), 6-5 92.5 ->
+  84.5 (66), 18-5 68.5 -> 39.5 (40; Dhole Matriarch x2 -> Howler Monkey x2), 9-8 68.5 -> 39.5 (40; Ghost Crayfish x2 -> Cave Flitter x2);
+  no move: 6-4 (9 legal moves), 14-5 72.5 -> 71.5. Round 2 queued (19 fights, --dir).
+- 23:00 decision probes (seeds 7300, 200 games; dec-*.log): Lilypad Reach: River Dolphin is the only candidate that reaches both 4-3 (94 -> 84,
+  t78) and 4-2 (96 -> 84, t84); Nutria 89-90, Planarian 90-91, Irradiated Axolotl 93, Glass Frog 93-95, Bog Behemoth 95. 10-7: leaders alone
+  move little (Woodland Brawler 65, Hermann's Tortoise 64.5, Thornvine Lasher 58.5, from 65.5); Thornvine Lasher x3 + leading 55.5, Woodland
+  Brawler x2 + leading 56. 17-2 (t85, 76 now): weaker leaders Bramble Sprout 82.5, Badger Lumberjack 82.5 (in its deck x1: SKLEAD1), Plains
+  Zebra 80, Red Fox 75.5.
+- 23:10 SKPREM1-3 applied: River Dolphin a basic-pack card of Lilypad Reach and on its list (docs/design/balroad3/plan-lilypad.json via
+  tools/consist1/apply_2026_12_13.js; obtain maps regenerated: Map 1, a tier-1 pack card), re-fit to that budget 5/12 -> 5/9 (L1 97%;
+  docs/balance/budget3/fixes-balroad3-lily-2026-12-03.json). The bake runs Lilypad Reach (mp) and Briar Garden (mh) last.
