@@ -77,10 +77,10 @@ ok(/const CANOPY_SHARE = 0\.21;/.test(rd('bramblewood-budget.js')), 'CANOPY_SHAR
   const first = {}; Object.keys(num).filter(k=> num[k] <= 40).sort((a, b)=> num[a] - num[b]).forEach(k=> ((P[k] || {}).cards || []).forEach(id=>{ if(first[id] == null) first[id] = num[k]; }));
   const newOn = k=> ((P[k] || {}).cards || []).filter(id=> first[id] === num[k]).length;
   ['mt', 'mfs', 'mv', 'mdd', 'm3'].forEach(k=> ok(newOn(k) <= 12, `Map ${num[k]} ${MS[k].name}: ${newOn(k)} new cards (12 at most)`));
-  const where = {'eyrie-warden':'m10', 'peregrine-stooper':'m10', 'peak-condor':'m10', 'alpine-salamander':'m10', 'chipmunk-hoarder':'m10', 'field-mouse':'m10', 'night-monkey-lookout':'msf', 'bullet-ant-sentry':'msf', 'hooded-pitohui':'mbb', 'bogfire-newt':'m11', 'old-sturgeon':'mfj'};
+  const where = {'eyrie-warden':'m10', 'peregrine-stooper':'m10', 'peak-condor':'m10', 'alpine-salamander':'m10', 'chipmunk-hoarder':'m10', 'stonedrop-vulture':'m10', 'night-monkey-lookout':'msf', 'bullet-ant-sentry':'msf', 'hooded-pitohui':'mbb', 'bogfire-newt':'m11', 'old-sturgeon':'mfj'};
   ok(Object.entries(where).every(([id, m])=> P[m].cards.includes(id)), 'each extra is on its later map\'s list (same biome)');
   const app = rd('arena_app.js'), mapSrc = id=>{ const i = app.indexOf('{ id:"' + id + '"'); const j = app.indexOf('\n  { id:"', i + 5); return app.slice(i, j); };
-  ok(Object.entries({mv:['eyrie-warden', 'peregrine-stooper', 'peak-condor', 'alpine-salamander', 'chipmunk-hoarder', 'field-mouse'], mdd:['night-monkey-lookout', 'bullet-ant-sentry', 'hooded-pitohui'], m3:['bogfire-newt'], mfs:['old-sturgeon']})
+  ok(Object.entries({mv:['eyrie-warden', 'peregrine-stooper', 'peak-condor', 'alpine-salamander', 'chipmunk-hoarder', 'stonedrop-vulture'], mdd:['night-monkey-lookout', 'bullet-ant-sentry', 'hooded-pitohui'], m3:['bogfire-newt'], mfs:['old-sturgeon']})
     .every(([m, ids])=> ids.every(id=> !new RegExp('deck:\\{[^}]*"' + id + '":').test(mapSrc(m)) && !new RegExp('(leaders:\\["' + id + '"|showcase:"' + id + '")').test(mapSrc(m)))), 'the old maps\' fights no longer field the moved cards'); }
 
 // ================= 8. prices, registry, texts, determinism =================

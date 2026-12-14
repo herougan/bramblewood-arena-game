@@ -1,0 +1,102 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-14T20:22:14.214Z",
+ "finished": "2026-12-14T20:38:45.422Z",
+ "durationSec": 991.2,
+ "args": [
+  "--skills",
+  "ink=1,fragile=1,weaponsmith=1,guard=1,armourer",
+  "--fights",
+  "200,400"
+ ],
+ "head": "1551d3b9f",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "6c915b13834e",
+  "stages": [
+   200,
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "ink=1",
+   "fragile=1",
+   "weaponsmith=1",
+   "guard=1",
+   "armourer=2"
+  ]
+ },
+ "counts": {
+  "items": 5,
+  "measured": 5,
+  "reused": 0,
+  "stopped early": 3,
+  "fights saved": 600,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "ink=1",
+   "field": "worth",
+   "old": "0.1983",
+   "new": "2.3815 [1.3035, 2.8375] at 400 fights, price on carriers 0.2"
+  },
+  {
+   "id": "fragile=1",
+   "field": "worth",
+   "old": "-",
+   "new": "-1.9447 [-2.9483, -1.4464] at 400 fights, price on carriers 0"
+  },
+  {
+   "id": "weaponsmith=1",
+   "field": "worth",
+   "old": "-",
+   "new": "5.9819 [4.8441, 7.1737] at 200 fights, price on carriers 6.3"
+  },
+  {
+   "id": "guard=1",
+   "field": "worth",
+   "old": "-",
+   "new": "3.91 [3.156, 4.8667] at 200 fights, price on carriers 6.5"
+  },
+  {
+   "id": "armourer=2",
+   "field": "worth",
+   "old": "-",
+   "new": "4.038 [3.2348, 4.9933] at 200 fights, price on carriers 3"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "ink=1",
+   "why": "interval still wide at 400 fights (se 0.39); measure again with --fights 400,800"
+  },
+  {
+   "id": "fragile=1",
+   "why": "interval still wide at 400 fights (se 0.38); measure again with --fights 400,800"
+  },
+  {
+   "id": "guard=1",
+   "why": "over-priced: worth 3.91 against 6.5 on the carriers"
+  },
+  {
+   "id": "armourer=2",
+   "why": "under-priced: worth 4.038 against 3 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 5
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-0422.json"
+}
