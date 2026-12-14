@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-15",
+ "tool": "npx lighthouse (latest) against the built index.html served locally with brotli (tools/audit/lib serve), Chromium 1243 headless=new, fresh visitor (splash shown), performance category only; mobile = default simulated 4x / slow 4G, desktop = --preset=desktop",
+ "runs": {
+  "mobile": {
+   "score": 0.13,
+   "FCP": "3.5 s",
+   "LCP": "9.5 s",
+   "TBT": "5,770 ms",
+   "SI": "8.9 s",
+   "TTI": "20.9 s",
+   "CLS": "0.336",
+   "weight": "Total size was 4,668 KiB",
+   "unused_js": "Est savings of 1,388 KiB",
+   "bootup": "5.3 s",
+   "top_bootup": [
+    {
+     "url": "app.627e039d11.js",
+     "total_ms": 7130,
+     "scripting_ms": 2982
+    },
+    {
+     "url": "index.html",
+     "total_ms": 3764,
+     "scripting_ms": 155
+    },
+    {
+     "url": "Unattributable",
+     "total_ms": 3378,
+     "scripting_ms": 28
+    },
+    {
+     "url": "engine.74d963b79f.js",
+     "total_ms": 1510,
+     "scripting_ms": 627
+    }
+   ]
+  },
+  "desktop": {
+   "score": 0.25,
+   "FCP": "0.6 s",
+   "LCP": "3.2 s",
+   "TBT": "1,480 ms",
+   "SI": "3.4 s",
+   "TTI": "4.2 s",
+   "CLS": "0.432",
+   "weight": "Total size was 4,645 KiB",
+   "unused_js": "Est savings of 1,390 KiB",
+   "bootup": "1.9 s",
+   "top_bootup": [
+    {
+     "url": "app.627e039d11.js",
+     "total_ms": 1889,
+     "scripting_ms": 996
+    },
+    {
+     "url": "Unattributable",
+     "total_ms": 1075,
+     "scripting_ms": 2
+    },
+    {
+     "url": "index.html",
+     "total_ms": 1040,
+     "scripting_ms": 49
+    },
+    {
+     "url": "engine.74d963b79f.js",
+     "total_ms": 618,
+     "scripting_ms": 172
+    }
+   ]
+  }
+ }
+}
