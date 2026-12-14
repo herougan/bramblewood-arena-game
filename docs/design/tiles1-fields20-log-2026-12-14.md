@@ -47,4 +47,5 @@ the orchard trio (Map 11: Windfall, Harvest Moon, Wasp Nest) waits for TILES1-8 
   new engine lays them again; same RNG order at round 1, so the road is unchanged); test 134/134.
 - GitHub unit tier on 0834d5bb2 (run 49215209760): 83 failing, as CD1's reference 49200458026 (83). New there: tiles1-core (its CHANGELOG
   window: fixed in 7da424d00) and adminreq1 (passes locally at 5d83a82e6 and at HEAD: runner noise); fixed there: mobile-nav, perf1205 (noise).
-- 7da424d00: cue sheet; tiles1-core re-pointed. Final GitHub run: see the report.
+- 7da424d00: cue sheet; tiles1-core re-pointed. Final GitHub unit tier, run 49218055796: 82 failing vs 83 in CD1's reference 49200458026,
+  none new (perf1205 passes: noise). The base worktree /home/claude/tf20-base was removed after use. DONE.
