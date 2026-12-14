@@ -1910,12 +1910,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       floorTrigs(players, sideOf, pid, floorAt(pid, slot), c, 'onEnterSlot', stats, events); if(!(c.hp > 0)) died = true; }));
     if(died) removeDeadCards(players, sideOf, {}, stats, events);
     if(grant){ try{ syncPhaseStats(players, sideOf, events); }catch(e){} } }
-  // the tiles a field lays at a round's start: the channels and the branches once (round 1), the mud on each Ebb
+  // the tiles a field lays at a round's start: the channels and the branches once (the first round start), the mud on each Ebb
   function fieldTilesTick(players, round, sideOf, stats, events, paused){
     if(!slotMode) return;
     const lay = (key, kind, rounds)=>{ const cols = f20ColsOf(key); if(!cols.length) return; if(recordEvents && events) events.push({type:'fieldTick', field:key, round, kind, cols:cols.slice()}); f20Lay(players, sideOf, stats, events, key, kind, cols, rounds); };
-    if(round === 1 && rules.gatorChannels) lay('gatorChannels', 'deepWater', null);
-    if(round === 1 && rules.highBranches) lay('highBranches', 'highGround', null);
+    if(rules.gatorChannels && !f20Cols.gatorChannels) lay('gatorChannels', 'deepWater', null); // at the first round start (a resumed fight's new engine lays them again)
+    if(rules.highBranches && !f20Cols.highBranches) lay('highBranches', 'highGround', null);
     if(rules.mudFlats && !paused && getTide() === 'ebb') lay('mudFlats', 'mud', 1);
   }
   function fieldEffects2Tick(players, round, sideOf, stats, events){

@@ -60,6 +60,8 @@ ok(JSON.stringify(MF.mtg.pool) === JSON.stringify(['rain', 'windy', 'timberFair'
   ok(pick(11) === pick(11), '2. a seed repeats its columns'); ok(new Set([1, 2, 3, 4, 5, 6, 7, 8].map(s=> pick(s))).size > 2, '2. the columns vary with the seed');
   ok(pick(4, {gatorChannels:3}).split(',').length === 3, '2. rules.gatorChannels 3: three columns a side'); }
 { const {e, P} = mk({}, 3); round(e, P, 1); ok(!Object.keys(e.getFloors()).length, '2. no field, no tiles'); }
+{ const {e, P} = mk({gatorChannels:2, highBranches:2}, 3); round(e, P, 5); ok(kinds(e, 'deepWater').length === 4 && kinds(e, 'highGround').length === 4, '2. a resumed fight (a new engine, its first round start past round 1) lays them again');
+  round(e, P, 6); ok(kinds(e, 'deepWater').length === 4, '2. ... once'); }
 
 // ---- 3. High Branches: High Ground on two columns a side, all fight; a unit there gets its shots +1 (TILES1-CORE's rule)
 { const {e, P} = mk({highBranches:2}, 5); round(e, P, 1); const c = colsOf(e, 'highGround', 1);

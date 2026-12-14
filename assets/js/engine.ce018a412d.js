@@ -1595,8 +1595,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function fieldTilesTick(players, round, sideOf, stats, events, paused){
     if(!slotMode) return;
     const lay = (key, kind, rounds)=>{ const cols = f20ColsOf(key); if(!cols.length) return; if(recordEvents && events) events.push({type:'fieldTick', field:key, round, kind, cols:cols.slice()}); f20Lay(players, sideOf, stats, events, key, kind, cols, rounds); };
-    if(round === 1 && rules.gatorChannels) lay('gatorChannels', 'deepWater', null);
-    if(round === 1 && rules.highBranches) lay('highBranches', 'highGround', null);
+    if(rules.gatorChannels && !f20Cols.gatorChannels) lay('gatorChannels', 'deepWater', null);
+    if(rules.highBranches && !f20Cols.highBranches) lay('highBranches', 'highGround', null);
     if(rules.mudFlats && !paused && getTide() === 'ebb') lay('mudFlats', 'mud', 1);
   }
   function fieldEffects2Tick(players, round, sideOf, stats, events){
