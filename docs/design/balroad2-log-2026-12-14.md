@@ -31,3 +31,8 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
   a map's fights x field lists. Field plan (31 fights, /home/claude/br2-scratch/fieldplan.json): kept each map's pool in use, the tile field in
   3+ fights, the tests' pinned fights (5-1, 9-8 boss, 12-2, 13-1, 18-1, 20-1, 20-2), the Tide-spout fight 3-4, bosses unchanged.
   Verifying on fresh seeds 5100 (ver0.log / ver1.log), then apply through docs/design/field3-2026-12-01.json + tools/field3_apply.py.
+- Fresh seeds 5100 (ver0/ver1.log): 28 of 31 planned moves hold; 17-7 dropped (50 -> 51 fresh), 10-3 takes bishopPath+undergrowth (rookRow+undergrowth
+  overshot to 57.5), 20-4 heatwave2+mirage and 20-8 desertChill+quicksand (desertChill+mirage overshot 20-4 to 86).
+- Field commit: 30 fights (tools/balroad2_fields_2026_12_14.py, numbers in its comments); canonical/map-fields.json rewritten by field3_apply.py.
+  GitHub measure of it started: run 49226255258 (tag balroad2-1). Next: tests that read fields; deck swaps (swapsearch.js, skir1 rules) for the
+  fights the fields cannot reach: Map 6 (6-3, 6-5, 6-7), 8-5, 8-2, 13-4, 13-6, 12-4, 10-7, 10-4, 2-4, 15-8, 18-1, 18-2, 17-2, 17-3.
