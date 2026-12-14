@@ -42,3 +42,5 @@ from the map's own list (skir1 rules), (c) a field's own numbers only if clearly
   field3 passes; field4 (2) and biome3 (3) fail as at TILES1's baseline (pre-existing). Committed with the rebuild.
 - 18-4 overshot on GitHub (73.5, t60; tune 66, fresh 68.5): deck swap to look at.
 - Deck swaps next: swapsearch.js (every one-step swap skir1_rules.ok allows; screen at 60 games, top 6 at 200, seeds 7300; then fresh 5100).
+- Swap searches running: /home/claude/br2-scratch/swaps_run.sh (two lanes, 30 fights, 4 greedy steps each, logs swaps/<code>.log; resumable:
+  re-run the script, fights with a RESULT line are skipped). Then fresh seeds 5100, skirmish_pass apply, GitHub balroad2-2.
