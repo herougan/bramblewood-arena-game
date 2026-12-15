@@ -62,3 +62,7 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
   13-5 Moray Den 78 -> 67.5 (swap), 14-3 Cetacean Pod 85.5 -> 82.5 (swap + Shield 2), 10-3 Warren Run 79 -> 71 (swap + Shield 18), 12-1
   Cub Clearing 99.5 -> 92.5 (swap), 18-2 Strangler Arch 89.5 -> 81 (swap + Shield 29), 16-1 Colt Meadow 100 -> 97.5 (swap + Shield 26);
   dropped 1-2, 2-2, 2-4, 9-6, 11-2, 19-5 (under 2 points). Rebuilt; road balroad5-2 on GitHub next.
+- 19:32 road balroad5-2 (GitHub 49529451129, 200 games, at 891804fd3): main 115 in band / 121 within 10 / 4 beyond 20 (price6-3:
+  98 / 106 / 7), side 8 / 9 / 5 (8 / 9 / 6). Every row = the local expectation (p2 + v3). Left the band against price6-3: 6-1 Leech Pools
+  93 -> 99.5 (Map 6's refreshed deck). Beyond 20: main 6-4 Snapping Reeds +22.5, 6-5 Gator Slide +22.5, 10-7 Briar Queen +22.5 (Shield at
+  2x its rule), 2-4 Harvest Mice +21; side 3-A-4 -46 (BALROAD5-3), 8-A-5 +40, 8-A-2 / 8-A-3 / 8-A-4. Stop rule met.
