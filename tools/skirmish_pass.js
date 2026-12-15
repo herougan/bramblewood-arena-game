@@ -235,7 +235,12 @@ const KEEP_FIRST = argv.includes('--keep-first'), KEEP_SIZE = argv.includes('--k
 // 2026-11-05 (package BAL16, IDEA-EARLY-5): a fight built around a two-card combo (docs/balance/bal16/decks-plan-2026-11-05.json `combos`)
 // keeps both combo cards like its first-clear cards, so a retune does not take the combo apart
 const BAL16_COMBOS = (()=>{ try{ return JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'bal16', 'decks-plan-2026-11-05.json'), 'utf8')).combos || {}; }catch(e){ return {}; } })();
-const firstClearOf = f=>{ if(f._first) return f._first; let ids = []; try{ ids = (G.nodeFirstClearCardIds || G.nodeRewardCardIds)(f.map, f.key) || []; }catch(e){} if(BAL16_COMBOS[f.key]) ids = ids.concat(Object.keys(BAL16_COMBOS[f.key].cards)); return (f._first = new Set(ids)); };
+// 2026-12-16 (BALROAD7): lib_bramble has no nodeFirstClearCardIds, so this read only the exclusive cards (nodeRewardCardIds): the first clear's
+// pack card (the node's firstCard, else SKIRMISH_FIRST_PACK_CARDS; arena_app.js nodeFirstPackCardIds) is kept too (6-2's Raft Spider)
+const FIRST_PACK = (()=>{ const i = src.indexOf('const SKIRMISH_FIRST_PACK_CARDS = {'), out = {}; if(i < 0) return out;
+  src.slice(i, src.indexOf('\n};', i)).replace(/'([^']+:[^']+)': *'([a-z0-9-]+)'/g, (m, k, id)=>{ out[k] = id; return m; }); return out; })();
+const firstClearOf = f=>{ if(f._first) return f._first; let ids = []; try{ ids = (G.nodeFirstClearCardIds || G.nodeRewardCardIds)(f.map, f.key) || []; }catch(e){} if(BAL16_COMBOS[f.key]) ids = ids.concat(Object.keys(BAL16_COMBOS[f.key].cards));
+  ids = ids.concat([].concat(f.n.firstCard != null ? f.n.firstCard : FIRST_PACK[f.map + ':' + f.key] || []).filter(x=> typeof x === 'string')); return (f._first = new Set(ids)); };
 const keptLeader = (f, id)=>{ if(KEEP_FIRST && firstClearOf(f).has(id)) return true; if(!KEEP_LEADERS) return false; try{ return G.skirmishLeadersOf(f.n, f.map).includes(id); }catch(e){ return false; } };
 const otherFightsReward = (f, id)=>{ const s = (CARD_DEFS_BASELINE[id] || {}).source; return !!(s && s.kind === 'map' && s.node && !(s.id === f.map && s.node === f.key)); };
 // Candidate moves of up to two copies, most promising first. A fight's namesake (Epic and up, or its showcase card) is never taken out.
@@ -631,6 +636,9 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
   // 2026-12-15 (BALROAD6): --scan=K: the predicted strength misleads on many lists (weak --easy's "strongest" decks played easier), so the
   // one-card steps go by measure: every movable card for every list card (a whole swap), each at K games, the best 4 again at the full games
   const SCAN = +opt('scan', 0);
+  // 2026-12-16 (BALROAD7): --random=K: before the steps, K legal decks of the list drawn at random (any strength), each measured at --scan games
+  // (40), the best 6 again at the full games; one-card steps alone stall on fights a single swap does not move (Maps 1-2, Map 6, side 8)
+  const RANDOM = +opt('random', 0);
   const todo = all.filter(f=>{ const b = rowOfBefore(f); if(!b || f.endless) return false; const bd = bandOf(f, b.win); return bd.curve && (EASY ? b.win - bd.target > GAP : b.win - bd.target < -GAP); })
     .filter((f, i)=> i % NSH === SHARD && !done.has(f.map + ':' + f.key));
   console.log('fights more than', GAP, 'points too hard:', todo.length);
@@ -683,6 +691,15 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     if(!cands.length && !good(start.win)){ // no deck of the list fills the fight under K14 (a side map's list is mostly not map-unique): what would it reach without K14?
       const free = pickSet(false); if(free.length){ const r = T(free[0].d, 'weakest without K14 (no K14-legal deck)'); trail.push({what: r.what, win: r.win, p: Math.round(free[0].p * 1000) / 1000, deck: free[0].d});
         k14Blocks = {win: r.win, reaches: r.win >= lo, deck: free[0].d, noLegalDeck: true}; } }
+    // drawn with every card up to its copy cap, then held to K14 as legal() does (no worse than the deck): sampling K14's 1-copy cap draws
+    // decks of singles, all weaker than a deck that already holds its map's own 4-ofs
+    if(RANDOM && !good(start.win)){ const set = pickSet(false).filter(c=> legal(c.d, true)), idx = [...set.keys()];
+      for(let i = idx.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      // ranked as curve's P: the gap, then (10 points a whole bramble) your bramble's damage, so a fight stuck at 100% still ranks its decks
+      const P = r=> off(r.win) + 10 * (start.win > want ? 1 - r.hpLost / 100 : r.hpLost / 100);
+      const screened = idx.slice(0, RANDOM).map(i=>{ const r = measure(f, Object.assign({}, f.n, {deck: set[i].d}), SCAN || 40, TUNE_SEED); return {d: set[i].d, w: r.win, p: P(r)}; });
+      screened.sort((x, y)=> x.p - y.p).slice(0, 6).forEach((c, j)=>{ const r = T(c.d, 'random ' + j); trail.push({what: r.what, win: r.win, screen: c.w, deck: c.d}); if(off(r.win) < off(best.r.win)) best = {d: c.d, r}; });
+      trail.push({what: 'random screened', n: screened.length, of: set.length}); }
     if((cands.length || SCAN) && !good(start.win)){
       const easy = start.win > want; let a = 0, z = cands.length - 1;
       if(SCAN){ /* the measured steps below */ } else if(!easy){ // too hard: the weakest legal deck first (is the band reachable at all?), then bisect between it and the current deck
