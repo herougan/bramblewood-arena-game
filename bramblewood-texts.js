@@ -4446,7 +4446,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.rules2-log-thaw": "🔥 {name} thaws out.",
   "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n}).",
   "ui.rules2-stx-lightning": "A Wet unit takes 1 more and passes it on to the Wet units beside it.",
-  "ui.wm1-map": "Map {n}",
   "ui.wm1-region1": "The Bramblewood",
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",

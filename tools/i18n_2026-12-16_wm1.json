@@ -1,7 +1,64 @@
-{"tx":{
-"ui.wm1-map":{"en":"Map {n}","fr":"Carte {n}","de":"Karte {n}","es":"Mapa {n}","it":"Mappa {n}","pt":"Mapa {n}","tl":"Mapa {n}","ta":"வரைபடம் {n}","id":"Peta {n}","zh-Hans":"地图 {n}","zh-Hant":"地圖 {n}","ja":"マップ {n}","ko":"맵 {n}"},
-"ui.wm1-region1":{"en":"The Bramblewood","fr":"Le Bois-Ronce","de":"Der Brombeerwald","es":"El Bosque de Zarzas","it":"Il Bosco di Rovi","pt":"O Bosque de Sarças","tl":"Ang Bramblewood","ta":"பிராம்பிள்வுட்","id":"Bramblewood","zh-Hans":"荆棘林","zh-Hant":"荊棘林","ja":"ブランブルウッド","ko":"브램블우드"},
-"ui.wm1-region2":{"en":"Beyond the Wood","fr":"Au-delà du Bois","de":"Jenseits des Waldes","es":"Más allá del Bosque","it":"Oltre il Bosco","pt":"Além do Bosque","tl":"Lampas ng Kagubatan","ta":"காட்டுக்கு அப்பால்","id":"Di Luar Hutan","zh-Hans":"林外之地","zh-Hant":"林外之地","ja":"森の彼方","ko":"숲 너머"},
-"ui.wm1-tier1":{"en":"Maps 0-20 · The Bramblewood","fr":"Cartes 0-20 · Le Bois-Ronce","de":"Karten 0-20 · Der Brombeerwald","es":"Mapas 0-20 · El Bosque de Zarzas","it":"Mappe 0-20 · Il Bosco di Rovi","pt":"Mapas 0-20 · O Bosque de Sarças","tl":"Mapa 0-20 · Ang Bramblewood","ta":"வரைபடங்கள் 0-20 · பிராம்பிள்வுட்","id":"Peta 0-20 · Bramblewood","zh-Hans":"地图 0-20 · 荆棘林","zh-Hant":"地圖 0-20 · 荊棘林","ja":"マップ 0-20 · ブランブルウッド","ko":"맵 0-20 · 브램블우드"},
-"ui.wm1-tier2":{"en":"Maps 21-40 · Beyond the Wood","fr":"Cartes 21-40 · Au-delà du Bois","de":"Karten 21-40 · Jenseits des Waldes","es":"Mapas 21-40 · Más allá del Bosque","it":"Mappe 21-40 · Oltre il Bosco","pt":"Mapas 21-40 · Além do Bosque","tl":"Mapa 21-40 · Lampas ng Kagubatan","ta":"வரைபடங்கள் 21-40 · காட்டுக்கு அப்பால்","id":"Peta 21-40 · Di Luar Hutan","zh-Hans":"地图 21-40 · 林外之地","zh-Hant":"地圖 21-40 · 林外之地","ja":"マップ 21-40 · 森の彼方","ko":"맵 21-40 · 숲 너머"}
-}}
+{
+ "tx": {
+  "ui.wm1-region1": {
+   "en": "The Bramblewood",
+   "fr": "Le Bois-Ronce",
+   "de": "Der Brombeerwald",
+   "es": "El Bosque de Zarzas",
+   "it": "Il Bosco di Rovi",
+   "pt": "O Bosque de Sarças",
+   "tl": "Ang Bramblewood",
+   "ta": "பிராம்பிள்வுட்",
+   "id": "Bramblewood",
+   "zh-Hans": "荆棘林",
+   "zh-Hant": "荊棘林",
+   "ja": "ブランブルウッド",
+   "ko": "브램블우드"
+  },
+  "ui.wm1-region2": {
+   "en": "Beyond the Wood",
+   "fr": "Au-delà du Bois",
+   "de": "Jenseits des Waldes",
+   "es": "Más allá del Bosque",
+   "it": "Oltre il Bosco",
+   "pt": "Além do Bosque",
+   "tl": "Lampas ng Kagubatan",
+   "ta": "காட்டுக்கு அப்பால்",
+   "id": "Di Luar Hutan",
+   "zh-Hans": "林外之地",
+   "zh-Hant": "林外之地",
+   "ja": "森の彼方",
+   "ko": "숲 너머"
+  },
+  "ui.wm1-tier1": {
+   "en": "Maps 0-20 · The Bramblewood",
+   "fr": "Cartes 0-20 · Le Bois-Ronce",
+   "de": "Karten 0-20 · Der Brombeerwald",
+   "es": "Mapas 0-20 · El Bosque de Zarzas",
+   "it": "Mappe 0-20 · Il Bosco di Rovi",
+   "pt": "Mapas 0-20 · O Bosque de Sarças",
+   "tl": "Mapa 0-20 · Ang Bramblewood",
+   "ta": "வரைபடங்கள் 0-20 · பிராம்பிள்வுட்",
+   "id": "Peta 0-20 · Bramblewood",
+   "zh-Hans": "地图 0-20 · 荆棘林",
+   "zh-Hant": "地圖 0-20 · 荊棘林",
+   "ja": "マップ 0-20 · ブランブルウッド",
+   "ko": "맵 0-20 · 브램블우드"
+  },
+  "ui.wm1-tier2": {
+   "en": "Maps 21-40 · Beyond the Wood",
+   "fr": "Cartes 21-40 · Au-delà du Bois",
+   "de": "Karten 21-40 · Jenseits des Waldes",
+   "es": "Mapas 21-40 · Más allá del Bosque",
+   "it": "Mappe 21-40 · Oltre il Bosco",
+   "pt": "Mapas 21-40 · Além do Bosque",
+   "tl": "Mapa 21-40 · Lampas ng Kagubatan",
+   "ta": "வரைபடங்கள் 21-40 · காட்டுக்கு அப்பால்",
+   "id": "Peta 21-40 · Di Luar Hutan",
+   "zh-Hans": "地图 21-40 · 林外之地",
+   "zh-Hant": "地圖 21-40 · 林外之地",
+   "ja": "マップ 21-40 · 森の彼方",
+   "ko": "맵 21-40 · 숲 너머"
+  }
+ }
+}
