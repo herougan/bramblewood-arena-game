@@ -49,3 +49,11 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   Dropped (under 2 closer): 6-2 Shield 12 + Health back 15 (98.5 / 97), 10-2 Shield 20 (92.5 / 91), 11-4 Shield 24 (86 / 75.5), 2-2 / 2-4
   Shield 4 (no change), 8-A-1 Shield 20 (100), 17-8 r1h random deck (Badger Lumberjack, a Howdah -> Acacia Giraffe x2: 31 / 32.5 / 38 from
   25.5 / 35.5 / 32: 1.25 closer). 6-1's other copy shift (Planarian 4) 98 / 99: not taken.
+- 01:55 round 1b (local): 3-A-4 / 3-A-5 random search (the new lever for BALROAD5-3's side fights): 3-A-4 has 20 legal decks, best 24
+  (now 26.5 on 7300, band 59.5-75.5); 3-A-5 has 14, all harder (33-47 vs 53 now): its deck is already the list's weakest. No lever: left.
+  4-1 / 17-8 read in band on 7300 (86 / 32 -> random 38), so no search there. The other chunks refused: disk under 3 GB (locked.sh guard,
+  not this package's files; my trial copies removed). Local sims are off for now: everything else on GitHub.
+- 02:00 round 2 = the GitHub scan (work/balroad7/gscan.py; cands.js): every legal one-step deck (whole swaps from the fight's list and 1-copy
+  shifts, held to the weak tool's rules: rarity, rewards, Baby, copy caps, size, distinct, skir1, SKSPREAD2, K14), up to 28 a fight, trial i
+  = each fight's i-th deck in one commit on balroad7-try, 200 games on seeds 5100 (tune); 13 fights (10-2, 11-4, 4-1, 17-8, 1-1, 1-2, 2-2, 2-4,
+  6-4 Shield 12, 6-2 Shield 12 + Health 15, 8-A-1 Shield 20, 8-A-3 / 8-A-4 Shield 32). Rows: docs/balance/balroad7-gs1.jsonl.
