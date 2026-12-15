@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // FLY1 (2026-12-16): DECKS1's gauntlet (the 34 PRO / BPRO decks of Maps 15-20 as Level 6 mirrors, CPU Smart both seats, seats swapped,
 // the PRO map's average field; and the road bosses 20-9, 29-7, 20-10 as the game builds them; score 75% mirrors + 25% bosses) for fixed
-// decks and their variants, sharded for GitHub (.github/workflows/fly1-gauntlet.yml). The game core is DECKS1's driver
+// decks and their variants, sharded for GitHub (.github/workflows/gauntlet.yml, by hand). The game core is DECKS1's driver
 // (/home/claude/decks1/tools/d1.js, outside the repo: it reads the owner's collection), trimmed to fixed decks; Vulnerable (Rend) benched
 // as there, so the numbers compare with DECKS1's.
 //   node tools/fly1/gauntlet_2026_12_16.js run --variants <json> [--only a,b] [--games 32] [--seed fly1-a] [--shard i --of n] [--workers k] [--out f.jsonl]
