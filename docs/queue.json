@@ -219,10 +219,10 @@
    "agent": "a654fe53c601db8d4",
    "brief": "/home/claude/briefs/perfci1.md",
    "log": "/home/claude/bramblewood-arena-game/docs/design/perfci1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T04:39:15",
-   "updated": "2026-12-16T04:39:15",
-   "last_log_line": "",
+   "updated": "2026-12-16T04:50:23",
+   "last_log_line": "2. audit1 app size: built 8138654 at TESTFIX1215B -> 8143786 (+5132). Raw arena_app.js since fb14a1ad1: +26 kB raw (comments stripped at build). Per package (raw bytes, first-parent diffs, merges doub",
    "review": ""
   }
  ]
