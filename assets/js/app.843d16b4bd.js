@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '7eb4b91f9f48', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '8af80da61648', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -20611,24 +20611,32 @@ function renderConquestWorld(mainEl, body, progress){
   const lanes = narrow ? [30, 70] : [50, 74, 50, 26];
   const ROW = narrow ? 132 : 168;
   const TOP = 200;
-  const pts = maps.map((m,i)=> ({x: lanes[i % lanes.length], y: TOP + i*ROW}));
-  const h = TOP + (maps.length-1)*ROW + 110;
-  let d = '';
-  pts.forEach((p,i)=>{ if(!i){ d = `M 50 110 C 50 ${(110 + p.y)/2}, ${p.x} ${(110 + p.y)/2}, ${p.x} ${p.y}`; return; } const q = pts[i-1], my = (q.y + p.y)/2; d += ` C ${q.x} ${my}, ${p.x} ${my}, ${p.x} ${p.y}`; });
+  const WM_TIER = 21, GAP = ROW * 3, tierOf = i=> i >= WM_TIER ? 2 : 1;
+  const pts = maps.map((m,i)=> ({x: lanes[i % lanes.length], y: TOP + i*ROW + (i >= WM_TIER ? GAP : 0)}));
+  const h = TOP + (maps.length-1)*ROW + (maps.length > WM_TIER ? GAP : 0) + 110;
+  const seg = (q, p)=>{ const my = (q.y + p.y)/2; return ` C ${q.x} ${my}, ${p.x} ${my}, ${p.x} ${p.y}`; };
+  let d = '', d2 = '';
+  pts.forEach((p,i)=>{ if(!i){ d = `M 50 110 C 50 ${(110 + p.y)/2}, ${p.x} ${(110 + p.y)/2}, ${p.x} ${p.y}`; return; } const q = pts[i-1];
+    if(i < WM_TIER) d += seg(q, p);
+    else if(i === WM_TIER){ const xs = narrow ? [14, 54, 16] : [16, 58, 20], via = xs.map((x, k)=> ({x, y: q.y + GAP * (k + 1) / (xs.length + 1)}));
+      d2 = `M ${q.x} ${q.y}`; let a = q; via.concat([p]).forEach(b=>{ d2 += seg(a, b); a = b; }); }
+    else d2 += seg(q, p); });
+  const bandY = pts.length > WM_TIER ? Math.round(pts[WM_TIER - 1].y + GAP * 0.62) : 0;
   const firstLocked = maps.findIndex(m=> !isMapUnlocked(m, progress));
   mainEl.className = 'conquest-main conquest-world';
   mainEl.innerHTML = `<button type="button" class="conquest-fs-btn" id="conquestFsBtn" aria-label="${document.body.classList.contains('conquest-immersive') ? 'Exit full screen' : 'Full-screen map'}">${document.body.classList.contains('conquest-immersive') ? '✕' : '⛶'}</button>
     <div class="conquest-scrim conquest-headline"><h3>🧭 The World</h3><p class="panel-sub">Every map at once. Pick a diamond to travel there.</p></div>
     <div class="world-atlas" style="height:${h}px">
-      <svg class="world-trail" viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" /></svg>
+      <svg class="world-trail" viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" />${d2 ? `<path class="tier-2" d="${d2}" />` : ''}</svg>
+      <div class="world-band tier-1" style="top:${TOP - 78}px"><span>${escapeHtml(TX('ui.wm1-tier1'))}</span></div>${bandY ? `<div class="world-band tier-2" style="top:${bandY}px"><span>${escapeHtml(TX('ui.wm1-tier2'))}</span></div>` : ''}
       <button type="button" class="world-home" id="worldHomeBtn" style="left:50%; top:70px" title="Back to Home" aria-label="Back to Home"><svg class="wh-compass" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="rgba(20,14,8,.35)" stroke="#e9c46a" stroke-width="2"/><polygon points="50,4 57,43 96,50 57,57 50,96 43,57 4,50 43,43" fill="rgba(255,240,200,.25)" stroke="#e9c46a" stroke-width="1.5"/><polygon points="50,20 54,46 80,50 54,54 50,80 46,54 20,50 46,46" fill="rgba(233,196,106,.35)"/><text x="50" y="13" text-anchor="middle" font-size="9" font-weight="800" fill="#f3e3bf">N</text></svg><span class="wh-nut">🌰</span><span class="wh-label">Home</span></button>
       ${maps.map((m,i)=>{
         const open = isMapUnlocked(m, progress);
         const hidden = !open && i > firstLocked;
         const here = m.id===conquestSelectedMap;
-        return `<div class="world-stop map-theme-${m.id} ${open?'':'is-locked'} ${hidden?'is-fog':''} ${here?'is-here':''} ${(pts[i].x>60 || (pts[i].x===50 && i%4===2))?'label-left':''}" data-stop="${i}" style="left:${pts[i].x}%; top:${pts[i].y}px">
-          <button type="button" class="world-diamond" ${open?`data-world-map="${m.id}"`:'disabled'} aria-label="${escapeAttr((open?'':'Locked: ') + (hidden?'Unknown map':m.name))}">
-            ${compassDiamondSVG(m.id, !open)}<span class="wd-ico">${open ? m.icon : (hidden ? '❔' : '🔒')}</span>
+        return `<div class="world-stop tier-${tierOf(i)} map-theme-${m.id} ${open?'':'is-locked'} ${hidden?'is-fog':''} ${here?'is-here':''} ${(pts[i].x>60 || (pts[i].x===50 && i%4===2))?'label-left':''}" data-stop="${i}" style="left:${pts[i].x}%; top:${pts[i].y}px">
+          <button type="button" class="world-diamond" ${open?`data-world-map="${m.id}"`:'disabled'} aria-label="${escapeAttr(TX('ui.wm1-map', {n: i}) + ' · ' + (open?'':'Locked: ') + (hidden?'Unknown map':m.name))}">
+            ${compassDiamondSVG(m.id, !open)}<span class="wd-ico">${open ? m.icon : (hidden ? '❔' : '🔒')}</span><b class="wd-num" aria-hidden="true">${i}</b>
           </button>
           <div class="world-card" data-lazy="${i}"></div>
         </div>`;
@@ -20649,13 +20657,11 @@ function renderConquestWorld(mainEl, body, progress){
   const fill = el=>{
     const i = +el.dataset.lazy, m = maps[i]; if(el.dataset.filled) return; el.dataset.filled = '1';
     const open = isMapUnlocked(m, progress);
-    if(!open){ el.innerHTML = i > firstLocked ? `<div class="wc-name">Uncharted</div>` : `<div class="wc-name">${escapeHtml(m.name)}</div><div class="wc-sub">🔒 Clear the map before it</div>`; return; }
+    if(!open){ const mn = `<div class="wc-num">${escapeHtml(TX('ui.wm1-map', {n: i}))}</div>`;
+      el.innerHTML = i > firstLocked ? `${mn}<div class="wc-name">Uncharted</div>` : `${mn}<div class="wc-name">${escapeHtml(m.name)}</div><div class="wc-sub">🔒 Clear the map before it</div>`; return; }
     const fightable = m.nodes.filter(n=> n.kind!=='raidboss' && n.kind!=='tutorial');
     const doneN = fightable.filter(n=> progress.completed.includes(conquestNodeId(m.id, n.key))).length;
-    const pos = mapNodePositions(m);
-    const dots = m.nodes.map((n,k)=>{ const done = progress.completed.includes(conquestNodeId(m.id, n.key)) || n.kind==='tutorial'; return `<i class="wc-dot ${done?'done':''} k-${n.kind}" style="left:${pos[k].x}%; top:${pos[k].y}%"></i>`; }).join('');
-    el.innerHTML = `<div class="wc-name">${escapeHtml(m.name)}</div>
-      <div class="wc-mini">${dots}</div>
+    el.innerHTML = `<div class="wc-num">${escapeHtml(TX('ui.wm1-map', {n: i}))  }</div><div class="wc-name">${escapeHtml(m.name)}</div>
       <div class="wc-bar"><span style="width:${fightable.length ? Math.round(100*doneN/fightable.length) : 0}%"></span></div>
       <div class="wc-sub">${doneN===fightable.length ? '✓ Cleared' : `${doneN}/${fightable.length} cleared`}${m.id===conquestSelectedMap ? ' · you are here' : ''}</div>`;
   };
@@ -21275,12 +21281,14 @@ function renderConquestSubTab(body){
     const main = mainConquestMaps(), idx = main.indexOf(map), parentMap = map.sub ? CONQUEST_MAPS.find(m=> m.id===map.parent) : null;
     const prev = map.sub ? parentMap : main[idx-1], next = map.sub ? null : main[idx+1];
     const canvasEl = document.getElementById('conquestCanvas');
+    const edgeNum = m=> m.sub ? '' : `<em class="we-n tier-${mapNumberOf(m.id) >= 21 ? 2 : 1}" aria-hidden="true">${mapNumberOf(m.id)}</em>`;
+    const hereN = mapNumberOf(map.id), hereT = hereN >= 21 ? 2 : 1;
     const edge = (m, side)=>{ if(!m) return ''; const open = isMapUnlocked(m, progress), lbl = (map.sub ? 'Climb back out to ' : side==='left' ? 'Back to ' : 'On to ') + m.name + (open ? '' : ' (locked)');
       const editing = !!(conquestLayoutEdit || conquestLinkEdit);
-      return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
+      return `<button type="button" class="world-edge world-edge-${side} ${open?'':'is-locked'} ${editing?'is-editing':''}" ${open && !editing?`data-world-go="${m.id}"`:'disabled'} title="${escapeAttr(lbl)}" aria-label="${escapeAttr(lbl)}">${side==='left'?'<b aria-hidden="true">‹</b>':''}${edgeNum(m)}<span aria-hidden="true">${open?m.icon:'🔒'}</span>${side==='right'?'<b aria-hidden="true">›</b>':''}</button>`; };
     conquestKeyNav = {map, body, progress, prev, next};
     if(canvasEl){
-      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right'));
+      canvasEl.insertAdjacentHTML('beforeend', edge(prev,'left') + edge(next,'right') + (hereN == null ? '' : `<div class="world-edge-here tier-${hereT}" role="status" aria-label="${escapeAttr(TX('ui.wm1-map', {n: hereN}) + ' · ' + TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1'))}"><b>${escapeHtml(TX('ui.wm1-map', {n: hereN}))}</b><span>${escapeHtml(TX(hereT === 2 ? 'ui.wm1-region2' : 'ui.wm1-region1'))}</span></div>`));
       canvasEl.querySelectorAll('[data-world-go]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); if(map.sub) leaveSubMap(map, body); else conquestPanTo(b.dataset.worldGo, body, progress); }));
       let sx = null, sy = null, st = 0;
       canvasEl.addEventListener('pointerdown', e=>{ sx = null; if(conquestLayoutEdit || e.pointerType !== 'touch' || e.target.closest('button, [data-node], .map-node, .map-node-panel, a, input')) return; sx = e.clientX; sy = e.clientY; st = performance.now(); });

@@ -27610,7 +27610,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=cbfa46a613", "es": "assets/lang/es.js?v=64f9f0154d", "fr": "assets/lang/fr.js?v=489af6f797", "id": "assets/lang/id.js?v=c2a561a857", "it": "assets/lang/it.js?v=edefb6f47f", "ja": "assets/lang/ja.js?v=e89ab2cfa9", "ko": "assets/lang/ko.js?v=861bf0a6e6", "pt": "assets/lang/pt.js?v=5be5fe83bc", "ta": "assets/lang/ta.js?v=bc53be3a12", "tl": "assets/lang/tl.js?v=ab228b4ff8", "zh-Hans": "assets/lang/zh-Hans.js?v=e38cf57667", "zh-Hant": "assets/lang/zh-Hant.js?v=0da504acd8"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ba3cbc83b5", "es": "assets/lang/es.js?v=44b5335718", "fr": "assets/lang/fr.js?v=623c32d268", "id": "assets/lang/id.js?v=9a28384437", "it": "assets/lang/it.js?v=8928455fd7", "ja": "assets/lang/ja.js?v=b2f2b88f9b", "ko": "assets/lang/ko.js?v=fd2c453311", "pt": "assets/lang/pt.js?v=a74352cfad", "ta": "assets/lang/ta.js?v=4609e72614", "tl": "assets/lang/tl.js?v=8158b0a4c5", "zh-Hans": "assets/lang/zh-Hans.js?v=cfb01ddebe", "zh-Hant": "assets/lang/zh-Hant.js?v=0be8218b38"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32160,7 +32160,12 @@ const TEXT =  {
   "ui.rules2-float-thaw": "Thawed",
   "ui.rules2-log-thaw": "🔥 {name} thaws out.",
   "ui.rules2-log-arc": "⚡ Lightning arcs off {name} ({n}).",
-  "ui.rules2-stx-lightning": "A Wet unit takes 1 more and passes it on to the Wet units beside it."
+  "ui.rules2-stx-lightning": "A Wet unit takes 1 more and passes it on to the Wet units beside it.",
+  "ui.wm1-map": "Map {n}",
+  "ui.wm1-region1": "The Bramblewood",
+  "ui.wm1-region2": "Beyond the Wood",
+  "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
+  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
