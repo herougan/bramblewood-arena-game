@@ -66,3 +66,7 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   200 games, 9100): main 130 in band / 131 within 10 / 1 beyond 20 (was 127 / 129 / 1), side 8 / 9 / 2 (was 8 / 9 / 5). Only the 8 fights
   moved, each = its trial: 16-7 50.5 -> 44.5 IN, 9-6 76 -> 67 IN, 6-1 99.5 -> 98 IN, 6-4 88 -> 85, 8-A-2 93 -> 88, 8-A-3 94.5 -> 87.5,
   8-A-4 81.5 -> 71, 8-A-5 80 -> 66.5. Main stop met; side 11+ not reachable (side 8's list, 3-A's weakest decks). Round 3: two steps.
+- 03:05 round 3 = two steps (GitHub scan from each fight's best one-step deck, seeds 5100; balroad7-gs3.jsonl), verified on 9100 / 7300
+  (balroad7-vf3a / -vf3b): kept 6-4 Snapping Reeds Raft Spider x3 -> Anhinga Spearbird x4, Nutria 2 -> 1 (+ Shield 12): 85 -> 78 IN /
+  80.5 -> 80.5 (fresh 400 games 3.5 closer); 10-2 Quill Path Barkplate Beetle x4 -> Ladybird Guard x4, Cunning Vixen 2 -> 1, Robin 2 -> 3:
+  92.5 -> 90 IN / 93 -> 91. Dropped: 2-4 (77-78 on 5100, verify next), 6-2 (95 keeping Raft Spider), 8-A-3 (83). Applied (fixes-kept, 10 fights).
