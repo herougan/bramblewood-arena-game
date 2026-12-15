@@ -1,6 +1,6 @@
 # CONTENT13 card art briefs (ART16, 2026-11-18)
 
-PixelLab Create image, Pro, 128x128, 2x2 (four variations A top-left, B top-right, C bottom-left, D bottom-right), background removal off. Candidates are in `docs/art/content13/<id>-A..D.png` (128 px, cut from the gallery screenshot); contact sheets `contact-sheet-1.png` (cards 1-8) and `contact-sheet-2.png` (cards 9-16). Picks are in `art/cards/<id>.png` (256 px, 256 colours). Cards are not in `canonical/cards.json` yet (folded later). Each prompt is the artPrompt with the house prefix and suffix and the line "natural animal anatomy, not anthropomorphic, no hands" (plant and bivalve cards use the plant or animal-only equivalent); no banned words.
+PixelLab Create image, Pro, 128x128, 2x2 (four variations A top-left, B top-right, C bottom-left, D bottom-right), background removal off. Candidates are in `docs/art/content13/<id>-A..D.png` (128 px, cut from the gallery screenshot); contact sheets `contact-sheet-1.webp` (cards 1-8) and `contact-sheet-2.webp` (cards 9-16). Picks are in `art/cards/<id>.png` (256 px, 256 colours). Cards are not in `canonical/cards.json` yet (folded later). Each prompt is the artPrompt with the house prefix and suffix and the line "natural animal anatomy, not anthropomorphic, no hands" (plant and bivalve cards use the plant or animal-only equivalent); no banned words.
 
 ## Fossa Ambusher (fossa-ambusher)
 - Pick: variant A. reddish, clear four legs and long tail on a mossy branch, paw raised.

@@ -1,0 +1,4212 @@
+{
+ "swaps": {
+  "changes": [
+   "2026-12-02 BIOAUDIT1 mc (Map 5) cards: chipmunk-skirmisher -> shell-drop-gull (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mc (Map 5) cards: balloon-archer -> great-skua (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mc (Map 5) cards: feral-tomcat -> razorbill (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m2 (Map 14) cards: platypus-spur -> lionfish (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m2 (Map 14) cards: lotus-frog -> lions-mane-jelly (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m2 (Map 14) cards: river-mink -> conger-eel (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m5 (Map 17) cards: bramblewood-macaque -> marula-monkey (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mt (Map 21) cards: pinecone-sapper -> pinecone-crossbill (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mt (Map 21) cards: whip-spider -> timber-wolf-pack (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m6 (Map 22) special: harbor-seal -> lone-grey-wolf (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m10 (Map 25) special: gangrenous-leech -> red-billed-chough (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mv (Map 26) cards: archerfish -> owl-fletcher (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mv (Map 26) special: wound-reaver -> frostbitten-wolverine (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m22 (Map 28) cards: cinder-hornet -> ashwing-ptarmigan (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m22 (Map 28) cards: praying-mantis-striker -> tardigrade (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m22 (Map 28) special: mole-cricket-megaphone -> bramblewood-macaque (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m3 (Map 29) cards: fire-salamander -> obsidian-scorpion (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 me (Map 31) cards: secretary-bird-stomper -> monitor-rambler (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 m11 (Map 32) cards: the-gannet-queen -> rockslide-ram (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mn (Map 34) special: lantern-spark-fly -> glowworm-cluster (biome fit; docs/design/bioaudit1-2026-12-02.md)",
+   "2026-12-02 BIOAUDIT1 mlb (Map 35) cards: trash-panda-trickster -> prospector-mole (biome fit; docs/design/bioaudit1-2026-12-02.md)"
+  ],
+  "tabMoves": [
+   "'m2:4-2': river-mink -> conger-eel",
+   "'m22:22-2': cinder-hornet -> ashwing-ptarmigan",
+   "'m11:20-4': the-gannet-queen -> rockslide-ram",
+   "'mlb:22-LB-5': trash-panda-trickster -> prospector-mole"
+  ],
+  "decks": [
+   {
+    "node": "mc:3-1",
+    "out": "feral-tomcat x4",
+    "to": {
+     "razorbill": 4
+    }
+   },
+   {
+    "node": "mc:3-3",
+    "out": "feral-tomcat x4",
+    "to": {
+     "razorbill": 4
+    }
+   },
+   {
+    "node": "mc:3-6",
+    "out": "feral-tomcat x3",
+    "to": {
+     "razorbill": 3
+    }
+   },
+   {
+    "node": "m2:4-1",
+    "out": "platypus-spur x2",
+    "to": {
+     "muskrat-lodgekeeper": 2
+    }
+   },
+   {
+    "node": "m2:4-2",
+    "out": "river-mink x2",
+    "to": {
+     "conger-eel": 2
+    }
+   },
+   {
+    "node": "m2:4-3",
+    "out": "platypus-spur x1",
+    "to": {
+     "lionfish": 1
+    }
+   },
+   {
+    "node": "m2:4-3",
+    "out": "river-mink x4",
+    "to": {
+     "conger-eel": 4
+    }
+   },
+   {
+    "node": "m2:4-4",
+    "out": "river-mink x2",
+    "to": {
+     "conger-eel": 2
+    }
+   },
+   {
+    "node": "m2:4-5",
+    "out": "lotus-frog x2",
+    "to": {
+     "lions-mane-jelly": 2
+    }
+   },
+   {
+    "node": "m2:4-5",
+    "out": "river-mink x2",
+    "to": {
+     "conger-eel": 2
+    }
+   },
+   {
+    "node": "m2:m2-c1",
+    "out": "lotus-frog x1",
+    "to": {
+     "lions-mane-jelly": 1
+    }
+   },
+   {
+    "node": "m5:14-5",
+    "out": "bramblewood-macaque x3",
+    "to": {
+     "marula-monkey": 3
+    }
+   },
+   {
+    "node": "mt:16-2",
+    "out": "pinecone-sapper x4",
+    "to": {
+     "pinecone-crossbill": 4
+    }
+   },
+   {
+    "node": "mt:16-3",
+    "out": "pinecone-sapper x5",
+    "to": {
+     "pinecone-crossbill": 4,
+     "mallard-halberdier": 1
+    }
+   },
+   {
+    "node": "mt:16-4",
+    "out": "pinecone-sapper x4",
+    "to": {
+     "pinecone-crossbill": 4
+    }
+   },
+   {
+    "node": "mt:16-5",
+    "out": "pinecone-sapper x4",
+    "to": {
+     "pinecone-crossbill": 4
+    }
+   },
+   {
+    "node": "m6:17-1",
+    "out": "harbor-seal x4",
+    "to": {
+     "beluga": 3,
+     "briarback-hedgehog": 1
+    }
+   },
+   {
+    "node": "m6:17-8",
+    "out": "harbor-seal x4",
+    "to": {
+     "lone-grey-wolf": 2,
+     "wolfsbane-harrier": 2
+    }
+   },
+   {
+    "node": "mv:11-A-4",
+    "out": "wound-reaver x3",
+    "to": {
+     "frostbitten-wolverine": 3
+    },
+    "showcase": true
+   },
+   {
+    "node": "m22:22-1",
+    "out": "cinder-hornet x5",
+    "to": {
+     "ashwing-ptarmigan": 3,
+     "glacier-yak": 2
+    }
+   },
+   {
+    "node": "m22:22-2",
+    "out": "cinder-hornet x5",
+    "to": {
+     "ashwing-ptarmigan": 3,
+     "glacier-wolf-pack": 2
+    }
+   },
+   {
+    "node": "m22:22-3",
+    "out": "cinder-hornet x5",
+    "to": {
+     "ashwing-ptarmigan": 3,
+     "glacier-wolf-pack": 2
+    }
+   },
+   {
+    "node": "m22:22-4",
+    "out": "cinder-hornet x5",
+    "to": {
+     "ashwing-ptarmigan": 3,
+     "glacier-yak": 2
+    }
+   },
+   {
+    "node": "m22:22-5",
+    "out": "cinder-hornet x5",
+    "to": {
+     "ashwing-ptarmigan": 3,
+     "glacier-wolf-pack": 2
+    }
+   },
+   {
+    "node": "m22:22-6",
+    "out": "cinder-hornet x5",
+    "to": {
+     "ashwing-ptarmigan": 3,
+     "glacier-wolf-pack": 2
+    }
+   },
+   {
+    "node": "m22:22-7",
+    "out": "cinder-hornet x5",
+    "to": {
+     "ashwing-ptarmigan": 3,
+     "glacier-wolf-pack": 2
+    }
+   },
+   {
+    "node": "m22:22-8",
+    "out": "cinder-hornet x2",
+    "to": {
+     "ashwing-ptarmigan": 2
+    }
+   },
+   {
+    "node": "m3:19-1",
+    "out": "fire-salamander x4",
+    "to": {
+     "obsidian-scorpion": 3,
+     "basalt-boar": 1
+    }
+   },
+   {
+    "node": "m3:19-3",
+    "out": "fire-salamander x4",
+    "to": {
+     "obsidian-scorpion": 3,
+     "dune-jackal": 1
+    }
+   },
+   {
+    "node": "m3:19-4",
+    "out": "fire-salamander x4",
+    "to": {
+     "obsidian-scorpion": 3,
+     "armadillo-guard": 1
+    }
+   },
+   {
+    "node": "m3:19-5",
+    "out": "fire-salamander x4",
+    "to": {
+     "obsidian-scorpion": 3,
+     "horned-lizard": 1
+    }
+   },
+   {
+    "node": "mn:8-A-4",
+    "out": "lantern-spark-fly x1",
+    "to": {
+     "glowworm-cluster": 1
+    }
+   }
+  ],
+  "orphans": [
+   "balloon-archer",
+   "platypus-spur",
+   "whip-spider",
+   "harbor-seal",
+   "gangrenous-leech",
+   "archerfish",
+   "wound-reaver",
+   "praying-mantis-striker",
+   "mole-cricket-megaphone",
+   "lantern-spark-fly"
+  ],
+  "log": [
+   "PRO mc 3-PRO-2: feral-tomcat -> razorbill",
+   "PRO mc 3-PRO-4: feral-tomcat -> razorbill",
+   "PRO mc 3-BPRO-1: chipmunk-skirmisher -> shell-drop-gull",
+   "PRO mc 3-BPRO-2: chipmunk-skirmisher -> shell-drop-gull",
+   "PRO mc 3-WPRO-1: balloon-archer -> great-skua",
+   "PRO mc 3-WPRO-2: feral-tomcat -> razorbill",
+   "PRO m2 4-BPRO-1: lotus-frog -> lions-mane-jelly",
+   "PRO m2 4-WPRO-1: platypus-spur -> lionfish",
+   "PRO m5 14-PRO-1: bramblewood-macaque -> marula-monkey",
+   "PRO m22 22-BPRO-2: cinder-hornet -> ashwing-ptarmigan",
+   "PRO m22 22-WPRO-1: cinder-hornet -> ashwing-ptarmigan",
+   "PRO m22 22-WPRO-2: cinder-hornet -> ashwing-ptarmigan",
+   "PRO m3 19-BPRO-1: fire-salamander -> obsidian-scorpion"
+  ]
+ },
+ "skills": [
+  {
+   "id": "springtail-hopper",
+   "was": "{\"speed\":{\"kind\":\"swift\"}}",
+   "now": "{\"swarm\":true}"
+  },
+  {
+   "id": "red-backed-salamander",
+   "was": "{\"regen\":2}",
+   "now": "{\"regen\":1,\"nursing\":1}"
+  },
+  {
+   "id": "meadow-rabbit",
+   "was": "{}",
+   "now": "{\"nursing\":1}"
+  },
+  {
+   "id": "chipmunk-cavalry",
+   "was": "{\"guardian\":true}",
+   "now": "{\"guardian\":true,\"inspiring\":1}"
+  },
+  {
+   "id": "cataphract-destrier",
+   "was": "{\"pounce\":6,\"overwhelm\":true}",
+   "now": "{\"pounce\":4,\"sweep\":1}"
+  },
+  {
+   "id": "conch-crawler",
+   "was": "{\"tide\":true,\"armor\":2}",
+   "now": "{\"tide\":true,\"armor\":1,\"shield\":2}"
+  },
+  {
+   "id": "open-ocean-hermit-crab",
+   "was": "{\"tide\":true,\"armor\":1}",
+   "now": "{\"tide\":true,\"armor\":1,\"shield\":1}"
+  },
+  {
+   "id": "razorbill",
+   "was": "{\"flying\":true,\"bleed\":1}",
+   "now": "{\"flying\":true,\"speed\":{\"kind\":\"swift\"}}"
+  },
+  {
+   "id": "heron-hag",
+   "was": "{\"leader\":true,\"pierce\":7,\"pounce\":3}",
+   "now": "{\"leader\":true,\"pierce\":7,\"pounce\":3,\"reach\":true}"
+  },
+  {
+   "id": "raft-spider",
+   "was": "{\"tide\":true,\"poison\":1}",
+   "now": "{\"tide\":true,\"poison\":1,\"reach\":true}"
+  },
+  {
+   "id": "swamp-alligator",
+   "was": "{\"armor\":2,\"bleed\":1}",
+   "now": "{\"armor\":2,\"bleed\":1,\"intimidate\":1}"
+  },
+  {
+   "id": "planarian-splitter",
+   "was": "{\"meiosis\":1}",
+   "now": "{\"regen\":2}"
+  },
+  {
+   "id": "bog-behemoth",
+   "was": "{\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":7,\"who\":\"self\"}]}",
+   "now": "{\"guardian\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":7,\"who\":\"self\"}],\"taunt\":true}"
+  },
+  {
+   "id": "fungus-gnat-cloud",
+   "was": "{\"flying\":true,\"poisonPowder\":1}",
+   "now": "{\"flying\":true,\"poisonPowder\":1,\"web\":1}"
+  },
+  {
+   "id": "carrion-fly-swarm",
+   "was": "{\"flying\":true,\"swarm\":true,\"carrion\":2}",
+   "now": "{\"flying\":true,\"swarm\":true,\"carrion\":2,\"carnage\":1}"
+  },
+  {
+   "id": "briarback-hedgehog",
+   "was": "{\"taunt\":true,\"bulldoze\":1}",
+   "now": "{\"taunt\":true,\"thorns\":1}"
+  },
+  {
+   "id": "mantis-shrimp",
+   "was": "{\"pounce\":2,\"pierce\":1}",
+   "now": "{\"pounce\":2,\"pierce\":1,\"crabClaws\":true}"
+  },
+  {
+   "id": "electric-ray",
+   "was": "{\"tide\":true,\"electricity\":1}",
+   "now": "{\"tide\":true,\"electricity\":1,\"weaken\":1}"
+  },
+  {
+   "id": "moon-jelly",
+   "was": "{\"tide\":true,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}]}",
+   "now": "{\"tide\":true,\"triggers\":[{\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}],\"weaken\":1}"
+  },
+  {
+   "id": "marula-monkey",
+   "was": "{\"tipsy\":{\"chance\":50,\"duration\":2}}",
+   "now": "{\"siege\":1,\"snipe\":1}"
+  },
+  {
+   "id": "ringed-seal",
+   "was": "{\"tide\":true,\"offspring\":1}",
+   "now": "{\"tide\":true,\"harden\":1}"
+  },
+  {
+   "id": "snow-ermine",
+   "was": "{\"evasive\":true,\"momentum\":true}",
+   "now": "{\"evasive\":true,\"momentum\":true,\"frostbite\":1}"
+  },
+  {
+   "id": "arctic-fox-raider",
+   "was": "{\"evasive\":true,\"pounce\":1}",
+   "now": "{\"evasive\":true,\"pounce\":1,\"frostbite\":1}"
+  },
+  {
+   "id": "wolfsbane-alpha",
+   "was": "{\"nocturnal\":true,\"leader\":true,\"bleed\":1,\"carnage\":3}",
+   "now": "{\"nocturnal\":true,\"leader\":true,\"bleed\":1,\"carnage\":3,\"wound\":1}"
+  },
+  {
+   "id": "owl-fletcher",
+   "was": "{\"flying\":true,\"nocturnal\":true,\"arrow\":1,\"dogfighter\":1}",
+   "now": "{\"flying\":true,\"nocturnal\":true,\"arrow\":1,\"dogfighter\":1,\"fletcher\":1}"
+  },
+  {
+   "id": "yeti",
+   "was": "{\"daunt\":2,\"guardian\":true}",
+   "now": "{\"daunt\":2,\"bulwark\":1}"
+  },
+  {
+   "id": "mountain-goat-climber",
+   "was": "{\"evasive\":true,\"anchor\":true}",
+   "now": "{\"evasive\":true,\"anchor\":true,\"herbalist\":1}"
+  },
+  {
+   "id": "frostbitten-wolverine",
+   "was": "{\"frostbite\":1}",
+   "now": "{\"frostbite\":1,\"frenzy\":true}"
+  },
+  {
+   "id": "great-horned-owl",
+   "was": "{\"flying\":true,\"nocturnal\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"damage\",\"amount\":4,\"dmgType\":\"physical\"}]}",
+   "now": "{\"flying\":true,\"nocturnal\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"damage\",\"amount\":4,\"dmgType\":\"physical\"}],\"backstab\":1}"
+  },
+  {
+   "id": "ashwing-ptarmigan",
+   "was": "{\"flying\":true,\"frostbite\":1,\"anchor\":true}",
+   "now": "{\"flying\":true,\"frostbite\":1,\"evasive\":true}"
+  },
+  {
+   "id": "tardigrade",
+   "was": "{\"invincible\":1}",
+   "now": "{\"sturdy\":true}"
+  },
+  {
+   "id": "fire-drake-hatchling",
+   "was": "{\"pounce\":2}",
+   "now": "{\"pounce\":2,\"gash\":1}"
+  },
+  {
+   "id": "glowworm-cluster",
+   "was": "{\"nocturnal\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}]}",
+   "now": "{\"nocturnal\":true,\"triggers\":[{\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}],\"illuminate\":true}"
+  }
+ ],
+ "flags": {
+  "orphans": [
+   "balloon-archer: {\"kind\":\"map\",\"id\":\"mc\",\"node\":\"3-7\"} -> pack 3 (m5, Map 17)",
+   "platypus-spur: {\"kind\":\"map\",\"id\":\"m2\",\"node\":\"4-3\"} -> out of play",
+   "whip-spider: {\"kind\":\"map\",\"id\":\"mt\",\"node\":\"16-7\"} -> pack 5 (mn, Map 34)",
+   "harbor-seal: {\"kind\":\"map\",\"id\":\"m6\",\"node\":\"17-8\"} -> out of play",
+   "gangrenous-leech: {\"kind\":\"map\",\"id\":\"m10\",\"node\":\"11-10\"} -> pack 4 (mv, Map 26)",
+   "archerfish: {\"kind\":\"map\",\"id\":\"mv\",\"node\":\"11-A-2\"} -> pack 4 (m21, Map 27)",
+   "wound-reaver: {\"kind\":\"map\",\"id\":\"mv\",\"node\":\"11-A-4\"} -> out of play",
+   "praying-mantis-striker: {\"kind\":\"map\",\"id\":\"m22\",\"node\":\"22-8\"} -> out of play",
+   "mole-cricket-megaphone: {\"kind\":\"map\",\"id\":\"m22\",\"node\":\"22-8\"} -> out of play",
+   "lantern-spark-fly: {\"kind\":\"map\",\"id\":\"mn\",\"node\":\"8-A-4\"} -> out of play"
+  ],
+  "cleared": [],
+  "set": [
+   "chipmunk-skirmisher",
+   "lotus-frog"
+  ]
+ },
+ "refit": [
+  {
+   "id": "springtail-hopper",
+   "what": "fits",
+   "pct": 86.1
+  },
+  {
+   "id": "red-backed-salamander",
+   "what": "nursing to Level 2",
+   "pct": "102.9 -> 85.5",
+   "fits": true
+  },
+  {
+   "id": "meadow-rabbit",
+   "what": "nursing to Level 2",
+   "pct": "126.9 -> 97.2",
+   "fits": true
+  },
+  {
+   "id": "chipmunk-cavalry",
+   "what": "inspiring to Level 2",
+   "pct": "105.5 -> 80.9",
+   "fits": true
+  },
+  {
+   "id": "cataphract-destrier",
+   "what": "fits",
+   "pct": 99.7
+  },
+  {
+   "id": "conch-crawler",
+   "what": "fits",
+   "pct": 80.3
+  },
+  {
+   "id": "open-ocean-hermit-crab",
+   "what": "fits",
+   "pct": 97.8
+  },
+  {
+   "id": "razorbill",
+   "what": "fits",
+   "pct": 75.7
+  },
+  {
+   "id": "heron-hag",
+   "what": "fits",
+   "pct": 93.9
+  },
+  {
+   "id": "raft-spider",
+   "what": "reach to Level 2",
+   "pct": "101.8 -> 96.7",
+   "fits": true
+  },
+  {
+   "id": "swamp-alligator",
+   "what": "fits",
+   "pct": 91.1
+  },
+  {
+   "id": "planarian-splitter",
+   "what": "fits",
+   "pct": 83.4
+  },
+  {
+   "id": "bog-behemoth",
+   "what": "fits",
+   "pct": 73.8
+  },
+  {
+   "id": "fungus-gnat-cloud",
+   "what": "fits",
+   "pct": 92.9
+  },
+  {
+   "id": "carrion-fly-swarm",
+   "what": "fits",
+   "pct": 83.1
+  },
+  {
+   "id": "briarback-hedgehog",
+   "what": "fits",
+   "pct": 95.9
+  },
+  {
+   "id": "mantis-shrimp",
+   "what": "fits",
+   "pct": 94.6
+  },
+  {
+   "id": "electric-ray",
+   "what": "fits",
+   "pct": 95.7
+  },
+  {
+   "id": "moon-jelly",
+   "what": "weaken to Level 2",
+   "pct": "102.6 -> 89.2",
+   "fits": true
+  },
+  {
+   "id": "marula-monkey",
+   "what": "fits",
+   "pct": 99.8
+  },
+  {
+   "id": "ringed-seal",
+   "what": "fits",
+   "pct": 70
+  },
+  {
+   "id": "snow-ermine",
+   "what": "fits",
+   "pct": 81.2
+  },
+  {
+   "id": "arctic-fox-raider",
+   "what": "fits",
+   "pct": 62.4
+  },
+  {
+   "id": "wolfsbane-alpha",
+   "what": "fits",
+   "pct": 84.3
+  },
+  {
+   "id": "owl-fletcher",
+   "what": "fits",
+   "pct": 80.1
+  },
+  {
+   "id": "yeti",
+   "what": "fits",
+   "pct": 94.1
+  },
+  {
+   "id": "mountain-goat-climber",
+   "what": "fits",
+   "pct": 67.2
+  },
+  {
+   "id": "frostbitten-wolverine",
+   "what": "fits",
+   "pct": 73.6
+  },
+  {
+   "id": "great-horned-owl",
+   "what": "fits",
+   "pct": 75.1
+  },
+  {
+   "id": "ashwing-ptarmigan",
+   "what": "fits",
+   "pct": 85.2
+  },
+  {
+   "id": "tardigrade",
+   "what": "fits",
+   "pct": 79.4
+  },
+  {
+   "id": "fire-drake-hatchling",
+   "what": "fits",
+   "pct": 92.2
+  },
+  {
+   "id": "glowworm-cluster",
+   "what": "fits",
+   "pct": 77.1
+  },
+  {
+   "id": "shell-drop-gull",
+   "what": "fits",
+   "pct": 96.7
+  },
+  {
+   "id": "great-skua",
+   "what": "fits",
+   "pct": 92.2
+  },
+  {
+   "id": "lionfish",
+   "what": "fits",
+   "pct": 91
+  },
+  {
+   "id": "lions-mane-jelly",
+   "what": "fits",
+   "pct": 95.3
+  },
+  {
+   "id": "conger-eel",
+   "what": "fits",
+   "pct": 87.6
+  },
+  {
+   "id": "pinecone-crossbill",
+   "what": "fits",
+   "pct": 85.8
+  },
+  {
+   "id": "timber-wolf-pack",
+   "what": "fits",
+   "pct": 89.2
+  },
+  {
+   "id": "lone-grey-wolf",
+   "what": "fits",
+   "pct": 86.2
+  },
+  {
+   "id": "red-billed-chough",
+   "what": "fits",
+   "pct": 82.3
+  },
+  {
+   "id": "bramblewood-macaque",
+   "what": "fits",
+   "pct": 74.5
+  },
+  {
+   "id": "obsidian-scorpion",
+   "what": "fits",
+   "pct": 83
+  },
+  {
+   "id": "monitor-rambler",
+   "what": "fits",
+   "pct": 77.9
+  },
+  {
+   "id": "rockslide-ram",
+   "what": "fits",
+   "pct": 96.3
+  },
+  {
+   "id": "prospector-mole",
+   "what": "fits",
+   "pct": 67
+  },
+  {
+   "id": "chipmunk-skirmisher",
+   "what": "unplaced (out of play): not checked",
+   "pct": 94.9
+  },
+  {
+   "id": "balloon-archer",
+   "what": "fits",
+   "pct": 87.4
+  },
+  {
+   "id": "feral-tomcat",
+   "what": "fits",
+   "pct": 86.1
+  },
+  {
+   "id": "platypus-spur",
+   "what": "unplaced (out of play): not checked",
+   "pct": 107.5
+  },
+  {
+   "id": "lotus-frog",
+   "what": "unplaced (out of play): not checked",
+   "pct": 94.5
+  },
+  {
+   "id": "river-mink",
+   "what": "fits",
+   "pct": 91.1
+  },
+  {
+   "id": "pinecone-sapper",
+   "what": "fits",
+   "pct": 84.3
+  },
+  {
+   "id": "whip-spider",
+   "what": "fits",
+   "pct": 77.1
+  },
+  {
+   "id": "harbor-seal",
+   "what": "unplaced (out of play): not checked",
+   "pct": 117.6
+  },
+  {
+   "id": "gangrenous-leech",
+   "what": "fits",
+   "pct": 77.8
+  },
+  {
+   "id": "archerfish",
+   "what": "fits",
+   "pct": 69.9
+  },
+  {
+   "id": "wound-reaver",
+   "what": "unplaced (out of play): not checked",
+   "pct": 114.2
+  },
+  {
+   "id": "cinder-hornet",
+   "what": "fits",
+   "pct": 75.7
+  },
+  {
+   "id": "praying-mantis-striker",
+   "what": "unplaced (out of play): not checked",
+   "pct": 127.7
+  },
+  {
+   "id": "mole-cricket-megaphone",
+   "what": "unplaced (out of play): not checked",
+   "pct": 109.2
+  },
+  {
+   "id": "fire-salamander",
+   "what": "fits",
+   "pct": 87.2
+  },
+  {
+   "id": "secretary-bird-stomper",
+   "what": "fits",
+   "pct": 82.3
+  },
+  {
+   "id": "the-gannet-queen",
+   "what": "unplaced (out of play): not checked",
+   "pct": 97.2
+  },
+  {
+   "id": "lantern-spark-fly",
+   "what": "unplaced (out of play): not checked",
+   "pct": 91.1
+  },
+  {
+   "id": "trash-panda-trickster",
+   "what": "unplaced (out of play): not checked",
+   "pct": 109.7
+  }
+ ],
+ "decks": [
+  {
+   "map": "m1",
+   "node": "0-1",
+   "why": [
+    "in more than 2 fights: silver-minnow",
+    "mix: one cost1 card shown (elder-willow for a copy of bee-forager)"
+   ],
+   "was": {
+    "bee-forager": 4,
+    "crossed-eyes": 4,
+    "honey-bee": 4,
+    "silver-minnow": 2,
+    "duck-paddler": 2,
+    "ant-scout": 4
+   },
+   "now": {
+    "ant-scout": 4,
+    "bee-forager": 3,
+    "crossed-eyes": 4,
+    "duck-paddler": 4,
+    "elder-willow": 1,
+    "honey-bee": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "m1",
+   "node": "0-2",
+   "why": [
+    "two-card family: worker-ant"
+   ],
+   "was": {
+    "ant-scout": 1,
+    "bee-sentry": 3,
+    "duck-paddler": 4,
+    "silver-minnow": 4,
+    "farm-dog": 4,
+    "worker-ant": 4
+   },
+   "now": {
+    "ant-scout": 4,
+    "bee-sentry": 4,
+    "duck-paddler": 4,
+    "farm-dog": 4,
+    "silver-minnow": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "m1",
+   "node": "0-4",
+   "why": [
+    "two-card family: pond-trout",
+    "mix: one cost1 card shown (thorn-shrike for a copy of chipmunk-forager)"
+   ],
+   "was": {
+    "chipmunk-forager": 4,
+    "honey-bee": 4,
+    "pond-trout": 2,
+    "worker-ant": 2,
+    "silver-minnow": 4,
+    "earthworm": 4
+   },
+   "now": {
+    "chipmunk-forager": 3,
+    "earthworm": 4,
+    "honey-bee": 4,
+    "silver-minnow": 4,
+    "thorn-shrike": 1,
+    "worker-ant": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mf",
+   "node": "1-1",
+   "why": [
+    "off the pool: jackrabbit-sprinter"
+   ],
+   "was": {
+    "chipmunk-cavalry": 4,
+    "cottontail": 1,
+    "cricket-drummer": 4,
+    "hedgerow-shrew": 4,
+    "jackrabbit-sprinter": 3,
+    "meadow-rabbit": 4
+   },
+   "now": {
+    "bramble-sprout": 3,
+    "chipmunk-cavalry": 4,
+    "cottontail": 1,
+    "cricket-drummer": 4,
+    "hedgerow-shrew": 4,
+    "meadow-rabbit": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mf",
+   "node": "1-2",
+   "why": [
+    "off the pool: house-cat",
+    "K14: cottontail"
+   ],
+   "was": {
+    "chipmunk-cavalry": 4,
+    "cricket-drummer": 4,
+    "house-cat": 1,
+    "cottontail": 4,
+    "dormouse": 3,
+    "meadow-rabbit": 4
+   },
+   "now": {
+    "bramble-sprout": 3,
+    "chipmunk-cavalry": 4,
+    "cottontail": 1,
+    "cricket-drummer": 4,
+    "dormouse": 4,
+    "meadow-rabbit": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mf",
+   "node": "1-3",
+   "why": [
+    "off the pool: house-cat",
+    "off the pool: jackrabbit-sprinter"
+   ],
+   "was": {
+    "bramble-sprout": 4,
+    "chipmunk-cavalry": 4,
+    "dormouse": 3,
+    "house-cat": 1,
+    "jackrabbit-sprinter": 4,
+    "meadow-rabbit": 4
+   },
+   "now": {
+    "bramble-sprout": 4,
+    "chipmunk-cavalry": 4,
+    "dormouse": 4,
+    "meadow-rabbit": 4,
+    "slow-worm": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mf",
+   "node": "1-4",
+   "why": [
+    "in more than 4 fights: meadow-rabbit"
+   ],
+   "was": {
+    "bramble-sprout": 4,
+    "chipmunk-cavalry": 4,
+    "cottontail": 1,
+    "dormouse": 4,
+    "hedgerow-shrew": 4,
+    "meadow-rabbit": 3
+   },
+   "now": {
+    "bramble-sprout": 4,
+    "chipmunk-cavalry": 4,
+    "cottontail": 1,
+    "dormouse": 4,
+    "hedgerow-shrew": 4,
+    "slow-worm": 3
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mf",
+   "node": "1-5",
+   "why": [
+    "mix: one cost1 card shown (opossum-faker for a copy of meadow-rabbit)"
+   ],
+   "was": {
+    "bramble-sprout": 4,
+    "jackrabbit-sprinter": 4,
+    "meadow-rabbit": 4,
+    "robin-redbreast": 4,
+    "spitfire-sawfly-grubs": 4
+   },
+   "now": {
+    "bramble-sprout": 4,
+    "jackrabbit-sprinter": 4,
+    "meadow-rabbit": 3,
+    "opossum-faker": 1,
+    "robin-redbreast": 4,
+    "spitfire-sawfly-grubs": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mq",
+   "node": "1-A-1",
+   "why": [
+    "K14: bee-forager",
+    "K14: chipmunk-cavalry",
+    "in more than 4 fights: cottontail"
+   ],
+   "was": {
+    "cottontail": 1,
+    "dormouse": 1,
+    "bee-forager": 2,
+    "chipmunk-cavalry": 4,
+    "puddle-skimmer": 2
+   },
+   "now": {
+    "bee-forager": 1,
+    "buck-brawler": 3,
+    "chipmunk-cavalry": 1,
+    "dormouse": 1,
+    "puddle-skimmer": 4
+   },
+   "size": "10 -> 10"
+  },
+  {
+   "map": "mq",
+   "node": "1-A-2",
+   "why": [
+    "K14: chipmunk-cavalry",
+    "K14: cottontail"
+   ],
+   "was": {
+    "chipmunk-cavalry": 4,
+    "dormouse": 1,
+    "meadow-rabbit": 1,
+    "robin-redbreast": 2,
+    "cottontail": 2
+   },
+   "now": {
+    "buck-brawler": 2,
+    "chipmunk-cavalry": 1,
+    "cottontail": 1,
+    "dormouse": 1,
+    "meadow-rabbit": 1,
+    "robin-redbreast": 4
+   },
+   "size": "10 -> 10"
+  },
+  {
+   "map": "mq",
+   "node": "1-A-3",
+   "why": [
+    "K14: bee-forager",
+    "K14: chipmunk-cavalry",
+    "K14: dormouse"
+   ],
+   "was": {
+    "bee-forager": 2,
+    "chipmunk-cavalry": 2,
+    "cottontail": 1,
+    "dormouse": 4,
+    "robin-redbreast": 1
+   },
+   "now": {
+    "bee-forager": 1,
+    "chipmunk-cavalry": 1,
+    "cottontail": 1,
+    "dormouse": 1,
+    "field-mouse": 2,
+    "robin-redbreast": 4
+   },
+   "size": "10 -> 10"
+  },
+  {
+   "map": "mq",
+   "node": "1-A-4",
+   "why": [
+    "K14: ant-scout",
+    "K14: meadow-rabbit",
+    "K14: cottontail"
+   ],
+   "was": {
+    "ant-scout": 2,
+    "dormouse": 1,
+    "meadow-rabbit": 2,
+    "cottontail": 2,
+    "robin-redbreast": 4
+   },
+   "now": {
+    "ant-scout": 1,
+    "cottontail": 1,
+    "dormouse": 1,
+    "meadow-rabbit": 1,
+    "red-backed-salamander": 3,
+    "robin-redbreast": 4
+   },
+   "size": "11 -> 11"
+  },
+  {
+   "map": "mq",
+   "node": "1-A-5",
+   "why": [
+    "off the pool: puddle-skimmer",
+    "K14: robin-redbreast",
+    "K14: honey-bee"
+   ],
+   "was": {
+    "lucky-hopper": 2,
+    "puddle-skimmer": 1,
+    "robin-redbreast": 4,
+    "cottontail": 1,
+    "honey-bee": 2
+   },
+   "now": {
+    "cottontail": 1,
+    "field-crow": 3,
+    "honey-bee": 1,
+    "lucky-hopper": 4,
+    "robin-redbreast": 1
+   },
+   "size": "10 -> 10"
+  },
+  {
+   "map": "ml",
+   "node": "15-3",
+   "why": [
+    "ROADFIX8-1 a: grown 18 -> 20 cards from its list"
+   ],
+   "was": {
+    "cataphract-destrier": 4,
+    "grass-viper": 4,
+    "pronghorn-racer": 2,
+    "quarry-mole": 4,
+    "warhorse-charger": 4
+   },
+   "now": {
+    "cataphract-destrier": 4,
+    "grass-viper": 4,
+    "pronghorn-racer": 4,
+    "quarry-mole": 4,
+    "warhorse-charger": 4
+   },
+   "size": "18 -> 20"
+  },
+  {
+   "map": "ml",
+   "node": "15-6",
+   "why": [
+    "ROADFIX8-1 a: grown 16 -> 20 cards from its list"
+   ],
+   "was": {
+    "elderhorn-monarch": 2,
+    "grass-viper": 4,
+    "plains-zebra": 4,
+    "pronghorn-racer": 2,
+    "warhorse-charger": 4
+   },
+   "now": {
+    "elderhorn-monarch": 4,
+    "grass-viper": 4,
+    "plains-zebra": 4,
+    "pronghorn-racer": 4,
+    "warhorse-charger": 4
+   },
+   "size": "16 -> 20"
+  },
+  {
+   "map": "ml",
+   "node": "15-7",
+   "why": [
+    "in more than 5 fights: warhorse-charger",
+    "ROADFIX8-1 a: grown 17 -> 20 cards from its list"
+   ],
+   "was": {
+    "border-collie": 4,
+    "cataphract-destrier": 4,
+    "gale-swift": 4,
+    "pronghorn-racer": 4,
+    "warhorse-charger": 1
+   },
+   "now": {
+    "border-collie": 4,
+    "cataphract-destrier": 4,
+    "fox-warchief": 4,
+    "gale-swift": 4,
+    "pronghorn-racer": 4
+   },
+   "size": "17 -> 20"
+  },
+  {
+   "map": "mb",
+   "node": "2-1",
+   "why": [
+    "off the pool: salvager-hermit-crab"
+   ],
+   "was": {
+    "conch-crawler": 4,
+    "gull-thief": 4,
+    "limpet-clinger": 4,
+    "rock-pool-starfish": 4,
+    "salvager-hermit-crab": 4
+   },
+   "now": {
+    "anvil-thrush": 4,
+    "conch-crawler": 4,
+    "gull-thief": 4,
+    "limpet-clinger": 4,
+    "rock-pool-starfish": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mb",
+   "node": "2-2",
+   "why": [
+    "off the pool: salvager-hermit-crab"
+   ],
+   "was": {
+    "conch-crawler": 4,
+    "duck-paddler": 1,
+    "gull-thief": 3,
+    "limpet-clinger": 4,
+    "rock-pool-starfish": 4,
+    "salvager-hermit-crab": 4
+   },
+   "now": {
+    "anvil-thrush": 3,
+    "conch-crawler": 4,
+    "duck-paddler": 1,
+    "gull-thief": 4,
+    "limpet-clinger": 4,
+    "rock-pool-starfish": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mb",
+   "node": "2-3",
+   "why": [
+    "off the pool: salvager-hermit-crab"
+   ],
+   "was": {
+    "conch-crawler": 4,
+    "duck-paddler": 1,
+    "oystercatcher": 4,
+    "salvager-hermit-crab": 4,
+    "sea-turtle-elder": 4
+   },
+   "now": {
+    "anvil-thrush": 4,
+    "conch-crawler": 4,
+    "duck-paddler": 1,
+    "oystercatcher": 4,
+    "sea-turtle-elder": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mb",
+   "node": "2-4",
+   "why": [
+    "its leader oystercatcher out of its deck (owner 12-01 22:43)",
+    "off the pool: salvager-hermit-crab",
+    "boss unit open-ocean-hermit-crab before its boss",
+    "mix: one wait0 card shown (robin-redbreast for a copy of gull-thief)"
+   ],
+   "was": {
+    "conch-herald": 4,
+    "gull-thief": 1,
+    "oystercatcher": 4,
+    "salvager-hermit-crab": 4,
+    "open-ocean-hermit-crab": 2,
+    "limpet-clinger": 4
+   },
+   "now": {
+    "conch-crawler": 3,
+    "conch-herald": 4,
+    "gull-thief": 3,
+    "limpet-clinger": 4,
+    "robin-redbreast": 1,
+    "sea-turtle-elder": 4
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "mb",
+   "node": "2-5",
+   "why": [
+    "its leader open-ocean-hermit-crab out of its deck (owner 12-01 22:43)"
+   ],
+   "was": {
+    "driftwood-crab": 4,
+    "limpet-clinger": 4,
+    "open-ocean-hermit-crab": 1,
+    "rock-pool-starfish": 4,
+    "salvager-hermit-crab": 4
+   },
+   "now": {
+    "driftwood-crab": 4,
+    "gull-thief": 1,
+    "limpet-clinger": 4,
+    "rock-pool-starfish": 4,
+    "salvager-hermit-crab": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mc",
+   "node": "3-1",
+   "why": [
+    "K14: gull-thief",
+    "K14: limpet-clinger",
+    "in more than 5 fights: gull-thief",
+    "in more than 5 fights: limpet-clinger"
+   ],
+   "was": {
+    "gannet-nestweaver": 2,
+    "gull-thief": 3,
+    "limpet-clinger": 4,
+    "puffin-diver": 4,
+    "razorbill": 4
+   },
+   "now": {
+    "cormorant": 1,
+    "gannet-nestweaver": 4,
+    "kittiwake-flock": 4,
+    "puffin-diver": 4,
+    "razorbill": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mc",
+   "node": "3-2",
+   "why": [
+    "off the pool: hawk-arrowkeeper",
+    "K14: limpet-clinger",
+    "in more than 5 fights: limpet-clinger",
+    "one razorbill for a copy of beachcomber-sanderling",
+    "its 11-11 Auto showcase leader razorbill pinned again (back on the list with the biome swap)"
+   ],
+   "was": {
+    "beachcomber-sanderling": 3,
+    "puffin-diver": 1,
+    "hawk-arrowkeeper": 1,
+    "gannet-nestweaver": 4,
+    "gull-thief": 1,
+    "limpet-clinger": 2
+   },
+   "now": {
+    "beachcomber-sanderling": 3,
+    "gannet-nestweaver": 4,
+    "gull-thief": 1,
+    "puffin-diver": 3,
+    "razorbill": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "mc",
+   "node": "3-3",
+   "why": [
+    "K14: limpet-clinger",
+    "in more than 5 fights: gannet-nestweaver"
+   ],
+   "was": {
+    "cormorant": 1,
+    "gannet-nestweaver": 2,
+    "gull-thief": 1,
+    "hawk-arrowkeeper": 4,
+    "limpet-clinger": 3,
+    "razorbill": 4
+   },
+   "now": {
+    "cormorant": 4,
+    "gull-thief": 1,
+    "hawk-arrowkeeper": 4,
+    "limpet-clinger": 1,
+    "razorbill": 4,
+    "shell-drop-gull": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mc",
+   "node": "3-5",
+   "why": [
+    "K14: limpet-clinger",
+    "K14: gull-thief"
+   ],
+   "was": {
+    "hawk-arrowkeeper": 3,
+    "peregrine-stooper": 4,
+    "limpet-clinger": 4,
+    "gannet-nestweaver": 2,
+    "gull-thief": 2,
+    "beachcomber-sanderling": 2,
+    "puffin-diver": 2
+   },
+   "now": {
+    "beachcomber-sanderling": 4,
+    "gannet-nestweaver": 4,
+    "gull-thief": 1,
+    "hawk-arrowkeeper": 3,
+    "limpet-clinger": 1,
+    "peregrine-stooper": 4,
+    "puffin-diver": 2
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "mc",
+   "node": "3-6",
+   "why": [
+    "K14: chipmunk-cavalry",
+    "K14: gull-thief",
+    "K14: limpet-clinger"
+   ],
+   "was": {
+    "beachcomber-sanderling": 3,
+    "chipmunk-cavalry": 2,
+    "gull-thief": 2,
+    "kittiwake-flock": 2,
+    "limpet-clinger": 4,
+    "razorbill": 3
+   },
+   "now": {
+    "beachcomber-sanderling": 4,
+    "chipmunk-cavalry": 1,
+    "cormorant": 1,
+    "gull-thief": 1,
+    "kittiwake-flock": 4,
+    "limpet-clinger": 1,
+    "razorbill": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mc",
+   "node": "3-7",
+   "why": [
+    "its leader peak-condor out of its deck (owner 12-01 22:43)",
+    "K14: limpet-clinger",
+    "mix: one status card shown (great-skua for a copy of limpet-clinger)"
+   ],
+   "was": {
+    "cormorant": 2,
+    "gannet-nestweaver": 4,
+    "kittiwake-flock": 1,
+    "peak-condor": 3,
+    "limpet-clinger": 4,
+    "chipmunk-cavalry": 1,
+    "hawk-arrowkeeper": 4
+   },
+   "now": {
+    "beachcomber-sanderling": 1,
+    "chipmunk-cavalry": 1,
+    "cormorant": 4,
+    "gannet-nestweaver": 4,
+    "great-skua": 1,
+    "hawk-arrowkeeper": 4,
+    "kittiwake-flock": 4
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "mp",
+   "node": "2-A-1",
+   "why": [
+    "mix: one wait0 card shown (beaver-builder for a copy of pond-algae)"
+   ],
+   "was": {
+    "duck-paddler": 1,
+    "grass-snake": 4,
+    "lodge-engineer": 3,
+    "pond-algae": 2,
+    "raft-spider": 1
+   },
+   "now": {
+    "beaver-builder": 1,
+    "duck-paddler": 1,
+    "grass-snake": 4,
+    "lodge-engineer": 3,
+    "pond-algae": 1,
+    "raft-spider": 1
+   },
+   "size": "11 -> 11"
+  },
+  {
+   "map": "mp",
+   "node": "2-A-2",
+   "why": [
+    "K14: duck-paddler"
+   ],
+   "was": {
+    "duck-paddler": 3,
+    "lodge-engineer": 3,
+    "raft-spider": 1,
+    "muskrat-reedgatherer": 2,
+    "beaver-lumberjack": 4
+   },
+   "now": {
+    "beaver-lumberjack": 4,
+    "duck-paddler": 1,
+    "lodge-engineer": 3,
+    "muskrat-reedgatherer": 4,
+    "raft-spider": 1
+   },
+   "size": "13 -> 13"
+  },
+  {
+   "map": "mp",
+   "node": "2-A-3",
+   "why": [
+    "off the pool: grass-snake"
+   ],
+   "was": {
+    "beaver-lumberjack": 1,
+    "grass-snake": 4,
+    "lodge-engineer": 4,
+    "pond-algae": 2,
+    "water-shrew": 1,
+    "muskrat-reedgatherer": 2
+   },
+   "now": {
+    "beaver-lumberjack": 1,
+    "lodge-engineer": 4,
+    "muskrat-reedgatherer": 4,
+    "pond-algae": 4,
+    "water-shrew": 1
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mp",
+   "node": "2-A-4",
+   "why": [
+    "off the pool: grass-snake",
+    "K14: duck-paddler"
+   ],
+   "was": {
+    "grass-snake": 2,
+    "raft-spider": 2,
+    "water-shrew": 2,
+    "muskrat-reedgatherer": 2,
+    "duck-paddler": 2
+   },
+   "now": {
+    "duck-paddler": 1,
+    "muskrat-reedgatherer": 2,
+    "raft-spider": 4,
+    "water-shrew": 3
+   },
+   "size": "10 -> 10"
+  },
+  {
+   "map": "mp",
+   "node": "2-A-5",
+   "why": [
+    "off the pool: grass-snake",
+    "boss unit old-sturgeon before its boss",
+    "mix: one wait0 card shown (mallard-marauder for a copy of muskrat-reedgatherer)",
+    "ROADFIX8-1 a: grown 10 -> 20 cards from its list"
+   ],
+   "was": {
+    "grass-snake": 2,
+    "lodge-engineer": 2,
+    "muskrat-reedgatherer": 2,
+    "water-shrew": 1,
+    "beaver-lumberjack": 2,
+    "old-sturgeon": 1
+   },
+   "now": {
+    "beaver-builder": 1,
+    "beaver-lumberjack": 4,
+    "lodge-engineer": 4,
+    "mallard-marauder": 3,
+    "muskrat-reedgatherer": 4,
+    "water-shrew": 4
+   },
+   "size": "10 -> 20"
+  },
+  {
+   "map": "mp",
+   "node": "2-A-6",
+   "why": [
+    "ROADFIX8-1 a: grown 10 -> 20 cards from its list"
+   ],
+   "was": {
+    "lodge-engineer": 4,
+    "muskrat-reedgatherer": 1,
+    "raft-spider": 2,
+    "duck-paddler": 1,
+    "water-shrew": 2
+   },
+   "now": {
+    "beaver-builder": 3,
+    "duck-paddler": 1,
+    "lodge-engineer": 4,
+    "muskrat-reedgatherer": 4,
+    "raft-spider": 4,
+    "water-shrew": 4
+   },
+   "size": "10 -> 20"
+  },
+  {
+   "map": "mp",
+   "node": "2-A-7",
+   "why": [
+    "its leader old-sturgeon out of its deck (owner 12-01 22:43)",
+    "K14: duck-paddler"
+   ],
+   "was": {
+    "lodge-engineer": 3,
+    "muskrat-reedgatherer": 1,
+    "old-sturgeon": 2,
+    "raft-spider": 1,
+    "riverworks-bastion": 1,
+    "pond-algae": 2,
+    "duck-paddler": 2
+   },
+   "now": {
+    "duck-paddler": 1,
+    "lodge-engineer": 3,
+    "muskrat-reedgatherer": 1,
+    "pond-algae": 3,
+    "raft-spider": 3,
+    "riverworks-bastion": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "mw",
+   "node": "5-2",
+   "why": [
+    "off the pool: fire-ant-raft"
+   ],
+   "was": {
+    "crocodile-ambusher": 4,
+    "fire-ant-raft": 1,
+    "muskrat-reedgatherer": 1,
+    "nutria-reedcutter": 4,
+    "swamp-alligator": 4
+   },
+   "now": {
+    "crocodile-ambusher": 4,
+    "muskrat-reedgatherer": 1,
+    "nutria-reedcutter": 4,
+    "planarian-splitter": 1,
+    "swamp-alligator": 4
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mw",
+   "node": "5-4",
+   "why": [
+    "off the pool: fire-ant-raft"
+   ],
+   "was": {
+    "bog-leech": 2,
+    "fire-ant-raft": 4,
+    "marsh-mallow-hare": 4,
+    "raft-spider": 4,
+    "swamp-alligator": 4
+   },
+   "now": {
+    "bog-leech": 4,
+    "crocodile-ambusher": 2,
+    "marsh-mallow-hare": 4,
+    "raft-spider": 4,
+    "swamp-alligator": 4
+   },
+   "size": "18 -> 18"
+  },
+  {
+   "map": "mw",
+   "node": "5-5",
+   "why": [
+    "K14: muskrat-reedgatherer"
+   ],
+   "was": {
+    "fire-ant-raft": 4,
+    "muskrat-reedgatherer": 4,
+    "nutria-reedcutter": 4,
+    "planarian-splitter": 1,
+    "raft-spider": 1
+   },
+   "now": {
+    "fire-ant-raft": 4,
+    "muskrat-reedgatherer": 1,
+    "nutria-reedcutter": 4,
+    "planarian-splitter": 1,
+    "raft-spider": 4
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mw",
+   "node": "5-6",
+   "why": [
+    "K14: muskrat-reedgatherer",
+    "ROADFIX8-1 a: grown 17 -> 20 cards from its list"
+   ],
+   "was": {
+    "bog-leech": 4,
+    "marsh-mallow-hare": 4,
+    "muskrat-reedgatherer": 2,
+    "nutria-reedcutter": 2,
+    "raft-spider": 3,
+    "crocodile-ambusher": 2
+   },
+   "now": {
+    "bog-leech": 4,
+    "crocodile-ambusher": 3,
+    "marsh-mallow-hare": 4,
+    "muskrat-reedgatherer": 1,
+    "nutria-reedcutter": 4,
+    "raft-spider": 4
+   },
+   "size": "17 -> 20"
+  },
+  {
+   "map": "mw",
+   "node": "5-7",
+   "why": [
+    "K14: muskrat-reedgatherer"
+   ],
+   "was": {
+    "bog-leech": 4,
+    "cypress-root-lurker": 4,
+    "marsh-mallow-hare": 4,
+    "muskrat-reedgatherer": 3,
+    "nutria-reedcutter": 2,
+    "raft-spider": 2
+   },
+   "now": {
+    "bog-leech": 4,
+    "cypress-root-lurker": 4,
+    "marsh-mallow-hare": 4,
+    "muskrat-reedgatherer": 1,
+    "nutria-reedcutter": 4,
+    "raft-spider": 2
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "m8",
+   "node": "6-1",
+   "why": [
+    "its leader lamprey out of its deck (owner 12-01 22:43)",
+    "K14: crocodile-ambusher",
+    "K14: pond-algae"
+   ],
+   "was": {
+    "crocodile-ambusher": 4,
+    "lamprey": 4,
+    "mosquito-cloud": 4,
+    "pond-algae": 2,
+    "venomlord-serpent": 4
+   },
+   "now": {
+    "crocodile-ambusher": 1,
+    "matamata": 4,
+    "mosquito-cloud": 4,
+    "pond-algae": 1,
+    "trident-caiman": 4,
+    "venomlord-serpent": 4
+   },
+   "size": "18 -> 18"
+  },
+  {
+   "map": "m8",
+   "node": "6-2",
+   "why": [
+    "its leader cypress-root-lurker out of its deck (owner 12-01 22:43)"
+   ],
+   "was": {
+    "booming-bittern": 4,
+    "cypress-root-lurker": 3,
+    "lamprey": 4,
+    "matamata": 4,
+    "pond-algae": 1,
+    "venomlord-serpent": 4
+   },
+   "now": {
+    "booming-bittern": 4,
+    "lamprey": 4,
+    "matamata": 4,
+    "pond-algae": 1,
+    "trident-caiman": 3,
+    "venomlord-serpent": 4
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "m8",
+   "node": "6-3",
+   "why": [
+    "its leader lamprey out of its deck (owner 12-01 22:43)",
+    "K14: crocodile-ambusher",
+    "K14: pond-algae"
+   ],
+   "was": {
+    "booming-bittern": 4,
+    "constrictor-coil": 2,
+    "crocodile-ambusher": 4,
+    "lamprey": 4,
+    "pond-algae": 4
+   },
+   "now": {
+    "booming-bittern": 4,
+    "constrictor-coil": 4,
+    "crocodile-ambusher": 1,
+    "pond-algae": 1,
+    "rot-swollen-carcass": 4,
+    "trident-caiman": 4
+   },
+   "size": "18 -> 18"
+  },
+  {
+   "map": "m8",
+   "node": "6-4",
+   "why": [
+    "K14: crocodile-ambusher"
+   ],
+   "was": {
+    "crocodile-ambusher": 4,
+    "mosquito-cloud": 4,
+    "pond-algae": 1,
+    "venomlord-serpent": 4
+   },
+   "now": {
+    "crocodile-ambusher": 1,
+    "mosquito-cloud": 4,
+    "peat-cutter-vole": 3,
+    "pond-algae": 1,
+    "venomlord-serpent": 4
+   },
+   "size": "13 -> 13"
+  },
+  {
+   "map": "m8",
+   "node": "6-6",
+   "why": [
+    "boss unit alligator-gar before its boss",
+    "two-card family: rot-swollen-carcass"
+   ],
+   "was": {
+    "booming-bittern": 2,
+    "cypress-root-lurker": 1,
+    "matamata": 2,
+    "rot-swollen-carcass": 2,
+    "venomlord-serpent": 2,
+    "mosquito-cloud": 4,
+    "alligator-gar": 2
+   },
+   "now": {
+    "booming-bittern": 4,
+    "cypress-root-lurker": 1,
+    "matamata": 2,
+    "mosquito-cloud": 4,
+    "venomlord-serpent": 4
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "m8",
+   "node": "6-7",
+   "why": [
+    "K14: crocodile-ambusher",
+    "two-card family: venomlord-serpent"
+   ],
+   "was": {
+    "constrictor-coil": 1,
+    "crocodile-ambusher": 4,
+    "lamprey": 1,
+    "trident-caiman": 2,
+    "venomlord-serpent": 2,
+    "mosquito-cloud": 2
+   },
+   "now": {
+    "constrictor-coil": 4,
+    "crocodile-ambusher": 1,
+    "lamprey": 3,
+    "mosquito-cloud": 2,
+    "trident-caiman": 2
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "m8",
+   "node": "6-8",
+   "why": [
+    "K14: cypress-root-lurker"
+   ],
+   "was": {
+    "alligator-gar": 3,
+    "barrow-leech-bat": 3,
+    "cypress-root-lurker": 3,
+    "lamprey": 4,
+    "matamata": 4,
+    "trident-caiman": 2
+   },
+   "now": {
+    "alligator-gar": 3,
+    "barrow-leech-bat": 3,
+    "cypress-root-lurker": 1,
+    "lamprey": 4,
+    "matamata": 4,
+    "trident-caiman": 4
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "mu",
+   "node": "7-2",
+   "why": [
+    "off the pool: compost-grub",
+    "K14: earthworm"
+   ],
+   "was": {
+    "amber-cicada": 4,
+    "cypress-root-lurker": 1,
+    "hawthorn-shieldbug": 3,
+    "puffball-bombardier": 2,
+    "earthworm": 4,
+    "compost-grub": 3
+   },
+   "now": {
+    "amber-cicada": 4,
+    "baby-horned-capybara": 3,
+    "cypress-root-lurker": 1,
+    "earthworm": 1,
+    "hawthorn-shieldbug": 4,
+    "puffball-bombardier": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mu",
+   "node": "7-3",
+   "why": [
+    "two-card family: earthworm"
+   ],
+   "was": {
+    "fungus-gnat-cloud": 4,
+    "hawthorn-shieldbug": 1,
+    "leopard-slug": 2,
+    "puffball-bombardier": 3,
+    "earthworm": 1,
+    "planarian-splitter": 4
+   },
+   "now": {
+    "fungus-gnat-cloud": 4,
+    "hawthorn-shieldbug": 1,
+    "leopard-slug": 2,
+    "planarian-splitter": 4,
+    "puffball-bombardier": 4
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mu",
+   "node": "7-4",
+   "why": [
+    "off the pool: amber-cicada",
+    "off the pool: compost-grub",
+    "K14: earthworm"
+   ],
+   "was": {
+    "amber-cicada": 3,
+    "fungus-gnat-cloud": 4,
+    "puffball-bombardier": 2,
+    "compost-grub": 3,
+    "earthworm": 4
+   },
+   "now": {
+    "baby-horned-capybara": 4,
+    "earthworm": 1,
+    "fungus-gnat-cloud": 4,
+    "leopard-slug": 3,
+    "puffball-bombardier": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mu",
+   "node": "7-5",
+   "why": [
+    "off the pool: amber-cicada",
+    "off the pool: compost-grub"
+   ],
+   "was": {
+    "amber-cicada": 2,
+    "cypress-root-lurker": 1,
+    "hawthorn-shieldbug": 4,
+    "phoenix-mushrooms": 3,
+    "sleepless-shrew": 4,
+    "compost-grub": 4
+   },
+   "now": {
+    "baby-horned-capybara": 2,
+    "cypress-root-lurker": 1,
+    "hawthorn-shieldbug": 4,
+    "phoenix-mushrooms": 3,
+    "planarian-splitter": 4,
+    "sleepless-shrew": 4
+   },
+   "size": "18 -> 18"
+  },
+  {
+   "map": "mu",
+   "node": "7-6",
+   "why": [
+    "off the pool: compost-grub",
+    "K14: earthworm"
+   ],
+   "was": {
+    "corpse-flower-beetle": 3,
+    "wolf-spider-mother": 3,
+    "puffball-bombardier": 4,
+    "cypress-root-lurker": 1,
+    "earthworm": 4,
+    "compost-grub": 2,
+    "hawthorn-shieldbug": 2
+   },
+   "now": {
+    "baby-horned-capybara": 3,
+    "corpse-flower-beetle": 3,
+    "cypress-root-lurker": 1,
+    "earthworm": 1,
+    "hawthorn-shieldbug": 4,
+    "puffball-bombardier": 4,
+    "wolf-spider-mother": 3
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "mh",
+   "node": "12-1",
+   "why": [
+    "in more than 5 fights: briarback-hedgehog"
+   ],
+   "was": {
+    "barkplate-beetle": 4,
+    "bison-bulldozer": 4,
+    "briarback-hedgehog": 1,
+    "clover-butterfly": 4,
+    "gallery-orb-weaver": 4
+   },
+   "now": {
+    "barkplate-beetle": 4,
+    "bison-bulldozer": 4,
+    "clover-butterfly": 4,
+    "fawn-scout": 1,
+    "gallery-orb-weaver": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mh",
+   "node": "12-2",
+   "why": [
+    "K14: anvil-thrush"
+   ],
+   "was": {
+    "barkplate-beetle": 4,
+    "briarback-hedgehog": 4,
+    "cunning-vixen": 4,
+    "gallery-orb-weaver": 4,
+    "anvil-thrush": 2
+   },
+   "now": {
+    "anvil-thrush": 1,
+    "barkplate-beetle": 4,
+    "briarback-hedgehog": 4,
+    "cunning-vixen": 4,
+    "fawn-scout": 1,
+    "gallery-orb-weaver": 4
+   },
+   "size": "18 -> 18"
+  },
+  {
+   "map": "mh",
+   "node": "12-3",
+   "why": [
+    "K14: anvil-thrush"
+   ],
+   "was": {
+    "anvil-thrush": 4,
+    "barkplate-beetle": 4,
+    "bison-bulldozer": 2,
+    "briarback-hedgehog": 4
+   },
+   "now": {
+    "anvil-thrush": 1,
+    "barkplate-beetle": 4,
+    "bison-bulldozer": 4,
+    "briarback-hedgehog": 5
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mh",
+   "node": "12-4",
+   "why": [
+    "in more than 5 fights: barkplate-beetle"
+   ],
+   "was": {
+    "barkplate-beetle": 3,
+    "bison-bulldozer": 4,
+    "briarback-hedgehog": 4,
+    "gallery-orb-weaver": 4,
+    "hedgerow-shrew": 1
+   },
+   "now": {
+    "bison-bulldozer": 4,
+    "briarback-hedgehog": 4,
+    "fawn-scout": 3,
+    "gallery-orb-weaver": 4,
+    "hedgerow-shrew": 1
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mh",
+   "node": "12-5",
+   "why": [
+    "in more than 5 fights: gallery-orb-weaver"
+   ],
+   "was": {
+    "bison-bulldozer": 4,
+    "briarback-hedgehog": 4,
+    "cunning-vixen": 3,
+    "gallery-orb-weaver": 1,
+    "barkplate-beetle": 4
+   },
+   "now": {
+    "barkplate-beetle": 4,
+    "bison-bulldozer": 4,
+    "briarback-hedgehog": 4,
+    "cunning-vixen": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mh",
+   "node": "12-6",
+   "why": [
+    "its leader hollow-belly-rat out of its deck (owner 12-01 22:43)"
+   ],
+   "was": {
+    "bison-bulldozer": 2,
+    "cunning-vixen": 2,
+    "fawn-scout": 1,
+    "gallery-orb-weaver": 1,
+    "hollow-belly-rat": 3,
+    "briarback-hedgehog": 3,
+    "barkplate-beetle": 4
+   },
+   "now": {
+    "barkplate-beetle": 4,
+    "bison-bulldozer": 2,
+    "briarback-hedgehog": 4,
+    "cunning-vixen": 4,
+    "fawn-scout": 1,
+    "gallery-orb-weaver": 1
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mr",
+   "node": "13-1",
+   "why": [
+    "its leader berserker-boar out of its deck (owner 12-01 22:43)",
+    "off the pool: amber-cicada",
+    "off the pool: owl-nightwatch",
+    "boss unit pine-marten before its boss"
+   ],
+   "was": {
+    "amber-cicada": 1,
+    "beaver-feller": 4,
+    "berserker-boar": 4,
+    "owl-nightwatch": 4,
+    "pine-marten": 3,
+    "tasmanian-devil": 3
+   },
+   "now": {
+    "anhinga-spearbird": 3,
+    "badger-lumberjack": 4,
+    "beaver-feller": 4,
+    "grizzly-vanguard": 4,
+    "tasmanian-devil": 4
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "mr",
+   "node": "13-2",
+   "why": [
+    "boss unit pine-marten before its boss"
+   ],
+   "was": {
+    "pika-hoarder": 2,
+    "pine-marten": 3,
+    "sergeant-bramblefox": 3,
+    "tasmanian-devil": 4,
+    "grizzly-vanguard": 4
+   },
+   "now": {
+    "anhinga-spearbird": 1,
+    "grizzly-vanguard": 4,
+    "pika-hoarder": 4,
+    "sergeant-bramblefox": 3,
+    "tasmanian-devil": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mr",
+   "node": "13-3",
+   "why": [
+    "off the pool: owl-nightwatch",
+    "mix: one status card shown (monarch-wingblade for a copy of beaver-feller)"
+   ],
+   "was": {
+    "beaver-feller": 4,
+    "owl-nightwatch": 4,
+    "pika-hoarder": 1,
+    "pine-marten": 3,
+    "tasmanian-devil": 4,
+    "feral-tomcat": 1
+   },
+   "now": {
+    "beaver-feller": 3,
+    "feral-tomcat": 2,
+    "monarch-wingblade": 1,
+    "pika-hoarder": 4,
+    "pine-marten": 3,
+    "tasmanian-devil": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mr",
+   "node": "13-4",
+   "why": [
+    "boss unit pine-marten before its boss",
+    "ROADFIX8-1 a: grown 14 -> 20 cards from its list"
+   ],
+   "was": {
+    "anhinga-spearbird": 3,
+    "beaver-feller": 4,
+    "pika-hoarder": 1,
+    "pine-marten": 3,
+    "tasmanian-devil": 3
+   },
+   "now": {
+    "anhinga-spearbird": 4,
+    "beaver-feller": 4,
+    "feral-tomcat": 4,
+    "pika-hoarder": 4,
+    "tasmanian-devil": 4
+   },
+   "size": "14 -> 20"
+  },
+  {
+   "map": "mr",
+   "node": "13-5",
+   "why": [
+    "off the pool: amber-cicada",
+    "off the pool: owl-nightwatch"
+   ],
+   "was": {
+    "amber-cicada": 1,
+    "feral-tomcat": 4,
+    "owl-nightwatch": 4,
+    "pika-hoarder": 1,
+    "pine-marten": 3,
+    "tasmanian-devil": 4
+   },
+   "now": {
+    "badger-lumberjack": 2,
+    "feral-tomcat": 4,
+    "pika-hoarder": 4,
+    "pine-marten": 3,
+    "tasmanian-devil": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mr",
+   "node": "13-6",
+   "why": [
+    "off the pool: owl-nightwatch",
+    "boss unit pine-marten before its boss"
+   ],
+   "was": {
+    "beaver-feller": 4,
+    "grizzly-vanguard": 2,
+    "owl-nightwatch": 4,
+    "pine-marten": 3,
+    "tasmanian-devil": 4
+   },
+   "now": {
+    "anhinga-spearbird": 1,
+    "badger-lumberjack": 4,
+    "beaver-feller": 4,
+    "grizzly-vanguard": 4,
+    "tasmanian-devil": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mr",
+   "node": "13-7",
+   "why": [
+    "off the pool: amber-cicada"
+   ],
+   "was": {
+    "amber-cicada": 1,
+    "beaver-feller": 4,
+    "pine-marten": 3,
+    "tasmanian-devil": 4,
+    "feral-tomcat": 4
+   },
+   "now": {
+    "badger-lumberjack": 1,
+    "beaver-feller": 4,
+    "feral-tomcat": 4,
+    "pine-marten": 3,
+    "tasmanian-devil": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mr",
+   "node": "13-8",
+   "why": [
+    "off the pool: monarch-wingblade"
+   ],
+   "was": {
+    "beaver-feller": 4,
+    "monarch-wingblade": 3,
+    "owl-nightwatch": 4,
+    "redwood-woodpecker": 3,
+    "feral-tomcat": 2,
+    "pine-marten": 3
+   },
+   "now": {
+    "beaver-feller": 4,
+    "feral-tomcat": 4,
+    "owl-nightwatch": 4,
+    "pine-marten": 3,
+    "redwood-woodpecker": 4
+   },
+   "size": "19 -> 19"
+  },
+  {
+   "map": "mo",
+   "node": "0-B-1",
+   "why": [
+    "K14: bramble-sprout",
+    "K14: earthworm",
+    "mix: one status card shown (glow-worm for a copy of proboscis-monkey)"
+   ],
+   "was": {
+    "bramble-sprout": 2,
+    "earthworm": 4,
+    "proboscis-monkey": 3,
+    "strangler-vine": 3
+   },
+   "now": {
+    "beetle-grunt": 3,
+    "bramble-sprout": 1,
+    "earthworm": 1,
+    "glow-worm": 1,
+    "proboscis-monkey": 3,
+    "strangler-vine": 3
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "mo",
+   "node": "0-B-2",
+   "why": [
+    "K14: barkplate-beetle",
+    "K14: earthworm",
+    "K14: farm-dog"
+   ],
+   "was": {
+    "barkplate-beetle": 4,
+    "earthworm": 2,
+    "farm-dog": 3,
+    "proboscis-monkey": 2,
+    "strangler-vine": 3
+   },
+   "now": {
+    "barkplate-beetle": 1,
+    "beetle-grunt": 2,
+    "earthworm": 1,
+    "hedgehog-herbalist": 3,
+    "proboscis-monkey": 4,
+    "strangler-vine": 3
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mo",
+   "node": "0-B-3",
+   "why": [
+    "ROADFIX8-1 a: grown 14 -> 20 cards from its list"
+   ],
+   "was": {
+    "barkplate-beetle": 4,
+    "earthworm": 4,
+    "farm-dog": 4,
+    "grass-snake": 2
+   },
+   "now": {
+    "barkplate-beetle": 4,
+    "earthworm": 4,
+    "farm-dog": 4,
+    "garden-tiger-moth": 4,
+    "glow-worm": 2,
+    "grass-snake": 2
+   },
+   "size": "14 -> 20"
+  },
+  {
+   "map": "mo",
+   "node": "0-B-4",
+   "why": [
+    "off the pool: grass-snake",
+    "K14: barkplate-beetle",
+    "K14: earthworm",
+    "K14: farm-dog"
+   ],
+   "was": {
+    "barkplate-beetle": 4,
+    "earthworm": 2,
+    "ent": 1,
+    "farm-dog": 4,
+    "grass-snake": 1,
+    "proboscis-monkey": 3
+   },
+   "now": {
+    "barkplate-beetle": 1,
+    "beetle-grunt": 2,
+    "earthworm": 1,
+    "ent": 3,
+    "farm-dog": 1,
+    "hedgehog-herbalist": 3,
+    "proboscis-monkey": 4
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mk",
+   "node": "9-1",
+   "why": [
+    "its leader crocodile-ambusher out of its deck (owner 12-01 22:43)",
+    "K14: anhinga-spearbird"
+   ],
+   "was": {
+    "anhinga-spearbird": 4,
+    "crocodile-ambusher": 4,
+    "electric-ray": 4,
+    "horseshoe-crab": 4
+   },
+   "now": {
+    "anhinga-spearbird": 1,
+    "electric-ray": 4,
+    "fishing-cat": 3,
+    "horseshoe-crab": 4,
+    "leafy-sea-dragon": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mk",
+   "node": "9-2",
+   "why": [
+    "K14: anhinga-spearbird"
+   ],
+   "was": {
+    "electric-ray": 2,
+    "ironclaw-fiddler": 3,
+    "mangrove-monitor": 4,
+    "nutria-reedcutter": 1,
+    "anhinga-spearbird": 2
+   },
+   "now": {
+    "anhinga-spearbird": 1,
+    "electric-ray": 3,
+    "ironclaw-fiddler": 3,
+    "mangrove-monitor": 4,
+    "nutria-reedcutter": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "mk",
+   "node": "9-3",
+   "why": [
+    "boss unit mangrove-manatee before its boss"
+   ],
+   "was": {
+    "alligator-gar": 3,
+    "banded-sea-krait": 4,
+    "horseshoe-crab": 4,
+    "mangrove-manatee": 1
+   },
+   "now": {
+    "alligator-gar": 3,
+    "banded-sea-krait": 4,
+    "horseshoe-crab": 4,
+    "mangrove-monitor": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "mk",
+   "node": "9-4",
+   "why": [
+    "K14: anhinga-spearbird"
+   ],
+   "was": {
+    "anhinga-spearbird": 4,
+    "horseshoe-crab": 5,
+    "ironclaw-fiddler": 3,
+    "nutria-reedcutter": 4
+   },
+   "now": {
+    "anhinga-spearbird": 1,
+    "fishing-cat": 2,
+    "horseshoe-crab": 5,
+    "ironclaw-fiddler": 3,
+    "nutria-reedcutter": 5
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mk",
+   "node": "9-5",
+   "why": [
+    "its leader horseshoe-crab out of its deck (owner 12-01 22:43)",
+    "K14: anhinga-spearbird"
+   ],
+   "was": {
+    "anhinga-spearbird": 2,
+    "electric-ray": 4,
+    "fishing-cat": 3,
+    "horseshoe-crab": 4,
+    "mangrove-monitor": 4
+   },
+   "now": {
+    "alligator-gar": 1,
+    "anhinga-spearbird": 1,
+    "electric-ray": 4,
+    "fishing-cat": 3,
+    "leafy-sea-dragon": 4,
+    "mangrove-monitor": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "mk",
+   "node": "9-6",
+   "why": [
+    "its leader reef-shark out of its deck (owner 12-01 22:43)",
+    "boss unit mangrove-manatee before its boss"
+   ],
+   "was": {
+    "electric-ray": 4,
+    "fishing-cat": 1,
+    "ironclaw-fiddler": 1,
+    "mangrove-monitor": 2,
+    "nutria-reedcutter": 1,
+    "reef-shark": 2,
+    "voltaic-eel": 3,
+    "mangrove-manatee": 3
+   },
+   "now": {
+    "electric-ray": 4,
+    "fishing-cat": 2,
+    "ironclaw-fiddler": 3,
+    "mangrove-monitor": 4,
+    "nutria-reedcutter": 1,
+    "voltaic-eel": 3
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "m2",
+   "node": "4-1",
+   "why": [
+    "its leader beaver-lumberjack out of its deck (owner 12-01 22:43)",
+    "mix: one wait0 card shown (pika-hoarder for a copy of snapstick-turtle)"
+   ],
+   "was": {
+    "beaver-lumberjack": 4,
+    "conch-crawler": 1,
+    "dolphin-knight": 3,
+    "muskrat-lodgekeeper": 4,
+    "snapstick-turtle": 1
+   },
+   "now": {
+    "clownfish-scout": 1,
+    "conch-crawler": 1,
+    "dolphin-knight": 3,
+    "muskrat-lodgekeeper": 4,
+    "pika-hoarder": 1,
+    "snapstick-turtle": 3
+   },
+   "size": "13 -> 13"
+  },
+  {
+   "map": "m2",
+   "node": "4-2",
+   "why": [
+    "its leader water-shrew out of its deck (owner 12-01 22:43)"
+   ],
+   "was": {
+    "conger-eel": 2,
+    "dolphin-knight": 2,
+    "kittiwake-flock": 1,
+    "kraken-spawnling": 2,
+    "pond-algae": 3,
+    "water-shrew": 4
+   },
+   "now": {
+    "conger-eel": 4,
+    "dolphin-knight": 3,
+    "kittiwake-flock": 1,
+    "kraken-spawnling": 2,
+    "pond-algae": 4
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "m2",
+   "node": "4-3",
+   "why": [
+    "K14: beaver-lumberjack",
+    "one lions-mane-jelly for a copy of conger-eel",
+    "its 11-11 Auto showcase leader lions-mane-jelly pinned again (back on the list with the biome swap)"
+   ],
+   "was": {
+    "beaver-lumberjack": 4,
+    "conger-eel": 4,
+    "dolphin-knight": 2,
+    "lionfish": 1,
+    "muskrat-lodgekeeper": 2,
+    "pond-algae": 2
+   },
+   "now": {
+    "beaver-lumberjack": 1,
+    "conger-eel": 3,
+    "dolphin-knight": 3,
+    "lionfish": 1,
+    "lions-mane-jelly": 1,
+    "muskrat-lodgekeeper": 2,
+    "pond-algae": 4
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "m2",
+   "node": "4-4",
+   "why": [
+    "its leader beaver-lumberjack out of its deck (owner 12-01 22:43)",
+    "off the pool: grass-snake",
+    "in more than 3 fights: conger-eel"
+   ],
+   "was": {
+    "beaver-lumberjack": 3,
+    "clownfish-scout": 2,
+    "conger-eel": 2,
+    "duck-paddler": 1,
+    "grass-snake": 1,
+    "kittiwake-flock": 1,
+    "pond-algae": 2,
+    "snapstick-turtle": 3
+   },
+   "now": {
+    "clownfish-scout": 4,
+    "duck-paddler": 1,
+    "kittiwake-flock": 1,
+    "pond-algae": 4,
+    "shoal-shark": 1,
+    "snapstick-turtle": 4
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "m2",
+   "node": "4-5",
+   "why": [
+    "K14: beaver-lumberjack",
+    "K14: kittiwake-flock",
+    "two-card family: kraken-spawnling",
+    "its 11-11 Auto showcase leader lions-mane-jelly pinned again (back on the list with the biome swap)"
+   ],
+   "was": {
+    "beaver-lumberjack": 4,
+    "conger-eel": 2,
+    "drowned-matriarch": 4,
+    "kittiwake-flock": 4,
+    "kraken-spawnling": 4,
+    "lions-mane-jelly": 2
+   },
+   "now": {
+    "beaver-lumberjack": 1,
+    "clownfish-scout": 4,
+    "conger-eel": 4,
+    "drowned-matriarch": 4,
+    "kittiwake-flock": 1,
+    "lions-mane-jelly": 4,
+    "muskrat-lodgekeeper": 2
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "m2",
+   "node": "m2-c1",
+   "why": [
+    "in more than 3 fights: pond-algae"
+   ],
+   "was": {
+    "dolphin-knight": 3,
+    "kraken-spawnling": 4,
+    "lions-mane-jelly": 1,
+    "pond-algae": 2
+   },
+   "now": {
+    "dolphin-knight": 3,
+    "kraken-spawnling": 4,
+    "lions-mane-jelly": 3
+   },
+   "size": "10 -> 10"
+  },
+  {
+   "map": "m7",
+   "node": "10-1",
+   "why": [
+    "off the pool: voltaic-eel",
+    "K14: sea-turtle-elder",
+    "in more than 6 fights: reef-shark",
+    "in more than 6 fights: sea-turtle-elder"
+   ],
+   "was": {
+    "crown-of-thorns-star": 3,
+    "ironclaw-fiddler": 3,
+    "reef-shark": 4,
+    "riptide-eel": 3,
+    "sea-turtle-elder": 4,
+    "voltaic-eel": 3
+   },
+   "now": {
+    "crown-of-thorns-star": 4,
+    "giant-clam": 4,
+    "ironclaw-fiddler": 3,
+    "moon-jelly": 4,
+    "riptide-eel": 4,
+    "tidefolk-harpooner": 1
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "m7",
+   "node": "10-2",
+   "why": [
+    "K14: ironclaw-fiddler",
+    "K14: sea-turtle-elder"
+   ],
+   "was": {
+    "dolphin-knight": 3,
+    "ironclaw-fiddler": 3,
+    "reef-shark": 4,
+    "sea-turtle-elder": 4
+   },
+   "now": {
+    "dolphin-knight": 3,
+    "giant-clam": 4,
+    "ironclaw-fiddler": 1,
+    "reef-shark": 4,
+    "riptide-eel": 1,
+    "sea-turtle-elder": 1
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "m7",
+   "node": "10-3",
+   "why": [
+    "K14: ironclaw-fiddler",
+    "K14: sea-turtle-elder"
+   ],
+   "was": {
+    "giant-clam": 1,
+    "ironclaw-fiddler": 3,
+    "reef-shark": 4,
+    "riptide-eel": 4,
+    "sea-turtle-elder": 4,
+    "moon-jelly": 1
+   },
+   "now": {
+    "giant-clam": 4,
+    "ironclaw-fiddler": 1,
+    "moon-jelly": 3,
+    "reef-shark": 4,
+    "riptide-eel": 4,
+    "sea-turtle-elder": 1
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "m7",
+   "node": "10-4",
+   "why": [
+    "K14: sea-turtle-elder",
+    "K14: conch-crawler",
+    "boss unit kraken-spawnling before its boss"
+   ],
+   "was": {
+    "crown-of-thorns-star": 2,
+    "reef-shark": 4,
+    "riptide-eel": 3,
+    "sea-turtle-elder": 2,
+    "conch-crawler": 2,
+    "kraken-spawnling": 1
+   },
+   "now": {
+    "conch-crawler": 1,
+    "crown-of-thorns-star": 4,
+    "reef-shark": 4,
+    "riptide-eel": 4,
+    "sea-turtle-elder": 1
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "m7",
+   "node": "10-5",
+   "why": [
+    "K14: sea-turtle-elder"
+   ],
+   "was": {
+    "coral-current-eel": 2,
+    "crown-of-thorns-star": 2,
+    "dolphin-knight": 2,
+    "reef-shark": 4,
+    "sea-turtle-elder": 2
+   },
+   "now": {
+    "coral-current-eel": 2,
+    "crown-of-thorns-star": 3,
+    "dolphin-knight": 2,
+    "reef-shark": 4,
+    "sea-turtle-elder": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "m7",
+   "node": "10-6",
+   "why": [
+    "K14: sea-turtle-elder"
+   ],
+   "was": {
+    "ironclaw-fiddler": 1,
+    "krill-swarm": 2,
+    "reef-shark": 4,
+    "riptide-eel": 2,
+    "sea-turtle-elder": 2
+   },
+   "now": {
+    "ironclaw-fiddler": 1,
+    "krill-swarm": 2,
+    "reef-shark": 4,
+    "riptide-eel": 3,
+    "sea-turtle-elder": 1
+   },
+   "size": "11 -> 11"
+  },
+  {
+   "map": "m7",
+   "node": "10-7",
+   "why": [
+    "two-card family: coral-current-eel",
+    "in more than 6 fights: reef-shark"
+   ],
+   "was": {
+    "coral-current-eel": 3,
+    "giant-clam": 3,
+    "reef-shark": 3,
+    "riptide-eel": 4,
+    "moon-jelly": 1
+   },
+   "now": {
+    "crown-of-thorns-star": 2,
+    "giant-clam": 4,
+    "moon-jelly": 4,
+    "riptide-eel": 4
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "m7",
+   "node": "10-8",
+   "why": [
+    "K14: conch-crawler",
+    "K14: sea-turtle-elder",
+    "two-card family: riptide-eel"
+   ],
+   "was": {
+    "conch-crawler": 2,
+    "crown-of-thorns-star": 2,
+    "ironclaw-fiddler": 1,
+    "reef-shark": 4,
+    "riptide-eel": 2,
+    "sea-turtle-elder": 4,
+    "coral-current-eel": 2
+   },
+   "now": {
+    "conch-crawler": 1,
+    "coral-current-eel": 3,
+    "crown-of-thorns-star": 4,
+    "giant-clam": 1,
+    "ironclaw-fiddler": 3,
+    "reef-shark": 4,
+    "sea-turtle-elder": 1
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "m7",
+   "node": "10-9",
+   "why": [
+    "K14: ironclaw-fiddler",
+    "K14: sea-turtle-elder"
+   ],
+   "was": {
+    "conch-crawler": 1,
+    "crown-of-thorns-star": 4,
+    "ironclaw-fiddler": 3,
+    "kraken-spawnling": 4,
+    "moon-jelly": 4,
+    "sea-turtle-elder": 4
+   },
+   "now": {
+    "conch-crawler": 1,
+    "crown-of-thorns-star": 4,
+    "giant-clam": 4,
+    "ironclaw-fiddler": 1,
+    "kraken-spawnling": 4,
+    "moon-jelly": 4,
+    "riptide-eel": 2
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "mj",
+   "node": "10-A-1",
+   "why": [
+    "its leader kraken-spawnling out of its deck (owner 12-01 22:43)",
+    "mix: one cost0 card shown (moon-jelly for a copy of coral-reef-shark)",
+    "mix: one lumber card shown (great-barracuda for a copy of hammerhead-shark)"
+   ],
+   "was": {
+    "coral-current-eel": 1,
+    "coral-reef-shark": 1,
+    "hammerhead-shark": 4,
+    "kraken-spawnling": 3,
+    "sea-turtle-elder": 1
+   },
+   "now": {
+    "coral-current-eel": 1,
+    "coral-reef-shark": 3,
+    "great-barracuda": 1,
+    "hammerhead-shark": 3,
+    "moon-jelly": 1,
+    "sea-turtle-elder": 1
+   },
+   "size": "10 -> 10"
+  },
+  {
+   "map": "mj",
+   "node": "10-A-2",
+   "why": [
+    "K14: giant-clam",
+    "K14: sea-turtle-elder",
+    "boss unit mantis-shrimp before its boss"
+   ],
+   "was": {
+    "coral-reef-shark": 2,
+    "giant-clam": 5,
+    "sea-turtle-elder": 2,
+    "mantis-shrimp": 3
+   },
+   "now": {
+    "coral-reef-shark": 4,
+    "cuttlefish-illusionist": 5,
+    "giant-clam": 1,
+    "hammerhead-shark": 1,
+    "sea-turtle-elder": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "mj",
+   "node": "10-A-3",
+   "why": [
+    "K14: giant-clam",
+    "K14: riptide-eel"
+   ],
+   "was": {
+    "blue-ringed-octopus": 1,
+    "coral-reef-shark": 1,
+    "giant-clam": 2,
+    "reef-shark": 1,
+    "riptide-eel": 4,
+    "mantis-shrimp": 2
+   },
+   "now": {
+    "blue-ringed-octopus": 3,
+    "coral-reef-shark": 3,
+    "giant-clam": 1,
+    "mantis-shrimp": 2,
+    "reef-shark": 1,
+    "riptide-eel": 1
+   },
+   "size": "11 -> 11"
+  },
+  {
+   "map": "mj",
+   "node": "10-A-4",
+   "why": [
+    "its leader coral-reef-shark out of its deck (owner 12-01 22:43)",
+    "K14: reef-shark",
+    "K14: riptide-eel",
+    "boss unit mantis-shrimp before its boss"
+   ],
+   "was": {
+    "coral-reef-shark": 1,
+    "giant-clam": 1,
+    "reef-shark": 2,
+    "riptide-eel": 4,
+    "sea-turtle-elder": 1,
+    "mantis-shrimp": 2
+   },
+   "now": {
+    "cleaner-wrasse": 3,
+    "giant-clam": 1,
+    "hammerhead-shark": 4,
+    "reef-shark": 1,
+    "riptide-eel": 1,
+    "sea-turtle-elder": 1
+   },
+   "size": "11 -> 11"
+  },
+  {
+   "map": "mj",
+   "node": "10-A-5",
+   "why": [
+    "K14: coral-current-eel",
+    "K14: giant-clam",
+    "K14: sea-turtle-elder"
+   ],
+   "was": {
+    "blue-ringed-octopus": 2,
+    "coral-current-eel": 3,
+    "giant-clam": 4,
+    "mantis-shrimp": 3,
+    "reef-shark": 1,
+    "sea-turtle-elder": 3
+   },
+   "now": {
+    "blue-ringed-octopus": 3,
+    "cleaner-wrasse": 4,
+    "coral-current-eel": 1,
+    "giant-clam": 1,
+    "hammerhead-shark": 3,
+    "mantis-shrimp": 3,
+    "reef-shark": 1
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "m5",
+   "node": "14-1",
+   "why": [
+    "K14: crocodile-ambusher",
+    "K14: tasmanian-devil"
+   ],
+   "was": {
+    "acacia-giraffe": 4,
+    "crocodile-ambusher": 3,
+    "grizzly-vanguard": 1,
+    "marula-elephant": 4,
+    "tasmanian-devil": 4
+   },
+   "now": {
+    "acacia-giraffe": 4,
+    "balloon-archer": 4,
+    "crocodile-ambusher": 1,
+    "grizzly-vanguard": 1,
+    "howdah-archers": 2,
+    "marula-elephant": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "m5",
+   "node": "14-2",
+   "why": [
+    "K14: crocodile-ambusher",
+    "K14: stoat-cutthroat"
+   ],
+   "was": {
+    "acacia-giraffe": 4,
+    "crocodile-ambusher": 3,
+    "grizzly-vanguard": 1,
+    "marula-elephant": 4,
+    "stoat-cutthroat": 3
+   },
+   "now": {
+    "acacia-giraffe": 4,
+    "balloon-archer": 4,
+    "crocodile-ambusher": 1,
+    "grizzly-vanguard": 1,
+    "marula-elephant": 4,
+    "stoat-cutthroat": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "m5",
+   "node": "14-3",
+   "why": [
+    "its leader marula-elephant out of its deck (owner 12-01 22:43)",
+    "K14: tasmanian-devil",
+    "K14: plains-zebra"
+   ],
+   "was": {
+    "acacia-giraffe": 4,
+    "grizzly-vanguard": 1,
+    "marula-elephant": 4,
+    "tasmanian-devil": 4,
+    "plains-zebra": 2
+   },
+   "now": {
+    "acacia-giraffe": 4,
+    "balloon-archer": 4,
+    "grizzly-vanguard": 1,
+    "hoopoe-herald": 2,
+    "howdah-archers": 3,
+    "tasmanian-devil": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "m5",
+   "node": "14-4",
+   "why": [
+    "K14: plains-zebra",
+    "K14: tasmanian-devil"
+   ],
+   "was": {
+    "marula-elephant": 4,
+    "plains-zebra": 2,
+    "tasmanian-devil": 4,
+    "acacia-giraffe": 4,
+    "spitting-cobra": 1
+   },
+   "now": {
+    "acacia-giraffe": 4,
+    "howdah-archers": 2,
+    "marula-elephant": 4,
+    "plains-zebra": 1,
+    "spitting-cobra": 3,
+    "tasmanian-devil": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "m5",
+   "node": "14-5",
+   "why": [
+    "its leader acacia-giraffe out of its deck (owner 12-01 22:43)",
+    "K14: grizzly-vanguard",
+    "K14: plains-zebra",
+    "two-card family: howdah-archers"
+   ],
+   "was": {
+    "acacia-giraffe": 4,
+    "grizzly-vanguard": 4,
+    "howdah-archers": 1,
+    "marula-elephant": 4,
+    "marula-monkey": 3,
+    "plains-zebra": 4
+   },
+   "now": {
+    "balloon-archer": 4,
+    "dust-hyena": 4,
+    "grizzly-vanguard": 1,
+    "marula-elephant": 4,
+    "marula-monkey": 4,
+    "plains-zebra": 1,
+    "savanna-cheetah": 2
+   },
+   "size": "20 -> 20"
+  },
+  {
+   "map": "m5",
+   "node": "14-6",
+   "why": [
+    "K14: tasmanian-devil"
+   ],
+   "was": {
+    "acacia-giraffe": 4,
+    "hoopoe-herald": 2,
+    "spitting-cobra": 3,
+    "tasmanian-devil": 4,
+    "marula-elephant": 4
+   },
+   "now": {
+    "acacia-giraffe": 4,
+    "hoopoe-herald": 4,
+    "howdah-archers": 1,
+    "marula-elephant": 4,
+    "spitting-cobra": 3,
+    "tasmanian-devil": 1
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "m5",
+   "node": "14-7",
+   "why": [
+    "K14: plains-zebra"
+   ],
+   "was": {
+    "acacia-giraffe": 4,
+    "crocodile-ambusher": 1,
+    "grizzly-vanguard": 1,
+    "howdah-archers": 1,
+    "marula-elephant": 4,
+    "river-mink": 1,
+    "plains-zebra": 4
+   },
+   "now": {
+    "acacia-giraffe": 4,
+    "crocodile-ambusher": 1,
+    "grizzly-vanguard": 1,
+    "howdah-archers": 1,
+    "marula-elephant": 4,
+    "plains-zebra": 1,
+    "river-mink": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "m5",
+   "node": "14-8",
+   "why": [
+    "in more than 6 fights: acacia-giraffe"
+   ],
+   "was": {
+    "grizzly-vanguard": 1,
+    "marula-elephant": 4,
+    "savanna-cheetah": 2,
+    "crocodile-ambusher": 1,
+    "acacia-giraffe": 3,
+    "river-mink": 1,
+    "hoopoe-herald": 3
+   },
+   "now": {
+    "crocodile-ambusher": 1,
+    "grizzly-vanguard": 1,
+    "hoopoe-herald": 3,
+    "marula-elephant": 4,
+    "river-mink": 4,
+    "savanna-cheetah": 2
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "my",
+   "node": "14-A-1",
+   "why": [
+    "off the pool: amber-cicada",
+    "K14: proboscis-monkey"
+   ],
+   "was": {
+    "camouflage-frog": 4,
+    "fishing-cat": 3,
+    "hoopoe-herald": 1,
+    "mosquito-cloud": 1,
+    "amber-cicada": 1,
+    "proboscis-monkey": 2
+   },
+   "now": {
+    "camouflage-frog": 4,
+    "dhole-runner": 2,
+    "fishing-cat": 3,
+    "hoopoe-herald": 1,
+    "mosquito-cloud": 1,
+    "proboscis-monkey": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "my",
+   "node": "14-A-2",
+   "why": [
+    "off the pool: amber-cicada",
+    "off the pool: bramblewood-macaque",
+    "K14: hoopoe-herald"
+   ],
+   "was": {
+    "amber-cicada": 4,
+    "bramblewood-macaque": 3,
+    "fishing-cat": 3,
+    "hoopoe-herald": 2
+   },
+   "now": {
+    "camouflage-frog": 4,
+    "dhole-runner": 4,
+    "fishing-cat": 3,
+    "hoopoe-herald": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "my",
+   "node": "14-A-3",
+   "why": [
+    "its leader camouflage-frog out of its deck (owner 12-01 22:43)",
+    "off the pool: amber-cicada",
+    "K14: hoopoe-herald",
+    "K14: mosquito-cloud",
+    "K14: proboscis-monkey"
+   ],
+   "was": {
+    "amber-cicada": 1,
+    "camouflage-frog": 3,
+    "hoopoe-herald": 3,
+    "kinkajou-lurker": 3,
+    "mosquito-cloud": 2,
+    "proboscis-monkey": 2
+   },
+   "now": {
+    "dhole-runner": 2,
+    "glasswing-butterfly": 3,
+    "hoopoe-herald": 1,
+    "ironback-gorilla": 3,
+    "kinkajou-lurker": 4,
+    "mosquito-cloud": 1
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "my",
+   "node": "14-A-4",
+   "why": [
+    "K14: mosquito-cloud",
+    "K14: proboscis-monkey"
+   ],
+   "was": {
+    "camouflage-frog": 4,
+    "fishing-cat": 1,
+    "hercules-beetle": 3,
+    "mosquito-cloud": 4,
+    "proboscis-monkey": 4
+   },
+   "now": {
+    "camouflage-frog": 4,
+    "fishing-cat": 1,
+    "glasswing-butterfly": 3,
+    "hercules-beetle": 3,
+    "ironback-gorilla": 3,
+    "mosquito-cloud": 1,
+    "proboscis-monkey": 1
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "md",
+   "node": "18-1",
+   "why": [
+    "off the pool: sandstorm-roc",
+    "mix: one cost0 card shown (worker-ant for a copy of barkplate-beetle)"
+   ],
+   "was": {
+    "barkplate-beetle": 1,
+    "bison-bulldozer": 1,
+    "caustic-scorpion": 3,
+    "dune-jackal": 4,
+    "roadrunner-courier": 4,
+    "sandstorm-roc": 4
+   },
+   "now": {
+    "armadillo-guard": 3,
+    "bison-bulldozer": 1,
+    "caustic-scorpion": 4,
+    "dune-jackal": 4,
+    "roadrunner-courier": 4,
+    "worker-ant": 1
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "md",
+   "node": "18-2",
+   "why": [
+    "off the pool: sunbittern-strider"
+   ],
+   "was": {
+    "antlion-pit": 3,
+    "badger-lumberjack": 1,
+    "bison-bulldozer": 1,
+    "caustic-scorpion": 4,
+    "roadrunner-courier": 4,
+    "sunbittern-strider": 4
+   },
+   "now": {
+    "antlion-pit": 4,
+    "badger-lumberjack": 1,
+    "bison-bulldozer": 1,
+    "caustic-scorpion": 4,
+    "dune-jackal": 3,
+    "roadrunner-courier": 4
+   },
+   "size": "17 -> 17"
+  },
+  {
+   "map": "md",
+   "node": "18-3",
+   "why": [
+    "off the pool: sunbittern-strider"
+   ],
+   "was": {
+    "armadillo-guard": 2,
+    "caustic-scorpion": 2,
+    "chipmunk-forager": 1,
+    "roadrunner-courier": 4,
+    "sunbittern-strider": 4,
+    "antlion-pit": 2
+   },
+   "now": {
+    "antlion-pit": 4,
+    "armadillo-guard": 4,
+    "caustic-scorpion": 2,
+    "chipmunk-forager": 1,
+    "roadrunner-courier": 4
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "md",
+   "node": "18-4",
+   "why": [
+    "boss unit sand-widow before its boss"
+   ],
+   "was": {
+    "ant-scout": 1,
+    "armadillo-guard": 5,
+    "dust-devil-kestrel": 2,
+    "sandstorm-roc": 4,
+    "dune-jackal": 4,
+    "sand-widow": 2
+   },
+   "now": {
+    "ant-scout": 1,
+    "armadillo-guard": 5,
+    "dune-jackal": 5,
+    "dust-devil-kestrel": 2,
+    "sandstorm-roc": 5
+   },
+   "size": "18 -> 18"
+  },
+  {
+   "map": "md",
+   "node": "18-5",
+   "why": [
+    "boss unit sand-widow before its boss"
+   ],
+   "was": {
+    "antlion-pit": 4,
+    "armadillo-guard": 2,
+    "bison-bulldozer": 1,
+    "dust-devil-kestrel": 2,
+    "nightjar-drifter": 3,
+    "sand-widow": 4,
+    "caustic-scorpion": 2
+   },
+   "now": {
+    "antlion-pit": 4,
+    "armadillo-guard": 4,
+    "bison-bulldozer": 1,
+    "caustic-scorpion": 4,
+    "dust-devil-kestrel": 2,
+    "nightjar-drifter": 3
+   },
+   "size": "18 -> 18"
+  },
+  {
+   "map": "md",
+   "node": "18-6",
+   "why": [
+    "boss unit sand-widow before its boss",
+    "in more than 4 fights: antlion-pit"
+   ],
+   "was": {
+    "antlion-pit": 1,
+    "bison-bulldozer": 1,
+    "dune-jackal": 4,
+    "roadrunner-courier": 3,
+    "sunbittern-strider": 4,
+    "sand-widow": 1,
+    "caustic-scorpion": 2
+   },
+   "now": {
+    "bison-bulldozer": 1,
+    "caustic-scorpion": 4,
+    "dune-jackal": 4,
+    "roadrunner-courier": 3,
+    "sunbittern-strider": 4
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "md",
+   "node": "18-7",
+   "why": [
+    "in more than 4 fights: roadrunner-courier",
+    "ROADFIX8-1 a: grown 12 -> 17 cards from its list (no legal copy left for 3 more)"
+   ],
+   "was": {
+    "chipmunk-forager": 1,
+    "dust-devil-kestrel": 2,
+    "sand-widow": 4,
+    "antlion-pit": 3,
+    "roadrunner-courier": 2
+   },
+   "now": {
+    "antlion-pit": 4,
+    "badger-lumberjack": 1,
+    "caustic-scorpion": 4,
+    "chipmunk-forager": 1,
+    "dust-devil-kestrel": 2,
+    "sand-widow": 4,
+    "worker-ant": 1
+   },
+   "size": "12 -> 17"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-1",
+   "why": [
+    "K14: roadrunner-courier",
+    "in more than 6 fights: roadrunner-courier"
+   ],
+   "was": {
+    "dromedary": 3,
+    "dune-jackal": 3,
+    "pale-oryx": 4,
+    "roadrunner-courier": 3
+   },
+   "now": {
+    "caustic-scorpion": 1,
+    "dromedary": 4,
+    "dune-jackal": 4,
+    "pale-oryx": 4
+   },
+   "size": "13 -> 13"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-2",
+   "why": [
+    "its leader dromedary out of its deck (owner 12-01 22:43)",
+    "K14: roadrunner-courier",
+    "in more than 6 fights: horned-lizard",
+    "mix: one wait0 card shown (dune-jackal-scout for a copy of pale-oryx)"
+   ],
+   "was": {
+    "barrel-cactus": 3,
+    "dromedary": 1,
+    "horned-lizard": 4,
+    "pale-oryx": 1,
+    "roadrunner-courier": 3
+   },
+   "now": {
+    "barrel-cactus": 3,
+    "caustic-scorpion": 4,
+    "dune-jackal-scout": 1,
+    "pale-oryx": 3,
+    "roadrunner-courier": 1
+   },
+   "size": "12 -> 12"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-3",
+   "why": [
+    "K14: roadrunner-courier",
+    "K14: sand-widow"
+   ],
+   "was": {
+    "dune-jackal": 4,
+    "dust-devil-kestrel": 2,
+    "pale-oryx": 3,
+    "roadrunner-courier": 2,
+    "dromedary": 2,
+    "sand-widow": 2
+   },
+   "now": {
+    "dromedary": 2,
+    "dune-jackal": 5,
+    "dust-devil-kestrel": 2,
+    "pale-oryx": 4,
+    "roadrunner-courier": 1,
+    "sand-widow": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-4",
+   "why": [
+    "off the pool: barrel-cactus",
+    "K14: antlion-pit"
+   ],
+   "was": {
+    "barrel-cactus": 2,
+    "caustic-scorpion": 2,
+    "dromedary": 2,
+    "roadrunner-courier": 1,
+    "horned-lizard": 4,
+    "antlion-pit": 4
+   },
+   "now": {
+    "antlion-pit": 1,
+    "caustic-scorpion": 4,
+    "dromedary": 4,
+    "dune-packrat": 1,
+    "horned-lizard": 4,
+    "roadrunner-courier": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-5",
+   "why": [
+    "off the pool: barrel-cactus",
+    "K14: roadrunner-courier",
+    "K14: sand-widow"
+   ],
+   "was": {
+    "barrel-cactus": 3,
+    "dromedary": 1,
+    "roadrunner-courier": 4,
+    "sand-widow": 3,
+    "horned-lizard": 4
+   },
+   "now": {
+    "caustic-scorpion": 4,
+    "dromedary": 4,
+    "dune-jackal": 1,
+    "horned-lizard": 4,
+    "roadrunner-courier": 1,
+    "sand-widow": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-6",
+   "why": [
+    "K14: antlion-pit",
+    "K14: roadrunner-courier"
+   ],
+   "was": {
+    "barrel-cactus": 3,
+    "dromedary": 1,
+    "horned-lizard": 4,
+    "pale-oryx": 1,
+    "antlion-pit": 2,
+    "roadrunner-courier": 3
+   },
+   "now": {
+    "antlion-pit": 1,
+    "barrel-cactus": 3,
+    "dromedary": 2,
+    "horned-lizard": 4,
+    "pale-oryx": 3,
+    "roadrunner-courier": 1
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-7",
+   "why": [
+    "off the pool: barrel-cactus",
+    "K14: roadrunner-courier",
+    "K14: antlion-pit"
+   ],
+   "was": {
+    "barrel-cactus": 2,
+    "dune-jackal": 2,
+    "horned-lizard": 4,
+    "pale-oryx": 2,
+    "roadrunner-courier": 3,
+    "antlion-pit": 2
+   },
+   "now": {
+    "antlion-pit": 1,
+    "dromedary": 1,
+    "dune-jackal": 4,
+    "horned-lizard": 4,
+    "pale-oryx": 4,
+    "roadrunner-courier": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-8",
+   "why": [
+    "off the pool: barrel-cactus",
+    "K14: sand-widow"
+   ],
+   "was": {
+    "dromedary": 1,
+    "dust-devil-kestrel": 2,
+    "sand-widow": 3,
+    "horned-lizard": 3,
+    "barrel-cactus": 1,
+    "dune-jackal": 4
+   },
+   "now": {
+    "dromedary": 3,
+    "dune-jackal": 4,
+    "dust-devil-kestrel": 2,
+    "horned-lizard": 4,
+    "sand-widow": 1
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mpd",
+   "node": "18-A-9",
+   "why": [
+    "off the pool: barrel-cactus",
+    "K14: sand-widow",
+    "K14: antlion-pit"
+   ],
+   "was": {
+    "barrel-cactus": 3,
+    "dune-jackal": 3,
+    "horned-lizard": 4,
+    "quicksand-queen": 2,
+    "sand-widow": 2,
+    "antlion-pit": 2
+   },
+   "now": {
+    "antlion-pit": 1,
+    "caustic-scorpion": 1,
+    "dune-jackal": 4,
+    "dune-packrat": 3,
+    "horned-lizard": 4,
+    "quicksand-queen": 2,
+    "sand-widow": 1
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mg",
+   "node": "2-B-1",
+   "why": [
+    "off the pool: duck-paddler",
+    "in more than 5 fights: limpet-clinger"
+   ],
+   "was": {
+    "gull-thief": 1,
+    "limpet-clinger": 2,
+    "open-ocean-hermit-crab": 4,
+    "pincushion-urchin": 4,
+    "duck-paddler": 2
+   },
+   "now": {
+    "gull-thief": 4,
+    "open-ocean-hermit-crab": 4,
+    "pincushion-urchin": 4,
+    "raccoon-nightcrew": 1
+   },
+   "size": "13 -> 13"
+  },
+  {
+   "map": "mg",
+   "node": "2-B-3",
+   "why": [
+    "off the pool: conch-crawler"
+   ],
+   "was": {
+    "driftwood-crab": 4,
+    "limpet-clinger": 4,
+    "open-ocean-hermit-crab": 1,
+    "pincushion-urchin": 1,
+    "conch-crawler": 3
+   },
+   "now": {
+    "driftwood-crab": 4,
+    "limpet-clinger": 4,
+    "open-ocean-hermit-crab": 1,
+    "pincushion-urchin": 4
+   },
+   "size": "13 -> 13"
+  },
+  {
+   "map": "mg",
+   "node": "2-B-4",
+   "why": [
+    "its leader gallery-orb-weaver out of its deck (owner 12-01 22:43)"
+   ],
+   "was": {
+    "gallery-orb-weaver": 3,
+    "limpet-clinger": 4,
+    "octopus-tactician": 1,
+    "open-ocean-hermit-crab": 4,
+    "pincushion-urchin": 2
+   },
+   "now": {
+    "limpet-clinger": 4,
+    "octopus-tactician": 2,
+    "open-ocean-hermit-crab": 4,
+    "pincushion-urchin": 4
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mg",
+   "node": "mg-c1",
+   "why": [
+    "off the pool: conch-crawler",
+    "off the pool: oystercatcher"
+   ],
+   "was": {
+    "octopus-tactician": 2,
+    "pincushion-urchin": 2,
+    "conch-crawler": 1,
+    "limpet-clinger": 4,
+    "oystercatcher": 2
+   },
+   "now": {
+    "limpet-clinger": 4,
+    "octopus-tactician": 3,
+    "pincushion-urchin": 4
+   },
+   "size": "11 -> 11"
+  },
+  {
+   "map": "mz",
+   "node": "7-A-1",
+   "why": [
+    "K14: rot-swollen-carcass"
+   ],
+   "was": {
+    "fungal-colossus": 4,
+    "fungus-gnat-cloud": 3,
+    "puffball-bombardier": 1,
+    "sleepless-shrew": 1,
+    "bombardier-beetle": 2,
+    "rot-swollen-carcass": 4
+   },
+   "now": {
+    "bombardier-beetle": 4,
+    "fungal-colossus": 4,
+    "fungus-gnat-cloud": 3,
+    "puffball-bombardier": 1,
+    "rot-swollen-carcass": 2,
+    "sleepless-shrew": 1
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "mz",
+   "node": "7-A-3",
+   "why": [
+    "its leader garden-snail out of its deck (owner 12-01 22:43)",
+    "off the pool: sleepless-shrew"
+   ],
+   "was": {
+    "bombardier-beetle": 2,
+    "fungus-gnat-cloud": 4,
+    "garden-snail": 4,
+    "hawthorn-shieldbug": 3,
+    "rot-swollen-carcass": 2,
+    "sleepless-shrew": 1
+   },
+   "now": {
+    "bombardier-beetle": 4,
+    "fungus-gnat-cloud": 4,
+    "hawthorn-shieldbug": 4,
+    "puffball-bombardier": 2,
+    "rot-swollen-carcass": 2
+   },
+   "size": "16 -> 16"
+  },
+  {
+   "map": "mz",
+   "node": "7-A-4",
+   "why": [
+    "its leader planarian-splitter out of its deck (owner 12-01 22:43)",
+    "K14: rot-swollen-carcass",
+    "K14: earthworm"
+   ],
+   "was": {
+    "planarian-splitter": 3,
+    "rot-swollen-carcass": 4,
+    "sleepless-shrew": 2,
+    "earthworm": 4,
+    "leopard-slug": 1
+   },
+   "now": {
+    "earthworm": 2,
+    "leopard-slug": 4,
+    "puffball-bombardier": 2,
+    "rot-swollen-carcass": 2,
+    "sleepless-shrew": 4
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "mz",
+   "node": "7-A-5",
+   "why": [
+    "off the pool: sleepless-shrew",
+    "K14: rot-swollen-carcass"
+   ],
+   "was": {
+    "bombardier-beetle": 3,
+    "earthworm": 1,
+    "leopard-slug": 2,
+    "rootworm-colony": 4,
+    "rot-swollen-carcass": 4,
+    "sleepless-shrew": 1
+   },
+   "now": {
+    "bombardier-beetle": 4,
+    "earthworm": 1,
+    "leopard-slug": 4,
+    "rootworm-colony": 4,
+    "rot-swollen-carcass": 2
+   },
+   "size": "15 -> 15"
+  },
+  {
+   "map": "ms",
+   "node": "5-A-2",
+   "why": [
+    "its leader bog-leech out of its deck (owner 12-01 22:43)"
+   ],
+   "was": {
+    "bog-leech": 1,
+    "muskrat-reedgatherer": 2,
+    "river-carp": 1,
+    "swamp-alligator": 4,
+    "crocodile-ambusher": 2,
+    "constrictor-coil": 4
+   },
+   "now": {
+    "constrictor-coil": 4,
+    "crocodile-ambusher": 2,
+    "muskrat-reedgatherer": 2,
+    "river-carp": 2,
+    "swamp-alligator": 4
+   },
+   "size": "14 -> 14"
+  },
+  {
+   "map": "ms",
+   "node": "5-A-3",
+   "why": [
+    "in more than 3 fights: crocodile-ambusher",
+    "mix: one wait0 card shown (bog-leech for a copy of cypress-root-lurker)"
+   ],
+   "was": {
+    "constrictor-coil": 1,
+    "crocodile-ambusher": 1,
+    "cypress-root-lurker": 4,
+    "newt-doctor": 4,
+    "nutria-reedcutter": 2
+   },
+   "now": {
+    "bog-leech": 1,
+    "constrictor-coil": 2,
+    "cypress-root-lurker": 3,
+    "newt-doctor": 4,
+    "nutria-reedcutter": 2
+   },
+   "size": "12 -> 12"
+  }
+ ],
+ "focus": {
+  "0": [
+   "forestry",
+   "nursing",
+   "swarm"
+  ],
+  "1": [
+   "thorns",
+   "guardian",
+   "inspiring",
+   "swift"
+  ],
+  "2": [
+   "plunder",
+   "guardian",
+   "swift"
+  ],
+  "3": [
+   "sweep",
+   "guardian",
+   "pounce"
+  ],
+  "4": [
+   "armor",
+   "shield",
+   "pierce"
+  ],
+  "5": [
+   "arrow",
+   "dogfighter",
+   "pierce"
+  ],
+  "6": [
+   "delivery",
+   "poison"
+  ],
+  "7": [
+   "bleed",
+   "strangle",
+   "intimidate"
+  ],
+  "8": [
+   "parasite",
+   "reach",
+   "bleed"
+  ],
+  "9": [
+   "carrion",
+   "poisonPowder",
+   "taunt",
+   "web"
+  ],
+  "10": [
+   "stealth",
+   "poisonBarbs",
+   "taunt"
+  ],
+  "11": [
+   "carnage",
+   "twinStrike",
+   "carrion"
+  ],
+  "12": [
+   "carnage",
+   "carrion",
+   "evasive"
+  ],
+  "13": [
+   "electricity",
+   "crabClaws",
+   "weaken"
+  ],
+  "14": [
+   "fork",
+   "delivery"
+  ],
+  "15": [
+   "wave",
+   "delivery",
+   "electricity"
+  ],
+  "16": [
+   "octolash",
+   "crabClaws",
+   "wave"
+  ],
+  "17": [
+   "expose",
+   "siege",
+   "snipe",
+   "exploit",
+   "pack"
+  ],
+  "18": [
+   "packLeader",
+   "pack",
+   "siege"
+  ],
+  "19": [
+   "trap",
+   "expose"
+  ],
+  "20": [
+   "expose",
+   "trap",
+   "siege"
+  ],
+  "21": [
+   "ambush",
+   "momentum",
+   "loneWolf",
+   "offspring",
+   "rend"
+  ],
+  "22": [
+   "frostbite",
+   "harden",
+   "wound"
+  ],
+  "23": [
+   "enfeeble",
+   "sturdy",
+   "frostbite"
+  ],
+  "25": [
+   "daunt",
+   "paralysisPowder",
+   "anchor",
+   "bulwark",
+   "fletcher"
+  ],
+  "26": [
+   "crack",
+   "frenzy",
+   "bulwark"
+  ],
+  "27": [
+   "anchor",
+   "herbalist",
+   "swift"
+  ],
+  "28": [
+   "frenzy"
+  ],
+  "29": [
+   "fireArrow"
+  ],
+  "30": [
+   "fireArrow"
+  ],
+  "31": [
+   "twinStrike"
+  ],
+  "32": [
+   "fireArrow"
+  ],
+  "33": [
+   "purblind",
+   "ambush",
+   "sap"
+  ],
+  "34": [
+   "ambush",
+   "poison",
+   "stealth"
+  ],
+  "35": [
+   "excavate",
+   "sap",
+   "delivery"
+  ],
+  "36": [
+   "poison",
+   "delivery"
+  ]
+ },
+ "keepTable": [
+  "yeti: pre-package levelBonus kept"
+ ]
+}

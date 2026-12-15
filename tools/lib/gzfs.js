@@ -10,17 +10,19 @@ if (!fs.__gzfs) {
   const BAL = path.sep + 'docs' + path.sep + 'balance' + path.sep;
   const gz = p => { if (typeof p !== 'string' || !p.includes('docs' + path.sep + 'balance') && !p.includes('docs/balance')) return null;
     const a = path.resolve(p); return (a.includes(BAL) && !a.endsWith('.gz') && !ex(a) && ex(a + '.gz')) ? a + '.gz' : null; };
-  const wrap = (name, fn) => { const o = fs[name]; fs[name] = function (p, ...r) { const g = gz(p); return g ? fn(o, g, p, r) : o.call(this, p, ...r); }; };
+  const wrap = (name, fn) => { const o = fs[name]; fs[name] = function (p, ...r) { const g = gz(p); return g ? fn(o, g, p, r) : o.call(this, p, ...r); }; fs[name].real = o.real; }; // .real: tests/lib/built-page.js keeps the raw reader there
   const enc = r => typeof r[0] === 'string' ? r[0] : r[0] && r[0].encoding;
   const un = (g, r) => { const b = zlib.gunzipSync(fs.readFileSync(g)); return enc(r) ? b.toString(enc(r)) : b; };
   wrap('readFileSync', (o, g, p, r) => un(g, r));
-  wrap('statSync', (o, g, p, r) => o(g, ...r));
+  wrap('statSync', (o, g, p, r) => o(g, ...r)); // a gz-only file reports the compressed size
   wrap('lstatSync', (o, g, p, r) => o(g, ...r));
   wrap('accessSync', (o, g, p, r) => o(g, ...r));
   const rf = fs.readFile; fs.readFile = function (p, ...r) { const g = gz(p), cb = r.pop(); if (!g) return rf.call(this, p, ...r, cb);
     fs.readFile(g, (e, b) => { if (e) return cb(e); try { const u = zlib.gunzipSync(b); cb(null, enc(r) ? u.toString(enc(r)) : u); } catch (x) { cb(x); } }); };
   fs.existsSync = p => ex(p) || !!gz(p);
+  // appending to a gz-only file: unzip it to the plain name first, so the plain file holds every row and never hides the .gz rows
+  const ap = fs.appendFileSync; fs.appendFileSync = function (p, ...r) { const g = gz(p); if (g) fs.writeFileSync(p, zlib.gunzipSync(fs.readFileSync(g))); return ap.call(this, p, ...r); };
   const rd = fs.readdirSync; fs.readdirSync = function (p, ...r) { const out = rd.call(this, p, ...r);
     if (typeof p !== 'string' || !path.resolve(p).includes(BAL.slice(0, -1)) || r[0] && r[0].withFileTypes) return out;
-    const set = new Set(out); out.forEach(n => { if (typeof n === 'string' && n.endsWith('.gz') && !set.has(n.slice(0, -3))) set.add(n.slice(0, -3)); }); return [...set]; };
+    const set = new Set(out.filter(n => !(typeof n === 'string' && n.endsWith('.gz')))); out.forEach(n => { if (typeof n === 'string' && n.endsWith('.gz')) set.add(n.slice(0, -3)); }); return [...set].sort(); };
 }

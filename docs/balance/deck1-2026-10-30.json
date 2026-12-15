@@ -1,0 +1,10089 @@
+{
+ "about": "Package DECK1 (2026-10-30, owner step 4): per map the pool (anchor = its list (no SPECIAL since PROLIST 2026-11-22); the held shortlist), its facts, the focuses searched, the decks found and their PRO ids. tools/opt/deck1_2026_10_30.js; report docs/balance/deck1-2026-10-30.md.",
+ "maps": {
+  "m1": {
+   "id": "m1",
+   "num": 0,
+   "side": null,
+   "name": "Bramblewood Outskirts",
+   "opens": 0,
+   "cap": "common",
+   "anchor": [
+    "ant-scout",
+    "chipmunk-forager",
+    "cottontail",
+    "crossed-eyes",
+    "duck-paddler",
+    "duckling",
+    "earthworm",
+    "farm-dog",
+    "hedgerow-shrew",
+    "honey-bee",
+    "house-cat",
+    "pond-trout",
+    "rabbit-kit",
+    "silver-minnow",
+    "worker-ant"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "burrow-rabbit",
+    "forager-ant",
+    "bee-forager",
+    "bee-knight",
+    "bee-sentry",
+    "acorn-chipmunk"
+   ],
+   "heldStrong": [
+    "river-carp",
+    "meadow-rabbit",
+    "pond-duck",
+    "otter-paddler",
+    "meerkat-wayfarer",
+    "meadow-frog"
+   ],
+   "pool": [
+    "acorn-chipmunk",
+    "ant-scout",
+    "bee-forager",
+    "bee-knight",
+    "bee-sentry",
+    "burrow-rabbit",
+    "chipmunk-forager",
+    "cottontail",
+    "crossed-eyes",
+    "duck-paddler",
+    "duckling",
+    "earthworm",
+    "farm-dog",
+    "forager-ant",
+    "hedgerow-shrew",
+    "honey-bee",
+    "house-cat",
+    "meadow-frog",
+    "meadow-rabbit",
+    "meerkat-wayfarer",
+    "otter-paddler",
+    "pond-duck",
+    "pond-trout",
+    "rabbit-kit",
+    "river-carp",
+    "silver-minnow",
+    "worker-ant"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "economy",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 0,
+     "avg": 0,
+     "curve": {
+      "0": 15
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "flying 2"
+    ],
+    "high": []
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map00-m1-2026-10-30.json",
+    "pro": [
+     {
+      "id": "0-PRO-1",
+      "focus": "open",
+      "labels": [
+       "midrange (average 0.0 Lumber)"
+      ],
+      "score": 0.7778,
+      "ci": [
+       0.7177,
+       0.8379
+      ],
+      "deck": {
+       "ant-scout": 4,
+       "chipmunk-forager": 3,
+       "cottontail": 2,
+       "hedgerow-shrew": 3,
+       "meadow-frog": 4,
+       "meerkat-wayfarer": 4
+      },
+      "leaders": []
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mo": {
+   "id": "mo",
+   "num": 0,
+   "side": "m1",
+   "name": "The Old Bramble",
+   "opens": 21,
+   "cap": "superrare",
+   "anchor": [
+    "bramblewood-lynx",
+    "dhole-matriarch",
+    "echidna-quillshot",
+    "ent",
+    "gatling-hog",
+    "hedgehog-herbalist",
+    "lucky-hopper",
+    "quillguard",
+    "sergeant-bramblefox",
+    "shimmerwing-stag",
+    "taiga-lynx",
+    "thorn-shrike",
+    "wolf-spider-mother"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "dhole-runner",
+    "swamp-rabbit",
+    "cunning-vixen",
+    "fox-sharpshot",
+    "lyrebird-mimic",
+    "mountain-hare"
+   ],
+   "heldStrong": [
+    "eagle-owl-quartermaster",
+    "ashbone-ghoul",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "ibex-rockcaller"
+   ],
+   "pool": [
+    "ashbone-ghoul",
+    "bramblewood-lynx",
+    "cunning-vixen",
+    "dhole-matriarch",
+    "dhole-runner",
+    "eagle-owl-quartermaster",
+    "echidna-quillshot",
+    "ent",
+    "fox-sharpshot",
+    "gatling-hog",
+    "grave-grin-hyena",
+    "hedgehog-herbalist",
+    "ibex-rockcaller",
+    "lucky-hopper",
+    "lyrebird-mimic",
+    "mountain-hare",
+    "quillguard",
+    "sergeant-bramblefox",
+    "shimmerwing-stag",
+    "squires-mount",
+    "stoat-cutthroat",
+    "swamp-rabbit",
+    "taiga-lynx",
+    "thorn-shrike",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [
+    "trash-panda-trickster"
+   ],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:evasion",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:evasion",
+    "family:ranged"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1,
+     "curve": {
+      "0": 1,
+      "1": 11,
+      "2": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "evasion 5",
+     "ranged 4"
+    ],
+    "high": [
+     "dhole-matriarch"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map00-mo-2026-10-30.json",
+    "pro": [
+     {
+      "id": "0-B-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)"
+      ],
+      "score": 0.7619,
+      "ci": [
+       0.7005,
+       0.8233
+      ],
+      "deck": {
+       "ashbone-ghoul": 4,
+       "bramblewood-lynx": 3,
+       "ent": 3,
+       "mountain-hare": 4,
+       "sergeant-bramblefox": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": []
+     },
+     {
+      "id": "0-B-PRO-2",
+      "focus": "open",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.5)"
+      ],
+      "score": 0.7321,
+      "ci": [
+       0.6701,
+       0.7942
+      ],
+      "deck": {
+       "ent": 3,
+       "grave-grin-hyena": 4,
+       "hedgehog-herbalist": 3,
+       "lucky-hopper": 4,
+       "mountain-hare": 3,
+       "squires-mount": 3
+      },
+      "leaders": []
+     },
+     {
+      "id": "0-B-PRO-3",
+      "focus": "family:evasion",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "evasion x8"
+      ],
+      "score": 0.6429,
+      "ci": [
+       0.5762,
+       0.7095
+      ],
+      "deck": {
+       "bramblewood-lynx": 3,
+       "ent": 3,
+       "hedgehog-herbalist": 3,
+       "mountain-hare": 4,
+       "swamp-rabbit": 4,
+       "thorn-shrike": 3
+      },
+      "leaders": []
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mf": {
+   "id": "mf",
+   "num": 1,
+   "side": null,
+   "name": "Thistlewood",
+   "opens": 1,
+   "cap": "uncommon",
+   "anchor": [
+    "bramble-sprout",
+    "cricket-drummer",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "honey-bee",
+    "mole-cricket-megaphone",
+    "opossum-faker",
+    "slow-worm",
+    "soldier-ant",
+    "spitfire-sawfly-grubs"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "ant-scout",
+    "bee-forager",
+    "bee-knight",
+    "bee-sentry",
+    "forager-ant",
+    "worker-ant"
+   ],
+   "heldStrong": [
+    "duck-paddler",
+    "river-carp",
+    "burrow-rabbit",
+    "meadow-rabbit",
+    "acorn-chipmunk",
+    "cottontail"
+   ],
+   "pool": [
+    "acorn-chipmunk",
+    "ant-scout",
+    "bee-forager",
+    "bee-knight",
+    "bee-sentry",
+    "bramble-sprout",
+    "burrow-rabbit",
+    "cottontail",
+    "cricket-drummer",
+    "duck-paddler",
+    "forager-ant",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "honey-bee",
+    "meadow-rabbit",
+    "mole-cricket-megaphone",
+    "opossum-faker",
+    "river-carp",
+    "slow-worm",
+    "soldier-ant",
+    "spitfire-sawfly-grubs",
+    "worker-ant"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:spite",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:spite",
+    "family:day"
+   ],
+   "facts": {
+    "listSize": 10,
+    "anchor": 10,
+    "cost": {
+     "min": 0,
+     "max": 1,
+     "avg": 0.3,
+     "curve": {
+      "0": 7,
+      "1": 3
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "spite 3",
+     "day 2"
+    ],
+    "high": []
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map01-mf-2026-10-30.json",
+    "pro": [
+     {
+      "id": "1-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)"
+      ],
+      "score": 0.6302,
+      "ci": [
+       0.5689,
+       0.6915
+      ],
+      "deck": {
+       "bee-forager": 3,
+       "cottontail": 4,
+       "honey-bee": 4,
+       "mole-cricket-megaphone": 2,
+       "soldier-ant": 4,
+       "spitfire-sawfly-grubs": 3
+      },
+      "leaders": []
+     },
+     {
+      "id": "1-PRO-2",
+      "focus": "open",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)",
+       "spite x7"
+      ],
+      "score": 0.6146,
+      "ci": [
+       0.5517,
+       0.6774
+      ],
+      "deck": {
+       "acorn-chipmunk": 1,
+       "ant-scout": 4,
+       "bramble-sprout": 4,
+       "burrow-rabbit": 4,
+       "soldier-ant": 4,
+       "spitfire-sawfly-grubs": 3
+      },
+      "leaders": []
+     },
+     {
+      "id": "1-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1 Lumber, average 0.4)",
+       "spite x7",
+       "rally x6"
+      ],
+      "score": 0.6042,
+      "ci": [
+       0.5382,
+       0.6701
+      ],
+      "deck": {
+       "bramble-sprout": 3,
+       "cricket-drummer": 2,
+       "honey-bee": 4,
+       "mole-cricket-megaphone": 4,
+       "soldier-ant": 3,
+       "spitfire-sawfly-grubs": 4
+      },
+      "leaders": []
+     },
+     {
+      "id": "1-PRO-4",
+      "focus": "family:spite",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "spite x8"
+      ],
+      "score": 0.5677,
+      "ci": [
+       0.509,
+       0.6264
+      ],
+      "deck": {
+       "acorn-chipmunk": 4,
+       "bee-forager": 3,
+       "bramble-sprout": 4,
+       "hedgerow-shrew": 4,
+       "river-carp": 1,
+       "spitfire-sawfly-grubs": 4
+      },
+      "leaders": []
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mq": {
+   "id": "mq",
+   "num": 2,
+   "side": null,
+   "name": "Clovermead",
+   "opens": 2,
+   "cap": "uncommon",
+   "anchor": [
+    "buck-brawler",
+    "chipmunk-cavalry",
+    "cottontail",
+    "courier-pigeon",
+    "jay-pilferer",
+    "land-tiller",
+    "lucky-hopper",
+    "puddle-skimmer",
+    "red-backed-salamander",
+    "rodent-king",
+    "skylark",
+    "springtail-hopper",
+    "terrier-pup"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "burrow-rabbit",
+    "harvest-mouse",
+    "acorn-chipmunk",
+    "bee-forager",
+    "chipmunk-forager",
+    "crossed-eyes"
+   ],
+   "heldStrong": [
+    "hedgehog-scout",
+    "duck-paddler",
+    "river-carp",
+    "bramble-sprout",
+    "cricket-drummer",
+    "meadow-rabbit"
+   ],
+   "pool": [
+    "acorn-chipmunk",
+    "bee-forager",
+    "bramble-sprout",
+    "buck-brawler",
+    "burrow-rabbit",
+    "chipmunk-cavalry",
+    "chipmunk-forager",
+    "cottontail",
+    "courier-pigeon",
+    "cricket-drummer",
+    "crossed-eyes",
+    "duck-paddler",
+    "harvest-mouse",
+    "hedgehog-scout",
+    "jay-pilferer",
+    "land-tiller",
+    "lucky-hopper",
+    "meadow-rabbit",
+    "puddle-skimmer",
+    "red-backed-salamander",
+    "river-carp",
+    "rodent-king",
+    "skylark",
+    "springtail-hopper",
+    "terrier-pup"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:guard",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:guard",
+    "family:heal"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.54,
+     "curve": {
+      "0": 8,
+      "1": 3,
+      "2": 2
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "guard 4",
+     "heal 3"
+    ],
+    "high": [
+     "buck-brawler",
+     "rodent-king"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map02-mq-2026-10-30.json",
+    "pro": [
+     {
+      "id": "2-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)",
+       "strike-first x8"
+      ],
+      "score": 0.7083,
+      "ci": [
+       0.6603,
+       0.7564
+      ],
+      "deck": {
+       "bee-forager": 1,
+       "jay-pilferer": 3,
+       "puddle-skimmer": 4,
+       "river-carp": 4,
+       "skylark": 4,
+       "springtail-hopper": 4
+      },
+      "leaders": [
+       "puddle-skimmer"
+      ]
+     },
+     {
+      "id": "2-PRO-2",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "strike-first x8"
+      ],
+      "score": 0.6719,
+      "ci": [
+       0.6162,
+       0.7276
+      ],
+      "deck": {
+       "harvest-mouse": 3,
+       "jay-pilferer": 3,
+       "land-tiller": 3,
+       "lucky-hopper": 3,
+       "puddle-skimmer": 4,
+       "skylark": 4
+      },
+      "leaders": [
+       "lucky-hopper"
+      ]
+     },
+     {
+      "id": "2-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)"
+      ],
+      "score": 0.6354,
+      "ci": [
+       0.5757,
+       0.6951
+      ],
+      "deck": {
+       "chipmunk-forager": 3,
+       "duck-paddler": 2,
+       "jay-pilferer": 4,
+       "lucky-hopper": 4,
+       "red-backed-salamander": 3,
+       "skylark": 4
+      },
+      "leaders": [
+       "lucky-hopper"
+      ]
+     },
+     {
+      "id": "2-PRO-4",
+      "focus": "family:guard",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "guard x8"
+      ],
+      "score": 0.6146,
+      "ci": [
+       0.5534,
+       0.6758
+      ],
+      "deck": {
+       "chipmunk-forager": 3,
+       "cricket-drummer": 2,
+       "lucky-hopper": 4,
+       "red-backed-salamander": 4,
+       "skylark": 3,
+       "terrier-pup": 4
+      },
+      "leaders": [
+       "lucky-hopper"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mb": {
+   "id": "mb",
+   "num": 3,
+   "side": null,
+   "name": "Pebble Beach",
+   "opens": 3,
+   "cap": "uncommon",
+   "anchor": [
+    "anvil-thrush",
+    "collector-urchin",
+    "conch-crawler",
+    "conch-herald",
+    "driftwood-crab",
+    "duck-paddler",
+    "fiddler-crab-swarm",
+    "hedgerow-shrew",
+    "limpet-clinger",
+    "open-ocean-hermit-crab",
+    "oystercatcher",
+    "purple-sea-urchin",
+    "sea-turtle-elder"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "grey-seal-bull",
+    "duckling",
+    "fleetfootd",
+    "garden-snail",
+    "meadow-frog",
+    "pond-duck"
+   ],
+   "heldStrong": [
+    "bee-forager",
+    "hedgehog-scout",
+    "river-carp",
+    "bramble-sprout",
+    "terrier-pup",
+    "burrow-rabbit"
+   ],
+   "pool": [
+    "anvil-thrush",
+    "bee-forager",
+    "bramble-sprout",
+    "burrow-rabbit",
+    "collector-urchin",
+    "conch-crawler",
+    "conch-herald",
+    "driftwood-crab",
+    "duck-paddler",
+    "duckling",
+    "fiddler-crab-swarm",
+    "fleetfootd",
+    "garden-snail",
+    "grey-seal-bull",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "limpet-clinger",
+    "meadow-frog",
+    "open-ocean-hermit-crab",
+    "oystercatcher",
+    "pond-duck",
+    "purple-sea-urchin",
+    "river-carp",
+    "sea-turtle-elder",
+    "terrier-pup"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:armor"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.38,
+     "curve": {
+      "0": 9,
+      "1": 3,
+      "2": 1
+     }
+    },
+    "generators": [
+     "driftwood-crab"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "tide 12",
+     "armor 8"
+    ],
+    "high": [
+     "sea-turtle-elder"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map03-mb-2026-10-30.json",
+    "pro": [
+     {
+      "id": "3-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)",
+       "tide x13"
+      ],
+      "score": 0.7708,
+      "ci": [
+       0.7251,
+       0.8166
+      ],
+      "deck": {
+       "anvil-thrush": 4,
+       "bee-forager": 3,
+       "conch-herald": 3,
+       "fleetfootd": 4,
+       "meadow-frog": 3,
+       "purple-sea-urchin": 3
+      },
+      "leaders": [
+       "conch-herald"
+      ]
+     },
+     {
+      "id": "3-PRO-2",
+      "focus": "family:tide",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "tide x17"
+      ],
+      "score": 0.7604,
+      "ci": [
+       0.7125,
+       0.8083
+      ],
+      "deck": {
+       "burrow-rabbit": 3,
+       "conch-crawler": 3,
+       "conch-herald": 4,
+       "fleetfootd": 4,
+       "grey-seal-bull": 2,
+       "purple-sea-urchin": 4
+      },
+      "leaders": [
+       "conch-herald"
+      ]
+     },
+     {
+      "id": "3-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "tide x20",
+       "armor x6"
+      ],
+      "score": 0.7344,
+      "ci": [
+       0.6902,
+       0.7786
+      ],
+      "deck": {
+       "collector-urchin": 2,
+       "conch-herald": 4,
+       "fleetfootd": 4,
+       "grey-seal-bull": 4,
+       "meadow-frog": 2,
+       "purple-sea-urchin": 4
+      },
+      "leaders": [
+       "conch-herald"
+      ]
+     },
+     {
+      "id": "3-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "tide x16",
+       "armor x8"
+      ],
+      "score": 0.6667,
+      "ci": [
+       0.6151,
+       0.7183
+      ],
+      "deck": {
+       "conch-herald": 4,
+       "fiddler-crab-swarm": 4,
+       "fleetfootd": 4,
+       "grey-seal-bull": 4,
+       "hedgerow-shrew": 4
+      },
+      "leaders": [
+       "conch-herald"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mg": {
+   "id": "mg",
+   "num": 3,
+   "side": "mb",
+   "name": "Smugglers' Grotto",
+   "opens": 8,
+   "cap": "uncommon",
+   "anchor": [
+    "driftwood-crab",
+    "limpet-clinger",
+    "octopus-tactician",
+    "open-ocean-hermit-crab",
+    "pincushion-urchin",
+    "raccoon-nightcrew"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "grey-seal-bull",
+    "puffin-diver",
+    "oystercatcher",
+    "kittiwake-flock",
+    "bombardier-beetle",
+    "hawthorn-shieldbug"
+   ],
+   "heldStrong": [
+    "mudpuppy",
+    "planarian-splitter",
+    "bee-forager",
+    "hedgehog-scout",
+    "nutria-reedcutter",
+    "gannet-nestweaver"
+   ],
+   "pool": [
+    "bee-forager",
+    "bombardier-beetle",
+    "driftwood-crab",
+    "gannet-nestweaver",
+    "grey-seal-bull",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
+    "kittiwake-flock",
+    "limpet-clinger",
+    "mudpuppy",
+    "nutria-reedcutter",
+    "octopus-tactician",
+    "open-ocean-hermit-crab",
+    "oystercatcher",
+    "pincushion-urchin",
+    "planarian-splitter",
+    "puffin-diver",
+    "raccoon-nightcrew"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:armor"
+   ],
+   "facts": {
+    "listSize": 6,
+    "anchor": 6,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.67,
+     "curve": {
+      "0": 3,
+      "1": 2,
+      "2": 1
+     }
+    },
+    "generators": [
+     "driftwood-crab"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "tide 8",
+     "armor 6"
+    ],
+    "high": [
+     "octopus-tactician"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map03-mg-2026-10-30.json",
+    "pro": [
+     {
+      "id": "2-B-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.7)",
+       "tide x11",
+       "armor x7"
+      ],
+      "score": 0.7917,
+      "ci": [
+       0.7442,
+       0.8392
+      ],
+      "deck": {
+       "gannet-nestweaver": 3,
+       "grey-seal-bull": 3,
+       "nutria-reedcutter": 4,
+       "octopus-tactician": 4,
+       "open-ocean-hermit-crab": 4,
+       "raccoon-nightcrew": 2
+      },
+      "leaders": [
+       "octopus-tactician"
+      ]
+     },
+     {
+      "id": "2-B-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "tide x17",
+       "guard x7"
+      ],
+      "score": 0.7593,
+      "ci": [
+       0.7124,
+       0.8061
+      ],
+      "deck": {
+       "kittiwake-flock": 3,
+       "mudpuppy": 4,
+       "octopus-tactician": 2,
+       "open-ocean-hermit-crab": 4,
+       "pincushion-urchin": 4,
+       "puffin-diver": 3
+      },
+      "leaders": [
+       "octopus-tactician"
+      ]
+     },
+     {
+      "id": "2-B-PRO-3",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "tide x10",
+       "flying x8"
+      ],
+      "score": 0.7407,
+      "ci": [
+       0.6885,
+       0.793
+      ],
+      "deck": {
+       "bee-forager": 4,
+       "bombardier-beetle": 2,
+       "kittiwake-flock": 4,
+       "limpet-clinger": 4,
+       "octopus-tactician": 4,
+       "pincushion-urchin": 2
+      },
+      "leaders": [
+       "octopus-tactician"
+      ]
+     },
+     {
+      "id": "2-B-PRO-4",
+      "focus": "economy",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.7)",
+       "economy (8 resource makers)",
+       "tide x12",
+       "armor x6"
+      ],
+      "score": 0.7083,
+      "ci": [
+       0.6559,
+       0.7608
+      ],
+      "deck": {
+       "driftwood-crab": 4,
+       "gannet-nestweaver": 4,
+       "octopus-tactician": 4,
+       "open-ocean-hermit-crab": 2,
+       "pincushion-urchin": 4,
+       "puffin-diver": 2
+      },
+      "leaders": [
+       "octopus-tactician"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mp": {
+   "id": "mp",
+   "num": 4,
+   "side": null,
+   "name": "Lilypad Reach",
+   "opens": 4,
+   "cap": "uncommon",
+   "anchor": [
+    "beaver-builder",
+    "duck-paddler",
+    "grass-snake",
+    "lodge-engineer",
+    "lotus-frog",
+    "muskrat-reedgatherer",
+    "raft-spider",
+    "riverworks-bastion",
+    "water-vole"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "fleetfootd",
+    "meadow-frog",
+    "grey-seal-bull",
+    "duckling",
+    "otter-guard",
+    "pond-duck"
+   ],
+   "heldStrong": [
+    "bee-forager",
+    "hedgehog-scout",
+    "driftwood-crab",
+    "conch-crawler",
+    "river-carp",
+    "bramble-sprout"
+   ],
+   "pool": [
+    "beaver-builder",
+    "bee-forager",
+    "bramble-sprout",
+    "conch-crawler",
+    "driftwood-crab",
+    "duck-paddler",
+    "duckling",
+    "fleetfootd",
+    "grass-snake",
+    "grey-seal-bull",
+    "hedgehog-scout",
+    "lodge-engineer",
+    "lotus-frog",
+    "meadow-frog",
+    "muskrat-reedgatherer",
+    "otter-guard",
+    "pond-duck",
+    "raft-spider",
+    "river-carp",
+    "riverworks-bastion",
+    "water-vole"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:armor"
+   ],
+   "facts": {
+    "listSize": 9,
+    "anchor": 9,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.78,
+     "curve": {
+      "0": 4,
+      "1": 3,
+      "2": 2
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "tide 6",
+     "armor 4"
+    ],
+    "high": [
+     "lodge-engineer",
+     "riverworks-bastion"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map04-mp-2026-10-30.json",
+    "pro": [
+     {
+      "id": "4-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "tide x16"
+      ],
+      "score": 0.6375,
+      "ci": [
+       0.5919,
+       0.6831
+      ],
+      "deck": {
+       "beaver-builder": 2,
+       "fleetfootd": 4,
+       "grass-snake": 4,
+       "meadow-frog": 4,
+       "pond-duck": 2,
+       "raft-spider": 4
+      },
+      "leaders": [
+       "grass-snake"
+      ]
+     },
+     {
+      "id": "4-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "tide x8"
+      ],
+      "score": 0.6292,
+      "ci": [
+       0.5797,
+       0.6786
+      ],
+      "deck": {
+       "beaver-builder": 4,
+       "bee-forager": 4,
+       "duck-paddler": 2,
+       "fleetfootd": 4,
+       "grass-snake": 4,
+       "pond-duck": 2
+      },
+      "leaders": [
+       "grass-snake"
+      ]
+     },
+     {
+      "id": "4-PRO-3",
+      "focus": "family:tide",
+      "labels": [
+       "tide x9",
+       "guard x7"
+      ],
+      "score": 0.6,
+      "ci": [
+       0.5515,
+       0.6485
+      ],
+      "deck": {
+       "beaver-builder": 3,
+       "bee-forager": 4,
+       "conch-crawler": 2,
+       "grass-snake": 3,
+       "grey-seal-bull": 4,
+       "water-vole": 4
+      },
+      "leaders": [
+       "grass-snake"
+      ]
+     },
+     {
+      "id": "4-PRO-4",
+      "focus": "open",
+      "labels": [
+       "tide x11"
+      ],
+      "score": 0.575,
+      "ci": [
+       0.5306,
+       0.6194
+      ],
+      "deck": {
+       "bee-forager": 4,
+       "conch-crawler": 4,
+       "grass-snake": 3,
+       "muskrat-reedgatherer": 3,
+       "raft-spider": 4,
+       "water-vole": 2
+      },
+      "leaders": [
+       "grass-snake"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mc": {
+   "id": "mc",
+   "num": 5,
+   "side": null,
+   "name": "Gannet Cliffs",
+   "opens": 5,
+   "cap": "rare",
+   "anchor": [
+    "beachcomber-sanderling",
+    "chipmunk-cavalry",
+    "conch-herald",
+    "cormorant",
+    "eagle-sharpshooter",
+    "gannet-nestweaver",
+    "great-skua",
+    "grey-seal-bull",
+    "gull-thief",
+    "hawk-arrowkeeper",
+    "kittiwake-flock",
+    "limpet-clinger",
+    "puffin-diver",
+    "razorbill",
+    "shell-drop-gull"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "oystercatcher",
+    "cobalt-talon-fledgling",
+    "crimson-wing-recruit",
+    "mosswing-laborer",
+    "riverwing-envoy"
+   ],
+   "heldStrong": [
+    "bee-forager",
+    "hedgehog-scout",
+    "driftwood-crab",
+    "conch-crawler",
+    "tunnel-ant",
+    "muskrat-reedgatherer"
+   ],
+   "pool": [
+    "beachcomber-sanderling",
+    "bee-forager",
+    "chipmunk-cavalry",
+    "cobalt-talon-fledgling",
+    "conch-crawler",
+    "conch-herald",
+    "cormorant",
+    "crimson-wing-recruit",
+    "driftwood-crab",
+    "eagle-sharpshooter",
+    "gannet-nestweaver",
+    "great-skua",
+    "grey-seal-bull",
+    "gull-thief",
+    "hawk-arrowkeeper",
+    "hedgehog-scout",
+    "kittiwake-flock",
+    "limpet-clinger",
+    "mosswing-laborer",
+    "muskrat-reedgatherer",
+    "oystercatcher",
+    "puffin-diver",
+    "razorbill",
+    "riverwing-envoy",
+    "shell-drop-gull",
+    "tunnel-ant"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:tide"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.6,
+     "curve": {
+      "0": 7,
+      "1": 7,
+      "2": 1
+     }
+    },
+    "generators": [
+     "gannet-nestweaver",
+     "gull-thief"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 10",
+     "tide 7"
+    ],
+    "high": [
+     "eagle-sharpshooter"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map05-mc-2026-10-30.json",
+    "pro": [
+     {
+      "id": "5-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.5)",
+       "flying x10",
+       "swarm x7"
+      ],
+      "score": 0.7875,
+      "ci": [
+       0.7401,
+       0.8349
+      ],
+      "deck": {
+       "bee-forager": 2,
+       "conch-herald": 3,
+       "hawk-arrowkeeper": 4,
+       "kittiwake-flock": 4,
+       "limpet-clinger": 4,
+       "tunnel-ant": 3
+      },
+      "leaders": [
+       "tunnel-ant"
+      ]
+     },
+     {
+      "id": "5-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x16",
+       "tide x8"
+      ],
+      "score": 0.7583,
+      "ci": [
+       0.7078,
+       0.8089
+      ],
+      "deck": {
+       "bee-forager": 2,
+       "cormorant": 4,
+       "hawk-arrowkeeper": 2,
+       "kittiwake-flock": 4,
+       "limpet-clinger": 4,
+       "razorbill": 4
+      },
+      "leaders": [
+       "razorbill"
+      ]
+     },
+     {
+      "id": "5-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.6)",
+       "economy (7 resource makers)",
+       "flying x14",
+       "guard x7"
+      ],
+      "score": 0.7542,
+      "ci": [
+       0.7035,
+       0.8048
+      ],
+      "deck": {
+       "chipmunk-cavalry": 3,
+       "driftwood-crab": 3,
+       "gannet-nestweaver": 4,
+       "great-skua": 2,
+       "hawk-arrowkeeper": 4,
+       "kittiwake-flock": 4
+      },
+      "leaders": [
+       "driftwood-crab"
+      ]
+     },
+     {
+      "id": "5-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (13 copies at 1+ Lumber, average 0.8)",
+       "flying x10",
+       "ranged x7"
+      ],
+      "score": 0.7375,
+      "ci": [
+       0.6867,
+       0.7883
+      ],
+      "deck": {
+       "beachcomber-sanderling": 4,
+       "bee-forager": 3,
+       "conch-herald": 4,
+       "eagle-sharpshooter": 4,
+       "grey-seal-bull": 2,
+       "hawk-arrowkeeper": 3
+      },
+      "leaders": [
+       "conch-herald"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "m2": {
+   "id": "m2",
+   "num": 14,
+   "side": null,
+   "name": "The Sea Grotto",
+   "opens": 14,
+   "cap": "veryrare",
+   "anchor": [
+    "beaver-lumberjack",
+    "conch-crawler",
+    "conger-eel",
+    "dolphin-knight",
+    "drowned-matriarch",
+    "duck-paddler",
+    "flashlight-fish",
+    "grass-snake",
+    "grotto-lobster",
+    "kittiwake-flock",
+    "kraken-spawnling",
+    "lamprey",
+    "lionfish",
+    "lions-mane-jelly",
+    "moray-ambusher",
+    "nurse-shark",
+    "pika-hoarder",
+    "pistol-shrimp",
+    "planarian-splitter",
+    "pond-algae",
+    "snapgun-shrimp"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "great-crested-grebe",
+    "diving-bell-spider",
+    "fleetfootd",
+    "swordfish-spearman",
+    "yellow-bellied-sea-snake",
+    "mangrove-manatee"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "talon-archer",
+    "redwood-woodpecker",
+    "mudpuppy",
+    "newt-doctor",
+    "giant-cave-huntsman"
+   ],
+   "pool": [
+    "beaver-lumberjack",
+    "conch-crawler",
+    "conger-eel",
+    "diving-bell-spider",
+    "dolphin-knight",
+    "drowned-matriarch",
+    "duck-paddler",
+    "flashlight-fish",
+    "fleetfootd",
+    "giant-cave-huntsman",
+    "grass-snake",
+    "great-crested-grebe",
+    "grotto-lobster",
+    "kittiwake-flock",
+    "kraken-spawnling",
+    "lamprey",
+    "lionfish",
+    "lions-mane-jelly",
+    "mangrove-manatee",
+    "moray-ambusher",
+    "mudpuppy",
+    "newt-doctor",
+    "nurse-shark",
+    "pika-hoarder",
+    "pistol-shrimp",
+    "planarian-splitter",
+    "pond-algae",
+    "redwood-woodpecker",
+    "snapgun-shrimp",
+    "swordfish-spearman",
+    "talon-archer",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "swarm",
+    "family:tide",
+    "family:guard",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:guard"
+   ],
+   "facts": {
+    "listSize": 21,
+    "anchor": 21,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 0.67,
+     "curve": {
+      "0": 9,
+      "1": 11,
+      "3": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "tide 16",
+     "guard 5"
+    ],
+    "high": [
+     "kraken-spawnling"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map14-m2-2026-10-30.json",
+    "pro": [
+     {
+      "id": "14-PRO-1",
+      "focus": "family:guard",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "tide x18",
+       "guard x8"
+      ],
+      "score": 0.8565,
+      "ci": [
+       0.8191,
+       0.8938
+      ],
+      "deck": {
+       "dolphin-knight": 3,
+       "drowned-matriarch": 4,
+       "flashlight-fish": 4,
+       "fleetfootd": 4,
+       "kittiwake-flock": 2,
+       "mudpuppy": 3
+      },
+      "leaders": [
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "14-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "tide x14",
+       "cleave x7"
+      ],
+      "score": 0.8519,
+      "ci": [
+       0.8139,
+       0.8898
+      ],
+      "deck": {
+       "beaver-lumberjack": 4,
+       "dolphin-knight": 3,
+       "drowned-matriarch": 4,
+       "flashlight-fish": 4,
+       "fleetfootd": 3,
+       "snapgun-shrimp": 2
+      },
+      "leaders": [
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "14-PRO-3",
+      "focus": "family:tide",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "tide x20",
+       "guard x7"
+      ],
+      "score": 0.8333,
+      "ci": [
+       0.7963,
+       0.8704
+      ],
+      "deck": {
+       "conch-crawler": 3,
+       "dolphin-knight": 3,
+       "flashlight-fish": 2,
+       "fleetfootd": 4,
+       "grass-snake": 4,
+       "mudpuppy": 4
+      },
+      "leaders": [
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "14-PRO-4",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "tide x13",
+       "cleave x7"
+      ],
+      "score": 0.7917,
+      "ci": [
+       0.7516,
+       0.8317
+      ],
+      "deck": {
+       "beaver-lumberjack": 4,
+       "dolphin-knight": 3,
+       "fleetfootd": 4,
+       "great-crested-grebe": 3,
+       "mangrove-manatee": 3,
+       "pond-algae": 3
+      },
+      "leaders": [
+       "mangrove-manatee"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mw": {
+   "id": "mw",
+   "num": 6,
+   "side": null,
+   "name": "Gatorback Swamp",
+   "opens": 6,
+   "cap": "rare",
+   "anchor": [
+    "anhinga-spearbird",
+    "caiman-hatchling",
+    "constrictor-coil",
+    "cottonmouth-matriarch",
+    "cypress-root-lurker",
+    "fire-ant-raft",
+    "marsh-mallow-hare",
+    "mudpuppy",
+    "muskrat-reedgatherer",
+    "nutria-reedcutter",
+    "planarian-splitter",
+    "raft-spider",
+    "swamp-alligator"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "grass-snake",
+    "diving-bell-spider",
+    "meadow-frog",
+    "water-vole",
+    "grey-seal-bull",
+    "fleetfootd"
+   ],
+   "heldStrong": [
+    "bee-forager",
+    "hedgehog-scout",
+    "gannet-nestweaver",
+    "driftwood-crab",
+    "conch-crawler",
+    "tunnel-ant"
+   ],
+   "pool": [
+    "anhinga-spearbird",
+    "bee-forager",
+    "caiman-hatchling",
+    "conch-crawler",
+    "constrictor-coil",
+    "cottonmouth-matriarch",
+    "cypress-root-lurker",
+    "diving-bell-spider",
+    "driftwood-crab",
+    "fire-ant-raft",
+    "fleetfootd",
+    "gannet-nestweaver",
+    "grass-snake",
+    "grey-seal-bull",
+    "hedgehog-scout",
+    "marsh-mallow-hare",
+    "meadow-frog",
+    "mudpuppy",
+    "muskrat-reedgatherer",
+    "nutria-reedcutter",
+    "planarian-splitter",
+    "raft-spider",
+    "swamp-alligator",
+    "tunnel-ant",
+    "water-vole"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:evasion"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.77,
+     "curve": {
+      "0": 5,
+      "1": 6,
+      "2": 2
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "tide 10",
+     "evasion 5"
+    ],
+    "high": [
+     "constrictor-coil",
+     "swamp-alligator"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map06-mw-2026-10-30.json",
+    "pro": [
+     {
+      "id": "6-PRO-1",
+      "focus": "family:tide",
+      "labels": [
+       "heal x11",
+       "tide x10"
+      ],
+      "score": 0.775,
+      "ci": [
+       0.7294,
+       0.8206
+      ],
+      "deck": {
+       "bee-forager": 3,
+       "conch-crawler": 2,
+       "fire-ant-raft": 4,
+       "marsh-mallow-hare": 4,
+       "mudpuppy": 4,
+       "tunnel-ant": 3
+      },
+      "leaders": [
+       "tunnel-ant"
+      ]
+     },
+     {
+      "id": "6-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "tide x15"
+      ],
+      "score": 0.725,
+      "ci": [
+       0.6756,
+       0.7744
+      ],
+      "deck": {
+       "conch-crawler": 3,
+       "cottonmouth-matriarch": 2,
+       "fleetfootd": 4,
+       "mudpuppy": 4,
+       "raft-spider": 4,
+       "water-vole": 3
+      },
+      "leaders": [
+       "cottonmouth-matriarch"
+      ]
+     },
+     {
+      "id": "6-PRO-3",
+      "focus": "open",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "guard x8",
+       "tide x8"
+      ],
+      "score": 0.725,
+      "ci": [
+       0.6805,
+       0.7695
+      ],
+      "deck": {
+       "caiman-hatchling": 3,
+       "cottonmouth-matriarch": 1,
+       "cypress-root-lurker": 4,
+       "fleetfootd": 4,
+       "marsh-mallow-hare": 4,
+       "mudpuppy": 4
+      },
+      "leaders": [
+       "cottonmouth-matriarch"
+      ]
+     }
+    ]
+   }
+  },
+  "ms": {
+   "id": "ms",
+   "num": 6,
+   "side": "mw",
+   "name": "The Sunken Grove",
+   "opens": 15,
+   "cap": "rare",
+   "anchor": [
+    "constrictor-coil",
+    "cottonmouth-matriarch",
+    "cypress-root-lurker",
+    "hedgehog-herbalist",
+    "mudpuppy",
+    "muskrat-reedgatherer",
+    "newt-doctor",
+    "nutria-reedcutter",
+    "river-carp",
+    "swamp-alligator"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "greater-siren",
+    "caiman-hatchling",
+    "baby-horned-capybara",
+    "banded-sea-krait",
+    "alligator-gar",
+    "anhinga-spearbird"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "redwood-woodpecker",
+    "swordfish-spearman",
+    "giant-cave-huntsman",
+    "vampire-bat",
+    "planarian-splitter"
+   ],
+   "pool": [
+    "alligator-gar",
+    "anhinga-spearbird",
+    "baby-horned-capybara",
+    "banded-sea-krait",
+    "caiman-hatchling",
+    "constrictor-coil",
+    "cottonmouth-matriarch",
+    "cypress-root-lurker",
+    "giant-cave-huntsman",
+    "greater-siren",
+    "hedgehog-herbalist",
+    "mudpuppy",
+    "muskrat-reedgatherer",
+    "newt-doctor",
+    "nutria-reedcutter",
+    "planarian-splitter",
+    "redwood-woodpecker",
+    "river-carp",
+    "swamp-alligator",
+    "swordfish-spearman",
+    "vampire-bat",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:evasion",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:evasion",
+    "family:tide"
+   ],
+   "facts": {
+    "listSize": 10,
+    "anchor": 10,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.7,
+     "curve": {
+      "0": 5,
+      "1": 3,
+      "2": 2
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "evasion 5",
+     "tide 5"
+    ],
+    "high": [
+     "constrictor-coil",
+     "swamp-alligator"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map06-ms-2026-10-30.json",
+    "pro": [
+     {
+      "id": "5-A-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "bleed x6",
+       "tide x6"
+      ],
+      "score": 0.9107,
+      "ci": [
+       0.8702,
+       0.9512
+      ],
+      "deck": {
+       "alligator-gar": 3,
+       "hedgehog-herbalist": 3,
+       "muskrat-reedgatherer": 4,
+       "newt-doctor": 4,
+       "swordfish-spearman": 3,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "swordfish-spearman"
+      ]
+     },
+     {
+      "id": "5-A-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "heal x8",
+       "tide x7"
+      ],
+      "score": 0.9107,
+      "ci": [
+       0.8695,
+       0.9519
+      ],
+      "deck": {
+       "anhinga-spearbird": 3,
+       "mudpuppy": 4,
+       "muskrat-reedgatherer": 4,
+       "newt-doctor": 4,
+       "planarian-splitter": 3,
+       "vampire-bat": 2
+      },
+      "leaders": [
+       "vampire-bat"
+      ]
+     },
+     {
+      "id": "5-A-PRO-3",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)"
+      ],
+      "score": 0.8869,
+      "ci": [
+       0.8432,
+       0.9307
+      ],
+      "deck": {
+       "baby-horned-capybara": 4,
+       "hedgehog-herbalist": 3,
+       "mudpuppy": 4,
+       "muskrat-reedgatherer": 3,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "hedgehog-herbalist"
+      ]
+     },
+     {
+      "id": "5-A-PRO-4",
+      "focus": "family:tide",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.6)",
+       "tide x8",
+       "heal x8"
+      ],
+      "score": 0.8274,
+      "ci": [
+       0.7746,
+       0.8802
+      ],
+      "deck": {
+       "anhinga-spearbird": 4,
+       "banded-sea-krait": 3,
+       "mudpuppy": 4,
+       "newt-doctor": 4,
+       "river-carp": 3,
+       "swamp-alligator": 2
+      },
+      "leaders": [
+       "banded-sea-krait"
+      ]
+     }
+    ]
+   }
+  },
+  "m8": {
+   "id": "m8",
+   "num": 7,
+   "side": null,
+   "name": "Sable Swampmire",
+   "opens": 7,
+   "cap": "rare",
+   "anchor": [
+    "alligator-gar",
+    "barrow-leech-bat",
+    "constrictor-coil",
+    "crocodile-ambusher",
+    "cypress-root-lurker",
+    "matamata",
+    "mosquito-cloud",
+    "myxozoan",
+    "peat-cutter-vole",
+    "rot-swollen-carcass",
+    "swamp-alligator",
+    "trident-caiman"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "cottonmouth-matriarch",
+    "caiman-hatchling",
+    "fire-ant-raft",
+    "plague-gnat-cloud",
+    "greater-siren",
+    "mudpuppy"
+   ],
+   "heldStrong": [
+    "planarian-splitter",
+    "bee-forager",
+    "hedgehog-scout",
+    "nutria-reedcutter",
+    "gannet-nestweaver",
+    "driftwood-crab"
+   ],
+   "pool": [
+    "alligator-gar",
+    "barrow-leech-bat",
+    "bee-forager",
+    "caiman-hatchling",
+    "constrictor-coil",
+    "cottonmouth-matriarch",
+    "crocodile-ambusher",
+    "cypress-root-lurker",
+    "driftwood-crab",
+    "fire-ant-raft",
+    "gannet-nestweaver",
+    "greater-siren",
+    "hedgehog-scout",
+    "matamata",
+    "mosquito-cloud",
+    "mudpuppy",
+    "myxozoan",
+    "nutria-reedcutter",
+    "peat-cutter-vole",
+    "plague-gnat-cloud",
+    "planarian-splitter",
+    "rot-swollen-carcass",
+    "swamp-alligator",
+    "trident-caiman"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:evasion",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 12,
+    "anchor": 12,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 1.17,
+     "curve": {
+      "0": 3,
+      "1": 5,
+      "2": 3,
+      "3": 1
+     }
+    },
+    "generators": [
+     "peat-cutter-vole"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "evasion 5",
+     "flying 4"
+    ],
+    "high": [
+     "constrictor-coil",
+     "crocodile-ambusher",
+     "rot-swollen-carcass",
+     "swamp-alligator"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map07-m8-2026-10-30.json",
+    "pro": [
+     {
+      "id": "7-PRO-1",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "guard x8",
+       "evasion x6"
+      ],
+      "score": 0.8674,
+      "ci": [
+       0.8311,
+       0.9038
+      ],
+      "deck": {
+       "caiman-hatchling": 4,
+       "cottonmouth-matriarch": 2,
+       "cypress-root-lurker": 4,
+       "mosquito-cloud": 2,
+       "mudpuppy": 4,
+       "peat-cutter-vole": 4
+      },
+      "leaders": [
+       "cottonmouth-matriarch"
+      ]
+     },
+     {
+      "id": "7-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x10"
+      ],
+      "score": 0.7784,
+      "ci": [
+       0.737,
+       0.8198
+      ],
+      "deck": {
+       "bee-forager": 3,
+       "gannet-nestweaver": 3,
+       "mosquito-cloud": 4,
+       "nutria-reedcutter": 4,
+       "rot-swollen-carcass": 3,
+       "trident-caiman": 3
+      },
+      "leaders": [
+       "rot-swollen-carcass"
+      ]
+     },
+     {
+      "id": "7-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "economy (7 resource makers)",
+       "flying x11",
+       "armor x7"
+      ],
+      "score": 0.7765,
+      "ci": [
+       0.732,
+       0.821
+      ],
+      "deck": {
+       "alligator-gar": 2,
+       "bee-forager": 3,
+       "driftwood-crab": 3,
+       "gannet-nestweaver": 4,
+       "matamata": 4,
+       "mosquito-cloud": 4
+      },
+      "leaders": [
+       "alligator-gar"
+      ]
+     },
+     {
+      "id": "7-PRO-4",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 2+ Lumber, average 0.9)",
+       "economy (4 resource makers)",
+       "bleed x7",
+       "evasion x6"
+      ],
+      "score": 0.75,
+      "ci": [
+       0.7018,
+       0.7982
+      ],
+      "deck": {
+       "constrictor-coil": 4,
+       "cottonmouth-matriarch": 2,
+       "crocodile-ambusher": 4,
+       "mosquito-cloud": 3,
+       "nutria-reedcutter": 3,
+       "peat-cutter-vole": 4
+      },
+      "leaders": [
+       "cottonmouth-matriarch"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mu": {
+   "id": "mu",
+   "num": 8,
+   "side": null,
+   "name": "The Morel Hollow",
+   "opens": 8,
+   "cap": "rare",
+   "anchor": [
+    "amber-cicada",
+    "baby-horned-capybara",
+    "bog-behemoth",
+    "compost-grub",
+    "corpse-flower-beetle",
+    "cypress-root-lurker",
+    "fire-salamander",
+    "fungus-gnat-cloud",
+    "hawthorn-shieldbug",
+    "leopard-slug",
+    "millipede-hauler",
+    "phoenix-mushrooms",
+    "planarian-splitter",
+    "pond-algae",
+    "puffball-bombardier"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "barkplate-beetle",
+    "bombardier-beetle",
+    "mudpuppy",
+    "greater-siren",
+    "plague-gnat-cloud",
+    "truffle-piglet"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "bee-forager",
+    "hedgehog-scout",
+    "nutria-reedcutter",
+    "gannet-nestweaver",
+    "driftwood-crab"
+   ],
+   "pool": [
+    "amber-cicada",
+    "baby-horned-capybara",
+    "barkplate-beetle",
+    "bee-forager",
+    "bog-behemoth",
+    "bombardier-beetle",
+    "compost-grub",
+    "corpse-flower-beetle",
+    "cypress-root-lurker",
+    "driftwood-crab",
+    "fire-salamander",
+    "fungus-gnat-cloud",
+    "gannet-nestweaver",
+    "greater-siren",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
+    "leopard-slug",
+    "millipede-hauler",
+    "mudpuppy",
+    "nutria-reedcutter",
+    "phoenix-mushrooms",
+    "plague-gnat-cloud",
+    "planarian-splitter",
+    "pond-algae",
+    "puffball-bombardier",
+    "truffle-piglet",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:armor",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:armor",
+    "family:guard"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 0.8,
+     "curve": {
+      "0": 6,
+      "1": 7,
+      "2": 1,
+      "3": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "armor 5",
+     "guard 4"
+    ],
+    "high": [
+     "bog-behemoth",
+     "phoenix-mushrooms"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map08-mu-2026-10-30.json",
+    "pro": [
+     {
+      "id": "8-PRO-1",
+      "focus": "open",
+      "labels": [
+       "midrange (average 0.3 Lumber)"
+      ],
+      "score": 0.838,
+      "ci": [
+       0.7922,
+       0.8837
+      ],
+      "deck": {
+       "baby-horned-capybara": 2,
+       "compost-grub": 4,
+       "mudpuppy": 3,
+       "pond-algae": 4,
+       "truffle-piglet": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "8-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "night x7"
+      ],
+      "score": 0.8194,
+      "ci": [
+       0.771,
+       0.8679
+      ],
+      "deck": {
+       "baby-horned-capybara": 4,
+       "fire-salamander": 3,
+       "leopard-slug": 4,
+       "nutria-reedcutter": 4,
+       "planarian-splitter": 3,
+       "pond-algae": 2
+      },
+      "leaders": [
+       "fire-salamander"
+      ]
+     },
+     {
+      "id": "8-PRO-3",
+      "focus": "family:armor",
+      "labels": [
+       "armor x8"
+      ],
+      "score": 0.7407,
+      "ci": [
+       0.6869,
+       0.7945
+      ],
+      "deck": {
+       "compost-grub": 3,
+       "gannet-nestweaver": 3,
+       "hawthorn-shieldbug": 4,
+       "leopard-slug": 3,
+       "millipede-hauler": 4,
+       "nutria-reedcutter": 3
+      },
+      "leaders": [
+       "millipede-hauler"
+      ]
+     }
+    ]
+   }
+  },
+  "mz": {
+   "id": "mz",
+   "num": 8,
+   "side": "mu",
+   "name": "The Mycelium Deep",
+   "opens": 10,
+   "cap": "rare",
+   "anchor": [
+    "bombardier-beetle",
+    "compost-grub",
+    "earthworm",
+    "fungal-colossus",
+    "fungus-gnat-cloud",
+    "hawthorn-shieldbug",
+    "leopard-slug",
+    "millipede-hauler",
+    "plague-gnat-cloud",
+    "planarian-splitter",
+    "puffball-bombardier",
+    "rootworm-colony",
+    "rot-swollen-carcass"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "barkplate-beetle",
+    "amber-cicada",
+    "guano-beetle",
+    "ghost-crayfish",
+    "vampire-bat",
+    "baby-horned-capybara"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "mudpuppy",
+    "giant-cave-huntsman",
+    "bee-forager",
+    "hedgehog-scout",
+    "nutria-reedcutter"
+   ],
+   "pool": [
+    "amber-cicada",
+    "baby-horned-capybara",
+    "barkplate-beetle",
+    "bee-forager",
+    "bombardier-beetle",
+    "compost-grub",
+    "earthworm",
+    "fungal-colossus",
+    "fungus-gnat-cloud",
+    "ghost-crayfish",
+    "giant-cave-huntsman",
+    "guano-beetle",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
+    "leopard-slug",
+    "millipede-hauler",
+    "mudpuppy",
+    "nutria-reedcutter",
+    "plague-gnat-cloud",
+    "planarian-splitter",
+    "puffball-bombardier",
+    "rootworm-colony",
+    "rot-swollen-carcass",
+    "vampire-bat",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:armor",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:armor",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 0.77,
+     "curve": {
+      "0": 6,
+      "1": 5,
+      "2": 1,
+      "3": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "armor 5",
+     "flying 3"
+    ],
+    "high": [
+     "fungal-colossus",
+     "rot-swollen-carcass"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map08-mz-2026-10-30.json",
+    "pro": [
+     {
+      "id": "7-A-PRO-1",
+      "focus": "open",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)",
+       "night x7"
+      ],
+      "score": 0.8073,
+      "ci": [
+       0.7666,
+       0.848
+      ],
+      "deck": {
+       "compost-grub": 3,
+       "ghost-crayfish": 3,
+       "leopard-slug": 4,
+       "nutria-reedcutter": 4,
+       "plague-gnat-cloud": 3,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "vampire-bat"
+      ]
+     },
+     {
+      "id": "7-A-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "flying x7",
+       "night x7"
+      ],
+      "score": 0.7813,
+      "ci": [
+       0.7369,
+       0.8256
+      ],
+      "deck": {
+       "fungus-gnat-cloud": 4,
+       "giant-cave-huntsman": 3,
+       "leopard-slug": 4,
+       "mudpuppy": 4,
+       "planarian-splitter": 2,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "giant-cave-huntsman"
+      ]
+     },
+     {
+      "id": "7-A-PRO-3",
+      "focus": "family:armor",
+      "labels": [
+       "armor x8"
+      ],
+      "score": 0.724,
+      "ci": [
+       0.6744,
+       0.7736
+      ],
+      "deck": {
+       "bombardier-beetle": 4,
+       "compost-grub": 4,
+       "hawthorn-shieldbug": 4,
+       "nutria-reedcutter": 4,
+       "plague-gnat-cloud": 1,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     }
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.3385,
+     "why": "under 65.7%"
+    }
+   ]
+  },
+  "m4": {
+   "id": "m4",
+   "num": 9,
+   "side": null,
+   "name": "Caves & Alcoves",
+   "opens": 9,
+   "cap": "rare",
+   "anchor": [
+    "cave-bat-swarm",
+    "cave-cricket",
+    "cave-flitter",
+    "cave-olm",
+    "cave-pseudoscorpion",
+    "cinder-gecko",
+    "corpse-flower-beetle",
+    "driftwood-crab",
+    "echo-screecher",
+    "gallery-orb-weaver",
+    "ghost-crayfish",
+    "giant-cave-huntsman",
+    "glow-worm",
+    "glowworm-cluster",
+    "guano-beetle",
+    "hawthorn-shieldbug",
+    "quarry-mole",
+    "stalactite-golem",
+    "star-nosed-mole",
+    "wolf-spider-mother"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "vampire-bat",
+    "millipede-hauler",
+    "bombardier-beetle",
+    "barkplate-beetle",
+    "diving-bell-spider",
+    "kittiwake-flock"
+   ],
+   "heldStrong": [
+    "mudpuppy",
+    "planarian-splitter",
+    "bee-forager",
+    "hedgehog-scout",
+    "nutria-reedcutter",
+    "gannet-nestweaver"
+   ],
+   "pool": [
+    "barkplate-beetle",
+    "bee-forager",
+    "bombardier-beetle",
+    "cave-bat-swarm",
+    "cave-cricket",
+    "cave-flitter",
+    "cave-olm",
+    "cave-pseudoscorpion",
+    "cinder-gecko",
+    "corpse-flower-beetle",
+    "diving-bell-spider",
+    "driftwood-crab",
+    "echo-screecher",
+    "gallery-orb-weaver",
+    "gannet-nestweaver",
+    "ghost-crayfish",
+    "giant-cave-huntsman",
+    "glow-worm",
+    "glowworm-cluster",
+    "guano-beetle",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
+    "kittiwake-flock",
+    "millipede-hauler",
+    "mudpuppy",
+    "nutria-reedcutter",
+    "planarian-splitter",
+    "quarry-mole",
+    "stalactite-golem",
+    "star-nosed-mole",
+    "vampire-bat",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:armor",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 20,
+    "anchor": 20,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.55,
+     "curve": {
+      "0": 10,
+      "1": 9,
+      "2": 1
+     }
+    },
+    "generators": [
+     "driftwood-crab",
+     "glowworm-cluster"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "armor 7",
+     "flying 7"
+    ],
+    "high": [
+     "stalactite-golem"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map09-m4-2026-10-30.json",
+    "pro": [
+     {
+      "id": "9-PRO-1",
+      "focus": "open",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "flying x8"
+      ],
+      "score": 0.9432,
+      "ci": [
+       0.9163,
+       0.9701
+      ],
+      "deck": {
+       "bee-forager": 4,
+       "bombardier-beetle": 4,
+       "cave-flitter": 4,
+       "cave-pseudoscorpion": 4,
+       "hawthorn-shieldbug": 1,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "9-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (18 copies at 0 Lumber)",
+       "flying x10"
+      ],
+      "score": 0.9394,
+      "ci": [
+       0.9127,
+       0.9661
+      ],
+      "deck": {
+       "bombardier-beetle": 2,
+       "cave-bat-swarm": 3,
+       "cave-flitter": 4,
+       "cave-pseudoscorpion": 4,
+       "star-nosed-mole": 4,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "vampire-bat"
+      ]
+     },
+     {
+      "id": "9-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (11 copies at 1+ Lumber, average 0.6)",
+       "flying x7"
+      ],
+      "score": 0.9318,
+      "ci": [
+       0.9029,
+       0.9607
+      ],
+      "deck": {
+       "cave-pseudoscorpion": 3,
+       "echo-screecher": 4,
+       "gallery-orb-weaver": 4,
+       "gannet-nestweaver": 3,
+       "guano-beetle": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "9-PRO-4",
+      "focus": "economy",
+      "labels": [
+       "swarm (20 copies at 0 Lumber)",
+       "economy (8 resource makers)",
+       "flying x8"
+      ],
+      "score": 0.9242,
+      "ci": [
+       0.8953,
+       0.9532
+      ],
+      "deck": {
+       "cave-bat-swarm": 3,
+       "cave-flitter": 1,
+       "cave-pseudoscorpion": 4,
+       "gannet-nestweaver": 4,
+       "glowworm-cluster": 4,
+       "mudpuppy": 4
+      },
+      "leaders": [
+       "cave-bat-swarm"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mn": {
+   "id": "mn",
+   "num": 8,
+   "side": "m4",
+   "name": "The Glimmer Depths",
+   "opens": 16,
+   "cap": "rare",
+   "anchor": [
+    "badger-stonemason",
+    "blind-cave-fish",
+    "cave-olm",
+    "echo-screecher",
+    "giant-cave-huntsman",
+    "glimmer-spider",
+    "lantern-spark-fly",
+    "prospector-mole",
+    "quarry-mole",
+    "stalactite-golem",
+    "star-nosed-mole",
+    "sulfur-cinder-moth",
+    "vampire-bat",
+    "whip-spider"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "echo-matriarch: heroic is over the map's rarity cap (rare)"
+   ],
+   "heldTheme": [
+    "baby-bat",
+    "gallery-orb-weaver",
+    "subterraneaner",
+    "cave-pseudoscorpion",
+    "dynamite-packrat",
+    "guano-beetle"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "blue-ringed-octopus"
+   ],
+   "pool": [
+    "baby-bat",
+    "badger-stonemason",
+    "blind-cave-fish",
+    "blue-ringed-octopus",
+    "cave-olm",
+    "cave-pseudoscorpion",
+    "dynamite-packrat",
+    "eagle-owl-quartermaster",
+    "echo-screecher",
+    "gallery-orb-weaver",
+    "giant-cave-huntsman",
+    "glimmer-spider",
+    "grave-grin-hyena",
+    "guano-beetle",
+    "lantern-spark-fly",
+    "prospector-mole",
+    "quarry-mole",
+    "squires-mount",
+    "stalactite-golem",
+    "star-nosed-mole",
+    "stoat-cutthroat",
+    "subterraneaner",
+    "sulfur-cinder-moth",
+    "vampire-bat",
+    "whip-spider",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [
+    "barrow-leech-bat",
+    "beetle-grunt",
+    "cave-bat-swarm",
+    "cave-cricket",
+    "cave-swiftlet",
+    "glowworm-cluster",
+    "monarch-wingblade",
+    "oilbird",
+    "swarm-matriarch",
+    "tunnel-ant",
+    "vampire-bat-nurse"
+   ],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "stone/metal",
+    "swarm",
+    "family:flying",
+    "family:night"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 14,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.64,
+     "curve": {
+      "0": 6,
+      "1": 7,
+      "2": 1
+     }
+    },
+    "generators": [
+     "badger-stonemason",
+     "prospector-mole"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 6",
+     "night 4"
+    ],
+    "high": [
+     "stalactite-golem"
+    ]
+   },
+   "leftOut": [],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map08-mn-2026-10-30.json",
+    "pro": [
+     {
+      "id": "8-A-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (16 copies at 1+ Lumber, average 0.9)",
+       "flying x7"
+      ],
+      "score": 0.8036,
+      "ci": [
+       0.7467,
+       0.8605
+      ],
+      "deck": {
+       "blue-ringed-octopus": 3,
+       "lantern-spark-fly": 4,
+       "stalactite-golem": 3,
+       "subterraneaner": 4,
+       "sulfur-cinder-moth": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "8-A-PRO-2",
+      "focus": "open",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "economy (4 resource makers)",
+       "evasion x6"
+      ],
+      "score": 0.7857,
+      "ci": [
+       0.7272,
+       0.8442
+      ],
+      "deck": {
+       "blind-cave-fish": 3,
+       "gallery-orb-weaver": 3,
+       "lantern-spark-fly": 4,
+       "prospector-mole": 4,
+       "squires-mount": 3,
+       "subterraneaner": 3
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     },
+     {
+      "id": "8-A-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.5)",
+       "economy (7 resource makers)"
+      ],
+      "score": 0.7798,
+      "ci": [
+       0.72,
+       0.8396
+      ],
+      "deck": {
+       "baby-bat": 2,
+       "badger-stonemason": 3,
+       "glimmer-spider": 3,
+       "prospector-mole": 4,
+       "star-nosed-mole": 4,
+       "subterraneaner": 4
+      },
+      "leaders": [
+       "badger-stonemason"
+      ]
+     },
+     {
+      "id": "8-A-PRO-4",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "evasion x7"
+      ],
+      "score": 0.7679,
+      "ci": [
+       0.7098,
+       0.8259
+      ],
+      "deck": {
+       "blind-cave-fish": 3,
+       "blue-ringed-octopus": 2,
+       "lantern-spark-fly": 3,
+       "prospector-mole": 4,
+       "star-nosed-mole": 4,
+       "subterraneaner": 4
+      },
+      "leaders": [
+       "blue-ringed-octopus"
+      ]
+     }
+    ]
+   }
+  },
+  "mk": {
+   "id": "mk",
+   "num": 13,
+   "side": null,
+   "name": "Mangrove Shallows",
+   "opens": 13,
+   "cap": "veryrare",
+   "anchor": [
+    "alligator-gar",
+    "anhinga-spearbird",
+    "archerfish",
+    "banded-sea-krait",
+    "driftwood-crab",
+    "electric-catfish",
+    "electric-ray",
+    "fishing-cat",
+    "horseshoe-crab",
+    "ironclaw-fiddler",
+    "leafy-sea-dragon",
+    "mangrove-kingfisher",
+    "mangrove-manatee",
+    "mangrove-monitor",
+    "mangrove-mudskipper",
+    "nutria-reedcutter",
+    "proboscis-monkey",
+    "sawfish"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "otter-netmender: a faction card (PRO3: left out of PRO pools; --faction keeps them)",
+    "otter-ferryman: a faction card (PRO3: left out of PRO pools; --faction keeps them)"
+   ],
+   "heldTheme": [
+    "yellow-bellied-sea-snake",
+    "swordfish-spearman",
+    "grey-seal-bull",
+    "cottonmouth-matriarch",
+    "great-crested-grebe",
+    "mudpuppy"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "talon-archer",
+    "redwood-woodpecker",
+    "newt-doctor",
+    "giant-cave-huntsman",
+    "vampire-bat"
+   ],
+   "pool": [
+    "alligator-gar",
+    "anhinga-spearbird",
+    "archerfish",
+    "banded-sea-krait",
+    "cottonmouth-matriarch",
+    "driftwood-crab",
+    "electric-catfish",
+    "electric-ray",
+    "fishing-cat",
+    "giant-cave-huntsman",
+    "great-crested-grebe",
+    "grey-seal-bull",
+    "horseshoe-crab",
+    "ironclaw-fiddler",
+    "leafy-sea-dragon",
+    "mangrove-kingfisher",
+    "mangrove-manatee",
+    "mangrove-monitor",
+    "mangrove-mudskipper",
+    "mudpuppy",
+    "newt-doctor",
+    "nutria-reedcutter",
+    "proboscis-monkey",
+    "redwood-woodpecker",
+    "sawfish",
+    "swordfish-spearman",
+    "talon-archer",
+    "vampire-bat",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:evasion"
+   ],
+   "facts": {
+    "listSize": 20,
+    "anchor": 18,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.94,
+     "curve": {
+      "0": 2,
+      "1": 15,
+      "2": 1
+     }
+    },
+    "generators": [
+     "driftwood-crab"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "tide 12",
+     "evasion 6"
+    ],
+    "high": [
+     "ironclaw-fiddler"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map13-mk-2026-10-30.json",
+    "pro": [
+     {
+      "id": "13-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.6)"
+      ],
+      "score": 0.8708,
+      "ci": [
+       0.8343,
+       0.9074
+      ],
+      "deck": {
+       "banded-sea-krait": 3,
+       "electric-catfish": 3,
+       "mangrove-mudskipper": 4,
+       "newt-doctor": 4,
+       "sawfish": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "electric-catfish"
+      ]
+     },
+     {
+      "id": "13-PRO-2",
+      "focus": "open",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "tide x8",
+       "heal x7"
+      ],
+      "score": 0.8708,
+      "ci": [
+       0.834,
+       0.9077
+      ],
+      "deck": {
+       "electric-catfish": 3,
+       "mangrove-kingfisher": 3,
+       "mangrove-mudskipper": 4,
+       "mudpuppy": 4,
+       "newt-doctor": 3,
+       "sawfish": 3
+      },
+      "leaders": [
+       "electric-catfish"
+      ]
+     },
+     {
+      "id": "13-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "big (16 copies at 1+ Lumber, average 0.8)",
+       "economy (6 resource makers)",
+       "ranged x9"
+      ],
+      "score": 0.8375,
+      "ci": [
+       0.7923,
+       0.8827
+      ],
+      "deck": {
+       "driftwood-crab": 4,
+       "electric-catfish": 3,
+       "electric-ray": 4,
+       "newt-doctor": 4,
+       "talon-archer": 2,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "talon-archer"
+      ]
+     },
+     {
+      "id": "13-PRO-4",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "heal x8",
+       "tide x7"
+      ],
+      "score": 0.7833,
+      "ci": [
+       0.7383,
+       0.8283
+      ],
+      "deck": {
+       "mangrove-kingfisher": 3,
+       "mangrove-monitor": 2,
+       "mangrove-mudskipper": 3,
+       "mudpuppy": 4,
+       "newt-doctor": 4,
+       "nutria-reedcutter": 4
+      },
+      "leaders": [
+       "mangrove-kingfisher"
+      ]
+     }
+    ]
+   }
+  },
+  "m7": {
+   "id": "m7",
+   "num": 15,
+   "side": null,
+   "name": "Coral Current",
+   "opens": 15,
+   "cap": "veryrare",
+   "anchor": [
+    "clownfish-scout",
+    "conch-crawler",
+    "cone-snail",
+    "coral-current-eel",
+    "coral-polyp-colony",
+    "crown-of-thorns-star",
+    "dolphin-knight",
+    "giant-clam",
+    "ironclaw-fiddler",
+    "krill-swarm",
+    "leafy-sea-dragon",
+    "reef-shark",
+    "riptide-eel",
+    "royal-flush-sea-slug",
+    "sea-turtle-elder",
+    "tidefolk-harpooner"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "grey-seal-bull",
+    "lionfish",
+    "swordfish-spearman",
+    "yellow-bellied-sea-snake",
+    "horseshoe-crab",
+    "mangrove-manatee"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "talon-archer",
+    "redwood-woodpecker",
+    "mudpuppy",
+    "newt-doctor",
+    "giant-cave-huntsman"
+   ],
+   "pool": [
+    "clownfish-scout",
+    "conch-crawler",
+    "cone-snail",
+    "coral-current-eel",
+    "coral-polyp-colony",
+    "crown-of-thorns-star",
+    "dolphin-knight",
+    "giant-cave-huntsman",
+    "giant-clam",
+    "grey-seal-bull",
+    "horseshoe-crab",
+    "ironclaw-fiddler",
+    "krill-swarm",
+    "leafy-sea-dragon",
+    "lionfish",
+    "mangrove-manatee",
+    "mudpuppy",
+    "newt-doctor",
+    "redwood-woodpecker",
+    "reef-shark",
+    "riptide-eel",
+    "royal-flush-sea-slug",
+    "sea-turtle-elder",
+    "swordfish-spearman",
+    "talon-archer",
+    "tidefolk-harpooner",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:armor"
+   ],
+   "facts": {
+    "listSize": 16,
+    "anchor": 16,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.81,
+     "curve": {
+      "0": 6,
+      "1": 7,
+      "2": 3
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "tide 20",
+     "armor 6"
+    ],
+    "high": [
+     "ironclaw-fiddler",
+     "reef-shark",
+     "sea-turtle-elder"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map15-m7-2026-10-30.json",
+    "pro": [
+     {
+      "id": "15-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "tide x20",
+       "guard x6"
+      ],
+      "score": 0.8924,
+      "ci": [
+       0.8688,
+       0.9159
+      ],
+      "deck": {
+       "clownfish-scout": 4,
+       "dolphin-knight": 3,
+       "krill-swarm": 4,
+       "lionfish": 3,
+       "mudpuppy": 3,
+       "tidefolk-harpooner": 3
+      },
+      "leaders": [
+       "dolphin-knight"
+      ]
+     },
+     {
+      "id": "15-PRO-2",
+      "focus": "open",
+      "labels": [
+       "tide x16",
+       "guard x10"
+      ],
+      "score": 0.8924,
+      "ci": [
+       0.8651,
+       0.9196
+      ],
+      "deck": {
+       "conch-crawler": 2,
+       "cone-snail": 4,
+       "dolphin-knight": 3,
+       "krill-swarm": 4,
+       "mangrove-manatee": 3,
+       "mudpuppy": 4
+      },
+      "leaders": [
+       "mangrove-manatee"
+      ]
+     },
+     {
+      "id": "15-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (13 copies at 1+ Lumber, average 0.7)",
+       "tide x14"
+      ],
+      "score": 0.8715,
+      "ci": [
+       0.8383,
+       0.9048
+      ],
+      "deck": {
+       "dolphin-knight": 3,
+       "krill-swarm": 4,
+       "leafy-sea-dragon": 4,
+       "lionfish": 4,
+       "swordfish-spearman": 3,
+       "talon-archer": 2
+      },
+      "leaders": [
+       "talon-archer"
+      ]
+     },
+     {
+      "id": "15-PRO-4",
+      "focus": "family:tide",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "tide x14",
+       "swarm x7"
+      ],
+      "score": 0.8542,
+      "ci": [
+       0.821,
+       0.8874
+      ],
+      "deck": {
+       "clownfish-scout": 4,
+       "cone-snail": 3,
+       "coral-polyp-colony": 3,
+       "grey-seal-bull": 3,
+       "krill-swarm": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mj": {
+   "id": "mj",
+   "num": 10,
+   "side": "m7",
+   "name": "The Sunken Depths",
+   "opens": 11,
+   "cap": "veryrare",
+   "anchor": [
+    "blue-ringed-octopus",
+    "clownfish-scout",
+    "colossal-squid",
+    "coral-polyp-colony",
+    "coral-reef-shark",
+    "electric-ray",
+    "great-barracuda",
+    "kraken-spawnling",
+    "mangrove-manatee",
+    "nautilus-drifter",
+    "orca-vanguard",
+    "parrotfish",
+    "riptide-eel"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "reef-admiral: heroic is over the map's rarity cap (veryrare)"
+   ],
+   "heldTheme": [
+    "lionfish",
+    "swordfish-spearman",
+    "whale-shark",
+    "sawfish",
+    "yellow-bellied-sea-snake",
+    "cleaner-wrasse"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "otter-centurion",
+    "alley-cat",
+    "mudpuppy",
+    "newt-doctor",
+    "giant-cave-huntsman"
+   ],
+   "pool": [
+    "alley-cat",
+    "blue-ringed-octopus",
+    "cleaner-wrasse",
+    "clownfish-scout",
+    "colossal-squid",
+    "coral-polyp-colony",
+    "coral-reef-shark",
+    "electric-ray",
+    "giant-cave-huntsman",
+    "great-barracuda",
+    "kraken-spawnling",
+    "lionfish",
+    "mangrove-manatee",
+    "mudpuppy",
+    "nautilus-drifter",
+    "newt-doctor",
+    "orca-vanguard",
+    "otter-centurion",
+    "parrotfish",
+    "riptide-eel",
+    "sawfish",
+    "swordfish-spearman",
+    "whale-shark",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [
+    "abyss-lantern-squid",
+    "crown-of-thorns-star",
+    "glass-octopus",
+    "sea-cucumber",
+    "silver-minnow",
+    "sulfur-vent-crab",
+    "vampire-squid",
+    "voltaic-eel"
+   ],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:cleave"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 4,
+     "avg": 1.38,
+     "curve": {
+      "0": 3,
+      "1": 6,
+      "2": 1,
+      "3": 2,
+      "4": 1
+     }
+    },
+    "generators": [
+     "coral-polyp-colony",
+     "nautilus-drifter"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "tide 13",
+     "cleave 5"
+    ],
+    "high": [
+     "colossal-squid",
+     "kraken-spawnling",
+     "orca-vanguard"
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.7448,
+     "why": "under 79.3%"
+    }
+   ],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map10-mj-2026-10-30.json",
+    "pro": [
+     {
+      "id": "10-A-PRO-1",
+      "focus": "open",
+      "labels": [
+       "economy (4 resource makers)",
+       "tide x10",
+       "heal x7"
+      ],
+      "score": 0.9427,
+      "ci": [
+       0.9109,
+       0.9745
+      ],
+      "deck": {
+       "coral-polyp-colony": 4,
+       "giant-cave-huntsman": 3,
+       "great-barracuda": 3,
+       "mangrove-manatee": 3,
+       "mudpuppy": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "giant-cave-huntsman"
+      ]
+     },
+     {
+      "id": "10-A-PRO-2",
+      "focus": "economy",
+      "labels": [
+       "economy (7 resource makers)",
+       "tide x7",
+       "economy x7"
+      ],
+      "score": 0.9219,
+      "ci": [
+       0.8857,
+       0.9581
+      ],
+      "deck": {
+       "blue-ringed-octopus": 3,
+       "coral-polyp-colony": 4,
+       "electric-ray": 4,
+       "nautilus-drifter": 3,
+       "otter-centurion": 3,
+       "whale-shark": 3
+      },
+      "leaders": [
+       "whale-shark"
+      ]
+     },
+     {
+      "id": "10-A-PRO-3",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "economy (6 resource makers)",
+       "tide x7",
+       "cleave x7"
+      ],
+      "score": 0.9141,
+      "ci": [
+       0.8762,
+       0.9519
+      ],
+      "deck": {
+       "coral-polyp-colony": 3,
+       "kraken-spawnling": 3,
+       "nautilus-drifter": 3,
+       "newt-doctor": 4,
+       "otter-centurion": 3,
+       "parrotfish": 4
+      },
+      "leaders": [
+       "nautilus-drifter"
+      ]
+     }
+    ]
+   }
+  },
+  "m10": {
+   "id": "m10",
+   "num": 11,
+   "side": null,
+   "name": "Eyrie Heights",
+   "opens": 11,
+   "cap": "veryrare",
+   "anchor": [
+    "alpine-marmot",
+    "alpine-salamander",
+    "alpine-swift",
+    "apollo-butterfly",
+    "chamois-leaper",
+    "chipmunk-hoarder",
+    "eagle-owl-quartermaster",
+    "eyrie-warden",
+    "gale-swift",
+    "gangrenous-leech",
+    "gannet-nestweaver",
+    "golden-eagle-diver",
+    "ibex-rockcaller",
+    "mountain-hare",
+    "peak-condor",
+    "peregrine-stooper",
+    "swamp-alligator",
+    "wound-reaver"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "red-billed-chough",
+    "seed-cache-squirrel",
+    "fulmar-spitter",
+    "puffin-diver",
+    "razorbill",
+    "anhinga-spearbird"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "otter-centurion",
+    "alley-cat",
+    "swordfish-spearman",
+    "mudpuppy",
+    "newt-doctor"
+   ],
+   "pool": [
+    "alley-cat",
+    "alpine-marmot",
+    "alpine-salamander",
+    "alpine-swift",
+    "anhinga-spearbird",
+    "apollo-butterfly",
+    "chamois-leaper",
+    "chipmunk-hoarder",
+    "eagle-owl-quartermaster",
+    "eyrie-warden",
+    "fulmar-spitter",
+    "gale-swift",
+    "gangrenous-leech",
+    "gannet-nestweaver",
+    "golden-eagle-diver",
+    "ibex-rockcaller",
+    "mountain-hare",
+    "mudpuppy",
+    "newt-doctor",
+    "otter-centurion",
+    "peak-condor",
+    "peregrine-stooper",
+    "puffin-diver",
+    "razorbill",
+    "red-billed-chough",
+    "seed-cache-squirrel",
+    "swamp-alligator",
+    "swordfish-spearman",
+    "wolf-spider-mother",
+    "wound-reaver"
+   ],
+   "fightOnly": [
+    "mountain-goat-climber"
+   ],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:strike-first"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 18,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 0.78,
+     "curve": {
+      "0": 7,
+      "1": 9,
+      "2": 1,
+      "3": 1
+     }
+    },
+    "generators": [
+     "chipmunk-hoarder",
+     "gannet-nestweaver"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 13",
+     "strike-first 5"
+    ],
+    "high": [
+     "eyrie-warden",
+     "swamp-alligator"
+    ]
+   },
+   "leftOut": [],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map11-m10-2026-10-30.json",
+    "pro": [
+     {
+      "id": "11-PRO-1",
+      "focus": "open",
+      "labels": [
+       "economy (4 resource makers)",
+       "flying x11"
+      ],
+      "score": 0.9391,
+      "ci": [
+       0.9138,
+       0.9644
+      ],
+      "deck": {
+       "anhinga-spearbird": 4,
+       "eagle-owl-quartermaster": 3,
+       "gale-swift": 4,
+       "gannet-nestweaver": 4,
+       "swamp-alligator": 2,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "11-PRO-2",
+      "focus": "economy",
+      "labels": [
+       "economy (8 resource makers)",
+       "flying x13"
+      ],
+      "score": 0.8846,
+      "ci": [
+       0.8512,
+       0.9181
+      ],
+      "deck": {
+       "chipmunk-hoarder": 4,
+       "eagle-owl-quartermaster": 3,
+       "fulmar-spitter": 2,
+       "gannet-nestweaver": 4,
+       "peregrine-stooper": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "11-PRO-3",
+      "focus": "swarm",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)",
+       "flying x7"
+      ],
+      "score": 0.8814,
+      "ci": [
+       0.8488,
+       0.914
+      ],
+      "deck": {
+       "alley-cat": 3,
+       "alpine-marmot": 4,
+       "apollo-butterfly": 3,
+       "gale-swift": 4,
+       "newt-doctor": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "11-PRO-4",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 2+ Lumber, average 1.4)",
+       "economy (4 resource makers)",
+       "flying x11"
+      ],
+      "score": 0.8766,
+      "ci": [
+       0.8431,
+       0.9101
+      ],
+      "deck": {
+       "alpine-salamander": 2,
+       "eagle-owl-quartermaster": 3,
+       "eyrie-warden": 4,
+       "gannet-nestweaver": 4,
+       "swamp-alligator": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     }
+    ]
+   }
+  },
+  "mv": {
+   "id": "mv",
+   "num": 11,
+   "side": "m10",
+   "name": "The Aerie Vault",
+   "opens": 15,
+   "cap": "veryrare",
+   "anchor": [
+    "alpine-marmot",
+    "alpine-salamander",
+    "alpine-swift",
+    "apollo-butterfly",
+    "chamois-leaper",
+    "chipmunk-hoarder",
+    "eagle-owl-quartermaster",
+    "eyrie-warden",
+    "gale-swift",
+    "gangrenous-leech",
+    "golden-eagle-diver",
+    "ibex-rockcaller",
+    "swamp-alligator",
+    "wound-reaver"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "peregrine-stooper",
+    "red-billed-chough",
+    "seed-cache-squirrel",
+    "mountain-hare",
+    "anhinga-spearbird",
+    "caiman-hatchling"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "grave-grin-hyena",
+    "blue-ringed-octopus",
+    "dust-hyena",
+    "hoopoe-herald",
+    "otter-centurion"
+   ],
+   "pool": [
+    "alpine-marmot",
+    "alpine-salamander",
+    "alpine-swift",
+    "anhinga-spearbird",
+    "apollo-butterfly",
+    "blue-ringed-octopus",
+    "caiman-hatchling",
+    "chamois-leaper",
+    "chipmunk-hoarder",
+    "dust-hyena",
+    "eagle-owl-quartermaster",
+    "eyrie-warden",
+    "gale-swift",
+    "gangrenous-leech",
+    "golden-eagle-diver",
+    "grave-grin-hyena",
+    "hoopoe-herald",
+    "ibex-rockcaller",
+    "mountain-hare",
+    "otter-centurion",
+    "peregrine-stooper",
+    "red-billed-chough",
+    "seed-cache-squirrel",
+    "swamp-alligator",
+    "wolf-spider-mother",
+    "wound-reaver"
+   ],
+   "fightOnly": [
+    "alpine-avalanche",
+    "chipmunk-stockpiler",
+    "mountain-goat-climber",
+    "rockslide-ram"
+   ],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:strike-first"
+   ],
+   "facts": {
+    "listSize": 12,
+    "anchor": 14,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 0.86,
+     "curve": {
+      "0": 5,
+      "1": 7,
+      "2": 1,
+      "3": 1
+     }
+    },
+    "generators": [
+     "chipmunk-hoarder"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 8",
+     "strike-first 6"
+    ],
+    "high": [
+     "eyrie-warden",
+     "swamp-alligator"
+    ]
+   },
+   "leftOut": [],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map11-mv-2026-10-30.json",
+    "pro": [
+     {
+      "id": "11-A-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x10"
+      ],
+      "score": 0.8988,
+      "ci": [
+       0.8546,
+       0.943
+      ],
+      "deck": {
+       "apollo-butterfly": 3,
+       "chipmunk-hoarder": 3,
+       "eagle-owl-quartermaster": 3,
+       "gale-swift": 4,
+       "hoopoe-herald": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "11-A-PRO-2",
+      "focus": "economy",
+      "labels": [
+       "economy (8 resource makers)"
+      ],
+      "score": 0.8869,
+      "ci": [
+       0.841,
+       0.9328
+      ],
+      "deck": {
+       "alpine-marmot": 4,
+       "chipmunk-hoarder": 4,
+       "dust-hyena": 4,
+       "eagle-owl-quartermaster": 3,
+       "golden-eagle-diver": 2,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "11-A-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 2+ Lumber, average 1.4)",
+       "flying x11"
+      ],
+      "score": 0.875,
+      "ci": [
+       0.8273,
+       0.9227
+      ],
+      "deck": {
+       "anhinga-spearbird": 2,
+       "eagle-owl-quartermaster": 3,
+       "eyrie-warden": 4,
+       "gale-swift": 4,
+       "swamp-alligator": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "11-A-PRO-4",
+      "focus": "open",
+      "labels": [
+       "economy (6 resource makers)"
+      ],
+      "score": 0.875,
+      "ci": [
+       0.8274,
+       0.9226
+      ],
+      "deck": {
+       "caiman-hatchling": 4,
+       "chipmunk-hoarder": 3,
+       "dust-hyena": 3,
+       "eagle-owl-quartermaster": 3,
+       "swamp-alligator": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     }
+    ]
+   }
+  },
+  "mh": {
+   "id": "mh",
+   "num": 10,
+   "side": null,
+   "name": "Briar Garden",
+   "opens": 10,
+   "cap": "veryrare",
+   "anchor": [
+    "anvil-thrush",
+    "barkplate-beetle",
+    "barrow-leech-bat",
+    "bison-bulldozer",
+    "briarback-hedgehog",
+    "clover-butterfly",
+    "cunning-vixen",
+    "fawn-scout",
+    "field-crow",
+    "gallery-orb-weaver",
+    "garden-tiger-moth",
+    "hedgerow-shrew",
+    "ladybird-guard",
+    "land-tiller",
+    "quarry-mole",
+    "quillguard",
+    "robin-redbreast",
+    "roe-deer",
+    "terrier-pup"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "hawthorn-shieldbug",
+    "giant-cave-huntsman",
+    "guano-beetle",
+    "millipede-hauler",
+    "fungus-gnat-cloud",
+    "water-shrew"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "mudpuppy",
+    "vampire-bat",
+    "planarian-splitter",
+    "bee-forager",
+    "hedgehog-scout"
+   ],
+   "pool": [
+    "anvil-thrush",
+    "barkplate-beetle",
+    "barrow-leech-bat",
+    "bee-forager",
+    "bison-bulldozer",
+    "briarback-hedgehog",
+    "clover-butterfly",
+    "cunning-vixen",
+    "fawn-scout",
+    "field-crow",
+    "fungus-gnat-cloud",
+    "gallery-orb-weaver",
+    "garden-tiger-moth",
+    "giant-cave-huntsman",
+    "guano-beetle",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "ladybird-guard",
+    "land-tiller",
+    "millipede-hauler",
+    "mudpuppy",
+    "planarian-splitter",
+    "quarry-mole",
+    "quillguard",
+    "robin-redbreast",
+    "roe-deer",
+    "terrier-pup",
+    "vampire-bat",
+    "water-shrew",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [
+    "jackrabbit-sprinter"
+   ],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:flying",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:flying",
+    "family:guard"
+   ],
+   "facts": {
+    "listSize": 19,
+    "anchor": 19,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.53,
+     "curve": {
+      "0": 10,
+      "1": 8,
+      "2": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "flying 8",
+     "guard 6"
+    ],
+    "high": [
+     "barkplate-beetle"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map10-mh-2026-10-30.json",
+    "pro": [
+     {
+      "id": "10-PRO-1",
+      "focus": "open",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.5)"
+      ],
+      "score": 0.8167,
+      "ci": [
+       0.7745,
+       0.8588
+      ],
+      "deck": {
+       "fawn-scout": 3,
+       "field-crow": 4,
+       "guano-beetle": 3,
+       "quarry-mole": 4,
+       "quillguard": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "quillguard"
+      ]
+     },
+     {
+      "id": "10-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "guard x14",
+       "spite x6"
+      ],
+      "score": 0.8083,
+      "ci": [
+       0.7639,
+       0.8528
+      ],
+      "deck": {
+       "briarback-hedgehog": 3,
+       "garden-tiger-moth": 3,
+       "mudpuppy": 4,
+       "quillguard": 3,
+       "terrier-pup": 4,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "quillguard"
+      ]
+     },
+     {
+      "id": "10-PRO-3",
+      "focus": "family:flying",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "flying x10",
+       "night x7"
+      ],
+      "score": 0.725,
+      "ci": [
+       0.673,
+       0.777
+      ],
+      "deck": {
+       "fungus-gnat-cloud": 3,
+       "garden-tiger-moth": 4,
+       "mudpuppy": 4,
+       "quarry-mole": 4,
+       "terrier-pup": 2,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "vampire-bat"
+      ]
+     },
+     {
+      "id": "10-PRO-4",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "guard x7"
+      ],
+      "score": 0.7125,
+      "ci": [
+       0.6621,
+       0.7629
+      ],
+      "deck": {
+       "anvil-thrush": 4,
+       "briarback-hedgehog": 4,
+       "field-crow": 2,
+       "mudpuppy": 3,
+       "quarry-mole": 4,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "vampire-bat"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "mr": {
+   "id": "mr",
+   "num": 12,
+   "side": null,
+   "name": "Redwood Giants",
+   "opens": 12,
+   "cap": "veryrare",
+   "anchor": [
+    "amber-cicada",
+    "badger-lumberjack",
+    "banana-slug",
+    "bear-cub",
+    "beaver-feller",
+    "grass-snake",
+    "green-shield-bug",
+    "grizzly-vanguard",
+    "monarch-wingblade",
+    "pine-marten",
+    "redwood-woodpecker",
+    "roosevelt-elk",
+    "water-shrew"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "barkplate-beetle",
+    "fungus-gnat-cloud",
+    "hawthorn-shieldbug",
+    "clover-butterfly",
+    "jay-pilferer",
+    "seed-cache-squirrel"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "talon-archer",
+    "mudpuppy",
+    "giant-cave-huntsman",
+    "vampire-bat",
+    "planarian-splitter"
+   ],
+   "pool": [
+    "amber-cicada",
+    "badger-lumberjack",
+    "banana-slug",
+    "barkplate-beetle",
+    "bear-cub",
+    "beaver-feller",
+    "clover-butterfly",
+    "fungus-gnat-cloud",
+    "giant-cave-huntsman",
+    "grass-snake",
+    "green-shield-bug",
+    "grizzly-vanguard",
+    "hawthorn-shieldbug",
+    "jay-pilferer",
+    "monarch-wingblade",
+    "mudpuppy",
+    "pine-marten",
+    "planarian-splitter",
+    "redwood-woodpecker",
+    "roosevelt-elk",
+    "seed-cache-squirrel",
+    "talon-archer",
+    "vampire-bat",
+    "water-shrew",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:guard",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.85,
+     "curve": {
+      "0": 4,
+      "1": 7,
+      "2": 2
+     }
+    },
+    "generators": [
+     "badger-lumberjack",
+     "beaver-feller"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "guard 7",
+     "flying 5"
+    ],
+    "high": [
+     "grizzly-vanguard",
+     "roosevelt-elk"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map12-mr-2026-10-30.json",
+    "pro": [
+     {
+      "id": "12-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x7"
+      ],
+      "score": 0.875,
+      "ci": [
+       0.8388,
+       0.9112
+      ],
+      "deck": {
+       "bear-cub": 4,
+       "beaver-feller": 3,
+       "clover-butterfly": 4,
+       "pine-marten": 3,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "pine-marten"
+      ]
+     },
+     {
+      "id": "12-PRO-2",
+      "focus": "economy",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)",
+       "economy (6 resource makers)"
+      ],
+      "score": 0.8258,
+      "ci": [
+       0.7853,
+       0.8662
+      ],
+      "deck": {
+       "bear-cub": 4,
+       "beaver-feller": 4,
+       "pine-marten": 3,
+       "talon-archer": 2,
+       "water-shrew": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "talon-archer"
+      ]
+     },
+     {
+      "id": "12-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "economy (4 resource makers)",
+       "flying x7"
+      ],
+      "score": 0.7879,
+      "ci": [
+       0.7459,
+       0.8298
+      ],
+      "deck": {
+       "badger-lumberjack": 4,
+       "bear-cub": 4,
+       "clover-butterfly": 4,
+       "giant-cave-huntsman": 2,
+       "pine-marten": 3,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "giant-cave-huntsman"
+      ]
+     },
+     {
+      "id": "12-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "economy (4 resource makers)"
+      ],
+      "score": 0.7576,
+      "ci": [
+       0.7101,
+       0.8051
+      ],
+      "deck": {
+       "amber-cicada": 4,
+       "banana-slug": 4,
+       "beaver-feller": 4,
+       "pine-marten": 1,
+       "redwood-woodpecker": 4,
+       "vampire-bat": 3
+      },
+      "leaders": [
+       "pine-marten"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "m5": {
+   "id": "m5",
+   "num": 17,
+   "side": null,
+   "name": "Savanna Reaches",
+   "opens": 17,
+   "cap": "veryrare",
+   "anchor": [
+    "acacia-giraffe",
+    "badger-lumberjack",
+    "bramble-sprout",
+    "crocodile-ambusher",
+    "cunning-vixen",
+    "dust-hyena",
+    "grizzly-vanguard",
+    "howdah-archers",
+    "marula-elephant",
+    "marula-monkey",
+    "plains-zebra",
+    "savanna-cheetah",
+    "siege-rhino",
+    "skull-vulture",
+    "stoat-cutthroat"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "spitting-cobra",
+    "proboscis-monkey",
+    "fen-mink",
+    "border-collie",
+    "mosquito-cloud",
+    "cone-snail"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "hoopoe-herald",
+    "talon-archer",
+    "redwood-woodpecker",
+    "swordfish-spearman",
+    "mudpuppy"
+   ],
+   "pool": [
+    "acacia-giraffe",
+    "badger-lumberjack",
+    "border-collie",
+    "bramble-sprout",
+    "cone-snail",
+    "crocodile-ambusher",
+    "cunning-vixen",
+    "dust-hyena",
+    "fen-mink",
+    "grizzly-vanguard",
+    "hoopoe-herald",
+    "howdah-archers",
+    "marula-elephant",
+    "marula-monkey",
+    "mosquito-cloud",
+    "mudpuppy",
+    "plains-zebra",
+    "proboscis-monkey",
+    "redwood-woodpecker",
+    "savanna-cheetah",
+    "siege-rhino",
+    "skull-vulture",
+    "spitting-cobra",
+    "stoat-cutthroat",
+    "swordfish-spearman",
+    "talon-archer",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:cleave",
+    "family:guard"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1.07,
+     "curve": {
+      "0": 3,
+      "1": 8,
+      "2": 4
+     }
+    },
+    "generators": [
+     "badger-lumberjack",
+     "dust-hyena",
+     "howdah-archers"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "cleave 5",
+     "guard 5"
+    ],
+    "high": [
+     "acacia-giraffe",
+     "crocodile-ambusher",
+     "grizzly-vanguard",
+     "marula-elephant"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map17-m5-2026-10-30.json",
+    "pro": [
+     {
+      "id": "17-PRO-1",
+      "focus": "open",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "strike-first x6"
+      ],
+      "score": 0.9053,
+      "ci": [
+       0.8728,
+       0.9378
+      ],
+      "deck": {
+       "bramble-sprout": 4,
+       "dust-hyena": 4,
+       "fen-mink": 4,
+       "hoopoe-herald": 3,
+       "savanna-cheetah": 2,
+       "spitting-cobra": 3
+      },
+      "leaders": [
+       "savanna-cheetah"
+      ]
+     },
+     {
+      "id": "17-PRO-2",
+      "focus": "big",
+      "labels": [
+       "big (10 copies at 1+ Lumber, average 0.5)",
+       "economy (7 resource makers)"
+      ],
+      "score": 0.8674,
+      "ci": [
+       0.829,
+       0.9058
+      ],
+      "deck": {
+       "badger-lumberjack": 4,
+       "bramble-sprout": 4,
+       "cone-snail": 4,
+       "dust-hyena": 3,
+       "hoopoe-herald": 3,
+       "savanna-cheetah": 2
+      },
+      "leaders": [
+       "savanna-cheetah"
+      ]
+     },
+     {
+      "id": "17-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.8)",
+       "economy (6 resource makers)",
+       "strike-first x7"
+      ],
+      "score": 0.8523,
+      "ci": [
+       0.8129,
+       0.8916
+      ],
+      "deck": {
+       "acacia-giraffe": 3,
+       "border-collie": 3,
+       "cunning-vixen": 4,
+       "dust-hyena": 4,
+       "fen-mink": 4,
+       "howdah-archers": 2
+      },
+      "leaders": [
+       "howdah-archers"
+      ]
+     },
+     {
+      "id": "17-PRO-4",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "economy (7 resource makers)"
+      ],
+      "score": 0.8371,
+      "ci": [
+       0.7947,
+       0.8795
+      ],
+      "deck": {
+       "acacia-giraffe": 3,
+       "bramble-sprout": 4,
+       "dust-hyena": 4,
+       "fen-mink": 2,
+       "hoopoe-herald": 4,
+       "howdah-archers": 3
+      },
+      "leaders": [
+       "howdah-archers"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "my": {
+   "id": "my",
+   "num": 18,
+   "side": null,
+   "name": "The Canopy",
+   "opens": 18,
+   "cap": "veryrare",
+   "anchor": [
+    "amber-cicada",
+    "bolas-spider",
+    "camouflage-frog",
+    "dhole-matriarch",
+    "dhole-runner",
+    "fishing-cat",
+    "glasswing-butterfly",
+    "gloom-gibbon",
+    "howler-monkey",
+    "ironback-gorilla",
+    "jaguar-stalker",
+    "kinkajou-lurker",
+    "mosquito-cloud",
+    "proboscis-monkey",
+    "silverback-brawler",
+    "velvet-worm"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "marula-monkey",
+    "leopard-slug",
+    "mangrove-manatee",
+    "barkplate-beetle",
+    "fungus-gnat-cloud",
+    "diving-bell-spider"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "siege-rhino",
+    "dust-hyena",
+    "hoopoe-herald",
+    "talon-archer"
+   ],
+   "pool": [
+    "amber-cicada",
+    "barkplate-beetle",
+    "bolas-spider",
+    "camouflage-frog",
+    "dhole-matriarch",
+    "dhole-runner",
+    "diving-bell-spider",
+    "dust-hyena",
+    "fishing-cat",
+    "fungus-gnat-cloud",
+    "glasswing-butterfly",
+    "gloom-gibbon",
+    "hoopoe-herald",
+    "howler-monkey",
+    "ironback-gorilla",
+    "jaguar-stalker",
+    "kinkajou-lurker",
+    "leopard-slug",
+    "mangrove-manatee",
+    "marula-monkey",
+    "mosquito-cloud",
+    "proboscis-monkey",
+    "siege-rhino",
+    "silverback-brawler",
+    "stoat-cutthroat",
+    "talon-archer",
+    "velvet-worm",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:cleave",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:cleave",
+    "family:guard"
+   ],
+   "facts": {
+    "listSize": 16,
+    "anchor": 16,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1,
+     "curve": {
+      "0": 2,
+      "1": 12,
+      "2": 2
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "cleave 4",
+     "guard 4"
+    ],
+    "high": [
+     "dhole-matriarch",
+     "silverback-brawler"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map18-my-2026-10-30.json",
+    "pro": [
+     {
+      "id": "18-PRO-1",
+      "focus": "big",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.6)",
+       "night x8"
+      ],
+      "score": 0.9062,
+      "ci": [
+       0.8693,
+       0.9432
+      ],
+      "deck": {
+       "glasswing-butterfly": 3,
+       "hoopoe-herald": 4,
+       "howler-monkey": 4,
+       "kinkajou-lurker": 4,
+       "siege-rhino": 2,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "siege-rhino"
+      ]
+     },
+     {
+      "id": "18-PRO-2",
+      "focus": "family:cleave",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)",
+       "cleave x9",
+       "night x8"
+      ],
+      "score": 0.875,
+      "ci": [
+       0.8309,
+       0.9191
+      ],
+      "deck": {
+       "dust-hyena": 3,
+       "fishing-cat": 3,
+       "howler-monkey": 4,
+       "jaguar-stalker": 3,
+       "leopard-slug": 4,
+       "stoat-cutthroat": 3
+      },
+      "leaders": [
+       "stoat-cutthroat"
+      ]
+     },
+     {
+      "id": "18-PRO-3",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "night x10"
+      ],
+      "score": 0.8437,
+      "ci": [
+       0.7984,
+       0.8891
+      ],
+      "deck": {
+       "dust-hyena": 4,
+       "howler-monkey": 3,
+       "kinkajou-lurker": 3,
+       "leopard-slug": 4,
+       "mosquito-cloud": 4,
+       "siege-rhino": 2
+      },
+      "leaders": [
+       "siege-rhino"
+      ]
+     },
+     {
+      "id": "18-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.6)",
+       "night x8"
+      ],
+      "score": 0.8333,
+      "ci": [
+       0.7838,
+       0.8829
+      ],
+      "deck": {
+       "barkplate-beetle": 3,
+       "dust-hyena": 3,
+       "hoopoe-herald": 4,
+       "howler-monkey": 4,
+       "jaguar-stalker": 2,
+       "kinkajou-lurker": 4
+      },
+      "leaders": [
+       "jaguar-stalker"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "ml": {
+   "id": "ml",
+   "num": 16,
+   "side": null,
+   "name": "The Long Grass",
+   "opens": 16,
+   "cap": "veryrare",
+   "anchor": [
+    "border-collie",
+    "burrowing-owl",
+    "cataphract-destrier",
+    "elderhorn-monarch",
+    "feral-tomcat",
+    "field-vole",
+    "fox-warchief",
+    "gale-swift",
+    "grass-tick",
+    "grass-viper",
+    "mallard-marauder",
+    "pronghorn-racer",
+    "quarry-mole",
+    "tsetse-drainer",
+    "warhorse-charger"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "robin-redbreast",
+    "anvil-thrush",
+    "ladybird-guard",
+    "fishing-cat",
+    "star-nosed-mole",
+    "hawthorn-shieldbug"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "talon-archer",
+    "redwood-woodpecker",
+    "swordfish-spearman",
+    "mudpuppy",
+    "newt-doctor"
+   ],
+   "pool": [
+    "anvil-thrush",
+    "border-collie",
+    "burrowing-owl",
+    "cataphract-destrier",
+    "elderhorn-monarch",
+    "feral-tomcat",
+    "field-vole",
+    "fishing-cat",
+    "fox-warchief",
+    "gale-swift",
+    "grass-tick",
+    "grass-viper",
+    "hawthorn-shieldbug",
+    "ladybird-guard",
+    "mallard-marauder",
+    "mudpuppy",
+    "newt-doctor",
+    "pronghorn-racer",
+    "quarry-mole",
+    "redwood-woodpecker",
+    "robin-redbreast",
+    "star-nosed-mole",
+    "swordfish-spearman",
+    "talon-archer",
+    "tsetse-drainer",
+    "warhorse-charger",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:strike-first",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:strike-first",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 4,
+     "avg": 1.13,
+     "curve": {
+      "0": 5,
+      "1": 6,
+      "2": 2,
+      "3": 1,
+      "4": 1
+     }
+    },
+    "generators": [
+     "mallard-marauder"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "strike-first 7",
+     "flying 6"
+    ],
+    "high": [
+     "cataphract-destrier",
+     "elderhorn-monarch"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map16-ml-2026-10-30.json",
+    "pro": [
+     {
+      "id": "16-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (17 copies at 0 Lumber)",
+       "strike-first x12",
+       "cleave x8"
+      ],
+      "score": 0.8875,
+      "ci": [
+       0.8535,
+       0.9215
+      ],
+      "deck": {
+       "border-collie": 3,
+       "feral-tomcat": 4,
+       "gale-swift": 4,
+       "ladybird-guard": 2,
+       "robin-redbreast": 3,
+       "star-nosed-mole": 4
+      },
+      "leaders": [
+       "border-collie"
+      ]
+     },
+     {
+      "id": "16-PRO-2",
+      "focus": "open",
+      "labels": [
+       "strike-first x7"
+      ],
+      "score": 0.8875,
+      "ci": [
+       0.8534,
+       0.9216
+      ],
+      "deck": {
+       "burrowing-owl": 4,
+       "feral-tomcat": 4,
+       "field-vole": 4,
+       "hawthorn-shieldbug": 3,
+       "ladybird-guard": 2,
+       "star-nosed-mole": 3
+      },
+      "leaders": [
+       "burrowing-owl"
+      ]
+     },
+     {
+      "id": "16-PRO-3",
+      "focus": "family:flying",
+      "labels": [
+       "strike-first x11",
+       "flying x11"
+      ],
+      "score": 0.8792,
+      "ci": [
+       0.8444,
+       0.914
+      ],
+      "deck": {
+       "anvil-thrush": 4,
+       "border-collie": 4,
+       "gale-swift": 4,
+       "mallard-marauder": 3,
+       "mudpuppy": 1,
+       "star-nosed-mole": 4
+      },
+      "leaders": [
+       "mallard-marauder"
+      ]
+     }
+    ]
+   }
+  },
+  "mt": {
+   "id": "mt",
+   "num": 16,
+   "side": null,
+   "name": "The Pinewood Taiga",
+   "opens": 16,
+   "cap": "veryrare",
+   "anchor": [
+    "alpha-howler",
+    "berserker-boar",
+    "boreal-elk",
+    "bramblewood-lynx",
+    "cone-cutter-squirrel",
+    "dhole-matriarch",
+    "dhole-runner",
+    "lunar-howler",
+    "pinecone-sapper",
+    "redwood-woodpecker",
+    "snowshoe-hare",
+    "swift-fox",
+    "taiga-lynx",
+    "wolf-pack-runner",
+    "woodland-caribou"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "mountain-hare",
+    "muntjac-barker",
+    "margay",
+    "woodpecker-sapper",
+    "cunning-vixen",
+    "alley-cat"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "ibex-rockcaller"
+   ],
+   "pool": [
+    "alley-cat",
+    "alpha-howler",
+    "berserker-boar",
+    "boreal-elk",
+    "bramblewood-lynx",
+    "cone-cutter-squirrel",
+    "cunning-vixen",
+    "dhole-matriarch",
+    "dhole-runner",
+    "eagle-owl-quartermaster",
+    "grave-grin-hyena",
+    "ibex-rockcaller",
+    "lunar-howler",
+    "margay",
+    "mountain-hare",
+    "muntjac-barker",
+    "pinecone-sapper",
+    "redwood-woodpecker",
+    "snowshoe-hare",
+    "squires-mount",
+    "stoat-cutthroat",
+    "swift-fox",
+    "taiga-lynx",
+    "wolf-pack-runner",
+    "wolf-spider-mother",
+    "woodland-caribou",
+    "woodpecker-sapper"
+   ],
+   "fightOnly": [
+    "frost-hare-sprinter"
+   ],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:evasion",
+    "family:cleave"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1.07,
+     "curve": {
+      "0": 3,
+      "1": 8,
+      "2": 4
+     }
+    },
+    "generators": [
+     "cone-cutter-squirrel",
+     "redwood-woodpecker"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "evasion 5",
+     "cleave 3"
+    ],
+    "high": [
+     "alpha-howler",
+     "berserker-boar",
+     "boreal-elk",
+     "dhole-matriarch"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map16-mt-2026-10-30.json",
+    "pro": [
+     {
+      "id": "16-PRO-1",
+      "focus": "open",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.6)",
+       "economy (4 resource makers)"
+      ],
+      "score": 0.875,
+      "ci": [
+       0.8379,
+       0.9121
+      ],
+      "deck": {
+       "cone-cutter-squirrel": 4,
+       "grave-grin-hyena": 4,
+       "ibex-rockcaller": 2,
+       "squires-mount": 3,
+       "swift-fox": 4,
+       "wolf-pack-runner": 3
+      },
+      "leaders": [
+       "ibex-rockcaller"
+      ]
+     },
+     {
+      "id": "16-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "evasion x8"
+      ],
+      "score": 0.85,
+      "ci": [
+       0.8087,
+       0.8913
+      ],
+      "deck": {
+       "alley-cat": 4,
+       "mountain-hare": 4,
+       "pinecone-sapper": 4,
+       "snowshoe-hare": 4,
+       "swift-fox": 3,
+       "woodland-caribou": 1
+      },
+      "leaders": [
+       "woodland-caribou"
+      ]
+     },
+     {
+      "id": "16-PRO-3",
+      "focus": "big",
+      "labels": [
+       "big (11 copies at 1+ Lumber, average 0.6)",
+       "economy (4 resource makers)"
+      ],
+      "score": 0.8104,
+      "ci": [
+       0.7669,
+       0.8539
+      ],
+      "deck": {
+       "cone-cutter-squirrel": 4,
+       "grave-grin-hyena": 3,
+       "pinecone-sapper": 2,
+       "squires-mount": 3,
+       "swift-fox": 4,
+       "woodpecker-sapper": 4
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     },
+     {
+      "id": "16-PRO-4",
+      "focus": "economy",
+      "labels": [
+       "economy (7 resource makers)",
+       "evasion x7"
+      ],
+      "score": 0.7875,
+      "ci": [
+       0.7402,
+       0.8348
+      ],
+      "deck": {
+       "cone-cutter-squirrel": 3,
+       "grave-grin-hyena": 3,
+       "mountain-hare": 4,
+       "redwood-woodpecker": 4,
+       "snowshoe-hare": 3,
+       "stoat-cutthroat": 3
+      },
+      "leaders": [
+       "stoat-cutthroat"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  },
+  "m6": {
+   "id": "m6",
+   "num": 17,
+   "side": null,
+   "name": "Wolfsbane Tundra",
+   "opens": 17,
+   "cap": "veryrare",
+   "anchor": [
+    "alpha-howler",
+    "cone-cutter-squirrel",
+    "frost-hare-sprinter",
+    "glacial-ape-king",
+    "harbor-seal",
+    "lone-grey-wolf",
+    "mountain-hare",
+    "polar-bear",
+    "ravenous-wolverine",
+    "snow-bunting-archer",
+    "snow-ermine",
+    "spitting-spider",
+    "talus-pika",
+    "walrus-icebreaker"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "wolfsbane-alpha: heroic is over the map's rarity cap (veryrare)"
+   ],
+   "heldTheme": [
+    "dhole-matriarch",
+    "dhole-runner",
+    "swamp-rabbit",
+    "woodland-caribou",
+    "cunning-vixen",
+    "fox-sharpshot"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "ibex-rockcaller"
+   ],
+   "pool": [
+    "alpha-howler",
+    "cone-cutter-squirrel",
+    "cunning-vixen",
+    "dhole-matriarch",
+    "dhole-runner",
+    "eagle-owl-quartermaster",
+    "fox-sharpshot",
+    "frost-hare-sprinter",
+    "glacial-ape-king",
+    "grave-grin-hyena",
+    "harbor-seal",
+    "ibex-rockcaller",
+    "lone-grey-wolf",
+    "mountain-hare",
+    "polar-bear",
+    "ravenous-wolverine",
+    "snow-bunting-archer",
+    "snow-ermine",
+    "spitting-spider",
+    "squires-mount",
+    "stoat-cutthroat",
+    "swamp-rabbit",
+    "talus-pika",
+    "walrus-icebreaker",
+    "wolf-spider-mother",
+    "woodland-caribou"
+   ],
+   "fightOnly": [
+    "frostmoon-howler"
+   ],
+   "focuses": [
+    "economy",
+    "swarm",
+    "family:evasion",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:evasion",
+    "family:cold"
+   ],
+   "facts": {
+    "listSize": 14,
+    "anchor": 14,
+    "cost": {
+     "min": 0,
+     "max": 4,
+     "avg": 0.93,
+     "curve": {
+      "0": 5,
+      "1": 7,
+      "2": 1,
+      "4": 1
+     }
+    },
+    "generators": [
+     "cone-cutter-squirrel",
+     "talus-pika"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "evasion 7",
+     "cold 4"
+    ],
+    "high": [
+     "glacial-ape-king"
+    ]
+   },
+   "leftOut": [],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map17-m6-2026-10-30.json",
+    "pro": [
+     {
+      "id": "17-PRO-1",
+      "focus": "economy",
+      "labels": [
+       "economy (8 resource makers)",
+       "cold x6"
+      ],
+      "score": 0.8371,
+      "ci": [
+       0.7941,
+       0.8802
+      ],
+      "deck": {
+       "cone-cutter-squirrel": 4,
+       "cunning-vixen": 3,
+       "talus-pika": 4,
+       "walrus-icebreaker": 2,
+       "wolf-spider-mother": 3,
+       "woodland-caribou": 4
+      },
+      "leaders": [
+       "walrus-icebreaker"
+      ]
+     },
+     {
+      "id": "17-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "evasion x10",
+       "cold x7"
+      ],
+      "score": 0.822,
+      "ci": [
+       0.7781,
+       0.8658
+      ],
+      "deck": {
+       "frost-hare-sprinter": 3,
+       "mountain-hare": 4,
+       "snow-ermine": 3,
+       "talus-pika": 4,
+       "wolf-spider-mother": 3,
+       "woodland-caribou": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "17-PRO-3",
+      "focus": "family:evasion",
+      "labels": [
+       "swarm (16 copies at 0 Lumber)",
+       "economy (4 resource makers)",
+       "evasion x8",
+       "cold x6"
+      ],
+      "score": 0.8182,
+      "ci": [
+       0.7728,
+       0.8636
+      ],
+      "deck": {
+       "grave-grin-hyena": 4,
+       "ibex-rockcaller": 2,
+       "mountain-hare": 4,
+       "snow-ermine": 4,
+       "talus-pika": 4,
+       "walrus-icebreaker": 2
+      },
+      "leaders": [
+       "walrus-icebreaker"
+      ]
+     },
+     {
+      "id": "17-PRO-4",
+      "focus": "open",
+      "labels": [
+       "economy (4 resource makers)",
+       "evasion x7"
+      ],
+      "score": 0.8182,
+      "ci": [
+       0.7738,
+       0.8626
+      ],
+      "deck": {
+       "cone-cutter-squirrel": 4,
+       "cunning-vixen": 3,
+       "eagle-owl-quartermaster": 3,
+       "ravenous-wolverine": 3,
+       "snow-ermine": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     }
+    ]
+   }
+  },
+  "mi": {
+   "id": "mi",
+   "num": 17,
+   "side": "m6",
+   "name": "The Ice Hollow",
+   "opens": 21,
+   "cap": "veryrare",
+   "anchor": [
+    "frost-hare-sprinter",
+    "glacial-ape-king",
+    "greenland-shark",
+    "harbor-seal",
+    "lone-grey-wolf",
+    "polar-bear",
+    "ravenous-wolverine",
+    "snow-bunting-archer",
+    "snow-ermine",
+    "spitting-spider",
+    "talus-pika",
+    "walrus-icebreaker"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "wolfsbane-alpha: heroic is over the map's rarity cap (veryrare)"
+   ],
+   "heldTheme": [
+    "mountain-hare",
+    "musk-ox-calf",
+    "beluga",
+    "frostmoon-howler",
+    "magma-wraith",
+    "swamp-rabbit"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "ashbone-ghoul",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount"
+   ],
+   "pool": [
+    "ashbone-ghoul",
+    "beluga",
+    "eagle-owl-quartermaster",
+    "frost-hare-sprinter",
+    "frostmoon-howler",
+    "glacial-ape-king",
+    "grave-grin-hyena",
+    "greenland-shark",
+    "harbor-seal",
+    "lone-grey-wolf",
+    "magma-wraith",
+    "mountain-hare",
+    "musk-ox-calf",
+    "polar-bear",
+    "ravenous-wolverine",
+    "snow-bunting-archer",
+    "snow-ermine",
+    "spitting-spider",
+    "squires-mount",
+    "stoat-cutthroat",
+    "swamp-rabbit",
+    "talus-pika",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [
+    "arctic-fox-raider",
+    "harp-seal-pup",
+    "krill-swarm",
+    "lemming-swarm",
+    "ringed-seal"
+   ],
+   "focuses": [
+    "swarm",
+    "family:evasion",
+    "family:cold",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:evasion",
+    "family:cold"
+   ],
+   "facts": {
+    "listSize": 12,
+    "anchor": 12,
+    "cost": {
+     "min": 0,
+     "max": 4,
+     "avg": 1,
+     "curve": {
+      "0": 3,
+      "1": 8,
+      "4": 1
+     }
+    },
+    "generators": [
+     "talus-pika"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "evasion 7",
+     "cold 4"
+    ],
+    "high": [
+     "glacial-ape-king"
+    ]
+   },
+   "leftOut": [],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map17-mi-2026-10-30.json",
+    "pro": [
+     {
+      "id": "17-A-PRO-1",
+      "focus": "family:evasion",
+      "labels": [
+       "evasion x8",
+       "swarm x6"
+      ],
+      "score": 0.7321,
+      "ci": [
+       0.6707,
+       0.7936
+      ],
+      "deck": {
+       "frost-hare-sprinter": 4,
+       "frostmoon-howler": 3,
+       "ravenous-wolverine": 3,
+       "snow-bunting-archer": 3,
+       "snow-ermine": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "frostmoon-howler"
+      ]
+     },
+     {
+      "id": "17-A-PRO-2",
+      "focus": "family:cold",
+      "labels": [
+       "economy (4 resource makers)",
+       "cold x10",
+       "evasion x6"
+      ],
+      "score": 0.7143,
+      "ci": [
+       0.6521,
+       0.7765
+      ],
+      "deck": {
+       "frost-hare-sprinter": 3,
+       "mountain-hare": 3,
+       "musk-ox-calf": 4,
+       "snow-bunting-archer": 3,
+       "talus-pika": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "17-A-PRO-3",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "economy (4 resource makers)"
+      ],
+      "score": 0.6964,
+      "ci": [
+       0.6375,
+       0.7554
+      ],
+      "deck": {
+       "ashbone-ghoul": 4,
+       "grave-grin-hyena": 3,
+       "snow-ermine": 3,
+       "spitting-spider": 4,
+       "talus-pika": 4,
+       "walrus-icebreaker": 2
+      },
+      "leaders": [
+       "walrus-icebreaker"
+      ]
+     },
+     {
+      "id": "17-A-PRO-4",
+      "focus": "open",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "evasion x8"
+      ],
+      "score": 0.6726,
+      "ci": [
+       0.6098,
+       0.7354
+      ],
+      "deck": {
+       "ashbone-ghoul": 4,
+       "frost-hare-sprinter": 4,
+       "frostmoon-howler": 3,
+       "snow-ermine": 4,
+       "stoat-cutthroat": 3,
+       "walrus-icebreaker": 2
+      },
+      "leaders": [
+       "walrus-icebreaker"
+      ]
+     }
+    ]
+   }
+  },
+  "md": {
+   "id": "md",
+   "num": 19,
+   "side": null,
+   "name": "The Singing Dunes",
+   "opens": 19,
+   "cap": "veryrare",
+   "anchor": [
+    "ant-scout",
+    "antlion-pit",
+    "armadillo-guard",
+    "badger-lumberjack",
+    "barkplate-beetle",
+    "bombardier-beetle",
+    "caustic-scorpion",
+    "chipmunk-forager",
+    "chuckwalla-waterbearer",
+    "collared-lizard-firekeeper",
+    "dune-jackal",
+    "dust-devil-kestrel",
+    "frillneck-duelist",
+    "gallery-orb-weaver",
+    "quillguard",
+    "roadrunner-courier",
+    "sand-cat",
+    "sand-widow",
+    "savanna-cheetah",
+    "worker-ant"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "fire-ant-raft",
+    "spitting-cobra",
+    "ladybird-guard",
+    "banded-sea-krait",
+    "fishing-cat",
+    "giant-cave-huntsman"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "siege-rhino",
+    "dust-hyena",
+    "hoopoe-herald",
+    "talon-archer"
+   ],
+   "pool": [
+    "ant-scout",
+    "antlion-pit",
+    "armadillo-guard",
+    "badger-lumberjack",
+    "banded-sea-krait",
+    "barkplate-beetle",
+    "bombardier-beetle",
+    "caustic-scorpion",
+    "chipmunk-forager",
+    "chuckwalla-waterbearer",
+    "collared-lizard-firekeeper",
+    "dune-jackal",
+    "dust-devil-kestrel",
+    "dust-hyena",
+    "fire-ant-raft",
+    "fishing-cat",
+    "frillneck-duelist",
+    "gallery-orb-weaver",
+    "giant-cave-huntsman",
+    "hoopoe-herald",
+    "ladybird-guard",
+    "quillguard",
+    "roadrunner-courier",
+    "sand-cat",
+    "sand-widow",
+    "savanna-cheetah",
+    "siege-rhino",
+    "spitting-cobra",
+    "stoat-cutthroat",
+    "talon-archer",
+    "wolf-spider-mother",
+    "worker-ant"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:strike-first",
+    "family:poison"
+   ],
+   "facts": {
+    "listSize": 20,
+    "anchor": 20,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1,
+     "curve": {
+      "0": 3,
+      "1": 14,
+      "2": 3
+     }
+    },
+    "generators": [
+     "badger-lumberjack"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "strike-first 8",
+     "poison 5"
+    ],
+    "high": [
+     "barkplate-beetle",
+     "frillneck-duelist",
+     "sand-widow"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map19-md-2026-10-30.json",
+    "pro": [
+     {
+      "id": "19-PRO-1",
+      "focus": "open",
+      "labels": [
+       "big (20 copies at 1+ Lumber, average 1.0)",
+       "poison x11"
+      ],
+      "score": 0.875,
+      "ci": [
+       0.8359,
+       0.9141
+      ],
+      "deck": {
+       "antlion-pit": 3,
+       "banded-sea-krait": 4,
+       "caustic-scorpion": 4,
+       "sand-cat": 4,
+       "siege-rhino": 2,
+       "spitting-cobra": 3
+      },
+      "leaders": [
+       "siege-rhino"
+      ]
+     },
+     {
+      "id": "19-PRO-2",
+      "focus": "big",
+      "labels": [
+       "big (20 copies at 1+ Lumber, average 1.0)",
+       "economy (4 resource makers)",
+       "poison x10",
+       "strike-first x6"
+      ],
+      "score": 0.7875,
+      "ci": [
+       0.7391,
+       0.8359
+      ],
+      "deck": {
+       "badger-lumberjack": 4,
+       "banded-sea-krait": 3,
+       "caustic-scorpion": 4,
+       "dune-jackal": 4,
+       "siege-rhino": 2,
+       "spitting-cobra": 3
+      },
+      "leaders": [
+       "siege-rhino"
+      ]
+     }
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "economy",
+     "score": 0.7208,
+     "why": "under 72.5%"
+    },
+    {
+     "focus": "swarm",
+     "score": 0.4792,
+     "why": "under 72.5%"
+    }
+   ]
+  },
+  "mpd": {
+   "id": "mpd",
+   "num": 20,
+   "side": null,
+   "name": "The Pale Desert",
+   "opens": 20,
+   "cap": "superrare",
+   "anchor": [
+    "antlion-pit",
+    "barrel-cactus",
+    "caustic-scorpion",
+    "dromedary",
+    "dune-jackal",
+    "dune-jackal-scout",
+    "dune-packrat",
+    "dust-devil-kestrel",
+    "fennec-fox",
+    "fire-hawk",
+    "hollow-belly-rat",
+    "horned-lizard",
+    "pale-oryx",
+    "pyroclast-wyrm",
+    "roadrunner-courier",
+    "spitting-cobra"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "frillneck-duelist",
+    "banded-sea-krait",
+    "skull-vulture",
+    "yellow-bellied-sea-snake",
+    "cottonmouth-matriarch",
+    "field-vole"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "siege-rhino",
+    "dust-hyena",
+    "hoopoe-herald",
+    "talon-archer"
+   ],
+   "pool": [
+    "antlion-pit",
+    "banded-sea-krait",
+    "barrel-cactus",
+    "caustic-scorpion",
+    "cottonmouth-matriarch",
+    "dromedary",
+    "dune-jackal",
+    "dune-jackal-scout",
+    "dune-packrat",
+    "dust-devil-kestrel",
+    "dust-hyena",
+    "fennec-fox",
+    "field-vole",
+    "fire-hawk",
+    "frillneck-duelist",
+    "hollow-belly-rat",
+    "hoopoe-herald",
+    "horned-lizard",
+    "pale-oryx",
+    "pyroclast-wyrm",
+    "roadrunner-courier",
+    "siege-rhino",
+    "skull-vulture",
+    "spitting-cobra",
+    "stoat-cutthroat",
+    "talon-archer",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "family:ranged",
+    "family:poison",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:ranged",
+    "family:poison"
+   ],
+   "facts": {
+    "listSize": 16,
+    "anchor": 16,
+    "cost": {
+     "min": 1,
+     "max": 3,
+     "avg": 1.13,
+     "curve": {
+      "1": 15,
+      "3": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "ranged 6",
+     "poison 5"
+    ],
+    "high": [
+     "pyroclast-wyrm"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map20-mpd-2026-10-30.json",
+    "pro": [
+     {
+      "id": "20-PRO-1",
+      "focus": "family:poison",
+      "labels": [
+       "poison x10"
+      ],
+      "score": 0.7917,
+      "ci": [
+       0.7486,
+       0.8347
+      ],
+      "deck": {
+       "banded-sea-krait": 4,
+       "dune-packrat": 3,
+       "dust-hyena": 3,
+       "hollow-belly-rat": 4,
+       "spitting-cobra": 3,
+       "yellow-bellied-sea-snake": 3
+      },
+      "leaders": [
+       "spitting-cobra"
+      ]
+     },
+     {
+      "id": "20-PRO-2",
+      "focus": "open",
+      "labels": [
+       "rally x6"
+      ],
+      "score": 0.7569,
+      "ci": [
+       0.7107,
+       0.8032
+      ],
+      "deck": {
+       "dune-packrat": 3,
+       "dust-hyena": 3,
+       "fennec-fox": 3,
+       "hollow-belly-rat": 4,
+       "hoopoe-herald": 3,
+       "roadrunner-courier": 4
+      },
+      "leaders": [
+       "dune-packrat"
+      ]
+     },
+     {
+      "id": "20-PRO-3",
+      "focus": "family:ranged",
+      "labels": [
+       "big (4 copies at 2+ Lumber, average 1.2)",
+       "economy (4 resource makers)",
+       "ranged x10",
+       "poison x6"
+      ],
+      "score": 0.6701,
+      "ci": [
+       0.6222,
+       0.7181
+      ],
+      "deck": {
+       "dune-packrat": 3,
+       "dust-hyena": 4,
+       "fire-hawk": 3,
+       "pyroclast-wyrm": 4,
+       "spitting-cobra": 3,
+       "yellow-bellied-sea-snake": 3
+      },
+      "leaders": [
+       "spitting-cobra"
+      ]
+     }
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.566,
+     "why": "under 64.2%"
+    }
+   ]
+  },
+  "m3": {
+   "id": "m3",
+   "num": 19,
+   "side": null,
+   "name": "Ashen Spurn",
+   "opens": 19,
+   "cap": "veryrare",
+   "anchor": [
+    "cinder-stoker",
+    "echidna-quillshot",
+    "fire-salamander",
+    "glacial-ape-king",
+    "glacier-wolf-pack",
+    "hercules-beetle",
+    "magma-titan",
+    "obsidian-scorpion",
+    "phoenix-fledgling",
+    "porcupine-roller",
+    "pumice-beetle",
+    "quill-volley",
+    "talus-pika",
+    "yeti"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "yeti-chieftain: heroic is over the map's rarity cap (veryrare)"
+   ],
+   "heldTheme": [
+    "guano-beetle",
+    "lantern-spark-fly",
+    "mosquito-cloud",
+    "stag-beetle",
+    "alpine-salamander",
+    "apollo-butterfly"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "ibex-rockcaller"
+   ],
+   "pool": [
+    "alpine-salamander",
+    "apollo-butterfly",
+    "cinder-stoker",
+    "eagle-owl-quartermaster",
+    "echidna-quillshot",
+    "fire-salamander",
+    "glacial-ape-king",
+    "glacier-wolf-pack",
+    "grave-grin-hyena",
+    "guano-beetle",
+    "hercules-beetle",
+    "ibex-rockcaller",
+    "lantern-spark-fly",
+    "magma-titan",
+    "mosquito-cloud",
+    "obsidian-scorpion",
+    "phoenix-fledgling",
+    "porcupine-roller",
+    "pumice-beetle",
+    "quill-volley",
+    "squires-mount",
+    "stag-beetle",
+    "stoat-cutthroat",
+    "talus-pika",
+    "wolf-spider-mother",
+    "yeti"
+   ],
+   "fightOnly": [
+    "scree-goat"
+   ],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:bleed"
+   ],
+   "facts": {
+    "listSize": 14,
+    "anchor": 14,
+    "cost": {
+     "min": 0,
+     "max": 4,
+     "avg": 1.43,
+     "curve": {
+      "0": 3,
+      "1": 6,
+      "2": 2,
+      "3": 2,
+      "4": 1
+     }
+    },
+    "generators": [
+     "pumice-beetle",
+     "talus-pika"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 5",
+     "bleed 3"
+    ],
+    "high": [
+     "glacial-ape-king",
+     "magma-titan",
+     "yeti"
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.7454,
+     "why": "under 74.8%"
+    }
+   ],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map19-m3-2026-10-30.json",
+    "pro": [
+     {
+      "id": "19-PRO-1",
+      "focus": "open",
+      "labels": [
+       "midrange (average 0.6 Lumber)"
+      ],
+      "score": 0.8981,
+      "ci": [
+       0.8598,
+       0.9365
+      ],
+      "deck": {
+       "eagle-owl-quartermaster": 3,
+       "echidna-quillshot": 2,
+       "fire-salamander": 4,
+       "guano-beetle": 4,
+       "porcupine-roller": 4,
+       "stag-beetle": 3
+      },
+      "leaders": [
+       "echidna-quillshot"
+      ]
+     },
+     {
+      "id": "19-PRO-2",
+      "focus": "economy",
+      "labels": [
+       "economy (8 resource makers)"
+      ],
+      "score": 0.8796,
+      "ci": [
+       0.8399,
+       0.9194
+      ],
+      "deck": {
+       "alpine-salamander": 4,
+       "eagle-owl-quartermaster": 3,
+       "obsidian-scorpion": 2,
+       "pumice-beetle": 4,
+       "stoat-cutthroat": 3,
+       "talus-pika": 4
+      },
+      "leaders": [
+       "stoat-cutthroat"
+      ]
+     },
+     {
+      "id": "19-PRO-3",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)",
+       "spite x7"
+      ],
+      "score": 0.8148,
+      "ci": [
+       0.7695,
+       0.8601
+      ],
+      "deck": {
+       "apollo-butterfly": 3,
+       "cinder-stoker": 4,
+       "fire-salamander": 2,
+       "grave-grin-hyena": 4,
+       "porcupine-roller": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     }
+    ]
+   }
+  },
+  "m9": {
+   "id": "m9",
+   "num": 19,
+   "side": "m3",
+   "name": "Basalt Foundry",
+   "opens": 23,
+   "cap": "veryrare",
+   "anchor": [
+    "anvilwhisker-otter",
+    "ash-cloud-condor",
+    "ashbone-ghoul",
+    "cinder-gecko",
+    "ember-jackal",
+    "fire-salamander",
+    "hercules-beetle",
+    "magma-salamander",
+    "ore-smelter-mole",
+    "phoenix-fledgling",
+    "quill-volley",
+    "tide-spirit"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "ember-revenant: epic is over the map's rarity cap (veryrare)",
+    "yeti-chieftain: heroic is over the map's rarity cap (veryrare)"
+   ],
+   "heldTheme": [
+    "rimefire-salamander",
+    "firefly-swarm",
+    "ashwing-ptarmigan",
+    "ash-moth",
+    "magma-wraith",
+    "obsidian-lich"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "badger-berserker",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount"
+   ],
+   "pool": [
+    "anvilwhisker-otter",
+    "ash-cloud-condor",
+    "ash-moth",
+    "ashbone-ghoul",
+    "ashwing-ptarmigan",
+    "badger-berserker",
+    "cinder-gecko",
+    "eagle-owl-quartermaster",
+    "ember-jackal",
+    "fire-salamander",
+    "firefly-swarm",
+    "grave-grin-hyena",
+    "hercules-beetle",
+    "magma-salamander",
+    "magma-wraith",
+    "obsidian-lich",
+    "ore-smelter-mole",
+    "phoenix-fledgling",
+    "quill-volley",
+    "rimefire-salamander",
+    "squires-mount",
+    "stoat-cutthroat",
+    "tide-spirit",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [
+    "basalt-boar",
+    "beaver-lumberjack",
+    "chained-binturong",
+    "cinder-imp",
+    "flagellant-vulture",
+    "fruit-bat-familiar",
+    "granite-ox-golem",
+    "hellbender",
+    "pyroclast-wyrm",
+    "sulfur-vent-crab"
+   ],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:fire",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:fire",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 12,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.92,
+     "curve": {
+      "0": 3,
+      "1": 7,
+      "2": 2
+     }
+    },
+    "generators": [
+     "ore-smelter-mole"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "fire 5",
+     "flying 5"
+    ],
+    "high": [
+     "anvilwhisker-otter",
+     "phoenix-fledgling"
+    ]
+   },
+   "leftOut": [],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map19-m9-2026-10-30.json",
+    "pro": [
+     {
+      "id": "19-A-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)"
+      ],
+      "score": 0.9455,
+      "ci": [
+       0.9225,
+       0.9685
+      ],
+      "deck": {
+       "ashbone-ghoul": 4,
+       "badger-berserker": 2,
+       "cinder-gecko": 4,
+       "grave-grin-hyena": 4,
+       "tide-spirit": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "badger-berserker"
+      ]
+     },
+     {
+      "id": "19-A-PRO-2",
+      "focus": "big",
+      "labels": [
+       "big (8 copies at 1+ Lumber, average 0.4)"
+      ],
+      "score": 0.9263,
+      "ci": [
+       0.9009,
+       0.9517
+      ],
+      "deck": {
+       "ashbone-ghoul": 4,
+       "cinder-gecko": 4,
+       "ember-jackal": 3,
+       "grave-grin-hyena": 4,
+       "quill-volley": 3,
+       "squires-mount": 2
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     },
+     {
+      "id": "19-A-PRO-3",
+      "focus": "family:fire",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.7)",
+       "fire x11",
+       "ranged x7"
+      ],
+      "score": 0.9263,
+      "ci": [
+       0.9002,
+       0.9524
+      ],
+      "deck": {
+       "anvilwhisker-otter": 1,
+       "cinder-gecko": 4,
+       "fire-salamander": 4,
+       "firefly-swarm": 4,
+       "grave-grin-hyena": 4,
+       "magma-salamander": 3
+      },
+      "leaders": [
+       "magma-salamander"
+      ]
+     },
+     {
+      "id": "19-A-PRO-4",
+      "focus": "open",
+      "labels": [
+       "big (9 copies at 1+ Lumber, average 0.5)"
+      ],
+      "score": 0.9038,
+      "ci": [
+       0.8762,
+       0.9315
+      ],
+      "deck": {
+       "ashbone-ghoul": 3,
+       "cinder-gecko": 4,
+       "fire-salamander": 3,
+       "grave-grin-hyena": 4,
+       "squires-mount": 3,
+       "stoat-cutthroat": 3
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     }
+    ]
+   }
+  },
+  "m11": {
+   "id": "m11",
+   "num": 20,
+   "side": null,
+   "name": "The Sundered Peak",
+   "opens": 20,
+   "cap": "superrare",
+   "anchor": [
+    "ancient-sloth-titan",
+    "ash-cloud-condor",
+    "ash-moth",
+    "ashbone-ghoul",
+    "cave-warlord",
+    "cinder-skeleton",
+    "cinder-stoker",
+    "deep-cave-troll",
+    "echidna-quillshot",
+    "fumarole-ibex",
+    "glacier-wolf-pack",
+    "gorge-wyrm",
+    "magma-salamander",
+    "magma-wraith",
+    "ossuary-lammergeier",
+    "pack-mule",
+    "pumice-beetle",
+    "stalactite-golem",
+    "vampire-roost",
+    "woodland-brawler"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "fire-salamander",
+    "ember-centipede",
+    "stonedrop-vulture",
+    "lantern-spark-fly",
+    "skull-vulture",
+    "hercules-beetle"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "ibex-rockcaller"
+   ],
+   "pool": [
+    "ancient-sloth-titan",
+    "ash-cloud-condor",
+    "ash-moth",
+    "ashbone-ghoul",
+    "cave-warlord",
+    "cinder-skeleton",
+    "cinder-stoker",
+    "deep-cave-troll",
+    "eagle-owl-quartermaster",
+    "echidna-quillshot",
+    "ember-centipede",
+    "fire-salamander",
+    "fumarole-ibex",
+    "glacier-wolf-pack",
+    "gorge-wyrm",
+    "grave-grin-hyena",
+    "hercules-beetle",
+    "ibex-rockcaller",
+    "lantern-spark-fly",
+    "magma-salamander",
+    "magma-wraith",
+    "ossuary-lammergeier",
+    "pack-mule",
+    "pumice-beetle",
+    "skull-vulture",
+    "squires-mount",
+    "stalactite-golem",
+    "stoat-cutthroat",
+    "stonedrop-vulture",
+    "vampire-roost",
+    "wolf-spider-mother",
+    "woodland-brawler"
+   ],
+   "fightOnly": [
+    "bear-cub",
+    "obsidian-lich"
+   ],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:ranged"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 20,
+    "cost": {
+     "min": 0,
+     "max": 4,
+     "avg": 1.45,
+     "curve": {
+      "0": 3,
+      "1": 10,
+      "2": 3,
+      "3": 3,
+      "4": 1
+     }
+    },
+    "generators": [
+     "pack-mule",
+     "pumice-beetle"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 7",
+     "ranged 5"
+    ],
+    "high": [
+     "ancient-sloth-titan",
+     "cave-warlord",
+     "deep-cave-troll",
+     "gorge-wyrm"
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.6554,
+     "why": "under 74.4%"
+    }
+   ],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map20-m11-2026-10-30.json",
+    "pro": [
+     {
+      "id": "20-PRO-1",
+      "focus": "open",
+      "labels": [
+       "midrange (average 0.9 Lumber)"
+      ],
+      "score": 0.8942,
+      "ci": [
+       0.8668,
+       0.9217
+      ],
+      "deck": {
+       "ancient-sloth-titan": 3,
+       "ashbone-ghoul": 4,
+       "grave-grin-hyena": 4,
+       "magma-salamander": 3,
+       "squires-mount": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     },
+     {
+      "id": "20-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)"
+      ],
+      "score": 0.8141,
+      "ci": [
+       0.7779,
+       0.8503
+      ],
+      "deck": {
+       "ashbone-ghoul": 3,
+       "cinder-stoker": 4,
+       "eagle-owl-quartermaster": 3,
+       "grave-grin-hyena": 4,
+       "pack-mule": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "wolf-spider-mother"
+      ]
+     },
+     {
+      "id": "20-PRO-3",
+      "focus": "economy",
+      "labels": [
+       "economy (8 resource makers)",
+       "flying x7"
+      ],
+      "score": 0.7564,
+      "ci": [
+       0.7134,
+       0.7994
+      ],
+      "deck": {
+       "gorge-wyrm": 2,
+       "lantern-spark-fly": 3,
+       "pack-mule": 4,
+       "pumice-beetle": 4,
+       "squires-mount": 3,
+       "stonedrop-vulture": 4
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     }
+    ]
+   }
+  },
+  "me": {
+   "id": "me",
+   "num": 20,
+   "side": "m11",
+   "name": "Eye of the Volcano",
+   "opens": 20,
+   "cap": "epic",
+   "anchor": [
+    "ancient-sloth-titan",
+    "ash-cloud-condor",
+    "ash-moth",
+    "ashbone-ghoul",
+    "cave-warlord",
+    "cinder-skeleton",
+    "cinder-stoker",
+    "deep-cave-troll",
+    "magma-wraith",
+    "obsidian-scorpion",
+    "ossuary-lammergeier",
+    "pack-mule",
+    "stalactite-golem",
+    "the-contradiction",
+    "vampire-roost",
+    "woodland-brawler"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "fire-salamander",
+    "fumarole-ibex",
+    "skull-vulture",
+    "polar-bear",
+    "baby-bat",
+    "vampire-bat"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "ibex-rockcaller"
+   ],
+   "pool": [
+    "ancient-sloth-titan",
+    "ash-cloud-condor",
+    "ash-moth",
+    "ashbone-ghoul",
+    "baby-bat",
+    "cave-warlord",
+    "cinder-skeleton",
+    "cinder-stoker",
+    "deep-cave-troll",
+    "eagle-owl-quartermaster",
+    "fire-salamander",
+    "fumarole-ibex",
+    "grave-grin-hyena",
+    "ibex-rockcaller",
+    "magma-wraith",
+    "obsidian-scorpion",
+    "ossuary-lammergeier",
+    "pack-mule",
+    "polar-bear",
+    "skull-vulture",
+    "squires-mount",
+    "stalactite-golem",
+    "stoat-cutthroat",
+    "the-contradiction",
+    "vampire-bat",
+    "vampire-roost",
+    "wolf-spider-mother",
+    "woodland-brawler"
+   ],
+   "fightOnly": [
+    "basalt-boar",
+    "bear-cub",
+    "blessed-avatar",
+    "cinder-gecko",
+    "cinder-imp",
+    "silverback-brawler",
+    "sulfur-vent-crab"
+   ],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:flying",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:night"
+   ],
+   "facts": {
+    "listSize": 11,
+    "anchor": 16,
+    "cost": {
+     "min": 0,
+     "max": 4,
+     "avg": 1.38,
+     "curve": {
+      "0": 3,
+      "1": 8,
+      "2": 2,
+      "3": 2,
+      "4": 1
+     }
+    },
+    "generators": [
+     "pack-mule"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 7",
+     "night 5"
+    ],
+    "high": [
+     "ancient-sloth-titan",
+     "cave-warlord",
+     "deep-cave-troll"
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.55,
+     "why": "under 67.9%"
+    }
+   ],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map20-me-2026-10-30.json",
+    "pro": [
+     {
+      "id": "20-A-PRO-1",
+      "focus": "open",
+      "labels": [
+       "midrange (average 1.1 Lumber)"
+      ],
+      "score": 0.8292,
+      "ci": [
+       0.7831,
+       0.8752
+      ],
+      "deck": {
+       "ancient-sloth-titan": 4,
+       "ashbone-ghoul": 3,
+       "eagle-owl-quartermaster": 3,
+       "grave-grin-hyena": 4,
+       "obsidian-scorpion": 3,
+       "squires-mount": 3
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     },
+     {
+      "id": "20-A-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (15 copies at 0 Lumber)"
+      ],
+      "score": 0.8167,
+      "ci": [
+       0.7737,
+       0.8596
+      ],
+      "deck": {
+       "ancient-sloth-titan": 3,
+       "ashbone-ghoul": 4,
+       "baby-bat": 3,
+       "cinder-stoker": 4,
+       "grave-grin-hyena": 4,
+       "ibex-rockcaller": 2
+      },
+      "leaders": [
+       "ibex-rockcaller"
+      ]
+     },
+     {
+      "id": "20-A-PRO-3",
+      "focus": "family:flying",
+      "labels": [
+       "flying x10",
+       "night x7"
+      ],
+      "score": 0.8125,
+      "ci": [
+       0.7651,
+       0.8599
+      ],
+      "deck": {
+       "ash-cloud-condor": 3,
+       "ashbone-ghoul": 4,
+       "baby-bat": 3,
+       "obsidian-scorpion": 3,
+       "squires-mount": 3,
+       "vampire-bat": 4
+      },
+      "leaders": [
+       "squires-mount"
+      ]
+     }
+    ]
+   }
+  },
+  "mx": {
+   "id": "mx",
+   "num": 20,
+   "side": "m11",
+   "name": "Volcano Lair",
+   "opens": 20,
+   "cap": "heroic",
+   "anchor": [
+    "ancient-sloth-titan",
+    "ash-cloud-condor",
+    "ash-moth",
+    "ashbone-ghoul",
+    "caldera-wyrm",
+    "cinder-stoker",
+    "deep-cave-troll",
+    "ember-centipede",
+    "ember-jackal",
+    "fire-drake-hatchling",
+    "magma-salamander",
+    "magma-titan",
+    "magma-wraith",
+    "obsidian-scorpion",
+    "pack-mule",
+    "phoenix-fledgling",
+    "stalactite-golem",
+    "tide-spirit",
+    "vampire-roost",
+    "woodland-brawler"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "fire-salamander",
+    "cinder-skeleton",
+    "fumarole-ibex",
+    "stonedrop-vulture",
+    "polar-bear",
+    "cave-olm"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "eagle-owl-quartermaster",
+    "stoat-cutthroat",
+    "grave-grin-hyena",
+    "squires-mount",
+    "ibex-rockcaller"
+   ],
+   "pool": [
+    "ancient-sloth-titan",
+    "ash-cloud-condor",
+    "ash-moth",
+    "ashbone-ghoul",
+    "caldera-wyrm",
+    "cave-olm",
+    "cinder-skeleton",
+    "cinder-stoker",
+    "deep-cave-troll",
+    "eagle-owl-quartermaster",
+    "ember-centipede",
+    "ember-jackal",
+    "fire-drake-hatchling",
+    "fire-salamander",
+    "fumarole-ibex",
+    "grave-grin-hyena",
+    "ibex-rockcaller",
+    "magma-salamander",
+    "magma-titan",
+    "magma-wraith",
+    "obsidian-scorpion",
+    "pack-mule",
+    "phoenix-fledgling",
+    "polar-bear",
+    "squires-mount",
+    "stalactite-golem",
+    "stoat-cutthroat",
+    "stonedrop-vulture",
+    "tide-spirit",
+    "vampire-roost",
+    "wolf-spider-mother",
+    "woodland-brawler"
+   ],
+   "fightOnly": [
+    "basalt-boar",
+    "cinder-gecko",
+    "cinder-hornet",
+    "cinder-imp",
+    "pyroclast-wyrm",
+    "silverback-brawler"
+   ],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:fire",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "stone/metal",
+    "swarm",
+    "family:fire",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 20,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 1.2,
+     "curve": {
+      "0": 6,
+      "1": 7,
+      "2": 4,
+      "3": 3
+     }
+    },
+    "generators": [
+     "pack-mule"
+    ],
+    "stoneMetal": [
+     "caldera-wyrm (metal 1)"
+    ],
+    "families": [
+     "fire 5",
+     "flying 5"
+    ],
+    "high": [
+     "ancient-sloth-titan",
+     "deep-cave-troll",
+     "fire-drake-hatchling",
+     "magma-titan",
+     "phoenix-fledgling",
+     "stalactite-golem",
+     "vampire-roost"
+    ]
+   },
+   "leftOut": [
+    {
+     "focus": "big",
+     "score": 0.631,
+     "why": "under 76.1%"
+    }
+   ],
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map20-mx-2026-10-30.json",
+    "pro": [
+     {
+      "id": "20-B-PRO-1",
+      "focus": "open",
+      "labels": [
+       "economy (4 resource makers)",
+       "ranged x6"
+      ],
+      "score": 0.9107,
+      "ci": [
+       0.8716,
+       0.9498
+      ],
+      "deck": {
+       "ashbone-ghoul": 4,
+       "cinder-skeleton": 4,
+       "eagle-owl-quartermaster": 3,
+       "magma-salamander": 3,
+       "pack-mule": 4,
+       "stoat-cutthroat": 2
+      },
+      "leaders": [
+       "magma-salamander"
+      ]
+     },
+     {
+      "id": "20-B-PRO-2",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "economy (4 resource makers)"
+      ],
+      "score": 0.8512,
+      "ci": [
+       0.804,
+       0.8983
+      ],
+      "deck": {
+       "ashbone-ghoul": 4,
+       "cave-olm": 3,
+       "ember-jackal": 3,
+       "magma-salamander": 3,
+       "pack-mule": 4,
+       "tide-spirit": 3
+      },
+      "leaders": [
+       "magma-salamander"
+      ]
+     },
+     {
+      "id": "20-B-PRO-3",
+      "focus": "family:fire",
+      "labels": [
+       "economy (4 resource makers)",
+       "fire x11",
+       "ranged x7"
+      ],
+      "score": 0.8155,
+      "ci": [
+       0.765,
+       0.8659
+      ],
+      "deck": {
+       "ember-jackal": 3,
+       "fire-salamander": 4,
+       "magma-salamander": 3,
+       "magma-wraith": 4,
+       "pack-mule": 4,
+       "tide-spirit": 2
+      },
+      "leaders": [
+       "magma-salamander"
+      ]
+     }
+    ]
+   }
+  },
+  "mtg": {
+   "id": "mtg",
+   "num": 11,
+   "side": null,
+   "name": "Windfall Orchard",
+   "opens": 11,
+   "cap": "veryrare",
+   "anchor": [
+    "antler-skirmisher",
+    "bee-forager",
+    "bee-sentry",
+    "buck-brawler",
+    "common-wasp",
+    "cottontail",
+    "dormouse",
+    "fawn-scout",
+    "fox-kit",
+    "fruit-bat",
+    "hedgerow-shrew",
+    "jackrabbit-sprinter",
+    "lucky-hopper",
+    "roe-deer",
+    "seed-cache-squirrel",
+    "stag-knight",
+    "swamp-rabbit",
+    "talon-archer"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [
+    "nectar-vintner: a faction card (PRO3: left out of PRO pools; --faction keeps them)"
+   ],
+   "heldTheme": [
+    "fungus-gnat-cloud",
+    "bee-knight",
+    "burrow-rabbit",
+    "honey-bee",
+    "barkplate-beetle",
+    "hawthorn-shieldbug"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "mudpuppy",
+    "giant-cave-huntsman",
+    "vampire-bat",
+    "planarian-splitter",
+    "hedgehog-scout"
+   ],
+   "pool": [
+    "antler-skirmisher",
+    "barkplate-beetle",
+    "bee-forager",
+    "bee-knight",
+    "bee-sentry",
+    "buck-brawler",
+    "burrow-rabbit",
+    "common-wasp",
+    "cottontail",
+    "dormouse",
+    "fawn-scout",
+    "fox-kit",
+    "fruit-bat",
+    "fungus-gnat-cloud",
+    "giant-cave-huntsman",
+    "hawthorn-shieldbug",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "honey-bee",
+    "jackrabbit-sprinter",
+    "lucky-hopper",
+    "mudpuppy",
+    "planarian-splitter",
+    "roe-deer",
+    "seed-cache-squirrel",
+    "stag-knight",
+    "swamp-rabbit",
+    "talon-archer",
+    "vampire-bat",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:flying",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:strike-first"
+   ],
+   "facts": {
+    "listSize": 19,
+    "anchor": 18,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.56,
+     "curve": {
+      "0": 10,
+      "1": 6,
+      "2": 2
+     }
+    },
+    "generators": [
+     "talon-archer"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 5",
+     "strike-first 5"
+    ],
+    "high": [
+     "buck-brawler",
+     "stag-knight"
+    ]
+   },
+   "result": {
+    "file": "docs/balance/deck1/bench-deck-map11-mtg-2026-10-30.json",
+    "pro": [
+     {
+      "id": "11-PRO-1",
+      "focus": "swarm",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x7"
+      ],
+      "score": 0.9167,
+      "ci": [
+       0.8857,
+       0.9477
+      ],
+      "deck": {
+       "antler-skirmisher": 3,
+       "bee-sentry": 4,
+       "common-wasp": 3,
+       "cottontail": 4,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "antler-skirmisher"
+      ]
+     },
+     {
+      "id": "11-PRO-2",
+      "focus": "open",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)"
+      ],
+      "score": 0.8917,
+      "ci": [
+       0.8565,
+       0.9268
+      ],
+      "deck": {
+       "antler-skirmisher": 3,
+       "burrow-rabbit": 3,
+       "common-wasp": 4,
+       "swamp-rabbit": 4,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "antler-skirmisher"
+      ]
+     },
+     {
+      "id": "11-PRO-3",
+      "focus": "family:flying",
+      "labels": [
+       "swarm (14 copies at 0 Lumber)",
+       "flying x10"
+      ],
+      "score": 0.8625,
+      "ci": [
+       0.8234,
+       0.9016
+      ],
+      "deck": {
+       "antler-skirmisher": 3,
+       "bee-forager": 3,
+       "bee-sentry": 4,
+       "burrow-rabbit": 4,
+       "vampire-bat": 3,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "antler-skirmisher"
+      ]
+     },
+     {
+      "id": "11-PRO-4",
+      "focus": "big",
+      "labels": [
+       "big (12 copies at 1+ Lumber, average 0.6)",
+       "strike-first x6"
+      ],
+      "score": 0.8583,
+      "ci": [
+       0.8183,
+       0.8983
+      ],
+      "deck": {
+       "antler-skirmisher": 3,
+       "fox-kit": 4,
+       "giant-cave-huntsman": 2,
+       "hedgerow-shrew": 4,
+       "lucky-hopper": 4,
+       "wolf-spider-mother": 3
+      },
+      "leaders": [
+       "giant-cave-huntsman"
+      ]
+     }
+    ]
+   },
+   "leftOut": []
+  }
+ },
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchorMin": 10,
+  "heldTheme": 6,
+  "heldStrong": 6,
+  "level": 1,
+  "budget": 12000,
+  "finalGames": 24
+ },
+ "invalidOld": [
+  {
+   "map": "mn",
+   "id": "8-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 10,
+   "over64": true,
+   "offList": [
+    "beetle-grunt: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "glowworm-cluster: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "swarm-matriarch: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mn",
+   "id": "8-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 14,
+   "over64": true,
+   "offList": [
+    "beetle-grunt: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "cave-bat-swarm: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "monarch-wingblade: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "swarm-matriarch: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mn",
+   "id": "8-A-BPRO-3",
+   "kind": "bpro",
+   "cards": 13,
+   "over64": true,
+   "offList": [
+    "barrow-leech-bat: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "beetle-grunt: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "cave-bat-swarm: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "glowworm-cluster: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "swarm-matriarch: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mj",
+   "id": "10-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 13,
+   "over64": true,
+   "offList": [
+    "abyss-lantern-squid: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "sulfur-vent-crab: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "vampire-squid: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "voltaic-eel: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mj",
+   "id": "10-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 17,
+   "over64": true,
+   "offList": [
+    "abyss-lantern-squid: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "glass-octopus: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "sulfur-vent-crab: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "voltaic-eel: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "m10",
+   "id": "11-BPRO-1",
+   "kind": "bpro",
+   "cards": 11,
+   "over64": true,
+   "offList": [
+    "mountain-goat-climber: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "m10",
+   "id": "11-BPRO-2",
+   "kind": "bpro",
+   "cards": 13,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m10",
+   "id": "11-BPRO-3",
+   "kind": "bpro",
+   "cards": 13,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m10",
+   "id": "11-BPRO-4",
+   "kind": "bpro",
+   "cards": 12,
+   "over64": true,
+   "offList": [
+    "mountain-goat-climber: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mv",
+   "id": "11-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 11,
+   "over64": true,
+   "offList": [
+    "alpine-avalanche: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "mountain-goat-climber: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "rockslide-ram: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mv",
+   "id": "11-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 9,
+   "over64": true,
+   "offList": [
+    "rockslide-ram: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mv",
+   "id": "11-A-BPRO-3",
+   "kind": "bpro",
+   "cards": 11,
+   "over64": true,
+   "offList": [
+    "alpine-avalanche: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "mountain-goat-climber: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mv",
+   "id": "11-A-BPRO-4",
+   "kind": "bpro",
+   "cards": 12,
+   "over64": true,
+   "offList": [
+    "rockslide-ram: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "m6",
+   "id": "17-BPRO-1",
+   "kind": "bpro",
+   "cards": 7,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m6",
+   "id": "17-BPRO-2",
+   "kind": "bpro",
+   "cards": 9,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m6",
+   "id": "17-BPRO-3",
+   "kind": "bpro",
+   "cards": 10,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "mi",
+   "id": "17-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 14,
+   "over64": true,
+   "offList": [
+    "arctic-fox-raider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mi",
+   "id": "17-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 13,
+   "over64": true,
+   "offList": [
+    "arctic-fox-raider: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mi",
+   "id": "17-A-BPRO-3",
+   "kind": "bpro",
+   "cards": 13,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "mi",
+   "id": "17-A-BPRO-4",
+   "kind": "bpro",
+   "cards": 10,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m3",
+   "id": "19-BPRO-1",
+   "kind": "bpro",
+   "cards": 10,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m3",
+   "id": "19-BPRO-2",
+   "kind": "bpro",
+   "cards": 11,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m3",
+   "id": "19-BPRO-3",
+   "kind": "bpro",
+   "cards": 10,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m3",
+   "id": "19-BPRO-4",
+   "kind": "bpro",
+   "cards": 12,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m9",
+   "id": "19-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 13,
+   "over64": true,
+   "offList": []
+  },
+  {
+   "map": "m9",
+   "id": "19-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 12,
+   "over64": true,
+   "offList": [
+    "basalt-boar: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "m11",
+   "id": "20-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "bear-cub: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "me",
+   "id": "20-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 8,
+   "over64": true,
+   "offList": [
+    "bear-cub: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "blessed-avatar: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "cinder-gecko: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "me",
+   "id": "20-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 11,
+   "over64": true,
+   "offList": [
+    "basalt-boar: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "cinder-gecko: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "me",
+   "id": "20-A-BPRO-3",
+   "kind": "bpro",
+   "cards": 11,
+   "over64": true,
+   "offList": [
+    "basalt-boar: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "blessed-avatar: only in a road fight's deck (not on the map's list since THEME3, not held by then)",
+    "cinder-gecko: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mx",
+   "id": "20-B-BPRO-1",
+   "kind": "bpro",
+   "cards": 9,
+   "over64": true,
+   "offList": [
+    "cinder-gecko: only in a road fight's deck (not on the map's list since THEME3, not held by then)"
+   ]
+  },
+  {
+   "map": "mt",
+   "id": "16-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mt",
+   "id": "16-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mt",
+   "id": "16-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m1",
+   "id": "0-BPRO-1",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mw",
+   "id": "6-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mw",
+   "id": "6-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mw",
+   "id": "6-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mw",
+   "id": "6-BPRO-4",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ms",
+   "id": "5-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ms",
+   "id": "5-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ms",
+   "id": "5-A-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mu",
+   "id": "8-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mu",
+   "id": "8-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mu",
+   "id": "8-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mu",
+   "id": "8-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mz",
+   "id": "7-A-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mz",
+   "id": "7-A-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m4",
+   "id": "9-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m4",
+   "id": "9-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m4",
+   "id": "9-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m4",
+   "id": "9-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mk",
+   "id": "13-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ml",
+   "id": "16-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ml",
+   "id": "16-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "ml",
+   "id": "16-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m5",
+   "id": "17-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "my",
+   "id": "18-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "my",
+   "id": "18-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "robin-redbreast: first obtainable on Map 7",
+    "terrier-pup: not obtainable (not in the progression plan or an earlier map's cards)"
+   ]
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-3",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mf",
+   "id": "1-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "chipmunk-cavalry: not obtainable (not in the progression plan or an earlier map's cards)"
+   ]
+  },
+  {
+   "map": "mq",
+   "id": "2-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mq",
+   "id": "2-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "dormouse: not obtainable (not in the progression plan or an earlier map's cards)"
+   ]
+  },
+  {
+   "map": "mq",
+   "id": "2-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "field-mouse: not obtainable (not in the progression plan or an earlier map's cards)"
+   ]
+  },
+  {
+   "map": "mb",
+   "id": "3-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "robin-redbreast: first obtainable on Map 7",
+    "rock-pool-starfish: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mb",
+   "id": "3-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": [
+    "rock-pool-starfish: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mb",
+   "id": "3-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "gull-thief: not obtainable (not in the progression plan or an earlier map's cards)"
+   ]
+  },
+  {
+   "map": "mb",
+   "id": "3-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "rock-pool-starfish: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "rock-pool-starfish: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": [
+    "rock-pool-starfish: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-3",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mg",
+   "id": "2-B-BPRO-4",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": [
+    "rock-pool-starfish: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mp",
+   "id": "4-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "beaver-lumberjack: not obtainable (not in the progression plan or an earlier map's cards)",
+    "old-sturgeon: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mp",
+   "id": "4-BPRO-2",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": [
+    "beaver-lumberjack: not obtainable (not in the progression plan or an earlier map's cards)",
+    "old-sturgeon: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mp",
+   "id": "4-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "beaver-lumberjack: not obtainable (not in the progression plan or an earlier map's cards)",
+    "old-sturgeon: first obtainable on Map 21",
+    "water-shrew: first obtainable on Map 7"
+   ]
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "peregrine-stooper: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "peak-condor: not obtainable (not in the progression plan or an earlier map's cards)",
+    "peregrine-stooper: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mc",
+   "id": "5-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m8",
+   "id": "7-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "lamprey: first obtainable on Map 13"
+   ]
+  },
+  {
+   "map": "m8",
+   "id": "7-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m8",
+   "id": "7-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m8",
+   "id": "7-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "booming-bittern: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "mh",
+   "id": "10-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mh",
+   "id": "10-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mh",
+   "id": "10-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mh",
+   "id": "10-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mr",
+   "id": "12-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m2",
+   "id": "14-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m2",
+   "id": "14-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m2",
+   "id": "14-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "moon-jelly: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": [
+    "moon-jelly: first obtainable on Map 21"
+   ]
+  },
+  {
+   "map": "m7",
+   "id": "15-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "md",
+   "id": "19-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "md",
+   "id": "19-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "md",
+   "id": "19-BPRO-3",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "md",
+   "id": "19-BPRO-4",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mpd",
+   "id": "20-BPRO-1",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mpd",
+   "id": "20-BPRO-2",
+   "kind": "bpro",
+   "cards": 6,
+   "over64": false,
+   "offList": []
+  },
+  {
+   "map": "mpd",
+   "id": "20-BPRO-3",
+   "kind": "bpro",
+   "cards": 5,
+   "over64": false,
+   "offList": []
+  }
+ ],
+ "previousEase": {
+  "about": "The PRO decks before DECK1 (now under history), measured like pro_ease.js (100 games, seeds fnv(pro-ease|<id>|old|<ref>), PREF-3 levels).",
+  "rows": [
+   {
+    "id": "0-PRO-1",
+    "mapId": "m1",
+    "ref": "map",
+    "win": 0.65,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "0-PRO-1",
+    "mapId": "m1",
+    "ref": "ref2",
+    "win": 0.98,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "0-PRO-2",
+    "mapId": "m1",
+    "ref": "map",
+    "win": 0.68,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "0-PRO-2",
+    "mapId": "m1",
+    "ref": "ref2",
+    "win": 0.97,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "0-B-PRO-1",
+    "mapId": "mo",
+    "ref": "map",
+    "win": 0.28,
+    "n": 100,
+    "cards": 4
+   },
+   {
+    "id": "0-B-PRO-1",
+    "mapId": "mo",
+    "ref": "ref2",
+    "win": 0.48,
+    "n": 100,
+    "cards": 4
+   },
+   {
+    "id": "0-B-PRO-2",
+    "mapId": "mo",
+    "ref": "map",
+    "win": 0.46,
+    "n": 100,
+    "cards": 18
+   },
+   {
+    "id": "0-B-PRO-2",
+    "mapId": "mo",
+    "ref": "ref2",
+    "win": 0.73,
+    "n": 100,
+    "cards": 18
+   },
+   {
+    "id": "0-B-PRO-3",
+    "mapId": "mo",
+    "ref": "map",
+    "win": 0.44,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "0-B-PRO-3",
+    "mapId": "mo",
+    "ref": "ref2",
+    "win": 0.67,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "0-B-PRO-4",
+    "mapId": "mo",
+    "ref": "map",
+    "win": 0.29,
+    "n": 100,
+    "cards": 4
+   },
+   {
+    "id": "0-B-PRO-4",
+    "mapId": "mo",
+    "ref": "ref2",
+    "win": 0.52,
+    "n": 100,
+    "cards": 4
+   },
+   {
+    "id": "1-PRO-1",
+    "mapId": "mf",
+    "ref": "map",
+    "win": 0.27,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "1-PRO-1",
+    "mapId": "mf",
+    "ref": "ref2",
+    "win": 0.55,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "1-PRO-2",
+    "mapId": "mf",
+    "ref": "map",
+    "win": 0.21,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "1-PRO-2",
+    "mapId": "mf",
+    "ref": "ref2",
+    "win": 0.54,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "1-PRO-3",
+    "mapId": "mf",
+    "ref": "map",
+    "win": 0.62,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "1-PRO-3",
+    "mapId": "mf",
+    "ref": "ref2",
+    "win": 0.85,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "1-PRO-4",
+    "mapId": "mf",
+    "ref": "map",
+    "win": 0.34,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "1-PRO-4",
+    "mapId": "mf",
+    "ref": "ref2",
+    "win": 0.48,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "1-A-PRO-1",
+    "mapId": "mq",
+    "ref": "map",
+    "win": 0.19,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "1-A-PRO-1",
+    "mapId": "mq",
+    "ref": "ref2",
+    "win": 0.37,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "2-PRO-1",
+    "mapId": "mb",
+    "ref": "map",
+    "win": 0.37,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "2-PRO-1",
+    "mapId": "mb",
+    "ref": "ref2",
+    "win": 0.52,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "2-PRO-2",
+    "mapId": "mb",
+    "ref": "map",
+    "win": 0.68,
+    "n": 100,
+    "cards": 15
+   },
+   {
+    "id": "2-PRO-2",
+    "mapId": "mb",
+    "ref": "ref2",
+    "win": 0.73,
+    "n": 100,
+    "cards": 15
+   },
+   {
+    "id": "2-PRO-3",
+    "mapId": "mb",
+    "ref": "map",
+    "win": 0.63,
+    "n": 100,
+    "cards": 13
+   },
+   {
+    "id": "2-PRO-3",
+    "mapId": "mb",
+    "ref": "ref2",
+    "win": 0.73,
+    "n": 100,
+    "cards": 13
+   },
+   {
+    "id": "2-PRO-4",
+    "mapId": "mb",
+    "ref": "map",
+    "win": 0.73,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "2-PRO-4",
+    "mapId": "mb",
+    "ref": "ref2",
+    "win": 0.82,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "2-B-PRO-1",
+    "mapId": "mg",
+    "ref": "map",
+    "win": 0.2,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "2-B-PRO-1",
+    "mapId": "mg",
+    "ref": "ref2",
+    "win": 0.72,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "2-A-PRO-1",
+    "mapId": "mp",
+    "ref": "map",
+    "win": 0.18,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "2-A-PRO-1",
+    "mapId": "mp",
+    "ref": "ref2",
+    "win": 0.71,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "2-A-PRO-2",
+    "mapId": "mp",
+    "ref": "map",
+    "win": 0.25,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "2-A-PRO-2",
+    "mapId": "mp",
+    "ref": "ref2",
+    "win": 0.85,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "3-PRO-1",
+    "mapId": "mc",
+    "ref": "map",
+    "win": 0.63,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "3-PRO-1",
+    "mapId": "mc",
+    "ref": "ref2",
+    "win": 0.71,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "3-PRO-2",
+    "mapId": "mc",
+    "ref": "map",
+    "win": 0.7,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "3-PRO-2",
+    "mapId": "mc",
+    "ref": "ref2",
+    "win": 0.71,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "3-PRO-3",
+    "mapId": "mc",
+    "ref": "map",
+    "win": 0.69,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "3-PRO-3",
+    "mapId": "mc",
+    "ref": "ref2",
+    "win": 0.74,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "4-PRO-1",
+    "mapId": "m2",
+    "ref": "map",
+    "win": 0.23,
+    "n": 100,
+    "cards": 17
+   },
+   {
+    "id": "4-PRO-1",
+    "mapId": "m2",
+    "ref": "ref2",
+    "win": 0.47,
+    "n": 100,
+    "cards": 17
+   },
+   {
+    "id": "5-PRO-1",
+    "mapId": "mw",
+    "ref": "map",
+    "win": 0.5,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "5-PRO-1",
+    "mapId": "mw",
+    "ref": "ref2",
+    "win": 0.56,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "5-A-PRO-1",
+    "mapId": "ms",
+    "ref": "map",
+    "win": 0.47,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "5-A-PRO-1",
+    "mapId": "ms",
+    "ref": "ref2",
+    "win": 0.93,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "6-PRO-1",
+    "mapId": "m8",
+    "ref": "map",
+    "win": 0.12,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "6-PRO-1",
+    "mapId": "m8",
+    "ref": "ref2",
+    "win": 0.35,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "7-PRO-1",
+    "mapId": "mu",
+    "ref": "map",
+    "win": 0.42,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "7-PRO-1",
+    "mapId": "mu",
+    "ref": "ref2",
+    "win": 0.82,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "7-PRO-2",
+    "mapId": "mu",
+    "ref": "map",
+    "win": 0.32,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "7-PRO-2",
+    "mapId": "mu",
+    "ref": "ref2",
+    "win": 0.67,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "7-PRO-3",
+    "mapId": "mu",
+    "ref": "map",
+    "win": 0.49,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "7-PRO-3",
+    "mapId": "mu",
+    "ref": "ref2",
+    "win": 0.79,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "7-A-PRO-1",
+    "mapId": "mz",
+    "ref": "map",
+    "win": 0.23,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "7-A-PRO-1",
+    "mapId": "mz",
+    "ref": "ref2",
+    "win": 0.46,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "7-A-PRO-2",
+    "mapId": "mz",
+    "ref": "map",
+    "win": 0.21,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "7-A-PRO-2",
+    "mapId": "mz",
+    "ref": "ref2",
+    "win": 0.5,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "7-A-PRO-3",
+    "mapId": "mz",
+    "ref": "map",
+    "win": 0.55,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "7-A-PRO-3",
+    "mapId": "mz",
+    "ref": "ref2",
+    "win": 0.74,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "7-A-PRO-4",
+    "mapId": "mz",
+    "ref": "map",
+    "win": 0.63,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "7-A-PRO-4",
+    "mapId": "mz",
+    "ref": "ref2",
+    "win": 0.8,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "8-PRO-1",
+    "mapId": "m4",
+    "ref": "map",
+    "win": 0.16,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "8-PRO-1",
+    "mapId": "m4",
+    "ref": "ref2",
+    "win": 0.29,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "8-A-PRO-1",
+    "mapId": "mn",
+    "ref": "map",
+    "win": 0.41,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "8-A-PRO-1",
+    "mapId": "mn",
+    "ref": "ref2",
+    "win": 0.81,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "9-PRO-1",
+    "mapId": "mk",
+    "ref": "map",
+    "win": 0.43,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "9-PRO-1",
+    "mapId": "mk",
+    "ref": "ref2",
+    "win": 0.74,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "9-PRO-2",
+    "mapId": "mk",
+    "ref": "map",
+    "win": 0.26,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "9-PRO-2",
+    "mapId": "mk",
+    "ref": "ref2",
+    "win": 0.62,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "9-PRO-3",
+    "mapId": "mk",
+    "ref": "map",
+    "win": 0.25,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "9-PRO-3",
+    "mapId": "mk",
+    "ref": "ref2",
+    "win": 0.79,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "10-PRO-1",
+    "mapId": "m7",
+    "ref": "map",
+    "win": 0.6,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "10-PRO-1",
+    "mapId": "m7",
+    "ref": "ref2",
+    "win": 0.64,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "10-PRO-2",
+    "mapId": "m7",
+    "ref": "map",
+    "win": 0.53,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "10-PRO-2",
+    "mapId": "m7",
+    "ref": "ref2",
+    "win": 0.44,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "10-PRO-3",
+    "mapId": "m7",
+    "ref": "map",
+    "win": 0.59,
+    "n": 100,
+    "cards": 19
+   },
+   {
+    "id": "10-PRO-3",
+    "mapId": "m7",
+    "ref": "ref2",
+    "win": 0.55,
+    "n": 100,
+    "cards": 19
+   },
+   {
+    "id": "10-PRO-4",
+    "mapId": "m7",
+    "ref": "map",
+    "win": 0.7,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "10-PRO-4",
+    "mapId": "m7",
+    "ref": "ref2",
+    "win": 0.78,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "10-A-PRO-1",
+    "mapId": "mj",
+    "ref": "map",
+    "win": 0.07,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "10-A-PRO-1",
+    "mapId": "mj",
+    "ref": "ref2",
+    "win": 0.44,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "10-A-PRO-2",
+    "mapId": "mj",
+    "ref": "map",
+    "win": 0.02,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "10-A-PRO-2",
+    "mapId": "mj",
+    "ref": "ref2",
+    "win": 0.34,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "10-A-PRO-3",
+    "mapId": "mj",
+    "ref": "map",
+    "win": 0.05,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "10-A-PRO-3",
+    "mapId": "mj",
+    "ref": "ref2",
+    "win": 0.47,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "11-PRO-1",
+    "mapId": "m10",
+    "ref": "map",
+    "win": 0.35,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "11-PRO-1",
+    "mapId": "m10",
+    "ref": "ref2",
+    "win": 0.14,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "11-A-PRO-1",
+    "mapId": "mv",
+    "ref": "map",
+    "win": 0.3,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "11-A-PRO-1",
+    "mapId": "mv",
+    "ref": "ref2",
+    "win": 0.34,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "11-A-PRO-2",
+    "mapId": "mv",
+    "ref": "map",
+    "win": 0.42,
+    "n": 100,
+    "cards": 14
+   },
+   {
+    "id": "11-A-PRO-2",
+    "mapId": "mv",
+    "ref": "ref2",
+    "win": 0.3,
+    "n": 100,
+    "cards": 14
+   },
+   {
+    "id": "11-A-PRO-3",
+    "mapId": "mv",
+    "ref": "map",
+    "win": 0.4,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "11-A-PRO-3",
+    "mapId": "mv",
+    "ref": "ref2",
+    "win": 0.42,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "11-A-PRO-4",
+    "mapId": "mv",
+    "ref": "map",
+    "win": 0.49,
+    "n": 100,
+    "cards": 14
+   },
+   {
+    "id": "11-A-PRO-4",
+    "mapId": "mv",
+    "ref": "ref2",
+    "win": 0.44,
+    "n": 100,
+    "cards": 14
+   },
+   {
+    "id": "12-PRO-1",
+    "mapId": "mh",
+    "ref": "map",
+    "win": 0.78,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "12-PRO-1",
+    "mapId": "mh",
+    "ref": "ref2",
+    "win": 0.92,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "12-PRO-2",
+    "mapId": "mh",
+    "ref": "map",
+    "win": 0.67,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "12-PRO-2",
+    "mapId": "mh",
+    "ref": "ref2",
+    "win": 0.84,
+    "n": 100,
+    "cards": 11
+   },
+   {
+    "id": "13-PRO-1",
+    "mapId": "mr",
+    "ref": "map",
+    "win": 0.62,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "13-PRO-1",
+    "mapId": "mr",
+    "ref": "ref2",
+    "win": 0.91,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "13-PRO-2",
+    "mapId": "mr",
+    "ref": "map",
+    "win": 0.72,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "13-PRO-2",
+    "mapId": "mr",
+    "ref": "ref2",
+    "win": 0.88,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "13-PRO-3",
+    "mapId": "mr",
+    "ref": "map",
+    "win": 0.74,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "13-PRO-3",
+    "mapId": "mr",
+    "ref": "ref2",
+    "win": 0.99,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "14-PRO-1",
+    "mapId": "m5",
+    "ref": "map",
+    "win": 0.25,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "14-PRO-1",
+    "mapId": "m5",
+    "ref": "ref2",
+    "win": 0.27,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "14-A-PRO-1",
+    "mapId": "my",
+    "ref": "map",
+    "win": 0.02,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "14-A-PRO-1",
+    "mapId": "my",
+    "ref": "ref2",
+    "win": 0.44,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "14-A-PRO-2",
+    "mapId": "my",
+    "ref": "map",
+    "win": 0.09,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "14-A-PRO-2",
+    "mapId": "my",
+    "ref": "ref2",
+    "win": 0.41,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "14-A-PRO-3",
+    "mapId": "my",
+    "ref": "map",
+    "win": 0.08,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "14-A-PRO-3",
+    "mapId": "my",
+    "ref": "ref2",
+    "win": 0.59,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "14-A-PRO-4",
+    "mapId": "my",
+    "ref": "map",
+    "win": 0.08,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "14-A-PRO-4",
+    "mapId": "my",
+    "ref": "ref2",
+    "win": 0.47,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "15-PRO-1",
+    "mapId": "ml",
+    "ref": "map",
+    "win": 0.67,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "15-PRO-1",
+    "mapId": "ml",
+    "ref": "ref2",
+    "win": 0.83,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "15-PRO-2",
+    "mapId": "ml",
+    "ref": "map",
+    "win": 0.58,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "15-PRO-2",
+    "mapId": "ml",
+    "ref": "ref2",
+    "win": 0.82,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "15-PRO-3",
+    "mapId": "ml",
+    "ref": "map",
+    "win": 0.77,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "15-PRO-3",
+    "mapId": "ml",
+    "ref": "ref2",
+    "win": 0.86,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "15-PRO-4",
+    "mapId": "ml",
+    "ref": "map",
+    "win": 0.62,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "15-PRO-4",
+    "mapId": "ml",
+    "ref": "ref2",
+    "win": 0.93,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "16-PRO-1",
+    "mapId": "mt",
+    "ref": "map",
+    "win": 0.53,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "16-PRO-1",
+    "mapId": "mt",
+    "ref": "ref2",
+    "win": 0.65,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "16-PRO-2",
+    "mapId": "mt",
+    "ref": "map",
+    "win": 0.39,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "16-PRO-2",
+    "mapId": "mt",
+    "ref": "ref2",
+    "win": 0.71,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "17-PRO-1",
+    "mapId": "m6",
+    "ref": "map",
+    "win": 0.15,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "17-PRO-1",
+    "mapId": "m6",
+    "ref": "ref2",
+    "win": 0.81,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "17-PRO-2",
+    "mapId": "m6",
+    "ref": "map",
+    "win": 0.11,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "17-PRO-2",
+    "mapId": "m6",
+    "ref": "ref2",
+    "win": 0.5,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "17-A-PRO-1",
+    "mapId": "mi",
+    "ref": "map",
+    "win": 0.16,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "17-A-PRO-1",
+    "mapId": "mi",
+    "ref": "ref2",
+    "win": 0.43,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "17-A-PRO-2",
+    "mapId": "mi",
+    "ref": "map",
+    "win": 0.12,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "17-A-PRO-2",
+    "mapId": "mi",
+    "ref": "ref2",
+    "win": 0.37,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "18-PRO-1",
+    "mapId": "md",
+    "ref": "map",
+    "win": 0.36,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "18-PRO-1",
+    "mapId": "md",
+    "ref": "ref2",
+    "win": 0.35,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "18-A-PRO-1",
+    "mapId": "mpd",
+    "ref": "map",
+    "win": 0.19,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "18-A-PRO-1",
+    "mapId": "mpd",
+    "ref": "ref2",
+    "win": 0.49,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "18-A-PRO-2",
+    "mapId": "mpd",
+    "ref": "map",
+    "win": 0.22,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "18-A-PRO-2",
+    "mapId": "mpd",
+    "ref": "ref2",
+    "win": 0.78,
+    "n": 100,
+    "cards": 7
+   },
+   {
+    "id": "19-PRO-1",
+    "mapId": "m3",
+    "ref": "map",
+    "win": 0.3,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "19-PRO-1",
+    "mapId": "m3",
+    "ref": "ref2",
+    "win": 0.31,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "19-A-PRO-1",
+    "mapId": "m9",
+    "ref": "map",
+    "win": 0.53,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "19-A-PRO-1",
+    "mapId": "m9",
+    "ref": "ref2",
+    "win": 0.61,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "19-A-PRO-2",
+    "mapId": "m9",
+    "ref": "map",
+    "win": 0.38,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "19-A-PRO-2",
+    "mapId": "m9",
+    "ref": "ref2",
+    "win": 0.6,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "19-A-PRO-3",
+    "mapId": "m9",
+    "ref": "map",
+    "win": 0.5,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "19-A-PRO-3",
+    "mapId": "m9",
+    "ref": "ref2",
+    "win": 0.55,
+    "n": 100,
+    "cards": 5
+   },
+   {
+    "id": "20-PRO-1",
+    "mapId": "m11",
+    "ref": "map",
+    "win": 0.77,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "20-PRO-1",
+    "mapId": "m11",
+    "ref": "ref2",
+    "win": 0.66,
+    "n": 100,
+    "cards": 10
+   },
+   {
+    "id": "20-PRO-2",
+    "mapId": "m11",
+    "ref": "map",
+    "win": 0.64,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "20-PRO-2",
+    "mapId": "m11",
+    "ref": "ref2",
+    "win": 0.69,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "20-A-PRO-1",
+    "mapId": "me",
+    "ref": "map",
+    "win": 0.47,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "20-A-PRO-1",
+    "mapId": "me",
+    "ref": "ref2",
+    "win": 0.73,
+    "n": 100,
+    "cards": 12
+   },
+   {
+    "id": "20-A-PRO-2",
+    "mapId": "me",
+    "ref": "map",
+    "win": 0.44,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "20-A-PRO-2",
+    "mapId": "me",
+    "ref": "ref2",
+    "win": 0.74,
+    "n": 100,
+    "cards": 8
+   },
+   {
+    "id": "20-A-PRO-3",
+    "mapId": "me",
+    "ref": "map",
+    "win": 0.55,
+    "n": 100,
+    "cards": 13
+   },
+   {
+    "id": "20-A-PRO-3",
+    "mapId": "me",
+    "ref": "ref2",
+    "win": 0.87,
+    "n": 100,
+    "cards": 13
+   },
+   {
+    "id": "20-B-PRO-1",
+    "mapId": "mx",
+    "ref": "map",
+    "win": 0.74,
+    "n": 100,
+    "cards": 15
+   },
+   {
+    "id": "20-B-PRO-1",
+    "mapId": "mx",
+    "ref": "ref2",
+    "win": 0.95,
+    "n": 100,
+    "cards": 15
+   },
+   {
+    "id": "20-B-PRO-2",
+    "mapId": "mx",
+    "ref": "map",
+    "win": 0.51,
+    "n": 100,
+    "cards": 13
+   },
+   {
+    "id": "20-B-PRO-2",
+    "mapId": "mx",
+    "ref": "ref2",
+    "win": 0.83,
+    "n": 100,
+    "cards": 13
+   },
+   {
+    "id": "20-B-PRO-3",
+    "mapId": "mx",
+    "ref": "map",
+    "win": 0.37,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "20-B-PRO-3",
+    "mapId": "mx",
+    "ref": "ref2",
+    "win": 0.68,
+    "n": 100,
+    "cards": 6
+   },
+   {
+    "id": "20-B-PRO-4",
+    "mapId": "mx",
+    "ref": "map",
+    "win": 0.39,
+    "n": 100,
+    "cards": 9
+   },
+   {
+    "id": "20-B-PRO-4",
+    "mapId": "mx",
+    "ref": "ref2",
+    "win": 0.8,
+    "n": 100,
+    "cards": 9
+   }
+  ]
+ }
+}

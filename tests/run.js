@@ -173,6 +173,7 @@ function inputKey(t) {
   const h = crypto.createHash('sha1');
   h.update(process.version + '\n' + t.cmd + ' ' + t.file + ' ' + t.extra + '\n');
   refs.forEach(r => h.update(r + ':' + fileHash(r) + '\n'));
+  ['tests/lib/built-page.js', 'tools/lib/gzfs.js'].forEach(r => h.update(r + ':' + fileHash(r) + '\n')); // 2026-12-16 (SHRINK2): the preloads change what every test reads
   return { key: h.digest('hex'), refs };
 }
 

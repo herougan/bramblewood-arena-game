@@ -146,7 +146,7 @@ The deck changes from map to map, so new cards start again from their own level.
 
 ## Absolute difficulty, before and after
 
-![The map level before and after](level-curve-2026-10-19.png)
+![The map level before and after](level-curve-2026-10-19.webp)
 
 <!-- lv:absolute -->
 | Map | Map level before | off the line before | Map level after | off the line after | Your rating after (R_ref) |

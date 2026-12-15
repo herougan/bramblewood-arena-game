@@ -29,6 +29,8 @@ In this order; each step settles before the next leans on it, and a later step n
   - `tools/cpu_levels.js`.
 - Data and outputs: `docs/balance/*.json` (difficulty curve, post-balance queue, checkpoints). The owner's live tweaks are in the hub's Budget & stats tab (db `budgetEdits`, `cardEdits`, `monsterEdits`); fold them with `tools/hub/apply_balance_edits.js`.
 
+- **Old measure files are `.gz`** (2026-12-16, SHRINK2). Tests read them through `tools/lib/gzfs.js` (preloaded by `tests/run.js`). A tool run by hand reads a gz-only file only as `node -r ./tools/lib/gzfs.js tools/<tool>.js ...`; the files a live tool reads or appends to are kept plain.
+
 ## How to work
 - Measure, then change. Simulations are expensive. Run them on the smallest card set that answers the question, save the raw results to `docs/balance/`, and reuse them while the engine and cards haven't changed.
 - Run simulations alone on the machine (2 cores). Never run them alongside other agents' builds or test suites.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The level curve workbook (2026-10-19, package LV): docs/level-curve-2026-10-19.xlsx, its chart docs/level-curve-2026-10-19.webp and
+"""The level curve workbook (2026-10-19, package LV): docs/level-curve-2026-10-19.xlsx, its chart docs/level-curve-2026-10-19.png and
 the generated tables of docs/level-curve-2026-10-19.md (between <!-- lv:NAME --> ... <!-- /lv:NAME --> markers).
 
     python3 tools/level_curve_xlsx.py    reads docs/balance/: lv-abs-{before,after}.jsonl and level-curve-fit-{before,after}.json (the

@@ -1,0 +1,2035 @@
+{
+ "held": {
+  "log": [
+   "wolfsbane-harrier: appended, m6 Special, won from 17-8, 95.1% at Level 1 (obtain map 22)",
+   "naked-mole-rat-digger: appended, mlb Special, won from 22-LB-50, 97.1% at Level 1 (obtain map 35)",
+   "stonedrop-vulture: Crack 2, 87.6%"
+  ],
+  "changes": [
+   "2026-12-01 MAPORDER1-E NEWCARDS3 m6 SPECIAL +wolfsbane-harrier (map-only; wound built)",
+   "2026-12-01 MAPORDER1-E NEWCARDS3 mlb SPECIAL +naked-mole-rat-digger (map-only; excavate built)"
+  ]
+ },
+ "lines": {
+  "rows": [
+   {
+    "id": "thorn-shrike",
+    "l1": "Flying, Pounce 4",
+    "pct": "96.4 -> 98.4",
+    "fits": true
+   },
+   {
+    "id": "hedgerow-shrew",
+    "l1": "Foraging 1",
+    "pct": "96 -> 98.1",
+    "fits": true
+   },
+   {
+    "id": "opossum-faker",
+    "l1": "Thanatosis",
+    "pct": "122.2 -> 122.2",
+    "fits": false
+   },
+   {
+    "id": "slow-worm",
+    "l1": "Slow",
+    "pct": "101.7 -> 101.7",
+    "fits": false
+   },
+   {
+    "id": "spitfire-sawfly-grubs",
+    "l1": "Guardian, Thorns 3",
+    "pct": "139.5 -> 139.3",
+    "fits": false
+   },
+   {
+    "id": "tunnel-wyrm",
+    "l1": "Overwhelm",
+    "cut": "16 -> 15",
+    "pct": "104.9 -> 107.5",
+    "fits": false
+   },
+   {
+    "id": "buck-brawler",
+    "l1": "Overwhelm",
+    "cut": "16 -> 15",
+    "pct": "105.9 -> 108.8",
+    "fits": false
+   },
+   {
+    "id": "field-crow",
+    "l1": "Flying, Plunder 1 {Lumber}",
+    "cut": "4 -> 3",
+    "pct": "90.3 -> 90.6",
+    "fits": true
+   },
+   {
+    "id": "field-mouse",
+    "l1": "Plunder 1 {Lumber}",
+    "pct": "85.3 -> 92.9",
+    "fits": true
+   },
+   {
+    "id": "glintsnatch-magpie",
+    "l1": "Flying, Plunder 1 {Lumber}, Evasive",
+    "pct": "61.4 -> 78",
+    "fits": true
+   },
+   {
+    "id": "lucky-hopper",
+    "l1": "Guardian, ⬆️ Draw 1",
+    "pct": "110.6 -> 110.6",
+    "fits": false
+   },
+   {
+    "id": "rodent-king",
+    "l1": "Forestry 1, Guardian",
+    "pct": "97.1 -> 97.1",
+    "fits": true
+   },
+   {
+    "id": "springtail-hopper",
+    "l1": "Swift",
+    "pct": "73.1 -> 76.2",
+    "fits": true
+   },
+   {
+    "id": "stable-colt",
+    "l1": "Overwhelm",
+    "cut": "9 -> 8",
+    "pct": "99.7 -> 100.1",
+    "fits": false
+   },
+   {
+    "id": "anaconda-coil",
+    "l1": "Strangle 1, Regenerate 1",
+    "pct": "94.2 -> 97.5",
+    "fits": true
+   },
+   {
+    "id": "cataphract-destrier",
+    "l1": "Pounce 6, Overwhelm",
+    "pct": "96.5 -> 97.2",
+    "fits": true
+   },
+   {
+    "id": "eagle-diver",
+    "l1": "Flying, Diurnal, Pounce 2, Pierce 1",
+    "pct": "80.8 -> 81.8",
+    "fits": true
+   },
+   {
+    "id": "elderhorn-monarch",
+    "l1": "Cleave 2, Guardian",
+    "pct": "96.7 -> 96.7",
+    "fits": true
+   },
+   {
+    "id": "fox-warchief",
+    "l1": "Cleave 3, Overwhelm",
+    "pct": "94.1 -> 95.3",
+    "fits": true
+   },
+   {
+    "id": "gale-swift",
+    "l1": "Flying, Swift, Pierce 1",
+    "pct": "118.2 -> 119.9",
+    "fits": false
+   },
+   {
+    "id": "grass-viper",
+    "l1": "Pounce 1",
+    "pct": "93.7 -> 95.4",
+    "fits": true
+   },
+   {
+    "id": "greater-siren",
+    "l1": "Tide, Regenerate 1, Intimidate 1",
+    "pct": "70.2 -> 74.7",
+    "fits": true
+   },
+   {
+    "id": "man-o-war",
+    "l1": "Tide, Venomous 1, Poison Barbs 1",
+    "pct": "98.2 -> 101.3",
+    "fits": false
+   },
+   {
+    "id": "muntjac-barker",
+    "l1": "Guardian, Foraging 1",
+    "pct": "86.6 -> 87.8",
+    "fits": true
+   },
+   {
+    "id": "plains-zebra",
+    "l1": "Guardian, Evasive",
+    "pct": "98.9 -> 98.9",
+    "fits": true
+   },
+   {
+    "id": "pronghorn-racer",
+    "l1": "Swift, Overwhelm",
+    "pct": "91.8 -> 93.9",
+    "fits": true
+   },
+   {
+    "id": "quarry-mole",
+    "l1": "Foraging 1",
+    "cut": "12 -> 11",
+    "pct": "88.8 -> 90.8",
+    "fits": true
+   },
+   {
+    "id": "turtle-bastion",
+    "l1": "Tide, Guardian, ⏱️ On Ready +0/+1 self",
+    "pct": "89.9 -> 91.2",
+    "fits": true
+   },
+   {
+    "id": "war-hound",
+    "l1": "Guardian, Overwhelm",
+    "cut": "15 -> 14",
+    "pct": "102.9 -> 105",
+    "fits": false
+   },
+   {
+    "id": "warhorse-charger",
+    "l1": "Pounce 1",
+    "pct": "108.8 -> 113.6",
+    "fits": false
+   },
+   {
+    "id": "driftwood-crab",
+    "l1": "Armor 1, On Attacked Gain 1 Lumber",
+    "pct": "82.5 -> 93.2",
+    "fits": true
+   },
+   {
+    "id": "grey-seal-bull",
+    "l1": "Tide, Guardian, Regenerate 1",
+    "pct": "83.8 -> 92.8",
+    "fits": true
+   },
+   {
+    "id": "open-ocean-hermit-crab",
+    "l1": "Tide, Armor 1",
+    "pct": "92.3 -> 91.6",
+    "fits": true
+   },
+   {
+    "id": "raccoon-nightcrew",
+    "l1": "Foraging 1, Plunder 1 {Lumber}",
+    "pct": "90 -> 86.9",
+    "fits": true
+   },
+   {
+    "id": "rock-pool-starfish",
+    "l1": "Tide, Diurnal 2, Regenerate 1",
+    "pct": "78.2 -> 91.3",
+    "fits": true
+   },
+   {
+    "id": "salvager-hermit-crab",
+    "l1": "Armor 1, ⬆️ Gain 1 Lumber",
+    "cut": "9 -> 8",
+    "pct": "89 -> 90.2",
+    "fits": true
+   },
+   {
+    "id": "sea-turtle-elder",
+    "l1": "Tide, Armor 1, Inspiring 1",
+    "pct": "80.3 -> 84.6",
+    "fits": true
+   },
+   {
+    "id": "barnacle-fortress",
+    "l1": "Armor 1, Thorns 1",
+    "pct": "74.7 -> 78.3",
+    "fits": true
+   },
+   {
+    "id": "beachcomber-sanderling",
+    "l1": "Swift, Foraging 1",
+    "pct": "85.7 -> 98.7",
+    "fits": true
+   },
+   {
+    "id": "cormorant",
+    "l1": "Tide, Flying, Diurnal, Pierce 1, Overwhelm",
+    "pct": "98.3 -> 101.6",
+    "fits": false
+   },
+   {
+    "id": "eagle-sharpshooter",
+    "l1": "Flying, Arrow 3",
+    "pct": "89.7 -> 89.7",
+    "fits": true
+   },
+   {
+    "id": "feral-tomcat",
+    "l1": "Swift, Pierce 1",
+    "pct": "95.2 -> 97",
+    "fits": true
+   },
+   {
+    "id": "hawk-arrowkeeper",
+    "l1": "Flying, Diurnal, Arrow 2, Dogfighter 1",
+    "pct": "84.1 -> 85.7",
+    "fits": true
+   },
+   {
+    "id": "kittiwake-flock",
+    "l1": "Flying, Guardian, Swarm",
+    "pct": "64.5 -> 88.7",
+    "fits": true
+   },
+   {
+    "id": "peregrine-stooper",
+    "l1": "Flying, Swift, Pounce 1",
+    "pct": "93.6 -> 96.5",
+    "fits": true
+   },
+   {
+    "id": "puffin-diver",
+    "l1": "Tide 2, Pierce 1, Guardian",
+    "pct": "100.3 -> 101.5",
+    "fits": false
+   },
+   {
+    "id": "beaver-builder",
+    "l1": "Guardian, Pierce 1",
+    "cut": "10 -> 9",
+    "pct": "95.8 -> 94.7",
+    "fits": true
+   },
+   {
+    "id": "beaver-lumberjack",
+    "l1": "Delivery 1, Pierce 1",
+    "pct": "105.4 -> 106.8",
+    "fits": false
+   },
+   {
+    "id": "diving-bell-spider",
+    "l1": "Tide, Shield 1",
+    "pct": "87 -> 90.7",
+    "fits": true
+   },
+   {
+    "id": "grass-snake",
+    "l1": "Pounce 1, Thanatosis",
+    "pct": "85.3 -> 83.2",
+    "fits": true
+   },
+   {
+    "id": "mallard-marauder",
+    "l1": "Flying, Pounce 1, On Kill Gain 1 Lumber",
+    "pct": "75.3 -> 81.5",
+    "fits": true
+   },
+   {
+    "id": "old-sturgeon",
+    "l1": "Tide, Armor 2, Overwhelm",
+    "pct": "72.5 -> 73.6",
+    "fits": true
+   },
+   {
+    "id": "pond-paddler",
+    "l1": "Flying, Foraging 1, On Healed Gain 1 Lumber",
+    "pct": "71 -> 88.7",
+    "fits": true
+   },
+   {
+    "id": "riverworks-bastion",
+    "l1": "Guardian, Armor 1",
+    "pct": "77.3 -> 81.3",
+    "fits": true
+   },
+   {
+    "id": "water-shrew",
+    "l1": "Venomous 1",
+    "pct": "73.1 -> 83",
+    "fits": true
+   },
+   {
+    "id": "fen-mink",
+    "l1": "Pounce 1, On Kill +0/+1 self",
+    "pct": "73.9 -> 78.7",
+    "fits": true
+   },
+   {
+    "id": "giant-water-bug",
+    "l1": "Tide, Venomous 1, Pounce 1",
+    "pct": "82 -> 84.5",
+    "fits": true
+   },
+   {
+    "id": "mudpuppy",
+    "l1": "Tide, Cure 1, Guardian",
+    "pct": "84.5 -> 87.2",
+    "fits": true
+   },
+   {
+    "id": "newt-doctor",
+    "l1": "Nursing 1",
+    "pct": "77.2 -> 76.1",
+    "fits": true
+   },
+   {
+    "id": "nutria-reedcutter",
+    "l1": "Forestry 1, Plunder 1 {Lumber}",
+    "pct": "95.2 -> 99.6",
+    "fits": true
+   },
+   {
+    "id": "alligator-gar",
+    "l1": "Tide, Bleed 3, Intimidate 1",
+    "pct": "90.1 -> 89.9",
+    "fits": true
+   },
+   {
+    "id": "clinging-leech",
+    "l1": "Parasite, Thanatosis",
+    "pct": "72.1 -> 80.9",
+    "fits": true
+   },
+   {
+    "id": "heron-hag",
+    "l1": "Leader, Pierce 7, Pounce 3",
+    "pct": "90.4 -> 90.4",
+    "fits": true
+   },
+   {
+    "id": "matamata",
+    "l1": "Pounce 1, Armor 1",
+    "pct": "92.3 -> 96.1",
+    "fits": true
+   },
+   {
+    "id": "peat-cutter-vole",
+    "l1": "Foraging 1, ⬆️ Gain 1 Lumber",
+    "pct": "90.8 -> 88.7",
+    "fits": true
+   },
+   {
+    "id": "rot-swollen-carcass",
+    "l1": "Parasite, 💀 poison 3 its killer",
+    "pct": "90.7 -> 91.4",
+    "fits": true
+   },
+   {
+    "id": "amber-cicada",
+    "l1": "Sleep Powder 1",
+    "pct": "90.6 -> 90.6",
+    "fits": true
+   },
+   {
+    "id": "baby-horned-capybara",
+    "l1": "Thorns 1, ⏱️ On Ready +0/+1 self",
+    "pct": "93.8 -> 96.3",
+    "fits": true
+   },
+   {
+    "id": "bog-behemoth",
+    "l1": "Guardian, ⏱️ On Ready +0/+7 self",
+    "pct": "73.3 -> 72.9",
+    "fits": true
+   },
+   {
+    "id": "bombardier-beetle",
+    "l1": "Poison Barbs 1, Armor 2",
+    "pct": "94.9 -> 94.6",
+    "fits": true
+   },
+   {
+    "id": "corpse-flower-beetle",
+    "l1": "Carrion 1, 💀 poison 1 its killer",
+    "pct": "87.5 -> 86.7",
+    "fits": true
+   },
+   {
+    "id": "fungal-colossus",
+    "l1": "Bloom, Guardian",
+    "pct": "94.7 -> 94.7",
+    "fits": true
+   },
+   {
+    "id": "hawthorn-shieldbug",
+    "l1": "Guardian, Armor 1",
+    "pct": "97.2 -> 94.6",
+    "fits": true
+   },
+   {
+    "id": "leopard-slug",
+    "l1": "Nocturnal, Carrion 2",
+    "pct": "100.9 -> 99.7",
+    "fits": true
+   },
+   {
+    "id": "plague-gnat-cloud",
+    "l1": "Poison Powder 2",
+    "pct": "76.8 -> 85.1",
+    "fits": true
+   },
+   {
+    "id": "puddle-hopper",
+    "l1": "Tide, Intimidate 1, Pierce 1",
+    "pct": "98.8 -> 100.6",
+    "fits": false
+   },
+   {
+    "id": "rootworm-colony",
+    "l1": "Poison Barbs 1, 💀 poison 1 its killer",
+    "cut": "4 -> 3",
+    "pct": "85.1 -> 85.6",
+    "fits": true
+   },
+   {
+    "id": "vampire-bat",
+    "l1": "Flying, Nocturnal, Bleed 1, Evasive",
+    "pct": "70.4 -> 82.6",
+    "fits": true
+   },
+   {
+    "id": "barkplate-beetle",
+    "l1": "Recoil 1, Thorns 1, Armor 1",
+    "pct": "92.3 -> 93.8",
+    "fits": true
+   },
+   {
+    "id": "bison-bulldozer",
+    "l1": "Pounce 1, Overwhelm",
+    "pct": "93.6 -> 92.6",
+    "fits": true
+   },
+   {
+    "id": "boar-rampager",
+    "l1": "Cleave 3, Overwhelm",
+    "pct": "92.9 -> 94.1",
+    "fits": true
+   },
+   {
+    "id": "briarback-hedgehog",
+    "l1": "Taunt, Bulldoze 1",
+    "pct": "89.4 -> 91.3",
+    "fits": true
+   },
+   {
+    "id": "clover-butterfly",
+    "l1": "Flying, Nursing 1",
+    "cut": "4 -> 3",
+    "pct": "80.1 -> 93.5",
+    "fits": true
+   },
+   {
+    "id": "cone-snail",
+    "l1": "Venomous 1, Pierce 1",
+    "pct": "86.1 -> 87",
+    "fits": true
+   },
+   {
+    "id": "cunning-vixen",
+    "l1": "Stealth, Pierce 1",
+    "pct": "93.6 -> 94.6",
+    "fits": true
+   },
+   {
+    "id": "electric-catfish",
+    "l1": "Shock Bolt 2, Overwhelm",
+    "pct": "93.3 -> 94.7",
+    "fits": true
+   },
+   {
+    "id": "gallery-orb-weaver",
+    "l1": "Web 1, On Kill +0/+1 self",
+    "pct": "88.1 -> 91.2",
+    "fits": true
+   },
+   {
+    "id": "owl-fletcher",
+    "l1": "Flying, Nocturnal, Arrow 1, Dogfighter 1",
+    "pct": "80.1 -> 81.8",
+    "fits": true
+   },
+   {
+    "id": "quillguard",
+    "l1": "Thorns 2, Guardian",
+    "pct": "100.6 -> 100.6",
+    "fits": false
+   },
+   {
+    "id": "talon-archer",
+    "l1": "Flying, Diurnal, Arrow 1, On Kill Gain 1 Lumber",
+    "pct": "87.3 -> 84.2",
+    "fits": true
+   },
+   {
+    "id": "trapdoor-spider",
+    "l1": "Venomous 1, Trap 1",
+    "pct": "96.3 -> 98",
+    "fits": true
+   },
+   {
+    "id": "woodland-brawler",
+    "l1": "Guardian, Overwhelm",
+    "cut": "14 -> 13",
+    "pct": "85.2 -> 86.9",
+    "fits": true
+   },
+   {
+    "id": "anhinga-spearbird",
+    "l1": "Tide, Pierce 12, Reach",
+    "pct": "74 -> 70.9",
+    "fits": true
+   },
+   {
+    "id": "badger-lumberjack",
+    "l1": "Guardian, On Attacked Gain 1 Lumber",
+    "pct": "83.7 -> 79",
+    "fits": true
+   },
+   {
+    "id": "beaver-feller",
+    "l1": "Pierce 1, On Kill Gain 2 Lumber",
+    "pct": "97.9 -> 96.1",
+    "fits": true
+   },
+   {
+    "id": "moat-snapper",
+    "l1": "Armor 1, Pounce 1",
+    "pct": "95.8 -> 99.8",
+    "fits": true
+   },
+   {
+    "id": "monarch-wingblade",
+    "l1": "Flying, Venomous 1, Poison Barbs 1",
+    "pct": "85.9 -> 89.9",
+    "fits": true
+   },
+   {
+    "id": "owl-nightwatch",
+    "l1": "Flying, Nocturnal 3, Stealth",
+    "pct": "86.6 -> 86.6",
+    "fits": true
+   },
+   {
+    "id": "pine-marten",
+    "l1": "Pounce 3, Pierce 1",
+    "pct": "88.7 -> 89.7",
+    "fits": true
+   },
+   {
+    "id": "sergeant-bramblefox",
+    "l1": "Pounce 1, Plunder 1 {Lumber}",
+    "pct": "95.1 -> 93.7",
+    "fits": true
+   },
+   {
+    "id": "tasmanian-devil",
+    "l1": "Carrion 2, Intimidate 1",
+    "pct": "82.1 -> 83.6",
+    "fits": true
+   },
+   {
+    "id": "beetle-grunt",
+    "l1": "Armor 1, Swarm",
+    "pct": "78.1 -> 95.1",
+    "fits": true
+   },
+   {
+    "id": "carrion-fly-swarm",
+    "l1": "Flying, Swarm, Carrion 2",
+    "pct": "59.9 -> 62.6",
+    "fits": true
+   },
+   {
+    "id": "firetail-trickster",
+    "l1": "Pounce 1, Evasive",
+    "pct": "84.6 -> 90.7",
+    "fits": true
+   },
+   {
+    "id": "garden-tiger-moth",
+    "l1": "Flying, Nocturnal, Poison Barbs 1, Illuminate",
+    "pct": "74.9 -> 101.9",
+    "fits": false
+   },
+   {
+    "id": "moonlit-hare",
+    "l1": "🎯 Nocturnal: Evasive + Pounce 1",
+    "pct": "88.4 -> 84.9",
+    "fits": true
+   },
+   {
+    "id": "pill-bug",
+    "l1": "Armor 1, Taunt",
+    "pct": "101.7 -> 104.5",
+    "fits": false
+   },
+   {
+    "id": "stoat-cutthroat",
+    "l1": "Bleed 1, Pierce 1",
+    "pct": "92.6 -> 97",
+    "fits": true
+   },
+   {
+    "id": "strangler-vine",
+    "l1": "Strangle 1, Thorns 1",
+    "pct": "87.1 -> 89.9",
+    "fits": true
+   },
+   {
+    "id": "banded-sea-krait",
+    "l1": "Nocturnal, Venomous 1, Evasive",
+    "pct": "88.6 -> 91.4",
+    "fits": true
+   },
+   {
+    "id": "fishing-cat",
+    "l1": "Pounce 2, Foraging 1",
+    "pct": "87.8 -> 89.7",
+    "fits": true
+   },
+   {
+    "id": "grotto-lobster",
+    "l1": "Crab Claws, Armor 1",
+    "pct": "77.1 -> 84.4",
+    "fits": true
+   },
+   {
+    "id": "horseshoe-crab",
+    "l1": "Armor 1, Regenerate 1",
+    "pct": "90.4 -> 94.4",
+    "fits": true
+   },
+   {
+    "id": "mangrove-kingfisher",
+    "l1": "Flying, Evasive, Pounce 1",
+    "pct": "65.5 -> 73.2",
+    "fits": true
+   },
+   {
+    "id": "mangrove-monitor",
+    "l1": "Armor 1, 💀 poison 1 its killer",
+    "pct": "93.1 -> 98",
+    "fits": true
+   },
+   {
+    "id": "voltaic-eel",
+    "l1": "Tide, Electricity 1, Swift",
+    "pct": "76.5 -> 82.2",
+    "fits": true
+   },
+   {
+    "id": "dolphin-knight",
+    "l1": "Tide 2, Guardian, Pierce 1",
+    "pct": "81.2 -> 82.2",
+    "fits": true
+   },
+   {
+    "id": "drowned-matriarch",
+    "l1": "Tide, Leader, Fork",
+    "pct": "82.1 -> 82.1",
+    "fits": true
+   },
+   {
+    "id": "kraken-spawnling",
+    "l1": "Fork, Guardian",
+    "pct": "91.3 -> 91.3",
+    "fits": true
+   },
+   {
+    "id": "lionfish",
+    "l1": "Tide, Poison Barbs 1, Venomous 1",
+    "pct": "102.6 -> 105.1",
+    "fits": false
+   },
+   {
+    "id": "lotus-frog",
+    "l1": "Reach, Evasive",
+    "pct": "73.4 -> 82.6",
+    "fits": true
+   },
+   {
+    "id": "muskrat-lodgekeeper",
+    "l1": "Tide, Delivery 1, Guardian",
+    "pct": "57.5 -> 75.8",
+    "fits": true
+   },
+   {
+    "id": "platypus-spur",
+    "l1": "Venomous 1, Electricity 1",
+    "pct": "66.6 -> 93",
+    "fits": true
+   },
+   {
+    "id": "river-mink",
+    "l1": "Tide, Pierce 1, On Kill Gain 1 Lumber",
+    "pct": "85.2 -> 91.1",
+    "fits": true
+   },
+   {
+    "id": "shoal-shark",
+    "l1": "Tide 3, Swift, Overwhelm",
+    "pct": "86.9 -> 88",
+    "fits": true
+   },
+   {
+    "id": "snapstick-turtle",
+    "l1": "Tide, Armor 1, On Attacked +0/+1 self",
+    "pct": "86.6 -> 90.7",
+    "fits": true
+   },
+   {
+    "id": "coral-current-eel",
+    "l1": "Tide, Wave, Electricity 1",
+    "cut": "8 -> 6",
+    "pct": "91.6 -> 95.8",
+    "fits": true
+   },
+   {
+    "id": "coral-polyp-colony",
+    "l1": "Tide, Forestry 1, ⏱️ On Ready +0/+1 self",
+    "pct": "90.1 -> 92.2",
+    "fits": true
+   },
+   {
+    "id": "crown-of-thorns-star",
+    "l1": "Tide, Thorns 1, ⏱️ On Ready heal 1 self",
+    "pct": "90.2 -> 91",
+    "fits": true
+   },
+   {
+    "id": "giant-clam",
+    "l1": "Tide, Delivery 1 {Pearl}, Armor 1",
+    "pct": "85 -> 93.5",
+    "fits": true
+   },
+   {
+    "id": "lions-mane-jelly",
+    "l1": "Poison Barbs 2, Reach",
+    "pct": "102.8 -> 106.7",
+    "fits": false
+   },
+   {
+    "id": "moon-jelly",
+    "l1": "Tide, 💀 poison 1 its killer",
+    "cut": "5 -> 4",
+    "pct": "88.6 -> 89.2",
+    "fits": true
+   },
+   {
+    "id": "reef-admiral",
+    "l1": "Tide, Leader, Evasive, ⬆️ Draw 1",
+    "pct": "77.4 -> 85.7",
+    "fits": true
+   },
+   {
+    "id": "reef-shark",
+    "l1": "Tide, Bleed 1, Pierce 1",
+    "pct": "95.2 -> 96.5",
+    "fits": true
+   },
+   {
+    "id": "tidefolk-harpooner",
+    "l1": "Tide, Reach, Pierce 1",
+    "pct": "96.2 -> 97",
+    "fits": true
+   },
+   {
+    "id": "blue-ringed-octopus",
+    "l1": "Octolash, Venomous 1",
+    "pct": "79.6 -> 88.6",
+    "fits": true
+   },
+   {
+    "id": "cleaner-wrasse",
+    "l1": "Cure 1, ⏱️ On Ready heal 1 allies beside",
+    "pct": "89.3 -> 90.1",
+    "fits": true
+   },
+   {
+    "id": "conger-eel",
+    "l1": "Tide, Evasive, Bleed 1",
+    "pct": "86.5 -> 100.2",
+    "fits": false
+   },
+   {
+    "id": "coral-reef-shark",
+    "l1": "Tide, Pierce 1, Overwhelm",
+    "pct": "81.3 -> 83.3",
+    "fits": true
+   },
+   {
+    "id": "cuttlefish-illusionist",
+    "l1": "Tide, Evasive, Weaken 1",
+    "pct": "58.8 -> 70.4",
+    "fits": true
+   },
+   {
+    "id": "great-barracuda",
+    "l1": "Tide, Pounce 2, On Kill Gain 1 Lumber",
+    "pct": "77.8 -> 79.6",
+    "fits": true
+   },
+   {
+    "id": "hammerhead-shark",
+    "l1": "Tide, Pounce 1, Overwhelm",
+    "pct": "82.5 -> 89",
+    "fits": true
+   },
+   {
+    "id": "humpback-elder",
+    "l1": "Tide, Inspiring 1, Wave",
+    "pct": "76.1 -> 76.6",
+    "fits": true
+   },
+   {
+    "id": "mantis-shrimp",
+    "l1": "Pounce 2, Pierce 1",
+    "pct": "93.4 -> 94.2",
+    "fits": true
+   },
+   {
+    "id": "acacia-giraffe",
+    "l1": "Reach, Pounce 3",
+    "pct": "89.9 -> 91.1",
+    "fits": true
+   },
+   {
+    "id": "bramblewood-macaque",
+    "l1": "Siege 1, Snipe 1",
+    "pct": "81.8 -> 86.3",
+    "fits": true
+   },
+   {
+    "id": "dust-hyena",
+    "l1": "Carnage 5, On Kill Gain 1 Lumber",
+    "pct": "85.7 -> 86.2",
+    "fits": true
+   },
+   {
+    "id": "hoopoe-herald",
+    "l1": "Inspiring 1, Expose 1",
+    "pct": "94.5 -> 95",
+    "fits": true
+   },
+   {
+    "id": "howdah-archers",
+    "l1": "Arrow 1, On Kill Gain 1 Lumber",
+    "pct": "92.2 -> 89",
+    "fits": true
+   },
+   {
+    "id": "marula-elephant",
+    "l1": "Guardian, Regenerate 9",
+    "pct": "99.1 -> 99.1",
+    "fits": true
+   },
+   {
+    "id": "monitor-rambler",
+    "l1": "Armor 1, 💀 poison 1 its killer",
+    "pct": "101.1 -> 100.1",
+    "fits": false
+   },
+   {
+    "id": "pride-queen",
+    "l1": "Leader, Swift, Pack 1",
+    "pct": "76.8 -> 92.8",
+    "fits": true
+   },
+   {
+    "id": "rinkhals-spitter",
+    "l1": "Spit Bolt 1, Expose 1",
+    "pct": "86.6 -> 86.9",
+    "fits": true
+   },
+   {
+    "id": "savanna-cheetah",
+    "l1": "Swift, Exploit 1",
+    "pct": "73.1 -> 81.7",
+    "fits": true
+   },
+   {
+    "id": "siege-rhino",
+    "l1": "Siege 1, Pounce 1",
+    "pct": "98.3 -> 99.9",
+    "fits": true
+   },
+   {
+    "id": "spitting-cobra",
+    "l1": "Snipe 2, Expose 1",
+    "pct": "88.4 -> 88.7",
+    "fits": true
+   },
+   {
+    "id": "tallgrass-serval",
+    "l1": "Pounce 2, Overwhelm",
+    "pct": "98.8 -> 100.4",
+    "fits": false
+   },
+   {
+    "id": "yellow-bellied-sea-snake",
+    "l1": "Tide, Venomous 1, Evasive",
+    "pct": "91.5 -> 87.6",
+    "fits": true
+   },
+   {
+    "id": "camouflage-frog",
+    "l1": "Tide, Evasive, On Kill +0/+1 self",
+    "pct": "74.3 -> 77.3",
+    "fits": true
+   },
+   {
+    "id": "glasswing-butterfly",
+    "l1": "Evasive",
+    "pct": "79.2 -> 88.8",
+    "fits": true
+   },
+   {
+    "id": "hercules-beetle",
+    "l1": "Armor 1, Pounce 2",
+    "pct": "90.3 -> 91.9",
+    "fits": true
+   },
+   {
+    "id": "ironback-gorilla",
+    "l1": "Intimidate 1, On Attacked +0/+1 self",
+    "pct": "90.4 -> 92.7",
+    "fits": true
+   },
+   {
+    "id": "jaguar-stalker",
+    "l1": "Stealth, Pierce 1",
+    "pct": "79.2 -> 91.3",
+    "fits": true
+   },
+   {
+    "id": "silverback-brawler",
+    "l1": "Cleave 2, Guardian",
+    "pct": "81.1 -> 81.1",
+    "fits": true
+   },
+   {
+    "id": "caustic-scorpion",
+    "l1": "Pounce 1, 💀 poison 1 its killer",
+    "pct": "98.3 -> 97.6",
+    "fits": true
+   },
+   {
+    "id": "dust-devil-kestrel",
+    "l1": "Flying, Pounce 2, Expose 1",
+    "pct": "97.9 -> 98.2",
+    "fits": true
+   },
+   {
+    "id": "frillneck-duelist",
+    "l1": "Swift, Intimidate 1",
+    "pct": "73.2 -> 80.7",
+    "fits": true
+   },
+   {
+    "id": "nightjar-drifter",
+    "l1": "Nocturnal, Evasive, Trap 1",
+    "pct": "94.1 -> 96.1",
+    "fits": true
+   },
+   {
+    "id": "roadrunner-courier",
+    "l1": "Expose 1, ⬆️ Draw 1",
+    "pct": "79.4 -> 92.5",
+    "fits": true
+   },
+   {
+    "id": "sand-widow",
+    "l1": "Venomous 1, Trap 3",
+    "pct": "93 -> 91.6",
+    "fits": true
+   },
+   {
+    "id": "sandstorm-roc",
+    "l1": "Pounce 1, On Kill +0/+1 self",
+    "pct": "95.8 -> 94",
+    "fits": true
+   },
+   {
+    "id": "stonecracker-vulture",
+    "l1": "Flying, Arrow 2, Pierce 1",
+    "pct": "114.6 -> 115.7",
+    "fits": false
+   },
+   {
+    "id": "barrel-cactus",
+    "l1": "Thorns 1, ⏱️ On Ready heal 10 self",
+    "pct": "86.7 -> 86.5",
+    "fits": true
+   },
+   {
+    "id": "dromedary",
+    "l1": "Dry, Guardian, ⏱️ On Ready +0/+1 self",
+    "pct": "87.9 -> 89.5",
+    "fits": true
+   },
+   {
+    "id": "dune-jackal-scout",
+    "l1": "Dry, Armor 1, Expose 1",
+    "pct": "95.9 -> 96.4",
+    "fits": true
+   },
+   {
+    "id": "dune-packrat",
+    "l1": "Delivery 2, Plunder 1 {Lumber}",
+    "pct": "102 -> 100.1",
+    "fits": false
+   },
+   {
+    "id": "fennec-fox",
+    "l1": "Dry, Expose 1, Trap 1",
+    "pct": "91.4 -> 93.4",
+    "fits": true
+   },
+   {
+    "id": "horned-lizard",
+    "l1": "Thorns 1, Snipe 1",
+    "pct": "100.6 -> 104.8",
+    "fits": false
+   },
+   {
+    "id": "pale-oryx",
+    "l1": "Dry, Pierce 1, Pounce 1",
+    "pct": "88.2 -> 95.1",
+    "fits": true
+   },
+   {
+    "id": "quicksand-queen",
+    "l1": "Trap 2, Strangle 1",
+    "pct": "94.8 -> 93.9",
+    "fits": true
+   },
+   {
+    "id": "sand-flinger-antlion",
+    "l1": "Arrow 1, Trap 1",
+    "pct": "103.2 -> 105.6",
+    "fits": false
+   },
+   {
+    "id": "mallard-halberdier",
+    "l1": "Reach, Rend 1",
+    "pct": "78.6 -> 93.3",
+    "fits": true
+   },
+   {
+    "id": "owl-sentinel",
+    "l1": "Flying, Keen Sense, Nocturnal, Ambush 1, Expose 1",
+    "pct": "79.8 -> 82.2",
+    "fits": true
+   },
+   {
+    "id": "pack-wolf-reaver",
+    "l1": "Pack 1, Wound 1",
+    "pct": "98.2 -> 100",
+    "fits": true
+   },
+   {
+    "id": "pinecone-sapper",
+    "l1": "Sturdy, 💀 damage 1 foes beside",
+    "pct": "82.4 -> 85.2",
+    "fits": true
+   },
+   {
+    "id": "snowshoe-hare",
+    "l1": "Evasive, Offspring 1",
+    "pct": "66.2 -> 67.5",
+    "fits": true
+   },
+   {
+    "id": "taiga-lynx",
+    "l1": "Lone Wolf, Pierce 1",
+    "pct": "91.6 -> 92.6",
+    "fits": true
+   },
+   {
+    "id": "timber-wolf-pack",
+    "l1": "Momentum, Ambush 1",
+    "pct": "95.9 -> 111.2",
+    "fits": false
+   },
+   {
+    "id": "whip-spider",
+    "l1": "Bleed 1, Ambush 1",
+    "pct": "80.5 -> 86.2",
+    "fits": true
+   },
+   {
+    "id": "woodland-caribou",
+    "l1": "Sturdy, Momentum",
+    "pct": "76.4 -> 82.2",
+    "fits": true
+   },
+   {
+    "id": "arctic-tern",
+    "l1": "Flying, 🎯 Diurnal: Pounce 2",
+    "pct": "62.8 -> 60.5",
+    "fits": true
+   },
+   {
+    "id": "beluga",
+    "l1": "Tide, Inspiring 1, Harden 1",
+    "pct": "80.3 -> 86.6",
+    "fits": true
+   },
+   {
+    "id": "harbor-seal",
+    "l1": "Tide, Evasive, ⏱️ On Ready +0/+1 self",
+    "pct": "91.6 -> 93.4",
+    "fits": true
+   },
+   {
+    "id": "ice-crevasse-wolf",
+    "l1": "Bleed 1, Momentum",
+    "pct": "112 -> 109.8",
+    "fits": false
+   },
+   {
+    "id": "ice-petrel",
+    "l1": "Ice Bolt 2, Frostbite 1",
+    "pct": "85.6 -> 86.3",
+    "fits": true
+   },
+   {
+    "id": "polar-bear",
+    "l1": "Offspring 1, Ambush 1",
+    "pct": "71.3 -> 73.1",
+    "fits": true
+   },
+   {
+    "id": "snow-ermine",
+    "l1": "Evasive, Momentum",
+    "pct": "71.9 -> 80.2",
+    "fits": true
+   },
+   {
+    "id": "wolfsbane-alpha",
+    "l1": "Nocturnal, Leader, Bleed 1, Carnage 3",
+    "pct": "83.7 -> 82.8",
+    "fits": true
+   },
+   {
+    "id": "arc-bat",
+    "l1": "Flying, Nocturnal, Electricity 1, Enfeeble 1",
+    "pct": "64.4 -> 65.3",
+    "fits": true
+   },
+   {
+    "id": "arctic-fox-raider",
+    "l1": "Evasive, Pounce 1",
+    "pct": "54.6 -> 61.6",
+    "fits": true
+   },
+   {
+    "id": "badger-berserker",
+    "l1": "On Attacked +0/+1 self",
+    "cut": "16 -> 15",
+    "pct": "96.7 -> 101.3",
+    "fits": false
+   },
+   {
+    "id": "frost-hare-sprinter",
+    "l1": "Evasive, Frostbite 1",
+    "pct": "91.3 -> 92.8",
+    "fits": true
+   },
+   {
+    "id": "frost-thistle-lynx",
+    "l1": "Bleed 1, Thorns 1",
+    "pct": "97.4 -> 102.6",
+    "fits": false
+   },
+   {
+    "id": "greenland-shark",
+    "l1": "Tide, Carrion 1, Sturdy",
+    "pct": "84.5 -> 88.4",
+    "fits": true
+   },
+   {
+    "id": "lemming-swarm",
+    "l1": "Swarm, Offspring 1",
+    "pct": "82.7 -> 84",
+    "fits": true
+   },
+   {
+    "id": "ur-elk",
+    "l1": "Sturdy, Overwhelm",
+    "pct": "78.3 -> 79.1",
+    "fits": true
+   },
+   {
+    "id": "adder-ambusher",
+    "l1": "Ambush 1, Venomous 1",
+    "pct": "100.8 -> 108.6",
+    "fits": false
+   },
+   {
+    "id": "alpha-howler",
+    "l1": "Cleave 2, On Kill +0/+1 self",
+    "pct": "100.8 -> 102.9",
+    "fits": false
+   },
+   {
+    "id": "ashwing-ptarmigan",
+    "l1": "Flying, Frostbite 1, Anchor",
+    "pct": "75.1 -> 79.5",
+    "fits": true
+   },
+   {
+    "id": "boreal-elk",
+    "l1": "Cleave 1, Sturdy",
+    "pct": "106.8 -> 112.4",
+    "fits": false
+   },
+   {
+    "id": "bramblewood-lynx",
+    "l1": "Lone Wolf, Ambush 5",
+    "pct": "106.9 -> 109",
+    "fits": false
+   },
+   {
+    "id": "snow-bunting-archer",
+    "l1": "Ice Arrow 2, Swarm",
+    "pct": "95.7 -> 110.6",
+    "fits": false
+   },
+   {
+    "id": "talus-pika",
+    "l1": "Evasive, ⬆️ Gain 2 Lumber",
+    "pct": "102.9 -> 106.2",
+    "fits": false
+   },
+   {
+    "id": "tundra-musk-ox",
+    "l1": "Guardian, Harden 1, Thorns 1",
+    "pct": "111.5 -> 112",
+    "fits": false
+   },
+   {
+    "id": "wolf-pack-runner",
+    "l1": "Pack 1, Kin Rally 1",
+    "pct": "81.6 -> 90.6",
+    "fits": true
+   },
+   {
+    "id": "caldera-snow-leopard",
+    "l1": "Pounce 2, Ambush 1",
+    "pct": "89.5 -> 87.5",
+    "fits": true
+   },
+   {
+    "id": "chamois-leaper",
+    "l1": "Pounce 3, Anchor",
+    "pct": "75 -> 76.8",
+    "fits": true
+   },
+   {
+    "id": "eagle-owl-quartermaster",
+    "l1": "Flying, Arrow 1, 🌐 Fletcher 1",
+    "pct": "74.6 -> 86",
+    "fits": true
+   },
+   {
+    "id": "golden-eagle-diver",
+    "l1": "Flying, Diurnal, Daunt 1, Pounce 1",
+    "pct": "77.8 -> 80.9",
+    "fits": true
+   },
+   {
+    "id": "ibex-rockcaller",
+    "l1": "Daunt 1, Sturdy",
+    "pct": "86.2 -> 90.9",
+    "fits": true
+   },
+   {
+    "id": "nightshade-moth",
+    "l1": "Flying, Nocturnal, Paralysis Powder 1, Backstab 1",
+    "pct": "62.1 -> 62.2",
+    "fits": true
+   },
+   {
+    "id": "yeti",
+    "l1": "Daunt 2, Guardian",
+    "pct": "85.5 -> 85.5",
+    "fits": true
+   },
+   {
+    "id": "archerfish",
+    "l1": "Water Bolt 1, Dogfighter 1",
+    "pct": "69.2 -> 70.5",
+    "fits": true
+   },
+   {
+    "id": "chipmunk-hoarder",
+    "l1": "Forestry 1, 🃏 Gain 1 Lumber",
+    "pct": "77.4 -> 90.6",
+    "fits": true
+   },
+   {
+    "id": "eyrie-warden",
+    "l1": "Flying, Pounce 1, Bulwark 1",
+    "pct": "87.2 -> 92.2",
+    "fits": true
+   },
+   {
+    "id": "red-billed-chough",
+    "l1": "Flying, Foraging 1, Herbalist 1",
+    "pct": "80.5 -> 81.5",
+    "fits": true
+   },
+   {
+    "id": "snow-leopard",
+    "l1": "Mountain Climber, Ambush 1, Crack 1",
+    "pct": "88.3 -> 91.3",
+    "fits": true
+   },
+   {
+    "id": "wound-reaver",
+    "l1": "Bleed 2, Wound 1",
+    "pct": "87.9 -> 89.7",
+    "fits": true
+   },
+   {
+    "id": "alpine-salamander",
+    "l1": "Regenerate 1, Offspring 1",
+    "pct": "69.9 -> 71.1",
+    "fits": true
+   },
+   {
+    "id": "alpine-swift",
+    "l1": "Flying, Swift, Dogfighter 1",
+    "pct": "57.2 -> 58.7",
+    "fits": true
+   },
+   {
+    "id": "fumarole-ibex",
+    "l1": "Pounce 2, ⬆️ Rend 1",
+    "pct": "77.7 -> 77",
+    "fits": true
+   },
+   {
+    "id": "mountain-goat-climber",
+    "l1": "Evasive, Anchor",
+    "pct": "63.6 -> 66.1",
+    "fits": true
+   },
+   {
+    "id": "strangler-fig-sapling",
+    "l1": "Strangle 1, ⏱️ On Ready +0/+1 self",
+    "pct": "92.9 -> 94.4",
+    "fits": true
+   },
+   {
+    "id": "cinder-gecko",
+    "l1": "Evasive, Regenerate 1",
+    "pct": "66.7 -> 78.5",
+    "fits": true
+   },
+   {
+    "id": "cinder-hornet",
+    "l1": "Flying, Daunt 1, Swarm",
+    "pct": "64.5 -> 76.4",
+    "fits": true
+   },
+   {
+    "id": "praying-mantis-striker",
+    "l1": "Assault 2, Ambush 1",
+    "pct": "96.7 -> 98.7",
+    "fits": true
+   },
+   {
+    "id": "basalt-boar",
+    "l1": "Recoil 1, Armor 1, Overwhelm",
+    "pct": "80.9 -> 82.1",
+    "fits": true
+   },
+   {
+    "id": "fire-salamander",
+    "l1": "Fire Arrow 1, Regenerate 1",
+    "pct": "81.1 -> 89.4",
+    "fits": true
+   },
+   {
+    "id": "grindstone-boar",
+    "l1": "Recoil 1, Pounce 1, Crack 4",
+    "pct": "90.8 -> 90.4",
+    "fits": true
+   },
+   {
+    "id": "obsidian-scorpion",
+    "l1": "Venomous 1, Armor 1",
+    "pct": "82 -> 83",
+    "fits": true
+   },
+   {
+    "id": "quillback-elder",
+    "l1": "Fire Arrow 1, Crack 1",
+    "pct": "85.3 -> 86.2",
+    "fits": true
+   },
+   {
+    "id": "ember-centipede",
+    "l1": "Swift, Venomous 1",
+    "pct": "62.2 -> 73.7",
+    "fits": true
+   },
+   {
+    "id": "firefly-swarm",
+    "l1": "Fire Bolt 2, Illuminate",
+    "pct": "98 -> 100.9",
+    "fits": false
+   },
+   {
+    "id": "honey-badger-fury",
+    "l1": "Pounce 2, Immunity",
+    "pct": "82.1 -> 83.4",
+    "fits": true
+   },
+   {
+    "id": "malachite-golem",
+    "l1": "Armor 1, Sturdy",
+    "pct": "92.1 -> 92.8",
+    "fits": true
+   },
+   {
+    "id": "carrion-beetle",
+    "l1": "Carrion 4, 💀 heal 5 allies beside",
+    "pct": "84.4 -> 84.2",
+    "fits": true
+   },
+   {
+    "id": "deep-cave-troll",
+    "l1": "Mighty, Siege 1",
+    "pct": "83.7 -> 86.4",
+    "fits": true
+   },
+   {
+    "id": "thunder-lizard",
+    "l1": "Electricity 1, Overwhelm",
+    "pct": "71.8 -> 72.4",
+    "fits": true
+   },
+   {
+    "id": "ash-moth",
+    "l1": "Flying, Nocturnal, Poison Powder 1, Illuminate",
+    "pct": "84.1 -> 87.6",
+    "fits": true
+   },
+   {
+    "id": "magma-salamander",
+    "l1": "Fire Bolt 1, 💀 damage 1 foes beside",
+    "pct": "86.5 -> 88.4",
+    "fits": true
+   },
+   {
+    "id": "ossuary-lammergeier",
+    "l1": "Flying, Carrion 2, Pierce 1",
+    "pct": "71.6 -> 72.3",
+    "fits": true
+   },
+   {
+    "id": "pack-mule",
+    "l1": "Delivery 1, Anchor",
+    "pct": "84.6 -> 87",
+    "fits": true
+   },
+   {
+    "id": "the-gannet-queen",
+    "l1": "Flying, Pounce 1, Inspiring 1",
+    "pct": "73.3 -> 77.3",
+    "fits": true
+   },
+   {
+    "id": "cave-bat-swarm",
+    "l1": "Flying, Keen Sense, Swarm, Leech",
+    "pct": "42.7 -> 66.6",
+    "fits": true
+   },
+   {
+    "id": "cave-flitter",
+    "l1": "Flying, Nocturnal, Leech, Evasive",
+    "pct": "50 -> 69.4",
+    "fits": true
+   },
+   {
+    "id": "cave-olm",
+    "l1": "Keen Sense, Regenerate 1, Sturdy",
+    "pct": "58.1 -> 79",
+    "fits": true
+   },
+   {
+    "id": "echo-screecher",
+    "l1": "Flying, Nocturnal, Keen Sense, Expose 1, Intimidate 1",
+    "pct": "61.5 -> 69.4",
+    "fits": true
+   },
+   {
+    "id": "giant-cave-huntsman",
+    "l1": "Pounce 1, Swift",
+    "pct": "79.2 -> 87.3",
+    "fits": true
+   },
+   {
+    "id": "star-nosed-mole",
+    "l1": "Purblind, Keen Sense, Ambush 1, Swift",
+    "pct": "61.7 -> 77.8",
+    "fits": true
+   },
+   {
+    "id": "glimmer-spider",
+    "l1": "Venomous 1, Illuminate",
+    "pct": "78.4 -> 81.2",
+    "fits": true
+   },
+   {
+    "id": "gravel-mole",
+    "l1": "Delivery 1 {Stone}, Armor 1",
+    "pct": "77.3 -> 86.9",
+    "fits": true
+   },
+   {
+    "id": "guano-beetle",
+    "l1": "Carrion 1, Forestry 1",
+    "pct": "64.8 -> 86.8",
+    "fits": true
+   },
+   {
+    "id": "spitting-spider",
+    "l1": "Spit Bolt 2, Web 1",
+    "pct": "83 -> 86.4",
+    "fits": true
+   },
+   {
+    "id": "static-bat",
+    "l1": "Flying, Nocturnal, Electricity 1, Evasive",
+    "pct": "56.6 -> 64",
+    "fits": true
+   },
+   {
+    "id": "baby-bat",
+    "l1": "Flying, Nocturnal, Leech, Thanatosis",
+    "pct": "93.2 -> 120.8",
+    "fits": false
+   },
+   {
+    "id": "oilbird",
+    "l1": "Keen Sense, Foraging 1, Evasive",
+    "pct": "62.5 -> 79.4",
+    "fits": true
+   },
+   {
+    "id": "vampire-bat-nurse",
+    "l1": "Nursing 1, Leech",
+    "pct": "40.7 -> 43.8",
+    "fits": true
+   },
+   {
+    "id": "voltwing-bat",
+    "l1": "Flying, Nocturnal, Electricity 1, Swift",
+    "pct": "53 -> 61",
+    "fits": true
+   },
+   {
+    "id": "blind-cave-fish",
+    "l1": "Tide, Keen Sense, Evasive, Regenerate 1",
+    "pct": "40.7 -> 58.2",
+    "fits": true
+   },
+   {
+    "id": "cave-centipede",
+    "l1": "Venomous 1, Pounce 1",
+    "pct": "70.5 -> 80.7",
+    "fits": true
+   },
+   {
+    "id": "cave-cricket",
+    "l1": "Evasive, 💀 Draw 1",
+    "pct": "44.3 -> 59.6",
+    "fits": true
+   },
+   {
+    "id": "cave-pseudoscorpion",
+    "l1": "Venomous 2, Parasite",
+    "pct": "59.6 -> 56.7",
+    "fits": true
+   },
+   {
+    "id": "cave-swiftlet",
+    "l1": "Flying, Keen Sense, Swift, Delivery 1",
+    "pct": "43.7 -> 74.4",
+    "fits": true
+   },
+   {
+    "id": "orca-vanguard",
+    "l1": "Tide, Wave, Pack 1",
+    "pct": "76.5 -> 86.1",
+    "fits": true
+   },
+   {
+    "id": "howler-monkey",
+    "l1": "Nocturnal, Boomerang, Intimidate 1",
+    "pct": "91.3 -> 107.4",
+    "fits": false
+   },
+   {
+    "id": "poison-dart-frog",
+    "l1": "Venomous 3, 💀 Poisonous 1",
+    "pct": "65.9 -> 70.9",
+    "fits": true
+   },
+   {
+    "id": "slow-loris",
+    "l1": "Feeble, Venomous 1",
+    "pct": "92.9 -> 113.9",
+    "fits": false
+   },
+   {
+    "id": "toucan-courier",
+    "l1": "Diurnal, Delivery 1, Foraging 1",
+    "pct": "97.3 -> 152.9",
+    "fits": false
+   },
+   {
+    "id": "velvet-worm",
+    "l1": "Web 2, Thorns 1",
+    "pct": "95.4 -> 95.8",
+    "fits": true
+   },
+   {
+    "id": "aye-aye-prowler",
+    "l1": "Sun-shy, Expose 1, Backstab 1",
+    "pct": "98.6 -> 101.5",
+    "fits": false
+   },
+   {
+    "id": "coelacanth",
+    "l1": "Keen Sense, ⬆️ Revive 1, Relict",
+    "pct": "99.3 -> 102.2",
+    "fits": false
+   },
+   {
+    "id": "leaf-chameleon",
+    "l1": "Invisible 1, Reach",
+    "pct": "88.6 -> 90.5",
+    "fits": true
+   },
+   {
+    "id": "spectral-tarsier",
+    "l1": "Sun-shy, Nocturnal, Ambush 1, Backstab 1",
+    "pct": "167.1 -> 175.2",
+    "fits": false
+   },
+   {
+    "id": "war-drum-mandrill",
+    "l1": "Durian, Intimidate 1",
+    "pct": "91.5 -> 101.2",
+    "fits": false
+   },
+   {
+    "id": "chained-binturong",
+    "l1": "Chained, Rage",
+    "pct": "95.9 -> 109.1",
+    "fits": false
+   },
+   {
+    "id": "egg-bug",
+    "l1": "Hatchling, Chrysalis",
+    "pct": "2.5 -> 2.5",
+    "fits": true
+   },
+   {
+    "id": "gloomcanopy-harpy",
+    "l1": "Flying, Pounce 2, Exploit 2",
+    "pct": "125.1 -> 124.4",
+    "fits": false
+   },
+   {
+    "id": "night-monkey-lookout",
+    "l1": "Nocturnal, Keen Sense, Expose 1",
+    "pct": "164.8 -> 165.5",
+    "fits": false
+   },
+   {
+    "id": "nightgrazer-tapir",
+    "l1": "Guardian, ⏱️ round start +0/+1 self",
+    "pct": "133.8 -> 140.6",
+    "fits": false
+   }
+  ],
+  "skipped": [
+   "ant-scout: starter, unchanged",
+   "bee-forager: starter, unchanged",
+   "bee-sentry: starter, unchanged",
+   "chipmunk-forager: starter, unchanged",
+   "cottontail: starter, unchanged",
+   "crossed-eyes: starter, unchanged",
+   "duck-paddler: starter, unchanged",
+   "duckling: starter, unchanged",
+   "earthworm: starter, unchanged",
+   "honey-bee: starter, unchanged",
+   "pond-trout: starter, unchanged",
+   "rabbit-kit: starter, unchanged",
+   "silver-minnow: starter, unchanged",
+   "soldier-ant: starter, unchanged",
+   "worker-ant: starter, unchanged",
+   "tide-spirit: magical, replaced (SKILLVAR1-3)",
+   "selkie-wavebinder: magical, replaced (SKILLVAR1-3)",
+   "sparrow-chick: starter, unchanged",
+   "ashbone-ghoul: magical, replaced (SKILLVAR1-3)",
+   "cinder-skeleton: magical, replaced (SKILLVAR1-3)",
+   "rimefire-salamander: magical, replaced (SKILLVAR1-3)",
+   "phoenix-fledgling: magical, replaced (SKILLVAR1-3)",
+   "the-contradiction: magical, replaced (SKILLVAR1-3)",
+   "salamander-pyromancer: magical, replaced (SKILLVAR1-3)",
+   "yeti-chieftain: magical, replaced (SKILLVAR1-3)"
+  ]
+ },
+ "refit": [
+  {
+   "id": "ent",
+   "what": "Health -1 x2",
+   "stats": "4/9 -> 4/7",
+   "pct": "105 -> 95.4",
+   "fits": true
+  },
+  {
+   "id": "quillguard",
+   "what": "thorns 2 -> 1",
+   "stats": "2/18 -> 2/18",
+   "pct": "100.6 -> 94.1",
+   "fits": true
+  },
+  {
+   "id": "venomlord-serpent",
+   "what": "guardian to Level 2, Attack -1 x2, Health -1 x4",
+   "stats": "8/24 -> 6/20",
+   "pct": "124.5 -> 98.7",
+   "fits": true
+  },
+  {
+   "id": "warhorse-charger",
+   "what": "Attack -1, Health -1",
+   "stats": "4/18 -> 3/17",
+   "pct": "113.6 -> 99.2",
+   "fits": true
+  },
+  {
+   "id": "lucky-hopper",
+   "what": "Health -1 x2",
+   "stats": "1/14 -> 1/12",
+   "pct": "110.6 -> 99.3",
+   "fits": true
+  },
+  {
+   "id": "weathervane-swift",
+   "what": "fieldBreaker 2 -> 1, Health -1 x3",
+   "stats": "3/17 -> 3/14",
+   "pct": "109.1 -> 96.5",
+   "fits": true
+  },
+  {
+   "id": "land-tiller",
+   "what": "Health -1 x3",
+   "stats": "1/6 -> 1/3",
+   "pct": "122.1 -> 98.9",
+   "fits": true
+  },
+  {
+   "id": "marching-elephant",
+   "what": "overwhelm to Level 2",
+   "stats": "2/26 -> 2/26",
+   "pct": "100.2 -> 99.3",
+   "fits": true
+  },
+  {
+   "id": "border-collie",
+   "what": "Health -1 x2",
+   "stats": "3/14 -> 3/12",
+   "pct": "105.8 -> 96.6",
+   "fits": true
+  },
+  {
+   "id": "pika-hoarder",
+   "what": "foraging to Level 2, Attack -1",
+   "stats": "2/5 -> 1/5",
+   "pct": "123.1 -> 91",
+   "fits": true
+  },
+  {
+   "id": "fire-hawk",
+   "what": "slashBurn 3 -> 2, slashBurn 2 -> 1",
+   "stats": "4/17 -> 4/17",
+   "pct": "100.9 -> 99.4",
+   "fits": true
+  },
+  {
+   "id": "antlion-pit",
+   "what": "trap 5 -> 4, trap 4 -> 3",
+   "stats": "3/13 -> 3/13",
+   "pct": "103.8 -> 97.9",
+   "fits": true
+  },
+  {
+   "id": "horned-lizard",
+   "what": "snipe to Level 2, Health -1",
+   "stats": "5/6 -> 5/5",
+   "pct": "104.8 -> 96.5",
+   "fits": true
+  },
+  {
+   "id": "hedgehog-herbalist",
+   "what": "Health -1 x2",
+   "stats": "3/12 -> 3/10",
+   "pct": "105.2 -> 96.8",
+   "fits": true
+  },
+  {
+   "id": "ladybird-guard",
+   "what": "guardian to Level 2, Health -1",
+   "stats": "1/9 -> 1/8",
+   "pct": "102.3 -> 95.5",
+   "fits": true
+  },
+  {
+   "id": "slow-worm",
+   "what": "Health -1",
+   "stats": "3/8 -> 3/7",
+   "pct": "101.7 -> 95.7",
+   "fits": true
+  },
+  {
+   "id": "puffin-diver",
+   "what": "guardian to Level 2, Health -1",
+   "stats": "3/10 -> 3/9",
+   "pct": "101.5 -> 96.4",
+   "fits": true
+  },
+  {
+   "id": "truffle-piglet",
+   "what": "foraging to Level 2",
+   "stats": "2/8 -> 2/8",
+   "pct": "105 -> 97.1",
+   "fits": true
+  },
+  {
+   "id": "great-skua",
+   "what": "Health -1",
+   "stats": "2/11 -> 2/10",
+   "pct": "103.6 -> 97.6",
+   "fits": true
+  },
+  {
+   "id": "dune-packrat",
+   "what": "delivery 2 -> 1",
+   "stats": "2/11 -> 2/11",
+   "pct": "100.1 -> 92.3",
+   "fits": true
+  },
+  {
+   "id": "gnawed-matriarch",
+   "what": "pack 2 -> 1, packLeader to Level 2, Health -1",
+   "stats": "4/14 -> 4/13",
+   "pct": "109.7 -> 99.1",
+   "fits": true
+  },
+  {
+   "id": "gale-swift",
+   "what": "Health -1 x2",
+   "stats": "2/5 -> 2/3",
+   "pct": "119.9 -> 98.4",
+   "fits": true
+  },
+  {
+   "id": "glow-worm",
+   "what": "illuminate to Level 2",
+   "stats": "2/11 -> 2/11",
+   "pct": "102.3 -> 97.9",
+   "fits": true
+  },
+  {
+   "id": "bar-headed-goose-leader",
+   "what": "Health -1 x2",
+   "stats": "2/15 -> 2/13",
+   "pct": "108.7 -> 100",
+   "fits": true
+  },
+  {
+   "id": "opossum-faker",
+   "what": "Health -1 x5",
+   "stats": "2/18 -> 2/13",
+   "pct": "122.2 -> 98.7",
+   "fits": true
+  },
+  {
+   "id": "spitfire-sawfly-grubs",
+   "what": "thorns 3 -> 2, thorns 2 -> 1, guardian to Level 2, Health -1 x5",
+   "stats": "1/20 -> 1/15",
+   "pct": "139.3 -> 99.8",
+   "fits": true
+  },
+  {
+   "id": "buck-brawler",
+   "what": "Attack -1",
+   "stats": "5/15 -> 4/15",
+   "pct": "108.8 -> 98.1",
+   "fits": true
+  },
+  {
+   "id": "stable-colt",
+   "what": "Health -1",
+   "stats": "2/8 -> 2/7",
+   "pct": "100.1 -> 93.1",
+   "fits": true
+  },
+  {
+   "id": "man-o-war",
+   "what": "poison to Level 2",
+   "stats": "3/13 -> 3/13",
+   "pct": "101.3 -> 91.5",
+   "fits": true
+  },
+  {
+   "id": "cormorant",
+   "what": "pierce to Level 2, Health -1",
+   "stats": "2/6 -> 2/5",
+   "pct": "101.6 -> 93.1",
+   "fits": true
+  },
+  {
+   "id": "garden-tiger-moth",
+   "what": "illuminate to Level 2",
+   "stats": "1/5 -> 1/5",
+   "pct": "101.9 -> 96.4",
+   "fits": true
+  },
+  {
+   "id": "tallgrass-serval",
+   "what": "pounce 2 -> 1",
+   "stats": "3/9 -> 3/9",
+   "pct": "100.4 -> 94.2",
+   "fits": true
+  },
+  {
+   "id": "badger-berserker",
+   "what": "Health -1",
+   "stats": "4/15 -> 4/14",
+   "pct": "101.3 -> 97.7",
+   "fits": true
+  },
+  {
+   "id": "firefly-swarm",
+   "what": "illuminate to Level 2",
+   "stats": "4/7 -> 4/7",
+   "pct": "100.9 -> 98",
+   "fits": true
+  }
+ ],
+ "levels": [
+  "thorn-shrike"
+ ]
+}

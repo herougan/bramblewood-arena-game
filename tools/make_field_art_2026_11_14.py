@@ -7,7 +7,7 @@ Wild Rage, Snow Veil, Sand Veil, Restless Dead, Ember-born, Siege Train, Venom G
 tools/make_field_art_2026_11_05.py (Pillow + numpy, no art credits, no downloads): 128 px painted, shown at 256 px, banded dithered
 skies, outlined shapes, 64 colours. Deterministic; re-run any time.
 
-    python3 tools/make_field_art_2026_11_14.py              -> all fifteen scenes in art/fields/ + docs/art/art13-fields-contact.webp
+    python3 tools/make_field_art_2026_11_14.py              -> all fifteen scenes in art/fields/ + docs/art/art13-fields-contact.png
     python3 tools/make_field_art_2026_11_14.py windfall     -> just that one
 
 Never replaces an existing scene: a name whose art/fields file already exists is skipped unless --force.
