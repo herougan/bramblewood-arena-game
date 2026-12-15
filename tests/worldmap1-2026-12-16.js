@@ -23,13 +23,13 @@ async function browser(){
       const r = await pg.evaluate(async ()=>{
         localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; const mains = mainConquestMaps();
         switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = mains[21].id; conquestWorldView = true; renderPlay(); await new Promise(r=> setTimeout(r, 600));
-        const m = document.getElementById('conquestMain'); m.querySelectorAll('[data-lazy]').forEach(c=> c.scrollIntoView());
+        const m = document.getElementById('conquestMain'); m.querySelector('.world-stop[data-stop="21"]').scrollIntoView({block:'center'});
         await new Promise(r=> setTimeout(r, 800));
         const stops = [...m.querySelectorAll('.world-stop[data-stop]')], ys = stops.map(s=> parseFloat(s.style.top)), gaps = ys.slice(1).map((y, i)=> y - ys[i]);
         const med = gaps.slice().sort((a, b)=> a - b)[gaps.length >> 1];
-        const card = m.querySelector('.world-stop[data-stop="3"] .world-card');
+        const card = m.querySelector('.world-stop[data-stop="21"] .world-card');
         const out = {plot: !!m.querySelector('.wc-mini, .wc-dot'), num: !!m.querySelector('.world-stop[data-stop="3"] .wd-num'), t1: m.querySelector('.world-stop[data-stop="5"]').classList.contains('tier-1'), t2: m.querySelector('.world-stop[data-stop="22"]').classList.contains('tier-2'),
-          bands: m.querySelectorAll('.world-band').length, gap2021: gaps[20], med, cardNum: card && /3/.test((card.querySelector('.wc-num') || {}).textContent || ''), paths: m.querySelectorAll('.world-trail path').length};
+          bands: m.querySelectorAll('.world-band').length, gap2021: gaps[20], med, cardNum: card && /21/.test((card.querySelector('.wc-num') || {}).textContent || ''), paths: m.querySelectorAll('.world-trail path').length};
         m.querySelector('.world-stop[data-stop="21"] [data-world-map]').click(); await new Promise(r=> setTimeout(r, 2500));
         const here = document.querySelector('.world-edge-here'); out.here = here ? here.textContent : null; out.hereTier = here ? here.classList.contains('tier-2') : null;
         out.edges = [...document.querySelectorAll('.world-edge .we-n')].map(e=> e.textContent);
