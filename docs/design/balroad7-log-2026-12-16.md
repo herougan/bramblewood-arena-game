@@ -74,3 +74,9 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   verify ran before the restart (balroad7-vf4a / -vf4b): 2-4 Harvest Mice Skylark x4 -> Springtail Hopper x4 (its first-clear pack card,
   SKIRMISH_FIRST_PACK_CARDS), Cottontail -> Meadow Rabbit: 81 -> 79 / 82 -> 77 (3.5 closer; no longer beyond 20): kept. First-clear check
   redone with the 138-entry table too: no fight lost its card since price6-3. Applied (11 fights), rebuilt; road balroad7-2 next.
+- 02:50 road balroad7-2 (GitHub 49617749263, 200 games, 9100, at 83b0c70db): main 132 in band / 132 within 10 / 0 beyond 20 (balroad6-1:
+  127 / 129 / 1), side 8 / 9 / 2 (8 / 9 / 5). The 11 fights = their trials; nothing else moved. Stop: no round 4. Every fight still out
+  sits 5+ points off its band at its best measured two-step deck on the tune seeds (2-4 77, 6-2 95, 8-A-3 83, 1-2 95.5, 2-2 96.5), and the
+  one-step neighbourhood is flat for 1-1 / 8-A-1 (100), 8-A-4, 11-4 (in band on 5100 / 7300, out on 9100), 4-1 / 17-8 (every list step harder).
+  Side 11+ is out of the allowed levers' reach (side 8: the list's strongest decks at 2x Shield; 3-A-4 / 3-A-5: BALROAD5-3's Health call).
+- 02:50 unit_themes.js regenerated canonical/unit-themes.json; the named test set (work/balroad7/tests.regex: BALROAD6's 30 + unit-themes) running.
