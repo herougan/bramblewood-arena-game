@@ -280,6 +280,20 @@
    "updated": "2026-12-16T06:57:04",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CONQ1",
+   "kind": "ui",
+   "branch": "conq1",
+   "worktree": "/home/claude/wt-conq",
+   "agent": "ae8dafe2a9b27194a",
+   "brief": "/home/claude/briefs/conq1.md",
+   "log": "/home/claude/wt-conq/docs/design/conq1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T06:57:54",
+   "updated": "2026-12-16T06:57:54",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
