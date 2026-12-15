@@ -34,3 +34,13 @@ before Map 10-11) to its list, rebuilding the decks with skirmish_pass, measured
 - 04:47 stage 2 partial (5100): from the FS decks, one cave card at 1 copy closes more: 8-A-1 (+ FS) + Glowworm Cluster 92 (Cave Cricket
   93.5, Pseudoscorpion 94.5); 8-A-4 (+ FS) FS 4 -> 3 + Pseudoscorpion 58.5, Fungus Gnat 3 -> 2 + Pseudoscorpion / Glowworm 61. FS fits 4 of
   the 5 fights (skir1 reuse limit), so one fight goes without it: the rest of s2 (multi-card cave decks without FS) decides which.
+- 04:51 resumed after a session restart: the s2 scan (pid 18515) is still running (trial 32 of 51 dispatched); left to finish.
+- 05:12 stage 2 (5100, balroad8-s2.jsonl): 8-A-1 needs FS (without it every deck 98.5-100; with it + Glowworm Cluster 92, + Cave Cricket
+  93.5). 8-A-4 goes without FS: Puffball 2 -> 1 + Pseudoscorpion x1 67 -> 60.5. Verify (work/balroad8/combo.js: the five decks together
+  pass skir1 incl. the reuse limit, K14, caps, size; SKSPREAD2 has no rule for mz): set A = 8-A-1 FS + Glowworm, 8-A-2 Leopard Slug -> FS,
+  8-A-3 Bombardier -> FS, 8-A-4 Puffball -1 + Pseudoscorpion, 8-A-5 Plague Gnat -> FS; set B = 8-A-1 FS + Cave Cricket, 8-A-2 Shrew -> FS,
+  8-A-3 Hawthorn -> FS, 8-A-4 A + Glowworm (Fungus Gnat -1), 8-A-5 Fungus Gnat -> FS; on 9100 (vA) and 7300 (vB), 200 games.
+- 05:35 verify (200 games; balroad8-vA.jsonl 9100 against balroad7-3, balroad8-vB.jsonl 7300 with its own base): set A 8-A-1 100 -> 96.5 IN /
+  100 -> 96 IN; 8-A-2 88 -> 82 / 88 -> 81 (out, 6-7 closer); 8-A-3 89 -> 66 IN / 90.5 -> 71 IN; 8-A-4 71 -> 70 / 70 -> 68 IN (5100 67 -> 60.5);
+  8-A-5 66.5 -> 46 IN / 65.5 -> 53. Set B weaker everywhere (98 / 85 / 67 / 73 / 51 on 9100). Set A: side 8 + 3 in band on 9100.
+- 05:40 stage 3 (5100, balroad8-s3.jsonl): from set A, one cave card more (1 copy) on 8-A-2 (16 decks), 8-A-4 (28), 8-A-5 (21).
