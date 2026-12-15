@@ -22,3 +22,6 @@ from (values
 where d.id = v.id and d.name = v.name and d.character_id = 'castle';
 -- expect: UPDATE 10
 commit;
+-- APPLIED 2026-12-15 15:03 SGT (07:03 UTC) after the owner's "Apply it." (15:03): the rows were re-read first (all 'castle', unchanged
+-- since 00:39 UTC); the update ran without begin / commit (one statement) and returned 10 rows: hidden-nest x3, logjam x3,
+-- trojan-horse x4, updated_at 07:03:41 UTC.
