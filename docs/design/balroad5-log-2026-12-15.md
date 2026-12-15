@@ -25,3 +25,14 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
 - 18:50 curve round 1 (all levers, smallest first: swaps, then Shield, then Health; keep leaders / first / size, pool, distinct; 50 games,
   seeds 7300) on 21 fights: the 11 Maps 5-7 fights out after the refresh + the brief's 10. Before file balroad5-b1 (price6-3 with Maps 5-7 from
   balroad5-l1). Fixes docs/balance/balroad5-fixes1.jsonl. Runner /home/claude/work/balroad5/curve_chain.sh (chunks of 4; resumable).
+- 18:48 curve round 1 done (6 min). Shield moves: the curve's own ladder (swaps, Shield, Health); Shield capped by --shieldcap=4
+  (max(40, 4x the rule): the cap road round 2 used) where the free search went past it (8-A-5 133 -> 114, 10-2 47 -> 35, 10-4 52 -> 36 + a
+  swap; docs/balance/balroad5-fixes1b.jsonl). Verified on the road seeds (9100, 200 games, tag balroad5-v1): 18 of 20 closed 2+ and kept
+  (docs/balance/balroad5-fixes1-kept.jsonl, applied with dated notes); dropped 6-2 Toad Hollow (99.5 -> 98) and 6-5 Gator Slide (88.5 -> 87.5).
+  Main fights among them in band 0 -> 15. Kept: 2-5 Old Hare 56 -> 46.5 (Shield 17), 5-3 Rockfall 89.5 -> 74 (swap), 5-6 Avalanche Pass
+  72.5 -> 61.5 (swap), 6-1 Leech Pools 99.5 -> 93 (Shield 39), 6-3 Cypress Roots 81.5 -> 67.5 (Shield 28), 6-4 Snapping Reeds 94.5 -> 76
+  (swap + Shield 38), 7-4 Root Snare 66 -> 69.5 (swap), 7-5 Venomlord's Coil 56 -> 65.5 (swap), 7-8 Alligator King 56 -> 32.5 (swap),
+  10-2 Quill Path 96 -> 89 (Shield 35), 10-4 Thornvine Arch 88.5 -> 74.5 (swap + Shield 36), 10-6 Rodent Court 87.5 -> 53.5 (3 swaps +
+  Shield 49), 10-7 Briar Queen 82 -> 43.5 (Shield 17 -> 115), 14-5 Drowned Colossus 72.5 -> 32.5 (Shield 3 -> 25, under its rule 28),
+  17-7 Cheetah Matriarch 37.5 -> 62.5 (hqHp 10 -> 6), side 3-A-4 Grotto Keeper 16.5 -> 46.5 (hqHp 6), 3-A-5 Bubble Beast 34 -> 61 (Shield 0,
+  hqHp 18), 8-A-5 Mycelium Mind 80 -> 53.5 (Shield 114). tools/skirmish_pass.js apply: a Shield / Health fix writes its note too.

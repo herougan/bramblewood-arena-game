@@ -708,6 +708,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     if(x.enemyLevel != null){ try{ NL.guard(x, 'apply'); }catch(e){ console.log(e.message); continue; } } // 2026-12-04 (ROAD53): a fix may clear a level, never set one
     if(x.enemyLevel !== undefined){ line = line.replace(/enemyLevel:[\d.]+, ?/, ''); if(x.enemyLevel != null) line = line.replace(/kind:/, `enemyLevel:${x.enemyLevel}, kind:`);
       if(!x.deck && x.note) line = line.replace(/(deck:\{[^}]*\})/, (d)=> `${d} /* ${x.note.replace(/\*\//g, '')} */`); }
+    else if(!x.deck && x.note) line = line.replace(/(deck:\{[^}]*\})/, (d)=> `${d} /* ${x.note.replace(/\*\//g, '')} */`); // 2026-12-15 (BALROAD5): a Shield / Health fix carries its note too
     if(x.hqHp != null) line = /hqHp:\d+/.test(line) ? line.replace(/hqHp:\d+/, 'hqHp:' + x.hqHp) : line.replace(/deck:/, `hqHp:${x.hqHp}, deck:`);
     if(x.shieldOverride != null) line = /shieldOverride:\d+/.test(line) ? line.replace(/shieldOverride:\d+/, 'shieldOverride:' + x.shieldOverride) : line.replace(/deck:/, `shieldOverride:${x.shieldOverride}, deck:`);
     s = s.replace(mm[1], line); n++;
