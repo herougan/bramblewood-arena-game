@@ -86,3 +86,12 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
 - 20:23 resumed after a server restart (20:19). Named tests (tests3.log, the set + skspread2): 53 passed, 17 failed, 3 cached; the same
   17 as the base, the same checks but level-curve check 3's under-60% list now shorter (17-1 4 of 14, was 2; 17-3 gone). skspread2 322/322.
   Smoke: 3 passed, 0 failed, 4 cached. DONE.
+- 20:55 review fixes (coordinator): 17-3's stacked "(BALROAD5, coordinator)" Health comment dropped (the deck note says it);
+  skirmish_pass apply: one plain note line after the enemyLevel block; --refresh comment on one line. 17-3's African Elephant brings
+  Overwhelm (17-3 shows Siege + Overwhelm, 17-4 loses Overwhelm's debut): every whole swap from 17-3's own list without Overwhelm plays 48-64
+  on seeds 7300 (from 64; /home/claude/work/balroad5/try173.js, skir1-legal ones), none near the 72-88 band: the Elephant stays, said in the
+  fight's note and BALROAD5-2 (answer trimmed to 98 words). Also: round 3's 10-3 Warren Run swap (Clover Butterfly x1 -> Land Tiller x1)
+  takes Map 10's first Paralysis Powder out of 10-3; it now first shows in the boss fight 10-7 (Clover Butterfly x4). No deck changed here.
+- 20:59 tests for the tool / fight (bal27, card-pool, content11, content2, en8, lab1, pale-desert, pref, winrate-panel, skspread2,
+  skir1, level-curve; tests4.log): 5 passed, 7 failed; the 7 fail on base fbbcb87cf too, same checks (en8 / content2 diffed in full).
+  skspread2 322/322. Smoke below. No GitHub road (no deck changed). DONE.

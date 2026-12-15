@@ -62,8 +62,7 @@ const ONLY = opt('only', '').split(',').filter(Boolean);
 const LO = 0.12, HI = 0.92; // the pass's band: not always losable, not auto-winnable
 const KEEP_CURRENT = argv.includes('--keep'); // decks: the map's current deck is a candidate (2026-10-19, package CB)
 const REPAIR = argv.includes('--repair'); // decks: swap only the cards not held there (2026-12-14, BALROAD3)
-// 2026-12-15 (BALROAD5): --refresh=a,b (with --repair) re-picks those cards' slots too, as if stale (a re-fit card, e.g. PRICE6's Lucky Hopper
-// 2/9 -> 2/6, may no longer be the best owned card there; it stays a candidate); --repair-games=N plays N games a fight per candidate (24)
+// 2026-12-15 (BALROAD5): --refresh=a,b (with --repair) re-picks those cards' slots as if stale, the card a candidate; --repair-games=N games a fight (24)
 const REFRESH = new Set((opt('refresh', '') || '').split(',').filter(Boolean)), REPAIR_GAMES = +opt('repair-games', 24);
 const TUNE_SEED = +opt('seed', 7300);
 // tune's trials play other seeds than measure's (9100), so a fix isn't fitted to the seeds it is reported on
@@ -706,9 +705,8 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     const was = (line.match(/deck:(\{[^}]*\})/) || [])[1];
     if(x.deck) line = line.replace(/deck:\{[^}]*\}/, ()=> 'deck:' + JSON.stringify(x.deck) + (x.note ? ` /* ${x.note.replace(/\*\//g, '')}${was ? '; deck (was ' + was + ')' : ''} */` : ''));
     if(x.enemyLevel != null){ try{ NL.guard(x, 'apply'); }catch(e){ console.log(e.message); continue; } } // 2026-12-04 (ROAD53): a fix may clear a level, never set one
-    if(x.enemyLevel !== undefined){ line = line.replace(/enemyLevel:[\d.]+, ?/, ''); if(x.enemyLevel != null) line = line.replace(/kind:/, `enemyLevel:${x.enemyLevel}, kind:`);
-      if(!x.deck && x.note) line = line.replace(/(deck:\{[^}]*\})/, (d)=> `${d} /* ${x.note.replace(/\*\//g, '')} */`); }
-    else if(!x.deck && x.note) line = line.replace(/(deck:\{[^}]*\})/, (d)=> `${d} /* ${x.note.replace(/\*\//g, '')} */`); // 2026-12-15 (BALROAD5): a Shield / Health fix carries its note too
+    if(x.enemyLevel !== undefined){ line = line.replace(/enemyLevel:[\d.]+, ?/, ''); if(x.enemyLevel != null) line = line.replace(/kind:/, `enemyLevel:${x.enemyLevel}, kind:`); }
+    if(!x.deck && x.note) line = line.replace(/(deck:\{[^}]*\})/, (d)=> `${d} /* ${x.note.replace(/\*\//g, '')} */`); // 2026-12-15 (BALROAD5): a level, Shield or Health fix carries its note too
     if(x.hqHp != null) line = /hqHp:\d+/.test(line) ? line.replace(/hqHp:\d+/, 'hqHp:' + x.hqHp) : line.replace(/deck:/, `hqHp:${x.hqHp}, deck:`);
     if(x.shieldOverride != null) line = /shieldOverride:\d+/.test(line) ? line.replace(/shieldOverride:\d+/, 'shieldOverride:' + x.shieldOverride) : line.replace(/deck:/, `shieldOverride:${x.shieldOverride}, deck:`);
     s = s.replace(mm[1], line); n++;
