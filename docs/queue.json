@@ -249,9 +249,9 @@
    "log": "/home/claude/wt-net/docs/design/testnet1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T06:10:25",
-   "updated": "2026-12-16T07:01:09",
+   "updated": "2026-12-16T07:05:34",
    "last_log_line": "- Resumed after restart: mobfix1 e2e 49/49 (locked.sh). ui_smoke: 2 FAILs (pack deal) identical before this change; before: 20 requests to the project host, after: 0.",
-   "review": "FIX_FIRST"
+   "review": "SHIP"
   },
   {
    "id": "FLY1",
