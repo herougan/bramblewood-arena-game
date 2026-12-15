@@ -43,3 +43,4 @@ Brief: /home/claude/briefs/cpulumber1.md. Worktree /home/claude/wt-cpu, branch c
 - 06:25 Full unit tier still running (started 05:31, shared machine).
 - 06:58 Full unit tier still running (now on browser tests under the ui lock); base list for comparison: CI run 49611874859, 70 failing tests (/home/claude/cpulumber1/base-ci-failures.txt).
 - 07:32 The local full unit tier was killed at its time limit (no results). Per the coordinator: full suite on GitHub (tests.yml), compared with base CI run 49611874859; locally only smoke and the affected tests.
+- 07:40 Local: smoke 0 failed (re-run: 7 cached); affected set 5 passed, 2 failed (eng14 51/53, lead 731/745: both on the base CI list), 2 cached. GitHub full suite: tests.yml run 49674644692. Restored two tracked BALROAD6 measure files I had removed by mistake (never committed); reverted a test-regenerated decisions.md.
