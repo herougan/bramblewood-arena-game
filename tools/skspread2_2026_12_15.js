@@ -17,6 +17,9 @@ const S3EXTRA = id => { try { return ((JSON.parse(fs.readFileSync(path.join(ROOT
 const WHY = {}, DBG = { n: 0, m: 0 };
 const srt = d => JSON.stringify(Object.fromEntries(Object.keys(d).sort().map(k => [k, d[k]])));
 
+// 2026-12-15 (road check): Map 9's Cave Flitter (Sap + Sonar, one card) stays in 8-3, where the two skills debut together: the fight's win rate 89.9 -> 99.2 without it,
+// and no legal swap brings it back (the cap-1 plan separates them with the Echo Screecher)
+const FORCE = { m4: { illuminate: 0, sap: 2, sonar: 2 } };
 function planMap(o, kit, mapObj, cap, slack, firstN) {
   const P = o.premieres, shownSk = new Set(o.premieres.filter(f => o.debut[f])), keys = o.fights.map(f => f[0]); // a premiere no fight shows yet (Draw, Brood ...) still holds its cards back
   const nodes = keys.map(k => mapObj.nodes.find(n => n.key === k)), F = nodes.map(n => L.fight(mapObj, n));
@@ -35,6 +38,7 @@ function planMap(o, kit, mapObj, cap, slack, firstN) {
   }
   const why = m => { WHY[m] = (WHY[m] || 0) + 1; };
   for (const firstSet of subsets(orderP.filter(i => shownSk.has(P[i])), firstN)) for (const as of (process.env.SKS_FIRST && !firstSet.some(i => P[i] === process.env.SKS_FIRST) ? [] : assigns(firstSet))) {
+    if (FORCE[mapObj.id] && !Object.entries(FORCE[mapObj.id]).every(([k, i]) => as[P.indexOf(k)] === i)) continue;
     if (process.env.SKS_AS && !process.env.SKS_AS.split(',').every(e => as[P.indexOf(e.split(':')[0])] === +e.split(':')[1])) continue;
     const cum = []; const seen = new Set(); keys.forEach((k, i) => { P.forEach((f, j) => { if (as[j] === i) seen.add(f); }); cum.push(new Set(seen)); });
     let ok = true; const decks = [], shows = [], uc = {};
@@ -90,7 +94,7 @@ function run() {
     const good = P.length === 0 || (counts[0] === 1 && counts.slice(1).every(c => c <= cap));
     if (good) { res.push({ map: o.map, id: o.id, status: 'ok', counts }); return; }
     const cap0 = P.length > keys.length - 1 ? 2 : 1; let pl = null, slack = 0;
-    for (const fn of [1, 0, 2, 3, 4, 5]) { if (fn > P.length) break; for (const [c, sl] of [[cap0, 0], [cap0, 1], [cap0, 2], [2, 0], [2, 1], [2, 2]]) { if (process.env.SKS_CAP && +process.env.SKS_CAP !== c) continue; if (c === cap0 && cap0 === 2 && false) continue; const q = planMap(o, kit, mapObj, c, sl, fn); if (q) { q.cap = c; q.slack = sl; q.total = q.cost + 4 * sl + (c > cap0 ? 8 : 0); if (!pl || q.total < pl.total) pl = q; } } if (pl) break; } // the cheapest over the usage slack (4 a fight over the line) and a second skill in a fight (8)
+    for (const fn of [1, 0, 2, 3, 4, 5]) { if (fn > P.length) break; for (const [c, sl] of [[cap0, 0], [cap0, 1], [cap0, 2], [2, 0], [2, 1], [2, 2]]) { if (process.env.SKS_CAP && +process.env.SKS_CAP !== c) continue; if (c === cap0 && cap0 === 2 && false) continue; if (FORCE[mapObj.id] && c !== 2) continue; const q = planMap(o, kit, mapObj, c, sl, fn); if (q) { q.cap = c; q.slack = sl; q.total = q.cost + 4 * sl + (c > cap0 ? 8 : 0); if (!pl || q.total < pl.total) pl = q; } } if (pl) break; } // the cheapest over the usage slack (4 a fight over the line) and a second skill in a fight (8)
     if (pl && pl.cost < 0.5) pl.slack = 0;
     res.push({ map: o.map, id: o.id, status: pl ? 'plan' : 'none', counts, P, plan: pl, why: Object.entries(WHY).sort((a, b) => b[1] - a[1]).slice(0, +(process.env.SKS_N || 4)) }); Object.keys(WHY).forEach(k => delete WHY[k]);
   });

@@ -177,50 +177,6 @@
    "cave-cricket"
   ]
  },
- "8-3": {
-  "map": 9,
-  "was": {
-   "gallery-orb-weaver": 4,
-   "corpse-flower-beetle": 1,
-   "cave-olm": 3,
-   "cinder-gecko": 3,
-   "stalactite-golem": 2,
-   "cave-flitter": 1
-  },
-  "now": {
-   "gallery-orb-weaver": 4,
-   "corpse-flower-beetle": 1,
-   "cave-olm": 3,
-   "cinder-gecko": 3,
-   "stalactite-golem": 2,
-   "cave-cricket": 1
-  },
-  "showcase": [
-   "gallery-orb-weaver",
-   "gallery-orb-weaver"
-  ]
- },
- "8-4": {
-  "map": 9,
-  "was": {
-   "cave-flitter": 1,
-   "hawthorn-shieldbug": 1,
-   "stalactite-golem": 4,
-   "gallery-orb-weaver": 4,
-   "ghost-crayfish": 2
-  },
-  "now": {
-   "hawthorn-shieldbug": 1,
-   "stalactite-golem": 4,
-   "gallery-orb-weaver": 4,
-   "ghost-crayfish": 2,
-   "echo-screecher": 1
-  },
-  "showcase": [
-   "cave-flitter",
-   "hawthorn-shieldbug"
-  ]
- },
  "12-1": {
   "map": 10,
   "was": {

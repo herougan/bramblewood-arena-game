@@ -3715,7 +3715,7 @@
      "leaders": [
       "echo-screecher"
      ],
-     "show": "hawthorn-shieldbug",
+     "show": "cave-flitter",
      "deck": {
       "cave-flitter": 3,
       "cave-olm": 3,
@@ -3724,8 +3724,7 @@
       "hawthorn-shieldbug": 1,
       "cinder-gecko": 1
      },
-     "mech": "Keen Sense (echolocation), Purblind moles",
-     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was cave-flitter)"
+     "mech": "Keen Sense (echolocation), Purblind moles"
     },
     "8-5": {
      "theme": "the blind things of the sulfur path",
