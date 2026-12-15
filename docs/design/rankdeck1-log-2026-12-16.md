@@ -5,3 +5,4 @@
 - step 2 done: validateDeck live flag + count/hasOwn hardening; app liveDeckErrors/liveRefuse + check in startLiveRankedMatch; text toast.rankdeck1-refused in 12 packs
 - incident: a git stash push/pop for a red-on-base run popped another worktree's stash@{0} (my files were committed, so push saved nothing); reset --hard to c83c8258b, stash list left intact. Base runs now use git show / git checkout HEAD.
 - step 3 done: tests/rankdeck1-2026-12-16.js 60/60 (red on base), in run-all.sh
+- step 4 done: CHANGELOG entry
