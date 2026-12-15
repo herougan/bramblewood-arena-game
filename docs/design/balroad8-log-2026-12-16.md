@@ -44,3 +44,15 @@ before Map 10-11) to its list, rebuilding the decks with skirmish_pass, measured
   100 -> 96 IN; 8-A-2 88 -> 82 / 88 -> 81 (out, 6-7 closer); 8-A-3 89 -> 66 IN / 90.5 -> 71 IN; 8-A-4 71 -> 70 / 70 -> 68 IN (5100 67 -> 60.5);
   8-A-5 66.5 -> 46 IN / 65.5 -> 53. Set B weaker everywhere (98 / 85 / 67 / 73 / 51 on 9100). Set A: side 8 + 3 in band on 9100.
 - 05:40 stage 3 (5100, balroad8-s3.jsonl): from set A, one cave card more (1 copy) on 8-A-2 (16 decks), 8-A-4 (28), 8-A-5 (21).
+- 06:10 stage 3 (5100, balroad8-s3.jsonl; set A there: 8-A-2 75.5, 8-A-4 60.5, 8-A-5 45): 8-A-2 no step gains (best 75 Cave Cricket for a
+  Bombardier); 8-A-4 Fungus Gnat -1 + Cave Olm 57, Puffball -> Cave Olm 59; 8-A-5 Fungus Gnat -1 + Pseudoscorpion 42. Verify 2 on 9100 (vC)
+  / 7300 (vD): set C = A + 8-A-2 Bombardier -1 + Cave Cricket, 8-A-4 Fungus Gnat -1 + Cave Olm, 8-A-5 Fungus Gnat -1 + Pseudoscorpion; set D =
+  A + 8-A-2 Bombardier -1 + Glowworm, 8-A-4 Puffball -> Cave Olm, 8-A-5 FS -1 + Pseudoscorpion.
+- 06:30 verify 2 (balroad8-vC 9100 / -vD 7300; gap to target): 8-A-2 set C (Bombardier 2 -> 1 + Cave Cricket) 82 -> 78.5 / 81 -> 77.5
+  (5100 75.5 -> 75: fresh 7300 + 5100 2.0 closer): kept; D (Glowworm) 78 / 81.5 / 75.5: no. 8-A-4 C (Cave Olm) 70 / 66.5 / 57, D 68.5 /
+  68.5 / 59: neither 2+ closer than A (70 / 68 / 60.5): A kept. 8-A-5 D (FS 4 -> 3 + Pseudoscorpion) 42 / 35 / 42 (A 46 / 53 / 45): kept.
+- 06:35 applied: canonical/map-pools.json mz + Fire Salamander, Pseudoscorpion, Glowworm Cluster, Cave Cricket (tools/consist1/apply_2026_12_13.js
+  --stamp '2026-12-16 (BALROAD8)', plan work/balroad8/plan-lists.json; 4 dated _changes lines; first maps unchanged: mu 8 / m4 9); decks
+  docs/balance/balroad8-fixes.jsonl through skirmish_pass apply (dated note each); five decks together pass skir1 (reuse limit), K14, caps
+  (work/balroad8/combo.js). Rebuilt; unit-themes regenerated (up to date on base; changes = these decks: fights per map, glowworm /
+  plague gnat stage, one more Dire proposal, Dire Amber Cicada). Road balroad8-1 next (GitHub, 200 games, 9100).
