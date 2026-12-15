@@ -6608,11 +6608,20 @@
   .world-card:empty{background:rgba(14,18,22,.35);}
   .wc-name{font-weight:700; font-size:14px;}
   .wc-sub{font-size:12px; opacity:.85; margin-top:4px;}
-  .wc-mini{position:relative; height:46px; margin-top:6px; border-radius:6px; background:radial-gradient(ellipse at 30% 20%, var(--mt-a), var(--mt-b) 55%, var(--mt-c)); overflow:hidden;}
-  .wc-dot{position:absolute; width:6px; height:6px; border-radius:50%; background:#fff; opacity:.55; transform:translate(-50%,-50%);}
-  .wc-dot.done{background:#8fe08a; opacity:1;}
-  .wc-dot.k-boss, .wc-dot.k-finalboss{width:9px; height:9px; background:#ff8a7a;}
-  .wc-dot.k-boss.done, .wc-dot.k-finalboss.done{background:#8fe08a;}
+  /* 2026-12-16 (package WORLDMAP1): map numbers, Maps 0-20 vs 21+ tiers (calm blue from the --wait token), the band labels, the number on the side-nav chips */
+  .wc-num{font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; opacity:.8;}
+  .wd-num{position:absolute; right:-4px; bottom:-4px; min-width:22px; padding:1px 5px; border-radius:999px; background:rgba(14,18,22,.88); border:1.5px solid #e6c97a; color:#fff8e6; font-size:12px; font-weight:800; text-align:center; line-height:1.3; z-index:2;}
+  .world-stop.tier-2 .wd-num{border-color:var(--wait,#6fb3e0); color:#dff0ff;}
+  .world-stop.tier-2 .world-card{border-color:rgba(111,179,224,.45);} .world-stop.tier-2 .wc-num{color:var(--wait,#6fb3e0); opacity:1;}
+  .world-trail path.tier-2{stroke:rgba(150,200,235,.6);}
+  .world-band{position:absolute; left:0; right:0; z-index:1; pointer-events:none; text-align:center;}
+  .world-band span{display:inline-block; max-width:92%; padding:4px 12px; border-radius:999px; background:rgba(14,18,22,.72); border:1px solid rgba(230,201,122,.55); color:#fff8e6; font-size:12px; font-weight:800;}
+  .world-band.tier-2{text-align:right; padding-right:3%;} .world-band.tier-2 span{max-width:42%; border-color:var(--wait,#6fb3e0); color:#dff0ff;}
+  .world-edge .we-n{font-style:normal; font-size:13px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(14,18,22,.7); border:1px solid #e6c97a;}
+  .world-edge .we-n.tier-2{border-color:var(--wait,#6fb3e0);}
+  .world-edge-here{position:absolute; left:50%; bottom:6px; transform:translateX(-50%); z-index:7; display:flex; flex-direction:column; align-items:center; padding:3px 12px; border-radius:10px; background:rgba(14,18,22,.78); border:1.5px solid #e6c97a; color:#fff8e6; text-shadow:none; pointer-events:none; line-height:1.15;}
+  .world-edge-here b{font-size:14px; font-weight:800;} .world-edge-here span{font-size:10.5px; opacity:.85; white-space:nowrap;}
+  .world-edge-here.tier-2{border-color:var(--wait,#6fb3e0);}
   .wc-bar{height:4px; border-radius:2px; background:rgba(255,255,255,.18); margin-top:6px; overflow:hidden;}
   .wc-bar span{display:block; height:100%; background:#e9c46a;}
   .conquest-map-item.world-chip .cmi-ico{filter:drop-shadow(0 0 3px rgba(233,196,106,.6));}

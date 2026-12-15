@@ -5704,5 +5704,9 @@
  "Treetops: Pounce +2 damage, Swift and Speed 2 units Evasive, no Flying dodge, Bounty +1.": "Baumkronen: Ansprung +2 Schaden, flinke Einheiten und Einheiten mit Tempo 2 ausweichend, kein Flug-Ausweichen, Kopfgeld +1.",
  "Mud: Wait +{n} on coming in; no Speed 2, Swift or Pounce here (not flyers)": "Schlamm: Warten +{n} beim Betreten; hier kein Tempo 2, Flink oder Sprung (nicht für Flieger)",
  "Tailwind: Speed 2!": "Rückenwind: Tempo 2!",
- "caught the Tailwind: Speed 2 this round 🪁": "erwischte den Rückenwind: diese Runde Tempo 2 🪁"
+ "caught the Tailwind: Speed 2 this round 🪁": "erwischte den Rückenwind: diese Runde Tempo 2 🪁",
+ "The Bramblewood": "Der Brombeerwald",
+ "Beyond the Wood": "Jenseits des Waldes",
+ "Maps 0-20 · The Bramblewood": "Karten 0-20 · Der Brombeerwald",
+ "Maps 21-40 · Beyond the Wood": "Karten 21-40 · Jenseits des Waldes"
 }
