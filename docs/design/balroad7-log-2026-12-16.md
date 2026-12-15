@@ -70,3 +70,7 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   (balroad7-vf3a / -vf3b): kept 6-4 Snapping Reeds Raft Spider x3 -> Anhinga Spearbird x4, Nutria 2 -> 1 (+ Shield 12): 85 -> 78 IN /
   80.5 -> 80.5 (fresh 400 games 3.5 closer); 10-2 Quill Path Barkplate Beetle x4 -> Ladybird Guard x4, Cunning Vixen 2 -> 1, Robin 2 -> 3:
   92.5 -> 90 IN / 93 -> 91. Dropped: 2-4 (77-78 on 5100, verify next), 6-2 (95 keeping Raft Spider), 8-A-3 (83). Applied (fixes-kept, 10 fights).
+- 02:40 resumed after a server restart (log times before this line ran ahead of the clock; from here they are the machine's). The 2-4
+  verify ran before the restart (balroad7-vf4a / -vf4b): 2-4 Harvest Mice Skylark x4 -> Springtail Hopper x4 (its first-clear pack card,
+  SKIRMISH_FIRST_PACK_CARDS), Cottontail -> Meadow Rabbit: 81 -> 79 / 82 -> 77 (3.5 closer; no longer beyond 20): kept. First-clear check
+  redone with the 138-entry table too: no fight lost its card since price6-3. Applied (11 fights), rebuilt; road balroad7-2 next.
