@@ -243,7 +243,7 @@ function runOne(t) {
     const argv = [t.file, ...(t.extra ? t.extra.split(/\s+/) : [])];
     const locked = LOCK_UI && isBrowser(t);
     // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
-    const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js')).trim() } : process.env;
+    const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() } : process.env;
     const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', 'ui', t.cmd, ...argv], { cwd: ROOT, env, detached: true })
       : spawn(t.cmd, argv, { cwd: ROOT, env });
     let out = '';

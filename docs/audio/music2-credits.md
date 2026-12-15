@@ -14,4 +14,4 @@ Every piece is an arrangement of a public-domain composition (composer dead over
 
 Instruments (all synthesised): a string pad and a string section (a detuned pair of soft waves, lowpass under 2.7 kHz, vibrato easing in; MUSIC3, 2026-12-08: were saws), flute (sine and triangle with breath noise), oboe (a reed formant), clarinet, a soft horn, harp, lute and pizzicato plucks (filter sweeps), celesta (three decaying partials), a warm bass, and hand percussion (frame drum, timpani, shaker, a wooden tick), through a generated 2 s hall.
 
-Sampler: `docs/audio/music2-sampler.wav` (`node tools/audio/music2_sampler.js`).
+Sampler: `docs/audio/music2-sampler.opus` (`node tools/audio/music2_sampler.js`).

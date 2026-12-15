@@ -165,7 +165,7 @@ function fxvWorld(){
   ok(/^## 2026-12-08 \(package SFX4\)/m.test(cat), '5. a section in the effects catalogue (## 2026-12-08 (package SFX4)), found by its heading');
   const seq4 = smp.slice(smp.indexOf('const SEQ4'), smp.indexOf('];', smp.indexOf('const SEQ4')));
   CUES.forEach(([, cue])=> ok(seq4.includes('k.' + cue + '('), `5. the sampler's SFX4 set plays ${cue}`)); ok(/--sfx4/.test(smp), '5. the sampler takes --sfx4');
-  { const p = path.join(ROOT, 'docs/audio/sfx4-sampler.wav'), st = fs.existsSync(p) && fs.statSync(p); ok(st && st.size > 200000 && fs.readFileSync(p).slice(0, 4).toString() === 'RIFF', '5. docs/audio/sfx4-sampler.wav is rendered'); }
+  { const p = path.join(ROOT, 'docs/audio/sfx4-sampler.opus'), st = fs.existsSync(p) && fs.statSync(p); ok(st && st.size > 20000 && fs.readFileSync(p).slice(0, 4).toString() === 'OggS', '5. docs/audio/sfx4-sampler.opus is rendered') /* 2026-12-16 (SHRINK2): the tracked sampler is Opus (48 kbit/s); the tool still renders a WAV */; }
   { const doc = fs.existsSync(path.join(ROOT, 'docs/design/sfx4-2026-12-08.md')) ? rd('docs/design/sfx4-2026-12-08.md') : ''; ok(doc.length > 1500, '5. the audit doc');
     CUES.forEach(([s, cue])=> ok(doc.includes('`' + cue + '`'), `5. the audit doc names ${cue}`)); }
   const sec = fxv.slice(fxv.indexOf('// 15. SFX4'), fxv.indexOf('// fxBatchVfx\'s reduced-motion pass')), mine = app.split('\n').filter(l=> /package SFX4\)/.test(l)).join('\n');

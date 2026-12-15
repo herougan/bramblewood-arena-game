@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ANIM1 (2026-11-03): one verification sheet (larger tiles) of the hand-picked redo candidates -> docs/art/anim1-contact-candidates.png."""
+"""ANIM1 (2026-11-03): one verification sheet (larger tiles) of the hand-picked redo candidates -> docs/art/anim1-contact-candidates.webp."""
 import json, io, base64, os, sys
 from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

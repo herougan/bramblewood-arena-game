@@ -4,7 +4,7 @@ Owner (00:19, the overnight plan's last step): **"balance level to balance with 
 
 Until today the road's curve (90% → 60%, boss 30–49%, against each map's reference player) was held up by hand-set Shields: 96 fights had a `shieldOverride`, 47 of them over twice the rule, the biggest 33× (1-1: 33 against a rule of 1) and up to 252 (17-A-4). This package replaces them with level curves: the enemy's card level and your expected card level now rise in straight lines, the Shield follows the rule again, and every fight was retuned onto its band with deck moves first.
 
-The spreadsheet is `docs/level-curve-2026-10-19.xlsx` (sheets **Curves**, **Absolute** with the chart, **Fights**, **Overrides**, **Changes**, **Floors**, **Economy**, **Decks**). The chart is also `docs/level-curve-2026-10-19.png`.
+The spreadsheet is `docs/level-curve-2026-10-19.xlsx` (sheets **Curves**, **Absolute** with the chart, **Fights**, **Overrides**, **Changes**, **Floors**, **Economy**, **Decks**). The chart is also `docs/level-curve-2026-10-19.webp`.
 
 ## In short
 
