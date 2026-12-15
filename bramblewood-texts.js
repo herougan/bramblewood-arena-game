@@ -4435,8 +4435,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.tf20-log-stalactite-hit": "🪨 {name} takes {n} from the stalactite.",
   "ui.tf20-log-timber": "🌲 Timber! A redwood falls along a column; both slots turn to Rubble.",
   "ui.tf20-log-timber-hit": "🌲 {name} takes {n} from the falling redwood.",
-  "ui.tf20-log-chill": "🥶 The desert night bites: {name} gets a freeze counter.",
-  "toast.sync2-decks-cut": "Spent on another device, so your decks hold fewer: {list}"
+  "ui.tf20-log-chill": "🥶 The desert night bites: {name} gets a freeze counter."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

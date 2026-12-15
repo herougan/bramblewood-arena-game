@@ -5663,6 +5663,5 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "潮の満ち引きを伴う。引き潮ごとに同じ列、両側とも。泥が来たときそこにいるユニットも沈む。",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "各側{n}マスが高台：そこのユニットは射撃+1、霧でも外れない。",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "夜は毎ラウンド、各側ランダムな1体が凍結カウンターを得る（時計+1）。",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "昼は休む。寒さに耐性のあるユニットは無事、寒さに弱いユニットは1ダメージも受ける。",
- "Spent on another device, so your decks hold fewer: {list}": "別の端末で使ったため、デッキの枚数を減らしました：{list}"
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "昼は休む。寒さに耐性のあるユニットは無事、寒さに弱いユニットは1ダメージも受ける。"
 }

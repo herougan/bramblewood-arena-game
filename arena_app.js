@@ -15465,9 +15465,10 @@ async function cloudPullState(){
     // falls back to card_id + level as before.
     let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', cloudUserId);
     if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', cloudUserId)); }
-    const base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead() : null; // SYNC2 (2026-12-15): read before NET1's seed replaces it
+    const uid = cloudUserId, base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null; // SYNC2 (2026-12-15): the cloud at this device's last sync
     if(unlocksErr) ok = false; // UI12 (GG2)
     else if(typeof net1CardSeed === 'function') net1CardSeed(unlocks); // NET1 (2026-11-12): what the server holds, so the next save sends only changes
+    let merged = !unlocksErr && Array.isArray(unlocks) && !unlocks.length; // SYNC2: an empty account has nothing to merge
     if(unlocks && unlocks.length){
       // Each row is now a true unlock record (card_id + level, level possibly 0 for an
       // unlocked-but-not-yet-leveled card) rather than the old level>0-only proxy — see
@@ -15475,14 +15476,14 @@ async function cloudPullState(){
       myUnlockedCardIds = new Set(unlocks.map(row=>row.card_id));
       // 2026-12-15 (package SYNC2): the account's copies merge in first (cloudApplyCopyLevels); a card listed with copies then shows its best
       // copy's level, the row's own level counting only above every listed copy (a Castle's Lv 12-20) or with no list
-      const byCopies = typeof copyModelOn === 'function' && copyModelOn(), lost = new Set();
-      if(byCopies) try{ cloudApplyCopyLevels(unlocks, base, lost); }catch(e){}
+      const byCopies = typeof copyModelOn === 'function' && copyModelOn();
+      if(byCopies) try{ const stale = typeof copiesOtherTab === 'function' && copiesOtherTab(); cloudApplyCopyLevels(unlocks, base); merged = !stale; }catch(e){}
       myCardLevels = {};
       unlocks.forEach(row=>{ if(row.level > 0 && !(byCopies && Array.isArray(row.copies) && row.copies.some(x=> x && (x.l | 0) >= row.level))) myCardLevels[row.card_id] = row.level; });
       try{ copyModelSyncAll(); }catch(e){}
       saveUnlockedCardIds(true); saveCardLevels(true);
-      if(typeof sync2TrimDecks === 'function') try{ sync2TrimDecks(lost); }catch(e){} // before the deck merge below, which sends the cut decks
     }
+    if(merged && typeof sync2BaseHold === 'function') sync2BaseHold(unlocks, true, uid); // SYNC2 (2026-12-15): the base moves only once the merge ran
     // 2026-10-19 (package SY, owner: "same account in mobile AND web. They don't see each other's decks!"): the decks merge deck by
     // deck (the newest edit wins, nothing is dropped without a word) instead of the cloud list replacing this device's; see deckSyncPull
   } catch(e){ ok = false; /* offline/RLS hiccup: UI12 (GG2): the account stays unsettled (nothing is pushed) and the load is tried again */ }
@@ -15564,7 +15565,8 @@ function cloudPushCardLevels(now){
       if(withCopies && cloudCopiesColumnMissing(error)){ cloudCopiesColumn = false; return cloudPushCardLevels(true); } }, ()=>{}); };
   // 2026-12-15 (package SYNC2): the cloud's rows of these cards are read and merged first, so a copy another device added or spent since this
   // device's last read is neither overwritten nor brought back; a failed read sends nothing (NET1 sends it with the next save)
-  if(withCopies && typeof sync2BeforePush === 'function') return sync2BeforePush(send.map(r=> r.card_id)).then(ok=>{ if(!ok) return; send = pending(); return part(0); }, ()=>{});
+  if(withCopies && typeof sync2BeforePush === 'function'){ const read = new Set(send.map(r=> r.card_id)); // a card changed during the read waits for the next job
+    return sync2BeforePush(Array.from(read)).then(ok=>{ if(!ok) return; send = pending().filter(r=> read.has(r.card_id)); return part(0); }, ()=>{}); }
   return part(0);
 }
 // NET1_CARDS:BEGIN (tests/net1-2026-11-12.js evaluates this block)
@@ -15574,7 +15576,7 @@ function net1CardSent(){ if(!net1CardSentMap || net1CardSentUid !== cloudUserId)
 function net1Stable(v){ return Array.isArray(v) ? '[' + v.map(net1Stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k=> JSON.stringify(k) + ':' + net1Stable(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v); }
 // a row's level and copies (a row read or sent without the copies column says so, and never matches one with it)
 function net1CardRowKey(r){ return (Number(r.level) || 0) + '|' + (r && 'copies' in r ? net1Stable(r.copies) : '-'); }
-function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); if(typeof sync2BaseHold === 'function') sync2BaseHold(rows, true); }
+function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); }
 // one job at a time per key; while one runs, later calls share one queued job (it reads the state when it starts)
 const NET1_SERIAL = {};
 function net1Serial(key, job){
@@ -15588,44 +15590,36 @@ function net1Serial(key, job){
 }
 // NET1_CARDS:END
 // SYNC2:BEGIN (tests/sync2-2026-12-15.js evaluates this block)
-// 2026-12-15 (package SYNC2): NET1's record of what the server holds, kept on this device per account ({card_id: {uid: level}}): the base of the
-// copies' three-way merge (cloudApplyCopyLevels). Written by the sign-in read (whole) and each landed write (its rows). A save that can't be
-// written is dropped, and the ':synced' mark then makes the next merge a union (nothing removed) instead of a first sync.
+// 2026-12-15 (package SYNC2): the base of the copies' merge, per account ({card_id: {uid: level}}): the cloud at this device's last merged read or landed write.
+// A base that can't be written is dropped; the ':synced' mark then makes the next merge add only (not a first sync).
 const SYNC2_BASE_KEY = 'bramblewood_sync2_copy_base_v1';
-function sync2BaseRead(){
-  try{ const v = JSON.parse(localStorage.getItem(SYNC2_BASE_KEY + ':' + cloudUserId) || 'null'); if(v && typeof v === 'object' && !Array.isArray(v)) return v;
-    return localStorage.getItem(SYNC2_BASE_KEY + ':synced:' + cloudUserId) ? {} : null; }catch(e){ return null; }
+function sync2BaseRead(uid){ uid = uid || cloudUserId;
+  try{ const v = JSON.parse(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) || 'null'); if(v && typeof v === 'object' && !Array.isArray(v)) return v;
+    return localStorage.getItem(SYNC2_BASE_KEY + ':synced:' + uid) ? {} : null; }catch(e){ return null; }
 }
-function sync2BaseHold(rows, whole){
-  if(!cloudUserId) return; const k = SYNC2_BASE_KEY + ':' + cloudUserId, b = (!whole && sync2BaseRead()) || {};
-  (rows || []).forEach(r=>{ if(!r || !r.card_id || !('copies' in r)) return; const m = {}; (Array.isArray(r.copies) ? r.copies : []).forEach(e=>{ if(e && typeof e.u === 'string') m[e.u] = e.l | 0; }); b[r.card_id] = m; });
-  try{ localStorage.setItem(SYNC2_BASE_KEY + ':synced:' + cloudUserId, '1'); localStorage.setItem(k, JSON.stringify(b)); }catch(e){ try{ localStorage.removeItem(k); }catch(e2){} }
+// rows: what the server holds now, for the account in their profile_id (else uid, the account they were asked for); whole: every row of it
+function sync2BaseHold(rows, whole, uid){
+  uid = ((rows || []).find(r=> r && r.profile_id) || {}).profile_id || uid; if(!uid) return;
+  const k = SYNC2_BASE_KEY + ':' + uid, b = (!whole && sync2BaseRead(uid)) || {};
+  (rows || []).forEach(r=>{ if(!r || !r.card_id || !('copies' in r) || (r.profile_id && r.profile_id !== uid)) return;
+    const m = {}; (Array.isArray(r.copies) ? r.copies : []).forEach(e=>{ if(e && typeof e.u === 'string') m[e.u] = e.l | 0; }); b[r.card_id] = m; });
+  try{ localStorage.setItem(SYNC2_BASE_KEY + ':synced:' + uid, '1'); localStorage.setItem(k, JSON.stringify(b)); }catch(e){ try{ localStorage.removeItem(k); }catch(e2){} }
 }
-// Before a card push: the cloud's rows of those cards, merged in. false: the read failed, nothing is sent.
+// Before a card push: the cloud's rows of those cards, merged in. false: the read or the merge failed (nothing is sent, the base stays).
 async function sync2BeforePush(ids){
-  const uid = cloudUserId, got = [];
+  const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
   for(let i = 0; i < ids.length; i += 100){
     const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
-  const lost = new Set(), n = cloudApplyCopyLevels(got, sync2BaseRead(), lost), sent = net1CardSent();
-  got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got);
-  if(n) saveCardLevels(true);
-  sync2TrimDecks(lost);
+  try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
+  const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
   return true;
 }
-// Decks holding more copies of a card than a sync left (another device spent them) are cut to the copies owned, with one toast.
-function sync2TrimDecks(ids){
-  if(!ids || !ids.size) return 0; const cut = {};
-  (myDecks || []).forEach(d=>{ const c = d && d.counts; if(!c) return;
-    ids.forEach(id=>{ const n = c[id] | 0, own = ownedCopiesOf(id); if(n <= own) return; if(own > 0) c[id] = own; else delete c[id]; cut[id] = Math.max(cut[id] | 0, n); }); });
-  const list = Object.keys(cut); if(!list.length) return 0;
-  const a = getActiveDeck(); if(a && !deckDirty){ myDeckCounts = Object.assign({}, a.counts); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} }
-  saveMyDecks();
-  const defs = getCardDefs();
-  try{ showToast(TX('toast.sync2-decks-cut', {list: list.slice(0, 4).map(id=> `${(defs[id] || {}).name || id} ${cut[id]}→${ownedCopiesOf(id)}`).join(', ')}), 'warn'); }catch(e){}
-  try{ if(!matchState && currentTab === 'deck' && !deckDirty) renderDeckSection(); }catch(e){}
-  return list.length;
+// Before a copy is spent for value (melt, fuse, disenchant), signed in: that card's row is read and merged, so a copy another device already
+// spent or melted is not spent again here. Offline or a failed read: the spend goes on (the game stays playable).
+async function sync2ReadBeforeSpend(ids){
+  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await sync2BeforePush(ids); }catch(e){}
 }
 // SYNC2:END
 var cloudCopiesColumn = null; // null: not known yet; false: the server has no player_card_unlocks.copies column (not applied yet)
@@ -17296,16 +17290,17 @@ function loadCardDupsLifetime(){
 }
 let myCardDupsLifetime = loadCardDupsLifetime();
 function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.max(0, (myCardCopies[id]||[]).filter(c=> !(c && c.m)).length - 1)); } // 2026-10-18 (package NF): a Base copy made for a deck (m) isn't a duplicate
-function saveCardCopies(){ let t = null; try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
+// 2026-12-15 (package SYNC2): what this tab last wrote to the copies key; while another tab wrote it since, a sync only adds, keeps the base and sends nothing
+var copiesSavedText = (()=>{ try{ return localStorage.getItem('bramblewood_arena_card_copies'); }catch(e){ return null; } })();
+function copiesOtherTab(){ try{ return localStorage.getItem('bramblewood_arena_card_copies') !== copiesSavedText; }catch(e){ return false; } }
+function saveCardCopies(){ let t = null; try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; copiesSavedText = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
   try{ if(typeof cheat2OnCopiesSave === 'function') cheat2OnCopiesSave(myCardCopies, t); }catch(e){} // CHEAT2 (2026-11-16): seal + flags, never blocks
   soonCheckMilestones(); }
-// One-time migration (2026-09-27): every card this player unlocked BEFORE the Nest existed has
-// no copy record at all yet — without this, those cards would show as owned x0 in the new
-// screen despite being real, played, unlocked cards. Seeds exactly 1 non-foil copy for any
-// already-unlocked id with zero copies on record; a no-op on every later load once it's run
-// once (idempotent — checks copies.length, not a one-shot flag), and never touches an id that
-// already has copies from real grants.
+// 2026-09-27: a card unlocked before the Nest existed gets 1 plain copy. 2026-12-15 (package SYNC2): once per device (a flag); on every load it gave a
+// card whose copies were all spent a free copy back, and the account sync spread it.
+const COPIES_SEEDED_KEY = 'bramblewood_copies_seeded_v1';
 function migrateCardCopiesFromUnlocks(){
+  try{ if(localStorage.getItem(COPIES_SEEDED_KEY)) return; localStorage.setItem(COPIES_SEEDED_KEY, '1'); }catch(e){ return; }
   let changed = false;
   myUnlockedCardIds.forEach(id=>{
     if(!myCardCopies[id] || !myCardCopies[id].length){ myCardCopies[id] = [{foil:false}]; changed = true; }
@@ -17576,39 +17571,29 @@ function copySpareIdx(id, target){
 // tab: nothing that counts as an extra ever takes a card below a full deck's worth.
 function copiesBeyondCap(owned, cap){ return Math.max(0, (owned | 0) - Math.max(1, cap | 0)); }
 function fuseAllCountFor(id, cap){ if(isFactionPoolDef(getCardDefs()[id])) return 0; /* FACTION2 (2026-12-01): faction cards are limited */ const a = myCardCopies[id] || []; return Math.min(copySpareIdx(id).length, copiesBeyondCap(a.length, cap)); }
-// What the cloud row carries (player_card_unlocks.copies; at most 200, the column's check card_copies_ok): each copy's uid and level, best
-// first, and when set its finish (f: the finish key, 1 for a plain foil), Shiny (s) and inherited levels (i). null when the card has no copy.
-// 2026-12-15 (package SYNC2): + f / s / i, so a copy another device adopts keeps its looks and its no-refund levels.
-function cloudCopiesOf(id){ const a = myCardCopies[id] || []; if(!a.length) return null;
-  return copyOrder(id).slice(0, 200).map(i=>{ const c = a[i], L = copyLevel(id, c), o = {u: c.uid, l: L}, fr = Math.min(L, c.free | 0);
-    if(c.foil) o.f = c.finish || 1; if(c.shiny) o.s = 1; if(fr > 0) o.i = fr; return o; }); }
-// 2026-12-15 (package SYNC2, owner 08:49 "cards that i didnt have enough of"): one account, one collection. The cloud's rows merged into this
-// device's copies; base ({card_id: {uid: level}}, sync2BaseRead) is what the cloud held at this device's last read or landed write:
-//   - a copy on both sides: the side whose level moved since the base wins (a melt elsewhere lowers it here); both moved, or no base: the higher;
-//   - only in the cloud: added, unless the base had it (spent here, not sent yet: never brought back);
-//   - only here: kept (made here, not sent yet), unless the base had it and the cloud dropped it (spent on another device): removed, except
-//     when the cloud's list is full (200: the rest may be cut off) or the copy holds a socketed gem here.
-// No base (this device's first sync), or a list sharing no copy with it (an older build's push): nothing is removed; this device's plain unpaid
-// copies take the cloud's unmatched copies (uid, level, looks), strongest first, its other copies take the higher level (inherited), the rest
-// are added (as many copies as the richer side). A row without a copies list lifts the best copy to its level. lost: gets the cards that lost copies.
-function cloudApplyCopyLevels(rows, base, lost){
-  if(!copyModelOn()) return 0; let changed = 0;
+// The cloud row's copies (player_card_unlocks.copies, 200 at most: card_copies_ok): {u: uid, l: level} best first, + f finish / s Shiny / i inherited levels when set.
+// 2026-12-15 (package SYNC2): the first entry carries v:1 (a SYNC2 list: only those remove copies elsewhere); an unlocked card with no copy sends [] (0 goes up as 0).
+function cloudCopiesOf(id){ const a = myCardCopies[id] || []; if(!a.length) return typeof myUnlockedCardIds !== 'undefined' && myUnlockedCardIds.has(id) ? [] : null;
+  return copyOrder(id).slice(0, 200).map((i, k)=>{ const c = a[i], L = copyLevel(id, c), o = {u: c.uid, l: L}, fr = Math.min(L, c.free | 0);
+    if(!k) o.v = 1; if(c.foil) o.f = c.finish || 1; if(c.shiny) o.s = 1; if(fr > 0) o.i = fr; return o; }); }
+// 2026-12-15 (package SYNC2): the cloud's copies merged three-way into this device's against base (the cloud at this device's last sync; null: a first sync pairs, never removes); only a SYNC2 row written while this tab saved the copies last removes a copy.
+function cloudApplyCopyLevels(rows, base){
+  if(!copyModelOn()) return 0; let changed = 0; const otherTab = typeof copiesOtherTab === 'function' && copiesOtherTab();
   const lv = x=> Math.max(0, Math.min(LIMIT_BREAK_LEVEL, x | 0)), fin = e=> typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f) ? e.f : undefined;
   const looks = (c, e)=>{ let up = !c.foil; try{ up = up || copyRefineRank({foil: true, finish: fin(e)}) > copyRefineRank(c); }catch(x){}
     if(e.f && up){ c.foil = true; if(fin(e)) c.finish = fin(e); else delete c.finish; changed++; } if(e.s && !c.shiny){ c.shiny = true; changed++; } };
   const take = (id, c, e)=>{ const l = lv(e.l), i = Math.min(l, lv(e.i)); c.level = l; if(l < copyBaseLevelOf(id)) c.hatch = 1; else delete c.hatch; if(i > 0) c.free = i; else delete c.free; changed++; };
   (rows || []).forEach(r=>{ const id = r && r.card_id; if(!id || id === HERO_ID) return;
-    const bm = base ? (base[id] && typeof base[id] === 'object' ? base[id] : {}) : null, held = bm ? Object.keys(bm).length : 0;
-    const list = Array.isArray(r.copies) ? r.copies : (r.copies === null && held ? [] : null);
+    const bm = base ? (base[id] && typeof base[id] === 'object' ? base[id] : {}) : null, list = Array.isArray(r.copies) ? r.copies : null;
     const a = myCardCopies[id] || [], n0 = a.length; if(n0) copyModelSync(id);
     if(!list){ const lvl = lv(r.level); if(n0 && lvl > topCopyLevel(id)){ const c = a[bestCopyIdx(id)]; c.level = lvl; if(lvl > 0) delete c.hatch; changed++; syncBestLevel(id); } return; }
-    const S = new Map(); list.forEach(e=>{ if(e && typeof e.u === 'string' && e.u && e.u.length <= 40 && !S.has(e.u)) S.set(e.u, e); });
-    const known = !!bm && (!held || !S.size || Array.from(S.keys()).some(u=> u in bm)), add = [];
-    a.forEach(c=>{ const e = S.get(c.uid); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = known && c.uid in bm ? lv(bm[c.uid]) : null;
+    const S = new Map(); list.forEach(e=>{ if(e && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) && !S.has(e.u)) S.set(e.u, e); });
+    const ours = !list.length || !!(list[0] && list[0].v === 1), add = []; // older builds send null for none and never mark
+    a.forEach(c=>{ const e = S.get(c.uid); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && c.uid in bm ? lv(bm[c.uid]) : null;
       const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); looks(c, e); });
     const mine = copyOrder(id).map(i=> a[i]).filter(c=> !S.has(c.uid)), theirs = Array.from(S.values()).filter(e=> !a.some(c=> c.uid === e.u));
-    if(known){
-      mine.forEach(c=>{ if(c.uid in bm && S.size < 200 && !(typeof socketGemByUid === 'function' && socketGemByUid(c.uid))){ a.splice(a.indexOf(c), 1); changed++; } });
+    if(bm){
+      if(ours && !otherTab && S.size < 200) mine.forEach(c=>{ if(c.uid in bm && !(typeof socketGemByUid === 'function' && socketGemByUid(c.uid))){ a.splice(a.indexOf(c), 1); changed++; } });
       theirs.forEach(e=>{ if(!(e.u in bm)) add.push(e); });
     } else {
       const spare = mine.filter(c=> copyIsPlain(c) && !c.m && !copyPaidLevels(id, c)), rest = mine.filter(c=> !spare.includes(c));
@@ -17619,7 +17604,6 @@ function cloudApplyCopyLevels(rows, base, lost){
     }
     add.forEach(e=>{ const c = {foil: false, uid: e.u}; take(id, c, e); looks(c, e); a.push(c); });
     if(add.length && !n0) myCardCopies[id] = a;
-    if(a.length < n0 && lost) lost.add(id);
     syncBestLevel(id); });
   if(changed){ saveCardCopies(); try{ invalidateCardDefs(); }catch(e){} }
   return changed;
@@ -18265,8 +18249,9 @@ function openForgeBulk(kind, btn){
   ov.onclick = e=>{ if(e.target === ov) close(); };
   ov.onkeydown = e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } };
   setTimeout(()=>{ const b = ov.querySelector('[data-fbok]'); if(b) b.focus(); }, 30);
-  ov.querySelector('[data-fbok]').onclick = ()=>{
+  ov.querySelector('[data-fbok]').onclick = async ()=>{
     if(busy) return; busy = true;
+    await sync2ReadBeforeSpend(per.map(x=> x.id)); // SYNC2 (2026-12-15): copies another device spent first are not spent again
     const r = fuse ? fuseAllDuplicates() : disenchantAllExtras();
     const got = fuse ? {copies: r.count, cards: r.cards, dust: r.dust, gold: plan.gold} : {copies: r.copies, cards: (r.per||[]).length, dust: r.dust, gold: 0};
     const modal = ov.querySelector('.fbulk'); modal.classList.add('is-running');
@@ -61994,10 +61979,13 @@ function renderForge(){
   const lbBtn = document.getElementById('forgeLimitBreakBtn');
   if(lbBtn) lbBtn.addEventListener('click', ()=> forgeLimitBreak(lbBtn));
   const meltBtn = document.getElementById('forgeMeltBtn');
-  if(meltBtn) meltBtn.addEventListener('click', ()=>{
+  if(meltBtn) meltBtn.addEventListener('click', async ()=>{
     const id = forgeSelectedId;
     if(forgeMeltArmed !== id){ forgeMeltArmed = id; renderForge(); setTimeout(()=>{ if(forgeMeltArmed === id){ forgeMeltArmed = null; try{ renderForge(); }catch(e){} } }, 6000); return; }
-    forgeMeltArmed = null; const v = meltCard(id, forgeUid(id)); if(!v){ denyShake(meltBtn); return; }
+    forgeMeltArmed = null; const uid = forgeUid(id);
+    await sync2ReadBeforeSpend([id]); // SYNC2 (2026-12-15): a melt another device made first lowers this copy before it refunds again
+    if(uid && !(myCardCopies[id] || []).some(c=> c && c.uid === uid)){ renderForge(); return; } // spent on another device
+    const v = meltCard(id, uid); if(!v){ denyShake(meltBtn); renderForge(); return; }
     fxHook('forgeMelt', document.querySelector('#anvilStage .forge-preview'), v); // batch D (2026-10-15, docs/effects-lab-contract.md)
     try{ SoundKit.disenchant(); }catch(e){} renderForge(); showToast(TX('toast.melted-down-back', {dust: v.dust, v2: v.gold ? ' and ' + v.gold + ' Maple Leaves' : ''}), 'ok'); });
   const preBtn = document.getElementById('forgePrestigeBtn');
@@ -62832,7 +62820,9 @@ async function forgeFuse(btn, all){
   const id = forgeSelectedId, d = getCardDefs()[id], p = fusePreview(id, all ? null : 1);
   if(!d || !p || !p.n){ denyShake(btn); return; }
   forgeBusy = true; btn.disabled = true;
-  const v = fuseCopies(id, p.n); // the copies go now; the pile still on screen flies in
+  await sync2ReadBeforeSpend([id]); // SYNC2 (2026-12-15): copies another device spent first are not spent again
+  const p2 = fusePreview(id, all ? null : 1); if(!p2 || !p2.n){ forgeBusy = false; btn.disabled = false; renderForge(); return; }
+  const v = fuseCopies(id, p2.n); // the copies go now; the pile still on screen flies in
   let centred = false;
   if(v){ try{ centred = await forgeCentreStage(()=> fuseStageAnimation(v.n), {burst: {kind: 'levelUp', text: TX('ui.fg-fuse-burst', {dust: v.dust})}, hold: 700}); }catch(e){} }
   forgeBusy = false; renderForge();
@@ -69073,8 +69063,9 @@ function marketBrowseHTML(){
       ${mine ? '<button type="button" class="btn small" disabled>Your listing</button>' : `<button type="button" class="btn small primary" data-mk-buy="${l.id}" ${afford||!isSignedIn()?'':'disabled'} title="${afford?'':'Not enough '+escapeAttr((CURRENCY_META[l.currency]||{}).label||'')}">Buy</button>`}
     </div>`; }).join('')}</div>`;
 }
+// 2026-12-15 (package SYNC2): cards with 2 copies or more (the last copy stays)
 function ownedForSale(){
-  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>0 && Registry.card(id)).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
+  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id)).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
 }
 function marketSellHTML(){
   if(!isSignedIn()) return `<p class="fr-empty">Sign in to sell cards.</p><button type="button" class="btn primary" id="mkSignIn">Sign in</button>`;
@@ -69176,7 +69167,7 @@ function renderMarketInto(body){
   const form = document.getElementById('mkSellForm');
   if(form) form.onsubmit = async e=>{
     e.preventDefault();
-    const id = Market.sellId; const copies = myCardCopies[id]||[]; if(!copies.length) return;
+    const id = Market.sellId; const copies = myCardCopies[id]||[]; if(copies.length < 2) return; // 2026-12-15 (package SYNC2): the last copy stays, as a melt keeps one
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     // Sell a non-foil copy when there is one; foils only when that's all you have.
     let idx = copies.findIndex(c=>!c.foil); if(idx<0) idx = 0;
