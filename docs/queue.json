@@ -224,6 +224,20 @@
    "updated": "2026-12-16T04:50:23",
    "last_log_line": "2. audit1 app size: built 8138654 at TESTFIX1215B -> 8143786 (+5132). Raw arena_app.js since fb14a1ad1: +26 kB raw (comments stripped at build). Per package (raw bytes, first-parent diffs, merges doub",
    "review": ""
+  },
+  {
+   "id": "SECREV2",
+   "kind": "security",
+   "branch": "secrev2",
+   "worktree": "/home/claude/wt-sec",
+   "agent": "a92b7337c82c758b1",
+   "brief": "/home/claude/briefs/secrev2.md",
+   "log": "/home/claude/wt-sec/docs/design/secrev2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T04:50:58",
+   "updated": "2026-12-16T04:50:58",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
