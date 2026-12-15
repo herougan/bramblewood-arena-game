@@ -6,3 +6,4 @@
 - TODO: confirm test green, smoke, nav shots at map 21, CHANGELOG, commit by path, push worldmap1, report.
 - Test green (20 checks), smoke 4 passed / 3 cached. Nav shots blocked by disk guard (2.7 GB free); nav verified by DOM test only. Done; pushed.
 - Review fixes (world-hidden pill, tier-1 band, left list number + 21+ divider, pinned tokens, mapsk-map reuse, tier 3 after 40) coded + built; shots/tests re-running (/tmp/wmshots.sh). Restart-safe: rerun it, then node tests/run.js --only 'worldmap1|nv-|uifx2|nav1|mobile-nav'.
+- Tier-1 band moved into the heading (overlapped Map 0 card). worldmap1+nv+uifx2+nav1+mobile-nav+i18n-ui 6/6 passed; smoke 3 passed 4 cached. Shots in docs/screens/worldmap1. Done.
