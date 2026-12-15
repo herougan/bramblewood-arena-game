@@ -1,0 +1,295 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-15T07:25:52.113Z",
+ "finished": "2026-12-15T07:34:02.780Z",
+ "durationSec": 490.7,
+ "args": [
+  "--only-file",
+  "/home/claude/work/price6/step3.json",
+  "--minutes",
+  "8"
+ ],
+ "head": "c4dcb6764",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2d663c325035",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "arrow=1",
+   "brood=2",
+   "tide",
+   "guardian",
+   "speed={\"kind\":\"swift\"}",
+   "pierce=3",
+   "foraging=1",
+   "ambush=2",
+   "leader",
+   "swarm",
+   "thorns=1",
+   "inspiring=2",
+   "keenSense",
+   "stealth",
+   "twinStrike",
+   "delivery=1",
+   "dry",
+   "thorns=2",
+   "wave",
+   "illuminate",
+   "pounce=1",
+   "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "arrow=2",
+   "pack=2",
+   "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "taunt",
+   "crabClaws",
+   "intimidate=1",
+   "overwhelm",
+   "parasite",
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}",
+   "nursing=2",
+   "offspring=1",
+   "pounce=3",
+   "reach",
+   "sap",
+   "strangle={\"v\":1,\"hold\":\"bind\"}",
+   "arrow={\"v\":1,\"type\":\"fire\",\"form\":\"bolt\"}",
+   "foraging=2",
+   "mighty",
+   "nursing=1",
+   "regen=1",
+   "siege=1",
+   "stunOnHit=1",
+   "tide=2",
+   "T:onDeath>poison {\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}",
+   "T:onKill>buff {\"on\":\"onKill\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "arrow={\"v\":1,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "bounty=1",
+   "bulldoze=1",
+   "cure=1",
+   "esprit=2",
+   "poisonPowder=2",
+   "strangle=1",
+   "sweep=3",
+   "T:onAttack>gain {\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}",
+   "ambush=3",
+   "dart=2",
+   "dogfighter=1",
+   "dogfighter=2",
+   "esprit={\"v\":2,\"hp\":2}",
+   "exploit=2",
+   "octolash",
+   "paralysisPowder=1",
+   "poisonBarbs=1",
+   "recoil=1",
+   "shield=3",
+   "sleepPowder=1",
+   "sonar",
+   "swarm=[\"Ants\"]",
+   "T:onAction>damage {\"on\":\"onAction\",\"do\":\"damage\",\"amount\":1,\"dmgType\":\"decay\",\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+   "T:onAttack>drawCard {\"do\":\"drawCard\",\"on\":\"onAttack\",\"count\":1}",
+   "T:onHealed>gain {\"do\":\"gain\",\"on\":\"onHealed\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onReady>missile {\"do\":\"missile\",\"on\":\"onReady\",\"amount\":3}",
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2}",
+   "ambush=4",
+   "anadromous",
+   "arrow=3",
+   "bleed=3",
+   "bola=1",
+   "chrysalis",
+   "delivery={\"v\":1,\"res\":\"pearl\"}",
+   "delivery={\"v\":1,\"res\":\"uranium\"}",
+   "esprit=1",
+   "immunity",
+   "irradiated=1",
+   "keenEye",
+   "kinship={\"type\":\"Bee\",\"atk\":1,\"hp\":0}",
+   "loyal={\"v\":[1,2],\"gives\":{\"armor\":1}}",
+   "loyal={\"v\":[2,1],\"gives\":{\"quick\":true}}",
+   "packLeader",
+   "poisonBarbs=2",
+   "poisonPowder=1",
+   "pounce=4",
+   "snipe=2",
+   "swarm=[\"Arachnid\"]",
+   "sweep=5",
+   "thanatosis",
+   "tide={\"gives\":{\"flood\":{\"attack\":2,\"health\":2,\"evasive\":true},\"ebb\":{\"armor\":2}}}",
+   "trident",
+   "tsunami=2"
+  ]
+ },
+ "counts": {
+  "items": 104,
+  "measured": 20,
+  "reused": 44,
+  "stopped early": 20,
+  "fights saved": 15600,
+  "left (--minutes)": 40
+ },
+ "changed": [
+  {
+   "id": "tide=2",
+   "field": "worth",
+   "old": "0.513",
+   "new": "0.1036 [-0.1451, 0.5489] at 200 fights, price on carriers 0.93"
+  },
+  {
+   "id": "T:onDeath>poison {\"on\":\"onDeath\",\"do\":\"poison\",\"amount\":1,\"who\":\"killer\"}",
+   "field": "worth",
+   "old": "0.3538",
+   "new": "0.1451 [0, 0.4928] at 200 fights, price on carriers 1.12"
+  },
+  {
+   "id": "T:onKill>buff {\"on\":\"onKill\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "field": "worth",
+   "old": "0.4173",
+   "new": "0.228 [0.0702, 0.5757] at 200 fights, price on carriers 0.7"
+  },
+  {
+   "id": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "field": "worth",
+   "old": "0.7015",
+   "new": "0.5044 [0.3449, 1.3605] at 400 fights, price on carriers 0.45"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"poison\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "4.2699",
+   "new": "3.189 [2.7492, 4.0917] at 200 fights, price on carriers 3.53"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "4.5649",
+   "new": "4.39 [3.4908, 5.025] at 200 fights, price on carriers 4.76"
+  },
+  {
+   "id": "bounty=1",
+   "field": "worth",
+   "old": "2.4771",
+   "new": "3.7291 [2.9986, 4.6002] at 400 fights, price on carriers 1.8"
+  },
+  {
+   "id": "bulldoze=1",
+   "field": "worth",
+   "old": "2.4571",
+   "new": "3.9196 [3.117, 4.9788] at 200 fights, price on carriers 2.23"
+  },
+  {
+   "id": "cure=1",
+   "field": "worth",
+   "old": "0.0604",
+   "new": "0.0415 [-0.0463, 0.1689] at 200 fights, price on carriers 0.5"
+  },
+  {
+   "id": "esprit=2",
+   "field": "worth",
+   "old": "3.9202",
+   "new": "3.0739 [2.4583, 3.5925] at 200 fights, price on carriers 2.696"
+  },
+  {
+   "id": "poisonPowder=2",
+   "field": "worth",
+   "old": "7.2438",
+   "new": "7.4095 [6.303, 8.6028] at 200 fights, price on carriers 7.62"
+  },
+  {
+   "id": "strangle=1",
+   "field": "worth",
+   "old": "4.2874",
+   "new": "4.1212 [3.442, 4.81] at 200 fights, price on carriers 4.21"
+  },
+  {
+   "id": "sweep=3",
+   "field": "worth",
+   "old": "6.8229",
+   "new": "6.1935 [5.3238, 7.4013] at 200 fights, price on carriers 6.22"
+  },
+  {
+   "id": "T:onAttack>gain {\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "4.6232",
+   "new": "4.9871 [3.6843, 5.4737] at 200 fights, price on carriers 3"
+  },
+  {
+   "id": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}",
+   "field": "worth",
+   "old": "2.5408",
+   "new": "5.1012 [3.8563, 5.7669] at 200 fights, price on carriers 2.59"
+  },
+  {
+   "id": "ambush=3",
+   "field": "worth",
+   "old": "2.3569",
+   "new": "2.4493 [1.5844, 2.8978] at 200 fights, price on carriers 2.38"
+  },
+  {
+   "id": "dart=2",
+   "field": "worth",
+   "old": "3.63",
+   "new": "3.9868 [3.0387, 4.9394] at 200 fights, price on carriers 3.62"
+  },
+  {
+   "id": "dogfighter=1",
+   "field": "worth",
+   "old": "0.3122",
+   "new": "0.1865 [0.0651, 0.5651] at 200 fights, price on carriers 0.35"
+  },
+  {
+   "id": "dogfighter=2",
+   "field": "worth",
+   "old": "0.5772",
+   "new": "0.2695 [0.1174, 0.784] at 200 fights, price on carriers 0.7"
+  },
+  {
+   "id": "esprit={\"v\":2,\"hp\":2}",
+   "field": "worth",
+   "old": "5.1594",
+   "new": "4.6567 [3.6116, 5.378] at 200 fights, price on carriers 4.456"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "bounty=1",
+   "why": "under-priced: worth 3.7291 against 1.8 on the carriers"
+  },
+  {
+   "id": "bulldoze=1",
+   "why": "under-priced: worth 3.9196 against 2.23 on the carriers"
+  },
+  {
+   "id": "T:onAttack>gain {\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}",
+   "why": "under-priced: worth 4.9871 against 3 on the carriers"
+  },
+  {
+   "id": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}",
+   "why": "under-priced: worth 5.1012 against 2.59 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 44,
+  "played": 20
+ },
+ "notes": [
+  "40 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-1525.json"
+}

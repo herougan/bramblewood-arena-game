@@ -1608,81 +1608,86 @@
    "class": "shorthand",
    "kind": "measure",
    "n": 1,
-   "nCards": 4,
+   "nCards": 3,
    "cards": [
-    "raccoon-bandit",
-    "trash-panda-trickster",
-    "riverside-peddler",
-    "pack-mule"
+    "raccoon-warlord",
+    "chipmunk-stockpiler",
+    "riverside-peddler"
    ],
-   "fights": 1000,
+   "fights": 400,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 2.4771,
-     "lo": 2.1475,
-     "hi": 2.8312
+     "fights": 200,
+     "m": 3.4828,
+     "lo": 2.8744,
+     "hi": 4.9274
+    },
+    {
+     "fights": 400,
+     "m": 3.7291,
+     "lo": 2.9986,
+     "hi": 4.6002
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0222,
+    "lo": 0.019,
+    "hi": 0.0258
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.0217,
+    "lo": 0.0157,
+    "hi": 0.0279
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 0.9796,
+    "lo": 0.75,
+    "hi": 1.2125
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.012,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.5517,
+     "lo": -1.287,
+     "hi": -0.0383
     }
    },
    "test": {
     "effects": {
      "bounty": 1
     },
-    "gain": 0.074,
+    "gain": 0.0872,
     "worth": {
-     "m": 2.3508,
-     "lo": 2.0731,
-     "hi": 2.7216
+     "m": 3.9296,
+     "lo": 3.1726,
+     "hi": 4.7489
     },
     "worthRuler": {
-     "m": 2.4771,
-     "lo": 2.1475,
-     "hi": 2.8312
+     "m": 3.7291,
+     "lo": 2.9986,
+     "hi": 4.6002
     },
     "worthStat": {
-     "m": 2.2186,
-     "lo": 1.8933,
-     "hi": 2.6713
+     "m": 4.0115,
+     "lo": 2.9596,
+     "hi": 6.0458
     },
     "price": 1.8,
-    "net": 0.6771,
+    "net": 1.9291,
     "verdict": "under-priced",
     "between": [
-     "armor 1 (2.33)",
-     "poison 1 (2.72)"
+     "armor 2 (3.7)",
+     "inspiring 1 (3.96)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T21:58:34.083Z",
-   "seconds": 82
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:29:20.557Z",
+   "seconds": 50
   },
   "global|mountainClimber": {
    "key": "mountainClimber",
@@ -2139,78 +2144,80 @@
    "class": "keyword",
    "kind": "measure",
    "n": 3,
-   "nCards": 1,
+   "nCards": 3,
    "cards": [
-    "orca-vanguard"
+    "boar-rampager",
+    "fox-warchief",
+    "permafrost-mammoth"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 6.8229,
-     "lo": 6.3734,
-     "hi": 7.8275
+     "fights": 200,
+     "m": 6.1935,
+     "lo": 5.3238,
+     "hi": 7.4013
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "sweep": 3
     },
-    "gain": 0.1914,
+    "gain": 0.151,
     "worth": {
-     "m": 6.0809,
-     "lo": 5.7937,
-     "hi": 6.4885
+     "m": 6.7465,
+     "lo": 5.5351,
+     "hi": 7.5025
     },
     "worthRuler": {
-     "m": 6.8229,
-     "lo": 6.3734,
-     "hi": 7.8275
+     "m": 6.1935,
+     "lo": 5.3238,
+     "hi": 7.4013
     },
     "worthStat": {
-     "m": 5.7389,
-     "lo": 5.145,
-     "hi": 6.4131
+     "m": 5.5926,
+     "lo": 4.3097,
+     "hi": 7.8987
     },
     "price": 6.22,
-    "net": 0.6029,
-    "verdict": "under-priced",
+    "net": -0.0265,
+    "verdict": "within its interval",
     "between": [
-     "sweep 2 (5.08)",
-     "onReadyGold 1 (6.65)"
+     "onReadyGold 1 (6.65)",
+     "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:57:12.358Z",
-   "seconds": 70
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:31:27.723Z",
+   "seconds": 20
   },
   "global|taunt": {
    "key": "taunt",
@@ -3005,11 +3012,9 @@
    "class": "keyword",
    "kind": "measure",
    "n": true,
-   "nCards": 3,
+   "nCards": 1,
    "cards": [
-    "owl-sentinel",
-    "fawn-scout",
-    "woodcock-lookout"
+    "warren-scout"
    ],
    "fights": 200,
    "converged": true,
@@ -3021,31 +3026,31 @@
      "hi": 0
     }
    ],
-   "fingerprint": "69c00163b4c0",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0323,
-    "lo": 0.0255,
-    "hi": 0.0362
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.031,
-    "lo": 0.0235,
-    "hi": 0.0392
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.9602,
-    "lo": 0.765,
-    "hi": 1.2189
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.0025,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.0805,
-     "lo": -0.7529,
-     "hi": 0.4142
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -3073,12 +3078,12 @@
     "verdict": "over-priced",
     "between": [
      "-",
-     "quick (2.23)"
+     "shell 2 (0.57)"
     ]
    },
-   "statBase": 18.17,
-   "measuredAt": "2026-11-02T19:07:08.644Z",
-   "seconds": 27
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:51:25.218Z",
+   "seconds": 21
   },
   "global|overwhelm": {
    "key": "overwhelm",
@@ -3929,76 +3934,94 @@
    "n": 1,
    "nCards": 1,
    "cards": [
-    "gold-throat-elder"
+    "swarm-matriarch"
    ],
    "fights": 1000,
    "converged": true,
    "stages": [
     {
+     "fights": 200,
+     "m": 2.001,
+     "lo": 0.5429,
+     "hi": 2.6383
+    },
+    {
+     "fights": 400,
+     "m": 1.7915,
+     "lo": 0.5475,
+     "hi": 2.4383
+    },
+    {
+     "fights": 700,
+     "m": 1.6767,
+     "lo": 0.8939,
+     "hi": 2.3155
+    },
+    {
      "fights": 1000,
-     "m": 2.4081,
-     "lo": 2.1714,
-     "hi": 2.6313
+     "m": 2.0046,
+     "lo": 1.3868,
+     "hi": 2.3661
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0225,
+    "lo": 0.0202,
+    "hi": 0.0244
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.0243,
+    "lo": 0.0201,
+    "hi": 0.0276
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.0778,
+    "lo": 0.904,
+    "hi": 1.2601
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0053,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.2181,
+     "lo": -0.6176,
+     "hi": 0.0576
     }
    },
    "test": {
     "effects": {
      "esprit": 1
     },
-    "gain": 0.0714,
+    "gain": 0.0414,
     "worth": {
-     "m": 2.2688,
-     "lo": 2.0995,
-     "hi": 2.4894
+     "m": 1.8362,
+     "lo": 1.597,
+     "hi": 2.1093
     },
     "worthRuler": {
-     "m": 2.4081,
-     "lo": 2.1714,
-     "hi": 2.6313
+     "m": 2.0046,
+     "lo": 1.3868,
+     "hi": 2.3661
     },
     "worthStat": {
-     "m": 2.1412,
-     "lo": 1.8952,
-     "hi": 2.444
+     "m": 1.7037,
+     "lo": 1.371,
+     "hi": 2.1394
     },
-    "price": 2.27,
-    "net": 0.1381,
+    "price": 1.816,
+    "net": 0.1886,
     "verdict": "within its interval",
     "between": [
-     "quick (2.23)",
-     "armor 1 (2.33)"
+     "shell 2 (0.57)",
+     "quick (2.23)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:14:14.757Z",
-   "seconds": 80
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:48:59.285Z",
+   "seconds": 92
   },
   "global|esprit=2": {
    "key": "esprit=2",
@@ -4008,78 +4031,80 @@
    "class": "keyword",
    "kind": "measure",
    "n": 2,
-   "nCards": 1,
+   "nCards": 3,
    "cards": [
-    "sunspire-envoy"
+    "sunspire-envoy",
+    "gold-throat-elder",
+    "sunfeather-viceroy"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 3.9202,
-     "lo": 3.3795,
-     "hi": 4.274
+     "fights": 200,
+     "m": 3.0739,
+     "lo": 2.4583,
+     "hi": 3.5925
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "esprit": 2
     },
-    "gain": 0.1127,
+    "gain": 0.071,
     "worth": {
-     "m": 3.5792,
-     "lo": 3.3826,
-     "hi": 3.8255
+     "m": 3.1722,
+     "lo": 2.3791,
+     "hi": 3.6802
     },
     "worthRuler": {
-     "m": 3.9202,
-     "lo": 3.3795,
-     "hi": 4.274
+     "m": 3.0739,
+     "lo": 2.4583,
+     "hi": 3.5925
     },
     "worthStat": {
-     "m": 3.3779,
-     "lo": 3.031,
-     "hi": 3.7622
+     "m": 2.6296,
+     "lo": 1.8689,
+     "hi": 3.6818
     },
-    "price": 3.37,
-    "net": 0.5502,
-    "verdict": "under-priced",
+    "price": 2.696,
+    "net": 0.3779,
+    "verdict": "within its interval",
     "between": [
      "rage (3.01)",
      "armor 2 (3.7)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:15:32.612Z",
-   "seconds": 78
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:30:25.162Z",
+   "seconds": 23
   },
   "global|fireArrow=1": {
    "key": "fireArrow=1",
@@ -5411,77 +5436,77 @@
    "n": true,
    "nCards": 2,
    "cards": [
-    "whip-spider",
-    "beluga"
+    "cave-flitter",
+    "echo-screecher"
    ],
    "fights": 200,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 0.6559,
-     "lo": 0.2559,
-     "hi": 1.2743
+     "m": 0.228,
+     "lo": -0.1267,
+     "hi": 0.7344
     }
    ],
-   "fingerprint": "69c00163b4c0",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0323,
-    "lo": 0.0255,
-    "hi": 0.0362
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.031,
-    "lo": 0.0235,
-    "hi": 0.0392
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.9602,
-    "lo": 0.765,
-    "hi": 1.2189
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.0025,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.0805,
-     "lo": -0.7529,
-     "hi": 0.4142
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "sonar": true
     },
-    "gain": 0.0167,
+    "gain": 0.011,
     "worth": {
-     "m": 0.5155,
-     "lo": 0.1989,
-     "hi": 0.9259
+     "m": 0.4915,
+     "lo": -0.148,
+     "hi": 1.0318
     },
     "worthRuler": {
-     "m": 0.6559,
-     "lo": 0.2559,
-     "hi": 1.2743
+     "m": 0.228,
+     "lo": -0.1267,
+     "hi": 0.7344
     },
     "worthStat": {
-     "m": 0.5369,
-     "lo": 0.1818,
-     "hi": 1.0769
+     "m": 0.4074,
+     "lo": -0.1441,
+     "hi": 0.963
     },
-    "price": 0.58,
-    "net": 0.0759,
+    "price": 0.4,
+    "net": -0.172,
     "verdict": "within its interval",
     "between": [
      "-",
-     "quick (2.23)"
+     "shell 2 (0.57)"
     ]
    },
-   "statBase": 18.17,
-   "measuredAt": "2026-11-02T19:30:01.161Z",
-   "seconds": 27
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:39:57.605Z",
+   "seconds": 22
   },
   "global|tangle=1": {
    "key": "tangle=1",
@@ -6186,41 +6211,41 @@
    "cards": [
     "worker-ant"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.3303,
-     "lo": 3.9464,
-     "hi": 4.5651
+     "fights": 200,
+     "m": 5.8022,
+     "lo": 4.8656,
+     "hi": 6.9041
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -6233,33 +6258,33 @@
       }
      ]
     },
-    "gain": 0.1244,
+    "gain": 0.139,
     "worth": {
-     "m": 3.9594,
-     "lo": 3.6408,
-     "hi": 4.318
+     "m": 6.2104,
+     "lo": 5.1217,
+     "hi": 7.2591
     },
     "worthRuler": {
-     "m": 4.3303,
-     "lo": 3.9464,
-     "hi": 4.5651
+     "m": 5.8022,
+     "lo": 4.8656,
+     "hi": 6.9041
     },
     "worthStat": {
-     "m": 3.7302,
-     "lo": 3.2182,
-     "hi": 4.2236
+     "m": 5.1481,
+     "lo": 3.8387,
+     "hi": 7.5217
     },
-    "price": 5.54,
-    "net": -1.2097,
-    "verdict": "over-priced",
+    "price": 4.32,
+    "net": 1.4822,
+    "verdict": "under-priced",
     "between": [
-     "armor 2 (3.7)",
-     "inspiring 1 (3.96)"
+     "sweep 2 (5.08)",
+     "onReadyGold 1 (6.65)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:15:49.773Z",
-   "seconds": 65
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:41:09.454Z",
+   "seconds": 25
   },
   "global|T:onAttack>heal {\"do\":\"heal\",\"on\":\"onAttack\",\"amount\":1}": {
    "key": "T:onAttack>heal {\"do\":\"heal\",\"on\":\"onAttack\",\"amount\":1}",
@@ -7505,41 +7530,41 @@
    "cards": [
     "snail-mail"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.632,
-     "lo": 4.4885,
-     "hi": 5.2955
+     "fights": 200,
+     "m": 8.8393,
+     "lo": 7.531,
+     "hi": 10.6064
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -7552,33 +7577,33 @@
       }
      ]
     },
-    "gain": 0.1432,
+    "gain": 0.214,
     "worth": {
-     "m": 4.5481,
-     "lo": 4.204,
-     "hi": 4.9848
+     "m": 9.5613,
+     "lo": 7.8635,
+     "hi": 11.1123
     },
     "worthRuler": {
-     "m": 4.632,
-     "lo": 4.4885,
-     "hi": 5.2955
+     "m": 8.8393,
+     "lo": 7.531,
+     "hi": 10.6064
     },
     "worthStat": {
-     "m": 4.2923,
-     "lo": 3.7881,
-     "hi": 4.9429
+     "m": 7.9259,
+     "lo": 5.844,
+     "hi": 11.7333
     },
     "price": 5.17,
-    "net": -0.538,
-    "verdict": "within its interval",
+    "net": 3.6693,
+    "verdict": "under-priced",
     "between": [
-     "inspiring 1 (3.96)",
-     "poison 2 (4.75)"
+     "onReadyGold 1 (6.65)",
+     "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:48:44.241Z",
-   "seconds": 83
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:42:19.383Z",
+   "seconds": 27
   },
   "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}": {
    "key": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":1}",
@@ -7587,45 +7612,46 @@
    "id": "onSpawn>gain",
    "class": "trigger",
    "kind": "measure",
-   "nCards": 1,
+   "nCards": 2,
    "cards": [
-    "gannet-nestweaver"
+    "glowworm-cluster",
+    "trash-panda-trickster"
    ],
    "fights": 200,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 2.5408,
-     "lo": 2.2376,
-     "hi": 3.3475
+     "m": 5.1012,
+     "lo": 3.8563,
+     "hi": 5.7669
     }
    ],
-   "fingerprint": "69c00163b4c0",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0323,
-    "lo": 0.0255,
-    "hi": 0.0362
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.031,
-    "lo": 0.0235,
-    "hi": 0.0392
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.9602,
-    "lo": 0.765,
-    "hi": 1.2189
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.0025,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.0805,
-     "lo": -0.7529,
-     "hi": 0.4142
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -7639,33 +7665,33 @@
       }
      ]
     },
-    "gain": 0.0804,
+    "gain": 0.1175,
     "worth": {
-     "m": 2.4874,
-     "lo": 1.9599,
-     "hi": 3.3397
+     "m": 5.2498,
+     "lo": 4.141,
+     "hi": 6.2667
     },
     "worthRuler": {
-     "m": 2.5408,
-     "lo": 2.2376,
-     "hi": 3.3475
+     "m": 5.1012,
+     "lo": 3.8563,
+     "hi": 5.7669
     },
     "worthStat": {
-     "m": 2.5906,
-     "lo": 1.8034,
-     "hi": 3.75
+     "m": 4.3519,
+     "lo": 3.1327,
+     "hi": 6.5676
     },
-    "price": 6.65,
-    "net": -4.1092,
-    "verdict": "over-priced",
+    "price": 2.59,
+    "net": 2.5112,
+    "verdict": "under-priced",
     "between": [
-     "poison 1 (2.38)",
-     "bleed 1 (2.57)"
+     "sweep 2 (5.08)",
+     "onReadyGold 1 (6.65)"
     ]
    },
-   "statBase": 18.17,
-   "measuredAt": "2026-11-02T19:42:39.902Z",
-   "seconds": 26
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:32:11.081Z",
+   "seconds": 22
   },
   "global|T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":2}": {
    "key": "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":2}",
@@ -8488,76 +8514,76 @@
    "n": 4,
    "nCards": 1,
    "cards": [
-    "polar-bear"
+    "crocodile-ambusher"
    ],
    "fights": 200,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 3.4715,
-     "lo": 2.845,
-     "hi": 4.0917
+     "m": 3.1379,
+     "lo": 2.6835,
+     "hi": 3.9685
     }
    ],
-   "fingerprint": "69c00163b4c0",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0323,
-    "lo": 0.0255,
-    "hi": 0.0362
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.031,
-    "lo": 0.0235,
-    "hi": 0.0392
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.9602,
-    "lo": 0.765,
-    "hi": 1.2189
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.0025,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.0805,
-     "lo": -0.7529,
-     "hi": 0.4142
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "ambush": 4
     },
-    "gain": 0.1083,
+    "gain": 0.076,
     "worth": {
-     "m": 3.351,
-     "lo": 3.0158,
-     "hi": 4.0975
+     "m": 3.3956,
+     "lo": 2.5867,
+     "hi": 3.9681
     },
     "worthRuler": {
-     "m": 3.4715,
-     "lo": 2.845,
-     "hi": 4.0917
+     "m": 3.1379,
+     "lo": 2.6835,
+     "hi": 3.9685
     },
     "worthStat": {
-     "m": 3.4899,
-     "lo": 2.7413,
-     "hi": 4.885
+     "m": 2.8148,
+     "lo": 2.037,
+     "hi": 3.9322
     },
-    "price": 3.38,
-    "net": 0.0915,
+    "price": 3.42,
+    "net": -0.2821,
     "verdict": "within its interval",
     "between": [
-     "inspiring 1 (3.3)",
+     "rage (3.01)",
      "armor 2 (3.7)"
     ]
    },
-   "statBase": 18.17,
-   "measuredAt": "2026-11-02T19:48:23.275Z",
-   "seconds": 24
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:42:43.427Z",
+   "seconds": 22
   },
   "global|anadromous": {
    "key": "anadromous",
@@ -8575,70 +8601,88 @@
    "converged": true,
    "stages": [
     {
+     "fights": 200,
+     "m": 1.5431,
+     "lo": 0.4859,
+     "hi": 2.5195
+    },
+    {
+     "fights": 400,
+     "m": 0.9772,
+     "lo": 0.4639,
+     "hi": 2.2677
+    },
+    {
+     "fights": 700,
+     "m": 0.9435,
+     "lo": 0.4851,
+     "hi": 1.784
+    },
+    {
      "fights": 1000,
-     "m": 1.1488,
-     "lo": 0.8542,
-     "hi": 1.4372
+     "m": 0.8774,
+     "lo": 0.4936,
+     "hi": 1.5524
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0225,
+    "lo": 0.0202,
+    "hi": 0.0244
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.0243,
+    "lo": 0.0201,
+    "hi": 0.0276
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.0778,
+    "lo": 0.904,
+    "hi": 1.2601
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0053,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.2181,
+     "lo": -0.6176,
+     "hi": 0.0576
     }
    },
    "test": {
     "effects": {
      "anadromous": true
     },
-    "gain": 0.04,
+    "gain": 0.0304,
     "worth": {
-     "m": 1.2707,
-     "lo": 1.0777,
-     "hi": 1.4593
+     "m": 1.3483,
+     "lo": 1.1039,
+     "hi": 1.609
     },
     "worthRuler": {
-     "m": 1.1488,
-     "lo": 0.8542,
-     "hi": 1.4372
+     "m": 0.8774,
+     "lo": 0.4936,
+     "hi": 1.5524
     },
     "worthStat": {
-     "m": 1.1993,
-     "lo": 0.9895,
-     "hi": 1.3839
+     "m": 1.251,
+     "lo": 1.0232,
+     "hi": 1.5143
     },
     "price": 1.4,
-    "net": -0.2512,
+    "net": -0.5226,
     "verdict": "within its interval",
     "between": [
      "shell 2 (0.57)",
      "quick (2.23)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:54:06.677Z",
-   "seconds": 77
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:44:28.920Z",
+   "seconds": 105
   },
   "global|avalanche=1": {
    "key": "avalanche=1",
@@ -8976,74 +9020,74 @@
    "cards": [
     "net-thrower"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 6.2855,
-     "lo": 5.8552,
-     "hi": 7.3102
+     "fights": 200,
+     "m": 6.2587,
+     "lo": 5.4279,
+     "hi": 7.3427
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "bola": 1
     },
-    "gain": 0.1745,
+    "gain": 0.153,
     "worth": {
-     "m": 5.5435,
-     "lo": 5.3214,
-     "hi": 5.9235
+     "m": 6.8359,
+     "lo": 5.7404,
+     "hi": 7.5569
     },
     "worthRuler": {
-     "m": 6.2855,
-     "lo": 5.8552,
-     "hi": 7.3102
+     "m": 6.2587,
+     "lo": 5.4279,
+     "hi": 7.3427
     },
     "worthStat": {
-     "m": 5.2317,
-     "lo": 4.696,
-     "hi": 5.8694
+     "m": 5.6667,
+     "lo": 4.3709,
+     "hi": 7.8904
     },
     "price": 6.26,
-    "net": 0.0255,
+    "net": -0.0013,
     "verdict": "within its interval",
     "between": [
-     "sweep 2 (5.08)",
-     "onReadyGold 1 (6.65)"
+     "onReadyGold 1 (6.65)",
+     "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:05:16.614Z",
-   "seconds": 73
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:45:34.794Z",
+   "seconds": 22
   },
   "global|breach=2": {
    "key": "breach=2",
@@ -9134,79 +9178,80 @@
    "class": "keyword",
    "kind": "measure",
    "n": 1,
-   "nCards": 2,
+   "nCards": 3,
    "cards": [
-    "bison-bulldozer",
-    "briarback-hedgehog"
+    "grindstone-boar",
+    "marula-elephant",
+    "walrus-icebreaker"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 2.4571,
-     "lo": 2.2173,
-     "hi": 2.6495
+     "fights": 200,
+     "m": 3.9196,
+     "lo": 3.117,
+     "hi": 4.9788
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "bulldoze": 1
     },
-    "gain": 0.0733,
+    "gain": 0.096,
     "worth": {
-     "m": 2.327,
-     "lo": 2.1196,
-     "hi": 2.5436
+     "m": 4.2892,
+     "lo": 3.2788,
+     "hi": 5.1131
     },
     "worthRuler": {
-     "m": 2.4571,
-     "lo": 2.2173,
-     "hi": 2.6495
+     "m": 3.9196,
+     "lo": 3.117,
+     "hi": 4.9788
     },
     "worthStat": {
-     "m": 2.1961,
-     "lo": 1.9336,
-     "hi": 2.5102
+     "m": 3.5556,
+     "lo": 2.4901,
+     "hi": 5.1215
     },
     "price": 2.23,
-    "net": 0.2271,
-    "verdict": "within its interval",
+    "net": 1.6896,
+    "verdict": "under-priced",
     "between": [
-     "quick (2.23)",
-     "armor 1 (2.33)"
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:17:31.577Z",
-   "seconds": 76
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:29:41.045Z",
+   "seconds": 20
   },
   "global|bulwark=1": {
    "key": "bulwark=1",
@@ -9560,74 +9605,74 @@
    "cards": [
     "egg-bug"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 0,
-     "lo": -0.009,
-     "hi": 0.0095
+     "fights": 200,
+     "m": -0.0207,
+     "lo": -0.1009,
+     "hi": 0
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "chrysalis": true
     },
-    "gain": 0,
+    "gain": -0.001,
     "worth": {
-     "m": 0,
-     "lo": -0.0115,
-     "hi": 0.0151
+     "m": -0.0447,
+     "lo": -0.1433,
+     "hi": 0
     },
     "worthRuler": {
-     "m": 0,
-     "lo": -0.009,
-     "hi": 0.0095
+     "m": -0.0207,
+     "lo": -0.1009,
+     "hi": 0
     },
     "worthStat": {
-     "m": 0,
-     "lo": -0.012,
-     "hi": 0.0139
+     "m": -0.037,
+     "lo": -0.1176,
+     "hi": 0
     },
-    "price": 1.6,
-    "net": -1.6,
-    "verdict": "over-priced",
+    "price": 0,
+    "net": -0.0207,
+    "verdict": "within its interval",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:30:32.115Z",
-   "seconds": 66
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:45:56.447Z",
+   "seconds": 22
   },
   "global|coffee=1": {
    "key": "coffee=1",
@@ -13833,36 +13878,36 @@
    "stages": [
     {
      "fights": 200,
-     "m": 0.095,
-     "lo": 0,
-     "hi": 0.285
+     "m": 0,
+     "lo": -0.0762,
+     "hi": 0.0633
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0296,
-    "lo": 0.0249,
-    "hi": 0.0341
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0352,
-    "lo": 0.0277,
-    "hi": 0.0433
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.1888,
-    "lo": 0.9618,
-    "hi": 1.4704
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0092,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.2604,
-     "lo": -0.2258,
-     "hi": 0.627
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -13873,33 +13918,33 @@
       "hp": 0
      }
     },
-    "gain": 0.0042,
+    "gain": 0,
     "worth": {
-     "m": 0.1407,
-     "lo": 0,
-     "hi": 0.3544
+     "m": 0,
+     "lo": -0.1259,
+     "hi": 0.1121
     },
     "worthRuler": {
-     "m": 0.095,
-     "lo": 0,
-     "hi": 0.285
+     "m": 0,
+     "lo": -0.0762,
+     "hi": 0.0633
     },
     "worthStat": {
-     "m": 0.1183,
-     "lo": 0,
-     "hi": 0.2914
+     "m": 0,
+     "lo": -0.1101,
+     "hi": 0.096
     },
     "price": 3,
-    "net": -2.905,
+    "net": -3,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T18:39:00.385Z",
-   "seconds": 18
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:51:46.181Z",
+   "seconds": 21
   },
   "global|kinship={\"type\":\"Otter\",\"atk\":1,\"hp\":1}": {
    "key": "kinship={\"type\":\"Otter\",\"atk\":1,\"hp\":1}",
@@ -14834,74 +14879,74 @@
     "octopus-tactician",
     "blue-ringed-octopus"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 7.6939,
-     "lo": 7.2237,
-     "hi": 8.7669
+     "fights": 200,
+     "m": 9.4201,
+     "lo": 7.9483,
+     "hi": 10.8243
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "octolash": true
     },
-    "gain": 0.2188,
+    "gain": 0.227,
     "worth": {
-     "m": 6.9519,
-     "lo": 6.634,
-     "hi": 7.4054
+     "m": 10.1421,
+     "lo": 8.4274,
+     "hi": 11.456
     },
     "worthRuler": {
-     "m": 7.6939,
-     "lo": 7.2237,
-     "hi": 8.7669
+     "m": 9.4201,
+     "lo": 7.9483,
+     "hi": 10.8243
     },
     "worthStat": {
-     "m": 6.5609,
-     "lo": 5.9329,
-     "hi": 7.3132
+     "m": 8.4074,
+     "lo": 6.4118,
+     "hi": 12
     },
     "price": 7.14,
-    "net": 0.5539,
+    "net": 2.2801,
     "verdict": "under-priced",
     "between": [
      "onReadyGold 1 (6.65)",
      "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:32:49.969Z",
-   "seconds": 64
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:36:21.291Z",
+   "seconds": 24
   },
   "global|onDeathSpawn={\"defId\":\"bat-swarmling\",\"count\":2}": {
    "key": "onDeathSpawn={\"defId\":\"bat-swarmling\",\"count\":2}",
@@ -15523,69 +15568,69 @@
    "stages": [
     {
      "fights": 200,
-     "m": 0.1805,
-     "lo": -0.2478,
-     "hi": 0.7264
+     "m": 0.0829,
+     "lo": -0.5567,
+     "hi": 0.5344
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0296,
-    "lo": 0.0249,
-    "hi": 0.0341
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0352,
-    "lo": 0.0277,
-    "hi": 0.0433
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.1888,
-    "lo": 0.9618,
-    "hi": 1.4704
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0092,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.2604,
-     "lo": -0.2258,
-     "hi": 0.627
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "packLeader": true
     },
-    "gain": 0.0079,
+    "gain": 0.004,
     "worth": {
-     "m": 0.2673,
-     "lo": -0.3464,
-     "hi": 0.8635
+     "m": 0.1787,
+     "lo": -0.8159,
+     "hi": 0.966
     },
     "worthRuler": {
-     "m": 0.1805,
-     "lo": -0.2478,
-     "hi": 0.7264
+     "m": 0.0829,
+     "lo": -0.5567,
+     "hi": 0.5344
     },
     "worthStat": {
-     "m": 0.2249,
-     "lo": -0.2545,
-     "hi": 0.7704
+     "m": 0.1481,
+     "lo": -0.6882,
+     "hi": 0.8348
     },
     "price": 0,
-    "net": 0.1805,
+    "net": 0.0829,
     "verdict": "within its interval",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T18:43:21.941Z",
-   "seconds": 19
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:53:30.944Z",
+   "seconds": 22
   },
   "global|parasite": {
    "key": "parasite",
@@ -17729,78 +17774,79 @@
    "class": "keyword",
    "kind": "measure",
    "n": 3,
-   "nCards": 1,
+   "nCards": 2,
    "cards": [
+    "tide-pool-crab",
     "armadillo-guard"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 2.3458,
-     "lo": 2.0883,
-     "hi": 2.5193
+     "fights": 200,
+     "m": 3.042,
+     "lo": 2.3229,
+     "hi": 3.4657
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "shield": 3
     },
-    "gain": 0.0691,
+    "gain": 0.0685,
     "worth": {
-     "m": 2.1985,
-     "lo": 2.0076,
-     "hi": 2.4258
+     "m": 3.0605,
+     "lo": 2.2593,
+     "hi": 3.612
     },
     "worthRuler": {
-     "m": 2.3458,
-     "lo": 2.0883,
-     "hi": 2.5193
+     "m": 3.042,
+     "lo": 2.3229,
+     "hi": 3.4657
     },
     "worthStat": {
-     "m": 2.0712,
-     "lo": 1.8171,
-     "hi": 2.3663
+     "m": 2.537,
+     "lo": 1.6875,
+     "hi": 3.6104
     },
-    "price": 4.93,
-    "net": -2.5842,
-    "verdict": "over-priced",
+    "price": 2.4,
+    "net": 0.642,
+    "verdict": "within its interval",
     "between": [
-     "shell 2 (0.57)",
-     "quick (2.23)"
+     "rage (3.01)",
+     "armor 2 (3.7)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:50:19.828Z",
-   "seconds": 62
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:39:10.406Z",
+   "seconds": 24
   },
   "global|shield=4": {
    "key": "shield=4",
@@ -18568,78 +18614,78 @@
    "n": 1,
    "nCards": 3,
    "cards": [
+    "grass-viper",
     "constrictor-coil",
-    "cypress-root-lurker",
-    "birdlime-dauber"
+    "gallery-orb-weaver"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.2874,
-     "lo": 3.9156,
-     "hi": 4.4947
+     "fights": 200,
+     "m": 4.1212,
+     "lo": 3.442,
+     "hi": 4.81
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "strangle": 1
     },
-    "gain": 0.1218,
+    "gain": 0.099,
     "worth": {
-     "m": 3.8677,
-     "lo": 3.6722,
-     "hi": 4.1115
+     "m": 4.4232,
+     "lo": 3.7125,
+     "hi": 4.833
     },
     "worthRuler": {
-     "m": 4.2874,
-     "lo": 3.9156,
-     "hi": 4.4947
+     "m": 4.1212,
+     "lo": 3.442,
+     "hi": 4.81
     },
     "worthStat": {
-     "m": 3.6502,
-     "lo": 3.2689,
-     "hi": 4.131
+     "m": 3.6667,
+     "lo": 2.7742,
+     "hi": 5.0256
     },
     "price": 4.21,
-    "net": 0.0774,
+    "net": -0.0888,
     "verdict": "within its interval",
     "between": [
-     "armor 2 (3.7)",
-     "inspiring 1 (3.96)"
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:13:42.780Z",
-   "seconds": 78
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:31:07.987Z",
+   "seconds": 22
   },
   "global|stunOnHit=1": {
    "key": "stunOnHit=1",
@@ -19008,74 +19054,74 @@
    "cards": [
     "goliath-tentacle"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 8.2022,
-     "lo": 7.7423,
-     "hi": 9.2864
+     "fights": 200,
+     "m": 9.0627,
+     "lo": 7.7227,
+     "hi": 10.3557
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "sweep": 5
     },
-    "gain": 0.2348,
+    "gain": 0.219,
     "worth": {
-     "m": 7.4601,
-     "lo": 7.1446,
-     "hi": 7.955
+     "m": 9.7847,
+     "lo": 8.2217,
+     "hi": 10.8312
     },
     "worthRuler": {
-     "m": 8.2022,
-     "lo": 7.7423,
-     "hi": 9.2864
+     "m": 9.0627,
+     "lo": 7.7227,
+     "hi": 10.3557
     },
     "worthStat": {
-     "m": 7.0406,
-     "lo": 6.3195,
-     "hi": 7.89
+     "m": 8.1111,
+     "lo": 6.0662,
+     "hi": 11.7059
     },
     "price": 8.04,
-    "net": 0.1622,
+    "net": 1.0227,
     "verdict": "within its interval",
     "between": [
      "onReadyGold 1 (6.65)",
      "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:59:17.076Z",
-   "seconds": 65
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:56:48.710Z",
+   "seconds": 20
   },
   "global|swipe=1": {
    "key": "swipe=1",
@@ -19571,80 +19617,90 @@
    "class": "keyword",
    "kind": "measure",
    "n": true,
-   "nCards": 3,
+   "nCards": 1,
    "cards": [
-    "mangrove-monitor",
-    "otter-angler",
-    "anhinga-spearbird"
+    "swordfish-spearman"
    ],
-   "fights": 200,
+   "fights": 700,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 2.7452,
-     "lo": 2.2067,
-     "hi": 3.0605
+     "m": 2.4493,
+     "lo": 0.8467,
+     "hi": 3.0389
+    },
+    {
+     "fights": 400,
+     "m": 2.3476,
+     "lo": 1.2014,
+     "hi": 2.8246
+    },
+    {
+     "fights": 700,
+     "m": 2.5592,
+     "lo": 1.9363,
+     "hi": 2.8909
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0296,
-    "lo": 0.0249,
-    "hi": 0.0341
+    "m": 0.0222,
+    "lo": 0.0195,
+    "hi": 0.0246
    },
    "statRate": {
-    "m": 0.0352,
-    "lo": 0.0277,
-    "hi": 0.0433
+    "m": 0.023,
+    "lo": 0.0188,
+    "hi": 0.0274
    },
    "kappa": {
-    "m": 1.1888,
-    "lo": 0.9618,
-    "hi": 1.4704
+    "m": 1.0355,
+    "lo": 0.8536,
+    "hi": 1.241
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0092,
+    "gain": -0.0056,
     "worthStat": {
-     "m": 0.2604,
-     "lo": -0.2258,
-     "hi": 0.627
+     "m": -0.2426,
+     "lo": -0.758,
+     "hi": 0.1593
     }
    },
    "test": {
     "effects": {
      "trident": true
     },
-    "gain": 0.075,
+    "gain": 0.0507,
     "worth": {
-     "m": 2.5323,
-     "lo": 1.9746,
-     "hi": 3.1972
+     "m": 2.2868,
+     "lo": 1.7627,
+     "hi": 2.8173
     },
     "worthRuler": {
-     "m": 2.7452,
-     "lo": 2.2067,
-     "hi": 3.0605
+     "m": 2.5592,
+     "lo": 1.9363,
+     "hi": 2.8909
     },
     "worthStat": {
-     "m": 2.1302,
-     "lo": 1.4783,
-     "hi": 2.8671
+     "m": 2.2084,
+     "lo": 1.5857,
+     "hi": 2.9691
     },
     "price": 2.28,
-    "net": 0.4652,
+    "net": 0.2792,
     "verdict": "within its interval",
     "between": [
-     "armor 1 (2.33)",
-     "poison 1 (2.72)"
+     "quick (2.23)",
+     "armor 1 (2.33)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T17:20:39.173Z",
-   "seconds": 21
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:59:22.214Z",
+   "seconds": 63
   },
   "global|tsunami=2": {
    "key": "tsunami=2",
@@ -19658,74 +19714,74 @@
    "cards": [
     "fathom-leviathan"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 9.0202,
-     "lo": 8.4523,
-     "hi": 10.1966
+     "fights": 200,
+     "m": 12.8157,
+     "lo": 10.6149,
+     "hi": 15.4732
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "tsunami": 2
     },
-    "gain": 0.2606,
+    "gain": 0.303,
     "worth": {
-     "m": 8.2782,
-     "lo": 7.8635,
-     "hi": 8.9166
+     "m": 13.5377,
+     "lo": 10.8677,
+     "hi": 15.8817
     },
     "worthRuler": {
-     "m": 9.0202,
-     "lo": 8.4523,
-     "hi": 10.1966
+     "m": 12.8157,
+     "lo": 10.6149,
+     "hi": 15.4732
     },
     "worthStat": {
-     "m": 7.8126,
-     "lo": 7.0712,
-     "hi": 8.7889
+     "m": 11.2222,
+     "lo": 8.5,
+     "hi": 16.6667
     },
     "price": 8.34,
-    "net": 0.6802,
+    "net": 4.4757,
     "verdict": "under-priced",
     "between": [
      "onReadyGold 1 (6.65)",
      "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-21T00:06:27.138Z",
-   "seconds": 67
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:59:42.885Z",
+   "seconds": 18
   },
   "global|twinShot=1": {
    "key": "twinShot=1",
@@ -21607,79 +21663,78 @@
    "class": "keyword",
    "kind": "measure",
    "n": true,
-   "nCards": 2,
+   "nCards": 1,
    "cards": [
-    "venomlord-serpent",
-    "hedgehog-herbalist"
+    "venomlord-serpent"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 0.2593,
-     "lo": 0.1806,
-     "hi": 0.3632
+     "fights": 200,
+     "m": 0.2902,
+     "lo": 0.1291,
+     "hi": 0.8467
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "immunity": true
     },
-    "gain": 0.0122,
+    "gain": 0.014,
     "worth": {
-     "m": 0.3865,
-     "lo": 0.274,
-     "hi": 0.5233
+     "m": 0.6255,
+     "lo": 0.2667,
+     "hi": 1.0836
     },
     "worthRuler": {
-     "m": 0.2593,
-     "lo": 0.1806,
-     "hi": 0.3632
+     "m": 0.2902,
+     "lo": 0.1291,
+     "hi": 0.8467
     },
     "worthStat": {
-     "m": 0.3648,
-     "lo": 0.2526,
-     "hi": 0.5017
+     "m": 0.5185,
+     "lo": 0.2105,
+     "hi": 0.9048
     },
     "price": 0.3,
-    "net": -0.0407,
+    "net": -0.0098,
     "verdict": "within its interval",
     "between": [
-     "-",
-     "shell 2 (0.57)"
+     "shell 2 (0.57)",
+     "quick (2.23)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:30:30.991Z",
-   "seconds": 79
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:49:18.792Z",
+   "seconds": 19
   },
   "global|sequestration": {
    "key": "sequestration",
@@ -23141,74 +23196,74 @@
     "amber-cicada",
     "phoenix-mushrooms"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.8819,
-     "lo": 4.5202,
-     "hi": 5.4182
+     "fights": 200,
+     "m": 4.5233,
+     "lo": 3.5315,
+     "hi": 5.1421
     }
    ],
-   "fingerprint": "d5de560e99f2",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0242,
-    "lo": 0.0217,
-    "hi": 0.0267
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0216,
-    "lo": 0.0174,
-    "hi": 0.0253
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.8919,
-    "lo": 0.7335,
-    "hi": 1.0392
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.008,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.3705,
-     "lo": -0.88,
-     "hi": 0.0564
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "sleepPowder": 1
     },
-    "gain": 0.1239,
+    "gain": 0.105,
     "worth": {
-     "m": 5.1166,
-     "lo": 4.7005,
-     "hi": 5.6839
+     "m": 4.6913,
+     "lo": 3.7992,
+     "hi": 5.3845
     },
     "worthRuler": {
-     "m": 4.8819,
-     "lo": 4.5202,
-     "hi": 5.4182
+     "m": 4.5233,
+     "lo": 3.5315,
+     "hi": 5.1421
     },
     "worthStat": {
-     "m": 5.7366,
-     "lo": 4.8894,
-     "hi": 6.9964
+     "m": 3.8889,
+     "lo": 2.7523,
+     "hi": 5.4091
     },
     "price": 4.42,
-    "net": 0.4619,
-    "verdict": "under-priced",
+    "net": 0.1033,
+    "verdict": "within its interval",
     "between": [
-     "sweep 2 (5.08)",
-     "onReadyGold 1 (6.65)"
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-04T13:24:11.159Z",
-   "seconds": 51
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:39:35.602Z",
+   "seconds": 25
   },
   "global|poisonBarbs=1": {
    "key": "poisonBarbs=1",
@@ -23218,83 +23273,85 @@
    "class": "keyword",
    "kind": "measure",
    "n": 1,
-   "nCards": 6,
+   "nCards": 2,
    "cards": [
-    "clownfish-scout",
     "rootworm-colony",
-    "bombardier-beetle",
-    "ladybird-guard",
-    "garden-tiger-moth",
     "man-o-war"
    ],
-   "fights": 200,
+   "fights": 400,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 2.6784,
-     "lo": 1.815,
-     "hi": 3.1683
+     "m": 2.3835,
+     "lo": 1.1925,
+     "hi": 2.805
+    },
+    {
+     "fights": 400,
+     "m": 2.3909,
+     "lo": 1.7381,
+     "hi": 2.72
     }
    ],
-   "fingerprint": "f73c55d83377",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0228,
-    "lo": 0.0186,
-    "hi": 0.0281
+    "m": 0.0222,
+    "lo": 0.019,
+    "hi": 0.0258
    },
    "statRate": {
-    "m": 0.0206,
-    "lo": 0.0125,
-    "hi": 0.0294
+    "m": 0.0217,
+    "lo": 0.0157,
+    "hi": 0.0279
    },
    "kappa": {
-    "m": 0.9031,
-    "lo": 0.555,
-    "hi": 1.2248
+    "m": 0.9796,
+    "lo": 0.75,
+    "hi": 1.2125
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0019,
+    "gain": -0.012,
     "worthStat": {
-     "m": 0.0909,
-     "lo": -1.05,
-     "hi": 0.8657
+     "m": -0.5517,
+     "lo": -1.287,
+     "hi": -0.0383
     }
    },
    "test": {
     "effects": {
      "poisonBarbs": 1
     },
-    "gain": 0.0525,
+    "gain": 0.048,
     "worth": {
-     "m": 2.2988,
-     "lo": 1.5647,
-     "hi": 3.0105
+     "m": 2.1618,
+     "lo": 1.7447,
+     "hi": 2.5757
     },
     "worthRuler": {
-     "m": 2.6784,
-     "lo": 1.815,
-     "hi": 3.1683
+     "m": 2.3909,
+     "lo": 1.7381,
+     "hi": 2.72
     },
     "worthStat": {
-     "m": 2.5455,
-     "lo": 1.5211,
-     "hi": 4.4651
+     "m": 2.2069,
+     "lo": 1.6048,
+     "hi": 3.0244
     },
     "price": 2.9,
-    "net": -0.2216,
-    "verdict": "within its interval",
+    "net": -0.5091,
+    "verdict": "over-priced",
     "between": [
-     "quick (2.23)",
-     "armor 1 (2.33)"
+     "shell 2 (0.57)",
+     "quick (2.23)"
     ]
    },
-   "statBase": 21.25,
-   "measuredAt": "2026-12-05T23:51:01.621Z",
-   "seconds": 30
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:37:31.833Z",
+   "seconds": 44
   },
   "global|poisonBarbs=2": {
    "key": "poisonBarbs=2",
@@ -23306,76 +23363,76 @@
    "n": 2,
    "nCards": 1,
    "cards": [
-    "pincushion-urchin"
+    "lions-mane-jelly"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 6.122,
-     "lo": 5.6927,
-     "hi": 7.0428
+     "fights": 200,
+     "m": 5.1175,
+     "lo": 4.1949,
+     "hi": 5.7936
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "poisonBarbs": 2
     },
-    "gain": 0.1693,
+    "gain": 0.118,
     "worth": {
-     "m": 5.3888,
-     "lo": 5.176,
-     "hi": 5.7339
+     "m": 5.2721,
+     "lo": 4.3623,
+     "hi": 5.9302
     },
     "worthRuler": {
-     "m": 6.122,
-     "lo": 5.6927,
-     "hi": 7.0428
+     "m": 5.1175,
+     "lo": 4.1949,
+     "hi": 5.7936
     },
     "worthStat": {
-     "m": 5.0768,
-     "lo": 4.5308,
-     "hi": 5.6706
+     "m": 4.3704,
+     "lo": 3.3383,
+     "hi": 6.2273
     },
-    "price": 3.2,
-    "net": 2.922,
-    "verdict": "under-priced",
+    "price": 6.12,
+    "net": -1.0025,
+    "verdict": "over-priced",
     "between": [
      "sweep 2 (5.08)",
      "onReadyGold 1 (6.65)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:44:39.339Z",
-   "seconds": 56
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:53:50.365Z",
+   "seconds": 19
   },
   "global|poisonPowder=1": {
    "key": "poisonPowder=1",
@@ -23389,74 +23446,74 @@
    "cards": [
     "fungus-gnat-cloud"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 3.0121,
-     "lo": 2.8319,
-     "hi": 3.5218
+     "fights": 200,
+     "m": 3.0484,
+     "lo": 2.4569,
+     "hi": 3.4912
     }
    ],
-   "fingerprint": "d5de560e99f2",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0242,
-    "lo": 0.0217,
-    "hi": 0.0267
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0216,
-    "lo": 0.0174,
-    "hi": 0.0253
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.8919,
-    "lo": 0.7335,
-    "hi": 1.0392
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.008,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.3705,
-     "lo": -0.88,
-     "hi": 0.0564
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "poisonPowder": 1
     },
-    "gain": 0.0741,
+    "gain": 0.069,
     "worth": {
-     "m": 3.0617,
-     "lo": 2.6725,
-     "hi": 3.4565
+     "m": 3.0828,
+     "lo": 2.2619,
+     "hi": 3.6651
     },
     "worthRuler": {
-     "m": 3.0121,
-     "lo": 2.8319,
-     "hi": 3.5218
+     "m": 3.0484,
+     "lo": 2.4569,
+     "hi": 3.4912
     },
     "worthStat": {
-     "m": 3.4327,
-     "lo": 2.8187,
-     "hi": 4.2705
+     "m": 2.5556,
+     "lo": 1.8491,
+     "hi": 3.5152
     },
     "price": 4.22,
-    "net": -1.2079,
+    "net": -1.1716,
     "verdict": "over-priced",
     "between": [
      "rage (3.01)",
      "armor 2 (3.7)"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-04T13:23:20.164Z",
-   "seconds": 56
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:54:10.157Z",
+   "seconds": 20
   },
   "global|poisonPowder=2": {
    "key": "poisonPowder=2",
@@ -23472,74 +23529,74 @@
     "ash-moth",
     "puffball-bombardier"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 7.2438,
-     "lo": 6.5439,
-     "hi": 7.8644
+     "fights": 200,
+     "m": 7.4095,
+     "lo": 6.303,
+     "hi": 8.6028
     }
    ],
-   "fingerprint": "d5de560e99f2",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0242,
-    "lo": 0.0217,
-    "hi": 0.0267
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0216,
-    "lo": 0.0174,
-    "hi": 0.0253
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.8919,
-    "lo": 0.7335,
-    "hi": 1.0392
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.008,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.3705,
-     "lo": -0.88,
-     "hi": 0.0564
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "poisonPowder": 2
     },
-    "gain": 0.1754,
+    "gain": 0.182,
     "worth": {
-     "m": 7.2438,
-     "lo": 6.7139,
-     "hi": 7.862
+     "m": 8.1316,
+     "lo": 6.9898,
+     "hi": 9.0123
     },
     "worthRuler": {
-     "m": 7.2438,
-     "lo": 6.5439,
-     "hi": 7.8644
+     "m": 7.4095,
+     "lo": 6.303,
+     "hi": 8.6028
     },
     "worthStat": {
-     "m": 8.1216,
-     "lo": 6.9065,
-     "hi": 9.6813
+     "m": 6.7407,
+     "lo": 5.1831,
+     "hi": 9.2821
     },
     "price": 7.62,
-    "net": -0.3762,
+    "net": -0.2105,
     "verdict": "within its interval",
     "between": [
      "onReadyGold 1 (6.65)",
      "-"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-04T13:22:23.882Z",
-   "seconds": 45
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:30:46.017Z",
+   "seconds": 21
   },
   "global|keenSense={\"sees\":\"dark\"}": {
    "key": "keenSense={\"sees\":\"dark\"}",
@@ -24326,82 +24383,91 @@
    "class": "keyword",
    "kind": "measure",
    "n": 1,
-   "nCards": 5,
+   "nCards": 2,
    "cards": [
-    "quill-thorn-boar",
-    "berserker-boar",
-    "basalt-boar",
-    "mantis-shrimp",
-    "barkplate-beetle"
+    "elderhorn-monarch",
+    "warhorse-charger"
    ],
-   "fights": 1000,
+   "fights": 700,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": -1.7828,
-     "lo": -2.3125,
-     "hi": -1.4436
+     "fights": 200,
+     "m": -1.14,
+     "lo": -3.2645,
+     "hi": -0.627
+    },
+    {
+     "fights": 400,
+     "m": -1.1703,
+     "lo": -2.3559,
+     "hi": -0.7717
+    },
+    {
+     "fights": 700,
+     "m": -1.3116,
+     "lo": -1.8771,
+     "hi": -0.9537
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0222,
+    "lo": 0.0195,
+    "hi": 0.0246
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.023,
+    "lo": 0.0188,
+    "hi": 0.0274
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.0355,
+    "lo": 0.8536,
+    "hi": 1.241
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0056,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.2426,
+     "lo": -0.758,
+     "hi": 0.1593
     }
    },
    "test": {
     "effects": {
      "recoil": 1
     },
-    "gain": -0.0837,
+    "gain": -0.0579,
     "worth": {
-     "m": -2.6626,
-     "lo": -3.0706,
-     "hi": -2.3541
+     "m": -2.6089,
+     "lo": -3.2784,
+     "hi": -2.0349
     },
     "worthRuler": {
-     "m": -1.7828,
-     "lo": -2.3125,
-     "hi": -1.4436
+     "m": -1.3116,
+     "lo": -1.8771,
+     "hi": -0.9537
     },
     "worthStat": {
-     "m": -2.5084,
-     "lo": -2.9523,
-     "hi": -2.181
+     "m": -2.5194,
+     "lo": -3.2902,
+     "hi": -1.9094
     },
-    "price": -3.46,
-    "net": 1.6772,
-    "verdict": "under-priced",
+    "price": -1.78,
+    "net": 0.4684,
+    "verdict": "within its interval",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:02:58.317Z",
-   "seconds": 26
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:38:46.465Z",
+   "seconds": 75
   },
   "global|foraging=1": {
    "key": "foraging=1",
@@ -24890,36 +24956,36 @@
    "stages": [
     {
      "fights": 200,
-     "m": 4.6232,
-     "lo": 4.1613,
-     "hi": 5.1448
+     "m": 4.9871,
+     "lo": 3.6843,
+     "hi": 5.4737
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0296,
-    "lo": 0.0249,
-    "hi": 0.0341
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0352,
-    "lo": 0.0277,
-    "hi": 0.0433
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.1888,
-    "lo": 0.9618,
-    "hi": 1.4704
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0092,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.2604,
-     "lo": -0.2258,
-     "hi": 0.627
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -24933,33 +24999,33 @@
       }
      ]
     },
-    "gain": 0.1346,
+    "gain": 0.114,
     "worth": {
-     "m": 4.5441,
-     "lo": 3.8951,
-     "hi": 5.3811
+     "m": 5.0934,
+     "lo": 4.0417,
+     "hi": 6.0732
     },
     "worthRuler": {
-     "m": 4.6232,
-     "lo": 4.1613,
-     "hi": 5.1448
+     "m": 4.9871,
+     "lo": 3.6843,
+     "hi": 5.4737
     },
     "worthStat": {
-     "m": 3.8225,
-     "lo": 2.9749,
-     "hi": 4.855
+     "m": 4.2222,
+     "lo": 3.0182,
+     "hi": 6.1818
     },
-    "price": 1.35,
-    "net": 3.2732,
+    "price": 3,
+    "net": 1.9871,
     "verdict": "under-priced",
     "between": [
-     "inspiring 1 (3.96)",
-     "poison 2 (4.75)"
+     "sweep 2 (5.08)",
+     "onReadyGold 1 (6.65)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T17:45:53.047Z",
-   "seconds": 20
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:31:49.307Z",
+   "seconds": 22
   },
   "global|ambush=3": {
    "key": "ambush=3",
@@ -24971,77 +25037,77 @@
    "n": 3,
    "nCards": 2,
    "cards": [
-    "adder-ambusher",
-    "ford-kingfisher"
+    "ford-kingfisher",
+    "cottonmouth-matriarch"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 2.3569,
-     "lo": 2.07,
-     "hi": 2.5591
+     "fights": 200,
+     "m": 2.4493,
+     "lo": 1.5844,
+     "hi": 2.8978
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "ambush": 3
     },
-    "gain": 0.0695,
+    "gain": 0.052,
     "worth": {
-     "m": 2.2079,
-     "lo": 2.0219,
-     "hi": 2.4627
+     "m": 2.3233,
+     "lo": 1.6394,
+     "hi": 2.7724
     },
     "worthRuler": {
-     "m": 2.3569,
-     "lo": 2.07,
-     "hi": 2.5591
+     "m": 2.4493,
+     "lo": 1.5844,
+     "hi": 2.8978
     },
     "worthStat": {
-     "m": 2.0837,
-     "lo": 1.8195,
-     "hi": 2.4162
+     "m": 1.9259,
+     "lo": 1.3684,
+     "hi": 2.6486
     },
     "price": 2.38,
-    "net": -0.0231,
+    "net": 0.0693,
     "verdict": "within its interval",
     "between": [
-     "shell 2 (0.57)",
-     "quick (2.23)"
+     "quick (2.23)",
+     "armor 1 (2.33)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:14:57.448Z",
-   "seconds": 75
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:32:32.814Z",
+   "seconds": 22
   },
   "global|cure=1": {
    "key": "cure=1",
@@ -25051,79 +25117,80 @@
    "class": "keyword",
    "kind": "measure",
    "n": 1,
-   "nCards": 2,
+   "nCards": 3,
    "cards": [
-    "phoenix-fledgling",
+    "mudpuppy",
+    "cleaner-wrasse",
     "marsh-mallow-hare"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 0.0604,
-     "lo": 0.0239,
-     "hi": 0.1089
+     "fights": 200,
+     "m": 0.0415,
+     "lo": -0.0463,
+     "hi": 0.1689
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "cure": 1
     },
-    "gain": 0.0028,
+    "gain": 0.002,
     "worth": {
-     "m": 0.09,
-     "lo": 0.0366,
-     "hi": 0.1546
+     "m": 0.0894,
+     "lo": -0.0772,
+     "hi": 0.2563
     },
     "worthRuler": {
-     "m": 0.0604,
-     "lo": 0.0239,
-     "hi": 0.1089
+     "m": 0.0415,
+     "lo": -0.0463,
+     "hi": 0.1689
     },
     "worthStat": {
-     "m": 0.0849,
-     "lo": 0.034,
-     "hi": 0.1456
+     "m": 0.0741,
+     "lo": -0.0611,
+     "hi": 0.252
     },
     "price": 0.5,
-    "net": -0.4396,
+    "net": -0.4585,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:20:02.078Z",
-   "seconds": 77
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:30:02.325Z",
+   "seconds": 21
   },
   "global|daunt={\"v\":1,\"lasts\":\"lasting\"}": {
    "key": "daunt={\"v\":1,\"lasts\":\"lasting\"}",
@@ -25480,77 +25547,77 @@
    "n": 1,
    "nCards": 2,
    "cards": [
-    "nightshade-moth",
-    "apollo-butterfly"
+    "clover-butterfly",
+    "garden-tiger-moth"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.7232,
-     "lo": 4.6043,
-     "hi": 5.4497
+     "fights": 200,
+     "m": 6.3239,
+     "lo": 5.6072,
+     "hi": 7.4021
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "paralysisPowder": 1
     },
-    "gain": 0.1488,
+    "gain": 0.155,
     "worth": {
-     "m": 4.7364,
-     "lo": 4.4779,
-     "hi": 5.045
+     "m": 6.9252,
+     "lo": 5.9079,
+     "hi": 7.7644
     },
     "worthRuler": {
-     "m": 4.7232,
-     "lo": 4.6043,
-     "hi": 5.4497
+     "m": 6.3239,
+     "lo": 5.6072,
+     "hi": 7.4021
     },
     "worthStat": {
-     "m": 4.4622,
-     "lo": 3.9774,
-     "hi": 4.9869
+     "m": 5.7407,
+     "lo": 4.4034,
+     "hi": 7.7838
     },
-    "price": 3.34,
-    "net": 1.3832,
+    "price": 4.72,
+    "net": 1.6039,
     "verdict": "under-priced",
     "between": [
-     "inspiring 1 (3.96)",
-     "poison 2 (4.75)"
+     "onReadyGold 1 (6.65)",
+     "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:07:49.322Z",
-   "seconds": 64
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:36:47.304Z",
+   "seconds": 26
   },
   "global|pierce=3": {
    "key": "pierce=3",
@@ -25865,36 +25932,36 @@
    "stages": [
     {
      "fights": 200,
-     "m": 0.494,
-     "lo": 0.298,
-     "hi": 0.9969
+     "m": 0.0415,
+     "lo": 0,
+     "hi": 0.1672
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0296,
-    "lo": 0.0249,
-    "hi": 0.0341
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0352,
-    "lo": 0.0277,
-    "hi": 0.0433
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.1888,
-    "lo": 0.9618,
-    "hi": 1.4704
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0092,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.2604,
-     "lo": -0.2258,
-     "hi": 0.627
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -25903,33 +25970,33 @@
       "Ants"
      ]
     },
-    "gain": 0.0217,
+    "gain": 0.002,
     "worth": {
-     "m": 0.7316,
-     "lo": 0.4923,
-     "hi": 1.0033
+     "m": 0.0894,
+     "lo": 0,
+     "hi": 0.281
     },
     "worthRuler": {
-     "m": 0.494,
-     "lo": 0.298,
-     "hi": 0.9969
+     "m": 0.0415,
+     "lo": 0,
+     "hi": 0.1672
     },
     "worthStat": {
-     "m": 0.6154,
-     "lo": 0.3951,
-     "hi": 0.8917
+     "m": 0.0741,
+     "lo": 0,
+     "hi": 0.2424
     },
     "price": 3.13,
-    "net": -2.636,
+    "net": -3.0885,
     "verdict": "over-priced",
     "between": [
-     "shell 2 (0.57)",
-     "quick (2.23)"
+     "-",
+     "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T18:06:13.503Z",
-   "seconds": 20
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:40:22.563Z",
+   "seconds": 25
   },
   "global|tide=2": {
    "key": "tide=2",
@@ -26115,41 +26182,41 @@
    "cards": [
     "fruit-bat"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 3.714,
-     "lo": 3.2833,
-     "hi": 4.1265
+     "fights": 200,
+     "m": 3.1634,
+     "lo": 2.7613,
+     "hi": 3.9912
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -26165,33 +26232,33 @@
       }
      ]
     },
-    "gain": 0.1098,
+    "gain": 0.078,
     "worth": {
-     "m": 3.4953,
-     "lo": 3.3162,
-     "hi": 3.7224
+     "m": 3.485,
+     "lo": 2.731,
+     "hi": 3.9584
     },
     "worthRuler": {
-     "m": 3.714,
-     "lo": 3.2833,
-     "hi": 4.1265
+     "m": 3.1634,
+     "lo": 2.7613,
+     "hi": 3.9912
     },
     "worthStat": {
-     "m": 3.2929,
-     "lo": 2.9424,
-     "hi": 3.71
+     "m": 2.8889,
+     "lo": 2.1935,
+     "hi": 3.9604
     },
-    "price": 1.2,
-    "net": 2.514,
-    "verdict": "under-priced",
+    "price": 3.72,
+    "net": -0.5566,
+    "verdict": "within its interval",
     "between": [
      "rage (3.01)",
      "armor 2 (3.7)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:12:17.254Z",
-   "seconds": 62
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:40:44.689Z",
+   "seconds": 22
   },
   "global|T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"sturdy\",\"sturdy\":true}": {
    "key": "T:onAllyPlayed>grant {\"on\":\"onAllyPlayed\",\"do\":\"grant\",\"who\":\"ally\",\"sub\":\"subject\",\"skill\":\"sturdy\",\"sturdy\":true}",
@@ -26649,36 +26716,36 @@
    "stages": [
     {
      "fights": 200,
-     "m": 0.0475,
+     "m": 0.0829,
      "lo": 0,
-     "hi": 0.1315
+     "hi": 0.271
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0296,
-    "lo": 0.0249,
-    "hi": 0.0341
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0352,
-    "lo": 0.0277,
-    "hi": 0.0433
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.1888,
-    "lo": 0.9618,
-    "hi": 1.4704
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0092,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.2604,
-     "lo": -0.2258,
-     "hi": 0.627
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -26692,33 +26759,33 @@
       }
      ]
     },
-    "gain": 0.0021,
+    "gain": 0.004,
     "worth": {
-     "m": 0.0703,
+     "m": 0.1787,
      "lo": 0,
-     "hi": 0.1641
+     "hi": 0.3778
     },
     "worthRuler": {
-     "m": 0.0475,
+     "m": 0.0829,
      "lo": 0,
-     "hi": 0.1315
+     "hi": 0.271
     },
     "worthStat": {
-     "m": 0.0592,
+     "m": 0.1481,
      "lo": 0,
-     "hi": 0.146
+     "hi": 0.3333
     },
     "price": 1,
-    "net": -0.9525,
+    "net": -0.9171,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T18:11:59.415Z",
-   "seconds": 18
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:41:31.907Z",
+   "seconds": 22
   },
   "global|T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":3}": {
    "key": "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"resource\":\"lumber\",\"amount\":3}",
@@ -26911,41 +26978,41 @@
    "cards": [
     "echo-matriarch"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.1708,
-     "lo": 3.5564,
-     "hi": 4.3928
+     "fights": 200,
+     "m": 3.8524,
+     "lo": 3.05,
+     "hi": 4.9604
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -26958,33 +27025,33 @@
       }
      ]
     },
-    "gain": 0.1161,
+    "gain": 0.095,
     "worth": {
-     "m": 3.6942,
-     "lo": 3.442,
-     "hi": 4.0077
+     "m": 4.2445,
+     "lo": 3.2108,
+     "hi": 5.0588
     },
     "worthRuler": {
-     "m": 4.1708,
-     "lo": 3.5564,
-     "hi": 4.3928
+     "m": 3.8524,
+     "lo": 3.05,
+     "hi": 4.9604
     },
     "worthStat": {
-     "m": 3.4803,
-     "lo": 3.0271,
-     "hi": 3.9914
+     "m": 3.5185,
+     "lo": 2.3866,
+     "hi": 5.1959
     },
-    "price": 1.08,
-    "net": 3.0908,
-    "verdict": "under-priced",
+    "price": 4.17,
+    "net": -0.3176,
+    "verdict": "within its interval",
     "between": [
-     "rage (3.01)",
-     "armor 2 (3.7)"
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:16:51.853Z",
-   "seconds": 62
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:41:52.822Z",
+   "seconds": 21
   },
   "global|T:onSpawn>rend {\"on\":\"onSpawn\",\"do\":\"rend\",\"who\":\"enemy\",\"sub\":\"adjacent\",\"amount\":1}": {
    "key": "T:onSpawn>rend {\"on\":\"onSpawn\",\"do\":\"rend\",\"who\":\"enemy\",\"sub\":\"adjacent\",\"amount\":1}",
@@ -27270,74 +27337,74 @@
    "cards": [
     "eagle-sharpshooter"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 7.8484,
-     "lo": 7.3724,
-     "hi": 8.8388
+     "fights": 200,
+     "m": 8.4818,
+     "lo": 7.2098,
+     "hi": 9.6605
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "arrow": 3
     },
-    "gain": 0.2236,
+    "gain": 0.206,
     "worth": {
-     "m": 7.1153,
-     "lo": 6.8004,
-     "hi": 7.5696
+     "m": 9.2039,
+     "lo": 7.9485,
+     "hi": 9.9378
     },
     "worthRuler": {
-     "m": 7.8484,
-     "lo": 7.3724,
-     "hi": 8.8388
+     "m": 8.4818,
+     "lo": 7.2098,
+     "hi": 9.6605
     },
     "worthStat": {
-     "m": 6.7033,
-     "lo": 5.9965,
-     "hi": 7.5212
+     "m": 7.6296,
+     "lo": 5.9167,
+     "hi": 10.4416
     },
-    "price": 9.39,
-    "net": -1.5416,
-    "verdict": "over-priced",
+    "price": 7.85,
+    "net": 0.6318,
+    "verdict": "within its interval",
     "between": [
      "onReadyGold 1 (6.65)",
      "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:21:27.847Z",
-   "seconds": 56
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:44:49.323Z",
+   "seconds": 20
   },
   "global|arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}": {
    "key": "arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}",
@@ -27440,45 +27507,47 @@
     "type": "poison",
     "form": "bolt"
    },
-   "nCards": 1,
+   "nCards": 3,
    "cards": [
+    "spitting-cobra",
+    "horned-lizard",
     "rinkhals-spitter"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.2699,
-     "lo": 3.8726,
-     "hi": 4.47
+     "fights": 200,
+     "m": 3.189,
+     "lo": 2.7492,
+     "hi": 4.0917
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -27489,33 +27558,33 @@
       "form": "bolt"
      }
     },
-    "gain": 0.1207,
+    "gain": 0.08,
     "worth": {
-     "m": 3.8333,
-     "lo": 3.6235,
-     "hi": 4.1211
+     "m": 3.5743,
+     "lo": 2.6785,
+     "hi": 4.1802
     },
     "worthRuler": {
-     "m": 4.2699,
-     "lo": 3.8726,
-     "hi": 4.47
+     "m": 3.189,
+     "lo": 2.7492,
+     "hi": 4.0917
     },
     "worthStat": {
-     "m": 3.6177,
-     "lo": 3.2158,
-     "hi": 4.1079
+     "m": 2.963,
+     "lo": 2.125,
+     "hi": 4.0541
     },
     "price": 3.53,
-    "net": 0.7399,
-    "verdict": "under-priced",
+    "net": -0.341,
+    "verdict": "within its interval",
     "between": [
-     "armor 2 (3.7)",
-     "inspiring 1 (3.96)"
+     "rage (3.01)",
+     "armor 2 (3.7)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:59:03.090Z",
-   "seconds": 71
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:28:06.628Z",
+   "seconds": 21
   },
   "global|arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}": {
    "key": "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
@@ -27529,45 +27598,47 @@
     "type": "water",
     "form": "bolt"
    },
-   "nCards": 1,
+   "nCards": 3,
    "cards": [
+    "beaver-builder",
+    "lodge-engineer",
     "archerfish"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 4.5649,
-     "lo": 4.4222,
-     "hi": 5.032
+     "fights": 200,
+     "m": 4.39,
+     "lo": 3.4908,
+     "hi": 5.025
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -27578,33 +27649,33 @@
       "form": "bolt"
      }
     },
-    "gain": 0.139,
+    "gain": 0.103,
     "worth": {
-     "m": 4.4157,
-     "lo": 4.2327,
-     "hi": 4.7094
+     "m": 4.6019,
+     "lo": 3.772,
+     "hi": 5.0989
     },
     "worthRuler": {
-     "m": 4.5649,
-     "lo": 4.4222,
-     "hi": 5.032
+     "m": 4.39,
+     "lo": 3.4908,
+     "hi": 5.025
     },
     "worthStat": {
-     "m": 4.1674,
-     "lo": 3.722,
-     "hi": 4.6667
+     "m": 3.8148,
+     "lo": 2.871,
+     "hi": 5.2609
     },
     "price": 4.76,
-    "net": -0.1951,
+    "net": -0.37,
     "verdict": "within its interval",
     "between": [
      "inspiring 1 (3.96)",
      "poison 2 (4.75)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:00:17.585Z",
-   "seconds": 74
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:28:30.944Z",
+   "seconds": 24
   },
   "global|arrow={\"v\":2,\"bramble\":true}": {
    "key": "arrow={\"v\":2,\"bramble\":true}",
@@ -28053,74 +28124,74 @@
    "cards": [
     "alligator-gar"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 6.7938,
-     "lo": 6.4257,
-     "hi": 7.6904
+     "fights": 200,
+     "m": 6.2913,
+     "lo": 5.5402,
+     "hi": 7.5652
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "bleed": 3
     },
-    "gain": 0.1905,
+    "gain": 0.154,
     "worth": {
-     "m": 6.0518,
-     "lo": 5.8447,
-     "hi": 6.3794
+     "m": 6.8806,
+     "lo": 5.875,
+     "hi": 7.5756
     },
     "worthRuler": {
-     "m": 6.7938,
-     "lo": 6.4257,
-     "hi": 7.6904
+     "m": 6.2913,
+     "lo": 5.5402,
+     "hi": 7.5652
     },
     "worthStat": {
-     "m": 5.7114,
-     "lo": 5.1429,
-     "hi": 6.3231
+     "m": 5.7037,
+     "lo": 4.391,
+     "hi": 7.7808
     },
     "price": 6.61,
-    "net": 0.1838,
+    "net": -0.3187,
     "verdict": "within its interval",
     "between": [
-     "sweep 2 (5.08)",
-     "onReadyGold 1 (6.65)"
+     "onReadyGold 1 (6.65)",
+     "-"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:02:45.103Z",
-   "seconds": 72
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:45:12.673Z",
+   "seconds": 23
   },
   "global|bludgeon": {
    "key": "bludgeon",
@@ -28482,42 +28553,42 @@
    "stages": [
     {
      "fights": 200,
-     "m": 3.8539,
-     "lo": 2.8467,
-     "hi": 5.1337
+     "m": 3.4156,
+     "lo": 2.7609,
+     "hi": 4.95
     },
     {
      "fights": 400,
-     "m": 4.0815,
-     "lo": 2.96,
-     "hi": 4.86
+     "m": 3.5028,
+     "lo": 2.95,
+     "hi": 4.4592
     }
    ],
-   "fingerprint": "d5de560e99f2",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0228,
-    "lo": 0.0184,
-    "hi": 0.0263
+    "m": 0.0222,
+    "lo": 0.019,
+    "hi": 0.0258
    },
    "statRate": {
-    "m": 0.0157,
-    "lo": 0.0095,
-    "hi": 0.0219
+    "m": 0.0217,
+    "lo": 0.0157,
+    "hi": 0.0279
    },
    "kappa": {
-    "m": 0.6879,
-    "lo": 0.4257,
-    "hi": 0.9648
+    "m": 0.9796,
+    "lo": 0.75,
+    "hi": 1.2125
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.0112,
+    "gain": -0.012,
     "worthStat": {
-     "m": -0.7164,
-     "lo": -2.05,
-     "hi": 0.053
+     "m": -0.5517,
+     "lo": -1.287,
+     "hi": -0.0383
     }
    },
    "test": {
@@ -28527,33 +28598,33 @@
       "res": "pearl"
      }
     },
-    "gain": 0.0956,
+    "gain": 0.0837,
     "worth": {
-     "m": 4.1888,
-     "lo": 3.3456,
-     "hi": 5.1118
+     "m": 3.7719,
+     "lo": 3.0665,
+     "hi": 4.5559
     },
     "worthRuler": {
-     "m": 4.0815,
-     "lo": 2.96,
-     "hi": 4.86
+     "m": 3.5028,
+     "lo": 2.95,
+     "hi": 4.4592
     },
     "worthStat": {
-     "m": 6.0896,
-     "lo": 4.1493,
-     "hi": 10.4427
+     "m": 3.8506,
+     "lo": 2.8602,
+     "hi": 5.5286
     },
     "price": 0.94,
-    "net": 3.1415,
+    "net": 2.5628,
     "verdict": "under-priced",
     "between": [
-     "inspiring 1 (3.96)",
-     "poison 2 (4.75)"
+     "armor 2 (3.7)",
+     "inspiring 1 (3.96)"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-04T12:50:47.688Z",
-   "seconds": 33
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:46:44.357Z",
+   "seconds": 48
   },
   "global|delivery={\"v\":1,\"res\":\"uranium\"}": {
    "key": "delivery={\"v\":1,\"res\":\"uranium\"}",
@@ -28570,53 +28641,47 @@
    "cards": [
     "irradiated-axolotl"
    ],
-   "fights": 700,
+   "fights": 400,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": -1.4962,
-     "lo": -10.26,
-     "hi": -0.3483
+     "m": -0.4975,
+     "lo": -1.564,
+     "hi": -0.19
     },
     {
      "fights": 400,
-     "m": -1.0105,
-     "lo": -2.7787,
-     "hi": -0.4275
-    },
-    {
-     "fights": 700,
-     "m": -0.6344,
-     "lo": -1.14,
-     "hi": -0.3163
+     "m": -0.454,
+     "lo": -0.9556,
+     "hi": -0.1957
     }
    ],
-   "fingerprint": "d5de560e99f2",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0244,
-    "lo": 0.0216,
-    "hi": 0.0271
+    "m": 0.0222,
+    "lo": 0.019,
+    "hi": 0.0258
    },
    "statRate": {
-    "m": 0.02,
-    "lo": 0.0149,
-    "hi": 0.0243
+    "m": 0.0217,
+    "lo": 0.0157,
+    "hi": 0.0279
    },
    "kappa": {
-    "m": 0.8199,
-    "lo": 0.6356,
-    "hi": 0.9921
+    "m": 0.9796,
+    "lo": 0.75,
+    "hi": 1.2125
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.0096,
+    "gain": -0.012,
     "worthStat": {
-     "m": -0.4811,
-     "lo": -1.1099,
-     "hi": 0.0722
+     "m": -0.5517,
+     "lo": -1.287,
+     "hi": -0.0383
     }
    },
    "test": {
@@ -28626,33 +28691,33 @@
       "res": "uranium"
      }
     },
-    "gain": -0.0229,
+    "gain": -0.0225,
     "worth": {
-     "m": -0.9349,
-     "lo": -1.4104,
-     "hi": -0.4811
+     "m": -1.0134,
+     "lo": -1.5988,
+     "hi": -0.4554
     },
     "worthRuler": {
-     "m": -0.6344,
-     "lo": -1.14,
-     "hi": -0.3163
+     "m": -0.454,
+     "lo": -0.9556,
+     "hi": -0.1957
     },
     "worthStat": {
-     "m": -1.1403,
-     "lo": -1.8838,
-     "hi": -0.574
+     "m": -1.0345,
+     "lo": -1.7714,
+     "hi": -0.4865
     },
     "price": 0.94,
-    "net": -1.5744,
+    "net": -1.394,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-04T12:51:45.099Z",
-   "seconds": 57
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:47:26.858Z",
+   "seconds": 42
   },
   "global|dynamite=3": {
    "key": "dynamite=3",
@@ -29162,45 +29227,46 @@
     "v": 2,
     "hp": 2
    },
-   "nCards": 1,
+   "nCards": 2,
    "cards": [
-    "sunspire-choirmother"
+    "sunspire-choirmother",
+    "sunfeather-matriarch"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 5.1594,
-     "lo": 4.6881,
-     "hi": 6.6289
+     "fights": 200,
+     "m": 4.6567,
+     "lo": 3.6116,
+     "hi": 5.378
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -29210,33 +29276,33 @@
       "hp": 2
      }
     },
-    "gain": 0.1529,
+    "gain": 0.107,
     "worth": {
-     "m": 4.8578,
-     "lo": 4.6116,
-     "hi": 5.2352
+     "m": 4.7806,
+     "lo": 3.7952,
+     "hi": 5.6661
     },
     "worthRuler": {
-     "m": 5.1594,
-     "lo": 4.6881,
-     "hi": 6.6289
+     "m": 4.6567,
+     "lo": 3.6116,
+     "hi": 5.378
     },
     "worthStat": {
-     "m": 4.5846,
-     "lo": 4.1645,
-     "hi": 5.1663
+     "m": 3.963,
+     "lo": 2.8874,
+     "hi": 5.7297
     },
-    "price": 5.57,
-    "net": -0.4106,
+    "price": 4.456,
+    "net": 0.2007,
     "verdict": "within its interval",
     "between": [
      "poison 2 (4.75)",
      "bleed 2 (4.87)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:17:58.520Z",
-   "seconds": 69
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:34:02.748Z",
+   "seconds": 22
   },
   "global|exploit=2": {
    "key": "exploit=2",
@@ -29246,78 +29312,97 @@
    "class": "shorthand",
    "kind": "measure",
    "n": 2,
-   "nCards": 1,
+   "nCards": 2,
    "cards": [
-    "stoat-cutthroat"
+    "sand-widow",
+    "antlion-pit"
    ],
    "fights": 1000,
-   "converged": true,
+   "converged": false,
    "stages": [
     {
+     "fights": 200,
+     "m": 2.001,
+     "lo": 0.517,
+     "hi": 2.5211
+    },
+    {
+     "fights": 400,
+     "m": 1.7289,
+     "lo": 0.57,
+     "hi": 2.3682
+    },
+    {
+     "fights": 700,
+     "m": 1.3032,
+     "lo": 0.5488,
+     "hi": 2.1415
+    },
+    {
      "fights": 1000,
-     "m": 2.0698,
-     "lo": 1.8112,
-     "hi": 2.3129
+     "m": 1.4205,
+     "lo": 0.6958,
+     "hi": 2.2412
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0225,
+    "lo": 0.0202,
+    "hi": 0.0244
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.0243,
+    "lo": 0.0201,
+    "hi": 0.0276
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.0778,
+    "lo": 0.904,
+    "hi": 1.2601
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0053,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.2181,
+     "lo": -0.6176,
+     "hi": 0.0576
     }
    },
    "test": {
     "effects": {
      "exploit": 2
     },
-    "gain": 0.0611,
+    "gain": 0.0357,
     "worth": {
-     "m": 1.9439,
-     "lo": 1.7816,
-     "hi": 2.1184
+     "m": 1.5834,
+     "lo": 1.3511,
+     "hi": 1.8406
     },
     "worthRuler": {
-     "m": 2.0698,
-     "lo": 1.8112,
-     "hi": 2.3129
+     "m": 1.4205,
+     "lo": 0.6958,
+     "hi": 2.2412
     },
     "worthStat": {
-     "m": 1.8314,
-     "lo": 1.5806,
-     "hi": 2.0986
+     "m": 1.4691,
+     "lo": 1.2131,
+     "hi": 1.7706
     },
-    "price": 4.2,
-    "net": -2.1302,
-    "verdict": "over-priced",
+    "price": 2.08,
+    "net": -0.6595,
+    "verdict": "within its interval",
     "between": [
      "shell 2 (0.57)",
      "quick (2.23)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T19:35:51.192Z",
-   "seconds": 68
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:35:57.037Z",
+   "seconds": 112
   },
   "global|exploit=3": {
    "key": "exploit=3",
@@ -29832,87 +29917,87 @@
    "stages": [
     {
      "fights": 200,
-     "m": -2.584,
-     "lo": -5.0825,
-     "hi": -1.5432
+     "m": -1.3887,
+     "lo": -4.1874,
+     "hi": -0.7347
     },
     {
      "fights": 400,
-     "m": -2.8266,
-     "lo": -4.2959,
-     "hi": -1.9271
+     "m": -1.6343,
+     "lo": -3.3524,
+     "hi": -1.0068
     },
     {
      "fights": 700,
-     "m": -2.3298,
-     "lo": -3.1861,
-     "hi": -1.7382
+     "m": -1.8169,
+     "lo": -2.5584,
+     "hi": -1.295
     },
     {
      "fights": 1000,
-     "m": -2.2907,
-     "lo": -3.073,
-     "hi": -1.8136
+     "m": -1.6434,
+     "lo": -2.1528,
+     "hi": -1.2347
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0314,
-    "lo": 0.0289,
-    "hi": 0.034
+    "m": 0.0225,
+    "lo": 0.0202,
+    "hi": 0.0244
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0297,
-    "hi": 0.0376
+    "m": 0.0243,
+    "lo": 0.0201,
+    "hi": 0.0276
    },
    "kappa": {
-    "m": 1.0615,
-    "lo": 0.9611,
-    "hi": 1.1904
+    "m": 1.0778,
+    "lo": 0.904,
+    "hi": 1.2601
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0053,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1161,
-     "hi": 0.386
+     "m": -0.2181,
+     "lo": -0.6176,
+     "hi": 0.0576
     }
    },
    "test": {
     "effects": {
      "irradiated": 1
     },
-    "gain": -0.1075,
+    "gain": -0.079,
     "worth": {
-     "m": -3.4211,
-     "lo": -3.9631,
-     "hi": -2.9826
+     "m": -3.5039,
+     "lo": -4.2469,
+     "hi": -2.8466
     },
     "worthRuler": {
-     "m": -2.2907,
-     "lo": -3.073,
-     "hi": -1.8136
+     "m": -1.6434,
+     "lo": -2.1528,
+     "hi": -1.2347
     },
     "worthStat": {
-     "m": -3.223,
-     "lo": -3.8232,
-     "hi": -2.7504
+     "m": -3.251,
+     "lo": -4.0607,
+     "hi": -2.5844
     },
     "price": -2,
-    "net": -0.2907,
+    "net": 0.3566,
     "verdict": "within its interval",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T18:38:23.405Z",
-   "seconds": 99
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:51:02.052Z",
+   "seconds": 103
   },
   "global|loyal=[1,3]": {
    "key": "loyal=[1,3]",
@@ -30021,41 +30106,47 @@
    "cards": [
     "oathsworn-legionary"
    ],
-   "fights": 1000,
+   "fights": 400,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 0.0142,
-     "lo": -0.1129,
-     "hi": 0.1455
+     "fights": 200,
+     "m": -0.4767,
+     "lo": -1.4631,
+     "hi": -0.1754
+    },
+    {
+     "fights": 400,
+     "m": -0.4439,
+     "lo": -0.9395,
+     "hi": -0.1927
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0222,
+    "lo": 0.019,
+    "hi": 0.0258
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.0217,
+    "lo": 0.0157,
+    "hi": 0.0279
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 0.9796,
+    "lo": 0.75,
+    "hi": 1.2125
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.012,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.5517,
+     "lo": -1.287,
+     "hi": -0.0383
     }
    },
    "test": {
@@ -30070,33 +30161,33 @@
       }
      }
     },
-    "gain": 0.0007,
+    "gain": -0.022,
     "worth": {
-     "m": 0.0212,
-     "lo": -0.1745,
-     "hi": 0.2238
+     "m": -0.9908,
+     "lo": -1.5278,
+     "hi": -0.4736
     },
     "worthRuler": {
-     "m": 0.0142,
-     "lo": -0.1129,
-     "hi": 0.1455
+     "m": -0.4439,
+     "lo": -0.9395,
+     "hi": -0.1927
     },
     "worthStat": {
-     "m": 0.02,
-     "lo": -0.1613,
-     "hi": 0.2145
+     "m": -1.0115,
+     "lo": -1.7655,
+     "hi": -0.4757
     },
     "price": 0.93,
-    "net": -0.9158,
+    "net": -1.3739,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:32:23.869Z",
-   "seconds": 87
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:52:28.417Z",
+   "seconds": 42
   },
   "global|loyal={\"v\":[1,3],\"gives\":{\"armor\":1}}": {
    "key": "loyal={\"v\":[1,3],\"gives\":{\"armor\":1}}",
@@ -30215,41 +30306,47 @@
    "cards": [
     "cobalt-talon-honour-guard"
    ],
-   "fights": 1000,
+   "fights": 400,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 0.0142,
-     "lo": -0.1129,
-     "hi": 0.1455
+     "fights": 200,
+     "m": -0.4767,
+     "lo": -1.4631,
+     "hi": -0.1754
+    },
+    {
+     "fights": 400,
+     "m": -0.4439,
+     "lo": -0.9395,
+     "hi": -0.1927
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0222,
+    "lo": 0.019,
+    "hi": 0.0258
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.0217,
+    "lo": 0.0157,
+    "hi": 0.0279
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 0.9796,
+    "lo": 0.75,
+    "hi": 1.2125
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.012,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.5517,
+     "lo": -1.287,
+     "hi": -0.0383
     }
    },
    "test": {
@@ -30264,33 +30361,33 @@
       }
      }
     },
-    "gain": 0.0007,
+    "gain": -0.022,
     "worth": {
-     "m": 0.0212,
-     "lo": -0.1745,
-     "hi": 0.2238
+     "m": -0.9908,
+     "lo": -1.5278,
+     "hi": -0.4736
     },
     "worthRuler": {
-     "m": 0.0142,
-     "lo": -0.1129,
-     "hi": 0.1455
+     "m": -0.4439,
+     "lo": -0.9395,
+     "hi": -0.1927
     },
     "worthStat": {
-     "m": 0.02,
-     "lo": -0.1613,
-     "hi": 0.2145
+     "m": -1.0115,
+     "lo": -1.7655,
+     "hi": -0.4757
     },
     "price": 0.89,
-    "net": -0.8758,
+    "net": -1.3339,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:35:00.213Z",
-   "seconds": 81
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:53:08.805Z",
+   "seconds": 40
   },
   "global|nursing=2": {
    "key": "nursing=2",
@@ -31221,76 +31318,94 @@
    "n": 2,
    "nCards": 1,
    "cards": [
-    "spitting-cobra"
+    "riverstone-slinger"
    ],
    "fights": 1000,
-   "converged": true,
+   "converged": false,
    "stages": [
     {
+     "fights": 200,
+     "m": 2.23,
+     "lo": 0.5182,
+     "hi": 2.7225
+    },
+    {
+     "fights": 400,
+     "m": 0.9772,
+     "lo": 0.3856,
+     "hi": 2.3128
+    },
+    {
+     "fights": 700,
+     "m": 1.1233,
+     "lo": 0.4598,
+     "hi": 2.23
+    },
+    {
      "fights": 1000,
-     "m": 1.3345,
-     "lo": 1.005,
-     "hi": 1.7621
+     "m": 1.1233,
+     "lo": 0.4928,
+     "hi": 2.1094
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0225,
+    "lo": 0.0202,
+    "hi": 0.0244
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.0243,
+    "lo": 0.0201,
+    "hi": 0.0276
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.0778,
+    "lo": 0.904,
+    "hi": 1.2601
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0053,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.2181,
+     "lo": -0.6176,
+     "hi": 0.0576
     }
    },
    "test": {
     "effects": {
      "snipe": 2
     },
-    "gain": 0.0442,
+    "gain": 0.0328,
     "worth": {
-     "m": 1.4057,
-     "lo": 1.2024,
-     "hi": 1.6499
+     "m": 1.4548,
+     "lo": 1.1501,
+     "hi": 1.8129
     },
     "worthRuler": {
-     "m": 1.3345,
-     "lo": 1.005,
-     "hi": 1.7621
+     "m": 1.1233,
+     "lo": 0.4928,
+     "hi": 2.1094
     },
     "worthStat": {
-     "m": 1.3267,
-     "lo": 1.0766,
-     "hi": 1.6185
+     "m": 1.3498,
+     "lo": 1.0165,
+     "hi": 1.7634
     },
     "price": 2,
-    "net": -0.6655,
-    "verdict": "over-priced",
+    "net": -0.8767,
+    "verdict": "within its interval",
     "between": [
      "shell 2 (0.57)",
      "quick (2.23)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T23:53:37.440Z",
-   "seconds": 79
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:56:08.460Z",
+   "seconds": 97
   },
   "global|strangle=2": {
    "key": "strangle=2",
@@ -31489,36 +31604,36 @@
    "stages": [
     {
      "fights": 200,
-     "m": 0.095,
-     "lo": 0.0219,
-     "hi": 0.19
+     "m": 0.1451,
+     "lo": -0.0237,
+     "hi": 0.493
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0296,
-    "lo": 0.0249,
-    "hi": 0.0341
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0352,
-    "lo": 0.0277,
-    "hi": 0.0433
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.1888,
-    "lo": 0.9618,
-    "hi": 1.4704
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0092,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.2604,
-     "lo": -0.2258,
-     "hi": 0.627
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -31527,33 +31642,33 @@
       "Arachnid"
      ]
     },
-    "gain": 0.0042,
+    "gain": 0.007,
     "worth": {
-     "m": 0.1407,
-     "lo": 0.0308,
-     "hi": 0.2681
+     "m": 0.3128,
+     "lo": -0.0469,
+     "hi": 0.7037
     },
     "worthRuler": {
-     "m": 0.095,
-     "lo": 0.0219,
-     "hi": 0.19
+     "m": 0.1451,
+     "lo": -0.0237,
+     "hi": 0.493
     },
     "worthStat": {
-     "m": 0.1183,
-     "lo": 0.0247,
-     "hi": 0.2424
+     "m": 0.2593,
+     "lo": -0.0421,
+     "hi": 0.6239
     },
     "price": 3.13,
-    "net": -3.035,
+    "net": -2.9849,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T18:52:40.154Z",
-   "seconds": 19
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:56:28.827Z",
+   "seconds": 20
   },
   "global|swarm={\"v\":[\"Ants\"],\"n\":2}": {
    "key": "swarm={\"v\":[\"Ants\"],\"n\":2}",
@@ -31662,76 +31777,88 @@
    "n": true,
    "nCards": 1,
    "cards": [
-    "opossum-faker"
+    "grass-snake"
    ],
-   "fights": 1000,
+   "fights": 700,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 1.6767,
-     "lo": 1.4092,
-     "hi": 1.9766
+     "fights": 200,
+     "m": 2.2739,
+     "lo": 0.57,
+     "hi": 2.7261
+    },
+    {
+     "fights": 400,
+     "m": 2.23,
+     "lo": 0.902,
+     "hi": 2.6942
+    },
+    {
+     "fights": 700,
+     "m": 2.2802,
+     "lo": 1.5383,
+     "hi": 2.5596
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0222,
+    "lo": 0.0195,
+    "hi": 0.0246
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.023,
+    "lo": 0.0188,
+    "hi": 0.0274
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 1.0355,
+    "lo": 0.8536,
+    "hi": 1.241
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0056,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.2426,
+     "lo": -0.758,
+     "hi": 0.1593
     }
    },
    "test": {
     "effects": {
      "thanatosis": true
     },
-    "gain": 0.0521,
+    "gain": 0.0436,
     "worth": {
-     "m": 1.6546,
-     "lo": 1.4526,
-     "hi": 1.8651
+     "m": 1.9647,
+     "lo": 1.5967,
+     "hi": 2.3473
     },
     "worthRuler": {
-     "m": 1.6767,
-     "lo": 1.4092,
-     "hi": 1.9766
+     "m": 2.2802,
+     "lo": 1.5383,
+     "hi": 2.5596
     },
     "worthStat": {
-     "m": 1.5615,
-     "lo": 1.3349,
-     "hi": 1.799
+     "m": 1.8974,
+     "lo": 1.4959,
+     "hi": 2.4217
     },
     "price": 2,
-    "net": -0.3233,
-    "verdict": "over-priced",
+    "net": 0.2802,
+    "verdict": "within its interval",
     "between": [
      "shell 2 (0.57)",
      "quick (2.23)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-21T00:00:36.160Z",
-   "seconds": 79
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:57:57.058Z",
+   "seconds": 68
   },
   "global|tide=3": {
    "key": "tide=3",
@@ -31843,47 +31970,41 @@
    "cards": [
     "mudflat-godwit"
    ],
-   "fights": 400,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 0.6315,
-     "lo": 0.112,
-     "hi": 1.9201
-    },
-    {
-     "fights": 400,
-     "m": 0.6325,
-     "lo": 0.2734,
-     "hi": 1.3543
+     "m": -0.2902,
+     "lo": -0.9975,
+     "hi": 0.1287
     }
    ],
-   "fingerprint": "c0e5f8bc4e35",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0306,
-    "lo": 0.027,
-    "hi": 0.0346
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0333,
-    "lo": 0.0274,
-    "hi": 0.0388
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0895,
-    "lo": 0.9152,
-    "hi": 1.2571
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0079,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.2375,
-     "lo": -0.1147,
-     "hi": 0.5427
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -31901,33 +32022,33 @@
       }
      }
     },
-    "gain": 0.0269,
+    "gain": -0.014,
     "worth": {
-     "m": 0.8784,
-     "lo": 0.4094,
-     "hi": 1.3735
+     "m": -0.6255,
+     "lo": -1.4803,
+     "hi": 0.2255
     },
     "worthRuler": {
-     "m": 0.6325,
-     "lo": 0.2734,
-     "hi": 1.3543
+     "m": -0.2902,
+     "lo": -0.9975,
+     "hi": 0.1287
     },
     "worthStat": {
-     "m": 0.8063,
-     "lo": 0.3869,
-     "hi": 1.3196
+     "m": -0.5185,
+     "lo": -1.3846,
+     "hi": 0.1806
     },
     "price": 4.68,
-    "net": -4.0475,
+    "net": -4.9702,
     "verdict": "over-priced",
     "between": [
-     "shell 2 (0.57)",
-     "quick (2.23)"
+     "-",
+     "shell 2 (0.57)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T18:56:11.477Z",
-   "seconds": 38
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:58:18.762Z",
+   "seconds": 22
   },
   "global|twinShot=2": {
    "key": "twinShot=2",
@@ -233854,74 +233975,74 @@
     "hawk-arrowkeeper",
     "great-skua"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 0.3122,
-     "lo": 0.2008,
-     "hi": 0.4898
+     "fights": 200,
+     "m": 0.1865,
+     "lo": 0.0651,
+     "hi": 0.5651
     }
    ],
-   "fingerprint": "d5de560e99f2",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0242,
-    "lo": 0.0217,
-    "hi": 0.0267
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0216,
-    "lo": 0.0174,
-    "hi": 0.0253
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.8919,
-    "lo": 0.7335,
-    "hi": 1.0392
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.008,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.3705,
-     "lo": -0.88,
-     "hi": 0.0564
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "dogfighter": 1
     },
-    "gain": 0.0107,
+    "gain": 0.009,
     "worth": {
-     "m": 0.444,
-     "lo": 0.2985,
-     "hi": 0.6077
+     "m": 0.4021,
+     "lo": 0.1357,
+     "hi": 0.6331
     },
     "worthRuler": {
-     "m": 0.3122,
-     "lo": 0.2008,
-     "hi": 0.4898
+     "m": 0.1865,
+     "lo": 0.0651,
+     "hi": 0.5651
     },
     "worthStat": {
-     "m": 0.4978,
-     "lo": 0.3267,
-     "hi": 0.7342
+     "m": 0.3333,
+     "lo": 0.1237,
+     "hi": 0.5766
     },
     "price": 0.35,
-    "net": -0.0378,
+    "net": -0.1635,
     "verdict": "within its interval",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-04T13:24:45.177Z",
-   "seconds": 34
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:33:17.950Z",
+   "seconds": 22
   },
   "global|paralysisPowder=2": {
    "key": "paralysisPowder=2",
@@ -234018,74 +234139,74 @@
     "archerfish",
     "alpine-swift"
    ],
-   "fights": 1000,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 0.5772,
-     "lo": 0.3984,
-     "hi": 0.9526
+     "fights": 200,
+     "m": 0.2695,
+     "lo": 0.1174,
+     "hi": 0.784
     }
    ],
-   "fingerprint": "d5de560e99f2",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0242,
-    "lo": 0.0217,
-    "hi": 0.0267
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0216,
-    "lo": 0.0174,
-    "hi": 0.0253
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.8919,
-    "lo": 0.7335,
-    "hi": 1.0392
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": -0.008,
+    "gain": -0.002,
     "worthStat": {
-     "m": -0.3705,
-     "lo": -0.88,
-     "hi": 0.0564
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "dogfighter": 2
     },
-    "gain": 0.0198,
+    "gain": 0.013,
     "worth": {
-     "m": 0.8158,
-     "lo": 0.6215,
-     "hi": 1.0343
+     "m": 0.5808,
+     "lo": 0.1933,
+     "hi": 0.8568
     },
     "worthRuler": {
-     "m": 0.5772,
-     "lo": 0.3984,
-     "hi": 0.9526
+     "m": 0.2695,
+     "lo": 0.1174,
+     "hi": 0.784
     },
     "worthStat": {
-     "m": 0.9146,
-     "lo": 0.6755,
-     "hi": 1.2396
+     "m": 0.4815,
+     "lo": 0.1818,
+     "hi": 0.807
     },
     "price": 0.7,
-    "net": -0.1228,
+    "net": -0.4305,
     "verdict": "within its interval",
     "between": [
      "shell 2 (0.57)",
      "quick (2.23)"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-04T13:26:31.717Z",
-   "seconds": 33
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:33:40.552Z",
+   "seconds": 23
   },
   "global|crack=2": {
    "key": "crack=2",
@@ -236109,10 +236230,8 @@
    "id": "onDeath>poison",
    "class": "trigger",
    "kind": "measure",
-   "nCards": 5,
+   "nCards": 3,
    "cards": [
-    "caustic-scorpion",
-    "mangrove-monitor",
     "rootworm-colony",
     "moon-jelly",
     "corpse-flower-beetle"
@@ -236122,36 +236241,36 @@
    "stages": [
     {
      "fights": 200,
-     "m": 0.3538,
-     "lo": 0.1295,
-     "hi": 0.9147
+     "m": 0.1451,
+     "lo": 0,
+     "hi": 0.4928
     }
    ],
-   "fingerprint": "f73c55d83377",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0228,
-    "lo": 0.0186,
-    "hi": 0.0281
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0206,
-    "lo": 0.0125,
-    "hi": 0.0294
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.9031,
-    "lo": 0.555,
-    "hi": 1.2248
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0019,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.0909,
-     "lo": -1.05,
-     "hi": 0.8657
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -236165,33 +236284,33 @@
       }
      ]
     },
-    "gain": 0.0113,
+    "gain": 0.007,
     "worth": {
-     "m": 0.4926,
-     "lo": 0.1759,
-     "hi": 0.7722
+     "m": 0.3128,
+     "lo": 0,
+     "hi": 0.6237
     },
     "worthRuler": {
-     "m": 0.3538,
-     "lo": 0.1295,
-     "hi": 0.9147
+     "m": 0.1451,
+     "lo": 0,
+     "hi": 0.4928
     },
     "worthStat": {
-     "m": 0.5455,
-     "lo": 0.2062,
-     "hi": 1
+     "m": 0.2593,
+     "lo": 0,
+     "hi": 0.566
     },
     "price": 1.12,
-    "net": -0.7662,
+    "net": -0.9749,
     "verdict": "over-priced",
     "between": [
      "-",
      "shell 2 (0.57)"
     ]
    },
-   "statBase": 21.25,
-   "measuredAt": "2026-12-05T23:56:55.264Z",
-   "seconds": 47
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:26:41.816Z",
+   "seconds": 23
   },
   "global|T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}": {
    "key": "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
@@ -236200,11 +236319,9 @@
    "id": "onReady>buff",
    "class": "trigger",
    "kind": "measure",
-   "nCards": 5,
+   "nCards": 3,
    "cards": [
-    "coral-polyp-colony",
     "harbor-seal",
-    "baby-horned-capybara",
     "dromedary",
     "strangler-fig-sapling"
    ],
@@ -236213,42 +236330,42 @@
    "stages": [
     {
      "fights": 200,
-     "m": 0.6486,
-     "lo": 0.1735,
-     "hi": 1.7078
+     "m": 0.5182,
+     "lo": 0.3126,
+     "hi": 1.7557
     },
     {
      "fights": 400,
-     "m": 0.7015,
-     "lo": 0.3768,
-     "hi": 1.3033
+     "m": 0.5044,
+     "lo": 0.3449,
+     "hi": 1.3605
     }
    ],
-   "fingerprint": "f73c55d83377",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.022,
-    "lo": 0.0184,
-    "hi": 0.0252
+    "m": 0.0222,
+    "lo": 0.019,
+    "hi": 0.0258
    },
    "statRate": {
-    "m": 0.0193,
-    "lo": 0.013,
-    "hi": 0.0252
+    "m": 0.0217,
+    "lo": 0.0157,
+    "hi": 0.0279
    },
    "kappa": {
-    "m": 0.8771,
-    "lo": 0.6259,
-    "hi": 1.161
+    "m": 0.9796,
+    "lo": 0.75,
+    "hi": 1.2125
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0031,
+    "gain": -0.012,
     "worthStat": {
-     "m": 0.1619,
-     "lo": -0.5405,
-     "hi": 0.7611
+     "m": -0.5517,
+     "lo": -1.287,
+     "hi": -0.0383
     }
    },
    "test": {
@@ -236262,33 +236379,33 @@
       }
      ]
     },
-    "gain": 0.02,
+    "gain": 0.025,
     "worth": {
-     "m": 0.909,
-     "lo": 0.544,
-     "hi": 1.3084
+     "m": 1.126,
+     "lo": 0.7689,
+     "hi": 1.5506
     },
     "worthRuler": {
-     "m": 0.7015,
-     "lo": 0.3768,
-     "hi": 1.3033
+     "m": 0.5044,
+     "lo": 0.3449,
+     "hi": 1.3605
     },
     "worthStat": {
-     "m": 1.0364,
-     "lo": 0.6055,
-     "hi": 1.6089
+     "m": 1.1494,
+     "lo": 0.7714,
+     "hi": 1.6911
     },
     "price": 0.45,
-    "net": 0.2515,
+    "net": 0.0544,
     "verdict": "within its interval",
     "between": [
      "shell 2 (0.57)",
      "quick (2.23)"
     ]
    },
-   "statBase": 21.25,
-   "measuredAt": "2026-12-05T23:57:57.403Z",
-   "seconds": 62
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:27:45.818Z",
+   "seconds": 42
   },
   "global|foraging=2": {
    "key": "foraging=2",
@@ -236472,54 +236589,47 @@
    "id": "onKill>buff",
    "class": "trigger",
    "kind": "measure",
-   "nCards": 4,
+   "nCards": 3,
    "cards": [
+    "alpha-howler",
     "sandstorm-roc",
-    "camouflage-frog",
-    "fen-mink",
-    "gallery-orb-weaver"
+    "fen-mink"
    ],
-   "fights": 400,
+   "fights": 200,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 0.8058,
-     "lo": 0.342,
-     "hi": 1.5845
-    },
-    {
-     "fights": 400,
-     "m": 0.4173,
-     "lo": 0.2181,
-     "hi": 0.8141
+     "m": 0.228,
+     "lo": 0.0702,
+     "hi": 0.5757
     }
    ],
-   "fingerprint": "f73c55d83377",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.022,
-    "lo": 0.0184,
-    "hi": 0.0252
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0193,
-    "lo": 0.013,
-    "hi": 0.0252
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 0.8771,
-    "lo": 0.6259,
-    "hi": 1.161
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0031,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1619,
-     "lo": -0.5405,
-     "hi": 0.7611
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
@@ -236533,33 +236643,33 @@
       }
      ]
     },
-    "gain": 0.0128,
+    "gain": 0.011,
     "worth": {
-     "m": 0.5824,
-     "lo": 0.3227,
-     "hi": 0.8981
+     "m": 0.4915,
+     "lo": 0.1524,
+     "hi": 0.8262
     },
     "worthRuler": {
-     "m": 0.4173,
-     "lo": 0.2181,
-     "hi": 0.8141
+     "m": 0.228,
+     "lo": 0.0702,
+     "hi": 0.5757
     },
     "worthStat": {
-     "m": 0.664,
-     "lo": 0.3413,
-     "hi": 1.1174
+     "m": 0.4074,
+     "lo": 0.1356,
+     "hi": 0.75
     },
     "price": 0.7,
-    "net": -0.2827,
-    "verdict": "within its interval",
+    "net": -0.472,
+    "verdict": "over-priced",
     "between": [
-     "shell 2 (0.57)",
-     "quick (2.23)"
+     "-",
+     "shell 2 (0.57)"
     ]
    },
-   "statBase": 21.25,
-   "measuredAt": "2026-12-06T00:05:24.079Z",
-   "seconds": 82
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:27:03.918Z",
+   "seconds": 22
   },
   "global|carrion=1": {
    "key": "carrion=1",
@@ -236855,69 +236965,69 @@
    "stages": [
     {
      "fights": 200,
-     "m": 6.5333,
-     "lo": 5.3189,
-     "hi": 8.0367
+     "m": 6.717,
+     "lo": 5.7709,
+     "hi": 8.0721
     }
    ],
-   "fingerprint": "109730ff44b0",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0227,
-    "lo": 0.0174,
-    "hi": 0.0268
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0244,
-    "lo": 0.0172,
-    "hi": 0.0325
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.0761,
-    "lo": 0.7909,
-    "hi": 1.4932
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0025,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.1026,
-     "lo": -0.963,
-     "hi": 0.8
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "pounce": 4
     },
-    "gain": 0.1481,
+    "gain": 0.1665,
     "worth": {
-     "m": 6.5396,
-     "lo": 5.6,
-     "hi": 8.3492
+     "m": 7.439,
+     "lo": 6.113,
+     "hi": 8.4076
     },
     "worthRuler": {
-     "m": 6.5333,
-     "lo": 5.3189,
-     "hi": 8.0367
+     "m": 6.717,
+     "lo": 5.7709,
+     "hi": 8.0721
     },
     "worthStat": {
-     "m": 6.0769,
-     "lo": 4.3778,
-     "hi": 8.5246
+     "m": 6.1667,
+     "lo": 4.5902,
+     "hi": 8.9091
     },
-    "price": 5.27,
-    "net": 1.2633,
+    "price": 5.63,
+    "net": 1.087,
     "verdict": "under-priced",
     "between": [
-     "sweep 2 (5.08)",
-     "onReadyGold 1 (6.65)"
+     "onReadyGold 1 (6.65)",
+     "-"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-10T18:17:13.198Z",
-   "seconds": 18
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:54:31.418Z",
+   "seconds": 21
   },
   "map21|mountainClimber": {
    "key": "mountainClimber",
@@ -237477,76 +237587,79 @@
    "class": "keyword",
    "kind": "measure",
    "n": 2,
-   "nCards": 0,
-   "cards": [],
+   "nCards": 2,
+   "cards": [
+    "tsetse-drainer",
+    "grass-tick"
+   ],
    "fights": 200,
    "converged": true,
    "stages": [
     {
      "fights": 200,
-     "m": 3.63,
-     "lo": 2.6595,
-     "hi": 4.2894
+     "m": 3.9868,
+     "lo": 3.0387,
+     "hi": 4.9394
     }
    ],
-   "fingerprint": "1a226ab8a2eb",
+   "fingerprint": "2d663c325035",
    "canonRate": {
-    "m": 0.0258,
-    "lo": 0.0205,
-    "hi": 0.0311
+    "m": 0.0224,
+    "lo": 0.0187,
+    "hi": 0.0273
    },
    "statRate": {
-    "m": 0.0284,
-    "lo": 0.0194,
-    "hi": 0.0378
+    "m": 0.027,
+    "lo": 0.0183,
+    "hi": 0.035
    },
    "kappa": {
-    "m": 1.1043,
-    "lo": 0.7858,
-    "hi": 1.5138
+    "m": 1.2063,
+    "lo": 0.8646,
+    "hi": 1.511
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.01,
+    "gain": -0.002,
     "worthStat": {
-     "m": 0.3516,
-     "lo": -0.35,
-     "hi": 0.9412
+     "m": -0.0741,
+     "lo": -0.8205,
+     "hi": 0.5
     }
    },
    "test": {
     "effects": {
      "dart": 2
     },
-    "gain": 0.0875,
+    "gain": 0.097,
     "worth": {
-     "m": 3.3979,
-     "lo": 2.5224,
-     "hi": 4.5026
+     "m": 4.3339,
+     "lo": 3.2645,
+     "hi": 5.1486
     },
     "worthRuler": {
-     "m": 3.63,
-     "lo": 2.6595,
-     "hi": 4.2894
+     "m": 3.9868,
+     "lo": 3.0387,
+     "hi": 4.9394
     },
     "worthStat": {
-     "m": 3.0769,
-     "lo": 2.0194,
-     "hi": 4.7647
+     "m": 3.5926,
+     "lo": 2.4839,
+     "hi": 5.2121
     },
-    "price": 3.6,
-    "net": 0.03,
+    "price": 3.62,
+    "net": 0.3668,
     "verdict": "within its interval",
     "between": [
-     "rage (3.01)",
-     "armor 2 (3.7)"
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
     ]
    },
-   "statBase": 18.25,
-   "measuredAt": "2026-12-11T19:54:51.530Z",
-   "seconds": 187
+   "statBase": 16.8,
+   "measuredAt": "2026-12-15T07:32:56.053Z",
+   "seconds": 23
   },
   "global|poisonDart=3": {
    "key": "poisonDart=3",
