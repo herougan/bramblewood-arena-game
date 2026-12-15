@@ -52,3 +52,6 @@ Long runs: start them in the background and wait for the completion notice; neve
 New owner calls go into `docs/decisions.json` (body under 100 words).
 
 - Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).
+
+Find code (functions, callers, tests): `python3 tools/agent/funcs.py --name REGEX`, `callers.py NAME`, `tests_for.py TERM`; see `docs/guides/agent-tools.md` (run `bash tools/bin/get-ast-grep.sh` once; its binary is tools/bin/ast-grep/ast-grep, not /usr/bin/sg).
+Report format: `docs/guides/agent-report.md`.

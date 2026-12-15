@@ -29,3 +29,6 @@ You answer questions about the repo cheaply and exactly. You do not edit, build,
 
 ## Answer format (under 12 lines)
 The answer first, then the evidence: `path` + function or key names (no line numbers unless asked, they drift), and any stale doc you noticed.
+
+Find code (functions, callers, tests): `python3 tools/agent/funcs.py --name REGEX`, `callers.py NAME`, `tests_for.py TERM`; see `docs/guides/agent-tools.md` (run `bash tools/bin/get-ast-grep.sh` once; its binary is tools/bin/ast-grep/ast-grep, not /usr/bin/sg).
+Report format: `docs/guides/agent-report.md`.

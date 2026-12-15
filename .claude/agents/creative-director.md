@@ -29,3 +29,6 @@ Buy anything, print tokens, write live data, change rewards, currencies, packs o
 
 ## Report (under 12 lines)
 What players see first (one line each), the commits, the test lines, what you looked at on screen, anything for the owner.
+
+Find code (functions, callers, tests): `python3 tools/agent/funcs.py --name REGEX`, `callers.py NAME`, `tests_for.py TERM`; see `docs/guides/agent-tools.md` (run `bash tools/bin/get-ast-grep.sh` once; its binary is tools/bin/ast-grep/ast-grep, not /usr/bin/sg).
+Report format: `docs/guides/agent-report.md`.

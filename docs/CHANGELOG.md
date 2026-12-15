@@ -1,3 +1,9 @@
+## 2026-12-16 Package AGENT2-S2 - agent tools stage 2 (tools and docs only)
+- **resume.py:** a package started less than 20 min ago (`--grace`) is not STALE / NO LOG yet; a row with an old log but processes alive in its worktree is QUIET (not STALE; the text lists them by program and script and says "do not restart them"); STALE stays for no process.
+- **tools/agent/checkin.py:** the check-in state from files in under 25 lines (live main sha, packages merged or committed straight on the batch but not live, queue, open decisions, main-road and side-map numbers separately, disk). `hub5x_data.road()` also returns main20 / side20 / worst_main.
+- **Agent files:** ten code agents have a "Find code" line (funcs.py, callers.py, tests_for.py); all 16 point to `docs/guides/agent-report.md` (one report format). ui-craft skill pointed to a missing `gen/shoot.py`: now `docs/design/uisweep-mock/shoot.py`.
+- `tests/agent2s2-2026-12-16.js`: frontmatter and named files of every skill and agent.
+
 ## 2026-12-16 Package SECREV2 - security review (docs/design/secrev2-2026-12-16.md)
 - **Live PvP / group dungeons (fixed):** a modified opponent's broadcast could put markup into the board's HTML (unit uid / defId) and run script in your page. Every live snapshot, move and group-dungeon message now goes through `netClean` (no `< > " \` &`, no `__proto__`, bounded); the opponent's live deck and each group dungeon seat's deck keep known cards only, at most 20 copies (`liveKnownDeck`, `createTable`). Honest fights unchanged (40 harness fights round-trip). `tests/secrev2-2026-12-16.js`.
 - **Repo:** the admin accounts' e-mail addresses are gone from the tracked tree (two applied migrations, user stories); they stay in git history (owner call). Secret scan of the tree and 5,808 commits: only the public anon key.
