@@ -15,7 +15,7 @@ A release is one push to `main`, which deploys the live site, plus one hub repub
 
 ## Ship
 1. `python3 tools/hooks/guard.py --release on 30`, `git push origin main`, `python3 tools/hooks/guard.py --release off` (the release override, below), then `bash tools/ci/deploy_status.sh` (the Deploy check run, below) until it reads `success`.
-2. Live check (after the push, once Vercel reports the deploy ready; 2026-12-11, STACKS2): `node tools/release/live_check.js --wait 120` (or `--url <preview>`). It opens the live page in headless Chromium and checks the build id against the site's `version.json`, console errors (the known cloud noise ignored, as in `tests/console1-2026-11-19.js`), the home screen and that one fight starts. Exit 0 / 1, 5 lines for the release report. FAIL goes first in the report; the owner decides about a revert.
+2. Live check (after the push, once Vercel reports the deploy ready; 2026-12-11, STACKS2): `node tools/release/live_check.js --wait 120` (or `--url <preview>`). It opens the live page in headless Chromium and checks the build id against the site's `version.json`, console errors (the known cloud noise ignored, as in `tests/console1-2026-11-19.js`), the home screen and that one fight starts. Exit 0 / 1, 5 lines for the release report. FAIL goes first in the report; the owner decides about a revert. Then the canary (2026-12-16, AICAP2): `python3 tools/release/canary.py --live-rev <sha> --base <previous deploy's sha> --live-build <id>` under the ui lock: the key screens of the new deploy against the previous one (new errors, blank screens, what changed); the release skill has the details.
 3. Hub: `python3 tools/hub/build.py` (see "The hub" below), then the coordinator publishes it with the Artifact tool. Publish only the files that changed.
 4. Project: write only the canonical docs that changed (the backlog, decisions, and a release note if needed). Each write clears every chat's cache in the Project.
 5. Record the package IDs that shipped in the CHANGELOG entry and move their items to "done" in `docs/action-items.md`.
@@ -28,6 +28,7 @@ Free on this public repo; nothing is bought, committed or deployed by them.
 - Locally, every run writes its failing names to `tests/.last-failures.txt`.
 
 ## Debugging
+- A failure whose cause is not known yet: the `root-cause` skill (2026-12-16, AICAP2): a red loop first, the premise tested, the commit that brought it.
 - Start with the smallest repro: one test file (`node tests/run.js --only <name>`), a harness board scenario, or a `tools/shot.py --js` call.
 - The test runner records timings (`tests/out/test-timings.json`) and caches passes. `--full` ignores the cache.
 - A slow or timed-out test under load is not a failure. Rerun it alone before you report it.

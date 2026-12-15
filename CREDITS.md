@@ -39,18 +39,31 @@ recorded by Sam Gossner and Simon Dalzell, the upright piano by Simon Dalzell of
 CC0 1.0, [`licenses/vsco-2-ce-CC0-1.0.txt`](licenses/vsco-2-ce-CC0-1.0.txt). No credit is required; it is given as the set asks. 115 notes are
 trimmed, made mono and encoded as Opus by `tools/music/build_samples.js` (record: `tools/music/manifest.json`); the audio is not in the repository.
 
+The B renders on the map-music listening page (AICAP2, 2026-12-16; tentative, not in the game) play the same notes through **MS_General v0.1**,
+the SoundFont MuseScore 3 ships as `share/sound/FluidR3Mono_GM.sf3` (github.com/musescore/MuseScore, branch 3.x), MIT. Its licence file asks that
+these notices travel with any work made from it: FluidR3 (original version) © 2000-2002 Frank Wen; mono conversion (FluidR3Mono) © 2014-17
+Michael Cowgill; adaptation for MS_General © 2018 S. Christian Collins; Temple Blocks instrument © 2002 Ethan Winer; Drumline Percussion © 2016
+Michael Schorsch. The same file calls this alpha's licensing provisional: check it again, and keep this paragraph, before a B track ships. Tried
+beside it and not chosen: GeneralUser GS 2.0.3 (S. Christian Collins, its own licence). Neither SoundFont is in the repository
+(`tools/music/gm_render.mjs` reads one from disk).
+
 ## Code
 
 - **GSAP** 3.13.0 and its Flip plugin, © GreenSock, under the terms at https://gsap.com/standard-license (`gsap.min.js`, `Flip.min.js`).
 - **Supabase JS** client (`supabase.umd.js`), MIT.
 
+Tools we run, not shipped (2026-12-16, AICAP2):
+- **libimagequant** (Kornel Lesiński; GPL-3.0 or commercial) through the **imagequant** Python package (© Wanadev, BSD-3-Clause), `pip install imagequant`: the scene finish of `tools/art/pixelize.py --colours`. The pictures it makes are ours; none of its code is in the repository or the game.
+- **SpessaSynth** (`spessasynth_core`, spessasus, Apache-2.0), installed outside the repository: plays the SoundFont in `tools/music/gm_render.mjs`.
+- **Matchering 2.0** (Sergree, GPL-3.0), `pip install matchering`: the optional tone match in `tools/music/gm_master.py --match`. Audio only passes through it.
+
 ## Working practices (ideas only; no code or text copied)
 
 STACKS2 (2026-12-11) adapted a few practices into our own skills and workflow notes, written in our own words. The sources are MIT-licensed:
 
-- **garrytan/gstack** (Garry Tan), MIT: the post-deploy canary and the retro (`tools/release/live_check.js`, `.claude/skills/retro`). Ideas adapted, no code copied.
-- **Lauren Tan's pstack** (cursor/plugins, read via michael-denyer/pstack-claude), MIT: adversarial review, deslop, fixing the class of a repeated correction (`.claude/skills/interrogate`, the deslop step in `ship-change`). Ideas adapted, no code copied.
-- **mattpocock/skills** (Matt Pocock), MIT: root-cause debugging and the retro (`docs/workflows/engine.md` "Debugging", `.claude/skills/retro`). Ideas adapted, no code copied.
+- **garrytan/gstack** (Garry Tan), MIT: the post-deploy canary and the retro (`tools/release/live_check.js`, `tools/release/canary.py`, `.claude/skills/retro`). Ideas adapted, no code copied.
+- **Lauren Tan's pstack** (cursor/plugins, read via michael-denyer/pstack-claude), MIT: adversarial review, deslop, fixing the class of a repeated correction (`.claude/skills/interrogate`, the deslop step in `ship-change` and `merge-and-test`, `tools/merge/deslop.py`). Ideas adapted, no code copied.
+- **mattpocock/skills** (Matt Pocock), MIT: root-cause debugging and the retro (`docs/workflows/engine.md` "Debugging", `.claude/skills/root-cause`, `.claude/skills/retro`). Ideas adapted, no code copied.
 
 - **ast-grep** (ast-grep contributors), MIT: installed by `tools/bin/get-ast-grep.sh` (binary not committed); used by `tools/agent/funcs.py` and `callers.py`. No code copied.
 
