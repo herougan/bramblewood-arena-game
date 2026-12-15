@@ -21,7 +21,7 @@ const defs = Object.assign({}, H.loadCardDefs(), {
   'e50-noStun': U('e50-noStun', {immune:['status:stun']}, {attack:4}), 'e50-wakeful': U('e50-wakeful', {wakeful:true}, {attack:4}),
   'e50-rend': U('e50-rend', {rend:1}, {attack:2}), 'e50-rend3': U('e50-rend3', {rend:3}, {attack:2}),
   'e50-armor': U('e50-armor', {armor:2}), 'e50-oldrend': U('e50-oldrend', {rend:true}, {attack:5}), 'e50-pierceAll': U('e50-pierceAll', {pierce:true}, {attack:5}),
-  'e50-noVuln': U('e50-noVuln', {immune:['status:vulnerable']}),
+  'e50-noVuln': U('e50-noVuln', {immune:['status:brittle']}), // RULES2 (2026-12-15): Rend's tokens are Fragile
   'e50-enf': U('e50-enf', {enfeebleHit:1}, {attack:1}), // 2026-12-12 (SKNEW1, TOKSK1): Enfeeble's On Hit rule is its {when: hit} kind; the plain key gives Feeble every turn
   'e50-feeble': U('e50-feeble', {feeble:true}, {attack:4}), 'e50-fragile': U('e50-fragile', {fragile:true}), 'e50-vulnPassive': U('e50-vulnPassive', {vulnerable:true}),
   'e50-cleanser': U('e50-cleanser', {triggers:[{on:'onSpawn', do:'cleanse', who:'ally', sub:'all'}]}),
@@ -69,19 +69,19 @@ const newest = pl=> all(pl).reduce((a, x)=> (!a || x.uid > a.uid) ? x : a, null)
 { const {e, P} = mk(); const p = put(e, P, 1, 'e50-para', 0); const ev = fight(e, P); ok(!ev.some(x=> x.type === 'powder') && P[2].hq.hp === 500, 'no enemy unit: no puff'); void p; }
 ok(BB.POWDER_FAMILY.includes('paralysisPowder') && BB.skillCountOf({paralysisPowder:1, sleepPowder:1}) === 1, 'one powder family: Paralysis + Sleeping Powder count 1');
 
-// ================= 2. Rend N: Vulnerable tokens =================
+// ================= 2. Rend N: Fragile tokens (RULES2 2026-12-15, FRAG1-1 a: Vulnerable benched; a saved fight's Vulnerable tokens keep their rule) =================
 { const {e, P} = mk(); const a = put(e, P, 1, 'e50-rend', 0), t = put(e, P, 2, 'e50-dummy', 0);
-  let ev = swing(e, P, a); ok(t.hp === 498 && t.vulnerable === 1 && ev.some(x=> fxOf('rend', t.uid)(x) && x.amount === 1), `Rend 1: the hit lands (2), then 1 Vulnerable token (${t.hp}, ${t.vulnerable})`);
+  let ev = swing(e, P, a); ok(t.hp === 498 && t.brittle === 1 && !(t.vulnerable > 0) && ev.some(x=> fxOf('rend', t.uid)(x) && x.amount === 1), `Rend 1: the hit lands (2), then 1 Fragile token (${t.hp}, ${t.brittle})`);
   // 2026-11-27 (SKILLS3-B, SKILLS3-9): hits spend no token; a new hit adds one (up to 3); one comes off each upkeep (tests/skills3b-2026-11-27.js)
-  ev = swing(e, P, a); ok(t.hp === 494 && t.vulnerable === 2 && !ev.some(fxOf('vulnHit', t.uid)), `the next hit deals double (4), spends nothing; the hit adds one (${t.hp}, ${t.vulnerable})`);
-  const hit = ev.find(x=> x.type === 'hit' && x.targetUid === t.uid); ok(hit && hit.mods && hit.mods.includes('vulnerable'), 'the doubled hit carries the vulnerable mark'); }
-{ const {e, P} = mk(); const a = put(e, P, 1, 'e50-rend3', 0), t = put(e, P, 2, 'e50-dummy', 0); swing(e, P, a); ok(t.vulnerable === 3, 'Rend 3: 3 tokens'); swing(e, P, a); ok(t.vulnerable === 3, 'tokens add up to 3 (SKILLS3-9, 2026-11-27; was 3 - 1 used + 3)'); }
+  ev = swing(e, P, a); ok(t.hp === 494 && t.brittle === 2 && !ev.some(fxOf('vulnHit', t.uid)), `the next hit deals double (4), spends nothing; the hit adds one (${t.hp}, ${t.brittle})`);
+  const hit = ev.find(x=> x.type === 'hit' && x.targetUid === t.uid); ok(hit && hit.mods && hit.mods.includes('fragile'), 'the doubled hit carries the fragile mark'); }
+{ const {e, P} = mk(); const a = put(e, P, 1, 'e50-rend3', 0), t = put(e, P, 2, 'e50-dummy', 0); swing(e, P, a); ok(t.brittle === 3, 'Rend 3: 3 tokens'); swing(e, P, a); ok(t.brittle === 3, 'tokens add up to 3 (SKILLS3-9, 2026-11-27; was 3 - 1 used + 3)'); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-dummy', 0); t.vulnerable = 1; const s = put(e, P, 1, 'e50-arrow', 0); fight(e, P);
   ok(t.hp === 498 && t.vulnerable === 0, `a shot doubles too: Arrow 1 deals 2; the round's upkeep takes the token off (SKILLS3-9) (${t.hp}, ${t.vulnerable})`); void s; }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-dummy', 0); t.vulnerable = 2; t._vulnerableJustSet = true; t.poison = 3; const h0 = t.hp; fight(e, P); ok(t.vulnerable === 2 && h0 - t.hp === 3, `a Poison tick is not doubled (${h0 - t.hp}; SKILLS3-9: tokens wear off by the upkeep only)`); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-fragile', 0); t.vulnerable = 1; const a = put(e, P, 1, 'e50-swing', 0); swing(e, P, a); ok(t.hp === 498, `Fragile and Vulnerable: still x2, never x4 from one side (SKILLS3-9, 2026-11-27; was 4) (${500 - t.hp})`); }
 { const {e, P} = mk(); const t = put(e, P, 1, 'e50-dummy', 0); t.vulnerable = 2; t.feeble = 2; put(e, P, 1, 'e50-cleanser', 1); ok(t.vulnerable === 0 && t.feeble === 0, 'Cleanse removes Vulnerable and Feeble tokens (physical)'); }
-{ const {e, P} = mk(); const a = put(e, P, 1, 'e50-rend', 0), t = put(e, P, 2, 'e50-noVuln', 0); swing(e, P, a); ok(!(t.vulnerable > 0), 'Immune to Vulnerable: no tokens'); }
+{ const {e, P} = mk(); const a = put(e, P, 1, 'e50-rend', 0), t = put(e, P, 2, 'e50-noVuln', 0); swing(e, P, a); ok(!(t.brittle > 0) && !(t.vulnerable > 0), 'Immune to Fragile: no Rend tokens'); }
 // the old rend key (ignores Armor) is gone: it was Pierce's alias since 2026-10-11
 { const {e, P} = mk(); const a = put(e, P, 1, 'e50-oldrend', 0), t = put(e, P, 2, 'e50-armor', 0); swing(e, P, a); ok(t.hp === 497, `an old rend: true no longer ignores Armor (5 - 2 = ${500 - t.hp})`); }
 { const {e, P} = mk(); const a = put(e, P, 1, 'e50-pierceAll', 0), t = put(e, P, 2, 'e50-armor', 0); const ev = swing(e, P, a);
@@ -113,8 +113,8 @@ ok(/"id": "ENG50-1"/.test(rd('docs/decisions.json')), 'decision ENG50-1 asks whe
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-hit4', 0); const ev = []; put(e, P, 1, 'e50-weakenAct', 0, ev);
   ok(t.atk === 2 && ev.some(x=> fxOf('weaken', t.uid)(x) && x.amount === 2), `On Spawn: Weaken 2 takes 2 Attack from the enemy facing it (${t.atk})`); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-hit4', 0); put(e, P, 1, 'e50-weakenAlly', -1); put(e, P, 1, 'e50-dummy', 1); ok(t.atk === 3, `Weaken 1 on Ally Played (the owner's example) (${t.atk})`); }
-{ const {e, P} = mk(); const t = put(e, P, 2, 'e50-swing', 0); const ev = []; put(e, P, 1, 'e50-weakenAct', 0, ev); ok(t.atk === 0, 'never below 0'); }
-{ const {e, P} = mk(); const t = put(e, P, 2, 'e50-dummy', 0); put(e, P, 1, 'e50-rendAct', 0); ok(t.vulnerable === 2, 'the Rend action: 2 Vulnerable tokens'); }
+{ const {e, P} = mk(); const t = put(e, P, 2, 'e50-swing', 0); const ev = []; put(e, P, 1, 'e50-weakenAct', 0, ev); ok(t.atk === 1, 'never below 1 (BALDEC1, WEAKEN1-1 a; was 0)'); }
+{ const {e, P} = mk(); const t = put(e, P, 2, 'e50-dummy', 0); put(e, P, 1, 'e50-rendAct', 0); ok(t.brittle === 2, 'the Rend action: 2 Fragile tokens'); }
 { const {e, P} = mk(); const t = put(e, P, 2, 'e50-dummy', 0); put(e, P, 1, 'e50-enfAct', 0); ok(t.feeble === 2, 'the Enfeeble action: 2 Feeble tokens'); }
 { const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js');
   ['rend', 'enfeeble', 'weaken', 'grant', 'exploit', 'expose'].forEach(k=> ok(E.makeSimEngine && new RegExp("ACTION_KEYS\\.push\\([^)]*'" + k + "'|'" + k + "'").test(eng.slice(0, eng.indexOf('function makeSimEngine'))) && new RegExp("\\{key:'" + k + "', label:").test(app.slice(app.indexOf('const ACTION_DEFS = ['))) && new RegExp("case '" + k + "':").test(eng), `the ${k} action: engine key, its case, the editor's action list`)); }
@@ -142,13 +142,10 @@ ok(/"id": "ENG50-1"/.test(rd('docs/decisions.json')), 'decision ENG50-1 asks whe
   ok(h1 === 5 && h4 === 6 && h10 === 8, `Bulwark's Log Wall: 0/5 at Level 1, 0/6 at 4, 0/8 at 10 (${h1}, ${h4}, ${h10})`); }
 
 // ================= 8. Armourer N =================
+// 2026-12-15 (BALDEC1, decision ARMOURER2-1, the owner's rule): Armourer is +N Health to a random ally every turn while Ready (was: allies played come
+// in +0/+N); its rules and price are tested in tests/baldec1-2026-12-15.js. Here: a played ally no longer comes in armed.
 { const {e, P} = mk(); put(e, P, 1, 'e50-arm', -1); const ev = []; e.debugSpawnCard(P, so, 1, 'e50-swing', 'right', {}, ev); const c = newest(P[1]);
-  ok(c.maxHp === 502 && c.hp === 502 && ev.some(x=> x.type === 'namedBuff' && x.targetUid === c.uid && x.amount2 === 2), `Armourer 2: an ally played while it is Ready comes in +0/+2 (${c.maxHp})`); }
-{ const {e, P} = mk(); put(e, P, 1, 'e50-armWait', -1); e.debugSpawnCard(P, so, 1, 'e50-swing', 'right', {}, []); const c = newest(P[1]); ok(c.maxHp === 500, 'not while the Armourer is Waiting'); }
-{ const {e, P} = mk(); const a = put(e, P, 1, 'e50-arm', -1); a.stunned = 1; e.debugSpawnCard(P, so, 1, 'e50-swing', 'right', {}, []); ok(newest(P[1]).maxHp === 500, 'nor while it is Stunned'); }
-{ const {e, P} = mk(); put(e, P, 1, 'e50-arm', -2); put(e, P, 1, 'e50-spawner', 0); const tok = all(P[1]).find(c=> c.defId === 'e50-dummy'); ok(tok && tok.maxHp === 500, 'a summoned token is not a played card: no Health'); }
-{ const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), b = T.budget({id:'x', attack:1, health:3, effects:{armourer:2}, rarity:'common', level:1});
-  ok(!b.missing.length && b.S === 2.5, `Armourer priced as On Ally Played x Buff +0/+N: 1.25 a point (${b.S})`); }
+  ok(c.maxHp === 500 && !ev.some(x=> x.type === 'namedBuff'), `Armourer: a played ally comes in as it is (BALDEC1) (${c.maxHp})`); }
 
 // ================= 9. the Awash field reads Underwater Currents =================
 { const app = rd('arena_app.js'); ok(/awash:\s+\{icon:'〰️', name:'Underwater Currents'/.test(app), 'the Awash field\'s name on screen is Underwater Currents');
@@ -161,21 +158,21 @@ ok(/"id": "ENG50-1"/.test(rd('docs/decisions.json')), 'decision ENG50-1 asks whe
   ok(!r1.missing.length && r1.S > 0 && !f1.missing.length && f1.S > 0, `Rend ${r1.S}, Enfeeble ${f1.S}`); }
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json');
   ok(D.delivery.paralysisPowder === 'ranged' && D.delivery.rend === 'none' && D.delivery.enfeeble === 'none' && D.delivery.armourer === 'none' && D.rides.rend === 'melee' && D.rides.enfeeble === 'melee', 'delivery: the powder ranged; Rend and Enfeeble ride every melee hit (as Exploit)');
-  ok(C.applies.paralysisPowder === 'stun' && C.applies.rend === 'vulnerable' && C.applies.enfeeble === 'feeble' && C.statuses.vulnerable && C.statuses.feeble && C.noCounter.includes('armourer') && C.counters.paralysisPowder.counters.some(x=> x.skill === 'evasive'), 'counters: Stun / Vulnerable / Feeble statuses, the shot counters for the powder');
-  ok(E.ENG36_STATUS.vulnerable && E.ENG36_STATUS.feeble && ['vulnerable', 'feeble'].every(k=> J('canonical/skill-costs.json').statusResist[k].immune > 0 && require('../bramblewood-texts.js').TEXT['ui.eng36-st-' + k]), 'Vulnerable and Feeble are statuses a Resist / Immune entry can name (priced, named)'); }
+  ok(C.applies.paralysisPowder === 'stun' && C.applies.rend === 'brittle' /* RULES2 (2026-12-15) */ && C.applies.enfeeble === 'feeble' && C.statuses.brittle && !C.statuses.vulnerable && C.statuses.feeble && C.noCounter.includes('armourer') && C.counters.paralysisPowder.counters.some(x=> x.skill === 'evasive'), 'counters: Stun / Vulnerable / Feeble statuses, the shot counters for the powder');
+  ok(!E.ENG36_STATUS.vulnerable /* RULES2 (2026-12-15): benched */ && E.ENG36_STATUS.feeble && ['feeble'].every(k=> J('canonical/skill-costs.json').statusResist[k].immune > 0 && require('../bramblewood-texts.js').TEXT['ui.eng36-st-' + k]), 'Vulnerable and Feeble are statuses a Resist / Immune entry can name (priced, named)'); }
 const app = rd('arena_app.js'), TX = require('../bramblewood-texts.js').TEXT;
 const KEYS = ['ui.skn-paralysis-powder', 'ui.sk-paralysis-powder', 'ui.powder-log-paralysis', 'ui.skn-rend', 'ui.sk-rend', 'ui.sk-rend-codex', 'ui.skn-enfeeble', 'ui.sk-enfeeble', 'ui.sk-enfeeble-codex',
   'ui.skn-armourer', 'ui.sk-armourer', 'ui.sk-armourer-codex', 'ui.act-rend', 'ui.act-rend-desc', 'ui.act-rend-text', 'ui.act-enfeeble', 'ui.act-enfeeble-desc', 'ui.act-enfeeble-text',
-  'ui.act-weaken', 'ui.act-weaken-desc', 'ui.act-weaken-text', 'ui.act-grant', 'ui.act-grant-desc', 'ui.act-grant-text', 'ui.act-grant-pick', 'ui.stn-vulnerable', 'ui.st-vulnerable', 'ui.ls-vulnerable',
-  'ui.vulnerable-tip', 'ui.stn-feeble', 'ui.st-feeble-tokens', 'ui.ls-feeble', 'ui.feeble-tip', 'ui.log-rend', 'ui.log-vuln-hit', 'ui.log-enfeeble', 'ui.log-feeble-hit', 'ui.log-grant', 'ui.float-vulnerable', 'ui.float-feeble'];
+  'ui.act-weaken', 'ui.act-weaken-desc', 'ui.act-weaken-text', 'ui.act-grant', 'ui.act-grant-desc', 'ui.act-grant-text', 'ui.act-grant-pick', 'ui.stn-vulnerable', 'ui.ls-vulnerable', /* RULES2 (2026-12-15): ui.st-vulnerable, ui.log-rend, ui.float-vulnerable deleted (Rend shows Fragile) */
+  'ui.vulnerable-tip', 'ui.stn-feeble', 'ui.st-feeble-tokens', 'ui.ls-feeble', 'ui.feeble-tip', 'ui.log-vuln-hit', 'ui.log-enfeeble', 'ui.log-feeble-hit', 'ui.log-grant', 'ui.float-feeble'];
 KEYS.forEach(k=> ok(TX[k] && app.includes(`'${k}'`), `${k}: a text, used`));
 ok(['ui.sk-paralysis-powder', 'ui.sk-rend', 'ui.sk-enfeeble', 'ui.sk-armourer'].every(k=> TX[k].split(/\s+/).length <= 20), 'the card lines are under 20 words');
-ok(TX['ui.skn-exploit'] === 'Exploit' && /Exploit tokens/.test(TX['ui.sk-exploit']) && /Exploit, Vulnerable, Feeble/.test(TX['ui.act-cleanse-desc']), 'Exploit is shown as Exploit again (OWN-1117-2: "Exploit tokens"); Cleanse lists the new tokens');
+ok(TX['ui.skn-exploit'] === 'Exploit' && /Exploit tokens/.test(TX['ui.sk-exploit']) && /Exploit, Feeble/.test(TX['ui.act-cleanse-desc']) /* RULES2: Vulnerable benched */, 'Exploit is shown as Exploit again (OWN-1117-2: "Exploit tokens"); Cleanse lists the new tokens');
 const LEAD = /^[\s \u{1F000}-\u{1FAFF}☀-➿️‍↗]+/u;
 for(const L of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pk = J('lang/' + L + '.json'); const miss = KEYS.concat(['ui.skn-exploit', 'ui.sk-exploit', 'ui.act-cleanse-desc']).filter(k=> !pk[TX[k].replace(LEAD, '')]); ok(!miss.length, `${L}: the ENG50 texts are translated ${miss.join(', ')}`); }
 ok(/\{key:'paralysisPowder', category:'evergreen'/.test(app) && /\{key:'rend', category:'evergreen'/.test(app) && /\{key:'enfeeble', category:'evergreen'/.test(app) && /\{key:'armourer', category:'passive'/.test(app), 'the four skills are in PASSIVE_DEFS (the editor\'s picker, the Codex)');
 ok(/paralysisPowder:'⚡', rend:'💔', enfeeble:'🪶', armourer:'⚒️'/.test(app), 'icons');
-ok(/if\(ev\.kind === 'rend'\)\{ tok3\('vulnerable'/.test(app) /* 2026-11-27 (SKILLS3-B): tokens add up to 3 (tok3) */ && /if\(ev\.kind === 'feebleHit'\)/.test(app) && /if\(ev\.kind === 'grant'\)\{ fl\(/.test(app) && /c\.vulnerable > 0\) badges\.push/.test(app), 'the effect: floats, badges and replay state for the tokens and Grant');
+ok(/if\(ev\.kind === 'rend'\)\{ tok3\('brittle'/.test(app) /* RULES2 (2026-12-15): Rend's Fragile */ /* 2026-11-27 (SKILLS3-B): tokens add up to 3 (tok3) */ && /if\(ev\.kind === 'feebleHit'\)/.test(app) && /if\(ev\.kind === 'grant'\)\{ fl\(/.test(app) && /c\.vulnerable > 0\) badges\.push/.test(app), 'the effect: floats, badges and replay state for the tokens and Grant');
 ok(/paralysis:\{cls:'paralysis'/.test(rd('bramblewood-fx-h.js')) && /id:'sk-paralysis-powder'/.test(rd('tools/effects-lab/manifest/h.js')) && /package ENG50/.test(rd('docs/effects-catalogue.md')), 'the paralysis puff (FX.H), its Effects Lab entry and the catalogue');
 ok(/^## 2026-11-18 \(package ENG50\b/m.test(rd('docs/CHANGELOG.md')) /* 2026-11-19 (TESTFIX6): its own heading, wherever later entries put it */ && /eng50-2026-11-17/.test(rd('tests/run-all.sh')), 'CHANGELOG entry and run-all.sh');
 { const ps = rd('docs/project-state.md'); ok(['Vulnerable', 'Feeble', 'Rend', 'Enfeeble', 'Weaken', 'Grant', 'Armourer'].every(w=> new RegExp(w).test(ps)) && /OWN-1117-2/.test(ps), 'project-state names the statuses and skills with OWN-1117-2'); }

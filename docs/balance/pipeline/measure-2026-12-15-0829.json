@@ -1,0 +1,104 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-15T00:29:06.966Z",
+ "finished": "2026-12-15T00:31:50.025Z",
+ "durationSec": 163.1,
+ "args": [
+  "--only-file",
+  "/home/claude/work/rules2/measure-list.json"
+ ],
+ "head": "56d4ae1f7",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2fddbd93a8bf",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "blast={\"v\":1,\"type\":\"shock\"}",
+   "arrow={\"v\":2,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "T:onSpawn>rend {\"on\":\"onSpawn\",\"do\":\"rend\",\"who\":\"enemy\",\"sub\":\"adjacent\",\"amount\":1}",
+   "arrow={\"v\":1,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "arrow={\"v\":2,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"ice\"}",
+   "arrow={\"v\":2,\"type\":\"ice\"}",
+   "blast=1"
+  ]
+ },
+ "counts": {
+  "items": 9,
+  "measured": 6,
+  "reused": 3,
+  "stopped early": 5,
+  "fights saved": 4000,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "T:onSpawn>rend {\"on\":\"onSpawn\",\"do\":\"rend\",\"who\":\"enemy\",\"sub\":\"adjacent\",\"amount\":1}",
+   "field": "worth",
+   "old": "0.9158",
+   "new": "0.8327 [0.4844, 1.5053] at 1000 fights, price on carriers 0.92"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "10.5817 [9.0956, 11.7042] at 200 fights, price on carriers 4.7"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "9.4078",
+   "new": "12.905 [11.21, 14.3393] at 200 fights, price on carriers 9.4"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"ice\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.6392 [4.8178, 6.611] at 200 fights, price on carriers 5.25"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"ice\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "7.8117 [6.5686, 9.0217] at 200 fights, price on carriers 8.13"
+  },
+  {
+   "id": "blast=1",
+   "field": "worth",
+   "old": "9.9994",
+   "new": "10.1796 [8.6567, 11.4958] at 200 fights, price on carriers 10"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "arrow={\"v\":1,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "why": "under-priced: worth 10.5817 against 4.7 on the carriers"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "why": "under-priced: worth 12.905 against 9.4 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 3,
+  "played": 6
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-0829.json"
+}

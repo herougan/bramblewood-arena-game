@@ -3,11 +3,11 @@
  "built": "2026-10-31",
  "base": "641db7a8",
  "counts": {
-  "inPlay": 788,
-  "outOfPlay": 202,
-  "inPlayPushed": 2,
+  "inPlay": 789,
+  "outOfPlay": 201,
+  "inPlayPushed": 21,
   "outPushed": 0,
-  "outsideBefore": 119,
+  "outsideBefore": 121,
   "outsideBeforeIds": [
    "bee-drone",
    "ant-warrior (out of play)",
@@ -24,6 +24,8 @@
    "wound-reaver (out of play)",
    "trickster-fox (out of play)",
    "phoenix-fledgling (out of play)",
+   "barrow-leech-bat",
+   "nightshade-moth",
    "bee-forager",
    "bramblewood-bonebreaker (out of play)",
    "pill-bug (out of play)",
@@ -31,8 +33,10 @@
    "echo-keeper (out of play)",
    "bog-revenant (out of play)",
    "friar-badger (out of play)",
+   "storm-heron (out of play)",
    "weredog (out of play)",
    "echo-matriarch",
+   "daily-post",
    "ford-kingfisher",
    "iron-shard (out of play)",
    "river-pearl (out of play)",
@@ -74,12 +78,12 @@
    "mongoose-duelist (out of play)",
    "moon-jerboa (out of play)",
    "werebadger (out of play)",
-   "tasmanian-devil (out of play)",
    "lovebird (out of play)",
    "rimefire-salamander (out of play)",
+   "tax-collector-teal",
+   "eagle-owl-quartermaster",
    "sandfish (out of play)",
    "pincushion-urchin",
-   "peregrine-stooper",
    "fulmar-spitter (out of play)",
    "giant-water-bug (out of play)",
    "cave-pseudoscorpion",
@@ -95,6 +99,7 @@
    "grave-call (out of play)",
    "smoke-screen (out of play)",
    "magnet (out of play)",
+   "glintsnatch-magpie",
    "lava-waders",
    "pond-algae",
    "termite-forager (out of play)",
@@ -105,12 +110,9 @@
    "nudibranch (out of play)",
    "victoria-regia (out of play)",
    "bog-lungfish (out of play)",
-   "reed-dart-bittern (out of play)",
    "yeti-tracker (out of play)",
-   "sand-flinger-antlion (out of play)",
    "stonecracker-vulture (out of play)",
    "praying-mantis-striker (out of play)",
-   "soft-shell-crab-newmoult (out of play)",
    "coelacanth (out of play)",
    "glass-frog",
    "red-panda",
@@ -204,7 +206,698 @@
     "x2": 22.08,
     "cap2": 0.14
    }
+  },
+  {
+   "id": "cunning-vixen",
+   "name": "Red Fox",
+   "rarity": "common",
+   "inPlay": true,
+   "stats": "2/8",
+   "old": {
+    "use": 0.99,
+    "N": 22.21,
+    "x1": 21.88,
+    "S": 7.88,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.15,
+    "N": 22.21,
+    "x1": 25.64,
+    "x2": 49.87,
+    "N2": 86.05,
+    "S": 11.64,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -4,
+   "attack": 2,
+   "health": 4,
+   "to": "2/4",
+   "plainOk": true,
+   "after": {
+    "use": 0.97,
+    "N": 22.21,
+    "x1": 21.64,
+    "x2": 41.87,
+    "cap2": 0.49
+   }
+  },
+  {
+   "id": "field-crow",
+   "name": "Hooded Crow",
+   "rarity": "common",
+   "inPlay": true,
+   "stats": "2/3",
+   "old": {
+    "use": 1,
+    "N": 14.56,
+    "x1": 14.5,
+    "S": 1,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.18,
+    "N": 14.56,
+    "x1": 17.18,
+    "x2": 13.94,
+    "N2": 36.98,
+    "S": 4.76,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": -1,
+   "dH": 1,
+   "attack": 1,
+   "health": 4,
+   "to": "1/4",
+   "plainOk": true,
+   "after": {
+    "use": 0.99,
+    "N": 14.56,
+    "x1": 14.42,
+    "x2": 11.18,
+    "cap2": 0.3
+   }
+  },
+  {
+   "id": "lucky-hopper",
+   "name": "Lucky Hopper",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "2/9",
+   "old": {
+    "use": 0.99,
+    "N": 17.71,
+    "x1": 17.58,
+    "S": 2.58,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.12,
+    "N": 17.71,
+    "x1": 19.78,
+    "x2": 23.71,
+    "N2": 54.71,
+    "S": 4.78,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -3,
+   "attack": 2,
+   "health": 6,
+   "to": "2/6",
+   "plainOk": true,
+   "after": {
+    "use": 0.95,
+    "N": 17.71,
+    "x1": 16.78,
+    "x2": 17.71,
+    "cap2": 0.32
+   }
+  },
+  {
+   "id": "raccoon-bandit",
+   "name": "Raccoon Bandit",
+   "rarity": "rare",
+   "inPlay": true,
+   "stats": "3/9",
+   "old": {
+    "use": 0.97,
+    "N": 23.96,
+    "x1": 23.15,
+    "S": 5.15,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.1,
+    "N": 23.96,
+    "x1": 26.4,
+    "x2": 44.64,
+    "N2": 85.12,
+    "S": 8.4,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": -1,
+   "dH": 0,
+   "attack": 2,
+   "health": 9,
+   "to": "2/9",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 23.96,
+    "x1": 23.4,
+    "x2": 35.64,
+    "cap2": 0.42
+   }
+  },
+  {
+   "id": "sergeant-bramblefox",
+   "name": "Sergeant Bramblefox",
+   "rarity": "rare",
+   "inPlay": true,
+   "stats": "3/7",
+   "old": {
+    "use": 0.94,
+    "N": 21.21,
+    "x1": 19.95,
+    "S": 3.95,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.12,
+    "N": 21.21,
+    "x1": 23.71,
+    "x2": 35.86,
+    "N2": 78.48,
+    "S": 7.71,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": -1,
+   "dH": 0,
+   "attack": 2,
+   "health": 7,
+   "to": "2/7",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 21.21,
+    "x1": 20.71,
+    "x2": 28.86,
+    "cap2": 0.37
+   }
+  },
+  {
+   "id": "snail-mail",
+   "name": "Snail Mail",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "0/18",
+   "old": {
+    "use": 0.92,
+    "N": 25.3,
+    "x1": 23.17,
+    "S": 5.17,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.09,
+    "N": 25.3,
+    "x1": 27.56,
+    "x2": 22.85,
+    "N2": 111.66,
+    "S": 9.56,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -3,
+   "attack": 0,
+   "health": 15,
+   "to": "0/15",
+   "plainOk": true,
+   "after": {
+    "use": 0.97,
+    "N": 25.3,
+    "x1": 24.56,
+    "x2": 22.85,
+    "cap2": 0.2
+   }
+  },
+  {
+   "id": "dune-packrat",
+   "name": "Dune Packrat",
+   "rarity": "rare",
+   "inPlay": true,
+   "stats": "3/10",
+   "old": {
+    "use": 0.91,
+    "N": 25.24,
+    "x1": 23.02,
+    "S": 4.02,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.06,
+    "N": 25.24,
+    "x1": 26.78,
+    "x2": 45.13,
+    "N2": 111.13,
+    "S": 7.78,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 3,
+   "health": 8,
+   "to": "3/8",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 25.24,
+    "x1": 24.78,
+    "x2": 39.13,
+    "cap2": 0.35
+   }
+  },
+  {
+   "id": "forager-ant",
+   "name": "Forager Ant",
+   "rarity": "common",
+   "inPlay": true,
+   "stats": "1/5",
+   "old": {
+    "use": 0.97,
+    "N": 11.3,
+    "x1": 11,
+    "S": 3,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.16,
+    "N": 11.3,
+    "x1": 13.12,
+    "x2": 11.55,
+    "N2": 22.27,
+    "S": 5.12,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 1,
+   "health": 3,
+   "to": "1/3",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 11.3,
+    "x1": 11.12,
+    "x2": 9.55,
+    "cap2": 0.43
+   }
+  },
+  {
+   "id": "marula-elephant",
+   "name": "African Elephant",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "4/17",
+   "old": {
+    "use": 0.99,
+    "N": 32.07,
+    "x1": 31.64,
+    "S": 2.64,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.04,
+    "N": 32.07,
+    "x1": 33.38,
+    "x2": 72.8,
+    "N2": 179.41,
+    "S": 4.38,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 4,
+   "health": 15,
+   "to": "4/15",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 32.07,
+    "x1": 31.38,
+    "x2": 64.8,
+    "cap2": 0.36
+   }
+  },
+  {
+   "id": "riverside-peddler",
+   "name": "Riverside Peddler",
+   "rarity": "common",
+   "inPlay": true,
+   "stats": "2/5",
+   "old": {
+    "use": 0.96,
+    "N": 13.39,
+    "x1": 12.8,
+    "S": 1.8,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.08,
+    "N": 13.39,
+    "x1": 14.43,
+    "x2": 12.94,
+    "N2": 31.28,
+    "S": 3.43,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 2,
+   "health": 3,
+   "to": "2/3",
+   "plainOk": true,
+   "after": {
+    "use": 0.93,
+    "N": 13.39,
+    "x1": 12.43,
+    "x2": 8.94,
+    "cap2": 0.29
+   }
+  },
+  {
+   "id": "siege-rhino",
+   "name": "Armoured Rhino",
+   "rarity": "veryrare",
+   "inPlay": true,
+   "stats": "5/15",
+   "old": {
+    "use": 1,
+    "N": 35.75,
+    "x1": 35.59,
+    "S": 5.59,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.05,
+    "N": 35.75,
+    "x1": 37.65,
+    "x2": 89.63,
+    "N2": 222.95,
+    "S": 7.65,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 5,
+   "health": 13,
+   "to": "5/13",
+   "plainOk": true,
+   "after": {
+    "use": 1,
+    "N": 35.75,
+    "x1": 35.65,
+    "x2": 79.63,
+    "cap2": 0.36
+   }
+  },
+  {
+   "id": "wolf-spider-mother",
+   "name": "Wolf Spider",
+   "rarity": "rare",
+   "inPlay": true,
+   "stats": "2/8",
+   "old": {
+    "use": 0.97,
+    "N": 24.07,
+    "x1": 23.31,
+    "S": 9.31,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.07,
+    "N": 24.07,
+    "x1": 25.64,
+    "x2": 49.87,
+    "N2": 101.07,
+    "S": 11.64,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -2,
+   "attack": 2,
+   "health": 6,
+   "to": "2/6",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 24.07,
+    "x1": 23.64,
+    "x2": 45.87,
+    "cap2": 0.45
+   }
+  },
+  {
+   "id": "acacia-giraffe",
+   "name": "Giraffe",
+   "rarity": "common",
+   "inPlay": true,
+   "stats": "4/9",
+   "old": {
+    "use": 0.97,
+    "N": 30.9,
+    "x1": 30.1,
+    "S": 9.1,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1,
+    "N": 30.9,
+    "x1": 31.05,
+    "x2": 61.25,
+    "N2": 166.56,
+    "S": 10.05,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -1,
+   "attack": 4,
+   "health": 8,
+   "to": "4/8",
+   "plainOk": true,
+   "after": {
+    "use": 0.97,
+    "N": 30.9,
+    "x1": 30.05,
+    "x2": 57.25,
+    "cap2": 0.34
+   }
+  },
+  {
+   "id": "electric-catfish",
+   "name": "Electric Catfish",
+   "rarity": "rare",
+   "inPlay": true,
+   "stats": "2/8",
+   "old": {
+    "use": 0.97,
+    "N": 25.24,
+    "x1": 24.44,
+    "S": 10.44,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.02,
+    "N": 25.24,
+    "x1": 25.76,
+    "x2": 50.57,
+    "N2": 111.13,
+    "S": 11.76,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -1,
+   "attack": 2,
+   "health": 7,
+   "to": "2/7",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 25.24,
+    "x1": 24.76,
+    "x2": 48.57,
+    "cap2": 0.44
+   }
+  },
+  {
+   "id": "gangrenous-leech",
+   "name": "Gangrenous Leech",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "4/11",
+   "old": {
+    "use": 0.97,
+    "N": 25.94,
+    "x1": 25.09,
+    "S": 2.09,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.01,
+    "N": 25.94,
+    "x1": 26.14,
+    "x2": 46.46,
+    "N2": 117.38,
+    "S": 3.14,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -1,
+   "attack": 4,
+   "health": 10,
+   "to": "4/10",
+   "plainOk": true,
+   "after": {
+    "use": 0.97,
+    "N": 25.94,
+    "x1": 25.14,
+    "x2": 42.46,
+    "cap2": 0.36
+   }
+  },
+  {
+   "id": "lamprey",
+   "name": "Lamprey",
+   "rarity": "common",
+   "inPlay": true,
+   "stats": "2/8",
+   "old": {
+    "use": 0.99,
+    "N": 19.11,
+    "x1": 18.88,
+    "S": 4.88,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.01,
+    "N": 19.11,
+    "x1": 19.34,
+    "x2": 23.13,
+    "N2": 63.71,
+    "S": 5.34,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -1,
+   "attack": 2,
+   "health": 7,
+   "to": "2/7",
+   "plainOk": true,
+   "after": {
+    "use": 0.96,
+    "N": 19.11,
+    "x1": 18.34,
+    "x2": 21.13,
+    "cap2": 0.33
+   }
+  },
+  {
+   "id": "octopus-tactician",
+   "name": "Common Octopus",
+   "rarity": "uncommon",
+   "inPlay": true,
+   "stats": "4/10",
+   "old": {
+    "use": 0.96,
+    "N": 30.9,
+    "x1": 29.64,
+    "S": 7.64,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.01,
+    "N": 30.9,
+    "x1": 31.15,
+    "x2": 60.93,
+    "N2": 166.56,
+    "S": 9.15,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -1,
+   "attack": 4,
+   "health": 9,
+   "to": "4/9",
+   "plainOk": true,
+   "after": {
+    "use": 0.98,
+    "N": 30.9,
+    "x1": 30.15,
+    "x2": 56.93,
+    "cap2": 0.34
+   }
+  },
+  {
+   "id": "warhorse-charger",
+   "name": "Warhorse Charger",
+   "rarity": "common",
+   "inPlay": true,
+   "stats": "3/18",
+   "old": {
+    "use": 0.97,
+    "N": 30.9,
+    "x1": 30.01,
+    "S": 3.01,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1,
+    "N": 30.9,
+    "x1": 30.96,
+    "x2": 57.92,
+    "N2": 166.56,
+    "S": 3.96,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": 0,
+   "dH": -1,
+   "attack": 3,
+   "health": 17,
+   "to": "3/17",
+   "plainOk": true,
+   "after": {
+    "use": 0.97,
+    "N": 30.9,
+    "x1": 29.96,
+    "x2": 54.92,
+    "cap2": 0.33
+   }
   }
  ],
- "held": []
+ "held": [
+  {
+   "id": "worker-ant",
+   "name": "Wood Ant",
+   "rarity": "starter",
+   "inPlay": true,
+   "stats": "1/4",
+   "old": {
+    "use": 0.96,
+    "N": 11.75,
+    "x1": 11.32,
+    "S": 4.32,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.1,
+    "N": 11.75,
+    "x1": 12.92,
+    "x2": 12.76,
+    "N2": 24.08,
+    "S": 5.92,
+    "verdict": "over"
+   },
+   "why": "RECOST1-5 (owner: hold them)"
+  }
+ ]
 }

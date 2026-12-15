@@ -1,0 +1,66 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-15T08:46:07.734Z",
+ "finished": "2026-12-15T08:47:57.009Z",
+ "durationSec": 109.3,
+ "args": [
+  "--only-file",
+  "/home/claude/work/price6/confirm-left.json",
+  "--fights",
+  "1000",
+  "--force",
+  "--minutes",
+  "7"
+ ],
+ "head": "1a17fc320",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2d663c325035",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "thorns=2",
+   "tsunami=2"
+  ]
+ },
+ "counts": {
+  "items": 2,
+  "measured": 2,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "thorns=2",
+   "field": "worth",
+   "old": "4.0876",
+   "new": "4.8247 [4.5876, 5.0901] at 1000 fights, price on carriers 4.09"
+  },
+  {
+   "id": "tsunami=2",
+   "field": "worth",
+   "old": "12.8157",
+   "new": "11.9724 [11.133, 12.9297] at 1000 fights, price on carriers 12.82"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 2
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-1646.json"
+}

@@ -54,7 +54,9 @@ function carriersOf(gm, X) {
   return out;
 }
 function variantFor(card, eff) { // effects -> a bench variant (keywords add, triggers addTrig)
+  // 2026-12-15 (PRICE6): {"dmgType": "shock"} sets the card's damage type (a card field, not an effect key: no placebo for it)
   const add = Object.assign({}, eff), trig = add.triggers; delete add.triggers; const v = { base: card };
+  if (add.dmgType) { v.dmg = add.dmgType; delete add.dmgType; }
   if (Object.keys(add).length) v.add = add; if (Array.isArray(trig) && trig.length) v.addTrig = trig; return v;
 }
 function bootIdx(M, B, seed) { const rng = L.O.mulberry(L.fnv('canon-boot|' + seed)), out = []; for (let b = 0; b < B; b++) { const a = new Uint32Array(M); for (let i = 0; i < M; i++) a[i] = Math.floor(rng.next() * M); out.push(a); } return out; }
@@ -79,7 +81,7 @@ async function run(o) {
     const gainRaw = eff => { const d = new Float64Array(N); carriers.forEach(c => { const g = L.diff(scoresOf(variantFor(c, eff), c), scoresOf({ base: c }, c)); for (let i = 0; i < N; i++) d[i] += g[i] / carriers.length; }); return d; };
     // the placebo (SKILL2): every reading less the placebo's gain once a key the variant adds (the CPU's cardValue counts effect keys)
     const D0 = o.placebo !== false ? gainRaw(PLACEBO) : new Float64Array(N);
-    const gain = eff => { const d = gainRaw(eff), k = Object.keys(eff).length || 1; for (let i = 0; i < N; i++) d[i] -= k * D0[i]; return d; };
+    const gain = eff => { const d = gainRaw(eff), ks = Object.keys(eff).filter(x => x !== 'dmgType'), k = ks.length || (eff.dmgType ? 0 : 1); for (let i = 0; i < N; i++) d[i] -= k * D0[i]; return d; };
     const DA = anchors.map(a => gain({ [a.id]: a.n })), DT = test ? gain(test) : null;
     const dH = new Float64Array(N), dAt = new Float64Array(N); let nA = 0;
     carriers.forEach(c => { const b = scoresOf({ base: c }, c), h = L.diff(scoresOf({ base: c, dH: 1 }, c), b); for (let i = 0; i < N; i++) dH[i] += h[i] / carriers.length;

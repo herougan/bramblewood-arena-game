@@ -1,0 +1,57 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-15T08:22:03.227Z",
+ "finished": "2026-12-15T08:23:14.150Z",
+ "durationSec": 70.9,
+ "args": [
+  "--only-file",
+  "/home/claude/work/price6/plunder.json",
+  "--fights",
+  "1000",
+  "--force"
+ ],
+ "head": "668682fe6",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2d663c325035",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "plunder={\"v\":1,\"res\":\"lumber\"}"
+  ]
+ },
+ "counts": {
+  "items": 1,
+  "measured": 1,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "plunder={\"v\":1,\"res\":\"lumber\"}",
+   "field": "worth",
+   "old": "5.3132",
+   "new": "4.7554 [4.2932, 5.1454] at 1000 fights, price on carriers 5.31"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 1
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-1622.json"
+}

@@ -1942,11 +1942,11 @@
     },
     "10-4": {
      "fields": [
-      "tide",
+      "awash",
       "thunderstorm"
      ],
      "rules": {
-      "tide": true,
+      "awash": true,
       "thunderstorm": 1,
       "misty": false,
       "dark": false,

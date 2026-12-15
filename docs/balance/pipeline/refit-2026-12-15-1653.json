@@ -1,0 +1,257 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-15T08:53:42.392Z",
+ "finished": "2026-12-15T08:53:45.786Z",
+ "durationSec": 3.4,
+ "args": [],
+ "head": "1a17fc320",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "ada8c54fa8",
+  "dry": false,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 789,
+  "pushed out": 21,
+  "rule-clean": 11,
+  "flagged": 10,
+  "out of play (not touched)": 0,
+  "outside before (left)": 121,
+  "applied": 11
+ },
+ "changed": [
+  {
+   "id": "voltwing-bat",
+   "field": "attack/health",
+   "old": "1/3",
+   "new": "1/4",
+   "kind": "lift",
+   "useBefore": 0.7,
+   "useAfter": 0.65
+  },
+  {
+   "id": "raccoon-bandit",
+   "field": "attack/health",
+   "old": "3/9",
+   "new": "2/9",
+   "kind": "trim",
+   "useBefore": 0.97,
+   "useAfter": 0.98
+  },
+  {
+   "id": "dune-packrat",
+   "field": "attack/health",
+   "old": "3/10",
+   "new": "3/8",
+   "kind": "trim",
+   "useBefore": 0.91,
+   "useAfter": 0.98
+  },
+  {
+   "id": "marula-elephant",
+   "field": "attack/health",
+   "old": "4/17",
+   "new": "4/15",
+   "kind": "trim",
+   "useBefore": 0.99,
+   "useAfter": 0.98
+  },
+  {
+   "id": "riverside-peddler",
+   "field": "attack/health",
+   "old": "2/5",
+   "new": "2/3",
+   "kind": "trim",
+   "useBefore": 0.96,
+   "useAfter": 0.93
+  },
+  {
+   "id": "siege-rhino",
+   "field": "attack/health",
+   "old": "5/15",
+   "new": "5/13",
+   "kind": "trim",
+   "useBefore": 1,
+   "useAfter": 1
+  },
+  {
+   "id": "acacia-giraffe",
+   "field": "attack/health",
+   "old": "4/9",
+   "new": "4/8",
+   "kind": "trim",
+   "useBefore": 0.97,
+   "useAfter": 0.97
+  },
+  {
+   "id": "electric-catfish",
+   "field": "attack/health",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim",
+   "useBefore": 0.97,
+   "useAfter": 0.98
+  },
+  {
+   "id": "lamprey",
+   "field": "attack/health",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim",
+   "useBefore": 0.99,
+   "useAfter": 0.96
+  },
+  {
+   "id": "octopus-tactician",
+   "field": "attack/health",
+   "old": "4/10",
+   "new": "4/9",
+   "kind": "trim",
+   "useBefore": 0.96,
+   "useAfter": 0.98
+  },
+  {
+   "id": "warhorse-charger",
+   "field": "attack/health",
+   "old": "3/18",
+   "new": "3/17",
+   "kind": "trim",
+   "useBefore": 0.97,
+   "useAfter": 0.97
+  }
+ ],
+ "flagged": [
+  {
+   "id": "carrion-fly-swarm",
+   "why": "1/2 -> 1/3 proposed (lift): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "1/2",
+    "to": "1/3",
+    "kind": "lift",
+    "useBefore": 0.63,
+    "useNow": 0.59,
+    "useAfter": 0.69
+   }
+  },
+  {
+   "id": "cunning-vixen",
+   "why": "2/8 -> 2/4 proposed (trim): 4 stat points change (limit 2); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/8",
+    "to": "2/4",
+    "kind": "trim",
+    "useBefore": 0.99,
+    "useNow": 1.15,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "field-crow",
+   "why": "2/3 -> 1/4 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/3",
+    "to": "1/4",
+    "kind": "trim",
+    "useBefore": 1,
+    "useNow": 1.18,
+    "useAfter": 0.99
+   }
+  },
+  {
+   "id": "lucky-hopper",
+   "why": "2/9 -> 2/6 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "2/9",
+    "to": "2/6",
+    "kind": "trim",
+    "useBefore": 0.99,
+    "useNow": 1.12,
+    "useAfter": 0.95
+   }
+  },
+  {
+   "id": "sergeant-bramblefox",
+   "why": "3/7 -> 2/7 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/7",
+    "to": "2/7",
+    "kind": "trim",
+    "useBefore": 0.94,
+    "useNow": 1.12,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "snail-mail",
+   "why": "0/18 -> 0/15 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "0/18",
+    "to": "0/15",
+    "kind": "trim",
+    "useBefore": 0.92,
+    "useNow": 1.09,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "forager-ant",
+   "why": "1/5 -> 1/3 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js 2026-12-13 (SKMAP2-CARDS, owner 12-13 17:11 via the coordinator: \"Maps 30-40 need 6-8 fossil cards ... deliberately weak on its own. They need no budget fit; list them on the owner-card list as intended-weak, not as test skips\"): the seven fossil cards (card tag Fossil, the cards Excavate draws) are intended-weak: sabretooth-fossil, dire-wolf-fossil, trilobite-fossil, ammonite-fossil, raptor-fossil, megalodon-fossil, mammoth-fossil.)",
+   "proposal": {
+    "from": "1/5",
+    "to": "1/3",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.16,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "wolf-spider-mother",
+   "why": "2/8 -> 2/6 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js 2026-12-13 (SKMAP2-CARDS, owner 12-13 17:11 via the coordinator: \"Maps 30-40 need 6-8 fossil cards ... deliberately weak on its own. They need no budget fit; list them on the owner-card list as intended-weak, not as test skips\"): the seven fossil cards (card tag Fossil, the cards Excavate draws) are intended-weak: sabretooth-fossil, dire-wolf-fossil, trilobite-fossil, ammonite-fossil, raptor-fossil, megalodon-fossil, mammoth-fossil.)",
+   "proposal": {
+    "from": "2/8",
+    "to": "2/6",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.07,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "gangrenous-leech",
+   "why": "4/11 -> 4/10 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "4/11",
+    "to": "4/10",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.01,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "worker-ant",
+   "why": "held: RECOST1-5 (owner: hold them) (1/4, use 1.1)",
+   "proposal": null
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "canonical/cards.json",
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-15-1653.json"
+}

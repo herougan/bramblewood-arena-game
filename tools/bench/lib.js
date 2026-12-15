@@ -108,6 +108,7 @@ function vKey(v) {
   if (v.dH) s += '|h' + (v.dH > 0 ? '+' : '') + v.dH;
   if (v.dW) s += '|w' + (v.dW > 0 ? '+' : '') + v.dW; // 2026-12-04 (CARDPOW4): Wait and Lumber steps, for the paired drawback test
   if (v.dC) s += '|c' + (v.dC > 0 ? '+' : '') + v.dC;
+  if (v.dmg) s += '|d' + v.dmg; // 2026-12-15 (PRICE6): the card's damage type (a unit's shock hit arcs, RULES2), for the arc's measure
   return s;
 }
 const isPlain = v => v && v.base && vKey(v) === v.base;
@@ -130,6 +131,7 @@ function printedDef(gm, v) {
   const b = gm.D[v.base], o = Object.assign({}, b, { effects: variantEffects(gm, b.effects, v) });
   if (v.dA && o.attack != null) o.attack += v.dA; if (v.dH && o.health != null) o.health += v.dH;
   if (v.dW) o.wait = Math.max(0, (o.wait || 0) + v.dW); if (v.dC) o.cost = Math.max(0, (o.cost || 0) + v.dC); // CARDPOW4 (2026-12-04)
+  if (v.dmg) o.dmgType = v.dmg; // PRICE6 (2026-12-15)
   return o;
 }
 // the slot's copies as the engine sees them ({defId: k}); a plain card goes through deckopt.mineFor (the game's levelled "<id>@p<L>" copy),
@@ -141,6 +143,7 @@ function slotMine(gm, defs, v, level, k) {
   if (!defs[id]) { const L = defs[lid], o = Object.assign({}, L, { id, benchVariant: key, effects: variantEffects(gm, L.effects, v) });
     if (v.dA && o.attack != null) o.attack += v.dA; if (v.dH && o.health != null) o.health += v.dH;
     if (v.dW) o.wait = Math.max(0, (o.wait || 0) + v.dW); if (v.dC) o.cost = Math.max(0, (o.cost || 0) + v.dC); // CARDPOW4 (2026-12-04): after levelling, stats kept
+    if (v.dmg) o.dmgType = v.dmg; // PRICE6 (2026-12-15): the damage type of its hits
     delete o.derivedFrom; defs[id] = o; }
   return { [id]: k };
 }

@@ -1,0 +1,185 @@
+{
+ "_about": "BALDEC1 (2026-12-15, decision SKMAP2-4 a): the owner's 5-12 new cards a map; Maps 24, 34, 39 trimmed to 12 (and 22, at 13 since SKPREM1). Built by tools/baldec1/trim_plan_2026_12_15.js; applied by tools/consist1/apply_2026_12_13.js --stamp '2026-12-15 (BALDEC1)'.",
+ "lists": {
+  "mv": {
+   "del": [
+    "eyrie-warden",
+    "peregrine-stooper",
+    "peak-condor",
+    "alpine-salamander",
+    "chipmunk-hoarder",
+    "stonedrop-vulture"
+   ],
+   "why": "The Scout Camp (alpine) 18 -> 12 new cards: to Eyrie Heights, the later alpine map"
+  },
+  "m10": {
+   "add": [
+    "eyrie-warden",
+    "peregrine-stooper",
+    "peak-condor",
+    "alpine-salamander",
+    "chipmunk-hoarder",
+    "stonedrop-vulture"
+   ],
+   "why": "BALDEC1 (SKMAP2-4 a): from mv"
+  },
+  "mdd": {
+   "del": [
+    "night-monkey-lookout",
+    "bullet-ant-sentry",
+    "hooded-pitohui"
+   ],
+   "why": "The Jungle (forest) 15 -> 12: to The Cenote / Bamboo Forest, later forest maps"
+  },
+  "msf": {
+   "add": [
+    "night-monkey-lookout",
+    "bullet-ant-sentry"
+   ],
+   "why": "BALDEC1 (SKMAP2-4 a): from mdd"
+  },
+  "mbb": {
+   "add": [
+    "hooded-pitohui"
+   ],
+   "why": "BALDEC1 (SKMAP2-4 a): from mdd"
+  },
+  "m3": {
+   "del": [
+    "bogfire-newt"
+   ],
+   "why": "Ashen Slopes (ash) 13 -> 12: to The Sundered Peak, the next ash map"
+  },
+  "m11": {
+   "add": [
+    "bogfire-newt"
+   ],
+   "why": "BALDEC1 (SKMAP2-4 a): from m3"
+  },
+  "mfs": {
+   "del": [
+    "old-sturgeon"
+   ],
+   "why": "Frostbitten Shore (tundra) 13 -> 12 (SKPREM1 took it to 13): to The Frozen Fjord, the next tundra map"
+  },
+  "mfj": {
+   "add": [
+    "old-sturgeon"
+   ],
+   "why": "BALDEC1 (SKMAP2-4 a): from mfs"
+  }
+ },
+ "pack": {
+  "eyrie-warden": "m10",
+  "peregrine-stooper": "m10",
+  "alpine-salamander": "m10",
+  "chipmunk-hoarder": "m10",
+  "night-monkey-lookout": "msf",
+  "bullet-ant-sentry": "msf",
+  "hooded-pitohui": "mbb"
+ },
+ "fights": {
+  "mv:11-A-1": {
+   "deck": {
+    "snow-leopard": 2,
+    "gale-swift": 1,
+    "anvil-thrush": 1,
+    "smoke-raccoon": 4,
+    "pinecone-crossbill": 4,
+    "field-mouse": 1,
+    "golden-eagle-diver": 2
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder, stonedrop-vulture moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> field-mouse x1; stonedrop-vulture -> golden-eagle-diver x2)",
+   "showcase": "smoke-raccoon"
+  },
+  "mv:11-A-2": {
+   "deck": {
+    "owl-fletcher": 3,
+    "gangrenous-leech": 4,
+    "gale-swift": 1,
+    "pinecone-crossbill": 4,
+    "acorn-pelter-squirrel": 1,
+    "anvil-thrush": 1
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): peak-condor, chipmunk-hoarder moved to a later map (peak-condor -> acorn-pelter-squirrel x1; chipmunk-hoarder -> anvil-thrush x1)"
+  },
+  "mv:11-A-3": {
+   "deck": {
+    "anvil-thrush": 1,
+    "quill-flinger-porcupine": 4,
+    "skunk-gasser": 3,
+    "snow-leopard": 1,
+    "pinecone-crossbill": 4,
+    "field-mouse": 1
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> field-mouse x1)",
+   "showcase": "skunk-gasser"
+  },
+  "mv:11-A-4": {
+   "deck": {
+    "anvil-thrush": 1,
+    "raccoon-bandit": 2,
+    "raccoon-warlord": 4,
+    "pinecone-crossbill": 4,
+    "field-mouse": 1,
+    "golden-eagle-diver": 4
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): eyrie-warden, chipmunk-hoarder, stonedrop-vulture, stonedrop-vulture moved to a later map (eyrie-warden -> pinecone-crossbill x4; chipmunk-hoarder -> field-mouse x1; stonedrop-vulture -> golden-eagle-diver x4)",
+   "leaders": [
+    "raccoon-warlord"
+   ],
+   "showcase": "raccoon-bandit"
+  },
+  "mdd:28-1": {
+   "deck": {
+    "spectral-tarsier": 4,
+    "leaf-chameleon": 4,
+    "tapir": 4,
+    "poison-dart-frog": 4
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): bullet-ant-sentry moved to a later map (bullet-ant-sentry -> poison-dart-frog x4)"
+  },
+  "mdd:28-2": {
+   "deck": {
+    "nightgrazer-tapir": 3,
+    "trapdoor-spider": 2,
+    "spectral-tarsier": 4,
+    "leaf-chameleon": 3,
+    "tapir": 4
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): night-monkey-lookout, bullet-ant-sentry, hooded-pitohui moved to a later map (night-monkey-lookout -> spectral-tarsier x4; bullet-ant-sentry -> leaf-chameleon x3; hooded-pitohui -> tapir x4)"
+  },
+  "mdd:28-4": {
+   "deck": {
+    "poison-dart-frog": 5,
+    "goliath-birdeater": 3,
+    "spectral-tarsier": 4,
+    "leaf-chameleon": 3,
+    "tapir": 2
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): night-monkey-lookout, bullet-ant-sentry, hooded-pitohui moved to a later map (night-monkey-lookout -> spectral-tarsier x3; bullet-ant-sentry -> spectral-tarsier x1 + leaf-chameleon x3; hooded-pitohui -> tapir x2)"
+  },
+  "mdd:28-6": {
+   "deck": {
+    "kakapo": 3,
+    "poison-dart-frog": 3,
+    "boar-rampager": 3,
+    "spectral-tarsier": 4,
+    "tapir": 4
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): night-monkey-lookout, hooded-pitohui moved to a later map (night-monkey-lookout -> spectral-tarsier x4; hooded-pitohui -> tapir x4)"
+  },
+  "m3:19-4": {
+   "deck": {
+    "woodpecker-finch": 4,
+    "caldera-snow-leopard": 1,
+    "basalt-boar": 1,
+    "armadillo-guard": 1,
+    "ember-wisp": 1,
+    "chilli-parrot": 4,
+    "pumice-beetle": 3
+   },
+   "why": "BALDEC1 (SKMAP2-4 a): bogfire-newt moved to a later map (bogfire-newt -> chilli-parrot x1 + pumice-beetle x3)"
+  }
+ }
+}

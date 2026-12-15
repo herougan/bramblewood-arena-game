@@ -32,7 +32,7 @@ const WANT = {
   stockpile: W1('delivery', 'kind', 'stockpile'), pearl: W1('delivery', 'kind', 'pearl'), deliveryEvery: W1('delivery', 'every', 'round'),
   weaken: W1('daunt', 'lasts', 'lasting'), stench: W1('daunt', 'lasts', 'washed'), constrict: W1('strangle', 'hold', 'full'), tangle: W1('strangle', 'hold', 'bind'),
   scar: W1('exploit', 'lasts', 'lasting'), /* 2026-11-18 (ENG52, owner 21:06 "Remove Heal as a skill. Just leave Nursing"): the Heal family (nursing, bloom) is gone */ berserk: W1('harbinger', 'who', 'ally'),
-  doubleTime: W1('twinStrike', 'shots', true), breach: W1('puncture', 'kind', 'breach'), spoils: W1('momentum', 'stat', 'hp'),
+  doubleTime: W1('twinStrike', 'shots', true), breach: W1('puncture', 'kind', 'breach'), spoils: W1('momentum', 'stat', 'hp'), weaponsmith: W1('armourer', 'stat', 'atk') /* 2026-12-15 (BALDEC1, ARMOURER2-1) */,
   midas: W1('felling', 'kind', 'midas'), prospector: W1('felling', 'res', 'metal'), timber: W1('hoard', 'kind', 'timber'),
   requiem: W1('carnage', 'who', 'any'), dirge: W1('carnage', 'who', 'yours'), tally: W1('carnage', 'who', 'foes'),
   muster: W1('throng', 'who', 'yours'), beset: W1('throng', 'who', 'theirs'), sociable: W1('formation', 'range', 2),
@@ -54,7 +54,7 @@ const badKinds = Object.keys(WANT).filter(k=> !eq(SPL.kindOf(k), WANT[k]));
 ok(!badKinds.length, `every merged skill is a kind of its family (${Object.keys(WANT).length}; ${badKinds.map(k=> k + '=' + JSON.stringify(SPL.kindOf(k))).join(', ')})`);
 ok(Object.keys(SPL.KIND).length === Object.keys(WANT).length, `no other kinds (${Object.keys(SPL.KIND).length})`);
 const groups = new Set(Object.values(WANT).map(w=> w[0]));
-ok(groups.size === 28, '28 families hold kinds (the 15 groups, the shots fused into Arrow, Delivery every round into Delivery; ENG52 2026-11-18: less Heal; SKILLS3-B 2026-11-27: + Rend, Enfeeble, Harden, Embolden; SKNEW1 2026-12-12: + Dart, Blast, Embrittle, Hasten, Carrion (Harbinger), Stun (Petrify); SKNEW2 2026-12-13: + Cleave (Sweep), Excavate (Unearth))');
+ok(groups.size === 29, '29 families hold kinds (the 15 groups, the shots fused into Arrow, Delivery every round into Delivery; ENG52 2026-11-18: less Heal; SKILLS3-B 2026-11-27: + Rend, Enfeeble, Harden, Embolden; SKNEW1 2026-12-12: + Dart, Blast, Embrittle, Hasten, Carrion (Harbinger), Stun (Petrify); SKNEW2 2026-12-13: + Cleave (Sweep), Excavate (Unearth); BALDEC1 2026-12-15: + Armourer (Weaponsmith))');
 ok(!FAM.iceBolt && !FAM.evolute && !FAM.supreme && !SPL.kindOf('evoluteAlpha') && !SPL.kindOf('evoluteOmega') && !SPL.kindOf('supremeTide'), 'Evolute / Alpha / Omega and Supreme / Supreme Tide stay apart (owner 23:05)');
 ok(Object.keys(FAM).every(k=> { const sels = Object.keys(FAM[k].kinds || {}).concat(...(FAM[k].kindSets || []).map(e=> Object.keys(e.match))); return sels.every(s=> !(s in (FAM[k].params || {})) && P.fields[s]); }), 'no selector shares a name with a parameter; every selector is described in fields');
 ok(eq(SPL.fuse({fireBolt: 2, fireBoltBramble: true}), {arrow: {v: 2, type: 'fire', form: 'bolt', bramble: true}}) && eq(SPL.expand({arrow: {v: 2, type: 'fire', form: 'bolt', bramble: true}}), {fireBolt: 2, fireBoltBramble: true}), 'Fire Bolt 2 – bramble <-> arrow {v 2, type fire, form bolt, bramble}: the bramble part sits beside the type (ENG35-4)');
@@ -162,12 +162,12 @@ const {TEXT} = require('../bramblewood-texts.js');
 // Exploit again; Vulnerable is Rend's x2 token (tests/eng50-2026-11-17.js). The SK3 action still reads Shock.
 ok(TEXT['ui.skn-exploit'] === 'Exploit' && TEXT['ui.act-exploit'] === 'Exploit' && TEXT['ui.float-exploit'] === '🩻 Exploit', 'Exploit is shown as Exploit again (ENG50; skill, action, float)');
 ok(TEXT['ui.act3-vulnerable'] === 'Shock' && TEXT['ui.log3-vulnerable'] === '{name} is Shocked for {n} rounds.' && /^Shock for N rounds/.test(TEXT['ui.act3-vulnerable-desc']), 'the SK3 status action reads Shock (its log line: Shocked)');
-ok(/Exploit tokens/.test(TEXT['ui.sk-exploit']) && /Exposed, Exploit, Vulnerable, Feeble, Shocked/.test(TEXT['ui.act-cleanse-desc']) && TEXT['ui.eng39-version'] === 'Version', 'the skill text, Cleanse\'s list (ENG50) and the editor\'s Version field');
+ok(/Exploit tokens/.test(TEXT['ui.sk-exploit']) && /Exposed, Exploit, Feeble, Shocked/.test(TEXT['ui.act-cleanse-desc']) /* RULES2 (2026-12-15, FRAG1-1 a): Vulnerable benched */ && TEXT['ui.eng39-version'] === 'Version', 'the skill text, Cleanse\'s list (ENG50) and the editor\'s Version field');
 const LEAD = /^[\s \u{1F000}-\u{1FAFF}☀-➿️‍↗]+/u;
 const ekeys = ['ui.act3-vulnerable', 'ui.log3-vulnerable', 'ui.skn-exploit', 'ui.sk-exploit', 'ui.sk-exploit-codex', 'ui.exploit-tip', 'ui.log-exploit', 'ui.log-exploit-hit', 'ui.log-exploit-fade', 'ui.float-exploit', 'ui.act-exploit', 'ui.act-exploit-desc', 'ui.act-cleanse-desc', 'ui.eng39-version'];
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pack = J('lang/' + code + '.json'); const miss = ekeys.filter(k=> pack[TEXT[k].replace(LEAD, '')] === undefined); ok(!miss.length, code + ' has every row (' + miss.join(', ') + ')'); }
 const app = rd('arena_app.js');
-ok(/STATUS_KEYWORDS\.push\(\{k:'exploit', re:\/\\b\(exploit/.test(app) && /\{k:'vulnerable', re:/.test(app), 'the glossary: Exploit is the exploit status, Vulnerable its own (ENG50)');
+ok(/STATUS_KEYWORDS\.push\(\{k:'exploit', re:\/\\b\(exploit/.test(app) && !/\{k:'vulnerable', re:/.test(app), 'the glossary: Exploit is the exploit status; Vulnerable left it (RULES2 2026-12-15, FRAG1-1 a: benched)');
 
 // ---- F: the card editor
 { const i = app.indexOf('// ENG39 (2026-11-09, owner decision DES2-3 a'), j = app.indexOf('function skillRowHTML(', i); const src = app.slice(i, j);

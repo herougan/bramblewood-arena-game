@@ -29,7 +29,8 @@ ok(BB.nMultOf({}, BB.DEFAULTS) === 1.05, '2. no abilities: x1.05');
 // 2026-11-04 (TESTFIX1): BF8 (2026-10-22) took Tide out of the light bonus; Flying and the time of day keep x1.02
 ok(BB.nMultOf({flying: true}, BB.DEFAULTS) === 1.02 && BB.nMultOf({diurnal: true}, BB.DEFAULTS) === 1.02 && BB.nMultOf({tide: true}, BB.DEFAULTS) === 1, '2. only Flying / time of day: x1.02 (Tide since BF8: none)');
 ok(BB.nMultOf({flying: true, poison: 1}, BB.DEFAULTS) === 1, '2. a light ability beside another: x1');
-ok(BB.nMultOf({flying: true, fragile: true}, BB.DEFAULTS) === 1 && BB.fragileUseOf({fragile: true}, BB.DEFAULTS) === 0.7 && BB.fragileUseOf({}, BB.DEFAULTS) === 1, '2. Fragile: no N multiplier (x1 with Flying), fragileUse x0.7 on the caps (BF7, 2026-10-22; was x0.75 on N)');
+// 2026-12-15 (BALDEC1, decision TILES1-6 a): Fragile is a measured negative skill now; fragileUse (x0.7 on the caps) is Purblind's alone
+ok(BB.nMultOf({flying: true, fragile: true}, BB.DEFAULTS) === 1 && BB.fragileUseOf({fragile: true}, BB.DEFAULTS) === 1 && BB.fragileUseOf({purblind: true}, BB.DEFAULTS) === 0.7 && BB.fragileUseOf({}, BB.DEFAULTS) === 1, '2. Fragile: no N multiplier (x1 with Flying), no caps multiplier (BALDEC1: a priced skill); Purblind keeps fragileUse x0.7 (BF7 / BF8)');
 // 2026-11-25 (TESTFIX11): SKMPRICE (SKM4-1 b, owner 11-22) measured passive Vulnerable at 0 [0, 0.01] (BF5's estimate -1.5 kept as skmpriceWas)
 const vul = (table.skills || []).find(s=> s.id === 'vulnerable'); ok(vul && vul.value <= 0 && vul.skmpriceWas && vul.skmpriceWas.value < 0, '2. passive Vulnerable is never a positive skill value (SKMPRICE: 0, was -1.5)');
 ok(/function sbNMultLine\(d(, warnOnly)?\)/.test(src) /* TESTFIX1: a second parameter since */ && /ui\.budget-lab-nmult/.test(src), '2. the card editor\'s budget panel and the Test Lab show the multipliers');

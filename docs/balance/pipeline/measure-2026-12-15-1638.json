@@ -1,0 +1,117 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-15T08:38:12.724Z",
+ "finished": "2026-12-15T08:46:07.635Z",
+ "durationSec": 474.9,
+ "args": [
+  "--only-file",
+  "/home/claude/work/price6/confirm-left.json",
+  "--fights",
+  "1000",
+  "--force",
+  "--minutes",
+  "7"
+ ],
+ "head": "1a17fc320",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2d663c325035",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2}",
+   "paralysisPowder=1",
+   "poisonBarbs=1",
+   "poisonBarbs=2",
+   "poisonPowder=2",
+   "poisonPowder=1",
+   "sap",
+   "thorns=1",
+   "thorns=2",
+   "tsunami=2"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 8,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 2
+ },
+ "changed": [
+  {
+   "id": "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2}",
+   "field": "worth",
+   "old": "8.8393",
+   "new": "7.8564 [7.2804, 8.4142] at 1000 fights, price on carriers 10.68"
+  },
+  {
+   "id": "paralysisPowder=1",
+   "field": "worth",
+   "old": "6.3239",
+   "new": "5.9864 [5.6566, 6.4328] at 1000 fights, price on carriers 6.32"
+  },
+  {
+   "id": "poisonBarbs=1",
+   "field": "worth",
+   "old": "2.3909",
+   "new": "2.6549 [2.3261, 2.9] at 1000 fights, price on carriers 2.39"
+  },
+  {
+   "id": "poisonBarbs=2",
+   "field": "worth",
+   "old": "5.1175",
+   "new": "5.3879 [5.1286, 5.6744] at 1000 fights, price on carriers 5.12"
+  },
+  {
+   "id": "poisonPowder=2",
+   "field": "worth",
+   "old": "7.4095",
+   "new": "6.9516 [6.5155, 7.4424] at 1000 fights, price on carriers 7.41"
+  },
+  {
+   "id": "poisonPowder=1",
+   "field": "worth",
+   "old": "3.0484",
+   "new": "2.9384 [2.7981, 3.2755] at 1000 fights, price on carriers 3.05"
+  },
+  {
+   "id": "sap",
+   "field": "worth",
+   "old": "3.0739",
+   "new": "2.7645 [2.6048, 2.9423] at 1000 fights, price on carriers 3.07"
+  },
+  {
+   "id": "thorns=1",
+   "field": "worth",
+   "old": "2.4822",
+   "new": "2.6983 [2.4997, 2.9174] at 1000 fights, price on carriers 2.48"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2}",
+   "why": "over-priced: worth 7.8564 against 10.68 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 8
+ },
+ "notes": [
+  "2 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-1638.json"
+}

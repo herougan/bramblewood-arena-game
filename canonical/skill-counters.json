@@ -2228,10 +2228,10 @@
   "poisonBarbs": "venom",
   "poisonBolt": "venom",
   "poisonPowder": "venom",
-  "rend": "vulnerable",
-  "rendPlay": "vulnerable",
-  "rendDeath": "vulnerable",
-  "rendAround": "vulnerable",
+  "rend": "brittle",
+  "rendPlay": "brittle",
+  "rendDeath": "brittle",
+  "rendAround": "brittle",
   "poisonGas": "venom",
   "scar": "scar",
   "shock": "shock",
@@ -2428,10 +2428,6 @@
    "counters": [],
    "source": "ENG50 (2026-11-17): ENG36 status resistances; Cleanse removes the tokens"
   },
-  "vulnerable": {
-   "counters": [],
-   "source": "ENG50 (2026-11-17): ENG36 status resistances; Cleanse removes the tokens"
-  },
   "web": {
    "counters": [
     {
@@ -2454,6 +2450,8 @@
   "amore",
   "amplifier",
   "armourer",
+  "weaponsmith",
+  "guard",
   "harden",
   "hardenPlay",
   "hardenDeath",
