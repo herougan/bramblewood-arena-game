@@ -292,7 +292,8 @@ async function browser(){
       ok(pop.b.same && pop.b.badge === '×3' && pop.b.n === 3, `B#10 popup: −1 then +1 from the pool (${JSON.stringify(pop.b)})`);
       ok(pop.gone && pop.back === 'in deck ×1', `B#10 popup: 1 -> 0 takes the stack out, 0 -> 1 puts it back (${JSON.stringify([pop.gone, pop.back])})`);
       // 2026-12-16 (TESTDEBT2): under load (6-9) the limit is the larger of 600 ms and the whole popup drawn again in the same run: a click never costs more than the redraw it replaced
-      ok(pop.ms.every(x=> x < Math.max(600, pop.redraw)), `B#10 popup clicks ${JSON.stringify(pop.ms)} ms, limit ${Math.max(600, pop.redraw)} (was ~1,000-2,600 ms)`);
+      // 2026-12-16 (TESTDEBT2 review): under load the limit grows by half a redraw at most, so the check stays as strict as the old 600 ms when idle
+      ok(pop.ms.every(x=> x < Math.max(600, pop.redraw / 2)), `B#10 popup clicks ${JSON.stringify(pop.ms)} ms, limit ${Math.max(600, pop.redraw / 2)} (was ~1,000-2,600 ms)`);
       // the Camp
       const tent = await pg.evaluate(`(async ()=>{ switchTab('deck'); await sleep(600); deckEditingId = activeDeckId || (myDecks[0]||{}).id; renderDeckSection();
         const defs = getCardDefs(), all = getDraftableIds(true), ids = all.filter(id=> defs[id] && !defs[id].locked && cardSourceOf(defs[id]).kind === 'base' && !lookStock(id).shiny && !Object.keys(lookStock(id).skins).length).slice(0, 4);

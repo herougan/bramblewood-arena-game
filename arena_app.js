@@ -29699,7 +29699,7 @@ const DAILY_DUNGEONS = [
   {mapId:'mm', mapNumber:7}, // 2026-12-05 (MAPORDER3): Sable Swampmire is Map 7; 2026-11-30 (MAPORDER1-B): the host maps' new numbers
   {mapId:'muc', mapNumber:25, icon:'🏛️'}, // 2026-10-21 (package AR): the Undercroft, the Arena's old Dungeon, under Map 11
   {mapId:'mlb', mapNumber:33, slot:2, icon:'🦡', goldLeavesEveryClear:true}, // 2026-10-16: 🍂 20 + N Gold Leaves on every clear of floor N // 2026-10-16: the Long Burrow, Map 22 (was an empty slot at Map 20); admin preview only for now
-  {slot:3, mapNumber:57, icon:'🗿'}, // 2026-10-18: no dungeon and no Map 40 yet; the slot reads "Unlocks beyond the charted maps" (mapIsCharted) // 2026-12-16 (TESTDEBT2): Map 57, the first Reserved map: MAPS2 charted Map 40, so the empty slot read "Opens around Map 40"
+  {slot:3, mapNumber:57, icon:'🗿'}, // 2026-12-16 (TESTDEBT2): Map 57, the first Reserved map; until it is built the slot reads "Unlocks beyond the charted maps" (mapIsCharted)
 ];
 // A dungeon players can't see yet (map.preview, 2026-10-16): shown to them as a locked slot, to admins as the real thing.
 // The first two daily dungeons' pay (2026-10-30, package ECON1, owner BRUP-1 10:34: "i want to make the first two daily dungeons: one gives
