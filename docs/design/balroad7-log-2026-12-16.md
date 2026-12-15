@@ -90,3 +90,4 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   with options). 8-A-3 / 8-A-4 Shield 32 passed level-curve only by rounding (2 x the stored rule 15 = 30): set 30, measured on GitHub
   (balroad7-s30-9100 / -5100): 8-A-3 94.5 -> 89 / 93.5 -> 86, 8-A-4 81.5 -> 71 / 75 -> 67 (both 2+ closer than before the package): 30 kept.
   Re-applied from ef8a5d295's arena_app.js, rebuilt.
+- 04:20 road balroad7-3 (GitHub 49630493152, 200 games, at e371b5451): main 132 / 132 / 0, side 8 / 9 / 2; only 8-A-3 moved (87.5 -> 89, = its trial); skspread2 322/322; smoke 4 passed, 3 cached.
