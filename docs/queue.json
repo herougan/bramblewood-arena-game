@@ -149,11 +149,11 @@
    "agent": "aa60e98b0055275a1",
    "brief": "/home/claude/briefs/worldmap1.md",
    "log": "/home/claude/wt-map/docs/design/worldmap1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T02:20:28",
-   "updated": "2026-12-16T02:20:28",
-   "last_log_line": "- Test green (20 checks), smoke 4 passed / 3 cached. Nav shots blocked by disk guard (2.7 GB free); nav verified by DOM test only. Done; pushed.",
-   "review": ""
+   "updated": "2026-12-16T03:21:23",
+   "last_log_line": "- Tier-1 band moved into the heading (overlapped Map 0 card). worldmap1+nv+uifx2+nav1+mobile-nav+i18n-ui 6/6 passed; smoke 3 passed 4 cached. Shots in docs/screens/worldmap1. Done.",
+   "review": "SHIP"
   },
   {
    "id": "AICAP2",
