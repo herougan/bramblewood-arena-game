@@ -64,6 +64,13 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
 - **Default:** a
 - **Outcome:** BALROAD8 2026-12-16: road balroad8-1 side 11 / 13 / 1 (was 8 / 9 / 2); 8-A-1 100 -> 96.5, 8-A-3 89 -> 66, 8-A-5 66.5 -> 42 in band; 8-A-2 88 -> 78.5, 8-A-4 71 -> 70 still over.
 
+**FLY1-1. Is mass cheap Flying under-priced?** · Decide · Balance · asked 2026-12-16 · decided a
+- Open Skies (94.7% on the Maps 15-20 gauntlet, 4,128 games) is a Map 43 deck (Sky-Sovereign track Map 40, six cards Maps 22-43), outside Maps 0-20 tuning. Flying's price is the Maps 0-20 question: swapped for x1.38 stats, 94.6 vs 94.7, even only in sum (mirrors favour the stats, bosses Flying: 20-10 55/64 vs 64/64), so x1.38 rests on the pipeline's measure. Its edge over other decks: the leader alone (Baron-led 85.3, Fang 85.6, Crawlers 86.4).
+  - a) No: Flying stays x1.38; no card or PRO deck change
+  - b) Raise Flying's price
+  - c) Flying answers in the PRO decks
+- **Default:** a
+
 **BALROAD6-1. Too-easy fights that still carry an old Health cut** · Decide · Road · asked 2026-12-15 · decided a
 - Three fights now too easy still play with a lowered bramble Health from earlier passes: 6-4 Snapping Reeds 94.5% (target 72; your HPCUT1 exception, Health 6 of 15), 6-5 Gator Slide 88.5% (66; 9 of 15), 1-5 The Thistle Baron 55.5% (40; 6 of 12).
   - a) Give Health back toward the bramble's own before any Shield; kept only if 2+ points closer on the road seeds

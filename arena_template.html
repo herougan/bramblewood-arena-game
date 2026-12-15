@@ -7907,7 +7907,7 @@
      Conquest the map title floats over the map and the skirmish panel floats above the mode dock,
      so the map itself is one screen tall. */
   body.conquest-full .conquest-main{padding-top:12px; padding-bottom:12px;}
-  body.conquest-full .conquest-main > .conquest-headline{position:absolute; top:16px; left:18px; z-index:7; margin:0; max-width:min(520px, 46%);}
+  body.conquest-full .conquest-main > .conquest-headline{position:absolute; top:16px; left:18px; z-index:7; margin:0; max-width:min(400px, 46%); /* 2026-12-16 (CONQ1): was 520px, the first-look panel lay over a node on Map 25 */}
   body.conquest-full .conquest-map-canvas{min-height:calc(100dvh - 24px); margin-top:0;}
   @media (min-width:900px){ body.conquest-full .conquest-main > .conquest-node-panel{position:absolute; left:18px; right:18px; bottom:16px; margin:0;} body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) .conquest-main > .conquest-node-panel{bottom:72px;} }
   /* 2026-10-17 (user: "Why does clicking a tower of babel fight flash then close the skirmish menu!"): on the Babel Spire (a tall map that
@@ -16322,6 +16322,8 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   #appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn, #appWrap .deck-switch-row .play-subtabs .tab-btn{min-height:44px; min-width:44px;}
 }
 /* 5. narrow screens (phones, iPad portrait): a page's own buttons are their own scrolling row under the bar, with labels */
+/* 2026-12-16 (CONQ1): the list starts below the floating bar at every width (was phone only) */
+body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 12px) !important;}
 @media (max-width:899px){
   .topbar{flex-wrap:wrap; row-gap:4px;}
   .topbar .page-back-bar.has-many, #appWrap.tab-play:not(.in-match) .topbar .page-back-bar{display:contents;}
@@ -16330,7 +16332,6 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   #appWrap.tab-play:not(.in-match) .topbar{flex-wrap:wrap; justify-content:center;}
   #appWrap.tab-play:not(.in-match) .topbar .pb-sc b{display:inline;}
   .topbar:has(> .page-back-bar.has-many)::after{content:''; order:8; flex:0 0 100%; height:0;}
-  body.conquest-full #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 12px) !important;}
 }
 @media (max-width:560px){
   .topbar-wrap, #appWrap:not(.in-match) .content-wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}
@@ -16386,7 +16387,22 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   #codexBody > .nav2-rail #codexToolbar > .u4-switch{width:auto;}
   #codexBody > .nav2-rail .ux-cx-kinds{flex-wrap:wrap; margin:0;}
 }
-@media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);} }
+@media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);}
+  /* 2026-12-16 (package CONQ1): on a wide screen the floating bar (two rows) lay over the World chip and the first map chips, and over the 🧭 / ⛶ buttons: both start below it */
+  body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:calc(var(--nav2-bar-h, 48px) + 12px);} }
+/* 2026-12-16 (CONQ1): moving background = two non-art layers above the still map art, under nodes and text: a mist and drifting cloud shadows (transforms only; JS sets --px/--py) */
+.conquest-layout{isolation:isolate;}
+.cq-par{--mist:255,250,228; position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; border-radius:inherit; contain:strict;}
+.cq-par.tier-2{--mist:190,222,255;}
+.cq-par i{position:absolute; inset:-7%; display:block; will-change:transform; animation-timing-function:ease-in-out; animation-iteration-count:infinite; animation-direction:alternate; translate:calc(var(--px, 0px) * var(--k)) calc(var(--py, 0px) * var(--k));}
+.cq-par-b{--k:2.4; animation-name:cqParB; animation-duration:55s; background:radial-gradient(ellipse 38% 20% at 18% 28%, rgba(var(--mist),.20), transparent 72%), radial-gradient(ellipse 42% 22% at 76% 66%, rgba(var(--mist),.16), transparent 72%), radial-gradient(ellipse 30% 16% at 52% 12%, rgba(var(--mist),.14), transparent 72%);}
+.cq-par-c{--k:1.2; animation-name:cqParC; animation-duration:80s; background:radial-gradient(ellipse 30% 22% at 25% 60%, rgba(20,30,40,.16), transparent 70%), radial-gradient(ellipse 34% 20% at 70% 30%, rgba(20,30,40,.13), transparent 70%);}
+@keyframes cqParB{from{transform:translate3d(-5%, 0, 0);} to{transform:translate3d(5%, 2%, 0);}}
+@keyframes cqParC{from{transform:translate3d(-8%, 1%, 0);} to{transform:translate3d(8%, -2%, 0);}}
+html[data-fx="low"] .cq-par i, html[data-fx="none"] .cq-par i{animation:none;}
+body.cave-screen .cq-par i{animation-play-state:paused;}
+@media (prefers-reduced-motion: reduce){ .cq-par i{animation:none; translate:none;} }
+
 body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 24px);}
 /* 8. Settings on a phone: a bottom sheet */
 @media (max-width:560px){

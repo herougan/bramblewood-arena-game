@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '439e83912276', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '1512648a5b81', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21184,6 +21184,7 @@ function renderConquestSubTab(body){
   const layoutEl = document.getElementById('conquestLayout');
   if(layoutEl){ const art = MAP_ART_ALIAS[map.id]; layoutEl.className = `conquest-layout map-theme-${map.id}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || map.id) ? ' has-map-art' : ''}`; }
   if(conquestWorldView){ if(layoutEl) layoutEl.className = 'conquest-layout is-world'; renderConquestWorld(mainEl, body, progress); return; }
+  conquestParallaxMount(layoutEl, map);
   if(!isMapUnlocked(map, progress) && !(adminModeEnabled && map.endless) && !(adminModeEnabled && pl2ProNodeOn(map, conquestSelectedNodeKey))){
     const backTo = mainConquestMaps().filter(m=> isMapUnlocked(m, progress)).pop() || CONQUEST_MAPS[0];
     mainEl.innerHTML = `<div class="empty-hint pg-locked-map"><p>🔒 ${escapeHtml(mapLockReason(map, progress))}</p><button type="button" class="btn small" id="pgLockedBack">${escapeHtml(TX('ui.pg-lock-back', {map: backTo.name}))}</button></div>`;
@@ -49050,6 +49051,20 @@ function mountSceneShader(host, opts){
 }
 function conquestShaderHost(){ return document.getElementById('conquestLayout') || document.getElementById('conquestCanvas'); }
 let conquestMapLayer = null;
+let cqParEl = null, cqParRaf = 0, cqParW = innerWidth, cqParH = innerHeight;
+function conquestParallaxMount(layout, map){
+  if(!layout) return;
+  const t = performance.now() / 1000, d = s=> `animation-delay:-${(t % (2 * s)).toFixed(1)}s`;
+  layout.insertAdjacentHTML('afterbegin', `<div class="cq-par${tierNum(mapNumberOf(map.id)) >= 2 ? ' tier-2' : ''}" aria-hidden="true"><i class="cq-par-b" style="${d(55)}"></i><i class="cq-par-c" style="${d(80)}"></i></div>`);
+  cqParEl = layout.firstElementChild;
+}
+addEventListener('resize', ()=>{ cqParW = innerWidth; cqParH = innerHeight; }, {passive:true});
+document.addEventListener('pointermove', e=>{
+  if(!cqParEl || !cqParEl.isConnected || cqParRaf || currentTab !== 'play') return;
+  const fx = document.documentElement.dataset.fx; if(fx === 'low' || fx === 'none') return;
+  const x = (e.clientX / cqParW - .5) * -14, y = (e.clientY / cqParH - .5) * -10;
+  cqParRaf = requestAnimationFrame(()=>{ cqParRaf = 0; if(cqParEl){ cqParEl.style.setProperty('--px', x.toFixed(1) + 'px'); cqParEl.style.setProperty('--py', y.toFixed(1) + 'px'); } });
+}, {passive:true});
 function mountMapShader(host, mapId){
   if(!host || !shadersEnabled()) return null;
   const kind = ShaderM.MAP_KIND[mapId]; if(kind == null) return null;
