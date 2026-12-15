@@ -108,12 +108,12 @@ async function runScreens(S, b, c){
     const runs = [];
     for(let i = 0; i < N + 1; i++){ // the first pass warms the screen's lazy parts (a cold open is the first run; keep it as "first_open")
       try{ await pg.evaluate(`(async()=>{ ${setup} })()`); await pg.waitForTimeout(600 * cfg.rate);
-        const w = await windowed(cdp, pg, act + ` return {tab: document.body.dataset.tab};`, i === 0);
+        const w = await windowed(cdp, pg, act + ` return {tab: document.body.dataset.tab};`, i === 0 || !!process.env.SCAN_PROFILE_ALL); // 2026-12-15 (LAG2): SCAN_PROFILE_ALL=1 profiles the warm windows too and keeps the median window's profile
         w.landed = w.tab === tab; runs.push(w); }catch(e){ runs.push({error: String(e).slice(0, 140)}); }
     }
     const good = runs.filter(r=> !r.error), first = good[0], rest = good.slice(1);
     const pick = (rest.length ? rest : good).slice().sort((a, b2)=> a.tbt_ms - b2.tbt_ms)[Math.floor(((rest.length ? rest : good).length - 1) / 2)];
-    rows.push(good.length ? Object.assign({name, group: GROUP(name), cfg: c, first_open_tbt_ms: first.tbt_ms, first_open_cpu_ms: first.cpu_ms, profile: first.profile}, pick, {profile: first.profile})
+    rows.push(good.length ? Object.assign({name, group: GROUP(name), cfg: c, first_open_tbt_ms: first.tbt_ms, first_open_cpu_ms: first.cpu_ms, profile: first.profile}, pick, {profile: process.env.SCAN_PROFILE_ALL && pick.profile ? pick.profile : first.profile})
       : {name, group: GROUP(name), cfg: c, error: runs[0] && runs[0].error});
     console.log(' ', c, name, rows[rows.length - 1].error || `cpu ${rows[rows.length - 1].cpu_ms} tbt ${rows[rows.length - 1].tbt_ms} long ${rows[rows.length - 1].long_tasks} p95 ${rows[rows.length - 1].frame_p95} first-open tbt ${first.tbt_ms}`);
   }

@@ -69923,7 +69923,7 @@ function loadAtmosphere(){ try{ return localStorage.getItem(ATMO_KEY) || 'live';
 function timeOfDay(d){ const h = (d || new Date()).getHours(); return h>=5 && h<8 ? 'dawn' : h>=8 && h<17 ? 'day' : h>=17 && h<20 ? 'dusk' : 'night'; }
 function currentTimeOfDay(){ return document.body && document.body.dataset.tod || timeOfDay(); }
 let liveClockTimer = null;
-let atmoRaf = null;
+let atmoRaf = null, atmoWait = 0;
 function setAtmosphere(id){
   if(!ATMOSPHERES.some(a=> a.id===id)) id = 'off';
   try{ localStorage.setItem(ATMO_KEY, id); }catch(e){}
@@ -69938,7 +69938,7 @@ function setAtmosphere(id){
   const fx = id==='live' ? ({dawn:'golden', day:'off', dusk:'golden', night:'moonlit'})[document.body.dataset.tod] : id;
   let tint = document.getElementById('atmoTint'); if(!tint){ tint = document.createElement('div'); tint.id = 'atmoTint'; document.body.appendChild(tint); }
   let cv = document.getElementById('atmoCanvas'); if(!cv){ cv = document.createElement('canvas'); cv.id = 'atmoCanvas'; document.body.appendChild(cv); }
-  if(atmoRaf){ cancelAnimationFrame(atmoRaf); atmoRaf = null; }
+  if(atmoRaf){ cancelAnimationFrame(atmoRaf); atmoRaf = null; } clearTimeout(atmoWait);
   const ctx = cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height);
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(fx==='off' || reduce){ cv.hidden = true; return; }
@@ -69962,8 +69962,11 @@ function setAtmosphere(id){
     const rg = g.createRadialGradient(16,16,0,16,16,16); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0,0,32,32); return c; };
   const moteImg = sprite(fx==='moonlit' ? 'rgba(210,255,140,1)' : 'rgba(255,236,170,.85)');
   let lastDraw = 0, paused = false;
+  // 2026-12-15 (package LAG2): a list screen (deck, Codex / Forge, Shop, Nest, Profile) draws no motes and wakes four times a second instead of every frame; Home and the maps keep the look
+  const LIST_TABS = {deck:1, codex:1, shop:1, nest:1, profile:1};
   const frame = t=>{
     if(document.body.dataset.atmo !== id) return;
+    if(LIST_TABS[document.body.dataset.tab]){ if(!cv._listCleared){ ctx.clearRect(0,0,VW,VH); cv._listCleared = true; } atmoWait = setTimeout(()=>{ atmoRaf = requestAnimationFrame(frame); }, 250); return; } cv._listCleared = false;
     atmoRaf = requestAnimationFrame(frame);
     const inFight = typeof matchState !== 'undefined' && matchState && !matchState.over;
     if(inFight){ if(!paused){ ctx.clearRect(0,0,VW,VH); paused = true; document.body.classList.add('in-fight'); } return; }
