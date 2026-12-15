@@ -56,3 +56,6 @@ before Map 10-11) to its list, rebuilding the decks with skirmish_pass, measured
   docs/balance/balroad8-fixes.jsonl through skirmish_pass apply (dated note each); five decks together pass skir1 (reuse limit), K14, caps
   (work/balroad8/combo.js). Rebuilt; unit-themes regenerated (up to date on base; changes = these decks: fights per map, glowworm /
   plague gnat stage, one more Dire proposal, Dire Amber Cicada). Road balroad8-1 next (GitHub, 200 games, 9100).
+- 06:50 road balroad8-1 (GitHub 49655067364, 200 games, 9100, at 83edd72a0): main 132 / 132 / 0 (= balroad7-3), side 11 in band / 13
+  within 10 / 1 beyond 20 (was 8 / 9 / 2). Only side 8 moved, each = its trial: 8-A-1 100 -> 96.5 IN, 8-A-2 88 -> 78.5 (0.5 over), 8-A-3
+  89 -> 66 IN, 8-A-4 71 -> 70 (2 over), 8-A-5 66.5 -> 42 IN. Stop: side 11+ in band. Tests next (work/balroad8/tests.regex, 49 names).
