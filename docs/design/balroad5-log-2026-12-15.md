@@ -81,3 +81,8 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
   kept, balroad5-fixes4-kept.jsonl, tests/skspread2 322/322); 17-1 Howdah Archers -> Marula Monkey (-> Elephant) reached 84.5 but breaks
   tests/skspread2 (Map 17's first fight would show bulldoze + siege / overwhelm; SKSPREAD2-1); its other moves only remove cards; the
   weaker-deck rule (balroad5-weak4.jsonl) reaches 74 on 7300 with Monkey x5: 17-1 left at 79.5. BALROAD5-2's answer says why.
+- 20:04 road balroad5-3 (GitHub 49534976575, 200 games, at bfae6bc60): main 114 in band / 120 within 10 / 4 beyond 20, side 8 / 9 / 5;
+  against balroad5-2 only 17-1 88.5 -> 79.5, 17-3 76 -> 75 and 3-A-4 21.5 -> 16.5 (its weak deck out) moved, as expected.
+- 20:23 resumed after a server restart (20:19). Named tests (tests3.log, the set + skspread2): 53 passed, 17 failed, 3 cached; the same
+  17 as the base, the same checks but level-curve check 3's under-60% list now shorter (17-1 4 of 14, was 2; 17-3 gone). skspread2 322/322.
+  Smoke: 3 passed, 0 failed, 4 cached. DONE.
