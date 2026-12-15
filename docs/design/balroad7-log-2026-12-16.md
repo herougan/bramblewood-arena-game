@@ -40,3 +40,12 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   99 -> 96.5 (12), 6-4 88 -> 85 / 82 -> 80.5 (12), 6-2 98.5 (12 + Health back to 15), 10-2 92.5 / 92.5 (20), 11-4 86 / 77 (24), 2-2 / 2-4 none (4);
   side 8-A-2 93 -> 88 (deck + 20), 8-A-3 94.5 -> 87.5 (32), 8-A-4 81.5 -> 71 (32), 8-A-5 80 -> 66.5 (deck + 60), 8-A-1 100 (20): none in band.
 - 01:30 T2 (seeds 5100 fresh + 9100): 9-6 Shield 13; 6-1 Shield 12 + Bog Leech 3 -> 4, Raft Spider 2 -> 1; T1's others again.
+- 01:45 T2 / T3 (GitHub, 200 games; 9100 / fresh 5100 / 7300; base 9100 = balroad6-1, 5100 / 7300 = balroad7-t0*): "fresh" below = 9100 and
+  5100 together (400 games), the 2+ rule on it. Kept: 16-7 Horse-Lord Shield 9 -> 16 (its rule 32): 50.5 -> 44.5 / 38 -> 34 / 41 -> 38;
+  9-6 Glowworm Deep Shield 0 -> 7 (rule 10): 76 -> 67 / 67 -> 63 / 72.5 -> 68.5 (Shield 13 / 20 overshoot: 60 / 59); 6-1 Leech Pools Shield
+  0 -> 12 + Bog Leech 3 -> 4, Raft Spider 2 -> 1 (a copy shift, the only deck move SKSPREAD2 leaves it): 99.5 -> 98 IN / 99.5 -> 96;
+  6-4 Shield 6 -> 12: 88 -> 85 / 84.5 -> 82.5 (out, 2.5 closer); side 8-A-2 (step deck + 20) 93 -> 88 / 90.5 -> 84.5, 8-A-3 (32) 94.5 ->
+  87.5 / 93.5 -> 86, 8-A-4 (32) 81.5 -> 71 / 75 -> 65.5, 8-A-5 (step deck + 60) 80 -> 66.5 / 83 -> 59 (all closer, none in band on 9100).
+  Dropped (under 2 closer): 6-2 Shield 12 + Health back 15 (98.5 / 97), 10-2 Shield 20 (92.5 / 91), 11-4 Shield 24 (86 / 75.5), 2-2 / 2-4
+  Shield 4 (no change), 8-A-1 Shield 20 (100), 17-8 r1h random deck (Badger Lumberjack, a Howdah -> Acacia Giraffe x2: 31 / 32.5 / 38 from
+  25.5 / 35.5 / 32: 1.25 closer). 6-1's other copy shift (Planarian 4) 98 / 99: not taken.
