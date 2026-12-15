@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI17 (2026-11-03, owner 18:37 + 18:40): browser checks on the built index.html, shots in tests/e2e/shots/ui17/.
+"""Package UI17 (2026-11-03, owner 18:37 + 18:40): browser checks on the built index.html, shots in tests/out/e2e-shots/ui17/.
     python3 tests/e2e/ui17_2026_11_03.py [--page index.html] [--width 1366,390] [--only reset,energy,overview,buy,sets]
 reset     Profile -> Admin resets -> Full reset (new account): a red modal; Reset everything stays disabled until RESET is typed; it reloads
           as a brand-new player (the splash and faction picker come back, no tutorial, no faction, no decks or progress, the starting 200 / 20 / 60),
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vis3_2026_10_26 as V
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui17'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui17'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

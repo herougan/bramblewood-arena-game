@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package ENG26 (2026-11-06, owner notes 09:29). The browser run for #1 / #2 is tests/e2e/eng26_2026_11_06.py (shots docs/screens/eng26/).
+// Package ENG26 (2026-11-06, owner notes 09:29). The browser run for #1 / #2 is tests/e2e/eng26_2026_11_06.py (shots tests/out/screens/eng26/).
 //   1. context pips: an overflowing strip pages through ALL its slots together on one shared tick (BADGE_CYCLE_TICK), every 3 s;
 //   2. a row of 9+ units with small tiles hides the name scroll (CSS container query);
 //   3. Bloom escalates: the Nth bloom of a side this fight gives its copy +N/+N (ENG26-1), Parasite blooms count too; texts say so;

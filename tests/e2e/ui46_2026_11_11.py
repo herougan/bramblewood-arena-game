@@ -8,13 +8,13 @@
      the Mystery Boosters (5 a visit) stay buyable until the last, then read "Sold out" and the button says "Bye".
   3. Codex: the admin's Create card is in the row of tabs, right-aligned beside Deck, on the same line; icon only at phone width; the row and the page
      do not scroll sideways; players do not see it; it opens the editor.
-    python3 tests/e2e/ui46_2026_11_11.py [--widths 1366,390]      (build first; needs Playwright)     Screenshots: docs/screens/ui46/"""
+    python3 tests/e2e/ui46_2026_11_11.py [--widths 1366,390]      (build first; needs Playwright)     Screenshots: tests/out/screens/ui46/"""
 import argparse, asyncio, os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vis3_2026_10_26 as V
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui46'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui46'); os.makedirs(OUT, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

@@ -2,7 +2,7 @@
 """Squint test: each screen beside a grey, blurred copy, plus the type ladder and small tap targets (2026-12-14, package UITOOLS1).
 
     python3 tools/ui/squint.py /home/claude/page10-canvas/project/home-v2-*.dc.html --out /tmp/home-squint.png
-    python3 tools/ui/squint.py tests/out/shots/home-390.png --out /tmp/live-home-squint.png   # a tools/shot.py picture
+    python3 tools/ui/squint.py tests/out/shots/home-390.webp --out /tmp/live-home-squint.png   # a tools/shot.py picture
 
 In the blurred copy only hierarchy survives: you should still find the one primary action, then two or three
 groups, in that order (the squint test of Refactoring UI, Wathan and Schoger, and Impeccable's layout pass).

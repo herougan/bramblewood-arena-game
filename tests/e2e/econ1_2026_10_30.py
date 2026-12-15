@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package ECON1 (2026-10-30, owner BRUP-1): browser checks and screenshots at 390 and 1366 (docs/screens/econ1/).
+"""Package ECON1 (2026-10-30, owner BRUP-1): browser checks and screenshots at 390 and 1366 (tests/out/screens/econ1/).
 
     python3 tests/e2e/econ1_2026_10_30.py
     python3 tests/e2e/econ1_2026_10_30.py --widths 1366
@@ -15,7 +15,7 @@ import argparse, asyncio, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import pl2_2026_10_25 as P
 from playwright.async_api import async_playwright
-ROOT = P.ROOT; OUT = os.path.join(ROOT, 'docs', 'screens', 'econ1'); os.makedirs(OUT, exist_ok=True)
+ROOT = P.ROOT; OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'econ1'); os.makedirs(OUT, exist_ok=True)
 ok = P.ok
 
 async def shot(pg, name, w, clip=None, pad=12):

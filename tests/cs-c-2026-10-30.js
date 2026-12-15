@@ -10,7 +10,7 @@
 //   5. CS-B's tray slot (--po2-slot-w) and the flight's aim are kept;
 //   6. THE GUARD, CS-A's extended to the Detail screens: no CSS rule sets their card's width in plain pixels (the decorative fan is listed);
 //   7. the old sizes are gone; 8. the three new texts are keyed and translated in the 12 languages.
-// Browser checks: tests/e2e/cs_c_2026_10_30.py. Shots at 390 and 1366: docs/screens/cs-c/ (<screen>-before|after-<width>.jpg).
+// Browser checks: tests/e2e/cs_c_2026_10_30.py. Shots at 390 and 1366: tests/out/screens/cs-c/ (<screen>-before|after-<width>.jpg).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

@@ -4,7 +4,7 @@ tentacle lands on the cards" + "Dont need the handshake symbol to denote allies 
 headless Chromium, at 1366x768 (desktop) and 390x844 (a phone).
 
     python3 tests/e2e/raidfx1_2026_10_30.py                     # about 5 minutes
-    RAIDFX1_SHOTS=docs/screens/raidfx1 python3 tests/e2e/raidfx1_2026_10_30.py    # also saves the screenshots
+    RAIDFX1_SHOTS=tests/out/screens/raidfx1 python3 tests/e2e/raidfx1_2026_10_30.py    # also saves the screenshots
 
 A real round (resolveRound) whose upkeep smacks a column, then one that smacks a row; with reduced motion; with Effects None. Checks:
   - each struck unit's damage number comes no earlier than the moment the limb reaches its cell ('fxf:tentacle' {phase:'reach'});

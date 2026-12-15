@@ -2,12 +2,12 @@
 """UI34 (2026-11-08) browser check at 1366 and 390: the admin Map cards window's skills section has a Counters group (teal tiles, up to 8, each one line with the
 number of map cards it answers; the hover names the cards and why), never repeats a skill of the Main / Other groups, follows the map's cards (a card added
 to SPECIAL / a skill gained refreshes it), and the blue recommended group holds up to 15 without a repeat.
-    python3 tests/e2e/ui34_2026_11_08.py      (build first; writes docs/screens/ui34/*.png; needs Playwright)"""
+    python3 tests/e2e/ui34_2026_11_08.py      (build first; writes tests/out/screens/ui34/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui34'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui34'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

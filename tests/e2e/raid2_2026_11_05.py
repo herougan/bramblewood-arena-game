@@ -2,7 +2,7 @@
 """Package RAID2 (2026-11-05, owner 22:18) in the real game page, headless Chromium, at 390x844 and 1366x768.
 
     python3 tests/e2e/raid2_2026_11_05.py                       # a few minutes (the headless renderer is slow)
-    RAID2_SHOTS=docs/screens/RAID2 python3 tests/e2e/raid2_2026_11_05.py   # also saves the screenshots
+    RAID2_SHOTS=tests/out/screens/RAID2 python3 tests/e2e/raid2_2026_11_05.py   # also saves the screenshots
 
 Checks: the part picker shows three parts (no leader line, phase pill, BR line, rhythm line or attempts line), then the Core alone as one
 card the width of the row once the other three are down; a raid fight opens fully zoomed out and eases in to about 1.5 rows a side, the

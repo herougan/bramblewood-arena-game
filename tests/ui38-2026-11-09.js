@@ -3,7 +3,7 @@
 // 1 the data file (docs/design/map-prospects-2026-11-09.json): every main map 0-20, pool sizes with no flags, concepts' fields, names, families;
 // 2 ui38Fill lifted from arena_app.js and run on a small case (fit order, family cap, newMax, concepts, Carried fill, side-map cards left out, Yes-earlier first);
 // 3 wiring (ui37Split uses it, no fold, Export carries concepts, the build bakes the file in); 4 texts in 12 packs; 5 the build is current.
-// Browser: tests/e2e/ui38_2026_11_09.py (screenshots in docs/screens/ui38/).
+// Browser: tests/e2e/ui38_2026_11_09.py (screenshots in tests/out/screens/ui38/).
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');

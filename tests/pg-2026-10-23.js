@@ -8,7 +8,7 @@
 //   3. a signpost to a locked map leaves you where you are and says what opens it; the locked notice names it and offers the way back; the
 //      fight that clears a map takes you to the next one;
 //   4. the new texts are TX keys, translated in the 12 packs.
-// The flows were played headlessly (fresh account through T-1, T-2, 0-1 … 0-4, 1-1 … 1-5); screenshots in docs/screens/PG/.
+// The flows were played headlessly (fresh account through T-1, T-2, 0-1 … 0-4, 1-1 … 1-5); screenshots in tests/out/screens/PG/.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');

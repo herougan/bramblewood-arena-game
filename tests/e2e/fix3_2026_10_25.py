@@ -2,7 +2,7 @@
 """Package FIX3 (2026-10-25, owner notes 10-25 17:53 F1-F6 and 22:36 G1-G22): browser checks and screenshots at 390 and 1366.
 
     python3 tests/e2e/fix3_2026_10_25.py                  # checks + shots in tests/out/shots/fix3-*.png
-    python3 tests/e2e/fix3_2026_10_25.py --widths 1366 --keep   # --keep copies the shots to docs/screens/FIX3/
+    python3 tests/e2e/fix3_2026_10_25.py --widths 1366 --keep   # --keep copies the shots to tests/out/screens/FIX3/
 
 Covers: F1 (6-3 won with the live edit linking 6-3 to 6-6: both 6-4 and 6-6 open on the drawn map), F2 (fast map switching, a switch back to the
 map on screen wins), F5 (a token keeps its element through the round-end redraw), G1 (a second tap on a feature spot opens it while an NPC talks),
@@ -13,7 +13,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'FIX3')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'FIX3')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SETUP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
          "localStorage.setItem('bramblewood_world_open_v1','1'); localStorage.setItem('bramblewood_map_revealed_v1', JSON.stringify(['*']));"

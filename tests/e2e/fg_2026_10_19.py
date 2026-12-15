@@ -2,7 +2,7 @@
 """Package FG (2026-10-19 / 10-21) — the Forge's Fuse tab, Reinforce, the Raid tab's card viewer, the Nest hatch, the Forge reset.
 
     python3 tests/e2e/fg_2026_10_19.py                       # about 2 minutes
-    FG_SHOTS=docs/screens/fg python3 tests/e2e/fg_2026_10_19.py   # also saves the screenshots
+    FG_SHOTS=tests/out/screens/fg python3 tests/e2e/fg_2026_10_19.py   # also saves the screenshots
 
 At 390x844 (isMobile, hasTouch) and 1366x768, on the real page (index.html): each screen renders with no page error, its parts are
 on screen and inside the viewport width; the hatch egg sits on its rays' centre; Fuse and Reinforce play and change the save; the raid

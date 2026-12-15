@@ -7,7 +7,7 @@
 //   4. it is a coach tip (coachOpen), so EN5's MAP-3 rule keeps map tiles open while it is up;
 //   5. the second step names real trigger moments (TRIGGER_DEFS labels) and every text is a TX key translated in all 12 packs;
 //   6. the Skill Codex has the replay button.
-// The browser flow (first trigger card, Next, Skip, no repeat) is tests/e2e/tt_2026_10_24.py, shots in docs/screens/TT/.
+// The browser flow (first trigger card, Next, Skip, no repeat) is tests/e2e/tt_2026_10_24.py, shots in tests/out/screens/TT/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

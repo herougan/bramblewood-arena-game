@@ -2,12 +2,12 @@
 """UI48 (2026-11-12, owner 00:38) browser check, with the owner's real picks for Maps 0-12 loaded, dark mode, 390 and 1366 px.
 Items: 2 tutorial cards Carried on Map 0 / 1 only, no below-floor NEW! top-up; 3 Skirmish rewards in one tile grid; 4 side maps get 1-3 Suggested cards, own target 3 / carried 8;
 5 No works on The Old Bramble (also on an admin-added card); 6 side-map ‹ › step in unlock-map order.
-    python3 tests/e2e/ui48_2026_11_12.py        (build first; needs Playwright)  Screenshots: docs/screens/ui48/"""
+    python3 tests/e2e/ui48_2026_11_12.py        (build first; needs Playwright)  Screenshots: tests/out/screens/ui48/"""
 import asyncio, os, sys, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location('u47', os.path.join(HERE, 'ui47_2026_11_11.py')); u = importlib.util.module_from_spec(sp); sp.loader.exec_module(u)
 from playwright.async_api import async_playwright
-OUT = os.path.join(u.ROOT, 'docs', 'screens', 'ui48'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(u.ROOT, 'tests', 'out', 'screens', 'ui48'); os.makedirs(OUT, exist_ok=True)
 ok = u.ok
 E = u.E
 

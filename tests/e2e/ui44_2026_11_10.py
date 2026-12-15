@@ -4,12 +4,12 @@ Prospects view: "Unlocks after" select (main maps 0-20, current one marked, defa
 Changing the select redraws Carried / NEW! at once (a card flagged Yes on a main map shows as Carried with that map's pill only from that map on), the pick is saved
 in ui37Picks[subId].after and in the Export picks JSON / CSV, a main map is unchanged, Thistlewood carries only the T-1 / T-2 tutorial cards, no page errors, 390 px no
 sideways scroll.
-    python3 tests/e2e/ui44_2026_11_10.py      (build first; writes docs/screens/ui44/*.png; needs Playwright)"""
+    python3 tests/e2e/ui44_2026_11_10.py      (build first; writes tests/out/screens/ui44/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui44'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui44'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

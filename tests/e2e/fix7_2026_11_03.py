@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Package FIX7 (2026-11-03, release review 11-03a M1) in the real game page, headless Chromium, at 1366x768 and 390x844.
 
-    python3 tests/e2e/fix7_2026_11_03.py               # about a minute; screenshots in docs/screens/fix7/
+    python3 tests/e2e/fix7_2026_11_03.py               # about a minute; screenshots in tests/out/screens/fix7/
 
 A raid board: a Spawner stands Ready in your back row (and, a second run, the middle row). Its On Turn Start spawn fires inside a real
 round (resolveRound). Before FIX7 the replay's spawn branch read rr[null].length for that row spawn and threw: resolveRound's recovery
@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 URL = 'file://' + os.path.join(ROOT, 'index.html')
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
-SHOTS = os.environ.get('FIX7_SHOTS', os.path.join(ROOT, 'docs', 'screens', 'fix7'))
+SHOTS = os.environ.get('FIX7_SHOTS', os.path.join(ROOT, 'tests', 'out', 'screens', 'fix7'))
 SIZES = [tuple(int(x) for x in s.split('x')) for s in os.environ.get('FIX7_SIZES', '1366x768,390x844').split(',')]
 INIT = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_pitch_open_v1','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); localStorage.setItem('bramblewood_arena_faction','otters'); localStorage.setItem('bramblewood_map_revealed_v1','[\"*\"]'); localStorage.setItem('bramblewood_dialogue_flags_v1', JSON.stringify({'lesson:lumber':true, 'world_revealed_toast':true}));"
         "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','pl-need','pl-do','pl-after']));")

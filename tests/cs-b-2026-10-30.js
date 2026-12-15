@@ -8,7 +8,7 @@
 //      (logChipify, run here against a tiny fake DOM: the line's text is unchanged, each named card is a chip), the pack pile;
 //   4. the pack tray: a Full slot a card, and the flight aims at the slot;
 //   5. THE GUARD, CS-A's extended to these screens: no CSS rule for a CS-B screen sets a card's width in plain pixels.
-// The browser shots at 390 and 1366 are in docs/screens/cs-b/ (<screen>-before|after-<width>.jpg).
+// The browser shots at 390 and 1366 are in tests/out/screens/cs-b/ (<screen>-before|after-<width>.jpg).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

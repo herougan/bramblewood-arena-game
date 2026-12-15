@@ -10,7 +10,7 @@
 //   6. Krooni are retired for players (no grant, no wallet / pack line), balances and Admin untouched;
 //   7. the daily dungeons are hidden from players (preview), no entrance on their parent map;
 //   8. the A-rank raid ticket is a Bonus Raid Ticket with its own outline.
-// The flows were played headlessly at 390 and 1366; screenshots in docs/screens/TU2/.
+// The flows were played headlessly at 390 and 1366; screenshots in tests/out/screens/TU2/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

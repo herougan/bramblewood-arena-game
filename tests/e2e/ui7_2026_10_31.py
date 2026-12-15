@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI7 (2026-10-31; owner Y1, Y4), browser run. Shots go to tests/e2e/shots/ui7/.
+"""Package UI7 (2026-10-31; owner Y1, Y4), browser run. Shots go to tests/out/e2e-shots/ui7/.
     python3 tests/e2e/ui7_2026_10_31.py [--shots DIR]
 Board: an armoured (stone-turtle-warden, Shield 4), a poisoned (caustic-scorpion, poison 3 + bleed 2), a Regeneration unit (bog-behemoth), a Pinned (Bola) and a Webbed card.
 Checks: Poison/Regen show no number (value kept in tooltip/aria); other chips keep their number tight to the icon; held cards get .is-held; the struggle plays
@@ -75,5 +75,5 @@ async def main(a):
             await pg.close()
         await b.close()
     print('FAILED' if bad else 'all ok'); sys.exit(1 if bad else 0)
-ap = argparse.ArgumentParser(); ap.add_argument('--shots', default=os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui7'))
+ap = argparse.ArgumentParser(); ap.add_argument('--shots', default=os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui7'))
 asyncio.run(main(ap.parse_args()))

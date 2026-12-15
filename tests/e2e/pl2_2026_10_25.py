@@ -2,7 +2,7 @@
 """Package PL2 (2026-10-25, owner playtest 10-24 22:28 and 10-25 00:02): browser checks and screenshots / frame sheets at 390 and 1366.
 
     python3 tests/e2e/pl2_2026_10_25.py                    # checks + shots in tests/out/shots/pl2-*.png
-    python3 tests/e2e/pl2_2026_10_25.py --widths 1366 --keep   # --keep copies the shots to docs/screens/PL2/ (as .jpg)
+    python3 tests/e2e/pl2_2026_10_25.py --widths 1366 --keep   # --keep copies the shots to tests/out/screens/PL2/ (as .jpg)
 
 Covers: the fallen bramble leaves nothing (#1), the end of a match keeps the cards' elements (00:02 #1), a flyer's Health bar rides with it and an
 artless card's emoji (00:02 SS#1), the Inspiring burst and its 0.3 s Attack update (#4, a slow-motion sheet), the stat bounce (#5), the bramble
@@ -16,7 +16,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'PL2')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'PL2')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "window.addEventListener('load', ()=>{ try{ skipTriggerLesson(); saveTutorial2Done(); saveTutorialDone(); window.deckSizeOkOrWarn = ()=> true; saveEnergyState({current:200, lastRegenAt:Date.now()});"

@@ -2,7 +2,7 @@
 // Package REVIEW2 (2026-10-29; owner 19:14). Part A, the 🃏 Map cards gallery: pills read off each entry's why / by (Skirmish, Carried or Unique, Your note,
 // Claude's pick; no "kept"), the "X/N new cards, Y/M carried cards" targets per list, Chosen / Maybe / Cut order, panels, large cards, the Copy tooltip, texts in
 // 12 packs. Part B, the Ambush: no link of its own (not drawn, not editable) and standing at the middle of the road it interrupted, computed (not a saved
-// coordinate), with the unlock order unchanged. The browser run is tests/e2e/review1_2026_10_29.py (gallery) and the shots in docs/screens/review2/.
+// coordinate), with the unlock order unchanged. The browser run is tests/e2e/review1_2026_10_29.py (gallery) and the shots in tests/out/screens/review2/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

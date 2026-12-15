@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI10 (2026-10-31, owner EE1-EE8, AUTH1 / CC1 / DD5): browser checks, shots in tests/e2e/shots/ui10/.
+"""Package UI10 (2026-10-31, owner EE1-EE8, AUTH1 / CC1 / DD5): browser checks, shots in tests/out/e2e-shots/ui10/.
     python3 tests/e2e/ui10_2026_10_31.py [--page index.html] [--width 1366] [--only ee8,ee3,...]
 EE8  card editor Swarm row: one type dropdown ("Type" first = plain Swarm), a pick applies at once and the "Counts <Type>" text follows, no "x N" box (an old swarmN is kept).
 EE3  no toast when a fight starts with a reference deck.        EE7  a reference deck fights with its own leader (and bramble when the set names one).
@@ -16,7 +16,7 @@ import vis5_2026_10_28 as W
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui10'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui10'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

@@ -3,7 +3,7 @@
 
     python3 tests/e2e/bv_2026_10_24.py                 # checks + frames in tests/out/shots/bv-*  (+ one contact sheet per effect)
     python3 tests/e2e/bv_2026_10_24.py --widths 390
-    python3 tests/e2e/bv_2026_10_24.py --keep          # also copy the contact sheets to docs/screens/BV/
+    python3 tests/e2e/bv_2026_10_24.py --keep          # also copy the contact sheets to tests/out/screens/BV/
 
 Frames come from the CDP screencast (a GIF-like run of stills, ~10-25 a second in headless Chromium). Covers: the wind turning (17:34 #1),
 the enemy leader's single arrival (17:34 #16), the Flood's random high side and no swell (17:01 #2), the Flyer's one wind pip (17:01 #4),
@@ -16,7 +16,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'BV')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'BV')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")

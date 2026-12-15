@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Package UI4 (2026-10-30, owner 10:34): browser checks and screenshots.
 
-    python3 tests/e2e/ui4_2026_10_30.py [--widths 390,1366] [--tag after] [--keep]   # --keep copies the shots to docs/screens/ui4/
+    python3 tests/e2e/ui4_2026_10_30.py [--widths 390,1366] [--tag after] [--keep]   # --keep copies the shots to tests/out/screens/ui4/
 
 V3: "The tokens still disappear on win/lose, then appear again once the screen comes out." Two token cards (yours and theirs) stand on the board
 (one more is spawned by a real attack in the deciding round); the match is won, then lost. From the round's start to the moment the result screen
@@ -16,7 +16,7 @@ import pl2_2026_10_25 as P
 from playwright.async_api import async_playwright
 
 ROOT, OUT = P.ROOT, P.OUT
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'ui4')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui4')
 BOARD = re.sub(r"  # 2026-10-26.*", "", P.BOARD)  # the PL2 copy ends a JS line with a Python-style comment; cut it
 E = P.E
 fails = P.fails; shots = []

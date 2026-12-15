@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package UI7 (2026-10-31; owner Y1, Y4). Static and function-level checks; the browser run is tests/e2e/ui7_2026_10_31.py (shots in tests/e2e/shots/ui7/).
+// Package UI7 (2026-10-31; owner Y1, Y4). Static and function-level checks; the browser run is tests/e2e/ui7_2026_10_31.py (shots in tests/out/e2e-shots/ui7/).
 //   Y1 Poison (status chip and skill chip) and Regeneration (skill chip) on a board card are the icon alone; the value is in the tooltip and aria-label.
 //   Y4 HELD_STATUSES (one list) drives .is-held on the board card; bramblewood-fx-b.js wriggles held cards rarely, staggered, Effects Medium+, not on reduced motion.
 'use strict';

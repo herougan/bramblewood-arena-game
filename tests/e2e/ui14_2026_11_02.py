@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI14 (2026-11-02, owner 11-02 00:17: JJ1 JJ2 JJ3 JJ4 JJ6 JJ8 JJ10 JJ11 JJ13 JJ14 JJ15 JJ16 JJ20 JJ23 JJ26): browser checks, shots in tests/e2e/shots/ui14/.
+"""Package UI14 (2026-11-02, owner 11-02 00:17: JJ1 JJ2 JJ3 JJ4 JJ6 JJ8 JJ10 JJ11 JJ13 JJ14 JJ15 JJ16 JJ20 JJ23 JJ26): browser checks, shots in tests/out/e2e-shots/ui14/.
     python3 tests/e2e/ui14_2026_11_02.py [--page index.html] [--width 1366,390] [--only jj8,jj2,...]
 JJ8+JJ1  the versus opener: one card per side (battlefield art behind, a round portrait, the code / kind, the fight's name, the map's name, the BR box,
          a facts line with no pills, the quote, a timer bar); it stays 3.4 s (a quick retry 1.2 s); a tap still skips.
@@ -23,7 +23,7 @@ import vis5_2026_10_28 as W
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui14'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui14'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

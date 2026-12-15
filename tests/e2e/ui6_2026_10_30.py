@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Package UI6 (2026-10-30, owner notes 23:25): browser checks and screenshots.
 
-    python3 tests/e2e/ui6_2026_10_30.py [--widths 390,1366] [--keep]   # --keep copies the shots to docs/screens/ui6/
+    python3 tests/e2e/ui6_2026_10_30.py [--widths 390,1366] [--keep]   # --keep copies the shots to tests/out/screens/ui6/
 
 X2 + X4: the pointer rests on an enemy unit that has taken damage; after 1 s its popover opens and shows the card as printed (its printed Health,
 not the damaged one, no live stat row). A whole round then plays (units attack, the rows redraw): the popover never closes and never re-opens
@@ -17,7 +17,7 @@ import pl2_2026_10_25 as P
 from playwright.async_api import async_playwright
 
 ROOT, OUT = P.ROOT, P.OUT
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'ui6')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui6')
 BOARD = re.sub(r"  # 2026-10-26.*", "", P.BOARD)
 E = P.E
 fails = P.fails; shots = []

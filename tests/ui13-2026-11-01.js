@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package UI13 (2026-11-01; owner 11-01 00:29, HH1, HH3, HH4, HH7). The browser run is tests/e2e/ui13_2026_11_01.py (shots in tests/e2e/shots/ui13/).
+// Package UI13 (2026-11-01; owner 11-01 00:29, HH1, HH3, HH4, HH7). The browser run is tests/e2e/ui13_2026_11_01.py (shots in tests/out/e2e-shots/ui13/).
 //   1. HH1 data: kind "baby" on exactly the BABY list of tools/theme4/plan_2026_11_01.py; no other kind value is stored (Base and Faction are
 //      worked out: cardKindOf); the card detail and the editor read it; the gallery's counts and targets leave Baby cards out.
 //   2. HH7: rv2TagsOf gives an "Unlikely" pill whose tooltip is the entry's flagWhy; a Baby card shows Baby instead of Unique / Carried.

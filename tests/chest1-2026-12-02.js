@@ -30,7 +30,7 @@ ok(/if\(p\.kind === 'pack' && !p\.chest1\)\{ p\.chest1 = true; chest1Play\(/.tes
 // 2026-12-03 (TESTFIX25): the 12-03 packages' entries (SHAPE1 ... UIFIX4) pushed CHEST1's entry past the first 4,000 characters; it stays under its own day
 ok(/package CHEST1/.test(rd('docs/effects-catalogue.md')) && /\n## 2026-12-02 Package CHEST1/.test(rd('docs/CHANGELOG.md')) && /tests\/chest1-2026-12-02\.js/.test(rd('tests/run-all.sh'))
   && /Dungeon reward chest/.test(rd('tools/effects-lab/effects-lab.js')), 'catalogue, CHANGELOG (top), run-all.sh, the Lab list');
-ok(fs.existsSync(path.join(ROOT, 'docs/screens/chest1/chest-open-390.gif')), 'the GIF at 390 px');
+ok(fs.existsSync(path.join(ROOT, 'docs/screens/chest1/chest-open-390.webp')), 'the clip at 390 px (WebP since AGENT2)');
 
 // ---- 2. the built page
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }

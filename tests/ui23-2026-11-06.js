@@ -9,7 +9,7 @@
 //   27 the results' packs (left column, stack and count, tip, no "Map reward"), the achievement toast, open-all width; 29 the speed gates
 //   30 the emblem pops from its node; 31 skill tips say N; 33 the Delivery pip; 35 the showcase without captions; 37 no dusk bars, straight rays
 //   39 the map title comes back after 3 s; ENG23-4 b Delivery "?" on Map 0; ENG23-6 the Larder's feed slot
-// The browser check is tests/e2e/ui23_2026_11_06.py (screens in docs/screens/ui23/).
+// The browser check is tests/e2e/ui23_2026_11_06.py (screens in tests/out/screens/ui23/).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), R = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');

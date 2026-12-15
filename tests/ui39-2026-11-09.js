@@ -3,7 +3,7 @@
 // 1 no Lists / Prospects switch; 2 the MAP list section becomes NEW! / Carried (keeping its data-rv-* so the Cut / Keep counts, Copy my picks and Export all work);
 // 3 full cards: a review entry is its rv1 tile (Cut / Keep, edit), any other card the same full card with edit (kind ui39, redrawn after an edit), a concept a
 // placeholder card; 4 a review entry neither group shows stays in its part; 5 the counters at the top, no Thematic Recommendation section on a main map,
-// side maps untouched; 6 the CSS wraps at 390; 7 texts in 12 packs; 8 the build is current. Browser: tests/e2e/ui39_2026_11_09.py (docs/screens/ui39/).
+// side maps untouched; 6 the CSS wraps at 390; 7 texts in 12 packs; 8 the build is current. Browser: tests/e2e/ui39_2026_11_09.py (tests/out/screens/ui39/).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

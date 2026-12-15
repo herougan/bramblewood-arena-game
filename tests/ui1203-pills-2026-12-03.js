@@ -15,7 +15,7 @@ ok(/^## 2026-12-03 Package UI1203/m.test(fs.readFileSync(path.join(ROOT, 'docs',
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return done(); }
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
-  const SHOT = process.env.UI1203_SHOTS ? path.join(ROOT, 'docs', 'screens', 'ui1203') : '';
+  const SHOT = process.env.UI1203_SHOTS ? path.join(ROOT, 'tests', 'out', 'screens', 'ui1203') : '';
   if(SHOT) fs.mkdirSync(SHOT, {recursive: true});
   const b = await pw.chromium.launch({executablePath: EXE}); const errs = [];
   const MEASURE = `(()=>{ const bc = [...document.querySelectorAll('#rowMine .board-card')].find(e=> e.querySelector('.card-tile')), t = bc.querySelector('.card-tile'), T = t.getBoundingClientRect();

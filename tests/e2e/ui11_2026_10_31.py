@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 2026-11-05 22:49: the Cut / Keep picks key is bw_rv_flips_v2 (owner reset the picks)
-"""Package UI11 (2026-10-31, owner FF1-FF3, FF5, FF7, FF9, UI10 leftovers): browser checks, shots in tests/e2e/shots/ui11/.
+"""Package UI11 (2026-10-31, owner FF1-FF3, FF5, FF7, FF9, UI10 leftovers): browser checks, shots in tests/out/e2e-shots/ui11/.
     python3 tests/e2e/ui11_2026_10_31.py [--page index.html] [--width 1366] [--only ff9,ff1,...]
 FF9  Map cards gallery: "Add card to SPECIAL" right of Export all, searchable picker, added tile (removable), saved in bw_rv_special_add_v1, in Export all (.txt/.json, flagged added).
 FF1  Shield is the chip on the card's south edge (number = Shield left, number faded at 1, gone at 0); no east-side badge; pips that change nothing are hidden.
@@ -17,7 +17,7 @@ import pl2_2026_10_25 as P
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui11'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui11'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

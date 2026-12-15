@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Group Dungeon in two real pages (2026-10-23, package AR3; rewritten 2026-10-28, package COOP2).
 
-    python3 tests/e2e/coop_dungeon_2026_10_23.py            # checks; screenshots into docs/screens/COOP2/
+    python3 tests/e2e/coop_dungeon_2026_10_23.py            # checks; screenshots into tests/out/screens/COOP2/
     BW_SHOTS=0 python3 tests/e2e/coop_dungeon_2026_10_23.py # checks only
 
 Each page runs the real game (index.html) in its own browser context (its own save). Supabase is tests/e2e/mock-relay.js: the pages'
@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 URL = 'file://' + os.path.join(ROOT, 'index.html')
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
 SHOTS = os.environ.get('BW_SHOTS', '1') != '0'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'COOP2')
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'COOP2')
 INIT = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_arena_faction','otters'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 failures = []

@@ -62,7 +62,7 @@ async function browser(){
   const open = async (w, dark)=>{ const phone = w < 700, ctx = await b.newContext({viewport: {width: w, height: phone ? 844 : 860}, hasTouch: phone, isMobile: phone, deviceScaleFactor: phone ? 2 : 1, colorScheme: dark ? 'dark' : 'light'});
     const pg = await ctx.newPage(); await pg.route('**/gsap.min.js', r=> fs.existsSync(path.join(ROOT, 'gsap.min.js')) ? r.fulfill({path: path.join(ROOT, 'gsap.min.js')}) : r.continue());
     await pg.addInitScript(INIT); await pg.goto(url); await pg.waitForTimeout(1300); await pg.evaluate(()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} }); return {pg, ctx}; };
-  const shots = path.join(ROOT, 'docs', 'screens', 'uifix3'); fs.mkdirSync(shots, {recursive: true});
+  const shots = path.join(ROOT, 'tests', 'out', 'screens', 'uifix3'); fs.mkdirSync(shots, {recursive: true});
   for(const w of [390, 1366]){
     // 4. one leader arrival
     { const {pg, ctx} = await open(w, false);

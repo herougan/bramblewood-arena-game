@@ -71,7 +71,7 @@ async function browser(){
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
   const URL = 'file://' + path.join(ROOT, 'index.html');
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
-  const SHOTS = path.join(ROOT, 'docs', 'screens', 'ui27'); fs.mkdirSync(SHOTS, {recursive: true});
+  const SHOTS = path.join(ROOT, 'tests', 'out', 'screens', 'ui27'); fs.mkdirSync(SHOTS, {recursive: true});
   const b = await pw.chromium.launch({executablePath: EXE});
   const errs = [];
   try{

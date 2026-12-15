@@ -6,7 +6,7 @@ browser check on the built index.html.
   Health each unit shows are read on every frame: the last frame of the replay, the deciding render (m.ending) and the board under
   the end sign 3 s later must agree, and must equal what a full render of that unit (boardCardHTML) shows. Before FIX5 the deciding
   render patched each kept unit from the replay's round-start snapshot (no uid), so a Swarm ant fell from 3 to 2 at the moment of winning.
-  Writes tests/e2e/shots/fix5_win.png and fix5_defeat.png.
+  Writes tests/out/e2e-shots/fix5_win.png and fix5_defeat.png.
 
   python3 tests/e2e/fix5_2026_11_02.py
 """
@@ -14,7 +14,7 @@ import asyncio, sys, os, re
 from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 URL = 'file://' + os.path.join(HERE, '..', '..', 'index.html')
-SHOTS = os.path.join(HERE, 'shots'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(HERE, '..', 'out', 'e2e-shots'); os.makedirs(SHOTS, exist_ok=True)
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
 INIT = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_pitch_open_v1','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); localStorage.setItem('bramblewood_arena_faction','otters'); localStorage.setItem('bramblewood_map_revealed_v1','[\"*\"]'); localStorage.setItem('bramblewood_dialogue_flags_v1', JSON.stringify({'lesson:lumber':true}));"
         "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek']));")

@@ -2,7 +2,7 @@
 """Package PL1 (2026-10-24, owner playtest P24-1..20 and 21:20 #1 #2 #4): browser checks and screenshots at 390 and 1366.
 
     python3 tests/e2e/pl1_2026_10_24.py            # checks + shots in tests/out/shots/pl1-*.png
-    python3 tests/e2e/pl1_2026_10_24.py --widths 1366 --keep   # --keep copies the shots to docs/screens/PL1/
+    python3 tests/e2e/pl1_2026_10_24.py --widths 1366 --keep   # --keep copies the shots to tests/out/screens/PL1/
 
 Covers: the faction pick's cards (P24-1), Tut2's reward cards (P24-2), the XP bar on the map after a Conquest win (P24-3), the bundle ribbon
 (P24-4), the rank emblem over a cleared fight (P24-5), Map 0's end: banner, then packs, then the swap window (P24-6) and the pack count and
@@ -14,7 +14,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'PL1')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'PL1')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "window.addEventListener('load', ()=>{ try{ skipTriggerLesson(); saveTutorial2Done(); saveTutorialDone(); window.deckSizeOkOrWarn = ()=> true; saveEnergyState({current:200, lastRegenAt:Date.now()});"

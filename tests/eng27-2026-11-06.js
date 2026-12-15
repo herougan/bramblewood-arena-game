@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Package ENG27 (2026-11-06, owner items 10, 11, 12, 14, 20-22, 24, 32, 36; PVP2 follow-up; decisions ENG25-6, ENG25-8 c, ENG23-1, ENG23-2 b,
-// ENG26-3 a; UI23-1 d). The browser run of the pips and floats is tests/e2e/eng27_2026_11_06.py (shots docs/screens/eng27/).
+// ENG26-3 a; UI23-1 d). The browser run of the pips and floats is tests/e2e/eng27_2026_11_06.py (shots tests/out/screens/eng27/).
 //   node tests/eng27-2026-11-06.js
 'use strict';
 const fs = require('fs'), path = require('path');

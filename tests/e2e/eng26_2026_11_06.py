@@ -6,7 +6,7 @@
       with 11 (106px); 1366 with 9 (130px) and 1024 with 8 keep it; a phone row (under 70px) already had none.
 
     python3 tests/e2e/eng26_2026_11_06.py            # shots in tests/out/shots/eng26/
-    python3 tests/e2e/eng26_2026_11_06.py --keep     # also copies them into docs/screens/eng26/
+    python3 tests/e2e/eng26_2026_11_06.py --keep     # also copies them into tests/out/screens/eng26/
 Build first. Exits 1 on a failed check.
 """
 import argparse, asyncio, os, sys, shutil, json
@@ -15,7 +15,7 @@ import vis3_2026_10_26 as V  # serve, BOARD, SKIP, OWN, CHROME
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots', 'eng26'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'eng26')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'eng26')
 fails = []; shots = []
 def ok(cond, msg):
     print(('  ok  ' if cond else '  FAIL ') + msg, flush=True)

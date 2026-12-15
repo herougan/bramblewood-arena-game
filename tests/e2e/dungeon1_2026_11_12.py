@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Multiplayer dungeons in the browser (2026-11-12, package DUNGEON1; owner 23:47 notes 18, 21).
 
-    python3 tests/e2e/dungeon1_2026_11_12.py            # checks; screenshots into docs/screens/dungeon1/
+    python3 tests/e2e/dungeon1_2026_11_12.py            # checks; screenshots into tests/out/screens/dungeon1/
     BW_SHOTS=0 python3 tests/e2e/dungeon1_2026_11_12.py # checks only
 
 Checks (Admin Mode, so the Mire Warren preview shows):
@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 URL = 'file://' + os.path.join(ROOT, 'index.html')
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
 SHOTS = os.environ.get('BW_SHOTS', '1') != '0'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'dungeon1')
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'dungeon1')
 INIT = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_arena_faction','otters'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 failures = []

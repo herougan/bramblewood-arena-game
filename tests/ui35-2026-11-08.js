@@ -2,7 +2,7 @@
 // 2026-11-08 (package UI35, owner 09:27 items 2, 3, 4, 6, 8):
 // 1 NEW! counts the main progression only (an earlier main map's own list; side maps / Other / grey skills never introduce a skill), 2 the Map cards skills section is one list with pills,
 // "N new" beside the heading, 3 "Thematic Recommendation" + the deck editor's Full art / Compact view, 4 the 📦 Packs button, 5 the SK / WK Map-reference line, 6 texts in 12 packs, 7 build and docs.
-// Browser: tests/e2e/ui35_2026_11_08.py (Bloom on Sunken Hollow, both widths, screenshots in docs/screens/ui35/).
+// Browser: tests/e2e/ui35_2026_11_08.py (Bloom on Sunken Hollow, both widths, screenshots in tests/out/screens/ui35/).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -109,7 +109,7 @@ ok(/\.ui35-pill\.is-counter/.test(tpl) && /\.ui35-newn\.has-new/.test(tpl) && /#
 ok(/@media \(max-width:560px\)\{ \.pk1-mc-overlay \.ui19-sk-list\{grid-template-columns:1fr;\}/.test(tpl), 'CSS: one column of tiles on a phone (a tile with three pills does not fit half a phone)');
 ok(/^## 2026-11-08 Package UI35/m.test(rd('docs/CHANGELOG.md')), 'CHANGELOG entry');
 ok(/tests\/ui35-2026-11-08\.js/.test(rd('tests/run-all.sh')), 'tests/run-all.sh lists this test');
-ok(fs.existsSync(path.join(ROOT, 'tests/e2e/ui35_2026_11_08.py')) && ['mapcards-skills-1366', 'mapcards-skills-390', 'deck-compact-1366', 'deck-compact-390', 'sk-details-1366', 'sk-details-390'].every(n=> fs.existsSync(path.join(ROOT, 'docs/screens/ui35/' + n + '.png'))), 'the browser check and its screenshots exist');
+ok(fs.existsSync(path.join(ROOT, 'tests/e2e/ui35_2026_11_08.py')), 'the browser check exists (its screenshots go to tests/out since AGENT2, 2026-12-15)');
 
 // ================= 8. owner 10:52 add-ons: minor skills, New use, Codex picks, display renames =================
 { const minor = J('canonical/minor-skills.json').skills; ok(['flying', 'diurnal', 'tide', 'salt'].every(k=> minor.includes(k)), 'canonical/minor-skills.json lists Flying, Diurnal, Tide, Salt');

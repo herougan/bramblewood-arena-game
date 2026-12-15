@@ -4,12 +4,12 @@ main map is one view. No Lists / Prospects switch; NEW! (30+) and Carried (19+ f
 Yes / No under each; a list card keeps its review tile (Cut / Keep, edit) and the Cut / Keep count; other cards have edit; a concept is a card-shaped
 placeholder; the counters, the skills section, Copy my picks / Export all, SPECIAL, Baby cards and rewards stay; no Thematic Recommendation section and no
 side-map section on a main map; a side map's window is unchanged. Flags: a Yes on a concept is counted, kept, exported and Carried on the next map. Both widths.
-    python3 tests/e2e/ui39_2026_11_09.py      (build first; writes docs/screens/ui39/*.png; needs Playwright)"""
+    python3 tests/e2e/ui39_2026_11_09.py      (build first; writes tests/out/screens/ui39/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui39'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui39'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));"
         "localStorage.setItem('bw_ui37_view_v1', 'lists');")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI5 (2026-10-30; owner 21:35-21:53 W5, W12), browser run. Shots go to docs/screens/ui5/.
+"""Package UI5 (2026-10-30; owner 21:35-21:53 W5, W12), browser run. Shots go to tests/out/screens/ui5/.
     python3 tests/e2e/ui5_2026_10_30.py [--shots DIR]
 W5: a fight on a map that can never have Tide shows no Tide / Swimmer chip (hand or board); on a Tide map a hand card's chip is lit while the
     Tide is in and invisible while it is out; going out plays the red fade, coming in the green fade (class on the chip); a board card keeps
@@ -122,5 +122,5 @@ async def main(a):
     print('FAILED: ' + '; '.join(bad) if bad else 'all ok'); sys.exit(1 if bad else 0)
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--shots', default=os.path.join(ROOT, 'docs', 'screens', 'ui5'))
+    ap = argparse.ArgumentParser(); ap.add_argument('--shots', default=os.path.join(ROOT, 'tests', 'out', 'screens', 'ui5'))
     asyncio.run(main(ap.parse_args()))

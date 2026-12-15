@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package UI3 (2026-10-29; owner 23:01 S2-S6, S8-S10). Static and function-level checks; the browser run is tests/e2e/ui3_2026_10_29.py (shots in docs/screens/ui3/).
+// Package UI3 (2026-10-29; owner 23:01 S2-S6, S8-S10). Static and function-level checks; the browser run is tests/e2e/ui3_2026_10_29.py (shots in tests/out/screens/ui3/).
 //   S2 a night-blind / sun-shy unit shows no pip while it sees, the plain Blind pip while it is blind (one Blind), the trait pip outside a fight
 //   S3 the rank emblem lands on its own fight (panel corner, else its node), the page corner only as the fallback
 //   S4 the Map cards overlay: a main map = its list + SPECIAL, a submap = its own list(s) + SPECIAL

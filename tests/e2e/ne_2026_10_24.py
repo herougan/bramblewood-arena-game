@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Package NE (2026-10-24, owner notes 2026-10-23): plays each change in the built game at 390 and 1366 and keeps a screenshot of each in
-docs/screens/NE/. Checks: the Nest's wallet, Hatchery | Upgrades tabs, a locked nest's shake and label, the nest subwindow's Eggs | Younglings,
+tests/out/screens/NE/. Checks: the Nest's wallet, Hatchery | Upgrades tabs, a locked nest's shake and label, the nest subwindow's Eggs | Younglings,
 a Nurse swap leaving an egg's time alone; the Camp pool's Shift chip, the leader counted, greyed full cards, the copy fan (opens, adds exactly
 the copy clicked, greys it); the decks list's leather slots and type emojis; the places bar's map and the icon Home; the Codex detail's copies
 and a tapped copy's level; the fight panel's field under the BR; the shop counter on screen after a tap; the pack viewer's card-left /
@@ -9,7 +9,7 @@ details-right; filters reset on entering a page.
 import asyncio, os, sys, functools, http.server, socketserver, threading
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'NE'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'NE'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")

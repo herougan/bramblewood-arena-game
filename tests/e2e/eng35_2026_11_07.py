@@ -2,12 +2,12 @@
 """ENG35 (2026-11-07) browser check at 1366 and 390: the admin Map cards window's skill tiles are one line (icon, name, pills), and hovering or
 focusing a tile opens the parameters window (what it does, Default / Stat version / Ability version / Parameters / Delivery). A fused card's
 twin keys are one tile. The fused cards play as before in the page (the build hands it flat cards: the card-data hash is unchanged).
-    python3 tests/e2e/eng35_2026_11_07.py      (build first; writes docs/screens/eng35/*.png; needs Playwright)"""
+    python3 tests/e2e/eng35_2026_11_07.py      (build first; writes tests/out/screens/eng35/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'eng35'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'eng35'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

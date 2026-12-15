@@ -2,7 +2,7 @@
 """Package U4 (2026-10-19, the owner's UI notes 23:20 / 23:34 / 23:44) — the real game page in headless Chromium.
 
     python3 tests/e2e/u4_2026_10_19.py                         # about a minute
-    U4_SHOTS=docs/screens/u4 python3 tests/e2e/u4_2026_10_19.py   # also saves the screenshots
+    U4_SHOTS=tests/out/screens/u4 python3 tests/e2e/u4_2026_10_19.py   # also saves the screenshots
 
 At 360x740 and 390x844 (isMobile, hasTouch) and 1366x768:
   1. The Codex's Show unseen / All by ID switches: a small box (not a 160 px pill), empty when off, gold with a ✓ when on, the pill

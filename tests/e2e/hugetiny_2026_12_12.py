@@ -1,12 +1,12 @@
 """BLOOM2 part 3 (2026-12-12) browser check at 1366: in a real match, a Huge card played this turn shows "No play next turn"; the next turn starts
 with its play used (the pill, the toast, the hand's reason, a plain card refused) while a Tiny card still goes down without ending the turn; Pass
-ends it. Screens in docs/screens/bloom2/.
+ends it. Screens in tests/out/screens/bloom2/.
     python3 tests/e2e/hugetiny_2026_12_12.py      (build first; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'bloom2'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'bloom2'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

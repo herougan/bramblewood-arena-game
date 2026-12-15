@@ -2,7 +2,7 @@
 // 2026-11-08 (package UI37, owner 17:22 #1-#4): the admin Map cards window's Prospects view.
 // 1 the NEW! / Carried rule (ui37CarriedIndex, lifted from arena_app.js and run), 2 wiring (main maps only, prospects sources, targets from THEME6-1, Yes / No pills,
 // storage in localStorage + the `__cfg:map-picks:<id>` card_overrides row, the cloud row read back, Export picks), 3 CSS, 4 texts in 12 packs, 5 build is current.
-// Browser: tests/e2e/ui37_2026_11_08.py (both widths, flags across maps and a reload; screenshots in docs/screens/ui37/).
+// Browser: tests/e2e/ui37_2026_11_08.py (both widths, flags across maps and a reload; screenshots in tests/out/screens/ui37/).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

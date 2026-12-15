@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI9 (2026-10-31, owner BB1-BB3): browser checks, with before / after shots in tests/e2e/shots/ui9/.
+"""Package UI9 (2026-10-31, owner BB1-BB3): browser checks, with before / after shots in tests/out/e2e-shots/ui9/.
     python3 tests/e2e/ui9_2026_10_31.py [--page index.html] [--width 1366]
 BB1  the Nest has a "Back to the map" button (top left of its panel, the Shop's style) that opens the Conquest map.
 BB2  the trap: its label (trap emoji + number) is 83% see-through (opacity .17) and 92% on slot hover (.08); the ring's circles are at half their old
@@ -13,7 +13,7 @@ import vis5_2026_10_28 as W
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui9'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui9'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

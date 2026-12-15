@@ -32,7 +32,7 @@ Lessons from the Home v2 set (2026-12-14):
 
 ## 3. Look (every pass)
 ```bash
-python3 tools/ui/squint.py <board files or tools/shot.py pngs> --out /tmp/squint.png   # then Read the png
+python3 tools/ui/squint.py <board files or tools/shot.py pictures> --out /tmp/squint.png   # then Read the png
 ```
 Each screen sits beside a grey, blurred copy. In the blur you must still find the primary action first, then the groups in order. If two things tie, or the eye lands on decoration, fix hierarchy before anything else (size, weight, contrast, space; colour last). It also prints the type sizes in use, steps flatter than 1.2x, text under 12 px and tap targets under 44 x 44 px.
 

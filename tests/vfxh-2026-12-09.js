@@ -39,7 +39,7 @@ ok(/type:'statusFx', kind:'poison'[^\n]*via:'barbs'/.test(E) && /type:'sk2', kin
 { const none = JSON.parse(require('child_process').execSync(`python3 -c "import sys, json; sys.path.insert(0, 'tools/hub'); import skill_anims as s; print(json.dumps([x['k'] for x in s.build('.')['none']]))"`, {cwd: ROOT}).toString());
   ok(!['poisonBarbs', 'pickpocket', 'coffee', 'fieldBreaker', 'broodkeeper'].some(k=> none.includes(k)), 'the hub lists none of the VFXH skills as without a look (' + none.length + ' left: ' + none.join(', ') + ')'); }
 ok(/## 2026-12-09 Package VFXH - /.test(rd('docs/CHANGELOG.md')) && /package VFXH/.test(rd('docs/effects-catalogue.md')) && /tests\/vfxh-2026-12-09\.js/.test(rd('tests/run-all.sh')), 'CHANGELOG, catalogue, run-all.sh');
-ok(['poison-barbs', 'pickpocket', 'coffee', 'field-breaker', 'broodmother'].every(k=> fs.existsSync(path.join(ROOT, 'docs/screens/vfxh', `390-${k}.gif`))), 'one GIF a look in docs/screens/vfxh/');
+ok(['poison-barbs', 'pickpocket', 'coffee', 'field-breaker', 'broodmother'].every(k=> fs.existsSync(path.join(ROOT, 'docs/screens/vfxh', `390-${k}.webp`))), 'one GIF a look in docs/screens/vfxh/');
 
 // ---- 2. the built page
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }

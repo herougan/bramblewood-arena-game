@@ -10,7 +10,7 @@ At 390x844 (phone) and 1366x768:
   2. the same filter bar in the deck editor (Play's Loadout and the Camp), the skirmish deck builder popup and the skirmish gallery:
      it opens, its type filter narrows the pool, its sort flips;
   3. no horizontal scroll, no page errors.
-Screenshots go to docs/screens/tx/ (or outdir). Exit code 1 on any failure.
+Screenshots go to tests/out/screens/tx/ (or outdir). Exit code 1 on any failure.
 """
 import asyncio, os, sys
 from playwright.async_api import async_playwright
@@ -18,7 +18,7 @@ from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 URL = 'file://' + os.path.join(ROOT, 'index.html')
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'docs', 'screens', 'tx')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'tests', 'out', 'screens', 'tx')
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
 INIT = ("if(!sessionStorage.getItem('bw_f_init')){ sessionStorage.setItem('bw_f_init','1');"
         "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_pitch_open_v1','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); localStorage.setItem('bramblewood_arena_faction','otters'); localStorage.setItem('bramblewood_map_revealed_v1','[\"*\"]'); localStorage.setItem('bramblewood_dialogue_flags_v1', JSON.stringify({'lesson:lumber':true}));"

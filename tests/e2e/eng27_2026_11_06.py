@@ -4,7 +4,7 @@
   #11  the Mach / Anti-air miss floats; #22 the Hype and Grant floats; #32 the helmet float and its pip gone;
   #24  what a Plains Terrace bramble says and gives (+3 first unit) where the game shows it.
     python3 tests/e2e/eng27_2026_11_06.py            # shots in tests/out/shots/eng27/
-    python3 tests/e2e/eng27_2026_11_06.py --keep     # also copies them into docs/screens/eng27/
+    python3 tests/e2e/eng27_2026_11_06.py --keep     # also copies them into tests/out/screens/eng27/
 Build first. Exits 1 on a failed check.
 """
 import argparse, asyncio, os, sys, shutil, json
@@ -13,7 +13,7 @@ import vis3_2026_10_26 as V
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots', 'eng27'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'eng27')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'eng27')
 fails = []; shots = []
 def ok(cond, msg):
     print(('  ok  ' if cond else '  FAIL ') + msg, flush=True)

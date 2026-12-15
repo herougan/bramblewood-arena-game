@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Package UI3 (2026-10-29, owner 23:01 S2-S6, S8-S10): browser checks and screenshots at 390 and 1366 (docs/screens/ui3/).
+"""Package UI3 (2026-10-29, owner 23:01 S2-S6, S8-S10): browser checks and screenshots at 390 and 1366 (tests/out/screens/ui3/).
 
-    python3 tests/e2e/ui3_2026_10_29.py                  # checks + shots in docs/screens/ui3/
+    python3 tests/e2e/ui3_2026_10_29.py                  # checks + shots in tests/out/screens/ui3/
     python3 tests/e2e/ui3_2026_10_29.py --widths 1366
 
 S4 the Map cards overlay: a main map shows its list + SPECIAL, a submap only its own + SPECIAL. S6 hover shows the card detail (above the overlay, with the
@@ -14,7 +14,7 @@ import argparse, asyncio, os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import pl2_2026_10_25 as P
 from playwright.async_api import async_playwright
-ROOT = P.ROOT; OUT = os.path.join(ROOT, 'docs', 'screens', 'ui3'); os.makedirs(OUT, exist_ok=True)
+ROOT = P.ROOT; OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui3'); os.makedirs(OUT, exist_ok=True)
 ok = P.ok
 
 async def shot(pg, name, w, clip=None, pad=12):

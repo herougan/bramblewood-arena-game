@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI12 (2026-10-31, owner GG1-GG6, GG8, GG10): browser checks, shots in tests/e2e/shots/ui12/.
+"""Package UI12 (2026-10-31, owner GG1-GG6, GG8, GG10): browser checks, shots in tests/out/e2e-shots/ui12/.
     python3 tests/e2e/ui12_2026_10_31.py [--page index.html] [--width 1366,390] [--only gg4,gg3,...]
 GG2/GG4  front screen: Start / Enter the Grove / the name field / Sign in lock while a sign-in or its cloud load is pending (a "loading your
          save" line), unlock on success or failure; Enter the Grove does nothing while locked; the tutorial waits for the cloud load and, when
@@ -22,7 +22,7 @@ import pl2_2026_10_25 as P
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui12'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui12'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

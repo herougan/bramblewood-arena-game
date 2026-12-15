@@ -13,7 +13,7 @@ underneath. (It's just a new roll)"). On the built index.html, at 1366 x 900 (an
      - the first look at a map shows the whole panel, the next visit the chip; a tap opens the blurb, a second tap folds it.
 2. The quest swap: the board shows the NEW roll in the slot while a copy of the old paper falls; a screenshot mid-fall.
 
-  python3 tests/e2e/econ3_2026_11_03.py              the checks, after screenshots of the review's maps (docs/screens/econ3/after-*)
+  python3 tests/e2e/econ3_2026_11_03.py              the checks, after screenshots of the review's maps (tests/out/screens/econ3/after-*)
   python3 tests/e2e/econ3_2026_11_03.py --before     before screenshots only: full title panels, live rows without ECON3's moves
   python3 tests/e2e/econ3_2026_11_03.py --no-shots   checks only
   python3 tests/e2e/econ3_2026_11_03.py --swap-only  the quest swap only
@@ -23,7 +23,7 @@ import asyncio, base64, functools, http.server, json, os, socketserver, sys, thr
 from playwright.async_api import async_playwright
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
-SHOTS = os.path.join(ROOT, 'docs', 'screens', 'econ3')
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'screens', 'econ3')
 LIVE = json.load(open(os.path.join(ROOT, 'tests', 'fixtures', 'econ3-live-map-layout-2026-11-03.json')))['positions']
 MOVES = json.load(open(os.path.join(ROOT, 'supabase', 'migrations', '20261103_econ3_map_layout.json')))['moves']
 REPORT = json.load(open(os.path.join(ROOT, 'docs', 'balance', 'econ2-maps-report-2026-11-03.json')))['maps']

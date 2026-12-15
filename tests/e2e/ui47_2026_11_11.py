@@ -2,11 +2,11 @@
 """UI47 (2026-11-11, owner 00:06 / 00:16) browser check, with the owner's real picks for Maps 0-12 loaded (docs/design/map-picks-owner-2026-11-11.json) in dark mode at 1900 and 390 px.
 Checks: Map 0 carries the tutorial cards (pill "Tutorial"); Carried = only Yes on an earlier main map + tutorial, pills name where; a Yes on a NEW! card stays NEW!; baby cards are
 not counted; Skills on these cards = the Yes cards; Add card (search, keyboard, 390 px); Skirmish rewards use the full card; Suggested / Added by Claude / x N chip.
-    python3 tests/e2e/ui47_2026_11_11.py        (build first; needs Playwright)  Screenshots: docs/screens/ui47/"""
+    python3 tests/e2e/ui47_2026_11_11.py        (build first; needs Playwright)  Screenshots: tests/out/screens/ui47/"""
 import asyncio, os, sys, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui47'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui47'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")

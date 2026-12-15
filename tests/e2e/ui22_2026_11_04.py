@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI22 (2026-11-04): browser checks on the built index.html, shots in docs/screens/UI22/.
+"""Package UI22 (2026-11-04): browser checks on the built index.html, shots in tests/out/screens/UI22/.
     python3 tests/e2e/ui22_2026_11_04.py [--widths 1366,390]
   1 the Map cards window has a "Skirmish rewards" section: a caption per fight (code + name), card tiles with a role under each
   2 a map with a Claude pick not on its lists has a "Recommended by Claude" section, each tile with a "Claude New" pill
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vis3_2026_10_26 as V
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'docs', 'screens', 'UI22'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'screens', 'UI22'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

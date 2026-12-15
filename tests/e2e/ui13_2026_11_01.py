@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI13 (2026-11-01, owner HH1, HH3, HH4, HH7): browser checks, shots in tests/e2e/shots/ui13/.
+"""Package UI13 (2026-11-01, owner HH1, HH3, HH4, HH7): browser checks, shots in tests/out/e2e-shots/ui13/.
     python3 tests/e2e/ui13_2026_11_01.py [--page index.html] [--width 1366,390] [--only hh7,hh1,hh3,hh4]
 HH7  Map cards gallery: an "Unlikely" pill on the flagged chosen tiles (its tooltip = flagWhy) and a second count with the Unlikely cards left out.
 HH1  Baby cards: a Baby pill instead of Unique / Carried, out of the X/N, Y/M numbers; a "Baby cards" panel with the egg cards the map's fights drop;
@@ -13,7 +13,7 @@ import vis5_2026_10_28 as W
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui13'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui13'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

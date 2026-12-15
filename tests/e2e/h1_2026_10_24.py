@@ -2,7 +2,7 @@
 """Package H1 (2026-10-24, owner decision H1: Materia gem sockets on Unique and rarer cards, one per copy, costs to set and to take out):
 browser checks and screenshots at 390 and 1366.
 
-    python3 tests/e2e/h1_2026_10_24.py            # checks + shots in tests/out/shots/h1-*.png (copies in docs/screens/H1/ with --keep)
+    python3 tests/e2e/h1_2026_10_24.py            # checks + shots in tests/out/shots/h1-*.png (copies in tests/out/screens/H1/ with --keep)
     python3 tests/e2e/h1_2026_10_24.py --widths 1366
 
 Covers: the Forge's 💎 Socket tab lists only cards with a socket; an empty socket on the anvil (the hollow slot on the card); setting a gem
@@ -14,7 +14,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'H1')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'H1')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_pitch_open_v1','1'); localStorage.setItem('bramblewood_arena_faction','otters'); localStorage.setItem('bramblewood_map_revealed_v1','[\"*\"]');"

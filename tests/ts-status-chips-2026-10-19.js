@@ -4,7 +4,7 @@
 // are a strip of small round chips (icon + number) straddling the card's TOP edge, as the skill strip straddles the bottom edge, at
 // every card size. The chips never cover the Attack or Health numbers, stay inside the card's width, and past what fits the strip
 // condenses into a "+N" chip. Browser check at 390x844 (a raid's small cards and a normal fight) and 1366x768, with a unit holding
-// Poison 3, Frozen, Sleep 2 and Bleed 1. TS_SHOTS=before|after saves the screenshots to docs/screens/ts/ (before: no assertions).
+// Poison 3, Frozen, Sleep 2 and Bleed 1. TS_SHOTS=before|after saves the screenshots to tests/out/screens/ts/ (before: no assertions).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -20,7 +20,7 @@ async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ console.log('  (browser part skipped: no playwright)'); return; }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
-  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'docs', 'screens', 'ts');
+  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'tests', 'out', 'screens', 'ts');
   if(SHOTS) fs.mkdirSync(OUT, {recursive:true});
   // 2026-12-03 (TESTFIX24): the units are put by slot number, which needs a slot mode; the Arena's day ruleset can be a gravity mode (Collapse, as on 12-03), so the test fixes Standard
   const INIT = "localStorage.setItem('bramblewood_arena_ruleset','standard'); localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";

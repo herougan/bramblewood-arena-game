@@ -2,7 +2,7 @@
 """Package RES3 (2026-10-26, rewards and results): browser checks and screenshots at 390 and 1366.
 
     python3 tests/e2e/res3_2026_10_26.py                       # checks + shots in tests/out/shots/res3-*.png
-    python3 tests/e2e/res3_2026_10_26.py --widths 1366 --keep  # --keep copies the shots to docs/screens/RES3/ (as .jpg)
+    python3 tests/e2e/res3_2026_10_26.py --widths 1366 --keep  # --keep copies the shots to tests/out/screens/RES3/ (as .jpg)
 
 Covers: the results' cards grouped and the seen cards in their column, egg / baby cards, the new-map banner, the ribbon (R1-R3, R5, R7, G16),
 first-clear greying (G6), the field pills' tooltip and New! (G5), the deck editor (G12), the desktop window fit at 1440x780 (G10), the x10 table
@@ -14,7 +14,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'RES3')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'RES3')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "window.addEventListener('load', ()=>{ try{ skipTriggerLesson(); saveTutorial2Done(); saveTutorialDone(); window.deckSizeOkOrWarn = ()=> true; saveEnergyState({current:200, lastRegenAt:Date.now()});"

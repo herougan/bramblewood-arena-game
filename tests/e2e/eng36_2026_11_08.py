@@ -1,12 +1,12 @@
 """ENG36 (2026-11-08) browser check at 1366: the card editor's Resistance / Weakness / Immune boxes have a "+ Statuses" picker (adding one makes a
 "Venom (status)" pill that a Save keeps as 'status:venom'); a Thanatosis unit playing dead is greyed and swings pass to its bramble; as it gets
-up it floats up (the eng36-floatup class), not under reduced motion; Constrict's log line. Screens in docs/screens/eng36/.
-    python3 tests/e2e/eng36_2026_11_08.py      (build first; writes docs/screens/eng36/*.png; needs Playwright)"""
+up it floats up (the eng36-floatup class), not under reduced motion; Constrict's log line. Screens in tests/out/screens/eng36/.
+    python3 tests/e2e/eng36_2026_11_08.py      (build first; writes tests/out/screens/eng36/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'eng36'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'eng36'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

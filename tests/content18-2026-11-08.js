@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Package CONTENT18 (2026-11-08, owner 10:52 rows 8, 12, 14; 09:27 row 7). The browser run is tests/e2e/content18_2026_11_08.py
-// (screens docs/screens/content18/).
+// (screens tests/out/screens/content18/).
 //   1. shooters: one ranged card per element the engine has rules for (canonical/skill-delivery.json ranged), on no map list, existing unused
 //      cards first, the new ones simple common names, every one inside the budget at its suggested map;
 //   2. star path cards: one card mark per Wildpaths trail (r8 / t8 / b8), Epic or rarer, source {kind:'starpath'}, obtainable only there

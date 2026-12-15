@@ -6,7 +6,7 @@
 //      stands side by side; the Tutorial II flag follows the account (PROGRESS_KEYS) and is restored from progress (healTutorial2Flag);
 //   3. T-1 and T-2 show their first-clear cards (tutorialRewardIds / tutorialRewards2) with no rank emblem.
 // The flow itself (fresh account, Admin Mode on and off, 390 and 1366, T-1 → T-2 → the Outskirts → the Tutorial submap) was played
-// headlessly; screenshots in docs/screens/TU/. (Labels as of 2026-10-23, TU2: the tutorials read T-1 / T-2.)
+// headlessly; screenshots in tests/out/screens/TU/. (Labels as of 2026-10-23, TU2: the tutorials read T-1 / T-2.)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

@@ -6,7 +6,7 @@
 //   3 Species is a dropdown (a second one makes a hybrid; an existing value stays); the skills dropdown shows each skill's emoji
 //   4 Storm's two numbers (Attack / Health, default 2 / 0) are fields, saved as stormGrant, and the engine reads the card's numbers (default if none)
 // Static checks always run; the browser part (Playwright, Chromium) runs when index.html and Chromium are there, at 1366 and 390,
-// shots in tests/out/edit1/ (a few kept in docs/screens/EDIT1/). Nothing leaves the page. Build first (python3 assemble_arena.py).
+// shots in tests/out/edit1/ (a few kept in tests/out/screens/EDIT1/). Nothing leaves the page. Build first (python3 assemble_arena.py).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

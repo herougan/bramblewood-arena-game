@@ -10,7 +10,7 @@
 //      the tile's stat glyphs no longer blow up to 32px (the reward icon rule leaked into the tile)
 //   3. "Honeybrew" is nowhere in the code or on either screen; the new text is a TX key in all 12 packs
 // Static checks always run; the browser part (Playwright, Chromium at /opt/pw-browsers) runs when index.html and Chromium are there,
-// at 390 and 1366 wide, with screenshots in docs/screens/rw3/. Network requests are blocked (nothing reaches the live database).
+// at 390 and 1366 wide, with screenshots in tests/out/screens/rw3/. Network requests are blocked (nothing reaches the live database).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -78,7 +78,7 @@ async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ console.log('  (browser part skipped: no playwright)'); return; }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
-  const SHOTS = path.join(ROOT, 'docs', 'screens', 'rw3'); fs.mkdirSync(SHOTS, {recursive: true});
+  const SHOTS = path.join(ROOT, 'tests', 'out', 'screens', 'rw3'); fs.mkdirSync(SHOTS, {recursive: true});
   const URL = 'file://' + path.join(ROOT, 'index.html');
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_res3_level_track_v1', JSON.stringify({granted: 999}));"; // 2026-11-04 (TESTFIX1): the test player has had RES3's level-reward packs (its pack opener sat over the claim button), as QA1 did for the e2e flows
   const b = await pw.chromium.launch({executablePath: EXE});

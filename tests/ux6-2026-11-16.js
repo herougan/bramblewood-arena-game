@@ -4,7 +4,7 @@
 // Static: battleNotice / battleToast exist, the pitch callout and the in-match toasts go through them, the old banner CSS is gone.
 // Browser (390x844 and 1366x768, dark): the lane sits on your Bramble's HP ribbon, poking past both its edges, under every unit and the fight's buttons and above the hand;
 // pitch, night falling and a warning land in it; a same-key notice replaces the one showing, a different one waits its turn; a meta toast still uses #toastHost;
-// the lane is gone when the fight ends. UX6_SHOTS=<name> saves docs/screens/ux6/<name>-<kind>-<width>.png.
+// the lane is gone when the fight ends. UX6_SHOTS=<name> saves tests/out/screens/ux6/<name>-<kind>-<width>.png.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -24,7 +24,7 @@ async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ console.log('  (browser part skipped: no playwright)'); return; }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
-  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'docs', 'screens', 'ux6');
+  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'tests', 'out', 'screens', 'ux6');
   if(SHOTS) fs.mkdirSync(OUT, {recursive:true});
   // 2026-12-03 (TESTFIX24): the units are put by slot number, which needs a slot mode; the Arena's day ruleset can be a gravity mode (Collapse, as on 12-03), so the test fixes Standard
   const INIT = "localStorage.setItem('bramblewood_arena_ruleset','standard'); localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";

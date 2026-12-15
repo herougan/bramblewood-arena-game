@@ -1,6 +1,6 @@
 # NPS1 persona panel (2026-12-09)
 
-**A simulated panel: a screening tool, not real NPS.** Ten written personas rate each player-facing feature 0-10 from a short neutral description (`docs/nps/panel-2026-12-09.json`, `features[].spec`) and what the screens show (`docs/screens/uxf/combat-tip-390.png`, `docs/screens/chest2/c2-done-390.png`, `docs/screens/nav3/A-map-390.jpg`, `docs/screens/nav3/A-fight-1440.jpg`). The closed playtest replaces it (aipipe1 "Feature NPS" item 4). Package NPS1; plan `docs/design/aipipe1-2026-12-09.md`; result `docs/design/nps1-2026-12-09.md`.
+**A simulated panel: a screening tool, not real NPS.** Ten written personas rate each player-facing feature 0-10 from a short neutral description (`docs/nps/panel-2026-12-09.json`, `features[].spec`) and what the screens show (`docs/screens/uxf/combat-tip-390.webp`, `docs/screens/chest2/c2-done-390.webp`, `docs/screens/nav3/A-map-390.webp`, `docs/screens/nav3/A-fight-1440.webp`). The closed playtest replaces it (aipipe1 "Feature NPS" item 4). Package NPS1; plan `docs/design/aipipe1-2026-12-09.md`; result `docs/design/nps1-2026-12-09.md`.
 
 ## The personas
 

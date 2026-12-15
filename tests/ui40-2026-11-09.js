@@ -3,7 +3,7 @@
 // "Thematic Recommendation" and "Keyword of the map" -> "Cards on this map that have it" draw UI39's full card (ui39PlainTileHTML) in a wrapping rv1-row, not chips.
 // 1 Thematic: full card, Claude New / New card pill in the card's pill row, the 🏹 inside the tile (kept by an edit's redraw), theme headings and counts kept;
 // 2 Keyword: full cards in the chips' old order, count kept; 3 ui39PlainTileHTML takes the extras and still redraws as kind ui39; 4 CSS injected;
-// 5 the build is current. Browser: tests/e2e/ui40_2026_11_09.py (docs/screens/ui40/).
+// 5 the build is current. Browser: tests/e2e/ui40_2026_11_09.py (tests/out/screens/ui40/).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

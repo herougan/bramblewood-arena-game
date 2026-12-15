@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package DF3 (2026-10-24, the selfish boons): a challenge skirmish in the built game at 390 and 1366, screenshots in docs/screens/DF3/.
+"""Package DF3 (2026-10-24, the selfish boons): a challenge skirmish in the built game at 390 and 1366, screenshots in tests/out/screens/DF3/.
 Checks: the fight panel shows the Challenge pill and the boon's red pill with its count; in the fight the boon's Environment card is
 red-framed, its ribbon says Theirs and its line the count ("On: 16 of 16 enemy cards share the theme"); its hover text says what it does;
 when the boon helps an enemy unit (a blind Cave unit in the Darkness hitting for double), the card shines (is-firing), the unit glows and
@@ -8,7 +8,7 @@ the log says "Blind Fury helps the enemy"; a normal skirmish of the same map has
 import asyncio, os, re, sys, functools, http.server, socketserver, threading
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'DF3'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'DF3'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("if(!localStorage.getItem('df3_boot')){ localStorage.setItem('df3_boot','1'); localStorage.setItem('bramblewood_arena_tutorial_done','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield','castle-passive','pl-need','pl-do','pl-after'])); }"

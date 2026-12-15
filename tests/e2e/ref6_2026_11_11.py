@@ -2,11 +2,11 @@
 """REF6 (2026-11-11, owner 00:16: "Make sure the win rates for reference decks are labelled in the skirmish for admins") browser check at 1366 and 390 px.
 Checks: on a road fight's panel, Admin sees "Ref 100: x% (p10 a – p90 b) · Map ref y% · Ref-2 z%" with the measure in its tooltip, inside the panel's width (no
 overflow at 390); with Admin off the label is gone; a fight with no measure (Map 21) has none. No page errors.
-    python3 tests/e2e/ref6_2026_11_11.py        (build first; needs Playwright)  Screenshots: docs/screens/ref6/"""
+    python3 tests/e2e/ref6_2026_11_11.py        (build first; needs Playwright)  Screenshots: tests/out/screens/ref6/"""
 import asyncio, os, sys, math, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ref6'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ref6'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")

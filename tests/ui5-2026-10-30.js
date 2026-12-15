@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package UI5 (2026-10-30; owner 21:35 W5, 21:53 W12). Static and function-level checks; the browser run is tests/e2e/ui5_2026_10_30.py (shots in docs/screens/ui5/).
+// Package UI5 (2026-10-30; owner 21:35 W5, 21:53 W12). Static and function-level checks; the browser run is tests/e2e/ui5_2026_10_30.py (shots in tests/out/screens/ui5/).
 //   W5  Tide / Swimmer chips: left out of a fight on a map that can never have Tide (hand and board); a hand card's chip is lit / out with the Tide and
 //       fades red (out) or green (in) when that changes; board cards keep their lit / unlit chip; no flash on reduced motion / Effects Low.
 //   W12 Blind / Purblind: the closing eye plays once and is gone, the tile is darkened ~7% (5-10%), the chip symbol is the spectacles.

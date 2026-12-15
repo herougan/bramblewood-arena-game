@@ -7,7 +7,7 @@
   V5 boss nodes and the boss opener (skull frame, dark, bigger, a sting); elites a smaller mark.
   G8 every context pip's glyph centred in its pill.
 
-    python3 tests/e2e/vis3_2026_10_26.py              # checks + shots in tests/out/shots/vis3-*.png (a few kept in docs/screens/VIS3/)
+    python3 tests/e2e/vis3_2026_10_26.py              # checks + shots in tests/out/shots/vis3-*.png (a few kept in tests/out/screens/VIS3/)
     python3 tests/e2e/vis3_2026_10_26.py --widths 1366
 
 Build first. Every fight calls skipTriggerLesson() and the test player has had its level-track rewards. Exits 1 on a failed check.
@@ -16,7 +16,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'VIS3')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'VIS3')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
@@ -195,5 +195,5 @@ async def main(a):
     sys.exit(1 if fails else 0)
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--widths', default='390,1366'); ap.add_argument('--keep', action='store_true', help='copy the main shots into docs/screens/VIS3/')
+    ap = argparse.ArgumentParser(); ap.add_argument('--widths', default='390,1366'); ap.add_argument('--keep', action='store_true', help='copy the main shots into tests/out/screens/VIS3/')
     asyncio.run(main(ap.parse_args()))

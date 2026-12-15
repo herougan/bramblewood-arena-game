@@ -11,7 +11,7 @@
 //   11. "Filter in codex for Spells (unused), Equipment (unused), creature units, structure units, Brambles." — the card-type chips
 //   + TX keys for every new text, in all 12 packs
 // The pure parts are evaluated from arena_app.js (CODEX_UX and FORGE_UX blocks) with stubs; with Playwright and a built index.html,
-// the browser part plays it at 390x844 (touch) and 1366x768. UX_SHOTS=1 saves the screenshots to docs/screens/ux/.
+// the browser part plays it at 390x844 (touch) and 1366x768. UX_SHOTS=1 saves the screenshots to tests/out/screens/ux/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -174,7 +174,7 @@ async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ console.log('  (browser part skipped: no playwright)'); return; }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
-  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'docs', 'screens', 'ux');
+  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'tests', 'out', 'screens', 'ux');
   if(SHOTS) fs.mkdirSync(OUT, {recursive:true});
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
   const QUIET = '[class^="coach-"], .coach-tip, .coach-pointer, .coach-spotlight, .coach-shield, .dlg-overlay, .dialogue-overlay, .toast{display:none !important;}';

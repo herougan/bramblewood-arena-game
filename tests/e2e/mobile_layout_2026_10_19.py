@@ -2,7 +2,7 @@
 """Mobile battle layout (package MB2, 2026-10-19) — real game page in headless Chromium.
 
     python3 tests/e2e/mobile_layout_2026_10_19.py            # about 1.5 minutes
-    MB2_SHOTS=docs/screens/mb2 python3 tests/e2e/mobile_layout_2026_10_19.py   # also saves screenshots
+    MB2_SHOTS=tests/out/screens/mb2 python3 tests/e2e/mobile_layout_2026_10_19.py   # also saves screenshots
 
 Owner on an iPhone (2026-10-19 10:55): the raid board was tiny in a big empty field, the normal board sat high, the hand was
 smaller than the field's cards and cut off behind Safari's toolbar, and touch-and-hold didn't open a card's details.

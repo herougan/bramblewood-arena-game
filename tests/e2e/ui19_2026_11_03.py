@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI19 (2026-11-03/04): browser checks on the built index.html, shots in tests/e2e/shots/ui19/.
+"""Package UI19 (2026-11-03/04): browser checks on the built index.html, shots in tests/out/e2e-shots/ui19/.
     python3 tests/e2e/ui19_2026_11_03.py [--widths 1366,390]
   1 Swarm N is a number field in the Card editor and Save writes effects.swarmN (the field the engine reads with a type list or plain Swarm)
   2 the compact editor: Locked / Hidden / Quest / Event / Dev / Special on one row; Cost, Pitch, Reward on one row (Pitch has Lumber, Stone, Metal);
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vis3_2026_10_26 as V
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui19'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui19'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

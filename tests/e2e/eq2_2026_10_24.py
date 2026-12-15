@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package EQ2 (2026-10-24): browser checks and screenshots at 390 and 1366, saved in docs/screens/EQ2/.
+"""Package EQ2 (2026-10-24): browser checks and screenshots at 390 and 1366, saved in tests/out/screens/EQ2/.
 
     python3 tests/e2e/eq2_2026_10_24.py            # checks + shots
     python3 tests/e2e/eq2_2026_10_24.py --widths 1366
@@ -12,7 +12,7 @@ Strike in a raid, intercepted by a Barnacle Bulwark behind the target. Build fir
 import argparse, asyncio, http.server, socketserver, threading, functools, os, sys
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'EQ2'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'EQ2'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")

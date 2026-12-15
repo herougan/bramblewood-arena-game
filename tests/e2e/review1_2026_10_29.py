@@ -2,13 +2,13 @@
 """Package REVIEW1 (2026-10-29), reworked by REVIEW2 (owner 19:14: panels, pills, large cards, Copy tooltip, X/N Y/M line): browser checks and screenshots of the skirmish panel's admin buttons (the 🃏 Map cards button after "Mark cleared")
 and of the Map cards overlay with Chosen / Cut cards / Maybe, at 1366 and 390. Fake review entries are set inside the page only (MAP_REVIEW.maps),
 never in canonical/map-review.json.
-    python3 tests/e2e/review1_2026_10_29.py [--widths 1366 390] [--keep]    # shots in tests/out/shots/rv2-*.png; --keep copies them to docs/screens/review2/
+    python3 tests/e2e/review1_2026_10_29.py [--widths 1366 390] [--keep]    # shots in tests/out/shots/rv2-*.png; --keep copies them to tests/out/screens/review2/
 Build first. Exits 1 on a failed check."""
 import re, argparse, asyncio, http.server, socketserver, threading, functools, os, sys, shutil
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'review2')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'review2')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "localStorage.setItem('bramblewood_arena_adminmode','1');"

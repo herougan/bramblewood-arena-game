@@ -42,7 +42,7 @@ python3 assemble_arena.py && mv bramblewood-arena.html index.html          # abo
 node tests/run.js --smoke
 grep -lE "renderForge|ui.fg-" tests/*.js tests/e2e/*.py                    # the area's tests
 node tests/run.js --only '<names>'
-python3 tools/shot.py --screen forge                                      # 390 and 1366 PNGs in tests/out/shots/
+python3 tools/shot.py --screen forge                                      # 390 and 1366 WebP pictures in tests/out/shots/
 python3 tools/shot.py --js "switchTab('play'); startConquestMatch('m1','0-2')" --wait 2500 --name fight
 python3 tools/shot.py --tab achievements --widths 390                     # while iterating
 python3 tools/text/keyify.py && python3 tools/text/export_texts.py        # after text edits; then check git diff bramblewood-texts.js

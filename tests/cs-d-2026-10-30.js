@@ -11,7 +11,7 @@
 //   4. THE GUARD (step 7): no CSS rule gives a .card-tile a pixel width outside the size tokens, except the ALLOW list below (screens no step
 //      has moved yet, and height caps). A new `width:96px` on any `... .card-tile` fails here; an ALLOW entry that is gone must leave the list.
 // Browser checks: tests/e2e/cs_d_2026_10_30.py (sizes at 390 / 768 / 1024 / 1366x768 / 1366x860 / 1920, the raid's top row, hold-to-peek).
-// Shots: docs/screens/cs-d/.
+// Shots: tests/out/screens/cs-d/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

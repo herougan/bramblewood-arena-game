@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 2026-12-07 (package VFXD, owner 08:26 "beef up the sfx, vfx"; proposals docs/design/vfx-proposals-2026-12-06.json prop-16 to 18, 20 to 23): creature idles, three skill looks,
-// and the text pops' shared lanes (coordinator: a chain pill, a status word and two numbers sat on one card in docs/screens/vfxc/390-text-pops.png).
+// and the text pops' shared lanes (coordinator: a chain pill, a status word and two numbers sat on one card in docs/screens/vfxc/390-text-pops.webp).
 //   1. files: the VFXD block and its CSS block (right after VFXC's), no filter / blend mode / loop / layout read in the idles, the hooks, the Lab entries and lifted names,
 //      the catalogue, the proposals (prop-28 stays proposed), CHANGELOG, run-all.sh
 //   2. the built page at 390 px: the idle families come from the card data; each idle draws inside the art box (under the stat numbers) and leaves nothing; Medium no more than

@@ -3,12 +3,12 @@
 "Thematic Recommendation" (side maps) and "Keyword of the map" -> "Cards on this map that have it" draw full cards (art, name, stats, skills, power badge, edit)
 in a wrapping grid, no chips. Counts, theme-group headings, the Claude New / New card pills (under the card) and the ranged mark (on the card) are kept.
 No sideways scroll at 390. Every map's window; screenshots of a main map and a side map at 1366 and 390.
-    python3 tests/e2e/ui40_2026_11_09.py      (build first; writes docs/screens/ui40/*.png; needs Playwright)"""
+    python3 tests/e2e/ui40_2026_11_09.py      (build first; writes tests/out/screens/ui40/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui40'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui40'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

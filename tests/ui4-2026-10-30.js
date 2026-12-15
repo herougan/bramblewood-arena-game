@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package UI4 (2026-10-30; owner 10:34 V2, V3). Static checks; the browser run is tests/e2e/ui4_2026_10_30.py (shots in docs/screens/ui4/).
+// Package UI4 (2026-10-30; owner 10:34 V2, V3). Static checks; the browser run is tests/e2e/ui4_2026_10_30.py (shots in tests/out/screens/ui4/).
 //   V2 a hit on a shielded bramble draws no lightning-like dome: FX.C.castleShield is replaced (ui4PatchCastleShieldFx) by a plain ring + Shield-number pop
 //   V3 the end sign no longer shatters the tokens (they shattered at a random moment of the end beat and came back with the results screen)
 'use strict';

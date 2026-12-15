@@ -2,12 +2,12 @@
 """UI37 (2026-11-08, owner 17:22 #1-#4; updated by UI39 2026-11-09: one combined view of full cards, no switch) browser check: the admin Map cards window's Prospects view. NEW! first then Carried, compact chips with the hover card,
 Yes / No pill toggles, the NEW! / Carried counters against the THEME6-1 targets (editable), flags kept across a reload, a flag on an EARLIER map moving a card
 between NEW! and Carried on a LATER map, Export picks (JSON / CSV), no switch on a submap's window. Both widths.
-    python3 tests/e2e/ui37_2026_11_08.py      (build first; writes docs/screens/ui37/*.png; needs Playwright)"""
+    python3 tests/e2e/ui37_2026_11_08.py      (build first; writes tests/out/screens/ui37/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui37'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui37'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

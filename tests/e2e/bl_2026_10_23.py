@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package BL (2026-10-23): browser checks and screenshots at 390 and 1366, saved in docs/screens/BL/.
+"""Package BL (2026-10-23): browser checks and screenshots at 390 and 1366, saved in tests/out/screens/BL/.
 
     python3 tests/e2e/bl_2026_10_23.py            # checks + shots
     python3 tests/e2e/bl_2026_10_23.py --widths 1366
@@ -12,7 +12,7 @@ card details. Build first. Exits 1 on a failed check.
 import argparse, asyncio, http.server, socketserver, threading, functools, os, sys
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'BL'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'BL'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Package ENG21 (2026-11-03, owner 20:28) in the real game page, headless Chromium, at 390 and 1366 wide.
 
-    python3 tests/e2e/eng21_2026_11_03.py [--widths 390,1366] [--keep]   # about a minute; sheets in tests/out/shots, --keep: docs/screens/eng21/
+    python3 tests/e2e/eng21_2026_11_03.py [--widths 390,1366] [--keep]   # about a minute; sheets in tests/out/shots, --keep: tests/out/screens/eng21/
 
 An Otter Flag-Bearer (Inspiring 1) between two Otter Kits. The replay plays an 'inspired' event on the left Kit (1 token, +2) in slow motion:
 a sheet of frames of the inspiration beat on its Attack number; the Kit's 📯1 pip shows and its Attack reads +2. Then an 'inspiredSpent':
@@ -12,7 +12,7 @@ import argparse, asyncio, importlib.util, os, sys, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('pl2e2e', os.path.join(HERE, 'pl2_2026_10_25.py')); P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
 from playwright.async_api import async_playwright
-KEEP = os.path.join(P.ROOT, 'docs', 'screens', 'eng21')
+KEEP = os.path.join(P.ROOT, 'tests', 'out', 'screens', 'eng21')
 E = P.E
 import re
 # pl2's BOARD carries a Python-style '# 2026-10-26 ...' note inside its JS (a syntax error in the page): cut it here

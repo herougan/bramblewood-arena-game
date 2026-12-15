@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-11-09 (package UI41, owner 21:36): Map cards window: 7 cards per row on a wide window, no faction cards as prospects (unless flagged Yes), dark-mode number
 // boxes, Yes / No carry the Keep / Cut emojis (old Cut / Keep, its X/N count and the Carried / Unique pill hidden), the family cap also for Claude's picks / Maybe.
-// Browser: tests/e2e/ui41_2026_11_09.py (docs/screens/ui41/).
+// Browser: tests/e2e/ui41_2026_11_09.py (tests/out/screens/ui41/).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

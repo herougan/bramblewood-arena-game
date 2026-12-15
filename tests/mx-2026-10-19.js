@@ -10,7 +10,7 @@
 //      is offered only for a deck card the new card is clearly better than (swapClearlyBetter: the budget score 2A+H+S x the half-miss
 //      multiplier, the same cost bracket or cheaper, no more Wait); weaker or equal: never; nothing weaker in the deck: no window.
 // With Playwright and a built index.html, the browser part checks the raid Shield (raid screen, VS card, the board's 🔷) and the key
-// badge at 0, at 390x844 and 1366x768. MX_SHOTS=1 saves the screenshots to docs/screens/mx/.
+// badge at 0, at 390x844 and 1366x768. MX_SHOTS=1 saves the screenshots to tests/out/screens/mx/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -153,7 +153,7 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/home/claude/.npm-global/lib/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
-  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'docs', 'screens', 'mx');
+  const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'tests', 'out', 'screens', 'mx');
   if(SHOTS) fs.mkdirSync(OUT, {recursive: true});
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
   const QUIET = '[class^="coach-"], .coach-tip, .coach-pointer, .coach-spotlight, .coach-shield, .dlg-overlay, .dialogue-overlay, .toast{display:none !important;}';

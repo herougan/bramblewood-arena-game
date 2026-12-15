@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """UI32 (2026-11-07) browser check at 1366: the battle log's field lines (one line, no raw "en20Dry."), a Venomous hit that does no damage floats the Venom
 it added, the Venom tooltip and the hover's counters list, the Power badge's "edited since rated" marker, and the Map cards window redrawing a saved card's tile.
-    python3 tests/e2e/ui32_2026_11_07.py      (build first; writes docs/screens/ui32/*.png; needs Playwright)"""
+    python3 tests/e2e/ui32_2026_11_07.py      (build first; writes tests/out/screens/ui32/*.png; needs Playwright)"""
 import asyncio, os, sys, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui32'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui32'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

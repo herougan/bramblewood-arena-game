@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """ENG25 (2026-11-05) browser check, at 390 and 1366: a Timbered unit's 🪵 chip on the card face is dim with 2 Lumber and lit gold with 3+
 (the engine's en5On), and the separate gold state badge is gone; a Tide 2 unit's 🌊 chip shows its 2; the Immortal / Hydra chips show.
-    python3 tests/e2e/eng25_2026_11_05.py      (build first; writes docs/screens/eng25/*.png; needs Playwright)"""
+    python3 tests/e2e/eng25_2026_11_05.py      (build first; writes tests/out/screens/eng25/*.png; needs Playwright)"""
 import asyncio, os, sys, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'eng25'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'eng25'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

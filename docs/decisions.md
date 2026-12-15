@@ -6533,7 +6533,7 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
 - **Outcome:** Claude, 2026-10-26 23:33 (owner: "Fill in the decisions to your best extent unless im absolutely needed to fill in ... For card rewards, we can change post-facto. We don't have to assign the cards to packs rn."): Wait: no road check / retune now (EN8-10 "No action yet").
 
 **VIS3-1. Tokens on the board: is the dashed, perforated edge enough?** · Decide · UI · asked 2026-10-26
-- V2 (your #15): a Bloom copy and an Undead unit back as a token now wear the token look every token has on the board (the dashed edge and the perforated rim, docs/screens/VIS3/vis3-board-trap-token-shield-1366.png). In the hand and the Codex a token also has a tinted background, but on the board it does not (the art fills the card). If you want them easier to tell apart, the board's tokens could get a pale wash over the art or a small TOKEN ribbon.
+- V2 (your #15): a Bloom copy and an Undead unit back as a token now wear the token look every token has on the board (the dashed edge and the perforated rim, docs/screens/VIS3/vis3-board-trap-token-shield-1366.webp). In the hand and the Codex a token also has a tinted background, but on the board it does not (the art fills the card). If you want them easier to tell apart, the board's tokens could get a pale wash over the art or a small TOKEN ribbon.
   - Keep the board's token look as it is
   - A pale wash over a token's art
   - A small TOKEN ribbon

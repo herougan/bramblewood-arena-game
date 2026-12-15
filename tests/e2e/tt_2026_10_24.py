@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Package TT (2026-10-24, owner 13:16 #4 "A tutorial for triggers."): plays the Triggers lesson in the built game at 390 and 1366 and keeps
-screenshots in docs/screens/TT/. Checks: the lesson appears the first time a card with a trigger is on the field (an enemy one) with its
+screenshots in tests/out/screens/TT/. Checks: the lesson appears the first time a card with a trigger is on the field (an enemy one) with its
 spotlight on the trigger chip; Next leads to step 2 (the list of moments); Skip ends it and the two passive trigger tips; it never
 comes back (same fight, then a reload and a new fight); it is also found for a trigger card in the hand; it holds no map tile back (MAP-3);
 the Skill Codex button plays it again.
@@ -8,7 +8,7 @@ the Skill Codex button plays it again.
 import asyncio, os, sys, functools, http.server, socketserver, threading
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'TT'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'TT'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 SKIP = ("if(!localStorage.getItem('tt_boot')){ localStorage.setItem('tt_boot','1'); localStorage.setItem('bramblewood_arena_tutorial_done','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield','castle-passive','pl-need','pl-do','pl-after'])); }"

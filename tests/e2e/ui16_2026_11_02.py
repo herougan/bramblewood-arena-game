@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI16 (2026-11-02, owner 11-02 22:15 notes 9, 10, 1): browser checks, shots in tests/e2e/shots/ui16/.
+"""Package UI16 (2026-11-02, owner 11-02 22:15 notes 9, 10, 1): browser checks, shots in tests/out/e2e-shots/ui16/.
     python3 tests/e2e/ui16_2026_11_02.py [--page index.html] [--width 1366,390] [--only n9,n10,n1]
 n9   the versus opener's rival card: the map name above the code, the leader's and the bramble's art feathered at the edges, the fight's name,
      the BR box and the quote; no facts line (people, castle Health and Armour, the leader line, the CPU). With no leader and no bramble art it
@@ -16,7 +16,7 @@ import vis5_2026_10_28 as W
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui16'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui16'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

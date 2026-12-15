@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Package FLAIR1 (2026-10-28, owner 23:06): the Dragon Lair's final-boss flair, in the browser at 390 and 1366.
-    python3 tests/e2e/flair1_2026_10_28.py [--keep]     # --keep copies the shots to docs/screens/flair1/
+    python3 tests/e2e/flair1_2026_10_28.py [--keep]     # --keep copies the shots to tests/out/screens/flair1/
 Map 20 entrance, the lair's last node, the opener banner (skippable), the title card, the battle's ember vignette (under the cards), the victory
 banner; a normal boss gets none of it; reduced motion stills the animations. Build first. Exits 1 on a failed check."""
 import argparse, asyncio, http.server, socketserver, threading, functools, os, sys, shutil
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'flair1')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'flair1')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "window.addEventListener('load', ()=>{ try{ skipTriggerLesson(); saveTutorial2Done(); saveTutorialDone(); window.deckSizeOkOrWarn = ()=> true; saveEnergyState({current:200, lastRegenAt:Date.now()});"

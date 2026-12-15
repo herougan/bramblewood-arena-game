@@ -5,7 +5,7 @@
 // Covers, on the real arena_app.js code: in a T-1 / T-2 fight (matchState.mode 'tutorial') every skill but Flying reads "?" (maskHiddenSkills,
 // skillHiddenNow, the battle log's tut12LogMask), the same card in a Map 0 fight shows its skills, Admin Mode is unaffected; Bee Knight's
 // Swarm arrives at Level 1 (canonical/cards.json levelSkills), so its T-1 / T-2 Level 0 copy (tutorialLevel0Def) has Flying only and Level 1
-// has both; both stay within bramblewood-budget.js at Level 0 and Level 1. The browser side: docs/screens/skl0/ (a T-1 fight at 390 and 1366).
+// has both; both stay within bramblewood-budget.js at Level 0 and Level 1. The browser side: tests/out/screens/skl0/ (a T-1 fight at 390 and 1366).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');

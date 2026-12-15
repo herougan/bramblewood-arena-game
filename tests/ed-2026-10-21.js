@@ -13,7 +13,7 @@
 //       for the rewards (the admin auto-win + quit + Continue loop, and the non-admin last-blow + quit + Continue loop)
 //   #5  Tutorial II's showcase is part 2's lesson card (the Wandering Traveller), not part 1's
 // Static and VM checks always run; the browser part (Playwright, Chromium at /opt/pw-browsers) runs when index.html and Chromium are
-// there, at 1366 (and 390 for the previews), screenshots in docs/screens/ed/. Network requests are blocked (nothing reaches the database).
+// there, at 1366 (and 390 for the previews), screenshots in tests/out/screens/ed/. Network requests are blocked (nothing reaches the database).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -92,7 +92,7 @@ async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ console.log('  (browser part skipped: no playwright)'); return; }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
-  const SHOTS = path.join(ROOT, 'docs', 'screens', 'ed'); fs.mkdirSync(SHOTS, {recursive: true});
+  const SHOTS = path.join(ROOT, 'tests', 'out', 'screens', 'ed'); fs.mkdirSync(SHOTS, {recursive: true});
   const URL = 'file://' + path.join(ROOT, 'index.html');
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
   const b = await pw.chromium.launch({executablePath: EXE});

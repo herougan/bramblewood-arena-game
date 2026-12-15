@@ -2,7 +2,7 @@
 """Package UI2 (2026-10-29, owner notes R1-R3, R5, R7, R8): browser checks and screenshots.
 
     python3 tests/e2e/ui2_2026_10_29.py            # checks; shots in tests/out/shots/ui2-*.png
-    python3 tests/e2e/ui2_2026_10_29.py --keep     # also copies the shots to docs/screens/ui2/ (as .jpg)
+    python3 tests/e2e/ui2_2026_10_29.py --keep     # also copies the shots to tests/out/screens/ui2/ (as .jpg)
     python3 tests/e2e/ui2_2026_10_29.py --only pack,zoom
 
 R2  the pack opener: the Morel Hollow boss's first clear (its packs, plus a second Rivergate Pack) opened card by card with no page error;
@@ -23,7 +23,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'ui2')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui2')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "localStorage.setItem('bramblewood_res3_level_track_v1', JSON.stringify({granted: 999}));"

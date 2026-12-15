@@ -2,7 +2,7 @@
 """Battle UI fixes (package BU, 2026-10-19) — real game page in headless Chromium.
 
     python3 tests/e2e/battle_ui_2026_10_19.py                       # about 2 minutes
-    BU_SHOTS=docs/screens/bu BU_TAG=after python3 tests/e2e/battle_ui_2026_10_19.py   # also saves screenshots
+    BU_SHOTS=tests/out/screens/bu BU_TAG=after python3 tests/e2e/battle_ui_2026_10_19.py   # also saves screenshots
     BU_PAGE=index-before.html ...                                   # run against another build (the "before" shots)
 
 Owner on an iPhone (2026-10-19 12:23), at 430x932 and 390x844 (touch, isMobile) and 1366x768:

@@ -2,7 +2,7 @@
 """Package U3 (2026-10-19, the owner's UI notes 13:41-13:45) — the real game page in headless Chromium.
 
     python3 tests/e2e/u3_2026_10_19.py                    # about 3 minutes
-    U3_SHOTS=docs/screens/u3 python3 tests/e2e/u3_2026_10_19.py   # also saves the screenshots
+    U3_SHOTS=tests/out/screens/u3 python3 tests/e2e/u3_2026_10_19.py   # also saves the screenshots
     U3_ONLY=map|raid|float                                 # one part only
 
 At 390x844 and 430x932 (isMobile, hasTouch) and 1366x768:

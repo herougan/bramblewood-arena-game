@@ -3,7 +3,7 @@
 vertical or horizontal") — the raid's Tentacle Smack in the real game page, headless Chromium.
 
     python3 tests/e2e/tentacle_fx_2026_10_19.py                  # about 2 minutes
-    TF_SHOTS=docs/screens/tf python3 tests/e2e/tentacle_fx_2026_10_19.py   # also saves the screenshots
+    TF_SHOTS=tests/out/screens/tf python3 tests/e2e/tentacle_fx_2026_10_19.py   # also saves the screenshots
     TF_SIZES=1366x768,1920x1080,1440x900,390x844                 # other sizes (a width under 800 is a phone: isMobile, touch)
 
 At 1366x768 (a desktop: no mobile emulation) and 390x844 (a phone), with reduced motion off and on, a column smack and a row smack

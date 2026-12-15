@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Package UI20 (2026-11-04): the cost and wait badges never cover the card name. Browser checks on the built index.html.
     python3 tests/e2e/ui20_2026_11_04.py [--widths 1366,390] [--tag after]     (--tag before: only measure, never fails; used for the "before" shots)
-Shots in tests/e2e/shots/ui20/ (<tag>-<screen>-<width>.png). The check measures, on every drawn card, the name's text lines against the cost badge and the wait badge:
+Shots in tests/out/e2e-shots/ui20/ (<tag>-<screen>-<width>.png). The check measures, on every drawn card, the name's text lines against the cost badge and the wait badge:
   Codex (compressed and full), the large view, the pack opener, hand and board in a fight, plus a sheet of synthetic tiles at the three sizes (detail, full, compact)
   with the heaviest costs and waits a real card can have (a cost of 9 em would fill the tile; no card does) and the longest names. Exits 1 on any overlap unless --tag before. Build first."""
 import argparse, asyncio, os, sys, json
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vis3_2026_10_26 as V
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui20'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui20'); os.makedirs(SHOTS, exist_ok=True)
 fails = []; TAG = 'after'; QUICK = False
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Package ADMINU1 (2026-10-29): browser checks + shots of Admin -> Players (the overlay from admin_user_list()), at 1366 and 390.
 The database call is stubbed inside the page (sbClient.rpc); nothing reaches Supabase.
-    python3 tests/e2e/adminu1_2026_10_29.py [--widths 1366 390] [--keep]   # shots in tests/out/shots/adminu1-*.png; --keep copies them to docs/screens/adminu1/
+    python3 tests/e2e/adminu1_2026_10_29.py [--widths 1366 390] [--keep]   # shots in tests/out/shots/adminu1-*.png; --keep copies them to tests/out/screens/adminu1/
 Build first. Exits 1 on a failed check."""
 import argparse, asyncio, http.server, socketserver, threading, functools, os, sys, shutil
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'adminu1')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'adminu1')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "window.addEventListener('load', ()=>{ try{ skipTriggerLesson(); saveTutorial2Done(); saveTutorialDone(); window.soonCheckMilestones = ()=>{}; window.showCoachTip = ()=>{}; }catch(e){} });")

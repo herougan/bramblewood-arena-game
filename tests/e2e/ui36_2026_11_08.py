@@ -2,12 +2,12 @@
 """UI36 (2026-11-08) browser check at 1366 and 390: the Achievements page's card rows; the "Card Rewards" toggle became Claim all (FIXPACK1, 2026-11-26).
  the button shows with a count; on, only the achievements that give a card stay (every FACTION_REWARD_TRACK.achievements entry), each with its card chips; an unclaimed one is highlighted, a claimed one shows the cards it gave;
  the choice is remembered after a reload; no sideways scroll at 390.
-    python3 tests/e2e/ui36_2026_11_08.py      (build first; writes docs/screens/ui36/*.png; needs Playwright)"""
+    python3 tests/e2e/ui36_2026_11_08.py      (build first; writes tests/out/screens/ui36/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui36'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui36'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

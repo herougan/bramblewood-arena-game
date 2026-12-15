@@ -6,7 +6,7 @@
 //   3. every browsing screen moved in this step asks for size:'full' (and in-match cards do not, yet);
 //   4. THE GUARD: no CSS rule for a migrated screen sets a card's width (or its grid column) in plain pixels. A width there must come from a
 //      --card-* token (a cap such as min(var(--card-full-w), 15vh) is fine). A new `width:96px` on, say, `#myDeckPool .card-tile` fails here.
-// The browser shots at 390 and 1366 are in docs/screens/cs-a/.
+// The browser shots at 390 and 1366 are in tests/out/screens/cs-a/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

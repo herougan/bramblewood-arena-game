@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Tidelock Vault as a normal fight, two clients in one page (2026-10-28, package COOP2; owner K12, 10-27 11:22).
 
-    python3 tests/e2e/coop2_2026_10_28.py            # checks; screenshots into docs/screens/COOP2/
+    python3 tests/e2e/coop2_2026_10_28.py            # checks; screenshots into tests/out/screens/COOP2/
     BW_SHOTS=0 python3 tests/e2e/coop2_2026_10_28.py # checks only
 
 The page (index.html) hosts a room on an in-page hub (BramblewoodCoop.createHub); a second client, headless (createSession with no page,
@@ -25,7 +25,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 URL = 'file://' + os.path.join(ROOT, 'index.html')
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
 SHOTS = os.environ.get('BW_SHOTS', '1') != '0'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'COOP2')
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'COOP2')
 INIT = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_arena_faction','otters'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 failures = []

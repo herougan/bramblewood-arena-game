@@ -1,13 +1,13 @@
 """ENG37 (2026-11-08) browser check at 1366: the card editor's two new parameter rows (Shield: Armor, a number; Shell: when, a select with
 "After it attacks") load from a card's fused skills and a form read keeps them; the card text reads them on the Shield / Shell line; in a real
 match a Reach unit (the new Cormorant) with nothing opposite strikes the Flyer in the lane beside it (the log line and the float). Screens in
-docs/screens/eng37/.
-    python3 tests/e2e/eng37_2026_11_08.py      (build first; writes docs/screens/eng37/*.png; needs Playwright)"""
+tests/out/screens/eng37/.
+    python3 tests/e2e/eng37_2026_11_08.py      (build first; writes tests/out/screens/eng37/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'eng37'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'eng37'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 fails = []

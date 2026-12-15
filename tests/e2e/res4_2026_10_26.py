@@ -2,7 +2,7 @@
 """Package RES4 (2026-10-26): the Trail Mix Trek (the monthly pass, PROP1-2) in the browser, with screenshots at 390 and 1366.
 
     python3 tests/e2e/res4_2026_10_26.py                       # checks + shots in tests/out/shots/res4-*.png
-    python3 tests/e2e/res4_2026_10_26.py --widths 1366 --keep  # --keep copies the shots to docs/screens/RES4/ (as .jpg)
+    python3 tests/e2e/res4_2026_10_26.py --widths 1366 --keep  # --keep copies the shots to tests/out/screens/RES4/ (as .jpg)
 
 Covers: the Home note and the map cluster's 🚐 (both open the page), the page (the road of 30 tiers, the van at your Stickers, this week's three
 challenges, days left, the locked premium lane with no price), claiming a reached tier from the road, Stickers from a notice, the first win of the
@@ -13,7 +13,7 @@ import argparse, asyncio, http.server, socketserver, threading, functools, os, s
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'RES4')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'RES4')
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "localStorage.setItem('bramblewood_res3_level_track_v1', JSON.stringify({granted: 999}));"

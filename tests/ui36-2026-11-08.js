@@ -2,7 +2,7 @@
 // 2026-11-08 (package UI36, owner 10:52 #13): the Achievements page's card rows (the "Card Rewards" filter became Claim all, FIXPACK1).
 // 1 every achievement that gives a card is found from FACTION_REWARD_TRACK, 2 the panel wiring (button, count, filter composes, remembered in try/catch), 3 claim records the cards,
 // 4 texts in 12 packs, 5 build is current.
-// Browser: tests/e2e/ui36_2026_11_08.py (both widths, screenshots in docs/screens/ui36/).
+// Browser: tests/e2e/ui36_2026_11_08.py (both widths, screenshots in tests/out/screens/ui36/).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');

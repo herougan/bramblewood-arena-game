@@ -3,12 +3,12 @@
 counts): NEW! 30+ and Carried 20+ (Map 0 has no earlier map, Map 1 only Map 0's few cards), both groups open, no fold, no side-map card; a concept chip with
 the "Proposed" pill and its hover text; a Yes on a concept is kept (localStorage), counted, exported with its fields, and makes it Carried on the next map.
 Both widths.
-    python3 tests/e2e/ui38_2026_11_09.py      (build first; writes docs/screens/ui38/*.png; needs Playwright)"""
+    python3 tests/e2e/ui38_2026_11_09.py      (build first; writes tests/out/screens/ui38/*.png; needs Playwright)"""
 import asyncio, os, json, functools, threading, http.server, socketserver
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui38'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui38'); os.makedirs(OUT, exist_ok=True)
 SKIP = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));"
         "localStorage.setItem('bw_ui37_view_v1', 'pros');")

@@ -9,7 +9,7 @@
 //   3. a player whose next map is open but out of reach (world still hidden: no list, no › edge; every load starts on Map 0) is taken
 //      there, once for each new furthest map.
 // The browser part drives the real return path (a real click on Back to map, Fight again, Auto-sweep) and a page load of a stuck save,
-// at 1366 and 390; screenshots in docs/screens/MK/.
+// at 1366 and 390; screenshots in tests/out/screens/MK/.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -60,7 +60,7 @@ async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ console.log('  (browser part skipped: no playwright)'); return; }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
-  const SHOTS = path.join(ROOT, 'docs', 'screens', 'MK'); fs.mkdirSync(SHOTS, {recursive: true});
+  const SHOTS = path.join(ROOT, 'tests', 'out', 'screens', 'MK'); fs.mkdirSync(SHOTS, {recursive: true});
   const URL = 'file://' + path.join(ROOT, 'index.html');
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
   const b = await pw.chromium.launch({executablePath: EXE});

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Package CS-C (2026-10-30): screenshots of the Detail card and the hover popover at 390 and 1366, before / after.
     python3 tests/e2e/cs_c_shots_2026_10_30.py --tag before|after [--widths 1366,390] [--only inspector,detail,...]
-Writes docs/screens/cs-c/<screen>-<tag>-<width>.jpg. Build first. Screens: inspector, detail, pack, raidflip, plinth, hover, zoom."""
+Writes tests/out/screens/cs-c/<screen>-<tag>-<width>.jpg. Build first. Screens: inspector, detail, pack, raidflip, plinth, hover, zoom."""
 import argparse, asyncio, http.server, socketserver, threading, functools, os
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'cs-c'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'cs-c'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 DONE = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_arena_faction','otters');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));"

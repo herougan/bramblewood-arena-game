@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI18 (2026-11-03, owner 22:04 + 22:08): browser checks on the built index.html, shots in tests/e2e/shots/ui18/.
+"""Package UI18 (2026-11-03, owner 22:04 + 22:08): browser checks on the built index.html, shots in tests/out/e2e-shots/ui18/.
     python3 tests/e2e/ui18_2026_11_03.py [--widths 1366,390]
 The Codex skill filter lists only seen skills; "? Mystery skills" shows the cards with an unseen skill and is gone when there is none
 (and in Admin Mode); Bee Knight is found by Swarm / Flying and its Codex tile reads "Swarm [Lvl 1]". Build first. Exits 1 on a failed check."""
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vis3_2026_10_26 as V
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'tests', 'e2e', 'shots', 'ui18'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'e2e-shots', 'ui18'); os.makedirs(SHOTS, exist_ok=True)
 fails = []
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

@@ -11,8 +11,9 @@ without writing a new Playwright script each time.
     python3 tools/shot.py --screen forge --clip ".forge-panel" --widths 390   # one element only: a fraction of the picture tokens
     python3 tools/shot.py --screen codex --dark            # dark mode (prefers-color-scheme: dark; the game has no other switch)
 
-Writes tests/out/shots/<name>-<width>.png (gitignored; `-clip` and `-dark` are added to the name when those options are used)
-and prints the paths and any page errors. Build first.
+Writes tests/out/shots/<name>-<width>.webp (gitignored; `-clip` and `-dark` are added to the name when those options are used)
+and prints the paths and any page errors. Build first. WebP since 2026-12-15 (AGENT2): lossless for flat pictures, quality 90 otherwise
+(tools/agent/webp.py). To keep a picture in the repo: --out docs/screens/<pkg> (docs/screens holds WebP only).
 Fonts: served over local http so the real fonts load (file:// falls back to system fonts).
 """
 import argparse, asyncio, http.server, os, socketserver, threading, functools
@@ -41,7 +42,9 @@ async def main(a):
     from playwright.async_api import async_playwright  # imported here so --help works without Playwright
     httpd = serve(); failed = False
     url = f'http://127.0.0.1:{httpd.server_address[1]}/index.html'
-    out = os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(out, exist_ok=True)
+    out = os.path.abspath(a.out) if a.out else os.path.join(ROOT, 'tests', 'out', 'shots'); os.makedirs(out, exist_ok=True)
+    import importlib.util  # by file path: tools/agent on sys.path would hide the standard library's queue behind tools/agent/queue.py
+    spec = importlib.util.spec_from_file_location('bw_webp', os.path.join(ROOT, 'tools', 'agent', 'webp.py')); wp = importlib.util.module_from_spec(spec); spec.loader.exec_module(wp); convert = wp.convert
     async with async_playwright() as p:
         exe = CHROME if os.path.exists(CHROME) else '/opt/pw-browsers/chromium'
         b = await p.chromium.launch(executable_path=exe, args=['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'])
@@ -58,11 +61,13 @@ async def main(a):
             if a.tab: await pg.evaluate(f"switchTab({a.tab!r})")
             if a.js: await pg.evaluate(f"(async()=>{{ {a.js} }})()")
             await pg.wait_for_timeout(a.wait)
-            f = os.path.join(out, f'{a.name or a.screen or a.tab or "home"}-{w}{"-clip" if a.clip else ""}{"-dark" if a.dark else ""}.png')
+            f = os.path.join(out, f'{a.name or a.screen or a.tab or "home"}-{w}{"-clip" if a.clip else ""}{"-dark" if a.dark else ""}.webp')
+            png = f[:-5] + '.png'
             if a.clip and await pg.locator(a.clip).count() == 0:
                 print(f'no element matches --clip {a.clip!r} at width {w}'); failed = True; await pg.close(); continue
-            if a.clip: await pg.locator(a.clip).first.screenshot(path=f, timeout=120000, animations='disabled')
-            else: await pg.screenshot(path=f, full_page=a.full, timeout=120000, animations='disabled')
+            if a.clip: await pg.locator(a.clip).first.screenshot(path=png, timeout=120000, animations='disabled')
+            else: await pg.screenshot(path=png, full_page=a.full, timeout=120000, animations='disabled')
+            convert(png, f); os.remove(png)
             print(f, ('ERRORS: ' + ' | '.join(errs[:3])) if errs else '')
             await pg.close()
         await b.close()
@@ -75,5 +80,6 @@ if __name__ == '__main__':
     ap.add_argument('--widths', default='390,1366'); ap.add_argument('--wait', type=int, default=900)
     ap.add_argument('--full', action='store_true'); ap.add_argument('--locked', action='store_true', help='keep features locked (a new player)')
     ap.add_argument('--clip', metavar='SELECTOR', help='screenshot only the first element matching this CSS selector (taken after --screen/--tab/--js and --wait)')
+    ap.add_argument('--out', metavar='DIR', help='write here instead of tests/out/shots (keep a picture: --out docs/screens/<pkg>)')
     ap.add_argument('--dark', action='store_true', help='emulate prefers-color-scheme: dark (the dark-mode check of docs/style-guideline.md)')
     raise SystemExit(asyncio.run(main(ap.parse_args())))

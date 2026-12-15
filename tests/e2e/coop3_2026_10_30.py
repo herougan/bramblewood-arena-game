@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The group dungeon, COOP3 (2026-10-30; owner W4 / W6 / W10, 10-30 21:53), in the page, at 390 and 1366 wide.
 
-    python3 tests/e2e/coop3_2026_10_30.py            # checks; screenshots into docs/screens/coop3/
+    python3 tests/e2e/coop3_2026_10_30.py            # checks; screenshots into tests/out/screens/coop3/
     BW_SHOTS=0 python3 tests/e2e/coop3_2026_10_30.py # checks only
 
 A solo run of the Tidelock Vault (you and a CPU ally, an in-page hub). Checks, at each width:
@@ -26,7 +26,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 URL = 'file://' + os.path.join(ROOT, 'index.html')
 EXE = os.environ.get('BW_CHROMIUM', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell')
 SHOTS = os.environ.get('BW_SHOTS', '1') != '0'
-OUT = os.path.join(ROOT, 'docs', 'screens', 'coop3')
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'coop3')
 INIT = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_arena_faction','otters'); sessionStorage.setItem('bramblewood_seen_splash','1');"
         "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));")
 failures = []

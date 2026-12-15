@@ -9,7 +9,7 @@
   K16 the copy-cap tips in the deck editor, each once.
 
     python3 tests/e2e/vis4_2026_10_27.py              # checks + shots in tests/out/shots/vis4-*.png
-    python3 tests/e2e/vis4_2026_10_27.py --keep       # also copies the main shots and frame sheets into docs/screens/VIS4/
+    python3 tests/e2e/vis4_2026_10_27.py --keep       # also copies the main shots and frame sheets into tests/out/screens/VIS4/
 
 How the real rounds are recorded: this machine's headless Chromium draws a frame only when asked (a screenshot), so the round runs in slow
 motion (every timer x S, GSAP's time scale and the Web Animations' playback rate / S) and the frames around the moment are screenshots, each
@@ -21,7 +21,7 @@ import vis3_2026_10_26 as V  # serve, BOARD, OPEN, SKIP, OWN, CHROME
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots', 'vis4'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'VIS4')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'VIS4')
 S = 25  # slow motion
 fails = []; shots = []; PARTS = {'k4', 'k7', 'map', 'k16'}
 def ok(cond, msg):
@@ -216,5 +216,5 @@ async def main(a):
     sys.exit(1 if fails else 0)
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--widths', default='390,1366'); ap.add_argument('--parts', default='k4,k7,map,k16', help='some of k4,k7,map,k16'); ap.add_argument('--keep', action='store_true', help='copy the main shots into docs/screens/VIS4/')
+    ap = argparse.ArgumentParser(); ap.add_argument('--widths', default='390,1366'); ap.add_argument('--parts', default='k4,k7,map,k16', help='some of k4,k7,map,k16'); ap.add_argument('--keep', action='store_true', help='copy the main shots into tests/out/screens/VIS4/')
     asyncio.run(main(ap.parse_args()))

@@ -9,7 +9,7 @@
 
     python3 tests/e2e/vis5_2026_10_28.py                       # 390 and 1366; shots in tests/out/shots/vis5-*.png
     python3 tests/e2e/vis5_2026_10_28.py --widths 768,1920 --parts top     # the controls at the other two widths
-    python3 tests/e2e/vis5_2026_10_28.py --keep                # also copies the main shots into docs/screens/VIS5/
+    python3 tests/e2e/vis5_2026_10_28.py --keep                # also copies the main shots into tests/out/screens/VIS5/
 
 Recorded frames: this machine's headless Chromium draws a frame only when asked (a screenshot), so a moment plays in slow motion (every timer x S,
 GSAP's time scale and the Web Animations' playback rate / S) and frames are screenshots stamped with their game time. Build first. Exits 1 on a failed check.
@@ -20,7 +20,7 @@ import vis3_2026_10_26 as V  # serve, BOARD, OPEN, SKIP, OWN, CHROME
 from playwright.async_api import async_playwright
 ROOT = V.ROOT
 OUT = os.path.join(ROOT, 'tests', 'out', 'shots', 'vis5'); os.makedirs(OUT, exist_ok=True)
-KEEP = os.path.join(ROOT, 'docs', 'screens', 'VIS5')
+KEEP = os.path.join(ROOT, 'tests', 'out', 'screens', 'VIS5')
 S = 20  # slow motion
 fails = []; shots = []; PARTS = {'lead', 'danger', 'hz', 'top', 'codex'}
 def ok(cond, msg):
@@ -285,5 +285,5 @@ async def main(a):
     sys.exit(1 if fails else 0)
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--widths', default='390,1366'); ap.add_argument('--parts', default='lead,danger,hz,top,codex', help='some of lead,danger,hz,top,codex'); ap.add_argument('--keep', action='store_true', help='copy the main shots into docs/screens/VIS5/')
+    ap = argparse.ArgumentParser(); ap.add_argument('--widths', default='390,1366'); ap.add_argument('--parts', default='lead,danger,hz,top,codex', help='some of lead,danger,hz,top,codex'); ap.add_argument('--keep', action='store_true', help='copy the main shots into tests/out/screens/VIS5/')
     asyncio.run(main(ap.parse_args()))

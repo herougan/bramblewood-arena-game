@@ -2,12 +2,12 @@
 """Browser check for package UI23 (2026-11-06), at 1366 and 390: the card editor (Codex and battlefield: one layout, sections in rows, the
 budget beside the stats, no sideways overflow, a fight copy edits its own card), the board (blue heart = Health + Shield, grey Undead heart,
 the Delivery pip), the fight's settings (Effects there, still open after a change), a dark field (the overlay by field effect), the results
-(packs on the left as a "(N)" stack, NEW! + GET!, the achievement toast at the top) and the VS showcase. Shots in docs/screens/ui23/.
+(packs on the left as a "(N)" stack, NEW! + GET!, the achievement toast at the top) and the VS showcase. Shots in tests/out/screens/ui23/.
     python3 assemble_arena.py && mv bramblewood-arena.html index.html && python3 tests/e2e/ui23_2026_11_06.py"""
 import asyncio, os, json, sys
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, 'docs', 'screens', 'ui23'); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui23'); os.makedirs(OUT, exist_ok=True)
 CHROME = '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'
 INIT = ("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1');"
         "localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');")

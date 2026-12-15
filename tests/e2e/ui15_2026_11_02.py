@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package UI15 (2026-11-02, owner notes 22:15 #3 #4 #8 #11 #14): browser checks and before / after shots in docs/screens/ui15/.
+"""Package UI15 (2026-11-02, owner notes 22:15 #3 #4 #8 #11 #14): browser checks and before / after shots in tests/out/screens/ui15/.
     python3 tests/e2e/ui15_2026_11_02.py [--page index.html] [--root DIR] [--tag after|before] [--width 1366,390] [--only deck,detail,board]
     --root serves another build (the "before" shots come from a build of the branch before the package: --root <dir> --tag before; its checks are expected to fail).
 deck    #3  the xN count pips of Your Loadout sit 4 px closer to their card.
@@ -14,7 +14,7 @@ import vis5_2026_10_28 as W
 from playwright.async_api import async_playwright
 V = W.V
 ROOT = V.ROOT
-SHOTS = os.path.join(ROOT, 'docs', 'screens', 'ui15'); os.makedirs(SHOTS, exist_ok=True)
+SHOTS = os.path.join(ROOT, 'tests', 'out', 'screens', 'ui15'); os.makedirs(SHOTS, exist_ok=True)
 fails = []; TAG = ['after']
 def ok(c, m):
     print(('  ok  ' if c else '  FAIL ') + m, flush=True)

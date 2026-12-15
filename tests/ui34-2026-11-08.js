@@ -120,7 +120,7 @@ ok(/\.ui19-sk\.is-counter/.test(tpl) && /\.ui34-cn\{/.test(tpl) && /ui32-sk-head
 ok(/Counters/.test(rd('tools/export_workbook_2026_11_07.py')) && /canonical\/skill-counters\.json/.test(rd('tools/export_workbook_2026_11_07.py')), 'the workbook exporter has a Counters column on the Maps tab');
 ok(/^## 2026-11-08 Package UI34/m.test(rd('docs/CHANGELOG.md')), 'CHANGELOG entry');
 ok(/tests\/ui34-2026-11-08\.js/.test(rd('tests/run-all.sh')), 'in run-all.sh');
-ok(fs.existsSync(path.join(ROOT, 'tests/e2e/ui34_2026_11_08.py')) && ['counters-1366-m1.png', 'counters-390-m1.png', 'counters-hover-1366-m1.png', 'counters-hover-390-m1.png'].every(f=> fs.existsSync(path.join(ROOT, 'docs/screens/ui34', f))), 'the e2e script and its screenshots at 1366 and 390 are in the repo');
+ok(fs.existsSync(path.join(ROOT, 'tests/e2e/ui34_2026_11_08.py')), 'the e2e script is in the repo (its screenshots go to tests/out since AGENT2, 2026-12-15)');
 { const dj = J('docs/decisions.json'), list = Array.isArray(dj) ? dj : (dj.items || []); const d = list.find(x=> x.id === 'UI34-1'); ok(!!d, 'decision UI34-1 is in docs/decisions.json'); if(d){ const w = (String(d.body || '') + ' ' + JSON.stringify(d.options || '')).split(/\s+/).length; ok(w < 100, `UI34-1 is under 100 words (${w})`); } }
 
 console.log(`ui34: ${pass}/${pass + fail} checks passed`); process.exit(fail ? 1 : 0);
