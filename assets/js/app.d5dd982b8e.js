@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e9841899dcba', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'a1879205dca9', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13304,11 +13304,11 @@ function startLiveRankedMatch(cfg){
 function netClean(v, depth, seen){
   seen = seen || {n: 0}; depth = depth || 0;
   if(depth > 24 || ++seen.n > 100000) return null;
-  if(typeof v === 'string') return v.replace(/[<>"`]/g, '');
+  if(typeof v === 'string') return v.replace(/[<>"`&]/g, '');
   if(!v || typeof v !== 'object') return (typeof v === 'number' || typeof v === 'boolean') ? v : null;
   if(Array.isArray(v)) return v.map(x=> netClean(x, depth + 1, seen));
   const out = {};
-  Object.keys(v).forEach(k=>{ if(k === '__proto__' || k === 'constructor' || k === 'prototype') return; out[k.replace(/[<>"`]/g, '')] = netClean(v[k], depth + 1, seen); });
+  Object.keys(v).forEach(k=>{ if(k === '__proto__' || k === 'constructor' || k === 'prototype') return; out[k.replace(/[<>"`&]/g, '')] = netClean(v[k], depth + 1, seen); });
   return out;
 }
 function liveMatchChannel(matchId){
