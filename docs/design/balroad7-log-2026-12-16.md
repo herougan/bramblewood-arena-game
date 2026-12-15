@@ -69,13 +69,13 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
 - 03:05 round 3 = two steps (GitHub scan from each fight's best one-step deck, seeds 5100; balroad7-gs3.jsonl), verified on 9100 / 7300
   (balroad7-vf3a / -vf3b): kept 6-4 Snapping Reeds Raft Spider x3 -> Anhinga Spearbird x4, Nutria 2 -> 1 (+ Shield 12): 85 -> 78 IN /
   80.5 -> 80.5 (fresh 400 games 3.5 closer); 10-2 Quill Path Barkplate Beetle x4 -> Ladybird Guard x4, Cunning Vixen 2 -> 1, Robin 2 -> 3:
-  92.5 -> 90 IN / 93 -> 91. Dropped: 2-4 (77-78 on 5100, verify next), 6-2 (95 keeping Raft Spider), 8-A-3 (83). Applied (fixes-kept, 10 fights).
+  92.5 -> 90 IN / 93 -> 91. Dropped: 2-4 (77-78 on 5100, verify next), 6-2 (95 keeping Raft Spider), 8-A-3 (83). Applied (fixes-kept, 9 fights).
 - 02:40 resumed after a server restart (log times before this line ran ahead of the clock; from here they are the machine's). The 2-4
   verify ran before the restart (balroad7-vf4a / -vf4b): 2-4 Harvest Mice Skylark x4 -> Springtail Hopper x4 (its first-clear pack card,
   SKIRMISH_FIRST_PACK_CARDS), Cottontail -> Meadow Rabbit: 81 -> 79 / 82 -> 77 (3.5 closer; no longer beyond 20): kept. First-clear check
-  redone with the 138-entry table too: no fight lost its card since price6-3. Applied (11 fights), rebuilt; road balroad7-2 next.
+  redone with the 138-entry table too: no fight lost its card since price6-3. Applied (10 fights), rebuilt; road balroad7-2 next.
 - 02:50 road balroad7-2 (GitHub 49617749263, 200 games, 9100, at 83b0c70db): main 132 in band / 132 within 10 / 0 beyond 20 (balroad6-1:
-  127 / 129 / 1), side 8 / 9 / 2 (8 / 9 / 5). The 11 fights = their trials; nothing else moved. Stop: no round 4. Every fight still out
+  127 / 129 / 1), side 8 / 9 / 2 (8 / 9 / 5). The 10 fights = their trials; nothing else moved. Stop: no round 4. Every fight still out
   sits 5+ points off its band at its best measured two-step deck on the tune seeds (2-4 77, 6-2 95, 8-A-3 83, 1-2 95.5, 2-2 96.5), and the
   one-step neighbourhood is flat for 1-1 / 8-A-1 (100), 8-A-4, 11-4 (in band on 5100 / 7300, out on 9100), 4-1 / 17-8 (every list step harder).
   Side 11+ is out of the allowed levers' reach (side 8: the list's strongest decks at 2x Shield; 3-A-4 / 3-A-5: BALROAD5-3's Health call).
@@ -86,3 +86,7 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   (at most 50). Card matrix and smoke next.
 - 03:35 card matrix: 0 failures, 0 golden diffs, 61 stalemates (= before). Smoke: 7 passed, 0 failed. The scratch branch balroad7-try could
   not be deleted (the proxy answers 403 to a ref delete): left on origin for the coordinator. CHANGELOG. DONE.
+- 04:05 review fixes (coordinator): 10 fights, not 11 (CHANGELOG, log); BALROAD7-1's outcome -> balroad7-2; BALROAD5-3 trimmed (91 words
+  with options). 8-A-3 / 8-A-4 Shield 32 passed level-curve only by rounding (2 x the stored rule 15 = 30): set 30, measured on GitHub
+  (balroad7-s30-9100 / -5100): 8-A-3 94.5 -> 89 / 93.5 -> 86, 8-A-4 81.5 -> 71 / 75 -> 67 (both 2+ closer than before the package): 30 kept.
+  Re-applied from ef8a5d295's arena_app.js, rebuilt.

@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0a1c2a9b3d11', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'f11d5a754a2e', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17885,8 +17885,8 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"7-A-1", kind:"skirmish", name:"Root Cellar", icon:"🪱", showcase:"planarian-splitter"  , leaders:["rootworm-colony"], deck:{"planarian-splitter":4,"hawthorn-shieldbug":3,"rot-swollen-carcass":4,"fungal-colossus":3,"earthworm":1}                                          , flavor:"The roots here are hollow. Something has been eating them from the inside."  , requires:[] },
       { key:"7-A-2", shieldOverride:20, kind:"skirmish", challenge:true, name:"Glowcap Grotto", icon:"🍄", showcase:"fungus-gnat-cloud"  , leaders:["puffball-bombardier"], deck:{"fungus-gnat-cloud":4,"bombardier-beetle":2,"sleepless-shrew":4,"leopard-slug":4,"hawthorn-shieldbug":2}                                                , rules:{"boon":"hiveChorus"}  , flavor:"The caps give off just enough light to see what's watching."  , requires:["7-A-1"] },
-      { key:"7-A-3", kind:"elite", name:"Silk Gallery", icon:"🕸️", leaders:["gallery-orb-weaver"], showcase:"gallery-orb-weaver", shieldOverride:32, deck:{"gallery-orb-weaver":2,"fungus-gnat-cloud":4,"bombardier-beetle":4,"hawthorn-shieldbug":3,"leopard-slug":3}                                                                  , flavor:"Every thread is a doorbell."  , requires:["7-A-2"] },
-      { key:"7-A-4", kind:"elite", name:"The Rot Heart", icon:"🦠", leaders:["rot-swollen-carcass"], showcase:"rot-swollen-carcass", shieldOverride:32, deck:{"rot-swollen-carcass":1,"puffball-bombardier":2,"sleepless-shrew":4,"leopard-slug":4,"fungus-gnat-cloud":3}                                                            , hqHp:216, flavor:"It beats once a minute. Everything down here beats with it."  , requires:["7-A-3"] },
+      { key:"7-A-3", kind:"elite", name:"Silk Gallery", icon:"🕸️", leaders:["gallery-orb-weaver"], showcase:"gallery-orb-weaver", shieldOverride:30, deck:{"gallery-orb-weaver":2,"fungus-gnat-cloud":4,"bombardier-beetle":4,"hawthorn-shieldbug":3,"leopard-slug":3}                                                                  , flavor:"Every thread is a doorbell."  , requires:["7-A-2"] },
+      { key:"7-A-4", kind:"elite", name:"The Rot Heart", icon:"🦠", leaders:["rot-swollen-carcass"], showcase:"rot-swollen-carcass", shieldOverride:30, deck:{"rot-swollen-carcass":1,"puffball-bombardier":2,"sleepless-shrew":4,"leopard-slug":4,"fungus-gnat-cloud":3}                                                            , hqHp:216, flavor:"It beats once a minute. Everything down here beats with it."  , requires:["7-A-3"] },
       { key:"7-A-5", kind:"boss", name:"The Mycelium Mind", icon:"👑", showcase:"fungal-colossus"  , leaders:["fungal-colossus"], shieldOverride:60, deck:{"fungal-colossus":1,"rootworm-colony":3,"leopard-slug":4,"plague-gnat-cloud":4,"fungus-gnat-cloud":3}                                                            , flavor:"Every mushroom in the Hollow is one of its thoughts.", characterId:"plains-terrace"  , requires:["7-A-4"] },
     ]},
   { id:"mx", mapField:{sulphurFumes:true}  , sub:true, parent:"m11", entry:{x:82, y:30, after:"20-10", label:"The lair"}, name:"Volcano Lair", icon:"🐉", blurb:"Where the mountain's fire is born. Something vast sleeps in it, and it is waking.", sequential:true,
