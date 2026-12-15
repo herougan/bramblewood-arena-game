@@ -154,6 +154,20 @@
    "updated": "2026-12-16T00:23:30",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "AICAP2",
+   "kind": "research",
+   "branch": "none",
+   "worktree": "/home/claude/aicap2",
+   "agent": "a79234d2ec20b62fb",
+   "brief": "/home/claude/briefs/aicap2.md",
+   "log": "/home/claude/aicap2/aicap2-log.md",
+   "status": "running",
+   "started": "2026-12-16T00:24:00",
+   "updated": "2026-12-16T00:24:00",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
