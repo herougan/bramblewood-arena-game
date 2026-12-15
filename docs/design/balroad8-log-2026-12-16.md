@@ -10,7 +10,7 @@ before Map 10-11) to its list, rebuilding the decks with skirmish_pass, measured
 - [x] 2 pick 3-6 cards, add to side 8's list (canonical/map-pools.json / fold tools)
 - [x] 3 rebuild 8-A-1..8-A-5 decks (weak / curve / --random), GitHub measure (balroad8-N)
 - [x] 4 apply, road, stop rule
-- [ ] 5 tests (skspread2, skir1, level-curve, map-pool tests, unit-themes, card matrix, smoke), CHANGELOG, decisions
+- [x] 5 tests (skspread2, skir1, level-curve, map-pool tests, unit-themes, card matrix, smoke), CHANGELOG, decisions
 
 ## Notes
 - 04:10 start: fresh (no log). Work dir /home/claude/work/balroad8.
@@ -60,3 +60,8 @@ before Map 10-11) to its list, rebuilding the decks with skirmish_pass, measured
   within 10 / 1 beyond 20 (was 8 / 9 / 2). Only side 8 moved, each = its trial: 8-A-1 100 -> 96.5 IN, 8-A-2 88 -> 78.5 (0.5 over), 8-A-3
   89 -> 66 IN, 8-A-4 71 -> 70 (2 over), 8-A-5 66.5 -> 42 IN. Stop: side 11+ in band. Tests next (work/balroad8/tests.regex, 49 names).
 - 05:56 tests (49 names): 33 passed, 16 failed; each failing one diffed against base 813dd2015 (worktree /tmp/br8base, work/balroad8/tdiff.sh).
+- 06:05 tests: the 16 failing ones fail on base 813dd2015 with the same failing checks (work/balroad8/tdiff: winrate-panel, bal7 24/26,
+  skir1 15 (4002 passed, base 3990), content2, lead, en8, content18, carry1, pref, thematic, road-rarity, level-curve 31/34 both, ui30,
+  listfix2, node-ids, shields 1921/1932). skspread2 322/322, unit-themes 15976/15976, pack1 30/30, side-maps 11/11, list1 413/414 (its
+  "baked into the page with CLAUDE_NEW" fails on base too). Card matrix: 0 failures, 0 golden diffs, 61 stalemates (= before). Smoke 7 / 0.
+  Scratch branch balroad8-try: the proxy refuses the ref delete (403), left on origin for the coordinator. DONE.
