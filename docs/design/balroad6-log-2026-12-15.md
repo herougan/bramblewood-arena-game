@@ -7,11 +7,11 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
 SKSPREAD2's one-new-skill-in-the-first-fight rule. Leave BALROAD5-3's four (3-A-4, 3-A-5, 17-7, 17-1).
 
 ## Steps
-- [ ] 1 beyond 20: 6-4 Snapping Reeds, 6-5 Gator Slide, 10-7 Briar Queen, 2-4 Harvest Mice
-- [ ] 2 the other out-of-band main fights, worst first (within 10 first)
-- [ ] 3 verify on the road seeds, apply, road on GitHub (balroad6-N) until 125+ or two rounds no gain
-- [ ] 4 lever for BALROAD5-3's fights (5 lines below), add to its options if it works on the road seeds
-- [ ] 5 tests (fights / decks read, skspread2, level-curve, card matrix if decks changed, smoke), CHANGELOG, decisions
+- [x] 1 beyond 20: 6-4 Snapping Reeds, 6-5 Gator Slide, 10-7 Briar Queen, 2-4 Harvest Mice
+- [x] 2 the other out-of-band main fights, worst first (within 10 first)
+- [x] 3 verify on the road seeds, apply, road on GitHub (balroad6-N) until 125+ or two rounds no gain
+- [x] 4 lever for BALROAD5-3's fights (5 lines below), add to its options if it works on the road seeds
+- [x] 5 tests (fights / decks read, skspread2, level-curve, card matrix if decks changed, smoke), CHANGELOG, decisions
 
 ## Notes
 - start: fresh (no log). Work dir /home/claude/work/balroad6.
@@ -59,3 +59,10 @@ SKSPREAD2's one-new-skill-in-the-first-fight rule. Leave BALROAD5-3's four (3-A-
 - 23:40 final: arena_app.js from the round-0 copy, the 4 rounds' kept fixes merged into docs/balance/balroad6-final.jsonl (16 fights, one
   dated note each; work/balroad6/final.py) and applied; local check balroad6-fin (200 games, 9100) = every projected row. Rebuilt.
   Stop rule met (125+). GitHub road balroad6-1 next.
+- 23:50 road balroad6-1 (GitHub 49578582648, 200 games, at 5cf170630): main 127 in band / 129 within 10 / 1 beyond 20 (balroad5-3:
+  114 / 120 / 4), side 8 / 9 / 5 (same). Every row = the local projection (balroad6-b5). Came in: 20-8, 5-5, 11-2, 19-5, 2-5, 6-3, 6-5,
+  9-5, 10-4, 13-2, 1-5, 10-7, 11-1; none left. Beyond 20: 2-4 Harvest Mice +21.
+- 00:05 tests: named set (work/balroad6/tests.regex, 30): 17 passed, 13 failed; the 13 fail on base bba53cf06 too (/tmp/br6base), every
+  failing check the same (work/balroad6/tdiff) but level-curve's "fights with a lower Health" 38 -> 35. skspread2 322/322. Card matrix:
+  0 failures, 0 golden diffs, 61 stalemates. Smoke: 4 passed, 0 failed, 3 cached. Decision BALROAD6-1 DONE; BALROAD5-3 body + one line.
+  CHANGELOG. DONE.
