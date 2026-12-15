@@ -149,10 +149,10 @@
    "agent": "aa60e98b0055275a1",
    "brief": "/home/claude/briefs/worldmap1.md",
    "log": "/home/claude/wt-map/docs/design/worldmap1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T00:23:30",
-   "updated": "2026-12-16T00:23:30",
-   "last_log_line": "",
+   "updated": "2026-12-16T01:50:26",
+   "last_log_line": "- Test green (20 checks), smoke 4 passed / 3 cached. Nav shots blocked by disk guard (2.7 GB free); nav verified by DOM test only. Done; pushed.",
    "review": ""
   },
   {
@@ -177,10 +177,10 @@
    "agent": "a20ed6cbde982b42e",
    "brief": "/home/claude/briefs/lag3.md",
    "log": "/home/claude/wt-scan/docs/design/lag3-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T00:35:04",
-   "updated": "2026-12-16T00:35:04",
-   "last_log_line": "",
+   "updated": "2026-12-16T02:03:45",
+   "last_log_line": "- Dropped on reading the code: shaders loop (already 30 fps, shadow query every 3rd draw; wait for the profile), most rAF \"loops\" (finite eases / projectiles / count-ups, or already stop-pathed: frame",
    "review": ""
   }
  ]
