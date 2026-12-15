@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // 2026-12-16 (package LAGSCAN1): the code-scan guard. Runs tools/perf/lagscan.js and fails when a finding of the top two heat classes (per frame = 5, per tick = 4)
-// appears whose stable id (kind | file | function | text | n) is not in docs/perf/lagscan-baseline.json, so new lag shows up in review. Also checks the scanner finds what it
-// should on a planted sample (so a silent scanner cannot pass) and that the baseline has not gone stale by more than a third.
+// appears whose stable id (kind | file | function | text | n) is not in docs/perf/lagscan-baseline.json, so new lag shows up in review. Also checks the scanner is not silent (it must report every category, and raf / thrash / CSS findings at heat 4-5) and that the baseline has not gone stale by more than a third.
 // To accept a reviewed finding: node tools/perf/lagscan.js --write-baseline (and say why in the commit); to shrink after a fix: the same command.
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const ROOT = path.join(__dirname, '..'), S = require('../tools/perf/lagscan.js');
