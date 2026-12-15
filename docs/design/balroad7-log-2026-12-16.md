@@ -33,3 +33,10 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   the rarity cap, 2 skir1 reuse limit, 2 K14, 2 Baby); 6-2 Toad Hollow 6 of 50 (Cypress Root Lurker, Constrictor Coil, Anhinga Spearbird in;
   25 other fights' rewards, 10 rarity, 9 SKSPREAD2); 6-4 Snapping Reeds 12 of 30 (12 rewards, 6 rarity). BALROAD6 measured all of them:
   6-2 / 6-4 stay 97+ / 84+; Shield to 2x the rule (12) and 6-2's Health back to 15 move 6-1 / 6-2 1-2 points (96-98 / 97).
+- 01:25 GitHub trials (the local lock is shared): a trial arena_app.js committed off the working tree (temporary index, work/balroad7/
+  ghtry.sh) onto the scratch branch balroad7-try (fast-forward, deleted at the end), measured by road-measure.yml (200 games, --only).
+  T1 = Shields at 2x the rule (level-curve 3's limit) on 14 fights + side 8's two step decks. 9100 / 7300 (base 7300 = balroad7-t0-7300):
+  9-6 76 -> 59 / 72.5 -> 57 (Shield 0 -> 20: past the target), 16-7 50.5 -> 44.5 IN / 41 -> 38 (Shield 9 -> 16, its rule 32), 6-1 99.5 -> 98.5 /
+  99 -> 96.5 (12), 6-4 88 -> 85 / 82 -> 80.5 (12), 6-2 98.5 (12 + Health back to 15), 10-2 92.5 / 92.5 (20), 11-4 86 / 77 (24), 2-2 / 2-4 none (4);
+  side 8-A-2 93 -> 88 (deck + 20), 8-A-3 94.5 -> 87.5 (32), 8-A-4 81.5 -> 71 (32), 8-A-5 80 -> 66.5 (deck + 60), 8-A-1 100 (20): none in band.
+- 01:30 T2 (seeds 5100 fresh + 9100): 9-6 Shield 13; 6-1 Shield 12 + Bog Leech 3 -> 4, Raft Spider 2 -> 1; T1's others again.
