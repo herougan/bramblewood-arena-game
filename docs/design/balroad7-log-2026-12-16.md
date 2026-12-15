@@ -57,3 +57,12 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   shifts, held to the weak tool's rules: rarity, rewards, Baby, copy caps, size, distinct, skir1, SKSPREAD2, K14), up to 28 a fight, trial i
   = each fight's i-th deck in one commit on balroad7-try, 200 games on seeds 5100 (tune); 13 fights (10-2, 11-4, 4-1, 17-8, 1-1, 1-2, 2-2, 2-4,
   6-4 Shield 12, 6-2 Shield 12 + Health 15, 8-A-1 Shield 20, 8-A-3 / 8-A-4 Shield 32). Rows: docs/balance/balroad7-gs1.jsonl.
+- 02:35 round 2 verified (GitHub, 9100 / 7300; balroad7-vf1a / -vf1b.jsonl): 6-2 Raft Spider x3 -> Anhinga Spearbird x3 (+ Shield 12, Health 15)
+  91 / 93.5 IN, but Raft Spider is 6-2's first-clear card (node firstCard): out. The tools missed it: lib_bramble has no
+  nodeFirstClearCardIds, so --keep-first and weak kept only the exclusive cards (nodeRewardCardIds); skirmish_pass firstClearOf now adds the
+  node's firstCard (else SKIRMISH_FIRST_PACK_CARDS). No fight since price6-3 lost its firstCard (checked); the owner's RW3 Reward picks live
+  in Supabase (not checked offline). The rest under 2 closer: 6-4 (81 / 81 vs 85 / 80.5), 10-2 (93-94), 8-A-3 (84-88), 8-A-4 (69-74). Round 2: no gain.
+- 02:45 applied (balroad7-fixes-kept.jsonl, 8 fights, a dated note each), rebuilt, pushed 7e96c2f34. Road balroad7-1 (GitHub 49610667348,
+  200 games, 9100): main 130 in band / 131 within 10 / 1 beyond 20 (was 127 / 129 / 1), side 8 / 9 / 2 (was 8 / 9 / 5). Only the 8 fights
+  moved, each = its trial: 16-7 50.5 -> 44.5 IN, 9-6 76 -> 67 IN, 6-1 99.5 -> 98 IN, 6-4 88 -> 85, 8-A-2 93 -> 88, 8-A-3 94.5 -> 87.5,
+  8-A-4 81.5 -> 71, 8-A-5 80 -> 66.5. Main stop met; side 11+ not reachable (side 8's list, 3-A's weakest decks). Round 3: two steps.
