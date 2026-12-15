@@ -263,9 +263,9 @@
    "log": "/home/claude/wt-fly/docs/design/fly1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T06:39:23",
-   "updated": "2026-12-16T07:14:30",
+   "updated": "2026-12-16T07:20:21",
    "last_log_line": "142, side 11 / 13 / 1 of 15 (= balroad8-1). Worst: 3-A-4 -51, 3-A-5 -19.5, 2-4 +19, 2-2 / 1-2 +17.5, 17-7 -16. DONE.",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "AGENT2-S2",
