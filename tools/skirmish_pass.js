@@ -410,7 +410,7 @@ let SK1m = null; const SK1 = ()=> SK1m || (SK1m = require('./road50/skir1_rules.
 const LEVELS = argv.includes('--levels'); // 2026-12-03 (ROAD50): the Enemy level first, then the Shield, then the deck (curveTune)
 // 2026-12-04 (ROAD53; owner BAL2-1 "use our agreed philosophy and schedule, not my balancing"): --levels wrote per-fight Enemy levels; it is refused
 if(LEVELS){ console.error('--levels: per-fight Enemy levels are off the road (BAL2-1, ROAD53); tune with the Shield and the deck'); process.exit(2); }
-const RULE_START = argv.includes('--rule'), SHIELD_X = +opt('shieldx', 0), HP_FLOOR = +opt('hpfloor', 0);
+const RULE_START = argv.includes('--rule'), SHIELD_X = +opt('shieldx', 0), HP_FLOOR = +opt('hpfloor', 0), HP_UP = argv.includes('--hpup');
 const stripRule = n=>{ const c = Object.assign({}, n); delete c.shieldOverride; delete c.hqHp; return c; };
 function curveTune(f, band, steps){
   const want = band.t * 100, lo = band.lo * 100, hi = band.hi * 100, AIM = Math.min(4, (hi - lo) / 2 - 1), trail = [];
@@ -477,6 +477,19 @@ function curveTune(f, band, steps){
     }
     if(best && off(best.r.win) < off(cur.win) - 1){ node = best.nn; cur = best.r; hqHp = best.v; }
   };
+  // 2026-12-15 (BALROAD6): --hpup: a too-easy fight whose bramble Health was cut (hqHp) gets Health back toward its own before the
+  // Shield (the owner's 11-04 rule: no lower bramble Health); at its own Health the hqHp written plays exactly that Health
+  const hpUpRound = ()=>{
+    if(!HP_UP || good(cur.win) || cur.win < want) return;
+    const bare = stripRule(node); G.NODE_MAP_HINT.set(bare, f.map); const own = G.skirmishCastle(bare).hp;
+    let a = cur.hp + 1, b = own, best = null;
+    for(let it = 0; it < 6 && a <= b; it++){
+      const h = Math.floor((a + b) / 2), v = hqHpPlaying(h), nn = Object.assign({}, node, {hqHp: v}), r = T(nn, {hqHp: v});
+      if(!best || off(r.win) < off(best.r.win)) best = {h, v, r, nn};
+      if(r.win > want) a = h + 1; else b = h - 1;
+    }
+    if(best && off(best.r.win) < off(cur.win) - 1){ node = best.nn; cur = best.r; hqHp = best.v; }
+  };
   // 2026-12-03 (package ROAD50 phase 2b; coordinator 12-03: "Levels and Shield come first, card swaps within the fight's theme and map list
   // second"): --levels searches the fight's Enemy level (node.enemyLevel, the skirmish editor's override; half-level steps, from 3 under to 4
   // over the road's, Lv 0-10) before the Shield and the deck; BOSSLVL1's boss unit still takes the higher of that and its own level
@@ -493,7 +506,7 @@ function curveTune(f, band, steps){
     if(best && off(best.r.win) < off(cur.win) - 1){ node = best.nn; cur = best.r; enemyLevel = best.L; }
   };
   if(LEVELS){ levelRound(); shieldRound(); deckRound(steps || 6, true); hpRound(); if(!good(cur.win)) deckRound(3, false); }
-  else { deckRound(steps || 6, true); shieldRound(); hpRound();
+  else { deckRound(steps || 6, true); hpUpRound(); shieldRound(); hpRound();
     if(!good(cur.win)){ deckRound(3, false); shieldRound(); } }
   return {moves, deck: moves.length ? node.deck : null, shieldOverride: shield, hqHp, enemyLevel, after: cur, good: good(cur.win), trail, rule: RULE_START || undefined};
 }
@@ -503,7 +516,8 @@ function curveTune(f, band, steps){
 const MAIN_ONLY = argv.includes('--main');
 // --maxmap=N (2026-10-25, PRO3): only the fights of Maps 0..N and their side maps
 const MAXMAP = opt('maxmap', null) != null ? +opt('maxmap') : null;
-const all = fights().filter(f=> !ONLY.length || ONLY.includes(f.map) || ONLY.includes(f.key) || ONLY.includes(f.code)).filter(f=> !MAIN_ONLY || (!f.side && !f.endless)).filter(f=> MAXMAP == null || Math.max(f.mapNo, G.mapUnlockNumberOf ? (G.mapUnlockNumberOf(f.map) || 0) : 0) <= MAXMAP); // 2026-11-22: a side map that opens after MAXMAP (The Deep Dark, mjd: Map 10's, opens after Map 21) is out (BAL17-2: tune Maps 0-20 only)
+// 2026-12-15 (BALROAD6): --only also takes map:key (a key or code alone can name two fights: key 6-4 is Map 7's, code 6-4 Map 6's)
+const all = fights().filter(f=> !ONLY.length || ONLY.includes(f.map) || ONLY.includes(f.key) || ONLY.includes(f.code) || ONLY.includes(f.map + ':' + f.key)).filter(f=> !MAIN_ONLY || (!f.side && !f.endless)).filter(f=> MAXMAP == null || Math.max(f.mapNo, G.mapUnlockNumberOf ? (G.mapUnlockNumberOf(f.map) || 0) : 0) <= MAXMAP); // 2026-11-22: a side map that opens after MAXMAP (The Deep Dark, mjd: Map 10's, opens after Map 21) is out (BAL17-2: tune Maps 0-20 only)
 const OUTDIR = path.join(ROOT, 'docs', 'balance');
 // 2026-12-15 (AGENT2): old measure files in docs/balance are gzipped; <file> reads <file>.gz when only that is there
 const readText = f => /\.gz$/.test(f) || (!fs.existsSync(f) && fs.existsSync(f + '.gz')) ? require('zlib').gunzipSync(fs.readFileSync(/\.gz$/.test(f) ? f : f + '.gz')).toString('utf8') : fs.readFileSync(f, 'utf8');
