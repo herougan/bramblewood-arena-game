@@ -37,6 +37,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 
 ## ✨ Content and polish: UI / UX, VFX, hub, personalisation
 - [ ] CONQ1 (UI, queued after the release): the conquest map gets a 2.5D moving background per region; nothing stacked over anything; no skirmish-positions plot.
+- [ ] CONQ2 (UI, follow-up to CONQ1): at 390 px the first-visit coach tips (three toasts) and the green map-title ribbon at the top of a map lie over the lower nodes and the Smugglers' Grotto label (seen in the CONQ1 before shots, so not caused by it): stack the tips into one, fold the ribbon sooner, keep the nodes clear.
 - [ ] PROFILE1 (UI): a large profile card (Profile page, editable from the estate at Map 11) and a small one derived from it; the game grows it before then; only CPU rivals take the map's art, a portrait crop of its background (PROFILE-1..3 a).
 - [ ] HUGELOOK1 (UI): a Huge card drawn as one wide card across its two slots (BLOOM2-2 a; owner 12-12 00:15).
 - [ ] UISMALL1 (UI): the map node panel's "This map's cards" as name pills; the sign-in banner over the node panel at 390 px; the brand tile; the first 0.8 s dim when a page opens. Also (12-15 00:20, PACKFIX2 shots): a stray "T" in the pack opener's top-left corner (docs/screens/PACKFIX2/before-390.webp and after-390.webp); the bonus-copy path (.po2-bonus-copy) still uses the z-index -1 trick; ui2 "the first pack pops in" failed after PACKFIX2 (not checked on the tree before it).
