@@ -56,7 +56,7 @@
       // ENG12 (2026-10-28): priced by the 4-round rule in bramblewood-budget.js (e.logic). Without the card: the time of day at its uptime
       // (value) x 2 per Attack point (the flag; true = +1) or 1 per Health point (the Hp key); Shock at Attack 0; Shock Bolt N: Arrow N + its Shock.
       if(e.logic === 'zeit') return r2(val * (/Hp$/.test(id) ? n : g('attackWeight', (BB.DEFAULTS && BB.DEFAULTS.attackWeight) || 2) * (v === true ? 1 : n))); // BUDGET2 (2026-10-31): x the Attack weight (3; was 2)
-      if(e.logic === 'shock') return id === 'shockBolt' ? r2((skillCost('arrow', v) || 0) + BB.shockBoltShockS(0)) : BB.shockS(v, 0);
+      if(e.logic === 'shock') return id === 'shockBolt' ? r2((skillCost('arrow', v) || 0) + BB.shockBoltShockS(0) + (Number(e.arc) || 0) /* RULES2 (2026-12-15): the lightning's arc, measured */) : BB.shockS(v, 0);
       // Cower N (2026-10-31, package ENG15, owner FF6): the number is Armor while it cowers, not a size: Cower's own price (the lost swing,
       // measured on 'shell') + Armor N's at COWER_ARMOR_UPTIME (the rounds it cowers: about 4 in 10 of a front unit's rounds after a hit).
       // 'shell' / 'flee' (a string) keep the plain price. By logic, not measured.
@@ -152,7 +152,7 @@
             S += c; parts.push(['context', k, c, zs.mult ? zs.mult + ' × ' + zs.inner + (c !== zs.S ? ' + dark sight' : '') : (c ? 'dark sight' : 'beside its flag or braces')]); return; } }
         // ENG12 (2026-10-28, owner L5): Shock and Shock Bolt by the 4-round rule, with the card's own Attack (bramblewood-budget.js shockS)
         if(k === 'shock' && SK.shock && SK.shock.logic === 'shock'){ const c = BB.shockS(v, card && card.attack); S += c; parts.push(['skill', k, c, '4-round rule']); return; }
-        if(k === 'shockBolt' && SK.shockBolt && SK.shockBolt.logic === 'shock'){ const c = r2((skillCost('arrow', v) || 0) + BB.shockBoltShockS(card && card.attack)); S += c; parts.push(['skill', k, c, 'Arrow ' + numOf(v) + ' + Shock']); return; }
+        if(k === 'shockBolt' && SK.shockBolt && SK.shockBolt.logic === 'shock'){ const c = r2((skillCost('arrow', v) || 0) + BB.shockBoltShockS(card && card.attack) + (Number(SK.shockBolt.arc) || 0) /* RULES2 (2026-12-15): + the arc, measured */); S += c; parts.push(['skill', k, c, 'Arrow ' + numOf(v) + ' + Shock' + (SK.shockBolt.arc ? ' + arc' : '')]); return; }
         if(BB.contextFlagCovered && BB.contextFlagCovered(k, effects)){ parts.push(['skill', k, 0, 'its braces carry the cost']); return; }
         { const cx = BB.contextS ? BB.contextS(k, v, inner=>{ const r = cardS(inner, card); missing.push(...r.missing); return r.S; }, BB.zeitGrantMult ? BB.zeitGrantMult(k, home) : undefined /* BAL11 */) : null; // CX5: inner misses reported
           if(cx){ S += cx.S; parts.push(['context', k, cx.S, cx.mult + ' × ' + cx.inner]); return; } }
