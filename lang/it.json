@@ -5706,5 +5706,9 @@
  "Treetops: Pounce +2 damage, Swift and Speed 2 units Evasive, no Flying dodge, Bounty +1.": "Chiome: Balzo +2 danni, unità Agili e con Velocità 2 Evasive, nessuna schivata in Volo, Taglia +1.",
  "Mud: Wait +{n} on coming in; no Speed 2, Swift or Pounce here (not flyers)": "Fango: Attesa +{n} all'ingresso; qui niente Velocità 2, Agile né Balzo (non ai volanti)",
  "Tailwind: Speed 2!": "Vento a favore: Velocità 2!",
- "caught the Tailwind: Speed 2 this round 🪁": "ha preso il vento a favore: Velocità 2 in questo turno 🪁"
+ "caught the Tailwind: Speed 2 this round 🪁": "ha preso il vento a favore: Velocità 2 in questo turno 🪁",
+ "The Bramblewood": "Il Bosco di Rovi",
+ "Beyond the Wood": "Oltre il Bosco",
+ "Maps 0-20 · The Bramblewood": "Mappe 0-20 · Il Bosco di Rovi",
+ "Maps 21-40 · Beyond the Wood": "Mappe 21-40 · Oltre il Bosco"
 }

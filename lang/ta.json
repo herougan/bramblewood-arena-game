@@ -5707,5 +5707,9 @@
  "Treetops: Pounce +2 damage, Swift and Speed 2 units Evasive, no Flying dodge, Bounty +1.": "மர உச்சிகள்: பாய்ச்சல் +2 சேதம், விரைவு அலகுகளும் வேகம் 2 அலகுகளும் தப்பிக்கும், பறப்புத் தவிர்ப்பு இல்லை, வெகுமதி +1.",
  "Mud: Wait +{n} on coming in; no Speed 2, Swift or Pounce here (not flyers)": "சேறு: உள்ளே வரும்போது காத்திரு +{n}; இங்கே வேகம் 2, விரைவான, பாய்ச்சல் இல்லை (பறப்பவைக்கு இல்லை)",
  "Tailwind: Speed 2!": "பின்காற்று: வேகம் 2!",
- "caught the Tailwind: Speed 2 this round 🪁": "பின்காற்றைப் பிடித்தது: இந்தச் சுற்றில் வேகம் 2 🪁"
+ "caught the Tailwind: Speed 2 this round 🪁": "பின்காற்றைப் பிடித்தது: இந்தச் சுற்றில் வேகம் 2 🪁",
+ "The Bramblewood": "பிராம்பிள்வுட்",
+ "Beyond the Wood": "காட்டுக்கு அப்பால்",
+ "Maps 0-20 · The Bramblewood": "வரைபடங்கள் 0-20 · பிராம்பிள்வுட்",
+ "Maps 21-40 · Beyond the Wood": "வரைபடங்கள் 21-40 · காட்டுக்கு அப்பால்"
 }
