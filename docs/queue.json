@@ -25,9 +25,9 @@
    "log": "/home/claude/wt-free/docs/design/freelv1-log-2026-12-15.md",
    "status": "done",
    "started": "2026-12-15T20:20:07",
-   "updated": "2026-12-15T20:36:24",
+   "updated": "2026-12-15T21:03:00",
    "last_log_line": "- First round's \"still open\" list is replaced by the gaps above; the socketed case is covered by the uid fix.",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "TESTFIX1215B",
@@ -53,9 +53,9 @@
    "log": "/home/claude/b1214/docs/design/balroad5-log-2026-12-15.md",
    "status": "done",
    "started": "2026-12-15T20:20:07",
-   "updated": "2026-12-15T20:24:12",
-   "last_log_line": "Smoke: 3 passed, 0 failed, 4 cached. DONE.",
-   "review": ""
+   "updated": "2026-12-15T21:03:00",
+   "last_log_line": "skspread2 322/322. Smoke below. No GitHub road (no deck changed). DONE.",
+   "review": "SHIP"
   }
  ]
 }
