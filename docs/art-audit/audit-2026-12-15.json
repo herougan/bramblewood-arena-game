@@ -1,0 +1,1192 @@
+{
+ "date": "2026-12-15",
+ "rows": [
+  {
+   "path": "art/scenes/canopy-floor.png",
+   "kind": "scene",
+   "checks": [
+    "data: SCENE_OF_MAP names it, file missing"
+   ],
+   "vision": "",
+   "action": "redo"
+  },
+  {
+   "path": "canonical/cards.json#barking-gecko-elder",
+   "kind": "card",
+   "checks": [
+    "data: card has no art"
+   ],
+   "vision": "",
+   "action": "redo"
+  },
+  {
+   "path": "canonical/cards.json#firehawk",
+   "kind": "card",
+   "checks": [
+    "data: card has no art"
+   ],
+   "vision": "",
+   "action": "redo"
+  },
+  {
+   "path": "canonical/cards.json#owl-scholar",
+   "kind": "card",
+   "checks": [
+    "data: card has no art"
+   ],
+   "vision": "",
+   "action": "redo"
+  },
+  {
+   "path": "canonical/cards.json#raccoon-burglar",
+   "kind": "card",
+   "checks": [
+    "data: card has no art"
+   ],
+   "vision": "",
+   "action": "redo"
+  },
+  {
+   "path": "canonical/cards.json#tithe-taker",
+   "kind": "card",
+   "checks": [
+    "data: card has no art"
+   ],
+   "vision": "",
+   "action": "redo"
+  },
+  {
+   "path": "art/battlefields/mabyss.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; grounds stay under 25 / 30)",
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mi.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m6",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mn.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m4",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mo.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mf",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/ms.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mw",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mv.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m10",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mx.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as m11",
+    "orphan: shadowed, assemble_arena.py MAP_ART_DERIVED draws this id"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m1-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 46; bright top over dark bottom 35; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m1.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 37; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m10.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 29; bright top over dark bottom 111; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m2-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 31; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 34; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m21.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 51; bright top over dark bottom 56; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m22.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 73; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m23.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 38; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m3.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 28; bright top over dark bottom 63; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m5-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 38; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m5.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 59; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m6.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 61; bright top over dark bottom 68; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m7-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m7.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/m8.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 56; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mb-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 48; bright top over dark bottom 83; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mb.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 47; bright top over dark bottom 59; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mbc.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 34; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mbk.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 61; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mbs.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; bright top over dark bottom 111; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mc-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 43; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mc.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 59; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mcm.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 92; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mcq.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 46; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/md-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 77; bright top over dark bottom 32; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/md.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 91; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mdg.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 41; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mdv.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 33; bright top over dark bottom 61; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/me.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 33; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mf.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; bright top over dark bottom 57; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mfj.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mfr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 78; bright top over dark bottom 43; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mfs.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 42; bright top over dark bottom 83; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mh.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 49; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mi.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 51; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mj-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 27; bright top over dark bottom 42; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mj3.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 48; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mk-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/ml-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 69; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/ml.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 26; bright top over dark bottom 114; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mm.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 72; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mp-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 32; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mp.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 31; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mpc.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 29; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mpd.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 57; bright top over dark bottom 69; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mq-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 49; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mq.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (bright top over dark bottom 55; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 32; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mrf.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 55; bright top over dark bottom 87; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/ms.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 34; bright top over dark bottom 87; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/msn.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 25; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/msr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 44; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mt.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 34; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mtg.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 32; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mtp.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 33; bright top over dark bottom 52; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mtr.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 38; bright top over dark bottom 73; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mtut.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 30; bright top over dark bottom 47; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/mx.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 43; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/my-2.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 29; bright top over dark bottom 65; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/my.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 46; bright top over dark bottom 41; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/battlefields/tw.png",
+   "kind": "floor",
+   "checks": [
+    "kind-fit: looks eye-level? (horizon step 34; grounds stay under 25 / 30)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/acid.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/autumn-leaf.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/bamboo.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/bone.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/bramble.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/brick.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/cloud-stone.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/coral.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/crystal.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/driftwood.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/feather.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/glow-moss.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/gold.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/honeycomb.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/ice.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/kelp.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/lava-rock.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/lily-pond.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/metal.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/moss.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/mud.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/obsidian.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/pine-bark.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/root.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/sand.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/sandy-beach.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/snow.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/stone.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/thorn.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/boardframes/wood.png",
+   "kind": "boardframe",
+   "checks": [
+    "orphan: not in ART19_FRAME (retired by the owner 12-06, kept in the repo)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/alley-cat.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/armored-mastiff.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/ash-cloud-condor.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/bee-swarmling.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/bramblewood-lynx.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/caustic-scorpion.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/forager-ant.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/glacier-wolf-pack.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/great-horned-owl.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/jaguar-stalker.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/otter-scout.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/otter-shieldback.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/silverback-brawler.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/terrier-pup.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/tunnel-wyrm.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/cards/war-panther.png",
+   "kind": "card",
+   "checks": [
+    "gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/m10.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mv"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/m11.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mx"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/m4.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mn"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/m6.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mi"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mf.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as mo"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mfr.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj1.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj2.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj3.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mj4.png",
+   "kind": "map",
+   "checks": [
+    "orphan: not in the game's list for this kind"
+   ],
+   "vision": "",
+   "action": "review"
+  },
+  {
+   "path": "art/maps/mw.png",
+   "kind": "map",
+   "checks": [
+    "kind-fit: same layout as ms"
+   ],
+   "vision": "",
+   "action": "review"
+  }
+ ],
+ "warn_only": {}
+}
