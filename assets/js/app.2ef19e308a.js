@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '343dd19a5f82', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'e9841899dcba', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13270,8 +13270,9 @@ async function enterLiveMatch(row){
     oppDeck: oppDeck || {}, oppCharacter: oppCharacter || 'castle',
   });
 }
+function liveKnownDeck(deck){ const defs = getCardDefs(), out = {}; Object.keys(deck || {}).forEach(id=>{ const n = Math.min(DECK_SIZE, Math.floor(Number(deck[id]) || 0)); if(Object.prototype.hasOwnProperty.call(defs, id) && n > 0) out[id] = n; }); return out; }
 function startLiveRankedMatch(cfg){
-  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: publicDeck(cfg.oppDeck)});
+  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck))});
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
   const p1Deck = cfg.mySeat===1 ? cfg.myDeck : cfg.oppDeck;
@@ -13300,11 +13301,21 @@ function startLiveRankedMatch(cfg){
   renderPlay();
   if(cfg.role==='host') broadcastLiveState();
 }
+function netClean(v, depth, seen){
+  seen = seen || {n: 0}; depth = depth || 0;
+  if(depth > 24 || ++seen.n > 100000) return null;
+  if(typeof v === 'string') return v.replace(/[<>"`]/g, '');
+  if(!v || typeof v !== 'object') return (typeof v === 'number' || typeof v === 'boolean') ? v : null;
+  if(Array.isArray(v)) return v.map(x=> netClean(x, depth + 1, seen));
+  const out = {};
+  Object.keys(v).forEach(k=>{ if(k === '__proto__' || k === 'constructor' || k === 'prototype') return; out[k.replace(/[<>"`]/g, '')] = netClean(v[k], depth + 1, seen); });
+  return out;
+}
 function liveMatchChannel(matchId){
   if(!sbClient) return null;
   const ch = sbClient.channel('live-match-'+matchId, {config:{broadcast:{self:false}}});
-  ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(payload); });
-  ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(payload); });
+  ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); });
+  ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
   ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); });
   ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
@@ -20119,7 +20130,7 @@ async function gdJoin(code){
 function gdCpuDelay(T, seat){ const first = !T || (T.round | 0) <= 1, ms = Math.round(first ? 500 + Math.random() * 1000 : 500 + Math.random() * 2500); try{ (GD.cpuDrawn = GD.cpuDrawn || []).push({round: T ? T.round : 0, seat, ms}); if(GD.cpuDrawn.length > 60) GD.cpuDrawn.shift(); }catch(e){} return ms; }
 function gdBegin(kind, code, host, opts){
   opts = opts || {};
-  let transport = opts.transport || (kind === 'live' ? CoopM.supabaseTransport(sbClient, opts.key || code, {private: !!GD.server4p}) : kind === 'local' ? CoopM.broadcastChannelTransport(opts.key || code) : null);
+  let transport = opts.transport || (kind === 'live' ? CoopM.supabaseTransport(sbClient, opts.key || code, {private: !!GD.server4p, clean: netClean  }) : kind === 'local' ? CoopM.broadcastChannelTransport(opts.key || code) : null);
   if(!transport){ if(!host){ gdNote(TX('ui.ar3-not-found')); return; } GD.hub = CoopM.createHub(); kind = 'solo'; }
   const peerId = opts.peerId || (kind === 'live' ? cloudUserId : gdLocalPeerId());
   if(!transport) transport = GD.hub.connect(peerId);
