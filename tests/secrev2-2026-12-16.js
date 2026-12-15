@@ -84,9 +84,9 @@ ok(/oppDeck: liveKnownDeck\(publicDeck\(cfg\.oppDeck\)\)/.test(fn('startLiveRank
   const t = fs.readFileSync(path.join(ROOT, f), 'utf8'); ok(!/[A-Za-z0-9._%+-]+@gmail\.com/i.test(t), `${f}: no account e-mail address`); });
 const sqlP = path.join(ROOT, 'supabase/proposed/secrev2-2026-12-16.sql'), recP = path.join(ROOT, 'supabase/proposed/secrev2-2026-12-16.md');
 ok(fs.existsSync(sqlP) && fs.existsSync(recP), 'the proposed SQL and its record are filed');
-if(fs.existsSync(sqlP)){ const q = fs.readFileSync(sqlP, 'utf8');
+if(fs.existsSync(sqlP)){ const q = fs.readFileSync(sqlP, 'utf8'), code = q.split('\n').filter(l=> !/^\s*--/.test(l)).join('\n'); // the statements, not the commented rollbacks
   ok(/NOT applied/i.test(q) && /apply it/i.test(q), 'the SQL says it is not applied and waits for "apply it"');
-  ok(!/\bdisable row level security\b/i.test(q) && !/grant (all|insert|update|delete)[^;]* to anon/i.test(q), 'the SQL keeps RLS on and grants anon no writes'); }
+  ok(!/\bdisable row level security\b/i.test(code) && !/grant (all|insert|update|delete)[^;]* to anon/i.test(code), 'the SQL keeps RLS on and grants anon no writes'); }
 
 console.log(`secrev2-2026-12-16: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
