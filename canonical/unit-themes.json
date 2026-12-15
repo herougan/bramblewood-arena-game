@@ -13945,7 +13945,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -40918,13 +40918,13 @@
    "animalGroup": "crow",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 1,
    "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 2,
+    "attack": 1,
     "health": 4,
     "dmg": "physical",
     "resist": []
@@ -54187,7 +54187,7 @@
     "rarityStep": 2,
     "eff": {
      "attack": 1.5,
-     "health": 1.63
+     "health": 1.86
     },
     "N": 28.34,
     "N2": 140.11,
