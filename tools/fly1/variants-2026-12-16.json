@@ -108,6 +108,74 @@
     "wolf-spider-mother": 1
    },
    "leader": "thistle-baron"
+  },
+  {
+   "id": "os-ground-noleader",
+   "base": "os",
+   "leader": null,
+   "mods": [
+    "ground"
+   ],
+   "name": "Open Skies, Flying off + budget stats, no leader"
+  },
+  {
+   "id": "os-nofly-noleader",
+   "base": "os",
+   "leader": null,
+   "mods": [
+    "nofly"
+   ],
+   "name": "Open Skies, Flying off, no leader"
+  },
+  {
+   "id": "os-ground-baron",
+   "base": "os",
+   "leader": "thistle-baron",
+   "mods": [
+    "ground"
+   ],
+   "name": "Open Skies, Flying off + budget stats, Thistle Baron"
+  },
+  {
+   "id": "os-nofly-baron",
+   "base": "os",
+   "leader": "thistle-baron",
+   "mods": [
+    "nofly"
+   ],
+   "name": "Open Skies, Flying off, Thistle Baron"
+  },
+  {
+   "id": "os-noesprit",
+   "base": "os",
+   "mods": [
+    "noesprit"
+   ],
+   "name": "Open Skies, the Sky-Sovereign without Esprit"
+  },
+  {
+   "id": "os-nokinship",
+   "base": "os",
+   "mods": [
+    "nokinship"
+   ],
+   "name": "Open Skies, the Sky-Sovereign without Kinship (Lv 4 skill)"
+  },
+  {
+   "id": "os-cost1",
+   "base": "os",
+   "mods": [
+    "cost1"
+   ],
+   "name": "Open Skies, the free cards cost 1 Lumber (same stats)"
+  },
+  {
+   "id": "os-cost1fit",
+   "base": "os",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Open Skies, the free cards cost 1 Lumber + budget stats"
   }
  ]
 }
