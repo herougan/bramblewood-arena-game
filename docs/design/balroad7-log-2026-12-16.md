@@ -15,3 +15,16 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
 
 ## Notes
 - 00:15 start: fresh (no log). Work dir /home/claude/work/balroad7.
+- 00:35 side 8 (mz, The Mycelium Deep): it opens after Map 10, so it plays Map 10's reference deck against Map 8 level enemies (Lv 2,
+  elite / boss Lv 3). Health at its own on all five; Shield (raw) 8-A-1 rule 10, 8-A-2 ov 9 / rule 10, 8-A-3 ov 3 / 15, 8-A-4 ov 13 / 15,
+  8-A-5 ov 26 / 30. Shield at 2x the rule moves little (8-A-3 93 -> 88 at 100 games, seeds 7300; BALROAD5: 8-A-5 at 150 still 60).
+- 00:38 new lever: skirmish_pass weak --random=K (K legal decks of the fight's list drawn at random, any strength, screened at --scan
+  games ranked by gap + your bramble's damage, the best 6 at the full games, then the measured one-card steps). Earlier rounds only
+  tried one-card steps or decks ordered by the predicted strength. Round 1: --random=120 --scan=40, 200 games, seeds 7300, on side 8
+  (5), the brief's 10 too-easy main fights, 4-1 / 17-8, and 3-A-4 / 3-A-5 (the new lever): balroad7-r1e / -r1h.jsonl, work/balroad7/r1.log.
+- 01:12 round 1 side 8 (random 120 + steps, 200 games, seeds 7300; balroad7-r1e.jsonl): every random legal deck of side 8's list plays
+  easier than its deck now (97-100% at 40 games; 69-188 legal decks a fight under K14), so the decks there are already the list's strongest.
+  Steps: 8-A-2 96 -> 89.5 (Plague Gnat Cloud x2 -> Hawthorn Shieldbug x2), 8-A-5 83.5 -> 78 (Puffball Bombardier x2 -> Plague Gnat Cloud);
+  8-A-3 95, 8-A-4 78.5 unmoved. (A first try drew K14's 1-copy cap: decks of singles; fixed, file balroad7-r1e-k14cap.jsonl kept.)
+  The machine is shared (load 6-9 on 2 cores: other agents' trials, perf scans under the lock), so a fight takes 6-9 min. Round 1b:
+  the too-hard fights (random 120) then the too-easy main ones (random 60 + steps): run1b.sh, r1b.log.
