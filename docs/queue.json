@@ -9,10 +9,10 @@
    "agent": "",
    "brief": "/home/claude/briefs/agent2-stage1.md",
    "log": "docs/design/agent2-log-2026-12-15.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-15T18:18:14",
-   "updated": "2026-12-15T18:18:14",
-   "last_log_line": "- 18:35 plan: (1) docs/queue.json (main checkout copy, flock) + tools/agent/queue.py + resume.py (stale = log >15 min, no process in the worktree; exit 1 on a running item without a log). (2) tools/ag",
+   "updated": "2026-12-15T19:04:38",
+   "last_log_line": "- 19:04 final: CHANGELOG entry; disk.py hint only for worktrees idle 24 h (another agent's fresh /tmp/br5base showed one); tests: agent2 48/48, size-budget 5/5, hooks1 pass, check_skills 0 problems, s",
    "review": ""
   }
  ]

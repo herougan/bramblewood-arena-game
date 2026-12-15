@@ -110,7 +110,8 @@ def report(top=12):
         i = wt_info(w['worktree'], procs)
         br = w.get('branch', '').replace('refs/heads/', '') or w.get('HEAD', '')[:9]
         tag = 'IN USE' if i['users'] else ('merged' if i['merged'] else 'unmerged') + ('' if i['clean'] else ', changes')
-        hint = f"  remove: git worktree remove --force {w['worktree']}" if not i['users'] and i['merged'] and i['clean'] else ''
+        idle = i['changed'] is not None and time.time() - i['changed'] > DAY
+        hint = f"  remove: git worktree remove --force {w['worktree']}" if idle and not i['users'] and i['merged'] and i['clean'] else ''
         print(f"  {sz.get(w['worktree'], 0) / GB:5.2f} GB  {age_text(time.time() - i['changed']) if i['changed'] else '-':>6}  "
               f"{tag:<18} {w['worktree']} [{br}]{hint}")
     skip = {str(root.resolve())} | {str(Path(w['worktree']).resolve()) for w in wts}
