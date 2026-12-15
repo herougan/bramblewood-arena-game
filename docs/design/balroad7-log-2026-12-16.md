@@ -7,11 +7,11 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
 (leaders, first-clear cards, deck size kept), SKSPREAD2's one-new-skill-in-the-first-fight rule (okDeck).
 
 ## Steps
-- [ ] 1 side 8 The Mycelium Deep (8-A-1..8-A-5 too easy)
-- [ ] 2 side 3 3-A-4 / 3-A-5 too hard: only a new lever
-- [ ] 3 main out: too easy 1-1, 1-2, 2-2, 6-1, 6-2, 6-4, 10-2, 11-4, 9-6, 2-4; too hard 4-1, 17-8; Map 6 legal swaps note
-- [ ] 4 verify on road seeds, apply, GitHub road (balroad7-N) until stop rule
-- [ ] 5 tests (fights / decks read, pale-desert if 18-A, skspread2, level-curve, unit-themes, card matrix, smoke), CHANGELOG, decisions
+- [x] 1 side 8 The Mycelium Deep (8-A-1..8-A-5 too easy)
+- [x] 2 side 3 3-A-4 / 3-A-5 too hard: only a new lever
+- [x] 3 main out: too easy 1-1, 1-2, 2-2, 6-1, 6-2, 6-4, 10-2, 11-4, 9-6, 2-4; too hard 4-1, 17-8; Map 6 legal swaps note
+- [x] 4 verify on road seeds, apply, GitHub road (balroad7-N) until stop rule
+- [x] 5 tests (fights / decks read, pale-desert if 18-A, skspread2, level-curve, unit-themes, card matrix, smoke), CHANGELOG, decisions
 
 ## Notes
 - 00:15 start: fresh (no log). Work dir /home/claude/work/balroad7.
@@ -66,3 +66,23 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   200 games, 9100): main 130 in band / 131 within 10 / 1 beyond 20 (was 127 / 129 / 1), side 8 / 9 / 2 (was 8 / 9 / 5). Only the 8 fights
   moved, each = its trial: 16-7 50.5 -> 44.5 IN, 9-6 76 -> 67 IN, 6-1 99.5 -> 98 IN, 6-4 88 -> 85, 8-A-2 93 -> 88, 8-A-3 94.5 -> 87.5,
   8-A-4 81.5 -> 71, 8-A-5 80 -> 66.5. Main stop met; side 11+ not reachable (side 8's list, 3-A's weakest decks). Round 3: two steps.
+- 03:05 round 3 = two steps (GitHub scan from each fight's best one-step deck, seeds 5100; balroad7-gs3.jsonl), verified on 9100 / 7300
+  (balroad7-vf3a / -vf3b): kept 6-4 Snapping Reeds Raft Spider x3 -> Anhinga Spearbird x4, Nutria 2 -> 1 (+ Shield 12): 85 -> 78 IN /
+  80.5 -> 80.5 (fresh 400 games 3.5 closer); 10-2 Quill Path Barkplate Beetle x4 -> Ladybird Guard x4, Cunning Vixen 2 -> 1, Robin 2 -> 3:
+  92.5 -> 90 IN / 93 -> 91. Dropped: 2-4 (77-78 on 5100, verify next), 6-2 (95 keeping Raft Spider), 8-A-3 (83). Applied (fixes-kept, 10 fights).
+- 02:40 resumed after a server restart (log times before this line ran ahead of the clock; from here they are the machine's). The 2-4
+  verify ran before the restart (balroad7-vf4a / -vf4b): 2-4 Harvest Mice Skylark x4 -> Springtail Hopper x4 (its first-clear pack card,
+  SKIRMISH_FIRST_PACK_CARDS), Cottontail -> Meadow Rabbit: 81 -> 79 / 82 -> 77 (3.5 closer; no longer beyond 20): kept. First-clear check
+  redone with the 138-entry table too: no fight lost its card since price6-3. Applied (11 fights), rebuilt; road balroad7-2 next.
+- 02:50 road balroad7-2 (GitHub 49617749263, 200 games, 9100, at 83b0c70db): main 132 in band / 132 within 10 / 0 beyond 20 (balroad6-1:
+  127 / 129 / 1), side 8 / 9 / 2 (8 / 9 / 5). The 11 fights = their trials; nothing else moved. Stop: no round 4. Every fight still out
+  sits 5+ points off its band at its best measured two-step deck on the tune seeds (2-4 77, 6-2 95, 8-A-3 83, 1-2 95.5, 2-2 96.5), and the
+  one-step neighbourhood is flat for 1-1 / 8-A-1 (100), 8-A-4, 11-4 (in band on 5100 / 7300, out on 9100), 4-1 / 17-8 (every list step harder).
+  Side 11+ is out of the allowed levers' reach (side 8: the list's strongest decks at 2x Shield; 3-A-4 / 3-A-5: BALROAD5-3's Health call).
+- 02:50 unit_themes.js regenerated canonical/unit-themes.json; the named test set (work/balroad7/tests.regex: BALROAD6's 30 + unit-themes) running.
+- 03:20 tests: named set (work/balroad7/tests.regex, 31): 19 passed, 12 failed; the 12 fail on base ef8a5d295 too with the same failing
+  checks (work/balroad7/tdiff: winrate-panel, lead, thematic, en8, content18, skir1 24 / 24, content2, pref, road-rarity, level-curve 31/34
+  both, node-ids, shields 1921/1932 both). skspread2 322/322, unit-themes 15953/15953. level-curve's Shield-above-the-rule count 42 -> 48
+  (at most 50). Card matrix and smoke next.
+- 03:35 card matrix: 0 failures, 0 golden diffs, 61 stalemates (= before). Smoke: 7 passed, 0 failed. The scratch branch balroad7-try could
+  not be deleted (the proxy answers 403 to a ref delete): left on origin for the coordinator. CHANGELOG. DONE.
