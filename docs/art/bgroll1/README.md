@@ -1,0 +1,12 @@
+# BGROLL1 (2026-12-15): tentative scene art rolled out
+
+All files are **tentative art 2026-12-15** (owner 12-15 08:40). The old files stay in `art/`; the owner's later picks swap these by replacing the file named here (same name) or removing the id from `TENT_BG` / `TENT_FLOOR` (arena_app.js) or deleting `art/tentative/map-<id>.png` (assemble_arena.py then falls back to `art/maps/<id>.png`).
+
+| Kind | Files | Where it shows | Source |
+|---|---|---|---|
+| Battle background (eye level) | `art/tentative/bg-<id>.png`, 41 maps (m1 m4 m7 are the ART32 pilots, 384x216 re-quantized to 64 colours; the other 38 are ART30, 344x192) | `body.fight-art.pg-in-match::before`, the page around the board, under a .55-.72 veil graded by the picture's own top / bottom colours (`syncFightBackdrop`) | /home/claude/art30/fin, /home/claude/art32/fin |
+| Battle floor (top-down, wide) | `art/tentative/floor-m1|m4|m7.png` (353x160) | `.bfg` ground of those three maps (`TENT_FLOOR`); the other maps keep today's floor and ground | ART32 pilot |
+| Map art (near-isometric) | `art/tentative/map-m1|m4|m7.png` (384x216) | `--map-art` for those maps (map, map card, results banner); the maps derived from m4 (mn, mlb, muc) still derive from the old `art/maps/m4.png` | ART32 pilot |
+| Field art | `art/fields/{desertchill,gatorchannels,highbranches,mudflats,stalactites,timberfall}.png` (256x256) | FIELD_ART entries that were waiting for a picture (they showed the icon) | ART31 |
+
+QA (tools/art/qa.py, 2026-12-15): fields 6 x pass on every check (the only "fail" is the duplicate check against its own copy). Backgrounds (type scene): every check passes except size (344x192 / 384x216 vs the scene type's 128x128, which is not the new kind); text-like marks warn on 9 pictures (looked at in the fight shots, no writing seen). Floors (type ground): size only; stray pixels warn on m1, m7, banding on m4. Pilot map art (type map): size; m1 banding fail (3.44/1000), calm band warn/fail on all three (the trail and nodes are drawn over the middle band: look at them on the real map before picking).

@@ -10148,6 +10148,11 @@
       radial-gradient(ellipse 85% 60% at 50% 42%, color-mix(in srgb, var(--fight-a, var(--page-wood-2)) 58%, #100d0a) 0%, transparent 78%),
       linear-gradient(180deg, color-mix(in srgb, var(--fight-a, var(--page-wood-2)) 40%, #110e0b) 0%, color-mix(in srgb, var(--fight-b, var(--page-wood)) 40%, #0c0a08) 55%, color-mix(in srgb, var(--fight-b, var(--page-wood)) 22%, #060504) 100%) !important;
     background-repeat:no-repeat !important; background-attachment:fixed !important;}
+  /* 2026-12-15 (package BGROLL1): tentative art 2026-12-15: the map's eye-level background (--fight-art) fills the page around the board, graded by its own colours (--fight-a/-b, syncFightBackdrop) under a .55-.72 veil so the HUD, the castles and the hand keep their contrast; the board's floor sits on top */
+  body.fight-art.pg-in-match{isolation:isolate;} /* its own stacking context: the picture (z -1) paints over the body's own gradient, under the page */
+  body.fight-art.pg-in-match .hud-opponent-tag, body.fight-art.pg-in-match .hud-ref-tag{color:#f4ecd8 !important; background:rgba(14,10,6,.66); border-radius:10px; padding:2px 8px;} /* the HUD's plain text over the picture: a dark chip, 4.5:1 or better */
+  body.fight-art.pg-in-match::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; image-rendering:pixelated;
+    background:linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--fight-a, #1b2418) 34%, #0a0806) 58%, transparent) 0%, color-mix(in srgb, color-mix(in srgb, var(--fight-b, #1b2418) 26%, #080605) 74%, transparent) 100%), var(--fight-art) center top / cover no-repeat;}
   /* Names sit higher, leaving the middle of the art (eyes) clear. */
   /* 2026-10-08 (user: "the name label might need to be higher; if the name is just 1 row, make the
      scroll a little thicker"): closer to the top edge, and never thinner than a comfortable band;

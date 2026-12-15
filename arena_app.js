@@ -10366,11 +10366,15 @@ const ART_V = __ART_V__; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj' /* 2026-12-13 (MAPS3, owner table skmap2): ART28 battle floors */,'mtg','mcm','mrf','mdd','msf','msn' /* 2026-12-12 (MAPS2): ART27a battle floors art/battlefields/<id>.png */,'m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg' /* 2026-12-07 (ART26): the maps that had no battle floor; mabyss's picture (a bright shallow reef) is kept as a spare, not wired: the Abyss is the dark deep with its own murk and marine snow */]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
+// 2026-12-15 (package BGROLL1): tentative art 2026-12-15 (the owner's later picks swap it; docs/art/bgroll1/README.md): TENT_FLOOR = the pilot top-down floors (art/tentative/floor-<id>.png, wide, replace the square ground);
+// TENT_BG = eye-level battle backgrounds (art/tentative/bg-<id>.png) shown AROUND the board (body.fight-art, syncFightBackdrop); the old floors, grounds and maps stay in art/.
+const TENT_FLOOR = new Set(['m1', 'm4', 'm7']);
+const TENT_BG = new Set(["m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);
 const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){
   if(document.getElementById('art19Css')) return;
   const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
-  const gr = [...ART19_BF].filter(id=> ART_V['grounds/' + id]).map(id=> `.battlefield.bfg-${id}{--bf-ground:url(${artUrl('grounds/' + id)})}`); // 2026-12-03 (UI1203): top-down close-up grounds (art/grounds/<id>.png), the floor where one exists
+  const gr = [...ART19_BF].filter(id=> ART_V['grounds/' + id] || TENT_FLOOR.has(id)).map(id=> `.battlefield.bfg-${id}{--bf-ground:url(${TENT_FLOOR.has(id) ? artUrl('tentative/floor-' + id) : artUrl('grounds/' + id)})}`); // 2026-12-03 (UI1203): top-down close-up grounds (art/grounds/<id>.png), the floor where one exists
   const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(${artUrl('boardframes/' + f)})}`);
   const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr, gr).join('\n'); document.head.appendChild(s);
 }
@@ -10383,7 +10387,7 @@ function art19Cls(id, m){
   const n = 1 + (ART19_BF_ALT[id] || 0);
   if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n; // per fight, from the clock: the fight's own random draws stay as they were
   const v = n > 1 && m ? m.bf19v : 1;
-  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] ? ' bfg bfg-' + id : '') + fr; // UI1203: bfg = a top-down ground replaces the angled floor
+  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] || TENT_FLOOR.has(id) ? ' bfg bfg-' + id : '') + fr; // UI1203: bfg = a top-down ground replaces the angled floor
 }
 function battlefieldMapClass(m){
   const override = loadBattlefieldBgOverride();
@@ -43478,6 +43482,11 @@ function syncFightBackdrop(m){
   const bf = document.getElementById('battlefieldEl'); if(!bf || !m || matchState !== m) return;
   const cs = getComputedStyle(bf), art = (/url\("?([^")]+)"?\)/.exec(cs.backgroundImage) || [])[1] || '', key = bf.className.replace(/\s+/g, ' ') + '|' + art;
   const apply = pal=>{ if(!pal) return; document.body.style.setProperty('--fight-a', _rgbCss(pal[0])); document.body.style.setProperty('--fight-b', _rgbCss(pal[1])); document.body.classList.add('fight-bg'); };
+  // 2026-12-15 (package BGROLL1): tentative art 2026-12-15: the map's eye-level background fills the page around the board; its own colours are the grade
+  const bgId = ((/\bbf19-([a-z0-9]+)/.exec(bf.className) || [])[1] || ''), bgUrl = TENT_BG.has(bgId) ? artUrl('tentative/bg-' + bgId) : '';
+  if(bgUrl){ document.body.style.setProperty('--fight-art', `url(${bgUrl})`); document.body.classList.add('fight-art');
+    const hit = _fightPal.get('bg|' + bgId); if(hit) apply(hit); else fightPaletteFromArt(bgUrl).then(p=>{ if(p){ _fightPal.set('bg|' + bgId, p); if(matchState === m) apply(p); } }); return; }
+  document.body.classList.remove('fight-art'); document.body.style.removeProperty('--fight-art');
   if(_fightPal.has(key)){ apply(_fightPal.get(key)); return; }
   const cssPal = fightPaletteFromCss(bf); _fightPal.set(key, cssPal); apply(cssPal);
   if(art) fightPaletteFromArt(art).then(p=>{ if(p){ _fightPal.set(key, p); if(matchState === m) apply(p); } });
