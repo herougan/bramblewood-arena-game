@@ -184,7 +184,7 @@ function makeCopies(o){
   ok(/!defs\[id\]\.derivedFrom/.test(fnSrc('getDraftableIds')), '3. a fight-only copy never shows in a card pool');
   const push = fnSrc('cloudPushCardLevels'), pull = fnSrc('cloudPullState');
   ok(/copies: cloudCopiesOf\(id\)/.test(push) && /cloudCopiesColumnMissing/.test(push) && /level: myCardLevels\[id\]/.test(push), '3. the push sends each card\'s best level and its copies, and drops the copies if the column is missing');
-  ok(/'card_id, level, copies'/.test(pull) && /cloudApplyCopyLevels\(unlocks\)/.test(pull) && /copyModelSyncAll\(\)/.test(pull), '3. the pull reads the copies and never lowers one'); }
+  ok(/'card_id, level, copies'/.test(pull) && /cloudApplyCopyLevels\(unlocks[,)]/.test(pull) /* 2026-12-15 (SYNC2): + base, lost */ && /copyModelSyncAll\(\)/.test(pull), '3. the pull reads the copies and never lowers one'); }
 { const sql = fs.readFileSync(path.join(ROOT, 'supabase', 'migrations', '20261019_card_copy_levels.sql'), 'utf8');
   ok(/APPLIED 2026-10-19/.test(sql) && /alter table public\.player_card_unlocks add column if not exists copies jsonb/.test(sql) && /check \(public\.card_copies_ok\(copies\)\)/.test(sql), '3. the proposed SQL adds player_card_unlocks.copies with a shape check');
   ok(!fs.readdirSync(path.join(ROOT, 'supabase', 'proposed')).some(f=> /card_copy/.test(f)), '3. applied: moved out of supabase/proposed'); }
