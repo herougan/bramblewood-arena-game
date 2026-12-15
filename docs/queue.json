@@ -263,8 +263,8 @@
    "log": "/home/claude/wt-fly/docs/design/fly1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T06:39:23",
-   "updated": "2026-12-16T07:22:03",
-   "last_log_line": "tools/fly1/ci-job.json on scratch branch fly1-try). CHANGELOG shortened; backlog FLY1 / LEADSKILL1 one line each, FREECARD1 added.",
+   "updated": "2026-12-16T07:28:35",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
