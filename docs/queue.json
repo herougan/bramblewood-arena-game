@@ -163,10 +163,10 @@
    "agent": "a79234d2ec20b62fb",
    "brief": "/home/claude/briefs/aicap2.md",
    "log": "/home/claude/aicap2/aicap2-log.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T00:24:00",
-   "updated": "2026-12-16T00:24:00",
-   "last_log_line": "",
+   "updated": "2026-12-16T02:55:20",
+   "last_log_line": "- 02:54 DONE: canary PASS (6 screens, 0 new errors, 0-1.3% px). CHANGELOG committed; commits reordered (droppable art last); pushed origin/aicap2 d675aa341. Kept: /home/claude/music-gm (spessasynth no",
    "review": ""
   },
   {
