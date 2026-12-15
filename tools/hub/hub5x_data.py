@@ -68,13 +68,15 @@ def _road_stats(f, date, rows):
     maps = {}
     for m, rs in by.items():
         t = tot(rs); t['gap'] = int(round(sum(gap(r) for r in rs) / len(rs))); t['abs'] = sum(abs(gap(r)) for r in rs) / len(rs)
-        t['no'] = rs[0]['mapNo']; t['name'] = rs[0]['mapName']
+        t['no'] = rs[0]['mapNo']; t['name'] = rs[0]['mapName']; t['side'] = bool(rs[0].get('side'))
         t['fights'] = [[r['code'], r.get('name', ''), r['win'], r['target'], r.get('lo'), r.get('hi'), r.get('green') == 'green'] for r in sorted(rs, key=lambda r: (str(r['code'])))]
         maps[m] = t
     m20 = [r for r in rows if r['mapNo'] <= 20]; m40 = [r for r in rows if r['mapNo'] <= 40]
     worst = sorted([v for v in maps.values() if v['no'] <= 20], key=lambda v: -v['abs'])[:3]
+    worst_main = sorted([v for v in maps.values() if v['no'] <= 20 and not v['side']], key=lambda v: -v['abs'])[:3]   # 2026-12-16 (AGENT2-S2): checkin.py
     return {'file': f, 'tag': os.path.basename(f)[len('skirmish-pass-'):-len('.jsonl')], 'date': date, 'games': rows[0].get('games'),
-            't20': tot(m20), 't40': tot(m40), 'maps': maps, 'worst': [[w['name'], w['no'], int(w['gap'])] for w in worst]}
+            't20': tot(m20), 'main20': tot([r for r in m20 if not r.get('side')]), 'side20': tot([r for r in m20 if r.get('side')]),
+            'worst_main': [[w['name'], w['no'], int(w['gap'])] for w in worst_main], 't40': tot(m40), 'maps': maps, 'worst': [[w['name'], w['no'], int(w['gap'])] for w in worst]}
 
 
 def road_line(rd):

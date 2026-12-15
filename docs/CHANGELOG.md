@@ -1,6 +1,6 @@
 ## 2026-12-16 Package AGENT2-S2 - agent tools stage 2 (tools and docs only)
-- **resume.py:** a package started less than 20 min ago (`--grace`) is not STALE / NO LOG yet; a stale row lists the processes still alive in its worktree and the SendMessage text says "do not restart them".
-- **tools/agent/checkin.py:** the check-in state from files in under 25 lines (live main sha, packages merged but not live, queue, open decisions, road numbers, disk).
+- **resume.py:** a package started less than 20 min ago (`--grace`) is not STALE / NO LOG yet; a row with an old log but processes alive in its worktree is QUIET (not STALE; the text lists them by program and script and says "do not restart them"); STALE stays for no process.
+- **tools/agent/checkin.py:** the check-in state from files in under 25 lines (live main sha, packages merged or committed straight on the batch but not live, queue, open decisions, main-road and side-map numbers separately, disk). `hub5x_data.road()` also returns main20 / side20 / worst_main.
 - **Agent files:** ten code agents have a "Find code" line (funcs.py, callers.py, tests_for.py); all 16 point to `docs/guides/agent-report.md` (one report format). ui-craft skill pointed to a missing `gen/shoot.py`: now `docs/design/uisweep-mock/shoot.py`.
 - `tests/agent2s2-2026-12-16.js`: frontmatter and named files of every skill and agent.
 

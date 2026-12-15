@@ -31,18 +31,23 @@ def sh(*cmd):
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--batch', default='batch-1023e')
+    ap.add_argument('--batch', default=None, help='default: the main checkout\'s current branch')
     o = ap.parse_args(argv)
     root, here = main_root(), Path(__file__).resolve().parents[2]
+    o.batch = o.batch or git(root, 'rev-parse', '--abbrev-ref', 'HEAD') or 'main'
     out = []
     ls = git(root, 'ls-remote', 'origin', 'main')
     live = ls.split()[0] if ls else None
     out.append(f"live main: {live[:9] if live else 'unknown (git ls-remote failed)'}")
     tip = git(root, 'rev-parse', '--short', o.batch)
     if live and tip and git(root, 'cat-file', '-e', live + '^{commit}') is not None:
-        titles = (git(root, 'log', '--merges', '--format=%s', f'{live}..{o.batch}') or '').splitlines()
+        titles = (git(root, 'log', '--first-parent', '--format=%s', f'{live}..{o.batch}') or '').splitlines()
         n = git(root, 'rev-list', '--count', f'{live}..{o.batch}')
-        ids = [m.group(1) for t in titles for m in [re.match(r"Merge branch '([^']+)'", t)] if m]
+        ids, seen = [], set()
+        for t in titles:   # merge commits name the branch; a commit made straight on the batch starts with "PKGID:"
+            m = re.match(r"Merge branch '([^']+)'", t) or re.match(r'([A-Z][A-Z0-9]*\d[A-Z0-9-]*):', t)
+            if m and m.group(1).lower() not in seen:
+                seen.add(m.group(1).lower()); ids.append(m.group(1))
         out.append(f"{o.batch} {tip}: {n} commits not live; merged packages: {', '.join(reversed(ids)) or 'none'}")
     else:
         out.append(f"{o.batch} {tip or 'missing'}: live sha not in the local repo (git fetch origin main), so what is not live is unknown")
@@ -57,9 +62,10 @@ def main(argv):
         from hub5x_data import road
         rd = road(str(here))
         if rd:
-            a = rd['t20']
-            out.append(f"road {rd['tag']} ({rd['date']}): Maps 0-20 {a['band']} in band, {a['w10']} within 10, {a['b20']} beyond 20 of {a['n']}; worst "
-                       + ', '.join(f'{n} {g:+d}' for n, _, g in rd['worst']))
+            a, b = rd['main20'], rd['side20']
+            out.append(f"road main {rd['tag']} ({rd['date']}): Maps 0-20 {a['band']} / {a['w10']} / {a['b20']} (in band / within 10 / beyond 20) of {a['n']}; worst "
+                       + ', '.join(f'{n} {g:+d}' for n, _, g in rd['worst_main']))
+            out.append(f"road side maps: {b['band']} / {b['w10']} / {b['b20']} of {b['n']}")
         else:
             out.append('road: no measure found')
     except Exception as e:  # the check-in must still print

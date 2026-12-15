@@ -45,8 +45,10 @@ try {
   ok(/STALE\s+PKGA \(log 20 min old/.test(o.stdout) && /SendMessage to: agent-123/.test(o.stdout), 'a log unchanged for 20 min and no process: stale, with the agent id');
   ok(/Resume package PKGA in .*wt-a on branch pkg-a: read your log log\.md first \(last line: "- Next: step 2"\), then your brief \/briefs\/a\.md/.test(o.stdout), 'the resume text names the log, its last line and the brief');
   const h = holder(WT);
-  ok(/STALE\s+PKGA.*1 process\(es\) still running/.test(r().stdout) && /still running in your worktree \(do not restart/i.test(r().stdout), 'AGENT2-S2: a stale row lists the processes alive in its worktree in the resume text');
-  ok(/running\s+PKGA.*grace|running\s+PKGA/.test(r('--grace', '20').stdout) && !/STALE/.test(r('--grace', '20').stdout), 'AGENT2-S2: started just now = inside the 20-minute grace, not STALE');
+  const qo = r().stdout;
+  ok(/QUIET\s+PKGA \(log 20 min old, 1 process\(es\) alive: resume only if the harness said the agent stopped\)/.test(qo) && !/STALE/.test(qo) && /still running in your worktree \(do not restart/i.test(qo), 'AGENT2-S2: log old + a process alive in the worktree = QUIET (not STALE), the processes listed in the resume text');
+  ok(/pid \d+ \S+ \S+\./.test(qo.split('Still running')[1] || '') && !/--secret/.test(qo), 'AGENT2-S2: a live process is named by program and script only, no arguments');
+  ok(/running\s+PKGA.*\(grace period\)/.test(r('--grace', '20').stdout) && !/STALE|QUIET/.test(r('--grace', '20').stdout), 'AGENT2-S2: started just now = inside the 20-minute grace, labelled grace, not STALE');
   h.kill('SIGKILL');
   ok(/STALE/.test(r('--minutes', '30').stdout) === false, '--minutes 30: a 20-minute-old log is not stale');
   q('add', 'PKGB', '--branch', 'pkg-b', '--worktree', WT2, '--log', 'nolog.md'); q('start', 'PKGB');
