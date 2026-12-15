@@ -80,3 +80,7 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   one-step neighbourhood is flat for 1-1 / 8-A-1 (100), 8-A-4, 11-4 (in band on 5100 / 7300, out on 9100), 4-1 / 17-8 (every list step harder).
   Side 11+ is out of the allowed levers' reach (side 8: the list's strongest decks at 2x Shield; 3-A-4 / 3-A-5: BALROAD5-3's Health call).
 - 02:50 unit_themes.js regenerated canonical/unit-themes.json; the named test set (work/balroad7/tests.regex: BALROAD6's 30 + unit-themes) running.
+- 03:20 tests: named set (work/balroad7/tests.regex, 31): 19 passed, 12 failed; the 12 fail on base ef8a5d295 too with the same failing
+  checks (work/balroad7/tdiff: winrate-panel, lead, thematic, en8, content18, skir1 24 / 24, content2, pref, road-rarity, level-curve 31/34
+  both, node-ids, shields 1921/1932 both). skspread2 322/322, unit-themes 15953/15953. level-curve's Shield-above-the-rule count 42 -> 48
+  (at most 50). Card matrix and smoke next.
