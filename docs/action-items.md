@@ -27,7 +27,9 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] EGG1 (minor, owner 15:09 item 6): an easter-egg card for the game "Peak" (an original nod, maybe a Bing Bong-like plush; not a copy of its art or character).
 
 ## ⚖️ Balance (Maps 0-20 first; ROAD56-1)
-- [ ] FLY1 (balance, from DECKS1 12-15): an all-Flying deck of mostly free cards ("Open Skies", Sunspire Sky-Sovereign leading) beat the Maps 15-20 PRO / BPRO decks 93% at equal Level 6 (592 games, fresh seeds); measure mass cheap Flying (Flying x1.38 per card may be cheap in numbers) and reprice if the road agrees (prices follow measures). Data: /home/claude/decks1/decks.md.
+- [x] FLY1 (balance): mass cheap Flying is not under-priced; Flying stays x1.38, nothing changed (FLY1-1 a; docs/design/fly1-log-2026-12-16.md).
+- [ ] LEADSKILL1 (balance, with BALROAD4's Maps 21-40 pass): price leader skills on leaders; the Sky-Sovereign's Esprit + Kinship read 17 points over their price (canon: 2.27 at Esprit 1).
+- [ ] FREECARD1 (balance, from FLY1; BUDGETF1-1's Lumber gap): a free card beats its Lumber-1 twin with the budget's stats by 9-31 points (all 5 deck / leader setups); measure the 0 -> 1 Lumber step in the pipeline, then decide a budget term.
 - [ ] CPU-LUMBER1 (CPU, from DECKS1): dragons led badly in the leader screen (about 50%); the CPU seems to hold Lumber back to summon them. Check the leader-summon logic in the engine AI.
 - [x] DECKS1 (owner 23:12): 10 decks from his collection at Level 6, Vulnerable benched; files /home/claude/decks1/ (private, not in the repo); insert of 10 new deck rows prepared, added 12-15 08:45 (owner "Try again."): 10 new decks "Claude 1-10" in his account, 20 cards each; his 9 existing decks untouched (19 in all).
 - [ ] CPU2 (after the next balance package): the turn planner on the Basic CPU, noise kept, then a road re-tune (CPU2-1 a).
