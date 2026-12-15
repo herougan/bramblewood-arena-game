@@ -138,7 +138,6 @@ const IOS_AUDIO = `(()=>{ const AC = window.AudioContext; if(!AC) return; let ac
       await pg.waitForTimeout(800); const picked = await pg.evaluate(()=>{ const el = document.querySelector('#conquestCanvas [data-nodekey]'); if(!el) return null; el.click(); return el.getAttribute('data-nodekey'); });
       await pg.waitForTimeout(2600); const p2 = await pg.evaluate(()=> [window.__pushes, loadLastMap()]);
       ok(picked && p2[0] >= 1 && p2[1].node === picked, `5: a skirmish picked becomes the last place and goes up with the progress (${picked}, ${p2[0]} push)`);
-      await pg.screenshot({path: path.join(ROOT, 'tests/out/mobfix1-map5-390.png')}).catch(()=>{});
       await pg.ctx.close(); }
     // ---- 9. the leader's ring under both neighbours
     for(const [w, h] of [[390, 844], [375, 667], [1366, 860]]){
