@@ -5720,6 +5720,7 @@ async function pollCloudOverrides(){
 bwLoop(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS); // 2026-11-18 (POLL1): players every 5 minutes (was a 30 s timer that returned early 9 times in 10), none while hidden
 bwLoop(pollCloudOverrides, 30000, ()=> cloudCardAdmin, 60000); // admins keep their 30 s cadence (only while signed in as one)
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pollCloudOverrides(); });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && cloudAdminRecheck){ cloudAdminRecheck = false; cloudAdminTries = 0; refreshCloudCardAdmin(); } }); // MOBFIX1 (2026-12-15): a failed admin check, asked again
 const cloudOverrideIds = new Set();
 async function loadCloudCardOverrides(){
   if(!sbClient) return;
@@ -5801,10 +5802,14 @@ async function publishMapLayout(mapId){
                         : {data:null, deleted:true, deleted_snapshot:null};
   return cloudWriteCardOverride(`__cfg:map-layout:${mapId}`, row);
 }
+// 2026-12-15 (package MOBFIX1, owner "even tho im admin, i lose the admin controls"): a failed admin check is retried (3/10/30 s, then on return); the server stays the only check
+let cloudAdminUid = null, cloudAdminTries = 0, cloudAdminRecheck = false;
 async function refreshCloudCardAdmin(){
-  cloudCardAdmin = false;
-  if(!sbClient || !isSignedIn()) return;
-  try{ const { data, error } = await sbClient.rpc('is_app_admin'); cloudCardAdmin = !error && data === true; }catch(e){}
+  const switched = cloudAdminUid !== cloudUserId; if(switched) cloudCardAdmin = false;
+  if(!sbClient || !isSignedIn()){ cloudCardAdmin = false; return; }
+  let data = null, error = null; try{ ({ data, error } = await sbClient.rpc('is_app_admin')); }catch(e){ error = e; }
+  if(error){ if(switched) syncAdminModeToAccount(); if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
+  cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true;
   syncAdminModeToAccount();
   // 2026-10-08 (user: "I want to edit the Skirmishes as either of my accounts"): both are server
   // admins, but the edit buttons also waited on the Admin Mode switch in this browser. The first
@@ -7677,6 +7682,11 @@ const Songbook = (()=>{
     info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes(), voices: live.size}; }, // MUSIC3: voices, the songs still sounding (fading ones too)
   };
 })();
+// 2026-12-15 (package MOBFIX1, owner "Music cut offs when i go out of the safari page"): iOS resumes sound only in an activation, so every tap / key / return resumes it (not at Master 0)
+function bwAudioWake(){ try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
+  if(c && c.state !== 'running' && c.state !== 'closed') c.resume().then(()=> bwLoopWake(false), ()=>{}); }catch(e){} }
+if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
+  ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); }
 // 2026-10-19 (package CX): a fight on a map whose sound is part of what it is keeps that map's flavour: only the Pale Desert so far.
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);
 function ambienceFlavorForMatch(m){ const id = m && m.conquestNode && m.conquestNode.mapId; return id && MATCH_AMBIENCE_FLAVOR.has(id) ? id : null; }
@@ -17680,9 +17690,10 @@ function syncAdminModeToAccount(){
   try{ adminModeEnabled = adminAllowed() && localStorage.getItem(ADMIN_MODE_KEY)==='1'; }catch(e){ adminModeEnabled = false; }
   syncTestRules(); // 2026-10-16: the rule tests follow Admin Mode
   try{ c13SyncAdminSubMaps(); }catch(e){} // 2026-11-07 (CONTENT13): the Drill Grounds come and go with Admin Mode
-  if(was !== adminModeEnabled){ try{ if(currentTab==='play' && !matchState) renderPlay(); }catch(e){}
-    // 2026-10-14 (user: "Make sure admin functions in codex such as show hidden and get all only for admin"): the Codex redraws too.
-    try{ if(!adminModeEnabled) codexShowUnseen = false; if(currentTab==='codex' && !matchState) switchTab('codex'); }catch(e){} }
+  // 2026-10-14 (user: "Make sure admin functions in codex such as show hidden and get all only for admin"): the Codex redraws too.
+  // 2026-12-15 (package MOBFIX1, owner "i lose the admin controls"): the answer lands after the first screen and a resumed fight drew, so the screen or the fight redraws
+  if(was !== adminModeEnabled){ try{ if(!adminModeEnabled) codexShowUnseen = false; }catch(e){}
+    try{ if(matchState){ if(!matchState.resolving && !matchState.over) renderMatchUI(); } else if(currentTab) switchTab(currentTab); }catch(e){} }
 }
 function setAdminMode(on){
   if(on && !adminAllowed()){ try{ showToast('Admin tools need an admin account.', 'warn'); }catch(e){} adminModeEnabled = false; syncTestRules(); try{ c13SyncAdminSubMaps(); }catch(e){} return; }
@@ -20396,6 +20407,7 @@ async function livePullProgress(){
       try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
+      mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
     } else if(cloudSyncSettled()) livePushProgress(true);
     else LiveData.progressPushPending = true; // UI12 (GG2): sent once the account settles (applySessionIdentityInner)
@@ -25881,7 +25893,11 @@ function saveResumeSnapshot(){
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; } // 2026-10-21 (package ED): a decided match is never saved to come back to
   matchUidOf(m);
-  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; }); localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
+  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
+    // 2026-12-15 (package MOBFIX1, owner "permanently stuck after refreshing"): + the derived cards the board names (matchDefsOverlay); without them the resumed engine threw every round
+    const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
+    Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; }); // an uploaded picture stays out (size)
+    localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
 }
 function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch(e){} }
 function loadResumeSnapshot(){
@@ -25902,15 +25918,32 @@ function resumeAbandonedMatchNow(){
   const snap = loadResumeSnapshot(); if(!snap) return false;
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
+    resumeDerivedDefs(snap); // 2026-12-15 (package MOBFIX1): before the engine, which reads the card list once
     const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
-    delete matchState.savedAt; delete matchState.coin; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
+    delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true; // + CONTENT13 (2026-11-07): a Drill Grounds fight // 2026-10-24 (package PRO): a PRO fight resumed is still unpaid; PREF: a reference-set fight too
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
     showToast(TX('toast.picking-up-your-unfinished-match-where'));
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
+}
+// 2026-12-15 (package MOBFIX1): the saved derived cards back; an older save's unknown ids are rebuilt (@lvN, ~cpL, ~grant, else the base card). Returns how many.
+function resumeDerivedDefs(snap){
+  matchDefsOverlay = Object.assign({}, snap.defsOverlay);
+  const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
+  if(node) matchLeaderGrantMap = prepareLeaderGrants(node);
+  invalidateCardDefs(); let defs = getCardDefs(), n = 0;
+  const ids = new Set((JSON.stringify(snap.players || {}).match(/"[a-z0-9][\w-]*(?:@lv\d+|~[\w-]+)"/g) || []).map(s=> s.slice(1, -1)));
+  ids.forEach(id=>{ if(defs[id]) return; const root = id.split(/[~@]/)[0]; let mm, d = null;
+    try{ if((mm = /^(.+)@lv(\d+)$/.exec(id)) && node){ levelledEnemyDeck(Object.assign({}, node, {cardLevels: {[mm[1]]: +mm[2]}}), {[mm[1]]: 1}); d = matchDefsOverlay[id]; }
+      else if((mm = /^(.+)~cp(\d+)(?:g(.+))?$/.exec(id))) d = copyDefAt(mm[1], +mm[2], mm[3] == null ? undefined : mm[3] === 'x' ? null : mm[3]); }catch(e){}
+    if(!d && defs[root]) d = Object.assign({}, defs[root], {id, derivedFrom: root, locked: false});
+    if(d){ matchDefsOverlay[id] = d; n++; } });
+  invalidateCardDefs(); defs = getCardDefs();
+  Object.values(matchDefsOverlay).forEach(d=>{ if(d && d.art == null && defs[d.derivedFrom]) d.art = defs[d.derivedFrom].art; }); // the picture the save left out
+  return n;
 }
 // 2026-10-21 (package AR, owner 22:41 on the Arena page: "Background."; "PVP should be top, split into two PVP buttons - Collection PVP
 // or Standard."; "Dungeon games don't belong there"; "Showcase the field effects more centre and prominently, using hover to see the
@@ -28412,17 +28445,23 @@ setTimeout(()=>{ try{ healMapProgress(); }catch(e){} }, 0); // on load, once the
 // anything else (Tutorial not won yet, a map since locked, a hidden dungeon) falls through to the rules that were already there.
 const LAST_MAP_KEY = 'bramblewood_last_map_v1';
 function loadLastMap(){ try{ const o = JSON.parse(localStorage.getItem(LAST_MAP_KEY) || 'null'); return o && typeof o.map === 'string' ? o : null; }catch(e){ return null; } }
-function rememberLastMap(mapId, nodeKey){ try{ localStorage.setItem(LAST_MAP_KEY, JSON.stringify({map: mapId, node: nodeKey || null})); }catch(e){} }
-var mapResumeTried = false;
+// 2026-12-15 (package MOBFIX1, owner "If i click a certain map's skirmish, it should define that as my last position"): a pick (pick = true) goes up with the progress within 2 s
+let lastMapPushT = 0;
+function rememberLastMap(mapId, nodeKey, pick){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) === v) return; localStorage.setItem(LAST_MAP_KEY, v);
+  if(pick){ clearTimeout(lastMapPushT); lastMapPushT = setTimeout(()=>{ try{ livePushProgress(false); }catch(e){} }, 2000); } }catch(e){} }
+var mapResumeTried = false, mapResumed = null; // MOBFIX1: the place the resume chose; an account pull redoes it while the player has not moved from there
 function resumeLastMap(){
   if(mapResumeTried) return false; mapResumeTried = true;
   try{
-    if(conquestSelectedMap !== CONQUEST_MAPS[0].id || conquestSelectedNodeKey) return false; // somebody already chose a map this session
+    const untouched = mapResumed ? conquestSelectedMap === mapResumed.map && conquestSelectedNodeKey === mapResumed.node : conquestSelectedMap === CONQUEST_MAPS[0].id && !conquestSelectedNodeKey;
+    if(!untouched) return false; // somebody already chose a map this session
     // 2026-11-26 (FIXPACK1): no usable record (a new device before its first pull, a map since locked): the furthest open main map, not Map 0
-    const last = loadLastMap(), m = last && CONQUEST_MAPS.find(x=> x.id === last.map);
-    const ok = m && !(typeof dungeonHiddenFromPlayer === 'function' && dungeonHiddenFromPlayer(m)) && isMapUnlocked(m, loadConquestProgress());
+    const last = loadLastMap(), m = last && CONQUEST_MAPS.find(x=> x.id === last.map), prog = loadConquestProgress();
+    const ok = m && !(typeof dungeonHiddenFromPlayer === 'function' && dungeonHiddenFromPlayer(m)) && isMapUnlocked(m, prog);
     const to = ok ? m : healMapProgress(); if(!to) return false;
-    conquestSelectedMap = to.id; return true;
+    const ni = ok && last.node ? (to.nodes || []).findIndex(n=> n.key === last.node) : -1; let nodeKey = null; // MOBFIX1: the fight too, when you can still see it
+    try{ if(ni >= 0 && isNodeVisible(to, to.nodes[ni], ni, prog)) nodeKey = last.node; }catch(e){}
+    conquestSelectedMap = to.id; conquestSelectedNodeKey = nodeKey; mapResumed = {map: to.id, node: nodeKey}; return true;
   }catch(e){ return false; }
 }
 function completeConquestNode(node, rank){
@@ -31643,7 +31682,7 @@ function renderConquestSubTab(body){
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return; // layout editing: clicks are drags, never fights
       if(conquestSelectedNodeKey === node.key){ startConquestMatch(map.id, node.key); return; }
-      conquestSelectedNodeKey = node.key; prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
+      conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       // Phones (2026-10-10): the fight panel covers the lower part of the screen, so scroll the chosen fight above it.
       // 2026-10-17: also on a tall map (the Babel Spire) on any screen, where the pinned panel covers the lower floors; after the
       // re-render has put the pane's scroll back (a 0 ms timer), so that doesn't cancel this scroll.
@@ -35271,7 +35310,7 @@ function takeFightTicket(mode, nodeKey){
   forcedNextSeed = t.seed; // nextMatchRng() picks this up
   return t.id;
 }
-function recordFightAction(m, a){ if(m && Array.isArray(m.transcript) && m.transcript.length < 2000) m.transcript.push(Object.assign({r: m.round||0}, a)); }
+function recordFightAction(m, a){ dbgJ('act', a); /* MOBFIX1: the admin's debug journal (every mode) */ if(m && Array.isArray(m.transcript) && m.transcript.length < 2000) m.transcript.push(Object.assign({r: m.round||0}, a)); }
 async function handInFight(m){
   if(!m || !m.fightSession || m.fightHandedIn) return;
   m.fightHandedIn = true;
@@ -35720,7 +35759,7 @@ function startConquestMatch(mapId, nodeKey, opts){
     leaderDefId: battleMode==='gladiator' ? null : refPlay ? (refPlay.leader && getCardDefs()[refPlay.leader] ? refPlay.leader : null) /* PREF: the set's leader */ : matchLeaderId(),
     leaderUid: battleMode==='gladiator' && players[1].gladiatorLeaderUid!=null ? players[1].gladiatorLeaderUid : null};
   if(c13Test) matchState.adminTest = true; // 2026-11-07 (CONTENT13): no rewards, drops, XP, rank or progress
-  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey); } // 2026-11-26 (FIXPACK1): back on the map (or another device), the pawn stands at this fight, won or lost
+  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey, true); } // + MOBFIX1: pushed with the progress // 2026-11-26 (FIXPACK1): back on the map (or another device), the pawn stands at this fight, won or lost
   if(refPlay){ matchState.adminTest = true; matchState.refDeck = {set: refPlay.set, label: refPlay.multi ? refPlay.label : refSetLabelTX(refPlay.set), mapNo: refPlay.mapNo, level: refPlay.level, pick: refPlay.pick || null};
     /* 2026-10-31 (package UI10, owner EE3): no toast when a reference deck is dealt (REF5 showed which of the map's decks) */ } // 2026-10-25 (package PREF): no rewards, a REF tag
   if(node.kind === 'dungeon'){ const cfg = dungeonConfig(node), waves = dungeonWaves(node); matchState.dungeon = {cfg, waves, wave:0, startRound:1};
@@ -41509,7 +41548,7 @@ async function waitForBoardEntrances(max){
 //  - every cosmetic step is fenced (fightSafe), so the round always starts;
 //  - resolveRound always hands control back (see resolveRound's wrapper), and a fight watchdog resumes a played turn whose round
 //    never started (fightWatchdog).
-function fightSafe(fn, label){ try{ return fn(); }catch(e){ try{ console.error('[fight] ' + (label || 'step') + ' failed', e); }catch(_){} return undefined; } }
+function fightSafe(fn, label){ try{ return fn(); }catch(e){ try{ console.error('[fight] ' + (label || 'step') + ' failed', e); dbgJ('error', {where: label || 'step', msg: String(e && e.message || e).slice(0, 300)}); }catch(_){} return undefined; } } // + MOBFIX1: into the admin's debug journal
 // 2026-10-17 (user: "General animation lag - during animation."): profiling a fight round showed style recalculation as the main cost
 // (about 3 s of 5 s main-thread work per round), and half of it came from a few `body:has(...)` CSS rules: with a :has() on <body>,
 // every spark, number and particle the fight adds to the page made the browser re-check the whole page's styles. Those rules now read
@@ -42321,6 +42360,7 @@ function renderMatchUI(){
   const isLiveRanked = m.mode==='liveRanked';
   if(isAsync){ if(m.over) clearAsyncMatchState(); else saveAsyncMatchState(); }
   if(RESUMABLE_MODES.has(m.mode)) saveResumeSnapshot();
+  if(dbgOn() && (!dbgCur || dbgCur.game !== matchUidOf(m))) dbgJ('start', {round: m.round || 0}); // MOBFIX1: the admin's debug journal opens with the game
   const activePid = viewerHandPid(m);
   const me = m.players[activePid]; // this client's own seat — whoever's *actual* turn it is is m.active, not this
   const p1 = m.players[1], p2 = m.players[2];
@@ -46754,6 +46794,7 @@ function aiActNow(){
   // 2026-10-18 (package T): the tutorial's combat lesson has the CPU's play scripted for one turn (tutorialScriptedCpuPlay)
   if(!(()=>{ try{ return tutorialScriptedCpuPlay(m, events); }catch(e){ return false; } })()) m.engine.aiTakeTurn(m.players, m.sideOf, 2, m.stats, events);
   try{ events.filter(ev=> ev.type==='play' && ev.side==='B').forEach(ev=> maybeDangerWarn(ev.defId)); }catch(e){}
+  dbgJ('cpu', events.filter(ev=> ev.side==='B' && (ev.type==='play' || ev.type==='pitch' || ev.type==='discard')).map(ev=> [ev.type, ev.defId, ev.uid])); // MOBFIX1: the admin's debug journal
   // 2026-10-12 (user: "An opponent card with 0 wait deals damage immediately without animation"): whatever the new card
   // does on arrival (a Wait-0 swing, an on-spawn missile) used to fire in the same tick as the play, before the card was
   // even on the board. Those events now wait until it has landed (afterPlayerAction → replayAiArrivalEvents).
@@ -47699,8 +47740,22 @@ bwLoop(()=>{ try{ autoplayStep(); }catch(e){} }, 900, ()=> !!matchState); // 202
 // Fight watchdog (2026-10-16, user: "Sometimes the battle gets stuck ... you can't pass turn, but you also can't play a card. Auto
 // play also doesnt work"): a card went in this turn (m._needsCommit, set by playCardByUid) but its round never started and nothing
 // is in flight (no commit, no round, no tutorial pause, no lesson on screen). After 2.5 s the turn is committed again.
+// 2026-12-15 (package MOBFIX1, owner 08:49 "the game is stuck ... Pressing pass doesnt do anything"): a round holding the input 8 s (upkeep 20 s) with nothing moving, page shown 3 s, is finished and journaled
+function fightAnimating(){ try{
+  if(window.gsap && gsap.globalTimeline.getChildren(true, true, false).some(t=> t.isActive() && t.repeat() !== -1)) return true;
+  return document.getAnimations().some(a=> a.playState === 'running' && isFinite(a.effect && a.effect.getComputedTiming().endTime)); }catch(e){ return false; } }
+function fightLockNet(m){
+  const now = performance.now();
+  if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || m.mode==='liveRanked' || m.mode==='pc' || m.fxLib || m.testKit || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
+  const anim = fightAnimating(); if(document.querySelector(BLOCKING_UI_SEL) || (anim && now - m._rrBeat < (m._upkeep ? 30000 : 20000))) return false; // past 20 s (upkeep 30 s) no step: stuck, whatever animates
+  dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving', animating: anim}, dbgLock(m)));
+  try{ console.warn('[fight] a round held the input with nothing moving; finishing it'); }catch(e){}
+  m._committing = null; fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true; // the commit awaiting the hung round lets go too (its finally checks its own token), so play and pitch work
+}
+const BLOCKING_UI_SEL = '.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])';
 function fightWatchdog(){
   const m = matchState; if(!m || m.over || m.fxLib || m.testKit || m.mode==='pc' || m.mode==='liveRanked') return;
+  if(fightLockNet(m)) return;
   if(!m._needsCommit || m.resolving || m._committing || m._coachWait || m.awaitingPass){ m._stuckSince = 0; return; }
   const now = performance.now();
   if(!m._stuckSince){ m._stuckSince = now; return; }
@@ -47710,6 +47765,77 @@ function fightWatchdog(){
   afterPlayerAction(activePlayerId(m));
 }
 bwLoop(()=>{ try{ fightWatchdog(); }catch(e){} }, 1000, ()=> !!matchState); // 2026-11-18 (ENG51): only while a match exists, none while hidden (see autoplayStep above)
+// 2026-12-15 (package MOBFIX1, owner "keep track of [my] last game all the time, for debug reasons"): admins' games journaled (3 on the device, a feedback row each; docs/workflows/release.md)
+const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;
+let dbgCur = null, dbgSaveT = 0;
+function dbgOn(){ return typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin === true; }
+function dbgPhase(m){ return !m ? '' : m.over ? 'over' : m._upkeep ? 'upkeep' : m.resolving ? 'fight' : m._coachWait ? 'lesson' : m._committing ? 'commit' : 'turn'; }
+// the input locks and any prompt on screen (written when the safety net fires)
+function dbgLock(m){ const now = performance.now(); return !m ? null : {resolving: !!m.resolving, upkeep: !!m._upkeep, lesson: !!m._coachWait, awaitingPass: !!m.awaitingPass, autoBusy: !!m._autoBusy,
+  committingMs: m._committing ? Math.round(now - (m._committingAt || now)) : 0, quietMs: m.resolving ? Math.round(now - (m._rrBeat || now)) : 0, step: m._replayIdx,
+  prompt: [...document.querySelectorAll('.coach-tip, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden]), .modal-overlay:not([hidden]), .vs-screen')].map(e=> e.id || String(e.className).slice(0, 60)).slice(0, 4)}; }
+function dbgLoad(){ try{ const a = JSON.parse(localStorage.getItem(DBGJ_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+// a side's cards by id as the engine dealt them (deckCounts); else everything it holds with a uid (hand, board, Graveyard)
+function dbgSideCards(p){ if(p && p.deckCounts) return Object.assign({}, p.deckCounts); const out = {}, seen = new Set(); try{ JSON.stringify(p, (k, v)=>{ if(v && typeof v === 'object' && v.defId && v.uid != null && !seen.has(v.uid)){ seen.add(v.uid); out[v.defId] = (out[v.defId] || 0) + 1; } return v; }); }catch(e){} return out; }
+function dbgStart(m){
+  const game = matchUidOf(m); if(dbgCur && dbgCur.game === game) return;
+  const old = dbgLoad().find(g=> g && g.game === game); // a resumed game goes on in its own journal
+  if(old){ dbgCur = old; dbgCur.log.push([Date.now() - old.t0, 'resume', m.round || 0, '', {seed: currentMatchSeed}]); return; }
+  const mine = dbgSideCards(m.players[1]), defs = {}; Object.keys(mine).forEach(id=>{ if(/[~@]/.test(id) && matchDefsOverlay[id]) defs[id] = Object.assign({}, matchDefsOverlay[id], {art: undefined}); });
+  let castle = null; try{ castle = myCastleDef(); }catch(e){}
+  dbgCur = {v: 1, game, at: new Date().toISOString(), t0: Date.now(), build: BUILD_ID, mode: m.mode, node: m.conquestNode ? m.conquestNode.mapId + ':' + m.conquestNode.nodeId : null,
+    seed: currentMatchSeed, bm: m.battleMode || null, leader: m.leaderDefId || null, castle, sides: {1: mine, 2: dbgSideCards(m.players[2])}, defs, log: []};
+}
+function dbgJ(kind, data){ try{
+  if(!dbgOn()) return; const m = typeof matchState !== 'undefined' ? matchState : null;
+  if(m && m.players && !m.fxLib && !m.testKit) dbgStart(m); if(!dbgCur) return;
+  const e = [Date.now() - dbgCur.t0, kind, m ? m.round || 0 : 0, dbgPhase(m)]; if(data !== undefined) e.push(data);
+  dbgCur.log.push(e); if(dbgCur.log.length > 4000) dbgCur.log.splice(100, 1000);
+  if(!dbgSaveT) dbgSaveT = setTimeout(dbgSave, 1500);
+}catch(e){} }
+function dbgSave(){ dbgSaveT = 0; if(!dbgCur) return; try{
+  let s = JSON.stringify(dbgCur); while(s.length > DBGJ_DEVICE_MAX && dbgCur.log.length > 200){ dbgCur.log.splice(100, Math.ceil(dbgCur.log.length / 4)); s = JSON.stringify(dbgCur); }
+  const all = dbgLoad().filter(g=> g && g.game !== dbgCur.game); all.unshift(dbgCur); localStorage.setItem(DBGJ_KEY, JSON.stringify(all.slice(0, DBGJ_KEEP))); }catch(e){} }
+async function dbgGzip(s){ const buf = await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(), b = new Uint8Array(buf); let t = '';
+  for(let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t); }
+// the row's context: the journal gzipped (whole if it fits, else its start and as much of its end as fits: `trimmed` entries left out)
+async function dbgRowContext(j){
+  const head = {kind: 'debug-game', v: 1, game: j.game, build: j.build, node: j.node, seed: j.seed, mode: j.mode, at: j.at};
+  let log = j.log, cut = 0;
+  for(let i = 0; i < 12; i++){
+    const body = JSON.stringify(Object.assign({}, j, {log, trimmed: cut || undefined}));
+    const ctx = typeof CompressionStream === 'function' ? Object.assign({}, head, {z: await dbgGzip(body), trimmed: cut || undefined}) : Object.assign({}, head, {j: JSON.parse(body)});
+    if(JSON.stringify(ctx).length <= DBGJ_ROW_MAX) return ctx;
+    const keep = Math.floor(log.length / 2); if(keep < 20) break; cut = j.log.length - keep - 10; log = j.log.slice(0, 10).concat(j.log.slice(-keep));
+  }
+  return Object.assign({}, head, {j: {log: j.log.slice(-20)}, trimmed: j.log.length - 20});
+}
+let dbgUpAt = 0, dbgUpBusy = false, dbgUpNext = null;
+async function dbgUpload(why, jj){
+  const j = jj || dbgCur; if(!dbgOn() || !j || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
+  if(dbgUpBusy){ if(why !== 'hidden') dbgUpNext = {why, j}; return false; } // 2026-12-15 (MOBFIX1): an end / net asked during another upload goes up right after it
+  if(why === 'hidden' && Date.now() - dbgUpAt < 20000) return false;
+  dbgUpBusy = true; dbgUpAt = Date.now(); dbgSave();
+  try{
+    const ctx = await dbgRowContext(j), m = typeof matchState !== 'undefined' ? matchState : null;
+    const text = `[debug-game] ${j.node || j.mode} round ${(m && m.round) || '?'}: ${why}`.slice(0, 4000);
+    const { data, error } = await sbClient.from('feedback').insert({category: 'other', text, context: ctx, user_id: cloudUserId}).select('id');
+    if(error) return false;
+    const id = data && data[0] && data[0].id;
+    // one row a game, the account's newest DBGJ_ROWS
+    const r = await sbClient.from('feedback').select('id, created_at, game:context->>game').eq('user_id', cloudUserId).eq('context->>kind', 'debug-game').order('created_at', {ascending: false}).limit(200);
+    const rows = (r && r.data) || [], mine = rows.filter(x=> x.id !== id && x.game === j.game), rest = rows.filter(x=> x.id === id || x.game !== j.game);
+    const drop = mine.concat(rest.slice(DBGJ_ROWS)).map(x=> x.id);
+    if(drop.length) await sbClient.from('feedback').delete().in('id', drop);
+    return true;
+  }catch(e){ return false; } finally{ dbgUpBusy = false; if(dbgUpNext){ const nx = dbgUpNext; dbgUpNext = null; setTimeout(()=> dbgUpload(nx.why, nx.j), 0); } }
+}
+if(typeof window !== 'undefined'){
+  window.addEventListener('error', e=> dbgJ('error', {msg: String(e.message || '').slice(0, 300), at: String(e.filename || '').split('/').pop() + ':' + e.lineno}));
+  window.addEventListener('unhandledrejection', e=> dbgJ('error', {msg: String(e.reason && e.reason.message || e.reason || '').slice(0, 300), rejection: true}));
+  document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(!m || !dbgOn()) return; dbgJ('vis', document.hidden ? 'hidden' : 'shown');
+    if(document.hidden && !m.over){ dbgSave(); dbgUpload('hidden'); } });
+}
 // The play-animation watchdog (2026-10-19, package RX, owner 20:46: "In Raids, when you play a card, it gets stuck in the shortened
 // part of the anim. This sometimes happens in normal gameplay — very rarely."). Root cause: a card's arrival (its entrance timeline in
 // renderBoard, and your hand play's flying copy, handFlightProxy) runs on GSAP's clock, which only moves when the browser draws a
@@ -47822,8 +47948,11 @@ function centreFieldInFs(){
 document.addEventListener('fullscreenchange', ()=> setTimeout(centreFieldInFs, 120));
 window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldInFs._gdN = 0; centreFieldInFs(); }); // RES3 (2026-10-26, G10): a resize fits the match again (+ COOP3's --gd-k)
 async function skipTurn(){
-  const m = matchState; if(!m||m.resolving) return;
+  const m = matchState; if(!m) return;
+  if(m.resolving){ fightLockNet(m); return; } // MOBFIX1 (2026-12-15): a stuck round is finished now (its own checks), not passed
   if(m.awaitingPass) return;
+  // 2026-12-15 (package MOBFIX1, owner "Pressing pass doesnt do anything"): Pass frees a commit stuck 8 s (its waits are capped; the tap's own press animation would count as moving)
+  if(m._committing && !m._coachWait && !ui27Away() && performance.now() - ui27BackAt > 3000 && performance.now() - (m._committingAt || 0) > 8000){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
   if(m.coop){ gdClaim({kind:'pass'}); return; } // 2026-10-28 (package COOP2): Pass turn is my seat's pass; the round starts when everyone is done
   recordFightAction(m, {a:'pass'});
   if(m.mode==='liveRanked'){
@@ -49382,9 +49511,12 @@ async function castleCrumble(el){
 async function resolveRound(opts){
   const m = matchState; const r0 = m ? m.round : 0;
   try{ return await resolveRoundCore(opts); }
-  catch(e){
-    try{ console.error('[fight] resolveRound failed', e); }catch(_){}
+  catch(e){ try{ console.error('[fight] resolveRound failed', e); }catch(_){} dbgJ('error', {where: 'resolveRound', msg: String(e && e.message || e).slice(0, 300)}); fightRecoverRound(m, r0); }
+}
+// 2026-12-15 (package MOBFIX1): resolveRound's recovery, also the safety net's (fightLockNet); a replay still waiting stops at its next check (m._rrGen)
+function fightRecoverRound(m, r0){
     if(!m || matchState !== m) return;
+    m._rrGen = (m._rrGen || 0) + 1;
     m.resolving = false; m._upkeep = false; m._coachWait = false; m.replayRows = null; m.ending = false; try{ raidReplayReserveEnd(m); }catch(e){}
     try{ document.documentElement.classList.remove('bw-resolving', 'bw-upkeep', 'bw-coach-wait'); hideUpkeepChip(); syncFightTimeScale(m); }catch(_){}
     if(!m._rrCombatDone) m._rrFails = (m._rrFails||0) + 1; // the next try skips the tutorial/effects waits (resolveRoundCore)
@@ -49403,7 +49535,6 @@ async function resolveRound(opts){
     fightSafe(()=>{ m.engine.draw(m.players[1], 1, 'A', m.stats, ev); m.engine.draw(m.players[2], 1, 'B', m.stats, ev); }, 'draw');
     ev.forEach(x=> fightSafe(()=> pushLog(x)));
     fightSafe(renderMatchUI, 'renderMatchUI');
-  }
 }
 async function resolveRoundCore(opts){
   const m = matchState; if(!m||m.over||m.resolving||m._coachWait) return;
@@ -49417,6 +49548,8 @@ async function resolveRoundCore(opts){
   if(m.forcedWinner == null && !retry) await waitForMatchFx(m);
   if(matchState !== m || m.over || m.resolving) return;
   m.resolving = true; document.documentElement.classList.add('bw-resolving'); syncFightTimeScale(m); updateControlsDisabled(); // m.speedMult is a persistent per-match setting -- not reset each round
+  const gen = m._rrGen = (m._rrGen || 0) + 1; m._rrRound0 = m.round; m._rrBeat = performance.now(); // MOBFIX1 (2026-12-15): this replay's ticket and its last step (fightLockNet)
+  dbgJ('phase', 'fight');
   fightSafe(()=> ui14SyncFumes(m), 'ui14SyncFumes'); // 2026-11-02 (package UI14, JJ23): the fumes fade out for the fight
   const events = [];
   // Progressive castle HP (2026-09-16): capture each HQ's HP BEFORE this round's combat is
@@ -49523,6 +49656,7 @@ async function resolveRoundCore(opts){
   m._replayEvents = mainEvents; // read by pullKillTrigger (2026-10-16)
   for(let evIdx=0; evIdx<mainEvents.length; evIdx++){
     const ev = mainEvents[evIdx];
+    if(m._rrGen !== gen) return; m._rrBeat = performance.now(); // MOBFIX1: the safety net finished this round
     m._replayIdx = evIdx;
     // 2026-10-16: a killer's On Kill trigger can play early, as its ✖ lands (pullKillTrigger); if its ✖ is still on the way, wait for it
     if(ev.type==='triggerFired' && ev.hook==='onKill' && !ev._early && killMarks.has(String(ev.uid))){ await Promise.race([launchKillMark(ev.uid), sleep(600)]); if(matchState !== m) return; }
@@ -49799,6 +49933,7 @@ async function resolveRoundCore(opts){
     const waitReplayPromise = (async ()=>{
       let lastWaitVfxKind = null;
       for(const ev of sortedWaitEvents){
+        if(m._rrGen !== gen) return; m._rrBeat = performance.now(); // MOBFIX1
         pushLog(ev); renderVfxForEvent(ev);
         await sleep(delayForEvent(ev, lastWaitVfxKind));
         lastWaitVfxKind = vfxKindOf(ev);
@@ -49848,6 +49983,7 @@ async function resolveRoundCore(opts){
   if(over) revealBoardCardsAtEnd();
   if(dungeonAdvanced){ try{ dungeonWaveVfx(m); }catch(e){} await sleep(900); if(m.coop) await dungeon2Recycle(m); } // + DUNGEON2: then the Graveyard -> deck flight
   requestAnimationFrame(()=> settleStrayBoardCards()); setTimeout(settleStrayBoardCards, 900); // a frame later, once the final render's Flip has started (2026-10-15)
+  if(m._rrGen !== gen) return; m._rrBeat = performance.now(); // MOBFIX1: the safety net already set up the next turn
   // Auto-draw (2026-10-03): nobody has anything left to play and the board hasn't changed for
   // STALL_ROUNDS_FOR_DRAW rounds, or the match reached DRAW_ROUND_CAP. Skipped in the tutorial.
   // Spent enemy: surrender / offer a draw (see setupEnemyBehaviour).
@@ -49870,6 +50006,7 @@ async function resolveRoundCore(opts){
     noteMatchResultDecided(m); // 2026-10-21 (package ED, owner #9): written down at once; its resume save goes; a stale copy pays nothing (m.rewardDuplicate)
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;
     m.winner = (m.forcedWinner!=null) ? m.forcedWinner : ((p1dead&&p2dead)?0:(p1dead?2:1));
+    dbgJ('end', {winner: m.winner, reason: m.endReason || null}); dbgUpload('end'); // MOBFIX1: the admin's debug journal goes up with the result
     if(m.xpBefore == null) m.xpBefore = loadXp().xp; // 2026-10-18 (package RW follow-up): the results' XP bar fills from here
     // 2026-10-15 (user: "Earthquake and Player victory should be logs in the log."): the result is the log's last line.
     try{ if(!m.resultLogged){ m.resultLogged = true; pushLog({type:'matchResult', winner:m.winner, reason:m.endReason || null, castle: m.forcedWinner==null && (p1dead || p2dead)}); } }catch(e){}
@@ -50274,7 +50411,7 @@ async function resolveRoundCore(opts){
     // set, so play, pitch and Pass wait, the hand dims and a small "Upkeep" chip shows. Always released (finally, and resolveRound's
     // recovery).
     { const upMs = upkeepHoldMs(drawEvents, m);
-      if((upMs > 0 || tideAfter.length) && matchState === m){ m._upkeep = true; document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
+      if((upMs > 0 || tideAfter.length) && matchState === m){ m._upkeep = true; m._rrBeat = performance.now(); /* MOBFIX1 */ document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
         try{ await Promise.all([sleep(upMs), smackSt ? smackSt.wait().catch(()=>{}) : null]); // + the smack's limb (RAIDFX1)
           if(tideAfter.length && matchState === m){ // the tentacle is done: now the tide (RAID2)
             fightSafe(()=> raidTideCrests(tideAfter, m), 'raidTideCrests');
@@ -50284,6 +50421,7 @@ async function resolveRoundCore(opts){
       if(smackSt) fightSafe(()=> smackSt.end(), 'raidSmackStage'); }
     if(m.mode==='pvp'){ aiActNow(); setTimeout(()=>{ if(matchState===m && m.aiArrivalEvents) waitForBoardEntrances(1400).then(()=> replayAiArrivalEvents(m)); }, 0); } // "They always go first": the stranger plays before you plan
   }
+  if(m._rrGen !== gen) return; // 2026-12-15 (package MOBFIX1): the safety net finished this round during its upkeep (no second turn set-up, no allies' turn)
   // Item #15: cut off any still-ringing cue from this round's replay (see SoundKit.stopAll's own
   // comment) right as control hands back to the player, instead of letting it bleed into their
   // next turn. (2026-10-17: short cues that end within 0.45 s ring out; at 2× the round's last hit used to be clipped here.)
@@ -50292,7 +50430,7 @@ async function resolveRoundCore(opts){
   // clicking through it then you get the menu"): cards won are revealed one at a time, then new fights and
   // features drop onto the board, before the results window opens.
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } } // 2026-12-02 (package CHEST1): a daily dungeon floor's loot comes out of a chest instead
-  m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m);
+  m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn'); // + MOBFIX1
   renderMatchUI();
   if(m._raidAlliesDue){ m._raidAlliesDue = false; if(m.raidFull && !m.over && matchState === m) try{ raidAlliesTurn(m, null); }catch(e){} } // 2026-10-19 (RV2)
   if(m._fieldChilled){ const ids = m._fieldChilled; m._fieldChilled = null; const wait = coldWaveVfx(m); setTimeout(()=> ids.forEach(icePulseVfx), 120 + wait); }
@@ -63951,6 +64089,7 @@ const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
   topPanel(){ return [...document.querySelectorAll('.modal-overlay')].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
+    if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; } // 2026-12-15 (package MOBFIX1): back closes Settings first (it went on back, out of the page; in a fight it asked to forfeit)
     const ov = ui51Back.topPanel(), ae = document.activeElement;
     if(ov){ ui51Back.push(); (ae && ov.contains(ae) ? ae : ov).dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true})); return; }
     if(typeof matchState !== 'undefined' && matchState && !matchState.over && document.querySelector('#appWrap.in-match')){ ui51Back.push(); forfeitMatch(); return; }
@@ -69297,7 +69436,7 @@ var Feedback = (function(){
   // Admin → Feedback: newest first. If the table isn't there yet, say so.
   const loadAdmin = async el=>{ if(!el) return; el.innerHTML = '<p class="panel-sub">Loading…</p>';
     if(typeof sbClient === 'undefined' || !sbClient){ el.innerHTML = '<p class="panel-sub">Offline: no database here.</p>'; return; }
-    const { data, error } = await sbClient.from('feedback').select('*').order('created_at', {ascending:false}).limit(200);
+    const { data, error } = await sbClient.from('feedback').select('*').or('context->>kind.is.null,context->>kind.neq.debug-game').order('created_at', {ascending:false}).limit(200); // + MOBFIX1 (2026-12-15): the debug journals are not feedback
     if(error){ el.innerHTML = `<p class="panel-sub">The feedback table isn't there yet (supabase/migrations/20261015_feedback.sql needs applying), or you can't read it. ${escapeHtml(error.message || '')}</p>`; return; }
     el.innerHTML = (data || []).length ? data.map(r=> `<article class="fb-admin-item"><header><b>${escapeHtml(r.name || 'Guest')}</b><span>${escapeHtml(r.category || '')}</span><span>${escapeHtml(new Date(r.created_at).toLocaleString())}</span><span>${escapeHtml(((r.context||{}).tab || '') + ((r.context||{}).map ? ' · ' + r.context.map : ''))}</span></header><p>${escapeHtml(r.text || '')}</p><details><summary>Context</summary><pre>${escapeHtml(JSON.stringify(r.context || {}, null, 1))}</pre></details></article>`).join('') : '<p class="panel-sub">No feedback yet.</p>';
   };
@@ -70357,7 +70496,8 @@ function wireSettingsButton(idSuffix){
     e.stopPropagation();
     if(panel.hidden) open(); else close();
   });
-  panel.addEventListener('click', e=> e.stopPropagation()); // clicking a slider shouldn't close the panel via the outside-click handler below
+  // clicking a slider shouldn't close the panel via the outside-click handler below; + 2026-12-15 (MOBFIX1, owner "Cannot close the settings menu"): the ✕ is handled here
+  panel.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); e.stopPropagation(); });
   if(SETTINGS_OPEN.has(idSuffix)) open(); // 2026-11-06 (package UI23 #8): the fight's HUD is rebuilt when a setting changes (and each render): a panel that was open stays open
 }
 var SETTINGS_OPEN = new Set(); // the settings panels (by id suffix) the player has open
@@ -70379,9 +70519,10 @@ function closeAnyOpenSettingsPanel(){
 // closes Settings. A click outside the panel more than 0.8 s after the last change still does.
 var settingsChangedAt = -1e9;
 ['change', 'input'].forEach(t=> document.addEventListener(t, e=>{ if(e.target && e.target.closest && e.target.closest('.settings-panel')) settingsChangedAt = performance.now(); }, true));
-document.addEventListener('click', e=>{ const t = e.target; if(t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap'))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); });
+function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap')))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); }
+document.addEventListener('click', settingsOutsideTap);
+document.addEventListener('pointerup', e=>{ if(e.pointerType === 'touch') settingsOutsideTap(e); }); // 2026-12-15 (package MOBFIX1): iOS Safari sends no click for a tap on a plain spot of the page
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAnyOpenSettingsPanel(); });
-document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); }); // 2026-12-07 (UXB): the sheet's own close button
 wireSettingsButton(''); // the topbar's own instance — wired once, here, at load
 
 // Language button (2026-09-20, per explicit request: "Language button on the btm left too") —

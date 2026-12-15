@@ -195,7 +195,11 @@
      specific embed's own wrapper does something unusual with a page that never explicitly opts
      into scrolling its own overflow. Costs nothing in a normal browser tab. */
   html{height:100%; background-color:var(--bg-2); /* 2026-10-08: never let the desktop or browser backdrop show through */}
-  html, body{overscroll-behavior-y:contain;} /* 2026-11-13 (package UI51): no pull-to-refresh on phones */
+  html, body{overscroll-behavior:none;} /* 2026-11-13 (package UI51): no pull-to-refresh on phones; 2026-12-15 (MOBFIX1): none on both axes (was y: contain) */
+  /* 2026-12-15 (package MOBFIX1, owner "Scrolling to the left or up in the conquest map or in gameplay too easily refreshes"): the map / board take their swipes (Safari's edge swipe stays) */
+  .conquest-map-canvas:not(.layout-editing):not(.endless-x){touch-action:pan-y;}
+  #appWrap.in-match .battlefield{touch-action:none;}
+  #conquestMain, #nav4Tier1{overscroll-behavior:contain;}
   body{margin:0; min-height:100%; min-height:100dvh; overflow-y:auto; background:
       radial-gradient(ellipse at top, color-mix(in srgb, var(--page-mint) 30%, transparent), transparent 60%),
       radial-gradient(ellipse at top, var(--page-wood-2), var(--page-wood) 68%);
@@ -10016,6 +10020,9 @@
      card keeps its own higher layer. */
   .board-row > .board-card:not(.is-attacking):not(.is-entering){z-index:1;}
   .board-row > .board-card.has-guard:not(.is-attacking):not(.is-entering){z-index:0;}
+  /* 2026-12-15 (package MOBFIX1, owner "The leader on our side's rainbow aura overlaps over the adjacent cards'"): a leader one layer down, its ring hidden while it drops in */
+  .board-row > .board-card.is-leader:not(.is-attacking):not(.is-entering){z-index:0;}
+  .board-card.is-leader::before{transition:opacity .3s ease;} .board-card.is-leader.is-entering::before{opacity:0;}
   .board-card .guard-plates.is-broken{visibility:hidden;}
   /* 2026-11-13 (package FX9 #5, owner: "Guardian - only when ready. vfx too."): the plates show only while the Guardian can step in (Ready, not Bound);
      they fold in behind the card when it can't (gp-fall) and swing back out when it can (gp-rise); hidden, their sheen stops. */

@@ -54,3 +54,9 @@ The Master Hub is one page, `.hub/index.html` (gitignored), plus files beside it
 
 ## Performance scan before a release (2026-12-15, PERFSCAN1)
 Before each release run `bash tools/pipeline/locked.sh node tools/perf/scan.js` (shards of under 10 minutes each: `--shard load,screens-390,...`; merge with `--report`; about 25 minutes alone on the box). It measures every main screen and fights on Maps 1 / 10 / 20 at 390 px with 4x CPU and at 1366 px, and writes `docs/perf/scan-<date>.md` / `.json` with the 15 worst slowdowns grouped under LAG1 (fights), CODEXLAG1 (Codex, deck, lists) and LOADCUT1 (load, page weight). Compare with the last scan: a regression of 20% on any top measure (cost, TBT, p95 frame, transfer kB) is reported in the release note. The box is noisy: compare CPU time and TBT, and note the load average in the shard file.
+
+## Debug journal (2026-12-15, MOBFIX1): the admin's last games
+- Admin accounts keep a journal of each game (moves, the CPU's, phases, errors, the tab hiding, the safety net) and send one `feedback` row a game: category `other` (the table's check allows no new one), `context.kind = 'debug-game'`, the journal gzipped in `context.z`; the account keeps its newest 20.
+- Read the newest (read-only SQL): `select context from feedback where context->>'kind' = 'debug-game' order by created_at desc limit 1` (the brief's `category = 'debug-game'` is refused by the table's category check, so the kind sits in `context`).
+- Save the result's JSON as a file, then `node tools/debug/replay.js <file>` (after a build of the journal's build): it plays the fight headless to the last move and prints where it stops and the journal's entries from there.
+- The device keeps the last 3 games in full (`localStorage['bramblewood_debug_games_v1']`); replay.js reads that list too (`--game <id>`).

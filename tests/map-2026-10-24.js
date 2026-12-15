@@ -21,7 +21,7 @@ const mem = ()=>{ const o = {}; return {getItem: k=> (k in o ? o[k] : null), set
 
 // --- 1. resume
 { const ls = mem();
-  const code = `const LAST_MAP_KEY = 'bramblewood_last_map_v1'; var mapResumeTried = false;
+  const code = `const LAST_MAP_KEY = 'bramblewood_last_map_v1'; var mapResumeTried = false, mapResumed = null; /* + MOBFIX1 (2026-12-15) */
     ${fnSrc('loadLastMap')}\n${fnSrc('rememberLastMap')}\n${fnSrc('resumeLastMap')}
     return {loadLastMap, rememberLastMap, resumeLastMap, set sel(v){ conquestSelectedMap = v; }, get sel(){ return conquestSelectedMap; }, set node(v){ conquestSelectedNodeKey = v; }, again(){ mapResumeTried = false; }};`;
   const CONQUEST_MAPS = [{id:'m1'}, {id:'mf'}, {id:'mb'}, {id:'dun', hiddenDungeon:true}];
