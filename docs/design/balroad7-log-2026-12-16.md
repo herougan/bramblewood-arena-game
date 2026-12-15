@@ -84,3 +84,5 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   checks (work/balroad7/tdiff: winrate-panel, lead, thematic, en8, content18, skir1 24 / 24, content2, pref, road-rarity, level-curve 31/34
   both, node-ids, shields 1921/1932 both). skspread2 322/322, unit-themes 15953/15953. level-curve's Shield-above-the-rule count 42 -> 48
   (at most 50). Card matrix and smoke next.
+- 03:35 card matrix: 0 failures, 0 golden diffs, 61 stalemates (= before). Smoke: 7 passed, 0 failed. The scratch branch balroad7-try could
+  not be deleted (the proxy answers 403 to a ref delete): left on origin for the coordinator. CHANGELOG. DONE.
