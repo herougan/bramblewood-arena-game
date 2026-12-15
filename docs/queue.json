@@ -196,6 +196,20 @@
    "updated": "2026-12-16T02:56:01",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "BALROAD8",
+   "kind": "balance",
+   "branch": "balroad8",
+   "worktree": "/home/claude/b1214",
+   "agent": "a4796fc29e1574e19",
+   "brief": "/home/claude/briefs/balroad8.md",
+   "log": "/home/claude/b1214/docs/design/balroad8-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T04:08:54",
+   "updated": "2026-12-16T04:08:54",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
