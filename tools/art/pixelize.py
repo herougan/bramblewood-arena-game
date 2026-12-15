@@ -9,9 +9,14 @@ GPT Image / LoRA / any painterly output -> a sprite that sits beside the PixelLa
     python3 tools/art/pixelize.py in.png out.png --size 32            # one sprite, 32 px tall
     python3 tools/art/pixelize.py f1.png f2.png f3.png sheet.png --size 24 --outline
     python3 tools/art/pixelize.py --palette                            # (re)build the palette from assets/cards
+    python3 tools/art/pixelize.py big.png bg-m3.png --size 192 --width 344 --colours 64   # a wide scene (background, floor, map art)
 
 The palette (tools/art/palette.json) is extracted from the shipped card art, so generated assets
 use the same colours. Preview at any scale with image-rendering: pixelated.
+Scenes (2026-12-16, AICAP2): --colours N gives the picture its own N-colour palette from libimagequant (pip install imagequant;
+dithered at its default level) instead of the 48 house colours, which have too few greens and skies for a landscape: on the
+ART32 pilots the snap turned grass brown (colour error dE 17 -> 2.8). --width W centre-crops to W:size first, so the file
+comes out at exactly W x size. Opaque results are saved as palette PNGs, like the other scene files.
 """
 import argparse, json, os, sys, glob
 from PIL import Image
@@ -45,15 +50,29 @@ def snap(img, colours):
     out = rgb.convert('RGBA'); out.putalpha(img.getchannel('A'))
     return out
 
-def pixelize(path, size, colours, outline=False, alpha_cut=110):
+def quantise(img, n):
+    try:
+        import imagequant
+    except ImportError:
+        sys.exit('pixelize --colours needs libimagequant: pip install imagequant')
+    out = imagequant.quantize_pil_image(img, max_colors=n).convert('RGBA')
+    out.putalpha(img.getchannel('A'))
+    return out
+
+def pixelize(path, size, colours, outline=False, alpha_cut=110, width=None, own=None):
     im = Image.open(path).convert('RGBA')
     bbox = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
     if bbox: im = im.crop(bbox)
-    w = max(1, round(im.width * size / im.height))
+    if width:   # centre-crop to width:size
+        th = round(im.width * size / width)
+        if th <= im.height: im = im.crop((0, (im.height - th) // 2, im.width, (im.height - th) // 2 + th))
+        else:
+            tw = round(im.height * width / size); im = im.crop(((im.width - tw) // 2, 0, (im.width - tw) // 2 + tw, im.height))
+    w = width or max(1, round(im.width * size / im.height))
     small = im.resize((w, size), Image.Resampling.BOX)
     a = small.getchannel('A').point(lambda v: 255 if v >= alpha_cut else 0)
     small.putalpha(a)
-    small = snap(small, colours)
+    small = quantise(small, own) if own else snap(small, colours)
     if outline:
         dark = colours[0]; px = small.load(); W, H = small.size
         edge = [(x, y) for y in range(H) for x in range(W) if px[x, y][3] == 0 and any(
@@ -67,6 +86,8 @@ def main():
     ap.add_argument('files', nargs='*')
     ap.add_argument('--size', type=int, default=32, help='target height in pixels')
     ap.add_argument('--outline', action='store_true')
+    ap.add_argument('--colours', type=int, help='own palette of N colours (libimagequant) instead of the house palette: scenes')
+    ap.add_argument('--width', type=int, help='centre-crop to width:size, so the output is exactly width x size')
     ap.add_argument('--palette', action='store_true', help='rebuild tools/art/palette.json from assets/cards')
     a = ap.parse_args()
     if a.palette:
@@ -75,9 +96,12 @@ def main():
     if len(a.files) < 2: ap.error('give at least one input and an output path')
     colours = load_palette()
     *ins, out = a.files
-    frames = [pixelize(f, a.size, colours, a.outline) for f in ins]
+    frames = [pixelize(f, a.size, colours, a.outline, width=a.width, own=a.colours) for f in ins]
     W = max(f.width for f in frames); sheet = Image.new('RGBA', (W * len(frames), a.size), (0, 0, 0, 0))
     for i, f in enumerate(frames): sheet.paste(f, (i * W + (W - f.width)//2, 0))
+    if a.colours and sheet.getchannel('A').getextrema()[0] == 255:   # opaque: a palette PNG of exactly its own colours
+        rgb = sheet.convert('RGB'); pal = Image.new('P', (1, 1)); pal.putpalette([v for _, c in rgb.getcolors(256) for v in c])
+        sheet = rgb.quantize(palette=pal, dither=Image.Dither.NONE)
     sheet.save(out); print(f'{out}: {len(frames)} frame(s), {W}x{a.size} each')
 
 if __name__ == '__main__':
