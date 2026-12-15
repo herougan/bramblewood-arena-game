@@ -69317,9 +69317,9 @@ function switchTab(tab, covered){
   // were before"): remember where the Shop was opened from.
   if(tab === 'shop' && currentTabBeforeSwitch && currentTabBeforeSwitch !== 'shop') shopCameFrom = {tab:currentTabBeforeSwitch, sub: (typeof playSubTab!=='undefined' ? playSubTab : null), map: (typeof conquestSelectedMap!=='undefined' ? conquestSelectedMap : null)};
   if(tutorialGateBlocks(tab)){ showToast(TX('toast.finish-the-tutorial-first-it-only')); tab = 'home'; }
-  try{ document.body.dataset.tab = tab; }catch(e){}
   if(tab!=='play') exitConquestImmersive();
   if(tab!=='home' && tab!=='play' && !tabOpen(tab)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); tab = 'play'; playSubTab = 'conquest'; }
+  try{ document.body.dataset.tab = tab; }catch(e){} // 2026-12-15 (LAG2 review): set after a locked tab's redirect to Play, so the motes and map sway read the screen shown
   // 2026-10-08 (user: "the deck editor should land on the Manage decks page first"): entering Deck
   // shows the deck list, unless a button asked to open the builder directly (deckOpenBuilderOnce).
   if(tab!=='play' || playSubTab!=='conquest') document.body.classList.remove('cq-node-focus');

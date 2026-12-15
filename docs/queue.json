@@ -65,11 +65,11 @@
    "agent": "a7dd68785f68f7eb7",
    "brief": "/home/claude/briefs/lag2.md",
    "log": "/home/claude/bramblewood-arena-game/docs/design/lag2-log-2026-12-15.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-15T22:12:24",
-   "updated": "2026-12-15T22:12:24",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-15T22:56:20",
+   "last_log_line": "Tests: smoke 4 passed + 3 cached; lag1, perfscan1, a11y1208, a11y2 and others (7 passed); new tests/lag2-2026-12-15.js. Shots: /tmp/lag2/{before,after}/forge-390.webp, pack-390.webp (forge: motes gone",
+   "review": "SHIP"
   },
   {
    "id": "BALROAD6",
