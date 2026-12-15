@@ -23,10 +23,10 @@
    "agent": "a0dc756c500ceec22",
    "brief": "/home/claude/briefs/freelv1.md",
    "log": "/home/claude/wt-free/docs/design/freelv1-log-2026-12-15.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-15T20:20:07",
-   "updated": "2026-12-15T20:20:07",
-   "last_log_line": "- Still open (SYNC2's, flagged, not fixed here): (1) two devices melting the same copy while both offline (any copy, any build); (2) a socketed cloud copy (Unique and up): the merge never removes a so",
+   "updated": "2026-12-15T20:36:24",
+   "last_log_line": "- First round's \"still open\" list is replaced by the gaps above; the socketed case is covered by the uid fix.",
    "review": ""
   },
   {
@@ -51,10 +51,10 @@
    "agent": "a914c2850f3731529",
    "brief": "/home/claude/briefs/balroad5.md",
    "log": "/home/claude/b1214/docs/design/balroad5-log-2026-12-15.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-15T20:20:07",
-   "updated": "2026-12-15T20:20:07",
-   "last_log_line": "weaker-deck rule (balroad5-weak4.jsonl) reaches 74 on 7300 with Monkey x5: 17-1 left at 79.5. BALROAD5-2's answer says why.",
+   "updated": "2026-12-15T20:24:12",
+   "last_log_line": "Smoke: 3 passed, 0 failed, 4 cached. DONE.",
    "review": ""
   }
  ]
