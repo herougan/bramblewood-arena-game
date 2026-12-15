@@ -112,6 +112,48 @@
    "updated": "2026-12-16T00:14:51",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "SHRINK2",
+   "kind": "tools",
+   "branch": "shrink2",
+   "worktree": "/home/claude/wt-shrink",
+   "agent": "a6d295546e83973cf",
+   "brief": "/home/claude/briefs/shrink2.md",
+   "log": "/home/claude/wt-shrink/docs/design/shrink2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T00:23:29",
+   "updated": "2026-12-16T00:23:29",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "LAGSCAN1",
+   "kind": "perf",
+   "branch": "lagscan1",
+   "worktree": "/home/claude/wt-scan",
+   "agent": "a20ed6cbde982b42e",
+   "brief": "/home/claude/briefs/lagscan1.md",
+   "log": "/home/claude/wt-scan/docs/design/lagscan1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T00:23:29",
+   "updated": "2026-12-16T00:23:29",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "WORLDMAP1",
+   "kind": "ui",
+   "branch": "worldmap1",
+   "worktree": "/home/claude/wt-map",
+   "agent": "aa60e98b0055275a1",
+   "brief": "/home/claude/briefs/worldmap1.md",
+   "log": "/home/claude/wt-map/docs/design/worldmap1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T00:23:30",
+   "updated": "2026-12-16T00:23:30",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
