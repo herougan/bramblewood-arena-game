@@ -37,11 +37,11 @@
    "agent": "a769108a4169b1d73",
    "brief": "/home/claude/briefs/testfix1215b.md",
    "log": "/home/claude/bramblewood-arena-game/docs/design/testfix1215b-log-2026-12-15.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-15T20:20:07",
-   "updated": "2026-12-15T20:20:07",
-   "last_log_line": "- 20:00 server restart; resumed 20:15: rerun mobfix1 + the bug-injected copy (leader z-index 2 must fail check 9).",
-   "review": ""
+   "updated": "2026-12-15T22:19:48",
+   "last_log_line": "- 21:00 GitHub run 49541746194 on fb14a1ad1 (the push started it; no second dispatch): 526 passed, 83 failed, none outside the baseline (85 known - forge-curve, skspread1 now passing; keywords-2026-10",
+   "review": "SHIP"
   },
   {
    "id": "BALROAD5",
