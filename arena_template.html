@@ -7907,7 +7907,7 @@
      Conquest the map title floats over the map and the skirmish panel floats above the mode dock,
      so the map itself is one screen tall. */
   body.conquest-full .conquest-main{padding-top:12px; padding-bottom:12px;}
-  body.conquest-full .conquest-main > .conquest-headline{position:absolute; top:16px; left:18px; z-index:7; margin:0; max-width:min(520px, 46%);}
+  body.conquest-full .conquest-main > .conquest-headline{position:absolute; top:16px; left:18px; z-index:7; margin:0; max-width:min(400px, 46%); /* 2026-12-16 (CONQ1): was 520px, the first-look panel lay over a node on Map 25 */}
   body.conquest-full .conquest-map-canvas{min-height:calc(100dvh - 24px); margin-top:0;}
   @media (min-width:900px){ body.conquest-full .conquest-main > .conquest-node-panel{position:absolute; left:18px; right:18px; bottom:16px; margin:0;} body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) .conquest-main > .conquest-node-panel{bottom:72px;} }
   /* 2026-10-17 (user: "Why does clicking a tower of babel fight flash then close the skirmish menu!"): on the Babel Spire (a tall map that
