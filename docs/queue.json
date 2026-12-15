@@ -266,6 +266,20 @@
    "updated": "2026-12-16T06:39:23",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "AGENT2-S2",
+   "kind": "tools",
+   "branch": "agent2s2",
+   "worktree": "/home/claude/wt-agent",
+   "agent": "a0c08ba4c707c6f57",
+   "brief": "/home/claude/briefs/agent2-stage2.md",
+   "log": "/home/claude/wt-agent/docs/design/agent2s2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T06:40:14",
+   "updated": "2026-12-16T06:40:14",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
