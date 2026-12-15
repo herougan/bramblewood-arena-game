@@ -28032,6 +28032,7 @@ function mountMapFx(canvas, map){
   window.addEventListener('resize', kick); document.addEventListener('scroll', kick, {capture: true, passive: true});
   const iv = setInterval(()=>{ if(!layer.isConnected){ stop(); return; }
     if(document.hidden) return; // 2026-11-18 (POLL1): nothing to place while the tab is hidden
+    if(document.body.dataset.tab !== 'play') return; // 2026-12-15 (package LAG2): the map is only on the Play tab; elsewhere the two rect reads forced a layout every 500 ms
     if(layout && swayLayer.parentNode === layout && layout.firstChild !== swayLayer) layout.insertBefore(swayLayer, layout.firstChild); // first = under the time-of-day tint and the weather shader, so the copies are lit like the art
     const g = mfxGeo(canvas); if(g && (!G || g.key !== G.key)) place(); }, 500);
   // 2026-10-31 (package UI12, GG8, owner: "after clicking a skirmish on the conquest map, the map's trees light up for 1 s"): a click re-draws the map;
