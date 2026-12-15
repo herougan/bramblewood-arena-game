@@ -291,9 +291,9 @@
    "log": "/home/claude/wt-conq/docs/design/conq1-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T06:57:54",
-   "updated": "2026-12-16T07:35:20",
-   "last_log_line": "- suites green (5 + 10 cached from earlier run), smoke ok. DONE, report",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T07:43:00",
+   "last_log_line": "- shots + clip (docs/screens/conq1/motion-390.webp) done; run suites then push",
+   "review": "SHIP"
   }
  ]
 }
