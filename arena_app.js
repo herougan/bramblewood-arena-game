@@ -28110,7 +28110,8 @@ function startMapAdornments(canvas, map){
       const el = document.createElement('span'); el.className = 'cave-snail'; el.textContent = '🐌'; el.setAttribute('aria-hidden', 'true'); canvas.appendChild(el);
       const SPEED = 0.18; // % of the map per second: very slow
       let last = performance.now(), trailT = 0;
-      const step = now=>{ if(!alive()) return; const dt = Math.min(0.2, (now - last)/1000); last = now;
+      // 2026-12-16 (package LAG3, LAGSCAN1 #10): a snail moves 0.18 % a second (under 1 px a second): its left / top / transform were rewritten 60 times a second for nothing; now five times a second, and not while the tab is hidden
+      const step = now=>{ if(!alive()) return; if(document.hidden || now - last < 200){ requestAnimationFrame(step); return; } const dt = Math.min(0.5, (now - last)/1000); last = now;
         sn.x += Math.cos(sn.a)*SPEED*dt; sn.y += Math.sin(sn.a)*SPEED*dt*1.6;
         if(sn.x < 4 || sn.x > 96 || sn.y < 6 || sn.y > 94){ sn.a = Math.atan2(50 - sn.y, 50 - sn.x) + (Math.random() - 0.5)*1.2; sn.x = Math.max(4, Math.min(96, sn.x)); sn.y = Math.max(6, Math.min(94, sn.y)); }
         el.style.left = sn.x + '%'; el.style.top = sn.y + '%'; el.style.transform = `translate(-50%,-50%) scaleX(${Math.cos(sn.a) < 0 ? 1 : -1})`;
