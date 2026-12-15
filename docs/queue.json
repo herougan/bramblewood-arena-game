@@ -233,10 +233,10 @@
    "agent": "a92b7337c82c758b1",
    "brief": "/home/claude/briefs/secrev2.md",
    "log": "/home/claude/wt-sec/docs/design/secrev2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T04:50:58",
-   "updated": "2026-12-16T05:52:37",
-   "last_log_line": "- 7 review (coordinator): createTable seat decks filtered (known, <=20), netClean strips &, comment 2 lines, M3 follow-up; build; secrev2 27/27 + co-op tests 8 passed; smoke 4 passed, 3 cached.",
+   "updated": "2026-12-16T06:09:43",
+   "last_log_line": "",
    "review": "SHIP"
   }
  ]
