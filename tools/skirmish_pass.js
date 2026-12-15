@@ -62,6 +62,9 @@ const ONLY = opt('only', '').split(',').filter(Boolean);
 const LO = 0.12, HI = 0.92; // the pass's band: not always losable, not auto-winnable
 const KEEP_CURRENT = argv.includes('--keep'); // decks: the map's current deck is a candidate (2026-10-19, package CB)
 const REPAIR = argv.includes('--repair'); // decks: swap only the cards not held there (2026-12-14, BALROAD3)
+// 2026-12-15 (BALROAD5): --refresh=a,b (with --repair) re-picks those cards' slots too, as if stale (a re-fit card, e.g. PRICE6's Lucky Hopper
+// 2/9 -> 2/6, may no longer be the best owned card there; it stays a candidate); --repair-games=N plays N games a fight per candidate (24)
+const REFRESH = new Set((opt('refresh', '') || '').split(',').filter(Boolean)), REPAIR_GAMES = +opt('repair-games', 24);
 const TUNE_SEED = +opt('seed', 7300);
 // tune's trials play other seeds than measure's (9100), so a fix isn't fitted to the seeds it is reported on
 
@@ -148,11 +151,11 @@ function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
   // each by the owned card (of the 12 strongest not in the deck) that scores best on the map's fights at 24 games a fight; a card under its
   // copy cap leaves the rest to fill(). SKPREM1 made the Common Starfish and the Peregrine Falcon Map 23 / 24 pack cards; a deck that is more
   // than half stale (MAPS2's re-key left Map 9 a late map's deck) is built anew below.
-  const cur0 = REPAIR && G.WINRATE_REF_DECKS.road[mapNo] ? Object.assign({}, G.WINRATE_REF_DECKS.road[mapNo]) : null, own0 = new Set(ids), staleOf = d=> Object.keys(d).filter(id=> !own0.has(id));
+  const cur0 = REPAIR && G.WINRATE_REF_DECKS.road[mapNo] ? Object.assign({}, G.WINRATE_REF_DECKS.road[mapNo]) : null, own0 = new Set(ids), staleOf = d=> Object.keys(d).filter(id=> !own0.has(id) || REFRESH.has(id));
   if(cur0 && staleOf(cur0).reduce((t, id)=> t + cur0[id], 0) <= 10){
-    const sc24 = d=> fightsOfMap.reduce((t, f)=> t + measure(f, null, 24, 4100, d).win, 0), swaps = []; let d0 = cur0, s0 = null;
+    const sc24 = d=> fightsOfMap.reduce((t, f)=> t + measure(f, null, REPAIR_GAMES, 4100, d).win, 0), swaps = []; let d0 = cur0, s0 = null;
     for(const out of staleOf(cur0).sort((a, b)=> cur0[b] - cur0[a] || (a < b ? -1 : 1))){ const base = Object.assign({}, d0); delete base[out]; let bst = null;
-      for(const inn of ids.filter(id=> !base[id]).slice(0, 12)){ const t = fill(Object.assign({}, base, {[inn]: Math.min(cur0[out], cap(inn))})), sc = sc24(t); if(!bst || sc > bst.sc) bst = {sc, t, inn}; }
+      for(const inn of new Set([...ids.filter(id=> !base[id]).slice(0, 12), ...(REFRESH.has(out) && own0.has(out) ? [out] : [])])){ const t = fill(Object.assign({}, base, {[inn]: Math.min(cur0[out], cap(inn))})), sc = sc24(t); if(!bst || sc > bst.sc) bst = {sc, t, inn}; }
       d0 = bst.t; s0 = bst.sc; swaps.push(`${out} x${cur0[out]} -> ${bst.inn} x${bst.t[bst.inn]}`); }
     return {pool: ids.length, score: s0 == null ? null : Math.round(s0 / fightsOfMap.length * 10) / 10, repaired: swaps, cards: Object.entries(d0).map(([id, n])=> ({id, name: CARD_DEFS_BASELINE[id].name, n}))};
   }
