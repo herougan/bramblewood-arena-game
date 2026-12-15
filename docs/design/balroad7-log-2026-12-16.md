@@ -28,3 +28,8 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
   8-A-3 95, 8-A-4 78.5 unmoved. (A first try drew K14's 1-copy cap: decks of singles; fixed, file balroad7-r1e-k14cap.jsonl kept.)
   The machine is shared (load 6-9 on 2 cores: other agents' trials, perf scans under the lock), so a fight takes 6-9 min. Round 1b:
   the too-hard fights (random 120) then the too-easy main ones (random 60 + steps): run1b.sh, r1b.log.
+- 01:20 Map 6 legal swaps (work/balroad7/why6.js: every whole one-card swap, what blocks it): 6-1 Leech Pools 0 of 22 (two movable cards,
+  Nutria Reedcutter and Raft Spider; 10 bring a second new skill into Map 6's first fight (SKSPREAD2), 6 are other fights' rewards, 4 over
+  the rarity cap, 2 skir1 reuse limit, 2 K14, 2 Baby); 6-2 Toad Hollow 6 of 50 (Cypress Root Lurker, Constrictor Coil, Anhinga Spearbird in;
+  25 other fights' rewards, 10 rarity, 9 SKSPREAD2); 6-4 Snapping Reeds 12 of 30 (12 rewards, 6 rarity). BALROAD6 measured all of them:
+  6-2 / 6-4 stay 97+ / 84+; Shield to 2x the rule (12) and 6-2's Health back to 15 move 6-1 / 6-2 1-2 points (96-98 / 97).
