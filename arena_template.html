@@ -7747,6 +7747,7 @@
   .hatch-rare .hatch-rays{background:repeating-conic-gradient(from 0deg, rgba(var(--glow),.35) 0 6deg, transparent 6deg 18deg), radial-gradient(circle, rgba(var(--glow),.55) 0, transparent 60%); -webkit-mask-image:radial-gradient(circle, #000 25%, transparent 62%); mask-image:radial-gradient(circle, #000 25%, transparent 62%); animation:hatchSpin 9s linear infinite;}
   @keyframes hatchSpin{to{transform:rotate(360deg);}}
   .hatch-ov:has(.hatch-egg.crack2) .hatch-rays{opacity:.6;} .hatch-ov.is-open .hatch-rays{opacity:1;}
+  .hatch-egg .nest-pic{width:1.1em; height:1.1em;}
   .hatch-egg{position:relative; font-size:110px; line-height:1; filter:drop-shadow(0 0 0 rgba(var(--glow),0)); transition:filter .4s;}
   /* 2026-10-19 (package FG, owner: "The nest hatch animation is not centered. I think the icon and crack need to be a few % higher."):
      the egg (its icon and its cracks together) sits on the rays' and beams' centre, 42% down the stage, where it used to sit 8% lower
@@ -13365,6 +13366,7 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
     box-shadow:0 6px 0 -2px #8a6428, 0 10px 14px rgba(60,40,10,.35), inset 0 -6px 10px rgba(80,50,10,.35);}
   .hay-nest.is-empty .hay{filter:saturate(.75) brightness(.95);}
   .hay-nest .nest-thing{position:relative; font-size:clamp(22px, 5vw, 34px); margin-top:-12%; animation:eggWobble 3.2s ease-in-out infinite; filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));}
+  .nest-pic{width:1.7em; height:1.7em; object-fit:cover; image-rendering:pixelated; border-radius:24%; vertical-align:middle; box-shadow:0 0 0 2px rgba(255,248,225,.9); background:#fff7de;} /* BGROLL1: tentative art 2026-12-15 */
   .hay-nest.is-baby .nest-thing{animation:babyBob 2.4s ease-in-out infinite;}
   @keyframes babyBob{50%{transform:translateY(-4px) rotate(-4deg);}}
   .hay-nest .nest-type{position:absolute; left:4%; top:-6%; font-size:14px; padding:1px 5px; border-radius:999px; background:rgba(255,250,235,.95); box-shadow:0 1px 3px rgba(0,0,0,.25);}
