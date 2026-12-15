@@ -23,7 +23,7 @@
     "0-2": {
      "theme": "ants and bees swarm the thicket",
      "leaders": [],
-     "show": "ant-scout",
+     "show": "worker-ant",
      "deck": {
       "ant-scout": 4,
       "bee-sentry": 4,
@@ -31,7 +31,8 @@
       "bee-forager": 4,
       "cottontail": 4
      },
-     "mech": "Swarm (ant scouts), Flying bees; Rain heals the swarm"
+     "mech": "Swarm (ant scouts), Flying bees; Rain heals the swarm",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was ant-scout)"
     },
     "0-3": {
      "theme": "a cat burglar, ants and chipmunks raid the farm",
@@ -68,7 +69,7 @@
     "1-1": {
      "theme": "shrews, rabbits and cavalry scout the hedge",
      "leaders": [],
-     "show": "hedgehog-scout",
+     "show": "cricket-drummer",
      "deck": {
       "cricket-drummer": 4,
       "hedgerow-shrew": 4,
@@ -78,7 +79,8 @@
       "cottontail": 1
      },
      "mech": "Inspiring (drummers), Guardian (cavalry, terriers)",
-     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was none / chipmunk-cavalry): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was none / chipmunk-cavalry): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was hedgehog-scout)"
     },
     "1-2": {
      "theme": "the cricket chorus under the midsummer sun",
@@ -148,7 +150,7 @@
      "leaders": [
       "jay-pilferer"
      ],
-     "show": "chipmunk-cavalry",
+     "show": "jay-pilferer",
      "deck": {
       "puddle-skimmer": 2,
       "springtail-hopper": 3,
@@ -158,7 +160,8 @@
      },
      "mech": "Plunder (the mouse, the crow), Swarm",
      "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was field-crow / field-mouse): a card first obtainable after the map left the fight (docs/design/consist1/)",
-     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was jay-pilferer / field-mouse): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was jay-pilferer / field-mouse): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was chipmunk-cavalry)"
     },
     "1-A-2": {
      "theme": "flyers on straight lines through the storm; the Rodent King, its reward, rides along",
@@ -347,7 +350,7 @@
      "leaders": [
       "oystercatcher"
      ],
-     "show": "fiddler-crab-swarm",
+     "show": "conch-crawler",
      "deck": {
       "rock-pool-starfish": 4,
       "tide-pool-crab": 4,
@@ -356,7 +359,8 @@
       "conch-crawler": 4
      },
      "mech": "Armor and Shield shells, Tide",
-     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was gull-thief / tide-pool-crab): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)"
+     "skprem1": "2026-12-14 (SKPREM1): leaders / show follow the fight now (was gull-thief / tide-pool-crab): a card moved to the premiere map of its skill, or a tests/skir1 repair (docs/design/skprem1/)",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was fiddler-crab-swarm)"
     },
     "2-2": {
      "theme": "a gang of gulls and shorebirds at midsummer",
@@ -925,7 +929,7 @@
      "leaders": [
       "puffball-bombardier"
      ],
-     "show": "fungus-gnat-cloud",
+     "show": "earthworm",
      "deck": {
       "millipede-hauler": 3,
       "fungus-gnat-cloud": 3,
@@ -934,7 +938,8 @@
       "earthworm": 1,
       "cypress-root-lurker": 1
      },
-     "mech": "Poison Powder and Web (gnats), On Death spawn (the millipede)"
+     "mech": "Poison Powder and Web (gnats), On Death spawn (the millipede)",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was fungus-gnat-cloud)"
     },
     "7-2": {
      "theme": "grubs and slugs in the tunnels",
@@ -1341,7 +1346,7 @@
      "leaders": [
       "mangrove-mudskipper"
      ],
-     "show": "horseshoe-crab",
+     "show": "mangrove-monitor",
      "deck": {
       "horseshoe-crab": 4,
       "mangrove-monitor": 4,
@@ -1350,7 +1355,8 @@
       "nutria-reedcutter": 1,
       "anhinga-spearbird": 1
      },
-     "mech": "Armor (crabs, monitors), Pounce (the fishing cat), Electricity"
+     "mech": "Armor (crabs, monitors), Pounce (the fishing cat), Electricity",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was horseshoe-crab)"
     },
     "9-2": {
      "theme": "a monitor's roots, full of claws and sparks",
@@ -1457,7 +1463,7 @@
      "leaders": [
       "lionfish"
      ],
-     "show": "nurse-shark",
+     "show": "grotto-lobster",
      "deck": {
       "muskrat-lodgekeeper": 3,
       "clownfish-scout": 3,
@@ -1466,7 +1472,8 @@
       "pond-algae": 2
      },
      "mech": "Delivery (the lodgekeeper), Poison Barbs",
-     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was lionfish / shoal-shark): a card first obtainable after the map left the fight (docs/design/consist1/)"
+     "consist1": "2026-12-13 (CONSIST1): leaders / show follow the fight now (was lionfish / shoal-shark): a card first obtainable after the map left the fight (docs/design/consist1/)",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was nurse-shark)"
     },
     "4-2": {
      "theme": "a ring of claws and tentacles",
@@ -1792,7 +1799,7 @@
      "leaders": [
       "plains-zebra"
      ],
-     "show": "marula-elephant",
+     "show": "acacia-giraffe",
      "deck": {
       "marula-elephant": 3,
       "acacia-giraffe": 3,
@@ -1801,7 +1808,8 @@
       "dust-hyena": 3,
       "hoopoe-herald": 2
      },
-     "mech": "Pounce (giraffes), Siege (the rhino), Guardian elephants"
+     "mech": "Pounce (giraffes), Siege (the rhino), Guardian elephants",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was marula-elephant)"
     },
     "14-2": {
      "theme": "hyenas feed on exposed prey",
@@ -2871,7 +2879,7 @@
      "leaders": [
       "bar-headed-goose-leader"
      ],
-     "show": "archerfish",
+     "show": "snowcock",
      "deck": {
       "archerfish": 4,
       "mountain-goat-climber": 4,
@@ -2879,7 +2887,8 @@
       "alpine-swift": 4,
       "alpine-salamander": 3
      },
-     "mech": "Arrow and Dogfighter (archerfish, swifts), Anchor"
+     "mech": "Arrow and Dogfighter (archerfish, swifts), Anchor",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was archerfish)"
     },
     "21-3": {
      "theme": "swifts and geese on the cloud ledge",
@@ -3105,7 +3114,7 @@
      "leaders": [
       "quillguard"
      ],
-     "show": "quillback-elder",
+     "show": "basalt-boar",
      "deck": {
       "quillback-elder": 4,
       "woodpecker-finch": 4,
@@ -3114,7 +3123,8 @@
       "horned-lizard": 1,
       "pinecone-sapper": 1
      },
-     "mech": "Crack and Arrow (quills), Daunt"
+     "mech": "Crack and Arrow (quills), Daunt",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was quillback-elder)"
     },
     "19-3": {
      "theme": "the porcupine bastion",
@@ -3522,7 +3532,7 @@
      "leaders": [
       "caldera-snow-leopard"
      ],
-     "show": "ash-moth",
+     "show": "fire-chaser-beetle",
      "deck": {
       "ash-moth": 3,
       "mountain-hare": 3,
@@ -3531,7 +3541,8 @@
       "obsidian-scorpion": 1,
       "fumarole-ibex": 1
      },
-     "mech": "Poison Powder and Illuminate (the moths, its reward), Arrow (the marine iguana), Frostbite (hares)"
+     "mech": "Poison Powder and Illuminate (the moths, its reward), Arrow (the marine iguana), Frostbite (hares)",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was ash-moth)"
     },
     "20-4": {
      "theme": "mules and cave bears climb the shrine steps",
@@ -3659,7 +3670,7 @@
      "leaders": [
       "echo-matriarch"
      ],
-     "show": "cave-flitter",
+     "show": "cave-cricket",
      "deck": {
       "cave-flitter": 4,
       "gallery-orb-weaver": 4,
@@ -3668,7 +3679,8 @@
       "corpse-flower-beetle": 1,
       "hawthorn-shieldbug": 1
      },
-     "mech": "Leech (flitters), Keen Sense in the Dark"
+     "mech": "Leech (flitters), Keen Sense in the Dark",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was cave-flitter)"
     },
     "8-2": {
      "theme": "moles under the glowworms",
@@ -3707,7 +3719,7 @@
      "leaders": [
       "echo-screecher"
      ],
-     "show": "cave-flitter",
+     "show": "echo-screecher",
      "deck": {
       "cave-flitter": 3,
       "cave-olm": 3,
@@ -3716,7 +3728,8 @@
       "hawthorn-shieldbug": 1,
       "cinder-gecko": 1
      },
-     "mech": "Keen Sense (echolocation), Purblind moles"
+     "mech": "Keen Sense (echolocation), Purblind moles",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was cave-flitter)"
     },
     "8-5": {
      "theme": "the blind things of the sulfur path",

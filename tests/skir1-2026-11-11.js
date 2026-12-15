@@ -133,8 +133,9 @@ for (const [mid, fl] of Object.entries(byMap)) {
   // half the map's fights (2 at least), one more on a map docs/balance/skir1/slack-2026-11-11.json names with its reason; a fight that keeps the
   // card (its leader, showcase, first-clear card) does not count
   // 2026-11-12 (SKIR3): + the extra docs/balance/skir3/slack-2026-11-12.json names for a map, with its reason (a thin 11-12 list, or a refill / search)
+  const SKS2SLACK = (() => { try { return J('docs/balance/skspread2/slack-2026-12-15.json').maps || {}; } catch (e) { return {}; } })();
   const S3SLACK = (() => { try { return J('docs/balance/skir3/slack-2026-11-12.json').maps || {}; } catch (e) { return {}; } })();
-  const ucap = L.ucapOf(fl[0].f.m) + ((S3SLACK[mid] || {}).extra || 0), use = {};
+  const ucap = L.ucapOf(fl[0].f.m) + ((S3SLACK[mid] || {}).extra || 0) + ((SKS2SLACK[mid] || {}).extra || 0), use = {}; // 2026-12-15 (SKSPREAD2): + docs/balance/skspread2/slack-2026-12-15.json, a card over the line so that a skill debuts in a fight of its own
   fl.forEach(x => Object.keys(x.n.deck).forEach(id => { if (!x.f.keep.has(id)) use[id] = (use[id] || 0) + 1; }));
   Object.entries(use).filter(([, k]) => k > ucap).forEach(([id, k]) => ok(false, `${mid}: ${id} in ${k} of ${fl.length} fights besides the ones that keep it (at most ${ucap})`));
   ok(true, `${mid}: no card in more than ${ucap} of its ${fl.length} fights`);
