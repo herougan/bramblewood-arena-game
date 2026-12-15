@@ -20,8 +20,8 @@ Decision SKSPREAD2-1 is already DONE (owner's answer a); this package builds it 
   (400 games, seeds 7300 / 5100, G.simulateReferenceFight as tools/probe; /home/claude/work/sks2/road-*.txt) of the 18 moved fights of Maps 0-20:
   14-1 86.4 -> 75.0 and 14-3 79.9 -> 62.9 (Marula Elephant / Monkey out): enemy bramble Health 8 -> 4 and 16 -> 8 (tools/skspread2_road_2026_12_15.js) = 86.2 / 80.4;
   Map 9 8-3 (cave-flitter out: 89.9 -> 99.2, no legal swap or lever helps) kept: Sap + Sonar debut together there (FORCE m4 in the tool), 8-1 only changes;
-  25-2 Cottontail x2 -> Common Wasp x2 (95.7, was 93.7: band 76-92, pre-existing high). After: 12 of 18 in band, the 6 outside were outside before
-  (1-1 100, 1-A-1 98.9, 5-2 95.9, 25-1 99.8 [97.0 before], 25-2 95.7, and 5-2) -- 25-1 moved +2.8 over the band edge (squirrel -> dormouse; no lever moves it).
+  25-2 Cottontail x2 -> Common Wasp x2 (95.7, was 93.7: band 76-92, pre-existing high). After (final plan, after6): 13 of 18 in band; the 5 outside: 1-1 100, 1-A-1 98.9, 5-2 95.9, 25-2 95.7 were outside before too, 25-1 99.8
+  (97.0 before, band edge 98: squirrel -> dormouse, no swap or lever moves it).
 - Maps 21-40: deck legality (tests/skir1 rules inside the tool) and the spread test only.
 - Moved cards (map fight: out / in; docs/balance/skspread2/plan-2026-12-15.json holds the decks):
   - Map 0 0-1: out {'duck-paddler': 4, 'honey-bee': 3} in {'cottontail': 4, 'chipmunk-forager': 3}; showcase duck-paddler -> earthworm
@@ -54,3 +54,8 @@ Decision SKSPREAD2-1 is already DONE (owner's answer a); this package builds it 
   - Map 38 21-1: out {'glacier-yak': 4} in {'eyrie-warden': 4}
   - Map 39 19-1: out {'pumice-beetle': 1} in {'deep-cave-troll': 1}
   - Map 40 20-1: out {'pumice-beetle': 1} in {'rimeheart-colossus': 1}
+- Rules added to the plan after tests/lead and tests/skir1 showed 2 new failures (6-1's leader x1, 2-1's two-card urchin family): a two-card family never shares a fight,
+  a named leader sits 3+ times or not at all. Final plan = 30 fights (the list above is the first plan; docs/balance/skspread2/plan-2026-12-15.json is the final one).
+  canonical/unit-themes.json regenerated (tools/unit_themes.js).
+- Tests: smoke 7 passed; the package set (skir1 / skspread / skprem / skdesign / lead / reward / card-pass / card-pool / i18n-cards / easter / integrity ...) 11 passed, 4 failed
+  (reward3 1, lead 15, rewards-pass 19, skir1 24: the same fights and lines as on the base 0bde0a0f6, skir1 two fewer); skspread2 322/322; card-matrix 0 failures, 0 diffs.
