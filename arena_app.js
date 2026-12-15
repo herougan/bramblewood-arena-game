@@ -55140,9 +55140,13 @@ function fx9GuardCls(c){ const up = fx9GuardUp(c), was = fx9GuardMem(c, up), ani
 // .board-card, which Flip owns), so a Guardian's plates, a sibling of the tile, stayed behind as a pale slot. One GSAP tick copies the tile's transform onto the plates of each Guardian
 // (plates inside the tile would paint over its art: the art is the tile's own background). Added once, when the first Guardian is drawn.
 var UI53_PLATES_ON = false;
-function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; gsap.ticker.add(()=>{
-  document.querySelectorAll('.board-card.has-guard').forEach(b=>{ const gp = b.querySelector(':scope > .guard-plates'), t = gp && b.querySelector('.card-tile'); if(!t) return;
-    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; }); }); }
+// 2026-12-16 (package LAG3, LAGSCAN1 #6): the tick ran two selector walks per Guardian per frame, on every screen; now a live collection (free while no Guardian is on the page) and the plates / tile cached on the card (re-found when the card is rebuilt)
+function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; const live = document.getElementsByClassName('has-guard'); gsap.ticker.add(()=>{
+  if(!live.length) return;
+  for(const b of live){ if(!b.classList.contains('board-card')) continue;
+    let gp = b._ui53gp; if(!gp || gp.parentNode !== b){ gp = null; for(const c of b.children) if(c.classList.contains('guard-plates')){ gp = c; break; } b._ui53gp = gp; } if(!gp) continue;
+    let t = b._ui53t; if(!t || !b.contains(t)){ t = b._ui53t = b.querySelector('.card-tile'); } if(!t) continue;
+    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; } }); }
 function fx9GuardSync(el, c){
   if(!el || !c || !el.classList.contains('has-guard')) return; const up = fx9GuardUp(c); fx9GuardMem(c, up);
   if(up === !el.classList.contains('guard-down')) return;
