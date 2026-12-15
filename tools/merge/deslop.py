@@ -54,12 +54,12 @@ def added(diff):
 
 def defined_elsewhere(name, rev):   # searched in the tree at rev (works in a sparse worktree): ['file:line', ...]
     r = subprocess.run(['git', '-C', ROOT, 'grep', '-n', '-E', r'(function\s+%s\s*\(|(const|let|var)\s+%s\s*=|def\s+%s\s*\()' % ((re.escape(name),) * 3),
-                        rev, '--', '*.js', '*.py', ':!index.html', ':!assets/*'], capture_output=True, text=True)
+                        rev, '--', '*.js', '*.mjs', '*.cjs', '*.py', ':!index.html', ':!assets/*'], capture_output=True, text=True)
     return [tuple(x.split(':', 3)[1:4]) for x in r.stdout.splitlines()]   # (file, line, text)
 
 
 def uses(name, rev):
-    r = subprocess.run(['git', '-C', ROOT, 'grep', '-c', '-w', name, rev, '--', '*.js', '*.py', '*.html', '*.sh', ':!index.html', ':!assets/*'], capture_output=True, text=True)
+    r = subprocess.run(['git', '-C', ROOT, 'grep', '-c', '-w', name, rev, '--', '*.js', '*.mjs', '*.cjs', '*.py', '*.html', '*.sh', ':!index.html', ':!assets/*'], capture_output=True, text=True)
     return sum(int(x.rsplit(':', 1)[1]) for x in r.stdout.splitlines() if ':' in x)
 
 
@@ -85,7 +85,7 @@ def scan(diff, rev='HEAD'):
             m = FUNC.match(t)
             if m:
                 name = next(g for g in m.groups() if g)
-                if len(name) > 3:
+                if len(name) > 3 and name != 'main':   # every Python tool has a main()
                     defs = [d for d in defined_elsewhere(name, rev) if (d[0], d[1]) != (f, str(n))]
                     top = lambda d: re.match(r'(async\s+)?function\s', d[2])   # a top-level function of the one-page game: a second one clashes
                     twin = ['%s:%s' % d[:2] for d in defs if any(str(k) == d[1] for k, _ in add.get(d[0], [])) or SHARED.match(d[0])

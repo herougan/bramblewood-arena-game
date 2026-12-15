@@ -5,7 +5,7 @@
 //   2. tools/merge/deslop.py on a made-up diff: each kind it names (narrate, dead, catch, debug, todo, unused), nothing on a clean dated line,
 //      and test files may print and catch
 //   3. tools/shot.py --rev serves a commit's files from git (version.json at HEAD), --url / --console are options
-//   4. tools/release/canary.py: its options; picture compare and blank-screen helpers
+//   4. tools/release/canary.py: its options; picture compare and blank-screen helpers; a crashed shot is no picture (a stale one is removed); the retry
 //   5. the root-cause skill passes tools/ci/check_skills.py; merge-and-test has the deslop step, release the canary step
 //   6. tools/music/gm_render.mjs / gm_master.py parse; measure_loops.py on a made-up 440 Hz loop
 'use strict';
@@ -65,6 +65,10 @@ const c = cp.spawnSync('python3', ['tools/release/canary.py', '--help'], {cwd: R
 ok(c.status === 0 && /--live-rev/.test(c.stdout) && /--base/.test(c.stdout) && /--live-build/.test(c.stdout), '4. canary.py --help names --live-rev, --base, --live-build');
 const cmp = py(`import importlib.util, numpy as np\nfrom PIL import Image\nspec = importlib.util.spec_from_file_location('c', 'tools/release/canary.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\na = ${JSON.stringify(path.join(tmp, 'a.png'))}; b = ${JSON.stringify(path.join(tmp, 'b.png'))}\nImage.new('RGB', (40, 40), (90, 90, 90)).save(a)\nx = np.zeros((40, 40, 3), np.uint8); x[:20] = 200; Image.fromarray(x).save(b)\nprint(m.compare(a, a)[1], round(m.compare(a, b)[1]), m.blank(a), m.blank(b))`).stdout.trim();
 ok(cmp === '0.0 100 True False', `4. compare: the same picture moves 0%, a changed one 100%; a flat screen reads blank (${cmp})`);
+
+const st = py(`import importlib.util, os\nspec = importlib.util.spec_from_file_location('c', 'tools/release/canary.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)\nd = ${JSON.stringify(tmp)}; open(os.path.join(d, 'home-live-390.webp'), 'wb').write(b'stale')\nfail = os.path.join(d, 'fail.py'); open(fail, 'w').write('import sys; sys.exit(1)')\nm.SHOT = fail; f, e, x = m.shoot('home', 'live', d, 390, rev='HEAD')\nprint(f is None, os.path.exists(os.path.join(d, 'home-live-390.webp')), bool(x))`).stdout.trim();
+ok(st === 'True False True', `4. a crashed shot gives no picture, and an older run's picture is gone (${st})`);
+ok(/passed on the retry/.test(fs.readFileSync(path.join(ROOT, 'tools', 'release', 'canary.py'), 'utf8')) && /fails again/.test(fs.readFileSync(path.join(ROOT, '.claude', 'skills', 'release', 'SKILL.md'), 'utf8')), '4. a failing screen is shot once more before it counts (canary.py, release skill)');
 
 // 5. skills
 const sk = cp.spawnSync('python3', ['tools/ci/check_skills.py'], {cwd: ROOT, encoding: 'utf8'});

@@ -39,11 +39,13 @@ recorded by Sam Gossner and Simon Dalzell, the upright piano by Simon Dalzell of
 CC0 1.0, [`licenses/vsco-2-ce-CC0-1.0.txt`](licenses/vsco-2-ce-CC0-1.0.txt). No credit is required; it is given as the set asks. 115 notes are
 trimmed, made mono and encoded as Opus by `tools/music/build_samples.js` (record: `tools/music/manifest.json`); the audio is not in the repository.
 
-The B renders on the map-music listening page (AICAP2, 2026-12-16; tentative, not in the game) play the same notes through **FluidR3 Mono GM**
-(Fluid R3 © 2000-2002, 2008 Frank Wen, MIT; mono conversion © 2014-17 Michael Cowgill; the SoundFont as MuseScore 3 ships it,
-github.com/musescore/MuseScore, `share/sound/FluidR3Mono_GM.sf3`). Its licence asks that these acknowledgements and copyright notices travel with
-any work made from it: keep this paragraph if a B track ships. Tried beside it and not chosen: GeneralUser GS 2.0.3 (S. Christian Collins, its own
-licence). Neither SoundFont is in the repository (`tools/music/gm_render.mjs` reads one from disk).
+The B renders on the map-music listening page (AICAP2, 2026-12-16; tentative, not in the game) play the same notes through **MS_General v0.1**,
+the SoundFont MuseScore 3 ships as `share/sound/FluidR3Mono_GM.sf3` (github.com/musescore/MuseScore, branch 3.x), MIT. Its licence file asks that
+these notices travel with any work made from it: FluidR3 (original version) © 2000-2002 Frank Wen; mono conversion (FluidR3Mono) © 2014-17
+Michael Cowgill; adaptation for MS_General © 2018 S. Christian Collins; Temple Blocks instrument © 2002 Ethan Winer; Drumline Percussion © 2016
+Michael Schorsch. The same file calls this alpha's licensing provisional: check it again, and keep this paragraph, before a B track ships. Tried
+beside it and not chosen: GeneralUser GS 2.0.3 (S. Christian Collins, its own licence). Neither SoundFont is in the repository
+(`tools/music/gm_render.mjs` reads one from disk).
 
 ## Code
 
