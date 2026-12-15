@@ -5663,5 +5663,6 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "它自帶潮汐。每次退潮都是同樣的列，兩方相同；泥沼出現時站在那裡的單位也會陷入。",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "每方 {n} 格為高地：此處單位射擊多 1 點，在霧中不會落空。",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "夜晚每回合，每方隨機一個單位獲得一個冰凍標記（時鐘 +1）。",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "白天它會停歇。抗寒單位不受影響；怕冷的單位還會受到 1 點傷害。"
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "白天它會停歇。抗寒單位不受影響；怕冷的單位還會受到 1 點傷害。",
+ "Spent on another device, so your decks hold fewer: {list}": "已在另一台裝置上用掉，牌組中的數量已減少：{list}"
 }

@@ -5665,5 +5665,6 @@
  "It brings its own Tide. The same columns each Ebb, on both sides; a unit standing there when the mud comes sinks in too.": "இது தன் சொந்த அலையைக் கொண்டுவரும். ஒவ்வொரு இறக்கத்திலும் அதே நிரல்கள், இரு பக்கங்களிலும்; சேறு வரும்போது அங்கே நிற்கும் அலகும் மூழ்கும்.",
  "{n} slots a side are High Ground: a unit there shoots for 1 more and never misses in fog.": "ஒரு பக்கத்திற்கு {n} இடங்கள் மேட்டு நிலம்: அங்குள்ள அலகின் எய்தல் 1 அதிகம், பனிமூட்டத்தில் தவறாது.",
  "By night, each round one random unit a side gets a freeze counter (+1 on its clock).": "இரவில், ஒவ்வொரு சுற்றும் ஒரு பக்கத்திற்கு ஒரு சீரற்ற அலகு உறைவுக் குறி பெறும் (அதன் கடிகாரத்தில் +1).",
- "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "பகலில் ஓய்வெடுக்கும். குளிரைத் தாங்கும் அலகுகள் தப்பும்; குளிருக்குப் பலவீனமானவற்றுக்கு 1 சேதமும்."
+ "By day it rests. Units that resist cold are spared; units weak to cold also take 1.": "பகலில் ஓய்வெடுக்கும். குளிரைத் தாங்கும் அலகுகள் தப்பும்; குளிருக்குப் பலவீனமானவற்றுக்கு 1 சேதமும்.",
+ "Spent on another device, so your decks hold fewer: {list}": "வேறு சாதனத்தில் செலவானது, உங்கள் அடுக்குகளில் குறைவு: {list}"
 }

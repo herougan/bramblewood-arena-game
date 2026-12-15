@@ -1,0 +1,15 @@
+{"tx": {"toast.sync2-decks-cut": {
+  "en": "Spent on another device, so your decks hold fewer: {list}",
+  "fr": "Utilisés sur un autre appareil, vos decks en ont moins : {list}",
+  "de": "Auf einem anderen Gerät verbraucht, deine Decks haben weniger: {list}",
+  "es": "Gastadas en otro dispositivo, tus mazos tienen menos: {list}",
+  "it": "Usate su un altro dispositivo, i tuoi mazzi ne hanno meno: {list}",
+  "pt": "Gastas noutro dispositivo, os teus baralhos têm menos: {list}",
+  "tl": "Nagamit sa ibang device, kaya mas kaunti na sa deck mo: {list}",
+  "ta": "வேறு சாதனத்தில் செலவானது, உங்கள் அடுக்குகளில் குறைவு: {list}",
+  "id": "Terpakai di perangkat lain, jadi dekmu berisi lebih sedikit: {list}",
+  "zh-Hans": "已在另一台设备上用掉，卡组中的数量已减少：{list}",
+  "zh-Hant": "已在另一台裝置上用掉，牌組中的數量已減少：{list}",
+  "ja": "別の端末で使ったため、デッキの枚数を減らしました：{list}",
+  "ko": "다른 기기에서 써서 덱의 장수를 줄였어요: {list}"
+}}}
