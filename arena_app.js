@@ -49362,8 +49362,10 @@ function glideFromRect(el, from){
     // Castle tiles and hand cards (2026-10-05): measured against the viewport. They move only
     // when the page around them reflows (the play column widening for a zoomed-out board, the
     // pill row appearing), never on purpose, so any untweened sideways/vertical jump is a snap.
+    // 2026-12-15 (package LAG2): one document.getAnimations() for all the tiles instead of one per tile (each call flushed styles and built its own list)
+    let running = null; const runningAnim = el=>{ if(!running){ running = new Set(); try{ document.getAnimations().forEach(a=>{ if(a.playState === 'running' && a.effect && a.effect.target && !a.effect.pseudoElement) running.add(a.effect.target); }); }catch(e){} } return running.has(el); };
     document.querySelectorAll('[data-hq], #handStrip .card-tile').forEach(el=>{
-      const busy = gsap.isTweening(el) || el.classList.contains('dragging') || (el.getAnimations && el.getAnimations().some(a=> a.playState==='running'));
+      const busy = gsap.isTweening(el) || el.classList.contains('dragging') || runningAnim(el);
       if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
       hand.push(el);
     });
