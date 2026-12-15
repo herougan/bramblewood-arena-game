@@ -1,1 +1,1 @@
-{"tag":"fly1-g2","games":32,"seed":"fly1-b","variants":"tools/fly1/ci-variants.json","only":"os,os-ground,os-baron,os-noleader,os-ground-noleader,os-nofly-noleader,os-ground-baron,os-nofly-baron,os-noesprit,os-nokinship,os-cost1,os-cost1fit"}
+{"tag":"fly1-g3","games":32,"seed":"fly1-c","variants":"tools/fly1/ci-variants.json","only":"os,os-cost1fit,os-noleader,os-noleader-cost1fit,fang,fang-cost1fit,crawl,crawl-cost1fit,os-baron,os-baron-cost1fit,os-plain-leader,os-plain-leader-fit,os-noesprit"}

@@ -176,6 +176,59 @@
     "cost1fit"
    ],
    "name": "Open Skies, the free cards cost 1 Lumber + budget stats"
+  },
+  {
+   "id": "os-noleader-cost1fit",
+   "base": "os",
+   "leader": null,
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Open Skies, no leader, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "fang-cost1fit",
+   "base": "fang",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Fang and Claw, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "crawl-cost1fit",
+   "base": "crawl",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Cave Crawlers, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "os-baron-cost1fit",
+   "base": "os",
+   "leader": "thistle-baron",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Open Skies, Thistle Baron, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "os-plain-leader",
+   "base": "os",
+   "mods": [
+    "noesprit",
+    "nokinship"
+   ],
+   "name": "Open Skies, Sky-Sovereign without Esprit and Kinship"
+  },
+  {
+   "id": "os-plain-leader-fit",
+   "base": "os",
+   "mods": [
+    "noesprit",
+    "nokinship",
+    "leaderfit"
+   ],
+   "name": "Open Skies, Sky-Sovereign without Esprit and Kinship, stats back to its budget"
   }
  ]
 }

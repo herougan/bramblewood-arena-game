@@ -72,7 +72,8 @@ function fitLine(base, edit) {
 function groundLine(base) { const e = Object.assign({}, base.effects); delete e.flying; return Object.assign(fitLine(base, { effects: e }), { effects: e }); }
 // my seat's copies under the variant's mods, renamed (~v) so an opponent's copy of the same card keeps its own def. Deck cards and leader:
 // 'nofly' Flying off (same stats); 'ground' Flying off + fit; 'nofly:<ids>' Flying off those cards. Deck cards only: 'cost1' a free card
-// costs 1 Lumber (same stats); 'cost1fit' + fit. Leader only: 'noesprit' (Esprit off at every level), 'nokinship'.
+// costs 1 Lumber (same stats); 'cost1fit' + fit. Leader only: 'noesprit' (Esprit off at every level), 'nokinship'; 'leaderfit' + its stats
+// back to its Level-6 budget use.
 const LEADER_KEYS = { noesprit: ['esprit', 'espritHp', 'espritWho'], nokinship: ['kinship'] };
 function applyMods(gm, defs, mine, lid, mods) {
   if (!mods || !mods.length) return { defs, mine, lid };
@@ -84,6 +85,11 @@ function applyMods(gm, defs, mine, lid, mods) {
     if (!offFly && !cost1 && !lk.length) return id;
     const nid = id + '~v'; if (D2[nid]) return nid; const o = Object.assign({}, d, { id: nid, effects: Object.assign({}, e0) });
     if (offFly) delete o.effects.flying; lk.forEach(k => delete o.effects[k]); if (cost1) o.cost = 1;
+    if (lk.length && has('leaderfit')) { // the leader's stats grown back to its Level-6 budget use before the skills came off (at Level 6)
+      const T = costTable(), at = (A, H, e) => T.budget(Object.assign({}, d, { id: root, attack: A, health: H, effects: e, levelSkills: undefined, levelBonus: undefined }), { level: d.level || LEVEL }); // id: the card's own (its obtain map)
+      const b0 = at(d.attack, d.health, e0), use0 = b0.x1 / b0.N, c = [];
+      for (const dA of [0, 1, 2, 3]) for (let dH = 0; dH <= 30; dH++) { const b = at(d.attack + dA, d.health + dH, o.effects); if (!(b.x1 <= b.N + 1e-9 && b.x2 <= b.N2 + 1e-9)) break; c.push({ A: d.attack + dA, H: d.health + dH, u: b.x1 / b.N, sh: Math.abs((d.attack + dA) / (d.health + dH) - d.attack / d.health) }); }
+      c.sort((a, b) => Math.abs(a.u - use0) - Math.abs(b.u - use0) || a.sh - b.sh); if (c.length) { o.attack = c[0].A; o.health = c[0].H; } }
     const fit = (offFly && has('ground')) || (cost1 && has('cost1fit'));
     if (fit) { const be = Object.assign({}, base.effects); if (offFly) delete be.flying; const g = fitLine(base, Object.assign({ effects: be }, cost1 ? { cost: 1 } : {}));
       const st = gm.G.statsAtLevel(Object.assign({}, base, { attack: g.attack, health: g.health, effects: be }, cost1 ? { cost: 1 } : {}), d.level || LEVEL); o.attack = st.attack; o.health = st.health; }
