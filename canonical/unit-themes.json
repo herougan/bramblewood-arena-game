@@ -1322,7 +1322,7 @@
   "units": 972,
   "live": 968,
   "pool": 4,
-  "proposed": 125,
+  "proposed": 126,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
@@ -9927,7 +9927,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 4,
+     "mw": 5,
      "ms": 9,
      "mm": 150
     }
@@ -10332,7 +10332,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "caves"
+    "caves",
+    "fungal"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -10341,8 +10342,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 10,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -10372,11 +10373,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mz": 1
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Cave",
+    "biome": "type Cave; fights mostly on fungal",
     "family": "species Insect",
     "faction": "default"
    }
@@ -14599,7 +14602,7 @@
     "fights": {
      "m8": 10,
      "m22": 1,
-     "mz": 5
+     "mz": 1
     }
    },
    "source": "pack",
@@ -14863,8 +14866,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "swamp",
-    "fungal"
+    "swamp"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -14873,8 +14875,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 2,
-   "firstMap": 10,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -14896,13 +14898,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mz": 2
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "type Swamp; fights mostly on fungal",
+    "biome": "type Swamp",
     "family": "species Insect",
     "faction": "default"
    }
@@ -15926,7 +15926,7 @@
     "home": [],
     "fights": {
      "mf": 6,
-     "mq": 2,
+     "mq": 3,
      "mtut": 1
     }
    },
@@ -15974,7 +15974,7 @@
     "fights": {
      "m1": 8,
      "mf": 1,
-     "mq": 2,
+     "mq": 1,
      "mtg": 5
     }
    },
@@ -25955,7 +25955,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mz": 7
+     "mz": 1
     }
    },
    "source": "pack",
@@ -26010,7 +26010,7 @@
      "mh"
     ],
     "fights": {
-     "mh": 6,
+     "mh": 5,
      "mcm": 8,
      "muc": 12
     }
@@ -27744,7 +27744,7 @@
     "home": [],
     "fights": {
      "mu": 9,
-     "mz": 4,
+     "mz": 1,
      "muc": 10
     }
    },
@@ -32644,7 +32644,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "volcanic-ash"
+    "volcanic-ash",
+    "fungal"
    ],
    "family": "amphibian",
    "sub": "Amphibian",
@@ -32684,13 +32685,14 @@
     "home": [],
     "fights": {
      "mu": 9,
+     "mz": 15,
      "mx": 4,
      "muc": 8
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Volcanic",
+    "biome": "type Volcanic; fights mostly on fungal",
     "family": "species Amphibian",
     "faction": "default"
    }
@@ -35722,7 +35724,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 11
+     "mh": 15
     }
    },
    "source": "pack",
@@ -35935,7 +35937,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 8
+     "mh": 9
     }
    },
    "source": "pack",
@@ -37282,7 +37284,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 8,
+     "mw": 12,
      "mr": 4,
      "mk": 2,
      "mm": 100
@@ -37691,7 +37693,7 @@
     "home": [],
     "fights": {
      "mp": 21,
-     "mw": 8,
+     "mw": 4,
      "mt": 2
     }
    },
@@ -37744,7 +37746,7 @@
     "home": [],
     "fights": {
      "mu": 6,
-     "mz": 15,
+     "mz": 11,
      "muc": 2
     }
    },
@@ -37911,7 +37913,7 @@
     "home": [],
     "fights": {
      "mu": 11,
-     "mz": 15,
+     "mz": 14,
      "muc": 1
     }
    },
@@ -37961,7 +37963,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 9
+     "mq": 13
     }
    },
    "source": "pack",
@@ -38067,7 +38069,8 @@
     "home": [],
     "fights": {
      "m4": 1,
-     "mjd": 12
+     "mjd": 12,
+     "mz": 1
     }
    },
    "source": "pack",
@@ -38236,7 +38239,8 @@
     "home": [],
     "fights": {
      "m4": 3,
-     "mjd": 11
+     "mjd": 11,
+     "mz": 2
     }
    },
    "source": "pack",
@@ -39644,7 +39648,7 @@
     "fights": {
      "mu": 10,
      "m4": 3,
-     "mz": 6,
+     "mz": 7,
      "muc": 6
     }
    },
@@ -41439,7 +41443,7 @@
    "rarity": "common",
    "biomes": [
     "meadow-forest",
-    "maze-briar"
+    "desert-glass"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -41448,8 +41452,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 2,
-   "firstMap": 10,
+   "stage": 4,
+   "firstMap": 19,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -41476,14 +41480,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 4,
      "md": 1,
      "mo": 1
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Forest; fights mostly on maze-briar",
+    "biome": "type Forest; fights mostly on desert-glass",
     "family": "species Insect",
     "faction": "default"
    }
@@ -42114,7 +42117,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15,
+     "mw": 14,
      "mk": 1,
      "ms": 9
     }
@@ -52414,7 +52417,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 5
+     "mq": 1
     }
    },
    "source": "pack",
@@ -55757,6 +55760,94 @@
    }
   },
   {
+   "id": "dire-amber-cicada",
+   "name": "Caves Cicada",
+   "internalName": "Dire Cicada",
+   "nameProposal": true,
+   "icon": "🦗",
+   "status": "proposed",
+   "rarity": "uncommon",
+   "biomes": [
+    "fungal",
+    "meadow-forest",
+    "caves"
+   ],
+   "family": "insect",
+   "sub": "Insect",
+   "animal": "cicada",
+   "animalGroup": "cicada",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 2,
+   "firstMap": 9,
+   "body": {
+    "cost": 2,
+    "wait": 3,
+    "attack": 4,
+    "health": 16,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Insect",
+    "Forest",
+    "Insect"
+   ],
+   "maps": {
+    "home": [
+     "m4"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "amber-cicada",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1,
+     "health": 1.23
+    },
+    "N": 35.7,
+    "N2": 222.33,
+    "x1": 28,
+    "x2": 64,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 3,
+     "attack": 6,
+     "health": 16
+    },
+    "baseSkills": [
+     [
+      "sleepPowder",
+      1
+     ]
+    ],
+    "map": "m4",
+    "mapName": "Caves & Alcoves",
+    "mapNo": 9
+   },
+   "why": {
+    "biome": "Cicada's ground, later on Caves & Alcoves (Map 9)",
+    "family": "from Cicada",
+    "faction": "from Cicada"
+   }
+  },
+  {
    "id": "dire-sleepless-shrew",
    "name": "Caves Sleepless Shrew",
    "internalName": "Dire Sleepless Shrew",
@@ -57088,104 +57179,13 @@
    }
   },
   {
-   "id": "dire-fungus-gnat-cloud",
-   "name": "Old Fungus Gnat",
-   "internalName": "Dire Fungus Gnat",
-   "nameProposal": true,
-   "icon": "🦟",
-   "status": "proposed",
-   "rarity": "rare",
-   "biomes": [
-    "meadow-forest",
-    "fungal"
-   ],
-   "family": "insect",
-   "sub": "Insect",
-   "animal": "fungus gnat",
-   "animalGroup": "gnat",
-   "subtype": null,
-   "faction": "wild",
-   "size": "small",
-   "stage": 4,
-   "firstMap": 49,
-   "body": {
-    "cost": 1,
-    "wait": 0,
-    "attack": 3,
-    "health": 6,
-    "dmg": "poison",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Insect",
-    "Forest",
-    "Insect"
-   ],
-   "maps": {
-    "home": [
-     "mo"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "fungus-gnat-cloud",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 3,
-     "health": 3
-    },
-    "N": 19.33,
-    "N2": 65.18,
-    "x1": 15,
-    "x2": 18,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 0,
-     "attack": 1,
-     "health": 3
-    },
-    "baseSkills": [
-     [
-      "flying",
-      null
-     ],
-     [
-      "poisonPowder",
-      1
-     ]
-    ],
-    "map": "mo",
-    "mapName": "The Old Bramble",
-    "mapNo": 49
-   },
-   "why": {
-    "biome": "Fungus Gnat's ground, later on The Old Bramble (Map 49)",
-    "family": "from Fungus Gnat",
-    "faction": "from Fungus Gnat"
-   }
-  },
-  {
-   "id": "elder-hawthorn-shieldbug",
+   "id": "dire-hawthorn-shieldbug",
    "name": "Old Hawthorn Shieldbug",
-   "internalName": "Elder Hawthorn Shieldbug",
+   "internalName": "Dire Hawthorn Shieldbug",
    "nameProposal": true,
    "icon": "🪲",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "biomes": [
     "meadow-forest",
     "fungal"
@@ -57196,14 +57196,14 @@
    "animalGroup": "shieldbug",
    "subtype": null,
    "faction": "wild",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 49,
    "body": {
     "cost": 2,
-    "wait": 2,
-    "attack": 4,
-    "health": 13,
+    "wait": 1,
+    "attack": 3,
+    "health": 11,
     "dmg": "physical",
     "resist": []
    },
@@ -57221,33 +57221,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "hawthorn-shieldbug",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
-     "attack": 1.33,
-     "health": 1.44
+     "attack": 1,
+     "health": 1.22
     },
-    "N": 31.71,
-    "N2": 175.41,
-    "x1": 25,
-    "x2": 52,
+    "N": 25.89,
+    "N2": 116.93,
+    "x1": 20,
+    "x2": 33,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 2,
-     "wait": 2,
-     "attack": 5,
-     "health": 15
+     "wait": 1,
+     "attack": 4,
+     "health": 12
     },
     "baseSkills": [
      [
@@ -57267,6 +57267,97 @@
     "biome": "Hawthorn Shieldbug's ground, later on The Old Bramble (Map 49)",
     "family": "from Hawthorn Shieldbug",
     "faction": "from Hawthorn Shieldbug"
+   }
+  },
+  {
+   "id": "elder-fungus-gnat-cloud",
+   "name": "Old Fungus Gnat",
+   "internalName": "Elder Fungus Gnat",
+   "nameProposal": true,
+   "icon": "🦟",
+   "status": "proposed",
+   "rarity": "veryrare",
+   "biomes": [
+    "meadow-forest",
+    "fungal"
+   ],
+   "family": "insect",
+   "sub": "Insect",
+   "animal": "fungus gnat",
+   "animalGroup": "gnat",
+   "subtype": null,
+   "faction": "wild",
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 49,
+   "body": {
+    "cost": 1,
+    "wait": 1,
+    "attack": 3,
+    "health": 10,
+    "dmg": "poison",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Insect",
+    "Forest",
+    "Insect"
+   ],
+   "maps": {
+    "home": [
+     "mo"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "fungus-gnat-cloud",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 3,
+     "health": 5
+    },
+    "N": 24.54,
+    "N2": 105.05,
+    "x1": 19,
+    "x2": 30,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 1,
+     "wait": 1,
+     "attack": 2,
+     "health": 4
+    },
+    "baseSkills": [
+     [
+      "flying",
+      null
+     ],
+     [
+      "poisonPowder",
+      1
+     ]
+    ],
+    "map": "mo",
+    "mapName": "The Old Bramble",
+    "mapNo": 49
+   },
+   "why": {
+    "biome": "Fungus Gnat's ground, later on The Old Bramble (Map 49)",
+    "family": "from Fungus Gnat",
+    "faction": "from Fungus Gnat"
    }
   },
   {
@@ -63770,7 +63861,8 @@
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
-    "volcanic-ash"
+    "volcanic-ash",
+    "fungal"
    ],
    "family": "amphibian",
    "sub": "Amphibian",

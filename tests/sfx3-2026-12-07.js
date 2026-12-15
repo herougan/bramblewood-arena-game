@@ -111,7 +111,7 @@ ok((body('openEnergyPanel').match(/SoundKit\.energyRefill\(\)/g) || []).length =
   ok(/^## 2026-12-07 Sound outside the fight \(package SFX3\)/m.test(cat), '5. a section in the effects catalogue'); // 2026-12-08 (coordinator): by heading; later sections append below it
   const seq3 = smp.slice(smp.indexOf('const SEQ3'), smp.indexOf('];', smp.indexOf('const SEQ3')));
   NAMES.concat(['deny']).forEach(k=> ok(seq3.includes('k.' + k + '('), `5. the sampler's SFX3 set plays ${k}`));
-  { const p = path.join(ROOT, 'docs/audio/sfx3-sampler.wav'), st = fs.existsSync(p) && fs.statSync(p); ok(st && st.size > 200000 && fs.readFileSync(p).slice(0, 4).toString() === 'RIFF', '5. docs/audio/sfx3-sampler.wav is rendered'); }
+  { const p = path.join(ROOT, 'docs/audio/sfx3-sampler.opus'), st = fs.existsSync(p) && fs.statSync(p); ok(st && st.size > 20000 && fs.readFileSync(p).slice(0, 4).toString() === 'OggS', '5. docs/audio/sfx3-sampler.opus is rendered') /* 2026-12-16 (SHRINK2): the tracked sampler is Opus (48 kbit/s); the tool still renders a WAV */; }
   ok(fs.existsSync(path.join(ROOT, 'docs/design/sfx3-2026-12-07.md')), '5. the audit doc');
   const mine = app.split('\n').filter(l=> /package SFX3\)/.test(l)).join('\n');
   ok(mine.length > 200 && !/TX\(|floatText|showToast/.test(mine), '5. no player text in the SFX3 lines');

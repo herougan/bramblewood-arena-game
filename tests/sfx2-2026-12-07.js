@@ -205,7 +205,7 @@ function fxvWorld(){
   const seq2 = smp.slice(smp.indexOf('const SEQ2'), smp.indexOf('];', smp.indexOf('const SEQ2')));
   ['trigRise', 'trigWisp', 'trigClash', 'trigStruck', 'witherTone', 'witherTickTone', 'frightTone', 'chokeTone', 'wakeTone', 'douseTone', 'rollTone', 'resistTone', 'swarmBuzz', 'flySwoop', 'windGust', 'bulldozeRumble', 'volley',
     'fieldWind', 'fieldWater', 'fieldHeat', 'fieldCold', 'fieldSpores', 'fieldStone'].forEach(k=> ok(seq2.includes('k.' + k + '('), `5. the sampler's SFX2 set plays ${k}`));
-  { const p = path.join(ROOT, 'docs/audio/sfx2-sampler.wav'), st = fs.existsSync(p) && fs.statSync(p); ok(st && st.size > 200000 && fs.readFileSync(p).slice(0, 4).toString() === 'RIFF', '5. docs/audio/sfx2-sampler.wav is rendered'); }
+  { const p = path.join(ROOT, 'docs/audio/sfx2-sampler.opus'), st = fs.existsSync(p) && fs.statSync(p); ok(st && st.size > 20000 && fs.readFileSync(p).slice(0, 4).toString() === 'OggS', '5. docs/audio/sfx2-sampler.opus is rendered') /* 2026-12-16 (SHRINK2): the tracked sampler is Opus (48 kbit/s); the tool still renders a WAV */; }
   ok(fs.existsSync(path.join(ROOT, 'docs/design/sfx2-2026-12-07.md')), '5. the audit doc');
   const sec = fxv.slice(fxv.indexOf('// 14. SFX2'), fxv.indexOf('// fxBatchVfx\'s reduced-motion pass')), mine = app.split('\n').filter(l=> /package SFX2\)/.test(l)).join('\n');
   ok(sec.length > 2000 && !/TX\(|floatText|\.animate\(|createElement|classList/.test(sec), '5. FX.V section 14 is sound only (no text, no look)');

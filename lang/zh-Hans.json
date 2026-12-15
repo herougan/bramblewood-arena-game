@@ -5705,5 +5705,9 @@
  "Treetops: Pounce +2 damage, Swift and Speed 2 units Evasive, no Flying dodge, Bounty +1.": "树冠：猛扑伤害 +2，迅捷单位与速度为 2 的单位获得闪避，飞行无闪避，赏金 +1。",
  "Mud: Wait +{n} on coming in; no Speed 2, Swift or Pounce here (not flyers)": "泥沼：进入时等待 +{n}；在此没有速度 2、迅捷或扑击（飞行单位除外）",
  "Tailwind: Speed 2!": "顺风：速度 2！",
- "caught the Tailwind: Speed 2 this round 🪁": "乘上了顺风：本回合速度 2 🪁"
+ "caught the Tailwind: Speed 2 this round 🪁": "乘上了顺风：本回合速度 2 🪁",
+ "The Bramblewood": "荆棘林",
+ "Beyond the Wood": "林外之地",
+ "Maps 0-20 · The Bramblewood": "地图 0-20 · 荆棘林",
+ "Maps 21-40 · Beyond the Wood": "地图 21-40 · 林外之地"
 }

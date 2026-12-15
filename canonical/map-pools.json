@@ -297,7 +297,11 @@
   "2026-12-15 (BALDEC1) drop eyrie-warden off m10: BALDEC1 correction: they already sit on The Frozen Crown's list (Map 38, alpine; MAPEXEC1 took them off Eyrie Heights)",
   "2026-12-15 (BALDEC1) drop peak-condor off m10: BALDEC1 correction: they already sit on The Frozen Crown's list (Map 38, alpine; MAPEXEC1 took them off Eyrie Heights)",
   "2026-12-15 (BALDEC1) drop stonedrop-vulture off m10: BALDEC1 correction: they already sit on The Frozen Crown's list (Map 38, alpine; MAPEXEC1 took them off Eyrie Heights)",
-  "2026-12-15 (BALDEC1) drop hooded-pitohui off mbb: BALDEC1 correction: it already sits on The Cenote's list (Map 35, forest)"
+  "2026-12-15 (BALDEC1) drop hooded-pitohui off mbb: BALDEC1 correction: it already sits on The Cenote's list (Map 35, forest)",
+  "2026-12-16 (BALROAD8) add fire-salamander on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials",
+  "2026-12-16 (BALROAD8) add cave-pseudoscorpion on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials",
+  "2026-12-16 (BALROAD8) add glowworm-cluster on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials",
+  "2026-12-16 (BALROAD8) add cave-cricket on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials"
  ],
  "maps": {
   "m1": {
@@ -585,7 +589,11 @@
      "hawthorn-shieldbug",
      "planarian-splitter",
      "earthworm",
-     "compost-grub"
+     "compost-grub",
+     "fire-salamander",
+     "cave-pseudoscorpion",
+     "glowworm-cluster",
+     "cave-cricket"
     ]
    },
    "special": [

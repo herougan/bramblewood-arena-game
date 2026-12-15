@@ -30,7 +30,7 @@ node tools/bal13/summary_2026_11_02.js --workers 2 [--road <tag>]           # th
 node tools/bal13/card_flags_2026_11_02.js --road <tag> --workers 2          # the card behind each fight 20+ off (flags only)
 tools/pipeline/run.sh measure|price|refit|bake|tournament|test|all [...]    # skill prices to refits to PRO bake; 20-line summary in docs/balance/pipeline/
 node tools/opt/deckopt.js --maps 0-20 --side --budget 16000 --ladder none --workers 2 --tag <date>-<pkg>-maptrue   # and the same with --bpro
-node tools/opt/pro_skirmishes.js [--apply]                                  # dry run first; then rebuild, node tests/run.js --only 'pro'
+node -r ./tools/lib/gzfs.js tools/opt/pro_skirmishes.js [--apply]                                  # dry run first; then rebuild, node tests/run.js --only 'pro'
 node tools/opt/pro_ease.js --maps 0-20 --kind all --ref map,ladder          # PRO marks
 node tools/bench/bench.js contrib --cards <ids> | skill <id> | deck --map N  # paired measurements; `help <cmd>`
 ```
@@ -52,3 +52,6 @@ Long runs: start them in the background and wait for the completion notice; neve
 New owner calls go into `docs/decisions.json` (body under 100 words).
 
 - Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).
+
+Find code (functions, callers, tests): `python3 tools/agent/funcs.py --name REGEX`, `callers.py NAME`, `tests_for.py TERM`; see `docs/guides/agent-tools.md` (run `bash tools/bin/get-ast-grep.sh` once; its binary is tools/bin/ast-grep/ast-grep, not /usr/bin/sg).
+Report format: `docs/guides/agent-report.md`.

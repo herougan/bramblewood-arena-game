@@ -1,0 +1,234 @@
+{
+ "package": "FLY1 (2026-12-16)",
+ "note": "decks from DECKS1 (/home/claude/decks1/decks.md); mods: tools/fly1/gauntlet_2026_12_16.js",
+ "variants": [
+  {
+   "id": "os",
+   "name": "Open Skies (DECKS1 #1)",
+   "deck": {
+    "cave-bat-swarm": 2,
+    "arctic-tern": 1,
+    "cave-flitter": 1,
+    "cobalt-talon-skirmisher": 1,
+    "duckling-squadron": 1,
+    "gale-swift": 1,
+    "gold-throated-acolyte": 1,
+    "honeyjoe-brewer": 1,
+    "hush-wing-spy": 1,
+    "lantern-bearer": 1,
+    "long-billed-starthroat": 1,
+    "owl-fletcher": 1,
+    "sunfeather-gatewarden": 1,
+    "swordbill-challenger": 1,
+    "tax-collector-teal": 1,
+    "burrowing-owl": 1,
+    "crimson-wing-drumcaller": 1,
+    "glintsnatch-magpie": 1,
+    "static-bat": 1
+   },
+   "leader": "sunspire-sky-sovereign"
+  },
+  {
+   "id": "os-nofly",
+   "base": "os",
+   "mods": [
+    "nofly"
+   ],
+   "name": "Open Skies, Flying off (same stats)"
+  },
+  {
+   "id": "os-ground",
+   "base": "os",
+   "mods": [
+    "ground"
+   ],
+   "name": "Open Skies, Flying off, stats back to the budget"
+  },
+  {
+   "id": "os-baron",
+   "base": "os",
+   "leader": "thistle-baron",
+   "name": "Open Skies, The Thistle Baron leading"
+  },
+  {
+   "id": "os-noleader",
+   "base": "os",
+   "leader": null,
+   "name": "Open Skies, no leader"
+  },
+  {
+   "id": "fang",
+   "name": "Fang and Claw (DECKS1 #4, best without a flyer)",
+   "deck": {
+    "feral-tomcat": 5,
+    "dust-hyena": 3,
+    "ember-jackal": 2,
+    "alley-cat": 1,
+    "grave-grin-hyena": 1,
+    "wandering-mage": 1,
+    "caldera-snow-leopard": 1,
+    "pride-queen": 1,
+    "sand-cat": 1,
+    "savanna-cheetah": 1,
+    "sergeant-bramblefox": 1,
+    "frost-thistle-lynx": 1,
+    "glacier-wolf-pack": 1
+   },
+   "leader": "thistle-baron"
+  },
+  {
+   "id": "fang-sky",
+   "base": "fang",
+   "leader": "sunspire-sky-sovereign",
+   "name": "Fang and Claw, Sky-Sovereign leading"
+  },
+  {
+   "id": "crawl",
+   "name": "Cave Crawlers (DECKS1 #2)",
+   "deck": {
+    "apollo-butterfly": 1,
+    "baby-bat": 1,
+    "bee-drone": 1,
+    "beetle-grunt": 1,
+    "cave-centipede": 1,
+    "cave-swiftlet": 1,
+    "ember-centipede": 1,
+    "fruit-bat": 1,
+    "fungus-gnat-cloud": 1,
+    "gravel-mole": 1,
+    "voltwing-bat": 1,
+    "ash-moth": 1,
+    "caddisfly-casemaker": 1,
+    "glasswing-butterfly": 1,
+    "oilbird": 1,
+    "prospector-mole": 1,
+    "pumice-beetle": 1,
+    "sulfur-cinder-moth": 1,
+    "tardigrade": 1,
+    "wolf-spider-mother": 1
+   },
+   "leader": "thistle-baron"
+  },
+  {
+   "id": "os-ground-noleader",
+   "base": "os",
+   "leader": null,
+   "mods": [
+    "ground"
+   ],
+   "name": "Open Skies, Flying off + budget stats, no leader"
+  },
+  {
+   "id": "os-nofly-noleader",
+   "base": "os",
+   "leader": null,
+   "mods": [
+    "nofly"
+   ],
+   "name": "Open Skies, Flying off, no leader"
+  },
+  {
+   "id": "os-ground-baron",
+   "base": "os",
+   "leader": "thistle-baron",
+   "mods": [
+    "ground"
+   ],
+   "name": "Open Skies, Flying off + budget stats, Thistle Baron"
+  },
+  {
+   "id": "os-nofly-baron",
+   "base": "os",
+   "leader": "thistle-baron",
+   "mods": [
+    "nofly"
+   ],
+   "name": "Open Skies, Flying off, Thistle Baron"
+  },
+  {
+   "id": "os-noesprit",
+   "base": "os",
+   "mods": [
+    "noesprit"
+   ],
+   "name": "Open Skies, the Sky-Sovereign without Esprit"
+  },
+  {
+   "id": "os-nokinship",
+   "base": "os",
+   "mods": [
+    "nokinship"
+   ],
+   "name": "Open Skies, the Sky-Sovereign without Kinship (Lv 4 skill)"
+  },
+  {
+   "id": "os-cost1",
+   "base": "os",
+   "mods": [
+    "cost1"
+   ],
+   "name": "Open Skies, the free cards cost 1 Lumber (same stats)"
+  },
+  {
+   "id": "os-cost1fit",
+   "base": "os",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Open Skies, the free cards cost 1 Lumber + budget stats"
+  },
+  {
+   "id": "os-noleader-cost1fit",
+   "base": "os",
+   "leader": null,
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Open Skies, no leader, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "fang-cost1fit",
+   "base": "fang",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Fang and Claw, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "crawl-cost1fit",
+   "base": "crawl",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Cave Crawlers, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "os-baron-cost1fit",
+   "base": "os",
+   "leader": "thistle-baron",
+   "mods": [
+    "cost1fit"
+   ],
+   "name": "Open Skies, Thistle Baron, free cards cost 1 + budget stats"
+  },
+  {
+   "id": "os-plain-leader",
+   "base": "os",
+   "mods": [
+    "noesprit",
+    "nokinship"
+   ],
+   "name": "Open Skies, Sky-Sovereign without Esprit and Kinship"
+  },
+  {
+   "id": "os-plain-leader-fit",
+   "base": "os",
+   "mods": [
+    "noesprit",
+    "nokinship",
+    "leaderfit"
+   ],
+   "name": "Open Skies, Sky-Sovereign without Esprit and Kinship, stats back to its budget"
+  }
+ ]
+}

@@ -173,6 +173,7 @@ function inputKey(t) {
   const h = crypto.createHash('sha1');
   h.update(process.version + '\n' + t.cmd + ' ' + t.file + ' ' + t.extra + '\n');
   refs.forEach(r => h.update(r + ':' + fileHash(r) + '\n'));
+  ['tests/lib/built-page.js', 'tools/lib/gzfs.js'].forEach(r => h.update(r + ':' + fileHash(r) + '\n')); // 2026-12-16 (SHRINK2): the preloads change what every test reads
   return { key: h.digest('hex'), refs };
 }
 
@@ -243,7 +244,7 @@ function runOne(t) {
     const argv = [t.file, ...(t.extra ? t.extra.split(/\s+/) : [])];
     const locked = LOCK_UI && isBrowser(t);
     // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
-    const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js')).trim() } : process.env;
+    const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js') + ' --require ' + path.join(ROOT, 'tools', 'lib', 'gzfs.js')).trim() } : process.env;
     const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', 'ui', t.cmd, ...argv], { cwd: ROOT, env, detached: true })
       : spawn(t.cmd, argv, { cwd: ROOT, env });
     let out = '';

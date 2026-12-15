@@ -192,7 +192,7 @@ In `bramblewood-fx-v.js` (`CUES`, from `SoundKit.prim`); `candleCatch` and `rite
 - **Cues 1-3** are live: `uiClick`, `uiHover` (mouse only, big tiles), `uiBack` (close / back buttons), wired once on the document. **17 / 18:** `victory` / `defeat` play under the Songbook stings. **Thorns:** `thornsTone`.
 - **Rewritten (direction A, layered):** `draw`, `play`, `cardFlip`, `gold`, `death`, `poisonApply`, `bubble`, `bleedApply`, `bleedTick`, `clang`, `shield`, `shieldTone`, `dodge`, `buzz` (emerge), `overwhelmTone` (Stampede), `earthquakeTone`, castle layer in `hitAt`; additions to `arrowLoose`, `shockTone`, `splash`, `castleCollapse`.
 - **Field beds** (Ambience `LAYERS`): `wind` (Frozen, Freezing, Icefall), `embers` (Heatwave, Wildfire, Scorched, Immolation), `insects` (Swamp Fever), `surf` (high tide).
-- Listen: `docs/audio/sfx1207-sampler.wav` (`node tools/audio/sfx_sampler.js`).
+- Listen: `docs/audio/sfx1207-sampler.opus` (`node tools/audio/sfx_sampler.js`).
 
 ## CD1 cues (2026-12-14, package CD1)
 In `SoundKit` (`arena_app.js`), from `tone()` / `fnoise()` / `sweep()`.

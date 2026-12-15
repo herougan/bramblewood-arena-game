@@ -17,12 +17,13 @@ async function catalogue(snap) {
 // Road history: every .jsonl in docs/balance with road rows. maxDates caps the API calls for files with no date in their name.
 async function importRoad(snap, opts) {
   opts = opts || {}; const log = opts.log || (() => {}), have = new Set(S.all().filter(r => r.source === 'import').map(r => r.importKey));
-  const t = (await P.listTree(snap)).filter(x => /^docs\/balance\/.+\.jsonl$/.test(x.path) && (!opts.match || opts.match.test(x.path)));
+  const t = (await P.listTree(snap)).filter(x => /^docs\/balance\/.+\.jsonl(\.gz)?$/.test(x.path) && (!opts.match || opts.match.test(x.path)));
   let added = 0, skipped = 0, dated = 0, i = 0;
   for (const x of t) {
     i++; const ik = x.path + '@' + (x.sha || x.size); if (have.has(ik)) { skipped++; continue; }
     let buf; try { buf = await P.fileAt(snap, x); } catch (e) { log('skip ' + x.path + ': ' + e.message); continue; }
     if (!buf) continue;
+    if (/\.gz$/.test(x.path)) { try { buf = require('zlib').gunzipSync(buf); } catch (e) { log('skip ' + x.path + ': ' + e.message); continue; } } // 2026-12-16 (SHRINK2): old measures are .jsonl.gz
     const byFight = {};
     buf.toString('utf8').split('\n').forEach(l => { if (!l.trim()) return; let r; try { r = JSON.parse(l); } catch (e) { return; } if (S.isRoadRow(r) && r.target != null) byFight[S.fightId(r)] = S.roadRow(r); });
     const rows = Object.values(byFight);
@@ -30,7 +31,7 @@ async function importRoad(snap, opts) {
     let date = dateIn(x.path);
     if (!date && !snap.srcDir && dated < (opts.maxDates == null ? 40 : opts.maxDates)) { try { date = await P.commitDate(x.path); dated++; } catch (e) { /* the API limit: undated for now */ } }
     const ref = rows[0].ref || ((/--ref=(\w+)/.exec(x.path) || [])[1]) || 'map';
-    S.save({ id: 'imp-' + P.sha1(ik).slice(0, 10), kind: 'road', source: 'import', importKey: ik, file: x.path, label: x.path.replace(/^docs\/balance\/(skirmish-pass-)?/, '').replace(/\.jsonl$/, ''),
+    S.save({ id: 'imp-' + P.sha1(ik).slice(0, 10), kind: 'road', source: 'import', importKey: ik, file: x.path, label: x.path.replace(/^docs\/balance\/(skirmish-pass-)?/, '').replace(/\.jsonl(\.gz)?$/, ''),
       tool: 'tools/skirmish_pass.js (saved)', dataHash: 'file:' + x.path, date: date || '', params: { ref }, seed: null, games: Math.max(...rows.map(r => +r.games)), rows, headline: headline(rows) });
     added++; if (added % 20 === 0) log(`imported ${added} road files (${i}/${t.length})`);
   }
