@@ -277,9 +277,9 @@
    "log": "/home/claude/wt-agent/docs/design/agent2s2-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T06:40:14",
-   "updated": "2026-12-16T06:48:35",
-   "last_log_line": "- step 4 done; tests: agent2s2 181/181, agent2 48/50 (2 pre-existing run.js-lock fails), tools1-11-11 132/142 (pre-existing, same at base), smoke 2 passed 5 cached. Report sent.",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T06:50:06",
+   "last_log_line": "- review fixes 1-5 done (road main/side, first-parent ids, QUIET, grace label, program-only procs)",
+   "review": "SHIP"
   }
  ]
 }
