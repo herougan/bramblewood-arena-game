@@ -93,11 +93,11 @@
    "agent": "ac0249721abcc7452",
    "brief": "/home/claude/briefs/balroad7.md",
    "log": "/home/claude/b1214/docs/design/balroad7-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T03:38:38",
-   "updated": "2026-12-16T03:38:38",
-   "last_log_line": "not be deleted (the proxy answers 403 to a ref delete): left on origin for the coordinator. CHANGELOG. DONE.",
-   "review": ""
+   "updated": "2026-12-16T03:47:45",
+   "last_log_line": "- 04:20 road balroad7-3 (GitHub 49630493152, 200 games, at e371b5451): main 132 / 132 / 0, side 8 / 9 / 2; only 8-A-3 moved (87.5 -> 89, = its trial); skspread2 322/322; smoke 4 passed, 3 cached.",
+   "review": "SHIP"
   },
   {
    "id": "TESTDEBT2",
