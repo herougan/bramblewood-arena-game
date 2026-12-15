@@ -13,3 +13,7 @@ QA (tools/art/qa.py, 2026-12-15): fields 6 x pass on every check (the only "fail
 
 ## Babies (item 6)
 Card tiles of all 21 Baby-kind cards, the egg cards and hatchling tokens already show their art (checked at 390 and 1366). The gaps were the Nest slots (emoji only: 7 egg kinds, 7 baby types, nurtured cards), the hatch animation's egg (emoji) and the results' baby reward card (art set to null). Now: egg kind -> egg card art; baby type -> woodland fox-kit, bird sparrow-chick, otter otter-kit, scaly snapper-hatchling, bug compost-grub, water shallows-fry, beast bear-cub (`NEST_BABY_ART`, arena_app.js). Owner picks swap the map there.
+
+## Re-finish (2026-12-16, AICAP2)
+The 17 pictures made from large generator images (the ART32 pilots bg / floor / map of m1, m4, m7 and the Gemini backgrounds m3, m11, m21, mbk, mcq, mfj, msr, mtp) were finished again from their raw sources with `python3 tools/art/pixelize.py <raw> art/tentative/<file> --size <h> --width <w> --colours 64` (libimagequant, its own 64 colours, default dither) instead of the house-palette snap or a plain median cut. Same file names and sizes. QA (qa.py measures, size check left out, all 47): pass 27 -> 30, fail 3 -> 2, stray pixels 2.11 -> 1.53 /1000, banding 1.60 -> 0.96 /1000 (worst large-source picture 5.81 -> 1.44), colour error against the source dE 3.21 -> 0.99; files 936 -> 1078 kB. The 30 PixelLab backgrounds made at their final size are unchanged (any quantiser leaves them as they are). The map art keeps its calm-band warnings (the trail is drawn there).
+
