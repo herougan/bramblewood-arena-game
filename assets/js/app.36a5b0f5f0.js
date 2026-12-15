@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '710872966951', BUILD_CARD_HASH = 'a2cdffc92b26952bf1ab91c47ecb0458e8f0c6f1227c62f955af2941384ee3de';
+const BUILD_ID = '696ca469638d', BUILD_CARD_HASH = 'a2cdffc92b26952bf1ab91c47ecb0458e8f0c6f1227c62f955af2941384ee3de';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -15466,7 +15466,7 @@ function playReferenceGame(ctx, g, maxMs){
   return {win: !!(over && b && !a), loss: !!(over && a && !b), rounds: r, hpLeft: Math.max(0, P[1].hq.hp) / P[1].hq.maxHp, timedOut};
 }
 function simulateReferenceFight(){ return ensureGroup("admin").then(()=> simulateReferenceFight.apply(this, arguments)); }
-const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.20688538ff.js"} ;
+const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.9809b8401a.js"} ;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
