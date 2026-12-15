@@ -57916,7 +57916,7 @@ function en7LogText(ev, nm){
 }
 (function en7Styles(){ if(typeof document === 'undefined' || document.getElementById('en7Styles')) return; const st = document.createElement('style'); st.id = 'en7Styles';
   st.textContent = `.board-card.en7-aloft .card-tile{top:-30px; animation:en7Bob 2.2s ease-in-out infinite; filter:drop-shadow(0 22px 8px rgba(0,0,0,.28));}
-  @keyframes en7Bob{0%,100%{top:-30px;} 50%{top:-36px;}}
+  @keyframes en7Bob{50%{translate:0 -6px;}} /* 2026-12-16 (package LAG3): translate, not top (layout every frame); same 6 px bob */
   .board-card .eq2-marks .en7-shadow{position:absolute; left:10%; right:10%; bottom:-9px; height:18px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,.78), rgba(0,0,0,.35) 50%, rgba(0,0,0,0) 72%); animation:en7Shadow 2.2s ease-in-out infinite; z-index:-1;}
   @keyframes en7Shadow{0%,100%{transform:scale(1); opacity:.85;} 50%{transform:scale(.86); opacity:.6;}}
   .board-card.en7-under .card-tile{top:18px; opacity:.78; filter:sepia(.45) hue-rotate(170deg) saturate(1.6) brightness(.88);}
