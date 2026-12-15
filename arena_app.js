@@ -15348,10 +15348,7 @@ function openNamePrompt(){
     if(nameErr) showToast(TX('toast.name-saved-here-not-online', {err: netErrText(nameErr)}), 'error'); });
 }
 const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';
-// 2026-12-16 (package TESTNET1, SECREV2: 5,216 of 7,965 refused anonymous sign-ins in a day came from test runs): an automated browser
-// (Playwright / headless Chromium: navigator.webdriver) never reaches the live project: every request to SUPABASE_URL made through the client's
-// fetch fails like a dead network (the page then plays as a guest, as with no connection). window.__bwAllowCloud = true opts a test back in.
-// Tests that inject a fake supabase client never call this fetch, so they are unaffected.
+// 2026-12-16 (TESTNET1, SECREV2: 5,216 of 7,965 refused anonymous sign-ins a day came from test runs): automated browsers (navigator.webdriver) never call the live project; window.__bwAllowCloud opts in.
 function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
 function cloudAnonRefusedRecently(){ try{ const t = +localStorage.getItem(CLOUD_ANON_REFUSED_KEY); return t > 0 && Date.now() - t < 864e5 && Date.now() >= t; }catch(e){ return false; } }
 async function initCloudSync(){
@@ -15386,7 +15383,8 @@ async function initCloudSync(){
       // 2026-12-16 (TESTNET1): anonymous sign-ins are off on the project; one refused try per device per day, then the guest path directly
       const skipAnon = cloudAnonRefusedRecently();
       const { data, error } = skipAnon ? {data: null, error: {message: 'anonymous sign-in refused recently'}} : await sbClient.auth.signInAnonymously();
-      if((error || !data || !data.user) && !skipAnon && !cloudTestOffline()){ try{ localStorage.setItem(CLOUD_ANON_REFUSED_KEY, String(Date.now())); }catch(e){} }
+      // 2026-12-16 (TESTNET1): only a real refusal is remembered, not an outage (status 0)
+      if(!skipAnon && error && (error.status === 422 || error.code === 'anonymous_provider_disabled')){ try{ localStorage.setItem(CLOUD_ANON_REFUSED_KEY, String(Date.now())); }catch(e){} }
       if(error || !data || !data.user){
         // Anonymous sessions are off in the dashboard — that's fine and is now the expected
         // setup: a guest is simply local-only (everything saved in this browser), with online

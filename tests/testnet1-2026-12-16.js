@@ -32,6 +32,11 @@ const serve = ()=> new Promise(res=>{ const s = http.createServer((q, r)=>{ let 
     const anon = h=> h.filter(x=> /\/auth\/v1\/signup/.test(x)).length;
     ok(h2.length > 0 && anon(h2) === 1, '2. the opt-in reaches the host, one anonymous sign-in try (saw: ' + h2.slice(0, 4).join(', ') + ')');
     ok(anon(h3) === 0, '3. the second load in the same profile does not try again (saw ' + anon(h3) + ')'); await ctx2.close();
+    // 4. a dead network (status 0) is not a refusal: nothing is remembered
+    const ctx3 = await b.newContext(), pg3 = await ctx3.newPage(); await pg3.route(u=> new URL(u).hostname === HOST, r=> r.abort());
+    await pg3.addInitScript('window.__bwAllowCloud = true;'); await pg3.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1');");
+    await pg3.goto(url); await pg3.waitForTimeout(2500); await pg3.evaluate(async()=>{ try{ await cloudInitPromise; }catch(e){} });
+    ok(await pg3.evaluate(()=> localStorage.getItem('bw_anon_refused_at')) === null, '4. a failed (status 0) sign-in stores no refusal'); await ctx3.close();
   }catch(e){ ok(false, 'browser part threw: ' + String(e).slice(0, 200)); }
   await b.close(); s.close(); end();
 })();
