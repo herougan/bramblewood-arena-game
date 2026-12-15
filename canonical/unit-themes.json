@@ -2576,7 +2576,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 3,
+     "mq": 1,
      "mh": 1
     }
    },
@@ -7246,7 +7246,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 8,
+     "mq": 5,
      "mtg": 7
     }
    },
@@ -8082,7 +8082,7 @@
      "mc"
     ],
     "fights": {
-     "mc": 2,
+     "mc": 1,
      "muc": 1
     }
    },
@@ -10142,8 +10142,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 9,
-     "m8": 5,
+     "mw": 12,
+     "m8": 7,
      "mu": 3,
      "ms": 4
     }
@@ -12034,7 +12034,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 1,
+     "mb": 3,
      "mg": 12
     }
    },
@@ -14279,14 +14279,14 @@
    "animalGroup": "moth",
    "subtype": null,
    "faction": "wild",
-   "size": "small",
+   "size": "tiny",
    "stage": 4,
    "firstMap": 28,
    "body": {
     "cost": 2,
     "wait": 0,
     "attack": 1,
-    "health": 7,
+    "health": 5,
     "dmg": "poison",
     "resist": []
    },
@@ -19549,7 +19549,7 @@
     "home": [],
     "fights": {
      "mq": 3,
-     "mh": 3,
+     "mh": 2,
      "m24": 1,
      "muc": 3
     }
@@ -21349,7 +21349,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 5,
+    "health": 2,
     "dmg": "physical",
     "resist": []
    },
@@ -27326,7 +27326,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 11
+     "mh": 8
     }
    },
    "source": "pack",
@@ -28558,7 +28558,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 9
+     "mq": 10
     }
    },
    "source": "pack",
@@ -30195,7 +30195,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 12,
+     "mw": 10,
      "mu": 10,
      "m2": 2,
      "mz": 4,
@@ -34297,7 +34297,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 10,
+    "health": 7,
     "dmg": "physical",
     "resist": []
    },
@@ -35940,7 +35940,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 3
+     "mh": 4
     }
    },
    "source": "pack",
@@ -36162,7 +36162,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 15
+     "mb": 13
     }
    },
    "source": "pack",
@@ -36332,7 +36332,7 @@
     "home": [],
     "fights": {
      "mb": 12,
-     "mc": 1,
+     "mc": 4,
      "mtp": 8,
      "mg": 19
     }
@@ -36502,7 +36502,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 4,
+     "mc": 3,
      "m2": 3,
      "m10": 3,
      "muc": 15
@@ -37966,7 +37966,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 7
+     "mq": 11
     }
    },
    "source": "pack",
@@ -41422,7 +41422,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 14,
+     "mh": 17,
      "m6": 1,
      "muc": 9
     }
@@ -42117,7 +42117,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 14,
+     "mw": 13,
      "mk": 1,
      "ms": 9
     }
@@ -43932,7 +43932,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m8": 13
+     "m8": 11
     }
    },
    "source": "pack",
@@ -45512,7 +45512,7 @@
    "rarity": "common",
    "biomes": [
     "coast",
-    "cliffs"
+    "caves"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -45549,13 +45549,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 16,
+     "mc": 15,
      "muc": 16
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on cliffs",
+    "biome": "type Coastal; fights mostly on caves",
     "family": "species Bird",
     "faction": "default"
    }
@@ -54599,7 +54599,7 @@
    "rarity": "rare",
    "biomes": [
     "coast",
-    "cliffs",
+    "caves",
     "mangrove"
    ],
    "family": "bird",
