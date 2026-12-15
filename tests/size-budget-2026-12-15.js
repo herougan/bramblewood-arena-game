@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-12-15 (package AGENT2, owner 12-15 17:28: "Why is the game so big. Can we think of shrinking it to <1gb"): the tracked files stay
 // small. 1,769 MB before the cut, 641 MB after (docs/screens 1,043 -> 32 MB as WebP, tests/e2e/shots out, 881 old measures gzipped).
-// 2026-12-16 (package SHRINK2, owner 12-16 00:20 "Reduce the size of the game to 500MB"): cap 700 -> 500 MB; 442 MB after (docs/balance
+// 2026-12-16 (package SHRINK2, owner 12-16 00:20 "Reduce the size of the game to 500MB"): cap 700 -> 500 MB; 492 MB after (docs/balance
 // measures as .gz, read through tools/lib/gzfs.js; doc pictures WebP; the old hub/ copy and the WAV samplers out).
 // Fails: above CAP_MB tracked; a PNG / JPG / GIF in docs/screens (WebP only, docs/screens/README.md); a tracked picture under tests/
 // (tests write pictures to tests/out/); a new file over 10 MB. The brief's 400 MB is the target, printed, not enforced: what is left
