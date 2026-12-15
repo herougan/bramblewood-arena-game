@@ -9,11 +9,12 @@ let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('  ✓ ' + m); } else { fail++; console.log('  ✗ ' + m); } };
 
 // One turn of seat 1 (Smart CPU, the game's aim on) with this hand, Lumber and leader; seat 2 has an empty board.
-function turn(hand, lumber, leader, plan, seed) {
+function turn(hand, lumber, leader, plan, seed, hqPct) {
   const eng = E.makeSimEngine(D, H.seededRng(seed || 11), { recordEvents: true, battleMode: 'open', aiAim: true, aiLevel: 1 });
   const P = { 1: eng.newPlayer(1, { 'river-carp': 10 }, null), 2: eng.newPlayer(2, { 'river-carp': 10 }, null) };
   P[1].hand = hand.map((id, i) => ({ uid: 'h' + i, defId: id })); P[1].lumber = lumber; P[1].loopCards = []; P[2].loopCards = [];
   if (leader) { P[1].reserveLeaders = [leader]; if (plan) P[1].leaderPlan = true; }
+  if (hqPct != null) P[1].hq.hp = Math.floor(P[1].hq.maxHp * hqPct);
   [1, 2].forEach(p => { P[p].playedThisTurn = false; P[p].discardUsedThisTurn = false; });
   const ev = []; eng.aiTakeTurn(P, H.sideOf, 1, {}, ev);
   const plays = ev.filter(e => e.type === 'play' && e.side === 'A');
@@ -33,6 +34,10 @@ ok(cost('green-dragon') === 4 && cost('thistle-baron') === 1 && cost('savanna-ch
 // c) a cost-1 leader with no Lumber: pitched for and out on the first turn, as before (the Drowned Matriarch case)
 { const t = turn(['savanna-cheetah', 'millipede-hauler', 'river-carp'], 0, 'thistle-baron', true);
   ok(t.pitched && t.leaderOut, 'a cost-1 leader with no Lumber: pitched for and summoned this turn'); }
+// c2) the board gate: one pitch short, but its bramble under 40% (aiLosingBadly): no pitch for the leader; at full Health the same turn pitches for it
+{ const free = ['river-carp', 'bee-drone', 'raven-scout'], low = turn(free, 0, 'thistle-baron', true, 11, 0.3), full = turn(free, 0, 'thistle-baron', true, 11, 1);
+  ok(low.P[1].hq.hp / low.P[1].hq.maxHp < 0.4 && !low.pitched && !low.leaderOut && low.handPlayed.length === 1, `losing badly (bramble ${low.P[1].hq.hp}/${low.P[1].hq.maxHp}), 1 short: no pitch for the leader, it plays a hand card [${low.handPlayed}]`);
+  ok(full.pitched && full.leaderOut, 'the same turn at full Health: it pitches and the leader comes down'); }
 // d) payable at the start of the turn: out at once (unchanged)
 { const t = turn(['savanna-cheetah', 'millipede-hauler'], 4, 'green-dragon', true);
   ok(t.leaderOut && !t.handPlayed.length, 'a leader it can pay for comes out as the turn\'s play'); }

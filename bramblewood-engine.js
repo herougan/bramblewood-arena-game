@@ -9909,11 +9909,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // FIX6 (2026-11-02): the leader a leaderPlan seat (your side on Auto-play, the sims' reference player) gathers for: still in reserve, short
   // only of resources. null for every other seat (the CPU's leaders: LEAD-4).
-  // CPU-LUMBER1 (2026-12-16, from DECKS1's leader screen): only when this turn's pitch pays for it (1 short) and the board is not lost badly;
-  // it no longer keeps its Lumber for it. Was: within AI_PLAN_REACH (3) pitches, then up to AI_PLAN_TURNS turns of free cards only. A 4-Lumber
-  // dragon held 2 turns from 3 short, ran out of them unpaid and pitched on, so it came down in 29% of games and its deck won 13% where the
-  // same deck with no leader won 44% (Map 20 reference deck at Level 6 against Maps 10-20's PRO-1, tools/cpu/lumber1_2026_12_16.js); a cost-2
-  // or 3 leader came down on time but the held turns cost more than it brought. Now about the no-leader rate; a cost-1 leader as before.
+  // 2026-12-16 (CPU-LUMBER1, CPULUMBER1-1): pitch for the leader only when that pitch pays for it, not while losing badly; no Lumber kept for it.
   function aiLeaderToGather(players, aiId){
     const ai = players[aiId]; if(!ai || !ai.leaderPlan || ai.playedThisTurn || !(ai.reserveLeaders && ai.reserveLeaders.length)) return null;
     return ai.reserveLeaders.find(id=> CARD_DEFS[id] && !canPlay(ai, id, null) && aiShortOfResources(ai, id) && aiResourceGap(ai, id) <= 1 && !aiLosingBadly(players, aiId)) || null;
@@ -10126,7 +10122,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(fieldCard && (aiSmart() ? aiFieldWorth(players, aiId, fieldCard.defId) > (aiSmartest() ? 0.5 : 0) : rnd() < 0.5)) placeCard(players, sideOf, aiId, fieldCard.uid, 'left', stats, events);
     // FIX6 (2026-11-02, owner 21:37: "Drowned Matriarch ... is never played ... make sure we take leaders into account"): a seat that plays
     // for a person (pl.leaderPlan: your side on Auto-play, and the reference player in the sims, dealPlayerLeader in arena_app.js) brings its
-    // leader out as soon as it can pay for it and pitches for it when that pitch pays for it (below; CPU-LUMBER1: no Lumber kept for it). The CPU's own
+    // leader out as soon as it can pay for it and pitches for it when that pitch pays for it (below; CPU-LUMBER1). The CPU's own
     // leaders are unchanged (LEAD-4: no saving, the 35% roll); `ai.leaderPlan ||` comes first, so the CPU's dice sequence is untouched.
     if(ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
       const ready = ai.reserveLeaders.filter(id=> CARD_DEFS[id] && canPlay(ai, id, null));
@@ -10218,7 +10214,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // ENG14 (2026-10-30, X24): the save plan (AI_PLAN_REACH above). The card it saves for: short only of resources, within this turn's
     // pitch (already made above) and the next AI_PLAN_REACH - 1, worth AI_PLAN_VALUE x the best paying card it could play now; not one it
     // already held back for AI_PLAN_TURNS turns. That turn only the free cards stay playable.
-    // (FIX6's hold for a leaderPlan seat's leader, only free cards playable up to AI_PLAN_TURNS turns, went in CPU-LUMBER1: aiLeaderToGather.)
     if(aiAim && !ai.playedThisTurn && playable.length){
       const save = aiSavePlan(players, aiId, playable, cardValue);
       if(save){ const s0 = ai._aiSave; if(!s0 || s0.uid !== save.uid) ai._aiSave = {uid: save.uid, turns: 0, last: null};

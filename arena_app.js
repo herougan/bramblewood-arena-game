@@ -23277,7 +23277,7 @@ function referenceFightSetup(mapId, node, opts){
 // game the engine plays for you. The game gives you your leader beside the board (matchState.leaderDefId), summoned once at its card's cost
 // (attemptSummonLeader); a seat the engine plays (Auto-play, autoplayStep; the sims' reference player, playReferenceGame) gets it as a
 // reserve leader with leaderPlan on: the engine brings it out as soon as it can pay, and pitches for it when that pitch pays for it
-// (bramblewood-engine.js aiLeaderToGather; CPU-LUMBER1 2026-12-16: it no longer keeps its Lumber for it). The CPU's leaders keep LEAD-4 (no saving). Before FIX6 the sims dealt your
+// (bramblewood-engine.js aiLeaderToGather; CPU-LUMBER1 2026-12-16). The CPU's leaders keep LEAD-4 (no saving). Before FIX6 the sims dealt your
 // seat no leader at all, and Auto-play never summoned it. Tools: lib_bramble exports it (G.dealPlayerLeader(P[1], id, defs)); pass
 // {noLeader: true} to referenceFightSetup to measure a set without its leader. Returns true when dealt.
 function dealPlayerLeader(pl, leaderId, defs){
