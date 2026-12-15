@@ -36,3 +36,9 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
   Shield 49), 10-7 Briar Queen 82 -> 43.5 (Shield 17 -> 115), 14-5 Drowned Colossus 72.5 -> 32.5 (Shield 3 -> 25, under its rule 28),
   17-7 Cheetah Matriarch 37.5 -> 62.5 (hqHp 10 -> 6), side 3-A-4 Grotto Keeper 16.5 -> 46.5 (hqHp 6), 3-A-5 Bubble Beast 34 -> 61 (Shield 0,
   hqHp 18), 8-A-5 Mycelium Mind 80 -> 53.5 (Shield 114). tools/skirmish_pass.js apply: a Shield / Health fix writes its note too.
+- 18:59 road balroad5-1 (GitHub 49522537095, 200 games, at e91fc988c): main 112 in band / 118 within 10 / 2 beyond 20 (before
+  98 / 106 / 7), side 9 / 10 / 4 (8 / 9 / 6). 15 came in, none left. Local rows = GitHub rows. Stop rule met (105+): no round 2.
+  Still beyond 20: main 6-5 Gator Slide +22.5 (no swap closes it: 88.5 -> 87.5), 2-4 Harvest Mice +21; side 3-A-4 Grotto Keeper -21
+  (Health at the tool's floor, hqHp 6; next lever: its deck from its own list, skirmish_pass weak), 8-A-2 / 8-A-3 / 8-A-4 too easy.
+- 18:59 step 4: named tests (72: card-named, reference-deck / Shield / road tests, balance set): 54 passed, 17 failed, 1 cached
+  (/home/claude/work/balroad5/tests1.log). Base comparison running on /tmp/br5base (fbbcb87cf).
