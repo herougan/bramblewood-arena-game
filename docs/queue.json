@@ -135,10 +135,10 @@
    "agent": "a20ed6cbde982b42e",
    "brief": "/home/claude/briefs/lagscan1.md",
    "log": "/home/claude/wt-scan/docs/design/lagscan1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T00:23:29",
-   "updated": "2026-12-16T00:23:29",
-   "last_log_line": "",
+   "updated": "2026-12-16T00:35:04",
+   "last_log_line": "- Done: tools/perf/lagscan.js, docs/perf/lagscan-2026-12-16.md, docs/perf/lagscan-baseline.json, tests/lagscan1-2026-12-16.js, run-all.sh, CHANGELOG. Not run: smoke (no game code changed; node tests/s",
    "review": ""
   },
   {
@@ -166,6 +166,20 @@
    "status": "running",
    "started": "2026-12-16T00:24:00",
    "updated": "2026-12-16T00:24:00",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "LAG3",
+   "kind": "perf",
+   "branch": "lagscan1",
+   "worktree": "/home/claude/wt-scan",
+   "agent": "a20ed6cbde982b42e",
+   "brief": "/home/claude/briefs/lag3.md",
+   "log": "/home/claude/wt-scan/docs/design/lag3-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T00:35:04",
+   "updated": "2026-12-16T00:35:04",
    "last_log_line": "",
    "review": ""
   }
