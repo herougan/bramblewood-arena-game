@@ -263,7 +263,7 @@ function createTable(opts){
   // player's deck and had no leader (leader null), so a CPU ally in a group dungeon never fielded one. It now opens with that deck's
   // leader in its own row, as a raid's CPU allies do (raidAllyLeaderOf); a CPU seat given its own deck keeps its own leader (or none).
   const seats = []; for(let i = 0; i < n; i++){ const s = given[i] || {cpu: true}, own = Object.keys(s.deck || {}).length > 0;
-    seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: Object.assign({}, own ? s.deck : firstDeck), leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
+    seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: ((d, o)=>{ Object.keys(d).forEach(id=>{ const k = Math.min(20, Math.floor(Number(d[id]) || 0)); if(k > 0 && Object.prototype.hasOwnProperty.call(opts.defs || {}, id)) o[id] = k; }); return o; })(own ? s.deck : firstDeck, {}) /* SECREV2 (2026-12-16): a friend's deck as sent: known cards, 20 copies at most (1e9 froze every tab) */, leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
   const seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs)); // DUNGEON1: every part's boss (one engine a run)
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));

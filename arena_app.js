@@ -20161,19 +20161,15 @@ function startLiveRankedMatch(cfg){
 }
 
 // SECREV2_NETCLEAN:BEGIN (tests/secrev2-2026-12-16.js evaluates this block)
-// 2026-12-16 (package SECREV2): a live match's or a group dungeon's broadcast comes from the other player's browser, and the board writes
-// unit fields into its HTML as they are (boardCardHTML: data-uid="${c.uid}"), so a modified client could run script in this page. Every
-// string and key that arrives loses < > " ` (no honest id or number has them; the one honest string that does, a unit's _condKey memo, is
-// only read by the host's engine); __proto__ / constructor / prototype keys are dropped; nesting past 24 levels or 100,000 values reads as null (an honest
-// snapshot: depth 8, about 2,000 values, tests/secrev2-2026-12-16.js).
+// 2026-12-16 (package SECREV2): another player's broadcast reaches the board's HTML (data-uid="${c.uid}"): strings and keys lose < > " ` &, no __proto__, bounded.
 function netClean(v, depth, seen){
   seen = seen || {n: 0}; depth = depth || 0;
   if(depth > 24 || ++seen.n > 100000) return null;
-  if(typeof v === 'string') return v.replace(/[<>"`]/g, '');
+  if(typeof v === 'string') return v.replace(/[<>"`&]/g, '');
   if(!v || typeof v !== 'object') return (typeof v === 'number' || typeof v === 'boolean') ? v : null;
   if(Array.isArray(v)) return v.map(x=> netClean(x, depth + 1, seen));
   const out = {};
-  Object.keys(v).forEach(k=>{ if(k === '__proto__' || k === 'constructor' || k === 'prototype') return; out[k.replace(/[<>"`]/g, '')] = netClean(v[k], depth + 1, seen); });
+  Object.keys(v).forEach(k=>{ if(k === '__proto__' || k === 'constructor' || k === 'prototype') return; out[k.replace(/[<>"`&]/g, '')] = netClean(v[k], depth + 1, seen); });
   return out;
 }
 // SECREV2_NETCLEAN:END

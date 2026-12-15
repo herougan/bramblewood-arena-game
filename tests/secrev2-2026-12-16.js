@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // 2026-12-16 (package SECREV2, security review docs/design/secrev2-2026-12-16.md): checks, without a browser:
-//   1. netClean (SECREV2_NETCLEAN block): a live match's / group dungeon's broadcast loses < > " ` in every string and key, so a modified
+//   1. netClean (SECREV2_NETCLEAN block): a live match's / group dungeon's broadcast loses < > " ` & in every string and key, so a modified
 //      host cannot break out of the board's data-uid="..." / data-defid="..." attributes; no prototype pollution; bounded depth and size
 //   2. honest fights (the harness, 40 seeds): the cleaned snapshot equals the sent one, except a unit's _condKey memo (host-only)
 //   3. the wiring: the live match's 'state' and 'intent' handlers and the group dungeon's transport go through netClean (the coop module
-//      itself is run with a fake Supabase client)
+//      itself is run with a fake Supabase client); a group dungeon seat's deck keeps known cards, 20 copies at most (createTable)
 //   4. liveKnownDeck: the opponent's deck keeps known cards only, at most DECK_SIZE copies each
 //   5. no admin e-mail address left in the three files that held one; the proposed SQL and its record are filed
 'use strict';
@@ -16,7 +16,7 @@ let fail = 0, pass = 0; const ok = (c, m)=>{ if(c) pass++; else { fail++; consol
 const between = (a, b)=>{ const i = src.indexOf(a), j = src.indexOf(b, i); if(i < 0 || j < 0) throw new Error('no block ' + a); return src.slice(i, j + b.length); };
 const fn = name=>{ const i = src.indexOf(`\nfunction ${name}(`); if(i < 0) throw new Error('no function ' + name);
   let d = 0; const j = src.indexOf('{', src.indexOf(')', i)); for(let k = j; k < src.length; k++){ const ch = src[k]; if(ch === '{') d++; else if(ch === '}'){ d--; if(!d) return src.slice(i, k + 1); } } throw new Error('unclosed ' + name); };
-const BAD = /[<>"`]/;
+const BAD = /[<>"`&]/;
 const strings = (v, out = [])=>{ if(typeof v === 'string') out.push(v); else if(v && typeof v === 'object') Object.keys(v).forEach(k=>{ out.push(k); strings(v[k], out); }); return out; };
 
 // ---------------------------------------------------------------- 1. netClean
@@ -26,6 +26,8 @@ const netClean = ctx.netClean;
 const evil = JSON.parse(JSON.stringify({players: {2: {row: {left: [{uid: '7" onmouseover="alert(1)', defId: '"><img src=x onerror=alert(1)>', hp: '<b>9</b>', atk: 3}]},
   hand: [{uid: 1, defId: 'otter-kit'}]}}, stats: {'<script>x</script>': {drawn: 1}}, log: [{type: 'hit`', dmg: 2}], over: false, winner: 0, round: 4}));
 const c = netClean(evil);
+const ent = netClean({uid: '1&quot; onmouseover=&quot;alert(1)', defId: '&#34;&#62;x'});
+ok(!/[&"<>]/.test(ent.uid + ent.defId), 'an entity-encoded uid loses its & (it would decode to a real " through dataset)');
 ok(!strings(c).some(s=> BAD.test(s)), 'a hostile snapshot: no < > " ` left in any string or key');
 const u = c.players['2'].row.left[0];
 ok(`data-defid="${u.defId}" data-uid="${u.uid}"`.match(/"/g).length === 4, 'the board attributes stay two quoted values (no break-out)');
@@ -68,6 +70,12 @@ const sb1 = fakeSb(), got = []; const t1 = C.supabaseTransport(sb1, 'ABC123', {p
 sb1.handlers[0]({payload: {t: 'roster', from: 'p1', room: {seats: [{name: 'Jay"><img src=x onerror=alert(1)>', deck: {'<x>': 1}}]}}});
 ok(got.length === 1 && !strings(got[0]).some(s=> BAD.test(s)) && got[0].room.seats[0].name === 'Jayimg src=x onerror=alert(1)', 'a coop message is cleaned before the session sees it');
 ok(sb1.cfg && sb1.cfg.config && sb1.cfg.config.private === true, 'the coop channel stays private when asked');
+const T = C.createTable({makeSimEngine: H.Engine.makeSimEngine, defs, seed: 3, typeId: 'hollow', floorIdx: 0,
+  seats: [{name: 'A', deck: JSON.parse('{"cave-cricket": 1e9, "baby-bat": 2, "\\"><img src=x>": 3, "constructor": 2, "__proto__": 4}')}, {cpu: true}]});
+ok(JSON.stringify(T.seats[0].deck) === '{"cave-cricket":20,"baby-bat":2}' && JSON.stringify(T.seats[1].deck) === '{"cave-cricket":20,"baby-bat":2}',
+  'a group dungeon seat deck keeps known cards, at most 20 copies each (the CPU seat copies the cleaned deck): ' + JSON.stringify(T.seats[0].deck));
+const T3 = C.createTable({makeSimEngine: H.Engine.makeSimEngine, defs, seed: 8, typeId: 'hollow', floorIdx: 0, seats: [{deck: {'cave-cricket': 20}}, {deck: {'baby-bat': 20}}]});
+ok(T3.seats[0].deck['cave-cricket'] === 20 && T3.seats[1].deck['baby-bat'] === 20, 'honest seat decks are unchanged');
 const sb2 = fakeSb(), got2 = []; const t2 = C.supabaseTransport(sb2, 'ABC123', {}); t2.onMessage(m=> got2.push(m)); sb2.handlers[0]({payload: {t: 'ping', seq: 3}});
 ok(got2.length === 1 && got2[0].seq === 3, 'without opts.clean the transport passes messages as before');
 
