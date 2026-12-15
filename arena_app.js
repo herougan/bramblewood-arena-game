@@ -49349,14 +49349,16 @@ function glideFromRect(el, from){
   // or flipping is not measured (its rect is never compared: a busy frame blocks the next comparison anyway), every rect is read in one pass before any
   // write (the snap fix-ups glide with gsap, which wrote between the reads), and once a second has passed with no wake only every 3rd frame is checked
   // (every render wakes the guard, so a turn in progress keeps the full rate).
-  let calmAt = 0, nFrame = 0;
-  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; };
+  let calmAt = 0, nFrame = 0, castles = null, castleStale = true;
+  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; castleStale = true; };
   function tick(){
     requestAnimationFrame(tick);
     if(!matchState || !hasGsap()) return;
     const now = performance.now(); if(now > awakeUntil) return;
     if(now > calmAt && (++nFrame % 3)) return;
-    const rows = document.querySelectorAll('#rowMine, #rowEnemy'); if(!rows.length) return;
+    // 2026-12-16 (package LAG3, LAGSCAN1 #2): the row / hand / castle lists were three querySelectorAll walks per awake frame; live getElementsByClassName collections cost nothing until the DOM changes, and the two castle tiles are looked up again only after a wake (every render wakes the guard)
+    const rows = ['rowMine', 'rowEnemy'].map(id=> document.getElementById(id)).filter(Boolean); if(!rows.length) return;
+    if(castleStale || !castles){ castles = document.querySelectorAll('[data-hq]'); castleStale = false; }
     // ---- pass 1: who is busy (no layout read) ----
     const hand = [], cards = [];
     // Castle tiles and hand cards (2026-10-05): measured against the viewport. They move only
@@ -49364,16 +49366,17 @@ function glideFromRect(el, from){
     // pill row appearing), never on purpose, so any untweened sideways/vertical jump is a snap.
     // 2026-12-15 (package LAG2): one document.getAnimations() for all the tiles instead of one per tile (each call flushed styles and built its own list)
     let running = null; const runningAnim = el=>{ if(!running){ running = new Set(); try{ document.getAnimations().forEach(a=>{ if(a.playState === 'running' && a.effect && a.effect.target && !a.effect.pseudoElement) running.add(a.effect.target); }); }catch(e){} } return running.has(el); };
-    document.querySelectorAll('[data-hq], #handStrip .card-tile').forEach(el=>{
+    const handTiles = [...castles].filter(el=> el.isConnected); const hs = document.getElementById('handStrip'); if(hs) for(const el of hs.getElementsByClassName('card-tile')) handTiles.push(el);
+    handTiles.forEach(el=>{
       const busy = gsap.isTweening(el) || el.classList.contains('dragging') || runningAnim(el);
       if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
       hand.push(el);
     });
-    rows.forEach(row=> row.querySelectorAll(':scope .board-card').forEach(el=>{
+    rows.forEach(row=> { for(const el of row.getElementsByClassName('board-card')){
       const busy = el.classList.contains('is-entering') || el.style.position==='absolute' || gsap.isTweening(el) || flippingEls.has(String(el.dataset.uid)) || getComputedStyle(el).position==='absolute';
-      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
+      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); continue; }
       cards.push(el);
-    }));
+    } });
     if(!hand.length && !cards.length) return;
     // ---- pass 2: every read, no writes ----
     const hr = hand.map(el=> el.getBoundingClientRect());
