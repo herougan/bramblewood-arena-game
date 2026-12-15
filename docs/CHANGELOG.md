@@ -4,6 +4,9 @@
 - **Agent files:** ten code agents have a "Find code" line (funcs.py, callers.py, tests_for.py); all 16 point to `docs/guides/agent-report.md` (one report format). ui-craft skill pointed to a missing `gen/shoot.py`: now `docs/design/uisweep-mock/shoot.py`.
 - `tests/agent2s2-2026-12-16.js`: frontmatter and named files of every skill and agent.
 
+## 2026-12-16 Package TESTNET1 - tests no longer call the live project (SECREV2 finding)
+- **Tests / CI / screenshots:** in an automated browser (`navigator.webdriver`: Playwright, the e2e scripts, tools/shot.py, the GitHub runners) every request of the Supabase client fails like a dead network, so the live project sees none (5,216 of 7,965 refused anonymous sign-ins a day came from test runs). `window.__bwAllowCloud = true` opts a test back in; tests with a fake client are unaffected. Players: no change.
+- **Guests:** a refused anonymous sign-in is remembered on the device for a day (`bw_anon_refused_at`), so a guest page load asks at most once a day while the project setting is off. Test: `tests/testnet1-2026-12-16.js`. Log: `docs/design/testnet1-log-2026-12-16.md`.
 ## 2026-12-16 Package SECREV2 - security review (docs/design/secrev2-2026-12-16.md)
 - **Live PvP / group dungeons (fixed):** a modified opponent's broadcast could put markup into the board's HTML (unit uid / defId) and run script in your page. Every live snapshot, move and group-dungeon message now goes through `netClean` (no `< > " \` &`, no `__proto__`, bounded); the opponent's live deck and each group dungeon seat's deck keep known cards only, at most 20 copies (`liveKnownDeck`, `createTable`). Honest fights unchanged (40 harness fights round-trip). `tests/secrev2-2026-12-16.js`.
 - **Repo:** the admin accounts' e-mail addresses are gone from the tracked tree (two applied migrations, user stories); they stay in git history (owner call). Secret scan of the tree and 5,808 commits: only the public anon key.

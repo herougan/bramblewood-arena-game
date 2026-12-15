@@ -15347,6 +15347,10 @@ function openNamePrompt(){
     try{ renderEntranceAuth(); }catch(err){} showToast(TX('toast.welcome-to-the-grove', {name}), 'ok');
     if(nameErr) showToast(TX('toast.name-saved-here-not-online', {err: netErrText(nameErr)}), 'error'); });
 }
+const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';
+// 2026-12-16 (TESTNET1, SECREV2: 5,216 of 7,965 refused anonymous sign-ins a day came from test runs): automated browsers (navigator.webdriver) never call the live project; window.__bwAllowCloud opts in.
+function cloudTestOffline(){ try{ return !!navigator.webdriver && !window.__bwAllowCloud; }catch(e){ return false; } }
+function cloudAnonRefusedRecently(){ try{ const t = +localStorage.getItem(CLOUD_ANON_REFUSED_KEY); return t > 0 && Date.now() - t < 864e5 && Date.now() >= t; }catch(e){ return false; } }
 async function initCloudSync(){
   // Coming back from Google (2026-10-02): Supabase hands the result back in the URL — tokens on
   // success, error/error_description on failure (e.g. the player cancelled on Google's screen).
@@ -15376,7 +15380,11 @@ async function initCloudSync(){
     const { data: sessionData } = await sbClient.auth.getSession();
     let session = sessionData && sessionData.session;
     if(!session){
-      const { data, error } = await sbClient.auth.signInAnonymously();
+      // 2026-12-16 (TESTNET1): anonymous sign-ins are off on the project; one refused try per device per day, then the guest path directly
+      const skipAnon = cloudAnonRefusedRecently();
+      const { data, error } = skipAnon ? {data: null, error: {message: 'anonymous sign-in refused recently'}} : await sbClient.auth.signInAnonymously();
+      // 2026-12-16 (TESTNET1): only a real refusal is remembered, not an outage (status 0)
+      if(!skipAnon && error && (error.status === 422 || error.code === 'anonymous_provider_disabled')){ try{ localStorage.setItem(CLOUD_ANON_REFUSED_KEY, String(Date.now())); }catch(e){} }
       if(error || !data || !data.user){
         // Anonymous sessions are off in the dashboard — that's fine and is now the expected
         // setup: a guest is simply local-only (everything saved in this browser), with online
@@ -40333,6 +40341,7 @@ function adminu1ErrorText(err){
 const UI17_ONLINE_MIN = 5, UI17_OV_REFRESH_MS = 30000;
 function ui17Net(){ const w = typeof window !== 'undefined' ? window : globalThis; return w.__ui17Net || (w.__ui17Net = {req:0, err:0, last:null}); }
 function ui17CountingFetch(input, init){
+  if(typeof cloudTestOffline === 'function' && cloudTestOffline()) return Promise.reject(new TypeError('Failed to fetch (automated browser: the live project is not called)')); // 2026-12-16 (TESTNET1)
   const n = ui17Net(); n.req++;
   const path = (()=>{ try{ return new URL(typeof input === 'string' ? input : input.url).pathname; }catch(e){ return ''; } })();
   return fetch(input, init).then(r=>{ if(r && r.status >= 400){ n.err++; n.last = {status: r.status, path, at: Date.now()}; } return r; },
