@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e863e7a4b421', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
+const BUILD_ID = '9071faf0696f', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -32144,8 +32144,8 @@ function fightAnimating(){ try{
 function fightLockNet(m){
   const now = performance.now();
   if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || m.mode==='liveRanked' || m.mode==='pc' || m.fxLib || m.testKit || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
-  if(document.querySelector(BLOCKING_UI_SEL) || fightAnimating()) return false;
-  dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving'}, dbgLock(m)));
+  const anim = fightAnimating(); if(document.querySelector(BLOCKING_UI_SEL) || (anim && now - m._rrBeat < (m._upkeep ? 30000 : 20000))) return false;
+  dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving', animating: anim}, dbgLock(m)));
   try{ console.warn('[fight] a round held the input with nothing moving; finishing it'); }catch(e){}
   m._committing = null; fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true;
 }

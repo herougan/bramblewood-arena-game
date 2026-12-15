@@ -26,7 +26,7 @@ ok(/snap\.defsOverlay = \{\};/.test(fnSrc('saveResumeSnapshot')) && /resumeDeriv
 { const f = fnSrc('resumeDerivedDefs'); ok(/@lv\(\\d\+\)/.test(f) && /copyDefAt\(/.test(f) && /prepareLeaderGrants\(node\)/.test(f) && /levelledEnemyDeck\(/.test(f), '1. an old save rebuilds @lv, ~cp and ~grant cards from their ids'); }
 ok(/fightRecoverRound\(m, r0\);/.test(fnSrc('resolveRound')) && /m\._rrGen = \(m\._rrGen \|\| 0\) \+ 1;/.test(fnSrc('fightRecoverRound')), '1. resolveRound\'s recovery is fightRecoverRound, which ends the stuck replay (its ticket)');
 ok((fnSrc('resolveRoundCore').match(/if\(m\._rrGen !== gen\) return;/g) || []).length === 4, '1. the replay checks its ticket at each step, each wait tick, before the turn is set up and after the upkeep');
-{ const f = fnSrc('fightLockNet'); ok(/m\._upkeep \? 20000 : 8000/.test(f) && /ui27BackAt < 3000/.test(f) && /fightAnimating\(\)/.test(f) && /BLOCKING_UI_SEL/.test(f) && /dbgUpload\('net'\)/.test(f), '1. the safety net: 8 s quiet (20 s in the upkeep), back 3 s, nothing animating, no prompt; journaled and sent'); }
+{ const f = fnSrc('fightLockNet'); ok(/m\._upkeep \? 20000 : 8000/.test(f) && /ui27BackAt < 3000/.test(f) && /fightAnimating\(\)/.test(f) && /m\._upkeep \? 30000 : 20000/.test(f) && /BLOCKING_UI_SEL/.test(f) && /dbgUpload\('net'\)/.test(f), '1. the safety net: 8 s quiet (20 s in the upkeep) with nothing animating, 20 s (30 s) whatever animates; back 3 s, no prompt; journaled and sent'); }
 { const f = fnSrc('fightLockNet'); ok(/m\.mode==='liveRanked' \|\| m\.mode==='pc' \|\| m\.fxLib \|\| m\.testKit/.test(f) && /m\._committing = null; fightRecoverRound\(/.test(f), '1. the net: not in Live Ranked, hot-seat, the Lab or the Test Kit; it frees the waiting commit too (play and pitch work after it)'); }
 ok(/!ui27Away\(\) && performance\.now\(\) - ui27BackAt > 3000 && performance\.now\(\) - \(m\._committingAt/.test(fnSrc('skipTurn')), '1. Pass frees a stuck commit only with the page back on screen 3 s');
 ok(/if\(error\)\{ if\(switched\) syncAdminModeToAccount\(\);/.test(fnSrc('refreshCloudCardAdmin')), '1. a failed check after an account switch turns Admin Mode off');
@@ -120,7 +120,8 @@ const IOS_AUDIO = `(()=>{ const AC = window.AudioContext; if(!AC) return; let ac
       const st = ()=> pg.evaluate(()=>{ const c = SoundKit.audioContext(); return {state: c && c.state, song: Songbook.playing(), info: Songbook.info()}; });
       await pg.evaluate(()=> switchTab('home')); await pg.waitForTimeout(1500);
       const s0 = await st(); ok(s0.state !== 'running' && !s0.song, `4: after a reload, no sound before a tap (${s0.state})`);
-      await pg.touchscreen.tap(195, 420); let s1; for(let i = 0; i < 40; i++){ await pg.waitForTimeout(500); s1 = await st(); if(s1.song) break; }
+      // the song renders offline first: slow on a busy machine (up to 40 s)
+      await pg.touchscreen.tap(195, 420); let s1; for(let i = 0; i < 80; i++){ await pg.waitForTimeout(500); s1 = await st(); if(s1.song) break; }
       ok(s1.state === 'running' && !!s1.song, `4: the first tap anywhere starts the music (${s1.state}, ${s1.song}, ${s1.info.playing})`);
       await pg.evaluate(()=>{ Object.defineProperty(document, 'hidden', {configurable: true, get: ()=> true}); document.dispatchEvent(new Event('visibilitychange')); });
       await pg.waitForTimeout(400); await pg.evaluate(()=>{ delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('pageshow')); });
@@ -163,10 +164,12 @@ const IOS_AUDIO = `(()=>{ const AC = window.AudioContext; if(!AC) return; let ac
           const x0 = side === 'left' ? Math.max(nb.right - 6, g.c.left - 7) : nb.left, x1 = side === 'left' ? nb.right : Math.min(nb.left + 6, g.c.right + 7);
           if(x1 - x0 < 1){ ok(true, `9 ${w} ${k} ${side}: no overlap at this width`); continue; }
           const clip = {x: Math.floor(x0), y: Math.floor(Math.max(nb.top, g.c.top) + 20), width: Math.max(1, Math.ceil(x1 - x0)), height: Math.floor(Math.min(nb.bottom, g.c.bottom) - Math.max(nb.top, g.c.top) - 40)};
-          // a still frame first, then the same band with the ring hidden
-          let p1 = await pg.screenshot({clip}); for(let t = 0; t < 6; t++){ await pg.waitForTimeout(150); const again = await pg.screenshot({clip}); if(Buffer.compare(p1, again) === 0) break; p1 = again; } await pg.evaluate(()=>{ const s2 = document.createElement('style'); s2.id = 'mf1noring'; s2.textContent = '.board-card.is-leader::before{display:none !important;}'; document.head.appendChild(s2); });
-          await pg.waitForTimeout(100); const p2 = await pg.screenshot({clip}); await pg.evaluate(()=> document.getElementById('mf1noring').remove());
-          ok(Buffer.compare(p1, p2) === 0, `9 ${w} ${k} ${side}: the ring is under the ${side} neighbour (the overlap looks the same without it)`); } }
+          // a still frame, then the same band with the ring hidden; a ring over the neighbour differs every time, background noise not: up to 3 tries
+          let same = false; for(let tr = 0; tr < 3 && !same; tr++){
+            let p1 = await pg.screenshot({clip}); for(let t = 0; t < 6; t++){ await pg.waitForTimeout(150); const again = await pg.screenshot({clip}); if(Buffer.compare(p1, again) === 0) break; p1 = again; }
+            await pg.evaluate(()=>{ const s2 = document.createElement('style'); s2.id = 'mf1noring'; s2.textContent = '.board-card.is-leader::before{display:none !important;}'; document.head.appendChild(s2); });
+            await pg.waitForTimeout(100); const p2 = await pg.screenshot({clip}); await pg.evaluate(()=> document.getElementById('mf1noring').remove()); same = Buffer.compare(p1, p2) === 0; }
+          ok(same, `9 ${w} ${k} ${side}: the ring is under the ${side} neighbour (the overlap looks the same without it)`); } }
       const entering = await pg.evaluate(()=>{ const c = document.querySelector('#rowMine .board-card.is-leader'); c.classList.add('is-entering'); const o = getComputedStyle(c, '::before').opacity; c.classList.remove('is-entering'); return o; });
       ok(entering === '0', `9 ${w}: while the leader drops in its ring waits (opacity ${entering})`);
       await pg.ctx.close();

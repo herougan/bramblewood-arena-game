@@ -47747,8 +47747,8 @@ function fightAnimating(){ try{
 function fightLockNet(m){
   const now = performance.now();
   if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || m.mode==='liveRanked' || m.mode==='pc' || m.fxLib || m.testKit || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
-  if(document.querySelector(BLOCKING_UI_SEL) || fightAnimating()) return false;
-  dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving'}, dbgLock(m)));
+  const anim = fightAnimating(); if(document.querySelector(BLOCKING_UI_SEL) || (anim && now - m._rrBeat < (m._upkeep ? 30000 : 20000))) return false; // past 20 s (upkeep 30 s) no step: stuck, whatever animates
+  dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving', animating: anim}, dbgLock(m)));
   try{ console.warn('[fight] a round held the input with nothing moving; finishing it'); }catch(e){}
   m._committing = null; fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true; // the commit awaiting the hung round lets go too (its finally checks its own token), so play and pitch work
 }

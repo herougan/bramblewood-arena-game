@@ -107,11 +107,11 @@ async function hideFreeze(pg, ms){ const cdp = await pg.ctx.newCDPSession(pg);
       const s0 = await idle(pg);
       await pg.evaluate(async()=>{ const m = matchState, p = m.players[1], e = m.engine; const c = p.hand.find(h=> e.canPlay(p, h.defId, h.uid)); if(c) playCardByUid(c.uid, 'center'); else skipTurn(); });
       let held = false, t0 = Date.now(), s1 = null;
-      for(let i = 0; i < 160; i++){ s1 = await state(pg); if(s1.resolving) held = true; if(held && !s1.resolving) break; await pg.waitForTimeout(150); }
+      for(let i = 0; i < 200; i++){ s1 = await state(pg); if(s1.resolving) held = true; if(held && !s1.resolving) break; await pg.waitForTimeout(150); }
       const took = (Date.now() - t0) / 1000;
       ok(held, 'C: the hung round holds the input (m.resolving)');
       ok(s1 && !s1.resolving && (s1.round > s0.round || s1.over), `C: the safety net finishes it and frees the input (round ${s0.round} -> ${s1 && s1.round}, ${took.toFixed(1)} s)`);
-      ok(took >= 8 && took <= 16, `C: after 8 s with nothing moving, not before (${took.toFixed(1)} s)`);
+      ok(took >= 8 && took <= 24, `C: after 8 s with nothing moving (20 s at most), not before (${took.toFixed(1)} s)`);
       // after the net, with the hung replay still waiting: your turn takes a pitch and a play (the commit that waited on that round let go too)
       await pg.evaluate(()=>{ window.showFightSign = window.__sfs; });
       const pp = await pg.evaluate(async()=>{ const m = matchState, p = m.players[1], e = m.engine, out = {committing: !!m._committing, hand0: p.hand.length};
