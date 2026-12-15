@@ -21,3 +21,7 @@ Brief: /home/claude/briefs/testdebt2.md. Branch batch-1023e (live ef8a5d295). Co
 - uisweep3: upper bounds + settle waits + slack = what Shop's swap (no curtain) takes beyond the 400 ms already allowed, timed in another page of the run; lower bounds unchanged.
 - tipfix1: CODEXDISC1 (12-12) hides undiscovered skills; the scene meets Thorns / Snipe (coachSeen) first.
 - Committed ab351a0e1 (part 1). Smoke 7/7. Node set via runner: 17 passed, 2 failed (skir1, tools1: expected).
+- Pushed 2a9a10f74 (part 2). GitHub suite: run 49611874859 (workflow_dispatch). Local uisweep3 still queued for the lock.
+- fx1206 (coordinator note 12-16): not fixed: intermittent (CI fail 1 of 3), a root-cause run found no late landing (0/30 at 6x / 20x); cause open, suspect carry-over from the previous check. The landing wait stays (harmless); records corrected.
+- uisweep3: local run failed 6 curtain checks with slack 58 ms (swap 993 vs 900): the draw baseline does not explain the lateness; change reverted, open. Local browser run: ui27, fx1206, tipfix1 pass.
+- CI run 49611874859 (2a9a10f74): 70 failing / 540 passed (was 82 / 528). Fixed 13: arrow1 content4 df3 econ1 emoji-atlas gates keywords-14e keywords-w3 list1 raidgate skill2 tipfix1 ui27. New: adminreq1 (publish wait 1.5 s; unrelated code path).

@@ -57,7 +57,8 @@ const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConqu
       const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
     put(1, mine); put(2, theirs); m.replayCards = null; renderMatchUI(); const t0 = performance.now(); await new Promise(r=> setTimeout(r, 1000));
     // 2026-12-16 (TESTDEBT2): and until the new cards are down, as fx1207 (TESTFIX1215B): their drop-in ends in a landing that draws .fx1206 dust (vfx7Land,
-    // 3 nodes at High); on a slow runner a late landing fell into the next count (CI 12-15: "a plain ranged blow ... (3 nodes, 1 missiles, 1 launches)")
+    // 3 nodes at High). A harmless wait, not a proven fix: the plain blow's "3 nodes" failed once on CI (run 49557919249) and passed the next two; a
+    // root-cause run could not reproduce a late landing (0/30 at 6x and 20x CPU): intermittent, cause open (suspect: a delayed draw carried over from the check before)
     while((enteringTimelines.size || boardAnimationsBusy()) && performance.now() - t0 < 15000) await new Promise(r=> setTimeout(r, 50));
     const free =document.querySelector('.board-card.empty-slot[data-w2cell^="1:s"]'); uids.free = free ? Number(free.getAttribute('data-w2cell').split(':s')[1]) : 2;
     window.__u = uids; return uids; };
