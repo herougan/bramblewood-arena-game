@@ -44,13 +44,16 @@ trimmed, made mono and encoded as Opus by `tools/music/build_samples.js` (record
 - **GSAP** 3.13.0 and its Flip plugin, © GreenSock, under the terms at https://gsap.com/standard-license (`gsap.min.js`, `Flip.min.js`).
 - **Supabase JS** client (`supabase.umd.js`), MIT.
 
+Tools we run, not shipped (2026-12-16, AICAP2):
+- **libimagequant** (Kornel Lesiński; GPL-3.0 or commercial) through the **imagequant** Python package (© Wanadev, BSD-3-Clause), `pip install imagequant`: the scene finish of `tools/art/pixelize.py --colours`. The pictures it makes are ours; none of its code is in the repository or the game.
+
 ## Working practices (ideas only; no code or text copied)
 
 STACKS2 (2026-12-11) adapted a few practices into our own skills and workflow notes, written in our own words. The sources are MIT-licensed:
 
-- **garrytan/gstack** (Garry Tan), MIT: the post-deploy canary and the retro (`tools/release/live_check.js`, `.claude/skills/retro`). Ideas adapted, no code copied.
-- **Lauren Tan's pstack** (cursor/plugins, read via michael-denyer/pstack-claude), MIT: adversarial review, deslop, fixing the class of a repeated correction (`.claude/skills/interrogate`, the deslop step in `ship-change`). Ideas adapted, no code copied.
-- **mattpocock/skills** (Matt Pocock), MIT: root-cause debugging and the retro (`docs/workflows/engine.md` "Debugging", `.claude/skills/retro`). Ideas adapted, no code copied.
+- **garrytan/gstack** (Garry Tan), MIT: the post-deploy canary and the retro (`tools/release/live_check.js`, `tools/release/canary.py`, `.claude/skills/retro`). Ideas adapted, no code copied.
+- **Lauren Tan's pstack** (cursor/plugins, read via michael-denyer/pstack-claude), MIT: adversarial review, deslop, fixing the class of a repeated correction (`.claude/skills/interrogate`, the deslop step in `ship-change` and `merge-and-test`, `tools/merge/deslop.py`). Ideas adapted, no code copied.
+- **mattpocock/skills** (Matt Pocock), MIT: root-cause debugging and the retro (`docs/workflows/engine.md` "Debugging", `.claude/skills/root-cause`, `.claude/skills/retro`). Ideas adapted, no code copied.
 
 - **ast-grep** (ast-grep contributors), MIT: installed by `tools/bin/get-ast-grep.sh` (binary not committed); used by `tools/agent/funcs.py` and `callers.py`. No code copied.
 
