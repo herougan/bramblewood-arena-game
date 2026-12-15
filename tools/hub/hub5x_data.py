@@ -38,16 +38,22 @@ def plain(s):
 
 # ---------- road measure ----------
 def road(root):
-    """The newest committed skirmish_pass measure that holds 100+ road-curve fights (a full road check, not a one-round re-measure)."""
-    log = _git(root, 'log', '--name-only', '--format=@%cs %h', '--', 'docs/balance/skirmish-pass-*.jsonl')
-    date, seen = '', set()
+    """The newest committed skirmish_pass measure that holds 100+ road-curve fights (a full road check, not a one-round re-measure).
+    2026-12-16 (SHRINK2): a file's date is the commit that first added it (plain or .gz twin), so gzipping or re-adding it later cannot
+    reorder the measures; old measures are .jsonl.gz and are read as such."""
+    import gzip
+    log = _git(root, 'log', '--name-only', '--format=@%ct %cs', '--', 'docs/balance/skirmish-pass-*.jsonl', 'docs/balance/skirmish-pass-*.jsonl.gz')
+    first, cur = {}, None
     for ln in log.split('\n'):
         ln = ln.strip()
         if not ln: continue
-        if ln.startswith('@'): date = ln[1:].split()[0]; continue
-        if ln in seen or not os.path.exists(os.path.join(root, ln)): continue
-        seen.add(ln)
-        rows = [json.loads(l) for l in open(os.path.join(root, ln), encoding='utf-8') if l.strip()]
+        if ln.startswith('@'): cur = ln[1:].split(); continue
+        first[ln[:-3] if ln.endswith('.gz') else ln] = (int(cur[0]), cur[1])   # newest first: the last write is the oldest commit
+    for ln, (ct, date) in sorted(first.items(), key=lambda kv: (kv[1][0], kv[0]), reverse=True):
+        p = os.path.join(root, ln)
+        op = open if os.path.exists(p) else (gzip.open if os.path.exists(p + '.gz') else None)
+        if not op: continue
+        rows = [json.loads(l) for l in op(p if op is open else p + '.gz', 'rt', encoding='utf-8') if l.strip()]
         curve = [r for r in rows if r.get('curve') and not r.get('endless')]
         if len(curve) >= 100: return _road_stats(ln, date, curve)
     return None

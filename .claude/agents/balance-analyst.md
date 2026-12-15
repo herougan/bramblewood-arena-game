@@ -30,7 +30,7 @@ node tools/bal13/summary_2026_11_02.js --workers 2 [--road <tag>]           # th
 node tools/bal13/card_flags_2026_11_02.js --road <tag> --workers 2          # the card behind each fight 20+ off (flags only)
 tools/pipeline/run.sh measure|price|refit|bake|tournament|test|all [...]    # skill prices to refits to PRO bake; 20-line summary in docs/balance/pipeline/
 node tools/opt/deckopt.js --maps 0-20 --side --budget 16000 --ladder none --workers 2 --tag <date>-<pkg>-maptrue   # and the same with --bpro
-node tools/opt/pro_skirmishes.js [--apply]                                  # dry run first; then rebuild, node tests/run.js --only 'pro'
+node -r ./tools/lib/gzfs.js tools/opt/pro_skirmishes.js [--apply]                                  # dry run first; then rebuild, node tests/run.js --only 'pro'
 node tools/opt/pro_ease.js --maps 0-20 --kind all --ref map,ladder          # PRO marks
 node tools/bench/bench.js contrib --cards <ids> | skill <id> | deck --map N  # paired measurements; `help <cmd>`
 ```

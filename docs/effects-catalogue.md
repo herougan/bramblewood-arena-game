@@ -2394,7 +2394,7 @@ Code: the `VFXC` block in `arena_app.js` (`VFXC_LOOKS`, `vfxcLook`, `vfxcSkillVf
 | `fun-vfxc-text-title-reeds` (prop-25) | Map 4's title card | the letters rise and settle in a wave (`vfxcTitle`) |
 
 ## 2026-12-07 (package SFX2): the sound gaps after SFX1207
-Owner 08:26 ("beefup the sfx"). Audit: `docs/design/sfx2-2026-12-07.md`. Cues are synthesized from SoundKit's primitives (FX.V cue table, `bramblewood-fx-v.js` section 14, sound only; the field one-shots in SoundKit), go through the cue gate (cap, 45 ms / 300 ms repeats, Master 0, Effects 0) and play from Effects Low up and under reduced motion. Sampler: `docs/audio/sfx2-sampler.wav` (`node tools/audio/sfx_sampler.js --sfx2`).
+Owner 08:26 ("beefup the sfx"). Audit: `docs/design/sfx2-2026-12-07.md`. Cues are synthesized from SoundKit's primitives (FX.V cue table, `bramblewood-fx-v.js` section 14, sound only; the field one-shots in SoundKit), go through the cue gate (cap, 45 ms / 300 ms repeats, Master 0, Effects 0) and play from Effects Low up and under reduced motion. Sampler: `docs/audio/sfx2-sampler.opus` (`node tools/audio/sfx_sampler.js --sfx2`).
 
 | Event | Cue | Sound |
 |---|---|---|
@@ -2432,7 +2432,7 @@ Code: the `VFXD` block in `arena_app.js` (`vfxdKind`, `vfxdIdle`, `vfxdTick`, `v
 
 ## 2026-12-07 Sound outside the fight (package SFX3)
 Owner 08:26 ("beefup the sfx"). Audit `docs/design/sfx3-2026-12-07.md`. Sound only (SoundKit cues; no look, no text), built from `tone()` / `swell()` /
-`fnoise()` / `sweep()`, through `cueGate` (cap, repeats, Reduced sound, Master 0, the Effects slider). Sampler `docs/audio/sfx3-sampler.wav`
+`fnoise()` / `sweep()`, through `cueGate` (cap, repeats, Reduced sound, Master 0, the Effects slider). Sampler `docs/audio/sfx3-sampler.opus`
 (`node tools/audio/sfx_sampler.js --sfx3`).
 | Cue | Moment (call site) | Sound |
 |---|---|---|
@@ -2469,7 +2469,7 @@ Owner 14:13 ("one additional vfx/card vfx/shader"). A real WebGL layer, the thir
 Owner 11-28. A Swarm hit with its bonus up (`labSkillFx`, once a round a unit) plays its family's look, attacker to target (`vfxfSwarm` -> `vfxfLook`); no family: FX6's `bugCrawlVfx`. Family: the picked Swarm Types, else every Type the card is (`BramblewoodTaxonomy`), first match in `VFXF_FAMILIES`. **bees** (bee, wasp, hornet, fly, gnat): a cloud, gold stinger streaks. **ants** (ant, insect, arachnid, myriapod): a marching line that piles on. **birds**: a V swoops, pecks twice. **reptiles** (reptile, amphibian): three hops, a splash ring. **canines** (canid, hyaenid): a howl ripple, a ring of slashes. **rodents** (rodent, lagomorph): a low zigzag scurry. **fish** (fish, ocean, crustacean, cephalopod, cnidaria): a school wheels round the target, a bubble. `swarmBuzz(fam)`: brighter, chirps, bubbles, patter, howl, hop and splash; ants keep the flutter (one in 260 ms). 4 + 2 a Swarm point pieces (16 at most, about 60% at Medium) land with the blow, gone by 900 ms; transform / opacity, VFXC's 28-live cap; none at Low / None, reduced motion or hidden. Lab `fun-vfxf-<family>`.
 
 ## 2026-12-08 (package SFX4): the skills' own cues
-Owner 12-07 08:26 ("beefup the sfx"). Audit: `docs/design/sfx4-2026-12-08.md` (17 Maps 0-40 skills whose moment played only a shared cue). Cues are synthesized from SoundKit's primitives in the SoundKit block (`arena_app.js`), wired in `bramblewood-fx-v.js` section 15 (sound only; Effects Low and up, and under reduced motion), each under 400 ms and no louder than a heavy hit, through the cue gate (cap 14 / 7, 45 ms repeat, Reduced sound, Master 0, the sliders). `SoundKit.skillCue(name)` plays one and the shared cue the game plays for the same moment stands aside once (`SFX4_ASIDE`). Effects None keeps the game's own calls (On Kill's snap plays at every level). Sampler `docs/audio/sfx4-sampler.wav` (`node tools/audio/sfx_sampler.js --sfx4`).
+Owner 12-07 08:26 ("beefup the sfx"). Audit: `docs/design/sfx4-2026-12-08.md` (17 Maps 0-40 skills whose moment played only a shared cue). Cues are synthesized from SoundKit's primitives in the SoundKit block (`arena_app.js`), wired in `bramblewood-fx-v.js` section 15 (sound only; Effects Low and up, and under reduced motion), each under 400 ms and no louder than a heavy hit, through the cue gate (cap 14 / 7, 45 ms repeat, Reduced sound, Master 0, the sliders). `SoundKit.skillCue(name)` plays one and the shared cue the game plays for the same moment stands aside once (`SFX4_ASIDE`). Effects None keeps the game's own calls (On Kill's snap plays at every level). Sampler `docs/audio/sfx4-sampler.opus` (`node tools/audio/sfx_sampler.js --sfx4`).
 
 | Skill (event) | Cue | Sound | Stands in for |
 |---|---|---|---|
