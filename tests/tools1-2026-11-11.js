@@ -152,6 +152,7 @@ try {
     put(M, 'tools/merge/merge_pkg.sh', msh);
     put(M, 'tools/merge/prune_ui_lang.js', '');
     put(M, 'tools/merge/check_build_pair.sh', 'exit 0\n');
+    put(M, 'tools/hooks/guard.py', 'import sys\nsys.exit(0)\n'); put(M, 'tools/agent/queue.py', 'import sys\nsys.exit(0)\n'); // 2026-12-16 (TESTDEBT2): HOOKS1 (12-14) and AGENT2 (12-15) run these before merging; passed through, as check_build_pair.sh
     put(M, 'tools/code_map.py', "import os\nopen('docs/code-map.md','w').write('REGENERATED map\\n')\nopen('docs/guides/arena-app-index.md','w').write('REGENERATED index\\n')\n");
     put(M, 'assemble_arena.py', "open('bramblewood-arena.html','w').write('<html></html>')\n");
     put(M, 'canonical/cards.json', '[]'); put(M, 'lang/x.json', '{}'); put(M, 'lang/ui/x.json', '{}');

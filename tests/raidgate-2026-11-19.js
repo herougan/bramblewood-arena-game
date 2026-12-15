@@ -17,7 +17,8 @@ const pools = JSON.parse(rd('canonical/map-pools.json')).maps;
 // endless slot, 35, is passed over by the chain. Was a side map inside The Sunken Depths opening after Map 21)
 const dd = byId('mjd'), m21 = byId('m21');
 // 2026-12-05 (BIOME2-B, owner BIOME2-1 a): the Deep Dark is a side map of Caves & Alcoves (Map 33) again; it counts as Map 36 (shieldMap), Map 36 is the Jungle River
-ok(dd && dd.sub && dd.parent === 'm4' && dd.shieldMap === 36 && G.mapNumberOf('m4') === 33, '1. The Deep Dark is a side map of Caves & Alcoves (Map 33) that counts as Map 36');
+// 2026-12-16 (TESTDEBT2): MAPS2 (owner 12-12 order) moved Caves & Alcoves from Map 33 to Map 9; the Deep Dark still counts as Map 36
+ok(dd && dd.sub && dd.parent === 'm4' && dd.shieldMap === 36 && G.mapNumberOf('m4') === 9, '1. The Deep Dark is a side map of Caves & Alcoves (Map 9) that counts as Map 36');
 ok(dd && dd.entry && dd.entry.afterMapCleared === 'mn' && byId('mn').sub && byId('mn').parent === 'm4', '1. it opens once The Glimmer Depths (the other side map of Caves & Alcoves) is cleared');
 const fights = dd ? dd.nodes : [];
 ok(fights.length >= 3 && fights.length <= 4 && /boss/.test(fights[fights.length - 1].kind), '1. 3-4 fights, the last a boss');

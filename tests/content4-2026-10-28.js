@@ -21,7 +21,7 @@ Object.entries(WANT).forEach(([id, rules])=>{ const m = MAPS.find(x=> x.id === i
   ok(m && JSON.stringify(m.mapField) === JSON.stringify(rules), `1. ${id} carries mapField ${JSON.stringify(rules)} (${m && JSON.stringify(m.mapField)})`);
   // 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a, 12-01): a fight canonical/map-fields.json lists plays its file's fields (over mapField); tests/eng16 checks the pools
   if(m) fights(m).filter(nd=> !((F3[id] || {}).fights || {})[nd.key]).forEach(nd=>{ const r = G.fightRules(id, nd); Object.entries(rules).forEach(([k, v])=> ok(r[k] === ((nd.rules || {})[k] != null ? nd.rules[k] : v), `1. ${id} ${nd.key}: ${k} is on`)); }); });
-ok(MAPS.filter(m=> m.mapField).length === Object.keys(WANT).length + 3 /* 2026-10-28 (BAL7, CONTENT4-4): + the Tundra family's Frigid (mt, m6, m22: field frozen) */ + 10 /* ENG16 (2026-11-02, JJ18): mo ml mk m7 md m3 mv ms m4 mz (tests/eng16-2026-11-02.js) */ + 4 /* 2026-12-05 (BIOME2-B): the Waterfall Gorge, Bamboo Forest, Jungle River and Ice Floes each carry one */ + 3 /* BIOME3 (2026-12-06): Smugglers' Grotto's Cove Tide, Murgle Mayhem's Frog Chorus, the Long Burrow's Burrow Dust */, '1. no other map carries a mapField');
+ok(MAPS.filter(m=> m.mapField).length === Object.keys(WANT).length + 3 /* 2026-10-28 (BAL7, CONTENT4-4): + the Tundra family's Frigid (mt, m6, m22: field frozen) */ + 10 /* ENG16 (2026-11-02, JJ18): mo ml mk m7 md m3 mv ms m4 mz (tests/eng16-2026-11-02.js) */ + 4 /* 2026-12-05 (BIOME2-B): the Waterfall Gorge, Bamboo Forest, Jungle River and Ice Floes each carry one */ + 3 /* BIOME3 (2026-12-06): Smugglers' Grotto's Cove Tide, Murgle Mayhem's Frog Chorus, the Long Burrow's Burrow Dust */ + 5 /* 2026-12-16 (TESTDEBT2): MAPS2's new maps mtg mrf mdd msf msn (12-12) */ + 11 /* and MAPS3's mfs mtp msr mcq mbs mdv mtr mbc mkf mbk mfj (12-13) */, '1. no other map carries a mapField');
 // 2026-12-03 (TESTFIX24): FIELD3 lists every Morel Hollow fight (its file's fields win), so the example is Volcano Lair, a map FIELD3 does not list
 { const m = MAPS.find(x=> x.id === 'mx'), nd = Object.assign({}, fights(m)[0], {rules: {sulphurFumes: false}});
   ok(!F3.mx && G.fightRules('mx', nd).sulphurFumes === false, "1. a fight's own rule wins (false switches the map's effect off)"); }
@@ -42,7 +42,7 @@ ok(['m6', 'mt', 'm22'].every(id=> KIND5.has(id)), '2. the Tundra-family maps get
 const ENDLESS = new Set(['mm', 'muc', 'mlb']), none = [];
 // 2026-12-03 (TESTFIX24): FIELD3 (owner FIELD3-1 a) gives each map it lists a pool of 3-4 fields in changing pairs (the Quiet Summit too), so a listed
 // map's field set is its pool (tests/eng16 checks them unique), not a field every fight shares; the maps FIELD3 does not list keep the shared-field rule
-ok(Object.values(F3).every(x=> x.pool && x.pool.length >= 1), '2. every FIELD3 map has a field pool');
+ok(Object.values(F3).every(x=> (x.pool && x.pool.length >= 1) || x.pending), '2. every FIELD3 map has a field pool (or is marked pending)'); // 2026-12-16 (TESTDEBT2): MAPS2's Caravan Market (mcm) is a placeholder map the file marks pending, as tests/field4 reads it
 MAPS.forEach(m=>{ const f = fights(m); if(!f.length || ENDLESS.has(m.id)) return; if(KIND5.has(m.id) || F3[m.id]) return;
   const sets = f.map(nd=> keysOf(G.fightRules(m.id, nd))), shared = [...sets[0]].filter(k=> sets.every(s=> s.has(k)));
   if(!shared.length) none.push(m.id); });

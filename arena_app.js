@@ -27143,7 +27143,7 @@ const TOWER_POOLS = {
   // 2026-11-22 (TESTFIX8, KK20): The Contradiction (was Epic) and the Fire Drake Hatchling (was Heroic) are Super Rare in cards.json now; a Super Rare tier of their own, as FIX6 gave the Very Rares
   superrare: ['the-contradiction', 'fire-drake-hatchling'],
   epic: ['ironmaw-warwolf', 'marshal-of-rivergate', 'irradiated-couatl', 'the-sixfold', 'iron-warden', 'triumvirate'],
-  heroic: ['rivergate-tribune', 'sunspire-sky-sovereign', 'caldera-wyrm'], // the Fire Drake Hatchling (FIX6's Heroic addition) left for the Super Rares (TESTFIX8)
+  heroic: ['rivergate-tribune', 'sunspire-sky-sovereign', 'caldera-wyrm', 'rivergate-consul' /* 2026-12-16 (TESTDEBT2): DATAFIX (11-18) moved the Contradiction and the Fire Drake Hatchling to Super Rare, so floors 47-49 all fielded the same Level 20 deck (1688 of 1705-1755); a fourth Heroic gives every floor its rating again (worst 12 off) */], // the Fire Drake Hatchling (FIX6's Heroic addition) left for the Super Rares (TESTFIX8)
   unique: [],
   legendary: ['red-dragon', 'white-dragon', 'blue-dragon', 'green-dragon', 'black-dragon', 'old-willow-of-the-ford'],
 };
@@ -29699,7 +29699,7 @@ const DAILY_DUNGEONS = [
   {mapId:'mm', mapNumber:7}, // 2026-12-05 (MAPORDER3): Sable Swampmire is Map 7; 2026-11-30 (MAPORDER1-B): the host maps' new numbers
   {mapId:'muc', mapNumber:25, icon:'🏛️'}, // 2026-10-21 (package AR): the Undercroft, the Arena's old Dungeon, under Map 11
   {mapId:'mlb', mapNumber:33, slot:2, icon:'🦡', goldLeavesEveryClear:true}, // 2026-10-16: 🍂 20 + N Gold Leaves on every clear of floor N // 2026-10-16: the Long Burrow, Map 22 (was an empty slot at Map 20); admin preview only for now
-  {slot:3, mapNumber:40, icon:'🗿'}, // 2026-10-18: no dungeon and no Map 40 yet; the slot reads "Unlocks beyond the charted maps" (mapIsCharted)
+  {slot:3, mapNumber:57, icon:'🗿'}, // 2026-10-18: no dungeon and no Map 40 yet; the slot reads "Unlocks beyond the charted maps" (mapIsCharted) // 2026-12-16 (TESTDEBT2): Map 57, the first Reserved map: MAPS2 charted Map 40, so the empty slot read "Opens around Map 40"
 ];
 // A dungeon players can't see yet (map.preview, 2026-10-16): shown to them as a locked slot, to admins as the real thing.
 // The first two daily dungeons' pay (2026-10-30, package ECON1, owner BRUP-1 10:34: "i want to make the first two daily dungeons: one gives

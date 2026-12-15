@@ -55,8 +55,11 @@ const OPEN = `(async()=>{ adminModeEnabled = true; switchTab('play'); startConqu
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
     const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
       const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-    put(1, mine); put(2, theirs); m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000));
-    const free = document.querySelector('.board-card.empty-slot[data-w2cell^="1:s"]'); uids.free = free ? Number(free.getAttribute('data-w2cell').split(':s')[1]) : 2;
+    put(1, mine); put(2, theirs); m.replayCards = null; renderMatchUI(); const t0 = performance.now(); await new Promise(r=> setTimeout(r, 1000));
+    // 2026-12-16 (TESTDEBT2): and until the new cards are down, as fx1207 (TESTFIX1215B): their drop-in ends in a landing that draws .fx1206 dust (vfx7Land,
+    // 3 nodes at High); on a slow runner a late landing fell into the next count (CI 12-15: "a plain ranged blow ... (3 nodes, 1 missiles, 1 launches)")
+    while((enteringTimelines.size || boardAnimationsBusy()) && performance.now() - t0 < 15000) await new Promise(r=> setTimeout(r, 50));
+    const free =document.querySelector('.board-card.empty-slot[data-w2cell^="1:s"]'); uids.free = free ? Number(free.getAttribute('data-w2cell').split(':s')[1]) : 2;
     window.__u = uids; return uids; };
   window.__cnt = 0; window.__fl = 0; window.__snd = []; window.__proj = 0; window.__launch = 0; window.__portal = 0; window.__fxa = 0;
   new MutationObserver(ms=> ms.forEach(x=>{
