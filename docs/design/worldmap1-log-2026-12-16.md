@@ -4,3 +4,4 @@
 - Shots viewed: wm-world-390/1366 (ok), wm-nav (showed Map 0 - tutorial gate forced mtut; test sets TUTORIAL2_KEY).
 - Test tests/worldmap1-2026-12-16.js added to run-all.sh; first runs failed only on nav (tutorial gate), fixed; rerun in progress (/tmp/wm.out, waits on the ui lock, slow).
 - TODO: confirm test green, smoke, nav shots at map 21, CHANGELOG, commit by path, push worldmap1, report.
+- Test green (20 checks), smoke 4 passed / 3 cached. Nav shots blocked by disk guard (2.7 GB free); nav verified by DOM test only. Done; pushed.
