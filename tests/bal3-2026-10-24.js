@@ -84,7 +84,7 @@ function scene(rules){ const defs = Object.assign({}, H.loadCardDefs()), engine 
   ok(on.g && on.g.boon === 'risingTide' && !!on.defs[on.g.defId].effects.quick, '4. Rising Tide: Quick at Flood');
   ok(on.g && off.g && (on.g.phaseAtk || 0) === (off.g.phaseAtk || 0) + 1, `4. Rising Tide: +1 Attack at Flood (${off.g && off.g.phaseAtk} -> ${on.g && on.g.phaseAtk})`);
   ok(dry.g && !dry.defs[dry.g.defId].effects.quick && !(dry.g.phaseAtk || 0), '4. Rising Tide: nothing while the tide is out'); }
-ok(/Quick and have \+1 Attack while the tide is in/.test(fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8')), '4. its text names the +1 Attack');
+ok(/Speed 2 and \+1 Attack while the tide is in/.test(fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8')), '4. its text names the +1 Attack');
 
 // ---- 5. the retuned road
 let road = null; try{ road = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'bal3-road-2026-10-24.json'), 'utf8')); }catch(e){}

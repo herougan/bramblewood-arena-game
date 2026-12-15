@@ -50,7 +50,7 @@ function windRound(id, want, wallId){ for(let s = 1; s <= 120; s++){ const {e, P
   ok(Object.values(t).every(v=> Math.abs(v / 1500 - 1/3) < 0.05), `WIND-2: Windy rolls 1/3 each way or calm (${JSON.stringify(t)})`); }
 ok(/function headwindTwice\(\)\{ return false; \}/.test(eng) && !/headwindAtkCut\(/.test(eng) /* BIOME3 (2026-12-06, owner 21:44): no cut, no doubling, heavy or not */, 'WIND-2: the engine: headwindTwice is off and effAtk takes no Headwind cut');
 ['ui.fx-windy', 'ui.fxx-windy', 'ui.fx-gale', 'ui.wind-pill-back', 'ui.wind-pill-face'].forEach(k=> // BIOME3 (2026-12-06): Quick only, no -1 Attack (ui.wind-head-wing is gone)
-  ok(TXT[k] && /Quick/.test(TXT[k]) && !/-1 Attack/.test(TXT[k]) && !/twice/.test(TXT[k]), `WIND-2: ${k} says Quick, no -1 Attack, not twice`));
+  ok(TXT[k] && /Speed 2/.test(TXT[k]) && !/-1 Attack/.test(TXT[k]) && !/twice/.test(TXT[k]), `WIND-2: ${k} says Speed 2, no -1 Attack, not twice`));
 ok(!/Headwind/.test(TXT['ui.fxx-quiet-contemplation']), 'WIND-2: Quiet Contemplation no longer lists the Headwind (nothing to stop)');
 ok(!/trigger twice/.test(app.slice(app.indexOf('function windPillHTML'), app.indexOf('function windPillHTML') + 1200)) && !/wind-atk-cut/.test(app) /* BIOME3 (2026-12-06): no Headwind pip (was −1⚔ / heavy −2⚔) */, 'WIND-2: the wind pill says no twice, and no Headwind wing pip');
 

@@ -136,8 +136,8 @@ function windRound(id, want, wallId){ for(let s = 1; s <= 80; s++){ const {e, P}
   ['function en2GuardStepIn', 'function en2BoomCastleThrow', 'function en2BoomCastleReturn', 'function en2BoomOrphanFlight', 'function en2CrabClack', 'function en2CrabClawHit', "try{ en2Vfx(ev); }catch(e){}",
    'm.engine.swarmBonusFromAllies', 'en2BoomCastleReturn(a, c, ev.thenUid'].forEach(s=> ok(app.includes(s), 'arena_app.js: ' + s));
   const TX = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8');
-  ok(/Tailwind Flyers are Quick/.test(TX) && !/Tailwind Flyers act first/.test(TX), 'the wind texts: Tailwind is Quick');
-  const keys = ["Clack!", "Tailwind: Quick!", "caught the Tailwind: Quick this round 🪁", "Tailwind: Quick this round (swings at Speed 2)",
+  ok(/Tailwind Flyers have Speed 2/.test(TX) && !/Tailwind Flyers act first/.test(TX), 'the wind texts: Tailwind is Speed 2 (QUICK3: the name Quick is benched)');
+  const keys = ["Clack!", "Tailwind: Speed 2!", "caught the Tailwind: Speed 2 this round 🪁", "Tailwind: Speed 2 this round",
     "Steps in front of an adjacent ally (beside it; in a raid, in front or behind) and takes the plain attacks aimed at it. Skills and area hits don't, and it never guards the bramble. A Guardian that steps in isn't covered by another Guardian. Taunt is different: it makes the enemies facing it aim at it."]; // the Guardian text as EN4 (2026-10-23, owner 22:23 #9: no Guardian for a Guardian) has it; was EN3's
   ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', code + '.json'), 'utf8')), cp = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', 'cards', code + '.json'), 'utf8'));
     ok(keys.every(k=> p[k]) && cp['Fiddler Crab'], `lang ${code}: EN2 texts and the card name`); });

@@ -731,9 +731,9 @@ const PASSIVE_DEFS = [
   {key:'remember', category:'passive', label:'Remember', kind:'number', min:0, desc:v=>`While in your Removal Zone: at the start of a round, if you have ${v} Echo${v===1?'':'es'}, spend them and this card returns to the board with +${v}/+${v}.`},
   {key:'expose', category:'evergreen', label:'Expose', kind:'number', min:0, desc:v=>`Every landed attack puts ${v||1} Expose counter${(v||1)===1 ? '' : 's'} on the target. Each later hit on it is a crit (double damage) and removes 1 counter, and attacks at an Exposed unit can't miss.`},
   {key:'guardian', category:'passive', label:'Guardian', kind:'boolean', desc:()=>`Steps in front of an adjacent ally (beside it; in a raid, in front or behind) and takes the plain attacks aimed at it. Skills and area hits don't, and it never guards the bramble. A Guardian that steps in isn't covered by another Guardian. Taunt is different: it makes the enemies facing it aim at it.`}          ,
-  {key:'quick', category:'passive', label:'Quick', kind:'boolean', desc:()=>`Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.`},
+  {key:'quick', category:'passive', label:'Speed 2', kind:'boolean', desc:()=>`Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.`},
   {key:'fastForward', category:'passive', label:'Fast Forward', kind:'number', min:0, desc:v=>`Arrives ${v} turn${v===1?'':'s'} ahead: before its first combat it takes ${v} extra turn${v===1?'':'s'} on its own (counting down its Wait, then swinging), then joins the normal order.`},
-  {key:'swift', category:'passive', label:TX('ui.skn-quick'), kind:'boolean', desc:()=> TX('ui.sk-quick')},
+  {key:'swift', category:'passive', label:'Swift', kind:'boolean', desc:()=>`Always attacks first, before normal turn order (several Swift units go in normal order among themselves). Dodges combat attacks from non-Swift attackers 1 time in 2.`},
   {key:'reload', category:'evergreen', label:'Reload', kind:'number', min:0, desc:v=>`After attacking, sits out ${v} extra round${v===1?'':'s'} before attacking again.`},
   {key:'shell', category:'passive', label:'Shell', kind:'number', min:0, desc:v=> TX('ui.sk-shell', {n: v})},
   {key:'stealth', category:'passive', label:'Stealth', kind:'boolean', desc:()=>`Ignores targeting — always hits the enemy bramble directly.`},
@@ -787,18 +787,18 @@ const PASSIVE_DEFS = [
   {key:'arrowCount', category:'evergreen', hidden:true, label:'Arrow Count', kind:'number', min:1, defaultValue:2, desc:v=>`Its Arrow fires ${v||2} times a round, each arrow aimed on its own.`},
   {key:'twinShot', category:'evergreen', label:'Twin Shot', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 0 (after the swings): shoots two arrows for ${v||2} damage each, at two different random enemy units (both at one if there is only one; the bramble if the board is empty). Never misses Flying units.`},
   {key:'volley', category:'evergreen', label:'Volley', kind:'number', min:1, defaultValue:1, desc:v=>`Every other round while Ready (its first Ready round, then every 2nd), at Speed 0 (after the swings): looses a volley, an arrow for ${v||1} damage at every enemy unit (the bramble if the board is empty). Never misses Flying units.`},
-  {key:'fireBolt', category:'evergreen', label:'Fire Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a glob of fire at the enemy opposite (the nearest one if none is) for ${v||2} fire damage.`},
-  {key:'acidBolt', category:'evergreen', label:'Acid Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits acid at the enemy opposite (the nearest one if none is) for ${v||2} acid damage, past Armor; double to Structures.`  },
-  {key:'poisonBolt', category:'evergreen', label:'Poison Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits venom at the enemy opposite (the nearest one if none is): no damage, but ${v||2} Poison.`},
-  {key:'iceBolt', category:'evergreen', label:'Ice Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a shard of ice at the enemy opposite (the nearest one if none is) for ${v||2} Cold damage. A 1 in 2 chance it freezes a unit that isn't already frozen (1 Freeze counter).`},
-  {key:'shockBolt', category:'evergreen', label:'Shock Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a crackling spark at the enemy opposite (the nearest one if none is) for ${v||2} lightning damage, and Shocks it for a round (it takes 50% more damage).`, codexNote:TX('ui.eng20-water-tip')},
+  {key:'fireBolt', category:'evergreen', label:'Fire Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits a glob of fire at the enemy opposite (the nearest one if none is) for ${v||2} fire damage.`},
+  {key:'acidBolt', category:'evergreen', label:'Acid Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits acid at the enemy opposite (the nearest one if none is) for ${v||2} acid damage, past Armor; double to Structures.`  },
+  {key:'poisonBolt', category:'evergreen', label:'Poison Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits venom at the enemy opposite (the nearest one if none is): no damage, but ${v||2} Poison.`},
+  {key:'iceBolt', category:'evergreen', label:'Ice Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits a shard of ice at the enemy opposite (the nearest one if none is) for ${v||2} Cold damage. A 1 in 2 chance it freezes a unit that isn't already frozen (1 Freeze counter).`},
+  {key:'shockBolt', category:'evergreen', label:'Shock Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits a crackling spark at the enemy opposite (the nearest one if none is) for ${v||2} lightning damage, and Shocks it for a round (it takes 50% more damage).`, codexNote:TX('ui.eng20-water-tip')},
   {key:'kingSlayer', category:'passive', label:'King Slayer', kind:'number', min:0, desc:v=>`Deals ${v} bonus damage on every landed hit against a target with the King type.`},
   {key:'tornado', category:'evergreen', label:'Tornado', kind:'number', min:1, defaultValue:1, desc:v=>`When it arrives, a tornado whirls the enemy row: ${v||1} random enemy unit${(v||1) === 1 ? ' is' : 's are'} thrown to a random other column (swapping with any unit there) and take${(v||1) === 1 ? 's' : ''} 1 damage. Flyers are flung harder: 2 damage. Pinned units hold on.`},
   {key:'avalanche', category:'evergreen', label:'Avalanche', kind:'number', min:1, defaultValue:1, desc:v=>`When it arrives, an avalanche buries the enemy board: every enemy unit that isn't flying takes ${v||1} cold damage and gets +1 Wait.`},
   {key:'tsunami', category:'evergreen', label:'Tsunami', kind:'number', min:1, defaultValue:1, desc:v=>`When it arrives, a great wave washes the enemy board: every enemy unit is pushed back (+1 Wait), and those that can't swim (not Swimmers or Tide units) take ${v||1} water damage. The Tide starts, if it hasn't yet.`},
   {key:'dragonLightning', category:'passive', label:'Dragon Lightning', kind:'number', min:1, defaultValue:1, desc:v=>`Red lightning follows its swing: whenever its attack connects, the target and one unit adjacent to it each take ${v||1} magic damage. Armor doesn't stop it, and it strikes even if the target falls.`},
   {key:'wither', category:'passive', label:'Wither', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits wither the target: for 3 rounds it loses ${v||1} max Health (and ${v||1} Health) every upkeep, and nothing can heal it while it withers. A fresh hit starts the 3 rounds again.`},
-  {key:'fencing', category:'passive', label:'Fencing', kind:'boolean', desc:()=>`A fine, precise blade: its attacks can't be dodged by Evasive or Quick units. (A Flyer is still out of reach half the time.)`},
+  {key:'fencing', category:'passive', label:'Fencing', kind:'boolean', desc:()=>`A fine, precise blade: its attacks can't be dodged by Evasive or Swift units. (A Flyer is still out of reach half the time.)`},
   {key:'fireball', category:'evergreen', label:'Fireball', kind:'number', min:1, defaultValue:15, desc:v=>`When it becomes Ready, it hurls a fireball at a random enemy unit. The blast is 3 columns wide: that unit and the enemy units beside it each take ${v||15} fire damage. No enemy units: it hits the bramble.`},
   {key:'meteor', category:'evergreen', label:'Meteor', kind:'number', min:1, defaultValue:20, desc:v=>`When it becomes Ready, a meteor crashes onto a random enemy column: the unit there takes ${v||20} damage (Armor doesn't stop it), the units beside it take ${Math.floor((v||20)/4)}, and the column burns: whoever stands there takes 2 fire at the start of the next 2 rounds.`},
   {key:'banana', category:'evergreen', label:'Banana', kind:'number', min:1, defaultValue:3, desc:v=>`Every round, after everyone else has swung (Speed -1): a coin flip. Heads, it eats the banana and heals ${v||3}. Tails, it throws it at a random enemy unit for ${v||3} damage. It never eats at full Health (then it always throws). Its normal attack still happens.`},
@@ -826,7 +826,7 @@ const PASSIVE_DEFS = [
   {key:'sonar', category:'passive', label:'Echolocation', kind:'boolean', desc:()=>`Hunts by sound: Darkness, Blind, Smoke, Fog and Shadow never make it miss (flyers included), and it can't be Blinded.`},
   {key:'poisonGas', category:'evergreen', label:'Poison Gas', kind:'number', min:1, defaultValue:2, desc:v=>`When it arrives, every enemy unit gets ${numOr(v, 2)} Poison.`},
   {key:'absoluteZero', category:'evergreen', label:'Absolute Zero', kind:'boolean', desc:()=>`When it arrives, every enemy unit is Frozen for the round (units immune to cold are spared).`},
-  {key:'spitfire', category:'evergreen', label:'Spitfire', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits ${numOr(v, 2)} fire at a random enemy unit (the bramble if there are none). 1 in 2 the flames catch a unit adjacent to it for 1. (Fire Bolt always aims at the enemy opposite.)`},
+  {key:'spitfire', category:'evergreen', label:'Spitfire', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits ${numOr(v, 2)} fire at a random enemy unit (the bramble if there are none). 1 in 2 the flames catch a unit adjacent to it for 1. (Fire Bolt always aims at the enemy opposite.)`},
   {key:'slashBurn', category:'evergreen', label:'Slash & Burn', kind:'number', min:1, defaultValue:3, desc:v=>`When it kills a unit, the ground there burns: the next enemy card played into that slot takes ${numOr(v, 3)} fire damage.`},
   {key:'penance', category:'evergreen', label:'Penance', kind:'number', min:1, defaultValue:3, desc:v=>`A payment: when it is played, your own bramble loses ${numOr(v, 3)} Health (never below 1, so it can't lose you the fight). Bulwark and the bramble's Shield don't stop it.`,
     get:e=> e.penance ? numOr(e.penance, 3) : undefined},
@@ -845,7 +845,7 @@ const PASSIVE_DEFS = [
   {key:'sap', category:'passive', label:'Leech', kind:'boolean', desc:()=>`Each of its hits heals it for the damage it dealt (bramble hits too), up to its max Health.`},
   {key:'vanguard', category:'passive', label:'Vanguard', kind:'number', min:1, defaultValue:1, desc:v=>`At the start of the game it moves from your deck into your opening hand, and a random other card from that hand is discarded. Only once a game: with two Vanguards in the deck only one comes, and none if one is already in your hand. If it is the first card you play this game: +${numOr(v, 1)}/+${numOr(v, 1)}.`,
     get:e=> e.vanguard ? numOr(e.vanguard, 1) : undefined},
-  {key:'web', category:'passive', label:'Web', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits Web the target for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}: a Webbed unit can't dodge (no Evasive, Quick, Flying, Prey or Tide dodge) and can't move or be moved.`,
+  {key:'web', category:'passive', label:'Web', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits Web the target for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}: a Webbed unit can't dodge (no Evasive, Swift, Flying, Prey or Tide dodge) and can't move or be moved.`,
     get:e=> e.web ? numOr(e.web, 1) : undefined},
   {key:'sentry', category:'passive', label:'Sentry', kind:'boolean', desc:()=>`Once a round, while Ready: when an enemy unit enters one of the 3 slots facing it (played, spawned or moved in), it attacks that unit with its Attack (Armor counts).`},
   {key:'carrion', category:'passive', label:'Carrion', kind:'number', min:1, defaultValue:2, desc:v=>`Whenever another unit dies (either side), it heals ${numOr(v, 2)}.`, get:e=> e.carrion ? numOr(e.carrion, 2) : undefined},
@@ -2114,9 +2114,9 @@ const SKILL_TEXT = {
   remember: v=> `In your Removal Zone: at upkeep, spend ${v} Echoes to return with +${v}/+${v}.`,
   expose: v=> `Its hits put ${numOr(v, 1)} Expose counter${numOr(v, 1)===1 ? '' : 's'} on the target. Each later hit on it crits and removes 1.`,
   guardian: ()=> `Takes the plain attacks aimed at its adjacent allies (not the bramble).`,
-  quick: ()=> `Swings at Speed 2, with the Bolts: before Arrows and units without Quick.`,
+  quick: ()=> `Swings at Speed 2, with the Bolts: before Arrows and slower units.`,
   fastForward: v=> `Takes ${v} extra turn${v==1?'':'s'} when it arrives.`,
-  swift: ()=> TX('ui.sk-quick'),
+  swift: ()=> `Always attacks first, and dodges half the attacks from units without Swift.`,
   reload: v=> `After attacking, sits out ${v} round${v==1?'':'s'}.`,
   shell: v=> TX('ui.sk-shell', {n: v}),
   stealth: ()=> `Always attacks the enemy bramble.`,
@@ -2170,7 +2170,7 @@ Object.assign(SKILL_TEXT, {
   wither: v=> `Its hits wither: -${v||1} max Health a round for 3 rounds, and no healing meanwhile.`,
 });
 Object.assign(SKILL_TEXT, {
-  fencing: v=> `Its attacks can't be dodged by Evasive or Quick units.`,
+  fencing: v=> `Its attacks can't be dodged by Evasive or Swift units.`,
   fireball: v=> `When Ready: a fireball hits a random enemy unit and the units beside it for ${numOr(v, 15)} fire damage each.`,
   meteor: v=> TX('ui.sk-meteor', {n: numOr(v, 20), m: Math.floor(numOr(v, 20)/4)}),
   banana: v=> TX('ui.sk-banana', {n: numOr(v, 3)}),
@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '43f2f15d9e1d', BUILD_CARD_HASH = 'a2cdffc92b26952bf1ab91c47ecb0458e8f0c6f1227c62f955af2941384ee3de';
+const BUILD_ID = '7670c83a7db2', BUILD_CARD_HASH = 'a2cdffc92b26952bf1ab91c47ecb0458e8f0c6f1227c62f955af2941384ee3de';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7656,7 +7656,7 @@ function abilityBadges(d, bopts){
   if(e.dragonLightning) put('dragonLightning', `<span class="ab-dragon-bolt" title="Dragon Lightning ${e.dragonLightning === true ? 1 : e.dragonLightning}: its hits call red lightning on the target and a unit adjacent to it">${iconHTML('dragon-lightning', '🐉')}⚡${n1(e.dragonLightning)}</span>`);
   if(e.wither) put('wither', `<span title="Wither ${e.wither === true ? 1 : e.wither}: its hits wither the target (max Health falls for 3 rounds, no healing)">${iconHTML('wither', '💀')}${n1(e.wither)}</span>`);
   if(d.hatchInto) put('hatchInto', `<span title="Egg: cracks open into a random ${escapeAttr(eggKindLabel(d))} card when Ready">${iconHTML('hatch-into', '🥚')}</span>`);
-  if(e.fencing) put('fencing', `<span title="Fencing: Evasive and Quick units can't dodge its attacks">${iconHTML('fencing', '🤺')}</span>`);
+  if(e.fencing) put('fencing', `<span title="Fencing: Evasive and Swift units can't dodge its attacks">${iconHTML('fencing', '🤺')}</span>`);
   if(e.fireball) put('fireball', `<span class="ab-fireball" title="Fireball ${numOr(e.fireball, 15)}: when Ready, a 3-wide fireball on a random enemy unit">${iconHTML('fireball', '🟠')}${n1(numOr(e.fireball, 15))}</span>`);
   if(e.meteor) put('meteor', `<span title="Meteor ${numOr(e.meteor, 20)}: when Ready, a meteor crashes onto a random enemy column">${iconHTML('meteor', '☄️')}${n1(numOr(e.meteor, 20))}</span>`);
   if(e.banana) put('banana', `<span title="Banana ${numOr(e.banana, 3)}: every round, last, it eats it (if hurt) or throws it">${iconHTML('banana', '🍌')}${n1(numOr(e.banana, 3))}</span>`);
@@ -15114,8 +15114,8 @@ const FIELD2 = {
   rookRow:       {icon:'♜', name:"Straight Row", editor:'rookrow', short:'Straight hits +2', text:'A hit on the unit standing square in front of the attacker deals +2 damage.'},
   bishopPath:    {icon:'♝', name:"Slant Path", editor:'bishoppath', short:'Slanted hits +2', text:TX('ui.fx-bishop-path'), codex:TX('ui.fxx-bishop-path')},
   mirage:        {icon:'🪞', name:'Mirage', editor:'mirage', short:'An Illusion appears each round', text:TX('ui.fx-mirage'), codex:TX('ui.fxx-mirage')},
-  canopy:        {icon:'🌳', name:'High Canopy', editor:'canopy', short:'Pounce +2, Quick dodge, no Flying dodge', text:TX('ui.fx-canopy')},
-  undergrowth:   {icon:'🌿', name:'Undergrowth', editor:'undergrowth', short:'Pounce +2, Quick dodge', text:'Thick cover: Pounce deals +2 damage, and Quick units are Evasive.'},
+  canopy:        {icon:'🌳', name:'High Canopy', editor:'canopy', short:'Pounce +2, Swift dodge, no Flying dodge', text:TX('ui.fx-canopy')},
+  undergrowth:   {icon:'🌿', name:'Undergrowth', editor:'undergrowth', short:'Pounce +2, Swift dodge', text:'Thick cover: Pounce deals +2 damage, and Swift and Speed 2 units are Evasive.'},
   tallGrass:     {icon:'🌾', name:'Tall Grass', editor:'tallgrass', short:TX('ui.tf20-tall-grass-short'), text:TX('ui.tf20-tall-grass'), codex:TX('ui.tf20-tall-grass-codex')},
   slippery:      {icon:'⛸️', name:'Slippery', editor:'slippery', short:'Swings and triggers fail 1 in 2', text:TX('ui.fx-slippery')},
   glassStorm:    {icon:'💎', name:'Grit-storm', editor:'glassstorm', short:'Sandstorm, plus 1 glass a round', text:TX('ui.fx-glass-storm'), codex:TX('ui.fxx-glass-storm')},
@@ -15466,7 +15466,7 @@ function playReferenceGame(ctx, g, maxMs){
   return {win: !!(over && b && !a), loss: !!(over && a && !b), rounds: r, hpLeft: Math.max(0, P[1].hq.hp) / P[1].hq.maxHp, timedOut};
 }
 function simulateReferenceFight(){ return ensureGroup("admin").then(()=> simulateReferenceFight.apply(this, arguments)); }
-const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.9809b8401a.js"} ;
+const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.85f1024aa1.js", "skill-costs": "assets/js/skill-costs.dca6a0a9c9.js"} ;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }
@@ -15483,7 +15483,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.c4337255bf.js", "pack": "assets/js/grp-pack.7f3be96953.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.564086223f.js", "pack": "assets/js/grp-pack.7f3be96953.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -26732,7 +26732,7 @@ const FXL_SKILL_SETUPS = {
   rupture: {status:{subject:{bleed:3}}, note:'The Specimen starts Bleeding.'},
   kingSlayer: {foeDef:{archetypes:['King'], name:'Dummy King', icon:'👑'}, note:'The dummy in front is a King.'},
   shieldCall: {foeFx:{arrow:2}, note:'The dummies shoot arrows at your units.'},
-  fencing: {foeFx:{evasive:true, swift:true}, steps:['round', 'round'], note:'The dummies are Evasive and Quick, and never dodge it.'},
+  fencing: {foeFx:{evasive:true, swift:true}, steps:['round', 'round'], note:'The dummies are Evasive and Swift, and never dodge it.'},
   fireball: {foes:FXL_FOES3, note:'Three dummies side by side, so the blast is 3 wide.'},
   meteor: {foes:FXL_FOES3, steps:[{spawn:'subject'}, 'round', 'round'], note:'Three dummies side by side; two rounds, so the crater burns.'},
   banana: {status:{subject:{hp:9}}, steps:['round', 'round'], note:'The Specimen starts wounded, so it may eat; two rounds, so you see a throw too.'},
@@ -27857,7 +27857,7 @@ const FIELD_EFFECTS = [
   {id:'heatwave',  group:'field', icon:'🔥', name:'Scorching',      weird:2, cost:1, rules:{field:'heatwave'}, text:TX('ui.e11-scorching1')},
   {id:'timber',    group:'lumber', icon:'🪵', name:'Timber Fair',   weird:1, cost:1, rules:{lumberEvery:3}, text:TX('ui.i2-lumber-every-n', {n: 3})},
   {id:'lumberrush',group:'lumber', icon:'🪓', name:'Lumber Rush',   weird:2, cost:1, rules:{lumberEvery:2}, text:TX('ui.i2-lumber-every-n', {n: 2})},
-  {id:'firstblood',group:'firstBlood', icon:'🩸', name:'First Blood', weird:2, cost:1, rules:{firstBlood:2}, text:'The first Quick unit to attack each round, on either side, hits +2.'},
+  {id:'firstblood',group:'firstBlood', icon:'🩸', name:'First Blood', weird:2, cost:1, rules:{firstBlood:2}, text:'The first Speed 2 unit to attack each round, on either side, hits +2.'},
   {id:'eruption',  group:'eruption', icon:'🔥', name:'Scorched Ground', weird:3, cost:1, rules:{eruption:1}, text:TX('ui.fx-scorched')},
   {id:'tidespout', group:'tideSpout', icon:'⛲', name:'Tide-spout',  weird:2, cost:1, rules:{tideSpout:true}, text:TIDESPOUT_TEXT, editorOnly:true, oneOff:true},
   {id:'darkness',  group:'dark', icon:'🌘', name:'Darkness',     weird:2, cost:1, rules:{dark:'dark'}, text:DARK_LEVEL_TEXT.dark, editorOnly:true},
@@ -27959,7 +27959,7 @@ function arenaExtraRows(rs){
   if(r.phase === 'day') add('midsummer', '☀️', 'Midsummer', 'Day all match: Diurnal units have their bonus all fight, and night never falls.', 'Always day');
   if(r.phase === 'nightFirst') add('dusk', '🌆', 'Dusk Start', `The match starts at night; day comes after round ${Number(r.phaseLen) || 3}, then they alternate.`, 'Starts at night');
   if((r.phase === 'cycle' || r.phase === 'nightFirst') && Number(r.phaseLen) === 1) add('restless', '🌀', 'Restless Sky', 'Day and night flip every round.', 'Day and night flip each round');
-  if(Number(r.firstBlood) > 0) add('firstBlood', '🩸', 'First Blood', `The first Quick unit to attack each round, on either side, hits +${r.firstBlood}.`, `First Quick hit +${r.firstBlood}`);
+  if(Number(r.firstBlood) > 0) add('firstBlood', '🩸', 'First Blood', `The first Speed 2 unit to attack each round, on either side, hits +${r.firstBlood}.`, `First Speed 2 hit +${r.firstBlood}`);
   if(Number(r.actions) > 1) add('actions', '⚡', 'Double Time', `Each side plays ${r.actions} cards a turn.`, `${r.actions} cards a turn`);
   if(rs && rs.battleMode === 'gravity') add('collapse', '🧱', 'Collapse', 'When a card falls, the cards beside it slide toward the centre.', 'Cards slide to the centre');
   return out;
@@ -36566,7 +36566,7 @@ function logText(ev){
     }
     case 'draw': return {cls:'', text: ev.side==='A' ? `${sideLabel(ev.side)} drew ${nm(ev.defId)}.` : `${sideLabel(ev.side)} drew a card.`};
     case 'phase': return {cls:'', text: ev.phase==='night' ? '🌙 Night falls.' : ev.phase==='twilight' ? '🌆 Twilight: day and night creatures are both awake.' : '☀️ Day breaks.'};
-    case 'wind': return !ev.windy ? {cls:'', text:'🍂 The wind drops for a round.'} : {cls:'', text: `🌬️ Strong wind from side ${ev.from}: Tailwind for its Flyers (Quick).`};
+    case 'wind': return !ev.windy ? {cls:'', text:'🍂 The wind drops for a round.'} : {cls:'', text: `🌬️ Strong wind from side ${ev.from}: Tailwind for its Flyers (Speed 2).`};
     case 'dawn': return {cls:'', text:'🌅 Dawn: both sides draw a card.'};
     case 'remember': return {cls:'gold', text:`🕯️ ${sideLabel(ev.side)} spent ${ev.spent} Echo${ev.spent===1?'':'es'}: ${nm(ev.defId)} returns from the Removal Zone, +${ev.spent}/+${ev.spent}.`};
     case 'cage': return {cls:'', text:`⛓️ ${nm(ev.leaderDefId)} is caged on ${ev.side==='A' ? 'your' : 'the enemy'} board (${ev.hp} HP).`};
@@ -36690,7 +36690,7 @@ function logText(ev){
         phaseGrow: (()=>{ const ph = ev.phase, hid = ph === 'night' ? skillHiddenNow('nocturnal') : ph === 'twilight' ? (skillHiddenNow('crepuscular') || skillHiddenNow('nocturnal') || skillHiddenNow('diurnal')) : skillHiddenNow('diurnal'), st = `+${ev.amount||0}⚔${ev.hp ? ' +' + ev.hp + '❤' : ''}`;
           return hid ? `grows stronger (${st}) ❔` : `grows stronger ${ph === 'night' ? 'in the night' : ph === 'twilight' ? 'in the twilight' : 'in the sun'} (${st}) ${ph === 'night' ? '🌙' : ph === 'twilight' ? '🌆' : '☀️'}`; })(),
         phaseFade: `loses that extra strength again`,
-        tailwind: ev.quick ? `caught the Tailwind: Quick this round 🪁` : `caught the Tailwind for an extra turn 🪁`,
+        tailwind: ev.quick ? `caught the Tailwind: Speed 2 this round 🪁` : `caught the Tailwind for an extra turn 🪁`,
         coffee: ev.twice ? TX('ui.e11-log-coffee') : `downed a coffee (Wait −${ev.amount}) ☕`,
         chilli: `ate a chilli: +${ev.amount}⚔, and its attacks burn now 🌶️🔥`,
         chilliBurn: `is very hot from its chilli: ${dnLogNum(ev.amount, ev)} damage 🌶️`,
@@ -38251,8 +38251,8 @@ function keywordCuesForHit(ev, attEl, targetEl){
   const attDef = defs[ev.attDefId] || {};
   const targetDef = ev.targetDefId ? (defs[ev.targetDefId]||{}) : null;
   const ae = attDef.effects||{}, te = (targetDef&&targetDef.effects)||{};
-  if(ae.quick && attEl){ SoundKit.quick(); floatText(attEl, '⚡ Quick!', 'quick'); }
-  if(ae.swift && attEl){ (SoundKit.swiftZip || SoundKit.quick)(); floatText(attEl, '💨 Quick!', 'quick'); }
+  if(ae.quick && attEl){ SoundKit.quick(); floatText(attEl, '⚡ Speed 2!', 'quick'); }
+  if(ae.swift && attEl){ (SoundKit.swiftZip || SoundKit.quick)(); floatText(attEl, '💨 Swift!', 'quick'); }
   if(ae.rage && attEl && attEl.classList.contains('raging')) SoundKit.growl();
   if(ev.type==='hitHQ' && ae.stealth && targetEl){ SoundKit.stealthTone(); floatText(targetEl, '👻 Stealth!', 'debuff'); }
   if(ae.reload && attEl){ setTimeout(()=> { SoundKit.reloadTone(); floatText(attEl, '🔄 Reloading', ''); }, animMs().strike+40); }
@@ -41468,7 +41468,7 @@ function renderVfxForEvent(ev){
     else if(ev.kind==='shellUp'){ if(rc){ rc.shellUntil = 1; rc.shellArmor = ev.amount; if(!ev.armorOnly) rc.tempHp = ev.amount;   } try{ updateCardStatusDisplay(ev.targetUid); }catch(e){}   try{ if(!ui27Away()) SoundKit.shellUp(); }catch(e){}   ui31ShellPop(el); if(el){ el.classList.remove('shell-sweep'); void el.offsetWidth; el.classList.add('shell-sweep'); setTimeout(()=> el.classList.remove('shell-sweep'), 900); setTimeout(()=> floatText(el, '🐢 Shell!', 'heal slow'), 450); } }
     else if(ev.kind==='shellDown'){ if(rc){ rc.shellUntil = null; rc.shellArmor = 0; rc.tempHp = 0; } try{ updateCardStatusDisplay(ev.targetUid); }catch(e){}   }
     else if(ev.kind==='swimmer'){ try{ SoundKit.splash ? SoundKit.splash() : SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, '🏊 Quick!', 'quick'); }
-    else if(ev.kind==='tailwind'){ try{ SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, ev.heavy ? '🪁 ' + TX('ui.eng20-float-heavy-tail') : ev.quick ? '🪁 Tailwind: Quick!' : '🪁 Tailwind!', 'quick'); }
+    else if(ev.kind==='tailwind'){ try{ SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, ev.heavy ? '🪁 ' + TX('ui.eng20-float-heavy-tail') : ev.quick ? '🪁 Tailwind: Speed 2!' : '🪁 Tailwind!', 'quick'); }
     else if(ev.kind==='bludgeon'){ const t = boardCardEl(ev.targetUid); if(t) shakeEl(t); if(t) floatText(t, '🔨 ' + [ev.atkLost ? '−1⚔' : '', ev.broke ? w2BrokeName(ev.broke) + ' broken' : ''].filter(Boolean).join(' · '), 'debuff'); if(ev.atkLost && rc && rc.atk != null){ rc.atk = Math.max(0, rc.atk - ev.atkLost); try{ updateCardAtkDisplay(ev.targetUid); }catch(e){} } }
     else if(ev.kind==='shed'){ try{ SoundKit.shedTone(); }catch(e){} if(el) floatText(el, ev.molt ? `🦀 +${ev.amount||1}/+${ev.amount||1} · ⏪ +1 Wait` : '🐍 +1/+1', 'heal'); if(ev.molt && rc){ rc.wait = (rc.wait||0) + 1; try{ updateCardWaitDisplay(ev.targetUid, rc.wait); }catch(e){} } }
     else if(ev.kind==='rocket'){ if(el) floatText(el, '🚀 Rocket!', 'quick'); }
@@ -44293,9 +44293,9 @@ const WILDPATH_TREES = [
     {id:'r7', x:150, y:40, icon:'👑', name:'Heart of the Wood', desc:TX('ui.eng9-perk-heartwood')  , req:['r6', 'r4'], capstone:true},
     {id:'r8', x:255, y:225, icon:'⭐', card:'thistle-baron', req:['r3'], get name(){ return c18SpMarkName(this); }, get desc(){ return c18SpMarkDesc(this); }},
   ]},
-  {id:'thorn', name:'The Thorn', icon:'🌹', tint:'#f07a6a', blurb:'Attack, Quick, finishing blows.', nodes:[
+  {id:'thorn', name:'The Thorn', icon:'🌹', tint:'#f07a6a', blurb:'Attack, Speed, finishing blows.', nodes:[
     {id:'t1', x:150, y:395, icon:'⚔', name:'Sharpened Briars', desc:'+1 Attack to units with 3 or less.', ranks:2},
-    {id:'t2', x:200, y:315, icon:'👢', name:'Light Feet', desc:'First Quick unit ignores its Wait.', req:['t1']},
+    {id:'t2', x:200, y:315, icon:'👢', name:'Light Feet', desc:'First Speed 2 unit ignores its Wait.', req:['t1']},
     {id:'t3', x:95, y:300, icon:'🩸', name:'Thornbite', desc:'Bleed hits add +1 Bleed.', req:['t1']},
     {id:'t4', x:215, y:220, icon:'💥', name:'Weak Spots', desc:'+1 damage to units under half Health.', req:['t2'], ranks:2},
     {id:'t5', x:110, y:205, icon:'🏹', name:'Fletcher’s Eye', desc:'Arrows: +1 damage.', req:['t3']},

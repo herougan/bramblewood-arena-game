@@ -1110,9 +1110,9 @@ const PASSIVE_DEFS = [
   // a crit, but the counters decrease by 1."): N Expose counters; each later hit is a crit and uses one. Still can't miss.
   {key:'expose', category:'evergreen', label:'Expose', kind:'number', min:0, desc:v=>`Every landed attack puts ${v||1} Expose counter${(v||1)===1 ? '' : 's'} on the target. Each later hit on it is a crit (double damage) and removes 1 counter, and attacks at an Exposed unit can't miss.`},
   {key:'guardian', category:'passive', label:'Guardian', kind:'boolean', desc:()=>`Steps in front of an adjacent ally (beside it; in a raid, in front or behind) and takes the plain attacks aimed at it. Skills and area hits don't, and it never guards the bramble. A Guardian that steps in isn't covered by another Guardian. Taunt is different: it makes the enemies facing it aim at it.`} /* EN4 (2026-10-23, owner 22:23 #9: "Guardian shouldn't intercept an intercepting guardian."): EN3's one hop reverted */ /* EN3 (2026-10-23, owner 19:27 #2): not the bramble (call EN3-1) */ /* EN2 (2026-10-23, owner 13:16 #22): it moves in to take the hit; its reach vs Taunt's */ /* 2026-10-22 (package GD2, owner GD-3): swings only, no skills */ /* 2026-10-22 (package GD, owner N22-12): the four cardinal neighbours; area hits aren't redirected */,
-  {key:'quick', category:'passive', label:'Quick', kind:'boolean', desc:()=>`Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.`}, // 2026-11-16 (ARROW1): Quick 2, bolts 2, arrows 0 after the swings // BIOME3 (2026-12-06, owner 21:44): Quick is the higher of 2 and its Speed (was Speed + 2)
+  {key:'quick', category:'passive', label:'Speed 2', kind:'boolean', desc:()=>`Swings at Speed 2, with the Bolts: before the other swings and Arrows (Speed 0). A faster unit keeps its own Speed.`}, // 2026-11-16 (ARROW1): Quick 2, bolts 2, arrows 0 after the swings // BIOME3 (2026-12-06, owner 21:44): Quick is the higher of 2 and its Speed (was Speed + 2)
   {key:'fastForward', category:'passive', label:'Fast Forward', kind:'number', min:0, desc:v=>`Arrives ${v} turn${v===1?'':'s'} ahead: before its first combat it takes ${v} extra turn${v===1?'':'s'} on its own (counting down its Wait, then swinging), then joins the normal order.`},
-  {key:'swift', category:'passive', label:TX('ui.skn-quick'), kind:'boolean', desc:()=> TX('ui.sk-quick')}, // 2026-12-15 (RULES2, QUICK-1 a): Swift reads Quick; the key and rules stay
+  {key:'swift', category:'passive', label:'Swift', kind:'boolean', desc:()=>`Always attacks first, before normal turn order (several Swift units go in normal order among themselves). Dodges combat attacks from non-Swift attackers 1 time in 2.`},
   {key:'reload', category:'evergreen', label:'Reload', kind:'number', min:0, desc:v=>`After attacking, sits out ${v} extra round${v===1?'':'s'} before attacking again.`},
   {key:'shell', category:'passive', label:'Shell', kind:'number', min:0, desc:v=> TX('ui.sk-shell', {n: v})}, // FIX9 (2026-11-05): Armor only, this round
   {key:'stealth', category:'passive', label:'Stealth', kind:'boolean', desc:()=>`Ignores targeting — always hits the enemy bramble directly.`},
@@ -1276,11 +1276,11 @@ const PASSIVE_DEFS = [
   // represents 'spits' of something at the enemy. Fire bolt, Acid bolt, Poison bolt etc."): one engine implementation with an
   // element table (BOLT_ELEMENTS in bramblewood-engine.js). Each spits every round while Ready, before melee, at the enemy opposite
   // (the nearest enemy unit if none is opposite; the castle if the board is empty). ARROW1 (2026-11-16): at Speed 2, one skill as a family.
-  {key:'fireBolt', category:'evergreen', label:'Fire Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a glob of fire at the enemy opposite (the nearest one if none is) for ${v||2} fire damage.`},
-  {key:'acidBolt', category:'evergreen', label:'Acid Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits acid at the enemy opposite (the nearest one if none is) for ${v||2} acid damage, past Armor; double to Structures.` /* SKNEW1 (2026-12-12): past Armor, double to Structures (was: and 1 Corrode); the card text is SKILL_TEXT's ui.sk-acid-bolt */},
-  {key:'poisonBolt', category:'evergreen', label:'Poison Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits venom at the enemy opposite (the nearest one if none is): no damage, but ${v||2} Poison.`},
-  {key:'iceBolt', category:'evergreen', label:'Ice Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a shard of ice at the enemy opposite (the nearest one if none is) for ${v||2} Cold damage. A 1 in 2 chance it freezes a unit that isn't already frozen (1 Freeze counter).`},
-  {key:'shockBolt', category:'evergreen', label:'Shock Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits a crackling spark at the enemy opposite (the nearest one if none is) for ${v||2} lightning damage, and Shocks it for a round (it takes 50% more damage).`, codexNote:TX('ui.eng20-water-tip')}, // 2026-10-17: lightning damage (was physical); the Wet note in the Codex
+  {key:'fireBolt', category:'evergreen', label:'Fire Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits a glob of fire at the enemy opposite (the nearest one if none is) for ${v||2} fire damage.`},
+  {key:'acidBolt', category:'evergreen', label:'Acid Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits acid at the enemy opposite (the nearest one if none is) for ${v||2} acid damage, past Armor; double to Structures.` /* SKNEW1 (2026-12-12): past Armor, double to Structures (was: and 1 Corrode); the card text is SKILL_TEXT's ui.sk-acid-bolt */},
+  {key:'poisonBolt', category:'evergreen', label:'Poison Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits venom at the enemy opposite (the nearest one if none is): no damage, but ${v||2} Poison.`},
+  {key:'iceBolt', category:'evergreen', label:'Ice Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits a shard of ice at the enemy opposite (the nearest one if none is) for ${v||2} Cold damage. A 1 in 2 chance it freezes a unit that isn't already frozen (1 Freeze counter).`},
+  {key:'shockBolt', category:'evergreen', label:'Shock Bolt', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits a crackling spark at the enemy opposite (the nearest one if none is) for ${v||2} lightning damage, and Shocks it for a round (it takes 50% more damage).`, codexNote:TX('ui.eng20-water-tip')}, // 2026-10-17: lightning damage (was physical); the Wet note in the Codex
   {key:'kingSlayer', category:'passive', label:'King Slayer', kind:'number', min:0, desc:v=>`Deals ${v} bonus damage on every landed hit against a target with the King type.`},
   // 2026-10-14 (fifth pass). Tornado, Avalanche, Tsunami (user: "All evergreen abilities"); Dragon Lightning and Wither, the
   // Dragonic Spire's signature skills (user: "Dragonic Spire - (imagine elden ring) - Skills, Dragon Lightning (monster hunter), and Wither (Minecraft)").
@@ -1297,7 +1297,7 @@ const PASSIVE_DEFS = [
   // eat it, giving itself Thorns +1"); Shield (user: "Not the same as armour, just temp HP. Shield N - the unit comes played with N
   // shield"); Electricity and Keen Sense (the "Planned, not built yet" list: "For moles: senses non-flying enemies even when blind;
   // unaffected by Blind").
-  {key:'fencing', category:'passive', label:'Fencing', kind:'boolean', desc:()=>`A fine, precise blade: its attacks can't be dodged by Evasive or Quick units. (A Flyer is still out of reach half the time.)`},
+  {key:'fencing', category:'passive', label:'Fencing', kind:'boolean', desc:()=>`A fine, precise blade: its attacks can't be dodged by Evasive or Swift units. (A Flyer is still out of reach half the time.)`},
   {key:'fireball', category:'evergreen', label:'Fireball', kind:'number', min:1, defaultValue:15, desc:v=>`When it becomes Ready, it hurls a fireball at a random enemy unit. The blast is 3 columns wide: that unit and the enemy units beside it each take ${v||15} fire damage. No enemy units: it hits the bramble.`},
   {key:'meteor', category:'evergreen', label:'Meteor', kind:'number', min:1, defaultValue:20, desc:v=>`When it becomes Ready, a meteor crashes onto a random enemy column: the unit there takes ${v||20} damage (Armor doesn't stop it), the units beside it take ${Math.floor((v||20)/4)}, and the column burns: whoever stands there takes 2 fire at the start of the next 2 rounds.`},
   {key:'banana', category:'evergreen', label:'Banana', kind:'number', min:1, defaultValue:3, desc:v=>`Every round, after everyone else has swung (Speed -1): a coin flip. Heads, it eats the banana and heals ${v||3}. Tails, it throws it at a random enemy unit for ${v||3} damage. It never eats at full Health (then it always throws). Its normal attack still happens.`},
@@ -1350,7 +1350,7 @@ const PASSIVE_DEFS = [
   {key:'sonar', category:'passive', label:'Echolocation', kind:'boolean', desc:()=>`Hunts by sound: Darkness, Blind, Smoke, Fog and Shadow never make it miss (flyers included), and it can't be Blinded.`},
   {key:'poisonGas', category:'evergreen', label:'Poison Gas', kind:'number', min:1, defaultValue:2, desc:v=>`When it arrives, every enemy unit gets ${numOr(v, 2)} Poison.`},
   {key:'absoluteZero', category:'evergreen', label:'Absolute Zero', kind:'boolean', desc:()=>`When it arrives, every enemy unit is Frozen for the round (units immune to cold are spared).`},
-  {key:'spitfire', category:'evergreen', label:'Spitfire', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (with Quick units, before the rest swing): spits ${numOr(v, 2)} fire at a random enemy unit (the bramble if there are none). 1 in 2 the flames catch a unit adjacent to it for 1. (Fire Bolt always aims at the enemy opposite.)`},
+  {key:'spitfire', category:'evergreen', label:'Spitfire', kind:'number', min:1, defaultValue:2, desc:v=>`Every round while Ready, at Speed 2 (before the rest swing): spits ${numOr(v, 2)} fire at a random enemy unit (the bramble if there are none). 1 in 2 the flames catch a unit adjacent to it for 1. (Fire Bolt always aims at the enemy opposite.)`},
   {key:'slashBurn', category:'evergreen', label:'Slash & Burn', kind:'number', min:1, defaultValue:3, desc:v=>`When it kills a unit, the ground there burns: the next enemy card played into that slot takes ${numOr(v, 3)} fire damage.`},
   // Devilry payments (2026-10-16, user: "Devilry 2 skills: hurting your own castle on play as payment. Also, hurting a random ally on
   // play as payment. Not sure of the name. Penance?"): Penance N (your castle) and Blood Tithe N (a random ally; the castle if none).
@@ -1382,7 +1382,7 @@ const PASSIVE_DEFS = [
   {key:'sap', category:'passive', label:'Leech', kind:'boolean', desc:()=>`Each of its hits heals it for the damage it dealt (bramble hits too), up to its max Health.`},
   {key:'vanguard', category:'passive', label:'Vanguard', kind:'number', min:1, defaultValue:1, desc:v=>`At the start of the game it moves from your deck into your opening hand, and a random other card from that hand is discarded. Only once a game: with two Vanguards in the deck only one comes, and none if one is already in your hand. If it is the first card you play this game: +${numOr(v, 1)}/+${numOr(v, 1)}.`,
     get:e=> e.vanguard ? numOr(e.vanguard, 1) : undefined},
-  {key:'web', category:'passive', label:'Web', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits Web the target for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}: a Webbed unit can't dodge (no Evasive, Quick, Flying, Prey or Tide dodge) and can't move or be moved.`,
+  {key:'web', category:'passive', label:'Web', kind:'number', min:1, defaultValue:1, desc:v=>`Its hits Web the target for ${numOr(v, 1)} round${numOr(v, 1) === 1 ? '' : 's'}: a Webbed unit can't dodge (no Evasive, Swift, Flying, Prey or Tide dodge) and can't move or be moved.`,
     get:e=> e.web ? numOr(e.web, 1) : undefined},
   {key:'sentry', category:'passive', label:'Sentry', kind:'boolean', desc:()=>`Once a round, while Ready: when an enemy unit enters one of the 3 slots facing it (played, spawned or moved in), it attacks that unit with its Attack (Armor counts).`},
   {key:'carrion', category:'passive', label:'Carrion', kind:'number', min:1, defaultValue:2, desc:v=>`Whenever another unit dies (either side), it heals ${numOr(v, 2)}.`, get:e=> e.carrion ? numOr(e.carrion, 2) : undefined},
@@ -3440,9 +3440,9 @@ const SKILL_TEXT = {
   remember: v=> `In your Removal Zone: at upkeep, spend ${v} Echoes to return with +${v}/+${v}.`,
   expose: v=> `Its hits put ${numOr(v, 1)} Expose counter${numOr(v, 1)===1 ? '' : 's'} on the target. Each later hit on it crits and removes 1.`, // 2026-10-16 (user: "that hit is guaranteed a crit, but the counters decrease by 1")
   guardian: ()=> `Takes the plain attacks aimed at its adjacent allies (not the bramble).`, // EN3 (2026-10-23, owner 19:27 #2) // 2026-10-22 (package GD): + in front / behind; (GD2, GD-3): swings only
-  quick: ()=> `Swings at Speed 2, with the Bolts: before Arrows and units without Quick.`, // 2026-11-16 (ARROW1): bolts share Speed 2
+  quick: ()=> `Swings at Speed 2, with the Bolts: before Arrows and slower units.`, // 2026-11-16 (ARROW1): bolts share Speed 2
   fastForward: v=> `Takes ${v} extra turn${v==1?'':'s'} when it arrives.`,
-  swift: ()=> TX('ui.sk-quick'), // 2026-12-15 (RULES2, QUICK-1 a): reads Quick; the dodge is a 1-in-2 roll
+  swift: ()=> `Always attacks first, and dodges half the attacks from units without Swift.`, // 2026-11-03 (TEXT1): the dodge is a 1-in-2 roll
   reload: v=> `After attacking, sits out ${v} round${v==1?'':'s'}.`,
   shell: v=> TX('ui.sk-shell', {n: v}), // 2026-10-18 (package D): terse
   stealth: ()=> `Always attacks the enemy bramble.`,
@@ -3499,7 +3499,7 @@ Object.assign(SKILL_TEXT, {
 });
 // 2026-10-14 (sixth pass): Fencing, Fireball, Meteor, Banana, Bananarang, Durian, Shield, Electricity, Keen Sense.
 Object.assign(SKILL_TEXT, {
-  fencing: v=> `Its attacks can't be dodged by Evasive or Quick units.`,
+  fencing: v=> `Its attacks can't be dodged by Evasive or Swift units.`,
   fireball: v=> `When Ready: a fireball hits a random enemy unit and the units beside it for ${numOr(v, 15)} fire damage each.`, // 2026-10-16 skill audit
   meteor: v=> TX('ui.sk-meteor', {n: numOr(v, 20), m: Math.floor(numOr(v, 20)/4)}), // 2026-10-18 (package D): terse
   banana: v=> TX('ui.sk-banana', {n: numOr(v, 3)}), // 2026-10-18 (package D): terse
@@ -11033,7 +11033,7 @@ function abilityBadges(d, bopts){
   if(e.wither) put('wither', `<span title="Wither ${e.wither === true ? 1 : e.wither}: its hits wither the target (max Health falls for 3 rounds, no healing)">${iconHTML('wither', '💀')}${n1(e.wither)}</span>`);
   if(d.hatchInto) put('hatchInto', `<span title="Egg: cracks open into a random ${escapeAttr(eggKindLabel(d))} card when Ready">${iconHTML('hatch-into', '🥚')}</span>`);
   // 2026-10-14 (sixth pass): Fencing, Fireball, Meteor, Banana, Bananarang, Durian, Shield, Electricity, Keen Sense.
-  if(e.fencing) put('fencing', `<span title="Fencing: Evasive and Quick units can't dodge its attacks">${iconHTML('fencing', '🤺')}</span>`);
+  if(e.fencing) put('fencing', `<span title="Fencing: Evasive and Swift units can't dodge its attacks">${iconHTML('fencing', '🤺')}</span>`);
   if(e.fireball) put('fireball', `<span class="ab-fireball" title="Fireball ${numOr(e.fireball, 15)}: when Ready, a 3-wide fireball on a random enemy unit">${iconHTML('fireball', '🟠')}${n1(numOr(e.fireball, 15))}</span>`);
   if(e.meteor) put('meteor', `<span title="Meteor ${numOr(e.meteor, 20)}: when Ready, a meteor crashes onto a random enemy column">${iconHTML('meteor', '☄️')}${n1(numOr(e.meteor, 20))}</span>`);
   if(e.banana) put('banana', `<span title="Banana ${numOr(e.banana, 3)}: every round, last, it eats it (if hurt) or throws it">${iconHTML('banana', '🍌')}${n1(numOr(e.banana, 3))}</span>`);
@@ -22632,8 +22632,8 @@ const FIELD2 = {
   rookRow:       {icon:'♜', name:"Straight Row", editor:'rookrow', short:'Straight hits +2', text:'A hit on the unit standing square in front of the attacker deals +2 damage.'},
   bishopPath:    {icon:'♝', name:"Slant Path", editor:'bishoppath', short:'Slanted hits +2', text:TX('ui.fx-bishop-path'), codex:TX('ui.fxx-bishop-path')},
   mirage:        {icon:'🪞', name:'Mirage', editor:'mirage', short:'An Illusion appears each round', text:TX('ui.fx-mirage'), codex:TX('ui.fxx-mirage')},
-  canopy:        {icon:'🌳', name:'High Canopy', editor:'canopy', short:'Pounce +2, Quick dodge, no Flying dodge', text:TX('ui.fx-canopy')},
-  undergrowth:   {icon:'🌿', name:'Undergrowth', editor:'undergrowth', short:'Pounce +2, Quick dodge', text:'Thick cover: Pounce deals +2 damage, and Quick units are Evasive.'},
+  canopy:        {icon:'🌳', name:'High Canopy', editor:'canopy', short:'Pounce +2, Swift dodge, no Flying dodge', text:TX('ui.fx-canopy')},
+  undergrowth:   {icon:'🌿', name:'Undergrowth', editor:'undergrowth', short:'Pounce +2, Swift dodge', text:'Thick cover: Pounce deals +2 damage, and Swift and Speed 2 units are Evasive.'},
   tallGrass:     {icon:'🌾', name:'Tall Grass', editor:'tallgrass', short:TX('ui.tf20-tall-grass-short'), text:TX('ui.tf20-tall-grass'), codex:TX('ui.tf20-tall-grass-codex')}, // TILES1-FIELDS20 (2026-12-14): Tall Grass is Map 16's own now; Backstab (first on Map 34) moved to the Codex line (FIELD4)
   slippery:      {icon:'⛸️', name:'Slippery', editor:'slippery', short:'Swings and triggers fail 1 in 2', text:TX('ui.fx-slippery')},
   glassStorm:    {icon:'💎', name:'Grit-storm', editor:'glassstorm', short:'Sandstorm, plus 1 glass a round', text:TX('ui.fx-glass-storm'), codex:TX('ui.fxx-glass-storm')},
@@ -24142,7 +24142,7 @@ function skirmishFieldChips(mapId, draft){
   if(eff.bossSurge) add('bossSurge', true, '💥', `Boss surge +${eff.bossSurge.atk}/+${eff.bossSurge.hp}`, 'The boss arrives stronger.'); else if(exp.bossSurge === false && auto.bossSurge) add('bossSurge', false, '💥', 'Boss surge (off)', '');
   if(eff.enemyOre) add('enemyOre', true, '⛏️', 'Enemy mining', `The enemy digs ${eff.enemyOre.stone || 0} Stone a round${eff.enemyOre.metal ? ` and ${eff.enemyOre.metal} Metal every ${eff.enemyOre.metalEvery || 1}` : ''}.`); else if(exp.enemyOre === false && auto.enemyOre) add('enemyOre', false, '⛏️', 'Enemy mining (off)', '');
   if(Number(eff.lumberEvery) > 0) add('lumberEvery', true, '🪵', `Lumber every ${eff.lumberEvery} rounds`, `Both sides gain 1 Lumber every ${eff.lumberEvery} rounds.`);
-  if(Number(eff.firstBlood) > 0) add('firstBlood', true, '🩸', `First Blood +${eff.firstBlood}`, `The first Quick unit to attack each round hits +${eff.firstBlood}.`);
+  if(Number(eff.firstBlood) > 0) add('firstBlood', true, '🩸', `First Blood +${eff.firstBlood}`, `The first Speed 2 unit to attack each round hits +${eff.firstBlood}.`);
   if(Number(eff.actions) > 1) add('actions', true, '⚡', `${eff.actions} actions a turn`, 'Actions per turn, in the battle box above.');
   // 2026-10-16: every other field effect in FIELD_EFFECTS (Swamp Fever, Freezing, Sandstorm, River Rapids and the field effects 2) gets its
   // chip from its first rules key, so an effect added here shows and can be switched off (the 2026-10-15 ones had no chip).
@@ -39235,7 +39235,7 @@ const FXL_SKILL_SETUPS = {
   shieldCall: {foeFx:{arrow:2}, note:'The dummies shoot arrows at your units.'},
   // 2026-10-14 (sixth pass). Fireball and Meteor go off when it arrives Ready, so the default (arrival) run shows them; these give
   // them a full row to land in. Banana needs a wound to eat; Bananarang a Flyer and a wound; Shield and Durian need blows.
-  fencing: {foeFx:{evasive:true, swift:true}, steps:['round', 'round'], note:'The dummies are Evasive and Quick, and never dodge it.'},
+  fencing: {foeFx:{evasive:true, swift:true}, steps:['round', 'round'], note:'The dummies are Evasive and Swift, and never dodge it.'},
   fireball: {foes:FXL_FOES3, note:'Three dummies side by side, so the blast is 3 wide.'},
   meteor: {foes:FXL_FOES3, steps:[{spawn:'subject'}, 'round', 'round'], note:'Three dummies side by side; two rounds, so the crater burns.'},
   banana: {status:{subject:{hp:9}}, steps:['round', 'round'], note:'The Specimen starts wounded, so it may eat; two rounds, so you see a throw too.'},
@@ -41140,7 +41140,7 @@ const FIELD_EFFECTS = [
   {id:'heatwave',  group:'field', icon:'🔥', name:'Scorching',      weird:2, cost:1, rules:{field:'heatwave'}, text:TX('ui.e11-scorching1')}, // ENG11 (K10): by day // 2026-10-23 (FX3): the real rule
   {id:'timber',    group:'lumber', icon:'🪵', name:'Timber Fair',   weird:1, cost:1, rules:{lumberEvery:3}, text:TX('ui.i2-lumber-every-n', {n: 3})},
   {id:'lumberrush',group:'lumber', icon:'🪓', name:'Lumber Rush',   weird:2, cost:1, rules:{lumberEvery:2}, text:TX('ui.i2-lumber-every-n', {n: 2})},
-  {id:'firstblood',group:'firstBlood', icon:'🩸', name:'First Blood', weird:2, cost:1, rules:{firstBlood:2}, text:'The first Quick unit to attack each round, on either side, hits +2.'},
+  {id:'firstblood',group:'firstBlood', icon:'🩸', name:'First Blood', weird:2, cost:1, rules:{firstBlood:2}, text:'The first Speed 2 unit to attack each round, on either side, hits +2.'},
   {id:'eruption',  group:'eruption', icon:'🔥', name:'Scorched Ground', weird:3, cost:1, rules:{eruption:1}, text:TX('ui.fx-scorched')}, // 2026-10-23 (FX3): the line of fire // 1 (was 2; 2026-10-22, package FX2: a hazard every round averages at most 1)
   // 2026-10-16 (user: "Tide-spout should be one-off. Without Tide, there won't be flood or ebb."): one fight's hazard, and it no longer brings the tide.
   {id:'tidespout', group:'tideSpout', icon:'⛲', name:'Tide-spout',  weird:2, cost:1, rules:{tideSpout:true}, text:TIDESPOUT_TEXT, editorOnly:true, oneOff:true}, // 2026-10-14
@@ -41261,7 +41261,7 @@ function arenaExtraRows(rs){
   if(r.phase === 'day') add('midsummer', '☀️', 'Midsummer', 'Day all match: Diurnal units have their bonus all fight, and night never falls.', 'Always day');
   if(r.phase === 'nightFirst') add('dusk', '🌆', 'Dusk Start', `The match starts at night; day comes after round ${Number(r.phaseLen) || 3}, then they alternate.`, 'Starts at night');
   if((r.phase === 'cycle' || r.phase === 'nightFirst') && Number(r.phaseLen) === 1) add('restless', '🌀', 'Restless Sky', 'Day and night flip every round.', 'Day and night flip each round');
-  if(Number(r.firstBlood) > 0) add('firstBlood', '🩸', 'First Blood', `The first Quick unit to attack each round, on either side, hits +${r.firstBlood}.`, `First Quick hit +${r.firstBlood}`);
+  if(Number(r.firstBlood) > 0) add('firstBlood', '🩸', 'First Blood', `The first Speed 2 unit to attack each round, on either side, hits +${r.firstBlood}.`, `First Speed 2 hit +${r.firstBlood}`);
   if(Number(r.actions) > 1) add('actions', '⚡', 'Double Time', `Each side plays ${r.actions} cards a turn.`, `${r.actions} cards a turn`);
   if(rs && rs.battleMode === 'gravity') add('collapse', '🧱', 'Collapse', 'When a card falls, the cards beside it slide toward the centre.', 'Cards slide to the centre');
   return out;
@@ -53826,7 +53826,7 @@ function logText(ev){
     // OWN draw (side 'A') still names the card; the enemy's stays generic.
     case 'draw': return {cls:'', text: ev.side==='A' ? `${sideLabel(ev.side)} drew ${nm(ev.defId)}.` : `${sideLabel(ev.side)} drew a card.`};
     case 'phase': return {cls:'', text: ev.phase==='night' ? '🌙 Night falls.' : ev.phase==='twilight' ? '🌆 Twilight: day and night creatures are both awake.' : '☀️ Day breaks.'};
-    case 'wind': return !ev.windy ? {cls:'', text:'🍂 The wind drops for a round.'} : {cls:'', text: `🌬️ Strong wind from side ${ev.from}: Tailwind for its Flyers (Quick).`}; // ENG16 (2026-11-02, WIND-2 a) // BIOME3 (2026-12-06): the Headwind does nothing, so the line drops it
+    case 'wind': return !ev.windy ? {cls:'', text:'🍂 The wind drops for a round.'} : {cls:'', text: `🌬️ Strong wind from side ${ev.from}: Tailwind for its Flyers (Speed 2).`}; // ENG16 (2026-11-02, WIND-2 a) // BIOME3 (2026-12-06): the Headwind does nothing, so the line drops it
     case 'dawn': return {cls:'', text:'🌅 Dawn: both sides draw a card.'};
     case 'remember': return {cls:'gold', text:`🕯️ ${sideLabel(ev.side)} spent ${ev.spent} Echo${ev.spent===1?'':'es'}: ${nm(ev.defId)} returns from the Removal Zone, +${ev.spent}/+${ev.spent}.`};
     case 'cage': return {cls:'', text:`⛓️ ${nm(ev.leaderDefId)} is caged on ${ev.side==='A' ? 'your' : 'the enemy'} board (${ev.hp} HP).`};
@@ -53973,7 +53973,7 @@ function logText(ev){
         phaseGrow: (()=>{ const ph = ev.phase, hid = ph === 'night' ? skillHiddenNow('nocturnal') : ph === 'twilight' ? (skillHiddenNow('crepuscular') || skillHiddenNow('nocturnal') || skillHiddenNow('diurnal')) : skillHiddenNow('diurnal'), st = `+${ev.amount||0}⚔${ev.hp ? ' +' + ev.hp + '❤' : ''}`;
           return hid ? `grows stronger (${st}) ❔` : `grows stronger ${ph === 'night' ? 'in the night' : ph === 'twilight' ? 'in the twilight' : 'in the sun'} (${st}) ${ph === 'night' ? '🌙' : ph === 'twilight' ? '🌆' : '☀️'}`; })(),
         phaseFade: `loses that extra strength again`,
-        tailwind: ev.quick ? `caught the Tailwind: Quick this round 🪁` : `caught the Tailwind for an extra turn 🪁`, // EN2 (2026-10-23, 17:34 #15): a wind's Tailwind is Quick, not an extra turn (the spell still gives one)
+        tailwind: ev.quick ? `caught the Tailwind: Speed 2 this round 🪁` : `caught the Tailwind for an extra turn 🪁`, // EN2 (2026-10-23, 17:34 #15): a wind's Tailwind is Quick, not an extra turn (the spell still gives one)
         coffee: ev.twice ? TX('ui.e11-log-coffee') : `downed a coffee (Wait −${ev.amount}) ☕`,
         chilli: `ate a chilli: +${ev.amount}⚔, and its attacks burn now 🌶️🔥`, // Chilli (2026-10-15)
         chilliBurn: `is very hot from its chilli: ${dnLogNum(ev.amount, ev)} damage 🌶️`,
@@ -56067,8 +56067,8 @@ function keywordCuesForHit(ev, attEl, targetEl){
   const attDef = defs[ev.attDefId] || {};
   const targetDef = ev.targetDefId ? (defs[ev.targetDefId]||{}) : null;
   const ae = attDef.effects||{}, te = (targetDef&&targetDef.effects)||{};
-  if(ae.quick && attEl){ SoundKit.quick(); floatText(attEl, '⚡ Quick!', 'quick'); }
-  if(ae.swift && attEl){ (SoundKit.swiftZip || SoundKit.quick)(); floatText(attEl, '💨 Quick!', 'quick'); } /* 2026-11-27 (VFX1): its own cue; the streaks are FX.V.swiftDash. RULES2 (2026-12-15): reads Quick */
+  if(ae.quick && attEl){ SoundKit.quick(); floatText(attEl, '⚡ Speed 2!', 'quick'); }
+  if(ae.swift && attEl){ (SoundKit.swiftZip || SoundKit.quick)(); floatText(attEl, '💨 Swift!', 'quick'); } /* 2026-11-27 (VFX1): its own cue (was Quick's); the streaks are FX.V.swiftDash */
   if(ae.rage && attEl && attEl.classList.contains('raging')) SoundKit.growl();
   if(ev.type==='hitHQ' && ae.stealth && targetEl){ SoundKit.stealthTone(); floatText(targetEl, '👻 Stealth!', 'debuff'); }
   // (Shell's own cue now comes with its shellUp event, 2026-10-12.)
@@ -60084,7 +60084,7 @@ function renderVfxForEvent(ev){
     else if(ev.kind==='shellUp'){ if(rc){ rc.shellUntil = 1; rc.shellArmor = ev.amount; if(!ev.armorOnly) rc.tempHp = ev.amount; /* FIX9 (2026-11-05): Shell is Armor only now */ } try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} /* ENG19 (2026-11-02, #14): its 💠 number shows at once */ try{ if(!ui27Away()) SoundKit.shellUp(); }catch(e){} /* the sfx stays the existing shellUp cue (UI31, 2026-11-07, owner 10:25 #3; none in docs/sfx-cue-sheet.md fits better) */ ui31ShellPop(el); if(el){ el.classList.remove('shell-sweep'); void el.offsetWidth; el.classList.add('shell-sweep'); setTimeout(()=> el.classList.remove('shell-sweep'), 900); setTimeout(()=> floatText(el, '🐢 Shell!', 'heal slow'), 450); } }
     else if(ev.kind==='shellDown'){ if(rc){ rc.shellUntil = null; rc.shellArmor = 0; rc.tempHp = 0; } try{ updateCardStatusDisplay(ev.targetUid); }catch(e){} /* ENG19 (#14) */ }
     else if(ev.kind==='swimmer'){ try{ SoundKit.splash ? SoundKit.splash() : SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, '🏊 Quick!', 'quick'); }
-    else if(ev.kind==='tailwind'){ try{ SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, ev.heavy ? '🪁 ' + TX('ui.eng20-float-heavy-tail') : ev.quick ? '🪁 Tailwind: Quick!' : '🪁 Tailwind!', 'quick'); }
+    else if(ev.kind==='tailwind'){ try{ SoundKit.swipeTone(); }catch(e){} if(el) floatText(el, ev.heavy ? '🪁 ' + TX('ui.eng20-float-heavy-tail') : ev.quick ? '🪁 Tailwind: Speed 2!' : '🪁 Tailwind!', 'quick'); }
     else if(ev.kind==='bludgeon'){ const t = boardCardEl(ev.targetUid); if(t) shakeEl(t); if(t) floatText(t, '🔨 ' + [ev.atkLost ? '−1⚔' : '', ev.broke ? w2BrokeName(ev.broke) + ' broken' : ''].filter(Boolean).join(' · '), 'debuff'); if(ev.atkLost && rc && rc.atk != null){ rc.atk = Math.max(0, rc.atk - ev.atkLost); try{ updateCardAtkDisplay(ev.targetUid); }catch(e){} } } // 2026-10-16: -1 Attack, and any skill
     else if(ev.kind==='shed'){ try{ SoundKit.shedTone(); }catch(e){} if(el) floatText(el, ev.molt ? `🦀 +${ev.amount||1}/+${ev.amount||1} · ⏪ +1 Wait` : '🐍 +1/+1', 'heal'); if(ev.molt && rc){ rc.wait = (rc.wait||0) + 1; try{ updateCardWaitDisplay(ev.targetUid, rc.wait); }catch(e){} } } // Molting (2026-10-16): +N/+N and +1 Wait
     else if(ev.kind==='rocket'){ if(el) floatText(el, '🚀 Rocket!', 'quick'); }
@@ -63598,9 +63598,9 @@ const WILDPATH_TREES = [
     {id:'r7', x:150, y:40, icon:'👑', name:'Heart of the Wood', desc:TX('ui.eng9-perk-heartwood') /* ENG9 (2026-10-26, EN8-3) */, req:['r6', 'r4'], capstone:true},
     {id:'r8', x:255, y:225, icon:'⭐', card:'thistle-baron', req:['r3'], get name(){ return c18SpMarkName(this); }, get desc(){ return c18SpMarkDesc(this); }}, // CONTENT18 (2026-11-08): a Starpath-only card
   ]},
-  {id:'thorn', name:'The Thorn', icon:'🌹', tint:'#f07a6a', blurb:'Attack, Quick, finishing blows.', nodes:[
+  {id:'thorn', name:'The Thorn', icon:'🌹', tint:'#f07a6a', blurb:'Attack, Speed, finishing blows.', nodes:[
     {id:'t1', x:150, y:395, icon:'⚔', name:'Sharpened Briars', desc:'+1 Attack to units with 3 or less.', ranks:2},
-    {id:'t2', x:200, y:315, icon:'👢', name:'Light Feet', desc:'First Quick unit ignores its Wait.', req:['t1']},
+    {id:'t2', x:200, y:315, icon:'👢', name:'Light Feet', desc:'First Speed 2 unit ignores its Wait.', req:['t1']},
     {id:'t3', x:95, y:300, icon:'🩸', name:'Thornbite', desc:'Bleed hits add +1 Bleed.', req:['t1']},
     {id:'t4', x:215, y:220, icon:'💥', name:'Weak Spots', desc:'+1 damage to units under half Health.', req:['t2'], ranks:2},
     {id:'t5', x:110, y:205, icon:'🏹', name:'Fletcher’s Eye', desc:'Arrows: +1 damage.', req:['t3']},
