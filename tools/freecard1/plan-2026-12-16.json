@@ -1,0 +1,1766 @@
+{
+ "package": "FREECARD1 (2026-12-16)",
+ "about": "tools/freecard1/twins_2026_12_16.js",
+ "fights": 10,
+ "games": 200,
+ "benchGames": 400,
+ "bench": {
+  "kind": "global",
+  "seed": "freecard1",
+  "k": 6,
+  "level": 1,
+  "bramble": 15
+ },
+ "cards": [
+  {
+   "id": "bee-drone",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 4,
+   "rarity": "uncommon",
+   "twin": {
+    "cost": 1,
+    "attack": 1,
+    "health": 6,
+    "use0": 1.069,
+    "use": 1.034,
+    "x1": 15.06,
+    "N": 14.09,
+    "x1Twin": 17.82,
+    "NTwin": 17.24
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "1-1",
+     "map": "mf",
+     "key": "1-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "4-3",
+     "map": "mp",
+     "key": "2-A-3",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "6-6",
+     "map": "mw",
+     "key": "5-6",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "9-3",
+     "map": "m4",
+     "key": "8-3",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "11-5",
+     "map": "mtg",
+     "key": "25-5",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "13-7",
+     "map": "mk",
+     "key": "9-7",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "16-2",
+     "map": "ml",
+     "key": "15-2",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "18-5",
+     "map": "my",
+     "key": "14-A-5",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "T-3",
+     "map": "mtut",
+     "key": "T-2",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "6-A-4",
+     "map": "ms",
+     "key": "5-A-4",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "river-carp",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "rarity": "starter",
+   "twin": {
+    "cost": 1,
+    "attack": 2,
+    "health": 11,
+    "use0": 0.857,
+    "use": 0.866,
+    "x1": 14,
+    "N": 16.33,
+    "x1Twin": 17,
+    "NTwin": 19.64
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "11-1",
+     "map": "mtg",
+     "key": "25-1",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "11-7",
+     "map": "mtg",
+     "key": "25-7",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "12-6",
+     "map": "mr",
+     "key": "13-6",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "13-5",
+     "map": "mk",
+     "key": "9-5",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "14-4",
+     "map": "m2",
+     "key": "4-4",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "15-4",
+     "map": "m7",
+     "key": "10-4",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "19-1",
+     "map": "md",
+     "key": "18-1",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "20-1",
+     "map": "mpd",
+     "key": "18-A-1",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "20-7",
+     "map": "mpd",
+     "key": "18-A-7",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "6-A-4",
+     "map": "ms",
+     "key": "5-A-4",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "6-A-1",
+     "map": "ms",
+     "key": "5-A-1",
+     "copies": 3
+    }
+   ]
+  },
+  {
+   "id": "bog-leech",
+   "cost": 0,
+   "wait": 0,
+   "attack": 2,
+   "health": 8,
+   "rarity": "uncommon",
+   "twin": {
+    "cost": 1,
+    "attack": 2,
+    "health": 11,
+    "use0": 0.8,
+    "use": 0.826,
+    "x1": 12.39,
+    "N": 15.49,
+    "x1Twin": 15.39,
+    "NTwin": 18.64
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "7-1",
+     "map": "m8",
+     "key": "6-1",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "7-6",
+     "map": "m8",
+     "key": "6-6",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "8-3",
+     "map": "mu",
+     "key": "7-3",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "10-3",
+     "map": "mh",
+     "key": "12-3",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "11-1",
+     "map": "mtg",
+     "key": "25-1",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "11-6",
+     "map": "mtg",
+     "key": "25-6",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "12-4",
+     "map": "mr",
+     "key": "13-4",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "3-A-1",
+     "map": "mg",
+     "key": "2-B-1",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "3-A-6",
+     "map": "mg",
+     "key": "mg-c2",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "8-A-5",
+     "map": "mz",
+     "key": "7-A-5",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "6-1",
+     "map": "mw",
+     "key": "5-1",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "6-7",
+     "map": "mw",
+     "key": "5-7",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "6-A-2",
+     "map": "ms",
+     "key": "5-A-2",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "6-A-3",
+     "map": "ms",
+     "key": "5-A-3",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "6-A-4",
+     "map": "ms",
+     "key": "5-A-4",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "hedgehog-scout",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 5,
+   "rarity": "common",
+   "twin": {
+    "cost": 1,
+    "attack": 1,
+    "health": 8,
+    "use0": 0.813,
+    "use": 0.84,
+    "x1": 10.7,
+    "N": 13.16,
+    "x1Twin": 13.7,
+    "NTwin": 16.31
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "6-1",
+     "map": "mw",
+     "key": "5-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "6-5",
+     "map": "mw",
+     "key": "5-5",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "7-2",
+     "map": "m8",
+     "key": "6-2",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "7-5",
+     "map": "m8",
+     "key": "6-5",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "14-1",
+     "map": "m2",
+     "key": "4-1",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "14-5",
+     "map": "m2",
+     "key": "4-5",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "17-3",
+     "map": "m5",
+     "key": "14-3",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "17-6",
+     "map": "m5",
+     "key": "14-6",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "18-2",
+     "map": "my",
+     "key": "14-A-2",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "T-5",
+     "map": "mtut",
+     "key": "T-4",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "1-5",
+     "map": "mf",
+     "key": "1-5",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "soldier-ant",
+   "cost": 0,
+   "wait": 1,
+   "attack": 3,
+   "health": 7,
+   "rarity": "common",
+   "twin": {
+    "cost": 1,
+    "attack": 4,
+    "health": 7,
+    "use0": 0.911,
+    "use": 0.911,
+    "x1": 16,
+    "N": 17.56,
+    "x1Twin": 19,
+    "NTwin": 20.86
+   },
+   "road": [
+    {
+     "side": "cpu",
+     "code": "1-1",
+     "map": "mf",
+     "key": "1-1",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "1-2",
+     "map": "mf",
+     "key": "1-2",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "1-3",
+     "map": "mf",
+     "key": "1-3",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "1-4",
+     "map": "mf",
+     "key": "1-4",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "1-5",
+     "map": "mf",
+     "key": "1-5",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "mosquito-cloud",
+   "cost": 0,
+   "wait": 0,
+   "attack": 1,
+   "health": 5,
+   "rarity": "common",
+   "twin": {
+    "cost": 1,
+    "attack": 1,
+    "health": 7,
+    "use0": 0.957,
+    "use": 0.942,
+    "x1": 13.93,
+    "N": 14.56,
+    "x1Twin": 16.69,
+    "NTwin": 17.71
+   },
+   "road": [
+    {
+     "side": "cpu",
+     "code": "7-2",
+     "map": "m8",
+     "key": "6-2",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "7-4",
+     "map": "m8",
+     "key": "6-4",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "7-5",
+     "map": "m8",
+     "key": "6-5",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "7-6",
+     "map": "m8",
+     "key": "6-6",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "7-7",
+     "map": "m8",
+     "key": "6-7",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "18-1",
+     "map": "my",
+     "key": "14-A-1",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "18-2",
+     "map": "my",
+     "key": "14-A-2",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "18-3",
+     "map": "my",
+     "key": "14-A-3",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "18-4",
+     "map": "my",
+     "key": "14-A-4",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "mudpuppy",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 10,
+   "rarity": "common",
+   "twin": {
+    "cost": 1,
+    "attack": 2,
+    "health": 13,
+    "use0": 0.938,
+    "use": 0.94,
+    "x1": 17,
+    "N": 18.12,
+    "x1Twin": 20,
+    "NTwin": 21.27
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "7-1",
+     "map": "m8",
+     "key": "6-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "7-3",
+     "map": "m8",
+     "key": "6-3",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "7-6",
+     "map": "m8",
+     "key": "6-6",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "7-8",
+     "map": "m8",
+     "key": "6-8",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "9-3",
+     "map": "m4",
+     "key": "8-3",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "9-5",
+     "map": "m4",
+     "key": "8-5",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "9-8",
+     "map": "m4",
+     "key": "8-8",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "13-2",
+     "map": "mk",
+     "key": "9-2",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "13-5",
+     "map": "mk",
+     "key": "9-5",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "13-7",
+     "map": "mk",
+     "key": "9-7",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "6-6",
+     "map": "mw",
+     "key": "5-6",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "sleepless-shrew",
+   "cost": 0,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "rarity": "common",
+   "twin": {
+    "cost": 1,
+    "attack": 2,
+    "health": 11,
+    "use0": 0.986,
+    "use": 0.981,
+    "x1": 18.33,
+    "N": 18.59,
+    "x1Twin": 21.33,
+    "NTwin": 21.74
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "10-1",
+     "map": "mh",
+     "key": "12-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "10-4",
+     "map": "mh",
+     "key": "12-4",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "10-7",
+     "map": "mh",
+     "key": "12-7",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "11-3",
+     "map": "mtg",
+     "key": "25-3",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "11-6",
+     "map": "mtg",
+     "key": "25-6",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "12-1",
+     "map": "mr",
+     "key": "13-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "12-4",
+     "map": "mr",
+     "key": "13-4",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "12-7",
+     "map": "mr",
+     "key": "13-7",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "8-A-2",
+     "map": "mz",
+     "key": "7-A-2",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "8-A-5",
+     "map": "mz",
+     "key": "7-A-5",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "8-5",
+     "map": "mu",
+     "key": "7-5",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "8-A-2",
+     "map": "mz",
+     "key": "7-A-2",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "8-A-4",
+     "map": "mz",
+     "key": "7-A-4",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "duck-paddler",
+   "cost": 0,
+   "wait": 1,
+   "attack": 1,
+   "health": 6,
+   "rarity": "starter",
+   "twin": {
+    "cost": 1,
+    "attack": 1,
+    "health": 8,
+    "use0": 0.67,
+    "use": 0.664,
+    "x1": 10.42,
+    "N": 15.55,
+    "x1Twin": 12.42,
+    "NTwin": 18.7
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "0-1",
+     "map": "m1",
+     "key": "0-1",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "14-1",
+     "map": "m2",
+     "key": "4-1",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "14-5",
+     "map": "m2",
+     "key": "4-5",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "15-3",
+     "map": "m7",
+     "key": "10-3",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "15-7",
+     "map": "m7",
+     "key": "10-7",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "17-2",
+     "map": "m5",
+     "key": "14-2",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "17-6",
+     "map": "m5",
+     "key": "14-6",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "18-2",
+     "map": "my",
+     "key": "14-A-2",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "T-5",
+     "map": "mtut",
+     "key": "T-4",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "6-A-4",
+     "map": "ms",
+     "key": "5-A-4",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "0-3",
+     "map": "m1",
+     "key": "0-3",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "3-2",
+     "map": "mb",
+     "key": "2-2",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "4-1",
+     "map": "mp",
+     "key": "2-A-1",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "4-2",
+     "map": "mp",
+     "key": "2-A-2",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "14-2",
+     "map": "m2",
+     "key": "4-2",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "14-5",
+     "map": "m2",
+     "key": "4-5",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "14-6",
+     "map": "m2",
+     "key": "m2-c1",
+     "copies": 1
+    }
+   ]
+  },
+  {
+   "id": "wolf-spider-mother",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 8,
+   "rarity": "rare",
+   "twin": {
+    "cost": 0,
+    "attack": 1,
+    "health": 7,
+    "use0": 1.065,
+    "use": 1.034,
+    "x1": 25.64,
+    "N": 24.07,
+    "x1Twin": 21.64,
+    "NTwin": 20.92
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "10-1",
+     "map": "mh",
+     "key": "12-1",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "11-3",
+     "map": "mtg",
+     "key": "25-3",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "12-5",
+     "map": "mr",
+     "key": "13-5",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "13-6",
+     "map": "mk",
+     "key": "9-6",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "15-2",
+     "map": "m7",
+     "key": "10-2",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "16-1",
+     "map": "ml",
+     "key": "15-1",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "17-3",
+     "map": "m5",
+     "key": "14-3",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "18-4",
+     "map": "my",
+     "key": "14-A-4",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "T-5",
+     "map": "mtut",
+     "key": "T-4",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "6-A-4",
+     "map": "ms",
+     "key": "5-A-4",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "8-6",
+     "map": "mu",
+     "key": "7-6",
+     "copies": 3
+    }
+   ]
+  },
+  {
+   "id": "tunnel-ant",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 8,
+   "rarity": "rare",
+   "twin": {
+    "cost": 0,
+    "attack": 2,
+    "health": 8,
+    "use0": 0.97,
+    "use": 0.974,
+    "x1": 21.55,
+    "N": 22.21,
+    "x1Twin": 18.55,
+    "NTwin": 19.05
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "1-1",
+     "map": "mf",
+     "key": "1-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "2-1",
+     "map": "mq",
+     "key": "1-A-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "3-1",
+     "map": "mb",
+     "key": "2-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "4-1",
+     "map": "mp",
+     "key": "2-A-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "4-6",
+     "map": "mp",
+     "key": "2-A-6",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "5-3",
+     "map": "mc",
+     "key": "3-3",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "11-1",
+     "map": "mtg",
+     "key": "25-1",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "11-6",
+     "map": "mtg",
+     "key": "25-6",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "12-4",
+     "map": "mr",
+     "key": "13-4",
+     "copies": 3
+    },
+    {
+     "side": "ref",
+     "code": "T-3",
+     "map": "mtut",
+     "key": "T-2",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "opossum-faker",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 11,
+   "rarity": "common",
+   "twin": {
+    "cost": 0,
+    "attack": 2,
+    "health": 8,
+    "use0": 0.916,
+    "use": 0.91,
+    "x1": 18.42,
+    "N": 20.1,
+    "x1Twin": 15.42,
+    "NTwin": 16.95
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "8-1",
+     "map": "mu",
+     "key": "7-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "8-2",
+     "map": "mu",
+     "key": "7-2",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "8-4",
+     "map": "mu",
+     "key": "7-4",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "8-5",
+     "map": "mu",
+     "key": "7-5",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "8-6",
+     "map": "mu",
+     "key": "7-6",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "3-A-1",
+     "map": "mg",
+     "key": "2-B-1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "3-A-2",
+     "map": "mg",
+     "key": "2-B-2",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "3-A-3",
+     "map": "mg",
+     "key": "2-B-3",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "3-A-5",
+     "map": "mg",
+     "key": "mg-c1",
+     "copies": 4
+    },
+    {
+     "side": "ref",
+     "code": "3-A-6",
+     "map": "mg",
+     "key": "mg-c2",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "1-5",
+     "map": "mf",
+     "key": "1-5",
+     "copies": 3
+    }
+   ]
+  },
+  {
+   "id": "gallery-orb-weaver",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 11,
+   "rarity": "uncommon",
+   "twin": {
+    "cost": 0,
+    "attack": 2,
+    "health": 8,
+    "use0": 0.936,
+    "use": 0.933,
+    "x1": 21.21,
+    "N": 22.67,
+    "x1Twin": 18.21,
+    "NTwin": 19.52
+   },
+   "road": [
+    {
+     "side": "cpu",
+     "code": "9-1",
+     "map": "m4",
+     "key": "8-1",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "9-2",
+     "map": "m4",
+     "key": "8-2",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "9-3",
+     "map": "m4",
+     "key": "8-3",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "9-6",
+     "map": "m4",
+     "key": "8-6",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "9-7",
+     "map": "m4",
+     "key": "8-7",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "9-8",
+     "map": "m4",
+     "key": "8-8",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "10-1",
+     "map": "mh",
+     "key": "12-1",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "10-6",
+     "map": "mh",
+     "key": "12-6",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "19-3",
+     "map": "md",
+     "key": "18-3",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "8-A-3",
+     "map": "mz",
+     "key": "7-A-3",
+     "copies": 2
+    }
+   ]
+  },
+  {
+   "id": "dune-jackal",
+   "cost": 1,
+   "wait": 0,
+   "attack": 2,
+   "health": 5,
+   "rarity": "common",
+   "twin": {
+    "cost": 0,
+    "attack": 2,
+    "health": 3,
+    "use0": 0.917,
+    "use": 0.944,
+    "x1": 17.53,
+    "N": 19.11,
+    "x1Twin": 15.07,
+    "NTwin": 15.96
+   },
+   "road": [
+    {
+     "side": "cpu",
+     "code": "19-1",
+     "map": "md",
+     "key": "18-1",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "19-5",
+     "map": "md",
+     "key": "18-5",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "19-6",
+     "map": "md",
+     "key": "18-6",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "19-7",
+     "map": "md",
+     "key": "18-7",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "20-3",
+     "map": "mpd",
+     "key": "18-A-3",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "20-4",
+     "map": "mpd",
+     "key": "18-A-4",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "20-5",
+     "map": "mpd",
+     "key": "18-A-5",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "20-8",
+     "map": "mpd",
+     "key": "18-A-8",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "20-9",
+     "map": "mpd",
+     "key": "18-A-9",
+     "copies": 2
+    }
+   ]
+  },
+  {
+   "id": "hawthorn-shieldbug",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "rarity": "common",
+   "twin": {
+    "cost": 0,
+    "attack": 2,
+    "health": 9,
+    "use0": 0.946,
+    "use": 0.944,
+    "x1": 20.33,
+    "N": 21.5,
+    "x1Twin": 17.33,
+    "NTwin": 18.35
+   },
+   "road": [
+    {
+     "side": "cpu",
+     "code": "8-2",
+     "map": "mu",
+     "key": "7-2",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "8-3",
+     "map": "mu",
+     "key": "7-3",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "8-6",
+     "map": "mu",
+     "key": "7-6",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "9-4",
+     "map": "m4",
+     "key": "8-4",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "9-7",
+     "map": "m4",
+     "key": "8-7",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "9-8",
+     "map": "m4",
+     "key": "8-8",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "8-A-1",
+     "map": "mz",
+     "key": "7-A-1",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "8-A-2",
+     "map": "mz",
+     "key": "7-A-2",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "8-A-3",
+     "map": "mz",
+     "key": "7-A-3",
+     "copies": 3
+    }
+   ]
+  },
+  {
+   "id": "planarian-splitter",
+   "cost": 1,
+   "wait": 1,
+   "attack": 3,
+   "health": 9,
+   "rarity": "uncommon",
+   "twin": {
+    "cost": 0,
+    "attack": 2,
+    "health": 9,
+    "use0": 0.913,
+    "use": 0.906,
+    "x1": 19.42,
+    "N": 21.27,
+    "x1Twin": 16.42,
+    "NTwin": 18.12
+   },
+   "road": [
+    {
+     "side": "cpu",
+     "code": "6-1",
+     "map": "mw",
+     "key": "5-1",
+     "copies": 3
+    },
+    {
+     "side": "cpu",
+     "code": "6-2",
+     "map": "mw",
+     "key": "5-2",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "6-6",
+     "map": "mw",
+     "key": "5-6",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "6-7",
+     "map": "mw",
+     "key": "5-7",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "8-3",
+     "map": "mu",
+     "key": "7-3",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "8-5",
+     "map": "mu",
+     "key": "7-5",
+     "copies": 4
+    },
+    {
+     "side": "cpu",
+     "code": "8-6",
+     "map": "mu",
+     "key": "7-6",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "14-3",
+     "map": "m2",
+     "key": "4-3",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "14-6",
+     "map": "m2",
+     "key": "m2-c1",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "8-A-1",
+     "map": "mz",
+     "key": "7-A-1",
+     "copies": 4
+    }
+   ]
+  },
+  {
+   "id": "monarch-wingblade",
+   "cost": 1,
+   "wait": 1,
+   "attack": 2,
+   "health": 10,
+   "rarity": "rare",
+   "twin": {
+    "cost": 0,
+    "attack": 2,
+    "health": 7,
+    "use0": 0.992,
+    "use": 0.946,
+    "x1": 24.8,
+    "N": 25.01,
+    "x1Twin": 20.66,
+    "NTwin": 21.85
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "17-1",
+     "map": "m5",
+     "key": "14-1",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "17-4",
+     "map": "m5",
+     "key": "14-4",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "17-7",
+     "map": "m5",
+     "key": "14-7",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "18-3",
+     "map": "my",
+     "key": "14-A-3",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "19-1",
+     "map": "md",
+     "key": "18-1",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "19-4",
+     "map": "md",
+     "key": "18-4",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "19-7",
+     "map": "md",
+     "key": "18-7",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "20-4",
+     "map": "mpd",
+     "key": "18-A-4",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "20-7",
+     "map": "mpd",
+     "key": "18-A-7",
+     "copies": 1
+    },
+    {
+     "side": "ref",
+     "code": "T-5",
+     "map": "mtut",
+     "key": "T-4",
+     "copies": 1
+    },
+    {
+     "side": "cpu",
+     "code": "12-3",
+     "map": "mr",
+     "key": "13-3",
+     "copies": 3
+    }
+   ]
+  },
+  {
+   "id": "savanna-cheetah",
+   "cost": 1,
+   "wait": 0,
+   "attack": 3,
+   "health": 8,
+   "rarity": "veryrare",
+   "twin": {
+    "cost": 0,
+    "attack": 3,
+    "health": 6,
+    "use0": 0.888,
+    "use": 0.904,
+    "x1": 20.91,
+    "N": 23.55,
+    "x1Twin": 18.45,
+    "NTwin": 20.4
+   },
+   "road": [
+    {
+     "side": "ref",
+     "code": "19-1",
+     "map": "md",
+     "key": "18-1",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "19-3",
+     "map": "md",
+     "key": "18-3",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "19-4",
+     "map": "md",
+     "key": "18-4",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "19-6",
+     "map": "md",
+     "key": "18-6",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "20-1",
+     "map": "mpd",
+     "key": "18-A-1",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "20-2",
+     "map": "mpd",
+     "key": "18-A-2",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "20-4",
+     "map": "mpd",
+     "key": "18-A-4",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "20-6",
+     "map": "mpd",
+     "key": "18-A-6",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "20-7",
+     "map": "mpd",
+     "key": "18-A-7",
+     "copies": 2
+    },
+    {
+     "side": "ref",
+     "code": "20-9",
+     "map": "mpd",
+     "key": "18-A-9",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "17-5",
+     "map": "m5",
+     "key": "14-5",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "17-7",
+     "map": "m5",
+     "key": "14-7",
+     "copies": 2
+    },
+    {
+     "side": "cpu",
+     "code": "17-8",
+     "map": "m5",
+     "key": "14-8",
+     "copies": 2
+    }
+   ]
+  }
+ ]
+}
