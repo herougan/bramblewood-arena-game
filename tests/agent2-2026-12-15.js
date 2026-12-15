@@ -37,7 +37,7 @@ try {
   ok(q('review', 'PKGA', 'MAYBE').status !== 0, 'an unknown verdict is refused');
 
   // ---- 2. resume.py ----
-  const r = (...a)=> run('python3', [path.join(ROOT, 'tools/agent/resume.py'), ...a], {env: qenv});
+  const r = (...a)=> run('python3', [path.join(ROOT, 'tools/agent/resume.py'), ...(a.includes('--grace') ? [] : ['--grace', '0']), ...a], {env: qenv});
   let o = r();
   ok(o.status === 0 && /running\s+PKGA/.test(o.stdout) && /nothing to resume/.test(o.stdout), 'a fresh log is running, nothing to resume');
   old(path.join(WT, 'log.md'), 20);
@@ -45,11 +45,13 @@ try {
   ok(/STALE\s+PKGA \(log 20 min old/.test(o.stdout) && /SendMessage to: agent-123/.test(o.stdout), 'a log unchanged for 20 min and no process: stale, with the agent id');
   ok(/Resume package PKGA in .*wt-a on branch pkg-a: read your log log\.md first \(last line: "- Next: step 2"\), then your brief \/briefs\/a\.md/.test(o.stdout), 'the resume text names the log, its last line and the brief');
   const h = holder(WT);
-  ok(/running\s+PKGA.*1 process/.test(r().stdout), 'a process working in the worktree keeps it running');
+  ok(/STALE\s+PKGA.*1 process\(es\) still running/.test(r().stdout) && /still running in your worktree \(do not restart/i.test(r().stdout), 'AGENT2-S2: a stale row lists the processes alive in its worktree in the resume text');
+  ok(/running\s+PKGA.*grace|running\s+PKGA/.test(r('--grace', '20').stdout) && !/STALE/.test(r('--grace', '20').stdout), 'AGENT2-S2: started just now = inside the 20-minute grace, not STALE');
   h.kill('SIGKILL');
   ok(/STALE/.test(r('--minutes', '30').stdout) === false, '--minutes 30: a 20-minute-old log is not stale');
   q('add', 'PKGB', '--branch', 'pkg-b', '--worktree', WT2, '--log', 'nolog.md'); q('start', 'PKGB');
   o = r();
+  ok(r('--grace', '20').status === 0 && !/NO LOG/.test(r('--grace', '20').stdout), 'AGENT2-S2: no log yet inside the grace is not NO LOG');
   ok(o.status === 1 && /NO LOG\s+PKGB/.test(o.stdout) && /no agent id recorded/.test(o.stdout), 'a running row without a log: exit 1, NO LOG, and no agent id said');
   q('done', 'PKGB', '--status', 'stopped');
   ok(r().status === 0 && !/PKGB/.test(q('status').stdout) && /PKGB\s+stopped/.test(q('status', '--all').stdout), 'done --status stopped leaves the open list');
