@@ -40,3 +40,4 @@ Brief: /home/claude/briefs/cpulumber1.md. Worktree /home/claude/wt-cpu, branch c
 - Engine checks set (scenarios|card-matrix|two-player|async-raid|raid|keywords): 1 passed (card-matrix: 0 failures, 0 golden diffs, 61 stalemates as at base), 22 cached. Full unit tier started (/home/claude/cpulumber1/tests-full.out).
 - 06:00 After batch done (real engine, 2,200 a row): ref:20 none 43.6, thistle 76.1, sunspire 76.7 (identical), green 44.5, red 44.2, white 43.0, black 42.7, blue 43.2, fathom 45.5, goliath 43.9 (down ~9%, r6; 0 held turns). decks1-base none 63.6, thistle 83.0 (identical), green 63.2, black 63.3, blue 63.6, fathom 65.5.
 - Decision CPULUMBER1-1 (DONE) added; project-state CPU line; CHANGELOG entry. New test 12/12. Full unit tier running.
+- 06:25 Full unit tier still running (started 05:31, shared machine).
