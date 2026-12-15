@@ -56,6 +56,34 @@
    "updated": "2026-12-15T21:03:00",
    "last_log_line": "skspread2 322/322. Smoke below. No GitHub road (no deck changed). DONE.",
    "review": "SHIP"
+  },
+  {
+   "id": "LAG2",
+   "kind": "perf",
+   "branch": "batch-1023e",
+   "worktree": "/home/claude/bramblewood-arena-game",
+   "agent": "a7dd68785f68f7eb7",
+   "brief": "/home/claude/briefs/lag2.md",
+   "log": "/home/claude/bramblewood-arena-game/docs/design/lag2-log-2026-12-15.md",
+   "status": "running",
+   "started": "2026-12-15T22:12:24",
+   "updated": "2026-12-15T22:12:24",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "BALROAD6",
+   "kind": "balance",
+   "branch": "balroad6",
+   "worktree": "/home/claude/b1214",
+   "agent": "adfc2be53aa65b9c6",
+   "brief": "/home/claude/briefs/balroad6.md",
+   "log": "/home/claude/b1214/docs/design/balroad6-log-2026-12-15.md",
+   "status": "running",
+   "started": "2026-12-15T22:12:24",
+   "updated": "2026-12-15T22:12:24",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
