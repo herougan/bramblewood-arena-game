@@ -42,3 +42,4 @@ Brief: /home/claude/briefs/cpulumber1.md. Worktree /home/claude/wt-cpu, branch c
 - Decision CPULUMBER1-1 (DONE) added; project-state CPU line; CHANGELOG entry. New test 12/12. Full unit tier running.
 - 06:25 Full unit tier still running (started 05:31, shared machine).
 - 06:58 Full unit tier still running (now on browser tests under the ui lock); base list for comparison: CI run 49611874859, 70 failing tests (/home/claude/cpulumber1/base-ci-failures.txt).
+- 07:32 The local full unit tier was killed at its time limit (no results). Per the coordinator: full suite on GitHub (tests.yml), compared with base CI run 49611874859; locally only smoke and the affected tests.
