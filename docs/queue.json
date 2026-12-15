@@ -84,6 +84,34 @@
    "updated": "2026-12-15T23:56:40",
    "last_log_line": "CHANGELOG. DONE.",
    "review": "SHIP"
+  },
+  {
+   "id": "BALROAD7",
+   "kind": "balance",
+   "branch": "balroad7",
+   "worktree": "/home/claude/b1214",
+   "agent": "ac0249721abcc7452",
+   "brief": "/home/claude/briefs/balroad7.md",
+   "log": "/home/claude/b1214/docs/design/balroad7-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T00:14:51",
+   "updated": "2026-12-16T00:14:51",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "TESTDEBT2",
+   "kind": "tests",
+   "branch": "batch-1023e",
+   "worktree": "/home/claude/bramblewood-arena-game",
+   "agent": "a665f0e6aad037669",
+   "brief": "/home/claude/briefs/testdebt2.md",
+   "log": "/home/claude/bramblewood-arena-game/docs/design/testdebt2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T00:14:51",
+   "updated": "2026-12-16T00:14:51",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
