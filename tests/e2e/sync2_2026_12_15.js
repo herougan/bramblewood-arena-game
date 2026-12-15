@@ -5,7 +5,8 @@
 // live project. The sign-in steps are the app's own: cloudPullState(), then the account settles and cloudPushCardLevels() runs.
 //   A. the owner's case: the desktop holds 2 Ember Jackals (the uids of his live row), the phone 1 of its own; the phone's deck builder refuses a
 //      second one before its sign-in read and takes it after (it owns the account's 2)
-//   B. a Jackal fused on the desktop: the phone's next load drops it and cuts its deck 2 -> 1, the toast on screen, the cut deck sent
+//   B. a Jackal fused on the desktop: the phone's next load drops it; its deck of 2 is left alone (the PG pill and fight gate say 1 owned); the
+//      market no longer offers the phone's last Jackal
 //   C. both devices get a new Jackal at once and each pushes: both copies on the server, both devices hold the same 3 after a reload
 // Build first. Run under bash tools/pipeline/locked.sh (the two cores are shared).   node tests/e2e/sync2_2026_12_15.js
 'use strict';
@@ -73,7 +74,6 @@ const tryAdd = pg=> pg.evaluate(id=>{ const c = {[id]: 1}; try{ myLeaderId = myL
   const srv = await serve(), url = `http://127.0.0.1:${srv.address().port}/index.html`;
   const exe = ['/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'].find(f=> fs.existsSync(f));
   const b = await PW.chromium.launch(Object.assign({args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']}, exe ? {executablePath: exe} : {}));
-  const shots = path.join(ROOT, 'tests', 'e2e', 'shots', 'sync2'); fs.mkdirSync(shots, {recursive: true});
   try{
     // ======================= A. the owner's case =======================
     console.log('-- A. the desktop holds 2 Ember Jackals, the phone 1');
@@ -101,12 +101,9 @@ const tryAdd = pg=> pg.evaluate(id=>{ const c = {[id]: 1}; try{ myLeaderId = myL
     await phone.reload(); await boot(phone);
     ok(await signIn(phone), 'B. the phone loads again and reads the account');
     ok((await mine(phone)).join() === jackals().join(), `B. the phone drops the fused Jackal (${await mine(phone)})`);
-    ok(await phone.evaluate(id=> (getActiveDeck().counts || {})[id], JACKAL) === 1 && await phone.evaluate(id=> myDeckCounts[id], JACKAL) === 1, 'B. its deck is cut to 1');
-    const toast = await phone.evaluate(()=> Array.from(document.querySelectorAll('#toastHost .toast')).map(t=> t.textContent).join(' | '));
-    ok(/Spent on another device, so your decks hold fewer: Ember Jackal 2→1/.test(toast), `B. the toast says so on screen (${toast.slice(0, 160)})`);
-    await phone.screenshot({path: path.join(shots, 'phone-deck-cut-390.png')});
-    const deckRow = db.player_decks.find(r=> r.counts && r.counts[JACKAL] != null);
-    ok(deckRow && deckRow.counts[JACKAL] === 1, `B. the cut deck went up (${deckRow && deckRow.counts[JACKAL]})`);
+    const prob = await phone.evaluate(id=>{ const p = deckCopyProblem({[id]: myDeckCounts[id]}); return {deck: (getActiveDeck().counts || {})[id], p: p && p.id === id ? p.owned : null}; }, JACKAL);
+    ok(prob.deck === 2 && prob.p === 1, `B. its deck is left alone (2) and the deck check says 1 owned (the pill and the fight gate) (${JSON.stringify(prob)})`);
+    ok(await phone.evaluate(id=> !ownedForSale().includes(id), JACKAL), 'B. the market does not offer the phone\'s last Jackal');
 
     // ======================= C. both devices add at once =======================
     console.log('-- C. a new Jackal on both devices at once');
@@ -119,6 +116,7 @@ const tryAdd = pg=> pg.evaluate(id=>{ const c = {[id]: 1}; try{ myLeaderId = myL
     const reads = log.filter(e=> e.t === 'player_card_unlocks' && e.op === 'select' && e.in);
     ok(reads.length >= 2 && reads.every(e=> e.in <= 100), `C. each push read only the rows it sent (${reads.map(e=> e.in)})`);
 
+    ok(await desk.evaluate(id=> ownedForSale().includes(id), JACKAL), 'C. with 3 Jackals the market offers one');
     for(const pg of [desk, phone]) ok(!pg.errs.length, `no page errors (${pg.errs.slice(0, 2)})`);
   }catch(e){ ok(false, 'threw ' + (e && e.stack || e)); }
   await b.close(); srv.close();

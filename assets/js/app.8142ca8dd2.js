@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6a4ce6439d0f', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
+const BUILD_ID = '91bae354a523', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9961,19 +9961,20 @@ async function cloudPullState(){
     }
     let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', cloudUserId);
     if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', cloudUserId)); }
-    const base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead() : null;
+    const uid = cloudUserId, base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null;
     if(unlocksErr) ok = false;
     else if(typeof net1CardSeed === 'function') net1CardSeed(unlocks);
+    let merged = !unlocksErr && Array.isArray(unlocks) && !unlocks.length;
     if(unlocks && unlocks.length){
       myUnlockedCardIds = new Set(unlocks.map(row=>row.card_id));
-      const byCopies = typeof copyModelOn === 'function' && copyModelOn(), lost = new Set();
-      if(byCopies) try{ cloudApplyCopyLevels(unlocks, base, lost); }catch(e){}
+      const byCopies = typeof copyModelOn === 'function' && copyModelOn();
+      if(byCopies) try{ const stale = typeof copiesOtherTab === 'function' && copiesOtherTab(); cloudApplyCopyLevels(unlocks, base); merged = !stale; }catch(e){}
       myCardLevels = {};
       unlocks.forEach(row=>{ if(row.level > 0 && !(byCopies && Array.isArray(row.copies) && row.copies.some(x=> x && (x.l | 0) >= row.level))) myCardLevels[row.card_id] = row.level; });
       try{ copyModelSyncAll(); }catch(e){}
       saveUnlockedCardIds(true); saveCardLevels(true);
-      if(typeof sync2TrimDecks === 'function') try{ sync2TrimDecks(lost); }catch(e){}
     }
+    if(merged && typeof sync2BaseHold === 'function') sync2BaseHold(unlocks, true, uid);
   } catch(e){ ok = false;   }
   try{ await deckSyncPull('load'); }catch(e){}
   return ok;
@@ -10020,14 +10021,15 @@ function cloudPushCardLevels(now){
     return sbClient.from('player_card_unlocks').upsert(rows).then(r=>{ const error = r && r.error;
       if(!error){ if(sent) rows.forEach(x=> sent.set(x.card_id, net1CardRowKey(x))); if(typeof sync2BaseHold === 'function') sync2BaseHold(rows); return part(i + CHUNK); }
       if(withCopies && cloudCopiesColumnMissing(error)){ cloudCopiesColumn = false; return cloudPushCardLevels(true); } }, ()=>{}); };
-  if(withCopies && typeof sync2BeforePush === 'function') return sync2BeforePush(send.map(r=> r.card_id)).then(ok=>{ if(!ok) return; send = pending(); return part(0); }, ()=>{});
+  if(withCopies && typeof sync2BeforePush === 'function'){ const read = new Set(send.map(r=> r.card_id));
+    return sync2BeforePush(Array.from(read)).then(ok=>{ if(!ok) return; send = pending().filter(r=> read.has(r.card_id)); return part(0); }, ()=>{}); }
   return part(0);
 }
 let net1CardSentMap = null, net1CardSentUid = null;
 function net1CardSent(){ if(!net1CardSentMap || net1CardSentUid !== cloudUserId){ net1CardSentMap = new Map(); net1CardSentUid = cloudUserId; } return net1CardSentMap; }
 function net1Stable(v){ return Array.isArray(v) ? '[' + v.map(net1Stable).join(',') + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k=> JSON.stringify(k) + ':' + net1Stable(v[k])).join(',') + '}' : JSON.stringify(v === undefined ? null : v); }
 function net1CardRowKey(r){ return (Number(r.level) || 0) + '|' + (r && 'copies' in r ? net1Stable(r.copies) : '-'); }
-function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); if(typeof sync2BaseHold === 'function') sync2BaseHold(rows, true); }
+function net1CardSeed(rows){ const m = net1CardSent(); m.clear(); (rows || []).forEach(r=>{ if(r && r.card_id) m.set(r.card_id, net1CardRowKey(r)); }); }
 const NET1_SERIAL = {};
 function net1Serial(key, job){
   const s = NET1_SERIAL[key] || (NET1_SERIAL[key] = {flight: null, queued: null});
@@ -10039,38 +10041,29 @@ function net1Serial(key, job){
   return p;
 }
 const SYNC2_BASE_KEY = 'bramblewood_sync2_copy_base_v1';
-function sync2BaseRead(){
-  try{ const v = JSON.parse(localStorage.getItem(SYNC2_BASE_KEY + ':' + cloudUserId) || 'null'); if(v && typeof v === 'object' && !Array.isArray(v)) return v;
-    return localStorage.getItem(SYNC2_BASE_KEY + ':synced:' + cloudUserId) ? {} : null; }catch(e){ return null; }
+function sync2BaseRead(uid){ uid = uid || cloudUserId;
+  try{ const v = JSON.parse(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) || 'null'); if(v && typeof v === 'object' && !Array.isArray(v)) return v;
+    return localStorage.getItem(SYNC2_BASE_KEY + ':synced:' + uid) ? {} : null; }catch(e){ return null; }
 }
-function sync2BaseHold(rows, whole){
-  if(!cloudUserId) return; const k = SYNC2_BASE_KEY + ':' + cloudUserId, b = (!whole && sync2BaseRead()) || {};
-  (rows || []).forEach(r=>{ if(!r || !r.card_id || !('copies' in r)) return; const m = {}; (Array.isArray(r.copies) ? r.copies : []).forEach(e=>{ if(e && typeof e.u === 'string') m[e.u] = e.l | 0; }); b[r.card_id] = m; });
-  try{ localStorage.setItem(SYNC2_BASE_KEY + ':synced:' + cloudUserId, '1'); localStorage.setItem(k, JSON.stringify(b)); }catch(e){ try{ localStorage.removeItem(k); }catch(e2){} }
+function sync2BaseHold(rows, whole, uid){
+  uid = ((rows || []).find(r=> r && r.profile_id) || {}).profile_id || uid; if(!uid) return;
+  const k = SYNC2_BASE_KEY + ':' + uid, b = (!whole && sync2BaseRead(uid)) || {};
+  (rows || []).forEach(r=>{ if(!r || !r.card_id || !('copies' in r) || (r.profile_id && r.profile_id !== uid)) return;
+    const m = {}; (Array.isArray(r.copies) ? r.copies : []).forEach(e=>{ if(e && typeof e.u === 'string') m[e.u] = e.l | 0; }); b[r.card_id] = m; });
+  try{ localStorage.setItem(SYNC2_BASE_KEY + ':synced:' + uid, '1'); localStorage.setItem(k, JSON.stringify(b)); }catch(e){ try{ localStorage.removeItem(k); }catch(e2){} }
 }
 async function sync2BeforePush(ids){
-  const uid = cloudUserId, got = [];
+  const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false;
   for(let i = 0; i < ids.length; i += 100){
     const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
-  const lost = new Set(), n = cloudApplyCopyLevels(got, sync2BaseRead(), lost), sent = net1CardSent();
-  got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got);
-  if(n) saveCardLevels(true);
-  sync2TrimDecks(lost);
+  try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
+  const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
   return true;
 }
-function sync2TrimDecks(ids){
-  if(!ids || !ids.size) return 0; const cut = {};
-  (myDecks || []).forEach(d=>{ const c = d && d.counts; if(!c) return;
-    ids.forEach(id=>{ const n = c[id] | 0, own = ownedCopiesOf(id); if(n <= own) return; if(own > 0) c[id] = own; else delete c[id]; cut[id] = Math.max(cut[id] | 0, n); }); });
-  const list = Object.keys(cut); if(!list.length) return 0;
-  const a = getActiveDeck(); if(a && !deckDirty){ myDeckCounts = Object.assign({}, a.counts); try{ localStorage.setItem('bramblewood_arena_deck', JSON.stringify(myDeckCounts)); }catch(e){} }
-  saveMyDecks();
-  const defs = getCardDefs();
-  try{ showToast(TX('toast.sync2-decks-cut', {list: list.slice(0, 4).map(id=> `${(defs[id] || {}).name || id} ${cut[id]}→${ownedCopiesOf(id)}`).join(', ')}), 'warn'); }catch(e){}
-  try{ if(!matchState && currentTab === 'deck' && !deckDirty) renderDeckSection(); }catch(e){}
-  return list.length;
+async function sync2ReadBeforeSpend(ids){
+  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await sync2BeforePush(ids); }catch(e){}
 }
 var cloudCopiesColumn = null;
 function cloudCopiesColumnMissing(error){ return !!error && (/copies/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
@@ -11250,10 +11243,14 @@ function loadCardDupsLifetime(){
 }
 let myCardDupsLifetime = loadCardDupsLifetime();
 function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.max(0, (myCardCopies[id]||[]).filter(c=> !(c && c.m)).length - 1)); }
-function saveCardCopies(){ let t = null; try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
+var copiesSavedText = (()=>{ try{ return localStorage.getItem('bramblewood_arena_card_copies'); }catch(e){ return null; } })();
+function copiesOtherTab(){ try{ return localStorage.getItem('bramblewood_arena_card_copies') !== copiesSavedText; }catch(e){ return false; } }
+function saveCardCopies(){ let t = null; try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; copiesSavedText = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
   try{ if(typeof cheat2OnCopiesSave === 'function') cheat2OnCopiesSave(myCardCopies, t); }catch(e){}
   soonCheckMilestones(); }
+const COPIES_SEEDED_KEY = 'bramblewood_copies_seeded_v1';
 function migrateCardCopiesFromUnlocks(){
+  try{ if(localStorage.getItem(COPIES_SEEDED_KEY)) return; localStorage.setItem(COPIES_SEEDED_KEY, '1'); }catch(e){ return; }
   let changed = false;
   myUnlockedCardIds.forEach(id=>{
     if(!myCardCopies[id] || !myCardCopies[id].length){ myCardCopies[id] = [{foil:false}]; changed = true; }
@@ -11421,27 +11418,26 @@ function copySpareIdx(id, target){
 }
 function copiesBeyondCap(owned, cap){ return Math.max(0, (owned | 0) - Math.max(1, cap | 0)); }
 function fuseAllCountFor(id, cap){ if(isFactionPoolDef(getCardDefs()[id])) return 0;   const a = myCardCopies[id] || []; return Math.min(copySpareIdx(id).length, copiesBeyondCap(a.length, cap)); }
-function cloudCopiesOf(id){ const a = myCardCopies[id] || []; if(!a.length) return null;
-  return copyOrder(id).slice(0, 200).map(i=>{ const c = a[i], L = copyLevel(id, c), o = {u: c.uid, l: L}, fr = Math.min(L, c.free | 0);
-    if(c.foil) o.f = c.finish || 1; if(c.shiny) o.s = 1; if(fr > 0) o.i = fr; return o; }); }
-function cloudApplyCopyLevels(rows, base, lost){
-  if(!copyModelOn()) return 0; let changed = 0;
+function cloudCopiesOf(id){ const a = myCardCopies[id] || []; if(!a.length) return typeof myUnlockedCardIds !== 'undefined' && myUnlockedCardIds.has(id) ? [] : null;
+  return copyOrder(id).slice(0, 200).map((i, k)=>{ const c = a[i], L = copyLevel(id, c), o = {u: c.uid, l: L}, fr = Math.min(L, c.free | 0);
+    if(!k) o.v = 1; if(c.foil) o.f = c.finish || 1; if(c.shiny) o.s = 1; if(fr > 0) o.i = fr; return o; }); }
+function cloudApplyCopyLevels(rows, base){
+  if(!copyModelOn()) return 0; let changed = 0; const otherTab = typeof copiesOtherTab === 'function' && copiesOtherTab();
   const lv = x=> Math.max(0, Math.min(LIMIT_BREAK_LEVEL, x | 0)), fin = e=> typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f) ? e.f : undefined;
   const looks = (c, e)=>{ let up = !c.foil; try{ up = up || copyRefineRank({foil: true, finish: fin(e)}) > copyRefineRank(c); }catch(x){}
     if(e.f && up){ c.foil = true; if(fin(e)) c.finish = fin(e); else delete c.finish; changed++; } if(e.s && !c.shiny){ c.shiny = true; changed++; } };
   const take = (id, c, e)=>{ const l = lv(e.l), i = Math.min(l, lv(e.i)); c.level = l; if(l < copyBaseLevelOf(id)) c.hatch = 1; else delete c.hatch; if(i > 0) c.free = i; else delete c.free; changed++; };
   (rows || []).forEach(r=>{ const id = r && r.card_id; if(!id || id === HERO_ID) return;
-    const bm = base ? (base[id] && typeof base[id] === 'object' ? base[id] : {}) : null, held = bm ? Object.keys(bm).length : 0;
-    const list = Array.isArray(r.copies) ? r.copies : (r.copies === null && held ? [] : null);
+    const bm = base ? (base[id] && typeof base[id] === 'object' ? base[id] : {}) : null, list = Array.isArray(r.copies) ? r.copies : null;
     const a = myCardCopies[id] || [], n0 = a.length; if(n0) copyModelSync(id);
     if(!list){ const lvl = lv(r.level); if(n0 && lvl > topCopyLevel(id)){ const c = a[bestCopyIdx(id)]; c.level = lvl; if(lvl > 0) delete c.hatch; changed++; syncBestLevel(id); } return; }
-    const S = new Map(); list.forEach(e=>{ if(e && typeof e.u === 'string' && e.u && e.u.length <= 40 && !S.has(e.u)) S.set(e.u, e); });
-    const known = !!bm && (!held || !S.size || Array.from(S.keys()).some(u=> u in bm)), add = [];
-    a.forEach(c=>{ const e = S.get(c.uid); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = known && c.uid in bm ? lv(bm[c.uid]) : null;
+    const S = new Map(); list.forEach(e=>{ if(e && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) && !S.has(e.u)) S.set(e.u, e); });
+    const ours = !list.length || !!(list[0] && list[0].v === 1), add = [];
+    a.forEach(c=>{ const e = S.get(c.uid); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && c.uid in bm ? lv(bm[c.uid]) : null;
       const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); looks(c, e); });
     const mine = copyOrder(id).map(i=> a[i]).filter(c=> !S.has(c.uid)), theirs = Array.from(S.values()).filter(e=> !a.some(c=> c.uid === e.u));
-    if(known){
-      mine.forEach(c=>{ if(c.uid in bm && S.size < 200 && !(typeof socketGemByUid === 'function' && socketGemByUid(c.uid))){ a.splice(a.indexOf(c), 1); changed++; } });
+    if(bm){
+      if(ours && !otherTab && S.size < 200) mine.forEach(c=>{ if(c.uid in bm && !(typeof socketGemByUid === 'function' && socketGemByUid(c.uid))){ a.splice(a.indexOf(c), 1); changed++; } });
       theirs.forEach(e=>{ if(!(e.u in bm)) add.push(e); });
     } else {
       const spare = mine.filter(c=> copyIsPlain(c) && !c.m && !copyPaidLevels(id, c)), rest = mine.filter(c=> !spare.includes(c));
@@ -11452,7 +11448,6 @@ function cloudApplyCopyLevels(rows, base, lost){
     }
     add.forEach(e=>{ const c = {foil: false, uid: e.u}; take(id, c, e); looks(c, e); a.push(c); });
     if(add.length && !n0) myCardCopies[id] = a;
-    if(a.length < n0 && lost) lost.add(id);
     syncBestLevel(id); });
   if(changed){ saveCardCopies(); try{ invalidateCardDefs(); }catch(e){} }
   return changed;
@@ -11897,8 +11892,9 @@ function openForgeBulk(kind, btn){
   ov.onclick = e=>{ if(e.target === ov) close(); };
   ov.onkeydown = e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); } };
   setTimeout(()=>{ const b = ov.querySelector('[data-fbok]'); if(b) b.focus(); }, 30);
-  ov.querySelector('[data-fbok]').onclick = ()=>{
+  ov.querySelector('[data-fbok]').onclick = async ()=>{
     if(busy) return; busy = true;
+    await sync2ReadBeforeSpend(per.map(x=> x.id));
     const r = fuse ? fuseAllDuplicates() : disenchantAllExtras();
     const got = fuse ? {copies: r.count, cards: r.cards, dust: r.dust, gold: plan.gold} : {copies: r.copies, cards: (r.per||[]).length, dust: r.dust, gold: 0};
     const modal = ov.querySelector('.fbulk'); modal.classList.add('is-running');
@@ -42981,10 +42977,13 @@ function renderForge(){
   const lbBtn = document.getElementById('forgeLimitBreakBtn');
   if(lbBtn) lbBtn.addEventListener('click', ()=> forgeLimitBreak(lbBtn));
   const meltBtn = document.getElementById('forgeMeltBtn');
-  if(meltBtn) meltBtn.addEventListener('click', ()=>{
+  if(meltBtn) meltBtn.addEventListener('click', async ()=>{
     const id = forgeSelectedId;
     if(forgeMeltArmed !== id){ forgeMeltArmed = id; renderForge(); setTimeout(()=>{ if(forgeMeltArmed === id){ forgeMeltArmed = null; try{ renderForge(); }catch(e){} } }, 6000); return; }
-    forgeMeltArmed = null; const v = meltCard(id, forgeUid(id)); if(!v){ denyShake(meltBtn); return; }
+    forgeMeltArmed = null; const uid = forgeUid(id);
+    await sync2ReadBeforeSpend([id]);
+    if(uid && !(myCardCopies[id] || []).some(c=> c && c.uid === uid)){ renderForge(); return; }
+    const v = meltCard(id, uid); if(!v){ denyShake(meltBtn); renderForge(); return; }
     fxHook('forgeMelt', document.querySelector('#anvilStage .forge-preview'), v);
     try{ SoundKit.disenchant(); }catch(e){} renderForge(); showToast(TX('toast.melted-down-back', {dust: v.dust, v2: v.gold ? ' and ' + v.gold + ' Maple Leaves' : ''}), 'ok'); });
   const preBtn = document.getElementById('forgePrestigeBtn');
@@ -43671,7 +43670,9 @@ async function forgeFuse(btn, all){
   const id = forgeSelectedId, d = getCardDefs()[id], p = fusePreview(id, all ? null : 1);
   if(!d || !p || !p.n){ denyShake(btn); return; }
   forgeBusy = true; btn.disabled = true;
-  const v = fuseCopies(id, p.n);
+  await sync2ReadBeforeSpend([id]);
+  const p2 = fusePreview(id, all ? null : 1); if(!p2 || !p2.n){ forgeBusy = false; btn.disabled = false; renderForge(); return; }
+  const v = fuseCopies(id, p2.n);
   let centred = false;
   if(v){ try{ centred = await forgeCentreStage(()=> fuseStageAnimation(v.n), {burst: {kind: 'levelUp', text: TX('ui.fg-fuse-burst', {dust: v.dust})}, hold: 700}); }catch(e){} }
   forgeBusy = false; renderForge();
@@ -48297,7 +48298,7 @@ function marketBrowseHTML(){
     </div>`; }).join('')}</div>`;
 }
 function ownedForSale(){
-  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>0 && Registry.card(id)).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
+  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id)).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
 }
 function marketSellHTML(){
   if(!isSignedIn()) return `<p class="fr-empty">Sign in to sell cards.</p><button type="button" class="btn primary" id="mkSignIn">Sign in</button>`;
@@ -48396,7 +48397,7 @@ function renderMarketInto(body){
   const form = document.getElementById('mkSellForm');
   if(form) form.onsubmit = async e=>{
     e.preventDefault();
-    const id = Market.sellId; const copies = myCardCopies[id]||[]; if(!copies.length) return;
+    const id = Market.sellId; const copies = myCardCopies[id]||[]; if(copies.length < 2) return;
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     let idx = copies.findIndex(c=>!c.foil); if(idx<0) idx = 0;
     try{

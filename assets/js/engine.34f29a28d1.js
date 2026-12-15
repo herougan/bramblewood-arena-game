@@ -27588,7 +27588,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=69caa7abf3", "es": "assets/lang/es.js?v=26ad6d4d7e", "fr": "assets/lang/fr.js?v=4ecc52fa5d", "id": "assets/lang/id.js?v=fbfd74a68c", "it": "assets/lang/it.js?v=4e557185c7", "ja": "assets/lang/ja.js?v=c7121dc993", "ko": "assets/lang/ko.js?v=593899452d", "pt": "assets/lang/pt.js?v=139284b7dd", "ta": "assets/lang/ta.js?v=df0e1ae83d", "tl": "assets/lang/tl.js?v=625c46e783", "zh-Hans": "assets/lang/zh-Hans.js?v=cfef5bf303", "zh-Hant": "assets/lang/zh-Hant.js?v=19d51ea97f"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=cd62396382", "es": "assets/lang/es.js?v=63499f4124", "fr": "assets/lang/fr.js?v=0a31e27c45", "id": "assets/lang/id.js?v=424eb2df29", "it": "assets/lang/it.js?v=36a5818ee0", "ja": "assets/lang/ja.js?v=cacb5f1bb8", "ko": "assets/lang/ko.js?v=70020e9efb", "pt": "assets/lang/pt.js?v=fe0fc2e6c6", "ta": "assets/lang/ta.js?v=6a1555e623", "tl": "assets/lang/tl.js?v=0370bd73c4", "zh-Hans": "assets/lang/zh-Hans.js?v=5304f23d84", "zh-Hant": "assets/lang/zh-Hant.js?v=e2ba7b98c4"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32128,8 +32128,7 @@ const TEXT =  {
   "ui.tf20-log-stalactite-hit": "🪨 {name} takes {n} from the stalactite.",
   "ui.tf20-log-timber": "🌲 Timber! A redwood falls along a column; both slots turn to Rubble.",
   "ui.tf20-log-timber-hit": "🌲 {name} takes {n} from the falling redwood.",
-  "ui.tf20-log-chill": "🥶 The desert night bites: {name} gets a freeze counter.",
-  "toast.sync2-decks-cut": "Spent on another device, so your decks hold fewer: {list}"
+  "ui.tf20-log-chill": "🥶 The desert night bites: {name} gets a freeze counter."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
