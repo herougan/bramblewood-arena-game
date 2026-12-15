@@ -1,8 +1,15 @@
 # Bramblewood Arena — Decisions
 
-_Generated from `decisions.json` (2026-12-14). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
+_Generated from `decisions.json` (2026-12-16). The hub has a searchable, filterable version: YET (waiting on you) and DONE._
 
 ## Waiting on you
+
+**SECREV2-1. Security review: database limits and your account steps ("apply it")** · Approve · Supabase · asked 2026-12-16
+- supabase/proposed/secrev2-2026-12-16.sql: name length cap; limits on rows anyone can add (guest feedback, match logs, decks, refused saves, guilds); removes write grants the no-session role never needs; private live-match and invite channels (inert until a client update). Players see nothing. Your steps: turn on leaked-password protection (Auth > Passwords), MFA on both admin accounts, and say whether to enforce the CSP (report-only since October). Your e-mail was in the public repo: removed from the files, still in git history.
+  - a) Apply it all; I do the account steps.
+  - b) Apply S1-S3 only (S4 with its client package).
+  - c) Not yet.
+- **Default:** a
 
 **IMPROVE1-2. Where did you hear "4 horsemen of Claude"?** · Decide · Workflow · asked 2026-12-14
 - Your 15:09 ask names "the 4 horsemen of claude". No source was found; the best guess is skills, subagents, hooks and MCP, which AGENTTOOLS1 and HOOKS1 already cover. Only you know where the phrase came from.
@@ -16,7 +23,73 @@ _Generated from `decisions.json` (2026-12-14). The hub has a searchable, filtera
   - b) I top up PixelLab (Claude then uses it through your Chrome)
 - **Default:** a
 
+**BALROAD5-3. Three too-hard fights only a lower bramble Health reaches** · Decide · Road · asked 2026-12-15
+- No deck from their own lists reaches the band (weakest legal decks 22-44%). Lower Health would (200 games): 17-7 The Cheetah Matriarch 44 -> 62% (target 60), 3-A-4 The Grotto Keeper 16.5 -> 46.5% (67.5), 3-A-5 Bubble Beast 40.5 -> 61% (60). Your 11-04 rule: no lower bramble Health. BALROAD6 tried fields and a side-map deck rule; none works alone. BALROAD7's random deck search found none either.
+  - a) These three cuts as exceptions: 17-7 Health 5 -> 3, 3-A-4 12 -> 3, 3-A-5 15 -> 9
+  - b) Leave them too hard
+- **Default:** a
+
 ## Decided
+
+**TESTDEBT2-1. Two challenge skirmishes back to back on Maps 9 and 10** · Decide · Road · asked 2026-12-16 · decided a
+- DF3 placed one challenge skirmish every two maps. Your MAPS2 order (12-12) moved Caves & Alcoves from Map 33 to Map 9, so its 8-5 (Blind Fury) now sits beside Briar Garden's 12-3 (Second Burrow) on Map 10.
+  - a) Keep both where the order put them; the test names 8-5 as the one exception
+  - b) Drop the challenge from one of them and re-tune that fight
+- **Default:** a
+- **Outcome:** TESTDEBT2 2026-12-16: tests/df3-2026-10-24.js counts every other pair as before.
+
+**FREELV-1. Enhanced copies are never extras; inherited levels count** · Rule · Forge · asked 2026-12-15
+- Owner 17:59: "the disenchant extra copies button should only destroy extra copies past the max limit of that card ... Never destroy enhanced copies." Owner 19:17, on copies whose levels were inherited at the 10-18 switch to per-copy levels: "They count as enhanced. And they count as individually enhanced cards, not spurious grandfathered-in enhancements." A copy above its starting level is never taken by Disenchant extras, Fuse all extras or a melt's extras; melting it refunds its levels.
+  - settled
+- **Default:** settled
+
+**QUICK-2. Quick: one rule for the skill and the state?** · Decide · Skills · asked 2026-12-15 · decided bench
+- Since QUICK-1 the skill Swift reads Quick: it acts first among units of its Speed and dodges half the swings of units without it. Hasten, Tailwind and Dive also make a unit "Quick", but that Quick is only Speed 2 (no dodge, no first). One name, two rules.
+  - a) Hasten / Tailwind / Dive give the Quick skill's rule (dodge + first) on top of Speed 2
+  - b) The Quick skill becomes Speed 2 (as Hasten's), its dodge goes
+  - c) Keep both rules as built
+- **Default:** c) Keep both rules as built
+
+**BALROAD7-1. Too-easy fights no deck of their list reaches: the Shield up to 2x its rule** · Decide · Road · asked 2026-12-16 · decided a
+- Side 8 (The Mycelium Deep) opens after Map 10, so the Map 10 deck plays its Map 8 cards: every legal deck of its list plays easier than its deck now. Map 6's first fight has no legal swap (SKSPREAD2). Their Shields sit under 2x the rule (your road's limit).
+  - a) Raise the Shield toward 2x the rule; kept only if 2+ points closer on fresh seeds
+  - b) Leave them
+- **Default:** a
+- **Outcome:** BALROAD7 2026-12-16: road balroad7-2 main 132 / 132 / 0, side 8 / 9 / 2.
+
+**BALROAD8-1. The Mycelium Deep (side 8) gets stronger cards on its list** · Decide · Road · asked 2026-12-16 · decided a
+- Side 8 opens after Map 10, so the Map 10 deck met only Map 8 cards: all five fights played too easy, even at 2x Shield. Stronger themed cards a Map 10 player has already met can join its list (their first map stays the same).
+  - a) Add 3-6 themed cards and rebuild the decks from the list
+  - b) Leave the list
+- **Default:** a
+- **Outcome:** BALROAD8 2026-12-16: road balroad8-1 side 11 / 13 / 1 (was 8 / 9 / 2); 8-A-1 100 -> 96.5, 8-A-3 89 -> 66, 8-A-5 66.5 -> 42 in band; 8-A-2 88 -> 78.5, 8-A-4 71 -> 70 still over.
+
+**BALROAD6-1. Too-easy fights that still carry an old Health cut** · Decide · Road · asked 2026-12-15 · decided a
+- Three fights now too easy still play with a lowered bramble Health from earlier passes: 6-4 Snapping Reeds 94.5% (target 72; your HPCUT1 exception, Health 6 of 15), 6-5 Gator Slide 88.5% (66; 9 of 15), 1-5 The Thistle Baron 55.5% (40; 6 of 12).
+  - a) Give Health back toward the bramble's own before any Shield; kept only if 2+ points closer on the road seeds
+  - b) Keep the cuts; swaps and Shield only
+- **Default:** a
+- **Outcome:** BALROAD6 2026-12-15: road numbers in the CHANGELOG entry.
+
+**BALROAD5-1. Maps 5-7 reference decks after the Lucky Hopper re-fit** · Decide · Road · asked 2026-12-15 · decided a
+- PRICE6 re-fit Lucky Hopper 2/9 -> 2/6. It sat x4 in the Maps 5-7 reference decks (the new player), so Map 7's fights went 10-19 points harder. A reference deck is the best deck from the cards a player owns there.
+  - a) Re-pick its 4 slots: the owned card that scores best on the map's fights (Lucky Hopper a candidate)
+  - b) Keep Lucky Hopper x4; tune the fights only
+- **Default:** a
+- **Outcome:** BALROAD5 2026-12-15: Map 7's 7-6 / 7-7 and Map 6's 6-6 back in band; fights the stronger decks made too easy re-tuned (BALROAD5-2).
+
+**BALROAD5-2. Fight levers where card swaps cannot reach** · Decide · Road · asked 2026-12-15 · decided a
+- Swaps alone left 10+ fights out. The curve tool goes on to the bramble: Shield, then Health. Unbounded it asked Shield 133 for The Mycelium Mind (rule 30) and Health 3 for three fights, against your 11-04 rule and the road's 2x Shield guard (level-curve test).
+  - a) Swaps, then Shield up to 2x the fight's rule (lowering allowed), no Health cut; kept only if 2+ points closer on the road seeds
+  - b) Swaps only
+- **Default:** a
+- **Outcome:** BALROAD5 2026-12-15: road balroad5-3 numbers in the CHANGELOG entry.
+
+**PRICE6-1. Cards the new skill prices push over, beyond the auto re-fit** · Decide · Balance · asked 2026-12-15 · decided a
+- Measured at 1,000 fights, Plunder (Lumber) is 4.76 (priced 1, a Gold guess), Draw on Play 1 5.45 (2.58), Parasite -1.61 (-2.66). Six cards went over their cap by more than the re-fit applies alone (2 points, same body shape).
+  - a) Apply the re-fit's own fit: Cunning Vixen 2/8 -> 2/4, Hooded Crow 2/3 -> 1/4, Sergeant Bramblefox 3/7 -> 2/7, Lucky Hopper 2/9 -> 2/6, Snail Mail 0/18 -> 0/15, Gangrenous Leech 4/11 -> 4/10
+  - b) Keep the old prices for these skills
+- **Default:** a
 
 **SKSPREAD2-1. New skills: one in a map's first fight, the rest spread** · Decide · Skills · asked 2026-12-14 · decided a
 - SKSPREAD1 (12-07) spread a map's premiere skills over its first few fights, but Maps 1, 2 and 8 kept 3 in fight 1 for their showcase cards, so the first fight could show several tutorial messages.
