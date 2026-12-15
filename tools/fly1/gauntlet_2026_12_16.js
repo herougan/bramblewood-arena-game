@@ -6,9 +6,8 @@
 // as there, so the numbers compare with DECKS1's.
 //   node tools/fly1/gauntlet_2026_12_16.js run --variants <json> [--only a,b] [--games 32] [--seed fly1-a] [--shard i --of n] [--workers k] [--out f.jsonl]
 //   node tools/fly1/gauntlet_2026_12_16.js sum <rows.jsonl> [more.jsonl]    the weighted win rate per variant (± 95%)
-// Variant mods (my seat only; the opponent's copies of the same card keep theirs): 'nofly' = Flying off every card and the leader, same
-// stats; 'ground' = Flying off and the stats grown back to the card's budget use with Flying (tools/skill_costs.js budget at Level 1, the
-// shape kept), then levelled to 6 by the game's statsAtLevel; 'nofly:<id,...>' = Flying off those cards only.
+// Variant mods (my seat only; the opponent's copies of the same card keep theirs): see applyMods. A fit grows the stats back to the card's
+// budget use before the edit (tools/skill_costs.js budget at Level 1, the shape kept), then levels them to 6 by the game's statsAtLevel.
 'use strict';
 const path = require('path'), fs = require('fs');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
@@ -56,33 +55,41 @@ function makeContexts(gm, entries, seed) {
 // ---------------------------------------------------------------- variants
 let SC_T = null;
 function costTable() { if (!SC_T) { const SC = require(path.join(ROOT, 'tools/skill_costs.js')); SC_T = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/skill-costs.json'), 'utf8'))); } return SC_T; }
-// the ground line of a flyer: Flying off, stats grown (Attack 0-3 up, Health up) to the budget use it had with Flying, shape kept
-function groundLine(base) {
-  const T = costTable(), b0 = T.budget(base, {}), use0 = b0.x1 / b0.N, e = Object.assign({}, base.effects); delete e.flying;
-  const A0 = +base.attack || 0, H0 = +base.health || 0, lockA = A0 === 0 || !!(e.archer && !(Number(e.archer) < 0)), cands = [];
+// a card's line after an edit (Flying off, a Lumber cost): the stats grown (Attack 0-3 up, Health up) to the budget use it had before the
+// edit (tools/skill_costs.js budget at Level 1), the shape kept
+function fitLine(base, edit) {
+  const T = costTable(), b0 = T.budget(base, {}), use0 = b0.x1 / b0.N, ed = Object.assign({}, base, edit);
+  const A0 = +base.attack || 0, H0 = +base.health || 0, e = ed.effects || {}, lockA = A0 === 0 || !!(e.archer && !(Number(e.archer) < 0)), cands = [];
   for (const dA of lockA ? [0] : [0, 1, 2, 3]) for (let dH = 0; dH <= 30; dH++) {
-    const t = Object.assign({}, base, { attack: A0 + dA, health: H0 + dH, effects: e }), b = T.budget(t, {});
+    const t = Object.assign({}, ed, { attack: A0 + dA, health: H0 + dH }), b = T.budget(t, {});
     if (!(b.x1 <= b.N + 1e-9 && b.x2 <= b.N2 + 1e-9)) break;
     cands.push({ A: A0 + dA, H: H0 + dH, use: b.x1 / b.N, shape: Math.abs((A0 + dA) / (H0 + dH) - A0 / Math.max(1, H0)) });
   }
-  if (!cands.length) return { attack: A0, health: H0, effects: e, use0, use: null };
+  if (!cands.length) return { attack: A0, health: H0, use0, use: null };
   cands.sort((a, b) => Math.abs(a.use - use0) - Math.abs(b.use - use0) || a.shape - b.shape);
-  return { attack: cands[0].A, health: cands[0].H, effects: e, use0, use: cands[0].use };
+  return { attack: cands[0].A, health: cands[0].H, use0, use: cands[0].use };
 }
-// my seat's copies under the variant's mods: renamed (~v) so an opponent's copy of the same card keeps its own def
+function groundLine(base) { const e = Object.assign({}, base.effects); delete e.flying; return Object.assign(fitLine(base, { effects: e }), { effects: e }); }
+// my seat's copies under the variant's mods, renamed (~v) so an opponent's copy of the same card keeps its own def. Deck cards and leader:
+// 'nofly' Flying off (same stats); 'ground' Flying off + fit; 'nofly:<ids>' Flying off those cards. Deck cards only: 'cost1' a free card
+// costs 1 Lumber (same stats); 'cost1fit' + fit. Leader only: 'noesprit' (Esprit off at every level), 'nokinship'.
+const LEADER_KEYS = { noesprit: ['esprit', 'espritHp', 'espritWho'], nokinship: ['kinship'] };
 function applyMods(gm, defs, mine, lid, mods) {
   if (!mods || !mods.length) return { defs, mine, lid };
-  const D2 = Object.assign({}, defs), mine2 = {}, only = new Set(), all = mods.includes('nofly') || mods.includes('ground'); let lid2 = lid;
+  const D2 = Object.assign({}, defs), mine2 = {}, only = new Set(), has = k => mods.includes(k);
   mods.filter(m => m.indexOf('nofly:') === 0).forEach(m => m.slice(6).split(',').forEach(x => only.add(x)));
-  const ground = mods.includes('ground');
-  const conv = id => { const d = defs[id]; if (!d) return id; const root = d.derivedFrom || d.id; if (!(all || only.has(root))) return id;
-    const nid = id + '~v'; if (D2[nid]) return nid; const o = Object.assign({}, d, { id: nid, effects: Object.assign({}, d.effects) }); delete o.effects.flying;
-    if (ground && (d.effects || {}).flying) { const base = gm.D[root], g = groundLine(base), st = gm.G.statsAtLevel(Object.assign({}, base, { attack: g.attack, health: g.health, effects: g.effects }), d.level || LEVEL);
-      o.attack = st.attack; o.health = st.health; }
+  const conv = (id, isLeader) => { const d = defs[id]; if (!d) return id; const root = d.derivedFrom || d.id, base = gm.D[root], e0 = d.effects || {};
+    const offFly = !!e0.flying && (has('nofly') || has('ground') || only.has(root)), cost1 = !isLeader && !(+d.cost > 0) && (has('cost1') || has('cost1fit'));
+    const lk = isLeader ? [].concat(...Object.keys(LEADER_KEYS).filter(has).map(k => LEADER_KEYS[k])).filter(k => e0[k] != null) : [];
+    if (!offFly && !cost1 && !lk.length) return id;
+    const nid = id + '~v'; if (D2[nid]) return nid; const o = Object.assign({}, d, { id: nid, effects: Object.assign({}, e0) });
+    if (offFly) delete o.effects.flying; lk.forEach(k => delete o.effects[k]); if (cost1) o.cost = 1;
+    const fit = (offFly && has('ground')) || (cost1 && has('cost1fit'));
+    if (fit) { const be = Object.assign({}, base.effects); if (offFly) delete be.flying; const g = fitLine(base, Object.assign({ effects: be }, cost1 ? { cost: 1 } : {}));
+      const st = gm.G.statsAtLevel(Object.assign({}, base, { attack: g.attack, health: g.health, effects: be }, cost1 ? { cost: 1 } : {}), d.level || LEVEL); o.attack = st.attack; o.health = st.health; }
     D2[nid] = o; return nid; };
-  Object.keys(mine).forEach(id => { const n = conv(id); mine2[n] = (mine2[n] || 0) + mine[id]; });
-  if (lid) lid2 = conv(lid);
-  return { defs: D2, mine: mine2, lid: lid2 };
+  Object.keys(mine).forEach(id => { const n = conv(id, false); mine2[n] = (mine2[n] || 0) + mine[id]; });
+  return { defs: D2, mine: mine2, lid: lid ? conv(lid, true) : lid };
 }
 
 function mineIn(gm, ctx, v) {
@@ -169,4 +176,4 @@ if (isMainThread && require.main === module) {
   const a = process.argv.slice(2);
   (a[0] === 'run' ? cmdRun(a) : a[0] === 'sum' ? Promise.resolve(cmdSum(a.slice(1))) : Promise.reject(new Error('usage: run | sum'))).catch(e => { console.error(e && e.stack || e); process.exit(1); });
 }
-module.exports = { loadAll, gauntlet, makeContexts, playOne, groundLine, applyMods, loadVariants, cmdSum };
+module.exports = { loadAll, gauntlet, makeContexts, playOne, groundLine, fitLine, applyMods, loadVariants, cmdSum };
