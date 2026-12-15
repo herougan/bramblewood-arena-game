@@ -45,7 +45,7 @@ const EN = {};
 Object.keys(FOUR).forEach(id=>{ const long = val('ui.df3-' + id), short = val('ui.pl1-boon-theme-' + id); EN[id] = [long, short];
   ok(long && !/deck has /.test(long) && /deck are /.test(long), `3. ui.df3-${id} names the creatures: ${long}`);
   ok(short && !/^(Tide|Siege|Flying|Rage or Berserk)$/.test(short), `3. ui.pl1-boon-theme-${id} is not the skill: ${short}`); });
-ok(/Quick and have \+1 Attack while the tide is in/.test(EN.risingTide[0]), '3. Rising Tide still names its +1 Attack (tests/bal3-2026-10-24.js 4)');
+ok(/Speed 2 and \+1 Attack while the tide is in/.test(EN.risingTide[0]) /* 2026-12-15 (TESTFIX1215B): QUICK3 words the Quick state as Speed 2, as bal3 4 */, '3. Rising Tide still names its +1 Attack (tests/bal3-2026-10-24.js 4)');
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(c=>{ const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8'));
   const miss = [].concat(...Object.values(EN)).filter(s=> !p[s]); ok(!miss.length, `3. lang/${c}.json translates the new boon texts (${miss.length} missing)`); });
 

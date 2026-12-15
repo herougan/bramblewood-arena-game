@@ -98,7 +98,8 @@ ok(Array.isArray(BB.POWDER_FAMILY) && BB.POWDER_FAMILY.slice(0, 2).join() === 's
   const sp1 = S({sleepPowder:1}), sp2 = S({sleepPowder:2}), pp2 = S({poisonPowder:2}), pb2 = S({poisonBolt:2});
   // 2026-11-25 (TESTFIX11): SKMPRICE (SKM4-1 b / SKM2-1 a, 1,000 fights) re-measured both powders: Sleeping 4.42 x N^0.42 (was 2.5), Poison 4.22 x N^0.852 (was 3.2 half), now above Poison Bolt 2
   ok(!sp1.missing.length && sp1.S === 4.42 && sp2.S > sp1.S && sp2.S < 2 * sp1.S, `Sleeping Powder priced: N 1 ${sp1.S}, N 2 ${sp2.S}`);
-  ok(!pp2.missing.length && Math.abs(pp2.S - Math.round(4.22 * Math.pow(2, 0.852) * 100) / 100) < 0.011, `Poison Powder 2 priced from its SKMPRICE measure, 4.22 x 2^0.852 (${pp2.S}; Poison Bolt 2 ${pb2.S})`); }
+  // 2026-12-15 (TESTFIX1215B): PRICE6 re-read Poison Powder 1 / 2 at 1,000 fights: 2.94 x N^1.242 (was 4.22 x N^0.852)
+  ok(!pp2.missing.length && Math.abs(pp2.S - Math.round(2.94 * Math.pow(2, 1.242) * 100) / 100) < 0.011, `Poison Powder 2 priced from its PRICE6 measure, 2.94 x 2^1.242 (${pp2.S}; Poison Bolt 2 ${pb2.S})`); }
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json');
   ok(D.delivery.sleepPowder === 'ranged' && D.delivery.poisonPowder === 'ranged', 'delivery: ranged, as Poison Bolt');
   ok(C.applies.sleepPowder === 'sleep' && C.applies.poisonPowder === 'venom' && C.counters.sleepPowder && C.counters.poisonPowder.counters.some(x=> x.skill === 'evasive'), 'counters: Sleep / Venom, Evasive and the shot counters'); }

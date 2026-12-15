@@ -113,7 +113,8 @@ ok(/add\(c=> c\.classList\.contains\('is-boss'\) && m\.winner === 1, el=> M\.bos
   ok(i > 0 && i < aw.indexOf("fxHook('xpGain'") && i < aw.indexOf("TX('toast.level'"), '6. awardXp: with the bar up, the XP fills it; no level-up toast, no badge moment'); }
 // 2026-11-19 (TESTFIX7): REL3 added `&& !rel3MomentOn()` (the first-deck window's Level chips say it) before the bar check
 ok(/if\(!\(fresh\.length === 1 && fresh\[0\]\.id === 'tutorial'\)(?: && !rel3MomentOn\(\))? && !rewardXpBarUp\(\)\) showToast\(TX\('toast\.xp'/.test(fnSrc('checkXpMilestones')), '6. the milestone XP toast ("+25 XP — First clear") is skipped while the bar shows');
-ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n\s*if\(m\.xpBefore == null\) m\.xpBefore = loadXp\(\)\.xp;/.test(src), '6. the fight\'s XP counts from when the result is decided');
+// 2026-12-15 (TESTFIX1215B): MOBFIX1's debug journal records the result on the line between (it awards nothing)
+ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n(?:\s*dbgJ\('end'[^\n]*\n)?\s*if\(m\.xpBefore == null\) m\.xpBefore = loadXp\(\)\.xp;/.test(src), '6. the fight\'s XP counts from when the result is decided');
 ok(/\$\{!isPc && !isTutorial \? rewardXpBarHTML\(m\) : ''/.test(src) && /if\(showWinModal\)\{\n\s*try\{ syncRewardXpBar\(\); \}catch\(e\)\{\}/.test(src), '6. the Victory card draws the bar at its top and fills it');
 ok(/if\(xpBarReady\(\)\)\{ const x0 = loadXp\(\)\.xp; spec\.xp = xpBarSpec\(x0, x0 \+ xp\); \}/.test(fnSrc('claimRaidReward')) && /spec\.xp \? `<div class="fxf-rcs-xp/.test(fxf), '6. the raid claim screen has the bar too');
 ok(/M\.xpBarFill = function\(bar, spec, opts\)/.test(fxf) && /if\(opts\.calm \|\| !g \|\| RM\(\)\)\{ final\(\); bar\.classList\.add\('is-fade'\); return Promise\.resolve\(\); \}/.test(fxf), '6. calm: the end state with a short fade');

@@ -1,0 +1,380 @@
+[
+ {
+  "id": "arrow",
+  "kind": "skill",
+  "pts": [
+   "arrow=1 2.88 [2.77, 3.09] @1000 vs 3.12",
+   "arrow=2 5.42 [5.11, 5.74] @1000 vs 5.77",
+   "arrow=3 7.38 [6.87, 7.92] @1000 vs 8.26"
+  ],
+  "k": 0.928,
+  "set": {
+   "skill": "arrow",
+   "old": {
+    "value": 3.12,
+    "scale": "n",
+    "pow": 0.886
+   },
+   "new": {
+    "value": 2.89,
+    "scale": "n",
+    "pow": 0.886
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "bounty",
+  "kind": "shorthand",
+  "pts": [
+   "bounty=1 3.43 [2.97, 4.14] @1000 vs 3.73"
+  ],
+  "k": 0.919,
+  "set": {
+   "shorthand": "bounty",
+   "mult": 1.37,
+   "old": 1.49
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "brood",
+  "kind": "skill",
+  "pts": [
+   "brood=2 8.52 [7.84, 9.2] @1000 vs 9.56"
+  ],
+  "k": 0.891,
+  "set": {
+   "skill": "brood",
+   "old": {
+    "value": 4.95,
+    "scale": "n",
+    "pow": 0.949
+   },
+   "new": {
+    "value": 4.41,
+    "scale": "n",
+    "pow": 0.949
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "bulldoze",
+  "kind": "skill",
+  "pts": [
+   "bulldoze=1 3.97 [3.47, 4.52] @1000 vs 3.92"
+  ],
+  "k": 1.012,
+  "set": {
+   "skill": "bulldoze",
+   "old": {
+    "value": 3.92,
+    "scale": "n",
+    "pow": 0.243
+   },
+   "new": {
+    "value": 3.97,
+    "scale": "n",
+    "pow": 0.243
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "foraging",
+  "kind": "skill",
+  "pts": [
+   "foraging=2 2.84 [2.71, 3.01] @1000 vs 2.61"
+  ],
+  "k": 1.087,
+  "set": {
+   "skill": "foraging",
+   "old": {
+    "value": 1.31,
+    "scale": "n",
+    "pow": 0.993
+   },
+   "new": {
+    "value": 1.42,
+    "scale": "n",
+    "pow": 0.993
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "intimidate",
+  "kind": "skill",
+  "pts": [
+   "intimidate=1 2.78 [2.71, 2.96] @1000 vs 3.15"
+  ],
+  "k": 0.884,
+  "set": {
+   "skill": "intimidate",
+   "old": {
+    "value": 3.15,
+    "scale": "n",
+    "pow": 0.793
+   },
+   "new": {
+    "value": 2.78,
+    "scale": "n",
+    "pow": 0.793
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "mighty",
+  "kind": "skill",
+  "pts": [
+   "mighty 5.74 [5.5, 6.02] @1000 vs 5.8"
+  ],
+  "k": 0.989,
+  "set": {
+   "skill": "mighty",
+   "old": {
+    "value": 5.8,
+    "scale": "half"
+   },
+   "new": {
+    "value": 5.74,
+    "scale": "half"
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "octolash",
+  "kind": "skill",
+  "pts": [
+   "octolash 8.65 [7.98, 9.34] @1000 vs 9.42"
+  ],
+  "k": 0.918,
+  "set": {
+   "skill": "octolash",
+   "old": {
+    "value": 9.42,
+    "scale": "half"
+   },
+   "new": {
+    "value": 8.65,
+    "scale": "half"
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "onAttack>drawCard",
+  "kind": "pair",
+  "pts": [
+   "T:onAttack>drawCard {\"do\":\"drawCard\",\"on\":\"onAttack\",\"count\":1} 5.94 [5.64, 6.26] @1000 vs 5.81"
+  ],
+  "k": 1.022,
+  "set": {
+   "pair": "onAttack>drawCard",
+   "mult": 1.07,
+   "old": 1.05
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "onAttack>gain",
+  "kind": "pair",
+  "pts": [
+   "T:onAttack>gain {\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"} 5.11 [4.83, 5.4] @1000 vs 4.98"
+  ],
+  "k": 1.026,
+  "set": {
+   "pair": "onAttack>gain",
+   "mult": 3.79,
+   "old": 3.69
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "onKill>gain",
+  "kind": "pair",
+  "pts": [
+   "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"} 0.44 [0.32, 0.6] @1000 vs 0.42"
+  ],
+  "k": 1.055,
+  "set": {
+   "pair": "onKill>gain",
+   "mult": 0.32,
+   "old": 0.3
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "onSpawn>drawCard",
+  "kind": "pair",
+  "pts": [
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1} 5.45 [5.07, 5.75] @1000 vs 5.34",
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2} 7.86 [7.28, 8.41] @1000 vs 10.68"
+  ],
+  "k": 0.894,
+  "set": {
+   "pair": "onSpawn>drawCard",
+   "mult": 1.11,
+   "old": 1.24
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "paralysisPowder",
+  "kind": "skill",
+  "pts": [
+   "paralysisPowder=1 5.99 [5.66, 6.43] @1000 vs 6.32"
+  ],
+  "k": 0.947,
+  "set": {
+   "skill": "paralysisPowder",
+   "old": {
+    "value": 6.32,
+    "scale": "n",
+    "pow": 0.24
+   },
+   "new": {
+    "value": 5.99,
+    "scale": "n",
+    "pow": 0.24
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "plunder",
+  "kind": "skill",
+  "pts": [
+   "plunder={\"v\":1,\"res\":\"lumber\"} 4.76 [4.29, 5.15] @1000 vs 5.31"
+  ],
+  "k": 0.896,
+  "set": {
+   "skill": "plunder",
+   "old": {
+    "value": 5.31,
+    "scale": "n"
+   },
+   "new": {
+    "value": 4.76,
+    "scale": "n"
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "poisonBarbs",
+  "kind": "skill",
+  "pts": [
+   "poisonBarbs=1 2.65 [2.33, 2.9] @1000 vs 2.39",
+   "poisonBarbs=2 5.39 [5.13, 5.67] @1000 vs 5.12"
+  ],
+  "k": 1.07,
+  "why": "v x N^pow through 2 N",
+  "set": {
+   "skill": "poisonBarbs",
+   "old": {
+    "value": 2.39,
+    "scale": "n",
+    "pow": 1.098
+   },
+   "new": {
+    "value": 2.65,
+    "scale": "n",
+    "pow": 1.021
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "poisonPowder",
+  "kind": "skill",
+  "pts": [
+   "poisonPowder=2 6.95 [6.52, 7.44] @1000 vs 7.41",
+   "poisonPowder=1 2.94 [2.8, 3.28] @1000 vs 3.05"
+  ],
+  "k": 0.939,
+  "why": "v x N^pow through 2 N",
+  "set": {
+   "skill": "poisonPowder",
+   "old": {
+    "value": 3.05,
+    "scale": "n",
+    "pow": 1.281
+   },
+   "new": {
+    "value": 2.94,
+    "scale": "n",
+    "pow": 1.242
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "sap",
+  "kind": "skill",
+  "pts": [
+   "sap 2.76 [2.6, 2.94] @1000 vs 3.07"
+  ],
+  "k": 0.9,
+  "set": {
+   "skill": "sap",
+   "old": {
+    "value": 3.07,
+    "scale": "half"
+   },
+   "new": {
+    "value": 2.76,
+    "scale": "half"
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "thorns",
+  "kind": "skill",
+  "pts": [
+   "thorns=1 2.7 [2.5, 2.92] @1000 vs 2.48",
+   "thorns=2 4.82 [4.59, 5.09] @1000 vs 4.09"
+  ],
+  "k": 1.148,
+  "why": "v x N^pow through 2 N",
+  "set": {
+   "skill": "thorns",
+   "old": {
+    "value": 2.48,
+    "scale": "n",
+    "pow": 0.72
+   },
+   "new": {
+    "value": 2.7,
+    "scale": "n",
+    "pow": 0.838
+   }
+  },
+  "verdict": "set"
+ },
+ {
+  "id": "tsunami",
+  "kind": "skill",
+  "pts": [
+   "tsunami=2 11.97 [11.13, 12.93] @1000 vs 12.82"
+  ],
+  "k": 0.934,
+  "verdict": "set",
+  "set": {
+   "skill": "tsunami",
+   "old": {
+    "value": 6.41,
+    "scale": "half"
+   },
+   "new": {
+    "value": 5.99,
+    "scale": "half"
+   }
+  },
+  "why": "the 1,000-fight re-read (above the base 4.17: a raise, so the conditional rule does not hold it)"
+ }
+]

@@ -15,7 +15,9 @@ const WIDE = J('docs/balance/bal15/measure-wide-2026-11-03.json');
 
 // ---- 1. the measures ---------------------------------------------------------------------------------------------------------------
 { const g = R['global|' + RG]; ok(g && g.bramble === 15 && g.fights >= 400 && g.converged, `Royal Guard's +3 Shield to every ally measured as its own item at bramble 15 (${g && g.fights} paired fights, converged)`);
-  ok(WIDE.length === 15 && WIDE.every(k => R['global|' + k] && R['global|' + k].bramble === 15 && R['global|' + k].fights >= 1000), 'BAL14\'s 15 wide items re-measured at bramble 15, 1,000 paired fights each');
+  // 2026-12-15 (TESTFIX1215B): PRICE6's stale pass re-read Guardian, Crab Claws and Taunt (prices kept); the pipeline stops a converged reading at 400 / 700 fights
+  const P6 = ['guardian', 'crabClaws', 'taunt'], later = r => r.converged && r.fights >= 400 && /^2026-12-15/.test(r.measuredAt || '');
+  ok(WIDE.length === 15 && WIDE.every(k => R['global|' + k] && R['global|' + k].bramble === 15 && (R['global|' + k].fights >= 1000 || (P6.includes(k) && later(R['global|' + k])))), 'BAL14\'s 15 wide items re-measured at bramble 15, 1,000 paired fights each (3 re-read by PRICE6, converged)');
   const se = k => { const w = R['global|' + k].test.worthRuler; return (w.hi - w.lo) / 3.92; };
   // the pipeline's convergence rule (config.json measure: se <= max(0.3, 15% of the worth)); the ones still wider are reported, not hidden
   const wide = WIDE.filter(k => se(k) > Math.max(0.3, 0.15 * Math.abs(W(k))));
@@ -34,7 +36,7 @@ const WIDE = J('docs/balance/bal15/measure-wide-2026-11-03.json');
   ok(Math.abs(curve(SK.backstab, 2) - W('backstab=2')) < 0.05 && Math.abs(curve(SK.backstab, 3) - W('backstab=3')) < 0.05, `Backstab ${SK.backstab.value} x N^${SK.backstab.pow} through its readings at 2 / 3 (${r2(W('backstab=2'))} / ${r2(W('backstab=3'))})`);
   ok(Math.abs(curve(SK.earthquake, 3) - W('earthquake=3')) < 0.05 && Math.abs(curve(SK.earthquake, 4) - W('earthquake=4')) < 0.05, `Earthquake ${SK.earthquake.value} x N^${SK.earthquake.pow} through its readings at 3 / 4`);
   ok(SK.drunk.value === r2(W('drunk')) && SK.nightblind.value === r2(W('nightblind')) && SK.scatterbrained.value === r2(W('scatterbrained')), `the drawbacks at their 1,000-fight readings: Drunk ${SK.drunk.value}, Nightblind ${SK.nightblind.value}, Scatterbrained ${SK.scatterbrained.value}`);
-  ok(SK.guardian.value === 0 && SK.taunt.value === 0.4 && SK.quarry.value === 2.5 && SK.evolute.value === -3.63 && SK.parasite.value === -2.66 /* 2026-11-22 (SKMPRICE, SKM4-1 b / SKM2-1 a): both re-priced from their 1,000-fight readings (were 3 and 1) */, 'the price rules kept the rest (protects partners, pays in Stone, reads nothing on the vanilla carriers)');
+  ok(SK.guardian.value === 0 && SK.taunt.value === 0.4 && SK.quarry.value === 2.5 && SK.evolute.value === -3.63 && SK.parasite.value === -1.61 && SK.parasite.price6Was.value === -2.66 /* 2026-11-22 (SKMPRICE, SKM4-1 b / SKM2-1 a): both re-priced from their 1,000-fight readings (were 3 and 1); 2026-12-15 (TESTFIX1215B): PRICE6 re-read Parasite at 1,000 fights, -1.61 */, 'the price rules kept the rest (protects partners, pays in Stone, reads nothing on the vanilla carriers)');
   const u = J('docs/balance/bal15/budget-use-2026-11-03.json'), rg = u.rows.find(r => r.id === 'otter-royal-guard');
   ok(rg && rg.verdict[1] === 'in band' && rg.S[1] < rg.S[0], `Royal Guard in band at the new price (S ${rg && rg.S.join(' -> ')}, cap-1 use ${rg && rg.use.join(' -> ')}): no re-fit`);
   ok(!u.newOver.length && !u.newUnder.length, 'no in-play card left the budget band through BAL15\'s prices');

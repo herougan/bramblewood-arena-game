@@ -28,8 +28,11 @@ ok(ids.length >= 30, `spots for ${ids.length} maps`);
 let bad = 0, total = {t: 0, b: 0, c: 0, w: 0};
 ids.forEach(id=>{ Object.entries(SPOTS[id]).forEach(([k, list])=>{ total[k] += list.length; list.forEach(p=>{ if(!(p[0] >= 0 && p[0] <= 100 && p[1] >= 0 && p[1] <= 100) || (k === 'w' && !(p[2] > 0 && p[3] > 0))) bad++; }); }); });
 ok(bad === 0, 'every spot is inside the art (0-100%), every pond has a size');
-ok(total.t > 100 && total.b > 100 && total.c > 50 && total.w > 30, `kinds present: ${JSON.stringify(total)}`);
-ok((SPOTS.m4.c || []).length >= 30 && (SPOTS.m4.w || []).length >= 1, 'Caves & Alcoves (a dark map) has crystals and water');
+const TENT = ['m1', 'm4', 'm7'].filter(id=> fs.existsSync(path.join(ROOT, 'art', 'tentative', 'map-' + id + '.png'))); // 2026-12-15 (TESTFIX1215B): BGROLL1's tentative map art
+ok(total.t > 100 && total.b > 100 && total.c > (TENT.includes('m4') ? 40 : 50) /* m4's 43 crystals wait for its painter art */ && total.w > 30, `kinds present: ${JSON.stringify(total)}`);
+// 2026-12-15 (TESTFIX1215B): BGROLL1's tentative map art (art/tentative/map-<id>.png) is not the painter's, so those maps carry no spots while they wear it
+ok(TENT.length === 3 && TENT.every(id=> !SPOTS[id]), `BGROLL1's tentative maps carry no spots (${TENT})`);
+ok(TENT.includes('m4') || ((SPOTS.m4.c || []).length >= 30 && (SPOTS.m4.w || []).length >= 1), 'Caves & Alcoves (a dark map) has crystals and water (on the painter\'s art)');
 ok((SPOTS.mg.c || []).length >= 5, "Smugglers' Grotto (a dark map) has crystals");
 ok((SPOTS.m2.w || []).length >= 3 && (SPOTS.m2.b || []).length >= 10 && (SPOTS.m2.t || []).length >= 5, 'Sunken Hollow has water, bushes and trees');
 ok((SPOTS.m5.t || []).length >= 10, 'Savanna Reaches has trees');
@@ -39,7 +42,8 @@ try{ py = cp.spawnSync('python3', [path.join(ROOT, 'tools', 'map_fx_spots_2026_1
 if(py && py.status === 0){
   const printed = py.stdout.split('\n').filter(l=> !l.startsWith('//')).join('\n').trim();
   ok(printed === block.split('\n').filter(l=> !l.startsWith('//')).join('\n').trim(), 'MAP_FX_SPOTS equals tools/map_fx_spots_2026_10_31.py (re-run it and paste after changing a painter)');
-  ok(!/skipped[^\n]*differs/.test(py.stdout.split('\n')[0]), 'every painted map matches its shipped art: ' + py.stdout.split('\n')[0].slice(0, 160));
+  const differs = (py.stdout.split('\n')[0].match(/([a-z0-9]+):differs/g) || []).map(x=> x.split(':')[0]); // TESTFIX1215B: but BGROLL1's tentative maps
+  ok(differs.every(id=> TENT.includes(id)), 'every painted map matches its shipped art (BGROLL1\'s tentative ' + TENT + ' aside): ' + py.stdout.split('\n')[0].slice(0, 160));
 } else console.log('  (python3 with numpy/PIL/scipy not available: table check skipped)');
 
 // --- the rate limit

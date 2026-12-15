@@ -162,8 +162,11 @@ const IOS_AUDIO = `(()=>{ const AC = window.AudioContext; if(!AC) return; let ac
         // pixels: the band where the ring (7 px outside the leader) meets each neighbour looks the same with the ring hidden: the neighbour covers it
         for(const [side, nb] of [['left', g.a], ['right', g.d]]){
           const x0 = side === 'left' ? Math.max(nb.right - 6, g.c.left - 7) : nb.left, x1 = side === 'left' ? nb.right : Math.min(nb.left + 6, g.c.right + 7);
-          if(x1 - x0 < 1){ ok(true, `9 ${w} ${k} ${side}: no overlap at this width`); continue; }
-          const clip = {x: Math.floor(x0), y: Math.floor(Math.max(nb.top, g.c.top) + 20), width: Math.max(1, Math.ceil(x1 - x0)), height: Math.floor(Math.min(nb.bottom, g.c.bottom) - Math.max(nb.top, g.c.top) - 40)};
+          // 2026-12-15 (TESTFIX1215B): whole pixels inside the neighbour only: the cards' edges sit on half pixels (390: 236.5), and a band floored to 236
+          // took in half a pixel of the gap between the cards, where the ring rightly shows (CI's Chromium 141 snaps that edge the other way: right side only)
+          const cx0 = Math.ceil(x0), cx1 = Math.floor(x1);
+          if(cx1 - cx0 < 1){ ok(true, `9 ${w} ${k} ${side}: no overlap at this width`); continue; }
+          const clip = {x: cx0, y: Math.floor(Math.max(nb.top, g.c.top) + 20), width: cx1 - cx0, height: Math.floor(Math.min(nb.bottom, g.c.bottom) - Math.max(nb.top, g.c.top) - 40)};
           // a still frame, then the same band with the ring hidden; a ring over the neighbour differs every time, background noise not: up to 3 tries
           let same = false; for(let tr = 0; tr < 3 && !same; tr++){
             let p1 = await pg.screenshot({clip}); for(let t = 0; t < 6; t++){ await pg.waitForTimeout(150); const again = await pg.screenshot({clip}); if(Buffer.compare(p1, again) === 0) break; p1 = again; }

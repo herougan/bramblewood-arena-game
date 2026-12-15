@@ -109,7 +109,11 @@ const OPEN = `(async()=>{ adminModeEnabled = true; liveCards['ore-smelter-mole']
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
     const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.hp = c.maxHp = 9; c.slot = slot;
       const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-    put(1, mine); put(2, theirs); m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1000)); window.__u = uids; return uids; };
+    put(1, mine); put(2, theirs); m.replayCards = null; renderMatchUI(); const t0 = performance.now(); await new Promise(r=> setTimeout(r, 1000));
+    // 2026-12-15 (TESTFIX1215B): and until the new cards are down: their drop-in ends in a landing that draws .fx1206 dust (vfx7Land, 3 nodes at High);
+    // on a slow runner a late landing fell into the next count (CI 12-15: 8 then 20 nodes for two dispatches of one climb)
+    while((enteringTimelines.size || boardAnimationsBusy()) && performance.now() - t0 < 15000) await new Promise(r=> setTimeout(r, 50));
+    window.__u = uids; return uids; };
   window.__cnt = 0; window.__fl = 0; window.__flOn = []; window.__snd = [];
   new MutationObserver(ms=> ms.forEach(x=>{
     if(x.type === 'childList') x.addedNodes.forEach(a=>{ if(a.classList && a.classList.contains('fx1206')) window.__cnt++; });

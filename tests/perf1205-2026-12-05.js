@@ -60,13 +60,21 @@ const FIGHT = "(async()=>{ switchTab('play'); startConquestMatch('m1','0-1',{ski
       const s = await pg.evaluate(sheet()); ok(s.has && s.running, 'Effects Low, rain: the sheet is there and its loop runs (' + JSON.stringify(s) + ')');
       ok((s.afterContent === 'none' || s.afterContent === 'normal' || s.afterContent === '') && (s.bfAnim === 'none' || s.bfAnim === ''), 'the board has no ::after rain (' + s.afterContent + ' / ' + s.bfAnim + ')');
       ok(await pg.evaluate("document.body.dataset.tod") === 'night', 'the clock is pinned to night (?tod=night)'); // 2026-12-05 (TESTFIX30)
-      const cdp = await ctx.newCDPSession(pg), evs = []; let done; const fin = new Promise(r=> done = r); cdp.on('Tracing.dataCollected', e=> evs.push(...e.value)); cdp.on('Tracing.tracingComplete', ()=> done());
-      await cdp.send('Tracing.start', {categories: 'devtools.timeline', transferMode: 'ReportEvents'}); await pg.waitForTimeout(2000); await cdp.send('Tracing.end'); await fin;
+      // 2026-12-15 (TESTFIX1215B, TESTDEBT2): the sheet's own paints: the same fight traced 2 s with the sheet stopped, then 2 s with it running; the bound holds
+      // the difference (GitHub's shared runners swing the page's other paints, #document and the sky: 43 once, 18-20 here)
+      const cdp = await ctx.newCDPSession(pg), trace = async()=>{ const evs = []; let done; const fin = new Promise(r=> done = r), on = e=> evs.push(...e.value), end = ()=> done();
+        cdp.on('Tracing.dataCollected', on); cdp.on('Tracing.tracingComplete', end);
+        await cdp.send('Tracing.start', {categories: 'devtools.timeline', transferMode: 'ReportEvents'}); await pg.waitForTimeout(2000); await cdp.send('Tracing.end'); await fin;
+        cdp.off('Tracing.dataCollected', on); cdp.off('Tracing.tracingComplete', end); return evs.filter(e=> e.name === 'Paint'); };
+      const sheetRuns = on=> pg.evaluate(on=>{ FX.V.lowRain(document.getElementById('battlefieldEl'), true, !on); return 1; }, on); // the game's own pause (CSS play-state), as a resolving round
+      await sheetRuns(false); const P0 = await trace(); await sheetRuns(true);
+      ok(await pg.evaluate("document.querySelector('.fxv-lowrain > i').getAnimations().some(a=> a.animationName === 'fxvLowRain' && a.playState === 'running')"), 'the sheet runs again for the second trace');
+      const evs = await trace();
       // 2026-12-05 (TESTFIX29): a failure names the elements that repainted most (CI's Chromium differs from the dev machine's, where this reads 0)
-      const P = evs.filter(e=> e.name === 'Paint'), paints = P.length, by = {}; P.forEach(e=>{ const id = ((e.args || {}).data || {}).nodeId; by[id] = (by[id] || 0) + 1; }); let who = '';
+      const P = evs, paints = P.length - P0.length, by = {}; P.forEach(e=>{ const id = ((e.args || {}).data || {}).nodeId; by[id] = (by[id] || 0) + 1; }); let who = '';
       if(paints >= 40){ try{ await cdp.send('DOM.getDocument', {depth: 0}); }catch(e){} for(const [id, c] of Object.entries(by).sort((x, y)=> y[1] - x[1]).slice(0, 3)){ let d = '?';
         try{ const nd = (await cdp.send('DOM.describeNode', {backendNodeId: +id})).node; d = nd.nodeName + (((nd.attributes || []).join(' ').match(/class (\S+)/) || [])[1] ? '.' + (nd.attributes.join(' ').match(/class (\S+)/))[1] : ''); }catch(e){} who += `; ${c} on ${d}`; } }
-      ok(paints < 40, `a 2 s trace of the rainy Low fight holds ${paints} paints (under 40; the sliding background-position made about 140)${who}`);
+      ok(paints < 40, `a 2 s trace of the rainy Low fight: the running sheet adds ${paints} paints to the same 2 s with it stopped (${P.length} vs ${P0.length}; under 40; the sliding background-position made about 140)${who}`);
       // its round resolves: paused; the results take it away
       await pg.evaluate("matchState.resolving = true; FX.V.lowRain(document.getElementById('battlefieldEl'), true, true); 1"); ok(await pg.evaluate("document.querySelector('.fxv-lowrain').classList.contains('is-paused') && document.querySelector('.fxv-lowrain > i').getAnimations().every(a=> a.playState === 'paused')"), 'the sheet pauses while a round resolves');
       await pg.evaluate("matchState.resolving = false; fxHook('resultsShown'); 1"); ok(!(await pg.evaluate("!!document.querySelector('.fxv-lowrain')")), 'the results take the sheet away');
