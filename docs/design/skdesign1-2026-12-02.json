@@ -9,7 +9,7 @@
     "0-1": {
      "theme": "ducks and minnows patrol the pond under the willow",
      "leaders": [],
-     "show": "duck-paddler",
+     "show": "earthworm",
      "deck": {
       "duck-paddler": 4,
       "silver-minnow": 4,
@@ -18,12 +18,13 @@
       "bee-forager": 3,
       "elder-willow": 1
      },
-     "mech": "Nursing (forager bees), Forestry (the willow)"
+     "mech": "Nursing (forager bees), Forestry (the willow)",
+     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was duck-paddler)"
     },
     "0-2": {
      "theme": "ants and bees swarm the thicket",
      "leaders": [],
-     "show": "worker-ant",
+     "show": "ant-scout",
      "deck": {
       "ant-scout": 4,
       "bee-sentry": 4,
@@ -31,8 +32,7 @@
       "bee-forager": 4,
       "cottontail": 4
      },
-     "mech": "Swarm (ant scouts), Flying bees; Rain heals the swarm",
-     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was ant-scout)"
+     "mech": "Swarm (ant scouts), Flying bees; Rain heals the swarm"
     },
     "0-3": {
      "theme": "a cat burglar, ants and chipmunks raid the farm",
@@ -350,7 +350,7 @@
      "leaders": [
       "oystercatcher"
      ],
-     "show": "conch-crawler",
+     "show": "limpet-clinger",
      "deck": {
       "rock-pool-starfish": 4,
       "tide-pool-crab": 4,
@@ -929,7 +929,7 @@
      "leaders": [
       "puffball-bombardier"
      ],
-     "show": "earthworm",
+     "show": "fungus-gnat-cloud",
      "deck": {
       "millipede-hauler": 3,
       "fungus-gnat-cloud": 3,
@@ -938,8 +938,7 @@
       "earthworm": 1,
       "cypress-root-lurker": 1
      },
-     "mech": "Poison Powder and Web (gnats), On Death spawn (the millipede)",
-     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was fungus-gnat-cloud)"
+     "mech": "Poison Powder and Web (gnats), On Death spawn (the millipede)"
     },
     "7-2": {
      "theme": "grubs and slugs in the tunnels",
@@ -2879,7 +2878,7 @@
      "leaders": [
       "bar-headed-goose-leader"
      ],
-     "show": "snowcock",
+     "show": "archerfish",
      "deck": {
       "archerfish": 4,
       "mountain-goat-climber": 4,
@@ -2887,8 +2886,7 @@
       "alpine-swift": 4,
       "alpine-salamander": 3
      },
-     "mech": "Arrow and Dogfighter (archerfish, swifts), Anchor",
-     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was archerfish)"
+     "mech": "Arrow and Dogfighter (archerfish, swifts), Anchor"
     },
     "21-3": {
      "theme": "swifts and geese on the cloud ledge",
@@ -3114,7 +3112,7 @@
      "leaders": [
       "quillguard"
      ],
-     "show": "basalt-boar",
+     "show": "quillback-elder",
      "deck": {
       "quillback-elder": 4,
       "woodpecker-finch": 4,
@@ -3123,8 +3121,7 @@
       "horned-lizard": 1,
       "pinecone-sapper": 1
      },
-     "mech": "Crack and Arrow (quills), Daunt",
-     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was quillback-elder)"
+     "mech": "Crack and Arrow (quills), Daunt"
     },
     "19-3": {
      "theme": "the porcupine bastion",
@@ -3532,7 +3529,7 @@
      "leaders": [
       "caldera-snow-leopard"
      ],
-     "show": "fire-chaser-beetle",
+     "show": "ash-moth",
      "deck": {
       "ash-moth": 3,
       "mountain-hare": 3,
@@ -3541,8 +3538,7 @@
       "obsidian-scorpion": 1,
       "fumarole-ibex": 1
      },
-     "mech": "Poison Powder and Illuminate (the moths, its reward), Arrow (the marine iguana), Frostbite (hares)",
-     "sks2": "2026-12-15 (SKSPREAD2): show follows the deck (was ash-moth)"
+     "mech": "Poison Powder and Illuminate (the moths, its reward), Arrow (the marine iguana), Frostbite (hares)"
     },
     "20-4": {
      "theme": "mules and cave bears climb the shrine steps",
@@ -3719,7 +3715,7 @@
      "leaders": [
       "echo-screecher"
      ],
-     "show": "echo-screecher",
+     "show": "hawthorn-shieldbug",
      "deck": {
       "cave-flitter": 3,
       "cave-olm": 3,

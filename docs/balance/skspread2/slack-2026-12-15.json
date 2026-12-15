@@ -1,6 +1,10 @@
 {
  "about": "SKSPREAD2 (2026-12-15): maps whose fights hold a card over tests/skir1 usage line so that a skill debuts in a fight of its own; extra = fights over the line (tools/skspread2_2026_12_15.js)",
  "maps": {
+  "m1": {
+   "extra": 1,
+   "why": "Map 0: SKSPREAD2 (2026-12-15) put a skill's debut in each fight of its own and a card over the usage line (1 more)"
+  },
   "m4": {
    "extra": 1,
    "why": "Map 9: SKSPREAD2 (2026-12-15) put a skill's debut in each fight of its own and a card over the usage line (1 more)"

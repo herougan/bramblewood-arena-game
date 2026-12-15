@@ -10,38 +10,16 @@
    "elder-willow": 1
   },
   "now": {
-   "duck-paddler": 4,
    "silver-minnow": 4,
+   "earthworm": 4,
    "crossed-eyes": 4,
-   "elder-willow": 4,
-   "cottontail": 4
+   "elder-willow": 1,
+   "cottontail": 4,
+   "chipmunk-forager": 3
   },
   "showcase": [
    "duck-paddler",
-   "duck-paddler"
-  ]
- },
- "0-2": {
-  "map": 0,
-  "was": {
-   "ant-scout": 4,
-   "honey-bee": 4,
-   "chipmunk-forager": 3,
-   "cottontail": 4,
-   "house-cat": 2,
-   "pond-trout": 3
-  },
-  "now": {
-   "chipmunk-forager": 3,
-   "cottontail": 4,
-   "house-cat": 2,
-   "pond-trout": 3,
-   "worker-ant": 4,
-   "crossed-eyes": 4
-  },
-  "showcase": [
-   "ant-scout",
-   "worker-ant"
+   "earthworm"
   ]
  },
  "1-1": {
@@ -60,7 +38,7 @@
    "meadow-rabbit": 4,
    "cottontail": 1,
    "soldier-ant": 3,
-   "honey-bee": 4
+   "slow-worm": 4
   },
   "showcase": [
    "hedgehog-scout",
@@ -101,12 +79,12 @@
    "limpet-clinger": 4,
    "conch-crawler": 4,
    "purple-sea-urchin": 4,
-   "collector-urchin": 4,
-   "anvil-thrush": 4
+   "anvil-thrush": 4,
+   "collector-urchin": 4
   },
   "showcase": [
    "fiddler-crab-swarm",
-   "conch-crawler"
+   "limpet-clinger"
   ]
  },
  "5-1": {
@@ -143,34 +121,14 @@
   "now": {
    "nutria-reedcutter": 3,
    "muskrat-reedgatherer": 1,
+   "marsh-mallow-hare": 3,
    "raft-spider": 3,
    "swamp-alligator": 3,
-   "anhinga-spearbird": 4
+   "planarian-splitter": 1
   },
   "showcase": [
    "swamp-alligator",
    "swamp-alligator"
-  ]
- },
- "5-3": {
-  "map": 6,
-  "was": {
-   "cypress-root-lurker": 4,
-   "swamp-alligator": 2,
-   "marsh-mallow-hare": 4,
-   "fire-ant-raft": 4,
-   "constrictor-coil": 3
-  },
-  "now": {
-   "cypress-root-lurker": 4,
-   "swamp-alligator": 2,
-   "fire-ant-raft": 4,
-   "constrictor-coil": 3,
-   "bog-leech": 4
-  },
-  "showcase": [
-   "cypress-root-lurker",
-   "cypress-root-lurker"
   ]
  },
  "6-1": {
@@ -194,52 +152,6 @@
   "showcase": [
    "myxozoan",
    "myxozoan"
-  ]
- },
- "7-1": {
-  "map": 8,
-  "was": {
-   "cypress-root-lurker": 1,
-   "earthworm": 1,
-   "fire-salamander": 3,
-   "fungus-gnat-cloud": 1,
-   "millipede-hauler": 4,
-   "baby-horned-capybara": 2
-  },
-  "now": {
-   "cypress-root-lurker": 1,
-   "earthworm": 1,
-   "fire-salamander": 3,
-   "millipede-hauler": 4,
-   "baby-horned-capybara": 2,
-   "pond-algae": 1
-  },
-  "showcase": [
-   "fungus-gnat-cloud",
-   "earthworm"
-  ]
- },
- "7-2": {
-  "map": 8,
-  "was": {
-   "amber-cicada": 4,
-   "bog-behemoth": 4,
-   "earthworm": 1,
-   "cypress-root-lurker": 1,
-   "hawthorn-shieldbug": 3,
-   "fungus-gnat-cloud": 4
-  },
-  "now": {
-   "amber-cicada": 4,
-   "bog-behemoth": 4,
-   "earthworm": 1,
-   "cypress-root-lurker": 1,
-   "hawthorn-shieldbug": 3,
-   "baby-horned-capybara": 4
-  },
-  "showcase": [
-   "amber-cicada",
-   "amber-cicada"
   ]
  },
  "8-1": {
@@ -279,8 +191,9 @@
    "gallery-orb-weaver": 4,
    "corpse-flower-beetle": 1,
    "cave-olm": 3,
-   "cinder-gecko": 4,
-   "stalactite-golem": 2
+   "cinder-gecko": 3,
+   "stalactite-golem": 2,
+   "cave-cricket": 1
   },
   "showcase": [
    "gallery-orb-weaver",
@@ -305,7 +218,7 @@
   },
   "showcase": [
    "cave-flitter",
-   "echo-screecher"
+   "hawthorn-shieldbug"
   ]
  },
  "12-1": {
@@ -387,7 +300,7 @@
    "buck-brawler": 3,
    "jackrabbit-sprinter": 4,
    "nectar-vintner": 3,
-   "common-wasp": 4
+   "cottontail": 4
   },
   "showcase": [
    "jackrabbit-sprinter",
@@ -408,7 +321,7 @@
    "roe-deer": 4,
    "stag-knight": 4,
    "jackrabbit-sprinter": 3,
-   "bee-forager": 3
+   "bee-sentry": 3
   },
   "showcase": [
    "stag-knight",
@@ -470,9 +383,10 @@
   "now": {
    "acacia-giraffe": 4,
    "badger-lumberjack": 1,
-   "marula-monkey": 4,
-   "stoat-cutthroat": 3,
-   "hoopoe-herald": 4
+   "siege-rhino": 2,
+   "stoat-cutthroat": 2,
+   "hoopoe-herald": 4,
+   "howdah-archers": 3
   },
   "showcase": [
    "marula-elephant",
@@ -495,7 +409,7 @@
    "spitting-cobra": 1,
    "grizzly-vanguard": 1,
    "crocodile-ambusher": 1,
-   "plains-zebra": 4
+   "skull-vulture": 4
   },
   "showcase": [
    "marula-monkey",
@@ -541,7 +455,7 @@
    "puffin-diver": 1,
    "mallard-halberdier": 3,
    "snow-bunting-archer": 4,
-   "dam-keeper-beaver": 4
+   "cone-cutter-squirrel": 4
   },
   "showcase": [
    "snowshoe-hare",
@@ -564,7 +478,7 @@
   },
   "showcase": [
    "gravel-mole",
-   "marmot-stonecutter"
+   "pika-hoarder"
   ]
  },
  "65-1": {
@@ -579,7 +493,7 @@
    "meerkat-sentry": 4,
    "woodpecker-sapper": 4,
    "armored-mastiff": 4,
-   "rockslide-ram": 3
+   "trebuchet-crew": 3
   },
   "showcase": [
    "meerkat-sentry",
@@ -598,7 +512,7 @@
    "cliff-swallow": 4,
    "horned-lizard": 3,
    "chamois-leaper": 4,
-   "himalayan-jumping-spider": 3
+   "scree-goat": 3
   },
   "showcase": [
    "cliff-swallow",
@@ -644,27 +558,6 @@
    "trebuchet-crew"
   ]
  },
- "27-3": {
-  "map": 32,
-  "was": {
-   "squires-mount": 3,
-   "war-hound": 3,
-   "otter-riverguard": 4,
-   "beaver-builder": 3,
-   "ember-centipede": 3
-  },
-  "now": {
-   "squires-mount": 3,
-   "war-hound": 3,
-   "otter-riverguard": 4,
-   "beaver-builder": 3,
-   "ember-centipede": 3
-  },
-  "showcase": [
-   "goose-sentry",
-   "squires-mount"
-  ]
- },
  "29-1": {
   "map": 35,
   "was": {
@@ -695,8 +588,8 @@
   "now": {
    "paper-wasp": 4,
    "mayfly-dancer": 4,
-   "bullet-ant-sentry": 4,
-   "hooded-pitohui": 4
+   "hooded-pitohui": 4,
+   "bullet-ant-sentry": 4
   },
   "showcase": [
    "paper-wasp",
@@ -717,7 +610,7 @@
    "mayfly-dancer": 4,
    "slow-loris": 4,
    "fruit-bat": 2,
-   "gloom-gibbon": 2
+   "aye-aye-prowler": 2
   },
   "showcase": [
    "fruit-bat-familiar",
@@ -747,27 +640,6 @@
    "mountain-goat-climber"
   ]
  },
- "21-2": {
-  "map": 38,
-  "was": {
-   "alpine-swift": 4,
-   "bar-headed-goose-leader": 4,
-   "glacier-yak": 4,
-   "snowcock": 3,
-   "permafrost-mammoth": 4
-  },
-  "now": {
-   "alpine-swift": 4,
-   "bar-headed-goose-leader": 4,
-   "glacier-yak": 4,
-   "snowcock": 3,
-   "permafrost-mammoth": 4
-  },
-  "showcase": [
-   "archerfish",
-   "snowcock"
-  ]
- },
  "19-1": {
   "map": 39,
   "was": {
@@ -788,29 +660,6 @@
   },
   "showcase": [
    "basalt-boar",
-   "basalt-boar"
-  ]
- },
- "19-2": {
-  "map": 39,
-  "was": {
-   "woodpecker-finch": 4,
-   "basalt-boar": 2,
-   "horned-lizard": 1,
-   "pinecone-sapper": 1,
-   "lava-lizard": 4,
-   "deep-cave-troll": 4
-  },
-  "now": {
-   "woodpecker-finch": 4,
-   "basalt-boar": 2,
-   "horned-lizard": 1,
-   "pinecone-sapper": 1,
-   "lava-lizard": 4,
-   "deep-cave-troll": 4
-  },
-  "showcase": [
-   "quillback-elder",
    "basalt-boar"
   ]
  },
@@ -835,27 +684,6 @@
   "showcase": [
    "pack-mule",
    "pack-mule"
-  ]
- },
- "20-3": {
-  "map": 40,
-  "was": {
-   "deep-cave-troll": 4,
-   "fumarole-ibex": 3,
-   "mountain-hare": 3,
-   "obsidian-scorpion": 1,
-   "fire-chaser-beetle": 3
-  },
-  "now": {
-   "deep-cave-troll": 4,
-   "fumarole-ibex": 3,
-   "mountain-hare": 3,
-   "obsidian-scorpion": 1,
-   "fire-chaser-beetle": 3
-  },
-  "showcase": [
-   "ash-moth",
-   "fire-chaser-beetle"
   ]
  }
 }

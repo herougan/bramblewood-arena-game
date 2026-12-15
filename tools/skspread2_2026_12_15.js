@@ -12,7 +12,7 @@ const fs = require('fs'), path = require('path');
 const S = require('./skspread1_2026_12_06.js'), L = require('./skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const ROOT = path.join(__dirname, '..'), APP = path.join(ROOT, 'arena_app.js');
 const arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; }, WRITE = process.argv.includes('--write'), ONLY = arg('--map');
-const dist = (a, b) => Math.abs((3 * a.attack + a.health) - (3 * b.attack + b.health)) / 2 + 2 * Math.abs((a.cost || 0) - (b.cost || 0)) + Math.abs((a.wait || 0) - (b.wait || 0)) + (a.rarity === b.rarity ? 0 : 1);
+const score = id => G.skirmishCardScore(D[id]) , dist = (a, b) => Math.abs(G.skirmishCardScore(a) - G.skirmishCardScore(b)) * 2 + 2 * Math.abs((a.cost || 0) - (b.cost || 0)) + Math.abs((a.wait || 0) - (b.wait || 0)) * 0.5 + (a.rarity === b.rarity ? 0 : 1); // the game's card score (attack, health, skills over cost and wait): a swap should keep a deck's strength
 const S3EXTRA = id => { try { return ((JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/skir3/slack-2026-11-12.json'), 'utf8')).maps || {})[id] || {}).extra || 0; } catch (e) { return 0; } }; // the test's usage line also adds SKIR3's extra
 const WHY = {}, DBG = { n: 0, m: 0 };
 const srt = d => JSON.stringify(Object.fromEntries(Object.keys(d).sort().map(k => [k, d[k]])));
@@ -67,12 +67,13 @@ function planMap(o, kit, mapObj, cap, slack, firstN) {
       for (let j = 0; j < free.length && ok;) { let k = 1; while (free[j + k] === free[j]) k++; let left = k; while (left > 0) { const m = put(free[j], null, left); if (!m) { why(`${keys[i]} no card to replace ${free[j]}`); ok = false; break; } left -= m; } j += k; }
       if (!ok) break;
       let p = f.problems(d).filter(m => !/kept card/.test(m) || !(sc && new RegExp('kept card ' + sc + ' ').test(m)) ); p = p.filter(m => !base[i].has(m)); if (p.length) { why(`${keys[i]} ${p.join('; ')}`); ok = false; break; }
-      let show = sc; if (sc && !d[sc]) show = Object.keys(d).sort((a, b) => dist(D[a], D[sc]) - dist(D[b], D[sc]) || (a < b ? -1 : 1))[0];
+      let show = sc; if (sc && old[sc] && !d[sc]) show = Object.keys(d).sort((a, b) => dist(D[a], D[sc]) - dist(D[b], D[sc]) || (a < b ? -1 : 1))[0];
       decks.push(d); shows.push(show); Object.keys(d).forEach(id => { if (!f.keep.has(id) || id === sc) uc[id] = (uc[id] || 0) + 1; });
     }
     if (!ok) continue;
     if (Object.values(uc).some(k => k > ucap)) { why('usage over ' + ucap + ': ' + Object.entries(uc).filter(e => e[1] > ucap).map(e => e[0])); continue; }
-    const cost = keys.reduce((t, k, i) => t + copiesChanged(nodes[i].deck, decks[i]), 0);
+    const dS = keys.reduce((t, k, i) => t + Math.abs(Object.keys(decks[i]).reduce((u, id) => u + decks[i][id] * score(id), 0) - Object.keys(nodes[i].deck).reduce((u, id) => u + nodes[i].deck[id] * score(id), 0)), 0);
+    const cost = keys.reduce((t, k, i) => t + copiesChanged(nodes[i].deck, decks[i]), 0) + dS * 0.3; // copies changed, and how far the fights' strength moved
     const tie = as.reduce((t, f, j) => t + Math.abs(f - cur[j]), 0);
     if (cost + tie / 100 < best.cost) Object.assign(best, { cost: cost + tie / 100, as, decks, shows, keys, P, firstN });
   }
@@ -89,7 +90,7 @@ function run() {
     const good = P.length === 0 || (counts[0] === 1 && counts.slice(1).every(c => c <= cap));
     if (good) { res.push({ map: o.map, id: o.id, status: 'ok', counts }); return; }
     const cap0 = P.length > keys.length - 1 ? 2 : 1; let pl = null, slack = 0;
-    for (const fn of [1, 0, 2, 3, 4, 5]) { if (fn > P.length) break; for (const [c, sl] of [[cap0, 0], [cap0, 1], [2, 0], [2, 1], [cap0, 2], [2, 2]]) { if (process.env.SKS_CAP && +process.env.SKS_CAP !== c) continue; pl = planMap(o, kit, mapObj, c, sl, fn); if (pl) { pl.cap = c; pl.slack = sl; break; } } if (pl) break; }
+    for (const fn of [1, 0, 2, 3, 4, 5]) { if (fn > P.length) break; for (const [c, sl] of [[cap0, 0], [cap0, 1], [cap0, 2], [2, 0], [2, 1], [2, 2]]) { if (process.env.SKS_CAP && +process.env.SKS_CAP !== c) continue; if (c === cap0 && cap0 === 2 && false) continue; const q = planMap(o, kit, mapObj, c, sl, fn); if (q) { q.cap = c; q.slack = sl; q.total = q.cost + 4 * sl + (c > cap0 ? 8 : 0); if (!pl || q.total < pl.total) pl = q; } } if (pl) break; } // the cheapest over the usage slack (4 a fight over the line) and a second skill in a fight (8)
     if (pl && pl.cost < 0.5) pl.slack = 0;
     res.push({ map: o.map, id: o.id, status: pl ? 'plan' : 'none', counts, P, plan: pl, why: Object.entries(WHY).sort((a, b) => b[1] - a[1]).slice(0, +(process.env.SKS_N || 4)) }); Object.keys(WHY).forEach(k => delete WHY[k]);
   });
