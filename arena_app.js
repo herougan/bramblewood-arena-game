@@ -20123,8 +20123,11 @@ async function enterLiveMatch(row){
   });
 }
 
+// 2026-12-16 (package SECREV2): the opponent's deck comes from their browser (find_ranked_match / send_match_invite store it as sent):
+// only cards this game knows, at most DECK_SIZE copies each (an unknown id reached the board's HTML; a count of 1e9 froze the tab)
+function liveKnownDeck(deck){ const defs = getCardDefs(), out = {}; Object.keys(deck || {}).forEach(id=>{ const n = Math.min(DECK_SIZE, Math.floor(Number(deck[id]) || 0)); if(Object.prototype.hasOwnProperty.call(defs, id) && n > 0) out[id] = n; }); return out; }
 function startLiveRankedMatch(cfg){
-  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: publicDeck(cfg.oppDeck)});
+  cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck))});
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
   const p1Deck = cfg.mySeat===1 ? cfg.myDeck : cfg.oppDeck;
@@ -20157,11 +20160,24 @@ function startLiveRankedMatch(cfg){
   if(cfg.role==='host') broadcastLiveState(); // gives the peer its first real snapshot (opening hands, etc.)
 }
 
+// SECREV2_NETCLEAN:BEGIN (tests/secrev2-2026-12-16.js evaluates this block)
+// 2026-12-16 (package SECREV2): another player's broadcast reaches the board's HTML (data-uid="${c.uid}"): strings and keys lose < > " ` &, no __proto__, bounded.
+function netClean(v, depth, seen){
+  seen = seen || {n: 0}; depth = depth || 0;
+  if(depth > 24 || ++seen.n > 100000) return null;
+  if(typeof v === 'string') return v.replace(/[<>"`&]/g, '');
+  if(!v || typeof v !== 'object') return (typeof v === 'number' || typeof v === 'boolean') ? v : null;
+  if(Array.isArray(v)) return v.map(x=> netClean(x, depth + 1, seen));
+  const out = {};
+  Object.keys(v).forEach(k=>{ if(k === '__proto__' || k === 'constructor' || k === 'prototype') return; out[k.replace(/[<>"`&]/g, '')] = netClean(v[k], depth + 1, seen); });
+  return out;
+}
+// SECREV2_NETCLEAN:END
 function liveMatchChannel(matchId){
   if(!sbClient) return null;
   const ch = sbClient.channel('live-match-'+matchId, {config:{broadcast:{self:false}}});
-  ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(payload); });
-  ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(payload); });
+  ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); }); // SECREV2 (2026-12-16): cleaned, see netClean
+  ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
   ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); }); // 2026-12-02 (package PERSONAL3): the rival's card back, skins, arrival, farewell
   ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
@@ -30119,7 +30135,7 @@ async function gdJoin(code){
 function gdCpuDelay(T, seat){ const first = !T || (T.round | 0) <= 1, ms = Math.round(first ? 500 + Math.random() * 1000 : 500 + Math.random() * 2500); try{ (GD.cpuDrawn = GD.cpuDrawn || []).push({round: T ? T.round : 0, seat, ms}); if(GD.cpuDrawn.length > 60) GD.cpuDrawn.shift(); }catch(e){} return ms; }
 function gdBegin(kind, code, host, opts){
   opts = opts || {};
-  let transport = opts.transport || (kind === 'live' ? CoopM.supabaseTransport(sbClient, opts.key || code, {private: !!GD.server4p}) : kind === 'local' ? CoopM.broadcastChannelTransport(opts.key || code) : null);
+  let transport = opts.transport || (kind === 'live' ? CoopM.supabaseTransport(sbClient, opts.key || code, {private: !!GD.server4p, clean: netClean /* SECREV2 */}) : kind === 'local' ? CoopM.broadcastChannelTransport(opts.key || code) : null);
   if(!transport){ if(!host){ gdNote(TX('ui.ar3-not-found')); return; } GD.hub = CoopM.createHub(); kind = 'solo'; }
   const peerId = opts.peerId || (kind === 'live' ? cloudUserId : gdLocalPeerId());
   if(!transport) transport = GD.hub.connect(peerId);

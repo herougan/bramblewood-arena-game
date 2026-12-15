@@ -2,7 +2,7 @@
 
 Written from what the game does today. Each story has an id, the story, and acceptance criteria (AC) that a test can check. The results of the first full pass (all 54 stories walked in a real browser at 1366×860 and 390×844) are at the bottom.
 
-Personas: **New player** (first visit, guest), **Returning player** (tutorial done, guest or signed in), **Signed-in player** (Google / email account), **Friend** (another signed-in player), **Admin** (zhangjiahaor@gmail.com, Admin Mode on).
+Personas: **New player** (first visit, guest), **Returning player** (tutorial done, guest or signed in), **Signed-in player** (Google / email account), **Friend** (another signed-in player), **Admin** (the owner's accounts, Admin Mode on).
 
 ## E1 — First run & onboarding
 - **US-01 Pick a side.** As a new player I choose Otters, Hummingbirds or Both so my starter deck matches my side.

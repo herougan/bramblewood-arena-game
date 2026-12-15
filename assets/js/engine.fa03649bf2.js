@@ -10279,7 +10279,7 @@ function createTable(opts){
   const given = (opts.seats || []).slice(0, n);
   const firstSeat = given.find(s=> s && !s.cpu && s.deck && Object.keys(s.deck).length) || given.find(s=> s && s.deck && Object.keys(s.deck).length) || {}, firstDeck = firstSeat.deck || {};
   const seats = []; for(let i = 0; i < n; i++){ const s = given[i] || {cpu: true}, own = Object.keys(s.deck || {}).length > 0;
-    seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: Object.assign({}, own ? s.deck : firstDeck), leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
+    seats.push({seat: i, name: s.name || '', cpu: !!s.cpu, deck: ((d, o)=>{ Object.keys(d).forEach(id=>{ const k = Math.min(20, Math.floor(Number(d[id]) || 0)); if(k > 0 && Object.prototype.hasOwnProperty.call(opts.defs || {}, id)) o[id] = k; }); return o; })(own ? s.deck : firstDeck, {})  , leader: s.leader || (s.cpu && !own ? firstSeat.leader || null : null), castleHp: Math.max(1, Number(s.castleHp) || 20)}); }
   const seed = (Number(opts.seed) >>> 0) || 1, bh = opts.brambleHp || (x=> x);
   const defs = Object.assign({}, opts.defs, allOverlays(opts.typeId, opts.defs));
   const rnd = mulberry32(mixSeed(seed, idx + 1, 0xF100));
@@ -10438,8 +10438,9 @@ function broadcastChannelTransport(name, BC){
 }
 function supabaseTransport(sb, room, opts){
   if(!sb || !sb.channel) return null;
+  const clean = (opts && typeof opts.clean === 'function') ? opts.clean : (x=> x);
   const fns = [], ch = sb.channel('coop-room-' + room, {config: Object.assign({broadcast: {self: false}}, opts && opts.private ? {private: true} : {})});
-  ch.on('broadcast', {event: 'coop'}, ({payload})=> fns.forEach(fn=>{ try{ fn(payload); }catch(err){ console.error('coop', err); } }));
+  ch.on('broadcast', {event: 'coop'}, ({payload})=>{ const msg = clean(payload); fns.forEach(fn=>{ try{ fn(msg); }catch(err){ console.error('coop', err); } }); });
   ch.subscribe();
   return {kind: 'live', send(msg){ try{ const r = ch.send({type: 'broadcast', event: 'coop', payload: msg}); if(r && r.catch) r.catch(()=>{}); }catch(e){} }, onMessage(fn){ fns.push(fn); }, close(){ try{ sb.removeChannel(ch); }catch(e){} }};
 }
