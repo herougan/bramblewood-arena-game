@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'c244e67e2733', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'db169aa76491', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -18701,7 +18701,7 @@ function startMapAdornments(canvas, map){
       const el = document.createElement('span'); el.className = 'cave-snail'; el.textContent = '🐌'; el.setAttribute('aria-hidden', 'true'); canvas.appendChild(el);
       const SPEED = 0.18;
       let last = performance.now(), trailT = 0;
-      const step = now=>{ if(!alive()) return; const dt = Math.min(0.2, (now - last)/1000); last = now;
+      const step = now=>{ if(!alive()) return; if(document.hidden || now - last < 200){ requestAnimationFrame(step); return; } const dt = Math.min(0.5, (now - last)/1000); last = now;
         sn.x += Math.cos(sn.a)*SPEED*dt; sn.y += Math.sin(sn.a)*SPEED*dt*1.6;
         if(sn.x < 4 || sn.x > 96 || sn.y < 6 || sn.y > 94){ sn.a = Math.atan2(50 - sn.y, 50 - sn.x) + (Math.random() - 0.5)*1.2; sn.x = Math.max(4, Math.min(96, sn.x)); sn.y = Math.max(6, Math.min(94, sn.y)); }
         el.style.left = sn.x + '%'; el.style.top = sn.y + '%'; el.style.transform = `translate(-50%,-50%) scaleX(${Math.cos(sn.a) < 0 ? 1 : -1})`;
@@ -33312,26 +33312,28 @@ function glideFromRect(el, from){
   let awakeUntil = 0;
   window.addEventListener('resize', ()=> window.snapGuardWake && window.snapGuardWake());
   window.snapGuardWake = ()=>{ const now = performance.now(); if(now > awakeUntil) last = new WeakMap(); awakeUntil = now + 2500; };
-  let calmAt = 0, nFrame = 0;
-  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; };
+  let calmAt = 0, nFrame = 0, castles = null, castleStale = true;
+  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; castleStale = true; };
   function tick(){
     requestAnimationFrame(tick);
     if(!matchState || !hasGsap()) return;
     const now = performance.now(); if(now > awakeUntil) return;
     if(now > calmAt && (++nFrame % 3)) return;
-    const rows = document.querySelectorAll('#rowMine, #rowEnemy'); if(!rows.length) return;
+    const rows = ['rowMine', 'rowEnemy'].map(id=> document.getElementById(id)).filter(Boolean); if(!rows.length) return;
+    if(castleStale || !castles){ castles = document.querySelectorAll('[data-hq]'); castleStale = false; }
     const hand = [], cards = [];
     let running = null; const runningAnim = el=>{ if(!running){ running = new Set(); try{ document.getAnimations().forEach(a=>{ if(a.playState === 'running' && a.effect && a.effect.target && !a.effect.pseudoElement) running.add(a.effect.target); }); }catch(e){} } return running.has(el); };
-    document.querySelectorAll('[data-hq], #handStrip .card-tile').forEach(el=>{
+    const handTiles = [...castles].filter(el=> el.isConnected); const hs = document.getElementById('handStrip'); if(hs) for(const el of hs.getElementsByClassName('card-tile')) handTiles.push(el);
+    handTiles.forEach(el=>{
       const busy = gsap.isTweening(el) || el.classList.contains('dragging') || runningAnim(el);
       if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
       hand.push(el);
     });
-    rows.forEach(row=> row.querySelectorAll(':scope .board-card').forEach(el=>{
+    rows.forEach(row=> { for(const el of row.getElementsByClassName('board-card')){
       const busy = el.classList.contains('is-entering') || el.style.position==='absolute' || gsap.isTweening(el) || flippingEls.has(String(el.dataset.uid)) || getComputedStyle(el).position==='absolute';
-      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
+      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); continue; }
       cards.push(el);
-    }));
+    } });
     if(!hand.length && !cards.length) return;
     const hr = hand.map(el=> el.getBoundingClientRect());
     const inner = document.getElementById('battlefieldInner');
@@ -37539,9 +37541,12 @@ function fx9GuardMem(c, up){ const m = typeof matchState !== 'undefined' ? match
 function fx9GuardCls(c){ const up = fx9GuardUp(c), was = fx9GuardMem(c, up), anim = was !== up && fxLevel() !== 'none';
   return (up ? '' : 'guard-down') + (anim ? (up ? ' gp-rise' : ' gp-fall') : ''); }
 var UI53_PLATES_ON = false;
-function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; gsap.ticker.add(()=>{
-  document.querySelectorAll('.board-card.has-guard').forEach(b=>{ const gp = b.querySelector(':scope > .guard-plates'), t = gp && b.querySelector('.card-tile'); if(!t) return;
-    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; }); }); }
+function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; const live = document.getElementsByClassName('has-guard'); gsap.ticker.add(()=>{
+  if(!live.length) return;
+  for(const b of live){ if(!b.classList.contains('board-card')) continue;
+    let gp = b._ui53gp; if(!gp || gp.parentNode !== b){ gp = null; for(const c of b.children) if(c.classList.contains('guard-plates')){ gp = c; break; } b._ui53gp = gp; } if(!gp) continue;
+    let t = b._ui53t; if(!t || !b.contains(t)){ t = b._ui53t = b.querySelector('.card-tile'); } if(!t) continue;
+    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; } }); }
 function fx9GuardSync(el, c){
   if(!el || !c || !el.classList.contains('has-guard')) return; const up = fx9GuardUp(c); fx9GuardMem(c, up);
   if(up === !el.classList.contains('guard-down')) return;
@@ -39741,7 +39746,7 @@ function en7LogText(ev, nm){
 }
 (function en7Styles(){ if(typeof document === 'undefined' || document.getElementById('en7Styles')) return; const st = document.createElement('style'); st.id = 'en7Styles';
   st.textContent = `.board-card.en7-aloft .card-tile{top:-30px; animation:en7Bob 2.2s ease-in-out infinite; filter:drop-shadow(0 22px 8px rgba(0,0,0,.28));}
-  @keyframes en7Bob{0%,100%{top:-30px;} 50%{top:-36px;}}
+  @keyframes en7Bob{50%{translate:0 -6px;}} /* 2026-12-16 (package LAG3): translate, not top (layout every frame); same 6 px bob */
   .board-card .eq2-marks .en7-shadow{position:absolute; left:10%; right:10%; bottom:-9px; height:18px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,.78), rgba(0,0,0,.35) 50%, rgba(0,0,0,0) 72%); animation:en7Shadow 2.2s ease-in-out infinite; z-index:-1;}
   @keyframes en7Shadow{0%,100%{transform:scale(1); opacity:.85;} 50%{transform:scale(.86); opacity:.6;}}
   .board-card.en7-under .card-tile{top:18px; opacity:.78; filter:sepia(.45) hue-rotate(170deg) saturate(1.6) brightness(.88);}
@@ -40513,7 +40518,7 @@ function en2GuardStepIn(ev){
   const untilt = ()=>{ try{ const back = g.animate([{rotate: tilt + 'deg'}, {rotate:'0deg'}], {duration: 340, easing:'ease-in-out'}); if(tiltAnim) tiltAnim.cancel(); back.onfinish = ()=>{ try{ back.cancel(); }catch(e){} }; }catch(e){ if(tiltAnim) try{ tiltAnim.cancel(); }catch(e2){} } };
   setTimeout(()=>{ gsap.to(g, {left: (dx/sc) + 'px', top: (dy/sc) + 'px', duration:moveMs/1000, ease:'sine.inOut'}); }, Math.max(0, hitAt - moveMs - 30));
   if(ev.type !== 'evaded') setTimeout(()=> vis3BlockPulse(g), hitAt);
-  if(dies) setTimeout(()=>{ const t = g.querySelector('.card-tile') || g; try{ t.animate([{translate:'0 0', rotate:'0deg'}, {translate:'-5px 0', rotate:'-4deg'}, {translate:'5px 0', rotate:'4deg'}, {translate:'-3px 0', rotate:'-2deg'}, {translate:'0 0', rotate:'0deg'}], {duration:300, easing:'ease-out'}); }catch(e){} }, hitAt + 20);
+  if(dies) setTimeout(()=>{ const t = g.querySelector('.card-tile') || g; try{ t.animate([{translate:'0 0', rotate:'0deg'}, {translate:'-5px 0', rotate:'-4deg'}, {translate:'5px 0', rotate:'4deg'}, {translate:'-3px 0', rotate:'-2deg'}, {translate:'0 0', rotate:'0deg'}], {duration:300, easing:'ease-out', composite:'add'}); }catch(e){} }, hitAt + 20);
   else setTimeout(()=>{ untilt(); gsap.to(g, {left:'0px', top:'0px', duration:.34, ease:'sine.inOut', onComplete:()=>{ g.style.left = ''; g.style.top = ''; if(pos0 === 'static') g.style.position = ''; g.style.zIndex = ''; g.classList.remove('en2-guarding'); }}); }, hitAt + 360);
 }
 const EN2_CLAW_SVG = '<svg viewBox="0 0 64 48" width="100%" height="100%" style="display:block;overflow:visible"><g class="en2-jaw-top"><path d="M10 26 C 14 6, 40 0, 58 12 C 46 12, 34 16, 26 26 Z" fill="#e2552d" stroke="#7a1f0c" stroke-width="2.5" stroke-linejoin="round"/></g><g class="en2-jaw-bot"><path d="M10 26 C 18 40, 40 44, 54 34 C 42 32, 32 30, 26 26 Z" fill="#c43d1c" stroke="#7a1f0c" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="12" cy="26" r="7" fill="#e2552d" stroke="#7a1f0c" stroke-width="2.5"/></svg>';
@@ -45427,10 +45432,10 @@ function nav4Tier1Sync(tab){
   requestAnimationFrame(()=>{ const cur = nav.querySelector('.is-here'); if(cur && nav.scrollWidth > nav.clientWidth) try{ const pin = document.getElementById('homeNavBtn'), x = cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft; nav.scrollLeft = Math.min(x - nav.clientWidth / 2 + cur.offsetWidth / 2, x - (pin && pin !== cur ? pin.offsetWidth + 6 : 0)); }catch(e){} });
 }
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
-function ux1207TabFades(){ document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs').forEach(e=> e.classList.toggle('has-more', e.scrollWidth - e.clientWidth - e.scrollLeft > 6)); }
+function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs')], on = bars.map(e=> e.scrollWidth - e.clientWidth - e.scrollLeft > 6); bars.forEach((e, i)=>{ if(e.classList.contains('has-more') !== on[i]) e.classList.toggle('has-more', on[i]); }); }
 { let tm = 0; const go = ()=>{ clearTimeout(tm); tm = setTimeout(ux1207TabFades, 120); };
   document.addEventListener('scroll', e=>{ if(e.target.classList && e.target.matches && e.target.matches('.pb-shortcuts, .codex-sub-tabs, .play-subtabs')) ux1207TabFades(); }, true);
-  document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(go).observe(aw, {childList:true, subtree:true}); go(); }
+  document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(()=>{ if(typeof matchState !== 'undefined' && matchState) return; go(); }).observe(aw, {childList:true, subtree:true}); go(); }
 function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ el.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
 document.addEventListener('click', e=>{ const t = e.target; if(!t || !t.closest || !t.closest('.play-subtabs .tab-btn, .codex-sub-tabs > .btn')) return;
   setTimeout(()=> uxbPageEnter(document.getElementById(currentTab === 'play' ? 'playSubBody' : currentTab === 'codex' ? 'codexBody' : '')), 0); });

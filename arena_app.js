@@ -28110,7 +28110,8 @@ function startMapAdornments(canvas, map){
       const el = document.createElement('span'); el.className = 'cave-snail'; el.textContent = '🐌'; el.setAttribute('aria-hidden', 'true'); canvas.appendChild(el);
       const SPEED = 0.18; // % of the map per second: very slow
       let last = performance.now(), trailT = 0;
-      const step = now=>{ if(!alive()) return; const dt = Math.min(0.2, (now - last)/1000); last = now;
+      // 2026-12-16 (package LAG3, LAGSCAN1 #10): a snail moves 0.18 % a second (under 1 px a second): its left / top / transform were rewritten 60 times a second for nothing; now five times a second, and not while the tab is hidden
+      const step = now=>{ if(!alive()) return; if(document.hidden || now - last < 200){ requestAnimationFrame(step); return; } const dt = Math.min(0.5, (now - last)/1000); last = now;
         sn.x += Math.cos(sn.a)*SPEED*dt; sn.y += Math.sin(sn.a)*SPEED*dt*1.6;
         if(sn.x < 4 || sn.x > 96 || sn.y < 6 || sn.y > 94){ sn.a = Math.atan2(50 - sn.y, 50 - sn.x) + (Math.random() - 0.5)*1.2; sn.x = Math.max(4, Math.min(96, sn.x)); sn.y = Math.max(6, Math.min(94, sn.y)); }
         el.style.left = sn.x + '%'; el.style.top = sn.y + '%'; el.style.transform = `translate(-50%,-50%) scaleX(${Math.cos(sn.a) < 0 ? 1 : -1})`;
@@ -49349,14 +49350,16 @@ function glideFromRect(el, from){
   // or flipping is not measured (its rect is never compared: a busy frame blocks the next comparison anyway), every rect is read in one pass before any
   // write (the snap fix-ups glide with gsap, which wrote between the reads), and once a second has passed with no wake only every 3rd frame is checked
   // (every render wakes the guard, so a turn in progress keeps the full rate).
-  let calmAt = 0, nFrame = 0;
-  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; };
+  let calmAt = 0, nFrame = 0, castles = null, castleStale = true;
+  const wake0 = window.snapGuardWake; window.snapGuardWake = ()=>{ wake0(); calmAt = performance.now() + 1000; castleStale = true; };
   function tick(){
     requestAnimationFrame(tick);
     if(!matchState || !hasGsap()) return;
     const now = performance.now(); if(now > awakeUntil) return;
     if(now > calmAt && (++nFrame % 3)) return;
-    const rows = document.querySelectorAll('#rowMine, #rowEnemy'); if(!rows.length) return;
+    // 2026-12-16 (package LAG3, LAGSCAN1 #2): the row / hand / castle lists were three querySelectorAll walks per awake frame; live getElementsByClassName collections cost nothing until the DOM changes, and the two castle tiles are looked up again only after a wake (every render wakes the guard)
+    const rows = ['rowMine', 'rowEnemy'].map(id=> document.getElementById(id)).filter(Boolean); if(!rows.length) return;
+    if(castleStale || !castles){ castles = document.querySelectorAll('[data-hq]'); castleStale = false; }
     // ---- pass 1: who is busy (no layout read) ----
     const hand = [], cards = [];
     // Castle tiles and hand cards (2026-10-05): measured against the viewport. They move only
@@ -49364,16 +49367,17 @@ function glideFromRect(el, from){
     // pill row appearing), never on purpose, so any untweened sideways/vertical jump is a snap.
     // 2026-12-15 (package LAG2): one document.getAnimations() for all the tiles instead of one per tile (each call flushed styles and built its own list)
     let running = null; const runningAnim = el=>{ if(!running){ running = new Set(); try{ document.getAnimations().forEach(a=>{ if(a.playState === 'running' && a.effect && a.effect.target && !a.effect.pseudoElement) running.add(a.effect.target); }); }catch(e){} } return running.has(el); };
-    document.querySelectorAll('[data-hq], #handStrip .card-tile').forEach(el=>{
+    const handTiles = [...castles].filter(el=> el.isConnected); const hs = document.getElementById('handStrip'); if(hs) for(const el of hs.getElementsByClassName('card-tile')) handTiles.push(el);
+    handTiles.forEach(el=>{
       const busy = gsap.isTweening(el) || el.classList.contains('dragging') || runningAnim(el);
       if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
       hand.push(el);
     });
-    rows.forEach(row=> row.querySelectorAll(':scope .board-card').forEach(el=>{
+    rows.forEach(row=> { for(const el of row.getElementsByClassName('board-card')){
       const busy = el.classList.contains('is-entering') || el.style.position==='absolute' || gsap.isTweening(el) || flippingEls.has(String(el.dataset.uid)) || getComputedStyle(el).position==='absolute';
-      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); return; }
+      if(busy){ last.set(el, {x:0, y:0, w:0, busy:true}); continue; }
       cards.push(el);
-    }));
+    } });
     if(!hand.length && !cards.length) return;
     // ---- pass 2: every read, no writes ----
     const hr = hand.map(el=> el.getBoundingClientRect());
@@ -55137,9 +55141,13 @@ function fx9GuardCls(c){ const up = fx9GuardUp(c), was = fx9GuardMem(c, up), ani
 // .board-card, which Flip owns), so a Guardian's plates, a sibling of the tile, stayed behind as a pale slot. One GSAP tick copies the tile's transform onto the plates of each Guardian
 // (plates inside the tile would paint over its art: the art is the tile's own background). Added once, when the first Guardian is drawn.
 var UI53_PLATES_ON = false;
-function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; gsap.ticker.add(()=>{
-  document.querySelectorAll('.board-card.has-guard').forEach(b=>{ const gp = b.querySelector(':scope > .guard-plates'), t = gp && b.querySelector('.card-tile'); if(!t) return;
-    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; }); }); }
+// 2026-12-16 (package LAG3, LAGSCAN1 #6): the tick ran two selector walks per Guardian per frame, on every screen; now a live collection (free while no Guardian is on the page) and the plates / tile cached on the card (re-found when the card is rebuilt)
+function ui53PlatesOn(){ if(UI53_PLATES_ON || !hasGsap()) return; UI53_PLATES_ON = true; const live = document.getElementsByClassName('has-guard'); gsap.ticker.add(()=>{
+  if(!live.length) return;
+  for(const b of live){ if(!b.classList.contains('board-card')) continue;
+    let gp = b._ui53gp; if(!gp || gp.parentNode !== b){ gp = null; for(const c of b.children) if(c.classList.contains('guard-plates')){ gp = c; break; } b._ui53gp = gp; } if(!gp) continue;
+    let t = b._ui53t; if(!t || !b.contains(t)){ t = b._ui53t = b.querySelector('.card-tile'); } if(!t) continue;
+    const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; } }); }
 function fx9GuardSync(el, c){
   if(!el || !c || !el.classList.contains('has-guard')) return; const up = fx9GuardUp(c); fx9GuardMem(c, up);
   if(up === !el.classList.contains('guard-down')) return;
@@ -57908,7 +57916,7 @@ function en7LogText(ev, nm){
 }
 (function en7Styles(){ if(typeof document === 'undefined' || document.getElementById('en7Styles')) return; const st = document.createElement('style'); st.id = 'en7Styles';
   st.textContent = `.board-card.en7-aloft .card-tile{top:-30px; animation:en7Bob 2.2s ease-in-out infinite; filter:drop-shadow(0 22px 8px rgba(0,0,0,.28));}
-  @keyframes en7Bob{0%,100%{top:-30px;} 50%{top:-36px;}}
+  @keyframes en7Bob{50%{translate:0 -6px;}} /* 2026-12-16 (package LAG3): translate, not top (layout every frame); same 6 px bob */
   .board-card .eq2-marks .en7-shadow{position:absolute; left:10%; right:10%; bottom:-9px; height:18px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,.78), rgba(0,0,0,.35) 50%, rgba(0,0,0,0) 72%); animation:en7Shadow 2.2s ease-in-out infinite; z-index:-1;}
   @keyframes en7Shadow{0%,100%{transform:scale(1); opacity:.85;} 50%{transform:scale(.86); opacity:.6;}}
   .board-card.en7-under .card-tile{top:18px; opacity:.78; filter:sepia(.45) hue-rotate(170deg) saturate(1.6) brightness(.88);}
@@ -58802,7 +58810,7 @@ function en2GuardStepIn(ev){
   const untilt = ()=>{ try{ const back = g.animate([{rotate: tilt + 'deg'}, {rotate:'0deg'}], {duration: 340, easing:'ease-in-out'}); if(tiltAnim) tiltAnim.cancel(); back.onfinish = ()=>{ try{ back.cancel(); }catch(e){} }; }catch(e){ if(tiltAnim) try{ tiltAnim.cancel(); }catch(e2){} } };
   setTimeout(()=>{ gsap.to(g, {left: (dx/sc) + 'px', top: (dy/sc) + 'px', duration:moveMs/1000, ease:'sine.inOut'}); }, Math.max(0, hitAt - moveMs - 30));
   if(ev.type !== 'evaded') setTimeout(()=> vis3BlockPulse(g), hitAt); // VIS3 (2026-10-26, V4): it shakes with an expanding aura as it blocks; ENG29: not when it dodges (the dodge plays instead)
-  if(dies) setTimeout(()=>{ const t = g.querySelector('.card-tile') || g; try{ t.animate([{translate:'0 0', rotate:'0deg'}, {translate:'-5px 0', rotate:'-4deg'}, {translate:'5px 0', rotate:'4deg'}, {translate:'-3px 0', rotate:'-2deg'}, {translate:'0 0', rotate:'0deg'}], {duration:300, easing:'ease-out'}); }catch(e){} }, hitAt + 20); // the flinch; it dies where it stands
+  if(dies) setTimeout(()=>{ const t = g.querySelector('.card-tile') || g; try{ t.animate([{translate:'0 0', rotate:'0deg'}, {translate:'-5px 0', rotate:'-4deg'}, {translate:'5px 0', rotate:'4deg'}, {translate:'-3px 0', rotate:'-2deg'}, {translate:'0 0', rotate:'0deg'}], {duration:300, easing:'ease-out', composite:'add'}); }catch(e){} }, hitAt + 20); /* 2026-12-16 (LAG3): 'add' so the flinch rides on top of a flyer's translate bob (en7Bob) instead of replacing it */ // the flinch; it dies where it stands
   else setTimeout(()=>{ untilt(); gsap.to(g, {left:'0px', top:'0px', duration:.34, ease:'sine.inOut', onComplete:()=>{ g.style.left = ''; g.style.top = ''; if(pos0 === 'static') g.style.position = ''; g.style.zIndex = ''; g.classList.remove('en2-guarding'); }}); }, hitAt + 360);
 }
 // The Ironclaw Fiddler's looks (owner 13:16 #17: "on-play side-to-side 'clack' animation (1 s), a short claw attack animation"): card fx
@@ -65002,10 +65010,10 @@ function nav4Tier1Sync(tab){
 function nav4Items(tab){ return (NAV4_T2[nav4Of(tab)] || []).filter(x=>{ try{ return x.open(); }catch(e){ return false; } }); }
 // NAV4:END
 // UX1207:BEGIN 2026-12-07 (package UX1207): a sub-nav row that scrolls sideways fades at its right edge while more is hidden
-function ux1207TabFades(){ document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs').forEach(e=> e.classList.toggle('has-more', e.scrollWidth - e.clientWidth - e.scrollLeft > 6)); }
+function ux1207TabFades(){ const bars = [...document.querySelectorAll('#appWrap .pb-shortcuts, #appWrap .codex-sub-tabs, #appWrap .play-subtabs')], on = bars.map(e=> e.scrollWidth - e.clientWidth - e.scrollLeft > 6); bars.forEach((e, i)=>{ if(e.classList.contains('has-more') !== on[i]) e.classList.toggle('has-more', on[i]); }); } // 2026-12-16 (package LAG3, LAGSCAN1 #1): every bar is read first, then only the changed ones are written (the toggle in the read loop re-flushed layout per bar)
 { let tm = 0; const go = ()=>{ clearTimeout(tm); tm = setTimeout(ux1207TabFades, 120); };
   document.addEventListener('scroll', e=>{ if(e.target.classList && e.target.matches && e.target.matches('.pb-shortcuts, .codex-sub-tabs, .play-subtabs')) ux1207TabFades(); }, true);
-  document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(go).observe(aw, {childList:true, subtree:true}); go(); } // 2026-12-08 (UXH, POLL): no 700 ms setInterval; scroll / click / resize drive the fades
+  document.addEventListener('click', ()=> setTimeout(go, 350)); window.addEventListener('resize', go); const aw = document.getElementById('appWrap'); if(aw) new MutationObserver(()=>{ if(typeof matchState !== 'undefined' && matchState) return; go(); }).observe(aw, {childList:true, subtree:true}); go(); } // 2026-12-08 (UXH, POLL): no 700 ms setInterval; scroll / click / resize drive the fades; 2026-12-16 (LAG3): a live fight's mutations (the tab bars are not on screen) no longer re-arm it
 // UX1207:END
 // UXB:BEGIN 2026-12-07 (package UXB): a short fade / rise between Tier 1 pages and Tier 2 tabs (docs/design/uxb-2026-12-07.md); opacity and transform only, nothing moves layout; off with reduced motion or effects at None
 function uxbPageEnter(el){ if(!el || !el.animate || reducedMotion() || !fxAtLeast('low') || document.hidden) return; try{ el.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 180, easing: 'ease-out'}); }catch(e){} }
