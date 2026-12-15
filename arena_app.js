@@ -23276,8 +23276,8 @@ function referenceFightSetup(mapId, node, opts){
 // FIX6 (2026-11-02, owner 21:37: "Drowned Matriarch ... is never played ... make sure we take leaders into account"): your seat's leader in a
 // game the engine plays for you. The game gives you your leader beside the board (matchState.leaderDefId), summoned once at its card's cost
 // (attemptSummonLeader); a seat the engine plays (Auto-play, autoplayStep; the sims' reference player, playReferenceGame) gets it as a
-// reserve leader with leaderPlan on: the engine brings it out as soon as it can pay, pitches for it and keeps its Lumber for it up to
-// AI_PLAN_TURNS turns (bramblewood-engine.js aiLeaderToGather). The CPU's leaders keep LEAD-4 (no saving). Before FIX6 the sims dealt your
+// reserve leader with leaderPlan on: the engine brings it out as soon as it can pay, and pitches for it when that pitch pays for it
+// (bramblewood-engine.js aiLeaderToGather; CPU-LUMBER1 2026-12-16: it no longer keeps its Lumber for it). The CPU's leaders keep LEAD-4 (no saving). Before FIX6 the sims dealt your
 // seat no leader at all, and Auto-play never summoned it. Tools: lib_bramble exports it (G.dealPlayerLeader(P[1], id, defs)); pass
 // {noLeader: true} to referenceFightSetup to measure a set without its leader. Returns true when dealt.
 function dealPlayerLeader(pl, leaderId, defs){
@@ -47722,7 +47722,7 @@ setTimeout(()=>{ try{ processIdleSweep(); }catch(e){} }, 6000);
 function setIdleSweepTarget(mapId, nodeKey){ try{ localStorage.setItem(IDLE_SWEEP_KEY, JSON.stringify(mapId ? {mapId, nodeKey} : null)); }catch(e){} }
 // FIX6 (2026-11-02, owner 21:37: "... is never played"): Auto-play never summoned your leader (the engine's turn only reads a seat's
 // reserveLeaders, and yours sits in matchState.leaderDefId). For the Auto turn your leader is lent to the engine as a reserve leader with
-// leaderPlan (dealPlayerLeader: out as soon as it can be paid, pitched for, Lumber kept for it); a summon it makes is then yours as if you
+// leaderPlan (dealPlayerLeader: out as soon as it can be paid, pitched for when the pitch pays for it); a summon it makes is then yours as if you
 // had played it (m.leaderUid, the widget, the throne moment). Not for a caged leader (the cage frees it) or one already out.
 function autoplayLeaderOn(m, me){
   if(!m || !me || !m.leaderDefId || m.leaderUid != null || m.caged || me.reserveLeaders) return null;
