@@ -56,3 +56,9 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
   Matriarch 37.5 -> 44 (weak deck: Siege Rhino, Stoat -> Skull Vulture, Grizzly Vanguard), 3-A-4 Grotto Keeper 16.5 -> 21.5 (weak deck),
   3-A-5 Bubble Beast 34 -> 40.5 (Shield 7 -> 0); dropped 6-3 (Shield 8: 81.5 -> 81.5), 8-A-5 (80 -> 80.5). Projected (balroad5-p2):
   main 104 / 113 / 4. Round 3 next: the other main fights out (rule-clean levers).
+- 19:27 round 3 (rule-clean, the 28 other main fights out; balroad5-fixes3.jsonl, 9 min): verified at 200 games on seeds 9100
+  (balroad5-v3): kept 11 (balroad5-fixes3-kept.jsonl): 14-4 Kraken's Maw 85.5 -> 74 (Shield 10), 19-4 Sandstorm 79.5 -> 66.5 (2 swaps +
+  Shield 35), 4-6 The Lodge 47.5 -> 53 (Shield 3 -> 1), 8-6 Morel Monarch 28 -> 33 (Shield 2 -> 0), 9-4 Echo Chamber 88 -> 77 (2 swaps),
+  13-5 Moray Den 78 -> 67.5 (swap), 14-3 Cetacean Pod 85.5 -> 82.5 (swap + Shield 2), 10-3 Warren Run 79 -> 71 (swap + Shield 18), 12-1
+  Cub Clearing 99.5 -> 92.5 (swap), 18-2 Strangler Arch 89.5 -> 81 (swap + Shield 29), 16-1 Colt Meadow 100 -> 97.5 (swap + Shield 26);
+  dropped 1-2, 2-2, 2-4, 9-6, 11-2, 19-5 (under 2 points). Rebuilt; road balroad5-2 on GitHub next.
