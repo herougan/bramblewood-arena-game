@@ -247,10 +247,10 @@
    "agent": "a8d8de108ae3c5142",
    "brief": "/home/claude/briefs/testnet1.md",
    "log": "/home/claude/wt-net/docs/design/testnet1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T06:10:25",
-   "updated": "2026-12-16T06:10:25",
-   "last_log_line": "",
+   "updated": "2026-12-16T06:57:04",
+   "last_log_line": "- Resumed after restart: mobfix1 e2e 49/49 (locked.sh). ui_smoke: 2 FAILs (pack deal) identical before this change; before: 20 requests to the project host, after: 0.",
    "review": ""
   },
   {
@@ -275,10 +275,10 @@
    "agent": "a0c08ba4c707c6f57",
    "brief": "/home/claude/briefs/agent2-stage2.md",
    "log": "/home/claude/wt-agent/docs/design/agent2s2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T06:40:14",
-   "updated": "2026-12-16T06:50:06",
-   "last_log_line": "- review fixes 1-5 done (road main/side, first-parent ids, QUIET, grace label, program-only procs)",
+   "updated": "2026-12-16T06:57:04",
+   "last_log_line": "",
    "review": "SHIP"
   }
  ]
