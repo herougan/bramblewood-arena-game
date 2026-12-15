@@ -7,11 +7,11 @@ Owner rules: no enemy bramble Health lowered (11-04), Shields within 2x each fig
 (leaders, first-clear cards, deck size kept), SKSPREAD2's one-new-skill-in-the-first-fight rule (okDeck).
 
 ## Steps
-- [ ] 1 side 8 The Mycelium Deep (8-A-1..8-A-5 too easy)
-- [ ] 2 side 3 3-A-4 / 3-A-5 too hard: only a new lever
-- [ ] 3 main out: too easy 1-1, 1-2, 2-2, 6-1, 6-2, 6-4, 10-2, 11-4, 9-6, 2-4; too hard 4-1, 17-8; Map 6 legal swaps note
-- [ ] 4 verify on road seeds, apply, GitHub road (balroad7-N) until stop rule
-- [ ] 5 tests (fights / decks read, pale-desert if 18-A, skspread2, level-curve, unit-themes, card matrix, smoke), CHANGELOG, decisions
+- [x] 1 side 8 The Mycelium Deep (8-A-1..8-A-5 too easy)
+- [x] 2 side 3 3-A-4 / 3-A-5 too hard: only a new lever
+- [x] 3 main out: too easy 1-1, 1-2, 2-2, 6-1, 6-2, 6-4, 10-2, 11-4, 9-6, 2-4; too hard 4-1, 17-8; Map 6 legal swaps note
+- [x] 4 verify on road seeds, apply, GitHub road (balroad7-N) until stop rule
+- [x] 5 tests (fights / decks read, pale-desert if 18-A, skspread2, level-curve, unit-themes, card matrix, smoke), CHANGELOG, decisions
 
 ## Notes
 - 00:15 start: fresh (no log). Work dir /home/claude/work/balroad7.
