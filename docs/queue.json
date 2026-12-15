@@ -238,6 +238,20 @@
    "updated": "2026-12-16T06:09:43",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTNET1",
+   "kind": "tests",
+   "branch": "testnet1",
+   "worktree": "/home/claude/wt-net",
+   "agent": "a8d8de108ae3c5142",
+   "brief": "/home/claude/briefs/testnet1.md",
+   "log": "/home/claude/wt-net/docs/design/testnet1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T06:10:25",
+   "updated": "2026-12-16T06:10:25",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
