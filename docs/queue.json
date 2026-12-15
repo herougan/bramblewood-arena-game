@@ -79,10 +79,10 @@
    "agent": "adfc2be53aa65b9c6",
    "brief": "/home/claude/briefs/balroad6.md",
    "log": "/home/claude/b1214/docs/design/balroad6-log-2026-12-15.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-15T22:12:24",
-   "updated": "2026-12-15T22:12:24",
-   "last_log_line": "",
+   "updated": "2026-12-15T23:52:00",
+   "last_log_line": "CHANGELOG. DONE.",
    "review": ""
   }
  ]
