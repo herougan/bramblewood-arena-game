@@ -98,13 +98,13 @@ const IOS_AUDIO = `(()=>{ const AC = window.AudioContext; if(!AC) return; let ac
       ok(!(await isOpen()) && pg.url() === href && await pg.evaluate(()=> !!document.getElementById('settingsBtn')), `2 ${w}: the back gesture closes it and stays on the page`);
       ok(!pg.errs.length, `2 ${w}: no page error (${pg.errs[0] || ''})`); await pg.ctx.close();
     }
-    // ---- 3. admin after a reload (the answer 2.5 s late); a failed check asked again
+    // ---- 3. admin after a reload (the answer 6 s late); a failed check asked again
     { const pg = await open(390, 844, {init: [FAKE_SB, "localStorage.setItem('bramblewood_arena_adminmode', '1');"], live: true});
       ok(await pg.evaluate(()=> cloudCardAdmin === true && adminModeEnabled === true && !isDevHost()), '3: an admin account on a live host: admin');
       ok(await fight(pg), '3: a fight starts'); ok(await pg.evaluate(()=> !!document.getElementById('adminWinBtn')), '3: its Auto-win is there');
-      await pg.evaluate(()=> sessionStorage.setItem('fakeMs', '2500')); await pg.reload(); await pg.waitForTimeout(900);
+      await pg.evaluate(()=> sessionStorage.setItem('fakeMs', '6000')); await pg.reload(); await pg.waitForTimeout(900); // the account's answer 6 s late (a loaded machine is slow to reload)
       await pg.evaluate(()=> resumeAbandonedMatchNow()); await pg.waitForTimeout(300);
-      const early = await pg.evaluate(()=> [cloudCardAdmin, !!document.getElementById('adminWinBtn')]); await pg.waitForTimeout(4500);
+      const early = await pg.evaluate(()=> [cloudCardAdmin, !!document.getElementById('adminWinBtn')]); await pg.waitForTimeout(8000);
       const late = await pg.evaluate(()=> [cloudCardAdmin, !!document.getElementById('adminWinBtn'), !!matchState]);
       ok(!early[1] && late[0] && late[1] && late[2], `3: the reload's resumed fight gets its Auto-win when the account's answer lands (${early} -> ${late})`);
       await pg.evaluate(()=>{ sessionStorage.setItem('fakeMs', '200'); sessionStorage.setItem('fakeFail', '1'); clearResumeSnapshot(); matchState = null; }); await pg.reload(); await pg.waitForTimeout(1500);

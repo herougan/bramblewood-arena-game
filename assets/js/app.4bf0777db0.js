@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6703f004e9ab', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
+const BUILD_ID = 'b6dbb81defb8', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -3791,6 +3791,7 @@ async function pollCloudOverrides(){
 bwLoop(pollCloudOverrides, NET1_OVR_POLL_PLAYER_MS);
 bwLoop(pollCloudOverrides, 30000, ()=> cloudCardAdmin, 60000);
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pollCloudOverrides(); });
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && cloudAdminRecheck){ cloudAdminRecheck = false; cloudAdminTries = 0; refreshCloudCardAdmin(); } });
 const cloudOverrideIds = new Set();
 async function loadCloudCardOverrides(){
   if(!sbClient) return;
@@ -3861,10 +3862,13 @@ async function publishMapLayout(mapId){
                         : {data:null, deleted:true, deleted_snapshot:null};
   return cloudWriteCardOverride(`__cfg:map-layout:${mapId}`, row);
 }
+let cloudAdminUid = null, cloudAdminTries = 0, cloudAdminRecheck = false;
 async function refreshCloudCardAdmin(){
-  cloudCardAdmin = false;
-  if(!sbClient || !isSignedIn()) return;
-  try{ const { data, error } = await sbClient.rpc('is_app_admin'); cloudCardAdmin = !error && data === true; }catch(e){}
+  if(cloudAdminUid !== cloudUserId) cloudCardAdmin = false;
+  if(!sbClient || !isSignedIn()){ cloudCardAdmin = false; return; }
+  let data = null, error = null; try{ ({ data, error } = await sbClient.rpc('is_app_admin')); }catch(e){ error = e; }
+  if(error){ if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
+  cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true;
   syncAdminModeToAccount();
   try{ if(cloudCardAdmin && localStorage.getItem(ADMIN_MODE_KEY) === null){ setAdminMode(true); if(currentTab==='play' && !matchState) renderPlay(); showToast('🛠️ Admin tools on: edit skirmishes from the map (✏️ / 🛠️ on a skirmish).', 'ok'); } }catch(e){}
   try{ if(document.getElementById('view-admin')) renderAdmin(); }catch(e){}
@@ -5242,6 +5246,10 @@ const Songbook = (()=>{
     info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes(), voices: live.size}; },
   };
 })();
+function bwAudioWake(){ try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
+  if(c && c.state !== 'running' && c.state !== 'closed') c.resume().then(()=> bwLoopWake(false), ()=>{}); }catch(e){} }
+if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
+  ['pageshow', 'focus'].forEach(t=> window.addEventListener(t, bwAudioWake)); document.addEventListener('visibilitychange', bwAudioWake); }
 const MATCH_AMBIENCE_FLAVOR = new Set(['mpd']);
 function ambienceFlavorForMatch(m){ const id = m && m.conquestNode && m.conquestNode.mapId; return id && MATCH_AMBIENCE_FLAVOR.has(id) ? id : null; }
 function ambienceKindForMatch(m){
@@ -11465,8 +11473,8 @@ function syncAdminModeToAccount(){
   try{ adminModeEnabled = adminAllowed() && localStorage.getItem(ADMIN_MODE_KEY)==='1'; }catch(e){ adminModeEnabled = false; }
   syncTestRules();
   try{ c13SyncAdminSubMaps(); }catch(e){}
-  if(was !== adminModeEnabled){ try{ if(currentTab==='play' && !matchState) renderPlay(); }catch(e){}
-    try{ if(!adminModeEnabled) codexShowUnseen = false; if(currentTab==='codex' && !matchState) switchTab('codex'); }catch(e){} }
+  if(was !== adminModeEnabled){ try{ if(!adminModeEnabled) codexShowUnseen = false; }catch(e){}
+    try{ if(matchState){ if(!matchState.resolving && !matchState.over) renderMatchUI(); } else if(currentTab) switchTab(currentTab); }catch(e){} }
 }
 function setAdminMode(on){
   if(on && !adminAllowed()){ try{ showToast('Admin tools need an admin account.', 'warn'); }catch(e){} adminModeEnabled = false; syncTestRules(); try{ c13SyncAdminSubMaps(); }catch(e){} return; }
@@ -13484,6 +13492,7 @@ async function livePullProgress(){
       try{ cos2Boot(); }catch(e){}
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot());
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
+      mapResumeTried = false;
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
     } else if(cloudSyncSettled()) livePushProgress(true);
     else LiveData.progressPushPending = true;
@@ -17004,7 +17013,10 @@ function saveResumeSnapshot(){
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; }
   matchUidOf(m);
-  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined  }; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; }); localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
+  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined  }; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
+    const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
+    Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; });
+    localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
 }
 function clearResumeSnapshot(){ try{ localStorage.removeItem(RESUME_KEY); }catch(e){} }
 function loadResumeSnapshot(){
@@ -17020,15 +17032,31 @@ function resumeAbandonedMatchNow(){
   const snap = loadResumeSnapshot(); if(!snap) return false;
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
+    resumeDerivedDefs(snap);
     const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
-    delete matchState.savedAt; delete matchState.coin; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2));
+    delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2));
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true;
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
     switchTab('play');
     showToast(TX('toast.picking-up-your-unfinished-match-where'));
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
+}
+function resumeDerivedDefs(snap){
+  matchDefsOverlay = Object.assign({}, snap.defsOverlay);
+  const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
+  if(node) matchLeaderGrantMap = prepareLeaderGrants(node);
+  invalidateCardDefs(); let defs = getCardDefs(), n = 0;
+  const ids = new Set((JSON.stringify(snap.players || {}).match(/"[a-z0-9][\w-]*(?:@lv\d+|~[\w-]+)"/g) || []).map(s=> s.slice(1, -1)));
+  ids.forEach(id=>{ if(defs[id]) return; const root = id.split(/[~@]/)[0]; let mm, d = null;
+    try{ if((mm = /^(.+)@lv(\d+)$/.exec(id)) && node){ levelledEnemyDeck(Object.assign({}, node, {cardLevels: {[mm[1]]: +mm[2]}}), {[mm[1]]: 1}); d = matchDefsOverlay[id]; }
+      else if((mm = /^(.+)~cp(\d+)(?:g(.+))?$/.exec(id))) d = copyDefAt(mm[1], +mm[2], mm[3] == null ? undefined : mm[3] === 'x' ? null : mm[3]); }catch(e){}
+    if(!d && defs[root]) d = Object.assign({}, defs[root], {id, derivedFrom: root, locked: false});
+    if(d){ matchDefsOverlay[id] = d; n++; } });
+  invalidateCardDefs(); defs = getCardDefs();
+  Object.values(matchDefsOverlay).forEach(d=>{ if(d && d.art == null && defs[d.derivedFrom]) d.art = defs[d.derivedFrom].art; });
+  return n;
 }
 let arenaLoadTries = 0;
 function arenaDataReady(){ try{ return typeof CARD_DEFS_BASELINE !== 'undefined' && Object.keys(CARD_DEFS_BASELINE).length > 0 && typeof todaysArenaRuleset === 'function'; }catch(e){ return false; } }
@@ -18882,16 +18910,21 @@ function healMapProgress(){
 setTimeout(()=>{ try{ healMapProgress(); }catch(e){} }, 0);
 const LAST_MAP_KEY = 'bramblewood_last_map_v1';
 function loadLastMap(){ try{ const o = JSON.parse(localStorage.getItem(LAST_MAP_KEY) || 'null'); return o && typeof o.map === 'string' ? o : null; }catch(e){ return null; } }
-function rememberLastMap(mapId, nodeKey){ try{ localStorage.setItem(LAST_MAP_KEY, JSON.stringify({map: mapId, node: nodeKey || null})); }catch(e){} }
-var mapResumeTried = false;
+let lastMapPushT = 0;
+function rememberLastMap(mapId, nodeKey, pick){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) === v) return; localStorage.setItem(LAST_MAP_KEY, v);
+  if(pick){ clearTimeout(lastMapPushT); lastMapPushT = setTimeout(()=>{ try{ livePushProgress(false); }catch(e){} }, 2000); } }catch(e){} }
+var mapResumeTried = false, mapResumed = null;
 function resumeLastMap(){
   if(mapResumeTried) return false; mapResumeTried = true;
   try{
-    if(conquestSelectedMap !== CONQUEST_MAPS[0].id || conquestSelectedNodeKey) return false;
-    const last = loadLastMap(), m = last && CONQUEST_MAPS.find(x=> x.id === last.map);
-    const ok = m && !(typeof dungeonHiddenFromPlayer === 'function' && dungeonHiddenFromPlayer(m)) && isMapUnlocked(m, loadConquestProgress());
+    const untouched = mapResumed ? conquestSelectedMap === mapResumed.map && conquestSelectedNodeKey === mapResumed.node : conquestSelectedMap === CONQUEST_MAPS[0].id && !conquestSelectedNodeKey;
+    if(!untouched) return false;
+    const last = loadLastMap(), m = last && CONQUEST_MAPS.find(x=> x.id === last.map), prog = loadConquestProgress();
+    const ok = m && !(typeof dungeonHiddenFromPlayer === 'function' && dungeonHiddenFromPlayer(m)) && isMapUnlocked(m, prog);
     const to = ok ? m : healMapProgress(); if(!to) return false;
-    conquestSelectedMap = to.id; return true;
+    const ni = ok && last.node ? (to.nodes || []).findIndex(n=> n.key === last.node) : -1; let nodeKey = null;
+    try{ if(ni >= 0 && isNodeVisible(to, to.nodes[ni], ni, prog)) nodeKey = last.node; }catch(e){}
+    conquestSelectedMap = to.id; conquestSelectedNodeKey = nodeKey; mapResumed = {map: to.id, node: nodeKey}; return true;
   }catch(e){ return false; }
 }
 function completeConquestNode(node, rank){
@@ -21278,7 +21311,7 @@ function renderConquestSubTab(body){
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return;
       if(conquestSelectedNodeKey === node.key){ startConquestMatch(map.id, node.key); return; }
-      conquestSelectedNodeKey = node.key; prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
+      conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true);   prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       if(innerWidth <= 820 || (map.endless && map.axis !== 'x')) setTimeout(()=> requestAnimationFrame(()=>{ const main = document.querySelector('.conquest-main'), sel = document.querySelector('.map-node.selected'), panel = document.querySelector('.conquest-main > .conquest-node-panel');
         if(!main || !sel || !panel) return; const nr = sel.getBoundingClientRect(), pr = panel.getBoundingClientRect();
         if(nr.bottom > pr.top - 12) main.scrollBy({top: nr.bottom - (pr.top - 24), behavior: reducedMotion() ? 'auto' : 'smooth'}); }), 20);
@@ -23600,7 +23633,7 @@ function takeFightTicket(mode, nodeKey){
   forcedNextSeed = t.seed;
   return t.id;
 }
-function recordFightAction(m, a){ if(m && Array.isArray(m.transcript) && m.transcript.length < 2000) m.transcript.push(Object.assign({r: m.round||0}, a)); }
+function recordFightAction(m, a){ dbgJ('act', a);   if(m && Array.isArray(m.transcript) && m.transcript.length < 2000) m.transcript.push(Object.assign({r: m.round||0}, a)); }
 async function handInFight(m){
   if(!m || !m.fightSession || m.fightHandedIn) return;
   m.fightHandedIn = true;
@@ -23952,7 +23985,7 @@ function startConquestMatch(mapId, nodeKey, opts){
     leaderDefId: battleMode==='gladiator' ? null : refPlay ? (refPlay.leader && getCardDefs()[refPlay.leader] ? refPlay.leader : null)   : matchLeaderId(),
     leaderUid: battleMode==='gladiator' && players[1].gladiatorLeaderUid!=null ? players[1].gladiatorLeaderUid : null};
   if(c13Test) matchState.adminTest = true;
-  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey); }
+  else { conquestSelectedMap = mapId; conquestSelectedNodeKey = nodeKey; rememberLastMap(mapId, nodeKey, true); }
   if(refPlay){ matchState.adminTest = true; matchState.refDeck = {set: refPlay.set, label: refPlay.multi ? refPlay.label : refSetLabelTX(refPlay.set), mapNo: refPlay.mapNo, level: refPlay.level, pick: refPlay.pick || null};
       }
   if(node.kind === 'dungeon'){ const cfg = dungeonConfig(node), waves = dungeonWaves(node); matchState.dungeon = {cfg, waves, wave:0, startRound:1};
@@ -28141,7 +28174,7 @@ async function waitForBoardEntrances(max){
     await sleep(50);
   }
 }
-function fightSafe(fn, label){ try{ return fn(); }catch(e){ try{ console.error('[fight] ' + (label || 'step') + ' failed', e); }catch(_){} return undefined; } }
+function fightSafe(fn, label){ try{ return fn(); }catch(e){ try{ console.error('[fight] ' + (label || 'step') + ' failed', e); dbgJ('error', {where: label || 'step', msg: String(e && e.message || e).slice(0, 300)}); }catch(_){} return undefined; } }
 const syncPageFlags = (()=>{
   let queued = false;
   const run = ()=>{ queued = false; const b = document.body; if(!b) return;
@@ -28673,6 +28706,7 @@ function renderMatchUI(){
   const isLiveRanked = m.mode==='liveRanked';
   if(isAsync){ if(m.over) clearAsyncMatchState(); else saveAsyncMatchState(); }
   if(RESUMABLE_MODES.has(m.mode)) saveResumeSnapshot();
+  if(dbgOn() && (!dbgCur || dbgCur.game !== matchUidOf(m))) dbgJ('start', {round: m.round || 0});
   const activePid = viewerHandPid(m);
   const me = m.players[activePid];
   const p1 = m.players[1], p2 = m.players[2];
@@ -31450,6 +31484,7 @@ function aiActNow(){
   try{ if(m.engine.setAiLevel) m.engine.setAiLevel(cpuAiLevelOfMatch(m)); }catch(e){}
   if(!(()=>{ try{ return tutorialScriptedCpuPlay(m, events); }catch(e){ return false; } })()) m.engine.aiTakeTurn(m.players, m.sideOf, 2, m.stats, events);
   try{ events.filter(ev=> ev.type==='play' && ev.side==='B').forEach(ev=> maybeDangerWarn(ev.defId)); }catch(e){}
+  dbgJ('cpu', events.filter(ev=> ev.side==='B' && (ev.type==='play' || ev.type==='pitch' || ev.type==='discard')).map(ev=> [ev.type, ev.defId, ev.uid]));
   const firstPlay = events.findIndex(ev=> ev.type==='play');
   const now = firstPlay < 0 ? events : events.slice(0, firstPlay + 1), later = firstPlay < 0 ? [] : events.slice(firstPlay + 1);
   const ARRIVAL_NOW = new Set(['play', 'lumber', 'pitch', 'draw', 'discard', 'converge']);
@@ -32103,8 +32138,21 @@ async function autoplayStep(){
   }catch(e){} finally{ m._autoBusy = false; }
 }
 bwLoop(()=>{ try{ autoplayStep(); }catch(e){} }, 900, ()=> !!matchState);
+function fightAnimating(){ try{
+  if(window.gsap && gsap.globalTimeline.getChildren(true, true, false).some(t=> t.isActive() && t.repeat() !== -1)) return true;
+  return document.getAnimations().some(a=> a.playState === 'running' && isFinite(a.effect && a.effect.getComputedTiming().endTime)); }catch(e){ return false; } }
+function fightLockNet(m){
+  const now = performance.now();
+  if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
+  if(document.querySelector(BLOCKING_UI_SEL) || fightAnimating()) return false;
+  dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving'}, dbgLock(m)));
+  try{ console.warn('[fight] a round held the input with nothing moving; finishing it'); }catch(e){}
+  fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true;
+}
+const BLOCKING_UI_SEL = '.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])';
 function fightWatchdog(){
   const m = matchState; if(!m || m.over || m.fxLib || m.testKit || m.mode==='pc' || m.mode==='liveRanked') return;
+  if(fightLockNet(m)) return;
   if(!m._needsCommit || m.resolving || m._committing || m._coachWait || m.awaitingPass){ m._stuckSince = 0; return; }
   const now = performance.now();
   if(!m._stuckSince){ m._stuckSince = now; return; }
@@ -32114,6 +32162,71 @@ function fightWatchdog(){
   afterPlayerAction(activePlayerId(m));
 }
 bwLoop(()=>{ try{ fightWatchdog(); }catch(e){} }, 1000, ()=> !!matchState);
+const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;
+let dbgCur = null, dbgSaveT = 0;
+function dbgOn(){ return typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin === true; }
+function dbgPhase(m){ return !m ? '' : m.over ? 'over' : m._upkeep ? 'upkeep' : m.resolving ? 'fight' : m._coachWait ? 'lesson' : m._committing ? 'commit' : 'turn'; }
+function dbgLock(m){ const now = performance.now(); return !m ? null : {resolving: !!m.resolving, upkeep: !!m._upkeep, lesson: !!m._coachWait, awaitingPass: !!m.awaitingPass, autoBusy: !!m._autoBusy,
+  committingMs: m._committing ? Math.round(now - (m._committingAt || now)) : 0, quietMs: m.resolving ? Math.round(now - (m._rrBeat || now)) : 0, step: m._replayIdx,
+  prompt: [...document.querySelectorAll('.coach-tip, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden]), .modal-overlay:not([hidden]), .vs-screen')].map(e=> e.id || String(e.className).slice(0, 60)).slice(0, 4)}; }
+function dbgLoad(){ try{ const a = JSON.parse(localStorage.getItem(DBGJ_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function dbgSideCards(p){ if(p && p.deckCounts) return Object.assign({}, p.deckCounts); const out = {}, seen = new Set(); try{ JSON.stringify(p, (k, v)=>{ if(v && typeof v === 'object' && v.defId && v.uid != null && !seen.has(v.uid)){ seen.add(v.uid); out[v.defId] = (out[v.defId] || 0) + 1; } return v; }); }catch(e){} return out; }
+function dbgStart(m){
+  const game = matchUidOf(m); if(dbgCur && dbgCur.game === game) return;
+  const old = dbgLoad().find(g=> g && g.game === game);
+  if(old){ dbgCur = old; dbgCur.log.push([Date.now() - old.t0, 'resume', m.round || 0, '', {seed: currentMatchSeed}]); return; }
+  const mine = dbgSideCards(m.players[1]), defs = {}; Object.keys(mine).forEach(id=>{ if(/[~@]/.test(id) && matchDefsOverlay[id]) defs[id] = Object.assign({}, matchDefsOverlay[id], {art: undefined}); });
+  let castle = null; try{ castle = myCastleDef(); }catch(e){}
+  dbgCur = {v: 1, game, at: new Date().toISOString(), t0: Date.now(), build: BUILD_ID, mode: m.mode, node: m.conquestNode ? m.conquestNode.mapId + ':' + m.conquestNode.nodeId : null,
+    seed: currentMatchSeed, bm: m.battleMode || null, leader: m.leaderDefId || null, castle, sides: {1: mine, 2: dbgSideCards(m.players[2])}, defs, log: []};
+}
+function dbgJ(kind, data){ try{
+  if(!dbgOn()) return; const m = typeof matchState !== 'undefined' ? matchState : null;
+  if(m && m.players && !m.fxLib && !m.testKit) dbgStart(m); if(!dbgCur) return;
+  const e = [Date.now() - dbgCur.t0, kind, m ? m.round || 0 : 0, dbgPhase(m)]; if(data !== undefined) e.push(data);
+  dbgCur.log.push(e); if(dbgCur.log.length > 4000) dbgCur.log.splice(100, 1000);
+  if(!dbgSaveT) dbgSaveT = setTimeout(dbgSave, 1500);
+}catch(e){} }
+function dbgSave(){ dbgSaveT = 0; if(!dbgCur) return; try{
+  let s = JSON.stringify(dbgCur); while(s.length > DBGJ_DEVICE_MAX && dbgCur.log.length > 200){ dbgCur.log.splice(100, Math.ceil(dbgCur.log.length / 4)); s = JSON.stringify(dbgCur); }
+  const all = dbgLoad().filter(g=> g && g.game !== dbgCur.game); all.unshift(dbgCur); localStorage.setItem(DBGJ_KEY, JSON.stringify(all.slice(0, DBGJ_KEEP))); }catch(e){} }
+async function dbgGzip(s){ const buf = await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(), b = new Uint8Array(buf); let t = '';
+  for(let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t); }
+async function dbgRowContext(j){
+  const head = {kind: 'debug-game', v: 1, game: j.game, build: j.build, node: j.node, seed: j.seed, mode: j.mode, at: j.at};
+  let log = j.log, cut = 0;
+  for(let i = 0; i < 12; i++){
+    const body = JSON.stringify(Object.assign({}, j, {log, trimmed: cut || undefined}));
+    const ctx = typeof CompressionStream === 'function' ? Object.assign({}, head, {z: await dbgGzip(body), trimmed: cut || undefined}) : Object.assign({}, head, {j: JSON.parse(body)});
+    if(JSON.stringify(ctx).length <= DBGJ_ROW_MAX) return ctx;
+    const keep = Math.floor(log.length / 2); if(keep < 20) break; cut = j.log.length - keep - 10; log = j.log.slice(0, 10).concat(j.log.slice(-keep));
+  }
+  return Object.assign({}, head, {j: {log: j.log.slice(-20)}, trimmed: j.log.length - 20});
+}
+let dbgUpAt = 0, dbgUpBusy = false;
+async function dbgUpload(why){
+  if(!dbgOn() || !dbgCur || dbgUpBusy || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
+  if(why === 'hidden' && Date.now() - dbgUpAt < 20000) return false;
+  dbgUpBusy = true; dbgUpAt = Date.now(); dbgSave();
+  try{
+    const j = dbgCur, ctx = await dbgRowContext(j), m = typeof matchState !== 'undefined' ? matchState : null;
+    const text = `[debug-game] ${j.node || j.mode} round ${(m && m.round) || '?'}: ${why}`.slice(0, 4000);
+    const { data, error } = await sbClient.from('feedback').insert({category: 'other', text, context: ctx, user_id: cloudUserId}).select('id');
+    if(error) return false;
+    const id = data && data[0] && data[0].id;
+    const r = await sbClient.from('feedback').select('id, created_at, game:context->>game').eq('user_id', cloudUserId).eq('context->>kind', 'debug-game').order('created_at', {ascending: false}).limit(200);
+    const rows = (r && r.data) || [], mine = rows.filter(x=> x.id !== id && x.game === j.game), rest = rows.filter(x=> x.id === id || x.game !== j.game);
+    const drop = mine.concat(rest.slice(DBGJ_ROWS)).map(x=> x.id);
+    if(drop.length) await sbClient.from('feedback').delete().in('id', drop);
+    return true;
+  }catch(e){ return false; } finally{ dbgUpBusy = false; }
+}
+if(typeof window !== 'undefined'){
+  window.addEventListener('error', e=> dbgJ('error', {msg: String(e.message || '').slice(0, 300), at: String(e.filename || '').split('/').pop() + ':' + e.lineno}));
+  window.addEventListener('unhandledrejection', e=> dbgJ('error', {msg: String(e.reason && e.reason.message || e.reason || '').slice(0, 300), rejection: true}));
+  document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(!m || !dbgOn()) return; dbgJ('vis', document.hidden ? 'hidden' : 'shown');
+    if(document.hidden && !m.over){ dbgSave(); dbgUpload('hidden'); } });
+}
 const PLAY_ANIM_GRACE_MS = 450;
 function playAnimWatchdog(){
   if(typeof document === 'undefined' || !hasGsap()) return;
@@ -32198,8 +32311,10 @@ function centreFieldInFs(){
 document.addEventListener('fullscreenchange', ()=> setTimeout(centreFieldInFs, 120));
 window.addEventListener('resize', ()=>{ centreFieldInFs._fitN = 0; centreFieldInFs._gdN = 0; centreFieldInFs(); });
 async function skipTurn(){
-  const m = matchState; if(!m||m.resolving) return;
+  const m = matchState; if(!m) return;
+  if(m.resolving){ fightLockNet(m); return; }
   if(m.awaitingPass) return;
+  if(m._committing && !m._coachWait && performance.now() - (m._committingAt || 0) > 8000){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
   if(m.coop){ gdClaim({kind:'pass'}); return; }
   recordFightAction(m, {a:'pass'});
   if(m.mode==='liveRanked'){
@@ -33288,9 +33403,11 @@ async function castleCrumble(el){
 async function resolveRound(opts){
   const m = matchState; const r0 = m ? m.round : 0;
   try{ return await resolveRoundCore(opts); }
-  catch(e){
-    try{ console.error('[fight] resolveRound failed', e); }catch(_){}
+  catch(e){ try{ console.error('[fight] resolveRound failed', e); }catch(_){} dbgJ('error', {where: 'resolveRound', msg: String(e && e.message || e).slice(0, 300)}); fightRecoverRound(m, r0); }
+}
+function fightRecoverRound(m, r0){
     if(!m || matchState !== m) return;
+    m._rrGen = (m._rrGen || 0) + 1;
     m.resolving = false; m._upkeep = false; m._coachWait = false; m.replayRows = null; m.ending = false; try{ raidReplayReserveEnd(m); }catch(e){}
     try{ document.documentElement.classList.remove('bw-resolving', 'bw-upkeep', 'bw-coach-wait'); hideUpkeepChip(); syncFightTimeScale(m); }catch(_){}
     if(!m._rrCombatDone) m._rrFails = (m._rrFails||0) + 1;
@@ -33309,7 +33426,6 @@ async function resolveRound(opts){
     fightSafe(()=>{ m.engine.draw(m.players[1], 1, 'A', m.stats, ev); m.engine.draw(m.players[2], 1, 'B', m.stats, ev); }, 'draw');
     ev.forEach(x=> fightSafe(()=> pushLog(x)));
     fightSafe(renderMatchUI, 'renderMatchUI');
-  }
 }
 async function resolveRoundCore(opts){
   const m = matchState; if(!m||m.over||m.resolving||m._coachWait) return;
@@ -33319,6 +33435,8 @@ async function resolveRoundCore(opts){
   if(m.forcedWinner == null && !retry) await waitForMatchFx(m);
   if(matchState !== m || m.over || m.resolving) return;
   m.resolving = true; document.documentElement.classList.add('bw-resolving'); syncFightTimeScale(m); updateControlsDisabled();
+  const gen = m._rrGen = (m._rrGen || 0) + 1; m._rrRound0 = m.round; m._rrBeat = performance.now();
+  dbgJ('phase', 'fight');
   fightSafe(()=> ui14SyncFumes(m), 'ui14SyncFumes');
   const events = [];
   m.displayHqHp = {A: m.players[1].hq.hp, B: m.players[2].hq.hp};
@@ -33369,6 +33487,7 @@ async function resolveRoundCore(opts){
   m._replayEvents = mainEvents;
   for(let evIdx=0; evIdx<mainEvents.length; evIdx++){
     const ev = mainEvents[evIdx];
+    if(m._rrGen !== gen) return; m._rrBeat = performance.now();
     m._replayIdx = evIdx;
     if(ev.type==='triggerFired' && ev.hook==='onKill' && !ev._early && killMarks.has(String(ev.uid))){ await Promise.race([launchKillMark(ev.uid), sleep(600)]); if(matchState !== m) return; }
     if(ev._early){ lastVfxKind = vfxKindOf(ev); continue; }
@@ -33532,6 +33651,7 @@ async function resolveRoundCore(opts){
     const waitReplayPromise = (async ()=>{
       let lastWaitVfxKind = null;
       for(const ev of sortedWaitEvents){
+        if(m._rrGen !== gen) return; m._rrBeat = performance.now();
         pushLog(ev); renderVfxForEvent(ev);
         await sleep(delayForEvent(ev, lastWaitVfxKind));
         lastWaitVfxKind = vfxKindOf(ev);
@@ -33563,6 +33683,7 @@ async function resolveRoundCore(opts){
   if(over) revealBoardCardsAtEnd();
   if(dungeonAdvanced){ try{ dungeonWaveVfx(m); }catch(e){} await sleep(900); if(m.coop) await dungeon2Recycle(m); }
   requestAnimationFrame(()=> settleStrayBoardCards()); setTimeout(settleStrayBoardCards, 900);
+  if(m._rrGen !== gen) return; m._rrBeat = performance.now();
   if(!over && !dungeonAdvanced && m.forcedWinner==null && m.enemyBehaviour && m.enemyBehaviour!=='neverSurrender' && enemyIsSpent(m, events)){
     if(m.enemyBehaviour==='surrender'){ if(enemySurrendersNow(m)){ m.forcedWinner = 1; m.endReason = 'surrender'; over = true; } }
     else if(!m.drawOffered){ m.drawOffered = true; setTimeout(()=>{ if(matchState===m && !m.over) showDrawOffer(m); }, 200); }
@@ -33579,6 +33700,7 @@ async function resolveRoundCore(opts){
     noteMatchResultDecided(m);
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;
     m.winner = (m.forcedWinner!=null) ? m.forcedWinner : ((p1dead&&p2dead)?0:(p1dead?2:1));
+    dbgJ('end', {winner: m.winner, reason: m.endReason || null}); dbgUpload('end');
     if(m.xpBefore == null) m.xpBefore = loadXp().xp;
     try{ if(!m.resultLogged){ m.resultLogged = true; pushLog({type:'matchResult', winner:m.winner, reason:m.endReason || null, castle: m.forcedWinner==null && (p1dead || p2dead)}); } }catch(e){}
     let castleFall = null;
@@ -33852,7 +33974,7 @@ async function resolveRoundCore(opts){
     if(!tideAfter.length) fightSafe(()=> raidTideCrests(drawEvents, m), 'raidTideCrests');
     try{ envCardsFire(drawEvents, m); }catch(e){}
     { const upMs = upkeepHoldMs(drawEvents, m);
-      if((upMs > 0 || tideAfter.length) && matchState === m){ m._upkeep = true; document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
+      if((upMs > 0 || tideAfter.length) && matchState === m){ m._upkeep = true; m._rrBeat = performance.now();   document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
         try{ await Promise.all([sleep(upMs), smackSt ? smackSt.wait().catch(()=>{}) : null]);
           if(tideAfter.length && matchState === m){
             fightSafe(()=> raidTideCrests(tideAfter, m), 'raidTideCrests');
@@ -33864,7 +33986,7 @@ async function resolveRoundCore(opts){
   }
   SoundKit.stopAll({graceMs: 450});
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } }
-  m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m);
+  m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn');
   renderMatchUI();
   if(m._raidAlliesDue){ m._raidAlliesDue = false; if(m.raidFull && !m.over && matchState === m) try{ raidAlliesTurn(m, null); }catch(e){} }
   if(m._fieldChilled){ const ids = m._fieldChilled; m._fieldChilled = null; const wait = coldWaveVfx(m); setTimeout(()=> ids.forEach(icePulseVfx), 120 + wait); }
@@ -44576,6 +44698,7 @@ const ui51Back = {armed: false,
   push(){ if(ui51Back.armed) return; try{ history.pushState({bwBack: 1}, ''); ui51Back.armed = true; }catch(e){} },
   topPanel(){ return [...document.querySelectorAll('.modal-overlay')].filter(o=> !o.hidden && o.getClientRects().length).pop() || null; },
   onPop(){ ui51Back.armed = false;
+    if(SETTINGS_OPEN.size){ ui51Back.push(); closeAnyOpenSettingsPanel(); return; }
     const ov = ui51Back.topPanel(), ae = document.activeElement;
     if(ov){ ui51Back.push(); (ae && ov.contains(ae) ? ae : ov).dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true})); return; }
     if(typeof matchState !== 'undefined' && matchState && !matchState.over && document.querySelector('#appWrap.in-match')){ ui51Back.push(); forfeitMatch(); return; }
@@ -48467,7 +48590,8 @@ var Feedback = (function(){
   };
   const loadAdmin = async el=>{ if(!el) return; el.innerHTML = '<p class="panel-sub">Loading…</p>';
     if(typeof sbClient === 'undefined' || !sbClient){ el.innerHTML = '<p class="panel-sub">Offline: no database here.</p>'; return; }
-    const { data, error } = await sbClient.from('feedback').select('*').order('created_at', {ascending:false}).limit(200);
+    let { data, error } = await sbClient.from('feedback').select('*').order('created_at', {ascending:false}).limit(200);
+    data = (data || []).filter(r=> !(r && r.context && r.context.kind === 'debug-game'));
     if(error){ el.innerHTML = `<p class="panel-sub">The feedback table isn't there yet (supabase/migrations/20261015_feedback.sql needs applying), or you can't read it. ${escapeHtml(error.message || '')}</p>`; return; }
     el.innerHTML = (data || []).length ? data.map(r=> `<article class="fb-admin-item"><header><b>${escapeHtml(r.name || 'Guest')}</b><span>${escapeHtml(r.category || '')}</span><span>${escapeHtml(new Date(r.created_at).toLocaleString())}</span><span>${escapeHtml(((r.context||{}).tab || '') + ((r.context||{}).map ? ' · ' + r.context.map : ''))}</span></header><p>${escapeHtml(r.text || '')}</p><details><summary>Context</summary><pre>${escapeHtml(JSON.stringify(r.context || {}, null, 1))}</pre></details></article>`).join('') : '<p class="panel-sub">No feedback yet.</p>';
   };
@@ -49269,7 +49393,7 @@ function wireSettingsButton(idSuffix){
     e.stopPropagation();
     if(panel.hidden) open(); else close();
   });
-  panel.addEventListener('click', e=> e.stopPropagation());
+  panel.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); e.stopPropagation(); });
   if(SETTINGS_OPEN.has(idSuffix)) open();
 }
 var SETTINGS_OPEN = new Set();
@@ -49285,9 +49409,10 @@ function closeAnyOpenSettingsPanel(){
 }
 var settingsChangedAt = -1e9;
 ['change', 'input'].forEach(t=> document.addEventListener(t, e=>{ if(e.target && e.target.closest && e.target.closest('.settings-panel')) settingsChangedAt = performance.now(); }, true));
-document.addEventListener('click', e=>{ const t = e.target; if(t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap'))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); });
+function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t && t.nodeType === 1 && (!t.isConnected || t.closest('.settings-wrap')))) return; if(performance.now() - settingsChangedAt < 800) return; closeAnyOpenSettingsPanel(); }
+document.addEventListener('click', settingsOutsideTap);
+document.addEventListener('pointerup', e=>{ if(e.pointerType === 'touch') settingsOutsideTap(e); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAnyOpenSettingsPanel(); });
-document.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); });
 wireSettingsButton('');
 function closeLanguagePanel(){
   const btn = document.getElementById('langBtn');
