@@ -1,0 +1,107 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-15T06:20:33.274Z",
+ "finished": "2026-12-15T06:42:30.783Z",
+ "durationSec": 1317.5,
+ "args": [
+  "--only-file",
+  "/home/claude/work/price6/step1.json",
+  "--fights",
+  "400,700,1000"
+ ],
+ "head": "e798159e5",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2d663c325035",
+  "stages": [
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "arrow={\"v\":2,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "arrow={\"v\":2,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "dmgType=shock"
+  ]
+ },
+ "counts": {
+  "items": 5,
+  "measured": 5,
+  "reused": 0,
+  "stopped early": 5,
+  "fights saved": 2700,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "12.1455",
+   "new": "11.1088 [10.167, 12.4] at 400 fights, price on carriers 8.824"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "14.0667",
+   "new": "13.0004 [11.9429, 14.4835] at 400 fights, price on carriers 10.824"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "10.5817",
+   "new": "10.0053 [8.9791, 11.1] at 400 fights, price on carriers 4.7"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "12.905",
+   "new": "11.987 [10.9999, 13.4139] at 400 fights, price on carriers 9.4"
+  },
+  {
+   "id": "dmgType=shock",
+   "field": "worth",
+   "old": "-",
+   "new": "2.5816 [2.175, 2.8975] at 700 fights, price on carriers 0"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "why": "under-priced: worth 11.1088 against 8.824 on the carriers"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "why": "under-priced: worth 13.0004 against 10.824 on the carriers"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "why": "under-priced: worth 10.0053 against 4.7 on the carriers"
+  },
+  {
+   "id": "arrow={\"v\":2,\"type\":\"ice\",\"form\":\"bolt\"}",
+   "why": "under-priced: worth 11.987 against 9.4 on the carriers"
+  },
+  {
+   "id": "dmgType=shock",
+   "why": "under-priced: worth 2.5816 against 0 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 5
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-1420.json"
+}

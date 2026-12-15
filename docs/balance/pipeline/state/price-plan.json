@@ -164,7 +164,7 @@
    "id": "arrow",
    "kind": "set",
    "old": 3,
-   "value": 3.5,
+   "value": 4.15,
    "scale": "half",
    "conf": "high",
    "pts": [
@@ -342,14 +342,14 @@
       "form": "bolt"
      },
      "w": 1,
-     "W": 9.4078,
+     "W": 11.987,
      "ci": {
-      "m": 9.4078,
-      "lo": 8.8279,
-      "hi": 10.4416
+      "m": 11.987,
+      "lo": 10.9999,
+      "hi": 13.4139
      },
-     "price": 8.08,
-     "fights": 1000,
+     "price": 9.4,
+     "fights": 400,
      "conf": "high"
     },
     {
@@ -369,9 +369,97 @@
      "price": -4.9,
      "fights": 1000,
      "conf": "high"
+    },
+    {
+     "key": "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+     "n": {
+      "v": 1,
+      "type": "shock",
+      "form": "bolt"
+     },
+     "w": 2,
+     "W": 11.1088,
+     "ci": {
+      "m": 11.1088,
+      "lo": 10.167,
+      "hi": 12.4
+     },
+     "price": 8.824,
+     "fights": 400,
+     "conf": "high"
+    },
+    {
+     "key": "arrow={\"v\":2,\"type\":\"shock\",\"form\":\"bolt\"}",
+     "n": {
+      "v": 2,
+      "type": "shock",
+      "form": "bolt"
+     },
+     "w": 1,
+     "W": 13.0004,
+     "ci": {
+      "m": 13.0004,
+      "lo": 11.9429,
+      "hi": 14.4835
+     },
+     "price": 10.824,
+     "fights": 400,
+     "conf": "high"
+    },
+    {
+     "key": "arrow={\"v\":1,\"type\":\"ice\",\"form\":\"bolt\"}",
+     "n": {
+      "v": 1,
+      "type": "ice",
+      "form": "bolt"
+     },
+     "w": 1,
+     "W": 10.0053,
+     "ci": {
+      "m": 10.0053,
+      "lo": 8.9791,
+      "hi": 11.1
+     },
+     "price": 4.7,
+     "fights": 400,
+     "conf": "high"
+    },
+    {
+     "key": "arrow={\"v\":1,\"type\":\"ice\"}",
+     "n": {
+      "v": 1,
+      "type": "ice"
+     },
+     "w": 1,
+     "W": 5.6392,
+     "ci": {
+      "m": 5.6392,
+      "lo": 4.8178,
+      "hi": 6.611
+     },
+     "price": 5.25,
+     "fights": 200,
+     "conf": "high"
+    },
+    {
+     "key": "arrow={\"v\":2,\"type\":\"ice\"}",
+     "n": {
+      "v": 2,
+      "type": "ice"
+     },
+     "w": 1,
+     "W": 7.8117,
+     "ci": {
+      "m": 7.8117,
+      "lo": 6.5686,
+      "hi": 9.0217
+     },
+     "price": 8.13,
+     "fights": 200,
+     "conf": "high"
     }
    ],
-   "why": "least squares over 12 N"
+   "why": "least squares over 17 N"
   },
   {
    "id": "assault",
@@ -510,25 +598,45 @@
   },
   {
    "id": "blast",
-   "kind": "same",
+   "kind": "set",
    "old": 10,
-   "fit": 10,
+   "value": 9.27,
+   "scale": "n",
+   "conf": "high",
    "pts": [
     {
      "key": "blast=1",
      "n": 1,
-     "w": 1,
-     "W": 9.9994,
+     "w": 2,
+     "W": 10.1796,
      "ci": {
-      "m": 9.9994,
-      "lo": 8.472,
-      "hi": 11.55
+      "m": 10.1796,
+      "lo": 8.6567,
+      "hi": 11.4958
      },
-     "price": 4,
+     "price": 10,
+     "fights": 200,
+     "conf": "high"
+    },
+    {
+     "key": "blast={\"v\":1,\"type\":\"shock\"}",
+     "n": {
+      "v": 1,
+      "type": "shock"
+     },
+     "w": 3,
+     "W": 8.6606,
+     "ci": {
+      "m": 8.6606,
+      "lo": 7.4133,
+      "hi": 9.7934
+     },
+     "price": 7.82,
      "fights": 200,
      "conf": "high"
     }
-   ]
+   ],
+   "why": "least squares over 2 N"
   },
   {
    "id": "bleed",
@@ -2770,10 +2878,9 @@
   },
   {
    "id": "fragile",
-   "kind": "kept",
-   "old": 0,
+   "kind": "same",
+   "old": -1.94,
    "fit": -1.94,
-   "note": "reads nothing on the vanilla carriers (-1.94 <= 0.3): kept",
    "pts": [
     {
      "key": "fragile=1",
@@ -3035,11 +3142,9 @@
   },
   {
    "id": "guard",
-   "kind": "set",
-   "old": 6.5,
-   "value": 3.91,
-   "scale": "n",
-   "conf": "high",
+   "kind": "same",
+   "old": 3.91,
+   "fit": 3.91,
    "pts": [
     {
      "key": "guard=1",
@@ -3055,8 +3160,7 @@
      "fights": 200,
      "conf": "high"
     }
-   ],
-   "why": ""
+   ]
   },
   {
    "id": "guardian",
@@ -3674,11 +3778,9 @@
   },
   {
    "id": "ink",
-   "kind": "set",
-   "old": 0.2,
-   "value": 2.38,
-   "scale": "fixed",
-   "conf": "high",
+   "kind": "same",
+   "old": 2.38,
+   "fit": 2.38,
    "pts": [
     {
      "key": "ink=1",
@@ -3694,8 +3796,7 @@
      "fights": 400,
      "conf": "high"
     }
-   ],
-   "why": ""
+   ]
   },
   {
    "id": "inspiring",
@@ -8847,15 +8948,15 @@
   {
    "pair": "onSpawn>rend",
    "old": 1,
-   "mult": 0.44,
+   "mult": 0.91,
    "note": "",
    "entries": [
     {
      "key": "T:onSpawn>rend {\"on\":\"onSpawn\",\"do\":\"rend\",\"who\":\"enemy\",\"sub\":\"adjacent\",\"amount\":1}",
-     "W": 0.92,
-     "lo": 0.62,
-     "hi": 1.2,
-     "price": 2.1,
+     "W": 0.83,
+     "lo": 0.48,
+     "hi": 1.51,
+     "price": 0.92,
      "fights": 1000,
      "cards": [
       "osprey-plunger"
@@ -8891,6 +8992,7 @@
   "changeling: reads 0.06 < 0.96 (shares a type with partners); kept",
   "converge: reads -0.24 < 0 (needs its targets); kept",
   "dive: value is the part beyond its plus (diveBonus); the measure includes it (dive=2 0; bal33:flying+dive -0.54; bal33:flying+dive=2 1.15; bal33:tide+dive -2.79; bal33:tide+dive=2 -1.25; skm2:tide+dive=2 -0.55): kept",
+  "dmgType: no table entry",
   "drought: reads 0.62 < 1 (Drought only); kept",
   "dry: reads 0.24 < 4 (dry maps only); kept",
   "frost: reads 0.3 < 1.12 (cold maps only); kept",
