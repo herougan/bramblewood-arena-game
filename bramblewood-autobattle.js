@@ -29,7 +29,7 @@ const AB = {
     {key:'armor', value:2, label:'Armor 2'}, {key:'thorns', value:2, label:'Thorns 2'},
     {key:'poison', value:1, label:'Poison 1'}, {key:'flying', value:true, label:'Flying'},
     {key:'regen', value:2, label:'Regeneration 2'}, {key:'bleed', value:1, label:'Bleed 1'},
-    {key:'quick', value:true, label:'Quick'}, {key:'guardian', value:true, label:'Guardian'},
+    {key:'quick', value:true, label:'Speed 2'}, {key:'guardian', value:true, label:'Guardian'},
     {key:'crit', value:true, label:'Critical hits'}, {key:'rage', value:true, label:'Rage'},
   ],
 };

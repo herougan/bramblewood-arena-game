@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 2026-12-15 (package RULES2): the three decisions of 12-14.
-//   1. QUICK-1 a: Swift's label reads Quick everywhere a player reads it (the key swift and its rules stay);
+//   1. QUICK-1 a (Swift reads Quick), reverted by QUICK3 (2026-12-15, QUICK-2): Swift reads Swift again, the name Quick is benched (Speed 2);
 //   2. FRAG1-1 a: Vulnerable benched: Rend (and its kinds) gives Fragile tokens; off every card, out of the Codex glossary and the status lists;
 //   3. ELEM1-1 a: fire thaws Frozen; a unit's frost hit puts Burn out and leaves it Wet; a unit's lightning hit arcs 1 to a unit beside its
 //      target (Wet: +1 and the chain); spread hits do not arc again; a Decaying unit can't heal.
@@ -15,14 +15,13 @@ const so = id=> id===1 ? 'A' : 'B';
 const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), TX = require('../bramblewood-texts.js').TEXT;
 const cards = J('canonical/cards.json');
 
-// ================= 1. QUICK-1: Swift reads Quick =================
-ok(/\{key:'swift', category:'passive', label:TX\('ui\.skn-quick'\), kind:'boolean', desc:\(\)=> TX\('ui\.sk-quick'\)\}/.test(app), '1. the swift skill\'s label and text are the Quick keys');
-ok(TX['ui.skn-quick'] === 'Quick' && /without Quick\./.test(TX['ui.sk-quick']) && /^\s*swift: \(\)=> TX\('ui\.sk-quick'\)/m.test(app), '1. "Quick", one text for the Codex and the card line');
-ok(Object.keys(TX).filter(k=> /\bSwift\b/.test(TX[k]) && k !== 'ui.ui16-prefix-swift' /* a name title, not the skill */).length === 0, '1. no player text names Swift');
-ok(!/'💨 Swift!'|Swift dodge|Swift and Quick|Evasive or Swift|Evasive and Swift|Evasive, Swift/.test(app), '1. no Swift in the app\'s literals (float, Fencing, Web, the canopy fields)');
-{ const mq = J('canonical/map-skills.json').maps.mq; ok(mq.featured.includes('Quick') && !mq.featured.includes('Swift') && mq.ownerPicks.includes('Quick'), '1. Clovermead\'s row in the map skill table reads Quick'); }
+// ================= 1. QUICK-1 a, reverted by QUICK3 (2026-12-15, owner 15:03 QUICK-2: "bench Quick. We can just use Swift for now") =================
+ok(/\{key:'swift', category:'passive', label:'Swift', kind:'boolean'/.test(app) && !/ui\.skn-quick|ui\.sk-quick/.test(app) && !TX['ui.skn-quick'] && !TX['ui.sk-quick'], '1. the swift skill reads Swift again (no Quick label keys)');
+ok(/'💨 Swift!'/.test(app) && /Evasive or Swift units/.test(app) && /Swift and Speed 2 units are Evasive/.test(app) && !/'💨 Quick!'/.test(app), '1. Swift in the app\'s literals (float, Fencing, the undergrowth text)');
+ok(Object.keys(TX).filter(k=> /\bQuick\b/.test(TX[k]) && !/Quick (Attack|Battle|battles)\b|Quicksand/.test(TX[k])).length === 0, '1. no text names the benched Quick (the state reads Speed 2)');
+{ const mq = J('canonical/map-skills.json').maps.mq; ok(mq.featured.includes('Swift') && !mq.featured.includes('Quick') && mq.ownerPicks.includes('Swift'), '1. Clovermead\'s row in the map skill table reads Swift'); }
 ok(/if\(dd\.swift && L\('swift'\) && !webbed && !ad\.swift && !ad\.fencing && rnd\(\) < 0\.5\)/.test(eng) && /return e\.swift \? 0 : 1;/.test(eng), '1. the rules stay: the half dodge and first inside its Speed');
-{ const fr = J('lang/fr.json'), ko = J('lang/ko.json'); ok(fr['Quick'] === 'Rapide' && ko['Quick'] === '신속', '1. the label is in the packs'); }
+{ const fr = J('lang/fr.json'), de = J('lang/de.json'); ok(fr['Quick'] === undefined && de['Quick'] === undefined && !!TX['ui.wind-pill-back'] && /Speed 2/.test(TX['ui.sk-hasten'] + TX['ui.wind-pill-back']), '1. no Quick row in the packs; Hasten / Tailwind read Speed 2'); }
 
 // ---- board helpers (as tests/skills3b-2026-11-27.js)
 const U = (id, effects, o)=> Object.assign({id, name:id, attack:0, health:500, wait:0, cost:0, effects: effects || {}}, o || {});

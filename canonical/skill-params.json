@@ -1127,7 +1127,7 @@
    "number": 2,
    "stat": null,
    "ability": null,
-   "about": "Speed N. kind blitz = Blitz (its swing and shots at Speed 10); kind swift = the skill players read as Quick (RULES2 2026-12-15, QUICK-1 a; was Swift): first inside its Speed and dodges half the swings of units without it. The Quick state (Tailwind, Hasten, Dive: Speed 2) is the retired key quick. (ENG39, decision DES2-3)"
+   "about": "Speed N. kind blitz = Blitz (its swing and shots at Speed 10); kind swift = Swift (first and dodges; on no card). Quick stays its own skill (the Speed 2 name). (ENG39, decision DES2-3)"
   },
   "daunt": {
    "params": {},

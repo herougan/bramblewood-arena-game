@@ -1597,7 +1597,7 @@ function skirmishFieldChips(mapId, draft){
   if(eff.bossSurge) add('bossSurge', true, '💥', `Boss surge +${eff.bossSurge.atk}/+${eff.bossSurge.hp}`, 'The boss arrives stronger.'); else if(exp.bossSurge === false && auto.bossSurge) add('bossSurge', false, '💥', 'Boss surge (off)', '');
   if(eff.enemyOre) add('enemyOre', true, '⛏️', 'Enemy mining', `The enemy digs ${eff.enemyOre.stone || 0} Stone a round${eff.enemyOre.metal ? ` and ${eff.enemyOre.metal} Metal every ${eff.enemyOre.metalEvery || 1}` : ''}.`); else if(exp.enemyOre === false && auto.enemyOre) add('enemyOre', false, '⛏️', 'Enemy mining (off)', '');
   if(Number(eff.lumberEvery) > 0) add('lumberEvery', true, '🪵', `Lumber every ${eff.lumberEvery} rounds`, `Both sides gain 1 Lumber every ${eff.lumberEvery} rounds.`);
-  if(Number(eff.firstBlood) > 0) add('firstBlood', true, '🩸', `First Blood +${eff.firstBlood}`, `The first Quick unit to attack each round hits +${eff.firstBlood}.`);
+  if(Number(eff.firstBlood) > 0) add('firstBlood', true, '🩸', `First Blood +${eff.firstBlood}`, `The first Speed 2 unit to attack each round hits +${eff.firstBlood}.`);
   if(Number(eff.actions) > 1) add('actions', true, '⚡', `${eff.actions} actions a turn`, 'Actions per turn, in the battle box above.');
   if(eff.boon && boonDefOf(eff.boon)){ const st = boonCountOf(draft.deck, eff.boon); add('boon', true, boonDefOf(eff.boon).icon, boonName(eff.boon) + ' (' + TX('ui.df3-theirs') + ')', boonText(eff.boon) + (st ? ' ' + boonCountLine(st) : '')); }
   FIELD_EFFECTS.forEach(f=>{ if(!f.rules || f.arenaOnly || f.group === 'field' || f.group === 'phase' || f.group === 'lumber' || f.group === 'boon') return; const k = Object.keys(f.rules)[0];

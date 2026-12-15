@@ -368,7 +368,7 @@ function formulaParts(cfg){ const g = k=> num(cfg, k), t = (k, label)=> (g(k) ==
   const k = g('scale'), pre = k === 1 ? '' : `${k} × `; // BF5: the scale on the whole N
   // BF7 (2026-10-22): the half-miss m on the stat terms only; Fragile's f on the whole left side (capScores)
   return {cap1: `(${g('attackWeight')}A + H)×m + S ≤ N` /* BUDGET2 (2026-10-31) */, cap2: `A·H×m + S·|S| ≤ ${g('cap2Mult')}×(N/3)²` /* BF6 (owner 15:15); BF7 m on the stats only */, n: `N = ${pre}(Base + Level/${g('levelLinDiv')}) × (1 + Level/${g('levelDiv')})`, zero: `Level 0: ${pre}(Base − ${g('zeroPenalty')})`, scale: k, plain: g('plainBonus'), light: g('lightBonus'), fragile: g('fragileUse'),
-    miss: `m = ${g('missMult')} per half-miss skill (Evasive, Quick, Shadow; Flying ${MISS_MULT_BY.flying}), on the stats only, not on S` /* BF7; BF10 Flying */,
+    miss: `m = ${g('missMult')} per half-miss skill (Evasive, Swift, Shadow; Flying ${MISS_MULT_BY.flying}), on the stats only, not on S` /* BF7; BF10 Flying */,
     fragileText: `Purblind: both left sides × ${g('fragileUse')} (more stats for a card that swings blind); Fragile is a priced skill (BALDEC1)` /* BF7; BALDEC1 2026-12-15 */,
     context: `Context skills ({…}): ${CONTEXT_MULT} × S of the skills in their braces` /* CX2 */,
     shield: `H counts a unit's own Shield as ${g('shieldPerHealth')} Health a point` /* FIN2-c (2026-10-26) */,
