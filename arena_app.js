@@ -20127,14 +20127,29 @@ async function enterLiveMatch(row){
     friendly: row.ranked===false, battleMode: Registry.battleMode(settings.battleMode) ? settings.battleMode : Registry.defaultBattleMode(),
     matchId: row.id, role, mySeat, oppId, oppRating, oppName,
     myDeck: settings.format==='standard' ? loadStandardDeck() : myDeckCounts, myCharacter: myCharacterId, // the deck you queued with is the one your opponent sees
-    oppDeck: oppDeck || {}, oppCharacter: oppCharacter || 'castle',
+    oppDeck: oppDeck || {}, oppCharacter: oppCharacter || 'castle', oppLeader: (mySeat===1 ? row.player2_leader : row.player1_leader) || null, // + RANKDECK1 (2026-12-16): the leader counts toward the rank caps
   });
 }
 
 // 2026-12-16 (package SECREV2): the opponent's deck comes from their browser (find_ranked_match / send_match_invite store it as sent):
 // only cards this game knows, at most DECK_SIZE copies each (an unknown id reached the board's HTML; a count of 1e9 froze the tab)
 function liveKnownDeck(deck){ const defs = getCardDefs(), out = {}; Object.keys(deck || {}).forEach(id=>{ const n = Math.min(DECK_SIZE, Math.floor(Number(deck[id]) || 0)); if(Object.prototype.hasOwnProperty.call(defs, id) && n > 0) out[id] = n; }); return out; }
+// RANKDECK1:BEGIN (tests/rankdeck1-2026-12-16.js evaluates this block)
+// 2026-12-16 (package RANKDECK1): a modified client could still bring token, test or hero cards, or break a copy / rank cap: each side checks the other's deck
+// as the ghosts are checked; an illegal one ends the match before it starts (abandoned on the server: no rating), and the other side hears 'abandon'
+function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCardDefs(), liveKnownDeck(deck), leader ? [leader] : [], true) : []; }
+function liveRefuse(cfg, errs){
+  console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
+  standardMatchActive = false; _stdDefsCache = null;
+  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(()=>{}, ()=>{});
+    const ch = sbClient.channel('live-match-'+cfg.matchId, {config:{broadcast:{self:false}}}), bye = ()=>{ try{ ch.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} };
+    ch.on('broadcast', {event:'look'}, bye); // a side that joins later says hello with its look: tell it too
+    ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
+  showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
+}
+// RANKDECK1:END
 function startLiveRankedMatch(cfg){
+  { const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); } // RANKDECK1 (2026-12-16)
   cfg = Object.assign({}, cfg, {myDeck: publicDeck(cfg.myDeck), oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck))});
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
