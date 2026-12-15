@@ -16386,7 +16386,24 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   #codexBody > .nav2-rail #codexToolbar > .u4-switch{width:auto;}
   #codexBody > .nav2-rail .ux-cx-kinds{flex-wrap:wrap; margin:0;}
 }
-@media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);} }
+@media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);}
+  /* 2026-12-16 (package CONQ1): on a wide screen the floating bar (two rows) lay over the World chip and the first map chips, and over the 🧭 / ⛶ buttons: both start below it */
+  body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + 12px) !important;}
+  body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:calc(var(--nav2-bar-h, 48px) + 12px);} }
+/* 2026-12-16 (package CONQ1, owner 12-14: "no 2.5D or 2D moving background for conquest map"): two layers behind the map: its own art drifting slowly (far) and a drifting mist (near, moves further), both shifting a little with the pointer / scroll
+   (--px / --py from JS). Transforms only (compositor); stills at Effects Low, reduced motion, a hidden tab, a fight or the cave screen. Sits under every chip, node and text (z -1 inside the layout). */
+.conquest-layout{isolation:isolate;}
+.cq-par{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; border-radius:inherit; contain:strict;}
+.cq-par i{position:absolute; inset:-7%; display:block; will-change:transform; translate:calc(var(--px, 0px) * var(--k, 1)) calc(var(--py, 0px) * var(--k, 1));}
+.cq-par-a{--k:1; background:var(--map-art) center / cover no-repeat; animation:cqParA 90s ease-in-out infinite alternate;}
+.cq-par-b{--k:2.4; background:radial-gradient(ellipse 38% 20% at 18% 28%, rgba(255,250,228,.20), transparent 72%), radial-gradient(ellipse 42% 22% at 76% 66%, rgba(255,250,228,.16), transparent 72%), radial-gradient(ellipse 30% 16% at 52% 12%, rgba(255,250,228,.14), transparent 72%); animation:cqParB 55s ease-in-out infinite alternate;}
+.cq-par.tier-2 .cq-par-b{background:radial-gradient(ellipse 38% 20% at 18% 28%, rgba(190,222,255,.20), transparent 72%), radial-gradient(ellipse 42% 22% at 76% 66%, rgba(190,222,255,.16), transparent 72%), radial-gradient(ellipse 30% 16% at 52% 12%, rgba(190,222,255,.14), transparent 72%);}
+@keyframes cqParA{from{transform:scale(1.02) translate3d(-1.5%, -1%, 0);} to{transform:scale(1.06) translate3d(1.5%, 1%, 0);}}
+@keyframes cqParB{from{transform:translate3d(-5%, 0, 0);} to{transform:translate3d(5%, 2%, 0);}}
+html[data-fx="low"] .cq-par i, html[data-fx="none"] .cq-par i{animation:none;}
+#appWrap.in-match .cq-par i, body.cave-screen .cq-par i, html.cq-par-off .cq-par i{animation-play-state:paused;}
+@media (prefers-reduced-motion: reduce){ .cq-par i{animation:none; translate:none;} }
+
 body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 24px);}
 /* 8. Settings on a phone: a bottom sheet */
 @media (max-width:560px){
