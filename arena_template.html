@@ -16390,7 +16390,7 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   /* 2026-12-16 (package CONQ1): on a wide screen the floating bar (two rows) lay over the World chip and the first map chips, and over the 🧭 / ⛶ buttons: both start below it */
   body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + 12px) !important;}
   body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:calc(var(--nav2-bar-h, 48px) + 12px);} }
-/* 2026-12-16 (package CONQ1, owner 12-14: "no 2.5D or 2D moving background for conquest map"): two layers behind the map: its own art drifting slowly (far) and a drifting mist (near, moves further), both shifting a little with the pointer / scroll
+/* 2026-12-16 (package CONQ1, owner 12-14: "no 2.5D or 2D moving background for conquest map"): two layers behind the map: its own art drifting slowly (far) and a drifting mist (near, moves further), both shifting a little with the pointer
    (--px / --py from JS). Transforms only (compositor); stills at Effects Low, reduced motion, a hidden tab, a fight or the cave screen. Sits under every chip, node and text (z -1 inside the layout). */
 .conquest-layout{isolation:isolate;}
 .cq-par{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; border-radius:inherit; contain:strict;}

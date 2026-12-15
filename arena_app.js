@@ -70066,20 +70066,21 @@ function conquestShaderHost(){ return document.getElementById('conquestLayout') 
 // building a new GL context every time, which is what made the effects blink and half-load.
 let conquestMapLayer = null;
 // 2026-12-16 (package CONQ1, owner 12-14: "There is no 2.5D or 2D moving background for conquest map"): two CSS layers behind the map (far: its art, near: a mist in
-// the region's tint) that drift on their own (CSS) and shift a little with the pointer / scroll. JS only sets two custom properties, at most once a frame, and
+// the region's tint) that drift on their own (CSS) and shift a little with the pointer. JS only sets two custom properties, at most once a frame, and
 // only while the map is on screen; the layers stand still at Effects Low, reduced motion, a hidden tab, a fight (CSS + the cq-par-off class).
+let cqParEl = null, cqParRaf = 0;
 function conquestParallaxMount(layout, map){
   if(!layout) return; layout.querySelectorAll(':scope > .cq-par').forEach(e=> e.remove());
   const t2 = tierNum(mapNumberOf(map.id)) === 2;
   layout.insertAdjacentHTML('afterbegin', `<div class="cq-par${t2 ? ' tier-2' : ''}" aria-hidden="true"><i class="cq-par-a"></i><i class="cq-par-b"></i></div>`);
+  cqParEl = layout.querySelector(':scope > .cq-par');
 }
-{ let raf = 0, px = 0, py = 0, sy = 0;
-  const apply = ()=>{ raf = 0; const el = document.querySelector('#conquestLayout > .cq-par'); if(!el) return; el.style.setProperty('--px', px.toFixed(1) + 'px'); el.style.setProperty('--py', (py + sy).toFixed(1) + 'px'); };
-  const queue = ()=>{ if(!raf && !document.hidden && !reducedMotion() && fxAtLeast('med')) raf = requestAnimationFrame(apply); };
-  document.addEventListener('pointermove', e=>{ if(currentTab !== 'play') return; px = (e.clientX / innerWidth - .5) * -14; py = (e.clientY / innerHeight - .5) * -10; queue(); }, {passive:true});
-  document.addEventListener('scroll', e=>{ const t = e.target; if(t && t.classList && t.classList.contains('conquest-main')){ sy = Math.max(-24, Math.min(24, -t.scrollTop * .04)); queue(); } }, {capture:true, passive:true});
-  document.addEventListener('visibilitychange', ()=> document.documentElement.classList.toggle('cq-par-off', document.hidden));
-}
+document.addEventListener('visibilitychange', ()=> document.documentElement.classList.toggle('cq-par-off', document.hidden));
+document.addEventListener('pointermove', e=>{ // one frame flag; the layers' element is the cached cqParEl, so no query or layout read per event
+  if(cqParRaf || !cqParEl || currentTab !== 'play' || document.hidden || reducedMotion() || !fxAtLeast('med')) return;
+  const x = (e.clientX / innerWidth - .5) * -14, y = (e.clientY / innerHeight - .5) * -10;
+  cqParRaf = requestAnimationFrame(()=>{ cqParRaf = 0; if(cqParEl){ cqParEl.style.setProperty('--px', x.toFixed(1) + 'px'); cqParEl.style.setProperty('--py', y.toFixed(1) + 'px'); } });
+}, {passive:true});
 function mountMapShader(host, mapId){
   if(!host || !shadersEnabled()) return null;
   const kind = ShaderM.MAP_KIND[mapId]; if(kind == null) return null;
