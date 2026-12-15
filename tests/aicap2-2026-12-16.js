@@ -7,6 +7,7 @@
 //   3. tools/shot.py --rev serves a commit's files from git (version.json at HEAD), --url / --console are options
 //   4. tools/release/canary.py: its options; picture compare and blank-screen helpers
 //   5. the root-cause skill passes tools/ci/check_skills.py; merge-and-test has the deslop step, release the canary step
+//   6. tools/music/gm_render.mjs / gm_master.py parse; measure_loops.py on a made-up 440 Hz loop
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -26,6 +27,7 @@ if(py('import imagequant').status === 0){
 } else console.log('  (pixelize --colours skipped: no imagequant)');
 
 // 2. deslop on a made-up diff
+const FN = 'aicap2Fixture' + process.pid + 'x' + Date.now();   // a new name each run: in no file git can grep
 const DIFF = `diff --git a/arena_app.js b/arena_app.js
 --- a/arena_app.js
 +++ b/arena_app.js
@@ -35,7 +37,7 @@ const DIFF = `diff --git a/arena_app.js b/arena_app.js
 +try{ console.warn('x'); }catch(e){}
 +console.log('here');
 +// TODO tidy
-+function aicap2FixtureNeverCalledAnywhere(){ return 1; }
++function ${FN}(){ return 1; }
 +// 2026-12-16 (AICAP2): a dated reason stays
 diff --git a/tests/x-2026-12-16.js b/tests/x-2026-12-16.js
 --- a/tests/x-2026-12-16.js
@@ -69,6 +71,17 @@ const sk = cp.spawnSync('python3', ['tools/ci/check_skills.py'], {cwd: ROOT, enc
 ok(sk.status === 0 && fs.existsSync(path.join(ROOT, '.claude', 'skills', 'root-cause', 'SKILL.md')), '5. the root-cause skill exists and check_skills passes (' + (sk.stdout || '').trim().split('\n').pop() + ')');
 ok(/tools\/merge\/deslop\.py/.test(fs.readFileSync(path.join(ROOT, '.claude', 'skills', 'merge-and-test', 'SKILL.md'), 'utf8')), '5. merge-and-test runs deslop');
 ok(/tools\/release\/canary\.py/.test(fs.readFileSync(path.join(ROOT, '.claude', 'skills', 'release', 'SKILL.md'), 'utf8')), '5. the release skill runs the canary');
+
+// 6. the music tools: they parse; measure_loops.py on a made-up loop (a 440 Hz tone, 880 whole cycles in 2 s: centre near 440 Hz, mono, seamless)
+ok(cp.spawnSync('node', ['--check', 'tools/music/gm_render.mjs'], {cwd: ROOT}).status === 0, '6. gm_render.mjs parses');
+ok(cp.spawnSync('python3', ['-m', 'py_compile', 'tools/music/gm_master.py', 'tools/music/measure_loops.py'], {cwd: ROOT}).status === 0, '6. gm_master.py and measure_loops.py compile');
+if(cp.spawnSync('ffmpeg', ['-version']).status === 0){
+  const dir = path.join(tmp, 'loops'); fs.mkdirSync(dir);
+  py(`import numpy as np\nfrom scipy.io import wavfile\nt = np.arange(96000) / 48000; x = (0.3 * np.sin(2 * np.pi * 440 * t) * 32767).astype(np.int16)\nwavfile.write(${JSON.stringify(path.join(dir, '00-tone.wav'))}, 48000, np.stack([x, x], 1))`);
+  const mj = path.join(tmp, 'm.json'), r = cp.spawnSync('python3', ['tools/music/measure_loops.py', dir, '--json', mj], {cwd: ROOT, encoding: 'utf8'});
+  const m = r.status === 0 ? JSON.parse(fs.readFileSync(mj, 'utf8')).tone : {};
+  ok(Math.abs(m.centroid - 440) < 44 && m.corr > 0.999 && m.seam < 99.9 && Math.abs(m.secs - 2) < 1e-6, `6. measure_loops: centre ${m.centroid && m.centroid.toFixed(0)} Hz, corr ${m.corr && m.corr.toFixed(3)}, seam ${m.seam && m.seam.toFixed(1)}`);
+} else console.log('  (measure_loops skipped: no ffmpeg)');
 
 fs.rmSync(tmp, {recursive: true, force: true});
 console.log(fail ? `aicap2: ${fail} of ${n} FAILED` : `aicap2: all ${n} checks passed`); process.exit(fail ? 1 : 0);

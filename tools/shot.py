@@ -61,7 +61,7 @@ async def main(a):
             h = 844 if w < 700 else 860
             pg = await b.new_page(viewport={'width': w, 'height': h}, **({'color_scheme': 'dark'} if a.dark else {}))
             errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
-            if a.console: pg.on('console', lambda m: errs.append('console: ' + m.text()) if m.type == 'error' else None)
+            if a.console: pg.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
             await pg.route('**/gsap.min.js', lambda r: r.fulfill(path=os.path.join(ROOT, 'gsap.min.js')) if os.path.exists(os.path.join(ROOT, 'gsap.min.js')) else r.continue_())
             await pg.add_init_script(SKIP_INTRO)
             await pg.goto(url); await pg.wait_for_timeout(1300)
