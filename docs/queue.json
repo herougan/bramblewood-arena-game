@@ -121,10 +121,10 @@
    "agent": "a6d295546e83973cf",
    "brief": "/home/claude/briefs/shrink2.md",
    "log": "/home/claude/wt-shrink/docs/design/shrink2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T03:38:38",
-   "updated": "2026-12-16T03:38:38",
-   "last_log_line": "- review-fix round: items 1-7 done; full run of 146 tests in mine and base started (/tmp/s2/run-*.txt)",
+   "updated": "2026-12-16T04:14:04",
+   "last_log_line": "- review fixes done: 146 tests 100 pass / 42 fail in both mine and base, same failing set, per-test fail/crash counts equal (pro flaky 127/128); perf1205d, perf6, content2/10/17/18 pass; hub check ok;",
    "review": ""
   },
   {
