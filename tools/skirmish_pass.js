@@ -686,7 +686,9 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     if(!cands.length && !good(start.win)){ // no deck of the list fills the fight under K14 (a side map's list is mostly not map-unique): what would it reach without K14?
       const free = pickSet(false); if(free.length){ const r = T(free[0].d, 'weakest without K14 (no K14-legal deck)'); trail.push({what: r.what, win: r.win, p: Math.round(free[0].p * 1000) / 1000, deck: free[0].d});
         k14Blocks = {win: r.win, reaches: r.win >= lo, deck: free[0].d, noLegalDeck: true}; } }
-    if(RANDOM && !good(start.win)){ const set = pickSet(true), idx = [...set.keys()];
+    // drawn with every card up to its copy cap, then held to K14 as legal() does (no worse than the deck): sampling K14's 1-copy cap draws
+    // decks of singles, all weaker than a deck that already holds its map's own 4-ofs
+    if(RANDOM && !good(start.win)){ const set = pickSet(false).filter(c=> legal(c.d, true)), idx = [...set.keys()];
       for(let i = idx.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
       // ranked as curve's P: the gap, then (10 points a whole bramble) your bramble's damage, so a fight stuck at 100% still ranks its decks
       const P = r=> off(r.win) + 10 * (start.win > want ? 1 - r.hpLost / 100 : r.hpLost / 100);
