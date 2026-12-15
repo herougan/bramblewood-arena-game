@@ -15899,7 +15899,7 @@ css('sight', `.board-card.fxb-cantsee{position:relative;}
 .board-card.fxb-cantsee.fxb-why-sun.fxb-look-A .card-tile .ico{filter:brightness(1.15) saturate(.6) contrast(.8);}
 .fxb-glare{position:absolute; left:0; right:0; top:0; height:60%; z-index:7; pointer-events:none; border-radius:8px 8px 0 0; overflow:hidden;}
 .fxb-glare::before{content:''; position:absolute; top:-30%; left:-60%; width:45%; height:160%; transform:rotate(22deg); background:linear-gradient(90deg, transparent, rgba(255,250,220,.85), transparent); animation:fxbGlare 4.6s ease-in-out infinite;}
-@keyframes fxbGlare{0%,55%{left:-60%;} 85%,100%{left:120%;}}
+@keyframes fxbGlare{0%,55%{translate:0 0;} 85%,100%{translate:400% 0;}} /* 2026-12-16 (package LAG3, LAGSCAN1 #5): left -60% -> 120% of the box = 180 / 45 of the glare's own width, as a translate */
 .fxb-mooncloud{position:absolute; left:6%; right:6%; top:10%; height:40%; z-index:7; pointer-events:none; border-radius:50%;
   background:radial-gradient(ellipse at 50% 50%, rgba(170,190,240,.55), rgba(90,110,170,.25) 55%, transparent 75%); filter:blur(2px); animation:fxbCloud 5s ease-in-out infinite alternate;}
 @keyframes fxbCloud{to{transform:translateX(6%) scale(1.06); opacity:.7;}}
