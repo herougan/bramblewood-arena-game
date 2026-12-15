@@ -32,7 +32,7 @@ python3 tools/shot.py --screen forge --clip ".some-panel" --widths 390   # one e
 python3 tools/shot.py --screen codex --dark                          # dark mode check (style guide section 8)
 python3 tools/shot.py --js "switchTab('play'); startConquestMatch('m1','0-4')" --wait 2500 --name fight
 ```
-Screens: home map codex deck nest shop profile admin forge fight. Pictures land in `tests/out/shots/` (gitignored); view them. Avoid `--full` on long pages. Keep a picture worth keeping in `docs/screens/<pkg>/`.
+Screens: home map codex deck nest shop profile admin forge fight. Pictures land in `tests/out/shots/` as WebP (gitignored); view them. Avoid `--full` on long pages. Keep a picture worth keeping with `--out docs/screens/<pkg>` (WebP only there: `docs/screens/README.md`).
 
 ## Animation rules that bit us before
 - GSAP owns `transform` on cards. Ambient CSS motion uses `translate` / `scale`, with selectors wrapped in `:where()` so real animations win.

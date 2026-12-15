@@ -20,7 +20,7 @@ Pick by "would a player tell a friend about this?" Name the moment in one line b
 - One package at a time on the branch you are given; commit small with a dated reason; push after each commit, no force. Log every step in `docs/design/<package>-log-<date>.md` so a resume after a server restart continues.
 - Reuse before adding: an existing look, timing or sound family beats a new one. Every new look stays inside the performance guardrails (`docs/workflows/ui.md`; ask for the perf check in your report when a look runs every hit).
 - Build: `python3 assemble_arena.py && mv bramblewood-arena.html index.html`. Never edit index.html, assets/lang/*.js or docs/game-texts.xlsx by hand.
-- Test: smoke, then `--only` on what you touched; look at it with `python3 tools/shot.py` (phone and desktop) and view the shot. Never loosen a test; revert test-written docs/screens files.
+- Test: smoke, then `--only` on what you touched; look at it with `python3 tools/shot.py` (phone and desktop) and view the shot. Never loosen a test; tests write pictures to tests/out/ only (docs/screens is WebP keepers, `docs/screens/README.md`).
 - Balance: a look never changes a rule. If a change touches numbers, timing the CPU reads, or card data, run the cards' tests and say so; road measures go on GitHub (`gh workflow run road-measure.yml`).
 - Each package: a CHANGELOG entry (player-visible first), its own small test when it adds logic.
 

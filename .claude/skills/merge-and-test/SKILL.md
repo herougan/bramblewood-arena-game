@@ -42,13 +42,12 @@ node tests/run.js --only '<package tests>'           # the package's own tests (
 - The pass cache is shared by every worktree (`git rev-parse --git-common-dir` + `/bw-test-cache`; `node tests/run.js --cache-dir` prints it). A skipped test is reported as "cached", never "passed".
 - A timeout under load is not a failure: `node tests/run.js --only '^tests/<name>'` alone before reporting it.
 
-## 3. Revert test-written screenshots
-E2E tests rewrite tracked pictures (`tests/e2e/shots/**`, `docs/screens/**`). Before any commit, or any `git add -A`:
+## 3. Stray pictures (2026-12-15, AGENT2)
+Tests write pictures to `tests/out/` only (gitignored); `docs/screens` holds WebP keepers (`docs/screens/README.md`). Before any commit, or any `git add -A`:
 ```bash
-git status --short | grep -E '\.(png|webp|jpg)$'
-git checkout -- tests/e2e/shots docs/screens         # tracked pictures the run rewrote
+git status --short | grep -E '\.(png|jpg|jpeg|gif)$'      # a stray picture: an old script still writing into the repo
 ```
-Keep only pictures the package meant to add (its `docs/screens/<pkg>/`); delete new untracked test pictures. Revert only paths you have seen in `git status`.
+Delete or revert what you see there (only those paths); a picture worth keeping goes in as WebP: `python3 tools/agent/webp.py <file> --to docs/screens/<pkg>`. `tests/size-budget-2026-12-15.js` fails on a PNG / JPG / GIF in `docs/screens`.
 
 ## 4. Clean up
 ```bash

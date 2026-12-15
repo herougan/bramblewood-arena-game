@@ -53,7 +53,7 @@ python3 tools/text/keyify.py && python3 tools/text/export_texts.py        # afte
 Texts: `bramblewood-texts.js` + `lang/<code>.json`. Art direction: `docs/style-guideline.md`. Never edit `index.html`, `assets/lang/*.js`, `docs/game-texts.xlsx`.
 
 ## Done when
-Both widths viewed (light, and dark if colours changed), texts translated in all 12 packs, area tests green, a CHANGELOG entry at the top of `docs/CHANGELOG.md`, keeper shots in `docs/screens/<pkg>/`.
+Both widths viewed (light, and dark if colours changed), texts translated in all 12 packs, area tests green, a CHANGELOG entry at the top of `docs/CHANGELOG.md`, keeper shots as WebP in `docs/screens/<pkg>/` (`tools/shot.py --out docs/screens/<pkg>`).
 
 ## Report (under 15 lines)
 Player-visible change; files touched; shots viewed (names); the runner's line (passed / failed / cached); anything not checked; owner calls for `docs/decisions.json`.

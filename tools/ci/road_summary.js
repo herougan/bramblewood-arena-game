@@ -7,8 +7,10 @@
 const fs = require('fs');
 const [file, worstN = 8] = process.argv.slice(2);
 if (!file) { console.error('usage: road_summary.js <skirmish-pass-*.jsonl> [worst]'); process.exit(2); }
+// 2026-12-15 (AGENT2): old measure files in docs/balance are gzipped; <file> reads <file>.gz when only that is there
+const readText = f => /\.gz$/.test(f) || (!fs.existsSync(f) && fs.existsSync(f + '.gz')) ? require('zlib').gunzipSync(fs.readFileSync(/\.gz$/.test(f) ? f : f + '.gz')).toString('utf8') : fs.readFileSync(f, 'utf8');
 const by = {};
-fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).forEach(l => { const r = JSON.parse(l); by[r.map + ':' + r.key] = r; });
+readText(file).split('\n').filter(Boolean).forEach(l => { const r = JSON.parse(l); by[r.map + ':' + r.key] = r; });
 const rows = Object.values(by).filter(r => r.target != null && !r.endless && r.mapNo <= 20 && !['mtut', 'mm', 'muc'].includes(r.map));
 const gap = r => r.win - r.target;
 const sum = rs => `${rs.length} fights: ${rs.filter(r => r.lo <= r.win && r.win <= r.hi).length} in band, ` +

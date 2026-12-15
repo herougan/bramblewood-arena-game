@@ -503,7 +503,9 @@ const MAIN_ONLY = argv.includes('--main');
 const MAXMAP = opt('maxmap', null) != null ? +opt('maxmap') : null;
 const all = fights().filter(f=> !ONLY.length || ONLY.includes(f.map) || ONLY.includes(f.key) || ONLY.includes(f.code)).filter(f=> !MAIN_ONLY || (!f.side && !f.endless)).filter(f=> MAXMAP == null || Math.max(f.mapNo, G.mapUnlockNumberOf ? (G.mapUnlockNumberOf(f.map) || 0) : 0) <= MAXMAP); // 2026-11-22: a side map that opens after MAXMAP (The Deep Dark, mjd: Map 10's, opens after Map 21) is out (BAL17-2: tune Maps 0-20 only)
 const OUTDIR = path.join(ROOT, 'docs', 'balance');
-const readJsonl = file=>{ try{ return fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } };
+// 2026-12-15 (AGENT2): old measure files in docs/balance are gzipped; <file> reads <file>.gz when only that is there
+const readText = f => /\.gz$/.test(f) || (!fs.existsSync(f) && fs.existsSync(f + '.gz')) ? require('zlib').gunzipSync(fs.readFileSync(/\.gz$/.test(f) ? f : f + '.gz')).toString('utf8') : fs.readFileSync(f, 'utf8');
+const readJsonl = file=>{ try{ return readText(file).split('\n').filter(Boolean).map(l=> JSON.parse(l)); }catch(e){ return []; } };
 const rowOf = (f, extra)=>{ const {m, n, ...row} = f; return Object.assign(row, extra); };
 if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves for --only fights, and why a move is refused (a debugging aid)
   all.forEach(f=>{ for(const easy of [true, false]){ const mv = curveMoves(f, f.n.deck, easy); console.log(f.code, easy ? 'too easy' : 'too hard', 'themed pool', themedPool(f).length, 'moves', mv.length);

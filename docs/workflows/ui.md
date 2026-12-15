@@ -25,6 +25,6 @@ For screens, layout, the deck editor, Codex, Forge, map, raid UI, filters, anima
 - `tests/game-texts.js` times out when the machine is loaded. If it does, run `python3 tools/text/selftest.py` on its own.
 
 ## Done when
-Shots at both widths have been viewed, the texts are translated, there is a CHANGELOG entry, and screenshots that are worth keeping are in `docs/screens/<pkg>/`.
+Shots at both widths have been viewed, the texts are translated, there is a CHANGELOG entry, and screenshots that are worth keeping are in `docs/screens/<pkg>/` as WebP (`python3 tools/shot.py ... --out docs/screens/<pkg>`; `docs/screens/README.md`).
 
 - 2026-12-14 (UITOOLS1): for any new screen or redesign, follow `.claude/skills/ui-craft/SKILL.md` and run `python3 tools/ui/detect.py` and `python3 tools/ui/squint.py` on the screenshots before showing the owner.

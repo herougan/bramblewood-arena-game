@@ -28,6 +28,8 @@ async function step(args, S) {
   S.inputs.means = means; S.files.push(path.relative(P.ROOT, path.join(dir, 'ref5-road.jsonl')));
   if (/time budget reached/.test(r.out)) { S.status = 'partial'; S.notes.push('time budget reached: run again to go on'); }
 }
-function fileLines(f) { try { return fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch (e) { return []; } }
+// 2026-12-15 (AGENT2): old measure files in docs/balance are gzipped; <file> reads <file>.gz when only that is there
+const readText = f => /\.gz$/.test(f) || (!fs.existsSync(f) && fs.existsSync(f + '.gz')) ? require('zlib').gunzipSync(fs.readFileSync(/\.gz$/.test(f) ? f : f + '.gz')).toString('utf8') : fs.readFileSync(f, 'utf8');
+function fileLines(f) { try { return readText(f).split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch (e) { return []; } }
 function inMaps(n, spec) { return String(spec).split(',').some(p => { const m = /^(\d+)-(\d+)$/.exec(p); return m ? n >= +m[1] && n <= +m[2] : n === +p; }); }
 module.exports = { step };
