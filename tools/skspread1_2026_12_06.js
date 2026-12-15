@@ -29,7 +29,18 @@ print(json.dumps({'fam':P.premieres()['families'],'kit':{k:sorted(v) for k,v in 
   });
   return { maps: out, kit };
 }
-module.exports = { analyse, LIGHT };
+// 2026-12-15 (BALROAD6): okDeck(mapId, key, deck): a road tool's trial deck for one fight adds no SKSPREAD2 break: the map's first fight keeps its
+// count of new skills (or reaches 1), no other fight shows more than max(its count now, 1) (one analyse() per process; later trials of other fights
+// see the maps as they were when it ran)
+let A0 = null;
+function okDeck(mapId, key, deck) {
+  A0 = A0 || analyse(); const o = A0.maps.find(x => x.id === mapId); if (!o) return true;
+  const i0 = o.fights.findIndex(f => f[0] === key); if (i0 < 0) return true;
+  const count = decks => { const c = o.fights.map(() => 0); o.premieres.forEach(f => { const i = decks.findIndex(d => Object.keys(d).some(id => (A0.kit[id] || []).includes(f))); if (i >= 0) c[i]++; }); return c; };
+  const was = count(o.decks), now = count(o.decks.map((d, i) => i === i0 ? deck : d));
+  return now.every((c, i) => i === 0 ? (c === was[0] || c === 1) : c <= Math.max(was[i], 1));
+}
+module.exports = { analyse, LIGHT, okDeck };
 if (require.main === module) {
   const r = analyse();
   if (process.argv.includes('--json')) console.log(JSON.stringify(r.maps));

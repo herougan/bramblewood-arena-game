@@ -407,6 +407,7 @@ const SHIELD_CAP = +opt('shieldcap', 0); // --shieldcap=K: an easy fight's Shiel
 const WIDE = argv.includes('--wide'); // 2026-10-19 (BF3): a wider deck search for the fights still off the curve (round 3)
 const DECKS_ONLY = argv.includes('--decks-only'); // 2026-10-19 (BF3): deck moves only (the enemy's level is the owner's schedule)
 let SK1m = null; const SK1 = ()=> SK1m || (SK1m = require('./road50/skir1_rules.js')); // 2026-12-03 (ROAD50): skir1's deck rules checked before a curve move is taken
+let SKSm = null; const SKS = ()=> SKSm || (SKSm = require('./skspread1_2026_12_06.js')); // 2026-12-15 (BALROAD6): and SKSPREAD2's new-skill spread (okDeck)
 const LEVELS = argv.includes('--levels'); // 2026-12-03 (ROAD50): the Enemy level first, then the Shield, then the deck (curveTune)
 // 2026-12-04 (ROAD53; owner BAL2-1 "use our agreed philosophy and schedule, not my balancing"): --levels wrote per-fight Enemy levels; it is refused
 if(LEVELS){ console.error('--levels: per-fight Enemy levels are off the road (BAL2-1, ROAD53); tune with the Shield and the deck'); process.exit(2); }
@@ -440,7 +441,7 @@ function curveTune(f, band, steps){
         if(f.n.rules && f.n.rules.boon && E.selfishBoonCount && !E.selfishBoonCount(CARD_DEFS_BASELINE, nd, f.n.rules.boon).on) continue; // BAL3: a challenge deck keeps its selfish boon on (DF3)
         if(Object.entries(nd).some(([id, k])=> k > G.maxCopiesForRarity(CARD_DEFS_BASELINE[id].rarity))) continue; // the copy ladder (BAL2)
         if(STRICT && k14Count(f, nd) > k14Count(f, node.deck)) continue; // BAL10 --strict: BAL7's K14 rule may not get worse
-        if(!SK1().ok(f.map, f.key, nd, node.deck)) continue; // 2026-12-03 (ROAD50): no new break of tests/skir1's deck rules (tools/road50/skir1_rules.js)
+        if(!SK1().ok(f.map, f.key, nd, node.deck) || !SKS().okDeck(f.map, f.key, nd)) continue; // 2026-12-03 (ROAD50): no new break of tests/skir1's deck rules (tools/road50/skir1_rules.js); BALROAD6: nor of SKSPREAD2's
         const nn = Object.assign({}, node, {deck: nd}), r = T(nn, mv);
         if(!best || P(r, easy) < P(best.r, easy)) best = {mv, nn, r};
         if(good(best.r.win)) break;
@@ -627,6 +628,9 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
   // 2026-12-15 (BALROAD6): --easy, the other way: fights more than --gap points too easy get a stronger deck from their own list (the strongest
   // legal deck first, then a bisection between the current deck and it); every trial deck also adds no break of skir1's deck rules (SK1)
   const EASY = argv.includes('--easy');
+  // 2026-12-15 (BALROAD6): --scan=K: the predicted strength misleads on many lists (weak --easy's "strongest" decks played easier), so the
+  // one-card steps go by measure: every movable card for every list card (a whole swap), each at K games, the best 4 again at the full games
+  const SCAN = +opt('scan', 0);
   const todo = all.filter(f=>{ const b = rowOfBefore(f); if(!b || f.endless) return false; const bd = bandOf(f, b.win); return bd.curve && (EASY ? b.win - bd.target > GAP : b.win - bd.target < -GAP); })
     .filter((f, i)=> i % NSH === SHARD && !done.has(f.map + ':' + f.key));
   console.log('fights more than', GAP, 'points too hard:', todo.length);
@@ -653,7 +657,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
       const nuTot = x=> Object.keys(x).filter(nonUnique).reduce((t, id)=> t + x[id], 0);
       // K14's leaders are the deck's own (an Auto leader moves with the deck, and a leader is exempt), so each deck is checked as its own node
       const viol = x=> K14.violations(Object.assign({}, f, {n: Object.assign({}, f.n, {deck: x})}), x);
-      if(!SK1().ok(f.map, f.key, d, deck0)) return false;
+      if(!SK1().ok(f.map, f.key, d, deck0) || !SKS().okDeck(f.map, f.key, d)) return false;
       return !k14 || k14Exempt || (viol(d).length <= viol(deck0).length && nuTot(d) <= Math.max(6, nuTot(deck0))); };
     const pred = d=> Object.entries(d).reduce((t, [id, k])=> t + k * str(id), 0);
     const rng = E.mulberry32(H32(f.map + ':' + f.key));
@@ -679,9 +683,9 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     if(!cands.length && !good(start.win)){ // no deck of the list fills the fight under K14 (a side map's list is mostly not map-unique): what would it reach without K14?
       const free = pickSet(false); if(free.length){ const r = T(free[0].d, 'weakest without K14 (no K14-legal deck)'); trail.push({what: r.what, win: r.win, p: Math.round(free[0].p * 1000) / 1000, deck: free[0].d});
         k14Blocks = {win: r.win, reaches: r.win >= lo, deck: free[0].d, noLegalDeck: true}; } }
-    if(cands.length && !good(start.win)){
+    if((cands.length || SCAN) && !good(start.win)){
       const easy = start.win > want; let a = 0, z = cands.length - 1;
-      if(!easy){ // too hard: the weakest legal deck first (is the band reachable at all?), then bisect between it and the current deck
+      if(SCAN){ /* the measured steps below */ } else if(!easy){ // too hard: the weakest legal deck first (is the band reachable at all?), then bisect between it and the current deck
         weakest = T(cands[0].d, 'weakest legal'); keepBest(cands[0].d, weakest);
         if(weakest.win < want - AIM){ // still too hard with the weakest legal deck: would the band be reachable without K14?
           const free = pickSet(false); if(free.length && free[0].p < cands[0].p - 1e-9){ const r = T(free[0].d, 'weakest without K14'); trail.push({what: r.what, win: r.win, p: Math.round(free[0].p * 1000) / 1000, deck: free[0].d});
@@ -696,12 +700,16 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
       }
       // one-card steps around the best deck: its strongest movable card for a weaker list card (too hard) or the reverse (too easy)
       for(let step = 0; step < 3 && !good(best.r.win); step++){
-        const tooHard = best.r.win < want, d = best.d, movable = Object.keys(d).filter(id=> !kept[id]).sort((x, y)=> tooHard ? str(y) - str(x) : str(x) - str(y)).slice(0, 2);
-        const ins = pool.filter(id=> !d[id]).sort((x, y)=> tooHard ? str(x) - str(y) : str(y) - str(x)).slice(0, 3); let stepBest = null;
+        const tooHard = best.r.win < want, d = best.d, movable = Object.keys(d).filter(id=> !kept[id]).sort((x, y)=> tooHard ? str(y) - str(x) : str(x) - str(y)).slice(0, SCAN ? 99 : 2);
+        const ins = pool.filter(id=> !d[id]).sort((x, y)=> tooHard ? str(x) - str(y) : str(y) - str(x)).slice(0, SCAN ? 999 : 3); let stepBest = null; const screened = [];
         for(const out of movable) for(const inn of ins){ const nd = Object.assign({}, d), k = nd[out]; delete nd[out]; const cap = nonUnique(inn) ? 1 : capCopies(inn); nd[inn] = Math.min(k, cap);
           let room = size - deckSize(nd); for(const id of Object.keys(nd).filter(x=> !kept[x]).sort((x, y)=> tooHard ? str(x) - str(y) : str(y) - str(x))){ if(room <= 0) break; const c = nonUnique(id) ? 1 : capCopies(id), add = Math.min(room, c - nd[id]); if(add > 0){ nd[id] += add; room -= add; } }
-          if(room !== 0 || !legal(nd, true)) continue; const r = T(nd, `step: ${out} -> ${inn}`); trail.push({what: r.what, win: r.win, p: Math.round(pred(nd) * 1000) / 1000});
+          if(room !== 0 || !legal(nd, true)) continue;
+          if(SCAN){ const r = measure(f, Object.assign({}, f.n, {deck: nd}), SCAN, TUNE_SEED); screened.push({d: nd, w: r.win, what: `step: ${out} -> ${inn}`}); continue; }
+          const r = T(nd, `step: ${out} -> ${inn}`); trail.push({what: r.what, win: r.win, p: Math.round(pred(nd) * 1000) / 1000});
           if(!stepBest || off(r.win) < off(stepBest.r.win)) stepBest = {d: nd, r}; if(good(r.win)) break; }
+        if(SCAN) screened.sort((x, y)=> off(x.w) - off(y.w)).slice(0, 4).forEach(c=>{ const r = T(c.d, c.what); trail.push({what: r.what, win: r.win, screen: c.w, deck: c.d}); if(!stepBest || off(r.win) < off(stepBest.r.win)) stepBest = {d: c.d, r}; });
+        if(SCAN) trail.push({what: 'screened', n: screened.length});
         if(!stepBest || off(stepBest.r.win) > off(best.r.win) - 2) break; best = stepBest;
       }
     }

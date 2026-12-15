@@ -32,3 +32,12 @@ SKSPREAD2's one-new-skill-in-the-first-fight rule. Leave BALROAD5-3's four (3-A-
 - 22:47 round 2: skirmish_pass weak gained --easy (a stronger deck from the fight's own list: the strongest legal deck, then a bisection)
   and checks skir1's deck rules (SK1) on every trial deck (BALROAD5's 3-A-4 weak deck broke skir1). weak --easy --gap=5 on the 17 too-easy
   fights, weak --gap=10 on 6 too-hard (200 games, seeds 5100): balroad6-strong2 / balroad6-weak2.jsonl, log work/balroad6/weak2.log.
+- 22:55 round 2 (weak, 200 games, seeds 5100): weak --easy's "strongest legal" decks (by the card pass's predicted strength) played EASIER
+  (2-4 82.5 -> 87, 10-7 51.5 -> 67.5, 6-5 80 -> 96, 10-4 79.5 -> 98): the predictor misleads on enemy decks; weak (too hard) bisections
+  worked. Verified at 200 games on 9100 (balroad6-v2): kept 4 (balroad6-fixes2-kept.jsonl): 5-5 Eagle Stoop 52.5 -> 71.5 IN, 9-5 Sulfur
+  Vent Path 48 -> 55.5 IN, 20-8 The Dry Well 49 -> 60 IN, 2-2 Wing Lines 100 -> 97.5 (out); 6-1 Leech Pools 99.5 -> 96.5 IN but breaks
+  SKSPREAD2 (Anhinga Spearbird brings Ambush to Map 6's first fight: 2 new skills): dropped; 2-5 worse (50 -> 55): dropped.
+  Projected main in band 118 (balroad6-b3).
+- 23:00 tools: skspread1 okDeck (a trial deck adds no SKSPREAD2 break), checked by curve and weak beside SK1; weak --scan=K: the one-card
+  steps by measure (every movable card x every list card, whole swaps, K games each, the best 4 again at the full games).
+- 23:02 round 3: weak --scan=40 (200 games, seeds 5100) on the 22 main fights still out but BALROAD5-3's: balroad6-scan3e / -scan3h.jsonl.
