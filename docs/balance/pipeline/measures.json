@@ -241656,6 +241656,274 @@
    "measuredAt": "2026-11-20T22:56:39.910Z",
    "seconds": 79,
    "note": "2026-12-15 (BALDEC1): moved out of the global context: it measured ENG50's rule (allies played come in +0/+N), not the owner's new Armourer (ARMOURER2-1)."
+  },
+  "global|arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}": {
+   "key": "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "arrow",
+   "class": "keyword",
+   "kind": "measure",
+   "n": {
+    "v": 1,
+    "type": "shock",
+    "form": "bolt"
+   },
+   "nCards": 2,
+   "cards": [
+    "coral-current-eel",
+    "electric-ray"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 12.1455,
+     "lo": 10.4553,
+     "hi": 13.6136
+    }
+   ],
+   "fingerprint": "2fddbd93a8bf",
+   "canonRate": {
+    "m": 0.0224,
+    "lo": 0.0194,
+    "hi": 0.0276
+   },
+   "statRate": {
+    "m": 0.027,
+    "lo": 0.0185,
+    "hi": 0.035
+   },
+   "kappa": {
+    "m": 1.2063,
+    "lo": 0.819,
+    "hi": 1.505
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.002,
+    "worthStat": {
+     "m": -0.0741,
+     "lo": -0.8837,
+     "hi": 0.4586
+    }
+   },
+   "test": {
+    "effects": {
+     "arrow": {
+      "v": 1,
+      "type": "shock",
+      "form": "bolt"
+     }
+    },
+    "gain": 0.288,
+    "worth": {
+     "m": 12.8675,
+     "lo": 10.8181,
+     "hi": 14.3
+    },
+    "worthRuler": {
+     "m": 12.1455,
+     "lo": 10.4553,
+     "hi": 13.6136
+    },
+    "worthStat": {
+     "m": 10.6667,
+     "lo": 8.0945,
+     "hi": 14.7368
+    },
+    "price": 6.624,
+    "net": 5.5215,
+    "verdict": "under-priced",
+    "between": [
+     "onReadyGold 1 (6.65)",
+     "-"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-14T23:53:08.778Z",
+   "seconds": 274
+  },
+  "global|blast={\"v\":1,\"type\":\"shock\"}": {
+   "key": "blast={\"v\":1,\"type\":\"shock\"}",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "blast",
+   "class": "keyword",
+   "kind": "measure",
+   "n": {
+    "v": 1,
+    "type": "shock"
+   },
+   "nCards": 3,
+   "cards": [
+    "voltaic-eel",
+    "voltwing-bat",
+    "thunder-lizard"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 8.6606,
+     "lo": 7.4133,
+     "hi": 9.7934
+    }
+   ],
+   "fingerprint": "2fddbd93a8bf",
+   "canonRate": {
+    "m": 0.0224,
+    "lo": 0.0194,
+    "hi": 0.0276
+   },
+   "statRate": {
+    "m": 0.027,
+    "lo": 0.0185,
+    "hi": 0.035
+   },
+   "kappa": {
+    "m": 1.2063,
+    "lo": 0.819,
+    "hi": 1.505
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.002,
+    "worthStat": {
+     "m": -0.0741,
+     "lo": -0.8837,
+     "hi": 0.4586
+    }
+   },
+   "test": {
+    "effects": {
+     "blast": {
+      "v": 1,
+      "type": "shock"
+     }
+    },
+    "gain": 0.21,
+    "worth": {
+     "m": 9.3826,
+     "lo": 7.8597,
+     "hi": 10.3164
+    },
+    "worthRuler": {
+     "m": 8.6606,
+     "lo": 7.4133,
+     "hi": 9.7934
+    },
+    "worthStat": {
+     "m": 7.7778,
+     "lo": 6.0286,
+     "hi": 10.6512
+    },
+    "price": 7.82,
+    "net": 0.8406,
+    "verdict": "within its interval",
+    "between": [
+     "onReadyGold 1 (6.65)",
+     "-"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-14T23:53:28.348Z",
+   "seconds": 20
+  },
+  "global|arrow={\"v\":2,\"type\":\"shock\",\"form\":\"bolt\"}": {
+   "key": "arrow={\"v\":2,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "ctx": "global",
+   "bramble": 15,
+   "id": "arrow",
+   "class": "keyword",
+   "kind": "measure",
+   "n": {
+    "v": 2,
+    "type": "shock",
+    "form": "bolt"
+   },
+   "nCards": 1,
+   "cards": [
+    "electric-catfish"
+   ],
+   "fights": 200,
+   "converged": true,
+   "stages": [
+    {
+     "fights": 200,
+     "m": 14.0667,
+     "lo": 12.1892,
+     "hi": 15.4528
+    }
+   ],
+   "fingerprint": "2fddbd93a8bf",
+   "canonRate": {
+    "m": 0.0224,
+    "lo": 0.0194,
+    "hi": 0.0276
+   },
+   "statRate": {
+    "m": 0.027,
+    "lo": 0.0185,
+    "hi": 0.035
+   },
+   "kappa": {
+    "m": 1.2063,
+    "lo": 0.819,
+    "hi": 1.505
+   },
+   "placebo": {
+    "effects": {
+     "skill2Placebo": true
+    },
+    "gain": -0.002,
+    "worthStat": {
+     "m": -0.0741,
+     "lo": -0.8837,
+     "hi": 0.4586
+    }
+   },
+   "test": {
+    "effects": {
+     "arrow": {
+      "v": 2,
+      "type": "shock",
+      "form": "bolt"
+     }
+    },
+    "gain": 0.331,
+    "worth": {
+     "m": 14.7887,
+     "lo": 12.4819,
+     "hi": 16.1888
+    },
+    "worthRuler": {
+     "m": 14.0667,
+     "lo": 12.1892,
+     "hi": 15.4528
+    },
+    "worthStat": {
+     "m": 12.2593,
+     "lo": 9.3824,
+     "hi": 17.2105
+    },
+    "price": 8.624,
+    "net": 5.4427,
+    "verdict": "under-priced",
+    "between": [
+     "onReadyGold 1 (6.65)",
+     "-"
+    ]
+   },
+   "statBase": 16.8,
+   "measuredAt": "2026-12-14T23:53:47.746Z",
+   "seconds": 19
   }
  }
 }
