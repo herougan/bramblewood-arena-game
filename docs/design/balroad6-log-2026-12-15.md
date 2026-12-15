@@ -41,3 +41,14 @@ SKSPREAD2's one-new-skill-in-the-first-fight rule. Leave BALROAD5-3's four (3-A-
 - 23:00 tools: skspread1 okDeck (a trial deck adds no SKSPREAD2 break), checked by curve and weak beside SK1; weak --scan=K: the one-card
   steps by measure (every movable card x every list card, whole swaps, K games each, the best 4 again at the full games).
 - 23:02 round 3: weak --scan=40 (200 games, seeds 5100) on the 22 main fights still out but BALROAD5-3's: balroad6-scan3e / -scan3h.jsonl.
+- 23:08 round 3 (weak --scan=40, seeds 5100) verified at 200 games on 9100 (balroad6-v3): kept 4 (balroad6-fixes3-kept.jsonl): 10-4
+  Thornvine Arch 85.5 -> 78.5 IN, 10-7 The Briar Queen 62.5 -> 43 IN (Clover x4... Field Crow x4 -> Garden Tiger Moth x4), 11-1 Clover
+  Path 100 -> 93 IN, 11-2 Nursery Warren 93 -> 89 IN; dropped 2-5 (50 -> 49, in band but 1 point), 10-2 (worse), 1-5 (worse).
+  skspread2 322/322 with all seven. Projected main in band 122 (balroad6-b4).
+- 23:15 BALROAD5-3 levers (200 games, 9100 / fresh 5100; work/balroad6/lever.js, BALROAD3's probe.js for fields):
+  17-1: Windy 79.5 -> 88 / 75.5 -> 87 (band 82-98), but it repeats 17-2's set (field3 rule 2) and 17-2 without Windy plays 68.5 / 67.5 (77-93): net 0.
+  17-7: its Wildfire is the weight (Thunderstorm alone 81 / 80); Wildfire+Windy 44 -> 51 / 40.5 -> 49.5 (52-68): within 10, not in band.
+  3-A-5 / 3-A-4: a side-map deck rule (the Map 9 deck once Map 8 is cleared) puts 3-A-5 in (40.5 -> 59.5 / 50 -> 63.5) but 3-A-2 / 3-A-3 out
+  (75 -> 94.5 / 95): side in band 8 -> 8; 3-A-4 reaches 21 / 27 at best (no Ink Cloud: 13.5). No lever works cleanly: options unchanged, a line added.
+- 23:20 round 4: curve 200 games, seeds 5100, --wide --steps=3 (+ strict, shieldx 2, hpup) on the 16 main fights still out but the noise
+  ones (9-6, 16-7) and BALROAD5-3's: balroad6-fixes4.jsonl, log work/balroad6/curve4.log.
