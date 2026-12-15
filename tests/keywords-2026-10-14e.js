@@ -131,7 +131,10 @@ function put(e, P, pid, id, slot, ev){ const pl = P[pid]; e.debugSpawnCard(P, so
   ['tornado','avalanche','tsunami','dragonLightning','witherTick','hatch'].forEach(t=> ok(src.includes(`case '${t}':`) && src.includes(`ev.type==='${t}'`), `${t}: a log line and a VFX handler`));
   ok(/const FUTURE_MAPS = \[[\s\S]*?id:'dragonic-spire', name:'Dragonic Spire'[\s\S]*?signature:\['dragonLightning','wither'\][\s\S]*?blurb:/.test(src), 'FUTURE_MAPS lists the Dragonic Spire');
   // 2026-10-16 ("Add 1 card for all our no-card skills"): Thunder Lizard and Corpse-flower Beetle carry them, but on no map yet (no source).
-  ok(!Object.values(base).some(d=> !d.hatchInto && d.source && d.effects && (d.effects.dragonLightning || d.effects.wither)), 'no card you can get has the Spire skills yet');
+  // 2026-12-16 (TESTDEBT2): the owner's Maps 0-40 table (SKMAP2, 12-13; canonical/map-skills.json) features Wither on Death Valley and The Old Bramble, and SKMAP1 / SKMAP2-CARDS
+  // placed its carriers there; Dragon Lightning is still on no card you can get
+  const WITHER_MAPS = Object.entries(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'canonical', 'map-skills.json'), 'utf8')).maps).filter(([, v])=> (v.featured || []).includes('Wither')).map(([k])=> k);
+  ok(!Object.values(base).some(d=> !d.hatchInto && d.source && d.effects && (d.effects.dragonLightning || (d.effects.wither && !WITHER_MAPS.includes(d.source.map || d.source.id)))), `no card you can get has Dragon Lightning; Wither only on the maps the owner's table features it on (${WITHER_MAPS})`);
   const fn = name=>{ const mm = src.match(new RegExp(`function ${name}\\([^)]*\\)\\{[^\\n]*\\}`)); return mm ? eval('(' + mm[0] + ')') : null; };
   const sa = fn('shakeStrengthForArrival'), sh = fn('shakeStrengthForHit');
   ok(sa && sa(20) === 0 && sa(21) > 0 && sa(21) < 0.01 && sa(110) > sa(60) && sa(200) === 1 && sa(500) === 1, 'arrival shake: none to 20 HP, tiny at 21, growing, full at 200');

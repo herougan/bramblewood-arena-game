@@ -19,6 +19,8 @@ async function browser(){
     await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil:'domcontentloaded', timeout:90000});
     await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout:90000});
     const r = await pg.evaluate(()=>{
+      // 2026-12-16 (TESTDEBT2): CODEXDISC1 (12-12) shows an undiscovered skill as (?) on every card face; the player has met Thorns and Snipe here (coachSeen, as the game notes a met skill)
+      coachSeen.add('skill-thorns'); coachSeen.add('skill-snipe');
       const mk = (id, effects)=> ({id, name:id, attack:2, health:3, cost:1, rarity:'common', cardType:'creature', effects});
       const out = {};
       [['tide', {tide:4}], ['thorns', {thorns:2}], ['snipe', {snipe:3}], ['rabid', {rabid:3}], ['rally', {rally:2}], ['dynamite', {dynamite:3}], ['tide1', {tide:true}], ['poison1', {poison:1}], ['evasive', {evasive:true}]].forEach(([k, e])=>{

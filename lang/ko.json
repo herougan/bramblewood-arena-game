@@ -5707,5 +5707,9 @@
  "Treetops: Pounce +2 damage, Swift and Speed 2 units Evasive, no Flying dodge, Bounty +1.": "나무 꼭대기: 덮치기 피해 +2, 날쌘 유닛·속도 2 유닛 회피, 비행 회피 없음, 현상금 +1.",
  "Mud: Wait +{n} on coming in; no Speed 2, Swift or Pounce here (not flyers)": "진흙: 들어올 때 대기 +{n}; 여기서는 속도 2, 날쌘, 덮치기 없음 (비행 제외)",
  "Tailwind: Speed 2!": "순풍: 속도 2!",
- "caught the Tailwind: Speed 2 this round 🪁": "순풍을 탔다: 이번 라운드 속도 2 🪁"
+ "caught the Tailwind: Speed 2 this round 🪁": "순풍을 탔다: 이번 라운드 속도 2 🪁",
+ "The Bramblewood": "브램블우드",
+ "Beyond the Wood": "숲 너머",
+ "Maps 0-20 · The Bramblewood": "맵 0-20 · 브램블우드",
+ "Maps 21-40 · Beyond the Wood": "맵 21-40 · 숲 너머"
 }

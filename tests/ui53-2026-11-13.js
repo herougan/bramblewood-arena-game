@@ -29,8 +29,9 @@ ok(/function ui53PlatesOn\(\)/.test(app) && /gsap\.ticker\.add/.test(app.match(/
 ok(/if\(guards\) ui53PlatesOn\(\);/.test(app), 'the follower starts when a Guardian is drawn');
 { const src = app.match(/function ui53PlatesOn[\s\S]*?\n\}/)[0]; let tick = null;
   const plates = {style: {transform: ''}}, tile = {style: {transform: 'translate(0px, -15px) scale(1.06)'}};
-  const card = {querySelector: s=> s === ':scope > .guard-plates' ? plates : tile};
-  const fn = new Function('hasGsap', 'gsap', 'document', 'var UI53_PLATES_ON = false;' + src + '; return ui53PlatesOn;')(()=> true, {ticker: {add: f=>{ tick = f; }}}, {querySelectorAll: ()=> [card]});
+  // 2026-12-16 (package LAG3): ui53PlatesOn reads a live getElementsByClassName('has-guard') collection and the card's children / classList / contains, so the mock offers them
+  plates.classList = {contains: c=> c === 'guard-plates'}; const card = {classList: {contains: c=> c === 'board-card' || c === 'has-guard'}, children: [plates], contains: n=> n === tile, querySelector: s=> tile}; plates.parentNode = card;
+  const fn = new Function('hasGsap', 'gsap', 'document', 'var UI53_PLATES_ON = false;' + src + '; return ui53PlatesOn;')(()=> true, {ticker: {add: f=>{ tick = f; }}}, {getElementsByClassName: ()=> [card]});
   fn(); tick(); ok(plates.style.transform === tile.style.transform, 'the plates take the lunge transform');
   tile.style.transform = ''; tick(); ok(plates.style.transform === '', 'and let go when the tile rests'); }
 

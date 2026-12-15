@@ -34,7 +34,7 @@ const A = rd('arena_app.js');
   const firstWrite = Math.min(...['gsap.fromTo(', 'gsap.to('].map(s=> T.indexOf(s)).filter(x=> x >= 0)), lastRead = Math.max(T.lastIndexOf('getBoundingClientRect()'), T.lastIndexOf("gsap.getProperty("));
   ok(lastRead > 0 && lastRead < firstWrite, 'snap guard: every rect and gsap property is read before the first write');
   ok(/if\(busy\)\{ last\.set\(el, \{x:0, y:0, w:0, busy:true\}\); return; \}/.test(T) && (T.match(/if\(busy\)\{ last\.set/g) || []).length === 2, 'snap guard: a busy hand tile / board card is not measured');
-  ok(/if\(now > calmAt && \(\+\+nFrame % 3\)\) return;/.test(T) && /window\.snapGuardWake = \(\)=>\{ wake0\(\); calmAt = performance\.now\(\) \+ 1000; \}/.test(G), 'snap guard: every 3rd frame once a second has passed without a wake');
+  ok(/if\(now > calmAt && \(\+\+nFrame % 3\)\) return;/.test(T) && /window\.snapGuardWake = \(\)=>\{ wake0\(\); calmAt = performance\.now\(\) \+ 1000;(?: castleStale = true;)? \}/.test(G), 'snap guard: every 3rd frame once a second has passed without a wake');
   ok(/gsap\.fromTo\(el, \{x:dx, y:dy\}/.test(T) && /gsap\.fromTo\(el, \{x:dx\}, \{x:0/.test(T) && /gsap\.to\(el, \{x:0, y:0, duration: Math\.min\(\.24/.test(T), 'snap guard: the three glides are as they were');
 
   // ---- 4. the rest

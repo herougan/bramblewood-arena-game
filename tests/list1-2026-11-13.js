@@ -35,9 +35,21 @@ const SWAPS = J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\
 const BIOME2_OPS = J('docs/balance/biome2c/list-ops-2026-12-06.json').ops; // 2026-12-06 (BIOME2-C)
 // 2026-12-07 (TESTFIX33): later packages add cards with a dated map-pools.json note "<date> <PKG> <map> (Map N) cards: + a, + b (why)" (CIV2 on mh, 12-06)
 const ADDS = J('canonical/map-pools.json')._changes.map(x => x.match(/^(\d{4}-\d\d-\d\d) [A-Z][A-Z0-9-]* (\S+) \(Map \d+\) cards: ((?:\+ [a-z0-9-]+(?:, )?)+)/)).filter(x => x && x[1] >= '2026-12-06').map(x => [x[2], x[3].match(/[a-z0-9-]+/g)]);
+// 2026-12-16 (TESTDEBT2): + the later packages' dated list moves, in the notes' order (as tests/skir1 reads them): the plan lines of SKMAP1-CARDS, SKMAP2-CARDS and SKPREM1
+// ("<date> (<PKG>): ... <plan>.json: <map> +a,b -c; ..."), and "<date> (<PKG>) add|drop <id> on|off <map>:" from any package (SKPREM1, BALROAD3, BALDEC1; CONSIST1 writes it without the brackets)
+const MOVES = [];
+J('canonical/map-pools.json')._changes.forEach(x => {
+  if (x.slice(0, 10) < '2026-12-02') return; // after CARDMAP1 (the base), as SWAPS: MAPEXEC1's 11-25 add / drop notes are in it already
+  const p = x.match(/^\d{4}-\d\d-\d\d \([A-Z][A-Z0-9-]*\): .*?\.json: (.+)$/);
+  if (p) return p[1].split('; ').forEach(s => { const m = s.match(/^([a-z0-9-]+) \+(\S*) -(\S*)$/); if (m) { m[3].split(',').filter(Boolean).forEach(id => MOVES.push(['drop', id, m[1]])); m[2].split(',').filter(Boolean).forEach(id => MOVES.push(['add', id, m[1]])); } });
+  const a = x.match(/^\d{4}-\d\d-\d\d \(?[A-Z][A-Z0-9-]*\)? (add|drop) (\S+) (?:on|off) (?:\S+\/)?([a-z0-9-]+):/); if (a) MOVES.push([a[1], a[2], a[3]]); });
+// the two SKMAP1-CARDS moves (12-12) its notes don't spell out: Anvil Thrush back on mb (a free-text note: the owner's MAPEXEC1 pick); the Man o' War left m7 unplaced
+// (docs/design/skmap1/plan-11-20c.json: a CONTENT7 proposal awaiting the owner's placement; its note reads "m7 + -")
+MOVES.push(['add', 'anvil-thrush', 'mb'], ['drop', 'man-o-war', 'm7']);
 Object.entries(picks).forEach(([k, e]) => {
   if (cm1[k]) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || [], want = cm1[k].map(id => ({ 'tide-spirit': 'leafy-sea-dragon', 'rimefire-salamander': 'cinder-stoker', 'ashbone-ghoul': 'grave-grin-hyena', 'cinder-skeleton': 'scree-goat', 'phoenix-fledgling': 'secretary-bird-stomper', 'the-contradiction': 'giant-tube-worm', 'salamander-pyromancer': 'komodo-warlord' })[id] || id) /* SKILLVAR1-3's swaps */;
-    const wantNow = BIOME2_OPS.filter(o => o.map === k).reduce((acc, o) => o.op === 'remove' ? acc.filter(x => x !== o.id) : acc.includes(o.id) ? acc : acc.concat(o.id), SWAPS.reduce((acc, [, , mid, a, b]) => mid === k ? acc.map(x => x === a ? b : x) : acc, want)).concat(...ADDS.filter(([m]) => m === k).map(([, ids]) => ids)); // 2026-12-03 (TESTFIX24): + the later dated swaps; 2026-12-06 (BIOME2-C): + the adds / removes of BIOME2-B and -C (docs/balance/biome2c/list-ops-2026-12-06.json)
+    const wantNow0 = BIOME2_OPS.filter(o => o.map === k).reduce((acc, o) => o.op === 'remove' ? acc.filter(x => x !== o.id) : acc.includes(o.id) ? acc : acc.concat(o.id), SWAPS.reduce((acc, [, , mid, a, b]) => mid === k ? acc.map(x => x === a ? b : x) : acc, want)).concat(...ADDS.filter(([m]) => m === k).map(([, ids]) => ids)); // 2026-12-03 (TESTFIX24): + the later dated swaps; 2026-12-06 (BIOME2-C): + the adds / removes of BIOME2-B and -C (docs/balance/biome2c/list-ops-2026-12-06.json)
+    const wantNow = MOVES.filter(([, , m]) => m === k).reduce((acc, [op, id]) => op === 'drop' ? acc.filter(x => x !== id) : acc.includes(id) ? acc : acc.concat(id), wantNow0); // 2026-12-16 (TESTDEBT2): + MOVES
     ok(same(l.filter(id => !(kept(id) && !wantNow.includes(id))), wantNow), `1. ${k}: the list is CARDMAP1's, with the later dated swaps (${l.filter(x => !wantNow.includes(x) && !kept(x)).concat(wantNow.filter(x => !l.includes(x))).join(' ')})`); return; }
   if (e.sub) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || []; /* 2026-11-30 (MAPORDER1-B): a promoted side map's list is its own entry */ ok(e.yes.filter(id => C[id] && !(k === 'm9' && id === 'granite-ox-golem')).every(id => l.includes(id)) /* 2026-11-19 DEC19-DATA (LIST1-1 a): Granite Ox Golem left the Basalt Foundry for Malachite Golem */, `1. side ${k}: every Yes is on its list`); return; }
   // 2026-11-18 (TESTFIX): + BOLT2's moves (owner 11-17 17:32), then FOLD6's list moves and CONTENT13's cards (OWN-1117-3)

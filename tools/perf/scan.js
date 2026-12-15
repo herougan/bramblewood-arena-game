@@ -131,6 +131,7 @@ async function runFights(S, b, c, fx){
         conquestSelectedMap = m.id; playSubTab = 'conquest'; switchTab('play'); const key = nthFightKey(m.id, 3) || nthFightKey(m.id, 1); startConquestMatch(m.id, key, {skipEnergyCost:true, noOpener:true, noAmbush:true}); ${W(3200)}
         try{ skipTriggerLesson(); }catch(e){} const h = document.getElementById('toastHost'); if(h) h.remove(); window.showToast = ()=>{}; const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); ${W(800)} return matchState ? m.id + ' ' + key : 'no match'; })()`);
       await throttle(cdp, cfg.rate); await pg.waitForTimeout(1500 * cfg.rate);
+      if(process.env.SCAN_SHOT){ fs.mkdirSync(process.env.SCAN_SHOT, {recursive: true}); await pg.screenshot({path: path.join(process.env.SCAN_SHOT, `fight-map${mapNo}-${c}.png`)}); } // 2026-12-16 (package LAG3): SCAN_SHOT=dir keeps a picture of the seeded fight (before / after a change)
       if(!/ /.test(started)){ rows.push({name, group: 'LAG1', cfg: c, error: 'fight did not start: ' + started}); await ctx.close(); continue; }
       const idle = [], turn = [], awake = []; // 2026-12-15 (LAG1): LAG1_COUNT adds an 'awake' window: the snap guard woken on a resting board, 2.6 s
 

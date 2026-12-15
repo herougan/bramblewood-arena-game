@@ -6608,11 +6608,25 @@
   .world-card:empty{background:rgba(14,18,22,.35);}
   .wc-name{font-weight:700; font-size:14px;}
   .wc-sub{font-size:12px; opacity:.85; margin-top:4px;}
-  .wc-mini{position:relative; height:46px; margin-top:6px; border-radius:6px; background:radial-gradient(ellipse at 30% 20%, var(--mt-a), var(--mt-b) 55%, var(--mt-c)); overflow:hidden;}
-  .wc-dot{position:absolute; width:6px; height:6px; border-radius:50%; background:#fff; opacity:.55; transform:translate(-50%,-50%);}
-  .wc-dot.done{background:#8fe08a; opacity:1;}
-  .wc-dot.k-boss, .wc-dot.k-finalboss{width:9px; height:9px; background:#ff8a7a;}
-  .wc-dot.k-boss.done, .wc-dot.k-finalboss.done{background:#8fe08a;}
+  /* 2026-12-16 (package WORLDMAP1): map numbers, Maps 0-20 vs 21+ tiers (calm blue from the --wait token), the band labels, the number on the side-nav chips */
+  .world-atlas, .world-edge, .world-edge-here{--wm-gold:#e8c15c; --wm-blue:#6fb3e0;} /* the dark-theme --gold / --wait, pinned: these sit on dark chips in both themes */
+  .wc-num{font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; opacity:.8;}
+  .wd-num{position:absolute; right:-4px; bottom:-4px; min-width:22px; padding:1px 5px; border-radius:999px; background:rgba(14,18,22,.88); border:1.5px solid var(--wm-gold); color:#fff8e6; font-size:12px; font-weight:800; text-align:center; line-height:1.3; z-index:2;}
+  .world-stop.tier-2 .wd-num{border-color:var(--wm-blue); color:var(--page-ink);}
+  .world-stop.tier-2 .world-card{border-color:rgba(111,179,224,.45);} .world-stop.tier-2 .wc-num{color:var(--wm-blue); opacity:1;}
+  .world-trail path.tier-2{stroke:rgba(150,200,235,.6);}
+  .world-band{position:absolute; left:0; right:0; z-index:1; pointer-events:none; text-align:center;}
+  .world-band span{display:inline-block; max-width:92%; padding:4px 12px; border-radius:999px; background:rgba(14,18,22,.72); border:1px solid rgba(230,201,122,.55); color:#fff8e6; font-size:12px; font-weight:800;}
+  .conquest-headline .world-band.tier-1{position:static; text-align:left; margin-top:6px;} /* in the heading, clear of the Home compass and Map 0's card */ .world-band.tier-2{text-align:right; padding-right:3%;} .world-band.tier-2 span{max-width:42%; border-color:var(--wm-blue); color:var(--page-ink);}
+  .world-edge .we-n{font-style:normal; font-size:13px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(14,18,22,.7); border:1px solid var(--wm-gold);}
+  .world-edge .we-n.tier-2{border-color:var(--wm-blue);}
+  .world-edge-here{position:absolute; left:50%; bottom:6px; transform:translateX(-50%); z-index:7; display:flex; flex-direction:column; align-items:center; padding:3px 12px; border-radius:10px; background:rgba(14,18,22,.78); border:1.5px solid var(--wm-gold); color:#fff8e6; text-shadow:none; pointer-events:none; line-height:1.15;}
+  .world-edge-here b{font-size:14px; font-weight:800;} .world-edge-here span{font-size:10.5px; opacity:.85; white-space:nowrap;}
+  .world-edge-here.tier-2{border-color:var(--wm-blue);}
+  /* the left map list: the number at every width, Maps 21-40 behind a divider with a blue edge */
+  .cmi-tier{flex:0 0 auto; align-self:stretch; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:var(--ink-muted); border-top:2px solid var(--wait); padding-top:4px;}
+  .conquest-map-item.tier-2{box-shadow:inset 3px 0 0 var(--wait);}
+  @media (max-width:899px){ .cmi-tier{align-self:center; height:24px; border-top:0; border-left:2px solid var(--wait); padding:0 0 0 2px;} .cmi-tier span{display:none;} }
   .wc-bar{height:4px; border-radius:2px; background:rgba(255,255,255,.18); margin-top:6px; overflow:hidden;}
   .wc-bar span{display:block; height:100%; background:#e9c46a;}
   .conquest-map-item.world-chip .cmi-ico{filter:drop-shadow(0 0 3px rgba(233,196,106,.6));}
@@ -6623,7 +6637,7 @@
   @media (max-width:560px){
     .world-diamond{width:70px; height:70px;} .world-stop .world-diamond{left:-35px; top:-35px;} .world-diamond .wd-ico{font-size:24px;}
     .world-stop .world-card{left:44px;} .world-stop.label-left .world-card{right:44px;}
-    .world-card{min-width:110px; max-width:140px; padding:6px 8px;} .wc-mini{height:34px;} .wc-name{font-size:12.5px;}
+    .world-card{min-width:110px; max-width:140px; padding:6px 8px;} .wc-name{font-size:12.5px;}
   }
   /* Daily dungeons on the World map (2026-10-15, user: "murgle daily dungeon should be shown there as well. Using a consistent
      iconography"): the same compass diamond, smaller, with a 🗝️ tag, on a dotted branch off its map; its card sits under it. */
@@ -7479,9 +7493,9 @@
   .lava-geyser.is-water:not(.is-splash) .lg-col{animation:geyserQuick .55s cubic-bezier(.2,.9,.3,1) forwards;}
   .lava-geyser.is-water:not(.is-splash) b{animation-duration:.6s;}
   @keyframes geyserQuick{0%{transform:scaleY(.2); opacity:0;} 14%{transform:scaleY(1.05); opacity:1;} 55%{opacity:.85;} 100%{transform:scaleY(.7); opacity:0;}}
-  .field-snow{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; border-radius:inherit;}
-  .field-snow i{position:absolute; top:-12px; color:#fff; font-style:normal; opacity:.85; text-shadow:0 0 4px rgba(180,220,255,.9); animation:fieldSnow linear infinite;}
-  @keyframes fieldSnow{0%{top:-14px; translate:0 0; rotate:0deg;} 100%{top:104%; translate:var(--dx,0px) 0; rotate:240deg;}}
+  .field-snow{container-type:size; position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; border-radius:inherit;}
+  .field-snow i{position:absolute; top:-14px; color:#fff; font-style:normal; opacity:.85; text-shadow:0 0 4px rgba(180,220,255,.9); animation:fieldSnow linear infinite;}
+  @keyframes fieldSnow{0%{translate:0 0; rotate:0deg;} 100%{translate:var(--dx,0px) calc(104cqh + 14px); rotate:240deg;}} /* 2026-12-16 (package LAG3, LAGSCAN1 #5): the fall is a translate (container height in cqh), not an animated top: no layout per flake per frame */
   .ice-pulse{position:absolute; inset:-14%; border-radius:18%; pointer-events:none; z-index:9;
     background:radial-gradient(closest-side, rgba(255,255,255,.0) 40%, rgba(200,240,255,.85) 62%, rgba(120,200,255,.55) 78%, transparent 100%);
     box-shadow:0 0 22px rgba(160,220,255,.9), inset 0 0 18px rgba(255,255,255,.8); animation:icePulse .75s cubic-bezier(.2,.8,.3,1) forwards;}
@@ -7722,7 +7736,7 @@
   .inv-new.is-inline{position:static; display:inline-block; transform:none; margin-left:6px; animation:invNewPop .5s cubic-bezier(.2,1.6,.4,1) both;}
   .inv-slot.is-new{border-color:#ff9d3a; box-shadow:0 0 0 2px rgba(255,157,58,.35), inset 0 2px 4px rgba(0,0,0,.18);}
   @keyframes invNewPop{from{opacity:0; transform:translateX(-50%) scale(.4);} to{opacity:1;}}
-  @keyframes invNewBob{0%,100%{margin-top:0;} 50%{margin-top:-2px;}}
+  @keyframes invNewBob{50%{translate:0 -2px;}} /* 2026-12-16 (package LAG3): translate, not margin-top */
   @media (prefers-reduced-motion: reduce){ .inv-new{animation:none;} }
   .inv-kit-note{margin:14px 0 0 !important;}
   .inv-none{margin:0;}
@@ -7921,7 +7935,7 @@
     background:linear-gradient(160deg, #fff4cf 0%, #f2c55a 38%, #c98a1c 62%, #ffe7a3 100%); border:2px solid #fff3c4; color:#3a2304; font:800 16px 'Baloo 2',system-ui,sans-serif;
     box-shadow:0 10px 22px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.7), inset 0 -3px 0 rgba(120,70,0,.35); overflow:hidden;}
   .rr-token::after{content:''; position:absolute; top:-30%; bottom:-30%; width:30%; left:-40%; transform:skewX(-20deg); background:linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); animation:rrGlaze 1.6s ease-in-out .5s infinite;}
-  @keyframes rrGlaze{0%{left:-40%;} 60%,100%{left:130%;}}
+  @keyframes rrGlaze{0%{translate:0 0;} 60%,100%{translate:566.67% 0;}} /* 2026-12-16 (package LAG3): left -40% -> 130% of the token = 170 / 30 of the sheen's own width, as a translate */
   .rr-token-ico{font-size:30px; line-height:1; filter:drop-shadow(0 2px 0 rgba(0,0,0,.25));}
   .rr-dust{position:absolute; left:50%; bottom:-6px; width:140%; height:18px; margin-left:-70%; border-radius:50%; background:radial-gradient(ellipse, rgba(240,225,190,.75), transparent 70%); animation:rrDust .6s ease-out forwards; pointer-events:none;}
   @keyframes rrDust{from{transform:scaleX(.4); opacity:1;} to{transform:scaleX(1.3); opacity:0;}}
@@ -8717,7 +8731,7 @@
     animation:foilScan 2.8s linear infinite;}
   .card-tile.holo-scanline{box-shadow:inset 0 0 0 2px rgba(120,240,255,.6), 0 0 10px rgba(100,220,255,.35);}
   .card-tile.holo-scanline .ico{animation:foilJitter 4s steps(1) infinite;}
-  @keyframes foilScan{to{top:105%;}}
+  @keyframes foilScan{to{translate:0 590.91%;}} /* 2026-12-16 (package LAG3): top -25% -> 105% of the layer = 130 / 22 of the band's own height, as a translate */
   @keyframes foilFlicker{0%,100%{opacity:.5;} 47%{opacity:.3;} 48%{opacity:.62;} 49%{opacity:.5;}}
   @keyframes foilJitter{0%,100%{transform:none;} 47%{transform:translateX(1.5px); filter:drop-shadow(-2px 0 0 rgba(255,0,80,.45)) drop-shadow(2px 0 0 rgba(0,220,255,.45));} 49%{transform:none; filter:none;}}
 
@@ -10366,7 +10380,7 @@
   .tr-van .tv-tyre{fill:var(--trail-tyre);} .tr-van .tv-hub{fill:var(--trail-van-top);} .tr-van .tv-spoke{fill:var(--trail-tyre);}
   .tr-van .tv-wheel{transform-box:fill-box; transform-origin:center;}
   .tr-van.is-driving .tv-wheel{animation:trWheel .35s linear infinite;} .tr-van.is-driving{animation:trBob .3s ease-in-out infinite alternate;}
-  @keyframes trWheel{to{transform:rotate(360deg);}} @keyframes trBob{from{margin-top:0;} to{margin-top:-2px;}}
+  @keyframes trWheel{to{transform:rotate(360deg);}} @keyframes trBob{from{translate:0 -58%;} to{translate:0 calc(-58% - 2px);}} /* 2026-12-16 (package LAG3): translate, not margin-top */
   .tr-prem-cell{grid-row:3; display:grid; place-items:center; height:44px; border-radius:10px; border:1px dashed var(--surface-border); background:color-mix(in srgb, var(--surface-3) 50%, transparent); opacity:.55; filter:grayscale(.85);}
   .tr-prem-cell i{font-style:normal; font-size:18px;}
   .tr-pick-row{min-height:46px;}
@@ -11714,7 +11728,7 @@ html[data-fx="none"] .gd-rank.dg2-award, html[data-fx="none"] .gd-rank.dg2-award
 .lava-geyser.is-water b{background:#e8f8ff; box-shadow:0 0 8px #6cc8ff;}
 .winloss-card.is-tutorial{background:radial-gradient(ellipse at 50% 0%, #4f86d8 0%, #23468f 45%, #142a5e 100%) !important; border-color:#9cc4ff !important;} /* tutorial results are blue (2026-10-12) */
 .winloss-card.is-tutorial .winloss-reason, .winloss-card.is-tutorial p{color:#e6f0ff;}
-body.world-hidden #conquestMapList, body.world-hidden .conquest-world-btn, body.world-hidden .world-edge{display:none !important;}
+body.world-hidden #conquestMapList, body.world-hidden .conquest-world-btn, body.world-hidden .world-edge, body.world-hidden .world-edge-here{display:none !important;}
 body.cq-opening .map-trail-svg{display:none !important;}
 .conquest-layout.world-hidden{grid-template-columns:1fr !important;}
 .map-node.kind-tutorial .tut-num{position:absolute; bottom:-6px; right:-6px; font:800 11px/1 'Baloo 2', system-ui, sans-serif; background:#2b4f8f; color:#fff; border-radius:999px; padding:2px 5px;}
@@ -14372,6 +14386,7 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
    small ✓ once cleared; its name is in the title / aria-label, and a touch-and-hold shows it (u3ChipPeek). Desktop keeps its side
    list of full chips. */
 .conquest-map-item .cmi-num, .conquest-map-item .cmi-tick{display:none;}
+@media (min-width:900px){ .conquest-map-item .cmi-num{display:block; font-weight:800; min-width:1.2em; text-align:center;} } /* 2026-12-16 (WORLDMAP1): the number on the desktop list too */
 @media (max-width:899px){
   body.conquest-full .conquest-maps{padding:12px 8px 4px !important; max-height:none !important; gap:6px !important; box-sizing:border-box;
     width:var(--u3-strip-w, 100%) !important; max-width:100%; flex:0 0 auto !important; align-self:flex-start; border-bottom:0 !important; scrollbar-width:none;}

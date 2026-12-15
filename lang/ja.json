@@ -5705,5 +5705,9 @@
  "Treetops: Pounce +2 damage, Swift and Speed 2 units Evasive, no Flying dodge, Bounty +1.": "樹冠：飛びかかり +2、俊敏ユニットと速度2のユニットは回避を得る、飛行の回避なし、賞金 +1。",
  "Mud: Wait +{n} on coming in; no Speed 2, Swift or Pounce here (not flyers)": "泥：入ると待機+{n}。ここでは速度2・俊足・飛びかかりなし（飛行は除く）",
  "Tailwind: Speed 2!": "追い風：速度2！",
- "caught the Tailwind: Speed 2 this round 🪁": "追い風に乗った：このラウンドは速度2 🪁"
+ "caught the Tailwind: Speed 2 this round 🪁": "追い風に乗った：このラウンドは速度2 🪁",
+ "The Bramblewood": "ブランブルウッド",
+ "Beyond the Wood": "森の彼方",
+ "Maps 0-20 · The Bramblewood": "マップ 0-20 · ブランブルウッド",
+ "Maps 21-40 · Beyond the Wood": "マップ 21-40 · 森の彼方"
 }

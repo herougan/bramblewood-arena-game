@@ -90,8 +90,9 @@ async function browser(){
       // 2026-11-19 (TESTFIX7): FOLD8 folded the owner's 11-18 edits that took Nocturnal off Slow-worm, River Mink and Platypus, the early cards that un-gated it
       // 2026-11-25 (TESTFIX11): MAPEXEC1's list moves and CARDVET1's redesigns put Frostbite and Molting on cards owned before their maps, and took Taunt's early carriers away
       // 2026-12-10 (RDTEST): the redesign (RD34) took Molting off the Harp Seal, its only carrier (Regenerate now); Keen Eye and Nocturnal sit on cards owned before their maps again
-      ok(['tide', 'evasive', 'delivery', 'diurnal', 'inspiring', 'reach', 'chrysalis', 'frostbite', 'keenEye', 'nocturnal'].every(k=> g.s.includes(k)), `@${w} #11 the skills on cards owned before their map are un-gated (${g.s.join(', ')})`);
-      ok(['fireArrow', 'stem', 'taunt'].every(k=> !g.s.includes(k)), `@${w} #11 skills whose early cards can't be owned keep their gate`);
+      // 2026-12-16 (TESTDEBT2): SKPREM1 (12-14) regenerated the obtain maps: Dormouse and Water Shrew, the last ownable Nocturnal cards before Map 1, are Map 7 cards now, so Nocturnal keeps its gate
+      ok(['tide', 'evasive', 'delivery', 'diurnal', 'inspiring', 'reach', 'chrysalis', 'frostbite', 'keenEye'].every(k=> g.s.includes(k)), `@${w} #11 the skills on cards owned before their map are un-gated (${g.s.join(', ')})`);
+      ok(['fireArrow', 'stem', 'taunt', 'nocturnal'].every(k=> !g.s.includes(k)), `@${w} #11 skills whose early cards can't be owned keep their gate`);
       ok(!g.s.includes('sonar') && !g.s.includes('keenSense'), `@${w} #11 Sonar / Keen Sense keep ENG28's gate`);
       ok(g.far < 1 && !g.tide && g.sonar, `@${w} #11 on a fresh save Tide reads as itself, Sonar is still "?" (hidden: ${g.h.join(', ')})`);
       const own = await pg.evaluate("(()=>{ const defs = Object.assign({}, CARD_DEFS_BASELINE, liveCards), id = Object.keys(defs).find(k=> defs[k].effects && defs[k].effects.sonar && !defs[k].token && !defs[k].test); if(!id) return null; grantCardCopy(id, {}); skillRevealMemo = null; return {id, hidden: skillHiddenNow('sonar')}; })()").catch(e=> ({err: String(e)}));

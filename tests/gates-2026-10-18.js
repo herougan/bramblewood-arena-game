@@ -24,9 +24,10 @@ const main = H.mainConquestMaps();
 ok(H.UNCHARTED_LOCK === 'Unlocks beyond the charted maps', `the uncharted lock text (${H.UNCHARTED_LOCK})`);
 main.forEach((m, n)=> ok(H.mapIsCharted(n) === (!m.reserved && m.nodes.length > 0), `Map ${n} (${m.id}) charted = ${H.mapIsCharted(n)}`));
 // 2026-11-30 (MAPORDER1-B, MAPORDER2): the road is charted to Map 42 (Reserved 24, 37-40, 43-49), the Long Burrow is Map 35, the Babel Spire Map 50
-ok([0, 20, 23, 25, 26, 31, 32, 36, 41, 42, 50].every(n=> H.mapIsCharted(n)), 'Maps 0-23, 25-36, 41-42 and 50 are charted');
-[24, 37, 40, 43, 49, 51, -1].forEach(n=> ok(!H.mapIsCharted(n), `Map ${n} is not charted`));
-ok(H.mapLockText(3, 'Map 3') === 'Map 3' && H.mapLockText(40, 'Map 40') === H.UNCHARTED_LOCK, 'mapLockText swaps only an uncharted map');
+// 2026-12-16 (TESTDEBT2): MAPS2 (12-12) and MAPS3 (12-13) charted Maps 24, 37-40 and 43-56 (13 maps after Map 40); Reserved 57-62
+ok([0, 20, 23, 24, 25, 26, 31, 32, 36, 37, 40, 41, 42, 43, 49, 50, 51, 56].every(n=> H.mapIsCharted(n)), 'Maps 0-56 are charted');
+[57, 62, 63, -1].forEach(n=> ok(!H.mapIsCharted(n), `Map ${n} is not charted`));
+ok(H.mapLockText(3, 'Map 3') === 'Map 3' && H.mapLockText(57, 'Map 57') === H.UNCHARTED_LOCK /* 2026-12-16 (TESTDEBT2): was Map 40, charted since MAPS2 */, 'mapLockText swaps only an uncharted map');
 const charted = n=> H.mapIsCharted(n);
 
 // --- 2. every map-number lock goes through the helper
@@ -76,7 +77,7 @@ const mlb = CONQUEST_MAPS.find(m=> m.id === 'mlb');
 // Burrow is a preview again while that switch is on; it still sits on the charted Map 22
 const ddHidden = /^const DAILY_DUNGEONS_HIDDEN = true;/m.test(src);
 // 2026-12-05 (BIOME2-B, owner BIOME2-1 a): the Long Burrow is an endless side dungeon of Caves & Alcoves (Map 33), no longer main Map 35 (Map 35 is the Bamboo Forest)
-ok(mlb && (ddHidden ? mlb.preview : !mlb.preview) && mlb.sub && mlb.parent === 'm4' && main.indexOf(CONQUEST_MAPS.find(m=> m.id === 'm4')) === 33, 'the Long Burrow is a side dungeon of Caves & Alcoves, Map 33 (BIOME2-B), open unless the daily dungeons are hidden');
+ok(mlb && (ddHidden ? mlb.preview : !mlb.preview) && mlb.sub && mlb.parent === 'm4' && main.indexOf(CONQUEST_MAPS.find(m=> m.id === 'm4')) === 9, 'the Long Burrow is a side dungeon of Caves & Alcoves, Map 9 since MAPS2 (BIOME2-B; Map 33 then), open unless the daily dungeons are hidden'); // 2026-12-16 (TESTDEBT2): MAPS2 (owner 12-12 order) moved Caves & Alcoves 33 -> 9
 ok(/preview:!LONG_BURROW_RELEASED/.test(src), 'the switch drives the Long Burrow\'s preview flag');
 
 // the Flea Market sits on Map 31: nothing shows a lock for it

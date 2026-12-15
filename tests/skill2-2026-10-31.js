@@ -36,7 +36,9 @@ const relaid = e => !!e && (/BAL1[0-9]|ENG2\d/.test(e.appliedAt || '') || !!e.sk
   ok(Object.keys(M).length >= 230 && M.placebo, `2. ${Object.keys(M).length} measured items, the placebo among them`);
   const sets = plan.rows.filter(r => r.kind === 'set'); ok(sets.length >= 100, `2. ${sets.length} skill prices set`);
   // 2026-11-04 (TESTFIX1): the price itself may have moved since (BAL10 / BAL12 / BAL14 re-measured in place at bramble 15; ENG21); the history must stay
-  sets.forEach(r => { const e = SK[r.id]; ok(e && e.skill2Was && ((e.value === r.value && (r.pow == null || e.pow === r.pow) && e.scale === r.scale) || ((relaid(e) || near(e.value, e.measuredS, 0.011)) /* the pipeline writes value = measuredS */ && ['n', 'half', 'fixed'].includes(e.scale))), `2. ${r.id}: ${r.value}${r.pow != null ? ' x N^' + r.pow : ''} (${r.scale}) written with its history`); });
+  // 2026-12-16 (TESTDEBT2): SKNEW1 (12-12, owner TOKSK1) gave the haste key a new meaning (N tokens a turn) and moved SKILL2's row to hasteAura, with its history
+  const RENAMED = {haste: 'hasteAura'};
+  sets.forEach(r => { const e = SK[RENAMED[r.id] || r.id]; ok(e && e.skill2Was && ((e.value === r.value && (r.pow == null || e.pow === r.pow) && e.scale === r.scale) || ((relaid(e) || near(e.value, e.measuredS, 0.011)) /* the pipeline writes value = measuredS */ && ['n', 'half', 'fixed'].includes(e.scale))), `2. ${r.id}: ${r.value}${r.pow != null ? ' x N^' + r.pow : ''} (${r.scale}) written with its history`); });
   plan.rows.filter(r => r.kind === 'kept').forEach(r => ok(SK[r.id] && (SK[r.id].value === r.old || relaid(SK[r.id]) || near(SK[r.id].value, SK[r.id].measuredS, 0.011) /* TESTFIX1: re-measured since */), `2. ${r.id}: kept at ${r.old} (${r.note})`));
   // 2026-10-31 (package ENG15): ENG15 reworked and re-priced it (1.4; SKILL2 left it at 2.1, kept as anadEng14Was)
   ok(SK.anadromous && SK.anadromous.value === 1.4 && (SK.anadromous.anadEng14Was || {}).value === 2.1 && !SK.anadromous.skill2Was, '2. Anadromous left to ENG15 (2.1 then; ENG15 re-priced it 1.4)');

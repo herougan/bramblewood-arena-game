@@ -5705,5 +5705,9 @@
  "Treetops: Pounce +2 damage, Swift and Speed 2 units Evasive, no Flying dodge, Bounty +1.": "Cimes : Bond +2 dégâts, unités Rapides et à Vitesse 2 Insaisissables, pas d’esquive en Vol, Prime +1.",
  "Mud: Wait +{n} on coming in; no Speed 2, Swift or Pounce here (not flyers)": "Boue : Attente +{n} en arrivant ; ni Vitesse 2, ni Rapide, ni Bond ici (pas aux volants)",
  "Tailwind: Speed 2!": "Vent arrière : Vitesse 2 !",
- "caught the Tailwind: Speed 2 this round 🪁": "a pris le vent arrière : Vitesse 2 cette manche 🪁"
+ "caught the Tailwind: Speed 2 this round 🪁": "a pris le vent arrière : Vitesse 2 cette manche 🪁",
+ "The Bramblewood": "Le Bois-Ronce",
+ "Beyond the Wood": "Au-delà du Bois",
+ "Maps 0-20 · The Bramblewood": "Cartes 0-20 · Le Bois-Ronce",
+ "Maps 21-40 · Beyond the Wood": "Cartes 21-40 · Au-delà du Bois"
 }

@@ -13,6 +13,13 @@ A package's own tests passing is not enough (MOBFIX1 and SYNC2 each had real bug
 2. Record its verdict: `python3 tools/agent/queue.py review <ID> SHIP|FIX_FIRST|ASK_OWNER`.
 3. **FIX FIRST: stop.** Send the findings to the package's agent; review again after its fixes. `merge_pkg.sh` refuses a branch whose recorded verdict is FIX_FIRST (exit 8). ASK OWNER: put the question in the report and do not merge.
 
+## 0b. Deslop (2026-12-16, AICAP2; idea from pstack's deslop, `CREDITS.md`)
+The noise a branch adds stays forever once merged. Before `merge_pkg.sh`:
+```bash
+python3 tools/merge/deslop.py <branch>      # candidates: narrate, dead, catch, debug, todo, unused, twin, undated
+```
+About 4 in 10 candidates are real (measured on MOBFIX1 and SYNC2): mostly a helper copied into two new tests (use `tests/lib/` or `tools/audit/lib.js`) and `try{ }catch(e){}` around calls that cannot throw (`console.warn`, an assignment). Keep a catch that guards a real browser failure (localStorage, audio resume, a cyclic JSON). Send the real ones to the package's agent with the review findings (or cut a mechanical one yourself on the branch), rerun the package's tests, and revert any cut that turns a test red. One line in the report: candidates / cut.
+
 ## 1. Merge
 ```bash
 git status --short                                   # clean tree first

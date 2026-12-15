@@ -106,15 +106,18 @@ const mark = (s, pid)=> H.boardCards(s.players[pid]).map(c=> c.boon || null);
   const on = mk({boon: 'wildRage'}), off = mk({}), h1 = firstHit(on, 'B'), h0 = firstHit(off, 'B');
   ok(h1 && h0 && h0.dmg > 0 && h1.dmg === 2 * h0.dmg, `2. Wild Rage: a Rage unit at 2/3 Health rages (${h0 && h0.dmg} -> ${h1 && h1.dmg})`); }
 // Snow Veil / Sand Veil: the dodge odds, over many seeds
+// 2026-12-16 (TESTDEBT2): SKMAP1-CARDS (12-12) gave Beaver Builder a water bolt (a shot: no sandstorm roll, and a second blow) and Snow Ermine an On Play ice dart that freezes the swinger; the scenes deal test copies (a swinger with no skills, an Evasive-only ermine), so they check the boons, not the cards
+const SWINGER = 'df3-plain-swinger', VEIL_ERMINE = 'df3-veil-ermine';
+D0[SWINGER] = Object.assign({}, D0['beaver-builder'], {id: SWINGER, effects: {}}); D0[VEIL_ERMINE] = Object.assign({}, D0['snow-ermine'], {id: VEIL_ERMINE, effects: {evasive: true}});
 { const rate = (rules, deckB, defId, n)=>{ let miss = 0, swings = 0; for(let seed = 1; seed <= n; seed++){
-      const s = scene({seed, rules, deckB, B: [{id: defId, attack: 0, hp: 99, maxHp: 99}], A: [{id: 'beaver-builder', attack: 1, wait: 0}]});
+      const s = scene({seed, rules, deckB, B: [{id: defId, attack: 0, hp: 99, maxHp: 99}], A: [{id: SWINGER, attack: 1, wait: 0}]});
       s.events.forEach(e=>{ if(e.side === 'A' && (e.type === 'hit' || e.type === 'miss' || e.type === 'evaded')){ swings++; if(e.type !== 'hit') miss++; } }); } return swings ? miss / swings : 0; };
-  const sv1 = rate({boon: 'snowVeil'}, {'snow-ermine': 10}, 'snow-ermine', 300), sv0 = rate({}, {'snow-ermine': 10}, 'snow-ermine', 300);
+  const sv1 = rate({boon: 'snowVeil'}, {[VEIL_ERMINE]: 10}, VEIL_ERMINE, 300), sv0 = rate({}, {[VEIL_ERMINE]: 10}, VEIL_ERMINE, 300);
   ok(sv0 > 0.4 && sv0 < 0.6 && sv1 > 0.58 && sv1 < 0.76, `2. Snow Veil: an Evasive unit dodges 2 in 3, not 1 in 2 (${sv0.toFixed(2)} -> ${sv1.toFixed(2)})`);
   const sd1 = rate({sandstorm: true, boon: 'sandVeil'}, {'dromedary': 10}, 'dromedary', 300), sd0 = rate({sandstorm: true}, {'dromedary': 10}, 'dromedary', 300);
   ok(sd0 > 0.15 && sd0 < 0.35 && sd1 > 0.4 && sd1 < 0.6, `2. Sand Veil: in a Sandstorm attacks at a Desert unit miss 1 in 2, not 1 in 4 (${sd0.toFixed(2)} -> ${sd1.toFixed(2)})`); }
 // Restless Dead: Revive at full Health
-{ const mk = rules=> scene({rules, deckB: {'cinder-skeleton': 10}, B: [{id: 'cinder-skeleton', hp: 1, wait: 0, attack: 0}], A: [{id: 'beaver-builder', attack: 3, wait: 0}]});
+{ const mk = rules=> scene({rules, deckB: {'cinder-skeleton': 10}, B: [{id: 'cinder-skeleton', hp: 1, wait: 0, attack: 0}], A: [{id: SWINGER, attack: 3, wait: 0}]}); // 2026-12-16 (TESTDEBT2): the plain swinger (above); Beaver Builder's bolt plus its swing killed the skeleton twice
   const on = mk({boon: 'restlessDead'}), off = mk({}); const c1 = H.boardCards(on.players[2])[0], c0 = H.boardCards(off.players[2])[0];
   ok(c1 && c0 && c0.hp === 1 && c1.hp === c1.maxHp && c1.maxHp > 1 && fired(on, 'restlessDead'), `2. Restless Dead: Revive brings it back at full Health (${c0 && c0.hp} -> ${c1 && c1.hp})`); }
 // Ember-born: a Volcanic unit is immune to heat (a Lava Spout column)
@@ -163,7 +166,9 @@ for(const {m, n, no, b} of challenge){ const code = n.code || n.key;
   ok(G.skirmishLeadersOf(n, m.id).every(id=> n.deck[id] || (D[id] && /\(SKDESIGN1, /.test(lineOf(code))) || (D[id] && require('./lib/redesign.js').poolList(m.id).includes(id))), `3. ${code}: it leads with a card of its deck (or, since SKLEAD1, a card SKDESIGN1 named or one of its map's list)`); }
 // 2026-12-03 (TESTFIX24): MAPORDER1-B promoted side maps to main slots (The Pale Desert, Bubble Beast ...); their challenge fights keep side keys (N-A-k) and the side rule above
 const mainCh = challenge.filter(c=> !c.m.sub && !/-[A-Z]-\d+$/.test(c.n.key)), byPair = {};
-mainCh.forEach(c=>{ const k = Math.floor((c.no - 5) / 2); byPair[k] = (byPair[k] || 0) + 1; });
+// 2026-12-16 (TESTDEBT2, decision TESTDEBT2-1): MAPS2 (the owner's 12-12 order) moved Caves & Alcoves from Map 33 to Map 9, so its 8-5 sits beside Briar Garden's 12-3 (Map 10); 8-5 is the one named exception, every other pair counts
+const MAPS2_KEPT = new Set(['m4:8-5']);
+mainCh.forEach(c=>{ if(MAPS2_KEPT.has(c.m.id + ':' + c.n.key) && c.no === 9) return; const k = Math.floor((c.no - 5) / 2); byPair[k] = (byPair[k] || 0) + 1; });
 ok(Object.values(byPair).every(v=> v <= 1), `3. the main road: at most one challenge skirmish every two maps (${JSON.stringify(byPair)})`);
 ok(!mainCh.some(c=> ['mu', 'm10', 'm5'].includes(c.m.id)), '3. none on DF-4\'s maps (Maps 7, 11 and 14 then: mu, m10, m5; DF-4 retunes them without boons)'); // 2026-12-03 (TESTFIX24): by id since MAPORDER1-B
 const bySide = {}; challenge.filter(c=> c.m.sub).forEach(c=> bySide[c.m.id] = (bySide[c.m.id] || 0) + 1);
