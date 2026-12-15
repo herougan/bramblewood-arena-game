@@ -4046,7 +4046,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 15,
+     "m7": 18,
      "msr": 10,
      "mjd": 4,
      "mj": 1,
@@ -39021,7 +39021,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m7": 18,
+     "m7": 15,
      "mtp": 10,
      "mj": 2
     }
@@ -47385,13 +47385,13 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 14,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "vulnerable",
+     "fragile",
      null
     ]
    ],
