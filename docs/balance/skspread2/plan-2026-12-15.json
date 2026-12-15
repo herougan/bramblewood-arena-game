@@ -80,7 +80,7 @@
    "conch-crawler": 4,
    "purple-sea-urchin": 4,
    "anvil-thrush": 4,
-   "collector-urchin": 4
+   "oystercatcher": 4
   },
   "showcase": [
    "fiddler-crab-swarm",
@@ -147,7 +147,7 @@
    "rot-swollen-carcass": 4,
    "myxozoan": 4,
    "swamp-alligator": 1,
-   "barrow-leech-bat": 1
+   "cypress-root-lurker": 1
   },
   "showcase": [
    "myxozoan",
@@ -506,12 +506,12 @@
    "muskrat-lodgekeeper": 3,
    "beaver-builder": 4,
    "otter-riverguard": 3,
-   "turtle-bastion": 1,
-   "trebuchet-crew": 3
+   "shieldbearer-hound": 1,
+   "marching-elephant": 3
   },
   "showcase": [
    "moat-snapper",
-   "trebuchet-crew"
+   "shieldbearer-hound"
   ]
  },
  "29-1": {
@@ -566,7 +566,7 @@
    "mayfly-dancer": 4,
    "slow-loris": 4,
    "fruit-bat": 2,
-   "aye-aye-prowler": 2
+   "gloom-gibbon": 2
   },
   "showcase": [
    "fruit-bat-familiar",

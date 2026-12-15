@@ -1335,10 +1335,10 @@
    "other": 9
   },
   "biome": {
-   "river": 104,
+   "river": 105,
    "desert-glass": 50,
    "reef-ocean": 68,
-   "meadow-forest": 171,
+   "meadow-forest": 170,
    "mountain-sky": 52,
    "taiga": 19,
    "village-keep": 50,
@@ -2462,7 +2462,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 17,
+     "mt": 13,
      "m21": 3
     }
    },
@@ -4442,7 +4442,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m8": 10,
+     "m8": 9,
      "m5": 4,
      "m11": 2,
      "mm": 5
@@ -5209,7 +5209,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 1,
+     "m21": 5,
      "m10": 4
     }
    },
@@ -5580,7 +5580,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 3,
+     "mh": 5,
      "mtg": 12
     }
    },
@@ -6388,7 +6388,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 9,
+     "m4": 8,
      "mn": 2
     }
    },
@@ -9926,7 +9926,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 1,
+     "mw": 4,
      "ms": 9,
      "mm": 150
     }
@@ -9982,8 +9982,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 18,
-     "m8": 2,
+     "mw": 15,
+     "m8": 3,
      "m10": 4,
      "ms": 3,
      "mm": 10
@@ -10142,8 +10142,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 10,
-     "m8": 4,
+     "mw": 9,
+     "m8": 5,
      "mu": 3,
      "ms": 4
     }
@@ -10425,7 +10425,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 4,
+     "m3": 5,
      "m11": 26,
      "me": 11
     }
@@ -11423,7 +11423,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 8
+     "mb": 4
     }
    },
    "source": "pack",
@@ -12034,7 +12034,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 5,
+     "mb": 1,
      "mg": 12
     }
    },
@@ -12845,7 +12845,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 4,
+     "mq": 3,
      "mc": 1
     }
    },
@@ -13855,7 +13855,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtr": 16,
+     "mtr": 12,
      "m3": 7,
      "m11": 22,
      "m9": 1,
@@ -14248,7 +14248,7 @@
     "home": [],
     "fights": {
      "mif": 2,
-     "m21": 19,
+     "m21": 15,
      "m3": 2,
      "m6": 24,
      "mi": 19,
@@ -15337,7 +15337,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 7,
+     "m1": 4,
      "mf": 9
     }
    },
@@ -15440,7 +15440,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 4
+     "mtg": 7
     }
    },
    "source": null,
@@ -15843,7 +15843,7 @@
    "status": "live",
    "rarity": "starter",
    "biomes": [
-    "meadow-forest"
+    "river"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -15875,7 +15875,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 8,
+     "m1": 4,
      "mb": 1,
      "mp": 2,
      "m2": 3
@@ -15884,7 +15884,7 @@
    "source": null,
    "base": true,
    "why": {
-    "biome": "fights mostly on meadow-forest",
+    "biome": "fights mostly on river",
     "family": "species Bird",
     "faction": "default"
    }
@@ -15924,7 +15924,7 @@
     "home": [],
     "fights": {
      "mf": 8,
-     "mq": 1,
+     "mq": 2,
      "mtut": 1
     }
    },
@@ -15970,10 +15970,10 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 4,
+     "m1": 8,
      "mf": 1,
      "mq": 2,
-     "mtg": 3
+     "mtg": 5
     }
    },
    "source": "pack",
@@ -16063,7 +16063,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m1": 7,
+     "m1": 10,
      "md": 1
     }
    },
@@ -17482,7 +17482,7 @@
      "mf"
     ],
     "fights": {
-     "mf": 8
+     "mf": 4
     }
    },
    "source": "map",
@@ -17804,8 +17804,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 2,
+   "firstMap": 11,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -17830,7 +17830,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtg": 4
+    }
    },
    "source": "pack",
    "why": {
@@ -19966,7 +19968,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 9
+     "mrf": 10
     }
    },
    "source": "pack",
@@ -20019,7 +20021,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 4,
+     "m5": 5,
      "mo": 6,
      "m9": 5,
      "muc": 6
@@ -23462,7 +23464,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 4,
+     "m5": 8,
      "mpc": 8,
      "mtr": 8,
      "mbc": 12
@@ -24092,7 +24094,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 6
+     "mrf": 9
     }
    },
    "source": "pack",
@@ -25802,7 +25804,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 12,
+     "mpc": 15,
      "m22": 19,
      "mtut": 2
     }
@@ -26429,7 +26431,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 9
+     "mh": 5
     }
    },
    "source": "pack",
@@ -28902,8 +28904,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "savanna",
-    "jungle"
+    "savanna"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -28938,13 +28939,13 @@
      "m5"
     ],
     "fights": {
-     "m5": 2,
+     "m5": 6,
      "my": 4
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map m5; fights mostly on jungle",
+    "biome": "home map m5",
     "family": "species Bird",
     "faction": "default"
    }
@@ -29274,7 +29275,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "savanna"
+    "savanna",
+    "caves"
    ],
    "family": "mammal",
    "sub": "Megafauna",
@@ -29311,13 +29313,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 28,
+     "m5": 20,
      "muc": 24
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Elephant",
+    "biome": "type Elephant; fights mostly on caves",
     "family": "species Megafauna",
     "faction": "default"
    }
@@ -29934,7 +29936,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 9
+     "msf": 11
     }
    },
    "source": "pack",
@@ -29984,7 +29986,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 5,
+     "msf": 3,
      "msn": 6
     }
    },
@@ -30039,7 +30041,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 17
+     "mtg": 6
     }
    },
    "source": "pack",
@@ -30193,7 +30195,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 11,
+     "mw": 12,
      "mu": 10,
      "m2": 2,
      "mz": 4,
@@ -30724,7 +30726,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 3
+     "mk": 7
     }
    },
    "source": "pack",
@@ -30883,7 +30885,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 8
+     "msf": 4
     }
    },
    "source": "pack",
@@ -32212,7 +32214,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 18
+     "msf": 14
     }
    },
    "source": "pack",
@@ -32894,7 +32896,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 19,
+     "md": 16,
      "mpd": 1
     }
    },
@@ -33426,7 +33428,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 13,
+     "m5": 9,
      "muc": 18
     }
    },
@@ -33805,8 +33807,8 @@
    "subtype": "elemental",
    "faction": "spirits",
    "size": "large",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 40,
    "body": {
     "cost": 3,
     "wait": 3,
@@ -33836,7 +33838,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m11": 1
+    }
    },
    "source": "pack",
    "why": {
@@ -33945,7 +33949,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m5": 11,
+     "m5": 14,
      "m23": 18,
      "m24": 2,
      "mcm": 5
@@ -34056,7 +34060,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbs": 6,
+     "mbs": 9,
      "mrf": 6
     }
    },
@@ -34209,7 +34213,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbs": 11
+     "mbs": 8
     }
    },
    "source": "pack",
@@ -35082,7 +35086,8 @@
    "rarity": "rare",
    "biomes": [
     "coast",
-    "caves"
+    "caves",
+    "river"
    ],
    "family": "crustacean",
    "sub": "Crustacean",
@@ -35091,8 +35096,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 3,
+   "firstMap": 14,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -35118,11 +35123,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m2": 2
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; type Cave",
+    "biome": "type Coastal; type Cave; fights mostly on river",
     "family": "species Crustacean",
     "faction": "default"
    }
@@ -35878,7 +35885,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 9
+     "mf": 13
     }
    },
    "source": "pack",
@@ -35933,7 +35940,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 1
+     "mh": 3
     }
    },
    "source": "pack",
@@ -36155,7 +36162,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 11
+     "mb": 15
     }
    },
    "source": "pack",
@@ -37159,7 +37166,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m8": 20,
+     "m8": 19,
      "my": 4
     }
    },
@@ -37364,8 +37371,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 30,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -37395,7 +37402,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mtr": 4
+    }
    },
    "source": "pack",
    "why": {
@@ -38034,8 +38043,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 4,
-   "firstMap": 36,
+   "stage": 2,
+   "firstMap": 9,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -38062,6 +38071,7 @@
    "maps": {
     "home": [],
     "fights": {
+     "m4": 1,
      "mjd": 12
     }
    },
@@ -38144,7 +38154,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 35,
+   "firstMap": 52,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -38175,7 +38185,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 4,
      "mjr": 19
     }
    },
@@ -38624,7 +38633,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mk": 23,
+     "mk": 19,
      "mjd": 1,
      "muc": 9
     }
@@ -39422,7 +39431,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 7,
+     "mpc": 4,
      "m21": 2,
      "m10": 13,
      "muc": 4
@@ -39748,7 +39757,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mb": 5,
+     "mb": 9,
      "mh": 2,
      "mv": 4,
      "m10": 3,
@@ -41360,7 +41369,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mrf": 10
+     "mrf": 6
     }
    },
    "source": "pack",
@@ -42264,7 +42273,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 10
+     "mt": 14
     }
    },
    "source": "pack",
@@ -42393,7 +42402,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "caves"
+    "caves",
+    "village-keep"
    ],
    "family": "mammal",
    "sub": "Mammal",
@@ -42430,13 +42440,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 11,
+     "mcq": 7,
      "mcm": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Cave",
+    "biome": "type Cave; fights mostly on village-keep",
     "family": "species Mammal",
     "faction": "Cave + mole / bat / salamander"
    }
@@ -42481,7 +42491,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 11
+     "mcq": 15
     }
    },
    "source": "pack",
@@ -42535,8 +42545,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 4,
-     "m11": 1,
+     "m3": 3,
      "m9": 24
     }
    },
@@ -48187,7 +48196,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 3
+     "msf": 7
     }
    },
    "source": "pack",
@@ -48214,8 +48223,8 @@
    "subtype": null,
    "faction": "hives",
    "size": "small",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 4,
+   "firstMap": 35,
    "body": {
     "cost": 1,
     "wait": 0,
@@ -48241,7 +48250,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "msf": 8
+    }
    },
    "source": "pack",
    "why": {
@@ -50994,7 +51005,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m2": 11,
+     "m2": 9,
      "muc": 9
     }
    },
@@ -52361,7 +52372,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 10
+     "md": 13
     }
    },
    "source": "pack",
@@ -52612,7 +52623,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 3
+     "mtg": 5
     }
    },
    "source": "pack",
@@ -53942,22 +53953,22 @@
    }
   },
   {
-   "id": "elder-glow-worm",
-   "name": "Sundered Glow-worm",
-   "internalName": "Elder Glow-worm",
+   "id": "elder-cave-cricket",
+   "name": "Sundered Cave Cricket",
+   "internalName": "Elder Cave Cricket",
    "nameProposal": true,
-   "icon": "🐛",
+   "icon": "🦗",
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
     "caves",
-    "meadow-forest",
+    "reef-ocean",
     "volcanic-ash"
    ],
    "family": "insect",
    "sub": "Insect",
-   "animal": "glow-worm",
-   "animalGroup": "beetle",
+   "animal": "cave cricket",
+   "animalGroup": "cricket",
    "subtype": null,
    "faction": "wild",
    "size": "large",
@@ -53965,9 +53976,9 @@
    "firstMap": 40,
    "body": {
     "cost": 1,
-    "wait": 2,
-    "attack": 4,
-    "health": 10,
+    "wait": 1,
+    "attack": 2,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -53986,7 +53997,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "glow-worm",
+    "of": "cave-cricket",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -53994,13 +54005,13 @@
     "wait": 1,
     "rarityStep": 2,
     "eff": {
-     "attack": 1.33,
-     "health": 1.67
+     "attack": 2,
+     "health": 2
     },
-    "N": 27.91,
-    "N2": 135.89,
-    "x1": 22,
-    "x2": 40,
+    "N": 23.32,
+    "N2": 94.87,
+    "x1": 18,
+    "x2": 24,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54009,14 +54020,18 @@
       "health": 2
      },
      "cost": 1,
-     "wait": 2,
-     "attack": 5,
+     "wait": 1,
+     "attack": 2,
      "health": 12
     },
     "baseSkills": [
      [
-      "illuminate",
-      null
+      "trigger",
+      "onDeath→drawCard"
+     ],
+     [
+      "foraging",
+      1
      ]
     ],
     "map": "m11",
@@ -54024,9 +54039,9 @@
     "mapNo": 40
    },
    "why": {
-    "biome": "Glow-worm's ground, later on The Sundered Peak (Map 40)",
-    "family": "from Glow-worm",
-    "faction": "from Glow-worm"
+    "biome": "Cave Cricket's ground, later on The Sundered Peak (Map 40)",
+    "family": "from Cave Cricket",
+    "faction": "from Cave Cricket"
    }
   },
   {

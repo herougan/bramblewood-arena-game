@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e0f1d237a086', BUILD_CARD_HASH = 'a2cdffc92b26952bf1ab91c47ecb0458e8f0c6f1227c62f955af2941384ee3de';
+const BUILD_ID = '43f2f15d9e1d', BUILD_CARD_HASH = 'a2cdffc92b26952bf1ab91c47ecb0458e8f0c6f1227c62f955af2941384ee3de';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17194,7 +17194,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mb", unlockAfter:"mq", name:"Pebble Beach", icon:"🏖️", blurb:"Where the fields run out into sand — rock pools, gulls and things in shells.", sequential:true,
     nodes: [
-      { key:"2-1", kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Rock Pool Raiders", icon:"🦀", shieldOverride:0, leaders:["oystercatcher"], deck:{"anvil-thrush":4,"collector-urchin":4,"conch-crawler":4,"limpet-clinger":4,"purple-sea-urchin":4}                                          , hqHp:12, rules:{"tide":true}, flavor:"Low tide leaves a lot of angry things behind.", requires:[], showcase:"limpet-clinger" },
+      { key:"2-1", kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Rock Pool Raiders", icon:"🦀", shieldOverride:0, leaders:["oystercatcher"], deck:{"anvil-thrush":4,"conch-crawler":4,"limpet-clinger":4,"oystercatcher":4,"purple-sea-urchin":4}                                          , hqHp:12, rules:{"tide":true}, flavor:"Low tide leaves a lot of angry things behind.", requires:[], showcase:"limpet-clinger" },
       { key:"2-2", enemyLevel:0.5, kind:"skirmish", name:"Gull Gang", icon:"🐦", leaders:["shell-drop-gull"], showcase:"oystercatcher", shieldOverride:0, deck:{"oystercatcher":3,"duck-paddler":1,"conch-crawler":4,"limpet-clinger":4,"anvil-thrush":4,"collector-urchin":4}                                      , rules:{"tide":true}, flavor:"They are not after you. They are after your lunch.", requires:["2-1"] },
       { key:"2-3", kind:"skirmish", name:"Hermit Row", icon:"🐚", showcase:"open-ocean-hermit-crab"  , shieldOverride:0, leaders:["salvager-hermit-crab"], deck:{"conch-crawler":4,"purple-sea-urchin":3,"open-ocean-hermit-crab":1,"oystercatcher":4,"sea-turtle-elder":4,"anvil-thrush":1}                                                , rules:{"tide":true}, flavor:"A whole street of shells, and every one of them is occupied.", requires:["2-2"] },
       { key:"2-4", kind:"skirmish", name:"Pelican Point", icon:"🪶", leaders:["pelican-diver"], shieldOverride:3, showcase:"conch-herald", deck:{"conch-herald":4,"oystercatcher":4,"limpet-clinger":4,"fiddler-crab-swarm":4,"purple-sea-urchin":3}                                                , rules:{"tideSpout":true,"tide":true}, flavor:"Watch the sky. Then watch it again.", requires:["2-3"] },
@@ -17232,7 +17232,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"m8", unlockAfter:"mw", name:"Sable Swampmire", icon:"🐊", blurb:"The same bayou after dark — fireflies in the cypress, and everything that bites comes out to feed.", sequential:true,
     nodes: [
-      { key:"6-1", kind:"skirmish", name:"Leech Bog", icon:"🩸", shieldOverride:0, leaders:["barrow-leech-bat"], showcase:"myxozoan", deck:{"barrow-leech-bat":1,"myxozoan":4,"peat-cutter-vole":4,"rot-swollen-carcass":4,"swamp-alligator":1,"venomlord-serpent":4}                                            , hqHp:95, flavor:"The water is shallow. What lives in it is not shy about that.", requires:[] },
+      { key:"6-1", kind:"skirmish", name:"Leech Bog", icon:"🩸", shieldOverride:0, leaders:["barrow-leech-bat"], showcase:"myxozoan", deck:{"cypress-root-lurker":1,"myxozoan":4,"peat-cutter-vole":4,"rot-swollen-carcass":4,"swamp-alligator":1,"venomlord-serpent":4}                                            , hqHp:95, flavor:"The water is shallow. What lives in it is not shy about that.", requires:[] },
       { key:"6-2", kind:"skirmish", name:"Mire Ambush", icon:"🐊", shieldOverride:5, leaders:["crocodile-ambusher"], showcase:"trident-caiman", deck:{"trident-caiman":4,"constrictor-coil":4,"matamata":4,"cypress-root-lurker":1,"mosquito-cloud":4,"myxozoan":3}                                      , flavor:"The roots move only when you stop watching them.", requires:["6-1"] },
       { key:"6-3", kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Toad Chorus", icon:"🐸", leaders:["cane-toad"], showcase:"myxozoan", shieldOverride:1, deck:{"rot-swollen-carcass":4,"peat-cutter-vole":3,"swamp-alligator":1,"crocodile-ambusher":4,"constrictor-coil":2,"myxozoan":4}                                              , hqHp:235, flavor:"The chorus times its calls to whenever your line is thinnest.", requires:["6-2"] },
       { key:"6-4", enemyLevel:1, kind:"skirmish", name:"Root Snare", icon:"🌿", showcase:"mosquito-cloud"  , shieldOverride:2, leaders:["cypress-root-lurker"], deck:{"mosquito-cloud":4,"constrictor-coil":3,"peat-cutter-vole":2,"crocodile-ambusher":1,"cypress-root-lurker":3}                                        , hqHp:107, flavor:"The mire does not attack. It waits for you to step wrong.", requires:["6-3"] },
@@ -17492,7 +17492,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mrf", unlockAfter:"mbc", mapField:{arrowSlits:true}, name:"The Watchtowers"  , icon:"🏰", blurb:"A line of stone towers on the frontier — every wall braced, every blade sharpened, every attack answered.", sequential:true,
     nodes: [
-      { key:"27-1", kind:"skirmish", name:"The Ford", icon:"🌊", leaders:["muskrat-lodgekeeper"], showcase:"trebuchet-crew", deck:{"beaver-builder":4,"muskrat-lodgekeeper":3,"otter-riverguard":3,"trebuchet-crew":3,"turtle-bastion":1}  , requires:[]   },
+      { key:"27-1", kind:"skirmish", name:"The Ford", icon:"🌊", leaders:["muskrat-lodgekeeper"], showcase:"shieldbearer-hound", deck:{"beaver-builder":4,"marching-elephant":3,"muskrat-lodgekeeper":3,"otter-riverguard":3,"shieldbearer-hound":1}  , requires:[]   },
       { key:"27-2", kind:"skirmish", name:"Gate Tower", icon:"🚧", leaders:["great-gate"], showcase:"great-gate", deck:{"great-gate":2,"shieldbearer-hound":3,"turtle-bastion":4,"war-hound":3,"armored-mastiff":4}, requires:["27-1"]   },
       { key:"27-3", kind:"skirmish", name:"Drum Tower", icon:"🥁", leaders:["goose-sentry"], showcase:"goose-sentry", deck:{"squires-mount":3,"war-hound":3,"otter-riverguard":4,"beaver-builder":3,"ember-centipede":3}, requires:["27-2"]   },
       { key:"27-4", kind:"elite", name:"The Signal Fire", icon:"🦴", leaders:["marching-elephant"], showcase:"marching-elephant", deck:{"marching-elephant":3,"turtle-bastion":3,"moat-snapper":3,"muskrat-lodgekeeper":3}, requires:["27-3"]   },
@@ -17526,7 +17526,7 @@ const CONQUEST_MAPS = [
       { key:"29-2", kind:"skirmish", name:"The Wasp Gallery", icon:"🐝", leaders:["paper-wasp"], showcase:"paper-wasp", deck:{"bullet-ant-sentry":4,"hooded-pitohui":4,"mayfly-dancer":4,"paper-wasp":4}  , requires:["29-1"]   },
       { key:"29-3", kind:"skirmish", name:"Hollow Trunk", icon:"🕳️", leaders:["chained-binturong"], showcase:"chained-binturong", deck:{"chained-binturong":4,"slow-loris":4,"aye-aye-prowler":4,"strangler-fig-sapling":3,"mayfly-dancer":3}, requires:["29-2"]   },
       { key:"29-4", kind:"elite", name:"The Sinkhole Edge", icon:"🍈", leaders:["gloom-gibbon"], showcase:"gloom-gibbon", deck:{"gloom-gibbon":3,"fruit-bat":4,"kinkajou-lurker":4,"paper-wasp":3,"hooded-pitohui":3}, requires:["29-3"]   },
-      { key:"29-5", kind:"skirmish", name:"Moonlit Boughs", icon:"🌙", leaders:["fruit-bat-familiar"], showcase:"fruit-bat-familiar", deck:{"aye-aye-prowler":2,"fruit-bat":2,"fruit-bat-familiar":4,"mayfly-dancer":4,"slow-loris":4}  , requires:["29-4"]   },
+      { key:"29-5", kind:"skirmish", name:"Moonlit Boughs", icon:"🌙", leaders:["fruit-bat-familiar"], showcase:"fruit-bat-familiar", deck:{"fruit-bat":2,"fruit-bat-familiar":4,"gloom-gibbon":2,"mayfly-dancer":4,"slow-loris":4}  , requires:["29-4"]   },
       { key:"29-6", kind:"elite", name:"The Still Water", icon:"🌳", leaders:["strangler-fig-sapling"], showcase:"strangler-fig-sapling", deck:{"strangler-fig-sapling":4,"chained-binturong":3,"gloom-gibbon":3,"paper-wasp":4,"aye-aye-prowler":3}, requires:["29-5"]   },
       { key:"29-7", kind:"miniboss", name:"The Cenote Warden", icon:"👑", leaders:["margay"], showcase:"margay", deck:{"margay":3,"gloom-gibbon":3,"chained-binturong":3,"kinkajou-lurker":3,"paper-wasp":3,"mayfly-dancer":2}, requires:["29-6"]   },
     ]},

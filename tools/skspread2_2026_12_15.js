@@ -14,6 +14,9 @@ const ROOT = path.join(__dirname, '..'), APP = path.join(ROOT, 'arena_app.js');
 const arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : process.argv[i + 1]; }, WRITE = process.argv.includes('--write'), ONLY = arg('--map');
 const score = id => G.skirmishCardScore(D[id]) , dist = (a, b) => Math.abs(G.skirmishCardScore(a) - G.skirmishCardScore(b)) * 2 + 2 * Math.abs((a.cost || 0) - (b.cost || 0)) + Math.abs((a.wait || 0) - (b.wait || 0)) * 0.5 + (a.rarity === b.rarity ? 0 : 1); // the game's card score (attack, health, skills over cost and wait): a swap should keep a deck's strength
 const S3EXTRA = id => { try { return ((JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/skir3/slack-2026-11-12.json'), 'utf8')).maps || {})[id] || {}).extra || 0; } catch (e) { return 0; } }; // the test's usage line also adds SKIR3's extra
+const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')), UT = {}, AT = {};
+J('canonical/unit-themes.json').units.forEach(u => { UT[u.id] = u; }); J('canonical/animal-tags.json').cards.forEach(t => { AT[t.id] = t; });
+const family = id => (UT[id] || {}).animalGroup || (AT[id] || {}).group || (D[id] || {}).animal || id; // tests/skir1's two-card family rule
 const WHY = {}, DBG = { n: 0, m: 0 };
 const srt = d => JSON.stringify(Object.fromEntries(Object.keys(d).sort().map(k => [k, d[k]])));
 
@@ -27,7 +30,11 @@ function planMap(o, kit, mapObj, cap, slack, firstN) {
   const cur = P.map(f => keys.indexOf(o.debut[f])), ucap = L.ucapOf(mapObj) + S3EXTRA(mapObj.id) + slack;
   // a showcase may change (SKSPREAD2 drops the showcase exceptions); a first-clear card, a leader and the test floors stay
   const hard = F.map((f, i) => { const h = new Set(f.L0); ((G.nodeFirstClearCardIds || G.nodeRewardCardIds)(mapObj.id, keys[i]) || []).forEach(id => h.add(id)); Object.keys(L.KEEP_MIN[keys[i]] || {}).forEach(id => h.add(id)); return h; });
-  const base = F.map((f, i) => new Set(f.problems(nodes[i].deck)));
+  const avail = [...new Set([].concat(...F.map(f => f.pool)))], fam = {}; avail.forEach(id => { fam[family(id)] = (fam[family(id)] || 0) + 1; });
+  // a two-card family never shares a fight (kept cards aside); a named leader sits in its deck 3+ times or not at all (SKLEAD1, tests/lead)
+  const extra = (d, f, n) => { const out = [], by = {}; Object.keys(d).filter(id => fam[family(id)] === 2).forEach(id => { (by[family(id)] = by[family(id)] || []).push(id); });
+    Object.values(by).filter(p => p.length > 1 && !p.every(id => f.keep.has(id))).forEach(p => out.push('family ' + p.join('+'))); (f.L0.length ? f.L0 : (n.leaders || [])).forEach(id => { if (d[id] > 0 && d[id] < 3) out.push('leader ' + id + ' x' + d[id]); }); return out; };
+  const base = F.map((f, i) => new Set(f.problems(nodes[i].deck).concat(extra(nodes[i].deck, f, nodes[i]))));
   const best = { cost: Infinity }, orderP = P.map((f, i) => i).sort((a, b) => cur[a] - cur[b]);
   const subsets = (arr, k) => k === 0 ? [[]] : arr.flatMap((x, i) => subsets(arr.slice(i + 1), k - 1).map(r => [x, ...r]));
   function* assigns(firstSet) {
@@ -49,7 +56,7 @@ function planMap(o, kit, mapObj, cap, slack, firstN) {
       Object.keys(d).forEach(id => { if (!okCard(id)) { if (hard[i].has(id)) { why(keys[i] + ' keeps ' + id + ' (' + cp(id) + ')'); ok = false; return; } free.push(...Array(d[id]).fill(id)); delete d[id]; } });
       if (!ok) break;
       // a card may join when it brings no problem the fight's present deck did not have (size, the kept showcase and a thin variety are settled at the end)
-      const fine = (t, c) => f.problems(t).every(m => base[i].has(m) || /cards, not|different cards|kept card/.test(m));
+      const fine = (t, c) => f.problems(t).concat(extra(t, f, nodes[i])).every(m => base[i].has(m) || /cards, not|different cards|kept card/.test(m));
       const usedBy = c => keys.reduce((t, k, j) => t + (j === i ? 0 : ((j < i ? decks[j] : nodes[j].deck)[c] ? 1 : 0)), 0);
       const thin = () => Object.keys(d).length < f.dMin;
       const cands = id => f.pool.filter(c => okCard(c) && (d[c] || 0) < f.cap(c) && (d[c] || usedBy(c) < ucap)).sort((a, b) => (dist(D[a], D[id]) + 1.5 * usedBy(a) - (thin() && !d[a] ? 6 : 0)) - (dist(D[b], D[id]) + 1.5 * usedBy(b) - (thin() && !d[b] ? 6 : 0)) || (a < b ? -1 : 1));
@@ -70,7 +77,7 @@ function planMap(o, kit, mapObj, cap, slack, firstN) {
       // variety first when the deck is thin, else the nearest
       for (let j = 0; j < free.length && ok;) { let k = 1; while (free[j + k] === free[j]) k++; let left = k; while (left > 0) { const m = put(free[j], null, left); if (!m) { why(`${keys[i]} no card to replace ${free[j]}`); ok = false; break; } left -= m; } j += k; }
       if (!ok) break;
-      let p = f.problems(d).filter(m => !/kept card/.test(m) || !(sc && new RegExp('kept card ' + sc + ' ').test(m)) ); p = p.filter(m => !base[i].has(m)); if (p.length) { why(`${keys[i]} ${p.join('; ')}`); ok = false; break; }
+      let p = f.problems(d).concat(extra(d, f, nodes[i])).filter(m => !/kept card/.test(m) || !(sc && new RegExp('kept card ' + sc + ' ').test(m)) ); p = p.filter(m => !base[i].has(m)); if (p.length) { why(`${keys[i]} ${p.join('; ')}`); ok = false; break; }
       let show = sc; if (sc && old[sc] && !d[sc]) show = Object.keys(d).sort((a, b) => dist(D[a], D[sc]) - dist(D[b], D[sc]) || (a < b ? -1 : 1))[0];
       decks.push(d); shows.push(show); Object.keys(d).forEach(id => { if (!f.keep.has(id) || id === sc) uc[id] = (uc[id] || 0) + 1; });
     }
