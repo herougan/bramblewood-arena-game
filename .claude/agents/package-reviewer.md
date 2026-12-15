@@ -34,3 +34,6 @@ Skip (generated or merged by tools): `index.html`, `version.json`, `assets/lang/
 
 ## Verdict (under 15 lines)
 `SHIP`, `FIX FIRST` or `ASK OWNER`, then one line per finding: file, what is wrong, the smallest fix. Name anything you could not check.
+
+Find code (functions, callers, tests): `python3 tools/agent/funcs.py --name REGEX`, `callers.py NAME`, `tests_for.py TERM`; see `docs/guides/agent-tools.md` (run `bash tools/bin/get-ast-grep.sh` once; its binary is tools/bin/ast-grep/ast-grep, not /usr/bin/sg).
+Report format: `docs/guides/agent-report.md`.

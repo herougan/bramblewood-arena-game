@@ -38,3 +38,5 @@ You turn a scripted post into files the owner can upload. Pipeline and spec form
 Each file's path, length and size, the checker's line, what you fixed after looking at the stills.
 
 - Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).
+
+Report format: `docs/guides/agent-report.md`.

@@ -9,3 +9,5 @@ One-time per checkout or container: `bash tools/bin/get-ast-grep.sh` (ast-grep, 
 | Which tests mention or load a topic, ranked, with the run command | `python3 tools/agent/tests_for.py trench` | `grep -rli` over `tests/` (it includes tests not in run-all.sh and gives no order) |
 
 Limits. They list function declarations only: methods, arrow functions and calls through a string or a variable are missed, so a "no match" means "try grep -n". `funcs.py` and `callers.py` take 4-8 s on `arena_app.js` (grep takes 0.05 s); use grep for a plain "where is NAME used" and these when grep is noisy or you need the enclosing function. `tests_for.py` is a text match, not coverage: it can miss a test that reaches the code through another file.
+
+Checked 2026-12-16 (AGENT2-S2): all three run on the cloud box. `/usr/bin/sg` there is the shadow-group command, not ast-grep: the tools call `tools/bin/ast-grep/ast-grep` directly (or `$AST_GREP`). `funcs.py` raises BrokenPipeError when piped into `head`; that is harmless.

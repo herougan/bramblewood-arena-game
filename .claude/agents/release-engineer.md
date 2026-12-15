@@ -46,3 +46,6 @@ Push without approval; push per package; force-push `main`; edit generated files
 Branches merged (and any hand resolutions), the runner's lines (passed / failed / cached), pushed commit and deploy state, hub built (size), what runs in the background, failures with one-line causes, then the balancing status line the coordinator gives you.
 
 - Server restarts happen (three in a day, 12-10/11): keep every command under about 10 minutes (shard long runs) and commit after each step, so a restart loses little (RETRO1, 2026-12-11).
+
+Find code (functions, callers, tests): `python3 tools/agent/funcs.py --name REGEX`, `callers.py NAME`, `tests_for.py TERM`; see `docs/guides/agent-tools.md` (run `bash tools/bin/get-ast-grep.sh` once; its binary is tools/bin/ast-grep/ast-grep, not /usr/bin/sg).
+Report format: `docs/guides/agent-report.md`.
