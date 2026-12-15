@@ -8,7 +8,8 @@
 //   3. deletes: a delete on A reaches B with a toast (kept in the removed list), a deck edited on B after it last synced is kept and
 //      sent back, never dropped silently; with the proposed deleted_at column a delete is a mark
 //   4. the proposed columns: missing → the client falls back once; present → looks travel
-//   5. per-copy uids: decks hold counts, never copy uids; the cloud's copy levels map onto another device's own copies
+//   5. per-copy uids: decks hold counts, never copy uids; a first sync pairs the cloud's copies with this device's (SYNC2 2026-12-15: plain copies take the
+//      account's uids, see tests/sync2-2026-12-15.js)
 //   6. the seen map is per account; a guest pushes nothing; the indicator's states; texts + 12 packs; the proposed SQL
 //   7. (package SY2, owner 15:48: "the leader: It's not synced across decks across devices") the leader and castle travel with their
 //      deck: set on A, B has them after a pull, and opening the deck on B keeps them (the old switchActiveDeck wrote B's previous
@@ -235,7 +236,7 @@ ok(/try\{ await deckSyncPull\('load'\); \}catch\(e\)\{\}/.test(fnSrc('cloudPullS
 
 // ======================= 5. per-copy uids =======================
 { ok(cloud.rows.every(r=> Object.keys(r.counts).every(k=> !/^c[0-9a-z]{6,}$/.test(k))) && !/uid/.test(JSON.stringify(cloud.rows.map(r=> r.counts))),
-    '5. deck rows hold card counts, never copy uids (each device keeps its own copies)');
+    '5. deck rows hold card counts, never copy uids (the copies travel in the card rows)');
   const copyBlock = between('// CARD_COPIES_NF:BEGIN', '// CARD_COPIES_NF:END');
   const refine = between('const REFINE_LADDER = [', '];') + '\n' + fnSrc('copyRefineRank');
   ok(copyBlock.length > 2000, '5. the CARD_COPIES_NF block is there');
@@ -253,14 +254,16 @@ ok(/try\{ await deckSyncPull\('load'\); \}catch\(e\)\{\}/.test(fnSrc('cloudPullS
   const devB = makeCopies({x: [{foil: false, uid: 'cB1', level: 1}, {foil: false, uid: 'cB2', level: 1}, {foil: true, uid: 'cB3', level: 1}]});
   const row = {card_id: 'x', level: 5, copies: devA.C.cloudCopiesOf('x')};
   ok(row.copies.length === 2 && row.copies[0].u === 'cA1' && row.copies[0].l === 5, "5. A's row carries its copies best first ({u, l})");
-  ok(devB.C.cloudApplyCopyLevels([row]) === 1, "5. B applies it: one of B's copies changes");
+  // 2026-12-15 (package SYNC2): a first sync (no base) pairs the copies: B's plain copies take A's two (uid and level), its foil stays its own
+  ok(devB.C.cloudApplyCopyLevels([row]) === 2, "5. B applies it: its two plain copies become A's two");
   const bx = devB.myCardCopies.x;
-  ok(bx.map(c=> c.uid).join(',') === 'cB1,cB2,cB3', "5. B keeps its own uids (A's uids are not B's copies)");
-  ok(devB.C.deckCopyLevels('x', 2).join(',') === '5,1', "5. B's strongest copy takes A's level 5 (the next keeps its own): a synced deck with 2 x fights at 5 and 1");
-  ok(bx.filter(c=> c.level === 5).length === 1 && bx.find(c=> c.level === 5).free === 5, '5. the level that came from the cloud is marked inherited (no double melt refund)');
+  ok(bx.map(c=> c.uid).join(',') === 'cA1,cA2,cB3', "5. B holds A's copies (same uids) and its own foil: one collection, nothing lost");
+  ok(devB.C.deckCopyLevels('x', 2).join(',') === '5,1', "5. a synced deck with 2 x fights at 5 and 1, as on A");
+  ok(bx.filter(c=> c.level === 5).length === 1 && bx.find(c=> c.level === 5).uid === 'cA1' && !bx.find(c=> c.level === 5).free, "5. A's Lv 5 copy keeps its paid levels (a melt syncs three-way, so they refund once)");
   ok(devA.C.cloudApplyCopyLevels([row]) === 0, '5. A pulling its own row back changes nothing (same uids match)');
-  const lower = {card_id: 'x', level: 2, copies: [{u: 'zz', l: 2}]};
-  ok(devB.C.cloudApplyCopyLevels([lower]) === 0 && devB.C.deckCopyLevels('x', 1)[0] === 5, '5. a lower cloud level never lowers a copy'); }
+  const lower = {card_id: 'x', level: 2, copies: [{u: 'zz', l: 2}]}, lv0 = bx.map(c=> devB.C.copyLevel('x', c)).sort((p, q)=> p - q);
+  devB.C.cloudApplyCopyLevels([lower]); const lv1 = bx.map(c=> devB.C.copyLevel('x', c)).sort((p, q)=> p - q);
+  ok(devB.C.deckCopyLevels('x', 1)[0] === 5 && lv1.length === lv0.length && lv1.every((L, i)=> L >= lv0[i]), `5. a lower cloud level never lowers a copy (${lv0} -> ${lv1})`); }
 
 // ======================= 6. accounts, guests, indicator, texts, SQL =======================
 { const c2 = makeCloud(); const S = makeDevice(c2); later(); await S.D.deckSyncPull('load'); await settle();
