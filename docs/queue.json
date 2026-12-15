@@ -107,10 +107,10 @@
    "agent": "a665f0e6aad037669",
    "brief": "/home/claude/briefs/testdebt2.md",
    "log": "/home/claude/bramblewood-arena-game/docs/design/testdebt2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T00:14:51",
-   "updated": "2026-12-16T00:14:51",
-   "last_log_line": "",
+   "updated": "2026-12-16T02:37:28",
+   "last_log_line": "- CI run 49611874859 (2a9a10f74): 70 failing / 540 passed (was 82 / 528). Fixed 13: arrow1 content4 df3 econ1 emoji-atlas gates keywords-14e keywords-w3 list1 raidgate skill2 tipfix1 ui27. New: adminr",
    "review": ""
   },
   {
