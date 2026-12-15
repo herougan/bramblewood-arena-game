@@ -23,3 +23,8 @@ Brief: /home/claude/briefs/cpulumber1.md. Worktree /home/claude/wt-cpu, branch c
   decks1-base (DECKS1's baseline deck, local only): none 63.6 | thistle 83.0 | green 46.1, black 44.3, blue 47.3, fathom 56.2 (down r5.6 in ~36%, 1.45 free-only turns).
   Same dragons dealt as the CPU's own leader (LEAD-4: no saving, 35% roll; --seat cpu, ref:20): green 45.4, fathom 44.6 (down 4%) = none +1-2.
 - Screens (ref:20, 100 games x 11 = 1,100 a row; the first 100 seeds, none there reads 46.1 under v1): v1 green 42.7 black 41.3 fathom 43.9 (down ~12%, 0.16 free-only turns); v3 green 44.1 black 43.0 fathom 44.5 (down ~9%, 0 free-only turns). v2 and cost-2/3 leaders (alpha-howler, caldera-wyrm, goliath) for v0 / v1 / v3 queued.
+- 04:45 Screens (ref:20, 1,100 a row, none = 46.1): v2 (no gather / hold at all) none 49.7 (opponents' cheap leaders slowed too), thistle 71.7 (was 76.0: a cost-1 leader needs its pitch), dragons none -1 to -3: dropped.
+  Cost 2-3 leaders: alpha-howler (2, Wait 3) v0 32.0 / v1 32.5 / v3 31.7 (down r2.0-2.4 in 92-100%, 1.0 free-only turn); caldera-wyrm (3) v0 32.5 / v1 28.3 / v3 45.4; goliath (3) v0 15.2 / v1 15.5 / v3 45.0.
+  Trace alpha-howler v3 vs 15-PRO-1 g1: r1 a normal pitch (nothing payable) leaves it 1 short -> the hold keeps the Lumber, the turn plays nothing (no free card); the hold costs the turn's play whenever the hand has no free card.
+  => the hold is the loss (a turn with no play), not only the reach. New variants: v4 = v3 without the hold; v5 = v3, hold only when a free card is playable; v6 = v1, hold only when a free card is playable. Screening on ref:20 and decks1-base (100 games a pair).
+- Background drivers started with nohup + a pgrep wait loop died twice (no output); now run with the tool's background mode.
