@@ -32,7 +32,7 @@ print(json.dumps({'gone': 'artReview' not in c, 'art': c['art'], 'may': a2.may_r
   ['art2_import_2026_10_29', 'art7_import_2026_11_03', 'art8_import_2026_11_03', 'art9_import_2026_11_05', 'art12_import_2026_11_12'].forEach(f=>{ const t = rd('tools/art/' + f + '.py');
     ok(/'--force'/.test(t) && /may_replace\(text, cid, a\.force\)/.test(t), `1 ${f}: --force and the may_replace skip before the picture is written`); }); }
 // 2
-ok(/html, body\{overscroll-behavior-y:contain;\}/.test(css), '2 no pull-to-refresh');
+ok(/html, body\{overscroll-behavior(-y)?:(contain|none);\}/.test(css), '2 no pull-to-refresh'); // + MOBFIX1 (2026-12-15): none on both axes
 ok(/addEventListener\('popstate', ui51Back\.onPop\)/.test(src) && /addEventListener\('pointerdown', ui51Back\.push, true\)/.test(src), '2 the back guard is wired (pushed on a tap)');
 ok((src.match(/addEventListener\('beforeunload'/g) || []).length === 1 && /beforeunload', e=>\{ if\(deckDirty\)/.test(src), '2 no new beforeunload nag (only unsaved deck edits)');
 // 4
