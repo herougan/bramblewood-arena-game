@@ -205,11 +205,11 @@
    "agent": "a4796fc29e1574e19",
    "brief": "/home/claude/briefs/balroad8.md",
    "log": "/home/claude/b1214/docs/design/balroad8-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T04:08:54",
-   "updated": "2026-12-16T04:08:54",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T06:27:00",
+   "last_log_line": "Scratch branch balroad8-try: the proxy refuses the ref delete (403), left on origin for the coordinator. DONE.",
+   "review": "SHIP"
   },
   {
    "id": "PERFCI1",
