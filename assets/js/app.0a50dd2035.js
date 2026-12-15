@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'bf429f7f55b6', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'b5d8ff828665', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17874,7 +17874,7 @@ const CONQUEST_MAPS = [
       { key:"2-B-1", kind:"skirmish", name:"Drip Tunnel", icon:"💧", showcase:"limpet-clinger"  , shieldOverride:0, leaders:["pincushion-urchin"], deck:{"limpet-clinger":4,"open-ocean-hermit-crab":3,"raccoon-nightcrew":3,"pincushion-urchin":3}                                        , hqHp:14, flavor:"Every drop echoes three times before it lands."  , requires:[] },
       { key:"2-B-2", kind:"elite", name:"Smugglers' Stash", icon:"🦝", showcase:"raccoon-nightcrew"  , leaders:["raccoon-nightcrew"], shieldOverride:0, deck:{"raccoon-nightcrew":2,"pincushion-urchin":4,"limpet-clinger":4,"open-ocean-hermit-crab":4}                                                    , flavor:"The crates are still here. So are the people who were paid to watch them."  , requires:["2-B-1"] },
       { key:"2-B-3", kind:"elite", name:"The Glowing Pool", icon:"🪼", shieldOverride:0, showcase:"pincushion-urchin"  , leaders:["pincushion-urchin"], deck:{"pincushion-urchin":4,"limpet-clinger":2,"open-ocean-hermit-crab":1,"raccoon-nightcrew":4}                                                              , flavor:"Light from below is never a good sign in a cave."  , requires:["2-B-2"]   },
-      { key:"2-B-4", kind:"elite", name:"The Grotto Keeper", icon:"🐙", leaders:["octopus-tactician"], shieldOverride:0, showcase:"octopus-tactician", deck:{"octopus-tactician":1,"open-ocean-hermit-crab":2,"pincushion-urchin":5,"raccoon-nightcrew":1,"limpet-clinger":5}                                                                  , flavor:"It has eight arms and has been counting the smugglers' coins with all of them.", characterId:"collapsed-mine"  , rules:{"bossGimmick":"inkCloud"}  , requires:["2-B-3"]   },
+      { key:"2-B-4", kind:"elite", name:"The Grotto Keeper", icon:"🐙", leaders:["octopus-tactician"], shieldOverride:0, showcase:"octopus-tactician", deck:{"octopus-tactician":1,"pincushion-urchin":4,"open-ocean-hermit-crab":4,"limpet-clinger":4,"raccoon-nightcrew":1}                                                                , flavor:"It has eight arms and has been counting the smugglers' coins with all of them.", characterId:"collapsed-mine"  , rules:{"bossGimmick":"inkCloud"}  , requires:["2-B-3"]   },
       { key:"mg-c1", leaders:["octopus-tactician"], showcase:"pincushion-urchin", shieldOverride:0, deck:{"pincushion-urchin":3,"raccoon-nightcrew":4,"octopus-tactician":3,"limpet-clinger":1}                  , hqHp:30, icon:"⚔️", kind:"skirmish", name:"Bubble Beast", armour:0, flavor:"", requires:["2-B-4"] },
       { key:"mg-c2", leaders:["driftwood-crab"], showcase:"raccoon-nightcrew", shieldOverride:9, deck:{"raccoon-nightcrew":4,"pincushion-urchin":3,"limpet-clinger":4,"driftwood-crab":4,"octopus-tactician":2}                        , hqHp:30, icon:"⚔️", kind:"skirmish", name:"Grotto", armour:0, flavor:"", requires:["mg-c1"] },
     ]},

@@ -5,10 +5,10 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
 (docs/balance/skirmish-pass-price6-3.jsonl). Stop at 105+ in band, or two rounds bring nothing.
 
 ## Steps
-- [ ] 1 Maps 5-7 reference decks: Lucky Hopper slots refreshed (protocol rules), re-measure; fight levers only where not enough
-- [ ] 2 the other worst fights (3-A-4, 3-A-5, 17-7 too hard; 8-A-5, 10-7, 14-5, 10-6, 1-A-5, 12-2, 12-4 too easy), smallest lever first
-- [ ] 3 road on GitHub (balroad5-N) until 105+ in band or two rounds bring nothing
-- [ ] 4 tests (tools/tests_for_cards.sh, skirmish / road, card matrix if decks changed, smoke), CHANGELOG
+- [x] 1 Maps 5-7 reference decks: Lucky Hopper slots refreshed (protocol rules), re-measure; fight levers only where not enough
+- [x] 2 the other worst fights (3-A-4, 3-A-5, 17-7 too hard; 8-A-5, 10-7, 14-5, 10-6, 1-A-5, 12-2, 12-4 too easy), smallest lever first
+- [x] 3 road on GitHub (balroad5-N) until 105+ in band or two rounds bring nothing
+- [x] 4 tests (tools/tests_for_cards.sh, skirmish / road, card matrix if decks changed, smoke), CHANGELOG
 
 ## Notes
 - 18:25 start: fresh (no log). Tree clean at fbbcb87cf. PRICE6 log read. Fight names: the brief mixes keys and codes (6-5/6-6/6-7 = keys of
@@ -66,3 +66,8 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
   98 / 106 / 7), side 8 / 9 / 5 (8 / 9 / 6). Every row = the local expectation (p2 + v3). Left the band against price6-3: 6-1 Leech Pools
   93 -> 99.5 (Map 6's refreshed deck). Beyond 20: main 6-4 Snapping Reeds +22.5, 6-5 Gator Slide +22.5, 10-7 Briar Queen +22.5 (Shield at
   2x its rule), 2-4 Harvest Mice +21; side 3-A-4 -46 (BALROAD5-3), 8-A-5 +40, 8-A-2 / 8-A-3 / 8-A-4. Stop rule met.
+- 19:48 named tests again (tests2.log): 52 passed, 17 failed, 3 cached; the same 17 fail on the base, the same checks but skir1's
+  "2-B-4: pincushion-urchin / limpet-clinger x5 within its cap 4" (the weak deck on 3-A-4): taken out (its base deck back; 16.5 at 200 games,
+  tag balroad5-g4, = price6-3); skir1 then fails exactly the base's 24 checks. level-curve check 3 = the base's. Card matrix: 0 failures,
+  0 golden diffs, 61 stalemates (= before). Smoke: 4 passed, 0 failed, 3 cached. Decisions BALROAD5-1 / -2 DONE, BALROAD5-3 YET (owner).
+- DONE. Final: 23 fights re-tuned + Maps 5-7 reference decks. Road balroad5-2 main 115 / 121 / 4 (3-A-4's side row now 16.5: side 8 / 9 / 5).
