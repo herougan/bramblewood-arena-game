@@ -42,7 +42,7 @@ SKSPREAD2's one-new-skill-in-the-first-fight rule. Leave BALROAD5-3's four (3-A-
   steps by measure (every movable card x every list card, whole swaps, K games each, the best 4 again at the full games).
 - 23:02 round 3: weak --scan=40 (200 games, seeds 5100) on the 22 main fights still out but BALROAD5-3's: balroad6-scan3e / -scan3h.jsonl.
 - 23:08 round 3 (weak --scan=40, seeds 5100) verified at 200 games on 9100 (balroad6-v3): kept 4 (balroad6-fixes3-kept.jsonl): 10-4
-  Thornvine Arch 85.5 -> 78.5 IN, 10-7 The Briar Queen 62.5 -> 43 IN (Clover x4... Field Crow x4 -> Garden Tiger Moth x4), 11-1 Clover
+  Thornvine Arch 85.5 -> 78.5 IN, 10-7 The Briar Queen 62.5 -> 43 IN (Field Crow x4 -> Garden Tiger Moth x4), 11-1 Clover
   Path 100 -> 93 IN, 11-2 Nursery Warren 93 -> 89 IN; dropped 2-5 (50 -> 49, in band but 1 point), 10-2 (worse), 1-5 (worse).
   skspread2 322/322 with all seven. Projected main in band 122 (balroad6-b4).
 - 23:15 BALROAD5-3 levers (200 games, 9100 / fresh 5100; work/balroad6/lever.js, BALROAD3's probe.js for fields):
@@ -52,3 +52,10 @@ SKSPREAD2's one-new-skill-in-the-first-fight rule. Leave BALROAD5-3's four (3-A-
   (75 -> 94.5 / 95): side in band 8 -> 8; 3-A-4 reaches 21 / 27 at best (no Ink Cloud: 13.5). No lever works cleanly: options unchanged, a line added.
 - 23:20 round 4: curve 200 games, seeds 5100, --wide --steps=3 (+ strict, shieldx 2, hpup) on the 16 main fights still out but the noise
   ones (9-6, 16-7) and BALROAD5-3's: balroad6-fixes4.jsonl, log work/balroad6/curve4.log.
+- 23:36 round 4 (curve, 200 games, seeds 5100, --wide) verified on 9100 (balroad6-v4): kept 6 (balroad6-fixes4-kept.jsonl): 1-5 Thistle
+  Baron 52 -> 40.5 IN (a swap + Health 6 -> 12, its own), 2-5 Old Hare 50 -> 46.5 IN (a swap + Shield 5), 6-3 Cypress Roots 81.5 -> 76 IN
+  (a swap + Shield 11), 6-5 Gator Slide 82.5 -> 68.5 IN (2 swaps + Shield 17), 19-5 Obsidian Nest 54.5 -> 59 IN (2 swaps), 11-4 Dewfall
+  Meadow 89 -> 85.5 (Shield 21; out); dropped 6-1 (1 point), 6-2, 6-4, 10-2, 2-4. skspread2 322/322. Projected 127 in band (b5).
+- 23:40 final: arena_app.js from the round-0 copy, the 4 rounds' kept fixes merged into docs/balance/balroad6-final.jsonl (16 fights, one
+  dated note each; work/balroad6/final.py) and applied; local check balroad6-fin (200 games, 9100) = every projected row. Rebuilt.
+  Stop rule met (125+). GitHub road balroad6-1 next.
