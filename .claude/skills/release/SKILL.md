@@ -13,7 +13,7 @@ Workflow: `docs/workflows/release.md` (hub details, build stamp). Owner 2026-11-
 3. `bash tools/merge/check_build_pair.sh`: `index.html` and `version.json` must come from one build. Commit both together.
 
 ## Ship
-The guard hook (`tools/hooks/guard.py`, `.claude/settings.json`) blocks pushes to `main` and force pushes. Only after the owner approved this batch, open the release override for the push and close it right after:
+The guard (`tools/hooks/guard.py`: the Claude hook in `.claude/settings.json` where a session loads it, and git's pre-push hook everywhere, 2026-12-15) blocks pushes to `main` and force pushes. Only after the owner approved this batch, open the release override for the push and close it right after:
 ```bash
 python3 tools/hooks/guard.py --release on 30          # flag file .claude/release-ok, expires in 30 min (default 120)
 git push origin main                                  # deploys https://bramblewood-arena.vercel.app

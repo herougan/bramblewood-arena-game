@@ -9,6 +9,8 @@
 #   card data: canonical/cards.json, 3-way per card and per field (tools/merge/merge_cards.py)
 #   keep both sides: docs/CHANGELOG.md, tests/run-all.sh, and keys both sides appended to bramblewood-texts.js's TEXT table
 # After the rebuild it checks the JSON files parse and that card ids and numericIds are unique (parallel packages have collided).
+# Before merging (2026-12-15, AGENT2): tools/hooks/guard.py --branch (exit 9: a token / credentials file, or a .js that does not parse) and
+# tools/agent/queue.py check-merge (exit 8: the package-reviewer said FIX FIRST for this branch).
 # Anything else that conflicts (above all .js) is listed and the script stops with the merge still open: resolve it by hand,
 # or `git merge --abort` and ask the package's agent to merge main itself. Never union .js files.
 set -uo pipefail
@@ -18,6 +20,10 @@ if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
   [ "$(git rev-parse MERGE_HEAD)" = "$(git rev-parse "$B")" ] || { echo "another merge is open: finish or abort it first"; exit 1; }
   echo "resuming the open merge of $B"; conflicted=1
 else
+  # 2026-12-15 (package AGENT2): the guard's rules without Claude Code hooks (no secrets, .js parses) and the reviewer's verdict (queue)
+  python3 tools/hooks/guard.py --install >/dev/null 2>&1
+  python3 tools/hooks/guard.py --branch "$B" || exit 9
+  python3 tools/agent/queue.py check-merge "$B" || exit 8
   git merge --no-edit "$B" >/dev/null 2>&1; conflicted=$?
   if ((conflicted)) && ! git rev-parse -q --verify MERGE_HEAD >/dev/null; then echo "git merge failed before merging (untracked files in the way?):"; git merge --no-edit "$B" 2>&1 | head -5; exit 1; fi
 fi

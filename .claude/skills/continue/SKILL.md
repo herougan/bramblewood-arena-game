@@ -33,3 +33,12 @@ Never: map-list, pack, Special or reward changes while the owner has them paused
 - Interruptions in one line ("Server stopped 5 hours ago."), no list of what is left.
 - **Where we are:** roadmap step + the road in one line (e.g. "Balance: road 180/208 in band").
 - Questions only when the owner must decide.
+
+## Start of a turn, check-ins and restarts (2026-12-15, AGENT2)
+The queue, not a chat's memory, says what runs: `docs/queue.json` (main checkout), edited with `tools/agent/queue.py` (add / start / done / review / status).
+1. `python3 tools/agent/resume.py`: every `running` row whose log has not moved for 15 min and has no process in its worktree, with the text to resume it; send that text with SendMessage to the row's agent (no agent id: start a new agent with it, then `queue.py start <ID> --agent <id>`). Exit 1 = a running row without a log.
+2. `python3 tools/agent/queue.py status`: what is queued and running; start the next queued row if nothing of its kind runs.
+3. `python3 tools/agent/disk.py --need 3`; below it, `disk.py` (report) and `disk.py --clean`.
+Every new package: `queue.py add <ID> --branch <b> --worktree <dir> --brief <brief outside the repo> --log docs/design/<id>-log-<date>.md`, then `start` when its agent starts, `review` with the reviewer's verdict, `done` after the merge.
+The 2-hour check-in (send_later) carries no hand-written list; its message is:
+> Check-in: run `python3 tools/agent/resume.py` and `python3 tools/agent/queue.py status`; resume every stale row with the text resume.py prints, start the next queued row if its slot is free, run `python3 tools/agent/disk.py --need 3`, then continue (the continue skill). Never merge, release or write live data from a check-in. Schedule the next check-in in 2 hours with this same message.

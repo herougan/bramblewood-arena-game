@@ -231,18 +231,29 @@ const queue = plan.filter(t => !t.cached).sort((a, b) => (timings[b.name] || 0) 
 // (1088 ms at 05:34, beside nav4 again today) and pass alone (53-55 s): they run after the pool, one at a time, with nothing beside them
 const SOLO = new Set(['tests/uisweep3-2026-11-27.js']), solo = queue.filter(t => SOLO.has(t.file));
 solo.forEach(t => queue.splice(queue.indexOf(t), 1));
+// 2026-12-15 (AGENT2): on this machine a browser test runs under the pipeline's lock (tools/pipeline/locked.sh --class ui), so two packages'
+// browser tests or a simulation never run beside it (timing checks failed at load 8-9); its time limit starts once it holds the lock
+const LOCK_UI = process.env.CI !== 'true' && !process.env.PIPELINE_LOCK_HELD && !process.env.BW_NO_LOCK;
+const LOCK_WAIT = +process.env.BW_LOCK_WAIT || 3600;
+const isBrowser = t => { try { return isE2E(t) || /playwright|chromium/.test(fs.readFileSync(path.join(ROOT, t.file), 'utf8')); } catch (e) { return false; } };
+const lockHolder = () => { try { return fs.readFileSync(path.join(CACHE_DIR, '..', 'bramble-pipeline.lock'), 'utf8').trim(); } catch (e) { return '?'; } };
 function runOne(t) {
   return new Promise(resolve => {
-    const t0 = Date.now();
+    let t0 = Date.now();
     const argv = [t.file, ...(t.extra ? t.extra.split(/\s+/) : [])];
+    const locked = LOCK_UI && isBrowser(t);
     // 2026-12-05 (PERF1205d): the built page names its engine / app scripts as external files; this preload makes a test's fs.readFileSync(index.html) see them inline again (tests/lib/built-page.js)
     const env = /^node/.test(t.cmd) ? { ...process.env, NODE_OPTIONS: ((process.env.NODE_OPTIONS || '') + ' --require ' + path.join(ROOT, 'tests', 'lib', 'built-page.js')).trim() } : process.env;
-    const p = spawn(t.cmd, argv, { cwd: ROOT, env });
+    const p = locked ? spawn('bash', [path.join(ROOT, 'tools/pipeline/locked.sh'), '--class', 'ui', t.cmd, ...argv], { cwd: ROOT, env, detached: true })
+      : spawn(t.cmd, argv, { cwd: ROOT, env });
     let out = '';
     // 2026-11-12: a hung test stalled the 11-12 suite for its whole 2-hour limit; one test may take 10 min (BW_TEST_TIMEOUT seconds), then it fails
-    const cap = Math.max(TEST_TIMEOUT, TEST_CAPS[t.file] || 0), kill = setTimeout(() => { out += `\n(killed after ${cap}s)`; p.kill('SIGKILL'); }, cap * 1000);
+    const cap = Math.max(TEST_TIMEOUT, TEST_CAPS[t.file] || 0), stop = why => { out += `\n(${why})`; try { locked ? process.kill(-p.pid, 'SIGKILL') : p.kill('SIGKILL'); } catch (e) { } };
+    let kill = setTimeout(() => stop(locked ? `no lock after ${LOCK_WAIT}s: ${lockHolder()}` : `killed after ${cap}s`), (locked ? LOCK_WAIT : cap) * 1000);
+    let held = false;
+    const seen = d => { if (locked && !held && /locked\.sh: holding the lock/.test(d)) { held = true; clearTimeout(kill); t0 = Date.now(); kill = setTimeout(() => stop(`killed after ${cap}s`), cap * 1000); } };
     p.stdout.on('data', d => { out += d; if (out.length > 400000) out = out.slice(-200000); });
-    p.stderr.on('data', d => { out += d; if (out.length > 400000) out = out.slice(-200000); });
+    p.stderr.on('data', d => { seen(String(d)); out += d; if (out.length > 400000) out = out.slice(-200000); });
     p.on('close', code => {
       clearTimeout(kill);
       const secs = (Date.now() - t0) / 1000;

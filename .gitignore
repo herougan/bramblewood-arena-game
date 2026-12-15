@@ -25,3 +25,7 @@ tests/e2e/shots/**/_tmp.png
 tests/.last-failures.txt
 # 2026-12-09 (package CODEAI1): the scanners tools/codehealth/run.sh installs (eslint, globals, jscpd)
 tools/codehealth/node_modules/
+# 2026-12-15 (package AGENT2): machine state of tools/agent (the queue's lock file; the temp manifest is per machine)
+docs/queue.json.lock
+tools/agent/tmp-manifest.json
+tools/agent/tmp-manifest.json.lock

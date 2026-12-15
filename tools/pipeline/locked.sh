@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 # 2026-11-02 (package BAL11): run any simulation command under the pipeline's machine-wide lock (the same flock as run.sh's heavy steps),
 # waiting for it, so a hand-run tool (skirmish_pass.js measure, bench.js, deck1) never plays beside another agent's sims on the 2 cores.
-#   bash tools/pipeline/locked.sh <command> [args...]
+# 2026-12-15 (package AGENT2): browser and timing tests take the same lock (--class ui; tests/run.js does it for each browser test), so
+# two packages never run e2e at once; it refuses below 3 GB free (BW_DISK_MIN_GB) and runs tools/hooks/guard.py on the command.
+#   bash tools/pipeline/locked.sh [--class sim|ui] <command> [args...]
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+CLASS=sim
+if [[ "${1:-}" == "--class" ]]; then CLASS="${2:?--class sim|ui}"; shift 2; fi
+python3 "$ROOT/tools/agent/disk.py" --need "${BW_DISK_MIN_GB:-3}" >&2 || exit 75
+python3 "$ROOT/tools/hooks/guard.py" --bash "$*" || exit 2
+if [[ -n "${PIPELINE_LOCK_HELD:-}" ]]; then echo "locked.sh: holding the lock [already held]" >&2; exec "$@"; fi # a second flock here would wait on itself
 cd "$ROOT"
 COMMON="$(git rev-parse --git-common-dir 2>/dev/null || echo "$ROOT/.git")"
 case "$COMMON" in /*) ;; *) COMMON="$ROOT/$COMMON" ;; esac
@@ -11,6 +18,7 @@ LOCK="${PIPELINE_LOCK:-$COMMON/bramble-pipeline.lock}"
 exec 9>>"$LOCK"
 echo "locked.sh: waiting for the lock ($(tr '\n' ' ' < "$LOCK" | tail -c 120))..." >&2
 flock 9
-: > "$LOCK"; echo "locked '$*' pid $$ since $(date +%H:%M:%S) in $ROOT" >> "$LOCK"
-export PIPELINE_LOCK_HELD=1
+: > "$LOCK"; echo "locked [$CLASS] '$*' pid $$ since $(date +%H:%M:%S) in $ROOT" >> "$LOCK"
+echo "locked.sh: holding the lock [$CLASS]" >&2 # tests/run.js starts a test's time limit at this line
+export PIPELINE_LOCK_HELD=1 PIPELINE_LOCK_CLASS="$CLASS"
 "$@"

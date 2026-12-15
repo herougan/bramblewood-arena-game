@@ -27,6 +27,7 @@ Skip (generated or merged by tools): `index.html`, `version.json`, `assets/lang/
 9. **Tests**: new logic has a test listed in `tests/run-all.sh`; the report's numbers match the runner's line, with cached passes called "cached"; slow e2e tests not added to the smoke set.
 10. **Merge hazards**: `numericId` or card `id` collisions (`jq '[.[].numericId] | group_by(.) | map(select(length>1)) | length' canonical/cards.json` on the branch), TX key collisions with `main`, edits inside `// NAME:BEGIN` blocks (the tests that evaluate them are listed in the index).
 11. **CHANGELOG**: a short entry at the top naming the package.
+12. **Watchdogs and safety nets** (2026-12-15, AGENT2; the bugs MOBFIX1's and SYNC2's own tests missed): a mode or screen guard on every handler that can fire in the wrong mode; a stale-generation (or token) check after every `await` / timer before it writes state; every lock, flag or `busy` state cleared on every path (`finally`, early returns, errors); a safety net that cannot fire on a healthy path.
 
 ## Cheap checks you may run
 `node --check <changed .js>`, `python3 -c "import json,sys; json.load(open(sys.argv[1]))" <changed .json>`, `node tests/run.js --list --only '<pkg tests>'`. Do not run builds or test suites; say what was not run. For a finding that needs proof (an engine rule, a number, "no behaviour change"), say so and point the coordinator to the `interrogate` skill (`.claude/skills/interrogate/SKILL.md`), which proves claims by running them.

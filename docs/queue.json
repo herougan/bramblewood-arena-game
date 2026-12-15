@@ -1,0 +1,19 @@
+{
+ "_doc": "AGENT2 work queue: edit with tools/agent/queue.py; resume with tools/agent/resume.py. Briefs stay outside the repo.",
+ "items": [
+  {
+   "id": "AGENT2",
+   "kind": "package",
+   "branch": "batch-1023e",
+   "worktree": "/home/claude/bramblewood-arena-game",
+   "agent": "",
+   "brief": "/home/claude/briefs/agent2-stage1.md",
+   "log": "docs/design/agent2-log-2026-12-15.md",
+   "status": "running",
+   "started": "2026-12-15T18:18:14",
+   "updated": "2026-12-15T18:18:14",
+   "last_log_line": "- 18:35 plan: (1) docs/queue.json (main checkout copy, flock) + tools/agent/queue.py + resume.py (stale = log >15 min, no process in the worktree; exit 1 on a running item without a log). (2) tools/ag",
+   "review": ""
+  }
+ ]
+}

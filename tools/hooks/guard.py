@@ -8,8 +8,15 @@ Release override (pushes to main, force pushes), set by the release skill after 
   python3 tools/hooks/guard.py --release on [MINUTES]   # flag file .claude/release-ok, expires after MINUTES (default 120)
   python3 tools/hooks/guard.py --release off | status
 or BW_RELEASE=1 in the environment Claude Code was started with.
+
+Without Claude Code hooks (2026-12-15, AGENT2: a cloud session started in /home/claude never reads the repo's .claude/settings.json),
+the same rules run from git and the scripts:
+  python3 tools/hooks/guard.py --install            # git's pre-push hook (.git/hooks/pre-push): every push from any worktree
+  python3 tools/hooks/guard.py --pre-push REMOTE    # what that hook runs (ref lines on stdin): main and non-fast-forward pushes
+  python3 tools/hooks/guard.py --branch B           # merge_pkg.sh: B adds no token / credential file and its .js files parse
+  python3 tools/hooks/guard.py --bash "CMD"         # tools/pipeline/locked.sh: the Bash rules on the command it runs
 """
-import json, os, re, shlex, subprocess, sys, time
+import json, os, re, shlex, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -209,6 +216,9 @@ MESSAGES = {
                   '`python3 tools/hooks/guard.py --release on`.',
     'secret-read': 'Rule "never print tokens" (CLAUDE.md, Hard rules): {s} holds secrets. Do not read or print it; tools that need a key read it '
                    'themselves. If a task really needs it, ask the owner.',
+    'secret-commit': 'Rule "never commit secrets" (CLAUDE.md, Hard rules: never print tokens): the branch adds {s}, a token or '
+                     'credentials file. Remove it from the branch (git rm --cached, then .gitignore) and merge again.',
+    'syntax': 'Rule "code that does not parse is not merged": node --check fails on {s} in the branch. Fix it on the branch, then merge.',
     'sql-write': 'Rule "live database writes only through the apply flow" (CLAUDE.md, Hard rules): this {s} writes to Supabase and is not a '
                  'whole statement from a file in supabase/proposed/ (or oneoff/, migrations/). Save the SQL there with its record and a backup '
                  'of the rows, then send the file\'s statements unchanged; schema, RLS, player data and rewards also need the owner\'s "apply it".',
@@ -241,8 +251,86 @@ def decide(ev):
     return None
 
 
+HOOK = """#!/bin/sh
+# 2026-12-15 (package AGENT2): written by tools/hooks/guard.py --install. git runs it before every push from any worktree, so the
+# push rules hold in sessions that never load .claude/settings.json. A worktree without the guard pushes unchecked.
+G="$(git rev-parse --show-toplevel)/tools/hooks/guard.py"
+[ -f "$G" ] || exit 0
+exec python3 "$G" --pre-push "$@"
+"""
+
+
+def install():
+    hooks = Path(git_out(str(ROOT), 'rev-parse', '--path-format=absolute', '--git-common-dir') or ROOT / '.git') / 'hooks'
+    f = hooks / 'pre-push'
+    if f.exists() and f.read_text() == HOOK:
+        return 'pre-push hook: installed'
+    if f.exists() and 'guard.py' not in f.read_text():
+        return f'pre-push hook: {f} is someone else\'s; not replaced'
+    hooks.mkdir(parents=True, exist_ok=True)
+    f.write_text(HOOK); f.chmod(0o755)
+    return f'pre-push hook: written to {f}'
+
+
+def check_pre_push(lines, cwd):
+    """git's pre-push input: '<local ref> <local sha> <remote ref> <remote sha>' a line."""
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 4:
+            continue
+        lsha, rref, rsha = parts[1], parts[2], parts[3]
+        dest = re.sub(r'^refs/heads/', '', rref)
+        if dest == 'main':
+            return 'push-main', 'main' + (' (delete)' if set(lsha) == {'0'} else '')
+        if set(rsha) != {'0'} and set(lsha) != {'0'}:  # an update: it must fast-forward (an unknown remote tip cannot)
+            r = subprocess.run(['git', '-C', cwd, 'merge-base', '--is-ancestor', rsha, lsha], capture_output=True)
+            if r.returncode != 0:
+                return 'force-push', dest
+    return None
+
+
+def check_branch(branch, cwd):
+    files = (git_out(cwd, 'diff', '--name-only', '--diff-filter=AM', 'HEAD...' + branch) or '').splitlines()
+    for f in files:
+        if is_secret(f):
+            return 'secret-commit', f
+    for f in files:
+        if not f.endswith(('.js', '.cjs')):
+            continue
+        blob = subprocess.run(['git', '-C', cwd, 'show', f'{branch}:{f}'], capture_output=True).stdout
+        with tempfile.NamedTemporaryFile(suffix='.js') as t:
+            t.write(blob); t.flush()
+            r = subprocess.run(['node', '--check', t.name], capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            return 'syntax', f + ': ' + (r.stderr.strip().splitlines() or [''])[-1][:160]
+    return None
+
+
+def cli_check(rule_hit, tool):
+    if not rule_hit:
+        return 0
+    rule, detail = rule_hit
+    if rule in ('push-main', 'force-push') and release_on():
+        return 0
+    log('block-' + rule, tool, detail)
+    print('BLOCKED by tools/hooks/guard.py. ' + MESSAGES[rule].format(s=detail, fix=''), file=sys.stderr)
+    return 2
+
+
 def main():
     a = sys.argv[1:]
+    try:
+        if a[:1] == ['--install']:
+            print(install()); return 0
+        if a[:1] == ['--pre-push']:
+            return cli_check(check_pre_push(sys.stdin.read().splitlines(), os.getcwd()), 'git-pre-push')
+        if a[:1] == ['--branch'] and len(a) > 1:
+            return cli_check(check_branch(a[1], os.getcwd()), 'merge_pkg.sh')
+        if a[:1] == ['--bash'] and len(a) > 1:
+            return cli_check(check_bash(' '.join(a[1:]), os.getcwd()), 'locked.sh')
+    except Exception as e:  # fail open, as the hook does
+        log('guard-error', a[0], f'{type(e).__name__}: {e}')
+        return 0
     if a[:1] == ['--release']:
         if a[1:2] == ['on']:
             mins = float(a[2]) if len(a) > 2 else 120

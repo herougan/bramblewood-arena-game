@@ -1,11 +1,17 @@
 ---
 name: merge-and-test
-description: Use when a finished Bramblewood Arena package branch (an agent's worktree branch) must be merged into the batch branch and checked, for example "merge branch X", "merge the packages", or after an agent reports done. Runs tools/merge/merge_pkg.sh, then smoke and the package's own tests, reverts test-written screenshots, and removes the merged worktree. Does not push or deploy: that is the release skill.
+description: Use when a finished Bramblewood Arena package branch (an agent's worktree branch) must be merged into the batch branch and checked, for example "merge branch X", "merge the packages", or after an agent reports done. Runs the package-reviewer first and stops on fix first, then tools/merge/merge_pkg.sh, then smoke and the package's own tests, reverts test-written screenshots, and removes the merged worktree. Does not push or deploy: that is the release skill.
 ---
 
 # Merge a package branch and test it
 
 One branch at a time, in the order the agents finished. Workflow: `docs/workflows/release.md` ("Merge the batch"); tests: `docs/guides/testing.md`. Merge only a branch whose agent reported `STATUS: DONE` (or `DONE_WITH_CONCERNS` after reading the concern) in the report format of `docs/briefs/TEMPLATE.md`; ask an agent that reported in another shape for that report first.
+
+## 0. Review first (2026-12-15, AGENT2)
+A package's own tests passing is not enough (MOBFIX1 and SYNC2 each had real bugs only the review found). Before `merge_pkg.sh`:
+1. Run the `package-reviewer` agent on the branch (engine, balance or player-text packages: also the `interrogate` skill).
+2. Record its verdict: `python3 tools/agent/queue.py review <ID> SHIP|FIX_FIRST|ASK_OWNER`.
+3. **FIX FIRST: stop.** Send the findings to the package's agent; review again after its fixes. `merge_pkg.sh` refuses a branch whose recorded verdict is FIX_FIRST (exit 8). ASK OWNER: put the question in the report and do not merge.
 
 ## 1. Merge
 ```bash
@@ -23,6 +29,8 @@ The script resolves generated files (takes ours: `index.html`, `version.json`, `
 | 4 / 5 | bad JSON / duplicate card id or numericId | fix the named file or id (parallel packages collide on ids) |
 | 6 | `index.html` and `version.json` come from different builds | rebuild and commit both together; never revert `version.json` alone |
 | 7 | `tools/code_map.py` failed | fix the cause, rerun to resume |
+| 8 | the queue's review verdict for this branch is FIX_FIRST | step 0: fixes, a new review, `queue.py review <ID> SHIP` |
+| 9 | `tools/hooks/guard.py --branch`: the branch adds a token / credentials file, or a `.js` file that does not parse | fix it on the branch |
 
 ## 2. Test (smallest set first)
 ```bash
