@@ -47790,8 +47790,8 @@ function dbgLock(m){ const now = performance.now(); return !m ? null : {resolvin
   committingMs: m._committing ? Math.round(now - (m._committingAt || now)) : 0, quietMs: m.resolving ? Math.round(now - (m._rrBeat || now)) : 0, step: m._replayIdx,
   prompt: [...document.querySelectorAll('.coach-tip, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden]), .modal-overlay:not([hidden]), .vs-screen')].map(e=> e.id || String(e.className).slice(0, 60)).slice(0, 4)}; }
 function dbgLoad(){ try{ const a = JSON.parse(localStorage.getItem(DBGJ_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-// cards by id over everything a side holds (deck, hand, board, Graveyard): at the first draw of the screen that is the deck as it went in
-function dbgSideCards(p){ const out = {}, seen = new Set(); try{ JSON.stringify(p, (k, v)=>{ if(v && typeof v === 'object' && v.defId && v.uid != null && !seen.has(v.uid)){ seen.add(v.uid); out[v.defId] = (out[v.defId] || 0) + 1; } return v; }); }catch(e){} return out; }
+// a side's cards by id as the engine dealt them (deckCounts); else everything it holds with a uid (hand, board, Graveyard)
+function dbgSideCards(p){ if(p && p.deckCounts) return Object.assign({}, p.deckCounts); const out = {}, seen = new Set(); try{ JSON.stringify(p, (k, v)=>{ if(v && typeof v === 'object' && v.defId && v.uid != null && !seen.has(v.uid)){ seen.add(v.uid); out[v.defId] = (out[v.defId] || 0) + 1; } return v; }); }catch(e){} return out; }
 function dbgStart(m){
   const game = matchUidOf(m); if(dbgCur && dbgCur.game === game) return;
   const old = dbgLoad().find(g=> g && g.game === game); // a resumed game goes on in its own journal
@@ -47838,7 +47838,8 @@ async function dbgUpload(why){
     const id = data && data[0] && data[0].id;
     // one row a game, the account's newest DBGJ_ROWS
     const r = await sbClient.from('feedback').select('id, created_at, game:context->>game').eq('user_id', cloudUserId).eq('context->>kind', 'debug-game').order('created_at', {ascending: false}).limit(200);
-    const rows = (r && r.data) || [], drop = rows.filter((x, i)=> x.id !== id && (x.game === j.game || i >= DBGJ_ROWS)).map(x=> x.id);
+    const rows = (r && r.data) || [], mine = rows.filter(x=> x.id !== id && x.game === j.game), rest = rows.filter(x=> x.id === id || x.game !== j.game);
+    const drop = mine.concat(rest.slice(DBGJ_ROWS)).map(x=> x.id);
     if(drop.length) await sbClient.from('feedback').delete().in('id', drop);
     return true;
   }catch(e){ return false; } finally{ dbgUpBusy = false; }
@@ -47964,8 +47965,9 @@ async function skipTurn(){
   const m = matchState; if(!m) return;
   if(m.resolving){ fightLockNet(m); return; } // MOBFIX1 (2026-12-15): a stuck round is finished now (its own checks), not passed
   if(m.awaitingPass) return;
-  // MOBFIX1 (2026-12-15, owner: "Pressing pass doesnt do anything"): on your turn Pass always goes through; a commit stuck before its round lets go
-  if(m._committing && !m._coachWait && performance.now() - (m._committingAt || 0) > 6000 && !fightAnimating()){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
+  // MOBFIX1 (2026-12-15, owner: "Pressing pass doesnt do anything"): on your turn Pass always goes through; a commit stuck 8 s before its round lets go
+  // (its waits are capped at a few seconds; the tap's own press animation must not count, so no fightAnimating here)
+  if(m._committing && !m._coachWait && performance.now() - (m._committingAt || 0) > 8000){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
   if(m.coop){ gdClaim({kind:'pass'}); return; } // 2026-10-28 (package COOP2): Pass turn is my seat's pass; the round starts when everyone is done
   recordFightAction(m, {a:'pass'});
   if(m.mode==='liveRanked'){
