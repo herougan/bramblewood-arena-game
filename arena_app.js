@@ -10385,11 +10385,15 @@ const ART_V = __ART_V__; // 2026-12-02 (package UIQUICK3, ARTCACHE1): build-time
 const artUrl = rel=> 'art/' + rel + '.png' + (ART_V[rel] ? '?v=' + ART_V[rel] : '');
 const ART19_BF = new Set(['mfs','mtp','msr','mcq','mbs','mpc','mdv','mtr','mbc','mkf','mbk','mfj' /* 2026-12-13 (MAPS3, owner table skmap2): ART28 battle floors */,'mtg','mcm','mrf','mdd','msf','msn' /* 2026-12-12 (MAPS2): ART27a battle floors art/battlefields/<id>.png */,'m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md','mpd','mt','m6','mi','mfr','m10','mv','m21','m22','m3','m9','me','m11','m4','mn','mlb','mjd','mj1','mj2','mj3','mj4', 'marena','mg','mz','ms','mx','mm','m23','m24','mtut','tw','muc','mdg' /* 2026-12-07 (ART26): the maps that had no battle floor; mabyss's picture (a bright shallow reef) is kept as a spare, not wired: the Abyss is the dark deep with its own murk and marine snow */]);
 const ART19_BF_ALT = Object.fromEntries(['m1','mf','mq','ml','mb','mc','mp','mw','m8','mu','mh','mr','mo','mk','m2','m7','mj','m5','my','md'].map(id=> [id, 1]));
+// 2026-12-15 (package BGROLL1): tentative art 2026-12-15 (the owner's later picks swap it; docs/art/bgroll1/README.md): TENT_FLOOR = the pilot top-down floors (art/tentative/floor-<id>.png, wide, replace the square ground);
+// TENT_BG = eye-level battle backgrounds (art/tentative/bg-<id>.png) shown AROUND the board (body.fight-art, syncFightBackdrop); the old floors, grounds and maps stay in art/.
+const TENT_FLOOR = new Set(['m1', 'm4', 'm7']);
+const TENT_BG = new Set(["m1","m11","m2","m21","m3","m4","m5","m7","m8","mb","mbc","mbk","mbs","mc","mcq","md","mdd","mdv","mf","mfj","mfs","mh","mk","mkf","ml","mp","mpc","mpd","mq","mr","mrf","msf","msr","mt","mtg","mtp","mtr","mu","mv","mw","my"]);
 const ART19_FRAME = {mu:'mushroom'}; // 2026-12-06 (UIFIX5, owner: "Remove the battlefield borders for now ... I liked morrel hollow's"): only The Morel Hollow keeps its board frame; the other frame pictures stay in art/boardframes/
 function art19Css(){
   if(document.getElementById('art19Css')) return;
   const bf = [...ART19_BF].flatMap(id=> [`.battlefield.bf19-${id}{--bf-art:url(${artUrl('battlefields/' + id)})}`].concat(Array.from({length: ART19_BF_ALT[id] || 0}, (_, k)=> `.battlefield.bf19-${id}-${k + 2}{--bf-art:url(${artUrl('battlefields/' + id + '-' + (k + 2))})}`)));
-  const gr = [...ART19_BF].filter(id=> ART_V['grounds/' + id]).map(id=> `.battlefield.bfg-${id}{--bf-ground:url(${artUrl('grounds/' + id)})}`); // 2026-12-03 (UI1203): top-down close-up grounds (art/grounds/<id>.png), the floor where one exists
+  const gr = [...ART19_BF].filter(id=> ART_V['grounds/' + id] || TENT_FLOOR.has(id)).map(id=> `.battlefield.bfg-${id}{--bf-ground:url(${TENT_FLOOR.has(id) ? artUrl('tentative/floor-' + id) : artUrl('grounds/' + id)})}`); // 2026-12-03 (UI1203): top-down close-up grounds (art/grounds/<id>.png), the floor where one exists
   const fr = [...new Set(Object.values(ART19_FRAME))].map(f=> `.battlefield.bff-${f}{--bf-frame:url(${artUrl('boardframes/' + f)})}`);
   const s = document.createElement('style'); s.id = 'art19Css'; s.textContent = bf.concat(fr, gr).join('\n'); document.head.appendChild(s);
 }
@@ -10402,7 +10406,7 @@ function art19Cls(id, m){
   const n = 1 + (ART19_BF_ALT[id] || 0);
   if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n; // per fight, from the clock: the fight's own random draws stay as they were
   const v = n > 1 && m ? m.bf19v : 1;
-  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] ? ' bfg bfg-' + id : '') + fr; // UI1203: bfg = a top-down ground replaces the angled floor
+  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] || TENT_FLOOR.has(id) ? ' bfg bfg-' + id : '') + fr; // UI1203: bfg = a top-down ground replaces the angled floor
 }
 function battlefieldMapClass(m){
   const override = loadBattlefieldBgOverride();
@@ -43533,6 +43537,11 @@ function syncFightBackdrop(m){
   const bf = document.getElementById('battlefieldEl'); if(!bf || !m || matchState !== m) return;
   const cs = getComputedStyle(bf), art = (/url\("?([^")]+)"?\)/.exec(cs.backgroundImage) || [])[1] || '', key = bf.className.replace(/\s+/g, ' ') + '|' + art;
   const apply = pal=>{ if(!pal) return; document.body.style.setProperty('--fight-a', _rgbCss(pal[0])); document.body.style.setProperty('--fight-b', _rgbCss(pal[1])); document.body.classList.add('fight-bg'); };
+  // 2026-12-15 (package BGROLL1): tentative art 2026-12-15: the map's eye-level background fills the page around the board; its own colours are the grade
+  const bgId = ((/\bbf19-([a-z0-9]+)/.exec(bf.className) || [])[1] || ''), bgUrl = TENT_BG.has(bgId) ? artUrl('tentative/bg-' + bgId) : '';
+  if(bgUrl){ document.body.style.setProperty('--fight-art', `url(${bgUrl})`); document.body.classList.add('fight-art');
+    const hit = _fightPal.get('bg|' + bgId); if(hit) apply(hit); else fightPaletteFromArt(bgUrl).then(p=>{ if(p){ _fightPal.set('bg|' + bgId, p); if(matchState === m) apply(p); } }); return; }
+  document.body.classList.remove('fight-art'); document.body.style.removeProperty('--fight-art');
   if(_fightPal.has(key)){ apply(_fightPal.get(key)); return; }
   const cssPal = fightPaletteFromCss(bf); _fightPal.set(key, cssPal); apply(cssPal);
   if(art) fightPaletteFromArt(art).then(p=>{ if(p){ _fightPal.set(key, p); if(matchState === m) apply(p); } });
@@ -53367,7 +53376,7 @@ function res3EggCardId(kind){ const id = 'egg-' + (EGG_KINDS[kind] ? kind : 'woo
 // A rescued baby as a card: the type's egg card's frame with the baby's name and icon, both from babyRewardInfo (G13's one source).
 function res3BabyCardDef(type){
   const bi = babyRewardInfo(type), egg = getCardDefs()[res3EggCardId(bi.type) || ''] || {};
-  return Object.assign({}, egg, {id: 'res3-baby-' + bi.type, name: TX('results.res3-baby-name', {type: bi.name}), icon: bi.icon, art: null, artUrl: null, image: null, effects: {}, rarity: 'rare'});
+  return Object.assign({}, egg, {id: 'res3-baby-' + bi.type, name: TX('results.res3-baby-name', {type: bi.name}), icon: bi.icon, art: (getCardDefs()[NEST_BABY_ART[bi.type]] || {}).art || null /* BGROLL1: tentative art 2026-12-15, a baby card of the type */, artUrl: null, image: null, effects: {}, rarity: 'rare'});
 }
 // A new map on the results: one banner with its art (the map's --map-art), its number and name, and how many fights it holds.
 function res3MapBannerHTML(mapId, opened){
@@ -65474,6 +65483,10 @@ function babyRewardInfo(type){ const t = NEST_TYPES[type] ? type : 'woodland', d
 function rescueBaby(type, from){ const n = nestState(); const t = babyRewardInfo(type).type; const now = Date.now();
   n.eggs.push({id:'baby'+now.toString(36)+Math.floor(Math.random()*1e4), kind:'baby', type:t, laidAt:now, hatchAt: now + Math.round(BABY_GROW_HOURS*3600e3*nurseTimeFactor()), from: from||''}); saveNestState(n); // mastery speeds it (2026-10-15)
   try{ const bi = babyRewardInfo(t); showToast(TX('toast.you-rescued-a-little-baby-it', {v1: bi.icon, v2: bi.name.toLowerCase()}), 'ok'); }catch(e){} }
+// 2026-12-15 (package BGROLL1): tentative art 2026-12-15: the Nest drew every egg and baby as an emoji (no picture at all); an egg now wears its egg card's art, a baby the art of a baby card of its type (no new art)
+const NEST_BABY_ART = {woodland:'fox-kit', bird:'sparrow-chick', otter:'otter-kit', scaly:'snapper-hatchling', bug:'compost-grub', water:'shallows-fry', beast:'bear-cub'};
+function nestPicDef(e){ const defs = getCardDefs(); return e.kind === 'baby' ? defs[NEST_BABY_ART[e.type] || NEST_BABY_ART.woodland] : defs['egg-' + (EGG_KINDS[e.kind] ? e.kind : 'woodland')]; }
+function nestPicHTML(d, fallback){ return d && d.art ? `<img class="nest-pic" src="${escapeAttr(d.art)}" alt="" draggable="false">` : escapeHtml(fallback || ''); }
 function nestItemType(e){ return e.kind==='baby' ? (e.type || 'woodland') : ((EGG_KINDS[e.kind]||EGG_KINDS.woodland).type); }
 // Hatching (2026-10-12, user: "Hatching should have a small animation, with clues to their rarity, then showing the card in
 // closeup! its an important facet!"): the egg rocks three times, harder each time; the glow leaking through its cracks tells
@@ -65560,11 +65573,11 @@ function nestKeeperHTML(){
     if(!e) return `<button type="button" class="hay-nest is-empty" style="--x:${x}%; --y:${y}%" data-nest-empty="${i}" aria-label="An empty nest: set an egg or nurture a card"><span class="hay"></span><span class="nest-plus" aria-hidden="true">＋</span></button>`;
     if(e.kind === 'nurture'){ const cd = defs[e.cardId] || {}, left = e.hatchAt - Date.now(), pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
       return `<button type="button" class="hay-nest is-nurture ${left<=0 ? 'is-ready' : ''}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-nurture="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((cd.name||'A card') + (left>0 ? ' is being nurtured' : ' is ready'))}">
-        <span class="hay"></span><span class="nest-thing">${escapeHtml(cd.icon || '🌱')}</span><span class="nest-type" title="Nurturing">🌱</span><small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : 'Lv 1!'}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }
+        <span class="hay"></span><span class="nest-thing">${nestPicHTML(cd, cd.icon || '🌱')}</span><span class="nest-type" title="Nurturing">🌱</span><small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : 'Lv 1!'}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }
     const t = NEST_TYPES[nestItemType(e)] || NEST_TYPES.woodland, left = e.hatchAt - Date.now(), baby = e.kind==='baby', k = EGG_KINDS[e.kind];
     const pct = Math.max(0, Math.min(100, Math.round((Date.now() - e.laidAt) / Math.max(1, e.hatchAt - e.laidAt) * 100)));
     return `<button type="button" class="hay-nest ${left<=0 ? 'is-ready' : ''} ${baby ? 'is-baby' : 'is-egg'}" style="--x:${x}%; --y:${y}%; --p:${pct}" data-egg="${escapeAttr(e.id)}" ${left>0 ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr((baby ? 'A rescued ' + t.name.toLowerCase() + ' baby' : (k ? k.name : 'An egg')) + ' — ' + t.name + ' type, ' + (left>0 ? 'ready in ' + fmt(left) : 'ready now'))}">
-      <span class="hay"></span><span class="nest-thing">${baby ? '🐣' : (k ? k.icon : '🥚')}</span><span class="nest-type" title="${escapeAttr(t.name)} type">${t.icon}</span>
+      <span class="hay"></span><span class="nest-thing">${nestPicHTML(nestPicDef(e), baby ? '🐣' : (k ? k.icon : '🥚'))}</span><span class="nest-type" title="${escapeAttr(t.name)} type">${t.icon}</span>
       <small class="nest-time">${left>0 ? escapeHtml(fmt(left)) : (baby ? 'Grown!' : 'Hatch!')}</small><span class="nest-ring" aria-hidden="true"></span></button>`; }).join('');
   return `<section class="hatchery" aria-label="Hatchery">
       <div class="hatch-sky" aria-hidden="true"><i class="wind w1"></i><i class="wind w2"></i><i class="wind w3"></i>${Array.from({length:7}, (_, k)=> `<i class="leaf" style="--d:${(7 + k*1.3).toFixed(1)}s; --delay:${(k*1.1).toFixed(1)}s; --y:${10 + (k*13)%70}%">${['🍂','🍃','🌾'][k%3]}</i>`).join('')}</div>
@@ -65663,7 +65676,7 @@ function renderNest(){
   if(nestNurturePrefill) setTimeout(openNestPicker, 200);
   root.querySelectorAll('[data-egg]').forEach(b=> b.onclick = ()=>{ if(b.getAttribute('aria-disabled')==='true'){ denyShake(b); return; }
     const egg = nestState().eggs.find(e=> e.id === b.dataset.egg), icon = egg ? (egg.kind === 'baby' ? (NEST_TYPES[nestItemType(egg)]||{}).icon : (EGG_KINDS[egg.kind]||{}).icon) : '🥚';
-    const id = hatchEgg(b.dataset.egg); if(id){ renderNest(); hatchRevealVfx(id, icon || '🥚'); } });
+    const pic = egg ? nestPicHTML(nestPicDef(egg), '') : '', id = hatchEgg(b.dataset.egg); if(id){ renderNest(); hatchRevealVfx(id, pic || escapeHtml(icon || '🥚')); } });
   // 2026-09-28, per explicit request ("don't have the checkbox w the 1x... show a card that looks
   // thicker, stacking upwards... the stack is such that the left & bottom boundaries look thicker"):
   // the old per-copy chip row is gone. Clicking the stack now toggles the foil shimmer on the

@@ -144,7 +144,7 @@ if app_src.count("__EMOJI_SET_URLS__") != 1: raise SystemExit("Expected exactly 
 # so a replaced picture is refetched at once instead of after the week's cache. Others (maps, npc, raids, frames, cards) already go through asset_url.
 import glob
 app_src = app_src.replace("__ART_V__", json.dumps({f[len(SCRATCH + "art/"):-4]: hashlib.sha256(open(f, "rb").read()).hexdigest()[:10]
-    for d in ("areas", "battlefields", "boardframes", "grounds") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
+    for d in ("areas", "battlefields", "boardframes", "grounds", "tentative") for f in sorted(glob.glob(SCRATCH + "art/%s/*.png" % d))}, separators=(",", ":")), 1)
 app_src = app_src.replace("__EMOJI_SET_URLS__", json.dumps(_emoji_urls), 1)
 
 def emoji_atlases():
@@ -329,6 +329,8 @@ for _id in ["m" + _m for _m in [str(i) for i in range(1, 30)] + ["tg", "cm", "rf
     _fp = SCRATCH + "art/maps/%s.png" % _id
     if _id in MAP_ART_DERIVED:
         _data = _derived_map_png(*MAP_ART_DERIVED[_id])
+    elif os.path.exists(SCRATCH + "art/tentative/map-%s.png" % _id):  # 2026-12-15 (BGROLL1): tentative art 2026-12-15, the pilot near-isometric map art (m1, m4, m7); art/maps/<id>.png stays as the old one
+        _data = open(SCRATCH + "art/tentative/map-%s.png" % _id, "rb").read()
     elif os.path.exists(_fp):
         _data = open(_fp, "rb").read()
     else:
