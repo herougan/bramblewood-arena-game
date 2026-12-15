@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '91bae354a523', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
+const BUILD_ID = 'b2dda35e6aeb', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9959,9 +9959,11 @@ async function cloudPullState(){
       settleRaidPoints();
       saveCurrencies(true);
     }
-    let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', cloudUserId);
-    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', cloudUserId)); }
-    const uid = cloudUserId, base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null;
+    const uid = cloudUserId;
+    let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', uid);
+    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', uid)); }
+    if(uid !== cloudUserId) return false;
+    const base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null;
     if(unlocksErr) ok = false;
     else if(typeof net1CardSeed === 'function') net1CardSeed(unlocks);
     let merged = !unlocksErr && Array.isArray(unlocks) && !unlocks.length;
@@ -10054,10 +10056,12 @@ function sync2BaseHold(rows, whole, uid){
 }
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false;
+  let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
   for(let i = 0; i < ids.length; i += 100){
     const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
+  try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; }
   try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
   const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
   return true;
@@ -11245,7 +11249,8 @@ let myCardDupsLifetime = loadCardDupsLifetime();
 function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.max(0, (myCardCopies[id]||[]).filter(c=> !(c && c.m)).length - 1)); }
 var copiesSavedText = (()=>{ try{ return localStorage.getItem('bramblewood_arena_card_copies'); }catch(e){ return null; } })();
 function copiesOtherTab(){ try{ return localStorage.getItem('bramblewood_arena_card_copies') !== copiesSavedText; }catch(e){ return false; } }
-function saveCardCopies(){ let t = null; try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; copiesSavedText = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
+function saveCardCopies(){ let t = null; try{ if(copiesOtherTab()) localStorage.removeItem(SYNC2_BASE_KEY + ':' + cloudUserId); }catch(e){}
+  try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; copiesSavedText = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
   try{ if(typeof cheat2OnCopiesSave === 'function') cheat2OnCopiesSave(myCardCopies, t); }catch(e){}
   soonCheckMilestones(); }
 const COPIES_SEEDED_KEY = 'bramblewood_copies_seeded_v1';

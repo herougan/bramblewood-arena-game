@@ -15463,9 +15463,11 @@ async function cloudPullState(){
     }
     // 2026-10-18 (package NF): each row may carry its copies' levels (the proposed `copies` column); without the column the read
     // falls back to card_id + level as before.
-    let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', cloudUserId);
-    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', cloudUserId)); }
-    const uid = cloudUserId, base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null; // SYNC2 (2026-12-15): the cloud at this device's last sync
+    const uid = cloudUserId; // SYNC2 (2026-12-15): the account this read is for; another one signed in meanwhile: nothing is merged
+    let { data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select(cloudCopiesColumn === false ? 'card_id, level' : 'card_id, level, copies').eq('profile_id', uid);
+    if(unlocksErr && cloudCopiesColumn !== false && cloudCopiesColumnMissing(unlocksErr)){ cloudCopiesColumn = false; ({ data: unlocks, error: unlocksErr } = await sbClient.from('player_card_unlocks').select('card_id, level').eq('profile_id', uid)); }
+    if(uid !== cloudUserId) return false;
+    const base = !unlocksErr && typeof sync2BaseRead === 'function' ? sync2BaseRead(uid) : null; // SYNC2 (2026-12-15): the cloud at this device's last sync
     if(unlocksErr) ok = false; // UI12 (GG2)
     else if(typeof net1CardSeed === 'function') net1CardSeed(unlocks); // NET1 (2026-11-12): what the server holds, so the next save sends only changes
     let merged = !unlocksErr && Array.isArray(unlocks) && !unlocks.length; // SYNC2: an empty account has nothing to merge
@@ -15590,8 +15592,7 @@ function net1Serial(key, job){
 }
 // NET1_CARDS:END
 // SYNC2:BEGIN (tests/sync2-2026-12-15.js evaluates this block)
-// 2026-12-15 (package SYNC2): the base of the copies' merge, per account ({card_id: {uid: level}}): the cloud at this device's last merged read or landed write.
-// A base that can't be written is dropped; the ':synced' mark then makes the next merge add only (not a first sync).
+// 2026-12-15 (package SYNC2): the copies' merge base per account ({card_id: {uid: level}}, the cloud at the last merged read or landed write); none but ':synced': the next merge only adds.
 const SYNC2_BASE_KEY = 'bramblewood_sync2_copy_base_v1';
 function sync2BaseRead(uid){ uid = uid || cloudUserId;
   try{ const v = JSON.parse(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) || 'null'); if(v && typeof v === 'object' && !Array.isArray(v)) return v;
@@ -15608,16 +15609,17 @@ function sync2BaseHold(rows, whole, uid){
 // Before a card push: the cloud's rows of those cards, merged in. false: the read or the merge failed (nothing is sent, the base stays).
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
+  let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
   for(let i = 0; i < ids.length; i += 100){
     const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
+  try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; } // a write landed while the read was out: this answer is older
   try{ if(!copyModelOn()) return false; if(cloudApplyCopyLevels(got, sync2BaseRead(uid))) saveCardLevels(true); }catch(e){ return false; }
   const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
   return true;
 }
-// Before a copy is spent for value (melt, fuse, disenchant), signed in: that card's row is read and merged, so a copy another device already
-// spent or melted is not spent again here. Offline or a failed read: the spend goes on (the game stays playable).
+// Before a melt / fuse / disenchant, signed in: the card's row read and merged, so a copy spent or melted elsewhere is not spent again (offline: the spend goes on).
 async function sync2ReadBeforeSpend(ids){
   try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await sync2BeforePush(ids); }catch(e){}
 }
@@ -17293,7 +17295,8 @@ function lifetimeDuplicates(id){ return Math.max(myCardDupsLifetime[id]|0, Math.
 // 2026-12-15 (package SYNC2): what this tab last wrote to the copies key; while another tab wrote it since, a sync only adds, keeps the base and sends nothing
 var copiesSavedText = (()=>{ try{ return localStorage.getItem('bramblewood_arena_card_copies'); }catch(e){ return null; } })();
 function copiesOtherTab(){ try{ return localStorage.getItem('bramblewood_arena_card_copies') !== copiesSavedText; }catch(e){ return false; } }
-function saveCardCopies(){ let t = null; try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; copiesSavedText = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
+function saveCardCopies(){ let t = null; try{ if(copiesOtherTab()) localStorage.removeItem(SYNC2_BASE_KEY + ':' + cloudUserId); }catch(e){} // SYNC2: a stale tab's save drops the base (the next merge only adds)
+  try{ const s = JSON.stringify(myCardCopies); localStorage.setItem('bramblewood_arena_card_copies', s); t = s; copiesSavedText = s; localStorage.setItem(CARD_DUPS_LIFETIME_KEY, JSON.stringify(myCardDupsLifetime)); }catch(e){}
   try{ if(typeof cheat2OnCopiesSave === 'function') cheat2OnCopiesSave(myCardCopies, t); }catch(e){} // CHEAT2 (2026-11-16): seal + flags, never blocks
   soonCheckMilestones(); }
 // 2026-09-27: a card unlocked before the Nest existed gets 1 plain copy. 2026-12-15 (package SYNC2): once per device (a flag); on every load it gave a

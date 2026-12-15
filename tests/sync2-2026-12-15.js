@@ -16,6 +16,9 @@
 //  12. the review round (2026-12-15): an older build's row and another tab's save never remove; no free copy at reload (0 stays 0, the market
 //      keeps the last copy); only rows that were read are pushed; the base moves only after a merge; a melt reads first; the base keyed by
 //      the row's account; odd uids refused. BW_APP_SRC=<1550432d0's arena_app.js> is the fail-before run for section 12.
+//  13. the second review (2026-12-15): a stale tab's save never lets the shared base count another tab's copies as spent (same card, other
+//      card); a spend read answered before a write landed is not merged; an account switch during the sign-in read merges nothing.
+//      BW_APP_SRC=<74b0b2085's arena_app.js> is the fail-before run for section 13.
 // BW_APP_SRC=<file> runs it on another arena_app.js (the fail-before check on the pre-SYNC2 code).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -51,6 +54,7 @@ function makeCloud(){
       if(cloud.offline) return {data: null, error: {message: 'TypeError: Failed to fetch'}};
       const uid = uidOf(); cloud.ops.push({table, op: st.op, rows: st.payload ? clone(st.payload) : null, in: st.inF ? st.inF[1].slice() : null});
       if(st.op === 'select' && st.inF && cloud.onRead){ const f = cloud.onRead; cloud.onRead = null; f(); } // something changes on the device during a read
+      if(st.op === 'select' && table === 'player_card_unlocks' && cloud.onSelect){ const f = cloud.onSelect; cloud.onSelect = null; f(); } // during any card read
       if(table !== 'player_card_unlocks') return {data: st.single ? null : [], error: null};
       const match = r=> r.profile_id === uid && st.f.every(([k, v])=> r[k] === v) && (!st.inF || st.inF[1].includes(r[st.inF[0]]));
       if(st.op === 'select'){ const want = st.cols === '*' ? null : st.cols.split(',').map(s=> s.trim());
@@ -285,6 +289,38 @@ ok(C2.copies('c').length === 201 && !!C2.copy('c', dropped), `8. a full list (20
 { // R8. odd uids are not adopted
   const c8 = makeCloud(), H = makeDevice(c8, {}); c8.rows.push({profile_id: 'acct', card_id: 'x', level: 3, copies: [{u: 'ok1', l: 3, v: 1}, {u: 'bad uid!', l: 2}, {u: 'z'.repeat(41), l: 1}, {u: '<b>', l: 1}]});
   await H.pull(); ok(H.uids('x') === 'ok1', `12. R8 only a well-formed uid is adopted (${H.uids('x')})`); }
+
+// ======================= 13. the second review =======================
+{ // S1. two tabs, one card: tab 2 earns tX and pushes; stale tab 1 earns tY (its save) and pushes: tX stays on the account
+  const c = makeCloud(), T1 = makeDevice(c, {copies: {x: [cp('ta', 1)]}}); T1.ctx.saveCardCopies(); T1.ctx.saveUnlockedCardIds(); await T1.pull(); await T1.push();
+  const T2 = makeDevice(c, {storage: T1.ctx.localStorage, fromStorage: true}); await T2.pull();
+  T2.add('x', {uid: 'tX'}); await T2.push();
+  T1.add('x', {uid: 'tY'}); await T1.push();
+  ok(['ta', 'tX', 'tY'].every(u=> c.list('x').some(e=> e.u === u)), `13. S1 the stale tab's push keeps tab 2's tX on the account (${c.list('x').map(e=> e.u)})`);
+  const R = makeDevice(c, {storage: T1.ctx.localStorage, fromStorage: true}); await R.pull(); await R.push();
+  ok(R.uids('x') === 'tX,tY,ta' && c.list('x').length === 3, `13. S1 after a reload the device and the account hold ta, tX, tY (${R.uids('x')} / ${c.list('x').map(e=> e.u)})`); }
+{ // S2. two tabs, two cards: tab 2 earns tX (card x), stale tab 1 earns tY (card y); after a reload the next x change keeps tX
+  const c = makeCloud(), T1 = makeDevice(c, {copies: {x: [cp('ta', 1)], y: [cp('ya', 1)]}}); T1.ctx.saveCardCopies(); T1.ctx.saveUnlockedCardIds(); await T1.pull(); await T1.push();
+  const T2 = makeDevice(c, {storage: T1.ctx.localStorage, fromStorage: true}); await T2.pull();
+  T2.add('x', {uid: 'tX'}); await T2.push();
+  T1.add('y', {uid: 'tY'}); await T1.push();
+  const R = makeDevice(c, {storage: T1.ctx.localStorage, fromStorage: true}); await R.pull();
+  ok(!!R.copy('x', 'tX'), `13. S2 after the reload the device adopts tX again (${R.uids('x')})`);
+  R.add('x', {uid: 'tZ'}); await R.push();
+  ok(['ta', 'tX', 'tZ'].every(u=> c.list('x').some(e=> e.u === u)), `13. S2 the next x push keeps tX on the account (${c.list('x').map(e=> e.u)})`); }
+{ // S3. a spend read answered before a write landed (the write's base moves while the read is out): its merge is skipped
+  const c = makeCloud(), A = makeDevice(c, {copies: {x: [cp('k1', 1)]}}); await A.pull(); await A.push();
+  A.add('x', {uid: 'kY'});
+  c.onRead = ()=>{ A.ctx.sync2BaseHold([{profile_id: 'acct', card_id: 'x', level: 1, copies: A.ctx.cloudCopiesOf('x')}], false, 'acct'); };
+  await A.ctx.sync2ReadBeforeSpend(['x']);
+  ok(A.uids('x') === 'k1,kY', `13. S3 the copy the landed write sent stays (${A.uids('x')})`); }
+{ // the account switches during the sign-in read: nothing merges, no base for either account moves
+  const c = makeCloud(), A = makeDevice(c, {copies: {x: [cp('j1', 1)]}}); await A.pull(); await A.push();
+  const B = makeDevice(c, {}), b0 = B.ctx.localStorage.getItem('bramblewood_sync2_copy_base_v1:acct2');
+  c.onSelect = ()=>{ B.ctx.cloudUserId = 'acct2'; };
+  const r = await B.pull();
+  ok(r === false && !B.copies('x').length && B.ctx.localStorage.getItem('bramblewood_sync2_copy_base_v1:acct2') === b0 && B.ctx.localStorage.getItem('bramblewood_sync2_copy_base_v1:acct') === null,
+    `13. an account switch during the read: false, nothing merged, no base written (${r} ${B.uids('x')})`); }
 
 console.log(`\n${n - fail}/${n} passed`); process.exit(fail ? 1 : 0);
 })().catch(e=>{ console.log('  ✗ threw', e && e.stack); process.exit(1); });
