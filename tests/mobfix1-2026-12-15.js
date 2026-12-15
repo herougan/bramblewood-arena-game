@@ -45,7 +45,8 @@ ok(/rememberLastMap\(mapId, nodeKey, true\)/.test(fnSrc('startConquestMatch')) &
 { const rel = rd('docs/workflows/release.md'); ok(/## Debug journal/.test(rel) && /context->>'kind' = 'debug-game'/.test(rel) && /tools\/debug\/replay\.js/.test(rel) && fs.existsSync(path.join(ROOT, 'tools/debug/replay.js')), '1. release.md: how to read the newest row and replay it (tools/debug/replay.js)'); }
 ok(/\.board-row > \.board-card\.is-leader:not\(\.is-attacking\):not\(\.is-entering\)\{z-index:0;\}/.test(T) && /\.board-card\.is-leader\.is-entering::before\{opacity:0;\}/.test(T), '1. a leader sits a layer below its row-mates; its ring waits while it drops in');
 ok(/html, body\{overscroll-behavior:none;\}/.test(T) && /\.conquest-map-canvas:not\(\.layout-editing\):not\(\.endless-x\)\{touch-action:pan-y;\}/.test(T) && /#appWrap\.in-match \.battlefield\{touch-action:none;\}/.test(T), '1. overscroll none on the page; the map and the board take their moves');
-ok(/Package MOBFIX1/.test(rd('docs/CHANGELOG.md').slice(0, 6000)) && /tests\/mobfix1-2026-12-15\.js/.test(rd('tests/run-all.sh')) && /tests\/e2e\/mobfix1_2026_12_15\.js/.test(rd('tests/run-all.sh')), '1. CHANGELOG and run-all.sh name the package');
+// 2026-12-15 (coordinator): later entries push MOBFIX1's below the first 6000 characters; it must be in the CHANGELOG, anywhere
+ok(/Package MOBFIX1/.test(rd('docs/CHANGELOG.md')) && /tests\/mobfix1-2026-12-15\.js/.test(rd('tests/run-all.sh')) && /tests\/e2e\/mobfix1_2026_12_15\.js/.test(rd('tests/run-all.sh')), '1. CHANGELOG and run-all.sh name the package');
 
 // ---- the browser
 function pwLib(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(cp.execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ try{ return require('/opt/npm-tools/node_modules/playwright'); }catch(e3){ return null; } } } }
