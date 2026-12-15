@@ -5685,8 +5685,8 @@
  "Thawed": "Mencair",
  "{name} thaws out.": "{name} mencair.",
  "Lightning arcs off {name} ({n}).": "Petir melompat dari {name} ({n}).",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Terbakar {n}: 1 damage api di awal ronde, Terbakar turun 1. Serangan api menambah 1. Air atau serangan es memadamkannya.",
  "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Basah: serangan air atau es, berada di air (unit Perenang atau Pasang selalu; unit apa pun yang tidak terbang saat Pasang naik) atau Hujan. Semak duri tak pernah Basah.",
  "a unit’s lightning hit also arcs 1 to a unit beside its target.": "serangan petir sebuah unit juga melompat 1 ke unit di samping targetnya.",
- "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Unit Basah menerima 1 lebih dan meneruskannya ke unit Basah di sampingnya."
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Unit Basah menerima 1 lebih dan meneruskannya ke unit Basah di sampingnya.",
+ "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.": "Terbakar {n}: 1 api di awal ronde, Terbakar turun 1. Serangan api menambah 1. Air atau es memadamkannya."
 }

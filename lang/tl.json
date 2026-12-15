@@ -5684,8 +5684,8 @@
  "Thawed": "Natunaw",
  "{name} thaws out.": "Natunaw si {name}.",
  "Lightning arcs off {name} ({n}).": "Tumalon ang kidlat mula kay {name} ({n}).",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Pagkasunog {n}: 1 pinsala ng apoy sa simula ng round, bumababa ng 1 ang Pagkasunog. Dagdag 1 ang tama ng apoy. Pinapatay ito ng tubig o tama ng lamig.",
  "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Basa: tama ng tubig o lamig, nasa tubig (laging ang Swimmer o Tide unit; anumang hindi lumilipad habang mataas ang Tide) o Ulan. Hindi kailanman Basa ang bramble.",
  "a unit’s lightning hit also arcs 1 to a unit beside its target.": "tumatalon din ng 1 ang tama ng kidlat ng isang unit sa unit na katabi ng target nito.",
- "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Dagdag na 1 sa Basang unit at ipinapasa nito sa mga Basang katabi."
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Dagdag na 1 sa Basang unit at ipinapasa nito sa mga Basang katabi.",
+ "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.": "Pagkasunog {n}: 1 apoy sa simula ng round, bumababa ng 1 ang Pagkasunog. Dagdag 1 ang tama ng apoy. Pinapatay ng tubig o lamig."
 }

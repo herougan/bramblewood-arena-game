@@ -3196,7 +3196,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ui32-edited": "Edited since rated: was {was}, now {now}.",
   "ui.ui32-no-skills": "no skills",
   "ui.ui32-triggers": "triggers",
-  "ui.eng20-burn-tip": "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.",
+  "ui.eng20-burn-tip": "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.",
   "ui.eng20-wind-calm": "Calm",
   "ui.eng20-wind-calm-tip": "Calm: no wind",
   "ui.eng20-wind-heavy-back": "Heavy wind at your back",

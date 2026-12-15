@@ -5684,8 +5684,8 @@
  "Thawed": "解凍",
  "{name} thaws out.": "{name}解凍了。",
  "Lightning arcs off {name} ({n}).": "雷電從{name}跳出（{n}）。",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "燃燒 {n}：每回合開始受 1 點火焰傷害，燃燒減 1。火焰攻擊加 1。水或冰霜命中可撲滅。",
  "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "潮溼：被水或冰霜命中、身處水中（游泳或潮汐單位始終如此；漲潮時任何不飛行的單位）或下雨。荊棘堡從不潮溼。",
  "a unit’s lightning hit also arcs 1 to a unit beside its target.": "單位的雷電命中還會跳向目標身旁的一個單位，造成1點傷害。",
- "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "潮溼單位多受1點，並傳給身旁的潮溼單位。"
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "潮溼單位多受1點，並傳給身旁的潮溼單位。",
+ "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.": "燃燒 {n}：每回合開始受 1 點火焰，燃燒減 1。火焰攻擊加 1。水或冰霜可撲滅。"
 }

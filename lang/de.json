@@ -5683,8 +5683,8 @@
  "Thawed": "Aufgetaut",
  "{name} thaws out.": "{name} taut auf.",
  "Lightning arcs off {name} ({n}).": "Der Blitz springt von {name} über ({n}).",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "Brennen {n}: 1 Feuerschaden zu Rundenbeginn, Brennen sinkt um 1. Feuertreffer erhöhen um 1. Wasser oder ein Frosttreffer löscht es.",
  "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "Nass: ein Wasser- oder Frosttreffer, im Wasser stehen (eine Schwimmer- oder Flut-Einheit immer; jede nicht fliegende Einheit, solange die Flut steigt) oder Regen. Eine Dornenhecke ist nie nass.",
  "a unit’s lightning hit also arcs 1 to a unit beside its target.": "ein Blitztreffer einer Einheit springt auch mit 1 auf eine Einheit neben dem Ziel über.",
- "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Eine nasse Einheit nimmt 1 mehr und gibt ihn an nasse Nachbarn weiter."
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "Eine nasse Einheit nimmt 1 mehr und gibt ihn an nasse Nachbarn weiter.",
+ "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.": "Brennen {n}: 1 Feuer zu Rundenbeginn, Brennen sinkt um 1. Feuertreffer erhöhen um 1. Wasser oder Frost löscht es."
 }

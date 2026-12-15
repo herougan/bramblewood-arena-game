@@ -5684,8 +5684,8 @@
  "Thawed": "解凍",
  "{name} thaws out.": "{name}が解けた。",
  "Lightning arcs off {name} ({n}).": "雷が{name}から跳ねた（{n}）。",
- "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.": "燃焼 {n}：ラウンド開始時に炎ダメージ1、燃焼は1減る。炎の攻撃で1増える。水か冷気の命中で消える。",
  "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.": "濡れ：水か冷気の命中、水の中にいる（スイマーや潮ユニットは常に、潮が満ちている間は飛行しない全ユニット）、または雨。いばらは濡れない。",
  "a unit’s lightning hit also arcs 1 to a unit beside its target.": "ユニットの雷の命中は、対象の隣のユニット1体にも1跳ねる。",
- "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "濡れたユニットは1多く受け、隣の濡れたユニットに伝える。"
+ "A Wet unit takes 1 more and passes it on to the Wet units beside it.": "濡れたユニットは1多く受け、隣の濡れたユニットに伝える。",
+ "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.": "燃焼 {n}：ラウンド開始時に炎1、燃焼は1減る。炎の攻撃で1増える。水か冷気で消える。"
 }

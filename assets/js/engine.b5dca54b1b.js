@@ -27601,7 +27601,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=96ec9de3b9", "es": "assets/lang/es.js?v=8ad8fda59c", "fr": "assets/lang/fr.js?v=fa6cee11a4", "id": "assets/lang/id.js?v=b33bf50e19", "it": "assets/lang/it.js?v=9406ab56cb", "ja": "assets/lang/ja.js?v=0342f0d2e4", "ko": "assets/lang/ko.js?v=d1959a6d07", "pt": "assets/lang/pt.js?v=7225c9211e", "ta": "assets/lang/ta.js?v=35d96241df", "tl": "assets/lang/tl.js?v=ca56bef8ae", "zh-Hans": "assets/lang/zh-Hans.js?v=d7327a5804", "zh-Hant": "assets/lang/zh-Hant.js?v=adf88d307c"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=88bfa98703", "es": "assets/lang/es.js?v=2ce4000ce1", "fr": "assets/lang/fr.js?v=3299cbbece", "id": "assets/lang/id.js?v=908c01177a", "it": "assets/lang/it.js?v=ac80614ad4", "ja": "assets/lang/ja.js?v=2b339596d7", "ko": "assets/lang/ko.js?v=1e0a266b89", "pt": "assets/lang/pt.js?v=cfce77ff12", "ta": "assets/lang/ta.js?v=c7a1c84a83", "tl": "assets/lang/tl.js?v=4b8e1b5b56", "zh-Hans": "assets/lang/zh-Hans.js?v=e5f832739b", "zh-Hant": "assets/lang/zh-Hant.js?v=8f3ff27e70"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30902,7 +30902,7 @@ const TEXT =  {
   "ui.ui32-edited": "Edited since rated: was {was}, now {now}.",
   "ui.ui32-no-skills": "no skills",
   "ui.ui32-triggers": "triggers",
-  "ui.eng20-burn-tip": "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.",
+  "ui.eng20-burn-tip": "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.",
   "ui.eng20-wind-calm": "Calm",
   "ui.eng20-wind-calm-tip": "Calm: no wind",
   "ui.eng20-wind-heavy-back": "Heavy wind at your back",

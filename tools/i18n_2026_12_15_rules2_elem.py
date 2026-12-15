@@ -108,19 +108,19 @@ TABLE = {
    "ko": "⚡ 번개가 {name}에게서 튀어요 ({n})."
   },
   "ui.eng20-burn-tip": {
-   "en": "Burning {n}: 1 fire damage at round start, Burn drops by 1. Fire hits add 1. Water or a frost hit puts it out.",
-   "fr": "Brûlure {n} : 1 dégât de feu au début du round, Brûlure baisse de 1. Les coups de feu en ajoutent 1. L'eau ou un coup de froid l'éteint.",
-   "de": "Brennen {n}: 1 Feuerschaden zu Rundenbeginn, Brennen sinkt um 1. Feuertreffer erhöhen um 1. Wasser oder ein Frosttreffer löscht es.",
-   "es": "Quemadura {n}: 1 daño de fuego al inicio de la ronda, Quemadura baja 1. Los golpes de fuego suman 1. El agua o un golpe de frío la apaga.",
-   "it": "Bruciatura {n}: 1 danno da fuoco a inizio round, Bruciatura cala di 1. I colpi di fuoco aggiungono 1. L'acqua o un colpo di gelo la spegne.",
-   "pt": "Queimadura {n}: 1 dano de fogo no início da rodada, Queimadura cai 1. Golpes de fogo somam 1. A água ou um golpe de gelo apaga.",
-   "tl": "Pagkasunog {n}: 1 pinsala ng apoy sa simula ng round, bumababa ng 1 ang Pagkasunog. Dagdag 1 ang tama ng apoy. Pinapatay ito ng tubig o tama ng lamig.",
-   "ta": "எரிதல் {n}: சுற்று தொடக்கத்தில் 1 தீ சேதம், எரிதல் 1 குறையும். தீ தாக்குதல் 1 கூட்டும். நீர் அல்லது குளிர் தாக்குதல் அணைக்கும்.",
-   "id": "Terbakar {n}: 1 damage api di awal ronde, Terbakar turun 1. Serangan api menambah 1. Air atau serangan es memadamkannya.",
-   "zh-Hans": "燃烧 {n}：每回合开始受 1 点火焰伤害，燃烧减 1。火焰攻击加 1。水或冰霜命中可扑灭。",
-   "zh-Hant": "燃燒 {n}：每回合開始受 1 點火焰傷害，燃燒減 1。火焰攻擊加 1。水或冰霜命中可撲滅。",
-   "ja": "燃焼 {n}：ラウンド開始時に炎ダメージ1、燃焼は1減る。炎の攻撃で1増える。水か冷気の命中で消える。",
-   "ko": "화상 {n}: 라운드 시작 시 화염 피해 1, 화상 1 감소. 화염 공격은 1 추가. 물이나 냉기 공격으로 꺼짐."
+   "en": "Burning {n}: 1 fire at round start, Burn drops 1. Fire hits add 1. Water or frost puts it out.",
+   "fr": "Brûlure {n} : 1 feu au début du round, Brûlure baisse de 1. Les coups de feu en ajoutent 1. L'eau ou le froid l'éteint.",
+   "de": "Brennen {n}: 1 Feuer zu Rundenbeginn, Brennen sinkt um 1. Feuertreffer erhöhen um 1. Wasser oder Frost löscht es.",
+   "es": "Quemadura {n}: 1 de fuego al inicio de la ronda, Quemadura baja 1. Los golpes de fuego suman 1. El agua o el frío la apaga.",
+   "it": "Bruciatura {n}: 1 fuoco a inizio round, Bruciatura cala di 1. I colpi di fuoco aggiungono 1. L'acqua o il gelo la spegne.",
+   "pt": "Queimadura {n}: 1 de fogo no início da rodada, Queimadura cai 1. Golpes de fogo somam 1. A água ou o gelo apaga.",
+   "tl": "Pagkasunog {n}: 1 apoy sa simula ng round, bumababa ng 1 ang Pagkasunog. Dagdag 1 ang tama ng apoy. Pinapatay ng tubig o lamig.",
+   "ta": "எரிதல் {n}: சுற்று தொடக்கத்தில் 1 தீ, எரிதல் 1 குறையும். தீ தாக்குதல் 1 கூட்டும். நீர் அல்லது குளிர் அணைக்கும்.",
+   "id": "Terbakar {n}: 1 api di awal ronde, Terbakar turun 1. Serangan api menambah 1. Air atau es memadamkannya.",
+   "zh-Hans": "燃烧 {n}：每回合开始受 1 点火焰，燃烧减 1。火焰攻击加 1。水或冰霜可扑灭。",
+   "zh-Hant": "燃燒 {n}：每回合開始受 1 點火焰，燃燒減 1。火焰攻擊加 1。水或冰霜可撲滅。",
+   "ja": "燃焼 {n}：ラウンド開始時に炎1、燃焼は1減る。炎の攻撃で1増える。水か冷気で消える。",
+   "ko": "화상 {n}: 라운드 시작 시 화염 1, 화상 1 감소. 화염 공격은 1 추가. 물이나 냉기로 꺼짐."
   },
   "ui.stx-wet": {
    "en": "Wet: a water or frost hit, standing in water (a Swimmer or Tide unit always; any unit that isn’t Flying while the Tide is in) or Rain. A bramble is never Wet.",
