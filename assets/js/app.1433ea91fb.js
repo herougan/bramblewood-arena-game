@@ -2920,7 +2920,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b6dbb81defb8', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
+const BUILD_ID = 'e863e7a4b421', BUILD_CARD_HASH = '71d9515e1b318859ad672e8638a8237b7dc7009b9ec233d0565228055d983579';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -3864,10 +3864,10 @@ async function publishMapLayout(mapId){
 }
 let cloudAdminUid = null, cloudAdminTries = 0, cloudAdminRecheck = false;
 async function refreshCloudCardAdmin(){
-  if(cloudAdminUid !== cloudUserId) cloudCardAdmin = false;
+  const switched = cloudAdminUid !== cloudUserId; if(switched) cloudCardAdmin = false;
   if(!sbClient || !isSignedIn()){ cloudCardAdmin = false; return; }
   let data = null, error = null; try{ ({ data, error } = await sbClient.rpc('is_app_admin')); }catch(e){ error = e; }
-  if(error){ if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
+  if(error){ if(switched) syncAdminModeToAccount(); if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
   cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true;
   syncAdminModeToAccount();
   try{ if(cloudCardAdmin && localStorage.getItem(ADMIN_MODE_KEY) === null){ setAdminMode(true); if(currentTab==='play' && !matchState) renderPlay(); showToast('🛠️ Admin tools on: edit skirmishes from the map (✏️ / 🛠️ on a skirmish).', 'ok'); } }catch(e){}
@@ -32143,11 +32143,11 @@ function fightAnimating(){ try{
   return document.getAnimations().some(a=> a.playState === 'running' && isFinite(a.effect && a.effect.getComputedTiming().endTime)); }catch(e){ return false; } }
 function fightLockNet(m){
   const now = performance.now();
-  if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
+  if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || m.mode==='liveRanked' || m.mode==='pc' || m.fxLib || m.testKit || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
   if(document.querySelector(BLOCKING_UI_SEL) || fightAnimating()) return false;
   dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving'}, dbgLock(m)));
   try{ console.warn('[fight] a round held the input with nothing moving; finishing it'); }catch(e){}
-  fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true;
+  m._committing = null; fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true;
 }
 const BLOCKING_UI_SEL = '.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])';
 function fightWatchdog(){
@@ -32203,13 +32203,14 @@ async function dbgRowContext(j){
   }
   return Object.assign({}, head, {j: {log: j.log.slice(-20)}, trimmed: j.log.length - 20});
 }
-let dbgUpAt = 0, dbgUpBusy = false;
-async function dbgUpload(why){
-  if(!dbgOn() || !dbgCur || dbgUpBusy || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
+let dbgUpAt = 0, dbgUpBusy = false, dbgUpNext = null;
+async function dbgUpload(why, jj){
+  const j = jj || dbgCur; if(!dbgOn() || !j || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
+  if(dbgUpBusy){ if(why !== 'hidden') dbgUpNext = {why, j}; return false; }
   if(why === 'hidden' && Date.now() - dbgUpAt < 20000) return false;
   dbgUpBusy = true; dbgUpAt = Date.now(); dbgSave();
   try{
-    const j = dbgCur, ctx = await dbgRowContext(j), m = typeof matchState !== 'undefined' ? matchState : null;
+    const ctx = await dbgRowContext(j), m = typeof matchState !== 'undefined' ? matchState : null;
     const text = `[debug-game] ${j.node || j.mode} round ${(m && m.round) || '?'}: ${why}`.slice(0, 4000);
     const { data, error } = await sbClient.from('feedback').insert({category: 'other', text, context: ctx, user_id: cloudUserId}).select('id');
     if(error) return false;
@@ -32219,7 +32220,7 @@ async function dbgUpload(why){
     const drop = mine.concat(rest.slice(DBGJ_ROWS)).map(x=> x.id);
     if(drop.length) await sbClient.from('feedback').delete().in('id', drop);
     return true;
-  }catch(e){ return false; } finally{ dbgUpBusy = false; }
+  }catch(e){ return false; } finally{ dbgUpBusy = false; if(dbgUpNext){ const nx = dbgUpNext; dbgUpNext = null; setTimeout(()=> dbgUpload(nx.why, nx.j), 0); } }
 }
 if(typeof window !== 'undefined'){
   window.addEventListener('error', e=> dbgJ('error', {msg: String(e.message || '').slice(0, 300), at: String(e.filename || '').split('/').pop() + ':' + e.lineno}));
@@ -32314,7 +32315,7 @@ async function skipTurn(){
   const m = matchState; if(!m) return;
   if(m.resolving){ fightLockNet(m); return; }
   if(m.awaitingPass) return;
-  if(m._committing && !m._coachWait && performance.now() - (m._committingAt || 0) > 8000){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
+  if(m._committing && !m._coachWait && !ui27Away() && performance.now() - ui27BackAt > 3000 && performance.now() - (m._committingAt || 0) > 8000){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
   if(m.coop){ gdClaim({kind:'pass'}); return; }
   recordFightAction(m, {a:'pass'});
   if(m.mode==='liveRanked'){
@@ -33984,6 +33985,7 @@ async function resolveRoundCore(opts){
       if(smackSt) fightSafe(()=> smackSt.end(), 'raidSmackStage'); }
     if(m.mode==='pvp'){ aiActNow(); setTimeout(()=>{ if(matchState===m && m.aiArrivalEvents) waitForBoardEntrances(1400).then(()=> replayAiArrivalEvents(m)); }, 0); }
   }
+  if(m._rrGen !== gen) return;
   SoundKit.stopAll({graceMs: 450});
   if(m.over && m.winner === (m.mode==='liveRanked' ? m.liveMySeat : 1)){ try{ if(!(chest1ForMatch(m) && await chest1Play(chest1ItemsOfMatch(m)))) await playRewardReveal(m); }catch(e){ console.warn('reward reveal', e); } }
   m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); dbgJ('phase', 'turn');
@@ -48590,8 +48592,7 @@ var Feedback = (function(){
   };
   const loadAdmin = async el=>{ if(!el) return; el.innerHTML = '<p class="panel-sub">Loading…</p>';
     if(typeof sbClient === 'undefined' || !sbClient){ el.innerHTML = '<p class="panel-sub">Offline: no database here.</p>'; return; }
-    let { data, error } = await sbClient.from('feedback').select('*').order('created_at', {ascending:false}).limit(200);
-    data = (data || []).filter(r=> !(r && r.context && r.context.kind === 'debug-game'));
+    const { data, error } = await sbClient.from('feedback').select('*').or('context->>kind.is.null,context->>kind.neq.debug-game').order('created_at', {ascending:false}).limit(200);
     if(error){ el.innerHTML = `<p class="panel-sub">The feedback table isn't there yet (supabase/migrations/20261015_feedback.sql needs applying), or you can't read it. ${escapeHtml(error.message || '')}</p>`; return; }
     el.innerHTML = (data || []).length ? data.map(r=> `<article class="fb-admin-item"><header><b>${escapeHtml(r.name || 'Guest')}</b><span>${escapeHtml(r.category || '')}</span><span>${escapeHtml(new Date(r.created_at).toLocaleString())}</span><span>${escapeHtml(((r.context||{}).tab || '') + ((r.context||{}).map ? ' · ' + r.context.map : ''))}</span></header><p>${escapeHtml(r.text || '')}</p><details><summary>Context</summary><pre>${escapeHtml(JSON.stringify(r.context || {}, null, 1))}</pre></details></article>`).join('') : '<p class="panel-sub">No feedback yet.</p>';
   };

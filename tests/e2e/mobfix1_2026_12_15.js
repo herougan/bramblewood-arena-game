@@ -112,8 +112,16 @@ async function hideFreeze(pg, ms){ const cdp = await pg.ctx.newCDPSession(pg);
       ok(held, 'C: the hung round holds the input (m.resolving)');
       ok(s1 && !s1.resolving && (s1.round > s0.round || s1.over), `C: the safety net finishes it and frees the input (round ${s0.round} -> ${s1 && s1.round}, ${took.toFixed(1)} s)`);
       ok(took >= 8 && took <= 16, `C: after 8 s with nothing moving, not before (${took.toFixed(1)} s)`);
-      await pg.evaluate(()=>{ window.showFightSign = window.__sfs; window.__letGo(); }); await pg.waitForTimeout(2500);
-      const s2 = await state(pg); ok(s2.round === s1.round, `C: the hung replay, let go later, stops (round stays ${s1.round}: ${s2.round})`);
+      // after the net, with the hung replay still waiting: your turn takes a pitch and a play (the commit that waited on that round let go too)
+      await pg.evaluate(()=>{ window.showFightSign = window.__sfs; });
+      const pp = await pg.evaluate(async()=>{ const m = matchState, p = m.players[1], e = m.engine, out = {committing: !!m._committing, hand0: p.hand.length};
+        if(p.hand.length > 1){ await discardCardByUid(p.hand[p.hand.length - 1].uid); out.pitched = !!p.discardUsedThisTurn; }
+        await new Promise(r=> setTimeout(r, 500)); const c = p.hand.find(h=> e.canPlay(p, h.defId, h.uid)); out.playable = !!c;
+        if(c){ playCardByUid(c.uid, 'center'); out.played = !!p.playedThisTurn || !p.hand.some(h=> h.uid === c.uid); } return out; });
+      ok(!pp.committing && pp.pitched && (!pp.playable || pp.played), `C: after the net a pitch and a play go through (${JSON.stringify(pp)})`);
+      const sA = await idle(pg, 40000);
+      await pg.evaluate(()=> window.__letGo()); await pg.waitForTimeout(2500);
+      const s2 = await state(pg); ok(s2.round === sA.round, `C: the hung replay, let go later, stops (round stays ${sA.round}: ${s2.round})`);
       const net = await pg.evaluate(()=> dbgCur && dbgCur.log.filter(e=> e[1] === 'net').map(e=> e[4]));
       ok(net && net.length === 1 && net[0].lock === 'resolving' && net[0].quietMs >= 8000 && Array.isArray(net[0].prompt), 'C: the journal has the net: the lock, how long it was quiet, the prompts on screen (' + String(JSON.stringify(net && net[0])).slice(0, 140) + ')');
       // a commit stuck 9 s before its round: Pass goes through

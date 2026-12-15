@@ -5802,16 +5802,13 @@ async function publishMapLayout(mapId){
                         : {data:null, deleted:true, deleted_snapshot:null};
   return cloudWriteCardOverride(`__cfg:map-layout:${mapId}`, row);
 }
-// 2026-12-15 (package MOBFIX1, owner 08:49: "When i refresh in, even tho im admin, i lose the admin controls"): one failed is_app_admin call (a token
-// being refreshed as the phone wakes, a flaky network) left the account a player for the whole session. A failed check is asked again (3 s, 10 s,
-// 30 s, then on the next return to the tab); the same account keeps its last answer meanwhile, another account starts from no. The server stays
-// the only check for admin actions (the row policies); this flag only decides what is shown.
+// 2026-12-15 (package MOBFIX1, owner "even tho im admin, i lose the admin controls"): a failed admin check is retried (3/10/30 s, then on return); the server stays the only check
 let cloudAdminUid = null, cloudAdminTries = 0, cloudAdminRecheck = false;
 async function refreshCloudCardAdmin(){
-  if(cloudAdminUid !== cloudUserId) cloudCardAdmin = false;
+  const switched = cloudAdminUid !== cloudUserId; if(switched) cloudCardAdmin = false;
   if(!sbClient || !isSignedIn()){ cloudCardAdmin = false; return; }
   let data = null, error = null; try{ ({ data, error } = await sbClient.rpc('is_app_admin')); }catch(e){ error = e; }
-  if(error){ if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
+  if(error){ if(switched) syncAdminModeToAccount(); if(cloudAdminTries < 3) setTimeout(refreshCloudCardAdmin, [3000, 10000, 30000][cloudAdminTries++]); else cloudAdminRecheck = true; return; }
   cloudAdminTries = 0; cloudAdminRecheck = false; cloudAdminUid = cloudUserId; cloudCardAdmin = data === true;
   syncAdminModeToAccount();
   // 2026-10-08 (user: "I want to edit the Skirmishes as either of my accounts"): both are server
@@ -7685,13 +7682,7 @@ const Songbook = (()=>{
     info(){ return {playing: cur ? cur.id : null, busy, cached: Array.from(cache.keys()), bytes: bytes(), voices: live.size}; }, // MUSIC3: voices, the songs still sounding (fading ones too)
   };
 })();
-// 2026-12-15 (package MOBFIX1, owner 08:49 "Music cut offs when i go out of the safari page - takes a refresh to reset", 08:53 "Music doesnt
-// automatically start playing on refresh"): iOS Safari starts or resumes a page's sound only inside a tap's activation (pointerup, touchend, click,
-// keydown; not pointerdown or touchstart) and leaves the context 'interrupted' when the page goes to the background. The Ambience's one-time unlock
-// ran on pointerdown / touchstart (refused there) and never tried again; a refresh skips the splash, whose button was the only click that worked.
-// Now every activation anywhere on the page, and every return to it, resumes a context that is not running; the loop that was playing goes on where
-// it stopped (a buffer source keeps its place while its context is suspended). Master 0 (the player's mute) resumes nothing; the music sliders
-// are read as before. (The game has no HTMLAudio elements: all sound is this one context.)
+// 2026-12-15 (package MOBFIX1, owner "Music cut offs when i go out of the safari page"): iOS resumes sound only in an activation, so every tap / key / return resumes it (not at Master 0)
 function bwAudioWake(){ try{ if(document.hidden || SoundKit.getMasterVolume() <= 0) return; const c = SoundKit.audioContext();
   if(c && c.state !== 'running' && c.state !== 'closed') c.resume().then(()=> bwLoopWake(false), ()=>{}); }catch(e){} }
 if(typeof window !== 'undefined'){ ['pointerup', 'touchend', 'click', 'keydown'].forEach(t=> window.addEventListener(t, bwAudioWake, {capture: true, passive: true}));
@@ -17700,8 +17691,7 @@ function syncAdminModeToAccount(){
   syncTestRules(); // 2026-10-16: the rule tests follow Admin Mode
   try{ c13SyncAdminSubMaps(); }catch(e){} // 2026-11-07 (CONTENT13): the Drill Grounds come and go with Admin Mode
   // 2026-10-14 (user: "Make sure admin functions in codex such as show hidden and get all only for admin"): the Codex redraws too.
-  // 2026-12-15 (package MOBFIX1, owner: "When i refresh in ... i lose the admin controls"): the account's answer lands after the first screen and a
-  // resumed fight were drawn, so whatever is on screen redraws, as setAdminMode does (was: the Play tab and the Codex only; a fight never)
+  // 2026-12-15 (package MOBFIX1, owner "i lose the admin controls"): the answer lands after the first screen and a resumed fight drew, so the screen or the fight redraws
   if(was !== adminModeEnabled){ try{ if(!adminModeEnabled) codexShowUnseen = false; }catch(e){}
     try{ if(matchState){ if(!matchState.resolving && !matchState.over) renderMatchUI(); } else if(currentTab) switchTab(currentTab); }catch(e){} }
 }
@@ -25904,8 +25894,7 @@ function saveResumeSnapshot(){
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; } // 2026-10-21 (package ED): a decided match is never saved to come back to
   matchUidOf(m);
   try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
-    // 2026-12-15 (package MOBFIX1, owner 08:49 "permanently stuck after refreshing ... Pressing pass does nothing"): + the fight's derived cards its
-    // board names (the CPU's "id@lvN", your "id~cpL", a leader's "id~grant": matchDefsOverlay); without them the resumed engine threw on every round
+    // 2026-12-15 (package MOBFIX1, owner "permanently stuck after refreshing"): + the derived cards the board names (matchDefsOverlay); without them the resumed engine threw every round
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; }); // an uploaded picture stays out (size)
     localStorage.setItem(RESUME_KEY, JSON.stringify(snap)); }catch(e){}
@@ -25940,9 +25929,7 @@ function resumeAbandonedMatchNow(){
     return true;
   }catch(e){ console.error('[Bramblewood] resume failed', e); clearResumeSnapshot(); matchState = null; return false; }
 }
-// 2026-12-15 (package MOBFIX1): the saved derived cards back in matchDefsOverlay; a save from before MOBFIX1 has none, so each card id it
-// names that the game does not know is rebuilt from the id (a CPU "id@lvN" at that level, your "id~cpL" copy, a leader's grant from the
-// fight's rules), else plays as its base card. Returns how many were rebuilt.
+// 2026-12-15 (package MOBFIX1): the saved derived cards back; an older save's unknown ids are rebuilt (@lvN, ~cpL, ~grant, else the base card). Returns how many.
 function resumeDerivedDefs(snap){
   matchDefsOverlay = Object.assign({}, snap.defsOverlay);
   const found = snap.conquestNode && findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId), node = found && found.node;
@@ -28458,9 +28445,7 @@ setTimeout(()=>{ try{ healMapProgress(); }catch(e){} }, 0); // on load, once the
 // anything else (Tutorial not won yet, a map since locked, a hidden dungeon) falls through to the rules that were already there.
 const LAST_MAP_KEY = 'bramblewood_last_map_v1';
 function loadLastMap(){ try{ const o = JSON.parse(localStorage.getItem(LAST_MAP_KEY) || 'null'); return o && typeof o.map === 'string' ? o : null; }catch(e){ return null; } }
-// 2026-12-15 (package MOBFIX1, owner 08:49: "If i click a certain map's skirmish, it should define that as my last position"): a skirmish you pick or
-// a fight you open (pick = true) goes up with the account's progress within 2 s (it waited for the minute's tick, which a reload or a closed tab cut off,
-// and the account's older place came back down), and opening the Conquest map selects that fight again, not only its map.
+// 2026-12-15 (package MOBFIX1, owner "If i click a certain map's skirmish, it should define that as my last position"): a pick (pick = true) goes up with the progress within 2 s
 let lastMapPushT = 0;
 function rememberLastMap(mapId, nodeKey, pick){ try{ const v = JSON.stringify({map: mapId, node: nodeKey || null}); if(localStorage.getItem(LAST_MAP_KEY) === v) return; localStorage.setItem(LAST_MAP_KEY, v);
   if(pick){ clearTimeout(lastMapPushT); lastMapPushT = setTimeout(()=>{ try{ livePushProgress(false); }catch(e){} }, 2000); } }catch(e){} }
@@ -47755,19 +47740,17 @@ bwLoop(()=>{ try{ autoplayStep(); }catch(e){} }, 900, ()=> !!matchState); // 202
 // Fight watchdog (2026-10-16, user: "Sometimes the battle gets stuck ... you can't pass turn, but you also can't play a card. Auto
 // play also doesnt work"): a card went in this turn (m._needsCommit, set by playCardByUid) but its round never started and nothing
 // is in flight (no commit, no round, no tutorial pause, no lesson on screen). After 2.5 s the turn is committed again.
-// 2026-12-15 (package MOBFIX1, owner 08:49: "the game is stuck ... Pressing pass doesnt do anything"): the safety net. A round's replay that holds
-// the input (m.resolving) with no step for 8 s (20 s in the upkeep), nothing animating, no lesson or prompt up and the page back on screen for 3 s
-// is finished (fightRecoverRound: the next turn set up, the input free) and written to the admin's debug journal. A decided result is left alone.
+// 2026-12-15 (package MOBFIX1, owner 08:49 "the game is stuck ... Pressing pass doesnt do anything"): a round holding the input 8 s (upkeep 20 s) with nothing moving, page shown 3 s, is finished and journaled
 function fightAnimating(){ try{
   if(window.gsap && gsap.globalTimeline.getChildren(true, true, false).some(t=> t.isActive() && t.repeat() !== -1)) return true;
   return document.getAnimations().some(a=> a.playState === 'running' && isFinite(a.effect && a.effect.getComputedTiming().endTime)); }catch(e){ return false; } }
 function fightLockNet(m){
   const now = performance.now();
-  if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
+  if(!m || !m.resolving || m.over || m.resultDecided || m.liveReplaying || m.mode==='liveRanked' || m.mode==='pc' || m.fxLib || m.testKit || now - (m._rrBeat || now) < (m._upkeep ? 20000 : 8000) || ui27Away() || now - ui27BackAt < 3000) return false;
   if(document.querySelector(BLOCKING_UI_SEL) || fightAnimating()) return false;
   dbgJ('net', Object.assign({lock: m._upkeep ? 'upkeep' : 'resolving'}, dbgLock(m)));
   try{ console.warn('[fight] a round held the input with nothing moving; finishing it'); }catch(e){}
-  fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true;
+  m._committing = null; fightRecoverRound(m, m._rrRound0); dbgUpload('net'); return true; // the commit awaiting the hung round lets go too (its finally checks its own token), so play and pitch work
 }
 const BLOCKING_UI_SEL = '.coach-tip.is-blocking, #npcPromptOverlay:not([hidden]), .dialogue-overlay:not([hidden])';
 function fightWatchdog(){
@@ -47782,14 +47765,7 @@ function fightWatchdog(){
   afterPlayerAction(activePlayerId(m));
 }
 bwLoop(()=>{ try{ fightWatchdog(); }catch(e){} }, 1000, ()=> !!matchState); // 2026-11-18 (ENG51): only while a match exists, none while hidden (see autoplayStep above)
-// ---- The admin's debug journal (2026-12-15, package MOBFIX1, owner: "keep track of [my] last game all the time, for debug reasons") ----
-// Admin accounts only (cloudCardAdmin: the server's is_app_admin answer); a player's game is never written. One journal a game: its start (build,
-// node, seed, mode, both sides' cards as the engine got them, your derived copies, the castle, the leader), then entries [ms, kind, round, phase,
-// data]: your moves (recordFightAction), the CPU's, the phase changes, errors (fightSafe, resolveRound, window error / unhandledrejection), the tab
-// hiding / showing and the safety net. The last 3 games stay on this device; a game's row goes up to `feedback` at its end, when the safety net
-// fires and when the page hides mid-game (the older row of the same game is deleted; the account keeps its newest 20). The table allows no new
-// category and an 8 KB context without a schema change, so the row is category 'other' with context.kind 'debug-game' and the journal gzipped
-// (context.z). Read it: docs/workflows/release.md; play it back: tools/debug/replay.js.
+// 2026-12-15 (package MOBFIX1, owner "keep track of [my] last game all the time, for debug reasons"): admins' games journaled (3 on the device, a feedback row each; docs/workflows/release.md)
 const DBGJ_KEY = 'bramblewood_debug_games_v1', DBGJ_KEEP = 3, DBGJ_ROWS = 20, DBGJ_DEVICE_MAX = 200000, DBGJ_ROW_MAX = 7600;
 let dbgCur = null, dbgSaveT = 0;
 function dbgOn(){ return typeof cloudCardAdmin !== 'undefined' && cloudCardAdmin === true; }
@@ -47834,13 +47810,14 @@ async function dbgRowContext(j){
   }
   return Object.assign({}, head, {j: {log: j.log.slice(-20)}, trimmed: j.log.length - 20});
 }
-let dbgUpAt = 0, dbgUpBusy = false;
-async function dbgUpload(why){
-  if(!dbgOn() || !dbgCur || dbgUpBusy || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
+let dbgUpAt = 0, dbgUpBusy = false, dbgUpNext = null;
+async function dbgUpload(why, jj){
+  const j = jj || dbgCur; if(!dbgOn() || !j || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
+  if(dbgUpBusy){ if(why !== 'hidden') dbgUpNext = {why, j}; return false; } // 2026-12-15 (MOBFIX1): an end / net asked during another upload goes up right after it
   if(why === 'hidden' && Date.now() - dbgUpAt < 20000) return false;
   dbgUpBusy = true; dbgUpAt = Date.now(); dbgSave();
   try{
-    const j = dbgCur, ctx = await dbgRowContext(j), m = typeof matchState !== 'undefined' ? matchState : null;
+    const ctx = await dbgRowContext(j), m = typeof matchState !== 'undefined' ? matchState : null;
     const text = `[debug-game] ${j.node || j.mode} round ${(m && m.round) || '?'}: ${why}`.slice(0, 4000);
     const { data, error } = await sbClient.from('feedback').insert({category: 'other', text, context: ctx, user_id: cloudUserId}).select('id');
     if(error) return false;
@@ -47851,7 +47828,7 @@ async function dbgUpload(why){
     const drop = mine.concat(rest.slice(DBGJ_ROWS)).map(x=> x.id);
     if(drop.length) await sbClient.from('feedback').delete().in('id', drop);
     return true;
-  }catch(e){ return false; } finally{ dbgUpBusy = false; }
+  }catch(e){ return false; } finally{ dbgUpBusy = false; if(dbgUpNext){ const nx = dbgUpNext; dbgUpNext = null; setTimeout(()=> dbgUpload(nx.why, nx.j), 0); } }
 }
 if(typeof window !== 'undefined'){
   window.addEventListener('error', e=> dbgJ('error', {msg: String(e.message || '').slice(0, 300), at: String(e.filename || '').split('/').pop() + ':' + e.lineno}));
@@ -47974,9 +47951,8 @@ async function skipTurn(){
   const m = matchState; if(!m) return;
   if(m.resolving){ fightLockNet(m); return; } // MOBFIX1 (2026-12-15): a stuck round is finished now (its own checks), not passed
   if(m.awaitingPass) return;
-  // MOBFIX1 (2026-12-15, owner: "Pressing pass doesnt do anything"): on your turn Pass always goes through; a commit stuck 8 s before its round lets go
-  // (its waits are capped at a few seconds; the tap's own press animation must not count, so no fightAnimating here)
-  if(m._committing && !m._coachWait && performance.now() - (m._committingAt || 0) > 8000){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
+  // 2026-12-15 (package MOBFIX1, owner "Pressing pass doesnt do anything"): Pass frees a commit stuck 8 s (its waits are capped; the tap's own press animation would count as moving)
+  if(m._committing && !m._coachWait && !ui27Away() && performance.now() - ui27BackAt > 3000 && performance.now() - (m._committingAt || 0) > 8000){ dbgJ('net', Object.assign({lock: 'committing'}, dbgLock(m))); m._committing = null; dbgUpload('net'); }
   if(m.coop){ gdClaim({kind:'pass'}); return; } // 2026-10-28 (package COOP2): Pass turn is my seat's pass; the round starts when everyone is done
   recordFightAction(m, {a:'pass'});
   if(m.mode==='liveRanked'){
@@ -49537,8 +49513,7 @@ async function resolveRound(opts){
   try{ return await resolveRoundCore(opts); }
   catch(e){ try{ console.error('[fight] resolveRound failed', e); }catch(_){} dbgJ('error', {where: 'resolveRound', msg: String(e && e.message || e).slice(0, 300)}); fightRecoverRound(m, r0); }
 }
-// 2026-12-15 (package MOBFIX1): resolveRound's recovery, also run by the fight watchdog when a round's replay holds the input with nothing moving
-// (fightLockNet). A replay still waiting somewhere stops at its next check (m._rrGen).
+// 2026-12-15 (package MOBFIX1): resolveRound's recovery, also the safety net's (fightLockNet); a replay still waiting stops at its next check (m._rrGen)
 function fightRecoverRound(m, r0){
     if(!m || matchState !== m) return;
     m._rrGen = (m._rrGen || 0) + 1;
@@ -50446,6 +50421,7 @@ async function resolveRoundCore(opts){
       if(smackSt) fightSafe(()=> smackSt.end(), 'raidSmackStage'); }
     if(m.mode==='pvp'){ aiActNow(); setTimeout(()=>{ if(matchState===m && m.aiArrivalEvents) waitForBoardEntrances(1400).then(()=> replayAiArrivalEvents(m)); }, 0); } // "They always go first": the stranger plays before you plan
   }
+  if(m._rrGen !== gen) return; // 2026-12-15 (package MOBFIX1): the safety net finished this round during its upkeep (no second turn set-up, no allies' turn)
   // Item #15: cut off any still-ringing cue from this round's replay (see SoundKit.stopAll's own
   // comment) right as control hands back to the player, instead of letting it bleed into their
   // next turn. (2026-10-17: short cues that end within 0.45 s ring out; at 2× the round's last hit used to be clipped here.)
@@ -69460,8 +69436,7 @@ var Feedback = (function(){
   // Admin → Feedback: newest first. If the table isn't there yet, say so.
   const loadAdmin = async el=>{ if(!el) return; el.innerHTML = '<p class="panel-sub">Loading…</p>';
     if(typeof sbClient === 'undefined' || !sbClient){ el.innerHTML = '<p class="panel-sub">Offline: no database here.</p>'; return; }
-    let { data, error } = await sbClient.from('feedback').select('*').order('created_at', {ascending:false}).limit(200);
-    data = (data || []).filter(r=> !(r && r.context && r.context.kind === 'debug-game')); // MOBFIX1 (2026-12-15): the admin's debug journals are not feedback
+    const { data, error } = await sbClient.from('feedback').select('*').or('context->>kind.is.null,context->>kind.neq.debug-game').order('created_at', {ascending:false}).limit(200); // + MOBFIX1 (2026-12-15): the debug journals are not feedback
     if(error){ el.innerHTML = `<p class="panel-sub">The feedback table isn't there yet (supabase/migrations/20261015_feedback.sql needs applying), or you can't read it. ${escapeHtml(error.message || '')}</p>`; return; }
     el.innerHTML = (data || []).length ? data.map(r=> `<article class="fb-admin-item"><header><b>${escapeHtml(r.name || 'Guest')}</b><span>${escapeHtml(r.category || '')}</span><span>${escapeHtml(new Date(r.created_at).toLocaleString())}</span><span>${escapeHtml(((r.context||{}).tab || '') + ((r.context||{}).map ? ' · ' + r.context.map : ''))}</span></header><p>${escapeHtml(r.text || '')}</p><details><summary>Context</summary><pre>${escapeHtml(JSON.stringify(r.context || {}, null, 1))}</pre></details></article>`).join('') : '<p class="panel-sub">No feedback yet.</p>';
   };
@@ -70521,8 +70496,7 @@ function wireSettingsButton(idSuffix){
     e.stopPropagation();
     if(panel.hidden) open(); else close();
   });
-  // clicking a slider shouldn't close the panel via the outside-click handler below; 2026-12-15 (package MOBFIX1, owner: "Cannot close the settings menu"):
-  // the sheet's ✕ (UXB) is handled here: its document listener never heard the click this stops
+  // clicking a slider shouldn't close the panel via the outside-click handler below; + 2026-12-15 (MOBFIX1, owner "Cannot close the settings menu"): the ✕ is handled here
   panel.addEventListener('click', e=>{ if(e.target && e.target.closest && e.target.closest('.settings-close')) closeAnyOpenSettingsPanel(); e.stopPropagation(); });
   if(SETTINGS_OPEN.has(idSuffix)) open(); // 2026-11-06 (package UI23 #8): the fight's HUD is rebuilt when a setting changes (and each render): a panel that was open stays open
 }
