@@ -1,0 +1,132 @@
+{
+ "shard": "screens-390",
+ "date": "2026-12-15",
+ "seconds": 59,
+ "load_avg_end": [
+  10.9,
+  9.7,
+  9
+ ],
+ "rows": [
+  {
+   "name": "home",
+   "group": "LAG1",
+   "cfg": 390,
+   "first_open_tbt_ms": 4381,
+   "first_open_cpu_ms": 5194,
+   "profile": {
+    "sampled_ms": 4994,
+    "self": [
+     {
+      "name": "Qd index.html:12901",
+      "ms": 1184
+     },
+     {
+      "name": "switchTab app.js:48282",
+      "ms": 216
+     },
+     {
+      "name": "render index.html:12901",
+      "ms": 202
+     },
+     {
+      "name": "mapCanvasGap app.js:5954",
+      "ms": 202
+     },
+     {
+      "name": "(anonymous) app.js:4038",
+      "ms": 180
+     },
+     {
+      "name": "querySelector [native]",
+      "ms": 145
+     },
+     {
+      "name": "envAt app.js:3992",
+      "ms": 120
+     },
+     {
+      "name": "osc2buf app.js:4022",
+      "ms": 111
+     }
+    ],
+    "entry": [
+     {
+      "name": "updateRoot",
+      "ms": 2158
+     },
+     {
+      "name": "switchTab",
+      "ms": 792
+     },
+     {
+      "name": "victory",
+      "ms": 424
+     },
+     {
+      "name": "frame",
+      "ms": 286
+     },
+     {
+      "name": "ambLoop",
+      "ms": 233
+     },
+     {
+      "name": "defeat",
+      "ms": 230
+     }
+    ],
+    "callers": [
+     {
+      "name": "querySelector <- mapCovered:5956",
+      "ms": 108
+     },
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 100
+     },
+     {
+      "name": "querySelector <- run:28145",
+      "ms": 28
+     },
+     {
+      "name": "getBoundingClientRect <- mfxGeo:18427",
+      "ms": 17
+     },
+     {
+      "name": "querySelectorAll <- rel3CloseOnTabChange:13893",
+      "ms": 12
+     },
+     {
+      "name": "querySelector <- eggChoiceBusy:23446",
+      "ms": 8
+     }
+    ]
+   },
+   "wall_ms": 3763,
+   "cpu_ms": 3458,
+   "script_ms": 614,
+   "tbt_ms": 2609,
+   "long_tasks": 16,
+   "max_task_ms": 720,
+   "style_ms": 448.4,
+   "style_n": 20,
+   "layout_ms": 172.7,
+   "layout_n": 9,
+   "paint_ms": 454.1,
+   "frames": 11,
+   "frame_p50": 183.3,
+   "frame_p95": 1316.6,
+   "frames_over_50": 11,
+   "jank_ms": 3450,
+   "heap_mb": 19.4,
+   "dom_nodes": 961,
+   "rect_n": 17,
+   "rect_ms": 15,
+   "cs_n": 0,
+   "tab": "home",
+   "ev_top": "Paint 454, UpdateLayoutTree 448, Commit 227, MinorGC 211, V8.GC_SCAVENGER 211, V8.GC_SCAVENGER_SCAVENGE 210, Layout 173, PrePaint 143",
+   "landed": true
+  }
+ ]
+}

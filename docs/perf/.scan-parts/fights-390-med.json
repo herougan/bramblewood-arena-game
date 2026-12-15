@@ -1,0 +1,274 @@
+{
+ "shard": "fights-390-med",
+ "date": "2026-12-15",
+ "seconds": 63,
+ "load_avg_end": [
+  9.5,
+  9.1,
+  8.6
+ ],
+ "rows": [
+  {
+   "name": "fight map 20 (medium) idle",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 5040,
+   "cpu_ms": 4349,
+   "script_ms": 665,
+   "tbt_ms": 504,
+   "long_tasks": 11,
+   "max_task_ms": 404,
+   "style_ms": 584.5,
+   "style_n": 157,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 155,
+   "frame_p50": 16.7,
+   "frame_p95": 83.3,
+   "frames_over_50": 16,
+   "jank_ms": 2431,
+   "heap_mb": 24.3,
+   "dom_nodes": 1050,
+   "rect_n": 0,
+   "rect_ms": 0,
+   "cs_n": 0,
+   "ev_top": "Commit 686, UpdateLayoutTree 584, PrePaint 257, IntersectionObserverController::computeIntersections 142, FireIdleCallback 63, Layerize 32, HitTest 28, MinorGC 13",
+   "profile": {
+    "sampled_ms": 1137,
+    "self": [
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 114
+     },
+     {
+      "name": "render app.js:5132",
+      "ms": 114
+     },
+     {
+      "name": "createBiquadFilter [native]",
+      "ms": 87
+     },
+     {
+      "name": "(anonymous) app.js:5148",
+      "ms": 87
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 83
+     },
+     {
+      "name": "hall app.js:5128",
+      "ms": 77
+     },
+     {
+      "name": "createGain [native]",
+      "ms": 74
+     },
+     {
+      "name": "fetch [native]",
+      "ms": 58
+     }
+    ],
+    "entry": [
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 303
+     },
+     {
+      "name": "Music2.render.then.busy",
+      "ms": 281
+     },
+     {
+      "name": "sched",
+      "ms": 262
+     },
+     {
+      "name": "run",
+      "ms": 104
+     },
+     {
+      "name": "fetch",
+      "ms": 84
+     },
+     {
+      "name": "frame",
+      "ms": 50
+     }
+    ],
+    "callers": [
+     {
+      "name": "querySelectorAll <- playAnimWatchdog:32112",
+      "ms": 73
+     },
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 11
+     },
+     {
+      "name": "querySelectorAll <- run:2931",
+      "ms": 9
+     },
+     {
+      "name": "querySelectorAll <- tick:34490",
+      "ms": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "fight map 20 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 26807,
+   "cpu_ms": 26370,
+   "script_ms": 4479,
+   "tbt_ms": 19141,
+   "long_tasks": 87,
+   "max_task_ms": 2349,
+   "style_ms": 4729.4,
+   "style_n": 289,
+   "layout_ms": 3304,
+   "layout_n": 133,
+   "paint_ms": 1558.2,
+   "frames": 59,
+   "frame_p50": 250,
+   "frame_p95": 2266.6,
+   "frames_over_50": 57,
+   "jank_ms": 23797,
+   "heap_mb": 44.5,
+   "dom_nodes": 1307,
+   "rect_n": 583,
+   "rect_ms": 2381,
+   "cs_n": 636,
+   "played": true,
+   "over": false,
+   "ev_top": "UpdateLayoutTree 4729, Layout 3304, Paint 1558, Layerize 851, PrePaint 819, Commit 708, Decode LazyPixelRef 622, Decode Image 619",
+   "profile": {
+    "sampled_ms": 17763,
+    "self": [
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 2369
+     },
+     {
+      "name": "Qd index.html:12901",
+      "ms": 2075
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 1216
+     },
+     {
+      "name": "getImageData [native]",
+      "ms": 648
+     },
+     {
+      "name": "get clientWidth [native]",
+      "ms": 461
+     },
+     {
+      "name": "renderBoard app.js:29477",
+      "ms": 436
+     },
+     {
+      "name": "getAnimations [native]",
+      "ms": 397
+     },
+     {
+      "name": "fitBfDivider app.js:29992",
+      "ms": 396
+     }
+    ],
+    "entry": [
+     {
+      "name": "resolveRoundCore",
+      "ms": 5373
+     },
+     {
+      "name": "playCardByUid",
+      "ms": 2219
+     },
+     {
+      "name": "updateRoot",
+      "ms": 1878
+     },
+     {
+      "name": "afterPlayerAction",
+      "ms": 1735
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 1552
+     },
+     {
+      "name": "run",
+      "ms": 1320
+     }
+    ],
+    "callers": [
+     {
+      "name": "getImageData <- vis3PipOffset:39078",
+      "ms": 635
+     },
+     {
+      "name": "get clientWidth <- fitTopRowControls:28617",
+      "ms": 461
+     },
+     {
+      "name": "querySelectorAll <- playAnimWatchdog:32112",
+      "ms": 443
+     },
+     {
+      "name": "getBoundingClientRect <- renderBoard:29477",
+      "ms": 413
+     },
+     {
+      "name": "getBoundingClientRect <- captureBoardCardRects:33075",
+      "ms": 409
+     },
+     {
+      "name": "getBoundingClientRect <- drawFlipVfx:31276",
+      "ms": 370
+     }
+    ]
+   }
+  },
+  {
+   "name": "fight map 20 (medium) awake",
+   "group": "LAG1",
+   "cfg": 390,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 2727,
+   "cpu_ms": 2439,
+   "script_ms": 665,
+   "tbt_ms": 117,
+   "long_tasks": 8,
+   "max_task_ms": 95,
+   "style_ms": 206.3,
+   "style_n": 61,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 58,
+   "frame_p50": 33.4,
+   "frame_p95": 116.7,
+   "frames_over_50": 20,
+   "jank_ms": 1632,
+   "heap_mb": 24.6,
+   "dom_nodes": 1050,
+   "rect_n": 360,
+   "rect_ms": 19,
+   "cs_n": 180,
+   "ev_top": "Commit 406, UpdateLayoutTree 206, PrePaint 141, HitTest 32, Layerize 16, IntersectionObserverController::computeIntersections 15"
+  }
+ ]
+}

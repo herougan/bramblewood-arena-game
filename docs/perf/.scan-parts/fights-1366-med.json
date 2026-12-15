@@ -1,0 +1,652 @@
+{
+ "shard": "fights-1366-med",
+ "date": "2026-12-15",
+ "seconds": 83,
+ "load_avg_end": [
+  3.3,
+  2.8,
+  2.9
+ ],
+ "rows": [
+  {
+   "name": "fight map 1 (medium) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 1,
+   "fx": "medium",
+   "started": "mf 1-3",
+   "wall_ms": 5004,
+   "cpu_ms": 1107,
+   "script_ms": 49,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 19,
+   "style_ms": 323.9,
+   "style_n": 299,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 299,
+   "frame_p50": 16.7,
+   "frame_p95": 16.7,
+   "frames_over_50": 0,
+   "jank_ms": 18,
+   "heap_mb": 21.6,
+   "dom_nodes": 1064,
+   "profile": {
+    "sampled_ms": 55,
+    "self": [
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 33
+     },
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 15
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 3
+     },
+     {
+      "name": "setTimeout [native]",
+      "ms": 2
+     },
+     {
+      "name": "(anonymous) engine.js:15901",
+      "ms": 1
+     },
+     {
+      "name": "run app.js:2931",
+      "ms": 1
+     },
+     {
+      "name": "f [native]",
+      "ms": 0
+     }
+    ],
+    "entry": [
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 48
+     },
+     {
+      "name": "run",
+      "ms": 4
+     },
+     {
+      "name": "_cardDefsExpire",
+      "ms": 2
+     },
+     {
+      "name": "frame",
+      "ms": 1
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 33
+     },
+     {
+      "name": "querySelectorAll <- playAnimWatchdog:32108",
+      "ms": 3
+     },
+     {
+      "name": "querySelectorAll <- run:2931",
+      "ms": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fight map 1 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 1,
+   "fx": "medium",
+   "started": "mf 1-3",
+   "wall_ms": 10558,
+   "cpu_ms": 4992,
+   "script_ms": 957,
+   "tbt_ms": 200,
+   "long_tasks": 4,
+   "max_task_ms": 167,
+   "style_ms": 967,
+   "style_n": 1051,
+   "layout_ms": 274.3,
+   "layout_n": 525,
+   "paint_ms": 414.9,
+   "frames": 483,
+   "frame_p50": 16.7,
+   "frame_p95": 50,
+   "frames_over_50": 16,
+   "jank_ms": 2433,
+   "heap_mb": 29.2,
+   "dom_nodes": 1276,
+   "played": true,
+   "over": false,
+   "profile": {
+    "sampled_ms": 1265,
+    "self": [
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 297
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 123
+     },
+     {
+      "name": "Qd index.html:12901",
+      "ms": 102
+     },
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 70
+     },
+     {
+      "name": "getImageData [native]",
+      "ms": 37
+     },
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 27
+     },
+     {
+      "name": "get clientWidth [native]",
+      "ms": 26
+     },
+     {
+      "name": "render index.html:12901",
+      "ms": 25
+     }
+    ],
+    "entry": [
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 375
+     },
+     {
+      "name": "resolveRoundCore",
+      "ms": 278
+     },
+     {
+      "name": "updateRoot",
+      "ms": 165
+     },
+     {
+      "name": "playCardByUid",
+      "ms": 163
+     },
+     {
+      "name": "afterPlayerAction",
+      "ms": 47
+     },
+     {
+      "name": "flashDmg",
+      "ms": 39
+     }
+    ],
+    "callers": [
+     {
+      "name": "getBoundingClientRect <- tick:33117",
+      "ms": 147
+     },
+     {
+      "name": "querySelectorAll <- tick:33117",
+      "ms": 98
+     },
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 70
+     },
+     {
+      "name": "getImageData <- vis3PipOffset:39064",
+      "ms": 37
+     },
+     {
+      "name": "getBoundingClientRect <- drawFlipVfx:31272",
+      "ms": 33
+     },
+     {
+      "name": "getBoundingClientRect <- at:4357",
+      "ms": 28
+     }
+    ]
+   }
+  },
+  {
+   "name": "fight map 10 (medium) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 10,
+   "fx": "medium",
+   "started": "mh 12-3",
+   "wall_ms": 5002,
+   "cpu_ms": 821,
+   "script_ms": 60,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 26,
+   "style_ms": 178.6,
+   "style_n": 294,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 294,
+   "frame_p50": 16.7,
+   "frame_p95": 16.8,
+   "frames_over_50": 0,
+   "jank_ms": 101,
+   "heap_mb": 30.6,
+   "dom_nodes": 1057,
+   "profile": {
+    "sampled_ms": 39,
+    "self": [
+     {
+      "name": "render app.js:5129",
+      "ms": 11
+     },
+     {
+      "name": "hall app.js:5125",
+      "ms": 9
+     },
+     {
+      "name": "resume [native]",
+      "ms": 7
+     },
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 3
+     },
+     {
+      "name": "createPeriodicWave [native]",
+      "ms": 2
+     },
+     {
+      "name": "(anonymous) app.js:5060",
+      "ms": 2
+     },
+     {
+      "name": "frame app.js:48737",
+      "ms": 2
+     },
+     {
+      "name": "connect [native]",
+      "ms": 2
+     }
+    ],
+    "entry": [
+     {
+      "name": "Music2.render.then.busy",
+      "ms": 22
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 9
+     },
+     {
+      "name": "sched",
+      "ms": 6
+     },
+     {
+      "name": "frame",
+      "ms": 2
+     },
+     {
+      "name": "run",
+      "ms": 1
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 3
+     },
+     {
+      "name": "createPeriodicWave <- wave:5092",
+      "ms": 2
+     },
+     {
+      "name": "querySelectorAll <- playAnimWatchdog:32108",
+      "ms": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fight map 10 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 10,
+   "fx": "medium",
+   "started": "mh 12-3",
+   "wall_ms": 8730,
+   "cpu_ms": 3775,
+   "script_ms": 622,
+   "tbt_ms": 227,
+   "long_tasks": 3,
+   "max_task_ms": 177,
+   "style_ms": 655.3,
+   "style_n": 693,
+   "layout_ms": 229.1,
+   "layout_n": 676,
+   "paint_ms": 410.6,
+   "frames": 352,
+   "frame_p50": 16.7,
+   "frame_p95": 50,
+   "frames_over_50": 11,
+   "jank_ms": 2799,
+   "heap_mb": 37.7,
+   "dom_nodes": 1313,
+   "played": true,
+   "over": false,
+   "profile": {
+    "sampled_ms": 1075,
+    "self": [
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 172
+     },
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 169
+     },
+     {
+      "name": "Qd index.html:12901",
+      "ms": 97
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 60
+     },
+     {
+      "name": "getImageData [native]",
+      "ms": 41
+     },
+     {
+      "name": "get clientWidth [native]",
+      "ms": 26
+     },
+     {
+      "name": "vis3PipSource app.js:39052",
+      "ms": 22
+     },
+     {
+      "name": "render index.html:12901",
+      "ms": 18
+     }
+    ],
+    "entry": [
+     {
+      "name": "resolveRoundCore",
+      "ms": 275
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 258
+     },
+     {
+      "name": "playCardByUid",
+      "ms": 173
+     },
+     {
+      "name": "updateRoot",
+      "ms": 127
+     },
+     {
+      "name": "afterPlayerAction",
+      "ms": 40
+     },
+     {
+      "name": "M.enemyCardFlip",
+      "ms": 24
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 172
+     },
+     {
+      "name": "getImageData <- vis3PipOffset:39064",
+      "ms": 41
+     },
+     {
+      "name": "getBoundingClientRect <- drawFlipVfx:31272",
+      "ms": 30
+     },
+     {
+      "name": "getBoundingClientRect <- renderBoard:29473",
+      "ms": 26
+     },
+     {
+      "name": "querySelectorAll <- ?",
+      "ms": 25
+     },
+     {
+      "name": "get clientWidth <- fitTopRowControls:28613",
+      "ms": 24
+     }
+    ]
+   }
+  },
+  {
+   "name": "fight map 20 (medium) idle",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 5028,
+   "cpu_ms": 803,
+   "script_ms": 83,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 24,
+   "style_ms": 62.8,
+   "style_n": 272,
+   "layout_ms": 0,
+   "layout_n": 0,
+   "paint_ms": 0,
+   "frames": 270,
+   "frame_p50": 16.7,
+   "frame_p95": 33.3,
+   "frames_over_50": 1,
+   "jank_ms": 550,
+   "heap_mb": 23,
+   "dom_nodes": 1050,
+   "profile": {
+    "sampled_ms": 47,
+    "self": [
+     {
+      "name": "createGain [native]",
+      "ms": 7
+     },
+     {
+      "name": "autoplayStep app.js:32081",
+      "ms": 7
+     },
+     {
+      "name": "(anonymous) [native]",
+      "ms": 5
+     },
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 4
+     },
+     {
+      "name": "(anonymous) app.js:5144",
+      "ms": 4
+     },
+     {
+      "name": "frame app.js:48737",
+      "ms": 3
+     },
+     {
+      "name": "resume [native]",
+      "ms": 3
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 3
+     }
+    ],
+    "entry": [
+     {
+      "name": "sched",
+      "ms": 14
+     },
+     {
+      "name": "run",
+      "ms": 11
+     },
+     {
+      "name": "frame",
+      "ms": 10
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 10
+     },
+     {
+      "name": "step",
+      "ms": 2
+     },
+     {
+      "name": "hasGsap",
+      "ms": 1
+     }
+    ],
+    "callers": [
+     {
+      "name": "querySelectorAll <- playAnimWatchdog:32108",
+      "ms": 3
+     },
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "fight map 20 (medium) one turn",
+   "group": "LAG1",
+   "cfg": 1366,
+   "map": 20,
+   "fx": "medium",
+   "started": "mpd 18-A-3",
+   "wall_ms": 9368,
+   "cpu_ms": 4006,
+   "script_ms": 635,
+   "tbt_ms": 397,
+   "long_tasks": 9,
+   "max_task_ms": 257,
+   "style_ms": 684.2,
+   "style_n": 599,
+   "layout_ms": 307.1,
+   "layout_n": 541,
+   "paint_ms": 409.3,
+   "frames": 295,
+   "frame_p50": 16.7,
+   "frame_p95": 83.3,
+   "frames_over_50": 22,
+   "jank_ms": 4348,
+   "heap_mb": 37.6,
+   "dom_nodes": 1308,
+   "played": true,
+   "over": false,
+   "profile": {
+    "sampled_ms": 1373,
+    "self": [
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 234
+     },
+     {
+      "name": "Qd index.html:12901",
+      "ms": 170
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 81
+     },
+     {
+      "name": "getImageData [native]",
+      "ms": 65
+     },
+     {
+      "name": "vis3PipSource app.js:39052",
+      "ms": 43
+     },
+     {
+      "name": "render app.js:5129",
+      "ms": 31
+     },
+     {
+      "name": "get clientWidth [native]",
+      "ms": 23
+     },
+     {
+      "name": "createGain [native]",
+      "ms": 21
+     }
+    ],
+    "entry": [
+     {
+      "name": "resolveRoundCore",
+      "ms": 326
+     },
+     {
+      "name": "playCardByUid",
+      "ms": 253
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 170
+     },
+     {
+      "name": "updateRoot",
+      "ms": 144
+     },
+     {
+      "name": "sched",
+      "ms": 71
+     },
+     {
+      "name": "Music2.render.then.busy",
+      "ms": 63
+     }
+    ],
+    "callers": [
+     {
+      "name": "getBoundingClientRect <- tick:33117",
+      "ms": 79
+     },
+     {
+      "name": "getImageData <- vis3PipOffset:39064",
+      "ms": 65
+     },
+     {
+      "name": "getBoundingClientRect <- renderBoard:29473",
+      "ms": 31
+     },
+     {
+      "name": "querySelectorAll <- tick:33117",
+      "ms": 27
+     },
+     {
+      "name": "getBoundingClientRect <- drawFlipVfx:31272",
+      "ms": 24
+     },
+     {
+      "name": "get clientWidth <- fitTopRowControls:28613",
+      "ms": 23
+     }
+    ]
+   }
+  }
+ ]
+}

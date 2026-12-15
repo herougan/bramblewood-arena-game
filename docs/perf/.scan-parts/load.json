@@ -1,0 +1,151 @@
+{
+ "shard": "load",
+ "date": "2026-12-15",
+ "seconds": 37,
+ "rows": [
+  {
+   "name": "load (cold cache)",
+   "group": "LOADCUT1",
+   "cfg": 390,
+   "runs": 3,
+   "ready_ms": 2954,
+   "fcp_ms": 568,
+   "load_ms": 2934,
+   "tti_proxy_ms": 5928,
+   "tbt_ms": 1771,
+   "long_tasks": 18,
+   "max_task_ms": 649,
+   "cpu_ms": 5523,
+   "script_ms": 2103,
+   "style_ms": 561,
+   "style_n": 159,
+   "layout_ms": 237,
+   "layout_n": 49,
+   "heap_mb": 22.3,
+   "dom_nodes": 539,
+   "transfer_kb": 4575.5,
+   "requests": 91,
+   "by_type_kb": {
+    "Stylesheet": 0.7,
+    "Document": 524,
+    "Font": 102.4,
+    "Image": 1459,
+    "Script": 2489.4
+   },
+   "top_files": [
+    {
+     "u": "/assets/js/app.198cc8eb93.js",
+     "kb": 1697.7
+    },
+    {
+     "u": "/assets/js/engine.c3014681de.js",
+     "kb": 791.7
+    },
+    {
+     "u": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+     "kb": 652.1
+    },
+    {
+     "u": "/index.html",
+     "kb": 524
+    },
+    {
+     "u": "/assets/cards/caustic-scorpion.png?v=5d8a6b84c1",
+     "kb": 31.9
+    },
+    {
+     "u": "/assets/cards/scraper-of-skies.webp?v=380999ff93",
+     "kb": 25.6
+    },
+    {
+     "u": "/assets/cards/bee-drone.webp?v=eeda1c7e02",
+     "kb": 24.8
+    },
+    {
+     "u": "/assets/maps/msn.png?v=75994be300",
+     "kb": 22
+    },
+    {
+     "u": "/assets/maps/msf.png?v=292655ea92",
+     "kb": 21.8
+    },
+    {
+     "u": "/assets/maps/mdd.png?v=bae518a778",
+     "kb": 21.3
+    }
+   ]
+  },
+  {
+   "name": "load (cold cache)",
+   "group": "LOADCUT1",
+   "cfg": 1366,
+   "runs": 3,
+   "ready_ms": 1126,
+   "fcp_ms": 144,
+   "load_ms": 1103,
+   "tti_proxy_ms": 3286,
+   "tbt_ms": 349,
+   "long_tasks": 6,
+   "max_task_ms": 164,
+   "cpu_ms": 1699,
+   "script_ms": 784,
+   "style_ms": 102,
+   "style_n": 98,
+   "layout_ms": 149,
+   "layout_n": 45,
+   "heap_mb": 25.7,
+   "dom_nodes": 539,
+   "transfer_kb": 4575.5,
+   "requests": 91,
+   "by_type_kb": {
+    "Stylesheet": 0.7,
+    "Document": 524,
+    "Font": 102.4,
+    "Image": 1459,
+    "Script": 2489.4
+   },
+   "top_files": [
+    {
+     "u": "/assets/js/app.198cc8eb93.js",
+     "kb": 1697.7
+    },
+    {
+     "u": "/assets/js/engine.c3014681de.js",
+     "kb": 791.7
+    },
+    {
+     "u": "/assets/emoji/fluent-atlas.webp?v=26db65c2a7",
+     "kb": 652.1
+    },
+    {
+     "u": "/index.html",
+     "kb": 524
+    },
+    {
+     "u": "/assets/cards/caustic-scorpion.png?v=5d8a6b84c1",
+     "kb": 31.9
+    },
+    {
+     "u": "/assets/cards/scraper-of-skies.webp?v=380999ff93",
+     "kb": 25.6
+    },
+    {
+     "u": "/assets/cards/bee-drone.webp?v=eeda1c7e02",
+     "kb": 24.8
+    },
+    {
+     "u": "/assets/maps/msn.png?v=75994be300",
+     "kb": 22
+    },
+    {
+     "u": "/assets/maps/msf.png?v=292655ea92",
+     "kb": 21.8
+    },
+    {
+     "u": "/assets/maps/mdd.png?v=bae518a778",
+     "kb": 21.3
+    }
+   ]
+  }
+ ]
+}

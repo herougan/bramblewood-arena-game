@@ -1,0 +1,1147 @@
+{
+ "shard": "screens-1366",
+ "date": "2026-12-15",
+ "seconds": 124,
+ "rows": [
+  {
+   "name": "home",
+   "group": "LAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 101,
+   "first_open_cpu_ms": 936,
+   "profile": {
+    "sampled_ms": 534,
+    "self": [
+     {
+      "name": "Qd index.html:12901",
+      "ms": 96
+     },
+     {
+      "name": "createPeriodicWave [native]",
+      "ms": 58
+     },
+     {
+      "name": "sha256 engine.js:10696",
+      "ms": 55
+     },
+     {
+      "name": "(anonymous) app.js:3118",
+      "ms": 41
+     },
+     {
+      "name": "stableStringify engine.js:10689",
+      "ms": 35
+     },
+     {
+      "name": "collectionStats app.js:47055",
+      "ms": 14
+     },
+     {
+      "name": "_initTween index.html:12901",
+      "ms": 13
+     },
+     {
+      "name": "(anonymous) app.js:4057",
+      "ms": 13
+     }
+    ],
+    "entry": [
+     {
+      "name": "checkGameVersion",
+      "ms": 118
+     },
+     {
+      "name": "updateRoot",
+      "ms": 108
+     },
+     {
+      "name": "switchTab",
+      "ms": 71
+     },
+     {
+      "name": "sched",
+      "ms": 64
+     },
+     {
+      "name": "maybeRemindSignIn",
+      "ms": 37
+     },
+     {
+      "name": "burst",
+      "ms": 28
+     }
+    ],
+    "callers": [
+     {
+      "name": "createPeriodicWave <- wave:5092",
+      "ms": 58
+     },
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 9
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 8
+     },
+     {
+      "name": "getBoundingClientRect <- alive:21699",
+      "ms": 3
+     },
+     {
+      "name": "querySelectorAll <- nav3Sync:45276",
+      "ms": 2
+     },
+     {
+      "name": "querySelector <- run:28141",
+      "ms": -1
+     }
+    ]
+   },
+   "wall_ms": 2528,
+   "cpu_ms": 423,
+   "script_ms": 57,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 44,
+   "style_ms": 39.4,
+   "style_n": 53,
+   "layout_ms": 6.7,
+   "layout_n": 9,
+   "paint_ms": 17.3,
+   "frames": 46,
+   "frame_p50": 50,
+   "frame_p95": 100,
+   "frames_over_50": 20,
+   "jank_ms": 1748,
+   "heap_mb": 29.6,
+   "dom_nodes": 972,
+   "tab": "home",
+   "landed": true
+  },
+  {
+   "name": "conquest map",
+   "group": "LAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 23,
+   "first_open_cpu_ms": 1051,
+   "profile": {
+    "sampled_ms": 304,
+    "self": [
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 106
+     },
+     {
+      "name": "render app.js:5129",
+      "ms": 41
+     },
+     {
+      "name": "createOscillator [native]",
+      "ms": 24
+     },
+     {
+      "name": "hall app.js:5125",
+      "ms": 16
+     },
+     {
+      "name": "(anonymous) app.js:5145",
+      "ms": 14
+     },
+     {
+      "name": "resume [native]",
+      "ms": 13
+     },
+     {
+      "name": "sched app.js:5142",
+      "ms": 9
+     },
+     {
+      "name": "(anonymous) app.js:21009",
+      "ms": 7
+     }
+    ],
+    "entry": [
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 142
+     },
+     {
+      "name": "sched",
+      "ms": 50
+     },
+     {
+      "name": "Music2.render.then.busy",
+      "ms": 36
+     },
+     {
+      "name": "run",
+      "ms": 28
+     },
+     {
+      "name": "switchTab",
+      "ms": 27
+     },
+     {
+      "name": "ambLoop",
+      "ms": 10
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 106
+     },
+     {
+      "name": "get scrollWidth <- ?",
+      "ms": 3
+     },
+     {
+      "name": "getBoundingClientRect <- mfxGeo:18423",
+      "ms": 2
+     },
+     {
+      "name": "get scrollWidth <- renderConquestSubTab:20978",
+      "ms": 2
+     },
+     {
+      "name": "querySelectorAll <- renderConquestSubTab:20978",
+      "ms": 1
+     },
+     {
+      "name": "getBoundingClientRect <- A.tick:20483",
+      "ms": 1
+     }
+    ]
+   },
+   "wall_ms": 3036,
+   "cpu_ms": 1150,
+   "script_ms": 78,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 34,
+   "style_ms": 87.6,
+   "style_n": 75,
+   "layout_ms": 3.6,
+   "layout_n": 12,
+   "paint_ms": 8.8,
+   "frames": 66,
+   "frame_p50": 50,
+   "frame_p95": 83.3,
+   "frames_over_50": 15,
+   "jank_ms": 1931,
+   "heap_mb": 19.3,
+   "dom_nodes": 981,
+   "tab": "play",
+   "landed": true
+  },
+  {
+   "name": "deck editor",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 9,
+   "first_open_cpu_ms": 570,
+   "profile": {
+    "sampled_ms": 111,
+    "self": [
+     {
+      "name": "get scrollWidth [native]",
+      "ms": 29
+     },
+     {
+      "name": "render app.js:5129",
+      "ms": 11
+     },
+     {
+      "name": "(anonymous) app.js:3118",
+      "ms": 9
+     },
+     {
+      "name": "createGain [native]",
+      "ms": 9
+     },
+     {
+      "name": "createOscillator [native]",
+      "ms": 6
+     },
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 5
+     },
+     {
+      "name": "A.tick engine.js:20483",
+      "ms": 5
+     },
+     {
+      "name": "(anonymous) app.js:5060",
+      "ms": 3
+     }
+    ],
+    "entry": [
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 34
+     },
+     {
+      "name": "switchTab",
+      "ms": 31
+     },
+     {
+      "name": "sched",
+      "ms": 24
+     },
+     {
+      "name": "Music2.render.then.busy",
+      "ms": 16
+     },
+     {
+      "name": "ambLoop",
+      "ms": 6
+     },
+     {
+      "name": "step",
+      "ms": 1
+     }
+    ],
+    "callers": [
+     {
+      "name": "get scrollWidth <- ?",
+      "ms": 29
+     },
+     {
+      "name": "createPeriodicWave <- wave:5092",
+      "ms": 3
+     },
+     {
+      "name": "getBoundingClientRect <- A.tick:20483",
+      "ms": 2
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": -1
+     }
+    ]
+   },
+   "wall_ms": 3036,
+   "cpu_ms": 694,
+   "script_ms": 85,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 41,
+   "style_ms": 65.5,
+   "style_n": 121,
+   "layout_ms": 3.5,
+   "layout_n": 8,
+   "paint_ms": 11.6,
+   "frames": 118,
+   "frame_p50": 16.7,
+   "frame_p95": 33.4,
+   "frames_over_50": 2,
+   "jank_ms": 1065,
+   "heap_mb": 24,
+   "dom_nodes": 1093,
+   "tab": "deck",
+   "landed": true
+  },
+  {
+   "name": "codex cards",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 155,
+   "first_open_cpu_ms": 916,
+   "profile": {
+    "sampled_ms": 352,
+    "self": [
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 133
+     },
+     {
+      "name": "albumLayout app.js:6794",
+      "ms": 33
+     },
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 28
+     },
+     {
+      "name": "(anonymous) app.js:6629",
+      "ms": 13
+     },
+     {
+      "name": "achievementContext app.js:9553",
+      "ms": 12
+     },
+     {
+      "name": "renderCodex app.js:6076",
+      "ms": 10
+     },
+     {
+      "name": "get scrollWidth [native]",
+      "ms": 9
+     },
+     {
+      "name": "parentNodes engine.js:515",
+      "ms": 7
+     }
+    ],
+    "entry": [
+     {
+      "name": "switchTab",
+      "ms": 171
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 140
+     },
+     {
+      "name": "collectionScoreBarHTML",
+      "ms": 19
+     },
+     {
+      "name": "ux1207TabFades",
+      "ms": 9
+     },
+     {
+      "name": "sched",
+      "ms": 9
+     },
+     {
+      "name": "ambLoop",
+      "ms": 2
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 133
+     },
+     {
+      "name": "getBoundingClientRect <- measureAR:6848",
+      "ms": 28
+     },
+     {
+      "name": "get scrollWidth <- ux1207TabFades:45203",
+      "ms": 9
+     },
+     {
+      "name": "querySelectorAll <- res4TrailRefreshBadges:47287",
+      "ms": 2
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 1
+     },
+     {
+      "name": "querySelectorAll <- run:2931",
+      "ms": 1
+     }
+    ]
+   },
+   "wall_ms": 3059,
+   "cpu_ms": 735,
+   "script_ms": 64,
+   "tbt_ms": 28,
+   "long_tasks": 2,
+   "max_task_ms": 69,
+   "style_ms": 49.6,
+   "style_n": 83,
+   "layout_ms": 19,
+   "layout_n": 58,
+   "paint_ms": 22.6,
+   "frames": 76,
+   "frame_p50": 33.3,
+   "frame_p95": 83.3,
+   "frames_over_50": 10,
+   "jank_ms": 1781,
+   "heap_mb": 22.5,
+   "dom_nodes": 1848,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "name": "codex skills",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 131,
+   "first_open_cpu_ms": 671,
+   "profile": {
+    "sampled_ms": 194,
+    "self": [
+     {
+      "name": "(anonymous) app.js:1963",
+      "ms": 52
+     },
+     {
+      "name": "(anonymous) app.js:7993",
+      "ms": 20
+     },
+     {
+      "name": "bookLayout app.js:7884",
+      "ms": 9
+     },
+     {
+      "name": "(anonymous) app.js:1953",
+      "ms": 8
+     },
+     {
+      "name": "(anonymous) app.js:1968",
+      "ms": 8
+     },
+     {
+      "name": "effectsAtLevel app.js:10963",
+      "ms": 8
+     },
+     {
+      "name": "skillBookEntriesNow app.js:7835",
+      "ms": 8
+     },
+     {
+      "name": "bookBuild app.js:7973",
+      "ms": 8
+     }
+    ],
+    "entry": [
+     {
+      "name": "switchTab",
+      "ms": 169
+     },
+     {
+      "name": "sched",
+      "ms": 9
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 6
+     },
+     {
+      "name": "ambLoop",
+      "ms": 6
+     },
+     {
+      "name": "collectionScoreBarHTML",
+      "ms": 2
+     },
+     {
+      "name": "relevant",
+      "ms": 1
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 4
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 3
+     },
+     {
+      "name": "querySelector <- relevant:32249",
+      "ms": 1
+     },
+     {
+      "name": "querySelector <- ok:2930",
+      "ms": 1
+     },
+     {
+      "name": "querySelectorAll <- ?",
+      "ms": -1
+     }
+    ]
+   },
+   "wall_ms": 3035,
+   "cpu_ms": 952,
+   "script_ms": 85,
+   "tbt_ms": 0,
+   "long_tasks": 0,
+   "max_task_ms": 40,
+   "style_ms": 57.7,
+   "style_n": 134,
+   "layout_ms": 6.9,
+   "layout_n": 11,
+   "paint_ms": 9.1,
+   "frames": 127,
+   "frame_p50": 16.7,
+   "frame_p95": 33.4,
+   "frames_over_50": 3,
+   "jank_ms": 916,
+   "heap_mb": 25.3,
+   "dom_nodes": 1211,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "name": "shop",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 478,
+   "first_open_cpu_ms": 1210,
+   "profile": {
+    "sampled_ms": 431,
+    "self": [
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 40
+     },
+     {
+      "name": "(anonymous) app.js:45892",
+      "ms": 38
+     },
+     {
+      "name": "renderShop app.js:45369",
+      "ms": 34
+     },
+     {
+      "name": "rw3IsReward app.js:3328",
+      "ms": 32
+     },
+     {
+      "name": "shelfRows app.js:45003",
+      "ms": 27
+     },
+     {
+      "name": "basicPackTierOf app.js:3332",
+      "ms": 26
+     },
+     {
+      "name": "cardSourceOf app.js:3249",
+      "ms": 25
+     },
+     {
+      "name": "(anonymous) app.js:3118",
+      "ms": 25
+     }
+    ],
+    "entry": [
+     {
+      "name": "switchTab",
+      "ms": 311
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 48
+     },
+     {
+      "name": "ambLoop",
+      "ms": 26
+     },
+     {
+      "name": "ux1207TabFades",
+      "ms": 19
+     },
+     {
+      "name": "mfxGeo",
+      "ms": 17
+     },
+     {
+      "name": "sched",
+      "ms": 5
+     }
+    ],
+    "callers": [
+     {
+      "name": "getBoundingClientRect <- A.tick:20483",
+      "ms": 23
+     },
+     {
+      "name": "get scrollWidth <- ux1207TabFades:45203",
+      "ms": 18
+     },
+     {
+      "name": "getBoundingClientRect <- mfxGeo:18423",
+      "ms": 17
+     },
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 11
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 3
+     },
+     {
+      "name": "querySelectorAll <- refreshEnergyButtons:10874",
+      "ms": 2
+     }
+    ]
+   },
+   "wall_ms": 3610,
+   "cpu_ms": 1857,
+   "script_ms": 106,
+   "tbt_ms": 723,
+   "long_tasks": 4,
+   "max_task_ms": 595,
+   "style_ms": 212.2,
+   "style_n": 40,
+   "layout_ms": 22.7,
+   "layout_n": 9,
+   "paint_ms": 77.8,
+   "frames": 32,
+   "frame_p50": 49.9,
+   "frame_p95": 733.2,
+   "frames_over_50": 8,
+   "jank_ms": 3065,
+   "heap_mb": 30.3,
+   "dom_nodes": 1709,
+   "tab": "shop",
+   "landed": true
+  },
+  {
+   "name": "shop: pack opening",
+   "group": "LAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 248,
+   "first_open_cpu_ms": 1778,
+   "profile": {
+    "sampled_ms": 359,
+    "self": [
+     {
+      "name": "focus [native]",
+      "ms": 118
+     },
+     {
+      "name": "(anonymous) app.js:3118",
+      "ms": 56
+     },
+     {
+      "name": "cardBaseLevel app.js:10951",
+      "ms": 32
+     },
+     {
+      "name": "setTimeout [native]",
+      "ms": 24
+     },
+     {
+      "name": "packCardPool app.js:45887",
+      "ms": 17
+     },
+     {
+      "name": "(anonymous) app.js:5145",
+      "ms": 13
+     },
+     {
+      "name": "(anonymous) app.js:45892",
+      "ms": 12
+     },
+     {
+      "name": "labelRoot engine.js:32181",
+      "ms": 12
+     }
+    ],
+    "entry": [
+     {
+      "name": "openPackAnimation",
+      "ms": 214
+     },
+     {
+      "name": "getCardDefs",
+      "ms": 72
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 35
+     },
+     {
+      "name": "scan",
+      "ms": 12
+     },
+     {
+      "name": "mfxGeo",
+      "ms": 7
+     },
+     {
+      "name": "relevant",
+      "ms": 5
+     }
+    ],
+    "callers": [
+     {
+      "name": "focus <- showPack:95",
+      "ms": 118
+     },
+     {
+      "name": "getBoundingClientRect <- mfxGeo:18423",
+      "ms": 7
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 1
+     },
+     {
+      "name": "querySelectorAll <- ux1207TabFades:45203",
+      "ms": 1
+     }
+    ]
+   },
+   "wall_ms": 5396,
+   "cpu_ms": 1998,
+   "script_ms": 161,
+   "tbt_ms": 468,
+   "long_tasks": 6,
+   "max_task_ms": 406,
+   "style_ms": 298.6,
+   "style_n": 73,
+   "layout_ms": 67,
+   "layout_n": 27,
+   "paint_ms": 86.9,
+   "frames": 41,
+   "frame_p50": 100,
+   "frame_p95": 200,
+   "frames_over_50": 39,
+   "jank_ms": 4715,
+   "heap_mb": 25.9,
+   "dom_nodes": 1735,
+   "tab": "shop",
+   "landed": true
+  },
+  {
+   "name": "forge",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 792,
+   "first_open_cpu_ms": 1337,
+   "profile": {
+    "sampled_ms": 544,
+    "self": [
+     {
+      "name": "getClientRects [native]",
+      "ms": 84
+     },
+     {
+      "name": "(anonymous) app.js:3118",
+      "ms": 58
+     },
+     {
+      "name": "setTimeout [native]",
+      "ms": 40
+     },
+     {
+      "name": "requestAnimationFrame [native]",
+      "ms": 29
+     },
+     {
+      "name": "getBoundingClientRect [native]",
+      "ms": 29
+     },
+     {
+      "name": "mainConquestMaps app.js:3468",
+      "ms": 28
+     },
+     {
+      "name": "renderForge app.js:42669",
+      "ms": 28
+     },
+     {
+      "name": "(anonymous) app.js:7722",
+      "ms": 27
+     }
+    ],
+    "entry": [
+     {
+      "name": "switchTab",
+      "ms": 335
+     },
+     {
+      "name": "scan",
+      "ms": 84
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 39
+     },
+     {
+      "name": "mfxGeo",
+      "ms": 23
+     },
+     {
+      "name": "sched",
+      "ms": 19
+     },
+     {
+      "name": "dressForgePlace",
+      "ms": 11
+     }
+    ],
+    "callers": [
+     {
+      "name": "getClientRects <- visible:32155",
+      "ms": 84
+     },
+     {
+      "name": "getBoundingClientRect <- mfxGeo:18423",
+      "ms": 29
+     },
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 13
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 1
+     },
+     {
+      "name": "querySelectorAll <- ?",
+      "ms": 1
+     },
+     {
+      "name": "querySelector <- run:28141",
+      "ms": 1
+     }
+    ]
+   },
+   "wall_ms": 3172,
+   "cpu_ms": 1033,
+   "script_ms": 84,
+   "tbt_ms": 405,
+   "long_tasks": 4,
+   "max_task_ms": 276,
+   "style_ms": 209.8,
+   "style_n": 23,
+   "layout_ms": 142.4,
+   "layout_n": 52,
+   "paint_ms": 131.5,
+   "frames": 16,
+   "frame_p50": 133.3,
+   "frame_p95": 900,
+   "frames_over_50": 14,
+   "jank_ms": 2983,
+   "heap_mb": 27.2,
+   "dom_nodes": 1981,
+   "tab": "codex",
+   "landed": true
+  },
+  {
+   "name": "nest",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 267,
+   "first_open_cpu_ms": 1488,
+   "profile": {
+    "sampled_ms": 554,
+    "self": [
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 279
+     },
+     {
+      "name": "buildCardDefs app.js:3101",
+      "ms": 67
+     },
+     {
+      "name": "get scrollWidth [native]",
+      "ms": 53
+     },
+     {
+      "name": "querySelectorAll [native]",
+      "ms": 22
+     },
+     {
+      "name": "nav3Coins app.js:45238",
+      "ms": 20
+     },
+     {
+      "name": "resume [native]",
+      "ms": 18
+     },
+     {
+      "name": "getClientRects [native]",
+      "ms": 12
+     },
+     {
+      "name": "setTimeout [native]",
+      "ms": 12
+     }
+    ],
+    "entry": [
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 361
+     },
+     {
+      "name": "switchTab",
+      "ms": 111
+     },
+     {
+      "name": "ux1207TabFades",
+      "ms": 23
+     },
+     {
+      "name": "refreshEnergyHud",
+      "ms": 18
+     },
+     {
+      "name": "scan",
+      "ms": 12
+     },
+     {
+      "name": "step",
+      "ms": 12
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 279
+     },
+     {
+      "name": "get scrollWidth <- ?",
+      "ms": 52
+     },
+     {
+      "name": "querySelectorAll <- ux1207TabFades:45203",
+      "ms": 22
+     },
+     {
+      "name": "getClientRects <- visible:32155",
+      "ms": 12
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 3
+     },
+     {
+      "name": "get scrollWidth <- ux1207TabFades:45203",
+      "ms": 1
+     }
+    ]
+   },
+   "wall_ms": 3111,
+   "cpu_ms": 940,
+   "script_ms": 82,
+   "tbt_ms": 161,
+   "long_tasks": 2,
+   "max_task_ms": 136,
+   "style_ms": 73.8,
+   "style_n": 35,
+   "layout_ms": 16.6,
+   "layout_n": 8,
+   "paint_ms": 75,
+   "frames": 29,
+   "frame_p50": 66.7,
+   "frame_p95": 616.6,
+   "frames_over_50": 18,
+   "jank_ms": 2649,
+   "heap_mb": 27.2,
+   "dom_nodes": 2059,
+   "tab": "nest",
+   "landed": true
+  },
+  {
+   "name": "profile",
+   "group": "CODEXLAG1",
+   "cfg": 1366,
+   "first_open_tbt_ms": 1067,
+   "first_open_cpu_ms": 2352,
+   "profile": {
+    "sampled_ms": 916,
+    "self": [
+     {
+      "name": "(garbage collector) [native]",
+      "ms": 154
+     },
+     {
+      "name": "render app.js:5129",
+      "ms": 106
+     },
+     {
+      "name": "(anonymous) app.js:5145",
+      "ms": 75
+     },
+     {
+      "name": "cos2StripHTML app.js:35315",
+      "ms": 75
+     },
+     {
+      "name": "(anonymous) app.js:5060",
+      "ms": 49
+     },
+     {
+      "name": "renderProfile app.js:47583",
+      "ms": 47
+     },
+     {
+      "name": "get scrollWidth [native]",
+      "ms": 39
+     },
+     {
+      "name": "(anonymous) app.js:9560",
+      "ms": 34
+     }
+    ],
+    "entry": [
+     {
+      "name": "switchTab",
+      "ms": 372
+     },
+     {
+      "name": "(native / GSAP / anonymous only)",
+      "ms": 229
+     },
+     {
+      "name": "Music2.render.then.busy",
+      "ms": 181
+     },
+     {
+      "name": "sched",
+      "ms": 41
+     },
+     {
+      "name": "ux1207TabFades",
+      "ms": 33
+     },
+     {
+      "name": "ambLoop",
+      "ms": 15
+     }
+    ],
+    "callers": [
+     {
+      "name": "(garbage collector) <- ?",
+      "ms": 154
+     },
+     {
+      "name": "get scrollWidth <- ux1207TabFades:45203",
+      "ms": 33
+     },
+     {
+      "name": "getBoundingClientRect <- mfxGeo:18423",
+      "ms": 14
+     },
+     {
+      "name": "querySelectorAll <- findOpen:32163",
+      "ms": 12
+     },
+     {
+      "name": "querySelector <- mapCovered:5952",
+      "ms": 11
+     },
+     {
+      "name": "get scrollWidth <- f:20628",
+      "ms": 6
+     }
+    ]
+   },
+   "wall_ms": 3210,
+   "cpu_ms": 1078,
+   "script_ms": 138,
+   "tbt_ms": 311,
+   "long_tasks": 4,
+   "max_task_ms": 197,
+   "style_ms": 87.7,
+   "style_n": 29,
+   "layout_ms": 59.3,
+   "layout_n": 22,
+   "paint_ms": 197.3,
+   "frames": 21,
+   "frame_p50": 116.7,
+   "frame_p95": 383.3,
+   "frames_over_50": 20,
+   "jank_ms": 3083,
+   "heap_mb": 27.7,
+   "dom_nodes": 2444,
+   "tab": "profile",
+   "landed": true
+  }
+ ]
+}
