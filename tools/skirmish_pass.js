@@ -624,7 +624,10 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     const f = fs.readdirSync(OUTDIR).filter(n=> new RegExp(`^bench-contrib-map\\d+-${mapId}-.*${CTAG}\\.json$`).test(n)).sort().pop();
     if(f){ m = {}; JSON.parse(fs.readFileSync(path.join(OUTDIR, f), 'utf8')).cards.forEach(c=>{ m[c.id] = c.perCopy; }); } return (contribOf[mapId] = m); };
   const rowOfBefore = f=> before.find(r=> r.map === f.map && r.key === f.key);
-  const todo = all.filter(f=>{ const b = rowOfBefore(f); if(!b || f.endless) return false; const bd = bandOf(f, b.win); return bd.curve && b.win - bd.target < -GAP; })
+  // 2026-12-15 (BALROAD6): --easy, the other way: fights more than --gap points too easy get a stronger deck from their own list (the strongest
+  // legal deck first, then a bisection between the current deck and it); every trial deck also adds no break of skir1's deck rules (SK1)
+  const EASY = argv.includes('--easy');
+  const todo = all.filter(f=>{ const b = rowOfBefore(f); if(!b || f.endless) return false; const bd = bandOf(f, b.win); return bd.curve && (EASY ? b.win - bd.target > GAP : b.win - bd.target < -GAP); })
     .filter((f, i)=> i % NSH === SHARD && !done.has(f.map + ':' + f.key));
   console.log('fights more than', GAP, 'points too hard:', todo.length);
   const capCopies = id=> G.maxCopiesForRarity(defs[id].rarity);
@@ -650,6 +653,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
       const nuTot = x=> Object.keys(x).filter(nonUnique).reduce((t, id)=> t + x[id], 0);
       // K14's leaders are the deck's own (an Auto leader moves with the deck, and a leader is exempt), so each deck is checked as its own node
       const viol = x=> K14.violations(Object.assign({}, f, {n: Object.assign({}, f.n, {deck: x})}), x);
+      if(!SK1().ok(f.map, f.key, d, deck0)) return false;
       return !k14 || k14Exempt || (viol(d).length <= viol(deck0).length && nuTot(d) <= Math.max(6, nuTot(deck0))); };
     const pred = d=> Object.entries(d).reduce((t, [id, k])=> t + k * str(id), 0);
     const rng = E.mulberry32(H32(f.map + ':' + f.key));
@@ -670,8 +674,8 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     const trail = [], start = T(deck0, 'start'); trail.push({what: 'start', win: start.win, p: Math.round(pred(deck0) * 1000) / 1000});
     let best = {d: deck0, r: start};
     const keepBest = (d, r)=>{ trail.push({what: r.what, win: r.win, p: Math.round(pred(d) * 1000) / 1000, deck: d}); if(off(r.win) < off(best.r.win)) best = {d, r}; };
-    const cands = pickSet(true).filter(c=> c.p < pred(deck0) + 1e-9 || start.win > want);
-    let k14Blocks = null, weakest = null;
+    const cands = pickSet(true).filter(c=> start.win > want ? c.p > pred(deck0) - 1e-9 : c.p < pred(deck0) + 1e-9);
+    let k14Blocks = null, weakest = null, strongest = null;
     if(!cands.length && !good(start.win)){ // no deck of the list fills the fight under K14 (a side map's list is mostly not map-unique): what would it reach without K14?
       const free = pickSet(false); if(free.length){ const r = T(free[0].d, 'weakest without K14 (no K14-legal deck)'); trail.push({what: r.what, win: r.win, p: Math.round(free[0].p * 1000) / 1000, deck: free[0].d});
         k14Blocks = {win: r.win, reaches: r.win >= lo, deck: free[0].d, noLegalDeck: true}; } }
@@ -685,6 +689,10 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
         } else { z = cands.length - 1; a = 0; let it = 0;
           while(z - a > 1 && it++ < 6 && !good(best.r.win)){ const mid = Math.floor((a + z) / 2), r = T(cands[mid].d, 'bisect ' + mid + '/' + cands.length); keepBest(cands[mid].d, r);
             if(r.win > want) a = mid; else z = mid; } }
+      } else { // too easy (BALROAD6): the strongest legal deck first, then bisect between the current deck (-1) and it
+        strongest = T(cands[z].d, 'strongest legal'); keepBest(cands[z].d, strongest); a = -1; let it = 0;
+        if(strongest.win < want + AIM) while(z - a > 1 && it++ < 6 && !good(best.r.win)){ const mid = Math.floor((a + z) / 2), r = T(cands[mid].d, 'bisect ' + mid + '/' + cands.length); keepBest(cands[mid].d, r);
+          if(r.win > want) a = mid; else z = mid; }
       }
       // one-card steps around the best deck: its strongest movable card for a weaker list card (too hard) or the reverse (too easy)
       for(let step = 0; step < 3 && !good(best.r.win); step++){
@@ -699,9 +707,9 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
     }
     const changed = best.d !== deck0 && off(best.r.win) <= off(start.win) - 2;
     const row = Object.assign(rowOf(f, {}), {before: b.win, target: want, lo, hi, role: band.role, ms: Date.now() - t0, tool: 'weak', start: start.win, contrib: cmap ? CTAG : 'strengthOf',
-      pool: pool.length, candidates: cands.length, kept, deck: changed ? best.d : null, after: changed ? best.r : start, good: good(best.r.win), weakest: weakest && weakest.win, k14Blocks, trail});
+      pool: pool.length, candidates: cands.length, kept, deck: changed ? best.d : null, after: changed ? best.r : start, good: good(best.r.win), weakest: weakest && weakest.win, strongest: strongest && strongest.win, k14Blocks, trail});
     fs.appendFileSync(OUT, JSON.stringify(row) + '\n');
-    console.log(f.code, 'before', b.win, 'tune start', start.win, '-> target', Math.round(want), ':', row.after.win, row.good ? 'green' : 'OFF', 'weakest', weakest && weakest.win, k14Blocks ? 'K14-free ' + k14Blocks.win : '', Math.round((Date.now() - t0) / 1000) + 's');
+    console.log(f.code, 'before', b.win, 'tune start', start.win, '-> target', Math.round(want), ':', row.after.win, row.good ? 'green' : 'OFF', 'weakest', weakest && weakest.win, 'strongest', strongest && strongest.win, k14Blocks ? 'K14-free ' + k14Blocks.win : '', Math.round((Date.now() - t0) / 1000) + 's');
   }
 } else if(CMD === 'snapshot'){
   // node tools/skirmish_pass.js snapshot --out=road-curve-nodes-after (2026-10-19, R2): every fight's CPU deck, overrides and bramble as

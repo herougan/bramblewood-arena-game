@@ -20,3 +20,15 @@ SKSPREAD2's one-new-skill-in-the-first-fight rule. Leave BALROAD5-3's four (3-A-
   6-5 (9/15), 6-2 (7/15, HPCUT1), 1-2 (6/15), 1-5 (6/12), 1-1 (5/15). Restoring is the owner's 11-04 direction (an exception undone).
 - 22:22 curve round 1 (100 games, seeds 7300; --strict --shieldx=2 --hpfloor=1 --hpup; keep leaders / first / size, pool, distinct) on
   the 26 main fights out but BALROAD5-3's: fixes docs/balance/balroad6-fixes1.jsonl, log /home/claude/work/balroad6/curve1.log.
+- 22:35 round 1 done (18 min). Verified at 200 games on seeds 9100 (tag balroad6-v1): kept 5 (balroad6-fixes1-kept.jsonl, 2+ closer):
+  6-4 Snapping Reeds 94.5 -> 88 (Health back 6 -> 15), 6-5 Gator Slide 88.5 -> 82.5 (2 swaps + Health 9 -> 15), 10-4 Thornvine Arch
+  88.5 -> 85.5 (Shield 17), 13-2 Monitor Roots 93.5 -> 87 IN (Shield 23), 1-5 Thistle Baron 55.5 -> 52 (3 swaps). Dropped (under 2 points):
+  1-2, 2-2, 6-1, 10-2, 9-6, 11-2 (93 -> 91.5, in band but 1.5 points). Seeds 7300 at 100 games read ~4 points harder than 9100 on the
+  picks (winner's curse of the move search). Health on Maps 0-1 moves nothing (your bramble = the enemy's Health + Shield there);
+  Shield 6-12 on Map 6 moves 0-2 points. Map 6 is easy since BALROAD5's Pond Skater refresh.
+- 22:45 fresh seeds 5100 (200 games, balroad6-s5100) on the 25 still out: in band there 5-5 58.5, 9-6 67, 10-4 79.5, 16-7 38, 17-8 35.5,
+  19-5 58 (9100 noise-out: not chased). Out on both: too easy 1-1, 1-2, 2-2, 2-4, 2-5, 6-1..6-5, 10-2, 10-7, 11-1, 11-2, 11-4, 1-5;
+  too hard 4-1, 9-5, 20-8.
+- 22:47 round 2: skirmish_pass weak gained --easy (a stronger deck from the fight's own list: the strongest legal deck, then a bisection)
+  and checks skir1's deck rules (SK1) on every trial deck (BALROAD5's 3-A-4 weak deck broke skir1). weak --easy --gap=5 on the 17 too-easy
+  fights, weak --gap=10 on 6 too-hard (200 games, seeds 5100): balroad6-strong2 / balroad6-weak2.jsonl, log work/balroad6/weak2.log.
