@@ -17390,8 +17390,8 @@ function ownsShiny(id){ return (myCardCopies[id]||[]).some(c=> c && c.shiny); }
 // myCardLevels[id] is the best copy's level. Forge credit stays on the card (FG's myForgeCredit[id], spent on whichever copy is
 // tempered), so no credit has to be split between copies. The move, version 3 (once per save), loses no level:
 //   - a version-2 save (one level for every copy): every copy keeps that level (the shared level becomes each copy's level, so no
-//     deck gets weaker); the best copy counts as paid for, the others' levels are marked inherited (free, as NF's move did), so
-//     melting several copies can never refund the same levels twice;
+//     deck gets weaker); the others' levels are marked inherited (free, as NF's move did); 2026-12-15 (package FREELV1, owner
+//     19:17): those levels count as each copy's own (enhanced, refunded by its melt);
 //   - a version-1 save (NF per-copy levels): its levels stand as they are; per-copy credit is added onto the card (FG's step);
 //   - an older save (one level per card): every copy at that level, the others inherited, as above.
 const COPY_MODEL_KEY = 'bramblewood_card_copy_model_v', COPY_MODEL_VERSION = 3, COPY_MODEL_NOTE_KEY = 'bramblewood_card_copy_model_note_v3';
@@ -17408,8 +17408,8 @@ function isUnlimitedCard(id){ return false; }
 // A copy's level: never below the card's starting level, except a hatchling copy (Level 0); 11 at most (a limit break).
 function copyLevel(id, c){ if(!c) return 0; const b = copyBaseLevelOf(id); let L = Number.isFinite(c.level) ? c.level : b; if(L < b && !c.hatch) L = b; return Math.max(0, Math.min(LIMIT_BREAK_LEVEL, Math.round(L))); }
 function copyFoilRank(c){ let r = 0; try{ r = c && c.foil ? copyRefineRank(c) : 0; }catch(e){ r = c && c.foil ? 1 : 0; } return r + (c && c.shiny ? 0.5 : 0); }
-// Levels the player paid for on this copy (inherited ones don't count). (NF; back in RW3)
-function copyPaidLevels(id, c){ return Math.max(0, copyLevel(id, c) - Math.max(copyBaseLevelOf(id), (c && c.free) | 0)); }
+// A copy's levels above its card's starting level. 2026-12-15 (package FREELV1, owner 19:17): levels inherited at the 10-18 switch (c.free) count as the copy's own.
+function copyPaidLevels(id, c){ return Math.max(0, copyLevel(id, c) - copyBaseLevelOf(id)); }
 function copyIsPlain(c){ return !(c && (c.foil || c.shiny || c.skin)) && !(c && c.uid && typeof socketGemByUid === 'function' && socketGemByUid(c.uid)); } // 2026-10-24 (package H1): a socketed copy is never a spare
 // Strongest first: the highest level, then the finest foil treatment, then the oldest copy (owner, package NF item 4: "Fuse all
 // extras should go into the highest level card first, then if draw, into the highest foil treatment."). [0] is the card's best copy:
@@ -17464,7 +17464,7 @@ function ensureCopyModel(){
     let dust = 0, gold = 0; a.forEach(c=>{ const cr = copyCreditOf(c); dust += cr.dust; gold += cr.gold; delete c.cr; });
     if(dust || gold){ const o = credit[id] || {}; credit[id] = {dust: (o.dust | 0) + dust, gold: (o.gold | 0) + gold}; }
     if(v === 1){ a.forEach(c=>{ if(!c.uid) c.uid = newCopyUid(); if(!Number.isFinite(c.level)) c.level = b; }); return; } // NF levels stand
-    // v2 (one level for every copy) or older (one level per card): every copy keeps the card's level; only the best one counts as paid
+    // v2 (one level for every copy) or older (one level per card): every copy keeps the card's level; the others are marked inherited (free; FREELV1: still their own)
     let L = getCardLevel(id);
     if(v === 2){ const lv = a.filter(c=> Number.isFinite(c.level)).map(c=> copyLevel(id, c)); if(lv.length) L = Math.max(Math.max(...lv), Number(myCardLevels[id]) || 0); }
     L = Math.max(0, Math.min(LIMIT_BREAK_LEVEL, L));
@@ -17565,8 +17565,8 @@ function ownedDeckForMatch(counts, engineDefs){
   return out;
 }
 // The spare copies of a card, weakest first (the lowest level, then the newest): plain copies (no foil, Shiny or skin) that are
-// neither its best copy nor `target` (the copy being fed), have no levels paid for on them and weren't made for a deck (m).
-// 2026-10-23 (package RW3): per-copy levels again, so a copy with levels paid for on it is not a spare (NF; FG had dropped the check).
+// neither its best copy nor `target` (the copy being fed), are at or below the card's starting level and weren't made for a deck (m).
+// 2026-12-15 (package FREELV1, owner 17:59): a copy above its starting level is enhanced, inherited levels included, and never a spare.
 function copySpareIdx(id, target){
   const a = myCardCopies[id] || []; if(a.length < 2) return [];
   const best = bestCopyIdx(id); if(target == null || target < 0) target = best;
@@ -17598,8 +17598,9 @@ function cloudApplyCopyLevels(rows, base){
     if(!list){ const lvl = lv(r.level); if(n0 && lvl > topCopyLevel(id)){ const c = a[bestCopyIdx(id)]; c.level = lvl; if(lvl > 0) delete c.hatch; changed++; syncBestLevel(id); } return; }
     const S = new Map(); list.forEach(e=>{ if(e && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) && !S.has(e.u)) S.set(e.u, e); });
     const ours = !list.length || !!(list[0] && list[0].v === 1), add = []; // older builds send null for none and never mark
-    a.forEach(c=>{ const e = S.get(c.uid); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && c.uid in bm ? lv(bm[c.uid]) : null;
-      const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); looks(c, e); });
+    // 2026-12-15 (package FREELV1): a copy a first sync lifted (c.pair) follows that cloud copy's level, so a melt of it elsewhere lowers this one (one refund)
+    a.forEach(c=>{ const u = S.has(c.uid) ? c.uid : c.pair, e = S.get(u); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && u in bm ? lv(bm[u]) : null;
+      const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); if(u === c.uid) looks(c, e); });
     const mine = copyOrder(id).map(i=> a[i]).filter(c=> !S.has(c.uid)), theirs = Array.from(S.values()).filter(e=> !a.some(c=> c.uid === e.u));
     if(bm){
       if(ours && !otherTab && S.size < 200) mine.forEach(c=>{ if(c.uid in bm && !(typeof socketGemByUid === 'function' && socketGemByUid(c.uid))){ a.splice(a.indexOf(c), 1); changed++; } });
@@ -17609,7 +17610,7 @@ function cloudApplyCopyLevels(rows, base){
       theirs.sort((x, y)=> lv(y.l) - lv(x.l)).forEach(e=>{ const l = lv(e.l), k = spare.findIndex(c=> copyLevel(id, c) <= l);
         if(k >= 0){ const c = spare.splice(k, 1)[0]; c.uid = e.u; take(id, c, e); looks(c, e); return; }
         const c = rest.shift() || spare.shift(); if(!c){ add.push(e); return; }
-        if(l > copyLevel(id, c)){ c.level = l; if(l > 0) delete c.hatch; c.free = Math.max(c.free | 0, l); changed++; } });
+        if(l > copyLevel(id, c)){ c.level = l; if(l > 0) delete c.hatch; c.free = Math.max(c.free | 0, l); c.pair = e.u; changed++; } });
     }
     add.forEach(e=>{ const c = {foil: false, uid: e.u}; take(id, c, e); looks(c, e); a.push(c); });
     if(add.length && !n0) myCardCopies[id] = a;
@@ -17671,7 +17672,7 @@ function disenchantableCopies(id, keepUid){
   const extra = copiesBeyondCap(copies.length, maxCopiesForRarity(d.rarity)); if(!extra) return [];
   // keep one copy (the best one: a shiny or foil first), melt the other plain ones
   // 2026-10-18 (package NF): every copy has its own level now. The copy kept is your best one (copyOrder: the highest level, then
-  // the finest foil), or the copy being melted down; a copy with levels you paid for on it is never melted away as a spare.
+  // the finest foil), or the copy being melted down; a copy above its starting level is never melted away as a spare (copySpareIdx).
   if(!copyModelOn()){ const keepIdx = Math.max(0, copies.findIndex(c=> c && (c.shiny || c.foil))); return copies.map((c, i)=> i).filter(i=> i !== keepIdx && !(copies[i].shiny || copies[i].foil || copies[i].skin)).slice(0, extra); }
   copyModelSync(id);
   return copySpareIdx(id, keepUid ? copyIndexByUid(id, keepUid) : -1).slice(0, extra); // weakest first
@@ -17685,18 +17686,17 @@ function disenchantSummary(){
 // card, at 3% discount, is given back"): its spare copies melt (treatments counted) and its levels come off, returning
 // 97% of the Dust and Maple Leaves put into them (and any banked duplicate credit). You keep one copy, the best, at its
 // starting level, so ownership (and cloud-synced unlocks) never change.
-// 2026-10-18 (package NF): melting works on one copy (the Forge's picked copy, your best by default): its paid levels come off
-// (97% back; levels it only inherited from the old shared level give nothing) with its own credit, and the plain spares melt with it.
+// 2026-10-18 (package NF): melting works on one copy (the Forge's picked copy, your best by default): its levels come off (97% back)
+// with the card's credit, and the plain spares melt with it.
 function meltCardValue(id, uid){
   const d = getCardDefs()[id]; if(!d || !canDisenchantCard(d) || myCardPrestige[id]) return null;
   const copies = myCardCopies[id] || []; if(!copies.length) return null;
   const base = cardBaseLevel(forgeBaseDef(id));
   if(!copyModelOn()) return null;
   copyModelSync(id);
-  // 2026-10-23 (package RW3): one copy melts again (NF): its paid levels come off (levels it only inherited give nothing back), with
-  // the card's credit (FG keeps credit on the card), and its extras melt with it
-  const c = copyByUid(id, uid), L = copyLevel(id, c), from = Math.max(base, (c && c.free) | 0), cr = forgeCreditOf(id), spare = disenchantableCopies(id, c && c.uid);
-  const all = forgeSpentOn(id, L), inh = forgeSpentOn(id, from), spent = {dust: Math.max(0, all.dust - inh.dust), gold: Math.max(0, all.gold - inh.gold)};
+  // 2026-12-15 (package FREELV1, owner 19:17): every level above the starting one refunds, inherited (c.free) or paid
+  const c = copyByUid(id, uid), L = copyLevel(id, c), cr = forgeCreditOf(id), spare = disenchantableCopies(id, c && c.uid);
+  const all = forgeSpentOn(id, L), inh = forgeSpentOn(id, base), spent = {dust: Math.max(0, all.dust - inh.dust), gold: Math.max(0, all.gold - inh.gold)};
   const copiesDust = spare.reduce((t, i)=> t + disenchantValue(d, copies[i]), 0);
   const v = {dust: copiesDust + Math.round((spent.dust + cr.dust) * 0.97), gold: Math.round((spent.gold + cr.gold) * 0.97), copies: spare.length, level: L, base, uid: c && c.uid};
   return (v.dust || v.gold) ? v : null;
@@ -18214,7 +18214,7 @@ function fuseCastleDuplicates(id){
 }
 function castleNetCost(L, id){ const c = castleLevelUpCost(L, id), cr = castleCreditOf(id), b = c.blossoms || 0, cb = cr.blossoms || 0; // 2026-10-30 (ECON1): + Blossoms
   return Object.assign({}, c, {blossoms: Math.max(0, b - cb), dust: Math.max(0, c.dust - (cr.dust||0)), gold: Math.max(0, c.gold - (cr.gold||0)), credit:{blossoms: Math.min(cb, b), dust: Math.min(cr.dust||0, c.dust), gold: Math.min(cr.gold||0, c.gold)}}); }
-// 2026-10-18 (package NF): the spares are copySpareIdx's (plain, no levels paid for on them, never the best copy), and they all go
+// 2026-10-18 (package NF): the spares are copySpareIdx's (plain, at their starting level, never the best copy), and they all go
 // into the card's best copy (fuseAllCountFor / feedDuplicate).
 function spareDuplicatesTotal(){ if(!copyModelOn()) return 0; let n = 0; const defs = getCardDefs(); Object.keys(myCardCopies||{}).forEach(id=>{ const d = defs[id]; if(!d || d.token) return; copyModelSync(id); n += fuseAllCountFor(id, maxCopiesForRarity(d.rarity)); }); return n; }
 // What "Fuse all extras" would do, without doing it (the same rule as spareDuplicatesTotal / fuseAllDuplicates): per card, the plain

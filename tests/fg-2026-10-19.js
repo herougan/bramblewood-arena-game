@@ -74,6 +74,21 @@ ok(MAXC.common === 5 && MAXC.uncommon === 4 && MAXC.rare === 3 && MAXC.veryrare 
   ctx.myCardCopies.c[1].foil = true; ctx.myCardCopies.c[2].shiny = true;
   ok(F.disenchantableCopies('c').length === 8, '5. foil and Shiny copies are kept; still 8 plain extras melt');
   const mv = F.meltCardValue('c', null); ok(mv && mv.copies === 8, `5. melting the card melts its 8 extras, no more (${mv && mv.copies})`); }
+// 2026-12-15 (package FREELV1, owner 17:59 + 19:17): a copy above its starting level is enhanced, inherited levels (free) included: never an extra; a melt refunds its levels
+{ const mk = (uid, level, extra)=> Object.assign({uid, level, foil: false}, extra || {});
+  const ctx = make({copies: {c: [mk('t1', 10), mk('t2', 10, {free: 10}), mk('t3', 10, {free: 10}), mk('two', 2, {free: 2}), mk('o1', 1), mk('o2', 1), mk('z', 0, {hatch: 1})]}, levels: {c: 10}}), F = ctx.F; F.ensureCopyModel();
+  const uids = idx=> idx.map(i=> ctx.myCardCopies.c[i].uid).sort().join(','), mv = F.meltCardValue('c', null);
+  ok(uids(F.disenchantableCopies('c')) === 'o2,z' && F.fuseAllCountFor('c', MAXC.common) === 2 && mv && mv.copies === 2, `5. FREELV1 the owner's example (limit 5; 3 Lv 10 + 1 Lv 2 + 3 Lv 1/0, three inherited): only 2 of the Lv 1/0 copies go (${uids(F.disenchantableCopies('c'))})`);
+  const spent = F.forgeSpentOn('c', 10), mi = F.meltCardValue('c', 't2');
+  ok(mi && mi.level === 10 && mi.dust === mi.copies * 7 + Math.round(spent.dust * 0.97) && mi.gold === Math.round(spent.gold * 0.97), `5. FREELV1 an inherited Lv 10 copy melts for its levels (97%): ✨${mi && mi.dust} 🍁${mi && mi.gold}, ${mi && mi.copies} extras (Lv 1→10 cost ✨${spent.dust} 🍁${spent.gold})`);
+  F.fuseAllDuplicates(); ok(uids(ctx.myCardCopies.c.map((x, i)=> i)) === 'o1,t1,t2,t3,two', `5. FREELV1 Fuse all extras keeps every enhanced copy (${uids(ctx.myCardCopies.c.map((x, i)=> i))})`);
+  const c2 = make({copies: {c: [mk('p', 4)].concat([1, 2, 3, 4, 5, 6].map(k=> mk('i' + k, 3, {free: 3})))}, levels: {c: 4}}), F2 = c2.F; F2.ensureCopyModel(); const m2 = F2.meltCardValue('c', null);
+  ok(F2.copySpareIdx('c').length === 0 && F2.disenchantableCopies('c').length === 0 && F2.fuseAllCountFor('c', MAXC.common) === 0 && F2.fuseAllPlan().copies === 0 && m2 && m2.copies === 0, '5. FREELV1 7 enhanced copies (6 inherited) over a limit of 5: none go');
+  // SYNC2's first sync lifts one of this device's own copies to another device's (no uid in common): a melt there must lower it here, or its levels refund twice
+  const c3 = make({copies: {c: [mk('b', 3)]}, levels: {c: 3}}), F3 = c3.F; F3.ensureCopyModel(); const b = c3.myCardCopies.c[0];
+  F3.cloudApplyCopyLevels([{card_id: 'c', copies: [{u: 'a', l: 10, v: 1}]}], null); const lifted = b.level;
+  F3.cloudApplyCopyLevels([{card_id: 'c', copies: [{u: 'a', l: 1, v: 1}]}], {c: {a: 10}});
+  ok(lifted === 10 && c3.myCardCopies.c.length === 1 && b.level === 1 && !F3.meltCardValue('c', 'b'), `5. FREELV1 a first-sync pairing follows the other device's copy: its melt there lowers this one (Lv ${lifted} → ${b.level}), no second refund`); }
 
 // ======================= A. per-copy levels again (RW3, 2026-10-23) =======================
 // FG (10-21) made every copy share the card's level; RW3 (owner, 10-23 item 25: "Maybe we should go back to card-based since everything is
@@ -93,24 +108,26 @@ ok(MAXC.common === 5 && MAXC.uncommon === 4 && MAXC.rare === 3 && MAXC.veryrare 
   F.forgeSetCopyLevel('c', 'd', 6); ok(ctx.myCardCopies.c.find(x=> x.uid === 'd').level === 6 && ctx.myCardCopies.c.filter(x=> x.uid !== 'd').every(x=> x.level === 5) && ctx.myCardLevels.c === 6, 'A. tempering one copy raises only that copy (6; the others stay 5); the card shows its best copy');
   ok(F.forgeCopyLevel('c', 'b') === 5 && F.forgeCopyLevel('c', null) === 6, 'A. the Forge reads the picked copy\'s level (the best by default)');
   ok(F.forgeCreditOf('c', 'b').dust === 47 && F.forgeCreditOf('c', null).dust === 47, 'A. the credit is the card\'s, whichever copy is asked');
-  // spares: a copy with levels paid for on it is never a spare; one that only inherited its levels is
+  // spares: 2026-12-15 (package FREELV1): a copy above its starting level is never a spare, inherited levels (a's) included
   const before = ctx.myCardCopies.c.length; ctx.myCardCopies.c.push({uid:'n1', level:1, foil:false}, {uid:'n2', level:1, foil:false});
-  ok(F.copySpareIdx('c').length === 3 && !F.copySpareIdx('c').map(i=> ctx.myCardCopies.c[i].uid).includes('d'), 'A. spares: the plain copies with no paid levels (a, n1, n2), not d (paid Lv 6) nor the best');
+  ok(F.copySpareIdx('c').map(i=> ctx.myCardCopies.c[i].uid).sort().join(',') === 'n1,n2', 'A. spares: the plain Lv 1 copies (n1, n2), not a (inherited Lv 5) nor d (Lv 6) nor the best');
   const v = F.feedDuplicate('c', null); ok(v && ctx.myCardCopies.c.length === before + 1 && ctx.myForgeCredit.c.dust === 47 + v.dust, 'A. Feed a duplicate banks on the card');
   // a sync lifts only the best copy to myCardLevels (a reward that levels a card)
   ctx.myCardLevels.u = 4; F.copyModelSync('u'); ok(ctx.myCardCopies.u.filter(x=> x.level === 4).length === 1 && ctx.myCardCopies.u.filter(x=> x.level === 2).length === 1, 'A. a reward that levels the card lifts its best copy only');
   // the cloud row round-trips per copy
   const row = F.cloudCopiesOf('c'); ok(row.length === ctx.myCardCopies.c.length && row[0].l === 6 && row.some(x=> x.l === 1), 'A. the cloud row: each copy\'s own level, best first');
   F.cloudApplyCopyLevels([{card_id:'c', level: 3, copies: row.map(x=> ({u: x.u, l: Math.min(3, x.l)}))}]); ok(ctx.myCardCopies.c.find(x=> x.uid === 'd').level === 6, 'A. a lower pulled level never lowers a copy');
-  F.cloudApplyCopyLevels([{card_id:'c', level: 6, copies: [{u: 'other-device', l: 8}]}]); ok(ctx.myCardCopies.c.filter(x=> x.level === 8).length === 1 && ctx.myCardLevels.c === 8, 'A. another device\'s Lv 8 copy lifts one copy here (the strongest), not all');
+  // 2026-12-15 (package FREELV1): the pairing takes a spare (Lv 1) first; the inherited Lv 5 copy a is enhanced, not a spare
+  F.cloudApplyCopyLevels([{card_id:'c', level: 6, copies: [{u: 'other-device', l: 8}]}]); ok(ctx.myCardCopies.c.filter(x=> x.level === 8).length === 1 && ctx.myCardLevels.c === 8 && (ctx.myCardCopies.c.find(x=> x.uid === 'a') || {}).level === 5, 'A. another device\'s Lv 8 copy lifts one copy here (a spare), not all');
   F.cloudApplyCopyLevels([{card_id:'u', level: 7, copies: null}]); ok(ctx.myCardCopies.u.filter(x=> x.level === 7).length === 1, 'A. a row with no copies (the column missing) lifts the best copy by its level');
   ctx.myCardCopies.c.push(...plain(230, 1)); ok(F.cloudCopiesOf('c').length === 200, 'A. at most 200 copies a row (the column\'s check)');
-  // melting: one copy's paid levels (inherited ones give nothing), the card's credit, and the extras
+  // melting: one copy's levels, the card's credit, and the extras. 2026-12-15 (package FREELV1): the 11 inherited Lv 4 copies are enhanced: no extras, and each refunds its levels
   const mctx = make({copies: {c: plain(12, 4)}, levels: {c: 4}, credit: {c: {dust: 20, gold: 0}}, version: 2}); mctx.F.ensureCopyModel();
   const mv = mctx.F.meltCardValue('c', null), spent = mctx.F.forgeSpentOn('c', 4);
-  ok(mv && mv.copies === 7 && mv.dust === 7 * 7 + Math.round((spent.dust + 20) * 0.97), `A. melting the best copy refunds its levels (97%) + the card's credit, and 7 extras (${JSON.stringify(mv)})`);
-  mctx.F.meltCard('c', null); ok(mctx.myCardCopies.c.length === 5 && mctx.myCardCopies.c.filter(x=> x.level === 1).length === 1 && !mctx.myForgeCredit.c, 'A. after the melt: 5 copies, the melted one at Lv 1, the others keep Lv 4, no credit');
-  const mv2 = mctx.F.meltCardValue('c', mctx.myCardCopies.c.find(x=> x.level === 4).uid); ok(!mv2 || mv2.dust === 0 || mv2.dust === (mv2.copies * 7), 'A. a copy whose levels were only inherited refunds no levels'); }
+  ok(mv && mv.copies === 0 && mv.dust === Math.round((spent.dust + 20) * 0.97), `A. melting the best copy refunds its levels (97%) + the card's credit; the inherited Lv 4 copies are no extras (${JSON.stringify(mv)})`);
+  mctx.F.meltCard('c', null); ok(mctx.myCardCopies.c.length === 12 && mctx.myCardCopies.c.filter(x=> x.level === 1).length === 1 && mctx.myCardCopies.c.filter(x=> x.level === 4).length === 11 && !mctx.myForgeCredit.c, 'A. after the melt: 12 copies, the melted one at Lv 1, the others keep Lv 4, no credit');
+  const mv2 = mctx.F.meltCardValue('c', mctx.myCardCopies.c.find(x=> x.level === 4 && x.free === 4).uid);
+  ok(mv2 && mv2.copies === 1 && mv2.dust === 7 + Math.round(spent.dust * 0.97) && mv2.gold === Math.round(spent.gold * 0.97), `A. a copy whose levels were inherited refunds them (97%), with the one Lv 1 extra (${JSON.stringify(mv2)})`); }
 { // an older save (one level per card): every copy at that level, the card keeps its credit
   const ctx = make({copies: {c: [{foil:false}, {foil:true}]}, levels: {c: 3}, credit: {c: {dust: 9, gold: 1}}, version: 0}); ctx.F.ensureCopyModel();
   ok(ctx.myCardCopies.c.every(x=> x.level === 3 && x.uid) && ctx.myForgeCredit.c.dust === 9, 'A. a pre-copy save: every copy at the card\'s Lv 3, its credit stays on the card'); }
@@ -134,7 +151,10 @@ ok(MAXC.common === 5 && MAXC.uncommon === 4 && MAXC.rare === 3 && MAXC.veryrare 
   ok(F.forgeSpentOn('c', 11).dust === F.forgeSpentOn('c', 10).dust * 3, 'B. what a limit-broken card cost in all: the road + 2× the road'); }
 
 // ======================= 2. the Fuse tab =======================
-{ const ctx = make({copies: {c: plain(13, 3)}, levels: {c: 3}, version: 2 /* RW3: a save from FG, so the copies above the best inherited their level */}), F = ctx.F; F.ensureCopyModel();
+// 2026-12-15 (package FREELV1): 13 Commons a save from FG left at Lv 3 (12 inherited) are all enhanced: Fuse takes none; the tab's numbers run on 1 Lv 3 + 12 Lv 1
+{ const old = make({copies: {c: plain(13, 3)}, levels: {c: 3}, version: 2}); old.F.ensureCopyModel(); const p0 = old.F.fusePreview('c', null);
+  ok(p0.spares === 0 && p0.extras === 0 && p0.n === 0 && old.F.fuseCopies('c', 1) === null && old.myCardCopies.c.length === 13, `2. 13 inherited Lv 3 Commons: no spares, no extras, Fuse takes none (${JSON.stringify({s: p0.spares, e: p0.extras})})`); }
+{ const ctx = make({copies: {c: [{uid: 'top', level: 3, foil: false}].concat(plain(12, 1))}, levels: {c: 3}}), F = ctx.F; F.ensureCopyModel();
   const one = F.fusePreview('c', 1), all = F.fusePreview('c', null), dv = ctx.duplicateValue('c');
   ok(one.spares === 12 && all.extras === 8 && all.n === 8 && one.n === 1 && all.cap === 5, `2. 13 Commons: 12 spares, 8 extras; Fuse all takes 8 (${JSON.stringify({s: one.spares, e: all.extras})})`);
   ok(one.creditAfter.dust === dv.dust && all.creditAfter.dust === 8 * dv.dust && all.level === 3 && all.keeps === 5, '2. the preview: the credit each adds, the level kept, 5 copies left');

@@ -143,10 +143,11 @@ function makeCopies(o){
   const row = C.cloudCopiesOf('x'); ok(row.length === 5 && row[0].u === plain.uid && row[0].l === 6 && row.every(r=> typeof r.u === 'string' && Number.isInteger(r.l)), '3. the cloud row carries each copy\'s uid and level, best first');
   C.cloudApplyCopyLevels([{card_id:'x', copies:[{u: plain.uid, l: 3}, {u:'from-another-device', l: 8}]}]);
   ok(plain.level === 6, '3. a pulled lower level never lowers a copy');
-  ok(Math.max(...a.map(c=> c.level)) === 8 && ctx.myCardLevels.x === 8 && a.filter(c=> c.level === 8).length === 1, '3. another device\'s Lv 8 copy lifts this device\'s strongest unmatched copy');
-  // ---- melting: inherited levels give nothing back
-  const inh = a.find(c=> c.free === 5 && c.level === 5); const mv = C.meltCardValue('x', inh.uid);
-  ok(!mv || mv.dust === 7 * mv.copies, `3. melting a copy whose levels were inherited refunds no levels (${JSON.stringify(mv)})`); }
+  // 2026-12-15 (package FREELV1): the pairing takes a spare first; the inherited Lv 5 copies are enhanced, not spares, and stay Lv 5
+  ok(Math.max(...a.map(c=> c.level)) === 8 && ctx.myCardLevels.x === 8 && a.filter(c=> c.level === 8).length === 1 && a.filter(c=> c.level === 5).length === 3, '3. another device\'s Lv 8 copy lifts one unmatched copy here (a spare), not the inherited Lv 5 ones');
+  // ---- melting: 2026-12-15 (package FREELV1, owner 19:17): inherited levels refund like paid ones
+  const inh = a.find(c=> c.free === 5 && c.level === 5); const mv = C.meltCardValue('x', inh.uid), s5 = ctx.forgeSpentOn('x', 5), s1 = ctx.forgeSpentOn('x', 1);
+  ok(mv && mv.level === 5 && mv.dust === 7 * mv.copies + Math.round((s5.dust - s1.dust) * 0.97) && mv.gold === Math.round((s5.gold - s1.gold) * 0.97), `3. melting a copy whose levels were inherited refunds them (97%) (${JSON.stringify(mv)})`); }
 // ---- 4. Fuse all extras: the highest level first, then the finest foil, then the oldest
 { const mk = (uid, level, extra)=> Object.assign({uid, level, foil:false}, extra || {});
   const copies = {
