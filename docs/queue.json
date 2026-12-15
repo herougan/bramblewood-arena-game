@@ -123,8 +123,8 @@
    "log": "/home/claude/wt-shrink/docs/design/shrink2-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T03:38:38",
-   "updated": "2026-12-16T04:28:40",
-   "last_log_line": "- review fixes done: 146 tests 100 pass / 42 fail in both mine and base, same failing set, per-test fail/crash counts equal (pro flaky 127/128); perf1205d, perf6, content2/10/17/18 pass; hub check ok;",
+   "updated": "2026-12-16T04:38:39",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
@@ -208,6 +208,20 @@
    "status": "running",
    "started": "2026-12-16T04:08:54",
    "updated": "2026-12-16T04:08:54",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PERFCI1",
+   "kind": "perf",
+   "branch": "batch-1023e",
+   "worktree": "/home/claude/bramblewood-arena-game",
+   "agent": "a654fe53c601db8d4",
+   "brief": "/home/claude/briefs/perfci1.md",
+   "log": "/home/claude/bramblewood-arena-game/docs/design/perfci1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T04:39:15",
+   "updated": "2026-12-16T04:39:15",
    "last_log_line": "",
    "review": ""
   }
