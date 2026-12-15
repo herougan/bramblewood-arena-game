@@ -71,3 +71,13 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
   tag balroad5-g4, = price6-3); skir1 then fails exactly the base's 24 checks. level-curve check 3 = the base's. Card matrix: 0 failures,
   0 golden diffs, 61 stalemates (= before). Smoke: 4 passed, 0 failed, 3 cached. Decisions BALROAD5-1 / -2 DONE, BALROAD5-3 YET (owner).
 - DONE. Final: 23 fights re-tuned + Maps 5-7 reference decks. Road balroad5-2 main 115 / 121 / 4 (3-A-4's side row now 16.5: side 8 / 9 / 5).
+
+## Coordinator item (after the report): 14-1 / 14-3
+- 19:50 SKSPREAD2 (a3c987aeb) cut the enemy bramble Health of 14-1 Zebra Stampede (hqHp 8 -> 4) and 14-3 Howler Canopy (16 -> 8)
+  after its swaps, against the owner's 11-04 rule. Both put back (hqHp 8, 16), then re-tuned with the allowed levers only (curve --strict:
+  swaps from the fight's own list, Shield within 2x its rule, no Health; the weaker-deck rule), kept only if 2+ points closer on the road seeds.
+- 19:59 Health back (200 games, seeds 9100, tag balroad5-m5a): 17-1 88.5 -> 79.5 (band 82-98), 17-3 76 -> 59.5 (72-88). Curve
+  --strict --shieldx=2 --hpfloor=1 (balroad5-fixes4.jsonl): 17-3 Skull Vulture x4 -> African Elephant x4 (7300: 64 -> 78; 9100: 59.5 -> 75,
+  kept, balroad5-fixes4-kept.jsonl, tests/skspread2 322/322); 17-1 Howdah Archers -> Marula Monkey (-> Elephant) reached 84.5 but breaks
+  tests/skspread2 (Map 17's first fight would show bulldoze + siege / overwhelm; SKSPREAD2-1); its other moves only remove cards; the
+  weaker-deck rule (balroad5-weak4.jsonl) reaches 74 on 7300 with Monkey x5: 17-1 left at 79.5. BALROAD5-2's answer says why.
