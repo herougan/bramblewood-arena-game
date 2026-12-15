@@ -62202,9 +62202,9 @@ const FUSE_COPIES = 3;
 let smithSel = 0;
 function ownedCount(id){ return (myCardCopies[id]||[]).length; }
 // The copies a cost may take, plainest then lowest level first (never a foil or Shiny one while a plain copy is left).
-// 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): only copies at or below their starting level.
-function spendableCopyIdx(id){ const a = myCardCopies[id]||[], b = copyBaseLevelOf(id);
-  return a.map((c, i)=> ({i, L: copyLevel(id, c), w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0)})).filter(x=> x.L <= b).sort((x, y)=> x.w - y.w || x.L - y.L).map(x=> x.i); }
+// 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): only copies at or below their starting level; materia (materials) always.
+function spendableCopyIdx(id){ const a = myCardCopies[id]||[], b = copyBaseLevelOf(id), mat = (copyBaseDef(id) || {}).cardType === 'materia';
+  return a.map((c, i)=> ({i, L: copyLevel(id, c), w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0)})).filter(x=> mat || x.L <= b).sort((x, y)=> x.w - y.w || x.L - y.L).map(x=> x.i); }
 function spendableCount(id){ return spendableCopyIdx(id).length; }
 // Take n of them; too few: nothing is taken (false).
 function spendCopies(id, n){
@@ -62233,10 +62233,10 @@ function smithRecipeVisible(r){
   return !craftNeedsHeld(r.out);
 }
 function visibleSmithIdx(){ return SMITH_RECIPES.map((r, i)=> smithRecipeVisible(r) ? i : -1).filter(i=> i >= 0); }
-function recipeReady(r){ return canCraftCard(r.out) && Object.entries(r.needs).every(([id, n])=> spendableCount(id) >= n) && canAffordCost(r.cost); } // FREELV1: enhanced copies are never spent
+function recipeReady(r){ return canCraftCard(r.out) && Object.entries(r.needs).every(([id, n])=> spendableCount(id) >= n) && canAffordCost(r.cost); } // 2026-12-15 (package FREELV1): enhanced copies are never spent
 function fuseCandidates(){
   const defs = getCardDefs();
-  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && spendableCount(id) >= FUSE_COPIES /* FREELV1 */ && cardSourceOf(defs[id]).kind !== 'base' && !isFactionPoolDef(defs[id]) /* FACTION2 (2026-12-01) */ && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
+  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && spendableCount(id) >= FUSE_COPIES /* 2026-12-15 (package FREELV1) */ && cardSourceOf(defs[id]).kind !== 'base' && !isFactionPoolDef(defs[id]) /* FACTION2 (2026-12-01) */ && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
     .sort((a,b)=> ownedCount(b) - ownedCount(a));
 }
 const FUSE_LADDER = ['common','uncommon','rare','veryrare','superrare','epic'];
@@ -62294,8 +62294,7 @@ function wireBlacksmith(root){
     const pool = Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x]) /* 2026-10-19 (package EE) */ && ['pack','map'].includes(cardSourceOf(defs[x]).kind));
     if(!pool.length){ showToast(TX('toast.nothing-to-fuse-into-yet'), 'warn'); return; }
     const ok = await bwConfirm({title:TX('dialog.fuse'), body:TX('dialog.melt-copies-of-into-one-random', {FUSE_COPIES, v2: defs[id].name, v3: rarityDef(to).label}), okLabel:TX('dialog.fuse-2')});
-    if(!ok) return;
-    spendCopies(id, FUSE_COPIES);
+    if(!ok || !spendCopies(id, FUSE_COPIES)) return; // 2026-12-15 (package FREELV1): copies changed while the dialog was open: no card
     fxHook('forgeFuse', document.getElementById('smithAnvil') || b, defs[id]); // batch D (2026-10-15, docs/effects-lab-contract.md)
     const got = pool[Math.floor(Math.random()*pool.length)];
     unlockCardForPlayer(got, 'fuse');
@@ -69084,9 +69083,9 @@ function marketBrowseHTML(){
       ${mine ? '<button type="button" class="btn small" disabled>Your listing</button>' : `<button type="button" class="btn small primary" data-mk-buy="${l.id}" ${afford||!isSignedIn()?'':'disabled'} title="${afford?'':'Not enough '+escapeAttr((CURRENCY_META[l.currency]||{}).label||'')}">Buy</button>`}
     </div>`; }).join('')}</div>`;
 }
+// 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): the copy a listing takes, as a cost would (plain first, never above its starting level); never the last one (-1)
+function marketSellIdx(id){ const i = spendableCopyIdx(id)[0]; return (myCardCopies[id] || []).length > 1 && i != null ? i : -1; }
 // 2026-12-15 (package SYNC2): cards with 2 copies or more (the last copy stays)
-// 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): the copy a listing takes: your weakest, never the last one nor one above its starting level (-1)
-function marketSellIdx(id){ const a = myCardCopies[id] || [], o = copyOrder(id), i = o[o.length - 1]; return a.length > 1 && copyLevel(id, a[i]) <= copyBaseLevelOf(id) ? i : -1; }
 function ownedForSale(){
   return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id) && marketSellIdx(id) >= 0).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
 }
@@ -69191,17 +69190,17 @@ function renderMarketInto(body){
   if(form) form.onsubmit = async e=>{
     e.preventDefault();
     const id = Market.sellId; const copies = myCardCopies[id]||[]; if(copies.length < 2) return; // 2026-12-15 (package SYNC2): the last copy stays, as a melt keeps one
-    const idx = marketSellIdx(id); if(idx < 0) return;
+    const idx = marketSellIdx(id); if(idx < 0) return; const uid = copies[idx].uid, foil = !!copies[idx].foil; // 2026-12-15 (package FREELV1): by uid, the copies may change during the awaits
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     try{
       // create_listing_v2 checks the card is in the saved collection (player_card_unlocks). If this browser's unlocks haven't
       // been saved yet, save them and try once more. Listing still takes the copy out of the collection here (cancel gives
       // it back), as before; the server only checks ownership.
-      const args = {p_card: id, p_foil: !!copies[idx].foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
+      const args = {p_card: id, p_foil: foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
       let { error } = await rpcV2('create_listing', args);
       if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id); /* NET1: the server lacks it, so this row goes up again */ await cloudPushCardLevels(); ({ error } = await rpcV2('create_listing', args)); }
       if(error) throw error;
-      copies.splice(idx, 1); saveCardCopies();
+      myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> uid ? !c || c.uid !== uid : i !== idx); saveCardCopies();
       showToast(TX('toast.listed-for', {v1: Registry.card(id).name, sellPrice: Market.sellPrice}), 'ok');
       Market.tab = 'mine'; await marketLoad(); renderMarketInto(body);
     }catch(err){ btn.disabled = false; showToast(marketErrText(err), 'error'); }

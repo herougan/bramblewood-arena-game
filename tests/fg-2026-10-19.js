@@ -100,15 +100,17 @@ ok(MAXC.common === 5 && MAXC.uncommon === 4 && MAXC.rare === 3 && MAXC.veryrare 
   ok(r1 && r1.dust === 722 && !r2 && !r3 && A4.myCardCopies.c.length === 1 && B4.myCardCopies.c.length === 1, `5. FREELV1 A's order: B's lift up first, A melts offline, then each reads the other: one refund (${r1 && r1.dust}, then ${r2 && r2.dust} on A, ${r3 && r3.dust} on B)`); }
 // 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): the Blacksmith / castle costs and the market take only copies at their starting level
 { const mk = (uid, level, extra)=> Object.assign({uid, level, foil: false}, extra || {});
-  const ctx = make({copies: {c: [mk('t10', 10), mk('t9', 9), mk('two', 2), mk('o1', 1), mk('z', 0, {hatch: 1})], r: [mk('r5', 5), mk('r3', 3)], u: [mk('u1', 1), mk('u4', 4), mk('uf', 1, {foil: true}), mk('u1b', 1)]}, levels: {c: 10, r: 5, u: 4}}); ctx.F.ensureCopyModel();
+  const ctx = make({copies: {c: [mk('t10', 10), mk('t9', 9), mk('two', 2), mk('o1', 1), mk('z', 0, {hatch: 1})], r: [mk('r5', 5), mk('r3', 3)], u: [mk('u1', 1), mk('u4', 4), mk('uf', 0, {foil: true, hatch: 1}), mk('u1b', 1)], m: [mk('m1', 4), mk('m2', 4)]}, levels: {c: 10, r: 5, u: 4}, defs: {m: {id: 'm', name: 'Iron M', cardType: 'materia', rarity: 'common'}}}); ctx.F.ensureCopyModel();
   Object.assign(ctx, {Registry: {card: id=> ({name: id})}});
   vm.runInContext(['ownedCount', 'spendableCopyIdx', 'spendableCount', 'spendCopies', 'marketSellIdx', 'ownedForSale'].map(fnSrc).join('\n') + '\nthis.S = {spendCopies, ownedForSale, marketSellIdx: typeof marketSellIdx === "function" ? marketSellIdx : null};', ctx);
   const left = id=> ctx.myCardCopies[id].map(x=> x.uid).sort().join(',');
   ok(ctx.S.spendCopies('c', 2) === true && left('c') === 't10,t9,two', `5. FREELV1 spendCopies takes the Lv 0 / Lv 1 copies, not the oldest (Lv 10) (${left('c')})`);
   ok(ctx.S.spendCopies('c', 1) === false && left('c') === 't10,t9,two', `5. FREELV1 only enhanced copies left: the cost is refused and nothing is taken (${left('c')})`);
+  ok(ctx.S.spendCopies('m', 2) === true && !ctx.myCardCopies.m.length, '5. FREELV1 materia (materials) are always spent, whatever their level field: a cost never completes unpaid');
+  ok(/if\(!ok \|\| !spendCopies\(id, FUSE_COPIES\)\) return;/.test(src), '5. FREELV1 the Blacksmith Fuse gives no card when its copies can no longer be spent (changed while the dialog was open)');
   ok(/spendableCount\(id\) >= n/.test(fnSrc('recipeReady')) && /spendableCount\(id\) >= FUSE_COPIES/.test(fnSrc('fuseCandidates')) && /spendableCount\(id\) < FUSE_COPIES/.test(src), '5. FREELV1 a recipe and the Blacksmith Fuse count only the copies they may take');
-  const mi = ctx.S.marketSellIdx; ok(mi && ctx.myCardCopies.u[mi('u')].uid === 'u1b' && mi('r') === -1 && ctx.S.ownedForSale().join() === 'u', `5. FREELV1 the market lists the weakest copy (u1b), never one above its starting level (c, r: only enhanced copies left) (${ctx.S.ownedForSale()})`);
-  ok(/const idx = marketSellIdx\(id\); if\(idx < 0\) return;/.test(src) && !/copies\.findIndex\(c=>!c\.foil\)/.test(src), '5. FREELV1 the sell form lists marketSellIdx\'s copy');
+  const mi = ctx.S.marketSellIdx; ok(mi && ctx.myCardCopies.u[mi('u')].uid === 'u1' && mi('r') === -1 && ctx.S.ownedForSale().join() === 'u', `5. FREELV1 the market lists a plain copy first (u1, not the foil Lv 0), never one above its starting level (c, r: only enhanced copies left) (${ctx.S.ownedForSale()})`);
+  ok(/const idx = marketSellIdx\(id\); if\(idx < 0\) return; const uid = copies\[idx\]\.uid/.test(src) && /c\.uid !== uid/.test(src) && !/copies\.splice\(idx, 1\)/.test(src) && !/copies\.findIndex\(c=>!c\.foil\)/.test(src), '5. FREELV1 the sell form lists marketSellIdx\'s copy and removes it by uid after the awaits');
   ok(!/melting them gives nothing back/.test(src) && /spent = forgeSpentOn\(id, L\)/.test(fnSrc('meltCardValue')), '5. FREELV1 the copy note says inherited levels are the copy\'s own; a melt refunds forgeSpentOn(id, L)'); }
 
 // ======================= A. per-copy levels again (RW3, 2026-10-23) =======================

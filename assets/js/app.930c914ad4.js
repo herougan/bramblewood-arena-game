@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9738087c25e0', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '6d4bc1b153c6', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -43163,8 +43163,8 @@ const SMITH_RECIPES = [
 const FUSE_COPIES = 3;
 let smithSel = 0;
 function ownedCount(id){ return (myCardCopies[id]||[]).length; }
-function spendableCopyIdx(id){ const a = myCardCopies[id]||[], b = copyBaseLevelOf(id);
-  return a.map((c, i)=> ({i, L: copyLevel(id, c), w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0)})).filter(x=> x.L <= b).sort((x, y)=> x.w - y.w || x.L - y.L).map(x=> x.i); }
+function spendableCopyIdx(id){ const a = myCardCopies[id]||[], b = copyBaseLevelOf(id), mat = (copyBaseDef(id) || {}).cardType === 'materia';
+  return a.map((c, i)=> ({i, L: copyLevel(id, c), w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0)})).filter(x=> mat || x.L <= b).sort((x, y)=> x.w - y.w || x.L - y.L).map(x=> x.i); }
 function spendableCount(id){ return spendableCopyIdx(id).length; }
 function spendCopies(id, n){
   const take = spendableCopyIdx(id).slice(0, n); if(take.length < n) return false;
@@ -43245,8 +43245,7 @@ function wireBlacksmith(root){
     const pool = Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x])   && ['pack','map'].includes(cardSourceOf(defs[x]).kind));
     if(!pool.length){ showToast(TX('toast.nothing-to-fuse-into-yet'), 'warn'); return; }
     const ok = await bwConfirm({title:TX('dialog.fuse'), body:TX('dialog.melt-copies-of-into-one-random', {FUSE_COPIES, v2: defs[id].name, v3: rarityDef(to).label}), okLabel:TX('dialog.fuse-2')});
-    if(!ok) return;
-    spendCopies(id, FUSE_COPIES);
+    if(!ok || !spendCopies(id, FUSE_COPIES)) return;
     fxHook('forgeFuse', document.getElementById('smithAnvil') || b, defs[id]);
     const got = pool[Math.floor(Math.random()*pool.length)];
     unlockCardForPlayer(got, 'fuse');
@@ -48313,7 +48312,7 @@ function marketBrowseHTML(){
       ${mine ? '<button type="button" class="btn small" disabled>Your listing</button>' : `<button type="button" class="btn small primary" data-mk-buy="${l.id}" ${afford||!isSignedIn()?'':'disabled'} title="${afford?'':'Not enough '+escapeAttr((CURRENCY_META[l.currency]||{}).label||'')}">Buy</button>`}
     </div>`; }).join('')}</div>`;
 }
-function marketSellIdx(id){ const a = myCardCopies[id] || [], o = copyOrder(id), i = o[o.length - 1]; return a.length > 1 && copyLevel(id, a[i]) <= copyBaseLevelOf(id) ? i : -1; }
+function marketSellIdx(id){ const i = spendableCopyIdx(id)[0]; return (myCardCopies[id] || []).length > 1 && i != null ? i : -1; }
 function ownedForSale(){
   return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id) && marketSellIdx(id) >= 0).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
 }
@@ -48415,14 +48414,14 @@ function renderMarketInto(body){
   if(form) form.onsubmit = async e=>{
     e.preventDefault();
     const id = Market.sellId; const copies = myCardCopies[id]||[]; if(copies.length < 2) return;
-    const idx = marketSellIdx(id); if(idx < 0) return;
+    const idx = marketSellIdx(id); if(idx < 0) return; const uid = copies[idx].uid, foil = !!copies[idx].foil;
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     try{
-      const args = {p_card: id, p_foil: !!copies[idx].foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
+      const args = {p_card: id, p_foil: foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
       let { error } = await rpcV2('create_listing', args);
       if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id);   await cloudPushCardLevels(); ({ error } = await rpcV2('create_listing', args)); }
       if(error) throw error;
-      copies.splice(idx, 1); saveCardCopies();
+      myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> uid ? !c || c.uid !== uid : i !== idx); saveCardCopies();
       showToast(TX('toast.listed-for', {v1: Registry.card(id).name, sellPrice: Market.sellPrice}), 'ok');
       Market.tab = 'mine'; await marketLoad(); renderMarketInto(body);
     }catch(err){ btn.disabled = false; showToast(marketErrText(err), 'error'); }
