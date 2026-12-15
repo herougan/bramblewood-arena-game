@@ -1338,7 +1338,7 @@
    "river": 105,
    "desert-glass": 50,
    "reef-ocean": 68,
-   "meadow-forest": 170,
+   "meadow-forest": 169,
    "mountain-sky": 52,
    "taiga": 19,
    "village-keep": 50,
@@ -1348,7 +1348,7 @@
    "fungal": 8,
    "volcanic-ash": 70,
    "coast": 41,
-   "caves": 52,
+   "caves": 53,
    "swamp": 71,
    "long-grass": 13,
    "tundra-ice": 40,
@@ -2148,7 +2148,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 11
+     "mf": 15
     }
    },
    "source": "pack",
@@ -2577,7 +2577,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 1,
+     "mq": 3,
      "mh": 1
     }
    },
@@ -7247,8 +7247,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 5,
-     "mtg": 7
+     "mq": 4,
+     "mtg": 4
     }
    },
    "source": "pack",
@@ -9983,7 +9983,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 15,
+     "mw": 16,
      "m8": 3,
      "m10": 4,
      "ms": 3,
@@ -10310,7 +10310,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 21,
+     "m4": 16,
      "mn": 2,
      "m11": 4,
      "m9": 3,
@@ -11087,9 +11087,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 7,
-     "mtut": 2,
-     "muc": 4
+     "mc": 6,
+     "mtut": 2
     }
    },
    "source": "pack",
@@ -12262,9 +12261,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 14,
+     "md": 12,
      "mpd": 16,
-     "muc": 12
+     "muc": 6
     }
    },
    "source": "pack",
@@ -12815,7 +12814,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "caves"
    ],
    "family": "mammal",
    "sub": "Rodent",
@@ -12847,13 +12846,14 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 3,
-     "mc": 1
+     "mq": 1,
+     "mc": 2,
+     "muc": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on meadow-forest",
+    "biome": "fights mostly on caves",
     "family": "species Rodent",
     "faction": "craft folk type"
    }
@@ -15340,7 +15340,7 @@
     "home": [],
     "fights": {
      "m1": 4,
-     "mf": 9
+     "mf": 11
     }
    },
    "source": "pack",
@@ -15442,7 +15442,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 7
+     "mtg": 10
     }
    },
    "source": null,
@@ -15925,7 +15925,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 8,
+     "mf": 6,
      "mq": 2,
      "mtut": 1
     }
@@ -17806,8 +17806,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 2,
-   "firstMap": 11,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -17832,9 +17832,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mtg": 4
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -19781,8 +19779,7 @@
    "rarity": "common",
    "biomes": [
     "cliffs",
-    "village-keep",
-    "meadow-forest"
+    "village-keep"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -19818,13 +19815,11 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mtg": 3
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
-    "biome": "type Hummingbird; type Village; fights mostly on meadow-forest",
+    "biome": "type Hummingbird; type Village",
     "family": "species Bird",
     "faction": "Hummingbird type"
    }
@@ -27101,7 +27096,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 3,
+     "m4": 6,
      "m22": 13,
      "m9": 3,
      "mlb": 150
@@ -27328,7 +27323,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 8
+     "mh": 4
     }
    },
    "source": "pack",
@@ -28560,7 +28555,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 10
+     "mq": 11
     }
    },
    "source": "pack",
@@ -31468,8 +31463,7 @@
      "md"
     ],
     "fights": {
-     "md": 4,
-     "mpd": 1
+     "md": 4
     }
    },
    "source": "map",
@@ -31848,9 +31842,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 12,
+     "md": 10,
      "m3": 3,
-     "muc": 14
+     "muc": 8
     }
    },
    "source": "pack",
@@ -34587,7 +34581,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 6
+     "mw": 7
     }
    },
    "source": "pack",
@@ -35285,7 +35279,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpd": 19,
+     "mpd": 20,
      "mdv": 12
     }
    },
@@ -35728,7 +35722,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mh": 15
+     "mh": 11
     }
    },
    "source": "pack",
@@ -35779,6 +35773,7 @@
     "fights": {
      "mf": 14,
      "mh": 2,
+     "mtg": 1,
      "muc": 3
     }
    },
@@ -36235,7 +36230,8 @@
    "rarity": "common",
    "biomes": [
     "coast",
-    "reef-ocean"
+    "reef-ocean",
+    "caves"
    ],
    "family": "mammal",
    "sub": "Pinniped",
@@ -36276,14 +36272,14 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 7,
+     "mc": 11,
      "mfs": 7,
-     "muc": 4
+     "muc": 20
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; type Ocean",
+    "biome": "type Coastal; type Ocean; fights mostly on caves",
     "family": "species Pinniped",
     "faction": "default"
    }
@@ -36332,9 +36328,10 @@
     "home": [],
     "fights": {
      "mb": 12,
-     "mc": 4,
+     "mc": 5,
      "mtp": 8,
-     "mg": 19
+     "mg": 19,
+     "muc": 4
     }
    },
    "source": "pack",
@@ -36405,7 +36402,7 @@
    "rarity": "uncommon",
    "biomes": [
     "coast",
-    "cliffs"
+    "caves"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -36442,13 +36439,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 8,
-     "muc": 8
+     "mc": 10,
+     "muc": 16
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on cliffs",
+    "biome": "type Coastal; fights mostly on caves",
     "family": "species Bird",
     "faction": "default"
    }
@@ -36460,8 +36457,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "coast",
-    "caves"
+    "coast"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -36470,8 +36466,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 3,
+   "firstMap": 14,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -36502,15 +36498,14 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 3,
      "m2": 3,
      "m10": 3,
-     "muc": 15
+     "muc": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on caves",
+    "biome": "type Coastal",
     "family": "species Bird",
     "faction": "default"
    }
@@ -37229,7 +37224,7 @@
      "mw"
     ],
     "fights": {
-     "mw": 9
+     "mw": 7
     }
    },
    "source": "map",
@@ -37287,7 +37282,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 6,
+     "mw": 8,
      "mr": 4,
      "mk": 2,
      "mm": 100
@@ -37696,7 +37691,7 @@
     "home": [],
     "fights": {
      "mp": 21,
-     "mw": 12,
+     "mw": 8,
      "mt": 2
     }
    },
@@ -37966,7 +37961,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 11
+     "mq": 9
     }
    },
    "source": "pack",
@@ -38016,7 +38011,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 10
+     "mq": 14
     }
    },
    "source": "pack",
@@ -38240,7 +38235,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 5,
+     "m4": 3,
      "mjd": 11
     }
    },
@@ -39778,7 +39773,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "meadow-forest"
+    "meadow-forest",
+    "maze-briar"
    ],
    "family": "insect",
    "sub": "Insect",
@@ -39787,8 +39783,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 4,
-   "firstMap": 49,
+   "stage": 2,
+   "firstMap": 10,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -39818,12 +39814,13 @@
    "maps": {
     "home": [],
     "fights": {
+     "mh": 8,
      "mo": 4
     }
    },
    "source": "pack",
    "why": {
-    "biome": "name",
+    "biome": "name; fights mostly on maze-briar",
     "family": "species Insect",
     "faction": "default"
    }
@@ -42064,9 +42061,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 15,
+     "mc": 13,
      "m10": 5,
-     "muc": 13
+     "muc": 5
     }
    },
    "source": "pack",
@@ -42117,7 +42114,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mw": 13,
+     "mw": 15,
      "mk": 1,
      "ms": 9
     }
@@ -43296,7 +43293,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 10
+     "mc": 12,
+     "muc": 8
     }
    },
    "source": "pack",
@@ -45509,7 +45507,7 @@
    "rarity": "common",
    "biomes": [
     "coast",
-    "caves"
+    "cliffs"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -45546,13 +45544,12 @@
    "maps": {
     "home": [],
     "fights": {
-     "mc": 15,
-     "muc": 16
+     "mc": 11
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on caves",
+    "biome": "type Coastal; fights mostly on cliffs",
     "family": "species Bird",
     "faction": "default"
    }
@@ -46404,7 +46401,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m4": 4,
+     "m4": 8,
      "mn": 3,
      "mo": 6
     }
@@ -47270,8 +47267,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 4,
+   "firstMap": 45,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -47298,7 +47295,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "mf": 4,
      "m22": 15
     }
    },
@@ -52418,7 +52414,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mq": 7
+     "mq": 5
     }
    },
    "source": "pack",
@@ -52469,7 +52465,7 @@
     "home": [],
     "fights": {
      "mh": 4,
-     "mtg": 14,
+     "mtg": 18,
      "muc": 12
     }
    },
@@ -52619,7 +52615,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtg": 5
+     "mtg": 7
     }
    },
    "source": "pack",
@@ -52693,7 +52689,8 @@
    "rarity": "common",
    "biomes": [
     "desert-glass",
-    "village-keep"
+    "village-keep",
+    "caves"
    ],
    "family": "reptile",
    "sub": "Reptile",
@@ -52727,12 +52724,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "md": 3
+     "md": 7,
+     "muc": 12
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Desert; type Village",
+    "biome": "type Desert; type Village; fights mostly on caves",
     "family": "species Reptile",
     "faction": "craft folk type"
    }
@@ -54313,103 +54311,13 @@
    }
   },
   {
-   "id": "dire-gannet-nestweaver",
-   "name": "Eyrie Northern Gannet",
-   "internalName": "Dire Northern Gannet",
-   "nameProposal": true,
-   "icon": "🪶",
-   "status": "proposed",
-   "rarity": "uncommon",
-   "biomes": [
-    "cliffs",
-    "mountain-sky"
-   ],
-   "family": "bird",
-   "sub": "Bird",
-   "animal": "gannet",
-   "animalGroup": "seabird",
-   "subtype": null,
-   "faction": "wild",
-   "size": "medium",
-   "stage": 4,
-   "firstMap": 46,
-   "body": {
-    "cost": 1,
-    "wait": 1,
-    "attack": 3,
-    "health": 8,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Bird",
-    "Bird"
-   ],
-   "maps": {
-    "home": [
-     "m10"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "gannet-nestweaver",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1.5,
-     "health": 1.6
-    },
-    "N": 22.09,
-    "N2": 85.12,
-    "x1": 17,
-    "x2": 24,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 1,
-     "wait": 1,
-     "attack": 3,
-     "health": 8
-    },
-    "baseSkills": [
-     [
-      "flying",
-      null
-     ],
-     [
-      "trigger",
-      "onHealed→gain 1"
-     ]
-    ],
-    "map": "m10",
-    "mapName": "Eyrie Heights",
-    "mapNo": 46
-   },
-   "why": {
-    "biome": "Northern Gannet's ground, later on Eyrie Heights (Map 46)",
-    "family": "from Northern Gannet",
-    "faction": "from Northern Gannet"
-   }
-  },
-  {
-   "id": "elder-eagle-sharpshooter",
+   "id": "dire-eagle-sharpshooter",
    "name": "Eyrie Quivered Eagle",
-   "internalName": "Elder Quivered Eagle",
+   "internalName": "Dire Quivered Eagle",
    "nameProposal": true,
    "icon": "🦅",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "uncommon",
    "biomes": [
     "cliffs",
     "mountain-sky",
@@ -54421,14 +54329,14 @@
    "animalGroup": "eagle",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 46,
    "body": {
     "cost": 3,
-    "wait": 2,
+    "wait": 1,
     "attack": 4,
-    "health": 16,
+    "health": 12,
     "dmg": "physical",
     "resist": []
    },
@@ -54445,33 +54353,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "eagle-sharpshooter",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
      "attack": 2,
-     "health": 2.67
+     "health": 2
     },
-    "N": 36,
-    "N2": 226.08,
-    "x1": 28,
-    "x2": 64,
+    "N": 30.18,
+    "N2": 158.89,
+    "x1": 24,
+    "x2": 48,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 3,
-     "wait": 2,
-     "attack": 4,
-     "health": 12
+     "wait": 1,
+     "attack": 3,
+     "health": 9
     },
     "baseSkills": [
      [
@@ -54491,6 +54399,96 @@
     "biome": "Quivered Eagle's ground, later on Eyrie Heights (Map 46)",
     "family": "from Quivered Eagle",
     "faction": "from Quivered Eagle"
+   }
+  },
+  {
+   "id": "elder-gannet-nestweaver",
+   "name": "Eyrie Northern Gannet",
+   "internalName": "Elder Northern Gannet",
+   "nameProposal": true,
+   "icon": "🪶",
+   "status": "proposed",
+   "rarity": "rare",
+   "biomes": [
+    "cliffs",
+    "mountain-sky"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "gannet",
+   "animalGroup": "seabird",
+   "subtype": null,
+   "faction": "wild",
+   "size": "large",
+   "stage": 4,
+   "firstMap": 46,
+   "body": {
+    "cost": 1,
+    "wait": 2,
+    "attack": 4,
+    "health": 10,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Bird",
+    "Bird"
+   ],
+   "maps": {
+    "home": [
+     "m10"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "elder",
+    "of": "gannet-nestweaver",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 1,
+    "rarityStep": 2,
+    "eff": {
+     "attack": 2,
+     "health": 2
+    },
+    "N": 27.91,
+    "N2": 135.89,
+    "x1": 22,
+    "x2": 40,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.8,
+      "health": 2
+     },
+     "cost": 1,
+     "wait": 2,
+     "attack": 4,
+     "health": 10
+    },
+    "baseSkills": [
+     [
+      "flying",
+      null
+     ],
+     [
+      "trigger",
+      "onHealed→gain 1"
+     ]
+    ],
+    "map": "m10",
+    "mapName": "Eyrie Heights",
+    "mapNo": 46
+   },
+   "why": {
+    "biome": "Northern Gannet's ground, later on Eyrie Heights (Map 46)",
+    "family": "from Northern Gannet",
+    "faction": "from Northern Gannet"
    }
   },
   {
@@ -54581,11 +54579,11 @@
    }
   },
   {
-   "id": "elder-shell-drop-gull",
-   "name": "Mangrove Shell-drop Gull",
-   "internalName": "Elder Shell-drop Gull",
+   "id": "elder-razorbill",
+   "name": "Mangrove Razorbill",
+   "internalName": "Elder Razorbill",
    "nameProposal": true,
-   "icon": "🕊️",
+   "icon": "🐦",
    "status": "proposed",
    "rarity": "rare",
    "biomes": [
@@ -54595,18 +54593,18 @@
    ],
    "family": "bird",
    "sub": "Bird",
-   "animal": "gull",
-   "animalGroup": "gull",
+   "animal": "razorbill",
+   "animalGroup": "seabird",
    "subtype": null,
    "faction": "wild",
-   "size": "medium",
+   "size": "large",
    "stage": 3,
    "firstMap": 13,
    "body": {
-    "cost": 1,
+    "cost": 2,
     "wait": 2,
     "attack": 4,
-    "health": 10,
+    "health": 13,
     "dmg": "physical",
     "resist": []
    },
@@ -54625,7 +54623,7 @@
    "source": null,
    "variant": {
     "tier": "elder",
-    "of": "shell-drop-gull",
+    "of": "razorbill",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
@@ -54634,12 +54632,12 @@
     "rarityStep": 2,
     "eff": {
      "attack": 2,
-     "health": 3.33
+     "health": 2.17
     },
-    "N": 27.91,
-    "N2": 135.89,
-    "x1": 22,
-    "x2": 40,
+    "N": 31.71,
+    "N2": 175.41,
+    "x1": 25,
+    "x2": 52,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
@@ -54647,10 +54645,10 @@
       "attack": 1.8,
       "health": 2
      },
-     "cost": 1,
+     "cost": 2,
      "wait": 2,
      "attack": 4,
-     "health": 6
+     "health": 12
     },
     "baseSkills": [
      [
@@ -54658,8 +54656,8 @@
       null
      ],
      [
-      "arrow",
-      1
+      "speed",
+      "kind swift"
      ]
     ],
     "map": "mk",
@@ -54667,9 +54665,9 @@
     "mapNo": 13
    },
    "why": {
-    "biome": "Shell-drop Gull's ground, later on Mangrove Shallows (Map 13)",
-    "family": "from Shell-drop Gull",
-    "faction": "from Shell-drop Gull"
+    "biome": "Razorbill's ground, later on Mangrove Shallows (Map 13)",
+    "family": "from Razorbill",
+    "faction": "from Razorbill"
    }
   },
   {
@@ -54954,6 +54952,7 @@
    "biomes": [
     "coast",
     "reef-ocean",
+    "caves",
     "mangrove"
    ],
    "family": "mammal",
