@@ -1,3 +1,8 @@
+## 2026-12-16 Package CONQ1 - the conquest map moves; nothing stacked on the list
+- **Moving background:** two layers behind every conquest map (the map's own art drifting slowly, and a mist that drifts further: warm for Maps 0-20, cool blue for 21+), shifting a little with the pointer. CSS transforms only (compositor), no per-frame layout. They stand still at Effects Low / None, with reduced motion, in a hidden tab, in a fight and in the cave screen. Below every chip, node and text.
+- **Stacking fixed (desktop):** the two-row top bar lay over the World chip, Map 0's chip and the 🧭 / ⛶ buttons: the list and the buttons now start below it. The first-look title panel is 400 px wide (was 520), so it no longer lies over a node on Map 25. The skirmish-positions plot was already gone (WORLDMAP1); a test now guards it.
+- Scroll shift left out on purpose (a scroll handler reading scrollTop is a per-event layout read; lagscan would gain ids). `tests/conq1-2026-12-16.js`; before / after shots in `docs/screens/conq1/`.
+
 ## 2026-12-16 Package AGENT2-S2 - agent tools stage 2 (tools and docs only)
 - **resume.py:** a package started less than 20 min ago (`--grace`) is not STALE / NO LOG yet; a row with an old log but processes alive in its worktree is QUIET (not STALE; the text lists them by program and script and says "do not restart them"); STALE stays for no process.
 - **tools/agent/checkin.py:** the check-in state from files in under 25 lines (live main sha, packages merged or committed straight on the batch but not live, queue, open decisions, main-road and side-map numbers separately, disk). `hub5x_data.road()` also returns main20 / side20 / worst_main.

@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0961bf2a0a29', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'ee5e4638a451', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -49045,18 +49045,19 @@ function mountSceneShader(host, opts){
 }
 function conquestShaderHost(){ return document.getElementById('conquestLayout') || document.getElementById('conquestCanvas'); }
 let conquestMapLayer = null;
+let cqParEl = null, cqParRaf = 0;
 function conquestParallaxMount(layout, map){
   if(!layout) return; layout.querySelectorAll(':scope > .cq-par').forEach(e=> e.remove());
   const t2 = tierNum(mapNumberOf(map.id)) === 2;
   layout.insertAdjacentHTML('afterbegin', `<div class="cq-par${t2 ? ' tier-2' : ''}" aria-hidden="true"><i class="cq-par-a"></i><i class="cq-par-b"></i></div>`);
+  cqParEl = layout.querySelector(':scope > .cq-par');
 }
-{ let raf = 0, px = 0, py = 0, sy = 0;
-  const apply = ()=>{ raf = 0; const el = document.querySelector('#conquestLayout > .cq-par'); if(!el) return; el.style.setProperty('--px', px.toFixed(1) + 'px'); el.style.setProperty('--py', (py + sy).toFixed(1) + 'px'); };
-  const queue = ()=>{ if(!raf && !document.hidden && !reducedMotion() && fxAtLeast('med')) raf = requestAnimationFrame(apply); };
-  document.addEventListener('pointermove', e=>{ if(currentTab !== 'play') return; px = (e.clientX / innerWidth - .5) * -14; py = (e.clientY / innerHeight - .5) * -10; queue(); }, {passive:true});
-  document.addEventListener('scroll', e=>{ const t = e.target; if(t && t.classList && t.classList.contains('conquest-main')){ sy = Math.max(-24, Math.min(24, -t.scrollTop * .04)); queue(); } }, {capture:true, passive:true});
-  document.addEventListener('visibilitychange', ()=> document.documentElement.classList.toggle('cq-par-off', document.hidden));
-}
+document.addEventListener('visibilitychange', ()=> document.documentElement.classList.toggle('cq-par-off', document.hidden));
+document.addEventListener('pointermove', e=>{
+  if(cqParRaf || !cqParEl || currentTab !== 'play' || document.hidden || reducedMotion() || !fxAtLeast('med')) return;
+  const x = (e.clientX / innerWidth - .5) * -14, y = (e.clientY / innerHeight - .5) * -10;
+  cqParRaf = requestAnimationFrame(()=>{ cqParRaf = 0; if(cqParEl){ cqParEl.style.setProperty('--px', x.toFixed(1) + 'px'); cqParEl.style.setProperty('--py', y.toFixed(1) + 'px'); } });
+}, {passive:true});
 function mountMapShader(host, mapId){
   if(!host || !shadersEnabled()) return null;
   const kind = ShaderM.MAP_KIND[mapId]; if(kind == null) return null;
