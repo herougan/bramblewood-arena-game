@@ -458,10 +458,12 @@ function broadcastChannelTransport(name, BC){
 }
 // Live: a Supabase Realtime broadcast channel (the Ranked Live host's own transport), topic coop-room-<room>. Broadcast keeps one
 // sender's messages in order; the host's seq numbers order everything else. opts.private: a private channel (members only, 4p SQL).
+// opts.clean (2026-12-16, package SECREV2): each message from another player's browser goes through it first (the page's netClean).
 function supabaseTransport(sb, room, opts){
   if(!sb || !sb.channel) return null;
+  const clean = (opts && typeof opts.clean === 'function') ? opts.clean : (x=> x);
   const fns = [], ch = sb.channel('coop-room-' + room, {config: Object.assign({broadcast: {self: false}}, opts && opts.private ? {private: true} : {})});
-  ch.on('broadcast', {event: 'coop'}, ({payload})=> fns.forEach(fn=>{ try{ fn(payload); }catch(err){ console.error('coop', err); } }));
+  ch.on('broadcast', {event: 'coop'}, ({payload})=>{ const msg = clean(payload); fns.forEach(fn=>{ try{ fn(msg); }catch(err){ console.error('coop', err); } }); });
   ch.subscribe();
   return {kind: 'live', send(msg){ try{ const r = ch.send({type: 'broadcast', event: 'coop', payload: msg}); if(r && r.catch) r.catch(()=>{}); }catch(e){} }, onMessage(fn){ fns.push(fn); }, close(){ try{ sb.removeChannel(ch); }catch(e){} }};
 }
