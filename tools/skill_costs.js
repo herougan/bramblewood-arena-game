@@ -120,6 +120,7 @@
       return {cost:r2(a.w * b.value * pm), weight:r2(a.w * pm), value:r2(b.value), missing:[a.missing, b.missing].filter(Boolean)}; }
     // S of a card's effects: {S, parts:[[kind, id, cost, detail]], missing:[ids with no entry]}.
     function cardS(effects, card){
+      const own = !!card && effects === card.effects; // PRICE6 (2026-12-15): the card's own effects (not a skill's braces): its damage type is priced once, here
       if(BB.XP) effects = BB.XP(effects); // ENG35 (2026-11-07): fused skill parameters read as their flat keys (bramblewood-budget.js XP), prices unchanged
       const parts = [], missing = []; let S = 0;
       // BAL11 (2026-11-02): the card's time-of-day share on its home maps (table.zeitHome, tools/bal9/zeit_home_2026_11_02.js) for zeitS, the
@@ -196,6 +197,8 @@
       if(BB.EN7_EXTRA_HIT){ Object.keys(BB.EN7_EXTRA_HIT).forEach(x=>{ if(!effects || !effects[x]) return; let st = 0;
         (BB.EN7_EXTRA_HIT_KEYS || []).forEach(q=>{ if(effects[q]) st += skillCost(q, effects[q]) || 0; });
         if(st > 0){ const c = r2(BB.EN7_EXTRA_HIT[x] * st); S += c; parts.push(['combo', x + '+status', c, BB.EN7_EXTRA_HIT[x] + ' x ' + r2(st)]); } }); }
+      // PRICE6 (2026-12-15): a unit whose hits deal shock (the arc, the Wet chain) pays the measured damage-type term (bramblewood-budget.js dmgTypeS)
+      if(own && BB.dmgTypeS){ const c = BB.dmgTypeS(card); if(c){ S += c; parts.push(['damage', card.dmgType, c, 'its hits deal ' + card.dmgType]); } }
       // TUT2 (2026-10-30, owner ENG13-2 "The price should be *0.85 instead"): Slow multiplies the rest of a positive S (bramblewood-budget.js slowSMultOf)
       if(effects && effects.slow && S > 0 && BB.slowSMultOf){ const sm = BB.slowSMultOf(effects, SK.slow); if(sm !== 1){ const c = r2(S * sm - S); S += c; parts.push(['modifier', 'slow', c, 'x' + sm + ' of ' + r2(S - c)]); } }
       return {S:r2(S), parts, missing};

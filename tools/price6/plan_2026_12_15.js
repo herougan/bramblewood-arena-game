@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-12-15 (package PRICE6): the price plan for re-measured skills, on the table as it is now (the pipeline's price step refits from the
 // SKILL2-era entries and lumps ARROW1's typed arrows into `arrow`, so it cannot be run as is; BALDEC1 / RULES2 set prices by hand too).
-//   node tools/price6/plan_2026_12_15.js <keys.json> [--since ISO] [--out plan.json]
+//   node tools/price6/plan_2026_12_15.js <keys.json> [--since ISO] [--out plan.json] [--always (set every entry to its readings: a re-read)]
 // Per table entry (the part tools/skill_costs.js prices the item with; a trigger's pair on>do): its fresh readings (docs/balance/pipeline/
 // measures.json, global, bramble 15) against the price on the carriers. Kept when every price lies inside its reading's 95% interval; else
 // re-scaled along its own curve (k = sum w W p / sum w p^2, shape kept; with 2+ N a v x N^pow fit replaces it when it halves the squared error).
@@ -31,7 +31,7 @@ keys.forEach(k => { const r = store['global|' + k]; if (!r || (r.measuredAt || '
   (groups[kind + ':' + id] = groups[kind + ':' + id] || { id, kind, pts: [] }).pts.push(pt); });
 const out = [];
 Object.values(groups).sort((a, b) => a.id < b.id ? -1 : 1).forEach(g => {
-  const pts = g.pts, outside = pts.some(p => p.p < p.lo || p.p > p.hi), num = pts.reduce((t, p) => t + p.w * p.W * p.p, 0), den = pts.reduce((t, p) => t + p.w * p.p * p.p, 0), k = den ? num / den : 1;
+  const pts = g.pts, outside = process.argv.includes('--always') /* the re-read at 1,000 fights: set to it */ || pts.some(p => p.p < p.lo || p.p > p.hi), num = pts.reduce((t, p) => t + p.w * p.W * p.p, 0), den = pts.reduce((t, p) => t + p.w * p.p * p.p, 0), k = den ? num / den : 1;
   const row = { id: g.id, kind: g.kind, pts: pts.map(p => `${p.key} ${r2(p.W)} [${r2(p.lo)}, ${r2(p.hi)}] @${p.fights} vs ${r2(p.p)}${p.mixed ? ' (' + p.mixed + ')' : ''}`), k: r3(k) };
   const base = g.id.split('>')[0], e0 = SK[g.id];
   if (!outside) row.verdict = 'kept: every price inside its interval';

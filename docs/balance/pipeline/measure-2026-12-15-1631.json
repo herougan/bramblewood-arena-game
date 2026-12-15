@@ -1,0 +1,113 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-15T08:31:09.587Z",
+ "finished": "2026-12-15T08:38:12.602Z",
+ "durationSec": 423,
+ "args": [
+  "--only-file",
+  "/home/claude/work/price6/confirm-left.json",
+  "--fights",
+  "1000",
+  "--force",
+  "--minutes",
+  "7"
+ ],
+ "head": "1a17fc320",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2d663c325035",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "intimidate=1",
+   "mighty",
+   "octolash",
+   "T:onAttack>drawCard {\"do\":\"drawCard\",\"on\":\"onAttack\",\"count\":1}",
+   "T:onAttack>gain {\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}",
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2}",
+   "paralysisPowder=1",
+   "poisonBarbs=1",
+   "poisonBarbs=2",
+   "poisonPowder=2",
+   "poisonPowder=1",
+   "sap",
+   "thorns=1",
+   "thorns=2",
+   "tsunami=2"
+  ]
+ },
+ "counts": {
+  "items": 17,
+  "measured": 7,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 10
+ },
+ "changed": [
+  {
+   "id": "intimidate=1",
+   "field": "worth",
+   "old": "3.1507",
+   "new": "2.7834 [2.7108, 2.9572] at 1000 fights, price on carriers 3.15"
+  },
+  {
+   "id": "mighty",
+   "field": "worth",
+   "old": "5.8022",
+   "new": "5.7352 [5.4956, 6.0196] at 1000 fights, price on carriers 5.8"
+  },
+  {
+   "id": "octolash",
+   "field": "worth",
+   "old": "9.4201",
+   "new": "8.6503 [7.9807, 9.3421] at 1000 fights, price on carriers 9.42"
+  },
+  {
+   "id": "T:onAttack>drawCard {\"do\":\"drawCard\",\"on\":\"onAttack\",\"count\":1}",
+   "field": "worth",
+   "old": "5.8022",
+   "new": "5.9368 [5.6392, 6.2606] at 1000 fights, price on carriers 5.81"
+  },
+  {
+   "id": "T:onAttack>gain {\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "4.9871",
+   "new": "5.1119 [4.827, 5.4039] at 1000 fights, price on carriers 4.98"
+  },
+  {
+   "id": "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "field": "worth",
+   "old": "0.4145",
+   "new": "0.4431 [0.3242, 0.595] at 1000 fights, price on carriers 0.42"
+  },
+  {
+   "id": "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}",
+   "field": "worth",
+   "old": "6.0794",
+   "new": "5.453 [5.0681, 5.7544] at 1000 fights, price on carriers 5.34"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 7
+ },
+ "notes": [
+  "10 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-1631.json"
+}

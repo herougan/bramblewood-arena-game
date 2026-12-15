@@ -1,0 +1,262 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-15T08:21:02.916Z",
+ "finished": "2026-12-15T08:21:05.957Z",
+ "durationSec": 3,
+ "args": [
+  "--dry"
+ ],
+ "head": "668682fe6",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "ada8c54fa8",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 789,
+  "pushed out": 24,
+  "rule-clean": 13,
+  "flagged": 11,
+  "out of play (not touched)": 0,
+  "outside before (left)": 121,
+  "applied": 0
+ },
+ "changed": [
+  {
+   "id": "star-nosed-mole",
+   "field": "attack/health (dry)",
+   "old": "1/3",
+   "new": "1/4",
+   "kind": "lift"
+  },
+  {
+   "id": "voltwing-bat",
+   "field": "attack/health (dry)",
+   "old": "1/3",
+   "new": "1/4",
+   "kind": "lift"
+  },
+  {
+   "id": "raccoon-bandit",
+   "field": "attack/health (dry)",
+   "old": "3/9",
+   "new": "2/8",
+   "kind": "trim"
+  },
+  {
+   "id": "marula-elephant",
+   "field": "attack/health (dry)",
+   "old": "4/17",
+   "new": "4/15",
+   "kind": "trim"
+  },
+  {
+   "id": "octopus-tactician",
+   "field": "attack/health (dry)",
+   "old": "4/10",
+   "new": "4/8",
+   "kind": "trim"
+  },
+  {
+   "id": "riverside-peddler",
+   "field": "attack/health (dry)",
+   "old": "2/5",
+   "new": "2/3",
+   "kind": "trim"
+  },
+  {
+   "id": "siege-rhino",
+   "field": "attack/health (dry)",
+   "old": "5/15",
+   "new": "5/13",
+   "kind": "trim"
+  },
+  {
+   "id": "acacia-giraffe",
+   "field": "attack/health (dry)",
+   "old": "4/9",
+   "new": "4/8",
+   "kind": "trim"
+  },
+  {
+   "id": "electric-catfish",
+   "field": "attack/health (dry)",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim"
+  },
+  {
+   "id": "garden-tiger-moth",
+   "field": "attack/health (dry)",
+   "old": "1/2",
+   "new": "1/1",
+   "kind": "trim"
+  },
+  {
+   "id": "lamprey",
+   "field": "attack/health (dry)",
+   "old": "2/8",
+   "new": "2/7",
+   "kind": "trim"
+  },
+  {
+   "id": "silverback-brawler",
+   "field": "attack/health (dry)",
+   "old": "4/16",
+   "new": "4/15",
+   "kind": "trim"
+  },
+  {
+   "id": "warhorse-charger",
+   "field": "attack/health (dry)",
+   "old": "3/18",
+   "new": "3/17",
+   "kind": "trim"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "carrion-fly-swarm",
+   "why": "1/2 -> 1/3 proposed (lift): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "1/2",
+    "to": "1/3",
+    "kind": "lift",
+    "useBefore": 0.63,
+    "useNow": 0.59,
+    "useAfter": 0.69
+   }
+  },
+  {
+   "id": "cunning-vixen",
+   "why": "2/8 -> 2/4 proposed (trim): 4 stat points change (limit 2); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/8",
+    "to": "2/4",
+    "kind": "trim",
+    "useBefore": 0.99,
+    "useNow": 1.18,
+    "useAfter": 1
+   }
+  },
+  {
+   "id": "sergeant-bramblefox",
+   "why": "3/7 -> 2/6 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/7",
+    "to": "2/6",
+    "kind": "trim",
+    "useBefore": 0.94,
+    "useNow": 1.14,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "snail-mail",
+   "why": "0/18 -> 0/14 proposed (trim): 4 stat points change (limit 2)",
+   "proposal": {
+    "from": "0/18",
+    "to": "0/14",
+    "kind": "trim",
+    "useBefore": 0.92,
+    "useNow": 1.13,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "dune-packrat",
+   "why": "3/10 -> 3/7 proposed (trim): 3 stat points change (limit 2); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "3/10",
+    "to": "3/7",
+    "kind": "trim",
+    "useBefore": 0.91,
+    "useNow": 1.08,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "field-crow",
+   "why": "2/3 -> 1/3 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/3",
+    "to": "1/3",
+    "kind": "trim",
+    "useBefore": 1,
+    "useNow": 1.22,
+    "useAfter": 0.93
+   }
+  },
+  {
+   "id": "lucky-hopper",
+   "why": "2/9 -> 2/6 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "2/9",
+    "to": "2/6",
+    "kind": "trim",
+    "useBefore": 0.99,
+    "useNow": 1.15,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "wolf-spider-mother",
+   "why": "2/8 -> 2/5 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js 2026-12-13 (SKMAP2-CARDS, owner 12-13 17:11 via the coordinator: \"Maps 30-40 need 6-8 fossil cards ... deliberately weak on its own. They need no budget fit; list them on the owner-card list as intended-weak, not as test skips\"): the seven fossil cards (card tag Fossil, the cards Excavate draws) are intended-weak: sabretooth-fossil, dire-wolf-fossil, trilobite-fossil, ammonite-fossil, raptor-fossil, megalodon-fossil, mammoth-fossil.); 3 stat points change (limit 2); theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/8",
+    "to": "2/5",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.11,
+    "useAfter": 0.98
+   }
+  },
+  {
+   "id": "forager-ant",
+   "why": "1/5 -> 1/3 proposed (trim): named owner card (named by an owner decision (BUDGET2-5, DECK1-1, DECK1-5, RECOST1-5, the Dragons) or edited live by the owner (2026-11-06 CONTENT12: the 59 card_overrides rows of 10-29 .. 11-05 folded in, docs/balance/server-overrides/fold-plan-2026-11-06.json): the pipeline proposes, never applies. 2026-12-06 (FOLD9b, owner 11:30 on FOLD9-1: his redesigns are gameplay-first, the budget a guide): his cards that card tests put outside their band, cypress-root-lurker (Level 1-4 over) and water-shrew (Level 3-4 over), tools/fold9b_2026_12_06.js 2026-12-13 (SKMAP2-CARDS, owner 12-13 17:11 via the coordinator: \"Maps 30-40 need 6-8 fossil cards ... deliberately weak on its own. They need no budget fit; list them on the owner-card list as intended-weak, not as test skips\"): the seven fossil cards (card tag Fossil, the cards Excavate draws) are intended-weak: sabretooth-fossil, dire-wolf-fossil, trilobite-fossil, ammonite-fossil, raptor-fossil, megalodon-fossil, mammoth-fossil.)",
+   "proposal": {
+    "from": "1/5",
+    "to": "1/3",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.15,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "gangrenous-leech",
+   "why": "4/11 -> 4/10 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "4/11",
+    "to": "4/10",
+    "kind": "trim",
+    "useBefore": 0.97,
+    "useNow": 1.01,
+    "useAfter": 0.97
+   }
+  },
+  {
+   "id": "worker-ant",
+   "why": "held: RECOST1-5 (owner: hold them) (1/4, use 1.09)",
+   "proposal": null
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-15-1621.json"
+}

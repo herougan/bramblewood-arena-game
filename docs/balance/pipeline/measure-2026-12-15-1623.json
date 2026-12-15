@@ -1,0 +1,125 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-15T08:23:43.837Z",
+ "finished": "2026-12-15T08:31:09.471Z",
+ "durationSec": 445.6,
+ "args": [
+  "--only-file",
+  "/home/claude/work/price6/confirm-left.json",
+  "--fights",
+  "1000",
+  "--force",
+  "--minutes",
+  "7"
+ ],
+ "head": "1a17fc320",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2d663c325035",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "arrow=1",
+   "arrow=2",
+   "arrow=3",
+   "bounty=1",
+   "brood=2",
+   "bulldoze=1",
+   "foraging=2",
+   "intimidate=1",
+   "mighty",
+   "octolash",
+   "T:onAttack>drawCard {\"do\":\"drawCard\",\"on\":\"onAttack\",\"count\":1}",
+   "T:onAttack>gain {\"do\":\"gain\",\"on\":\"onAttack\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onKill>gain {\"on\":\"onKill\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}",
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":1}",
+   "T:onSpawn>drawCard {\"on\":\"onSpawn\",\"do\":\"drawCard\",\"count\":2}",
+   "paralysisPowder=1",
+   "poisonBarbs=1",
+   "poisonBarbs=2",
+   "poisonPowder=2",
+   "poisonPowder=1",
+   "sap",
+   "thorns=1",
+   "thorns=2",
+   "tsunami=2"
+  ]
+ },
+ "counts": {
+  "items": 24,
+  "measured": 7,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 17
+ },
+ "changed": [
+  {
+   "id": "arrow=1",
+   "field": "worth",
+   "old": "3.1379",
+   "new": "2.8779 [2.7692, 3.0908] at 1000 fights, price on carriers 3.12"
+  },
+  {
+   "id": "arrow=2",
+   "field": "worth",
+   "old": "5.737",
+   "new": "5.4158 [5.1148, 5.7424] at 1000 fights, price on carriers 5.77"
+  },
+  {
+   "id": "arrow=3",
+   "field": "worth",
+   "old": "8.4818",
+   "new": "7.3774 [6.8748, 7.9227] at 1000 fights, price on carriers 8.26"
+  },
+  {
+   "id": "bounty=1",
+   "field": "worth",
+   "old": "3.7291",
+   "new": "3.4276 [2.9683, 4.1388] at 1000 fights, price on carriers 3.73"
+  },
+  {
+   "id": "brood=2",
+   "field": "worth",
+   "old": "9.5541",
+   "new": "8.5217 [7.8382, 9.2039] at 1000 fights, price on carriers 9.56"
+  },
+  {
+   "id": "bulldoze=1",
+   "field": "worth",
+   "old": "3.9196",
+   "new": "3.9683 [3.4665, 4.5179] at 1000 fights, price on carriers 3.92"
+  },
+  {
+   "id": "foraging=2",
+   "field": "worth",
+   "old": "2.6028",
+   "new": "2.8382 [2.7147, 3.0145] at 1000 fights, price on carriers 2.61"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "brood=2",
+   "why": "over-priced: worth 8.5217 against 9.56 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 7
+ },
+ "notes": [
+  "17 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-15-1623.json"
+}
