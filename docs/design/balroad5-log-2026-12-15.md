@@ -42,3 +42,17 @@ Road before: price6-3 (GitHub 49509270910): main 98 in band / 106 within 10 / 7 
   (Health at the tool's floor, hqHp 6; next lever: its deck from its own list, skirmish_pass weak), 8-A-2 / 8-A-3 / 8-A-4 too easy.
 - 18:59 step 4: named tests (72: card-named, reference-deck / Shield / road tests, balance set): 54 passed, 17 failed, 1 cached
   (/home/claude/work/balroad5/tests1.log). Base comparison running on /tmp/br5base (fbbcb87cf).
+- 19:06 base comparison (/tmp/br5base at fbbcb87cf): the same 17 tests fail there; only level-curve's check 3 differs (new: 8 Shield
+  overrides over 2x the rule: 1-A-5, 5-1, 5-3, 12-2, 12-4, 12-6, 12-7, 7-A-5; Health under 60%: 2-B-4, 14-7; 40 lower-Health fights, was 38).
+  The rules behind it: owner 2026-11-04 22:34 "Don't lower bramble health anymore" (exceptions only by the owner, REFIT2-2) and the road's
+  "no Shield over 2x the rule" (BF 10-19, level-curve check 3; BAL19-1). A coordinator brief does not lift an owner rule: round 1's Health cuts
+  come out, Shields go back under 2x the rule. Redo (round 2): arena_app.js from 05bac43e7 (refreshed decks, no fixes), the 6 rule-clean
+  fixes re-applied (5-3, 5-6, 7-4, 7-5, 7-8 swaps; 14-5 Shield 25, under its rule 28); curve --shieldx=2 --hpfloor=1 (no Health) on the other
+  12; too-hard ones swaps cannot reach: skirmish_pass weak (a weaker deck from the fight's own list).
+- 19:15 round 2 (rule-clean): curve --shieldx=2 --hpfloor=1 on the 12 (docs/balance/balroad5-fixes2.jsonl) and weak for the three
+  too-hard ones (balroad5-weak2.jsonl: weakest legal decks 22 / 22 / 22-44 on seeds 7300: no deck of their lists reaches the band). Verified
+  at 200 games, seeds 9100 (tag balroad5-v2): kept 7 (balroad5-fixes2-kept.jsonl): 10-6 Rodent Court 87.5 -> 63 (3 swaps + Shield 28), 10-7
+  Briar Queen 82 -> 62.5 (Shield 59), 10-2 Quill Path 96 -> 92.5 (Shield 15), 2-5 Old Hare 56 -> 50 (Shield 3, its rule), 17-7 Cheetah
+  Matriarch 37.5 -> 44 (weak deck: Siege Rhino, Stoat -> Skull Vulture, Grizzly Vanguard), 3-A-4 Grotto Keeper 16.5 -> 21.5 (weak deck),
+  3-A-5 Bubble Beast 34 -> 40.5 (Shield 7 -> 0); dropped 6-3 (Shield 8: 81.5 -> 81.5), 8-A-5 (80 -> 80.5). Projected (balroad5-p2):
+  main 104 / 113 / 4. Round 3 next: the other main fights out (rule-clean levers).
