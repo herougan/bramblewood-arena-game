@@ -70065,20 +70065,19 @@ function conquestShaderHost(){ return document.getElementById('conquestLayout') 
 // 2026-10-10 (map loading veil): a re-render of the same map keeps its live layer (moved into the new frame) instead of
 // building a new GL context every time, which is what made the effects blink and half-load.
 let conquestMapLayer = null;
-// 2026-12-16 (package CONQ1, owner 12-14: "There is no 2.5D or 2D moving background for conquest map"): two CSS layers behind the map (far: its art, near: a mist in
-// the region's tint) that drift on their own (CSS) and shift a little with the pointer. JS only sets two custom properties, at most once a frame, and
-// only while the map is on screen; the layers stand still at Effects Low, reduced motion, a hidden tab, a fight (CSS + the cq-par-off class).
-let cqParEl = null, cqParRaf = 0;
+// 2026-12-16 (CONQ1): moving background = a mist and cloud shadows (CSS drift) over the still map art; JS only passes the pointer shift. Negative delays keep the drift going across re-renders.
+let cqParEl = null, cqParRaf = 0, cqParW = innerWidth, cqParH = innerHeight;
 function conquestParallaxMount(layout, map){
-  if(!layout) return; layout.querySelectorAll(':scope > .cq-par').forEach(e=> e.remove());
-  const t2 = tierNum(mapNumberOf(map.id)) === 2;
-  layout.insertAdjacentHTML('afterbegin', `<div class="cq-par${t2 ? ' tier-2' : ''}" aria-hidden="true"><i class="cq-par-a"></i><i class="cq-par-b"></i></div>`);
-  cqParEl = layout.querySelector(':scope > .cq-par');
+  if(!layout) return;
+  const t = performance.now() / 1000, d = s=> `animation-delay:-${(t % (2 * s)).toFixed(1)}s`;
+  layout.insertAdjacentHTML('afterbegin', `<div class="cq-par${tierNum(mapNumberOf(map.id)) >= 2 ? ' tier-2' : ''}" aria-hidden="true"><i class="cq-par-b" style="${d(55)}"></i><i class="cq-par-c" style="${d(80)}"></i></div>`);
+  cqParEl = layout.firstElementChild;
 }
-document.addEventListener('visibilitychange', ()=> document.documentElement.classList.toggle('cq-par-off', document.hidden));
-document.addEventListener('pointermove', e=>{ // one frame flag; the layers' element is the cached cqParEl, so no query or layout read per event
-  if(cqParRaf || !cqParEl || currentTab !== 'play' || document.hidden || reducedMotion() || !fxAtLeast('med')) return;
-  const x = (e.clientX / innerWidth - .5) * -14, y = (e.clientY / innerHeight - .5) * -10;
+addEventListener('resize', ()=>{ cqParW = innerWidth; cqParH = innerHeight; }, {passive:true});
+document.addEventListener('pointermove', e=>{ // one frame flag, cached element: no query or layout read per event
+  if(!cqParEl || !cqParEl.isConnected || cqParRaf || currentTab !== 'play') return;
+  const fx = document.documentElement.dataset.fx; if(fx === 'low' || fx === 'none') return;
+  const x = (e.clientX / cqParW - .5) * -14, y = (e.clientY / cqParH - .5) * -10;
   cqParRaf = requestAnimationFrame(()=>{ cqParRaf = 0; if(cqParEl){ cqParEl.style.setProperty('--px', x.toFixed(1) + 'px'); cqParEl.style.setProperty('--py', y.toFixed(1) + 'px'); } });
 }, {passive:true});
 function mountMapShader(host, mapId){

@@ -7,12 +7,12 @@ const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
 ok(/function conquestParallaxMount\(/.test(app) && /conquestParallaxMount\(layoutEl, map\)/.test(app), 'the layers are mounted on every map draw');
 ok(!/cq-par[^;{]*\{[^}]*(?:left|top|width|height|margin)\s*:\s*[^;}]*var\(--p[xy]/.test(tpl), 'no layout property moves with the pointer (translate / transform only)');
-ok(/\.cq-par i\{[^}]*translate:calc\(var\(--px/.test(tpl) && /@keyframes cqParA\{from\{transform/.test(tpl), 'drift and shift are transforms');
+ok(/\.cq-par i\{[^}]*translate:calc\(var\(--px/.test(tpl) && /@keyframes cqParB\{from\{transform/.test(tpl) && /@keyframes cqParC/.test(tpl), 'drift and shift are transforms');
 ok(!/cq-par[^}]*filter\s*:/.test(tpl) && !/cq-par[^}]*backdrop/.test(tpl), 'no filter on the layers');
 ok(/html\[data-fx="low"\] \.cq-par i, html\[data-fx="none"\] \.cq-par i\{animation:none;\}/.test(tpl), 'still at Effects Low');
 ok(/prefers-reduced-motion: reduce\)\{ \.cq-par i\{animation:none/.test(tpl), 'still with reduced motion');
-ok(/#appWrap\.in-match \.cq-par i[^{]*html\.cq-par-off \.cq-par i\{animation-play-state:paused/.test(tpl), 'paused in a fight, in the cave and in a hidden tab');
-ok(/visibilitychange', \(\)=> document\.documentElement\.classList\.toggle\('cq-par-off'/.test(app), 'hidden tab sets cq-par-off');
+ok(/body\.cave-screen \.cq-par i\{animation-play-state:paused/.test(tpl) && !/cq-par-a|var\(--map-art\)[^;]*cq-par/.test(tpl), 'paused in the cave; no copy of the map art is moved');
+ok(/!cqParEl\.isConnected/.test(app) && /cqParW/.test(app) && !/fxAtLeast\('med'\)[^\n]*cqParRaf/.test(app), 'the pointer handler bails on a stale element and reads no layout');
 ok(!/wc-mini|wc-dot|cmi-dots/.test(app) && !/\.wc-mini|\.wc-dot|\.cmi-dots/.test(tpl), 'no skirmish-positions plot');
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
@@ -31,7 +31,7 @@ async function browser(){
       const open = i=> pg.evaluate(async i=>{
         localStorage.setItem(TUTORIAL2_KEY, '1'); localStorage.setItem('bramblewood_world_open_v1', '1'); localStorage.setItem(MAP_REVEALED_KEY, '["*"]'); window.isMapUnlocked = ()=> true;
         const mn = mainConquestMaps(); switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = mn[i].id; conquestWorldView = false; renderPlay(); await new Promise(r=> setTimeout(r, 2500));
-        const par = document.querySelector('#conquestLayout > .cq-par'), a = par && par.querySelector('.cq-par-a'), bb = par && par.querySelector('.cq-par-b');
+        const par = document.querySelector('#conquestLayout > .cq-par'), a = par && par.querySelector('.cq-par-c'), bb = par && par.querySelector('.cq-par-b');
         const cs = e=> e ? getComputedStyle(e) : {}, bar = document.querySelector('.topbar-wrap').getBoundingClientRect();
         const chips = [...document.querySelectorAll('#conquestMapList .conquest-map-item')].filter(e=> e.offsetParent).map(e=> e.getBoundingClientRect());
         let chipOverlap = 0; for(let x = 0; x < chips.length; x++) for(let y = x + 1; y < chips.length; y++){ const A = chips[x], B = chips[y]; if(Math.min(A.right, B.right) - Math.max(A.left, B.left) > 2 && Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > 2) chipOverlap++; }
@@ -45,12 +45,11 @@ async function browser(){
       ok(r1.z === '-1' && r1.pe === 'none', t + ': behind everything and never catches a tap');
       ok(r1.chipOverlap === 0 && r2.chipOverlap === 0, t + ': no map chip over another');
       if(r1.wide) ok(r1.list >= r1.barBottom - 1 && r1.btnUnderBar === 0, `${t}: the list and the map buttons start below the bar (${r1.list} vs ${r1.barBottom}, buttons under bar ${r1.btnUnderBar})`);
-      const p = await pg.evaluate(()=>{ const a = document.querySelector('.cq-par-a'), g = ()=> getComputedStyle(a).animationPlayState, out = {run: g()};
+      const p = await pg.evaluate(()=>{ const a = document.querySelector('.cq-par-b'), g = ()=> getComputedStyle(a).animationPlayState, out = {run: g()};
         document.documentElement.dataset.fx = 'low'; out.low = getComputedStyle(a).animationName; document.documentElement.dataset.fx = 'high';
-        document.documentElement.classList.add('cq-par-off'); out.hidden = g(); document.documentElement.classList.remove('cq-par-off');
-        document.getElementById('appWrap').classList.add('in-match'); out.fight = g(); document.getElementById('appWrap').classList.remove('in-match'); return out; });
-      ok(p.run === 'running' && p.low === 'none' && p.hidden === 'paused' && p.fight === 'paused', t + ': pause rules ' + JSON.stringify(p));
-      await pg.emulateMedia({reducedMotion: 'reduce'}); const rm = await pg.evaluate(()=> getComputedStyle(document.querySelector('.cq-par-a')).animationName);
+        document.body.classList.add('cave-screen'); out.cave = g(); document.body.classList.remove('cave-screen'); out.art = !!document.querySelector('.cq-par-a'); out.delay = getComputedStyle(a).animationDelay; return out; });
+      ok(p.run === 'running' && p.low === 'none' && p.cave === 'paused' && !p.art && parseFloat(p.delay) < 0, t + ': pause rules ' + JSON.stringify(p));
+      await pg.emulateMedia({reducedMotion: 'reduce'}); const rm = await pg.evaluate(()=> getComputedStyle(document.querySelector('.cq-par-b')).animationName);
       ok(rm === 'none', t + ': still with reduced motion');
       await pg.emulateMedia({reducedMotion: 'no-preference'});
       await pg.mouse.move(w * .8, 300); await pg.waitForTimeout(200); const sh = await pg.evaluate(()=> document.querySelector('.cq-par').style.getPropertyValue('--px'));

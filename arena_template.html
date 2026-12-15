@@ -16322,6 +16322,8 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   #appWrap .page-back-bar .pb-sc, #appWrap .play-subtabs .tab-btn, #appWrap:not(.in-match) .codex-sub-tabs > .btn, #appWrap .pl2-arena-tabs .tab-btn, #appWrap .deck-switch-row .play-subtabs .tab-btn{min-height:44px; min-width:44px;}
 }
 /* 5. narrow screens (phones, iPad portrait): a page's own buttons are their own scrolling row under the bar, with labels */
+/* 2026-12-16 (CONQ1): the list starts below the floating bar at every width (was phone only) */
+body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 12px) !important;}
 @media (max-width:899px){
   .topbar{flex-wrap:wrap; row-gap:4px;}
   .topbar .page-back-bar.has-many, #appWrap.tab-play:not(.in-match) .topbar .page-back-bar{display:contents;}
@@ -16330,7 +16332,6 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
   #appWrap.tab-play:not(.in-match) .topbar{flex-wrap:wrap; justify-content:center;}
   #appWrap.tab-play:not(.in-match) .topbar .pb-sc b{display:inline;}
   .topbar:has(> .page-back-bar.has-many)::after{content:''; order:8; flex:0 0 100%; height:0;}
-  body.conquest-full #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 12px) !important;}
 }
 @media (max-width:560px){
   .topbar-wrap, #appWrap:not(.in-match) .content-wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}
@@ -16388,20 +16389,18 @@ body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-play .play-subtabs-row
 }
 @media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);}
   /* 2026-12-16 (package CONQ1): on a wide screen the floating bar (two rows) lay over the World chip and the first map chips, and over the 🧭 / ⛶ buttons: both start below it */
-  body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{padding-top:calc(var(--nav2-bar-h, 48px) + 12px) !important;}
   body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:calc(var(--nav2-bar-h, 48px) + 12px);} }
-/* 2026-12-16 (package CONQ1, owner 12-14: "no 2.5D or 2D moving background for conquest map"): two layers behind the map: its own art drifting slowly (far) and a drifting mist (near, moves further), both shifting a little with the pointer
-   (--px / --py from JS). Transforms only (compositor); stills at Effects Low, reduced motion, a hidden tab, a fight or the cave screen. Sits under every chip, node and text (z -1 inside the layout). */
+/* 2026-12-16 (CONQ1): moving background = two non-art layers above the still map art, under nodes and text: a mist and drifting cloud shadows (transforms only; JS sets --px/--py) */
 .conquest-layout{isolation:isolate;}
-.cq-par{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; border-radius:inherit; contain:strict;}
-.cq-par i{position:absolute; inset:-7%; display:block; will-change:transform; translate:calc(var(--px, 0px) * var(--k, 1)) calc(var(--py, 0px) * var(--k, 1));}
-.cq-par-a{--k:1; background:var(--map-art) center / cover no-repeat; animation:cqParA 90s ease-in-out infinite alternate;}
-.cq-par-b{--k:2.4; background:radial-gradient(ellipse 38% 20% at 18% 28%, rgba(255,250,228,.20), transparent 72%), radial-gradient(ellipse 42% 22% at 76% 66%, rgba(255,250,228,.16), transparent 72%), radial-gradient(ellipse 30% 16% at 52% 12%, rgba(255,250,228,.14), transparent 72%); animation:cqParB 55s ease-in-out infinite alternate;}
-.cq-par.tier-2 .cq-par-b{background:radial-gradient(ellipse 38% 20% at 18% 28%, rgba(190,222,255,.20), transparent 72%), radial-gradient(ellipse 42% 22% at 76% 66%, rgba(190,222,255,.16), transparent 72%), radial-gradient(ellipse 30% 16% at 52% 12%, rgba(190,222,255,.14), transparent 72%);}
-@keyframes cqParA{from{transform:scale(1.02) translate3d(-1.5%, -1%, 0);} to{transform:scale(1.06) translate3d(1.5%, 1%, 0);}}
+.cq-par{--mist:255,250,228; position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; border-radius:inherit; contain:strict;}
+.cq-par.tier-2{--mist:190,222,255;}
+.cq-par i{position:absolute; inset:-7%; display:block; will-change:transform; animation-timing-function:ease-in-out; animation-iteration-count:infinite; animation-direction:alternate; translate:calc(var(--px, 0px) * var(--k)) calc(var(--py, 0px) * var(--k));}
+.cq-par-b{--k:2.4; animation-name:cqParB; animation-duration:55s; background:radial-gradient(ellipse 38% 20% at 18% 28%, rgba(var(--mist),.20), transparent 72%), radial-gradient(ellipse 42% 22% at 76% 66%, rgba(var(--mist),.16), transparent 72%), radial-gradient(ellipse 30% 16% at 52% 12%, rgba(var(--mist),.14), transparent 72%);}
+.cq-par-c{--k:1.2; animation-name:cqParC; animation-duration:80s; background:radial-gradient(ellipse 30% 22% at 25% 60%, rgba(20,30,40,.16), transparent 70%), radial-gradient(ellipse 34% 20% at 70% 30%, rgba(20,30,40,.13), transparent 70%);}
 @keyframes cqParB{from{transform:translate3d(-5%, 0, 0);} to{transform:translate3d(5%, 2%, 0);}}
+@keyframes cqParC{from{transform:translate3d(-8%, 1%, 0);} to{transform:translate3d(8%, -2%, 0);}}
 html[data-fx="low"] .cq-par i, html[data-fx="none"] .cq-par i{animation:none;}
-#appWrap.in-match .cq-par i, body.cave-screen .cq-par i, html.cq-par-off .cq-par i{animation-play-state:paused;}
+body.cave-screen .cq-par i{animation-play-state:paused;}
 @media (prefers-reduced-motion: reduce){ .cq-par i{animation:none; translate:none;} }
 
 body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(var(--nav2-bar-h, 48px) + env(safe-area-inset-top, 0px) + 24px);}

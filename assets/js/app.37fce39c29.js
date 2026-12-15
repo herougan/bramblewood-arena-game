@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'ee5e4638a451', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '2b76920a3947', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -49045,17 +49045,18 @@ function mountSceneShader(host, opts){
 }
 function conquestShaderHost(){ return document.getElementById('conquestLayout') || document.getElementById('conquestCanvas'); }
 let conquestMapLayer = null;
-let cqParEl = null, cqParRaf = 0;
+let cqParEl = null, cqParRaf = 0, cqParW = innerWidth, cqParH = innerHeight;
 function conquestParallaxMount(layout, map){
-  if(!layout) return; layout.querySelectorAll(':scope > .cq-par').forEach(e=> e.remove());
-  const t2 = tierNum(mapNumberOf(map.id)) === 2;
-  layout.insertAdjacentHTML('afterbegin', `<div class="cq-par${t2 ? ' tier-2' : ''}" aria-hidden="true"><i class="cq-par-a"></i><i class="cq-par-b"></i></div>`);
-  cqParEl = layout.querySelector(':scope > .cq-par');
+  if(!layout) return;
+  const t = performance.now() / 1000, d = s=> `animation-delay:-${(t % (2 * s)).toFixed(1)}s`;
+  layout.insertAdjacentHTML('afterbegin', `<div class="cq-par${tierNum(mapNumberOf(map.id)) >= 2 ? ' tier-2' : ''}" aria-hidden="true"><i class="cq-par-b" style="${d(55)}"></i><i class="cq-par-c" style="${d(80)}"></i></div>`);
+  cqParEl = layout.firstElementChild;
 }
-document.addEventListener('visibilitychange', ()=> document.documentElement.classList.toggle('cq-par-off', document.hidden));
+addEventListener('resize', ()=>{ cqParW = innerWidth; cqParH = innerHeight; }, {passive:true});
 document.addEventListener('pointermove', e=>{
-  if(cqParRaf || !cqParEl || currentTab !== 'play' || document.hidden || reducedMotion() || !fxAtLeast('med')) return;
-  const x = (e.clientX / innerWidth - .5) * -14, y = (e.clientY / innerHeight - .5) * -10;
+  if(!cqParEl || !cqParEl.isConnected || cqParRaf || currentTab !== 'play') return;
+  const fx = document.documentElement.dataset.fx; if(fx === 'low' || fx === 'none') return;
+  const x = (e.clientX / cqParW - .5) * -14, y = (e.clientY / cqParH - .5) * -10;
   cqParRaf = requestAnimationFrame(()=>{ cqParRaf = 0; if(cqParEl){ cqParEl.style.setProperty('--px', x.toFixed(1) + 'px'); cqParEl.style.setProperty('--py', y.toFixed(1) + 'px'); } });
 }, {passive:true});
 function mountMapShader(host, mapId){
