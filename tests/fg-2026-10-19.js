@@ -84,11 +84,32 @@ ok(MAXC.common === 5 && MAXC.uncommon === 4 && MAXC.rare === 3 && MAXC.veryrare 
   F.fuseAllDuplicates(); ok(uids(ctx.myCardCopies.c.map((x, i)=> i)) === 'o1,t1,t2,t3,two', `5. FREELV1 Fuse all extras keeps every enhanced copy (${uids(ctx.myCardCopies.c.map((x, i)=> i))})`);
   const c2 = make({copies: {c: [mk('p', 4)].concat([1, 2, 3, 4, 5, 6].map(k=> mk('i' + k, 3, {free: 3})))}, levels: {c: 4}}), F2 = c2.F; F2.ensureCopyModel(); const m2 = F2.meltCardValue('c', null);
   ok(F2.copySpareIdx('c').length === 0 && F2.disenchantableCopies('c').length === 0 && F2.fuseAllCountFor('c', MAXC.common) === 0 && F2.fuseAllPlan().copies === 0 && m2 && m2.copies === 0, '5. FREELV1 7 enhanced copies (6 inherited) over a limit of 5: none go');
-  // SYNC2's first sync lifts one of this device's own copies to another device's (no uid in common): a melt there must lower it here, or its levels refund twice
+  // SYNC2's first sync lifts one of this device's own copies to another device's (no uid in common): it takes that copy's uid (its gem and
+  // deck pick move with it), so a melt on either device lowers it on the other and its levels refund once, in either order
   const c3 = make({copies: {c: [mk('b', 3)]}, levels: {c: 3}}), F3 = c3.F; F3.ensureCopyModel(); const b = c3.myCardCopies.c[0];
+  const looks = {'~picks': {c: ['b']}}; Object.assign(c3, {myCardSockets: {c: {b: 'fire'}}, saveCardSockets: ()=>{}, deckLooksAll: ()=> looks, saveDeckLooks: ()=>{}});
   F3.cloudApplyCopyLevels([{card_id: 'c', copies: [{u: 'a', l: 10, v: 1}]}], null); const lifted = b.level;
+  ok(lifted === 10 && b.uid === 'a' && c3.myCardSockets.c.a === 'fire' && !('b' in c3.myCardSockets.c) && looks['~picks'].c.join() === 'a', `5. FREELV1 the lift takes the cloud copy's uid, with its gem and deck pick (${b.uid}, ${JSON.stringify(c3.myCardSockets.c)}, ${looks['~picks'].c})`);
   F3.cloudApplyCopyLevels([{card_id: 'c', copies: [{u: 'a', l: 1, v: 1}]}], {c: {a: 10}});
-  ok(lifted === 10 && c3.myCardCopies.c.length === 1 && b.level === 1 && !F3.meltCardValue('c', 'b'), `5. FREELV1 a first-sync pairing follows the other device's copy: its melt there lowers this one (Lv ${lifted} → ${b.level}), no second refund`); }
+  ok(c3.myCardCopies.c.length === 1 && b.level === 1 && !F3.meltCardValue('c', b.uid), `5. FREELV1 the other device melts first: this copy follows it down (Lv ${lifted} → ${b.level}), no second refund`);
+  // the other order (review): B's lift went up first ([b@10]), then A melted a offline and read B's push
+  const A4 = make({copies: {c: [mk('a', 10)]}, levels: {c: 10}}), B4 = make({copies: {c: [mk('b', 3)]}, levels: {c: 3}}); A4.F.ensureCopyModel(); B4.F.ensureCopyModel();
+  B4.F.cloudApplyCopyLevels([{card_id: 'c', copies: [{u: 'a', l: 10, v: 1}]}], null); const pushB = B4.F.cloudCopiesOf('c');
+  const r1 = A4.F.meltCard('c', 'a'); A4.F.cloudApplyCopyLevels([{card_id: 'c', copies: pushB}], {c: {a: 10}}); const r2 = A4.F.meltCardValue('c', (A4.myCardCopies.c[0] || {}).uid);
+  B4.F.cloudApplyCopyLevels([{card_id: 'c', copies: A4.F.cloudCopiesOf('c')}], {c: {a: 10}}); const r3 = B4.F.meltCardValue('c', (B4.myCardCopies.c[0] || {}).uid);
+  ok(r1 && r1.dust === 722 && !r2 && !r3 && A4.myCardCopies.c.length === 1 && B4.myCardCopies.c.length === 1, `5. FREELV1 A's order: B's lift up first, A melts offline, then each reads the other: one refund (${r1 && r1.dust}, then ${r2 && r2.dust} on A, ${r3 && r3.dust} on B)`); }
+// 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): the Blacksmith / castle costs and the market take only copies at their starting level
+{ const mk = (uid, level, extra)=> Object.assign({uid, level, foil: false}, extra || {});
+  const ctx = make({copies: {c: [mk('t10', 10), mk('t9', 9), mk('two', 2), mk('o1', 1), mk('z', 0, {hatch: 1})], r: [mk('r5', 5), mk('r3', 3)], u: [mk('u1', 1), mk('u4', 4), mk('uf', 1, {foil: true}), mk('u1b', 1)]}, levels: {c: 10, r: 5, u: 4}}); ctx.F.ensureCopyModel();
+  Object.assign(ctx, {Registry: {card: id=> ({name: id})}});
+  vm.runInContext(['ownedCount', 'spendableCopyIdx', 'spendableCount', 'spendCopies', 'marketSellIdx', 'ownedForSale'].map(fnSrc).join('\n') + '\nthis.S = {spendCopies, ownedForSale, marketSellIdx: typeof marketSellIdx === "function" ? marketSellIdx : null};', ctx);
+  const left = id=> ctx.myCardCopies[id].map(x=> x.uid).sort().join(',');
+  ok(ctx.S.spendCopies('c', 2) === true && left('c') === 't10,t9,two', `5. FREELV1 spendCopies takes the Lv 0 / Lv 1 copies, not the oldest (Lv 10) (${left('c')})`);
+  ok(ctx.S.spendCopies('c', 1) === false && left('c') === 't10,t9,two', `5. FREELV1 only enhanced copies left: the cost is refused and nothing is taken (${left('c')})`);
+  ok(/spendableCount\(id\) >= n/.test(fnSrc('recipeReady')) && /spendableCount\(id\) >= FUSE_COPIES/.test(fnSrc('fuseCandidates')) && /spendableCount\(id\) < FUSE_COPIES/.test(src), '5. FREELV1 a recipe and the Blacksmith Fuse count only the copies they may take');
+  const mi = ctx.S.marketSellIdx; ok(mi && ctx.myCardCopies.u[mi('u')].uid === 'u1b' && mi('r') === -1 && ctx.S.ownedForSale().join() === 'u', `5. FREELV1 the market lists the weakest copy (u1b), never one above its starting level (c, r: only enhanced copies left) (${ctx.S.ownedForSale()})`);
+  ok(/const idx = marketSellIdx\(id\); if\(idx < 0\) return;/.test(src) && !/copies\.findIndex\(c=>!c\.foil\)/.test(src), '5. FREELV1 the sell form lists marketSellIdx\'s copy');
+  ok(!/melting them gives nothing back/.test(src) && /spent = forgeSpentOn\(id, L\)/.test(fnSrc('meltCardValue')), '5. FREELV1 the copy note says inherited levels are the copy\'s own; a melt refunds forgeSpentOn(id, L)'); }
 
 // ======================= A. per-copy levels again (RW3, 2026-10-23) =======================
 // FG (10-21) made every copy share the card's level; RW3 (owner, 10-23 item 25: "Maybe we should go back to card-based since everything is

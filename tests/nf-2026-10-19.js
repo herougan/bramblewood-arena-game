@@ -84,7 +84,7 @@ function makeCopies(o){
     cardBaseLevel: d=> d ? (d.base != null ? d.base : 1) : 1, cardSourceOf: d=> ({kind: d.src || 'pack'}), statsAtLevel: statsAt,
     getCardLevel: id=> { const d = BASE[id]; const b = d ? (d.base != null ? d.base : 1) : 1; return Math.max(b, Math.min(11, ctx.myCardLevels[id] || 0)); },
     forgeBaseDef: id=> BASE[id], duplicateValue: ()=> ({dust: 10, gold: 5}), noteDuplicateFed: ()=>{}, maxCopiesForRarity: ()=> 3,
-    forgeSpentOn: (id, L)=> ({dust: 100 * L, gold: 50 * L}), levelUpCostRaw: ()=> ({dust: 100, gold: 50}), levelUpMats: ()=> ({}),
+    forgeSpentOn: (id, L)=> ({dust: 100 * Math.max(0, L - 1), gold: 50 * Math.max(0, L - 1)}) /* 2026-12-15 (FREELV1): from the starting level (1), as the real one */, levelUpCostRaw: ()=> ({dust: 100, gold: 50}), levelUpMats: ()=> ({}),
     canDisenchantCard: d=> !!d && d.src !== 'base', isFactionPoolDef: d=> !!(d && d.factionPool) /* 2026-12-01 (FACTION2) */, disenchantValue: ()=> 7, grantCurrency: (k, v)=>{ ctx.myCurrencies[k] += v; }, saveCurrencies: ()=>{},
     ratingWeightOf: ()=> 1, ratingLevelFactor: L=> L, deckLevelFrom: ()=> -1};
   ctx.getCardDefs = ()=>{ const out = {}; Object.keys(BASE).forEach(id=>{ const d = BASE[id], L = ctx.getCardLevel(id), st = statsAt(d, L); out[id] = Object.assign({}, d, st, {level: L}); }); return Object.assign(out, ctx.matchDefsOverlay); };
@@ -146,8 +146,8 @@ function makeCopies(o){
   // 2026-12-15 (package FREELV1): the pairing takes a spare first; the inherited Lv 5 copies are enhanced, not spares, and stay Lv 5
   ok(Math.max(...a.map(c=> c.level)) === 8 && ctx.myCardLevels.x === 8 && a.filter(c=> c.level === 8).length === 1 && a.filter(c=> c.level === 5).length === 3, '3. another device\'s Lv 8 copy lifts one unmatched copy here (a spare), not the inherited Lv 5 ones');
   // ---- melting: 2026-12-15 (package FREELV1, owner 19:17): inherited levels refund like paid ones
-  const inh = a.find(c=> c.free === 5 && c.level === 5); const mv = C.meltCardValue('x', inh.uid), s5 = ctx.forgeSpentOn('x', 5), s1 = ctx.forgeSpentOn('x', 1);
-  ok(mv && mv.level === 5 && mv.dust === 7 * mv.copies + Math.round((s5.dust - s1.dust) * 0.97) && mv.gold === Math.round((s5.gold - s1.gold) * 0.97), `3. melting a copy whose levels were inherited refunds them (97%) (${JSON.stringify(mv)})`); }
+  const inh = a.find(c=> c.free === 5 && c.level === 5); const mv = C.meltCardValue('x', inh.uid), s5 = ctx.forgeSpentOn('x', 5);
+  ok(mv && mv.level === 5 && mv.dust === 7 * mv.copies + Math.round(s5.dust * 0.97) && mv.gold === Math.round(s5.gold * 0.97), `3. melting a copy whose levels were inherited refunds them (97%) (${JSON.stringify(mv)})`); }
 // ---- 4. Fuse all extras: the highest level first, then the finest foil, then the oldest
 { const mk = (uid, level, extra)=> Object.assign({uid, level, foil:false}, extra || {});
   const copies = {

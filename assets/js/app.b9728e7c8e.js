@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'dcc9d580dd94', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '9738087c25e0', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -11429,6 +11429,9 @@ function fuseAllCountFor(id, cap){ if(isFactionPoolDef(getCardDefs()[id])) retur
 function cloudCopiesOf(id){ const a = myCardCopies[id] || []; if(!a.length) return typeof myUnlockedCardIds !== 'undefined' && myUnlockedCardIds.has(id) ? [] : null;
   return copyOrder(id).slice(0, 200).map((i, k)=>{ const c = a[i], L = copyLevel(id, c), o = {u: c.uid, l: L}, fr = Math.min(L, c.free | 0);
     if(!k) o.v = 1; if(c.foil) o.f = c.finish || 1; if(c.shiny) o.s = 1; if(fr > 0) o.i = fr; return o; }); }
+function copyRekey(id, c, u){ const old = c.uid; c.uid = u; if(!old || old === u) return;
+  const m = typeof myCardSockets !== 'undefined' && myCardSockets[id]; if(m && m[old] != null && m[u] == null){ m[u] = m[old]; delete m[old]; try{ saveCardSockets(); }catch(e){} }
+  try{ const p = typeof deckLooksAll === 'function' && deckLooksAll()['~picks']; if(p && Array.isArray(p[id]) && p[id].includes(old)){ p[id] = p[id].map(x=> x === old ? u : x); saveDeckLooks(); } }catch(e){} }
 function cloudApplyCopyLevels(rows, base){
   if(!copyModelOn()) return 0; let changed = 0; const otherTab = typeof copiesOtherTab === 'function' && copiesOtherTab();
   const lv = x=> Math.max(0, Math.min(LIMIT_BREAK_LEVEL, x | 0)), fin = e=> typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f) ? e.f : undefined;
@@ -11441,8 +11444,8 @@ function cloudApplyCopyLevels(rows, base){
     if(!list){ const lvl = lv(r.level); if(n0 && lvl > topCopyLevel(id)){ const c = a[bestCopyIdx(id)]; c.level = lvl; if(lvl > 0) delete c.hatch; changed++; syncBestLevel(id); } return; }
     const S = new Map(); list.forEach(e=>{ if(e && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) && !S.has(e.u)) S.set(e.u, e); });
     const ours = !list.length || !!(list[0] && list[0].v === 1), add = [];
-    a.forEach(c=>{ const u = S.has(c.uid) ? c.uid : c.pair, e = S.get(u); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && u in bm ? lv(bm[u]) : null;
-      const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); if(u === c.uid) looks(c, e); });
+    a.forEach(c=>{ const e = S.get(c.uid); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && c.uid in bm ? lv(bm[c.uid]) : null;
+      const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); looks(c, e); });
     const mine = copyOrder(id).map(i=> a[i]).filter(c=> !S.has(c.uid)), theirs = Array.from(S.values()).filter(e=> !a.some(c=> c.uid === e.u));
     if(bm){
       if(ours && !otherTab && S.size < 200) mine.forEach(c=>{ if(c.uid in bm && !(typeof socketGemByUid === 'function' && socketGemByUid(c.uid))){ a.splice(a.indexOf(c), 1); changed++; } });
@@ -11450,9 +11453,9 @@ function cloudApplyCopyLevels(rows, base){
     } else {
       const spare = mine.filter(c=> copyIsPlain(c) && !c.m && !copyPaidLevels(id, c)), rest = mine.filter(c=> !spare.includes(c));
       theirs.sort((x, y)=> lv(y.l) - lv(x.l)).forEach(e=>{ const l = lv(e.l), k = spare.findIndex(c=> copyLevel(id, c) <= l);
-        if(k >= 0){ const c = spare.splice(k, 1)[0]; c.uid = e.u; take(id, c, e); looks(c, e); return; }
+        if(k >= 0){ const c = spare.splice(k, 1)[0]; copyRekey(id, c, e.u); take(id, c, e); looks(c, e); return; }
         const c = rest.shift() || spare.shift(); if(!c){ add.push(e); return; }
-        if(l > copyLevel(id, c)){ c.level = l; if(l > 0) delete c.hatch; c.free = Math.max(c.free | 0, l); c.pair = e.u; changed++; } });
+        if(l > copyLevel(id, c)){ copyRekey(id, c, e.u); c.level = l; if(l > 0) delete c.hatch; c.free = Math.max(c.free | 0, l); changed++; } });
     }
     add.forEach(e=>{ const c = {foil: false, uid: e.u}; take(id, c, e); looks(c, e); a.push(c); });
     if(add.length && !n0) myCardCopies[id] = a;
@@ -11506,7 +11509,7 @@ function meltCardValue(id, uid){
   if(!copyModelOn()) return null;
   copyModelSync(id);
   const c = copyByUid(id, uid), L = copyLevel(id, c), cr = forgeCreditOf(id), spare = disenchantableCopies(id, c && c.uid);
-  const all = forgeSpentOn(id, L), inh = forgeSpentOn(id, base), spent = {dust: Math.max(0, all.dust - inh.dust), gold: Math.max(0, all.gold - inh.gold)};
+  const spent = forgeSpentOn(id, L);
   const copiesDust = spare.reduce((t, i)=> t + disenchantValue(d, copies[i]), 0);
   const v = {dust: copiesDust + Math.round((spent.dust + cr.dust) * 0.97), gold: Math.round((spent.gold + cr.gold) * 0.97), copies: spare.length, level: L, base, uid: c && c.uid};
   return (v.dust || v.gold) ? v : null;
@@ -43160,10 +43163,12 @@ const SMITH_RECIPES = [
 const FUSE_COPIES = 3;
 let smithSel = 0;
 function ownedCount(id){ return (myCardCopies[id]||[]).length; }
+function spendableCopyIdx(id){ const a = myCardCopies[id]||[], b = copyBaseLevelOf(id);
+  return a.map((c, i)=> ({i, L: copyLevel(id, c), w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0)})).filter(x=> x.L <= b).sort((x, y)=> x.w - y.w || x.L - y.L).map(x=> x.i); }
+function spendableCount(id){ return spendableCopyIdx(id).length; }
 function spendCopies(id, n){
-  const arr = (myCardCopies[id]||[]).slice(); if(arr.length < n) return false;
-  const order = arr.map((c, i)=> ({i, w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0) + (c && c.level ? 1 : 0)})).sort((a,b)=> a.w - b.w).slice(0, n).map(x=> x.i);
-  myCardCopies[id] = arr.filter((c, i)=> !order.includes(i)); saveCardCopies(); return true;
+  const take = spendableCopyIdx(id).slice(0, n); if(take.length < n) return false;
+  myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> !take.includes(i)); saveCardCopies(); return true;
 }
 const CRAFT_NEEDS_HELD_TIP = 'You need to have held this card once to craft it.';
 function craftNeedsHeld(id){
@@ -43179,10 +43184,10 @@ function smithRecipeVisible(r){
   return !craftNeedsHeld(r.out);
 }
 function visibleSmithIdx(){ return SMITH_RECIPES.map((r, i)=> smithRecipeVisible(r) ? i : -1).filter(i=> i >= 0); }
-function recipeReady(r){ return canCraftCard(r.out) && Object.entries(r.needs).every(([id, n])=> ownedCount(id) >= n) && canAffordCost(r.cost); }
+function recipeReady(r){ return canCraftCard(r.out) && Object.entries(r.needs).every(([id, n])=> spendableCount(id) >= n) && canAffordCost(r.cost); }
 function fuseCandidates(){
   const defs = getCardDefs();
-  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && cardSourceOf(defs[id]).kind !== 'base' && !isFactionPoolDef(defs[id])   && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
+  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && spendableCount(id) >= FUSE_COPIES   && cardSourceOf(defs[id]).kind !== 'base' && !isFactionPoolDef(defs[id])   && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
     .sort((a,b)=> ownedCount(b) - ownedCount(a));
 }
 const FUSE_LADDER = ['common','uncommon','rare','veryrare','superrare','epic'];
@@ -43193,7 +43198,7 @@ function blacksmithHTML(){
   const mat = ['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale'].map(id=> defs[id] ? `<span class="sm-mat" title="${escapeAttr(defs[id].name)}">${defs[id].icon} <b>${ownedCount(id)}</b><small>${escapeHtml(defs[id].name)}</small></span>` : '').join('');
   const list = vis.length ? SMITH_RECIPES.map((x, i)=>{ const d = defs[x.out]; if(!d || !vis.includes(i)) return ''; const ok = recipeReady(x);
     return `<button type="button" class="sm-recipe ${i===smithSel ? 'on' : ''} ${ok ? 'is-ready' : ''}" data-smith="${i}" aria-pressed="${i===smithSel}"><span class="sm-ico">${d.icon}</span><span><b>${escapeHtml(d.name)}</b><small>${escapeHtml(rarityDef(d.rarity||'common').label)} · ${ownedCount(x.out) ? `you have ${ownedCount(x.out)}` : 'not made yet'}</small></span>${ok ? '<i class="sm-dot" title="You can craft this">●</i>' : ''}</button>`; }).join('') : '<p class="panel-sub">No recipes yet. Collect Materia and cards on the road, and recipes that use them appear here.</p>';
-  const needs = out ? Object.entries(r.needs).map(([id, n])=>{ const d = defs[id] || {name:id, icon:'❔'}; const have = ownedCount(id);
+  const needs = out ? Object.entries(r.needs).map(([id, n])=>{ const d = defs[id] || {name:id, icon:'❔'}; const have = spendableCount(id);
     return `<span class="sm-need ${have >= n ? 'ok' : 'short'}" data-defid="${escapeAttr(id)}">${d.icon||''} ${escapeHtml(d.name)} <b>${Math.min(have, n)}/${n}</b></span>`; }).join('') : '';
   const fz = fuseCandidates();
   return `<section class="smithy" aria-label="Blacksmith">
@@ -43236,7 +43241,7 @@ function wireBlacksmith(root){
   };
   root.querySelectorAll('[data-fuse]').forEach(b=> b.onclick = async ()=>{
     const id = b.dataset.fuse, defs = getCardDefs(), to = fuseTargetRarity(defs[id] && defs[id].rarity);
-    if(!to || ownedCount(id) <= FUSE_COPIES) return;
+    if(!to || ownedCount(id) <= FUSE_COPIES || spendableCount(id) < FUSE_COPIES) return;
     const pool = Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x])   && ['pack','map'].includes(cardSourceOf(defs[x]).kind));
     if(!pool.length){ showToast(TX('toast.nothing-to-fuse-into-yet'), 'warn'); return; }
     const ok = await bwConfirm({title:TX('dialog.fuse'), body:TX('dialog.melt-copies-of-into-one-random', {FUSE_COPIES, v2: defs[id].name, v3: rarityDef(to).label}), okLabel:TX('dialog.fuse-2')});
@@ -48308,8 +48313,9 @@ function marketBrowseHTML(){
       ${mine ? '<button type="button" class="btn small" disabled>Your listing</button>' : `<button type="button" class="btn small primary" data-mk-buy="${l.id}" ${afford||!isSignedIn()?'':'disabled'} title="${afford?'':'Not enough '+escapeAttr((CURRENCY_META[l.currency]||{}).label||'')}">Buy</button>`}
     </div>`; }).join('')}</div>`;
 }
+function marketSellIdx(id){ const a = myCardCopies[id] || [], o = copyOrder(id), i = o[o.length - 1]; return a.length > 1 && copyLevel(id, a[i]) <= copyBaseLevelOf(id) ? i : -1; }
 function ownedForSale(){
-  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id)).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
+  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id) && marketSellIdx(id) >= 0).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
 }
 function marketSellHTML(){
   if(!isSignedIn()) return `<p class="fr-empty">Sign in to sell cards.</p><button type="button" class="btn primary" id="mkSignIn">Sign in</button>`;
@@ -48409,8 +48415,8 @@ function renderMarketInto(body){
   if(form) form.onsubmit = async e=>{
     e.preventDefault();
     const id = Market.sellId; const copies = myCardCopies[id]||[]; if(copies.length < 2) return;
+    const idx = marketSellIdx(id); if(idx < 0) return;
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
-    let idx = copies.findIndex(c=>!c.foil); if(idx<0) idx = 0;
     try{
       const args = {p_card: id, p_foil: !!copies[idx].foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
       let { error } = await rpcV2('create_listing', args);

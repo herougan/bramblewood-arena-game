@@ -17356,8 +17356,7 @@ function ownsShiny(id){ return (myCardCopies[id]||[]).some(c=> c && c.shiny); }
 //   uid    a stable id for the copy (the Forge's copy picker and the cloud row point at it)
 //   level  its level: the card's starting level for a new copy; 0 for a fresh hatchling (marked hatch:1)
 //   cr     its Forge credit {dust, gold} (duplicates fed to it), spent before the wallet when that copy is tempered
-//   free   levels it inherited from the old shared level (the move below): melting them gives nothing back, and they don't keep
-//          the copy out of "Fuse all extras" or "Disenchant extras" (only levels paid for on a copy do)
+//   free   levels it inherited from the old shared level (the move below; sent as `i`): 2026-12-15 (FREELV1) the copy's own, refunded and enhanced
 //   m      a copy of a Base card made for a deck or the Forge (Base cards are unlimited): never fed, fused or melted as a
 //          spare, and not a lifetime duplicate
 // Array order is age: index 0 is the oldest copy. myCardLevels[id] stays the level of your BEST copy (what the Codex, the Nest,
@@ -17585,6 +17584,10 @@ function fuseAllCountFor(id, cap){ if(isFactionPoolDef(getCardDefs()[id])) retur
 function cloudCopiesOf(id){ const a = myCardCopies[id] || []; if(!a.length) return typeof myUnlockedCardIds !== 'undefined' && myUnlockedCardIds.has(id) ? [] : null;
   return copyOrder(id).slice(0, 200).map((i, k)=>{ const c = a[i], L = copyLevel(id, c), o = {u: c.uid, l: L}, fr = Math.min(L, c.free | 0);
     if(!k) o.v = 1; if(c.foil) o.f = c.finish || 1; if(c.shiny) o.s = 1; if(fr > 0) o.i = fr; return o; }); }
+// 2026-12-15 (package FREELV1): a copy that takes a cloud copy's uid keeps its socketed gem and the active deck's pick of it
+function copyRekey(id, c, u){ const old = c.uid; c.uid = u; if(!old || old === u) return;
+  const m = typeof myCardSockets !== 'undefined' && myCardSockets[id]; if(m && m[old] != null && m[u] == null){ m[u] = m[old]; delete m[old]; try{ saveCardSockets(); }catch(e){} }
+  try{ const p = typeof deckLooksAll === 'function' && deckLooksAll()['~picks']; if(p && Array.isArray(p[id]) && p[id].includes(old)){ p[id] = p[id].map(x=> x === old ? u : x); saveDeckLooks(); } }catch(e){} }
 // 2026-12-15 (package SYNC2): the cloud's copies merged three-way into this device's against base (the cloud at this device's last sync; null: a first sync pairs, never removes); only a SYNC2 row written while this tab saved the copies last removes a copy.
 function cloudApplyCopyLevels(rows, base){
   if(!copyModelOn()) return 0; let changed = 0; const otherTab = typeof copiesOtherTab === 'function' && copiesOtherTab();
@@ -17598,9 +17601,8 @@ function cloudApplyCopyLevels(rows, base){
     if(!list){ const lvl = lv(r.level); if(n0 && lvl > topCopyLevel(id)){ const c = a[bestCopyIdx(id)]; c.level = lvl; if(lvl > 0) delete c.hatch; changed++; syncBestLevel(id); } return; }
     const S = new Map(); list.forEach(e=>{ if(e && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) && !S.has(e.u)) S.set(e.u, e); });
     const ours = !list.length || !!(list[0] && list[0].v === 1), add = []; // older builds send null for none and never mark
-    // 2026-12-15 (package FREELV1): a copy a first sync lifted (c.pair) follows that cloud copy's level, so a melt of it elsewhere lowers this one (one refund)
-    a.forEach(c=>{ const u = S.has(c.uid) ? c.uid : c.pair, e = S.get(u); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && u in bm ? lv(bm[u]) : null;
-      const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); if(u === c.uid) looks(c, e); });
+    a.forEach(c=>{ const e = S.get(c.uid); if(!e) return; const L = copyLevel(id, c), l = lv(e.l), b = bm && c.uid in bm ? lv(bm[c.uid]) : null;
+      const cloudWins = b == null || (L !== b && l !== b) ? l > L : (L === b && l !== L); if(cloudWins) take(id, c, e); looks(c, e); });
     const mine = copyOrder(id).map(i=> a[i]).filter(c=> !S.has(c.uid)), theirs = Array.from(S.values()).filter(e=> !a.some(c=> c.uid === e.u));
     if(bm){
       if(ours && !otherTab && S.size < 200) mine.forEach(c=>{ if(c.uid in bm && !(typeof socketGemByUid === 'function' && socketGemByUid(c.uid))){ a.splice(a.indexOf(c), 1); changed++; } });
@@ -17608,9 +17610,10 @@ function cloudApplyCopyLevels(rows, base){
     } else {
       const spare = mine.filter(c=> copyIsPlain(c) && !c.m && !copyPaidLevels(id, c)), rest = mine.filter(c=> !spare.includes(c));
       theirs.sort((x, y)=> lv(y.l) - lv(x.l)).forEach(e=>{ const l = lv(e.l), k = spare.findIndex(c=> copyLevel(id, c) <= l);
-        if(k >= 0){ const c = spare.splice(k, 1)[0]; c.uid = e.u; take(id, c, e); looks(c, e); return; }
+        if(k >= 0){ const c = spare.splice(k, 1)[0]; copyRekey(id, c, e.u); take(id, c, e); looks(c, e); return; }
         const c = rest.shift() || spare.shift(); if(!c){ add.push(e); return; }
-        if(l > copyLevel(id, c)){ c.level = l; if(l > 0) delete c.hatch; c.free = Math.max(c.free | 0, l); c.pair = e.u; changed++; } });
+        // 2026-12-15 (package FREELV1): a lifted copy becomes that cloud copy (its uid), so a melt of it on either device lowers it on the other (one refund)
+        if(l > copyLevel(id, c)){ copyRekey(id, c, e.u); c.level = l; if(l > 0) delete c.hatch; c.free = Math.max(c.free | 0, l); changed++; } });
     }
     add.forEach(e=>{ const c = {foil: false, uid: e.u}; take(id, c, e); looks(c, e); a.push(c); });
     if(add.length && !n0) myCardCopies[id] = a;
@@ -17696,7 +17699,7 @@ function meltCardValue(id, uid){
   copyModelSync(id);
   // 2026-12-15 (package FREELV1, owner 19:17): every level above the starting one refunds, inherited (c.free) or paid
   const c = copyByUid(id, uid), L = copyLevel(id, c), cr = forgeCreditOf(id), spare = disenchantableCopies(id, c && c.uid);
-  const all = forgeSpentOn(id, L), inh = forgeSpentOn(id, base), spent = {dust: Math.max(0, all.dust - inh.dust), gold: Math.max(0, all.gold - inh.gold)};
+  const spent = forgeSpentOn(id, L); // from the starting level
   const copiesDust = spare.reduce((t, i)=> t + disenchantValue(d, copies[i]), 0);
   const v = {dust: copiesDust + Math.round((spent.dust + cr.dust) * 0.97), gold: Math.round((spent.gold + cr.gold) * 0.97), copies: spare.length, level: L, base, uid: c && c.uid};
   return (v.dust || v.gold) ? v : null;
@@ -62198,11 +62201,15 @@ const SMITH_RECIPES = [
 const FUSE_COPIES = 3;
 let smithSel = 0;
 function ownedCount(id){ return (myCardCopies[id]||[]).length; }
-// Take n copies, plainest first (never a foil or Shiny one while a plain copy is left).
+// The copies a cost may take, plainest then lowest level first (never a foil or Shiny one while a plain copy is left).
+// 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): only copies at or below their starting level.
+function spendableCopyIdx(id){ const a = myCardCopies[id]||[], b = copyBaseLevelOf(id);
+  return a.map((c, i)=> ({i, L: copyLevel(id, c), w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0)})).filter(x=> x.L <= b).sort((x, y)=> x.w - y.w || x.L - y.L).map(x=> x.i); }
+function spendableCount(id){ return spendableCopyIdx(id).length; }
+// Take n of them; too few: nothing is taken (false).
 function spendCopies(id, n){
-  const arr = (myCardCopies[id]||[]).slice(); if(arr.length < n) return false;
-  const order = arr.map((c, i)=> ({i, w: (c && c.shiny ? 4 : 0) + (c && c.foil ? 2 : 0) + (c && c.level ? 1 : 0)})).sort((a,b)=> a.w - b.w).slice(0, n).map(x=> x.i);
-  myCardCopies[id] = arr.filter((c, i)=> !order.includes(i)); saveCardCopies(); return true;
+  const take = spendableCopyIdx(id).slice(0, n); if(take.length < n) return false;
+  myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> !take.includes(i)); saveCardCopies(); return true;
 }
 // Crafting needs a held card (2026-10-14, user: "Btw, you can't craft a card unless you've unlocked it - not just seen it. You must
 // have held it before."): seeing a card (Codex, a fight, a pack list) is not enough; it must be in myUnlockedCardIds. Materia
@@ -62226,10 +62233,10 @@ function smithRecipeVisible(r){
   return !craftNeedsHeld(r.out);
 }
 function visibleSmithIdx(){ return SMITH_RECIPES.map((r, i)=> smithRecipeVisible(r) ? i : -1).filter(i=> i >= 0); }
-function recipeReady(r){ return canCraftCard(r.out) && Object.entries(r.needs).every(([id, n])=> ownedCount(id) >= n) && canAffordCost(r.cost); }
+function recipeReady(r){ return canCraftCard(r.out) && Object.entries(r.needs).every(([id, n])=> spendableCount(id) >= n) && canAffordCost(r.cost); } // FREELV1: enhanced copies are never spent
 function fuseCandidates(){
   const defs = getCardDefs();
-  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && cardSourceOf(defs[id]).kind !== 'base' && !isFactionPoolDef(defs[id]) /* FACTION2 (2026-12-01) */ && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
+  return Object.keys(myCardCopies).filter(id=> defs[id] && ownedCount(id) > FUSE_COPIES && spendableCount(id) >= FUSE_COPIES /* FREELV1 */ && cardSourceOf(defs[id]).kind !== 'base' && !isFactionPoolDef(defs[id]) /* FACTION2 (2026-12-01) */ && defs[id].cardType !== 'materia' && fuseTargetRarity(defs[id].rarity))
     .sort((a,b)=> ownedCount(b) - ownedCount(a));
 }
 const FUSE_LADDER = ['common','uncommon','rare','veryrare','superrare','epic'];
@@ -62240,7 +62247,7 @@ function blacksmithHTML(){
   const mat = ['iron-shard','river-pearl','tempering-stone','ember-core','dragon-scale'].map(id=> defs[id] ? `<span class="sm-mat" title="${escapeAttr(defs[id].name)}">${defs[id].icon} <b>${ownedCount(id)}</b><small>${escapeHtml(defs[id].name)}</small></span>` : '').join('');
   const list = vis.length ? SMITH_RECIPES.map((x, i)=>{ const d = defs[x.out]; if(!d || !vis.includes(i)) return ''; const ok = recipeReady(x);
     return `<button type="button" class="sm-recipe ${i===smithSel ? 'on' : ''} ${ok ? 'is-ready' : ''}" data-smith="${i}" aria-pressed="${i===smithSel}"><span class="sm-ico">${d.icon}</span><span><b>${escapeHtml(d.name)}</b><small>${escapeHtml(rarityDef(d.rarity||'common').label)} · ${ownedCount(x.out) ? `you have ${ownedCount(x.out)}` : 'not made yet'}</small></span>${ok ? '<i class="sm-dot" title="You can craft this">●</i>' : ''}</button>`; }).join('') : '<p class="panel-sub">No recipes yet. Collect Materia and cards on the road, and recipes that use them appear here.</p>';
-  const needs = out ? Object.entries(r.needs).map(([id, n])=>{ const d = defs[id] || {name:id, icon:'❔'}; const have = ownedCount(id);
+  const needs = out ? Object.entries(r.needs).map(([id, n])=>{ const d = defs[id] || {name:id, icon:'❔'}; const have = spendableCount(id);
     return `<span class="sm-need ${have >= n ? 'ok' : 'short'}" data-defid="${escapeAttr(id)}">${d.icon||''} ${escapeHtml(d.name)} <b>${Math.min(have, n)}/${n}</b></span>`; }).join('') : '';
   const fz = fuseCandidates();
   return `<section class="smithy" aria-label="Blacksmith">
@@ -62283,7 +62290,7 @@ function wireBlacksmith(root){
   };
   root.querySelectorAll('[data-fuse]').forEach(b=> b.onclick = async ()=>{
     const id = b.dataset.fuse, defs = getCardDefs(), to = fuseTargetRarity(defs[id] && defs[id].rarity);
-    if(!to || ownedCount(id) <= FUSE_COPIES) return;
+    if(!to || ownedCount(id) <= FUSE_COPIES || spendableCount(id) < FUSE_COPIES) return;
     const pool = Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x]) /* 2026-10-19 (package EE) */ && ['pack','map'].includes(cardSourceOf(defs[x]).kind));
     if(!pool.length){ showToast(TX('toast.nothing-to-fuse-into-yet'), 'warn'); return; }
     const ok = await bwConfirm({title:TX('dialog.fuse'), body:TX('dialog.melt-copies-of-into-one-random', {FUSE_COPIES, v2: defs[id].name, v3: rarityDef(to).label}), okLabel:TX('dialog.fuse-2')});
@@ -69078,8 +69085,10 @@ function marketBrowseHTML(){
     </div>`; }).join('')}</div>`;
 }
 // 2026-12-15 (package SYNC2): cards with 2 copies or more (the last copy stays)
+// 2026-12-15 (package FREELV1, owner 17:59 "Never destroy enhanced copies"): the copy a listing takes: your weakest, never the last one nor one above its starting level (-1)
+function marketSellIdx(id){ const a = myCardCopies[id] || [], o = copyOrder(id), i = o[o.length - 1]; return a.length > 1 && copyLevel(id, a[i]) <= copyBaseLevelOf(id) ? i : -1; }
 function ownedForSale(){
-  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id)).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
+  return Object.keys(myCardCopies).filter(id=> (myCardCopies[id]||[]).length>1 && Registry.card(id) && marketSellIdx(id) >= 0).sort((a,b)=> Registry.card(a).name.localeCompare(Registry.card(b).name));
 }
 function marketSellHTML(){
   if(!isSignedIn()) return `<p class="fr-empty">Sign in to sell cards.</p><button type="button" class="btn primary" id="mkSignIn">Sign in</button>`;
@@ -69182,9 +69191,8 @@ function renderMarketInto(body){
   if(form) form.onsubmit = async e=>{
     e.preventDefault();
     const id = Market.sellId; const copies = myCardCopies[id]||[]; if(copies.length < 2) return; // 2026-12-15 (package SYNC2): the last copy stays, as a melt keeps one
+    const idx = marketSellIdx(id); if(idx < 0) return;
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
-    // Sell a non-foil copy when there is one; foils only when that's all you have.
-    let idx = copies.findIndex(c=>!c.foil); if(idx<0) idx = 0;
     try{
       // create_listing_v2 checks the card is in the saved collection (player_card_unlocks). If this browser's unlocks haven't
       // been saved yet, save them and try once more. Listing still takes the copy out of the collection here (cancel gives
