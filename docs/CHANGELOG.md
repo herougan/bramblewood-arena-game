@@ -1,3 +1,7 @@
+## 2026-12-17 Package SKALIGN2 - Maps 21-40 premiere layout and card lists (owner 00:18: variety of creatures)
+- **Players:** a few Maps 21-40 cards change places (Owl Sentinel to the Shore, Eagle Diver for the Golden Eagle on Map 24, tundra cards on Map 38). Expose, Prepare now premiere on 22, Daunt on 28.
+- `canonical/map-skills.json` (6 rows), `canonical/map-pools.json`, fight decks 68-x, 20-5, 21-5, `docs/design/skalign2-2026-12-17.md`, decisions SKALIGN2-1/2.
+
 ## 2026-12-16 Package PREMIER2 - every Maps 0-40 map premieres a skill (proposal, owner 23:07)
 - **Nothing player-visible.** Measured the skills each map premieres, counting side maps at the map they open after. Before: the 7 side maps that open by Map 40 premiere nothing on the sheet (no row); Maps 21 and 24 premiere 5. Proposed: none of the owner's picks move. The Owl Sentinel goes 21→22 (Expose, Prepare). The Golden Eagle leaves 24 (Daunt premieres on 28). New side rows: Glimmer Depths Electricity, Deep Dark Inherent Darkness, Mycelium Deep Poison Barbs and Fire Bolt, Grotto Stealth, Sunken Grove Tangle (Murgle Mayhem exempt). Three suggested skills: Earthquake (Volcano Lair), Darksight (Grotto), Immunity (Sunken Grove).
 - Files: `docs/design/premier2-2026-12-16.md`, `canonical/map-skills.premier2-proposal.json` (the live sheet is untouched), decisions PREMIER2-1 and PREMIER2-2, log `docs/design/premier2-log-2026-12-16.md`.

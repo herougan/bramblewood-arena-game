@@ -895,7 +895,6 @@
    "cards": [
     "bear-cub",
     "cone-cutter-squirrel",
-    "owl-sentinel",
     "snowshoe-hare",
     "woodland-caribou",
     "mallard-halberdier",
@@ -908,7 +907,8 @@
     "timber-wolf-pack",
     "wolfsbane-harrier",
     "icefletch-fox",
-    "snow-bunting-archer"
+    "snow-bunting-archer",
+    "owl-nightwatch"
    ],
    "submaps": {},
    "special": [
@@ -1118,7 +1118,6 @@
     "snow-leopard",
     "gale-swift",
     "eagle-owl-quartermaster",
-    "golden-eagle-diver",
     "anvil-thrush",
     "pika-hoarder",
     "quill-flinger-porcupine",
@@ -1128,7 +1127,8 @@
     "skunk-gasser",
     "raccoon-bandit",
     "raccoon-warlord",
-    "field-mouse"
+    "field-mouse",
+    "eagle-diver"
    ],
    "submaps": {},
    "special": [
@@ -1150,13 +1150,13 @@
     "pika-hoarder",
     "eyrie-warden",
     "alpine-marmot",
-    "marsh-mallow-hare",
-    "newt-doctor",
+    "musk-ox-matriarch",
+    "frost-thistle-lynx",
     "stonedrop-vulture",
     "snowcock",
     "himalayan-jumping-spider",
     "scree-goat",
-    "cave-warlord",
+    "saiga",
     "permafrost-mammoth",
     "alpine-avalanche"
    ],
@@ -1384,7 +1384,8 @@
      "electric-ray",
      "horseshoe-crab",
      "pincushion-urchin",
-     "orca-vanguard"
+     "orca-vanguard",
+     "fruit-bat-familiar"
     ],
     "mlb": [
      "baby-bat",
@@ -1663,7 +1664,8 @@
     "greenland-shark",
     "lemming-swarm",
     "puffin-diver",
-    "grey-seal-bull"
+    "grey-seal-bull",
+    "owl-sentinel"
    ],
    "submaps": {},
    "special": []
@@ -1717,8 +1719,7 @@
     "magpie-collector",
     "ore-smelter-mole",
     "badger-sapper",
-    "pika-hoarder",
-    "quarry-mole"
+    "pika-hoarder"
    ],
    "submaps": {},
    "special": []

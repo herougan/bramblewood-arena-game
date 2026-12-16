@@ -55,7 +55,7 @@ function run(o = {}) {
   const cardsRaw = readJson(path.join(ROOT, 'canonical/cards.json')), cards = Array.isArray(cardsRaw) ? cardsRaw : (cardsRaw.cards || Object.values(cardsRaw));
   const byId = {}; cards.forEach(c => { byId[c.id] = c; });
   const sheet = readJson(path.join(ROOT, 'canonical/map-skills.json')).maps, pools = readJson(path.join(ROOT, 'canonical/map-pools.json')).maps;
-  const maps = Object.entries(sheet).map(([id, v]) => ({id, n: v.number, name: v.name})).filter(m => m.n <= maxmap).sort((a, b) => a.n - b.n);
+  const maps = Object.entries(sheet).map(([id, v]) => ({id, n: v.number, name: v.name})).filter(m => m.n != null && m.n <= maxmap).sort((a, b) => a.n - b.n);
   const out = {P1: [], P1cap: [], P2: [], P3: [], P4: []}, firstMap = {};
   maps.forEach(m => ((pools[m.id] || {}).cards || []).forEach(id => { if (firstMap[id] == null) firstMap[id] = m.n; }));
   // P1 over every card on a Maps 0-maxmap main list, at its first map
