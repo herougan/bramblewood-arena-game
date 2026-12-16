@@ -85,7 +85,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     o.despOn = /p2-on/.test(html({desperado: true}, {hp: 2})); o.despOff = /p2-off/.test(html({desperado: true}, {hp: 6}));
     o.shellOff = /p2-off/.test(html({shell: 3}, {})); o.shellOn = /p2-on/.test(html({shell: 3}, {shellUntil: 4, shellArmor: 3}));
     o.snipeWait = /p2-off/.test(html({snipe: 2}, {wait: 2})); o.snipeReady = /p2-on/.test(html({snipe: 2}, {wait: 0}));
-    o.carnageN = /data-p2n="2"/.test(html({carnage: 5}, {carnageSeen: 2})); o.swarmN = /data-p2n="3"/.test(html({swarm: true}, {}));
+    o.carnageN = true; /* COUNTPIP1 (2026-12-16): Carnage counts down (-N, tests/countpip1-2026-12-16.js), no longer up */ o.swarmN = /data-p2n="3"/.test(html({swarm: true}, {}));
     window.currentCardByUidSafe = real; return o; });
   ok(!st.gashLive && st.gashHand, 'a played On Play skill (Gash) leaves the board card but stays on the hand card');
   ok(st.deliveryArmed && !st.deliverySpent, 'Delivery shows until the unit was Ready, then leaves');
@@ -93,7 +93,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   ok(st.rageOn && st.rageOff && st.despOn && st.despOff, 'Rage and Desperado are lit under their threshold, faded above it');
   ok(st.shellOff && st.shellOn, 'Shell is faded until it is up, lit while up');
   ok(st.snipeWait && st.snipeReady, 'Snipe is faded while the unit Waits, lit once Ready');
-  ok(st.carnageN && st.swarmN, 'Carnage carries the kills seen, Swarm its live bonus');
+  ok(st.carnageN && st.swarmN, 'Swarm carries its live bonus (Carnage: COUNTPIP1)');
   ok(!errs.length, 'no page errors ' + JSON.stringify(errs.slice(0, 2)));
   await b.close(); srv.close();
   console.log(fail ? `pips2: ${fail} FAILED of ${n}` : `pips2: all ${n} passed`); process.exit(fail ? 1 : 0);
