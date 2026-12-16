@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>ROGUE2 mock: choose a starter</title><link rel=stylesheet href=rogue.css>
+<style>
+.starters{display:grid;grid-template-columns:1fr;gap:var(--sp-3)}
+@media (min-width:900px){ .starters{grid-template-columns:repeat(4,1fr)} }
+.st{padding:var(--sp-3) var(--sp-4);cursor:pointer}
+.st.on{box-shadow:0 0 0 3px var(--gold),var(--elev-3)}
+.st h3{font-size:var(--fs-l);color:#fff3d6}
+.st .sub{margin:2px 0 var(--sp-2)}
+.st.lock{opacity:.5}
+</style>
+<div class=stage>
+  <div class=bgart style="background-image:url(../../../assets/maps/m6.png)"></div>
+  <div class=dock><div class="rbtn back">✕</div><span class=sp></span><span class=sign>Choose your starter</span><span class=sp></span><div class="rbtn back" style="visibility:hidden"></div></div>
+  <div class=wrap style="padding-bottom:120px"><div class=col>
+    <div class=starters>
+      <div class="glass st on"><h3>🦦 Riverbank</h3><div class=sub>Sturdy fronts, Tide and steady Lumber. Forgiving.</div>
+        <div class=thumbs><i style="background-image:url(../../../assets/cards/otter-shieldback.png)"></i><i style="background-image:url(../../../assets/cards/river-dolphin.png)"></i><i style="background-image:url(../../../assets/cards/grass-snake.png)"></i><i style="background-image:url(../../../assets/cards/mist-net-otter.png)"></i></div>
+        <div class=sub style="margin-top:6px">16 cards · Level 1 · no Leader</div></div>
+      <div class="glass st"><h3>🪶 Skyward</h3><div class=sub>Flyers and arrows over the front line. Fast, fragile.</div>
+        <div class=thumbs><i style="background-image:url(../../../assets/cards/razorbill.png)"></i><i style="background-image:url(../../../assets/cards/eagle-diver.png)"></i><i style="background-image:url(../../../assets/cards/hawk-arrowkeeper.png)"></i><i style="background-image:url(../../../assets/cards/great-skua.png)"></i></div>
+        <div class=sub style="margin-top:6px">16 cards · Level 1 · no Leader</div></div>
+      <div class="glass st"><h3>🐸 Bogland</h3><div class=sub>Poison, swarms and long fights in the mud.</div>
+        <div class=thumbs><i style="background-image:url(../../../assets/cards/mudpuppy.png)"></i><i style="background-image:url(../../../assets/cards/fire-ant-raft.png)"></i><i style="background-image:url(../../../assets/cards/bog-leech.png)"></i><i style="background-image:url(../../../assets/cards/man-o-war.png)"></i></div>
+        <div class=sub style="margin-top:6px">16 cards · Level 1 · no Leader</div></div>
+      <div class="glass st lock"><h3>🔒 Three more</h3><div class=sub>Clear Act 1, Act 2, then the whole road to unlock.</div></div>
+    </div>
+    <button class="btn primary lg wide">Set out with Riverbank</button>
+  </div></div>
+  <div class="glass dlg">
+    <div class=portrait style="background-image:url(../../../assets/cards/wandering-traveller.png)"></div>
+    <div class=grow><div class=who>The Wandering Traveller · 1/6</div><p>Sixteen cards, one bramble, no way back. Pick the road that suits you.</p></div>
+    <button class="btn ghost sm skip">Skip tips</button>
+  </div>
+</div>

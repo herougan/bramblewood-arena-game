@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>ROGUE2 mock: elite reward, choose a boon</title><link rel=stylesheet href=rogue.css>
+<style>
+.boon{padding:var(--sp-3) var(--sp-4)}
+.boon h3{font-size:var(--fs-l);color:#fff3d6}
+.boon.on{box-shadow:0 0 0 3px var(--gold),var(--elev-3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lbl{font:800 var(--fs-xs) var(--font-display);color:var(--gold);margin-top:var(--sp-2);letter-spacing:.08em;text-transform:uppercase}
+</style>
+<div class=stage>
+  <div class=bgart style="background-image:url(../../../assets/maps/m6.png)"></div>
+  <div class="dock hud"><span class=sp></span><span class=pill>💀 Elite beaten</span><span class=sp></span></div>
+  <div class=wrap><div class=col>
+    <div class=kick style="text-align:center">Choose a boon · this expedition only</div>
+    <div class="glass boon"><h3>💪 Hearty</h3><div class=sub>One card of yours gets +2 Attack and +2 Health.</div></div>
+    <div class="glass boon"><h3>🛡️ Armor 2</h3><div class=sub>One card of yours takes 2 less from every hit.</div></div>
+    <div class="glass boon on"><h3>✨ Awakening</h3><div class=sub>Pick a card, a moment and what happens. Once a fight.</div>
+      <div class=lbl>Card</div><div class=chips><span class="chip on">🦦 Otter Shieldback</span><span class=chip>change</span></div>
+      <div class=lbl>When</div><div class=chips><span class="chip on">it is played</span><span class=chip>an ally dies</span><span class=chip>it kills</span></div>
+      <div class=lbl>Then</div><div class=chips><span class=chip>Every ally +2/+2 this round</span><span class="chip on">3 damage to every enemy</span><span class=chip>It comes back at full Health</span></div>
+    </div>
+    <button class="btn primary lg wide">Awaken Otter Shieldback</button>
+  </div></div>
+</div>
