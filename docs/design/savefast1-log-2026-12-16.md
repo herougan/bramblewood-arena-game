@@ -47,3 +47,26 @@ Findings:
    (`m0:data->>...`), then the whole-blob POST; ghost_decks twice; friendships `select=*`.
    **The same card_overrides poll is sent 3 times at the same millisecond** (01:14:32.270/.271/.273, 01:15:33.594 x3, 03:00:36.8 x3).
    The poll cursor `updated_at=gt.2026-12-15T00:38:51` is the newest row, so each of those returns 0 rows; the 3x is the waste.
+6. **card_overrides bytes:** 198 KB of the 240 KB is `deleted_snapshot` on 113 LIVE card rows (the client drops it, `net1OvrSlim`);
+   live card data is 3.2 KB; 93 deleted rows are all `__cfg:` rows (37 KB of snapshots nobody reads: `__cfg` rows return before the
+   tombstone line). The NET1 cache is keyed to `BUILD_ID`, so every deploy (several a day) forces the full 240 KB read.
+7. **Triple poll:** on tab return `bwLoopWake(true)` runs both `bwLoop(pollCloudOverrides)` registrations and the explicit
+   `visibilitychange` listener runs it a third time; admins have no time gate, so 3 identical requests go out.
+8. **UI waits on a save:** the results' buttons stay "Saving…" until `m.fightReward.settled` (submit_fight then claim_fight_reward:
+   2 chained RPCs, the first carrying the transcript; up to 15 s). `m.rewardRecorded` (local) is set synchronously. Melt / fuse / bulk
+   fuse-disenchant await `sync2ReadBeforeSpend` (one read, 250 ms to 1.5 s cold) before anything happens on the tap.
+9. **Sign-in chain:** profiles -> currencies -> unlocks -> decks -> progress, sequential (~3 s to "settled"); the game stays playable
+   meanwhile (not a UI wait). Sequential reads reuse one warm connection; going parallel would add cold samples.
+10. Advisors (performance): only INFO (13 unindexed FKs on empty / tiny tables, 8 backup tables without PK, 8 unused indexes); no
+    auth_rls_initplan, no multiple_permissive_policies. Every hot filter has an index (ghost_decks, match_invites, raid_*, friendships,
+    world_events checked).
+Region: the ~240 ms floor from SIN fits a far origin (US East likely; inferred, not checked: no project-info tool here).
+
+### Plan
+Client (no owner call): C1 card_overrides never reads deleted_snapshot except for deleted card rows, cache survives deploys;
+C2 one poll at a time (admin minimum gap); C3 one own-profile read shared by the 3 load readers; C4 progress push = one conditional
+update when the cloud row is still the one this device last merged (else the read-merge-upsert as now); C5 load reads only the progress
+row's updated_at when it matches this device's record; C6 SYNC2 read-before-push: one read of the account when > 100 cards;
+C7 results' buttons wait only for the local record (server share settles in the background, guarded by fightReward.settled);
+C8 read-before-spend capped (the tap goes on after 800 ms).
+Server (owner "apply it"): S1 `progress_patch_v2` (security invoker): push only the changed keys, conditional on updated_at.
