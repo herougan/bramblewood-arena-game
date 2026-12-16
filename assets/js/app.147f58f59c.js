@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '300156ed89dc', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '814787fb27f6', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17542,7 +17542,7 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"2-1", kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Rock Pool Raiders", icon:"🦀", shieldOverride:0, leaders:["oystercatcher"], deck:{"anvil-thrush":4,"conch-crawler":4,"limpet-clinger":4,"oystercatcher":4,"purple-sea-urchin":4}                                          , hqHp:12, rules:{"tide":true}, flavor:"Low tide leaves a lot of angry things behind.", requires:[], showcase:"limpet-clinger" },
       { key:"2-2", enemyLevel:0.5, kind:"skirmish", name:"Gull Gang", icon:"🐦", leaders:["shell-drop-gull"], showcase:"oystercatcher", shieldOverride:0, deck:{"oystercatcher":3,"duck-paddler":1,"conch-crawler":4,"limpet-clinger":4,"anvil-thrush":4,"purple-sea-urchin":4}                                        , rules:{"tide":true}, flavor:"They are not after you. They are after your lunch.", requires:["2-1"] },
-      { key:"2-3", kind:"skirmish", name:"Hermit Row", icon:"🐚", showcase:"open-ocean-hermit-crab"  , shieldOverride:6, leaders:["salvager-hermit-crab"], deck:{"conch-crawler":3,"purple-sea-urchin":4,"open-ocean-hermit-crab":3,"oystercatcher":1,"sea-turtle-elder":4,"anvil-thrush":2}                                                    , rules:{"tide":true}, flavor:"A whole street of shells, and every one of them is occupied.", requires:["2-2"] },
+      { key:"2-3", kind:"skirmish", name:"Hermit Row", icon:"🐚", showcase:"open-ocean-hermit-crab"  , shieldOverride:0, leaders:["salvager-hermit-crab"], deck:{"conch-crawler":3,"purple-sea-urchin":4,"open-ocean-hermit-crab":3,"oystercatcher":1,"sea-turtle-elder":4,"anvil-thrush":2}                                                  , rules:{"tide":true}, flavor:"A whole street of shells, and every one of them is occupied.", requires:["2-2"] },
       { key:"2-4", kind:"skirmish", name:"Pelican Point", icon:"🪶", leaders:["pelican-diver"], shieldOverride:3, showcase:"conch-herald", deck:{"conch-herald":4,"oystercatcher":3,"limpet-clinger":4,"fiddler-crab-swarm":4,"purple-sea-urchin":4}                                                  , rules:{"tideSpout":true,"tide":true}, flavor:"Watch the sky. Then watch it again.", requires:["2-3"] },
       { key:"2-5", kind:"elite", name:"The Old Shell", icon:"🐢", leaders:["old-shell"], shieldOverride:11, showcase:"old-shell", deck:{"old-shell":3,"driftwood-crab":4,"salvager-hermit-crab":2,"hedgerow-shrew":1,"purple-sea-urchin":3,"oystercatcher":4}                                          , rules:{"tide":true,"bossGimmick":"shellUp"}  , flavor:"It came up the beach before the castle was built, and it is in no hurry to leave.", requires:["2-4"], ender:true },
     ]},
@@ -17620,7 +17620,7 @@ const CONQUEST_MAPS = [
   { id:"mtg", unlockAfter:"mh", mapField:{field:"rain"}, name:"Windfall Orchard"  , icon:"🍎", blurb:"Apples fall faster than anyone can gather them — and rabbits, deer and hawks all come for the windfall.", sequential:true,
     nodes: [
       { key:"25-1", kind:"skirmish", name:"Clover Path", icon:"🍀", leaders:["lucky-hopper"], showcase:"swamp-rabbit", deck:{"bee-sentry":4,"cottontail":3,"lucky-hopper":2,"swamp-rabbit":4,"roe-deer":4}      , requires:[]   },
-      { key:"25-2", kind:"skirmish", name:"Nursery Warren", icon:"🐇", leaders:["swamp-rabbit"], showcase:"jackrabbit-sprinter", shieldOverride:22, deck:{"common-wasp":4,"cottontail":2,"jackrabbit-sprinter":4,"swamp-rabbit":4,"hedgerow-shrew":1,"bee-sentry":3}        , requires:["25-1"]   },
+      { key:"25-2", kind:"skirmish", name:"Nursery Warren", icon:"🐇", leaders:["swamp-rabbit"], showcase:"jackrabbit-sprinter", deck:{"common-wasp":4,"cottontail":2,"jackrabbit-sprinter":4,"swamp-rabbit":4,"hedgerow-shrew":1,"bee-sentry":3}      , requires:["25-1"]   },
       { key:"25-3", kind:"skirmish", name:"Fawn Hollow", icon:"🦌", leaders:["roe-deer"], showcase:"stag-knight", deck:{"bee-sentry":3,"fawn-scout":3,"jackrabbit-sprinter":3,"roe-deer":4,"stag-knight":4}  , requires:["25-2"]   },
       { key:"25-4", kind:"skirmish", name:"Dewfall Meadow", icon:"💧", leaders:["fox-kit"], showcase:"fox-kit", shieldOverride:21, deck:{"fox-kit":3,"jackrabbit-sprinter":2,"swamp-rabbit":3,"stag-knight":3,"common-wasp":3,"fawn-scout":3}        , requires:["25-3"]   },
       { key:"25-5", kind:"elite", name:"Hawk Shadow", icon:"🦅", leaders:["talon-archer"], showcase:"talon-archer", deck:{"talon-archer":1,"fox-kit":4,"antler-skirmisher":3,"buck-brawler":4,"roe-deer":3,"seed-cache-squirrel":4}, requires:["25-4"]   },
