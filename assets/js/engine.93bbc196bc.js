@@ -1423,6 +1423,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events) events.push({type:'statusFx', kind:'castleSpawn', side, targetSide:side, targetDefId:sp.defId, amount:sp.count||1}); } }
   }
   function roundStart(players, round, sideOf, stats, events){ const r = roundStartInner(players, round, sideOf, stats, events);
+    removeDeadCards(players, sideOf, {}, stats, events);
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
   function roundStartInner(players, round, sideOf, stats, events){
     curPlayers = players; turnNo += 1;
@@ -3289,7 +3290,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function eng33CanPlayDead(c){ return !!(c && !c.gap && c.hp <= 0 && !c.thanatosisUsed && !c.nullified && !c.cageOf && !isStructureCard(c) && effectsOf(c).thanatosis); }
   function eng33PlayDead(players, sideOf, killCredit, events){ let n = 0;
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{ if(!eng33CanPlayDead(c)) return;
-      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; n++;
+      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0);   n++;
       if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       c.poison = 0; c.gpoison = 0; c.toxin = 0; c.decay = 0; c.bleed = 0; c.exposed = 0; c.exploit = 0; c.vulnerable = 0; c.feeble = 0;   c.scar = 0; c.stunned = false; c.frozen = 0; c.paralyzed = 0; c.brittle = 0;
       if(recordEvents && events) events.push({type:'statusFx', kind:'thanatosis', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId}); }));
@@ -4700,7 +4701,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function sknew1Endure(players, sideOf, killCredit, events){
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{
       if(!c || c.gap || !(c.hp <= 0) || c.enduranceUsed || c.nullified || c.cageOf || isStructureCard(c) || !effectsOf(c).endurance) return;
-      c.enduranceUsed = true; c.hp = 1; if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
+      c.enduranceUsed = true; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0);   if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       if(recordEvents && events) events.push({type:'statusFx', kind:'endurance', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, hp:1}); })); }
   function sknew1Corrode(att, n, t, side, tSide, events){
     if(!t || !(t.hp > 0) || !(n > 0) || !eng36Lands(t, 'corrode')) return 0;
@@ -7797,7 +7798,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       for(const z of [pl.graveyard, pl.exile]){ const k = z.indexOf(rv.entry); if(k >= 0){ z.splice(k, 1); break; } }
       delete killCredit[card.uid];
       card.revivedOnce = true; card.hasRemovalCounter = true; card.undeadToken = true; card.token = true;
-      card.hp = 1; card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
+      card.hp = 1; card.maxHp = Math.max(1, card.maxHp || 0);   card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
       card.poison = 0; card.gpoison = 0;   card.decay = 0; card.exposed = 0; card.exploit = 0;   card.vulnerable = 0; card.feeble = 0;   card.scar = 0; card.stunned = false;
       card.frozen = 0; card.asleep = 0; card._wokeRound = null;   card.paralyzed = 0; card.bleed = 0; card.prayerTokens = 0; card.brittle = 0;
       card.shellArmor = 0; card.shellSkip = false; card.shellNext = 0; card.tempHp = 0; card.shellUntil = null; card.shellQuiet = null;

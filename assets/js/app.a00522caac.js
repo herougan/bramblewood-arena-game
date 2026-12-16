@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '32b456fb1d7c', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'bc14075a9c5c', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -11805,6 +11805,7 @@ function loadMyLeader(){
 function saveMyLeader(){ if(deckDraftActive()) return markDeckDirty(); try{ if(myLeaderId) localStorage.setItem('bramblewood_arena_leader', myLeaderId); else localStorage.removeItem('bramblewood_arena_leader'); }catch(e){} if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 function canLeadDef(d){
   if(!d || d.token || d.test || d.hero) return false;
+  if(['equipment', 'materia', 'spell'].includes(d.cardType)) return false;
   if(d.effects && (d.effects.leader || d.effects.dictator)) return true;
   return RARITY_TIER_BANDS.indexOf(d.rarity || 'common') >= RARITY_TIER_BANDS.indexOf('heroic');
 }
@@ -23720,7 +23721,7 @@ function pickGladiatorLeader(deckCounts, preferredId, targetPower){
   let best = null, bestScore = -Infinity;
   const target = targetPower ? targetPower*1.15 : null;
   Object.keys(deckCounts||{}).forEach(id=>{
-    const d = defs[id]; if(!d || !(deckCounts[id]>0)) return;
+    const d = defs[id]; if(!d || !(deckCounts[id]>0) || ['equipment', 'materia', 'spell'].includes(d.cardType)) return;
     const p = gladiatorPower(d);
     const score = target==null ? p + (d.attack||0)/100 : -Math.abs(p - target) + p/1000;
     if(score>bestScore){ bestScore = score; best = id; }
@@ -37072,6 +37073,12 @@ function logText(ev){
       if(pc) return {cls:'gold', text:`🏆 ${ev.winner === 1 ? 'Player 1' : 'Player 2'} wins!${why}`};
       return ev.winner === 1 ? {cls:'gold', text:`🏆 Victory! ${ev.castle ? 'The enemy bramble falls.' : 'You win.'}${why}`} : {cls:'', text:`💀 Defeat. ${ev.castle ? 'Your bramble falls.' : 'The enemy wins.'}${why}`};
     }
+    case 'bleedFade': return ev.left > 0 ? null : {cls:'', text:`${nm(ev.defId)}: ${STATUS_END_NAMES.bleed || 'Bleed'} wears off.`};
+    case 'moon': { const mp = MOON_PHASES[ev.phase] || MOON_PHASES[0]; return {cls:'', text:`${mp[0]} ${mp[1]} tonight.`}; }
+    case 'castleRegen': return {cls:'heal', text:`💚 ${ev.side === 'A' ? 'Your' : 'The enemy'} bramble mends ${ev.amount}.`};
+    case 'rally': return {cls:'', text:`🚩 ${nm(ev.defId)} rallies ${(ev.uids || []).length} unit${(ev.uids || []).length === 1 ? '' : 's'}: +${ev.amount} Attack until the end of the next round.`};
+    case 'dampened': return {cls:'', text: ev.left > 0 ? `🧠 The Psychic Dampener shortens the Confuse to ${ev.left} round${ev.left === 1 ? '' : 's'}.` : `🧠 The Psychic Dampener stops the Confuse.`};
+    case 'kingSlayer': case 'tempSoak': case 'triggerCapped': return null;
     default: return (ev.dmg > 0 && (ev.defId || ev.targetDefId)) ? {cls:'', text:`${nm(ev.targetDefId || ev.defId)} took ${ev.dmg} damage.`} : {cls:'', text: ev.type};
   }
 }
