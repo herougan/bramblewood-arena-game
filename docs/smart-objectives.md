@@ -38,8 +38,8 @@ Benchmarks (sources at the end):
 | B3 | Packs open fast | tap Open → first card visible | ≤ 200 ms to first feedback; ≤ 1.0 s to all cards | TBM | 12-20 | PERFLAB1 |
 | B4 | Fights run smooth | frame time during attacks and effects on a mid phone profile | p95 ≤ 16.7 ms (60 fps); script ≤ 10 ms a frame (RAIL); long tasks ≤ 50 ms | partly measured (LAG3) | 12-22 | PERF |
 | B5 | No layout jumps | CLS per screen | ≤ 0.1 (CWV) | TBM | 12-20 | PERFLAB1 |
-| B6 | Saves are quick and never block | Supabase edge logs: player_progress / player_decks p95 origin time; the UI never waits on a save | p95 ≤ 500 ms; 0 blocking waits | p95 946 / 1,221 ms (12-16) | 12-22 | SAVEFAST1 |
-| B7 | Few API calls | edge requests per active player-hour; card_overrides and raid_bosses polls | ≤ 60 per player-hour | 58k a day for 1 player, mostly tests (12-16) | 12-20 | NETDIET1 |
+| B6 | Server calls are quick and never block | Supabase edge logs: p95 origin time per path; the UI never waits on a save | p95 ≤ 500 ms; 0 blocking waits | p95 about 1.1 s on most paths (12-16 08:00-12:40 SGT: card_overrides 1.26 s, profiles 1.11 s, player_progress 1.08 s, raid_bosses 1.70 s) | 12-22 | SAVEFAST1 |
+| B7 | Few API calls | edge requests per active player-hour; card_overrides and raid_bosses polls | ≤ 60 per player-hour | about 200 calls in the 4.7 h after TESTNET1 went live, from 2 sources (the owner); per player-hour TBM with PERFTEL | 12-20 | NETDIET1 |
 | B8 | Player-side timings recorded | perf_events table and client beacon | live in the 📡 hub tab | waits on PERFTEL1-1 | apply + 1 day | PERFTEL2 |
 
 ## C. First session and retention (needs telemetry, so measured from the closed playtest)
