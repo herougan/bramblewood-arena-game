@@ -10417,6 +10417,41 @@
     .tr-ch{grid-template-columns:28px minmax(0, 1fr) auto; } .tr-ch-pts{grid-column:2 / -1; justify-self:end; margin-top:-6px;}
   }
   @media (prefers-reduced-motion: reduce){ .tr-van{transition:none;} .tr-van.is-driving, .tr-van.is-driving .tv-wheel{animation:none;} }
+  /* ROGUE2_UI (2026-12-16, package ROGUE5): the Expedition's screens; tokens only */
+  .ex{display:flex; flex-direction:column; gap:12px; width:min(560px,100%); margin:0 auto; padding-bottom:24px;} .ex .panel{margin:0;}
+  .ex h1, .ex h2{margin:0; font-family:'Baloo 2';} .ex h2{font-size:18px;} .ex-title{font-size:30px;}
+  .ex-center{display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px;} .ex-center .btn{width:100%; max-width:380px;} .ex-center .btn small{display:block; font-weight:500; font-size:12px; color:var(--ink-muted);}
+  .ex-center .btn.primary small{color:var(--accent-ink);} .ex-big{font-size:44px; line-height:1;} .ex-sub{margin:0; font-size:13px; color:var(--ink-muted);} .ex-story{margin:0; font-size:16px;} .ex-score{margin:0; font-family:'Baloo 2'; font-size:22px;}
+  .ex-hud{display:flex; align-items:center; gap:6px; flex-wrap:wrap;} .ex-act{margin-left:auto; font:700 13px 'Baloo 2'; color:var(--ink-muted);}
+  .ex-pill, .ex-x{display:inline-flex; align-items:center; gap:4px; height:36px; padding:0 12px; border-radius:999px; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink); font:700 14px 'Baloo 2';}
+  button.ex-pill, .ex-x{cursor:pointer;} .ex-x{width:36px; justify-content:center; padding:0;} .ex-pill b{color:var(--health);}
+  .ex-top{display:flex; align-items:center; gap:10px;} .ex-army{display:flex; flex-direction:column; gap:8px;}
+  .ex-relics, .ex-chips, .ex-legend{display:flex; flex-wrap:wrap; gap:6px; margin:0; justify-content:center;} .ex-center .ex-chips{justify-content:center;}
+  .ex-relic, .ex-chip{display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--surface-border); font:700 12px 'Baloo 2'; color:var(--ink);}
+  .ex-chip.on{background:var(--accent); border-color:var(--accent-strong); color:var(--accent-ink);}
+  .ex-thumbs{display:flex; flex-wrap:wrap; gap:6px;} .ex-starter .ex-thumbs{pointer-events:none;}
+  .ex-th{position:relative; width:46px; height:46px; flex:none; border-radius:8px; border:2px solid var(--surface-border); background:var(--surface-2); padding:0; overflow:hidden; display:block;}
+  .ex-th i{position:absolute; inset:0; background:center/contain no-repeat; image-rendering:pixelated;} button.ex-th{cursor:pointer;} .ex-th.sel{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent);}
+  .ex-th b{position:absolute; right:1px; bottom:0; font:800 11px 'Baloo 2'; color:var(--ink); background:var(--surface); border-radius:6px; padding:0 3px;}
+  .ex-th em{position:absolute; left:1px; top:0; font:800 10px 'Baloo 2'; font-style:normal; color:var(--accent-ink); background:var(--accent); border-radius:6px; padding:0 4px;}
+  .ex-starter{display:flex; flex-direction:column; align-items:flex-start; gap:6px; width:100%; text-align:left; cursor:pointer; color:var(--ink); font:inherit;} .ex-starter b{font:800 18px 'Baloo 2';} .ex-starter small{color:var(--ink-muted);}
+  .ex-starter.sel{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent);} .ex-lock{opacity:.7;}
+  .ex-offers{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:10px 0;}
+  .ex-offer{display:flex; flex-direction:column; align-items:center; gap:4px; width:112px; min-height:44px; padding:6px; border-radius:12px; background:var(--surface-2); border:2px solid var(--surface-border); color:var(--ink); cursor:pointer; font:inherit;}
+  .ex-offer:hover:not(:disabled), .ex-offer:focus-visible{border-color:var(--accent);} .ex-offer:disabled{opacity:.5; cursor:not-allowed;} .ex-offer.sold{opacity:.35;}
+  .ex-offer small{font-size:12px; color:var(--ink-muted);} .ex-offer .ex-boon, .ex-line small.ex-boon{font-weight:700; color:var(--ink);} .ex-price{font-weight:700;} .ex-ico{font-size:30px; font-style:normal;} .ex-text{justify-content:center; min-height:96px;}
+  .ex-list{display:flex; flex-direction:column; gap:8px; width:100%; margin:6px 0;} .ex-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+  .ex-line{display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:10px 14px; border-radius:12px; background:var(--surface-2); border:2px solid var(--surface-border); color:var(--ink); cursor:pointer; text-align:left; font:inherit;}
+  .ex-line:hover:not(:disabled), .ex-line:focus-visible{border-color:var(--accent);} .ex-line:disabled{opacity:.5; cursor:not-allowed;} .ex-line i{font-style:normal; font-size:26px;} .ex-line span{display:flex; flex-direction:column;} .ex-line small{color:var(--ink-muted); font-size:12px;}
+  .ex-mapwrap{padding:10px;} .ex-board{position:relative; height:clamp(380px,62vh,520px); border-radius:12px; background:var(--surface-2);}
+  .ex-board svg{position:absolute; inset:0; width:100%; height:100%;} .ex-board line{stroke:var(--ink-soft); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round; vector-effect:non-scaling-stroke;} .ex-board line.went{stroke:var(--accent); stroke-dasharray:none;}
+  .ex-n{position:absolute; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; display:grid; place-items:center; font-size:25px; background:var(--surface); border:3px solid var(--surface-border); color:var(--ink); padding:0; font-family:inherit;}
+  .ex-n small{position:absolute; top:100%; margin-top:2px; white-space:nowrap; font:700 11px 'Baloo 2'; color:var(--ink);} .ex-n.boss{width:72px; height:72px; margin:-36px 0 0 -36px; font-size:34px; border-color:var(--attack);}
+  .ex-n.done{opacity:.55; border-color:var(--accent);} .ex-n.dim{opacity:.6;} .ex-n.next{border-color:var(--accent); box-shadow:0 0 0 4px var(--accent); cursor:pointer; animation:exPulse 1.6s ease-in-out infinite;}
+  @keyframes exPulse{50%{transform:scale(1.08);}} @media (prefers-reduced-motion: reduce){ .ex-n.next{animation:none;} }
+  .ex-how summary{cursor:pointer; font:700 15px 'Baloo 2';} .ex-how ol{margin:8px 0 0; padding-left:20px; font-size:14px; color:var(--ink-muted);} .ex-how li{margin:4px 0;}
+  .home-note.note-exp{left:-128px; top:150px; rotate:4deg;} @media (max-width:899px){ .home-note.note-exp{position:static; rotate:0deg;} }
+  @media (max-width:560px){ .ex-title{font-size:26px;} .ex-offer{width:calc(50% - 8px); max-width:140px;} .ex-board{height:clamp(360px,58vh,520px);} }
 </style>
 </head>
 <body>
