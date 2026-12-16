@@ -1,3 +1,12 @@
+## 2026-12-17 Package BIGITEMS1 - plan: characters that talk on a big screen; the game's sound, music, effects and 3D (docs only)
+- **Nothing player-visible yet.** The plan: `docs/design/bigitems1-2026-12-17.md`, written for the owner's 12-16 23:04 ask ("characters talk, blown up on screen ... 3d inside").
+- **Picked:**
+  - Talking screen: a Hades-style big cut-out portrait over the live screen, chosen from 10 options.
+  - Portraits: card art cut out with rembg; on this machine 5 of 11 speakers cut cleanly, so a framed window covers the rest until busts are made.
+  - 3D: CSS 3D for a rare card's first reveal and a boss's first meeting. Card tilt already exists. three.js r187 is not used: 133-190 kB gzip, measured.
+  - Music: each map plays its own theme, from free sources only.
+- **Also in the plan:** 18 first lines for Maps 0-5 and the Thistle Baron, whose in-fight line warns one round before his Thistle Prick (the forecast principle). FX8's 11 cinematic effects, built but never played in a fight, are the first package.
+- Decisions BIGITEMS1-1..7 DONE (Claude, owner 12-16 23:51), BIGITEMS1-8 YET (a plot thread is his). Twelve packages in `docs/action-items.md` (Content and polish).
 ## 2026-12-17 Package DECIDE1 - the 18 waiting decisions processed under the owner's 12-16 23:51 rule
 - **Nothing player-visible.** 14 decided by Claude (DONE, reason in each answer, reversible): SKALIGN1-1 c, SKALIGN1-2 b, PUZZLE1-1..4 a, CPULUMBER1-2 a, ROGUE2-1 a, ROGUE2-2 a, ROGUE2-3 b, IMPROVE1-2 b, BALROAD5-3 a, BUGSWEEP1-1 a, SAVEFAST1-3 a.
 - **Still his (YET, one line each on why):** PERFTEL1-1 (schema), SECREV2-1 and SECREV3-1 (security SQL, account settings), PIXELLAB-1 (a purchase).

@@ -82,6 +82,18 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] SKINS1 (later): card skins as earned cosmetics: an animated premium skin (the ART17 / ART18 trial on the Golden Eagle) and a cheaper static skin with an effect (ART18b).
 - [ ] CONQ2 (later, at Map 100+): the zig-zag map animates into a world map; nodes glide to their places, the string relaxes into natural paths.
 - [ ] DECIDE1 → PUZZLE1-1, PUZZLE1-2: build the five kinds and the 43 placements in the order of docs/design/puzzle1-2026-12-16.md section 7: PUZZLE2 (frame, Look closer, Who goes there?), PUZZLE3 (Paths), PUZZLE4 (Next round, Drill).
+- [ ] AV1-CINE (BIGITEMS1, plan docs/design/bigitems1-2026-12-17.md; first in line): FX8's 11 cinematic sequences play in real fights on the skill or field that owns them. Full length the first time, the Low cut after, none above 1x, the omen at Wait 1 (BIGITEMS1-6). Perf check.
+- [ ] STORY1-CUT (BIGITEMS1): `tools/art/cutout.py` (rembg u2net + isnet-general-use, mask score, a dim copy, contact sheet) on the 16 speakers and the Maps 0-20 enders' leaders, into `art/portraits/` (BIGITEMS1-2). Can run beside AV1-CINE.
+- [ ] STORY1-STAGE (BIGITEMS1): the big-portrait screen `StoryUI.stage()` (the Hades pick, BIGITEMS1-1), the Story scenes setting (Full / Short / Off), the pacing rules (BIGITEMS1-3), a Lab demo; texts x12.
+- [ ] STORY1-LINES (BIGITEMS1): the 18 lines for Maps 0-5 and the Thistle Baron (plan section 1.7), including the forecast bark one turn before each Thistle Prick; texts x12.
+- [ ] AV1-MAPMUSIC (BIGITEMS1): MUSIC7's Maps 0-20 themes pre-rendered on their maps; menu and camp pre-rendered; MP3 fallback; nothing loads before the first tap (BIGITEMS1-5).
+- [ ] AV1-POP (BIGITEMS1, after STORY1-CUT): the first pull of an Epic- or Legendary-tier card steps out of its frame on the Detail card's 3D stage (BIGITEMS1-4).
+- [ ] AV1-BOSS3D (BIGITEMS1, after STORY1-STAGE): a boss's first meeting in CSS 3D depth (its map's background in layers, a push-in), then its lines.
+- [ ] STORY2 (BIGITEMS1): the Maps 6-20 enders speak (before the fight, the forecast bark, results). Only a plot thread waits on BIGITEMS1-8.
+- [ ] AV1-MOTIF (BIGITEMS1): a motif of 3 s or less for each people on the big screen's first line (CC0 samples).
+- [ ] AV1-FIGHTMUSIC (BIGITEMS1): the live CC0 sampler in fights, playing each map theme's fight version; perf check (B4).
+- [ ] STORY3 (BIGITEMS1): arrivals for Maps 6-20, the raid bosses, the Expedition's cast, and a "Story so far" shelf in the Codex.
+- [ ] STORY4 (BIGITEMS1, in the owner's Chrome): busts for the 9 core characters (prompts keep a background), cut with STORY1-CUT's tool.
 
 ## 🖼️ Art (PixelLab, Gemini, ChatGPT in the owner's Chrome)
 - [ ] ARTRUN1: the scene-art run, three pictures a map (floor top-down and wide, background at eye level, map art near-isometric), a palette per biome, no card slots; Maps 0-20 floors first, on the free limits (ARTAUDIT1-1 a; a top-up is PIXELLAB-1, his); mfr and mj1-mj4 as map-art references (ARTAUDIT1-2 a).
