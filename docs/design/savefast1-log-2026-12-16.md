@@ -8,7 +8,7 @@ Read-only on live data; SQL goes to supabase/proposed/ and waits for the owner's
 - [x] 1. Find why (RLS, functions, indexes, request shapes, cold starts)
 - [x] 2. Client fixes (no UI wait on save, batch / debounce reads, cache card_overrides, columns)
 - [x] 3. SQL proposal tested on a local Postgres, before / after plans
-- [ ] Tests, CHANGELOG, report
+- [x] Tests, CHANGELOG, report
 
 ## Notes
 
@@ -135,3 +135,7 @@ Expected:
 - z, fix3, h1, dk, codex-book passed.
 - Browser tests (ed, pr, mobfix1, e2e sync2 / mobfix1) run through run.js, which waits for the shared ui lock (load ~23 from other agents).
   A direct run of pr / mobfix1 without the lock hit the time limit and was discarded.
+- Browser tests through run.js (ui lock), after c26f71cc6:
+  - first run: pr-2026-10-23 and mobfix1-2026-12-15 passed; ED failed 1 of 136 (a static #9 check still on the old rule; fixed in 7591e30cf).
+  - second run (`--e2e`): ed-2026-10-21, e2e/sync2_2026_12_15 and e2e/mobfix1_2026_12_15 passed (3 / 3).
+- App byte budget: +6.0 kB, dated note in tools/audit/budget.json; audit1-2026-12-06 passes.
