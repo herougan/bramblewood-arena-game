@@ -2,3 +2,8 @@
 Objectives B0 B1 B2 B3 B5. Branch perflab1 (from batch-1023e). Measures run on GitHub (workflow perf-lab.yml), local = smoke only.
 - [start] read brief, found tools/perf/{startup3,perfcodex,played_turn3}.js to copy setup from.
 - lab.js, perf-lab.yml, tests/perflab1 written + pushed; local desktop smoke runs all 15 steps (local numbers inflated: busy box). CI run 49707093628 = baseline.
+- resumed after restart; run 49707719538 (annotations version) still in progress, waiting (do not restart)
+- BASELINE (GitHub run 49707719538, 5 runs, p75; runner has no GPU: WebGL is SwiftShader so absolutes are pessimistic, compare before/after only). Result JSON can't be downloaded; read via check-run annotations (gh api .../check-runs/<job>/annotations).
+  phone (390, 4x, Fast4G): LCP 1068 (ok) | Home interactive 8251 | TBT 3969 | cold CLS 0.041 (ok). Taps INP p75 / handler p75: open-play 2992/924, open-world 896/8, open-map 1528/563, select-node 2352/980, start-fight 3648/1754 (CLS .37), play-card 1112/569 (CLS .57), pass 432/9 (CLS .38), pitch 656/289 (CLS .32), quit 792/553, open-deck 1696/298, return-home 208/97, open-codex 2976/807, open-shop 2016/384, pack feedback 2249 / first card 5601 / all 9241.
+  desktop: LCP 308 | cold CLS 0.1061 (miss) | Home interactive 3546 | taps INP 800-4200.
+  Misses: 36/52 phone, 34/52 desktop. Worst: handler-bound open-play/select-node/start-fight/codex, in-fight CLS, Home interactive, pack first feedback.
