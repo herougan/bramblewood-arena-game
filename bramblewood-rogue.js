@@ -224,13 +224,24 @@ function abandon(run, now){ if(run.over) return false; run.over = 'left'; run.pe
 function dailySeed(day){ return String(Gh().hashStr('expedition-daily:' + day)); }
 function newDailyRun(day, now){ const seed = dailySeed(day), base = STARTERS.filter(s=> !s.unlock), run = newRun(seed, base[Number(seed) % base.length].id, now); run.daily = day; return run; }
 
-// The save (spec 7): {meta, run} under KEY, a guest's as well. meta.n are counters (the larger wins on a merge, lastDay too).
-function newMeta(){ return {v:1, unlocks:[], ledger:{boons:[], relics:[]}, n:{runs:0, clears:0, best:0, streak:0, lastDay:0}, daily:{}}; }
-// A run's end, counted once: counters, the unlocks (Act 1, Act 2, the whole run), the Ledger, the daily's first finished try and its streak.
-function finishRun(meta, run){
+// ECON2B-1 (owner 12-16 09:26): a run gives the main game only the week's first full clear (one collection card, 1 of 3 from the army
+// that cleared) and the Ledger's milestones (cosmetics; the app grants the item of each id). Shells, boons and relics stay in the run.
+const MILESTONES = [{id:'clear1', kind:'title', n:'clears', at:1}, {id:'clear5', kind:'card-back', n:'clears', at:5},
+  {id:'relics12', kind:'board-frame', ledger:'relics', at:12}, {id:'boons5', kind:'title', ledger:'boons', at:5}];
+function milestones(meta){ return MILESTONES.filter(m=> (m.n ? meta.n[m.n] : meta.ledger[m.ledger].length) >= m.at).map(m=> m.id); }
+function weekOf(day){ return Math.floor((day + 3) / 7); } // weeks from Monday (day 0 of dungeonDayIndex is a Thursday)
+function takePick(meta, i){ const p = meta.pick, id = p && item(p.o, i); if(!id) return null; meta.n.pickWeek = Math.max(meta.n.pickWeek, p.week); meta.pick = null; return id; }
+
+// The save (spec 7): {meta, run} under KEY, a guest's as well. meta.n are counters (the larger wins on a merge, lastDay and the weeks too).
+function newMeta(){ return {v:1, unlocks:[], ledger:{boons:[], relics:[]}, n:{runs:0, clears:0, best:0, streak:0, lastDay:0, clearWeek:0, pickWeek:0}, daily:{}, pick:null}; }
+// A run's end, counted once: counters, the unlocks (Act 1, Act 2, the whole run), the Ledger, the week's card pick, the daily's first
+// finished try and its streak. day: the app's dungeonDayIndex.
+function finishRun(meta, run, day){
   if(!run || !run.over || run.counted) return false;
-  run.counted = true; const n = meta.n, s = score(run);
+  if(day == null) day = run.daily;
+  run.counted = true; const n = meta.n, s = score(run), week = weekOf(Number(day) || 0);
   n.runs++; n.best = Math.max(n.best, s); if(run.over === 'cleared') n.clears++;
+  if(run.over === 'cleared' && day != null && week > n.clearWeek){ n.clearWeek = week; meta.pick = {week, o: shuffle(Object.keys(run.army).sort(), rngFor(run.seed, 'keep', week)).slice(0, 3)}; }
   ['act1', 'act2', 'clear'].slice(0, run.bosses).forEach(u=>{ if(!meta.unlocks.includes(u)) meta.unlocks.push(u); });
   run.boons.forEach(b=>{ if(!meta.ledger.boons.includes(b)) meta.ledger.boons.push(b); });
   run.relics.forEach(r=>{ if(!meta.ledger.relics.includes(r)) meta.ledger.relics.push(r); });
@@ -247,6 +258,7 @@ function normMeta(m){
   z.unlocks = strs(m.unlocks); z.ledger.boons = strs(m.ledger && m.ledger.boons); z.ledger.relics = strs(m.ledger && m.ledger.relics);
   Object.keys(z.n).forEach(k=> z.n[k] = Math.max(0, Number(m.n && m.n[k]) || 0));
   Object.keys((m.daily && typeof m.daily === 'object') ? m.daily : {}).forEach(d=>{ const e = m.daily[d]; if(/^\d+$/.test(d) && e && typeof e === 'object') z.daily[d] = {s: Number(e.s) || 0, at: Number(e.at) || 0}; });
+  const p = m.pick; if(isObj(p) && Number.isFinite(p.week) && p.week > z.n.pickWeek && strs(p.o).length) z.pick = {week: p.week, o: strs(p.o).slice(0, 3)};
   return z;
 }
 const isObj = o=> !!o && typeof o === 'object' && !Array.isArray(o);
@@ -261,13 +273,14 @@ function mergeSave(a, b){
   m.unlocks = u(A.meta.unlocks, B.meta.unlocks); m.ledger.boons = u(A.meta.ledger.boons, B.meta.ledger.boons); m.ledger.relics = u(A.meta.ledger.relics, B.meta.ledger.relics);
   Object.keys(m.n).forEach(k=> m.n[k] = Math.max(A.meta.n[k], B.meta.n[k]));
   m.daily = Object.assign({}, B.meta.daily); Object.keys(A.meta.daily).forEach(d=>{ if(!m.daily[d] || A.meta.daily[d].at <= m.daily[d].at) m.daily[d] = A.meta.daily[d]; });
+  m.pick = [A.meta.pick, B.meta.pick].filter(p=> p && p.week > m.n.pickWeek).sort((x, y)=> x.week - y.week)[0] || null; // a week claimed on either device is gone
   const run = !A.run ? B.run : !B.run ? A.run : ((B.run.updatedAt || 0) > (A.run.updatedAt || 0) ? B.run : A.run);
   return JSON.stringify({meta: m, run});
 }
 
 const api = {KEY, EX, ROW_STOPS, STARTERS, PERK_TOP, RELICS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
   newRun, reachable, enter, fightDone, choose, abandon, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
-  parseSave, mergeSave, merge: {[KEY]: mergeSave}};
+  MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : null));

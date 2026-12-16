@@ -204,6 +204,27 @@ eq(f1.pending, f2.pending, 'the wall clock changes no fight');
   eq(R.parseSave(R.mergeSave(JSON.stringify({meta: {unlocks: 5, n: {runs: 'x'}, daily: {abc: 1}}, run: {seed: 1}}), '')), {meta: R.newMeta(), run: null}, 'a broken save is cleaned');
 }
 
+// ---- ECON2B-1 (owner 12-16 09:26): only the week's first full clear (one collection card, 1 of 3) and the Ledger's milestones leave a run
+{
+  const meta = R.newMeta(), day = 20500, week = R.weekOf(day), save = m=> JSON.stringify({meta: m, run: null});
+  ok(R.weekOf(day + 6) === week && R.weekOf(day + 7) === week + 1 && new Date(day * 864e5).getUTCDay() === 1, 'weeks run Monday to Sunday');
+  const cl = walk('econ', 'riverbank', prng(3)).run;
+  ok(R.finishRun(meta, cl, day) && meta.pick && meta.pick.week === week && new Set(meta.pick.o).size === 3 && meta.pick.o.every(id=> cl.army[id]), 'the week\'s first clear offers 3 of its army\'s cards');
+  const offers = meta.pick.o.slice();
+  R.finishRun(meta, walk('econ2', 'skyward', prng(4)).run, day + 2); eq(meta.pick.o, offers, 'a second clear the same week offers nothing more');
+  const other = R.newMeta(); other.n.pickWeek = week;
+  ok(R.parseSave(R.mergeSave(save(meta), save(other))).meta.pick === null, 'a week claimed on another device is gone');
+  eq(R.parseSave(R.mergeSave(save(meta), '')).meta.pick, meta.pick, 'a guest\'s unclaimed card survives sign-in');
+  ok(R.takePick(meta, 5) === null && meta.pick, 'a bad pick takes nothing');
+  ok(R.takePick(meta, 1) === offers[1] && meta.pick === null && meta.n.pickWeek === week && R.takePick(meta, 0) === null, 'one card, once');
+  R.finishRun(meta, walk('econ3', 'bogland', prng(5)).run, day + 7); ok(meta.pick && meta.pick.week === week + 1, 'next week, another pick');
+  const fell = R.newRun('econ4', 'bogland', 1); R.abandon(fell, 2); const before = meta.pick; R.finishRun(meta, fell, day + 8); ok(meta.pick === before, 'no card without a full clear');
+  eq(R.milestones(R.newMeta()), [], 'no milestone at first');
+  ok(R.milestones(meta).includes('clear1') && R.MILESTONES.every(m=> ['title', 'card-back', 'board-frame'].includes(m.kind)), 'milestones are cosmetics; the first full clear a title');
+  eq(Object.keys(meta).sort(), ['daily', 'ledger', 'n', 'pick', 'unlocks', 'v'], 'the save holds no currency for the main game');
+  ok(!/trek|leaves|dust|coins|gems/i.test(modSrc.replace(/\/\/.*$/gm, '')), 'the model pays no main-game currency');
+}
+
 // ---- 1,000 random paths: median 6-7 battles; every stop, foe and offer well-formed; every save under 4 KB
 {
   const counts = [], fightIn = (run, p)=>{
