@@ -34,7 +34,7 @@ Archetype skills sit only on creatures of that archetype (EN8). Two skills at mo
 ## Tests
 - `tests/scenarios.js`: (A) every fieldable card's effects must change a fight against a dummy; (B) hand cases in `tests/scenarios/*.json` (`{"name","rounds","hqHp":{"A":30,"B":30},"A":[{"id":"..."}],"B":[],"expect":[{"event":"hitHQ","min":1},{"castle":"B","max":27}]}`).
 - `tests/lib/harness.js`: seeded boards with real card defs for a new `tests/<pkg>-<date>.js`.
-- `tests/card-matrix.js` with `tests/golden/card-matrix.json`: 0 failures required; changed results explained; `--update` only once per release batch, after review.
+- `tests/card-matrix.js` with `tests/golden/card-matrix.json.gz` (gzipped 2026-12-16, release check 2): 0 failures required; changed results explained; `--update` only once per release batch, after review.
 ```
 node --check bramblewood-engine.js
 node tests/<pkg>-<date>.js
