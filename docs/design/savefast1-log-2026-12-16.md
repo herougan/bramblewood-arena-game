@@ -102,3 +102,36 @@ rollback ok
 left after rollback: 0 progress_patch_v2
 ```
 Live sizes (read-only select, 2026-12-16): card_overrides full read 274,514 bytes before, 33,634 after (-88%); id + updated_at list 21,613; 0 deleted card rows (no snapshot request today).
+
+### Expected p95 (reasoning, 2026-12-16)
+Window 00:00-04:40 UTC, 126 REST GET / POST / PATCH:
+- **Network share** (origin minus upstream): p50 261 ms, p95 1,003 ms. The p95 is big bodies taking several round trips; the client
+  fixes remove most of them.
+- **Cold-like** (upstream > 100 ms): 19 of 126 (15%).
+
+Per path, warm, after the client fixes:
+- card_overrides: 34 KB full read or a 22 KB id list (1-2 trips): ~250-500 ms. The 3x poll is gone.
+- profiles: 1 read per load instead of 3: ~250 ms.
+- player_progress:
+  - load: GET updated_at, ~250 ms, instead of the 82 KB blob (~1 s);
+  - push: the merged-list GET (45 KB) is gone; nothing is sent on an unchanged load;
+  - the POST stays a whole-blob PATCH (~1 s) until SAVEFAST1-1;
+  - with progress_patch_v2: ~5-25 KB, ~250-500 ms.
+- player_decks / raid_bosses: unchanged single requests, ~250 ms warm.
+
+Expected:
+- **Warm p95:** <= 500 ms on every measured path once SAVEFAST1-1 is applied (the progress POST is the one path above it before).
+- **Cold samples stay:** for a lone player with idle gaps, p95 over all requests is likely ~0.6 s, because 5-15% of requests are
+  the first after >30 s idle. PostgREST closes idle pool connections (server setting, not ours). Fewer parallel load requests now
+  means fewer new connections per burst.
+- **Further cuts** need steady traffic (a warm pool), or a nearer region (SAVEFAST1-3; ~240 ms off every request from Singapore).
+- **Re-measure:** after the next release, with the same edge-log query (per path, origin_time and x_envoy_upstream_service_time).
+
+### Tests run (2026-12-16)
+- savefast1 50/50; fail-before on 033f7ad64 fails sections 1-3 (the run stops at 3b).
+- smoke: 4 passed, 3 cached.
+- run.js shard: savefast1, net1, ui12-save-guard, sync2, poll1, audit1 x2, testnet1, ui17 passed. fixpack1 failed #5 (wireAuthForm: `bwAsk is not
+  defined`); it fails the same on the base commit 033f7ad64, from MODESWEEP1, so it is not SAVEFAST1's.
+- z, fix3, h1, dk, codex-book passed.
+- Browser tests (ed, pr, mobfix1, e2e sync2 / mobfix1) run through run.js, which waits for the shared ui lock (load ~23 from other agents).
+  A direct run of pr / mobfix1 without the lock hit the time limit and was discarded.
