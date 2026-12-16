@@ -41,6 +41,14 @@ jobs:
         if: always()
         run: |
           { echo '```'; sed -n '/^== /,$p' out/lab.log | head -80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Annotations (readable through the API when logs and artifacts are not downloadable)
+        if: always()
+        run: |
+          for pn in phone desktop; do
+            t=$(awk -v p="== $pn " 'index($0,p)==1{f=1} f&&/^== /&&index($0,p)!=1{f=0} f' out/lab.log | head -40 | sed ':a;N;$!ba;s/\n/%0A/g')
+            [ -n "$t" ] && echo "::notice title=perf-lab $pn::$t"
+          done
+          grep '^LAB_SUMMARY' out/lab.log | sed 's/^/::notice title=perf-lab summary::/' || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
