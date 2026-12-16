@@ -27622,7 +27622,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=cc39087f1b", "es": "assets/lang/es.js?v=b1761f75d3", "fr": "assets/lang/fr.js?v=c18e4a9a24", "id": "assets/lang/id.js?v=ee16ab67ed", "it": "assets/lang/it.js?v=420edd6f02", "ja": "assets/lang/ja.js?v=9673ee15d4", "ko": "assets/lang/ko.js?v=f204693d53", "pt": "assets/lang/pt.js?v=d5100f7077", "ta": "assets/lang/ta.js?v=7fd4ebf425", "tl": "assets/lang/tl.js?v=c6b54e2c5d", "zh-Hans": "assets/lang/zh-Hans.js?v=905295f627", "zh-Hant": "assets/lang/zh-Hant.js?v=3d5e180e7b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c29539db93", "es": "assets/lang/es.js?v=6d707051f7", "fr": "assets/lang/fr.js?v=737f6de440", "id": "assets/lang/id.js?v=2c1f0369d7", "it": "assets/lang/it.js?v=04c236a2db", "ja": "assets/lang/ja.js?v=8032ff9e7f", "ko": "assets/lang/ko.js?v=4bd19e348f", "pt": "assets/lang/pt.js?v=8c25de5458", "ta": "assets/lang/ta.js?v=09c1ee315b", "tl": "assets/lang/tl.js?v=3503616744", "zh-Hans": "assets/lang/zh-Hans.js?v=0b919dd0c2", "zh-Hant": "assets/lang/zh-Hant.js?v=14296e6572"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32317,7 +32317,27 @@ const TEXT =  {
   "ui.secrev3-expired": "Expired",
   "ui.ex-soon": "Coming soon",
   "ui.ex-abandon-title": "Leave this expedition?",
-  "ui.ex-abandon-body": "Starting a new one ends the run in progress."
+  "ui.ex-abandon-body": "Starting a new one ends the run in progress.",
+  "ui.ex-tut-1": "Fancy a walk? I lend you sixteen cards. Yours stay safe at home.",
+  "ui.ex-tut-2": "Sixteen cards, one bramble, no way back. Pick the road that suits you.",
+  "ui.ex-tut-3": "Tap a stop. You only go up, and the paths decide what comes next.",
+  "ui.ex-tut-4": "Skulls hit hard but pay a boon. Boons last this walk only.",
+  "ui.ex-tut-5": "Your bramble's Health carries over. At zero, we turn back.",
+  "ui.ex-tut-6": "Take one card, or skip and stay lean.",
+  "ui.ex-tut-7": "The road is different every time. Same time tomorrow?",
+  "ui.ex-tut-camp": "A fire. Rest to heal, or train a few cards.",
+  "ui.ex-tut-shop": "Old Cinder sells for Shells. Trim a card to stay sharp.",
+  "ui.ex-tut-event": "A fork in the road. Read both choices before you pick.",
+  "ui.ex-tut-ok": "Got it",
+  "ui.ex-tut-skip": "Skip tips",
+  "ui.ex-tut-replay": "Replay the tour",
+  "ui.ex-tut-bye": "Safe walking.",
+  "ui.ex-tip-1": "Tip: Skulls pay a boon.",
+  "ui.ex-tip-2": "Tip: Camp before a boss.",
+  "ui.ex-tip-3": "Tip: Trim at the Peddler.",
+  "ui.ex-tip-4": "Tip: Lean Army lowers your floor.",
+  "ui.ex-tip-5": "Tip: Boons never touch your collection.",
+  "ui.ex-tip-6": "Tip: Today's road scores your first try."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
