@@ -1169,6 +1169,182 @@
     }
    },
    "note": "opens after The Glimmer Depths is cleared"
+  },
+  "mg": {
+   "number": null,
+   "side": true,
+   "parent": "mb",
+   "opensAfter": 8,
+   "name": "Smugglers' Grotto",
+   "ownerPicks": [],
+   "added": [
+    "Stealth"
+   ],
+   "featured": [
+    "Stealth"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. Stealth is first met here (a Leafy Sea Dragon joins the list); Briar Garden (10) keeps Stealth on its row: NEW! counts main maps (owner 11-08)",
+   "thematicAdditions": [],
+   "carriers": {
+    "Stealth": [
+     "leafy-sea-dragon"
+    ]
+   },
+   "premier2": {
+    "phase": "0-20 era, after his look (PREMIER2-1)",
+    "lists": {
+     "add": [
+      "leafy-sea-dragon"
+     ],
+     "decks": "into one 3-A deck"
+    }
+   },
+   "suggested": [
+    {
+     "skill": "Darksight",
+     "decision": "PREMIER2-2",
+     "replaces": "Stealth",
+     "why": "the road's first dark map (DARK_MAPS)",
+     "carrier": "his card call, e.g. Raccoon Nightcrew (on this list) + Darksight"
+    }
+   ],
+   "note": "Octolash (Signature, the Common Octopus) is also first met here; his table rides it along on Map 33"
+  },
+  "mz": {
+   "number": null,
+   "side": true,
+   "parent": "mu",
+   "opensAfter": 10,
+   "name": "The Mycelium Deep",
+   "ownerPicks": [],
+   "added": [
+    "Poison Barbs",
+    "Fire Bolt"
+   ],
+   "featured": [
+    "Poison Barbs",
+    "Fire Bolt"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. Both are first met here today (Rootworm, Bombardier Beetle); Maps 14 and 19 keep them on their rows (NEW! counts main maps, owner 11-08)",
+   "thematicAdditions": [],
+   "carriers": {
+    "Poison Barbs": [
+     "rootworm-colony"
+    ],
+    "Fire Bolt": [
+     "bombardier-beetle"
+    ]
+   },
+   "premier2": {
+    "phase": "0-20 era, after his look (PREMIER2-1)",
+    "lists": {}
+   },
+   "note": "alternative: Bombardier Beetle off this list (it stays on Maps 19 and 40), and the row is Poison Barbs only"
+  },
+  "ms": {
+   "number": null,
+   "side": true,
+   "parent": "mw",
+   "opensAfter": 15,
+   "name": "The Sunken Grove",
+   "ownerPicks": [],
+   "added": [
+    "Tangle"
+   ],
+   "featured": [
+    "Tangle"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. Tangle (the game's Tangleweed) is first met here: a Velvet Worm joins the list (its slime binds; the Grove Warden's Root Grip); The Canopy (18) keeps Tangle on its row",
+   "thematicAdditions": [],
+   "carriers": {
+    "Tangle": [
+     "velvet-worm"
+    ]
+   },
+   "premier2": {
+    "phase": "0-20 era, after his look (PREMIER2-1)",
+    "lists": {
+     "add": [
+      "velvet-worm"
+     ],
+     "decks": "into one 6-A deck"
+    }
+   },
+   "suggested": [
+    {
+     "skill": "Immunity",
+     "decision": "PREMIER2-2",
+     "replaces": "Tangle",
+     "why": "every fight here runs Swamp Fever 25; Immunity blocks it (engine poisonProof)",
+     "carrier": "his card call, e.g. Sphagnum Vole (PUZZLE1 pool) + Immunity"
+    }
+   ]
+  },
+  "mx": {
+   "number": null,
+   "side": true,
+   "parent": "m11",
+   "opensAfter": 40,
+   "name": "Volcano Lair",
+   "ownerPicks": [],
+   "added": [
+    "Earthquake"
+   ],
+   "featured": [
+    "Earthquake"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2-2 b (12-17, Claude): Earthquake, his own Map 40 ride-along; the Thunder Lizard joins the list as carrier",
+   "thematicAdditions": [],
+   "carriers": {
+    "Earthquake": [
+     "thunder-lizard"
+    ]
+   },
+   "premier2": {
+    "phase": "suggestion (PREMIER2-2)",
+    "lists": {}
+   },
+   "suggested": [
+    {
+     "skill": "Earthquake",
+     "decision": "PREMIER2-2",
+     "why": "his own Map 40 ride-along; a volcano",
+     "carrier": "Thunder Lizard (epic, Earthquake + Electric Blast; Eye of the Volcano / Storm Night lists) joins this list; alt Gorge Wyrm (PUZZLE1 pool)",
+     "lists": {
+      "add": [
+       "thunder-lizard"
+      ],
+      "decks": "into one 40-A deck"
+     }
+    }
+   ]
+  },
+  "mm": {
+   "number": null,
+   "side": true,
+   "parent": "m8",
+   "opensAfter": 10,
+   "name": "Murgle Mayhem",
+   "ownerPicks": [],
+   "added": [],
+   "featured": [],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): exempt: an endless daily dungeon that reads Sable Swampmire's list (MP_PARENT_POOL_SUBS), not a road map",
+   "thematicAdditions": [],
+   "carriers": {},
+   "premier2": {
+    "phase": "exempt",
+    "lists": {}
+   }
   }
  }
 }

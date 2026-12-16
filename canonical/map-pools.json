@@ -314,7 +314,8 @@
   "2026-12-17 (SKALIGN2) drop newt-doctor off m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
   "2026-12-17 (SKALIGN2) add frost-thistle-lynx on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
   "2026-12-17 (SKALIGN2) drop cave-warlord off m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
-  "2026-12-17 (SKALIGN2) add saiga on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)"
+  "2026-12-17 (SKALIGN2) add saiga on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add thunder-lizard on mx: PREMIER2-2 b, Earthquake premieres on the Volcano Lair"
  ],
  "maps": {
   "m1": {
@@ -1333,7 +1334,8 @@
      "cinder-hornet",
      "obsidian-scorpion",
      "ur-elk",
-     "barrow-leech-bat"
+     "barrow-leech-bat",
+     "thunder-lizard"
     ]
    },
    "special": [
