@@ -35992,7 +35992,7 @@ function expeditionDeal(engine, f, run, stats, events){
   if(f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events || []);
   return P;
 }
-// ROGUE2-3 (Claude's pick, one rule): a fight once started is never fought again. It goes on from its snapshot (the MOBFIX1 resume save, matched
+// ROGUE4-2 (Claude's pick, one rule): a fight once started is never fought again. It goes on from its snapshot (the MOBFIX1 resume save, matched
 // by the match id kept in run.pending.live); with no snapshot left it counts as lost. null: no fight is waiting.
 function expeditionFightRule(run, snap){
   const p = run && !run.over && run.pending; if(!p || p.k !== 'fight') return null;

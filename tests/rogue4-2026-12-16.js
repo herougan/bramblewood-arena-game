@@ -145,10 +145,11 @@ ok(/app_src \+= "\\n" \+ open\(SCRATCH \+ "bramblewood-rogue\.js"/.test(fs.readF
 { const run = runAtFight('army'); run.levels['kittiwake-flock'] = 3; run.patches['kittiwake-flock'] = {atk: 2, hp: 2, add: {thorns: 2}};
   G.resetOverlay(); const f = G.expeditionFightSetup(run), d = G.getCardDefs()['kittiwake-flock~rg3'], st = G.statsAtLevel(defs['kittiwake-flock'], 3);
   ok(f.mine['kittiwake-flock~rg3'] === run.army['kittiwake-flock'] && d && d.attack === st.attack + 2 && d.health === st.health + 2 && d.effects.thorns === 2 && d.derivedFrom === 'kittiwake-flock', 'a card fights at the run\'s level for it, with its boon (' + (d && d.attack + '/' + d.health) + ')');
-  const keep = R.EX.FOE; R.EX.FOE = Object.assign({}, keep, {fight: [0.5, 1, 1]});
-  G.resetOverlay(); const h = G.expeditionFightSetup(run), defs2 = G.getCardDefs(); R.EX.FOE = keep;
+  const keep = R.EX.FOE; R.EX.FOE = {fight: 1}; G.resetOverlay(); const f1 = G.expeditionFightSetup(run);
+  ok(Object.keys(f1.enemyDeck).every(id=> !/~fo/.test(id)), 'EX.FOE 1: the foe as the road builds it');
+  R.EX.FOE = {fight: [0.5, 1, 1]}; G.resetOverlay(); const h = G.expeditionFightSetup(run), defs2 = G.getCardDefs(); R.EX.FOE = keep;
   ok(Object.keys(h.enemyDeck).every(id=> /~fo50$/.test(id)) && Object.keys(h.enemyDeck).every(id=>{ const w = defs2[id], b = defs2[id.replace(/~fo50$/, '')]; return b.health == null || w.health === Math.max(1, Math.round(b.health * 0.5)); }), 'EX.FOE: the foe\'s units at the share (Act 1 of a per-act list)');
-  ok(h.sc.character.health === Math.max(1, Math.round(f.sc.character.health * 0.5)), 'EX.FOE: and its bramble'); }
+  ok(h.sc.character.health === Math.max(1, Math.round(f1.sc.character.health * 0.5)) && h.sc.shield === (f1.setup.hq.shieldLayers || []).reduce((a, v)=> a + Math.max(1, Math.round(v * 0.5)), 0), 'EX.FOE: and its bramble (Health and Shield)'); }
 { const src = B.grab('applyWildpathPerks'); ok(/^function applyWildpathPerks\(engine, pl, stats\)\{ applyPerkRanks\(wildpathRanks\(\), engine, pl, stats\); \}$/.test(src), 'the Wildpaths call applyPerkRanks with their own ranks (unchanged)');
   const eng = E.makeSimEngine(defs, Gh.mulberry32(1), {}), pl = eng.newPlayer(1, {'kittiwake-flock': 10}, {id: 'castle', health: 40}); eng.draw(pl, 3, 'A', {}, []);
   G.applyPerkRanks({r1: 3, b1: 2, b2: 1, t7: 1, r6: 1}, eng, pl, {});
