@@ -919,9 +919,9 @@
    "agent": "a2e6fd7acc058ccf9",
    "brief": "/home/claude/briefs/decide1.md",
    "log": "docs/CHANGELOG.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T02:11:15",
-   "updated": "2026-12-17T02:18:18",
+   "updated": "2026-12-17T02:27:14",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
    "review": "SHIP"
   }
