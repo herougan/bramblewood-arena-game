@@ -1,0 +1,51 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-16T21:30:23.721Z",
+ "finished": "2026-12-16T21:30:25.966Z",
+ "durationSec": 2.2,
+ "args": [
+  "--dry",
+  "--ids=rockslide-ram,basalt-boar,himalayan-jumping-spider,spectral-tarsier,ringed-seal,dam-keeper-beaver,beluga,harbor-seal,badger-sapper,porcupine-roller,grindstone-boar,kelpborn-otter,alpine-swift,ice-petrel,chilli-parrot,glacier-yak,mountain-hare,slow-loris,ice-worm,pack-mule,mallard-halberdier,icefletch-fox,mud-dauber-wasp,bramblewood-macaque,tarantula-hawk,flagellant-vulture,glasswing-moth,frost-hare-sprinter,pinecone-sapper,timber-wolf-pack,lemming-swarm,tidepool-trapper-crab,gravel-mole,night-watchman,paper-wasp,obsidian-scorpion,sea-hare,trebuchet-crew,ice-crawler,ravenous-wolverine,marching-elephant,cuttlefish-illusionist,poison-dart-frog,marsh-gas-toad,bogfire-newt,owl-fletcher,prospector-mole,ore-smelter-mole,cliff-swallow,carrion-crow,mayfly-dancer,aye-aye-prowler,whip-spider,snow-ermine,arctic-tern,sea-cucumber,marmot-stonecutter,apollo-butterfly,thorny-devil,shieldbearer-hound,river-mink,tapir,chained-binturong,bar-headed-goose-leader,mountain-goat-climber,great-barracuda,golden-pheasant,sea-bass,stag-beetle,snowcock,cone-cutter-squirrel,shingle-urchin,whale-shark,chamois-leaper,ember-centipede,trapdoor-spider,hooded-pitohui,termite-mound,ember-jackal,moat-snapper,pumice-beetle,pangolin-roller,ent,great-gate,muskrat-lodgekeeper,selkie-wavebinder,bullet-ant-sentry,polar-bear,mirrorhide-mutant,glimmer-spider,arctic-fox-raider,alpine-marmot,ember-wisp,quill-flinger-porcupine,hammerhead-shark,fruit-bat-familiar,mouse-sapper,orca-vanguard,permafrost-mammoth,quillback-elder,lava-lizard,snow-leopard,quill-volley,boar-rampager,margay,blind-cave-fish,geode-scorpion,glacial-ape-king,fire-chaser-beetle,inkcoat-jaguar,caldera-snow-leopard,yeti-chieftain,carrion-beetle,taiga-lynx,acorn-pelter-squirrel,frost-thistle-lynx,rimeheart-colossus,alpha-howler,salamander-pyromancer,tide-pool-crab,tasmanian-devil,thornwood-palisade,cave-swiftlet,eyrie-warden,saiga"
+ ],
+ "head": "4c1f2d4bc",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "7cb7331d70",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 791,
+  "pushed out": 4,
+  "rule-clean": 0,
+  "flagged": 1,
+  "out of play (not touched)": 0,
+  "outside before (left)": 116,
+  "applied": 0
+ },
+ "changed": [],
+ "flagged": [
+  {
+   "id": "worker-ant",
+   "why": "held: RECOST1-5 (owner: hold them) (1/4, use 1.1)",
+   "proposal": null
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-17-0530.json"
+}
