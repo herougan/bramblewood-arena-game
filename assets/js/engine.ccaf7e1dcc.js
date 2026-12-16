@@ -11168,7 +11168,7 @@ function destroy(layer, lost){
   if(cv.parentNode) cv.parentNode.removeChild(cv);
   if(layer.host && layer.host.classList) layer.host.classList.remove('has-shader');
   let keep = !lost && parkedGl.filter(e=> e.key === layer.poolKey).length < PARK_MAX;
-  try{ if(keep && gl.isContextLost()) keep = false; if(keep){ layer.texs.forEach(t=> gl.deleteTexture(t)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); cv.width = cv.height = 1; } }catch(e){ keep = false; }
+  try{ if(keep && gl.isContextLost()) keep = false; if(keep){ layer.texs.forEach(t=> gl.deleteTexture(t)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); } }catch(e){ keep = false; }
   if(keep){ const e = {key: layer.poolKey, cv, gl, prog: layer.prog, buf: layer.buf}; parkedGl.push(e); cv.onwebglcontextlost = ()=>{ const i = parkedGl.indexOf(e); if(i >= 0) parkedGl.splice(i, 1); }; }
   else if(!lost) freeContextLater(gl);
 }
