@@ -420,6 +420,34 @@
    "updated": "2026-12-16T08:56:54",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "SKALIGN1",
+   "kind": "balance",
+   "branch": "skalign1",
+   "worktree": "/home/claude/wt-align",
+   "agent": "a7cf01eb78dae7fc7",
+   "brief": "/home/claude/briefs/skalign1.md",
+   "log": "/home/claude/wt-align/docs/design/skalign1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T09:18:42",
+   "updated": "2026-12-16T09:18:42",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PACKFAC1",
+   "kind": "ui",
+   "branch": "packfac1",
+   "worktree": "/home/claude/wt-pack",
+   "agent": "aafe974a660f273df",
+   "brief": "/home/claude/briefs/packfac1.md",
+   "log": "/home/claude/wt-pack/docs/design/packfac1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T09:18:42",
+   "updated": "2026-12-16T09:18:42",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
