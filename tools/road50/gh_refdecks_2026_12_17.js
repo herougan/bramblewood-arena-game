@@ -8,12 +8,13 @@
 //        --pool road: Maps 0-21's pool (Base + earlier maps' rewards, no packs) instead of walk (a comparison, BALROAD11 02:30;
 //        gauntlet.yml passes it as its `only` input: -f only=road)
 //   node tools/road50/gh_refdecks_2026_12_17.js sum rows.jsonl   one line a map
+// 2026-12-17 (BALROAD13): gauntlet.yml's variants input may name the maps ("38-40"); the workflow passes no --maps.
 // Bake: put the rows into a record {road: {m: built}} and run node tools/road50/bake_ref_decks.js <record>.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), a = process.argv.slice(2), opt = (k, d)=>{ const i = a.indexOf('--' + k); return i >= 0 ? a[i + 1] : d; };
 if(a[0] === 'run'){
-  const [lo, hi] = opt('maps', '22-37').split('-').map(Number), sh = +opt('shard', 0), of = +opt('of', 1), out = opt('out', 'part.jsonl');
+  const [lo, hi] = opt('maps', /^\d+-\d+$/.test(opt('variants', '')) ? opt('variants') : '22-37').split('-').map(Number), sh = +opt('shard', 0), of = +opt('of', 1), out = opt('out', 'part.jsonl');
   const maps = []; for(let m = lo; m <= hi; m++) if((m - lo) % of === sh) maps.push(m);
   for(const m of maps){ const tmp = path.join(os.tmpdir(), `refdeck-${m}.json`), t = Date.now();
     cp.execFileSync('node', ['tools/skirmish_pass.js', 'decks', `--from=${m}`, `--to=${m}`, '--pool=' + opt('pool', opt('only', '') === 'road' ? 'road' : 'walk'), `--out=${tmp}`], {cwd: ROOT, stdio: 'inherit'});
