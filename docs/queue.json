@@ -361,8 +361,8 @@
    "log": "/home/claude/wt-bug/docs/design/bugsweep1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T08:33:03",
-   "updated": "2026-12-16T10:46:47",
-   "last_log_line": "- after review: smoke 7/7; bugsweep1 27/27, fix6, i18n-cards, i18n-templates, game-texts passed (i18n-ui in smoke); card-matrix run directly 0 failures 0 golden diffs (the runner's 600 s limit stopped",
+   "updated": "2026-12-16T10:51:48",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
