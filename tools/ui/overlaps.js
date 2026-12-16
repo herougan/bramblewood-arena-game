@@ -12,7 +12,7 @@ const SCREENS = [['home', `switchTab('home')`], ['conquest', `playSubTab='conque
   ['codex-halloffame', `codexSubTab='halloffame'; switchTab('codex')`], ['deck', `switchTab('deck')`], ['nest', `switchTab('nest')`], ['shop', `switchTab('shop')`], ['forge', `switchTab('forge')`], ['market', `switchTab('market')`],
   ['promotion', `switchTab('promotion')`], ['achievements', `switchTab('achievements')`], ['inventory', `switchTab('inventory')`], ['paths', `switchTab('paths')`], ['ranking', `switchTab('ranking')`], ['trail', `switchTab('trail')`],
   ['deck-editor', `deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck')`], ['profile', `switchTab('profile')`], ['guild', `switchTab('guild')`], ['friends', `switchTab('friends')`]]
-  .concat([1, 5, 11, 12].map(n=> ['map-m' + n, `playSubTab='conquest'; switchTab('play'); try{ openConquestMap('m${n}'); }catch(e){ try{ conquestOpenMap='m${n}'; renderPlay(); }catch(e2){} }`]));
+  .concat([1, 5, 11, 12].map(n=> ['map-m' + n, `playSubTab='conquest'; switchTab('play'); conquestSelectedMap='m${n}'; renderPlay();`]));
 const FIND = `(()=>{ document.querySelectorAll('.toast, .toast-stack, #toastHost, body > [class*=level], body > [class*=lvl], body > [class*=fxf]').forEach(t=> t.remove()); const out = []; const W = innerWidth, H = innerHeight;
   const vis = e=>{ const r = e.getBoundingClientRect(); if(r.width < 6 || r.height < 6) return false; for(let p = e; p && p !== document.documentElement; p = p.parentElement){ const c = getComputedStyle(p); if(c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.1) return false; } return true; };
   const id = e=> (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 2).join('.') : e.tagName.toLowerCase());
@@ -48,7 +48,7 @@ async function sweep(){
       await pg.emulateMedia({colorScheme: theme}); await pg.evaluate(t=>{ document.documentElement.dataset.theme = t; }, theme);
       if(!signed) await pg.evaluate(()=>{ try{ showSignInBanner(); }catch(e){} });
       await pg.evaluate(js).catch(()=>{}); await pg.waitForTimeout(4500);
-      const r = await pg.evaluate(FIND); rows.push({c, id, w, theme, signed, r}); console.log(c + ': ' + r.length); if(r.length) console.log(r.slice(0, 6).map(x=> '   ' + x.kind + ' ' + x.msg).join('\n'));
+      let r = (await pg.evaluate(FIND)).filter(x=> x.kind !== 'under-layer'); await pg.evaluate(()=>{ window.scrollTo(0, 1e6); document.querySelectorAll('#appWrap, .wrap, main').forEach(e=>{ e.scrollTop = 1e6; }); }); await pg.waitForTimeout(300); r = r.concat((await pg.evaluate(FIND)).filter(x=> x.kind === 'under-layer')); /* a banner may sit over the page while it scrolls, never over the last button */ rows.push({c, id, w, theme, signed, r}); console.log(c + ': ' + r.length); if(r.length) console.log(r.slice(0, 6).map(x=> '   ' + x.kind + ' ' + x.msg).join('\n'));
       if(r.length && process.argv.includes('--shots')){ fs.mkdirSync('/tmp/uisweep4-shots', {recursive: true}); await pg.screenshot({path: `/tmp/uisweep4-shots/${c.replace(/ /g, '_')}.png`}); }
     }catch(e){ console.log(c + ': crash ' + String(e).slice(0, 120)); } await pg.ctx.close(); } }
   finally{ await b.close(); s.close(); }

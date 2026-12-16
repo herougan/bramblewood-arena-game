@@ -16227,6 +16227,8 @@ function showSignInBanner(){
       <button type="button" class="btn small ghost" id="signInBannerLater">It's okay</button>
     </span>`;
   document.body.appendChild(bar);
+  // 2026-12-16 (package UISWEEP4): the page keeps room under its last button for the banner (CSS reads --signin-h), so the banner covers nothing
+  document.body.classList.add('has-signin-banner'); document.body.style.setProperty('--signin-h', (bar.offsetHeight + 90) + 'px');
   requestAnimationFrame(()=> bar.classList.add('show'));
   try{ fxHook('banner', bar); }catch(e){} // 2026-10-15 batch F
   document.getElementById('signInBannerLater').addEventListener('click', ()=>{ try{ sessionStorage.setItem('bw_signin_later', '1'); }catch(e){} hideSignInBanner(); });
@@ -16235,7 +16237,7 @@ function showSignInBanner(){
     catch(err){ showToast((err && err.message) || TX('toast.google-sign-in-failed-try-again'), 'error'); }
   });
 }
-function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); }
+function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); document.body.classList.remove('has-signin-banner'); }
 
 // ---- Ranked ladder ----
 // "Based off the Normal distribution curve, so not too many players are in one segment" (explicit

@@ -499,6 +499,7 @@
   .signin-banner.show{transform:translate(-50%,0);}
   .signin-banner-actions{display:flex; gap:6px;}
   .signin-banner .btn{white-space:nowrap;}
+  body.has-signin-banner #appWrap{padding-bottom:var(--signin-h,150px);} /* 2026-12-16 (package UISWEEP4): scrolls clear of the banner: no button hides under it */
   .signin-banner .btn.ghost{color:#f4efdc; border-color:rgba(255,255,255,.3); background:transparent;}
   .toast-host{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:1150; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:min(92vw,440px);}
   .toast-host.at-top{bottom:auto; top:calc(14px + env(safe-area-inset-top, 0px));}
