@@ -1,9 +1,12 @@
 // Package FX8 (2026-11-12): "Cinematic (FX8)", eleven staged board-wide effects (omen, build-up, climax, aftermath, 3-6 s) from bramblewood-cinematic.js.
-// NOT wired into fights (the owner looks first). Variants: A full (High), B Low effects (short, no canvas, no shake), C reduced motion (still frame, then a fade).
-// Wiring later is one line: BramblewoodCinematic.<name>(battlefieldEl, {onImpact(){...}}). Tap or click the stage to skip to the aftermath.
+// In fights since 2026-12-17 (package AV1-CINE, arena_app.js AV1CINE block). Variants: A full (High), B Low effects (short, no canvas, no shake), C reduced motion (still frame, then a fade).
+// Tap or click the stage to skip to the aftermath.
 (function(){
 const R = FXLAB.register, C = ()=> window.BramblewoodCinematic;
-const E = (id, name, trigger, note)=> R({id:'fun-cine-' + id, area:'cine', name, trigger, stage:'board', note, inGameHook:'Not wired in (owner to pick). BramblewoodCinematic.' + id + '(battlefieldEl, opts)', variants:[
+const HOOK = {meteor: 'Meteor (Starfall Owl)', eclipse: 'the Grotto Keeper\'s Ink Cloud', lightning: 'a Thunderstorm\'s first strike', tidalWave: 'the Drowned Colossus\'s Undertow, Tsunami',
+  earthquake: 'a Landslide, Earthquake', eruption: 'the first Ash Rain, the volcano\'s Eruption', blizzard: 'Cold Snap, the first Hail, Absolute Zero', aurora: 'the Old Hare\'s nap, the Lodge Matriarch\'s mend',
+  wildfire: 'a Wildfire Front\'s first sweep', swarm: 'the Gannet Queen\'s dive', stampede: 'the first Stampede carry-over'}; // 2026-12-17 (package AV1-CINE)
+const E = (id, name, trigger, note)=> R({id:'fun-cine-' + id, area:'cine', name, trigger, stage:'board', note, inGameHook:'In fights (AV1-CINE): ' + (HOOK[id] || '') + '. BramblewoodCinematic.' + id + '(battlefieldEl, opts)', variants:[
   {key:'A', label:'FX8 · ' + name + ', full (High effects)', play:ctx=> C() ? C()[id](ctx.board.el, {level:'high', reduced:false, speed:ctx.speed || 1}) : null},
   {key:'B', label:'FX8 · ' + name + ', Low effects (about 1.6x faster, no particles, no shake)', play:ctx=> C() ? C()[id](ctx.board.el, {level:'low', reduced:false, speed:ctx.speed || 1}) : null},
   {key:'C', label:'FX8 · ' + name + ', reduced motion (one still frame, then a fade)', play:ctx=> C() ? C()[id](ctx.board.el, {level:'high', reduced:true}) : null}]});

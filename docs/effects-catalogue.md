@@ -1873,23 +1873,44 @@ Owner 00:03: "season changes when moving from certain maps etc." Every map has a
 | ✅ Season ambient | while the map is open | 8-14 small spans on CSS keyframes (transform and opacity only, no canvas, no timers): petals, haze bands and pollen, leaves, snow, sand streaks and a drifting sand haze, embers and ash, sea spray and glints at the coast (the tide itself washes in with the change: the coast art puts the sea on different sides). Placed under the time-of-day tint, so dawn, dusk and night grade it; half the spans where the map's shader or FX.E ambience already shows that weather; gone in a fight | `mountAmb`, `lanes` |
 
 Lab entries: `tools/effects-lab/manifest/world.js`, the group "World (UIFX2)" (ids `map-grand-uifx2-*`: A the change, B the ambient; travel A / B / C). Frames: `docs/screens/uifx2/`, `python3 tools/uifx2_frames.py`. Check: `tests/uifx2-2026-11-13.js` (`--browser` for the real map).
-## 2026-11-12 additions: Cinematic (FX8), eleven staged board-wide sequences (Lab only, not wired into fights)
+## 2026-11-12 additions: Cinematic (FX8), eleven staged board-wide sequences (in fights since 2026-12-17: AV1-CINE below)
 
 Each is omen, build-up, climax, aftermath in 3-6 s over the fight board: `BramblewoodCinematic.<name>(boardEl, opts)` in `bramblewood-cinematic.js` returns a Promise (with `.skip()` / `.stop()`). A few full-board layers (transform / opacity), at most one particle canvas (freed at the end), the shake on the CSS `translate` property. Low: about 1.6x faster, no canvas, no shake. Reduced motion / Effects None: one still frame, then a fade. A tap skips to the aftermath. Contact sheets: `docs/screens/fx8/<name>-stages.png`. Lab: group "Cinematic (FX8)", variants A full, B Low, C reduced (`tools/effects-lab/manifest/cine.js`). Sound: cues 44-56 in `docs/sfx-cue-sheet.md`. Check: `tests/fx8-2026-11-12.js`.
 
 | Effect | Staging |
 |---|---|
-| 📝 Meteor | a faint ember high in the sky; the sky darkens; darkness creeps in from the edges; a sudden warm brightness as the burning ball falls; white flash, two shockwave rings, shake, debris, a crater that cools and fades |
-| 📝 Eclipse | the sun sharpens; the moon slides across; blue-black dusk; totality with corona, rays and stars; the diamond ring and gold light return |
-| 📝 Lightning storm | slate clouds and rain; three flickers, each closer; a held breath; one forked bolt, white-blue flash, scorch and smoke |
-| 📝 Tidal wave | the sea draws back, sickly light; a foam-crested wall stands up; it breaks over the board; it drains, leaving a wet sheen |
-| 📝 Earthquake fissure | tremor and falling dust; amber-lit cracks run; the ground splits open with a big shake; the chasm closes slowly |
-| 📝 Volcanic eruption | smoke and a ground glow; ash and sparks; the blast, a lava fountain and light column; lava rains, the ash cloud thins |
-| 📝 Blizzard whiteout | the air chills; wind-blown flakes, fog bands sweep in; whiteout and a gust; hush, frost vignette, ice glints |
-| 📝 Aurora blessing | a calm night with stars; curtains of green, teal and violet unfurl and sway; the light pours down as drifting motes; the night lifts |
-| 📝 Wildfire sweep | smoke haze, embers blown ahead; a flame front sweeps left to right scorching behind it; a final flare; smoke, embers winking out |
-| 📝 Swarm blots out the sun | specks gather into a cloud (one canvas, ~120 flickering wings) over the sun; near-dark sweep across the board; it flies off, sun returns |
-| 📝 Stampede | dust trembles on the horizon; nine silhouettes (deer, bison, ram, goat) thunder across right to left with dust and hoofbeats; the dust settles |
+| ✅ Meteor | a faint ember high in the sky; the sky darkens; darkness creeps in from the edges; a sudden warm brightness as the burning ball falls; white flash, two shockwave rings, shake, debris, a crater that cools and fades |
+| ✅ Eclipse | the sun sharpens; the moon slides across; blue-black dusk; totality with corona, rays and stars; the diamond ring and gold light return |
+| ✅ Lightning storm | slate clouds and rain; three flickers, each closer; a held breath; one forked bolt, white-blue flash, scorch and smoke |
+| ✅ Tidal wave | the sea draws back, sickly light; a foam-crested wall stands up; it breaks over the board; it drains, leaving a wet sheen |
+| ✅ Earthquake fissure | tremor and falling dust; amber-lit cracks run; the ground splits open with a big shake; the chasm closes slowly |
+| ✅ Volcanic eruption | smoke and a ground glow; ash and sparks; the blast, a lava fountain and light column; lava rains, the ash cloud thins |
+| ✅ Blizzard whiteout | the air chills; wind-blown flakes, fog bands sweep in; whiteout and a gust; hush, frost vignette, ice glints |
+| ✅ Aurora blessing | a calm night with stars; curtains of green, teal and violet unfurl and sway; the light pours down as drifting motes; the night lifts |
+| ✅ Wildfire sweep | smoke haze, embers blown ahead; a flame front sweeps left to right scorching behind it; a final flare; smoke, embers winking out |
+| ✅ Swarm blots out the sun | specks gather into a cloud (one canvas, ~120 flickering wings) over the sun; near-dark sweep across the board; it flies off, sun returns |
+| ✅ Stampede | dust trembles on the horizon; nine silhouettes (deer, bison, ram, goat) thunder across right to left with dust and hoofbeats; the dust settles |
+
+## 2026-12-17 (package AV1-CINE): the eleven cinematic sequences in fights, with omens
+Wiring: `arena_app.js` block `AV1CINE` (`av1CineOf`, `av1CinePlay`, `av1CineOmenDue`); the runner's short cut and omen: `bramblewood-cinematic.js` (`opts.cut`, `BramblewoodCinematic.omen`). The trigger scan of Maps 0-40: `docs/design/av1cine-log-2026-12-17.md`. Check: `tests/av1cine-2026-12-17.js`; cost: `tests/av1cine-perf-2026-12-17.js`. Pictures (390): `docs/screens/av1cine/omen-lightning-390.webp` (the storm's omen in round 1), `lightning-390.webp`, `meteor-390.webp`, `swarm-390.webp`; desktop `lightning-1366.webp`.
+- **When:** once a fight per effect, at the first time its trigger fires; later times keep their own looks. The replay holds the trigger's event until the climax, then shows it (visual only: the card matrix has 0 golden diffs).
+- **Length:** the first time a player ever sees an effect, the full sequence (5.8-6.3 s); after that the short cut: from 1 s before the climax at 1.6x (2.0-2.6 s; the climax in 0.6 s). Seen effects follow the account (`bramblewood_cine_seen_v1`, a union).
+- **Omen (the forecast principle, F1):** in the turn before a forecastable moment, the sky over the board takes the effect's colour from the top edge, under the cards (z-index -1), with one low cue; it breathes at Medium and High, holds still at Low and under reduced motion, and fades as its sequence takes over. Forecastable: a boss's clock (the turn before its round), an every-round field (round 1), a Meteor at Wait 1. Chance and arrival triggers have no omen (the sequence's own first phase is it).
+- **Settings:** Effects None, a hidden tab and 3x speed and up: no sequence, no omen (the outcome only). 1.5x and 2x: the short cut at that speed. Low: FX8's Low (no canvas, no shake). Reduced motion: FX8's still frame, then a fade. A tap skips to the aftermath. Not in raids, co-op, live PvP, the tutorial, the test kit or the Lab fight.
+
+| Effect | Fires on | Where (Maps 0-40) | Omen |
+|---|---|---|---|
+| ✅ Blizzard | Cold Snap; the first Hail; Absolute Zero | Map 0 Shrike's Vanguard (0-4); Map 22 | Cold Snap's clock; Hail in round 1 |
+| ✅ Lightning | a Thunderstorm's first strike | 24 fights, Maps 2, 4, 15, 17, 24, 25 | round 1 |
+| ✅ Aurora | the Old Hare's nap; the Lodge Matriarch's mend | Map 2 boss, Map 4 boss | the clock (the mend: when a unit of hers is hurt) |
+| ✅ Earthquake | a Landslide; Earthquake | Maps 5, 9, 26; Gorge Wyrm, Thunder Lizard | none |
+| ✅ Swarm | the Gannet Queen's dive | Map 5 boss | the clock |
+| ✅ Eclipse | the Grotto Keeper's Ink Cloud | side map elite 2-B-4 | the clock |
+| ✅ Tidal wave | the Drowned Colossus's Undertow; Tsunami | Map 14 boss; Fathom Leviathan, Sperm Whale Elder | the clock (Undertow) |
+| ✅ Wildfire | a Wildfire Front's first sweep | Map 17 (14-6, 14-7), Map 40 (20-8) | round 1 |
+| ✅ Stampede | the first Stampede carry-over into the bramble | Map 17 Savanna, Map 25 | none |
+| ✅ Eruption | the first Ash Rain; the volcano's Eruption | Maps 39-40; volcano Maps 45, 55 | Ash Rain in round 1 |
+| ✅ Meteor | Meteor | Starfall Owl, either side | the Owl at Wait 1 |
 
 ## 2026-11-13 (package FX9): the owner's 23:47 notes (dawn, Guardian, Ambush, Graveyard, Sleep, Shell, Dragon, Stampede)
 In fights these replace FX.A `ambushStrike` / `shellCrack` / `stampede` and FX.C `dragonArrive` (`fx9PatchFx`, bound once like VIS4's); the Lab keeps the old looks beside them. WAAPI on transform and opacity (the dragon's sway and drop use the CSS `rotate` / `translate` / `scale` properties, so GSAP keeps `transform`); every piece is removed; Effects None: nothing; reduced motion: no travel.

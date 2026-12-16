@@ -20572,6 +20572,7 @@ PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEY
 PROGRESS_KEYS.push(UI_FILTERS_KEY, 'bramblewood_codex_separate', 'bramblewood_codex_flat_v1', CODEX_LEVEL_KEY);
 // 2026-12-16 (owner 19:01: "My max energy is 20 instead of 35"): the Nest / Forge / Tavern Energy steps follow the account (they stayed on the device); two devices keep the higher count
 try{ STAMINA_ORDER.forEach(w=>{ const k = STAMINA_PLACES[w].key; PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = (a, b)=> String(Math.max(parseInt(a, 10) || 0, parseInt(b, 10) || 0)); }); }catch(e){}
+PROGRESS_KEYS.push('bramblewood_cine_seen_v1'); PROGRESS_MERGE_KEYS['bramblewood_cine_seen_v1'] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered']; // 2026-12-17 (package AV1-CINE): the cinematic effects seen in full (AV1_CINE_SEEN_KEY, spelled out: declared further down), a union
 PROGRESS_KEYS.push('bramblewood_last_map_v1'); // 2026-11-26 (FIXPACK1): the Conquest map and fight you last stood at (LAST_MAP_KEY, spelled out: declared further down)
 // 2026-11-26 (FIXPACK1): the merged keys (seen, discovered, claims, card stats) take the cloud's entries before every push and on every pull,
 // so one device's push never drops what another added. True when this device holds entries the cloud lacks (it should push).
@@ -43699,6 +43700,7 @@ function renderMatchUI(){
   setTimeout(maybeShowCoachTip, 600); setTimeout(maybeShowCoachTip, 2200); setTimeout(maybeShowCoachTip, 4500); // an open tip stays put across re-renders (2026-10-05); the later tries catch anchors that weren't up yet (the versus opener)
   try{ ui14PostBattleEditBtns(m); }catch(e){} // 2026-11-02 (package UI14, JJ4)
   try{ ui14SyncFumes(m); }catch(e){} // 2026-11-02 (package UI14, JJ23): the fumes fade back in for your turn
+  try{ av1CineOmenSync(m); }catch(e){} // 2026-12-17 (package AV1-CINE): a cinematic due at the next upkeep shows its omen
 }
 // 2026-11-02 (package UI14, owner JJ4: "admin: edit cards from the post-battle analysis (open the card editor on a card there)"): once the results
 // are closed to look at the final board (👀), an admin gets a ✏️ on every card on the board, both sides, a token's too when it has a card of its
@@ -47816,6 +47818,7 @@ async function replayAiArrivalEvents(m){
   let last = null;
   for(const ev of evs){
     if(matchState !== m) return;
+    if(av1CineOf(ev)){ const a = av1CinePlay(ev, m); if(a.on){ await a.climax; if(matchState !== m) return; } } // 2026-12-17 (package AV1-CINE): an arrival's cinematic (Tsunami, Earthquake, Absolute Zero)
     fightSafe(()=> pushLog(ev)); try{ renderVfxForEvent(ev); }catch(e){}
     await sleep(delayForEvent(ev, last)); last = vfxKindOf(ev);
     // 2026-10-17: the toppled unit leaves the board now (it was held for this; see holdArrivalDead)
@@ -47958,6 +47961,7 @@ async function playCardByUid(uid, side, dropPoint, popts){
   let pIdx = events.findIndex(ev=> ev.type==='pounce' || ev.type==='ambush'); // + an enemy Ambush on the card just played (2026-10-16)
   // 2026-10-17: any arrival that kills (a trap, Skyfall, an Earthquake...) waits for the landing too, so the death plays after its blow
   if(pIdx < 0 && events.some(ev=> ev.type==='death')) pIdx = events.findIndex(ev=> ev.type==='hit' || ev.type==='hitHQ' || ev.type==='evaded' || ev.type==='death' || ev.type==='statusFx');
+  { const c = av1CineArrivalIdx(events, m); if(c >= 0 && (pIdx < 0 || c < pIdx)) pIdx = c; } // 2026-12-17 (package AV1-CINE): an arrival's cinematic plays once the card has landed (the earlier of the two holds)
   if(pIdx >= 0 && m.mode!=='pc' && m.mode!=='liveRanked' && !events.some(ev=> ev.type==='fieldSet')){
     const keep = new Set(['play', 'lumber', 'pitch', 'draw', 'discard', 'converge']);
     const later = events.slice(pIdx).filter(ev=> !keep.has(ev.type));
@@ -50522,6 +50526,7 @@ async function resolveRoundCore(opts){
       const wait = m._cl.t0 + k*m._cl.step - performance.now(); if(wait > 0) await sleep(wait);
       if(matchState !== m) return;
     }
+    if(av1CineOf(ev)){ const a = av1CinePlay(ev, m); if(a.on){ await a.climax; if(matchState !== m || m._rrGen !== gen) return; } } // 2026-12-17 (package AV1-CINE): the event lands at its cinematic's climax
     pushLog(ev); renderVfxForEvent(ev);
     // 2026-10-12 (11:39 list: "Sweep should use a different effect, where a sudden quick rapid hit of 3 units happens, separated
     // by 0.3s"): a Sweep's hits come 0.3 s apart instead of a full beat each.
@@ -51237,6 +51242,7 @@ async function resolveRoundCore(opts){
     // 2026-11-05 (package RAID2, owner: "The tentacle event and the wave damage event should wait for each other. Otherwise its too busy. Tentacle first, then tide."):
     // in a round with a smack, the tide's events (the water and its damage) are held back and played once the tentacle has gone.
     const tideAfter = smackSt && drawEvents.some(ev=> ev && ev.type === 'raidSmack') ? drawEvents.filter(raidTideEv) : [], tideHeld = new Set(tideAfter);
+    const av1 = av1CineUpkeep(drawEvents, m); if(av1.on){ await av1.climax; if(matchState !== m || m._rrGen !== gen) return; } // 2026-12-17 (package AV1-CINE): a cinematic's climax, then the round-start events
     floatDetachDepth++; try{ drawEvents.forEach(ev=>{ pushLog(ev); if(smackSt && smackSt.defer(ev)) return; if(tideHeld.has(ev)) return; renderVfxForEvent(ev); if(smackSt) smackSt.played(ev); }); } finally { floatDetachDepth--; } // numbers survive the re-render below (2026-10-14)
     if(!tideAfter.length) fightSafe(()=> raidTideCrests(drawEvents, m), 'raidTideCrests');
     try{ envCardsFire(drawEvents, m); }catch(e){} // 2026-10-23 (package FX4): the Environment cards of the effects that fired straighten and shine
@@ -51245,8 +51251,8 @@ async function resolveRoundCore(opts){
     // set, so play, pitch and Pass wait, the hand dims and a small "Upkeep" chip shows. Always released (finally, and resolveRound's
     // recovery).
     { const upMs = upkeepHoldMs(drawEvents, m);
-      if((upMs > 0 || tideAfter.length) && matchState === m){ m._upkeep = true; m._rrBeat = performance.now(); /* MOBFIX1 */ document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
-        try{ await Promise.all([sleep(upMs), smackSt ? smackSt.wait().catch(()=>{}) : null]); // + the smack's limb (RAIDFX1)
+      if((upMs > 0 || tideAfter.length || av1.on) && matchState === m){ m._upkeep = true; m._rrBeat = performance.now(); /* MOBFIX1 */ document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
+        try{ await Promise.all([sleep(upMs), smackSt ? smackSt.wait().catch(()=>{}) : null, av1.done]); // + the smack's limb (RAIDFX1), a cinematic's aftermath (AV1-CINE)
           if(tideAfter.length && matchState === m){ // the tentacle is done: now the tide (RAID2)
             fightSafe(()=> raidTideCrests(tideAfter, m), 'raidTideCrests');
             floatDetachDepth++; try{ tideAfter.forEach(ev=> renderVfxForEvent(ev)); } finally { floatDetachDepth--; }
@@ -60625,6 +60631,72 @@ function vfxfLook(fam, a, t, bonus, hit){
 // the Swarm hit (labSkillFx): the attacker's family flourish; 0 for a card of no family, so FX6's bug crawl plays
 function vfxfSwarm(ev, a, t){ const f = ev && vfxfFamily(ev.attDefId); return f ? vfxfLook(f, a, t, liveSwarmBonus({uid: ev.attUid}), eighthHitAtMs(ev)) : 0; }
 // VFXF:END
+// AV1CINE:BEGIN
+// 2026-12-17 (package AV1-CINE): FX8's eleven cinematic sequences (bramblewood-cinematic.js) play at the fight moments they were built for;
+// the trigger map and its reasons: docs/design/av1cine-log-2026-12-17.md. Visual only: the replay holds the event until the climax, the engine is untouched.
+// Once per fight per effect (its first time; later ones keep their own looks). The first time a player ever sees one: the full sequence;
+// after that the short cut. 1.5x / 2x: the short cut at that speed; 3x and up, Effects None or a hidden tab: none. Reduced motion: a still frame.
+const AV1_CINE_SEEN_KEY = 'bramblewood_cine_seen_v1'; // the effects this player has seen in full; follows the account (PROGRESS_KEYS)
+const AV1_CINE_GIMMICK = {coldSnap:'blizzard', hareNap:'aurora', lodgeMend:'aurora', gannetDive:'swarm', inkCloud:'eclipse', undertow:'tidalWave'};
+const AV1_CINE_FIELD = {hail:'blizzard', thunderstorm:'lightning', landslide:'earthquake', wildfireSweep:'wildfire', ashRain:'eruption', eruption:'eruption', eruptionReset:'eruption'};
+const AV1_CINE_ROUND1 = [['thunderstorm', 'lightning'], ['wildfire', 'wildfire'], ['ashRain', 'eruption'], ['hail', 'blizzard']]; // every round from round 2: the omen in round 1
+function av1CineOf(ev){
+  if(!ev) return null;
+  if(ev.type === 'bossGimmick') return AV1_CINE_GIMMICK[ev.gimmick] || null;
+  if(ev.type === 'fieldTick') return AV1_CINE_FIELD[ev.field] || null;
+  if(ev.type === 'earthquake') return ev.landslide ? null : 'earthquake'; // the Landslide skill is a column's rocks, not the ground splitting
+  return {meteor:'meteor', tsunami:'tidalWave', absoluteZero:'blizzard', overwhelmHQ:'stampede'}[ev.type] || null;
+}
+function av1CineSeen(){ try{ const a = JSON.parse(localStorage.getItem(AV1_CINE_SEEN_KEY) || '[]'); return new Set(Array.isArray(a) ? a : []); }catch(e){ return new Set(); } }
+function av1CineFight(m){ return !!(m && m.players && !m.raidFull && !m.coop && !m.fxLib && !m.testKit && m.mode !== 'tutorial' && m.mode !== 'liveRanked' && typeof BramblewoodCinematic === 'object'); }
+// 'full', 'cut' or null (nothing plays) for this effect now
+function av1CinePlan(m, name){
+  if(!av1CineFight(m) || !name || !BramblewoodCinematic[name] || (m._av1Played && m._av1Played.has(name)) || fxLevel() === 'none') return null;
+  const sp = m.speedMult || 1; if(sp > 2) return null;
+  return sp > 1 || av1CineSeen().has(name) ? 'cut' : 'full';
+}
+// Plays ev's sequence; {climax, done}: the replay shows ev once climax resolves (at once when nothing plays), done when the sequence is gone.
+function av1CinePlay(ev, m){
+  const name = av1CineOf(ev), none = {climax: Promise.resolve(), done: Promise.resolve(), on: false};
+  if(!name || !av1CineFight(m) || (m._av1Played && m._av1Played.has(name))) return none;
+  const plan = av1CinePlan(m, name), host = document.getElementById('battlefieldEl'); (m._av1Played || (m._av1Played = new Set())).add(name); BramblewoodCinematic.omenEnd(host);
+  if(!plan || !host) return none;
+  let hit; const climax = new Promise(r=> hit = r), reduced = reducedMotion();
+  const p = BramblewoodCinematic[name](host, {cut: plan === 'cut', speed: Math.max(1, m.speedMult || 1), reduced, onImpact: hit, passive: !m.resolving}); // passive: in your turn (an arrival) taps and drops pass through
+  if(plan === 'full' && !reduced){ const s = av1CineSeen(); s.add(name); try{ localStorage.setItem(AV1_CINE_SEEN_KEY, JSON.stringify([...s])); }catch(e){} }
+  m._rrBeat = performance.now(); // MOBFIX1's safety net counts this as a step
+  return {climax: Promise.race([climax, p, sleep(plan === 'cut' ? 2500 : 5000)]), done: Promise.race([p, sleep(8000)]), on: true, name, plan, p};
+}
+// The round-start events: the first that fires a sequence (one a round)
+function av1CineUpkeep(events, m){ const ev = (events || []).find(e=> av1CinePlan(m, av1CineOf(e))); return ev ? av1CinePlay(ev, m) : av1CinePlay(null, m); }
+// The player's own play: an arrival that fires a sequence waits for the card to land, as a Pounce does (playCardByUid)
+function av1CineArrivalIdx(events, m){ return (events || []).findIndex(e=> av1CinePlan(m, av1CineOf(e))); }
+// The omen (the forecast principle, F1): the effect whose sequence comes at the next upkeep: a boss's clock, an every-round field in round 1,
+// a Meteor at Wait 1 (either side). Null when none.
+function av1CineOmenDue(m){
+  if(!av1CineFight(m) || m.over || fxLevel() === 'none' || (m.speedMult || 1) > 2) return null;
+  const played = m._av1Played || new Set(), r = matchFieldRules(m) || {}, round = m.round || 1, E = m.engine;
+  const ge = AV1_CINE_GIMMICK[r.bossGimmick], gd = ge && bossGimmickDefOf(r.bossGimmick);
+  if(gd && gd.every && (round + 1) % gd.every === 0 && !played.has(ge)){
+    const boss = m.players[r.bossSide === 'A' ? 1 : 2];
+    const hurt = r.bossGimmick !== 'lodgeMend' || (E && E.allBoardCards && E.allBoardCards(boss).some(c=> c && !c.gap && c.hp > 0 && c.hp < c.maxHp)); // the mend needs a hurt unit
+    if(hurt) return ge; }
+  if(round === 1) for(const [k, e] of AV1_CINE_ROUND1) if(r[k] && !played.has(e)) return e;
+  if(!played.has('meteor') && E && E.allBoardCards && E.effectsOf && [1, 2].some(p=> m.players[p] && E.allBoardCards(m.players[p]).some(c=> c && !c.gap && c.hp > 0 && (c.wait|0) === 1 && !(c.stunned > 0 || c.frozen > 0 || c.asleep > 0) && (E.effectsOf(c) || {}).meteor))) return 'meteor';
+  return null;
+}
+// After each redraw of the fight screen (renderMatchUI): the omen due shows, once with its fade and cue a turn, held after that; none when nothing is due.
+// While a round is fought it stays until its sequence takes over (av1CinePlay).
+function av1CineOmenSync(m){
+  if(!m || m.resolving) return;
+  const host = document.getElementById('battlefieldEl'); if(!host) return;
+  const name = av1CineOmenDue(m), cur = host.querySelector(':scope > .cn-omen');
+  if(!name){ if(cur) cur.remove(); return; }
+  if(cur && cur.dataset.cine === name && !cur.dataset.out) return;
+  const key = (m.round || 1) + ':' + name, fresh = m._av1Omen !== key; m._av1Omen = key;
+  BramblewoodCinematic.omen(name, host, {held: !fresh, quiet: !fresh, reduced: reducedMotion()});
+}
+// AV1CINE:END
 function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return; // 2026-10-19 (package HN): nothing healed, nothing shown
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; } // one Fork / Trident / Pitchfork swing (2026-10-17)
