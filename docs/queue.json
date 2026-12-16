@@ -191,10 +191,10 @@
    "agent": "a1f5d6a47e68b661a",
    "brief": "/home/claude/briefs/cpulumber1.md",
    "log": "/home/claude/wt-cpu/docs/design/cpulumber1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T02:56:01",
-   "updated": "2026-12-16T08:06:03",
-   "last_log_line": "- 08:20 Merged batch-1023e (CHANGELOG, run-all.sh, decisions.json: both sides kept), rebuilt. After the merge: cpulumber1 14/14, fix6, fix7, ai3, e5det: 5 passed, 0 failed; smoke 7 passed.",
+   "updated": "2026-12-16T08:09:13",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
