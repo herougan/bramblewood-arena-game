@@ -546,6 +546,20 @@
    "updated": "2026-12-16T13:46:20",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "TESTFIX1216C",
+   "kind": "tests",
+   "branch": "testfix1216c",
+   "worktree": "/home/claude/wt-tf3",
+   "agent": "a633fb0dfa5459833",
+   "brief": "/home/claude/briefs/testfix1216c.md",
+   "log": "/home/claude/wt-tf3/docs/design/testfix1216c-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T14:44:56",
+   "updated": "2026-12-16T14:44:56",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
