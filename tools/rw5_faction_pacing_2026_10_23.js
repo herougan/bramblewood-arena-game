@@ -63,7 +63,10 @@ function run(opt){
   // track's fixed step (faction2TrackAt, a Common twice); the every-8th-clear and achievement draws are random picks (factionTrackPick) as in the game.
   const trackStep = (step, how)=> T.faction2TrackAt(step, side).forEach(e=>{ const n = defs[e.id] ? T.faction2Copies(defs[e.id]) : 0; for(let i = 0; i < n && pool[e.id] && pool[e.id].left > 0; i++) take(e.id, how, 'set'); });
   const setReward = how=> randomReward(how);
-  const randomReward = (how, onlySide)=>{ const ids = Object.keys(pool).filter(id=> pool[id].left > 0 && (!onlySide || pool[id].side === onlySide));
+  // 2026-12-17 (BALROAD12): a random draw takes only faction cards already in the pool on this map (FACTION2: "a card enters the pool on its
+  // map", the game's faction2Drawable). Without the gate the walk players drew Map 41-44 track cards (Otter Centurion, Rivergate Toll-keeper)
+  // from Map 2 on, and the Maps 22-37 reference decks held 3-11 such copies.
+  const randomReward = (how, onlySide)=>{ const ids = Object.keys(pool).filter(id=> pool[id].left > 0 && (!onlySide || pool[id].side === onlySide) && (pool[id].side === 'base' || G.faction2MapOf(id) <= map.v));
     const id = T.factionTrackPick(ids, rnd, {received, map: map.v, owned, sides: []}, x=> pool[x].left); return id ? take(id, how, 'random') : null; };
   const TRACK = T.FACTION_REWARD_TRACK, ach = TRACK.achievements || {}, gotAch = new Set();
   const achAt = (id, cond)=>{ if(gotAch.has(id) || !cond || !ach[id]) return; gotAch.add(id); for(let i = 0; i < ach[id]; i++) setReward('achievement ' + id); };

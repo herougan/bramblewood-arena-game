@@ -54,7 +54,9 @@ function applyCards(list){
     // SHAPE1 (2026-12-03): the reshape's fix lists (tools/budget3/fit_2026_12_03.js --shape) carry pkg SHAPE1 and get their own line
     // BUFF1 / LVLFILL1 (2026-12-03): tools/budget3/fit_2026_12_03.js --buff / --fill
     // 2026-12-05 (ROAD55): its fit lists (pkg road55) say why: the card's obtain map moved with MAPORDER3 (MAPORDER1-3 a "lists travel, then fit")
-    const stamp = f.pkg === 'road55' ? ' 2026-12-05 (ROAD55, MAPORDER1-3 a "lists travel, then fit": re-fitted to its obtain map after MAPORDER3): '
+    // 2026-12-17 (BALROAD12): its lists (pkg balroad12) lift Maps 21-40 list cards under 85% of N by BUFF1's rule (BALROAD11-4 a)
+    const stamp = f.pkg === 'balroad12' ? ' 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1\'s rule): '
+      : f.pkg === 'road55' ? ' 2026-12-05 (ROAD55, MAPORDER1-3 a "lists travel, then fit": re-fitted to its obtain map after MAPORDER3): '
       : f.pkg === 'BUFF1b' ? ' 2026-12-03 (BUFF1b, BUFF1-1 a: the owner\'s weak cards buffed the same way, numbers into range): '
       : f.pkg === 'BUFF1' ? ' 2026-12-03 (BUFF1, owner 15:18: "buff up those weak cards ... Pierce is log budget - like 3, 5, 6"; skill numbers in their range): '
       : f.pkg === 'LVLFILL1' ? ' 2026-12-03 (LVLFILL1, owner 15:18: "Ill define lvl 1 and 10 when designing, you fill the gaps"): '

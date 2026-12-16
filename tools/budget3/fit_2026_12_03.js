@@ -353,7 +353,9 @@ const fmtLine = (V, from)=>{ const o = []; V.forEach((v, i)=>{ if(v != null && (
 //    the same (CONTENT11-1) hands the earlier-map card's new printed Health point to a Level 4 step.
 //    Skills, their levels of learning, rarity, cost and Wait stay. Not moved, flagged with why: the owner's cards (config refit.ownerCards;
 //    Bee Drone is one), cards an owner live edit still holds, a Maps 0-50 card over a cap before.
-const NUMR = (ctx.table && ctx.table.numRange) || {}, BUFF_ = {LOW: 0.85, TGT: 0.92, FLOOR: 0.86, MOVE: 0.03};
+// 2026-12-17 (BALROAD12): BUFF_LOW / BUFF_TGT / BUFF_FLOOR in the environment set a higher lift for one run (the Maps 21-40 cards still too
+// weak for their road at 92%); the defaults are BUFF1's
+const NUMR = (ctx.table && ctx.table.numRange) || {}, BUFF_ = {LOW: +process.env.BUFF_LOW || 0.85, TGT: +process.env.BUFF_TGT || 0.92, FLOOR: +process.env.BUFF_FLOOR || 0.86, MOVE: 0.03};
 function rangeOf(k){ const r = NUMR[k]; return r && typeof r === 'object' && typeof r.min === 'number' && typeof r.max === 'number' ? r : null; }
 function capLine(W, r){ return W && r ? W.map(v=> v == null ? v : Math.min(r.max, v)) : W; } // a raised line kept under its max
 const numLike = v=> v === true || typeof v === 'number' || (v && typeof v === 'object' && !Array.isArray(v) && typeof v.v === 'number');

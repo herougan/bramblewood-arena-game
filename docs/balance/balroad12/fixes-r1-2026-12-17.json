@@ -1,0 +1,2797 @@
+{
+ "_about": "BALROAD12 (2026-12-17, BALROAD11-4 a): BUFF1 lifts (tools/budget3/fit_2026_12_03.js --buff on the cards as of 22e53b532) of the chosen Maps 21-40 list cards; apply with tools/budget3/apply_2026_12_03.js <this file> 2026-12-17 review: 8 cards that are Maps 0-20 content (tutorial decks, Pack 2 / 3 extras) put back and left out of this list: boar-rampager, marching-elephant, margay, rockslide-ram, stag-beetle, thornwood-palisade, trapdoor-spider, whale-shark.",
+ "prices": [],
+ "cards": [
+  {
+   "id": "acorn-pelter-squirrel",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 68% L3 67% L10 61%",
+   "after": "L1 91% L3 89% L10 92%",
+   "note": "1/4 -> 2/6 (Level 10 1/7 -> 3/10); use L1 68% L3 67% L10 61% -> L1 91% L3 89% L10 92%."
+  },
+  {
+   "id": "alpha-howler",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "sweep": 3
+      }
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "sweep": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "sweep": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 16,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2,
+      "skills": {
+       "sweep": 3
+      }
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "sweep": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "sweep": 5
+      }
+     }
+    }
+   },
+   "before": "L1 84% L3 81% L10 85%",
+   "after": "L1 92% L3 88% L10 92%",
+   "note": "5/13 -> 5/16 (Level 10 6/18 -> 7/19); use L1 84% L3 81% L10 85% -> L1 92% L3 88% L10 92%."
+  },
+  {
+   "id": "alpine-marmot",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 16,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 55% L3 55% L10 62%",
+   "after": "L1 90% L3 92% L10 92%",
+   "note": "2/7 -> 2/16 (Level 10 3/11 -> 3/21); use L1 55% L3 55% L10 62% -> L1 90% L3 92% L10 92%."
+  },
+  {
+   "id": "alpine-swift",
+   "pkg": "balroad12",
+   "map": 38,
+   "from": {
+    "health": 6,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "skills": {
+       "dogfighter": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "dogfighter": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "dogfighter": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "dogfighter": 4
+      }
+     }
+    }
+   },
+   "before": "L1 82% L3 77% L10 79%",
+   "after": "L1 89% L3 89% L10 89%",
+   "note": "2/6 -> 2/7 (Level 10 3/6 -> 3/8); use L1 82% L3 77% L10 79% -> L1 89% L3 89% L10 89%."
+  },
+  {
+   "id": "apollo-butterfly",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "health": 4
+   },
+   "to": {
+    "health": 7
+   },
+   "before": "L1 76% L3 71% L10 80%",
+   "after": "L1 94% L3 88% L10 93%",
+   "note": "2/4 -> 2/7 (Level 10 3/6 -> 3/9); use L1 76% L3 71% L10 80% -> L1 94% L3 88% L10 93%."
+  },
+  {
+   "id": "aye-aye-prowler",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 6,
+    "effects": {
+     "foraging": 1
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "foraging": 2
+      }
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "foraging": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 10,
+    "effects": {
+     "foraging": 2
+    },
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "foraging": 3
+      }
+     }
+    }
+   },
+   "before": "L1 70% L3 74% L10 88%",
+   "after": "L1 93% L3 91% L10 94%",
+   "note": "3/6 -> 3/10 (Level 10 4/10 -> 4/12); raised foraging 1, L4 2, L10 3 -> 2, L10 3; use L1 70% L3 74% L10 88% -> L1 93% L3 91% L10 94%."
+  },
+  {
+   "id": "badger-sapper",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "3": {
+      "health": 3
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 5,
+    "health": 13,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 76% L3 80% L10 76%",
+   "after": "L1 92% L3 91% L10 93%",
+   "note": "4/11 -> 5/13 (Level 10 5/16 -> 6/20); use L1 76% L3 80% L10 76% -> L1 92% L3 91% L10 93%."
+  },
+  {
+   "id": "bar-headed-goose-leader",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1,
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "10": {
+      "attack": 1,
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 65% L3 61% L10 79%",
+   "after": "L1 94% L3 88% L10 93%",
+   "note": "1/5 -> 2/8 (Level 10 2/10 -> 3/11); use L1 65% L3 61% L10 79% -> L1 94% L3 88% L10 93%."
+  },
+  {
+   "id": "blind-cave-fish",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "health": 6,
+    "effects": {
+     "tide": true,
+     "nocturnal": 1
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 7,
+    "effects": {
+     "tide": true,
+     "nocturnal": 2
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "tide": 3,
+       "nocturnal": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 79% L3 74% L10 81%",
+   "after": "L1 94% L3 87% L10 94%",
+   "note": "2/6 -> 2/7 (Level 10 2/10 -> 2/10); raised nocturnal 1 -> 2, L7 3; use L1 79% L3 74% L10 81% -> L1 94% L3 87% L10 94%."
+  },
+  {
+   "id": "carrion-beetle",
+   "pkg": "balroad12",
+   "map": 40,
+   "from": {
+    "attack": 3,
+    "effects": {
+     "triggers": [
+      {
+       "on": "onDeath",
+       "do": "heal",
+       "amount": 5,
+       "who": "ally",
+       "sub": "adjacent"
+      }
+     ],
+     "refining": 1
+    },
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "effects": {
+     "triggers": [
+      {
+       "on": "onDeath",
+       "do": "heal",
+       "amount": 5,
+       "who": "ally",
+       "sub": "adjacent"
+      }
+     ],
+     "refining": 2
+    },
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "refining": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 77% L3 81% L10 81%",
+   "after": "L1 92% L3 92% L10 91%",
+   "note": "3/12 -> 4/12 (Level 10 5/15 -> 5/16); raised refining 1 -> 2, L7 3; use L1 77% L3 81% L10 81% -> L1 92% L3 92% L10 91%."
+  },
+  {
+   "id": "carrion-crow",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 5,
+    "effects": {
+     "scavenge": 1,
+     "flying": true
+    },
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "scavenge": 2
+      }
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "scavenge": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "effects": {
+     "scavenge": 2,
+     "flying": true
+    },
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "scavenge": 3
+      }
+     }
+    }
+   },
+   "before": "L1 65% L3 61% L10 66%",
+   "after": "L1 93% L3 87% L10 95%",
+   "note": "1/5 -> 2/6 (Level 10 1/8 -> 3/8); raised scavenge 1, L4 2, L10 3 -> 2, L10 3; use L1 65% L3 61% L10 66% -> L1 93% L3 87% L10 95%."
+  },
+  {
+   "id": "cave-swiftlet",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 4,
+    "effects": {
+     "flying": true,
+     "triggers": [
+      {
+       "on": "onPitch",
+       "do": "gain",
+       "amount": 1,
+       "resource": "lumber"
+      }
+     ],
+     "blind": 1
+    },
+    "levelBonus": {
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 6,
+    "effects": {
+     "flying": true,
+     "triggers": [
+      {
+       "on": "onPitch",
+       "do": "gain",
+       "amount": 1,
+       "resource": "lumber"
+      }
+     ],
+     "blind": 2
+    },
+    "levelBonus": {
+     "7": {
+      "health": 2,
+      "skills": {
+       "blind": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 79% L3 74% L10 85%",
+   "after": "L1 93% L3 87% L10 93%",
+   "note": "2/4 -> 2/6 (Level 10 3/7 -> 3/8); raised blind 1 -> 2, L7 3; use L1 79% L3 74% L10 85% -> L1 93% L3 87% L10 93%."
+  },
+  {
+   "id": "chained-binturong",
+   "pkg": "balroad12",
+   "map": 35,
+   "from": {
+    "attack": 4,
+    "health": 10,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 3
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 2
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 5,
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "health": 3
+     },
+     "7": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 74% L3 72% L10 89%",
+   "after": "L1 92% L3 88% L10 92%",
+   "note": "4/10 -> 5/13 (Level 10 6/19 -> 6/20); use L1 74% L3 72% L10 89% -> L1 92% L3 88% L10 92%."
+  },
+  {
+   "id": "chilli-parrot",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 70% L3 65% L10 69%",
+   "after": "L1 91% L3 92% L10 93%",
+   "note": "3/8 -> 4/11 (Level 10 4/11 -> 5/17); use L1 70% L3 65% L10 69% -> L1 91% L3 92% L10 93%."
+  },
+  {
+   "id": "cliff-swallow",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "health": 7,
+    "effects": {
+     "flying": true,
+     "masonry": 1
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 8,
+    "effects": {
+     "flying": true,
+     "masonry": 2
+    },
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "masonry": 3
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 77% L3 72% L10 79%",
+   "after": "L1 88% L3 97% L10 91%",
+   "note": "2/7 -> 2/8 (Level 10 3/9 -> 3/10); raised masonry 1 -> 2, L7 3; use L1 77% L3 72% L10 79% -> L1 88% L3 97% L10 91%."
+  },
+  {
+   "id": "ember-centipede",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "poison": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "poison": 3
+      }
+     }
+    }
+   },
+   "before": "L1 74% L3 73% L10 76%",
+   "after": "L1 98% L3 91% L10 91%",
+   "note": "2/5 -> 3/8 (Level 10 2/6 -> 3/8); use L1 74% L3 73% L10 76% -> L1 98% L3 91% L10 91%."
+  },
+  {
+   "id": "eyrie-warden",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 15,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 84% L3 82% L10 83%",
+   "after": "L1 91% L3 88% L10 93%",
+   "note": "4/13 -> 4/15 (Level 10 5/17 -> 6/18); use L1 84% L3 82% L10 83% -> L1 91% L3 88% L10 93%."
+  },
+  {
+   "id": "frost-thistle-lynx",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "effects": {
+     "bleed": 1,
+     "thorns": 1
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "thorns": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "thorns": 3,
+       "bleed": 2
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "thorns": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "effects": {
+     "bleed": 2,
+     "thorns": 2
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "bleed": 3,
+       "thorns": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "thorns": 4
+      }
+     }
+    }
+   },
+   "before": "L1 83% L3 78% L10 89%",
+   "after": "L1 98% L3 91% L10 94%",
+   "note": "3/9 -> 3/9 (Level 10 3/11 -> 3/11); raised bleed 1, L7 2 -> 2, L7 3; thorns 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; use L1 83% L3 78% L10 89% -> L1 98% L3 91% L10 94%."
+  },
+  {
+   "id": "fruit-bat-familiar",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "inherentDarkness": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 12,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "inherentDarkness": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 70% L3 66% L10 74%",
+   "after": "L1 91% L3 92% L10 93%",
+   "note": "3/9 -> 4/12 (Level 10 4/12 -> 5/16); use L1 70% L3 66% L10 74% -> L1 91% L3 92% L10 93%."
+  },
+  {
+   "id": "geode-scorpion",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 4,
+    "health": 12,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 5,
+    "health": 16,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 73% L3 73% L10 77%",
+   "after": "L1 93% L3 93% L10 91%",
+   "note": "4/12 -> 5/16 (Level 10 6/16 -> 7/19); use L1 73% L3 73% L10 77% -> L1 93% L3 93% L10 91%."
+  },
+  {
+   "id": "glacier-yak",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 4,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 5,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 84% L3 87% L10 81%",
+   "after": "L1 93% L3 92% L10 92%",
+   "note": "4/16 -> 5/16 (Level 10 6/18 -> 7/20); use L1 84% L3 87% L10 81% -> L1 93% L3 92% L10 92%."
+  },
+  {
+   "id": "glasswing-moth",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "10": {
+      "attack": 1,
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 79% L3 74% L10 70%",
+   "after": "L1 99% L3 92% L10 92%",
+   "note": "2/7 -> 3/8 (Level 10 3/7 -> 4/10); use L1 79% L3 74% L10 70% -> L1 99% L3 92% L10 92%."
+  },
+  {
+   "id": "glimmer-spider",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "poison": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "poison": 3
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 83% L3 88% L10 88%",
+   "after": "L1 95% L3 92% L10 91%",
+   "note": "2/10 -> 3/10 (Level 10 4/11 -> 4/12); use L1 83% L3 88% L10 88% -> L1 95% L3 92% L10 91%."
+  },
+  {
+   "id": "golden-pheasant",
+   "pkg": "balroad12",
+   "map": 27,
+   "from": {
+    "health": 10,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 12,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 83% L3 93% L10 94%",
+   "after": "L1 90% L3 97% L10 94%",
+   "note": "3/10 -> 3/12 (Level 10 4/14 -> 4/14); use L1 83% L3 93% L10 94% -> L1 90% L3 97% L10 94%."
+  },
+  {
+   "id": "great-barracuda",
+   "pkg": "balroad12",
+   "map": 25,
+   "from": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "3": {
+      "health": 2,
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 4
+     }
+    }
+   },
+   "before": "L1 77% L3 91% L10 74%",
+   "after": "L1 91% L3 91% L10 93%",
+   "note": "3/10 -> 4/11 (Level 10 4/13 -> 5/17); use L1 77% L3 91% L10 74% -> L1 91% L3 91% L10 93%."
+  },
+  {
+   "id": "grindstone-boar",
+   "pkg": "balroad12",
+   "map": 30,
+   "from": {
+    "health": 10,
+    "effects": {
+     "corrode": 1,
+     "bulldoze": 1
+    },
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 11,
+    "effects": {
+     "corrode": 2,
+     "bulldoze": 2
+    },
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "bulldoze": 3,
+       "corrode": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 86% L3 90% L10 84%",
+   "after": "L1 92% L3 97% L10 91%",
+   "note": "3/10 -> 3/11 (Level 10 4/14 -> 4/15); raised bulldoze 1 -> 2, L7 3; corrode 1 -> 2, L7 3; use L1 86% L3 90% L10 84% -> L1 92% L3 97% L10 91%."
+  },
+  {
+   "id": "hammerhead-shark",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "health": 12,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 14,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 85% L3 82% L10 84%",
+   "after": "L1 91% L3 88% L10 93%",
+   "note": "4/12 -> 4/14 (Level 10 5/16 -> 6/17); use L1 85% L3 82% L10 84% -> L1 91% L3 88% L10 93%."
+  },
+  {
+   "id": "himalayan-jumping-spider",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 7,
+    "effects": {
+     "pounce": 1,
+     "mountainClimber": true
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pounce": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "effects": {
+     "pounce": 2,
+     "mountainClimber": true
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 69% L3 68% L10 77%",
+   "after": "L1 94% L3 92% L10 89%",
+   "note": "2/7 -> 3/8 (Level 10 3/10 -> 3/12); raised pounce 1, L7 2 -> 2, L7 3; use L1 69% L3 68% L10 77% -> L1 94% L3 92% L10 89%."
+  },
+  {
+   "id": "hooded-pitohui",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 1,
+    "health": 6,
+    "levelBonus": {
+     "6": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "thorns": 3
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "thorns": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 68% L3 64% L10 82%",
+   "after": "L1 90% L3 89% L10 94%",
+   "note": "1/6 -> 2/7 (Level 10 2/9 -> 3/9); use L1 68% L3 64% L10 82% -> L1 90% L3 89% L10 94%."
+  },
+  {
+   "id": "ice-worm",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 1,
+    "health": 3,
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 76% L3 78% L10 70%",
+   "after": "L1 95% L3 96% L10 92%",
+   "note": "1/3 -> 2/4 (Level 10 1/5 -> 2/8); use L1 76% L3 78% L10 70% -> L1 95% L3 96% L10 92%."
+  },
+  {
+   "id": "inkcoat-jaguar",
+   "pkg": "balroad12",
+   "map": 34,
+   "from": {
+    "attack": 3,
+    "health": 11,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 15,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "pounce": 3,
+       "ambush": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "pounce": 4,
+       "ambush": 4
+      }
+     }
+    }
+   },
+   "before": "L1 69% L3 76% L10 78%",
+   "after": "L1 91% L3 94% L10 90%",
+   "note": "3/11 -> 4/15 (Level 10 4/16 -> 4/16); raised pounce 2 -> 2, L4 3, L10 4; ambush 2 -> 2, L4 3, L10 4; use L1 69% L3 76% L10 78% -> L1 91% L3 94% L10 90%."
+  },
+  {
+   "id": "kelpborn-otter",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 2,
+    "levelBonus": {
+     "2": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 2
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 61% L3 70% L10 69%",
+   "after": "L1 100% L3 93% L10 91%",
+   "note": "2/2 -> 3/7 (Level 10 3/5 -> 3/11); use L1 61% L3 70% L10 69% -> L1 100% L3 93% L10 91%."
+  },
+  {
+   "id": "marsh-gas-toad",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 67% L3 63% L10 70%",
+   "after": "L1 93% L3 87% L10 92%",
+   "note": "2/10 -> 4/11 (Level 10 3/14 -> 5/16); use L1 67% L3 63% L10 70% -> L1 93% L3 87% L10 92%."
+  },
+  {
+   "id": "moat-snapper",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "bulwark": 3
+      }
+     }
+    }
+   },
+   "before": "L1 97% L3 93% L10 80%",
+   "after": "L1 97% L3 93% L10 90%",
+   "note": "4/17 -> 4/17 (Level 10 4/20 -> 5/20); raised bulwark 2 -> 2, L7 3; use L1 97% L3 93% L10 80% -> L1 97% L3 93% L10 90%."
+  },
+  {
+   "id": "mountain-goat-climber",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 1,
+    "health": 6,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 62% L3 58% L10 67%",
+   "after": "L1 90% L3 99% L10 92%",
+   "note": "1/6 -> 2/8 (Level 10 2/8 -> 3/11); use L1 62% L3 58% L10 67% -> L1 90% L3 99% L10 92%."
+  },
+  {
+   "id": "mouse-sapper",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 82% L3 80% L10 84%",
+   "after": "L1 93% L3 90% L10 92%",
+   "note": "4/8 -> 4/11 (Level 10 5/12 -> 5/15); use L1 82% L3 80% L10 84% -> L1 93% L3 90% L10 92%."
+  },
+  {
+   "id": "mud-dauber-wasp",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "effects": {
+     "masonry": 1
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "effects": {
+     "masonry": 2
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "masonry": 3
+      }
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 72% L3 72% L10 65%",
+   "after": "L1 93% L3 91% L10 88%",
+   "note": "2/8 -> 3/8 (Level 10 2/11 -> 3/12); raised masonry 1 -> 2, L7 3; use L1 72% L3 72% L10 65% -> L1 93% L3 91% L10 88%."
+  },
+  {
+   "id": "obsidian-scorpion",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "poison": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 10,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "poison": 3,
+       "pierce": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "poison": 4
+      }
+     }
+    }
+   },
+   "before": "L1 78% L3 79% L10 79%",
+   "after": "L1 91% L3 92% L10 94%",
+   "note": "3/9 -> 4/10 (Level 10 4/12 -> 5/13); raised poison 2, L10 3 -> 2, L7 3, L10 4; pierce 3 -> 3, L7 4; use L1 78% L3 79% L10 79% -> L1 91% L3 92% L10 94%."
+  },
+  {
+   "id": "orca-vanguard",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 5,
+    "health": 17,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "attack": 1
+     },
+     "9": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 6,
+    "health": 18,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "9": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 83% L3 84% L10 81%",
+   "after": "L1 92% L3 93% L10 89%",
+   "note": "5/17 -> 6/18 (Level 10 7/21 -> 8/22); use L1 83% L3 84% L10 81% -> L1 92% L3 93% L10 89%."
+  },
+  {
+   "id": "owl-fletcher",
+   "pkg": "balroad12",
+   "map": 24,
+   "from": {
+    "attack": 1,
+    "effects": {
+     "flying": true,
+     "nocturnal": true,
+     "twinShot": 1
+    },
+    "levelBonus": {
+     "7": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "effects": {
+     "flying": true,
+     "nocturnal": true,
+     "twinShot": 2
+    },
+    "levelBonus": {
+     "7": {
+      "health": 3,
+      "skills": {
+       "twinShot": 3
+      }
+     }
+    }
+   },
+   "before": "L1 73% L3 68% L10 67%",
+   "after": "L1 97% L3 90% L10 90%",
+   "note": "1/4 -> 2/4 (Level 10 1/7 -> 2/7); raised twinShot 1 -> 2, L7 3; use L1 73% L3 68% L10 67% -> L1 97% L3 90% L10 90%."
+  },
+  {
+   "id": "pangolin-roller",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 79% L3 74% L10 85%",
+   "after": "L1 93% L3 87% L10 93%",
+   "note": "3/8 -> 3/12 (Level 10 5/11 -> 5/14); use L1 79% L3 74% L10 85% -> L1 93% L3 87% L10 93%."
+  },
+  {
+   "id": "paper-wasp",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 3,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 9,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 65% L3 65% L10 62%",
+   "after": "L1 90% L3 88% L10 92%",
+   "note": "3/3 -> 3/9 (Level 10 3/7 -> 4/14); use L1 65% L3 65% L10 62% -> L1 90% L3 88% L10 92%."
+  },
+  {
+   "id": "permafrost-mammoth",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "sweep": 4
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "skills": {
+       "sweep": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "4": {
+      "attack": 1,
+      "health": 1
+     },
+     "6": {
+      "health": 3
+     },
+     "7": {
+      "skills": {
+       "sweep": 4
+      }
+     },
+     "9": {
+      "health": 3
+     },
+     "10": {
+      "skills": {
+       "sweep": 5
+      }
+     }
+    }
+   },
+   "before": "L1 93% L3 87% L10 81%",
+   "after": "L1 93% L3 87% L10 91%",
+   "note": "4/13 -> 4/13 (Level 10 4/17 -> 5/20); use L1 93% L3 87% L10 81% -> L1 93% L3 87% L10 91%."
+  },
+  {
+   "id": "prospector-mole",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "effects": {
+     "prospecting": 1
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "effects": {
+     "prospecting": 2
+    },
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 2
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "prospecting": 3
+      }
+     },
+     "9": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 79% L3 77% L10 81%",
+   "after": "L1 93% L3 90% L10 90%",
+   "note": "3/10 -> 4/10 (Level 10 4/14 -> 4/16); raised prospecting 1 -> 2, L7 3; use L1 79% L3 77% L10 81% -> L1 93% L3 90% L10 90%."
+  },
+  {
+   "id": "quill-flinger-porcupine",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "effects": {
+     "twinShot": 1
+    },
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "effects": {
+     "twinShot": 2
+    },
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "twinShot": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 80% L3 74% L10 72%",
+   "after": "L1 87% L3 92% L10 92%",
+   "note": "2/8 -> 2/8 (Level 10 3/9 -> 4/10); raised twinShot 1 -> 2, L7 3; use L1 80% L3 74% L10 72% -> L1 87% L3 92% L10 92%."
+  },
+  {
+   "id": "quillback-elder",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 11,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "arrow": {
+        "v": 2,
+        "type": "fire"
+       }
+      }
+     },
+     "7": {
+      "skills": {
+       "armor": 3,
+       "arrow": {
+        "v": 4,
+        "type": "fire"
+       }
+      }
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "arrow": {
+        "v": 5,
+        "type": "fire"
+       }
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 14,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "arrow": {
+        "v": 2,
+        "type": "fire"
+       }
+      }
+     },
+     "7": {
+      "skills": {
+       "armor": 3,
+       "arrow": {
+        "v": 4,
+        "type": "fire"
+       }
+      }
+     },
+     "10": {
+      "skills": {
+       "arrow": {
+        "v": 5,
+        "type": "fire"
+       }
+      }
+     }
+    }
+   },
+   "before": "L1 84% L3 78% L10 89%",
+   "after": "L1 92% L3 89% L10 91%",
+   "note": "4/11 -> 4/14 (Level 10 4/14 -> 4/15); use L1 84% L3 78% L10 89% -> L1 92% L3 89% L10 91%."
+  },
+  {
+   "id": "rimeheart-colossus",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 7,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "armor": 4
+      }
+     }
+    }
+   },
+   "before": "L1 82% L3 79% L10 76%",
+   "after": "L1 94% L3 90% L10 90%",
+   "note": "5/25 -> 7/25 (Level 10 6/31 -> 8/32); raised armor 2 -> 2, L4 3, L10 4; use L1 82% L3 79% L10 76% -> L1 94% L3 90% L10 90%."
+  },
+  {
+   "id": "ringed-seal",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 3,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1
+     },
+     "5": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 83% L3 81% L10 84%",
+   "after": "L1 95% L3 92% L10 91%",
+   "note": "3/11 -> 4/11 (Level 10 4/14 -> 4/16); use L1 83% L3 81% L10 84% -> L1 95% L3 92% L10 91%."
+  },
+  {
+   "id": "saiga",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 5,
+    "effects": {
+     "pack": 1
+    },
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "pack": 2
+      }
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "pack": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "health": 6,
+    "effects": {
+     "pack": 2
+    },
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "skills": {
+       "pack": 3
+      }
+     }
+    }
+   },
+   "before": "L1 77% L3 72% L10 84%",
+   "after": "L1 93% L3 87% L10 95%",
+   "note": "2/5 -> 2/6 (Level 10 2/8 -> 3/8); raised pack 1, L4 2, L10 3 -> 2, L10 3; use L1 77% L3 72% L10 84% -> L1 93% L3 87% L10 95%."
+  },
+  {
+   "id": "sea-bass",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 72% L3 68% L10 72%",
+   "after": "L1 91% L3 92% L10 91%",
+   "note": "2/8 -> 3/10 (Level 10 3/10 -> 4/14); use L1 72% L3 68% L10 72% -> L1 91% L3 92% L10 91%."
+  },
+  {
+   "id": "shieldbearer-hound",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 2
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 93% L3 90% L10 81%",
+   "after": "L1 93% L3 90% L10 93%",
+   "note": "4/14 -> 4/14 (Level 10 4/19 -> 6/19); use L1 93% L3 90% L10 81% -> L1 93% L3 90% L10 93%."
+  },
+  {
+   "id": "slow-loris",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 5,
+    "effects": {
+     "poison": 1
+    },
+    "levelBonus": {
+     "7": {
+      "health": 3,
+      "skills": {
+       "poison": 2
+      }
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 8,
+    "effects": {
+     "poison": 2
+    },
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "poison": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 67% L3 63% L10 80%",
+   "after": "L1 92% L3 99% L10 90%",
+   "note": "2/5 -> 2/8 (Level 10 3/8 -> 3/9); raised poison 1, L7 2 -> 2, L7 3; use L1 67% L3 63% L10 80% -> L1 92% L3 99% L10 90%."
+  },
+  {
+   "id": "snow-ermine",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 1,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 69% L3 69% L10 72%",
+   "after": "L1 91% L3 90% L10 93%",
+   "note": "1/6 -> 2/7 (Level 10 2/8 -> 3/10); use L1 69% L3 69% L10 72% -> L1 91% L3 90% L10 93%."
+  },
+  {
+   "id": "snow-leopard",
+   "pkg": "balroad12",
+   "map": 24,
+   "from": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "ambush": 4
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 13,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "ambush": 4
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 77% L3 72% L10 77%",
+   "after": "L1 91% L3 92% L10 93%",
+   "note": "3/12 -> 4/13 (Level 10 4/14 -> 5/17); use L1 77% L3 72% L10 77% -> L1 91% L3 92% L10 93%."
+  },
+  {
+   "id": "snowcock",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 11,
+    "levelBonus": {
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 63% L3 74% L10 79%",
+   "after": "L1 85% L3 94% L10 92%",
+   "note": "3/8 -> 4/11 (Level 10 4/12 -> 4/16); use L1 63% L3 74% L10 79% -> L1 85% L3 94% L10 92% (as far as its caps allow)."
+  },
+  {
+   "id": "tasmanian-devil",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 7,
+    "effects": {
+     "carrion": 2,
+     "intimidate": 1
+    },
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "intimidate": 2
+      }
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "intimidate": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "effects": {
+     "carrion": 2,
+     "intimidate": 2
+    },
+    "levelBonus": {
+     "7": {
+      "health": 4
+     },
+     "10": {
+      "skills": {
+       "intimidate": 3
+      }
+     }
+    }
+   },
+   "before": "L1 71% L3 67% L10 74%",
+   "after": "L1 94% L3 88% L10 88%",
+   "note": "2/7 -> 3/8 (Level 10 2/10 -> 3/12); raised intimidate 1, L4 2, L10 3 -> 2, L10 3; use L1 71% L3 67% L10 74% -> L1 94% L3 88% L10 88%."
+  },
+  {
+   "id": "termite-mound",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "health": 14,
+    "effects": {
+     "armor": 1,
+     "arrow": {
+      "v": 1,
+      "type": "acid",
+      "form": "bolt"
+     }
+    },
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 17,
+    "effects": {
+     "armor": 2,
+     "arrow": {
+      "v": 1,
+      "type": "acid",
+      "form": "bolt"
+     }
+    },
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "armor": 3
+      }
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 75% L3 70% L10 70%",
+   "after": "L1 91% L3 92% L10 91%",
+   "note": "0/14 -> 0/17 (Level 10 0/19 -> 0/24); raised armor 1 -> 2, L7 3; use L1 75% L3 70% L10 70% -> L1 91% L3 92% L10 91%."
+  },
+  {
+   "id": "timber-wolf-pack",
+   "pkg": "balroad12",
+   "map": 21,
+   "from": {
+    "health": 7,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "ambush": 3,
+       "pack": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 85% L3 83% L10 85%",
+   "after": "L1 89% L3 94% L10 90%",
+   "note": "2/7 -> 2/8 (Level 10 3/10 -> 3/10); raised pack 2 -> 2, L7 3; use L1 85% L3 83% L10 85% -> L1 89% L3 94% L10 90%."
+  },
+  {
+   "id": "whip-spider",
+   "pkg": "balroad12",
+   "map": 36,
+   "from": {
+    "attack": 3,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 10,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "10": {
+      "attack": 1,
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 70% L3 72% L10 72%",
+   "after": "L1 94% L3 91% L10 92%",
+   "note": "3/6 -> 4/10 (Level 10 4/9 -> 5/14); use L1 70% L3 72% L10 72% -> L1 94% L3 91% L10 92%."
+  },
+  {
+   "id": "yeti-chieftain",
+   "pkg": "balroad12",
+   "map": 32,
+   "from": {
+    "attack": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 6,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "9": {
+      "health": 3
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 90% L3 87% L10 84%",
+   "after": "L1 97% L3 94% L10 91%",
+   "note": "5/21 -> 6/21 (Level 10 6/26 -> 7/27); use L1 90% L3 87% L10 84% -> L1 97% L3 94% L10 91%."
+  }
+ ],
+ "revertedInReview": [
+  "boar-rampager",
+  "marching-elephant",
+  "margay",
+  "rockslide-ram",
+  "stag-beetle",
+  "thornwood-palisade",
+  "trapdoor-spider",
+  "whale-shark"
+ ]
+}
