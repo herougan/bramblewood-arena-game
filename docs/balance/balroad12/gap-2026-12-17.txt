@@ -1,0 +1,329 @@
+id                         rar       first lists          deck ref A/H    u1L1 u2L1 u1L10 u2L10 score own skills
+rivergate-toll-keeper      uncommon     44                   0  47 4/10   0.95 0.33 0.98 0.35  10.9     tribute,armor
+otter-centurion            rare         43                   0  38 3/12   0.93 0.36 0.86 0.31  10.7     boomerang,armor
+rockslide-ram              uncommon     21 27 40            37   0 3/9    0.85 0.26 0.82 0.24   4.3     bludgeon,armor
+basalt-boar                common       21 30 39 40         37   0 4/6    0.73 0.22 0.70 0.23     5     corrode
+cave-bat-swarm             rare          7                   0  36 1/4    0.92 0.34 1.05 0.37    10     flying,swarm,sap
+cave-pseudoscorpion        common        7 21s              20  15 3/9    1.45 0.80 1.41 0.70  14.2     poison,parasite
+guano-beetle               common        7                   0  34 2/5    0.74 0.20 0.73 0.19   5.5     delivery
+skull-vulture              uncommon     13 28 30 31         28   0 2/7    0.92 0.24 0.91 0.23   5.6     flying,nocturnal,carnage
+himalayan-jumping-spider   common       21 28 38            27   0 2/7    0.69 0.18 0.77 0.23   7.6     pounce,mountainClimber
+shellwright-apprentice     common       22                   0  26 2/6    0.96 0.39 0.93 0.32   5.9     fortify
+woodpecker-sapper          common       21 27 32            25   0 1/12   0.89 0.23 0.98 0.32   4.5     puncture
+spectral-tarsier           common       32 34               25   0 3/8    0.75 0.25 0.78 0.26   7.2     nocturnal,ambush
+deep-cave-troll            common       32 39 40            25   0 5/15   0.91 0.31 0.89 0.30   4.5     mighty,pulverise
+woodpecker-finch           uncommon     32 36 39            24   0 3/8    1.00 0.28 0.97 0.27   6.5     flying,triggers,salvage
+ringed-seal                common       21 22 37            23   0 3/11   0.83 0.31 0.84 0.30   5.6     tide
+dune-packrat               rare         13                   3  20 3/8    0.98 0.35 0.96 0.33   5.7     delivery,plunder
+dam-keeper-beaver          uncommon     21 21               21   0 2/7    0.62 0.14 0.67 0.17   3.9     forestry
+badger-trench-digger       common       21 31               21   0 4/15   0.96 0.34 0.98 0.37   5.1     guardian,excavate
+beluga                     rare         21 22 37            20   0 3/8    0.87 0.30 0.83 0.24   4.7     tide,arrow
+harbor-seal                common       21 22 33            20   0 3/7    0.80 0.23 0.84 0.26   6.3     tide,evasive,triggers
+meerkat-sentry             common       21 27               20   0 2/7    0.94 0.37 0.98 0.37   4.8     pack,embolden
+snow-bunting-archer        uncommon     21 21               19   0 2/6    0.90 0.37 0.86 0.38   4.5     arrow,swarm
+badger-sapper              common       21 26 36            19   0 4/11   0.76 0.24 0.76 0.25   3.9     siege
+porcupine-roller           uncommon     21 29               19   0 2/6    0.86 0.27 0.76 0.20   8.8     dart
+grindstone-boar            common       30 30 39            19   0 3/10   0.86 0.27 0.84 0.27   6.2     corrode,bulldoze
+kelpborn-otter             common       32 33               19   0 2/2    0.61 0.12 0.69 0.16   8.4     tide,blast
+alpine-swift               common       38 38               19   0 2/6    0.82 0.18 0.79 0.15   8.5     flying,speed,dogfighter
+snowshoe-hare              common       21 21               15   3 2/6    0.98 0.31 0.97 0.31  10.8     evasive,speed
+raven-scout                rare         12 21 30            12   6 1/9    0.93 0.26 0.98 0.35    11 OWN flying,keenSense
+ice-petrel                 uncommon     21 22               17   0 1/6    0.82 0.37 0.83 0.28   3.8     arrow,frostbite
+armored-mastiff            common       21 27 32            17   0 5/16   0.95 0.35 0.86 0.29   4.6     bludgeon
+cinder-hornet              common       32 36 39            17   0 3/6    0.97 0.25 0.92 0.23   5.1     flying,daunt,blast
+chilli-parrot              uncommon     32 36 39            17   0 3/8    0.70 0.18 0.69 0.19   4.8     blast
+glacier-yak                common       32 38 39            17   0 4/16   0.84 0.30 0.81 0.29   4.3     triggers
+mountain-hare              uncommon     32 40               17   0 2/4    0.67 0.14 0.61 0.12   9.6     evasive,speed
+pinecone-crossbill         common       21 24               16   0 2/4    0.86 0.24 0.86 0.21     4     flying,arrow
+coral-reef-shark           uncommon     21 25               16   0 4/12   0.88 0.32 0.89 0.33   5.3     tide,momentum
+squires-mount              rare         21 27 32            16   0 4/13   1.00 0.41 0.89 0.34   6.8     haste
+scree-goat                 uncommon     21 28 38            16   0 4/13   0.93 0.34 0.91 0.32   6.3     pounce,mountainClimber
+fumarole-ibex              rare         28 28 40            16   0 3/13   0.88 0.29 0.91 0.27   7.8     pounce,mountainClimber,loyal
+kakapo                     rare         32 34               16   0 4/12   0.85 0.27 0.95 0.33   6.1     nocturnal,triggers
+slow-loris                 common       32 35               16   0 2/5    0.67 0.16 0.80 0.23   8.2     poison
+ice-worm                   common       32 37               16   0 1/3    0.76 0.35 0.70 0.28   7.4     swarm,brittle
+stonedrop-vulture          uncommon     32 38               16   0 8/11   0.89 0.18 0.87 0.22   9.8     flying,arrow
+pack-mule                  uncommon     32 40               16   0 2/5    0.65 0.15 0.67 0.16  10.2     delivery,loyal
+mallard-halberdier         rare         21 21               15   0 3/15   0.90 0.35 0.85 0.32   6.6     pierce
+icefletch-fox              uncommon     21 21               15   0 2/7    0.79 0.20 0.85 0.28   4.8     arrow,evasive
+moon-jelly                 common       21 23               15   0 3/7    0.81 0.27 0.89 0.29   8.7 OWN tide,triggers
+mud-dauber-wasp            common       21 28               15   0 2/8    0.72 0.21 0.65 0.16   5.3     masonry
+bramblewood-macaque        rare         21 29                8   7 3/8    0.78 0.29 0.77 0.30   7.7     dart
+tarantula-hawk             common       21 29               15   0 2/8    0.71 0.18 0.66 0.14   4.2     wither
+fennec-fox                 uncommon     13 29               15   0 3/8    1.00 0.36 0.84 0.25   5.7     dry,rage
+flagellant-vulture         uncommon     30 30 31            15   0 3/8    0.71 0.19 0.73 0.21   4.8     scavenge
+anvilwhisker-otter         common       36 36 39            15   0 4/14   0.97 0.35 0.88 0.29   5.7     salvage,triggers
+glasswing-moth             common       32 37               15   0 2/7    0.79 0.23 0.70 0.18   9.4     brittle
+frost-hare-sprinter        common       32 37               15   0 2/5    0.65 0.16 0.66 0.17  10.2     evasive,frostbite
+pinecone-sapper            common       32 39               15   0 0/14   0.69 0.02 0.77 0.03   6.9     thorns
+timber-wolf-pack           common       21 21 30            14   0 2/7    0.84 0.28 0.85 0.26   4.8     pack,ambush
+lemming-swarm              common       21 22               14   0 2/5    0.81 0.22 0.86 0.27  10.2     swarm,offspring
+gold-throated-acolyte      uncommon     42                   0  14 3/9    0.96 0.25 1.02 0.28   8.1     flying,evasive,ambush
+tidepool-trapper-crab      common       21 23               14   0 2/5    0.62 0.18 0.63 0.18   8.2     crabClaws
+cave-cricket               common        7 21s              12   2 1/6    0.94 0.31 0.95 0.32   9.2     triggers,foraging
+honey-badger-fury          common       21 26               14   0 2/5    0.92 0.36 0.92 0.38   5.4     pounce,mining
+gravel-mole                common       21 26               12   2 3/5    0.84 0.24 0.84 0.24   7.9     armor,prospecting
+war-hound                  rare         27 27 32            14   0 4/15   0.95 0.42 0.90 0.38   7.3     guardian
+golden-eagle-diver         uncommon     21 28               14   0 2/6    0.98 0.31 0.99 0.33   6.2 OWN flying,diurnal,daunt,pounce
+night-watchman             uncommon     21 31               14   0 1/5    0.82 0.20 0.94 0.24   8.6     flying,carrion
+beaver-builder             common        0 32               14   0 1/4    0.80 0.24 0.65 0.15     8     guardian,arrow
+paper-wasp                 uncommon     32 35               14   0 3/3    0.65 0.13 0.61 0.14   4.5     tiny
+obsidian-scorpion          rare         32 39 40            14   0 3/9    0.78 0.22 0.79 0.22   5.9     poison,pierce
+rock-pool-starfish         common       21 23               13   0 2/5    0.79 0.24 0.76 0.26   8.1 OWN tide,diurnal,regen
+pincushion-urchin          common        7 23 21s           13   0 0/7    0.56 0.04 0.97 0.68   5.5 OWN tide,thorns
+sea-hare                   common       21 23               13   0 3/6    0.82 0.24 0.75 0.22   6.9     daunt
+riverstone-slinger         rare         18                   0  13 3/10   0.95 0.40 0.91 0.37   9.9     reach,snipe
+trebuchet-crew             uncommon     21 27 32            13   0 0/31   0.98 0.05 0.84 0.03   4.8     puncture
+sabretooth-fossil          common       21 30 31            13   0 2/3    0.41 0.07 0.38 0.07   2.6 OWN 
+ice-crawler                common       32 37               13   0 1/9    0.67 0.13 0.65 0.11     6     dart
+giant-clam                 common       13 23 21s           12   0 3/11   0.92 0.30 0.92 0.30     6     tide,delivery,armor
+bloodscent-shark           uncommon     21 25               12   0 5/15   0.94 0.38 0.92 0.36     5     devour
+electric-ray               uncommon     13 25 21s           12   0 2/6    0.91 0.36 0.85 0.28   4.5     tide,arrow
+quarry-troll               uncommon     26 26               12   0 4/12   0.93 0.32 0.85 0.26   5.4     mining
+badger-stonemason          uncommon     21 26               12   0 3/13   0.99 0.36 0.95 0.35   6.1     quarrying
+magpie-collector           uncommon     21 26               12   0 2/11   0.92 0.26 0.90 0.26   5.8     flying,barter
+ravenous-wolverine         rare         29 29 31            12   0 2/7    0.75 0.21 0.81 0.24     6     triggers,injured
+booming-bittern            uncommon     21 30               12   0 2/6    0.85 0.32 0.87 0.30   5.3 OWN intimidate,enfeeble,nocturnal
+marching-elephant          rare         32 32               12   0 5/15   0.86 0.29 0.79 0.23   5.6     armor
+cuttlefish-illusionist     common       33 33               12   0 3/6    0.74 0.19 0.76 0.18   5.2     tide,mimic
+purple-sea-urchin          common        0 33               12   0 2/5    0.85 0.26 0.92 0.31   6.8     tide,thorns
+leaf-chameleon             common       32 34               12   0 2/9    0.98 0.41 0.94 0.33   5.3     stealth,mimic
+poison-dart-frog           common       32 34               12   0 1/3    0.81 0.46 0.99 0.55   3.9     poison,dart
+marsh-gas-toad             common       32 36 39            12   0 2/10   0.67 0.16 0.70 0.19   4.7     dynamite
+dynamite-packrat           uncommon     32 36 39            12   0 3/9    0.94 0.35 0.88 0.32  12.2     dynamite
+hollow-belly-rat           uncommon     20 36               12   0 4/11   0.93 0.38 0.88 0.32   6.3 OWN siege
+bogfire-newt               uncommon     32 40               12   0 2/8    0.66 0.16 0.71 0.18   6.7     poison
+woodland-caribou           uncommon     21 21               11   0 3/15   0.93 0.38 0.93 0.39   6.6     guardian
+cave-olm                   common        7 21s               2   9 2/8    0.83 0.27 0.90 0.33   6.7     nocturnal
+owl-fletcher               rare         24 24                3   8 1/4    0.73 0.25 0.67 0.17   6.7     flying,nocturnal,twinShot
+reef-manta-glider          common       21 25               11   0 3/11   0.93 0.29 0.95 0.30   5.3     evasive,wave,tide
+reef-shark                 common       13 25 21s           11   0 5/14   0.97 0.35 0.96 0.34   5.2     tide,bleed,pierce
+fruit-bat                  common       11 35               10   1 2/6    0.81 0.24 0.88 0.29   5.9     triggers
+riverbed-diver             uncommon     42                   0  11 4/12   0.96 0.34 0.96 0.33   7.3     evasive,ambush
+prospector-mole            common       21 26               10   1 3/10   0.79 0.28 0.81 0.30   5.3     prospecting
+ore-smelter-mole           uncommon     26 26               11   0 3/10   0.82 0.26 0.87 0.28   6.2     armor,delivery
+cliff-swallow              common       21 28               11   0 2/7    0.77 0.18 0.79 0.20   4.8     flying,masonry
+dromedary                  uncommon     13 29               11   0 3/11   0.96 0.33 0.94 0.32     6     dry,triggers,rage
+carrion-crow               common       21 30               11   0 1/5    0.65 0.11 0.66 0.10   5.7     scavenge,flying
+mayfly-dancer              uncommon     35 35               11   0 2/6    0.81 0.19 0.86 0.21   5.7 OWN flying,tiny
+aye-aye-prowler            common       32 35               11   0 3/6    0.70 0.19 0.88 0.28   5.5     foraging
+gloom-gibbon               rare         13 35               11   0 3/15   0.95 0.41 0.93 0.39   6.6     pickpocket
+whip-spider                uncommon     36 36               11   0 3/6    0.70 0.17 0.71 0.18   5.2     ambush,arrow
+snow-ermine                uncommon     32 37               11   0 1/6    0.69 0.14 0.72 0.16   9.2     evasive,dart
+grizzly-vanguard           common        7 21               10   0 3/15   0.97 0.31 0.95 0.33   4.1     twinStrike,shield
+cave-warlord               common       21 22               10   0 5/18   0.90 0.36 0.99 0.44   4.8     hibernate
+arctic-tern                uncommon     21 22               10   0 2/6    0.76 0.18 0.88 0.25   7.2     flying,diurnal
+sea-cucumber               uncommon     23 23               10   0 3/9    0.79 0.24 0.66 0.16   5.9     tide,regen
+humpback-elder             common       21 25               10   0 4/16   0.87 0.27 0.88 0.28   4.2     tide,inspiring,wave
+marmot-stonecutter         common       21 26               10   0 2/8    0.81 0.24 0.79 0.23   6.7     quarrying
+apollo-butterfly           uncommon     21 28 38             9   1 2/4    0.76 0.15 0.80 0.17   6.4     flying,enfeeble
+thorny-devil               uncommon     21 29               10   0 3/11   0.82 0.24 0.77 0.21   5.3     thorns,guardian
+corpse-flower-beetle       uncommon      7 30               10   0 3/15   0.98 0.36 0.96 0.36   6.1 OWN triggers,foraging
+turtle-bastion             common       32 32               10   0 4/17   0.91 0.29 0.88 0.27   4.8     tide,bulwark
+shieldbearer-hound         rare         32 32               10   0 4/14   0.93 0.31 0.81 0.23   4.4     fortify
+river-mink                 uncommon     32 33               10   0 3/9    0.79 0.22 0.83 0.25   5.9 OWN tide,blast
+moray-ambusher             common       13 33               10   0 2/7    0.85 0.31 0.76 0.23   4.6     stealth,pounce,tide
+tapir                      uncommon     32 34               10   0 2/7    0.64 0.16 0.66 0.21   3.9     triggers,gorge
+chained-binturong          uncommon     35 35               10   0 4/10   0.74 0.21 0.89 0.33   8.6     rage,chained
+bar-headed-goose-leader    uncommon     32 38               10   0 1/5    0.65 0.15 0.79 0.17   4.4     flying,triggers,endurance
+mountain-goat-climber      uncommon     32 38               10   0 1/6    0.62 0.11 0.67 0.14   9.2     evasive,endurance
+limpet-clinger             common        0 23                9   0 0/8    0.94 0.15 0.87 0.13   8.8 OWN tide,armor
+voltaic-eel                rare         25 25                9   0 2/9    0.96 0.29 0.89 0.24   5.2     tide,speed,blast
+great-barracuda            rare         25 25                9   0 3/10   0.77 0.23 0.74 0.22     7     tide,triggers,momentum
+goblin-shark               rare         21 25                9   0 6/20   1.00 0.43 0.93 0.38   5.5     devour
+golden-pheasant            rare         27 27                9   0 3/10   0.83 0.25 0.94 0.29   5.3     embolden
+horned-lizard              uncommon     13 28 39             7   2 3/8    0.85 0.27 0.88 0.28   4.8     arrow
+moonlit-assassin-bug       rare         21 29                9   0 4/11   0.98 0.37 1.00 0.36   6.3     wither
+caustic-scorpion           uncommon     13 29 39             9   0 3/15   0.94 0.33 0.97 0.32   5.4     poison
+sandstorm-roc              common       19 30                9   0 4/15   0.95 0.35 0.96 0.33   5.1     pounce,triggers
+leopard-seal               rare         32 33                9   0 5/14   0.89 0.35 0.88 0.34   6.3     ambush
+sea-bass                   common       32 33                9   0 2/8    0.72 0.19 0.72 0.18   5.8     tide,wave,swarm
+goliath-birdeater          rare         32 34                9   0 3/14   0.99 0.34 0.89 0.28   7.2     nocturnal,dart
+nightgrazer-tapir          uncommon     32 34                9   0 5/16   1.00 0.43 0.99 0.42   7.4     guardian,triggers
+stag-beetle                rare         32 36                9   0 3/11   0.76 0.21 0.73 0.20   5.3     armor,sweep
+stalactite-golem           common        7 21s 40            9   0 4/16   0.92 0.33 0.94 0.34   4.7     armor,guardian
+snowcock                   common       32 38                9   0 3/8    0.63 0.18 0.79 0.25   4.8     mountainClimber
+cone-cutter-squirrel       common       21 21                8   0 2/5    0.85 0.29 0.78 0.30   6.8     triggers,forestry
+bearded-seal               uncommon     21 22                8   0 3/9    0.94 0.32 0.88 0.28   5.9     tide,inspiring
+truce-swan                 common       41                   0   8 3/10   1.00 0.34 1.03 0.36   9.9     flying,guardian
+cleaner-wrasse             uncommon     21 23                8   0 3/14   0.91 0.36 0.91 0.35   7.2     cure,triggers
+shingle-urchin             uncommon     21 23                8   0 2/8    0.66 0.16 0.84 0.25     5     tide,thorns
+frostbitten-wolverine      uncommon     24 24 37             8   0 2/10   0.90 0.29 0.89 0.27   5.5     frostbite,twinStrike
+whale-shark                rare         21 25                8   0 4/8    0.66 0.16 0.70 0.18   4.5     armor,tide
+goose-sentry               common       21 27                8   0 3/13   0.99 0.38 0.93 0.35   6.9     taunt,haste
+beetle-battering-ram       veryrare     21 27 36             8   0 3/13   0.94 0.31 0.94 0.34   5.7     nocturnal,puncture
+cape-buffalo-bulwark       rare         21 27                8   0 5/16   0.97 0.38 0.97 0.39   5.2     triggers
+nightshade-moth            common       21 28 40             8   0 1/5    0.94 0.41 0.92 0.33   4.5     flying,nocturnal,paralysisPowder,enfeeble
+chamois-leaper             uncommon     28 28                8   0 3/8    0.78 0.22 0.83 0.25   5.7     pounce,mountainClimber
+dire-wolf-fossil           common       21 30 31             8   0 1/4    0.32 0.05 0.31 0.04   2.1 OWN 
+teatime-toad               uncommon     13                   0   8 3/8    0.95 0.34 0.95 0.35   7.7     regen
+ammonite-fossil            common       21 31                8   0 1/5    0.36 0.06 0.34 0.05   2.4 OWN 
+raptor-fossil              common       21 31                8   0 2/2    0.36 0.05 0.34 0.05   2.3 OWN 
+ember-centipede            uncommon     32 32                8   0 2/5    0.74 0.22 0.76 0.29   6.8     poison,sharpen
+glass-octopus              rare         13 33                8   0 4/12   0.98 0.35 0.99 0.35   5.4     mimic
+octopus-tactician          uncommon      8 33                8   0 4/9    0.98 0.34 0.99 0.35   4.2     tide,octolash
+trapdoor-spider            veryrare     32 34                6   2 2/8    0.67 0.19 0.70 0.21     8     poison,web
+webspire-sentinel          common       32 34                8   0 0/36   0.92 0.00 0.89 0.00   5.5     web
+hooded-pitohui             uncommon     32 35                7   1 1/6    0.68 0.13 0.82 0.18   6.1     flying,thorns
+termite-mound              common       32 36                8   0 0/14   0.75 0.08 0.70 0.05   5.2     armor,arrow
+sulfur-cinder-moth         common       21 21s               8   0 2/7    0.91 0.26 1.01 0.31     6     triggers,flying
+spitting-spider            uncommon     21 21s               8   0 3/8    0.93 0.31 0.90 0.29   4.8     arrow
+clap-net-trapper           common       21                   0   8 3/10   0.92 0.37 0.93 0.39   8.5     triggers
+puffin-diver               common        0 21 22             7   0 3/9    0.95 0.40 0.97 0.37   5.1 OWN tide
+grey-seal-bull             common        0 22                7   0 3/11   0.94 0.34 0.99 0.36     6     tide,guardian,armor
+skunk-gasser               uncommon     21 24                7   0 2/17   0.92 0.29 0.93 0.37   6.4     smokeBomb
+coral-current-eel          rare         13 25 21s            7   0 2/4    0.92 0.40 0.92 0.33   5.1     tide,arrow
+sea-turtle-elder           common        0 25 21s            7   0 4/11   0.91 0.29 0.92 0.31   4.4 OWN tide,armor,inspiring
+tithe-collector            common       21 26                7   0 3/12   0.99 0.44 0.95 0.41   9.3     barter
+ur-elk                     veryrare     27 27 40             2   5 5/17   0.94 0.34 0.93 0.35   5.9     embolden
+ember-jackal               rare         29 29                6   1 2/8    0.82 0.25 0.83 0.24   6.3     twinStrike,injured
+bison-bulldozer            common        7 30                7   0 3/10   0.88 0.37 0.77 0.27   5.3     guardian
+moat-snapper               uncommon     32 32                7   0 4/17   0.97 0.34 0.80 0.22   5.4     bulwark,counterattack
+strangler-fig-sapling      uncommon     35 35                7   0 4/15   0.89 0.32 0.90 0.34   6.7     strangle,triggers
+kinkajou-lurker            uncommon     18 35                7   0 4/11   0.97 0.40 0.97 0.41   7.1     nocturnal,pickpocket
+pumice-beetle              uncommon     32 39 40             7   0 2/6    0.68 0.18 0.79 0.28   4.5     triggers,harden
+otter-scout                rare         24                   0   6 3/9    0.95 0.43 0.93 0.42  14.2     keenSense,momentum
+pika-hoarder               common       13 24 26 38          6   0 2/4    0.78 0.21 0.78 0.23   7.6 OWN delivery
+pike-lancer                rare         26                   0   6 3/7    0.96 0.40 0.89 0.33    10     tide,pierce,loneWolf
+ashwing-ptarmigan          rare         21 29                6   0 2/6    0.91 0.21 0.89 0.20   6.7     flying,evasive,dart
+pangolin-roller            rare         21 31                6   0 3/8    0.79 0.22 0.84 0.27   4.8     excavate
+ent                        rare         31 31                6   0 2/5    0.71 0.15 0.79 0.17   5.1     flying,triggers,carrion
+naked-mole-rat-digger      rare         31 31                6   0 2/8    0.65 0.15 0.98 0.55   4.2     excavate
+great-gate                 common       32 32                6   0 0/15   0.89 0.16 0.84 0.09   3.9     fortify
+muskrat-lodgekeeper        uncommon     32 32                6   0 4/15   0.84 0.32 0.94 0.36   6.7 OWN tide,guardian
+selkie-wavebinder          rare         33 33                6   0 4/13   0.86 0.28 0.82 0.26   6.3     tide,blast
+bullet-ant-sentry          common       32 35                6   0 2/10   0.80 0.23 0.79 0.24   6.9     poison,guardian
+subterraneaner             uncommon     21 21s               6   0 3/11   1.06 0.40 1.03 0.38   6.4     stealth,ambush
+gallery-orb-weaver         uncommon      7 21s               6   0 2/11   0.94 0.29 0.95 0.31   4.9     strangle
+ancient-sloth-titan        common       40 40                6   0 8/28   0.90 0.32 0.89 0.31     5     bulwark,slow
+polar-bear                 veryrare     22 22                5   0 4/9    0.71 0.20 0.81 0.24   5.4     ambush,hibernate
+walrus-icebreaker          veryrare     22 22 37             5   0 5/12   0.94 0.34 0.94 0.36   5.9     bulldoze
+greenland-shark            rare         22 22 37             5   0 4/22   0.94 0.38 0.95 0.39   6.4     tide
+owl-sentinel               common       21 22                5   0 3/11   1.13 0.35 1.09 0.33   6.7 OWN flying,nocturnal,expose,prepare
+blue-ringed-octopus        rare         23 23                5   0 3/8    0.95 0.39 0.93 0.34   4.7     octolash,poison
+pale-oryx                  uncommon     13 29                5   0 3/9    0.96 0.33 0.95 0.33   6.8     dry,pierce,desperado
+trilobite-fossil           common       21 31                5   0 1/3    0.27 0.04 0.27 0.03   1.8 OWN 
+megalodon-fossil           common       32 33                5   0 2/1    0.28 0.02 0.27 0.03     2 OWN 
+mirrorhide-mutant          rare         34 34                5   0 3/8    0.70 0.18 0.70 0.18   5.8     mimic
+glimmer-spider             uncommon     21 21s               5   0 2/10   0.83 0.24 0.88 0.28   5.5     poison,illuminate
+static-bat                 uncommon     21 21s               5   0 2/6    1.00 0.25 1.05 0.31   6.2     flying,nocturnal,electricity,evasive
+barrow-leech-bat           uncommon      7 21s 40            5   0 2/7    0.95 0.31 0.98 0.34   7.1     flying,parasite,nocturnal
+glacier-wolf-pack          common       32 37                5   0 3/11   0.91 0.29 0.91 0.31   4.7     bleed,brittle
+arctic-fox-raider          rare         37 37                5   0 1/5    0.69 0.21 0.69 0.17   5.6     evasive,pounce,brittle
+alpine-marmot              uncommon     32 38                5   0 2/7    0.55 0.13 0.62 0.17   6.3     hibernate
+upside-down-bat            uncommon     13                   0   5 2/4    0.96 0.25 1.07 0.33  11.6     flying,diurnal,reach
+ironback-gorilla           rare         13                   0   5 5/20   0.90 0.36 0.83 0.31   5.6     triggers
+ember-wisp                 rare         32 39                5   0 2/9    0.65 0.23 0.68 0.27  10.6     immolation
+cataphract-destrier        common       13 40                5   0 6/19   0.92 0.31 0.91 0.29   3.8     pounce,sweep
+bee-drone                  uncommon      0                   0   4 1/4    1.07 0.37 1.43 0.76     8 OWN flying,triggers
+sunfeather-gatewarden      common       41                   0   4 3/9    0.96 0.31 1.00 0.34   9.5     flying,taunt
+gale-swift                 common       16 24                4   0 2/3    0.94 0.21 0.93 0.23    11     flying,speed,pierce
+anvil-thrush               common        0 24                4   0 1/10   0.86 0.21 0.86 0.28   6.4     foraging
+quill-flinger-porcupine    uncommon     21 24                4   0 2/8    0.80 0.23 0.72 0.18   4.2     twinShot
+smoke-raccoon              uncommon     21 24                4   0 3/13   0.88 0.33 0.87 0.33   6.1     smokeBomb
+raccoon-warlord            common       21 24                4   0 4/16   0.88 0.28 0.88 0.28   4.7     bounty,nocturnal
+gangrenous-leech           uncommon     21 24                4   0 4/10   0.97 0.36 0.96 0.34   6.8     poison,parasite
+hammerhead-shark           common       21 25                4   0 4/12   0.85 0.28 0.84 0.27   5.2     tide,pounce,overwhelm
+fruit-bat-familiar         uncommon     21 35 21s            4   0 3/9    0.70 0.20 0.74 0.21   5.1     inherentDarkness
+mouse-sapper               common       32 36                4   0 4/8    0.82 0.26 0.84 0.28   5.5     dynamite
+cave-centipede             common       21 21s               4   0 2/8    1.08 0.46 1.04 0.46     8     poison,pounce
+orca-vanguard              common       21 21s               4   0 5/17   0.83 0.28 0.81 0.28   4.3     tide,wave
+permafrost-mammoth         common       32 38                4   0 4/13   0.93 0.34 0.81 0.25   3.5     sweep,blast
+quillback-elder            common       32 39 40             4   0 4/11   0.84 0.25 0.89 0.30   3.9     arrow
+land-iguana                uncommon     39 39                4   0 4/17   0.94 0.32 0.92 0.30   5.4     dry,harden
+lava-lizard                uncommon     32 39                4   0 3/10   0.81 0.26 0.82 0.20   6.2     speed,immolation
+stoat-cutthroat            rare         13                   0   4 3/11   0.92 0.32 0.94 0.32   6.4     bleed,pierce
+constrictor-coil           common        0                   4   0 4/11   0.98 0.36 0.94 0.32   3.9 OWN strangle
+hoopoe-herald              common       17                   0   3 2/4    0.94 0.34 0.94 0.33   7.6     inspiring
+snow-leopard               veryrare     24 24 38             3   0 3/12   0.77 0.25 0.77 0.23   5.8     ambush
+field-mouse                common       21 24                3   0 2/5    0.88 0.28 0.98 0.39   8.2 OWN plunder
+quill-volley               rare         29 29                3   0 3/8    0.85 0.26 0.76 0.21   6.1     dart
+otter-riverguard           common        0 32                3   0 3/8    0.88 0.28 0.96 0.33   3.5     armor
+boar-rampager              rare         34 34                3   0 3/6    0.73 0.21 0.77 0.22   4.3     sweep,gorge
+cave-flitter               common        7                   2   1 2/2    0.97 0.22 0.79 0.16  10.4     flying,sap,sonar
+margay                     rare         32 35                3   0 5/13   0.80 0.27 0.79 0.27   4.7     blind
+blind-cave-fish            common       21 21s               3   0 2/6    0.79 0.24 0.81 0.23  10.8     tide,nocturnal
+bowhead-whale              veryrare     37 37                3   0 6/25   0.89 0.36 0.87 0.29   5.1     tide
+mammoth-fossil             common       32 37                3   0 1/6    0.36 0.06 0.34 0.04   2.7 OWN 
+swordfish-spearman         rare         13                   0   3 4/13   0.92 0.35 0.93 0.36   5.6     trident
+armadillo-guard            common       13 39                3   0 2/9    0.91 0.36 0.91 0.37   5.6     shield
+geode-scorpion             rare         32 39                3   0 4/12   0.72 0.24 0.77 0.27   5.4     stunOnHit
+ash-cloud-condor           rare         32 40                3   0 4/8    1.00 0.29 0.96 0.29   6.3     triggers,flying
+glacial-ape-king           common       32 40                3   0 8/34   0.82 0.34 0.81 0.33   4.9 OWN guardian,huge
+fire-chaser-beetle         uncommon     40 40                3   0 2/6    0.74 0.16 0.80 0.18   5.3     flying,blast,refining
+nautiloid                  rare         13                   0   3 4/11   0.91 0.31 0.88 0.28   5.9     armor,pierce
+wolfsbane-harrier          uncommon     21 21                2   0 2/10   0.87 0.26 0.91 0.33   4.7     pack
+savanna-cheetah            veryrare     17                   0   2 3/8    0.89 0.30 0.83 0.26   6.1     speed
+dust-devil-kestrel         veryrare     19                   0   2 3/7    0.98 0.29 1.04 0.31   5.2     flying,pounce,arrow
+raccoon-bandit             rare         21 24                2   0 2/9    0.98 0.42 1.11 0.61   8.4     nocturnal,bounty
+cinder-gecko               common        7                   0   2 1/5    0.68 0.17 0.75 0.22   6.6     speed
+ossuary-lammergeier        superrare    31 31                2   0 3/10   0.92 0.25 0.96 0.28     7     flying,carrion,pierce
+inkcoat-jaguar             veryrare     34 34                2   0 3/11   0.69 0.20 0.78 0.23   6.4     nocturnal,ambush
+blobfish                   common       32                   0   2 4/12   0.92 0.35 0.91 0.35   8.8     sturdy,slow
+glow-worm                  common        7 21s               2   0 3/6    0.86 0.31 0.91 0.30   6.9     illuminate
+echo-screecher             uncommon      9 21s               2   0 3/6    0.98 0.28 0.87 0.23     6     flying,nocturnal,sonar
+dolphin-knight             rare         13 21s               2   0 3/10   0.92 0.42 0.89 0.36  11.2 OWN tide,guardian,pierce
+bee-sentry                 starter       0                   0   2 2/5    0.96 0.31 1.08 0.33   5.5 OWN flying
+otter-flag-bearer          uncommon      6                   0   2 2/8    0.93 0.31 0.99 0.35   6.7     inspiring
+caldera-snow-leopard       veryrare     39 39                2   0 3/12   0.78 0.22 0.84 0.25   6.7     pounce,ambush
+crocodile-ambusher         common        7 40                2   0 4/12   0.91 0.29 0.93 0.34   4.1 OWN bleed,ambush
+yeti-chieftain             veryrare     32 40                2   0 5/21   0.90 0.37 0.84 0.32   6.6     leader
+carrion-beetle             uncommon     40 40                2   0 3/12   0.77 0.23 0.81 0.27   6.7     triggers,refining
+vampire-roost              common       40 40                2   0 0/30   0.86 0.03 0.87 0.07   5.1     onDeathSpawn,nocturnal
+mallard-marauder           rare         13 21                1   0 2/6    0.93 0.24 0.98 0.27   6.7     flying,pounce,triggers
+taiga-lynx                 rare         21 21                1   0 3/10   0.83 0.32 0.95 0.39   6.7     pierce
+millipede-hauler           uncommon      8                   0   1 3/14   0.93 0.33 0.95 0.32   5.2     armor
+monarch-wingblade          rare         12                   0   1 2/10   0.99 0.27 0.83 0.18   5.5     flying,poison
+crimson-wing-duelist-cadet starter       0                   0   1 2/4    0.97 0.27 0.99 0.28   6.4     flying,diurnal
+river-carp                 starter       0                   0   1 2/8    0.86 0.34 0.91 0.39   5.3     
+wolf-spider-mother         rare          8                   0   1 2/8    1.06 0.49 1.03 0.40     5 OWN brood,swarm
+banded-sea-krait           uncommon     13                   0   1 2/10   0.93 0.30 0.91 0.30   5.5     nocturnal,poison
+acorn-pelter-squirrel      common       21 24                1   0 1/4    0.68 0.23 0.61 0.15     4     arrow
+plains-zebra               uncommon     13                   0   1 1/6    0.64 0.14 0.79 0.23   9.2     evasive,overwhelm
+mantis-shrimp              rare         21 21s               1   0 4/13   0.91 0.33 0.86 0.27   5.5     stunOnHit,pierce
+riptide-eel                uncommon     13 21s               1   0 2/8    0.80 0.20 0.77 0.20   5.8     tide,wave,evasive
+crown-of-thorns-star       uncommon     13 21s               1   0 2/8    0.89 0.29 0.89 0.28   5.8     tide,triggers,arrow
+horseshoe-crab             common       13 21s               1   0 2/7    0.74 0.20 0.83 0.24   4.8     armor,pierce
+goliath-tentacle           epic         13                   1   0 5/15   0.92 0.31 0.92 0.32   4.9     sweep,tide
+peak-condor                common       32 38                1   0 1/4    0.66 0.17 0.71 0.18   4.2 OWN arrow,flying,pounce
+frost-thistle-lynx         common       32 38                1   0 3/9    0.83 0.25 0.89 0.32   4.3     bleed,thorns
+sunbittern-strider         uncommon     19                   0   1 4/11   0.93 0.38 0.90 0.36   6.3     diurnal
+soldier-ant                common        0                   0   1 3/7    0.91 0.39 0.89 0.37     6 OWN 
+magma-titan                common       32 39                1   0 5/19   0.87 0.35 0.89 0.30   4.6     pulverise
+ibex-rockcaller            veryrare     46                   0   1 4/20   0.84 0.31 0.86 0.28     7     mountainClimber
+kittiwake-flock            common        0                   0   1 1/4    0.99 0.27 1.04 0.30    10 OWN flying,guardian,swarm
+rimeheart-colossus         epic         32 40                1   0 5/25   0.82 0.28 0.76 0.25   5.2     armor,huge
+alpha-howler               common       32 40                1   0 5/13   0.84 0.26 0.85 0.26   5.1     sweep,triggers,leader
+salamander-pyromancer      epic         32 40                1   0 4/17   0.79 0.23 0.80 0.24   5.5     blast
+cricket-drummer            common        1                   0   1 1/3    0.88 0.36 0.93 0.36   7.4 OWN inspiring,diurnal
+carrion-fly-swarm          rare         49                   0   1 1/2    0.59 0.04 0.60 0.03   5.9     flying,swarm,bloomCopy
+honeyjoe-brewer            uncommon      6                   0   1 2/3    0.99 0.25 0.98 0.27     9     kinship,flying
+frostmoon-howler           rare         21                   0   1 2/8    0.79 0.26 0.80 0.27   6.7     packHowl
+bear-cub                   uncommon     12 21                0   0 2/8    0.79 0.29 0.80 0.30     8     
+raft-spider                common        0 21                0   0 3/10   0.98 0.44 0.89 0.34   6.2     tide,wet
+tide-pool-crab             common       21 23                0   0 1/4    0.69 0.15 0.65 0.12    10 OWN tide,armor,shield
+eagle-owl-quartermaster    rare         24 24                0   0 2/8    1.00 0.30 1.01 0.30   5.8 OWN flying,arrow,fletcher
+swamp-alligator            common        0 24                0   0 3/9    0.83 0.25 0.77 0.21   3.7 OWN armor,ambush
+tasmanian-devil            uncommon     21 31                0   0 2/7    0.71 0.18 0.74 0.20   4.8     carrion,intimidate
+thornwood-palisade         uncommon     32 32                0   0 1/13   0.70 0.12 0.74 0.13   5.6     counterattack,thorns
+kamchatka-bear             veryrare     32 32                0   0 5/13   0.98 0.36 0.93 0.32     6     pounce,sharpen
+cave-swiftlet              common       32 35                0   0 2/4    0.79 0.18 0.85 0.20   7.7     flying,triggers,blind
+night-monkey-lookout       common       32 35                0   0 3/10   0.95 0.41 0.97 0.43  14.8     nocturnal,keenSense
+quarry-mole                common        9 21s               0   0 3/9    0.95 0.34 0.96 0.35   5.1     foraging
+giant-cave-huntsman        rare          9 21s               0   0 3/10   0.86 0.26 0.84 0.22   5.1     speed,ambush
+echo-matriarch             rare          9 21s 21s           0   0 3/10   1.23 0.43 1.23 0.45   6.5 OWN flying,leader,triggers,nocturnal
+old-sturgeon               uncommon     32 37                0   0 4/12   0.76 0.21 0.75 0.20   5.8 OWN tide,armor,overwhelm
+red-billed-chough          common       38 38                0   0 2/7    0.86 0.21 0.86 0.21   8.9 OWN flying,foraging,herbalist
+eyrie-warden               common       32 38                0   0 4/13   0.84 0.21 0.83 0.21   3.9     flying,pounce,guardian
+musk-ox-matriarch          uncommon     32 38                0   0 4/14   0.98 0.39 0.96 0.35   4.9     guardian,armor
+saiga                      common       32 38                0   0 2/5    0.77 0.21 0.84 0.27   3.4     pack
+alpine-avalanche           common       32 38                0   0 4/10   0.91 0.30 0.88 0.28   3.8     blast
+quillguard                 rare         10 39                0   0 3/15   0.92 0.32 0.89 0.29   6.1     thorns,guardian
+elderhorn-monarch          common       13 39                0   0 5/20   0.86 0.29 0.82 0.27   4.2     mighty,recoil
+malachite-golem            rare         32 39                0   0 5/19   0.87 0.31 0.89 0.30   5.4     armor,stunOnHit
+sand-widow                 common       13 40                0   0 4/12   1.00 0.36 0.95 0.31   4.6     poison,exploit
+berserker-boar             common       32 40                0   0 4/10   0.96 0.33 0.95 0.33   4.4     twinStrike
+eagle-sharpshooter         common        5 40                0   0 2/6    0.98 0.29 1.08 0.37   3.3 OWN flying,arrow
+bombardier-beetle          uncommon      7 40                0   0 2/4    0.75 0.27 0.68 0.25   3.3     armor,arrow
+ash-moth                   common       40 40                0   0 2/5    0.95 0.30 0.94 0.33   7.5     flying,nocturnal,poisonPowder,illuminate
+fire-drake-hatchling       superrare    40 40                0   0 5/13   0.89 0.28 0.88 0.31   4.7     pounce
