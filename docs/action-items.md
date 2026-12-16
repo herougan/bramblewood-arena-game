@@ -47,6 +47,8 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] SKSPEC1 (later): the special and Lord skills pass: the LORD1 set as the start (LORD1-1 a), Ring of Horns On Emerge (LORD1-3 a), the Frigate Rock side map (LORD1-2 a), homes for Hush, Clean Kill and Muffle (NULLIFY1-1 a).
 - [ ] MAPS41 (later, once Maps 0-40 settle): the Maps 41-50 pass: alchemy, tech, the cities, Brew (BAND1-1..3); the pensive 41-45 and the Wandering Wizard (BIOME4-2 a, BIOME4-3 b); Islands from the nature pass.
 - [ ] EGG1 (minor, owner 15:09 item 6): an easter-egg card for the game "Peak" (an original nod, maybe a Bing Bong-like plush; not a copy of its art or character).
+- [ ] DECIDE1 → SKALIGN1-1: Fork off Map 16's row in canonical/map-skills.json (MAP_FOCUS_SKILLS rebuilt, tools/skalign/check.js); it joins Map 14's row once a Sea Grotto octopus carries it (the owner's card pass).
+- [ ] DECIDE1 → BUGSWEEP1-1: picked heals (bramble mend, Nurse, Herb Refinery) skip the healer side's own Undead in bramblewood-engine.js (an enemy's Undead still take the harm); rule text x12, a test, road check.
 
 ## ⚖️ Balance (Maps 0-20 first; ROAD56-1)
 - [ ] VARIETY-MAP3 (BALROAD10 review 12-17; owner 12-17 00:18 "a good variation of creatures"): the Oystercatcher is now in 9 of the 11 fights across Map 3 (Pebble Beach) and Smugglers' Grotto; the Grotto's Hermit Crab fell from 4 fights to 1. Rebalance creature variety there in the next Maps 0-20 pass without moving the road.
@@ -60,8 +62,10 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] RARPOW2: every in-play Maps 0-40 card on the 0-100 power scale against its rarity band (RARPOW1-1, RARPOW1-2, RARITY1-1); rarity moves or number tunes by measure.
 - [ ] PRICE5: the prices still estimated, measured where they act: Wound, Masonry, Delivery {Stone / Uranium}, Huge (PRICE3b), Prepare N (PREPARE1), indirect skills in context (RESBENCH3), a field mix in the measure (FIELDMIX); applied by the repricing rule.
 - [ ] BALROAD4 (after Maps 0-20 hold): Maps 21-40 on the road curve (ROAD50, owner 12-03 08:25: reference decks never tend to 0%; 20-30% skirmishes, 10-15% bosses from Map 50), with a Shield rule (SHIELD1, REFIT17-2), two strong decks per too-easy fight (REFIT19), cards redesigned where no legal deck reaches the band, the Babel Spire floors 47-49.
+- [ ] DECIDE1 → BALROAD5-3: re-measure 17-7, 3-A-4 and 3-A-5 on the current road; cut bramble Health only where still out of band (12-15 sizes: 5 → 3, 12 → 3, 15 → 9), dated comments, road check.
 
 ## ✨ Content and polish: UI / UX, VFX, hub, personalisation
+- [ ] GUARDZ2 (GUARDZ1 review 12-17): Guardians in the scaled reserve row (4th card on, `transform:scale(.84)`) are still their own stacking context, so their plates can paint over neighbours there (pre-existing). Same fix pattern as GUARDZ1, plus a reserve-row case in tests/guardz1-2026-12-16.js.
 - [ ] PAGEDES3-SHOTS (12-17): the subpage canvas ("Bramblewood subpage designs", artifact a12c2574-ffd8-473a-9007-c02c6f37eb9f) is published: 10 subpages x 10 directions, phone + PC, picks checked on iPad; every page of the main canvas has a ⭐ pick note. Open: the "today" shots of Forge Fuse / Refine / Reinforce / Upgrades show the main Forge, because tools/shot.py cannot open a Forge sub-tab (forgeMode + renderForge did not switch it); find the sub-tab switch and re-shoot, then swap the blobs in the fg-*-00 boards.
 - [ ] CONQ1 (UI, queued after the release): the conquest map gets a 2.5D moving background per region; nothing stacked over anything; no skirmish-positions plot.
 - [ ] CONQ2 (UI, follow-up to CONQ1): at 390 px the first-visit coach tips (three toasts) and the green map-title ribbon at the top of a map lie over the lower nodes and the Smugglers' Grotto label (seen in the CONQ1 before shots, so not caused by it): stack the tips into one, fold the ribbon sooner, keep the nodes clear.
@@ -75,6 +79,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] VILLAGE5 (after Step 8 settles): the village as a game screen: the estate at Map 11, Koin (VILLAGE-1), the parallax scene and its 21 building spots, levels 2-3 redrawn as upgrades of level 1.
 - [ ] SKINS1 (later): card skins as earned cosmetics: an animated premium skin (the ART17 / ART18 trial on the Golden Eagle) and a cheaper static skin with an effect (ART18b).
 - [ ] CONQ2 (later, at Map 100+): the zig-zag map animates into a world map; nodes glide to their places, the string relaxes into natural paths.
+- [ ] DECIDE1 → PUZZLE1-1, PUZZLE1-2: build the five kinds and the 43 placements in the order of docs/design/puzzle1-2026-12-16.md section 7: PUZZLE2 (frame, Look closer, Who goes there?), PUZZLE3 (Paths), PUZZLE4 (Next round, Drill).
 
 ## 🖼️ Art (PixelLab, Gemini, ChatGPT in the owner's Chrome)
 - [ ] ARTRUN1: the scene-art run, three pictures a map (floor top-down and wide, background at eye level, map art near-isometric), a palette per biome, no card slots; Maps 0-20 floors first, on the free limits (ARTAUDIT1-1 a; a top-up is PIXELLAB-1, his); mfr and mj1-mj4 as map-art references (ARTAUDIT1-2 a).
@@ -111,9 +116,12 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] ARENA10: the async 10- and 20-player arena on its rules module (step 1 built).
 - [ ] ROGUE1 (later): the roguelite deck-builder mode with its boons; Leaders get their own pool and never rejoin the army (LEADBUFF-1) (docs/design/boons-2026-12-13.md).
 - [ ] EXDOCK (follow-up of ROGUE6): an Expedition dock position: at 1366 the dialogue dock sits over the top bar and hides the lit ❤ of tutorial line 5; at 390 it covers the main button until you tap Got it (docs/design/rogue6-log-2026-12-16.md).
+- [ ] DECIDE1 → ROGUE2-3: stage 8 ships the Awakenings under the spec's placeholder names (docs/design/rogue2-spec-2026-12-16.md section 4 b), listed for the owner to rename.
 
 ## 💰 Economy (owner 23:12: "condense everything into just one item including your proposal")
 - [ ] ECONPLAN1, one economy (proposal; it replaces IMPROVE-9 and the parked economy items). Currencies, each shown only where it matters: Maple Leaves (packs, the Forge), Magic Dust (levels), Briar Blossoms (brambles), Gold Leaves (a premium anchor, never needed to buy a pack: ECON1-1 a), Koin (village only, turned into Maple Leaves one way with a daily cap: VILLAGE-1), Energy, Raid Tickets; Lumber, Stone, Metal and Gold stay inside fights. Sources: first clears in full and repeats at half, the two daily dungeons, achievements, the level track, village taxes from the estate (Map 11). Sinks: packs (Super Pack, then Subpacks after Map 45: PACKS4), Forge levels, Reinforce, the collection's augment slots and spirit attunement (BOON1), sockets later (SOCKETS2: dear to open, cheap to fill), village buildings in Koin plus Stone and Metal, last the player's own map with farms and mines. Rules: a free player can buy every pack on the road; cosmetics are earned, never sold; offers keep TRACK1-3; each new feature brings one sink, checked against the "grinding week" (a Common Level 0 to 10 a week) before it ships. First step: a flow table per day at Maps 5, 15 and 30. Docs: docs/design/econ1-2026-11-22.md, docs/balance/econ1-2026-10-30.md, docs/design/packs4-2026-12-06.md, docs/design/steps7-8-2026-12-13.md, docs/design/boons-2026-12-13.md, docs/design/track1-2026-12-09.md.
+- [ ] DECIDE1 → PUZZLE1-3: JUNIOR1: the 42 puzzle cards and 17 junior-achievement cards get their sources (`source.kind` puzzle / achievement) and the 21 junior achievements are built; the 53 wait on the owner's skill call.
+- [ ] DECIDE1 → PUZZLE1-4: FACTION3: a faction draw that finds no copy is counted ("🚩 n waiting") and paid from the next faction cards, on Map 41 at the latest; the player line in 12 packs.
 
 ## 🧪 Closed playtest and beta
 Nothing open yet (roadmap: closed playtest, user-testing forums, open beta).

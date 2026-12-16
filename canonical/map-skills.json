@@ -1177,23 +1177,14 @@
    "opensAfter": 8,
    "name": "Smugglers' Grotto",
    "ownerPicks": [],
-   "added": [
-    "Stealth"
-   ],
-   "featured": [
-    "Stealth"
-   ],
+   "added": [],
+   "featured": [],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "PREMIER2 (12-16): side row. Stealth is first met here (a Leafy Sea Dragon joins the list); Briar Garden (10) keeps Stealth on its row: NEW! counts main maps (owner 11-08)",
+   "why": "PREMIER2 (12-16): side row held 2026-12-17 (SKALIGN2 review, Claude): Stealth's carrier (Leafy Sea Dragon) on this list breaks skspread2 (Map 10's first fight would show 0 new skills), and a NEW! row with no carrier would mislead. Candidate: Octolash, first met here on the Common Octopus (already listed); the owner's table rides it along on Map 33.",
    "thematicAdditions": [],
-   "carriers": {
-    "Stealth": [
-     "leafy-sea-dragon"
-    ]
-   },
    "premier2": {
-    "phase": "0-20 era, after his look (PREMIER2-1)",
+    "phase": "held (no carrier); owner morning look",
     "lists": {
      "add": [
       "leafy-sea-dragon"

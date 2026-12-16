@@ -753,9 +753,9 @@
    "log": "/home/claude/wt-a11y2/docs/design/a11y2-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T22:41:35",
-   "updated": "2026-12-16T22:41:35",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T03:04:48",
+   "last_log_line": "- Final full scan (248 states, 4 shards, locked): 390 light 1, 390 dark 1, 1366 light 1, 1366 dark 1 finding (the deck caption under the card badge, fixed and re-run clean; \"? [Lvl 7]\" pill in dark Co",
+   "review": "FIX_FIRST"
   },
   {
    "id": "PUZZLE1",
@@ -795,9 +795,9 @@
    "log": "/home/claude/wt-countpip/docs/design/countpip1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T22:53:23",
-   "updated": "2026-12-16T23:54:48",
-   "last_log_line": "- Still skipped: Swarm / Defiance (per-ally bonus), Full Moon (once per fight), crepuscular.",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-17T02:03:52",
+   "last_log_line": "- Second review: Rage uses Wild Rage's 3/4 line; Diurnal / Nocturnal drop their bonus digit beside the count (the tooltip has the bonus); two unused texts removed.",
+   "review": "SHIP"
   },
   {
    "id": "PAGEDES2",
@@ -818,13 +818,13 @@
    "kind": "balance",
    "branch": "balroad11",
    "worktree": "/home/claude/wt-bal11",
-   "agent": "",
+   "agent": "afdaba209b441d0b3",
    "brief": "/home/claude/briefs/balroad11.md",
    "log": "/home/claude/wt-bal11/docs/design/balroad11-log-2026-12-16.md",
    "status": "running",
-   "started": "2026-12-16T23:04:46",
-   "updated": "2026-12-16T23:04:46",
-   "last_log_line": "",
+   "started": "2026-12-17T01:27:48",
+   "updated": "2026-12-17T01:27:48",
+   "last_log_line": "- Resume: gunzip -k docs/balance/balroad11-r1.jsonl.gz (the work dir keeps plain copies); next.py balroad11-a1 balroad11-b1 r1 r2 v1.",
    "review": ""
   },
   {
@@ -846,14 +846,14 @@
    "kind": "ui",
    "branch": "guardz1",
    "worktree": "/home/claude/wt-guardz1",
-   "agent": "a1bcfd990113b7a51",
+   "agent": "ade365190ad7909a7",
    "brief": "/home/claude/briefs/guardz1.md",
    "log": "docs/CHANGELOG.md",
-   "status": "running",
-   "started": "2026-12-16T23:51:03",
-   "updated": "2026-12-16T23:51:03",
+   "status": "done",
+   "started": "2026-12-17T02:09:36",
+   "updated": "2026-12-17T03:04:48",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "PHIL1",
@@ -905,11 +905,25 @@
    "agent": "ae8b87444bdc415ba",
    "brief": "/home/claude/briefs/skalign2.md",
    "log": "docs/design/skalign2-2026-12-17.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T01:01:33",
-   "updated": "2026-12-17T01:01:33",
-   "last_log_line": "Open: the road check of the swapped decks (BALROAD11).",
-   "review": ""
+   "updated": "2026-12-17T03:00:51",
+   "last_log_line": "- PUZZLE1 pool check (cards that were unassigned: `unattainable` with no giver): saiga (awaitingSource) and musk-ox-matriarch are `unattainable: true`, so the pool likely held them; they now sit on th",
+   "review": "SHIP"
+  },
+  {
+   "id": "DECIDE1",
+   "kind": "docs",
+   "branch": "decide1",
+   "worktree": "/home/claude/wt-decide1",
+   "agent": "a2e6fd7acc058ccf9",
+   "brief": "/home/claude/briefs/decide1.md",
+   "log": "docs/CHANGELOG.md",
+   "status": "done",
+   "started": "2026-12-17T02:11:15",
+   "updated": "2026-12-17T02:27:14",
+   "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
+   "review": "SHIP"
   }
  ]
 }
