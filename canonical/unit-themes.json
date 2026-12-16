@@ -1322,7 +1322,7 @@
   "units": 972,
   "live": 968,
   "pool": 4,
-  "proposed": 122,
+  "proposed": 123,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
@@ -4740,8 +4740,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 4,
-   "firstMap": 24,
+   "stage": 1,
+   "firstMap": 1,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -4774,9 +4774,7 @@
    ],
    "maps": {
     "home": [],
-    "fights": {
-     "mv": 6
-    }
+    "fights": {}
    },
    "source": "pack",
    "why": {
@@ -5261,7 +5259,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 9,
+     "mcq": 12,
      "mbk": 7,
      "mbb": 31
     }
@@ -5336,7 +5334,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "redwood"
+    "redwood",
+    "taiga"
    ],
    "family": "mammal",
    "sub": "Ursid",
@@ -5364,11 +5363,13 @@
     "home": [
      "mr"
     ],
-    "fights": {}
+    "fights": {
+     "mt": 3
+    }
    },
    "source": "map",
    "why": {
-    "biome": "home map mr",
+    "biome": "home map mr; fights mostly on taiga",
     "family": "species Ursid",
     "faction": "hunter type / name"
    },
@@ -10431,7 +10432,7 @@
     "home": [],
     "fights": {
      "m3": 5,
-     "m11": 26,
+     "m11": 24,
      "me": 11
     }
    },
@@ -10923,7 +10924,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 11,
+     "mt": 14,
      "m6": 9
     }
    },
@@ -12697,7 +12698,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 12,
+     "mcq": 14,
      "m9": 15,
      "me": 2
     }
@@ -13233,8 +13234,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "redwood",
-    "taiga"
+    "redwood"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -13276,13 +13276,12 @@
      "mr"
     ],
     "fights": {
-     "mr": 8,
-     "mt": 13
+     "mr": 8
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map mr; fights mostly on taiga",
+    "biome": "home map mr",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -14101,7 +14100,6 @@
     }
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Frost; fights mostly on mountain-sky",
     "family": "species Felid",
@@ -16776,8 +16774,7 @@
      "m4"
     ],
     "fights": {
-     "m4": 4,
-     "mcq": 9
+     "m4": 4
     }
    },
    "source": "map",
@@ -32587,7 +32584,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mv": 3
+     "mv": 7
     }
    },
    "source": "pack",
@@ -32800,6 +32797,7 @@
      "mtr"
     ],
     "fights": {
+     "mtr": 4,
      "mbc": 15,
      "m10": 4
     }
@@ -37409,7 +37407,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtr": 16
+     "mtr": 12
     }
    },
    "source": "pack",
@@ -39500,7 +39498,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 15
+     "m11": 17
     }
    },
    "source": "pack",
@@ -41326,7 +41324,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 4,
+     "mt": 11,
      "muc": 12
     }
    },
@@ -41811,7 +41809,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Tundra",
     "family": "species Bovine",
@@ -42982,7 +42979,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 8
+     "mcq": 10
     }
    },
    "source": "pack",
@@ -43779,7 +43776,7 @@
     ],
     "fights": {
      "ml": 4,
-     "mv": 2,
+     "mv": 4,
      "muc": 4
     }
    },
@@ -43997,7 +43994,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 10,
+     "mcq": 12,
      "mcm": 9
     }
    },
@@ -47867,8 +47864,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "stage": 1,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -47892,8 +47889,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "pack",
    "why": {
     "biome": "type Tundra",
     "family": "species Mammal",
@@ -58239,13 +58235,110 @@
    }
   },
   {
-   "id": "dire-peregrine-stooper",
-   "name": "Frozen Peregrine Falcon",
-   "internalName": "Dire Peregrine Falcon",
+   "id": "dire-eagle-diver",
+   "name": "Frozen Eagle Diver",
+   "internalName": "Dire Eagle Diver",
    "nameProposal": true,
    "icon": "🦅",
    "status": "proposed",
-   "rarity": "rare",
+   "rarity": "veryrare",
+   "biomes": [
+    "mountain-sky"
+   ],
+   "family": "bird",
+   "sub": "Bird",
+   "animal": "eagle",
+   "animalGroup": "eagle",
+   "subtype": null,
+   "faction": "beasts",
+   "size": "medium",
+   "stage": 4,
+   "firstMap": 38,
+   "body": {
+    "cost": 2,
+    "wait": 1,
+    "attack": 3,
+    "health": 13,
+    "dmg": "physical",
+    "resist": []
+   },
+   "skills": [],
+   "types": [
+    "Eagle",
+    "Bird"
+   ],
+   "maps": {
+    "home": [
+     "m21"
+    ],
+    "fights": {}
+   },
+   "source": null,
+   "variant": {
+    "tier": "dire",
+    "of": "eagle-diver",
+    "kind": "proposed",
+    "audience": "player",
+    "statsFrom": "N",
+    "lumber": 1,
+    "wait": 0,
+    "rarityStep": 1,
+    "eff": {
+     "attack": 1.5,
+     "health": 1.86
+    },
+    "N": 28.34,
+    "N2": 140.11,
+    "x1": 22,
+    "x2": 39,
+    "budgetOk": true,
+    "fit": 0.8,
+    "multDraft": {
+     "mult": {
+      "attack": 1.4,
+      "health": 1.5
+     },
+     "cost": 2,
+     "wait": 1,
+     "attack": 3,
+     "health": 11
+    },
+    "baseSkills": [
+     [
+      "flying",
+      null
+     ],
+     [
+      "diurnal",
+      null
+     ],
+     [
+      "pounce",
+      2
+     ],
+     [
+      "pierce",
+      3
+     ]
+    ],
+    "map": "m21",
+    "mapName": "The Frozen Crown",
+    "mapNo": 38
+   },
+   "why": {
+    "biome": "Eagle Diver's ground, later on The Frozen Crown (Map 38)",
+    "family": "from Eagle Diver",
+    "faction": "from Eagle Diver"
+   }
+  },
+  {
+   "id": "elder-peregrine-stooper",
+   "name": "Frozen Peregrine Falcon",
+   "internalName": "Elder Peregrine Falcon",
+   "nameProposal": true,
+   "icon": "🦅",
+   "status": "proposed",
+   "rarity": "veryrare",
    "biomes": [
     "mountain-sky"
    ],
@@ -58255,14 +58348,14 @@
    "animalGroup": "falcon",
    "subtype": null,
    "faction": "beasts",
-   "size": "medium",
+   "size": "large",
    "stage": 4,
    "firstMap": 38,
    "body": {
     "cost": 2,
-    "wait": 0,
-    "attack": 3,
-    "health": 9,
+    "wait": 1,
+    "attack": 4,
+    "health": 10,
     "dmg": "physical",
     "resist": []
    },
@@ -58280,33 +58373,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "dire",
+    "tier": "elder",
     "of": "peregrine-stooper",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
+    "wait": 1,
+    "rarityStep": 2,
     "eff": {
-     "attack": 1.5,
-     "health": 1.8
+     "attack": 2,
+     "health": 2
     },
-    "N": 23.13,
-    "N2": 93.33,
-    "x1": 18,
-    "x2": 27,
+    "N": 28.34,
+    "N2": 140.11,
+    "x1": 22,
+    "x2": 40,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.4,
-      "health": 1.5
+      "attack": 1.8,
+      "health": 2
      },
      "cost": 2,
-     "wait": 0,
-     "attack": 3,
-     "health": 8
+     "wait": 1,
+     "attack": 4,
+     "health": 10
     },
     "baseSkills": [
      [
