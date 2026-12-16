@@ -846,14 +846,14 @@
    "kind": "ui",
    "branch": "guardz1",
    "worktree": "/home/claude/wt-guardz1",
-   "agent": "a1bcfd990113b7a51",
+   "agent": "ade365190ad7909a7",
    "brief": "/home/claude/briefs/guardz1.md",
    "log": "docs/CHANGELOG.md",
    "status": "running",
-   "started": "2026-12-16T23:51:03",
-   "updated": "2026-12-16T23:51:03",
+   "started": "2026-12-17T02:09:36",
+   "updated": "2026-12-17T02:09:36",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "PHIL1",
@@ -910,6 +910,20 @@
    "updated": "2026-12-17T01:27:33",
    "last_log_line": "- PUZZLE1 pool check (cards that were unassigned: `unattainable` with no giver): saiga (awaitingSource) and musk-ox-matriarch are `unattainable: true`, so the pool likely held them; they now sit on th",
    "review": "FIX_FIRST"
+  },
+  {
+   "id": "DECIDE1",
+   "kind": "docs",
+   "branch": "decide1",
+   "worktree": "/home/claude/wt-decide1",
+   "agent": "a2e6fd7acc058ccf9",
+   "brief": "/home/claude/briefs/decide1.md",
+   "log": "docs/CHANGELOG.md",
+   "status": "running",
+   "started": "2026-12-17T02:11:15",
+   "updated": "2026-12-17T02:18:18",
+   "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
+   "review": "SHIP"
   }
  ]
 }
