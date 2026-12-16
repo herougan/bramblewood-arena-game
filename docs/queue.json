@@ -403,8 +403,8 @@
    "log": "/home/claude/wt-rogue3/docs/design/rogue3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T08:56:54",
-   "updated": "2026-12-16T10:39:58",
-   "last_log_line": "- Use mainConquestMaps() after applyRoadKinds (the page's kinds), not the CONQUEST_MAPS source literal.",
+   "updated": "2026-12-16T10:46:04",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
@@ -429,10 +429,10 @@
    "agent": "a7cf01eb78dae7fc7",
    "brief": "/home/claude/briefs/skalign1.md",
    "log": "/home/claude/wt-align/docs/design/skalign1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T09:18:42",
-   "updated": "2026-12-16T09:18:42",
-   "last_log_line": "",
+   "updated": "2026-12-16T10:46:04",
+   "last_log_line": "- After: checker 0 missing, 0 before (21 maps).",
    "review": ""
   },
   {
