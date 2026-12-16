@@ -4471,7 +4471,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.econ4-need": "Need {n} more",
   "ui.econ4-again": "Tap again to buy",
   "ui.econ4-bought": "Bought {name}",
-  "ui.econ4-hint": "🌿 {n} Laurels in the Arena shelf"
+  "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

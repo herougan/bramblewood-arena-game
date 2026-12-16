@@ -15,6 +15,8 @@ ok(shelf.length === 6, '1. six items on the shelf: ' + shelf.length);
 ok(prices[0] >= 40 && prices[5] <= 150 && prices.join() === '40,60,70,100,110,150', '1. prices 40-150: ' + prices);
 ok(shelf.every(i=> ['title', 'name-effect', 'card-back', 'board-frame'].includes(i.category) && i.source.kind === 'laurels'), '1. only slots the game already draws');
 ok(shelf.every(i=> i.category !== 'name-effect' || (i.fx && i.fx.kind && i.fx.colors.length)) && shelf.every(i=> i.legacy), '1. every item draws (legacy id; name effects carry their fx)');
+ok(shelf.every(i=> i.map === 11 && ['uncommon','rare','veryrare'].includes(i.rarity)), '1. the shelf opens with the Arena (Map 11), rarities uncommon to veryrare');
+ok(shelf.filter(i=> i.fx).every(i=> i.fx.colors.every(h=> h !== '#ffd56e')) && shelf.find(i=> i.id==='name-effect:laurel-dance').fx.colors.length === 1, '1. dance takes one green; no invisible pale flicker');
 ok(C.catalogue.sourceKinds.laurels, '1. sourceKinds names laurels');
 ok(!C.items().some(i=> i.source.kind === 'laurels' && !(i.source.price > 0)), '1. every laurels item has a price');
 { const mem = {}; C.useStorage({get: k=> (k in mem ? mem[k] : null), set: (k, v)=>{ mem[k] = v; }});
@@ -65,7 +67,10 @@ async function browser(){
     ok(await pg.evaluate("econ4Laurels() === 100 && !COS.isOwned('name-effect:laurel-dance')"), '3. tapping what you cannot afford spends nothing');
     await pg.evaluate(`document.querySelector('[data-econ4-id="title:laurel-bearer"]').click(); 1`); await pg.waitForTimeout(200);
     ok(await pg.evaluate("econ4Laurels() === 100 && !COS.isOwned('title:laurel-bearer') && /Tap again/.test(document.querySelector('[data-econ4-id=\"title:laurel-bearer\"]').textContent)"), '3. the first tap asks, the second buys');
-    await pg.evaluate(`document.querySelector('[data-econ4-id="title:laurel-bearer"]').click(); 1`); await pg.waitForTimeout(300);
+    ok(await pg.evaluate("document.activeElement && document.activeElement.dataset.econ4Id === 'title:laurel-bearer'"), '3. the tile keeps focus after the first tap (Enter twice buys)');
+    const guestBuy = await pg.evaluate(`(()=>{ document.querySelector('[data-econ4-id="title:laurel-bearer"]').click(); const o = document.getElementById('authGateOverlay'); return {gate: !!o && !o.hidden, own: COS.isOwned('title:laurel-bearer')}; })()`);
+    ok(guestBuy.gate && !guestBuy.own && await pg.evaluate("econ4Laurels() === 100"), '3. a guest is sent to sign in; nothing is bought');
+    await pg.evaluate("closeAuthGateModal(); isSignedIn = ()=> true; 1"); for(let k = 0; k < 2; k++){ await pg.evaluate(`document.querySelector('[data-econ4-id="title:laurel-bearer"]').click(); 1`); await pg.waitForTimeout(300); }
     ok(await pg.evaluate("econ4Laurels() === 60 && COS.isOwned('title:laurel-bearer')"), '3. the second tap spends 40 and grants it');
     await pg.evaluate(`document.querySelector('[data-econ4-id="title:laurel-bearer"]').click(); 1`); await pg.waitForTimeout(300);
     ok(await pg.evaluate("COS.worn('title') === 'title:laurel-bearer' && loadAvatar().title !== undefined && avatarTitleLabel({title: 'laurel-bearer'}) === 'Laurel Bearer'"), '3. tapping an owned item wears it, and the title reads in the profile');

@@ -1,8 +1,94 @@
-{"tx": {
-"ui.econ4-guest-leaves": {"en":"Sign in to spend your {n} Leaves","fr":"Connectez-vous pour dépenser vos {n} Feuilles","de":"Melde dich an, um deine {n} Blätter auszugeben","es":"Inicia sesión para gastar tus {n} Hojas","it":"Accedi per spendere le tue {n} Foglie","pt":"Entre para gastar suas {n} Folhas","tl":"Mag-sign in para gastusin ang {n} Dahon mo","ta":"உங்கள் {n} இலைகளைச் செலவிட உள்நுழையுங்கள்","id":"Masuk untuk memakai {n} Daunmu","zh-Hans":"登录后即可花掉你的 {n} 片枫叶","zh-Hant":"登入後即可花掉你的 {n} 片楓葉","ja":"サインインして {n} 枚の葉を使おう","ko":"로그인하고 잎 {n}장을 써 보세요"},
-"ui.econ4-shelf": {"en":"Laurel shelf","fr":"Étagère des Lauriers","de":"Lorbeer-Regal","es":"Estante de Laureles","it":"Scaffale degli Allori","pt":"Prateleira de Louros","tl":"Istante ng Laurel","ta":"லாரல் அடுக்கு","id":"Rak Laurel","zh-Hans":"桂冠架","zh-Hant":"桂冠架","ja":"月桂樹の棚","ko":"월계관 선반"},
-"ui.econ4-need": {"en":"Need {n} more","fr":"Encore {n}","de":"Noch {n}","es":"Faltan {n}","it":"Ne mancano {n}","pt":"Faltam {n}","tl":"Kulang ng {n}","ta":"இன்னும் {n} தேவை","id":"Kurang {n}","zh-Hans":"还差 {n}","zh-Hant":"還差 {n}","ja":"あと {n}","ko":"{n} 부족"},
-"ui.econ4-again": {"en":"Tap again to buy","fr":"Touchez encore pour acheter","de":"Nochmal tippen zum Kaufen","es":"Toca otra vez para comprar","it":"Tocca ancora per comprare","pt":"Toque de novo para comprar","tl":"Pindutin ulit para bilhin","ta":"வாங்க மீண்டும் தட்டவும்","id":"Ketuk lagi untuk membeli","zh-Hans":"再点一次购买","zh-Hant":"再點一次購買","ja":"もう一度タップで購入","ko":"한 번 더 눌러 구매"},
-"ui.econ4-bought": {"en":"Bought {name}","fr":"{name} acheté","de":"{name} gekauft","es":"Compraste {name}","it":"Hai comprato {name}","pt":"Comprou {name}","tl":"Nabili: {name}","ta":"{name} வாங்கப்பட்டது","id":"Membeli {name}","zh-Hans":"已购买 {name}","zh-Hant":"已購買 {name}","ja":"{name} を購入","ko":"{name} 구매 완료"},
-"ui.econ4-hint": {"en":"🌿 {n} Laurels in the Arena shelf","fr":"🌿 {n} Lauriers à l'étagère de l'Arène","de":"🌿 {n} Lorbeeren im Arena-Regal","es":"🌿 {n} Laureles en el estante de la Arena","it":"🌿 {n} Allori allo scaffale dell'Arena","pt":"🌿 {n} Louros na prateleira da Arena","tl":"🌿 {n} Laurel sa istante ng Arena","ta":"🌿 அரங்க அடுக்கில் {n} லாரல்","id":"🌿 {n} Laurel di rak Arena","zh-Hans":"🌿 竞技场货架:{n} 桂冠","zh-Hant":"🌿 競技場貨架:{n} 桂冠","ja":"🌿 アリーナの棚で月桂樹 {n}","ko":"🌿 아레나 선반 월계관 {n}"}
-}}
+{
+ "tx": {
+  "ui.econ4-guest-leaves": {
+   "en": "Sign in to spend your {n} Leaves",
+   "fr": "Connectez-vous pour dépenser vos {n} Feuilles",
+   "de": "Melde dich an, um deine {n} Ahornblätter auszugeben",
+   "es": "Inicia sesión para gastar tus {n} Hojas",
+   "it": "Accedi per spendere le tue {n} Foglie",
+   "pt": "Entre para gastar suas {n} Folhas",
+   "tl": "Mag-sign in para gastusin ang {n} Dahon mo",
+   "ta": "உங்கள் {n} மேப்பிள் இலைகளைச் செலவிட உள்நுழையுங்கள்",
+   "id": "Masuk untuk memakai {n} Daunmu",
+   "zh-Hans": "登录后即可花掉你的 {n} 片枫叶",
+   "zh-Hant": "登入後即可花掉你的 {n} 片楓葉",
+   "ja": "サインインして {n} 枚のカエデの葉を使おう",
+   "ko": "로그인하고 단풍잎 {n}장을 써 보세요"
+  },
+  "ui.econ4-shelf": {
+   "en": "Laurel shelf",
+   "fr": "Étagère des Lauriers",
+   "de": "Lorbeer-Regal",
+   "es": "Estante de Laureles",
+   "it": "Scaffale degli Allori",
+   "pt": "Prateleira de Louros",
+   "tl": "Istante ng Laurel",
+   "ta": "லாரல் அடுக்கு",
+   "id": "Rak Laurel",
+   "zh-Hans": "桂冠架",
+   "zh-Hant": "桂冠架",
+   "ja": "月桂樹の棚",
+   "ko": "월계관 선반"
+  },
+  "ui.econ4-need": {
+   "en": "Need {n} more",
+   "fr": "Encore {n}",
+   "de": "Noch {n}",
+   "es": "Faltan {n}",
+   "it": "Ne mancano {n}",
+   "pt": "Faltam {n}",
+   "tl": "Kulang ng {n}",
+   "ta": "இன்னும் {n} தேவை",
+   "id": "Kurang {n}",
+   "zh-Hans": "还差 {n}",
+   "zh-Hant": "還差 {n}",
+   "ja": "あと {n}",
+   "ko": "{n} 부족"
+  },
+  "ui.econ4-again": {
+   "en": "Tap again to buy",
+   "fr": "Touchez encore pour acheter",
+   "de": "Nochmal tippen zum Kaufen",
+   "es": "Toca otra vez para comprar",
+   "it": "Tocca ancora per comprare",
+   "pt": "Toque de novo para comprar",
+   "tl": "Pindutin ulit para bilhin",
+   "ta": "வாங்க மீண்டும் தட்டவும்",
+   "id": "Ketuk lagi untuk membeli",
+   "zh-Hans": "再点一次购买",
+   "zh-Hant": "再點一次購買",
+   "ja": "もう一度タップで購入",
+   "ko": "한 번 더 눌러 구매"
+  },
+  "ui.econ4-bought": {
+   "en": "Bought {name}",
+   "fr": "{name} acheté",
+   "de": "{name} gekauft",
+   "es": "Compraste {name}",
+   "it": "Hai comprato {name}",
+   "pt": "Comprou {name}",
+   "tl": "Nabili: {name}",
+   "ta": "{name} வாங்கப்பட்டது",
+   "id": "Membeli {name}",
+   "zh-Hans": "已购买 {name}",
+   "zh-Hant": "已購買 {name}",
+   "ja": "{name} を購入",
+   "ko": "{name} 구매 완료"
+  },
+  "ui.econ4-hint": {
+   "en": "🌿 {n} Laurels on the Arena shelf",
+   "fr": "🌿 {n} Lauriers sur l'étagère de l'Arène",
+   "de": "🌿 {n} Lorbeeren im Arena-Regal",
+   "es": "🌿 {n} Laureles en el estante de la Arena",
+   "it": "🌿 {n} Allori allo scaffale dell'Arena",
+   "pt": "🌿 {n} Louros na prateleira da Arena",
+   "tl": "🌿 {n} Laurel sa istante ng Arena",
+   "ta": "🌿 அரங்க அடுக்கில் {n} லாரல்",
+   "id": "🌿 {n} Laurel di rak Arena",
+   "zh-Hans": "🌿 竞技场货架:{n} 桂冠",
+   "zh-Hant": "🌿 競技場貨架:{n} 桂冠",
+   "ja": "🌿 アリーナの棚で月桂樹 {n}",
+   "ko": "🌿 아레나 선반 월계관 {n}"
+  }
+ }
+}

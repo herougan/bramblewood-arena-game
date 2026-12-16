@@ -5733,10 +5733,11 @@
  "{finish} opens on Map {n}.": "{finish}はマップ{n}で解放。",
  "Block": "ブロック",
  "Copy this": "これをコピー",
- "Sign in to spend your {n} Leaves": "サインインして {n} 枚の葉を使おう",
+ "Sign in to spend your {n} Leaves": "サインインして {n} 枚のカエデの葉を使おう",
  "Laurel shelf": "月桂樹の棚",
  "Need {n} more": "あと {n}",
  "Tap again to buy": "もう一度タップで購入",
  "Bought {name}": "{name} を購入",
- "{n} Laurels in the Arena shelf": "アリーナの棚で月桂樹 {n}"
+ "{n} Laurels in the Arena shelf": "アリーナの棚で月桂樹 {n}",
+ "{n} Laurels on the Arena shelf": "アリーナの棚で月桂樹 {n}"
 }

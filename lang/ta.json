@@ -5735,10 +5735,11 @@
  "{finish} opens on Map {n}.": "{finish} வரைபடம் {n} இல் திறக்கும்.",
  "Block": "தடு",
  "Copy this": "இதை நகலெடுக்கவும்",
- "Sign in to spend your {n} Leaves": "உங்கள் {n} இலைகளைச் செலவிட உள்நுழையுங்கள்",
+ "Sign in to spend your {n} Leaves": "உங்கள் {n} மேப்பிள் இலைகளைச் செலவிட உள்நுழையுங்கள்",
  "Laurel shelf": "லாரல் அடுக்கு",
  "Need {n} more": "இன்னும் {n} தேவை",
  "Tap again to buy": "வாங்க மீண்டும் தட்டவும்",
  "Bought {name}": "{name} வாங்கப்பட்டது",
- "{n} Laurels in the Arena shelf": "அரங்க அடுக்கில் {n} லாரல்"
+ "{n} Laurels in the Arena shelf": "அரங்க அடுக்கில் {n} லாரல்",
+ "{n} Laurels on the Arena shelf": "அரங்க அடுக்கில் {n} லாரல்"
 }

@@ -2765,8 +2765,8 @@
       "detail": "Laurels from Arena fights",
       "price": 40
      },
-     "map": 0,
-     "mapName": "Bramblewood Outskirts",
+     "map": 11,
+     "mapName": "The Redwood Deep",
      "era": "0-20",
      "look": "title chip",
      "exists": "AVATAR_TITLES",
@@ -2782,8 +2782,8 @@
       "detail": "Laurels from Arena fights",
       "price": 70
      },
-     "map": 0,
-     "mapName": "Bramblewood Outskirts",
+     "map": 11,
+     "mapName": "The Redwood Deep",
      "era": "0-20",
      "look": "title chip",
      "exists": "AVATAR_TITLES",
@@ -2793,14 +2793,14 @@
     {
      "id": "title:glade-laureate",
      "name": "Glade Laureate",
-     "rarity": "epic",
+     "rarity": "veryrare",
      "source": {
       "kind": "laurels",
       "detail": "Laurels from Arena fights",
       "price": 110
      },
-     "map": 0,
-     "mapName": "Bramblewood Outskirts",
+     "map": 11,
+     "mapName": "The Redwood Deep",
      "era": "0-20",
      "look": "title chip",
      "exists": "AVATAR_TITLES",
@@ -3040,8 +3040,8 @@
       "detail": "Laurels from Arena fights",
       "price": 60
      },
-     "map": 0,
-     "mapName": "Bramblewood Outskirts",
+     "map": 11,
+     "mapName": "The Redwood Deep",
      "era": "0-20",
      "look": "moss green slides into gold",
      "exists": "tfx-gradient",
@@ -3064,8 +3064,8 @@
       "detail": "Laurels from Arena fights",
       "price": 100
      },
-     "map": 0,
-     "mapName": "Bramblewood Outskirts",
+     "map": 11,
+     "mapName": "The Redwood Deep",
      "era": "0-20",
      "look": "a gold name that flickers like torchlight",
      "exists": "tfx-flicker",
@@ -3074,32 +3074,30 @@
      "fx": {
       "kind": "flicker",
       "colors": [
-       "#ffd56e"
+       "#b7791f"
       ]
      }
     },
     {
      "id": "name-effect:laurel-dance",
      "name": "Laurel Dance",
-     "rarity": "epic",
+     "rarity": "veryrare",
      "source": {
       "kind": "laurels",
       "detail": "Laurels from Arena fights",
       "price": 150
      },
-     "map": 0,
-     "mapName": "Bramblewood Outskirts",
+     "map": 11,
+     "mapName": "The Redwood Deep",
      "era": "0-20",
-     "look": "letters dance through green, mint and blue",
+     "look": "green letters that dance",
      "exists": "tfx-dance",
      "glyph": "Aa",
      "legacy": "laurel-dance",
      "fx": {
       "kind": "dance",
       "colors": [
-       "#43e97b",
-       "#38f9d7",
-       "#4facfe"
+       "#2f9e5a"
       ]
      }
     }

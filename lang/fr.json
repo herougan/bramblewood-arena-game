@@ -5738,5 +5738,6 @@
  "Need {n} more": "Encore {n}",
  "Tap again to buy": "Touchez encore pour acheter",
  "Bought {name}": "{name} acheté",
- "{n} Laurels in the Arena shelf": "{n} Lauriers à l'étagère de l'Arène"
+ "{n} Laurels in the Arena shelf": "{n} Lauriers à l'étagère de l'Arène",
+ "{n} Laurels on the Arena shelf": "{n} Lauriers sur l'étagère de l'Arène"
 }
