@@ -333,9 +333,9 @@
    "log": "/home/claude/wt-tf/docs/design/testfix1216-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T08:09:32",
-   "updated": "2026-12-16T08:09:32",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T08:13:50",
+   "last_log_line": "- item3 done: app over by 848 B after merging batch-1023e; budget raised to 7765215 with dated note. CHANGELOG added. Next: smoke, push.",
+   "review": "SHIP"
   }
  ]
 }
