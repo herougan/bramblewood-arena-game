@@ -1322,7 +1322,7 @@
   "units": 972,
   "live": 968,
   "pool": 4,
-  "proposed": 123,
+  "proposed": 122,
   "manual": 42,
   "existingVariants": 39,
   "biomeFrom": {
@@ -1339,9 +1339,9 @@
    "desert-glass": 50,
    "reef-ocean": 68,
    "meadow-forest": 170,
-   "mountain-sky": 52,
-   "taiga": 19,
+   "mountain-sky": 53,
    "village-keep": 50,
+   "taiga": 18,
    "jungle": 41,
    "redwood": 13,
    "maze-briar": 13,
@@ -2418,7 +2418,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "taiga"
+    "mountain-sky"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -2428,7 +2428,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 21,
+   "firstMap": 22,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -2462,13 +2462,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 13,
+     "mfs": 2,
      "m21": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on taiga",
+    "biome": "fights mostly on mountain-sky",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -4740,8 +4740,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 1,
-   "firstMap": 1,
+   "stage": 4,
+   "firstMap": 24,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -4774,7 +4774,9 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "mv": 6
+    }
    },
    "source": "pack",
    "why": {
@@ -9709,7 +9711,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "mv": 6,
      "mpc": 14,
      "m10": 15,
      "mtut": 2,
@@ -13232,7 +13233,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "redwood"
+    "redwood",
+    "taiga"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -13274,12 +13276,13 @@
      "mr"
     ],
     "fights": {
-     "mr": 8
+     "mr": 8,
+     "mt": 13
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map mr",
+    "biome": "home map mr; fights mostly on taiga",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -14056,7 +14059,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "tundra-ice"
+    "tundra-ice",
+    "mountain-sky"
    ],
    "family": "mammal",
    "sub": "Felid",
@@ -14065,8 +14069,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 38,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -14092,12 +14096,14 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m21": 1
+    }
    },
    "source": "pack",
    "enemyOnly": true,
    "why": {
-    "biome": "type Frost",
+    "biome": "type Frost; fights mostly on mountain-sky",
     "family": "species Felid",
     "faction": "hunter type / name"
    }
@@ -24258,7 +24264,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 1,
      "ms": 10
     }
    },
@@ -31353,7 +31358,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 18,
+     "mfs": 16,
      "mif": 3,
      "m22": 17
     }
@@ -32759,7 +32764,8 @@
    "rarity": "uncommon",
    "biomes": [
     "swamp",
-    "volcanic-ash"
+    "volcanic-ash",
+    "desert-glass"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -32794,14 +32800,13 @@
      "mtr"
     ],
     "fights": {
-     "mtr": 12,
      "mbc": 15,
      "m10": 4
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map mtr; type Devil",
+    "biome": "home map mtr; type Devil; fights mostly on desert-glass",
     "family": "species Bird",
     "faction": "Devil / Imp type"
    }
@@ -37404,7 +37409,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtr": 4
+     "mtr": 16
     }
    },
    "source": "pack",
@@ -58234,110 +58239,13 @@
    }
   },
   {
-   "id": "dire-eagle-diver",
-   "name": "Frozen Eagle Diver",
-   "internalName": "Dire Eagle Diver",
-   "nameProposal": true,
-   "icon": "🦅",
-   "status": "proposed",
-   "rarity": "veryrare",
-   "biomes": [
-    "mountain-sky"
-   ],
-   "family": "bird",
-   "sub": "Bird",
-   "animal": "eagle",
-   "animalGroup": "eagle",
-   "subtype": null,
-   "faction": "beasts",
-   "size": "medium",
-   "stage": 4,
-   "firstMap": 38,
-   "body": {
-    "cost": 2,
-    "wait": 1,
-    "attack": 3,
-    "health": 13,
-    "dmg": "physical",
-    "resist": []
-   },
-   "skills": [],
-   "types": [
-    "Eagle",
-    "Bird"
-   ],
-   "maps": {
-    "home": [
-     "m21"
-    ],
-    "fights": {}
-   },
-   "source": null,
-   "variant": {
-    "tier": "dire",
-    "of": "eagle-diver",
-    "kind": "proposed",
-    "audience": "player",
-    "statsFrom": "N",
-    "lumber": 1,
-    "wait": 0,
-    "rarityStep": 1,
-    "eff": {
-     "attack": 1.5,
-     "health": 1.86
-    },
-    "N": 28.34,
-    "N2": 140.11,
-    "x1": 22,
-    "x2": 39,
-    "budgetOk": true,
-    "fit": 0.8,
-    "multDraft": {
-     "mult": {
-      "attack": 1.4,
-      "health": 1.5
-     },
-     "cost": 2,
-     "wait": 1,
-     "attack": 3,
-     "health": 11
-    },
-    "baseSkills": [
-     [
-      "flying",
-      null
-     ],
-     [
-      "diurnal",
-      null
-     ],
-     [
-      "pounce",
-      2
-     ],
-     [
-      "pierce",
-      3
-     ]
-    ],
-    "map": "m21",
-    "mapName": "The Frozen Crown",
-    "mapNo": 38
-   },
-   "why": {
-    "biome": "Eagle Diver's ground, later on The Frozen Crown (Map 38)",
-    "family": "from Eagle Diver",
-    "faction": "from Eagle Diver"
-   }
-  },
-  {
-   "id": "elder-peregrine-stooper",
+   "id": "dire-peregrine-stooper",
    "name": "Frozen Peregrine Falcon",
-   "internalName": "Elder Peregrine Falcon",
+   "internalName": "Dire Peregrine Falcon",
    "nameProposal": true,
    "icon": "🦅",
    "status": "proposed",
-   "rarity": "veryrare",
+   "rarity": "rare",
    "biomes": [
     "mountain-sky"
    ],
@@ -58347,14 +58255,14 @@
    "animalGroup": "falcon",
    "subtype": null,
    "faction": "beasts",
-   "size": "large",
+   "size": "medium",
    "stage": 4,
    "firstMap": 38,
    "body": {
     "cost": 2,
-    "wait": 1,
-    "attack": 4,
-    "health": 10,
+    "wait": 0,
+    "attack": 3,
+    "health": 9,
     "dmg": "physical",
     "resist": []
    },
@@ -58372,33 +58280,33 @@
    },
    "source": null,
    "variant": {
-    "tier": "elder",
+    "tier": "dire",
     "of": "peregrine-stooper",
     "kind": "proposed",
     "audience": "player",
     "statsFrom": "N",
     "lumber": 1,
-    "wait": 1,
-    "rarityStep": 2,
+    "wait": 0,
+    "rarityStep": 1,
     "eff": {
-     "attack": 2,
-     "health": 2
+     "attack": 1.5,
+     "health": 1.8
     },
-    "N": 28.34,
-    "N2": 140.11,
-    "x1": 22,
-    "x2": 40,
+    "N": 23.13,
+    "N2": 93.33,
+    "x1": 18,
+    "x2": 27,
     "budgetOk": true,
     "fit": 0.8,
     "multDraft": {
      "mult": {
-      "attack": 1.8,
-      "health": 2
+      "attack": 1.4,
+      "health": 1.5
      },
      "cost": 2,
-     "wait": 1,
-     "attack": 4,
-     "health": 10
+     "wait": 0,
+     "attack": 3,
+     "health": 8
     },
     "baseSkills": [
      [
