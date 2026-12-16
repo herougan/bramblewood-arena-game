@@ -36,3 +36,7 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
   Pick rule from round 2: est = pooled A+B base + (A candidate - A base) (a swap replays the same seeds, so the A difference carries less noise
   than A alone); B acceptance unchanged. Round 2 scan (A, 24 trials, 465 fight-trials): 35 fights (3 one step from their r1 deck, 32 one
   step from their best r1 deck by est); skipped 6-3, 4-1, 11-4, 2-3, 6-4, 3-5 (no r1 move toward target) and 3-A-2 / 3-A-4 / 3-A-5.
+- 11:27 resumed after a server restart (log times above ran ahead of the clock; from here they are the machine's). The two scan dispatchers
+  survived (pid 3474 r2 at trial 22/24, pid 13957 r3 = random legal decks, 24 a fight, 16 fights, at 15/24): left to finish, not restarted.
+  Round 3 (work/balroad9/r3-cands.json, cands.js RANDOM_DECKS=24): 6-3, 4-1, 11-4, 2-3, 6-4, 3-5, 1-2, 2-1, 2-2, 6-1, 6-2, 17-1, 20-1, 4-5,
+  17-7, 2-4 (1-1 has no random legal deck). ghtry.sh now takes a flock so the two dispatchers never race on the scratch branch.
