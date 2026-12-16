@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '89748456424b', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '77425357aa7b', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -24351,7 +24351,7 @@ function expHudHTML(run){ const R = BramblewoodRogue, n = R.armySize(run);
     <span class="ex-act">${escapeHtml(TX('ui.ex-act', {n: run.act}))}</span></div>
     ${expArmyOpen ? `<div class="ex-army panel">${run.relics.length ? `<div class="ex-relics">${run.relics.map(id=>{ const r = expRelicInfo(id); return `<span class="ex-relic" title="${escapeAttr(r.name + ': ' + r.desc)}"><i aria-hidden="true">${r.icon}</i>${escapeHtml(r.name)}</span>`; }).join('')}</div>` : ''}${expArmyHTML(run, referenceBaseDefs(), false)}</div>` : ''}`;
 }
-function expTile(id, defs, run, attrs, label){ const d = defs[id]; if(!d) return ''; return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
+function expTile(id, defs, run, attrs, label){ const d = defs[id]; if(!d) return ''; return `<button type="button" class="ex-offer" ${attrs}>${cardTileHTML(d, {inPlay: true})}<span class="ex-s ${label ? 'ex-boon' : ''}">${escapeHtml(label || TX('ui.ex-lv', {n: Math.max(1, BramblewoodRogue.armyLevel(run))}))}</span></button>`; }
 const expC = o=> `data-c="${escapeAttr(JSON.stringify(o))}"`;
 function expMapHTML(run){
   const R = BramblewoodRogue, map = R.makeMap(run.seed)[run.act - 1], reach = R.reachable(run), path = run.path.slice(R.EX.ROWS * (run.act - 1)), X = [18, 50, 82], Y = {1: 88, 2: 64, 3: 40, 4: 14};
@@ -24407,7 +24407,7 @@ function expShopHTML(run, defs){
   const R = BramblewoodRogue, p = run.pending, floorOk = R.armySize(run) > run.floor;
   return `<div class="panel"><h2>🛒 ${escapeHtml(TX('ui.ex-peddler'))}</h2><div class="ex-offers">${p.stock.map((it, i)=>{ const sold = p.sold.includes(i), off = sold || run.shells < it.price || (it.t === 'trim' && !floorOk), price = `<span class="ex-s ex-price">🐚 ${it.price}</span>`;
       const a = `data-ex="${it.t === 'trim' ? 'trim' : 'choose'}" ${it.t === 'trim' ? `data-v="${i}"` : expC({buy: i})} ${off ? 'disabled' : ''}`;
-      if(it.t === 'card' && defs[it.id]) return `<button type="button" class="ex-offer${sold ? ' sold' : ''}" ${a}>${cardTileHTML(defs[it.id], {})}${price}</button>`;
+      if(it.t === 'card' && defs[it.id]) return `<button type="button" class="ex-offer${sold ? ' sold' : ''}" ${a}>${cardTileHTML(defs[it.id], {inPlay: true})}${price}</button>`;
       if(it.t === 'boon') return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}>${expThumb(it.o.card, defs, {})}<span class="ex-s ex-boon">✨ ${escapeHtml(expBoonText(it.o.b))}</span>${price}</button>`;
       if(it.t === 'relic'){ const r = expRelicInfo(it.id); return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a} title="${escapeAttr(r.desc)}"><i class="ex-ico" aria-hidden="true">${r.icon}</i><span class="ex-s ex-boon">${escapeHtml(r.name)}</span>${price}</button>`; }
       return `<button type="button" class="ex-offer ex-text${sold ? ' sold' : ''}" ${a}><i class="ex-ico" aria-hidden="true">✂️</i><span class="ex-s ex-boon">${escapeHtml(TX('ui.ex-s-trim'))}</span>${price}</button>`; }).join('')}</div>
@@ -24424,7 +24424,7 @@ function expEndHTML(run, meta){
 }
 function expFrontHTML(st){
   const R = BramblewoodRogue, run = st.run, meta = st.meta, live = run && !run.over, day = dungeonDayIndex(), done = meta.daily[day], defs = referenceBaseDefs();
-  const pick = meta.pick ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${meta.pick.o.filter(id=> defs[id]).map((id, i)=> `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {})}</button>`).join('')}</div></div>` : '';
+  const pick = meta.pick ? `<div class="panel"><h2>${escapeHtml(TX('ui.ex-weekpick'))}</h2><div class="ex-offers">${meta.pick.o.filter(id=> defs[id]).map((id, i)=> `<button type="button" class="ex-offer" data-ex="claimpick" data-v="${i}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {inPlay: true})}</button>`).join('')}</div></div>` : '';
   const ms = R.milestones(meta);
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🧭</div><h1 class="ex-title">${escapeHtml(TX('ui.ex-title'))}</h1><p class="ex-sub">${escapeHtml(TX('ui.ex-intro'))}</p>
     ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))} · ${escapeHtml(TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}))}</button>` : ''}

@@ -64,7 +64,7 @@ Benchmarks (sources at the end):
 ## E. Expedition (roguelite; owner 08:20, 09:26)
 | ID | Objective | Measure | Target | Now | By | Package |
 |---|---|---|---|---|---|---|
-| E1 | Anyone can play after the tutorial | guest e2e: tutorial part 1 → Expedition | works signed out | spec | 12-21 | ROGUE stages 3-4 |
+| E1 | Anyone can play after the tutorial | guest e2e: tutorial part 1 → Expedition | works signed out | guest e2e passes (tests/rogue5: tutorial done, signed out: Home note, Front, Starter, Map, a fight, Reward, Map; 12-16, ROGUE5); the full-run timing waits for stage 5 | 12-21 | ROGUE stages 3-4 |
 | E2 | Run length | tools/rogue/sim.js and the timed e2e | 20-24 min a run; 6-7 fights | spec | 12-21 | ROGUE stage 3 |
 | E3 | Difficulty | sim: first-run results | Act 1 win 60-70%; full clear 20-30% | spec | 12-21 | ROGUE stage 3 |
 | E4 | Separate economy | test: no currency crosses to the main game except the weekly card pick and Ledger cosmetics | 0 leaks | ECON2B-1 done | 12-21 | ROGUE stage 3 |
