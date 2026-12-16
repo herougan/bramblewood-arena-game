@@ -1,3 +1,6 @@
+## 2026-12-16 Art: 16 card source files restored (owner 23:02 "are there card arts there are missing?")
+- **Nothing player-visible.** `tools/art/audit.py` found 16 cards whose picture lives in canonical/cards.json but whose source copy art/cards/<id>.png was missing (alley-cat, armored-mastiff, ash-cloud-condor, bee-swarmling, bramblewood-lynx, caustic-scorpion, forager-ant, glacier-wolf-pack, great-horned-owl, jaguar-stalker, otter-scout, otter-shieldback, silverback-brawler, terrier-pup, tunnel-wyrm, war-panther); written byte for byte from the card data (128 x 128 PNG). Still open: 5 cards with no art at all (barking-gecko-elder, firehawk, owl-scholar, raccoon-burglar, tithe-taker; all unattainable, not in play) and art/scenes/canopy-floor.png: they need a generator run.
+
 ## 2026-12-16 Release check 2 - unused text, app budget, repo size
 - **Nothing player-visible.** `ui.ex-again` ("Tap again to confirm") left the text table and the 12 packs: ROGUE5's review replaced the tap-twice with a confirm box. `tools/audit/budget.json` app +33.6 kB (ROGUE5 screens, UISWEEP4, SYNC3, ENERGYSYNC1). `tests/golden/card-matrix.json` is stored gzipped (7.3 MB -> 1.0 MB; `tests/card-matrix.js` reads and writes the .gz), which brings the tracked repo back under its 500 MB cap.
 
