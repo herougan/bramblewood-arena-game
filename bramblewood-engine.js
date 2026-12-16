@@ -1677,6 +1677,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // round's start moves units (Restless, the wind, a reserve stepping up, a spawn, a field's push), and Ambush / Sentry only looked again
   // when the next card landed. Now they look as the round's start ends, so a unit that came into an Ambush's watch is struck at once.
   function roundStart(players, round, sideOf, stats, events){ const r = roundStartInner(players, round, sideOf, stats, events);
+    if([1,2].some(pid=> players[pid] && rowsUnitsOf(players[pid]).some(c=> c && !c.gap && c.hp <= 0))) removeDeadCards(players, sideOf, {}, stats, events); // BUGSWEEP1 (2026-12-16, BUG-1): a round-start heal can kill an Undead unit (ENG26); sweep it
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
   function roundStartInner(players, round, sideOf, stats, events){
     curPlayers = players; turnNo += 1;
@@ -4694,7 +4695,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function eng33CanPlayDead(c){ return !!(c && !c.gap && c.hp <= 0 && !c.thanatosisUsed && !c.nullified && !c.cageOf && !isStructureCard(c) && effectsOf(c).thanatosis); }
   function eng33PlayDead(players, sideOf, killCredit, events){ let n = 0;
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{ if(!eng33CanPlayDead(c)) return;
-      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; n++;
+      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0); /* BUGSWEEP1 (BUG-4): a drained max (Irradiation, Wither) left it 1 / 0 */ n++;
       if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       c.poison = 0; c.gpoison = 0; c.toxin = 0; c.decay = 0; c.bleed = 0; c.exposed = 0; c.exploit = 0; c.vulnerable = 0; c.feeble = 0; /* ENG50 */ c.scar = 0; c.stunned = false; c.frozen = 0; c.paralyzed = 0; c.brittle = 0;
       if(recordEvents && events) events.push({type:'statusFx', kind:'thanatosis', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId}); }));
@@ -6839,7 +6840,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function sknew1Endure(players, sideOf, killCredit, events){
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{
       if(!c || c.gap || !(c.hp <= 0) || c.enduranceUsed || c.nullified || c.cageOf || isStructureCard(c) || !effectsOf(c).endurance) return;
-      c.enduranceUsed = true; c.hp = 1; if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
+      c.enduranceUsed = true; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0); /* BUGSWEEP1 (BUG-4): Health within its max */ if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       if(recordEvents && events) events.push({type:'statusFx', kind:'endurance', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, hp:1}); })); }
   // Corrode N (SKNEW1, back from CORRODE1's retirement with its own rule, apart from Weaken's Attack): its landed hits strip N Armor for good, its
   // printed Armor first, then a Tempered token (Pry's bookkeeping, armorLoss). Event statusFx 'armorShred' {corrode}. Pry reads as Corrode now.
@@ -11374,7 +11375,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       for(const z of [pl.graveyard, pl.exile]){ const k = z.indexOf(rv.entry); if(k >= 0){ z.splice(k, 1); break; } }
       delete killCredit[card.uid];
       card.revivedOnce = true; card.hasRemovalCounter = true; card.undeadToken = true; card.token = true; // ENG9: back as a token
-      card.hp = 1; card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
+      card.hp = 1; card.maxHp = Math.max(1, card.maxHp || 0); /* BUGSWEEP1 (BUG-4): Health within its max */ card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
       card.poison = 0; card.gpoison = 0; /* EN4 */ card.decay = 0; card.exposed = 0; card.exploit = 0; /* SK1 */ card.vulnerable = 0; card.feeble = 0; /* ENG50 */ card.scar = 0; card.stunned = false;
       card.frozen = 0; card.asleep = 0; card._wokeRound = null; /* BAL7 (2026-10-28, ENG12-2) */ card.paralyzed = 0; card.bleed = 0; card.prayerTokens = 0; card.brittle = 0; /* 2026-10-19 (GI) */
       card.shellArmor = 0; card.shellSkip = false; card.shellNext = 0; card.tempHp = 0; card.shellUntil = null; card.shellQuiet = null;

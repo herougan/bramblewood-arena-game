@@ -5711,5 +5711,19 @@
  "Beyond the Wood": "Além do Bosque",
  "Maps 0-20 · The Bramblewood": "Mapas 0-20 · O Bosque de Sarças",
  "Maps 21-40 · Beyond the Wood": "Mapas 21-40 · Além do Bosque",
- "The match couldn't start: your opponent's deck breaks the rules.": "A partida não pôde começar: o baralho do teu adversário viola as regras."
+ "The match couldn't start: your opponent's deck breaks the rules.": "A partida não pôde começar: o baralho do teu adversário viola as regras.",
+ "Ideas, not on the premier sheet ({n})": "Ideias, fora da folha de estreias ({n})",
+ "The bramble mends {n}.": "O silvado repara {n}.",
+ "{name} rallies {n} unit{s}: +{atk} Attack.": "{name} anima {n} unidades: +{atk} Ataque.",
+ "The Psychic Dampener shortens the Confuse by a round.": "O Amortecedor psíquico encurta a Confusão numa ronda.",
+ "{n} faction-only": "{n} só da facção",
+ "Faction only": "Só facção",
+ "Also on other cards": "Também em outras cartas",
+ "+{n} cards": "+{n} cartas",
+ "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "{n} cartas fora das facções também têm esta habilidade; torná-la só da facção as afetaria.",
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "Qualquer carta dos Packs 1-5 e da Cesta ({n} cartas).",
+ "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Qualquer carta dos Packs 1-5, mais as cartas da estrada ({n} cartas).",
+ "Only in World 1 and the Wayfarers’ Hamper": "Só em World 1 e na Cesta dos viajantes",
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Mapa 41), ou antes a Cesta dos viajantes",
+ "+{n} card{s}": "+{n} cartas"
 }

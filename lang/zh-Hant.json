@@ -5710,5 +5710,19 @@
  "Beyond the Wood": "林外之地",
  "Maps 0-20 · The Bramblewood": "地圖 0-20 · 荊棘林",
  "Maps 21-40 · Beyond the Wood": "地圖 21-40 · 林外之地",
- "The match couldn't start: your opponent's deck breaks the rules.": "對局無法開始：你的對手的牌組違反了規則。"
+ "The match couldn't start: your opponent's deck breaks the rules.": "對局無法開始：你的對手的牌組違反了規則。",
+ "Ideas, not on the premier sheet ({n})": "想法,不在首發表上({n})",
+ "The bramble mends {n}.": "荊棘修復了 {n}。",
+ "{name} rallies {n} unit{s}: +{atk} Attack.": "{name} 集結了 {n} 個單位：+{atk} 攻擊。",
+ "The Psychic Dampener shortens the Confuse by a round.": "精神抑制讓混亂少一回合。",
+ "{n} faction-only": "{n} 個陣營專屬",
+ "Faction only": "陣營專屬",
+ "Also on other cards": "其他卡牌也有",
+ "+{n} cards": "+{n} 張",
+ "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "陣營之外還有 {n} 張卡牌帶有此技能；改為陣營專屬會影響它們。",
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "第 1-5 包與行囊中的任意卡牌（{n} 張）。",
+ "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "第 1-5 包的任意卡牌，加上旅途專屬卡牌（{n} 張）。",
+ "Only in World 1 and the Wayfarers’ Hamper": "僅在 World 1 和旅人行囊中",
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1（地圖 41），之前為旅人行囊",
+ "+{n} card{s}": "+{n} 張"
 }

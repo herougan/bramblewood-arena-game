@@ -1423,6 +1423,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events) events.push({type:'statusFx', kind:'castleSpawn', side, targetSide:side, targetDefId:sp.defId, amount:sp.count||1}); } }
   }
   function roundStart(players, round, sideOf, stats, events){ const r = roundStartInner(players, round, sideOf, stats, events);
+    if([1,2].some(pid=> players[pid] && rowsUnitsOf(players[pid]).some(c=> c && !c.gap && c.hp <= 0))) removeDeadCards(players, sideOf, {}, stats, events);
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
   function roundStartInner(players, round, sideOf, stats, events){
     curPlayers = players; turnNo += 1;
@@ -3289,7 +3290,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function eng33CanPlayDead(c){ return !!(c && !c.gap && c.hp <= 0 && !c.thanatosisUsed && !c.nullified && !c.cageOf && !isStructureCard(c) && effectsOf(c).thanatosis); }
   function eng33PlayDead(players, sideOf, killCredit, events){ let n = 0;
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{ if(!eng33CanPlayDead(c)) return;
-      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; n++;
+      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0);   n++;
       if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       c.poison = 0; c.gpoison = 0; c.toxin = 0; c.decay = 0; c.bleed = 0; c.exposed = 0; c.exploit = 0; c.vulnerable = 0; c.feeble = 0;   c.scar = 0; c.stunned = false; c.frozen = 0; c.paralyzed = 0; c.brittle = 0;
       if(recordEvents && events) events.push({type:'statusFx', kind:'thanatosis', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId}); }));
@@ -4700,7 +4701,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function sknew1Endure(players, sideOf, killCredit, events){
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{
       if(!c || c.gap || !(c.hp <= 0) || c.enduranceUsed || c.nullified || c.cageOf || isStructureCard(c) || !effectsOf(c).endurance) return;
-      c.enduranceUsed = true; c.hp = 1; if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
+      c.enduranceUsed = true; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0);   if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       if(recordEvents && events) events.push({type:'statusFx', kind:'endurance', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, hp:1}); })); }
   function sknew1Corrode(att, n, t, side, tSide, events){
     if(!t || !(t.hp > 0) || !(n > 0) || !eng36Lands(t, 'corrode')) return 0;
@@ -7797,7 +7798,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       for(const z of [pl.graveyard, pl.exile]){ const k = z.indexOf(rv.entry); if(k >= 0){ z.splice(k, 1); break; } }
       delete killCredit[card.uid];
       card.revivedOnce = true; card.hasRemovalCounter = true; card.undeadToken = true; card.token = true;
-      card.hp = 1; card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
+      card.hp = 1; card.maxHp = Math.max(1, card.maxHp || 0);   card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
       card.poison = 0; card.gpoison = 0;   card.decay = 0; card.exposed = 0; card.exploit = 0;   card.vulnerable = 0; card.feeble = 0;   card.scar = 0; card.stunned = false;
       card.frozen = 0; card.asleep = 0; card._wokeRound = null;   card.paralyzed = 0; card.bleed = 0; card.prayerTokens = 0; card.brittle = 0;
       card.shellArmor = 0; card.shellSkip = false; card.shellNext = 0; card.tempHp = 0; card.shellUntil = null; card.shellQuiet = null;
@@ -27610,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5f3fb05e84", "es": "assets/lang/es.js?v=6087c78667", "fr": "assets/lang/fr.js?v=f9705e0c5e", "id": "assets/lang/id.js?v=b36154c805", "it": "assets/lang/it.js?v=ee2bbf3f9f", "ja": "assets/lang/ja.js?v=59c3cdbcc6", "ko": "assets/lang/ko.js?v=001817cca8", "pt": "assets/lang/pt.js?v=ee506924af", "ta": "assets/lang/ta.js?v=f353688689", "tl": "assets/lang/tl.js?v=5e679c0e1a", "zh-Hans": "assets/lang/zh-Hans.js?v=2110bd2719", "zh-Hant": "assets/lang/zh-Hant.js?v=d12437be33"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=16fb35e13c", "es": "assets/lang/es.js?v=efb4226e2b", "fr": "assets/lang/fr.js?v=46b2be44b9", "id": "assets/lang/id.js?v=2072110639", "it": "assets/lang/it.js?v=53da8e6158", "ja": "assets/lang/ja.js?v=f33b522e68", "ko": "assets/lang/ko.js?v=37629e23db", "pt": "assets/lang/pt.js?v=27b582e9a8", "ta": "assets/lang/ta.js?v=ad9ed24016", "tl": "assets/lang/tl.js?v=614e0f0f44", "zh-Hans": "assets/lang/zh-Hans.js?v=9f2cf72778", "zh-Hant": "assets/lang/zh-Hant.js?v=4a8f81a84a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31830,8 +31831,8 @@ const TEXT =  {
   "ui.ar1-show-met": "Show met ({n})",
   "ui.ar1-remove": "Remove request: {skill}",
   "ui.packs4a-cx-hamper": "Hamper cards",
-  "ui.packs4a-cx-hamper-tip": "Only in the Wayfarers’ Hamper",
-  "ui.packs4a-where-hamper": "The Wayfarers’ Hamper (from the Sutler’s Wagon)",
+  "ui.packs4a-cx-hamper-tip": "Only in World 1 and the Wayfarers’ Hamper",
+  "ui.packs4a-where-hamper": "World 1 (Map 41), or the Wayfarers’ Hamper before it",
   "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards.",
   "ui.packs4c-factions": "Factions",
   "ui.packs4c-series": "Series",
@@ -32165,7 +32166,17 @@ const TEXT =  {
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
-  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules."
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
+  "ui.packfac1-only-n": "{n} faction-only",
+  "ui.packfac1-leg-only": "Faction only",
+  "ui.packfac1-leg-also": "Also on other cards",
+  "ui.packfac1-also": "+{n} card{s}",
+  "ui.packfac1-also-tip": "{n} cards outside the factions also carry this skill; making it faction-only would touch them.",
+  "ui.packfac1-shelf-from": "Any card of Packs 1-5, plus the road-only cards ({n} cards).",
+  "ui.bugsweep1-log-mend": "💚 The bramble mends {n}.",
+  "ui.bugsweep1-log-rally": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
+  "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round.",
+  "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

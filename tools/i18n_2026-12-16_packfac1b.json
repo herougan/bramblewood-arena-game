@@ -1,0 +1,80 @@
+{
+ "tx": {
+  "ui.packfac1-also": {
+   "en": "+{n} 🃏",
+   "fr": "+{n} 🃏",
+   "de": "+{n} 🃏",
+   "es": "+{n} 🃏",
+   "it": "+{n} 🃏",
+   "pt": "+{n} 🃏",
+   "tl": "+{n} 🃏",
+   "ta": "+{n} 🃏",
+   "id": "+{n} 🃏",
+   "zh-Hans": "+{n} 🃏",
+   "zh-Hant": "+{n} 🃏",
+   "ja": "+{n} 🃏",
+   "ko": "+{n} 🃏"
+  },
+  "ui.packfac1-shelf-from": {
+   "en": "Any card of Packs 1-5, plus the road-only cards ({n} cards).",
+   "fr": "Toute carte des Packs 1-5, plus les cartes de la route ({n} cartes).",
+   "de": "Jede Karte der Packs 1-5 plus die Wegkarten ({n} Karten).",
+   "es": "Cualquier carta de los Packs 1-5, más las cartas del camino ({n} cartas).",
+   "it": "Qualsiasi carta dei Pack 1-5, più le carte della strada ({n} carte).",
+   "pt": "Qualquer carta dos Packs 1-5, mais as cartas da estrada ({n} cartas).",
+   "tl": "Alinmang card ng Pack 1-5, dagdag ang mga card ng daan ({n} card).",
+   "ta": "Pack 1-5 இன் எந்த அட்டையும், சாலை அட்டைகளும் ({n} அட்டை).",
+   "id": "Kartu apa pun dari Pack 1-5, plus kartu jalanan ({n} kartu).",
+   "zh-Hans": "第 1-5 包的任意卡牌，加上旅途专属卡牌（{n} 张）。",
+   "zh-Hant": "第 1-5 包的任意卡牌，加上旅途專屬卡牌（{n} 張）。",
+   "ja": "パック1-5のどのカードと、旅路限定カードも出る（{n}枚）。",
+   "ko": "팩 1-5의 모든 카드와 길 전용 카드 ({n}장)."
+  },
+  "ui.packs4a-cx-hamper-tip": {
+   "en": "Only in World 1 and the Wayfarers’ Hamper",
+   "fr": "Seulement dans World 1 et le Panier des voyageurs",
+   "de": "Nur in World 1 und im Korb der Wanderer",
+   "es": "Solo en World 1 y la Cesta de los viajeros",
+   "it": "Solo in World 1 e nel Cesto dei viandanti",
+   "pt": "Só em World 1 e na Cesta dos viajantes",
+   "tl": "Sa World 1 at sa Hamper ng mga manlalakbay lang",
+   "ta": "World 1 மற்றும் வழிப்போக்கர் கூடையில் மட்டும்",
+   "id": "Hanya di World 1 dan Keranjang Pengembara",
+   "zh-Hans": "仅在 World 1 和旅人行囊中",
+   "zh-Hant": "僅在 World 1 和旅人行囊中",
+   "ja": "World 1 と旅人のバスケットのみ",
+   "ko": "World 1과 나그네의 바구니에서만"
+  },
+  "ui.packs4a-where-hamper": {
+   "en": "World 1 (Map 41), or the Wayfarers’ Hamper before it",
+   "fr": "World 1 (Carte 41), ou le Panier des voyageurs avant",
+   "de": "World 1 (Karte 41) oder vorher der Korb der Wanderer",
+   "es": "World 1 (Mapa 41), o antes la Cesta de los viajeros",
+   "it": "World 1 (Mappa 41), o prima il Cesto dei viandanti",
+   "pt": "World 1 (Mapa 41), ou antes a Cesta dos viajantes",
+   "tl": "World 1 (Mapa 41), o ang Hamper ng mga manlalakbay bago nito",
+   "ta": "World 1 (வரைபடம் 41), அதற்கு முன் வழிப்போக்கர் கூடை",
+   "id": "World 1 (Peta 41), atau Keranjang Pengembara sebelumnya",
+   "zh-Hans": "World 1（地图 41），之前为旅人行囊",
+   "zh-Hant": "World 1（地圖 41），之前為旅人行囊",
+   "ja": "World 1（マップ41）、それ以前は旅人のバスケット",
+   "ko": "World 1 (맵 41), 그 전에는 나그네의 바구니"
+  }
+ },
+ "flavor": {
+  "A bit of every pack, all in one!": {
+   "fr": "Un peu de chaque pack, le tout en un !",
+   "de": "Von jedem Pack etwas, alles in einem!",
+   "es": "¡Un poco de cada pack, todo en uno!",
+   "it": "Un po' di ogni pack, tutto in uno!",
+   "pt": "Um pouco de cada pack, tudo em um!",
+   "tl": "Kaunti sa bawat pack, lahat sa isa!",
+   "ta": "ஒவ்வொரு பேக்கிலிருந்தும் கொஞ்சம், எல்லாம் ஒன்றில்!",
+   "id": "Sedikit dari setiap pack, semua jadi satu!",
+   "zh-Hans": "每个包都来一点，全在一个里！",
+   "zh-Hant": "每個包都來一點，全在一個裡！",
+   "ja": "全部のパックを少しずつ、ひとつに！",
+   "ko": "모든 팩을 조금씩, 하나에!"
+  }
+ }
+}

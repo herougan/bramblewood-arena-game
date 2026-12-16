@@ -1,0 +1,16 @@
+{"tx": {
+ "ui.bugsweep1-log-mend": {"en": "💚 The bramble mends {n}.",
+  "fr": "💚 La ronce se répare de {n}.", "de": "💚 Der Dornbusch heilt {n}.", "es": "💚 La zarza se repara {n}.", "it": "💚 Il rovo si ripara di {n}.", "pt": "💚 O silvado repara {n}.",
+  "tl": "💚 Naayos ang bramble ng {n}.", "ta": "💚 முட்புதர் {n} சரிசெய்கிறது.", "id": "💚 Semak pulih {n}.", "zh-Hans": "💚 荆棘修复了 {n}。", "zh-Hant": "💚 荊棘修復了 {n}。",
+  "ja": "💚 イバラが {n} 回復した。", "ko": "💚 가시덤불이 {n} 회복합니다."},
+ "ui.bugsweep1-log-rally": {"en": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
+  "fr": "🚩 {name} rallie {n} unités : +{atk} Attaque.", "de": "🚩 {name} sammelt {n} Einheiten: +{atk} Angriff.", "es": "🚩 {name} arenga a {n} unidades: +{atk} Ataque.",
+  "it": "🚩 {name} raduna {n} unità: +{atk} Attacco.", "pt": "🚩 {name} anima {n} unidades: +{atk} Ataque.", "tl": "🚩 Tinipon ni {name} ang {n} yunit: +{atk} Atake.",
+  "ta": "🚩 {name} {n} அலகுகளை அணிதிரட்டுகிறது: +{atk} தாக்குதல்.", "id": "🚩 {name} menyerukan {n} unit: +{atk} Serangan.", "zh-Hans": "🚩 {name} 集结了 {n} 个单位：+{atk} 攻击。",
+  "zh-Hant": "🚩 {name} 集結了 {n} 個單位：+{atk} 攻擊。", "ja": "🚩 {name} が {n} 体を鼓舞：攻撃 +{atk}。", "ko": "🚩 {name}이(가) {n}개 유닛을 집결: 공격 +{atk}."},
+ "ui.bugsweep1-log-dampened": {"en": "🧠 The Psychic Dampener shortens the Confuse by a round.",
+  "fr": "🧠 L’Amortisseur psychique écourte la Confusion d’un tour.", "de": "🧠 Der Psychische Dämpfer kürzt die Verwirrung um eine Runde.", "es": "🧠 El Amortiguador psíquico acorta la Confusión una ronda.",
+  "it": "🧠 Lo Smorzatore psichico accorcia la Confusione di un turno.", "pt": "🧠 O Amortecedor psíquico encurta a Confusão numa ronda.", "tl": "🧠 Pinaikli ng Pampahina ng Saykiko ang Pagkalito nang isang round.",
+  "ta": "🧠 மனச்சக்தி அடக்கி குழப்பத்தை ஒரு சுற்று குறைக்கிறது.", "id": "🧠 Peredam Psikis memangkas Bingung satu ronde.", "zh-Hans": "🧠 精神抑制让混乱少一回合。",
+  "zh-Hant": "🧠 精神抑制讓混亂少一回合。", "ja": "🧠 念動抑制が混乱を1ラウンド縮める。", "ko": "🧠 정신 억제기가 혼란을 한 라운드 줄입니다."}
+}}
