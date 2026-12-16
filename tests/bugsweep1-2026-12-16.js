@@ -44,7 +44,10 @@ function put(e, P, pid, id, side){ e.debugSpawnCard(P, so, pid, id, side || 'lef
   const nonCreatures = Object.values(base).filter(d=> d && !d.pool && ['equipment', 'materia', 'spell'].includes(d.cardType) && canLead(d)).map(d=> d.id);
   ok(base['dragonscale-mail'] && !nonCreatures.length, `BUG-3: no equipment, materia or spell can lead (could: ${nonCreatures.join(', ')})`);
   const units = Object.values(base).filter(d=> d && !d.pool && !d.token && !d.test && !d.hero && (!d.cardType || d.cardType === 'unit') && bands.indexOf(d.rarity || 'common') >= bands.indexOf('heroic'));
-  ok(units.length > 10 && units.every(d=> canLead(d)), `BUG-3: every Heroic+ creature still leads (${units.length})`); }
+  ok(units.length > 10 && units.every(d=> canLead(d)), `BUG-3: every Heroic+ creature still leads (${units.length})`);
+  const pick = new Function('getCardDefs', 'gladiatorPower', L.grab('pickGladiatorLeader') + '\nreturn pickGladiatorLeader;')(()=> base, d=> (d.attack || 0) + (d.health || 0));
+  const g = pick({'dragonscale-mail': 1, 'miasma': 1, 'acorn-chipmunk': 1});
+  ok(g && g.defId === 'acorn-chipmunk', `BUG-3: the gladiator picked from a deck is a creature, not Dragonscale Mail (0/11) (${g && g.defId})`); }
 
 // ---- a fixed fuzz slice: every invariant holds (tools/bugsweep/fuzz.js; the GitHub sweep plays thousands)
 { const F = require('../tools/bugsweep/fuzz.js');

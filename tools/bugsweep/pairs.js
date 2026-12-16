@@ -19,7 +19,8 @@ const F = require('./fuzz.js');
 const argv = process.argv.slice(2), arg = (k, d)=>{ const i = argv.indexOf('--' + k); return i >= 0 && i + 1 < argv.length ? argv[i + 1] : d; }, flag = k=> argv.includes('--' + k);
 
 const STATUSES = {poison: 3, bleed: 2, frozen: 1, asleep: 1, paralyzed: 1, brittle: 2, smoke: 2, blind: 2, tipsy: 2, confused: 2, shocked: 2, staggered: 2, corrode: 2,
-  stunned: true, exposed: 2, vulnerable: 2, feeble: 2, bound: 2, tangled: 2, burn: 2, wet: true, decay: 2, wither: 2, gpoison: 2, toxin: 2, exploit: 2, scar: 1};
+  stunned: true, exposed: 2, vulnerable: 2, feeble: 2, bound: 2, tangled: 2, burn: 2, wet: true, decay: 2, wither: 2, gpoison: 2, toxin: 2, exploit: 2, scar: 1,
+  webbed: 2, pinDown: 1, wound: 2, petrified: 2, silenced: 2, stymied: 2, stench: 2, invisible: 2, invincible: 1, lassoed: 1};
 let ITEMS = null, DEFS = null;
 function items(){
   if(ITEMS) return ITEMS; DEFS = H.loadCardDefs();

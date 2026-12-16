@@ -35417,7 +35417,7 @@ function pickGladiatorLeader(deckCounts, preferredId, targetPower){
   let best = null, bestScore = -Infinity;
   const target = targetPower ? targetPower*1.15 : null;
   Object.keys(deckCounts||{}).forEach(id=>{
-    const d = defs[id]; if(!d || !(deckCounts[id]>0)) return;
+    const d = defs[id]; if(!d || !(deckCounts[id]>0) || ['equipment', 'materia', 'spell'].includes(d.cardType)) return; // BUGSWEEP1 (BUG-3): a gladiator is a creature
     const p = gladiatorPower(d);
     const score = target==null ? p + (d.attack||0)/100 : -Math.abs(p - target) + p/1000;
     if(score>bestScore){ bestScore = score; best = id; }

@@ -80,7 +80,8 @@ const EXTRA_CTR = ['wait', 'fuse', 'explodeRemaining', 'chargeLeft', 'hibernateL
 let CTR = null;
 function counters(){ if(CTR) return CTR; const src = fs.readFileSync(path.join(ROOT, 'bramblewood-engine.js'), 'utf8'); let mb = src.slice(src.indexOf('function makeBoardCard(defId){')); mb = mb.slice(0, mb.indexOf('\n  }\n'));
   CTR = Array.from(new Set([...(mb.match(/(?<![A-Za-z_.])([a-z][A-Za-z]*):0(?=[,} ])/g) || []).map(s=> s.slice(0, -2)), ...EXTRA_CTR])); return CTR; }
-const TIMED = ['frozen', 'asleep', 'paralyzed', 'brittle', 'smoke', 'blind', 'tipsy', 'confused', 'shocked', 'staggered', 'bleed' /* loses a stack a round (EN3-2) */];
+const TIMED = ['frozen', 'asleep', 'paralyzed', 'brittle', 'smoke', 'blind', 'tipsy', 'confused', 'shocked', 'staggered', 'bleed' /* loses a stack a round (EN3-2) */,
+  'bound', 'tangled', 'webbed', 'pinDown', 'wound', 'invincible', 'invisible' /* endOfRoundUpkeep ticks these too */];
 const ACT_TYPES = new Set(['hit', 'hitHQ', 'arrow', 'bolt', 'evaded', 'blindMiss', 'tipsySwing', 'pounce', 'sweepWhiff']);
 function boardUnits(pl){ const out = []; ['left', 'center', 'right'].forEach(k=> (pl.row[k] || []).forEach(c=>{ if(c && !c.gap) out.push(c); })); (pl.reserve || []).forEach(rw=> Object.values(rw || {}).forEach(c=>{ if(c && !c.gap) out.push(c); })); return out; }
 function nanScan(v, p, depth, out, seen){
@@ -166,7 +167,7 @@ function playCase(c, o){
   Pl[2].loopCards = []; Object.assign(Pl[2].hq, ctx.setup.hq); if(ctx.setup.hq.shieldLayers) Pl[2].hq.shieldLayers = ctx.setup.hq.shieldLayers.slice();
   if(ctx.setup.openingExtra) Pl[2].openingExtra = ctx.setup.openingExtra;
   if(mode === 'gladiator'){ // each side's leader pinned in the centre (simulateOneMatch): the case's leader, else its deck's first card
-    [[1, c.leaderA, ctx.mine], [2, c.leaderB, ctx.enemyDeck]].forEach(([pid, id, deck])=>{ const lid = id && ctx.defs[id] ? id : Object.keys(deck)[0]; engine.placeGladiatorLeader(Pl, sideOf, pid, lid, stats, []); }); }
+    [[1, c.leaderA, ctx.mine], [2, c.leaderB, ctx.enemyDeck]].forEach(([pid, id, deck])=>{ const lid = id && ctx.defs[id] ? id : Object.keys(deck).find(k=> ctx.defs[k] && !['equipment', 'materia', 'spell'].includes(ctx.defs[k].cardType) && ctx.defs[k].health > 0) || Object.keys(deck)[0]; engine.placeGladiatorLeader(Pl, sideOf, pid, lid, stats, []); }); }
   else {
     if(ctx.setup.reserveLeaders) Pl[2].reserveLeaders = ctx.setup.reserveLeaders.slice();
     if(c.leaderB && ctx.defs[c.leaderB]) Pl[2].reserveLeaders = Array.from(new Set([...(Pl[2].reserveLeaders || []), c.leaderB]));
