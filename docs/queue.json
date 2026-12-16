@@ -770,6 +770,20 @@
    "updated": "2026-12-16T22:41:41",
    "last_log_line": "- 23:xx started; read brief, ui.md, ui-craft skill.",
    "review": ""
+  },
+  {
+   "id": "PAGEDES1",
+   "kind": "design",
+   "branch": "none",
+   "worktree": "/home/claude/canvas-out",
+   "agent": "a02cc7f45862150a0",
+   "brief": "/home/claude/briefs/pagedes1.md",
+   "log": "/home/claude/canvas-out/summary.md",
+   "status": "running",
+   "started": "2026-12-16T22:50:33",
+   "updated": "2026-12-16T22:50:33",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
