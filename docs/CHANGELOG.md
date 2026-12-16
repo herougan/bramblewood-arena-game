@@ -1,6 +1,7 @@
-## 2026-12-16 Package SKALIGN1 - Maps 0-20 carry the skills the sheet premieres
-- **Player-visible:** Map 16 (The Long Grass) now has a Fork carrier: Pronghorn (Swift + Fork, 1/8 at Level 1, Swift arrives at Level 4). It was the only gap: every other sheet skill on Maps 0-20 already had a carrier and no skill sits before its premier map.
-- Checker `tools/skalign/check.js` (the panel's own functions through the built page), test `tests/skalign1-2026-12-16.js`, script `tools/skalign/skalign1_2026_12_16.js`. Log: `docs/design/skalign1-log-2026-12-16.md`.
+## 2026-12-16 Package SKALIGN1 - the premier sheet on Maps 0-40, and a sheet-only Map cards list
+- **Cards:** none changed. Maps 0-40 already carry every featured skill and none before its premier map, except Fork on Map 16 (octopus-only rule vs the sheet): decision SKALIGN1-1 (owner, default: Fork leaves Map 16's row).
+- **Map cards window (admin):** the skills list shows the premier sheet only (NEW!, to add, to remove, carried). The old recommendations, Counters, Codex / Claude picks, keyword intros and Suggest-Lord tiles moved to a closed "Ideas, not on the premier sheet" section under it (`ui.skalign1-ideas`).
+- Checker `tools/skalign/check.js` (the panel's own functions), test `tests/skalign1-2026-12-16.js` (Maps 0-40; Fork on Map 16 listed as a known exception). Tests re-pointed: mapskill, ux7, ui28, uiq2, mapui2. Log: `docs/design/skalign1-log-2026-12-16.md`.
 
 ## 2026-12-16 Package LIVEHUB1 - the master hub has a 📡 Live and a 🧠 Thinking mode
 - **Owner-facing (hub only, no game change):** a mode bar above the tabs: 🧠 Thinking is today's five tabs unchanged; 📡 Live reads, when opened and every few minutes, through the viewer's own claude.ai connectors (no token in the page): players (accounts, signed in vs guest, new / active 1 / 7 / 30 days, top 5 by fights as short hashes), play (fights per day by mode for 14 days, live matches, refused saves, cheat flags), server speed per API path for 24 h (requests, p50 / p95, errors, auth refusals per hour) and Vercel deploys. Without connectors it shows only "Connect Supabase / Vercel in claude.ai to see live data".
