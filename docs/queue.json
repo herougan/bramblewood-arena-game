@@ -798,6 +798,20 @@
    "updated": "2026-12-16T22:53:23",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "PAGEDES2",
+   "kind": "design",
+   "branch": "none",
+   "worktree": "/home/claude/canvas-out2",
+   "agent": "aca4d6551b98730ac",
+   "brief": "/home/claude/briefs/pagedes2.md",
+   "log": "/home/claude/canvas-out2/summary.md",
+   "status": "running",
+   "started": "2026-12-16T23:00:24",
+   "updated": "2026-12-16T23:00:24",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
