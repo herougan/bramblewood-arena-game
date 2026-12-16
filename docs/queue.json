@@ -317,10 +317,10 @@
    "agent": "acc200123d60df73e",
    "brief": "/home/claude/briefs/freecard1.md",
    "log": "/home/claude/wt-free/docs/design/freecard1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T07:48:56",
-   "updated": "2026-12-16T08:25:09",
-   "last_log_line": "- 08:40 tests: smoke 2 passed, 5 cached; decisions-2026-10-18 1 passed. Pushed freecard1 1fcbd846c. Reported. DONE.",
+   "updated": "2026-12-16T08:28:16",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
