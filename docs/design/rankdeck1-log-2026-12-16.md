@@ -7,3 +7,4 @@
 - step 3 done: tests/rankdeck1-2026-12-16.js 60/60 (red on base), in run-all.sh
 - step 4 done: CHANGELOG entry
 - step 5a: rankdeck1|secrev2|pvp1|pvp2|async-raid|i18n|game-texts: 8 passed, 1 failed (pvp1: chipmunk-skirmisher not in-play, same 35/36 on base)
+- step 5 done: coop|dungeon 6/6; smoke 3 passed 4 cached; audit1|card-pool|decisions|ghost-unique|guild-skills|pg|trench 6 passed 1 failed (audit1 app bundle size: base build already 8,148,414 > 8,147,566 budget; +1 KB here). Full unit tier not run (no engine change). DONE.
