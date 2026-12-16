@@ -1,6 +1,6 @@
-## 2026-12-17 Package GUARDZ2 - Guardian plates under the neighbours in the reserve row too
-- **Players:** in the scaled reserve row (raids, the 4th card on) a Guardian's plates now also paint under the cards beside it; the scale look, leader ring and mark and the lunge are unchanged.
-- **Code:** one CSS block in arena_template.html (a resting Guardian or leader there scales its parts with the `scale` property instead of the card's transform, so the card is no stacking context); `tests/guardz1-2026-12-16.js` adds a reserve-row case at 390 / 1366, light and dark; picture `docs/screens/guardz1/guardz2-reserve-390.webp`.
+## 2026-12-17 Package GUARDZ2 - Guardian plates under the neighbours in a raid's reserve rows too
+- **Players:** in a raid's middle and back rows (the scaled reserve rows) a Guardian's plates now also paint under the cards beside it; the scale look, dim, leader ring and mark, flying shadow, tipsy sway and the lunge are unchanged.
+- **Code:** one CSS block in arena_template.html: a resting Guardian or leader in a reserve row keeps no transform (its parts scale by `--rs`) and the old per-card dim filter moved to the row, since both made each card a stacking context; `tests/guardz1-2026-12-16.js` adds a raid-style reserve-row case (raid-rows, is-reserve, filter none) at 390 / 1366, light and dark, which fails on the old CSS; pictures `docs/screens/guardz1/guardz2-reserve-390.webp`, `guardz2-raid-390.webp`.
 ## 2026-12-17 Package DECIDE1 - the 18 waiting decisions processed under the owner's 12-16 23:51 rule
 - **Nothing player-visible.** 14 decided by Claude (DONE, reason in each answer, reversible): SKALIGN1-1 c, SKALIGN1-2 b, PUZZLE1-1..4 a, CPULUMBER1-2 a, ROGUE2-1 a, ROGUE2-2 a, ROGUE2-3 b, IMPROVE1-2 b, BALROAD5-3 a, BUGSWEEP1-1 a, SAVEFAST1-3 a.
 - **Still his (YET, one line each on why):** PERFTEL1-1 (schema), SECREV2-1 and SECREV3-1 (security SQL, account settings), PIXELLAB-1 (a purchase).
