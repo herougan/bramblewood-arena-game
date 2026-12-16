@@ -20637,12 +20637,12 @@ function livePushProgress(force){
       : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
       .then(({data: res, error})=>{
         if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
-        const stamp = d ? res : (Array.isArray(res) && res[0] ? res[0].updated_at : null);
+        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null); // an odd answer: the full path
         if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
         sf1ProgressMark(null); // moved elsewhere (or kept by the guard)
         if(stamp) forget(); else return full();
       }, forget); };
-  send(!sf1PatchMissing && !!base);
+  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
 }
 // 2026-11-12 (package NET1): the blob is up to ~40 KB and went up on any change every 20 s (browsing the Codex changes the seen list); now at most
 // once a minute from the tick, and at once when the tab is hidden or closed, so nothing waits on a device that is put away

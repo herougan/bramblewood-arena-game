@@ -221,6 +221,14 @@ const BIG = {bramblewood_conquest_progress_v1: cq(6), bramblewood_arena_seen: JS
   ok(ops(w) === 'rpc:progress_patch_v2 update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":5}' && w.$.patchMissing(), '3k. no progress_patch_v2 yet: the whole blob goes as one conditional write (' + ops(w) + ')');
   w.log.length = 0; ls.setItem('bramblewood_quests_v1', '{"q":6}'); w.$.livePushProgress(false); await sleep(40);
   ok(ops(w) === 'update(cond)' && srv.row.data.bramblewood_quests_v1 === '{"q":6}', '3k. the next push goes straight to the conditional write (' + ops(w) + ')');
+  // m. an odd answer from the server (a test double's [] for any rpc, a client without update()): the save still goes, by the full path
+  { const ls2 = fakeStorage(), srv2 = {row: {data: clone(BIG), updated_at: '2026-12-10T01:02:03.456789+00:00'}}; const w4 = world({ls: ls2, srv: srv2}); await w4.$.livePullProgress();
+    const rpc0 = w4.ctx.sbClient.rpc; w4.ctx.sbClient.rpc = async (...a)=>{ await rpc0(...a).catch(()=>{}); return {data: [], error: null}; };
+    w4.log.length = 0; ls2.setItem('bramblewood_quests_v1', '{"q":7}'); w4.$.livePushProgress(false); await sleep(60);
+    ok(/select\(merge-keys\) upsert/.test(ops(w4)) && srv2.row.data.bramblewood_quests_v1 === '{"q":7}', '3m. an odd rpc answer: the save still lands by the full path (' + ops(w4) + ')');
+    const from0 = w4.ctx.sbClient.from; w4.ctx.sbClient.from = t=>{ const q0 = from0(t); delete q0.update; return q0; }; w4.ctx.LiveData.progressCloudBlob = null;
+    w4.log.length = 0; ls2.setItem('bramblewood_quests_v1', '{"q":8}'); w4.$.livePushProgress(false); await sleep(60);
+    ok(/select\(merge-keys\) upsert/.test(ops(w4)) && srv2.row.data.bramblewood_quests_v1 === '{"q":8}', '3m. a client without update(): the save still lands by the full path (' + ops(w4) + ')'); }
   // l. a brand-new account (no cloud row): no mark, the plain upsert as before, then marked
   const w3 = world({local: {bramblewood_quests_v1: '{"q":1}'}}); await w3.$.livePullProgress(); await sleep(40);
   ok(/select\(data, updated_at\).*upsert/.test(ops(w3)) && w3.srv.row && w3.$.mark('u1'), '3l. a new account: the blob goes up with the plain upsert and is then marked (' + ops(w3) + ')');
