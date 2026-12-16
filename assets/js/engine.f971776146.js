@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=af9c850c1d", "es": "assets/lang/es.js?v=2d93d7d05e", "fr": "assets/lang/fr.js?v=a09dedec26", "id": "assets/lang/id.js?v=8a28313612", "it": "assets/lang/it.js?v=af88ae8fd1", "ja": "assets/lang/ja.js?v=19d3fbe56d", "ko": "assets/lang/ko.js?v=7d1f7b10b7", "pt": "assets/lang/pt.js?v=efa0c02e4a", "ta": "assets/lang/ta.js?v=9489a06fa3", "tl": "assets/lang/tl.js?v=53a441d615", "zh-Hans": "assets/lang/zh-Hans.js?v=8718a98f06", "zh-Hant": "assets/lang/zh-Hant.js?v=4e68e4cd9c"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3521989ec7", "es": "assets/lang/es.js?v=c018daed3b", "fr": "assets/lang/fr.js?v=7d20b0c0d3", "id": "assets/lang/id.js?v=7a4aef4d5c", "it": "assets/lang/it.js?v=3a99a00161", "ja": "assets/lang/ja.js?v=4816617ff8", "ko": "assets/lang/ko.js?v=4d275c7501", "pt": "assets/lang/pt.js?v=e6682c9ce3", "ta": "assets/lang/ta.js?v=e0ab8e927a", "tl": "assets/lang/tl.js?v=2d4a1ecbf6", "zh-Hans": "assets/lang/zh-Hans.js?v=59bfbd0143", "zh-Hant": "assets/lang/zh-Hant.js?v=417db1902c"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28820,7 +28820,6 @@ const TEXT =  {
   "toast.you-re-now-friends": "👥 You’re now friends!",
   "toast.already-friends": "Already friends.",
   "toast.friend-request-sent": "Friend request sent.",
-  "dialog.type-remove-to-unfriend-or-block": "{v1} — type REMOVE to unfriend, or BLOCK to block.",
   "dialog.remove-from-your-friends": "Remove {v1} from your friends?",
   "dialog.block-they-won-t-be-able": "Block {v1}? They won’t be able to add or invite you.",
   "toast.invite-sent-to": "Invite sent to {v1}.",
