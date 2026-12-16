@@ -48,7 +48,7 @@ const lineOf = start=>{ const i = src.indexOf(start); if(i < 0) return ''; retur
   const other = mk(); F.setM(other); F.saveResumeSnapshot(); const keep = store['bramblewood_resume_match_v1'];
   const m4 = mk(); F.noteMatchResultDecided(m4); ok(store['bramblewood_resume_match_v1'] === keep, '#9 another match\'s resume save is left alone');
   ok(!F.matchRewardSettled({resultDecided:true}) && F.matchResultPending({resultDecided:true}), '#9 decided, rewards not recorded: pending');
-  ok(F.matchRewardSettled({resultDecided:true, rewardRecorded:true}) && !F.matchRewardSettled({resultDecided:true, rewardRecorded:true, fightReward:{settled:false}}), '#9 recorded = the local rewards in and the server share settled');
+  ok(F.matchRewardSettled({resultDecided:true, rewardRecorded:true}) && F.matchRewardSettled({resultDecided:true, rewardRecorded:true, fightReward:{settled:false}}) && !F.matchRewardSettled({resultDecided:true, rewardRecorded:false}), '#9 recorded = the local rewards in (SAVEFAST1 2026-12-16: the server share settles in the background)');
   for(let i = 0; i < 70; i++) F.noteMatchResultDecided(mk()); ok(JSON.parse(store['bramblewood_resolved_matches_v1']).length === 60, '#9 the ledger keeps the last 60'); }
 // ---- #9 the wiring (static)
 { const rr = fnSrc('resolveRoundCore'), ov = rr.indexOf('noteMatchResultDecided(m)'), sign = rr.indexOf('await showEndSign(m)');
