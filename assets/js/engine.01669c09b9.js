@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=f11410898b", "es": "assets/lang/es.js?v=b0ed301572", "fr": "assets/lang/fr.js?v=8002f9f150", "id": "assets/lang/id.js?v=5ed8cf6337", "it": "assets/lang/it.js?v=bd17ba0d9e", "ja": "assets/lang/ja.js?v=1cd2684a16", "ko": "assets/lang/ko.js?v=1ec1022b1b", "pt": "assets/lang/pt.js?v=63f6651b20", "ta": "assets/lang/ta.js?v=1319c1caf5", "tl": "assets/lang/tl.js?v=6999b2ebad", "zh-Hans": "assets/lang/zh-Hans.js?v=470edcb92c", "zh-Hant": "assets/lang/zh-Hant.js?v=83b4e3f893"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=35ca57028d", "es": "assets/lang/es.js?v=e28057ff13", "fr": "assets/lang/fr.js?v=a57476678d", "id": "assets/lang/id.js?v=9ab5a68880", "it": "assets/lang/it.js?v=9a5a3b24f4", "ja": "assets/lang/ja.js?v=e2daacf350", "ko": "assets/lang/ko.js?v=1fc0ecfc3c", "pt": "assets/lang/pt.js?v=11ac219f5f", "ta": "assets/lang/ta.js?v=aa174a7394", "tl": "assets/lang/tl.js?v=b6892d8f77", "zh-Hans": "assets/lang/zh-Hans.js?v=af15056953", "zh-Hant": "assets/lang/zh-Hant.js?v=fc3f40419b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32302,7 +32302,9 @@ const TEXT =  {
   "ui.ex-u-act1": "Act 1 cleared",
   "ui.ex-u-act2": "Act 2 cleared",
   "ui.ex-u-clear": "Full clear",
-  "ui.ex-weekpick": "This week's pick: keep one card"
+  "ui.ex-weekpick": "This week's pick: keep one card",
+  "toast.secrev3-disputed": "Your opponent claimed a result before the match ended: no rating change.",
+  "ui.secrev3-expired": "Expired"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

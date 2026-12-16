@@ -5740,6 +5740,8 @@
  "Bought {name}": "已購買 {name}",
  "{n} Laurels in the Arena shelf": "競技場貨架:{n} 桂冠",
  "{n} Laurels on the Arena shelf": "競技場貨架:{n} 桂冠",
+ "Your opponent claimed a result before the match ended: no rating change.": "你的對手在對局結束前回報了結果：分數不變。",
+ "Expired": "已過期",
  "Act {n}/3": "第{n}/3幕",
  "Tap again to confirm": "再點一次確認",
  "{n} cards, {relics} relics. Open the army.": "{n}張卡,{relics}件遺物。打開軍隊。",

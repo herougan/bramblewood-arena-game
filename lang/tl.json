@@ -5740,6 +5740,8 @@
  "Bought {name}": "Nabili: {name}",
  "{n} Laurels in the Arena shelf": "{n} Laurel sa istante ng Arena",
  "{n} Laurels on the Arena shelf": "{n} Laurel sa istante ng Arena",
+ "Your opponent claimed a result before the match ended: no rating change.": "Nag-ulat ng resulta ang kalaban mo bago natapos ang laban: walang pagbabago sa rating.",
+ "Expired": "Nag-expire",
  "Act {n}/3": "Yugto {n}/3",
  "Tap again to confirm": "I-tap ulit para kumpirmahin",
  "{n} cards, {relics} relics. Open the army.": "{n} baraha, {relics} relic. Buksan ang hukbo.",

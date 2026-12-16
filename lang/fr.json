@@ -5740,6 +5740,8 @@
  "Bought {name}": "{name} acheté",
  "{n} Laurels in the Arena shelf": "{n} Lauriers à l'étagère de l'Arène",
  "{n} Laurels on the Arena shelf": "{n} Lauriers sur l'étagère de l'Arène",
+ "Your opponent claimed a result before the match ended: no rating change.": "Votre adversaire a annoncé un résultat avant la fin de la partie : cote inchangée.",
+ "Expired": "Expiré",
  "Act {n}/3": "Acte {n}/3",
  "Tap again to confirm": "Touchez encore pour confirmer",
  "{n} cards, {relics} relics. Open the army.": "{n} cartes, {relics} reliques. Ouvrir l'armée.",

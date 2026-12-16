@@ -5739,6 +5739,8 @@
  "Bought {name}": "{name} gekauft",
  "{n} Laurels in the Arena shelf": "{n} Lorbeeren im Arena-Regal",
  "{n} Laurels on the Arena shelf": "{n} Lorbeeren im Arena-Regal",
+ "Your opponent claimed a result before the match ended: no rating change.": "Dein Gegner hat vor dem Ende des Matches ein Ergebnis gemeldet: Wertung unverändert.",
+ "Expired": "Abgelaufen",
  "Act {n}/3": "Akt {n}/3",
  "Tap again to confirm": "Nochmal tippen zum Bestätigen",
  "{n} cards, {relics} relics. Open the army.": "{n} Karten, {relics} Relikte. Armee öffnen.",

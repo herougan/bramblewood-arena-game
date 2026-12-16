@@ -4586,7 +4586,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-u-act1": "Act 1 cleared",
   "ui.ex-u-act2": "Act 2 cleared",
   "ui.ex-u-clear": "Full clear",
-  "ui.ex-weekpick": "This week's pick: keep one card"
+  "ui.ex-weekpick": "This week's pick: keep one card",
+  "toast.secrev3-disputed": "Your opponent claimed a result before the match ended: no rating change.",
+  "ui.secrev3-expired": "Expired"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

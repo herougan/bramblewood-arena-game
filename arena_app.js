@@ -15557,6 +15557,10 @@ var cloudShardsColumn = null; // 2026-10-19 (package RC): null not known yet; fa
 var cloudBlossomsColumn = null; // 2026-10-30 (ECON1): null not known yet; false: no player_currencies.blossoms column (not applied yet)
 function cloudBlossomsColumnMissing(error){ return !!error && /blossoms/i.test(error.message || ''); }
 function cloudShardsColumnMissing(error){ return !!error && (/raid_shards/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
+// SECREV3 (2026-12-16): a shard write the server refuses (guard_raid_shards: a write's cap; with secrev3 SQL also the hourly budget, P0001
+// "hourly gain_raid_shards limit reached") holds the shards back 10 minutes while the rest of the row saves; a missing column still turns them off
+var cloudShardsHoldUntil = 0;
+function cloudShardsRefused(error){ return !!error && error.code !== 'PGRST204' && error.code !== '42703' && /raid_shards/i.test(error.message || '') && !/could not find|column/i.test(error.message || ''); }
 function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return; // UI12 (GG2): never before this account's cloud save has been read
   if(cloudCurPushQueued) return cloudCurPushQueued;
@@ -15565,10 +15569,12 @@ function cloudPushCurrencies(){
     // 2026-10-19 (package RC): + the raid trophy shards, in the proposed raid_shards column; a server without it says so once, and the
     // row goes again without it (and without it from then on, this session), as the card copies' column does
     if(cloudShardsColumn !== false) row.raid_shards = raidShardsClean(myCurrencies.raidShards);
+    if(Date.now() < cloudShardsHoldUntil) delete row.raid_shards; // SECREV3 (2026-12-16): not while held back after a refusal
     if(cloudBlossomsColumn !== false) row.blossoms = Math.max(0, Math.floor(myCurrencies.blossoms || 0)); // 2026-10-30 (ECON1): the proposed blossoms column
     // 2026-10-30 (ECON1): a missing proposed column (raid_shards or blossoms) is dropped from the row, once, and the row goes again
     const retry = (error, n)=>{ let again = false;
       if(row.blossoms != null && cloudBlossomsColumnMissing(error)){ cloudBlossomsColumn = false; delete row.blossoms; again = true; }
+      else if(row.raid_shards && cloudShardsRefused(error)){ cloudShardsHoldUntil = Date.now() + 600000; delete row.raid_shards; again = true; } // SECREV3
       else if(row.raid_shards && cloudShardsColumnMissing(error)){ cloudShardsColumn = false; delete row.raid_shards; again = true; }
       if(!again || n > 2) return; return sbClient.from('player_currencies').upsert(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
     return sbClient.from('player_currencies').upsert(row).then(r=>{ const error = r && r.error;
@@ -20187,7 +20193,10 @@ function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCa
 function liveRefuse(cfg, errs){
   console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
   standardMatchActive = false; _stdDefsCache = null;
-  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(()=>{}, ()=>{});
+  // SECREV3 (2026-12-16): ranked goes back into the queue, once in 2 minutes (a refused rival matched again cannot loop it), and only once the
+  // abandon has landed: find_ranked_match hands back your own match while it is still active
+  const requeue = !cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000; if(requeue) liveRefuse.requeuedAt = Date.now();
+  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(r=>{ if(requeue && r && !r.error) findLiveRankedMatch(); }, ()=>{});
     const ch = sbClient.channel('live-match-'+cfg.matchId, {config:{broadcast:{self:false}}}), bye = ()=>{ try{ ch.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} };
     ch.on('broadcast', {event:'look'}, bye); // a side that joins later says hello with its look: tell it too
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
@@ -20233,6 +20242,7 @@ function startLiveRankedMatch(cfg){
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
   liveMatchSub = liveMatchChannel(cfg.matchId);
+  if(!cfg.friendly) liveDisputeWatch(matchState); // SECREV3 (2026-12-16): a result reported while this board still runs is disputed
   renderPlay();
   if(cfg.role==='host') broadcastLiveState(); // gives the peer its first real snapshot (opening hands, etc.)
 }
@@ -20328,7 +20338,8 @@ function leaveLiveMatch(){
   const m = matchState;
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
-    if(sbClient && m.liveMatchId) sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId}).then(()=>{}, ()=>{});
+    // SECREV3 (2026-12-16): leaving after the other side reported a result this board never reached disputes it (abandoning gave them the win)
+    if(sbClient && m.liveMatchId) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
   }
   cleanupLiveMatch();
 }
@@ -20375,6 +20386,41 @@ function liveTakeRating(m, r){
 }
 function liveResultRefresh(m){ try{ const el = matchState === m && document.querySelector('.winloss-card .live-result'); if(el) el.outerHTML = liveResultHTML(m); }catch(e){} }
 // SECDB1C_LIVE:END
+// SECREV3_DISPUTE:BEGIN (tests/secrev3-2026-12-16.js evaluates this block)
+// 2026-12-16 (package SECREV3, review M3): a ranked result the other side reports while this board still runs is disputed: the match
+// settles 'disputed' (no result, no rating change). A host could report a win and never end the peer's board; its lone report won after
+// 120 s. The row is read every 25 s while the tab shows (live_matches is not in the realtime publication); once the other's report is there,
+// the peer asks the host to send its state again and waits 15 s (an honest last state may be on its way), then disputes. The honest path
+// (the board ends, both report the same winner) is unchanged. Server: dispute_live_match (secrev3 SQL); before it, a draw report, which the
+// live report_live_match_result_v2 settles 'disputed' against the other's winner.
+const LIVE_DISPUTE_POLL_MS = 25000, LIVE_DISPUTE_GRACE_MS = 15000;
+function liveDisputeWatch(m){ setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS); }
+async function liveDisputeCheck(m){
+  if(matchState !== m || m.over || m.liveReported || m.liveDisputeAt || !sbClient) return; // the watch ends with the match, its report or a dispute
+  if(!document.hidden) try{
+    const { data, error } = await sbClient.from('live_matches').select('status, reports').eq('id', m.liveMatchId).maybeSingle();
+    if(!error && data && data.status !== 'active') return; // settled or abandoned: nothing left to watch
+    if(!error && data && data.reports && data.reports[m.liveOpponentId] && matchState === m && !m.over && !m.liveReported){
+      m.liveDisputeAt = Date.now();
+      if(m.liveRole === 'peer') sendLiveIntent({type: 'sync', fromSeat: m.liveMySeat}); // the host answers any intent with its state
+      setTimeout(()=> liveDispute(m), LIVE_DISPUTE_GRACE_MS); return; }
+  }catch(e){}
+  setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS);
+}
+function liveDisputeSend(m){
+  m.liveReported = true; liveReportCancel();
+  return sbClient.rpc('dispute_live_match', {p_match_id: m.liveMatchId}).then(r=> r.error && rpcMissing(r.error)
+    ? sbClient.rpc('report_live_match_result_v2', {p_match_id: m.liveMatchId, p_winner_id: null}) : r)
+    .then(r=> r && !r.error ? r.data : null, ()=> null);
+}
+async function liveDispute(m){
+  if(matchState !== m || m.over || m.liveReported) return; // the last state came in time: the normal report went
+  const d = await liveDisputeSend(m);
+  if(matchState !== m) return;
+  showToast(d && d.status === 'done' && !d.winner_id ? TX('toast.secrev3-disputed') : TX('dialog.your-opponent-left-the-match'), 'warn');
+  cleanupLiveMatch(); matchState = null; renderPlay();
+}
+// SECREV3_DISPUTE:END
 
 // ---- Async Arena runs vs ghost decks (2026-10-03) — see bramblewood-ghosts.js for the model:
 // a run is up to 7 wins (ends at 3 losses); at each win stage you fight a ghost of a deck that
@@ -69647,6 +69693,7 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
+    if(isSignedIn()) await marketClaimProceeds(); // SECREV3 (2026-12-16): first, so a listing it ends (expired, secrev3 SQL) shows so below
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
@@ -69656,7 +69703,7 @@ async function marketLoad(){
       // 2026-10-18 (R3-WP3): a failed read of your own listings showed "You haven't listed anything yet"; now an error + Retry
       const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
       Market.mine = mine || []; Market.mineError = !!mineErr;
-      await marketClaimProceeds();
+      marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }
   Market.loading = false;
@@ -69684,6 +69731,49 @@ function marketErrText(err){
   if(/sign in required|not authenticated/i.test(raw)) return 'Sign in to use the Flea Market.';
   return socialErrText(err);
 }
+// SECREV3_MARKET:BEGIN (tests/secrev3-2026-12-16.js evaluates this block)
+// 2026-12-16 (package SECREV3): the server keeps the listed copy (supabase/proposed/secrev3-2026-12-16.sql: create_listing_v3 takes it out of
+// the saved collection by uid; a cancel, a 14-day expiry or a sale puts it in the seller's or buyer's list under a new uid, in the answer's
+// escrow). Before that SQL there is no create_listing_v3 and no escrow: everything goes as before (v2, the copy only leaves this browser).
+let marketEscrowOff = false;
+function marketCreateListing(args, uid){
+  if(marketEscrowOff) return rpcV2('create_listing', args);
+  return sbClient.rpc('create_listing_v3', Object.assign({p_copy: uid || null}, args)).then(r=>{
+    if(r.error && rpcMissing(r.error)){ marketEscrowOff = true; return rpcV2('create_listing', args); } return r; });
+}
+function marketEscrowOf(row){ const e = row && row.escrow; return e && typeof e === 'object' && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) ? e : null; }
+// A copy the server put in this account: its uid, level and looks as saved (cloudApplyCopyLevels' take / looks), so the next sync matches it
+function marketCopyFrom(id, e, c){
+  c = c || {foil: false}; const b = copyBaseLevelOf(id), L = Math.max(0, Math.min(LIMIT_BREAK_LEVEL, e.l == null ? b : e.l | 0)), i = Math.min(L, Math.max(0, e.i | 0));
+  copyRekey(id, c, e.u); c.level = L; if(L < b) c.hatch = 1; else delete c.hatch; if(i > 0) c.free = i; else delete c.free;
+  if(e.f){ c.foil = true; if(typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f)) c.finish = e.f; } if(e.s) c.shiny = true;
+  return c;
+}
+// The copy the server put in this account joins once: the copy just granted here (index n0 on) becomes it, else it is added. A card held
+// until pitching opens (unlockCardForPlayer only noted it) loses its held entry, or it would come a second time; a sync that brought it first wins.
+function marketTakeCopy(id, esc, n0, h0){
+  const a = myCardCopies[id] || (myCardCopies[id] = []), fresh = a.slice(n0);
+  if(h0 != null){ const held = loadPitchHeld(); if(held.length > h0){ held.splice(h0); try{ localStorage.setItem(PITCH_HELD_KEY, JSON.stringify(held)); }catch(e){} } }
+  if(a.some(c=> c && c.uid === esc.u)) fresh.forEach(c=> a.splice(a.indexOf(c), 1));
+  else if(fresh.length) marketCopyFrom(id, esc, fresh[0]);
+  else a.push(marketCopyFrom(id, esc));
+  if(!myUnlockedCardIds.has(id)){ myUnlockedCardIds.add(id); saveUnlockedCardIds(); }
+  saveCardCopies();
+}
+// A bought card: granted as before; the sale's copy (the answer's escrow) when the server has one
+function marketGrantBought(l, data){
+  const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length, h0 = loadPitchHeld().length;
+  unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
+  if(esc) return marketTakeCopy(l.card_id, esc, n0, h0);
+  const c = myCardCopies[l.card_id]; if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); }
+}
+// An expired listing's copy is back in the saved list under a uid no device has seen: one merge read per listing and page adds it once
+const marketBackSeen = new Set();
+function marketCopiesBack(rows){
+  const ids = (rows || []).filter(l=> l && l.status === 'expired' && marketEscrowOf(l) && !marketBackSeen.has(l.id)).map(l=>{ marketBackSeen.add(l.id); return l.card_id; });
+  if(ids.length) try{ sync2ReadBeforeSpend(Array.from(new Set(ids))); }catch(e){}
+}
+// SECREV3_MARKET:END
 async function marketClaimProceeds(){
   try{
     // After the migration the server credits the seller inside this same call; the browser adds the same amount, so the two
@@ -69737,7 +69827,7 @@ function marketMineHTML(){
   if(Market.error || Market.mineError) return netErrorHTML(Market.error || TX('net.market-mine-failed'), 'marketMine', marketRetry);
   const mine = Market.mine||[];
   if(!mine.length) return '<p class="fr-empty">You haven’t listed anything yet.</p>';
-  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled'};
+  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled', expired: TX('ui.secrev3-expired') /* SECREV3 (2026-12-16): 14 days unsold, the card is back */};
   return mine.map(l=>{ const d = Registry.card(l.card_id) || {name:l.card_id, icon:'❔'};
     return `<div class="fr-row"><div class="fr-avatar">${cardIcoHTML(d)}</div><div class="fr-main"><div class="fr-name">${escapeHtml(d.name)}${l.foil?' ✨':''}</div><div class="fr-sub">${label[l.status]||l.status} · ${priceHTML(l.price, l.currency)}${l.status==='sold'?' · '+relTime(l.sold_at):''}</div></div>
       <div class="fr-actions">${l.status==='active'?`<button type="button" class="btn small" data-mk-cancel="${l.id}">Cancel</button>`:''}</div></div>`; }).join('');
@@ -69781,12 +69871,11 @@ function renderMarketInto(body){
       try{
         // buy_listing_v2 takes the price on the server; the browser takes the same price here, so both balances agree.
         // "Not enough Leaves" from the server usually means this browser's last save hasn't landed yet: save, then try once more.
-        let { error } = await rpcV2('buy_listing', {p_id: l.id});
-        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ error } = await rpcV2('buy_listing', {p_id: l.id})); }
+        let { data, error } = await rpcV2('buy_listing', {p_id: l.id});
+        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
-        unlockCardForPlayer(l.card_id, 'market');
-        if(l.foil){ const c = myCardCopies[l.card_id]; if(c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
+        marketGrantBought(l, data); // SECREV3 (2026-12-16): with the secrev3 SQL the sale's copy, else a granted copy as before
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
       }catch(err){ t.disabled = false; showToast(marketErrText(err), 'error'); await marketLoad(); renderMarketInto(body); }
@@ -69797,7 +69886,8 @@ function renderMarketInto(body){
       try{
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
-        myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies();
+        const esc = marketEscrowOf(data); // SECREV3 (2026-12-16): with the secrev3 SQL the server put the copy back (a new uid): that same copy here
+        if(esc) marketTakeCopy(data.card_id, esc, myCardCopies[data.card_id].length); else { myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies(); }
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }
@@ -69818,10 +69908,11 @@ function renderMarketInto(body){
     try{
       // create_listing_v2 checks the card is in the saved collection (player_card_unlocks). If this browser's unlocks haven't
       // been saved yet, save them and try once more. Listing still takes the copy out of the collection here (cancel gives
-      // it back), as before; the server only checks ownership.
+      // it back), as before; the server only checks ownership. SECREV3 (2026-12-16): create_listing_v3 (secrev3 SQL) takes this copy
+      // (uid) out of the saved collection too, and says 'you do not own this card' while the saved list lacks it.
       const args = {p_card: id, p_foil: foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
-      let { error } = await rpcV2('create_listing', args);
-      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id); /* NET1: the server lacks it, so this row goes up again */ await cloudPushCardLevels(); ({ error } = await rpcV2('create_listing', args)); }
+      let { error } = await marketCreateListing(args, uid);
+      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id); /* NET1: the server lacks it, so this row goes up again */ await cloudPushCardLevels(); ({ error } = await marketCreateListing(args, uid)); }
       if(error) throw error;
       myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> uid ? !c || c.uid !== uid : i !== idx); saveCardCopies();
       showToast(TX('toast.listed-for', {v1: Registry.card(id).name, sellPrice: Market.sellPrice}), 'ok');
