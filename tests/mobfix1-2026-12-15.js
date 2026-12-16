@@ -22,7 +22,10 @@ const fnSrc = name=>{ const i = A.search(new RegExp('\\n(async )?function ' + na
   for(let k = j; k < A.length; k++){ if(A[k] === '{') d++; else if(A[k] === '}'){ d--; if(!d) return A.slice(i, k + 1); } } return ''; };
 
 // ---- 1. files
-ok(/snap\.defsOverlay = \{\};/.test(fnSrc('saveResumeSnapshot')) && /resumeDerivedDefs\(snap\);[^\n]*\n\s*const engine = makeSimEngine/.test(fnSrc('resumeAbandonedMatchNow')), '1. the resume save keeps the derived cards; Continue puts them back before the engine');
+// 2026-12-16 (TESTFIX1216D): ROGUE4's review (01849bdbd) put the run's round-rng line between the two, so "the next line" no longer held; the rule
+// stays: the derived cards come back before the engine is built, and nothing between them builds it or reads or resets the card list
+{ const f = fnSrc('resumeAbandonedMatchNow'), i = f.indexOf('resumeDerivedDefs(snap);'), j = f.indexOf('const engine = makeSimEngine(getCardDefs()');
+  ok(/snap\.defsOverlay = \{\};/.test(fnSrc('saveResumeSnapshot')) && i >= 0 && j > i && !/getCardDefs|invalidateCardDefs|makeSimEngine|matchDefsOverlay/.test(f.slice(i + 24, j)), '1. the resume save keeps the derived cards; Continue puts them back before the engine'); }
 { const f = fnSrc('resumeDerivedDefs'); ok(/@lv\(\\d\+\)/.test(f) && /copyDefAt\(/.test(f) && /prepareLeaderGrants\(node\)/.test(f) && /levelledEnemyDeck\(/.test(f), '1. an old save rebuilds @lv, ~cp and ~grant cards from their ids'); }
 ok(/fightRecoverRound\(m, r0\);/.test(fnSrc('resolveRound')) && /m\._rrGen = \(m\._rrGen \|\| 0\) \+ 1;/.test(fnSrc('fightRecoverRound')), '1. resolveRound\'s recovery is fightRecoverRound, which ends the stuck replay (its ticket)');
 ok((fnSrc('resolveRoundCore').match(/if\(m\._rrGen !== gen\) return;/g) || []).length === 4, '1. the replay checks its ticket at each step, each wait tick, before the turn is set up and after the upkeep');

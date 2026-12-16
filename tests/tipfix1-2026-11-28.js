@@ -41,7 +41,10 @@ async function browser(){
     // the game's own hover window (#cardPop): a hand card and a board card with Tide 4, Thorns 2, Snipe 3 read "Tide 4 — ", "Thorns 2 — ", "Snipe 3 — " (390 and 1366 wide)
     for(const w of [390, 1366]){
       const p2 = await b.newPage({viewport:{width:w, height:w === 390 ? 844 : 900}}); p2.on('pageerror', e=> errs.push(String(e)));
-      await p2.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));");
+      // 2026-12-16 (TESTFIX1216D): this scene meets Tide, Thorns and Snipe too (coachSeen), as the first page does (TESTDEBT2, CODEXDISC1's (?) rule). It counted on
+      // the dealt card: the Thorns / Snipe written onto hand[0] count as met only when that card is in the Codex, and Mosswing is dealt as a derived copy
+      // (mosswing-laborer@p1: base Level 0, the ladder deck's Level 1) that is not, so its popup read "? Not unlocked yet" (GitHub run 49779950460, 2 of 20 cards)
+      await p2.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','skill-tide','skill-thorns','skill-snipe']));");
       await p2.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil:'domcontentloaded', timeout:90000});
       await p2.waitForFunction("typeof switchTab === 'function'", null, {timeout:90000}); await p2.waitForTimeout(1200);
       await p2.evaluate("switchTab('play'); startConquestMatch('m1','0-2',{skipEnergyCost:true,noAmbush:true,refSet:'ladder-1'})"); await p2.waitForTimeout(3500);
