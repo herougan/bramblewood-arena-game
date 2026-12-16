@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b03e6160451a', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
+const BUILD_ID = 'f56bf61f9391', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17880,7 +17880,7 @@ const CONQUEST_MAPS = [
   { id:"msf", unlockAfter:"mdd", mapField:{phase:"night", misty:true, tangledRoots:true}, name:"The Cenote"  , icon:"🌳", blurb:"A flooded sinkhole in the jungle where the sun falls in one beam — and eggs hatch in the dark water.", sequential:true,
     nodes: [
       { key:"29-1", kind:"skirmish", name:"Aerial Roots", icon:"🌿", leaders:["aye-aye-prowler"], showcase:"aye-aye-prowler", deck:{"aye-aye-prowler":4,"bullet-ant-sentry":4,"fruit-bat":4,"slow-loris":4}  , requires:[]   },
-      { key:"29-2", kind:"skirmish", name:"The Wasp Gallery", icon:"🐝", leaders:["paper-wasp"], showcase:"paper-wasp", deck:{"bullet-ant-sentry":4,"hooded-pitohui":4,"mayfly-dancer":4,"paper-wasp":4}  , requires:["29-1"]   },
+      { key:"29-2", kind:"skirmish", name:"The Wasp Gallery", icon:"🐝", leaders:["paper-wasp"], showcase:"paper-wasp", deck:{"paper-wasp":4,"slow-loris":4,"hooded-pitohui":4,"mayfly-dancer":2,"bullet-ant-sentry":2}    , requires:["29-1"]   },
       { key:"29-3", kind:"skirmish", name:"Hollow Trunk", icon:"🕳️", leaders:["chained-binturong"], showcase:"chained-binturong", deck:{"chained-binturong":4,"slow-loris":4,"aye-aye-prowler":4,"strangler-fig-sapling":3,"mayfly-dancer":3}, requires:["29-2"]   },
       { key:"29-4", kind:"elite", name:"The Sinkhole Edge", icon:"🍈", leaders:["gloom-gibbon"], showcase:"gloom-gibbon", deck:{"gloom-gibbon":3,"fruit-bat":4,"kinkajou-lurker":4,"paper-wasp":3,"hooded-pitohui":3}, requires:["29-3"]   },
       { key:"29-5", kind:"skirmish", name:"Moonlit Boughs", icon:"🌙", leaders:["fruit-bat-familiar"], showcase:"fruit-bat-familiar", deck:{"fruit-bat":2,"fruit-bat-familiar":4,"gloom-gibbon":2,"mayfly-dancer":4,"slow-loris":4}  , requires:["29-4"]   },
@@ -17909,7 +17909,7 @@ const CONQUEST_MAPS = [
       { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:36, hqHp:16, deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"horseshoe-crab":1,"orca-vanguard":2,"reef-shark":1}             },
       { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:36, deck:{"cave-centipede":4,"cave-pseudoscorpion":5,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}               },
       { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:54, deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":2,"crown-of-thorns-star":1}           },
-      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:21, deck:{"cave-cricket":4,"cave-pseudoscorpion":4,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":4}               },
+      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:108, deck:{"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}                 },
     ]},
   { id:"mfj", unlockAfter:"mbk", mapField:{field:"frozen"}, name:"The Frozen Fjord", icon:"🏔️", blurb:"Cold water between black cliffs — ice that shatters at a glance and whales under the floes.", sequential:true,
     nodes: [

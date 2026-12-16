@@ -7643,7 +7643,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mjd": 6
+     "mjd": 4
     }
    },
    "source": "pack",
@@ -30502,7 +30502,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 12
+     "msf": 16
     }
    },
    "source": "pack",
@@ -30615,7 +30615,7 @@
      "msf"
     ],
     "fights": {
-     "msf": 13
+     "msf": 11
     }
    },
    "source": "map",
@@ -38065,7 +38065,7 @@
     "home": [],
     "fights": {
      "m4": 1,
-     "mjd": 11,
+     "mjd": 12,
      "mz": 1
     }
    },
@@ -38235,7 +38235,7 @@
     "home": [],
     "fights": {
      "m4": 5,
-     "mjd": 19,
+     "mjd": 20,
      "mz": 3
     }
    },
@@ -48246,7 +48246,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "msf": 8
+     "msf": 6
     }
    },
    "source": "pack",
