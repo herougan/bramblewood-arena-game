@@ -43,7 +43,7 @@ async function browser(){
     ok(r.newTiles.length > 0 && r.newTiles.every(Boolean) && r.newNoRed === 0, 'every NEW! tile is red and every red tile says NEW! (' + r.newTiles.length + ')');
     ok(r.blueCarried === 0, 'a blue tile is never also red, green or grey');
     ok(r.greenNoPill === 0, 'a green tile shows why it is recommended');
-    ok(r.intro >= 1, 'a Suggested pill shows on a tile no card carries (2026-11-24, MAPUI2: the keyword intro is a Suggested pill)');
+    ok(r.intro === 0 /* 2026-12-16 (SKALIGN1): the panel lists the sheet only, no Suggested pill */, 'a Suggested pill shows on a tile no card carries (2026-11-24, MAPUI2: the keyword intro is a Suggested pill)');
     await ctx.close();
   } finally { await b.close(); }
   ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
