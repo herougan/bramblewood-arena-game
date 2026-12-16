@@ -1,3 +1,9 @@
+## 2026-12-17 Package BALROAD10 - a road that holds on any seed (SMART D1 / D2)
+- **Players:** 18 road fights on Maps 0-20 sit nearer the middle of their band: 10 enemy decks swap a card or two (0-4, 7-8, 9-4, 10-1, 10-5, 11-6, 15-3, 15-8, 19-4, 20-7), 8 brambles change their Shield within twice the rule (2-3, 4-5, 9-3, 12-2, 15-5, 3-A-6 up; 20-2, 20-4 down, both too hard). Smugglers' Grotto (side 3) gets the Oystercatcher on its card list and in four decks: 3-A-1, 3-A-2, 3-A-5 were too hard. No card stat, skill or bramble Health changed.
+- **Road (400 games a fight, two fresh seeds 8714182 / 8728983):** main 128 and 126 of 142 in band, 0 beyond 20 (live main before: 129 / 123); side 14 of 15 on both (before 12). Tuned on 7300, accepted on 9100 / 9200 (docs/evaluation-protocol.md section 4); decisions BALROAD10-1, -2.
+- **Maps 0-40 (owner 12-16 22:50):** `road-measure.yml` takes `maxmap` (default 20); `tools/ci/road_summary.js` prints Maps 21-40 on their own lines; measure rows carry `unlock`. Maps 21-40 baseline (fresh seed 8196147): main 14 of 139 in band, 88 beyond 20; Maps 22-23 and 25-37 have no Map reference deck yet. BALROAD11's plan is in the log.
+- **Files:** `arena_app.js` (dated notes on each fight), `canonical/map-pools.json`, `tests/pale-desert-2026-10-19.js` (20-2 / 20-4's dated Shields; store re-measured), `docs/balance/balroad10-*`, `skirmish-pass-balroad10-*`. Log: `docs/design/balroad10-log-2026-12-16.md`.
+
 ## 2026-12-16 Release check 2 - unused text, app budget, repo size
 - **Nothing player-visible.** `ui.ex-again` ("Tap again to confirm") left the text table and the 12 packs: ROGUE5's review replaced the tap-twice with a confirm box. `tools/audit/budget.json` app +33.6 kB (ROGUE5 screens, UISWEEP4, SYNC3, ENERGYSYNC1). `tests/golden/card-matrix.json` is stored gzipped (7.3 MB -> 1.0 MB; `tests/card-matrix.js` reads and writes the .gz), which brings the tracked repo back under its 500 MB cap.
 
