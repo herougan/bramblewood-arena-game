@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '87ee1b2b299a', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '09437f1b31bc', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9778,7 +9778,7 @@ function showToast(message, kind){
   t.className = 'toast' + (kind ? ' toast-'+kind : '');
   t.setAttribute('role', 'status');
   t.textContent = message;
-  while(host.children.length >= 4) host.firstElementChild.remove();
+  while(host.children.length >= (innerWidth <= 560 ? 1 : 4)) host.firstElementChild.remove();
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){}
   requestAnimationFrame(()=> t.classList.add('show'));
@@ -10545,6 +10545,7 @@ function showSignInBanner(){
       <button type="button" class="btn small ghost" id="signInBannerLater">It's okay</button>
     </span>`;
   document.body.appendChild(bar);
+  document.body.classList.add('has-signin-banner'); document.body.style.setProperty('--signin-h', (bar.offsetHeight + 90) + 'px');
   requestAnimationFrame(()=> bar.classList.add('show'));
   try{ fxHook('banner', bar); }catch(e){}
   document.getElementById('signInBannerLater').addEventListener('click', ()=>{ try{ sessionStorage.setItem('bw_signin_later', '1'); }catch(e){} hideSignInBanner(); });
@@ -10553,7 +10554,7 @@ function showSignInBanner(){
     catch(err){ showToast((err && err.message) || TX('toast.google-sign-in-failed-try-again'), 'error'); }
   });
 }
-function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); }
+function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); document.body.classList.remove('has-signin-banner'); }
 const RANK_TIERS = ['Sprout','Sapling','Thicket','Heartwood','Elderwood','Starwood'];
 const RANK_MEAN = 1500, RANK_SD = 300;
 const RANK_Z_EDGES = [-1.5, -0.75, 0, 0.75, 1.5];

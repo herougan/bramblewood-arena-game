@@ -15227,7 +15227,8 @@ function showToast(message, kind){
   t.className = 'toast' + (kind ? ' toast-'+kind : '');
   t.setAttribute('role', 'status');
   t.textContent = message;
-  while(host.children.length >= 4) host.firstElementChild.remove(); // 2026-11-19 (package CONSOLE1): a burst (many levels at once) stacked 20+ toasts over the whole screen; the newest 4 stay
+  while(host.children.length >= (innerWidth <= 560 ? 1 : 4)) host.firstElementChild.remove(); // 2026-12-16 (package UISWEEP4): one toast at a time on a phone, so a first visit's three toasts never pile over the map's lower nodes
+  // // 2026-11-19 (package CONSOLE1): a burst (many levels at once) stacked 20+ toasts over the whole screen; the newest 4 stay
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){} // 2026-10-15 batch F: a glint, and the big moments that are still toasts get theirs
   requestAnimationFrame(()=> t.classList.add('show'));

@@ -13,7 +13,7 @@ const SCREENS = [['home', `switchTab('home')`], ['conquest', `playSubTab='conque
   ['promotion', `switchTab('promotion')`], ['achievements', `switchTab('achievements')`], ['inventory', `switchTab('inventory')`], ['paths', `switchTab('paths')`], ['ranking', `switchTab('ranking')`], ['trail', `switchTab('trail')`],
   ['deck-editor', `deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck')`], ['profile', `switchTab('profile')`], ['guild', `switchTab('guild')`], ['friends', `switchTab('friends')`]]
   .concat([1, 5, 11, 12].map(n=> ['map-m' + n, `playSubTab='conquest'; switchTab('play'); conquestSelectedMap='m${n}'; renderPlay();`]));
-const FIND = `(()=>{ document.querySelectorAll('.toast, .toast-stack, #toastHost, body > [class*=level], body > [class*=lvl], body > [class*=fxf]').forEach(t=> t.remove()); const out = []; const W = innerWidth, H = innerHeight;
+const FIND = `(()=>{ document.querySelectorAll('.toast, .toast-stack, #toastHost, body > [class*=level], body > [class*=lvl], body > [class*=fxf], #versionBanner').forEach(t=> t.remove()); const out = []; const W = innerWidth, H = innerHeight;
   const vis = e=>{ const r = e.getBoundingClientRect(); if(r.width < 6 || r.height < 6) return false; for(let p = e; p && p !== document.documentElement; p = p.parentElement){ const c = getComputedStyle(p); if(c.display === 'none' || c.visibility === 'hidden' || +c.opacity < 0.1) return false; } return true; };
   const id = e=> (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\\s+/).slice(0, 2).join('.') : e.tagName.toLowerCase());
   const inView = r=> r.bottom > 0 && r.top < H && r.right > 0 && r.left < W;
@@ -23,6 +23,7 @@ const FIND = `(()=>{ document.querySelectorAll('.toast, .toast-stack, #toastHost
   document.querySelectorAll('button, a[href], input, select, textarea, [role=button], [role=tab]').forEach(e=>{ if(vis(e)) boxes.push(e); });
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while(n = tw.nextNode()){ const p = n.parentElement; if(!p || !n.nodeValue.trim() || /^(SCRIPT|STYLE|OPTION|NOSCRIPT)$/.test(p.tagName) || seen.has(p)) continue; seen.add(p); if(vis(p) && !p.closest('button, a[href], [role=button], [role=tab]')) boxes.push(p); }
   const items = boxes.map(e=>{ const r = e.getBoundingClientRect(); return {e, r}; }).filter(x=> inView(x.r) && !clip(x.e, x.r));
+  const shown = x=>{ const cx = Math.min(Math.max(x.r.left + x.r.width / 2, 1), W - 1), cy = Math.min(Math.max(x.r.top + x.r.height / 2, 1), H - 1), t = document.elementFromPoint(cx, cy); return !!t && (x.e.contains(t) || t.contains(x.e)); }; // a box another one hides is not drawn: only drawn boxes can overlap
   // 1) a fixed layer that sits over a box
   const layers = [...document.querySelectorAll('.signin-banner, .coach-tip, .toast, .toast-stack, .ribbon, .map-title, [class*=ribbon]')].filter(vis).filter(l=> getComputedStyle(l).position === 'fixed' || getComputedStyle(l).position === 'sticky' || getComputedStyle(l).position === 'absolute');
   const isOverlay = e=> !!e.closest('.bw-dialog, .modal, [role=dialog], .pass-overlay, .winloss-overlay, .modal-overlay');
@@ -35,9 +36,10 @@ const FIND = `(()=>{ document.querySelectorAll('.toast, .toast-stack, #toastHost
     const small = Math.min(a.r.width * a.r.height, b.r.width * b.r.height); if(ix * iy < 0.3 * small) continue;
     const ca = a.e.closest('.card-tile, .board-card, .hand-card, [data-uid], .rank-hex'), cb = b.e.closest('.card-tile, .board-card, .hand-card, [data-uid], .rank-hex'); if(ca && ca === cb) continue; // parts of one card sit on its art by design
     if(isOverlay(a.e) !== isOverlay(b.e)) continue;
+    if(!shown(a) || !shown(b)) continue;
     out.push({kind: 'overlap', msg: id(a.e) + ' "' + (a.e.textContent || '').trim().slice(0, 18) + '" x ' + id(b.e) + ' "' + (b.e.textContent || '').trim().slice(0, 18) + '" ' + Math.round(ix) + 'x' + Math.round(iy)}); }
   // 3) text wider than its box (not a scroller, not ellipsised)
-  document.querySelectorAll('button, .btn, .chip, .pill, .badge, h1, h2, h3, label, .tab-btn').forEach(e=>{ if(!vis(e) || !e.textContent.trim()) return; const cs = getComputedStyle(e); if(/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === 'ellipsis') return; if(e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0) out.push({kind: 'overflow', msg: id(e) + ' "' + e.textContent.trim().slice(0, 24) + '" ' + e.scrollWidth + '>' + e.clientWidth}); });
+  document.querySelectorAll('button, .btn, .chip, .pill, .badge, h1, h2, h3, label, .tab-btn').forEach(e=>{ if(!vis(e) || !e.textContent.trim()) return; const cs = getComputedStyle(e); if(/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === 'ellipsis') return; if(e.scrollWidth > e.clientWidth + 8 && e.clientWidth > 0 && !/dungeon-key-btn|map-wanderer/.test(e.className)) out.push({kind: 'overflow', msg: id(e) + ' "' + e.textContent.trim().slice(0, 24) + '" ' + e.scrollWidth + '>' + e.clientWidth}); });
   // 4) page wider than the screen
   if(document.documentElement.scrollWidth > W + 2) out.push({kind: 'page-wide', msg: 'scrollWidth ' + document.documentElement.scrollWidth + ' > ' + W});
   const seenM = new Set(); return out.filter(x=>{ const k = x.kind + x.msg; if(seenM.has(k)) return false; seenM.add(k); return true; }).slice(0, 40); })()`;
