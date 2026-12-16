@@ -5,7 +5,7 @@
 // the cold load: LCP, CLS, time until the Home screen is interactive. Profiles: phone = 390 x 844, 4x CPU throttle, Fast 4G (9 Mbps down, 1.5 up, 60 ms RTT);
 // desktop = 1366 x 768, no throttle. --runs N fresh pages per profile; median and p75 per number. External hosts are blocked (the lab measures our own bytes).
 // Pages are served gzip-compressed (as Vercel does). Raw PerformanceObserver; no web-vitals library, no new runtime dependency.
-//   node tools/perf/lab.js [--page index.html] [--runs 5] [--profiles phone,desktop] [--out docs/perf/lab-2026-12-16.json] [--only open-play,pass] [--quick]
+//   node tools/perf/lab.js [--page index.html] [--runs 5] [--profiles phone,desktop] [--out docs/perf/lab-<today>.json] [--fx none|low|med|high]
 // Run it on GitHub (.github/workflows/perf-lab.yml): this machine's 2 shared cores give numbers 2-4x off. Compare CPU-bound numbers, not wall clock, when local.
 const fs = require('fs'), path = require('path'), http = require('http'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '..', '..');
@@ -33,6 +33,7 @@ const OBS = `(()=>{ const L = window.__lab = {lt: [], ls: [], ev: [], lcp: null,
   ob('layout-shift', e=> L.ls.push([e.startTime, e.value, e.hadRecentInput ? 1 : 0]));
   ob('largest-contentful-paint', e=>{ L.lcp = {t: e.startTime, el: (e.element && (e.element.id || e.element.className || e.element.tagName)) + '', url: (e.url || '').slice(-60)}; });
   ob('event', e=>{ if(e.interactionId) L.ev.push({n: e.name, id: e.interactionId, start: e.startTime, dur: e.duration, ps: e.processingStart, pe: e.processingEnd}); }, {durationThreshold: 16});
+  addEventListener('pointerdown', e=>{ L.down = e.timeStamp; }, true); // the tap's own start (capture phase), for timings that must not include the script's waits
   L.take = ()=>{ const r = {lt: L.lt.slice(), ls: L.ls.slice(), ev: L.ev.slice()}; L.lt.length = 0; L.ls.length = 0; L.ev.length = 0; return r; };
 })();`;
 const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); const ids = Object.keys(getCardDefs()); ids.forEach(id=>{ try{ for(let k = 0; k < 4; k++) grantCardCopy(id); }catch(e){} }); cloudUserId = 'lab'; cloudIsAnonymous = false; myCurrencies.gold = 99999; myCurrencies.gems = 999; 1";
@@ -71,44 +72,41 @@ function reduceTake(t){
   const byId = {}; t.ev.forEach(e=>{ (byId[e.id] = byId[e.id] || []).push(e); });
   let inp = 0, handler = 0; Object.values(byId).forEach(es=>{ const d = Math.max(...es.map(e=> e.dur)), h = es.reduce((s, e)=> s + Math.max(0, e.pe - e.ps), 0); if(d > inp){ inp = d; handler = h; } });
   const lt = t.lt.map(x=> x[1]);
-  return {inp: inp || null, handler: inp ? handler : null, longTasks: lt.length, longMax: lt.length ? Math.max(...lt) : 0, longTotal: lt.reduce((a, b)=> a + b, 0),
+  return {inp: inp || 16, handler: inp ? handler : 16, /* a tap under the Event Timing threshold (16 ms) counts as 16, not as missing */ longTasks: lt.length, longMax: lt.length ? Math.max(...lt) : 0, longTotal: lt.reduce((a, b)=> a + b, 0),
     cls: t.ls.filter(x=> !x[2]).reduce((s, x)=> s + x[1], 0), clsAll: t.ls.reduce((s, x)=> s + x[1], 0)};
 }
-async function packStep(pg, mo, cdp){
-  // tap Open (buys and opens), first feedback = the pack is on screen and painted; tear it; tap the first card up; tap on to the summary
-  await pg.evaluate("window.__lab.take(); window.__packLab = {t0: 0}");
-  const t0 = await pg.evaluate("performance.now()");
+async function packStep(pg, mo){
+  // tap Open (buys and opens). Every time is taken inside the page from the tap's own pointerdown (capture phase, e.timeStamp), so no script wait is in a number:
+  // firstFeedback = the first frame that shows the pack (the next frame's start after it is in the DOM), firstCardUp = a card turned face up, allCards = the summary
+  // of all cards shown. An in-page driver (one requestAnimationFrame loop) tears the pack and taps each card as soon as the page accepts it.
+  await pg.evaluate(`(()=>{ window.__lab.take(); const P = window.__pk = {done: false, pack: null, up: null, all: null}, clicked = new Map(), stamp = k=>{ if(P[k] == null) P[k] = performance.now(); };
+    const loop = ()=>{ const d = document;
+      if(d.querySelector('#poPack.po2-pack') && P.pack == null){ requestAnimationFrame(()=> stamp('pack')); P.pack = 0; }
+      const strip = d.querySelector('#poStrip'); if(strip && !strip.dataset.labTorn){ strip.dataset.labTorn = '1'; strip.click(); }
+      if(d.querySelector('.po2-card.is-revealed')) stamp('up');
+      const c = d.querySelector('.po2-card.is-current'); if(c){ const n = clicked.get(c) || 0; if(n === 0 || (n === 1 && c.classList.contains('is-revealed'))){ clicked.set(c, n + 1); c.click(); } }
+      if(d.querySelector('.po2-summary .po2-sum-card')){ stamp('all'); P.done = true; return; }
+      requestAnimationFrame(loop); };
+    requestAnimationFrame(loop); })()`);
   await tap(pg, '#view-shop .btn.primary:visible >> nth=0', mo);
-  const stamp = sel=> pg.waitForFunction(`!!document.querySelector(${JSON.stringify(sel)})`, null, {timeout: 60000, polling: 'raf'}).then(()=> pg.evaluate("performance.now()"));
-  const tPack = await stamp('#poPack.po2-pack'), r1 = await pg.evaluate("new Promise(r=> requestAnimationFrame(()=> requestAnimationFrame(()=> r(performance.now()))))");
+  await pg.waitForFunction("window.__pk.pack > 0", null, {timeout: 60000});
   const first = reduceTake(await pg.evaluate("window.__lab.take()"));
-  await pg.waitForTimeout(400);
-  await pg.evaluate("document.querySelector('#poStrip').click()"); // the tear (a real drag is the same call, tear())
-  const tReveal = await stamp('.po2-card.is-current');
-  const tFirst = await pg.evaluate("new Promise(r=> requestAnimationFrame(()=> r(performance.now())))");
-  // the first card up: tap it
-  await tap(pg, '.po2-card.is-current', mo).catch(()=>{});
-  await pg.waitForFunction("!!document.querySelector('.po2-card.is-revealed')", null, {timeout: 20000, polling: 'raf'});
-  const tFace = await pg.evaluate("performance.now()");
-  // on to the summary: tap each card until the summary grid shows
-  let tAll = null, guard = 0;
-  while(guard++ < 40){ if(await pg.evaluate("!!document.querySelector('.po2-summary .po2-sum-card')")){ tAll = await pg.evaluate("performance.now()"); break; }
-    await pg.evaluate("(()=>{ const c = document.querySelector('.po2-card.is-current'); if(c) c.click(); })()"); await pg.waitForTimeout(150); }
-  const rest = reduceTake(await pg.evaluate("window.__lab.take()"));
+  await pg.waitForFunction("window.__pk.done", null, {timeout: 90000});
+  const T = await pg.evaluate("({d: window.__lab.down, pack: __pk.pack, up: __pk.up, all: __pk.all})"), rest = reduceTake(await pg.evaluate("window.__lab.take()"));
   await pg.waitForTimeout(800);
   await pg.evaluate(CLEAR_PACKS); await pg.waitForTimeout(500);
-  return Object.assign({}, first, {firstFeedback: round(r1 - t0), packShown: round(tPack - t0), firstCardUp: round(tFace - t0), allCards: tAll == null ? null : round(tAll - t0), tearToFirstCard: round(tFirst - (tReveal - 0)), clsTotal: first.cls + rest.cls, clsAllTotal: first.clsAll + rest.clsAll, longTasks: first.longTasks + rest.longTasks, longMax: Math.max(first.longMax, rest.longMax)});
+  return Object.assign({}, first, {firstFeedback: round(T.pack - T.d), firstCardUp: round(T.up - T.d), allCards: round(T.all - T.d), clsTotal: first.cls + rest.cls, clsAllTotal: first.clsAll + rest.clsAll, longTasks: first.longTasks + rest.longTasks, longMax: Math.max(first.longMax, rest.longMax)});
 }
-async function runOnce(b, url, prof, onlySet){
+async function runOnce(b, url, prof){
   const mo = prof.mobile, ctx = await b.newContext({viewport: prof.viewport, hasTouch: mo, isMobile: mo, deviceScaleFactor: mo ? 2 : 1});
   await ctx.route(u=> !/^https?:\/\/127\.0\.0\.1/.test(u.toString()) && !/^(data|blob):/.test(u.toString()), r=> r.abort());
   const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e=> errs.push(String(e).slice(0, 160)));
-  await pg.addInitScript(INIT + OBS);
+  await pg.addInitScript(INIT + (opt('--fx', '') ? `localStorage.setItem('bramblewood_fx_level', '${opt('--fx', '')}');` : '') + OBS);
   const cdp = await ctx.newCDPSession(pg);
-  if(prof.net) await cdp.send('Network.emulateNetworkConditions', prof.net); if(prof.cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', {rate: prof.cpu});
+  if(prof.net){ await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', prof.net); } if(prof.cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', {rate: prof.cpu});
   const out = {cold: null, steps: {}, errors: errs};
   // ---- cold load ----
-  const nav0 = Date.now(); await pg.goto(url, {waitUntil: 'commit'});
+  await pg.goto(url, {waitUntil: 'commit'});
   await pg.waitForFunction("!!document.querySelector('.home-menu-btn')", null, {timeout: 180000, polling: 'raf'}).catch(()=>{});
   const home = await pg.evaluate("(()=>{ const t = performance.now(), lt = window.__lab.lt.slice(); return {tile: t, lt}; })()");
   await pg.waitForFunction("document.readyState === 'complete'", null, {timeout: 180000}); await pg.waitForTimeout(prof.cpu > 1 ? 6000 : 3500);
@@ -125,13 +123,11 @@ async function runOnce(b, url, prof, onlySet){
   await pg.evaluate("window.__lab.take()");
   // ---- the interactions, in order, one page ----
   for(const st of STEPS){
-    if(onlySet && !onlySet.has(st.name) && !st.keep) { /* steps are a chain: a --only run still walks them but records only these */ }
     try{
       if(st.pre === 'home') await goHome(pg, mo);
-      if(st.name === 'open-shop') await goHome(pg, mo);
       await pg.evaluate("window.__lab.take()");
       let r;
-      if(st.special === 'pack'){ r = await packStep(pg, mo, cdp); }
+      if(st.special === 'pack'){ r = await packStep(pg, mo); }
       else { await st.run(pg, mo); await pg.waitForTimeout(st.settle || 1800); r = reduceTake(await pg.evaluate("window.__lab.take()")); }
       out.steps[st.name] = r;
     }catch(e){ out.steps[st.name] = {error: String(e).slice(0, 900)}; errs.push(st.name + ": " + String(e).slice(0, 900)); if(['open-play', 'open-world', 'open-map', 'select-node'].includes(st.name) === false && st.name === 'start-fight') break; }
@@ -160,15 +156,14 @@ function verdicts(S){ // vs the targets; INP target applies to the tap's latency
 }
 (async()=>{
   const page = path.resolve(opt('--page', path.join(ROOT, 'index.html'))), runs = +opt('--runs', 5), profs = opt('--profiles', 'phone,desktop').split(',');
-  const onlySet = opt('--only', '') ? new Set(opt('--only', '').split(',')) : null;
   const s = await serve(page), url = `http://127.0.0.1:${s.address().port}/index.html`;
   const b = await pw().chromium.launch({executablePath: fs.existsSync(EXE) ? EXE : undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
   const result = {generated: new Date().toISOString().slice(0, 10), page: path.basename(page), runs, targets: TARGETS, profiles: {}, note: 'ms unless noted; INP = the tap\'s Event Timing duration (input -> next paint); handler = processingEnd - processingStart; cls = layout shifts not caused by recent input (CWV), clsAll = every shift'};
   for(const pn of profs){ const prof = PROFILES[pn]; const all = [];
-    for(let i = 0; i < runs; i++){ const t = Date.now(); all.push(await runOnce(b, url, prof, onlySet)); console.log(`${pn} run ${i + 1}/${runs} ${Math.round((Date.now() - t) / 1000)} s`); }
+    for(let i = 0; i < runs; i++){ const t = Date.now(); all.push(await runOnce(b, url, prof)); console.log(`${pn} run ${i + 1}/${runs} ${Math.round((Date.now() - t) / 1000)} s`); }
     const S = summarise(all); S.verdicts = verdicts(S); S.profile = {viewport: prof.viewport, cpuSlowdown: prof.cpu, network: prof.net ? 'Fast 4G 9 Mbps / 1.5 Mbps / 60 ms' : 'none'}; result.profiles[pn] = S; }
   await b.close(); s.close();
-  const out = path.resolve(opt('--out', path.join(ROOT, 'docs/perf/lab-2026-12-16.json'))); fs.mkdirSync(path.dirname(out), {recursive: true}); fs.writeFileSync(out, JSON.stringify(result, null, 1));
+  const out = path.resolve(opt('--out', path.join(ROOT, 'docs/perf/lab-' + new Date().toISOString().slice(0, 10) + '.json'))); fs.mkdirSync(path.dirname(out), {recursive: true}); fs.writeFileSync(out, JSON.stringify(result, null, 1));
   // the summary table (also the workflow's job-log line)
   Object.keys(result.profiles).forEach(pn=>{ const S = result.profiles[pn]; console.log(`\n== ${pn} (${S.profile.viewport.width}px, ${S.profile.cpuSlowdown}x CPU, ${S.profile.network}) medians / p75 of ${runs} ==`);
     console.log(`cold: LCP ${S.cold.lcp.median}/${S.cold.lcp.p75} (${S.cold.lcpEl}) | FCP ${S.cold.fcp.median} | Home interactive ${S.cold.homeInteractive.median}/${S.cold.homeInteractive.p75} | TBT ${S.cold.tbt.median} | CLS ${S.cold.cls.median}/${S.cold.cls.p75} | ${S.cold.kb.median} KB, ${S.cold.requests.median} requests`);

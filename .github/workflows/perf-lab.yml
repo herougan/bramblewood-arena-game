@@ -1,5 +1,5 @@
 # 2026-12-16 (package PERFLAB1, objectives B0 B1 B2 B3 B5): the lab measure on GitHub's runner (this box's 2 shared cores are 2-4x off). On demand (Actions -> "Perf lab" ->
-# Run workflow; inputs: runs, profiles) and on every push to main. tools/perf/lab.js: cold load (LCP, CLS, Home interactive), INP-style latency per tap, long tasks, CLS,
+# Run workflow; inputs: runs, profiles) and nightly (no push trigger: a run takes about 25 minutes). tools/perf/lab.js: cold load (LCP, CLS, Home interactive), INP-style latency per tap, long tasks, CLS,
 # pack opening; phone (390 px, 4x CPU, Fast 4G) and desktop. The job log ends with the table and a LAB_SUMMARY line; the JSON is the artifact "perf-lab".
 name: Perf lab
 on:
@@ -11,9 +11,12 @@ on:
       profiles:
         description: 'phone,desktop'
         default: 'phone,desktop'
-  push:
-    branches: [main, perflab1] # 2026-12-16: perflab1 while the lab is new (a dispatch needs the file on main)
-    paths-ignore: ['docs/**']
+      fx:
+        description: 'Effects level (none low med high); empty = the game default'
+        default: ''
+  schedule:
+    - cron: '17 20 * * *' # nightly (20:17 UTC)
+      # 2026-12-16 (PERFLAB1 review): no push trigger: a 25-minute run on every push to main is too heavy; on demand plus nightly
 permissions:
   contents: read
 concurrency:
@@ -36,7 +39,7 @@ jobs:
       - name: Lab
         run: |
           mkdir -p out
-          node tools/perf/lab.js --runs "${{ github.event.inputs.runs || '5' }}" --profiles "${{ github.event.inputs.profiles || 'phone,desktop' }}" --out out/lab.json 2>&1 | tee out/lab.log
+          node tools/perf/lab.js --runs "${{ github.event.inputs.runs || '5' }}" --profiles "${{ github.event.inputs.profiles || 'phone,desktop' }}" ${{ github.event.inputs.fx && format('--fx {0}', github.event.inputs.fx) || '' }} --out out/lab.json 2>&1 | tee out/lab.log
       - name: Summary
         if: always()
         run: |
@@ -49,6 +52,8 @@ jobs:
             [ -n "$t" ] && echo "::notice title=perf-lab $pn::$t"
           done
           grep '^LAB_SUMMARY' out/lab.log | sed 's/^/::notice title=perf-lab summary::/' || true
+          # one annotation with the compact JSON (median, p75, verdicts per profile), so a run's numbers can be written into docs/perf from the API
+          node -e "const j=require('./out/lab.json'),o={generated:j.generated,runs:j.runs,profiles:{}};for(const [n,S] of Object.entries(j.profiles)){const st={};for(const [k,v] of Object.entries(S.steps)){st[k]={};for(const [f,x] of Object.entries(v))st[k][f]=x&&typeof x==='object'?[x.median,x.p75]:x;}const c={};for(const [k,v] of Object.entries(S.cold))c[k]=v&&typeof v==='object'?[v.median,v.p75]:v;o.profiles[n]={cold:c,steps:st,verdicts:S.verdicts.map(v=>[v.id,v.name,v.value,v.target,v.pass?1:0])};}console.log('::notice title=perf-lab json::'+JSON.stringify(o));" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
