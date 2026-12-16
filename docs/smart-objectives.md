@@ -54,7 +54,7 @@ Benchmarks (sources at the end):
 ## D. Balance (Maps 0-20 tuned; 21-40 next)
 | ID | Objective | Measure | Target | Now | By | Package |
 |---|---|---|---|---|---|---|
-| D1 | The road is fair | road-measure.yml, 400 games, on a seed the decks were not tuned on | ≥ 128 / 142 in band (90%), 0 beyond 20 | 129 / 133 / 0 (BALROAD9 2026-12-16: 400 games on the report seed C 11900, run 49713842999; same seed before 114 / 130 / 0); the 132 quoted earlier came from 200 games on the tuning seed | 12-20 | BALROAD9 |
+| D1 | The road is fair | road-measure.yml, 400 games, on a seed the decks were not tuned on | ≥ 128 / 142 in band (90%), 0 beyond 20 | 128 / 133 / 0 (BALROAD9 2026-12-16: 400 games on its held-out seed 11900, run 49713842999 with the review's two reverted decks at their measured rows; same seed before 114 / 130 / 0); the 132 quoted earlier came from 200 games on the tuning seed | 12-20 | BALROAD9 |
 | D2 | Side maps are fair | same | ≥ 13 / 15 in band, 0 beyond 20 | 12 / 12 / 1 (same run; 3-A-1 / 3-A-2 have no legal deck from their lists, 3-A-4 / 3-A-5 only a lower Health reaches: BALROAD9-2) | 12-20 | BALROAD9 |
 | D3 | Cards fit the premier sheet | tools/skalign/check.js | Maps 0-40: 0 missing, 0 early | Maps 0-20: 0 / 0 | 12-17 | SKALIGN1 |
 | D4 | Cards fit the budget | in band, in-play Maps 0-20 cards | ≥ 95% (owner cards may sit outside) | 350 / 390 (90%) | after his card pass | FREECARD2 |

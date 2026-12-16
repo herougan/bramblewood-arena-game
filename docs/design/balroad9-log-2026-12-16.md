@@ -57,3 +57,11 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
   deck moves; re-measured with --measure --keys, store re-gzipped; passes) and mobile-nav (360x640 button layout; passes locally, a CI one-off).
   Local: skspread2 and unit-themes pass; skir1 4023 passed / 15 failed, level-curve 31/34, bal7 24/26, the same failing checks as base
   (diffed). card-matrix passed in the CI run. Scratch branch balroad9-try: the proxy refuses the ref delete (403), left for the coordinator.
+- 13:05 review fixes (coordinator). (1) 11-4 (mtg:25-4) raised jackrabbit-sprinter (Map 1 1-5's reward) 2 -> 4: cands.js counted presence, not
+  copies, for off-pool cards; now an off-pool card may keep its copies, never gain one. work/balroad9/check_pool.js over all 49 applied decks
+  found a second: 10-5 (mh:12-5) quillguard (12-7's reward) 2 -> 3. Both lines restored from 0fe5416a9 (fixes rows apply:false with the
+  reason); 47 decks stay, 0 off-pool gains. C with the two old decks at their measured C rows (c0; same game otherwise): main 128 / 133 / 0,
+  side 12 / 12 / 1. (2) road-measure.yml: no default C; each run plays K = 100000 + 14801 x run number (shell), so no package tunes on the push
+  reading; section 4 rewritten (one B trial per fight per package, stop on A + B, each package its own C read once at the end; push-to-push
+  readings move by about 2-3 fights). BALROAD9-1 reworded; (3) BALROAD9-2 trimmed (85 words with options) and 11-4 added to it.
+- 13:20 review tests (local): skspread2 passed; skir1 4023 passed / 15 failed, the same 15 failing checks as base (diffed); smoke 7 / 0.
