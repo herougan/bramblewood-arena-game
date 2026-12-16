@@ -202,6 +202,16 @@ eq(f1.pending, f2.pending, 'the wall clock changes no fight');
   const metaB = R.newMeta(); R.finishRun(metaB, runB);
   let both = R.parseSave(R.mergeSave(save(R.newMeta(), runA), save(metaB, runB)));
   ok(both.run.over === 'left' && both.run.counted && both.meta.n.runs === 1, 'the finished run wins over the older open copy');
+  // a lost run never comes back: A falls and counts it; B, with the older living copy, steps on offline later by the clock
+  const live = R.newRun('lost', 'riverbank', 1000); R.enter(ctx, live, R.reachable(live).find(s=> s.kind === 'fight').lane, 1001);
+  const devA = JSON.parse(JSON.stringify(live)), devB = JSON.parse(JSON.stringify(live)), metaA = R.newMeta();
+  R.fightDone(ctx, devA, false, 0, 1002); R.finishRun(metaA, devA, 20500); R.fightDone(ctx, devB, true, 30, 9e12);
+  [[save(metaA, devA), save(R.newMeta(), devB)], [save(R.newMeta(), devB), save(metaA, devA)]].forEach(([x, y], k)=>{
+    const g = R.parseSave(R.mergeSave(x, y));
+    ok(g.run.over === 'fell' && g.run.counted && g.meta.n.runs === 1 && !R.finishRun(g.meta, g.run) && g.meta.n.runs === 1, 'the fallen run stays over, counted once (order ' + k + ')'); });
+  const tieOpen = Object.assign(JSON.parse(JSON.stringify(devA)), {counted: false});
+  ok(R.parseSave(R.mergeSave(save(R.newMeta(), tieOpen), save(metaA, devA))).run.counted, 'a tie keeps the counted copy');
+  ok(devA.updatedAt > 1002, 'counting a run stamps it');
   const runA2 = R.newRun('two-later', 'skyward', 400);
   both = R.parseSave(R.mergeSave(save(R.newMeta(), runA2), JSON.stringify(both)));
   ok(both.run.seed === 'two-later' && both.meta.n.runs === 1, 'a newer run on the other device wins');
@@ -224,6 +234,7 @@ eq(f1.pending, f2.pending, 'the wall clock changes no fight');
   const other = R.newMeta(); other.n.pickWeek = week;
   ok(R.parseSave(R.mergeSave(save(meta), save(other))).meta.pick === null, 'a week claimed on another device is gone');
   eq(R.parseSave(R.mergeSave(save(meta), '')).meta.pick, meta.pick, 'a guest\'s unclaimed card survives sign-in');
+  R.finishRun(meta, walk('econ5', 'riverbank', prng(6)).run, day + 7); eq(meta.pick.o, offers, 'an unclaimed pick is kept: one at a time, the earliest (as the merge keeps)');
   ok(R.takePick(meta, 5) === null && meta.pick, 'a bad pick takes nothing');
   ok(R.takePick(meta, 1) === offers[1] && meta.pick === null && meta.n.pickWeek === week && R.takePick(meta, 0) === null, 'one card, once');
   R.finishRun(meta, walk('econ3', 'bogland', prng(5)).run, day + 7); ok(meta.pick && meta.pick.week === week + 1, 'next week, another pick');
