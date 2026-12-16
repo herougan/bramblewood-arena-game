@@ -27,6 +27,15 @@ function put(e, P, pid, id, side){ e.debugSpawnCard(P, so, pid, id, side || 'lef
   const u = put(e, P, 1, 'bs-undead'); u.hp = 2; const ev = []; e.roundStart(P, 2, so, {}, ev);
   ok(!all(P[1]).includes(u), 'BUG-1: Spring Rain killing an Undead unit sweeps it too'); }
 
+// ---- BUG-2: engine events with no battle-log branch fell to logText's default, which prints the raw type ("bleedFade", "moon", "rally" ...)
+{ const fs = require('fs'), path = require('path'), F = require('../tools/bugsweep/fuzz.js');
+  const handled = F.logHandled(), src = fs.readFileSync(path.join(__dirname, '..', 'bramblewood-engine.js'), 'utf8');
+  const QUIET = new Set(['triggerFired' /* pushLog skips it */, 'waitTick' /* renderLogLine skips it */]);
+  const NOT_EVENTS = new Set(['Structure', 'Wolf', 'structure']); // {type: ...} objects that are not events (taxonomy)
+  const types = new Set([...src.matchAll(/type: ?'([A-Za-z0-9_]+)'/g)].map(m=> m[1]).filter(t=> !NOT_EVENTS.has(t)));
+  const miss = [...types].filter(t=> !handled.has(t) && !QUIET.has(t)).sort();
+  ok(types.size > 150 && !miss.length, `BUG-2: every engine event type (${types.size}) has a battle-log branch; missing: ${miss.join(', ')}`); }
+
 // ---- a fixed fuzz slice: every invariant holds (tools/bugsweep/fuzz.js; the GitHub sweep plays thousands)
 { const F = require('../tools/bugsweep/fuzz.js');
   for(let g = 0; g < 12; g++){ const c = F.makeCase('bs1-test', g); let r; try{ r = F.playCase(c, {maxViol: 1}); }catch(err){ r = {viol: [{check: 'setup', detail: err.message}]}; }

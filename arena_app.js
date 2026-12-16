@@ -54429,6 +54429,15 @@ function logText(ev){
       if(pc) return {cls:'gold', text:`🏆 ${ev.winner === 1 ? 'Player 1' : 'Player 2'} wins!${why}`};
       return ev.winner === 1 ? {cls:'gold', text:`🏆 Victory! ${ev.castle ? 'The enemy bramble falls.' : 'You win.'}${why}`} : {cls:'', text:`💀 Defeat. ${ev.castle ? 'Your bramble falls.' : 'The enemy wins.'}${why}`};
     }
+    // BUGSWEEP1 (2026-12-16): engine events that fell to the default below and printed their raw type ("bleedFade", "moon") as a log line.
+    // Bleed counting down is the pip's (as waitTick); its end reads as any status wearing off. The moon reads as its toast. The rest are
+    // looks on the board whose blow or soak already has its line.
+    case 'bleedFade': return ev.left > 0 ? null : {cls:'', text:`${nm(ev.defId)}: ${STATUS_END_NAMES.bleed || 'Bleed'} wears off.`};
+    case 'moon': { const mp = MOON_PHASES[ev.phase] || MOON_PHASES[0]; return {cls:'', text:`${mp[0]} ${mp[1]} tonight.`}; }
+    case 'castleRegen': return {cls:'heal', text:`💚 ${ev.side === 'A' ? 'Your' : 'The enemy'} bramble mends ${ev.amount}.`};
+    case 'rally': return {cls:'', text:`🚩 ${nm(ev.defId)} rallies ${(ev.uids || []).length} unit${(ev.uids || []).length === 1 ? '' : 's'}: +${ev.amount} Attack until the end of the next round.`};
+    case 'dampened': return {cls:'', text: ev.left > 0 ? `🧠 The Psychic Dampener shortens the Confuse to ${ev.left} round${ev.left === 1 ? '' : 's'}.` : `🧠 The Psychic Dampener stops the Confuse.`};
+    case 'kingSlayer': case 'tempSoak': case 'triggerCapped': return null;
     // 2026-10-16: an event with no sentence of its own that still hurt something says so, rather than printing its raw type
     default: return (ev.dmg > 0 && (ev.defId || ev.targetDefId)) ? {cls:'', text:`${nm(ev.targetDefId || ev.defId)} took ${ev.dmg} damage.`} : {cls:'', text: ev.type};
   }

@@ -19,3 +19,5 @@ Read this first if resumed after a restart.
 - BUG-1 fixed: roundStart wrapper sweeps the dead once at its end. Test tests/bugsweep1-2026-12-16.js (red 3 checks before, green after).
 - fuzzer false alarms fixed: an On Perish damage action is a 'hit' from the dead unit (legal); a re-applied status is not stuck (units aimed at in the round are skipped).
 - GitHub run 49685882672 (seed bs1-a, 20,000 games, the first fuzzer: discount dead-acts after onDeath and bleed stuck).
+- run bs1-a (20,000 games): 652 failing; all are BUG-1 (every dead-on-board after roundStart is an Undead unit), the two fuzzer false alarms, or single status-stuck hits (re-applied statuses; refined check).
+- BUG-2 found + fixed: 8 engine event types (bleedFade, moon, castleRegen, rally, dampened, kingSlayer, tempSoak, triggerCapped) had no logText branch: the battle log printed the raw type. Lines added (reusing existing wording where there was one); test BUG-2 (static: every engine event type has a branch).
