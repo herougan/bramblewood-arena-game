@@ -821,9 +821,9 @@
    "agent": "afdaba209b441d0b3",
    "brief": "/home/claude/briefs/balroad11.md",
    "log": "/home/claude/wt-bal11/docs/design/balroad11-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T01:27:48",
-   "updated": "2026-12-17T05:14:13",
+   "updated": "2026-12-17T05:18:59",
    "last_log_line": "(BALROAD11-4): Maps 24-26, 28, 30, 32, 35-38 sit 32-52 points too easy on average; no deck of their lists under the rules reaches them.",
    "review": "SHIP"
   },
