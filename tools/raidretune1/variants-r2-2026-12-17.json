@@ -1,0 +1,150 @@
+{
+"decks": [
+"21",
+"21+2"
+],
+"parts": [
+"left",
+"right",
+"tail",
+"core"
+],
+"share": "s1",
+"variants": [
+{
+"id": "base"
+},
+{
+"id": "sh-left-220",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 220
+}
+}
+},
+{
+"id": "sh-left-240",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 240
+}
+}
+},
+{
+"id": "sh-left-260",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 260
+}
+}
+},
+{
+"id": "sh-right-90",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 90
+}
+}
+},
+{
+"id": "sh-right-100",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 100
+}
+}
+},
+{
+"id": "sh-right-110",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 110
+}
+}
+},
+{
+"id": "sh-tail-170",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 170
+}
+}
+},
+{
+"id": "sh-tail-185",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 185
+}
+}
+},
+{
+"id": "sh-tail-200",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 200
+}
+}
+},
+{
+"id": "sh-core-650",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 650
+}
+}
+},
+{
+"id": "sh-core-700",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 700
+}
+}
+},
+{
+"id": "sh-core-750",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 750
+}
+}
+}
+]
+}
