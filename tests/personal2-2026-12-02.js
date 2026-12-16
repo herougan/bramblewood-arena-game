@@ -19,7 +19,7 @@ const seeded = s=> ()=>{ s = (s * 1103515245 + 12345) % 2147483648; return s / 2
 
 // ---- catalogue
 ok(Object.keys(CAT.categories).length === 23, '23 categories (' + Object.keys(CAT.categories).length + ')');
-ok(items.length === 259, '259 items (' + items.length + ')');
+ok(items.length === 265, '265 items (259 + the 6 Laurel shelf items, ECON4) (' + items.length + ')');
 ok(new Set(items.map(i=> i.id)).size === items.length, 'item ids are unique');
 const KINDS = Object.keys(CAT.sourceKinds);
 ok(items.every(i=> i.source && typeof i.source.kind === 'string' && KINDS.includes(i.source.kind)), 'every item has exactly one source of a known kind');
@@ -29,9 +29,9 @@ ok(items.every(i=> i.source.kind === 'default' || i.map >= RI[i.rarity]), 'no it
 ok(items.filter(i=> i.map <= 20).every(i=> RO.indexOf(i.rarity) <= RO.indexOf('superrare')), 'Maps 0-20 top out at Super Rare');
 ok(items.filter(i=> i.map <= 20 && i.rarity === 'superrare').every(i=> i.map === 20), 'Super Rare on Maps 0-20 only on Map 20');
 ok(items.filter(i=> i.map > 20 && i.map <= 40).every(i=> RO.indexOf(i.rarity) <= RO.indexOf('unique')), 'Maps 21-40 top out at Unique');
-ok(!/"(price|cost|currency|gold|gems|sell|dismantle)"\s*:/i.test(rd('canonical/cosmetics.json')), 'no price, currency or dismantle field in the catalogue');
+ok(!/"(cost|currency|gold|gems|sell|dismantle)"\s*:/i.test(rd('canonical/cosmetics.json')) && (rd('canonical/cosmetics.json').match(/"price"\s*:/g) || []).length === C.shelf().length /* ECON4: a price only on the Laurel shelf */, 'no price, currency or dismantle field in the catalogue');
 ok(CAT.packs.bought === false && CAT.packs.dismantled === false, 'packs are never bought or dismantled');
-ok(!/\b(sell|dismantle|buy|price)\w*\s*[:(]/i.test(rd('bramblewood-cosmetics.js').replace(/\/\/.*$/gm, '')), 'the module has no sell / dismantle / buy function');
+ok(!/\b(sell|dismantle)\w*\s*[:(]|\b(buy|price)\w+\s*[:(]/i.test(rd('bramblewood-cosmetics.js').replace(/\/\/.*$/gm, '')), 'the module has no sell / dismantle function (buy: the Laurel shelf only, ECON4)');
 ok(C.dropChance() > 0 && C.dropChance() < 0.01, 'skirmish drop chance is under 1% (' + C.dropChance() + ')');
 const POOL = items.filter(i=> i.source.kind === 'pack');
 ok(POOL.length === 26, 'the pack pool has 26 items (' + POOL.length + ')');
@@ -131,7 +131,7 @@ async function browser(){
     const c = await b.newContext({viewport: {width: 390, height: 844}}), pg = await c.newPage();
     pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 120000}); await pg.waitForTimeout(2500);
-    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 259"), 'the page loads the catalogue');
+    ok(await pg.evaluate("typeof BramblewoodCosmetics === 'object' && BramblewoodCosmetics.items().length === 265"), 'the page loads the catalogue');
     // a first clear of Map 3 (its last fight) opens the pack and queues the reveal
     const pack = await pg.evaluate(`(()=>{ const map = CONQUEST_MAPS.find(m=> m.id === mapIdAt(3)); const fights = map.nodes.filter(n=> n.kind !== 'tutorial' && baseKind(n.kind||'') !== 'raidboss' && !(n.chance > 0) && !n.secret && !n.ambush);
       fights.slice(0, -1).forEach(n=> completeConquestNode({mapId: map.id, nodeId: n.key, kind: n.kind}, 'B'));

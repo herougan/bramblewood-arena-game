@@ -585,9 +585,9 @@
    "log": "/home/claude/wt-econ4/docs/design/econ4-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T15:45:21",
-   "updated": "2026-12-16T16:16:07",
+   "updated": "2026-12-16T16:35:59",
    "last_log_line": "- Smoke: run interrupted by a server restart; rerun below.",
-   "review": "FIX_FIRST"
+   "review": "SHIP"
   },
   {
    "id": "TESTDEBT3",

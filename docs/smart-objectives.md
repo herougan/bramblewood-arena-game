@@ -74,10 +74,10 @@ Benchmarks (sources at the end):
 | ID | Objective | Measure | Target | Now | By | Package |
 |---|---|---|---|---|---|---|
 | F1 | Spare Dust has a use | tools/econ/sim.js, free player on day 30 | idle Dust ≤ 2.5k | 19.9k | 12-20 | FINISH11 |
-| F2 | Every currency has a sink | currency table | 100% | Laurels have none | 12-19 | LAUREL1 |
+| F2 | Every currency has a sink | currency table | 100% | Laurels: a 6-item shelf (40-150) built (ECON4) | 12-19 | LAUREL1 |
 | F3 | One name means one thing | glossary scan over texts | 0 clashes (Metal → Ore) | 1 | 12-19 | ORE1 |
 | F4 | A simple pack line-up | shop | Collector = normal; World 1 featured after Map 41 | in progress | 12-17 | PACKFAC1 |
-| F5 | Guests understand sign-in | guest shop names the sign-in reward | 100% of guest walls explained | ECON2B-5 | 12-19 | GUESTHOOK |
+| F5 | Guests understand sign-in | guest shop names the sign-in reward | 100% of guest walls explained | Guest Shop line names their Leaves (ECON4) | 12-19 | GUESTHOOK |
 
 ## G. UI / UX
 | ID | Objective | Measure | Target (benchmark) | Now | By | Package |

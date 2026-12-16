@@ -4465,7 +4465,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ore1-plus": "🔶 +{n} Ore",
   "ui.ore1-n": "🔶 {n} Ore",
   "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders",
-  "ui.finish11-locked": "{finish} opens on Map {n}."
+  "ui.finish11-locked": "{finish} opens on Map {n}.",
+  "ui.econ4-guest-leaves": "Sign in to spend your {n} Leaves",
+  "ui.econ4-shelf": "Laurel shelf",
+  "ui.econ4-need": "Need {n} more",
+  "ui.econ4-again": "Tap again to buy",
+  "ui.econ4-bought": "Bought {name}",
+  "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

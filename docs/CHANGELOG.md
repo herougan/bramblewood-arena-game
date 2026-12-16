@@ -1,3 +1,6 @@
+## 2026-12-16 Package ECON4 - the Laurel shelf and the guest's Shop line (ECON2B-5, SMART F2 + F5)
+- **Player-visible:** the Arena tab has a Laurel shelf: Laurel Bearer 40, Wreath Gold 60, Briar Victor 70, Victor's Flicker 100, Glade Laureate 110, Laurel Dance 150 (titles and name effects). Tap twice to buy; short of Laurels shows "Need N more"; an owned item wears on a tap. A guest opening the Shop reads "Sign in to spend your N Leaves" beside the Sign in button; signed-in players never see it.
+- **Files:** `canonical/cosmetics.json` (source kind `laurels` with a price), `bramblewood-cosmetics.js` (`shelf`, `buy`), `arena_app.js`, 6 texts in 12 packs; `tests/econ4-2026-12-16.js`; personal2's earned-only checks now allow the Laurel shelf. Laurels stay on the device; no new currency table.
 ## 2026-12-16 Package TESTFIX1216C - three new full-suite failures fixed (SMART A7)
 - **Tests only, no player-visible change:** game-texts (the unused `dialog.type-remove-to-unfriend-or-block` key and its 12 pack rows removed), fixpack1 check 5 (its sandbox stubs `bwAsk`, MODESWEEP1), eng39 (the probe reads the page's `assets/js` scripts and the compact `"kinds":{`).
 ## 2026-12-16 Package SAVEFAST1 - server calls: fewer round trips and bytes, no wait on a save (SMART B6)

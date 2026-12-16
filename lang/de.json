@@ -5731,5 +5731,12 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Das Besiegen eines benannten Eroberungsanführers (Boss/Raid-Boss) bringt Erz",
  "{finish} opens on Map {n}.": "{finish} öffnet sich auf Karte {n}.",
  "Block": "Blockieren",
- "Copy this": "Das kopieren"
+ "Copy this": "Das kopieren",
+ "Sign in to spend your {n} Leaves": "Melde dich an, um deine {n} Ahornblätter auszugeben",
+ "Laurel shelf": "Lorbeer-Regal",
+ "Need {n} more": "Noch {n}",
+ "Tap again to buy": "Nochmal tippen zum Kaufen",
+ "Bought {name}": "{name} gekauft",
+ "{n} Laurels in the Arena shelf": "{n} Lorbeeren im Arena-Regal",
+ "{n} Laurels on the Arena shelf": "{n} Lorbeeren im Arena-Regal"
 }
