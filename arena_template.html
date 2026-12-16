@@ -11,7 +11,7 @@
 <style>
   :root{
     --bg:#dfe4cb; --bg-2:#cfd8b6; --surface:#f2e9cf; --surface-2:#e8dcb8; --surface-3:#dccf9e;
-    --surface-border:#c9b483; --ink:#2c3320; --ink-muted:#4f5a3e; --ink-soft:#7b8566;
+    --surface-border:#c9b483; --ink:#2c3320; --ink-muted:#4f5a3e; --ink-soft:#586345;
     --accent:#8e5418; --accent-strong:#7d4a15; --accent-ink:#fff6e4;
     --banner:#3f5c3a; --banner-2:#2f4a2c; --banner-ink:#eee6cd;
     --attack:#a5342a; --health:#3d6e2e;
@@ -154,7 +154,7 @@
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
       --bg:#141d12; --bg-2:#101609; --surface:#26211a; --surface-2:#332c21; --surface-3:#3d3323;
-      --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#8f8869;
+      --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#a29b7b;
       --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08;
       --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
       --attack:#e17564; --health:#82c25f; --wait:#6fb3e0; --wait-soft:#182634;
@@ -172,7 +172,7 @@
   }
   :root[data-theme="dark"]{
     --bg:#141d12; --bg-2:#101609; --surface:#26211a; --surface-2:#332c21; --surface-3:#3d3323;
-    --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#8f8869;
+    --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#a29b7b;
     --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08;
     --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
     --attack:#e17564; --health:#82c25f; --wait:#6fb3e0; --wait-soft:#182634;
@@ -1196,7 +1196,7 @@
   .cx-tag-hidden{background:var(--ink); color:var(--surface);}
   /* 2026-11-03 (package UI18, owner 22:08): the Codex tile's "Swarm [Lvl 1]" flags, for a skill the shown copy only gets at a later level */
   .cx-lvlsk{display:flex; flex-wrap:wrap; align-items:flex-start; gap:2px; margin-top:11px; /* 2026-12-16 (package UISWEEP4): the card's skill pips hang ~9 px below it; the label pills start under them */ min-width:0;}
-  .cx-lvlsk i{font-style:normal; font-size:10px; font-weight:800; line-height:14px; padding:0 6px; border-radius:999px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:var(--ink); color:var(--surface); opacity:.9;}
+  .cx-lvlsk i{font-style:normal; font-size:10px; font-weight:800; line-height:14px; padding:0 6px; border-radius:999px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:var(--ink); color:var(--surface); opacity:1;}
   .cx-sk-chip.is-mystery{border-style:dashed;}
   .cx-tag-event{left:auto; right:4px; top:4px; bottom:auto; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   /* 2026-10-22 (package GD2, owner: "Not available and Easter egg pills?pips are too large. Use a symbol like 🚫"): the admin's 🚫 Not
@@ -3975,14 +3975,14 @@
   .fr-waiting{margin-top:14px; padding:10px 12px; border-radius:10px; background:rgba(213,139,58,.15); display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
   .invite-modal{max-width:440px;}
   .inv-field{margin:12px 0;} .inv-label{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; opacity:.75; margin-bottom:6px;}
-  .inv-modes{display:flex; border-color:rgba(0,0,0,.2);} .inv-modes .tk-speed-btn{color:#2b2117;} .inv-modes .tk-speed-btn + .tk-speed-btn{border-left-color:rgba(0,0,0,.2);}
+  .inv-modes{display:flex; border-color:rgba(0,0,0,.2);} .inv-modes .tk-speed-btn{color:var(--ink);} /* 2026-12-16 (package A11Y2): was #2b2117, dark brown on the dark panel (1:1) */ .inv-modes .tk-speed-btn + .tk-speed-btn{border-left-color:rgba(0,0,0,.2);}
   .inv-blurb{font-size:12.5px; opacity:.8; margin:6px 0 0;}
   .inv-deck{font-size:13px; padding:8px 10px; border-radius:8px; background:rgba(63,191,90,.12);} .inv-deck.is-bad{background:rgba(217,65,43,.12);}
   .invite-banner{position:fixed; top:62px; left:50%; transform:translateX(-50%); z-index:1200; display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; max-width:min(560px, calc(100vw - 24px)); padding:10px 14px; border-radius:12px; background:#2c3a27; color:#f4ecd8; box-shadow:0 8px 24px rgba(0,0,0,.35); font-size:14px;}
   .invite-banner[hidden]{display:none;}
   .ib-actions{display:flex; gap:6px;}
   .shop-tabs{display:flex; gap:6px; margin-top:10px;}
-  .mk-panel .mk-tabs{display:flex; border-color:rgba(0,0,0,.2); margin-bottom:12px;} .mk-panel .tk-speed-btn{color:#2b2117;} .mk-panel .tk-speed-btn + .tk-speed-btn{border-left-color:rgba(0,0,0,.2);}
+  .mk-panel .mk-tabs{display:flex; border-color:rgba(0,0,0,.2); margin-bottom:12px;} .mk-panel .tk-speed-btn{color:var(--ink);} .mk-panel .tk-speed-btn + .tk-speed-btn{border-left-color:rgba(0,0,0,.2);}
   .mk-filters{display:grid; grid-template-columns:1fr auto auto; gap:8px; margin-bottom:12px;}
   .mk-filters input, .mk-filters select, .mk-sell select, .mk-sell input{height:40px; padding:0 10px; border-radius:10px; border:1px solid rgba(0,0,0,.2); font:inherit; background:#fffdf7; box-sizing:border-box;}
   .mk-grid{--cs-gap:12px; display:grid; grid-template-columns:repeat(auto-fill, var(--card-full-col)) /* 2026-10-30 (CS-A): the Full size */; justify-content:center; gap:12px var(--cs-gap);}
@@ -5000,7 +5000,7 @@
   .achv-ring > span{position:relative; display:flex; flex-direction:column; align-items:center; line-height:1; font-family:'Baloo 2';} .achv-ring b{font-size:22px;} .achv-ring small{font-size:10.5px; opacity:.7; margin-top:2px; font-variant-numeric:tabular-nums;}
   .achv-filters{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;}
   .achv-f{font:inherit; font-weight:700; font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--surface-border); background:transparent; color:inherit; cursor:pointer;}
-  .achv-f small{opacity:.6; font-variant-numeric:tabular-nums;} .achv-f.is-on{background:var(--accent-strong); border-color:var(--accent-strong); color:#fff;}
+  .achv-f small{opacity:.6; font-variant-numeric:tabular-nums;} .achv-f.is-on small{opacity:.95;} /* 2026-12-16 (package A11Y2): the count on the lit filter was 3.1:1 */ .achv-f.is-on{background:var(--accent-strong); border-color:var(--accent-strong); color:#fff;}
   .achv-f:focus-visible{outline:2px solid var(--accent-strong); outline-offset:2px;}
   .achv-group{margin-bottom:16px;} .achv-group h3{font-family:'Baloo 2'; font-size:16px; margin:0 0 8px; display:flex; align-items:baseline; gap:8px;} .achv-group h3 small{font-size:12px; opacity:.6; font-variant-numeric:tabular-nums;}
   .achv-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:10px;}
@@ -9550,9 +9550,9 @@
   .deck-switch-row{flex-wrap:wrap; gap:8px;}
   .deck-switcher{display:flex; gap:6px; flex-wrap:wrap; align-items:center; background:var(--surface); border:1px solid var(--surface-border); border-radius:14px; padding:4px;}
   .deck-chip{border:0; background:transparent; color:var(--ink-muted); font:700 13.5px 'Baloo 2',system-ui,sans-serif; padding:7px 12px; border-radius:10px; cursor:pointer; display:inline-flex; gap:4px; align-items:center; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .deck-chip.on{background:var(--accent); color:#fff;}
+  .deck-chip.on{background:var(--accent); color:var(--accent-ink);} /* 2026-12-16 (package A11Y2): white on the dark theme's light accent was 2.4:1 */
   .deck-chip:hover:not(.on){background:var(--surface-2); color:var(--ink);}
-  .dc-star{color:#e3b23c;} .deck-chip.on .dc-star{color:#ffe08a;}
+  .dc-star{color:#e3b23c;} .deck-chip.on .dc-star{color:var(--accent-ink);}
   .deck-chip-new{color:var(--accent-strong);}
   .codex-sub-tabs .btn.ghost{background:var(--surface); color:var(--ink); border-color:var(--surface-border);} /* '🃏 Deck' text was invisible on the dark page */
   .cx-fcount{display:inline-flex; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--accent); color:#fff; font-size:11px; align-items:center; justify-content:center; margin-left:4px;}
@@ -9878,7 +9878,7 @@
   .dt-slot:hover{transform:translateY(-3px); background:color-mix(in srgb, var(--gold, #e3b23c) 14%, transparent);}
   .dt-slot:focus-visible{outline:2px solid var(--gold, #e3b23c); outline-offset:2px;}
   .dt-tile{display:block;}
-  .dt-cap{display:flex; flex-direction:column; align-items:center; line-height:1.15; text-align:center; max-width:var(--card-full-w); color:var(--ink);}
+  .dt-cap{display:flex; flex-direction:column; align-items:center; line-height:1.15; text-align:center; max-width:var(--card-full-w); color:var(--ink); background:color-mix(in srgb, var(--surface) 88%, transparent); border-radius:8px; padding:1px 6px; /* 2026-12-16 (package A11Y2): the caption sat on the blurred card art */}
   .dt-cap span{font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted);}
   .dt-cap b{font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:var(--card-full-w);}
   .dt-change{position:absolute; top:8px; right:8px; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(20,14,8,.78); color:#ffe2a0; border:1px solid #c9a46a; opacity:0; transition:opacity .15s; pointer-events:none;}
@@ -12540,7 +12540,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .bk-run{min-height:18px; font:400 13px/1.3 'MedievalSharp','Baloo 2',serif; letter-spacing:.04em; color:var(--ink-soft); text-align:center; border-bottom:1px solid color-mix(in srgb, var(--surface-border) 70%, transparent); padding-bottom:4px; margin-bottom:10px;}
 .bk-body{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:12px; scrollbar-width:thin; touch-action:pan-y; /* 2026-10-19 (package CX): a page that scrolls inside used to take a sideways swipe as its own pan (pointercancel), so the swipe didn't turn */}
 .bk-measure{position:absolute; visibility:hidden; pointer-events:none; left:0; top:0; height:auto; overflow:visible; flex:none;}
-.bk-foot{text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-soft); padding-top:8px; min-height:20px;}
+.bk-foot{width:fit-content; margin:0 auto; padding-left:12px; padding-right:12px; background:var(--surface); border-radius:999px; color:var(--ink-muted) !important; /* 2026-12-16 (package A11Y2): the page number sat on the wood at 2.3:1 */ text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-soft); padding-top:8px; min-height:20px;}
 .bk-title{margin:4px 0 6px; font:400 30px/1.1 'MedievalSharp','Baloo 2',serif; text-align:center; color:var(--ink);}
 .bk-intro{margin:0 0 6px; font-size:14px; color:var(--ink-muted); text-align:center;}
 .bk-intro.bk-dmg-key{margin:14px 0 8px; padding-top:10px; border-top:1px dotted color-mix(in srgb, var(--ink-muted) 45%, transparent); font-size:13px; text-align:left;} /* 2026-10-22 (package DN) */
@@ -12850,7 +12850,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 #codexGrid.al-host .card-tile{width:100%;}
 #codexGrid.al-host .al-sleeve .cx-tile-wrap .cx-lock{top:-4px; left:-4px; font-size:12px; padding:2px 3px;}
 #codexGrid.al-host .card-tile.cx-editable{cursor:pointer;}
-.al-foot{text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-soft); padding-top:8px; margin-top:12px;} /* 2026-12-16 (package UISWEEP4): the last row's skill pips hang below its cards and met the page number */
+.al-foot{width:fit-content; margin-left:auto; margin-right:auto; padding-left:12px; padding-right:12px; background:var(--surface); border-radius:999px; color:var(--ink-muted) !important; /* 2026-12-16 (package A11Y2): as .bk-foot */ text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-soft); padding-top:8px; margin-top:12px;} /* 2026-12-16 (package UISWEEP4): the last row's skill pips hang below its cards and met the page number */
 .al-head-next{margin-top:14px;} .al-page .al-grid:not(:last-of-type){flex:0 0 auto;} /* 2026-11-18 (UI60): a page can hold several sections, each with its own title and divider */
 @media (max-width:560px){ .al-album{padding:6px;} .al-page{padding:8px 6px 6px;} .al-grid{gap:5px; --al-sleeve-x:3px;}
   /* 2026-10-19 (package CX, owner 14:07: "Show 16 cards on each page"): 4 × 4 on a phone too, in thinner sleeves */
@@ -12930,6 +12930,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 /* 2026-10-15 (click = +, Shift+click = −): the − corner takes a copy out with one tap on touch screens */
 #myDeckList .deck-stack{position:relative;}
 #myDeckList .dchip-minus{position:absolute; top:-6px; left:-6px; z-index:3; width:22px; height:22px; padding:0; border-radius:50%; border:1px solid rgba(0,0,0,.25); background:#fff6ea; color:#8a2a1e; font:900 15px/1 'Nunito',system-ui,sans-serif; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,.3); cursor:pointer; opacity:.8;}
+#myDeckList .dchip-minus::before{content:''; position:absolute; inset:-9px;} /* 2026-12-16 (package A11Y2, G3): the 22 px round button keeps its look, its tap area is 40 px */
 #myDeckList .dchip-minus:hover, #myDeckList .dchip-minus:focus-visible{opacity:1; background:#ffe1d6;}
 /* Per-copy looks in the Camp (2026-10-16, user: "...You have to take that shiny version and put it into your deck"): a Shiny or
    alt-art copy is its own stack in the pool and its own chip in the deck, with a small label saying which look it is. */
@@ -14217,7 +14218,7 @@ html[data-fx="none"] .home-menu-btn.home-play::after{animation:none; opacity:.3;
 .rk-tk-ico.is-bonus{padding:.06em .14em; border-radius:.32em; outline:.12em solid #d99a1c; outline-offset:.06em; box-shadow:0 0 0 .22em rgba(255,236,170,.8), 0 0 .5em .16em rgba(255,190,60,.75);}
 .rk-tk-ico.is-bonus i{right:-.5em; bottom:-.42em;}
 /* 2026-10-23 (TU2): Coming soon (the Promotion page, its Forge pointer), the Nest's Level 0 head, the Tutorial's way out to Map 0 */
-.tu2-soon-chip{display:inline-block; vertical-align:middle; margin-left:6px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--text, #2b2118); background:rgba(255,215,120,.35); border:1px dashed rgba(180,130,40,.7);}
+.tu2-soon-chip{display:inline-block; vertical-align:middle; margin-left:6px; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.02em; color:var(--ink); background:rgba(255,215,120,.35); border:1px dashed rgba(180,130,40,.7);}
 .forge-promote.is-soon{background:rgba(0,0,0,.06); border-style:dashed;}
 .forge-promote.is-soon .btn{margin-top:6px;}
 .tu2-promo-page{max-width:640px; margin:0 auto; text-align:center;}
@@ -14759,9 +14760,9 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 .ux-cx-kinds{display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin:0 0 10px;}
 .ux-kind-chips{display:flex; gap:6px; flex-wrap:wrap; flex:1 1 auto; min-width:0;}
 .ux-kind, .ux-lv{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(255,255,255,.06)); color:var(--ink); font:700 12.5px/1.1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap;}
-.ux-kind .ux-kind-n{font:800 11.5px/1 'Baloo 2',system-ui,sans-serif; padding:2px 6px; border-radius:999px; background:rgba(0,0,0,.25); min-width:1.4em; text-align:center;}
+.ux-kind .ux-kind-n{font:800 11.5px/1 'Baloo 2',system-ui,sans-serif; padding:2px 6px; border-radius:999px; background:rgba(0,0,0,.12); min-width:1.4em; text-align:center;}
 .ux-kind.on, .ux-lv.on{background:#e0b85a; border-color:#e0b85a; color:#2b1d10;} .ux-kind.on .ux-kind-n{background:rgba(43,29,16,.18);}
-.ux-kind.is-empty:not(.on){opacity:.75; border-style:dashed;} /* 2026-11-16 (A11Y2): .55 -> .75 (3:1 -> 4.5:1) */
+.ux-kind.is-empty:not(.on){opacity:.9; border-style:dashed;} /* 2026-11-16 (A11Y2): .55 -> .75 (3:1 -> 4.5:1) */
 .ux-kind:focus-visible, .ux-lv:focus-visible{outline:2px solid var(--accent-strong, #c77a1c); outline-offset:2px;}
 .ux-cx-level{display:inline-flex; border-radius:999px; overflow:hidden; border:1px solid var(--surface-border); flex:none;}
 .ux-cx-level .ux-lv{border:0; border-radius:0;} .ux-cx-level .ux-lv + .ux-lv{border-left:1px solid var(--surface-border);}
@@ -15901,7 +15902,7 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 /* 2026-11-08 (package UI35, owner 09:27 #3): the deck editor's Compact view (the Map cards chip: art disc, name, x N) and its Full art / Compact switch */
 .ui35-view{display:inline-flex; border:1px solid var(--surface-border); border-radius:999px; overflow:hidden; background:var(--surface-2);}
 .ui35-view-btn{border:0; background:transparent; padding:9px 12px; font:800 13px/1 'Nunito',system-ui,sans-serif; color:var(--ink); cursor:pointer; white-space:nowrap;}
-.ui35-view-btn[aria-pressed="true"]{background:var(--accent-strong, #8a5a1e); color:#fff;}
+.ui35-view-btn[aria-pressed="true"]{background:var(--accent-strong, #8a5a1e); color:var(--accent-ink);} /* 2026-12-16 (package A11Y2): white on the dark theme's light accent was 1.8:1 */
 .ui35-view-btn:focus-visible{outline:2px solid var(--accent-strong, #8a5a1e); outline-offset:-2px;}
 #myDeckList.ui35-cmp{display:flex; flex-wrap:wrap; gap:8px 8px; padding:12px 8px 8px;}
 .deck-list-mini .dchip.ui35-dchip{position:relative; display:inline-flex; align-items:center; gap:4px; background:none; border:0; padding:0; max-width:100%; cursor:pointer;}
@@ -16649,7 +16650,7 @@ summary:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px;} 
 .dialogue-dock .dlg-name, .dlg-name, .achv-reward-preview .hud-pill, .inv-new, .conquest-node .cn-kind, .map-node .map-node-code, .map-node-hidden.is-gated .map-node-code{font-size:11px;} /* 9.5-10.5 px labels */
 #appWrap small, .cx-lvlsk i{font-size:max(11px, .83em);} /* 10-10.8 px helper lines and the Codex skill labels */
 #appWrap :is(.pb-shortcuts, .codex-sub-tabs, .play-subtabs).has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);}
-#appWrap:not(.in-match) .btn:not(.small){min-height:44px;} /* 2026-12-16 (package A11Y2, G3): main game buttons >= 44 px tall (were 42) */
+#appWrap:not(.in-match) .btn:not(.small), .btn.big{min-height:44px;} /* 2026-12-16 (package A11Y2, G3): main game buttons >= 44 px tall (were 42) */
 @media (max-width:560px){
   .btn.small, #appWrap:not(.in-match) :not(.codex-sub-tabs) > .btn.small, .pg-tab.pg-corner, .modal-close-btn, .dlg-hide, .topbar .dungeon-key-btn{min-height:40px;}
   .modal-close-btn, .dlg-hide, .pg-tab.pg-corner, #appWrap:not(.in-match) .ux-lv{min-width:40px;} #signInBannerGoogle, #signInBannerLater, #appWrap #conquestFsBtn, #appWrap .cx-score-achv{min-height:40px;} #conquestFsBtn{width:40px; height:40px;} #appWrap #conquestAdminBtn{width:40px; height:40px;} /* 2026-12-07 (UXB): 🚨 as wide as ⛶ so it sits exactly under it (was 38 vs 40) */ .dlg-hide{width:40px; height:40px; line-height:40px;} .modal-close-btn{width:40px; height:40px;} .topbar .dungeon-key-btn{min-width:40px;}

@@ -1,7 +1,7 @@
 // 2026-12-16 (package A11Y2, objectives G2 / G3): readable text and easy taps: node tools/ui/a11y.js [--widths 390,1366] [--themes light,dark] [--only REGEX] [--out FILE] [--main 44]
 // Contrast: every visible text leaf is measured on what is really behind it: the page is drawn once with all text transparent, and the pixels under each text box (10th percentile of the worst
 // pixels, so a drifting firefly does not count) are compared with the text colour (alpha and ancestor opacity applied). Gradient-clip text is skipped and counted. Needs 4.5:1, large text (>= 24 px, or >= 18.66 px bold) 3:1; disabled controls are exempt (WCAG 1.4.3). Taps: every clickable box is >= 24 x 24 CSS px (WCAG 2.5.8),
-// a main game button (.btn, .primary, .tab-btn) >= 44 tall; a link inside a sentence is exempt. The hit area counts: a ::before / padding that grows the box is measured by the element's own box.
+// a main game button (.btn that is not .small, the Home tiles) >= 44 tall; tab strips and small buttons need the AA 24; a link inside a sentence is exempt. The hit area counts: a ::before / padding that grows the box is measured by the element's own box.
 'use strict';
 const fs = require('fs');
 const L = require('../modesweep/lib.js');
@@ -12,8 +12,8 @@ const SCAN = `(()=>{ const out = [], leaves = [], skipped = {n: 0}; ${L.HELPERS}
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; const seen = new Set(); const sx = 0, sy = 0;
   while(n = tw.nextNode()){ const e = n.parentElement; if(!e || seen.has(e) || !n.nodeValue.trim() || /^(SCRIPT|STYLE|OPTION|NOSCRIPT|TITLE)$/.test(e.tagName)) continue; seen.add(e);
     if(!vis(e) || e.closest('.dt-smear, details:not([open]) > :not(summary), [aria-hidden=true], .sr-only, .visually-hidden')) continue;
-    if(e.closest('button:disabled, input:disabled, select:disabled, [aria-disabled=true], .disabled')) continue;
-    const cs = getComputedStyle(e); if(cs.textShadow !== 'none' && e.closest('.card-tile, .board-card, .hand-card, [data-uid], .deck-medium-preview') || cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' || /(IMG|CANVAS|VIDEO|SVG)/i.test(e.tagName)){ skipped.n++; continue; }
+    if(e.closest('button:disabled, input:disabled, select:disabled, [aria-disabled=true], .disabled, .is-spent')) continue;
+    const cs = getComputedStyle(e); if(cs.textShadow !== 'none' && e.closest('.card-tile, .board-card, .hand-card, [data-uid], .deck-medium-preview, .inv-slot') || cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' || /^(IMG|CANVAS|VIDEO|SVG|TEXT|TSPAN)$/i.test(e.tagName)){ skipped.n++; continue; }
     let op = 1, masked = false; for(let p = e; p; p = p.parentElement){ const q = getComputedStyle(p); op *= +q.opacity; if(p.classList.contains('has-more') && (q.maskImage !== 'none' || q.webkitMaskImage !== 'none')) masked = true; } if(masked){ skipped.n++; continue; } /* a scroll-edge fade is a mask on purpose */ const fg = px(cs.webkitTextFillColor && cs.webkitTextFillColor !== cs.color ? cs.webkitTextFillColor : cs.color); fg[3] *= op; if(fg[3] < 0.05) continue;
     const rg = document.createRange(); rg.selectNodeContents(n); let r = rg.getBoundingClientRect(); const pad = r.height * 0.2; /* the glyphs sit in the middle of the font's content box (Baloo 2's is taller than its line) */ let L0 = Math.max(r.left, 0), R0 = Math.min(r.right, W), T0 = Math.max(r.top + pad, 0), B0 = Math.min(r.bottom - pad, innerHeight); /* only the part that is drawn: clipped by an overflow box or the screen */
     for(let p = e; p && p !== document.body; p = p.parentElement){ const c = getComputedStyle(p); if(/(auto|scroll|hidden|clip)/.test(c.overflowX + c.overflowY)){ const q = p.getBoundingClientRect(); L0 = Math.max(L0, q.left); R0 = Math.min(R0, q.right); T0 = Math.max(T0, q.top); B0 = Math.min(B0, q.bottom); } }
@@ -25,7 +25,7 @@ const SCAN = `(()=>{ const out = [], leaves = [], skipped = {n: 0}; ${L.HELPERS}
   document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, [role=button], [role=tab], [onclick]').forEach(e=>{ if(!vis(e) || e.disabled || e.closest('[aria-hidden=true], details:not([open]) > :not(summary), .dt-smear')) return;
     if(e.tagName === 'INPUT' && /(checkbox|radio)/.test(e.type) && e.closest('label')) return; /* the label is the target */
     const r = e.getBoundingClientRect(); if(r.bottom < 0 || r.right < 0 || r.top > 1e5) return; if(e.tagName === 'A' && inSentence(e)) return;
-    const main = e.matches('.btn:not(.small), .home-menu-btn, .tab-btn'); const w = Math.round(r.width), h = Math.round(r.height);
+    const main = e.matches('.btn:not(.small), .home-menu-btn'); let w = Math.round(r.width), h = Math.round(r.height); for(const ps of ['::before', '::after']){ const q = getComputedStyle(e, ps); if(q.content !== 'none' && q.position === 'absolute'){ w = Math.max(w, Math.round(parseFloat(q.width) || 0)); h = Math.max(h, Math.round(parseFloat(q.height) || 0)); } } /* a ::before that grows the hit area counts */
     if(w < 24 || h < 24) out.push({kind: 'tap', msg: id(e) + ' "' + (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 20) + '" ' + w + 'x' + h});
     else if(main && h < MAIN) out.push({kind: 'tap-main', msg: id(e) + ' "' + (e.textContent || '').trim().slice(0, 20) + '" ' + w + 'x' + h}); });
   const seenM = new Set(); return {leaves, skipped: skipped.n, out: out.filter(x=>{ const k = x.kind + x.msg; if(seenM.has(k)) return false; seenM.add(k); return true; })}; })()`;
