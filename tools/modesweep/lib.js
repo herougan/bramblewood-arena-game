@@ -1,0 +1,46 @@
+// 2026-12-16 (package MODESWEEP1): the sweep's harness: a static server, a page with the error taps, the generic checks.
+'use strict';
+const fs = require('fs'), path = require('path'), http = require('http'), cp = require('child_process');
+const ROOT = path.join(__dirname, '..', '..');
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2'};
+function pwLib(){ try{ return require('playwright'); }catch(e){ return require(path.join(cp.execSync('npm root -g').toString().trim(), 'playwright')); } }
+const serve = ()=> new Promise(res=>{ const s = http.createServer((q, r)=>{ let p = decodeURIComponent(q.url.split('?')[0]); if(p === '/') p = '/index.html'; const f = path.join(ROOT, p);
+  fs.readFile(f, (e, b)=>{ if(e){ r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': TYPES[path.extname(f)] || 'application/octet-stream'}); r.end(b); }); }); s.listen(0, '127.0.0.1', ()=> res(s)); });
+// the player has seen the tutorials and tips; the sweep starts where a returning player does
+const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_pitch_open_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1');"
+  + "localStorage.setItem('bramblewood_arena_faction','otters'); localStorage.setItem('bramblewood_map_revealed_v1','[\"*\"]'); sessionStorage.setItem('bramblewood_seen_splash','1');"
+  + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
+const DECK = {'ash-moth':1, 'pit-glutton':1, 'tide-spirit':1, 'cinder-gecko':2, 'ember-jackal':2, 'magma-wraith':1, 'firefly-swarm':1, 'pumice-beetle':1, 'puppeteer-imp':1, 'ember-centipede':1,
+  'ash-cloud-condor':1, 'magma-salamander':1, 'sulfur-vent-crab':1, 'ashwing-ptarmigan':1, 'blackmass-acolyte':1, 'the-contradiction':1, 'ossuary-lammergeier':1, 'rimefire-salamander':1};
+const sleep = ms=> new Promise(r=> setTimeout(r, ms));
+// one browser, a page per case; findings go to out.findings as {case, w, kind, msg}
+async function open(b, url, w, h, o){ o = o || {};
+  const ctx = await b.newContext({viewport: {width: w, height: h}, isMobile: w < 700, hasTouch: w < 700, deviceScaleFactor: 1});
+  const pg = await ctx.newPage(); pg.ctx = ctx; pg.errs = [];
+  pg.on('pageerror', e=> pg.errs.push('pageerror: ' + String(e).slice(0, 200)));
+  pg.on('console', m=>{ if(m.type() === 'error'){ const t = m.text(); if(!/Failed to load resource|net::ERR|favicon|supabase|ERR_NAME_NOT_RESOLVED/i.test(t)) pg.errs.push('console.error: ' + t.slice(0, 200)); } });
+  for(const x of (o.init || [])) await pg.addInitScript(x);
+  await pg.addInitScript(SKIP); await pg.goto(url); await pg.waitForTimeout(o.boot || 2500);
+  await pg.evaluate(async({deck})=>{ try{ await cloudInitPromise; }catch(e){}
+    Object.keys(CARD_DEFS_BASELINE).forEach(id=>{ delete CARD_DEFS_BASELINE[id].unattainable; if(liveCards[id]) delete liveCards[id].unattainable; }); try{ invalidateCardDefs(); }catch(e){}
+    FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); myDeckCounts = Object.assign({}, deck); Object.entries(deck).forEach(([id, k])=>{ for(let i = 0; i < k; i++) unlockCardForPlayer(id, 'test'); });
+    myLeaderId = 'thistle-baron'; myCurrencies.energy = 60; saveCurrencies && saveCurrencies(); saveEnergyState({current: 60, lastRegenAt: Date.now()}); refreshEnergyHud();
+    window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; try{ skipTriggerLesson(); }catch(e){} }, {deck: DECK});
+  return pg; }
+// ---- generic checks on what is on screen now (a visible, laid-out box) ----
+const SCAN = `(()=>{ const out = []; const vis = e=>{ const r = e.getBoundingClientRect(); if(r.width < 4 || r.height < 4) return false; const cs = getComputedStyle(e);
+    if(cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.1) return false; for(let p = e; p && p !== document.body; p = p.parentElement){ const c = getComputedStyle(p); if(c.display === 'none' || c.visibility === 'hidden' || (+c.opacity === 0)) return false; } return true; };
+  const W = innerWidth, id = e=> (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).slice(0, 2).join('.') : '') || e.tagName;
+  // text that runs out of its box: a clipped or overflowing label (not a scroller)
+  document.querySelectorAll('button, .btn, .chip, .tab-btn, .pill, .badge, h1, h2, h3, .card-name, .tile-name, label').forEach(e=>{ if(!vis(e) || !e.textContent.trim()) return; const cs = getComputedStyle(e);
+    if(/(auto|scroll)/.test(cs.overflowX)) return; if(cs.textOverflow === 'ellipsis') return; if(e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0 && !e.querySelector('svg, img, canvas'))
+      out.push({kind: 'overflow', msg: id(e) + ' "' + e.textContent.trim().slice(0, 30) + '" ' + e.scrollWidth + '>' + e.clientWidth}); });
+  // a control outside the screen sideways
+  document.querySelectorAll('button, a[href], input, select, [role=button]').forEach(e=>{ if(!vis(e)) return; const r = e.getBoundingClientRect(); if(r.left < -2 || r.right > W + 2){ let p = e, scr = false; while(p = p.parentElement){ const c = getComputedStyle(p); if(/(auto|scroll)/.test(c.overflowX) && p.scrollWidth > p.clientWidth){ scr = true; break; } } if(!scr) out.push({kind: 'offscreen', msg: id(e) + ' x ' + Math.round(r.left) + '..' + Math.round(r.right) + ' of ' + W}); } });
+  // a control that something else covers at its centre (only when no dialog is open)
+  if(!document.querySelector('.bw-dialog, .modal, [role=dialog], .confirm-wrap, .coach-tip, .vs-screen')) document.querySelectorAll('button, .btn, .tab-btn').forEach(e=>{ if(!vis(e) || e.disabled) return; const r = e.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > W) return; let p = e, clipped = false; while(p = p.parentElement){ const c = getComputedStyle(p); if(/(auto|scroll|hidden)/.test(c.overflowY + c.overflowX)){ const q = p.getBoundingClientRect(); if(r.top < q.top - 1 || r.bottom > q.bottom + 1 || r.left < q.left - 1 || r.right > q.right + 1){ clipped = true; break; } } } if(clipped) return;
+    const x = Math.min(Math.max(r.left + r.width / 2, 1), W - 1), y = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1), t = document.elementFromPoint(x, y);
+    if(t && t !== e && !e.contains(t) && !t.contains(e) && getComputedStyle(t).pointerEvents !== 'none') out.push({kind: 'covered', msg: id(e) + ' "' + e.textContent.trim().slice(0, 24) + '" under ' + id(t)}); });
+  return out.slice(0, 12); })()`;
+module.exports = {ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};
