@@ -907,9 +907,9 @@
    "log": "docs/design/skalign2-2026-12-17.md",
    "status": "running",
    "started": "2026-12-17T01:01:33",
-   "updated": "2026-12-17T01:27:33",
+   "updated": "2026-12-17T02:56:00",
    "last_log_line": "- PUZZLE1 pool check (cards that were unassigned: `unattainable` with no giver): saiga (awaitingSource) and musk-ox-matriarch are `unattainable: true`, so the pool likely held them; they now sit on th",
-   "review": "FIX_FIRST"
+   "review": "SHIP"
   },
   {
    "id": "DECIDE1",
