@@ -43,9 +43,11 @@ async function open(b, url, w, h, o){ o = o || {};
     { const pl = pushLog; pushLog = ev=>{ window.__logN = (window.__logN || 0) + 1; return pl(ev); }; } /* the sweep's "is anything still happening" counter */ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; try{ skipTriggerLesson(); }catch(e){} }, {deck: DECK});
   pg.live = true; return pg; }
 // ---- generic checks on what is on screen now (a visible, laid-out box) ----
-const SCAN = `(()=>{ const out = []; const vis = e=>{ const r = e.getBoundingClientRect(); if(r.width < 4 || r.height < 4) return false; const cs = getComputedStyle(e);
+// 2026-12-16 (package UISWEEP4): vis / W / id are shared with tools/ui/overlaps.js
+const HELPERS = `const vis = e=>{ const r = e.getBoundingClientRect(); if(r.width < 4 || r.height < 4) return false; const cs = getComputedStyle(e);
     if(cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.1) return false; for(let p = e; p && p !== document.body; p = p.parentElement){ const c = getComputedStyle(p); if(c.display === 'none' || c.visibility === 'hidden' || (+c.opacity === 0)) return false; } return true; };
-  const W = innerWidth, id = e=> (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).slice(0, 2).join('.') : '') || e.tagName;
+  const W = innerWidth, id = e=> (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).slice(0, 2).join('.') : '') || e.tagName;`;
+const SCAN = `(()=>{ const out = []; ${HELPERS}
   // text that runs out of its box: a clipped or overflowing label (not a scroller)
   document.querySelectorAll('button, .btn, .chip, .tab-btn, .pill, .badge, h1, h2, h3, .card-name, .tile-name, label').forEach(e=>{ if(!vis(e) || !e.textContent.trim()) return; const cs = getComputedStyle(e);
     if(/(auto|scroll)/.test(cs.overflowX)) return; if(cs.textOverflow === 'ellipsis') return; if(e.scrollWidth > e.clientWidth + 3 && e.clientWidth > 0 && !e.querySelector('svg, img, canvas'))
@@ -59,4 +61,4 @@ const SCAN = `(()=>{ const out = []; const vis = e=>{ const r = e.getBoundingCli
     if(t && t !== e && !e.contains(t) && !t.contains(e) && getComputedStyle(t).pointerEvents !== 'none' && !t.closest('.pass-overlay, .winloss-overlay, .rr-dim, .rr-stage, .signin-banner, .toast, #toastHost, .toast-stack, .topbar, .level-up, .lvl-up')) out.push({kind: 'covered', msg: id(e) + ' "' + e.textContent.trim().slice(0, 24) + '" under ' + id(t)}); });
   return out.slice(0, 12); })()`;
 const PLAIN_SB = FAKE_SB.replace('{data:true, error:null}', '{data:false, error:null}'); // the signed-in tester is not an admin
-module.exports = {FAKE_SB: PLAIN_SB, ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};
+module.exports = {HELPERS, FAKE_SB: PLAIN_SB, ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};

@@ -499,6 +499,7 @@
   .signin-banner.show{transform:translate(-50%,0);}
   .signin-banner-actions{display:flex; gap:6px;}
   .signin-banner .btn{white-space:nowrap;}
+  body.has-signin-banner #appWrap:not(.in-match){padding-bottom:var(--signin-h,150px);} /* 2026-12-16 (package UISWEEP4): scrolls clear of the banner: no button hides under it */
   .signin-banner .btn.ghost{color:#f4efdc; border-color:rgba(255,255,255,.3); background:transparent;}
   .toast-host{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:1150; display:flex; flex-direction:column; gap:8px; align-items:center; pointer-events:none; width:min(92vw,440px);}
   .toast-host.at-top{bottom:auto; top:calc(14px + env(safe-area-inset-top, 0px));}
@@ -1194,7 +1195,7 @@
   .cx-tag{position:absolute; left:4px; bottom:4px; z-index:6; font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); pointer-events:none;}
   .cx-tag-hidden{background:var(--ink); color:var(--surface);}
   /* 2026-11-03 (package UI18, owner 22:08): the Codex tile's "Swarm [Lvl 1]" flags, for a skill the shown copy only gets at a later level */
-  .cx-lvlsk{display:flex; flex-wrap:wrap; align-items:flex-start; gap:2px; margin-top:3px; min-width:0;}
+  .cx-lvlsk{display:flex; flex-wrap:wrap; align-items:flex-start; gap:2px; margin-top:11px; /* 2026-12-16 (package UISWEEP4): the card's skill pips hang ~9 px below it; the label pills start under them */ min-width:0;}
   .cx-lvlsk i{font-style:normal; font-size:10px; font-weight:800; line-height:14px; padding:0 6px; border-radius:999px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:var(--ink); color:var(--surface); opacity:.9;}
   .cx-sk-chip.is-mystery{border-style:dashed;}
   .cx-tag-event{left:auto; right:4px; top:4px; bottom:auto; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
@@ -11859,6 +11860,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 @keyframes counterSlide{from{translate:0 -24px; opacity:0} to{translate:0 0; opacity:1}}
 @media (max-width:560px){ .shop-counter{grid-template-columns:auto 1fr;} .shop-counter .counter-act{grid-column:1 / -1;} .shop-counter .counter-act .btn{width:100%;} .shelf-row.is-stepped{grid-template-columns:1fr;} .shelf-step.is-high{transform:none;} }
 @media (prefers-reduced-motion: reduce){ .shelf-item, .booster::before{transition:none;} .shop-counter.is-new .counter-goods{animation:none;} }
+#conquestCanvas .map-spot{transition:left .3s ease;} /* 2026-12-16 (package UISWEEP4): a stop that steps aside slides */
 #conquestCanvas .map-node, #conquestCanvas .map-spot{scale:var(--icon-scale, 1);}
 /* 2026-10-15 (user: "The lines linking items on the conquest map are offset."): the `scale` property is applied around the box's centre
    *after* the translate(-50%,-50%) that puts that centre on the map point, so every shrunk marker drifted (1 - scale) × half its size
@@ -12848,7 +12850,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 #codexGrid.al-host .card-tile{width:100%;}
 #codexGrid.al-host .al-sleeve .cx-tile-wrap .cx-lock{top:-4px; left:-4px; font-size:12px; padding:2px 3px;}
 #codexGrid.al-host .card-tile.cx-editable{cursor:pointer;}
-.al-foot{text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-soft); padding-top:8px;}
+.al-foot{text-align:center; font:700 12px/1 'Baloo 2',system-ui,sans-serif; color:var(--ink-soft); padding-top:8px; margin-top:12px;} /* 2026-12-16 (package UISWEEP4): the last row's skill pips hang below its cards and met the page number */
 .al-head-next{margin-top:14px;} .al-page .al-grid:not(:last-of-type){flex:0 0 auto;} /* 2026-11-18 (UI60): a page can hold several sections, each with its own title and divider */
 @media (max-width:560px){ .al-album{padding:6px;} .al-page{padding:8px 6px 6px;} .al-grid{gap:5px; --al-sleeve-x:3px;}
   /* 2026-10-19 (package CX, owner 14:07: "Show 16 cards on each page"): 4 × 4 on a phone too, in thinner sleeves */
@@ -12916,7 +12918,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 /* 2026-10-23 (package PG): the deck's copy limit on a pool card: in your deck / most per deck (Common 5 … Very Rare 2, higher 1) */
 .pool-stack .pg-limit{position:absolute; left:-3px; top:-5px; z-index:3; padding:0 6px; border-radius:999px; font:800 10.5px/1.45 'Baloo 2',system-ui,sans-serif; color:#eaf2ff; background:#24324a; box-shadow:0 0 0 2px #7aa2d6; pointer-events:none;}
 .pool-stack .pg-limit.is-max{background:#4a2a24; box-shadow:0 0 0 2px #e07a5f; color:#ffe9e2;}
-.pg-locked-map{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;}
+.pg-locked-map{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; position:relative; z-index:30; padding:14px 16px; border-radius:14px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border);} /* 2026-12-16 (package UISWEEP4): a card of its own over the dark map art, above the map-title card that plays over a locked map */
 .pg-locked-map p{margin:0; max-width:46ch;}
 .pool-stack.is-finish .ps-count{box-shadow:0 0 0 2px #c4b5fd;}
 #myDeckPool{padding-right:10px;}

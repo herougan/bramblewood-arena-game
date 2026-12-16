@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '4eb4db292ab2', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '0166722c6259', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9794,7 +9794,9 @@ function showToast(message, kind){
   t.className = 'toast' + (kind ? ' toast-'+kind : '');
   t.setAttribute('role', 'status');
   t.textContent = message;
-  while(host.children.length >= 4) host.firstElementChild.remove();
+  const cap = innerWidth <= 560 ? 1 : 4, urgent = el=> /toast-(error|warn)/.test(el.className), isUrgent = kind === 'error' || kind === 'warn';
+  if(!isUrgent && host.children.length >= cap && cap === 1 && urgent(host.firstElementChild)){ setTimeout(()=> showToast(message, kind), 1200); return; }
+  while(host.children.length >= cap){ const v = [...host.children].find(c=> !urgent(c)) || host.firstElementChild; v.remove(); }
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){}
   requestAnimationFrame(()=> t.classList.add('show'));
@@ -10584,6 +10586,7 @@ function showSignInBanner(){
       <button type="button" class="btn small ghost" id="signInBannerLater">It's okay</button>
     </span>`;
   document.body.appendChild(bar);
+  document.body.classList.add('has-signin-banner'); document.body.style.setProperty('--signin-h', (bar.offsetHeight + 90) + 'px');
   requestAnimationFrame(()=> bar.classList.add('show'));
   try{ fxHook('banner', bar); }catch(e){}
   document.getElementById('signInBannerLater').addEventListener('click', ()=>{ try{ sessionStorage.setItem('bw_signin_later', '1'); }catch(e){} hideSignInBanner(); });
@@ -10592,7 +10595,7 @@ function showSignInBanner(){
     catch(err){ showToast((err && err.message) || TX('toast.google-sign-in-failed-try-again'), 'error'); }
   });
 }
-function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); }
+function hideSignInBanner(){ const b = document.getElementById('signInBanner'); if(b) b.remove(); document.body.classList.remove('has-signin-banner'); }
 const RANK_TIERS = ['Sprout','Sapling','Thicket','Heartwood','Elderwood','Starwood'];
 const RANK_MEAN = 1500, RANK_SD = 300;
 const RANK_Z_EDGES = [-1.5, -0.75, 0, 0.75, 1.5];
@@ -13622,13 +13625,81 @@ function progressUnionCloud(cloud){
 }
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
 PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
+const SYNC3_MERGE = (()=>{
+  const J = s=>{ try{ return s == null ? undefined : JSON.parse(s); }catch(e){ return undefined; } };
+  const isObj = v=> !!v && typeof v === 'object' && !Array.isArray(v), isArr = Array.isArray, n = v=>{ v = Number(v); return isFinite(v) ? v : 0; };
+  const via = (ok, fn, blank)=> (a, b)=>{ const B = J(b); if(!ok(B)) return a != null ? a : b; let A = J(a); const mine = ok(A);
+    if(!mine){ if(!blank) return b; A = blank(); }
+    const r = JSON.stringify(fn(A, B)); return mine && r === JSON.stringify(A) ? a : r; };
+  const intMax = (a, b)=>{ const y = parseInt(b, 10); if(!isFinite(y)) return a != null ? a : b; const x = parseInt(a, 10); return isFinite(x) && x >= y ? a : b; };
+  const union = (x, y)=>{ x = isArr(x) ? x : []; const s = new Set(x.map(v=> JSON.stringify(v)));
+    return x.concat((isArr(y) ? y : []).filter(v=>{ const k = JSON.stringify(v); if(s.has(k)) return false; s.add(k); return true; })); };
+  const unionOf = (r, A, B, f)=>{ if(isArr(A[f]) || isArr(B[f])) r[f] = union(A[f], B[f]); };
+  const addMissing = (x, y)=>{ const r = Object.assign({}, isObj(x) ? x : {}); if(isObj(y)) Object.keys(y).forEach(k=>{ if(!(k in r)) r[k] = y[k]; }); return r; };
+  const perId = pick=> (A, B)=>{ const r = Object.assign({}, A); Object.keys(B).forEach(k=>{ r[k] = k in A ? pick(A[k], B[k]) : B[k]; }); return r; };
+  const larger = (x, y)=> n(y) > n(x) ? y : x, longer = (x, y)=> (isArr(y) ? y.length : 0) > (isArr(x) ? x.length : 0) ? y : x;
+  const num = v=> v == null || v === '' || !isFinite(Number(v)) ? -Infinity : Number(v);
+  const maxOf = (A, B, fields)=>{ const r = Object.assign({}, A); fields.forEach(f=>{ if(num(B[f]) > num(A[f])) r[f] = B[f]; }); return r; };
+  const newer = (A, B, f)=> String(B[f] || '') > String(A[f] || '') ? B : A;
+  const nest = (A, B)=>{ const r = Object.assign({}, A);
+    if(Number.isFinite(B.built) && !(Number.isFinite(A.built) && A.built >= B.built)) r.built = B.built;
+    if(!A.nurse && B.nurse) r.nurse = B.nurse; return r; };
+  const factionPool = (A, B)=>{ const r = maxOf(A, B, ['v', 'collected', 'received', 'wins', 'trackTo']);
+    const sa = isObj(A.seen) ? A.seen : {}, sb = isObj(B.seen) ? B.seen : {}; r.seen = addMissing(sa, sb);
+    const la = isObj(A.left) ? A.left : {}, lb = isObj(B.left) ? B.left : {}, left = Object.assign({}, la);
+    Object.keys(lb).forEach(id=>{ if(!(id in la) || n(lb[id]) < n(la[id])) left[id] = lb[id]; }); r.left = left;
+    if(isObj(A.given) || isObj(B.given)) r.given = perId(larger)(isObj(A.given) ? A.given : {}, isObj(B.given) ? B.given : {});
+    const ga = isArr(A.growth) ? A.growth : [], gb = isArr(B.growth) ? B.growth : [];
+    r.growth = ga.filter(id=> gb.includes(id) || !sb[id]).concat(gb.filter(id=> !ga.includes(id) && !sa[id]));
+    return r; };
+  const tavern = (A, B)=>{ if(A.wk !== B.wk) return newer(A, B, 'wk'); const r = Object.assign({}, A); unionOf(r, A, B, 'taken'); if(!(A.ids || []).length && (B.ids || []).length) r.ids = B.ids; return r; };
+  const wanderer = (A, B)=>{ if(A.day !== B.day) return newer(A, B, 'day'); const r = maxOf(A, B, ['mystery']);
+    if(B.bought && !A.bought) r.bought = true; if(B.found && !A.found){ r.found = true; if(B.where) r.where = B.where; } return r; };
+  const obj = fn=> via(isObj, fn), list = via(isArr, union), perIdMax = via(isObj, perId(larger)), stamped = (f, fn)=> via(v=> isObj(v) && !!v[f], fn);
+  return {
+    'bramblewood_forge_tier_v1': intMax,
+    'bramblewood_deck_slots_v1': intMax,
+    'bramblewood_shop_kit_v1': intMax,
+    'bramblewood_shop_bread_v1': intMax,
+    'bramblewood_raid_ticket_cycle_v1': intMax,
+    'bramblewood_arena_prestige': perIdMax,
+    'bramblewood_castle_levels': perIdMax,
+    'bramblewood_wildpaths_v1': perIdMax,
+    'bramblewood_nest_species_v1': perIdMax,
+    'bramblewood_arena_card_dups_lifetime': perIdMax,
+    'bramblewood_dups_fed_v1': perIdMax,
+    'bramblewood_castles_owned_v1': list,
+    'bramblewood_arena_achievements': list,
+    'bramblewood_card_rewards_claimed_v1': list,
+    'bramblewood_auto_s_v1': list,
+    'bramblewood_subfactions_v1': list,
+    'bramblewood_card_rewards_got_v1': obj(perId(union)),
+    'bramblewood_arena_achv_cards_v1': obj(perId(longer)),
+    'bramblewood_res3_level_track_v1': obj((A, B)=> maxOf(A, B, ['granted'])),
+    'bramblewood_arena_stats': obj((A, B)=> maxOf(A, B, ['played', 'wins', 'losses', 'draws', 'bestWinStreak'])),
+    'bramblewood_hidden_skirmishes_v1': obj((A, B)=> Object.assign({}, A, {found: addMissing(A.found, B.found), popped: addMissing(A.popped, B.popped)})),
+    'bramblewood_nest_v1': via(isObj, nest, ()=> ({})),
+    'bramblewood_faction_pool_v2': obj(factionPool),
+    'bramblewood_tavern_week_v1': stamped('wk', tavern),
+    'bramblewood_wanderer_v1': stamped('day', wanderer),
+    'bramblewood_gd_pay_day_v1': stamped('day', (A, B)=> A.day !== B.day ? newer(A, B, 'day') : maxOf(A, B, ['n'])),
+  };
+})();
+try{ Object.keys(SYNC3_MERGE).forEach(k=>{ if(!PROGRESS_KEYS.includes(k)) PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = SYNC3_MERGE[k]; }); }catch(e){}
+const SYNC3_RELOAD = {
+  'bramblewood_arena_prestige': ()=>{ myCardPrestige = loadCardPrestige(); invalidateCardDefs(); },
+  'bramblewood_castle_levels': ()=>{ myCastleLevels = JSON.parse(localStorage.getItem('bramblewood_castle_levels') || '{}') || {}; },
+  'bramblewood_arena_achievements': ()=>{ myClaimedAchievements = loadClaimedAchievements(); },
+  'bramblewood_arena_card_dups_lifetime': ()=>{ myCardDupsLifetime = loadCardDupsLifetime(); },
+  'bramblewood_dups_fed_v1': ()=>{ myDupsFed = JSON.parse(localStorage.getItem('bramblewood_dups_fed_v1') || '{}') || {}; },
+};
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
 Promise.resolve().then(expeditionRegisterSave);
 function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
 Promise.resolve().then(expeditionLateDraw);
 let expeditionOnSaveChanged = null;
-function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
+function expeditionSaveChanged(k){ try{ const f = typeof SYNC3_RELOAD !== 'undefined' && SYNC3_RELOAD[k]; if(f) f(); }catch(e){}   try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
@@ -14485,6 +14556,19 @@ const AREA_SPRITE_OF = {arena:'arena', nest:'nest', forge:'forge', market:'marke
 function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(key)) ? 'dungeon' : null); }
 function areaSpriteHTML(name, fallback){
   return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
+}
+function spreadMapSpots(canvas){
+  if(!canvas || decorEditing()) return; const cr = canvas.getBoundingClientRect(); if(!cr.width) return;
+  const box = e=>{ const n = e.querySelector('.map-spot-name'), ra = e.getBoundingClientRect()  , rn = n ? n.getBoundingClientRect() : ra;
+    return {l: Math.min(ra.left, rn.left), r: Math.max(ra.right, rn.right), t: Math.min(ra.top, rn.top), b: Math.max(ra.bottom, rn.bottom)}; };
+  const hit = (a, b, dx)=> a.l + dx < b.r && a.r + dx > b.l && a.t < b.b && a.b > b.t;
+  const sp = [...canvas.querySelectorAll('.map-spot:not(.ui6-map-hidden)')].filter(e=> e.offsetParent).map(e=> ({e, r: box(e)})).sort((a, b)=> a.r.l - b.r.l), done = [];
+  for(const x of sp){ let dx = 0;
+    for(const q of done) if(hit(x.r, q.r, dx)) dx = q.r.r + 2 - x.r.l;
+    if(dx && x.r.r + dx > cr.right - 2) dx = 0;
+    if(dx){ const pct = dx / cr.width * 100, k = x.e.dataset.lkey, nx = (parseFloat(x.e.style.left) || 0) + pct; x.e.style.left = nx + '%'; x.r.l += dx; x.r.r += dx;
+      const ln = k && canvas.querySelector(`.map-spot-links line[data-b="${CSS.escape(k)}"]`); if(ln) ln.setAttribute('x2', nx); }
+    done.push(x); }
 }
 function mapSpotsHTML(map, positions, progress){
   const links = [];
@@ -21473,6 +21557,7 @@ function renderConquestSubTab(body){
   }
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } }
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
+  try{ const cv = document.getElementById('conquestCanvas'); setTimeout(()=>{ if(cv.isConnected) spreadMapSpots(cv); }, 1000); }catch(e){}
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){}
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }
