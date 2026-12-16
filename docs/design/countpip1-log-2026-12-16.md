@@ -8,3 +8,9 @@ Owner 22:52: a Carnage pip reads <Meat>-N, N falls as deaths are seen, at 0 it g
 - Skipped: Swarm, Defiance (a bonus per ally, not a switch), Full Moon (once per fight, a spent-pip case), Day / Night timer in rounds (the phase length is a setting per map; left for a follow-up).
 - Carnage icon is 🍖 (already in tools/emoji/used.json). The chip no longer repeats N (the corner says it).
 - tests/pips2 expectation for Carnage updated (counts down now). pips3 / pips4 fail the same way on the base commit ce709c523 (checked on a clean build): not this package.
+
+## Review round (coordinator)
+- Fixed: double ring at 0 (`.p2-pip.p2-on > .ab-sk.zeit-live[data-sk]` beats the ENG25 rule; the test's live stand-in carries en5On); hand pips ask `viewerHandPid`; "-N" now sits inline after the icon (`.p2-n`), Carnage icon back to 🥩 (reads on the strip).
+- Added to the count set: Rage and Desperado (Health to lose to the line), Diurnal / Nocturnal (rounds until the phase turns, from phaseStepInfo, cycle maps only; none on fixed day / night, dark or no-cycle fights). pipProgress returns at once for a unit with none of these skills.
+- Follow-up: during a replay the count shows the round's end state (the engine runs ahead of the animation), so a -N can drop a beat before the death plays.
+- Still skipped: Swarm / Defiance (per-ally bonus), Full Moon (once per fight), crepuscular.
