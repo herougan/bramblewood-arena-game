@@ -1,3 +1,7 @@
+## 2026-12-16 Package PUZZLE1 - puzzles across World 1, and its reward pool (design for the owner's review)
+- **Players:** nothing changes yet. This is the plan the owner reviews: five puzzle kinds (🔍 Look closer, 🎖️ Drill, 🧩 Paths, 🔮 Next round, 🦉 Who goes there?), 43 placements on Maps 1-40, a World 1 reward pool of 59 cards no source gave (42 to puzzles, 17 to 21 new junior achievements) and the faction stacking rule.
+- **Docs:** `docs/design/puzzle1-2026-12-16.md` (kinds, 10 options for each open choice, placement table, the 189 unassigned cards, junior achievements, faction rule), mockups `docs/design/puzzle1-mock/` (five boards at 390 and 1366, WebP, squint and detector run: 1 finding kept on purpose), decisions PUZZLE1-1..4 (YET). Log: `docs/design/puzzle1-log-2026-12-16.md`. No game code, card data or live data changed.
+
 ## 2026-12-16 Release check 2 - unused text, app budget, repo size
 - **Nothing player-visible.** `ui.ex-again` ("Tap again to confirm") left the text table and the 12 packs: ROGUE5's review replaced the tap-twice with a confirm box. `tools/audit/budget.json` app +33.6 kB (ROGUE5 screens, UISWEEP4, SYNC3, ENERGYSYNC1). `tests/golden/card-matrix.json` is stored gzipped (7.3 MB -> 1.0 MB; `tests/card-matrix.js` reads and writes the .gz), which brings the tracked repo back under its 500 MB cap.
 
