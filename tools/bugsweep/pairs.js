@@ -40,7 +40,7 @@ function merge(a, b){ const fx = Object.assign({}, a || {}, b || {}); if(a && a.
 const body = (id, fx)=> ({id, name: id, attack: 3, health: 12, wait: 0, cost: 0, rarity: 'common', archetypes: [], effects: fx || {}});
 const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right].filter(c=> c && !c.gap);
 const so = id=> id === 1 ? 'A' : 'B';
-const SWING = e=> e && e.attUid != null && !e.ranged && (e.type === 'hit' || e.type === 'hitHQ' || e.type === 'evaded' || e.type === 'blindMiss');
+const SWING = e=> e && e.attUid != null && !e.ranged && !e.counter /* a Counterattack's answer is not its turn */ && (e.type === 'hit' || e.type === 'hitHQ' || e.type === 'evaded' || e.type === 'blindMiss');
 
 function playPair(X, Y, mode, o){
   o = o || {}; items();

@@ -114,7 +114,7 @@ function checkState(Pl, ctx, call, evs){
       if(e.type === 'death' && e.uid != null && !dead.has(e.uid)) dead.set(e.uid, i);
       else if(ACT_TYPES.has(e.type) && e.attUid != null && dead.has(e.attUid) && !onBoard.has(e.attUid) && !(e.type === 'evaded')) { add('dead-acts', `${e.attDefId || ''}#${e.attUid} ${e.type} after its death (ev ${dead.get(e.attUid)} -> ${i})`); dead.delete(e.attUid); }
       else if(e.type === 'play' || e.type === 'revive' || e.type === 'spawn') dead.delete(e.uid);
-      else if(e.type === 'triggerFired' && dead.has(e.uid)) dead.delete(e.uid); } } // its own On Perish (a damage action is a 'hit' from it)
+      else if(e.uid != null && dead.has(e.uid) && !ACT_TYPES.has(e.type) && e.type !== 'death') dead.delete(e.uid); } } // its own On Perish ('triggerFired', 'nova', ...: their damage is a 'hit' from it)
   return v;
 }
 
