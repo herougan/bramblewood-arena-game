@@ -172,7 +172,7 @@ function playCase(c, o){
     if(ctx.setup.reserveLeaders) Pl[2].reserveLeaders = ctx.setup.reserveLeaders.slice();
     if(c.leaderB && ctx.defs[c.leaderB]) Pl[2].reserveLeaders = Array.from(new Set([...(Pl[2].reserveLeaders || []), c.leaderB]));
     if(c.leaderA) G.dealPlayerLeader(Pl[1], c.leaderA, ctx.defs); }
-  const viol = [], seenTypes = {}, seenKeys = {}, seenTrig = {}; let h = 2166136261, callNo = 0, round = 0, trace = o.trace ? [] : null;
+  const viol = [], seenTypes = {}, seenKeys = {}, seenTrig = {}, seenCtr = {}; let h = 2166136261, callNo = 0, round = 0, trace = o.trace ? [] : null;
   const timedHist = new Map(); let touched = new Set(); // units something aimed at this round (a status can be laid again)
   const note = (call, evs)=>{ evs.forEach(e=>{ if(!e || !e.type) return; const t = e.type === 'statusFx' ? 'statusFx:' + e.kind : e.type; seenTypes[t] = 1; if(e.type === 'triggerFired'){ if(e.hook) seenTrig['on:' + e.hook] = 1; if(e.action) seenTrig['do:' + e.action] = 1; }
     if(e.type === 'play' && e.defId && ctx.defs[e.defId]) Object.keys(ctx.defs[e.defId].effects || {}).forEach(k=>{ seenKeys[k] = 1; }); }); };
@@ -207,6 +207,7 @@ function playCase(c, o){
     if(over && !a && !b) viol.push({check: 'over-no-loser', call: 'resolveCombat', round: r, n: callNo, detail: `${Pl[1].hq.hp} / ${Pl[2].hq.hp}`});
     if(!over && (a || b)) viol.push({check: 'hq-dead-goes-on', call: 'resolveCombat', round: r, n: callNo, detail: `${Pl[1].hq.hp} / ${Pl[2].hq.hp}`});
     if(over){ endWhy = a && b ? 'both' : a ? 'B wins' : 'A wins'; break; }
+    [1, 2].forEach(pid=> boardUnits(Pl[pid]).forEach(u=> counters().forEach(k=>{ if(u[k] > 0 || u[k] === true) seenCtr[k] = 1; })));
     // statuses at the round's end; links to a unit that has left every board (Lasso, a Parasite's host)
     { const live = new Set([...boardUnits(Pl[1]), ...boardUnits(Pl[2])].map(u=> u.uid));
       [1, 2].forEach(pid=> boardUnits(Pl[pid]).forEach(u=>{
@@ -221,8 +222,9 @@ function playCase(c, o){
     const sig = E.boardSignature(Pl); stalled = (sig === lastSig && E.noActionsLeft(Pl)) ? stalled + 1 : 0; lastSig = sig; if(stalled >= 2 && r >= E.STALL_DRAW_FROM_ROUND){ endWhy = 'stall'; break; }
     call('draw', evs=>{ engine.draw(Pl[1], 1, 'A', stats, evs); engine.draw(Pl[2], 1, 'B', stats, evs); });
   }
-  return {viol, hash: h.toString(16), rounds: round, end: endWhy, types: seenTypes, keys: seenKeys, trig: seenTrig, trace,
-    rules: Object.keys(rules).filter(k=> rules[k] && rules[k] !== 'none').sort()};
+  const ruleVals = ['field', 'bossGimmick', 'boon'].filter(k=> typeof rules[k] === 'string' || (rules[k] && rules[k].id)).map(k=> k + '=' + (rules[k].id || rules[k]));
+  return {viol, hash: h.toString(16), rounds: round, end: endWhy, types: seenTypes, keys: seenKeys, trig: seenTrig, ctr: seenCtr, trace,
+    rules: Object.keys(rules).filter(k=> rules[k] && rules[k] !== 'none').sort().concat(ruleVals)};
 }
 
 // ---------- the log: event types logText has a line for ----------
@@ -249,21 +251,21 @@ function shrink(c, check){
 
 // ---------- run / sum ----------
 function runRange(seed, list, replay){
-  const rows = [], agg = {types: {}, keys: {}, trig: {}, rules: {}, games: 0, ms: 0, ends: {}}, done = [];
+  const rows = [], agg = {types: {}, keys: {}, trig: {}, rules: {}, ctr: {}, games: 0, ms: 0, ends: {}}, done = [];
   for(const g of list){ const c = makeCase(seed, g), t0 = Date.now(); let r;
     try{ r = playCase(c, {maxViol: 1}); }catch(e){ r = {viol: [{check: 'setup', detail: String(e.message).slice(0, 200)}], hash: '', rounds: 0, end: 'setup', types: {}, keys: {}, trig: {}, rules: []}; }
     agg.games++; agg.ms += Date.now() - t0; agg.ends[r.end] = (agg.ends[r.end] || 0) + 1;
-    ['types', 'keys', 'trig'].forEach(k=> Object.keys(r[k] || {}).forEach(x=>{ agg[k][x] = (agg[k][x] || 0) + 1; })); (r.rules || []).forEach(x=>{ agg.rules[x] = (agg.rules[x] || 0) + 1; });
+    ['types', 'keys', 'trig', 'ctr'].forEach(k=> Object.keys(r[k] || {}).forEach(x=>{ agg[k][x] = (agg[k][x] || 0) + 1; })); (r.rules || []).forEach(x=>{ agg.rules[x] = (agg.rules[x] || 0) + 1; });
     if(r.viol.length) rows.push({g, case: c, viol: r.viol, rounds: r.rounds}); else done.push([g, c, r.hash]); }
   if(replay){ for(let i = done.length - 1; i >= 0; i--){ const [g, c, h0] = done[i]; let h1 = ''; try{ h1 = playCase(c, {maxViol: 1}).hash; }catch(e){ h1 = 'throw ' + e.message; }
     if(h1 !== h0) rows.push({g, case: c, viol: [{check: 'nondet', detail: `${h0} -> ${h1}`}]}); } }
   return {rows, agg};
 }
-function mergeAgg(a, b){ a.games += b.games; a.ms += b.ms; ['types', 'keys', 'trig', 'rules', 'ends'].forEach(k=> Object.keys(b[k] || {}).forEach(x=>{ a[k][x] = (a[k][x] || 0) + b[k][x]; })); return a; }
+function mergeAgg(a, b){ a.games += b.games; a.ms += b.ms; ['types', 'keys', 'trig', 'rules', 'ends', 'ctr'].forEach(k=>{ a[k] = a[k] || {}; }); ['types', 'keys', 'trig', 'rules', 'ends', 'ctr'].forEach(k=> Object.keys(b[k] || {}).forEach(x=>{ a[k][x] = (a[k][x] || 0) + b[k][x]; })); return a; }
 async function cmdRun(){
   const games = +arg('games', 200), seed = arg('seed', 'bugsweep1'), shard = +arg('shard', 0), of = +arg('of', 1), workers = Math.max(1, +arg('workers', 1)), out = arg('out', null), replay = !flag('no-replay');
   const mine = []; for(let g = shard; g < games; g += of) mine.push(g);
-  let rows = [], agg = {types: {}, keys: {}, trig: {}, rules: {}, games: 0, ms: 0, ends: {}};
+  let rows = [], agg = {types: {}, keys: {}, trig: {}, rules: {}, ctr: {}, games: 0, ms: 0, ends: {}};
   if(workers <= 1){ const r = runRange(seed, mine, replay); rows = r.rows; agg = r.agg; }
   else { const {Worker} = require('worker_threads'); const parts = Array.from({length: workers}, (_, i)=> mine.filter((_, j)=> j % workers === i));
     const res = await Promise.all(parts.map(list=> new Promise((ok, bad)=>{ const w = new Worker(__filename, {workerData: {seed, list, replay}, argv: ['__worker']}); w.on('message', ok); w.on('error', bad); })));
@@ -279,7 +281,7 @@ async function cmdRun(){
   console.error(`fuzz: ${agg.games} games, ${rows.length} failing, ${(agg.ms / Math.max(1, agg.games)).toFixed(0)} ms a game`);
 }
 function cmdSum(files){
-  const rows = [], agg = {types: {}, keys: {}, trig: {}, rules: {}, games: 0, ms: 0, ends: {}};
+  const rows = [], agg = {types: {}, keys: {}, trig: {}, rules: {}, ctr: {}, games: 0, ms: 0, ends: {}};
   files.forEach(f=> fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).forEach(s=>{ let o; try{ o = JSON.parse(s); }catch(e){ return; } if(o.kind === 'stats') mergeAgg(agg, o.agg); else if(o.kind === 'fail') rows.push(o); }));
   console.log(`games ${agg.games}, failing ${rows.length}, ${(agg.ms / Math.max(1, agg.games)).toFixed(0)} ms a game; ends ${JSON.stringify(agg.ends)}`);
   const by = {}; rows.forEach(r=>{ const v = r.viol[0], k = v.check + ' | ' + String(v.detail || '').replace(/#\d+/g, '#').replace(/\d+/g, 'N').slice(0, 90) + (v.call ? ' | ' + v.call : ''); (by[k] = by[k] || []).push(r); });
@@ -289,7 +291,9 @@ function cmdSum(files){
   const handled = logHandled(), noLog = Object.keys(agg.types).filter(t=>{ const b = t.split(':'); return !handled.has(b[0]) && !(b[1] && handled.has(b[1])); }).sort();
   console.log(`event types seen ${Object.keys(agg.types).length}; with no battle-log line (logText): ${noLog.length ? noLog.map(t=> t + ' x' + agg.types[t]).join(', ') : 'none'}`);
   const outDir = path.join(__dirname, 'out'); fs.mkdirSync(outDir, {recursive: true});
-  const seen = {key: agg.keys, event: agg.types, rule: agg.rules, trigger: {}, action: {}};
+  const seen = {key: agg.keys, event: agg.types, rule: {}, trigger: {}, action: {}, counter: agg.ctr || {}, field: {}, gimmick: {}, boon: {}, status: {}};
+  Object.keys(agg.rules).forEach(k=>{ const m = /^(field|bossGimmick|boon)=(.+)$/.exec(k); if(m) seen[{field: 'field', bossGimmick: 'gimmick', boon: 'boon'}[m[1]]][m[2]] = agg.rules[k]; else seen.rule[k] = agg.rules[k]; });
+  Object.keys(agg.types).forEach(t=>{ const m = /^statusFx:(.+)$/.exec(t); if(m) seen.status[m[1]] = agg.types[t]; });
   Object.keys(agg.trig).forEach(k=>{ const [a, b] = k.split(':'); (a === 'on' ? seen.trigger : seen.action)[b] = agg.trig[k]; });
   fs.writeFileSync(path.join(outDir, 'seen.json'), JSON.stringify(seen));
 }
