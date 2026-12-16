@@ -961,11 +961,11 @@
    "agent": "a2a752f4a7ed0ea1e",
    "brief": "/home/claude/briefs/av1cine.md",
    "log": "docs/CHANGELOG.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T04:10:44",
-   "updated": "2026-12-17T05:10:30",
+   "updated": "2026-12-17T05:40:12",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
-   "review": "FIX_FIRST"
+   "review": "SHIP"
   },
   {
    "id": "BALROAD12",
@@ -977,9 +977,9 @@
    "log": "docs/design/balroad12-log-2026-12-17.md",
    "status": "running",
    "started": "2026-12-17T05:19:25",
-   "updated": "2026-12-17T05:19:25",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T06:55:10",
+   "last_log_line": "not rebuilt on the walk); Map 29 too hard (29-4 / 29-6 / 29-7, the kept cards BALROAD11 named).",
+   "review": "FIX_FIRST"
   }
  ]
 }

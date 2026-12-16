@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '4a43f52668cb', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
+const BUILD_ID = 'c8f77bb1686e', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13623,6 +13623,7 @@ const PROGRESS_MERGE_KEYS = {
 PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
 PROGRESS_KEYS.push(UI_FILTERS_KEY, 'bramblewood_codex_separate', 'bramblewood_codex_flat_v1', CODEX_LEVEL_KEY);
 try{ STAMINA_ORDER.forEach(w=>{ const k = STAMINA_PLACES[w].key; PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = (a, b)=> String(Math.max(parseInt(a, 10) || 0, parseInt(b, 10) || 0)); }); }catch(e){}
+PROGRESS_KEYS.push('bramblewood_cine_seen_v1'); PROGRESS_MERGE_KEYS['bramblewood_cine_seen_v1'] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
 PROGRESS_KEYS.push('bramblewood_last_map_v1');
 function progressUnionCloud(cloud){
   let ahead = false;
@@ -29791,6 +29792,7 @@ function renderMatchUI(){
   setTimeout(maybeShowCoachTip, 600); setTimeout(maybeShowCoachTip, 2200); setTimeout(maybeShowCoachTip, 4500);
   try{ ui14PostBattleEditBtns(m); }catch(e){}
   try{ ui14SyncFumes(m); }catch(e){}
+  try{ av1CineOmenSync(m); }catch(e){}
 }
 function ui14PostBattleEditBtns(m){
   if(!m || !m.over || !m.winModalDismissed || !adminModeEnabled) return;
@@ -32344,6 +32346,7 @@ async function replayAiArrivalEvents(m){
   let last = null;
   for(const ev of evs){
     if(matchState !== m) return;
+    if(av1CineOf(ev)){ const a = av1CinePlay(ev, m); if(a.on){ await a.climax; if(matchState !== m) return; } }
     fightSafe(()=> pushLog(ev)); try{ renderVfxForEvent(ev); }catch(e){}
     await sleep(delayForEvent(ev, last)); last = vfxKindOf(ev);
     if(ev.type==='death' && releaseArrivalHold(m, ev.uid)) fightSafe(()=> renderBoard({collapseLandingUids:[]}), 'renderBoard');
@@ -32430,6 +32433,7 @@ async function playCardByUid(uid, side, dropPoint, popts){
   fightSafe(()=> ui14NoteArrivalSpawns(events), 'ui14NoteArrivalSpawns');
   let pIdx = events.findIndex(ev=> ev.type==='pounce' || ev.type==='ambush');
   if(pIdx < 0 && events.some(ev=> ev.type==='death')) pIdx = events.findIndex(ev=> ev.type==='hit' || ev.type==='hitHQ' || ev.type==='evaded' || ev.type==='death' || ev.type==='statusFx');
+  { const c = av1CineArrivalIdx(events, m); if(c >= 0 && (pIdx < 0 || c < pIdx)) pIdx = c; }
   if(pIdx >= 0 && m.mode!=='pc' && m.mode!=='liveRanked' && !events.some(ev=> ev.type==='fieldSet')){
     const keep = new Set(['play', 'lumber', 'pitch', 'draw', 'discard', 'converge']);
     const later = events.slice(pIdx).filter(ev=> !keep.has(ev.type));
@@ -34227,6 +34231,7 @@ async function resolveRoundCore(opts){
       const wait = m._cl.t0 + k*m._cl.step - performance.now(); if(wait > 0) await sleep(wait);
       if(matchState !== m) return;
     }
+    if(av1CineOf(ev)){ const a = av1CinePlay(ev, m); if(a.on){ await a.climax; if(matchState !== m || m._rrGen !== gen) return; } }
     pushLog(ev); renderVfxForEvent(ev);
     if(ev._cleave === 'L' || (ev._cleave === 'M' && m._cl && m._cl.ri >= 0)){   }
     else { const nx = mainEvents[evIdx+1]; const rapid = nx && nx.sweep && (nx.type==='hit' || nx.type==='evaded') && nx.attUid === ev.attUid && (ev.type==='hit' || ev.type==='evaded');
@@ -34685,12 +34690,13 @@ async function resolveRoundCore(opts){
     try{ raidTideStamp(drawEvents, m); }catch(e){}
     const smackSt = m.raidFull ? fightSafe(()=> raidSmackStage(drawEvents, m)) : null;
     const tideAfter = smackSt && drawEvents.some(ev=> ev && ev.type === 'raidSmack') ? drawEvents.filter(raidTideEv) : [], tideHeld = new Set(tideAfter);
+    const av1 = av1CineUpkeep(drawEvents, m); if(av1.on){ await av1.climax; if(matchState !== m || m._rrGen !== gen) return; }
     floatDetachDepth++; try{ drawEvents.forEach(ev=>{ pushLog(ev); if(smackSt && smackSt.defer(ev)) return; if(tideHeld.has(ev)) return; renderVfxForEvent(ev); if(smackSt) smackSt.played(ev); }); } finally { floatDetachDepth--; }
     if(!tideAfter.length) fightSafe(()=> raidTideCrests(drawEvents, m), 'raidTideCrests');
     try{ envCardsFire(drawEvents, m); }catch(e){}
     { const upMs = upkeepHoldMs(drawEvents, m);
-      if((upMs > 0 || tideAfter.length) && matchState === m){ m._upkeep = true; m._rrBeat = performance.now();   document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
-        try{ await Promise.all([sleep(upMs), smackSt ? smackSt.wait().catch(()=>{}) : null]);
+      if((upMs > 0 || tideAfter.length || av1.on) && matchState === m){ m._upkeep = true; m._rrBeat = performance.now();   document.documentElement.classList.add('bw-upkeep'); showUpkeepChip();
+        try{ await Promise.all([sleep(upMs), smackSt ? smackSt.wait().catch(()=>{}) : null, av1.done]);
           if(tideAfter.length && matchState === m){
             fightSafe(()=> raidTideCrests(tideAfter, m), 'raidTideCrests');
             floatDetachDepth++; try{ tideAfter.forEach(ev=> renderVfxForEvent(ev)); } finally { floatDetachDepth--; }
@@ -42040,6 +42046,58 @@ function vfxfLook(fam, a, t, bonus, hit){
   return n;
 }
 function vfxfSwarm(ev, a, t){ const f = ev && vfxfFamily(ev.attDefId); return f ? vfxfLook(f, a, t, liveSwarmBonus({uid: ev.attUid}), eighthHitAtMs(ev)) : 0; }
+const AV1_CINE_SEEN_KEY = 'bramblewood_cine_seen_v1';
+const AV1_CINE_GIMMICK = {coldSnap:'blizzard', hareNap:'aurora', lodgeMend:'aurora', gannetDive:'swarm', inkCloud:'eclipse', undertow:'tidalWave'};
+const AV1_CINE_FIELD = {hail:'blizzard', thunderstorm:'lightning', landslide:'earthquake', wildfireSweep:'wildfire', ashRain:'eruption', eruption:'eruption', eruptionReset:'eruption'};
+const AV1_CINE_ROUND1 = [['thunderstorm', 'lightning'], ['wildfire', 'wildfire'], ['ashRain', 'eruption'], ['hail', 'blizzard']];
+function av1CineOf(ev){
+  if(!ev) return null;
+  if(ev.type === 'bossGimmick') return AV1_CINE_GIMMICK[ev.gimmick] || null;
+  if(ev.type === 'fieldTick') return AV1_CINE_FIELD[ev.field] || null;
+  if(ev.type === 'earthquake') return ev.landslide ? null : 'earthquake';
+  return {meteor:'meteor', tsunami:'tidalWave', absoluteZero:'blizzard', overwhelmHQ:'stampede'}[ev.type] || null;
+}
+function av1CineSeen(){ try{ const a = JSON.parse(localStorage.getItem(AV1_CINE_SEEN_KEY) || '[]'); return new Set(Array.isArray(a) ? a : []); }catch(e){ return new Set(); } }
+function av1CineFight(m){ return !!(m && m.players && !m.raidFull && !m.coop && !m.fxLib && !m.testKit && m.mode !== 'tutorial' && m.mode !== 'liveRanked' && typeof BramblewoodCinematic === 'object'); }
+function av1CinePlan(m, name){
+  if(!av1CineFight(m) || !name || !BramblewoodCinematic[name] || (m._av1Played && m._av1Played.has(name)) || fxLevel() === 'none') return null;
+  const sp = m.speedMult || 1; if(sp > 2) return null;
+  return sp > 1 || av1CineSeen().has(name) ? 'cut' : 'full';
+}
+function av1CinePlay(ev, m){
+  const name = av1CineOf(ev), none = {climax: Promise.resolve(), done: Promise.resolve(), on: false};
+  if(!name || !av1CineFight(m) || (m._av1Played && m._av1Played.has(name))) return none;
+  const plan = av1CinePlan(m, name), host = document.getElementById('battlefieldEl'); (m._av1Played || (m._av1Played = new Set())).add(name); BramblewoodCinematic.omenEnd(host);
+  if(!plan || !host) return none;
+  let hit; const climax = new Promise(r=> hit = r), reduced = reducedMotion();
+  const p = BramblewoodCinematic[name](host, {cut: plan === 'cut', speed: Math.max(1, m.speedMult || 1), reduced, onImpact: hit, passive: !m.resolving});
+  if(plan === 'full' && !reduced){ const s = av1CineSeen(); s.add(name); try{ localStorage.setItem(AV1_CINE_SEEN_KEY, JSON.stringify([...s])); }catch(e){} }
+  m._rrBeat = performance.now();
+  return {climax: Promise.race([climax, p, sleep(plan === 'cut' ? 2500 : 5000)]), done: Promise.race([p, sleep(8000)]), on: true, name, plan, p};
+}
+function av1CineUpkeep(events, m){ const ev = (events || []).find(e=> av1CinePlan(m, av1CineOf(e))); return ev ? av1CinePlay(ev, m) : av1CinePlay(null, m); }
+function av1CineArrivalIdx(events, m){ return (events || []).findIndex(e=> av1CinePlan(m, av1CineOf(e))); }
+function av1CineOmenDue(m){
+  if(!av1CineFight(m) || m.over || fxLevel() === 'none' || (m.speedMult || 1) > 2) return null;
+  const played = m._av1Played || new Set(), r = matchFieldRules(m) || {}, round = m.round || 1, E = m.engine;
+  const ge = AV1_CINE_GIMMICK[r.bossGimmick], gd = ge && bossGimmickDefOf(r.bossGimmick);
+  if(gd && gd.every && (round + 1) % gd.every === 0 && !played.has(ge)){
+    const boss = m.players[r.bossSide === 'A' ? 1 : 2];
+    const hurt = r.bossGimmick !== 'lodgeMend' || (E && E.allBoardCards && E.allBoardCards(boss).some(c=> c && !c.gap && c.hp > 0 && c.hp < c.maxHp));
+    if(hurt) return ge; }
+  if(round === 1) for(const [k, e] of AV1_CINE_ROUND1) if(r[k] && !played.has(e)) return e;
+  if(!played.has('meteor') && E && E.allBoardCards && E.effectsOf && [1, 2].some(p=> m.players[p] && E.allBoardCards(m.players[p]).some(c=> c && !c.gap && c.hp > 0 && (c.wait|0) === 1 && !(c.stunned > 0 || c.frozen > 0 || c.asleep > 0) && (E.effectsOf(c) || {}).meteor))) return 'meteor';
+  return null;
+}
+function av1CineOmenSync(m){
+  if(!m || m.resolving) return;
+  const host = document.getElementById('battlefieldEl'); if(!host) return;
+  const name = av1CineOmenDue(m), cur = host.querySelector(':scope > .cn-omen');
+  if(!name){ if(cur) cur.remove(); return; }
+  if(cur && cur.dataset.cine === name && !cur.dataset.out) return;
+  const key = (m.round || 1) + ':' + name, fresh = m._av1Omen !== key; m._av1Omen = key;
+  BramblewoodCinematic.omen(name, host, {held: !fresh, quiet: !fresh, reduced: reducedMotion()});
+}
 function renderVfxForEvent(ev){
   if(emptyHealEvent(ev)) return;
   if(ev && ev.type === 'forkSwing'){ try{ forkSwingVfx(ev); }catch(e){} return; }
