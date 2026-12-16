@@ -6799,7 +6799,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   function aiLeaderToGather(players, aiId){
     const ai = players[aiId]; if(!ai || !ai.leaderPlan || ai.playedThisTurn || !(ai.reserveLeaders && ai.reserveLeaders.length)) return null;
-    return ai.reserveLeaders.find(id=> CARD_DEFS[id] && !canPlay(ai, id, null) && aiShortOfResources(ai, id) && aiResourceGap(ai, id) <= AI_PLAN_REACH) || null;
+    return ai.reserveLeaders.find(id=> CARD_DEFS[id] && !canPlay(ai, id, null) && aiShortOfResources(ai, id) && aiResourceGap(ai, id) <= 1 && !aiLosingBadly(players, aiId)) || null;
   }
   function aiFreeCard(defId){ const d = CARD_DEFS[defId] || {}; return !(costOfCard(defId) > 0) && !(Number(d.stoneCost) > 0) && !(Number(d.metalCost) > 0); }
   function aiBestKillNow(players, aiId, defId){
@@ -7010,9 +7010,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(placeCard(players, sideOf, aiId, near.uid, rnd() < 0.5 ? 'left' : 'right', stats, events, {prayerOffer: food.uid})) return; }
     }
     let playable = ai.hand.filter(hc => canPlay(ai, hc.defId, hc.uid) && !(CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].darkSummon) && !(aiSmart() && CARD_DEFS[hc.defId] && CARD_DEFS[hc.defId].field));
-    { const lid = aiLeaderToGather(players, aiId);
-      if(lid && playable.length && !aiLosingBadly(players, aiId)){ const h = ai._leadHold && ai._leadHold.id === lid ? ai._leadHold : (ai._leadHold = {id: lid, turns: 0, last: null});
-        if(h.turns < AI_PLAN_TURNS || h.last === turnNo){ if(h.last !== turnNo){ h.turns += 1; h.last = turnNo; } playable = playable.filter(hc=> aiFreeCard(hc.defId)); } } }
     if(aiAim && !ai.playedThisTurn && playable.length){
       const save = aiSavePlan(players, aiId, playable, cardValue);
       if(save){ const s0 = ai._aiSave; if(!s0 || s0.uid !== save.uid) ai._aiSave = {uid: save.uid, turns: 0, last: null};

@@ -9908,10 +9908,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return cands.reduce((a, b)=> (aiResourceGap(ai, b.defId) < aiResourceGap(ai, a.defId) || (aiResourceGap(ai, b.defId) === aiResourceGap(ai, a.defId) && cardValue(b.defId) > cardValue(a.defId))) ? b : a);
   }
   // FIX6 (2026-11-02): the leader a leaderPlan seat (your side on Auto-play, the sims' reference player) gathers for: still in reserve, short
-  // only of resources, within AI_PLAN_REACH pitches. null for every other seat (the CPU's leaders: LEAD-4).
+  // only of resources. null for every other seat (the CPU's leaders: LEAD-4).
+  // 2026-12-16 (CPU-LUMBER1, CPULUMBER1-1): pitch for the leader only when that pitch pays for it, not while losing badly; no Lumber kept for it.
   function aiLeaderToGather(players, aiId){
     const ai = players[aiId]; if(!ai || !ai.leaderPlan || ai.playedThisTurn || !(ai.reserveLeaders && ai.reserveLeaders.length)) return null;
-    return ai.reserveLeaders.find(id=> CARD_DEFS[id] && !canPlay(ai, id, null) && aiShortOfResources(ai, id) && aiResourceGap(ai, id) <= AI_PLAN_REACH) || null;
+    return ai.reserveLeaders.find(id=> CARD_DEFS[id] && !canPlay(ai, id, null) && aiShortOfResources(ai, id) && aiResourceGap(ai, id) <= 1 && !aiLosingBadly(players, aiId)) || null;
   }
   function aiFreeCard(defId){ const d = CARD_DEFS[defId] || {}; return !(costOfCard(defId) > 0) && !(Number(d.stoneCost) > 0) && !(Number(d.metalCost) > 0); }
   // The best of your units a Ready unit of this card could kill this round from a slot the CPU may take (its worth), else 0.
@@ -10121,7 +10122,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(fieldCard && (aiSmart() ? aiFieldWorth(players, aiId, fieldCard.defId) > (aiSmartest() ? 0.5 : 0) : rnd() < 0.5)) placeCard(players, sideOf, aiId, fieldCard.uid, 'left', stats, events);
     // FIX6 (2026-11-02, owner 21:37: "Drowned Matriarch ... is never played ... make sure we take leaders into account"): a seat that plays
     // for a person (pl.leaderPlan: your side on Auto-play, and the reference player in the sims, dealPlayerLeader in arena_app.js) brings its
-    // leader out as soon as it can pay for it, pitches for it (below) and keeps its Lumber for it for up to AI_PLAN_TURNS turns. The CPU's own
+    // leader out as soon as it can pay for it and pitches for it when that pitch pays for it (below; CPU-LUMBER1). The CPU's own
     // leaders are unchanged (LEAD-4: no saving, the 35% roll); `ai.leaderPlan ||` comes first, so the CPU's dice sequence is untouched.
     if(ai.reserveLeaders && ai.reserveLeaders.length && !ai.playedThisTurn){
       const ready = ai.reserveLeaders.filter(id=> CARD_DEFS[id] && canPlay(ai, id, null));
@@ -10213,11 +10214,6 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // ENG14 (2026-10-30, X24): the save plan (AI_PLAN_REACH above). The card it saves for: short only of resources, within this turn's
     // pitch (already made above) and the next AI_PLAN_REACH - 1, worth AI_PLAN_VALUE x the best paying card it could play now; not one it
     // already held back for AI_PLAN_TURNS turns. That turn only the free cards stay playable.
-    // FIX6 (2026-11-02): a leaderPlan seat still short for its leader after the pitch keeps its Lumber (only free cards stay playable), at
-    // most AI_PLAN_TURNS turns for it and never while losing the board badly; the leader then waits for a turn it can be paid.
-    { const lid = aiLeaderToGather(players, aiId);
-      if(lid && playable.length && !aiLosingBadly(players, aiId)){ const h = ai._leadHold && ai._leadHold.id === lid ? ai._leadHold : (ai._leadHold = {id: lid, turns: 0, last: null});
-        if(h.turns < AI_PLAN_TURNS || h.last === turnNo){ if(h.last !== turnNo){ h.turns += 1; h.last = turnNo; } playable = playable.filter(hc=> aiFreeCard(hc.defId)); } } }
     if(aiAim && !ai.playedThisTurn && playable.length){
       const save = aiSavePlan(players, aiId, playable, cardValue);
       if(save){ const s0 = ai._aiSave; if(!s0 || s0.uid !== save.uid) ai._aiSave = {uid: save.uid, turns: 0, last: null};

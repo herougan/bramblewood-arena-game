@@ -299,6 +299,7 @@ Source: `bramblewood-engine.js` (the AI) and `bramblewood-autobattle.js`.
 - **CPU allies field leaders:** a raid's CPU allies open with one; a group dungeon's CPU seat opens with its deck's leader. **Built (ENG14, 2026-10-30).** [owner X8]
 - **Elite-kind fights deal the CPU a 4-card opening hand** (elite, champion, mini-boss). **Built (ENG14, 2026-10-30).** [owner X25]
 - **The CPU does not save Lumber for its leader,** so costly leaders rarely come out (revisit with the difficulty retune). [LEAD-4]
+- **Your leader on Auto-play** (also the sims' reference player and a PvP ghost) comes out as soon as it can be paid; the seat pitches for it only when that pitch pays for it and keeps no Lumber for it. **Built (FIX6, 2026-11-02; CPU-LUMBER1, 2026-12-16).** [FIX6-1, CPULUMBER1-1]
 - **The CPU plays through fog from its own side:** it never sees a fogged unit it could not reach. [FOG1, EN-8]
 - **The CPU keeps a Lumber reserve and pitches only to reach it or to afford a high-value card** (it knows its deck's average cost; low-cost decks should not pitch rapidly). **Built (AI3, 2026-10-26; A2).** [EN6-3; owner #33]
 - **The CPU scores every option each turn (each playable card in each slot, or pitch), Bloom chances included, and takes the best.** **Built (AI3, 2026-10-26; A1).** [owner note #26]
