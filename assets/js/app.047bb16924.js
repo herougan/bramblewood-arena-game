@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '81cb77d13933', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'edaf5f3fdce1', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -9520,7 +9520,7 @@ const CURRENCY_META = {
   gold: {glyph:mapleLeafIconHTML(), label:'Maple Leaves'},
   gems: {glyph:'🍂', label:'Gold Leaves'},
   dust: {glyph:'✨', label:'Magic Dust'},
-  metal: {glyph:'🔩', label:'Ore'}  ,
+  metal: {glyph:'🔶', label:'Ore'}  ,
   kroon: {glyph:'👑', label:'Krooni'},
   laurels: {glyph:'🌿', label:'Laurels'},
   food: {glyph:'🍯', label:'Food tokens'},
@@ -12676,17 +12676,15 @@ if(typeof setTimeout === 'function') setTimeout(()=>{ try{ if(copyModelOn() && m
 const REFINE_LADDER = [
   {key:null, label:'Plain'},
   {key:'auto', label:'Foil', map:11, exact:true, cost:{dust:400, gold:200}},
-  {key:'hex', label:'Hex', map:11, exact:true, cost:{dust:600, gold:300}},
-  {key:'etched', label:'Etched', cost:{dust:400, gold:1000}},
-  {key:'ice', label:'Cracked ice', cost:{dust:500, gold:1250}},
-  {key:'reverse', label:'Reverse', cost:{dust:600, gold:1500}},
-  {key:'prism', label:'Prism', cost:{dust:750, gold:1750, gems:5}},
-  {key:'gold', label:'Gold leaf', cost:{dust:1000, gold:2250, gems:10}},
+  {key:'hex', label:'Hex', map:11, exact:true, cost:{dust:430, gold:300}},
+  {key:'etched', label:'Etched', map:24, cost:{dust:400, gold:1000}},
+  {key:'ice', label:'Cracked ice', map:24, cost:{dust:500, gold:1250}},
+  {key:'reverse', label:'Reverse', map:24, cost:{dust:600, gold:1500}},
+  {key:'prism', label:'Prism', map:24, cost:{dust:750, gold:1750, gems:5}},
+  {key:'gold', label:'Gold leaf', map:24, cost:{dust:1000, gold:2250, gems:10}},
 ];
 const REFINE_COST_MULT = 1.1;
-const REFINE_MAP_REST = 24;
-function refineStepMap(st){ return st && st.map != null ? st.map : REFINE_MAP_REST; }
-function refineStepOpen(st){ if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true; let reach = 999; try{ reach = playerMapReach(); }catch(e){} return !!st && reach >= refineStepMap(st); }
+function refineStepOpen(st){ return !!st && res3ForgeTabOpen('refine', st.map); }
 REFINE_LADDER.forEach(st=>{ if(st.cost && !st.exact) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
 function copyRefineRank(c){
   if(!c || !c.foil) return 0;
@@ -15602,7 +15600,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.a93f784681.js", "pack": "assets/js/grp-pack.ad910f4277.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.39182eba32.js", "pack": "assets/js/grp-pack.ad910f4277.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -43004,7 +43002,7 @@ function renderForge(){
       <div class="forge-wallet" aria-label="Forge currencies">
         <span class="forge-coin dust" title="Magic Dust">✨ ${myCurrencies.dust||0}</span>
         <span class="forge-coin gold" title="Maple Leaves">${mapleLeafIconHTML()} ${myCurrencies.gold||0}</span>
-        ${metal ? `<span class="forge-coin metal" title="${escapeAttr(TX('ui.ore1-forge-tip'))}">🔩 ${metal}</span>` : ''}
+        ${metal ? `<span class="forge-coin metal" title="${escapeAttr(TX('ui.ore1-forge-tip'))}">🔶 ${metal}</span>` : ''}
         ${forgeMode === 'castles' ? `<span class="forge-coin blossoms" data-cur-kind="blossoms" title="${escapeAttr(TX('ui.econ1-blossoms-tip'))}">${CURRENCY_META.blossoms.glyph} ${myCurrencies.blossoms||0}</span>` : ''  }
       </div>
     </div>
@@ -43444,9 +43442,9 @@ function rollMateriaDrops(node, isFirstClear, rank){
 }
 const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:11  , castles:28, enchant:34};
 const RES3_FORGE_TAB_TEASED = new Set(['castles']);
-function res3ForgeTabOpen(k){
+function res3ForgeTabOpen(k, mapOverride){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true;
-  const need = RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
+  const need = mapOverride != null ? mapOverride : RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
   let reach = 999; try{ reach = playerMapReach(); }catch(e){} return reach >= need;
 }
 function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
@@ -43522,7 +43520,7 @@ function refineAnvilHTML(id, sel){
     <div class="rf-ladder" aria-label="Finish ladder">${ladder}</div>
     <p class="forge-note">${(myCardCopies[id]||[]).length > 1 ? escapeHtml(TX('ui.fg-finish-this-copy', {n:(myCardCopies[id]||[]).length})) : escapeHtml(TX('ui.fg-finish-only-copy'))} ${copy && copy.shiny ? 'It stays Shiny.' : ''}</p>
     ${next ? `
-      ${refineStepOpen(next) ? '' : `<p class="forge-note">${escapeHtml(TX('ui.finish11-locked', {finish: _t(next.label), n: refineStepMap(next)}))}</p>`}
+      ${refineStepOpen(next) ? '' : `<p class="forge-note">${escapeHtml(TX('ui.finish11-locked', {finish: _t(next.label), n: next.map}))}</p>`}
       <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost) && refineStepOpen(next) ? '' : 'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
     ` : `<p class="forge-note forge-done">The finest finish there is. 🏆</p>`}`;
 }

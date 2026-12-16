@@ -984,7 +984,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.repeat-clear-payout-2": "Repeat-clear payout",
   "results.dust": "✨ {v1} Dust",
   "results.defeating-a-named-conquest-leader-boss": "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore",
-  "results.metal": "🔩 {v1} Ore",
+  "results.metal": "🔶 {v1} Ore",
   "results.food-tokens-buy-sunfeather-packs-in": "Food tokens buy Sunfeather packs in the Shop",
   "results.food": "🍯 {conquestFoodEarned} Food",
   "results.opened-its-cards-are-already-in": "Opened: its cards are already in your collection",
@@ -4461,8 +4461,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.bugsweep1-log-rally": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
   "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round.",
   "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})",
-  "ui.ore1-plus": "🔩 +{n} Ore",
-  "ui.ore1-n": "🔩 {n} Ore",
+  "ui.ore1-plus": "🔶 +{n} Ore",
+  "ui.ore1-n": "🔶 {n} Ore",
   "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders",
   "ui.finish11-locked": "{finish} opens on Map {n}."
 }/*TEXT-TABLE-END*/;

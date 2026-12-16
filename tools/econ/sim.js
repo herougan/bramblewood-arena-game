@@ -38,7 +38,7 @@ const GATE_NOW = {5: 16, 6: 16, 7: 16, 8: 16}; // levelGateMap as built (owner 1
 // ---------- ECON2 (docs/design/econ2-2026-12-16.md section 3; the build packages in its section 5) ----------
 const ECON2 = {
   sale: {bronze: 3, silver: 7, gold: 13},       // ECON2-A: each pack on sale from the first map of its series (Pouch with Map 3's free Pouch, Chest with Map 7's free Chest)
-  finishes: [{dust: 400, gold: 200}, {dust: 600, gold: 300}], finishesFrom: 11, // ECON2-D: Foil and Hex open with the Forge, priced in Dust (was Foil 220 + 550 Leaves, Hex 330 + 825, from Map 24);
+  finishes: [{dust: 400, gold: 200}, {dust: 430, gold: 300}], finishesFrom: 11, // ECON2-D: Foil and Hex open with the Forge, priced in Dust (was Foil 220 + 550 Leaves, Hex 330 + 825, from Map 24);
                                                 // the player spends half the Dust over the next 3 maps' bill on them at each map end, before packs
   chestMetal: 0,                                // ECON2-B: the Tidemire Chest pays no Metal (was 1 a Chest, the biggest Metal source; the Forge tiers ask 15 in all)
   // Tried, not picked (docs/design/econ2-2026-12-16.md section 6; --set to re-test one at a time):
