@@ -1,8 +1,10 @@
 # 2026-11-16 (package INFRA1, owner 11-06: "always be running the balancing exes in the background"): the road measure (the Map
 # reference against every fight of Maps 0-20 and their side maps, tools/skirmish_pass.js measure --maxmap=20) on GitHub's free runners.
-# On every push to main (400 games, seeds 9100 + 37g, tag main-<sha>) and by hand (Actions tab -> "Road measure" -> Run workflow).
+# On every push to main (400 games, tag main-<sha>) and by hand (Actions tab -> "Road measure" -> Run workflow).
 # 20 jobs each play every 20th fight; the parts are merged into skirmish-pass-<tag>.jsonl and summarised (tools/ci/road_summary.js).
 # Artifact "road-measure": the jsonl and the summary. Nothing is committed. Fetch it with tools/ci/fetch_measure.sh <run-id|latest>.
+# 2026-12-16 (package BALROAD9): the push measure plays the report seed C (11900 + 37g), not 9100 (B, where packages accept their moves),
+# so the live reading stays held out; tune on 7300 (A). The summary names its seed (docs/evaluation-protocol.md section 4, the road procedure).
 name: Road measure
 on:
   push:
@@ -15,7 +17,7 @@ on:
         required: true
         default: '400'
       seed:
-        description: 'Seed K (games use K + 37g; empty = the usual 9100)'
+        description: 'Seed K (games use K + 37g; empty = 11900, the report seed C; tune on 7300, accept on 9100)'
         required: false
         default: ''
       tag:
@@ -34,7 +36,7 @@ concurrency:
 env:
   NSHARDS: 20
   GAMES: ${{ inputs.games || '400' }}
-  SEED: ${{ inputs.seed }}
+  SEED: ${{ inputs.seed || '11900' }}
   ONLY: ${{ inputs.only }}
   TAG: ${{ inputs.tag || (github.event_name == 'push' && format('main-{0}', github.sha) || format('ci-{0}', github.run_number)) }}
 jobs:

@@ -569,7 +569,7 @@ if(CMD === 'moves'){ // 2026-10-24 (package BAL3): the curve's candidate moves f
   const aboveRule = f=>{ const n = f.n; if(n.shieldOverride == null || n.shieldOverride === '') return false; const c = Object.assign({}, n); delete c.shieldOverride; G.NODE_MAP_HINT.set(c, f.map); return sumOv(n.shieldOverride) > G.ruleShieldOf(c); }; // the copy keeps its map (its rule)
   if(DROP_ABOVE) mine = mine.filter(f=> aboveRule(f));
   for(const f of mine){ const t = Date.now(), nn = NO_OV || DROP_ABOVE ? Object.assign({}, f.n) : null; if(nn){ delete nn.shieldOverride; if(NO_OV) delete nn.hqHp; }
-    const r = measure(f, nn, N, opt('seed') ? TUNE_SEED : undefined); /* --seed=K: a fresh seed set (the verify run) */ fs.appendFileSync(OUT, JSON.stringify(rowOf(f, Object.assign(r, {verdict: verdict(r.win), games: N, ms: Date.now() - t}, bandOf(f, r.win), {deck: f.n.deck /* 2026-10-19 (TH): which deck was measured */}))) + '\n'); }
+    const r = measure(f, nn, N, opt('seed') ? TUNE_SEED : undefined); /* --seed=K: a fresh seed set (the verify run) */ fs.appendFileSync(OUT, JSON.stringify(rowOf(f, Object.assign(r, {verdict: verdict(r.win), games: N, seed: opt('seed') ? TUNE_SEED : 9100 /* 2026-12-16 (BALROAD9): which seed set, for the report */, ms: Date.now() - t}, bandOf(f, r.win), {deck: f.n.deck /* 2026-10-19 (TH): which deck was measured */}))) + '\n'); }
   console.log('done');
 } else if(CMD === 'tune'){
   const before = readJsonl(path.join(OUTDIR, `skirmish-pass-${opt('from', 'before')}.jsonl`));

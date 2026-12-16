@@ -100,8 +100,8 @@ Run simulations alone on the machine (2 cores); other builds or browser tests sl
 
 | What | Tool | Games |
 |---|---|---|
-| A fight against the map reference (the road check) | `node tools/skirmish_pass.js measure 40 <shard> 2 --tag=<t>-before --maxmap=20` (shards 0 and 1 side by side) | 40 a fight, seeds 9100 + 37g |
-| Retune road decks (swaps only) | `node tools/skirmish_pass.js curve 40-50 --from=<t>-before --fixes=<t>-fixes --maxmap=20 --decks-only --keep-leaders --keep-first --keep-size --pool --distinct` | 40-50 a trial, seeds 7300 + 37g; a move stays only if it closes the gap by 2+ points on fresh seeds |
+| A fight against the map reference (the road check) | `node tools/skirmish_pass.js measure 40 <shard> 2 --tag=<t>-before --maxmap=20` (shards 0 and 1 side by side); for a package's numbers, road-measure.yml on GitHub | 40 a fight for a look; 400 on seed C for a report (the road procedure below) |
+| Retune road decks (swaps only) | `node tools/skirmish_pass.js curve 40-50 --from=<t>-before --fixes=<t>-fixes --maxmap=20 --decks-only --keep-leaders --keep-first --keep-size --pool --distinct` | 40-50 a trial, seeds 7300 + 37g, for a look; a package tunes and accepts at 400 (the road procedure below) |
 | After a retune | `measure ... --tag=<t>-after`, then `apply --fixes=<t>-fixes` and rebuild | 40 a fight |
 | The skirmish editor's panel | "This map, new-player win rate" | 30 (the first 30 of the tool's 40) |
 | The Starter / Mid-road / Strong curve | `node tools/difficulty_curve.js 60` | 40-60 a fight and deck |
@@ -115,6 +115,8 @@ Run simulations alone on the machine (2 cores); other builds or browser tests sl
 | The best deck per map (PRO, BPRO) | `node tools/opt/deckopt.js --maps 0-20 --side --budget 16000 --ladder none --workers 2 --tag <date>-<pkg>-maptrue` and the same with `--bpro` | 16,000 search games a map, then `--final-games` for the reproduce line |
 | A PRO against another deck | head to head, seats swapped, no leaders | 400 or more, 95% interval |
 | Cards and engine | `node tests/run.js --smoke`, then `--only '<regex>'`, then the full run | per CLAUDE.md |
+
+**The road procedure (2026-12-16, package BALROAD9, D1 / D2).** Three seed sets of 400 games a fight (about +/-5 points at 95%): tune on A (`--seed=7300`), accept on B (`--seed=9100`), report only from C (`--seed=11900`, the push-to-main default of road-measure.yml; its summary names the seed). Pick the fights to work on from A and B, never from C. A trial is read on A; a move stays only if B, measured after the choice, closes the gap by 2+ points; C is measured once a round, for the report. Why: BALROAD5-8 tuned and reported on 200 games of 9100 (132 in band); 400 games read 114. A package that picks fights from C moves C to a new K (sets whose K differ by a non-multiple of 37 share no game).
 
 ### 4a. The balance summary (package BAL13; in every owner report from 2026-11-02)
 One command, reproducible from the files it names: `node tools/bal13/summary_2026_11_02.js --workers 2` (or `--road <tag>` to reuse a road measure already run on the same game). Output: `docs/balance/bal13/summary-<date>.md` (the tables for the report) and `summary-<date>.json` beside it. Per map, every map and side map (side maps by their fight codes, e.g. 2-A):

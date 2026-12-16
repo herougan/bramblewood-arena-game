@@ -17,9 +17,12 @@ const sum = rs => `${rs.length} fights: ${rs.filter(r => r.lo <= r.win && r.win 
   `${rs.filter(r => Math.abs(gap(r)) <= 10).length} within 10, ${rs.filter(r => Math.abs(gap(r)) > 20).length} beyond 20`;
 const worst = rows.slice().sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a))).slice(0, +worstN);
 const games = [...new Set(rows.map(r => r.games))].join('/');
+// 2026-12-16 (BALROAD9): name the seed set (tune 7300 / accept 9100 / report 11900, docs/evaluation-protocol.md section 4); rows before
+// this date carry no seed
+const seeds = [...new Set(rows.map(r => r.seed || 'not recorded'))].join('/');
 console.log([
   `## Road measure: ${file.split('/').pop()}`,
-  `Maps 0-20, curve fights, ${games} games a fight.`, '',
+  `Maps 0-20, curve fights, ${games} games a fight, seeds K + 37g with K = ${seeds}.`, '',
   `- **Main:** ${sum(rows.filter(r => !r.side))}`,
   `- **Side:** ${sum(rows.filter(r => r.side))}`, '',
   `Worst ${worst.length} (win - target; negative = too hard):`, '',
