@@ -5732,5 +5732,12 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "击败有名的征服首领（Boss/突袭Boss）可获得矿石",
  "{finish} opens on Map {n}.": "{finish}在地图{n}开启。",
  "Block": "屏蔽",
- "Copy this": "请复制这个"
+ "Copy this": "请复制这个",
+ "Sign in to spend your {n} Leaves": "登录后即可花掉你的 {n} 片枫叶",
+ "Laurel shelf": "桂冠架",
+ "Need {n} more": "还差 {n}",
+ "Tap again to buy": "再点一次购买",
+ "Bought {name}": "已购买 {name}",
+ "{n} Laurels in the Arena shelf": "竞技场货架:{n} 桂冠",
+ "{n} Laurels on the Arena shelf": "竞技场货架:{n} 桂冠"
 }

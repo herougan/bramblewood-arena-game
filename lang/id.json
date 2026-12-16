@@ -5733,5 +5733,12 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Mengalahkan pemimpin Penaklukan bernama (Bos/Bos Raid) memberi Bijih",
  "{finish} opens on Map {n}.": "{finish} terbuka di Peta {n}.",
  "Block": "Blokir",
- "Copy this": "Salin ini"
+ "Copy this": "Salin ini",
+ "Sign in to spend your {n} Leaves": "Masuk untuk memakai {n} Daunmu",
+ "Laurel shelf": "Rak Laurel",
+ "Need {n} more": "Kurang {n}",
+ "Tap again to buy": "Ketuk lagi untuk membeli",
+ "Bought {name}": "Membeli {name}",
+ "{n} Laurels in the Arena shelf": "{n} Laurel di rak Arena",
+ "{n} Laurels on the Arena shelf": "{n} Laurel di rak Arena"
 }

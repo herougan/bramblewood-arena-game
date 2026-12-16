@@ -3985,7 +3985,7 @@ const skillValOn = v=> v != null && v !== false && v !== 0 && v !== '';
 // 2026-12-12 (package CODEXDISC1, owner 01:24: "an undiscovered skill shows as (?) in the Codex cards and anywhere else"): a plain skill nobody has met (skillBookSeen) is hidden too, one rule for every card face, tooltip and list that goes through maskHiddenSkills. Admin shows all.
 let skillMetMemo = null;
 function skillMetNow(){ try{ const q = seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length, now = Date.now();
-  if(skillMetMemo && skillMetMemo.q === q && now - skillMetMemo.at < 400) return skillMetMemo.set; const set = skillBookSeen(); skillMetMemo = {q, at: now, set}; return set; }catch(e){ return null; } }
+  if(skillMetMemo && skillMetMemo.q === q && (skillMetMemo.sync || now - skillMetMemo.at < 400)) return skillMetMemo.set; const set = skillBookSeen(), memo = skillMetMemo = {q, at: now, set, sync: true}; queueMicrotask(()=>{ memo.sync = false; }); return set; }catch(e){ return null; } } // 2026-12-16 (package PERFLAB1, B2): within one synchronous render the answer is reused however long the render runs (it expired after 400 ms mid-render: the map screen asked 4+ times, ~100 ms each)
 function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return []; const met = skillMetNow(); if(!met) return [];
   return Object.keys(e).filter(k=>{ if(!skillValOn(e[k]) || met.has(k) || UI18_NOT_SKILL.has(k)) return false; return plainSkillDefKeys().has(k); }); }
 let plainDefMemo = null; // the keys of plain (no getter) labelled skills
@@ -5654,9 +5654,9 @@ const CARD_ID_RENAMED = {'ember-tetra-3caj': 'ember-tetra', 'phoenix-mushrooms-u
 // NET1_OVR:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1, owner 00:43 "network optimisation ... support 10,000 concurrent players"): every load read the whole card_overrides
 // table (243 rows, ~310 KB of JSON, half of it deleted_snapshot copies of live cards nobody reads) and every tab asked for changes every 30 s.
-// Now this device keeps the rows it read (this build only, 12 h at most) and a load asks only for each row's id + updated_at, then reads in full
-// just the rows that changed; a row gone from the server is dropped. Admins still look every 30 s; players every 5 minutes (and on coming back
-// to the tab after 5 minutes). A reload always gets the latest.
+// Now this device keeps the rows it read (12 h at most; kept across deploys since SAVEFAST1) and a load asks only for each row's id + updated_at,
+// then reads just the rows whose updated_at changed; a row gone from the server is dropped. Admins look every 30 s; players every 5 minutes (and
+// on coming back to the tab after 5 minutes).
 const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_CACHE_MAX_MS = 12 * 3600e3, NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 5 * 60e3;
 // the cached rows + the server's [{id, updated_at}] -> {keep: cached rows still current, fetch: ids to read again}, or null: read everything
 function net1OvrPlan(cache, list, build, now){
@@ -5668,26 +5668,36 @@ function net1OvrPlan(cache, list, build, now){
 // what this device keeps of a row: a deleted row keeps its snapshot (the Deleted tab restores from it); a live row's snapshot is never read
 function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
 // NET1_OVR:END
+// SAVEFAST1 (2026-12-16, B6): no deleted_snapshot in reads (198 of 240 KB, never read); a deleted card's is read apart; the copy outlives deploys
+const NET1_OVR_COLS = 'id, data, deleted, updated_at', NET1_OVR_FMT = 'savefast1';
+async function net1OvrSnaps(rows){
+  const ids = rows.filter(r=> r && r.deleted && typeof r.id === 'string' && !r.id.startsWith('__cfg:')).map(r=> r.id);
+  if(!ids.length) return rows;
+  const { data, error } = await sbClient.from('card_overrides').select('id, deleted_snapshot').in('id', ids);
+  if(error || !Array.isArray(data)) throw error || new Error('no snapshots');
+  const m = {}; data.forEach(s=>{ if(s && s.id) m[s.id] = s.deleted_snapshot; });
+  return rows.map(r=> ids.includes(r.id) ? Object.assign({}, r, {deleted_snapshot: m[r.id] == null ? null : m[r.id]}) : r);
+}
 // at: when the whole table was last read (a delta keeps it, so the 12 h limit still forces a full read); merge: add rows to the current copy
 function net1OvrCacheWrite(rows, at, merge){
   try{
-    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: BUILD_ID, at, rows: {}};
-    if(!cache || cache.build !== BUILD_ID || !cache.rows) return; // nothing current to add to: the next load reads everything
+    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
+    if(!cache || cache.build !== NET1_OVR_FMT || !cache.rows) return; // nothing current to add to: the next load reads everything
     rows.forEach(r=>{ if(r && typeof r.id === 'string') cache.rows[r.id] = net1OvrSlim(r); });
     localStorage.setItem(NET1_OVR_CACHE_KEY, JSON.stringify(cache));
   }catch(e){ try{ localStorage.removeItem(NET1_OVR_CACHE_KEY); }catch(e2){} } // full storage: no cache, the full read as before
 }
 // the rows a load applies: from this device's copy plus the changed ones when it is current, else the whole table (null: unreachable)
 async function net1OvrLoadRows(){
-  const cols = 'id, data, deleted, deleted_snapshot, updated_at';
+  const cols = NET1_OVR_COLS; // SAVEFAST1: no deleted_snapshot (net1OvrSnaps)
   let cache = null; try{ cache = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); }catch(e){}
-  if(cache && cache.build === BUILD_ID){
+  if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, BUILD_ID, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
       if(plan){
         let fresh = [];
-        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = r.data; }
+        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
         const rows = plan.keep.concat(fresh);
         if(fresh.length || plan.keep.length !== Object.keys(cache.rows).length) net1OvrCacheWrite(rows, cache.at, false);
         return rows;
@@ -5696,17 +5706,21 @@ async function net1OvrLoadRows(){
   }
   const { data, error } = await sbClient.from('card_overrides').select(cols);
   if(error || !Array.isArray(data)) return null;
-  net1OvrCacheWrite(data, Date.now(), false);
-  return data;
+  let rows = data; try{ rows = await net1OvrSnaps(data); }catch(e){ return data; } // SAVEFAST1: no copy kept
+  net1OvrCacheWrite(rows, Date.now(), false);
+  return rows;
 }
 let net1OvrPolledAt = 0;
+const SAVEFAST1_OVR_GAP_MS = 20e3;
 async function pollCloudOverrides(){
   if(!sbClient || document.hidden || !cloudOverridesSince) return;
   if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS) return; // NET1: players every 5 minutes, admins every 30 s
+  if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return; // SAVEFAST1: one poll per tab return (3 timers fired)
   net1OvrPolledAt = Date.now();
   try{
-    const { data, error } = await sbClient.from('card_overrides').select('id, data, deleted, deleted_snapshot, updated_at').gt('updated_at', cloudOverridesSince);
+    let { data, error } = await sbClient.from('card_overrides').select(NET1_OVR_COLS).gt('updated_at', cloudOverridesSince);
     if(error || !Array.isArray(data) || !data.length) return;
+    data = await net1OvrSnaps(data); // SAVEFAST1
     net1OvrCacheWrite(data, 0, true); // NET1: this device's copy keeps up
     let cards = false, cfg = false;
     data.forEach(r=>{
@@ -15236,6 +15250,17 @@ function showToast(message, kind){
 let cloudSessionUser = null;
 // 2026-10-31 (package UI12, GG2): one identity job per account at a time (Google's button and onAuthStateChange both reach here); the front
 // screens stay locked while it runs (cloudPendingNow)
+// SAVEFAST1 (2026-12-16, B6): one own-profile read (15 s) for the sign-in, the supporter flag and Social (a load sent 3); drop: cloudOwnProfile(true)
+let cloudOwnProfileRead = null;
+function cloudOwnProfile(drop){
+  if(drop){ cloudOwnProfileRead = null; return null; }
+  const uid = cloudUserId, c = cloudOwnProfileRead;
+  if(c && c.uid === uid && Date.now() - c.at < 15000) return c.p;
+  const forget = ()=>{ if(cloudOwnProfileRead && cloudOwnProfileRead.p === p) cloudOwnProfileRead = null; };
+  const p = sbClient.from('profiles').select('*').eq('id', uid).maybeSingle().then(r=>{ if(!r || r.error) forget(); return r; }, e=>{ forget(); throw e; });
+  cloudOwnProfileRead = {uid, at: Date.now(), p};
+  return p;
+}
 function applySessionIdentity(user){
   if(cloudIdentityJob && cloudIdentityJobUid === user.id) return cloudIdentityJob;
   cloudIdentityJobUid = user.id;
@@ -15261,7 +15286,7 @@ async function applySessionIdentityInner(user){
   cloudIsAnonymous = user.is_anonymous === true;
   // UI12 (GG2): the read's error is checked. A failed read used to look like "no profile" and seeded the cloud from this device's (possibly
   // fresh) save as if the account were brand new.
-  const { data: existingProfile, error: profileErr } = await sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle();
+  const { data: existingProfile, error: profileErr } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle()); // SAVEFAST1
   if(cloudUserId !== uid) return; // another account signed in meanwhile
   if(profileErr){ ui12ScheduleCloudRetry(uid); return; }
   refreshPremiumFlag(); // 2026-10-18 (package Z): the supporter flag, if the server has one (read only; see isPremiumPlayer)
@@ -15271,7 +15296,7 @@ async function applySessionIdentityInner(user){
     // than starting the server row at zero and clobbering real local progress already on this
     // device. Only actually pushes anything once isSignedIn() is true (see cloudPush* below) — a
     // brand-new ANONYMOUS session correctly seeds nothing yet, matching "data saved locally."
-    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' }); // 2026-10-16: no rating here: anti-cheat tier 1 (S2) makes rating server-only, and an upsert naming it would be refused whole
+    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' }); if(typeof cloudOwnProfile === 'function') cloudOwnProfile(true); // 2026-10-16: no rating here: anti-cheat tier 1 (S2) makes rating server-only, and an upsert naming it would be refused whole
     if(cloudUserId !== uid) return;
     cloudSyncSettledUid = uid; // UI12 (GG2): nothing in the cloud to protect: this device's save seeds it
     if(isSignedIn()) await Promise.all([cloudPushCurrencies(), cloudPushCardLevels(), cloudPushDecks(true)]);
@@ -15624,7 +15649,12 @@ function sync2BaseHold(rows, whole, uid){
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  for(let i = 0; i < ids.length; i += 100){
+  let all = false;
+  if(ids.length > 100){ // SAVEFAST1 (2026-12-16): one account read, not 100-card chains; 1000 rows or more (PostgREST's page) reads in chunks
+    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
+    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
+  for(let i = 0; !all && i < ids.length; i += 100){
     const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
@@ -15634,8 +15664,13 @@ async function sync2BeforePush(ids){
   return true;
 }
 // Before a melt / fuse / disenchant, signed in: the card's row read and merged, so a copy spent or melted elsewhere is not spent again (offline: the spend goes on).
+// SAVEFAST1 (2026-12-16, B6): the tap waits 2 s at most; a read still out then merges later and sends the spend after it (its base move would stop the spend's own push)
+const SYNC2_SPEND_WAIT_MS = 2000;
 async function sync2ReadBeforeSpend(ids){
-  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await sync2BeforePush(ids); }catch(e){}
+  try{ if(!(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length)) return;
+    const read = sync2BeforePush(ids).catch(()=> false); let late = true;
+    await Promise.race([read.then(()=>{ late = false; }), new Promise(r=> setTimeout(r, SYNC2_SPEND_WAIT_MS))]);
+    if(late) read.then(ok=>{ if(ok && typeof cloudPushCardLevels === 'function') cloudPushCardLevels(); }); }catch(e){}
 }
 // SYNC2:END
 var cloudCopiesColumn = null; // null: not known yet; false: the server has no player_card_unlocks.copies column (not applied yet)
@@ -20510,6 +20545,21 @@ function progressPullDecision(o){
 }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
 // SAVE_GUARD_UI12:END
+// SAVEFAST1_PROGRESS:BEGIN (tests/savefast1-2026-12-16.js evaluates this block)
+// 2026-12-16 (SAVEFAST1, B6): the mark {uid, at, score, h} = the cloud row this device last merged or wrote. While the row keeps `at`, a load reads
+// only updated_at and a push is one conditional write (changed keys via progress_patch_v2); a moved row takes the read-merge-write path.
+const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';
+let sf1PatchMissing = false; // progress_patch_v2 not applied: the whole blob goes
+function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
+function sf1ProgressMark(uid, at, score, h){ try{ if(uid && at) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify({uid, at: String(at), score: Number(score) || 0, h: h || ''})); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){} }
+function sf1ProgressDelta(base, snap){
+  if(!base || typeof base !== 'object') return null;
+  const set = {}, unset = [];
+  Object.keys(snap).forEach(k=>{ if(base[k] !== snap[k]) set[k] = snap[k]; });
+  Object.keys(base).forEach(k=>{ if(!(k in snap)) unset.push(k); });
+  return {set, unset};
+}
+// SAVEFAST1_PROGRESS:END
 const PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok'; // set by Admin's resets after the wipe: the smaller blob may replace the cloud's once
 function progressShrinkOk(){ try{ return localStorage.getItem(PROGRESS_SHRINK_OK_KEY) === '1'; }catch(e){ return false; } }
 // UI12 (GG2): true when the cloud blob was read (and loaded or answered), false when the read failed (the account stays unsettled)
@@ -20518,6 +20568,21 @@ async function livePullProgress(){
   if(LiveData.available===false) return true; // no progress table: nothing in the cloud to protect
   const uid = cloudUserId;
   try{
+    // SAVEFAST1: the marked row (and no less here): only its updated_at is read
+    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
+    if(mark && progressScore(progressSnapshot()) >= mark.score){
+      const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
+      if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
+      if(uid !== cloudUserId) return false;
+      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
+        LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
+        const h = snapshotHash(progressSnapshot());
+        if(mark.h && h === mark.h) LiveData.progressPushedHash = h; // unchanged since: nothing to send
+        else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
+        return true;
+      }
+      sf1ProgressMark(null); // moved or gone: the whole blob, as before
+    }
     const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
@@ -20536,6 +20601,7 @@ async function livePullProgress(){
       try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
       try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
+      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; } // SAVEFAST1
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
@@ -20564,17 +20630,35 @@ function livePushProgress(force){
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
   // 2026-11-26 (FIXPACK1): the cloud's merged lists are read (only those keys) and folded in first; no read, no write, so nothing shrinks
   const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
+  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
+  // SAVEFAST1: a landed write marks the cloud's blob (an admin reset's does not)
+  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
+  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
     .then(({data: row, error: rerr})=>{
       if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
       if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
       const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
       // 2026-10-18 (R3-WP3): a failed push forgets its hash, so the 20 s tick sends it again instead of treating it as saved
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: new Date(now).toISOString()}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
+      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
         .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
+            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
           ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
     }, forget);
+  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
+  if(!mark){ full(); return; }
+  // SAVEFAST1: one write, only while the row is the marked one (no row matched: it moved, so the full path runs)
+  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
+  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
+    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
+      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
+      .then(({data: res, error})=>{
+        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
+        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null); // an odd answer: the full path
+        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
+        sf1ProgressMark(null); // moved elsewhere (or kept by the guard)
+        if(stamp) forget(); else return full();
+      }, forget); };
+  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
 }
 // 2026-11-12 (package NET1): the blob is up to ~40 KB and went up on any change every 20 s (browsing the Codex changes the seen list); now at most
 // once a minute from the tick, and at once when the tab is hidden or closed, so nothing waits on a device that is put away
@@ -23744,7 +23828,7 @@ function tentQuickCount(id, prev){
 // Now each match has an id (m.matchUid, carried in the resume save); the moment its result is decided it is written down
 // (RESOLVED_MATCH_KEY, the last 60) and its resume save is dropped, a resume save of a decided match is never offered or loaded, the
 // rewards of a match already decided are never paid twice, and Quit / Forfeit / Auto-win and the results' buttons wait (locked) until
-// the result's rewards are recorded (m.rewardRecorded, and the server's share settled when there is one).
+// the result's own record is in (m.rewardRecorded); the server's share settles in the background (SAVEFAST1, matchRewardSettled).
 const RESOLVED_MATCH_KEY = 'bramblewood_resolved_matches_v1';
 function matchUidOf(m){ if(!m) return null; if(!m.matchUid) m.matchUid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); return m.matchUid; }
 function resolvedMatchIds(){ try{ const a = JSON.parse(localStorage.getItem(RESOLVED_MATCH_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
@@ -23760,7 +23844,8 @@ function noteMatchResultDecided(m){
   if(m.mode === 'async') try{ clearAsyncMatchState(); }catch(e){} // the Async Arena's own save (Save & Exit) of this match
   return !was;
 }
-function matchRewardSettled(m){ return !m || !m.resultDecided || (!!m.rewardRecorded && !(m.fightReward && !m.fightReward.settled)); }
+// SAVEFAST1 (2026-12-16, B6, SAVEFAST1-2): the local record only; the server's share settles in the background (fightReward.settled pays once)
+function matchRewardSettled(m){ return !m || !m.resultDecided || !!m.rewardRecorded; }
 // The results' buttons (and the corner ✕ / 👀) stay locked, "Saving…", until the rewards are recorded; then they open by themselves.
 function lockResultButtonsUntilRecorded(m){
   if(matchRewardSettled(m)) return;
@@ -26186,11 +26271,13 @@ function renderArenaSubTabInner(body, title){
           <span class="ar3-today-when" title="${escapeAttr(TX('ui.ar-rules-tip'))}">⏳ ${escapeHtml(TX('ui.ar-new-in', {h: hrsLeft}))}${tomorrow ? ` <span class="ar3-next" title="${escapeAttr('Tomorrow: ' + tomorrow.effects.map(f=> f.name).join(', '))}">→ ${tomorrow.effects.map(f=> f.icon).join('')}</span>` : ''}</span></div>
         <div class="ar3-fields">${arenaFieldShowcaseHTML(rs)}</div>
       </section>
+      ${coop ? '' : econ4ShelfHTML() /* 2026-12-16 (package ECON4) */}
     </div>`;
   { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } } // 2026-12-07 (package UXE): tickets, rank and Standard deck join the other pills: one status row above the first action
   arenaWireModes(body, ()=> renderArenaSubTab(body));
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); })); // PL2 (2026-10-25)
   wireArenaFieldShowcase(body);
+  econ4WireShelf(body, ()=> renderArenaSubTab(body));
 }
 // 2026-11-26 (UISWEEP2): one wiring for the Arena's and the Practice page's mode buttons (each exists on one of the two)
 function arenaFormatToggleHTML(std){
@@ -29860,7 +29947,7 @@ const PREMIUM_SPEND_USD = 10;
 let cloudPremium = false;
 function premiumFromProfile(row){ if(!row || typeof row !== 'object') return false; if(row.premium === true) return true; const v = Number(row.lifetime_spend_usd); return isFinite(v) && v > PREMIUM_SPEND_USD; }
 async function refreshPremiumFlag(){
-  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle(); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){}
+  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle()); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){} // SAVEFAST1
 }
 function isPremiumPlayer(){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof adminAllowed === 'function' && adminAllowed())) return true;
@@ -35449,6 +35536,7 @@ async function prefetchFightTicket(mode, nodeKey){
     const key = mode + '|' + (nodeKey||'');
     const t = fightTickets[key]; if(t && (t.pending || Date.now() - t.at < 30*60*1000)) return;
     fightTickets[key] = {pending:true, at:Date.now()};
+    await new Promise(r=> armOnFrames(r)); // 2026-12-16 (package PERFLAB1, B2): the first card-data hash of a session (about 130 ms of JS sha256) ran inside the node tap; now after the tap's paint (two frames)
     const { data, error } = await sbClient.rpc('start_fight', {p_mode: mode, p_node: nodeKey || null, p_deck: publicDeck(myDeckCounts) || {}, p_cards_hash: currentCardDataHash()});
     const row = Array.isArray(data) ? data[0] : data;
     if(error || !row || row.seed == null){ delete fightTickets[key]; return; }
@@ -52207,6 +52295,7 @@ function showCoachTip(tip, anchorEl){
     }
     b.classList.remove('anchor-lost');
     if(tip.action && tip.done && matchState && tip.done(matchState)){ markCoachSeen(tip.id); hideCoachTip(); setTimeout(maybeShowCoachTip, 500); return; }
+    b.classList.remove('uxe-dock'); // 2026-12-16 (package PERFLAB1, B5): measure the tip undocked every tick; measured docked, the tip flipped docked / undocked every 250 ms (CLS 0.05 a flip, 0.37 a fight)
     const r = anchorEl.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight, W = window.innerWidth, H = window.innerHeight;
     let x = Math.max(8, Math.min(W - bw - 8, r.left + r.width/2 - bw/2));
     let y = r.top - bh - 14, below = false;
@@ -52230,11 +52319,10 @@ function showCoachTip(tip, anchorEl){
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
     // 2026-12-07 (package UXE): on a phone a passive tip that would sit over the board docks as a slim banner between the board and your hand (left of Pass), so it covers no unit and no landing slot; Got it stays a 40 px target
-    b.classList.remove('uxe-dock');
     if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
-      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
+      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect(), gd = document.getElementById('dropDiscard'), grr = gd && gd.getBoundingClientRect(); // 2026-12-16 (PERFLAB1): reviewed in the lagscan baseline: one more rect read in the 250 ms tip tick, in the same read block as the others
       if(br && hr && hr.height > 0 && ((y < br.bottom && y + bh > br.top) || y + bh > hr.top + 2 /* 2026-12-08 (UXH): a tip over your hand or Pass (the Wait tip) docks too */)){
-        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        b.style.setProperty('--dock-w', Math.max(200, Math.min(pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8, grr && grr.width > 0 && grr.left > W/3 ? grr.left - 6 : W - 8) - 8)+'px'); /* 2026-12-16 (package PERFLAB1): the banner ends at the Graveyard too (it sat over it: a tap there hit Got it) */ b.classList.add('uxe-dock');
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
@@ -52686,9 +52774,34 @@ function cos2HintText(s, it){
     case 'level': return TX('ui.cos2-hint-level', {n: s.level});
     case 'achievement': return ad ? TX('ui.cos2-hint-ach', {name: _t(ad.title)}) : TX('ui.cos2-hint-later');
     case 'arena': return s.rank ? TX('ui.cos2-hint-rank', {rank: _t(s.rank.charAt(0).toUpperCase() + s.rank.slice(1))}) : TX('ui.cos2-hint-later');
+    case 'laurels': return TX('ui.econ4-hint', {n: s.price}); // 2026-12-16 (package ECON4, LAUREL1)
     default: return TX('ui.cos2-hint-later');
   }
 }
+// 2026-12-16 (package ECON4, LAUREL1, ECON2B-5): the Laurel shelf in the Arena tab: six cosmetics bought with Laurels (earned in the Arena, kept on this device); a second tap buys
+let econ4Pend = null;
+const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurrencies.laurels) || 0));
+function econ4Buy(id){
+  const r = COS.buy(id, {have: econ4Laurels, spend: n=>{ if(econ4Laurels() < n) return false; myCurrencies.laurels = econ4Laurels() - n; saveCurrencies(); return true; }});
+  if(r.ok){ const it = COS.item(id); try{ showToast(TX('ui.econ4-bought', {name: it.name}), 'good'); }catch(e){} try{ SoundKit.reward && SoundKit.reward(); }catch(e){} }
+  return r;
+}
+function econ4ShelfHTML(){
+  const c = COS.load(), have = econ4Laurels(), items = COS.shelf().sort((a, b)=> a.source.price - b.source.price);
+  if(!items.length) return '';
+  const tiles = items.map(it=>{ const own = COS.isOwned(it.id, c), on = own && COS.worn(cos2SlotFor(it, cos2Ctx()), c) === it.id, price = it.source.price, short = !own && have < price, ask = econ4Pend === it.id;
+    const sub = own ? (on ? TX('ui.cos2-worn') : TX('ui.cos2-wear-it')) : short ? TX('ui.econ4-need', {n: price - have}) : ask ? TX('ui.econ4-again') : `${CURRENCY_META.laurels.glyph} ${price}`;
+    return `<button type="button" class="cos2-tile${own ? '' : short ? ' is-locked' : ''}${on ? ' is-on' : ''}" data-econ4-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" ${short ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr(`${it.name}, ${rarityLabelOf(it.rarity)}, ${own ? sub : price + ' ' + CURRENCY_META.laurels.label}`)}">
+      <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><small>${escapeHtml(sub)}</small></button>`; }).join('');
+  return `<section class="ar3-panel ar3-shelf" aria-label="${escapeAttr(TX('ui.econ4-shelf'))}"><div class="ar3-today-head"><h3>${CURRENCY_META.laurels.glyph} ${escapeHtml(TX('ui.econ4-shelf'))}</h3><span class="ar3-chip"><span aria-hidden="true">${CURRENCY_META.laurels.glyph}</span> <b>${have}</b></span></div><div class="cos2-grid">${tiles}</div></section>`;
+}
+function econ4WireShelf(body, redraw){
+  body.querySelectorAll('[data-econ4-id]').forEach(b=> b.addEventListener('click', ()=>{
+    const id = b.dataset.econ4Id, it = COS.item(id); if(!it) return;
+    if(COS.isOwned(id)){ COS.wear(cos2SlotFor(it, cos2Ctx()), id); COS.markSeen([id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
+    if(b.getAttribute('aria-disabled') === 'true'){ try{ showToast(TX('ui.econ4-need', {n: it.source.price - econ4Laurels()}), 'warn'); }catch(e){} return; }
+    if(econ4Pend !== id){ econ4Pend = id; redraw(); const t = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true}); return; } // the redraw keeps the focus, so Enter twice buys
+    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ econ4Buy(id); redraw(); }); })); } // guests sign in first (econ2 spec)
 // the profile card's strip: badges, collection level, stat lines, the showcase card and the Wardrobe button
 function cos2StripHTML(){
   const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
@@ -65470,7 +65583,7 @@ function renderShop(){
   const merchants = merchantsUnlocked();
   root.innerHTML = `${cartDoodadsHTML()}<div class="panel">${shopBackHTML()}<h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
       <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
-      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 Sign in to open packs — it's free.</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
+      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 ${Number(myCurrencies && myCurrencies.gold) > 0 ? escapeHtml(TX('ui.econ4-guest-leaves', {n: Math.floor(Number(myCurrencies.gold)).toLocaleString()})) : "Sign in to open packs — it's free."}</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
       <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${tabsHTML}${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : '' /* 2026-11-07 (package UI29) */}
     </div>
     ${prem ? '' : factionPackShelfHTML()}
@@ -68912,7 +69025,7 @@ async function socialInit(){
   socialTeardown();
   if(!sbClient || !isSignedIn()) { Social.checked = true; Social.ready = false; return; }
   try{
-    const { data, error } = await sbClient.from('profiles').select('friend_code').eq('id', cloudUserId).maybeSingle();
+    const { data, error } = await cloudOwnProfile(); // SAVEFAST1
     if(error) throw error;
     Social.myCode = data && data.friend_code || null;
     Social.ready = true; Social.initError = null;
