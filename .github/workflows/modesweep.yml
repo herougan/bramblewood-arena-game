@@ -1,0 +1,49 @@
+# 2026-12-16 (package MODESWEEP1): the game-mode sweep (tools/modesweep/sweep.js) on GitHub's runners: every mode played end to end at 390 and
+# 1366 px, the owner's 12-15 stress cases, every screen's buttons. By hand (Actions -> "Modesweep" -> Run workflow) and on pushes to modesweep1.
+# One job per group and width; each uploads its JSON (findings and log) as "modesweep-<group>-<width>".
+name: Modesweep
+on:
+  push:
+    branches: [modesweep1]
+    paths: ['tools/modesweep/**', '.github/workflows/modesweep.yml', 'arena_app.js', 'arena_template.html', 'index.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: modesweep-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {group: fights, width: 390}
+          - {group: fights, width: 1366}
+          - {group: stress, width: 390}
+          - {group: stress, width: 1366}
+          - {group: screens, width: 390}
+          - {group: screens, width: 1366}
+          - {group: multi, width: 390}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright and Chromium
+        run: |
+          npm install -g --no-fund --no-audit playwright@1.56.0
+          PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers sudo -E "$(npm root -g)/playwright/cli.js" install --with-deps chromium
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Sweep
+        run: node tools/modesweep/sweep.js --group ${{ matrix.group }} --widths ${{ matrix.width }} --out out/modesweep-${{ matrix.group }}-${{ matrix.width }}.json
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: /opt/pw-browsers
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modesweep-${{ matrix.group }}-${{ matrix.width }}
+          path: out/
+          if-no-files-found: ignore
