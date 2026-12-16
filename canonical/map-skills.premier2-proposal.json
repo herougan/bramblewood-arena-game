@@ -464,7 +464,8 @@
      "remove": [
       "owl-sentinel"
      ]
-    }
+    },
+    "decks": "Owl Sentinel out of 21-3, 21-4, 21-6, 21-7 (candidates: Owl Nightwatch, Frost Thistle Lynx, Talus Pika; the road check picks)"
    }
   },
   "mfs": {
@@ -495,7 +496,8 @@
      "add": [
       "owl-sentinel"
      ]
-    }
+    },
+    "decks": "Owl Sentinel into one 22 deck (a featured skill appears in a skirmish deck there)"
    }
   },
   "mtp": {
@@ -541,8 +543,12 @@
     "lists": {
      "remove": [
       "golden-eagle-diver"
+     ],
+     "add": [
+      "eagle-diver"
      ]
-    }
+    },
+    "decks": "Eagle Diver replaces the Golden Eagle in 24-1 and 24-4"
    }
   },
   "msr": {
@@ -629,7 +635,7 @@
    "thematicAdditions": [],
    "premier2": {
     "phase": "21-40, apply now (PREMIER2-1)",
-    "change": "Daunt premieres here (no list change: the Golden Eagle is already listed)",
+    "change": "Daunt premieres here (no list change: the Golden Eagle is already listed and in decks 28-3, 28-5, 28-6, 28-7)",
     "lists": {}
    }
   },
@@ -923,7 +929,8 @@
     "lists": {
      "add": [
       "leafy-sea-dragon"
-     ]
+     ],
+     "decks": "into one 3-A deck"
     }
    },
    "suggested": [
@@ -1016,7 +1023,8 @@
     "lists": {
      "add": [
       "velvet-worm"
-     ]
+     ],
+     "decks": "into one 6-A deck"
     }
    },
    "suggested": [
@@ -1083,7 +1091,8 @@
     "lists": {
      "add": [
       "fruit-bat-familiar"
-     ]
+     ],
+     "decks": "into one 9-B deck"
     }
    },
    "note": "opens after The Glimmer Depths is cleared"
@@ -1115,7 +1124,8 @@
      "lists": {
       "add": [
        "thunder-lizard"
-      ]
+      ],
+      "decks": "into one 40-A deck"
      }
     }
    ]
