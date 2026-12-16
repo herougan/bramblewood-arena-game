@@ -1,0 +1,1356 @@
+{
+ "_about": "PREMIER2 proposal (2026-12-16), NOT live: canonical/map-skills.json is the live sheet. Same shape, plus side-map rows (side: true, number: null, opensAfter = the map it opens after, mapUnlockNumberOf; a side map counts just after that map). Rule: every Maps 0-40 map (main and side) premieres at least 1 skill, none more than 4. A side row names a skill first met there; the main row that teaches it on the road keeps it, because NEW! counts main maps only (owner 11-08, UI35). None of the owner's picks move. Each changed row has a premier2 block (phase, change, list changes); suggested = PREMIER2-2 (his call). Design: docs/design/premier2-2026-12-16.md. Before this sheet goes live the panel, the checker and the hub must read side rows (SKALIGN2).",
+ "_premier2": {
+  "decisions": [
+   "PREMIER2-1",
+   "PREMIER2-2"
+  ],
+  "doc": "docs/design/premier2-2026-12-16.md",
+  "suggestions": [
+   {
+    "skill": "Earthquake",
+    "map": "mx",
+    "status": "existing engine skill, in no Maps 0-40 list"
+   },
+   {
+    "skill": "Darksight",
+    "map": "mg",
+    "status": "existing engine skill, in no Maps 0-40 list"
+   },
+   {
+    "skill": "Immunity",
+    "map": "ms",
+    "status": "existing engine skill, on a Map 7 SPECIAL card only"
+   }
+  ]
+ },
+ "maps": {
+  "m1": {
+   "number": 0,
+   "name": "Bramblewood Outskirts",
+   "ownerPicks": [
+    "Swarm",
+    "Foraging"
+   ],
+   "added": [],
+   "featured": [
+    "Swarm",
+    "Foraging"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mf": {
+   "number": 1,
+   "name": "Thistlewood",
+   "ownerPicks": [
+    "Thorns",
+    "Inspire",
+    "Diurnal"
+   ],
+   "added": [
+    "Slow"
+   ],
+   "featured": [
+    "Thorns",
+    "Inspire",
+    "Diurnal",
+    "Slow"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Slow (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
+   "thematicAdditions": []
+  },
+  "mq": {
+   "number": 2,
+   "name": "Clovermead",
+   "ownerPicks": [
+    "Guardian",
+    "Swift",
+    "Nursing"
+   ],
+   "added": [],
+   "featured": [
+    "Guardian",
+    "Swift",
+    "Nursing"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mb": {
+   "number": 3,
+   "name": "Pebble Beach",
+   "ownerPicks": [
+    "Tide",
+    "Armor",
+    "Crab Claw"
+   ],
+   "added": [],
+   "featured": [
+    "Tide",
+    "Armor",
+    "Crab Claw"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mp": {
+   "number": 4,
+   "name": "Lilypad Reach",
+   "ownerPicks": [
+    "Delivery",
+    "Water Bolt",
+    "Wet"
+   ],
+   "added": [
+    "Thanatosis"
+   ],
+   "featured": [
+    "Delivery",
+    "Water Bolt",
+    "Wet",
+    "Thanatosis"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Thanatosis (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
+   "thematicAdditions": []
+  },
+  "mc": {
+   "number": 5,
+   "name": "Gannet Cliffs",
+   "ownerPicks": [
+    "Arrow",
+    "Flying",
+    "Dogfighter"
+   ],
+   "added": [],
+   "featured": [
+    "Arrow",
+    "Flying",
+    "Dogfighter"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mw": {
+   "number": 6,
+   "name": "Gatorback Swamp",
+   "ownerPicks": [
+    "Venomous",
+    "Ambush",
+    "Constrict",
+    "Cure"
+   ],
+   "added": [],
+   "featured": [
+    "Venomous",
+    "Ambush",
+    "Constrict",
+    "Cure"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "m8": {
+   "number": 7,
+   "name": "Sable Swampmire",
+   "ownerPicks": [
+    "Parasite",
+    "Bleed",
+    "Nocturnal"
+   ],
+   "added": [],
+   "featured": [
+    "Parasite",
+    "Bleed",
+    "Nocturnal"
+   ],
+   "ridesAlong": "Venom Master",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mu": {
+   "number": 8,
+   "name": "The Morel Hollow",
+   "ownerPicks": [
+    "Poison Powder",
+    "Sleep Powder",
+    "Bloom"
+   ],
+   "added": [],
+   "featured": [
+    "Poison Powder",
+    "Sleep Powder",
+    "Bloom"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "m4": {
+   "number": 9,
+   "name": "Caves & Alcoves",
+   "ownerPicks": [
+    "Illuminate",
+    "Leech",
+    "Echolocation"
+   ],
+   "added": [],
+   "featured": [
+    "Illuminate",
+    "Leech",
+    "Echolocation"
+   ],
+   "ridesAlong": "Amplifier",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mh": {
+   "number": 10,
+   "name": "Briar Garden",
+   "ownerPicks": [
+    "Plunder",
+    "Paralysis Powder",
+    "Stealth"
+   ],
+   "added": [],
+   "featured": [
+    "Plunder",
+    "Paralysis Powder",
+    "Stealth"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mtg": {
+   "number": 11,
+   "name": "Windfall Orchard",
+   "ownerPicks": [
+    "Twin Strike",
+    "Pounce",
+    "Offspring"
+   ],
+   "added": [],
+   "featured": [
+    "Twin Strike",
+    "Pounce",
+    "Offspring"
+   ],
+   "ridesAlong": "Herbalist, Hive Mind",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mr": {
+   "number": 12,
+   "name": "Redwood Giants",
+   "ownerPicks": [
+    "Taunt",
+    "Shield",
+    "Keen Sense"
+   ],
+   "added": [],
+   "featured": [
+    "Taunt",
+    "Shield",
+    "Keen Sense"
+   ],
+   "ridesAlong": "Shield Call",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mk": {
+   "number": 13,
+   "name": "Mangrove Shallows",
+   "ownerPicks": [
+    "Electric Bolt",
+    "Pierce",
+    "Cleave",
+    "Sweep"
+   ],
+   "added": [],
+   "featured": [
+    "Electric Bolt",
+    "Pierce",
+    "Cleave",
+    "Sweep"
+   ],
+   "ridesAlong": "Kinship, Chain Lightning",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "m2": {
+   "number": 14,
+   "name": "The Sea Grotto",
+   "ownerPicks": [
+    "Wave",
+    "Ink",
+    "Stun"
+   ],
+   "added": [
+    "Poison Barbs"
+   ],
+   "featured": [
+    "Wave",
+    "Ink",
+    "Stun",
+    "Poison Barbs"
+   ],
+   "ridesAlong": "Pearl Bed; Pearl rides along",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Poison Barbs (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
+   "thematicAdditions": []
+  },
+  "m7": {
+   "number": 15,
+   "name": "Coral Current",
+   "ownerPicks": [
+    "Evasive",
+    "Poison Arrow",
+    "Spawn"
+   ],
+   "added": [],
+   "featured": [
+    "Evasive",
+    "Poison Arrow",
+    "Spawn"
+   ],
+   "ridesAlong": "Broodmother",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "ml": {
+   "number": 16,
+   "name": "The Long Grass",
+   "ownerPicks": [
+    "Mighty",
+    "Sleep Dart",
+    "Fork",
+    "Recoil"
+   ],
+   "added": [],
+   "featured": [
+    "Mighty",
+    "Sleep Dart",
+    "Fork",
+    "Recoil"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "m5": {
+   "number": 17,
+   "name": "Savanna Reaches",
+   "ownerPicks": [
+    "Bulldoze",
+    "Carnage",
+    "Stampede"
+   ],
+   "added": [],
+   "featured": [
+    "Bulldoze",
+    "Carnage",
+    "Stampede"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "my": {
+   "number": 18,
+   "name": "The Canopy",
+   "ownerPicks": [
+    "Intimidate",
+    "Tangle",
+    "Pickpocket"
+   ],
+   "added": [],
+   "featured": [
+    "Intimidate",
+    "Tangle",
+    "Pickpocket"
+   ],
+   "ridesAlong": "Bola, Coffee",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "md": {
+   "number": 19,
+   "name": "The Singing Dunes",
+   "ownerPicks": [
+    "Fire Bolt",
+    "Desperado",
+    "Exploit",
+    "Dry"
+   ],
+   "added": [],
+   "featured": [
+    "Fire Bolt",
+    "Desperado",
+    "Exploit",
+    "Dry"
+   ],
+   "ridesAlong": "Encore, Kin Rally",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mpd": {
+   "number": 20,
+   "name": "The Pale Desert",
+   "ownerPicks": [
+    "Rage",
+    "Fire Arrow",
+    "Poison Bolt"
+   ],
+   "added": [],
+   "featured": [
+    "Rage",
+    "Fire Arrow",
+    "Poison Bolt"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mt": {
+   "number": 21,
+   "name": "Pinewood Taiga",
+   "ownerPicks": [
+    "Forestry",
+    "Pack",
+    "Ice Arrow"
+   ],
+   "added": [],
+   "featured": [
+    "Forestry",
+    "Pack",
+    "Ice Arrow"
+   ],
+   "ridesAlong": "Pack Leader",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Expose, Prepare (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it); PREMIER2 (12-16): Expose and Prepare move to Map 22 with the Owl Sentinel (5 premieres here was over 4)",
+   "thematicAdditions": [],
+   "premier2": {
+    "phase": "21-40, apply now (PREMIER2-1)",
+    "change": "Owl Sentinel leaves this list for Frostbitten Shore (22); Expose and Prepare premiere there",
+    "lists": {
+     "remove": [
+      "owl-sentinel"
+     ]
+    }
+   }
+  },
+  "mfs": {
+   "number": 22,
+   "name": "Frostbitten Shore",
+   "ownerPicks": [
+    "Ice Bolt",
+    "Hibernate"
+   ],
+   "added": [
+    "Expose",
+    "Prepare"
+   ],
+   "featured": [
+    "Ice Bolt",
+    "Hibernate",
+    "Expose",
+    "Prepare"
+   ],
+   "ridesAlong": "Frostbite",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); PREMIER2 (12-16): + Expose, Prepare (Owl Sentinel from Map 21)",
+   "thematicAdditions": [],
+   "premier2": {
+    "phase": "21-40, apply now (PREMIER2-1)",
+    "change": "Owl Sentinel joins this list from Map 21 (a sentinel owl on a frozen shore)",
+    "lists": {
+     "add": [
+      "owl-sentinel"
+     ]
+    }
+   }
+  },
+  "mtp": {
+   "number": 23,
+   "name": "The Tide Pools",
+   "ownerPicks": [
+    "Regenerate",
+    "Weaken"
+   ],
+   "added": [],
+   "featured": [
+    "Regenerate",
+    "Weaken"
+   ],
+   "ridesAlong": "Coconut, Supreme Tide",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mv": {
+   "number": 24,
+   "name": "The Scout Camp",
+   "ownerPicks": [
+    "Twin Shot",
+    "Serrated Arrow",
+    "Smoke Bomb",
+    "Bounty"
+   ],
+   "added": [],
+   "featured": [
+    "Twin Shot",
+    "Serrated Arrow",
+    "Smoke Bomb",
+    "Bounty"
+   ],
+   "ridesAlong": "Fletcher, Esprit, Spotter",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Daunt (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it); PREMIER2 (12-16): Daunt moves to Map 28 (5 premieres here was over 4)",
+   "thematicAdditions": [],
+   "premier2": {
+    "phase": "21-40, apply now (PREMIER2-1)",
+    "change": "Golden Eagle leaves this list (it stays on Painted Canyon, Map 28, where Daunt now premieres)",
+    "lists": {
+     "remove": [
+      "golden-eagle-diver"
+     ]
+    }
+   }
+  },
+  "msr": {
+   "number": 25,
+   "name": "Storm Reef",
+   "ownerPicks": [
+    "Electric Blast",
+    "Momentum",
+    "Devour"
+   ],
+   "added": [],
+   "featured": [
+    "Electric Blast",
+    "Momentum",
+    "Devour"
+   ],
+   "ridesAlong": "Trident, Tsunami",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mcq": {
+   "number": 26,
+   "name": "Copper Quarry",
+   "ownerPicks": [
+    "Mining",
+    "Quarrying",
+    "Prospecting",
+    "Barter"
+   ],
+   "added": [],
+   "featured": [
+    "Mining",
+    "Quarrying",
+    "Prospecting",
+    "Barter"
+   ],
+   "ridesAlong": "Heavy Metal",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mbs": {
+   "number": 27,
+   "name": "The Border Skirmish",
+   "ownerPicks": [
+    "Hasten",
+    "Puncture",
+    "Embolden",
+    "Bludgeon"
+   ],
+   "added": [],
+   "featured": [
+    "Hasten",
+    "Puncture",
+    "Embolden",
+    "Bludgeon"
+   ],
+   "ridesAlong": "Hemorrhage, War Banner",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mpc": {
+   "number": 28,
+   "name": "Painted Canyon",
+   "ownerPicks": [
+    "Mountain Climber",
+    "Enfeeble",
+    "Masonry"
+   ],
+   "added": [
+    "Daunt"
+   ],
+   "featured": [
+    "Mountain Climber",
+    "Enfeeble",
+    "Masonry",
+    "Daunt"
+   ],
+   "ridesAlong": "Boomerang",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); PREMIER2 (12-16): + Daunt (the Golden Eagle already on this list; golden eagles nest on canyon cliffs)",
+   "thematicAdditions": [],
+   "premier2": {
+    "phase": "21-40, apply now (PREMIER2-1)",
+    "change": "Daunt premieres here (no list change: the Golden Eagle is already listed)",
+    "lists": {}
+   }
+  },
+  "mdv": {
+   "number": 29,
+   "name": "Death Valley",
+   "ownerPicks": [
+    "Fire Dart",
+    "Serrated Dart",
+    "Injured",
+    "Wither"
+   ],
+   "added": [],
+   "featured": [
+    "Fire Dart",
+    "Serrated Dart",
+    "Injured",
+    "Wither"
+   ],
+   "ridesAlong": "Deadly Poison",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mtr": {
+   "number": 30,
+   "name": "The Tar Pits",
+   "ownerPicks": [
+    "Scavenger",
+    "Corrode"
+   ],
+   "added": [],
+   "featured": [
+    "Scavenger",
+    "Corrode"
+   ],
+   "ridesAlong": "Lingering",
+   "placeholders": [
+    {
+     "name": "Fossil",
+     "note": "starts"
+    }
+   ],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mbc": {
+   "number": 31,
+   "name": "Bone Canyon",
+   "ownerPicks": [
+    "Fossil",
+    "Excavate",
+    "Harbinger",
+    "Carrion"
+   ],
+   "added": [],
+   "featured": [
+    "Fossil",
+    "Excavate",
+    "Harbinger",
+    "Carrion"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mrf": {
+   "number": 32,
+   "name": "The Watchtowers",
+   "ownerPicks": [
+    "Bulwark",
+    "Fortify",
+    "Sharpen",
+    "Counterattack"
+   ],
+   "added": [],
+   "featured": [
+    "Bulwark",
+    "Fortify",
+    "Sharpen",
+    "Counterattack"
+   ],
+   "ridesAlong": "Temper, Weapon Master",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mkf": {
+   "number": 33,
+   "name": "Kelp Forest",
+   "ownerPicks": [
+    "Mimic",
+    "Water Blast"
+   ],
+   "added": [],
+   "featured": [
+    "Mimic",
+    "Water Blast"
+   ],
+   "ridesAlong": "Octolash",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mdd": {
+   "number": 34,
+   "name": "The Jungle",
+   "ownerPicks": [
+    "Poison Dart",
+    "Web",
+    "Gorge"
+   ],
+   "added": [],
+   "featured": [
+    "Poison Dart",
+    "Web",
+    "Gorge"
+   ],
+   "ridesAlong": "Banana, Bananarang, Durian",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "msf": {
+   "number": 35,
+   "name": "The Cenote",
+   "ownerPicks": [
+    "Tiny",
+    "Blind"
+   ],
+   "added": [
+    "Chained",
+    "Inherent Darkness"
+   ],
+   "featured": [
+    "Tiny",
+    "Blind",
+    "Chained",
+    "Inherent Darkness"
+   ],
+   "ridesAlong": "Hydra",
+   "placeholders": [
+    {
+     "name": "Evolution",
+     "note": "starts"
+    },
+    {
+     "name": "Hatchling",
+     "note": ""
+    },
+    {
+     "name": "Baby",
+     "note": ""
+    }
+   ],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Chained, Inherent Darkness (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
+   "thematicAdditions": []
+  },
+  "mbk": {
+   "number": 36,
+   "name": "The Broken Siege",
+   "ownerPicks": [
+    "Salvager",
+    "Dynamite",
+    "Poison Blast",
+    "Acid"
+   ],
+   "added": [],
+   "featured": [
+    "Salvager",
+    "Dynamite",
+    "Poison Blast",
+    "Acid"
+   ],
+   "ridesAlong": "Miasma",
+   "placeholders": [
+    {
+     "name": "Scrap",
+     "note": "scrap starts"
+    }
+   ],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mfj": {
+   "number": 37,
+   "name": "The Frozen Fjord",
+   "ownerPicks": [
+    "Ice Dart",
+    "Embrittle",
+    "Fragile"
+   ],
+   "added": [],
+   "featured": [
+    "Ice Dart",
+    "Embrittle",
+    "Fragile"
+   ],
+   "ridesAlong": "Absolute Zero",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "m21": {
+   "number": 38,
+   "name": "The Frozen Crown",
+   "ownerPicks": [
+    "Ice Blast",
+    "Endurance"
+   ],
+   "added": [],
+   "featured": [
+    "Ice Blast",
+    "Endurance"
+   ],
+   "ridesAlong": "Avalanche, Shatter",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "m3": {
+   "number": 39,
+   "name": "Ashen Slopes",
+   "ownerPicks": [
+    "Pulverise",
+    "Petrify",
+    "Harden",
+    "Immolation"
+   ],
+   "added": [],
+   "featured": [
+    "Pulverise",
+    "Petrify",
+    "Harden",
+    "Immolation"
+   ],
+   "ridesAlong": "Chilli",
+   "placeholders": [],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "m11": {
+   "number": 40,
+   "name": "The Sundered Peak",
+   "ownerPicks": [
+    "Huge",
+    "Fire Blast",
+    "Refinement"
+   ],
+   "added": [],
+   "featured": [
+    "Huge",
+    "Fire Blast",
+    "Refinement"
+   ],
+   "ridesAlong": "Loyal, Natural Leader, Earthquake",
+   "placeholders": [
+    {
+     "name": "Regenerable",
+     "note": "placeholder: from Map 40 on"
+    }
+   ],
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13)",
+   "thematicAdditions": []
+  },
+  "mg": {
+   "number": null,
+   "side": true,
+   "parent": "mb",
+   "opensAfter": 8,
+   "name": "Smugglers' Grotto",
+   "ownerPicks": [],
+   "added": [
+    "Stealth"
+   ],
+   "featured": [
+    "Stealth"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. Stealth is first met here (a Leafy Sea Dragon joins the list); Briar Garden (10) keeps Stealth on its row: NEW! counts main maps (owner 11-08)",
+   "thematicAdditions": [],
+   "carriers": {
+    "Stealth": [
+     "leafy-sea-dragon"
+    ]
+   },
+   "premier2": {
+    "phase": "0-20 era, after his look (PREMIER2-1)",
+    "lists": {
+     "add": [
+      "leafy-sea-dragon"
+     ]
+    }
+   },
+   "suggested": [
+    {
+     "skill": "Darksight",
+     "decision": "PREMIER2-2",
+     "replaces": "Stealth",
+     "why": "the road's first dark map (DARK_MAPS)",
+     "carrier": "his card call, e.g. Raccoon Nightcrew (on this list) + Darksight"
+    }
+   ],
+   "note": "Octolash (Signature, the Common Octopus) is also first met here; his table rides it along on Map 33"
+  },
+  "mz": {
+   "number": null,
+   "side": true,
+   "parent": "mu",
+   "opensAfter": 10,
+   "name": "The Mycelium Deep",
+   "ownerPicks": [],
+   "added": [
+    "Poison Barbs",
+    "Fire Bolt"
+   ],
+   "featured": [
+    "Poison Barbs",
+    "Fire Bolt"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. Both are first met here today (Rootworm, Bombardier Beetle); Maps 14 and 19 keep them on their rows (NEW! counts main maps, owner 11-08)",
+   "thematicAdditions": [],
+   "carriers": {
+    "Poison Barbs": [
+     "rootworm-colony"
+    ],
+    "Fire Bolt": [
+     "bombardier-beetle"
+    ]
+   },
+   "premier2": {
+    "phase": "0-20 era, after his look (PREMIER2-1)",
+    "lists": {}
+   },
+   "note": "alternative: Bombardier Beetle off this list (it stays on Maps 19 and 40), and the row is Poison Barbs only"
+  },
+  "mm": {
+   "number": null,
+   "side": true,
+   "parent": "m8",
+   "opensAfter": 10,
+   "name": "Murgle Mayhem",
+   "ownerPicks": [],
+   "added": [],
+   "featured": [],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): exempt: an endless daily dungeon that reads Sable Swampmire's list (MP_PARENT_POOL_SUBS), not a road map",
+   "thematicAdditions": [],
+   "carriers": {},
+   "premier2": {
+    "phase": "exempt",
+    "lists": {}
+   }
+  },
+  "ms": {
+   "number": null,
+   "side": true,
+   "parent": "mw",
+   "opensAfter": 15,
+   "name": "The Sunken Grove",
+   "ownerPicks": [],
+   "added": [
+    "Tangle"
+   ],
+   "featured": [
+    "Tangle"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. Tangle (the game's Tangleweed) is first met here: a Velvet Worm joins the list (its slime binds; the Grove Warden's Root Grip); The Canopy (18) keeps Tangle on its row",
+   "thematicAdditions": [],
+   "carriers": {
+    "Tangle": [
+     "velvet-worm"
+    ]
+   },
+   "premier2": {
+    "phase": "0-20 era, after his look (PREMIER2-1)",
+    "lists": {
+     "add": [
+      "velvet-worm"
+     ]
+    }
+   },
+   "suggested": [
+    {
+     "skill": "Immunity",
+     "decision": "PREMIER2-2",
+     "replaces": "Tangle",
+     "why": "every fight here runs Swamp Fever 25; Immunity blocks it (engine poisonProof)",
+     "carrier": "his card call, e.g. Sphagnum Vole (PUZZLE1 pool) + Immunity"
+    }
+   ]
+  },
+  "mn": {
+   "number": null,
+   "side": true,
+   "parent": "m4",
+   "opensAfter": 21,
+   "name": "The Glimmer Depths",
+   "ownerPicks": [],
+   "added": [
+    "Electricity"
+   ],
+   "featured": [
+    "Electricity"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. Electricity is first met here today (Static Bat) and is on no sheet row; no list change",
+   "thematicAdditions": [],
+   "carriers": {
+    "Electricity": [
+     "static-bat"
+    ]
+   },
+   "premier2": {
+    "phase": "21-40 era, apply now (PREMIER2-1)",
+    "lists": {}
+   }
+  },
+  "mjd": {
+   "number": null,
+   "side": true,
+   "parent": "m4",
+   "opensAfter": 21,
+   "name": "The Deep Dark",
+   "ownerPicks": [],
+   "added": [
+    "Inherent Darkness"
+   ],
+   "featured": [
+    "Inherent Darkness"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. A Fruit-bat Familiar joins the list (pitch-dark fights); The Cenote (35) keeps Inherent Darkness on its row",
+   "thematicAdditions": [],
+   "carriers": {
+    "Inherent Darkness": [
+     "fruit-bat-familiar"
+    ]
+   },
+   "premier2": {
+    "phase": "21-40 era, apply now (PREMIER2-1)",
+    "lists": {
+     "add": [
+      "fruit-bat-familiar"
+     ]
+    }
+   },
+   "note": "opens after The Glimmer Depths is cleared"
+  },
+  "mx": {
+   "number": null,
+   "side": true,
+   "parent": "m11",
+   "opensAfter": 40,
+   "name": "Volcano Lair",
+   "ownerPicks": [],
+   "added": [],
+   "featured": [],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "PREMIER2 (12-16): side row. No skill met by Map 40 can premiere here without pulling cards off Maps 39-40; the suggestion is Earthquake (PREMIER2-2)",
+   "thematicAdditions": [],
+   "carriers": {},
+   "premier2": {
+    "phase": "suggestion (PREMIER2-2)",
+    "lists": {}
+   },
+   "suggested": [
+    {
+     "skill": "Earthquake",
+     "decision": "PREMIER2-2",
+     "why": "his own Map 40 ride-along; a volcano",
+     "carrier": "Thunder Lizard (epic, Earthquake + Electric Blast; Eye of the Volcano / Storm Night lists) joins this list; alt Gorge Wyrm (PUZZLE1 pool)",
+     "lists": {
+      "add": [
+       "thunder-lizard"
+      ]
+     }
+    }
+   ]
+  },
+  "m6": {
+   "number": 43,
+   "name": "Wolfsbane Tundra",
+   "ownerPicks": [],
+   "added": [
+    "Pack",
+    "Embolden",
+    "Ice Arrow"
+   ],
+   "featured": [
+    "Pack",
+    "Embolden",
+    "Ice Arrow"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the wolf pack rallies",
+   "thematicAdditions": [
+    "Pack"
+   ]
+  },
+  "mi": {
+   "number": 44,
+   "name": "The Ice Hollow",
+   "ownerPicks": [],
+   "added": [
+    "Embrittle",
+    "Ice Bolt",
+    "Ice Dart"
+   ],
+   "featured": [
+    "Embrittle",
+    "Ice Bolt",
+    "Ice Dart"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "cold makes things brittle; icicles",
+   "thematicAdditions": []
+  },
+  "m22": {
+   "number": 45,
+   "name": "Rimefire Springs",
+   "ownerPicks": [],
+   "added": [
+    "Regenerate",
+    "Injured",
+    "Fire Dart"
+   ],
+   "featured": [
+    "Regenerate",
+    "Injured",
+    "Fire Dart"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the hurt come to heal; geysers spit",
+   "thematicAdditions": [
+    "Regenerate"
+   ]
+  },
+  "m10": {
+   "number": 46,
+   "name": "Eyrie Heights",
+   "ownerPicks": [],
+   "added": [
+    "Mountain Climber",
+    "Carrion",
+    "Enfeeble"
+   ],
+   "featured": [
+    "Mountain Climber",
+    "Carrion",
+    "Enfeeble"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "vultures; thin air",
+   "thematicAdditions": [
+    "Mountain Climber"
+   ]
+  },
+  "mbb": {
+   "number": 47,
+   "name": "Bamboo Forest",
+   "ownerPicks": [],
+   "added": [
+    "Gorge",
+    "Serrated Dart"
+   ],
+   "featured": [
+    "Gorge",
+    "Serrated Dart"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "pandas; bamboo darts",
+   "thematicAdditions": []
+  },
+  "mcm": {
+   "number": 48,
+   "name": "The Caravan Market",
+   "ownerPicks": [],
+   "added": [
+    "Barter",
+    "Prospecting",
+    "Bounty"
+   ],
+   "featured": [
+    "Barter",
+    "Prospecting",
+    "Bounty"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "Gold starts here",
+   "thematicAdditions": []
+  },
+  "mo": {
+   "number": 49,
+   "name": "The Old Bramble",
+   "ownerPicks": [],
+   "added": [
+    "Wither",
+    "Harbinger",
+    "Smoke Bomb"
+   ],
+   "featured": [
+    "Wither",
+    "Harbinger",
+    "Smoke Bomb"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "decay and omens in the fog",
+   "thematicAdditions": []
+  },
+  "mwg": {
+   "number": 51,
+   "name": "Waterfall Gorge",
+   "ownerPicks": [],
+   "added": [
+    "Acid",
+    "Masonry",
+    "Water Blast"
+   ],
+   "featured": [
+    "Acid",
+    "Masonry",
+    "Water Blast"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "acid carves limestone",
+   "thematicAdditions": []
+  },
+  "mjr": {
+   "number": 52,
+   "name": "Jungle River",
+   "ownerPicks": [],
+   "added": [
+    "Devour",
+    "Weaken"
+   ],
+   "featured": [
+    "Devour",
+    "Weaken"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "piranhas, leeches",
+   "thematicAdditions": []
+  },
+  "msn": {
+   "number": 53,
+   "name": "Storm Night",
+   "ownerPicks": [],
+   "added": [
+    "Electric Blast",
+    "Momentum"
+   ],
+   "featured": [
+    "Electric Blast",
+    "Momentum"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  },
+  "m9": {
+   "number": 54,
+   "name": "The Basalt Steps",
+   "ownerPicks": [],
+   "added": [
+    "Harden",
+    "Temper",
+    "Sharpen",
+    "Mining"
+   ],
+   "featured": [
+    "Harden",
+    "Temper",
+    "Sharpen",
+    "Mining"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "the lava forge",
+   "thematicAdditions": []
+  },
+  "me": {
+   "number": 55,
+   "name": "Eye of the Volcano",
+   "ownerPicks": [],
+   "added": [
+    "Pulverise",
+    "Petrify",
+    "Fire Blast",
+    "Refinement"
+   ],
+   "featured": [
+    "Pulverise",
+    "Petrify",
+    "Fire Blast",
+    "Refinement"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "",
+   "thematicAdditions": []
+  }
+ }
+}
