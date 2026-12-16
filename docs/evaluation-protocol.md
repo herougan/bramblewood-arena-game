@@ -93,6 +93,7 @@ A card's strength score is 0-100 with 50 = the average in-play card (RARITY2 fix
 - **The climb:** a map should be at least about as hard as the one before. A map whose average win rate is above the previous map's by more than the tolerance, or a boss easier than the map before, is "out of step" (the Difficulty tab lists them).
 - **Noise first.** At 40 games a fight's result carries about +/-15 points (95%), so one reading a few points outside its band may be noise. Re-measure on fresh seeds before changing a deck.
 - **Old targets lose.** The older 85 / 60 / 45 / 35 table in the tuning guide is superseded by the road curve.
+- **The owner's design rules come first** (PHIL1, 2026-12-16): `docs/project-state.md` "Design philosophy", checked by `node tools/philosophy/check.js`; the Maps 21-40 hour: `docs/workflows/balance.md` "Maps 21-40: the one-hour cycle".
 
 ## 4. Testing procedure
 
