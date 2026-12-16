@@ -8,3 +8,4 @@ Brief: /home/claude/briefs/packfac1.md. Branch packfac1.
 - World 1 pool: Packs 1-5 (64+69+87+96+93) + Hamper 8 = 417 cards. Extras chosen: only the Hamper's 8 (obtain map 41, already built for "a bit more"); Mystery's 10 stay in their oddity pack; faction-pool cards stay progress-only (owner 10-13). 
 - Price: cost-weighted average of Packs 1-5 per card = 27.3 Leaves; 5 cards = 135 (the Hamper keeps its 20% deal at 21.8 a card). Odds: Pack 6 (36% commons, 38.4 uncommon, 20.5 rare, 3.2 very rare, 1.3 super rare, 0.6 epic); 2% foil; Materia 9% (ladder +1.5 from Pack 5). econ sim before/after: identical (its 30 days end before Map 41).
 - Hamper vs World 1: near twins (stratified 2 of each pack vs one union draw). Left both on sale (the brief: older packs stay buyable); owner call whether to retire the Hamper.
+- Coordinator call 12-16: Hamper leaves the shelf once World 1 is on sale (packOnSale); decision PACKFAC1-1 DONE; dark shots viewed.

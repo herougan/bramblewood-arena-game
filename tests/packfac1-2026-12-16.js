@@ -46,7 +46,9 @@ const W = pack('world1'), POOLS = [1, 2, 3, 4, 5, 98];
   const list = [pack('bronze'), pack('silver'), W, pack('hamper')];
   ok(F.shopFeaturedFirst(list)[0].id === 'bronze', 'B3. before Map 41, today\'s packs stay first');
   ctx.cleared41 = true; ok(F.packOnSale(W) && F.world1Open(), 'B3. on sale once Map 41 is cleared');
-  ok(F.shopFeaturedFirst(list).map(p=> p.id).join() === 'world1,bronze,silver,hamper', 'B3. featured first once Map 41 is cleared, the older packs after it'); }
+  ok(F.shopFeaturedFirst(list).map(p=> p.id).join() === 'world1,bronze,silver,hamper', 'B3. featured first once Map 41 is cleared, the older packs after it');
+  ctx.unlocked.hamper = true; ctx.cleared41 = false; ok(F.packOnSale(pack('hamper')), 'B4. before Map 41 is cleared the Hamper is on sale as before (wagon found)');
+  ctx.cleared41 = true; ok(!F.packOnSale(pack('hamper')) && F.packOnSale(W) && !!pack('hamper'), 'B4. once World 1 is on sale the Hamper is off the shelf but still in the table'); }
 // ---- A. the faction skills panel (the game's own functions, a stub for the rest)
 { const keys = ['ui.packfac1-skills', 'ui.packfac1-only-n', 'ui.packfac1-leg-only', 'ui.packfac1-leg-also', 'ui.packfac1-also', 'ui.packfac1-also-tip', 'ui.packfac1-shelf-from'];
   const codes = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'], J = f=> JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', f), 'utf8'));
