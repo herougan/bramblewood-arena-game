@@ -1677,9 +1677,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // round's start moves units (Restless, the wind, a reserve stepping up, a spawn, a field's push), and Ambush / Sentry only looked again
   // when the next card landed. Now they look as the round's start ends, so a unit that came into an Ambush's watch is struck at once.
   function roundStart(players, round, sideOf, stats, events){ const r = roundStartInner(players, round, sideOf, stats, events);
-    // BUGSWEEP1 (2026-12-16, BUG-1): a round start's heal can kill (a heal hurts an Undead unit, ENG26: the bramble's mend, Spring Rain,
-    // Hibernate) and only some of its steps swept the dead, so such a unit stood at 0 Health through both turns. One sweep as it ends.
-    removeDeadCards(players, sideOf, {}, stats, events);
+    if([1,2].some(pid=> players[pid] && rowsUnitsOf(players[pid]).some(c=> c && !c.gap && c.hp <= 0))) removeDeadCards(players, sideOf, {}, stats, events); // BUGSWEEP1 (2026-12-16, BUG-1): a round-start heal can kill an Undead unit (ENG26); sweep it
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
   function roundStartInner(players, round, sideOf, stats, events){
     curPlayers = players; turnNo += 1;

@@ -18130,13 +18130,10 @@ function loadMyLeader(){
 }
 function saveMyLeader(){ if(deckDraftActive()) return markDeckDirty(); try{ if(myLeaderId) localStorage.setItem('bramblewood_arena_leader', myLeaderId); else localStorage.removeItem('bramblewood_arena_leader'); }catch(e){} if(typeof syncActiveDeckFromGlobals==='function') syncActiveDeckFromGlobals(); }
 // Who may lead (2026-10-10, user: "Leaders must be Heroic and above" + the Wandering Traveller "is a Base card, but it has
-// an additional passive effect that lets it be a leader"): Heroic or higher (special rarities count as their normal
-// tier), or any card with the Leader passive. A saved leader that no longer qualifies stays in the deck but sits out.
-// BUGSWEEP1 (2026-12-16, BUG-3): a leader is a creature. Dragonscale Mail and Terraumbra (equipment) and Dragon Scale (materia) passed on
-// rarity alone; the picker offered them and the engine fielded the Mail as a 0/11 unit.
+// an additional passive effect that lets it be a leader"): Heroic+ creatures, or the Leader passive (special rarities count as their normal
+// tier; BUGSWEEP1 2026-12-16: creatures only). A saved leader that no longer qualifies stays in the deck but sits out.
 function canLeadDef(d){
-  if(!d || d.token || d.test || d.hero) return false;
-  if(['equipment', 'materia', 'spell'].includes(d.cardType)) return false; // BUG-3
+  if(!d || d.token || d.test || d.hero || !(!d.cardType || d.cardType === 'unit')) return false;
   if(d.effects && (d.effects.leader || d.effects.dictator)) return true;
   return RARITY_TIER_BANDS.indexOf(d.rarity || 'common') >= RARITY_TIER_BANDS.indexOf('heroic');
 }
@@ -18791,10 +18788,11 @@ function deckAttachDeviceLeaderOnce(){
   if(changed){ try{ saveMyDecks(); }catch(e){} } // a new updatedAt: sent with the first push once signed in (the load pull sends pending decks)
   return changed;
 }
+function deckLeaderIdOf(d){ const ld = d && d.leaderId && getCardDefs()[d.leaderId]; return ld && !(!ld.cardType || ld.cardType === 'unit') ? DECK_DEFAULT_LEADER_ID : ((d && d.leaderId) || DECK_DEFAULT_LEADER_ID); } // BUGSWEEP1 (2026-12-16): a saved equipment leader resets
 function deckGlobalsFromActive(){
   const d = getActiveDeck(); if(!d) return;
   myCharacterId = d.characterId || 'castle';
-  myLeaderId = d.leaderId || DECK_DEFAULT_LEADER_ID;
+  myLeaderId = deckLeaderIdOf(d);
   try{ localStorage.setItem('bramblewood_arena_character', myCharacterId); localStorage.setItem('bramblewood_arena_leader', myLeaderId); }catch(e){}
 }
 // DECK_LEADER_SY2:END
@@ -18851,7 +18849,7 @@ function switchActiveDeck(id){
   activeDeckId = id; saveActiveDeckId();
   myDeckCounts = Object.assign({}, d.counts||{}); myDeckLooks = d.looks ? JSON.parse(JSON.stringify(d.looks)) : legacyDeckLooks(myDeckCounts); // 2026-10-16: the deck's own looks
   myCharacterId = d.characterId || 'castle';
-  myLeaderId = d.leaderId || DECK_DEFAULT_LEADER_ID;
+  myLeaderId = deckLeaderIdOf(d);
   deckGlobalsLoading = true;
   try{ saveMyDeck(); saveMyCharacter(); saveMyLeader(); } finally { deckGlobalsLoading = false; }
 }
@@ -35419,7 +35417,7 @@ function pickGladiatorLeader(deckCounts, preferredId, targetPower){
   let best = null, bestScore = -Infinity;
   const target = targetPower ? targetPower*1.15 : null;
   Object.keys(deckCounts||{}).forEach(id=>{
-    const d = defs[id]; if(!d || !(deckCounts[id]>0) || ['equipment', 'materia', 'spell'].includes(d.cardType)) return; // BUGSWEEP1 (BUG-3): a gladiator is a creature
+    const d = defs[id]; if(!d || !(!d.cardType || d.cardType === 'unit') || !(deckCounts[id]>0)) return; // BUGSWEEP1 (2026-12-16): a gladiator is a creature
     const p = gladiatorPower(d);
     const score = target==null ? p + (d.attack||0)/100 : -Math.abs(p - target) + p/1000;
     if(score>bestScore){ bestScore = score; best = id; }
@@ -41546,7 +41544,7 @@ function startMatchInner(mode, opts, standardDeck){
     2: null,
   };
   players[2] = engine.newPlayer(2, (mode==='ai'||mode==='gauntlet') ? randomAiDeck() : (asyncGhost ? asyncGhost.deck : DEFAULT_DECK), brambleChar(CHARACTER_DEFS['castle'])); // BF5: at BRAMBLE_SCALE
-  if(asyncGhost && Array.isArray(asyncGhost.leaders) && asyncGhost.leaders.length) dealPlayerLeader(players[2], asyncGhost.leaders[0], getCardDefs()); // ENG27 (2026-11-06, PVP2 follow-up): a PvP / Async ghost's leader (bramblewood-ghosts.js registerPvpDecks) is dealt, as the reference player's is
+  if(asyncGhost && Array.isArray(asyncGhost.leaders) && asyncGhost.leaders.length && canLeadDef(getCardDefs()[asyncGhost.leaders[0]])) dealPlayerLeader(players[2], asyncGhost.leaders[0], getCardDefs()); // ENG27 (2026-11-06, PVP2 follow-up): a PvP / Async ghost's leader (bramblewood-ghosts.js registerPvpDecks) is dealt, as the reference player's is
   const deckTotals = {1: players[1].deck.length, 2: players[2].deck.length}; // item #65: "Deck" tile shows X/Y — captured before the opening draw
   const stats = {};
   engine.draw(players[1], 3, 'A', stats, []);
@@ -54432,14 +54430,12 @@ function logText(ev){
       if(pc) return {cls:'gold', text:`🏆 ${ev.winner === 1 ? 'Player 1' : 'Player 2'} wins!${why}`};
       return ev.winner === 1 ? {cls:'gold', text:`🏆 Victory! ${ev.castle ? 'The enemy bramble falls.' : 'You win.'}${why}`} : {cls:'', text:`💀 Defeat. ${ev.castle ? 'Your bramble falls.' : 'The enemy wins.'}${why}`};
     }
-    // BUGSWEEP1 (2026-12-16): engine events that fell to the default below and printed their raw type ("bleedFade", "moon") as a log line.
-    // Bleed counting down is the pip's (as waitTick); its end reads as any status wearing off. The moon reads as its toast. The rest are
-    // looks on the board whose blow or soak already has its line.
+    // BUGSWEEP1 (2026-12-16): these printed their raw type; Bleed's count-down is the pip's, King Slayer / soaks / a capped trigger are looks only
     case 'bleedFade': return ev.left > 0 ? null : {cls:'', text:`${nm(ev.defId)}: ${STATUS_END_NAMES.bleed || 'Bleed'} wears off.`};
     case 'moon': { const mp = MOON_PHASES[ev.phase] || MOON_PHASES[0]; return {cls:'', text:`${mp[0]} ${mp[1]} tonight.`}; }
-    case 'castleRegen': return {cls:'heal', text:`💚 ${ev.side === 'A' ? 'Your' : 'The enemy'} bramble mends ${ev.amount}.`};
-    case 'rally': return {cls:'', text:`🚩 ${nm(ev.defId)} rallies ${(ev.uids || []).length} unit${(ev.uids || []).length === 1 ? '' : 's'}: +${ev.amount} Attack until the end of the next round.`};
-    case 'dampened': return {cls:'', text: ev.left > 0 ? `🧠 The Psychic Dampener shortens the Confuse to ${ev.left} round${ev.left === 1 ? '' : 's'}.` : `🧠 The Psychic Dampener stops the Confuse.`};
+    case 'castleRegen': return {cls:'heal', text:TX('ui.bugsweep1-log-mend', {n: ev.amount})};
+    case 'rally': { const k = (ev.uids || []).length; return {cls:'', text:TX('ui.bugsweep1-log-rally', {name: nm(ev.defId), n: k, s: k === 1 ? '' : 's', atk: ev.amount})}; }
+    case 'dampened': return {cls:'', text:TX('ui.bugsweep1-log-dampened')};
     case 'kingSlayer': case 'tempSoak': case 'triggerCapped': return null;
     // 2026-10-16: an event with no sentence of its own that still hurt something says so, rather than printing its raw type
     default: return (ev.dmg > 0 && (ev.defId || ev.targetDefId)) ? {cls:'', text:`${nm(ev.targetDefId || ev.defId)} took ${ev.dmg} damage.`} : {cls:'', text: ev.type};

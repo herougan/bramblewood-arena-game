@@ -1423,7 +1423,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events) events.push({type:'statusFx', kind:'castleSpawn', side, targetSide:side, targetDefId:sp.defId, amount:sp.count||1}); } }
   }
   function roundStart(players, round, sideOf, stats, events){ const r = roundStartInner(players, round, sideOf, stats, events);
-    removeDeadCards(players, sideOf, {}, stats, events);
+    if([1,2].some(pid=> players[pid] && rowsUnitsOf(players[pid]).some(c=> c && !c.gap && c.hp <= 0))) removeDeadCards(players, sideOf, {}, stats, events);
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
   function roundStartInner(players, round, sideOf, stats, events){
     curPlayers = players; turnNo += 1;
@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5f3fb05e84", "es": "assets/lang/es.js?v=6087c78667", "fr": "assets/lang/fr.js?v=f9705e0c5e", "id": "assets/lang/id.js?v=b36154c805", "it": "assets/lang/it.js?v=ee2bbf3f9f", "ja": "assets/lang/ja.js?v=59c3cdbcc6", "ko": "assets/lang/ko.js?v=001817cca8", "pt": "assets/lang/pt.js?v=ee506924af", "ta": "assets/lang/ta.js?v=f353688689", "tl": "assets/lang/tl.js?v=5e679c0e1a", "zh-Hans": "assets/lang/zh-Hans.js?v=2110bd2719", "zh-Hant": "assets/lang/zh-Hant.js?v=d12437be33"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=4a18280b08", "es": "assets/lang/es.js?v=693ce00e74", "fr": "assets/lang/fr.js?v=dd08c278d5", "id": "assets/lang/id.js?v=64efbc8350", "it": "assets/lang/it.js?v=e256623436", "ja": "assets/lang/ja.js?v=2a34a979f1", "ko": "assets/lang/ko.js?v=e0a98a6f88", "pt": "assets/lang/pt.js?v=178c74515e", "ta": "assets/lang/ta.js?v=7d5195b386", "tl": "assets/lang/tl.js?v=6f3f41cfc2", "zh-Hans": "assets/lang/zh-Hans.js?v=2272bdce2f", "zh-Hant": "assets/lang/zh-Hant.js?v=92d1a7530c"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32166,7 +32166,10 @@ const TEXT =  {
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
-  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules."
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
+  "ui.bugsweep1-log-mend": "💚 The bramble mends {n}.",
+  "ui.bugsweep1-log-rally": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
+  "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

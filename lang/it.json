@@ -5711,5 +5711,8 @@
  "Beyond the Wood": "Oltre il Bosco",
  "Maps 0-20 · The Bramblewood": "Mappe 0-20 · Il Bosco di Rovi",
  "Maps 21-40 · Beyond the Wood": "Mappe 21-40 · Oltre il Bosco",
- "The match couldn't start: your opponent's deck breaks the rules.": "La partita non è potuta iniziare: il mazzo del tuo avversario viola le regole."
+ "The match couldn't start: your opponent's deck breaks the rules.": "La partita non è potuta iniziare: il mazzo del tuo avversario viola le regole.",
+ "The bramble mends {n}.": "Il rovo si ripara di {n}.",
+ "{name} rallies {n} unit{s}: +{atk} Attack.": "{name} raduna {n} unità: +{atk} Attacco.",
+ "The Psychic Dampener shortens the Confuse by a round.": "Lo Smorzatore psichico accorcia la Confusione di un turno."
 }

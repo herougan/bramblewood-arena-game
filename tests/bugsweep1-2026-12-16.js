@@ -34,7 +34,7 @@ for(const [k, fx] of [['endurance', {endurance: true}], ['thanatosis', {thanatos
   const {e, P} = mk(); const u = put(e, P, 1, 'bs-' + k); u.maxHp = 0; u.hp = 0; // its max drained away (Irradiation's hp points)
   const ev = []; e.removeDeadCards(P, so, {}, {}, ev);
   const back = all(P[1]).find(c=> c.uid === u.uid) || all(P[1]).find(c=> c.defId === 'bs-' + k);
-  ok(!back || (back.maxHp >= 1 && back.hp <= back.maxHp), `BUG-4: ${k} saves it with Health within its max (${back ? back.hp + '/' + back.maxHp : 'gone'})`); }
+  ok(back && back.maxHp >= 1 && back.hp <= back.maxHp, `BUG-4: ${k} saves it with Health within its max (${back ? back.hp + '/' + back.maxHp : 'gone'})`); }
 
 // ---- BUG-2: engine events with no battle-log branch fell to logText's default, which prints the raw type ("bleedFade", "moon", "rally" ...)
 { const fs = require('fs'), path = require('path'), F = require('../tools/bugsweep/fuzz.js');
@@ -43,20 +43,26 @@ for(const [k, fx] of [['endurance', {endurance: true}], ['thanatosis', {thanatos
   const NOT_EVENTS = new Set(['Structure', 'Wolf', 'structure']); // {type: ...} objects that are not events (taxonomy)
   const types = new Set([...src.matchAll(/type: ?'([A-Za-z0-9_]+)'/g)].map(m=> m[1]).filter(t=> !NOT_EVENTS.has(t)));
   const miss = [...types].filter(t=> !handled.has(t) && !QUIET.has(t)).sort();
-  ok(types.size > 150 && !miss.length, `BUG-2: every engine event type (${types.size}) has a battle-log branch; missing: ${miss.join(', ')}`); }
+  ok(types.size > 150 && !miss.length, `BUG-2: every engine event type (${types.size}) has a battle-log branch; missing: ${miss.join(', ')}`);
+  const T = require('../bramblewood-texts.js').TEXT;
+  ok(['mend', 'rally', 'dampened'].every(k=> T['ui.bugsweep1-log-' + k]), 'BUG-2: the new log lines are TX keys (12 packs: tools/i18n_2026_12_16_bugsweep1.json)'); }
 
 // ---- BUG-3: canLeadDef (arena_app.js, the deck builder's leader picker and matchLeaderId) let equipment and materia lead on rarity alone;
 // the engine then fielded Dragonscale Mail as a 0/11 unit
 { const L = require('../tools/lib_bramble.js'), base = L.G.referenceBaseDefs();
   const bands = JSON.parse(/const RARITY_TIER_BANDS = Object\.assign\((\[[^\]]*\])/.exec(L.src)[1].replace(/'/g, '"'));
   const canLead = new Function('RARITY_TIER_BANDS', L.grab('canLeadDef') + '\nreturn canLeadDef;')(bands);
-  const nonCreatures = Object.values(base).filter(d=> d && !d.pool && ['equipment', 'materia', 'spell'].includes(d.cardType) && canLead(d)).map(d=> d.id);
+  const nonCreatures = Object.values(base).filter(d=> d && !d.pool && !(!d.cardType || d.cardType === 'unit') && canLead(d)).map(d=> d.id);
   ok(base['dragonscale-mail'] && !nonCreatures.length, `BUG-3: no equipment, materia or spell can lead (could: ${nonCreatures.join(', ')})`);
   const units = Object.values(base).filter(d=> d && !d.pool && !d.token && !d.test && !d.hero && (!d.cardType || d.cardType === 'unit') && bands.indexOf(d.rarity || 'common') >= bands.indexOf('heroic'));
   ok(units.length > 10 && units.every(d=> canLead(d)), `BUG-3: every Heroic+ creature still leads (${units.length})`);
   const pick = new Function('getCardDefs', 'gladiatorPower', L.grab('pickGladiatorLeader') + '\nreturn pickGladiatorLeader;')(()=> base, d=> (d.attack || 0) + (d.health || 0));
   const g = pick({'dragonscale-mail': 1, 'miasma': 1, 'acorn-chipmunk': 1});
-  ok(g && g.defId === 'acorn-chipmunk', `BUG-3: the gladiator picked from a deck is a creature, not Dragonscale Mail (0/11) (${g && g.defId})`); }
+  ok(g && g.defId === 'acorn-chipmunk', `BUG-3: the gladiator picked from a deck is a creature, not Dragonscale Mail (0/11) (${g && g.defId})`);
+  const lead = new Function('getCardDefs', 'DECK_DEFAULT_LEADER_ID', L.grab('deckLeaderIdOf') + '\nreturn deckLeaderIdOf;')(()=> base, 'wandering-traveller');
+  ok(lead({leaderId: 'dragonscale-mail'}) === 'wandering-traveller' && lead({leaderId: 'terraumbra'}) === 'wandering-traveller', 'BUG-3: a saved deck led by equipment loads with the default leader');
+  ok(lead({leaderId: units[0].id}) === units[0].id && lead({}) === 'wandering-traveller' && lead({leaderId: 'no-such-card'}) === 'no-such-card', 'BUG-3: ... other saved leaders load as they were');
+  ok(/asyncGhost\.leaders\.length && canLeadDef\(getCardDefs\(\)\[asyncGhost\.leaders\[0\]\]\)\) dealPlayerLeader\(/.test(L.src), 'BUG-3: an async ghost deals its leader only when canLeadDef allows it'); }
 
 // ---- a fixed fuzz slice: every invariant holds (tools/bugsweep/fuzz.js; the GitHub sweep plays thousands)
 { const F = require('../tools/bugsweep/fuzz.js');
