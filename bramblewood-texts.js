@@ -4591,7 +4591,27 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.secrev3-expired": "Expired",
   "ui.ex-soon": "Coming soon",
   "ui.ex-abandon-title": "Leave this expedition?",
-  "ui.ex-abandon-body": "Starting a new one ends the run in progress."
+  "ui.ex-abandon-body": "Starting a new one ends the run in progress.",
+  "ui.ex-tut-1": "Fancy a walk? I lend you sixteen cards. Yours stay safe at home.",
+  "ui.ex-tut-2": "Sixteen cards, one bramble, no way back. Pick the road that suits you.",
+  "ui.ex-tut-3": "Tap a stop. You only go up, and the paths decide what comes next.",
+  "ui.ex-tut-4": "Skulls hit hard but pay a boon. Boons last this walk only.",
+  "ui.ex-tut-5": "Your bramble's Health carries over. At zero, we turn back.",
+  "ui.ex-tut-6": "Take one card, or skip and stay lean.",
+  "ui.ex-tut-7": "The road is different every time. Same time tomorrow?",
+  "ui.ex-tut-camp": "A fire. Rest to heal, or train a few cards.",
+  "ui.ex-tut-shop": "Old Cinder sells for Shells. Trim a card to stay sharp.",
+  "ui.ex-tut-event": "A fork in the road. Read both choices before you pick.",
+  "ui.ex-tut-ok": "Got it",
+  "ui.ex-tut-skip": "Skip tips",
+  "ui.ex-tut-replay": "Replay the tour",
+  "ui.ex-tut-bye": "Safe walking.",
+  "ui.ex-tip-1": "Tip: Skulls pay a boon.",
+  "ui.ex-tip-2": "Tip: Camp before a boss.",
+  "ui.ex-tip-3": "Tip: Trim at Old Cinder's cart.",
+  "ui.ex-tip-4": "Tip: Lean Army lowers your floor.",
+  "ui.ex-tip-5": "Tip: Boons never touch your collection.",
+  "ui.ex-tip-6": "Tip: The daily's first try counts."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
