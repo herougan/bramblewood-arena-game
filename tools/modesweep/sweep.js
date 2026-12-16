@@ -58,7 +58,7 @@ async function finish(pg, c, w, cur0){
   else { await scan(pg, c, w, 'results');
     const cur1 = await pg.evaluate(CUR);
     // a double tap on the way out must not grant twice
-    await pg.evaluate(()=>{ const b = document.getElementById('wlBackBtn') || document.getElementById('wlQuitBtn'); if(b){ b.click(); b.click(); } }); await pg.waitForTimeout(1500);
+    await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b){ b.click(); b.click(); } }); await pg.waitForTimeout(1500);
     const cur2 = await pg.evaluate(CUR); const d = curDelta(cur1, cur2); if(Object.keys(d).length) add(c, w, 'reward-twice', 'currencies moved after the results were shown / on leaving: ' + JSON.stringify(d));
     if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b) b.click(); }); await pg.waitForTimeout(1200); }
     if(await pg.evaluate(()=> !!matchState)) add(c, w, 'stuck', 'cannot leave the results (matchState still set after Back / Quit)');
@@ -97,7 +97,7 @@ async function tutorialPlay(pg, c, w){ const t0 = Date.now(); let last = '', sam
   while(Date.now() - t0 < 150000){ await pg.waitForTimeout(900);
     const st = await pg.evaluate(()=>{ if(!matchState) return 'none'; const m = matchState; return JSON.stringify([m.round, m.over, m.resolving, !!document.querySelector('.coach-tip'), m.players[1].hand.length]); });
     if(st === 'none'){ return; } if(st === last) same++; else { same = 0; last = st; } if(same >= 22){ add(c, w, 'stall', 'the tutorial did not move for 20 s: ' + st); return; }
-    await pg.evaluate(()=>{ const ok = document.querySelector('.coach-tip .coach-ok'); if(ok){ ok.click(); return; } const m = matchState; if(m.over){ const b = document.getElementById('wlBackBtn') || document.getElementById('wlQuitBtn') || document.querySelector('.rr-stage'); if(b) b.click(); return; }
+    await pg.evaluate(()=>{ const ok = document.querySelector('.coach-tip .coach-ok'); if(ok){ ok.click(); return; } const m = matchState; if(m.over){ const b = document.getElementById('wlQuitBtn') || document.querySelector('.rr-stage'); if(b) b.click(); return; }
       if(m.resolving) return; const me = m.players[1]; if(!me.playedThisTurn){ const h = me.hand.find(x=> m.engine.canPlay(me, x.defId, x.uid)); try{ if(h) playCardByUid(h.uid, 'left'); else skipTurn(); }catch(e){} } else { try{ skipTurn(); }catch(e){} } }).catch(()=>{});
   }
   add(c, w, 'stall', 'the tutorial fight did not end in 150 s'); }
