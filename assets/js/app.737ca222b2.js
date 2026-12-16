@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '41bf9db714e4', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '2cc31a4b22a1', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13224,17 +13224,14 @@ async function findLiveRankedMatch(){
     requireSignIn('to queue for Ranked 1v1 Live', ()=> findLiveRankedMatch());
     return;
   }
-  if(deckTotal(myDeckCounts)!==DECK_SIZE){
-    showToast(TX('toast.your-main-deck-has-cards-it-2', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
-    return;
-  }
-  if(!deckRankOkOrWarn(myDeckCounts, deckLeaderIds())) return;
+  if(!liveQueueDeckOk()) return;
   liveQueueing = true; pollLiveQueue.fails = 0; pollLiveQueue.startedAt = Date.now();
   renderArenaSubTabIfOpen();
   pollLiveQueue();
 }
 async function pollLiveQueue(){
   if(!liveQueueing) return;
+  if(!liveQueueDeckOk()){ cancelLiveRankedQueue(); return; }
   try{
     const { data, error } = await sbClient.rpc('find_ranked_match', {
       p_rating: myRating, p_deck: publicDeck(myDeckCounts), p_character: myCharacterId, p_leader: matchLeaderId() || null,
@@ -13254,6 +13251,7 @@ function cancelLiveRankedQueue(){
 async function enterLiveMatch(row){
   liveQueueing = false;
   if(liveQueuePollTimer){ clearTimeout(liveQueuePollTimer); liveQueuePollTimer = null; }
+  if(row.status !== 'active'){ showToast(TX('dialog.your-opponent-left-the-match'), 'warn'); renderArenaSubTabIfOpen(); return; }
   const mySeat = row.player1_id===cloudUserId ? 1 : 2;
   const oppId = mySeat===1 ? row.player2_id : row.player1_id;
   const oppRating = Number(mySeat===1 ? row.player2_rating : row.player1_rating) || 1500;
@@ -13285,6 +13283,13 @@ function liveRefuse(cfg, errs){
     ch.on('broadcast', {event:'look'}, bye);
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
   showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
+}
+function liveCopyProblemText(counts){ const defs = getCardDefs(), cap = id=> Ghosts.capOf(defs[id]), id = Ghosts && Object.keys(counts || {}).find(k=> defs[k] && k !== HERO_ID && (counts[k] | 0) > cap(k));
+  return id ? deckCopyProblemText({id, n: counts[id] | 0, cap: cap(id)}) : ''; }
+function liveCopyOkOrWarn(counts){ const t = liveCopyProblemText(counts); if(t) showToast(t, 'warn'); return !t; }
+function liveQueueDeckOk(){
+  if(deckTotal(myDeckCounts)!==DECK_SIZE){ showToast(TX('toast.your-main-deck-has-cards-it-2', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn'); return false; }
+  return deckRankOkOrWarn(myDeckCounts, deckLeaderIds()) && liveCopyOkOrWarn(myDeckCounts);
 }
 function startLiveRankedMatch(cfg){
   { const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); }
@@ -48198,7 +48203,7 @@ function openInviteModal(friendId){
   const modes = liveBattleModes();
   if(!inviteSettings.battleMode || !modes.some(m=>m.id===inviteSettings.battleMode)) inviteSettings.battleMode = modes[0] ? modes[0].id : Registry.defaultBattleMode();
   const std = standardFormatOn(), inviteDeck = std ? loadStandardDeck() : myDeckCounts;
-  const rankProblem = deckTotal(inviteDeck)===DECK_SIZE ? deckRankProblemText(inviteDeck, deckLeaderIds()) : '';
+  const rankProblem = deckTotal(inviteDeck)===DECK_SIZE ? (deckRankProblemText(inviteDeck, deckLeaderIds()) || liveCopyProblemText(inviteDeck)) : '';
   const deckOk = deckTotal(inviteDeck)===DECK_SIZE && !rankProblem;
   const modeHTML = ()=> modes.map(m=> `<button type="button" class="tk-speed-btn ${m.id===inviteSettings.battleMode?'is-on':''}" role="radio" aria-checked="${m.id===inviteSettings.battleMode}" data-inv-mode="${m.id}">${m.icon} ${escapeHtml(m.label)}</button>`).join('');
   overlay.innerHTML = `<div class="modal invite-modal" role="dialog" aria-labelledby="invTitle">
@@ -48288,7 +48293,7 @@ function showInviteBanner(){
   document.getElementById('ibAccept').onclick = async ()=>{
     const invStd = (inv.settings||{}).format==='standard', accDeck = invStd ? loadStandardDeck() : myDeckCounts;
     if(deckTotal(accDeck)!==DECK_SIZE){ showToast(TX('toast.your-deck-needs-exactly-cards-to', {v1: invStd?'Standard ':'', DECK_SIZE}), 'error'); if(invStd) openStandardDeckBuilder(); return; }
-    if(!deckRankOkOrWarn(accDeck, deckLeaderIds())){ if(invStd) openStandardDeckBuilder(); return; }
+    if(!deckRankOkOrWarn(accDeck, deckLeaderIds()) || !liveCopyOkOrWarn(accDeck)){ if(invStd) openStandardDeckBuilder(); return; }
     const b = document.getElementById('ibAccept'); b.disabled = true;
     try{
       const { data: row, error } = await sbClient.rpc('respond_match_invite', {p_id: inv.id, p_accept: true, p_deck: publicDeck(accDeck), p_character: myCharacterId, p_leader: matchLeaderId() || null});

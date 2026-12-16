@@ -27613,7 +27613,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6f11d8423a", "es": "assets/lang/es.js?v=a27f9c3975", "fr": "assets/lang/fr.js?v=fcc26c76a5", "id": "assets/lang/id.js?v=5a984d93c5", "it": "assets/lang/it.js?v=388b8535c8", "ja": "assets/lang/ja.js?v=9bc42a19e1", "ko": "assets/lang/ko.js?v=1ad1441187", "pt": "assets/lang/pt.js?v=e480b2bec4", "ta": "assets/lang/ta.js?v=8adb8d8949", "tl": "assets/lang/tl.js?v=722c5af0d0", "zh-Hans": "assets/lang/zh-Hans.js?v=53372d061c", "zh-Hant": "assets/lang/zh-Hant.js?v=9ae81ba918"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5f3fb05e84", "es": "assets/lang/es.js?v=6087c78667", "fr": "assets/lang/fr.js?v=f9705e0c5e", "id": "assets/lang/id.js?v=b36154c805", "it": "assets/lang/it.js?v=ee2bbf3f9f", "ja": "assets/lang/ja.js?v=59c3cdbcc6", "ko": "assets/lang/ko.js?v=001817cca8", "pt": "assets/lang/pt.js?v=ee506924af", "ta": "assets/lang/ta.js?v=f353688689", "tl": "assets/lang/tl.js?v=5e679c0e1a", "zh-Hans": "assets/lang/zh-Hans.js?v=2110bd2719", "zh-Hant": "assets/lang/zh-Hant.js?v=d12437be33"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32168,7 +32168,7 @@ const TEXT =  {
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
-  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the deck rules."
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

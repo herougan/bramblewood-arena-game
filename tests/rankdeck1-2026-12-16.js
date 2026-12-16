@@ -88,12 +88,16 @@ const page = (opts)=>{
     Registry: {battleMode: ()=> null, defaultBattleMode: ()=> 'open'}, loadStandardDeck: ()=> Object.assign({}, honest), nextMatchRng: ()=> Math.random,
     publicDeck: c=>{ const o = Object.assign({}, c || {}); delete o.hero; return o; },
     makeSimEngine(){ throw new Error('STARTED'); }, // an honest deck reaches the engine; nothing past it is needed here
-    showToast(m, k){ calls.push(['toast', m, k]); }, TX: k=> 'TX:' + k, renderArenaSubTabIfOpen(){ calls.push(['render']); }};
+    showToast(m, k){ calls.push(['toast', m, k]); }, TX: k=> 'TX:' + k, renderArenaSubTabIfOpen(){ calls.push(['render']); },
+    // the sender's side (review fix 1): the page's own size / rank checks are stubbed, the copy-limit message is the existing one
+    HERO_ID: 'hero', deckCopyProblemText: p=> `COPY:${p.id}:${p.n}:${p.cap}`, deckTotal: c=> Object.values(c || {}).reduce((a, b)=> a + (typeof b === 'number' ? b : 0), 0),
+    deckRankOkOrWarn: ()=> true, deckLeaderIds: ()=> [], matchLeaderId: ()=> null, isSignedIn: ()=> true, requireSignIn(){}, myRating: 1500};
   vm.createContext(ctx);
-  vm.runInContext([fn('liveKnownDeck'), between('// RANKDECK1:BEGIN', '// RANKDECK1:END'), fn('startLiveRankedMatch'), fn('enterLiveMatch', 'async ')].join('\n'), ctx);
+  vm.runInContext([fn('liveKnownDeck'), between('// RANKDECK1:BEGIN', '// RANKDECK1:END'), fn('startLiveRankedMatch'), fn('enterLiveMatch', 'async '),
+    fn('findLiveRankedMatch', 'async '), fn('pollLiveQueue', 'async '), fn('cancelLiveRankedQueue')].join('\n'), ctx);
   return ctx;
 };
-const row = (mine, theirs, extra)=> Object.assign({id: 'm-1', player1_id: 'me', player2_id: 'them', host_id: 'me', ranked: true, settings: {},
+const row = (mine, theirs, extra)=> Object.assign({id: 'm-1', status: 'active', player1_id: 'me', player2_id: 'them', host_id: 'me', ranked: true, settings: {},
   player1_deck: mine, player2_deck: theirs, player1_leader: null, player2_leader: null, player1_rating: 1500, player2_rating: 1500}, extra || {});
 const run = async (r, d)=>{ calls.length = 0; const ctx = page({defs: d || defs}); let started = false;
   try{ await ctx.enterLiveMatch(r); }catch(e){ if(String(e && e.message) === 'STARTED') started = true; else throw e; }
@@ -121,6 +125,31 @@ const run = async (r, d)=>{ calls.length = 0; const ctx = page({defs: d || defs}
   const huge = await run(row(honest, with_({[commons[4]]: 1e9}))); ok(!huge.started, 'a count of 1e9 (clamped to 20 by liveKnownDeck) is refused as over its cap');
   const heroIn = await run(row(honest, with_({hero: 1}, 1))); ok(!heroIn.started, 'a hero card in the opponent deck is refused');
   ok(/oppDeck: liveKnownDeck\(publicDeck\(cfg\.oppDeck\)\)/.test(fn('startLiveRankedMatch')), 'the engine still gets liveKnownDeck(publicDeck(...)) (SECREV2)');
+  // a side that comes late (the other already refused and abandoned) never enters
+  for(const st of ['abandoned', 'finished']){ const o = await run(row(honest, honest, {status: st}));
+    ok(!o.started && !o.sb.chans.length && !o.calls.some(c=> c[0] === 'rpc') && o.calls.some(c=> c[0] === 'toast' && c[1] === 'TX:dialog.your-opponent-left-the-match'),
+      `a match row '${st}' is not entered ("Your opponent left the match.")`); }
+
+  // ---------------------------------------------------------------- 3b. your side, before your deck is sent (review fix 1)
+  const unc = of(d=> !d.token && !d.test && d.rarity === 'uncommon')[0];
+  const stale = Object.assign({}, honest, {[commons[0]]: 0, [unc]: 5}); // a deck saved before its card became Uncommon: 5 copies, the cap is 4
+  { const ctx = page({defs});
+    ok(ctx.liveCopyProblemText(honest) === '' && ctx.liveCopyProblemText(Object.assign({hero: 1}, with_({}, 1))) === '', 'an honest deck (with a hero too) has no copy problem');
+    ok(ctx.liveCopyProblemText(stale) === `COPY:${unc}:5:4`, 'a stale deck names its card with the existing copy-limit message: ' + ctx.liveCopyProblemText(stale));
+    ok(ctx.liveCopyProblemText(Object.assign({}, honest, {[commons[0]]: 3, [legend[0]]: 2})) === `COPY:${legend[0]}:2:1`, 'two copies of a Legendary: cap 1');
+    ok(G.validateDeck(defs, stale, [], true).length > 0, 'and that is the deck the opponent would refuse'); }
+  const queue = async deck=>{ calls.length = 0; const ctx = page({defs}); ctx.liveQueueing = false; ctx.myDeckCounts = deck; await ctx.findLiveRankedMatch(); await new Promise(r=> setImmediate(r)); return {ctx, calls: calls.slice()}; };
+  { const q = await queue(Object.assign({}, honest)); ok(q.ctx.liveQueueing && q.calls.some(c=> c[0] === 'rpc' && c[1] === 'find_ranked_match'), 'an honest deck queues as before');
+    const s = await queue(stale); ok(!s.ctx.liveQueueing && !s.calls.some(c=> c[0] === 'rpc') && s.calls.some(c=> c[0] === 'toast' && c[1] === `COPY:${unc}:5:4` && c[2] === 'warn'),
+      'a stale deck never enters the queue: the toast names the card');
+    // edited while queued: the next poll re-checks before it re-sends, and leaves the queue
+    calls.length = 0; q.ctx.myDeckCounts = stale; await q.ctx.pollLiveQueue(); await new Promise(r=> setImmediate(r));
+    ok(!q.ctx.liveQueueing && !calls.some(c=> c[0] === 'rpc' && c[1] === 'find_ranked_match') && calls.some(c=> c[0] === 'rpc' && c[1] === 'cancel_ranked_queue')
+      && calls.some(c=> c[0] === 'toast' && c[1] === `COPY:${unc}:5:4`), 'a deck edited while queued is checked again before the re-send; the queue is left with the toast');
+    calls.length = 0; const q2 = await queue(Object.assign({}, honest)); q2.ctx.myDeckCounts = Object.assign({}, honest, {[commons[0]]: 4});
+    await q2.ctx.pollLiveQueue(); ok(!q2.ctx.liveQueueing && calls.some(c=> c[0] === 'toast' && /your-main-deck-has-cards-it-2/.test(c[1])), 'a deck that lost a card while queued: the size message, queue left'); }
+  ok(/const rankProblem = [^\n]*\(deckRankProblemText\(inviteDeck, deckLeaderIds\(\)\) \|\| liveCopyProblemText\(inviteDeck\)\)/.test(src), 'the invite dialog shows the copy problem and keeps Send off (deckOk)');
+  ok(/if\(!deckRankOkOrWarn\(accDeck, deckLeaderIds\(\)\) \|\| !liveCopyOkOrWarn\(accDeck\)\)/.test(src), 'accepting an invite checks the copy limits first');
 
   // ---------------------------------------------------------------- 4. the text
   const texts = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8'), m = texts.match(/"toast\.rankdeck1-refused": "([^"]+)"/);
