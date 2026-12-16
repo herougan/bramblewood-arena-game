@@ -60658,8 +60658,8 @@ function av1CinePlan(m, name){
 function av1CinePlay(ev, m){
   const name = av1CineOf(ev), none = {climax: Promise.resolve(), done: Promise.resolve(), on: false};
   if(!name || !av1CineFight(m) || (m._av1Played && m._av1Played.has(name))) return none;
-  const plan = av1CinePlan(m, name); (m._av1Played || (m._av1Played = new Set())).add(name); BramblewoodCinematic.omenEnd(document.getElementById('battlefieldEl'));
-  const host = document.getElementById('battlefieldEl'); if(!plan || !host) return none;
+  const plan = av1CinePlan(m, name), host = document.getElementById('battlefieldEl'); (m._av1Played || (m._av1Played = new Set())).add(name); BramblewoodCinematic.omenEnd(host);
+  if(!plan || !host) return none;
   let hit; const climax = new Promise(r=> hit = r), reduced = reducedMotion();
   const p = BramblewoodCinematic[name](host, {cut: plan === 'cut', speed: Math.max(1, m.speedMult || 1), reduced, onImpact: hit});
   if(plan === 'full' && !reduced){ const s = av1CineSeen(); s.add(name); try{ localStorage.setItem(AV1_CINE_SEEN_KEY, JSON.stringify([...s])); }catch(e){} }
@@ -60674,14 +60674,13 @@ function av1CineArrivalIdx(events, m){ return (events || []).findIndex(e=> av1Ci
 // a Meteor at Wait 1 (either side). Null when none.
 function av1CineOmenDue(m){
   if(!av1CineFight(m) || m.over || fxLevel() === 'none' || (m.speedMult || 1) > 2) return null;
-  const played = m._av1Played || new Set(), r = matchFieldRules(m) || {}, round = m.round || 1;
+  const played = m._av1Played || new Set(), r = matchFieldRules(m) || {}, round = m.round || 1, E = m.engine;
   const ge = AV1_CINE_GIMMICK[r.bossGimmick], gd = ge && bossGimmickDefOf(r.bossGimmick);
   if(gd && gd.every && (round + 1) % gd.every === 0 && !played.has(ge)){
-    const E = m.engine, boss = m.players[r.bossSide === 'A' ? 1 : 2];
+    const boss = m.players[r.bossSide === 'A' ? 1 : 2];
     const hurt = r.bossGimmick !== 'lodgeMend' || (E && E.allBoardCards && E.allBoardCards(boss).some(c=> c && !c.gap && c.hp > 0 && c.hp < c.maxHp)); // the mend needs a hurt unit
     if(hurt) return ge; }
   if(round === 1) for(const [k, e] of AV1_CINE_ROUND1) if(r[k] && !played.has(e)) return e;
-  const E = m.engine;
   if(!played.has('meteor') && E && E.allBoardCards && E.effectsOf && [1, 2].some(p=> m.players[p] && E.allBoardCards(m.players[p]).some(c=> c && !c.gap && c.hp > 0 && (c.wait|0) === 1 && !(c.stunned > 0 || c.frozen > 0 || c.asleep > 0) && (E.effectsOf(c) || {}).meteor))) return 'meteor';
   return null;
 }
