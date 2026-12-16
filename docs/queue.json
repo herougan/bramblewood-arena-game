@@ -431,9 +431,9 @@
    "log": "/home/claude/wt-align/docs/design/skalign1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T09:18:42",
-   "updated": "2026-12-16T10:57:19",
-   "last_log_line": "- After: checker 0 missing, 0 before (21 maps).",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T11:12:25",
+   "last_log_line": "Card matrix: reverted to base golden (no card change). level-curve (3), budget2 (1), skir1 (15), mapskill CSS regex (1) fail identically on base a30a5bdb3.",
+   "review": "SHIP"
   },
   {
    "id": "PACKFAC1",
