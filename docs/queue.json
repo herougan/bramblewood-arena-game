@@ -529,9 +529,9 @@
    "log": "/home/claude/wt-ui4/docs/design/uisweep4-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T13:46:20",
-   "updated": "2026-12-16T16:48:30",
+   "updated": "2026-12-16T16:52:11",
    "last_log_line": "- Shots: docs/screens/uisweep4/ (home banner, Map 11 before / after at 390).",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "SAVEFAST1",
@@ -614,6 +614,20 @@
    "status": "running",
    "started": "2026-12-16T16:26:28",
    "updated": "2026-12-16T16:26:28",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "SECREV3",
+   "kind": "backend",
+   "branch": "secrev3",
+   "worktree": "/home/claude/wt-sec3",
+   "agent": "ab3aca9bb96087e2f",
+   "brief": "/home/claude/briefs/secrev3.md",
+   "log": "/home/claude/wt-sec3/docs/design/secrev3-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T16:49:27",
+   "updated": "2026-12-16T16:49:27",
    "last_log_line": "",
    "review": ""
   }
