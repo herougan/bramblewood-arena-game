@@ -23,9 +23,10 @@ const SIG = `(()=>{ const m = matchState; if(!m) return 'none'; const p = m.play
 const CUR = `(()=>{ try{ return JSON.stringify(myCurrencies); }catch(e){ return '{}'; } })()`;
 const curDelta = (a, b)=>{ a = JSON.parse(a); b = JSON.parse(b); const d = {}; Object.keys(Object.assign({}, a, b)).forEach(k=>{ if(typeof (b[k]) === 'number' && b[k] !== (a[k] || 0)) d[k] = b[k] - (a[k] || 0); }); return d; };
 
-async function scan(pg, c, w, when){ try{ const r = await pg.evaluate(L.SCAN); r.forEach(x=> add(c, w, x.kind, when + ': ' + x.msg)); }catch(e){} }
+let shotN = 0;
+async function scan(pg, c, w, when){ try{ const r = await pg.evaluate(L.SCAN); r.forEach(x=> add(c, w, x.kind, when + ': ' + x.msg)); if(r.length && shotN < 40){ shotN++; fs.mkdirSync(path.join(path.dirname(OUT), 'shots'), {recursive: true}); await pg.screenshot({path: path.join(path.dirname(OUT), 'shots', c + '-' + w + '-' + when.replace(/\W+/g, '_') + '.png')}); } }catch(e){} }
 function add(c, w, kind, msg){ const f = {case: c, w, kind, msg}; if(!findings.some(x=> x.case === c && x.w === w && x.kind === kind && x.msg === msg)){ findings.push(f); say('  FINDING ' + JSON.stringify(f)); } }
-async function errs(pg, c, w){ pg.errs.splice(0).forEach(e=> add(c, w, 'error', e)); }
+async function errs(pg, c, w, label){ pg.errs.splice(0).forEach(e=> add(c, w, 'error', (label ? 'after pressing "' + label + '": ' : '') + e)); }
 const skipVs = async pg=>{ for(let i = 0; i < 40; i++){ const v = await pg.evaluate(()=>{ const e = document.querySelector('.vs-screen, .vs-opener'); if(e){ e.click(); return 1; } return 0; }); if(!v) break; await pg.waitForTimeout(250); } };
 const dismiss = pg=> pg.evaluate(()=>{ let n = 0; document.querySelectorAll('.coach-ok, .dlg-repl, .splash-close, .toast-close').forEach(e=>{ if(e.offsetParent){ e.click(); n++; } }); return n; }).catch(()=> 0);
 
@@ -172,7 +173,7 @@ async function screenCases(b, url){
           const st0 = [currentTab, playSubTab, codexSubTab, document.body.className].join('|'); const tab0 = currentTab; try{ e.click(); }catch(x){ return 'threw'; } await new Promise(r=> setTimeout(r, 450)); mo.disconnect(); const st1 = [currentTab, playSubTab, codexSubTab, document.body.className].join('|');
           return n || st0 !== st1 ? 'ok' : 'dead'; }, i).catch(()=> 'nav'); if(r === 'nav'){ add(c, w, 'navigation', '"' + label + '" reloaded / left the page'); await pg.waitForTimeout(2500); await pg.evaluate(async()=>{ try{ await cloudInitPromise; }catch(e){} }).catch(()=>{}); }
         if(r === 'dead') add(c, w, 'dead-button', '"' + label + '" does nothing when pressed (no DOM change in 450 ms)');
-        await errs(pg, c, w); await pg.keyboard.press('Escape').catch(()=>{}); await pg.waitForTimeout(150);
+        await errs(pg, c, w, label); await pg.keyboard.press('Escape').catch(()=>{}); await pg.waitForTimeout(150);
         if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ try{ endMatch(); }catch(e){} }); }
         await pg.evaluate(js).catch(()=>{}); await pg.waitForTimeout(300); // back to the screen under test
         await pg.evaluate(()=>{ let n = 0; document.querySelectorAll('#appWrap button, #appWrap .btn, #appWrap [role=tab], #appWrap [role=button], .modal button, .bw-dialog button, #packOpenOverlay button').forEach(e=>{ if(e.offsetParent && !e.disabled && e.getBoundingClientRect().width > 8){ e.setAttribute('data-sweep', n++); } }); });

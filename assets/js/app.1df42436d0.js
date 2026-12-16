@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'bb614151545e', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'db231e13958d', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -20544,7 +20544,7 @@ function gdWireOverlay(ov){
     const a = act.dataset.gdAct, seat = S.mySeat();
     if(a === 'leave'){ if(GD.leaveArm > Date.now() || GD.phase === 'end'){ gdClose(); } else { GD.leaveArm = Date.now() + 3000; gdRender(); setTimeout(()=>{ if(GD.s) gdRender(); }, 3100); } return; }
     if(a === 'close') return gdClose();
-    if(a === 'copy'){ try{ navigator.clipboard.writeText(GD.code); showToast(TX('ui.ar3-copied'), 'ok'); }catch(err){} return; }
+    if(a === 'copy'){ bwCopy(GD.code, TX('ui.ar3-copied')); return; }
     if(a === 'invite') return gdInvite(act.dataset.id, act.dataset.name);
     if(a === 'ready'){ const mine = seat != null && S.room.seats[seat]; if(!(mine && mine.ready) && (!gdDeckOk() || !gdEnergyOk())) return; return S.setReady(!(mine && mine.ready), publicDeck(myDeckCounts), matchLeaderId()); }
     if(a === 'start'){ if(!S.canStart()){ showToast(TX('ui.ar3-need-ready'), 'warn'); return; } if(!gdDeckOk() || !gdEnergyOk()) return; if(S.room.seats[0]){ S.room.seats[0].deck = publicDeck(myDeckCounts); S.room.seats[0].leader = matchLeaderId(); } return S.start(); }
@@ -45113,6 +45113,7 @@ function bwTextDialog({title, body, value, placeholder, okLabel, readonly}){
     setTimeout(()=>{ ta.focus(); if(readonly) ta.select(); }, 30);
   });
 }
+function bwCopy(text, okText){ const bad = ()=> showToast(text, 'warn'); try{ navigator.clipboard.writeText(text).then(()=> showToast(okText, 'ok'), bad); }catch(e){ bad(); } }
 function exportDeckCode(d, btnEl){
   const code = encodeDeckCode(d);
   const onCopied = ()=>{ SoundKit.codeCopy(); if(btnEl) floatText(btnEl, '📋 Copied!', 'heal'); };
@@ -48162,7 +48163,7 @@ function renderFriendsListOnly(){ const el = document.getElementById('frLists');
 function wireFriends(){
   const root = document.getElementById('view-friends'); if(!root) return;
   const copy = document.getElementById('frCopyCode');
-  if(copy) copy.onclick = ()=>{ try{ navigator.clipboard.writeText(Social.myCode||''); showToast(TX('toast.friend-code-copied')); }catch(e){} };
+  if(copy) copy.onclick = ()=>{ bwCopy(Social.myCode || '', TX('toast.friend-code-copied')); };
   const form = document.getElementById('frSearchForm');
   if(form) form.onsubmit = async e=>{
     e.preventDefault();

@@ -30618,7 +30618,7 @@ function gdWireOverlay(ov){
     const a = act.dataset.gdAct, seat = S.mySeat();
     if(a === 'leave'){ if(GD.leaveArm > Date.now() || GD.phase === 'end'){ gdClose(); } else { GD.leaveArm = Date.now() + 3000; gdRender(); setTimeout(()=>{ if(GD.s) gdRender(); }, 3100); } return; } // tap twice (on-page, no browser dialog)
     if(a === 'close') return gdClose();
-    if(a === 'copy'){ try{ navigator.clipboard.writeText(GD.code); showToast(TX('ui.ar3-copied'), 'ok'); }catch(err){} return; }
+    if(a === 'copy'){ bwCopy(GD.code, TX('ui.ar3-copied')); return; }
     if(a === 'invite') return gdInvite(act.dataset.id, act.dataset.name);
     if(a === 'ready'){ const mine = seat != null && S.room.seats[seat]; if(!(mine && mine.ready) && (!gdDeckOk() || !gdEnergyOk())) return; return S.setReady(!(mine && mine.ready), publicDeck(myDeckCounts), matchLeaderId()); }
     if(a === 'start'){ if(!S.canStart()){ showToast(TX('ui.ar3-need-ready'), 'warn'); return; } if(!gdDeckOk() || !gdEnergyOk()) return; if(S.room.seats[0]){ S.room.seats[0].deck = publicDeck(myDeckCounts); S.room.seats[0].leader = matchLeaderId(); } return S.start(); }
@@ -64571,6 +64571,8 @@ function bwTextDialog({title, body, value, placeholder, okLabel, readonly}){
     setTimeout(()=>{ ta.focus(); if(readonly) ta.select(); }, 30);
   });
 }
+// 2026-12-16 (package MODESWEEP1): a copy that says so only when it worked (it used to toast "copied" before the browser answered, and a refusal on a phone was an unhandled error); a refusal shows the text itself.
+function bwCopy(text, okText){ const bad = ()=> showToast(text, 'warn'); try{ navigator.clipboard.writeText(text).then(()=> showToast(okText, 'ok'), bad); }catch(e){ bad(); } }
 function exportDeckCode(d, btnEl){
   const code = encodeDeckCode(d);
   const onCopied = ()=>{ SoundKit.codeCopy(); if(btnEl) floatText(btnEl, '📋 Copied!', 'heal'); };
@@ -68944,7 +68946,7 @@ function renderFriendsListOnly(){ const el = document.getElementById('frLists');
 function wireFriends(){
   const root = document.getElementById('view-friends'); if(!root) return;
   const copy = document.getElementById('frCopyCode');
-  if(copy) copy.onclick = ()=>{ try{ navigator.clipboard.writeText(Social.myCode||''); showToast(TX('toast.friend-code-copied')); }catch(e){} };
+  if(copy) copy.onclick = ()=>{ bwCopy(Social.myCode || '', TX('toast.friend-code-copied')); };
   const form = document.getElementById('frSearchForm');
   if(form) form.onsubmit = async e=>{
     e.preventDefault();

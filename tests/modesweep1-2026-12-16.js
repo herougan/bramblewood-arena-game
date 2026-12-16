@@ -17,4 +17,8 @@ for(const [label, needle] of [['log out', "dialog.log-out-your-progress-is-saved
   ['Autobattler abandon', "dialog.abandon-this-run-you-keep-the"], ['login', "dialog.logging-in-loads-that-account-s"]]){
   const i = A.indexOf(needle), line = A.slice(A.lastIndexOf('\n', i) + 1, A.indexOf('\n', i)); ok(i > 0 && /bwAsk\(/.test(line) && !/[^w]confirm\(/.test(line.replace(/bwConfirm\(/g, '')), '1. ' + label + ' asks on the page'); }
 ok(!/alert\(TX\('dialog\.couldn-t-find-what-this-card'\)\)/.test(A), '1. the missing card snapshot is a toast');
+// 2. the room code and the friend code copy through bwCopy: "copied" only after the browser said yes, the text itself when it refused
+ok(/function bwCopy\(/.test(A) && /\.then\(\(\)=> showToast\(okText, 'ok'\), bad\)/.test(fnSrc('bwCopy')), '2. bwCopy toasts after the write succeeds and shows the text on a refusal');
+ok(/bwCopy\(GD\.code, TX\('ui\.ar3-copied'\)\)/.test(A) && /bwCopy\(Social\.myCode \|\| '', TX\('toast\.friend-code-copied'\)\)/.test(A), '2. the room code and the friend code use it');
+ok(!/clipboard\.writeText\(GD\.code\)/.test(A) && !/clipboard\.writeText\(Social\.myCode/.test(A), '2. no bare writeText on those two');
 console.log(`modesweep1: ${n - fail}/${n}`); process.exit(fail ? 1 : 0);

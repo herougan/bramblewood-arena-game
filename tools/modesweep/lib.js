@@ -30,7 +30,7 @@ async function open(b, url, w, h, o){ o = o || {};
   pg.on('pageerror', e=> pg.errs.push('pageerror: ' + String(e).slice(0, 200)));
   pg.on('console', m=>{ if(m.type() === 'error'){ const t = m.text(); if(!/Failed to load resource|net::ERR|favicon|supabase|ERR_NAME_NOT_RESOLVED|GSI_LOGGER/i.test(t)) pg.errs.push('console.error: ' + t.slice(0, 200)); } });
   pg.on('dialog', d=>{ pg.errs.push('native-dialog: ' + d.type() + ' "' + d.message().slice(0, 80) + '"'); d.dismiss().catch(()=>{}); });
-  if(o.signed) await pg.addInitScript(FAKE_SB);
+  if(o.signed) await pg.addInitScript(PLAIN_SB);
   for(const x of (o.init || [])) await pg.addInitScript(x);
   await pg.addInitScript(SKIP); await pg.goto(url); await pg.waitForTimeout(o.boot || 2500);
   await pg.evaluate(async({deck})=>{ try{ await cloudInitPromise; }catch(e){}
@@ -50,9 +50,10 @@ const SCAN = `(()=>{ const out = []; const vis = e=>{ const r = e.getBoundingCli
   // a control outside the screen sideways
   document.querySelectorAll('button, a[href], input, select, [role=button]').forEach(e=>{ if(!vis(e)) return; const r = e.getBoundingClientRect(); if(r.left < -2 || r.right > W + 2){ let p = e, scr = false; while(p = p.parentElement){ const c = getComputedStyle(p); if(/(auto|scroll)/.test(c.overflowX) && p.scrollWidth > p.clientWidth){ scr = true; break; } } if(!scr) out.push({kind: 'offscreen', msg: id(e) + ' x ' + Math.round(r.left) + '..' + Math.round(r.right) + ' of ' + W}); } });
   // a control that something else covers at its centre (only when no dialog is open)
-  if(!document.querySelector('.bw-dialog, .modal, [role=dialog], .confirm-wrap, .coach-tip, .vs-screen')) document.querySelectorAll('button, .btn, .tab-btn').forEach(e=>{ if(!vis(e) || e.disabled) return; const r = e.getBoundingClientRect();
+  if(![...document.querySelectorAll('.bw-dialog, .modal, [role=dialog], .confirm-wrap, .coach-tip, .vs-screen')].some(vis)) document.querySelectorAll('button, .btn, .tab-btn').forEach(e=>{ if(!vis(e) || e.disabled) return; const r = e.getBoundingClientRect();
     if(r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > W) return; let p = e, clipped = false; while(p = p.parentElement){ const c = getComputedStyle(p); if(/(auto|scroll|hidden)/.test(c.overflowY + c.overflowX)){ const q = p.getBoundingClientRect(); if(r.top < q.top - 1 || r.bottom > q.bottom + 1 || r.left < q.left - 1 || r.right > q.right + 1){ clipped = true; break; } } } if(clipped) return;
     const x = Math.min(Math.max(r.left + r.width / 2, 1), W - 1), y = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1), t = document.elementFromPoint(x, y);
     if(t && t !== e && !e.contains(t) && !t.contains(e) && getComputedStyle(t).pointerEvents !== 'none') out.push({kind: 'covered', msg: id(e) + ' "' + e.textContent.trim().slice(0, 24) + '" under ' + id(t)}); });
   return out.slice(0, 12); })()`;
-module.exports = {FAKE_SB, ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};
+const PLAIN_SB = FAKE_SB.replace('{data:true, error:null}', '{data:false, error:null}'); // the signed-in tester is not an admin
+module.exports = {FAKE_SB: PLAIN_SB, ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};
