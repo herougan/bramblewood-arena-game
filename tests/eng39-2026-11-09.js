@@ -151,8 +151,10 @@ ok(D.rides.weaken && D.rides.breach && D.rides.constrict, 'rides keeps the old k
 { const SCT = J('canonical/skill-counters.json'), named = new Set(Object.keys(SCT.counters || {}).concat(SCT.noCounter || [], Object.keys(SCT.applies || {})));
   const carried = [...new Set(kindCards.flatMap(c=> Object.keys(SPL.expandDef(c).effects || {}).filter(k=> kindSet.has(k))))];
   ok(carried.length >= 12 /* 2026-11-18 (SKAUD1): 15 -> 12, the merged kinds (Weaken's family aside) left the cards */ && carried.every(k=> named.has(k)), 'the counters table classifies each kind the cards carry, read from the expanded card as before (' + carried.filter(k=> !named.has(k)).join(', ') + ')'); }
-{ const html = fs.existsSync(path.join(ROOT, 'index.html')) ? rd('index.html') : '';
-  ok(/"kinds": \{/.test(html) && /function kindOf\(k\)/.test(html), 'index.html carries the kinds and the helper (rebuilt)');
+{ let html = fs.existsSync(path.join(ROOT, 'index.html')) ? rd('index.html') : '';
+  // 2026-12-16 (TESTFIX1216C): the page's scripts ship as assets/js/*.js files named in index.html, and TESTFIX1216B's compaction wrote the tables as "kinds":{ (no space)
+  html += [...html.matchAll(/<script[^>]*\bsrc="(assets\/js\/[^"]+)"/g)].map(m=> fs.existsSync(path.join(ROOT, m[1])) ? rd(m[1]) : '').join('\n');
+  ok(/"kinds": ?\{/.test(html) && /function kindOf\(k\)/.test(html), 'index.html carries the kinds and the helper (rebuilt)');
   const m = html.match(/"id": ?"lamprey"[^\n]{0,4000}?"effects": ?\{([^}]*)\}/), m2 = html.match(/"id": ?"ice-petrel"[^\n]{0,4000}?"effects": ?\{([^}]*)\}/);
   ok((redesigned('lamprey') /* 2026-11-18 (TESTFIX): FOLD6 took its Weaken */ || (m && /"weaken": ?1/.test(m[1]))) && m2 && /"iceBolt": ?2/.test(m2[1]), 'index.html card data is flat (Lamprey has weaken, Ice Petrel iceBolt: no fused kind reaches the page)'); }
 

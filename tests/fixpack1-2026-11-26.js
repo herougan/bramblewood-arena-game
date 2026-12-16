@@ -119,10 +119,11 @@ const cq = n=> JSON.stringify({completed: Array.from({length: n}, (_, i)=> 'm1:0
       addEventListener(t, f){ this._h[t] = f; }, closest: ()=> null}; return e; };
     const overlay = el('authGateOverlay'), form = el('authGateAuthForm'); form.closest = sel=> sel === '#authGateOverlay' ? overlay : null;
     const els = {authGateOverlay: overlay, authGateAuthForm: form, authGateMsg: el('authGateMsg'), authGateEmailForm: el('authGateEmailForm'), authGateEmail: Object.assign(el('e'), {value: 'a@b.c'}), authGatePassword: Object.assign(el('p'), {value: 'pw123456'}), authGateCreateBtn: el('c'), splashScreen: Object.assign(el('splashScreen'), {hidden: false})};
-    let release; const C = {document: {getElementById: id=> els[id] || null}, TX: k=> k, confirm: ()=> true, busy: 0, cloudAuthBusyAdd(d){ C.busy = Math.max(0, C.busy + d); }, showToast(){},
+    let release; const C = {document: {getElementById: id=> els[id] || null}, TX: k=> k, confirm: ()=> true, bwAsk: ()=> Promise.resolve(true) /* 2026-12-16 (TESTFIX1216C): MODESWEEP1 put bwAsk before the sign-in */, busy: 0, cloudAuthBusyAdd(d){ C.busy = Math.max(0, C.busy + d); }, showToast(){},
       authErrorText: ()=> 'Wrong email or password.', matchHistoryList: 1, cloudSignIn: ()=> new Promise((res, rej)=>{ release = ()=> outcome === 'ok' ? res({}) : rej(new Error('invalid login credentials')); }), done: null, Promise};
     vm.runInNewContext(fnSrc('wireAuthForm') + '\nwireAuthForm("authGate", m=>{ done = m; });', C);
     const p = els.authGateEmailForm._h.submit({preventDefault(){}});
+    await new Promise(r=> setTimeout(r, 0)); // the submit awaits the (stubbed) confirm first, then closes the window
     ok(overlay.hidden === true && form.inert === true && C.busy === 1, `5. ${outcome}: on submit the window closes at once, the loading circle runs (busy ${C.busy}) and the form is inert`);
     release(); await p;
     if(outcome === 'ok') ok(C.done === 'login' && C.busy === 0 && form.inert === false, '5. signed in: the caller takes over (the gate closes for good), nothing left busy');
