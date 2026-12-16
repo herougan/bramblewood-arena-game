@@ -1,0 +1,19 @@
+{
+ "tx": {
+  "toast.secrev3-disputed": {"en": "Your opponent claimed a result before the match ended: no rating change.",
+    "fr": "Votre adversaire a annoncé un résultat avant la fin de la partie : cote inchangée.",
+    "de": "Dein Gegner hat vor dem Ende des Matches ein Ergebnis gemeldet: Wertung unverändert.",
+    "es": "Tu rival declaró un resultado antes de terminar la partida: sin cambio de puntuación.",
+    "it": "Il tuo avversario ha dichiarato un risultato prima della fine: punteggio invariato.",
+    "pt": "O teu adversário declarou um resultado antes do fim da partida: pontuação sem alteração.",
+    "tl": "Nag-ulat ng resulta ang kalaban mo bago natapos ang laban: walang pagbabago sa rating.",
+    "ta": "போட்டி முடியும் முன்பே எதிராளி முடிவை அறிவித்தார்: மதிப்பீட்டில் மாற்றமில்லை.",
+    "id": "Lawanmu melaporkan hasil sebelum pertandingan selesai: rating tidak berubah.",
+    "zh-Hans": "你的对手在对局结束前报告了结果：分数不变。",
+    "zh-Hant": "你的對手在對局結束前回報了結果：分數不變。",
+    "ja": "対戦相手が試合終了前に結果を報告しました：レート変動なし。",
+    "ko": "상대가 경기가 끝나기 전에 결과를 보고했어요: 점수 변동 없음."},
+  "ui.secrev3-expired": {"en": "Expired", "fr": "Expiré", "de": "Abgelaufen", "es": "Caducado", "it": "Scaduto", "pt": "Expirado",
+    "tl": "Nag-expire", "ta": "காலாவதியானது", "id": "Kedaluwarsa", "zh-Hans": "已过期", "zh-Hant": "已過期", "ja": "期限切れ", "ko": "만료됨"}
+ }
+}

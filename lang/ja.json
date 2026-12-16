@@ -5739,5 +5739,7 @@
  "Tap again to buy": "もう一度タップで購入",
  "Bought {name}": "{name} を購入",
  "{n} Laurels in the Arena shelf": "アリーナの棚で月桂樹 {n}",
- "{n} Laurels on the Arena shelf": "アリーナの棚で月桂樹 {n}"
+ "{n} Laurels on the Arena shelf": "アリーナの棚で月桂樹 {n}",
+ "Your opponent claimed a result before the match ended: no rating change.": "対戦相手が試合終了前に結果を報告しました：レート変動なし。",
+ "Expired": "期限切れ"
 }

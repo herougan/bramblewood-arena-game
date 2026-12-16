@@ -4471,7 +4471,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.econ4-need": "Need {n} more",
   "ui.econ4-again": "Tap again to buy",
   "ui.econ4-bought": "Bought {name}",
-  "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf"
+  "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf",
+  "toast.secrev3-disputed": "Your opponent claimed a result before the match ended: no rating change.",
+  "ui.secrev3-expired": "Expired"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
