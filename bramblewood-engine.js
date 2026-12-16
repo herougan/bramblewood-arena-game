@@ -3205,7 +3205,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const add = (k, st)=>{ if(!(e[k] || e[st.grant])) return; const need = k === 'lastStand' ? Math.floor(((hq && hq.maxHp)||0) / 3) : CP1_NEED[k] != null ? CP1_NEED[k] : thrN(e, k), have = num[k], on = !!st.on(pl, foe, e, c);
       const down = k === 'scarcity' || k === 'foeScarcity' || k === 'lastStand'; out.push({key: k, have, need, left: on ? 0 : Math.max(0, down ? have - need : need - have), on}); };
     // Rage / Desperado: Health lines (the rules' own tests); Diurnal / Nocturnal: rounds until the phase turns, on a day-night cycle map only
-    if(e.rage && c.maxHp > 0){ const on = isRaging(c), line = Math.ceil(rageAtOf(e) * c.maxHp) - 1; out.push({key: 'rage', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
+    if(e.rage && c.maxHp > 0){ const on = isRaging(c), line = Math.ceil((c.boon === 'wildRage' ? Math.max(0.75, rageAtOf(e)) : rageAtOf(e)) * c.maxHp) - 1; /* Wild Rage: under 3/4, as isRaging */ out.push({key: 'rage', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
     if(e.desperado && c.maxHp > 0){ const on = desperadoOn(c), line = Math.floor(0.25 * c.maxHp); out.push({key: 'desperado', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
     if(phaseActive() && !phaseFixed && turnNo > 0 && !rules.dark){ const ph = zeitPhase(), st = phaseStepInfo(turnNo);
       [['diurnal', 'day'], ['nocturnal', 'night']].forEach(([k, want])=>{ if(!(e[k] || e[k + 'Hp'] || e[k + 'Grant'])) return; const on = ph === want || ph === 'twilight';

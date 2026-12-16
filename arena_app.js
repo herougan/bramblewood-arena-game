@@ -10929,11 +10929,11 @@ function pips3Anim(uid, k, kind){
 // philosophy"): a count / distance skill's pip shows -N (the engine's pipProgress: how far from on) on its corner, and is lit (the shared .p2-on glow) at 0; the other condition skills
 // are dim while off and lit while on. One class, no timer: the chip is redrawn with the card (cardSigPiece carries the count).
 const CP1_COUNT = new Set(['requiem', 'dirge', 'carnage', 'muster', 'beset', 'throng', 'tally', 'almanac', 'riled', 'timbered', 'bedrock', 'forged', 'lastStand', 'plenty', 'scarcity', 'foePlenty', 'foeScarcity', 'rage', 'desperado', 'diurnal', 'nocturnal']);
-const CP1_KEEPN = new Set(['rage', 'desperado', 'diurnal', 'nocturnal']); // their chip's own number is a bonus, not a count
+const CP1_KEEPN = new Set(['rage', 'desperado']); // their chip's own number is a bonus, not a count
 function cp1Prog(players, pid, c, k){ try{ const eng = matchState && matchState.engine; return eng && eng.pipProgress && players ? (eng.pipProgress(players, pid, c).find(x=> x.key === k) || null) : null; }catch(err){ return null; } }
 function cp1Out(k, r){ const sd = (typeof skillDefOf === 'function' && skillDefOf(k)) || {}, skill = sd.label || k;
   return {on: r.on, inl: r.on || !r.left ? undefined : '\u2212' + r.left, tip: r.on ? TX('ui.countpip1-on', {skill}) : TX('ui.countpip1-tip', {skill, n: r.left, what: TX('ui.countpip1-w-' + k)})}; }
-// a hand card (UUID-less): the fight's counts for its side (player 1), Carnage / Riled at their full N
+// a hand card (UUID-less): the fight's counts for its side (the viewer's side, viewerHandPid), Carnage / Riled at their full N
 function cp1HandPip(k, d, html){ try{ if(!CP1_COUNT.has(k) || !d || !matchState || matchState.over) return html; const r = cp1Prog(matchState.players, viewerHandPid(matchState), {defId: d.id, uid: -1}, k); if(!r) return html; const o = cp1Out(k, r);
   return `<span class="p2-pip p2-cnt ${o.on ? 'p2-on' : 'p2-off'}" data-p2="${k}" title="${escapeAttr(o.tip)}" aria-label="${escapeAttr(o.tip)}">${html.replace(/ (title|aria-label)="[^"]*"/g, '')}${o.inl ? `<b class="p2-n">${o.inl}</b>` : ''}</span>`; }catch(err){ return html; } }
 // the -N of every count pip on a side's row, for its redraw signature (only the units that carry one are asked)

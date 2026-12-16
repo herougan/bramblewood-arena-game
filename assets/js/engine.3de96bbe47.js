@@ -2391,7 +2391,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       muster: thrUnits(pl), beset: thrUnits(foe), throng: thrUnits(pl) + thrUnits(foe)};
     const add = (k, st)=>{ if(!(e[k] || e[st.grant])) return; const need = k === 'lastStand' ? Math.floor(((hq && hq.maxHp)||0) / 3) : CP1_NEED[k] != null ? CP1_NEED[k] : thrN(e, k), have = num[k], on = !!st.on(pl, foe, e, c);
       const down = k === 'scarcity' || k === 'foeScarcity' || k === 'lastStand'; out.push({key: k, have, need, left: on ? 0 : Math.max(0, down ? have - need : need - have), on}); };
-    if(e.rage && c.maxHp > 0){ const on = isRaging(c), line = Math.ceil(rageAtOf(e) * c.maxHp) - 1; out.push({key: 'rage', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
+    if(e.rage && c.maxHp > 0){ const on = isRaging(c), line = Math.ceil((c.boon === 'wildRage' ? Math.max(0.75, rageAtOf(e)) : rageAtOf(e)) * c.maxHp) - 1;   out.push({key: 'rage', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
     if(e.desperado && c.maxHp > 0){ const on = desperadoOn(c), line = Math.floor(0.25 * c.maxHp); out.push({key: 'desperado', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
     if(phaseActive() && !phaseFixed && turnNo > 0 && !rules.dark){ const ph = zeitPhase(), st = phaseStepInfo(turnNo);
       [['diurnal', 'day'], ['nocturnal', 'night']].forEach(([k, want])=>{ if(!(e[k] || e[k + 'Hp'] || e[k + 'Grant'])) return; const on = ph === want || ph === 'twilight';
@@ -27639,7 +27639,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b12123bc29", "es": "assets/lang/es.js?v=339cebb97e", "fr": "assets/lang/fr.js?v=c3869a35ac", "id": "assets/lang/id.js?v=ac2d193c8e", "it": "assets/lang/it.js?v=99de3d8304", "ja": "assets/lang/ja.js?v=b84ed506c6", "ko": "assets/lang/ko.js?v=7a826e4158", "pt": "assets/lang/pt.js?v=15d904cccd", "ta": "assets/lang/ta.js?v=ca741028fd", "tl": "assets/lang/tl.js?v=470b5189bf", "zh-Hans": "assets/lang/zh-Hans.js?v=f7594f6c11", "zh-Hant": "assets/lang/zh-Hant.js?v=1954f66ad9"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=71a5a4f0ce", "es": "assets/lang/es.js?v=3dce27afa5", "fr": "assets/lang/fr.js?v=11e0c925d4", "id": "assets/lang/id.js?v=16c9794e77", "it": "assets/lang/it.js?v=30c7cc6fd6", "ja": "assets/lang/ja.js?v=2df945323a", "ko": "assets/lang/ko.js?v=2df81e78a4", "pt": "assets/lang/pt.js?v=31a214d0f1", "ta": "assets/lang/ta.js?v=ba6b83e0df", "tl": "assets/lang/tl.js?v=0beefaec23", "zh-Hans": "assets/lang/zh-Hans.js?v=0f526b2a78", "zh-Hant": "assets/lang/zh-Hant.js?v=2d483930f8"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();

@@ -41,6 +41,7 @@ const prog = (w, pid, c, k)=> w.e.pipProgress(w.P, pid, c).find(x=> x.key === k)
 { const w = mk(); const c = spawn(w, 1, 'cp-swarm'); ok(w.e.pipProgress(w.P, 1, c).length === 0, 'Swarm (a per-ally bonus, no threshold) has no count row'); }
 { const w = mk(); w.P[1].deck = []; w.P[2].deck = []; const r = spawn(w, 1, 'cp-rage'), d = spawn(w, 1, 'cp-desp'); r.maxHp = 20; r.hp = 20; d.maxHp = 20; d.hp = 20;
   let a = prog(w, 1, r, 'rage'), b = prog(w, 1, d, 'desperado'); ok(a.left === 11 && !a.on && b.left === 15 && !b.on, 'Rage 20 Health (raging below 10): 11 to lose; Desperado: 15 to lose ' + JSON.stringify([a, b]));
+  r.boon = 'wildRage'; ok(prog(w, 1, r, 'rage').left === 6, 'Wild Rage: raging under 3/4, so 20 Health is 6 to lose (' + prog(w, 1, r, 'rage').left + ')'); delete r.boon;
   r.hp = 9; d.hp = 5; a = prog(w, 1, r, 'rage'); b = prog(w, 1, d, 'desperado'); ok(a.on && a.left === 0 && b.on && b.left === 0, 'Rage below half and Desperado at a quarter: on'); }
 { const e = E.makeSimEngine(defs, H.seededRng(7), {rules: {phase: 'cycle', phaseLen: 3}}), P = {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})}; P[1].deck = []; P[2].deck = []; const w = {e, P};
   const c = spawn(w, 1, 'cp-day'); const ev = []; const seen = []; for(let r = 1; r <= 7; r++){ e.roundStart(P, r, so, {}, ev); const x = prog(w, 1, c, 'diurnal'); seen.push(e.getPhase() + ':' + (x ? x.left : '-')); }
@@ -96,6 +97,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   ok(st.lsOn && st.lsOn.on && !st.lsOn.n, 'Last Stand lit once the bramble is at the line ' + JSON.stringify(st.lsOn));
   ok(st.hasEn5 && st.ringOnce, 'lit at 0 with the engine\'s own en5On: the chip inside the pip draws no second ring ' + st.hasEn5 + ' ' + st.ringOnce);
   ok(st.handPid === 2, 'a hand pip asks for the viewer\'s hand side (viewerHandPid)');
+  ok(st.icon, 'the Carnage pip carries the meat icon');
   ok(st.sig, 'the row signature carries the counts (cp1Sig)');
   ok(!errs.length, 'no page errors ' + JSON.stringify(errs.slice(0, 2)));
   await b.close(); srv.close();
