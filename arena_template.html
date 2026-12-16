@@ -10053,6 +10053,9 @@
   .board-row.reserve-row.coop-rows > .board-card:is(.has-guard, .is-leader){--rs:1;}
   .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering) > *, .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering)::before{scale:var(--rs); transform-origin:50% 0;}
   .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering) > .guard-plates{scale:var(--rs) var(--rs);}
+  /* 2026-12-17 (GUARDZ2 review): the crown and the night glow scale about the card's own top centre, so they land where base put them (0px off at 390 / 1366, light and dark) */
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering) > .leader-mark{transform-origin:calc(var(--match-card-w, 118px) / 2 + 9px) 9px;}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering) > .unit-light{transform-origin:0 calc(var(--match-card-h, 149px) / -2);}
   .board-row.reserve-row > .board-card.guard-down:is(.has-guard, .is-leader) > .guard-plates{scale:calc(.45 * var(--rs, 1)) var(--rs, 1);}
   #appWrap.in-match .board-row.reserve-row > .board-card:is(.has-guard, .is-leader) > .fly-shadow{translate:calc(var(--fs-x, 0px) * var(--rs, 1)) calc(var(--fs-y, 0px) * var(--rs, 1)); scale:calc(var(--fs-s, 1) * var(--rs, 1)); transform-origin:50% calc(2px - var(--match-card-h, 149px));}
   .board-row.reserve-row:not(.coop-rows){filter:saturate(.8) brightness(.92);}
