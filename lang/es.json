@@ -5731,5 +5731,11 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Derrotar a un líder de Conquista con nombre (Jefe/Jefe de incursión) da Mineral",
  "{finish} opens on Map {n}.": "{finish} se abre en el Mapa {n}.",
  "Block": "Bloquear",
- "Copy this": "Copia esto"
+ "Copy this": "Copia esto",
+ "Sign in to spend your {n} Leaves": "Inicia sesión para gastar tus {n} Hojas",
+ "Laurel shelf": "Estante de Laureles",
+ "Need {n} more": "Faltan {n}",
+ "Tap again to buy": "Toca otra vez para comprar",
+ "Bought {name}": "Compraste {name}",
+ "{n} Laurels in the Arena shelf": "{n} Laureles en el estante de la Arena"
 }

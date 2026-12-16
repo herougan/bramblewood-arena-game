@@ -5732,5 +5732,11 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Vaincre un chef de Conquête nommé (Boss/Boss de raid) rapporte du Minerai",
  "{finish} opens on Map {n}.": "{finish} s'ouvre à la Carte {n}.",
  "Block": "Bloquer",
- "Copy this": "Copiez ceci"
+ "Copy this": "Copiez ceci",
+ "Sign in to spend your {n} Leaves": "Connectez-vous pour dépenser vos {n} Feuilles",
+ "Laurel shelf": "Étagère des Lauriers",
+ "Need {n} more": "Encore {n}",
+ "Tap again to buy": "Touchez encore pour acheter",
+ "Bought {name}": "{name} acheté",
+ "{n} Laurels in the Arena shelf": "{n} Lauriers à l'étagère de l'Arène"
 }

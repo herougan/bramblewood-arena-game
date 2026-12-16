@@ -5732,5 +5732,11 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Ang pagtalo sa pinunong may pangalan ng Conquest (Boss/Raid Boss) ay nagbibigay ng Mineral",
  "{finish} opens on Map {n}.": "Magbubukas ang {finish} sa Mapa {n}.",
  "Block": "I-block",
- "Copy this": "Kopyahin ito"
+ "Copy this": "Kopyahin ito",
+ "Sign in to spend your {n} Leaves": "Mag-sign in para gastusin ang {n} Dahon mo",
+ "Laurel shelf": "Istante ng Laurel",
+ "Need {n} more": "Kulang ng {n}",
+ "Tap again to buy": "Pindutin ulit para bilhin",
+ "Bought {name}": "Nabili: {name}",
+ "{n} Laurels in the Arena shelf": "{n} Laurel sa istante ng Arena"
 }

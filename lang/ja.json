@@ -5732,5 +5732,11 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "名のある征服のリーダー（ボス／レイドボス）を倒すと鉱石が手に入る",
  "{finish} opens on Map {n}.": "{finish}はマップ{n}で解放。",
  "Block": "ブロック",
- "Copy this": "これをコピー"
+ "Copy this": "これをコピー",
+ "Sign in to spend your {n} Leaves": "サインインして {n} 枚の葉を使おう",
+ "Laurel shelf": "月桂樹の棚",
+ "Need {n} more": "あと {n}",
+ "Tap again to buy": "もう一度タップで購入",
+ "Bought {name}": "{name} を購入",
+ "{n} Laurels in the Arena shelf": "アリーナの棚で月桂樹 {n}"
 }

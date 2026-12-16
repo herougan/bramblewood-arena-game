@@ -31,7 +31,8 @@
   "faction": "Faction track",
   "milestone": "Card / tribe milestone",
   "level": "Level track",
-  "pack": "Cosmetic pack / skirmish drop"
+  "pack": "Cosmetic pack / skirmish drop",
+  "laurels": "Laurel shelf (earned in the Arena)"
  },
  "slots": [
   {
@@ -2754,6 +2755,57 @@
      "exists": "",
      "glyph": "🏷️",
      "legacy": "jungle-whisperer"
+    },
+    {
+     "id": "title:laurel-bearer",
+     "name": "Laurel Bearer",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "laurels",
+      "detail": "Laurels from Arena fights",
+      "price": 40
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES",
+     "glyph": "🏷️",
+     "legacy": "laurel-bearer"
+    },
+    {
+     "id": "title:briar-victor",
+     "name": "Briar Victor",
+     "rarity": "rare",
+     "source": {
+      "kind": "laurels",
+      "detail": "Laurels from Arena fights",
+      "price": 70
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES",
+     "glyph": "🏷️",
+     "legacy": "briar-victor"
+    },
+    {
+     "id": "title:glade-laureate",
+     "name": "Glade Laureate",
+     "rarity": "epic",
+     "source": {
+      "kind": "laurels",
+      "detail": "Laurels from Arena fights",
+      "price": 110
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "title chip",
+     "exists": "AVATAR_TITLES",
+     "glyph": "🏷️",
+     "legacy": "glade-laureate"
     }
    ]
   },
@@ -2976,6 +3028,78 @@
        "#3cdc9a",
        "#8e5bc9",
        "#2f80ed"
+      ]
+     }
+    },
+    {
+     "id": "name-effect:wreath-gold",
+     "name": "Wreath Gold",
+     "rarity": "uncommon",
+     "source": {
+      "kind": "laurels",
+      "detail": "Laurels from Arena fights",
+      "price": 60
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "moss green slides into gold",
+     "exists": "tfx-gradient",
+     "glyph": "Aa",
+     "legacy": "wreath-gold",
+     "fx": {
+      "kind": "gradient",
+      "colors": [
+       "#3c9a5f",
+       "#e3b23c"
+      ]
+     }
+    },
+    {
+     "id": "name-effect:victors-flicker",
+     "name": "Victor's Flicker",
+     "rarity": "rare",
+     "source": {
+      "kind": "laurels",
+      "detail": "Laurels from Arena fights",
+      "price": 100
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "a gold name that flickers like torchlight",
+     "exists": "tfx-flicker",
+     "glyph": "Aa",
+     "legacy": "victors-flicker",
+     "fx": {
+      "kind": "flicker",
+      "colors": [
+       "#ffd56e"
+      ]
+     }
+    },
+    {
+     "id": "name-effect:laurel-dance",
+     "name": "Laurel Dance",
+     "rarity": "epic",
+     "source": {
+      "kind": "laurels",
+      "detail": "Laurels from Arena fights",
+      "price": 150
+     },
+     "map": 0,
+     "mapName": "Bramblewood Outskirts",
+     "era": "0-20",
+     "look": "letters dance through green, mint and blue",
+     "exists": "tfx-dance",
+     "glyph": "Aa",
+     "legacy": "laurel-dance",
+     "fx": {
+      "kind": "dance",
+      "colors": [
+       "#43e97b",
+       "#38f9d7",
+       "#4facfe"
       ]
      }
     }

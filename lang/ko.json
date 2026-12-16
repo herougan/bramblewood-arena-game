@@ -5734,5 +5734,11 @@
  "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "이름 있는 정복 지도자(보스/레이드 보스)를 물리치면 광석을 얻음",
  "{finish} opens on Map {n}.": "{finish}은(는) 지도 {n}에서 열립니다.",
  "Block": "차단",
- "Copy this": "이것을 복사하세요"
+ "Copy this": "이것을 복사하세요",
+ "Sign in to spend your {n} Leaves": "로그인하고 잎 {n}장을 써 보세요",
+ "Laurel shelf": "월계관 선반",
+ "Need {n} more": "{n} 부족",
+ "Tap again to buy": "한 번 더 눌러 구매",
+ "Bought {name}": "{name} 구매 완료",
+ "{n} Laurels in the Arena shelf": "아레나 선반 월계관 {n}"
 }
