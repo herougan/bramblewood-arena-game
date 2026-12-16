@@ -5716,5 +5716,9 @@
  "Also on other cards": "其他卡牌也有",
  "+{n} cards": "+{n} 张",
  "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "阵营之外还有 {n} 张卡牌带有此技能；改为阵营专属会影响它们。",
- "Any card of Packs 1-5 and the Hamper ({n} cards).": "第 1-5 包与行囊中的任意卡牌（{n} 张）。"
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "第 1-5 包与行囊中的任意卡牌（{n} 张）。",
+ "+{n} 🃏": "+{n} 🃏",
+ "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "第 1-5 包的任意卡牌，加上旅途专属卡牌（{n} 张）。",
+ "Only in World 1 and the Wayfarers’ Hamper": "仅在 World 1 和旅人行囊中",
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1（地图 41），之前为旅人行囊"
 }

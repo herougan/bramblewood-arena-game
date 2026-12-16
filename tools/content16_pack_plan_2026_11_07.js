@@ -55,6 +55,7 @@ const PACK_META = {
   silver: {kind: 'shop', name: 'Tidemire Chest', packNo: 2, pool: 2, saleMap: 8, todayRule: 'Pack 2: first map list on Maps 7-13, plus pack-extras "2" (empty)'},
   gold: {kind: 'shop', name: 'Highcrest Case', packNo: 3, pool: 3, saleMap: 13, todayRule: 'Pack 3: first map list on Maps 14-20, plus pack-extras "3" (empty)'},
   mystery: {kind: 'shop', name: 'Mystery Booster', pool: 99, saleMap: 13, todayRule: 'cards with source {kind:"pack", tier:99}; sold only by the Wandering Trader'},
+  world1: {kind: 'shop', name: 'World 1', packNo: 6, pool: 97, saleMap: 41, todayRule: 'PACKFAC1 (2026-12-16): pool 97 = every card of Packs 1-5 plus the 8 Hamper cards (pool 98); 5 cards, 135 Maple Leaves, Pack 6 odds; sold and shown first once Map 41 is cleared'},
   pack4: {kind: 'unsold', name: 'Pack 4 (no shop pack yet)', pool: 4, todayRule: 'first map list on Maps 21-27; no shop pack sells pool 4, its cards come only from the card drop, the base reward track and raid claims (pool "basic"), from Map 21'},
   otters: {kind: 'faction', name: 'Rivergate Pack (Otter side of the faction pool)', pool: 11, side: '', todayRule: 'source {kind:"pack", tier:11} with side "" (Otter); faction pool hand-outs and the Rivergate faction pack'},
   hummingbirds: {kind: 'faction', name: 'Sunfeather Pack (Hummingbird side of the faction pool)', pool: 11, side: 'tribes', todayRule: 'source {kind:"pack", tier:11, side:"tribes"}; faction pool hand-outs and the Sunfeather faction pack'},
@@ -66,6 +67,7 @@ function packsToday(d){
   const out = [], s = G.cardSourceOf(d), t = G.basicPackTierOf(d);
   if(t >= 1 && t <= 3) out.push(SHOP[t]); else if(t === 4) out.push('pack4');
   if(s.kind === 'pack' && +s.tier === 99) out.push('mystery');
+  if(t >= 1 && t <= 5 || (s.kind === 'pack' && +s.tier === 98)) out.push('world1'); // PACKFAC1: World 1 is the union of Packs 1-5 and the Hamper's cards
   return out;
 }
 function factionSideToday(d){ const s = G.cardSourceOf(d); if(s.kind !== 'pack' || +s.tier !== 11) return null; return s.side === 'tribes' ? 'hummingbirds' : s.side === 'shared' ? 'shared' : 'otters'; }

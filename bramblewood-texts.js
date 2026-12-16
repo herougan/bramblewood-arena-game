@@ -4115,8 +4115,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ar1-show-met": "Show met ({n})",
   "ui.ar1-remove": "Remove request: {skill}",
   "ui.packs4a-cx-hamper": "Hamper cards",
-  "ui.packs4a-cx-hamper-tip": "Only in the Wayfarers’ Hamper",
-  "ui.packs4a-where-hamper": "The Wayfarers’ Hamper (from the Sutler’s Wagon)",
+  "ui.packs4a-cx-hamper-tip": "Only in World 1 and the Wayfarers’ Hamper",
+  "ui.packs4a-where-hamper": "World 1 (Map 41), or the Wayfarers’ Hamper before it",
   "ui.packs4a-shelf-from": "2 from each of Packs 1-5, then 1 of {n} Hamper cards.",
   "ui.packs4c-factions": "Factions",
   "ui.packs4c-series": "Series",
@@ -4451,13 +4451,12 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
   "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
-  "ui.packfac1-skills": "Skills on these cards",
   "ui.packfac1-only-n": "{n} faction-only",
   "ui.packfac1-leg-only": "Faction only",
   "ui.packfac1-leg-also": "Also on other cards",
-  "ui.packfac1-also": "+{n} cards",
+  "ui.packfac1-also": "+{n} 🃏",
   "ui.packfac1-also-tip": "{n} cards outside the factions also carry this skill; making it faction-only would touch them.",
-  "ui.packfac1-shelf-from": "Any card of Packs 1-5 and the Hamper ({n} cards)."
+  "ui.packfac1-shelf-from": "Any card of Packs 1-5, plus the road-only cards ({n} cards)."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

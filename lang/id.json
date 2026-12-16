@@ -5717,5 +5717,9 @@
  "Also on other cards": "Juga di kartu lain",
  "+{n} cards": "+{n} kartu",
  "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "{n} kartu di luar faksi juga punya skill ini; menjadikannya khusus faksi akan memengaruhinya.",
- "Any card of Packs 1-5 and the Hamper ({n} cards).": "Kartu apa pun dari Pack 1-5 dan Hamper ({n} kartu)."
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "Kartu apa pun dari Pack 1-5 dan Hamper ({n} kartu).",
+ "+{n} 🃏": "+{n} 🃏",
+ "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Kartu apa pun dari Pack 1-5, plus kartu jalanan ({n} kartu).",
+ "Only in World 1 and the Wayfarers’ Hamper": "Hanya di World 1 dan Keranjang Pengembara",
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Peta 41), atau Keranjang Pengembara sebelumnya"
 }

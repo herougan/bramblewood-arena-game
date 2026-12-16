@@ -34,7 +34,7 @@ function packLevelUpsHTML(levels, defs){
 }
 function ui17BuyAgainState(ba){
   if(!ba) return null;
-  const pack = shopPacksAll().find(p=> p.id === String(ba.packId).replace(/-adv$/, '')); if(!pack) return null;
+  const pack = shopPacksAll().find(p=> p.id === ba.packId); if(!pack) return null;
   let qty = Math.max(1, ba.qty|0 || 1);
   if(pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
   const cost = qty > 1 ? packSetCost(pack, qty) : {gold: pack.cost.gold||0, gems: pack.cost.gems||0};

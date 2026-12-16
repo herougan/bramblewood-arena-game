@@ -12637,7 +12637,7 @@ function openCardInspector(defId, opts){
 function rawCardDef(id){ return JSON.parse(JSON.stringify(liveCards[id] || CARD_DEFS_BASELINE[id] || null)); }
 // From → Pack: a pool picker that names the packs drawing from each pool (2026-10-08).
 function packPoolOptionsHTML(sel){
-  const packs = getShopPacks(), pools = [...new Set(packs.map(p=> p.pool||1).concat([11, sel]))].sort((a,b)=> a-b);
+  const packs = getShopPacks(), pools = [...new Set(packs.map(p=> p.pool||1).concat([11, sel]))].filter(n=> n !== WORLD1_POOL /* PACKFAC1: World 1's own pool is no card's source */).sort((a,b)=> a-b);
   const next = Math.max(...pools) + 1;
   return pools.map(n=>{ const names = n === 11 ? ['Factions pool: faction rewards, in no pack'] /* 2026-10-21 (package RP) */ : packs.filter(p=> (p.pool||1)===n).map(p=> p.name); return `<option value="${n}" ${n===sel?'selected':''}>Pool ${n}${names.length ? ': ' + escapeHtml(names.join(', ')) : ' (no pack uses it yet)'}</option>`; }).join('') + `<option value="${next}">Pool ${next} (new)</option>`;
 }
@@ -20733,7 +20733,7 @@ const DIALOGUES = {
   // 2026-12-06 (package PACKS4-A): the Sutler's Wagon sells the Wayfarers' Hamper
   unlock_hamper: {lines:[
     {who:'traveller', text:'A sutler’s wagon. It buys what the travellers could not carry on.'},
-    {who:'swiftpaw', text:'Hampers! A bit of every pack in each.', options:[{label:'Let’s look.', goto:'go', act:'tab:shop'}], silent:'go'},
+    {who:'swiftpaw', text:'A bit of every pack, all in one!', options:[{label:'Let’s look.', goto:'go', act:'tab:shop'}], silent:'go'},
     {label:'go', who:'traveller', text:'And one creature from the road, packed on top.'},
   ]},
   unlock_wanderer: {lines:[
@@ -37767,7 +37767,7 @@ function ui29OtherName(k){ return ({starter: TX('ui.ui29-list-starter'), base: T
 // the left column: {key, plan (the pack-plan key, and the picks' key), kind: shop | unsold | starter | base | faction, name, icon, pool}
 function ui29Lists(){
   const out = [], seen = new Set(); let packs = []; try{ packs = shopPacksAll(); }catch(e){}
-  packs.forEach(p=>{ if(!p || !p.id || seen.has(p.id)) return; seen.add(p.id); out.push({key: p.id, plan: p.baseId || p.id, kind: 'shop', name: p.name, icon: p.icon || '📦', pool: Array.isArray(p.pool) ? p.pool : +p.pool || 1, adv: !!p.advanced}); });
+  packs.forEach(p=>{ if(!p || !p.id || seen.has(p.id)) return; seen.add(p.id); out.push({key: p.id, plan: p.baseId || p.id, kind: 'shop', name: p.name, icon: p.icon || '📦', pool: +p.pool || 1, adv: !!p.advanced}); });
   if(!packs.some(p=> (+p.pool || 1) === 4)) out.push({key: 'pack4', plan: 'pack4', kind: 'unsold', name: TX('ui.ui29-pack4'), icon: '📦', pool: 4});
   UI29_OTHER.forEach(([k, ic])=> out.push({key: k, plan: k, kind: k === 'starter' || k === 'base' ? k : 'faction', name: ui29OtherName(k), icon: ic}));
   return out;
@@ -37869,7 +37869,7 @@ function packfac1SkillsHTML(l, live, defs){
     return `<li class="ui19-sk ${n ? 'is-carried' : 'is-new'}" data-ui19-skill="${escapeAttr(r.key)}" data-packfac1="${n ? 'carried' : 'only'}" ${eng35TileAttrs(r.key, p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: live.length}))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(p.label)}</b>${pill}</span></li>`; };
   const un = r=> outRows.get(r.key) ? 0 : 1;
   rows.sort((a, b)=> un(b) - un(a) || b.ids.length - a.ids.length || lab(a).localeCompare(lab(b))); const only = rows.filter(r=> !outRows.get(r.key)).length;
-  return `<section class="pk1-mc-sec rv2-panel ui29-sec ui19-mc-skills" data-ui29-sec="skills" data-packfac1-only="${only}"><h3>${escapeHtml(TX('ui.packfac1-skills'))} <small>${rows.length}</small> <small>${escapeHtml(TX('ui.packfac1-only-n', {n: only}))}</small></h3><p class="uiq2-legend"><span class="is-new">${escapeHtml(TX('ui.packfac1-leg-only'))}</span><span class="is-carried">${escapeHtml(TX('ui.packfac1-leg-also'))}</span></p><ul class="ui19-sk-list">${rows.map(tile).join('')}</ul></section>`;
+  return `<section class="pk1-mc-sec rv2-panel ui29-sec ui19-mc-skills" data-ui29-sec="skills" data-packfac1-only="${only}"><h3>${escapeHtml(TX('ui.ui19-mc-skills'))} <small>${rows.length}</small> <small>${escapeHtml(TX('ui.packfac1-only-n', {n: only}))}</small></h3><p class="uiq2-legend"><span class="is-new">${escapeHtml(TX('ui.packfac1-leg-only'))}</span><span class="is-carried">${escapeHtml(TX('ui.packfac1-leg-also'))}</span></p><ul class="ui19-sk-list">${rows.map(tile).join('')}</ul></section>`;
 }
 function ui29MainHTML(l){
   const defs = getCardDefs(), P = ui29Plan(), live = ui29ListCards(l, defs), pr = ui29Proposal(l, live), pk = pr.pk, starterBy = l.kind === 'starter' ? ui29StarterPicks() : null;
@@ -40034,7 +40034,7 @@ function packEditorCardHTML(p, i){
   // 2026-10-28 (package PACK1): a basic pack (pool 1-10) draws from the map lists + its extras: adding a card puts it in the pack's extras (this
   // table's `extras`, published with it), ✕ takes an extra out; a map-list card is taken out on its map's list. Pool 11 / 99 still edit the card's From.
   const basicPool = (p.pool||1) >= 1 && (p.pool||1) <= 10, extras = !basicPool ? [] : Array.isArray(p.extras) ? p.extras : packExtrasList(p.pool||1);
-  const addable = Object.keys(defs).filter(id=> !defs[id].token && !defs[id].test && !isEasterEgg(defs[id]) && packPoolOf(defs[id]) !== (p.pool||1)).sort((a,b)=> (defs[a].name||'').localeCompare(defs[b].name||''));
+  const addable = p.pool === WORLD1_POOL /* 2026-12-16 (PACKFAC1): World 1's pool is Packs 1-5 + the Hamper's cards; nothing is added to it here */ ? [] : Object.keys(defs).filter(id=> !defs[id].token && !defs[id].test && !isEasterEgg(defs[id]) && packPoolOf(defs[id]) !== (p.pool||1)).sort((a,b)=> (defs[a].name||'').localeCompare(defs[b].name||''));
   const sharing = packsUsingPool(p.pool||1).filter(x=> x.id !== p.id).map(x=> x.name);
   return `<fieldset class="pe-pack" data-packidx="${i}">
     <legend>${escapeHtml(p.icon||'📦')} ${escapeHtml(p.name)} <small>(${escapeHtml(p.id)})</small></legend>
@@ -40104,6 +40104,7 @@ function wireRollTableAdmin(){
     if(e.target.classList.contains('pe-add-sel')){
       const id = e.target.value; if(!id) return;
       const packs = packEditorRead(), p = packs[+e.target.closest('.pe-pack').dataset.packidx];
+      if(p.pool === WORLD1_POOL) return; // PACKFAC1
       if((p.pool||1) <= 10){ packEditorExtrasEdit(packs, p, id, true); rerender(); return; } // 2026-10-28 (package PACK1): a basic pack's extras
       setCardPackPool(id, p.pool||1).then(()=>{ packEditorDraft = packEditorRead(); rerender(); });
       return;
@@ -64639,14 +64640,14 @@ async function importDeckCodeFlow(btnEl){
 // a localStorage-persisted admin edit (see saveShopPacksOverride/renderRollTableAdmin) on top of
 // this default, falling back cleanly if no override exists or it fails to parse. This default
 // array itself is never mutated at runtime.
-const PACK_MATERIA_PCT = {world1:9, bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5, hamper:10}; // 2026-12-03 (PACKS3b): Packs 4-5 go on by +1.5; 2026-12-06 (PACKS4-A): the Hamper 10 // % of a Materia Unit per booster (forge economy v2)
+const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5, hamper:10, world1:9 /* 2026-12-16 (PACKFAC1): Pack 5's 7.5 + 1.5 */}; // 2026-12-03 (PACKS3b): Packs 4-5 go on by +1.5; 2026-12-06 (PACKS4-A): the Hamper 10 // % of a Materia Unit per booster (forge economy v2)
 // Pack numbers (2026-10-16, placement and rarity; user: "packs after Map 20 progressively contain fewer and fewer commons. Pack 1-3
 // contain 40-50% common. Pack 4-6 will contain 35-45%. Pack 7 onwards, 30-35%, 30% is the floor"). Packs count in the order they go
 // on sale along the road: Pack 1 the Hedgerow Pouch (Map 5), Pack 2 the Tidemire Chest (Map 8), Pack 3 the Highcrest Case (Map 13).
 // Those three are the Map 0–20 packs; Pack 4 on are the packs that open after Map 20, so "after Map 20, fewer commons" and the
 // per-pack bands say the same thing. The Mystery Booster has no number: it keeps its own rarity weights. A pack's commons are a
 // fixed share of every card it gives (packCommonShare); the other rarities split the rest by PACK_UPPER_SHARE.
-const PACK_NUMBER_OF = {bronze:1, silver:2, gold:3, rimefire:4, gloomroot:5, world1:6};
+const PACK_NUMBER_OF = {bronze:1, silver:2, gold:3, rimefire:4, gloomroot:5, world1:6 /* 2026-12-16 (PACKFAC1): Pack 6 odds */};
 const PACK_COMMON_SHARE = [null, 50, 46, 42, 40, 38, 36, 35, 34, 33, 32, 31, 30]; // % commons by pack number; 30 from Pack 12 on (the floor)
 function packNumberOf(p){ if(!p) return null; const n = p.packNo != null ? +p.packNo : PACK_NUMBER_OF[p.baseId || p.id]; return n > 0 ? n : null; }
 function packCommonShare(no){ if(!(no > 0)) return null; return no < PACK_COMMON_SHARE.length ? PACK_COMMON_SHARE[no] : 30; }
@@ -64658,6 +64659,7 @@ const PACK_UPPER_SHARE = {uncommon:60, rare:32, veryrare:5, superrare:2, epic:1,
 var PACK_DEFAULT_CARDS = 5;
 // PACKFAC1 (2026-12-16): the map World 1 opens on (its price, 135, is in its row); see docs/design/packfac1-log-2026-12-16.md
 const WORLD1_FROM_MAP = 41;
+const WORLD1_POOL = 97;
 const SHOP_PACKS_DEFAULT = [
   // cards (2026-10-03, D2): packs now hold real cards — Pack 1's 33-card pool (canonical/cards.json
   // source {kind:'pack', tier:1}). `cards` = how many come out; `newGuaranteed` = at least one you
@@ -64693,9 +64695,8 @@ const SHOP_PACKS_DEFAULT = [
   // (x1.25 a pack: 80, 100, 125, 155, 195); the Collector pack is 6x (advancedPackOf); the rest as the Highcrest Case.
   {id:'rimefire', packNo:4, name:'Rimefire Coffer', icon:'❄️', cost:{gold:155, gems:0}, cards:5, newGuaranteed:true, dust:0, metal:0, levelChance:0.8, unlockChance:0.20, pool:4, foilChance:0.02, foilGuaranteed:false},
   {id:'gloomroot', packNo:5, name:'Gloomroot Trunk', icon:'🍄', cost:{gold:195, gems:0}, cards:5, newGuaranteed:true, dust:0, metal:0, levelChance:0.8, unlockChance:0.20, pool:5, foilChance:0.02, foilGuaranteed:false},
-  // 2026-12-16 (package PACKFAC1, owner 09:16: "World 1 pack now contains all 5 packs from Map 0-20's 3 and Map 21-40's and abit more. This will be the main pack featured in the shop after Map 41"): World 1 draws from the union of
-  // Packs 1-5 (pool [1..5]) plus the 8 Hamper cards (98, "a bit more"); it is Pack 6 (Maps 41-50) for the odds (36% commons, PACK_COMMON_SHARE). Sold from Map 41 cleared, and featured (first on the shelf) from then on; the five packs and the Hamper stay on sale.
-  {id:'world1', packNo:6, name:'World 1', icon:'🌍', cost:{gold:135, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.8, unlockChance:0, pool:[1, 2, 3, 4, 5, 98], foilChance:0.02, foilGuaranteed:false},
+  // 2026-12-16 (package PACKFAC1; PACKFAC1-1): World 1 (pool 97 = Packs 1-5 + the Hamper's 8, Pack 6 odds) is sold and shown first once Map 41 is cleared; the Hamper then leaves the shelf and the merchant's deal is World 1.
+  {id:'world1', packNo:6, name:'World 1', icon:'🌍', cost:{gold:135, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.8, unlockChance:0, pool:97, foilChance:0.02, foilGuaranteed:false},
   // 2026-12-06 (package PACKS4-A, PACKS4-1 a): the Super Pack, sold by the Sutler's Wagon (Map 41). slots [pool, cards]: 2 from each of Packs 1-5 at that pack's own
   // odds, then 1 Hamper card (pool 98), 11 in all, for 240 (20% under the same cards bought small). Last in the table, so it is the wanderer's deal once on sale.
   {id:'hamper', name:'Wayfarers’ Hamper', icon:'🧺', cost:{gold:240, gems:0}, cards:11, slots:[[1, 2], [2, 2], [3, 2], [4, 2], [5, 2], [98, 1]], newGuaranteed:false, dust:0, metal:0, levelChance:0.8, unlockChance:0, pool:98, foilChance:0.02, foilGuaranteed:false},
@@ -64781,7 +64782,7 @@ function advancedPackOf(p){
   return Object.assign({}, p, {id: p.id + '-adv', baseId: p.id, advanced:true, name: TX('ui.rw5-collector-pack', {name: p.name}) /* 2026-10-23 (package RW5, owner 19:27 item 14: "The advanced packs will be called collector packs"); was 'Advanced ' + name */, cards: RES3_COLLECTOR_CARDS, mainCards: RES3_COLLECTOR_CARDS, mainFoilChance: foil,
     cost: {gold: cc.gold || 0, gems: cc.gems || 0}, newGuaranteed: p.newGuaranteed, comingSoon:false});
 }
-// 2026-12-16 (package PACKFAC1, owner 09:16: "Collector packs and normal packs should have no difference"): the Collector variant differed only in price (collectorCost, 3.75x to 12x) and 10x foil; the shop sells one kind of pack now, so none is offered (advancedPackOf stays for the foil tools and old ids; a saved '-adv' id reads as its pack)
+// 2026-12-16 (package PACKFAC1, owner 09:16: "Collector packs and normal packs should have no difference"): the Collector variant differed only in price (collectorCost, 3.75x to 12x) and 10x foil; the shop sells one kind of pack now, so none is offered (advancedPackOf stays for the foil tools and old ids)
 function advancedPacksOpen(){ return []; }
 function shopPacksAll(){ const base = getShopPacks(); return base.concat(advancedPacksOpen().map(advancedPackOf)); }
 function saveShopPacksOverride(packs){
@@ -64844,7 +64845,7 @@ function refreshShopAfford(){
 // when it gets large"). Three shelves: single packs (straight), sets of 10/25 tied with string (a crooked shelf) and crates
 // of 50/100 (a stepped shelf). Jars and loaves fill the gaps. Hovering an item shows its details; clicking puts it on the
 // counter below, where the buy button is.
-const PACK_TINT = {bronze:'#5f8f3e', silver:'#8a4b25', gold:'#b8862b', mystery:'#6b3fa0', hamper:'#9a6a2e' /* 2026-12-06 (PACKS4-A): wicker */, world1:'#2f6fa0'};
+const PACK_TINT = {bronze:'#5f8f3e', silver:'#8a4b25', gold:'#b8862b', mystery:'#6b3fa0', hamper:'#9a6a2e' /* 2026-12-06 (PACKS4-A): wicker */, world1:'#2f6fa0' /* 2026-12-16 (PACKFAC1): sea blue */};
 const SHELF_PROPS = ['🫙','🍯','🕯️','🥐','🧴','🍞','🧪','🪴','🥖','🫖','🧺','🍪'];
 let shopSelected = null; // 'packId:qty'
 let shopMode = 'normal'; // 2026-11-12 (package SHOP1, owner note 4): 'normal' | 'premium'; the tickets (Gold Leaf goods) sit in the Premium shop
@@ -64916,7 +64917,7 @@ function shelfPriceHTML(c){ return [c.gold ? `${mapleLeafIconHTML()}${c.gold}` :
 function shelfDetailHTML(p, qty){
   const st = shelfStatus(p), c = shelfPrice(p, qty), poolN = packCardPool(null, p.pool||1).length;
   const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance` /* RES3 (2026-10-26, G15): no bonus cards */ : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${'' /* 2026-10-23 (RW3, DV4): no new-card guarantee any more */}${p.metal ? ` · 🔩 ${p.metal} Metal` : ''}${p.kroon && currencyShown('kroon') /* 2026-10-23 (TU2) */ ? ` · 👑 ${p.kroon} Krooni` : ''}`;
-  const from = p.slots ? TX('ui.packs4a-shelf-from', {n: poolN}) /* 2026-12-06 (PACKS4-A): the Hamper */ : Array.isArray(p.pool) ? TX('ui.packfac1-shelf-from', {n: poolN}) /* 2026-12-16 (PACKFAC1): World 1 */ : (p.pool||1)===99 ? `Strange cards that come out of no other pack (${poolN}).` : `From Pack ${p.pool||1} (${poolN} cards).`;
+  const from = p.slots ? TX('ui.packs4a-shelf-from', {n: poolN}) /* 2026-12-06 (PACKS4-A): the Hamper */ : p.pool === WORLD1_POOL ? TX('ui.packfac1-shelf-from', {n: poolN}) /* 2026-12-16 (PACKFAC1): World 1 */ : (p.pool||1)===99 ? `Strange cards that come out of no other pack (${poolN}).` : `From Pack ${p.pool||1} (${poolN} cards).`;
   return `<b class="sd-name">${escapeHtml(p.name)}${qty > 1 ? ` ×${qty}` : ''}</b>
     <span class="sd-line">${what}</span><span class="sd-line">${from}${p.foilChance ? ` ${fmtDropPct(+p.foilChance)} foil per card.` : ''}</span>
     <span class="sd-price">${shelfPriceHTML(c)}${c.discount ? ` <small>(${Math.round(c.discount*1000)/10}% off)</small>` : ''}</span>${st ? `<span class="sd-why">${escapeHtml(st.why)}</span>` : ''}`;
@@ -66029,7 +66030,7 @@ const BASIC_PACK_POOLS = [1]; // 2026-10-13 (user: "the otters and hummingbirds 
 const BASIC_PACK_TIERS = [1, 2, 3, 4, 5]; // 2026-12-03 (PACKS3b): + Pack 5
 function packCardPool(defs, pool, exact, gated){
   defs = defs || getCardDefs();
-  if(Array.isArray(pool)) return [...new Set(pool.flatMap(n=> packCardPool(defs, n, exact, gated)))]; // 2026-12-16 (PACKFAC1): World 1 draws from the union of several pools
+  if(pool === 97) return [...new Set([1, 2, 3, 4, 5, 98].flatMap(n=> packCardPool(defs, n, exact, gated)))]; // 2026-12-16 (PACKFAC1): pool 97 (World 1) is Packs 1-5 plus the Hamper's cards; a number, so the editors keep reading it
   const ok = pool === 'basic' ? new Set(BASIC_PACK_TIERS) : (pool===1 && !exact) ? new Set(BASIC_PACK_POOLS) : null;
   const early = gated && !pitchingUnlocked() && !adminModeEnabled; // no Lumber-cost cards before pitching opens (2026-10-12; gated callers only since RW3)
   const reach = !gated || adminModeEnabled ? Infinity : (()=>{ try{ return trackMapReached(); }catch(e){ return 0; } })();
@@ -66957,7 +66958,7 @@ function buyPack(packId, btnEl, qty, opts){
 // opener and runs the normal purchase (buyPack), which opens the next one. A wandering merchant's deal and reward packs never offer it.
 function ui17BuyAgainState(ba){
   if(!ba) return null;
-  const pack = shopPacksAll().find(p=> p.id === String(ba.packId).replace(/-adv$/, '')); if(!pack) return null; // PACKFAC1: a saved Collector id reads as its pack
+  const pack = shopPacksAll().find(p=> p.id === ba.packId); if(!pack) return null;
   let qty = Math.max(1, ba.qty|0 || 1);
   if(pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
   const cost = qty > 1 ? packSetCost(pack, qty) : {gold: pack.cost.gold||0, gems: pack.cost.gems||0};
