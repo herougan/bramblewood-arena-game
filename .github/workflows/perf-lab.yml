@@ -12,7 +12,7 @@ on:
         description: 'phone,desktop'
         default: 'phone,desktop'
   push:
-    branches: [main]
+    branches: [main, perflab1] # 2026-12-16: perflab1 while the lab is new (a dispatch needs the file on main)
     paths-ignore: ['docs/**']
 permissions:
   contents: read

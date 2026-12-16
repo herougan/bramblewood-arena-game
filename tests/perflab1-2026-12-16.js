@@ -4,7 +4,7 @@ const {spawnSync} = require('child_process'), fs = require('fs'), path = require
 const ROOT = path.join(__dirname, '..'), out = path.join(os.tmpdir(), 'perflab1-test.json');
 let bad = 0; const ok = (c, m)=>{ if(!c){ bad++; console.log('FAIL', m); } };
 const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/perf-lab.yml'), 'utf8');
-ok(/workflow_dispatch/.test(wf) && /branches: \[main\]/.test(wf) && /GITHUB_STEP_SUMMARY/.test(wf) && /upload-artifact/.test(wf), 'workflow: dispatch, push to main, summary, artifact');
+ok(/workflow_dispatch/.test(wf) && /branches: \[main/.test(wf) && /GITHUB_STEP_SUMMARY/.test(wf) && /upload-artifact/.test(wf), 'workflow: dispatch, push to main, summary, artifact');
 const r = spawnSync('node', [path.join(ROOT, 'tools/perf/lab.js'), '--runs', '1', '--profiles', 'desktop', '--out', out], {encoding: 'utf8', timeout: 540000});
 ok(r.status === 0, 'lab exits 0: ' + (r.stderr || '').slice(-300));
 let j = null; try{ j = JSON.parse(fs.readFileSync(out, 'utf8')); }catch(e){ ok(false, 'JSON readable'); }
