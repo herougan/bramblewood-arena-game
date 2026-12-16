@@ -18132,9 +18132,11 @@ function saveMyLeader(){ if(deckDraftActive()) return markDeckDirty(); try{ if(m
 // Who may lead (2026-10-10, user: "Leaders must be Heroic and above" + the Wandering Traveller "is a Base card, but it has
 // an additional passive effect that lets it be a leader"): Heroic or higher (special rarities count as their normal
 // tier), or any card with the Leader passive. A saved leader that no longer qualifies stays in the deck but sits out.
+// BUGSWEEP1 (2026-12-16, BUG-3): a leader is a creature. Dragonscale Mail and Terraumbra (equipment) and Dragon Scale (materia) passed on
+// rarity alone; the picker offered them and the engine fielded the Mail as a 0/11 unit.
 function canLeadDef(d){
   if(!d || d.token || d.test || d.hero) return false;
-  if(['equipment', 'materia', 'spell'].includes(d.cardType)) return false; // BUGSWEEP1 (2026-12-16, BUG-3): a leader is a creature; Dragonscale Mail and Terraumbra (equipment) and Dragon Scale (materia) passed on rarity, and the engine fielded the Mail as a 0/11 unit
+  if(['equipment', 'materia', 'spell'].includes(d.cardType)) return false; // BUG-3
   if(d.effects && (d.effects.leader || d.effects.dictator)) return true;
   return RARITY_TIER_BANDS.indexOf(d.rarity || 'common') >= RARITY_TIER_BANDS.indexOf('heroic');
 }
