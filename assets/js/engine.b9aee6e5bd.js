@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=f1c34514c5", "es": "assets/lang/es.js?v=2304d807df", "fr": "assets/lang/fr.js?v=fad6c4a301", "id": "assets/lang/id.js?v=ecafb632ec", "it": "assets/lang/it.js?v=2136cc31df", "ja": "assets/lang/ja.js?v=4254a26f38", "ko": "assets/lang/ko.js?v=78a8766a33", "pt": "assets/lang/pt.js?v=e7f41a04e6", "ta": "assets/lang/ta.js?v=a168ac196f", "tl": "assets/lang/tl.js?v=6c7109a9db", "zh-Hans": "assets/lang/zh-Hans.js?v=b85e0d3e24", "zh-Hant": "assets/lang/zh-Hant.js?v=b92e342422"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=16fb35e13c", "es": "assets/lang/es.js?v=efb4226e2b", "fr": "assets/lang/fr.js?v=46b2be44b9", "id": "assets/lang/id.js?v=2072110639", "it": "assets/lang/it.js?v=53da8e6158", "ja": "assets/lang/ja.js?v=f33b522e68", "ko": "assets/lang/ko.js?v=37629e23db", "pt": "assets/lang/pt.js?v=27b582e9a8", "ta": "assets/lang/ta.js?v=ad9ed24016", "tl": "assets/lang/tl.js?v=614e0f0f44", "zh-Hans": "assets/lang/zh-Hans.js?v=9f2cf72778", "zh-Hant": "assets/lang/zh-Hant.js?v=4a8f81a84a"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32175,7 +32175,8 @@ const TEXT =  {
   "ui.packfac1-shelf-from": "Any card of Packs 1-5, plus the road-only cards ({n} cards).",
   "ui.bugsweep1-log-mend": "💚 The bramble mends {n}.",
   "ui.bugsweep1-log-rally": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
-  "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round."
+  "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round.",
+  "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

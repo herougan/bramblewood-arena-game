@@ -5711,6 +5711,7 @@
  "Maps 0-20 · The Bramblewood": "Cartes 0-20 · Le Bois-Ronce",
  "Maps 21-40 · Beyond the Wood": "Cartes 21-40 · Au-delà du Bois",
  "The match couldn't start: your opponent's deck breaks the rules.": "Le match n’a pas pu commencer : le deck de votre adversaire enfreint les règles.",
+ "Ideas, not on the premier sheet ({n})": "Idées, hors de la feuille des premières ({n})",
  "The bramble mends {n}.": "La ronce se répare de {n}.",
  "{name} rallies {n} unit{s}: +{atk} Attack.": "{name} rallie {n} unités : +{atk} Attaque.",
  "The Psychic Dampener shortens the Confuse by a round.": "L’Amortisseur psychique écourte la Confusion d’un tour.",

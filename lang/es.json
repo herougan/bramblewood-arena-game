@@ -5710,6 +5710,7 @@
  "Maps 0-20 · The Bramblewood": "Mapas 0-20 · El Bosque de Zarzas",
  "Maps 21-40 · Beyond the Wood": "Mapas 21-40 · Más allá del Bosque",
  "The match couldn't start: your opponent's deck breaks the rules.": "La partida no pudo empezar: el mazo de tu rival incumple las reglas.",
+ "Ideas, not on the premier sheet ({n})": "Ideas, fuera de la hoja de estrenos ({n})",
  "The bramble mends {n}.": "La zarza se repara {n}.",
  "{name} rallies {n} unit{s}: +{atk} Attack.": "{name} arenga a {n} unidades: +{atk} Ataque.",
  "The Psychic Dampener shortens the Confuse by a round.": "El Amortiguador psíquico acorta la Confusión una ronda.",
