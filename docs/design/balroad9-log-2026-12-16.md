@@ -12,3 +12,9 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
 
 ## Entries
 - start: HEAD 7856e3748, log created.
+- 09:58 step 1 done (0fe5416a9, pushed): docs/evaluation-protocol.md section 4 "The road procedure" (tune A 7300 / accept B 9100 / report C
+  11900, 400 games; pick fights from A + B, never C); measure rows carry `seed`; road_summary.js names it; road-measure.yml's push measure now
+  plays seed C (11900) so the live reading stays held out. Seeds K + 37g: 7300 / 9100 / 11900 share no game (differences not multiples of 37).
+- 09:58 base B = run 49693628223 (main 0024e0f17, 400 games, 9100; game files identical to this branch) -> docs/balance/skirmish-pass-balroad9-b0.jsonl:
+  main 114 / 128 / 0, side 11 / 13 / 1. Dispatched C base (run 49697076985, balroad9-c0) and A base (run 49697091625, balroad9-a0).
+  Work dir /home/claude/work/balroad9 (BALROAD7/8 GitHub trial scripts, scratch branch balroad9-try, 400 games, seed always passed).
