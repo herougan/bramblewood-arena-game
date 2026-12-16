@@ -1,7 +1,7 @@
 ## 2026-12-17 Package BALROAD12 - Maps 21-40: 95 weak cards made stronger; the Maps 22-37 test player fixed (SMART D1b)
 - **Players:** 95 cards met only from Map 21 on hit harder or last longer, about a sixth more on average (Kelpborn Otter 2/2 -> 3/7, Bar-headed Goose 1/5 -> 2/8, Alpine Marmot 2/7 -> 2/16, Whip Spider 3/6 -> 4/11); 30 of them also get a bigger number on a skill they already had. No new skills; the owner's cards unchanged.
 - **Scope:** the Maps 21-40 road fights, their PRO fights, the raids (they open after Map 21) and Maps 41+ where these cards also appear. Unchanged: Maps 0-20, the tutorial, Packs 1-3 and the Expedition (none of their cards moved).
-- **Measure:** the test player for Maps 22-37 held Map 41-44 faction cards it could not have yet; fixed and its decks rebuilt (BALROAD12-1). Maps 21-40 main fights in band: 35 -> 55 of 139 (seed 251111, before 11 cards were put back in review); Maps 0-20 129 / 131 / 0.
+- **Measure:** the test player for Maps 22-37 held Map 41-44 faction cards it could not have yet; fixed and its decks rebuilt (BALROAD12-1). Maps 21-40 main fights in band: 35 -> 48 of 139 on a fresh seed (291111), 53 still 20+ points off (most too easy); Maps 0-20 128 / 135 / 0, as before.
 - **Files:** `canonical/cards.json`, `docs/balance/balroad12/`, `arena_app.js` (Maps 22-37 test decks), `tools/rw5_faction_pacing_2026_10_23.js`, `tools/opt/ref5_prog.js`, `tests/golden/card-matrix.json.gz`, `docs/decisions.json` (BALROAD11-4, BALROAD12-1/2), log `docs/design/balroad12-log-2026-12-17.md`.
 
 ## 2026-12-17 Package AV1-CINE - the eleven cinematic sequences play in real fights, announced a turn ahead
