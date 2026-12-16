@@ -35437,7 +35437,7 @@ async function prefetchFightTicket(mode, nodeKey){
     const key = mode + '|' + (nodeKey||'');
     const t = fightTickets[key]; if(t && (t.pending || Date.now() - t.at < 30*60*1000)) return;
     fightTickets[key] = {pending:true, at:Date.now()};
-    await new Promise(r=> setTimeout(r, 80)); // 2026-12-16 (package PERFLAB1, B2): the first card-data hash of a session (about 130 ms of JS sha256) ran inside the node tap; now after the tap's paint
+    await new Promise(r=> armOnFrames(r)); // 2026-12-16 (package PERFLAB1, B2): the first card-data hash of a session (about 130 ms of JS sha256) ran inside the node tap; now after the tap's paint (two frames)
     const { data, error } = await sbClient.rpc('start_fight', {p_mode: mode, p_node: nodeKey || null, p_deck: publicDeck(myDeckCounts) || {}, p_cards_hash: currentCardDataHash()});
     const row = Array.isArray(data) ? data[0] : data;
     if(error || !row || row.seed == null){ delete fightTickets[key]; return; }
@@ -52075,11 +52075,10 @@ function showCoachTip(tip, anchorEl){
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
     // 2026-12-07 (package UXE): on a phone a passive tip that would sit over the board docks as a slim banner between the board and your hand (left of Pass), so it covers no unit and no landing slot; Got it stays a 40 px target
-    b.classList.remove('uxe-dock');
     if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
       const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
       if(br && hr && hr.height > 0 && ((y < br.bottom && y + bh > br.top) || y + bh > hr.top + 2 /* 2026-12-08 (UXH): a tip over your hand or Pass (the Wait tip) docks too */)){
-        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        const gr = document.getElementById('dropDiscard'), grr = gr && gr.getBoundingClientRect(); b.style.setProperty('--dock-w', Math.max(200, Math.min(pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8, grr && grr.width > 0 && grr.left > W/3 ? grr.left - 6 : W - 8) - 8)+'px'); /* 2026-12-16 (package PERFLAB1): the banner ends at the Graveyard too (it sat over it: a tap there hit Got it) */ b.classList.add('uxe-dock');
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
