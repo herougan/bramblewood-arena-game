@@ -812,6 +812,20 @@
    "updated": "2026-12-16T23:00:24",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "BALROAD11",
+   "kind": "balance",
+   "branch": "balroad11",
+   "worktree": "/home/claude/wt-bal11",
+   "agent": "",
+   "brief": "/home/claude/briefs/balroad11.md",
+   "log": "/home/claude/wt-bal11/docs/design/balroad11-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T23:04:46",
+   "updated": "2026-12-16T23:04:46",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
