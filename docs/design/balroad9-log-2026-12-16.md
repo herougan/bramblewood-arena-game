@@ -31,3 +31,8 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
   49702800311, balroad9-v1.jsonl): 32 kept (B gap 2+ closer), 14 dropped (1-2, 1-4, 14-2, 3-3, 6-7, 9-3, 10-2, 12-5, 17-8, 11-6, 2-5,
   6-A-3, 8-A-2, 20-2). Applied (balroad9-fixes-r1.jsonl, a dated note per fight with its A / B readings); decks read back = kept (32/32);
   rebuilt; canonical/unit-themes.json regenerated (fight counts per card). Report road on C (balroad9-c1) next; round 2 = two steps.
+- 11:55 round 1 report on C (run 49703393794, at 857e883ba, balroad9-c1): main 126 in band / 133 within 10 / 0 beyond 20 (baseline 114 /
+  130 / 0), side 12 / 12 / 1 (= baseline). Merged bases balroad9-a1 / -b1 (a0 / b0 with each kept fight's measured row; merge_base.py).
+  Pick rule from round 2: est = pooled A+B base + (A candidate - A base) (a swap replays the same seeds, so the A difference carries less noise
+  than A alone); B acceptance unchanged. Round 2 scan (A, 24 trials, 465 fight-trials): 35 fights (3 one step from their r1 deck, 32 one
+  step from their best r1 deck by est); skipped 6-3, 4-1, 11-4, 2-3, 6-4, 3-5 (no r1 move toward target) and 3-A-2 / 3-A-4 / 3-A-5.
