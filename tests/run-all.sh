@@ -682,3 +682,4 @@ run node tests/secrev3-2026-12-16.js   # 2026-12-16 (package SECREV3, security r
 run node tests/testdebt3-2026-12-16.js   # 2026-12-16 (package TESTDEBT3): the re-fit note writer on a copy of cards.json (same day, next day: no dated line lost) and the stat pins reading old and new stamps
 run node tests/perf2-2026-12-16.js   # 2026-12-16 (package PERF2, B2 B3): the pack answers before the roll, group prefetch, memos held while the opener is open, shorter tear
 run node tests/rogue6-2026-12-16.js   # 2026-12-16 (package ROGUE6, Expedition stage 5; playwright): the seven Traveller lines sum to <= 60 s, one tap each, Skip tips from any step, a returning player hears nothing again, the flag rides the progress blob, How it works replays, tips on the hand-off and End screen
+run node tests/guardz1-2026-12-16.js   # 2026-12-16 (package GUARDZ1; playwright): Guardian plates paint under the neighbouring cards and show in the gaps, 390 / 1366, light / dark
