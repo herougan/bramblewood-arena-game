@@ -36043,17 +36043,18 @@ function expeditionClaimPick(i){
   if(id) try{ unlockCardForPlayer(id, 'expedition'); }catch(e){}
   return id;
 }
-// Admin / dev hook until stage 4's screens (console: bwExpedition.play(lane)): a new run when none is open, the next stop in that lane (any
-// stop that is not a fight takes its first answer), and a waiting fight starts. state() reads the save.
+// Admin / dev hook until stage 4's screens (console: bwExpedition.play(lane)): a new run when none is open, then on to the next fight (each
+// step takes that lane where it can, a stop that is not a fight its plainest answer), and the fight starts. state() reads the save.
 const bwExpedition = {
   state: ()=> expeditionLoad(),
   play(lane, starter){
     if(!adminModeEnabled || typeof BramblewoodRogue === 'undefined') return false;
     const R = BramblewoodRogue, ctx = expeditionCtx();
     expeditionUpdate(s=>{ if(!s.run || s.run.over) s.run = R.newRun('dev' + Date.now(), starter || 'riverbank', Date.now());
-      const run = s.run; if(!run.pending){ const st = R.reachable(run).find(x=> x.lane === lane) || R.reachable(run)[0]; if(st) R.enter(ctx, run, st.lane, Date.now()); }
-      for(let k = 0; k < 8 && run.pending && run.pending.k !== 'fight' && !run.over; k++){ const p = run.pending, ids = Object.keys(run.army).sort();
-        if(!R.choose(ctx, run, p.k === 'camp' ? {pick: 'rest'} : p.k === 'shop' ? {leave: true} : p.k === 'event' ? {pick: 1} : {skip: true, card: ids[0]}, Date.now())) break; }
+      const run = s.run;
+      for(let k = 0; k < 40 && !run.over && !(run.pending && run.pending.k === 'fight'); k++){ const p = run.pending;
+        if(!p){ const st = R.reachable(run).find(x=> x.lane === lane) || R.reachable(run)[0]; if(!st || !R.enter(ctx, run, st.lane, Date.now())) break; continue; }
+        if(!R.choose(ctx, run, p.k === 'camp' ? {pick: 'rest'} : p.k === 'shop' ? {leave: true} : p.k === 'event' ? {pick: 1} : {skip: true}, Date.now())) break; }
       return true; });
     return startExpeditionFight();
   },
