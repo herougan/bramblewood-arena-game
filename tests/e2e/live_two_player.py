@@ -45,7 +45,7 @@ async def setup_page(browser, me, pages, other_key):
     await page.add_init_script(INIT)
     await page.add_init_script(path=os.path.join(HERE, 'mock-relay.js'))
     await page.goto(URL); await page.wait_for_timeout(1500)
-    await page.evaluate("""([me])=>{ sbClient = __mkRelayClient(me, [{id:'host1',display_name:'Hosty'},{id:'peer1',display_name:'Peery'}]); cloudUserId = me; cloudIsAnonymous = false; }""", [me])
+    await page.evaluate("""([me])=>{ sbClient = __mkRelayClient(me, [{id:'host1',display_name:'Hosty'},{id:'peer1',display_name:'Peery'}]); cloudUserId = me; cloudIsAnonymous = false; /* 2026-12-16 (MODESWEEP1): a fresh profile has no 20-card deck; the mode gates are open */ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); const D = {'ash-moth':1,'pit-glutton':1,'tide-spirit':1,'cinder-gecko':2,'ember-jackal':2,'magma-wraith':1,'firefly-swarm':1,'pumice-beetle':1,'puppeteer-imp':1,'ember-centipede':1,'ash-cloud-condor':1,'magma-salamander':1,'sulfur-vent-crab':1,'ashwing-ptarmigan':1,'blackmass-acolyte':1,'the-contradiction':1,'ossuary-lammergeier':1,'rimefire-salamander':1}; myDeckCounts = Object.assign({}, D); Object.entries(D).forEach(([id, k])=>{ for(let i = 0; i < k; i++) unlockCardForPlayer(id, 'test'); }); gdPlayerOpen = ()=> true; window.__toasts = []; { const st = showToast; showToast = (t, k)=>{ window.__toasts.push(String(t)); return st(t, k); }; } }""", [me])
     return page, errs, dialogs
 
 async def play_my_turn(page):
@@ -78,7 +78,7 @@ async def run_match(browser, abandon=False):
     if abandon:
         await play_my_turn(host); await host.wait_for_timeout(400)
         await peer.evaluate("endMatch()"); await host.wait_for_timeout(1200)
-        check(any('left the match' in d for d in hdlg), f'host was told the opponent left (dialogs: {hdlg})')
+        tz = await host.evaluate('window.__toasts'); check(any('left the match' in d for d in hdlg + tz), f'host was told the opponent left (dialogs: {hdlg}, toasts: {tz})') # 2026-12-16 (MODESWEEP1): a toast now, not alert()
         check(await host.evaluate("matchState===null"), 'host match cleared after the peer left')
     else:
         last_round = 0

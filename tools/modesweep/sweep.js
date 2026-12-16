@@ -107,6 +107,9 @@ async function humanPassWorks(pg, c, w, label){ // a human Pass must move the ro
   const r0 = await pg.evaluate(()=> matchState ? matchState.round : -1);
   for(let i = 0; i < 25; i++){ await dismiss(pg); const ready = await pg.evaluate(()=>{ const m = matchState; return !!m && !m.over && !m.resolving && !m.awaitingPass && !m.autoplay; }); if(ready) break; await pg.waitForTimeout(500); }
   const ready = await pg.evaluate(()=>{ const m = matchState; return !!m && !m.over; }); if(!ready) return;
+  // the owner's 12-15 case: pitch a card and play one, then Pass (a stuck round ignored it)
+  await pg.evaluate(async()=>{ const m = matchState, me = m && m.players[1]; if(!me || m.over) return; try{ if(me.hand.length && !me.discardUsedThisTurn) await discardCardByUid(me.hand[0].uid);
+    const h = me.hand.find(x=> m.engine.canPlay(me, x.defId, x.uid)); if(h && !me.playedThisTurn) await playCardByUid(h.uid, 'left'); }catch(e){} }).catch(()=>{}); await pg.waitForTimeout(600);
   const b = await pg.$('#skipZone'); if(!b){ add(c, w, 'dead', label + ': no Pass button'); return; }
   await b.click({timeout: 4000}).catch(()=>{}); let moved = false;
   for(let i = 0; i < 30; i++){ await pg.waitForTimeout(700); const st = await pg.evaluate(()=> matchState ? [matchState.round, matchState.over] : null); if(!st || st[1] || st[0] !== r0){ moved = true; break; } if(i === 12) await b.click({timeout: 2000}).catch(()=>{}); }
