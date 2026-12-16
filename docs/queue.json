@@ -417,9 +417,9 @@
    "log": "/home/claude/wt-mode/docs/design/modesweep1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T08:56:54",
-   "updated": "2026-12-16T12:39:47",
+   "updated": "2026-12-16T12:46:25",
    "last_log_line": "- Left (not fixed): friends-menu prompt() (needs 12-pack texts for Block); admin editors' confirm(); offline lazy group load error from the Test Lab.",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "SKALIGN1",
