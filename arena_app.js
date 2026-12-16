@@ -5870,7 +5870,7 @@ async function deleteCustomCard(id){
 async function restoreCard(id){
   const tomb = liveTombstones[id];
   const snapshot = tomb && tomb.deletedSnapshot;
-  if(!snapshot){ alert(TX('dialog.couldn-t-find-what-this-card')); return; }
+  if(!snapshot){ showToast(TX('dialog.couldn-t-find-what-this-card'), 'warn'); return; }
   if(!dbHandle){
     await cloudWriteCardOverride(id, {data:snapshot, deleted:false, deleted_snapshot:null});
     liveCards[id]=snapshot; delete liveDeletes[id]; delete liveTombstones[id];
@@ -16100,7 +16100,7 @@ function wireAuthForm(prefix, onSuccess){
     e.preventDefault();
     const {email, password} = vals();
     if(!email || !password){ showMsg('Enter your email and password.', true); return; }
-    if(!confirm(TX('dialog.logging-in-loads-that-account-s'))) return;
+    if(!(await bwAsk(TX('dialog.logging-in-loads-that-account-s')))) return;
     working(true);
     try{ await cloudSignIn(email, password); matchHistoryList = null; working(false); onSuccess('login'); }
     catch(err){ working(false); showMsg(authErrorText(err,'login'), true); }
@@ -20270,7 +20270,7 @@ function applyLiveStateSnapshot(snapshot){
 function handlePeerAbandoned(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.over) return;
-  alert(TX('dialog.your-opponent-left-the-match'));
+  showToast(TX('dialog.your-opponent-left-the-match'), 'warn'); // 2026-12-16 (MODESWEEP1): a toast; the browser's own dialog froze the page
   cleanupLiveMatch();
   matchState = null;
   renderPlay();
@@ -25735,7 +25735,7 @@ function renderAutobattleSubTab(body){
     </div>
     ${abDeckSummaryHTML(run)}</div>`;
   body.querySelectorAll('[data-swap]').forEach(b=> b.onclick = ()=>{ AutoB.swapSubLeader(run, b.dataset.swap); saveAbRun(run); rerender(); });
-  document.getElementById('abAbandonBtn').onclick = ()=>{ if(confirm(TX('dialog.abandon-this-run-you-keep-the'))){ AutoB.cashOut(run); run.overReason = 'cashed-out'; saveAbRun(run); rerender(); } };
+  document.getElementById('abAbandonBtn').onclick = async()=>{ if(await bwAsk(TX('dialog.abandon-this-run-you-keep-the'))){ AutoB.cashOut(run); run.overReason = 'cashed-out'; saveAbRun(run); rerender(); } };
   document.getElementById('abFightBtn').onclick = ()=> abFight(body, run);
   wireAbDeckMoves(body, run);
 }
@@ -25990,7 +25990,7 @@ function loadAsyncMatchState(){
 function clearAsyncMatchState(){ try{ localStorage.removeItem(ASYNC_MATCH_KEY); }catch(e){} }
 function resumeAsyncMatch(){
   const snap = loadAsyncMatchState();
-  if(!snap){ alert(TX('dialog.no-saved-async-arena-match-found')); renderPlay(); return; }
+  if(!snap){ showToast(TX('dialog.no-saved-async-arena-match-found'), 'warn'); renderPlay(); return; }
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode:'open'});
   const sideOf = id=> id===1?'A':'B';
   matchState = {engine, players:snap.players, sideOf, stats:snap.stats||{}, over:false, winner:0, selectedUid:snap.selectedUid||null,
@@ -40786,7 +40786,7 @@ function startRaidMatch(bossId){
   // and energy") — checked (and spent) BEFORE Energy, so a player who's short on Raid Points
   // never loses Energy for an attempt that was never going to start.
   if(!spendRaidPoint(RAID_POINTS_COST)){
-    alert(TX('dialog.not-enough-raid-points-for-an', {RAID_POINTS_COST, currentRaidPoints: currentRaidPoints()}));
+    showToast(TX('dialog.not-enough-raid-points-for-an', {RAID_POINTS_COST, currentRaidPoints: currentRaidPoints()}), 'warn');
     return;
   }
   // Energy gate (2026-09-22, "Energy is for doing skirmishes etc" -- the "etc" covers Online Raid
@@ -64510,6 +64510,9 @@ function renderDeckListTab(body){
 // In-game text dialog (2026-10-08, user: "the import deck code should be native UI, not Chrome
 // UI"): a parchment modal in the game's own style instead of window.prompt. Resolves to the text,
 // or null when cancelled. readonly mode shows a code to copy, with a Copy button.
+// 2026-12-16 (package MODESWEEP1): a sentence from the texts as an on-page Yes / Cancel (never the browser's confirm(): it blocks the timers, and a phone's Safari shows the page's address);
+// the first sentence is the title, the rest the body. Resolves true / false.
+function bwAsk(text, okLabel){ const t = String(text), i = t.search(/[?.!]\s/); return bwConfirm({title: i < 0 ? t : t.slice(0, i + 1), body: i < 0 ? '' : t.slice(i + 2), okLabel, centre: true}); }
 function bwChoice({title, body, choices}){
   return new Promise(resolve=>{
     const ov = document.createElement('div'); ov.className = 'modal-overlay bw-text-dialog';
@@ -67825,7 +67828,7 @@ function renderGuild(){
     if(renameBtn) renameBtn.addEventListener('click', openGuildRenameDialog);
     const leaveBtn = document.getElementById('guildLeaveBtn');
     if(leaveBtn) leaveBtn.addEventListener('click', async ()=>{
-      if(!confirm(TX('dialog.leave-you-can-rejoin-or-found', {name: myGuild.name}))) return;
+      if(!(await bwAsk(TX('dialog.leave-you-can-rejoin-or-found', {name: myGuild.name})))) return;
       leaveBtn.disabled = true;
       const res = await leaveGuild();
       // 2026-10-18 (R3-WP3): on failure the player is still in the guild: say so and keep the roster as it is
@@ -68642,16 +68645,16 @@ function renderProfile(){
   { const sb = document.getElementById('pfScoreBtn'); if(sb) sb.onclick = ()=>{ let open = true; try{ open = tabOpen('codex'); }catch(e){} if(!open) return; codexSubTab = 'browse'; switchTab('codex'); }; } // 2026-10-18 (package C)
   wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);
   const ppEdit = document.getElementById('ppEditDeckBtn'); if(ppEdit) ppEdit.addEventListener('click', ()=>{ deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
-  document.getElementById('logoutBtn').addEventListener('click', ()=>{
-    if(isSignedIn()){ if(!confirm(TX('dialog.log-out-your-progress-is-saved'))) return; signOutAndSwitch(); return; }
-    if(!confirm(TX('dialog.log-out-your-decks-currencies-and'))) return;
+  document.getElementById('logoutBtn').addEventListener('click', async()=>{
+    if(isSignedIn()){ if(!(await bwAsk(TX('dialog.log-out-your-progress-is-saved')))) return; signOutAndSwitch(); return; }
+    if(!(await bwAsk(TX('dialog.log-out-your-decks-currencies-and')))) return;
     clearMyProfile();
     matchHistoryList = null;
     showLoginScreen();
   });
   const signOutBtn = document.getElementById('cloudSignOutBtn');
   if(signOutBtn) signOutBtn.addEventListener('click', async ()=>{
-    if(!confirm(TX('dialog.sign-out-your-progress-is-saved'))) return;
+    if(!(await bwAsk(TX('dialog.sign-out-your-progress-is-saved')))) return;
     await signOutAndSwitch();
   });
   const statusLine = document.getElementById('cloudSyncStatusLine');
@@ -69230,7 +69233,7 @@ function renderMarketInto(body){
       const l = (Market.listings||[]).find(x=>x.id===t.dataset.mkBuy); if(!l) return;
       const d = Registry.card(l.card_id);
       if((myCurrencies[l.currency]||0) < l.price){ showToast((TX('toast.not-enough') + ' ')+((CURRENCY_META[l.currency]||{}).label||l.currency)+'.', 'error'); return; }
-      if(!confirm(TX('dialog.buy-for', {v1: d?d.name:'this card', price: l.price, v3: (CURRENCY_META[l.currency]||{}).label||''}))) return;
+      if(!(await bwAsk(TX('dialog.buy-for', {v1: d?d.name:'this card', price: l.price, v3: (CURRENCY_META[l.currency]||{}).label||''})))) return;
       t.disabled = true;
       try{
         // buy_listing_v2 takes the price on the server; the browser takes the same price here, so both balances agree.

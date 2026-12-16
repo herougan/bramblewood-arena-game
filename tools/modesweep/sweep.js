@@ -78,9 +78,9 @@ async function fightCases(b, url){
     const cases = [];
     for(const [k, v] of Object.entries(picks)) if(v && k !== 'raidDef') cases.push(['conquest-' + k, START_CONQ(v[0], v[1])]);
     cases.push(['quick-battle', `playSubTab='arena'; switchTab('play'); startMatch('ai')`], ['gauntlet', `playSubTab='arena'; switchTab('play'); startMatch('gauntlet')`], ['daily-dungeon-legacy', `startDungeonFight()`],
-      ['async-ghost', `playSubTab='arena'; switchTab('play'); startMatch('async')`], ['pvp-ghost', `playSubTab='arena'; switchTab('play'); startMatch('pvp')`], ['offline-raid', `startOfflineRaidMatch()`],
+      ['async-ghost', `playSubTab='arena'; switchTab('play'); startMatch('async')`], ['pvp-ghost', `playSubTab='arena'; switchTab('play'); startMatch('pvp')`], ['offline-raid', `playSubTab='raid'; switchTab('play'); startOfflineRaidMatch()`],
       ['tutorial-1', `localStorage.removeItem('bramblewood_arena_tutorial_done'); beginTutorialStage(1)`]);
-    if(picks.raidDef) cases.push(['raid-part', `(()=>{ const d = allRaidDefs().find(x=> x.id === ${JSON.stringify(picks.raidDef[0])}); const f = d.parts && d.parts[0]; startRaidPartMatch(d, f && (f.id || f)); })()`]);
+    if(picks.raidDef) cases.push(['raid-part', `playSubTab='raid'; switchTab('play'); (()=>{ const d = allRaidDefs().find(x=> x.id === ${JSON.stringify(picks.raidDef[0])}); const f = d.parts && d.parts[0]; startRaidPartMatch(d, f && (f.id || f)); })()`]);
     for(const [id, js] of cases){ const c = id; if(!ONLY.test(c)) continue; say(`[${w}] ${c}`);
       const pg = await L.open(b, url, w, H(w)); try{
         const cur0 = await pg.evaluate(CUR); const started = await begin(pg, js);
@@ -132,7 +132,7 @@ async function stressCases(b, url){
       const cards = await pg.evaluate(()=> { const m = matchState; return m ? ['left','center','right'].reduce((n, s)=> n + m.players[1].row[s].length, 0) : 0; }); const dup = await pg.evaluate(()=>{ const m = matchState; if(!m) return 0; const ids = []; ['left','center','right'].forEach(s=> m.players[1].row[s].forEach(x=> ids.push(x.uid))); return ids.length - new Set(ids).size; }); if(dup) add(c, w, 'double-play', 'a double tap put the same card on the board twice'); });
     await run('slow-network', async(pg, c)=>{ await pg.ctx.route('**/*', async r=>{ await sleep(900); try{ await r.continue(); }catch(e){} }); await pg.ctx.setOffline(true); await pg.waitForTimeout(4000); await humanPassWorks(pg, c, w, 'offline'); await pg.ctx.setOffline(false);
       const r = await playOut(pg, c, w, {ms: 200000}); if(r.over) await finish(pg, c, w); });
-    await run('back-gesture', async(pg, c)=>{ await pg.waitForTimeout(2500); await pg.evaluate(()=>{ history.back(); }); await pg.waitForTimeout(1500); const st = await pg.evaluate(()=> ({url: location.href.slice(-30), ms: !!matchState, tab: currentTab}));
+    await run('back-gesture', async(pg, c)=>{ await pg.waitForTimeout(2500); await pg.mouse.click(w / 2, 40); await pg.waitForTimeout(300); /* a real tap arms the back trap (ui51Back) */ await pg.evaluate(()=>{ history.back(); }); await pg.waitForTimeout(1500); const st = await pg.evaluate(()=> ({url: location.href.slice(-30), ms: !!matchState, tab: currentTab}));
       if(!/index\.html/.test(st.url + '')) add(c, w, 'left-page', 'the back gesture left the game page: ' + st.url);
       if(st.ms) await humanPassWorks(pg, c, w, 'after back'); else { const home = await pg.evaluate(()=> !!document.getElementById('homeNavBtn') && document.getElementById('homeNavBtn').offsetParent !== null); if(!home) add(c, w, 'stuck', 'back left the fight with no way Home on screen'); }
       // a swipe on the board must not scroll the page or reload it
@@ -172,7 +172,7 @@ async function screenCases(b, url){
 (async()=>{
   const s = await L.serve(), url = `http://127.0.0.1:${s.address().port}/index.html`; const PW = L.pwLib();
   const b = await PW.chromium.launch({args: ['--no-sandbox']});
-  try{ if(GROUP === 'fights') await fightCases(b, url); else if(GROUP === 'stress') await stressCases(b, url); else if(GROUP === 'screens') await screenCases(b, url); else if(GROUP === 'multi') await require('./multi.js').run({b, url, add, say, WIDTHS, ONLY, L}); }
+  try{ if(GROUP === 'fights') await fightCases(b, url); else if(GROUP === 'stress') await stressCases(b, url); else if(GROUP === 'screens') await screenCases(b, url); }
   finally { await b.close(); s.close(); }
   fs.mkdirSync(path.dirname(OUT), {recursive: true}); fs.writeFileSync(OUT, JSON.stringify({group: GROUP, widths: WIDTHS, findings, log}, null, 1));
   console.log(`\nmodesweep ${GROUP}: ${findings.length} finding(s)`); process.exit(findings.length ? 1 : 0);

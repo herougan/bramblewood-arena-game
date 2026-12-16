@@ -19,6 +19,7 @@ async function open(b, url, w, h, o){ o = o || {};
   const pg = await ctx.newPage(); pg.ctx = ctx; pg.errs = [];
   pg.on('pageerror', e=> pg.errs.push('pageerror: ' + String(e).slice(0, 200)));
   pg.on('console', m=>{ if(m.type() === 'error'){ const t = m.text(); if(!/Failed to load resource|net::ERR|favicon|supabase|ERR_NAME_NOT_RESOLVED/i.test(t)) pg.errs.push('console.error: ' + t.slice(0, 200)); } });
+  pg.on('dialog', d=>{ pg.errs.push('native-dialog: ' + d.type() + ' "' + d.message().slice(0, 80) + '"'); d.dismiss().catch(()=>{}); });
   for(const x of (o.init || [])) await pg.addInitScript(x);
   await pg.addInitScript(SKIP); await pg.goto(url); await pg.waitForTimeout(o.boot || 2500);
   await pg.evaluate(async({deck})=>{ try{ await cloudInitPromise; }catch(e){}
