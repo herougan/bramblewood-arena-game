@@ -173,6 +173,10 @@ function cmdSum(files, opts) {
   console.log('context    units games  yard/x1  step  W(x1) [95%]        twin gap  credit  Wt(x1)  budget credit  R (x the term) [95%]');
   Object.keys(groups).forEach(k => { const g = groups[k]; if (!g.length) return; const p = pool(g), ci = boot(g, s => pool(s).W, 1000, k), cr = boot(g, s => pool(s).R, 1000, k + 'R'); Object.assign(p, { Wci: ci, Rci: cr }); out.pooled[k] = p;
     console.log(`${k.padEnd(10)} ${String(p.units).padStart(5)} ${String(p.games).padStart(6)}  ${p.yard.toFixed(2).padStart(6)} ${p.step.toFixed(1).padStart(6)} ${String(p.W).padStart(6)} [${ci.join(', ')}]  ${p.gap.toFixed(1).padStart(7)} ${p.credit.toFixed(2).padStart(7)} ${String(p.Wt).padStart(7)} ${String(p.stepN).padStart(8)}  ${p.R} [${cr.join(', ')}]`); });
+  // the spread over cards: each card's step over its context's pooled yardstick (a card's own yardstick is too noisy on the road)
+  ['bench', 'road'].forEach(k => { const p = out.pooled[k]; if (!p) return; const ws = plan.cards.map(c => { const g = groups[k].filter(u => u.card.id === c.id); return g.length ? pool(g).step / p.yard : null; }).filter(v => v != null).sort((a, b) => a - b);
+    const q = f => r3(ws[Math.min(ws.length - 1, Math.floor(f * ws.length))]); p.spread = { n: ws.length, min: r3(ws[0]), q25: q(0.25), median: q(0.5), q75: q(0.75), max: r3(ws[ws.length - 1]) };
+    console.log(`${k} spread over cards (step / pooled yard, x1): min ${p.spread.min}  q25 ${p.spread.q25}  median ${p.spread.median}  q75 ${p.spread.q75}  max ${p.spread.max}`); });
   console.log('per card (W x1 points: bench | road; twin gap win points: bench | road)');
   plan.cards.forEach(c => { const b = groups.bench.filter(u => u.card.id === c.id), r = groups.road.filter(u => u.card.id === c.id), pb = b.length ? pool(b) : null, pr = r.length ? pool(r) : null;
     out.cards[c.id] = { cost: c.cost, twin: c.twin, bench: pb, road: pr };
