@@ -42,7 +42,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       out.lostNow = gls.filter(g=> g.isContextLost()).length; await new Promise(r=> setTimeout(r, 1500)); out.lostLater = gls.filter(g=> g.isContextLost()).length;
       // the battle layer is deferred, once, and mounts exactly once
       const bf = document.createElement('div'); bf.id = 'battlefieldEl'; bf.style.cssText = 'position:fixed;left:0;top:300px;width:300px;height:300px'; document.body.appendChild(bf);
-      const saveM = matchState, m = {mode: 'test', players: {}, engine: {}}; matchState = m; try{ battleWeather = null; try{ localStorage.setItem('bramblewood_shaders', 'on'); }catch(e){} out.shadersOn = shadersEnabled();
+      const saveM = matchState, m = {mode: 'test', players: {}, engine: {}}; matchState = m; try{ battleWeather = null; try{ localStorage.setItem(SHADER_KEY, 'on'); }catch(e){} out.shadersOn = shadersEnabled();
         mountBattleWeather(m); mountBattleWeather(m); out.sync = battleWeather === null && mountBattleWeather._wait === true;
         await new Promise(r=> setTimeout(r, 500)); out.after = !!battleWeather && mountBattleWeather._wait === false && bf.querySelectorAll('canvas.bw-shader-battle').length === 1; }catch(e){ out.err = String(e); }
       finally{ if(battleWeather){ battleWeather.destroy(); battleWeather = null; } matchState = saveM; bf.remove(); }
