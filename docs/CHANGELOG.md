@@ -1,3 +1,6 @@
+## 2026-12-16 Package PERF2 - taps and packs answer at once (SMART B2, B3)
+- **Players:** Open on a pack now shows the pressed pack and plays the coin at once; the roll and the opener build after the first paint. The opener's script loads while the Shop is open, the cards' art loads during the tear, and the tear takes 0.65 s (was 1.1 s; same beats and effects). Rewards and rolls unchanged.
+- **Tools:** `tools/perf/lab.js --steps a,b --cpuprof <step>|open-pack-first` prints a step's top self-time functions. Guard: `tests/perf2-2026-12-16.js`. Log: `docs/design/perf2-log-2026-12-16.md`.
 ## 2026-12-16 Package TESTFIX1216C - three new full-suite failures fixed (SMART A7)
 - **Tests only, no player-visible change:** game-texts (the unused `dialog.type-remove-to-unfriend-or-block` key and its 12 pack rows removed), fixpack1 check 5 (its sandbox stubs `bwAsk`, MODESWEEP1), eng39 (the probe reads the page's `assets/js` scripts and the compact `"kinds":{`).
 ## 2026-12-16 Package SAVEFAST1 - server calls: fewer round trips and bytes, no wait on a save (SMART B6)
