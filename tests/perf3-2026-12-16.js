@@ -14,6 +14,8 @@ const S = rd('bramblewood-shaders.js'), A = rd('arena_app.js');
   ok(/lateT = setTimeout\(drain, 250\)/.test(S), 'shaders: one free per tick'); }
 ok(/getContext\('2d', \{willReadFrequently:true\}\); g\.drawImage\(img, 0, 0, 8, 8\)/.test(A), 'app: fightPaletteFromArt reads back from a CPU canvas');
 ok(/key === '\{\}\|' && _baselineHash/.test(A), 'app: the card hash of an unmodified deck is the baseline hash');
+ok(/first && !mountBattleWeather\._wait/.test(A) && /mountBattleWeather\._wait = false/.test(A), 'app: the first battle layer is deferred');
+ok(/function destroyAll\(\)[^\n]*parkedGl/.test(S), 'shaders: destroyAll frees the parked pool');
 ok(/Package PERF3/.test(rd('docs/CHANGELOG.md')) && /tests\/perf3-2026-12-16\.js/.test(rd('tests/run-all.sh')), 'CHANGELOG, run-all.sh');
 function pw(){ try{ return require('playwright'); }catch(e){ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); } }
 const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
@@ -38,13 +40,22 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       // three at once, all destroyed: two stay parked, the third is freed later
       const c = S.mount(mk(), {preset: 'map', kind: 1}), d = S.mount(mk(), {preset: 'map', kind: 1}), gls = [b.gl, c.gl, d.gl]; [b, c, d].forEach(l=> l.destroy());
       out.lostNow = gls.filter(g=> g.isContextLost()).length; await new Promise(r=> setTimeout(r, 1500)); out.lostLater = gls.filter(g=> g.isContextLost()).length;
-      // the card hash
-      out.hash = currentCardDataHash(); out.js = BramblewoodIntegrity.cardDataHash(effectiveCardDefsForHash());
+      // the battle layer is deferred, once, and mounts exactly once
+      const bf = document.createElement('div'); bf.id = 'battlefieldEl'; bf.style.cssText = 'position:fixed;left:0;top:300px;width:300px;height:300px'; document.body.appendChild(bf);
+      const saveM = matchState, m = {mode: 'test', players: {}, engine: {}}; matchState = m; try{ battleWeather = null; try{ localStorage.setItem('bramblewood_shaders', 'on'); }catch(e){} out.shadersOn = shadersEnabled();
+        mountBattleWeather(m); mountBattleWeather(m); out.sync = battleWeather === null && mountBattleWeather._wait === true;
+        await new Promise(r=> setTimeout(r, 500)); out.after = !!battleWeather && mountBattleWeather._wait === false && bf.querySelectorAll('canvas.bw-shader-battle').length === 1; }catch(e){ out.err = String(e); }
+      finally{ if(battleWeather){ battleWeather.destroy(); battleWeather = null; } matchState = saveM; bf.remove(); }
+      // the card hash: the native baseline first (checkGameVersion), then no JS fallback in currentCardDataHash
+      try{ await checkGameVersion(true); }catch(e){} out.base = !!_baselineHash; _cardHashMemo = {key: null, hash: ''};
+      const t0 = performance.now(); out.hash = currentCardDataHash(); out.hashMs = performance.now() - t0; out.viaBaseline = out.hash === _baselineHash; out.js = BramblewoodIntegrity.cardDataHash(effectiveCardDefsForHash());
       return out; });
     ok(r.gone && r.notLost, `page: a destroyed layer leaves the DOM and the layer set, its context stays (${JSON.stringify(r)})`);
     ok(r.reuse, 'page: the next layer takes the parked canvas and context, with its style reset');
     ok(r.lostNow === 0 && r.lostLater === 1, `page: the overflow context is freed later (${r.lostNow} lost at once, ${r.lostLater} after 1.5 s)`);
-    ok(r.hash && r.hash === r.js, 'page: currentCardDataHash equals the JS hash of the same defs');
+    ok(r.sync, `page: the first battle layer is deferred (not mounted in the call, one wait) ${JSON.stringify({sync: r.sync, err: r.err, shadersOn: r.shadersOn})}`);
+    ok(r.after, 'page: the deferred layer mounts once and clears the wait');
+    ok(r.base && r.viaBaseline && r.hash === r.js, `page: the native baseline hash is set, currentCardDataHash returns it (not the JS path, ${Math.round(r.hashMs)} ms) and it equals the JS hash`);
   }finally{ await b.close(); srv.close(); }
   ok(errs.length === 0, 'no page errors ' + errs.join(' | ').slice(0, 200));
   console.log(fail ? `FAIL ${fail}/${n}` : `OK ${n} checks`); process.exit(fail ? 1 : 0);

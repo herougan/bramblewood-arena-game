@@ -371,6 +371,7 @@ function mount(host, opts){
   const scene = opts.preset === 'scene', isFoil = opts.preset === 'foil', poolKey = scene ? 's' : isFoil ? 'f' : 'm';
   // 2026-12-16 (package PERF3): a closed screen's canvas, context and compiled program are parked (see destroy) and the next layer of the same kind takes them: creating a
   // context took 250-680 ms and freeing one 800-1000 ms at 4x on the lab's software GL, inside the taps that open and close the world, the map and the fight.
+  // (a parked canvas comes back with its style cleared and its textures deleted; its size is reset by the loop's first frame)
   const parked = takeParked(poolKey), cv = parked ? parked.cv : document.createElement('canvas');
   cv.className = 'bw-shader ' + (opts.className || '');
   cv.setAttribute('aria-hidden', 'true'); if(parked) cv.removeAttribute('style');
@@ -515,7 +516,7 @@ function loop(now){
   if(layers.size) raf = requestAnimationFrame(loop);
 }
 
-function destroyAll(){ [...layers].forEach(destroy); }
+function destroyAll(){ [...layers].forEach(l=> destroy(l)); parkedGl.splice(0).forEach(e=>{ e.cv.onwebglcontextlost = null; freeContextLater(e.gl); }); } // 2026-12-16 (package PERF3): also frees the parked pool (shaders turned off)
 // Move a live layer into a freshly re-rendered host (keeps its GL context: moving a canvas element
 // doesn't reset it). Returns false if the layer is gone.
 function reattach(layer, host, prepend){

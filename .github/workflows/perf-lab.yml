@@ -40,9 +40,11 @@ jobs:
       - name: Install Playwright and Chromium
         run: bash tools/ci/setup_tests.sh
       - name: Lab
+        env:
+          LAB_EXTRA: ${{ github.event.inputs.extra }} # 2026-12-16 (PERF3): through the environment, not pasted into the shell line
         run: |
           mkdir -p out
-          node tools/perf/lab.js --runs "${{ github.event.inputs.runs || '5' }}" --profiles "${{ github.event.inputs.profiles || 'phone,desktop' }}" ${{ github.event.inputs.fx && format('--fx {0}', github.event.inputs.fx) || '' }} ${{ github.event.inputs.extra }} --out out/lab.json 2>&1 | tee out/lab.log
+          node tools/perf/lab.js --runs "${{ github.event.inputs.runs || '5' }}" --profiles "${{ github.event.inputs.profiles || 'phone,desktop' }}" ${{ github.event.inputs.fx && format('--fx {0}', github.event.inputs.fx) || '' }} $LAB_EXTRA --out out/lab.json 2>&1 | tee out/lab.log
       - name: Summary
         if: always()
         run: |
