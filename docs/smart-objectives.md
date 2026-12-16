@@ -34,8 +34,8 @@ Benchmarks (sources at the end):
 |---|---|---|---|---|---|---|
 | B0 | Lab measures exist | tools/perf: LCP, INP and CLS per screen at 390, 4× CPU and Fast-4G throttle, median of 5 runs | measure in CI | partial (LAG tools) | 12-18 | PERFLAB1 |
 | B1 | First load | LCP p75 (lab B0; field PERFTEL1) | ≤ 2.5 s (CWV good) | TBM | lab 12-20, field +7 days | PERFLAB1, LOADCUT2 |
-| B2 | Taps feel instant | INP p75 on: play, pass, pitch, tab switch, open map, open deck | ≤ 200 ms (CWV); handlers ≤ 50 ms (RAIL) | TBM | 12-20 | PERFLAB1 |
-| B3 | Packs open fast | tap Open → first card visible | ≤ 200 ms to first feedback; ≤ 1.0 s to all cards | TBM | 12-20 | PERFLAB1 |
+| B2 | Taps feel instant | INP p75 on: play, pass, pitch, tab switch, open map, open deck | ≤ 200 ms (CWV); handlers ≤ 50 ms (RAIL) | phone lab p75 (12-16, PERF2 run 49757186823): start-fight 5.6 s / 3.0 s handler, open-world 5.6 s, open-map 3.6 s, select-node 3.7 s, quit 1.5 s, pass 2.1 s; not met | 12-20 | PERFLAB1, PERF2 |
+| B3 | Packs open fast | tap Open → first card visible | ≤ 200 ms to first feedback; ≤ 1.0 s to all cards | phone lab p75 (PERF2, 3 runs): first feedback 3.0 s -> 1.35 s, first card 6.5 s -> 3.1 s, all cards 10.2 s -> 7.8 s; not met (software paint) | 12-20 | PERFLAB1, PERF2 |
 | B4 | Fights run smooth | frame time during attacks and effects on a mid phone profile | p95 ≤ 16.7 ms (60 fps); script ≤ 10 ms a frame (RAIL); long tasks ≤ 50 ms | partly measured (LAG3) | 12-22 | PERF |
 | B5 | No layout jumps | CLS per screen | ≤ 0.1 (CWV) | TBM | 12-20 | PERFLAB1 |
 | B6 | Server calls are quick and never block | Supabase edge logs: p95 origin time per path; the UI never waits on a save | p95 ≤ 500 ms; 0 blocking waits | p95 about 1.1 s on most paths (12-16 08:00-12:40 SGT: card_overrides 1.26 s, profiles 1.11 s, player_progress 1.08 s, raid_bosses 1.70 s) | 12-22 | SAVEFAST1 |
