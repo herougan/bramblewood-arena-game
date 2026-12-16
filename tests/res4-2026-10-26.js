@@ -84,8 +84,10 @@ function constSrc(name){ const a = src.indexOf('\nconst ' + name + ' = '); if(a 
 
 // ---------------- RES3-3 and RES3-4 ----------------
 { const m = vm.runInNewContext('(' + /const RES3_FORGE_TAB_MAP = (\{[^}]+\})/.exec(src)[1] + ')');
-  const maps = Object.values(m);
-  ok(Math.min(...maps) === 11 && Math.max(...maps) <= 40 && new Set(maps).size === maps.length, 'Forge tabs: spread over Maps 11-40, one tab a map (' + JSON.stringify(m) + ')');
+  // 2026-12-16 (TESTDEBT3): ECON3 FINISH11 (decision ECON2B-2: Foil and Hex open with the Forge) moved Refine to Map 11, beside Upgrade;
+  // every other tab still opens on a map of its own.
+  const maps = Object.entries(m).filter(([k])=> k !== 'refine').map(([, v])=> v);
+  ok(Math.min(...maps) === 11 && Math.max(...maps) <= 40 && new Set(maps).size === maps.length && m.refine === m.upgrade, 'Forge tabs: spread over Maps 11-40, one tab a map; Refine opens with Upgrade (ECON2B-2) (' + JSON.stringify(m) + ')');
   ok(m.upgrade === 11 && m.facility === 13 && m.enchant >= 30, 'Forge tabs: Upgrade with the Forge (11), Upgrades with the Iron Forge (13), Socket after Unique cards reach the road (30)');
   ok(texts.TEXT['ui.res4-gd-hollow'] === 'The Tidelock Vault' && /const GD_THEMED_NAME = \{hollow: 'ui\.res4-gd-hollow'\};/.test(src), 'the first group dungeon: The Tidelock Vault'); }
 
