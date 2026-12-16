@@ -52,7 +52,17 @@ function shapedTo(idOrCard) {
 function restatedTo(c) {
   const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-\d\d \()/).filter(s => /^2026-12-(0[4-9]|[12]\d) \(/.test(s));
   const last = lines.map(s => /(\d+)\/(\d+) -> (\d+)\/(\d+)/.exec(s.replace(/\(Level 10 [^)]*\)/g, ''))).filter(Boolean).pop();
-  return !!last && c.attack === +last[3] && c.health === +last[4];
+  return (!!last && c.attack === +last[3] && c.health === +last[4]) || pipelineRefitTo(c);
+}
+// 2026-12-16 (TESTDEBT3): the pipeline's price re-fits (tools/pipeline/refit.js, PRICE6's decision PRICE6-1; owner 12-06 11:43: re-pricing follows the measures)
+// were stamped "2026-10-31" by tools/skill2_apply_cards_2026_10_31.py whatever the day (fixed today). Such a line that stands after a November / December
+// line was written after it (notes only append): when it is the note's last "A/H -> A/H", the card's Level 1 stats may be the ones it names.
+function pipelineRefitTo(c) {
+  const note = (c && c.creatorNote) || '', re = /2026-10-31 (?:SPEED1 refit|PRICE6 re-fit \(decision PRICE6-1\)): (\d+)\/(\d+) -> (\d+)\/(\d+)/g;
+  let m, last = null; while ((m = re.exec(note))) last = m;
+  if (!last || !/2026-1[12]-\d\d/.test(note.slice(0, last.index))) return false;
+  if (/\d+\/\d+ -> \d+\/\d+/.test(note.slice(last.index + last[0].length).replace(/\(Level 10 [^)]*\)/g, ''))) return false;
+  return c.attack === +last[3] && c.health === +last[4];
 }
 // 2026-12-08 (TESTFIX39): BIOME2-B (12-05) made The Glimmer Depths, The Deep Dark, The Long Burrow and the Ice Floes side maps: their list is
 // map-pools.json maps[<parent>].submaps[<id>] (an id array), not maps[<id>]. A map's list, main or side (cards, then SPECIAL), or [] if none
