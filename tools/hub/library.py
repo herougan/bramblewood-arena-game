@@ -61,6 +61,14 @@ def git_dates(root):  # file -> last commit date (YYYY-MM-DD); one git call
             if ln.startswith('\x01'): cur = ln[1:].strip()
             elif ln.strip().startswith('docs/') and ln.strip()[5:] not in d: d[ln.strip()[5:]] = cur
     except Exception: pass
+    # 2026-12-16 (TESTFIX1216): a doc first added by a merge commit (a log written in a branch, kept by the merge resolution) has no
+    # line in `git log --name-only`, so its row said "?" and hub4 check 2 failed on CI; ask git for that file's own last commit
+    for f in list_docs(root):
+        if f not in d:
+            try:
+                w = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', 'docs/' + f], cwd=root, capture_output=True, text=True, timeout=30).stdout.strip()
+                if w: d[f] = w
+            except Exception: pass
     return d
 
 def title_summary(md, rel):

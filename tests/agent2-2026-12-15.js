@@ -93,7 +93,7 @@ try {
   // ---- 4. guard.py without Claude hooks ----
   const S = path.join(T, 'sbx'), REM = path.join(T, 'remote.git');
   git(T, 'init', '-q', '--bare', REM); git(T, 'clone', '-q', REM, S);
-  for (const f of ['tools/hooks/guard.py', 'tools/pipeline/locked.sh', 'tools/agent/disk.py', 'tools/agent/agentlib.py', 'tests/run.js', 'tests/lib/built-page.js']) copy(f, S);
+  for (const f of ['tools/hooks/guard.py', 'tools/pipeline/locked.sh', 'tools/agent/disk.py', 'tools/agent/agentlib.py', 'tests/run.js', 'tests/lib/built-page.js', 'tools/lib/gzfs.js']) copy(f, S); // 2026-12-16 (TESTFIX1216): run.js preloads tools/lib/gzfs.js since SHRINK2; the sandbox lacked it, so every test exited 1
   fs.mkdirSync(path.join(S, '.claude'));
   fs.writeFileSync(path.join(S, '.gitignore'), '.claude/\ntests/out/\n');
   git(S, 'add', '.'); git(S, 'commit', '-qm', 'a'); git(S, 'push', '-q', 'origin', 'HEAD:main');
