@@ -795,7 +795,7 @@
    "log": "/home/claude/wt-countpip/docs/design/countpip1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T22:53:23",
-   "updated": "2026-12-16T23:51:04",
+   "updated": "2026-12-16T23:54:48",
    "last_log_line": "- Still skipped: Swarm / Defiance (per-ally bonus), Full Moon (once per fight), crepuscular.",
    "review": "FIX_FIRST"
   },
@@ -837,9 +837,9 @@
    "log": "/home/claude/wt-prem2/docs/design/premier2-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T23:09:36",
-   "updated": "2026-12-16T23:09:36",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T00:08:12",
+   "last_log_line": "- Tests run: tests/hubdec1-2026-10-29.js 2848/2848 passed; tests/hubdec2-2026-12-14.js 61/61 passed (it rebuilt .hub/ and docs/decisions.md; decisions.md reverted, it is generated at release).",
+   "review": "SHIP"
   },
   {
    "id": "GUARDZ1",
@@ -863,9 +863,9 @@
    "agent": "a235881330e61561f",
    "brief": "/home/claude/briefs/phil1.md",
    "log": "docs/CHANGELOG.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T23:51:03",
-   "updated": "2026-12-16T23:51:03",
+   "updated": "2026-12-17T00:02:46",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
    "review": ""
   },
@@ -880,6 +880,20 @@
    "status": "running",
    "started": "2026-12-16T23:51:03",
    "updated": "2026-12-16T23:51:03",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DECKS2",
+   "kind": "balance",
+   "branch": "none",
+   "worktree": "/home/claude/decks1",
+   "agent": "ac125e918e0a49d43",
+   "brief": "/home/claude/briefs/decks2.md",
+   "log": "/home/claude/decks1/state/decks2-log.md",
+   "status": "running",
+   "started": "2026-12-17T00:02:46",
+   "updated": "2026-12-17T00:02:46",
    "last_log_line": "",
    "review": ""
   }
