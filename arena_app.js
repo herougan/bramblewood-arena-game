@@ -10837,21 +10837,29 @@ function eng28DarkPipOff(bopts){ try{ return !!(bopts && (bopts.live || bopts.ha
 // one here: its icon (SKILL_ICON, else ✦), its number past 1, and its short text as the tooltip. A skill they do mention keeps its own rule (a spent
 // Pounce, Remember or Undead, Tide off its map, the Shield's count ...), so nothing doubles. Opted out on purpose (ENG28_PIP_OPT_OUT):
 //   mulligan     it acts on the opening hand, before any card is on the board, so a pip would never mean anything
-//   leader       leaders wear their own ring
 //   archerStyle  a look, not a skill
 //   hatchling, fodder  the Baby's Stem part (UI18_NOT_SKILL), read on the card's Hatchling chip
 // Parameters of another skill (BramblewoodBudget.PARAMS: swarmN, *Grant, *Hp ...) and keys with no skill row are not skills.
-const ENG28_PIP_OPT_OUT = new Set(['mulligan', 'leader', 'archerStyle', 'hatchling', 'fodder']);
+// 2026-12-16 (TESTDEBT3): 'leader' left the list: SKNEW1 (12-12) made it the Natural Leader skill (Loyal / Usurper count it, the engine's leaderOnBoard), and
+// the board's crown (boardIsLeader) rings only the deck's own leader, so a Natural Leader showed nothing (tests/pips2 caught it)
+const ENG28_PIP_OPT_OUT = new Set(['mulligan', 'archerStyle', 'hatchling', 'fodder']);
 const eng28PipSeen = new Map(); let eng28PipSrc = null;
 function eng28PipHandled(k){ if(eng28PipSeen.has(k)) return eng28PipSeen.get(k);
-  if(eng28PipSrc == null){ try{ eng28PipSrc = String(abilityBadges) + String(triggerBadges) + JSON.stringify(CHIP_FALLBACK_SKILLS); }catch(e){ eng28PipSrc = ''; } }
+  // 2026-12-16 (TESTDEBT3): a status lookup (STATUS_KEYWORDS' k.k === 'blind', the Blind-now pip's tooltip) is not a skill's pip: it made Blinding (SKMAP2-CARDS's
+  // Cenote carriers) read as handled, so it showed none
+  if(eng28PipSrc == null){ try{ eng28PipSrc = (String(abilityBadges) + String(triggerBadges) + JSON.stringify(CHIP_FALLBACK_SKILLS)).replace(/\bk\.k === '[^']*'/g, ''); }catch(e){ eng28PipSrc = ''; } }
   const esc = k.replace(/[$]/g, '\\$'), r = new RegExp('\\be\\.' + esc + '\\b|[\'"]' + esc + '[\'"]').test(eng28PipSrc); eng28PipSeen.set(k, r); return r; }
 function eng28PipTip(k, v, e, num){ const p = skillDefOf(k); if(!p || !p.label) return ''; try{ return p.label + (num !== '' ? ' ' + num : '') + ': ' + skillText(p, v, e); }catch(_){ return p.label; } }
+// 2026-12-16 (TESTDEBT3): a live board card that boardIsLeader rings (looked up by its uid: bopts.live is a copy of a few fields); in the hand, the Codex and for
+// any other Natural Leader on the board, false, so those keep the pip
+function eng28DeckLeaderLive(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null) return false;
+  const c = (typeof liveEngineCardByUid === 'function' && liveEngineCardByUid(lv.uid)) || lv; return boardIsLeader(c); }catch(e){ return false; } }
 function eng28GenericPips(e, out, bopts, n1){
   try{ const params = (typeof BramblewoodBudget !== 'undefined' && BramblewoodBudget.PARAMS) || [];
     Object.keys(e || {}).forEach(k=>{ const v = e[k]; if(k === 'triggers' || !skillValOn(v) || ENG28_PIP_OPT_OUT.has(k) || params.includes(k) || UI18_NOT_SKILL.has(k)) return;
       const p = skillDefOf(k); if(!p || !p.label || p.retired || p.hidden || p.reserved) return;
       if(eng28PipHandled(k)) return;
+      if(k === 'leader' && eng28DeckLeaderLive(bopts)) return; // 2026-12-16 (TESTDEBT3): the deck's leader on the board wears leaderMarkHTML's crown: no second one
       // 2026-11-07 (owner 07:40: "Why does fleetfoot' have 2 quick symbols on it?"): the source scan above misses pips drawn through a shared path
       // (Quick's ab-quick), so a skill whose icon is already among this card's pips gets no second one
       if(out.some(h=> String(h).includes(`data-ik="${k}"`) || String(h).includes(`ab-${k}"`))) return;

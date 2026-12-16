@@ -52,7 +52,19 @@ function shapedTo(idOrCard) {
 function restatedTo(c) {
   const lines = ((c && c.creatorNote) || '').split(/(?=2026-12-\d\d \()/).filter(s => /^2026-12-(0[4-9]|[12]\d) \(/.test(s));
   const last = lines.map(s => /(\d+)\/(\d+) -> (\d+)\/(\d+)/.exec(s.replace(/\(Level 10 [^)]*\)/g, ''))).filter(Boolean).pop();
-  return !!last && c.attack === +last[3] && c.health === +last[4];
+  return (!!last && c.attack === +last[3] && c.health === +last[4]) || pipelineRefitTo(c);
+}
+// 2026-12-16 (TESTDEBT3): the pipeline's price re-fits (tools/pipeline/refit.js "SPEED1 refit", PRICE6's "PRICE6 re-fit (decision PRICE6-1)", the writer's
+// default "SKILL2 re-fit"; owner 12-06 11:43: re-pricing follows the measures) are written by tools/skill2_apply_cards_2026_10_31.py as "<date> <label>: A/H -> A/H".
+// Until 12-16 it stamped every line "2026-10-31" whatever the day; since then the day it runs. Such a line counts when it is the note's last "A/H -> A/H":
+// a new stamp as it stands, an old 10-31 stamp only after a November / December line (notes only append, so it was written later: PRICE6's 12-15 re-fits).
+function pipelineRefitTo(c) {
+  const note = (c && c.creatorNote) || '', re = /(20\d\d-\d\d-\d\d) (?:SPEED1 refit|SKILL2 re-fit|PRICE6 re-fit \(decision PRICE6-1\)): (\d+)\/(\d+) -> (\d+)\/(\d+)/g;
+  let m, last = null; while ((m = re.exec(note))) last = m;
+  if (!last) return false;
+  if (last[1] === '2026-10-31' && !/2026-1[12]-\d\d/.test(note.slice(0, last.index))) return false;
+  if (/\d+\/\d+ -> \d+\/\d+/.test(note.slice(last.index + last[0].length).replace(/\(Level 10 [^)]*\)/g, ''))) return false;
+  return c.attack === +last[4] && c.health === +last[5];
 }
 // 2026-12-08 (TESTFIX39): BIOME2-B (12-05) made The Glimmer Depths, The Deep Dark, The Long Burrow and the Ice Floes side maps: their list is
 // map-pools.json maps[<parent>].submaps[<id>] (an id array), not maps[<id>]. A map's list, main or side (cards, then SPECIAL), or [] if none
@@ -102,4 +114,4 @@ function skmap1Swapped(idOrCard, key) {
   return skmap1Lines(c).some(l => key in l.before && !(key in l.after)) && !(key in (c.effects || {}));
 }
 module.exports = { skmap1Lines, skmap1Swapped, redesigned, MADE_OBTAINABLE, CHANGED, LIST_ADDS, listAdded, withListMoves, card: id => BY_ID[id], skillsAt10, shapedTo, skillShapedTo, bandTierOf,
-  restatedTo, poolList, oldName, biomeMoved };
+  restatedTo, pipelineRefitTo, poolList, oldName, biomeMoved };

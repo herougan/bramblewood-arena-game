@@ -103,7 +103,9 @@ fresh('otters');
   ok(JSON.stringify(t1) === '["rivergate-recruit","rivergate-recruit"]', '3. the tutorial\'s first window: the Rivergate Recruit x2 (' + t1 + ')');
   ok(!S.faction2TrackAt(3).length && !S.faction2TrackAt(7).length && S.faction2TrackAt(1)[0].id === 'otter-shieldback', '3. Map 3 and Map 7 give no track card; Map 1 the early Uncommon (the skip)'); }
 fresh('otters'); env.tut = [true, true];
-{ const last = MAINS.length - 1, got = []; for(let m = 0; m <= last; m++){ clearMap(m); got.push(...S.faction2TrackGrant(m)); }
+// 2026-12-16 (TESTDEBT3): the main chain now ends in Reserved slots (r23-r28, Maps 57-62: reserved, no fights, "Not charted yet"); the last built map is
+// the last main map that is not one (Map 56), so the track's next card past it is Map 60's
+{ const last = MAINS.reduce((a, m, i)=> m.reserved ? a : i, 0), got = []; for(let m = 0; m <= last; m++){ clearMap(m); got.push(...S.faction2TrackGrant(m)); }
   const want = []; TR.otters.forEach(([s, id])=>{ if(typeof s === 'number' && s <= last) for(let k = 0; k < copiesOf(id); k++) want.push(id); });
   ok(JSON.stringify(got) === JSON.stringify(want), `3. Maps 0-${last} hand out the Otter list in order, Commons twice (${got.length} copies, want ${want.length})`);
   const nx = S.faction2TrackNext(); ok(nx && nx.id === TR.otters.find(([s])=> typeof s === 'number' && s > last)[1], '3. past the last built map the track view names the next card (Maps 51-60 are not built yet)');
