@@ -627,9 +627,9 @@
    "log": "/home/claude/wt-sec3/docs/design/secrev3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T16:49:27",
-   "updated": "2026-12-16T18:41:41",
+   "updated": "2026-12-16T18:45:45",
    "last_log_line": "Not run: testnet1 (a browser test; locked.sh waited 560 s on the ui lock).",
-   "review": "FIX_FIRST"
+   "review": "SHIP"
   },
   {
    "id": "ROGUE5",

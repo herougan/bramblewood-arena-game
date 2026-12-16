@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7f5e12a4ff", "es": "assets/lang/es.js?v=eee461365d", "fr": "assets/lang/fr.js?v=829ff7190e", "id": "assets/lang/id.js?v=5853d0c5c6", "it": "assets/lang/it.js?v=a1a468517b", "ja": "assets/lang/ja.js?v=3c86e3287b", "ko": "assets/lang/ko.js?v=8fa190bf44", "pt": "assets/lang/pt.js?v=d0ae86176f", "ta": "assets/lang/ta.js?v=33b9aa1ff7", "tl": "assets/lang/tl.js?v=e11ffa0227", "zh-Hans": "assets/lang/zh-Hans.js?v=bd7c777a14", "zh-Hant": "assets/lang/zh-Hant.js?v=754f0c1d7d"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=730f2e9142", "es": "assets/lang/es.js?v=ca31a67648", "fr": "assets/lang/fr.js?v=4b011e91ed", "id": "assets/lang/id.js?v=9da672a97e", "it": "assets/lang/it.js?v=58cafa7783", "ja": "assets/lang/ja.js?v=72a791d963", "ko": "assets/lang/ko.js?v=7512843e20", "pt": "assets/lang/pt.js?v=5ecaf2db24", "ta": "assets/lang/ta.js?v=fa9ae885f0", "tl": "assets/lang/tl.js?v=d39b31bf50", "zh-Hans": "assets/lang/zh-Hans.js?v=ae01901785", "zh-Hant": "assets/lang/zh-Hant.js?v=3348bb4523"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32187,7 +32187,9 @@ const TEXT =  {
   "ui.econ4-need": "Need {n} more",
   "ui.econ4-again": "Tap again to buy",
   "ui.econ4-bought": "Bought {name}",
-  "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf"
+  "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf",
+  "toast.secrev3-disputed": "Your opponent claimed a result before the match ended: no rating change.",
+  "ui.secrev3-expired": "Expired"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

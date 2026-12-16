@@ -5739,5 +5739,7 @@
  "Tap again to buy": "再點一次購買",
  "Bought {name}": "已購買 {name}",
  "{n} Laurels in the Arena shelf": "競技場貨架:{n} 桂冠",
- "{n} Laurels on the Arena shelf": "競技場貨架:{n} 桂冠"
+ "{n} Laurels on the Arena shelf": "競技場貨架:{n} 桂冠",
+ "Your opponent claimed a result before the match ended: no rating change.": "你的對手在對局結束前回報了結果：分數不變。",
+ "Expired": "已過期"
 }

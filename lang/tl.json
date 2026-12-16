@@ -5739,5 +5739,7 @@
  "Tap again to buy": "Pindutin ulit para bilhin",
  "Bought {name}": "Nabili: {name}",
  "{n} Laurels in the Arena shelf": "{n} Laurel sa istante ng Arena",
- "{n} Laurels on the Arena shelf": "{n} Laurel sa istante ng Arena"
+ "{n} Laurels on the Arena shelf": "{n} Laurel sa istante ng Arena",
+ "Your opponent claimed a result before the match ended: no rating change.": "Nag-ulat ng resulta ang kalaban mo bago natapos ang laban: walang pagbabago sa rating.",
+ "Expired": "Nag-expire"
 }

@@ -5741,5 +5741,7 @@
  "Tap again to buy": "வாங்க மீண்டும் தட்டவும்",
  "Bought {name}": "{name} வாங்கப்பட்டது",
  "{n} Laurels in the Arena shelf": "அரங்க அடுக்கில் {n} லாரல்",
- "{n} Laurels on the Arena shelf": "அரங்க அடுக்கில் {n} லாரல்"
+ "{n} Laurels on the Arena shelf": "அரங்க அடுக்கில் {n} லாரல்",
+ "Your opponent claimed a result before the match ended: no rating change.": "போட்டி முடியும் முன்பே எதிராளி முடிவை அறிவித்தார்: மதிப்பீட்டில் மாற்றமில்லை.",
+ "Expired": "காலாவதியானது"
 }

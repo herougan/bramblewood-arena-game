@@ -5738,5 +5738,7 @@
  "Tap again to buy": "Toca otra vez para comprar",
  "Bought {name}": "Compraste {name}",
  "{n} Laurels in the Arena shelf": "{n} Laureles en el estante de la Arena",
- "{n} Laurels on the Arena shelf": "{n} Laureles en el estante de la Arena"
+ "{n} Laurels on the Arena shelf": "{n} Laureles en el estante de la Arena",
+ "Your opponent claimed a result before the match ended: no rating change.": "Tu rival declaró un resultado antes de terminar la partida: sin cambio de puntuación.",
+ "Expired": "Caducado"
 }

@@ -5740,5 +5740,7 @@
  "Tap again to buy": "Ketuk lagi untuk membeli",
  "Bought {name}": "Membeli {name}",
  "{n} Laurels in the Arena shelf": "{n} Laurel di rak Arena",
- "{n} Laurels on the Arena shelf": "{n} Laurel di rak Arena"
+ "{n} Laurels on the Arena shelf": "{n} Laurel di rak Arena",
+ "Your opponent claimed a result before the match ended: no rating change.": "Lawanmu melaporkan hasil sebelum pertandingan selesai: rating tidak berubah.",
+ "Expired": "Kedaluwarsa"
 }
