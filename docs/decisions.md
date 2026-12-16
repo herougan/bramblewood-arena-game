@@ -10,6 +10,12 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - b) Back to FIX6's 2-turn save.
 - **Default:** a
 
+**PERFTEL1-1. Player-side speed data: apply the perf_events table ("apply it")** · Approve · Supabase · asked 2026-12-16
+- The hub's Live tab has no player-side speed numbers (page load, pack open, screen switch). supabase/proposed/perftel1-2026-12-16.sql adds one table the game's browsers insert timing rows into (no e-mail, IP or account id; 60 rows an hour per browser, 1,200 an hour overall); only admins read it. Once applied, the client beacon ships and the Live cards fill. Separate and yours: Vercel Web Analytics and Speed Insights are off on the project (an account setting).
+  - a) Apply it; the beacon ships next.
+  - b) Not yet.
+- **Default:** a
+
 **SECREV2-1. Security review: database limits and your account steps ("apply it")** · Approve · Supabase · asked 2026-12-16
 - supabase/proposed/secrev2-2026-12-16.sql: name length cap; limits on rows anyone can add (guest feedback, match logs, decks, refused saves, guilds); removes write grants the no-session role never needs; private live-match and invite channels (inert until a client update). Players see nothing. Your steps: turn on leaked-password protection (Auth > Passwords), MFA on both admin accounts, and say whether to enforce the CSP (report-only since October). Your e-mail was in the public repo: removed from the files, still in git history.
   - a) Apply it all; I do the account steps.
