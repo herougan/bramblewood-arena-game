@@ -14,7 +14,7 @@ const PAGE = [
     'bramblewood-ui-story.js', 'bramblewood-ui-world.js', 'tools/skill_costs.js']},
   {block: 'template', files: ['arena_template.html']},
   {block: 'lib', files: [], provides: ['gsap', 'Flip', 'supabase']},
-  {block: 'app', files: ['arena_app.js']},
+  {block: 'app', files: ['arena_app.js', 'bramblewood-rogue.js' /* TESTFIX1216B (2026-12-16): ROGUE3 appends the Expedition's run model to the app script */]},
 ];
 const GLOBAL_OBJ = new Set(['window', 'globalThis', 'self', 'root', 'global']);
 const SYNC_CB = /^(forEach|map|filter|some|every|find|findIndex|findLast|reduce|flatMap|sort)$/;

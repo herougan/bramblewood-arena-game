@@ -18788,7 +18788,7 @@ function deckAttachDeviceLeaderOnce(){
   if(changed){ try{ saveMyDecks(); }catch(e){} } // a new updatedAt: sent with the first push once signed in (the load pull sends pending decks)
   return changed;
 }
-function deckLeaderIdOf(d){ const ld = d && d.leaderId && getCardDefs()[d.leaderId]; return ld && !(!ld.cardType || ld.cardType === 'unit') ? DECK_DEFAULT_LEADER_ID : ((d && d.leaderId) || DECK_DEFAULT_LEADER_ID); } // BUGSWEEP1 (2026-12-16): a saved equipment leader resets
+function deckLeaderIdOf(d){ let ld = null; try{ ld = d && d.leaderId && getCardDefs()[d.leaderId]; }catch(e){} return ld && !(!ld.cardType || ld.cardType === 'unit') ? DECK_DEFAULT_LEADER_ID : ((d && d.leaderId) || DECK_DEFAULT_LEADER_ID); } // BUGSWEEP1 (2026-12-16): a saved equipment leader resets; TESTFIX1216B (2026-12-16): the defs read is guarded: at load (the deckGlobalsFromActive call below) getCardDefs throws (its signature reads lets declared later), which dropped the deck's leader on every page load; unknown defs keep the saved leader (matchLeaderId's canLeadDef still benches equipment)
 function deckGlobalsFromActive(){
   const d = getActiveDeck(); if(!d) return;
   myCharacterId = d.characterId || 'castle';

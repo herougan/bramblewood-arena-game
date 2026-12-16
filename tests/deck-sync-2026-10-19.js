@@ -71,6 +71,11 @@ const boot = between('let myDecks = loadMyDecks();', 'if(!mainDeckId || !myDecks
 ok(/deckSyncPrepareLocal\(myDecks\)/.test(boot), '0. the load path moves old deck ids (deckSyncPrepareLocal)');
 const leaderBlock = between('// DECK_LEADER_SY2:BEGIN', '// DECK_LEADER_SY2:END');
 ok(leaderBlock.length > 1000, '0. the DECK_LEADER_SY2 block is there');
+// TESTFIX1216B (2026-12-16): at page load (deckGlobalsFromActive, before matchDefsOverlay / testKitDefsOverlay / myHero are declared) getCardDefs
+// throws; BUGSWEEP1's equipment-leader reset then dropped the deck's leader on every load (the built page kept the device leader). A throwing
+// getCardDefs, as at load, keeps the saved leader.
+{ const lead = new Function('getCardDefs', 'DECK_DEFAULT_LEADER_ID', fnSrc('deckLeaderIdOf') + '\nreturn deckLeaderIdOf;')(()=>{ throw new ReferenceError("Cannot access 'matchDefsOverlay' before initialization"); }, 'wandering-traveller');
+  ok(lead({leaderId: 'thistle-baron'}) === 'thistle-baron' && lead({}) === 'wandering-traveller', '7. the deck\'s leader loads while the card defs cannot be read yet (page load)'); }
 // 2026-10-19 (package SY2): the real deck switch and the three legacy saves (the SY harness stubbed switchActiveDeck, which hid the bug)
 const appFns = ['genDeckId', 'loadMyDecks', 'saveMyDecks', 'loadActiveDeckId', 'saveActiveDeckId', 'setMainDeck', 'createNewDeck', 'renameDeck', 'deleteDeck',
   'cloudPushDecks', 'deckSyncFlush', 'deckSyncRetrySoon', 'deckSyncPull', 'deckSyncOnWake', 'setDeckSyncState',

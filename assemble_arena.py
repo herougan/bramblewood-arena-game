@@ -3,6 +3,14 @@ import json, os
 SCRATCH = os.path.dirname(os.path.abspath(__file__)) + "/"
 
 engine_src = open(SCRATCH + "bramblewood-engine.js", encoding="utf-8").read()
+# 2026-12-16 (TESTFIX1216B): the engine script passed its 3.4 MB ceiling (tests/perf1205d). The tables it carries go without their design notes
+# (skill-params _about, skill-delivery _about / notes, each cosmetic's look / era / exists: no page code reads them; tools and Node read the
+# canonical files whole) and without JSON spaces: about 31 kB.
+def _page_json(rel, drop):
+    def strip(o):
+        if isinstance(o, dict): return {k: strip(v) for k, v in o.items() if k not in drop}
+        return [strip(v) for v in o] if isinstance(o, list) else o
+    return json.dumps(strip(json.load(open(SCRATCH + rel, encoding="utf-8"))), ensure_ascii=False, separators=(",", ":"))
 # 2026-10-21 (package TX): the type taxonomy (BramblewoodTaxonomy, every type comparison asks it) goes ahead of the engine, so the page,
 # the app and the simulator worker (which gets engine_src as a string) all have it. Its data comes from python3 tools/type_taxonomy.py.
 engine_src = open(SCRATCH + "bramblewood-taxonomy.js", encoding="utf-8").read() + "\n" + engine_src
@@ -10,8 +18,8 @@ engine_src = open(SCRATCH + "bramblewood-taxonomy.js", encoding="utf-8").read() 
 # goes ahead of the engine too (the engine's SKILL_DELIVERY reads __SKILL_DELIVERY__; in Node it require()s the file).
 # 2026-11-07 (package ENG35): one skill per idea. canonical/skill-params.json (each family's parameters) and bramblewood-skillparams.js (expand /
 # fuse, global BramblewoodSkillParams) go ahead of the engine, so the page, the app and the worker read fused cards and old twin keys alike.
-engine_src = "var __SKILL_PARAMS__ = " + json.dumps(json.load(open(SCRATCH + "canonical/skill-params.json", encoding="utf-8")), ensure_ascii=False) + ";\n" + open(SCRATCH + "bramblewood-skillparams.js", encoding="utf-8").read() + "\n" + engine_src
-engine_src = "var __SKILL_DELIVERY__ = " + json.dumps(json.load(open(SCRATCH + "canonical/skill-delivery.json", encoding="utf-8")), ensure_ascii=False) + ";\n" + engine_src
+engine_src = "var __SKILL_PARAMS__ = " + _page_json("canonical/skill-params.json", ("_about", "_aboutKinds")) + ";\n" + open(SCRATCH + "bramblewood-skillparams.js", encoding="utf-8").read() + "\n" + engine_src
+engine_src = "var __SKILL_DELIVERY__ = " + _page_json("canonical/skill-delivery.json", ("_about", "notes")) + ";\n" + engine_src
 # 2026-11-08 (package ENG36): the stat budget and Forge curve (BramblewoodBudget) go ahead of the engine too, so a summon comes out at its
 # summoner's level (eng36SummonDefId reads forgeCurve) in the page, the app and the simulator worker (which gets engine_src only). The file is
 # not added to ghosts_src again (the page block is engine_src + ghosts_src).
@@ -33,7 +41,7 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-a11y.js", encoding="utf-8").rea
 # 2026-10-19 (package G, guild skills): the skill list, costs and the Rooted Walls bramble Health math (BramblewoodGuild), DOM-free.
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-guild.js", encoding="utf-8").read()
 # 2026-12-02 (package PERSONAL2): the cosmetics catalogue (canonical/cosmetics.json) and its DOM-free rules (BramblewoodCosmetics)
-ghosts_src += "\nvar __COSMETICS__ = " + json.dumps(json.load(open(SCRATCH + "canonical/cosmetics.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + ";\n" + open(SCRATCH + "bramblewood-cosmetics.js", encoding="utf-8").read()
+ghosts_src += "\nvar __COSMETICS__ = " + _page_json("canonical/cosmetics.json", ("_about", "look", "era", "exists")) + ";\n" + open(SCRATCH + "bramblewood-cosmetics.js", encoding="utf-8").read()
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-places.js", encoding="utf-8").read()  # 2026-11-13 (package UIFX1): BramblewoodPlaces, the places' entrances (switchTab's hook)
 # 2026-11-13 (package UIFX3): the story staging (window.StoryUI): dialogue as a scene (sides, nameplates, typing with a voice, moods,
 # vignette / letterbox / ambience) and the battlefield bubbles' pop. Defines functions only; arena_app.js's dialogue code calls it.
