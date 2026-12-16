@@ -305,8 +305,8 @@
    "log": "/home/claude/wt-rank/docs/design/rankdeck1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T07:48:46",
-   "updated": "2026-12-16T08:17:47",
-   "last_log_line": "- review runs: rankdeck1|secrev2|pvp2|i18n|game-texts 7/7 passed; smoke 3 passed 4 cached. DONE (review).",
+   "updated": "2026-12-16T08:24:07",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
