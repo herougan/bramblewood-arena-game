@@ -47,3 +47,4 @@ Brief: /home/claude/briefs/cpulumber1.md. Worktree /home/claude/wt-cpu, branch c
 - 07:52 GitHub tests.yml run 49674644692 on cd3b0f1bb: smoke 7 passed; 543 passed, 68 failed across 8 shards; failing list vs base 49611874859 (70): 0 new, 2 fewer (adminreq1, mobile-nav). The new test is not on the failing list.
 - Done: steps 1-4, tests, CHANGELOG, decision CPULUMBER1-1. Report sent.
 - 08:00 Review fixes: comments one line (engine aiLeaderToGather; removed-code note and 'no longer' dropped, engine + app); CHANGELOG cut to 4 bullets (192 words) + the ghost line (pvp1-29 Caldera Wyrm, the only PvP test deck with a 2+ Lumber leader); test + a real aiLosingBadly check (bramble 30/100, 1 short: no pitch; full Health: pitch + summon), 14/14, red on the old engine (11/14).
+- 08:20 Merged batch-1023e (CHANGELOG, run-all.sh, decisions.json: both sides kept), rebuilt. After the merge: cpulumber1 14/14, fix6, fix7, ai3, e5det: 5 passed, 0 failed; smoke 7 passed.
