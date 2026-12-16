@@ -1,3 +1,6 @@
+## 2026-12-17 Release check (morning batch 2) - size budget
+- **Budget:** the app budget rises by 27.4 kB for BALROAD12 (the lifted Maps 21-40 cards' numbers live in the app bundle). tools/audit/budget.json.
+
 ## 2026-12-17 Package STORY1-CUT - cut-out portraits for the speakers (tool and first 17)
 - **Players:** nothing yet; the talking screen (STORY1-STAGE) reads these next.
 - **Tool:** `tools/art/cutout.py` runs rembg with u2net and isnet-general-use, snaps to the 128 px grid, scores each pass (subject 12-75%, one body 90%+, height 55%+), keeps the better, bakes a 1 px outline, writes `art/portraits/<id>.png` + `-dim.png` and a contact sheet.
