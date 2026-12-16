@@ -737,11 +737,11 @@
    "agent": "a0f790f1d14e6f0b3",
    "brief": "/home/claude/briefs/balroad10.md",
    "log": "/home/claude/wt-bal10/docs/design/balroad10-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:41:35",
-   "updated": "2026-12-16T22:41:35",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T00:40:21",
+   "last_log_line": "left on origin for the coordinator. DONE.",
+   "review": "SHIP"
   },
   {
    "id": "A11Y2",
@@ -891,9 +891,9 @@
    "agent": "ac125e918e0a49d43",
    "brief": "/home/claude/briefs/decks2.md",
    "log": "/home/claude/decks1/state/decks2-log.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T00:02:46",
-   "updated": "2026-12-17T00:02:46",
+   "updated": "2026-12-17T00:26:29",
    "last_log_line": "",
    "review": ""
   }

@@ -132,7 +132,7 @@ map.nodes.forEach(n=>{
   else ok(!rw.length || (mainNow && rw.length === 1), `3. ${n.key}: no card reward (one unique a side map, on its boss; a main map's fight one) (${rw})`);
   ok((n.rewards && n.rewards.first && n.rewards.first.gold > 0 && n.rewards.first.dust > 0) || (mainNow && [n.kind || 'skirmish', G.baseKind(n.kind || 'skirmish')].some(k=> new RegExp('\\n  ' + k + ':\\s*\\{first:\\{gold:\\s*[1-9]\\d*,\\s*dust:\\s*[1-9]').test(src)) /* the kind, or its base (worldboss -> raidboss), as nodeRewardTier reads it */), `3. ${n.key}: first-clear Gold and Dust`);
   // 2026-11-16 (TESTFIX5): the road retunes set a dated Shield override on 18-A-5 (60) and 18-A-9 (82, LEAD 10-23); Health stays the bramble's own
-  const DATED_SHIELD = {'18-A-5': 60, '18-A-9': 82};
+  const DATED_SHIELD = {'18-A-5': 60, '18-A-9': 82, '18-A-2': 8, '18-A-4': 8}; // 2026-12-16 (BALROAD10): 20-2 / 20-4 Shield down from the rule (20) to 8, too hard on fresh seeds (dated on the fights)
   ok((!n.shieldOverride || DATED_SHIELD[n.key] === n.shieldOverride) && !n.hqHp, `3. ${n.key}: the bramble by rule (Shield = Map 18 x kind or its dated retune, its own Health)`);
 });
 const boss = map.nodes[8], oasis = chars.find(c=> c.id === 'last-oasis');
