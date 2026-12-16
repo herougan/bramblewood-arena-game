@@ -457,10 +457,10 @@
    "agent": "a7bcb99c33ad24401",
    "brief": "/home/claude/briefs/balroad9.md",
    "log": "/home/claude/wt-road9/docs/design/balroad9-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T09:53:43",
-   "updated": "2026-12-16T09:53:43",
-   "last_log_line": "",
+   "updated": "2026-12-16T12:45:21",
+   "last_log_line": "(diffed). card-matrix passed in the CI run. Scratch branch balroad9-try: the proxy refuses the ref delete (403), left for the coordinator.",
    "review": ""
   },
   {
