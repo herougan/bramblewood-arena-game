@@ -641,9 +641,9 @@
    "log": "/home/claude/wt-rogue5/docs/design/rogue5-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T17:58:35",
-   "updated": "2026-12-16T19:04:49",
-   "last_log_line": "- Not done (by brief): tutorial lines (stage 5), content (stage 6), Share seed has no entry box (stage 7), the Ledger shows counts and milestones only, no per-card list. Other match starters (dungeon,",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T19:25:25",
+   "last_log_line": "- Tests: rogue5 85 checks (new: removed offer card, another fight's end keeps the pause, guards present). Shots: camp and Home note at 390 and 1366 in docs/screens/rogue5.",
+   "review": "SHIP"
   },
   {
    "id": "PERF3",
@@ -653,11 +653,25 @@
    "agent": "a35d9037346cac181",
    "brief": "/home/claude/briefs/perf3.md",
    "log": "/home/claude/wt-perf3/docs/design/perf3-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T17:59:00",
-   "updated": "2026-12-16T17:59:00",
-   "last_log_line": "",
+   "updated": "2026-12-16T19:25:25",
+   "last_log_line": "5. Pair: see docs/perf/perf3-2026-12-16.md. Guard: tests/perf3-2026-12-16.js.",
    "review": ""
+  },
+  {
+   "id": "ENERGYSYNC1",
+   "kind": "backend",
+   "branch": "energysync1",
+   "worktree": "/home/claude/wt-esync",
+   "agent": "",
+   "brief": "none",
+   "log": "none",
+   "status": "queued",
+   "started": "",
+   "updated": "2026-12-16T19:25:25",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
