@@ -102,7 +102,7 @@ async function packStep(pg, mo, cdp, prof){
 async function printProf(cdp, name, prof){ const {profile} = await cdp.send('Profiler.stop'); const self = new Map(), dt = profile.timeDeltas; const byId = new Map(profile.nodes.map(n=> [n.id, n]));
   profile.samples.forEach((id, i)=>{ const n = byId.get(id), cf = n.callFrame, k = (cf.functionName || '(anon)') + ' ' + cf.url.split('/').pop() + ':' + (cf.lineNumber + 1); self.set(k, (self.get(k) || 0) + (dt[i] || 0) / 1000); });
   { const par = new Map(); profile.nodes.forEach(n=> (n.children || []).forEach(c=> par.set(c, n.id))); const by = new Map(); // callers of the forced-layout builtins (who pays for them)
-    profile.samples.forEach((id, i)=>{ const n = byId.get(id); if(!/^(getBoundingClientRect|focus|getClientRects|offsetWidth|getComputedStyle|scrollIntoView)$/.test(n.callFrame.functionName)) return; let q = par.get(id), p = byId.get(q); while(p && !p.callFrame.url) p = byId.get(par.get(p.id)); const k = n.callFrame.functionName + ' <- ' + (p ? p.callFrame.functionName + ' ' + p.callFrame.url.split('/').pop() + ':' + (p.callFrame.lineNumber + 1) : '?'); by.set(k, (by.get(k) || 0) + (dt[i] || 0) / 1000); });
+    profile.samples.forEach((id, i)=>{ const n = byId.get(id); if(!/^(getBoundingClientRect|focus|getClientRects|offsetWidth|getComputedStyle|scrollIntoView|getImageData|loseContext|getContext|sha256|stableStringify|digest)$/.test(n.callFrame.functionName)) return; let q = par.get(id), p = byId.get(q); while(p && !p.callFrame.url) p = byId.get(par.get(p.id)); const k = n.callFrame.functionName + ' <- ' + (p ? p.callFrame.functionName + ' ' + p.callFrame.url.split('/').pop() + ':' + (p.callFrame.lineNumber + 1) : '?'); by.set(k, (by.get(k) || 0) + (dt[i] || 0) / 1000); });
     console.log('FORCED-LAYOUT CALLERS'); [...by.entries()].sort((a, c)=> c[1] - a[1]).slice(0, 10).forEach(([k, v])=> console.log('  ' + v.toFixed(0).padStart(6) + '  ' + k)); }
   console.log('CPUPROF ' + name + ' (ms self, throttle ' + prof.cpu + 'x)'); [...self.entries()].sort((a, c)=> c[1] - a[1]).slice(0, 25).forEach(([k, v])=> console.log('  ' + v.toFixed(0).padStart(6) + '  ' + k)); }
 async function runOnce(b, url, prof){
@@ -134,14 +134,14 @@ async function runOnce(b, url, prof){
   for(const st of STEPS){
     if(ONLY && !ONLY.includes(st.name)) continue;
     try{
-      if(PROF === st.name || (PROF === 'open-pack-first' && st.name === 'open-pack')){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
+      if(PROF === st.name || PROF === 'all' || (PROF === 'open-pack-first' && st.name === 'open-pack')){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
       if(st.pre === 'home') await goHome(pg, mo);
       await pg.evaluate("window.__lab.take()");
       let r;
       if(st.special === 'pack'){ r = await packStep(pg, mo, cdp, prof); }
       else { await st.run(pg, mo); await pg.waitForTimeout(st.settle || 1800); r = reduceTake(await pg.evaluate("window.__lab.take()")); }
       out.steps[st.name] = r;
-      if(PROF === st.name) await printProf(cdp, st.name, prof);
+      if(PROF === st.name || PROF === 'all') await printProf(cdp, st.name, prof); // 2026-12-16 (PERF3): --cpuprof all = every step in the sequence, so costs that leak between steps show
     }catch(e){ out.steps[st.name] = {error: String(e).slice(0, 900)}; errs.push(st.name + ": " + String(e).slice(0, 900)); if(['open-play', 'open-world', 'open-map', 'select-node'].includes(st.name) === false && st.name === 'start-fight') break; }
   }
   await ctx.close(); return out;

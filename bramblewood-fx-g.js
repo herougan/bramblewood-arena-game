@@ -976,7 +976,7 @@ M.inkWash = function(host, o){ o = o || {}; const g = G(); if(!g) return Promise
     .to(sweep, {x:L.W, duration:.55, ease:'power2.out'}); }); };
 M.fireflyWord = function(host, o){ o = o || {}; const g = G(); if(!g) return Promise.resolve(); const L = stage(host || document.body, 'fxg-ffword', o.z || 70), word = String(o.text || 'Victory'), n = o.n || 40;
   // sample n points on the word's strokes from an offscreen canvas
-  const cw = 600, ch = 160, cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const cx = cv.getContext('2d');
+  const cw = 600, ch = 160, cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const cx = cv.getContext('2d', {willReadFrequently:true}); // 2026-12-16 (package PERF3): read back, so a CPU canvas
   cx.fillStyle = '#000'; cx.font = "700 120px Caveat, 'Baloo 2', cursive"; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(word, cw/2, ch/2 + 6);
   let pts = []; try{ const data = cx.getImageData(0, 0, cw, ch).data; for(let y = 0; y < ch; y += 4) for(let x = 0; x < cw; x += 4) if(data[(y*cw + x)*4 + 3] > 128) pts.push([x, y]); }catch(e){}
   if(!pts.length) for(let i = 0; i < n; i++) pts.push([cw*i/n, ch/2]);

@@ -4341,6 +4341,8 @@ let _cardHashMemo = {key: null, hash: ''};
 function currentCardDataHash(){
   if(!IntegrityM) return '';
   const key = JSON.stringify(liveCards) + '|' + Object.keys(liveDeletes).sort().join(',');
+  // 2026-12-16 (package PERF3): with no live overrides the text is the baseline's, hashed natively at the first idle slice (checkGameVersion); the JS sha256 below ran inside the tap that selects a node (prefetchFightTicket), 280 ms at 4x
+  if(_cardHashMemo.key !== key && key === '{}|' && _baselineHash){ _cardHashMemo = {key, hash: _baselineHash}; }
   if(_cardHashMemo.key !== key){ _cardHashMemo = {key, hash: IntegrityM.cardDataHash(effectiveCardDefsForHash())}; }
   return _cardHashMemo.hash;
 }
@@ -44274,7 +44276,7 @@ function fightPaletteFromCss(bf){
 function fightPaletteFromArt(url){
   return new Promise(res=>{
     const img = new Image(); img.decoding = 'async';
-    img.onload = ()=>{ try{ const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 8, 8);
+    img.onload = ()=>{ try{ const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(img, 0, 0, 8, 8); /* 2026-12-16 (package PERF3): read back, so a CPU canvas: the GPU read-back took 1.2 s at 4x in the fight start */
       const d = g.getImageData(0, 0, 8, 8).data, avg = (y0, y1)=>{ const s = [0, 0, 0]; let n = 0; for(let y = y0; y < y1; y++) for(let x = 0; x < 8; x++){ const i = (y*8 + x)*4; s[0] += d[i]; s[1] += d[i+1]; s[2] += d[i+2]; n++; } return s.map(v=> v/n).concat(1); };
       res([avg(0, 4), avg(4, 8)]); }catch(e){ res(null); } }; // a tainted canvas (file://) falls back to the CSS colours
     img.onerror = ()=> res(null); img.src = url; });
@@ -71269,12 +71271,18 @@ function mountBattleWeather(m){
   const feltMode = bf.classList.contains('has-floor-art') ? 2 : 1;
   if(battleWeather && battleWeather.kindId===kind && battleWeather.feltMode===feltMode && ShaderM.reattach(battleWeather, bf, true)) return;
   // 2026-12-03 (UIFIX3): rain starting or stopping between rounds fades (the old layer out, the new one in over 0.7 s) instead of cutting
-  const fade = !!battleWeather && battleWeather.kindId !== kind && (kind === 11 || battleWeather.kindId === 11) && fxAtLeast('med') && !reducedMotion();
+  const first = !battleWeather, fade = !!battleWeather && battleWeather.kindId !== kind && (kind === 11 || battleWeather.kindId === 11) && fxAtLeast('med') && !reducedMotion();
   if(battleWeather){ const old = battleWeather; battleWeather = null;
     if(fade && ShaderM.reattach(old, bf, true)){ old.cv.style.transition = 'opacity .7s'; old.cv.style.opacity = '0'; setTimeout(()=> old.destroy(), 720); } else old.destroy(); }
-  battleWeather = ShaderM.mount(bf, {preset:'map', kind, prepend:true, intensity:0.55, className:'bw-shader-battle', felt: bf.classList.contains('has-floor-art') ? 2 : 1, shadows:'.board-card .card-tile'});
-  if(battleWeather){ battleWeather.kindId = kind; battleWeather.feltMode = feltMode;
-    if(fade){ const cv = battleWeather.cv; cv.style.opacity = '0'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ cv.style.transition = 'opacity .7s'; cv.style.opacity = ''; })); } }
+  const go = (late)=>{
+    battleWeather = ShaderM.mount(bf, {preset:'map', kind, prepend:true, intensity:0.55, className:'bw-shader-battle', felt: bf.classList.contains('has-floor-art') ? 2 : 1, shadows:'.board-card .card-tile'});
+    if(battleWeather){ battleWeather.kindId = kind; battleWeather.feltMode = feltMode;
+      if(fade || late){ const cv = battleWeather.cv; cv.style.opacity = '0'; requestAnimationFrame(()=> requestAnimationFrame(()=>{ cv.style.transition = 'opacity ' + (fade ? .7 : .3) + 's'; cv.style.opacity = ''; })); } } };
+  // 2026-12-16 (package PERF3): a fight's layer (the board has none at its start: it is cleared when a fight is left) is made after the board's first paint (creating its GL context was 0.8 s at 4x inside the Fight tap) and fades in; a layer carried between rounds is as before
+  if(first && !mountBattleWeather._wait){ mountBattleWeather._wait = true;
+    requestAnimationFrame(()=> setTimeout(()=>{ mountBattleWeather._wait = false; if(!battleWeather && matchState === m && document.getElementById('battlefieldEl') === bf && shadersEnabled()) go(true); }, 0)); return; }
+  if(mountBattleWeather._wait) return;
+  go(false);
 }
 // Impact light (2026-10-05): a short point light on the battlefield felt where a hit lands,
 // coloured by damage type. Castle hits flash bigger, at the board's edge nearest that castle.

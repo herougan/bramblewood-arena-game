@@ -14,6 +14,12 @@
 - `tests/mobfix1-2026-12-15.js` check 1: stale pin. ROGUE4's review (01849bdbd) put the run's round-rng line between `resumeDerivedDefs(snap)` and the engine; the check now reads "derived cards first, the engine after, nothing between reads the card list" (red on a mutant with the order swapped).
 - `tests/tipfix1-2026-11-28.js` @390 / @1366 popups: flaky by the dealt card. When hand[0] was Mosswing (dealt as the derived copy `mosswing-laborer@p1`, which the Codex does not list), the Thorns / Snipe the test writes onto it read "? Not unlocked yet" (CODEXDISC1). The popup scene now meets Tide, Thorns and Snipe (coachSeen), as its first page does. Log: `docs/design/testfix1216d-log-2026-12-16.md`.
 
+## 2026-12-16 Package PERF3 - the slow taps (SMART B2, B4)
+- **Players:** nothing changes on screen; the taps that open the world, the map and the fight, and the ones that leave them, wait less.
+- **Shader contexts are parked, not freed:** a closed screen's WebGL canvas, context and compiled program wait (two per kind) and the next layer takes them; the overflow is freed 600 ms later, one per 250 ms. Creating a context took 250-680 ms and freeing one 800-1000 ms at 4x on the lab's software GL, inside the taps. `bramblewood-shaders.js`.
+- **The fight start's palette read-back** (`fightPaletteFromArt`) uses a CPU canvas (1.2 s at 4x on a GPU canvas); the firefly word's too.
+- **The fight ticket's card hash** is the native baseline hash when no card is overridden (the JS sha256 ran in the select-node tap, 280 ms at 4x).
+- Tests: `tests/perf3-2026-12-16.js`. Numbers: `docs/perf/perf3-2026-12-16.md`. Log: `docs/design/perf3-log-2026-12-16.md`.
 ## 2026-12-16 Package ENERGYSYNC1 - max Energy follows your account
 - **Player-visible:** the Energy steps bought in the Nest, Forge and Tavern now sync between devices. Before, they stayed on the device that bought them, so a phone showed max Energy 20 while the PC showed 35 (the owner, 19:01); the Dust and materials paid did sync. Two devices keep the higher step count.
 - `arena_app.js`: the three `STAMINA_PLACES` keys join `PROGRESS_KEYS` with a keep-the-larger merge. Live check (read-only): 0 of 5 account saves held them. Test: `tests/energysync1-2026-12-16.js`. Also `tests/ui12-save-guard-2026-10-31.js` declares SECREV3's `cloudShardsHoldUntil` in its sandbox (the test threw on batch-1023e since SECREV3; the app itself declares it).
