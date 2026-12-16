@@ -27610,7 +27610,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5f3fb05e84", "es": "assets/lang/es.js?v=6087c78667", "fr": "assets/lang/fr.js?v=f9705e0c5e", "id": "assets/lang/id.js?v=b36154c805", "it": "assets/lang/it.js?v=ee2bbf3f9f", "ja": "assets/lang/ja.js?v=59c3cdbcc6", "ko": "assets/lang/ko.js?v=001817cca8", "pt": "assets/lang/pt.js?v=ee506924af", "ta": "assets/lang/ta.js?v=f353688689", "tl": "assets/lang/tl.js?v=5e679c0e1a", "zh-Hans": "assets/lang/zh-Hans.js?v=2110bd2719", "zh-Hant": "assets/lang/zh-Hant.js?v=d12437be33"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=38b4b58b5c", "es": "assets/lang/es.js?v=9d10583515", "fr": "assets/lang/fr.js?v=fcbcf7d353", "id": "assets/lang/id.js?v=3dac6b5f72", "it": "assets/lang/it.js?v=1cafd20d49", "ja": "assets/lang/ja.js?v=5cde603759", "ko": "assets/lang/ko.js?v=824a687de1", "pt": "assets/lang/pt.js?v=e4186b34b2", "ta": "assets/lang/ta.js?v=9eb652c2a4", "tl": "assets/lang/tl.js?v=f30abdc127", "zh-Hans": "assets/lang/zh-Hans.js?v=5f7d4a82d3", "zh-Hant": "assets/lang/zh-Hant.js?v=0772c81bb5"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32165,7 +32165,14 @@ const TEXT =  {
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
-  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules."
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
+  "ui.packfac1-skills": "Skills on these cards",
+  "ui.packfac1-only-n": "{n} faction-only",
+  "ui.packfac1-leg-only": "Faction only",
+  "ui.packfac1-leg-also": "Also on other cards",
+  "ui.packfac1-also": "+{n} cards",
+  "ui.packfac1-also-tip": "{n} cards outside the factions also carry this skill; making it faction-only would touch them.",
+  "ui.packfac1-shelf-from": "Any card of Packs 1-5 and the Hamper ({n} cards)."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
