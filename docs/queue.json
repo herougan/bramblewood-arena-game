@@ -571,9 +571,9 @@
    "log": "/home/claude/wt-rogue4/docs/design/rogue4-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T15:12:09",
-   "updated": "2026-12-16T16:48:30",
-   "last_log_line": "- reachable() still reads makeMap(); the map shape did not change here.",
-   "review": ""
+   "updated": "2026-12-16T17:44:29",
+   "last_log_line": "save while the round still plays; after the reload startExpeditionFight() is false and no fight opens.",
+   "review": "SHIP"
   },
   {
    "id": "ECON4",
@@ -597,11 +597,11 @@
    "agent": "a8347f1c83e165e84",
    "brief": "/home/claude/briefs/testdebt3.md",
    "log": "/home/claude/wt-td3/docs/design/testdebt3-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T16:00:56",
-   "updated": "2026-12-16T16:00:56",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T17:44:29",
+   "last_log_line": "- 37 tests (vfxd, reward-screens, the 14, eng28, pips2, testdebt3, uiorder1, mapskill, the 19 shapedTo users): 33 passed; bf5 (30 / 4), bal9 (22 / 29), bal12 (23 / 25) fail exactly the checks they fai",
+   "review": "SHIP"
   },
   {
    "id": "PERF2",
@@ -611,11 +611,11 @@
    "agent": "a782148e1d60ec149",
    "brief": "/home/claude/briefs/perf2.md",
    "log": "/home/claude/wt-perf2/docs/design/perf2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T16:26:28",
-   "updated": "2026-12-16T16:26:28",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T17:44:29",
+   "last_log_line": "- Suspects for the follow-up: see docs/perf/perf2-2026-12-16.md.",
+   "review": "SHIP"
   },
   {
    "id": "SECREV3",
