@@ -3,6 +3,10 @@
 - **Fast:** the Live code is `.hub/lazy/live.js`, fetched on first open (`tools/hub/live_tab.js`, one SVG chart helper, no library); index.html stays 1.16 MB.
 - **Player-side speed:** three "waiting on PERFTEL1-1" cards; `supabase/proposed/perftel1-2026-12-16.sql` (+ .md; not applied) and decision PERFTEL1-1. Vercel Web Analytics / Speed Insights are off on the project (an account setting).
 - Checks: `tools/hub/build.py` renders Live at 390 and 1366, light and dark, with a fake `claude.use` (`tools/hub/live_fixture.js`, three payload shapes) and with `claude.use` null. Log: `docs/design/livehub1-log-2026-12-16.md`.
+## 2026-12-16 Package ROGUE2 stage 1 - the roguelite (Expedition) spec (docs only)
+- **Nothing player-visible.** Build spec `docs/design/rogue2-spec-2026-12-16.md` (under 2,500 words): 16-card starters with no Leader, 3 acts x 4 rows of lanes, road fights from Maps 1-20, boons / relics (the Wildpaths perks) / deck-shape rewards, a guest save in one localStorage key merged into the progress blob at sign-up, open after Tutorial Part 1, a 7-line tutorial under 1 minute, two 10-option sets for the owner, stages 2-8.
+- Mock: `docs/design/rogue2-mock/` (entry, starter, map, reward, boon; 390 and 1366 px). Log: `docs/design/rogue2-log-2026-12-16.md`.
+
 ## 2026-12-16 Package TESTFIX1216 - three new CI failures fixed
 - **Tests / tools only, nothing player-visible.** agent2-2026-12-15: its sandbox lacked `tools/lib/gzfs.js`, which `tests/run.js` preloads since SHRINK2 (699d73308), so both fake tests exited 1; the test now copies it (the check was right, run.js was fine). hub4-2026-10-24: `tools/hub/library.py` `git_dates` read `git log --name-only`, which lists nothing for a doc first added by a merge commit (`docs/design/conq1-log-2026-12-16.md`), so its row said "?"; it now asks git for that file's own last commit. audit1-2026-12-06: `tools/audit/budget.json` app raised 7759587 -> 7765215 (+4.6 kB from CONQ1, TESTNET1, SECREV2, BALROAD8, CPU-LUMBER1; +1.0 kB for RANKDECK1). Log: `docs/design/testfix1216-log-2026-12-16.md`.
 ## 2026-12-16 Package CPU-LUMBER1 - your leader on Auto-play no longer costs you turns (from DECKS1)

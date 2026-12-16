@@ -1,0 +1,46 @@
+/* ROGUE2 mock (2026-12-16): the Expedition screens on the UISWEEP tokens. Mock only, no game code. */
+@import url(../uisweep-mock/tokens.css);
+.wrap{position:absolute;inset:0;padding:calc(var(--tap) + var(--sp-5)) var(--sp-4) var(--sp-4);display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);overflow:hidden}
+.col{width:min(560px,100%);display:flex;flex-direction:column;gap:var(--sp-3)}
+.kick{font:800 var(--fs-xs) var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sub{color:rgba(246,231,198,.78);font-size:var(--fs-s)}
+.pad{padding:var(--sp-4)}
+.row{display:flex;align-items:center;gap:var(--sp-3)}
+.grow{flex:1;min-width:0}
+.px{image-rendering:pixelated}
+.portrait{width:76px;height:76px;flex:none;border-radius:var(--r-m);border:2px solid var(--gold);background:#2a1a0c center/cover;image-rendering:pixelated;box-shadow:var(--elev-1)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--r-pill);background:rgba(255,255,255,.08);border:1px solid var(--glass-line);font:800 var(--fs-xs)/1.2 var(--font-display);color:#f6e7c6}
+.chip.on{background:linear-gradient(180deg,#a8661f,var(--accent-strong));border-color:var(--gold)}
+.chip.lock{opacity:.55}
+.btn.wide{width:100%}
+.title{font:800 var(--fs-xl)/1.1 var(--font-display);color:#fff3d6;text-shadow:0 2px 0 #2a1a0c}
+.note{display:inline-flex;flex-direction:column;padding:8px 14px 8px 12px;background:#f3e3b5;color:#3b2a14;border-radius:4px;box-shadow:var(--elev-2);transform:rotate(-1.5deg);position:relative;font-size:var(--fs-s)}
+.note b{font:800 var(--fs-m) var(--font-display)}
+.note .pin{position:absolute;top:-9px;left:50%;margin-left:-7px;font-style:normal}
+/* dialogue dock (the game's playDialogue look, simplified) */
+.dlg{position:absolute;left:var(--sp-3);right:var(--sp-3);bottom:var(--sp-3);display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3);z-index:var(--z-dialog)}
+.dlg .who{font:800 var(--fs-s) var(--font-display);color:var(--gold)}
+.dlg p{font-size:var(--fs-m);color:#fff3d6}
+.dlg .portrait{width:56px;height:56px}
+.dlg .skip{margin-left:auto;align-self:flex-end}
+/* coach tip */
+.tip{position:absolute;z-index:var(--z-dialog);max-width:260px;padding:10px 12px;border-radius:var(--r-m);background:#fff6e4;color:var(--ink);font-size:var(--fs-s);box-shadow:var(--elev-3);border:2px solid var(--gold)}
+.tip::after{content:"";position:absolute;width:12px;height:12px;background:#fff6e4;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+.tip.down::after{bottom:-8px;left:28px}
+.tip.up::after{top:-8px;left:28px;transform:rotate(225deg)}
+.tip b{font-family:var(--font-display)}
+/* run HUD pills */
+.hud{gap:6px}
+.hud .pill{height:34px;padding:0 10px;font:800 var(--fs-s)/1 var(--font-display)}
+/* small card face */
+.cardf{position:relative;width:104px;flex:none;border-radius:10px;padding:5px;background:linear-gradient(180deg,#f8eed4,#e6d6aa);border:3px solid #9aa58a;color:var(--ink);box-shadow:var(--elev-2)}
+.cardf.r-uncommon{border-color:#4f9a52}.cardf.r-rare{border-color:#3d79c9}.cardf.r-veryrare{border-color:#8a4fc9}
+.cardf .art{height:78px;border-radius:6px;background:#cfe0b8 center/contain no-repeat;image-rendering:pixelated}
+.cardf .nm{font:800 11.5px/1.15 var(--font-display);margin-top:4px;min-height:27px}
+.cardf .st{display:flex;justify-content:space-between;font:800 12px var(--font-display);margin-top:2px}
+.cardf .sk{font-size:10.5px;line-height:1.25;color:var(--ink-muted);margin-top:3px;min-height:26px}
+.cardf .cost{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:#6b4a22;color:#fff3d6;display:grid;place-items:center;font:800 12px var(--font-display);border:2px solid var(--gold)}
+.cardf.pick{transform:translateY(-6px);box-shadow:0 0 0 3px var(--gold),var(--elev-3)}
+.thumbs{display:flex;gap:4px}
+.thumbs i{width:44px;height:44px;border-radius:6px;background:#cfe0b8 center/contain no-repeat;image-rendering:pixelated;border:2px solid rgba(233,180,76,.5)}
+@media (min-width:900px){ .col{width:min(880px,100%)} }
