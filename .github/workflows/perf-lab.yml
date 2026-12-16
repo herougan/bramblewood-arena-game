@@ -14,6 +14,9 @@ on:
       fx:
         description: 'Effects level (none low med high); empty = the game default'
         default: ''
+      extra:
+        description: 'Extra lab.js arguments (for example --cpuprof all)'
+        default: ''
   schedule:
     - cron: '17 20 * * *' # nightly (20:17 UTC)
       # 2026-12-16 (PERFLAB1 review): no push trigger: a 25-minute run on every push to main is too heavy; on demand plus nightly
@@ -39,7 +42,7 @@ jobs:
       - name: Lab
         run: |
           mkdir -p out
-          node tools/perf/lab.js --runs "${{ github.event.inputs.runs || '5' }}" --profiles "${{ github.event.inputs.profiles || 'phone,desktop' }}" ${{ github.event.inputs.fx && format('--fx {0}', github.event.inputs.fx) || '' }} --out out/lab.json 2>&1 | tee out/lab.log
+          node tools/perf/lab.js --runs "${{ github.event.inputs.runs || '5' }}" --profiles "${{ github.event.inputs.profiles || 'phone,desktop' }}" ${{ github.event.inputs.fx && format('--fx {0}', github.event.inputs.fx) || '' }} ${{ github.event.inputs.extra }} --out out/lab.json 2>&1 | tee out/lab.log
       - name: Summary
         if: always()
         run: |

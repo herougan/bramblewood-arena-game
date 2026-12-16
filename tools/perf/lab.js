@@ -134,14 +134,14 @@ async function runOnce(b, url, prof){
   for(const st of STEPS){
     if(ONLY && !ONLY.includes(st.name)) continue;
     try{
-      if(PROF === st.name || (PROF === 'open-pack-first' && st.name === 'open-pack')){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
+      if(PROF === st.name || PROF === 'all' || (PROF === 'open-pack-first' && st.name === 'open-pack')){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
       if(st.pre === 'home') await goHome(pg, mo);
       await pg.evaluate("window.__lab.take()");
       let r;
       if(st.special === 'pack'){ r = await packStep(pg, mo, cdp, prof); }
       else { await st.run(pg, mo); await pg.waitForTimeout(st.settle || 1800); r = reduceTake(await pg.evaluate("window.__lab.take()")); }
       out.steps[st.name] = r;
-      if(PROF === st.name) await printProf(cdp, st.name, prof);
+      if(PROF === st.name || PROF === 'all') await printProf(cdp, st.name, prof); // 2026-12-16 (PERF3): --cpuprof all = every step in the sequence, so costs that leak between steps show
     }catch(e){ out.steps[st.name] = {error: String(e).slice(0, 900)}; errs.push(st.name + ": " + String(e).slice(0, 900)); if(['open-play', 'open-world', 'open-map', 'select-node'].includes(st.name) === false && st.name === 'start-fight') break; }
   }
   await ctx.close(); return out;
