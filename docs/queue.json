@@ -490,6 +490,20 @@
    "updated": "2026-12-16T12:39:46",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "TESTFIX1216B",
+   "kind": "tests",
+   "branch": "testfix1216b",
+   "worktree": "/home/claude/wt-tf2",
+   "agent": "ab1de69a4d6b99a78",
+   "brief": "/home/claude/briefs/testfix1216b.md",
+   "log": "/home/claude/wt-tf2/docs/design/testfix1216b-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T12:40:39",
+   "updated": "2026-12-16T12:40:39",
+   "last_log_line": "- Started; branch at 31241e117, clean.",
+   "review": ""
   }
  ]
 }
