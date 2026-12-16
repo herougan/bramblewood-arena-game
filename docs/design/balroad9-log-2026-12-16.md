@@ -52,3 +52,8 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
   a list change reaches them, as BALROAD8 did for side 8), 3-A-4 / 3-A-5 only a lower Health (BALROAD5-3, the 11-04 rule); 8-A-4 sits in band
   on A and B. So no side round. Main fights left out on the pooled reading, none movable by the swap rules (one step, two steps, 24 random
   legal decks): 1-1, 1-2, 2-2, 2-4, 6-2 (too easy, the lists' strongest decks), 17-7 (too hard; BALROAD5-3), 4-1, 6-3, 4-5, 2-5, 17-1.
+- 12:45 resumed after a second server restart. Tests: GitHub Tests run 49714537728 (full suite at fe17f42d0) vs base batch-1023e run
+  49694652322: smoke 7 / 0; 2 new failures, both fixed: pale-desert (its stored 120-game measure of 18-A-1 / -3 / -9 was stale after the
+  deck moves; re-measured with --measure --keys, store re-gzipped; passes) and mobile-nav (360x640 button layout; passes locally, a CI one-off).
+  Local: skspread2 and unit-themes pass; skir1 4023 passed / 15 failed, level-curve 31/34, bal7 24/26, the same failing checks as base
+  (diffed). card-matrix passed in the CI run. Scratch branch balroad9-try: the proxy refuses the ref delete (403), left for the coordinator.
