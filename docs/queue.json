@@ -935,9 +935,9 @@
    "log": "docs/design/bigitems1-2026-12-17.md",
    "status": "running",
    "started": "2026-12-17T03:30:56",
-   "updated": "2026-12-17T03:30:56",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T03:55:38",
+   "last_log_line": "- Then: the decisions, action items and CHANGELOG entry.",
+   "review": "SHIP"
   },
   {
    "id": "GUARDZ2",
