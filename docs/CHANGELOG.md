@@ -1,3 +1,9 @@
+## 2026-12-17 Package STORY1-CUT - cut-out portraits for the speakers (tool and first 17)
+- **Players:** nothing yet; the talking screen (STORY1-STAGE) reads these next.
+- **Tool:** `tools/art/cutout.py` runs rembg with u2net and isnet-general-use, snaps to the 128 px grid, scores each pass (subject 12-75%, one body 90%+, height 55%+), keeps the better, bakes a 1 px outline, writes `art/portraits/<id>.png` + `-dim.png` and a contact sheet.
+- **Result:** 17 pictures (16 speakers + the Thistle Baron): 12 cut, 5 framed (Cinder, Heron Wade, Burdock failed the score; Whisper-of-Ash kept its moon and Pip the mole kept rock debris at the eye check). `art/portraits/index.json` lists each; `reject.json` holds the eye-check rejections. About 130 kB, each file 5 kB or less.
+- **Files:** `tools/art/cutout.py`, `art/portraits/`, `docs/art/story1cut-sheet.webp`.
+
 ## 2026-12-17 Package BALROAD12 - Maps 21-40: 95 weak cards made stronger; the Maps 22-37 test player fixed (SMART D1b)
 - **Players:** 95 cards met only from Map 21 on hit harder or last longer, about a sixth more on average (Kelpborn Otter 2/2 -> 3/7, Bar-headed Goose 1/5 -> 2/8, Alpine Marmot 2/7 -> 2/16, Whip Spider 3/6 -> 4/11); 30 of them also get a bigger number on a skill they already had. No new skills; the owner's cards unchanged.
 - **Scope:** the Maps 21-40 road fights, their PRO fights, the raids (they open after Map 21) and Maps 41+ where these cards also appear. Unchanged: Maps 0-20, the tutorial, Packs 1-3 and the Expedition (none of their cards moved).
