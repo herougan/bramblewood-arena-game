@@ -67,7 +67,7 @@ const STATE = `(()=>{ const L = [...BramblewoodShaders._layers].filter(l=> l.foi
     ok(await pg.evaluate(()=> [...BramblewoodShaders._layers].filter(l=> l.foil).length === 1 && [...BramblewoodShaders._layers].find(l=> l.foil).gl === window.__gl && document.querySelectorAll('canvas.vfxe-foil').length === 1),
       'page: one GL context, reused from card to card');
     await close(pg); await pg.waitForTimeout(150);
-    ok(await pg.evaluate(()=> [...BramblewoodShaders._layers].every(l=> !l.foil) && !document.querySelector('canvas.vfxe-foil') && window.__gl.isContextLost()), 'page: the close frees the context (lost) and leaves no canvas');
+    ok(await pg.evaluate(()=> [...BramblewoodShaders._layers].every(l=> !l.foil) && !document.querySelector('canvas.vfxe-foil') /* 2026-12-16 (PERF3): the context is parked for the next layer (not lost); the layer and the canvas are gone */), 'page: the close leaves no foil layer and no canvas (the context is parked)');
     await pg.evaluate(()=>{ localStorage.setItem('bramblewood_fx_level', 'low'); try{ applyFxLevel(); }catch(e){} });
     const lo = await show(pg, ids.epic); ok(lo.n === 0, `page: Effects Low mounts no shader (the CSS foil only) (${JSON.stringify(lo)})`); await close(pg);
     await pg.evaluate(()=>{ localStorage.setItem('bramblewood_fx_level', 'high'); try{ applyFxLevel(); }catch(e){} BramblewoodShaders.isSupported = ()=> false; });
