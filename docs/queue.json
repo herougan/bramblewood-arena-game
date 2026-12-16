@@ -527,10 +527,10 @@
    "agent": "a05452e0e160c5af6",
    "brief": "/home/claude/briefs/uisweep4.md",
    "log": "/home/claude/wt-ui4/docs/design/uisweep4-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T13:46:20",
-   "updated": "2026-12-16T13:46:20",
-   "last_log_line": "",
+   "updated": "2026-12-16T16:48:30",
+   "last_log_line": "- Shots: docs/screens/uisweep4/ (home banner, Map 11 before / after at 390).",
    "review": ""
   },
   {
@@ -569,10 +569,10 @@
    "agent": "aadafd043cc432733",
    "brief": "/home/claude/briefs/rogue4.md",
    "log": "/home/claude/wt-rogue4/docs/design/rogue4-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T15:12:09",
-   "updated": "2026-12-16T15:12:09",
-   "last_log_line": "",
+   "updated": "2026-12-16T16:48:30",
+   "last_log_line": "- reachable() still reads makeMap(); the map shape did not change here.",
    "review": ""
   },
   {
