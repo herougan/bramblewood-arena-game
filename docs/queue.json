@@ -462,6 +462,20 @@
    "updated": "2026-12-16T09:53:43",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "PERFLAB1",
+   "kind": "perf",
+   "branch": "perflab1",
+   "worktree": "/home/claude/wt-perflab",
+   "agent": "ad17265a9abaa9a32",
+   "brief": "/home/claude/briefs/perflab1.md",
+   "log": "/home/claude/wt-perflab/docs/design/perflab1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T10:46:29",
+   "updated": "2026-12-16T10:46:29",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
