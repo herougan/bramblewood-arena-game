@@ -320,7 +320,8 @@
   "2026-12-17 (SKALIGN2) drop eagle-diver off mv: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
   "2026-12-17 (SKALIGN2) drop scree-goat off m21: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
   "2026-12-17 (SKALIGN2) add wallcreeper on m21: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
-  "2026-12-17 (SKALIGN2) add velvet-worm on ms: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)"
+  "2026-12-17 (SKALIGN2) add velvet-worm on ms: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop harp-seal-pup off mfs: BALDEC1 12 new cards at most on Map 22 (Owl Sentinel joins); a seal for variety"
  ],
  "maps": {
   "m1": {
@@ -1676,7 +1677,6 @@
     "polar-bear",
     "cave-warlord",
     "ringed-seal",
-    "harp-seal-pup",
     "harbor-seal",
     "bearded-seal",
     "walrus-icebreaker",

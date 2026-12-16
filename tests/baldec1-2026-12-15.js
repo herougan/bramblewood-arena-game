@@ -67,10 +67,10 @@ ok(BB.fragileUseOf({fragile:true}, BB.DEFAULTS) === 1 && BB.fragileUseOf({purbli
 ok(/const CANOPY_SHARE = 0\.20;/.test(rd('bramblewood-budget.js')) && /241 of 1216 = 0\.198/.test(rd('bramblewood-budget.js')), 'CANOPY_SHARE re-derived on today\'s lists: 0.198 -> stays 0.20 (SKMAP1-5 a\'s method; its 12-12 lists read 0.212)');
 
 // ================= 6. the owner's skills on his map table (SKPREM1-1 a) =================
-{ const M = J('canonical/map-skills.json').maps, want = {mf:['Slow'], mp:['Thanatosis'], m2:['Poison Barbs'], mt:['Expose', 'Prepare'], mv:['Daunt'], msf:['Chained', 'Inherent Darkness']};
-  ok(Object.entries(want).every(([m, l])=> l.every(s=> M[m].featured.includes(s) && M[m].added.includes(s))), 'Slow 1, Thanatosis 4, Poison Barbs 14, Expose / Prepare 21, Daunt 24, Chained / Inherent Darkness 35 are featured');
+{ const M = J('canonical/map-skills.json').maps, want = {mf:['Slow'], mp:['Thanatosis'], m2:['Poison Barbs'], mfs:['Expose', 'Prepare'], mpc:['Daunt'], /* 2026-12-17 (SKALIGN2, PREMIER2-1 a): Expose / Prepare premiere on Frostbitten Shore (22), Daunt on Painted Canyon (28) */ msf:['Chained', 'Inherent Darkness']};
+  ok(Object.entries(want).every(([m, l])=> l.every(s=> M[m].featured.includes(s) && M[m].added.includes(s))), 'Slow 1, Thanatosis 4, Poison Barbs 14, Expose / Prepare 22, Daunt 28, Chained / Inherent Darkness 35 are featured');
   const app = rd('arena_app.js'), F = eval('(' + /const MAP_FOCUS_SKILLS = (\{[^;]*\});/.exec(app)[1] + ')');
-  ok(F[1].includes('slow') && F[4].includes('thanatosis') && F[14].includes('poisonBarbs') && F[21].includes('expose') && F[21].includes('prepare') && F[24].includes('daunt') && F[35].includes('chained') && F[35].includes('inherentDarkness'), 'MAP_FOCUS_SKILLS re-derived with them'); }
+  ok(F[1].includes('slow') && F[4].includes('thanatosis') && F[14].includes('poisonBarbs') && F[22].includes('expose') && F[22].includes('prepare') && F[28].includes('daunt') && F[35].includes('chained') && F[35].includes('inherentDarkness'), 'MAP_FOCUS_SKILLS re-derived with them'); }
 
 // ================= 7. Maps 22 / 24 / 34 / 39: 12 new cards at most (SKMAP2-4 a) =================
 { const P = J('canonical/map-pools.json').maps, MS = J('canonical/map-skills.json').maps, num = {}; Object.keys(MS).forEach(k=> num[k] = MS[k].number);

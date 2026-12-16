@@ -1,5 +1,5 @@
 ## 2026-12-17 Package SKALIGN2 - Maps 21-40 premiere layout and card lists (owner 00:18: variety of creatures)
-- **Players:** a few Maps 21-40 cards change places (Owl Sentinel to the Shore, Eagle Diver for the Golden Eagle on Map 24, tundra cards on Map 38). Expose, Prepare now premiere on 22, Daunt on 28.
+- **Players:** a few Maps 21-40 cards change places (Owl Sentinel to the Shore, a swift and a skunk for the Golden Eagle in Map 24's fights, tundra cards on Map 38). Expose, Prepare now premiere on 22, Daunt on 28.
 - `canonical/map-skills.json` (6 rows), `canonical/map-pools.json`, fight decks 68-x, 20-5, 21-5, `docs/design/skalign2-2026-12-17.md`, decisions SKALIGN2-1/2.
 
 ## 2026-12-16 Package PREMIER2 - every Maps 0-40 map premieres a skill (proposal, owner 23:07)

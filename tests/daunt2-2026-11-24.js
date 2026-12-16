@@ -101,7 +101,7 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
   const M10 = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf('m10'); // 2026-12-03 (TESTFIX24): Eyrie Heights' number since MAPORDER1-B
   // 2026-12-13 (PRICE1): the owner's 12-12 Maps 0-40 picks (canonical/map-skills.json) feature Daunt on no map (SKMAP1: a skill on no list); the re-derived table follows
   // 2026-12-15 (BALDEC1, decision SKPREM1-1 a): Daunt, on the owner's Golden Eagle, joins the table on the first map that shows it: The Scout Camp (Map 24)
-  // 2026-12-17 (SKALIGN2, PREMIER2-1 a): Daunt now premieres on Painted Canyon (mpc, Map 28), where the Golden Eagle is listed; the Scout Camp keeps the Eagle Diver
+  // 2026-12-17 (SKALIGN2, PREMIER2-1 a): Daunt now premieres on Painted Canyon (mpc, Map 28), where the Golden Eagle is listed; the Scout Camp's fights use other species (gale-swift, skunk-gasser)
   { const MS = J('canonical/map-skills.json').maps, rows = Object.keys(T).filter(n=> T[n].includes('daunt'));
     ok(JSON.stringify(rows) === JSON.stringify([String(MS.mpc.number)]) && MS.mpc.featured.includes('Daunt') && Object.keys(MS).filter(k=> (MS[k].featured || []).includes('Daunt')).join() === 'mpc', `9. Daunt is on one row of the map skill table, Painted Canyon's (SKPREM1-1 a): ${rows.join()}`); }
   // 2026-12-08 (TESTFIX39): the early main maps by today's numbers (MAPORDER1-B / MAPORDER3 / BIOME2-B moved them; m4 is Map 33 now): every main map before Eyrie Heights
