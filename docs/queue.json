@@ -807,9 +807,9 @@
    "agent": "aca4d6551b98730ac",
    "brief": "/home/claude/briefs/pagedes2.md",
    "log": "/home/claude/canvas-out2/summary.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T23:00:24",
-   "updated": "2026-12-16T23:00:24",
+   "updated": "2026-12-17T00:17:11",
    "last_log_line": "",
    "review": ""
   },
@@ -835,9 +835,9 @@
    "agent": "abdbb64c5b49107d3",
    "brief": "/home/claude/briefs/premier2.md",
    "log": "/home/claude/wt-prem2/docs/design/premier2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T23:09:36",
-   "updated": "2026-12-17T00:08:12",
+   "updated": "2026-12-17T00:17:11",
    "last_log_line": "- Tests run: tests/hubdec1-2026-10-29.js 2848/2848 passed; tests/hubdec2-2026-12-14.js 61/61 passed (it rebuilt .hub/ and docs/decisions.md; decisions.md reverted, it is generated at release).",
    "review": "SHIP"
   },
@@ -865,9 +865,9 @@
    "log": "docs/CHANGELOG.md",
    "status": "done",
    "started": "2026-12-16T23:51:03",
-   "updated": "2026-12-17T00:02:46",
+   "updated": "2026-12-17T00:17:11",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "PAGEDES3",
