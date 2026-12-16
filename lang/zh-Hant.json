@@ -5724,5 +5724,7 @@
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "第 1-5 包的任意卡牌，加上旅途專屬卡牌（{n} 張）。",
  "Only in World 1 and the Wayfarers’ Hamper": "僅在 World 1 和旅人行囊中",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1（地圖 41），之前為旅人行囊",
- "+{n} card{s}": "+{n} 張"
+ "+{n} card{s}": "+{n} 張",
+ "Block": "封鎖",
+ "Copy this": "請複製這個"
 }

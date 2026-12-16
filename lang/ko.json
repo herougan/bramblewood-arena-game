@@ -5726,5 +5726,7 @@
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "팩 1-5의 모든 카드와 길 전용 카드 ({n}장).",
  "Only in World 1 and the Wayfarers’ Hamper": "World 1과 나그네의 바구니에서만",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (맵 41), 그 전에는 나그네의 바구니",
- "+{n} card{s}": "+{n}장"
+ "+{n} card{s}": "+{n}장",
+ "Block": "차단",
+ "Copy this": "이것을 복사하세요"
 }

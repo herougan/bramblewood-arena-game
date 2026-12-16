@@ -177,17 +177,20 @@ async def run_width(browser, w):
         check(len(auto['mine']) >= 1, f"W6: Auto on, my seat acts without me ({auto['mine']})")
         await page.evaluate(END_TURN)
     # 6. rewards
-    await page.evaluate(WAIT_TURN)
-    await page.evaluate("()=>{ const T = matchState.coop.T; T.players[2].hq.hp = 0; T.players[2].hq.shield = 0; T.players[2].hq.shieldLayers = []; renderHUD(); }")
-    await page.evaluate(END_TURN)
     rw = {}
+    for part in range(8):  # 2026-12-16 (MODESWEEP1): a floor is 5 parts and a boss now (DUNGEON1): each part's enemy castle goes down in turn; the rewards window opens after the last
+      await page.evaluate(WAIT_TURN)
+      await page.evaluate("()=>{ const T = matchState && matchState.coop && matchState.coop.T; if(!T) return; T.players[2].hq.hp = 0; T.players[2].hq.shield = 0; T.players[2].hq.shieldLayers = []; renderHUD(); }")
+      await page.evaluate(END_TURN)
+      if await page.query_selector('.gd-rw-overlay'): break
+      await page.wait_for_timeout(2500)
     for _ in range(40):
         rw = await page.evaluate("""()=>{ const ov = document.querySelector('.gd-rw-overlay'); if(!ov) return {open: false, phase: GD.phase};
           return {open: true, title: (ov.querySelector('.wl-title') || {}).textContent || '', counts: ov.querySelectorAll('.winloss-conquest-rewards .reward-count').length, rank: !!ov.querySelector('.rank-hex'),
             next: !!ov.querySelector('[data-gd-rw="next"]'), z: +getComputedStyle(ov).zIndex, panelUnder: !!document.querySelector('#gdOverlay .gd-panel')}; }""")
         if rw.get('open'): break
         await page.wait_for_timeout(250)
-    check(rw.get('open') and rw.get('counts', 0) >= 1 and rw.get('rank') and rw.get('next'), f"W6: a won floor opens the rewards window (counters, rank emblem, Go deeper) ({rw})")
+    check(rw.get('open') and rw.get('counts', 0) >= 1 and rw.get('rank') and (rw.get('next') or 'cleared' in rw.get('title', '')), f"W6: a won floor opens the rewards window (counters, rank emblem, Go deeper) ({rw})")
     check(rw.get('panelUnder') and rw.get('z', 0) > 9000, 'W6: the floor panel stays under it as the hub')
     cnt = await page.evaluate("""async()=>{ for(let i = 0; i < 60; i++){ const els = [...document.querySelectorAll(".gd-rw-overlay .reward-count")]; if(els.length && els.every(e=> e.classList.contains("is-counted"))) break; await new Promise(r=> setTimeout(r, 150)); }
       return [...document.querySelectorAll(".gd-rw-overlay .reward-count")].map(e=> [e.textContent, e.dataset.target]); }""")

@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=16fb35e13c", "es": "assets/lang/es.js?v=efb4226e2b", "fr": "assets/lang/fr.js?v=46b2be44b9", "id": "assets/lang/id.js?v=2072110639", "it": "assets/lang/it.js?v=53da8e6158", "ja": "assets/lang/ja.js?v=f33b522e68", "ko": "assets/lang/ko.js?v=37629e23db", "pt": "assets/lang/pt.js?v=27b582e9a8", "ta": "assets/lang/ta.js?v=ad9ed24016", "tl": "assets/lang/tl.js?v=614e0f0f44", "zh-Hans": "assets/lang/zh-Hans.js?v=9f2cf72778", "zh-Hant": "assets/lang/zh-Hant.js?v=4a8f81a84a"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c6f73819c4", "es": "assets/lang/es.js?v=3317174622", "fr": "assets/lang/fr.js?v=5ca7e2a6d0", "id": "assets/lang/id.js?v=a590a26751", "it": "assets/lang/it.js?v=271aace688", "ja": "assets/lang/ja.js?v=fb313977a0", "ko": "assets/lang/ko.js?v=395fd1d2a9", "pt": "assets/lang/pt.js?v=05ee9bf68a", "ta": "assets/lang/ta.js?v=773da5dd60", "tl": "assets/lang/tl.js?v=752c9e5192", "zh-Hans": "assets/lang/zh-Hans.js?v=b94be62c8f", "zh-Hant": "assets/lang/zh-Hant.js?v=d5e093a639"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32176,7 +32176,9 @@ const TEXT =  {
   "ui.bugsweep1-log-mend": "💚 The bramble mends {n}.",
   "ui.bugsweep1-log-rally": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
   "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round.",
-  "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})"
+  "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})",
+  "ui.modesweep1-block": "Block",
+  "ui.modesweep1-copy-title": "Copy this"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

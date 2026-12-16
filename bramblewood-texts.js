@@ -4460,7 +4460,9 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.bugsweep1-log-mend": "💚 The bramble mends {n}.",
   "ui.bugsweep1-log-rally": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
   "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round.",
-  "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})"
+  "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})",
+  "ui.modesweep1-block": "Block",
+  "ui.modesweep1-copy-title": "Copy this"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
