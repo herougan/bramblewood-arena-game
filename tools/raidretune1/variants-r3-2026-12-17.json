@@ -1,0 +1,29 @@
+{
+"decks": [
+"21",
+"21+2"
+],
+"parts": [
+"left",
+"right",
+"tail",
+"core"
+],
+"share": "s1",
+"variants": [
+{
+"id": "base"
+},
+{
+"id": "pick",
+"edit": {
+"partShield": {
+"left": 250,
+"right": 80,
+"tail": 190,
+"core": 700
+}
+}
+}
+]
+}
