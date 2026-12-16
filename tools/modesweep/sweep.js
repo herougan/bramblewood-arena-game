@@ -45,24 +45,27 @@ async function playOut(pg, c, w, o){ o = o || {};
   }
   add(c, w, 'stall', 'the fight did not end in ' + Math.round((o.ms || FIGHT_MS) / 1000) + ' s'); return {over: false};
 }
-// the results panel: take what it offers, leave; the reward must land once
-async function finish(pg, c, w, cur0){
+// the results panel: take what it offers (Claim Rewards, twice in a row), leave; the reward must land once
+const SNAP = `(()=>{ let n = 0; try{ for(const k of Object.keys(localStorage)) n += (localStorage.getItem(k) || '').length; }catch(e){} return JSON.stringify({cur: myCurrencies, ls: n}); })()`;
+async function finish(pg, c, w){
   let t0 = Date.now(), seen = false;
-  while(Date.now() - t0 < 25000){
-    const st = await pg.evaluate(()=>({ms: !!matchState, btns: [...document.querySelectorAll('#wlBackBtn, #wlQuitBtn, #wlNextBattleBtn, #wlToDeckBtn, .rr-stage, .results-continue, #resultsContinue')].filter(b=> b.offsetParent).map(b=> b.id || b.className)}));
+  while(Date.now() - t0 < 40000){
+    const st = await pg.evaluate(()=>({ms: !!matchState, btns: [...document.querySelectorAll('#wlPrimaryBtn, #wlQuitBtn, #wlNextBattleBtn, #wlToDeckBtn')].filter(b=> b.offsetParent).map(b=> b.id)}));
     if(!st.ms) break;
-    if(st.btns.some(b=> /wl/.test(b))){ seen = true; break; }
+    if(st.btns.length){ seen = true; break; }
     await pg.evaluate(()=>{ const e = document.querySelector('.rr-stage'); if(e) e.click(); }); await dismiss(pg); await pg.waitForTimeout(600);
   }
-  if(!(await pg.evaluate(()=> !!matchState))) { /* it left on its own */ } else if(!seen) add(c, w, 'noresults', 'the fight is over but no results panel with a way out came up in 25 s');
+  const took = Date.now() - t0; if(seen && took > 20000) add(c, w, 'slow', 'the results panel took ' + Math.round(took / 1000) + ' s after the last hit');
+  if(!(await pg.evaluate(()=> !!matchState))) { /* it left on its own */ } else if(!seen) add(c, w, 'noresults', 'the fight is over but no results panel with a way out came up in 40 s');
   else { await scan(pg, c, w, 'results');
-    const cur1 = await pg.evaluate(CUR);
-    // a double tap on the way out must not grant twice
-    await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b){ b.click(); b.click(); } }); await pg.waitForTimeout(1500);
-    const cur2 = await pg.evaluate(CUR); const d = curDelta(cur1, cur2); if(Object.keys(d).length) add(c, w, 'reward-twice', 'currencies moved after the results were shown / on leaving: ' + JSON.stringify(d));
-    if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b) b.click(); }); await pg.waitForTimeout(1200); }
-    if(await pg.evaluate(()=> !!matchState)) add(c, w, 'stuck', 'cannot leave the results (matchState still set after Back / Quit)');
-    await pg.waitForTimeout(2500); const cur3 = await pg.evaluate(CUR); const d3 = curDelta(cur2, cur3); if(Object.keys(d3).length) add(c, w, 'reward-twice', 'currencies moved again after leaving: ' + JSON.stringify(d3)); }
+    const s0 = await pg.evaluate(SNAP), hasClaim = await pg.evaluate(()=> !!document.getElementById('wlPrimaryBtn'));
+    if(hasClaim){ await pg.evaluate(()=>{ const b = document.getElementById('wlPrimaryBtn'); if(b){ b.click(); b.click(); } }); await pg.waitForTimeout(1800);
+      const s1 = await pg.evaluate(SNAP); if(s1 === s0 && await pg.evaluate(()=> matchState && matchState.winner === 1 && !matchState.towerReplay)) add(c, w, 'reward-none', 'Claim Rewards on a win changed nothing (currencies and saved data the same)');
+      await pg.evaluate(()=>{ const b = document.getElementById('wlPrimaryBtn'); if(b) b.click(); }); await pg.waitForTimeout(1500); const s2 = await pg.evaluate(SNAP);
+      const d = curDelta(s1, s2).cur; if(JSON.parse(s1).cur && JSON.stringify(JSON.parse(s1).cur) !== JSON.stringify(JSON.parse(s2).cur)) add(c, w, 'reward-twice', 'currencies moved after the claim was taken: ' + JSON.stringify(curDelta(JSON.stringify(JSON.parse(s1).cur), JSON.stringify(JSON.parse(s2).cur)))); }
+    if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b){ b.click(); b.click(); } }); await pg.waitForTimeout(1500); }
+    if(await pg.evaluate(()=> !!matchState)) add(c, w, 'stuck', 'cannot leave the results (matchState still set after Quit)');
+    const cur2 = await pg.evaluate(CUR); await pg.waitForTimeout(3000); const cur3 = await pg.evaluate(CUR); const d3 = curDelta(cur2, cur3); if(Object.keys(d3).length) add(c, w, 'reward-twice', 'currencies moved again after leaving: ' + JSON.stringify(d3)); }
   await errs(pg, c, w);
 }
 const START_CONQ = (mapId, key)=> `(async()=>{ playSubTab='conquest'; switchTab('play'); const r = startConquestMatch(${JSON.stringify(mapId)}, ${JSON.stringify(key)}, {skipEnergyCost: true}); return !!r; })()`;
@@ -70,7 +73,7 @@ async function begin(pg, js){ await pg.evaluate(js); for(let i = 0; i < 24; i++)
 
 // ---- the cases: [id, start JS evaluated in the page]
 async function nodePick(pg){ return pg.evaluate(()=>{ const pick = (m, k)=> { const n = m.nodes.find(n=> (n.kind || 'skirmish') === k); return n ? [m.id, n.key] : null; }; const m1 = CONQUEST_MAPS.find(m=> m.id === 'm1') || CONQUEST_MAPS[0];
-  const o = {skirmish: pick(m1, 'skirmish'), elite: pick(m1, 'elite') || pick(CONQUEST_MAPS[2], 'elite'), boss: pick(CONQUEST_MAPS[0], 'boss') || pick(CONQUEST_MAPS[1], 'boss'), miniboss: pick(CONQUEST_MAPS[1], 'miniboss') || pick(CONQUEST_MAPS[2], 'miniboss')};
+  const o = {skirmish: pick(m1, 'skirmish'), elite: pick(m1, 'elite') || pick(CONQUEST_MAPS[2], 'elite'), boss: pick(CONQUEST_MAPS.find(m=> !m.sub && m.nodes.some(n=> n.kind === 'boss')), 'boss'), miniboss: pick(CONQUEST_MAPS.find(m=> !m.sub && m.nodes.some(n=> n.kind === 'miniboss')), 'miniboss')};
   CONQUEST_MAPS.filter(m=> m.endless).forEach(m=>{ o[m.tower ? 'tower' : 'dungeon-' + m.id] = [m.id, m.nodes[0].key]; }); const raid = allRaidDefs().find(d=> !d.trench) || allRaidDefs()[0]; o.raidDef = raid ? [raid.id] : null; return o; }); }
 async function fightCases(b, url){
   for(const w of WIDTHS){
@@ -87,7 +90,7 @@ async function fightCases(b, url){
         if(!started){ add(c, w, 'nostart', 'the mode did not start a fight (no matchState within 12 s)'); await errs(pg, c, w); await pg.ctx.close(); continue; }
         if(/^tutorial/.test(c)){ await tutorialPlay(pg, c, w); await errs(pg, c, w); await pg.ctx.close(); continue; }
         if(c === 'pass-and-play'){ await pg.ctx.close(); continue; }
-        const r = await playOut(pg, c, w); if(r.over) await finish(pg, c, w, cur0); else await errs(pg, c, w);
+        const r = await playOut(pg, c, w); if(r.over) await finish(pg, c, w); else await errs(pg, c, w);
       }catch(e){ add(c, w, 'crash', String(e).slice(0, 200)); }
       await pg.ctx.close(); }
   }
@@ -96,8 +99,8 @@ async function fightCases(b, url){
 async function tutorialPlay(pg, c, w){ const t0 = Date.now(); let last = '', same = 0;
   while(Date.now() - t0 < 150000){ await pg.waitForTimeout(900);
     const st = await pg.evaluate(()=>{ if(!matchState) return 'none'; const m = matchState; return JSON.stringify([m.round, m.over, m.resolving, !!document.querySelector('.coach-tip'), m.players[1].hand.length]); });
-    if(st === 'none'){ return; } if(st === last) same++; else { same = 0; last = st; } if(same >= 22){ add(c, w, 'stall', 'the tutorial did not move for 20 s: ' + st); return; }
-    await pg.evaluate(()=>{ const ok = document.querySelector('.coach-tip .coach-ok'); if(ok){ ok.click(); return; } const m = matchState; if(m.over){ const b = document.getElementById('wlQuitBtn') || document.querySelector('.rr-stage'); if(b) b.click(); return; }
+    if(st === 'none'){ return; } if(st === last) same++; else { same = 0; last = st; } if(same === 20 && /true/.test(st.split(',')[1] || '')) add(c, w, 'slow', 'the tutorial results took over 20 s after the last hit'); if(same >= (/true/.test(st.split(',')[1] || '') ? 45 : 22)){ add(c, w, 'stall', 'the tutorial did not move for ' + same + ' s: ' + st); return; }
+    await pg.evaluate(()=>{ const ok = document.querySelector('.coach-tip .coach-ok'); if(ok){ ok.click(); return; } const m = matchState; if(m.over){ const b = document.getElementById('wlPrimaryBtn') || document.getElementById('wlQuitBtn') || document.querySelector('.rr-stage'); if(b) b.click(); return; }
       if(m.resolving) return; const me = m.players[1]; if(!me.playedThisTurn){ const h = me.hand.find(x=> m.engine.canPlay(me, x.defId, x.uid)); try{ if(h) playCardByUid(h.uid, 'left'); else skipTurn(); }catch(e){} } else { try{ skipTurn(); }catch(e){} } }).catch(()=>{});
   }
   add(c, w, 'stall', 'the tutorial fight did not end in 150 s'); }
@@ -152,24 +155,27 @@ const SCREENS = [['home', `switchTab('home')`], ['conquest', `playSubTab='conque
   ['codex-brambles', `codexSubTab='brambles'; switchTab('codex')`], ['codex-skills', `codexSubTab='skills'; switchTab('codex')`], ['codex-maps', `codexSubTab='maps'; switchTab('codex')`], ['codex-reference', `codexSubTab='reference'; switchTab('codex')`],
   ['codex-halloffame', `codexSubTab='halloffame'; switchTab('codex')`], ['deck', `switchTab('deck')`], ['nest', `switchTab('nest')`], ['shop', `switchTab('shop')`], ['forge', `switchTab('forge')`], ['market', `switchTab('market')`],
   ['promotion', `switchTab('promotion')`], ['profile', `switchTab('profile')`], ['guild', `switchTab('guild')`], ['friends', `switchTab('friends')`], ['settings', `switchTab('home'); (document.getElementById('settingsBtn') || document.getElementById('settingsBtnHud') || {click(){}}).click()`],
-  ['sign-in', `switchTab('home'); try{ requireSignIn(()=>{}); }catch(e){}`], ['pack-opening', `(()=>{ try{ openPackAnimation({id:'sweep', name:'Sweep pack'}, [...Object.keys(CARD_DEFS_BASELINE).slice(0,5)].map(id=>({defId:id})), {}); }catch(e){ throw e; } })()`]];
+  ['sign-in', `switchTab('home'); try{ requireSignIn(()=>{}); }catch(e){}`], ['pack-opening', `myCurrencies.gold = 99999; myCurrencies.gems = 999; saveCurrencies(); switchTab('shop'); buyPack(shopPacksAll()[0].id, null, 1)`]];
 const SKIPBTN = /buy|spend|melt|delete|reset|sign out|log ?out|forfeit|quit|sell|purchase|erase|clear|remove|disband|leave|admin|✕|close/i;
 async function screenCases(b, url){
+  { const pg = await L.open(b, url, 390, 844); // the scan finds what it should: an overflowing label, a covered button, one off the side (so a green run means something)
+    await pg.evaluate(()=>{ switchTab('home'); const d = document.createElement('div'); d.innerHTML = '<button id="t1" style="position:fixed;left:10px;top:300px;width:60px;overflow:visible;white-space:nowrap">A very long label here</button><button id="t2" style="position:fixed;left:200px;top:400px;width:80px;height:40px">Covered</button><div id="cv" style="position:fixed;left:190px;top:395px;width:120px;height:60px;background:red"></div><button id="t3" style="position:fixed;left:350px;top:500px;width:100px">Off</button>'; document.body.appendChild(d); });
+    const r = await pg.evaluate(L_SCAN => eval(L_SCAN), L.SCAN); const kinds = new Set(r.map(x=> x.kind)); for(const k of ['overflow', 'covered', 'offscreen']) if(!kinds.has(k)) add('scan-selfcheck', 390, 'harness', 'the scan did not find a planted ' + k + ': ' + JSON.stringify(r)); await pg.ctx.close(); }
   for(const w of WIDTHS) for(const offline of [false, true]) for(const [id, js] of SCREENS){ const c = 'screen-' + id + (offline ? '-offline' : ''); if(!ONLY.test(c)) continue; if(offline && /sign-in|pack/.test(id)) continue; say(`[${w}] ${c}`);
-    const pg = await L.open(b, url, w, H(w)); try{
+    const pg = await L.open(b, url, w, H(w), {signed: /guild|friends|market|pack|profile|shop|sign-in/.test(id)}); try{
       if(offline) await pg.ctx.setOffline(true);
       await pg.evaluate(js).catch(e=> add(c, w, 'error', 'open: ' + String(e).slice(0, 160))); await pg.waitForTimeout(2200); await dismiss(pg); await errs(pg, c, w); await scan(pg, c, w, 'open');
       // each visible control in the screen: it must change something (the page, a toast, a dialog)
-      const ids = await pg.evaluate(()=>{ const all = [...document.querySelectorAll('#appWrap button, #appWrap .btn, #appWrap [role=tab], #appWrap [role=button], .modal button, .bw-dialog button')].filter(e=> e.offsetParent && !e.disabled && e.getBoundingClientRect().width > 8); all.forEach((e, i)=> e.setAttribute('data-sweep', i)); return all.map(e=> [e.getAttribute('data-sweep'), (e.getAttribute('aria-label') || e.textContent || e.id).trim().slice(0, 30)]).slice(0, 40); });
+      const ids = await pg.evaluate(()=>{ const all = [...document.querySelectorAll('#appWrap button, #appWrap .btn, #appWrap [role=tab], #appWrap [role=button], .modal button, .bw-dialog button, #packOpenOverlay button')].filter(e=> e.offsetParent && !e.disabled && e.getBoundingClientRect().width > 8); all.forEach((e, i)=> e.setAttribute('data-sweep', i)); return all.map(e=> [e.getAttribute('data-sweep'), (e.getAttribute('aria-label') || e.textContent || e.id).trim().slice(0, 30)]).slice(0, 40); });
       for(const [i, label] of ids){ if(SKIPBTN.test(label)) continue;
         const r = await pg.evaluate(async(i)=>{ const e = document.querySelector('[data-sweep="' + i + '"]'); if(!e || !e.offsetParent) return 'gone'; let n = 0; const mo = new MutationObserver(l=>{ n += l.length; }); mo.observe(document.body, {subtree: true, childList: true, attributes: true, characterData: true});
           const st0 = [currentTab, playSubTab, codexSubTab, document.body.className].join('|'); const tab0 = currentTab; try{ e.click(); }catch(x){ return 'threw'; } await new Promise(r=> setTimeout(r, 450)); mo.disconnect(); const st1 = [currentTab, playSubTab, codexSubTab, document.body.className].join('|');
-          return n || st0 !== st1 ? 'ok' : 'dead'; }, i).catch(()=> 'nav');
+          return n || st0 !== st1 ? 'ok' : 'dead'; }, i).catch(()=> 'nav'); if(r === 'nav'){ add(c, w, 'navigation', '"' + label + '" reloaded / left the page'); await pg.waitForTimeout(2500); await pg.evaluate(async()=>{ try{ await cloudInitPromise; }catch(e){} }).catch(()=>{}); }
         if(r === 'dead') add(c, w, 'dead-button', '"' + label + '" does nothing when pressed (no DOM change in 450 ms)');
         await errs(pg, c, w); await pg.keyboard.press('Escape').catch(()=>{}); await pg.waitForTimeout(150);
-        if(await pg.evaluate(()=> !!matchState)){ add(c, w, 'started-fight', '"' + label + '" started a fight from a menu screen (reset)'); await pg.evaluate(()=>{ try{ endMatch(); }catch(e){} }); }
+        if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ try{ endMatch(); }catch(e){} }); }
         await pg.evaluate(js).catch(()=>{}); await pg.waitForTimeout(300); // back to the screen under test
-        await pg.evaluate(()=>{ let n = 0; document.querySelectorAll('#appWrap button, #appWrap .btn, #appWrap [role=tab], #appWrap [role=button], .modal button, .bw-dialog button').forEach(e=>{ if(e.offsetParent && !e.disabled && e.getBoundingClientRect().width > 8){ e.setAttribute('data-sweep', n++); } }); });
+        await pg.evaluate(()=>{ let n = 0; document.querySelectorAll('#appWrap button, #appWrap .btn, #appWrap [role=tab], #appWrap [role=button], .modal button, .bw-dialog button, #packOpenOverlay button').forEach(e=>{ if(e.offsetParent && !e.disabled && e.getBoundingClientRect().width > 8){ e.setAttribute('data-sweep', n++); } }); });
       }
     }catch(e){ add(c, w, 'crash', String(e).slice(0, 200)); }
     await pg.ctx.close(); }

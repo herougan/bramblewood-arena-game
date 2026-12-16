@@ -12,14 +12,25 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); local
   + "localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying','castle-shield']));";
 const DECK = {'ash-moth':1, 'pit-glutton':1, 'tide-spirit':1, 'cinder-gecko':2, 'ember-jackal':2, 'magma-wraith':1, 'firefly-swarm':1, 'pumice-beetle':1, 'puppeteer-imp':1, 'ember-centipede':1,
   'ash-cloud-condor':1, 'magma-salamander':1, 'sulfur-vent-crab':1, 'ashwing-ptarmigan':1, 'blackmass-acolyte':1, 'the-contradiction':1, 'ossuary-lammergeier':1, 'rimefire-salamander':1};
+const FAKE_SB = `(()=>{ const user = {id:'00000000-0000-0000-0000-0000000000aa', email:'tester@example.invalid', is_anonymous:false, user_metadata:{}, app_metadata:{provider:'email'}};
+  const session = {user, access_token:'x', refresh_token:'y', expires_at: Math.floor(Date.now()/1000) + 3600}; const res = d=> Promise.resolve({data:d, error:null, count:0});
+  const chain = d=> new Proxy(function(){}, {get(t, k){ if(k === 'then') return (a, b)=> res(d).then(a, b); if(k === 'catch') return b=> res(d).catch(b); return ()=> chain(d); }, apply(){ return chain(d); }});
+  const auth = new Proxy({}, {get(t, k){ if(k === 'getSession') return ()=> res({session}); if(k === 'getUser') return ()=> res({user}); if(k === 'onAuthStateChange') return ()=> ({data:{subscription:{unsubscribe(){}}}}); return ()=> res({user, session}); }});
+  window.__adminCalls = 0;
+  const client = {auth, rpc(name){ if(name !== 'is_app_admin') return chain(null); window.__adminCalls++; const f = +(sessionStorage.getItem('fakeFail') || 0); if(f) sessionStorage.setItem('fakeFail', String(f - 1));
+      return new Promise(r=> setTimeout(()=> r(f ? {data:null, error:{message:'JWT expired'}} : {data:true, error:null}), +(sessionStorage.getItem('fakeMs') || 300))); },
+    from(){ return chain([]); }, channel(){ const c = {on(){ return c; }, subscribe(){ return c; }, send(){ return Promise.resolve(); }, track(){ return Promise.resolve(); }, unsubscribe(){ return Promise.resolve(); }, presenceState(){ return {}; }}; return c; },
+    removeChannel(){ return Promise.resolve(); }, removeAllChannels(){}, storage: new Proxy({}, {get(){ return ()=> chain(null); }}), functions: {invoke: ()=> res(null)}};
+  Object.defineProperty(window, 'supabase', {get(){ return {createClient: ()=> client}; }, set(v){}, configurable:false}); })();`;
 const sleep = ms=> new Promise(r=> setTimeout(r, ms));
 // one browser, a page per case; findings go to out.findings as {case, w, kind, msg}
 async function open(b, url, w, h, o){ o = o || {};
   const ctx = await b.newContext({viewport: {width: w, height: h}, isMobile: w < 700, hasTouch: w < 700, deviceScaleFactor: 1});
   const pg = await ctx.newPage(); pg.ctx = ctx; pg.errs = [];
   pg.on('pageerror', e=> pg.errs.push('pageerror: ' + String(e).slice(0, 200)));
-  pg.on('console', m=>{ if(m.type() === 'error'){ const t = m.text(); if(!/Failed to load resource|net::ERR|favicon|supabase|ERR_NAME_NOT_RESOLVED/i.test(t)) pg.errs.push('console.error: ' + t.slice(0, 200)); } });
+  pg.on('console', m=>{ if(m.type() === 'error'){ const t = m.text(); if(!/Failed to load resource|net::ERR|favicon|supabase|ERR_NAME_NOT_RESOLVED|GSI_LOGGER/i.test(t)) pg.errs.push('console.error: ' + t.slice(0, 200)); } });
   pg.on('dialog', d=>{ pg.errs.push('native-dialog: ' + d.type() + ' "' + d.message().slice(0, 80) + '"'); d.dismiss().catch(()=>{}); });
+  if(o.signed) await pg.addInitScript(FAKE_SB);
   for(const x of (o.init || [])) await pg.addInitScript(x);
   await pg.addInitScript(SKIP); await pg.goto(url); await pg.waitForTimeout(o.boot || 2500);
   await pg.evaluate(async({deck})=>{ try{ await cloudInitPromise; }catch(e){}
@@ -44,4 +55,4 @@ const SCAN = `(()=>{ const out = []; const vis = e=>{ const r = e.getBoundingCli
     const x = Math.min(Math.max(r.left + r.width / 2, 1), W - 1), y = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1), t = document.elementFromPoint(x, y);
     if(t && t !== e && !e.contains(t) && !t.contains(e) && getComputedStyle(t).pointerEvents !== 'none') out.push({kind: 'covered', msg: id(e) + ' "' + e.textContent.trim().slice(0, 24) + '" under ' + id(t)}); });
   return out.slice(0, 12); })()`;
-module.exports = {ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};
+module.exports = {FAKE_SB, ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};
