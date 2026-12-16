@@ -574,6 +574,20 @@
    "updated": "2026-12-16T15:12:09",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "ECON4",
+   "kind": "ui",
+   "branch": "econ4",
+   "worktree": "/home/claude/wt-econ4",
+   "agent": "a2785329d2af27d3f",
+   "brief": "/home/claude/briefs/econ4.md",
+   "log": "/home/claude/wt-econ4/docs/design/econ4-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T15:45:21",
+   "updated": "2026-12-16T15:45:21",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
