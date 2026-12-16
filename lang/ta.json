@@ -5732,5 +5732,6 @@
  "{v1} Ore": "{v1} தாது",
  "Ore": "தாது",
  "Ore, from defeating Conquest leaders": "தாது, வெற்றி தலைவர்களைத் தோற்கடிப்பதால்",
- "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "பெயரிடப்பட்ட வெற்றித் தலைவரை (முதலாளி/ரெய்டு முதலாளி) தோற்கடித்தால் தாது கிடைக்கும்"
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "பெயரிடப்பட்ட வெற்றித் தலைவரை (முதலாளி/ரெய்டு முதலாளி) தோற்கடித்தால் தாது கிடைக்கும்",
+ "{finish} opens on Map {n}.": "{finish} வரைபடம் {n} இல் திறக்கும்."
 }

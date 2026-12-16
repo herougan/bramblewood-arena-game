@@ -5730,5 +5730,6 @@
  "{v1} Ore": "{v1} Minerai",
  "Ore": "Minerai",
  "Ore, from defeating Conquest leaders": "Minerai, pour avoir vaincu des chefs de Conquête",
- "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Vaincre un chef de Conquête nommé (Boss/Boss de raid) rapporte du Minerai"
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Vaincre un chef de Conquête nommé (Boss/Boss de raid) rapporte du Minerai",
+ "{finish} opens on Map {n}.": "{finish} s'ouvre à la Carte {n}."
 }

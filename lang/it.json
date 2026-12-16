@@ -5731,5 +5731,6 @@
  "{v1} Ore": "{v1} Minerale",
  "Ore": "Minerale",
  "Ore, from defeating Conquest leaders": "Minerale, per aver sconfitto i capi della Conquista",
- "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Sconfiggere un capo della Conquista con nome (Boss/Boss di raid) dà Minerale"
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Sconfiggere un capo della Conquista con nome (Boss/Boss di raid) dà Minerale",
+ "{finish} opens on Map {n}.": "{finish} si apre alla Mappa {n}."
 }

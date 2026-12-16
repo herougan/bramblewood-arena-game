@@ -1,0 +1,19 @@
+{
+ "tx": {
+  "ui.finish11-locked": {
+   "en": "{finish} opens on Map {n}.",
+   "fr": "{finish} s'ouvre à la Carte {n}.",
+   "de": "{finish} öffnet sich auf Karte {n}.",
+   "es": "{finish} se abre en el Mapa {n}.",
+   "it": "{finish} si apre alla Mappa {n}.",
+   "pt": "{finish} abre no Mapa {n}.",
+   "tl": "Magbubukas ang {finish} sa Mapa {n}.",
+   "ta": "{finish} வரைபடம் {n} இல் திறக்கும்.",
+   "id": "{finish} terbuka di Peta {n}.",
+   "zh-Hans": "{finish}在地图{n}开启。",
+   "zh-Hant": "{finish}在地圖{n}開啟。",
+   "ja": "{finish}はマップ{n}で解放。",
+   "ko": "{finish}은(는) 지도 {n}에서 열립니다."
+  }
+ }
+}

@@ -79,12 +79,14 @@ const pois = (lam, i)=>{ let p = Math.exp(-lam); for(let k = 1; k <= i; k++) p *
 const pBelow = (lam, k)=>{ let s = 0; for(let i = 0; i < k; i++) s += pois(lam, i); return s; };
 const poisMin = (lam, k)=>{ let s = 0; for(let i = 0; i < k; i++) s += i * pois(lam, i); return s + k * (1 - pBelow(lam, k)); }; // E[min(X, k)]
 const cap = id=> G.maxCopiesForRarity(DEFS[id].rarity);
+// ECON3 (FINISH11): the game as built reads its own finish ladder (REFINE_LADDER: Foil, Hex costs and the Map each opens on), so "current" shows the build.
+const SRC_FIN = (()=>{ try{ const a = B.src.indexOf('const REFINE_LADDER = ['), b = B.src.indexOf('function copyRefineRank'); const L = new Function('adminModeEnabled', 'devModeEnabled', 'playerMapReach', B.src.slice(a, b) + '\nreturn REFINE_LADDER;')(false, false, ()=> 0); return {finishes: [L[1].cost, L[2].cost], finishesFrom: L[1].map != null ? L[1].map : 24}; }catch(e){ return {finishes: [{dust: 220, gold: 550}, {dust: 330, gold: 825}], finishesFrom: 24}; } })();
 let CHEST_METAL = null; // ECON2-B in the econ2 run
 const shopPack = id=>{ const p = N.SHOP.find(x=> x.id === id); return {cards: p.cards, cost: p.cost, metal: id === 'silver' && CHEST_METAL != null ? CHEST_METAL : (p.metal || 0), dust: econ.econScale('packDust', 'dust', UC.materiaUnit.dust * (N.MAT[id] || 0) / 100)}; };
 
 // ---------- one player, day by day ----------
 function run(PL, planName){
-  const E2 = planName === 'econ2' ? ECON2 : null, sale = E2 ? E2.sale : N.SALE; CHEST_METAL = E2 ? E2.chestMetal : null;
+  const E2 = planName === 'econ2' ? ECON2 : null, FIN = E2 || SRC_FIN, sale = E2 ? E2.sale : N.SALE; CHEST_METAL = E2 ? E2.chestMetal : null;
   const W = Object.assign({}, START), lam = {}, deck = [], src = {}, days = [];
   A.deck.forEach(([r, k])=>{ for(let i = 0; i < k; i++) deck.push({r, lv: 1}); });
   const covers = []; let bought = 0, n = 0, fi = 0, left = null, capE = N.ENERGY_MAX_BASE, nest = 0, forgeSt = 0, forgeTier = 1, melted = 0, packs = 0, packCards = 0, trekPts = 0, trekTier = 0, cover = null, blockedDays = 0, forgeSpent = 0;
@@ -122,7 +124,7 @@ function run(PL, planName){
       while(guard++ < 3000 && W.gold - s.cost.gold >= reserve){ W.gold -= s.cost.gold; earn('packs', 'dust', s.dust); earn('packs', metalKey, s.metal); addPack(TIER_OF[id], s.cards); packs++; bought++; } } };
   let finishes = 0; // ECON2-D: Foil then Hex on the 20 deck cards (40 at most), with half the Dust over the next 3 maps' bill
   const buyFinishes = reserveGold=>{ const bill = [1, 2, 3].reduce((s, k)=> s + nextNeed(n + k).dust, 0); let budget = Math.max(0, W.dust - bill) / 2;
-    while(finishes < 2 * deck.length){ const f = E2.finishes[finishes < deck.length ? 0 : 1]; if(budget < f.dust || W.gold - f.gold < reserveGold) break; budget -= f.dust; W.dust -= f.dust; W.gold -= f.gold; finishes++; } };
+    while(finishes < 2 * deck.length){ const f = FIN.finishes[finishes < deck.length ? 0 : 1]; if(budget < f.dust || W.gold - f.gold < reserveGold) break; budget -= f.dust; W.dust -= f.dust; W.gold -= f.gold; finishes++; } };
   const meltAll = ()=>{ let dis = 0; Object.entries(lam).forEach(([id, l])=>{ dis += (l - poisMin(l, cap(id))) * (UC.disenchantDust[cls(DEFS[id].rarity)] || 5); }); earn('melt', 'dust', dis - melted); melted = dis; };
   const readCover = ()=>{ const nextMain = MAIN[n + 1], bp = nextMain && PRO[nextMain.id] && (PRO[nextMain.id].bpro || [])[0]; if(!bp) return;
     let needC = 0, have = 0; Object.entries(bp.deck).forEach(([id, k])=>{ if(!DEFS[id] || !G.basicPackTierOf(DEFS[id])) return; needC += k; have += poisMin(lam[id] || 0, k); });
@@ -132,7 +134,7 @@ function run(PL, planName){
     const fp = N.FREE[n]; if(fp && TIER_OF[fp]){ const s = shopPack(fp); addPack(TIER_OF[fp], s.cards); packs++; earn('packs', 'dust', s.dust); earn('packs', metalKey, s.metal); }
     const st = nest < 2 && n >= 3 ? N.STAMINA.nest.costs[nest] : (n >= 11 && forgeSt < 4 ? N.STAMINA.forge.costs[forgeSt] : null), nx = nextNeed(n + 1);
     if(st && W.dust - nx.dust > st.dust + 200){ W.dust -= st.dust; capE += 5; if(nest < 2) nest++; else forgeSt++; }
-    if(E2 && E2.finishes && n >= E2.finishesFrom) buyFinishes(nx.gold);
+    if(FIN.finishes && n >= FIN.finishesFrom) buyFinishes(nx.gold);
     buyPacks(n + 1 >= 11 ? nx.gold : 0); meltAll(); readCover(); };
   // The surplus: Dust over the next 3 maps' reference bill, and how far that Dust alone would lift the deck, up to the highest level open at
   // the map reached (Level 4 needs Forge tier 2, Map 13; Levels 5+ the level gate and Forge tier 3, Map 16; tier costs left out).
@@ -165,7 +167,7 @@ function run(PL, planName){
       const pay = firstPay(f); earn('firstClears', 'gold', pay.gold); earn('firstClears', 'dust', pay.dust); left = null; fi++;
       if(fi >= ROAD_FIGHTS.length || ROAD_FIGHTS[fi].n !== n){ mapEnd(); n = fi < ROAD_FIGHTS.length ? ROAD_FIGHTS[fi].n : 21; arrived = false; delete deck.__paid; }
     }
-    if(fi >= ROAD_FIGHTS.length){ if(E2 && E2.finishes) buyFinishes(0); buyPacks(0); meltAll(); } // Map 20 cleared: Maps 21+ are not in the road measure; the day's Energy goes to repeats and the Leaves to packs
+    if(fi >= ROAD_FIGHTS.length){ if(FIN.finishes && FIN.finishesFrom <= 20) buyFinishes(0); buyPacks(0); meltAll(); } // Map 20 cleared: Maps 21+ are not in the road measure; the day's Energy goes to repeats and the Leaves to packs
     if(E > 1e-9){ const rp = repeatPay(); earn('repeats', 'gold', E * rp.gold); earn('repeats', 'dust', E * rp.dust); if(blocked) blockedDays++; }
     if(!bought) reads.leavesPeakBeforeShop = Math.max(reads.leavesPeakBeforeShop, W.gold); reads.mostPacksOneDay = Math.max(reads.mostPacksOneDay, bought - bought0);
     const inc = {}; Object.keys(src).forEach(s=>{ if(typeof src[s] !== 'object') return; inc[s] = {}; Object.keys(src[s]).forEach(k=> inc[s][k] = src[s][k] - ((day0[s] || {})[k] || 0)); });

@@ -29,4 +29,18 @@ for(const c of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-H
 ok(TEXT['ui.tx-agg-metal'] === 'Metal' && TEXT['ui.e22-res-metal'] === 'Metal' && /\{n\} Metal/.test(TEXT['ui.sk-mining']), '2. the in-fight Metal keeps its name');
 ok(/grantCurrency\('metal'/.test(src), '2. the internal key stays metal');
 
+// ---------- 3. FINISH11 ----------
+{ const a = src.indexOf('const REFINE_LADDER = ['), b = src.indexOf('function copyRefineRank'); const L = new Function('adminModeEnabled', 'devModeEnabled', 'playerMapReach', src.slice(a, b) + '\nreturn {L: REFINE_LADDER, open: refineStepOpen, map: refineStepMap};');
+  const mk = reach=> L(false, false, ()=> reach);
+  const R = mk(11), by = k=> R.L.find(x=> x.key === k);
+  ok(by('auto').cost.dust === 400 && by('auto').cost.gold === 200 && by('hex').cost.dust === 600 && by('hex').cost.gold === 300, '3. Foil 400 Dust + 200 Leaves, Hex 600 + 300 (REFINE_COST_MULT included)');
+  ok(R.map(by('auto')) === 11 && R.map(by('hex')) === 11 && ['etched', 'ice', 'reverse', 'prism', 'gold'].every(k=> R.map(by(k)) === 24), '3. Foil and Hex open on Map 11, the rest on Map 24');
+  ok(by('etched').cost.dust === 440 && by('etched').cost.gold === 1100, '3. the rest keep their price (Etched 440 + 1100)');
+  ok(R.open(by('auto')) && R.open(by('hex')) && !R.open(by('etched')), '3. at Map 11: Foil and Hex open, Etched shut');
+  ok(!mk(10).open(by('auto')) && mk(24).open(by('etched')), '3. below Map 11 nothing opens; Map 24 opens the rest'); }
+ok(/refine:11\b/.test(src), '3. RES3_FORGE_TAB_MAP.refine is 11');
+ok(/if\(!next \|\| !refineStepOpen\(next\) \|\| !canAffordCost\(next\.cost\)\) return null;/.test(src), '3. refineCard refuses a shut step');
+ok(TEXT['ui.finish11-locked'] === '{finish} opens on Map {n}.', '3. the locked-step text exists');
+for(const c of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8')); ok(L['{finish} opens on Map {n}.'], `3. ${c} has the locked-step row`); }
+
 console.log(fail ? `econ3-2026-12-16: ${fail} of ${n} checks failed` : `econ3-2026-12-16: ${n} checks passed`); process.exit(fail ? 1 : 0);

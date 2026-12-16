@@ -5730,5 +5730,6 @@
  "{v1} Ore": "{v1} 鉱石",
  "Ore": "鉱石",
  "Ore, from defeating Conquest leaders": "鉱石：征服のリーダーを倒して入手",
- "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "名のある征服のリーダー（ボス／レイドボス）を倒すと鉱石が手に入る"
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "名のある征服のリーダー（ボス／レイドボス）を倒すと鉱石が手に入る",
+ "{finish} opens on Map {n}.": "{finish}はマップ{n}で解放。"
 }

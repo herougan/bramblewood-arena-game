@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=28d3a965d6", "es": "assets/lang/es.js?v=67118e8856", "fr": "assets/lang/fr.js?v=c9c3932b35", "id": "assets/lang/id.js?v=b0dfe0f073", "it": "assets/lang/it.js?v=ecd49d1c0a", "ja": "assets/lang/ja.js?v=ce6926ae43", "ko": "assets/lang/ko.js?v=0c98ee6a13", "pt": "assets/lang/pt.js?v=25048a9b5d", "ta": "assets/lang/ta.js?v=58ed44866c", "tl": "assets/lang/tl.js?v=5dd65d7b47", "zh-Hans": "assets/lang/zh-Hans.js?v=6dbd940971", "zh-Hant": "assets/lang/zh-Hant.js?v=ff520e9e96"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5d51ff235c", "es": "assets/lang/es.js?v=2a88742687", "fr": "assets/lang/fr.js?v=de52a3f3f8", "id": "assets/lang/id.js?v=2d39aaabae", "it": "assets/lang/it.js?v=ef86783e1f", "ja": "assets/lang/ja.js?v=54f298a741", "ko": "assets/lang/ko.js?v=9c15f4503e", "pt": "assets/lang/pt.js?v=f5871b7144", "ta": "assets/lang/ta.js?v=d40090dbc8", "tl": "assets/lang/tl.js?v=86effcc61a", "zh-Hans": "assets/lang/zh-Hans.js?v=b895265493", "zh-Hant": "assets/lang/zh-Hant.js?v=215a1dce6d"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32179,7 +32179,8 @@ const TEXT =  {
   "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})",
   "ui.ore1-plus": "🔩 +{n} Ore",
   "ui.ore1-n": "🔩 {n} Ore",
-  "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders"
+  "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders",
+  "ui.finish11-locked": "{finish} opens on Map {n}."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

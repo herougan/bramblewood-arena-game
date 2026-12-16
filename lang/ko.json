@@ -5732,5 +5732,6 @@
  "{v1} Ore": "{v1} 광석",
  "Ore": "광석",
  "Ore, from defeating Conquest leaders": "광석, 정복 지도자를 물리쳐 얻음",
- "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "이름 있는 정복 지도자(보스/레이드 보스)를 물리치면 광석을 얻음"
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "이름 있는 정복 지도자(보스/레이드 보스)를 물리치면 광석을 얻음",
+ "{finish} opens on Map {n}.": "{finish}은(는) 지도 {n}에서 열립니다."
 }

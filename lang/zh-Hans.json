@@ -5730,5 +5730,6 @@
  "{v1} Ore": "{v1} 矿石",
  "Ore": "矿石",
  "Ore, from defeating Conquest leaders": "矿石，来自击败征服首领",
- "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "击败有名的征服首领（Boss/突袭Boss）可获得矿石"
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "击败有名的征服首领（Boss/突袭Boss）可获得矿石",
+ "{finish} opens on Map {n}.": "{finish}在地图{n}开启。"
 }

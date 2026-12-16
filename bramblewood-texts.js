@@ -4463,7 +4463,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})",
   "ui.ore1-plus": "🔩 +{n} Ore",
   "ui.ore1-n": "🔩 {n} Ore",
-  "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders"
+  "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders",
+  "ui.finish11-locked": "{finish} opens on Map {n}."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

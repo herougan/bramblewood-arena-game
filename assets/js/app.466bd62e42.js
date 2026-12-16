@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b8ea90327e31', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '81cb77d13933', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -12675,8 +12675,8 @@ function migrateEnchantsToSockets(){
 if(typeof setTimeout === 'function') setTimeout(()=>{ try{ if(copyModelOn() && migrateEnchantsToSockets()) invalidateCardDefs(); }catch(e){} }, 0);
 const REFINE_LADDER = [
   {key:null, label:'Plain'},
-  {key:'auto', label:'Foil', cost:{dust:200, gold:500}},
-  {key:'hex', label:'Hex', cost:{dust:300, gold:750}},
+  {key:'auto', label:'Foil', map:11, exact:true, cost:{dust:400, gold:200}},
+  {key:'hex', label:'Hex', map:11, exact:true, cost:{dust:600, gold:300}},
   {key:'etched', label:'Etched', cost:{dust:400, gold:1000}},
   {key:'ice', label:'Cracked ice', cost:{dust:500, gold:1250}},
   {key:'reverse', label:'Reverse', cost:{dust:600, gold:1500}},
@@ -12684,7 +12684,10 @@ const REFINE_LADDER = [
   {key:'gold', label:'Gold leaf', cost:{dust:1000, gold:2250, gems:10}},
 ];
 const REFINE_COST_MULT = 1.1;
-REFINE_LADDER.forEach(st=>{ if(st.cost) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
+const REFINE_MAP_REST = 24;
+function refineStepMap(st){ return st && st.map != null ? st.map : REFINE_MAP_REST; }
+function refineStepOpen(st){ if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true; let reach = 999; try{ reach = playerMapReach(); }catch(e){} return !!st && reach >= refineStepMap(st); }
+REFINE_LADDER.forEach(st=>{ if(st.cost && !st.exact) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
 function copyRefineRank(c){
   if(!c || !c.foil) return 0;
   const i = REFINE_LADDER.findIndex(r=> r.key === (c.finish || 'auto'));
@@ -12699,7 +12702,7 @@ function canAffordCost(c){ return (myCurrencies.dust||0) >= (c.dust||0) && (myCu
 function refineCard(id, idx){
   const i = idx != null && idx >= 0 ? idx : bestCopyIndex(id); if(i < 0 || !(myCardCopies[id]||[])[i]) return null;
   const c = myCardCopies[id][i], r = copyRefineRank(c), next = REFINE_LADDER[r+1];
-  if(!next || !canAffordCost(next.cost)) return null;
+  if(!next || !refineStepOpen(next) || !canAffordCost(next.cost)) return null;
   myCurrencies.dust -= next.cost.dust||0; myCurrencies.gold -= next.cost.gold||0; myCurrencies.gems -= next.cost.gems||0; saveCurrencies();
   c.foil = true; if(next.key === 'auto') delete c.finish; else c.finish = next.key;
   saveCardCopies();
@@ -43439,7 +43442,7 @@ function rollMateriaDrops(node, isFirstClear, rank){
   Object.entries(out).forEach(([id, n])=>{ for(let i = 0; i < n; i++) unlockCardForPlayer(id, 'materia'); });
   return out;
 }
-const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:24, castles:28, enchant:34};
+const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:11  , castles:28, enchant:34};
 const RES3_FORGE_TAB_TEASED = new Set(['castles']);
 function res3ForgeTabOpen(k){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true;
@@ -43461,7 +43464,7 @@ const FORGE_MODES = {
 function forgeReadyFor(id){
   if(forgeMode==='smith' || forgeMode==='facility' || forgeMode==='raid') return false;
   if(forgeMode==='fuse'){ const d = getCardDefs()[id]; return !!d && fuseAllCountFor(id, maxCopiesForRarity(d.rarity)) > 0; }
-  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && canAffordCost(nx.cost)); }
+  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && refineStepOpen(nx) && canAffordCost(nx.cost)); }
   if(forgeMode==='enchant'){ const d = getCardDefs()[id]; if(!d || !cardHasSocket(d)) return false; socketsNormalize(id); const st = materiaStore(), m = myCardSockets[id] || {};
     const cap = socketSlotsOf(d); return (myCardCopies[id]||[]).some(c=> c && c.uid && gemParts(m[c.uid]).length < cap) && socketGemChoices().some(k=> (st[k.id]||0) > 0) && canAffordCost(socketCost(d, 'apply')); }
   const L = getCardLevel(id); return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false));
@@ -43519,7 +43522,8 @@ function refineAnvilHTML(id, sel){
     <div class="rf-ladder" aria-label="Finish ladder">${ladder}</div>
     <p class="forge-note">${(myCardCopies[id]||[]).length > 1 ? escapeHtml(TX('ui.fg-finish-this-copy', {n:(myCardCopies[id]||[]).length})) : escapeHtml(TX('ui.fg-finish-only-copy'))} ${copy && copy.shiny ? 'It stays Shiny.' : ''}</p>
     ${next ? `
-      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost)?'':'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
+      ${refineStepOpen(next) ? '' : `<p class="forge-note">${escapeHtml(TX('ui.finish11-locked', {finish: _t(next.label), n: refineStepMap(next)}))}</p>`}
+      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost) && refineStepOpen(next) ? '' : 'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
     ` : `<p class="forge-note forge-done">The finest finish there is. 🏆</p>`}`;
 }
 function socketGemName(k){ const p = gemParts(k); if(p.length > 1) return p.map(socketGemName).join(' + '); const m = socketKind(k); return m ? TX('ui.h1-gem-' + m.id) : String(k || ''); }
