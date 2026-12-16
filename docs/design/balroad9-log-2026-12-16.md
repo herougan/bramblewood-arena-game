@@ -46,3 +46,9 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
   6 kept (2-1, 3-3, 3-5, 11-4, 17-1, 20-1; all but 3-3 random decks), 2 dropped (1-2, 2-5). No move closes 2+ on A for 17-7, 4-1, 4-5,
   2-2, 2-3, 2-4, 6-1, 6-2, 6-3, 6-4 (one-step, two-step and 24 random legal decks each). The 17 together pass combo.js; applied
   (balroad9-fixes-r2 / -r3, notes give the full change from the deck before), read back 17/17, rebuilt, unit-themes regenerated.
+- 12:10 rounds 2-3 report on C (run 49713842999, at 70a8a5682, balroad9-c2): main 129 in band / 133 within 10 / 0 beyond 20 (c1 126 / 133 / 0,
+  baseline 114 / 130 / 0); side 12 / 12 / 1 (= baseline). Main stop rule met (128+, 0 beyond 20): no round 4. On A2 / B2 (merged bases)
+  main 132 / 130 in band. Side: every side fight out of band on A or B is bound: 3-A-1 / 3-A-2 have no legal deck (lists of 2-3 cards: only
+  a list change reaches them, as BALROAD8 did for side 8), 3-A-4 / 3-A-5 only a lower Health (BALROAD5-3, the 11-04 rule); 8-A-4 sits in band
+  on A and B. So no side round. Main fights left out on the pooled reading, none movable by the swap rules (one step, two steps, 24 random
+  legal decks): 1-1, 1-2, 2-2, 2-4, 6-2 (too easy, the lists' strongest decks), 17-7 (too hard; BALROAD5-3), 4-1, 6-3, 4-5, 2-5, 17-1.
