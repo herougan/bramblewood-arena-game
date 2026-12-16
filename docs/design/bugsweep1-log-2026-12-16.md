@@ -32,3 +32,7 @@ Read this first if resumed after a restart.
 - pairs2 (143,376 boards, no-def / slot-clash / frac): 0 failing.
 - BUG-4 found + fixed: Endurance, Thanatosis and Undead's return set Health to 1 whatever the max; Irradiation had drained Bar-headed Goose Leader's max to 0, Endurance left it 1 / 0. Each save now lifts max Health to at least 1 (who lives is unchanged). Test BUG-4 (3 checks, red before).
 - tests so far (after BUG-3): smoke 7/7; bugsweep1|card-matrix|e5det|keywords|trigger-layers|hn|eng26|eng33: 26/26 (card matrix: no golden change).
+- run bs1-d (60,000 games, every check, every game replayed): 0 failing. pairs3 (319 items, 152,801 boards): 0 failing. run bs1-e (40,000 games, coverage): 0 failing.
+- road (road-measure.yml, 400 games, seed 9100): before batch-1023e run 49687951248, after bugsweep1 run 49692259227: all 164 fights the same win rate. Main 142: 114 in band / 128 within 10 / 0 beyond 20; Side 15: 11 / 13 / 1. The CPU did not change.
+- inventory regenerated with the fuzz column (bs1-e). Never reached by the fuzzer: 16 triggers, 31 actions, 39 event types (mostly paths outside a conquest fight: Wildpath perks, raids; or on no card); 10 keys read 0 only because the fuzzer records the flat keys after the skill-params expansion (speed -> swift). The pairwise sweep plays every key and trigger a card carries.
+- local tests after the last engine change: card-matrix, e5det, bugsweep1 3/3; scenarios|two-player|async-raid|raid|keywords|trigger-layers|eng33|eng9-|sknew1|hn|eng26|irrad 46 passed, 1 cached.
