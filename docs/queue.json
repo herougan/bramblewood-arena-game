@@ -319,9 +319,9 @@
    "log": "/home/claude/wt-free/docs/design/freecard1-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T07:48:56",
-   "updated": "2026-12-16T07:48:56",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T08:25:09",
+   "last_log_line": "- 08:40 tests: smoke 2 passed, 5 cached; decisions-2026-10-18 1 passed. Pushed freecard1 1fcbd846c. Reported. DONE.",
+   "review": "SHIP"
   },
   {
    "id": "TESTFIX1216",
