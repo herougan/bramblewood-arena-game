@@ -186,7 +186,7 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
     await c.push(); await flush(); ok(c.sent.length === 3 && !('raid_shards' in c.sent[2]), `4. ${label}: the next save inside the 10 minutes leaves them out`); }
   const c = mk([{code: 'PGRST204', message: "Could not find the 'raid_shards' column of 'player_currencies' in the schema cache"}]); await c.push(); await flush();
   ok(c.sent.length === 2 && c.st().col === false && c.st().hold === 0, '4. a missing column still turns the shards off for the session (as before)');
-  ok(/if\(cloudShardsColumn !== false && Date\.now\(\) >= cloudShardsHoldUntil\) row\.raid_shards = /.test(push), '4. the push sends the shards unless held back');
+  ok(/if\(cloudShardsColumn !== false\) row\.raid_shards = [^\n]*\n\s*if\(Date\.now\(\) < cloudShardsHoldUntil\) delete row\.raid_shards;/.test(push), '4. the push sends the shards unless held back');
 }
 
 // ======================================================================= 5. the dispute path

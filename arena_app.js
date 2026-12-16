@@ -15560,7 +15560,8 @@ function cloudPushCurrencies(){
     const row = { profile_id: cloudUserId, gold: myCurrencies.gold, gems: myCurrencies.gems, dust: myCurrencies.dust, metal: myCurrencies.metal||0, raid_points: myCurrencies.raidPoints||0, raid_points_updated_at: myCurrencies.raidPointsUpdatedAt||new Date().toISOString() };
     // 2026-10-19 (package RC): + the raid trophy shards, in the proposed raid_shards column; a server without it says so once, and the
     // row goes again without it (and without it from then on, this session), as the card copies' column does
-    if(cloudShardsColumn !== false && Date.now() >= cloudShardsHoldUntil) row.raid_shards = raidShardsClean(myCurrencies.raidShards); // + SECREV3: not while held back
+    if(cloudShardsColumn !== false) row.raid_shards = raidShardsClean(myCurrencies.raidShards);
+    if(Date.now() < cloudShardsHoldUntil) delete row.raid_shards; // SECREV3 (2026-12-16): not while held back after a refusal
     if(cloudBlossomsColumn !== false) row.blossoms = Math.max(0, Math.floor(myCurrencies.blossoms || 0)); // 2026-10-30 (ECON1): the proposed blossoms column
     // 2026-10-30 (ECON1): a missing proposed column (raid_shards or blossoms) is dropped from the row, once, and the row goes again
     const retry = (error, n)=>{ let again = false;
