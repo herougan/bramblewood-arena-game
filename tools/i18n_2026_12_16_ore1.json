@@ -1,0 +1,110 @@
+{
+ "tx": {
+  "ui.ore1-plus": {
+   "en": "🔩 +{n} Ore",
+   "fr": "🔩 +{n} Minerai",
+   "de": "🔩 +{n} Erz",
+   "es": "🔩 +{n} Mineral",
+   "it": "🔩 +{n} Minerale",
+   "pt": "🔩 +{n} Minério",
+   "tl": "🔩 +{n} Mineral",
+   "ta": "🔩 +{n} தாது",
+   "id": "🔩 +{n} Bijih",
+   "zh-Hans": "🔩 +{n} 矿石",
+   "zh-Hant": "🔩 +{n} 礦石",
+   "ja": "🔩 +{n} 鉱石",
+   "ko": "🔩 +{n} 광석"
+  },
+  "ui.ore1-n": {
+   "en": "🔩 {n} Ore",
+   "fr": "🔩 {n} Minerai",
+   "de": "🔩 {n} Erz",
+   "es": "🔩 {n} Mineral",
+   "it": "🔩 {n} Minerale",
+   "pt": "🔩 {n} Minério",
+   "tl": "🔩 {n} Mineral",
+   "ta": "🔩 {n} தாது",
+   "id": "🔩 {n} Bijih",
+   "zh-Hans": "🔩 {n} 矿石",
+   "zh-Hant": "🔩 {n} 礦石",
+   "ja": "🔩 {n} 鉱石",
+   "ko": "🔩 {n} 광석"
+  },
+  "results.metal": {
+   "en": "🔩 {v1} Ore",
+   "fr": "🔩 {v1} Minerai",
+   "de": "🔩 {v1} Erz",
+   "es": "🔩 {v1} Mineral",
+   "it": "🔩 {v1} Minerale",
+   "pt": "🔩 {v1} Minério",
+   "tl": "🔩 {v1} Mineral",
+   "ta": "🔩 {v1} தாது",
+   "id": "🔩 {v1} Bijih",
+   "zh-Hans": "🔩 {v1} 矿石",
+   "zh-Hant": "🔩 {v1} 礦石",
+   "ja": "🔩 {v1} 鉱石",
+   "ko": "🔩 {v1} 광석"
+  },
+  "ui.econ3-metal": {
+   "en": "Ore",
+   "fr": "Minerai",
+   "de": "Erz",
+   "es": "Mineral",
+   "it": "Minerale",
+   "pt": "Minério",
+   "tl": "Mineral",
+   "ta": "தாது",
+   "id": "Bijih",
+   "zh-Hans": "矿石",
+   "zh-Hant": "礦石",
+   "ja": "鉱石",
+   "ko": "광석"
+  },
+  "ui.ore1-forge-tip": {
+   "en": "Ore, from defeating Conquest leaders",
+   "fr": "Minerai, pour avoir vaincu des chefs de Conquête",
+   "de": "Erz, für das Besiegen von Eroberungsanführern",
+   "es": "Mineral, por derrotar a líderes de Conquista",
+   "it": "Minerale, per aver sconfitto i capi della Conquista",
+   "pt": "Minério, por derrotar líderes da Conquista",
+   "tl": "Mineral, mula sa pagtalo sa mga pinuno ng Conquest",
+   "ta": "தாது, வெற்றி தலைவர்களைத் தோற்கடிப்பதால்",
+   "id": "Bijih, dari mengalahkan pemimpin Penaklukan",
+   "zh-Hans": "矿石，来自击败征服首领",
+   "zh-Hant": "礦石，來自擊敗征服首領",
+   "ja": "鉱石：征服のリーダーを倒して入手",
+   "ko": "광석, 정복 지도자를 물리쳐 얻음"
+  },
+  "results.defeating-a-named-conquest-leader-boss": {
+   "en": "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore",
+   "fr": "Vaincre un chef de Conquête nommé (Boss/Boss de raid) rapporte du Minerai",
+   "de": "Das Besiegen eines benannten Eroberungsanführers (Boss/Raid-Boss) bringt Erz",
+   "es": "Derrotar a un líder de Conquista con nombre (Jefe/Jefe de incursión) da Mineral",
+   "it": "Sconfiggere un capo della Conquista con nome (Boss/Boss di raid) dà Minerale",
+   "pt": "Derrotar um líder de Conquista nomeado (Chefe/Chefe de raide) rende Minério",
+   "tl": "Ang pagtalo sa pinunong may pangalan ng Conquest (Boss/Raid Boss) ay nagbibigay ng Mineral",
+   "ta": "பெயரிடப்பட்ட வெற்றித் தலைவரை (முதலாளி/ரெய்டு முதலாளி) தோற்கடித்தால் தாது கிடைக்கும்",
+   "id": "Mengalahkan pemimpin Penaklukan bernama (Bos/Bos Raid) memberi Bijih",
+   "zh-Hans": "击败有名的征服首领（Boss/突袭Boss）可获得矿石",
+   "zh-Hant": "擊敗有名的征服首領（Boss/突襲Boss）可獲得礦石",
+   "ja": "名のある征服のリーダー（ボス／レイドボス）を倒すと鉱石が手に入る",
+   "ko": "이름 있는 정복 지도자(보스/레이드 보스)를 물리치면 광석을 얻음"
+  }
+ },
+ "pack": {
+  "Ore": {
+   "fr": "Minerai",
+   "de": "Erz",
+   "es": "Mineral",
+   "it": "Minerale",
+   "pt": "Minério",
+   "tl": "Mineral",
+   "ta": "தாது",
+   "id": "Bijih",
+   "zh-Hans": "矿石",
+   "zh-Hant": "礦石",
+   "ja": "鉱石",
+   "ko": "광석"
+  }
+ }
+}

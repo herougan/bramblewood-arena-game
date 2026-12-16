@@ -5725,5 +5725,11 @@
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Qualquer carta dos Packs 1-5, mais as cartas da estrada ({n} cartas).",
  "Only in World 1 and the Wayfarers’ Hamper": "Só em World 1 e na Cesta dos viajantes",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Mapa 41), ou antes a Cesta dos viajantes",
- "+{n} card{s}": "+{n} cartas"
+ "+{n} card{s}": "+{n} cartas",
+ "+{n} Ore": "+{n} Minério",
+ "{n} Ore": "{n} Minério",
+ "{v1} Ore": "{v1} Minério",
+ "Ore": "Minério",
+ "Ore, from defeating Conquest leaders": "Minério, por derrotar líderes da Conquista",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Derrotar um líder de Conquista nomeado (Chefe/Chefe de raide) rende Minério"
 }

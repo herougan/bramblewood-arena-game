@@ -5725,5 +5725,11 @@
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Kartu apa pun dari Pack 1-5, plus kartu jalanan ({n} kartu).",
  "Only in World 1 and the Wayfarers’ Hamper": "Hanya di World 1 dan Keranjang Pengembara",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Peta 41), atau Keranjang Pengembara sebelumnya",
- "+{n} card{s}": "+{n} kartu"
+ "+{n} card{s}": "+{n} kartu",
+ "+{n} Ore": "+{n} Bijih",
+ "{n} Ore": "{n} Bijih",
+ "{v1} Ore": "{v1} Bijih",
+ "Ore": "Bijih",
+ "Ore, from defeating Conquest leaders": "Bijih, dari mengalahkan pemimpin Penaklukan",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Mengalahkan pemimpin Penaklukan bernama (Bos/Bos Raid) memberi Bijih"
 }

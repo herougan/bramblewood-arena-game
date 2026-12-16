@@ -5724,5 +5724,11 @@
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "第 1-5 包的任意卡牌，加上旅途专属卡牌（{n} 张）。",
  "Only in World 1 and the Wayfarers’ Hamper": "仅在 World 1 和旅人行囊中",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1（地图 41），之前为旅人行囊",
- "+{n} card{s}": "+{n} 张"
+ "+{n} card{s}": "+{n} 张",
+ "+{n} Ore": "+{n} 矿石",
+ "{n} Ore": "{n} 矿石",
+ "{v1} Ore": "{v1} 矿石",
+ "Ore": "矿石",
+ "Ore, from defeating Conquest leaders": "矿石，来自击败征服首领",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "击败有名的征服首领（Boss/突袭Boss）可获得矿石"
 }

@@ -5724,5 +5724,11 @@
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Alinmang card ng Pack 1-5, dagdag ang mga card ng daan ({n} card).",
  "Only in World 1 and the Wayfarers’ Hamper": "Sa World 1 at sa Hamper ng mga manlalakbay lang",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Mapa 41), o ang Hamper ng mga manlalakbay bago nito",
- "+{n} card{s}": "+{n} card"
+ "+{n} card{s}": "+{n} card",
+ "+{n} Ore": "+{n} Mineral",
+ "{n} Ore": "{n} Mineral",
+ "{v1} Ore": "{v1} Mineral",
+ "Ore": "Mineral",
+ "Ore, from defeating Conquest leaders": "Mineral, mula sa pagtalo sa mga pinuno ng Conquest",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Ang pagtalo sa pinunong may pangalan ng Conquest (Boss/Raid Boss) ay nagbibigay ng Mineral"
 }

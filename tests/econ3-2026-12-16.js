@@ -1,0 +1,32 @@
+#!/usr/bin/env node
+// Package ECON3 (2026-12-16; ECON2B-2/3/4, SMART F1 + F3): 1. the shop opens earlier (Cart Map 3, Peddler Map 7), the Tidemire Chest pays no Metal;
+// 2. the wallet's Metal reads Ore in player text (key `metal` and the in-fight resource Metal stay); 3. Foil / Hex finishes from Map 11 in Dust.
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
+const {TEXT} = require(path.join(ROOT, 'bramblewood-texts.js'));
+let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
+
+// ---------- 1. SALEMAP + CHESTMETAL ----------
+ok(/^const PACK_SALE_MAP = \{bronze:3, silver:7, gold:13, rimefire:21, gloomroot:32\};/m.test(src), '1. PACK_SALE_MAP: bronze 3, silver 7, the rest as before');
+ok(/\{key:'shop', [^\n]*mapNumber:3, get map\(\)\{ return mapIdAt\(3\); \}[^\n]*pack:'bronze'/.test(src), '1. the Traveller\'s Cart is on Map 3');
+ok(/\{key:'shop2', [^\n]*mapNumber:7, get map\(\)\{ return mapIdAt\(7\); \}[^\n]*pack:'silver'/.test(src), '1. the Ember Peddler is on Map 7');
+ok(/\{id:'silver', packNo:2, name:'Tidemire Chest'[^\n]*dust:0, metal:0\b/.test(src), '1. the Tidemire Chest pays no Metal');
+
+ok(/const OBTAIN_MAP_OF = \{pack: 3\b/.test(src), '1. the packs\' obtain map follows the Cart (3)');
+
+// ---------- 2. ORE1: the wallet's Metal reads Ore ----------
+ok(/metal: \{glyph:'🔩', label:'Ore'\}/.test(src), '2. CURRENCY_META.metal label is Ore');
+ok(TEXT['results.metal'] === '🔩 {v1} Ore' && TEXT['ui.econ3-metal'] === 'Ore' && /pays out Ore$/.test(TEXT['results.defeating-a-named-conquest-leader-boss']), '2. results / Forge text keys say Ore');
+ok(TEXT['ui.ore1-plus'] === '🔩 +{n} Ore' && TEXT['ui.ore1-n'] === '🔩 {n} Ore' && /^Ore, /.test(TEXT['ui.ore1-forge-tip']), '2. the new Ore keys exist');
+// no wallet "Metal" left in player text: a literal "🔩 ... Metal" or a wallet title in the source
+const left = src.split('\n').map((l, i)=> [i + 1, l]).filter(([, l])=> /🔩[^`'"\n]{0,24}\bMetal\b/.test(l.replace(/\/\/.*$/, '')) && !/hudMetalPill|short\(d\.metalCost|brought up|Metal: some cards/.test(l));
+ok(left.length === 0, '2. no wallet "🔩 ... Metal" left in player text: ' + left.map(x=> x[0]).join(','));
+ok(!/title="Metal, from defeating/.test(src) && !/\+\$\{[a-zA-Z.]*metal\} Metal/.test(src), '2. no wallet title / pack bit says Metal');
+for(const c of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8')); ok(L['Ore'] && L['+{n} Ore'] && L['Ore, from defeating Conquest leaders'], `2. ${c} has the Ore rows`); }
+// the in-fight resource keeps its name
+ok(TEXT['ui.tx-agg-metal'] === 'Metal' && TEXT['ui.e22-res-metal'] === 'Metal' && /\{n\} Metal/.test(TEXT['ui.sk-mining']), '2. the in-fight Metal keeps its name');
+ok(/grantCurrency\('metal'/.test(src), '2. the internal key stays metal');
+
+console.log(fail ? `econ3-2026-12-16: ${fail} of ${n} checks failed` : `econ3-2026-12-16: ${n} checks passed`); process.exit(fail ? 1 : 0);
