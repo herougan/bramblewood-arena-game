@@ -471,10 +471,10 @@
    "agent": "ad17265a9abaa9a32",
    "brief": "/home/claude/briefs/perflab1.md",
    "log": "/home/claude/wt-perflab/docs/design/perflab1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T10:46:29",
-   "updated": "2026-12-16T10:46:29",
-   "last_log_line": "",
+   "updated": "2026-12-16T13:50:43",
+   "last_log_line": "- NEXT: start-fight handler; snap-guard getAnimations (110 ms per 2.5 s of a fight at 1x); lab flag to run with fx none so INP is not dominated by SwiftShader.",
    "review": ""
   },
   {
