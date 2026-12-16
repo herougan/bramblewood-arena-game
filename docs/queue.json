@@ -977,9 +977,9 @@
    "log": "docs/design/balroad12-log-2026-12-17.md",
    "status": "running",
    "started": "2026-12-17T05:19:25",
-   "updated": "2026-12-17T06:55:10",
-   "last_log_line": "not rebuilt on the walk); Map 29 too hard (29-4 / 29-6 / 29-7, the kept cards BALROAD11 named).",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-17T07:23:02",
+   "last_log_line": "(budget2's out-of-band list loses alpine-marmot). Trial rows deleted from docs/balance (copies in work/balroad12/rows; numbers above).",
+   "review": "SHIP"
   }
  ]
 }
