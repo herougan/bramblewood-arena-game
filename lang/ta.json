@@ -5727,6 +5727,13 @@
  "Only in World 1 and the Wayfarers’ Hamper": "World 1 மற்றும் வழிப்போக்கர் கூடையில் மட்டும்",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (வரைபடம் 41), அதற்கு முன் வழிப்போக்கர் கூடை",
  "+{n} card{s}": "+{n} அட்டை",
+ "+{n} Ore": "+{n} தாது",
+ "{n} Ore": "{n} தாது",
+ "{v1} Ore": "{v1} தாது",
+ "Ore": "தாது",
+ "Ore, from defeating Conquest leaders": "தாது, வெற்றி தலைவர்களைத் தோற்கடிப்பதால்",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "பெயரிடப்பட்ட வெற்றித் தலைவரை (முதலாளி/ரெய்டு முதலாளி) தோற்கடித்தால் தாது கிடைக்கும்",
+ "{finish} opens on Map {n}.": "{finish} வரைபடம் {n} இல் திறக்கும்.",
  "Block": "தடு",
  "Copy this": "இதை நகலெடுக்கவும்"
 }

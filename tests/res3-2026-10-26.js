@@ -116,7 +116,7 @@ ok(/#myDeckList \.deck-stack\{display:block; width:var\(--card-full-col\)/.test(
   const ctx = {playerMapReach: ()=> reach, get adminModeEnabled(){ return admin; }, devModeEnabled: false};
   vm.createContext(ctx); vm.runInContext(constSrc('RES3_FORGE_TAB_MAP') + '\n' + "const RES3_FORGE_TAB_TEASED = new Set(['castles']);" + '\n' + fnSrc('res3ForgeTabOpen') + '\n' + fnSrc('res3ForgeTabShown') + '\nthis.o = res3ForgeTabOpen; this.s = res3ForgeTabShown;', ctx);
   // 2026-10-26 (package RES4, RES3-3): Fuse moved to Map 14, so Map 11 opens Upgrade alone (was Upgrade and Fuse)
-  ok(ctx.o('upgrade') && !ctx.s('fuse') && !ctx.s('smith') && !ctx.s('enchant') && !ctx.s('refine'), 'G18. at Map 11 only Upgrade; the rest are not drawn');
+  ok(ctx.o('upgrade') && ctx.o('refine') && !ctx.s('fuse') && !ctx.s('smith') && !ctx.s('enchant'), 'G18. at Map 11 only Upgrade and Finish (2026-12-16, ECON3 FINISH11: Foil and Hex); the rest are not drawn');
   ok(ctx.s('castles') && !ctx.o('castles'), 'G18. Reinforce shows, locked ("?")');
   // 2026-10-26 (package RES4, RES3-3: "spread from Map 0 to 40"): the last tab (Socket) now opens on Map 34 (was Map 20)
   reach = 34; ok(['smith', 'raid', 'refine', 'castles', 'enchant', 'facility'].every(k=> ctx.o(k)), 'G18. by Map 34 every tab is earned');

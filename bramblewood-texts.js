@@ -983,8 +983,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "results.first-clear-bonus-2": "First-clear bonus",
   "results.repeat-clear-payout-2": "Repeat-clear payout",
   "results.dust": "✨ {v1} Dust",
-  "results.defeating-a-named-conquest-leader-boss": "Defeating a named Conquest leader (Boss/Raid Boss) pays out Metal",
-  "results.metal": "🔩 {v1} Metal",
+  "results.defeating-a-named-conquest-leader-boss": "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore",
+  "results.metal": "🔶 {v1} Ore",
   "results.food-tokens-buy-sunfeather-packs-in": "Food tokens buy Sunfeather packs in the Shop",
   "results.food": "🍯 {conquestFoodEarned} Food",
   "results.opened-its-cards-are-already-in": "Opened: its cards are already in your collection",
@@ -3249,7 +3249,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.econ3-each-tip": "Every quest in this tier pays this when you claim it.",
   "ui.econ3-head-show": "Show the map's story",
   "ui.econ3-head-hide": "Hide the map's story",
-  "ui.econ3-metal": "Metal",
+  "ui.econ3-metal": "Ore",
   "ui.eng23-crep-day-atk": "Day Attack",
   "ui.eng23-crep-day-hp": "Day Health",
   "ui.eng23-crep-night-atk": "Night Attack",
@@ -4462,7 +4462,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round.",
   "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})",
   "ui.modesweep1-block": "Block",
-  "ui.modesweep1-copy-title": "Copy this"
+  "ui.modesweep1-copy-title": "Copy this",
+  "ui.ore1-plus": "🔶 +{n} Ore",
+  "ui.ore1-n": "🔶 {n} Ore",
+  "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders",
+  "ui.finish11-locked": "{finish} opens on Map {n}."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

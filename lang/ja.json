@@ -5725,6 +5725,13 @@
  "Only in World 1 and the Wayfarers’ Hamper": "World 1 と旅人のバスケットのみ",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1（マップ41）、それ以前は旅人のバスケット",
  "+{n} card{s}": "+{n} 枚",
+ "+{n} Ore": "+{n} 鉱石",
+ "{n} Ore": "{n} 鉱石",
+ "{v1} Ore": "{v1} 鉱石",
+ "Ore": "鉱石",
+ "Ore, from defeating Conquest leaders": "鉱石：征服のリーダーを倒して入手",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "名のある征服のリーダー（ボス／レイドボス）を倒すと鉱石が手に入る",
+ "{finish} opens on Map {n}.": "{finish}はマップ{n}で解放。",
  "Block": "ブロック",
  "Copy this": "これをコピー"
 }

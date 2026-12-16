@@ -4994,7 +4994,7 @@ function easterEggMaskDef(d){ return {id:'ee-mask', name:'???', icon:'🥚', cos
 // (PACK_TIER_FROM_MAP: the end-of-map packs, Pack 1 from Map 0, Pack 2 from Map 7, Pack 3 from Map 14, mapEndPackId), never before its
 // rarity's main-line reveal (ROAD_MAIN_FROM / RARITY_INTRO). A tier no pack pays yet (4) is its pool map. A map reward or secret: the
 // main-line map that unlocks its map. Was: a pack card at its pool map (or Map 5 with none); a side map's reward at its parent's number.
-const OBTAIN_MAP_OF = {pack: 5, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MAPORDER1-B): the Nest spot follows the cliffs to Map 5 */, smith: 11, starpath: 21 /* CONTENT18 (2026-11-08): a star path's card, from the Wildpaths' first map (WILDPATH_FROM_MAP, declared later) */, hamper: 41 /* 2026-12-06 (package PACKS4-A): the Hamper pool (98), the Sutler's Wagon's map */};
+const OBTAIN_MAP_OF = {pack: 3 /* 2026-12-16 (ECON3, ECON2B row A): the Cart opens on Map 3 */, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MAPORDER1-B): the Nest spot follows the cliffs to Map 5 */, smith: 11, starpath: 21 /* CONTENT18 (2026-11-08): a star path's card, from the Wildpaths' first map (WILDPATH_FROM_MAP, declared later) */, hamper: 41 /* 2026-12-06 (package PACKS4-A): the Hamper pool (98), the Sutler's Wagon's map */};
 // 2026-12-01 (package MAPORDER1-D, PACKS2 a, owner 12-01 07:48): the basic packs' map ranges; Packs 1-5 hold cards, 6+ are the owner's schedule to Map 190.
 // A pack's source tier is its number up to 10, then 100 + its number (Pack 11 = tier 111), so it never reads as the Factions pool (11) or the Mystery Booster (99).
 const PACK_SCHEDULE = [[1, 0, 6], [2, 7, 12], [3, 13, 20], [4, 21, 31], [5, 32, 40], [6, 41, 50], [7, 51, 60], [8, 61, 70], [9, 71, 80], [10, 81, 90], [11, 91, 100], [12, 101, 115], [13, 116, 130], [14, 131, 145], [15, 146, 160], [16, 161, 175], [17, 176, 190]].map(([pack, from, to])=> ({pack, from, to, tier: pack <= 10 ? pack : 100 + pack}));
@@ -14821,7 +14821,7 @@ const CURRENCY_META = {
   gold: {glyph:mapleLeafIconHTML(), label:'Maple Leaves'},
   gems: {glyph:'🍂', label:'Gold Leaves'},
   dust: {glyph:'✨', label:'Magic Dust'},
-  metal: {glyph:'🔩', label:'Metal'},
+  metal: {glyph:'🔶', label:'Ore'} /* 2026-12-16 (package ECON3, ECON2B-3): the wallet's Metal reads Ore with its own icon, distinct from the in-fight Metal; the key and saves stay metal */,
   // Krooni (2026-10-08, user: "The golden bramble case should give crowns then. Use a rare European language ... like
   // kronne"): Estonian for crowns. From the Highcrest Case; what it buys is still to be decided. Kept in this
   // browser for now (the cloud currency table has no column for it yet).
@@ -19258,18 +19258,20 @@ if(typeof setTimeout === 'function') setTimeout(()=>{ try{ if(copyModelOn() && m
 // ladder. Shiny is never touched here; it only comes from receiving a card (grantCardCopy).
 const REFINE_LADDER = [
   {key:null, label:'Plain'},
-  {key:'auto', label:'Foil', cost:{dust:200, gold:500}},
-  {key:'hex', label:'Hex', cost:{dust:300, gold:750}},
-  {key:'etched', label:'Etched', cost:{dust:400, gold:1000}},
-  {key:'ice', label:'Cracked ice', cost:{dust:500, gold:1250}},
-  {key:'reverse', label:'Reverse', cost:{dust:600, gold:1500}},
-  {key:'prism', label:'Prism', cost:{dust:750, gold:1750, gems:5}},
-  {key:'gold', label:'Gold leaf', cost:{dust:1000, gold:2250, gems:10}},
+  // 2026-12-16 (ECON3, FINISH11, ECON2B-2 b): `map` = the Map a step opens on; Foil and Hex from Map 11 in Dust (`exact`: final price, no REFINE_COST_MULT), the rest Map 24.
+  {key:'auto', label:'Foil', map:11, exact:true, cost:{dust:400, gold:200}},
+  {key:'hex', label:'Hex', map:11, exact:true, cost:{dust:430, gold:300}},
+  {key:'etched', label:'Etched', map:24, cost:{dust:400, gold:1000}},
+  {key:'ice', label:'Cracked ice', map:24, cost:{dust:500, gold:1250}},
+  {key:'reverse', label:'Reverse', map:24, cost:{dust:600, gold:1500}},
+  {key:'prism', label:'Prism', map:24, cost:{dust:750, gold:1750, gems:5}},
+  {key:'gold', label:'Gold leaf', map:24, cost:{dust:1000, gold:2250, gems:10}},
 ];
 // 2026-10-23 (package RW5, owner 19:27 item 14: "Foil treatment 'upgrade fragments' needed/bars need 10% more"): every Refine step (the foil
-// finish ladder, the Forge's ✨ Refine) costs 10% more Dust, Maple Leaves and Gold Leaves (rounded up). The table above keeps the old numbers.
+// finish ladder, the Forge's ✨ Refine) costs 10% more Dust, Maple Leaves and Gold Leaves (rounded up), except an `exact` step (FINISH11), which is the table's price.
 const REFINE_COST_MULT = 1.1;
-REFINE_LADDER.forEach(st=>{ if(st.cost) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
+function refineStepOpen(st){ return !!st && res3ForgeTabOpen('refine', st.map); } // 2026-12-16 (ECON3, FINISH11): a step opens on its own Map; the admin / dev / reach check is the Forge tab's
+REFINE_LADDER.forEach(st=>{ if(st.cost && !st.exact) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
 function copyRefineRank(c){
   if(!c || !c.foil) return 0;
   const i = REFINE_LADDER.findIndex(r=> r.key === (c.finish || 'auto'));
@@ -19284,7 +19286,7 @@ function canAffordCost(c){ return (myCurrencies.dust||0) >= (c.dust||0) && (myCu
 function refineCard(id, idx){
   const i = idx != null && idx >= 0 ? idx : bestCopyIndex(id); if(i < 0 || !(myCardCopies[id]||[])[i]) return null; // 2026-10-18 (package NF): the Forge's picked copy
   const c = myCardCopies[id][i], r = copyRefineRank(c), next = REFINE_LADDER[r+1];
-  if(!next || !canAffordCost(next.cost)) return null;
+  if(!next || !refineStepOpen(next) || !canAffordCost(next.cost)) return null;
   myCurrencies.dust -= next.cost.dust||0; myCurrencies.gold -= next.cost.gold||0; myCurrencies.gems -= next.cost.gems||0; saveCurrencies();
   c.foil = true; if(next.key === 'auto') delete c.finish; else c.finish = next.key; // never sets shiny
   saveCardCopies();
@@ -21323,8 +21325,8 @@ const FEATURE_SPOTS = [
   // it has its own default place (the Cart sits by the first fight); an admin can still drag it.
   {key:'nest', icon:'🪺', name:'Nest', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, pos:{x:12, y:68} /* MAPORDER1-B: clear of the Traveller's Cart, which shares 5-1 */, dialogue:'unlock_nest', tabs:['nest'], go:()=> switchTab('nest')},
   {key:'quests', icon:'📜', name:'Notices', mapNumber:4, get map(){ return mapIdAt(4); }, after:null, dialogue:'unlock_quests', tabs:['quests'], go:()=> openQuestsModal()},
-  // Pack A (Hedgerow Pouches) from Map 5; Map 3's boss gives one free first (MAP_FREE_PACKS).
-  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
+  // Pack A (Hedgerow Pouches) from Map 3 (2026-12-16, ECON3; was 5); Map 3's boss gives one free first (MAP_FREE_PACKS).
+  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:3, get map(){ return mapIdAt(3); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
   {key:'coop', icon:'👥', get name(){ return gdThemedName(); } /* RES3 (2026-10-26, B3): its own themed name */, get mapNumber(){ return GD_OPEN_AFTER_MAP; }, get map(){ return mapIdAt(GD_OPEN_AFTER_MAP); }, get after(){ const m = CONQUEST_MAPS.find(x=> x.id === mapIdAt(GD_OPEN_AFTER_MAP)); return m ? mapRewardNodeKey(m) : null; }, tabs:['coop'], go:()=> pl2OpenCoopPop('hollow')}, // PL2 (2026-10-25, PL1-3): the Group Dungeon on the map; DUNGEON1: its own card
   {key:'autobattle', adminOnly:true /* PL2 (2026-10-25, owner 22:28 #6: "Hide whisper's game for now - only for admin") */, mapHidden:true /* 2026-10-30 (UI6, X22): off the map for everyone, Admin too (ui6SpotOffMap) */, icon:'🧩', name:'Whisper’s Game', mapNumber:5, get map(){ return mapIdAt(5); }, get after(){ return nthFightKey(this.map, 2); }, dialogue:'unlock_autobattler', tabs:['autobattle'], go:()=>{ playSubTab = 'autobattle'; switchTab('play'); }},
   // The Skill Codex two maps after the Codex, the Map Codex two after that (2026-10-13). They're Codex pages, not map spots.
@@ -21333,8 +21335,8 @@ const FEATURE_SPOTS = [
   {key:'codex', icon:'📖', name:'Codex', mapNumber:7, get map(){ return mapIdAt(7); }, after:null, dialogue:'unlock_codex', tabs:['codex'], go:()=> switchTab('codex')},
   // 2026-10-13 (user: "Move the Arena to Map 11"; "the quest board can be moved into the caves and alcoves", Map 8).
   {key:'arena', icon:'🏟️', name:'The Arena', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, pos:{x:17, y:72} /* 2026-11-03 (ECON3, ECON2-10): beside the Map Codex, clear of 11-1 / 11-2 */, dialogue:'unlock_arena', tabs:['arena','ranking','friends','guild'], go:()=>{ playSubTab = 'arena'; switchTab('play'); }},
-  // Pack B (Tidemire Chests) from Map 8.
-  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
+  // Pack B (Tidemire Chests) from Map 7 (2026-12-16, ECON3; was 8).
+  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:7, get map(){ return mapIdAt(7); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
   // The Quest board (Map 9): from here, some conversations on the road turn into errands (mini-quests) on the Notices.
   {key:'questboard', icon:'📌', name:'Quest Board', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_questboard', tabs:['errands'], needs:'quests' /* 2026-10-24 (package MAP, owner 13:16 #20): it opens the Notices, so it waits for them */, go:()=> openQuestsModal('errands')},
   {key:'forge', icon:'🔨', name:'The Forge', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, dialogue:'unlock_forge', tabs:['forge'], go:()=>{ codexSubTab = 'forge'; switchTab('codex'); }},
@@ -25714,7 +25716,7 @@ function renderAutobattleSubTab(body){
     body.innerHTML = `<div class="panel ab-panel ab-center">
       <div class="ab-big">${run.wins>=AutoB.AB.WIN_GOAL?'🏅':'🧩'}</div><h2>${escapeHtml(why)}</h2>
       <p class="ab-final"><b>${run.wins}</b> wins · ${run.losses} losses · ${run.fights} fights</p>
-      <div class="winloss-conquest-rewards">${rw.gold?`<span class="hud-pill forge-cur-gold">${mapleLeafIconHTML()} +${rw.gold} Maple Leaves</span>`:''}${rw.dust?`<span class="hud-pill forge-cur-dust">✨ +${rw.dust} Dust</span>`:''}${rw.metal?`<span class="hud-pill forge-cur-metal">🔩 +${rw.metal} Metal</span>`:''}</div>
+      <div class="winloss-conquest-rewards">${rw.gold?`<span class="hud-pill forge-cur-gold">${mapleLeafIconHTML()} +${rw.gold} Maple Leaves</span>`:''}${rw.dust?`<span class="hud-pill forge-cur-dust">✨ +${rw.dust} Dust</span>`:''}${rw.metal?`<span class="hud-pill forge-cur-metal">${TX('ui.ore1-plus', {n: rw.metal})}</span>`:''}</div>
       <div class="ab-history">${run.history.map(h=> `<span class="ab-h ${h.won?'w':h.draw?'d':'l'}" title="Fight ${h.n} vs ${escapeAttr(h.opp)}">${h.won?'W':h.draw?'D':'L'}</span>`).join('')}</div>
       <div class="ab-actions"><button class="btn primary big" id="abNewRunBtn">Start a new run</button></div></div>`;
     document.getElementById('abNewRunBtn').onclick = ()=>{ saveAbRun(null); abLastFight = null; rerender(); };
@@ -40050,7 +40052,7 @@ function packEditorCardHTML(p, i){
       <label>Cards per pack <input class="pe-in" type="number" min="1" max="20" data-k="cards" value="${p.cards||PACK_DEFAULT_CARDS}"></label>
       <label>Pool <input class="pe-in" type="number" min="1" data-k="pool" value="${p.pool||1}" title="Cards whose From is this pack pool"></label>
       <label>👑 Krooni <input class="pe-in" type="number" min="0" data-k="kroon" value="${p.kroon||0}"></label>
-      <label>🔩 Metal <input class="pe-in" type="number" min="0" data-k="metal" value="${p.metal||0}"></label>
+      <label>🔶 Ore <input class="pe-in" type="number" min="0" data-k="metal" value="${p.metal||0}"></label>
       <label>Level-up chance <input class="pe-in" type="number" min="0" max="1" step="0.01" data-k="levelChance" value="${p.levelChance||0}"></label>
       ${'' /* 2026-10-23 (package RW3, DV4: "Packs outputs can never be changed by anything"): the "One new card guaranteed" box is gone; rollPackCards no longer reads newGuaranteed */}
       <label class="pe-chk"><input class="pe-in" type="checkbox" data-k="comingSoon" ${p.comingSoon?'checked':''}> Coming soon (not on sale)</label>
@@ -62030,7 +62032,7 @@ function renderForge(){
       <div class="forge-wallet" aria-label="Forge currencies">
         <span class="forge-coin dust" title="Magic Dust">✨ ${myCurrencies.dust||0}</span>
         <span class="forge-coin gold" title="Maple Leaves">${mapleLeafIconHTML()} ${myCurrencies.gold||0}</span>
-        ${metal ? `<span class="forge-coin metal" title="Metal, from defeating Conquest leaders">🔩 ${metal}</span>` : ''}
+        ${metal ? `<span class="forge-coin metal" title="${escapeAttr(TX('ui.ore1-forge-tip'))}">🔶 ${metal}</span>` : ''}
         ${forgeMode === 'castles' ? `<span class="forge-coin blossoms" data-cur-kind="blossoms" title="${escapeAttr(TX('ui.econ1-blossoms-tip'))}">${CURRENCY_META.blossoms.glyph} ${myCurrencies.blossoms||0}</span>` : '' /* 2026-10-30 (ECON1): only on Reinforce, where they are spent */}
       </div>
     </div>
@@ -62586,11 +62588,11 @@ function rollMateriaDrops(node, isFirstClear, rank){
 //   Blacksmith 18 (bosses' first clears since Map 11 have paid the Materia it uses) · Finish 24 (foils are 1-2% of cards: a few by then)
 //   Reinforce 28 (Maps 21-40's harder decks; still teased as a locked "?" from Map 11) · Socket 34 (Unique cards reach the road on Map 30).
 // The list is decision RES4-2. Was 11 / 11 / 12 / 13 / 13 / 15 / 17 / 20 (RES3).
-const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:24, castles:28, enchant:34};
+const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:11 /* 2026-12-16 (ECON3, FINISH11): was 24; Foil and Hex open here, the other finishes on REFINE_MAP_REST */, castles:28, enchant:34};
 const RES3_FORGE_TAB_TEASED = new Set(['castles']);
-function res3ForgeTabOpen(k){
+function res3ForgeTabOpen(k, mapOverride){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true;
-  const need = RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
+  const need = mapOverride != null ? mapOverride : RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
   let reach = 999; try{ reach = playerMapReach(); }catch(e){} return reach >= need;
 }
 function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
@@ -62615,7 +62617,7 @@ const FORGE_MODES = {
 function forgeReadyFor(id){
   if(forgeMode==='smith' || forgeMode==='facility' || forgeMode==='raid') return false; // + the ⬆️ Upgrades tab (2026-10-18, package DK); + the 🐙 Raid tab (2026-10-19, package RC)
   if(forgeMode==='fuse'){ const d = getCardDefs()[id]; return !!d && fuseAllCountFor(id, maxCopiesForRarity(d.rarity)) > 0; } // 2026-10-19 (package FG): it has extras
-  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && canAffordCost(nx.cost)); }
+  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && refineStepOpen(nx) && canAffordCost(nx.cost)); }
   if(forgeMode==='enchant'){ const d = getCardDefs()[id]; if(!d || !cardHasSocket(d)) return false; socketsNormalize(id); const st = materiaStore(), m = myCardSockets[id] || {}; // 2026-10-24 (package H1): a copy with an empty socket, a gem and the apply cost
     const cap = socketSlotsOf(d); return (myCardCopies[id]||[]).some(c=> c && c.uid && gemParts(m[c.uid]).length < cap) && socketGemChoices().some(k=> (st[k.id]||0) > 0) && canAffordCost(socketCost(d, 'apply')); } // CONTENT3: a free socket (Socket N), Greater gems too
   const L = getCardLevel(id); return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false));
@@ -62683,7 +62685,8 @@ function refineAnvilHTML(id, sel){
     <div class="rf-ladder" aria-label="Finish ladder">${ladder}</div>
     <p class="forge-note">${(myCardCopies[id]||[]).length > 1 ? escapeHtml(TX('ui.fg-finish-this-copy', {n:(myCardCopies[id]||[]).length})) : escapeHtml(TX('ui.fg-finish-only-copy'))} ${copy && copy.shiny ? 'It stays Shiny.' : ''}</p>
     ${next ? `
-      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost)?'':'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
+      ${refineStepOpen(next) ? '' : `<p class="forge-note">${escapeHtml(TX('ui.finish11-locked', {finish: _t(next.label), n: next.map}))}</p>`}
+      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost) && refineStepOpen(next) ? '' : 'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
     ` : `<p class="forge-note forge-done">The finest finish there is. 🏆</p>`}`;
 }
 // 2026-10-24 (package H1, owner decision H1): the 💎 Socket tab. Works on one copy (the copy picker / copies sheet): its socket empty
@@ -64658,7 +64661,7 @@ async function importDeckCodeFlow(btnEl){
 const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5, hamper:10, world1:9 /* 2026-12-16 (PACKFAC1): Pack 5's 7.5 + 1.5 */}; // 2026-12-03 (PACKS3b): Packs 4-5 go on by +1.5; 2026-12-06 (PACKS4-A): the Hamper 10 // % of a Materia Unit per booster (forge economy v2)
 // Pack numbers (2026-10-16, placement and rarity; user: "packs after Map 20 progressively contain fewer and fewer commons. Pack 1-3
 // contain 40-50% common. Pack 4-6 will contain 35-45%. Pack 7 onwards, 30-35%, 30% is the floor"). Packs count in the order they go
-// on sale along the road: Pack 1 the Hedgerow Pouch (Map 5), Pack 2 the Tidemire Chest (Map 8), Pack 3 the Highcrest Case (Map 13).
+// on sale along the road: Pack 1 the Hedgerow Pouch (Map 3), Pack 2 the Tidemire Chest (Map 7), Pack 3 the Highcrest Case (Map 13).
 // Those three are the Map 0–20 packs; Pack 4 on are the packs that open after Map 20, so "after Map 20, fewer commons" and the
 // per-pack bands say the same thing. The Mystery Booster has no number: it keeps its own rarity weights. A pack's commons are a
 // fixed share of every card it gives (packCommonShare); the other rarities split the rest by PACK_UPPER_SHARE.
@@ -64700,7 +64703,7 @@ const SHOP_PACKS_DEFAULT = [
   // series (Gold Leaves arrive at about 0.5 a day): Hedgerow Pouch 50 -> 80, Tidemire Chest 72 + 6 Gold Leaves -> 100, Highcrest Case 94 + 11 Gold
   // Leaves -> 125, Mystery Booster 80 -> 120. Cheaper per card on purpose (docs/design/econ1-2026-11-22.md section 3). Collector packs unchanged.
   {id:'bronze', packNo:1, name:'Hedgerow Pouch', icon:'🌿', cost:{gold:80, gems:0}, collectorCost:{gold:300, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0.04, pool:1 /* RW5: Pack 1 (Maps 0-6) */, foilChance:0.01, foilGuaranteed:false},
-  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:1, levelChance:0.4, unlockChance:0.10, pool:2 /* RW5: Pack 2 (Maps 7-13) */, foilChance:0.015, foilGuaranteed:false},
+  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:0 /* ECON3 (ECON2B row B, 2026-12-16): was 1 */, levelChance:0.4, unlockChance:0.10, pool:2 /* RW5: Pack 2 (Maps 7-13) */, foilChance:0.015, foilGuaranteed:false},
   // Mystery Booster (2026-10-10, user: "Mystery booster with strange cards"): its own pool (tier 99) of oddities that
   // don't come out of any other pack.
   {id:'mystery', name:'Mystery Booster', icon:'❓', cost:{gold:120, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0, pool:99, foilChance:0.02, foilGuaranteed:false},
@@ -64787,7 +64790,8 @@ function getShopPacks(){
 // pack, with 5 cards instead, and costing 12x as much. These 5 cards have 10x higher chance to have foil treatments ... This
 // pack also has 5 bonus cards"). Once you reach the map 25 past where a pack first goes on sale, an Advanced version sits
 // beside it: 5 cards at ten times the foil chance, plus 5 bonus cards at the usual odds, for 12× the price.
-const PACK_SALE_MAP = {bronze:5, silver:8, gold:13, rimefire:21, gloomroot:32};
+// 2026-12-16 (package ECON3, ECON2B row A): bronze 5 -> 3, silver 8 -> 7 (the shop opens earlier, the Cart at Map 3, the Peddler at Map 7).
+const PACK_SALE_MAP = {bronze:3, silver:7, gold:13, rimefire:21, gloomroot:32};
 const RES3_COLLECTOR_CARDS = 5; // RES3 (2026-10-26, G15): a Collector pack's cards
 function advancedPackOf(p){
   const n = p.cards||PACK_DEFAULT_CARDS, foil = Math.min(0.9, (+p.foilChance||0.02) * 10);
@@ -64931,7 +64935,7 @@ function shelfPrice(p, qty){ return qty > 1 ? packSetCost(p, qty) : {gold:p.cost
 function shelfPriceHTML(c){ return [c.gold ? `${mapleLeafIconHTML()}${c.gold}` : '', c.gems ? `🍂${c.gems}` : ''].filter(Boolean).join(' '); }
 function shelfDetailHTML(p, qty){
   const st = shelfStatus(p), c = shelfPrice(p, qty), poolN = packCardPool(null, p.pool||1).length;
-  const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance` /* RES3 (2026-10-26, G15): no bonus cards */ : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${'' /* 2026-10-23 (RW3, DV4): no new-card guarantee any more */}${p.metal ? ` · 🔩 ${p.metal} Metal` : ''}${p.kroon && currencyShown('kroon') /* 2026-10-23 (TU2) */ ? ` · 👑 ${p.kroon} Krooni` : ''}`;
+  const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance` /* RES3 (2026-10-26, G15): no bonus cards */ : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${'' /* 2026-10-23 (RW3, DV4): no new-card guarantee any more */}${p.metal ? ` · ${TX('ui.ore1-n', {n: p.metal})}` : ''}${p.kroon && currencyShown('kroon') /* 2026-10-23 (TU2) */ ? ` · 👑 ${p.kroon} Krooni` : ''}`;
   const from = p.slots ? TX('ui.packs4a-shelf-from', {n: poolN}) /* 2026-12-06 (PACKS4-A): the Hamper */ : p.pool === WORLD1_POOL ? TX('ui.packfac1-shelf-from', {n: poolN}) /* 2026-12-16 (PACKFAC1): World 1 */ : (p.pool||1)===99 ? `Strange cards that come out of no other pack (${poolN}).` : `From Pack ${p.pool||1} (${poolN} cards).`;
   return `<b class="sd-name">${escapeHtml(p.name)}${qty > 1 ? ` ×${qty}` : ''}</b>
     <span class="sd-line">${what}</span><span class="sd-line">${from}${p.foilChance ? ` ${fmtDropPct(+p.foilChance)} foil per card.` : ''}</span>
@@ -67239,7 +67243,7 @@ function openPackAnimation(pack, opened, opts){
   };
   // ---- 3. this pack's summary ----
   const footBits = o=>{
-    const bits = []; if(pack.metal) bits.push(`🔩 +${pack.metal} Metal`); if(pack.kroon && !KROONI_RETIRED) bits.push(`👑 +${pack.kroon} Krooni`); // 2026-10-23 (TU2): none paid while retired
+    const bits = []; if(pack.metal) bits.push(TX('ui.ore1-plus', {n: pack.metal})); if(pack.kroon && !KROONI_RETIRED) bits.push(`👑 +${pack.kroon} Krooni`); // 2026-10-23 (TU2): none paid while retired
     // 2026-10-31 (package UI9, DD2): the levelled card's small face and "+1 Level" (its name and new level in the tooltip).
     if(o.leveledId && defs[o.leveledId]) bits.push(`<span class="ui9-lvl-up" title="${escapeAttr(defs[o.leveledId].name + ' → ' + TX('ui.rw5-lv', {n: getCardLevel(o.leveledId)}))}">⭐ <span class="ui9-lvl-face" data-lvl-defid="${escapeAttr(o.leveledId)}">${cardTileHTML(defs[o.leveledId], {inPlay:true, size:'compact'})}</span> <b>+1 Level</b></span>`);
     if(o.bonus) bits.push(`🎁 ${_t('Bonus card: nothing Uncommon or better, so you get one more')}`);
@@ -67319,7 +67323,7 @@ function openPackAnimation(pack, opened, opts){
     const did = k=> tally.get(k).id;
     const ids = [...tally.keys()].sort((a,b)=> (tally.get(b).isNew - tally.get(a).isNew) || (tierOf(did(b)) - tierOf(did(a))) || (defOf(did(a)).name||'').localeCompare(defOf(did(b)).name||'') || (a < b ? -1 : 1));
     const nNew = new Set(ids.filter(k=> tally.get(k).isNew).map(did)).size;
-    const bits = [`${rest.length} packs`]; if(metal) bits.push(`🔩 +${metal} Metal`); if(kroon && !KROONI_RETIRED) bits.push(`👑 +${kroon} Krooni`); /* 2026-10-23 (TU2) */ if(levels.length) bits.push(packLevelUpsHTML(levels, defs)); // 2026-10-23 (package RW5, owner item 13): names the cards that levelled
+    const bits = [`${rest.length} packs`]; if(metal) bits.push(TX('ui.ore1-plus', {n: metal})); if(kroon && !KROONI_RETIRED) bits.push(`👑 +${kroon} Krooni`); /* 2026-10-23 (TU2) */ if(levels.length) bits.push(packLevelUpsHTML(levels, defs)); // 2026-10-23 (package RW5, owner item 13): names the cards that levelled
     packIdx = opened.length - 1;
     overlay.innerHTML = topBar() + `<div class="po2-stage po2-summary po2-all">
       <div class="po2-sum-grid is-dense">${ids.map(k=>{ const t = tally.get(k), id = t.id; return `<div class="po-card is-flipped po2-sum-card ${t.isNew?'is-new':''}${t.n > 1 ? ' res3-pile' : '' /* RES3 (2026-10-26, G16): copies stack */}" style="--c:${Math.min(3, t.n - 1)}" data-poview="${id}" ${poPullAttrs(t.r)} tabindex="0" role="button" aria-label="View ${escapeAttr(defOf(id).name||id)} large">${poTile(defOf(id), {editable:false, size:'full', extraClass: [tierOf(id) >= 4 ? holoClass(defOf(id)) : '', pullClass(t.r, defOf(id))].filter(Boolean).join(' ')})}${ui23CardTagsHTML(t.seenNew, t.isNew, 'po2-new-tag')}${t.n > 1 ? `<span class="po2-x">×${t.n}</span>` : ''}${poEditBtn(id)}</div>`; }).join('')}</div>

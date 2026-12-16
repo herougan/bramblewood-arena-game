@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c6f73819c4", "es": "assets/lang/es.js?v=3317174622", "fr": "assets/lang/fr.js?v=5ca7e2a6d0", "id": "assets/lang/id.js?v=a590a26751", "it": "assets/lang/it.js?v=271aace688", "ja": "assets/lang/ja.js?v=fb313977a0", "ko": "assets/lang/ko.js?v=395fd1d2a9", "pt": "assets/lang/pt.js?v=05ee9bf68a", "ta": "assets/lang/ta.js?v=773da5dd60", "tl": "assets/lang/tl.js?v=752c9e5192", "zh-Hans": "assets/lang/zh-Hans.js?v=b94be62c8f", "zh-Hant": "assets/lang/zh-Hant.js?v=d5e093a639"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=af9c850c1d", "es": "assets/lang/es.js?v=2d93d7d05e", "fr": "assets/lang/fr.js?v=a09dedec26", "id": "assets/lang/id.js?v=8a28313612", "it": "assets/lang/it.js?v=af88ae8fd1", "ja": "assets/lang/ja.js?v=19d3fbe56d", "ko": "assets/lang/ko.js?v=7d1f7b10b7", "pt": "assets/lang/pt.js?v=efa0c02e4a", "ta": "assets/lang/ta.js?v=9489a06fa3", "tl": "assets/lang/tl.js?v=53a441d615", "zh-Hans": "assets/lang/zh-Hans.js?v=8718a98f06", "zh-Hant": "assets/lang/zh-Hant.js?v=4e68e4cd9c"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28699,8 +28699,8 @@ const TEXT =  {
   "results.first-clear-bonus-2": "First-clear bonus",
   "results.repeat-clear-payout-2": "Repeat-clear payout",
   "results.dust": "✨ {v1} Dust",
-  "results.defeating-a-named-conquest-leader-boss": "Defeating a named Conquest leader (Boss/Raid Boss) pays out Metal",
-  "results.metal": "🔩 {v1} Metal",
+  "results.defeating-a-named-conquest-leader-boss": "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore",
+  "results.metal": "🔶 {v1} Ore",
   "results.food-tokens-buy-sunfeather-packs-in": "Food tokens buy Sunfeather packs in the Shop",
   "results.food": "🍯 {conquestFoodEarned} Food",
   "results.opened-its-cards-are-already-in": "Opened: its cards are already in your collection",
@@ -30965,7 +30965,7 @@ const TEXT =  {
   "ui.econ3-each-tip": "Every quest in this tier pays this when you claim it.",
   "ui.econ3-head-show": "Show the map's story",
   "ui.econ3-head-hide": "Hide the map's story",
-  "ui.econ3-metal": "Metal",
+  "ui.econ3-metal": "Ore",
   "ui.eng23-crep-day-atk": "Day Attack",
   "ui.eng23-crep-day-hp": "Day Health",
   "ui.eng23-crep-night-atk": "Night Attack",
@@ -32178,7 +32178,11 @@ const TEXT =  {
   "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round.",
   "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})",
   "ui.modesweep1-block": "Block",
-  "ui.modesweep1-copy-title": "Copy this"
+  "ui.modesweep1-copy-title": "Copy this",
+  "ui.ore1-plus": "🔶 +{n} Ore",
+  "ui.ore1-n": "🔶 {n} Ore",
+  "ui.ore1-forge-tip": "Ore, from defeating Conquest leaders",
+  "ui.finish11-locked": "{finish} opens on Map {n}."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

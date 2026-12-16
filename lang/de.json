@@ -5724,6 +5724,13 @@
  "Only in World 1 and the Wayfarers’ Hamper": "Nur in World 1 und im Korb der Wanderer",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Karte 41) oder vorher der Korb der Wanderer",
  "+{n} card{s}": "+{n} Karten",
+ "+{n} Ore": "+{n} Erz",
+ "{n} Ore": "{n} Erz",
+ "{v1} Ore": "{v1} Erz",
+ "Ore": "Erz",
+ "Ore, from defeating Conquest leaders": "Erz, für das Besiegen von Eroberungsanführern",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Das Besiegen eines benannten Eroberungsanführers (Boss/Raid-Boss) bringt Erz",
+ "{finish} opens on Map {n}.": "{finish} öffnet sich auf Karte {n}.",
  "Block": "Blockieren",
  "Copy this": "Das kopieren"
 }

@@ -5726,6 +5726,13 @@
  "Only in World 1 and the Wayfarers’ Hamper": "Solo in World 1 e nel Cesto dei viandanti",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Mappa 41), o prima il Cesto dei viandanti",
  "+{n} card{s}": "+{n} carte",
+ "+{n} Ore": "+{n} Minerale",
+ "{n} Ore": "{n} Minerale",
+ "{v1} Ore": "{v1} Minerale",
+ "Ore": "Minerale",
+ "Ore, from defeating Conquest leaders": "Minerale, per aver sconfitto i capi della Conquista",
+ "Defeating a named Conquest leader (Boss/Raid Boss) pays out Ore": "Sconfiggere un capo della Conquista con nome (Boss/Boss di raid) dà Minerale",
+ "{finish} opens on Map {n}.": "{finish} si apre alla Mappa {n}.",
  "Block": "Blocca",
  "Copy this": "Copia questo"
 }
