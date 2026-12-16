@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// BUGSWEEP1 (2026-12-16, owner 08:20: "Make sure every mechanic in the game is bug free, interactions are bug free"): one case per bug the
+// fuzzer (tools/bugsweep/fuzz.js) or the pairwise sweep (tools/bugsweep/pairs.js) found, each failing on the engine before its fix.
+// Plus a small fixed fuzz slice (tools/bugsweep/fuzz.js, 12 games of seed 'bs1-test') that must stay free of every invariant.
+'use strict';
+const H = require('./lib/harness.js'), E = H.Engine;
+let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
+const so = id=> id === 1 ? 'A' : 'B';
+const U = (id, effects, o)=> Object.assign({id, name: id, attack: 0, health: 10, wait: 0, cost: 0, effects: effects || {}}, o || {});
+const defs = Object.assign({}, H.loadCardDefs(), {
+  'bs-undead': U('bs-undead', {}, {species: ['Undead'], health: 10}),
+  'bs-wall': U('bs-wall', {}, {health: 30}),
+});
+const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right].filter(c=> c && !c.gap);
+function mk(opts, chars){ const e = E.makeSimEngine(defs, E.mulberry32(7), Object.assign({recordEvents: true, battleMode: 'open'}, opts || {}));
+  return {e, P: {1: e.newPlayer(1, {}, (chars || {})[1]), 2: e.newPlayer(2, {}, (chars || {})[2])}}; }
+function put(e, P, pid, id, side){ e.debugSpawnCard(P, so, pid, id, side || 'left', {}, []); return all(P[pid]).filter(x=> x.defId === id).reduce((a, x)=> (!a || x.uid > a.uid) ? x : a, null); }
+
+// ---- BUG-1: a round-start heal that hurts an Undead unit (ENG26) killed it, and nothing swept it: it stood at 0 Health through both turns
+{ const {e, P} = mk({}, {1: {id: 'bs-castle', health: 30, effects: {castleRegen: 4}}});
+  const u = put(e, P, 1, 'bs-undead'); u.hp = 3; // wounded, so the bramble's mend picks it; 4 "healing" is 4 damage to an Undead unit
+  const ev = []; e.roundStart(P, 2, so, {}, ev);
+  ok(ev.some(x=> x.type === 'undeadHeal' && x.uid === u.uid), 'BUG-1 setup: the bramble mend hurts the Undead unit');
+  ok(!all(P[1]).includes(u), `BUG-1: the Undead unit the mend killed leaves the board at the round start (hp ${u.hp}, still there: ${all(P[1]).includes(u)})`);
+  ok(ev.some(x=> x.type === 'death' && x.uid === u.uid), 'BUG-1: ... with its death event'); }
+{ const {e, P} = mk({}, {}); e.setField && e.setField('rain');
+  const u = put(e, P, 1, 'bs-undead'); u.hp = 2; const ev = []; e.roundStart(P, 2, so, {}, ev);
+  ok(!all(P[1]).includes(u), 'BUG-1: Spring Rain killing an Undead unit sweeps it too'); }
+
+// ---- a fixed fuzz slice: every invariant holds (tools/bugsweep/fuzz.js; the GitHub sweep plays thousands)
+{ const F = require('../tools/bugsweep/fuzz.js');
+  for(let g = 0; g < 12; g++){ const c = F.makeCase('bs1-test', g); let r; try{ r = F.playCase(c, {maxViol: 1}); }catch(err){ r = {viol: [{check: 'setup', detail: err.message}]}; }
+    ok(!r.viol.length, `fuzz bs1-test game ${g}: ${r.viol.length ? JSON.stringify(r.viol[0]) + ' case ' + JSON.stringify(c) : ''}`); } }
+
+console.log(`bugsweep1: ${n - fail}/${n} passed`);
+process.exit(fail ? 1 : 0);

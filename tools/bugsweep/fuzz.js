@@ -113,7 +113,8 @@ function checkState(Pl, ctx, call, evs){
     for(let i = 0; i < evs.length; i++){ const e = evs[i]; if(!e) continue;
       if(e.type === 'death' && e.uid != null && !dead.has(e.uid)) dead.set(e.uid, i);
       else if(ACT_TYPES.has(e.type) && e.attUid != null && dead.has(e.attUid) && !onBoard.has(e.attUid) && !(e.type === 'evaded')) { add('dead-acts', `${e.attDefId || ''}#${e.attUid} ${e.type} after its death (ev ${dead.get(e.attUid)} -> ${i})`); dead.delete(e.attUid); }
-      else if(e.type === 'play' || e.type === 'revive' || e.type === 'spawn') dead.delete(e.uid); } }
+      else if(e.type === 'play' || e.type === 'revive' || e.type === 'spawn') dead.delete(e.uid);
+      else if(e.type === 'triggerFired' && dead.has(e.uid)) dead.delete(e.uid); } } // its own On Perish (a damage action is a 'hit' from it)
   return v;
 }
 
@@ -154,7 +155,7 @@ function playCase(c, o){
   if(ctx.setup.openingExtra) Pl[2].openingExtra = ctx.setup.openingExtra;
   if(c.leaderA) G.dealPlayerLeader(Pl[1], c.leaderA, ctx.defs);
   const viol = [], seenTypes = {}, seenKeys = {}, seenTrig = {}; let h = 2166136261, callNo = 0, round = 0, trace = o.trace ? [] : null;
-  const timedHist = new Map();
+  const timedHist = new Map(); let touched = new Set(); // units something aimed at this round (a status can be laid again)
   const note = (call, evs)=>{ evs.forEach(e=>{ if(!e || !e.type) return; const t = e.type === 'statusFx' ? 'statusFx:' + e.kind : e.type; seenTypes[t] = 1; if(e.type === 'triggerFired'){ if(e.hook) seenTrig['on:' + e.hook] = 1; if(e.action) seenTrig['do:' + e.action] = 1; }
     if(e.type === 'play' && e.defId && ctx.defs[e.defId]) Object.keys(ctx.defs[e.defId].effects || {}).forEach(k=>{ seenKeys[k] = 1; }); }); };
   function call(name, fn){
@@ -166,7 +167,7 @@ function playCase(c, o){
     if(ms > 5000) viol.push({check: 'slow', call: name, round, n: callNo, detail: ms + ' ms'});
     if(evs.length > 20000) viol.push({check: 'flood', call: name, round, n: callNo, detail: evs.length + ' events'});
     checkState(Pl, ctx, name, evs).forEach(x=> viol.push(Object.assign({call: name, round, n: callNo}, x)));
-    note(name, evs);
+    note(name, evs); evs.forEach(e=>{ if(e && e.targetUid != null) touched.add(e.targetUid); if(e && e.type === 'statusFx' && e.uid != null) touched.add(e.uid); });
     if(trace){ trace.push({n: callNo, call: name, round, evs: evs.slice(-40)}); if(trace.length > 6) trace.shift(); }
     h = hashStr(String(h) + '|' + name + '|' + canon(evs, new Set()) + '|' + stateSig(Pl) + '|' + draws);
     callNo++; return ret;
@@ -182,6 +183,7 @@ function playCase(c, o){
     call('aiTakeTurn A', evs=>{ engine.setAiLevel(c.aiA); engine.aiTakeTurn(Pl, sideOf, 1, stats, evs); });
     call('aiTakeTurn B', evs=>{ engine.setAiLevel(c.aiB); engine.aiTakeTurn(Pl, sideOf, 2, stats, evs); });
     over = !!call('resolveCombat', evs=> engine.resolveCombat(Pl, sideOf, stats, evs, r % 2 === 0 ? 1 : 2));
+    if(o.onRound) o.onRound(Pl, engine, round, ctx);
     if(viol.length >= (o.maxViol || 1)) break;
     const a = Pl[1].hq.hp <= 0, b = Pl[2].hq.hp <= 0;
     if(over && !a && !b) viol.push({check: 'over-no-loser', call: 'resolveCombat', round: r, n: callNo, detail: `${Pl[1].hq.hp} / ${Pl[2].hq.hp}`});
@@ -190,8 +192,10 @@ function playCase(c, o){
     // statuses at the round's end
     [1, 2].forEach(pid=> boardUnits(Pl[pid]).forEach(u=>{
       TIMED.forEach(k=>{ const key = u.uid + ':' + k, x = u[k] || 0, hist = timedHist.get(key) || [];
+        if(touched.has(u.uid)){ timedHist.delete(key); return; }
         if(x > 0){ hist.push(x); if(hist.length >= 4 && hist.slice(-4).every(y=> y === x)) { viol.push({check: 'status-stuck', call: 'resolveCombat', round: r, n: callNo, detail: `P${pid} ${u.defId}#${u.uid} ${k}=${x} for 4 round ends`}); hist.length = 0; } timedHist.set(key, hist); }
         else timedHist.delete(key); }); }));
+    touched = new Set();
     const sig = E.boardSignature(Pl); stalled = (sig === lastSig && E.noActionsLeft(Pl)) ? stalled + 1 : 0; lastSig = sig; if(stalled >= 2 && r >= E.STALL_DRAW_FROM_ROUND){ endWhy = 'stall'; break; }
     call('draw', evs=>{ engine.draw(Pl[1], 1, 'A', stats, evs); engine.draw(Pl[2], 1, 'B', stats, evs); });
   }

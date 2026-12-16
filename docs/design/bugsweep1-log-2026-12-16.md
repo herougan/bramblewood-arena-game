@@ -16,3 +16,6 @@ Read this first if resumed after a restart.
 - step 2: tools/bugsweep/fuzz.js (run / sum / replay / shrink), 82 ms a game locally. Runs on GitHub through gauntlet.yml (tool=tools/bugsweep/fuzz.js).
 - BUG-1 found: roundStart has no closing death sweep; a heal that hurts an Undead unit (bramble mend castleRegen, Spring Rain, ENG26) leaves it at 0 Health on the board through both turns. Case: /tmp/case-dob.json (mm 6-MM-44).
 - my own false alarms fixed in the fuzzer: turnNo moves in roundStart (round 1 has none); Bleed loses one stack a round (not all).
+- BUG-1 fixed: roundStart wrapper sweeps the dead once at its end. Test tests/bugsweep1-2026-12-16.js (red 3 checks before, green after).
+- fuzzer false alarms fixed: an On Perish damage action is a 'hit' from the dead unit (legal); a re-applied status is not stuck (units aimed at in the round are skipped).
+- GitHub run 49685882672 (seed bs1-a, 20,000 games, the first fuzzer: discount dead-acts after onDeath and bleed stuck).
