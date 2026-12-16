@@ -15227,8 +15227,10 @@ function showToast(message, kind){
   t.className = 'toast' + (kind ? ' toast-'+kind : '');
   t.setAttribute('role', 'status');
   t.textContent = message;
-  while(host.children.length >= (innerWidth <= 560 ? 1 : 4)) host.firstElementChild.remove(); // 2026-12-16 (package UISWEEP4): one toast at a time on a phone, so a first visit's three toasts never pile over the map's lower nodes
-  // // 2026-11-19 (package CONSOLE1): a burst (many levels at once) stacked 20+ toasts over the whole screen; the newest 4 stay
+  // 2026-11-19 (package CONSOLE1): a burst (many levels at once) stacked 20+ toasts over the whole screen; the newest 4 stay. 2026-12-16 (package UISWEEP4): 1 on a phone (the first visit's three toasts covered the map's lower nodes); the oldest ordinary toast goes first, and an error or warning is never pushed out by an ordinary one
+  const cap = innerWidth <= 560 ? 1 : 4, urgent = el=> /toast-(error|warn)/.test(el.className), isUrgent = kind === 'error' || kind === 'warn';
+  if(!isUrgent && host.children.length >= cap && cap === 1 && urgent(host.firstElementChild)){ setTimeout(()=> showToast(message, kind), 1200); return; } // held until the error / warning has gone
+  while(host.children.length >= cap){ const v = [...host.children].find(c=> !urgent(c)) || host.firstElementChild; v.remove(); }
   host.appendChild(t);
   try{ fxHook('toast', t, message, kind); }catch(e){} // 2026-10-15 batch F: a glint, and the big moments that are still toasts get theirs
   requestAnimationFrame(()=> t.classList.add('show'));
@@ -21558,11 +21560,17 @@ function areaSpriteHTML(name, fallback){
 }
 // 2026-12-16 (package UISWEEP4): the Map Codex / The Arena / The Forge stops sat 3-11% apart on Map 11 and their labels ran into each other at 390; left to right, a stop that touches an earlier one steps aside (in the map's own units, kept inside the canvas)
 function spreadMapSpots(canvas){
-  if(!canvas) return; const cr = canvas.getBoundingClientRect(); const sp = [...canvas.querySelectorAll('.map-spot:not(.ui6-map-hidden)')].filter(e=> e.offsetParent).sort((a, b)=> a.getBoundingClientRect().left - b.getBoundingClientRect().left); const done = [];
-  for(const e of sp){ let r = e.getBoundingClientRect(), dx = 0;
-    for(const q of done){ const o = q.getBoundingClientRect(); if(r.left + dx < o.right + 3 && r.right + dx > o.left - 3 && r.top < o.bottom && r.bottom > o.top) dx = o.right + 4 - r.left; }
-    if(dx && r.right + dx > cr.right - 2) dx = Math.min(dx, 0) || (cr.right - 2 - r.right); // no room to the right: stays put rather than leaving the map
-    if(dx > 0) e.style.marginLeft = dx + 'px'; done.push(e); }
+  if(!canvas || decorEditing()) return; const cr = canvas.getBoundingClientRect(); if(!cr.width) return;
+  const box = e=>{ const a = e.querySelector('.map-spot-ico'), n = e.querySelector('.map-spot-name'), ra = (a || e).getBoundingClientRect(), rn = n ? n.getBoundingClientRect() : ra; // the stop is its icon and its label
+    return {l: Math.min(ra.left, rn.left), r: Math.max(ra.right, rn.right), t: Math.min(ra.top, rn.top), b: Math.max(ra.bottom, rn.bottom)}; };
+  const hit = (a, b, dx)=> a.l + dx < b.r + 3 && a.r + dx > b.l - 3 && a.t < b.b && a.b > b.t;
+  const sp = [...canvas.querySelectorAll('.map-spot:not(.ui6-map-hidden)')].filter(e=> e.offsetParent).map(e=> ({e, r: box(e)})).sort((a, b)=> a.r.l - b.r.l), done = [];
+  for(const x of sp){ let dx = 0;
+    for(const q of done) if(hit(x.r, q.r, dx)) dx = q.r.r + 4 - x.r.l;
+    if(dx && x.r.r + dx > cr.right - 2) dx = 0; // no room to the right: it stays rather than leave the map
+    if(dx){ const pct = dx / cr.width * 100, k = x.e.dataset.lkey, nx = (parseFloat(x.e.style.left) || 0) + pct; x.e.style.left = nx + '%'; x.r.l += dx; x.r.r += dx;
+      const ln = k && canvas.querySelector(`.map-spot-links line[data-b="${CSS.escape(k)}"]`); if(ln) ln.setAttribute('x2', nx); } // the dashed link follows its stop
+    done.push(x); }
 }
 function mapSpotsHTML(map, positions, progress){
   // 2026-10-08 (user: "a little higher; draw less opaque lines towards their unlocking skirmish"):
@@ -31715,7 +31723,7 @@ function renderConquestSubTab(body){
   // these icons are. It's default from 0-6. Then it gets 5% smaller for every next thing"): 0.95^(count - 6).
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } } // endless maps keep full-size floors
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
-  if(!conquestLayoutEdit) try{ spreadMapSpots(document.getElementById('conquestCanvas')); }catch(e){} // 2026-12-16 (package UISWEEP4): stop labels that share a corner stand side by side
+  try{ spreadMapSpots(document.getElementById('conquestCanvas')); }catch(e){} // 2026-12-16 (package UISWEEP4): stop labels that share a corner stand side by side
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){} // 2026-10-31 (MAPFX1): fires, crystals, water, bushes you can touch; trees that sway
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }
