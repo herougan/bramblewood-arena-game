@@ -5,6 +5,8 @@
 //        each shard builds its maps (map index % n == i) with `skirmish_pass.js decks --from=m --to=m --pool=walk --out=<tmp>` (the tool
 //        ref_decks.sh runs) and writes one row a map: {map, built}. A map's search starts from the nearest deck the game has below it
 //        (not the one built a shard away); the previous deck is only one candidate of the search.
+//        --pool road: Maps 0-21's pool (Base + earlier maps' rewards, no packs) instead of walk (a comparison, BALROAD11 02:30;
+//        gauntlet.yml passes it as its `only` input: -f only=road)
 //   node tools/road50/gh_refdecks_2026_12_17.js sum rows.jsonl   one line a map
 // Bake: put the rows into a record {road: {m: built}} and run node tools/road50/bake_ref_decks.js <record>.
 'use strict';
@@ -14,7 +16,7 @@ if(a[0] === 'run'){
   const [lo, hi] = opt('maps', '22-37').split('-').map(Number), sh = +opt('shard', 0), of = +opt('of', 1), out = opt('out', 'part.jsonl');
   const maps = []; for(let m = lo; m <= hi; m++) if((m - lo) % of === sh) maps.push(m);
   for(const m of maps){ const tmp = path.join(os.tmpdir(), `refdeck-${m}.json`), t = Date.now();
-    cp.execFileSync('node', ['tools/skirmish_pass.js', 'decks', `--from=${m}`, `--to=${m}`, '--pool=walk', `--out=${tmp}`], {cwd: ROOT, stdio: 'inherit'});
+    cp.execFileSync('node', ['tools/skirmish_pass.js', 'decks', `--from=${m}`, `--to=${m}`, '--pool=' + opt('pool', opt('only', '') === 'road' ? 'road' : 'walk'), `--out=${tmp}`], {cwd: ROOT, stdio: 'inherit'});
     const rec = JSON.parse(fs.readFileSync(tmp, 'utf8'));
     if(rec.road && rec.road[m]) fs.appendFileSync(out, JSON.stringify({map: m, built: rec.road[m], pool: rec.pool, s: Math.round((Date.now() - t) / 1000)}) + '\n'); }
 } else if(a[0] === 'sum'){
