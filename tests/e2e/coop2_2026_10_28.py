@@ -136,7 +136,11 @@ async def main():
         rounds = []
         for k in range(4):
             await page.evaluate(TURN)
-            st = await page.evaluate(STATE); rounds.append(st)
+            st = await page.evaluate(STATE)
+            for _ in range(16):  # 2026-12-16 (MODESWEEP1): the headless client lands a beat after the page; wait for it before comparing
+                if st['page'] == st['bot'] or st['over']: break
+                await page.wait_for_timeout(250); st = await page.evaluate(STATE)
+            rounds.append(st)
             if st['over']: break
         check(all(r['page'] == r['bot'] for r in rounds) and rounds[-1]['round'] >= 4, f"rounds: the page's normal round and the headless client's agree after every round (rounds {[r['round'] for r in rounds]}; page/bot {[(r['page'], r['bot']) for r in rounds]})")
         check(rounds[-1]['desyncPage'] == 0 and rounds[-1]['desyncBot'] == 0, 'rounds: no desync on either client')

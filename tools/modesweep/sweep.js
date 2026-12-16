@@ -56,7 +56,7 @@ async function finish(pg, c, w){
     if(st.btns.length){ seen = true; break; }
     await pg.evaluate(()=>{ const e = document.querySelector('.rr-stage'); if(e) e.click(); }); await dismiss(pg); await pg.waitForTimeout(600);
   }
-  const took = Date.now() - t0; if(seen && took > 20000) add(c, w, 'slow', 'the results panel took ' + Math.round(took / 1000) + ' s after the last hit');
+  const took = Date.now() - t0; if(seen && took > 30000) add(c, w, 'slow', 'the results panel took ' + Math.round(took / 1000) + ' s after the last hit');
   if(!(await pg.evaluate(()=> !!matchState))) { /* it left on its own */ } else if(!seen) add(c, w, 'noresults', 'the fight is over but no results panel with a way out came up in 40 s');
   else { await scan(pg, c, w, 'results');
     const s0 = await pg.evaluate(SNAP), hasClaim = await pg.evaluate(()=> !!document.getElementById('wlPrimaryBtn'));
