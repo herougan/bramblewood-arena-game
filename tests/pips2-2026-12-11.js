@@ -13,14 +13,17 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  �
 const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 // skills with no context pip of their own, and why the label is enough
 const PIP_ALLOW = {
-  speed: "a data form {kind:'swift'}: the loader turns it into Swift, whose 🥾 pip shows",
+  // 2026-12-16 (TESTDEBT3): speed left: the keys are read through the loader's retireDef now (below), which turns it into Swift (its 🥾 pip shows)
 };
 // ---- the Maps 0-40 skill keys (as /home/claude/rdtools's inventory: first map <= 40, every level)
 const G = require(path.join(ROOT, 'tools/lib_bramble.js')).G, P = JSON.parse(rd('canonical/map-pools.json')).maps, cards = JSON.parse(rd('canonical/cards.json'));
 function firstMap(id){ let b = null; for(const [m, e] of Object.entries(P)){ const k = G.mapNumberOf(m); if(k == null) continue;
   if(((e.cards || []).includes(id) || Object.values(e.submaps || {}).some(l=> l.includes(id))) && (b == null || k < b)) b = k; } return b; }
 const vals = {};
-for(const c of cards){ const f = firstMap(c.id); if(f == null || f > 40) continue;
+// 2026-12-16 (TESTDEBT3): the page loads each card through BramblewoodSkillParams.retireDef (a retired key becomes its successor: the Aye-aye's stored Relict is
+// Mountain Climber in play), so the keys are read the same way
+const SKP = require(path.join(ROOT, 'bramblewood-skillparams.js'));
+for(const c0 of cards){ const c = SKP.retireDef(c0), f = firstMap(c.id); if(f == null || f > 40) continue;
   const put = (k, v)=>{ if(k !== 'triggers' && !(k in vals)) vals[k] = v; };
   Object.entries(c.effects || {}).forEach(([k, v])=> put(k, v));
   Object.values(c.levelSkills || {}).forEach(o=> Object.entries(o || {}).forEach(([k, v])=> put(k, v)));
