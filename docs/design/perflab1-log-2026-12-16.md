@@ -9,3 +9,4 @@ Objectives B0 B1 B2 B3 B5. Branch perflab1 (from batch-1023e). Measures run on G
   Misses: 36/52 phone, 34/52 desktop. Worst: handler-bound open-play/select-node/start-fight/codex, in-fight CLS, Home interactive, pack first feedback.
 - FIX1 (B5): coach tip measured docked -> flipped uxe-dock every 250 ms (CLS .054/flip); spotlight left/top/width/height transition removed. Local cls.js (phone, desktop SW GL): start-fight .09->.051, play .57->.096 (CI baseline), pass .37->0.
 - FIX2 (B2): select-node click handler (EventDispatch click, local 1x, 7 runs): median 242 -> 148 ms (prefetchFightTicket's first sha256 of card data now 80 ms after the tap).
+- FIX3 attempts: graveyard-aware dock width made it worse (reverted). Pre-existing: docked coach tip overlaps the Graveyard (tap hits Got it); lab dismisses tips before hand taps. After-run 49713718095: CLS pass .37->.011, play-card .57->.19 p75, start-fight .37->.25; CI timings noisy (+-2x run to run).

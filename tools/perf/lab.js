@@ -43,7 +43,8 @@ const round = (x, d)=> x == null ? null : Math.round(x * Math.pow(10, d || 0)) /
 
 // ---- the steps (an action = one tap; "after" says when it is done) ----
 // each step: name, run(pg, ctx) does the tap(s) and returns {firstMs?, allMs?} extras; the harness wraps it with take() before and after (settle).
-async function tap(pg, sel, mobile){ if(mobile) await pg.tap(sel, {timeout: 20000}); else await pg.click(sel, {timeout: 20000}); }
+async function tap(pg, sel, mobile){ if(/handStrip|dropDiscard|rowMine|skipZone/.test(sel)) await pg.evaluate("(()=>{ const b = document.querySelector('.coach-tip .coach-ok'); if(b) b.click(); })()"); // a coach tip docked over the Graveyard takes the tap: the player's Got it first
+   if(mobile) await pg.tap(sel, {timeout: 20000}); else await pg.click(sel, {timeout: 20000}); }
 const pickCard = pg=> pg.evaluate(()=>{ const m = matchState, pl = m.players[1], c = pl.hand.find(h=> m.engine.canPlay(pl, h.defId, h.uid)); return c ? c.uid : (pl.hand[0] && pl.hand[0].uid); });
 const STEPS = [
   {name: 'open-play', run: (pg, mo)=> tap(pg, '[data-hometab="play"]', mo)},
@@ -133,7 +134,7 @@ async function runOnce(b, url, prof, onlySet){
       if(st.special === 'pack'){ r = await packStep(pg, mo, cdp); }
       else { await st.run(pg, mo); await pg.waitForTimeout(st.settle || 1800); r = reduceTake(await pg.evaluate("window.__lab.take()")); }
       out.steps[st.name] = r;
-    }catch(e){ out.steps[st.name] = {error: String(e).slice(0, 200)}; errs.push(st.name + ': ' + String(e).slice(0, 160)); if(['open-play', 'open-world', 'open-map', 'select-node'].includes(st.name) === false && st.name === 'start-fight') break; }
+    }catch(e){ out.steps[st.name] = {error: String(e).slice(0, 900)}; errs.push(st.name + ": " + String(e).slice(0, 900)); if(['open-play', 'open-world', 'open-map', 'select-node'].includes(st.name) === false && st.name === 'start-fight') break; }
   }
   await ctx.close(); return out;
 }
