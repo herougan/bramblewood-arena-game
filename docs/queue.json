@@ -933,9 +933,9 @@
    "agent": "a0747563a1dba3bb0",
    "brief": "/home/claude/briefs/bigitems1.md",
    "log": "docs/design/bigitems1-2026-12-17.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T03:30:56",
-   "updated": "2026-12-17T03:55:38",
+   "updated": "2026-12-17T04:00:01",
    "last_log_line": "- Then: the decisions, action items and CHANGELOG entry.",
    "review": "SHIP"
   },
