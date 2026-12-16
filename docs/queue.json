@@ -504,6 +504,20 @@
    "updated": "2026-12-16T12:40:39",
    "last_log_line": "- Started; branch at 31241e117, clean.",
    "review": ""
+  },
+  {
+   "id": "ART20",
+   "kind": "art",
+   "branch": "art20",
+   "worktree": "/home/claude/wt-art20",
+   "agent": "a3a8d973801045857",
+   "brief": "/home/claude/briefs/art20.md",
+   "log": "/home/claude/wt-art20/docs/design/art20-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T12:45:08",
+   "updated": "2026-12-16T12:45:08",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
