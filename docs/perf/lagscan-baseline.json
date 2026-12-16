@@ -1,6 +1,6 @@
 {
  "note": "LAGSCAN1 2026-12-16: the reviewed heat 4-5 (per tick / per frame) findings of tools/perf/lagscan.js, by stable id (kind|file|function|text|n). A new id fails tests/lagscan1-2026-12-16.js. Fix a finding and run `node tools/perf/lagscan.js --write-baseline` to shrink the list; add one only after review.",
- "count": 1046,
+ "count": 1047,
  "ids": [
   "card-defs|arena_app.js|barkIdleHover|getCardDefs()|1",
   "card-defs|arena_app.js|cardBackingKind|getCardDefs()|1",
@@ -396,6 +396,7 @@
   "layout-after-write|arena_app.js|place|bf.getBoundingClientRect()|1",
   "layout-after-write|arena_app.js|place|bf.getBoundingClientRect()|2",
   "layout-after-write|arena_app.js|place|ct.getBoundingClientRect()|1",
+  "layout-after-write|arena_app.js|place|gd.getBoundingClientRect()|1",
   "layout-after-write|arena_app.js|place|hs.getBoundingClientRect()|1",
   "layout-after-write|arena_app.js|place|hud.getBoundingClientRect()|1",
   "layout-after-write|arena_app.js|place|ps.getBoundingClientRect()|1",
