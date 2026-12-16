@@ -101,6 +101,9 @@ async function packStep(pg, mo, cdp, prof){
 }
 async function printProf(cdp, name, prof){ const {profile} = await cdp.send('Profiler.stop'); const self = new Map(), dt = profile.timeDeltas; const byId = new Map(profile.nodes.map(n=> [n.id, n]));
   profile.samples.forEach((id, i)=>{ const n = byId.get(id), cf = n.callFrame, k = (cf.functionName || '(anon)') + ' ' + cf.url.split('/').pop() + ':' + (cf.lineNumber + 1); self.set(k, (self.get(k) || 0) + (dt[i] || 0) / 1000); });
+  { const par = new Map(); profile.nodes.forEach(n=> (n.children || []).forEach(c=> par.set(c, n.id))); const by = new Map(); // callers of the forced-layout builtins (who pays for them)
+    profile.samples.forEach((id, i)=>{ const n = byId.get(id); if(!/^(getBoundingClientRect|focus|getClientRects|offsetWidth|getComputedStyle|scrollIntoView)$/.test(n.callFrame.functionName)) return; let q = par.get(id), p = byId.get(q); while(p && !p.callFrame.url) p = byId.get(par.get(p.id)); const k = n.callFrame.functionName + ' <- ' + (p ? p.callFrame.functionName + ' ' + p.callFrame.url.split('/').pop() + ':' + (p.callFrame.lineNumber + 1) : '?'); by.set(k, (by.get(k) || 0) + (dt[i] || 0) / 1000); });
+    console.log('FORCED-LAYOUT CALLERS'); [...by.entries()].sort((a, c)=> c[1] - a[1]).slice(0, 10).forEach(([k, v])=> console.log('  ' + v.toFixed(0).padStart(6) + '  ' + k)); }
   console.log('CPUPROF ' + name + ' (ms self, throttle ' + prof.cpu + 'x)'); [...self.entries()].sort((a, c)=> c[1] - a[1]).slice(0, 25).forEach(([k, v])=> console.log('  ' + v.toFixed(0).padStart(6) + '  ' + k)); }
 async function runOnce(b, url, prof){
   const mo = prof.mobile, ctx = await b.newContext({viewport: prof.viewport, hasTouch: mo, isMobile: mo, deviceScaleFactor: mo ? 2 : 1});

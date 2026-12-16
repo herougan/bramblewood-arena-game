@@ -46825,9 +46825,9 @@ function drawFlipNewHandCards(m, strip){
 }
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
-  const d = deck.getBoundingClientRect();
+  const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect()); // 2026-12-16 (PERF2, B2): every rect is read before the first card is moved (a read after each card's write forced a layout per card at the start of a fight)
   cards.forEach((el, i)=>{
-    const r = el.getBoundingClientRect(); if(!r.width) return;
+    const r = rects[i]; if(!r.width) return;
     // 2026-10-16 (user: "Card backings -> 4 types…"): the drawn card shows its own kind's back as it flips over
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
     const delay = (baseDelay||0) + i*0.09;
