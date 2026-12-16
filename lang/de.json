@@ -5738,5 +5738,7 @@
  "Tap again to buy": "Nochmal tippen zum Kaufen",
  "Bought {name}": "{name} gekauft",
  "{n} Laurels in the Arena shelf": "{n} Lorbeeren im Arena-Regal",
- "{n} Laurels on the Arena shelf": "{n} Lorbeeren im Arena-Regal"
+ "{n} Laurels on the Arena shelf": "{n} Lorbeeren im Arena-Regal",
+ "Your opponent claimed a result before the match ended: no rating change.": "Dein Gegner hat vor dem Ende des Matches ein Ergebnis gemeldet: Wertung unverändert.",
+ "Expired": "Abgelaufen"
 }

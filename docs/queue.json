@@ -571,8 +571,8 @@
    "log": "/home/claude/wt-rogue4/docs/design/rogue4-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T15:12:09",
-   "updated": "2026-12-16T17:44:29",
-   "last_log_line": "save while the round still plays; after the reload startExpeditionFight() is false and no fight opens.",
+   "updated": "2026-12-16T17:58:35",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
@@ -599,8 +599,8 @@
    "log": "/home/claude/wt-td3/docs/design/testdebt3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T16:00:56",
-   "updated": "2026-12-16T17:44:29",
-   "last_log_line": "- 37 tests (vfxd, reward-screens, the 14, eng28, pips2, testdebt3, uiorder1, mapskill, the 19 shapedTo users): 33 passed; bf5 (30 / 4), bal9 (22 / 29), bal12 (23 / 25) fail exactly the checks they fai",
+   "updated": "2026-12-16T17:58:35",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
@@ -613,8 +613,8 @@
    "log": "/home/claude/wt-perf2/docs/design/perf2-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T16:26:28",
-   "updated": "2026-12-16T17:44:29",
-   "last_log_line": "- Suspects for the follow-up: see docs/perf/perf2-2026-12-16.md.",
+   "updated": "2026-12-16T17:58:35",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
@@ -627,9 +627,37 @@
    "log": "/home/claude/wt-sec3/docs/design/secrev3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T16:49:27",
-   "updated": "2026-12-16T17:54:23",
-   "last_log_line": "the usual path).",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T18:45:45",
+   "last_log_line": "Not run: testnet1 (a browser test; locked.sh waited 560 s on the ui lock).",
+   "review": "SHIP"
+  },
+  {
+   "id": "ROGUE5",
+   "kind": "ui",
+   "branch": "rogue5",
+   "worktree": "/home/claude/wt-rogue5",
+   "agent": "a11161bddf20af954",
+   "brief": "/home/claude/briefs/rogue5.md",
+   "log": "/home/claude/wt-rogue5/docs/design/rogue5-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T17:58:35",
+   "updated": "2026-12-16T17:58:35",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PERF3",
+   "kind": "perf",
+   "branch": "perf3",
+   "worktree": "/home/claude/wt-perf3",
+   "agent": "a35d9037346cac181",
+   "brief": "/home/claude/briefs/perf3.md",
+   "log": "/home/claude/wt-perf3/docs/design/perf3-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T17:59:00",
+   "updated": "2026-12-16T17:59:00",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }

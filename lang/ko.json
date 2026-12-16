@@ -5741,5 +5741,7 @@
  "Tap again to buy": "한 번 더 눌러 구매",
  "Bought {name}": "{name} 구매 완료",
  "{n} Laurels in the Arena shelf": "아레나 선반 월계관 {n}",
- "{n} Laurels on the Arena shelf": "아레나 선반 월계관 {n}"
+ "{n} Laurels on the Arena shelf": "아레나 선반 월계관 {n}",
+ "Your opponent claimed a result before the match ended: no rating change.": "상대가 경기가 끝나기 전에 결과를 보고했어요: 점수 변동 없음.",
+ "Expired": "만료됨"
 }
