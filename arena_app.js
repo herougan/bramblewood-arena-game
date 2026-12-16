@@ -5668,26 +5668,38 @@ function net1OvrPlan(cache, list, build, now){
 // what this device keeps of a row: a deleted row keeps its snapshot (the Deleted tab restores from it); a live row's snapshot is never read
 function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
 // NET1_OVR:END
+// SAVEFAST1 (2026-12-16, B6): rows are read without deleted_snapshot (198 of the table's 240 KB were snapshots on live rows, never read: a
+// full read took 4 round trips); a deleted card row's snapshot (the Recently Deleted panel) is read on its own, only when there is one.
+// The copy is kept across deploys (NET1_OVR_FMT, not BUILD_ID): ids + updated_at still catch every change (the admin write stamps updated_at).
+const NET1_OVR_COLS = 'id, data, deleted, updated_at', NET1_OVR_FMT = 'savefast1';
+async function net1OvrSnaps(rows){
+  const ids = rows.filter(r=> r && r.deleted && typeof r.id === 'string' && !r.id.startsWith('__cfg:')).map(r=> r.id);
+  if(!ids.length) return rows;
+  const { data, error } = await sbClient.from('card_overrides').select('id, deleted_snapshot').in('id', ids);
+  if(error || !Array.isArray(data)) throw error || new Error('no snapshots');
+  const m = {}; data.forEach(s=>{ if(s && s.id) m[s.id] = s.deleted_snapshot; });
+  return rows.map(r=> ids.includes(r.id) ? Object.assign({}, r, {deleted_snapshot: m[r.id] == null ? null : m[r.id]}) : r);
+}
 // at: when the whole table was last read (a delta keeps it, so the 12 h limit still forces a full read); merge: add rows to the current copy
 function net1OvrCacheWrite(rows, at, merge){
   try{
-    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: BUILD_ID, at, rows: {}};
-    if(!cache || cache.build !== BUILD_ID || !cache.rows) return; // nothing current to add to: the next load reads everything
+    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
+    if(!cache || cache.build !== NET1_OVR_FMT || !cache.rows) return; // nothing current to add to: the next load reads everything
     rows.forEach(r=>{ if(r && typeof r.id === 'string') cache.rows[r.id] = net1OvrSlim(r); });
     localStorage.setItem(NET1_OVR_CACHE_KEY, JSON.stringify(cache));
   }catch(e){ try{ localStorage.removeItem(NET1_OVR_CACHE_KEY); }catch(e2){} } // full storage: no cache, the full read as before
 }
 // the rows a load applies: from this device's copy plus the changed ones when it is current, else the whole table (null: unreachable)
 async function net1OvrLoadRows(){
-  const cols = 'id, data, deleted, deleted_snapshot, updated_at';
+  const cols = NET1_OVR_COLS; // SAVEFAST1: no deleted_snapshot (net1OvrSnaps)
   let cache = null; try{ cache = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); }catch(e){}
-  if(cache && cache.build === BUILD_ID){
+  if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, BUILD_ID, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
       if(plan){
         let fresh = [];
-        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = r.data; }
+        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
         const rows = plan.keep.concat(fresh);
         if(fresh.length || plan.keep.length !== Object.keys(cache.rows).length) net1OvrCacheWrite(rows, cache.at, false);
         return rows;
@@ -5696,17 +5708,21 @@ async function net1OvrLoadRows(){
   }
   const { data, error } = await sbClient.from('card_overrides').select(cols);
   if(error || !Array.isArray(data)) return null;
-  net1OvrCacheWrite(data, Date.now(), false);
-  return data;
+  let rows = data; try{ rows = await net1OvrSnaps(data); }catch(e){ return data; } // SAVEFAST1: no snapshots read: the rows apply, no copy is kept (the next load reads again)
+  net1OvrCacheWrite(rows, Date.now(), false);
+  return rows;
 }
 let net1OvrPolledAt = 0;
+const SAVEFAST1_OVR_GAP_MS = 20e3;
 async function pollCloudOverrides(){
   if(!sbClient || document.hidden || !cloudOverridesSince) return;
   if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS) return; // NET1: players every 5 minutes, admins every 30 s
+  if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return; // SAVEFAST1 (2026-12-16): one poll however many timers fire (a tab's return sent 3 at once)
   net1OvrPolledAt = Date.now();
   try{
-    const { data, error } = await sbClient.from('card_overrides').select('id, data, deleted, deleted_snapshot, updated_at').gt('updated_at', cloudOverridesSince);
+    let { data, error } = await sbClient.from('card_overrides').select(NET1_OVR_COLS).gt('updated_at', cloudOverridesSince);
     if(error || !Array.isArray(data) || !data.length) return;
+    data = await net1OvrSnaps(data); // SAVEFAST1: a newly deleted card's snapshot, for the Recently Deleted panel
     net1OvrCacheWrite(data, 0, true); // NET1: this device's copy keeps up
     let cards = false, cfg = false;
     data.forEach(r=>{
@@ -15236,6 +15252,18 @@ function showToast(message, kind){
 let cloudSessionUser = null;
 // 2026-10-31 (package UI12, GG2): one identity job per account at a time (Google's button and onAuthStateChange both reach here); the front
 // screens stay locked while it runs (cloudPendingNow)
+// SAVEFAST1 (2026-12-16, B6): one read of your own profile row (15 s) serves the sign-in, the supporter flag and Social: a load sent 3.
+// A failed read is not kept; a write to the row (the first-sign-in upsert) drops it.
+let cloudOwnProfileRead = null;
+function cloudOwnProfile(drop){
+  if(drop){ cloudOwnProfileRead = null; return null; }
+  const uid = cloudUserId, c = cloudOwnProfileRead;
+  if(c && c.uid === uid && Date.now() - c.at < 15000) return c.p;
+  const forget = ()=>{ if(cloudOwnProfileRead && cloudOwnProfileRead.p === p) cloudOwnProfileRead = null; };
+  const p = sbClient.from('profiles').select('*').eq('id', uid).maybeSingle().then(r=>{ if(!r || r.error) forget(); return r; }, e=>{ forget(); throw e; });
+  cloudOwnProfileRead = {uid, at: Date.now(), p};
+  return p;
+}
 function applySessionIdentity(user){
   if(cloudIdentityJob && cloudIdentityJobUid === user.id) return cloudIdentityJob;
   cloudIdentityJobUid = user.id;
@@ -15261,7 +15289,7 @@ async function applySessionIdentityInner(user){
   cloudIsAnonymous = user.is_anonymous === true;
   // UI12 (GG2): the read's error is checked. A failed read used to look like "no profile" and seeded the cloud from this device's (possibly
   // fresh) save as if the account were brand new.
-  const { data: existingProfile, error: profileErr } = await sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle();
+  const { data: existingProfile, error: profileErr } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle()); // SAVEFAST1: the shared read
   if(cloudUserId !== uid) return; // another account signed in meanwhile
   if(profileErr){ ui12ScheduleCloudRetry(uid); return; }
   refreshPremiumFlag(); // 2026-10-18 (package Z): the supporter flag, if the server has one (read only; see isPremiumPlayer)
@@ -15271,7 +15299,7 @@ async function applySessionIdentityInner(user){
     // than starting the server row at zero and clobbering real local progress already on this
     // device. Only actually pushes anything once isSignedIn() is true (see cloudPush* below) — a
     // brand-new ANONYMOUS session correctly seeds nothing yet, matching "data saved locally."
-    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' }); // 2026-10-16: no rating here: anti-cheat tier 1 (S2) makes rating server-only, and an upsert naming it would be refused whole
+    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' }); if(typeof cloudOwnProfile === 'function') cloudOwnProfile(true); // SAVEFAST1: the new row (friend_code) is read again // 2026-10-16: no rating here: anti-cheat tier 1 (S2) makes rating server-only, and an upsert naming it would be refused whole
     if(cloudUserId !== uid) return;
     cloudSyncSettledUid = uid; // UI12 (GG2): nothing in the cloud to protect: this device's save seeds it
     if(isSignedIn()) await Promise.all([cloudPushCurrencies(), cloudPushCardLevels(), cloudPushDecks(true)]);
@@ -15624,8 +15652,11 @@ function sync2BaseHold(rows, whole, uid){
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  for(let i = 0; i < ids.length; i += 100){
-    const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
+  if(ids.length > 100){ // SAVEFAST1 (2026-12-16): one read of the account's rows, not a chain of 100-card reads (a 700-card push sent 7 in a row)
+    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
+    got.push(...data.filter(r=> r && want.has(r.card_id))); }
+  else { const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids);
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
   try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; } // a write landed while the read was out: this answer is older
@@ -15634,8 +15665,10 @@ async function sync2BeforePush(ids){
   return true;
 }
 // Before a melt / fuse / disenchant, signed in: the card's row read and merged, so a copy spent or melted elsewhere is not spent again (offline: the spend goes on).
+// SAVEFAST1 (2026-12-16, B6): the tap waits SYNC2_SPEND_WAIT_MS at most; a slower read merges when it lands (the three-way merge keeps this spend)
+const SYNC2_SPEND_WAIT_MS = 800;
 async function sync2ReadBeforeSpend(ids){
-  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await sync2BeforePush(ids); }catch(e){}
+  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await Promise.race([sync2BeforePush(ids).catch(()=> false), new Promise(r=> setTimeout(r, SYNC2_SPEND_WAIT_MS))]); }catch(e){}
 }
 // SYNC2:END
 var cloudCopiesColumn = null; // null: not known yet; false: the server has no player_card_unlocks.copies column (not applied yet)
@@ -20499,6 +20532,25 @@ function progressPullDecision(o){
 }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
 // SAVE_GUARD_UI12:END
+// SAVEFAST1_PROGRESS:BEGIN (tests/savefast1-2026-12-16.js evaluates this block)
+// 2026-12-16 (package SAVEFAST1, B6): the cloud progress row this device last merged or wrote, per account: {uid, at (its updated_at), score, h (the
+// hash of this device's blob then; '' when this device held more)}. While the cloud row still carries `at`, nothing newer is there: a load reads
+// only updated_at (not the ~80 KB blob) and sends nothing when the blob is unchanged; a push is one conditional write (no read of the merged lists
+// first; with progress_patch_v2 applied, only the changed keys). A row that moved (another device) is not written and takes the full
+// read-merge-write path, as before. The save guard is unchanged: a lower score never goes up, and a load with less than the mark reads the blob.
+const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';
+let sf1PatchMissing = false; // true once the server says progress_patch_v2 is not there (not applied): the whole blob goes, conditionally
+function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
+function sf1ProgressMark(uid, at, score, h){ try{ if(uid && at) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify({uid, at: String(at), score: Number(score) || 0, h: h || ''})); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){} }
+// the keys that differ between the blob the cloud holds (base) and this one: {set, unset}; null without a base
+function sf1ProgressDelta(base, snap){
+  if(!base || typeof base !== 'object') return null;
+  const set = {}, unset = [];
+  Object.keys(snap).forEach(k=>{ if(base[k] !== snap[k]) set[k] = snap[k]; });
+  Object.keys(base).forEach(k=>{ if(!(k in snap)) unset.push(k); });
+  return {set, unset};
+}
+// SAVEFAST1_PROGRESS:END
 const PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok'; // set by Admin's resets after the wipe: the smaller blob may replace the cloud's once
 function progressShrinkOk(){ try{ return localStorage.getItem(PROGRESS_SHRINK_OK_KEY) === '1'; }catch(e){ return false; } }
 // UI12 (GG2): true when the cloud blob was read (and loaded or answered), false when the read failed (the account stays unsettled)
@@ -20507,6 +20559,21 @@ async function livePullProgress(){
   if(LiveData.available===false) return true; // no progress table: nothing in the cloud to protect
   const uid = cloudUserId;
   try{
+    // SAVEFAST1 (2026-12-16): the cloud row still the one this device last merged or wrote (and no less here): only its updated_at is read
+    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
+    if(mark && progressScore(progressSnapshot()) >= mark.score){
+      const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
+      if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
+      if(uid !== cloudUserId) return false;
+      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
+        LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
+        const h = snapshotHash(progressSnapshot());
+        if(mark.h && h === mark.h) LiveData.progressPushedHash = h; // unchanged since: nothing to send
+        else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
+        return true;
+      }
+      sf1ProgressMark(null); // the row moved (another device) or is gone: the whole blob is read, as before
+    }
     const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
@@ -20525,6 +20592,7 @@ async function livePullProgress(){
       try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
       try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
+      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; } // SAVEFAST1: this device now holds the cloud's blob
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
@@ -20553,17 +20621,36 @@ function livePushProgress(force){
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
   // 2026-11-26 (FIXPACK1): the cloud's merged lists are read (only those keys) and folded in first; no read, no write, so nothing shrinks
   const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
+  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
+  // SAVEFAST1 (2026-12-16): a write that landed marks the blob the cloud now holds (the next push and load skip the reads); an admin reset's does not
+  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
+  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
     .then(({data: row, error: rerr})=>{
       if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
       if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
       const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
       // 2026-10-18 (R3-WP3): a failed push forgets its hash, so the 20 s tick sends it again instead of treating it as saved
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: new Date(now).toISOString()}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
+      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
         .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
+            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
           ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
     }, forget);
+  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
+  if(!mark){ full(); return; }
+  // SAVEFAST1: the cloud row should still be the marked one: one write, only if it is (the changed keys through progress_patch_v2 when the
+  // server has it and this page knows the cloud's blob; else the whole blob). No row matched: the row moved, so the full path runs now.
+  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
+  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
+    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
+      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
+      .then(({data: res, error})=>{
+        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
+        const stamp = d ? res : (Array.isArray(res) && res[0] ? res[0].updated_at : null);
+        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
+        sf1ProgressMark(null); // moved on another device (or kept by the server's guard): read, merge and write as before
+        if(stamp) forget(); else return full();
+      }, forget); };
+  send(!sf1PatchMissing && !!base);
 }
 // 2026-11-12 (package NET1): the blob is up to ~40 KB and went up on any change every 20 s (browsing the Codex changes the seen list); now at most
 // once a minute from the tick, and at once when the tab is hidden or closed, so nothing waits on a device that is put away
@@ -23749,7 +23836,10 @@ function noteMatchResultDecided(m){
   if(m.mode === 'async') try{ clearAsyncMatchState(); }catch(e){} // the Async Arena's own save (Save & Exit) of this match
   return !was;
 }
-function matchRewardSettled(m){ return !m || !m.resultDecided || (!!m.rewardRecorded && !(m.fightReward && !m.fightReward.settled)); }
+// SAVEFAST1 (2026-12-16, B6 "the UI never waits on a save"): the local record only. The server's share (fightReward: submit_fight, then
+// claim_fight_reward, 2 round trips or more) settles in the background on this match object: fightReward.settled pays it once, the 10 s
+// safety net still runs, and a different server amount still says so in a toast. The match is already marked resolved (no second result).
+function matchRewardSettled(m){ return !m || !m.resultDecided || !!m.rewardRecorded; }
 // The results' buttons (and the corner ✕ / 👀) stay locked, "Saving…", until the rewards are recorded; then they open by themselves.
 function lockResultButtonsUntilRecorded(m){
   if(matchRewardSettled(m)) return;
@@ -29849,7 +29939,7 @@ const PREMIUM_SPEND_USD = 10;
 let cloudPremium = false;
 function premiumFromProfile(row){ if(!row || typeof row !== 'object') return false; if(row.premium === true) return true; const v = Number(row.lifetime_spend_usd); return isFinite(v) && v > PREMIUM_SPEND_USD; }
 async function refreshPremiumFlag(){
-  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle(); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){}
+  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle()); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){} // SAVEFAST1: the shared read
 }
 function isPremiumPlayer(){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof adminAllowed === 'function' && adminAllowed())) return true;
@@ -68755,7 +68845,7 @@ async function socialInit(){
   socialTeardown();
   if(!sbClient || !isSignedIn()) { Social.checked = true; Social.ready = false; return; }
   try{
-    const { data, error } = await sbClient.from('profiles').select('friend_code').eq('id', cloudUserId).maybeSingle();
+    const { data, error } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('friend_code').eq('id', cloudUserId).maybeSingle()); // SAVEFAST1: the shared read
     if(error) throw error;
     Social.myCode = data && data.friend_code || null;
     Social.ready = true; Social.initError = null;
