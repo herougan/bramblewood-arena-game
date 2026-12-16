@@ -35968,7 +35968,7 @@ function expeditionFightSetup(run){
   const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); invalidateCardDefs();
   // The run's foe strength (BramblewoodRogue.EX.FOE by stop kind, tuned by tools/rogue/sim.js): the share of its road strength a foe brings, on its
   // units' Attack and Health ('<id>~fo<k>' copies, its leaders too) and on its bramble's Health and Shield. The cards show what they fight with.
-  const sc = skirmishCastle(node), k = Number((BramblewoodRogue.EX.FOE || {})[run.pending.kind]) || 1, part = v=> Math.max(1, Math.round(v * k));
+  const fs = (BramblewoodRogue.EX.FOE || {})[run.pending.kind], sc = skirmishCastle(node), k = Number(Array.isArray(fs) ? fs[run.act - 1] : fs) || 1, part = v=> Math.max(1, Math.round(v * k)); // a number, or one per act
   if(k !== 1){ const defs = getCardDefs(), tag = '~fo' + Math.round(k * 100), weak = id=>{ const d = defs[id]; if(!d || (d.attack == null && d.health == null)) return id;
       const o = matchDefsOverlay[id + tag] = Object.assign({}, d, {id: id + tag, derivedFrom: d.derivedFrom || id, locked: false});
       if(d.attack != null) o.attack = Math.round(d.attack * k); if(d.health != null) o.health = part(d.health); return id + tag; };
