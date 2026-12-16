@@ -336,6 +336,62 @@
    "updated": "2026-12-16T08:17:01",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "LIVEHUB1",
+   "kind": "ui",
+   "branch": "livehub1",
+   "worktree": "/home/claude/wt-live",
+   "agent": "a6a3bfa6987eec05f",
+   "brief": "/home/claude/briefs/livehub1.md",
+   "log": "/home/claude/wt-live/docs/design/livehub1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T08:33:03",
+   "updated": "2026-12-16T08:33:03",
+   "last_log_line": "- Step 0: read the hub build (tools/hub/build_hub.py, hub_app.js, build.py). Plan: mode bar (Live / Thinking) above the tab bar; Live panel p-live; code lazy-loaded from lazy/live.js on first open; fi",
+   "review": ""
+  },
+  {
+   "id": "BUGSWEEP1",
+   "kind": "engine",
+   "branch": "bugsweep1",
+   "worktree": "/home/claude/wt-bug",
+   "agent": "afcc650e8842bffc5",
+   "brief": "/home/claude/briefs/bugsweep1.md",
+   "log": "/home/claude/wt-bug/docs/design/bugsweep1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T08:33:03",
+   "updated": "2026-12-16T08:33:03",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "ROGUE2",
+   "kind": "design",
+   "branch": "rogue2",
+   "worktree": "/home/claude/wt-rogue",
+   "agent": "a4e4395bdf0b2320b",
+   "brief": "/home/claude/briefs/rogue2.md",
+   "log": "/home/claude/wt-rogue/docs/design/rogue2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T08:33:03",
+   "updated": "2026-12-16T08:33:03",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "ECON2",
+   "kind": "design",
+   "branch": "econ2",
+   "worktree": "/home/claude/wt-econ",
+   "agent": "a4038f9bf30734388",
+   "brief": "/home/claude/briefs/econ2.md",
+   "log": "/home/claude/wt-econ/docs/design/econ2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T08:33:03",
+   "updated": "2026-12-16T08:33:03",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
