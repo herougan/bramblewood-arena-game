@@ -431,9 +431,9 @@
    "log": "/home/claude/wt-align/docs/design/skalign1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T09:18:42",
-   "updated": "2026-12-16T10:46:04",
+   "updated": "2026-12-16T10:57:19",
    "last_log_line": "- After: checker 0 missing, 0 before (21 maps).",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "PACKFAC1",
