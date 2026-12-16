@@ -826,6 +826,20 @@
    "updated": "2026-12-16T23:04:46",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "PREMIER2",
+   "kind": "design",
+   "branch": "premier2",
+   "worktree": "/home/claude/wt-prem2",
+   "agent": "abdbb64c5b49107d3",
+   "brief": "/home/claude/briefs/premier2.md",
+   "log": "/home/claude/wt-prem2/docs/design/premier2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T23:09:36",
+   "updated": "2026-12-16T23:09:36",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
