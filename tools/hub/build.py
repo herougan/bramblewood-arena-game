@@ -23,7 +23,7 @@ HUB_URL = 'https://claude.ai/artifact/45sGJuWwy9T6ocC1D4K99J'
 # 2026-11-07 (HUB4): the publisher refuses a page over 16 MiB. 2026-12-06 (HUB5X): the hub is six tabs and index.html must stay under 1.5 MB (decimal);
 # the whole .hub is printed (the Effects Lab page and its assets are most of it).
 LIMIT = 1_500_000; MAX_FILES = 495
-TABS = ['actions', 'cards', 'skills', 'biomes', 'skillprem', 'fields', 'monsters', 'art', 'battlefields', 'gallery', 'vfx', 'docs']   # views whose panel text is counted (monsters: HUB5Xb)
+TABS = ['actions', 'cards', 'skills', 'biomes', 'skillprem', 'fields', 'monsters', 'art', 'battlefields', 'gallery', 'vfx', 'docs', 'live']   # views whose panel text is counted (monsters: HUB5Xb)
 SKP_JS = "(()=>{ const P = document.getElementById('p-VIEW'), sk = CARDS.skills || {}; const names = [...P.querySelectorAll('.bm-chip, .sl-p b')].map(x=> x.childNodes[0].textContent.trim()); const bad = names.filter(t=> sk[t] && sk[t][0] !== t); return {rows: P.querySelectorAll('tbody tr').length, chips: names.length, bad: bad.length}; })()"
 FRAMES = ['lab', 'playground']                                                         # views that are a framed page
 SIX = ['actions', 'cards', 'biomes', 'gallery', 'vfx', 'docs']   # 2026-12-06 (HUB6b): five tabs; the Art views are inside Biomes (the name SIX is kept for the tab list)
@@ -168,11 +168,45 @@ def check(shots=True):
                 if w == 1366: print(f'  card detail: {rows} level rows; search "otter": {hits} results; "savanna" groups: {types}')
                 if hits <= 0 or 'Biome' not in types: print(f'FAIL: @{w}px the search found too little ({hits}, {types})'); ok = False
                 pg.close()
+            ok = live_check(b, base) and ok   # 2026-12-16 (LIVEHUB1)
             b.close()
         srv.shutdown()
         if errs: print('FAIL: page errors', errs[:4]); ok = False
     ok = check_art_flags() and ok
     print('hub check:', 'ok' if ok else 'FAILED'); return ok
+
+LIVE_JS = """()=>{ const P = document.getElementById('p-live'), r = x=> P.querySelectorAll(x).length, d = document.documentElement;
+  return {tiles: r('.lv-tile:not(.lv-wait)'), wait: r('.lv-wait'), svg: r('svg.lv-svg'), rects: r('svg.lv-svg rect'), rows: r('.lv-tbl tbody tr'), dep: r('.lv-dep li'), bad: r('.lv-bad'), text: P.innerText.length,
+    over: Math.max(P.scrollWidth - P.clientWidth, d.scrollWidth - d.clientWidth), tabsHidden: getComputedStyle(document.querySelector('nav.tabs6')).display === 'none', fill: getComputedStyle(P.querySelector('svg.lv-svg rect') || P).fill}; }"""
+def live_check(b, base):
+    """2026-12-16 (LIVEHUB1): the 📡 Live view at 390 and 1366, light and dark: with a fake claude.use (fixture payloads in three shapes) it shows tiles, charts, the server table and the
+    deploys with no page error or horizontal scroll, the tab bar hides and the Thinking button brings it back; with claude.use returning null it shows only the connect message."""
+    ok = True; fx = open(os.path.join(ROOT, 'tools', 'hub', 'live_fixture.js'), encoding='utf-8').read(); res = {}
+    for w, h in ((1366, 900), (390, 844)):
+        for scheme in ('light', 'dark'):
+            for nomcp in (False, True):
+                cx = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme); errs = []
+                cx.add_init_script(fx + (';window.__NOMCP = true;' if nomcp else ''))
+                pg = cx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(base + 'index.html#actions'); pg.wait_for_timeout(500)
+                t0 = pg.evaluate("performance.getEntriesByType('resource').some(r=> /lazy\\/live\\.js/.test(r.name)) || window.hubLive !== undefined")
+                pg.click('[data-mode="live"]'); pg.wait_for_timeout(1800); r = pg.evaluate(LIVE_JS); txt = pg.evaluate("document.getElementById('p-live').innerText")
+                tag = f'@{w}px {scheme} {"no mcp" if nomcp else "fixture"}'
+                if t0: print(f'FAIL: {tag} the Live code was loaded before Live opened'); ok = False
+                if errs: print(f'FAIL: {tag} page errors {errs[:2]}'); ok = False
+                if r['over'] > 1: print(f'FAIL: {tag} Live scrolls sideways ({r["over"]} px)'); ok = False
+                if not r['tabsHidden']: print(f'FAIL: {tag} the tab bar shows in Live'); ok = False
+                if nomcp:
+                    if 'Connect Supabase / Vercel in claude.ai to see live data' not in txt or r['svg'] or r['tiles']: print(f'FAIL: {tag} the no-connector message is wrong ({txt[:80]!r})'); ok = False
+                else:
+                    if r['tiles'] < 6 or r['svg'] < 2 or r['rects'] < 20 or r['rows'] < 2 or r['dep'] < 2 or r['wait'] != 3 or r['bad'] < 1 or 'waiting on PERFTEL1-1' not in txt: print(f'FAIL: {tag} Live is missing parts ({r})'); ok = False
+                    res[(w, scheme)] = r['fill']
+                pg.click('[data-mode="think"]'); pg.wait_for_timeout(300)
+                if pg.evaluate("getComputedStyle(document.querySelector('nav.tabs6')).display") == 'none' or not pg.evaluate("document.getElementById('p-live').hidden"): print(f'FAIL: {tag} Thinking did not bring the tabs back'); ok = False
+                if w == 1366 and scheme == 'light' and not nomcp: print(f'  live view: {r["tiles"]} tiles, {r["svg"]} charts, {r["rows"]} server rows, {r["dep"]} deploys, {r["wait"]} waiting cards')
+                cx.close()
+    for w in (1366, 390):
+        if res.get((w, 'light')) == res.get((w, 'dark')): print(f'FAIL: @{w}px the chart colour is the same in light and dark ({res.get((w, "light"))})'); ok = False
+    return ok
 
 def check_art_flags():
     """2026-12-06 (HUB6b): the hide rule (a stamped flag shows only while its stamp equals the game's art stamp) and each flag / redo thumb is its own card's art."""

@@ -340,7 +340,7 @@ DOCS_PANES = ''.join(f'<div class="subpane" data-group="docs" id="doc-{slug}" hi
 
 # 13) The page. Six tab buttons; each tab is one or more views (a .panel each, the old ids kept), switched by the view bar show() adds.
 HUB_CSS = _hubdir('hub_app.css'); BF_CSS = _hubdir('battlefields_tab.css'); CH_CSS = _hubdir('vfx_tab.css'); SL_CSS = _hubdir('skill_list_tab.css')
-AG_CSS = _hubdir('artgal_tab.css'); HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
+AG_CSS = _hubdir('artgal_tab.css'); LV_CSS = _hubdir('live_tab.css'); HB_CSS = _hubdir('balance_edit_tab.css')  # 2026-12-06 (HUB5Xb): the editors' styles (cost editor, budget constants, special monsters, the card Edit mode)
 SKV_BTNS = ''.join(f'<button type="button" data-show="{i}" aria-pressed="{"true" if k == 0 else "false"}">{l}</button>' for k, (i, l) in enumerate([('skv-list', '📖 Skill list'), ('skv-costs', '🧮 Costs and budget')]))
 HUB_JS = _hubdir('hub_app.js'); AG_JS = _hubdir('artgal_tab.js')
 _fonts = os.path.exists(os.path.join(OUT, 'fonts', 'fonts.css'))
@@ -351,10 +351,11 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <title>Bramblewood Master Hub</title>
 {FONT_LINK}
 <script>/* 2026-10-15: theme choice (auto/light/dark) applied before paint */ try{{ const t = localStorage.getItem('hub.theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme = t; }}catch(e){{}}</script>
-<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{CH_CSS}</style><style>{HB_CSS}</style><style>{AG_CSS}</style></head><body>
+<style>{HUB_CSS}</style><style>{SL_CSS}</style><style>{BF_CSS}</style><style>{CH_CSS}</style><style>{HB_CSS}</style><style>{AG_CSS}</style><style>{LV_CSS}</style></head><body>
 <header><h1>🌿 <span class="h1-l">Bramblewood</span></h1>
 <div class="hs" role="search"><input type="search" id="hubQ" placeholder="Search cards, maps, decisions, docs…  ( / )" aria-label="Search the hub" autocomplete="off" aria-controls="hubRes" aria-expanded="false"><div class="hs-res" id="hubRes" role="listbox" hidden></div></div>
 <button type="button" class="thm" id="hubTheme" aria-label="Colour theme: auto" title="Colour theme: auto / light / dark">🌓</button></header>
+<nav class="modebar" aria-label="Live data or thinking"><button type="button" data-mode="live" aria-pressed="false">📡 Live</button><button type="button" data-mode="think" aria-pressed="true">🧠 Thinking</button></nav>
 <nav role="tablist" aria-label="Pages" class="tabs6">{_tabbar}</nav>
 <main>
 <section class="panel" id="p-actions" role="tabpanel" aria-labelledby="g-actions">{actions_html}</section>
@@ -378,6 +379,7 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <section class="panel" id="p-vfx" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_HTML}</section>
 <section class="panel fr" id="p-lab" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="Effects Lab" data-src="effects.html"></iframe></section>
 <section class="panel fr" id="p-playground" role="tabpanel" aria-labelledby="g-vfx" hidden>{VFX_BACK}<iframe title="VFX Playground" data-src="playground.html"></iframe></section>
+<section class="panel" id="p-live" role="tabpanel" aria-label="Live data" data-nofold hidden><p class="lv-empty">Loading live data…</p></section>
 <section class="panel" id="p-docs" role="tabpanel" aria-labelledby="g-docs" hidden>{DOCS_HTML}{DOCS_PANES}</section>
 </main>
 <script>const CARDS = {CARDS_JSON};
@@ -392,6 +394,9 @@ index = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 <script>
 hub.start();
 </script></body></html>'''
+
+# 2026-12-16 (LIVEHUB1): the Live view's code is a file beside the page (lazy/live.js), fetched when Live first opens, so Thinking loads as before.
+open(os.path.join(OUT, 'lazy', 'live.js'), 'w', encoding='utf-8').write(_hubdir('live_tab.js'))
 
 # 14) Big blocks live beside the page and are fetched on demand (2026-11-07, HUB4): the search index -> search-index.json; every <template class="lazy">
 # over LAZY_MIN bytes -> lazy/<id>.html (stamp() fetches it). The name is the nearest id="" before the template, so a republish changes only what changed.
