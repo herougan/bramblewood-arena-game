@@ -723,10 +723,10 @@
    "agent": "a99ce421aa871b2ec",
    "brief": "/home/claude/briefs/testfix1216e.md",
    "log": "/home/claude/wt-tf5/docs/design/testfix1216e-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:41:35",
-   "updated": "2026-12-16T22:41:35",
-   "last_log_line": "",
+   "updated": "2026-12-16T23:26:32",
+   "last_log_line": "- tests (23:12-23:21): `node tests/run.js --smoke` 4 passed, 3 cached (passed before on identical inputs); `node tests/run.js --only` adminreq1 / agent2s2 / audit2 / emoji-atlas / lagscan1 / rogue6 / ",
    "review": ""
   },
   {
@@ -779,10 +779,10 @@
    "agent": "a02cc7f45862150a0",
    "brief": "/home/claude/briefs/pagedes1.md",
    "log": "/home/claude/canvas-out/summary.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:50:33",
-   "updated": "2026-12-16T22:50:33",
-   "last_log_line": "",
+   "updated": "2026-12-16T23:26:32",
+   "last_log_line": "iPad: at 1180 x 820 the PC boards fill the height (checked all 55 in shots/ipad); content stays under about 1120 px wide. Portrait 820 x 1180 uses the phone board enlarged. No iPad boards added.",
    "review": ""
   },
   {
@@ -795,9 +795,9 @@
    "log": "/home/claude/wt-countpip/docs/design/countpip1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T22:53:23",
-   "updated": "2026-12-16T23:17:03",
+   "updated": "2026-12-16T23:26:32",
    "last_log_line": "- tests/pips2 expectation for Carnage updated (counts down now). pips3 / pips4 fail the same way on the base commit ce709c523 (checked on a clean build): not this package.",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "PAGEDES2",
