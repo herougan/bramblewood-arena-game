@@ -85,8 +85,11 @@ ok(!every.length, `no card keeps Delivery every round (${every.map(c=> c.id).joi
 // Foraging / Armor / Delivery / Thorns / Guardian. The every-round Lumber deliverers that remain are Forestry 1 and on no Maps 0-40 list; was 11+ named Maps 0-40 carriers
 const forestC = cards.filter(c=> [c.effects || {}].concat(Object.values(c.levelSkills || {})).some(o=> o && o.forestry)), forest = forestC.map(c=> c.id);
 const LBG = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, POOLS = JSON.parse(R('canonical/map-pools.json')).maps;
-const on040 = id=> Object.keys(POOLS).some(m=> { const n = LBG.mapNumberOf(m); return n != null && n <= 40 && POOLS[m].cards.concat(POOLS[m].special || []).includes(id); });
-ok(forest.length >= 1 && forestC.every(c=> !c.effects || c.effects.forestry == null || c.effects.forestry === 1) && !forest.some(on040) && ['land-tiller', 'rodent-king', 'nautilus-drifter', 'chipmunk-hoarder'].every(id=> !forest.includes(id)), `the every-round Lumber deliverers are Forestry 1, none on a Maps 0-40 list (${forest.join(', ')}${forest.filter(on040).length ? '; on Maps 0-40: ' + forest.filter(on040).join(', ') : ''})`);
+// 2026-12-16 (TESTDEBT3): the owner's 12-12 Maps 0-40 table (canonical/map-skills.json, SKMAP1) features Forestry on The Pinewood Taiga (Map 21), and SKMAP1-CARDS
+// placed its carriers there (Dam-keeper Beaver, Cone-cutter Squirrel): a carrier may sit on a Maps 0-40 list only from the first map whose row features Forestry
+const MSK = JSON.parse(R('canonical/map-skills.json')).maps, FOREST_FROM = Math.min(...Object.values(MSK).filter(r=> (r.featured || []).includes('Forestry')).map(r=> r.number));
+const on040 = id=> Object.keys(POOLS).some(m=> { const n = LBG.mapNumberOf(m); return n != null && n <= 40 && n < FOREST_FROM && POOLS[m].cards.concat(POOLS[m].special || []).includes(id); });
+ok(forest.length >= 1 && forestC.every(c=> !c.effects || c.effects.forestry == null || c.effects.forestry === 1) && !forest.some(on040) && ['land-tiller', 'rodent-king', 'nautilus-drifter', 'chipmunk-hoarder'].every(id=> !forest.includes(id)), `the every-round Lumber deliverers are Forestry 1, none on a Maps 0-40 list before Forestry's row (Map ${FOREST_FROM}) (${forest.join(', ')}${forest.filter(on040).length ? '; on Maps 0-40: ' + forest.filter(on040).join(', ') : ''})`);
 ok(!cards.some(c=> c.effects && (c.effects.smelter)), 'no card carries the old Smelter key');
 // 2026-11-18 (TESTFIX): SKAUD1 merged Stonecutter into Masonry (docs/design/skaud1-2026-11-17.json); the old key must not come back
 ok(!cards.some(c=> c.effects && c.effects.stonecutter), 'Stonecutter merged into Masonry (SKAUD1): no card keeps it');
@@ -107,7 +110,10 @@ const strip = s=> String(s).replace(/^[^\p{L}{]+/u, '');
 ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].forEach(code=>{ const pack = JSON.parse(R('lang/' + code + '.json'));
   const miss = TK.concat(['ui.sk2n-smelter']).filter(k=> !(TXT[k] in pack) && !(strip(TXT[k]) in pack)); ok(!miss.length, `${code}: translated (${miss.join(', ')})`); });
 const SC = JSON.parse(R('canonical/skill-costs.json')), DL = JSON.parse(R('canonical/skill-delivery.json'));
-KEYS.forEach(k=>{ const s = SC.skills.find(x=> x.id === k); ok(s && typeof s.value === 'number' && /ECONSK1/.test(s.pricedAt || '') && /estimate/.test(s.measuredWhy || ''), `${k}: priced, marked an estimate`); ok(DL.delivery[k] === 'none', `${k}: delivery none`); });
+// 2026-12-16 (TESTDEBT3): PRICE1 (Barter, 12-13) and PRICE6 (Plunder, 12-15) measured the two (measuredConf high; owner 12-06 11:43: measured prices apply
+// without asking): an estimate stays marked as one until a dated measure replaces it
+KEYS.forEach(k=>{ const s = SC.skills.find(x=> x.id === k), measured = s && s.measuredConf && (/PRICE\d/.test(s.appliedAt || s.pricedAt || '') || /\(package PRICE\d/.test(s.price6 || ''));
+  ok(s && typeof s.value === 'number' && ((/ECONSK1/.test(s.pricedAt || '') && /estimate/.test(s.measuredWhy || '')) || measured), `${k}: priced, marked an estimate (or measured since)`); ok(DL.delivery[k] === 'none', `${k}: delivery none`); });
 const D = JSON.parse(R('docs/decisions.json')).items.find(x=> x.id === 'ECONSK1-1'); ok(D && (D.status === 'YET' || D.status === 'DONE') /* 2026-11-20 (TESTFIX8): DEC19 settled it (a, parked) */ && D.body.split(/\s+/).length < 100, 'decision ECONSK1-1 (Metallurgy) filed, short');
 const PS = R('docs/project-state.md'); ok(/ECONSK1/.test(PS) && /Dragon Lair \(20-B\)/.test(PS) && /Pumice Beetle/.test(PS), 'project-state: the rules, the Maps 0-20 note and its card list');
 ok(/econsk1-2026-11-16\.js/.test(R('tests/run-all.sh')), 'in tests/run-all.sh');
