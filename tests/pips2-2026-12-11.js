@@ -63,6 +63,15 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   ok(!miss.length, `every skill has a context pip or a PIP_ALLOW reason: missing ${JSON.stringify(miss)}`);
   const stale = Object.keys(PIP_ALLOW).filter(k=> !r.nopip.includes(k));
   ok(!stale.length, `PIP_ALLOW holds no skill that has a pip now: ${JSON.stringify(stale)}`);
+  // 2026-12-16 (TESTDEBT3): Natural Leader ('leader', SKNEW1) has its pip in the hand, the Codex and on any other board card, but not on the deck's own leader,
+  // which wears leaderMarkHTML's crown (boardIsLeader: matchState.leaderUid); a stand-in board with the leader L1 and a second Natural Leader N2
+  const crown = await pg.evaluate(()=>{ const d = {id: 'x-lead', name: 'X', attack: 2, health: 5, wait: 0, cost: 1, effects: {leader: true}};
+    const has = o=>{ const t = document.createElement('div'); t.innerHTML = abilityBadges(d, o); return !!t.querySelector('[data-sk="leader"]'); };
+    const was = matchState; let r;
+    try{ matchState = {over: false, leaderUid: 'L1', players: {1: {row: {left: [], center: [{uid: 'L1', defId: 'x-lead', hp: 5}], right: [{uid: 'N2', defId: 'x-lead', hp: 5}]}}, 2: {row: {left: [], center: [], right: []}}}};
+      r = {hand: has({hand: true}), codex: has({}), leader: has({compact: true, live: {uid: 'L1', wait: 0}}), other: has({compact: true, live: {uid: 'N2', wait: 0}}), mark: boardIsLeader(liveEngineCardByUid('L1'))}; }
+    catch(e){ r = {err: String(e)}; } finally{ matchState = was; } return r; });
+  ok(crown.hand && crown.codex && crown.other && crown.mark && !crown.leader, `Natural Leader: a pip in the hand / Codex / on another board card, none on the crowned deck leader (${JSON.stringify(crown)})`);
   // ---- state
   const st = await pg.evaluate(()=>{ const o = {}; const E = {isRaging: c=> c.hp / c.maxHp < .5, swarmBonusOf: ()=> 3};
     matchState = {engine: E, players: {}}; const card = (over)=> Object.assign({uid: 1, defId: 'x', hp: 10, maxHp: 10, wait: 0}, over);

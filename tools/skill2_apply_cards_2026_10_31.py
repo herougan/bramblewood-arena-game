@@ -3,7 +3,7 @@
 # canonical/cards.json: each in-play change's Attack / Health (trims, lifts and the named owner edits: BUDGET2-5, DECK1-1, DECK1-5).
 # Out-of-play changes stay in the plan only (coordinator 10-31: cards.json edits limited to this package's items while ENG15 adds cards;
 # nobody can get those cards, they are ready for when they are placed). The file keeps its format (json.dumps indent 2, ASCII escapes,
-# a trailing newline). Running it twice changes nothing more.
+# a trailing newline). Running it twice on the same day changes nothing more (2026-12-16, TESTDEBT3: a later day adds its own dated line).
 #   python3 tools/skill2_apply_cards_2026_10_31.py [--dry]
 import json, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -13,6 +13,7 @@ PLAN = os.path.join(ROOT, 'docs', 'balance', 'skill2-refit-2026-10-31.json')
 def opt(name, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 PLAN = opt('--plan', PLAN)
+CARDS = opt('--cards', CARDS) # 2026-12-16 (TESTDEBT3): another cards file (tests/testdebt3 runs it on a copy)
 IDS = set(opt('--ids').split(',')) if opt('--ids') else None
 LABEL = opt('--label', 'SKILL2 re-fit')
 # 2026-12-16 (TESTDEBT3): the line is dated the day it is written (--date to set it); it was always "2026-10-31", so PRICE6's 12-15 re-fits read as
@@ -44,4 +45,4 @@ for r in plan['changes']:
     print('%-28s %-6s %s -> %s' % (r['id'], r['kind'], was, now))
 if '--dry' not in sys.argv:
     open(CARDS, 'w').write(json.dumps(cards, indent=2) + '\n')
-    print('wrote canonical/cards.json (%d cards changed)' % n)
+    print('wrote %s (%d cards changed)' % (os.path.relpath(CARDS, ROOT), n))
