@@ -5209,7 +5209,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 5,
+     "m21": 1,
      "m10": 4
     }
    },
@@ -5524,7 +5524,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 8,
+     "mfs": 11,
      "m11": 2
     }
    },
@@ -9873,7 +9873,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 3,
+     "m21": 2,
      "m10": 19,
      "m9": 3,
      "muc": 6
@@ -13861,7 +13861,7 @@
     "fights": {
      "mtr": 12,
      "m3": 7,
-     "m11": 22,
+     "m11": 18,
      "m9": 1,
      "me": 4,
      "mx": 8
@@ -14323,7 +14323,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 10,
+     "mpc": 7,
      "m11": 1,
      "m10": 16
     }
@@ -14820,7 +14820,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "swamp"
+    "swamp",
+    "volcanic-ash"
    ],
    "family": "amphibian",
    "sub": "Amphibian",
@@ -14829,8 +14830,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 4,
+   "firstMap": 40,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -14852,11 +14853,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m11": 4
+    }
    },
    "source": "pack",
    "why": {
-    "biome": "type Swamp",
+    "biome": "type Swamp; fights mostly on volcanic-ash",
     "family": "species Amphibian",
     "faction": "default"
    }
@@ -16770,7 +16773,7 @@
     ],
     "fights": {
      "m4": 4,
-     "mcq": 9
+     "mcq": 6
     }
    },
    "source": "map",
@@ -18587,7 +18590,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 7,
+     "mcq": 10,
      "mcm": 13
     }
    },
@@ -19660,7 +19663,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbc": 8
+     "mbc": 10
     }
    },
    "source": "pack",
@@ -24206,7 +24209,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 3
+     "m21": 10
     }
    },
    "source": "pack",
@@ -25805,7 +25808,8 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 15,
+     "mpc": 16,
+     "m21": 1,
      "m22": 19,
      "mtut": 2
     }
@@ -26708,7 +26712,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 14,
+     "mtp": 10,
      "mi": 1,
      "mj": 1
     }
@@ -29419,7 +29423,7 @@
     "home": [],
     "fights": {
      "m2": 7,
-     "mcq": 8,
+     "mcq": 6,
      "m10": 2
     }
    },
@@ -31351,7 +31355,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 18,
+     "mfs": 19,
      "mif": 3,
      "m22": 17
     }
@@ -33150,7 +33154,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 10,
+     "mtp": 11,
      "mj": 7
     }
    },
@@ -33306,7 +33310,7 @@
     "home": [],
     "fights": {
      "mpd": 24,
-     "mpc": 10,
+     "mpc": 7,
      "m3": 2
     }
    },
@@ -34259,7 +34263,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 18,
+     "mt": 15,
      "m24": 20,
      "muc": 9
     }
@@ -36332,7 +36336,7 @@
     "fights": {
      "mb": 12,
      "mc": 4,
-     "mtp": 8,
+     "mtp": 9,
      "mg": 19,
      "muc": 4
     }
@@ -36385,8 +36389,8 @@
     "home": [],
     "fights": {
      "mc": 15,
-     "mt": 3,
-     "mfs": 7,
+     "mt": 2,
+     "mfs": 8,
      "muc": 20
     }
    },
@@ -37695,7 +37699,7 @@
     "fights": {
      "mp": 21,
      "mw": 4,
-     "mt": 2
+     "mt": 1
     }
    },
    "source": "pack",
@@ -39031,7 +39035,7 @@
     "home": [],
     "fights": {
      "m7": 15,
-     "mtp": 10,
+     "mtp": 12,
      "mj": 2
     }
    },
@@ -39431,7 +39435,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 4,
+     "mpc": 8,
      "m21": 2,
      "m10": 13,
      "muc": 4
@@ -39925,7 +39929,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 11,
+     "mfs": 7,
      "mif": 20
     }
    },
@@ -40268,7 +40272,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 11,
+     "mfs": 14,
      "mif": 3,
      "mfj": 12,
      "m6": 23,
@@ -41317,7 +41321,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 4,
+     "mt": 9,
      "muc": 12
     }
    },
@@ -42274,7 +42278,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 14
+     "mt": 10
     }
    },
    "source": "pack",
@@ -42403,8 +42407,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "caves",
-    "village-keep"
+    "caves"
    ],
    "family": "mammal",
    "sub": "Mammal",
@@ -42441,13 +42444,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 7,
+     "mcq": 12,
      "mcm": 9
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Cave; fights mostly on village-keep",
+    "biome": "type Cave",
     "family": "species Mammal",
     "faction": "Cave + mole / bat / salamander"
    }
@@ -42492,7 +42495,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 15
+     "mcq": 12
     }
    },
    "source": "pack",
@@ -45974,7 +45977,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 12,
+     "mt": 16,
      "m6": 3
     }
    },
@@ -46893,7 +46896,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 19
+     "m21": 16
     }
    },
    "source": "pack",
@@ -51522,7 +51525,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 7
+     "mfs": 3
     }
    },
    "source": "pack",
@@ -52211,7 +52214,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 11,
+     "mpc": 16,
      "m21": 6
     }
    },
@@ -52786,7 +52789,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mpc": 15
+     "mpc": 11
     }
    },
    "source": "pack",
@@ -53019,7 +53022,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbc": 7
+     "mbc": 5
     }
    },
    "source": "pack",

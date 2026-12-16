@@ -1,3 +1,8 @@
+## 2026-12-17 Package BALROAD11 round 1 - Maps 21-40 road, first 19 fights (SMART D1b)
+- **Players:** 19 fights on Maps 21-40 move toward the road curve: 7 by a higher bramble Shield toward its rule (21-3, 21-6, 24-1, 38-5, 40-3, 40-6, 40-7; Glimmer Depths' Gem Hoarder 9-A-4) and 12 by swaps from each fight's own list (21-1, 21-2, 22-6, 23-2, 26-2, 26-5, 28-1, 28-2, 31-7, 38-1, 38-5, 40-8); leaders, first-clear cards and sizes kept; no card stats, skills or Health. Accept seed 9100 (400 games), main 139 fights: 16 -> 24 in band, 90 -> 84 beyond 20.
+- **Held back:** 103 more better decks the scan found add skills to a fight or put a rare card into more fights of its map (owner 12-16 23:47 rules); they wait for PHIL1's checks. Open: BALROAD11-2 (Maps 22-37 reference decks were built for the old map order).
+- **Files:** `arena_app.js` (Maps 21-40 nodes only, dated notes), `canonical/unit-themes.json`, `docs/balance/balroad11-*.jsonl.gz` and `skirmish-pass-balroad11-{a0,b0,a1,b1}.jsonl`, `docs/decisions.json` (BALROAD11-1 / -2), `docs/smart-objectives.md` (D1b). Tests: skspread2, unit-themes pass; skir1 4023 / 15 failed, the same 15 as before. Log: `docs/design/balroad11-log-2026-12-16.md`.
+
 ## 2026-12-16 Release check 2 - unused text, app budget, repo size
 - **Nothing player-visible.** `ui.ex-again` ("Tap again to confirm") left the text table and the 12 packs: ROGUE5's review replaced the tap-twice with a confirm box. `tools/audit/budget.json` app +33.6 kB (ROGUE5 screens, UISWEEP4, SYNC3, ENERGYSYNC1). `tests/golden/card-matrix.json` is stored gzipped (7.3 MB -> 1.0 MB; `tests/card-matrix.js` reads and writes the .gz), which brings the tracked repo back under its 500 MB cap.
 
