@@ -3985,7 +3985,7 @@ const skillValOn = v=> v != null && v !== false && v !== 0 && v !== '';
 // 2026-12-12 (package CODEXDISC1, owner 01:24: "an undiscovered skill shows as (?) in the Codex cards and anywhere else"): a plain skill nobody has met (skillBookSeen) is hidden too, one rule for every card face, tooltip and list that goes through maskHiddenSkills. Admin shows all.
 let skillMetMemo = null;
 function skillMetNow(){ try{ const q = seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length, now = Date.now();
-  if(skillMetMemo && skillMetMemo.q === q && (skillMetMemo.sync || now - skillMetMemo.at < 400)) return skillMetMemo.set; const set = skillBookSeen(), memo = skillMetMemo = {q, at: now, set, sync: true}; queueMicrotask(()=>{ memo.sync = false; }); return set; }catch(e){ return null; } } // 2026-12-16 (package PERFLAB1, B2): within one synchronous render the answer is reused however long the render runs (it expired after 400 ms mid-render: the map screen asked 4+ times, ~100 ms each)
+  if(skillMetMemo && skillMetMemo.q === q && (skillMetMemo.sync || now - skillMetMemo.at < 400 || (now - skillMetMemo.at < 20000 && document.documentElement.classList.contains('po2-open')))) return skillMetMemo.set; /* 2026-12-16 (PERF2, B3): an opening pack redrew every card face and rebuilt this set (a loop over every card x skill) each 400 ms; the key above still moves when a card is seen */ const set = skillBookSeen(), memo = skillMetMemo = {q, at: now, set, sync: true}; queueMicrotask(()=>{ memo.sync = false; }); return set; }catch(e){ return null; } } // 2026-12-16 (package PERFLAB1, B2): within one synchronous render the answer is reused however long the render runs (it expired after 400 ms mid-render: the map screen asked 4+ times, ~100 ms each)
 function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return []; const met = skillMetNow(); if(!met) return [];
   return Object.keys(e).filter(k=>{ if(!skillValOn(e[k]) || met.has(k) || UI18_NOT_SKILL.has(k)) return false; return plainSkillDefKeys().has(k); }); }
 let plainDefMemo = null; // the keys of plain (no getter) labelled skills
@@ -4706,7 +4706,7 @@ function getCardDefs0(){
   _cardDefsCache = res; _cardDefsSig = sig;
   // 2026-10-17 (fight lag): while a round plays back, nothing edits the cards, but every replayed beat is its own task, so the defs
   // were rebuilt (~5-10 ms) on nearly every beat. During playback the copy now lives for a second.
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){} /* 2026-12-16 (PERF2, B3): the pack opener asks for the defs on every card and flight; the signature still catches a change */ /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 // 2026-11-13 (package PERF5, owner 23:47 #12 "unit death and damage numbers have a small frame drop"): the 1 s expiry rebuilt the defs (5-8 ms on
@@ -65393,6 +65393,7 @@ function nav1ShopTabsHTML(){ const prem = shopMode === 'premium';
   return `<div class="nav1-shop-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.nav1-shop-tabs'))}">${[['normal', '🛒', TX('ui.shop1-normal')], ['premium', '🍂', TX('ui.shop1-premium')]].map(([k, ico, name])=> { const on = prem === (k === 'premium');
     return `<button type="button" class="btn small ${on ? 'primary' : ''}" role="tab" data-nav1shop="${k}" aria-selected="${on}"><span aria-hidden="true">${ico}</span> ${escapeHtml(name)}</button>`; }).join('')}</div>`; }
 function renderShop(){
+  try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){} // 2026-12-16 (PERF2, B3): the opener's script group loads while the shelves are looked at; the first Open used to wait for it (a network fetch)
   const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){} // 2026-12-06 (NAV4): the Shop | Premium mark in the bar follows the mode
   try{ ensureMarketStreet(); }catch(e){}
   // The Market moved out to its own page, the Flea Market (2026-10-10); the Shop is packs only.
@@ -67033,6 +67034,15 @@ function wireFactionPackShelf(){
   sec.querySelectorAll('[data-fpopen]').forEach(b=> b.onclick = ()=>{ if(!openFactionPack(b.dataset.fpopen)) denyShake(b); });
   sec.querySelectorAll('[data-freeopen]').forEach(b=> b.onclick = ()=>{ if(!openFreePack(b.dataset.freeopen)) denyShake(b); });
 }
+// 2026-12-16 (package PERF2, B3): what the pack shows the moment you tap Open: the pack itself, pressed, before anything is rolled (openPackAnimation replaces it).
+function packPressFeedback(pack, faceK){
+  let ov = document.getElementById('packOpenOverlay'); if(!ov){ ov = document.createElement('div'); ov.id = 'packOpenOverlay'; document.body.appendChild(ov); }
+  const a = packCoverArt(pack, faceK) || packCoverArt(pack);
+  ov.className = 'pack-open-overlay po2'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Opening ' + pack.name);
+  ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack"><span class="po2-shadow" aria-hidden="true"></span><div class="po2-body"><div class="po2-art" style="${a ? `background-image:url('${escapeAttr(a)}')` : ''}"></div><div class="po2-label"><span class="po2-ico">${pack.icon}</span><b>${escapeHtml(pack.name)}</b></div></div></div></div></div>`;
+  ov.hidden = false; document.documentElement.classList.add('po2-open');
+}
+function packPressClose(){ const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.querySelector('#poStrip')){ ov.hidden = true; ov.innerHTML = ''; document.documentElement.classList.remove('po2-open'); } }
 let packOpenStop = null;
 function buyPack(packId, btnEl, qty, opts){
   qty = Math.max(1, qty|0 || 1);
@@ -67044,18 +67054,30 @@ function buyPack(packId, btnEl, qty, opts){
   if(pack && pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
   if(!pack || !qty || !packOnSale(pack) || !isSignedIn() || !canAffordPacks(pack, qty)){ if(btnEl) denyShake(btnEl); return; }
   if(!packPoolReady(pack)){ showToast(TX('toast.this-pack-has-only-card-you', {v1: packCardPool(null, pack.pool||1).length, v2: packCardPool(null, pack.pool||1).length===1?'':'s'}), 'error'); if(btnEl) denyShake(btnEl); return; }
-  const opened = [];
-  if(qty > 1){ const c = packSetCost(pack, qty); myCurrencies.gold -= c.gold; myCurrencies.gems -= c.gems; }
-  for(let i=0; i<qty; i++){ const o = purchasePackOnce(pack, qty > 1); if(!o) break; opened.push(o); }
-  saveCurrencies();
-  if(opened.some(o=> o.leveledId)) saveCardLevels();
-  if((pack.pool||1) !== 99) opened.forEach(()=>{ const pc = rollPackCastle(); if(pc){ const ch = CHARACTER_DEFS[pc.id]; setTimeout(()=>{ try{ showToast(`🏰 ${pc.kind === 'new' ? TX('toast.a-new-castle-in-the-pack') : TX('toast.a-spare-castle')}: ${ch.icon} ${ch.name}!`, 'ok'); }catch(e){} }, 2500); } });
-  try{ bumpQuestCounter('packsOpened', opened.length); }catch(e){}
-  if(pack.id === MYSTERY_PACK_ID && !pack.anytime && opened.length) noteMysteryBought(opened.length);
-  if(wander && opened.length){ const ws = wandererState(); ws.bought = true; saveWandererState(ws); const wb = document.querySelector('[data-wander-buy]'); if(wb){ wb.outerHTML = '<button type="button" class="btn" disabled>Bought today</button>'; } }
-  refreshShopAfford();
-  try{ SoundKit.coinRegister(); if((pack.pool||1)===99) setTimeout(()=>{ try{ SoundKit.mysteryBoing(); }catch(e){} }, 380); }catch(e){}
-  openPackAnimation(pack, opened, {bundle: qty > 1 ? qty : 0, buyAgain: wander || !opened.length ? null : {packId: pack.id, qty}}); // 2026-11-03 (package UI17): Buy again
+  // 2026-12-16 (package PERF2, B3): the tap answers at once: the pack is on screen pressed and the coin sound plays inside the tap's own task; the roll, the saves and the
+  // opener's DOM run after the next paint (they were ~330 ms of script at 4x CPU before the first frame). Money moves in that second step; the overlay blocks a second tap meanwhile.
+  const faceK0 = Math.floor(Math.random() * 8);
+  packPressFeedback(pack, faceK0);
+  try{ SoundKit.coinRegister(); }catch(e){}
+  let ran = false;
+  const run = ()=>{
+    const opened = [];
+    if(qty > 1){ const c = packSetCost(pack, qty); myCurrencies.gold -= c.gold; myCurrencies.gems -= c.gems; }
+    for(let i=0; i<qty; i++){ const o = purchasePackOnce(pack, qty > 1); if(!o) break; opened.push(o); }
+    saveCurrencies();
+    if(opened.some(o=> o.leveledId)) saveCardLevels();
+    if((pack.pool||1) !== 99) opened.forEach(()=>{ const pc = rollPackCastle(); if(pc){ const ch = CHARACTER_DEFS[pc.id]; setTimeout(()=>{ try{ showToast(`🏰 ${pc.kind === 'new' ? TX('toast.a-new-castle-in-the-pack') : TX('toast.a-spare-castle')}: ${ch.icon} ${ch.name}!`, 'ok'); }catch(e){} }, 2500); } });
+    try{ bumpQuestCounter('packsOpened', opened.length); }catch(e){}
+    if(pack.id === MYSTERY_PACK_ID && !pack.anytime && opened.length) noteMysteryBought(opened.length);
+    if(wander && opened.length){ const ws = wandererState(); ws.bought = true; saveWandererState(ws); const wb = document.querySelector('[data-wander-buy]'); if(wb){ wb.outerHTML = '<button type="button" class="btn" disabled>Bought today</button>'; } }
+    refreshShopAfford();
+    try{ if((pack.pool||1)===99) setTimeout(()=>{ try{ SoundKit.mysteryBoing(); }catch(e){} }, 380); }catch(e){}
+    if(!opened.length){ packPressClose(); return; }
+    if(opened[0] && opened[0].faceK == null) opened[0].faceK = faceK0; // the pack face the press showed
+    openPackAnimation(pack, opened, {bundle: qty > 1 ? qty : 0, buyAgain: wander || !opened.length ? null : {packId: pack.id, qty}}); // 2026-11-03 (package UI17): Buy again
+  };
+  const go = ()=>{ if(ran) return; ran = true; try{ run(); }catch(e){ console.error('[Bramblewood] pack buy', e); packPressClose(); } };
+  if(document.hidden) setTimeout(go, 0); else { requestAnimationFrame(()=> setTimeout(go, 0)); setTimeout(go, 1500); }
 }
 // Buy again (2026-11-03, package UI17, owner 18:40: "when buying singles early on, its abit slow. Maybe do a buy again button at the end after
 // opening if player has enough cash"): the last summary of a bought pack (or set) offers the same pack, same count, same price. It is
@@ -67139,6 +67161,7 @@ function openPackAnimation(pack, opened, opts){
   let showPack = ()=>{
     phase = 'pack'; cur = 0;
     const o = opened[packIdx];
+    try{ o.results.slice(0, 12).forEach(r=>{ const a = defOf(r.id).art; if(a){ const im = new Image(); im.decoding = 'async'; im.src = a; } }); }catch(e){} // 2026-12-16 (PERF2, B3): the cards' art loads while the pack is torn open
     const glow = o.glow, glowCol = glow ? rarityStops(glow.rarity)[0] : '';
     // The pack stack (2026-10-15, user: "If there's multiple packs, in the pack opening screen, you see layered packs. But you open
     // each pack one, one by one. As you go through packs, you rip each one one by one, the pack stack gets smaller"): the packs
@@ -67174,8 +67197,8 @@ function openPackAnimation(pack, opened, opts){
       strip.classList.add('is-gone'); pk.classList.add('is-open'); hint.textContent = '';
       fxHook('packTorn', pk, pack, o); // batch D (2026-10-15, docs/effects-lab-contract.md)
       sfx('swipeTone'); sfx('gold'); burst(pk, o.jackpot ? ['👑','🌟','✨','💎'] : [pack.icon, '✨', '🐾'], o.jackpot ? 40 : 16); if(o.jackpot) sfx('rareRise', true);
-      later(()=> pk.classList.add('is-rising'), 450);
-      later(()=> showReveal(), 1100);
+      later(()=> pk.classList.add('is-rising'), 150); // 2026-12-16 (PERF2, B3): the tear took 1.1 s before the first card (rise at .45 s, cards at 1.1 s); same beats, shorter
+      later(()=> showReveal(), 650);
     };
     strip.addEventListener('pointerdown', e=>{ strip.classList.add('is-pointer'); /* 2026-10-23 (package UI4): no focus ring while cutting */ startX = e.clientX; try{ strip.setPointerCapture(e.pointerId); }catch(_){} pk.classList.add('is-gripped'); });
     strip.addEventListener('pointermove', e=>{
@@ -67231,7 +67254,7 @@ function openPackAnimation(pack, opened, opts){
       if(stage) stage.classList.remove('is-rays', 'is-rays-big');
       if(tally) tally.textContent = `${cur + 1} of ${cards.length}`;
       { const pc = overlay.querySelector('#poPileCount'); if(pc){ const n = pileLeft(deckO, cur); pc.textContent = `${n} card${n===1?'':'s'}`; } }
-      c.focus({preventScroll:true});
+      requestAnimationFrame(()=>{ if(c.isConnected && cards[cur] === c) c.focus({preventScroll:true}); }); // 2026-12-16 (PERF2, B3): focus at the frame (a sync focus() flushed the layout of the whole opener once per card, as in LAG1)
       if(!c._dcCtl) c._dcCtl = mountDetailCard(c, {tap:'none', keys:false, settle:'front', spin: ()=> c.classList.contains('is-revealed') && !c.classList.contains('is-collected'), tilt: ()=> !c.classList.contains('is-collected')}); // 2026-10-30 (CS-C)
       autoNext(()=> reveal(c), deckO.isPile ? 1100 : 2600);
       fxHook('packCardUp', c, deckO.results[+c.dataset.i], defOf(deckO.results[+c.dataset.i].id)); // batch D (2026-10-15, docs/effects-lab-contract.md)
@@ -67306,7 +67329,7 @@ function openPackAnimation(pack, opened, opts){
       c.classList.add('is-collected'); c.tabIndex = -1;
       cur++;
       { const pc = overlay.querySelector('#poPileCount'); if(pc){ const n = pileLeft(deckO, cur); pc.textContent = `${n} card${n===1?'':'s'}`; } }
-      if(cur >= cards.length){ later(()=> (deckO.isPile ? showAll() : showSummary()), 380); return; }
+      if(cur >= cards.length){ later(()=> (deckO.isPile ? showAll() : showSummary()), 260); return; }
       hint.textContent = '';
       enter();
     };
