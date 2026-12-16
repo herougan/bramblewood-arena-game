@@ -18,3 +18,6 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
 - 09:58 base B = run 49693628223 (main 0024e0f17, 400 games, 9100; game files identical to this branch) -> docs/balance/skirmish-pass-balroad9-b0.jsonl:
   main 114 / 128 / 0, side 11 / 13 / 1. Dispatched C base (run 49697076985, balroad9-c0) and A base (run 49697091625, balroad9-a0).
   Work dir /home/claude/work/balroad9 (BALROAD7/8 GitHub trial scripts, scratch branch balroad9-try, 400 games, seed always passed).
+- 10:20 baselines (400 games, this branch = live game): C 11900 (run 49697076985, balroad9-c0) main 114 in band / 130 within 10 / 0 beyond 20,
+  side 12 / 12 / 1 (the honest baseline); A 7300 (run 49697091625, balroad9-a0) main 118 / 128 / 0, side 13 / 13 / 1; B 9100 114 / 128 / 0,
+  side 11 / 13 / 1. Fights are picked from A + B only (C's per-fight rows not read). Repo public: runner minutes free.
