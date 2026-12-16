@@ -2538,13 +2538,13 @@ function hiddenSkillSet(){
 }
 function eng23SeenWithMet(r){ if(!r || !Array.isArray(r.seenWith) || !r.seenWith.length) return false;
   try{ const defs = getCardDefs0(); for(const id of seenCardIds()){ const e = defs[id] && defs[id].effects; if(e && r.seenWith.some(k=> skillValOn(e[k]))) return true; } }catch(e){} return false; }
-function skillHiddenNow(key){ if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true;   return hiddenSkillSet().has(key); }
+function skillHiddenNow(key){ try{ if(matchState && matchState.mode === 'rogue') return false; }catch(e){}   if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true;   return hiddenSkillSet().has(key); }
 function skillNameOnlyNow(key){ const r = SKILL_REVEAL_MAP[key]; if(!r || r.nameFrom == null) return false; if(typeof adminModeEnabled !== 'undefined' && adminModeEnabled) return false;
   try{ if(skillRevealState().keys.includes(key) || ui27Ungated(key)) return false;   const far = furthestMapReached(); return far >= r.nameFrom && far < r.from; }catch(e){ return false; } }
 const skillValOn = v=> v != null && v !== false && v !== 0 && v !== '';
 let skillMetMemo = null;
 function skillMetNow(){ try{ const q = seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length, now = Date.now();
-  if(skillMetMemo && skillMetMemo.q === q && now - skillMetMemo.at < 400) return skillMetMemo.set; const set = skillBookSeen(); skillMetMemo = {q, at: now, set}; return set; }catch(e){ return null; } }
+  if(skillMetMemo && skillMetMemo.q === q && (skillMetMemo.sync || now - skillMetMemo.at < 400 || (now - skillMetMemo.at < 20000 && document.documentElement.classList.contains('po2-open')))) return skillMetMemo.set;   const set = skillBookSeen(), memo = skillMetMemo = {q, at: now, set, sync: true}; queueMicrotask(()=>{ memo.sync = false; }); return set; }catch(e){ return null; } }
 function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return []; const met = skillMetNow(); if(!met) return [];
   return Object.keys(e).filter(k=>{ if(!skillValOn(e[k]) || met.has(k) || UI18_NOT_SKILL.has(k)) return false; return plainSkillDefKeys().has(k); }); }
 let plainDefMemo = null;
@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '95eb46f88549', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '4824a778a11e', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -3095,7 +3095,7 @@ function getCardDefs0(){
   if(_cardDefsCache && sig === _cardDefsSig) return _cardDefsCache;
   const res = buildCardDefs();
   _cardDefsCache = res; _cardDefsSig = sig;
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){}       setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){}         setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 function _cardDefsExpire(){
@@ -3209,7 +3209,7 @@ function ui23CardTagsHTML(seenNew, got, cls){ return (seenNew ? `<span class="${
 function ui23NoNumbers(a, b){ const A = String(a || '').split(/(\d+)/), B = String(b || '').split(/(\d+)/); if(A.length !== B.length) return String(a || '').replace(/\d+/g, 'N');
   return A.map((t, i)=> i % 2 && t !== B[i] ? 'N' : t).join(''); }
 function noteSighted(defIds){
-  if(!defIds || (matchState && matchState.fxLib)) return;
+  if(!defIds || (matchState && (matchState.fxLib || matchState.mode === 'rogue'))) return;
   const defs = getCardDefs();
   defIds = defIds.map(id=> (defs[id] && defs[id].derivedFrom) || id);
   let changed = false;
@@ -3268,7 +3268,7 @@ function easterEggMasked(d){ return isEasterEgg(d) && !easterEggSeen(d.id) && !(
 function easterEggsShown(){ return !!adminModeEnabled; }
 function easterEggOwned(id){ try{ return !!((myCardCopies[id]||[]).length || (myUnlockedCardIds && myUnlockedCardIds.has(id))); }catch(e){ return false; } }
 function easterEggMaskDef(d){ return {id:'ee-mask', name:'???', icon:'🥚', cost:0, wait:0, attack:0, health:0, effects:{}, archetypes:[], species:[], rarity:d.rarity, flavor:'', locked:true}; }
-const OBTAIN_MAP_OF = {pack: 5, mystery: 13, raid: 13, nest: 5  , smith: 11, starpath: 21  , hamper: 41  };
+const OBTAIN_MAP_OF = {pack: 3  , mystery: 13, raid: 13, nest: 5  , smith: 11, starpath: 21  , hamper: 41  };
 const PACK_SCHEDULE = [[1, 0, 6], [2, 7, 12], [3, 13, 20], [4, 21, 31], [5, 32, 40], [6, 41, 50], [7, 51, 60], [8, 61, 70], [9, 71, 80], [10, 81, 90], [11, 91, 100], [12, 101, 115], [13, 116, 130], [14, 131, 145], [15, 146, 160], [16, 161, 175], [17, 176, 190]].map(([pack, from, to])=> ({pack, from, to, tier: pack <= 10 ? pack : 100 + pack}));
 const PACK_TIER_FROM_MAP = {1: 0, 2: 7, 3: 13, 4: 21, 5: 32};
 const FACTION2_TRACK = {
@@ -3739,24 +3739,33 @@ function net1OvrPlan(cache, list, build, now){
   return fetch.length > NET1_OVR_DELTA_MAX ? null : {keep, fetch};
 }
 function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
+const NET1_OVR_COLS = 'id, data, deleted, updated_at', NET1_OVR_FMT = 'savefast1';
+async function net1OvrSnaps(rows){
+  const ids = rows.filter(r=> r && r.deleted && typeof r.id === 'string' && !r.id.startsWith('__cfg:')).map(r=> r.id);
+  if(!ids.length) return rows;
+  const { data, error } = await sbClient.from('card_overrides').select('id, deleted_snapshot').in('id', ids);
+  if(error || !Array.isArray(data)) throw error || new Error('no snapshots');
+  const m = {}; data.forEach(s=>{ if(s && s.id) m[s.id] = s.deleted_snapshot; });
+  return rows.map(r=> ids.includes(r.id) ? Object.assign({}, r, {deleted_snapshot: m[r.id] == null ? null : m[r.id]}) : r);
+}
 function net1OvrCacheWrite(rows, at, merge){
   try{
-    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: BUILD_ID, at, rows: {}};
-    if(!cache || cache.build !== BUILD_ID || !cache.rows) return;
+    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
+    if(!cache || cache.build !== NET1_OVR_FMT || !cache.rows) return;
     rows.forEach(r=>{ if(r && typeof r.id === 'string') cache.rows[r.id] = net1OvrSlim(r); });
     localStorage.setItem(NET1_OVR_CACHE_KEY, JSON.stringify(cache));
   }catch(e){ try{ localStorage.removeItem(NET1_OVR_CACHE_KEY); }catch(e2){} }
 }
 async function net1OvrLoadRows(){
-  const cols = 'id, data, deleted, deleted_snapshot, updated_at';
+  const cols = NET1_OVR_COLS;
   let cache = null; try{ cache = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); }catch(e){}
-  if(cache && cache.build === BUILD_ID){
+  if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, BUILD_ID, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
       if(plan){
         let fresh = [];
-        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = r.data; }
+        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
         const rows = plan.keep.concat(fresh);
         if(fresh.length || plan.keep.length !== Object.keys(cache.rows).length) net1OvrCacheWrite(rows, cache.at, false);
         return rows;
@@ -3765,17 +3774,21 @@ async function net1OvrLoadRows(){
   }
   const { data, error } = await sbClient.from('card_overrides').select(cols);
   if(error || !Array.isArray(data)) return null;
-  net1OvrCacheWrite(data, Date.now(), false);
-  return data;
+  let rows = data; try{ rows = await net1OvrSnaps(data); }catch(e){ return data; }
+  net1OvrCacheWrite(rows, Date.now(), false);
+  return rows;
 }
 let net1OvrPolledAt = 0;
+const SAVEFAST1_OVR_GAP_MS = 20e3;
 async function pollCloudOverrides(){
   if(!sbClient || document.hidden || !cloudOverridesSince) return;
   if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS) return;
+  if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return;
   net1OvrPolledAt = Date.now();
   try{
-    const { data, error } = await sbClient.from('card_overrides').select('id, data, deleted, deleted_snapshot, updated_at').gt('updated_at', cloudOverridesSince);
+    let { data, error } = await sbClient.from('card_overrides').select(NET1_OVR_COLS).gt('updated_at', cloudOverridesSince);
     if(error || !Array.isArray(data) || !data.length) return;
+    data = await net1OvrSnaps(data);
     net1OvrCacheWrite(data, 0, true);
     let cards = false, cfg = false;
     data.forEach(r=>{
@@ -7493,17 +7506,20 @@ function eng28FightDark(){ try{ const m = matchState; if(!m) return false; if(ma
 function echo1PipOff(bopts){ if(!eng28DarkPipOff(bopts)) return false; try{ const m = matchState, f = m.engine && m.engine.getField ? m.engine.getField() : null; if(f && f.id === 'fog') return false;
   return ![1, 2].some(pid=> m.players && m.players[pid] && ['left', 'center', 'right'].some(sd=> (m.players[pid].row[sd] || []).some(c=> c && c.hp > 0 && (c.smoke > 0 || c.blind > 0 || ((getCardDefs()[c.defId] || {}).effects || {}).stealth)))); }catch(e){ return false; } }
 function eng28DarkPipOff(bopts){ try{ return !!(bopts && (bopts.live || bopts.hand) && matchState && !matchState.over) && !eng28FightDark(); }catch(e){ return false; } }
-const ENG28_PIP_OPT_OUT = new Set(['mulligan', 'leader', 'archerStyle', 'hatchling', 'fodder']);
+const ENG28_PIP_OPT_OUT = new Set(['mulligan', 'archerStyle', 'hatchling', 'fodder']);
 const eng28PipSeen = new Map(); let eng28PipSrc = null;
 function eng28PipHandled(k){ if(eng28PipSeen.has(k)) return eng28PipSeen.get(k);
-  if(eng28PipSrc == null){ try{ eng28PipSrc = String(abilityBadges) + String(triggerBadges) + JSON.stringify(CHIP_FALLBACK_SKILLS); }catch(e){ eng28PipSrc = ''; } }
+  if(eng28PipSrc == null){ try{ eng28PipSrc = (String(abilityBadges) + String(triggerBadges) + JSON.stringify(CHIP_FALLBACK_SKILLS)).replace(/\bk\.k === '[^']*'/g, ''); }catch(e){ eng28PipSrc = ''; } }
   const esc = k.replace(/[$]/g, '\\$'), r = new RegExp('\\be\\.' + esc + '\\b|[\'"]' + esc + '[\'"]').test(eng28PipSrc); eng28PipSeen.set(k, r); return r; }
 function eng28PipTip(k, v, e, num){ const p = skillDefOf(k); if(!p || !p.label) return ''; try{ return p.label + (num !== '' ? ' ' + num : '') + ': ' + skillText(p, v, e); }catch(_){ return p.label; } }
+function eng28DeckLeaderLive(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null) return false;
+  const c = (typeof liveEngineCardByUid === 'function' && liveEngineCardByUid(lv.uid)) || lv; return boardIsLeader(c); }catch(e){ return false; } }
 function eng28GenericPips(e, out, bopts, n1){
   try{ const params = (typeof BramblewoodBudget !== 'undefined' && BramblewoodBudget.PARAMS) || [];
     Object.keys(e || {}).forEach(k=>{ const v = e[k]; if(k === 'triggers' || !skillValOn(v) || ENG28_PIP_OPT_OUT.has(k) || params.includes(k) || UI18_NOT_SKILL.has(k)) return;
       const p = skillDefOf(k); if(!p || !p.label || p.retired || p.hidden || p.reserved) return;
       if(eng28PipHandled(k)) return;
+      if(k === 'leader' && eng28DeckLeaderLive(bopts)) return;
       if(out.some(h=> String(h).includes(`data-ik="${k}"`) || String(h).includes(`ab-${k}"`))) return;
       const num = typeof v === 'number' || /^\d+$/.test(String(v)) ? n1(v) : '', tip = eng28PipTip(k, v, e, num);
       out.push(`<span class="ab-sk eng28-pip" data-sk="${k}" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`); });
@@ -8392,7 +8408,7 @@ function cardStatsLater(fn){ try{ if(typeof requestIdleCallback === 'function'){
 function recordCardStatsForMatch(m){
   if(!m || m._cardStatsDone) return; m._cardStatsDone = true;
   const lists = m._csEv || []; m._csEv = null;
-  if(m.mode === 'sandbox' || m.fxLib || m.testKit || m.adminTest) return;
+  if(m.mode === 'sandbox' || m.mode === 'rogue'   || m.fxLib || m.testKit || m.adminTest) return;
   const side = (m.mode === 'liveRanked' && m.liveMySeat === 2) ? 'B' : 'A', stats = m.stats;
   cardStatsLater(()=> addCardStats(tallyCardStats(side, stats, lists)));
 }
@@ -9520,7 +9536,7 @@ const CURRENCY_META = {
   gold: {glyph:mapleLeafIconHTML(), label:'Maple Leaves'},
   gems: {glyph:'🍂', label:'Gold Leaves'},
   dust: {glyph:'✨', label:'Magic Dust'},
-  metal: {glyph:'🔩', label:'Metal'},
+  metal: {glyph:'🔶', label:'Ore'}  ,
   kroon: {glyph:'👑', label:'Krooni'},
   laurels: {glyph:'🌿', label:'Laurels'},
   food: {glyph:'🍯', label:'Food tokens'},
@@ -9787,6 +9803,16 @@ function showToast(message, kind){
   setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=> t.remove(), 400); }, 4500);
 }
 let cloudSessionUser = null;
+let cloudOwnProfileRead = null;
+function cloudOwnProfile(drop){
+  if(drop){ cloudOwnProfileRead = null; return null; }
+  const uid = cloudUserId, c = cloudOwnProfileRead;
+  if(c && c.uid === uid && Date.now() - c.at < 15000) return c.p;
+  const forget = ()=>{ if(cloudOwnProfileRead && cloudOwnProfileRead.p === p) cloudOwnProfileRead = null; };
+  const p = sbClient.from('profiles').select('*').eq('id', uid).maybeSingle().then(r=>{ if(!r || r.error) forget(); return r; }, e=>{ forget(); throw e; });
+  cloudOwnProfileRead = {uid, at: Date.now(), p};
+  return p;
+}
 function applySessionIdentity(user){
   if(cloudIdentityJob && cloudIdentityJobUid === user.id) return cloudIdentityJob;
   cloudIdentityJobUid = user.id;
@@ -9805,12 +9831,12 @@ async function applySessionIdentityInner(user){
   cloudUserLabel = meta.full_name || meta.name || user.email || null;
   cloudUserAvatar = (typeof (meta.avatar_url || meta.picture)==='string' && /^https:\/\//.test(meta.avatar_url || meta.picture)) ? (meta.avatar_url || meta.picture) : null;
   cloudIsAnonymous = user.is_anonymous === true;
-  const { data: existingProfile, error: profileErr } = await sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle();
+  const { data: existingProfile, error: profileErr } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle());
   if(cloudUserId !== uid) return;
   if(profileErr){ ui12ScheduleCloudRetry(uid); return; }
   refreshPremiumFlag();
   if(!existingProfile){
-    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' });
+    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' }); if(typeof cloudOwnProfile === 'function') cloudOwnProfile(true);
     if(cloudUserId !== uid) return;
     cloudSyncSettledUid = uid;
     if(isSignedIn()) await Promise.all([cloudPushCurrencies(), cloudPushCardLevels(), cloudPushDecks(true)]);
@@ -9996,15 +10022,19 @@ var cloudShardsColumn = null;
 var cloudBlossomsColumn = null;
 function cloudBlossomsColumnMissing(error){ return !!error && /blossoms/i.test(error.message || ''); }
 function cloudShardsColumnMissing(error){ return !!error && (/raid_shards/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
+var cloudShardsHoldUntil = 0;
+function cloudShardsRefused(error){ return !!error && error.code !== 'PGRST204' && error.code !== '42703' && /raid_shards/i.test(error.message || '') && !/could not find|column/i.test(error.message || ''); }
 function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
   if(cloudCurPushQueued) return cloudCurPushQueued;
   const send = ()=>{ cloudCurPushQueued = null; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return Promise.resolve();
     const row = { profile_id: cloudUserId, gold: myCurrencies.gold, gems: myCurrencies.gems, dust: myCurrencies.dust, metal: myCurrencies.metal||0, raid_points: myCurrencies.raidPoints||0, raid_points_updated_at: myCurrencies.raidPointsUpdatedAt||new Date().toISOString() };
     if(cloudShardsColumn !== false) row.raid_shards = raidShardsClean(myCurrencies.raidShards);
+    if(Date.now() < cloudShardsHoldUntil) delete row.raid_shards;
     if(cloudBlossomsColumn !== false) row.blossoms = Math.max(0, Math.floor(myCurrencies.blossoms || 0));
     const retry = (error, n)=>{ let again = false;
       if(row.blossoms != null && cloudBlossomsColumnMissing(error)){ cloudBlossomsColumn = false; delete row.blossoms; again = true; }
+      else if(row.raid_shards && cloudShardsRefused(error)){ cloudShardsHoldUntil = Date.now() + 600000; delete row.raid_shards; again = true; }
       else if(row.raid_shards && cloudShardsColumnMissing(error)){ cloudShardsColumn = false; delete row.raid_shards; again = true; }
       if(!again || n > 2) return; return sbClient.from('player_currencies').upsert(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
     return sbClient.from('player_currencies').upsert(row).then(r=>{ const error = r && r.error;
@@ -10067,7 +10097,12 @@ function sync2BaseHold(rows, whole, uid){
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false;
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  for(let i = 0; i < ids.length; i += 100){
+  let all = false;
+  if(ids.length > 100){
+    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
+    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
+  for(let i = 0; !all && i < ids.length; i += 100){
     const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
@@ -10076,8 +10111,12 @@ async function sync2BeforePush(ids){
   const sent = net1CardSent(); got.forEach(r=>{ if(r && r.card_id) sent.set(r.card_id, net1CardRowKey(r)); }); sync2BaseHold(got, false, uid);
   return true;
 }
+const SYNC2_SPEND_WAIT_MS = 2000;
 async function sync2ReadBeforeSpend(ids){
-  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await sync2BeforePush(ids); }catch(e){}
+  try{ if(!(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length)) return;
+    const read = sync2BeforePush(ids).catch(()=> false); let late = true;
+    await Promise.race([read.then(()=>{ late = false; }), new Promise(r=> setTimeout(r, SYNC2_SPEND_WAIT_MS))]);
+    if(late) read.then(ok=>{ if(ok && typeof cloudPushCardLevels === 'function') cloudPushCardLevels(); }); }catch(e){}
 }
 var cloudCopiesColumn = null;
 function cloudCopiesColumnMissing(error){ return !!error && (/copies/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
@@ -12678,16 +12717,17 @@ function migrateEnchantsToSockets(){
 if(typeof setTimeout === 'function') setTimeout(()=>{ try{ if(copyModelOn() && migrateEnchantsToSockets()) invalidateCardDefs(); }catch(e){} }, 0);
 const REFINE_LADDER = [
   {key:null, label:'Plain'},
-  {key:'auto', label:'Foil', cost:{dust:200, gold:500}},
-  {key:'hex', label:'Hex', cost:{dust:300, gold:750}},
-  {key:'etched', label:'Etched', cost:{dust:400, gold:1000}},
-  {key:'ice', label:'Cracked ice', cost:{dust:500, gold:1250}},
-  {key:'reverse', label:'Reverse', cost:{dust:600, gold:1500}},
-  {key:'prism', label:'Prism', cost:{dust:750, gold:1750, gems:5}},
-  {key:'gold', label:'Gold leaf', cost:{dust:1000, gold:2250, gems:10}},
+  {key:'auto', label:'Foil', map:11, exact:true, cost:{dust:400, gold:200}},
+  {key:'hex', label:'Hex', map:11, exact:true, cost:{dust:430, gold:300}},
+  {key:'etched', label:'Etched', map:24, cost:{dust:400, gold:1000}},
+  {key:'ice', label:'Cracked ice', map:24, cost:{dust:500, gold:1250}},
+  {key:'reverse', label:'Reverse', map:24, cost:{dust:600, gold:1500}},
+  {key:'prism', label:'Prism', map:24, cost:{dust:750, gold:1750, gems:5}},
+  {key:'gold', label:'Gold leaf', map:24, cost:{dust:1000, gold:2250, gems:10}},
 ];
 const REFINE_COST_MULT = 1.1;
-REFINE_LADDER.forEach(st=>{ if(st.cost) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
+function refineStepOpen(st){ return !!st && res3ForgeTabOpen('refine', st.map); }
+REFINE_LADDER.forEach(st=>{ if(st.cost && !st.exact) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
 function copyRefineRank(c){
   if(!c || !c.foil) return 0;
   const i = REFINE_LADDER.findIndex(r=> r.key === (c.finish || 'auto'));
@@ -12702,7 +12742,7 @@ function canAffordCost(c){ return (myCurrencies.dust||0) >= (c.dust||0) && (myCu
 function refineCard(id, idx){
   const i = idx != null && idx >= 0 ? idx : bestCopyIndex(id); if(i < 0 || !(myCardCopies[id]||[])[i]) return null;
   const c = myCardCopies[id][i], r = copyRefineRank(c), next = REFINE_LADDER[r+1];
-  if(!next || !canAffordCost(next.cost)) return null;
+  if(!next || !refineStepOpen(next) || !canAffordCost(next.cost)) return null;
   myCurrencies.dust -= next.cost.dust||0; myCurrencies.gold -= next.cost.gold||0; myCurrencies.gems -= next.cost.gems||0; saveCurrencies();
   c.foil = true; if(next.key === 'auto') delete c.finish; else c.finish = next.key;
   saveCardCopies();
@@ -13282,7 +13322,8 @@ function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCa
 function liveRefuse(cfg, errs){
   console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
   standardMatchActive = false; _stdDefsCache = null;
-  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(()=>{}, ()=>{});
+  const requeue = !cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000; if(requeue) liveRefuse.requeuedAt = Date.now();
+  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(r=>{ if(requeue && r && !r.error) findLiveRankedMatch(); }, ()=>{});
     const ch = sbClient.channel('live-match-'+cfg.matchId, {config:{broadcast:{self:false}}}), bye = ()=>{ try{ ch.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} };
     ch.on('broadcast', {event:'look'}, bye);
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
@@ -13323,6 +13364,7 @@ function startLiveRankedMatch(cfg){
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
   liveMatchSub = liveMatchChannel(cfg.matchId);
+  if(!cfg.friendly) liveDisputeWatch(matchState);
   renderPlay();
   if(cfg.role==='host') broadcastLiveState();
 }
@@ -13395,7 +13437,7 @@ function leaveLiveMatch(){
   const m = matchState;
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
-    if(sbClient && m.liveMatchId) sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId}).then(()=>{}, ()=>{});
+    if(sbClient && m.liveMatchId) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
   }
   cleanupLiveMatch();
 }
@@ -13435,6 +13477,33 @@ function liveTakeRating(m, r){
   m.liveRatingDelta = Math.round(r - myRating); myRating = r; saveRatingLocal(); m.liveRankAfter = rankForRating(myRating);
 }
 function liveResultRefresh(m){ try{ const el = matchState === m && document.querySelector('.winloss-card .live-result'); if(el) el.outerHTML = liveResultHTML(m); }catch(e){} }
+const LIVE_DISPUTE_POLL_MS = 25000, LIVE_DISPUTE_GRACE_MS = 15000;
+function liveDisputeWatch(m){ setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS); }
+async function liveDisputeCheck(m){
+  if(matchState !== m || m.over || m.liveReported || m.liveDisputeAt || !sbClient) return;
+  if(!document.hidden) try{
+    const { data, error } = await sbClient.from('live_matches').select('status, reports').eq('id', m.liveMatchId).maybeSingle();
+    if(!error && data && data.status !== 'active') return;
+    if(!error && data && data.reports && data.reports[m.liveOpponentId] && matchState === m && !m.over && !m.liveReported){
+      m.liveDisputeAt = Date.now();
+      if(m.liveRole === 'peer') sendLiveIntent({type: 'sync', fromSeat: m.liveMySeat});
+      setTimeout(()=> liveDispute(m), LIVE_DISPUTE_GRACE_MS); return; }
+  }catch(e){}
+  setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS);
+}
+function liveDisputeSend(m){
+  m.liveReported = true; liveReportCancel();
+  return sbClient.rpc('dispute_live_match', {p_match_id: m.liveMatchId}).then(r=> r.error && rpcMissing(r.error)
+    ? sbClient.rpc('report_live_match_result_v2', {p_match_id: m.liveMatchId, p_winner_id: null}) : r)
+    .then(r=> r && !r.error ? r.data : null, ()=> null);
+}
+async function liveDispute(m){
+  if(matchState !== m || m.over || m.liveReported) return;
+  const d = await liveDisputeSend(m);
+  if(matchState !== m) return;
+  showToast(d && d.status === 'done' && !d.winner_id ? TX('toast.secrev3-disputed') : TX('dialog.your-opponent-left-the-match'), 'warn');
+  cleanupLiveMatch(); matchState = null; renderPlay();
+}
 const ASYNC_RUN_KEY = 'bramblewood_async_run_v1';
 const ASYNC_GHOSTS_KEY = 'bramblewood_async_ghosts_v1';
 const Ghosts = (typeof BramblewoodGhosts!=='undefined') ? BramblewoodGhosts : null;
@@ -13544,7 +13613,7 @@ function progressUnionCloud(cloud){
   Object.keys(PROGRESS_MERGE_KEYS).forEach(k=>{ try{
     const mine = localStorage.getItem(k), theirs = cloud && typeof cloud[k] === 'string' ? cloud[k] : null;
     const m = theirs == null ? mine : PROGRESS_MERGE_KEYS[k](mine, theirs);
-    if(m != null && m !== mine) localStorage.setItem(k, m);
+    if(m != null && m !== mine){ localStorage.setItem(k, m); expeditionSaveChanged(k); }
     if(m != null && m !== theirs) ahead = true; }catch(e){} });
   try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
   mySeenCardIds = null;
@@ -13552,6 +13621,11 @@ function progressUnionCloud(cloud){
 }
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
 PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
+function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
+  if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
+Promise.resolve().then(expeditionRegisterSave);
+let expeditionOnSaveChanged = null;
+function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
@@ -13573,6 +13647,17 @@ function progressPullDecision(o){
   return o.cloudAt > o.localAt ? 'pull' : 'push';
 }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
+const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';
+let sf1PatchMissing = false;
+function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
+function sf1ProgressMark(uid, at, score, h){ try{ if(uid && at) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify({uid, at: String(at), score: Number(score) || 0, h: h || ''})); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){} }
+function sf1ProgressDelta(base, snap){
+  if(!base || typeof base !== 'object') return null;
+  const set = {}, unset = [];
+  Object.keys(snap).forEach(k=>{ if(base[k] !== snap[k]) set[k] = snap[k]; });
+  Object.keys(base).forEach(k=>{ if(!(k in snap)) unset.push(k); });
+  return {set, unset};
+}
 const PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok';
 function progressShrinkOk(){ try{ return localStorage.getItem(PROGRESS_SHRINK_OK_KEY) === '1'; }catch(e){ return false; } }
 async function livePullProgress(){
@@ -13580,6 +13665,20 @@ async function livePullProgress(){
   if(LiveData.available===false) return true;
   const uid = cloudUserId;
   try{
+    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
+    if(mark && progressScore(progressSnapshot()) >= mark.score){
+      const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
+      if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
+      if(uid !== cloudUserId) return false;
+      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
+        LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
+        const h = snapshotHash(progressSnapshot());
+        if(mark.h && h === mark.h) LiveData.progressPushedHash = h;
+        else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
+        return true;
+      }
+      sf1ProgressMark(null);
+    }
     const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
@@ -13591,13 +13690,14 @@ async function livePullProgress(){
     if(decision === 'pull'){
       Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
         v = migrateStoredNodeValue(k, v);
-        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); }catch(e){} });
+        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
       try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
       mySeenCardIds = null;
       try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){}
       try{ codexReloadSticky(); }catch(e){}
       try{ cos2Boot(); }catch(e){}
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot());
+      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; }
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       mapResumeTried = false;
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
@@ -13624,16 +13724,32 @@ function livePushProgress(force){
   const now = Date.now(); LiveData.progressPushAt = now;
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
   const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
+  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
+  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
+  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
     .then(({data: row, error: rerr})=>{
       if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
       if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
       const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: new Date(now).toISOString()})
+      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at})
         .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
+            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
           ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
     }, forget);
+  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
+  if(!mark){ full(); return; }
+  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
+  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
+    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
+      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
+      .then(({data: res, error})=>{
+        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
+        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null);
+        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
+        sf1ProgressMark(null);
+        if(stamp) forget(); else return full();
+      }, forget); };
+  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
 }
 bwLoop(()=>{ if(Date.now() - (LiveData.progressPushAt || 0) < 60000) return; livePushProgress(false); }, 20000);
 window.addEventListener('pagehide', ()=>{ try{ livePushProgress(false); }catch(e){} });
@@ -14208,14 +14324,14 @@ const FEATURE_SPOTS = [
     go:()=> switchTab('inventory')},
   {key:'nest', icon:'🪺', name:'Nest', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, pos:{x:12, y:68}  , dialogue:'unlock_nest', tabs:['nest'], go:()=> switchTab('nest')},
   {key:'quests', icon:'📜', name:'Notices', mapNumber:4, get map(){ return mapIdAt(4); }, after:null, dialogue:'unlock_quests', tabs:['quests'], go:()=> openQuestsModal()},
-  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
+  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:3, get map(){ return mapIdAt(3); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
   {key:'coop', icon:'👥', get name(){ return gdThemedName(); }  , get mapNumber(){ return GD_OPEN_AFTER_MAP; }, get map(){ return mapIdAt(GD_OPEN_AFTER_MAP); }, get after(){ const m = CONQUEST_MAPS.find(x=> x.id === mapIdAt(GD_OPEN_AFTER_MAP)); return m ? mapRewardNodeKey(m) : null; }, tabs:['coop'], go:()=> pl2OpenCoopPop('hollow')},
   {key:'autobattle', adminOnly:true  , mapHidden:true  , icon:'🧩', name:'Whisper’s Game', mapNumber:5, get map(){ return mapIdAt(5); }, get after(){ return nthFightKey(this.map, 2); }, dialogue:'unlock_autobattler', tabs:['autobattle'], go:()=>{ playSubTab = 'autobattle'; switchTab('play'); }},
   {key:'skillcodex', icon:'📘', name:'Skill Codex', mapNumber:9, get map(){ return mapIdAt(9); }, after:null, dialogue:'unlock_skillcodex', tabs:['skillcodex'], go:()=>{ codexSubTab = 'skills'; switchTab('codex'); }},
   {key:'mapcodex', icon:'🗺️', name:'Map Codex', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, pos:{x:6, y:74}  , dialogue:'unlock_mapcodex', tabs:['mapcodex'], go:()=>{ codexSubTab = 'maps'; switchTab('codex'); }},
   {key:'codex', icon:'📖', name:'Codex', mapNumber:7, get map(){ return mapIdAt(7); }, after:null, dialogue:'unlock_codex', tabs:['codex'], go:()=> switchTab('codex')},
   {key:'arena', icon:'🏟️', name:'The Arena', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, pos:{x:17, y:72}  , dialogue:'unlock_arena', tabs:['arena','ranking','friends','guild'], go:()=>{ playSubTab = 'arena'; switchTab('play'); }},
-  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
+  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:7, get map(){ return mapIdAt(7); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
   {key:'questboard', icon:'📌', name:'Quest Board', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_questboard', tabs:['errands'], needs:'quests'  , go:()=> openQuestsModal('errands')},
   {key:'forge', icon:'🔨', name:'The Forge', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, dialogue:'unlock_forge', tabs:['forge'], go:()=>{ codexSubTab = 'forge'; switchTab('codex'); }},
   {key:'raid', icon:'🐲', name:'Raid Banner', mapNumber:13, map:'mjd', after:'10-B-4', pos:{x:82, y:34}, dialogue:'unlock_raid', tabs:['raid'], go:()=>{ playSubTab = 'raid'; switchTab('play'); }},
@@ -15217,7 +15333,7 @@ const FIELD_ROWS_KEY = 'bramblewood_field_rows_v1', FIGHT_SERIAL_KEY = 'bramblew
 function fightSerial(){ try{ return Number(localStorage.getItem(FIGHT_SERIAL_KEY)) || 0; }catch(e){ return 0; } }
 function bumpFightSerial(){ try{ localStorage.setItem(FIGHT_SERIAL_KEY, String(fightSerial() + 1)); }catch(e){} }
 function fieldRowsSeen(){ try{ return JSON.parse(localStorage.getItem(FIELD_ROWS_KEY) || '{}') || {}; }catch(e){ return {}; } }
-function markFieldRow(key){ if(matchState && matchState.fxLib) return false;   const st = fieldRowsSeen(); if(st[key] != null) return false; st[key] = fightSerial(); try{ localStorage.setItem(FIELD_ROWS_KEY, JSON.stringify(st)); }catch(e){} return true; }
+function markFieldRow(key){ if(matchState && (matchState.fxLib || matchState.mode === 'rogue'  )) return false;   const st = fieldRowsSeen(); if(st[key] != null) return false; st[key] = fightSerial(); try{ localStorage.setItem(FIELD_ROWS_KEY, JSON.stringify(st)); }catch(e){} return true; }
 function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled); }
 function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
 function fieldRowState(key){ if(key === 'boon'){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; }   if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
@@ -15615,7 +15731,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.d01cdcc062.js", "pack": "assets/js/grp-pack.a89ebb469a.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.39182eba32.js", "pack": "assets/js/grp-pack.1f01e2a839.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -15867,7 +15983,7 @@ function noteMatchResultDecided(m){
   if(m.mode === 'async') try{ clearAsyncMatchState(); }catch(e){}
   return !was;
 }
-function matchRewardSettled(m){ return !m || !m.resultDecided || (!!m.rewardRecorded && !(m.fightReward && !m.fightReward.settled)); }
+function matchRewardSettled(m){ return !m || !m.resultDecided || !!m.rewardRecorded; }
 function lockResultButtonsUntilRecorded(m){
   if(matchRewardSettled(m)) return;
   const btns = [...document.querySelectorAll('.winloss-card .winloss-actions button, .winloss-card .wl-corner-btn')]; if(!btns.length) return;
@@ -16868,7 +16984,7 @@ function renderAutobattleSubTab(body){
     body.innerHTML = `<div class="panel ab-panel ab-center">
       <div class="ab-big">${run.wins>=AutoB.AB.WIN_GOAL?'🏅':'🧩'}</div><h2>${escapeHtml(why)}</h2>
       <p class="ab-final"><b>${run.wins}</b> wins · ${run.losses} losses · ${run.fights} fights</p>
-      <div class="winloss-conquest-rewards">${rw.gold?`<span class="hud-pill forge-cur-gold">${mapleLeafIconHTML()} +${rw.gold} Maple Leaves</span>`:''}${rw.dust?`<span class="hud-pill forge-cur-dust">✨ +${rw.dust} Dust</span>`:''}${rw.metal?`<span class="hud-pill forge-cur-metal">🔩 +${rw.metal} Metal</span>`:''}</div>
+      <div class="winloss-conquest-rewards">${rw.gold?`<span class="hud-pill forge-cur-gold">${mapleLeafIconHTML()} +${rw.gold} Maple Leaves</span>`:''}${rw.dust?`<span class="hud-pill forge-cur-dust">✨ +${rw.dust} Dust</span>`:''}${rw.metal?`<span class="hud-pill forge-cur-metal">${TX('ui.ore1-plus', {n: rw.metal})}</span>`:''}</div>
       <div class="ab-history">${run.history.map(h=> `<span class="ab-h ${h.won?'w':h.draw?'d':'l'}" title="Fight ${h.n} vs ${escapeAttr(h.opp)}">${h.won?'W':h.draw?'D':'L'}</span>`).join('')}</div>
       <div class="ab-actions"><button class="btn primary big" id="abNewRunBtn">Start a new run</button></div></div>`;
     document.getElementById('abNewRunBtn').onclick = ()=>{ saveAbRun(null); abLastFight = null; rerender(); };
@@ -17126,8 +17242,8 @@ function resumeAsyncMatch(){
 }
 function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(TX('toast.ed-result-saving')); return; } if(matchState && matchState.resultDecided && !matchState.over){ endMatch(); return; }   SoundKit.stopAll(); saveAsyncMatchState(); matchState = null; renderPlay(); }
 const RESUME_KEY = 'bramblewood_resume_match_v1';
-const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp']);
-const RESUME_FIELDS = ['matchUid'  , 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck'  ];
+const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue'  ]);
+const RESUME_FIELDS = ['matchUid'  , 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue'  ,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck'  ];
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
@@ -17144,7 +17260,7 @@ function loadResumeSnapshot(){
     if(matchAlreadyResolved(snap.matchUid)){ clearResumeSnapshot(); return null; }
     if(Date.now() - (snap.savedAt||0) > 3*24*3600*1000){ clearResumeSnapshot(); return null; } return snap; }catch(e){ return null; }
 }
-const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight'};
+const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', rogue:'Expedition fight'};
 function tryResumeAbandonedMatch(){
   return false;
 }
@@ -17153,8 +17269,10 @@ function resumeAbandonedMatchNow(){
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
     resumeDerivedDefs(snap);
-    const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null;
+    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
+    if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2));
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true;
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
@@ -17272,11 +17390,13 @@ function renderArenaSubTabInner(body, title){
           <span class="ar3-today-when" title="${escapeAttr(TX('ui.ar-rules-tip'))}">⏳ ${escapeHtml(TX('ui.ar-new-in', {h: hrsLeft}))}${tomorrow ? ` <span class="ar3-next" title="${escapeAttr('Tomorrow: ' + tomorrow.effects.map(f=> f.name).join(', '))}">→ ${tomorrow.effects.map(f=> f.icon).join('')}</span>` : ''}</span></div>
         <div class="ar3-fields">${arenaFieldShowcaseHTML(rs)}</div>
       </section>
+      ${coop ? '' : econ4ShelfHTML()  }
     </div>`;
   { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } }
   arenaWireModes(body, ()=> renderArenaSubTab(body));
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); }));
   wireArenaFieldShowcase(body);
+  econ4WireShelf(body, ()=> renderArenaSubTab(body));
 }
 function arenaFormatToggleHTML(std){
   return `<div class="arena-format ar3-format" role="radiogroup" aria-label="Deck format" title="${escapeAttr(std ? 'Every card at Level 1, no foils. Applies to Quick Battle, Pass & Play, Gauntlet and friend invites.' : 'Your own cards, levels and foils.')}">
@@ -19934,7 +20054,7 @@ const PREMIUM_SPEND_USD = 10;
 let cloudPremium = false;
 function premiumFromProfile(row){ if(!row || typeof row !== 'object') return false; if(row.premium === true) return true; const v = Number(row.lifetime_spend_usd); return isFinite(v) && v > PREMIUM_SPEND_USD; }
 async function refreshPremiumFlag(){
-  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle(); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){}
+  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle()); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){}
 }
 function isPremiumPlayer(){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof adminAllowed === 'function' && adminAllowed())) return true;
@@ -23753,6 +23873,7 @@ async function prefetchFightTicket(mode, nodeKey){
     const key = mode + '|' + (nodeKey||'');
     const t = fightTickets[key]; if(t && (t.pending || Date.now() - t.at < 30*60*1000)) return;
     fightTickets[key] = {pending:true, at:Date.now()};
+    await new Promise(r=> armOnFrames(r));
     const { data, error } = await sbClient.rpc('start_fight', {p_mode: mode, p_node: nodeKey || null, p_deck: publicDeck(myDeckCounts) || {}, p_cards_hash: currentCardDataHash()});
     const row = Array.isArray(data) ? data[0] : data;
     if(error || !row || row.seed == null){ delete fightTickets[key]; return; }
@@ -24128,6 +24249,128 @@ function startConquestMatch(mapId, nodeKey, opts){
   if(!(opts && opts.noOpener)) try{ showVersusOpener(found.map || CONQUEST_MAPS.find(x=> x.id===mapId), node, myCharacter, enemyCharacter); }catch(e){}
   return true;
 }
+function expeditionCtx(){ return {defs: referenceBaseDefs(), road: BramblewoodRogue.roadFrom(mainConquestMaps(), mapPoolIds)}; }
+function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
+function expeditionUpdate(fn){
+  const R = BramblewoodRogue, s = expeditionLoad(), out = fn(s); if(!out) return out;
+  if(s.run && s.run.over && !s.run.counted) R.finishRun(s.meta, s.run, dungeonDayIndex());
+  try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
+  return out;
+}
+function expeditionArmyDeck(run, base, overlay){
+  const out = {};
+  Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
+    const L = Math.max(0, Math.round(Number(run.levels[id]) || 1)), p = run.patches[id] || {}, did = id + '~rg' + L;
+    const st = b.attack == null && b.health == null ? b : statsBeyondLevel(b, Math.max(cardBaseLevel(b), L));
+    const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: Object.assign(effectsAtLevel(b, L), p.add || {})});
+    if(b.attack != null) o.attack = Math.max(0, st.attack + (p.atk || 0)); if(b.health != null) o.health = Math.max(1, st.health + (p.hp || 0));
+    overlay[did] = o; out[did] = (out[did] || 0) + n; });
+  return out;
+}
+function expeditionFoeNode(run){
+  const R = BramblewoodRogue, p = run.pending, f = p && p.foe; if(!f) return null;
+  if(f.ghost != null){ const [lo, hi] = R.EX.ACT_MAPS[run.act - 1], m = mainConquestMaps()[lo + Math.floor((hi - lo + 1) * (Math.max(1, run.row) - 1) / 3)]; if(!m) return null;
+    const node = {key: 'rival', kind: 'skirmish', name: 'Rival expedition', deck: BramblewoodGhosts.generateGhostDeck(referenceBaseDefs(), f.ghost, p.seed >>> 0), enemyLevel: R.armyLevel(run)};
+    NODE_MAP_HINT.set(node, m.id); return {mapId: m.id, node}; }
+  const find = g=>{ const m = g && CONQUEST_MAPS.find(x=> x.id === g.id), node = m && (m.nodes || []).find(n=> n.key === g.node); return node ? {mapId: m.id, node} : null; };
+  return find(f) || find(R.foeFor({road: R.roadFrom(mainConquestMaps(), ()=> [])}, run, p.kind, run.row, run.lane));
+}
+function expeditionFightSetup(run){
+  const foe = run && run.pending && run.pending.k === 'fight' ? expeditionFoeNode(run) : null; if(!foe) return null;
+  const {mapId, node} = foe;
+  matchDefsOverlay = {};
+  let enemyDeck = levelledEnemyDeck(node, node.deck || {}); matchLeaderGrantMap = prepareLeaderGrants(node);
+  const setup = {2: {hq: {}}}; applySkirmishSetup(setup, node);
+  const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); invalidateCardDefs();
+  const share = (BramblewoodRogue.EX.FOE || {})[run.pending.kind], sc = skirmishCastle(node), k = Number(Array.isArray(share) ? share[run.act - 1] : share) || 1, part = v=> Math.max(1, Math.round(v * k));
+  if(k !== 1){ const defs = getCardDefs(), tag = '~fo' + Math.round(k * 100), weak = id=>{ const d = defs[id]; if(!d || (d.attack == null && d.health == null)) return id;
+      const o = matchDefsOverlay[id + tag] = Object.assign({}, d, {id: id + tag, derivedFrom: d.derivedFrom || id, locked: false});
+      if(d.attack != null) o.attack = Math.round(d.attack * k); if(d.health != null) o.health = part(d.health); return id + tag; };
+    enemyDeck = Object.keys(enemyDeck).reduce((o, id)=>{ const w = weak(id); o[w] = (o[w] || 0) + enemyDeck[id]; return o; }, {});
+    if(setup[2].reserveLeaders) setup[2].reserveLeaders = setup[2].reserveLeaders.map(weak);
+    sc.character = Object.assign({}, sc.character, {health: part(sc.character.health)}); sc.hp = sc.character.health;
+    const hq = setup[2].hq; if(hq.shieldLayers) hq.shieldLayers = hq.shieldLayers.map(part); hq.shield = hq.maxShield = (hq.shieldLayers || []).reduce((a, b)=> a + b, 0); sc.shield = hq.shield; sc.total = sc.hp + sc.shield;
+    invalidateCardDefs(); }
+  return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: fightRules(mapId, node), cpu: cpuAiLevelForNode(mapId, node),
+    mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc,
+    myCastle: Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: run.maxHp, effects: {}}), seed: run.pending.seed >>> 0};
+}
+function expeditionDeal(engine, f, run, stats, events){
+  const P = {1: engine.newPlayer(1, f.mine, f.myCastle), 2: engine.newPlayer(2, f.enemyDeck, f.sc.character)}, s = f.setup;
+  P[1].hq.hp = Math.max(1, Math.min(P[1].hq.maxHp, Math.round(run.hp)));
+  Object.assign(P[2].hq, s.hq); if(s.hq.shieldLayers) P[2].hq.shieldLayers = s.hq.shieldLayers.slice();
+  if(s.reserveLeaders) P[2].reserveLeaders = s.reserveLeaders.slice(); if(s.openingExtra) P[2].openingExtra = s.openingExtra; P[2].loopCards = [];
+  engine.draw(P[1], 3, 'A', stats, events); engine.draw(P[2], 3, 'B', stats, events);
+  applyPerkRanks(BramblewoodRogue.relicRanks(run), engine, P[1], stats);
+  if(f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events || []);
+  return P;
+}
+function expeditionRng(rg){ let cur = null; const rnd = ()=>{ rg.rn = (rg.rn || 0) + 1; return cur(); };
+  rnd.round = (r, skip)=>{ cur = seededRng(hashStr(rg.seed + ':' + r)); rg.rn = 0; for(let i = 0; i < (skip | 0); i++) rnd(); }; rnd.round(0); return rnd; }
+function expeditionFightRule(run, snap){
+  const p = run && !run.over && run.pending; if(!p || p.k !== 'fight') return null;
+  if(!p.live) return 'start';
+  return snap && snap.mode === 'rogue' && snap.matchUid === p.live ? 'resume' : 'lost';
+}
+function expeditionFightLost(runId){ return expeditionUpdate(s=> !!s.run && s.run.id === runId && BramblewoodRogue.fightDone(expeditionCtx(), s.run, false, 0, Date.now())) ? 'lost' : false; }
+function startExpeditionFight(){
+  if(typeof BramblewoodRogue === 'undefined' || matchState) return false;
+  const run = expeditionLoad().run, rule = expeditionFightRule(run, loadResumeSnapshot()); if(!rule) return false;
+  if(rule === 'resume') return resumeAbandonedMatchNow() ? 'resumed' : expeditionFightLost(run.id);
+  if(rule === 'lost') return expeditionFightLost(run.id);
+  const f = expeditionFightSetup(run); if(!f) return false;
+  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules}, rng = expeditionRng(rogue);
+  const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
+  const players = expeditionDeal(engine, f, run, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
+  rng.round(1); currentMatchSeed = f.seed;
+  matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
+    mode: 'rogue', active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: count(f.mine), 2: count(f.enemyDeck)},
+    speedMult: 2, aiLevel: f.cpu, battleMode: f.mode, opponentName: f.node.name, leaderDefId: null, leaderUid: null, _rogueRng: rng, rogue,
+    conquestNode: f.node.key === 'rival' ? null : {mapId: f.mapId, nodeId: f.node.key, kind: f.node.kind, name: f.node.name}};
+  const uid = matchUidOf(matchState);
+  if(!expeditionUpdate(s=>{ const p = s.run && s.run.id === run.id && s.run.pending; if(!p || p.k !== 'fight' || p.live) return false;
+    p.live = uid; s.run.updatedAt = Math.max(Date.now(), (s.run.updatedAt || 0) + 1); return true; })){ matchState = null; return false; }
+  lastBoardSig = {1: null, 2: null}; knownBoardUids = new Set();
+  renderPlay();
+  if(f.kind === 'elite' || f.kind === 'boss') try{ showVersusOpener(CONQUEST_MAPS.find(x=> x.id === f.mapId), f.node, f.myCastle, f.sc.character); }catch(e){}
+  return 'started';
+}
+function settleExpeditionFight(m){
+  if(!m || m.mode !== 'rogue' || !m.rogue || m.rogue.settled || m.rewardDuplicate || typeof BramblewoodRogue === 'undefined') return null;
+  m.rogue.settled = true;
+  const won = m.winner === 1, hp = won ? Math.max(0, m.players[1].hq.hp) : 0; let out = null;
+  expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
+    if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, won, hp, Date.now())) return false;
+    out = {won, hp: run.hp, over: run.over}; return true; });
+  return (m.rogueResult = out);
+}
+function expeditionDecideNow(m){
+  if(!m || m.mode !== 'rogue' || m.resultDecided) return false;
+  const a = m.players[1].hq.hp <= 0, b = m.players[2].hq.hp <= 0; m.winner = m.forcedWinner != null ? m.forcedWinner : (a && b ? 0 : a ? 2 : 1);
+  noteMatchResultDecided(m); settleExpeditionFight(m); return true;
+}
+function expeditionPickOk(id){ const base = referenceBaseDefs(); return typeof id === 'string' && id !== HERO_ID && Object.prototype.hasOwnProperty.call(base, id) && BramblewoodRogue.offerable(base[id]); }
+function expeditionClaimPick(i){
+  let id = null;
+  expeditionUpdate(s=>{ const p = s.meta.pick, want = p && Number.isInteger(i) ? p.o[i] : null; if(!expeditionPickOk(want)) return false; id = BramblewoodRogue.takePick(s.meta, i); return !!id; });
+  if(id) try{ unlockCardForPlayer(id, 'expedition'); }catch(e){}
+  return id;
+}
+const bwExpedition = {
+  state: ()=> expeditionLoad(),
+  play(lane, starter){
+    if(!adminModeEnabled || typeof BramblewoodRogue === 'undefined') return false;
+    const R = BramblewoodRogue, ctx = expeditionCtx();
+    expeditionUpdate(s=>{ if(!s.run || s.run.over) s.run = R.newRun('dev' + Date.now(), starter || 'riverbank', Date.now());
+      const run = s.run;
+      for(let k = 0; k < 40 && !run.over && !(run.pending && run.pending.k === 'fight'); k++){ const p = run.pending;
+        if(!p){ const st = R.reachable(run).find(x=> x.lane === lane) || R.reachable(run)[0]; if(!st || !R.enter(ctx, run, st.lane, Date.now())) break; continue; }
+        if(!R.choose(ctx, run, p.k === 'camp' ? {pick: 'rest'} : p.k === 'shop' ? {leave: true} : p.k === 'event' ? {pick: 1} : {skip: true}, Date.now())) break; }
+      return true; });
+    return startExpeditionFight();
+  },
+};
+try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
 const RIVAL_TAUNTS = {
   skirmish: ['These woods are ours. Turn back.', 'You’re a long way from your castle, little one.', 'Another stray from the walls? Easy pickings.', 'We heard you coming three trees ago.', 'Hand over the acorns and nobody gets hurt.', 'Wrong path, traveller.'],
   elite: ['You beat the scouts. Now meet the real patrol.', 'Word travels fast. So will you — back home.', 'We’ve trained for someone like you.', 'Impressive, for an outsider. It ends here.'],
@@ -29035,7 +29278,7 @@ function renderMatchUI(){
         ${(!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
-          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
+          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue'))  :isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
           ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>`   : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
@@ -29173,6 +29416,7 @@ function renderMatchUI(){
         if(first) popTutorialRewardStep(()=> openDeckTopUpStep(tutorialRewards2(pick, true  ), onToMap), onToMap); else onToMap();
         return;
       }
+      if(mode==='rogue'){ endMatch(); return; }
       if(mode==='dungeon'){
         const continueRun = !m.dungeonRunComplete && !m.dungeonRunFailed;
         endMatch();
@@ -31467,9 +31711,9 @@ function drawFlipNewHandCards(m, strip){
 }
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
-  const d = deck.getBoundingClientRect();
+  const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect());
   cards.forEach((el, i)=>{
-    const r = el.getBoundingClientRect(); if(!r.width) return;
+    const r = rects[i]; if(!r.width) return;
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
     const delay = (baseDelay||0) + i*0.09;
     gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
@@ -33581,6 +33825,7 @@ function fightRecoverRound(m, r0){
     const ev = [];
     fightSafe(()=>{ if(m.engine.roundStart && m.mode!=='tutorial' && m.mode!=='liveRanked') m.engine.roundStart(m.players, m.round, m.sideOf || (id=> id===1?'A':'B'), m.stats, ev); }, 'roundStart');
     fightSafe(()=>{ m.engine.draw(m.players[1], 1, 'A', m.stats, ev); m.engine.draw(m.players[2], 1, 'B', m.stats, ev); }, 'draw');
+    if(m._rogueRng) m._rogueRng.round(m.round);
     ev.forEach(x=> fightSafe(()=> pushLog(x)));
     fightSafe(renderMatchUI, 'renderMatchUI');
 }
@@ -33620,6 +33865,7 @@ async function resolveRoundCore(opts){
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null;
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, m.round%2===0 ? 1 : 2);
+  if(over && m.mode === 'rogue') expeditionDecideNow(m);
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u)));
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0;
   if(QUEST_COUNTING_MODES.has(m.mode)) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
@@ -33857,6 +34103,7 @@ async function resolveRoundCore(opts){
     noteMatchResultDecided(m);
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;
     m.winner = (m.forcedWinner!=null) ? m.forcedWinner : ((p1dead&&p2dead)?0:(p1dead?2:1));
+    if(m.mode === 'rogue') settleExpeditionFight(m);
     dbgJ('end', {winner: m.winner, reason: m.endReason || null}); dbgUpload('end');
     if(m.xpBefore == null) m.xpBefore = loadXp().xp;
     try{ if(!m.resultLogged){ m.resultLogged = true; pushLog({type:'matchResult', winner:m.winner, reason:m.endReason || null, castle: m.forcedWinner==null && (p1dead || p2dead)}); } }catch(e){}
@@ -33870,8 +34117,8 @@ async function resolveRoundCore(opts){
     try{ recordCardStatsForMatch(m); }catch(e){}
     setTimeout(revealBoardCardsAtEnd, 60); setTimeout(revealBoardCardsAtEnd, 700);
     if(m.reopenSkirmishEditor) pendingSkirmishReopen = m.reopenSkirmishEditor;
-    if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode);
-    try{ if(!['pc','sandbox','tutorial','liveRanked'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){}
+    if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue'   && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode);
+    try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){}
     if(QUEST_COUNTING_MODES.has(m.mode) && m.mode!=='liveRanked'){
       try{ recordRecentOpponent({name: m.opponentName || (m.conquestNode && m.conquestNode.name) || (m.raidBoss && m.raidBoss.name) || 'Computer', mode: m.mode, deck: opponentDeckFromMatch(m), result: m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw'), standard: !!m.standard || undefined, myDeck: m.standard ? 'Standard deck' : ((getActiveDeck() || {}).name || undefined)}); }catch(e){}
     }
@@ -33886,7 +34133,7 @@ async function resolveRoundCore(opts){
         res4TrailNoteDeckWin(activeDeckId); }catch(e){}
     }
     if(m.winner!==1 && QUEST_COUNTING_MODES.has(m.mode) && !m.towerReplay && !m.rewardDuplicate && !m.proFight && !m.adminTest) awardXp(1);
-    if(m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop') logMatchHistory(m);
+    if(m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue'  ) logMatchHistory(m);
     if(m.mode==='tutorial' && m.winner!==1 && !m.adminTest) noteTutorialProgress({level:3, lostAt:Date.now()});
     if(m.mode==='tutorial' && m.winner===1){
       const firstTime = !loadTutorialDone();
@@ -34121,6 +34368,7 @@ async function resolveRoundCore(opts){
     { const chilled = drawEvents.filter(ev=> ev.type==='fieldTick' && ev.field==='frozen').map(ev=> ev.uid); if(chilled.length){ m._fieldChilled = chilled; try{ SoundKit.freezeChime(); }catch(e){} } }
     m.engine.draw(m.players[1], 1, 'A', m.stats, drawEvents);
     m.engine.draw(m.players[2], 1, 'B', m.stats, drawEvents);
+    if(m._rogueRng) m._rogueRng.round(m.round);
     noteSpawnOrigins(drawEvents);
     try{ fieldGapStamp(drawEvents, m); }catch(e){}
     try{ funkyStamp(drawEvents, m); }catch(e){}
@@ -34856,7 +35104,7 @@ async function acceptDrawOffer(){
   m.forcedWinner = 0; m.endReason = 'drawOffer';
   await resolveRound();
 }
-const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp']);
+const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue'  ]);
 async function forfeitMatch(){
   const m = matchState; if(!m || m.over || m.resolving || m.resultDecided || !FORFEIT_MODES.has(m.mode)) return;
   if(!(await bwConfirm({title:TX('dialog.forfeit-title'), body:TX('dialog.forfeit-body'), okLabel:TX('dialog.forfeit-ok'), focusCancel:true, centre:true}))) return;
@@ -35201,6 +35449,7 @@ function showCoachTip(tip, anchorEl){
     }
     b.classList.remove('anchor-lost');
     if(tip.action && tip.done && matchState && tip.done(matchState)){ markCoachSeen(tip.id); hideCoachTip(); setTimeout(maybeShowCoachTip, 500); return; }
+    b.classList.remove('uxe-dock');
     const r = anchorEl.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight, W = window.innerWidth, H = window.innerHeight;
     let x = Math.max(8, Math.min(W - bw - 8, r.left + r.width/2 - bw/2));
     let y = r.top - bh - 14, below = false;
@@ -35216,11 +35465,10 @@ function showCoachTip(tip, anchorEl){
     }
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
-    b.classList.remove('uxe-dock');
     if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
-      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
+      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect(), gd = document.getElementById('dropDiscard'), grr = gd && gd.getBoundingClientRect();
       if(br && hr && hr.height > 0 && ((y < br.bottom && y + bh > br.top) || y + bh > hr.top + 2  )){
-        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        b.style.setProperty('--dock-w', Math.max(200, Math.min(pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8, grr && grr.width > 0 && grr.left > W/3 ? grr.left - 6 : W - 8) - 8)+'px');   b.classList.add('uxe-dock');
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
@@ -35515,7 +35763,7 @@ function cos2AfterClear(node, was){
   }
   cos2Granted(got);
 }
-const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice']);
+const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice', 'rogue'  ]);
 function cos2FightEnd(m){
   if(!m || m._cos2Done) return; m._cos2Done = true;
   if(COS2_UNCOUNTED.has(m.mode) || m.fxLib || m.testKit || m.adminTest || m.proFight || m.towerReplay) return;
@@ -35609,9 +35857,33 @@ function cos2HintText(s, it){
     case 'level': return TX('ui.cos2-hint-level', {n: s.level});
     case 'achievement': return ad ? TX('ui.cos2-hint-ach', {name: _t(ad.title)}) : TX('ui.cos2-hint-later');
     case 'arena': return s.rank ? TX('ui.cos2-hint-rank', {rank: _t(s.rank.charAt(0).toUpperCase() + s.rank.slice(1))}) : TX('ui.cos2-hint-later');
+    case 'laurels': return TX('ui.econ4-hint', {n: s.price});
     default: return TX('ui.cos2-hint-later');
   }
 }
+let econ4Pend = null;
+const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurrencies.laurels) || 0));
+function econ4Buy(id){
+  const r = COS.buy(id, {have: econ4Laurels, spend: n=>{ if(econ4Laurels() < n) return false; myCurrencies.laurels = econ4Laurels() - n; saveCurrencies(); return true; }});
+  if(r.ok){ const it = COS.item(id); try{ showToast(TX('ui.econ4-bought', {name: it.name}), 'good'); }catch(e){} try{ SoundKit.reward && SoundKit.reward(); }catch(e){} }
+  return r;
+}
+function econ4ShelfHTML(){
+  const c = COS.load(), have = econ4Laurels(), items = COS.shelf().sort((a, b)=> a.source.price - b.source.price);
+  if(!items.length) return '';
+  const tiles = items.map(it=>{ const own = COS.isOwned(it.id, c), on = own && COS.worn(cos2SlotFor(it, cos2Ctx()), c) === it.id, price = it.source.price, short = !own && have < price, ask = econ4Pend === it.id;
+    const sub = own ? (on ? TX('ui.cos2-worn') : TX('ui.cos2-wear-it')) : short ? TX('ui.econ4-need', {n: price - have}) : ask ? TX('ui.econ4-again') : `${CURRENCY_META.laurels.glyph} ${price}`;
+    return `<button type="button" class="cos2-tile${own ? '' : short ? ' is-locked' : ''}${on ? ' is-on' : ''}" data-econ4-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" ${short ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr(`${it.name}, ${rarityLabelOf(it.rarity)}, ${own ? sub : price + ' ' + CURRENCY_META.laurels.label}`)}">
+      <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><small>${escapeHtml(sub)}</small></button>`; }).join('');
+  return `<section class="ar3-panel ar3-shelf" aria-label="${escapeAttr(TX('ui.econ4-shelf'))}"><div class="ar3-today-head"><h3>${CURRENCY_META.laurels.glyph} ${escapeHtml(TX('ui.econ4-shelf'))}</h3><span class="ar3-chip"><span aria-hidden="true">${CURRENCY_META.laurels.glyph}</span> <b>${have}</b></span></div><div class="cos2-grid">${tiles}</div></section>`;
+}
+function econ4WireShelf(body, redraw){
+  body.querySelectorAll('[data-econ4-id]').forEach(b=> b.addEventListener('click', ()=>{
+    const id = b.dataset.econ4Id, it = COS.item(id); if(!it) return;
+    if(COS.isOwned(id)){ COS.wear(cos2SlotFor(it, cos2Ctx()), id); COS.markSeen([id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
+    if(b.getAttribute('aria-disabled') === 'true'){ try{ showToast(TX('ui.econ4-need', {n: it.source.price - econ4Laurels()}), 'warn'); }catch(e){} return; }
+    if(econ4Pend !== id){ econ4Pend = id; redraw(); const t = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true}); return; }
+    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ econ4Buy(id); redraw(); }); })); }
 function cos2StripHTML(){
   const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
   const badges = prof.badges.filter(id=> myClaimedAchievements.has(id)).slice(0, nB).map(id=> ACHIEVEMENT_DEFS.find(d=> d.id === id)).filter(Boolean)
@@ -43018,7 +43290,7 @@ function renderForge(){
       <div class="forge-wallet" aria-label="Forge currencies">
         <span class="forge-coin dust" title="Magic Dust">✨ ${myCurrencies.dust||0}</span>
         <span class="forge-coin gold" title="Maple Leaves">${mapleLeafIconHTML()} ${myCurrencies.gold||0}</span>
-        ${metal ? `<span class="forge-coin metal" title="Metal, from defeating Conquest leaders">🔩 ${metal}</span>` : ''}
+        ${metal ? `<span class="forge-coin metal" title="${escapeAttr(TX('ui.ore1-forge-tip'))}">🔶 ${metal}</span>` : ''}
         ${forgeMode === 'castles' ? `<span class="forge-coin blossoms" data-cur-kind="blossoms" title="${escapeAttr(TX('ui.econ1-blossoms-tip'))}">${CURRENCY_META.blossoms.glyph} ${myCurrencies.blossoms||0}</span>` : ''  }
       </div>
     </div>
@@ -43456,11 +43728,11 @@ function rollMateriaDrops(node, isFirstClear, rank){
   Object.entries(out).forEach(([id, n])=>{ for(let i = 0; i < n; i++) unlockCardForPlayer(id, 'materia'); });
   return out;
 }
-const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:24, castles:28, enchant:34};
+const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:11  , castles:28, enchant:34};
 const RES3_FORGE_TAB_TEASED = new Set(['castles']);
-function res3ForgeTabOpen(k){
+function res3ForgeTabOpen(k, mapOverride){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true;
-  const need = RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
+  const need = mapOverride != null ? mapOverride : RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
   let reach = 999; try{ reach = playerMapReach(); }catch(e){} return reach >= need;
 }
 function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
@@ -43478,7 +43750,7 @@ const FORGE_MODES = {
 function forgeReadyFor(id){
   if(forgeMode==='smith' || forgeMode==='facility' || forgeMode==='raid') return false;
   if(forgeMode==='fuse'){ const d = getCardDefs()[id]; return !!d && fuseAllCountFor(id, maxCopiesForRarity(d.rarity)) > 0; }
-  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && canAffordCost(nx.cost)); }
+  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && refineStepOpen(nx) && canAffordCost(nx.cost)); }
   if(forgeMode==='enchant'){ const d = getCardDefs()[id]; if(!d || !cardHasSocket(d)) return false; socketsNormalize(id); const st = materiaStore(), m = myCardSockets[id] || {};
     const cap = socketSlotsOf(d); return (myCardCopies[id]||[]).some(c=> c && c.uid && gemParts(m[c.uid]).length < cap) && socketGemChoices().some(k=> (st[k.id]||0) > 0) && canAffordCost(socketCost(d, 'apply')); }
   const L = getCardLevel(id); return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false));
@@ -43536,7 +43808,8 @@ function refineAnvilHTML(id, sel){
     <div class="rf-ladder" aria-label="Finish ladder">${ladder}</div>
     <p class="forge-note">${(myCardCopies[id]||[]).length > 1 ? escapeHtml(TX('ui.fg-finish-this-copy', {n:(myCardCopies[id]||[]).length})) : escapeHtml(TX('ui.fg-finish-only-copy'))} ${copy && copy.shiny ? 'It stays Shiny.' : ''}</p>
     ${next ? `
-      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost)?'':'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
+      ${refineStepOpen(next) ? '' : `<p class="forge-note">${escapeHtml(TX('ui.finish11-locked', {finish: _t(next.label), n: next.map}))}</p>`}
+      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost) && refineStepOpen(next) ? '' : 'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
     ` : `<p class="forge-note forge-done">The finest finish there is. 🏆</p>`}`;
 }
 function socketGemName(k){ const p = gemParts(k); if(p.length > 1) return p.map(socketGemName).join(' + '); const m = socketKind(k); return m ? TX('ui.h1-gem-' + m.id) : String(k || ''); }
@@ -44635,8 +44908,9 @@ function c18StarPathGrant(n){ if(!n || !n.card) return false; let got = false; t
   try{ ui27AchvCardsPending.push(n.card); ui27RevealAchvCards(); }catch(e){} return got; }
 const WILDPATH_KEY = 'bramblewood_wildpaths_v1';
 const WILDPATH_LIVE = new Set(['r1','r2','r3','r4','r5','r6','r7','t1','t2','t3','t4','t5','t6','t7','b1','b2','b3','b4','b5','b6','b7', 'r8','t8','b8'  ]);
-function applyWildpathPerks(engine, pl, stats){
-  const rk = wildpathRanks(); if(!pl || !Object.keys(rk).length) return;
+function applyWildpathPerks(engine, pl, stats){ applyPerkRanks(wildpathRanks(), engine, pl, stats); }
+function applyPerkRanks(rk, engine, pl, stats){
+  if(!pl || !rk || !Object.keys(rk).length) return;
   const r = id=> rk[id] || 0, perks = {};
   if(r('r1')){ pl.hq.hp += 2*r('r1'); pl.hq.maxHp += 2*r('r1'); }
   if(r('b1')) pl.lumber = (pl.lumber||0) + r('b1');
@@ -45195,7 +45469,7 @@ const WORLD1_FROM_MAP = 41;
 const WORLD1_POOL = 97;
 const SHOP_PACKS_DEFAULT = [
   {id:'bronze', packNo:1, name:'Hedgerow Pouch', icon:'🌿', cost:{gold:80, gems:0}, collectorCost:{gold:300, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0.04, pool:1  , foilChance:0.01, foilGuaranteed:false},
-  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:1, levelChance:0.4, unlockChance:0.10, pool:2  , foilChance:0.015, foilGuaranteed:false},
+  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:0  , levelChance:0.4, unlockChance:0.10, pool:2  , foilChance:0.015, foilGuaranteed:false},
   {id:'mystery', name:'Mystery Booster', icon:'❓', cost:{gold:120, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0, pool:99, foilChance:0.02, foilGuaranteed:false},
   {id:'gold', packNo:3, name:'Highcrest Case', icon:'🏔️', cost:{gold:125, gems:0}, collectorCost:{gold:1500, gems:180}, cards:5, newGuaranteed:true, dust:0, metal:0, kroon:3, levelChance:0.8, unlockChance:0.20, pool:3  , foilChance:0.02, foilGuaranteed:false},
   {id:'rimefire', packNo:4, name:'Rimefire Coffer', icon:'❄️', cost:{gold:155, gems:0}, cards:5, newGuaranteed:true, dust:0, metal:0, levelChance:0.8, unlockChance:0.20, pool:4, foilChance:0.02, foilGuaranteed:false},
@@ -45252,7 +45526,7 @@ function getShopPacks(){
   }catch(e){   }
   return SHOP_PACKS_DEFAULT.map(normalizePack);
 }
-const PACK_SALE_MAP = {bronze:5, silver:8, gold:13, rimefire:21, gloomroot:32};
+const PACK_SALE_MAP = {bronze:3, silver:7, gold:13, rimefire:21, gloomroot:32};
 const RES3_COLLECTOR_CARDS = 5;
 function advancedPackOf(p){
   const n = p.cards||PACK_DEFAULT_CARDS, foil = Math.min(0.9, (+p.foilChance||0.02) * 10);
@@ -45357,7 +45631,7 @@ function shelfPrice(p, qty){ return qty > 1 ? packSetCost(p, qty) : {gold:p.cost
 function shelfPriceHTML(c){ return [c.gold ? `${mapleLeafIconHTML()}${c.gold}` : '', c.gems ? `🍂${c.gems}` : ''].filter(Boolean).join(' '); }
 function shelfDetailHTML(p, qty){
   const st = shelfStatus(p), c = shelfPrice(p, qty), poolN = packCardPool(null, p.pool||1).length;
-  const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance`   : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${''  }${p.metal ? ` · 🔩 ${p.metal} Metal` : ''}${p.kroon && currencyShown('kroon')   ? ` · 👑 ${p.kroon} Krooni` : ''}`;
+  const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance`   : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${''  }${p.metal ? ` · ${TX('ui.ore1-n', {n: p.metal})}` : ''}${p.kroon && currencyShown('kroon')   ? ` · 👑 ${p.kroon} Krooni` : ''}`;
   const from = p.slots ? TX('ui.packs4a-shelf-from', {n: poolN})   : p.pool === WORLD1_POOL ? TX('ui.packfac1-shelf-from', {n: poolN})   : (p.pool||1)===99 ? `Strange cards that come out of no other pack (${poolN}).` : `From Pack ${p.pool||1} (${poolN} cards).`;
   return `<b class="sd-name">${escapeHtml(p.name)}${qty > 1 ? ` ×${qty}` : ''}</b>
     <span class="sd-line">${what}</span><span class="sd-line">${from}${p.foilChance ? ` ${fmtDropPct(+p.foilChance)} foil per card.` : ''}</span>
@@ -45693,6 +45967,7 @@ function nav1ShopTabsHTML(){ const prem = shopMode === 'premium';
   return `<div class="nav1-shop-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.nav1-shop-tabs'))}">${[['normal', '🛒', TX('ui.shop1-normal')], ['premium', '🍂', TX('ui.shop1-premium')]].map(([k, ico, name])=> { const on = prem === (k === 'premium');
     return `<button type="button" class="btn small ${on ? 'primary' : ''}" role="tab" data-nav1shop="${k}" aria-selected="${on}"><span aria-hidden="true">${ico}</span> ${escapeHtml(name)}</button>`; }).join('')}</div>`; }
 function renderShop(){
+  try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){}
   const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){}
   try{ ensureMarketStreet(); }catch(e){}
   const tabsHTML = '';
@@ -45702,7 +45977,7 @@ function renderShop(){
   const merchants = merchantsUnlocked();
   root.innerHTML = `${cartDoodadsHTML()}<div class="panel">${shopBackHTML()}<h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML()  }
       <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
-      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 Sign in to open packs — it's free.</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
+      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 ${Number(myCurrencies && myCurrencies.gold) > 0 ? escapeHtml(TX('ui.econ4-guest-leaves', {n: Math.floor(Number(myCurrencies.gold)).toLocaleString()})) : "Sign in to open packs — it's free."}</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
       <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${tabsHTML}${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : ''  }
     </div>
     ${prem ? '' : factionPackShelfHTML()}
@@ -46287,6 +46562,21 @@ function packSetCost(pack, qty){
   const d = PACK_BUNDLE_DISCOUNT[qty] || 0, c = pack.cost || {};
   return {gold: Math.round((c.gold||0)*qty*(1-d)), gems: Math.round((c.gems||0)*qty*(1-d)), discount:d};
 }
+function packCoverCandidates(pack){
+  const defs = getCardDefs();
+  let ids = [];
+  if(pack && Array.isArray(pack.coverPools)) ids = pack.coverPools.flatMap(n=> packCardPool(defs, n));
+  else ids = packCardPool(defs, (pack && pack.pool) || 1);
+  ids = [...new Set(ids)].filter(id=> defs[id] && defs[id].art);
+  if(pack && pack.coverId && defs[pack.coverId] && defs[pack.coverId].art) ids.unshift(pack.coverId);
+  ids.sort((a,b)=> (b === (pack && pack.coverId)) - (a === (pack && pack.coverId)) || RARITY_TIER_BANDS.indexOf(defs[b].rarity||'common') - RARITY_TIER_BANDS.indexOf(defs[a].rarity||'common') || a.localeCompare(b));
+  return [...new Set(ids)].slice(0, 8);
+}
+function packCoverArt(pack, k){
+  const ids = packCoverCandidates(pack); if(!ids.length) return '';
+  const defs = getCardDefs();
+  return defs[ids[(Math.abs(k|0)) % ids.length]].art;
+}
 const PACK_JACKPOT_CHANCE = 0.002, PACK_GLOW_CHANCE = 0.55;
 const SPARK_STEP = {special:2, devlegendary:8, devancient:10, eventlegendary:8, eventrare:2, starter:0, common:0, uncommon:1, quest:1, rare:2, veryrare:3, superrare:4, epic:5, heroic:6, unique:7, questunique:7, legendary:8, mythic:9, ancient:10};
 const PACK_GLINT_P = [5, 10, 20, 25, 35, 50, 72, 99];
@@ -46838,6 +47128,15 @@ function wireFactionPackShelf(){
   sec.querySelectorAll('[data-fpopen]').forEach(b=> b.onclick = ()=>{ if(!openFactionPack(b.dataset.fpopen)) denyShake(b); });
   sec.querySelectorAll('[data-freeopen]').forEach(b=> b.onclick = ()=>{ if(!openFreePack(b.dataset.freeopen)) denyShake(b); });
 }
+function packPressFeedback(pack, faceK){
+  let ov = document.getElementById('packOpenOverlay'); if(!ov){ ov = document.createElement('div'); ov.id = 'packOpenOverlay'; document.body.appendChild(ov); }
+  document.documentElement.classList.add('po2-open');
+  const a = packCoverArt(pack, faceK) || packCoverArt(pack);
+  ov.className = 'pack-open-overlay po2'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Opening ' + pack.name);
+  ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack"><span class="po2-shadow" aria-hidden="true"></span><div class="po2-body"><div class="po2-art" style="${a ? `background-image:url('${escapeAttr(a)}')` : ''}"></div><div class="po2-label"><span class="po2-ico">${pack.icon}</span><b>${escapeHtml(pack.name)}</b></div></div></div></div></div>`;
+  ov.hidden = false; document.documentElement.classList.add('po2-open');
+}
+function packPressClose(){ const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.querySelector('#poStrip')){ ov.hidden = true; ov.innerHTML = ''; document.documentElement.classList.remove('po2-open'); } }
 let packOpenStop = null;
 function buyPack(packId, btnEl, qty, opts){
   qty = Math.max(1, qty|0 || 1);
@@ -46848,18 +47147,29 @@ function buyPack(packId, btnEl, qty, opts){
   if(pack && pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
   if(!pack || !qty || !packOnSale(pack) || !isSignedIn() || !canAffordPacks(pack, qty)){ if(btnEl) denyShake(btnEl); return; }
   if(!packPoolReady(pack)){ showToast(TX('toast.this-pack-has-only-card-you', {v1: packCardPool(null, pack.pool||1).length, v2: packCardPool(null, pack.pool||1).length===1?'':'s'}), 'error'); if(btnEl) denyShake(btnEl); return; }
-  const opened = [];
-  if(qty > 1){ const c = packSetCost(pack, qty); myCurrencies.gold -= c.gold; myCurrencies.gems -= c.gems; }
-  for(let i=0; i<qty; i++){ const o = purchasePackOnce(pack, qty > 1); if(!o) break; opened.push(o); }
-  saveCurrencies();
-  if(opened.some(o=> o.leveledId)) saveCardLevels();
-  if((pack.pool||1) !== 99) opened.forEach(()=>{ const pc = rollPackCastle(); if(pc){ const ch = CHARACTER_DEFS[pc.id]; setTimeout(()=>{ try{ showToast(`🏰 ${pc.kind === 'new' ? TX('toast.a-new-castle-in-the-pack') : TX('toast.a-spare-castle')}: ${ch.icon} ${ch.name}!`, 'ok'); }catch(e){} }, 2500); } });
-  try{ bumpQuestCounter('packsOpened', opened.length); }catch(e){}
-  if(pack.id === MYSTERY_PACK_ID && !pack.anytime && opened.length) noteMysteryBought(opened.length);
-  if(wander && opened.length){ const ws = wandererState(); ws.bought = true; saveWandererState(ws); const wb = document.querySelector('[data-wander-buy]'); if(wb){ wb.outerHTML = '<button type="button" class="btn" disabled>Bought today</button>'; } }
-  refreshShopAfford();
-  try{ SoundKit.coinRegister(); if((pack.pool||1)===99) setTimeout(()=>{ try{ SoundKit.mysteryBoing(); }catch(e){} }, 380); }catch(e){}
-  openPackAnimation(pack, opened, {bundle: qty > 1 ? qty : 0, buyAgain: wander || !opened.length ? null : {packId: pack.id, qty}});
+  const faceK0 = Math.floor(Math.random() * 8);
+  packPressFeedback(pack, faceK0);
+  try{ SoundKit.coinRegister(); }catch(e){}
+  let ran = false;
+  const run = ()=>{
+    if(!packOnSale(pack) || !isSignedIn() || !canAffordPacks(pack, qty) || (wander && (wandererState().bought || !wandererState().found))){ packPressClose(); return; }
+    const opened = [];
+    if(qty > 1){ const c = packSetCost(pack, qty); myCurrencies.gold -= c.gold; myCurrencies.gems -= c.gems; }
+    for(let i=0; i<qty; i++){ const o = purchasePackOnce(pack, qty > 1); if(!o) break; opened.push(o); }
+    saveCurrencies();
+    if(opened.some(o=> o.leveledId)) saveCardLevels();
+    if((pack.pool||1) !== 99) opened.forEach(()=>{ const pc = rollPackCastle(); if(pc){ const ch = CHARACTER_DEFS[pc.id]; setTimeout(()=>{ try{ showToast(`🏰 ${pc.kind === 'new' ? TX('toast.a-new-castle-in-the-pack') : TX('toast.a-spare-castle')}: ${ch.icon} ${ch.name}!`, 'ok'); }catch(e){} }, 2500); } });
+    try{ bumpQuestCounter('packsOpened', opened.length); }catch(e){}
+    if(pack.id === MYSTERY_PACK_ID && !pack.anytime && opened.length) noteMysteryBought(opened.length);
+    if(wander && opened.length){ const ws = wandererState(); ws.bought = true; saveWandererState(ws); const wb = document.querySelector('[data-wander-buy]'); if(wb){ wb.outerHTML = '<button type="button" class="btn" disabled>Bought today</button>'; } }
+    refreshShopAfford();
+    try{ if((pack.pool||1)===99) setTimeout(()=>{ try{ SoundKit.mysteryBoing(); }catch(e){} }, 380); }catch(e){}
+    if(!opened.length){ packPressClose(); return; }
+    if(opened[0] && opened[0].faceK == null) opened[0].faceK = faceK0;
+    Promise.resolve(openPackAnimation(pack, opened, {bundle: qty > 1 ? qty : 0, buyAgain: wander || !opened.length ? null : {packId: pack.id, qty}})).catch(e=>{ console.error('[Bramblewood] pack opener did not load', e); packPressClose(); });
+  };
+  const go = ()=>{ if(ran) return; ran = true; try{ run(); }catch(e){ console.error('[Bramblewood] pack buy', e); packPressClose(); } };
+  if(document.hidden) setTimeout(go, 0); else { requestAnimationFrame(()=> setTimeout(go, 0)); setTimeout(go, 1500); }
 }
 function ui17BuyAgainState(){ return ensureGroup("pack").then(()=> ui17BuyAgainState.apply(this, arguments)); }
 function ui17BuyAgainHTML(){ return ensureGroup("pack").then(()=> ui17BuyAgainHTML.apply(this, arguments)); }
@@ -47997,7 +48307,7 @@ async function socialInit(){
   socialTeardown();
   if(!sbClient || !isSignedIn()) { Social.checked = true; Social.ready = false; return; }
   try{
-    const { data, error } = await sbClient.from('profiles').select('friend_code').eq('id', cloudUserId).maybeSingle();
+    const { data, error } = await cloudOwnProfile();
     if(error) throw error;
     Social.myCode = data && data.friend_code || null;
     Social.ready = true; Social.initError = null;
@@ -48362,6 +48672,7 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
+    if(isSignedIn()) await marketClaimProceeds();
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
@@ -48370,7 +48681,7 @@ async function marketLoad(){
     if(isSignedIn()){
       const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
       Market.mine = mine || []; Market.mineError = !!mineErr;
-      await marketClaimProceeds();
+      marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }
   Market.loading = false;
@@ -48393,6 +48704,39 @@ function marketErrText(err){
   if(/price out of range/i.test(raw)) return 'Pick a price from 1 to 100,000.';
   if(/sign in required|not authenticated/i.test(raw)) return 'Sign in to use the Flea Market.';
   return socialErrText(err);
+}
+let marketEscrowOff = false;
+function marketCreateListing(args, uid){
+  if(marketEscrowOff) return rpcV2('create_listing', args);
+  return sbClient.rpc('create_listing_v3', Object.assign({p_copy: uid || null}, args)).then(r=>{
+    if(r.error && rpcMissing(r.error)){ marketEscrowOff = true; return rpcV2('create_listing', args); } return r; });
+}
+function marketEscrowOf(row){ const e = row && row.escrow; return e && typeof e === 'object' && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) ? e : null; }
+function marketCopyFrom(id, e, c){
+  c = c || {foil: false}; const b = copyBaseLevelOf(id), L = Math.max(0, Math.min(LIMIT_BREAK_LEVEL, e.l == null ? b : e.l | 0)), i = Math.min(L, Math.max(0, e.i | 0));
+  copyRekey(id, c, e.u); c.level = L; if(L < b) c.hatch = 1; else delete c.hatch; if(i > 0) c.free = i; else delete c.free;
+  if(e.f){ c.foil = true; if(typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f)) c.finish = e.f; } if(e.s) c.shiny = true;
+  return c;
+}
+function marketTakeCopy(id, esc, n0, h0){
+  const a = myCardCopies[id] || (myCardCopies[id] = []), fresh = a.slice(n0);
+  if(h0 != null){ const held = loadPitchHeld(); if(held.length > h0){ held.splice(h0); try{ localStorage.setItem(PITCH_HELD_KEY, JSON.stringify(held)); }catch(e){} } }
+  if(a.some(c=> c && c.uid === esc.u)) fresh.forEach(c=> a.splice(a.indexOf(c), 1));
+  else if(fresh.length) marketCopyFrom(id, esc, fresh[0]);
+  else a.push(marketCopyFrom(id, esc));
+  if(!myUnlockedCardIds.has(id)){ myUnlockedCardIds.add(id); saveUnlockedCardIds(); }
+  saveCardCopies();
+}
+function marketGrantBought(l, data){
+  const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length, h0 = loadPitchHeld().length;
+  unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
+  if(esc) return marketTakeCopy(l.card_id, esc, n0, h0);
+  const c = myCardCopies[l.card_id]; if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); }
+}
+const marketBackSeen = new Set();
+function marketCopiesBack(rows){
+  const ids = (rows || []).filter(l=> l && l.status === 'expired' && marketEscrowOf(l) && !marketBackSeen.has(l.id)).map(l=>{ marketBackSeen.add(l.id); return l.card_id; });
+  if(ids.length) try{ sync2ReadBeforeSpend(Array.from(new Set(ids))); }catch(e){}
 }
 async function marketClaimProceeds(){
   try{
@@ -48443,7 +48787,7 @@ function marketMineHTML(){
   if(Market.error || Market.mineError) return netErrorHTML(Market.error || TX('net.market-mine-failed'), 'marketMine', marketRetry);
   const mine = Market.mine||[];
   if(!mine.length) return '<p class="fr-empty">You haven’t listed anything yet.</p>';
-  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled'};
+  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled', expired: TX('ui.secrev3-expired')  };
   return mine.map(l=>{ const d = Registry.card(l.card_id) || {name:l.card_id, icon:'❔'};
     return `<div class="fr-row"><div class="fr-avatar">${cardIcoHTML(d)}</div><div class="fr-main"><div class="fr-name">${escapeHtml(d.name)}${l.foil?' ✨':''}</div><div class="fr-sub">${label[l.status]||l.status} · ${priceHTML(l.price, l.currency)}${l.status==='sold'?' · '+relTime(l.sold_at):''}</div></div>
       <div class="fr-actions">${l.status==='active'?`<button type="button" class="btn small" data-mk-cancel="${l.id}">Cancel</button>`:''}</div></div>`; }).join('');
@@ -48484,12 +48828,11 @@ function renderMarketInto(body){
       if(!(await bwAsk(TX('dialog.buy-for', {v1: d?d.name:'this card', price: l.price, v3: (CURRENCY_META[l.currency]||{}).label||''})))) return;
       t.disabled = true;
       try{
-        let { error } = await rpcV2('buy_listing', {p_id: l.id});
-        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ error } = await rpcV2('buy_listing', {p_id: l.id})); }
+        let { data, error } = await rpcV2('buy_listing', {p_id: l.id});
+        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
-        unlockCardForPlayer(l.card_id, 'market');
-        if(l.foil){ const c = myCardCopies[l.card_id]; if(c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
+        marketGrantBought(l, data);
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
       }catch(err){ t.disabled = false; showToast(marketErrText(err), 'error'); await marketLoad(); renderMarketInto(body); }
@@ -48500,7 +48843,8 @@ function renderMarketInto(body){
       try{
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
-        myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies();
+        const esc = marketEscrowOf(data);
+        if(esc) marketTakeCopy(data.card_id, esc, myCardCopies[data.card_id].length); else { myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies(); }
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }
@@ -48520,8 +48864,8 @@ function renderMarketInto(body){
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     try{
       const args = {p_card: id, p_foil: foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
-      let { error } = await rpcV2('create_listing', args);
-      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id);   await cloudPushCardLevels(); ({ error } = await rpcV2('create_listing', args)); }
+      let { error } = await marketCreateListing(args, uid);
+      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id);   await cloudPushCardLevels(); ({ error } = await marketCreateListing(args, uid)); }
       if(error) throw error;
       myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> uid ? !c || c.uid !== uid : i !== idx); saveCardCopies();
       showToast(TX('toast.listed-for', {v1: Registry.card(id).name, sellPrice: Market.sellPrice}), 'ok');
@@ -50425,9 +50769,10 @@ const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys
 function Gh(){ return root && root.BramblewoodGhosts || (typeof require === 'function' ? require('./bramblewood-ghosts.js') : null); }
 function Bud(){ return root && root.BramblewoodBudget || (typeof require === 'function' ? require('./bramblewood-budget.js') : null); }
 const KEY = 'bramblewood_expedition_v1';
-const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:40, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2, MOSS:3, PURSE:5,
+const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2, MOSS:3, PURSE:5,
   SHELLS:{fight:[10,20], rival:[10,20], elite:[25,35], boss:[40,60]}, PRICE:{card:[40,55,70,90], boon:70, relic:120, trim:50},
-  SCORE:{act:1000, stop:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30};
+  SCORE:{act:1000, stop:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
+  FOE:{fight:0.8, elite:[0.72, 0.75, 0.75], boss:[0.75, 0.7, 0.68], rival:0.75}};
 const ROW_STOPS = [['fight','fight','event'], ['elite','event','fight'], ['camp','peddler','event']];
 function makeMap(seed){ return [1, 2, 3].map(act=> ROW_STOPS.map((stops, i)=> shuffle(stops, rngFor(seed, act, i + 1, 'map')))); }
 const STARTERS = [
@@ -50461,10 +50806,10 @@ function foeFor(ctx, run, kind, row, lane){
   const opts = list(range).length ? list(range) : list([lo, hi]);
   return opts.length ? opts[Math.floor(rngFor(run.seed, run.act, row, lane, 'foe')() * opts.length)] : null;
 }
+const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
 function cardPool(ctx, act){
   const [lo, hi] = EX.ACT_MAPS[act - 1], out = new Set();
-  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ const d = ctx.defs[id];
-    if(d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader) out.add(id); });
+  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id])) out.add(id); });
   return [...out].sort();
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
@@ -50657,7 +51002,7 @@ function keepRun(x, y){
   return rank(x) !== rank(y) ? (rank(y) > rank(x) ? y : x) : at(x) !== at(y) ? (at(y) > at(x) ? y : x) : (y.counted && !x.counted ? y : x);
 }
 const api = {KEY, EX, ROW_STOPS, STARTERS, PERK_TOP, RELICS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
-  newRun, reachable, enter, fightDone, choose, abandon, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
+  offerable, newRun, reachable, enter, fightDone, choose, abandon, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;

@@ -63,7 +63,7 @@ function run(code, env){
     ok(day(new Date(2026, 0, 5)) === '2026-01-05' && day(new Date(2026, 11, 9)) === '2026-12-09' && day(new Date(2026, 9, 31)) === '2026-10-31', '#15: localDayKey is padded (YYYY-MM-DD): ' + day(new Date(2026, 0, 5))); }
   { const played = [], el = {classList: {contains: ()=> false}};
     const f = run(cut(top('vis5HzSprung')[0]), {SoundKit: {bite: ()=> played.push('bite'), burnAway: ()=> played.push('burnAway')}, boardCardEl: ()=> el, document: {querySelector: ()=> null},
-      vis5HzDisarm: ()=>{}, dnFloat: ()=>{}, vis5HzJolt: ()=>{}});
+      vis5HzDisarm: ()=>{}, dnFloat: ()=>{}, vis5HzJolt: ()=>{}, cd1TrapSnap: ()=>{} /* 2026-12-16 (TESTDEBT3): CD1 (12-14) added the trap's jaws snap after the cue */});
     f({uid: 1, kind: 'trap', dmg: 2}); f({uid: 1, kind: 'scorch', dmg: 2});
     ok(played.join() === 'bite,burnAway', '#11: a sprung trap plays bite, a scorch burnAway: ' + played.join()); }
   { const call = all.find(x=> x.type === 'CallExpression' && x.callee.type === 'MemberExpression' && x.callee.property.name === 'forEach' && x.callee.object.type === 'CallExpression' && (x.callee.object.arguments[0] || {}).value === '[data-joinguild]');

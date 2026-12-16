@@ -130,7 +130,7 @@ async def run(b, url, w):
     r = await pg.evaluate(E("""const p = loadConquestProgress(); mainConquestMaps().slice(0, 11).forEach(m=> m.nodes.forEach(n=>{ const id = conquestNodeId(m.id, n.key); if(!p.completed.includes(id)) p.completed.push(id); })); saveConquestProgress(p);
       codexSubTab = 'forge'; switchTab('codex'); await new Promise(r=> setTimeout(r, 1500));
       return {tabs: [...document.querySelectorAll('.forge-mode')].map(b=> b.textContent.trim()), locked: document.querySelectorAll('.forge-mode.res3-forge-locked').length};"""))
-    ok(len(r['tabs']) == 2 and r['locked'] == 1, f"G18. at Map 11: Upgrade and a locked Reinforce '?' {r['tabs']}")  # 2026-10-26 (RES4, RES3-3): Fuse moved to Map 14
+    ok(len(r['tabs']) == 3 and r['locked'] == 1, f"G18. at Map 11: Upgrade, Refine (Foil and Hex, ECON3) and a locked Reinforce '?' {r['tabs']}")  # 2026-10-26 (RES4, RES3-3): Fuse moved to Map 14
     await shot(pg, 'forge-map11', w, '.forge-modes', 30)
     await close(pg)
     pg = await page(b, url, w)

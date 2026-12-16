@@ -34,8 +34,8 @@ Benchmarks (sources at the end):
 |---|---|---|---|---|---|---|
 | B0 | Lab measures exist | tools/perf: LCP, INP and CLS per screen at 390, 4× CPU and Fast-4G throttle, median of 5 runs | measure in CI | partial (LAG tools) | 12-18 | PERFLAB1 |
 | B1 | First load | LCP p75 (lab B0; field PERFTEL1) | ≤ 2.5 s (CWV good) | TBM | lab 12-20, field +7 days | PERFLAB1, LOADCUT2 |
-| B2 | Taps feel instant | INP p75 on: play, pass, pitch, tab switch, open map, open deck | ≤ 200 ms (CWV); handlers ≤ 50 ms (RAIL) | TBM | 12-20 | PERFLAB1 |
-| B3 | Packs open fast | tap Open → first card visible | ≤ 200 ms to first feedback; ≤ 1.0 s to all cards | TBM | 12-20 | PERFLAB1 |
+| B2 | Taps feel instant | INP p75 on: play, pass, pitch, tab switch, open map, open deck | ≤ 200 ms (CWV); handlers ≤ 50 ms (RAIL) | phone lab p75 (12-16, PERF2 run 49757186823): start-fight 5.6 s / 3.0 s handler, open-world 5.6 s, open-map 3.6 s, select-node 3.7 s, quit 1.5 s, pass 2.1 s; not met | 12-20 | PERFLAB1, PERF2 |
+| B3 | Packs open fast | tap Open → first card visible | ≤ 200 ms to first feedback; ≤ 1.0 s to all cards | same-input pair, phone lab p75 (base run 49764023001 vs perf2 run 49764041936): first feedback 1.55 s -> 0.69 s, first card 3.2 s -> 1.8 s, all cards 8.5 s -> 5.0 s; not met (software paint) | 12-20 | PERFLAB1, PERF2 |
 | B4 | Fights run smooth | frame time during attacks and effects on a mid phone profile | p95 ≤ 16.7 ms (60 fps); script ≤ 10 ms a frame (RAIL); long tasks ≤ 50 ms | partly measured (LAG3) | 12-22 | PERF |
 | B5 | No layout jumps | CLS per screen | ≤ 0.1 (CWV) | TBM | 12-20 | PERFLAB1 |
 | B6 | Server calls are quick and never block | Supabase edge logs: p95 origin time per path; the UI never waits on a save | p95 ≤ 500 ms; 0 blocking waits | p95 about 1.1 s on most paths (12-16 08:00-12:40 SGT: card_overrides 1.26 s, profiles 1.11 s, player_progress 1.08 s, raid_bosses 1.70 s) | 12-22 | SAVEFAST1 |
@@ -74,10 +74,10 @@ Benchmarks (sources at the end):
 | ID | Objective | Measure | Target | Now | By | Package |
 |---|---|---|---|---|---|---|
 | F1 | Spare Dust has a use | tools/econ/sim.js, free player on day 30 | idle Dust ≤ 2.5k | 19.9k | 12-20 | FINISH11 |
-| F2 | Every currency has a sink | currency table | 100% | Laurels have none | 12-19 | LAUREL1 |
+| F2 | Every currency has a sink | currency table | 100% | Laurels: a 6-item shelf (40-150) built (ECON4) | 12-19 | LAUREL1 |
 | F3 | One name means one thing | glossary scan over texts | 0 clashes (Metal → Ore) | 1 | 12-19 | ORE1 |
 | F4 | A simple pack line-up | shop | Collector = normal; World 1 featured after Map 41 | in progress | 12-17 | PACKFAC1 |
-| F5 | Guests understand sign-in | guest shop names the sign-in reward | 100% of guest walls explained | ECON2B-5 | 12-19 | GUESTHOOK |
+| F5 | Guests understand sign-in | guest shop names the sign-in reward | 100% of guest walls explained | Guest Shop line names their Leaves (ECON4) | 12-19 | GUESTHOOK |
 
 ## G. UI / UX
 | ID | Objective | Measure | Target (benchmark) | Now | By | Package |
@@ -94,7 +94,7 @@ Benchmarks (sources at the end):
 |---|---|---|---|---|---|---|
 | H1 | The 📡 Live tab works for the owner | his first open | all cards show data within 10 s | published 12-16 | his first open | LIVEHUB1 |
 | H2 | Security highs closed | SECREV reports | 0 open highs; SECREV2-1 applied | 1 waiting (his apply) | his call | SECREV2 |
-| H3 | Security mediums closed | M2 market listing, M3 ranked claim, M4 currency writes | 0 open | 3 open | 12-23 | SECREV3 |
+| H3 | Security mediums closed | M2 market listing, M3 ranked claim, M4 currency writes | 0 open | 3 proposed, waiting for his apply (SECREV3-1: escrow, shard budget, dispute; client on the branch) | 12-23 | SECREV3 |
 | H4 | Releases are safe | canary per release | 100% PASS; 0 rollbacks | 4 of 4 today | ongoing | release |
 | H5 | Packages reviewed before merge | queue.json review field | 100% | 100% today | ongoing | all |
 

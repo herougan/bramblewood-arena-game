@@ -13,14 +13,17 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  �
 const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 // skills with no context pip of their own, and why the label is enough
 const PIP_ALLOW = {
-  speed: "a data form {kind:'swift'}: the loader turns it into Swift, whose 🥾 pip shows",
+  // 2026-12-16 (TESTDEBT3): speed left: the keys are read through the loader's retireDef now (below), which turns it into Swift (its 🥾 pip shows)
 };
 // ---- the Maps 0-40 skill keys (as /home/claude/rdtools's inventory: first map <= 40, every level)
 const G = require(path.join(ROOT, 'tools/lib_bramble.js')).G, P = JSON.parse(rd('canonical/map-pools.json')).maps, cards = JSON.parse(rd('canonical/cards.json'));
 function firstMap(id){ let b = null; for(const [m, e] of Object.entries(P)){ const k = G.mapNumberOf(m); if(k == null) continue;
   if(((e.cards || []).includes(id) || Object.values(e.submaps || {}).some(l=> l.includes(id))) && (b == null || k < b)) b = k; } return b; }
 const vals = {};
-for(const c of cards){ const f = firstMap(c.id); if(f == null || f > 40) continue;
+// 2026-12-16 (TESTDEBT3): the page loads each card through BramblewoodSkillParams.retireDef (a retired key becomes its successor: the Aye-aye's stored Relict is
+// Mountain Climber in play), so the keys are read the same way
+const SKP = require(path.join(ROOT, 'bramblewood-skillparams.js'));
+for(const c0 of cards){ const c = SKP.retireDef(c0), f = firstMap(c.id); if(f == null || f > 40) continue;
   const put = (k, v)=>{ if(k !== 'triggers' && !(k in vals)) vals[k] = v; };
   Object.entries(c.effects || {}).forEach(([k, v])=> put(k, v));
   Object.values(c.levelSkills || {}).forEach(o=> Object.entries(o || {}).forEach(([k, v])=> put(k, v)));
@@ -60,6 +63,15 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   ok(!miss.length, `every skill has a context pip or a PIP_ALLOW reason: missing ${JSON.stringify(miss)}`);
   const stale = Object.keys(PIP_ALLOW).filter(k=> !r.nopip.includes(k));
   ok(!stale.length, `PIP_ALLOW holds no skill that has a pip now: ${JSON.stringify(stale)}`);
+  // 2026-12-16 (TESTDEBT3): Natural Leader ('leader', SKNEW1) has its pip in the hand, the Codex and on any other board card, but not on the deck's own leader,
+  // which wears leaderMarkHTML's crown (boardIsLeader: matchState.leaderUid); a stand-in board with the leader L1 and a second Natural Leader N2
+  const crown = await pg.evaluate(()=>{ const d = {id: 'x-lead', name: 'X', attack: 2, health: 5, wait: 0, cost: 1, effects: {leader: true}};
+    const has = o=>{ const t = document.createElement('div'); t.innerHTML = abilityBadges(d, o); return !!t.querySelector('[data-sk="leader"]'); };
+    const was = matchState; let r;
+    try{ matchState = {over: false, leaderUid: 'L1', players: {1: {row: {left: [], center: [{uid: 'L1', defId: 'x-lead', hp: 5}], right: [{uid: 'N2', defId: 'x-lead', hp: 5}]}}, 2: {row: {left: [], center: [], right: []}}}};
+      r = {hand: has({hand: true}), codex: has({}), leader: has({compact: true, live: {uid: 'L1', wait: 0}}), other: has({compact: true, live: {uid: 'N2', wait: 0}}), mark: boardIsLeader(liveEngineCardByUid('L1'))}; }
+    catch(e){ r = {err: String(e)}; } finally{ matchState = was; } return r; });
+  ok(crown.hand && crown.codex && crown.other && crown.mark && !crown.leader, `Natural Leader: a pip in the hand / Codex / on another board card, none on the crowned deck leader (${JSON.stringify(crown)})`);
   // ---- state
   const st = await pg.evaluate(()=>{ const o = {}; const E = {isRaging: c=> c.hp / c.maxHp < .5, swarmBonusOf: ()=> 3};
     matchState = {engine: E, players: {}}; const card = (over)=> Object.assign({uid: 1, defId: 'x', hp: 10, maxHp: 10, wait: 0}, over);

@@ -6,21 +6,6 @@ function packTintVars(pack){
   const t = T[id] || (fp ? [fp.tint, '#2a2a3a', '#ffffff'] : T.bronze);
   return `--pk1:${t[0]}; --pk2:${t[1]}; --pk3:${t[2]};`;
 }
-function packCoverCandidates(pack){
-  const defs = getCardDefs();
-  let ids = [];
-  if(pack && Array.isArray(pack.coverPools)) ids = pack.coverPools.flatMap(n=> packCardPool(defs, n));
-  else ids = packCardPool(defs, (pack && pack.pool) || 1);
-  ids = [...new Set(ids)].filter(id=> defs[id] && defs[id].art);
-  if(pack && pack.coverId && defs[pack.coverId] && defs[pack.coverId].art) ids.unshift(pack.coverId);
-  ids.sort((a,b)=> (b === (pack && pack.coverId)) - (a === (pack && pack.coverId)) || RARITY_TIER_BANDS.indexOf(defs[b].rarity||'common') - RARITY_TIER_BANDS.indexOf(defs[a].rarity||'common') || a.localeCompare(b));
-  return [...new Set(ids)].slice(0, 8);
-}
-function packCoverArt(pack, k){
-  const ids = packCoverCandidates(pack); if(!ids.length) return '';
-  const defs = getCardDefs();
-  return defs[ids[(Math.abs(k|0)) % ids.length]].art;
-}
 function sparkChance(rarity){ return Math.min(1, 0.001 * Math.pow(2, SPARK_STEP[rarity||'common'] || 0)); }
 function packGlint(rarity, rnd){ rnd = rnd || Math.random; const t = Math.max(0, RARITY_TIER_BANDS.indexOf(rarity || 'common'));
   if(rnd() * 100 >= PACK_GLINT_P[Math.min(t, 7)]) return null;
@@ -95,6 +80,7 @@ function openPackAnimation(pack, opened, opts){
   let showPack = ()=>{
     phase = 'pack'; cur = 0;
     const o = opened[packIdx];
+    try{ o.results.slice(0, 12).forEach(r=>{ const a = defOf(r.id).art; if(a){ const im = new Image(); im.decoding = 'async'; im.src = a; } }); }catch(e){}
     const glow = o.glow, glowCol = glow ? rarityStops(glow.rarity)[0] : '';
     const behind = Math.max(0, opened.length - packIdx - 1) + Math.max(0, opts.moreAfter|0);
     const pile = behind ? `<div class="po2-pile" aria-hidden="true">${Array.from({length: Math.min(6, behind)}, (_, j)=> `<span class="po2-pile-pack" style="--j:${j + 1}"></span>`).join('')}</div>` : '';
@@ -127,8 +113,8 @@ function openPackAnimation(pack, opened, opts){
       strip.classList.add('is-gone'); pk.classList.add('is-open'); hint.textContent = '';
       fxHook('packTorn', pk, pack, o);
       sfx('swipeTone'); sfx('gold'); burst(pk, o.jackpot ? ['👑','🌟','✨','💎'] : [pack.icon, '✨', '🐾'], o.jackpot ? 40 : 16); if(o.jackpot) sfx('rareRise', true);
-      later(()=> pk.classList.add('is-rising'), 450);
-      later(()=> showReveal(), 1100);
+      later(()=> pk.classList.add('is-rising'), 150);
+      later(()=> showReveal(), 650);
     };
     strip.addEventListener('pointerdown', e=>{ strip.classList.add('is-pointer');   startX = e.clientX; try{ strip.setPointerCapture(e.pointerId); }catch(_){} pk.classList.add('is-gripped'); });
     strip.addEventListener('pointermove', e=>{
@@ -179,7 +165,7 @@ function openPackAnimation(pack, opened, opts){
       if(stage) stage.classList.remove('is-rays', 'is-rays-big');
       if(tally) tally.textContent = `${cur + 1} of ${cards.length}`;
       { const pc = overlay.querySelector('#poPileCount'); if(pc){ const n = pileLeft(deckO, cur); pc.textContent = `${n} card${n===1?'':'s'}`; } }
-      c.focus({preventScroll:true});
+      requestAnimationFrame(()=>{ if(c.isConnected && cards[cur] === c) c.focus({preventScroll:true}); });
       if(!c._dcCtl) c._dcCtl = mountDetailCard(c, {tap:'none', keys:false, settle:'front', spin: ()=> c.classList.contains('is-revealed') && !c.classList.contains('is-collected'), tilt: ()=> !c.classList.contains('is-collected')});
       autoNext(()=> reveal(c), deckO.isPile ? 1100 : 2600);
       fxHook('packCardUp', c, deckO.results[+c.dataset.i], defOf(deckO.results[+c.dataset.i].id));
@@ -242,7 +228,7 @@ function openPackAnimation(pack, opened, opts){
       c.classList.add('is-collected'); c.tabIndex = -1;
       cur++;
       { const pc = overlay.querySelector('#poPileCount'); if(pc){ const n = pileLeft(deckO, cur); pc.textContent = `${n} card${n===1?'':'s'}`; } }
-      if(cur >= cards.length){ later(()=> (deckO.isPile ? showAll() : showSummary()), 380); return; }
+      if(cur >= cards.length){ later(()=> (deckO.isPile ? showAll() : showSummary()), 260); return; }
       hint.textContent = '';
       enter();
     };
@@ -262,7 +248,7 @@ function openPackAnimation(pack, opened, opts){
     enter();
   };
   const footBits = o=>{
-    const bits = []; if(pack.metal) bits.push(`🔩 +${pack.metal} Metal`); if(pack.kroon && !KROONI_RETIRED) bits.push(`👑 +${pack.kroon} Krooni`);
+    const bits = []; if(pack.metal) bits.push(TX('ui.ore1-plus', {n: pack.metal})); if(pack.kroon && !KROONI_RETIRED) bits.push(`👑 +${pack.kroon} Krooni`);
     if(o.leveledId && defs[o.leveledId]) bits.push(`<span class="ui9-lvl-up" title="${escapeAttr(defs[o.leveledId].name + ' → ' + TX('ui.rw5-lv', {n: getCardLevel(o.leveledId)}))}">⭐ <span class="ui9-lvl-face" data-lvl-defid="${escapeAttr(o.leveledId)}">${cardTileHTML(defs[o.leveledId], {inPlay:true, size:'compact'})}</span> <b>+1 Level</b></span>`);
     if(o.bonus) bits.push(`🎁 ${_t('Bonus card: nothing Uncommon or better, so you get one more')}`);
     return bits;
@@ -322,7 +308,7 @@ function openPackAnimation(pack, opened, opts){
     const did = k=> tally.get(k).id;
     const ids = [...tally.keys()].sort((a,b)=> (tally.get(b).isNew - tally.get(a).isNew) || (tierOf(did(b)) - tierOf(did(a))) || (defOf(did(a)).name||'').localeCompare(defOf(did(b)).name||'') || (a < b ? -1 : 1));
     const nNew = new Set(ids.filter(k=> tally.get(k).isNew).map(did)).size;
-    const bits = [`${rest.length} packs`]; if(metal) bits.push(`🔩 +${metal} Metal`); if(kroon && !KROONI_RETIRED) bits.push(`👑 +${kroon} Krooni`);   if(levels.length) bits.push(packLevelUpsHTML(levels, defs));
+    const bits = [`${rest.length} packs`]; if(metal) bits.push(TX('ui.ore1-plus', {n: metal})); if(kroon && !KROONI_RETIRED) bits.push(`👑 +${kroon} Krooni`);   if(levels.length) bits.push(packLevelUpsHTML(levels, defs));
     packIdx = opened.length - 1;
     overlay.innerHTML = topBar() + `<div class="po2-stage po2-summary po2-all">
       <div class="po2-sum-grid is-dense">${ids.map(k=>{ const t = tally.get(k), id = t.id; return `<div class="po-card is-flipped po2-sum-card ${t.isNew?'is-new':''}${t.n > 1 ? ' res3-pile' : ''  }" style="--c:${Math.min(3, t.n - 1)}" data-poview="${id}" ${poPullAttrs(t.r)} tabindex="0" role="button" aria-label="View ${escapeAttr(defOf(id).name||id)} large">${poTile(defOf(id), {editable:false, size:'full', extraClass: [tierOf(id) >= 4 ? holoClass(defOf(id)) : '', pullClass(t.r, defOf(id))].filter(Boolean).join(' ')})}${ui23CardTagsHTML(t.seenNew, t.isNew, 'po2-new-tag')}${t.n > 1 ? `<span class="po2-x">×${t.n}</span>` : ''}${poEditBtn(id)}</div>`; }).join('')}</div>

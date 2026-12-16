@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-22",
+ "generated": "2026-12-16",
  "speakers": [
   {
    "key": "shieldback",
@@ -44,7 +44,7 @@
   {
    "key": "peddler",
    "name": "Old Cinder, the Ember Peddler",
-   "portrait": "card art: Quarry Mole"
+   "portrait": "card art: European Mole"
   },
   {
    "key": "mole",
@@ -193,7 +193,7 @@
   {
    "id": "cur_m10_nest",
    "where": [
-    "Map curiosity: An empty eyrie (Map 11 Eyrie Heights)"
+    "Map curiosity: An empty eyrie (Map 46 Eyrie Heights)"
    ],
    "lines": [
     {
@@ -207,7 +207,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: An empty eyrie (Map 11 Eyrie Heights)"
+     "where": "Map curiosity: An empty eyrie (Map 46 Eyrie Heights)"
     },
     {
      "id": "cur_m10_nest",
@@ -227,7 +227,7 @@
   {
    "id": "cur_m11_banner",
    "where": [
-    "Map curiosity: A torn banner (Map 20 The Sundered Peak)"
+    "Map curiosity: A torn banner (Map 40 The Sundered Peak)"
    ],
    "lines": [
     {
@@ -241,7 +241,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A torn banner (Map 20 The Sundered Peak)"
+     "where": "Map curiosity: A torn banner (Map 40 The Sundered Peak)"
     },
     {
      "id": "cur_m11_banner",
@@ -283,8 +283,8 @@
      "who": "traveller",
      "name": "The Wandering Traveller",
      "portrait": "card art: Wandering Traveller",
-     "text": "Clovermead is the next one along. Want to see where it sits?",
-     "replies": "Show me the road. [map:mq] | One map at a time.",
+     "text": "Thistlewood is the next one along. Want to see where it sits?",
+     "replies": "Show me the road. [map:mf] | One map at a time.",
      "act": "",
      "label": "",
      "edited": false,
@@ -332,9 +332,150 @@
    ]
   },
   {
+   "id": "cur_m22_kettle",
+   "where": [
+    "Map curiosity: A kettle on a steam vent (Map 45 Rimefire Springs)"
+   ],
+   "lines": [
+    {
+     "id": "cur_m22_kettle",
+     "n": 1,
+     "who": "peddler",
+     "name": "Old Cinder, the Ember Peddler",
+     "portrait": "card art: European Mole",
+     "text": "Somebody's kettle, set over a crack in the ice. It boils without a fire.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A kettle on a steam vent (Map 45 Rimefire Springs)"
+    },
+    {
+     "id": "cur_m22_kettle",
+     "n": 2,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "The goats up here make tea whenever the vent breathes. Twice a minute.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_m22_kettle",
+     "n": 3,
+     "who": "peddler",
+     "name": "Old Cinder, the Ember Peddler",
+     "portrait": "card art: European Mole",
+     "text": "The mountain's been cooking longer than any of us. Mind you don't end up in the pot.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "cur_m23_payroll",
+   "where": [
+    "Map curiosity: A muddy pay-roll (Map 41 The Goldfeather Siege)"
+   ],
+   "lines": [
+    {
+     "id": "cur_m23_payroll",
+     "n": 1,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "A pay-roll, dropped in the mud. Every sellsword in the camp, and what they're owed.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A muddy pay-roll (Map 41 The Goldfeather Siege)"
+    },
+    {
+     "id": "cur_m23_payroll",
+     "n": 2,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "Look at the bottom line. Nobody's been paid since spring.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_m23_payroll",
+     "n": 3,
+     "who": "shieldback",
+     "name": "High Marshal Shieldback",
+     "portrait": "card art: Otter Shieldback",
+     "text": "An army that isn't paid starts thinking. Good. Let it think.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "cur_m24_coin",
+   "where": [
+    "Map curiosity: A bitten gold coin (Map 42 Goldfeather Keep)"
+   ],
+   "lines": [
+    {
+     "id": "cur_m24_coin",
+     "n": 1,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "A coin from the Counting House, fallen in a crack. Someone bit it to test it.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A bitten gold coin (Map 42 Goldfeather Keep)"
+    },
+    {
+     "id": "cur_m24_coin",
+     "n": 2,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "And then left it there?",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_m24_coin",
+     "n": 3,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "The bite says it's lead under the gold. Even the Magnate's coins wear armour.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
    "id": "cur_m2_lantern",
    "where": [
-    "Map curiosity: A lit lantern (Map 4 Sunken Hollow)"
+    "Map curiosity: A lit lantern (Map 14 The Sea Grotto)"
    ],
    "lines": [
     {
@@ -348,7 +489,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A lit lantern (Map 4 Sunken Hollow)"
+     "where": "Map curiosity: A lit lantern (Map 14 The Sea Grotto)"
     },
     {
      "id": "cur_m2_lantern",
@@ -407,7 +548,7 @@
   {
    "id": "cur_m3_ashcairn",
    "where": [
-    "Map curiosity: A black cairn (Map 19 Ashen Spurn)"
+    "Map curiosity: A black cairn (Map 39 Ashen Slopes)"
    ],
    "lines": [
     {
@@ -421,7 +562,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A black cairn (Map 19 Ashen Spurn)"
+     "where": "Map curiosity: A black cairn (Map 39 Ashen Slopes)"
     },
     {
      "id": "cur_m3_ashcairn",
@@ -441,7 +582,7 @@
   {
    "id": "cur_m3_peddler",
    "where": [
-    "Map curiosity: Old Cinder's stall (Map 19 Ashen Spurn)"
+    "Map curiosity: Old Cinder's stall (Map 39 Ashen Slopes)"
    ],
    "lines": [
     {
@@ -449,20 +590,20 @@
      "n": 1,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "Warm cinders, cold cards, everything in between. The Shop has my good stock.",
      "replies": "Take me to the Shop. [tab:shop] | Just browsing the mountain.",
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: Old Cinder's stall (Map 19 Ashen Spurn)"
+     "where": "Map curiosity: Old Cinder's stall (Map 39 Ashen Slopes)"
     },
     {
      "id": "cur_m3_peddler",
      "n": 2,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "Browse away. The mountain charges nothing. Yet.",
      "replies": "",
      "act": "",
@@ -475,7 +616,7 @@
      "n": 3,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "Mind the step. It's hot.",
      "replies": "",
      "act": "",
@@ -488,7 +629,7 @@
      "n": 4,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "Come back when the ash settles.",
      "replies": "",
      "act": "",
@@ -501,7 +642,7 @@
   {
    "id": "cur_m4_echo",
    "where": [
-    "Map curiosity: An echoing hollow (Map 8 Caves & Alcoves)"
+    "Map curiosity: An echoing hollow (Map 9 Caves & Alcoves)"
    ],
    "lines": [
     {
@@ -515,7 +656,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: An echoing hollow (Map 8 Caves & Alcoves)"
+     "where": "Map curiosity: An echoing hollow (Map 9 Caves & Alcoves)"
     },
     {
      "id": "cur_m4_echo",
@@ -548,7 +689,7 @@
   {
    "id": "cur_m4_glowpool",
    "where": [
-    "Map curiosity: A glowworm pool (Map 8 Caves & Alcoves)"
+    "Map curiosity: A glowworm pool (Map 9 Caves & Alcoves)"
    ],
    "lines": [
     {
@@ -562,7 +703,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A glowworm pool (Map 8 Caves & Alcoves)"
+     "where": "Map curiosity: A glowworm pool (Map 9 Caves & Alcoves)"
     },
     {
      "id": "cur_m4_glowpool",
@@ -582,7 +723,7 @@
   {
    "id": "cur_m5_baobab",
    "where": [
-    "Map curiosity: The old baobab (Map 14 Savanna Reaches)"
+    "Map curiosity: The old baobab (Map 17 Savanna Reaches)"
    ],
    "lines": [
     {
@@ -596,7 +737,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: The old baobab (Map 14 Savanna Reaches)"
+     "where": "Map curiosity: The old baobab (Map 17 Savanna Reaches)"
     },
     {
      "id": "cur_m5_baobab",
@@ -616,7 +757,7 @@
   {
    "id": "cur_m5_drum",
    "where": [
-    "Map curiosity: A drum by the waterhole (Map 14 Savanna Reaches)"
+    "Map curiosity: A drum by the waterhole (Map 17 Savanna Reaches)"
    ],
    "lines": [
     {
@@ -630,7 +771,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A drum by the waterhole (Map 14 Savanna Reaches)"
+     "where": "Map curiosity: A drum by the waterhole (Map 17 Savanna Reaches)"
     },
     {
      "id": "cur_m5_drum",
@@ -676,7 +817,7 @@
   {
    "id": "cur_m6_icefish",
    "where": [
-    "Map curiosity: An ice-fishing hole (Map 17 Wolfsbane Tundra)"
+    "Map curiosity: An ice-fishing hole (Map 43 Wolfsbane Tundra)"
    ],
    "lines": [
     {
@@ -690,7 +831,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: An ice-fishing hole (Map 17 Wolfsbane Tundra)"
+     "where": "Map curiosity: An ice-fishing hole (Map 43 Wolfsbane Tundra)"
     },
     {
      "id": "cur_m6_icefish",
@@ -708,9 +849,56 @@
    ]
   },
   {
+   "id": "cur_m6_wolfsbane",
+   "where": [
+    "Map curiosity: A patch of wolfsbane (Map 43 Wolfsbane Tundra)"
+   ],
+   "lines": [
+    {
+     "id": "cur_m6_wolfsbane",
+     "n": 1,
+     "who": "whisper",
+     "name": "Whisper-of-Ash",
+     "portrait": "card art: Voidfeather Scout",
+     "text": "Wolfsbane, flowering through the frost. The only blue for a hundred miles.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A patch of wolfsbane (Map 43 Wolfsbane Tundra)"
+    },
+    {
+     "id": "cur_m6_wolfsbane",
+     "n": 2,
+     "who": "shieldback",
+     "name": "High Marshal Shieldback",
+     "portrait": "card art: Otter Shieldback",
+     "text": "The packs walk around it. Every one of them, and wide.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_m6_wolfsbane",
+     "n": 3,
+     "who": "whisper",
+     "name": "Whisper-of-Ash",
+     "portrait": "card art: Voidfeather Scout",
+     "text": "Then so do we. Some lessons the wolves already paid for.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
    "id": "cur_m7_shell",
    "where": [
-    "Map curiosity: A spiral shell (Map 10 Coral Current)"
+    "Map curiosity: A spiral shell (Map 15 Coral Current)"
    ],
    "lines": [
     {
@@ -724,7 +912,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A spiral shell (Map 10 Coral Current)"
+     "where": "Map curiosity: A spiral shell (Map 15 Coral Current)"
     },
     {
      "id": "cur_m7_shell",
@@ -732,7 +920,7 @@
      "who": "traveller",
      "name": "The Wandering Traveller",
      "portrait": "card art: Wandering Traveller",
-     "text": "Flood… ebb… flood. The tide decides who hits harder. Watch the pill on the field.",
+     "text": "Flood… ebb… flood. The tide decides who hits harder. Watch the Tide marker on the field.",
      "replies": "",
      "act": "",
      "label": "go",
@@ -770,7 +958,7 @@
   {
    "id": "cur_m7_wreck",
    "where": [
-    "Map curiosity: A coral wreck (Map 10 Coral Current)"
+    "Map curiosity: A coral wreck (Map 15 Coral Current)"
    ],
    "lines": [
     {
@@ -784,7 +972,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A coral wreck (Map 10 Coral Current)"
+     "where": "Map curiosity: A coral wreck (Map 15 Coral Current)"
     },
     {
      "id": "cur_m7_wreck",
@@ -802,9 +990,56 @@
    ]
   },
   {
+   "id": "cur_m8_bones",
+   "where": [
+    "Map curiosity: A tidy pile of bones (Map 7 Sable Swampmire)"
+   ],
+   "lines": [
+    {
+     "id": "cur_m8_bones",
+     "n": 1,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "Bones, stacked by size. Somebody here is tidy about supper.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A tidy pile of bones (Map 7 Sable Swampmire)"
+    },
+    {
+     "id": "cur_m8_bones",
+     "n": 2,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "The Gnawed. Rats who stopped asking what's on the plate. They'd trade with you, if you looked less like a meal.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_m8_bones",
+     "n": 3,
+     "who": "shieldback",
+     "name": "High Marshal Shieldback",
+     "portrait": "card art: Otter Shieldback",
+     "text": "Noted. Nobody wanders off alone in this bog.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
    "id": "cur_m8_wisp",
    "where": [
-    "Map curiosity: A light over the bog (Map 6 Sable Swampmire)"
+    "Map curiosity: A light over the bog (Map 7 Sable Swampmire)"
    ],
    "lines": [
     {
@@ -818,7 +1053,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A light over the bog (Map 6 Sable Swampmire)"
+     "where": "Map curiosity: A light over the bog (Map 7 Sable Swampmire)"
     },
     {
      "id": "cur_m8_wisp",
@@ -838,7 +1073,7 @@
   {
    "id": "cur_m9_anvil",
    "where": [
-    "Map curiosity: The old anvil (Map 19 Basalt Foundry)"
+    "Map curiosity: The old anvil (Map 54 The Basalt Steps)"
    ],
    "lines": [
     {
@@ -846,20 +1081,20 @@
      "n": 1,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "The old anvil. Smiths say a card hammered here keeps its edge forever.",
      "replies": "Show me the Forge. [forge] | Later.",
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: The old anvil (Map 19 Basalt Foundry)"
+     "where": "Map curiosity: The old anvil (Map 54 The Basalt Steps)"
     },
     {
      "id": "cur_m9_anvil",
      "n": 2,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "Bring dust. Bring copies. Bring patience.",
      "replies": "",
      "act": "",
@@ -872,7 +1107,7 @@
      "n": 3,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "The fire will wait. Fires are good at that.",
      "replies": "",
      "act": "",
@@ -898,7 +1133,7 @@
   {
    "id": "cur_mb_bottle",
    "where": [
-    "Map curiosity: A bottle on the tideline (Map 2 Pebble Beach)"
+    "Map curiosity: A bottle on the tideline (Map 3 Pebble Beach)"
    ],
    "lines": [
     {
@@ -912,7 +1147,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A bottle on the tideline (Map 2 Pebble Beach)"
+     "where": "Map curiosity: A bottle on the tideline (Map 3 Pebble Beach)"
     },
     {
      "id": "cur_mb_bottle",
@@ -958,7 +1193,7 @@
   {
    "id": "cur_mb_crab",
    "where": [
-    "Map curiosity: A very serious crab (Map 2 Pebble Beach)"
+    "Map curiosity: A very serious crab (Map 3 Pebble Beach)"
    ],
    "lines": [
     {
@@ -972,7 +1207,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map curiosity: A very serious crab (Map 2 Pebble Beach)"
+     "where": "Map curiosity: A very serious crab (Map 3 Pebble Beach)"
     },
     {
      "id": "cur_mb_crab",
@@ -981,6 +1216,66 @@
      "name": "High Marshal Shieldback",
      "portrait": "card art: Otter Shieldback",
      "text": "At high tide it guards it from underwater. Dedication.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "cur_md_glassrose",
+   "where": [
+    "Map curiosity: A rose of glass (Map 19 The Singing Dunes)"
+   ],
+   "lines": [
+    {
+     "id": "cur_md_glassrose",
+     "n": 1,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "Lightning struck the dune here and left a rose of glass behind.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A rose of glass (Map 19 The Singing Dunes)"
+    },
+    {
+     "id": "cur_md_glassrose",
+     "n": 2,
+     "who": "fennec-fox",
+     "name": "Fennec Fox",
+     "portrait": "card art: Fennec Fox",
+     "text": "Don't touch it. It's still warm. It's always still warm.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_md_glassrose",
+     "n": 3,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "How long ago was the lightning?",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_md_glassrose",
+     "n": 4,
+     "who": "fennec-fox",
+     "name": "Fennec Fox",
+     "portrait": "card art: Fennec Fox",
+     "text": "Before my grandmother. The sand keeps a grudge.",
      "replies": "",
      "act": "",
      "label": "",
@@ -1088,6 +1383,194 @@
      "name": "Matriarch Aurelia",
      "portrait": "card art: Sunthroat Courier",
      "text": "Or somebody's idea of a warning. The thistles here keep what they catch.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "cur_mh_thread",
+   "where": [
+    "Map curiosity: A thread tied to a thorn (Map 10 Briar Garden)"
+   ],
+   "lines": [
+    {
+     "id": "cur_mh_thread",
+     "n": 1,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "A thread, tied to a thorn, running off into the hedge.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A thread tied to a thorn (Map 10 Briar Garden)"
+    },
+    {
+     "id": "cur_mh_thread",
+     "n": 2,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "Someone found the way out and marked it for the rest of us.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_mh_thread",
+     "n": 3,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "Or someone marked the way in. In a maze it's the same thread.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "cur_mk_kelpknot",
+   "where": [
+    "Map curiosity: A knotted kelp rope (Map 13 Mangrove Shallows)"
+   ],
+   "lines": [
+    {
+     "id": "cur_mk_kelpknot",
+     "n": 1,
+     "who": "whisper",
+     "name": "Whisper-of-Ash",
+     "portrait": "card art: Voidfeather Scout",
+     "text": "Kelp, knotted around a root. Three knots, then one.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A knotted kelp rope (Map 13 Mangrove Shallows)"
+    },
+    {
+     "id": "cur_mk_kelpknot",
+     "n": 2,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "Tidefolk writing. It means: the dry ones came through here, so count your fish.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_mk_kelpknot",
+     "n": 3,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "'The dry ones.' That's us, isn't it?",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "cur_ml_cartwheel",
+   "where": [
+    "Map curiosity: A cart wheel in the grass (Map 16 The Long Grass)"
+   ],
+   "lines": [
+    {
+     "id": "cur_ml_cartwheel",
+     "n": 1,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "One of ours. A road-folk cart lost a wheel here and kept going on three.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A cart wheel in the grass (Map 16 The Long Grass)"
+    },
+    {
+     "id": "cur_ml_cartwheel",
+     "n": 2,
+     "who": "shieldback",
+     "name": "High Marshal Shieldback",
+     "portrait": "card art: Otter Shieldback",
+     "text": "On three wheels? Through militia country?",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_ml_cartwheel",
+     "n": 3,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "Road-folk always keep going. The wheel is the only thing we ever leave behind.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "cur_mt_antler",
+   "where": [
+    "Map curiosity: A shed antler (Map 21 The Pinewood Taiga)"
+   ],
+   "lines": [
+    {
+     "id": "cur_mt_antler",
+     "n": 1,
+     "who": "aurelia",
+     "name": "Matriarch Aurelia",
+     "portrait": "card art: Sunthroat Courier",
+     "text": "An elk's antler, shed in the snow. The great stags drop them every winter.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map curiosity: A shed antler (Map 21 The Pinewood Taiga)"
+    },
+    {
+     "id": "cur_mt_antler",
+     "n": 2,
+     "who": "vesper",
+     "name": "Warlord Vesper",
+     "portrait": "card art: Crimson Wing Duelist Cadet",
+     "text": "Our tribes carve them into horns. One note, and every stag in the wood looks up.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "cur_mt_antler",
+     "n": 3,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "And every wolf, I'd guess.",
      "replies": "",
      "act": "",
      "label": "",
@@ -1428,8 +1911,8 @@
   {
    "id": "forge_cobble_dust",
    "where": [
-    "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:46374",
-    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46479"
+    "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:63204",
+    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63310"
    ],
    "lines": [
     {
@@ -1443,14 +1926,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:46374 ; The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46479"
+     "where": "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:63204 ; The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63310"
     }
    ]
   },
   {
    "id": "forge_cobble_gate",
    "where": [
-    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46476"
+    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63307"
    ],
    "lines": [
     {
@@ -1464,15 +1947,15 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46476"
+     "where": "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63307"
     }
    ]
   },
   {
    "id": "forge_cobble_gold",
    "where": [
-    "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:46374",
-    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46480"
+    "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:63204",
+    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63311"
    ],
    "lines": [
     {
@@ -1486,14 +1969,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:46374 ; The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46480"
+     "where": "The Forge: Cobble the golem, when an upgrade is refused from forgePromote()  · arena_app.js:63204 ; The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63311"
     }
    ]
   },
   {
    "id": "forge_cobble_intro",
    "where": [
-    "renderForge()  · arena_app.js:45335"
+    "renderForge()  · arena_app.js:61998"
    ],
    "lines": [
     {
@@ -1507,7 +1990,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "renderForge()  · arena_app.js:45335"
+     "where": "renderForge()  · arena_app.js:61998"
     },
     {
      "id": "forge_cobble_intro",
@@ -1527,7 +2010,7 @@
   {
    "id": "forge_cobble_limit",
    "where": [
-    "The Forge: Cobble the golem, when an upgrade is refused from forgeLimitBreak()  · arena_app.js:46023"
+    "The Forge: Cobble the golem, when an upgrade is refused from forgeLimitBreak()  · arena_app.js:62843"
    ],
    "lines": [
     {
@@ -1541,14 +2024,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "The Forge: Cobble the golem, when an upgrade is refused from forgeLimitBreak()  · arena_app.js:46023"
+     "where": "The Forge: Cobble the golem, when an upgrade is refused from forgeLimitBreak()  · arena_app.js:62843"
     }
    ]
   },
   {
    "id": "forge_cobble_mats",
    "where": [
-    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46481"
+    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63312"
    ],
    "lines": [
     {
@@ -1562,14 +2045,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46481"
+     "where": "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63312"
     }
    ]
   },
   {
    "id": "forge_cobble_tier",
    "where": [
-    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46477"
+    "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63308"
    ],
    "lines": [
     {
@@ -1583,14 +2066,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:46477"
+     "where": "The Forge: Cobble the golem, when an upgrade is refused from cobbleWhyNot()  · arena_app.js:63308"
     }
    ]
   },
   {
    "id": "lesson_leader_rule",
    "where": [
-    "First time you open the 👑 leader picker  · arena_app.js:12921"
+    "First time you open the 👑 leader picker  · arena_app.js:17198"
    ],
    "lines": [
     {
@@ -1604,7 +2087,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "First time you open the 👑 leader picker  · arena_app.js:12921"
+     "where": "First time you open the 👑 leader picker  · arena_app.js:17198"
     },
     {
      "id": "lesson_leader_rule",
@@ -1624,7 +2107,7 @@
   {
    "id": "lesson_leaders",
    "where": [
-    "After a fight, the first time you get a card that can lead (Heroic+); the example uses a Heroic card  · arena_app.js:12965"
+    "After a fight, the first time you get a card that can lead (Heroic+); the example uses a Heroic card  · arena_app.js:17250"
    ],
    "lines": [
     {
@@ -1638,7 +2121,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "After a fight, the first time you get a card that can lead (Heroic+); the example uses a Heroic card  · arena_app.js:12965"
+     "where": "After a fight, the first time you get a card that can lead (Heroic+); the example uses a Heroic card  · arena_app.js:17250"
     },
     {
      "id": "lesson_leaders",
@@ -1646,7 +2129,7 @@
      "who": "traveller",
      "name": "The Wandering Traveller",
      "portrait": "card art: Wandering Traveller",
-     "text": "Fire Drake Hatchling is Heroic: this one can be your leader!",
+     "text": "The Thistle Baron is Heroic: this one can be your leader!",
      "replies": "",
      "act": "",
      "label": "",
@@ -1656,9 +2139,9 @@
     {
      "id": "lesson_leaders",
      "n": 3,
-     "who": "fire-drake-hatchling",
-     "name": "Fire Drake Hatchling",
-     "portrait": "card art: Fire Drake Hatchling",
+     "who": "thistle-baron",
+     "name": "The Thistle Baron",
+     "portrait": "card art: The Thistle Baron",
      "text": "Put me in the 👑 slot and I'll join you once a fight.",
      "replies": "",
      "act": "",
@@ -1697,7 +2180,7 @@
   {
    "id": "outskirts_reveal",
    "where": [
-    "The first time the Conquest map opens  · arena_app.js:17005"
+    "The first time the Conquest map opens  · arena_app.js:22079"
    ],
    "lines": [
     {
@@ -1711,7 +2194,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "The first time the Conquest map opens  · arena_app.js:17005"
+     "where": "The first time the Conquest map opens  · arena_app.js:22079"
     },
     {
      "id": "outskirts_reveal",
@@ -1796,7 +2279,7 @@
   {
    "id": "pitch_lesson_h",
    "where": [
-    "In a fight, the first time a card needs Lumber  · arena_app.js:39010"
+    "In a fight, the first time a card needs Lumber  · arena_app.js:51894"
    ],
    "lines": [
     {
@@ -1810,14 +2293,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "In a fight, the first time a card needs Lumber  · arena_app.js:39010"
+     "where": "In a fight, the first time a card needs Lumber  · arena_app.js:51894"
     }
    ]
   },
   {
    "id": "pitch_lesson_o",
    "where": [
-    "In a fight, the first time a card needs Lumber  · arena_app.js:39010"
+    "In a fight, the first time a card needs Lumber  · arena_app.js:51894"
    ],
    "lines": [
     {
@@ -1831,14 +2314,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "In a fight, the first time a card needs Lumber  · arena_app.js:39010"
+     "where": "In a fight, the first time a card needs Lumber  · arena_app.js:51894"
     }
    ]
   },
   {
    "id": "pitch_spent_h",
    "where": [
-    "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:35586"
+    "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:47571"
    ],
    "lines": [
     {
@@ -1852,14 +2335,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:35586"
+     "where": "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:47571"
     }
    ]
   },
   {
    "id": "pitch_spent_o",
    "where": [
-    "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:35586"
+    "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:47571"
    ],
    "lines": [
     {
@@ -1873,14 +2356,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:35586"
+     "where": "In a fight, trying to send a 2nd card to the Graveyard in one turn  · arena_app.js:47571"
     }
    ]
   },
   {
    "id": "scale_trail_finale",
    "where": [
-    "scaleTrailFinaleSoon()  · arena_app.js:45542"
+    "scaleTrailFinaleSoon()  · arena_app.js:62213"
    ],
    "lines": [
     {
@@ -1894,7 +2377,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "scaleTrailFinaleSoon()  · arena_app.js:45542"
+     "where": "scaleTrailFinaleSoon()  · arena_app.js:62213"
     },
     {
      "id": "scale_trail_finale",
@@ -2000,7 +2483,7 @@
   {
    "id": "tut_boomerang",
    "where": [
-    "Tutorial fights: remarks from your side  · arena_app.js:39035"
+    "Tutorial fights: remarks from your side  · arena_app.js:51952"
    ],
    "lines": [
     {
@@ -2014,14 +2497,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Tutorial fights: remarks from your side  · arena_app.js:39035"
+     "where": "Tutorial fights: remarks from your side  · arena_app.js:51952"
     }
    ]
   },
   {
    "id": "tut_fly",
    "where": [
-    "Tutorial fights: remarks from your side  · arena_app.js:39034"
+    "Tutorial fights: remarks from your side  · arena_app.js:51951"
    ],
    "lines": [
     {
@@ -2035,14 +2518,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Tutorial fights: remarks from your side  · arena_app.js:39034"
+     "where": "Tutorial fights: remarks from your side  · arena_app.js:51951"
     }
    ]
   },
   {
    "id": "tut_traveller_cheer",
    "where": [
-    "Tutorial fights: remarks from your side  · arena_app.js:39030"
+    "Tutorial fights: remarks from your side  · arena_app.js:51947"
    ],
    "lines": [
     {
@@ -2056,14 +2539,14 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Tutorial fights: remarks from your side  · arena_app.js:39030"
+     "where": "Tutorial fights: remarks from your side  · arena_app.js:51947"
     }
    ]
   },
   {
    "id": "unlock_arena",
    "where": [
-    "Map feature: The Arena (Map 11 Eyrie Heights)"
+    "Map feature: The Arena (Map 11 Windfall Orchard)"
    ],
    "lines": [
     {
@@ -2077,7 +2560,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: The Arena (Map 11 Eyrie Heights)"
+     "where": "Map feature: The Arena (Map 11 Windfall Orchard)"
     },
     {
      "id": "unlock_arena",
@@ -2111,7 +2594,7 @@
      "who": "vesper",
      "name": "Warlord Vesper",
      "portrait": "card art: Crimson Wing Duelist Cadet",
-     "text": "Ten tickets a day. Spend them well.",
+     "text": "Ten tickets at most, and one more each hour. Spend them well.",
      "replies": "",
      "act": "",
      "label": "go",
@@ -2123,7 +2606,7 @@
   {
    "id": "unlock_autobattler",
    "where": [
-    "Map feature: Whisper’s Game (Map 5 Gatorback Swamp)"
+    "Map feature: Whisper’s Game (Map 5 Gannet Cliffs)"
    ],
    "lines": [
     {
@@ -2137,7 +2620,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Whisper’s Game (Map 5 Gatorback Swamp)"
+     "where": "Map feature: Whisper’s Game (Map 5 Gannet Cliffs)"
     },
     {
      "id": "unlock_autobattler",
@@ -2170,7 +2653,7 @@
   {
    "id": "unlock_backpack",
    "where": [
-    "Map feature: A note in your pack (Map 5 Gatorback Swamp)"
+    "Map feature: A note in your pack (Map 5 Gannet Cliffs)"
    ],
    "lines": [
     {
@@ -2184,7 +2667,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: A note in your pack (Map 5 Gatorback Swamp)"
+     "where": "Map feature: A note in your pack (Map 5 Gannet Cliffs)"
     },
     {
      "id": "unlock_backpack",
@@ -2217,7 +2700,7 @@
   {
    "id": "unlock_codex",
    "where": [
-    "Map feature: Codex (Map 7 The Morel Hollow)"
+    "Map feature: Codex (Map 7 Sable Swampmire)"
    ],
    "lines": [
     {
@@ -2231,7 +2714,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Codex (Map 7 The Morel Hollow)"
+     "where": "Map feature: Codex (Map 7 Sable Swampmire)"
     },
     {
      "id": "unlock_codex",
@@ -2311,7 +2794,7 @@
   {
    "id": "unlock_fieldkit",
    "where": [
-    "Map feature: The traveller's kit (Map 12 The Briar Maze)"
+    "Map feature: The traveller's kit (Map 12 Redwood Giants)"
    ],
    "lines": [
     {
@@ -2325,7 +2808,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: The traveller's kit (Map 12 The Briar Maze)"
+     "where": "Map feature: The traveller's kit (Map 12 Redwood Giants)"
     },
     {
      "id": "unlock_fieldkit",
@@ -2358,7 +2841,7 @@
   {
    "id": "unlock_forge",
    "where": [
-    "Map feature: The Forge (Map 11 Eyrie Heights)"
+    "Map feature: The Forge (Map 11 Windfall Orchard)"
    ],
    "lines": [
     {
@@ -2372,7 +2855,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: The Forge (Map 11 Eyrie Heights)"
+     "where": "Map feature: The Forge (Map 11 Windfall Orchard)"
     },
     {
      "id": "unlock_forge",
@@ -2405,7 +2888,7 @@
   {
    "id": "unlock_gauntlet",
    "where": [
-    "Map feature: Gauntlet Gate (Map 16 The Pinewood Taiga)"
+    "Map feature: Gauntlet Gate (Map 16 The Long Grass)"
    ],
    "lines": [
     {
@@ -2419,7 +2902,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Gauntlet Gate (Map 16 The Pinewood Taiga)"
+     "where": "Map feature: Gauntlet Gate (Map 16 The Long Grass)"
     },
     {
      "id": "unlock_gauntlet",
@@ -2450,9 +2933,56 @@
    ]
   },
   {
+   "id": "unlock_hamper",
+   "where": [
+    "Map feature: Sutler’s Wagon (Map 41 The Goldfeather Siege)"
+   ],
+   "lines": [
+    {
+     "id": "unlock_hamper",
+     "n": 1,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "A sutler’s wagon. It buys what the travellers could not carry on.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map feature: Sutler’s Wagon (Map 41 The Goldfeather Siege)"
+    },
+    {
+     "id": "unlock_hamper",
+     "n": 2,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "A bit of every pack, all in one!",
+     "replies": "Let’s look. [tab:shop]",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "unlock_hamper",
+     "n": 3,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "And one creature from the road, packed on top.",
+     "replies": "",
+     "act": "",
+     "label": "go",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
    "id": "unlock_mapcodex",
    "where": [
-    "Map feature: Map Codex (Map 11 Eyrie Heights)"
+    "Map feature: Map Codex (Map 11 Windfall Orchard)"
    ],
    "lines": [
     {
@@ -2466,7 +2996,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Map Codex (Map 11 Eyrie Heights)"
+     "where": "Map feature: Map Codex (Map 11 Windfall Orchard)"
     },
     {
      "id": "unlock_mapcodex",
@@ -2486,7 +3016,7 @@
   {
    "id": "unlock_market",
    "where": [
-    "Map feature: Flea Market (~map31)"
+    "Map feature: Flea Market (Map 31 Bone Canyon)"
    ],
    "lines": [
     {
@@ -2500,7 +3030,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Flea Market (~map31)"
+     "where": "Map feature: Flea Market (Map 31 Bone Canyon)"
     },
     {
      "id": "unlock_market",
@@ -2520,7 +3050,7 @@
   {
    "id": "unlock_nest",
    "where": [
-    "Map feature: Nest (Map 3 Gannet Cliffs)"
+    "Map feature: Nest (Map 5 Gannet Cliffs)"
    ],
    "lines": [
     {
@@ -2534,7 +3064,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Nest (Map 3 Gannet Cliffs)"
+     "where": "Map feature: Nest (Map 5 Gannet Cliffs)"
     },
     {
      "id": "unlock_nest",
@@ -2567,7 +3097,7 @@
   {
    "id": "unlock_phyla",
    "where": [
-    "Opening the Codex once card families (phyla) unlock  · arena_app.js:6525"
+    "Opening the Codex once card families (phyla) unlock  · arena_app.js:8836"
    ],
    "lines": [
     {
@@ -2581,7 +3111,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Opening the Codex once card families (phyla) unlock  · arena_app.js:6525"
+     "where": "Opening the Codex once card families (phyla) unlock  · arena_app.js:8836"
     },
     {
      "id": "unlock_phyla",
@@ -2601,7 +3131,7 @@
   {
    "id": "unlock_questboard",
    "where": [
-    "Map feature: Quest Board (Map 8 Caves & Alcoves)"
+    "Map feature: Quest Board (Map 8 The Morel Hollow)"
    ],
    "lines": [
     {
@@ -2615,7 +3145,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Quest Board (Map 8 Caves & Alcoves)"
+     "where": "Map feature: Quest Board (Map 8 The Morel Hollow)"
     },
     {
      "id": "unlock_questboard",
@@ -2636,7 +3166,7 @@
      "who": "shieldback",
      "name": "High Marshal Shieldback",
      "portrait": "card art: Otter Shieldback",
-     "text": "Errands. Small favours, small rewards. They add up.",
+     "text": "Quests. Small favours, small rewards. They add up.",
      "replies": "",
      "act": "",
      "label": "go",
@@ -2648,7 +3178,7 @@
   {
    "id": "unlock_quests",
    "where": [
-    "Map feature: Notices (Map 4 Sunken Hollow)"
+    "Map feature: Notices (Map 4 Lilypad Reach)"
    ],
    "lines": [
     {
@@ -2662,7 +3192,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Notices (Map 4 Sunken Hollow)"
+     "where": "Map feature: Notices (Map 4 Lilypad Reach)"
     },
     {
      "id": "unlock_quests",
@@ -2695,7 +3225,7 @@
   {
    "id": "unlock_raid",
    "where": [
-    "Map feature: Raid Banner (Map 13 The Redwood Deep)"
+    "Map feature: Raid Banner (Map 9 The Deep Dark)"
    ],
    "lines": [
     {
@@ -2704,12 +3234,12 @@
      "who": "aurelia",
      "name": "Matriarch Aurelia",
      "portrait": "card art: Sunthroat Courier",
-     "text": "Even the Dominion cannot fell that thing alone.",
+     "text": "Even the Sunfeather Tribes cannot fell that thing alone.",
      "replies": "",
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Raid Banner (Map 13 The Redwood Deep)"
+     "where": "Map feature: Raid Banner (Map 9 The Deep Dark)"
     },
     {
      "id": "unlock_raid",
@@ -2768,7 +3298,7 @@
   {
    "id": "unlock_shop",
    "where": [
-    "Map feature: Traveller’s Cart (Map 5 Gatorback Swamp)"
+    "Map feature: Traveller’s Cart (Map 3 Pebble Beach)"
    ],
    "lines": [
     {
@@ -2782,7 +3312,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Traveller’s Cart (Map 5 Gatorback Swamp)"
+     "where": "Map feature: Traveller’s Cart (Map 3 Pebble Beach)"
     },
     {
      "id": "unlock_shop",
@@ -2828,7 +3358,7 @@
   {
    "id": "unlock_shop2",
    "where": [
-    "Map feature: Ember Peddler (Map 8 Caves & Alcoves)"
+    "Map feature: Ember Peddler (Map 7 Sable Swampmire)"
    ],
    "lines": [
     {
@@ -2836,20 +3366,20 @@
      "n": 1,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "Mind the cinders. The Foundry's fire is right behind me, and it's still warm. So are the prices.",
      "replies": "",
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Ember Peddler (Map 8 Caves & Alcoves)"
+     "where": "Map feature: Ember Peddler (Map 7 Sable Swampmire)"
     },
     {
      "id": "unlock_shop2",
      "n": 2,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "Tidemire Chests. Five cards, one you've never held. The Cart can't carry them this far up.",
      "replies": "Show me. | Who are you?",
      "act": "",
@@ -2862,7 +3392,7 @@
      "n": 3,
      "who": "peddler",
      "name": "Old Cinder, the Ember Peddler",
-     "portrait": "card art: Quarry Mole",
+     "portrait": "card art: European Mole",
      "text": "A mole who walked the wrong way out of a mine and kept going. You'll find my stall with the Cart's.",
      "replies": "",
      "act": "",
@@ -2888,7 +3418,7 @@
   {
    "id": "unlock_shop3",
    "where": [
-    "Map feature: Gilded Caravan (Map 13 The Redwood Deep)"
+    "Map feature: Gilded Caravan (Map 13 Mangrove Shallows)"
    ],
    "lines": [
     {
@@ -2902,7 +3432,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Gilded Caravan (Map 13 The Redwood Deep)"
+     "where": "Map feature: Gilded Caravan (Map 13 Mangrove Shallows)"
     },
     {
      "id": "unlock_shop3",
@@ -2933,9 +3463,103 @@
    ]
   },
   {
+   "id": "unlock_shop4",
+   "where": [
+    "Map feature: Frost Peddler (Map 21 The Pinewood Taiga)"
+   ],
+   "lines": [
+    {
+     "id": "unlock_shop4",
+     "n": 1,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "A sledge piled with coffers. Half are frosted, half are still warm.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map feature: Frost Peddler (Map 21 The Pinewood Taiga)"
+    },
+    {
+     "id": "unlock_shop4",
+     "n": 2,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "Rimefire Coffers. Ice and fire in one box?",
+     "replies": "Let’s look. [tab:shop]",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "unlock_shop4",
+     "n": 3,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "Open the warm ones first.",
+     "replies": "",
+     "act": "",
+     "label": "go",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
+   "id": "unlock_shop5",
+   "where": [
+    "Map feature: Mossback Trader (Map 32 The Watchtowers)"
+   ],
+   "lines": [
+    {
+     "id": "unlock_shop5",
+     "n": 1,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "A tortoise trader, trunks strapped to a mossy shell.",
+     "replies": "",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": "Map feature: Mossback Trader (Map 32 The Watchtowers)"
+    },
+    {
+     "id": "unlock_shop5",
+     "n": 2,
+     "who": "swiftpaw",
+     "name": "Captain Swiftpaw",
+     "portrait": "card art: Otter Scout",
+     "text": "Gloomroot Trunks. They smell of deep soil.",
+     "replies": "Let’s look. [tab:shop]",
+     "act": "",
+     "label": "",
+     "edited": false,
+     "where": ""
+    },
+    {
+     "id": "unlock_shop5",
+     "n": 3,
+     "who": "traveller",
+     "name": "The Wandering Traveller",
+     "portrait": "card art: Wandering Traveller",
+     "text": "Slow trader, good stock. Take your time.",
+     "replies": "",
+     "act": "",
+     "label": "go",
+     "edited": false,
+     "where": ""
+    }
+   ]
+  },
+  {
    "id": "unlock_skillcodex",
    "where": [
-    "Map feature: Skill Codex (Map 9 The Kelp Mangroves)"
+    "Map feature: Skill Codex (Map 9 Caves & Alcoves)"
    ],
    "lines": [
     {
@@ -2949,7 +3573,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Skill Codex (Map 9 The Kelp Mangroves)"
+     "where": "Map feature: Skill Codex (Map 9 Caves & Alcoves)"
     },
     {
      "id": "unlock_skillcodex",
@@ -2969,7 +3593,7 @@
   {
    "id": "unlock_stomp",
    "where": [
-    "Map feature: Stomping Grounds (Map 21 The Quiet Summit)"
+    "Map feature: Stomping Grounds (Map 21 The Pinewood Taiga)"
    ],
    "lines": [
     {
@@ -2983,7 +3607,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Stomping Grounds (Map 21 The Quiet Summit)"
+     "where": "Map feature: Stomping Grounds (Map 21 The Pinewood Taiga)"
     },
     {
      "id": "unlock_stomp",
@@ -3016,7 +3640,7 @@
   {
    "id": "unlock_tavern",
    "where": [
-    "Map feature: The Tavern (Map 14 Savanna Reaches)"
+    "Map feature: The Tavern (Map 14 The Sea Grotto)"
    ],
    "lines": [
     {
@@ -3030,7 +3654,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: The Tavern (Map 14 Savanna Reaches)"
+     "where": "Map feature: The Tavern (Map 14 The Sea Grotto)"
     },
     {
      "id": "unlock_tavern",
@@ -3038,7 +3662,7 @@
      "who": "traveller",
      "name": "The Wandering Traveller",
      "portrait": "card art: Wandering Traveller",
-     "text": "Rest here when you have earned it: every 20 different fights you clear, the keeper will stretch your stamina a little further.",
+     "text": "Rest here when you have earned it. Bring Dust and the right materials, and the keeper will stretch your Energy a little further.",
      "replies": "Show me. [tavern]",
      "act": "",
      "label": "",
@@ -3063,7 +3687,7 @@
   {
    "id": "unlock_testlab",
    "where": [
-    "Map feature: Test Lab (Map 21 The Quiet Summit)"
+    "Map feature: Test Lab (Map 21 The Pinewood Taiga)"
    ],
    "lines": [
     {
@@ -3077,7 +3701,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Test Lab (Map 21 The Quiet Summit)"
+     "where": "Map feature: Test Lab (Map 21 The Pinewood Taiga)"
     },
     {
      "id": "unlock_testlab",
@@ -3110,7 +3734,7 @@
   {
    "id": "unlock_wanderer",
    "where": [
-    "Map feature: Wanderer’s Camp (Map 13 The Redwood Deep)"
+    "Map feature: Wanderer’s Camp (Map 13 Mangrove Shallows)"
    ],
    "lines": [
     {
@@ -3124,7 +3748,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Map feature: Wanderer’s Camp (Map 13 The Redwood Deep)"
+     "where": "Map feature: Wanderer’s Camp (Map 13 Mangrove Shallows)"
     },
     {
      "id": "unlock_wanderer",
@@ -3157,7 +3781,7 @@
   {
    "id": "well_m1",
    "where": [
-    "Tapping the old well on Map 0  · arena_app.js:16984"
+    "Tapping the old well on Map 0  · arena_app.js:22058"
    ],
    "lines": [
     {
@@ -3171,7 +3795,7 @@
      "act": "",
      "label": "",
      "edited": false,
-     "where": "Tapping the old well on Map 0  · arena_app.js:16984"
+     "where": "Tapping the old well on Map 0  · arena_app.js:22058"
     },
     {
      "id": "well_m1",

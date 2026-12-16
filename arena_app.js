@@ -3977,7 +3977,7 @@ function hiddenSkillSet(){
 // ENG23 (2026-11-04): a reveal row's seenWith (keenEye): met once a card the player has seen (seenCardIds) carries one of those skills.
 function eng23SeenWithMet(r){ if(!r || !Array.isArray(r.seenWith) || !r.seenWith.length) return false;
   try{ const defs = getCardDefs0(); for(const id of seenCardIds()){ const e = defs[id] && defs[id].effects; if(e && r.seenWith.some(k=> skillValOn(e[k]))) return true; } }catch(e){} return false; }
-function skillHiddenNow(key){ if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true; /* SKL0: T-1 / T-2 */ return hiddenSkillSet().has(key); }
+function skillHiddenNow(key){ try{ if(matchState && matchState.mode === 'rogue') return false; }catch(e){} /* ROGUE4 (spec 7): off in runs (matchState is declared further down) */ if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true; /* SKL0: T-1 / T-2 */ return hiddenSkillSet().has(key); }
 // ENG9 (2026-10-26, EN8-4): between a gated skill's nameFrom and its from map, its name shows with "?" for its effect.
 function skillNameOnlyNow(key){ const r = SKILL_REVEAL_MAP[key]; if(!r || r.nameFrom == null) return false; if(typeof adminModeEnabled !== 'undefined' && adminModeEnabled) return false;
   try{ if(skillRevealState().keys.includes(key) || ui27Ungated(key)) return false; /* UI27 #11 */ const far = furthestMapReached(); return far >= r.nameFrom && far < r.from; }catch(e){ return false; } }
@@ -3985,7 +3985,7 @@ const skillValOn = v=> v != null && v !== false && v !== 0 && v !== '';
 // 2026-12-12 (package CODEXDISC1, owner 01:24: "an undiscovered skill shows as (?) in the Codex cards and anywhere else"): a plain skill nobody has met (skillBookSeen) is hidden too, one rule for every card face, tooltip and list that goes through maskHiddenSkills. Admin shows all.
 let skillMetMemo = null;
 function skillMetNow(){ try{ const q = seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length, now = Date.now();
-  if(skillMetMemo && skillMetMemo.q === q && now - skillMetMemo.at < 400) return skillMetMemo.set; const set = skillBookSeen(); skillMetMemo = {q, at: now, set}; return set; }catch(e){ return null; } }
+  if(skillMetMemo && skillMetMemo.q === q && (skillMetMemo.sync || now - skillMetMemo.at < 400 || (now - skillMetMemo.at < 20000 && document.documentElement.classList.contains('po2-open')))) return skillMetMemo.set; /* 2026-12-16 (PERF2, B3): an opening pack redrew every card face and rebuilt this set (a loop over every card x skill) each 400 ms; the key above still moves when a card is seen */ const set = skillBookSeen(), memo = skillMetMemo = {q, at: now, set, sync: true}; queueMicrotask(()=>{ memo.sync = false; }); return set; }catch(e){ return null; } } // 2026-12-16 (package PERFLAB1, B2): within one synchronous render the answer is reused however long the render runs (it expired after 400 ms mid-render: the map screen asked 4+ times, ~100 ms each)
 function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return []; const met = skillMetNow(); if(!met) return [];
   return Object.keys(e).filter(k=>{ if(!skillValOn(e[k]) || met.has(k) || UI18_NOT_SKILL.has(k)) return false; return plainSkillDefKeys().has(k); }); }
 let plainDefMemo = null; // the keys of plain (no getter) labelled skills
@@ -4706,7 +4706,7 @@ function getCardDefs0(){
   _cardDefsCache = res; _cardDefsSig = sig;
   // 2026-10-17 (fight lag): while a round plays back, nothing edits the cards, but every replayed beat is its own task, so the defs
   // were rebuilt (~5-10 ms) on nearly every beat. During playback the copy now lives for a second.
-  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
+  if(!_cardDefsTick){ _cardDefsTick = true; let ms = 0; try{ if(matchState && (matchState.resolving || !matchState.over)) ms = 1000; }catch(e){} try{ if(!ms && currentTab === 'codex') ms = 1500; }catch(e){} try{ if(!ms && document.documentElement.classList.contains('po2-open')) ms = 1500; }catch(e){} /* 2026-12-16 (PERF2, B3): the pack opener asks for the defs on every card and flight; the signature still catches a change */ /* 2026-12-08 (package PERFCODEX): opening the Codex rebuilt the defs 8 times (about 17 ms each) as every idle slice asked again; the Codex keeps the copy 1.5 s (edits call invalidateCardDefs) */ /* 2026-11-12 (package PERF4): a fight on screen keeps the copy 1 s too: the 0 ms expiry rebuilt the defs (5-10 ms) on every render call outside a replay; _cardDefsSignature still catches edits */ /* matchState is declared further down */ setTimeout(_cardDefsExpire, ms); }
   return res;
 }
 // 2026-11-13 (package PERF5, owner 23:47 #12 "unit death and damage numbers have a small frame drop"): the 1 s expiry rebuilt the defs (5-8 ms on
@@ -4898,7 +4898,7 @@ function ui23CardTagsHTML(seenNew, got, cls){ return (seenNew ? `<span class="${
 function ui23NoNumbers(a, b){ const A = String(a || '').split(/(\d+)/), B = String(b || '').split(/(\d+)/); if(A.length !== B.length) return String(a || '').replace(/\d+/g, 'N');
   return A.map((t, i)=> i % 2 && t !== B[i] ? 'N' : t).join(''); }
 function noteSighted(defIds){
-  if(!defIds || (matchState && matchState.fxLib)) return; // the Effects library's stand-ins aren't sightings (2026-10-14)
+  if(!defIds || (matchState && (matchState.fxLib || matchState.mode === 'rogue'))) return; // the Effects library's stand-ins aren't sightings (2026-10-14); ROGUE4 (spec 12): a run writes nothing to the Codex
   const defs = getCardDefs();
   defIds = defIds.map(id=> (defs[id] && defs[id].derivedFrom) || id); // a tutorial/levelled copy counts as its card
   let changed = false;
@@ -4994,7 +4994,7 @@ function easterEggMaskDef(d){ return {id:'ee-mask', name:'???', icon:'🥚', cos
 // (PACK_TIER_FROM_MAP: the end-of-map packs, Pack 1 from Map 0, Pack 2 from Map 7, Pack 3 from Map 14, mapEndPackId), never before its
 // rarity's main-line reveal (ROAD_MAIN_FROM / RARITY_INTRO). A tier no pack pays yet (4) is its pool map. A map reward or secret: the
 // main-line map that unlocks its map. Was: a pack card at its pool map (or Map 5 with none); a side map's reward at its parent's number.
-const OBTAIN_MAP_OF = {pack: 5, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MAPORDER1-B): the Nest spot follows the cliffs to Map 5 */, smith: 11, starpath: 21 /* CONTENT18 (2026-11-08): a star path's card, from the Wildpaths' first map (WILDPATH_FROM_MAP, declared later) */, hamper: 41 /* 2026-12-06 (package PACKS4-A): the Hamper pool (98), the Sutler's Wagon's map */};
+const OBTAIN_MAP_OF = {pack: 3 /* 2026-12-16 (ECON3, ECON2B row A): the Cart opens on Map 3 */, mystery: 13, raid: 13, nest: 5 /* 2026-11-30 (MAPORDER1-B): the Nest spot follows the cliffs to Map 5 */, smith: 11, starpath: 21 /* CONTENT18 (2026-11-08): a star path's card, from the Wildpaths' first map (WILDPATH_FROM_MAP, declared later) */, hamper: 41 /* 2026-12-06 (package PACKS4-A): the Hamper pool (98), the Sutler's Wagon's map */};
 // 2026-12-01 (package MAPORDER1-D, PACKS2 a, owner 12-01 07:48): the basic packs' map ranges; Packs 1-5 hold cards, 6+ are the owner's schedule to Map 190.
 // A pack's source tier is its number up to 10, then 100 + its number (Pack 11 = tier 111), so it never reads as the Factions pool (11) or the Mystery Booster (99).
 const PACK_SCHEDULE = [[1, 0, 6], [2, 7, 12], [3, 13, 20], [4, 21, 31], [5, 32, 40], [6, 41, 50], [7, 51, 60], [8, 61, 70], [9, 71, 80], [10, 81, 90], [11, 91, 100], [12, 101, 115], [13, 116, 130], [14, 131, 145], [15, 146, 160], [16, 161, 175], [17, 176, 190]].map(([pack, from, to])=> ({pack, from, to, tier: pack <= 10 ? pack : 100 + pack}));
@@ -5654,9 +5654,9 @@ const CARD_ID_RENAMED = {'ember-tetra-3caj': 'ember-tetra', 'phoenix-mushrooms-u
 // NET1_OVR:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1, owner 00:43 "network optimisation ... support 10,000 concurrent players"): every load read the whole card_overrides
 // table (243 rows, ~310 KB of JSON, half of it deleted_snapshot copies of live cards nobody reads) and every tab asked for changes every 30 s.
-// Now this device keeps the rows it read (this build only, 12 h at most) and a load asks only for each row's id + updated_at, then reads in full
-// just the rows that changed; a row gone from the server is dropped. Admins still look every 30 s; players every 5 minutes (and on coming back
-// to the tab after 5 minutes). A reload always gets the latest.
+// Now this device keeps the rows it read (12 h at most; kept across deploys since SAVEFAST1) and a load asks only for each row's id + updated_at,
+// then reads just the rows whose updated_at changed; a row gone from the server is dropped. Admins look every 30 s; players every 5 minutes (and
+// on coming back to the tab after 5 minutes).
 const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_CACHE_MAX_MS = 12 * 3600e3, NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 5 * 60e3;
 // the cached rows + the server's [{id, updated_at}] -> {keep: cached rows still current, fetch: ids to read again}, or null: read everything
 function net1OvrPlan(cache, list, build, now){
@@ -5668,26 +5668,36 @@ function net1OvrPlan(cache, list, build, now){
 // what this device keeps of a row: a deleted row keeps its snapshot (the Deleted tab restores from it); a live row's snapshot is never read
 function net1OvrSlim(r){ return r.deleted ? r : {id: r.id, data: r.data, deleted: r.deleted, deleted_snapshot: null, updated_at: r.updated_at}; }
 // NET1_OVR:END
+// SAVEFAST1 (2026-12-16, B6): no deleted_snapshot in reads (198 of 240 KB, never read); a deleted card's is read apart; the copy outlives deploys
+const NET1_OVR_COLS = 'id, data, deleted, updated_at', NET1_OVR_FMT = 'savefast1';
+async function net1OvrSnaps(rows){
+  const ids = rows.filter(r=> r && r.deleted && typeof r.id === 'string' && !r.id.startsWith('__cfg:')).map(r=> r.id);
+  if(!ids.length) return rows;
+  const { data, error } = await sbClient.from('card_overrides').select('id, deleted_snapshot').in('id', ids);
+  if(error || !Array.isArray(data)) throw error || new Error('no snapshots');
+  const m = {}; data.forEach(s=>{ if(s && s.id) m[s.id] = s.deleted_snapshot; });
+  return rows.map(r=> ids.includes(r.id) ? Object.assign({}, r, {deleted_snapshot: m[r.id] == null ? null : m[r.id]}) : r);
+}
 // at: when the whole table was last read (a delta keeps it, so the 12 h limit still forces a full read); merge: add rows to the current copy
 function net1OvrCacheWrite(rows, at, merge){
   try{
-    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: BUILD_ID, at, rows: {}};
-    if(!cache || cache.build !== BUILD_ID || !cache.rows) return; // nothing current to add to: the next load reads everything
+    let cache = merge ? JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null') : {build: NET1_OVR_FMT, at, rows: {}};
+    if(!cache || cache.build !== NET1_OVR_FMT || !cache.rows) return; // nothing current to add to: the next load reads everything
     rows.forEach(r=>{ if(r && typeof r.id === 'string') cache.rows[r.id] = net1OvrSlim(r); });
     localStorage.setItem(NET1_OVR_CACHE_KEY, JSON.stringify(cache));
   }catch(e){ try{ localStorage.removeItem(NET1_OVR_CACHE_KEY); }catch(e2){} } // full storage: no cache, the full read as before
 }
 // the rows a load applies: from this device's copy plus the changed ones when it is current, else the whole table (null: unreachable)
 async function net1OvrLoadRows(){
-  const cols = 'id, data, deleted, deleted_snapshot, updated_at';
+  const cols = NET1_OVR_COLS; // SAVEFAST1: no deleted_snapshot (net1OvrSnaps)
   let cache = null; try{ cache = JSON.parse(localStorage.getItem(NET1_OVR_CACHE_KEY) || 'null'); }catch(e){}
-  if(cache && cache.build === BUILD_ID){
+  if(cache && cache.build === NET1_OVR_FMT){
     try{
       const { data: list, error } = await sbClient.from('card_overrides').select('id, updated_at');
-      const plan = !error && net1OvrPlan(cache, list, BUILD_ID, Date.now());
+      const plan = !error && net1OvrPlan(cache, list, NET1_OVR_FMT, Date.now());
       if(plan){
         let fresh = [];
-        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = r.data; }
+        if(plan.fetch.length){ const r = await sbClient.from('card_overrides').select(cols).in('id', plan.fetch); if(r.error || !Array.isArray(r.data)) throw r.error || new Error('no rows'); fresh = await net1OvrSnaps(r.data); }
         const rows = plan.keep.concat(fresh);
         if(fresh.length || plan.keep.length !== Object.keys(cache.rows).length) net1OvrCacheWrite(rows, cache.at, false);
         return rows;
@@ -5696,17 +5706,21 @@ async function net1OvrLoadRows(){
   }
   const { data, error } = await sbClient.from('card_overrides').select(cols);
   if(error || !Array.isArray(data)) return null;
-  net1OvrCacheWrite(data, Date.now(), false);
-  return data;
+  let rows = data; try{ rows = await net1OvrSnaps(data); }catch(e){ return data; } // SAVEFAST1: no copy kept
+  net1OvrCacheWrite(rows, Date.now(), false);
+  return rows;
 }
 let net1OvrPolledAt = 0;
+const SAVEFAST1_OVR_GAP_MS = 20e3;
 async function pollCloudOverrides(){
   if(!sbClient || document.hidden || !cloudOverridesSince) return;
   if(!cloudCardAdmin && Date.now() - net1OvrPolledAt < NET1_OVR_POLL_PLAYER_MS) return; // NET1: players every 5 minutes, admins every 30 s
+  if(Date.now() - net1OvrPolledAt < SAVEFAST1_OVR_GAP_MS) return; // SAVEFAST1: one poll per tab return (3 timers fired)
   net1OvrPolledAt = Date.now();
   try{
-    const { data, error } = await sbClient.from('card_overrides').select('id, data, deleted, deleted_snapshot, updated_at').gt('updated_at', cloudOverridesSince);
+    let { data, error } = await sbClient.from('card_overrides').select(NET1_OVR_COLS).gt('updated_at', cloudOverridesSince);
     if(error || !Array.isArray(data) || !data.length) return;
+    data = await net1OvrSnaps(data); // SAVEFAST1
     net1OvrCacheWrite(data, 0, true); // NET1: this device's copy keeps up
     let cards = false, cfg = false;
     data.forEach(r=>{
@@ -10823,21 +10837,29 @@ function eng28DarkPipOff(bopts){ try{ return !!(bopts && (bopts.live || bopts.ha
 // one here: its icon (SKILL_ICON, else ✦), its number past 1, and its short text as the tooltip. A skill they do mention keeps its own rule (a spent
 // Pounce, Remember or Undead, Tide off its map, the Shield's count ...), so nothing doubles. Opted out on purpose (ENG28_PIP_OPT_OUT):
 //   mulligan     it acts on the opening hand, before any card is on the board, so a pip would never mean anything
-//   leader       leaders wear their own ring
 //   archerStyle  a look, not a skill
 //   hatchling, fodder  the Baby's Stem part (UI18_NOT_SKILL), read on the card's Hatchling chip
 // Parameters of another skill (BramblewoodBudget.PARAMS: swarmN, *Grant, *Hp ...) and keys with no skill row are not skills.
-const ENG28_PIP_OPT_OUT = new Set(['mulligan', 'leader', 'archerStyle', 'hatchling', 'fodder']);
+// 2026-12-16 (TESTDEBT3): 'leader' left the list: SKNEW1 (12-12) made it the Natural Leader skill (Loyal / Usurper count it, the engine's leaderOnBoard), and
+// the board's crown (boardIsLeader) rings only the deck's own leader, so a Natural Leader showed nothing (tests/pips2 caught it)
+const ENG28_PIP_OPT_OUT = new Set(['mulligan', 'archerStyle', 'hatchling', 'fodder']);
 const eng28PipSeen = new Map(); let eng28PipSrc = null;
 function eng28PipHandled(k){ if(eng28PipSeen.has(k)) return eng28PipSeen.get(k);
-  if(eng28PipSrc == null){ try{ eng28PipSrc = String(abilityBadges) + String(triggerBadges) + JSON.stringify(CHIP_FALLBACK_SKILLS); }catch(e){ eng28PipSrc = ''; } }
+  // 2026-12-16 (TESTDEBT3): a status lookup (STATUS_KEYWORDS' k.k === 'blind', the Blind-now pip's tooltip) is not a skill's pip: it made Blinding (SKMAP2-CARDS's
+  // Cenote carriers) read as handled, so it showed none
+  if(eng28PipSrc == null){ try{ eng28PipSrc = (String(abilityBadges) + String(triggerBadges) + JSON.stringify(CHIP_FALLBACK_SKILLS)).replace(/\bk\.k === '[^']*'/g, ''); }catch(e){ eng28PipSrc = ''; } }
   const esc = k.replace(/[$]/g, '\\$'), r = new RegExp('\\be\\.' + esc + '\\b|[\'"]' + esc + '[\'"]').test(eng28PipSrc); eng28PipSeen.set(k, r); return r; }
 function eng28PipTip(k, v, e, num){ const p = skillDefOf(k); if(!p || !p.label) return ''; try{ return p.label + (num !== '' ? ' ' + num : '') + ': ' + skillText(p, v, e); }catch(_){ return p.label; } }
+// 2026-12-16 (TESTDEBT3): a live board card that boardIsLeader rings (looked up by its uid: bopts.live is a copy of a few fields); in the hand, the Codex and for
+// any other Natural Leader on the board, false, so those keep the pip
+function eng28DeckLeaderLive(bopts){ try{ const lv = bopts && bopts.live; if(!lv || lv.uid == null) return false;
+  const c = (typeof liveEngineCardByUid === 'function' && liveEngineCardByUid(lv.uid)) || lv; return boardIsLeader(c); }catch(e){ return false; } }
 function eng28GenericPips(e, out, bopts, n1){
   try{ const params = (typeof BramblewoodBudget !== 'undefined' && BramblewoodBudget.PARAMS) || [];
     Object.keys(e || {}).forEach(k=>{ const v = e[k]; if(k === 'triggers' || !skillValOn(v) || ENG28_PIP_OPT_OUT.has(k) || params.includes(k) || UI18_NOT_SKILL.has(k)) return;
       const p = skillDefOf(k); if(!p || !p.label || p.retired || p.hidden || p.reserved) return;
       if(eng28PipHandled(k)) return;
+      if(k === 'leader' && eng28DeckLeaderLive(bopts)) return; // 2026-12-16 (TESTDEBT3): the deck's leader on the board wears leaderMarkHTML's crown: no second one
       // 2026-11-07 (owner 07:40: "Why does fleetfoot' have 2 quick symbols on it?"): the source scan above misses pips drawn through a shared path
       // (Quick's ab-quick), so a skill whose icon is already among this card's pips gets no second one
       if(out.some(h=> String(h).includes(`data-ik="${k}"`) || String(h).includes(`ab-${k}"`))) return;
@@ -12182,7 +12204,7 @@ function cardStatsLater(fn){ try{ if(typeof requestIdleCallback === 'function'){
 function recordCardStatsForMatch(m){
   if(!m || m._cardStatsDone) return; m._cardStatsDone = true;
   const lists = m._csEv || []; m._csEv = null;
-  if(m.mode === 'sandbox' || m.fxLib || m.testKit || m.adminTest) return;
+  if(m.mode === 'sandbox' || m.mode === 'rogue' /* ROGUE4: a run writes no card records */ || m.fxLib || m.testKit || m.adminTest) return;
   const side = (m.mode === 'liveRanked' && m.liveMySeat === 2) ? 'B' : 'A', stats = m.stats;
   cardStatsLater(()=> addCardStats(tallyCardStats(side, stats, lists)));
 }
@@ -14821,7 +14843,7 @@ const CURRENCY_META = {
   gold: {glyph:mapleLeafIconHTML(), label:'Maple Leaves'},
   gems: {glyph:'🍂', label:'Gold Leaves'},
   dust: {glyph:'✨', label:'Magic Dust'},
-  metal: {glyph:'🔩', label:'Metal'},
+  metal: {glyph:'🔶', label:'Ore'} /* 2026-12-16 (package ECON3, ECON2B-3): the wallet's Metal reads Ore with its own icon, distinct from the in-fight Metal; the key and saves stay metal */,
   // Krooni (2026-10-08, user: "The golden bramble case should give crowns then. Use a rare European language ... like
   // kronne"): Estonian for crowns. From the Highcrest Case; what it buys is still to be decided. Kept in this
   // browser for now (the cloud currency table has no column for it yet).
@@ -15239,6 +15261,17 @@ function showToast(message, kind){
 let cloudSessionUser = null;
 // 2026-10-31 (package UI12, GG2): one identity job per account at a time (Google's button and onAuthStateChange both reach here); the front
 // screens stay locked while it runs (cloudPendingNow)
+// SAVEFAST1 (2026-12-16, B6): one own-profile read (15 s) for the sign-in, the supporter flag and Social (a load sent 3); drop: cloudOwnProfile(true)
+let cloudOwnProfileRead = null;
+function cloudOwnProfile(drop){
+  if(drop){ cloudOwnProfileRead = null; return null; }
+  const uid = cloudUserId, c = cloudOwnProfileRead;
+  if(c && c.uid === uid && Date.now() - c.at < 15000) return c.p;
+  const forget = ()=>{ if(cloudOwnProfileRead && cloudOwnProfileRead.p === p) cloudOwnProfileRead = null; };
+  const p = sbClient.from('profiles').select('*').eq('id', uid).maybeSingle().then(r=>{ if(!r || r.error) forget(); return r; }, e=>{ forget(); throw e; });
+  cloudOwnProfileRead = {uid, at: Date.now(), p};
+  return p;
+}
 function applySessionIdentity(user){
   if(cloudIdentityJob && cloudIdentityJobUid === user.id) return cloudIdentityJob;
   cloudIdentityJobUid = user.id;
@@ -15264,7 +15297,7 @@ async function applySessionIdentityInner(user){
   cloudIsAnonymous = user.is_anonymous === true;
   // UI12 (GG2): the read's error is checked. A failed read used to look like "no profile" and seeded the cloud from this device's (possibly
   // fresh) save as if the account were brand new.
-  const { data: existingProfile, error: profileErr } = await sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle();
+  const { data: existingProfile, error: profileErr } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('id, rating, display_name').eq('id', uid).maybeSingle()); // SAVEFAST1
   if(cloudUserId !== uid) return; // another account signed in meanwhile
   if(profileErr){ ui12ScheduleCloudRetry(uid); return; }
   refreshPremiumFlag(); // 2026-10-18 (package Z): the supporter flag, if the server has one (read only; see isPremiumPlayer)
@@ -15274,7 +15307,7 @@ async function applySessionIdentityInner(user){
     // than starting the server row at zero and clobbering real local progress already on this
     // device. Only actually pushes anything once isSignedIn() is true (see cloudPush* below) — a
     // brand-new ANONYMOUS session correctly seeds nothing yet, matching "data saved locally."
-    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' }); // 2026-10-16: no rating here: anti-cheat tier 1 (S2) makes rating server-only, and an upsert naming it would be refused whole
+    await sbClient.from('profiles').upsert({ id: uid, display_name: (myProfile && myProfile.name) || 'Woodland Warrior' }); if(typeof cloudOwnProfile === 'function') cloudOwnProfile(true); // 2026-10-16: no rating here: anti-cheat tier 1 (S2) makes rating server-only, and an upsert naming it would be refused whole
     if(cloudUserId !== uid) return;
     cloudSyncSettledUid = uid; // UI12 (GG2): nothing in the cloud to protect: this device's save seeds it
     if(isSignedIn()) await Promise.all([cloudPushCurrencies(), cloudPushCardLevels(), cloudPushDecks(true)]);
@@ -15527,6 +15560,10 @@ var cloudShardsColumn = null; // 2026-10-19 (package RC): null not known yet; fa
 var cloudBlossomsColumn = null; // 2026-10-30 (ECON1): null not known yet; false: no player_currencies.blossoms column (not applied yet)
 function cloudBlossomsColumnMissing(error){ return !!error && /blossoms/i.test(error.message || ''); }
 function cloudShardsColumnMissing(error){ return !!error && (/raid_shards/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
+// SECREV3 (2026-12-16): a shard write the server refuses (guard_raid_shards: a write's cap; with secrev3 SQL also the hourly budget, P0001
+// "hourly gain_raid_shards limit reached") holds the shards back 10 minutes while the rest of the row saves; a missing column still turns them off
+var cloudShardsHoldUntil = 0;
+function cloudShardsRefused(error){ return !!error && error.code !== 'PGRST204' && error.code !== '42703' && /raid_shards/i.test(error.message || '') && !/could not find|column/i.test(error.message || ''); }
 function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return; // UI12 (GG2): never before this account's cloud save has been read
   if(cloudCurPushQueued) return cloudCurPushQueued;
@@ -15535,10 +15572,12 @@ function cloudPushCurrencies(){
     // 2026-10-19 (package RC): + the raid trophy shards, in the proposed raid_shards column; a server without it says so once, and the
     // row goes again without it (and without it from then on, this session), as the card copies' column does
     if(cloudShardsColumn !== false) row.raid_shards = raidShardsClean(myCurrencies.raidShards);
+    if(Date.now() < cloudShardsHoldUntil) delete row.raid_shards; // SECREV3 (2026-12-16): not while held back after a refusal
     if(cloudBlossomsColumn !== false) row.blossoms = Math.max(0, Math.floor(myCurrencies.blossoms || 0)); // 2026-10-30 (ECON1): the proposed blossoms column
     // 2026-10-30 (ECON1): a missing proposed column (raid_shards or blossoms) is dropped from the row, once, and the row goes again
     const retry = (error, n)=>{ let again = false;
       if(row.blossoms != null && cloudBlossomsColumnMissing(error)){ cloudBlossomsColumn = false; delete row.blossoms; again = true; }
+      else if(row.raid_shards && cloudShardsRefused(error)){ cloudShardsHoldUntil = Date.now() + 600000; delete row.raid_shards; again = true; } // SECREV3
       else if(row.raid_shards && cloudShardsColumnMissing(error)){ cloudShardsColumn = false; delete row.raid_shards; again = true; }
       if(!again || n > 2) return; return sbClient.from('player_currencies').upsert(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
     return sbClient.from('player_currencies').upsert(row).then(r=>{ const error = r && r.error;
@@ -15627,7 +15666,12 @@ function sync2BaseHold(rows, whole, uid){
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  for(let i = 0; i < ids.length; i += 100){
+  let all = false;
+  if(ids.length > 100){ // SAVEFAST1 (2026-12-16): one account read, not 100-card chains; 1000 rows or more (PostgREST's page) reads in chunks
+    const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
+    if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
+    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
+  for(let i = 0; !all && i < ids.length; i += 100){
     const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
@@ -15637,8 +15681,13 @@ async function sync2BeforePush(ids){
   return true;
 }
 // Before a melt / fuse / disenchant, signed in: the card's row read and merged, so a copy spent or melted elsewhere is not spent again (offline: the spend goes on).
+// SAVEFAST1 (2026-12-16, B6): the tap waits 2 s at most; a read still out then merges later and sends the spend after it (its base move would stop the spend's own push)
+const SYNC2_SPEND_WAIT_MS = 2000;
 async function sync2ReadBeforeSpend(ids){
-  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await sync2BeforePush(ids); }catch(e){}
+  try{ if(!(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length)) return;
+    const read = sync2BeforePush(ids).catch(()=> false); let late = true;
+    await Promise.race([read.then(()=>{ late = false; }), new Promise(r=> setTimeout(r, SYNC2_SPEND_WAIT_MS))]);
+    if(late) read.then(ok=>{ if(ok && typeof cloudPushCardLevels === 'function') cloudPushCardLevels(); }); }catch(e){}
 }
 // SYNC2:END
 var cloudCopiesColumn = null; // null: not known yet; false: the server has no player_card_unlocks.copies column (not applied yet)
@@ -19263,18 +19312,20 @@ if(typeof setTimeout === 'function') setTimeout(()=>{ try{ if(copyModelOn() && m
 // ladder. Shiny is never touched here; it only comes from receiving a card (grantCardCopy).
 const REFINE_LADDER = [
   {key:null, label:'Plain'},
-  {key:'auto', label:'Foil', cost:{dust:200, gold:500}},
-  {key:'hex', label:'Hex', cost:{dust:300, gold:750}},
-  {key:'etched', label:'Etched', cost:{dust:400, gold:1000}},
-  {key:'ice', label:'Cracked ice', cost:{dust:500, gold:1250}},
-  {key:'reverse', label:'Reverse', cost:{dust:600, gold:1500}},
-  {key:'prism', label:'Prism', cost:{dust:750, gold:1750, gems:5}},
-  {key:'gold', label:'Gold leaf', cost:{dust:1000, gold:2250, gems:10}},
+  // 2026-12-16 (ECON3, FINISH11, ECON2B-2 b): `map` = the Map a step opens on; Foil and Hex from Map 11 in Dust (`exact`: final price, no REFINE_COST_MULT), the rest Map 24.
+  {key:'auto', label:'Foil', map:11, exact:true, cost:{dust:400, gold:200}},
+  {key:'hex', label:'Hex', map:11, exact:true, cost:{dust:430, gold:300}},
+  {key:'etched', label:'Etched', map:24, cost:{dust:400, gold:1000}},
+  {key:'ice', label:'Cracked ice', map:24, cost:{dust:500, gold:1250}},
+  {key:'reverse', label:'Reverse', map:24, cost:{dust:600, gold:1500}},
+  {key:'prism', label:'Prism', map:24, cost:{dust:750, gold:1750, gems:5}},
+  {key:'gold', label:'Gold leaf', map:24, cost:{dust:1000, gold:2250, gems:10}},
 ];
 // 2026-10-23 (package RW5, owner 19:27 item 14: "Foil treatment 'upgrade fragments' needed/bars need 10% more"): every Refine step (the foil
-// finish ladder, the Forge's ✨ Refine) costs 10% more Dust, Maple Leaves and Gold Leaves (rounded up). The table above keeps the old numbers.
+// finish ladder, the Forge's ✨ Refine) costs 10% more Dust, Maple Leaves and Gold Leaves (rounded up), except an `exact` step (FINISH11), which is the table's price.
 const REFINE_COST_MULT = 1.1;
-REFINE_LADDER.forEach(st=>{ if(st.cost) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
+function refineStepOpen(st){ return !!st && res3ForgeTabOpen('refine', st.map); } // 2026-12-16 (ECON3, FINISH11): a step opens on its own Map; the admin / dev / reach check is the Forge tab's
+REFINE_LADDER.forEach(st=>{ if(st.cost && !st.exact) Object.keys(st.cost).forEach(k=> st.cost[k] = Math.ceil(st.cost[k] * REFINE_COST_MULT - 1e-9)); });
 function copyRefineRank(c){
   if(!c || !c.foil) return 0;
   const i = REFINE_LADDER.findIndex(r=> r.key === (c.finish || 'auto'));
@@ -19289,7 +19340,7 @@ function canAffordCost(c){ return (myCurrencies.dust||0) >= (c.dust||0) && (myCu
 function refineCard(id, idx){
   const i = idx != null && idx >= 0 ? idx : bestCopyIndex(id); if(i < 0 || !(myCardCopies[id]||[])[i]) return null; // 2026-10-18 (package NF): the Forge's picked copy
   const c = myCardCopies[id][i], r = copyRefineRank(c), next = REFINE_LADDER[r+1];
-  if(!next || !canAffordCost(next.cost)) return null;
+  if(!next || !refineStepOpen(next) || !canAffordCost(next.cost)) return null;
   myCurrencies.dust -= next.cost.dust||0; myCurrencies.gold -= next.cost.gold||0; myCurrencies.gems -= next.cost.gems||0; saveCurrencies();
   c.foil = true; if(next.key === 'auto') delete c.finish; else c.finish = next.key; // never sets shiny
   saveCardCopies();
@@ -20144,7 +20195,10 @@ function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCa
 function liveRefuse(cfg, errs){
   console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
   standardMatchActive = false; _stdDefsCache = null;
-  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(()=>{}, ()=>{});
+  // SECREV3 (2026-12-16): ranked goes back into the queue, once in 2 minutes (a refused rival matched again cannot loop it), and only once the
+  // abandon has landed: find_ranked_match hands back your own match while it is still active
+  const requeue = !cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000; if(requeue) liveRefuse.requeuedAt = Date.now();
+  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(r=>{ if(requeue && r && !r.error) findLiveRankedMatch(); }, ()=>{});
     const ch = sbClient.channel('live-match-'+cfg.matchId, {config:{broadcast:{self:false}}}), bye = ()=>{ try{ ch.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} };
     ch.on('broadcast', {event:'look'}, bye); // a side that joins later says hello with its look: tell it too
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
@@ -20190,6 +20244,7 @@ function startLiveRankedMatch(cfg){
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
   liveMatchSub = liveMatchChannel(cfg.matchId);
+  if(!cfg.friendly) liveDisputeWatch(matchState); // SECREV3 (2026-12-16): a result reported while this board still runs is disputed
   renderPlay();
   if(cfg.role==='host') broadcastLiveState(); // gives the peer its first real snapshot (opening hands, etc.)
 }
@@ -20285,7 +20340,8 @@ function leaveLiveMatch(){
   const m = matchState;
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
-    if(sbClient && m.liveMatchId) sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId}).then(()=>{}, ()=>{});
+    // SECREV3 (2026-12-16): leaving after the other side reported a result this board never reached disputes it (abandoning gave them the win)
+    if(sbClient && m.liveMatchId) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
   }
   cleanupLiveMatch();
 }
@@ -20332,6 +20388,41 @@ function liveTakeRating(m, r){
 }
 function liveResultRefresh(m){ try{ const el = matchState === m && document.querySelector('.winloss-card .live-result'); if(el) el.outerHTML = liveResultHTML(m); }catch(e){} }
 // SECDB1C_LIVE:END
+// SECREV3_DISPUTE:BEGIN (tests/secrev3-2026-12-16.js evaluates this block)
+// 2026-12-16 (package SECREV3, review M3): a ranked result the other side reports while this board still runs is disputed: the match
+// settles 'disputed' (no result, no rating change). A host could report a win and never end the peer's board; its lone report won after
+// 120 s. The row is read every 25 s while the tab shows (live_matches is not in the realtime publication); once the other's report is there,
+// the peer asks the host to send its state again and waits 15 s (an honest last state may be on its way), then disputes. The honest path
+// (the board ends, both report the same winner) is unchanged. Server: dispute_live_match (secrev3 SQL); before it, a draw report, which the
+// live report_live_match_result_v2 settles 'disputed' against the other's winner.
+const LIVE_DISPUTE_POLL_MS = 25000, LIVE_DISPUTE_GRACE_MS = 15000;
+function liveDisputeWatch(m){ setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS); }
+async function liveDisputeCheck(m){
+  if(matchState !== m || m.over || m.liveReported || m.liveDisputeAt || !sbClient) return; // the watch ends with the match, its report or a dispute
+  if(!document.hidden) try{
+    const { data, error } = await sbClient.from('live_matches').select('status, reports').eq('id', m.liveMatchId).maybeSingle();
+    if(!error && data && data.status !== 'active') return; // settled or abandoned: nothing left to watch
+    if(!error && data && data.reports && data.reports[m.liveOpponentId] && matchState === m && !m.over && !m.liveReported){
+      m.liveDisputeAt = Date.now();
+      if(m.liveRole === 'peer') sendLiveIntent({type: 'sync', fromSeat: m.liveMySeat}); // the host answers any intent with its state
+      setTimeout(()=> liveDispute(m), LIVE_DISPUTE_GRACE_MS); return; }
+  }catch(e){}
+  setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS);
+}
+function liveDisputeSend(m){
+  m.liveReported = true; liveReportCancel();
+  return sbClient.rpc('dispute_live_match', {p_match_id: m.liveMatchId}).then(r=> r.error && rpcMissing(r.error)
+    ? sbClient.rpc('report_live_match_result_v2', {p_match_id: m.liveMatchId, p_winner_id: null}) : r)
+    .then(r=> r && !r.error ? r.data : null, ()=> null);
+}
+async function liveDispute(m){
+  if(matchState !== m || m.over || m.liveReported) return; // the last state came in time: the normal report went
+  const d = await liveDisputeSend(m);
+  if(matchState !== m) return;
+  showToast(d && d.status === 'done' && !d.winner_id ? TX('toast.secrev3-disputed') : TX('dialog.your-opponent-left-the-match'), 'warn');
+  cleanupLiveMatch(); matchState = null; renderPlay();
+}
+// SECREV3_DISPUTE:END
 
 // ---- Async Arena runs vs ghost decks (2026-10-03) — see bramblewood-ghosts.js for the model:
 // a run is up to 7 wins (ends at 3 losses); at each win stage you fight a ghost of a deck that
@@ -20466,7 +20557,7 @@ function progressUnionCloud(cloud){
   Object.keys(PROGRESS_MERGE_KEYS).forEach(k=>{ try{
     const mine = localStorage.getItem(k), theirs = cloud && typeof cloud[k] === 'string' ? cloud[k] : null;
     const m = theirs == null ? mine : PROGRESS_MERGE_KEYS[k](mine, theirs);
-    if(m != null && m !== mine) localStorage.setItem(k, m);
+    if(m != null && m !== mine){ localStorage.setItem(k, m); expeditionSaveChanged(k); }
     if(m != null && m !== theirs) ahead = true; }catch(e){} });
   try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
   mySeenCardIds = null;
@@ -20477,6 +20568,13 @@ function progressUnionCloud(cloud){
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
 // 2026-12-02 (package PERSONAL2): cosmetics, profile choices and profile stats follow the account (owned union, worn newest, counters the larger)
 PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
+// ROGUE4 (2026-12-16): the Expedition save joins the progress blob on a microtask, after its module (which rides after this script) has loaded.
+function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
+  if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
+Promise.resolve().then(expeditionRegisterSave);
+// ROGUE4 (2026-12-16): after a pull or merge changed the save, stage 4's open screen reads it again (expeditionOnSaveChanged).
+let expeditionOnSaveChanged = null;
+function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
@@ -20504,6 +20602,21 @@ function progressPullDecision(o){
 }
 function progressPushAllowed(localScore, cloudScore, shrinkOk){ return !!shrinkOk || !(Number(cloudScore) > Number(localScore)); }
 // SAVE_GUARD_UI12:END
+// SAVEFAST1_PROGRESS:BEGIN (tests/savefast1-2026-12-16.js evaluates this block)
+// 2026-12-16 (SAVEFAST1, B6): the mark {uid, at, score, h} = the cloud row this device last merged or wrote. While the row keeps `at`, a load reads
+// only updated_at and a push is one conditional write (changed keys via progress_patch_v2); a moved row takes the read-merge-write path.
+const SAVEFAST1_PROGRESS_KEY = 'bw_progress_cloud_v1';
+let sf1PatchMissing = false; // progress_patch_v2 not applied: the whole blob goes
+function sf1ProgressMarkOf(uid){ try{ const v = JSON.parse(localStorage.getItem(SAVEFAST1_PROGRESS_KEY) || 'null'); return v && uid && v.uid === uid && typeof v.at === 'string' && v.at ? v : null; }catch(e){ return null; } }
+function sf1ProgressMark(uid, at, score, h){ try{ if(uid && at) localStorage.setItem(SAVEFAST1_PROGRESS_KEY, JSON.stringify({uid, at: String(at), score: Number(score) || 0, h: h || ''})); else localStorage.removeItem(SAVEFAST1_PROGRESS_KEY); }catch(e){} }
+function sf1ProgressDelta(base, snap){
+  if(!base || typeof base !== 'object') return null;
+  const set = {}, unset = [];
+  Object.keys(snap).forEach(k=>{ if(base[k] !== snap[k]) set[k] = snap[k]; });
+  Object.keys(base).forEach(k=>{ if(!(k in snap)) unset.push(k); });
+  return {set, unset};
+}
+// SAVEFAST1_PROGRESS:END
 const PROGRESS_SHRINK_OK_KEY = 'bw_progress_shrink_ok'; // set by Admin's resets after the wipe: the smaller blob may replace the cloud's once
 function progressShrinkOk(){ try{ return localStorage.getItem(PROGRESS_SHRINK_OK_KEY) === '1'; }catch(e){ return false; } }
 // UI12 (GG2): true when the cloud blob was read (and loaded or answered), false when the read failed (the account stays unsettled)
@@ -20512,6 +20625,21 @@ async function livePullProgress(){
   if(LiveData.available===false) return true; // no progress table: nothing in the cloud to protect
   const uid = cloudUserId;
   try{
+    // SAVEFAST1: the marked row (and no less here): only its updated_at is read
+    const mark = typeof sf1ProgressMarkOf === 'function' && !progressShrinkOk() ? sf1ProgressMarkOf(uid) : null;
+    if(mark && progressScore(progressSnapshot()) >= mark.score){
+      const { data: head, error: herr } = await sbClient.from('player_progress').select('updated_at').eq('profile_id', uid).maybeSingle();
+      if(herr){ if(liveTableMissing(herr)){ LiveData.available = false; return true; } return false; }
+      if(uid !== cloudUserId) return false;
+      if(head && Date.parse(head.updated_at) === Date.parse(mark.at)){
+        LiveData.available = true; LiveData.cloudProgress = {uid, score: mark.score};
+        const h = snapshotHash(progressSnapshot());
+        if(mark.h && h === mark.h) LiveData.progressPushedHash = h; // unchanged since: nothing to send
+        else if(cloudSyncSettled()) livePushProgress(true); else LiveData.progressPushPending = true;
+        return true;
+      }
+      sf1ProgressMark(null); // moved or gone: the whole blob, as before
+    }
     const { data, error } = await sbClient.from('player_progress').select('data, updated_at').eq('profile_id', uid).maybeSingle();
     if(error){ if(liveTableMissing(error)){ LiveData.available = false; return true; } return false; }
     if(uid !== cloudUserId) return false;
@@ -20523,13 +20651,14 @@ async function livePullProgress(){
     if(decision === 'pull'){
       Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
         v = migrateStoredNodeValue(k, v); // 2026-10-14: a blob pushed by an older build still names fights by the old ids (f-1 → 1-1)
-        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); }catch(e){} });
+        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
       try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
       mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
       try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
       try{ codexReloadSticky(); }catch(e){} // 2026-11-26 (FIXPACK1)
       try{ cos2Boot(); }catch(e){} // 2026-12-02 (package PERSONAL2): the pulled save's progress earns its cosmetics; the worn picks write the avatar record
       LiveData.progressPushedHash = progressUnionCloud(data.data) ? null : snapshotHash(progressSnapshot()); // 2026-11-26 (FIXPACK1): entries the cloud lacks go up on the next tick
+      if(typeof sf1ProgressMark === 'function'){ sf1ProgressMark(uid, data.updated_at, cloudScore, LiveData.progressPushedHash || ''); LiveData.progressCloudBlob = {uid, at: data.updated_at, data: data.data}; } // SAVEFAST1
       try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(Date.parse(data.updated_at))); }catch(e){}
       mapResumeTried = false; // MOBFIX1 (2026-12-15): the account's last place, if the player has not moved since the first resume (resumeLastMap)
       if(!matchState){ try{ if(currentTab==='home') renderHome(); else if(currentTab==='play') renderPlay(); }catch(e){} }
@@ -20558,17 +20687,35 @@ function livePushProgress(force){
   try{ localStorage.setItem(PROGRESS_LOCAL_AT_KEY, String(now)); }catch(e){}
   // 2026-11-26 (FIXPACK1): the cloud's merged lists are read (only those keys) and folded in first; no read, no write, so nothing shrinks
   const mk = Object.keys(PROGRESS_MERGE_KEYS), forget = ()=>{ if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = null; };
-  (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
+  const at = new Date(now).toISOString(), sf1 = typeof sf1ProgressMark === 'function';
+  // SAVEFAST1: a landed write marks the cloud's blob (an admin reset's does not)
+  const landed = (sent, hs)=>{ if(!sf1 || uid !== cloudUserId) return; if(shrinkOk){ sf1ProgressMark(null); return; } sf1ProgressMark(uid, at, score, hs); LiveData.progressCloudBlob = {uid, at, data: sent}; };
+  const full = ()=> (mk.length ? sbClient.from('player_progress').select(mk.map((k, i)=> 'm' + i + ':data->>' + k).join(',')).eq('profile_id', uid).maybeSingle() : Promise.resolve({data: null}))
     .then(({data: row, error: rerr})=>{
       if(rerr){ if(liveTableMissing(rerr)) LiveData.available = false; forget(); return; }
       if(row) progressUnionCloud(mk.reduce((o, k, i)=>{ o[k] = row['m' + i]; return o; }, {}));
       const snap2 = progressSnapshot(), h2 = snapshotHash(snap2); if(LiveData.progressPushedHash===h) LiveData.progressPushedHash = h2;
       // 2026-10-18 (R3-WP3): a failed push forgets its hash, so the 20 s tick sends it again instead of treating it as saved
-      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: new Date(now).toISOString()}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
+      sbClient.from('player_progress').upsert({profile_id: uid, data: (shrinkOk && score < cloudScore) ? Object.assign({}, snap2, {bw_progress_shrink_ok: '1'}) : snap2, updated_at: at}) // 2026-11-01: the server guard (guard_progress_shrink, applied 11-01) lets a smaller blob through only with this marker, sent on the one push an admin reset makes
         .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; else if(error && LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null;
-            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
+            if(!error && uid === cloudUserId){ LiveData.cloudProgress = {uid, score}; landed(snap2, h2); if(shrinkOk) try{ localStorage.removeItem(PROGRESS_SHRINK_OK_KEY); }catch(e){} } },
           ()=>{ if(LiveData.progressPushedHash===h2) LiveData.progressPushedHash = null; });
     }, forget);
+  const mark = sf1 && !shrinkOk ? sf1ProgressMarkOf(uid) : null;
+  if(!mark){ full(); return; }
+  // SAVEFAST1: one write, only while the row is the marked one (no row matched: it moved, so the full path runs)
+  const cb = LiveData.progressCloudBlob, base = cb && cb.uid === uid && cb.at === mark.at ? cb.data : null;
+  const send = useDelta=>{ const d = useDelta ? sf1ProgressDelta(base, snap) : null;
+    return (d ? sbClient.rpc('progress_patch_v2', {p_set: d.set, p_unset: d.unset, p_expect: mark.at, p_at: at})
+      : sbClient.from('player_progress').update({data: snap, updated_at: at}).eq('profile_id', uid).eq('updated_at', mark.at).select('updated_at'))
+      .then(({data: res, error})=>{
+        if(error){ if(d && rpcMissing(error)){ sf1PatchMissing = true; return send(false); } if(liveTableMissing(error)) LiveData.available = false; forget(); return; }
+        const stamp = d ? (typeof res === 'string' ? res : null) : (Array.isArray(res) && res[0] ? res[0].updated_at : null); // an odd answer: the full path
+        if(stamp && Date.parse(stamp) === now){ LiveData.cloudProgress = {uid, score}; landed(snap, h); return; }
+        sf1ProgressMark(null); // moved elsewhere (or kept by the guard)
+        if(stamp) forget(); else return full();
+      }, forget); };
+  try{ send(!sf1PatchMissing && !!base); }catch(e){ full(); }
 }
 // 2026-11-12 (package NET1): the blob is up to ~40 KB and went up on any change every 20 s (browsing the Codex changes the seen list); now at most
 // once a minute from the tick, and at once when the tab is hidden or closed, so nothing waits on a device that is put away
@@ -21328,8 +21475,8 @@ const FEATURE_SPOTS = [
   // it has its own default place (the Cart sits by the first fight); an admin can still drag it.
   {key:'nest', icon:'🪺', name:'Nest', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, pos:{x:12, y:68} /* MAPORDER1-B: clear of the Traveller's Cart, which shares 5-1 */, dialogue:'unlock_nest', tabs:['nest'], go:()=> switchTab('nest')},
   {key:'quests', icon:'📜', name:'Notices', mapNumber:4, get map(){ return mapIdAt(4); }, after:null, dialogue:'unlock_quests', tabs:['quests'], go:()=> openQuestsModal()},
-  // Pack A (Hedgerow Pouches) from Map 5; Map 3's boss gives one free first (MAP_FREE_PACKS).
-  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
+  // Pack A (Hedgerow Pouches) from Map 3 (2026-12-16, ECON3; was 5); Map 3's boss gives one free first (MAP_FREE_PACKS).
+  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:3, get map(){ return mapIdAt(3); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
   {key:'coop', icon:'👥', get name(){ return gdThemedName(); } /* RES3 (2026-10-26, B3): its own themed name */, get mapNumber(){ return GD_OPEN_AFTER_MAP; }, get map(){ return mapIdAt(GD_OPEN_AFTER_MAP); }, get after(){ const m = CONQUEST_MAPS.find(x=> x.id === mapIdAt(GD_OPEN_AFTER_MAP)); return m ? mapRewardNodeKey(m) : null; }, tabs:['coop'], go:()=> pl2OpenCoopPop('hollow')}, // PL2 (2026-10-25, PL1-3): the Group Dungeon on the map; DUNGEON1: its own card
   {key:'autobattle', adminOnly:true /* PL2 (2026-10-25, owner 22:28 #6: "Hide whisper's game for now - only for admin") */, mapHidden:true /* 2026-10-30 (UI6, X22): off the map for everyone, Admin too (ui6SpotOffMap) */, icon:'🧩', name:'Whisper’s Game', mapNumber:5, get map(){ return mapIdAt(5); }, get after(){ return nthFightKey(this.map, 2); }, dialogue:'unlock_autobattler', tabs:['autobattle'], go:()=>{ playSubTab = 'autobattle'; switchTab('play'); }},
   // The Skill Codex two maps after the Codex, the Map Codex two after that (2026-10-13). They're Codex pages, not map spots.
@@ -21338,8 +21485,8 @@ const FEATURE_SPOTS = [
   {key:'codex', icon:'📖', name:'Codex', mapNumber:7, get map(){ return mapIdAt(7); }, after:null, dialogue:'unlock_codex', tabs:['codex'], go:()=> switchTab('codex')},
   // 2026-10-13 (user: "Move the Arena to Map 11"; "the quest board can be moved into the caves and alcoves", Map 8).
   {key:'arena', icon:'🏟️', name:'The Arena', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, pos:{x:17, y:72} /* 2026-11-03 (ECON3, ECON2-10): beside the Map Codex, clear of 11-1 / 11-2 */, dialogue:'unlock_arena', tabs:['arena','ranking','friends','guild'], go:()=>{ playSubTab = 'arena'; switchTab('play'); }},
-  // Pack B (Tidemire Chests) from Map 8.
-  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
+  // Pack B (Tidemire Chests) from Map 7 (2026-12-16, ECON3; was 8).
+  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:7, get map(){ return mapIdAt(7); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
   // The Quest board (Map 9): from here, some conversations on the road turn into errands (mini-quests) on the Notices.
   {key:'questboard', icon:'📌', name:'Quest Board', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_questboard', tabs:['errands'], needs:'quests' /* 2026-10-24 (package MAP, owner 13:16 #20): it opens the Notices, so it waits for them */, go:()=> openQuestsModal('errands')},
   {key:'forge', icon:'🔨', name:'The Forge', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, dialogue:'unlock_forge', tabs:['forge'], go:()=>{ codexSubTab = 'forge'; switchTab('codex'); }},
@@ -22739,7 +22886,7 @@ const FIELD_ROWS_KEY = 'bramblewood_field_rows_v1', FIGHT_SERIAL_KEY = 'bramblew
 function fightSerial(){ try{ return Number(localStorage.getItem(FIGHT_SERIAL_KEY)) || 0; }catch(e){ return 0; } }
 function bumpFightSerial(){ try{ localStorage.setItem(FIGHT_SERIAL_KEY, String(fightSerial() + 1)); }catch(e){} }
 function fieldRowsSeen(){ try{ return JSON.parse(localStorage.getItem(FIELD_ROWS_KEY) || '{}') || {}; }catch(e){ return {}; } }
-function markFieldRow(key){ if(matchState && matchState.fxLib) return false; /* 🔬 the Effects library never marks a field row seen (2026-10-14) */ const st = fieldRowsSeen(); if(st[key] != null) return false; st[key] = fightSerial(); try{ localStorage.setItem(FIELD_ROWS_KEY, JSON.stringify(st)); }catch(e){} return true; }
+function markFieldRow(key){ if(matchState && (matchState.fxLib || matchState.mode === 'rogue' /* ROGUE4: a run writes nothing to the Codex */)) return false; /* 🔬 the Effects library never marks a field row seen (2026-10-14) */ const st = fieldRowsSeen(); if(st[key] != null) return false; st[key] = fightSerial(); try{ localStorage.setItem(FIELD_ROWS_KEY, JSON.stringify(st)); }catch(e){} return true; }
 // 2026-10-17 (raids: "make sure raid fields still use it correctly (and that admins see them)"): a row still "?" to the player shows its
 // words to an admin, as hidden skills do (hiddenSkillSet).
 function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled); }
@@ -23752,7 +23899,7 @@ function tentQuickCount(id, prev){
 // Now each match has an id (m.matchUid, carried in the resume save); the moment its result is decided it is written down
 // (RESOLVED_MATCH_KEY, the last 60) and its resume save is dropped, a resume save of a decided match is never offered or loaded, the
 // rewards of a match already decided are never paid twice, and Quit / Forfeit / Auto-win and the results' buttons wait (locked) until
-// the result's rewards are recorded (m.rewardRecorded, and the server's share settled when there is one).
+// the result's own record is in (m.rewardRecorded); the server's share settles in the background (SAVEFAST1, matchRewardSettled).
 const RESOLVED_MATCH_KEY = 'bramblewood_resolved_matches_v1';
 function matchUidOf(m){ if(!m) return null; if(!m.matchUid) m.matchUid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); return m.matchUid; }
 function resolvedMatchIds(){ try{ const a = JSON.parse(localStorage.getItem(RESOLVED_MATCH_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
@@ -23768,7 +23915,8 @@ function noteMatchResultDecided(m){
   if(m.mode === 'async') try{ clearAsyncMatchState(); }catch(e){} // the Async Arena's own save (Save & Exit) of this match
   return !was;
 }
-function matchRewardSettled(m){ return !m || !m.resultDecided || (!!m.rewardRecorded && !(m.fightReward && !m.fightReward.settled)); }
+// SAVEFAST1 (2026-12-16, B6, SAVEFAST1-2): the local record only; the server's share settles in the background (fightReward.settled pays once)
+function matchRewardSettled(m){ return !m || !m.resultDecided || !!m.rewardRecorded; }
 // The results' buttons (and the corner ✕ / 👀) stay locked, "Saving…", until the rewards are recorded; then they open by themselves.
 function lockResultButtonsUntilRecorded(m){
   if(matchRewardSettled(m)) return;
@@ -25733,7 +25881,7 @@ function renderAutobattleSubTab(body){
     body.innerHTML = `<div class="panel ab-panel ab-center">
       <div class="ab-big">${run.wins>=AutoB.AB.WIN_GOAL?'🏅':'🧩'}</div><h2>${escapeHtml(why)}</h2>
       <p class="ab-final"><b>${run.wins}</b> wins · ${run.losses} losses · ${run.fights} fights</p>
-      <div class="winloss-conquest-rewards">${rw.gold?`<span class="hud-pill forge-cur-gold">${mapleLeafIconHTML()} +${rw.gold} Maple Leaves</span>`:''}${rw.dust?`<span class="hud-pill forge-cur-dust">✨ +${rw.dust} Dust</span>`:''}${rw.metal?`<span class="hud-pill forge-cur-metal">🔩 +${rw.metal} Metal</span>`:''}</div>
+      <div class="winloss-conquest-rewards">${rw.gold?`<span class="hud-pill forge-cur-gold">${mapleLeafIconHTML()} +${rw.gold} Maple Leaves</span>`:''}${rw.dust?`<span class="hud-pill forge-cur-dust">✨ +${rw.dust} Dust</span>`:''}${rw.metal?`<span class="hud-pill forge-cur-metal">${TX('ui.ore1-plus', {n: rw.metal})}</span>`:''}</div>
       <div class="ab-history">${run.history.map(h=> `<span class="ab-h ${h.won?'w':h.draw?'d':'l'}" title="Fight ${h.n} vs ${escapeAttr(h.opp)}">${h.won?'W':h.draw?'D':'L'}</span>`).join('')}</div>
       <div class="ab-actions"><button class="btn primary big" id="abNewRunBtn">Start a new run</button></div></div>`;
     document.getElementById('abNewRunBtn').onclick = ()=>{ saveAbRun(null); abLastFight = null; rerender(); };
@@ -26027,8 +26175,8 @@ function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(
    mid-fight leaves that snapshot behind, and the next launch drops you straight back in.
    Quitting on purpose (or finishing) clears it. Async Arena keeps its own separate save. ---- */
 const RESUME_KEY = 'bramblewood_resume_match_v1';
-const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp']);
-const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */]; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
+const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */]);
+const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','rogue' /* ROGUE4 (2026-12-16): the run's fight */,'battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */]; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
@@ -26048,7 +26196,7 @@ function loadResumeSnapshot(){
 }
 // Story pass 2026-10-03 (US-07): an unfinished fight is OFFERED, not forced — Home opens with a
 // small "Resume / Discard" card instead of dropping you straight back into the match.
-const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight'};
+const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', rogue:'Expedition fight'};
 function tryResumeAbandonedMatch(){
   // 2026-10-08 (user: "Unfinished fight: makes the Play button a different colour and change the text
   // to Continue ... There is no option to discard or resume. Clicking the button continues."): no
@@ -26060,8 +26208,10 @@ function resumeAbandonedMatchNow(){
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
     resumeDerivedDefs(snap); // 2026-12-15 (package MOBFIX1): before the engine, which reads the card list once
-    const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null; // ROGUE4 (2026-12-16): the run's round rng, its draws so far
+    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
+    if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true; // + CONTENT13 (2026-11-07): a Drill Grounds fight // 2026-10-24 (package PRO): a PRO fight resumed is still unpaid; PREF: a reference-set fight too
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
@@ -26194,11 +26344,13 @@ function renderArenaSubTabInner(body, title){
           <span class="ar3-today-when" title="${escapeAttr(TX('ui.ar-rules-tip'))}">⏳ ${escapeHtml(TX('ui.ar-new-in', {h: hrsLeft}))}${tomorrow ? ` <span class="ar3-next" title="${escapeAttr('Tomorrow: ' + tomorrow.effects.map(f=> f.name).join(', '))}">→ ${tomorrow.effects.map(f=> f.icon).join('')}</span>` : ''}</span></div>
         <div class="ar3-fields">${arenaFieldShowcaseHTML(rs)}</div>
       </section>
+      ${coop ? '' : econ4ShelfHTML() /* 2026-12-16 (package ECON4) */}
     </div>`;
   { const f = body.querySelector('.ar3-pvp-foot'), c = body.querySelector('.ar3-chips'); if(f && c){ c.append(...f.children); f.remove(); } } // 2026-12-07 (package UXE): tickets, rank and Standard deck join the other pills: one status row above the first action
   arenaWireModes(body, ()=> renderArenaSubTab(body));
   body.querySelectorAll('[data-pl2-arena]').forEach(b=> b.addEventListener('click', ()=>{ pl2ArenaPane = b.dataset.pl2Arena; renderArenaSubTab(body); })); // PL2 (2026-10-25)
   wireArenaFieldShowcase(body);
+  econ4WireShelf(body, ()=> renderArenaSubTab(body));
 }
 // 2026-11-26 (UISWEEP2): one wiring for the Arena's and the Practice page's mode buttons (each exists on one of the two)
 function arenaFormatToggleHTML(std){
@@ -29868,7 +30020,7 @@ const PREMIUM_SPEND_USD = 10;
 let cloudPremium = false;
 function premiumFromProfile(row){ if(!row || typeof row !== 'object') return false; if(row.premium === true) return true; const v = Number(row.lifetime_spend_usd); return isFinite(v) && v > PREMIUM_SPEND_USD; }
 async function refreshPremiumFlag(){
-  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle(); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){}
+  try{ cloudPremium = false; if(typeof sbClient === 'undefined' || !sbClient || !cloudUserId) return; const { data, error } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('*').eq('id', cloudUserId).maybeSingle()); if(!error) cloudPremium = premiumFromProfile(data); }catch(e){} // SAVEFAST1
 }
 function isPremiumPlayer(){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof adminAllowed === 'function' && adminAllowed())) return true;
@@ -35458,6 +35610,7 @@ async function prefetchFightTicket(mode, nodeKey){
     const key = mode + '|' + (nodeKey||'');
     const t = fightTickets[key]; if(t && (t.pending || Date.now() - t.at < 30*60*1000)) return;
     fightTickets[key] = {pending:true, at:Date.now()};
+    await new Promise(r=> armOnFrames(r)); // 2026-12-16 (package PERFLAB1, B2): the first card-data hash of a session (about 130 ms of JS sha256) ran inside the node tap; now after the tap's paint (two frames)
     const { data, error } = await sbClient.rpc('start_fight', {p_mode: mode, p_node: nodeKey || null, p_deck: publicDeck(myDeckCounts) || {}, p_cards_hash: currentCardDataHash()});
     const row = Array.isArray(data) ? data[0] : data;
     if(error || !row || row.seed == null){ delete fightTickets[key]; return; }
@@ -35930,6 +36083,143 @@ function startConquestMatch(mapId, nodeKey, opts){
   if(!(opts && opts.noOpener)) try{ showVersusOpener(found.map || CONQUEST_MAPS.find(x=> x.id===mapId), node, myCharacter, enemyCharacter); }catch(e){}
   return true;
 }
+// ROGUE2_FIGHT:BEGIN (2026-12-16, package ROGUE4): an Expedition stop's fight on the real engine, paying nothing outside the run (ECON2B-1); tools/rogue/sim.js plays the same setup.
+function expeditionCtx(){ return {defs: referenceBaseDefs(), road: BramblewoodRogue.roadFrom(mainConquestMaps(), mapPoolIds)}; }
+function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
+// ROGUE4 (2026-12-16): read, change and write in one step (no copy held, so a cloud merge is never written over); a run that just ended is counted once.
+function expeditionUpdate(fn){
+  const R = BramblewoodRogue, s = expeditionLoad(), out = fn(s); if(!out) return out;
+  if(s.run && s.run.over && !s.run.counted) R.finishRun(s.meta, s.run, dungeonDayIndex());
+  try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
+  return out;
+}
+// ROGUE4 (2026-12-16): the army's '<id>~rg<L>' copies from the base cards at the run's levels, boons on top, never the collection.
+function expeditionArmyDeck(run, base, overlay){
+  const out = {};
+  Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
+    const L = Math.max(0, Math.round(Number(run.levels[id]) || 1)), p = run.patches[id] || {}, did = id + '~rg' + L;
+    const st = b.attack == null && b.health == null ? b : statsBeyondLevel(b, Math.max(cardBaseLevel(b), L));
+    const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: Object.assign(effectsAtLevel(b, L), p.add || {})});
+    if(b.attack != null) o.attack = Math.max(0, st.attack + (p.atk || 0)); if(b.health != null) o.health = Math.max(1, st.health + (p.hp || 0));
+    overlay[did] = o; out[did] = (out[did] || 0) + n; });
+  return out;
+}
+// ROGUE4 (2026-12-16): the stop's road node, a fresh seeded foe of its kind when a saved node is gone (a run never sticks), or a rival's ghost deck.
+function expeditionFoeNode(run){
+  const R = BramblewoodRogue, p = run.pending, f = p && p.foe; if(!f) return null;
+  if(f.ghost != null){ const [lo, hi] = R.EX.ACT_MAPS[run.act - 1], m = mainConquestMaps()[lo + Math.floor((hi - lo + 1) * (Math.max(1, run.row) - 1) / 3)]; if(!m) return null;
+    const node = {key: 'rival', kind: 'skirmish', name: 'Rival expedition', deck: BramblewoodGhosts.generateGhostDeck(referenceBaseDefs(), f.ghost, p.seed >>> 0), enemyLevel: R.armyLevel(run)};
+    NODE_MAP_HINT.set(node, m.id); return {mapId: m.id, node}; }
+  const find = g=>{ const m = g && CONQUEST_MAPS.find(x=> x.id === g.id), node = m && (m.nodes || []).find(n=> n.key === g.node); return node ? {mapId: m.id, node} : null; };
+  return find(f) || find(R.foeFor({road: R.roadFrom(mainConquestMaps(), ()=> [])}, run, p.kind, run.row, run.lane));
+}
+// ROGUE4 (2026-12-16): the decks (derived cards in matchDefsOverlay), the foe's setup, field and CPU, your bramble at the run's own top Health, the stop's seed.
+function expeditionFightSetup(run){
+  const foe = run && run.pending && run.pending.k === 'fight' ? expeditionFoeNode(run) : null; if(!foe) return null;
+  const {mapId, node} = foe;
+  matchDefsOverlay = {};
+  let enemyDeck = levelledEnemyDeck(node, node.deck || {}); matchLeaderGrantMap = prepareLeaderGrants(node);
+  const setup = {2: {hq: {}}}; applySkirmishSetup(setup, node);
+  const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); invalidateCardDefs();
+  // ROGUE4 (2026-12-16, ROGUE4-1): the foe at EX.FOE's share of its road strength (units' Attack and Health as '<id>~fo<k>' copies, leaders, bramble), a number or one per act.
+  const share = (BramblewoodRogue.EX.FOE || {})[run.pending.kind], sc = skirmishCastle(node), k = Number(Array.isArray(share) ? share[run.act - 1] : share) || 1, part = v=> Math.max(1, Math.round(v * k));
+  if(k !== 1){ const defs = getCardDefs(), tag = '~fo' + Math.round(k * 100), weak = id=>{ const d = defs[id]; if(!d || (d.attack == null && d.health == null)) return id;
+      const o = matchDefsOverlay[id + tag] = Object.assign({}, d, {id: id + tag, derivedFrom: d.derivedFrom || id, locked: false});
+      if(d.attack != null) o.attack = Math.round(d.attack * k); if(d.health != null) o.health = part(d.health); return id + tag; };
+    enemyDeck = Object.keys(enemyDeck).reduce((o, id)=>{ const w = weak(id); o[w] = (o[w] || 0) + enemyDeck[id]; return o; }, {});
+    if(setup[2].reserveLeaders) setup[2].reserveLeaders = setup[2].reserveLeaders.map(weak);
+    sc.character = Object.assign({}, sc.character, {health: part(sc.character.health)}); sc.hp = sc.character.health;
+    const hq = setup[2].hq; if(hq.shieldLayers) hq.shieldLayers = hq.shieldLayers.map(part); hq.shield = hq.maxShield = (hq.shieldLayers || []).reduce((a, b)=> a + b, 0); sc.shield = hq.shield; sc.total = sc.hp + sc.shield;
+    invalidateCardDefs(); }
+  return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: fightRules(mapId, node), cpu: cpuAiLevelForNode(mapId, node),
+    mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc,
+    myCastle: Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: run.maxHp, effects: {}}), seed: run.pending.seed >>> 0};
+}
+// ROGUE4 (2026-12-16): both sides dealt, your bramble at the run's Health, then the run's relics as perks (applyPerkRanks).
+function expeditionDeal(engine, f, run, stats, events){
+  const P = {1: engine.newPlayer(1, f.mine, f.myCastle), 2: engine.newPlayer(2, f.enemyDeck, f.sc.character)}, s = f.setup;
+  P[1].hq.hp = Math.max(1, Math.min(P[1].hq.maxHp, Math.round(run.hp)));
+  Object.assign(P[2].hq, s.hq); if(s.hq.shieldLayers) P[2].hq.shieldLayers = s.hq.shieldLayers.slice();
+  if(s.reserveLeaders) P[2].reserveLeaders = s.reserveLeaders.slice(); if(s.openingExtra) P[2].openingExtra = s.openingExtra; P[2].loopCards = [];
+  engine.draw(P[1], 3, 'A', stats, events); engine.draw(P[2], 3, 'B', stats, events);
+  applyPerkRanks(BramblewoodRogue.relicRanks(run), engine, P[1], stats);
+  if(f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events || []);
+  return P;
+}
+// ROGUE4 (2026-12-16): a run fight's rng restarts each round from (stop seed, round) and counts its draws (m.rogue.rn), so a refresh deals the same round.
+function expeditionRng(rg){ let cur = null; const rnd = ()=>{ rg.rn = (rg.rn || 0) + 1; return cur(); };
+  rnd.round = (r, skip)=>{ cur = seededRng(hashStr(rg.seed + ':' + r)); rg.rn = 0; for(let i = 0; i < (skip | 0); i++) rnd(); }; rnd.round(0); return rnd; }
+// ROGUE4-2 (2026-12-16): a started fight is never fought again: it resumes from its snapshot, else it counts as lost; null when no fight waits.
+function expeditionFightRule(run, snap){
+  const p = run && !run.over && run.pending; if(!p || p.k !== 'fight') return null;
+  if(!p.live) return 'start';
+  return snap && snap.mode === 'rogue' && snap.matchUid === p.live ? 'resume' : 'lost';
+}
+function expeditionFightLost(runId){ return expeditionUpdate(s=> !!s.run && s.run.id === runId && BramblewoodRogue.fightDone(expeditionCtx(), s.run, false, 0, Date.now())) ? 'lost' : false; }
+// ROGUE4 (2026-12-16): the one entry for stage 4's screens: 'started', 'resumed', 'lost', or false when there is nothing to do.
+function startExpeditionFight(){
+  if(typeof BramblewoodRogue === 'undefined' || matchState) return false;
+  const run = expeditionLoad().run, rule = expeditionFightRule(run, loadResumeSnapshot()); if(!rule) return false;
+  if(rule === 'resume') return resumeAbandonedMatchNow() ? 'resumed' : expeditionFightLost(run.id);
+  if(rule === 'lost') return expeditionFightLost(run.id);
+  const f = expeditionFightSetup(run); if(!f) return false;
+  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules}, rng = expeditionRng(rogue);
+  const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
+  const players = expeditionDeal(engine, f, run, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
+  rng.round(1); currentMatchSeed = f.seed;
+  matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
+    mode: 'rogue', active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: count(f.mine), 2: count(f.enemyDeck)},
+    speedMult: 2, aiLevel: f.cpu, battleMode: f.mode, opponentName: f.node.name, leaderDefId: null, leaderUid: null, _rogueRng: rng, rogue, // spec 3: Fast speed
+    conquestNode: f.node.key === 'rival' ? null : {mapId: f.mapId, nodeId: f.node.key, kind: f.node.kind, name: f.node.name}}; // the map's ground, light and music
+  const uid = matchUidOf(matchState);
+  if(!expeditionUpdate(s=>{ const p = s.run && s.run.id === run.id && s.run.pending; if(!p || p.k !== 'fight' || p.live) return false;
+    p.live = uid; s.run.updatedAt = Math.max(Date.now(), (s.run.updatedAt || 0) + 1); return true; })){ matchState = null; return false; }
+  lastBoardSig = {1: null, 2: null}; knownBoardUids = new Set();
+  renderPlay();
+  if(f.kind === 'elite' || f.kind === 'boss') try{ showVersusOpener(CONQUEST_MAPS.find(x=> x.id === f.mapId), f.node, f.myCastle, f.sc.character); }catch(e){} // spec 3: elites and bosses only
+  return 'started';
+}
+// ROGUE4 (2026-12-16): the result into the run once (a draw ends it too); pays nothing elsewhere; {won, hp, over} or null.
+function settleExpeditionFight(m){
+  if(!m || m.mode !== 'rogue' || !m.rogue || m.rogue.settled || m.rewardDuplicate || typeof BramblewoodRogue === 'undefined') return null;
+  m.rogue.settled = true;
+  const won = m.winner === 1, hp = won ? Math.max(0, m.players[1].hq.hp) : 0; let out = null;
+  expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
+    if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, won, hp, Date.now())) return false;
+    out = {won, hp: run.hp, over: run.over}; return true; });
+  return (m.rogueResult = out);
+}
+// ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
+function expeditionDecideNow(m){
+  if(!m || m.mode !== 'rogue' || m.resultDecided) return false;
+  const a = m.players[1].hq.hp <= 0, b = m.players[2].hq.hp <= 0; m.winner = m.forcedWinner != null ? m.forcedWinner : (a && b ? 0 : a ? 2 : 1);
+  noteMatchResultDecided(m); settleExpeditionFight(m); return true;
+}
+// ECON2B-1 (2026-12-16): the week's pick grants only a live card a run could offer (BramblewoodRogue.offerable); a bad id is refused and the pick waits.
+function expeditionPickOk(id){ const base = referenceBaseDefs(); return typeof id === 'string' && id !== HERO_ID && Object.prototype.hasOwnProperty.call(base, id) && BramblewoodRogue.offerable(base[id]); }
+function expeditionClaimPick(i){
+  let id = null;
+  expeditionUpdate(s=>{ const p = s.meta.pick, want = p && Number.isInteger(i) ? p.o[i] : null; if(!expeditionPickOk(want)) return false; id = BramblewoodRogue.takePick(s.meta, i); return !!id; });
+  if(id) try{ unlockCardForPlayer(id, 'expedition'); }catch(e){}
+  return id;
+}
+// ROGUE4 (2026-12-16): admin console hook until stage 4's screens: bwExpedition.play(lane) walks a run (new if none) to its next fight and starts it.
+const bwExpedition = {
+  state: ()=> expeditionLoad(),
+  play(lane, starter){
+    if(!adminModeEnabled || typeof BramblewoodRogue === 'undefined') return false;
+    const R = BramblewoodRogue, ctx = expeditionCtx();
+    expeditionUpdate(s=>{ if(!s.run || s.run.over) s.run = R.newRun('dev' + Date.now(), starter || 'riverbank', Date.now());
+      const run = s.run;
+      for(let k = 0; k < 40 && !run.over && !(run.pending && run.pending.k === 'fight'); k++){ const p = run.pending;
+        if(!p){ const st = R.reachable(run).find(x=> x.lane === lane) || R.reachable(run)[0]; if(!st || !R.enter(ctx, run, st.lane, Date.now())) break; continue; }
+        if(!R.choose(ctx, run, p.k === 'camp' ? {pick: 'rest'} : p.k === 'shop' ? {leave: true} : p.k === 'event' ? {pick: 1} : {skip: true}, Date.now())) break; }
+      return true; });
+    return startExpeditionFight();
+  },
+};
+try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
+// ROGUE2_FIGHT:END
 // Versus opener (2026-10-05, immersion #3 "rivals with presence"): a short beat before each
 // skirmish — your banner on the left, the rival's on the right, a line of trash talk, then the
 // board. Bosses get a longer, heavier entrance. Tap anywhere to skip. A rival always says the same
@@ -40070,7 +40360,7 @@ function packEditorCardHTML(p, i){
       <label>Cards per pack <input class="pe-in" type="number" min="1" max="20" data-k="cards" value="${p.cards||PACK_DEFAULT_CARDS}"></label>
       <label>Pool <input class="pe-in" type="number" min="1" data-k="pool" value="${p.pool||1}" title="Cards whose From is this pack pool"></label>
       <label>👑 Krooni <input class="pe-in" type="number" min="0" data-k="kroon" value="${p.kroon||0}"></label>
-      <label>🔩 Metal <input class="pe-in" type="number" min="0" data-k="metal" value="${p.metal||0}"></label>
+      <label>🔶 Ore <input class="pe-in" type="number" min="0" data-k="metal" value="${p.metal||0}"></label>
       <label>Level-up chance <input class="pe-in" type="number" min="0" max="1" step="0.01" data-k="levelChance" value="${p.levelChance||0}"></label>
       ${'' /* 2026-10-23 (package RW3, DV4: "Packs outputs can never be changed by anything"): the "One new card guaranteed" box is gone; rollPackCards no longer reads newGuaranteed */}
       <label class="pe-chk"><input class="pe-in" type="checkbox" data-k="comingSoon" ${p.comingSoon?'checked':''}> Coming soon (not on sale)</label>
@@ -42759,7 +43049,7 @@ function renderMatchUI(){
         ${(!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
-          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
+          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
           ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
@@ -42970,6 +43260,7 @@ function renderMatchUI(){
         if(first) popTutorialRewardStep(()=> openDeckTopUpStep(tutorialRewards2(pick, true /* RW5: the grant may draw them */), onToMap), onToMap); else onToMap();
         return;
       }
+      if(mode==='rogue'){ endMatch(); return; } // ROGUE4 (2026-12-16): the result is in the run already; stage 4 opens the Expedition here
       if(mode==='dungeon'){
         // Win -> straight into the next stage's fight (startDungeonFight reads the just-saved
         // run and continues it). Run complete or failed -> resolveRound's dungeon branch has
@@ -46757,9 +47048,9 @@ function drawFlipNewHandCards(m, strip){
 }
 function drawFlipVfx(cards, deck, baseDelay){
   if(!fxAtLeast('med')) return;
-  const d = deck.getBoundingClientRect();
+  const d = deck.getBoundingClientRect(), rects = cards.map(el=> el.getBoundingClientRect()); // 2026-12-16 (PERF2, B2): every rect is read before the first card is moved (a read after each card's write forced a layout per card at the start of a fight)
   cards.forEach((el, i)=>{
-    const r = el.getBoundingClientRect(); if(!r.width) return;
+    const r = rects[i]; if(!r.width) return;
     // 2026-10-16 (user: "Card backings -> 4 types…"): the drawn card shows its own kind's back as it flips over
     const back = document.createElement('div'); back.className = 'draw-back ' + cardBackClass(el.getAttribute('data-defid') || (el.querySelector('[data-defid]')||{getAttribute:()=>null}).getAttribute('data-defid')); back.setAttribute('aria-hidden','true'); el.appendChild(back);
     const delay = (baseDelay||0) + i*0.09;
@@ -49725,6 +50016,7 @@ function fightRecoverRound(m, r0){
     const ev = [];
     fightSafe(()=>{ if(m.engine.roundStart && m.mode!=='tutorial' && m.mode!=='liveRanked') m.engine.roundStart(m.players, m.round, m.sideOf || (id=> id===1?'A':'B'), m.stats, ev); }, 'roundStart');
     fightSafe(()=>{ m.engine.draw(m.players[1], 1, 'A', m.stats, ev); m.engine.draw(m.players[2], 1, 'B', m.stats, ev); }, 'draw');
+    if(m._rogueRng) m._rogueRng.round(m.round); // ROGUE4 (2026-12-16): the run's rng per round (expeditionRng)
     ev.forEach(x=> fightSafe(()=> pushLog(x)));
     fightSafe(renderMatchUI, 'renderMatchUI');
 }
@@ -49798,6 +50090,7 @@ async function resolveRoundCore(opts){
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, m.round%2===0 ? 1 : 2); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
+  if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0; // 2026-10-16: the round is fought (see resolveRound's recovery)
   // Wait-timer rework (2026-09-20, per explicit request: "decrement at start of turn (not end of
@@ -50198,6 +50491,7 @@ async function resolveRoundCore(opts){
     noteMatchResultDecided(m); // 2026-10-21 (package ED, owner #9): written down at once; its resume save goes; a stale copy pays nothing (m.rewardDuplicate)
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;
     m.winner = (m.forcedWinner!=null) ? m.forcedWinner : ((p1dead&&p2dead)?0:(p1dead?2:1));
+    if(m.mode === 'rogue') settleExpeditionFight(m); // ROGUE4 (2026-12-16): into the run at once, before the end animations
     dbgJ('end', {winner: m.winner, reason: m.endReason || null}); dbgUpload('end'); // MOBFIX1: the admin's debug journal goes up with the result
     if(m.xpBefore == null) m.xpBefore = loadXp().xp; // 2026-10-18 (package RW follow-up): the results' XP bar fills from here
     // 2026-10-15 (user: "Earthquake and Player victory should be logs in the log."): the result is the log's last line.
@@ -50223,8 +50517,8 @@ async function resolveRoundCore(opts){
     // Tutorial (2026-09-23, batch #28) excluded for the same reason Sandbox is: a scripted
     // onboarding fight against a fixed Basics-tier opponent isn't a real result and shouldn't
     // pollute the player's actual win/loss ledger.
-    if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
-    try{ if(!['pc','sandbox','tutorial','liveRanked'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
+    if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: ECON2B-1 */ && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
+    try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
     if(QUEST_COUNTING_MODES.has(m.mode) && m.mode!=='liveRanked'){
       try{ recordRecentOpponent({name: m.opponentName || (m.conquestNode && m.conquestNode.name) || (m.raidBoss && m.raidBoss.name) || 'Computer', mode: m.mode, deck: opponentDeckFromMatch(m), result: m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw'), standard: !!m.standard || undefined, myDeck: m.standard ? 'Standard deck' : ((getActiveDeck() || {}).name || undefined)}); }catch(e){} // 2026-10-21 (package AR): + your deck's name and the format, for the Profile's match log
     }
@@ -50247,7 +50541,7 @@ async function resolveRoundCore(opts){
     // personal result, not hot-seat/Conquest/Sandbox/tutorial), but ALSO gated on being signed
     // in (see logMatchHistory's own comment) — unlike the local win/loss ledger, this persists
     // the full event log server-side, so it only makes sense for a durable account.
-    if(m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop') logMatchHistory(m); // + COOP2 (no history label for it yet)
+    if(m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: no server calls */) logMatchHistory(m); // + COOP2 (no history label for it yet)
     if(m.mode==='tutorial' && m.winner!==1 && !m.adminTest) noteTutorialProgress({level:3, lostAt:Date.now()});
     if(m.mode==='tutorial' && m.winner===1){
       const firstTime = !loadTutorialDone();
@@ -50587,6 +50881,7 @@ async function resolveRoundCore(opts){
     { const chilled = drawEvents.filter(ev=> ev.type==='fieldTick' && ev.field==='frozen').map(ev=> ev.uid); if(chilled.length){ m._fieldChilled = chilled; try{ SoundKit.freezeChime(); }catch(e){} } }
     m.engine.draw(m.players[1], 1, 'A', m.stats, drawEvents);
     m.engine.draw(m.players[2], 1, 'B', m.stats, drawEvents);
+    if(m._rogueRng) m._rogueRng.round(m.round); // ROGUE4 (2026-12-16): the run's rng per round (expeditionRng)
     noteSpawnOrigins(drawEvents); // 2026-10-31 (package UI8, AA5): a castle's spawn (the Trojan Horse's Raider) bounces out of its bramble
     try{ fieldGapStamp(drawEvents, m); }catch(e){} // 2026-10-23 (package FX4): two field numbers on one unit, a small gap apart
     try{ funkyStamp(drawEvents, m); }catch(e){} // FIELD3 (2026-12-01): a Funky Spores burst's throw and its statuses after it
@@ -51606,7 +51901,7 @@ async function acceptDrawOffer(){
   m.forcedWinner = 0; m.endReason = 'drawOffer';
   await resolveRound();
 }
-const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp']);
+const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue' /* ROGUE4: a forfeit ends the run */]);
 async function forfeitMatch(){
   const m = matchState; if(!m || m.over || m.resolving || m.resultDecided || !FORFEIT_MODES.has(m.mode)) return; // + decided (2026-10-21, package ED)
   // 2026-10-08 playtest: an in-game dialog (not the browser's), and Forfeit is the cancel-focused choice
@@ -52074,6 +52369,7 @@ function showCoachTip(tip, anchorEl){
     }
     b.classList.remove('anchor-lost');
     if(tip.action && tip.done && matchState && tip.done(matchState)){ markCoachSeen(tip.id); hideCoachTip(); setTimeout(maybeShowCoachTip, 500); return; }
+    b.classList.remove('uxe-dock'); // 2026-12-16 (package PERFLAB1, B5): measure the tip undocked every tick; measured docked, the tip flipped docked / undocked every 250 ms (CLS 0.05 a flip, 0.37 a fight)
     const r = anchorEl.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight, W = window.innerWidth, H = window.innerHeight;
     let x = Math.max(8, Math.min(W - bw - 8, r.left + r.width/2 - bw/2));
     let y = r.top - bh - 14, below = false;
@@ -52097,11 +52393,10 @@ function showCoachTip(tip, anchorEl){
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
     // 2026-12-07 (package UXE): on a phone a passive tip that would sit over the board docks as a slim banner between the board and your hand (left of Pass), so it covers no unit and no landing slot; Got it stays a 40 px target
-    b.classList.remove('uxe-dock');
     if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
-      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
+      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect(), gd = document.getElementById('dropDiscard'), grr = gd && gd.getBoundingClientRect(); // 2026-12-16 (PERFLAB1): reviewed in the lagscan baseline: one more rect read in the 250 ms tip tick, in the same read block as the others
       if(br && hr && hr.height > 0 && ((y < br.bottom && y + bh > br.top) || y + bh > hr.top + 2 /* 2026-12-08 (UXH): a tip over your hand or Pass (the Wait tip) docks too */)){
-        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        b.style.setProperty('--dock-w', Math.max(200, Math.min(pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8, grr && grr.width > 0 && grr.left > W/3 ? grr.left - 6 : W - 8) - 8)+'px'); /* 2026-12-16 (package PERFLAB1): the banner ends at the Graveyard too (it sat over it: a tap there hit Got it) */ b.classList.add('uxe-dock');
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
@@ -52456,7 +52751,7 @@ function cos2AfterClear(node, was){
   cos2Granted(got);
 }
 // a finished fight: the profile stats (road, skirmish, PvP, Arena, Async; not Practice, Sandbox or tests) and one drop roll on a won skirmish
-const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice']);
+const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice', 'rogue' /* ROGUE4: ECON2B-1, a run's fights earn no profile cosmetics */]);
 function cos2FightEnd(m){
   if(!m || m._cos2Done) return; m._cos2Done = true;
   if(COS2_UNCOUNTED.has(m.mode) || m.fxLib || m.testKit || m.adminTest || m.proFight || m.towerReplay) return;
@@ -52553,9 +52848,34 @@ function cos2HintText(s, it){
     case 'level': return TX('ui.cos2-hint-level', {n: s.level});
     case 'achievement': return ad ? TX('ui.cos2-hint-ach', {name: _t(ad.title)}) : TX('ui.cos2-hint-later');
     case 'arena': return s.rank ? TX('ui.cos2-hint-rank', {rank: _t(s.rank.charAt(0).toUpperCase() + s.rank.slice(1))}) : TX('ui.cos2-hint-later');
+    case 'laurels': return TX('ui.econ4-hint', {n: s.price}); // 2026-12-16 (package ECON4, LAUREL1)
     default: return TX('ui.cos2-hint-later');
   }
 }
+// 2026-12-16 (package ECON4, LAUREL1, ECON2B-5): the Laurel shelf in the Arena tab: six cosmetics bought with Laurels (earned in the Arena, kept on this device); a second tap buys
+let econ4Pend = null;
+const econ4Laurels = ()=> Math.max(0, Math.floor(Number(myCurrencies && myCurrencies.laurels) || 0));
+function econ4Buy(id){
+  const r = COS.buy(id, {have: econ4Laurels, spend: n=>{ if(econ4Laurels() < n) return false; myCurrencies.laurels = econ4Laurels() - n; saveCurrencies(); return true; }});
+  if(r.ok){ const it = COS.item(id); try{ showToast(TX('ui.econ4-bought', {name: it.name}), 'good'); }catch(e){} try{ SoundKit.reward && SoundKit.reward(); }catch(e){} }
+  return r;
+}
+function econ4ShelfHTML(){
+  const c = COS.load(), have = econ4Laurels(), items = COS.shelf().sort((a, b)=> a.source.price - b.source.price);
+  if(!items.length) return '';
+  const tiles = items.map(it=>{ const own = COS.isOwned(it.id, c), on = own && COS.worn(cos2SlotFor(it, cos2Ctx()), c) === it.id, price = it.source.price, short = !own && have < price, ask = econ4Pend === it.id;
+    const sub = own ? (on ? TX('ui.cos2-worn') : TX('ui.cos2-wear-it')) : short ? TX('ui.econ4-need', {n: price - have}) : ask ? TX('ui.econ4-again') : `${CURRENCY_META.laurels.glyph} ${price}`;
+    return `<button type="button" class="cos2-tile${own ? '' : short ? ' is-locked' : ''}${on ? ' is-on' : ''}" data-econ4-id="${escapeAttr(it.id)}" style="--cos-r:${cos2RarColor(it.rarity)}" ${short ? 'aria-disabled="true"' : ''} aria-label="${escapeAttr(`${it.name}, ${rarityLabelOf(it.rarity)}, ${own ? sub : price + ' ' + CURRENCY_META.laurels.label}`)}">
+      <span class="cos2-glyph" aria-hidden="true">${cos2GlyphHTML(it)}</span><span class="cos2-nm">${escapeHtml(it.name)}</span><small>${escapeHtml(sub)}</small></button>`; }).join('');
+  return `<section class="ar3-panel ar3-shelf" aria-label="${escapeAttr(TX('ui.econ4-shelf'))}"><div class="ar3-today-head"><h3>${CURRENCY_META.laurels.glyph} ${escapeHtml(TX('ui.econ4-shelf'))}</h3><span class="ar3-chip"><span aria-hidden="true">${CURRENCY_META.laurels.glyph}</span> <b>${have}</b></span></div><div class="cos2-grid">${tiles}</div></section>`;
+}
+function econ4WireShelf(body, redraw){
+  body.querySelectorAll('[data-econ4-id]').forEach(b=> b.addEventListener('click', ()=>{
+    const id = b.dataset.econ4Id, it = COS.item(id); if(!it) return;
+    if(COS.isOwned(id)){ COS.wear(cos2SlotFor(it, cos2Ctx()), id); COS.markSeen([id]); cos2SyncAvatar(); try{ livePushProgress(false); }catch(e){} econ4Pend = null; redraw(); const w = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(w) w.focus({preventScroll: true}); return; }
+    if(b.getAttribute('aria-disabled') === 'true'){ try{ showToast(TX('ui.econ4-need', {n: it.source.price - econ4Laurels()}), 'warn'); }catch(e){} return; }
+    if(econ4Pend !== id){ econ4Pend = id; redraw(); const t = body.querySelector(`[data-econ4-id="${CSS.escape(id)}"]`); if(t) t.focus({preventScroll: true}); return; } // the redraw keeps the focus, so Enter twice buys
+    econ4Pend = null; requireSignIn('to buy from the Laurel shelf', ()=>{ econ4Buy(id); redraw(); }); })); } // guests sign in first (econ2 spec)
 // the profile card's strip: badges, collection level, stat lines, the showcase card and the Wardrobe button
 function cos2StripHTML(){
   const ctx = cos2Ctx(), prof = COS.profile(), c = COS.load(), defs = getCardDefs(), nB = COS.badgeSlots(ctx), nL = COS.statLineSlots(ctx), open = new Set(COS.statsOpen(ctx).map(s=> s.id));
@@ -62050,7 +62370,7 @@ function renderForge(){
       <div class="forge-wallet" aria-label="Forge currencies">
         <span class="forge-coin dust" title="Magic Dust">✨ ${myCurrencies.dust||0}</span>
         <span class="forge-coin gold" title="Maple Leaves">${mapleLeafIconHTML()} ${myCurrencies.gold||0}</span>
-        ${metal ? `<span class="forge-coin metal" title="Metal, from defeating Conquest leaders">🔩 ${metal}</span>` : ''}
+        ${metal ? `<span class="forge-coin metal" title="${escapeAttr(TX('ui.ore1-forge-tip'))}">🔶 ${metal}</span>` : ''}
         ${forgeMode === 'castles' ? `<span class="forge-coin blossoms" data-cur-kind="blossoms" title="${escapeAttr(TX('ui.econ1-blossoms-tip'))}">${CURRENCY_META.blossoms.glyph} ${myCurrencies.blossoms||0}</span>` : '' /* 2026-10-30 (ECON1): only on Reinforce, where they are spent */}
       </div>
     </div>
@@ -62606,11 +62926,11 @@ function rollMateriaDrops(node, isFirstClear, rank){
 //   Blacksmith 18 (bosses' first clears since Map 11 have paid the Materia it uses) · Finish 24 (foils are 1-2% of cards: a few by then)
 //   Reinforce 28 (Maps 21-40's harder decks; still teased as a locked "?" from Map 11) · Socket 34 (Unique cards reach the road on Map 30).
 // The list is decision RES4-2. Was 11 / 11 / 12 / 13 / 13 / 15 / 17 / 20 (RES3).
-const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:24, castles:28, enchant:34};
+const RES3_FORGE_TAB_MAP = {upgrade:11, facility:13, fuse:14, raid:15, smith:18, refine:11 /* 2026-12-16 (ECON3, FINISH11): was 24; Foil and Hex open here, the other finishes on REFINE_MAP_REST */, castles:28, enchant:34};
 const RES3_FORGE_TAB_TEASED = new Set(['castles']);
-function res3ForgeTabOpen(k){
+function res3ForgeTabOpen(k, mapOverride){
   if((typeof adminModeEnabled !== 'undefined' && adminModeEnabled) || (typeof devModeEnabled !== 'undefined' && devModeEnabled)) return true;
-  const need = RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
+  const need = mapOverride != null ? mapOverride : RES3_FORGE_TAB_MAP[k]; if(need == null) return true;
   let reach = 999; try{ reach = playerMapReach(); }catch(e){} return reach >= need;
 }
 function res3ForgeTabShown(k){ return res3ForgeTabOpen(k) || RES3_FORGE_TAB_TEASED.has(k); }
@@ -62635,7 +62955,7 @@ const FORGE_MODES = {
 function forgeReadyFor(id){
   if(forgeMode==='smith' || forgeMode==='facility' || forgeMode==='raid') return false; // + the ⬆️ Upgrades tab (2026-10-18, package DK); + the 🐙 Raid tab (2026-10-19, package RC)
   if(forgeMode==='fuse'){ const d = getCardDefs()[id]; return !!d && fuseAllCountFor(id, maxCopiesForRarity(d.rarity)) > 0; } // 2026-10-19 (package FG): it has extras
-  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && canAffordCost(nx.cost)); }
+  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && refineStepOpen(nx) && canAffordCost(nx.cost)); }
   if(forgeMode==='enchant'){ const d = getCardDefs()[id]; if(!d || !cardHasSocket(d)) return false; socketsNormalize(id); const st = materiaStore(), m = myCardSockets[id] || {}; // 2026-10-24 (package H1): a copy with an empty socket, a gem and the apply cost
     const cap = socketSlotsOf(d); return (myCardCopies[id]||[]).some(c=> c && c.uid && gemParts(m[c.uid]).length < cap) && socketGemChoices().some(k=> (st[k.id]||0) > 0) && canAffordCost(socketCost(d, 'apply')); } // CONTENT3: a free socket (Socket N), Greater gems too
   const L = getCardLevel(id); return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false));
@@ -62703,7 +63023,8 @@ function refineAnvilHTML(id, sel){
     <div class="rf-ladder" aria-label="Finish ladder">${ladder}</div>
     <p class="forge-note">${(myCardCopies[id]||[]).length > 1 ? escapeHtml(TX('ui.fg-finish-this-copy', {n:(myCardCopies[id]||[]).length})) : escapeHtml(TX('ui.fg-finish-only-copy'))} ${copy && copy.shiny ? 'It stays Shiny.' : ''}</p>
     ${next ? `
-      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost)?'':'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
+      ${refineStepOpen(next) ? '' : `<p class="forge-note">${escapeHtml(TX('ui.finish11-locked', {finish: _t(next.label), n: next.map}))}</p>`}
+      <button type="button" class="btn primary forge-act" id="forgeRefineBtn" ${canAffordCost(next.cost) && refineStepOpen(next) ? '' : 'aria-disabled="true"'}>✨ <span class="fg-refine-verb">${escapeHtml(TX('ui.fg-refine-name'))}</span> → <span>${escapeHtml(_t(next.label))}</span>${btnCostHTML(next.cost)}</button>
     ` : `<p class="forge-note forge-done">The finest finish there is. 🏆</p>`}`;
 }
 // 2026-10-24 (package H1, owner decision H1): the 💎 Socket tab. Works on one copy (the copy picker / copies sheet): its socket empty
@@ -64012,8 +64333,10 @@ const WILDPATH_KEY = 'bramblewood_wildpaths_v1';
 // Wildpath effects that are live (2026-10-13): applied to your side at the start of every Conquest fight. The rest of the
 // marks still read "preview" in their detail panel until their engine hooks exist.
 const WILDPATH_LIVE = new Set(['r1','r2','r3','r4','r5','r6','r7','t1','t2','t3','t4','t5','t6','t7','b1','b2','b3','b4','b5','b6','b7', 'r8','t8','b8' /* CONTENT18: the card marks */]);
-function applyWildpathPerks(engine, pl, stats){
-  const rk = wildpathRanks(); if(!pl || !Object.keys(rk).length) return;
+function applyWildpathPerks(engine, pl, stats){ applyPerkRanks(wildpathRanks(), engine, pl, stats); }
+// ROGUE4 (2026-12-16): the perks from any ranks {id: rank}: the Wildpaths' own (above) and an Expedition run's relics (BramblewoodRogue.relicRanks)
+function applyPerkRanks(rk, engine, pl, stats){
+  if(!pl || !rk || !Object.keys(rk).length) return;
   const r = id=> rk[id] || 0, perks = {};
   if(r('r1')){ pl.hq.hp += 2*r('r1'); pl.hq.maxHp += 2*r('r1'); }
   if(r('b1')) pl.lumber = (pl.lumber||0) + r('b1');
@@ -64678,7 +65001,7 @@ async function importDeckCodeFlow(btnEl){
 const PACK_MATERIA_PCT = {bronze:1.5, mystery:2, silver:3, gold:4.5, rimefire:6, gloomroot:7.5, hamper:10, world1:9 /* 2026-12-16 (PACKFAC1): Pack 5's 7.5 + 1.5 */}; // 2026-12-03 (PACKS3b): Packs 4-5 go on by +1.5; 2026-12-06 (PACKS4-A): the Hamper 10 // % of a Materia Unit per booster (forge economy v2)
 // Pack numbers (2026-10-16, placement and rarity; user: "packs after Map 20 progressively contain fewer and fewer commons. Pack 1-3
 // contain 40-50% common. Pack 4-6 will contain 35-45%. Pack 7 onwards, 30-35%, 30% is the floor"). Packs count in the order they go
-// on sale along the road: Pack 1 the Hedgerow Pouch (Map 5), Pack 2 the Tidemire Chest (Map 8), Pack 3 the Highcrest Case (Map 13).
+// on sale along the road: Pack 1 the Hedgerow Pouch (Map 3), Pack 2 the Tidemire Chest (Map 7), Pack 3 the Highcrest Case (Map 13).
 // Those three are the Map 0–20 packs; Pack 4 on are the packs that open after Map 20, so "after Map 20, fewer commons" and the
 // per-pack bands say the same thing. The Mystery Booster has no number: it keeps its own rarity weights. A pack's commons are a
 // fixed share of every card it gives (packCommonShare); the other rarities split the rest by PACK_UPPER_SHARE.
@@ -64720,7 +65043,7 @@ const SHOP_PACKS_DEFAULT = [
   // series (Gold Leaves arrive at about 0.5 a day): Hedgerow Pouch 50 -> 80, Tidemire Chest 72 + 6 Gold Leaves -> 100, Highcrest Case 94 + 11 Gold
   // Leaves -> 125, Mystery Booster 80 -> 120. Cheaper per card on purpose (docs/design/econ1-2026-11-22.md section 3). Collector packs unchanged.
   {id:'bronze', packNo:1, name:'Hedgerow Pouch', icon:'🌿', cost:{gold:80, gems:0}, collectorCost:{gold:300, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0.04, pool:1 /* RW5: Pack 1 (Maps 0-6) */, foilChance:0.01, foilGuaranteed:false},
-  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:1, levelChance:0.4, unlockChance:0.10, pool:2 /* RW5: Pack 2 (Maps 7-13) */, foilChance:0.015, foilGuaranteed:false},
+  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:0 /* ECON3 (ECON2B row B, 2026-12-16): was 1 */, levelChance:0.4, unlockChance:0.10, pool:2 /* RW5: Pack 2 (Maps 7-13) */, foilChance:0.015, foilGuaranteed:false},
   // Mystery Booster (2026-10-10, user: "Mystery booster with strange cards"): its own pool (tier 99) of oddities that
   // don't come out of any other pack.
   {id:'mystery', name:'Mystery Booster', icon:'❓', cost:{gold:120, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0, pool:99, foilChance:0.02, foilGuaranteed:false},
@@ -64807,7 +65130,8 @@ function getShopPacks(){
 // pack, with 5 cards instead, and costing 12x as much. These 5 cards have 10x higher chance to have foil treatments ... This
 // pack also has 5 bonus cards"). Once you reach the map 25 past where a pack first goes on sale, an Advanced version sits
 // beside it: 5 cards at ten times the foil chance, plus 5 bonus cards at the usual odds, for 12× the price.
-const PACK_SALE_MAP = {bronze:5, silver:8, gold:13, rimefire:21, gloomroot:32};
+// 2026-12-16 (package ECON3, ECON2B row A): bronze 5 -> 3, silver 8 -> 7 (the shop opens earlier, the Cart at Map 3, the Peddler at Map 7).
+const PACK_SALE_MAP = {bronze:3, silver:7, gold:13, rimefire:21, gloomroot:32};
 const RES3_COLLECTOR_CARDS = 5; // RES3 (2026-10-26, G15): a Collector pack's cards
 function advancedPackOf(p){
   const n = p.cards||PACK_DEFAULT_CARDS, foil = Math.min(0.9, (+p.foilChance||0.02) * 10);
@@ -64951,7 +65275,7 @@ function shelfPrice(p, qty){ return qty > 1 ? packSetCost(p, qty) : {gold:p.cost
 function shelfPriceHTML(c){ return [c.gold ? `${mapleLeafIconHTML()}${c.gold}` : '', c.gems ? `🍂${c.gems}` : ''].filter(Boolean).join(' '); }
 function shelfDetailHTML(p, qty){
   const st = shelfStatus(p), c = shelfPrice(p, qty), poolN = packCardPool(null, p.pool||1).length;
-  const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance` /* RES3 (2026-10-26, G15): no bonus cards */ : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${'' /* 2026-10-23 (RW3, DV4): no new-card guarantee any more */}${p.metal ? ` · 🔩 ${p.metal} Metal` : ''}${p.kroon && currencyShown('kroon') /* 2026-10-23 (TU2) */ ? ` · 👑 ${p.kroon} Krooni` : ''}`;
+  const what = p.advanced ? `🃏 <b>${p.cards || RES3_COLLECTOR_CARDS} cards</b> at 10× the foil chance` /* RES3 (2026-10-26, G15): no bonus cards */ : `🃏 <b>${p.cards||PACK_DEFAULT_CARDS} cards</b> each${'' /* 2026-10-23 (RW3, DV4): no new-card guarantee any more */}${p.metal ? ` · ${TX('ui.ore1-n', {n: p.metal})}` : ''}${p.kroon && currencyShown('kroon') /* 2026-10-23 (TU2) */ ? ` · 👑 ${p.kroon} Krooni` : ''}`;
   const from = p.slots ? TX('ui.packs4a-shelf-from', {n: poolN}) /* 2026-12-06 (PACKS4-A): the Hamper */ : p.pool === WORLD1_POOL ? TX('ui.packfac1-shelf-from', {n: poolN}) /* 2026-12-16 (PACKFAC1): World 1 */ : (p.pool||1)===99 ? `Strange cards that come out of no other pack (${poolN}).` : `From Pack ${p.pool||1} (${poolN} cards).`;
   return `<b class="sd-name">${escapeHtml(p.name)}${qty > 1 ? ` ×${qty}` : ''}</b>
     <span class="sd-line">${what}</span><span class="sd-line">${from}${p.foilChance ? ` ${fmtDropPct(+p.foilChance)} foil per card.` : ''}</span>
@@ -65323,6 +65647,7 @@ function nav1ShopTabsHTML(){ const prem = shopMode === 'premium';
   return `<div class="nav1-shop-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.nav1-shop-tabs'))}">${[['normal', '🛒', TX('ui.shop1-normal')], ['premium', '🍂', TX('ui.shop1-premium')]].map(([k, ico, name])=> { const on = prem === (k === 'premium');
     return `<button type="button" class="btn small ${on ? 'primary' : ''}" role="tab" data-nav1shop="${k}" aria-selected="${on}"><span aria-hidden="true">${ico}</span> ${escapeHtml(name)}</button>`; }).join('')}</div>`; }
 function renderShop(){
+  try{ (window.requestIdleCallback || setTimeout)(()=>{ ensureGroup('pack').catch(()=>{}); }); }catch(e){} // 2026-12-16 (PERF2, B3): the opener's script group loads while the shelves are looked at; the first Open used to wait for it (a network fetch)
   const root = document.getElementById('view-shop'); if(currentTab === 'shop') try{ refreshPageBar('shop'); }catch(e){} // 2026-12-06 (NAV4): the Shop | Premium mark in the bar follows the mode
   try{ ensureMarketStreet(); }catch(e){}
   // The Market moved out to its own page, the Flea Market (2026-10-10); the Shop is packs only.
@@ -65333,7 +65658,7 @@ function renderShop(){
   const merchants = merchantsUnlocked();
   root.innerHTML = `${cartDoodadsHTML()}<div class="panel">${shopBackHTML()}<h2 class="sr-only">${merchants.length >= 2 ? '🏮' : '🛒'} ${shopsTitle()}</h2>${nav1ShopTabsHTML() /* 2026-11-17 (package NAV1): Shop | Premium, first on the page */}
       <details class="uxd-info"><summary aria-label="${escapeAttr(TX('ui.uxd-more'))}"><span>${escapeHtml(TX('ui.uxd-shop-short'))}</span><i aria-hidden="true">ⓘ</i></summary><p class="panel-sub">${merchants.length >= 2 ? `${merchants.map(sp=> sp.icon + ' ' + escapeHtml(sp.name)).join(' and ')} share a counter. ` : ''}${escapeHtml(TX('ui.rw5-shop-sub'))}</p></details><!-- 2026-12-07 (UXD): one short line, the long explainer behind an info toggle --> <!-- 2026-10-23 (package RW5): each pack its own pool; was "Packs of cards from Pack 1 (N cards)" -->
-      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 Sign in to open packs — it's free.</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
+      ${signedInShop ? '' : `<div class="shop-guest-cta"><span>🔒 ${Number(myCurrencies && myCurrencies.gold) > 0 ? escapeHtml(TX('ui.econ4-guest-leaves', {n: Math.floor(Number(myCurrencies.gold)).toLocaleString()})) : "Sign in to open packs — it's free."}</span><button type="button" class="btn" id="shopSignInBtn">Sign in</button></div>`}
       <div class="forge-currency-row" id="shopCurrencyRow">${shopCurrencyRowInnerHTML()}</div>${tabsHTML}${typeof ui29ShopBarHTML === 'function' ? ui29ShopBarHTML() : '' /* 2026-11-07 (package UI29) */}
     </div>
     ${prem ? '' : factionPackShelfHTML()}
@@ -66963,7 +67288,18 @@ function wireFactionPackShelf(){
   sec.querySelectorAll('[data-fpopen]').forEach(b=> b.onclick = ()=>{ if(!openFactionPack(b.dataset.fpopen)) denyShake(b); });
   sec.querySelectorAll('[data-freeopen]').forEach(b=> b.onclick = ()=>{ if(!openFreePack(b.dataset.freeopen)) denyShake(b); });
 }
+// 2026-12-16 (package PERF2, B3): what the pack shows the moment you tap Open: the pack itself, pressed, before anything is rolled (openPackAnimation replaces it).
+function packPressFeedback(pack, faceK){
+  let ov = document.getElementById('packOpenOverlay'); if(!ov){ ov = document.createElement('div'); ov.id = 'packOpenOverlay'; document.body.appendChild(ov); }
+  document.documentElement.classList.add('po2-open'); // first, so the card defs below are kept for the opener (PERF2)
+  const a = packCoverArt(pack, faceK) || packCoverArt(pack);
+  ov.className = 'pack-open-overlay po2'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Opening ' + pack.name);
+  ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack"><span class="po2-shadow" aria-hidden="true"></span><div class="po2-body"><div class="po2-art" style="${a ? `background-image:url('${escapeAttr(a)}')` : ''}"></div><div class="po2-label"><span class="po2-ico">${pack.icon}</span><b>${escapeHtml(pack.name)}</b></div></div></div></div></div>`;
+  ov.hidden = false; document.documentElement.classList.add('po2-open');
+}
+function packPressClose(){ const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.querySelector('#poStrip')){ ov.hidden = true; ov.innerHTML = ''; document.documentElement.classList.remove('po2-open'); } }
 let packOpenStop = null;
+// buyPack: validate, show the pressed pack and the coin at once (packPressFeedback), then roll and pay in run() after the next paint (PERF2).
 function buyPack(packId, btnEl, qty, opts){
   qty = Math.max(1, qty|0 || 1);
   const busy = document.getElementById('packOpenOverlay'); if(busy && !busy.hidden) return;
@@ -66974,18 +67310,33 @@ function buyPack(packId, btnEl, qty, opts){
   if(pack && pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
   if(!pack || !qty || !packOnSale(pack) || !isSignedIn() || !canAffordPacks(pack, qty)){ if(btnEl) denyShake(btnEl); return; }
   if(!packPoolReady(pack)){ showToast(TX('toast.this-pack-has-only-card-you', {v1: packCardPool(null, pack.pool||1).length, v2: packCardPool(null, pack.pool||1).length===1?'':'s'}), 'error'); if(btnEl) denyShake(btnEl); return; }
-  const opened = [];
-  if(qty > 1){ const c = packSetCost(pack, qty); myCurrencies.gold -= c.gold; myCurrencies.gems -= c.gems; }
-  for(let i=0; i<qty; i++){ const o = purchasePackOnce(pack, qty > 1); if(!o) break; opened.push(o); }
-  saveCurrencies();
-  if(opened.some(o=> o.leveledId)) saveCardLevels();
-  if((pack.pool||1) !== 99) opened.forEach(()=>{ const pc = rollPackCastle(); if(pc){ const ch = CHARACTER_DEFS[pc.id]; setTimeout(()=>{ try{ showToast(`🏰 ${pc.kind === 'new' ? TX('toast.a-new-castle-in-the-pack') : TX('toast.a-spare-castle')}: ${ch.icon} ${ch.name}!`, 'ok'); }catch(e){} }, 2500); } });
-  try{ bumpQuestCounter('packsOpened', opened.length); }catch(e){}
-  if(pack.id === MYSTERY_PACK_ID && !pack.anytime && opened.length) noteMysteryBought(opened.length);
-  if(wander && opened.length){ const ws = wandererState(); ws.bought = true; saveWandererState(ws); const wb = document.querySelector('[data-wander-buy]'); if(wb){ wb.outerHTML = '<button type="button" class="btn" disabled>Bought today</button>'; } }
-  refreshShopAfford();
-  try{ SoundKit.coinRegister(); if((pack.pool||1)===99) setTimeout(()=>{ try{ SoundKit.mysteryBoing(); }catch(e){} }, 380); }catch(e){}
-  openPackAnimation(pack, opened, {bundle: qty > 1 ? qty : 0, buyAgain: wander || !opened.length ? null : {packId: pack.id, qty}}); // 2026-11-03 (package UI17): Buy again
+  // 2026-12-16 (package PERF2, B3): the tap answers at once: the pack is on screen pressed and the coin sound plays inside the tap's own task; the roll, the saves and the
+  // opener's DOM run after the next paint (they were ~330 ms of script at 4x CPU before the first frame). Money moves in that second step; the overlay blocks a second tap meanwhile.
+  const faceK0 = Math.floor(Math.random() * 8);
+  packPressFeedback(pack, faceK0);
+  try{ SoundKit.coinRegister(); }catch(e){}
+  let ran = false;
+  const run = ()=>{
+    // 2026-12-16 (PERF2): the state can change between the tap and this task (another tab, a sale ending): check again before any money moves
+    if(!packOnSale(pack) || !isSignedIn() || !canAffordPacks(pack, qty) || (wander && (wandererState().bought || !wandererState().found))){ packPressClose(); return; }
+    const opened = [];
+    if(qty > 1){ const c = packSetCost(pack, qty); myCurrencies.gold -= c.gold; myCurrencies.gems -= c.gems; }
+    for(let i=0; i<qty; i++){ const o = purchasePackOnce(pack, qty > 1); if(!o) break; opened.push(o); }
+    saveCurrencies();
+    if(opened.some(o=> o.leveledId)) saveCardLevels();
+    if((pack.pool||1) !== 99) opened.forEach(()=>{ const pc = rollPackCastle(); if(pc){ const ch = CHARACTER_DEFS[pc.id]; setTimeout(()=>{ try{ showToast(`🏰 ${pc.kind === 'new' ? TX('toast.a-new-castle-in-the-pack') : TX('toast.a-spare-castle')}: ${ch.icon} ${ch.name}!`, 'ok'); }catch(e){} }, 2500); } });
+    try{ bumpQuestCounter('packsOpened', opened.length); }catch(e){}
+    if(pack.id === MYSTERY_PACK_ID && !pack.anytime && opened.length) noteMysteryBought(opened.length);
+    if(wander && opened.length){ const ws = wandererState(); ws.bought = true; saveWandererState(ws); const wb = document.querySelector('[data-wander-buy]'); if(wb){ wb.outerHTML = '<button type="button" class="btn" disabled>Bought today</button>'; } }
+    refreshShopAfford();
+    try{ if((pack.pool||1)===99) setTimeout(()=>{ try{ SoundKit.mysteryBoing(); }catch(e){} }, 380); }catch(e){}
+    if(!opened.length){ packPressClose(); return; }
+    if(opened[0] && opened[0].faceK == null) opened[0].faceK = faceK0; // the pack face the press showed
+    // 2026-12-16 (PERF2): on the first Open this is the stub that loads the opener's script group; if the load fails the pressed pack must not stay
+    Promise.resolve(openPackAnimation(pack, opened, {bundle: qty > 1 ? qty : 0, buyAgain: wander || !opened.length ? null : {packId: pack.id, qty}})).catch(e=>{ console.error('[Bramblewood] pack opener did not load', e); packPressClose(); }); // 2026-11-03 (package UI17): Buy again
+  };
+  const go = ()=>{ if(ran) return; ran = true; try{ run(); }catch(e){ console.error('[Bramblewood] pack buy', e); packPressClose(); } };
+  if(document.hidden) setTimeout(go, 0); else { requestAnimationFrame(()=> setTimeout(go, 0)); setTimeout(go, 1500); }
 }
 // Buy again (2026-11-03, package UI17, owner 18:40: "when buying singles early on, its abit slow. Maybe do a buy again button at the end after
 // opening if player has enough cash"): the last summary of a bought pack (or set) offers the same pack, same count, same price. It is
@@ -67069,6 +67420,7 @@ function openPackAnimation(pack, opened, opts){
   let showPack = ()=>{
     phase = 'pack'; cur = 0;
     const o = opened[packIdx];
+    try{ o.results.slice(0, 12).forEach(r=>{ const a = defOf(r.id).art; if(a){ const im = new Image(); im.decoding = 'async'; im.src = a; } }); }catch(e){} // 2026-12-16 (PERF2, B3): the cards' art loads while the pack is torn open
     const glow = o.glow, glowCol = glow ? rarityStops(glow.rarity)[0] : '';
     // The pack stack (2026-10-15, user: "If there's multiple packs, in the pack opening screen, you see layered packs. But you open
     // each pack one, one by one. As you go through packs, you rip each one one by one, the pack stack gets smaller"): the packs
@@ -67104,8 +67456,8 @@ function openPackAnimation(pack, opened, opts){
       strip.classList.add('is-gone'); pk.classList.add('is-open'); hint.textContent = '';
       fxHook('packTorn', pk, pack, o); // batch D (2026-10-15, docs/effects-lab-contract.md)
       sfx('swipeTone'); sfx('gold'); burst(pk, o.jackpot ? ['👑','🌟','✨','💎'] : [pack.icon, '✨', '🐾'], o.jackpot ? 40 : 16); if(o.jackpot) sfx('rareRise', true);
-      later(()=> pk.classList.add('is-rising'), 450);
-      later(()=> showReveal(), 1100);
+      later(()=> pk.classList.add('is-rising'), 150); // 2026-12-16 (PERF2, B3): the tear took 1.1 s before the first card (rise at .45 s, cards at 1.1 s); same beats, shorter
+      later(()=> showReveal(), 650);
     };
     strip.addEventListener('pointerdown', e=>{ strip.classList.add('is-pointer'); /* 2026-10-23 (package UI4): no focus ring while cutting */ startX = e.clientX; try{ strip.setPointerCapture(e.pointerId); }catch(_){} pk.classList.add('is-gripped'); });
     strip.addEventListener('pointermove', e=>{
@@ -67161,7 +67513,7 @@ function openPackAnimation(pack, opened, opts){
       if(stage) stage.classList.remove('is-rays', 'is-rays-big');
       if(tally) tally.textContent = `${cur + 1} of ${cards.length}`;
       { const pc = overlay.querySelector('#poPileCount'); if(pc){ const n = pileLeft(deckO, cur); pc.textContent = `${n} card${n===1?'':'s'}`; } }
-      c.focus({preventScroll:true});
+      requestAnimationFrame(()=>{ if(c.isConnected && cards[cur] === c) c.focus({preventScroll:true}); }); // 2026-12-16 (PERF2, B3): focus at the frame (a sync focus() flushed the layout of the whole opener once per card, as in LAG1)
       if(!c._dcCtl) c._dcCtl = mountDetailCard(c, {tap:'none', keys:false, settle:'front', spin: ()=> c.classList.contains('is-revealed') && !c.classList.contains('is-collected'), tilt: ()=> !c.classList.contains('is-collected')}); // 2026-10-30 (CS-C)
       autoNext(()=> reveal(c), deckO.isPile ? 1100 : 2600);
       fxHook('packCardUp', c, deckO.results[+c.dataset.i], defOf(deckO.results[+c.dataset.i].id)); // batch D (2026-10-15, docs/effects-lab-contract.md)
@@ -67236,7 +67588,7 @@ function openPackAnimation(pack, opened, opts){
       c.classList.add('is-collected'); c.tabIndex = -1;
       cur++;
       { const pc = overlay.querySelector('#poPileCount'); if(pc){ const n = pileLeft(deckO, cur); pc.textContent = `${n} card${n===1?'':'s'}`; } }
-      if(cur >= cards.length){ later(()=> (deckO.isPile ? showAll() : showSummary()), 380); return; }
+      if(cur >= cards.length){ later(()=> (deckO.isPile ? showAll() : showSummary()), 260); return; }
       hint.textContent = '';
       enter();
     };
@@ -67259,7 +67611,7 @@ function openPackAnimation(pack, opened, opts){
   };
   // ---- 3. this pack's summary ----
   const footBits = o=>{
-    const bits = []; if(pack.metal) bits.push(`🔩 +${pack.metal} Metal`); if(pack.kroon && !KROONI_RETIRED) bits.push(`👑 +${pack.kroon} Krooni`); // 2026-10-23 (TU2): none paid while retired
+    const bits = []; if(pack.metal) bits.push(TX('ui.ore1-plus', {n: pack.metal})); if(pack.kroon && !KROONI_RETIRED) bits.push(`👑 +${pack.kroon} Krooni`); // 2026-10-23 (TU2): none paid while retired
     // 2026-10-31 (package UI9, DD2): the levelled card's small face and "+1 Level" (its name and new level in the tooltip).
     if(o.leveledId && defs[o.leveledId]) bits.push(`<span class="ui9-lvl-up" title="${escapeAttr(defs[o.leveledId].name + ' → ' + TX('ui.rw5-lv', {n: getCardLevel(o.leveledId)}))}">⭐ <span class="ui9-lvl-face" data-lvl-defid="${escapeAttr(o.leveledId)}">${cardTileHTML(defs[o.leveledId], {inPlay:true, size:'compact'})}</span> <b>+1 Level</b></span>`);
     if(o.bonus) bits.push(`🎁 ${_t('Bonus card: nothing Uncommon or better, so you get one more')}`);
@@ -67339,7 +67691,7 @@ function openPackAnimation(pack, opened, opts){
     const did = k=> tally.get(k).id;
     const ids = [...tally.keys()].sort((a,b)=> (tally.get(b).isNew - tally.get(a).isNew) || (tierOf(did(b)) - tierOf(did(a))) || (defOf(did(a)).name||'').localeCompare(defOf(did(b)).name||'') || (a < b ? -1 : 1));
     const nNew = new Set(ids.filter(k=> tally.get(k).isNew).map(did)).size;
-    const bits = [`${rest.length} packs`]; if(metal) bits.push(`🔩 +${metal} Metal`); if(kroon && !KROONI_RETIRED) bits.push(`👑 +${kroon} Krooni`); /* 2026-10-23 (TU2) */ if(levels.length) bits.push(packLevelUpsHTML(levels, defs)); // 2026-10-23 (package RW5, owner item 13): names the cards that levelled
+    const bits = [`${rest.length} packs`]; if(metal) bits.push(TX('ui.ore1-plus', {n: metal})); if(kroon && !KROONI_RETIRED) bits.push(`👑 +${kroon} Krooni`); /* 2026-10-23 (TU2) */ if(levels.length) bits.push(packLevelUpsHTML(levels, defs)); // 2026-10-23 (package RW5, owner item 13): names the cards that levelled
     packIdx = opened.length - 1;
     overlay.innerHTML = topBar() + `<div class="po2-stage po2-summary po2-all">
       <div class="po2-sum-grid is-dense">${ids.map(k=>{ const t = tally.get(k), id = t.id; return `<div class="po-card is-flipped po2-sum-card ${t.isNew?'is-new':''}${t.n > 1 ? ' res3-pile' : '' /* RES3 (2026-10-26, G16): copies stack */}" style="--c:${Math.min(3, t.n - 1)}" data-poview="${id}" ${poPullAttrs(t.r)} tabindex="0" role="button" aria-label="View ${escapeAttr(defOf(id).name||id)} large">${poTile(defOf(id), {editable:false, size:'full', extraClass: [tierOf(id) >= 4 ? holoClass(defOf(id)) : '', pullClass(t.r, defOf(id))].filter(Boolean).join(' ')})}${ui23CardTagsHTML(t.seenNew, t.isNew, 'po2-new-tag')}${t.n > 1 ? `<span class="po2-x">×${t.n}</span>` : ''}${poEditBtn(id)}</div>`; }).join('')}</div>
@@ -68775,7 +69127,7 @@ async function socialInit(){
   socialTeardown();
   if(!sbClient || !isSignedIn()) { Social.checked = true; Social.ready = false; return; }
   try{
-    const { data, error } = await sbClient.from('profiles').select('friend_code').eq('id', cloudUserId).maybeSingle();
+    const { data, error } = await cloudOwnProfile(); // SAVEFAST1
     if(error) throw error;
     Social.myCode = data && data.friend_code || null;
     Social.ready = true; Social.initError = null;
@@ -69165,6 +69517,7 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
+    if(isSignedIn()) await marketClaimProceeds(); // SECREV3 (2026-12-16): first, so a listing it ends (expired, secrev3 SQL) shows so below
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
@@ -69174,7 +69527,7 @@ async function marketLoad(){
       // 2026-10-18 (R3-WP3): a failed read of your own listings showed "You haven't listed anything yet"; now an error + Retry
       const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
       Market.mine = mine || []; Market.mineError = !!mineErr;
-      await marketClaimProceeds();
+      marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }
   Market.loading = false;
@@ -69202,6 +69555,49 @@ function marketErrText(err){
   if(/sign in required|not authenticated/i.test(raw)) return 'Sign in to use the Flea Market.';
   return socialErrText(err);
 }
+// SECREV3_MARKET:BEGIN (tests/secrev3-2026-12-16.js evaluates this block)
+// 2026-12-16 (package SECREV3): the server keeps the listed copy (supabase/proposed/secrev3-2026-12-16.sql: create_listing_v3 takes it out of
+// the saved collection by uid; a cancel, a 14-day expiry or a sale puts it in the seller's or buyer's list under a new uid, in the answer's
+// escrow). Before that SQL there is no create_listing_v3 and no escrow: everything goes as before (v2, the copy only leaves this browser).
+let marketEscrowOff = false;
+function marketCreateListing(args, uid){
+  if(marketEscrowOff) return rpcV2('create_listing', args);
+  return sbClient.rpc('create_listing_v3', Object.assign({p_copy: uid || null}, args)).then(r=>{
+    if(r.error && rpcMissing(r.error)){ marketEscrowOff = true; return rpcV2('create_listing', args); } return r; });
+}
+function marketEscrowOf(row){ const e = row && row.escrow; return e && typeof e === 'object' && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) ? e : null; }
+// A copy the server put in this account: its uid, level and looks as saved (cloudApplyCopyLevels' take / looks), so the next sync matches it
+function marketCopyFrom(id, e, c){
+  c = c || {foil: false}; const b = copyBaseLevelOf(id), L = Math.max(0, Math.min(LIMIT_BREAK_LEVEL, e.l == null ? b : e.l | 0)), i = Math.min(L, Math.max(0, e.i | 0));
+  copyRekey(id, c, e.u); c.level = L; if(L < b) c.hatch = 1; else delete c.hatch; if(i > 0) c.free = i; else delete c.free;
+  if(e.f){ c.foil = true; if(typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f)) c.finish = e.f; } if(e.s) c.shiny = true;
+  return c;
+}
+// The copy the server put in this account joins once: the copy just granted here (index n0 on) becomes it, else it is added. A card held
+// until pitching opens (unlockCardForPlayer only noted it) loses its held entry, or it would come a second time; a sync that brought it first wins.
+function marketTakeCopy(id, esc, n0, h0){
+  const a = myCardCopies[id] || (myCardCopies[id] = []), fresh = a.slice(n0);
+  if(h0 != null){ const held = loadPitchHeld(); if(held.length > h0){ held.splice(h0); try{ localStorage.setItem(PITCH_HELD_KEY, JSON.stringify(held)); }catch(e){} } }
+  if(a.some(c=> c && c.uid === esc.u)) fresh.forEach(c=> a.splice(a.indexOf(c), 1));
+  else if(fresh.length) marketCopyFrom(id, esc, fresh[0]);
+  else a.push(marketCopyFrom(id, esc));
+  if(!myUnlockedCardIds.has(id)){ myUnlockedCardIds.add(id); saveUnlockedCardIds(); }
+  saveCardCopies();
+}
+// A bought card: granted as before; the sale's copy (the answer's escrow) when the server has one
+function marketGrantBought(l, data){
+  const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length, h0 = loadPitchHeld().length;
+  unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
+  if(esc) return marketTakeCopy(l.card_id, esc, n0, h0);
+  const c = myCardCopies[l.card_id]; if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); }
+}
+// An expired listing's copy is back in the saved list under a uid no device has seen: one merge read per listing and page adds it once
+const marketBackSeen = new Set();
+function marketCopiesBack(rows){
+  const ids = (rows || []).filter(l=> l && l.status === 'expired' && marketEscrowOf(l) && !marketBackSeen.has(l.id)).map(l=>{ marketBackSeen.add(l.id); return l.card_id; });
+  if(ids.length) try{ sync2ReadBeforeSpend(Array.from(new Set(ids))); }catch(e){}
+}
+// SECREV3_MARKET:END
 async function marketClaimProceeds(){
   try{
     // After the migration the server credits the seller inside this same call; the browser adds the same amount, so the two
@@ -69255,7 +69651,7 @@ function marketMineHTML(){
   if(Market.error || Market.mineError) return netErrorHTML(Market.error || TX('net.market-mine-failed'), 'marketMine', marketRetry);
   const mine = Market.mine||[];
   if(!mine.length) return '<p class="fr-empty">You haven’t listed anything yet.</p>';
-  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled'};
+  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled', expired: TX('ui.secrev3-expired') /* SECREV3 (2026-12-16): 14 days unsold, the card is back */};
   return mine.map(l=>{ const d = Registry.card(l.card_id) || {name:l.card_id, icon:'❔'};
     return `<div class="fr-row"><div class="fr-avatar">${cardIcoHTML(d)}</div><div class="fr-main"><div class="fr-name">${escapeHtml(d.name)}${l.foil?' ✨':''}</div><div class="fr-sub">${label[l.status]||l.status} · ${priceHTML(l.price, l.currency)}${l.status==='sold'?' · '+relTime(l.sold_at):''}</div></div>
       <div class="fr-actions">${l.status==='active'?`<button type="button" class="btn small" data-mk-cancel="${l.id}">Cancel</button>`:''}</div></div>`; }).join('');
@@ -69299,12 +69695,11 @@ function renderMarketInto(body){
       try{
         // buy_listing_v2 takes the price on the server; the browser takes the same price here, so both balances agree.
         // "Not enough Leaves" from the server usually means this browser's last save hasn't landed yet: save, then try once more.
-        let { error } = await rpcV2('buy_listing', {p_id: l.id});
-        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ error } = await rpcV2('buy_listing', {p_id: l.id})); }
+        let { data, error } = await rpcV2('buy_listing', {p_id: l.id});
+        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
-        unlockCardForPlayer(l.card_id, 'market');
-        if(l.foil){ const c = myCardCopies[l.card_id]; if(c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
+        marketGrantBought(l, data); // SECREV3 (2026-12-16): with the secrev3 SQL the sale's copy, else a granted copy as before
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
       }catch(err){ t.disabled = false; showToast(marketErrText(err), 'error'); await marketLoad(); renderMarketInto(body); }
@@ -69315,7 +69710,8 @@ function renderMarketInto(body){
       try{
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
-        myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies();
+        const esc = marketEscrowOf(data); // SECREV3 (2026-12-16): with the secrev3 SQL the server put the copy back (a new uid): that same copy here
+        if(esc) marketTakeCopy(data.card_id, esc, myCardCopies[data.card_id].length); else { myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies(); }
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }
@@ -69336,10 +69732,11 @@ function renderMarketInto(body){
     try{
       // create_listing_v2 checks the card is in the saved collection (player_card_unlocks). If this browser's unlocks haven't
       // been saved yet, save them and try once more. Listing still takes the copy out of the collection here (cancel gives
-      // it back), as before; the server only checks ownership.
+      // it back), as before; the server only checks ownership. SECREV3 (2026-12-16): create_listing_v3 (secrev3 SQL) takes this copy
+      // (uid) out of the saved collection too, and says 'you do not own this card' while the saved list lacks it.
       const args = {p_card: id, p_foil: foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
-      let { error } = await rpcV2('create_listing', args);
-      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id); /* NET1: the server lacks it, so this row goes up again */ await cloudPushCardLevels(); ({ error } = await rpcV2('create_listing', args)); }
+      let { error } = await marketCreateListing(args, uid);
+      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id); /* NET1: the server lacks it, so this row goes up again */ await cloudPushCardLevels(); ({ error } = await marketCreateListing(args, uid)); }
       if(error) throw error;
       myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> uid ? !c || c.uid !== uid : i !== idx); saveCardCopies();
       showToast(TX('toast.listed-for', {v1: Registry.card(id).name, sellPrice: Market.sellPrice}), 'ok');

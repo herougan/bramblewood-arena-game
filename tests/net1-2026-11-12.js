@@ -2,7 +2,8 @@
 // 2026-11-12 (package NET1, owner 00:43: "network optimisation ... support infra that supports 10,000 concurrent players"). The client's network
 // code against fakes (no network):
 //   1. card_overrides: this device's copy (NET1_OVR), a load reads id + updated_at and then only the changed rows; a gone row is dropped; another
-//      build, an old copy or many changes read everything; players poll every 5 minutes, admins every 30 s
+//      build, an old copy or many changes read everything; players poll every 5 minutes, admins every 30 s (SAVEFAST1 2026-12-16: another
+//      build keeps the copy; rows come without deleted_snapshot)
 //   2. raid bars (NET1_RAID): after one full read only newer rows are read; the merged list equals a full read (random inserts, late commits)
 //   3. card rows (NET1_CARDS + cloudPushCardLevels): only changed rows go up, a failed write goes again, a burst becomes one more write, writes
 //      never overlap, the missing-copies fallback still works
@@ -68,13 +69,14 @@ function fakeDb(tables, opts){
   const table = Array.from({length: 30}, (_, i)=> ({id: i < 5 ? '__cfg:map-layout:m' + i : 'card-' + i, data: {v: i}, deleted: i === 7, deleted_snapshot: {snap: i}, updated_at: '2026-11-0' + (1 + i % 9) + 'T00:00:00Z'}));
   const db = fakeDb({card_overrides: table}), ls = fakeStorage();
   const ctx = {localStorage: ls, JSON, Date, Object, Array, Number, String, Error, BUILD_ID: 'B1', sbClient: db, console};
-  vm.runInNewContext(between('// NET1_OVR:BEGIN', '// NET1_OVR:END') + '\n' + fnSrc('net1OvrCacheWrite') + '\n' + fnSrc('net1OvrLoadRows') + '\nthis.load = net1OvrLoadRows; this.write = net1OvrCacheWrite;', ctx);
+  // 2026-12-16 (SAVEFAST1): + the columns / format constants and net1OvrSnaps (rows are read without deleted_snapshot)
+  vm.runInNewContext(between('// NET1_OVR:BEGIN', '// NET1_OVR:END') + '\n' + between('const NET1_OVR_COLS', ';') + '\n' + fnSrc('net1OvrSnaps') + '\n' + fnSrc('net1OvrCacheWrite') + '\n' + fnSrc('net1OvrLoadRows') + '\nthis.load = net1OvrLoadRows; this.write = net1OvrCacheWrite;', ctx);
   const byId = rows=> JSON.stringify(rows.slice().sort((a, b)=> a.id < b.id ? -1 : 1).map(r=> [r.id, r.data, r.deleted, r.deleted ? r.deleted_snapshot : null, r.updated_at]));
   (async ()=>{
     let r = await ctx.load();
-    ok(db.log.length === 1 && db.log[0].cols.includes('deleted_snapshot') && r.length === 30, '1. first load: one full read');
+    ok(db.log.length === 2 && !db.log[0].cols.includes('deleted_snapshot') && db.log[1].cols.includes('deleted_snapshot') && r.length === 30, '1. first load: one full read without snapshots, + the deleted card row\'s snapshot (SAVEFAST1 2026-12-16)');
     const c = JSON.parse(ls.getItem('bw_net1_ovr_cache_v1'));
-    ok(c && c.build === 'B1' && Object.keys(c.rows).length === 30 && c.rows['card-8'].deleted_snapshot === null && c.rows['card-7'].deleted_snapshot.snap === 7, '1. the copy is kept (live rows without snapshots)');
+    ok(c && c.build === 'savefast1' && Object.keys(c.rows).length === 30 && c.rows['card-8'].deleted_snapshot === null && c.rows['card-7'].deleted_snapshot.snap === 7, '1. the copy is kept (live rows without snapshots)');
     db.log.length = 0; r = await ctx.load();
     ok(db.log.length === 1 && db.log[0].cols === 'id, updated_at' && byId(r) === byId(table), '1. second load: only ids + times are read; the rows applied are the same');
     table[12] = Object.assign({}, table[12], {data: {v: 'new'}, updated_at: '2026-11-12T00:00:00Z'}); table.splice(20, 1); table.push({id: 'card-new', data: {v: 99}, deleted: false, deleted_snapshot: null, updated_at: '2026-11-12T01:00:00Z'});
@@ -84,9 +86,9 @@ function fakeDb(tables, opts){
     db.log.length = 0; r = await ctx.load();
     ok(db.log.length === 1 && byId(r) === byId(table), '1. the updated copy serves the next load');
     ctx.BUILD_ID = 'B2'; db.log.length = 0; r = await ctx.load();
-    ok(db.log.length === 1 && db.log[0].cols.includes('deleted_snapshot') && byId(r) === byId(table), '1. a new build reads everything');
+    ok(db.log.length === 1 && db.log[0].cols === 'id, updated_at' && byId(r) === byId(table), '1. a new build keeps the copy (SAVEFAST1 2026-12-16: the copy\'s format keys it, not the build; ids + times catch every change)');
     const db2 = fakeDb({card_overrides: table}, {fail: e=> e.cols === 'id, updated_at' ? {message: 'net'} : null}); ctx.sbClient = db2; r = await ctx.load();
-    ok(db2.log.length === 2 && byId(r) === byId(table), '1. a failed id read falls back to the full read');
+    ok(db2.log.length === 3 && byId(r) === byId(table), '1. a failed id read falls back to the full read (+ the deleted card\'s snapshot, SAVEFAST1)');
     const bad = {getItem: ()=> null, setItem(){ throw new Error('QuotaExceededError'); }, removeItem(){}}; ctx.localStorage = bad; ctx.sbClient = fakeDb({card_overrides: table}); r = await ctx.load();
     ok(Array.isArray(r) && r.length === table.length, '1. full storage: no copy, the rows still load');
   })().catch(e=>{ ok(false, '1. load threw ' + e.stack); });

@@ -65,7 +65,10 @@ const WANT = {'white-dragon': 3, 'lurking-dread': 2, 'ashmantle-fiend': 2, 'whal
 ok(by('yeti').effects.mountainClimber && !/"(daunt|scare)"/.test(JSON.stringify([by('yeti').effects, by('yeti').levelSkills || {}, by('yeti').levelBonus || {}])), '1. yeti: Mountain Climber, no Daunt (was Daunt 2, from Scare 2)');
 // 2026-12-04 (TESTFIX26): SHAPE1 (12-03, "skills not left at 1") raised the Whale Shark's Daunt 1 -> 2; the number its dated line names, on that card only
 const RD = require('./lib/redesign.js');
-Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v || (by(id).effects.daunt > v && by(id).effects.daunt === RD.skillShapedTo(id, 'daunt')), `1. ${id}: Daunt ${v} (was Scare ${v})`));
+// 2026-12-16 (TESTDEBT3): SKPREM1 (owner 12-14 15:32, premier skills) took Daunt off the Whale Shark ("a whale shark is a gentle filter feeder"): a card leaves
+// this list only through such a dated SKPREM1 line that names Daunt and the effects it left
+const skpremOff = id=> by(id).effects.daunt == null && /2026-12-14 \(SKPREM1, owner 12-14 15:32[^)]*\): Daunt is on no row[^\n]*?\(effects \{[^}]*"daunt": \d/.test(by(id).creatorNote || '');
+Object.entries(WANT).forEach(([id, v])=> ok(by(id).effects.daunt === v || (by(id).effects.daunt > v && by(id).effects.daunt === RD.skillShapedTo(id, 'daunt')) || skpremOff(id), `1. ${id}: Daunt ${v} (was Scare ${v}; or SKPREM1 took it off)`));
 // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) re-set many lines: the Frillneck Duelist's, and Intimidate's carriers (13 cards now)
 const sv1 = id=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(by(id).creatorNote || '');
 ok(JSON.stringify(by('frillneck-duelist').levelSkills) === JSON.stringify({3: {daunt: 1}}) || sv1('frillneck-duelist'), '1. Frillneck Duelist: Daunt 1 at Level 3 (or its SKILLVAR1 line)');
@@ -89,7 +92,10 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
   const IR = Object.keys(T).filter(k=> T[k].includes('intimidate'));
   // 2026-12-13 (PRICE1): the table is re-derived from canonical/map-skills.json (the owner's 12-12 Maps 0-40 picks): Intimidate is featured on The Canopy (Map 18)
   ok(IR.length === 1 && IR[0] === String(J('canonical/map-skills.json').maps.my.number) /* 2026-12-05 (MAPORDER3): Gatorback Swamp is Map 6; was 7. 2026-12-13 (PRICE1): The Canopy, the 12-12 plan */, '2. Intimidate is on one row of the map skill table (The Canopy, the 12-12 plan): ' + IR.join());
-  ok(J('canonical/card-obtain-maps.json').maps['booming-bittern'] === 7 /* 2026-12-05 (MAPORDER3): Sable Swampmire is Map 7; was 8 */, '2. Map 7 is Booming Bittern\'s first map (CARDMAP1, MAPORDER3 numbers)');
+  // 2026-12-16 (TESTDEBT3): SKPREM1 (12-14) made the Bittern a basic-pack card of Map 30 The Tar Pits (was the reward of Map 7's 6-2): its first map is the one
+  // the game computes (cardObtainMap) and the file says, and its dated SKPREM1 line names the move
+  { const LG = require(path.join(ROOT, 'tools', 'lib_bramble.js')), om = J('canonical/card-obtain-maps.json').maps['booming-bittern'];
+    ok(om === LG.G.cardObtainMap(LG.CARD_DEFS_BASELINE['booming-bittern']) && /2026-12-14 \(SKPREM1\): a basic-pack card of Map 30 The Tar Pits +\(was the reward of Map 7/.test(by('booming-bittern').creatorNote || ''), `2. Booming Bittern's first map is the game's and the file's (Map ${om}; SKPREM1 moved it off Map 7)`); }
   // owner 11-25 00:13 ("daunt can stay, at eeyrie heights"): Daunt is on Map 11's row (Eyrie Heights, m10: Golden Eagle), and no card on a main list of
   // Maps 0-10 carries plain Daunt (Daunt {lasts} is Weaken / Stench, other skills); the main ids in road order as REF_DECK_SETS mainOf
   const M10 = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf('m10'); // 2026-12-03 (TESTFIX24): Eyrie Heights' number since MAPORDER1-B
@@ -98,10 +104,13 @@ const app = rd('arena_app.js'), eng = rd('bramblewood-engine.js'), tpl = rd('are
   { const MS = J('canonical/map-skills.json').maps, rows = Object.keys(T).filter(n=> T[n].includes('daunt'));
     ok(JSON.stringify(rows) === JSON.stringify([String(MS.mv.number)]) && MS.mv.featured.includes('Daunt') && Object.keys(MS).filter(k=> (MS[k].featured || []).includes('Daunt')).join() === 'mv', `9. Daunt is on one row of the map skill table, The Scout Camp's (SKPREM1-1 a): ${rows.join()}`); }
   // 2026-12-08 (TESTFIX39): the early main maps by today's numbers (MAPORDER1-B / MAPORDER3 / BIOME2-B moved them; m4 is Map 33 now): every main map before Eyrie Heights
-  const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, pools = J('canonical/map-pools.json').maps, early = LB.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.endless && !m.tower && LB.mapNumberOf(m.id) != null && LB.mapNumberOf(m.id) < M10).map(m=> m.id);
+  // 2026-12-16 (TESTDEBT3): SKPREM1-1 a (BALDEC1, 12-15) put Daunt's row on the first map that shows it, The Scout Camp (mv, Map 24), where the Golden Eagle
+  // is a list card (SKMAP2-CARDS): no main map before that row shows plain Daunt (was: before Eyrie Heights, Map 46 now)
+  const DAUNT_ROW = J('canonical/map-skills.json').maps.mv.number;
+  const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, pools = J('canonical/map-pools.json').maps, early = LB.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && !m.endless && !m.tower && LB.mapNumberOf(m.id) != null && LB.mapNumberOf(m.id) < DAUNT_ROW).map(m=> m.id);
   const plainDaunt = c=> [c.effects || {}].concat(Object.values(c.levelSkills || {}), Object.values(c.levelBonus || {}).map(r=> r.skills || {})).some(x=> x.daunt != null && !(x.daunt && typeof x.daunt === 'object' && x.daunt.lasts));
   const first = early.filter(m=> ((pools[m] || {}).cards || []).some(id=> by(id) && plainDaunt(by(id))));
-  ok(!first.length && ((pools.m10 || {}).cards || []).includes('golden-eagle-diver') && plainDaunt(by('golden-eagle-diver')), `9. no earlier main map shows Daunt first (${first.map(m=> m + ': ' + pools[m].cards.filter(id=> by(id) && plainDaunt(by(id))).join(' + '))}); Golden Eagle carries it on Eyrie Heights (Map ${M10})`); }
+  ok(!first.length && ((pools.mv || {}).cards || []).includes('golden-eagle-diver') && plainDaunt(by('golden-eagle-diver')), `9. no earlier main map shows Daunt first (${first.map(m=> m + ': ' + pools[m].cards.filter(id=> by(id) && plainDaunt(by(id))).join(' + '))}); Golden Eagle carries it on The Scout Camp (Map ${DAUNT_ROW}; Eyrie Heights is Map ${M10})`); }
 
 // ================= 3. price, delivery, registry, icon =================
 { const sk = J('canonical/skill-costs.json').skills.find(s=> s.id === 'intimidate'); ok(sk && sk.scale === 'n' && sk.value > 0 && sk.pow > 0 && /Majesty/.test(sk.note || ''), '3. Intimidate has a price (scale n, from Majesty)');

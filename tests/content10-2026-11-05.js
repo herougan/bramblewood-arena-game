@@ -30,9 +30,14 @@ const isBaby = id=> (B.CARD_DEFS_BASELINE[id] || {}).kind === 'baby', carried = 
 const mains = G.CONQUEST_MAPS.filter(m=> !m.sub && !m.reserved && G.mapNumberOf(m.id) >= 2 && G.mapNumberOf(m.id) <= 24);
 // 2026-12-03 (TESTFIX24): MAPORDER1-B made Map 24 a Reserved slot (22 charted main maps from 2 to 24), and MAPORDER1-D's CARDMAP1 lists (owner CARDMAP1-1 a)
 // replaced CONTENT10's on Maps 0-40: a list CARDMAP1 records is checked against it by tests/list1-2026-11-13.js; this plan binds the others
-ok(mains.length === 22, `2. 22 charted main maps from 2 to 24 (${mains.length})`);
+// 2026-12-16 (TESTDEBT3): MAPS2 (owner 12-12 01:57, the owner's Maps 0-40 order) charted Map 24 (Rimefire Springs): no Reserved slot left, one main map a number
+ok(mains.length === 23 && new Set(mains.map(m=> G.mapNumberOf(m.id))).size === 23, `2. 23 charted main maps from 2 to 24, one a number (${mains.length})`);
 const CM1 = J('docs/design/cardmap1-2026-11-30.json'), CM1IDS = new Set(); for(let q = 0; q <= 40; q++) CM1IDS.add(CM1[q].mapId); Object.entries(CM1.sideMaps).filter(([, x])=> x.cards).forEach(([q])=> CM1IDS.add(q));
-for(const m of mains.filter(x=> !CM1IDS.has(x.id))){ const n = G.mapNumberOf(m.id), t = th6(n), r = review[m.id], ch = r.chosen.filter(e=> !isBaby(e.id) && !/DATAFIX/.test(e.why || '')); // 2026-11-18 (DATAFIX): CONTENT13's own cards on Maps 22-23 have review rows now (item 2 below) and are past THEME6-1's 7 + 14
+// 2026-12-16 (TESTDEBT3): MAPS2 (owner 12-12 01:57) added Tranquil Glade (mtg), and MAPS2 / MAPS3 charted mfs and mtp from the owner's table after CONTENT10
+// and CARDMAP1: they have no CONTENT10 plan entry, no map-review row and no CARDMAP1 record (their lists are the owner's MAPS2 / MAPS3 table's). Exactly those three are left out.
+const MAPS2_NEW = ['mfs', 'mtg', 'mtp'], unbound = mains.filter(x=> !CM1IDS.has(x.id) && !review[x.id]).map(x=> x.id).sort();
+ok(JSON.stringify(unbound) === JSON.stringify(MAPS2_NEW), `2. the maps no plan binds are MAPS2's new maps (${unbound})`);
+for(const m of mains.filter(x=> !CM1IDS.has(x.id) && !MAPS2_NEW.includes(x.id))){ const n = G.mapNumberOf(m.id), t = th6(n), r = review[m.id], ch = r.chosen.filter(e=> !isBaby(e.id) && !/DATAFIX/.test(e.why || '')); // 2026-11-18 (DATAFIX): CONTENT13's own cards on Maps 22-23 have review rows now (item 2 below) and are past THEME6-1's 7 + 14
   const own = ch.filter(e=> !carried(e)).length, car = ch.filter(carried).length, p = plan.maps[m.id];
   // 2026-11-08 (FIX10): a card a later package put on the list (ENG37's Cormorant on Map 3) is recorded in the plan's map entry as later {own, carried, why}
   const lt = (p && p.later) || {own: 0, carried: 0};

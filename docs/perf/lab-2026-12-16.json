@@ -1,0 +1,762 @@
+{
+ "generated": "2026-12-16",
+ "source": "GitHub run 49725797117 (perflab1, all 3 fixes), parsed from the job annotations (the run's JSON artifact is not downloadable here); values are \"median/p75\" of 5 runs",
+ "targets": {
+  "lcp": 2500,
+  "cls": 0.1,
+  "inp": 200,
+  "handler": 50,
+  "firstFeedback": 200,
+  "allCards": 1000
+ },
+ "profiles": {
+  "desktop": {
+   "profile": "1366px, 1x CPU, none",
+   "steps": {
+    "open-play": {
+     "inp": null,
+     "handler": null,
+     "longTasks": {
+      "median": 2.0,
+      "p75": 2.0
+     },
+     "longMax": {
+      "median": 2393.0,
+      "p75": 2589.0
+     },
+     "cls": {
+      "median": 0.0067,
+      "p75": 0.0194
+     }
+    },
+    "open-world": {
+     "inp": {
+      "median": 5496.0,
+      "p75": 5520.0
+     },
+     "handler": {
+      "median": 2387.9,
+      "p75": 2580.0
+     },
+     "longTasks": {
+      "median": 1.0,
+      "p75": 2.0
+     },
+     "longMax": {
+      "median": 1086.0,
+      "p75": 1102.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "open-map": {
+     "inp": {
+      "median": 2232.0,
+      "p75": 2424.0
+     },
+     "handler": {
+      "median": 1.3,
+      "p75": 891.7
+     },
+     "longTasks": {
+      "median": 2.0,
+      "p75": 2.0
+     },
+     "longMax": {
+      "median": 896.0,
+      "p75": 969.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "select-node": {
+     "inp": {
+      "median": 2448.0,
+      "p75": 4480.0
+     },
+     "handler": {
+      "median": 466.5,
+      "p75": 1597.4
+     },
+     "longTasks": {
+      "median": 2.0,
+      "p75": 2.0
+     },
+     "longMax": {
+      "median": 169.0,
+      "p75": 197.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "start-fight": {
+     "inp": {
+      "median": 5880.0,
+      "p75": 6384.0
+     },
+     "handler": {
+      "median": 2653.1,
+      "p75": 2678.5
+     },
+     "longTasks": {
+      "median": 6.0,
+      "p75": 6.0
+     },
+     "longMax": {
+      "median": 2676.0,
+      "p75": 2696.0
+     },
+     "cls": {
+      "median": 0.047,
+      "p75": 0.047
+     }
+    },
+    "play-card": {
+     "inp": {
+      "median": 1208.0,
+      "p75": 1488.0
+     },
+     "handler": {
+      "median": 66.2,
+      "p75": 68.9
+     },
+     "longTasks": {
+      "median": 1.0,
+      "p75": 1.0
+     },
+     "longMax": {
+      "median": 58.0,
+      "p75": 138.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "pass": {
+     "inp": {
+      "median": 1040.0,
+      "p75": 1128.0
+     },
+     "handler": {
+      "median": 1.4,
+      "p75": 107.7
+     },
+     "longTasks": {
+      "median": 1.0,
+      "p75": 1.0
+     },
+     "longMax": {
+      "median": 114.0,
+      "p75": 126.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "pitch": {
+     "inp": {
+      "median": 1152.0,
+      "p75": 1176.0
+     },
+     "handler": {
+      "median": 85.3,
+      "p75": 102.8
+     },
+     "longTasks": {
+      "median": 1.0,
+      "p75": 1.0
+     },
+     "longMax": {
+      "median": 109.0,
+      "p75": 121.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0037
+     }
+    },
+    "quit-to-home": {
+     "inp": {
+      "median": 1280.0,
+      "p75": 1384.0
+     },
+     "handler": {
+      "median": 649.4,
+      "p75": 660.1
+     },
+     "longTasks": {
+      "median": 3.0,
+      "p75": 3.0
+     },
+     "longMax": {
+      "median": 735.0,
+      "p75": 785.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0037
+     }
+    },
+    "open-deck": {
+     "inp": null,
+     "handler": null,
+     "longTasks": {
+      "median": 1.0,
+      "p75": 1.0
+     },
+     "longMax": {
+      "median": 96.0,
+      "p75": 108.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "return-home-from-deck": {
+     "inp": {
+      "median": 2384.0,
+      "p75": 2704.0
+     },
+     "handler": {
+      "median": 90.4,
+      "p75": 104.8
+     },
+     "longTasks": {
+      "median": 3.0,
+      "p75": 3.0
+     },
+     "longMax": {
+      "median": 576.0,
+      "p75": 644.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "open-codex": {
+     "inp": null,
+     "handler": null,
+     "longTasks": {
+      "median": 4.0,
+      "p75": 4.0
+     },
+     "longMax": {
+      "median": 362.0,
+      "p75": 377.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "return-home-from-codex": {
+     "inp": {
+      "median": 5080.0,
+      "p75": 5304.0
+     },
+     "handler": {
+      "median": 341.5,
+      "p75": 367.1
+     },
+     "longTasks": {
+      "median": 4.0,
+      "p75": 4.0
+     },
+     "longMax": {
+      "median": 1859.0,
+      "p75": 3262.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "open-shop": {
+     "inp": null,
+     "handler": null,
+     "longTasks": {
+      "median": 1.0,
+      "p75": 1.0
+     },
+     "longMax": {
+      "median": 131.0,
+      "p75": 134.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "open-pack": {
+     "inp": {
+      "median": 3904.0,
+      "p75": 5024.0
+     },
+     "handler": {
+      "median": 122.6,
+      "p75": 124.7
+     },
+     "longTasks": {
+      "median": 7.0,
+      "p75": 8.0
+     },
+     "longMax": {
+      "median": 117.0,
+      "p75": 149.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0001
+     },
+     "firstFeedback": {
+      "median": 4149.0,
+      "p75": 5258.0
+     },
+     "firstCardUp": {
+      "median": 7177.0,
+      "p75": 7809.0
+     },
+     "allCards": {
+      "median": 9505.0,
+      "p75": 9931.0
+     }
+    },
+    "return-home": {
+     "inp": {
+      "median": 864.0,
+      "p75": 1216.0
+     },
+     "handler": {
+      "median": 127.0,
+      "p75": 619.9
+     },
+     "longTasks": {
+      "median": 2.0,
+      "p75": 3.0
+     },
+     "longMax": {
+      "median": 633.0,
+      "p75": 655.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    }
+   },
+   "cold": {
+    "lcp": {
+     "median": 248.0,
+     "p75": 312.0
+    },
+    "fcp": {
+     "median": 116.0
+    },
+    "homeInteractive": {
+     "median": 4772.0,
+     "p75": 5035.0
+    },
+    "tbt": {
+     "median": 3931.0
+    },
+    "cls": {
+     "median": 0.106,
+     "p75": 0.1061
+    }
+   }
+  },
+  "phone": {
+   "profile": "390px, 4x CPU, Fast 4G 9 Mbps / 1.5 Mbps / 60 ms",
+   "steps": {
+    "open-play": {
+     "inp": null,
+     "handler": null,
+     "longTasks": {
+      "median": 5.0,
+      "p75": 5.0
+     },
+     "longMax": {
+      "median": 818.0,
+      "p75": 1000.0
+     },
+     "cls": {
+      "median": 0.0091,
+      "p75": 0.0195
+     }
+    },
+    "open-world": {
+     "inp": {
+      "median": 3824.0,
+      "p75": 4104.0
+     },
+     "handler": {
+      "median": 862.8,
+      "p75": 1016.1
+     },
+     "longTasks": {
+      "median": 5.0,
+      "p75": 5.0
+     },
+     "longMax": {
+      "median": 232.0,
+      "p75": 239.0
+     },
+     "cls": {
+      "median": 0.0183,
+      "p75": 0.0183
+     }
+    },
+    "open-map": {
+     "inp": {
+      "median": 1432.0,
+      "p75": 1624.0
+     },
+     "handler": {
+      "median": 493.7,
+      "p75": 669.5
+     },
+     "longTasks": {
+      "median": 4.0,
+      "p75": 5.0
+     },
+     "longMax": {
+      "median": 643.0,
+      "p75": 704.0
+     },
+     "cls": {
+      "median": 0.0369,
+      "p75": 0.0369
+     }
+    },
+    "select-node": {
+     "inp": {
+      "median": 2272.0,
+      "p75": 2464.0
+     },
+     "handler": {
+      "median": 730.0,
+      "p75": 742.7
+     },
+     "longTasks": {
+      "median": 3.0,
+      "p75": 3.0
+     },
+     "longMax": {
+      "median": 852.0,
+      "p75": 938.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "start-fight": {
+     "inp": {
+      "median": 5128.0,
+      "p75": 5144.0
+     },
+     "handler": {
+      "median": 2883.3,
+      "p75": 3034.4
+     },
+     "longTasks": {
+      "median": 7.0,
+      "p75": 7.0
+     },
+     "longMax": {
+      "median": 2963.0,
+      "p75": 3096.0
+     },
+     "cls": {
+      "median": 0.1377,
+      "p75": 0.1575
+     }
+    },
+    "play-card": {
+     "inp": {
+      "median": 936.0,
+      "p75": 1040.0
+     },
+     "handler": {
+      "median": 26.9,
+      "p75": 30.1
+     },
+     "longTasks": {
+      "median": 1.0,
+      "p75": 1.0
+     },
+     "longMax": {
+      "median": 51.0,
+      "p75": 51.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "pass": {
+     "inp": {
+      "median": 1440.0,
+      "p75": 1696.0
+     },
+     "handler": {
+      "median": 518.3,
+      "p75": 539.3
+     },
+     "longTasks": {
+      "median": 4.0,
+      "p75": 4.0
+     },
+     "longMax": {
+      "median": 568.0,
+      "p75": 585.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "pitch": {
+     "inp": {
+      "median": 1392.0,
+      "p75": 1864.0
+     },
+     "handler": {
+      "median": 277.9,
+      "p75": 284.5
+     },
+     "longTasks": {
+      "median": 2.0,
+      "p75": 2.0
+     },
+     "longMax": {
+      "median": 364.0,
+      "p75": 402.0
+     },
+     "cls": {
+      "median": 0.0083,
+      "p75": 0.0119
+     }
+    },
+    "quit-to-home": {
+     "inp": {
+      "median": 1440.0,
+      "p75": 1496.0
+     },
+     "handler": {
+      "median": 885.8,
+      "p75": 903.5
+     },
+     "longTasks": {
+      "median": 5.0,
+      "p75": 5.0
+     },
+     "longMax": {
+      "median": 950.0,
+      "p75": 982.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "open-deck": {
+     "inp": {
+      "median": 1712.0,
+      "p75": 1760.0
+     },
+     "handler": {
+      "median": 227.4,
+      "p75": 243.0
+     },
+     "longTasks": {
+      "median": 1.0,
+      "p75": 1.0
+     },
+     "longMax": {
+      "median": 251.0,
+      "p75": 258.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "return-home-from-deck": {
+     "inp": {
+      "median": 368.0,
+      "p75": 696.0
+     },
+     "handler": {
+      "median": 183.8,
+      "p75": 189.6
+     },
+     "longTasks": {
+      "median": 4.0,
+      "p75": 5.0
+     },
+     "longMax": {
+      "median": 467.0,
+      "p75": 479.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "open-codex": {
+     "inp": {
+      "median": 688.0,
+      "p75": 776.0
+     },
+     "handler": {
+      "median": 8.8,
+      "p75": 9.7
+     },
+     "longTasks": {
+      "median": 4.0,
+      "p75": 4.0
+     },
+     "longMax": {
+      "median": 1090.0,
+      "p75": 1094.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "return-home-from-codex": {
+     "inp": {
+      "median": 4752.0,
+      "p75": 4880.0
+     },
+     "handler": {
+      "median": 1059.5,
+      "p75": 1063.9
+     },
+     "longTasks": {
+      "median": 6.0,
+      "p75": 6.0
+     },
+     "longMax": {
+      "median": 349.0,
+      "p75": 368.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    },
+    "open-shop": {
+     "inp": {
+      "median": 688.0,
+      "p75": 712.0
+     },
+     "handler": {
+      "median": 3.5,
+      "p75": 6.4
+     },
+     "longTasks": {
+      "median": 3.0,
+      "p75": 3.0
+     },
+     "longMax": {
+      "median": 394.0,
+      "p75": 400.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0083
+     }
+    },
+    "open-pack": {
+     "inp": {
+      "median": 3360.0,
+      "p75": 3400.0
+     },
+     "handler": {
+      "median": 330.8,
+      "p75": 330.8
+     },
+     "longTasks": {
+      "median": 22.0,
+      "p75": 26.0
+     },
+     "longMax": {
+      "median": 432.0,
+      "p75": 433.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     },
+     "firstFeedback": {
+      "median": 2892.0,
+      "p75": 3046.0
+     },
+     "firstCardUp": {
+      "median": 6354.0,
+      "p75": 6537.0
+     },
+     "allCards": {
+      "median": 10148.0,
+      "p75": 10241.0
+     }
+    },
+    "return-home": {
+     "inp": {
+      "median": 832.0,
+      "p75": 888.0
+     },
+     "handler": {
+      "median": 167.2,
+      "p75": 195.0
+     },
+     "longTasks": {
+      "median": 5.0,
+      "p75": 5.0
+     },
+     "longMax": {
+      "median": 464.0,
+      "p75": 493.0
+     },
+     "cls": {
+      "median": 0.0,
+      "p75": 0.0
+     }
+    }
+   },
+   "cold": {
+    "lcp": {
+     "median": 1156.0,
+     "p75": 1180.0
+    },
+    "fcp": {
+     "median": 556.0
+    },
+    "homeInteractive": {
+     "median": 9495.0,
+     "p75": 9701.0
+    },
+    "tbt": {
+     "median": 5254.0
+    },
+    "cls": {
+     "median": 0.041,
+     "p75": 0.041
+    }
+   }
+  }
+ }
+}

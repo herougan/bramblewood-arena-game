@@ -10,7 +10,7 @@
 //   #10 the deck editors (the skirmish popup, the Camp) rewrite the counts on a +1 / −1 and redraw only on 0 -> 1 / 1 -> 0
 //   #9  one result per match: the result is written down the moment it is decided and its resume save dropped; a decided match's
 //       resume save is never offered or loaded; a stale copy pays nothing; Quit / Forfeit / Auto-win and the results' buttons wait
-//       for the rewards (the admin auto-win + quit + Continue loop, and the non-admin last-blow + quit + Continue loop)
+//       for the rewards (SAVEFAST1 2026-12-16: for the local record only; the server's share settles in the background) (the admin auto-win + quit + Continue loop, and the non-admin last-blow + quit + Continue loop)
 //   #5  Tutorial II's showcase is part 2's lesson card (the Wandering Traveller), not part 1's
 // Static and VM checks always run; the browser part (Playwright, Chromium at /opt/pw-browsers) runs when index.html and Chromium are
 // there, at 1366 (and 390 for the previews), screenshots in tests/out/screens/ed/. Network requests are blocked (nothing reaches the database).
@@ -48,7 +48,7 @@ const lineOf = start=>{ const i = src.indexOf(start); if(i < 0) return ''; retur
   const other = mk(); F.setM(other); F.saveResumeSnapshot(); const keep = store['bramblewood_resume_match_v1'];
   const m4 = mk(); F.noteMatchResultDecided(m4); ok(store['bramblewood_resume_match_v1'] === keep, '#9 another match\'s resume save is left alone');
   ok(!F.matchRewardSettled({resultDecided:true}) && F.matchResultPending({resultDecided:true}), '#9 decided, rewards not recorded: pending');
-  ok(F.matchRewardSettled({resultDecided:true, rewardRecorded:true}) && !F.matchRewardSettled({resultDecided:true, rewardRecorded:true, fightReward:{settled:false}}), '#9 recorded = the local rewards in and the server share settled');
+  ok(F.matchRewardSettled({resultDecided:true, rewardRecorded:true}) && F.matchRewardSettled({resultDecided:true, rewardRecorded:true, fightReward:{settled:false}}) && !F.matchRewardSettled({resultDecided:true, rewardRecorded:false}), '#9 recorded = the local rewards in (SAVEFAST1 2026-12-16: the server share settles in the background)');
   for(let i = 0; i < 70; i++) F.noteMatchResultDecided(mk()); ok(JSON.parse(store['bramblewood_resolved_matches_v1']).length === 60, '#9 the ledger keeps the last 60'); }
 // ---- #9 the wiring (static)
 { const rr = fnSrc('resolveRoundCore'), ov = rr.indexOf('noteMatchResultDecided(m)'), sign = rr.indexOf('await showEndSign(m)');
@@ -139,18 +139,22 @@ async function browser(){
         const m = matchState; m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; await resolveRound(); for(let i = 0; i < 60 && !m.rewardRecorded; i++) await sleep(200);
         return {dup: !!m.rewardDuplicate, gain: Math.round((myCurrencies.gold || 0) - g), earned: m.conquestRewardEarned || null}; })()`);
       ok(dup.dup && dup.gain === 0 && !dup.earned, `B#9 a stale copy of the won match pays nothing again (${JSON.stringify(dup)})`);
-      // the results' buttons wait for the server's share
+      // 2026-12-16 (SAVEFAST1, B6 "the UI never waits on a save"): the server's share settles in the background; the buttons wait only for the local record
       for(let i = 0; i < 40; i++){ const st = await pg.evaluate("(()=>{ const rr = document.querySelector('.rr-stage'); if(rr){ rr.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); return 'rr'; } return document.querySelector('.winloss-card') ? 'done' : ''; })()"); if(st === 'done') break; await pg.waitForTimeout(250); }
-      const lock = await pg.evaluate(`(async ()=>{ const m = matchState; m.fightReward = {local:{}, settled:false}; m.winModalDismissed = false; renderMatchUI(); await sleep(100);
+      const free = await pg.evaluate(`(async ()=>{ const m = matchState; m.fightReward = {local:{}, settled:false}; m.winModalDismissed = false; renderMatchUI(); await sleep(400);
+        const btns = [...document.querySelectorAll('.winloss-card .winloss-actions button')];
+        return {n: btns.length, locked: btns.filter(b=> b.dataset.edLocked).length, saying: !!document.querySelector('.winloss-card .ed-saving'), quit: matchResultPending(m)}; })()`);
+      ok(free.n > 0 && !free.locked && !free.saying && !free.quit, `B#9 the results' buttons and Quit stay open while the server's share is out (SAVEFAST1) (${JSON.stringify(free)})`);
+      const lock = await pg.evaluate(`(async ()=>{ const m = matchState; m.rewardRecorded = false; m.winModalDismissed = false; renderMatchUI(); await sleep(100);
         const btns = [...document.querySelectorAll('.winloss-card .winloss-actions button')]; const locked = btns.length > 0 && btns.every(b=> b.disabled);
         const saying = !!document.querySelector('.winloss-card .ed-saving');
         return {n: btns.length, locked, saying}; })()`);
-      ok(lock.locked && lock.saying, `B#9 the results' buttons are locked, "Saving your rewards…" (${JSON.stringify(lock)})`);
+      ok(lock.locked && lock.saying, `B#9 until the result's own record is in, the buttons are locked, "Saving your rewards…" (${JSON.stringify(lock)})`);
       await pg.waitForTimeout(1800); // the results card's entrance
       { const st = await pg.evaluate("[...document.querySelectorAll('.winloss-card .winloss-actions button')].map(b=> [b.id, b.disabled, !!b.dataset.edLocked, b.isConnected])");
-        ok(st.length && st.every(x=> x[1]), `B#9 still locked while the server's share is out (${JSON.stringify(st)})`); }
+        ok(st.length && st.every(x=> x[1]), `B#9 still locked while the record is missing (${JSON.stringify(st)})`); }
       await pg.screenshot({path: path.join(SHOTS, 'results-locked-1366.png')});
-      const unlock = await pg.evaluate(`(async ()=>{ matchState.fightReward.settled = true; await sleep(450); const btns = [...document.querySelectorAll('.winloss-card .winloss-actions button')]; return {open: btns.every(b=> !b.disabled), saying: !!document.querySelector('.winloss-card .ed-saving')}; })()`);
+      const unlock = await pg.evaluate(`(async ()=>{ matchState.rewardRecorded = true; await sleep(450); const btns = [...document.querySelectorAll('.winloss-card .winloss-actions button')]; return {open: btns.every(b=> !b.dataset.edLocked), saying: !!document.querySelector('.winloss-card .ed-saving')}; })()`);
       ok(unlock.open && !unlock.saying, `B#9 they open once the reward is recorded (${JSON.stringify(unlock)})`);
       await ctx.close(); }
     // ===== #9 (admin): Auto-win, Quit at once, Continue, Auto-win again

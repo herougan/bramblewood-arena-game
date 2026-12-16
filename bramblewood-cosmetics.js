@@ -1,5 +1,5 @@
 // 2026-12-02 (package PERSONAL2): cosmetics, DOM-free: the catalogue (canonical/cosmetics.json), ownership, wearing, cosmetic packs, skirmish drops,
-// profile unlocks and the profile stats. Earned only: nothing here sells, trades or dismantles an item. Saved in three progress keys (KEYS).
+// profile unlocks and the profile stats. Earned only (the Laurel shelf spends earned Laurels): nothing here sells, trades or dismantles an item. Saved in three progress keys (KEYS).
 (function(root){
   'use strict';
   var CAT = typeof __COSMETICS__ !== 'undefined' ? __COSMETICS__
@@ -84,6 +84,16 @@
   function skirmishDrop(highestMap, rng){ rng = rng || Math.random; if(!(rng() < dropChance())) return null;
     var c = read('cos'), id = rollPack(highestMap, c, rng); if(!id) return null;
     c.owned[id] = {at: now(), kind: 'drop', ref: 'map:' + highestMap}; c.skirmishDrops += 1; write('cos', c); return id; }
+
+  // ---- the Laurel shelf (2026-12-16, package ECON4, LAUREL1): items with source.kind 'laurels' and a price; Laurels are the wallet's, kept on this device ----
+  function shelf(){ return ITEMS.filter(function(it){ return it.source.kind === 'laurels' && num(it.source.price) > 0; }); }
+  // wallet: {have(): Laurels held, spend(n): true when taken}. Refuses an item not on the shelf, one already owned and a short purse; nothing is taken then
+  function buy(id, wallet){ var it = item(id); if(!it || it.source.kind !== 'laurels' || !(num(it.source.price) > 0)) return {ok: false, reason: 'notForSale'};
+    if(isOwned(id)) return {ok: false, reason: 'owned'};
+    var price = num(it.source.price), have = num(wallet && wallet.have && wallet.have());
+    if(have < price) return {ok: false, reason: 'short', need: price - have};
+    if(!wallet.spend(price)) return {ok: false, reason: 'short', need: price};
+    grant(id, 'laurels', 'shelf'); return {ok: true, price: price}; }
 
   // ---- wearing ----
   function worn(slot, cos){ cos = cos || read('cos'); var cat = categoryOf(slot); if(!cat) return null;
@@ -201,7 +211,7 @@
     KEYS: KEYS, catalogue: CAT, items: function(){ return ITEMS.slice(); }, item: item, categoryOf: categoryOf, defaultOf: defaultOf,
     rank: function(r){ return RANK[r] != null ? RANK[r] : -1; }, slots: function(){ return SLOTS.slice(); },
     load: function(){ return read('cos'); }, isOwned: isOwned, grant: grant, grantEvent: grantEvent,
-    pool: pool, weightOf: weightOf, rollPack: rollPack, packMaps: packMaps, openPack: openPack, dropChance: dropChance, skirmishDrop: skirmishDrop,
+    shelf: shelf, buy: buy, pool: pool, weightOf: weightOf, rollPack: rollPack, packMaps: packMaps, openPack: openPack, dropChance: dropChance, skirmishDrop: skirmishDrop,
     worn: worn, wear: wear, avatarPatch: avatarPatch, migrateAvatar: migrateAvatar,
     skinSlot: skinSlot, lookOf: lookOf, myLook: myLook, publicLook: publicLook, cleanLook: cleanLook,
     unlocked: unlocked, slotOpen: slotOpen, badgeSlots: badgeSlots, statLineSlots: statLineSlots, statsOpen: statsOpen, collectionLevelOpen: collectionLevelOpen,

@@ -109,7 +109,8 @@ const OPEN = `(async()=>{ adminModeEnabled = true; liveCards['ore-smelter-mole']
     const pieces = (js, sel, ms)=> pg.evaluate(async([js, sel, ms])=>{ document.querySelectorAll('.fx1206').forEach(e=> e.remove()); const seen = new Set(); const mo = new MutationObserver(()=> document.querySelectorAll(sel).forEach(e=> seen.add(e))); mo.observe(document.body, {childList:true});
       eval(js); await new Promise(r=> setTimeout(r, ms)); mo.disconnect(); document.querySelectorAll(sel).forEach(e=> seen.add(e)); return seen.size; }, [js, sel, ms]);
     await level(pg, 'high');
-    ok(await pieces(`vfx7Land(${card('snow-leopard')}, 9)`, '.fx1206.vfxc-chip', 400) > 0 && await pieces(`vfx7Land(${card('puffin-diver')}, 9)`, '.fx1206.vfxc-chip', 400) === 0, 'page: a Mountain Climber\'s landing kicks up scree; another card\'s does not');
+    // 2026-12-16 (TESTDEBT3): SKPREM1 (owner 12-14 15:32) took Mountain Climber off the Snow Leopard (it premieres on Map 28); the Chamois Leaper on the board climbs
+    ok(await pieces(`vfx7Land(${card('chamois-leaper')}, 9)`, '.fx1206.vfxc-chip', 400) > 0 && await pieces(`vfx7Land(${card('puffin-diver')}, 9)`, '.fx1206.vfxc-chip', 400) === 0, 'page: a Mountain Climber\'s landing kicks up scree; another card\'s does not');
     { const yes = await pieces(`(()=>{ const ev = {type:'hit', ranged:true, attUid:1, targetUid:${card('chamois-leaper')}.dataset.uid, dmg:3}; FX1206_SEEN.add(ev); vfxdVfx(ev); })()`, '.fx1206.vfxd-streak', 400);
       const no = await pieces(`vfxdVfx({type:'hit', ranged:true, attUid:1, targetUid:${card('chamois-leaper')}.dataset.uid, dmg:3})`, '.fx1206.vfxd-streak', 400);
       ok(yes === 1 && no === 0, `page: the blow FX1206 drew as Skyfall's rock gets one streak (${yes}), another ranged blow none (${no})`); }

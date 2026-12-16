@@ -63,7 +63,11 @@ const node = (mid, key)=> G.CONQUEST_MAPS.find(m=> m.id === mid).nodes.find(n=> 
 // 2026-12-01 (FIELD3): 22-8 → me 20-A-7 (volcano low, Eruption 3)
 { const r = G.fightRules('me', node('me', '20-A-7')); ok(r.eruption === 3 && r.volcano === 'low', `3. me 20-A-7 (volcano odds, a miniboss): its Eruption hits 3 (${r.eruption})`);
   ok(G.fightRules('m11', node('m11', '20-R')).eruption === 3 /* 2026-12-01 (FIELD3): 20-10 → 20-R */, '3. a world boss\'s number is 3 (was 5)');
-  ok(G.fightRules('m5', node('m5', '14-5')).field === 'heatwave', '3. Scorching stays where there is no Scorched Ground (14-5)'); }
+  // 2026-12-16 (TESTDEBT3): BALROAD2 (83003898f, 12-14) gave 14-5 Thunderstorm + Windy (was Scorching + Windy) inside its map's pool; every fight
+  // canonical/map-fields.json gives Scorching, with no Scorched Ground or Wildfire Front there, keeps it (Map 14's among them).
+  const MF = require(path.join(__dirname, '..', 'canonical', 'map-fields.json')).maps, HW = [];
+  Object.keys(MF).forEach(mid=> Object.keys(MF[mid].fights || {}).forEach(k=>{ if((MF[mid].fights[k].fields || []).includes('heatwave')){ const r = G.fightRules(mid, node(mid, k)); if(!(Number(r.eruption) > 0) && !r.wildfire) HW.push([mid, k, r.field]); } }));
+  ok(HW.some(x=> x[0] === 'm5') && HW.every(x=> x[2] === 'heatwave'), '3. Scorching stays where there is no Scorched Ground (' + HW.filter(x=> x[0] === 'm5').map(x=> x[1]) + '; ' + HW.length + ' fights; lost: ' + HW.filter(x=> x[2] !== 'heatwave').map(x=> x[1]) + ')'); }
 const app = fs.readFileSync(path.join(__dirname, '..', 'arena_app.js'), 'utf8'), tx = fs.readFileSync(path.join(__dirname, '..', 'bramblewood-texts.js'), 'utf8');
 ok(!/'', `Burns a unit a side for/.test(app), '3. the field card no longer says "Burns a unit a side for N"');
 ok(/add\('eruption', '🔥', SCORCHED_NAME, scorchedGroundText\(\), '', TX\('ui\.fx-scorched-short'\)/.test(app), '3. the Scorched Ground card reads its TX lines');

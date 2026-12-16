@@ -13,7 +13,8 @@ const app = rd('arena_app.js'), tpl = rd('arena_template.html'), tx = rd('brambl
 ok(/mapskill-2026-12-06/.test(rd('tests/run-all.sh')), '1. run-all.sh lists this test');
 ok(/^## 2026-12-06 Package MAPSKILL\b/m.test(rd('docs/CHANGELOG.md')), '1. CHANGELOG entry');
 ok(/\.is-new\.is-focus-remove\{background:linear-gradient\(90deg, #c62828 50%, #2b2b2b 50%\)/.test(tpl), '1. To remove is red left (what it is), black right (what it becomes)');
-ok(/\.ui19-sk\.is-sug-new\{background:linear-gradient\(90deg, color-mix\(in srgb, #3b7de0 40%, var\(--bg\)\) 50%, color-mix\(in srgb, #c62828/.test(tpl), '1. Suggest New is blue | red');
+// 2026-12-16 (TESTDEBT3): NEXTTURN1 (owner 12-14 15:32) made both halves full strength: the blue #2f6fd0 and the strong red of the NEW! pills (was 40% mixes)
+ok(/\.ui19-sk\.is-sug-new\{background:linear-gradient\(90deg, #2f6fd0 50%, #c62828 50%\)/.test(tpl), '1. Suggest New is blue | red');
 ok(/\.ui19-sk\.is-dni\{background:#2b2b2b/.test(tpl) && /\.ui19-sk\.is-sig::after/.test(tpl) && /\.ui19-sk\.is-lord, [^{]*\.is-sig\{border-color:#f2c200/.test(tpl), '1. Don\'t include is black; Lord / Signature are yellow, Signature has a corner');
 ok(/"ui\.fp1-sug-new": "Suggest New"/.test(tx) && !/Suggest New!/.test(tx), '1. "Suggest New", no "!"');
 const LANGS = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'];

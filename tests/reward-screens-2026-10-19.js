@@ -114,7 +114,8 @@ ok(/add\(c=> c\.classList\.contains\('is-boss'\) && m\.winner === 1, el=> M\.bos
 // 2026-11-19 (TESTFIX7): REL3 added `&& !rel3MomentOn()` (the first-deck window's Level chips say it) before the bar check
 ok(/if\(!\(fresh\.length === 1 && fresh\[0\]\.id === 'tutorial'\)(?: && !rel3MomentOn\(\))? && !rewardXpBarUp\(\)\) showToast\(TX\('toast\.xp'/.test(fnSrc('checkXpMilestones')), '6. the milestone XP toast ("+25 XP — First clear") is skipped while the bar shows');
 // 2026-12-15 (TESTFIX1215B): MOBFIX1's debug journal records the result on the line between (it awards nothing)
-ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n(?:\s*dbgJ\('end'[^\n]*\n)?\s*if\(m\.xpBefore == null\) m\.xpBefore = loadXp\(\)\.xp;/.test(src), '6. the fight\'s XP counts from when the result is decided');
+// 2026-12-16 (ROGUE4): an Expedition fight settles into its run on the next line (no XP: ECON2B-1), so that line may sit between
+ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n(?:\s*if\(m\.mode === 'rogue'\) settleExpeditionFight\(m\);[^\n]*\n)?(?:\s*dbgJ\('end'[^\n]*\n)?\s*if\(m\.xpBefore == null\) m\.xpBefore = loadXp\(\)\.xp;/.test(src), '6. the fight\'s XP counts from when the result is decided');
 ok(/\$\{!isPc && !isTutorial \? rewardXpBarHTML\(m\) : ''/.test(src) && /if\(showWinModal\)\{\n\s*try\{ syncRewardXpBar\(\); \}catch\(e\)\{\}/.test(src), '6. the Victory card draws the bar at its top and fills it');
 ok(/if\(xpBarReady\(\)\)\{ const x0 = loadXp\(\)\.xp; spec\.xp = xpBarSpec\(x0, x0 \+ xp\); \}/.test(fnSrc('claimRaidReward')) && /spec\.xp \? `<div class="fxf-rcs-xp/.test(fxf), '6. the raid claim screen has the bar too');
 ok(/M\.xpBarFill = function\(bar, spec, opts\)/.test(fxf) && /if\(opts\.calm \|\| !g \|\| RM\(\)\)\{ final\(\); bar\.classList\.add\('is-fade'\); return Promise\.resolve\(\); \}/.test(fxf), '6. calm: the end state with a short fade');
@@ -178,7 +179,7 @@ async function browser(){
     const last = s1 ? s1.items[s1.items.length - 1] : '';
     ok(s1 && s1.items.length === 8 && s1.items.some(x=> /is-item/.test(x)), `B1. eight rewards: XP, three currencies, two raid cards, the Bonus Raid Ticket, the title (${s1 && s1.items.length})`);
     ok(s1 && /^w-1 is-xp\|.*\+500XP$/.test(s1.items[0]) && /is-title/.test(last) && /Goliath-Slayer/.test(last), `1. XP first, the title last (${s1 && [s1.items[0], last].join(' / ')})`);
-    ok(s1 && s1.items.some(x=> new RegExp('is-currency.*\\+' + s1.paid.gold + '.*Maple Leaves').test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.dust) && /Magic Dust/.test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.metal) && /Metal/.test(x)) && s1.items.filter(x=> /is-card/.test(x)).length === 2, `B1. every currency (as paid: ${s1 && JSON.stringify(s1.paid)}) and both cards are on it`);
+    ok(s1 && s1.items.some(x=> new RegExp('is-currency.*\\+' + s1.paid.gold + '.*Maple Leaves').test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.dust) && /Magic Dust/.test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.metal) && new RegExp('\\+' + s1.paid.metal + '\\s*Ore$').test(x)) /* 2026-12-16 (TESTDEBT3): ECON3 (ECON2B-3) shows the wallet's metal as Ore; the key stays metal */ && s1.items.filter(x=> /is-card/.test(x)).length === 2, `B1. every currency (as paid: ${s1 && JSON.stringify(s1.paid)}) and both cards are on it`);
     ok(s1 && /has fallen!/.test(s1.title) && s1.tier === 'Top 1%' && s1.boss, 'B1. the title, the Top 1% badge and the Goliath');
     ok(s1 && s1.claimed && s1.gold === s1.paid.gold, `B1. the claim is recorded and paid (+${s1 && s1.gold} gold, ${s1 && s1.paid.gold} after ECON1)`);
     await pg.mouse.click(30, 30); await pg.waitForTimeout(300);
