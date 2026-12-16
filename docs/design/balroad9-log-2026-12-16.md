@@ -40,3 +40,9 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
   survived (pid 3474 r2 at trial 22/24, pid 13957 r3 = random legal decks, 24 a fight, 16 fights, at 15/24): left to finish, not restarted.
   Round 3 (work/balroad9/r3-cands.json, cands.js RANDOM_DECKS=24): 6-3, 4-1, 11-4, 2-3, 6-4, 3-5, 1-2, 2-1, 2-2, 6-1, 6-2, 17-1, 20-1, 4-5,
   17-7, 2-4 (1-1 has no random legal deck). ghtry.sh now takes a flock so the two dispatchers never race on the scratch branch.
+- 11:58 rounds 2-3 scanned (A; balroad9-r2.jsonl 465 rows, -r3.jsonl 361 rows). Chosen by est over every deck measured on A in r1-r3 (not the
+  deck now, not a deck B already dropped; choose2.py). B trials: v2 (run 49712195594, 17 fights not in r3): 11 kept (1-4, 16-5, 17-8, 8-A-2,
+  6-A-3, 6-7, 8-4, 10-2, 12-5, 13-6, 14-2), 6 dropped (14-3, 9-3, 3-4, 20-2, 11-6, 8-A-4); v3 (run 49713442178, the r3 fights + 3-3, 2-5):
+  6 kept (2-1, 3-3, 3-5, 11-4, 17-1, 20-1; all but 3-3 random decks), 2 dropped (1-2, 2-5). No move closes 2+ on A for 17-7, 4-1, 4-5,
+  2-2, 2-3, 2-4, 6-1, 6-2, 6-3, 6-4 (one-step, two-step and 24 random legal decks each). The 17 together pass combo.js; applied
+  (balroad9-fixes-r2 / -r3, notes give the full change from the deck before), read back 17/17, rebuilt, unit-themes regenerated.
