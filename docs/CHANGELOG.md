@@ -1,3 +1,6 @@
+## 2026-12-17 Release check (morning batch) - size budget
+- **Budget:** the app budget rises 7852942 -> 7861562 bytes (+8.6 kB): the night's growth against live (count pips, Guardian plate layers, contrast and tap targets, Maps 0-40 decks). tools/audit/budget.json.
+
 ## 2026-12-17 Package BIGITEMS1 - plan: characters that talk on a big screen; the game's sound, music, effects and 3D (docs only)
 - **Nothing player-visible yet.** The plan: `docs/design/bigitems1-2026-12-17.md`, written for the owner's 12-16 23:04 ask ("characters talk, blown up on screen ... 3d inside").
 - **Picked:**
