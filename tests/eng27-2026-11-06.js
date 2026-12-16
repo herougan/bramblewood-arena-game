@@ -144,7 +144,15 @@ function missRate(att, def, seeds){ let miss = 0, tot = 0; for(let s = 1; s <= s
 { const {e, P} = mk(); put(e, P, 1, 'x-skitter', 0); const ev = fight(e, P); ok(ev.some(x=> x.type === 'statusFx' && x.kind === 'skitter'), 'ENG23-2 b a Skitter hit on the bramble counts'); }
 ok(/bloomCopy: 0 \/\* SKNEW1 \(2026-12-12, BLOOM2-1 a/.test(bud), 'Bloom\'s bonus term in the budget: ENG26-3 a x1.5 until BLOOM2 made the copy a clone; 0 since SKNEW1 (BLOOM2-1 a, the measured price)');
 // ---- PVP2 follow-up, UI23-1 d ----------------------------------------------------------------------------------------------------------
-ok(/asyncGhost\.leaders\.length\) dealPlayerLeader\(players\[2\], asyncGhost\.leaders\[0\], getCardDefs\(\)\)/.test(app), 'PVP2 a ghost leader is dealt');
+// TESTFIX1216B (2026-12-16): re-pointed: BUGSWEEP1 (daf7a3c1d) deals the ghost's leader through canLeadDef (no equipment leads); the check
+// below plays the game's own 30 PvP ghost decks (arena_app.js PVP_TEST_DECKS, bramblewood-ghosts.js) and finds none refused.
+ok(/asyncGhost\.leaders\.length && canLeadDef\(getCardDefs\(\)\[asyncGhost\.leaders\[0\]\]\)\) dealPlayerLeader\(players\[2\], asyncGhost\.leaders\[0\], getCardDefs\(\)\)/.test(app), 'PVP2 a ghost leader is dealt');
+{ const L = require('../tools/lib_bramble.js'), Gh = require(path.join(ROOT, 'bramblewood-ghosts.js'));
+  const canLead = new Function(L.grab('RARITY_DEFS') + '\n' + L.grab('RARITY_TIER_BANDS') + '\n' + L.grab('canLeadDef') + '\nreturn canLeadDef;')();
+  const decks = JSON.parse(/const PVP_TEST_DECKS = \/\*PVP-TEST-DECKS-START\*\/([\s\S]*?)\/\*PVP-TEST-DECKS-END\*\//.exec(app)[1]); Gh.registerPvpDecks(decks);
+  const gd = L.G.getCardDefs(), led = []; [1, 2, 3, 4, 5, 6].forEach(st=> Gh.seedGhosts(gd, st, 60, 0, {themed: true}).forEach(g=> (g.leaders || []).length && led.push(g.leaders[0])));
+  const refused = led.filter(id=> !canLead(gd[id]));
+  ok(led.length === decks.length && !refused.length, `PVP2 every PvP ghost deck enters a pool and its leader passes canLeadDef (${led.length}/${decks.length}; refused: ${refused})`); }
 { const a = app.indexOf('\nfunction worldRevealed('), b = app.indexOf('\n}', a); const body = app.slice(a, b);
   ok(/conquestMapCleared\('m1'\)\) return true/.test(body) && !/mapRewardNodeKey\(mf\)/.test(body) && /p\.completed\.some\(/.test(body), 'UI23-1 d the world opens once Map 0 is cleared (the past-Map-0 path kept)'); }
 // ---- 12, 20-22 names; texts --------------------------------------------------------------------------------------------------------
