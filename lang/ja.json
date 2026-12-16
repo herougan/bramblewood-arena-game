@@ -5844,5 +5844,9 @@
  "Act 1 cleared": "第1幕クリア",
  "Act 2 cleared": "第2幕クリア",
  "Full clear": "完全クリア",
- "This week's pick: keep one card": "今週の選択:カードを1枚持ち帰る"
+ "This week's pick: keep one card": "今週の選択:カードを1枚持ち帰る",
+ "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.": "別の戦いで中断中の遠征バトルが置き換わります。敗北扱いとなり、遠征は終わります。",
+ "This fight was left unfinished. It counts as lost and the run ends.": "この戦いは未完です。敗北扱いとなり、遠征は終わります。",
+ "Leave this expedition?": "この遠征を離れますか?",
+ "Starting a new one ends the run in progress.": "新しく始めると、進行中の遠征は終わります。"
 }

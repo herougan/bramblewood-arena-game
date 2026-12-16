@@ -5844,5 +5844,9 @@
  "Act 1 cleared": "第1幕通关",
  "Act 2 cleared": "第2幕通关",
  "Full clear": "完整通关",
- "This week's pick: keep one card": "本周之选:留下一张卡"
+ "This week's pick: keep one card": "本周之选:留下一张卡",
+ "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.": "另一场战斗会取代你暂停的远征战斗。那场按失败计算,本次远征结束。",
+ "This fight was left unfinished. It counts as lost and the run ends.": "这场战斗未打完。按失败计算,本次远征结束。",
+ "Leave this expedition?": "离开这次远征?",
+ "Starting a new one ends the run in progress.": "开始新的远征会结束当前这一次。"
 }

@@ -5845,5 +5845,9 @@
  "Act 1 cleared": "Babak 1 selesai",
  "Act 2 cleared": "Babak 2 selesai",
  "Full clear": "Tamat penuh",
- "This week's pick: keep one card": "Pilihan minggu ini: simpan satu kartu"
+ "This week's pick: keep one card": "Pilihan minggu ini: simpan satu kartu",
+ "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.": "Duel lain menggantikan duel ekspedisi yang dijeda. Dihitung kalah dan permainan berakhir.",
+ "This fight was left unfinished. It counts as lost and the run ends.": "Duel ini tidak selesai. Dihitung kalah dan permainan berakhir.",
+ "Leave this expedition?": "Tinggalkan ekspedisi ini?",
+ "Starting a new one ends the run in progress.": "Memulai yang baru mengakhiri permainan yang sedang berjalan."
 }

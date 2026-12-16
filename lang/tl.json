@@ -5830,7 +5830,7 @@
  "Bogland": "Bogland",
  "Poison, swarms and long fights in the mud.": "Lason, kawan at mahahabang laban sa putik.",
  "Riverbank": "Pampang",
- "Sturdy fronts, Tide and steady Lumber. Forgiving.": "Matitibay na harap, Tide at tuloy-tuloy na Lumber. Magaan.",
+ "Sturdy fronts, Tide and steady Lumber. Forgiving.": "Matitibay na harap, Alon at tuloy-tuloy na Kahoy. Magaan.",
  "Skyward": "Langit",
  "Flyers and arrows over the front line. Fast, fragile.": "Lumilipad at pana sa ibabaw ng linya. Mabilis, marupok.",
  "16 cards · Level 1 · no Leader": "16 baraha · Level 1 · walang Pinuno",
@@ -5844,5 +5844,9 @@
  "Act 1 cleared": "Natapos ang Yugto 1",
  "Act 2 cleared": "Natapos ang Yugto 2",
  "Full clear": "Buong clear",
- "This week's pick: keep one card": "Pinili ngayong linggo: itago ang isang baraha"
+ "This week's pick: keep one card": "Pinili ngayong linggo: itago ang isang baraha",
+ "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.": "Papalitan ng ibang laban ang naka-pause mong laban sa ekspedisyon. Talo ito at tapos na ang takbo.",
+ "This fight was left unfinished. It counts as lost and the run ends.": "Hindi natapos ang laban na ito. Talo ito at tapos na ang takbo.",
+ "Leave this expedition?": "Iiwan ang ekspedisyong ito?",
+ "Starting a new one ends the run in progress.": "Ang pagsisimula ng bago ay tatapos sa kasalukuyang takbo."
 }

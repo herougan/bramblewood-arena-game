@@ -5844,5 +5844,9 @@
  "Act 1 cleared": "Acte 1 réussi",
  "Act 2 cleared": "Acte 2 réussi",
  "Full clear": "Parcours complet",
- "This week's pick: keep one card": "Choix de la semaine : gardez une carte"
+ "This week's pick: keep one card": "Choix de la semaine : gardez une carte",
+ "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.": "Un autre combat remplace votre combat d'expédition en pause. Il compte comme perdu et la partie s'arrête.",
+ "This fight was left unfinished. It counts as lost and the run ends.": "Ce combat est resté inachevé. Il compte comme perdu et la partie s'arrête.",
+ "Leave this expedition?": "Quitter cette expédition ?",
+ "Starting a new one ends the run in progress.": "En lancer une nouvelle met fin à la partie en cours."
 }

@@ -20570,9 +20570,9 @@ PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
 Promise.resolve().then(expeditionRegisterSave);
-// ROGUE5 (2026-12-16): Home drew before the run module loaded, so its note (and the Play tab) wait for it: draw them again once it is there.
-function expeditionLateDraw(){ try{ if(typeof BramblewoodRogue !== 'undefined' && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
-Promise.resolve().then(expeditionLateDraw); window.addEventListener('load', expeditionLateDraw);
+// ROGUE5 (2026-12-16): Home drew before the run module loaded, so its note (and the Play tab) wait for it: draw them again once it is there (same script, so a microtask is enough).
+function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
+Promise.resolve().then(expeditionLateDraw);
 // ROGUE4 (2026-12-16): after a pull or merge changed the save, stage 4's open screen reads it again (expeditionOnSaveChanged).
 let expeditionOnSaveChanged = null;
 function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
@@ -24743,6 +24743,7 @@ function openSkirmishEditor(mapId, nodeKey, draftOverride){
       dirty = false; close();
     };
     document.getElementById('seTest').onclick = ()=>{
+      if(expeditionGuardStart(()=> document.getElementById('seTest').onclick())) return; // ROGUE5 review (2026-12-16): before the draft is swapped in
       read();
       const e = nodePatchFor(mapId);
       // test the draft as-is without saving: temporarily swap it in
@@ -26183,7 +26184,7 @@ function loadResumeSnapshot(){
 }
 // Story pass 2026-10-03 (US-07): an unfinished fight is OFFERED, not forced — Home opens with a
 // small "Resume / Discard" card instead of dropping you straight back into the match.
-const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); } /* ROGUE5 (2026-12-16) */};
+const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', get rogue(){ return TX('ui.ex-fight-label'); } /* ROGUE5 (2026-12-16): a getter, so the text follows the language chosen after load */};
 function tryResumeAbandonedMatch(){
   // 2026-10-08 (user: "Unfinished fight: makes the Play button a different colour and change the text
   // to Continue ... There is no option to discard or resume. Clicking the button continues."): no
@@ -29014,6 +29015,7 @@ function proLinkFor(key){ try{ return location.origin + location.pathname + '#pr
 function startProFight(key){
   const f = findProFight(key); if(!f){ showToast(TX('ui.pro-unknown', {key: String(key || '')}), 'warn'); return false; }
   if(matchState && !matchState.over){ showToast(TX('ui.pro-busy'), 'warn'); return false; }
+  if(expeditionGuardStart(()=> startProFight(key))) return false; // ROGUE5 review (2026-12-16): ask before adminTest / proFight are set, so OK still plays it as the free test fight
   if(matchState && matchState.over) endMatch();
   { const o = document.getElementById('skirmishEditorOverlay'); if(o && !o.hidden){ o.hidden = true; o.innerHTML = ''; } }
   playSubTab = 'conquest'; switchTab('play');
@@ -34996,6 +34998,7 @@ function tutorialDealHighlight(deck, hlId, hand){
   return false;
 }
 function startTutorialMatch(stage, arrangedIds, opts){
+  if(expeditionGuardStart(()=> startTutorialMatch(stage, arrangedIds, opts))) return; // ROGUE5 review (2026-12-16): tutorial saves are resumable too
   try{ if(coachOpen) hideCoachTip(); }catch(e){}
   const pick = loadFactionChoice() || 'both';
   const st = stage || loadTutorialStage();
@@ -35957,7 +35960,7 @@ function levelledEnemyDeck(node, deck){
   return out;
 }
 function startConquestMatch(mapId, nodeKey, opts){
-  if(!(opts && opts.expGuard) && expeditionGuardStart(()=> startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {expGuard: true})))) return false; // ROGUE5 (2026-12-16): a paused Expedition fight is never replaced unasked
+  if(expeditionGuardStart(()=> startConquestMatch(mapId, nodeKey, opts))) return false; // ROGUE5 (2026-12-16): a paused Expedition fight is never replaced unasked
   let found = findConquestNode(mapId, nodeKey); if(!found) return false;
   // 2026-11-07 (CONTENT13): the Drill Grounds' fights are Admin Mode test fights: free, and they pay nothing (adminTest below)
   const c13Test = c13NodeIsAdminTest(mapId); if(c13Test){ if(!c13AdminOn()) return false; if(!(opts && opts.skipEnergyCost)) opts = Object.assign({}, opts, {skipEnergyCost: true}); }
@@ -36209,7 +36212,7 @@ try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catc
 // ROGUE2_FIGHT:END
 // ROGUE2_UI:BEGIN (2026-12-16, package ROGUE5): the Expedition's screens on the run model; every change goes through expeditionUpdate, so the save is written after each stop.
 // The screen follows the saved run (a reload or a cloud merge lands on the same one); expView only holds the pages that are not the run's own.
-let expView = 'front', expStarter = 'riverbank', expSelect = null, expArmyOpen = false, expConfirmNew = false;
+let expView = 'front', expStarter = 'riverbank', expSelect = null, expArmyOpen = false;
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); } // after Tutorial Part 1, signed in or not (spec 8)
 function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival') : TX('ui.ex-k-boss'); }
 const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️'};
@@ -36227,7 +36230,7 @@ function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {};
 function expArmyHTML(run, defs, sel){ return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: sel ? 'button' : 'span', attrs: sel ? `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"` : '', sel: sel && expSelect.ids.includes(id)})).join('')}</div>`; }
 function expHudHTML(run){ const R = BramblewoodRogue, n = R.armySize(run);
   return `<div class="ex-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b>/${run.maxHp}</span>
+    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b> / ${run.maxHp}</span>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
     <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria', {n, relics: run.relics.length}))}">🃏 ${n} · 🏰 ${run.relics.length}</button>
     <span class="ex-act">${escapeHtml(TX('ui.ex-act', {n: run.act}))}</span></div>
@@ -36266,9 +36269,9 @@ function expSelectHTML(run, defs){
 }
 function expStepHTML(run, defs){
   const s = run.pending.steps[0], R = BramblewoodRogue;
-  if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(defs[id].name)}"`)).join('')}</div>
+  if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr((defs[id] || {}).name || id)}"`)).join('')}</div>
     <button type="button" class="btn ghost" data-ex="choose" ${expC({skip: true})}>${escapeHtml(TX('ui.ex-skip', {n: R.EX.SKIP_SHELLS}))}</button></div>`;
-  if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + defs[o.card].name)}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
+  if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + ((defs[o.card] || {}).name || o.card))}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
   if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-relic'))}</h2><div class="ex-list">${s.o.map((id, i)=>{ const r = expRelicInfo(id); return `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})}><i aria-hidden="true">${r.icon}</i><span><b>${escapeHtml(r.name)}</b><span class="ex-s">${escapeHtml(r.desc)}</span></span></button>`; }).join('')}</div></div>`;
   return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-shape'))}</h2><div class="ex-list">${s.o.map((k, i)=>{ const t = expShapeText(k); return `<button type="button" class="ex-line" data-ex="${k === 'lean' ? 'choose' : 'shape'}" data-v="${i}" ${expC({pick: i})} data-k="${k}"><i aria-hidden="true">${({lean: '🪶', trim: '✂️', twin: '👯', prime: '⭐'})[k]}</i><span><b>${escapeHtml(t[0])}</b><span class="ex-s">${escapeHtml(t[1])}</span></span></button>`; }).join('')}</div></div>`;
 }
@@ -36311,13 +36314,13 @@ function expFrontHTML(st){
   const ms = R.milestones(meta);
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🧭</div><h1 class="ex-title">${escapeHtml(TX('ui.ex-title'))}</h1><p class="ex-sub">${escapeHtml(TX('ui.ex-intro'))}</p>
     ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))} · ${escapeHtml(TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}))}</button>` : ''}
-    <button type="button" class="btn ${live ? '' : 'primary big'}" data-ex="new">${escapeHtml(expConfirmNew === 'new' ? TX('ui.ex-again') : TX('ui.ex-new'))}</button>
-    <button type="button" class="btn" data-ex="daily">🗓️ ${escapeHtml(expConfirmNew === 'daily' ? TX('ui.ex-again') : TX('ui.ex-daily'))}<span class="ex-s">${escapeHtml(done ? TX('ui.ex-daily-best', {n: done.s}) : TX('ui.ex-daily-d'))}</span></button></div>
+    <button type="button" class="btn ${live ? '' : 'primary big'}" data-ex="new">${escapeHtml(TX('ui.ex-new'))}</button>
+    <button type="button" class="btn" data-ex="daily">🗓️ ${escapeHtml(TX('ui.ex-daily'))}<span class="ex-s">${escapeHtml(done ? TX('ui.ex-daily-best', {n: done.s}) : TX('ui.ex-daily-d'))}</span></button></div>
     ${pick}
     <div class="panel"><h2>${escapeHtml(TX('ui.ex-ledger'))}</h2><p class="ex-chips">
       <span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex-clears', {n: meta.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex-bestn', {n: meta.n.best}))}</span><span class="ex-chip">🔥 ${escapeHtml(TX('ui.ex-streak', {n: meta.n.streak}))}</span>
       <span class="ex-chip">✨ ${escapeHtml(TX('ui.ex-boons-n', {n: meta.ledger.boons.length, max: Object.keys(R.BOONS).length}))}</span><span class="ex-chip">🏰 ${escapeHtml(TX('ui.ex-relics-n', {n: meta.ledger.relics.length, max: R.RELICS.length}))}</span></p>
-      ${ms.length ? `<p class="ex-chips">${ms.map(id=> `<span class="ex-chip on">🎖️ ${escapeHtml(id === 'clear1' ? TX('ui.ex-m-clear1') : id === 'clear5' ? TX('ui.ex-m-clear5') : id === 'relics12' ? TX('ui.ex-m-relics12') : TX('ui.ex-m-boons5'))}</span>`).join('')}</p>` : ''}</div>
+      ${ms.length ? `<p class="ex-chips">${ms.map(id=> `<span class="ex-chip">🎖️ ${escapeHtml(id === 'clear1' ? TX('ui.ex-m-clear1') : id === 'clear5' ? TX('ui.ex-m-clear5') : id === 'relics12' ? TX('ui.ex-m-relics12') : TX('ui.ex-m-boons5'))} · ${escapeHtml(TX('ui.ex-soon'))}</span>`).join('')}</p>` : ''}</div>
     <details class="panel ex-how"><summary>${escapeHtml(TX('ui.ex-how'))}</summary><ol><li>${escapeHtml(TX('ui.ex-how1'))}</li><li>${escapeHtml(TX('ui.ex-how2'))}</li><li>${escapeHtml(TX('ui.ex-how3'))}</li><li>${escapeHtml(TX('ui.ex-how4'))}</li></ol></details>`;
 }
 function expStarterHTML(st){
@@ -36350,7 +36353,7 @@ function expeditionStartRun(make){
   const R = BramblewoodRogue, now = Date.now();
   expeditionUpdate(s=>{ if(s.run){ if(!s.run.over) R.abandon(s.run, now); R.finishRun(s.meta, s.run, dungeonDayIndex()); } s.run = make(R, now); return true; });
   try{ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'rogue') clearResumeSnapshot(); }catch(e){} // the old run's paused fight goes with it
-  expView = 'play'; expSelect = null; expArmyOpen = false; expConfirmNew = false;
+  expView = 'play'; expSelect = null; expArmyOpen = false;
 }
 function expeditionAct(a, b){
   const R = BramblewoodRogue, v = b.dataset.v, body = document.getElementById('playSubBody'), live = (()=>{ const r = expeditionLoad().run; return !!r && !r.over; })(), draw = ()=> renderExpeditionSubTab(body);
@@ -36359,9 +36362,9 @@ function expeditionAct(a, b){
   else if(a === 'continue'){ expView = 'play'; }
   else if(a === 'army'){ expArmyOpen = !expArmyOpen; }
   else if(a === 'new' || a === 'daily'){
-    if(live && !(expConfirmNew === a)){ expConfirmNew = a; draw(); return; } // tap twice: a run in progress is left behind (on-page, no browser dialog)
-    expConfirmNew = false;
-    if(a === 'new') expView = 'starter'; else expeditionStartRun((R2, now)=> R2.newDailyRun(dungeonDayIndex(), now));
+    const go = ()=>{ if(a === 'new') expView = 'starter'; else expeditionStartRun((R2, now)=> R2.newDailyRun(dungeonDayIndex(), now)); draw(); };
+    if(live){ bwConfirm({title: TX('ui.ex-abandon-title'), body: TX('ui.ex-abandon-body'), okLabel: TX('ui.ex-new'), focusCancel: true}).then(ok=>{ if(ok) go(); }); return; } // a run in progress is left behind only after a yes
+    go(); return;
   }
   else if(a === 'pickst'){ expStarter = v; }
   else if(a === 'go'){ const seed = Math.floor(Math.random() * 2176782336).toString(36).padStart(7, '0'); expeditionStartRun((R2, now)=> R2.newRun(seed, expStarter, now)); }
@@ -36375,7 +36378,7 @@ function expeditionAct(a, b){
   else if(a === 'selcancel'){ expSelect = null; }
   else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
   else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
-  else if(a === 'share'){ const run = expeditionLoad().run; if(run){ try{ navigator.clipboard.writeText(run.seed); }catch(e){} showToast(TX('ui.ex-seed', {seed: run.seed}), 'good'); } return; }
+  else if(a === 'share'){ const run = expeditionLoad().run; if(run){ try{ navigator.clipboard.writeText(run.seed).catch(()=>{}); }catch(e){} showToast(TX('ui.ex-seed', {seed: run.seed}), 'good'); } return; }
   draw();
 }
 // Home's pinned note: the run in progress, else today's road.
@@ -36385,10 +36388,12 @@ function expeditionHomeNoteHTML(){
   return `<button type="button" class="home-note note-exp" id="homeExpBtn" title="${escapeAttr(TX('ui.ex-title'))}"><i class="pin" aria-hidden="true">📌</i><b>📌 ${escapeHtml(TX('ui.ex-title'))}</b><small>${escapeHtml(sub)}</small></button>`;
 }
 // ROGUE5 (2026-12-16): another fight may not quietly replace a paused Expedition fight (it would count as lost): ask first; true = asked, the caller stops and go() runs on OK.
+let expGuardSkip = false; // true while a confirmed start runs, so the starts inside it do not ask again
 function expeditionGuardStart(go){
-  let sn = null; try{ sn = matchState ? null : loadResumeSnapshot(); }catch(e){}
+  let sn = null; try{ sn = matchState || expGuardSkip ? null : loadResumeSnapshot(); }catch(e){}
   if(!sn || sn.mode !== 'rogue') return false;
-  bwConfirm({title: TX('ui.ex-replace-title'), body: TX('ui.ex-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{ if(ok){ clearResumeSnapshot(); go(); } });
+  bwConfirm({title: TX('ui.ex-replace-title'), body: TX('ui.ex-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
+    if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
 // ROGUE2_UI:END
@@ -41984,7 +41989,7 @@ function arenaRulesetPillHTML(rs){
 }
 function startMatch(mode, opts){
   opts = opts || {};
-  if(!opts.expGuard && expeditionGuardStart(()=> startMatch(mode, Object.assign({}, opts, {expGuard: true})))) return; // ROGUE5 (2026-12-16)
+  if(expeditionGuardStart(()=> startMatch(mode, opts))) return; // ROGUE5 (2026-12-16)
   // Standard format (2026-10-13): Quick Battle, Pass & Play and Gauntlet follow the Arena's Standard toggle.
   const standard = opts.standard != null ? !!opts.standard : (standardFormatOn() && (mode==='ai' || mode==='pc' || mode==='gauntlet'));
   if(standard){
@@ -42126,7 +42131,7 @@ function endMatch(opts){
   // never acknowledged comes back first thing next match, instead of skipping a match.
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
   hideCoachTip();
-  if(!(opts && opts.keepResume)) clearResumeSnapshot();
+  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && sn.mode === 'rogue' && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); } // ROGUE5 review (2026-12-16): another fight ending leaves a paused Expedition fight's save alone
   try{ pl1NoteXpForMap(matchState); }catch(e){} // 2026-10-24 (package PL1, P24-3): the fight's XP fills on the map
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();

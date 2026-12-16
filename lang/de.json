@@ -573,7 +573,7 @@
  "Combining Wait and Cost": "Warten und Kosten kombinieren",
  "Comes into play with {n} damage already on it (at least 1 Health left). It can be healed.": "Kommt mit bereits {n} Schaden ins Spiel (mindestens 1 Leben bleibt). Es kann geheilt werden.",
  "Coming later": "Kommt später",
- "Coming soon": "Demnächst",
+ "Coming soon": "Bald verfügbar",
  "Community": "Gemeinschaft",
  "Competent participant": "Fähiger Teilnehmer",
  "Complete the Codex": "Vervollständige den Kodex",
@@ -5843,5 +5843,9 @@
  "Act 1 cleared": "Akt 1 geschafft",
  "Act 2 cleared": "Akt 2 geschafft",
  "Full clear": "Komplett geschafft",
- "This week's pick: keep one card": "Wahl der Woche: behalte eine Karte"
+ "This week's pick: keep one card": "Wahl der Woche: behalte eine Karte",
+ "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.": "Ein anderer Kampf ersetzt deinen pausierten Expeditionskampf. Er zählt als verloren und der Lauf endet.",
+ "This fight was left unfinished. It counts as lost and the run ends.": "Dieser Kampf blieb unvollendet. Er zählt als verloren und der Lauf endet.",
+ "Leave this expedition?": "Diese Expedition verlassen?",
+ "Starting a new one ends the run in progress.": "Eine neue zu starten beendet den laufenden Lauf."
 }

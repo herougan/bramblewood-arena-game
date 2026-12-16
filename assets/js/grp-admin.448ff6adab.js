@@ -1880,6 +1880,7 @@ function openSkirmishEditor(mapId, nodeKey, draftOverride){
       dirty = false; close();
     };
     document.getElementById('seTest').onclick = ()=>{
+      if(expeditionGuardStart(()=> document.getElementById('seTest').onclick())) return;
       read();
       const e = nodePatchFor(mapId);
       const idx = map.nodes.findIndex(n=> n.key===draft.key); const saved = map.nodes[idx]; map.nodes[idx] = JSON.parse(JSON.stringify(draft));

@@ -103,7 +103,7 @@ ok(/function recordCardStatsForMatch\(m\)\{[\s\S]{0,200}m\.mode === 'rogue'/.tes
 ok(/function noteSighted\(defIds\)\{\n  if\(!defIds \|\| \(matchState && \(matchState\.fxLib \|\| matchState\.mode === 'rogue'\)\)\) return;/.test(app), 'no Codex sightings (spec 12)');
 ok(/function settleBlossoms\(m\)\{\n  if\(!m \|\| m\.blossomsSettled \|\| m\.mode !== 'conquest'/.test(app), 'no Briar Blossoms (conquest only)');
 ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n    if\(m\.mode === 'rogue'\) settleExpeditionFight\(m\);/.test(app), 'the result goes into the run as soon as it is decided');
-ok(/if\(mode==='rogue'\)\{ [^}]*endMatch\(\); return; \}/.test(app), 'the results\' button never plays the same stop again');
+ok(/if\(mode==='rogue'\)\{ expView = 'play'; playSubTab = 'expedition'; endMatch\(\); return; \}/.test(app), 'the results\' button never plays the same stop again');
 
 // ---- 2b. (review) a round decided lost is written before its replay: a refresh then cannot fight the stop again
 { const ls = store(); let snap = null; ls.setItem(KEY, JSON.stringify({meta: R.newMeta(), run: runAtFight('decide1', 'riverbank')}));

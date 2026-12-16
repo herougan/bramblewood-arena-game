@@ -573,7 +573,7 @@
  "Combining Wait and Cost": "대기와 비용을 함께",
  "Comes into play with {n} damage already on it (at least 1 Health left). It can be healed.": "이미 {n} 피해를 입은 채로 등장한다 (체력은 최소 1 남는다). 회복할 수 있다.",
  "Coming later": "추후 공개",
- "Coming soon": "출시 예정",
+ "Coming soon": "곧 공개",
  "Community": "커뮤니티",
  "Competent participant": "유능한 참가자",
  "Complete the Codex": "도감 완성",
@@ -5832,7 +5832,7 @@
  "Bogland": "보그랜드",
  "Poison, swarms and long fights in the mud.": "독, 무리, 진흙탕의 긴 싸움.",
  "Riverbank": "리버뱅크",
- "Sturdy fronts, Tide and steady Lumber. Forgiving.": "튼튼한 전열, 조수, 꾸준한 목재. 너그러움.",
+ "Sturdy fronts, Tide and steady Lumber. Forgiving.": "튼튼한 전열, 물결, 꾸준한 목재. 너그러움.",
  "Skyward": "스카이워드",
  "Flyers and arrows over the front line. Fast, fragile.": "전열 위로 나는 새와 화살. 빠르지만 약함.",
  "16 cards · Level 1 · no Leader": "16장 · 1레벨 · 리더 없음",
@@ -5846,5 +5846,9 @@
  "Act 1 cleared": "1막 클리어",
  "Act 2 cleared": "2막 클리어",
  "Full clear": "완전 클리어",
- "This week's pick: keep one card": "이번 주 선택: 카드 1장 보관"
+ "This week's pick: keep one card": "이번 주 선택: 카드 1장 보관",
+ "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.": "다른 전투가 일시 정지한 원정 전투를 대체합니다. 패배로 처리되고 원정이 끝납니다.",
+ "This fight was left unfinished. It counts as lost and the run ends.": "이 전투는 끝나지 않았습니다. 패배로 처리되고 원정이 끝납니다.",
+ "Leave this expedition?": "이 원정을 떠날까요?",
+ "Starting a new one ends the run in progress.": "새로 시작하면 진행 중인 원정이 끝납니다."
 }

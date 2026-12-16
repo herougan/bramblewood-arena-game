@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'cd83a276fea0', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'ef9ead9aa945', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13624,8 +13624,8 @@ PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
 Promise.resolve().then(expeditionRegisterSave);
-function expeditionLateDraw(){ try{ if(typeof BramblewoodRogue !== 'undefined' && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
-Promise.resolve().then(expeditionLateDraw); window.addEventListener('load', expeditionLateDraw);
+function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
+Promise.resolve().then(expeditionLateDraw);
 let expeditionOnSaveChanged = null;
 function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
@@ -15720,7 +15720,7 @@ function bwData(name){
 function bwGate(names, fn, when){ return function(){
   if(names.every(bwDataReady) || (when && !when.apply(this, arguments))) return fn.apply(this, arguments);
   const self = this, a = arguments; return Promise.all(names.map(bwData)).catch(()=>{}).then(()=> fn.apply(self, a)); }; }
-const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.39182eba32.js", "pack": "assets/js/grp-pack.1f01e2a839.js"} , BW_GROUP_PENDING = {};
+const BW_GROUP_URLS =  {"admin": "assets/js/grp-admin.448ff6adab.js", "pack": "assets/js/grp-pack.1f01e2a839.js"} , BW_GROUP_PENDING = {};
 function ensureGroup(name, retry){
   if(!BW_GROUP_URLS[name]) return Promise.resolve();
   return BW_GROUP_PENDING[name] || (BW_GROUP_PENDING[name] = new Promise((res, rej)=>{
@@ -19351,6 +19351,7 @@ function proLinkFor(key){ try{ return location.origin + location.pathname + '#pr
 function startProFight(key){
   const f = findProFight(key); if(!f){ showToast(TX('ui.pro-unknown', {key: String(key || '')}), 'warn'); return false; }
   if(matchState && !matchState.over){ showToast(TX('ui.pro-busy'), 'warn'); return false; }
+  if(expeditionGuardStart(()=> startProFight(key))) return false;
   if(matchState && matchState.over) endMatch();
   { const o = document.getElementById('skirmishEditorOverlay'); if(o && !o.hidden){ o.hidden = true; o.innerHTML = ''; } }
   playSubTab = 'conquest'; switchTab('play');
@@ -23400,6 +23401,7 @@ function tutorialDealHighlight(deck, hlId, hand){
   return false;
 }
 function startTutorialMatch(stage, arrangedIds, opts){
+  if(expeditionGuardStart(()=> startTutorialMatch(stage, arrangedIds, opts))) return;
   try{ if(coachOpen) hideCoachTip(); }catch(e){}
   const pick = loadFactionChoice() || 'both';
   const st = stage || loadTutorialStage();
@@ -24142,7 +24144,7 @@ function levelledEnemyDeck(node, deck){
   return out;
 }
 function startConquestMatch(mapId, nodeKey, opts){
-  if(!(opts && opts.expGuard) && expeditionGuardStart(()=> startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {expGuard: true})))) return false;
+  if(expeditionGuardStart(()=> startConquestMatch(mapId, nodeKey, opts))) return false;
   let found = findConquestNode(mapId, nodeKey); if(!found) return false;
   const c13Test = c13NodeIsAdminTest(mapId); if(c13Test){ if(!c13AdminOn()) return false; if(!(opts && opts.skipEnergyCost)) opts = Object.assign({}, opts, {skipEnergyCost: true}); }
   { const dm = CONQUEST_MAPS.find(m=> m.id === mapId);
@@ -24360,7 +24362,7 @@ const bwExpedition = {
   },
 };
 try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
-let expView = 'front', expStarter = 'riverbank', expSelect = null, expArmyOpen = false, expConfirmNew = false;
+let expView = 'front', expStarter = 'riverbank', expSelect = null, expArmyOpen = false;
 function expeditionOpen(){ return typeof BramblewoodRogue !== 'undefined' && (loadTutorialDone() || adminModeEnabled || devModeEnabled); }
 function expKindText(k){ return k === 'fight' ? TX('ui.ex-k-fight') : k === 'elite' ? TX('ui.ex-k-elite') : k === 'event' ? TX('ui.ex-k-event') : k === 'peddler' ? TX('ui.ex-k-peddler') : k === 'camp' ? TX('ui.ex-k-camp') : k === 'rival' ? TX('ui.ex-rival') : TX('ui.ex-k-boss'); }
 const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', camp:'🔥', boss:'👑', rival:'⚔️'};
@@ -24378,7 +24380,7 @@ function expThumb(id, defs, o){ const d = defs[id] || {}; o = o || {};
 function expArmyHTML(run, defs, sel){ return `<div class="ex-thumbs">${Object.keys(run.army).sort().map(id=> expThumb(id, defs, {n: run.army[id], lv: run.levels[id], tag: sel ? 'button' : 'span', attrs: sel ? `type="button" data-ex="selcard" data-v="${escapeAttr(id)}"` : '', sel: sel && expSelect.ids.includes(id)})).join('')}</div>`; }
 function expHudHTML(run){ const R = BramblewoodRogue, n = R.armySize(run);
   return `<div class="ex-hud"><button type="button" class="ex-x" data-ex="leave" aria-label="${escapeAttr(TX('ui.ex-leave'))}">✕</button>
-    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b>/${run.maxHp}</span>
+    <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-hp-aria', {hp: run.hp, max: run.maxHp}))}">❤ <b>${run.hp}</b> / ${run.maxHp}</span>
     <span class="ex-pill" role="img" aria-label="${escapeAttr(TX('ui.ex-shells-aria', {n: run.shells}))}">🐚 ${run.shells}</span>
     <button type="button" class="ex-pill" data-ex="army" aria-expanded="${expArmyOpen}" aria-label="${escapeAttr(TX('ui.ex-army-aria', {n, relics: run.relics.length}))}">🃏 ${n} · 🏰 ${run.relics.length}</button>
     <span class="ex-act">${escapeHtml(TX('ui.ex-act', {n: run.act}))}</span></div>
@@ -24416,9 +24418,9 @@ function expSelectHTML(run, defs){
 }
 function expStepHTML(run, defs){
   const s = run.pending.steps[0], R = BramblewoodRogue;
-  if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(defs[id].name)}"`)).join('')}</div>
+  if(s.t === 'card') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-card'))}</h2><div class="ex-offers">${s.o.map((id, i)=> expTile(id, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr((defs[id] || {}).name || id)}"`)).join('')}</div>
     <button type="button" class="btn ghost" data-ex="choose" ${expC({skip: true})}>${escapeHtml(TX('ui.ex-skip', {n: R.EX.SKIP_SHELLS}))}</button></div>`;
-  if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + defs[o.card].name)}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
+  if(s.t === 'boon') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-boon'))}</h2><div class="ex-offers">${s.o.map((o, i)=> expTile(o.card, defs, run, `data-ex="choose" ${expC({pick: i})} aria-label="${escapeAttr(expBoonText(o.b) + ' · ' + ((defs[o.card] || {}).name || o.card))}"`, '✨ ' + expBoonText(o.b))).join('')}</div></div>`;
   if(s.t === 'relic') return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-relic'))}</h2><div class="ex-list">${s.o.map((id, i)=>{ const r = expRelicInfo(id); return `<button type="button" class="ex-line" data-ex="choose" ${expC({pick: i})}><i aria-hidden="true">${r.icon}</i><span><b>${escapeHtml(r.name)}</b><span class="ex-s">${escapeHtml(r.desc)}</span></span></button>`; }).join('')}</div></div>`;
   return `<div class="panel"><h2>${escapeHtml(TX('ui.ex-pick-shape'))}</h2><div class="ex-list">${s.o.map((k, i)=>{ const t = expShapeText(k); return `<button type="button" class="ex-line" data-ex="${k === 'lean' ? 'choose' : 'shape'}" data-v="${i}" ${expC({pick: i})} data-k="${k}"><i aria-hidden="true">${({lean: '🪶', trim: '✂️', twin: '👯', prime: '⭐'})[k]}</i><span><b>${escapeHtml(t[0])}</b><span class="ex-s">${escapeHtml(t[1])}</span></span></button>`; }).join('')}</div></div>`;
 }
@@ -24461,13 +24463,13 @@ function expFrontHTML(st){
   const ms = R.milestones(meta);
   return `<div class="panel ex-center"><div class="ex-big" aria-hidden="true">🧭</div><h1 class="ex-title">${escapeHtml(TX('ui.ex-title'))}</h1><p class="ex-sub">${escapeHtml(TX('ui.ex-intro'))}</p>
     ${live ? `<button type="button" class="btn primary big" data-ex="continue">${escapeHtml(TX('ui.ex-continue'))} · ${escapeHtml(TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}))}</button>` : ''}
-    <button type="button" class="btn ${live ? '' : 'primary big'}" data-ex="new">${escapeHtml(expConfirmNew === 'new' ? TX('ui.ex-again') : TX('ui.ex-new'))}</button>
-    <button type="button" class="btn" data-ex="daily">🗓️ ${escapeHtml(expConfirmNew === 'daily' ? TX('ui.ex-again') : TX('ui.ex-daily'))}<span class="ex-s">${escapeHtml(done ? TX('ui.ex-daily-best', {n: done.s}) : TX('ui.ex-daily-d'))}</span></button></div>
+    <button type="button" class="btn ${live ? '' : 'primary big'}" data-ex="new">${escapeHtml(TX('ui.ex-new'))}</button>
+    <button type="button" class="btn" data-ex="daily">🗓️ ${escapeHtml(TX('ui.ex-daily'))}<span class="ex-s">${escapeHtml(done ? TX('ui.ex-daily-best', {n: done.s}) : TX('ui.ex-daily-d'))}</span></button></div>
     ${pick}
     <div class="panel"><h2>${escapeHtml(TX('ui.ex-ledger'))}</h2><p class="ex-chips">
       <span class="ex-chip">🏁 ${escapeHtml(TX('ui.ex-clears', {n: meta.n.clears}))}</span><span class="ex-chip">🏆 ${escapeHtml(TX('ui.ex-bestn', {n: meta.n.best}))}</span><span class="ex-chip">🔥 ${escapeHtml(TX('ui.ex-streak', {n: meta.n.streak}))}</span>
       <span class="ex-chip">✨ ${escapeHtml(TX('ui.ex-boons-n', {n: meta.ledger.boons.length, max: Object.keys(R.BOONS).length}))}</span><span class="ex-chip">🏰 ${escapeHtml(TX('ui.ex-relics-n', {n: meta.ledger.relics.length, max: R.RELICS.length}))}</span></p>
-      ${ms.length ? `<p class="ex-chips">${ms.map(id=> `<span class="ex-chip on">🎖️ ${escapeHtml(id === 'clear1' ? TX('ui.ex-m-clear1') : id === 'clear5' ? TX('ui.ex-m-clear5') : id === 'relics12' ? TX('ui.ex-m-relics12') : TX('ui.ex-m-boons5'))}</span>`).join('')}</p>` : ''}</div>
+      ${ms.length ? `<p class="ex-chips">${ms.map(id=> `<span class="ex-chip">🎖️ ${escapeHtml(id === 'clear1' ? TX('ui.ex-m-clear1') : id === 'clear5' ? TX('ui.ex-m-clear5') : id === 'relics12' ? TX('ui.ex-m-relics12') : TX('ui.ex-m-boons5'))} · ${escapeHtml(TX('ui.ex-soon'))}</span>`).join('')}</p>` : ''}</div>
     <details class="panel ex-how"><summary>${escapeHtml(TX('ui.ex-how'))}</summary><ol><li>${escapeHtml(TX('ui.ex-how1'))}</li><li>${escapeHtml(TX('ui.ex-how2'))}</li><li>${escapeHtml(TX('ui.ex-how3'))}</li><li>${escapeHtml(TX('ui.ex-how4'))}</li></ol></details>`;
 }
 function expStarterHTML(st){
@@ -24499,7 +24501,7 @@ function expeditionStartRun(make){
   const R = BramblewoodRogue, now = Date.now();
   expeditionUpdate(s=>{ if(s.run){ if(!s.run.over) R.abandon(s.run, now); R.finishRun(s.meta, s.run, dungeonDayIndex()); } s.run = make(R, now); return true; });
   try{ const sn = loadResumeSnapshot(); if(sn && sn.mode === 'rogue') clearResumeSnapshot(); }catch(e){}
-  expView = 'play'; expSelect = null; expArmyOpen = false; expConfirmNew = false;
+  expView = 'play'; expSelect = null; expArmyOpen = false;
 }
 function expeditionAct(a, b){
   const R = BramblewoodRogue, v = b.dataset.v, body = document.getElementById('playSubBody'), live = (()=>{ const r = expeditionLoad().run; return !!r && !r.over; })(), draw = ()=> renderExpeditionSubTab(body);
@@ -24508,9 +24510,9 @@ function expeditionAct(a, b){
   else if(a === 'continue'){ expView = 'play'; }
   else if(a === 'army'){ expArmyOpen = !expArmyOpen; }
   else if(a === 'new' || a === 'daily'){
-    if(live && !(expConfirmNew === a)){ expConfirmNew = a; draw(); return; }
-    expConfirmNew = false;
-    if(a === 'new') expView = 'starter'; else expeditionStartRun((R2, now)=> R2.newDailyRun(dungeonDayIndex(), now));
+    const go = ()=>{ if(a === 'new') expView = 'starter'; else expeditionStartRun((R2, now)=> R2.newDailyRun(dungeonDayIndex(), now)); draw(); };
+    if(live){ bwConfirm({title: TX('ui.ex-abandon-title'), body: TX('ui.ex-abandon-body'), okLabel: TX('ui.ex-new'), focusCancel: true}).then(ok=>{ if(ok) go(); }); return; }
+    go(); return;
   }
   else if(a === 'pickst'){ expStarter = v; }
   else if(a === 'go'){ const seed = Math.floor(Math.random() * 2176782336).toString(36).padStart(7, '0'); expeditionStartRun((R2, now)=> R2.newRun(seed, expStarter, now)); }
@@ -24524,7 +24526,7 @@ function expeditionAct(a, b){
   else if(a === 'selcancel'){ expSelect = null; }
   else if(a === 'selok'){ const s = expSelect, c = Object.assign({}, s.c, {[s.key]: s.key === 'card' ? s.ids[0] : s.ids.slice()}); if(!expeditionDo((R2, ctx, run)=> R2.choose(ctx, run, c, Date.now()))) return draw(); expSelect = null; }
   else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
-  else if(a === 'share'){ const run = expeditionLoad().run; if(run){ try{ navigator.clipboard.writeText(run.seed); }catch(e){} showToast(TX('ui.ex-seed', {seed: run.seed}), 'good'); } return; }
+  else if(a === 'share'){ const run = expeditionLoad().run; if(run){ try{ navigator.clipboard.writeText(run.seed).catch(()=>{}); }catch(e){} showToast(TX('ui.ex-seed', {seed: run.seed}), 'good'); } return; }
   draw();
 }
 function expeditionHomeNoteHTML(){
@@ -24532,10 +24534,12 @@ function expeditionHomeNoteHTML(){
   const run = expeditionLoad().run, live = run && !run.over, sub = live ? TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}) : TX('ui.ex-daily');
   return `<button type="button" class="home-note note-exp" id="homeExpBtn" title="${escapeAttr(TX('ui.ex-title'))}"><i class="pin" aria-hidden="true">📌</i><b>📌 ${escapeHtml(TX('ui.ex-title'))}</b><small>${escapeHtml(sub)}</small></button>`;
 }
+let expGuardSkip = false;
 function expeditionGuardStart(go){
-  let sn = null; try{ sn = matchState ? null : loadResumeSnapshot(); }catch(e){}
+  let sn = null; try{ sn = matchState || expGuardSkip ? null : loadResumeSnapshot(); }catch(e){}
   if(!sn || sn.mode !== 'rogue') return false;
-  bwConfirm({title: TX('ui.ex-replace-title'), body: TX('ui.ex-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{ if(ok){ clearResumeSnapshot(); go(); } });
+  bwConfirm({title: TX('ui.ex-replace-title'), body: TX('ui.ex-replace-body'), okLabel: TX('ui.ex-replace-ok'), focusCancel: true}).then(ok=>{
+    if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); });
   return true;
 }
 const RIVAL_TAUNTS = {
@@ -28586,7 +28590,7 @@ function arenaRulesetPillHTML(rs){
 }
 function startMatch(mode, opts){
   opts = opts || {};
-  if(!opts.expGuard && expeditionGuardStart(()=> startMatch(mode, Object.assign({}, opts, {expGuard: true})))) return;
+  if(expeditionGuardStart(()=> startMatch(mode, opts))) return;
   const standard = opts.standard != null ? !!opts.standard : (standardFormatOn() && (mode==='ai' || mode==='pc' || mode==='gauntlet'));
   if(standard){
     const sd = loadStandardDeck();
@@ -28692,7 +28696,7 @@ function endMatch(opts){
   document.documentElement.classList.remove('bw-resolving'); document.body.classList.remove('match-ended'); syncFightTimeScale(null);
   if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
   hideCoachTip();
-  if(!(opts && opts.keepResume)) clearResumeSnapshot();
+  if(!(opts && opts.keepResume)){ const sn = loadResumeSnapshot(); if(!(sn && sn.mode === 'rogue' && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); }
   try{ pl1NoteXpForMap(matchState); }catch(e){}
   if(matchState && matchState.testKit) stopTestKit();
   if(matchState && matchState.mode==='async') clearAsyncMatchState();

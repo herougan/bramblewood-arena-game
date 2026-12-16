@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=35ca57028d", "es": "assets/lang/es.js?v=e28057ff13", "fr": "assets/lang/fr.js?v=a57476678d", "id": "assets/lang/id.js?v=9ab5a68880", "it": "assets/lang/it.js?v=9a5a3b24f4", "ja": "assets/lang/ja.js?v=e2daacf350", "ko": "assets/lang/ko.js?v=1fc0ecfc3c", "pt": "assets/lang/pt.js?v=11ac219f5f", "ta": "assets/lang/ta.js?v=aa174a7394", "tl": "assets/lang/tl.js?v=b6892d8f77", "zh-Hans": "assets/lang/zh-Hans.js?v=af15056953", "zh-Hant": "assets/lang/zh-Hant.js?v=fc3f40419b"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=159f4e7971", "es": "assets/lang/es.js?v=67aa6fd522", "fr": "assets/lang/fr.js?v=03d8d8bb5e", "id": "assets/lang/id.js?v=a5be3341d8", "it": "assets/lang/it.js?v=5e5ca30acb", "ja": "assets/lang/ja.js?v=619f1ea61f", "ko": "assets/lang/ko.js?v=c59b0a992f", "pt": "assets/lang/pt.js?v=78f750d4d7", "ta": "assets/lang/ta.js?v=e6de8cb3eb", "tl": "assets/lang/tl.js?v=87253c8be3", "zh-Hans": "assets/lang/zh-Hans.js?v=ddc203785b", "zh-Hant": "assets/lang/zh-Hant.js?v=653edaf732"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32206,7 +32206,7 @@ const TEXT =  {
   "ui.ex-clears": "Clears {n}",
   "ui.ex-confirm": "Confirm",
   "ui.ex-continue": "Continue",
-  "ui.ex-cutshort": "This fight was left unfinished, so it counts as lost.",
+  "ui.ex-cutshort": "This fight was left unfinished. It counts as lost and the run ends.",
   "ui.ex-daily": "Today's road",
   "ui.ex-daily-best": "Your score: {n}",
   "ui.ex-daily-d": "The same road for everyone today.",
@@ -32265,7 +32265,7 @@ const TEXT =  {
   "ui.ex-r-satchel": "Spare Satchel",
   "ui.ex-r-satchel-d": "Card picks show 4.",
   "ui.ex-relics-n": "Relics {n}/{max}",
-  "ui.ex-replace-body": "Another fight replaces your paused Expedition fight, and that fight counts as lost.",
+  "ui.ex-replace-body": "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.",
   "ui.ex-replace-ok": "Start anyway",
   "ui.ex-replace-title": "Leave your Expedition fight?",
   "ui.ex-rest": "Rest",
@@ -32304,7 +32304,10 @@ const TEXT =  {
   "ui.ex-u-clear": "Full clear",
   "ui.ex-weekpick": "This week's pick: keep one card",
   "toast.secrev3-disputed": "Your opponent claimed a result before the match ended: no rating change.",
-  "ui.secrev3-expired": "Expired"
+  "ui.secrev3-expired": "Expired",
+  "ui.ex-soon": "Coming soon",
+  "ui.ex-abandon-title": "Leave this expedition?",
+  "ui.ex-abandon-body": "Starting a new one ends the run in progress."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

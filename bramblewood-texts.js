@@ -4490,7 +4490,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-clears": "Clears {n}",
   "ui.ex-confirm": "Confirm",
   "ui.ex-continue": "Continue",
-  "ui.ex-cutshort": "This fight was left unfinished, so it counts as lost.",
+  "ui.ex-cutshort": "This fight was left unfinished. It counts as lost and the run ends.",
   "ui.ex-daily": "Today's road",
   "ui.ex-daily-best": "Your score: {n}",
   "ui.ex-daily-d": "The same road for everyone today.",
@@ -4549,7 +4549,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-r-satchel": "Spare Satchel",
   "ui.ex-r-satchel-d": "Card picks show 4.",
   "ui.ex-relics-n": "Relics {n}/{max}",
-  "ui.ex-replace-body": "Another fight replaces your paused Expedition fight, and that fight counts as lost.",
+  "ui.ex-replace-body": "Another fight replaces your paused Expedition fight. It counts as lost and the run ends.",
   "ui.ex-replace-ok": "Start anyway",
   "ui.ex-replace-title": "Leave your Expedition fight?",
   "ui.ex-rest": "Rest",
@@ -4588,7 +4588,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-u-clear": "Full clear",
   "ui.ex-weekpick": "This week's pick: keep one card",
   "toast.secrev3-disputed": "Your opponent claimed a result before the match ended: no rating change.",
-  "ui.secrev3-expired": "Expired"
+  "ui.secrev3-expired": "Expired",
+  "ui.ex-soon": "Coming soon",
+  "ui.ex-abandon-title": "Leave this expedition?",
+  "ui.ex-abandon-body": "Starting a new one ends the run in progress."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

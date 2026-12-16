@@ -36,6 +36,7 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     const look = async name=>{ const o = await pg.evaluate(OVERLAPS); ok(o.bad.length === 0 && !o.wide, w + ' px ' + name + ': no overlapping controls, no sideways scroll ' + JSON.stringify(o.bad.slice(0, 3)) + (o.wide ? ' wide' : ''));
       if(shot) await pg.screenshot({path: path.join(shot, name + '-' + w + '.png')}); };
     ok(await pg.locator('#homeExpBtn').count() === 1 && /Today's road/.test(await pg.locator('#homeExpBtn').innerText()), w + ' px: Home shows the 📌 Expedition note with Today\'s road');
+    if(shot) await pg.screenshot({path: path.join(shot, 'homenote-' + w + '.png')});
     await pg.locator('#homeExpBtn').click(); await pg.waitForTimeout(500);
     ok(await screen() === 'front', w + ' px: the note opens the Front'); ok(await pg.locator('[data-playtab="expedition"]').count() === 1, w + ' px: the third Play tab is there');
     await look('front');
@@ -80,10 +81,23 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     ok(await screen() === 'end', w + ' px: a fallen run shows the end screen'); await look('end');
     s = await pg.evaluate(k=> JSON.parse(localStorage.getItem(k)), KEY);
     // a paused Expedition fight is not replaced unasked
-    const g = await pg.evaluate(async()=>{ localStorage.setItem(RESUME_KEY, JSON.stringify({savedAt: Date.now(), mode: 'rogue', players: {}, matchUid: 'mPaused', round: 2})); matchState = null; clearEverything = 0;
+    await pg.evaluate(()=>{ expGuardSkip = false; });
+    const g = await pg.evaluate(async()=>{ localStorage.setItem(RESUME_KEY, JSON.stringify({savedAt: Date.now(), mode: 'rogue', players: {}, matchUid: 'mPaused', round: 2})); matchState = null;
       const asked = startConquestMatch('m1', '0-2'); await new Promise(r=> setTimeout(r, 200)); const dlg = !!document.querySelector('.bw-text-dialog'); document.querySelector('.bw-text-dialog [data-x]').click(); await new Promise(r=> setTimeout(r, 100));
       return {asked, dlg, kept: !!localStorage.getItem(RESUME_KEY), idle: matchState === null}; });
     ok(g.asked === false && g.dlg && g.kept && g.idle, w + ' px: another fight asks before it replaces a paused Expedition fight (Cancel keeps it)');
+    if(w === 390){
+      // a saved offer whose card is gone still draws (no blank screen)
+      await pg.evaluate(k=>{ const o = JSON.parse(localStorage.getItem(k)); o.run.over = null; o.run.counted = false; o.run.pending = {k: 'steps', steps: [{t: 'card', o: ['gone-card-x']}, {t: 'boon', o: [{b: 'hearty', card: 'gone-card-y'}]}]}; localStorage.setItem(k, JSON.stringify(o)); expView = 'play'; expeditionSaveChanged(k); }, KEY); await pg.waitForTimeout(250);
+      ok(await screen() === 'steps', w + ' px: an offer whose card was removed still draws');
+      // another fight ending leaves a paused Expedition fight alone
+      const keep = await pg.evaluate(async()=>{ const mine = {savedAt: Date.now(), mode: 'rogue', players: {}, matchUid: 'mPausedX', round: 2}; localStorage.setItem(RESUME_KEY, JSON.stringify(mine)); matchState = null;
+        expGuardSkip = true; startSandboxMatch(); expGuardSkip = false; const started = !!matchState && matchState.mode === 'sandbox'; if(!started) return {started};
+        endMatch(); return {started, kept: !!localStorage.getItem(RESUME_KEY)}; });
+      ok(keep.started && keep.kept, w + ' px: finishing another fight keeps the paused Expedition fight (' + JSON.stringify(keep) + ')');
+      const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), body = n=> app.slice(app.indexOf('function ' + n + '('), app.indexOf('function ' + n + '(') + 900), pg2 = ['startProFight', 'startTutorialMatch', 'startMatch', 'startConquestMatch'].every(n=> /expeditionGuardStart/.test(body(n))) && /seTest'\)\.onclick = \(\)=>\{\n\s+if\(expeditionGuardStart/.test(app);
+      ok(pg2, w + ' px: #pro and tutorial starts ask before replacing a paused Expedition fight');
+    }
     ok(errs.length === 0, w + ' px: no page errors ' + errs.slice(0, 2).join(' | '));
     await pg.close();
   }
