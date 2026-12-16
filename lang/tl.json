@@ -5884,5 +5884,10 @@
  "cards in your hand": "kard sa iyong kamay",
  "cards to play out of your hand": "kard na dapat ilaro",
  "cards in the foe's hand": "kard sa kamay ng kalaban",
- "cards for the foe to play": "kard na dapat ilaro ng kalaban"
+ "cards for the foe to play": "kard na dapat ilaro ng kalaban",
+ "Health to lose": "Buhay na mawawala",
+ "rounds until day": "mga round bago mag-araw",
+ "rounds until night": "mga round bago gabi",
+ "your units' deaths": "pagkamatay ng iyong mga yunit",
+ "bramble Health to lose": "buhay ng tinikan na mawawala"
 }

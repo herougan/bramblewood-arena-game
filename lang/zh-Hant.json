@@ -5884,5 +5884,10 @@
  "cards in your hand": "你手中的牌",
  "cards to play out of your hand": "要打出的手牌",
  "cards in the foe's hand": "敵方手中的牌",
- "cards for the foe to play": "敵方要打出的牌"
+ "cards for the foe to play": "敵方要打出的牌",
+ "Health to lose": "要損失的生命",
+ "rounds until day": "距離白天的回合數",
+ "rounds until night": "距離夜晚的回合數",
+ "your units' deaths": "己方單位的死亡",
+ "bramble Health to lose": "荊棘要損失的生命"
 }

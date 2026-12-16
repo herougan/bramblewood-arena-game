@@ -5885,5 +5885,10 @@
  "cards in your hand": "cartas na sua mão",
  "cards to play out of your hand": "cartas a jogar da mão",
  "cards in the foe's hand": "cartas na mão inimiga",
- "cards for the foe to play": "cartas que o inimigo deve jogar"
+ "cards for the foe to play": "cartas que o inimigo deve jogar",
+ "Health to lose": "Vida a perder",
+ "rounds until day": "rodadas até o dia",
+ "rounds until night": "rodadas até a noite",
+ "your units' deaths": "mortes de suas unidades",
+ "bramble Health to lose": "vida do espinheiro a perder"
 }

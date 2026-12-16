@@ -5884,5 +5884,10 @@
  "cards in your hand": "手札のカード",
  "cards to play out of your hand": "出すべき手札",
  "cards in the foe's hand": "敵の手札",
- "cards for the foe to play": "敵が出すべきカード"
+ "cards for the foe to play": "敵が出すべきカード",
+ "Health to lose": "減らすべき体力",
+ "rounds until day": "昼までのラウンド",
+ "rounds until night": "夜までのラウンド",
+ "your units' deaths": "味方の死",
+ "bramble Health to lose": "減らすべきブランブルの体力"
 }

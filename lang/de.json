@@ -5883,5 +5883,10 @@
  "cards in your hand": "Karten auf deiner Hand",
  "cards to play out of your hand": "Karten, die du ausspielen musst",
  "cards in the foe's hand": "Karten auf der Feindhand",
- "cards for the foe to play": "Karten, die der Feind ausspielen muss"
+ "cards for the foe to play": "Karten, die der Feind ausspielen muss",
+ "Health to lose": "Leben zu verlieren",
+ "rounds until day": "Runden bis zum Tag",
+ "rounds until night": "Runden bis zur Nacht",
+ "your units' deaths": "der Tod deiner Einheiten",
+ "bramble Health to lose": "Dornbusch-Leben zu verlieren"
 }

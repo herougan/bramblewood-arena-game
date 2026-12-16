@@ -3196,13 +3196,20 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // card or {defId}) on side pid, each count / distance state skill it carries: {key, have, need, left, on}. on is the rule's own test (EN5_STATES / EN6_STATES .on), have / need
   // are the numbers that test reads, left = how far from on (0 once on). Last Stand: the bramble's Health above its line (a third). Plenty / Scarcity: cards in hand.
   const CP1_NEED = {timbered: 3, bedrock: 2, forged: 1, plenty: 4, foePlenty: 4, scarcity: 1, foeScarcity: 1};
+  const CP1_ANY = ['timbered', 'bedrock', 'forged', 'lastStand', 'plenty', 'scarcity', 'foePlenty', 'foeScarcity', 'rage', 'desperado', 'diurnal', 'nocturnal'].concat(THR_KEYS);
   function pipProgress(players, pid, c){
-    const out = [], pl = players && players[pid], foe = players && players[otherId(pid)], e = effectsOf(c); if(!pl || !c) return out;
+    const out = [], pl = players && players[pid], foe = players && players[otherId(pid)], e = effectsOf(c); if(!pl || !c || !CP1_ANY.some(k=> e[k] || e[k + 'Grant'] || e[k + 'Hp'])) return out; // (a unit with no count skill: nothing to ask)
     const hq = pl.hq, num = {timbered: pl.lumber||0, bedrock: pl.stone||0, forged: pl.metal||0, plenty: handN(pl), scarcity: handN(pl), foePlenty: handN(foe), foeScarcity: handN(foe),
       lastStand: hq ? hq.hp : 0, requiem: thrDied(pl) + thrDied(foe), dirge: thrDied(pl), carnage: c.carnageSeen||0, tally: thrDied(foe), almanac: pl.drawnAfterOpening||0, riled: c._riledLast||0,
       muster: thrUnits(pl), beset: thrUnits(foe), throng: thrUnits(pl) + thrUnits(foe)};
     const add = (k, st)=>{ if(!(e[k] || e[st.grant])) return; const need = k === 'lastStand' ? Math.floor(((hq && hq.maxHp)||0) / 3) : CP1_NEED[k] != null ? CP1_NEED[k] : thrN(e, k), have = num[k], on = !!st.on(pl, foe, e, c);
       const down = k === 'scarcity' || k === 'foeScarcity' || k === 'lastStand'; out.push({key: k, have, need, left: on ? 0 : Math.max(0, down ? have - need : need - have), on}); };
+    // Rage / Desperado: Health lines (the rules' own tests); Diurnal / Nocturnal: rounds until the phase turns, on a day-night cycle map only
+    if(e.rage && c.maxHp > 0){ const on = isRaging(c), line = Math.ceil(rageAtOf(e) * c.maxHp) - 1; out.push({key: 'rage', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
+    if(e.desperado && c.maxHp > 0){ const on = desperadoOn(c), line = Math.floor(0.25 * c.maxHp); out.push({key: 'desperado', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
+    if(phaseActive() && !phaseFixed && turnNo > 0 && !rules.dark){ const ph = zeitPhase(), st = phaseStepInfo(turnNo);
+      [['diurnal', 'day'], ['nocturnal', 'night']].forEach(([k, want])=>{ if(!(e[k] || e[k + 'Hp'] || e[k + 'Grant'])) return; const on = ph === want || ph === 'twilight';
+        out.push({key: k, have: st.idx, need: st.len, left: on ? 0 : st.len - st.idx + 1, on}); }); }
     Object.keys(EN5_STATES).forEach(k=> add(k, EN5_STATES[k])); Object.keys(EN6_STATES).forEach(k=> { if(num[k] != null) add(k, EN6_STATES[k]); });
     return out;
   }

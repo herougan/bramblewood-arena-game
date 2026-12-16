@@ -2383,13 +2383,19 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function en6StateGrant(k, e){ const s = EN6_STATES[k], g = e && e[s.grant]; return g && typeof g === 'object' && Object.keys(g).length ? g : s.dflt; }
   function en6StatesOn(e, pl, foe, c){ const out = []; if(!e || !pl) return out; Object.keys(EN6_STATES).forEach(k=>{ if((e[k] || e[EN6_STATES[k].grant]) && EN6_STATES[k].on(pl, foe, e, c)) out.push(k); }); return out; }
   const CP1_NEED = {timbered: 3, bedrock: 2, forged: 1, plenty: 4, foePlenty: 4, scarcity: 1, foeScarcity: 1};
+  const CP1_ANY = ['timbered', 'bedrock', 'forged', 'lastStand', 'plenty', 'scarcity', 'foePlenty', 'foeScarcity', 'rage', 'desperado', 'diurnal', 'nocturnal'].concat(THR_KEYS);
   function pipProgress(players, pid, c){
-    const out = [], pl = players && players[pid], foe = players && players[otherId(pid)], e = effectsOf(c); if(!pl || !c) return out;
+    const out = [], pl = players && players[pid], foe = players && players[otherId(pid)], e = effectsOf(c); if(!pl || !c || !CP1_ANY.some(k=> e[k] || e[k + 'Grant'] || e[k + 'Hp'])) return out;
     const hq = pl.hq, num = {timbered: pl.lumber||0, bedrock: pl.stone||0, forged: pl.metal||0, plenty: handN(pl), scarcity: handN(pl), foePlenty: handN(foe), foeScarcity: handN(foe),
       lastStand: hq ? hq.hp : 0, requiem: thrDied(pl) + thrDied(foe), dirge: thrDied(pl), carnage: c.carnageSeen||0, tally: thrDied(foe), almanac: pl.drawnAfterOpening||0, riled: c._riledLast||0,
       muster: thrUnits(pl), beset: thrUnits(foe), throng: thrUnits(pl) + thrUnits(foe)};
     const add = (k, st)=>{ if(!(e[k] || e[st.grant])) return; const need = k === 'lastStand' ? Math.floor(((hq && hq.maxHp)||0) / 3) : CP1_NEED[k] != null ? CP1_NEED[k] : thrN(e, k), have = num[k], on = !!st.on(pl, foe, e, c);
       const down = k === 'scarcity' || k === 'foeScarcity' || k === 'lastStand'; out.push({key: k, have, need, left: on ? 0 : Math.max(0, down ? have - need : need - have), on}); };
+    if(e.rage && c.maxHp > 0){ const on = isRaging(c), line = Math.ceil(rageAtOf(e) * c.maxHp) - 1; out.push({key: 'rage', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
+    if(e.desperado && c.maxHp > 0){ const on = desperadoOn(c), line = Math.floor(0.25 * c.maxHp); out.push({key: 'desperado', have: c.hp, need: line, left: on ? 0 : Math.max(1, c.hp - line), on}); }
+    if(phaseActive() && !phaseFixed && turnNo > 0 && !rules.dark){ const ph = zeitPhase(), st = phaseStepInfo(turnNo);
+      [['diurnal', 'day'], ['nocturnal', 'night']].forEach(([k, want])=>{ if(!(e[k] || e[k + 'Hp'] || e[k + 'Grant'])) return; const on = ph === want || ph === 'twilight';
+        out.push({key: k, have: st.idx, need: st.len, left: on ? 0 : st.len - st.idx + 1, on}); }); }
     Object.keys(EN5_STATES).forEach(k=> add(k, EN5_STATES[k])); Object.keys(EN6_STATES).forEach(k=> { if(num[k] != null) add(k, EN6_STATES[k]); });
     return out;
   }
@@ -27633,7 +27639,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=c0ceb00731", "es": "assets/lang/es.js?v=6414de4e0b", "fr": "assets/lang/fr.js?v=d7c4d76f46", "id": "assets/lang/id.js?v=6a489b5b82", "it": "assets/lang/it.js?v=3ad38ebecf", "ja": "assets/lang/ja.js?v=8b8c5c88d8", "ko": "assets/lang/ko.js?v=36a3c76361", "pt": "assets/lang/pt.js?v=2506c5ced9", "ta": "assets/lang/ta.js?v=afd0b47513", "tl": "assets/lang/tl.js?v=cda2da3bb2", "zh-Hans": "assets/lang/zh-Hans.js?v=6098a76ffc", "zh-Hant": "assets/lang/zh-Hant.js?v=02cd3277c2"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=b12123bc29", "es": "assets/lang/es.js?v=339cebb97e", "fr": "assets/lang/fr.js?v=c3869a35ac", "id": "assets/lang/id.js?v=ac2d193c8e", "it": "assets/lang/it.js?v=99de3d8304", "ja": "assets/lang/ja.js?v=b84ed506c6", "ko": "assets/lang/ko.js?v=7a826e4158", "pt": "assets/lang/pt.js?v=15d904cccd", "ta": "assets/lang/ta.js?v=ca741028fd", "tl": "assets/lang/tl.js?v=470b5189bf", "zh-Hans": "assets/lang/zh-Hans.js?v=f7594f6c11", "zh-Hant": "assets/lang/zh-Hant.js?v=1954f66ad9"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32353,7 +32359,7 @@ const TEXT =  {
   "ui.countpip1-on": "{skill}: awake",
   "ui.countpip1-w-carnage": "enemy deaths it sees",
   "ui.countpip1-w-requiem": "deaths, either side",
-  "ui.countpip1-w-dirge": "of your units to die",
+  "ui.countpip1-w-dirge": "your units' deaths",
   "ui.countpip1-w-tally": "enemy deaths",
   "ui.countpip1-w-almanac": "cards drawn",
   "ui.countpip1-w-riled": "damage taken in a round",
@@ -32363,11 +32369,15 @@ const TEXT =  {
   "ui.countpip1-w-timbered": "Lumber",
   "ui.countpip1-w-bedrock": "Stone",
   "ui.countpip1-w-forged": "Metal",
-  "ui.countpip1-w-lastStand": "Health to lose, your bramble",
+  "ui.countpip1-w-lastStand": "bramble Health to lose",
   "ui.countpip1-w-plenty": "cards in your hand",
   "ui.countpip1-w-scarcity": "cards to play out of your hand",
   "ui.countpip1-w-foePlenty": "cards in the foe's hand",
-  "ui.countpip1-w-foeScarcity": "cards for the foe to play"
+  "ui.countpip1-w-foeScarcity": "cards for the foe to play",
+  "ui.countpip1-w-rage": "Health to lose",
+  "ui.countpip1-w-desperado": "Health to lose",
+  "ui.countpip1-w-diurnal": "rounds until day",
+  "ui.countpip1-w-nocturnal": "rounds until night"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -5885,5 +5885,10 @@
  "cards in your hand": "kartu di tanganmu",
  "cards to play out of your hand": "kartu yang harus dimainkan",
  "cards in the foe's hand": "kartu di tangan musuh",
- "cards for the foe to play": "kartu yang harus dimainkan musuh"
+ "cards for the foe to play": "kartu yang harus dimainkan musuh",
+ "Health to lose": "Nyawa yang harus hilang",
+ "rounds until day": "ronde hingga siang",
+ "rounds until night": "ronde hingga malam",
+ "your units' deaths": "kematian unitmu",
+ "bramble Health to lose": "nyawa semak yang harus hilang"
 }

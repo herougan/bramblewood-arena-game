@@ -4615,7 +4615,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.countpip1-on": "{skill}: awake",
   "ui.countpip1-w-carnage": "enemy deaths it sees",
   "ui.countpip1-w-requiem": "deaths, either side",
-  "ui.countpip1-w-dirge": "of your units to die",
+  "ui.countpip1-w-dirge": "your units' deaths",
   "ui.countpip1-w-tally": "enemy deaths",
   "ui.countpip1-w-almanac": "cards drawn",
   "ui.countpip1-w-riled": "damage taken in a round",
@@ -4625,11 +4625,15 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.countpip1-w-timbered": "Lumber",
   "ui.countpip1-w-bedrock": "Stone",
   "ui.countpip1-w-forged": "Metal",
-  "ui.countpip1-w-lastStand": "Health to lose, your bramble",
+  "ui.countpip1-w-lastStand": "bramble Health to lose",
   "ui.countpip1-w-plenty": "cards in your hand",
   "ui.countpip1-w-scarcity": "cards to play out of your hand",
   "ui.countpip1-w-foePlenty": "cards in the foe's hand",
-  "ui.countpip1-w-foeScarcity": "cards for the foe to play"
+  "ui.countpip1-w-foeScarcity": "cards for the foe to play",
+  "ui.countpip1-w-rage": "Health to lose",
+  "ui.countpip1-w-desperado": "Health to lose",
+  "ui.countpip1-w-diurnal": "rounds until day",
+  "ui.countpip1-w-nocturnal": "rounds until night"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

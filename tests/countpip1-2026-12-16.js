@@ -13,7 +13,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  �
 const so = H.sideOf, U = (id, effects, o)=> Object.assign({id, name: id, attack: 0, health: 50, wait: 0, cost: 0, effects}, o || {});
 const defs = Object.assign({}, H.loadCardDefs(), {'cp-carn': U('cp-carn', {carnage: 3}, {health: 500, wait: 9}), 'cp-req': U('cp-req', {requiem: 2}, {health: 500, wait: 9}), 'cp-weak': U('cp-weak', {}, {health: 1, wait: 9}),
   'cp-plenty': U('cp-plenty', {plenty: true}, {health: 50, wait: 9}), 'cp-scar': U('cp-scar', {scarcity: true}, {health: 50, wait: 9}), 'cp-last': U('cp-last', {lastStand: true}, {health: 50, wait: 9}),
-  'cp-timb': U('cp-timb', {timbered: true}, {health: 50, wait: 9}), 'cp-swarm': U('cp-swarm', {swarm: true}, {health: 50, wait: 9})});
+  'cp-timb': U('cp-timb', {timbered: true}, {health: 50, wait: 9}), 'cp-swarm': U('cp-swarm', {swarm: true}, {health: 50, wait: 9}), 'cp-rage': U('cp-rage', {rage: true}, {health: 50, wait: 9}), 'cp-desp': U('cp-desp', {desperado: true}, {health: 50, wait: 9}), 'cp-day': U('cp-day', {diurnal: true}, {health: 50, wait: 9})});
 const mk = ()=>{ const e = E.makeSimEngine(defs, H.seededRng(7), {rules: {}}); return {e, P: {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})}}; };
 const all = pl=> [].concat(pl.row.left, pl.row.center, pl.row.right);
 let slotN = 0; const put = (e, P, pid, id)=>{ const pl = P[pid], c = e.makeBoardCard(id); c.slot = slotN++ % 7 - 3; c._seenAt = c.slot; const cs = all(pl).concat(c);
@@ -39,8 +39,14 @@ const prog = (w, pid, c, k)=> w.e.pipProgress(w.P, pid, c).find(x=> x.key === k)
   const hq = w.P[1].hq; hq.maxHp = 30; hq.hp = 30; ok(prog(w, 1, l, 'lastStand').left === 20 && !prog(w, 1, l, 'lastStand').on, 'Last Stand: 30 Health, the line at 10: left 20'); hq.hp = 10; ok(prog(w, 1, l, 'lastStand').left === 0 && prog(w, 1, l, 'lastStand').on, 'Last Stand on at the line');
   w.P[1].lumber = 1; ok(prog(w, 1, t, 'timbered').left === 2, 'Timbered: 1 Lumber of 3, left 2'); w.P[1].lumber = 3; ok(prog(w, 1, t, 'timbered').on, 'Timbered on at 3 Lumber'); }
 { const w = mk(); const c = spawn(w, 1, 'cp-swarm'); ok(w.e.pipProgress(w.P, 1, c).length === 0, 'Swarm (a per-ally bonus, no threshold) has no count row'); }
+{ const w = mk(); w.P[1].deck = []; w.P[2].deck = []; const r = spawn(w, 1, 'cp-rage'), d = spawn(w, 1, 'cp-desp'); r.maxHp = 20; r.hp = 20; d.maxHp = 20; d.hp = 20;
+  let a = prog(w, 1, r, 'rage'), b = prog(w, 1, d, 'desperado'); ok(a.left === 11 && !a.on && b.left === 15 && !b.on, 'Rage 20 Health (raging below 10): 11 to lose; Desperado: 15 to lose ' + JSON.stringify([a, b]));
+  r.hp = 9; d.hp = 5; a = prog(w, 1, r, 'rage'); b = prog(w, 1, d, 'desperado'); ok(a.on && a.left === 0 && b.on && b.left === 0, 'Rage below half and Desperado at a quarter: on'); }
+{ const e = E.makeSimEngine(defs, H.seededRng(7), {rules: {phase: 'cycle', phaseLen: 3}}), P = {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})}; P[1].deck = []; P[2].deck = []; const w = {e, P};
+  const c = spawn(w, 1, 'cp-day'); const ev = []; const seen = []; for(let r = 1; r <= 7; r++){ e.roundStart(P, r, so, {}, ev); const x = prog(w, 1, c, 'diurnal'); seen.push(e.getPhase() + ':' + (x ? x.left : '-')); }
+  ok(seen.join() === 'day:0,day:0,day:0,night:3,night:2,night:1,day:0', 'Diurnal: rounds left until day, counted from the engine\'s phase step (' + seen.join() + ')'); }
 // the getter is not read by any rule
-{ const src = fs.readFileSync(path.join(ROOT, 'bramblewood-engine.js'), 'utf8'); ok((src.match(/pipProgress/g) || []).length <= 4, 'pipProgress is defined and exported only (no rule calls it)'); }
+{ const src = fs.readFileSync(path.join(ROOT, 'bramblewood-engine.js'), 'utf8'); ok((src.match(/pipProgress/g) || []).length === 2, 'pipProgress is defined and exported only (no rule calls it)'); }
 // 2. the built page
 function pw(){ try{ return require('playwright'); }catch(e){ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); } }
 const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
@@ -61,19 +67,21 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   await pg.waitForFunction("typeof abilityBadges === 'function' && typeof makeSimEngine === 'function' && typeof getCardDefs === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1000);
   const st = await pg.evaluate(()=>{ const o = {}, so = id=> id === 1 ? 'A' : 'B';
     const U = (id, effects, h)=> ({id, name: id, attack: 0, health: h || 50, wait: 0, cost: 0, effects});
-    const D = Object.assign({}, getCardDefs(), {'cp-carn': U('cp-carn', {carnage: 3}, 500), 'cp-weak': U('cp-weak', {}, 1), 'cp-last': U('cp-last', {lastStand: true}), 'cp-night': U('cp-night', {nocturnal: true})});
+    const D = Object.assign({}, getCardDefs(), {'cp-carn': U('cp-carn', {carnage: 3}, 500), 'cp-weak': U('cp-weak', {}, 1), 'cp-last': U('cp-last', {lastStand: true})});
     const eng = makeSimEngine(D, mulberry32(5), {rules: {}}); const P = {1: eng.newPlayer(1, {}), 2: eng.newPlayer(2, {})}; P[1].deck = []; P[2].deck = [];
     matchState = {engine: eng, players: P, speedMult: 1, over: false, _hasTide: false};
     const all = pl=> [].concat(pl.row.left, pl.row.center, pl.row.right); let slotN = 0;
     const sp = (pid, id)=>{ const pl = P[pid], c = eng.makeBoardCard(id); c.slot = slotN++ % 7 - 3; c._seenAt = c.slot; const cs = all(pl).concat(c); pl.row.center = cs.filter(x=> x.slot === 0); pl.row.left = cs.filter(x=> x.slot < 0).sort((a, b)=> b.slot - a.slot); pl.row.right = cs.filter(x=> x.slot > 0).sort((a, b)=> a.slot - b.slot); eng.syncSlots(pl); return c; };
     const foes = [0, 1, 2, 3].map(()=> sp(2, 'cp-weak')), car = sp(1, 'cp-carn'), last = sp(1, 'cp-last'); let cur = car; const real = currentCardByUidSafe; window.currentCardByUidSafe = ()=> cur;
-    const html = (d, c, hand)=>{ cur = c; const t = document.createElement('div'); t.innerHTML = abilityBadges(d, hand ? {hand: true, compact: true} : {live: {uid: c.uid, pid: 1, wait: 0}}); return t; };
-    const pip = (h, k)=> h.querySelector(`[data-p2="${k}"]`), info = p=> p ? {n: p.getAttribute('data-p2n'), on: p.classList.contains('p2-on'), off: p.classList.contains('p2-off'), tip: p.getAttribute('title')} : null;
+    const html = (d, c, hand)=>{ cur = c; const t = document.createElement('div'); t.innerHTML = abilityBadges(d, hand ? {hand: true, compact: true} : {live: {uid: c.uid, pid: 1, wait: 0, en5On: String(c._en5On || '')}}); return t; };
+    const pip = (h, k)=> h.querySelector(`[data-p2="${k}"]`), info = p=> p ? {n: (p.querySelector('.p2-n') || {}).textContent || null, on: p.classList.contains('p2-on'), off: p.classList.contains('p2-off'), tip: p.getAttribute('title')} : null;
     o.play = info(pip(html(D['cp-carn'], car), 'carnage')); o.icon = !!(html(D['cp-carn'], car).textContent.includes('🍖') || html(D['cp-carn'], car).querySelector('[data-ik="carnage"]'));
     eng.debugDamage(P, so, foes[0].uid, 9, {}, []); eng.debugDamage(P, so, foes[1].uid, 9, {}, []); eng.syncPhaseStats(P, so, []); o.two = info(pip(html(D['cp-carn'], car), 'carnage'));
     eng.debugDamage(P, so, foes[2].uid, 9, {}, []); eng.syncPhaseStats(P, so, []); o.zero = info(pip(html(D['cp-carn'], car), 'carnage'));
     o.sharedGlow = !!(pip(html(D['cp-carn'], car), 'carnage') || {classList: {contains: ()=> false}}).classList.contains('p2-on'); o.glowCss = [...document.styleSheets].some(s=>{ try{ return [...s.cssRules].some(r=> r.selectorText === '.p2-pip.p2-on'); }catch(e){ return false; } });
+    { const el = pip(html(D['cp-carn'], car), 'carnage'); const w = document.createElement('div'); w.className = 'badges'; w.appendChild(el.cloneNode(true)); document.body.appendChild(w); const q = w.querySelector('.p2-pip.p2-on > .ab-sk.zeit-live'); o.ringOnce = !!q && getComputedStyle(q).boxShadow === 'none'; o.hasEn5 = String(car._en5On || '').includes('carnage'); w.remove(); }
     o.hand = info(pip(html(D['cp-carn'], car, true), 'carnage')); // a hand card: the count is the fight's (a Carnage card in hand has seen nothing: -3)
+    { const real = window.viewerHandPid; let asked = null; window.viewerHandPid = m=> (asked = 2); html(D['cp-carn'], car, true); window.viewerHandPid = real; o.handPid = asked; }
     o.sig = typeof cp1Sig === 'function';
     // a condition skill: Last Stand dim while off, lit while on
     const hq = P[1].hq; hq.maxHp = 30; hq.hp = 30; eng.syncPhaseStats(P, so, []); o.lsOff = info(pip(html(D['cp-last'], last), 'lastStand')); hq.hp = 8; eng.syncPhaseStats(P, so, []); o.lsOn = info(pip(html(D['cp-last'], last), 'lastStand'));
@@ -86,6 +94,8 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
   ok(st.hand && st.hand.n === '−3' && st.hand.off, 'a hand Carnage card shows -3 ' + JSON.stringify(st.hand));
   ok(st.lsOff && st.lsOff.n === '−20' && st.lsOff.off && !st.lsOff.on, 'Last Stand (30 Health, the line at 10): -20, dim ' + JSON.stringify(st.lsOff));
   ok(st.lsOn && st.lsOn.on && !st.lsOn.n, 'Last Stand lit once the bramble is at the line ' + JSON.stringify(st.lsOn));
+  ok(st.hasEn5 && st.ringOnce, 'lit at 0 with the engine\'s own en5On: the chip inside the pip draws no second ring ' + st.hasEn5 + ' ' + st.ringOnce);
+  ok(st.handPid === 2, 'a hand pip asks for the viewer\'s hand side (viewerHandPid)');
   ok(st.sig, 'the row signature carries the counts (cp1Sig)');
   ok(!errs.length, 'no page errors ' + JSON.stringify(errs.slice(0, 2)));
   await b.close(); srv.close();

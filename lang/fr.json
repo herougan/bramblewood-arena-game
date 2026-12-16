@@ -5884,5 +5884,10 @@
  "cards in your hand": "cartes dans votre main",
  "cards to play out of your hand": "cartes à jouer de votre main",
  "cards in the foe's hand": "cartes dans la main de l'ennemi",
- "cards for the foe to play": "cartes que l'ennemi doit jouer"
+ "cards for the foe to play": "cartes que l'ennemi doit jouer",
+ "Health to lose": "PV à perdre",
+ "rounds until day": "tours avant le jour",
+ "rounds until night": "tours avant la nuit",
+ "your units' deaths": "la mort de vos unités",
+ "bramble Health to lose": "PV de la ronce à perdre"
 }

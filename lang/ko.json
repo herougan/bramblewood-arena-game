@@ -5886,5 +5886,10 @@
  "cards in your hand": "손의 카드",
  "cards to play out of your hand": "내야 할 손의 카드",
  "cards in the foe's hand": "적 손의 카드",
- "cards for the foe to play": "적이 내야 할 카드"
+ "cards for the foe to play": "적이 내야 할 카드",
+ "Health to lose": "잃어야 할 체력",
+ "rounds until day": "낮까지 남은 라운드",
+ "rounds until night": "밤까지 남은 라운드",
+ "your units' deaths": "아군의 죽음",
+ "bramble Health to lose": "잃어야 할 가시덤불 체력"
 }
