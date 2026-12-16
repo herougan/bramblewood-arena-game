@@ -16,3 +16,8 @@ Test: `tests/uisweep4-2026-12-16.js`. Commands: `node tools/ui/overlaps.js --onl
 ## After
 - 151 of ~250 states re-run clean except: deck-editor at 1366 (`.hp` of the leader card over the "Your Loadout" heading), codex-reference pips (`.ab-sk.eng28-pip` over `.al-foot`).
 - A restart / load stop cut the second run short (load ~20 on 2 cores); the rest is covered by the test's subset.
+
+## Final (second pass)
+- Fixed: Map 11 stop labels (Map Codex / The Arena / The Forge) now stand side by side (`spreadMapSpots`); locked-map note and its Back chip sit above the title card; Codex page number clear of the last row's pips; the deck editor `.hp` was the aria-hidden blurred smear behind the deck header (sweep now skips decorative layers).
+- Full sweep, all 124 states per width (31 screens + 4 maps x light / dark x guest / signed in): 390: 0 findings, 1366: 0 findings.
+- Shots: docs/screens/uisweep4/ (home banner, Map 11 before / after at 390).
