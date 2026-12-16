@@ -51,7 +51,12 @@ const TK = 'bramblewood_ex_tut_v1';
     await tap(pg, 0); ok(await pg.locator('#playSubBody .ex-pill.ex-hl').count() === 0, w + ' px: the ❤ light goes out');
     // moment 6 and 7: put the run at a Reward, then at its End
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ const r = s.run; r.pending = {k: 'steps', steps: [{t: 'card', o: Object.keys(r.army).slice(0, 3)}]}; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); });
-    ok(await ask(pg, await T(pg, 'ui.ex-tut-6')), w + ' px: line 6 on the first reward'); await tap(pg, 0);
+    ok(await ask(pg, await T(pg, 'ui.ex-tut-6')), w + ' px: line 6 on the first reward'); if(shot) await pg.screenshot({path: path.join(shot, 'tut6-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
+    for(const [k, pend] of [['camp', "{k: 'camp'}"], ['shop', "{k: 'shop', stock: [], sold: []}"], ['event', "{k: 'event', id: 'toll'}"]]){
+      await pg.evaluate(p=>{ expeditionUpdate(s=>{ s.run.pending = JSON.parse(p); s.run.over = null; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); }, pend.replace(/'/g, '"').replace(/([{,]\s*)(\w+):/g, '$1"$2":'));
+      ok(await ask(pg, await T(pg, 'ui.ex-tut-' + k)), w + ' px: the first ' + k + ' speaks its own line'); if(shot) await pg.screenshot({path: path.join(shot, 'tut-' + k + '-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0); }
+    await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; return true; }); });
+
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; s.run.over = 'fell'; return true; }); renderExpeditionSubTab(document.getElementById('playSubBody')); });
     ok(await ask(pg, await T(pg, 'ui.ex-tut-7')), w + ' px: line 7 on the End screen'); ok(await pg.locator('#playSubBody .ex-tip').count() === 1, w + ' px: a tip sits on the End screen');
     if(shot) await pg.screenshot({path: path.join(shot, 'tut7-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
@@ -72,17 +77,35 @@ const TK = 'bramblewood_ex_tut_v1';
     const c2 = await b.newContext({viewport: {width: w, height: 860}, reducedMotion: 'reduce'});
     pg = await c2.newPage(); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SPLASH + DONE); await pg.goto(url); await pg.waitForTimeout(1800);
     await pg.locator('#homeExpBtn').click(); await pg.waitForTimeout(600); await ask(pg); await tap(pg, 0);
-    await pg.locator('[data-ex="new"]').click(); ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: (skip test) line 2 shows'); await tap(pg, 1);
-    f = await flag(pg); ok(f && f.off === 1, w + ' px: Skip tips from step 2 switches them all off');
+    await pg.locator('[data-ex="new"]').click(); ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: (skip test) line 2 shows'); await pg.locator('#dialogueDock .dlg-reply').nth(1).click(); f = await flag(pg); ok(f && f.off === 1, w + ' px: the Skip tap itself switches the tips off (nothing waits for the line to end)');
     await pg.locator('[data-ex="go"]').click(); await pg.waitForTimeout(500); ok(!(await ask(pg)), w + ' px: no line 3 after Skip tips');
     await pg.evaluate(()=>{ const R = BramblewoodRogue; const l = R.reachable(expeditionLoad().run).find(x=> x.kind === 'fight').lane; document.querySelector('.ex-n.next[data-v="' + l + '"]').click(); }); await pg.waitForTimeout(500);
     ok(await pg.locator('#playSubBody .ex-tip').count() === 0 && !(await ask(pg)), w + ' px: no tip and no line 5 after Skip tips');
     // How it works replays the seven even when off, flags untouched
     await pg.evaluate(()=>{ expView = 'front'; renderExpeditionSubTab(document.getElementById('playSubBody')); }); await pg.locator('.ex-how summary').click(); await pg.locator('[data-ex="replay"]').click();
-    ok(await ask(pg, await T(pg, 'ui.ex-tut-1')), w + ' px: How it works replays line 1 (even with tips off)'); await pg.locator('#dialogueDock .dlg-reply').nth(0).click(); await pg.waitForTimeout(1500);
+    ok(await ask(pg, await T(pg, 'ui.ex-tut-1')), w + ' px: How it works replays line 1 (even with tips off)'); if(shot) await pg.screenshot({path: path.join(shot, 'tut-replay-' + w + (theme ? '-dark' : '') + '.png')}); await pg.locator('#dialogueDock .dlg-reply').nth(0).click(); await pg.waitForTimeout(1500);
     ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: the replay goes on to line 2 with one tap'); await pg.locator('#dialogueDock .dlg-reply').nth(1).click(); await pg.waitForTimeout(1500);
     ok((await said(pg)) === await T(pg, 'ui.ex-tut-bye'), w + ' px: Skip tips in the replay jumps to the closing line');
     f = await flag(pg); ok(f.off === 1 && !f.seen['2'], w + ' px: a replay leaves the flags alone');
+    if(w === 390){
+      // no answer: it does not repeat this session, it comes back after a reload; and no line starts inside a fight
+      const c3 = await b.newContext({viewport: {width: w, height: 860}, reducedMotion: 'reduce'}); let p3 = await c3.newPage(); p3.on('pageerror', e=> errs.push(String(e)));
+      await p3.addInitScript(SPLASH + DONE + "if(!localStorage.getItem('bramblewood_dialogue_speed_v1')) localStorage.setItem('bramblewood_dialogue_speed_v1','fast');"); await p3.goto(url); await p3.waitForTimeout(1800);
+      await p3.locator('#homeExpBtn').click(); ok(await ask(p3), w + ' px: (no answer) line 1 shows');
+      await p3.waitForFunction(()=> !document.querySelector('#dialogueDock .dlg-reply') && !(document.querySelector('#dialogueDock .dlg-lines') || {children: []}).children.length, null, {timeout: 40000}).catch(()=>{});
+      f = await flag(p3); ok(!f || !f.seen['1'], w + ' px: an unanswered line is not marked seen');
+      await p3.evaluate(()=>{ expView = 'front'; renderExpeditionSubTab(document.getElementById('playSubBody')); }); ok(!(await ask(p3)), w + ' px: it does not repeat this session');
+      await p3.reload(); await p3.waitForTimeout(1800); await p3.locator('#homeExpBtn').click(); ok(await ask(p3), w + ' px: it comes back after a reload');
+      await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
+      await p3.locator('[data-ex="new"]').click(); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
+      await p3.locator('[data-ex="go"]').click(); await p3.waitForTimeout(500); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
+      await p3.evaluate(()=>{ const l = BramblewoodRogue.reachable(expeditionLoad().run).find(x=> x.kind === 'fight').lane; document.querySelector('.ex-n.next[data-v="' + l + '"]').click(); }); await p3.waitForTimeout(400);
+      await p3.locator('#dialogueDock .dlg-reply').nth(0).click().catch(()=>{}); await p3.waitForTimeout(4200);
+      await p3.locator('[data-ex="fight"]').click(); await p3.waitForTimeout(1200);
+      ok(await p3.evaluate(()=> !!matchState), w + ' px: (fight) the Expedition fight started');
+      await p3.evaluate(()=>{ expTutPlay('4'); expTutPlay('camp'); }); await p3.waitForTimeout(1500); ok(!(await ask(p3)) && await p3.evaluate(()=> !expTutOpen), w + ' px: no line starts during a fight');
+      await c3.close();
+    }
     ok(errs.length === 0, w + ' px: no page errors ' + errs.slice(0, 2).join(' | ')); await c2.close(); await ctx.close();
   }
   await b.close(); srv.close();

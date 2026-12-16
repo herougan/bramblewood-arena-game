@@ -36504,7 +36504,7 @@ function expeditionGuardStart(go){
     if(!ok || matchState) return; expGuardSkip = true; try{ go(); }finally{ expGuardSkip = false; } if(matchState) clearResumeSnapshot(); }); // the save goes only once the new fight really started (Energy and deck gates may refuse)
   return true;
 }
-// ROGUE6 (2026-12-16): the Expedition's own tutorial, spoken in the dialogue dock by the Wandering Traveller: seven one-tap lines (spec 9, about 35 s read), one more each for the first camp, Peddler and event,
+// ROGUE6 (2026-12-16): the Expedition's own tutorial, spoken in the dialogue dock by the Wandering Traveller: seven one-tap lines (spec 9, about 29 s read), one more each for the first camp, Peddler and event,
 // "Skip tips" on every step, shown once per player. The flag rides the progress blob (guest or account) and merges to "seen anywhere" / "off anywhere".
 const EXP_TUT_KEY = 'bramblewood_ex_tut_v1', EXP_TUT_LINES = ['1', '2', '3', '4', '5', '6', '7'], EXP_TIPS = 6;
 function expTutLoad(){ try{ const t = JSON.parse(localStorage.getItem(EXP_TUT_KEY) || '{}') || {}; return {seen: t.seen && typeof t.seen === 'object' ? t.seen : {}, off: t.off ? 1 : 0}; }catch(e){ return {seen: {}, off: 0}; } }
@@ -36513,12 +36513,20 @@ PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ co
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
 function expTutLine(k){ return {who: 'traveller', text: TX('ui.ex-tut-' + k)}; }
 function expTutAsk(line){ return Object.assign({}, line, {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip')}]}); }
+let expTutOpen = null; const expTutAsked = new Set(); // the line now on screen unanswered ('replay' for the tour); the lines asked this session (an unanswered one waits for a reload)
+function expTutTap(e){ // the tap itself writes the flag (not the end of the line, 2.8 s later), so going on at once cannot play the next line
+  const btn = e.target.closest && e.target.closest('.dlg-reply'); if(!btn || !expTutOpen) return; const k = expTutOpen;
+  document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); if(k === 'replay') return;
+  expTutOpen = null; const n = expTutLoad(); if(btn.textContent.trim() === TX('ui.ex-tut-skip')) n.off = 1; else n.seen[k] = 1; expTutSave(n);
+}
 function expTutPlay(k, opts){
-  opts = opts || {}; const t = expTutLoad(); if(t.off || t.seen[k]) return;
-  DIALOGUES['ex-tut:' + k] = {lines: [expTutAsk(expTutLine(k))]}; // built now so it speaks the page's language
-  if(opts.hl) document.querySelector('#playSubBody .ex-pill') && document.querySelector('#playSubBody .ex-pill').classList.add('ex-hl');
-  playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: replies=>{ const r = replies && replies[0]; if(!r) return; const n = expTutLoad(); if(r === TX('ui.ex-tut-skip')) n.off = 1; else n.seen[k] = 1; expTutSave(n);
-    const pill = document.querySelector('#playSubBody .ex-pill.ex-hl'); if(pill) pill.classList.remove('ex-hl'); }}); // no answer: nothing is marked, the line comes again
+  opts = opts || {}; const t = expTutLoad(); if(t.off || t.seen[k] || expTutAsked.has(k) || expTutOpen || matchState) return;
+  expTutAsked.add(k); expTutOpen = k; DIALOGUES['ex-tut:' + k] = {lines: [expTutAsk(expTutLine(k))]}; // built now so it speaks the page's language
+  const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
+  if(opts.hl){ let tries = 0; const lit = setInterval(()=>{ const pill = document.querySelector('#playSubBody .ex-pill'); if(expTutOpen !== k || ++tries > 50) return clearInterval(lit); // lit only while the line shows
+    if(pill && document.querySelector('#dialogueDock .dlg-reply')){ pill.classList.add('ex-hl'); clearInterval(lit); } }, 200); }
+  const end = ()=>{ if(expTutOpen === k) expTutOpen = null; document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); };
+  playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: end, onAfk: end});
 }
 function expTutMoment(run, view){
   if(typeof playDialogue !== 'function' || expTutLoad().off) return;
@@ -36533,7 +36541,8 @@ function expTutMoment(run, view){
 }
 function expTutReplay(){ // How it works: all seven again, flags untouched; Skip tips ends the replay at the closing line
   DIALOGUES['ex-tut:replay'] = {lines: EXP_TUT_LINES.map(k=> Object.assign(expTutAsk(expTutLine(k)), {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip'), goto: 'end'}]})).concat([Object.assign(expTutLine('bye'), {label: 'end'})])};
-  playDialogue('ex-tut:replay', {force: true, expand: true});
+  if(expTutOpen) return; expTutOpen = 'replay'; const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
+  const end = ()=>{ expTutOpen = null; }; playDialogue('ex-tut:replay', {force: true, expand: true, onDone: end, onAfk: end});
 }
 function expTipHTML(i){ if(expTutLoad().off) return ''; return `<p class="ex-tip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.ex-tip-' + (1 + Math.abs(i | 0) % EXP_TIPS)))}</p>`; }
 // ROGUE2_UI:END

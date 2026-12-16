@@ -4608,10 +4608,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-tut-bye": "Safe walking.",
   "ui.ex-tip-1": "Tip: Skulls pay a boon.",
   "ui.ex-tip-2": "Tip: Camp before a boss.",
-  "ui.ex-tip-3": "Tip: Trim at Old Cinder's cart.",
+  "ui.ex-tip-3": "Tip: Trim at the Peddler.",
   "ui.ex-tip-4": "Tip: Lean Army lowers your floor.",
   "ui.ex-tip-5": "Tip: Boons never touch your collection.",
-  "ui.ex-tip-6": "Tip: The daily's first try counts."
+  "ui.ex-tip-6": "Tip: Today's road scores your first try."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0166722c6259', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'd62ca7c9bd34', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -24637,12 +24637,20 @@ PROGRESS_KEYS.push(EXP_TUT_KEY); PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ co
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };
 function expTutLine(k){ return {who: 'traveller', text: TX('ui.ex-tut-' + k)}; }
 function expTutAsk(line){ return Object.assign({}, line, {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip')}]}); }
+let expTutOpen = null; const expTutAsked = new Set();
+function expTutTap(e){
+  const btn = e.target.closest && e.target.closest('.dlg-reply'); if(!btn || !expTutOpen) return; const k = expTutOpen;
+  document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); if(k === 'replay') return;
+  expTutOpen = null; const n = expTutLoad(); if(btn.textContent.trim() === TX('ui.ex-tut-skip')) n.off = 1; else n.seen[k] = 1; expTutSave(n);
+}
 function expTutPlay(k, opts){
-  opts = opts || {}; const t = expTutLoad(); if(t.off || t.seen[k]) return;
-  DIALOGUES['ex-tut:' + k] = {lines: [expTutAsk(expTutLine(k))]};
-  if(opts.hl) document.querySelector('#playSubBody .ex-pill') && document.querySelector('#playSubBody .ex-pill').classList.add('ex-hl');
-  playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: replies=>{ const r = replies && replies[0]; if(!r) return; const n = expTutLoad(); if(r === TX('ui.ex-tut-skip')) n.off = 1; else n.seen[k] = 1; expTutSave(n);
-    const pill = document.querySelector('#playSubBody .ex-pill.ex-hl'); if(pill) pill.classList.remove('ex-hl'); }});
+  opts = opts || {}; const t = expTutLoad(); if(t.off || t.seen[k] || expTutAsked.has(k) || expTutOpen || matchState) return;
+  expTutAsked.add(k); expTutOpen = k; DIALOGUES['ex-tut:' + k] = {lines: [expTutAsk(expTutLine(k))]};
+  const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
+  if(opts.hl){ let tries = 0; const lit = setInterval(()=>{ const pill = document.querySelector('#playSubBody .ex-pill'); if(expTutOpen !== k || ++tries > 50) return clearInterval(lit);
+    if(pill && document.querySelector('#dialogueDock .dlg-reply')){ pill.classList.add('ex-hl'); clearInterval(lit); } }, 200); }
+  const end = ()=>{ if(expTutOpen === k) expTutOpen = null; document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); };
+  playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: end, onAfk: end});
 }
 function expTutMoment(run, view){
   if(typeof playDialogue !== 'function' || expTutLoad().off) return;
@@ -24657,7 +24665,8 @@ function expTutMoment(run, view){
 }
 function expTutReplay(){
   DIALOGUES['ex-tut:replay'] = {lines: EXP_TUT_LINES.map(k=> Object.assign(expTutAsk(expTutLine(k)), {options: [{label: TX('ui.ex-tut-ok')}, {label: TX('ui.ex-tut-skip'), goto: 'end'}]})).concat([Object.assign(expTutLine('bye'), {label: 'end'})])};
-  playDialogue('ex-tut:replay', {force: true, expand: true});
+  if(expTutOpen) return; expTutOpen = 'replay'; const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
+  const end = ()=>{ expTutOpen = null; }; playDialogue('ex-tut:replay', {force: true, expand: true, onDone: end, onAfk: end});
 }
 function expTipHTML(i){ if(expTutLoad().off) return ''; return `<p class="ex-tip"><span aria-hidden="true">💡</span> ${escapeHtml(TX('ui.ex-tip-' + (1 + Math.abs(i | 0) % EXP_TIPS)))}</p>`; }
 const RIVAL_TAUNTS = {

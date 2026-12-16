@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3bafc2040f", "es": "assets/lang/es.js?v=0b0fa684bb", "fr": "assets/lang/fr.js?v=600db42a7c", "id": "assets/lang/id.js?v=c02aeb25a9", "it": "assets/lang/it.js?v=c845db1a58", "ja": "assets/lang/ja.js?v=4bf3750ee8", "ko": "assets/lang/ko.js?v=4ebd0cd3cb", "pt": "assets/lang/pt.js?v=de56ae1107", "ta": "assets/lang/ta.js?v=8f2752163b", "tl": "assets/lang/tl.js?v=495ae3a732", "zh-Hans": "assets/lang/zh-Hans.js?v=8e530871d7", "zh-Hant": "assets/lang/zh-Hant.js?v=479b57cbe9"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=86315e90b0", "es": "assets/lang/es.js?v=328db8301d", "fr": "assets/lang/fr.js?v=fe9abe3745", "id": "assets/lang/id.js?v=cec1de3470", "it": "assets/lang/it.js?v=0c50a1a3e0", "ja": "assets/lang/ja.js?v=6d62f0164e", "ko": "assets/lang/ko.js?v=baeb224167", "pt": "assets/lang/pt.js?v=9ff02cf287", "ta": "assets/lang/ta.js?v=6576fa67f6", "tl": "assets/lang/tl.js?v=a1258c4f4f", "zh-Hans": "assets/lang/zh-Hans.js?v=db987f5504", "zh-Hant": "assets/lang/zh-Hant.js?v=ad0ee44144"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32324,10 +32324,10 @@ const TEXT =  {
   "ui.ex-tut-bye": "Safe walking.",
   "ui.ex-tip-1": "Tip: Skulls pay a boon.",
   "ui.ex-tip-2": "Tip: Camp before a boss.",
-  "ui.ex-tip-3": "Tip: Trim at Old Cinder's cart.",
+  "ui.ex-tip-3": "Tip: Trim at the Peddler.",
   "ui.ex-tip-4": "Tip: Lean Army lowers your floor.",
   "ui.ex-tip-5": "Tip: Boons never touch your collection.",
-  "ui.ex-tip-6": "Tip: The daily's first try counts."
+  "ui.ex-tip-6": "Tip: Today's road scores your first try."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
