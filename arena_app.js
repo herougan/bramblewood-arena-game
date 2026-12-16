@@ -36525,10 +36525,11 @@ function expTutPlay(k, opts){
   opts = opts || {}; const t = expTutLoad(); if(t.off || t.seen[k] || expTutAsked.has(k) || expTutOpen || matchState) return;
   expTutAsked.add(k); expTutOpen = k; DIALOGUES['ex-tut:' + k] = {lines: [expTutAsk(expTutLine(k))]}; // built now so it speaks the page's language
   const dock = dialogueDock(); if(!dock._exTut){ dock._exTut = 1; dock.addEventListener('click', expTutTap, true); }
-  if(opts.hl){ let tries = 0; const lit = setInterval(()=>{ const pill = document.querySelector('#playSubBody .ex-pill'); if(expTutOpen !== k || ++tries > 50) return clearInterval(lit); // lit only while the line shows
-    if(pill && document.querySelector('#dialogueDock .dlg-reply')){ pill.classList.add('ex-hl'); clearInterval(lit); } }, 200); }
   const end = ()=>{ if(expTutOpen === k) expTutOpen = null; document.querySelectorAll('#playSubBody .ex-pill.ex-hl').forEach(x=> x.classList.remove('ex-hl')); };
-  playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: end, onAfk: end});
+  const q0 = dialogueQueue; playDialogue('ex-tut:' + k, {force: true, expand: true, onDone: end, onAfk: end});
+  // 2026-12-16 (TESTFIX1216E): lit as the line shows, once (was a 200 ms poll for 10 s, a LAGSCAN1 finding; a dialogue queued ahead can wait 30 s for its reply):
+  // the line starts when the queue before it settles, and playDialogue's run puts the reply row in the dock before its first await, so this reaction (registered after it) sees it
+  if(opts.hl) q0.then(()=>{ const pill = document.querySelector('#playSubBody .ex-pill'); if(pill && expTutOpen === k && document.querySelector('#dialogueDock .dlg-reply')) pill.classList.add('ex-hl'); });
 }
 function expTutMoment(run, view){
   if(typeof playDialogue !== 'function' || expTutLoad().off) return;

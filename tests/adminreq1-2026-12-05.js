@@ -33,6 +33,9 @@ async function browser() {
     const pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 200)));
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded', timeout: 180000 });
     await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
+    // 2026-12-16 (TESTFIX1216E): the page's own cloud start-up ends 4-5 s later here (guest: refreshCloudCardAdmin sets cloudCardAdmin = false); landing inside a
+    // 500 ms publish wait it dropped the removal's publish (CI run 49811030597). Set the admin flag after it ends (ui12CloudInitDone), so nothing resets it mid-test.
+    await pg.waitForFunction('ui12CloudInitDone', null, { timeout: 180000 });
     // capture what would be published
     await pg.evaluate(() => { window.__pub = []; cloudCardAdmin = true; cloudWriteCardOverride = async (id, row) => { window.__pub.push({ id, row }); return true; }; adminModeEnabled = false; });
     const top = await pg.evaluate(() => mainConquestMaps()[1].id);
