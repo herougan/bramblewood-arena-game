@@ -1339,9 +1339,9 @@
    "desert-glass": 50,
    "reef-ocean": 68,
    "meadow-forest": 170,
-   "mountain-sky": 52,
-   "taiga": 19,
+   "mountain-sky": 53,
    "village-keep": 50,
+   "taiga": 18,
    "jungle": 41,
    "redwood": 13,
    "maze-briar": 13,
@@ -2418,7 +2418,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "taiga"
+    "mountain-sky"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -2428,7 +2428,7 @@
    "faction": "beasts",
    "size": "medium",
    "stage": 4,
-   "firstMap": 21,
+   "firstMap": 22,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -2462,13 +2462,13 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 13,
+     "mfs": 2,
      "m21": 3
     }
    },
    "source": "pack",
    "why": {
-    "biome": "fights mostly on taiga",
+    "biome": "fights mostly on mountain-sky",
     "family": "species Bird",
     "faction": "hunter type / name"
    }
@@ -5259,7 +5259,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 9,
+     "mcq": 12,
      "mbk": 7,
      "mbb": 31
     }
@@ -5334,7 +5334,8 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "redwood"
+    "redwood",
+    "taiga"
    ],
    "family": "mammal",
    "sub": "Ursid",
@@ -5362,11 +5363,13 @@
     "home": [
      "mr"
     ],
-    "fights": {}
+    "fights": {
+     "mt": 3
+    }
    },
    "source": "map",
    "why": {
-    "biome": "home map mr",
+    "biome": "home map mr; fights mostly on taiga",
     "family": "species Ursid",
     "faction": "hunter type / name"
    },
@@ -9709,7 +9712,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "mv": 6,
      "mpc": 14,
      "m10": 15,
      "mtut": 2,
@@ -10430,7 +10432,7 @@
     "home": [],
     "fights": {
      "m3": 5,
-     "m11": 26,
+     "m11": 24,
      "me": 11
     }
    },
@@ -10922,7 +10924,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 11,
+     "mt": 14,
      "m6": 9
     }
    },
@@ -12696,7 +12698,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 12,
+     "mcq": 14,
      "m9": 15,
      "me": 2
     }
@@ -14056,7 +14058,8 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "tundra-ice"
+    "tundra-ice",
+    "mountain-sky"
    ],
    "family": "mammal",
    "sub": "Felid",
@@ -14065,8 +14068,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 4,
+   "firstMap": 38,
    "body": {
     "cost": 2,
     "wait": 1,
@@ -14092,12 +14095,13 @@
    ],
    "maps": {
     "home": [],
-    "fights": {}
+    "fights": {
+     "m21": 1
+    }
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
-    "biome": "type Frost",
+    "biome": "type Frost; fights mostly on mountain-sky",
     "family": "species Felid",
     "faction": "hunter type / name"
    }
@@ -16770,8 +16774,7 @@
      "m4"
     ],
     "fights": {
-     "m4": 4,
-     "mcq": 9
+     "m4": 4
     }
    },
    "source": "map",
@@ -24258,7 +24261,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 1,
      "ms": 10
     }
    },
@@ -31353,7 +31355,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 18,
+     "mfs": 16,
      "mif": 3,
      "m22": 17
     }
@@ -32582,7 +32584,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mv": 3
+     "mv": 7
     }
    },
    "source": "pack",
@@ -32759,7 +32761,8 @@
    "rarity": "uncommon",
    "biomes": [
     "swamp",
-    "volcanic-ash"
+    "volcanic-ash",
+    "desert-glass"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -32794,14 +32797,14 @@
      "mtr"
     ],
     "fights": {
-     "mtr": 12,
+     "mtr": 4,
      "mbc": 15,
      "m10": 4
     }
    },
    "source": "map",
    "why": {
-    "biome": "home map mtr; type Devil",
+    "biome": "home map mtr; type Devil; fights mostly on desert-glass",
     "family": "species Bird",
     "faction": "Devil / Imp type"
    }
@@ -37404,7 +37407,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtr": 4
+     "mtr": 12
     }
    },
    "source": "pack",
@@ -39495,7 +39498,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 15
+     "m11": 17
     }
    },
    "source": "pack",
@@ -41321,7 +41324,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 4,
+     "mt": 11,
      "muc": 12
     }
    },
@@ -41806,7 +41809,6 @@
     "fights": {}
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Tundra",
     "family": "species Bovine",
@@ -42977,7 +42979,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 8
+     "mcq": 10
     }
    },
    "source": "pack",
@@ -43774,7 +43776,7 @@
     ],
     "fights": {
      "ml": 4,
-     "mv": 2,
+     "mv": 4,
      "muc": 4
     }
    },
@@ -43992,7 +43994,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mcq": 10,
+     "mcq": 12,
      "mcm": 9
     }
    },
@@ -47862,8 +47864,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": null,
-   "firstMap": null,
+   "stage": 1,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -47887,8 +47889,7 @@
     "home": [],
     "fights": {}
    },
-   "source": null,
-   "enemyOnly": true,
+   "source": "pack",
    "why": {
     "biome": "type Tundra",
     "family": "species Mammal",
