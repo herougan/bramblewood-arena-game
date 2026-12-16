@@ -12,7 +12,7 @@
 //      duplicate uids, no negative resources) and no exceptions.            -> FAIL
 //   2. Determinism: the same seed replayed gives the identical fight.        -> FAIL
 //   3. Golden signatures: winner/rounds/HP/event histogram per fight are compared with
-//      tests/golden/card-matrix.json, so ANY change in how two cards interact shows up as a
+//      tests/golden/card-matrix.json.gz, so ANY change in how two cards interact shows up as a
 //      diff to review (accept with --update).                                -> FAIL until accepted
 // Stalemates (both sides alive, castles untouched after 30 rounds) are reported for design review.
 'use strict';
