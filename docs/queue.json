@@ -823,9 +823,9 @@
    "log": "/home/claude/wt-bal11/docs/design/balroad11-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-17T01:27:48",
-   "updated": "2026-12-17T01:27:48",
-   "last_log_line": "- Resume: gunzip -k docs/balance/balroad11-r1.jsonl.gz (the work dir keeps plain copies); next.py balroad11-a1 balroad11-b1 r1 r2 v1.",
-   "review": ""
+   "updated": "2026-12-17T05:14:13",
+   "last_log_line": "(BALROAD11-4): Maps 24-26, 28, 30, 32, 35-38 sit 32-52 points too easy on average; no deck of their lists under the rules reaches them.",
+   "review": "SHIP"
   },
   {
    "id": "PREMIER2",
@@ -963,9 +963,9 @@
    "log": "docs/CHANGELOG.md",
    "status": "running",
    "started": "2026-12-17T04:10:44",
-   "updated": "2026-12-17T04:10:44",
+   "updated": "2026-12-17T05:10:30",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
-   "review": ""
+   "review": "FIX_FIRST"
   }
  ]
 }
