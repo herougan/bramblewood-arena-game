@@ -305,9 +305,9 @@
    "log": "/home/claude/wt-rank/docs/design/rankdeck1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T07:48:46",
-   "updated": "2026-12-16T08:05:44",
+   "updated": "2026-12-16T08:10:35",
    "last_log_line": "- step 5 done: coop|dungeon 6/6; smoke 3 passed 4 cached; audit1|card-pool|decisions|ghost-unique|guild-skills|pg|trench 6 passed 1 failed (audit1 app bundle size: base build already 8,148,414 > 8,147",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "FREECARD1",
@@ -320,6 +320,20 @@
    "status": "running",
    "started": "2026-12-16T07:48:56",
    "updated": "2026-12-16T07:48:56",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "TESTFIX1216",
+   "kind": "tests",
+   "branch": "testfix1216",
+   "worktree": "/home/claude/wt-tf",
+   "agent": "a2c2488d01bc4f7a7",
+   "brief": "/home/claude/briefs/testfix1216.md",
+   "log": "/home/claude/wt-tf/docs/design/testfix1216-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T08:09:32",
+   "updated": "2026-12-16T08:09:32",
    "last_log_line": "",
    "review": ""
   }
