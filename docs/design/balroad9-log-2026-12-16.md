@@ -21,3 +21,8 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
 - 10:20 baselines (400 games, this branch = live game): C 11900 (run 49697076985, balroad9-c0) main 114 in band / 130 within 10 / 0 beyond 20,
   side 12 / 12 / 1 (the honest baseline); A 7300 (run 49697091625, balroad9-a0) main 118 / 128 / 0, side 13 / 13 / 1; B 9100 114 / 128 / 0,
   side 11 / 13 / 1. Fights are picked from A + B only (C's per-fight rows not read). Repo public: runner minutes free.
+- 10:35 round 1 (scan on A 7300, 400 games): the 71 fights (63 main, 8 side) whose pooled A + B win sits under 3.5 points from a band edge
+  (work/balroad9/margin.py; 25 main out on the pooled reading). Candidates (work/balroad9/cands.js: weak's legal() incl. kept first-clear
+  cards, rank caps, boon, skir1, SKSPREAD2, K14) capped by pick.py: 24 for out fights, 14 within 2 of an edge, 10 within 3.5 (spread over
+  the predicted strength change, skirmishCardScore). 3-A-2 has no legal one-step deck. 24 trials, 994 fight-trials, scratch branch
+  balroad9-try (gscan.py; rows -> docs/balance/balroad9-r1.jsonl via gcollect.py).
