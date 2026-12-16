@@ -21324,7 +21324,7 @@ const FEATURE_SPOTS = [
   {key:'nest', icon:'🪺', name:'Nest', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, pos:{x:12, y:68} /* MAPORDER1-B: clear of the Traveller's Cart, which shares 5-1 */, dialogue:'unlock_nest', tabs:['nest'], go:()=> switchTab('nest')},
   {key:'quests', icon:'📜', name:'Notices', mapNumber:4, get map(){ return mapIdAt(4); }, after:null, dialogue:'unlock_quests', tabs:['quests'], go:()=> openQuestsModal()},
   // Pack A (Hedgerow Pouches) from Map 5; Map 3's boss gives one free first (MAP_FREE_PACKS).
-  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:5, get map(){ return mapIdAt(5); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
+  {key:'shop', icon:'🛒', name:'Traveller’s Cart', mapNumber:3, get map(){ return mapIdAt(3); }, after:null, dialogue:'unlock_shop', tabs:['shop'], merchant:true, pack:'bronze', go:()=> switchTab('shop')},
   {key:'coop', icon:'👥', get name(){ return gdThemedName(); } /* RES3 (2026-10-26, B3): its own themed name */, get mapNumber(){ return GD_OPEN_AFTER_MAP; }, get map(){ return mapIdAt(GD_OPEN_AFTER_MAP); }, get after(){ const m = CONQUEST_MAPS.find(x=> x.id === mapIdAt(GD_OPEN_AFTER_MAP)); return m ? mapRewardNodeKey(m) : null; }, tabs:['coop'], go:()=> pl2OpenCoopPop('hollow')}, // PL2 (2026-10-25, PL1-3): the Group Dungeon on the map; DUNGEON1: its own card
   {key:'autobattle', adminOnly:true /* PL2 (2026-10-25, owner 22:28 #6: "Hide whisper's game for now - only for admin") */, mapHidden:true /* 2026-10-30 (UI6, X22): off the map for everyone, Admin too (ui6SpotOffMap) */, icon:'🧩', name:'Whisper’s Game', mapNumber:5, get map(){ return mapIdAt(5); }, get after(){ return nthFightKey(this.map, 2); }, dialogue:'unlock_autobattler', tabs:['autobattle'], go:()=>{ playSubTab = 'autobattle'; switchTab('play'); }},
   // The Skill Codex two maps after the Codex, the Map Codex two after that (2026-10-13). They're Codex pages, not map spots.
@@ -21334,7 +21334,7 @@ const FEATURE_SPOTS = [
   // 2026-10-13 (user: "Move the Arena to Map 11"; "the quest board can be moved into the caves and alcoves", Map 8).
   {key:'arena', icon:'🏟️', name:'The Arena', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, pos:{x:17, y:72} /* 2026-11-03 (ECON3, ECON2-10): beside the Map Codex, clear of 11-1 / 11-2 */, dialogue:'unlock_arena', tabs:['arena','ranking','friends','guild'], go:()=>{ playSubTab = 'arena'; switchTab('play'); }},
   // Pack B (Tidemire Chests) from Map 8.
-  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
+  {key:'shop2', icon:'🏮', name:'Ember Peddler', mapNumber:7, get map(){ return mapIdAt(7); }, after:null, dialogue:'unlock_shop2', tabs:[], merchant:true, pack:'silver', go:()=> switchTab('shop')},
   // The Quest board (Map 9): from here, some conversations on the road turn into errands (mini-quests) on the Notices.
   {key:'questboard', icon:'📌', name:'Quest Board', mapNumber:8, get map(){ return mapIdAt(8); }, after:null, dialogue:'unlock_questboard', tabs:['errands'], needs:'quests' /* 2026-10-24 (package MAP, owner 13:16 #20): it opens the Notices, so it waits for them */, go:()=> openQuestsModal('errands')},
   {key:'forge', icon:'🔨', name:'The Forge', mapNumber:11, get map(){ return mapIdAt(11); }, after:null, dialogue:'unlock_forge', tabs:['forge'], go:()=>{ codexSubTab = 'forge'; switchTab('codex'); }},
@@ -64696,7 +64696,7 @@ const SHOP_PACKS_DEFAULT = [
   // series (Gold Leaves arrive at about 0.5 a day): Hedgerow Pouch 50 -> 80, Tidemire Chest 72 + 6 Gold Leaves -> 100, Highcrest Case 94 + 11 Gold
   // Leaves -> 125, Mystery Booster 80 -> 120. Cheaper per card on purpose (docs/design/econ1-2026-11-22.md section 3). Collector packs unchanged.
   {id:'bronze', packNo:1, name:'Hedgerow Pouch', icon:'🌿', cost:{gold:80, gems:0}, collectorCost:{gold:300, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0.04, pool:1 /* RW5: Pack 1 (Maps 0-6) */, foilChance:0.01, foilGuaranteed:false},
-  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:1, levelChance:0.4, unlockChance:0.10, pool:2 /* RW5: Pack 2 (Maps 7-13) */, foilChance:0.015, foilGuaranteed:false},
+  {id:'silver', packNo:2, name:'Tidemire Chest', icon:'🐚', cost:{gold:100, gems:0}, collectorCost:{gold:720, gems:60}, cards:5, newGuaranteed:true, dust:0, metal:0 /* ECON3 (ECON2B row B, 2026-12-16): was 1 */, levelChance:0.4, unlockChance:0.10, pool:2 /* RW5: Pack 2 (Maps 7-13) */, foilChance:0.015, foilGuaranteed:false},
   // Mystery Booster (2026-10-10, user: "Mystery booster with strange cards"): its own pool (tier 99) of oddities that
   // don't come out of any other pack.
   {id:'mystery', name:'Mystery Booster', icon:'❓', cost:{gold:120, gems:0}, cards:5, newGuaranteed:false, dust:0, metal:0, levelChance:0.2, unlockChance:0, pool:99, foilChance:0.02, foilGuaranteed:false},
@@ -64783,7 +64783,8 @@ function getShopPacks(){
 // pack, with 5 cards instead, and costing 12x as much. These 5 cards have 10x higher chance to have foil treatments ... This
 // pack also has 5 bonus cards"). Once you reach the map 25 past where a pack first goes on sale, an Advanced version sits
 // beside it: 5 cards at ten times the foil chance, plus 5 bonus cards at the usual odds, for 12× the price.
-const PACK_SALE_MAP = {bronze:5, silver:8, gold:13, rimefire:21, gloomroot:32};
+// 2026-12-16 (package ECON3, ECON2B row A): bronze 5 -> 3, silver 8 -> 7 (the shop opens earlier, the Cart at Map 3, the Peddler at Map 7).
+const PACK_SALE_MAP = {bronze:3, silver:7, gold:13, rimefire:21, gloomroot:32};
 const RES3_COLLECTOR_CARDS = 5; // RES3 (2026-10-26, G15): a Collector pack's cards
 function advancedPackOf(p){
   const n = p.cards||PACK_DEFAULT_CARDS, foil = Math.min(0.9, (+p.foilChance||0.02) * 10);
