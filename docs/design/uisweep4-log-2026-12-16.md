@@ -31,3 +31,5 @@ Test: `tests/uisweep4-2026-12-16.js`. Commands: `node tools/ui/overlaps.js --onl
 - Sign-in banner padding is off in a fight (`:not(.in-match)`).
 - Full sweep, 248 states (31 screens + 4 maps x 390 / 1366 x light / dark x guest / signed in): 2 findings, both the Codex tab bar (sticky) over the filter column when the page is scrolled at 1366: layering by design, now excluded from the scrolled pass. Left as is: the sticky tab bar is semi-transparent over the sidebar.
 - Disk: free space was 2.4 GB (guard needs 3); runs used BW_DISK_MIN_GB=2.
+
+- Final full sweep after merging batch-1023e (ROGUE4, TESTDEBT3, PERF2, SECREV3): 248 states, 0 findings. Smoke 4 passed / 3 cached; console1, uisweep4, ui24, ui27, ui28: 5 passed, 0 cached.
