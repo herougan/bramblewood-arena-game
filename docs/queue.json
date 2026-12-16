@@ -751,9 +751,9 @@
    "agent": "a389678ca95d02b0c",
    "brief": "/home/claude/briefs/a11y2.md",
    "log": "/home/claude/wt-a11y2/docs/design/a11y2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:41:35",
-   "updated": "2026-12-17T03:26:08",
+   "updated": "2026-12-17T03:29:58",
    "last_log_line": "- Final full scan (248 states, 4 shards, locked): 390 light 1, 390 dark 1, 1366 light 1, 1366 dark 1 finding (the deck caption under the card badge, fixed and re-run clean; \"? [Lvl 7]\" pill in dark Co",
    "review": "SHIP"
   },
