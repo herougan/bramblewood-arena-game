@@ -345,10 +345,10 @@
    "agent": "a6a3bfa6987eec05f",
    "brief": "/home/claude/briefs/livehub1.md",
    "log": "/home/claude/wt-live/docs/design/livehub1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T08:33:03",
-   "updated": "2026-12-16T08:46:08",
-   "last_log_line": "- Wrote perftel1 SQL + record, decision PERFTEL1-1, CHANGELOG.",
+   "updated": "2026-12-16T08:49:44",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
