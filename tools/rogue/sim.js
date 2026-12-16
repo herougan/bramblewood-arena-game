@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // 2026-12-16 (package ROGUE4 = ROGUE2 stage 3): whole Expedition runs played by the CPU on the real engine, to tune the run's numbers against
 // the spec's first-run targets (docs/design/rogue2-spec-2026-12-16.md; SMART E2, E3): Act 1 cleared 60-70%, a full clear 20-30%, 6-7 fights and
-// 20-24 minutes a run. Also the 16-card checks: how often your deck runs out mid-fight, and turns stuck with cards you can't pay for.
+// 20-24 minutes a run. Also the 16-card checks: how often your deck runs out mid-fight (and what that does to the result), and turns that end
+// with a card in hand you lack the Lumber for.
 // The run is bramblewood-rogue.js (the model the page runs); each fight is the page's own setup (arena_app.js expeditionFightSetup and
 // expeditionDeal, through tools/lib_bramble.js), your seat played by the road measure's reference player (CPU level 1), the foe at its node's level.
-// The first-run player: takes the strongest card offered, rests under 70% Health, walks around elites when low, buys what it can afford.
+// The first-run player: takes the strongest card offered, rests under 70% Health, walks around elites when low, goes to the Peddler with
+// Shells to spend and buys what it can afford (a relic, a boon, a card, a Trim).
 //   node tools/rogue/sim.js local [--games 40] [--variants FILE] [--only id,id] [--seed S]     plays here and prints the summary
 //   node tools/rogue/sim.js run --variants FILE [--only ids] --games N --seed S --shard i --of n [--workers w] --out part.jsonl   (gauntlet.yml)
 //   node tools/rogue/sim.js sum rows.jsonl [more.jsonl]
@@ -40,7 +42,7 @@ function playFight(run){
     if(!deckOut && !P[1].deck.length) deckOut = r;
     if(!dry && !P[1].deck.length && !P[1].hand.length) dry = r;
     engine.setAiLevel(PLAYER_AI); engine.aiTakeTurn(P, sideOf, 1, stats, null);
-    turns++; if(P[1].hand.length && !P[1].playedThisTurn && !P[1].hand.some(h=> engine.canPlay(P[1], h.defId, h.uid))) stuck++;
+    turns++; if(P[1].hand.some(h=> engine.costOfCard(h.defId) > (P[1].lumber || 0))) stuck++; // a card held for want of Lumber
     engine.setAiLevel(f.cpu); engine.aiTakeTurn(P, sideOf, 2, stats, null);
     over = engine.resolveCombat(P, sideOf, stats, null, r % 2 === 0 ? 1 : 2); if(over) break;
     const sig = E.boardSignature(P); stalled = (sig === lastSig && E.noActionsLeft(P)) ? stalled + 1 : 0; lastSig = sig; if(stalled >= 2 && r >= E.STALL_DRAW_FROM_ROUND) break;
@@ -56,6 +58,7 @@ function pick(arr, rnd){ return arr[Math.floor(rnd() * arr.length)]; }
 function chooseStop(run, rnd){
   const opts = R.reachable(run), low = run.hp / run.maxHp;
   if(low < 0.45){ const c = opts.find(o=> o.kind === 'camp'); if(c) return c; }
+  if(run.shells >= R.EX.PRICE.boon){ const c = opts.find(o=> o.kind === 'peddler'); if(c) return c; } // Shells to spend: the Peddler
   const safe = opts.filter(o=> !(low < 0.5 && o.kind === 'elite'));
   return pick(safe.length ? safe : opts, rnd);
 }
@@ -101,7 +104,8 @@ function playRun(seed, starter){
     if(p.k === 'steps'){ out.steps++; out.sec += SEC.step; const c = answerStep(run, p.steps[0]); if(!R.choose(ctx, run, c, 1) && !R.choose(ctx, run, {skip: true}, 1)) throw new Error('step stuck'); continue; }
     if(p.k === 'camp'){ out.sec += SEC.camp; const ids = mostCopied(run); if(!R.choose(ctx, run, run.hp / run.maxHp < 0.7 ? {pick: 'rest'} : {pick: 'train', cards: ids.slice(0, 2)}, 1)) R.choose(ctx, run, {pick: 'rest'}, 1); continue; }
     if(p.k === 'event'){ out.sec += SEC.event; if(!R.choose(ctx, run, answerEvent(run, p), 1)) R.choose(ctx, run, {pick: 1}, 1); continue; }
-    if(p.k === 'shop'){ out.sec += SEC.peddler; const c = answerShop(run, p); if(c.leave) R.choose(ctx, run, c, 1); else if(R.choose(ctx, run, c, 1)) out.bought++; else R.choose(ctx, run, {leave: true}, 1); continue; }
+    if(p.k === 'shop'){ if(!p.sold.length){ out.sec += SEC.peddler; out.shops = (out.shops || 0) + 1; out.shellsAtShop = (out.shellsAtShop || 0) + run.shells; }
+      const c = answerShop(run, p); if(c.leave) R.choose(ctx, run, c, 1); else if(R.choose(ctx, run, c, 1)){ out.bought++; const t = p.stock[c.buy].t; (out.buys = out.buys || {})[t] = (out.buys[t] || 0) + 1; } else R.choose(ctx, run, {leave: true}, 1); continue; }
     throw new Error('unknown pending ' + p.k);
   }
   return Object.assign(out, {over: run.over, bosses: run.bosses, act: run.act, hp: run.hp, shells: run.shells, army: R.armySize(run), relics: run.relics.length, boons: run.boons.length, min: +(out.sec / 60).toFixed(2)});
@@ -147,6 +151,9 @@ function summary(rows){
       pct(F.filter(x=> x.deckOut).length, F.length).padStart(6), pct(F.filter(x=> x.dry).length, F.length).padStart(4), pct(F.reduce((t, x)=> t + x.stuck, 0), F.reduce((t, x)=> t + x.turns, 0)).padStart(6), ' | ' + kinds + ' | ' + bossAct].join(' '));
     STARTERS.forEach(st=>{ const s = rs.filter(r=> r.starter === st); if(s.length) lines.push('   ' + st.padEnd(10) + ' act1 ' + pct(s.filter(r=> r.bosses >= 1).length, s.length) + ', clear ' + pct(s.filter(r=> r.over === 'cleared').length, s.length) +
       ', first fight ' + pct(s.filter(r=> r.fights[0] && r.fights[0].win).length, s.length) + ', mean rounds ' + (mean(s.flatMap(r=> r.fights.map(x=> x.rounds))) || 0).toFixed(1) + ', shells left ' + (mean(s.map(r=> r.shells)) || 0).toFixed(0)); });
+    const dk = F.filter(x=> x.deckOut), nd = F.filter(x=> !x.deckOut), shopRuns = rs.filter(r=> r.shops), buys = {}; rs.forEach(r=> Object.entries(r.buys || {}).forEach(([k, n])=> buys[k] = (buys[k] || 0) + n));
+    lines.push('   deck ran out: ' + pct(dk.length, F.length) + ' of fights (won ' + pct(dk.filter(x=> x.win).length, dk.length) + ' of those, ' + pct(nd.filter(x=> x.win).length, nd.length) + ' of the rest; out at round ' + (med(dk.map(x=> x.deckOut)) || '-') + '); short of Lumber ' + pct(F.reduce((t, x)=> t + x.stuck, 0), F.reduce((t, x)=> t + x.turns, 0)) + ' of turns');
+    lines.push('   Peddler: ' + (mean(rs.map(r=> r.shops || 0)) || 0).toFixed(2) + ' visits a run, ' + (shopRuns.length ? (mean(shopRuns.map(r=> r.shellsAtShop / r.shops)) || 0).toFixed(0) : '-') + ' Shells on arrival, buys a run ' + Object.entries(buys).map(([k, n])=> k + ' ' + (n / rs.length).toFixed(2)).join(', ') + '; Shells at the end ' + (mean(rs.map(r=> r.shells)) || 0).toFixed(0) + ' (clears ' + (clears.length ? mean(clears.map(r=> r.shells)).toFixed(0) : '-') + ')');
     const fallen = rs.filter(r=> r.over === 'fell'), where = {}; fallen.forEach(r=>{ const f = r.fights[r.fights.length - 1]; const k = 'A' + f.act + ' ' + f.kind; where[k] = (where[k] || 0) + 1; });
     lines.push('   runs end at: ' + Object.entries(where).sort((x, y)=> y[1] - x[1]).map(([k, n])=> k + ' ' + pct(n, rs.length)).join(', '));
   });
