@@ -44,8 +44,8 @@ let POOL = null;
 function pool(){
   if(POOL) return POOL; lib();
   const base = G.referenceBaseDefs();
-  const bands = G.RARITY_TIER_BANDS || [];
-  const canLead = d=> !!d && !d.token && !d.test && !d.hero && ((d.effects && (d.effects.leader || d.effects.dictator)) || bands.indexOf(d.rarity || 'common') >= bands.indexOf('heroic'));
+  const bands = G.RARITY_TIER_BANDS || JSON.parse(/const RARITY_TIER_BANDS = Object\.assign\((\[[^\]]*\])/.exec(L.src)[1].replace(/'/g, '"')); // arena_app.js canLeadDef's bands (lib_bramble does not export them)
+  const canLead = d=> !!d && !d.token && !d.test && !d.hero && !['equipment', 'materia', 'spell'].includes(d.cardType) && ((d.effects && (d.effects.leader || d.effects.dictator)) || bands.indexOf(d.rarity || 'common') >= bands.indexOf('heroic'));
   const ids = Object.keys(base).sort();
   const deckable = ids.filter(id=>{ const d = base[id]; return d && !d.token && !d.test && !d.hero && !d.pool && d.cardType !== 'materia' && !(d.effects && d.effects.dictator) && !d.raidBoss && !d.boss; });
   const leaders = ids.filter(id=> canLead(base[id]) && base[id].cardType !== 'materia');
@@ -117,6 +117,10 @@ function checkState(Pl, ctx, call, evs){
     });
   });
   if(evs) for(const e of evs){ if(e && typeof e.dmg === 'number' && Number.isFinite(e.dmg) && e.dmg !== Math.round(e.dmg)){ add('frac', `event ${e.type} dmg ${e.dmg} (${e.attDefId || e.defId || ''})`); break; } }
+  // slot boards: one unit a slot (a Huge unit's tail counts; a Parasite rides its host's slot; reserve rows have their own)
+  if(ctx && ctx.slotBoard) [1, 2].forEach(pid=>{ const at = new Map();
+    ['left', 'center', 'right'].forEach(k=> (Pl[pid].row[k] || []).forEach(c=>{ if(!c || c.gap || c.parasiteOf != null || c.cageOf || !Number.isInteger(c.slot)) return;
+      [c.slot].concat(c.hugeDir ? [c.slot + c.hugeDir] : []).forEach(sl=>{ if(at.has(sl)) add('slot-clash', `P${pid} slot ${sl}: ${at.get(sl)} and ${c.defId}#${c.uid}`); else at.set(sl, c.defId + '#' + c.uid); }); })); });
   // dead acting: in this call's events, a unit named as the attacker after its own death (and not back on a board)
   if(evs && evs.length){ const dead = new Map(), onBoard = new Set([...boardUnits(Pl[1]), ...boardUnits(Pl[2])].map(c=> c.uid));
     for(let i = 0; i < evs.length; i++){ const e = evs[i]; if(!e) continue;
@@ -155,7 +159,7 @@ function playCase(c, o){
   o = o || {}; lib();
   const {ctx, rules} = setupOf(c);
   let draws = 0; const r0 = E.mulberry32(c.seed), rnd = ()=>{ draws++; return r0(); };
-  const mode = c.mode || ctx.mode;
+  const mode = c.mode || ctx.mode; ctx.slotBoard = mode === 'open' || mode === 'gladiator';
   const engine = E.makeSimEngine(ctx.defs, rnd, {recordEvents: true, battleMode: mode, rules, aiAim: true, aiLevel: c.aiB});
   const sideOf = id=> id === 1 ? 'A' : 'B', stats = {};
   const Pl = {1: engine.newPlayer(1, ctx.mine, ctx.myCastle), 2: engine.newPlayer(2, ctx.enemyDeck, ctx.sc.character)};

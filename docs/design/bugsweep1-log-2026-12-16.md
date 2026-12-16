@@ -24,3 +24,6 @@ Read this first if resumed after a restart.
 - pairs run 49686520230 (143,376 boards): 41 failing, all accepted mechanics (Nova's On Perish blast; a Counterattack's answer). No engine fault.
 - run bs1-b (40,000 games, after BUG-1/2): 285 failing, all Nova (fuzzer refined) + one uncaught Boomerang coming home after its thrower died (written rule). No status-stuck, no dead-on-board, no nondet, no log gap.
 - fuzzer now: 3 boards (open / gravity / gladiator), no-def, held-by-dead (Lasso, Parasite), frac (whole numbers, FX2).
+- BUG-3 found (fuzzer in gladiator, after my own leader-band slip was fixed) + fixed: canLeadDef let Dragonscale Mail / Terraumbra (equipment) and Dragon Scale (materia) lead on rarity; the picker (getDraftableIds keeps equipment) offered them and the engine fielded the Mail as a 0/11 unit. arena_app.js canLeadDef refuses equipment / materia / spell. Test BUG-3 (evaluates the real canLeadDef). No map node or ghost names one.
+- fuzzer: slot-clash check (one unit a slot, Huge tails count); leader bands read from arena_app.js (lib_bramble does not export RARITY_TIER_BANDS: every card had been a leader candidate).
+- road before: run 49687951248 (batch-1023e, 400 games, tag bs1-before).

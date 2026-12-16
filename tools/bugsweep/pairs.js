@@ -54,7 +54,7 @@ function playPair(X, Y, mode, o){
   const viol = [], trace = o.trace ? [] : null; let n = 0;
   const call = (name, fn)=>{ if(viol.length) return; const evs = []; let ret;
     try{ ret = fn(evs); }catch(err){ viol.push({check: 'throw', call: name, detail: String(err && err.message).slice(0, 160), stack: String(err && err.stack || '').split('\n').slice(1, 3).map(s=> s.trim()).join(' | ').slice(0, 240)}); return; }
-    F.checkState(Pl, {defs}, name, evs).forEach(v=> viol.push(Object.assign({call: name}, v)));
+    F.checkState(Pl, {defs, slotBoard: true}, name, evs).forEach(v=> viol.push(Object.assign({call: name}, v)));
     if(trace) trace.push({call: name, evs}); n++; return {ret, evs}; };
   const sides = ['left', 'right'];
   call('place', evs=>{ ['A', 'B'].forEach((S, si)=> plan[S].forEach(([id, st], i)=>{ const pid = si + 1;

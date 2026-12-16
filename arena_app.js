@@ -18134,6 +18134,7 @@ function saveMyLeader(){ if(deckDraftActive()) return markDeckDirty(); try{ if(m
 // tier), or any card with the Leader passive. A saved leader that no longer qualifies stays in the deck but sits out.
 function canLeadDef(d){
   if(!d || d.token || d.test || d.hero) return false;
+  if(['equipment', 'materia', 'spell'].includes(d.cardType)) return false; // BUGSWEEP1 (2026-12-16, BUG-3): a leader is a creature; Dragonscale Mail and Terraumbra (equipment) and Dragon Scale (materia) passed on rarity, and the engine fielded the Mail as a 0/11 unit
   if(d.effects && (d.effects.leader || d.effects.dictator)) return true;
   return RARITY_TIER_BANDS.indexOf(d.rarity || 'common') >= RARITY_TIER_BANDS.indexOf('heroic');
 }

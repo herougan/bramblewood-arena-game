@@ -36,6 +36,16 @@ function put(e, P, pid, id, side){ e.debugSpawnCard(P, so, pid, id, side || 'lef
   const miss = [...types].filter(t=> !handled.has(t) && !QUIET.has(t)).sort();
   ok(types.size > 150 && !miss.length, `BUG-2: every engine event type (${types.size}) has a battle-log branch; missing: ${miss.join(', ')}`); }
 
+// ---- BUG-3: canLeadDef (arena_app.js, the deck builder's leader picker and matchLeaderId) let equipment and materia lead on rarity alone;
+// the engine then fielded Dragonscale Mail as a 0/11 unit
+{ const L = require('../tools/lib_bramble.js'), base = L.G.referenceBaseDefs();
+  const bands = JSON.parse(/const RARITY_TIER_BANDS = Object\.assign\((\[[^\]]*\])/.exec(L.src)[1].replace(/'/g, '"'));
+  const canLead = new Function('RARITY_TIER_BANDS', L.grab('canLeadDef') + '\nreturn canLeadDef;')(bands);
+  const nonCreatures = Object.values(base).filter(d=> d && !d.pool && ['equipment', 'materia', 'spell'].includes(d.cardType) && canLead(d)).map(d=> d.id);
+  ok(base['dragonscale-mail'] && !nonCreatures.length, `BUG-3: no equipment, materia or spell can lead (could: ${nonCreatures.join(', ')})`);
+  const units = Object.values(base).filter(d=> d && !d.pool && !d.token && !d.test && !d.hero && (!d.cardType || d.cardType === 'unit') && bands.indexOf(d.rarity || 'common') >= bands.indexOf('heroic'));
+  ok(units.length > 10 && units.every(d=> canLead(d)), `BUG-3: every Heroic+ creature still leads (${units.length})`); }
+
 // ---- a fixed fuzz slice: every invariant holds (tools/bugsweep/fuzz.js; the GitHub sweep plays thousands)
 { const F = require('../tools/bugsweep/fuzz.js');
   for(let g = 0; g < 12; g++){ const c = F.makeCase('bs1-test', g); let r; try{ r = F.playCase(c, {maxViol: 1}); }catch(err){ r = {viol: [{check: 'setup', detail: err.message}]}; }
