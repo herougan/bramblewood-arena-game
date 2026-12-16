@@ -1807,6 +1807,11 @@
   .p2-pip.p2-off{opacity:.42;}
   .p2-pip.p2-on{background:rgba(240,190,70,.30); box-shadow:0 0 0 1.5px rgba(250,205,90,.95), 0 0 8px rgba(240,190,70,.65);}
   .p2-pip[data-p2n]::after{content:attr(data-p2n); position:absolute; right:-.35em; top:-.55em; min-width:1.1em; padding:0 .2em; border-radius:999px; background:var(--accent-strong); color:var(--accent-ink); font:700 .62em/1.35 inherit; text-align:center; pointer-events:none;}
+  /* COUNTPIP1 (2026-12-16, owner 22:52): the one glow for every condition / count pip is .p2-on (the Tide pip's ring in gold; Nocturnal's in night blue); a counting pip stays readable while it is off, and a lit chip inside it gives up its own ring */
+  .p2-pip.p2-off.p2-cnt{opacity:.8;}
+  .p2-pip.p2-on > .ab-sk.zeit-live[data-sk]{background:none; box-shadow:none;}
+  .p2-n{font:700 .8em/1 inherit; margin-left:.12em; font-variant-numeric:tabular-nums; color:inherit;}
+  .p2-pip.p2-on[data-p2="nocturnal"]{background:rgba(90,110,220,.32); box-shadow:0 0 0 1.5px rgba(140,160,255,.9), 0 0 8px rgba(120,140,255,.6);}
   /* PIPS3 (2026-12-11, owner 13:15): a spent pip turns grey, holds, fades out; a pip the fight cannot use fades out after the card lands and back in when it matters. The pip only (opacity + grayscale), one CSS animation, cascade by animation-delay (--p3-dl); reduced motion never gets the class (the pip is just gone) */
   .p2-pip.p3-spent, .p2-pip.p3-away, .p2-pip.p3-back{animation-duration:var(--p3-d,1250ms); animation-delay:var(--p3-dl,0ms); animation-fill-mode:both; animation-timing-function:ease-in-out; pointer-events:none;}
   .p2-pip.p3-spent{animation-name:p3-spent;} .p2-pip.p3-away{animation-name:p3-away;} .p2-pip.p3-back{animation-name:p3-back;}
