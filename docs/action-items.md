@@ -52,6 +52,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] DECIDE1 → BUGSWEEP1-1: picked heals (bramble mend, Nurse, Herb Refinery) skip the healer side's own Undead in bramblewood-engine.js (an enemy's Undead still take the harm); rule text x12, a test, road check.
 
 ## ⚖️ Balance (Maps 0-20 first; ROAD56-1)
+- [ ] RAIDRETUNE1 (BALROAD12 scope check 12-17): lifting 95 Maps 21-40 cards made the Goliath raid (opens after Map 21) easier at the Map 21 gate: left 78 -> 92%, right 47 -> 63%, tail 68 -> 88%, core 85 -> 88% (targets 60% warm-ups / 40% core), because its CPU ally decks hold lifted cards (Owl Fletcher, Timber Wolf Pack). Retune after BALROAD12 merges; the 8 rotating raid bosses also hold lifted cards (no road target yet). PRO on Maps 21, 24 and 38-40: the reference wins about 7 points less on average.
 - [ ] VARIETY-MAP3 (BALROAD10 review 12-17; owner 12-17 00:18 "a good variation of creatures"): the Oystercatcher is now in 9 of the 11 fights across Map 3 (Pebble Beach) and Smugglers' Grotto; the Grotto's Hermit Crab fell from 4 fights to 1. Rebalance creature variety there in the next Maps 0-20 pass without moving the road.
 - [x] FLY1 (balance): mass cheap Flying is not under-priced; Flying stays x1.38, nothing changed (FLY1-1 a; docs/design/fly1-log-2026-12-16.md).
 - [ ] LEADSKILL1 (balance, with BALROAD4's Maps 21-40 pass): price leader skills on leaders; the Sky-Sovereign's Esprit + Kinship read 17 points over their price (canon: 2.27 at Esprit 1).
