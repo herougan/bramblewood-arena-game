@@ -5364,7 +5364,7 @@
      "mr"
     ],
     "fights": {
-     "mt": 3
+     "mt": 1
     }
    },
    "source": "map",
@@ -31355,7 +31355,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 16,
+     "mfs": 20,
      "mif": 3,
      "m22": 17
     }
@@ -39913,7 +39913,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 22,
+   "firstMap": 43,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -39931,7 +39931,6 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 11,
      "mif": 20
     }
    },
@@ -40051,7 +40050,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 7,
+     "mfs": 10,
      "mif": 3,
      "m6": 7,
      "muc": 6
@@ -40274,7 +40273,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 11,
+     "mfs": 15,
      "mif": 3,
      "mfj": 12,
      "m6": 23,
@@ -42280,7 +42279,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 14
+     "mt": 16
     }
    },
    "source": "pack",
@@ -47865,7 +47864,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 4,
+   "firstMap": 5,
    "body": {
     "cost": 1,
     "wait": 1,
