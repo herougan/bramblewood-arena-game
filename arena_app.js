@@ -3985,7 +3985,7 @@ const skillValOn = v=> v != null && v !== false && v !== 0 && v !== '';
 // 2026-12-12 (package CODEXDISC1, owner 01:24: "an undiscovered skill shows as (?) in the Codex cards and anywhere else"): a plain skill nobody has met (skillBookSeen) is hidden too, one rule for every card face, tooltip and list that goes through maskHiddenSkills. Admin shows all.
 let skillMetMemo = null;
 function skillMetNow(){ try{ const q = seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length, now = Date.now();
-  if(skillMetMemo && skillMetMemo.q === q && now - skillMetMemo.at < 400) return skillMetMemo.set; const set = skillBookSeen(); skillMetMemo = {q, at: now, set}; return set; }catch(e){ return null; } }
+  if(skillMetMemo && skillMetMemo.q === q && (skillMetMemo.sync || now - skillMetMemo.at < 400)) return skillMetMemo.set; const set = skillBookSeen(), memo = skillMetMemo = {q, at: now, set, sync: true}; queueMicrotask(()=>{ memo.sync = false; }); return set; }catch(e){ return null; } } // 2026-12-16 (package PERFLAB1, B2): within one synchronous render the answer is reused however long the render runs (it expired after 400 ms mid-render: the map screen asked 4+ times, ~100 ms each)
 function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return []; const met = skillMetNow(); if(!met) return [];
   return Object.keys(e).filter(k=>{ if(!skillValOn(e[k]) || met.has(k) || UI18_NOT_SKILL.has(k)) return false; return plainSkillDefKeys().has(k); }); }
 let plainDefMemo = null; // the keys of plain (no getter) labelled skills
