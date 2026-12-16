@@ -2544,7 +2544,7 @@ function skillNameOnlyNow(key){ const r = SKILL_REVEAL_MAP[key]; if(!r || r.name
 const skillValOn = v=> v != null && v !== false && v !== 0 && v !== '';
 let skillMetMemo = null;
 function skillMetNow(){ try{ const q = seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length, now = Date.now();
-  if(skillMetMemo && skillMetMemo.q === q && now - skillMetMemo.at < 400) return skillMetMemo.set; const set = skillBookSeen(); skillMetMemo = {q, at: now, set}; return set; }catch(e){ return null; } }
+  if(skillMetMemo && skillMetMemo.q === q && (skillMetMemo.sync || now - skillMetMemo.at < 400)) return skillMetMemo.set; const set = skillBookSeen(), memo = skillMetMemo = {q, at: now, set, sync: true}; queueMicrotask(()=>{ memo.sync = false; }); return set; }catch(e){ return null; } }
 function undiscoveredSkillsOf(d){ const e = d && d.effects; if(!e || (typeof adminModeEnabled !== 'undefined' && adminModeEnabled)) return []; const met = skillMetNow(); if(!met) return [];
   return Object.keys(e).filter(k=>{ if(!skillValOn(e[k]) || met.has(k) || UI18_NOT_SKILL.has(k)) return false; return plainSkillDefKeys().has(k); }); }
 let plainDefMemo = null;
@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0dc9c0e2cf1b', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '3143431e79d0', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -23737,6 +23737,7 @@ async function prefetchFightTicket(mode, nodeKey){
     const key = mode + '|' + (nodeKey||'');
     const t = fightTickets[key]; if(t && (t.pending || Date.now() - t.at < 30*60*1000)) return;
     fightTickets[key] = {pending:true, at:Date.now()};
+    await new Promise(r=> armOnFrames(r));
     const { data, error } = await sbClient.rpc('start_fight', {p_mode: mode, p_node: nodeKey || null, p_deck: publicDeck(myDeckCounts) || {}, p_cards_hash: currentCardDataHash()});
     const row = Array.isArray(data) ? data[0] : data;
     if(error || !row || row.seed == null){ delete fightTickets[key]; return; }
@@ -35185,6 +35186,7 @@ function showCoachTip(tip, anchorEl){
     }
     b.classList.remove('anchor-lost');
     if(tip.action && tip.done && matchState && tip.done(matchState)){ markCoachSeen(tip.id); hideCoachTip(); setTimeout(maybeShowCoachTip, 500); return; }
+    b.classList.remove('uxe-dock');
     const r = anchorEl.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight, W = window.innerWidth, H = window.innerHeight;
     let x = Math.max(8, Math.min(W - bw - 8, r.left + r.width/2 - bw/2));
     let y = r.top - bh - 14, below = false;
@@ -35200,11 +35202,10 @@ function showCoachTip(tip, anchorEl){
     }
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
-    b.classList.remove('uxe-dock');
     if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
-      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect();
+      const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect(), gd = document.getElementById('dropDiscard'), grr = gd && gd.getBoundingClientRect();
       if(br && hr && hr.height > 0 && ((y < br.bottom && y + bh > br.top) || y + bh > hr.top + 2  )){
-        b.style.setProperty('--dock-w', Math.max(200, (pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8) - 8)+'px'); b.classList.add('uxe-dock');
+        b.style.setProperty('--dock-w', Math.max(200, Math.min(pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8, grr && grr.width > 0 && grr.left > W/3 ? grr.left - 6 : W - 8) - 8)+'px');   b.classList.add('uxe-dock');
         const dh = b.offsetHeight, dy = hr.top - dh - 6;
         if(dy >= br.bottom - 4 && !(r.bottom > dy && r.top < dy + dh)){ x = 8; y = dy; below = false; b.style.setProperty('--arrow-x', '-99px'); }
         else b.classList.remove('uxe-dock'); } }
