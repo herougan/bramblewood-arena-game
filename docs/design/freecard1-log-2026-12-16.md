@@ -53,3 +53,4 @@ budget stats by 9-31 points in 5 deck / leader setups)? MEASURE ONLY: no card nu
   (adds Lumber 2-3: phoenix-mushrooms, pyroclast-wyrm, swamp-alligator*, fungal-colossus). Free-card cut -3.5: 139 over (Map 0 cards ~150%).
 - 08:35 FREECARD1-1 DONE (a: first-Lumber term +3.5 Base, after the owner's card pass; body 97 words), backlog FREECARD1 [x] + FREECARD2,
   CHANGELOG. decisions.md is generated (hub build / merge), not edited here. No game input changed: no road re-measure needed for this package.
+- 08:40 tests: smoke 2 passed, 5 cached; decisions-2026-10-18 1 passed. Pushed freecard1 1fcbd846c. Reported. DONE.
