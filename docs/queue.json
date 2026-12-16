@@ -473,8 +473,8 @@
    "log": "/home/claude/wt-perflab/docs/design/perflab1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T10:46:29",
-   "updated": "2026-12-16T15:17:18",
-   "last_log_line": "- Pack timings now in-page (default fx, phone, p75): first feedback 1270 ms (target 200), first card up 2811, all cards 7596 (target 1000).",
+   "updated": "2026-12-16T15:22:08",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
@@ -541,10 +541,10 @@
    "agent": "ab3d2a2113874f1c0",
    "brief": "/home/claude/briefs/savefast1.md",
    "log": "/home/claude/wt-save/docs/design/savefast1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T13:46:20",
-   "updated": "2026-12-16T13:46:20",
-   "last_log_line": "",
+   "updated": "2026-12-16T15:22:08",
+   "last_log_line": "- App byte budget: +6.0 kB, dated note in tools/audit/budget.json; audit1-2026-12-06 passes.",
    "review": ""
   },
   {
