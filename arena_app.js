@@ -35963,11 +35963,22 @@ function expeditionFightSetup(run){
   const foe = run && run.pending && run.pending.k === 'fight' ? expeditionFoeNode(run) : null; if(!foe) return null;
   const {mapId, node} = foe;
   matchDefsOverlay = {};
-  const enemyDeck = levelledEnemyDeck(node, node.deck || {}); matchLeaderGrantMap = prepareLeaderGrants(node);
+  let enemyDeck = levelledEnemyDeck(node, node.deck || {}); matchLeaderGrantMap = prepareLeaderGrants(node);
   const setup = {2: {hq: {}}}; applySkirmishSetup(setup, node); // the foe's Shield layers, its leaders and an elite's opening hand, as on the road
   const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); invalidateCardDefs();
+  // The run's foe strength (BramblewoodRogue.EX.FOE by stop kind, tuned by tools/rogue/sim.js): the share of its road strength a foe brings, on its
+  // units' Attack and Health ('<id>~fo<k>' copies, its leaders too) and on its bramble's Health and Shield. The cards show what they fight with.
+  const sc = skirmishCastle(node), k = Number((BramblewoodRogue.EX.FOE || {})[run.pending.kind]) || 1, part = v=> Math.max(1, Math.round(v * k));
+  if(k !== 1){ const defs = getCardDefs(), tag = '~fo' + Math.round(k * 100), weak = id=>{ const d = defs[id]; if(!d || (d.attack == null && d.health == null)) return id;
+      const o = matchDefsOverlay[id + tag] = Object.assign({}, d, {id: id + tag, derivedFrom: d.derivedFrom || id, locked: false});
+      if(d.attack != null) o.attack = Math.round(d.attack * k); if(d.health != null) o.health = part(d.health); return id + tag; };
+    enemyDeck = Object.keys(enemyDeck).reduce((o, id)=>{ const w = weak(id); o[w] = (o[w] || 0) + enemyDeck[id]; return o; }, {});
+    if(setup[2].reserveLeaders) setup[2].reserveLeaders = setup[2].reserveLeaders.map(weak);
+    sc.character = Object.assign({}, sc.character, {health: part(sc.character.health)}); sc.hp = sc.character.health;
+    const hq = setup[2].hq; if(hq.shieldLayers) hq.shieldLayers = hq.shieldLayers.map(part); hq.shield = hq.maxShield = (hq.shieldLayers || []).reduce((a, b)=> a + b, 0); sc.shield = hq.shield; sc.total = sc.hp + sc.shield;
+    invalidateCardDefs(); }
   return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: fightRules(mapId, node), cpu: cpuAiLevelForNode(mapId, node),
-    mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc: skirmishCastle(node),
+    mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc,
     myCastle: Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: run.maxHp, effects: {}}), seed: run.pending.seed >>> 0};
 }
 // The two sides dealt: your bramble at the run's Health, the foe's as the road sets it, three cards each, then the run's relics (applyPerkRanks).

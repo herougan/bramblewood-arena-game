@@ -9,7 +9,8 @@ function Bud(){ return root && root.BramblewoodBudget || (typeof require === 'fu
 const KEY = 'bramblewood_expedition_v1';
 const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:40, REST:0.3, PICKS:3, SKIP_SHELLS:10, TRAIN:2, MOSS:3, PURSE:5,
   SHELLS:{fight:[10,20], rival:[10,20], elite:[25,35], boss:[40,60]}, PRICE:{card:[40,55,70,90], boon:70, relic:120, trim:50},
-  SCORE:{act:1000, stop:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30};
+  SCORE:{act:1000, stop:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
+  FOE:{fight:1, elite:1, boss:1, rival:1}}; // FOE (ROGUE4): the share of its road strength a stop's foe brings: its units' stats and its bramble (arena_app.js expeditionFightSetup)
 
 // ROGUE2-1 (Claude's pick): lanes; these rows walk a median of 7 battles (3-9) where the spec's table walked 8.
 const ROW_STOPS = [['fight','fight','event'], ['elite','event','fight'], ['camp','peddler','event']];

@@ -1,0 +1,8 @@
+[
+  {"id": "base", "ex": {}},
+  {"id": "f85e70b60", "ex": {"FOE": {"fight": 0.85, "elite": 0.7, "boss": 0.6, "rival": 0.7}}},
+  {"id": "f70e60b50", "ex": {"FOE": {"fight": 0.7, "elite": 0.6, "boss": 0.5, "rival": 0.6}}},
+  {"id": "f60e50b40", "ex": {"FOE": {"fight": 0.6, "elite": 0.5, "boss": 0.4, "rival": 0.5}}},
+  {"id": "f50e40b30", "ex": {"FOE": {"fight": 0.5, "elite": 0.4, "boss": 0.3, "rival": 0.4}}},
+  {"id": "hp60", "ex": {"HP": 60, "FOE": {"fight": 0.7, "elite": 0.6, "boss": 0.5, "rival": 0.6}}}
+]
