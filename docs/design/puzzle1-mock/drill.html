@@ -1,0 +1,60 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>PUZZLE1 mock: Drill (a set deck, a set foe, a set field)</title><link rel=stylesheet href=puzzle.css>
+<style>
+.bgart{filter:saturate(.85) brightness(.5)}
+/* the orders: a pinned note in the Legion's clipped voice (the one memorable thing here) */
+.orders{position:relative;align-self:center;width:100%;padding:14px 16px 12px;background:#f3e3b5;color:#3b2a14;border-radius:4px;box-shadow:var(--elev-2);transform:rotate(-1deg)}
+.orders .pin{position:absolute;top:-10px;left:50%;margin-left:-8px;font-size:18px}
+.orders p b{font:800 var(--fs-m) var(--font-display)}
+.orders p{font-size:var(--fs-m);line-height:1.45}
+.goals{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:4px}
+.goals li{display:flex;align-items:center;gap:8px;font:700 var(--fs-m)/1.3 var(--font-ui)}
+.goals li span{font-size:16px;filter:grayscale(1);opacity:.55}
+.sec{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3)}
+.sec .lbl{font:800 var(--fs-s) var(--font-display);color:var(--gold)}
+.field{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.field .chip{background:rgba(26,17,9,.55)}
+.deck{display:flex;gap:6px;justify-content:space-between}
+.foe{display:flex;align-items:center;gap:var(--sp-3)}
+.foe .face{width:48px;height:48px;border-radius:var(--r-m);border:2px solid #b5432f;background:#2a1a0c center/cover no-repeat;image-rendering:pixelated;flex:none}
+.foe b{font:800 var(--fs-m) var(--font-display);color:#fff3d6;display:block}
+.foe span{font-size:var(--fs-s);color:rgba(246,231,198,.82)}
+.foot{display:flex;flex-direction:column;gap:var(--sp-2)}
+.foot .row{justify-content:space-between}
+</style>
+<div class=stage>
+  <div class="bgart px" style="background-image:url(../../../art/battlefields/mw.png)"></div>
+  <div class=dock><button class="rbtn back" aria-label="Leave the drill">✕</button><span class=sp></span><span class=pill>🐊 Gatorback Swamp</span></div>
+  <div class=wrap><div class=col>
+    <div class=ptitle><h1 class=sign><i>🎖️</i> Drill: Gator Slide</h1></div>
+    <div class=orders>
+      <span class=pin aria-hidden=true>📌</span>
+      <p><b>Orders.</b> Cross the channels with this deck. Something waits in Ambush. Win by round 8.</p>
+      <ul class=goals><li><span>⭐</span>Win</li><li><span>⭐</span>Win by round 8</li><li><span>⭐</span>The Mudpuppy lives</li></ul>
+    </div>
+    <div class=glass>
+      <div class=sec>
+        <h2 class=lbl>The field</h2>
+        <div class=field><span class=chip><img src="../../../art/fields/gatorchannels.png" alt="">Gator Channels: 2 slots a side are Deep Water</span><span class=chip>🐍 Ambush is new here</span></div>
+      </div>
+      <div class=sec style="padding-top:0">
+        <h2 class=lbl>Your deck, set for you</h2>
+        <div class=deck>
+          <div class=cmini aria-label="Mudpuppy"><span class=cost>0</span><div class=art style="background-image:url(../../../assets/cards/mudpuppy.png)"></div><div class=st><span>⚔2</span><span>❤10</span></div></div>
+          <div class=cmini aria-label="Marsh-mallow Hare"><span class=cost>0</span><div class=art style="background-image:url(../../../assets/cards/marsh-mallow-hare.png)"></div><div class=st><span>⚔3</span><span>❤7</span></div></div>
+          <div class=cmini aria-label="Nutria Reedcutter"><span class=cost>0</span><div class=art style="background-image:url(../../../assets/cards/nutria-reedcutter.png)"></div><div class=st><span>⚔3</span><span>❤8</span></div></div>
+          <div class=cmini aria-label="Fire Ant Raft"><span class=cost>1</span><div class=art style="background-image:url(../../../assets/cards/fire-ant-raft.png)"></div><div class=st><span>⚔2</span><span>❤8</span></div></div>
+          <div class=cmini aria-label="Swamp Alligator"><span class=cost>2</span><div class=art style="background-image:url(../../../assets/cards/swamp-alligator.png)"></div><div class=st><span>⚔3</span><span>❤9</span></div></div>
+        </div>
+      </div>
+      <div class=sec style="padding-top:0">
+        <div class=foe><div class=face style="background-image:url(../../../assets/cards/cottonmouth-matriarch.webp)"></div><div><b>The foe: Cottonmouth Bog</b><span>The Cottonmouth Matriarch leads. You can see their deck.</span></div></div>
+      </div>
+    </div>
+    <div class=grow></div>
+    <div class=foot>
+      <div class=row><div class=reward style="flex:1"><div class="fdown r-rare"></div><div><b>Win the drill</b><span>A Rare card</span></div></div><button class="btn quiet sm">Their deck</button></div>
+      <button class="btn primary lg wide" style="width:100%">Start drill</button>
+    </div>
+  </div></div>
+</div>

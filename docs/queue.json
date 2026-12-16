@@ -765,11 +765,11 @@
    "agent": "a0ba49a6f4624f0f6",
    "brief": "/home/claude/briefs/puzzle1.md",
    "log": "/home/claude/wt-puzzle1/docs/design/puzzle1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:41:41",
-   "updated": "2026-12-16T22:41:41",
-   "last_log_line": "- 23:xx started; read brief, ui.md, ui-craft skill.",
-   "review": ""
+   "updated": "2026-12-16T23:20:29",
+   "last_log_line": "- Done: doc, mockups, decisions, CHANGELOG, backlog line. Waiting on the owner: PUZZLE1-1..4.",
+   "review": "SHIP"
   },
   {
    "id": "PAGEDES1",
@@ -793,10 +793,10 @@
    "agent": "",
    "brief": "/home/claude/briefs/countpip1.md",
    "log": "/home/claude/wt-countpip/docs/design/countpip1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:53:23",
-   "updated": "2026-12-16T22:53:23",
-   "last_log_line": "",
+   "updated": "2026-12-16T23:17:03",
+   "last_log_line": "- tests/pips2 expectation for Carnage updated (counts down now). pips3 / pips4 fail the same way on the base commit ce709c523 (checked on a clean build): not this package.",
    "review": ""
   },
   {
