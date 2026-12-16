@@ -6,3 +6,4 @@
 - incident: a git stash push/pop for a red-on-base run popped another worktree's stash@{0} (my files were committed, so push saved nothing); reset --hard to c83c8258b, stash list left intact. Base runs now use git show / git checkout HEAD.
 - step 3 done: tests/rankdeck1-2026-12-16.js 60/60 (red on base), in run-all.sh
 - step 4 done: CHANGELOG entry
+- step 5a: rankdeck1|secrev2|pvp1|pvp2|async-raid|i18n|game-texts: 8 passed, 1 failed (pvp1: chipmunk-skirmisher not in-play, same 35/36 on base)
