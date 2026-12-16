@@ -1,3 +1,7 @@
+## 2026-12-16 Package ENERGYSYNC1 - max Energy follows your account
+- **Player-visible:** the Energy steps bought in the Nest, Forge and Tavern now sync between devices. Before, they stayed on the device that bought them, so a phone showed max Energy 20 while the PC showed 35 (the owner, 19:01); the Dust and materials paid did sync. Two devices keep the higher step count.
+- `arena_app.js`: the three `STAMINA_PLACES` keys join `PROGRESS_KEYS` with a keep-the-larger merge. Live check (read-only): 0 of 5 account saves held them. Test: `tests/energysync1-2026-12-16.js`. Also `tests/ui12-save-guard-2026-10-31.js` declares SECREV3's `cloudShardsHoldUntil` in its sandbox (the test threw on batch-1023e since SECREV3; the app itself declares it).
+
 ## 2026-12-16 Release check - two tests follow today's merges
 - **Nothing player-visible.** `tools/audit/budget.json` app +3.6 kB (PERF2's pack cover helpers stay in the app script, TESTDEBT3's pip fixes); `tests/reward-screens-2026-10-19.js` check 6 lets ROGUE4's one-line Expedition settle sit between the result and the XP baseline (a run pays no XP, ECON2B-1); `tests/savefast1-2026-12-16.js` reads the applied SQL (SAVEFAST1-1) and finds its CHANGELOG entry anywhere.
 
