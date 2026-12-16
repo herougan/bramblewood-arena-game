@@ -11,3 +11,4 @@
 - review (coordinator): 1 sender-side copy-cap check before each send (queue, poll re-send, invite send, accept); 2 enterLiveMatch returns on status != active; 3 nits (one-line comment, ghosts header line, toast 'breaks the rules', CHANGELOG shorter)
 - review fixes 1-3 coded (liveCopyProblemText/liveCopyOkOrWarn/liveQueueDeckOk in the block; poll cancels on a failing deck; invite dialog + accept; enterLiveMatch status; nits; toast reworded, old pack rows removed)
 - review: test 72/72 (new cases red on 835db116e), rebuilt
+- review runs: rankdeck1|secrev2|pvp2|i18n|game-texts 7/7 passed; smoke 3 passed 4 cached. DONE (review).
