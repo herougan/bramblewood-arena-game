@@ -714,6 +714,62 @@
    "updated": "2026-12-16T21:08:29",
    "last_log_line": "- tests (20:40-20:45, under the lock): mobfix1 85/85; `run.js --only rogue4|rogue5|pips2|eng28` 4 passed (run fresh); smoke 2 passed, 5 cached (passed before on identical inputs). e2e mobfix1 part B 1",
    "review": "SHIP"
+  },
+  {
+   "id": "TESTFIX1216E",
+   "kind": "tests",
+   "branch": "testfix1216e",
+   "worktree": "/home/claude/wt-tf5",
+   "agent": "a99ce421aa871b2ec",
+   "brief": "/home/claude/briefs/testfix1216e.md",
+   "log": "/home/claude/wt-tf5/docs/design/testfix1216e-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T22:41:35",
+   "updated": "2026-12-16T22:41:35",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "BALROAD10",
+   "kind": "balance",
+   "branch": "balroad10",
+   "worktree": "/home/claude/wt-bal10",
+   "agent": "a0f790f1d14e6f0b3",
+   "brief": "/home/claude/briefs/balroad10.md",
+   "log": "/home/claude/wt-bal10/docs/design/balroad10-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T22:41:35",
+   "updated": "2026-12-16T22:41:35",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "A11Y2",
+   "kind": "ui",
+   "branch": "a11y2",
+   "worktree": "/home/claude/wt-a11y2",
+   "agent": "a389678ca95d02b0c",
+   "brief": "/home/claude/briefs/a11y2.md",
+   "log": "/home/claude/wt-a11y2/docs/design/a11y2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T22:41:35",
+   "updated": "2026-12-16T22:41:35",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PUZZLE1",
+   "kind": "design",
+   "branch": "puzzle1",
+   "worktree": "/home/claude/wt-puzzle1",
+   "agent": "a0ba49a6f4624f0f6",
+   "brief": "/home/claude/briefs/puzzle1.md",
+   "log": "/home/claude/wt-puzzle1/docs/design/puzzle1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T22:41:41",
+   "updated": "2026-12-16T22:41:41",
+   "last_log_line": "- 23:xx started; read brief, ui.md, ui-craft skill.",
+   "review": ""
   }
  ]
 }
