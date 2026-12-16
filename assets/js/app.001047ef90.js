@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '874481e35828', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '5217d3c66103', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13604,6 +13604,7 @@ const PROGRESS_MERGE_KEYS = {
 };
 PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
 PROGRESS_KEYS.push(UI_FILTERS_KEY, 'bramblewood_codex_separate', 'bramblewood_codex_flat_v1', CODEX_LEVEL_KEY);
+try{ STAMINA_ORDER.forEach(w=>{ const k = STAMINA_PLACES[w].key; PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = (a, b)=> String(Math.max(parseInt(a, 10) || 0, parseInt(b, 10) || 0)); }); }catch(e){}
 PROGRESS_KEYS.push('bramblewood_last_map_v1');
 function progressUnionCloud(cloud){
   let ahead = false;

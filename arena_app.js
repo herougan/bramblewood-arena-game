@@ -20544,6 +20544,8 @@ const PROGRESS_MERGE_KEYS = {
 PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
 // 2026-11-26 (FIXPACK1): the Codex's (and every page's) filters, sort and view toggles follow the account too; the newer blob wins
 PROGRESS_KEYS.push(UI_FILTERS_KEY, 'bramblewood_codex_separate', 'bramblewood_codex_flat_v1', CODEX_LEVEL_KEY);
+// 2026-12-16 (owner 19:01: "My max energy is 20 instead of 35"): the Nest / Forge / Tavern Energy steps follow the account (they stayed on the device); two devices keep the higher count
+try{ STAMINA_ORDER.forEach(w=>{ const k = STAMINA_PLACES[w].key; PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = (a, b)=> String(Math.max(parseInt(a, 10) || 0, parseInt(b, 10) || 0)); }); }catch(e){}
 PROGRESS_KEYS.push('bramblewood_last_map_v1'); // 2026-11-26 (FIXPACK1): the Conquest map and fight you last stood at (LAST_MAP_KEY, spelled out: declared further down)
 // 2026-11-26 (FIXPACK1): the merged keys (seen, discovered, claims, card stats) take the cloud's entries before every push and on every pull,
 // so one device's push never drops what another added. True when this device holds entries the cloud lacks (it should push).

@@ -104,6 +104,7 @@ function makeWorld(opts){
   const pre = `var cloudUserId = null, cloudReady = false, cloudIsAnonymous = true, cloudUserEmail = null, cloudUserLabel = null, cloudUserAvatar = null, cloudSessionUser = null;
     var cloudSyncSettledUid = null, cloudIdentityJob = null, cloudIdentityJobUid = null, cloudAuthBusy = 0, cloudAuthBusyAt = 0, ui12CloudRetryN = 0, ui12ProgressRepullAt = 0;
     var cloudCurPushInFlight = null, cloudCurPushQueued = null, cloudShardsColumn = null, cloudBlossomsColumn = null, cloudCopiesColumn = null, copyModelReady = false;
+    var cloudShardsHoldUntil = 0; // 2026-12-16 (SECREV3): the shard hold after a refusal, declared in arena_app.js beside cloudPushCurrencies
     var deckSyncDirty = false, deckSyncTimer = null, fix3AfterSignInBusy = false, fix3AuthReturn = null, playSubTab = null, conquestSelectedMap = null;
     var myRating = 1000, myCurrencies = {gold: 100, gems: 0, dust: 0, metal: 0}, myUnlockedCardIds = new Set(['otter-scout', 'basic-a']), myCardLevels = {}, myDiscoveredCardIds = new Set(), mySeenCardIds = null, myMateria = null;`;
   vm.runInNewContext(pre + '\n' + guard + '\n' + FNS.map(fnSrc).join('\n') + `\nthis.$ = {applySessionIdentity, fix3AfterSignIn, gsiHandleCredential, livePushProgress, livePullProgress, cloudPushCurrencies, cloudSyncSettled,
