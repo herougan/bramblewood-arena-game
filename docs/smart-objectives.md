@@ -49,7 +49,7 @@ Benchmarks (sources at the end):
 | C1 | Most players finish the tutorial | completions ÷ starts | ≥ 80% (typical 75-80%) | TBM | closed playtest | TUT3 |
 | C2 | Fast to the fun | first load → first fight started | ≤ 60 s; first win ≤ 5 min (value within 5-15 min) | lab TBM | 12-22 (lab) | FTUE1 |
 | C3 | Players come back | D1 / D7 / D30 | ≥ 35 / 15 / 5 (realistic good; top 10%: 40 / 12 / 4) | no players | closed playtest + 30 days | all |
-| C4 | Expedition is learnt fast | its own tutorial, timed by script | ≤ 60 s (owner) | spec: about 45 s | 12-21 | ROGUE stage 5 |
+| C4 | Expedition is learnt fast | its own tutorial, timed by script | ≤ 60 s (owner) | ROGUE6 2026-12-16: seven lines read in 29 s (medium; 44 s slow, 18 s fast), timed by `tests/rogue6-2026-12-16.js`; MET (script-timed) | 12-21 | ROGUE stage 5 |
 
 ## D. Balance (Maps 0-20 tuned; 21-40 next)
 | ID | Objective | Measure | Target | Now | By | Package |
