@@ -518,6 +518,34 @@
    "updated": "2026-12-16T13:31:11",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UISWEEP4",
+   "kind": "ui",
+   "branch": "uisweep4",
+   "worktree": "/home/claude/wt-ui4",
+   "agent": "a05452e0e160c5af6",
+   "brief": "/home/claude/briefs/uisweep4.md",
+   "log": "/home/claude/wt-ui4/docs/design/uisweep4-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T13:46:20",
+   "updated": "2026-12-16T13:46:20",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "SAVEFAST1",
+   "kind": "backend",
+   "branch": "savefast1",
+   "worktree": "/home/claude/wt-save",
+   "agent": "ab3d2a2113874f1c0",
+   "brief": "/home/claude/briefs/savefast1.md",
+   "log": "/home/claude/wt-save/docs/design/savefast1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T13:46:20",
+   "updated": "2026-12-16T13:46:20",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
