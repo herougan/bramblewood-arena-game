@@ -403,9 +403,9 @@
    "log": "/home/claude/wt-rogue3/docs/design/rogue3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T08:56:54",
-   "updated": "2026-12-16T10:19:05",
+   "updated": "2026-12-16T10:33:04",
    "last_log_line": "no failure seen, two 10-minute caps). GitHub CI runs it after the merge.",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "MODESWEEP1",
@@ -445,8 +445,8 @@
    "log": "/home/claude/wt-pack/docs/design/packfac1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T09:18:42",
-   "updated": "2026-12-16T10:22:48",
-   "last_log_line": "- Coordinator call 12-16: Hamper leaves the shelf once World 1 is on sale (packOnSale); decision PACKFAC1-1 DONE; dark shots viewed.",
+   "updated": "2026-12-16T10:33:04",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
