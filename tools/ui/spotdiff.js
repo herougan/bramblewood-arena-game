@@ -1,0 +1,15 @@
+// 2026-12-16 (package UISWEEP4): which map stops does spreadMapSpots move? node tools/ui/spotdiff.js [--widths 390,1366]. Renders every main map with and without it and lists the stops that moved and the label overlaps left.
+'use strict';
+const L = require('../modesweep/lib.js'); const W = (process.argv.includes('--widths') ? process.argv[process.argv.indexOf('--widths') + 1] : '390,1366').split(',').map(Number);
+const MEASURE = `(()=>{ const c = document.getElementById('conquestCanvas'); if(!c) return null; const sp = [...c.querySelectorAll('.map-spot:not(.ui6-map-hidden)')].filter(e=> e.offsetParent);
+  const box = e=>{ const n = e.querySelector('.map-spot-name'), ra = e.getBoundingClientRect(), rn = n ? n.getBoundingClientRect() : ra; return {l: Math.min(ra.left, rn.left), r: Math.max(ra.right, rn.right), t: Math.min(ra.top, rn.top), b: Math.max(ra.bottom, rn.bottom)}; };
+  const rs = sp.map(e=> ({k: e.dataset.lkey, x: e.style.left, y: e.style.top, r: box(e)})); let ov = 0; for(let i = 0; i < rs.length; i++) for(let j = i + 1; j < rs.length; j++){ const a = rs[i].r, b = rs[j].r; if(a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t) ov++; }
+  return {pos: rs.map(x=> x.k + '@' + x.x + ',' + x.y), ov, dbg: rs.map(x=> x.k + ' ' + Math.round(x.r.l) + '-' + Math.round(x.r.r) + ' ' + Math.round(x.r.t) + '-' + Math.round(x.r.b)).join(' ; '), links: [...c.querySelectorAll('.map-spot-links line')].map(l=> l.getAttribute('data-b') + ':' + l.getAttribute('x2')).join('|')}; })()`;
+(async()=>{ const s = await L.serve(), url = `http://127.0.0.1:${s.address().port}/index.html`, b = await L.pwLib().chromium.launch({args: ['--no-sandbox']}); let moved = 0, left = 0;
+  for(const w of W){ const pg = await L.open(b, url, w, w < 700 ? 844 : 900, {});
+    const ids = await pg.evaluate(()=>{ const mains = mainConquestMaps(); const p = loadConquestProgress(); mains.forEach(m=> m.nodes.forEach(nd=>{ const id = conquestNodeId(m.id, nd.key); if(!p.completed.includes(id)) p.completed.push(id); })); localStorage.setItem(CONQUEST_PROGRESS_KEY, JSON.stringify(p)); window.__real = spreadMapSpots; return mains.slice(0, 41).map(m=> m.id); });
+    for(const id of ids){ const res = {}; for(const mode of ['off', 'on']){ await pg.evaluate(([id, mode])=>{ spreadMapSpots = mode === 'on' ? window.__real : (()=>{}); playSubTab = 'conquest'; conquestSelectedMap = id; switchTab('play'); renderPlay(); document.querySelectorAll('#packOpenOverlay, .toast').forEach(e=> e.remove()); document.documentElement.classList.remove('po2-open'); }, [id, mode]); await pg.waitForTimeout(1900); res[mode] = await pg.evaluate(MEASURE); }
+      if(!res.on || !res.off) continue; const diff = res.on.pos.filter((p, i)=> p !== res.off.pos[i]);
+      if(diff.length || res.on.ov) console.log(`${w} ${id}: moved ${diff.length} ${diff.join(' ')}; overlaps off ${res.off.ov} on ${res.on.ov}${res.on.ov ? ' [' + res.on.dbg + ']' : ''}; links ${res.on.links === res.off.links ? 'same' : 'moved'}`); moved += diff.length; left += res.on.ov; }
+    await pg.ctx.close(); }
+  console.log(`spotdiff: ${moved} stop(s) moved, ${left} label overlap(s) left`); await b.close(); s.close(); })();

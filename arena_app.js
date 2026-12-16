@@ -21561,12 +21561,12 @@ function areaSpriteHTML(name, fallback){
 // 2026-12-16 (package UISWEEP4): the Map Codex / The Arena / The Forge stops sat 3-11% apart on Map 11 and their labels ran into each other at 390; left to right, a stop that touches an earlier one steps aside (in the map's own units, kept inside the canvas)
 function spreadMapSpots(canvas){
   if(!canvas || decorEditing()) return; const cr = canvas.getBoundingClientRect(); if(!cr.width) return;
-  const box = e=>{ const a = e.querySelector('.map-spot-ico'), n = e.querySelector('.map-spot-name'), ra = (a || e).getBoundingClientRect(), rn = n ? n.getBoundingClientRect() : ra; // the stop is its icon and its label
+  const box = e=>{ const n = e.querySelector('.map-spot-name'), ra = e.getBoundingClientRect() /* the button: its icon animates, the button does not */, rn = n ? n.getBoundingClientRect() : ra; // the stop is its icon and its label
     return {l: Math.min(ra.left, rn.left), r: Math.max(ra.right, rn.right), t: Math.min(ra.top, rn.top), b: Math.max(ra.bottom, rn.bottom)}; };
-  const hit = (a, b, dx)=> a.l + dx < b.r + 3 && a.r + dx > b.l - 3 && a.t < b.b && a.b > b.t;
+  const hit = (a, b, dx)=> a.l + dx < b.r && a.r + dx > b.l && a.t < b.b && a.b > b.t;
   const sp = [...canvas.querySelectorAll('.map-spot:not(.ui6-map-hidden)')].filter(e=> e.offsetParent).map(e=> ({e, r: box(e)})).sort((a, b)=> a.r.l - b.r.l), done = [];
   for(const x of sp){ let dx = 0;
-    for(const q of done) if(hit(x.r, q.r, dx)) dx = q.r.r + 4 - x.r.l;
+    for(const q of done) if(hit(x.r, q.r, dx)) dx = q.r.r + 2 - x.r.l;
     if(dx && x.r.r + dx > cr.right - 2) dx = 0; // no room to the right: it stays rather than leave the map
     if(dx){ const pct = dx / cr.width * 100, k = x.e.dataset.lkey, nx = (parseFloat(x.e.style.left) || 0) + pct; x.e.style.left = nx + '%'; x.r.l += dx; x.r.r += dx;
       const ln = k && canvas.querySelector(`.map-spot-links line[data-b="${CSS.escape(k)}"]`); if(ln) ln.setAttribute('x2', nx); } // the dashed link follows its stop
@@ -31723,7 +31723,7 @@ function renderConquestSubTab(body){
   // these icons are. It's default from 0-6. Then it gets 5% smaller for every next thing"): 0.95^(count - 6).
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } } // endless maps keep full-size floors
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
-  try{ spreadMapSpots(document.getElementById('conquestCanvas')); }catch(e){} // 2026-12-16 (package UISWEEP4): stop labels that share a corner stand side by side
+  try{ const cv = document.getElementById('conquestCanvas'); setTimeout(()=>{ if(cv.isConnected) spreadMapSpots(cv); }, 1000); }catch(e){} // after the label fit (900 ms, POLISH1) has placed the names, so only stops that still overlap move // 2026-12-16 (package UISWEEP4): stop labels that share a corner stand side by side
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){} // 2026-10-31 (MAPFX1): fires, crystals, water, bushes you can touch; trees that sway
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }

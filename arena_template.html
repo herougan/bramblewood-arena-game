@@ -11824,6 +11824,7 @@ body.cq-opening .map-trail-svg{display:none !important;}
 @keyframes counterSlide{from{translate:0 -24px; opacity:0} to{translate:0 0; opacity:1}}
 @media (max-width:560px){ .shop-counter{grid-template-columns:auto 1fr;} .shop-counter .counter-act{grid-column:1 / -1;} .shop-counter .counter-act .btn{width:100%;} .shelf-row.is-stepped{grid-template-columns:1fr;} .shelf-step.is-high{transform:none;} }
 @media (prefers-reduced-motion: reduce){ .shelf-item, .booster::before{transition:none;} .shop-counter.is-new .counter-goods{animation:none;} }
+#conquestCanvas .map-spot{transition:left .3s ease;} /* 2026-12-16 (package UISWEEP4): a stop that steps aside slides */
 #conquestCanvas .map-node, #conquestCanvas .map-spot{scale:var(--icon-scale, 1);}
 /* 2026-10-15 (user: "The lines linking items on the conquest map are offset."): the `scale` property is applied around the box's centre
    *after* the translate(-50%,-50%) that puts that centre on the map point, so every shrunk marker drifted (1 - scale) × half its size
