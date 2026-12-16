@@ -753,9 +753,9 @@
    "log": "/home/claude/wt-a11y2/docs/design/a11y2-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T22:41:35",
-   "updated": "2026-12-16T22:41:35",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T03:04:48",
+   "last_log_line": "- Final full scan (248 states, 4 shards, locked): 390 light 1, 390 dark 1, 1366 light 1, 1366 dark 1 finding (the deck caption under the card badge, fixed and re-run clean; \"? [Lvl 7]\" pill in dark Co",
+   "review": "FIX_FIRST"
   },
   {
    "id": "PUZZLE1",
@@ -849,9 +849,9 @@
    "agent": "ade365190ad7909a7",
    "brief": "/home/claude/briefs/guardz1.md",
    "log": "docs/CHANGELOG.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T02:09:36",
-   "updated": "2026-12-17T03:00:51",
+   "updated": "2026-12-17T03:04:48",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
    "review": "SHIP"
   },
