@@ -95,7 +95,10 @@ function fights(){
       if(m.endless && !DUNGEON_FLOORS.includes(n.floor)) return;
       const code = n.code || (m.sub ? `${no}-${String.fromCharCode(65 + Math.max(0, sibs.indexOf(m)))}-${i+1}` : `${no}-${i+1}`);
       const stageMap = G.nodeMapNumber(n);
-      out.push({map: m.id, mapNo: no, side: !!m.sub, endless: !!m.endless, mapName: m.name, key: n.key, code, kind: k, name: n.name || n.key, stageMap, m, n});
+      // 2026-12-16 (BALROAD10, owner 12-16 22:50: the road is Maps 0-40): unlock = the map number it opens after (a side map can open later than
+      // its parent), so tools/ci/road_summary.js splits rows into Maps 0-20 and 21-40 the way --maxmap counts them
+      const unlock = G.mapUnlockNumberOf ? (G.mapUnlockNumberOf(m.id) || 0) : 0;
+      out.push({map: m.id, mapNo: no, unlock, side: !!m.sub, endless: !!m.endless, mapName: m.name, key: n.key, code, kind: k, name: n.name || n.key, stageMap, m, n});
     });
   }
   return out;

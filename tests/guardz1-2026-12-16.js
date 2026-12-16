@@ -6,8 +6,9 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
-ok(/\.board-row > \.board-card\.has-guard:not\(\.is-attacking\):not\(\.is-entering\)\{z-index:auto; isolation:auto;\}/.test(tpl), 'a resting Guardian card is no stacking context');
-ok(/\.board-card\.has-guard > :is\(\.card-tile, \.fly-body\)\{position:relative; z-index:1;\}/.test(tpl) && /\.board-card\.has-guard > \.guard-plates\{z-index:0;\}/.test(tpl), 'tile level 1, plates level 0');
+ok(/\.board-row > \.board-card:is\(\.has-guard, \.is-leader\):not\(\.is-attacking\):not\(\.is-entering\)\{z-index:auto; isolation:auto;\}/.test(tpl), 'a resting Guardian or leader card is no stacking context');
+ok(/\.board-row > \.board-card\.is-leader::before\{z-index:2;\} \.board-row > \.board-card \.leader-mark\{z-index:2;\}/.test(tpl), 'ring and crown above the plates (1-2), below a lunging card (8)');
+ok(/\.board-card:is\(\.has-guard, \.is-leader\) > :is\(\.card-tile, \.fly-body\)\{position:relative; z-index:1;\}/.test(tpl) && /\.board-card:is\(\.has-guard, \.is-leader\) > \.guard-plates\{z-index:0;\}/.test(tpl), 'tile level 1, plates level 0');
 
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
@@ -22,9 +23,9 @@ async function browser(){
     const m = matchState, e = m.engine; m.resolving = true; const uids = {};
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
     const put = (pid, list)=> list.forEach(([id, slot])=>{ const c = e.makeBoardCard(id); c.wait = 0; c.slot = slot; const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); uids[pid + ':' + slot] = c.uid; });
-    const three = [['dolphin-knight', -1], ['dolphin-knight', 0], ['dolphin-knight', 1]]; put(1, three); put(2, three);
+    const three = [-1, 0, 1].map(k=> ['dolphin-knight', k]); /* 2026-12-17: slots -1 and 1 are marked leaders below, so the middle Guardian has a leader on each side (more than three would go to the scaled reserve row) */ put(1, three); put(2, three);
     [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left.sort((a, b)=> b.slot - a.slot); pl.row.right.sort((a, b)=> a.slot - b.slot); });
-    m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1200)); for(let i = 0; i < 40 && document.querySelector('.board-card.is-entering, .board-card.is-attacking'); i++) await new Promise(r=> setTimeout(r, 250)); window.__u = uids; return uids; })()`;
+    m.replayCards = null; renderMatchUI(); [-1, 1].forEach(k=>{ const el = boardCardEl(uids['1:' + k]); el.classList.add('is-leader'); }); await new Promise(r=> setTimeout(r, 1200)); for(let i = 0; i < 40 && document.querySelector('.board-card.is-entering, .board-card.is-attacking'); i++) await new Promise(r=> setTimeout(r, 250)); window.__u = uids; return uids; })()`;
   // plates made clickable; sample a grid over every plate: a point inside another card must hit that card, a point in no card must hit a plate
   const CHECK = `(()=>{ const cards = [...document.querySelectorAll('.board-card')].map(c=> ({c, r: c.getBoundingClientRect()})).filter(x=> x.r.width > 0 && getComputedStyle(x.c).opacity > .5 && document.elementFromPoint(x.r.left + x.r.width / 2, x.r.top + x.r.height / 2) && x.c.contains(document.elementFromPoint(x.r.left + x.r.width / 2, x.r.top + x.r.height / 2))); /* a card that is really on show */
     const st = document.createElement('style'); st.textContent = '.guard-plates, .guard-plates i{pointer-events:auto !important;}'; document.head.appendChild(st);
@@ -45,6 +46,7 @@ async function browser(){
     await pg.evaluate(OWN); await pg.evaluate(BOARD);
     const SUM = "[...document.querySelectorAll('.board-card')].map(c=> Math.round(c.getBoundingClientRect().left * 10)).join()"; // the row has stopped moving
     for(let i = 0, prev = ''; i < 20; i++){ const cur = await pg.evaluate(SUM); if(cur === prev) break; prev = cur; await pg.waitForTimeout(400); }
+    await pg.waitForFunction("![...document.querySelectorAll('.board-card')].some(c=> /translate3d|matrix/.test(c.style.transform || ''))", null, {timeout: 15000}).catch(()=>{}); // a row slide (FLIP) has ended: a card with an inline transform is a stacking context
     const tag = `${w}${dark ? ' dark' : ''}`, res = await pg.evaluate(CHECK);
     ok(res.plates >= 2, `${tag}: Guardians drawn (${res.plates})`); ok(res.over > 0 && res.overBad === 0, `${tag}: plates paint under the neighbour cards (${res.over} points, ${res.overBad} wrong ${JSON.stringify(res.why).slice(0, 400)})`);
     ok(res.gap > 0 && res.gapBad === 0, `${tag}: plates still show in the gaps (${res.gap} points, ${res.gapBad} wrong)`); ok(!errs.length, `${tag}: no page errors ${errs.join('|').slice(0, 120)}`);

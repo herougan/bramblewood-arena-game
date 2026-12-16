@@ -1,5 +1,7 @@
 # 2026-11-16 (package INFRA1, owner 11-06: "always be running the balancing exes in the background"): the road measure (the Map
 # reference against every fight of Maps 0-20 and their side maps, tools/skirmish_pass.js measure --maxmap=20) on GitHub's free runners.
+# 2026-12-16 (BALROAD10, owner 12-16 22:50 "this is for Map0-40 completely"): input maxmap (default 20) measures Maps 0-40 with 40; the
+# summary gives Maps 21-40 its own lines.
 # On every push to main (400 games, tag main-<sha>) and by hand (Actions tab -> "Road measure" -> Run workflow).
 # 20 jobs each play every 20th fight; the parts are merged into skirmish-pass-<tag>.jsonl and summarised (tools/ci/road_summary.js).
 # Artifact "road-measure": the jsonl and the summary. Nothing is committed. Fetch it with tools/ci/fetch_measure.sh <run-id|latest>.
@@ -29,6 +31,10 @@ on:
         description: 'Only these fights or maps, e.g. "19-5,16-4,mf" (empty = all)'
         required: false
         default: ''
+      maxmap:
+        description: 'Last map measured (20 = the tuned road, Maps 0-20 and their side maps; 40 = Maps 0-40, owner 12-16 22:50)'
+        required: false
+        default: '20'
 permissions:
   contents: read
 concurrency:
@@ -39,6 +45,7 @@ env:
   GAMES: ${{ inputs.games || '400' }}
   SEED: ${{ inputs.seed }}
   ONLY: ${{ inputs.only }}
+  MAXMAP: ${{ inputs.maxmap || '20' }} # 2026-12-16 (BALROAD10): pushes and runs without the input keep Maps 0-20
   TAG: ${{ inputs.tag || (github.event_name == 'push' && format('main-{0}', github.sha) || format('ci-{0}', github.run_number)) }}
 jobs:
   measure:
@@ -58,7 +65,7 @@ jobs:
         run: |
           SEED=${SEED:-$((100000 + GITHUB_RUN_NUMBER * 14801))} # 2026-12-16 (BALROAD9 review): a fresh seed each run, the same in every shard
           rm -f "docs/balance/skirmish-pass-$TAG.jsonl"
-          node tools/skirmish_pass.js measure "$GAMES" "${{ matrix.shard }}" "$NSHARDS" --maxmap=20 --tag="$TAG" \
+          node tools/skirmish_pass.js measure "$GAMES" "${{ matrix.shard }}" "$NSHARDS" --maxmap="$MAXMAP" --tag="$TAG" \
             --seed=$SEED ${ONLY:+--only=$ONLY}
           touch "docs/balance/skirmish-pass-$TAG.jsonl"
           mkdir -p part && mv "docs/balance/skirmish-pass-$TAG.jsonl" "part/${{ matrix.shard }}.jsonl"
