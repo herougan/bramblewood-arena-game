@@ -12,7 +12,7 @@
 //   5. no tap waits on a save: the results' buttons open on the local record while the server's share is out; a melt / fuse read gives up
 //      the tap after 800 ms; no click handler awaits a push (the market's server retries excepted)
 //   6. the proposed SQL (security invoker, conditional, grants, rollback), the log, the CHANGELOG entry
-// BW_APP_SRC=<file> runs it on another arena_app.js (fail-before: the pre-SAVEFAST1 code fails 1, 2, 3, 4 and 5).
+// BW_APP_SRC=<file> runs it on another arena_app.js (fail-before: the pre-SAVEFAST1 code fails sections 1-3; the run stops at 3b).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');

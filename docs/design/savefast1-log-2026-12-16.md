@@ -5,9 +5,9 @@ Brief: /home/claude/briefs/savefast1.md. Branch savefast1 (from batch-1023e), wo
 Read-only on live data; SQL goes to supabase/proposed/ and waits for the owner's "apply it".
 
 ## Steps
-- [ ] 1. Find why (RLS, functions, indexes, request shapes, cold starts)
-- [ ] 2. Client fixes (no UI wait on save, batch / debounce reads, cache card_overrides, columns)
-- [ ] 3. SQL proposal tested on a local Postgres, before / after plans
+- [x] 1. Find why (RLS, functions, indexes, request shapes, cold starts)
+- [x] 2. Client fixes (no UI wait on save, batch / debounce reads, cache card_overrides, columns)
+- [x] 3. SQL proposal tested on a local Postgres, before / after plans
 - [ ] Tests, CHANGELOG, report
 
 ## Notes
@@ -70,3 +70,35 @@ row's updated_at when it matches this device's record; C6 SYNC2 read-before-push
 C7 results' buttons wait only for the local record (server share settles in the background, guarded by fightReward.settled);
 C8 read-before-spend capped (the tap goes on after 800 ms).
 Server (owner "apply it"): S1 `progress_patch_v2` (security invoker): push only the changed keys, conditional on updated_at.
+
+### Step 3: local Postgres 16 check (tools/savefast1/check_local.sh, 2026-12-16)
+```
+SAVEFAST1 function present: false
+SAVEFAST1 security invoker, fixed search_path: n/a
+applied twice: ok
+SAVEFAST1 function present: true
+SAVEFAST1 security invoker, fixed search_path: true search_path=""
+SAVEFAST1 anon may execute: false, authenticated may execute: true
+SAVEFAST1 patch with the right stamp returns p_at: true
+SAVEFAST1 merged: changed keys set, dropped key gone, untouched kept: true
+SAVEFAST1 a stale stamp writes nothing: true (row still Q2: true)
+SAVEFAST1 another player's row is never touched: true
+SAVEFAST1 shrink refused by guard_progress_shrink: true
+SAVEFAST1 null / array set writes nothing: true
+SAVEFAST1 after: u1 conquest still 40 cleared: true, u2 untouched: true, refused logged: 1
+SAVEFAST1 anon call: permission denied (good)
+-- BEFORE (today) push step 1: read the merged lists
+  ->  Index Scan using player_progress_pkey on player_progress
+-- BEFORE push step 2: the whole blob (PostgREST upsert)
+-- AFTER: one statement (progress_patch_v2 body)
+        ->  Index Scan using player_progress_pkey on player_progress
+SAVEFAST1 bytes, before: merged-list read 45438 down + whole blob 84120 up (2 requests); after (a fight: conquest, card stats, xp, stats, quests changed): 25147 up (1 request)
+-- card_overrides full read: BEFORE (with deleted_snapshot) and AFTER (without); same plan, the width is what changes
+Seq Scan on public.card_overrides
+Seq Scan on public.card_overrides
+SAVEFAST1 card_overrides response bytes: before 266078, after 30198
+== rollback
+rollback ok
+left after rollback: 0 progress_patch_v2
+```
+Live sizes (read-only select, 2026-12-16): card_overrides full read 274,514 bytes before, 33,634 after (-88%); id + updated_at list 21,613; 0 deleted card rows (no snapshot request today).
