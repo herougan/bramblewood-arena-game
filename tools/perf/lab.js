@@ -79,9 +79,9 @@ async function packStep(pg, mo){
   // tap Open (buys and opens). Every time is taken inside the page from the tap's own pointerdown (capture phase, e.timeStamp), so no script wait is in a number:
   // firstFeedback = the first frame that shows the pack (the next frame's start after it is in the DOM), firstCardUp = a card turned face up, allCards = the summary
   // of all cards shown. An in-page driver (one requestAnimationFrame loop) tears the pack and taps each card as soon as the page accepts it.
-  await pg.evaluate(`(()=>{ window.__lab.take(); const P = window.__pk = {done: false, pack: null, up: null, all: null}, clicked = new Map(), stamp = k=>{ if(P[k] == null) P[k] = performance.now(); };
+  await pg.evaluate(`(()=>{ window.__lab.take(); const P = window.__pk = {done: false, seen: 0, pack: null, up: null, all: null}, clicked = new Map(), stamp = k=>{ if(P[k] == null) P[k] = performance.now(); };
     const loop = ()=>{ const d = document;
-      if(d.querySelector('#poPack.po2-pack') && P.pack == null){ requestAnimationFrame(()=> stamp('pack')); P.pack = 0; }
+      if(!P.seen && d.querySelector('#poPack.po2-pack')){ P.seen = 1; requestAnimationFrame(()=> stamp('pack')); }
       const strip = d.querySelector('#poStrip'); if(strip && !strip.dataset.labTorn){ strip.dataset.labTorn = '1'; strip.click(); }
       if(d.querySelector('.po2-card.is-revealed')) stamp('up');
       const c = d.querySelector('.po2-card.is-current'); if(c){ const n = clicked.get(c) || 0; if(n === 0 || (n === 1 && c.classList.contains('is-revealed'))){ clicked.set(c, n + 1); c.click(); } }
