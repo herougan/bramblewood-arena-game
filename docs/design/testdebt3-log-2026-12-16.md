@@ -102,3 +102,8 @@ Classes: **stale** = a later owner decision or package changed the rule (re-poin
 | winrate-panel | Maps 24, 38-44 report decks vs game decks | work | winrate report rerun |
 
 **Totals (72, a row counted by its first class):** stale 27, bug 13, owner 4, work 27, unknown 1 (pips4). Fixed 17 (15 stale; faction2 and pips2 with 3 real bugs: the re-fit note writer, Blinding's and Natural Leader's pips). Still failing 55: stale 12, bug 11, owner 4, work 27, unknown 1. vfxd re-pointed, its browser run waits for disk (counted as stale, not fixed). Cheapest next: content19, skir1, content2, n221, carry1 (stale pins), ux1207 / mobile-nav (CSS), lab-errors (inventory ids), reward3 (Cottontail).
+
+## Verification (17:05)
+- Final tree, run directly with the built-page preload (the lock refused: disk 2.3 GB, guard 3 GB, from 16:50 to 17:00): bugs1, eng14, eng19, fx3, fx4, daunt2, dec1, content18, packs3b, shields, faction2, econsk1, res4, eng28 all pass.
+- Browser, runner under the ui lock: reward-screens 130/130 (before the rebuild); pips2, uiorder1, mapskill pass on the rebuilt page.
+- Not run: smoke and vfxd (disk guard). Next run: `bash tools/pipeline/locked.sh --class ui node tests/run.js --smoke` and `--only '^tests/vfxd-2026-12-07'` once 3 GB are free.
