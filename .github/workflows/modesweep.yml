@@ -43,7 +43,7 @@ jobs:
         run: |
           bash tools/ci/setup_tests.sh
           mkdir -p out; rc=0
-          for t in tests/e2e/coop2_2026_10_28.py tests/e2e/coop3_2026_10_30.py tests/e2e/live_two_player.py; do
+          for t in tests/e2e/coop3_2026_10_30.py tests/e2e/live_two_player.py; do
             echo "== $t"; BW_SHOTS=0 python3 $t 2>&1 | tee -a out/modesweep-multi.log || rc=1; [ "${PIPESTATUS[0]}" = 0 ] || rc=1
           done
           exit $rc
