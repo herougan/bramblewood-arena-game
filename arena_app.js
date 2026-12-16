@@ -20573,6 +20573,89 @@ function progressUnionCloud(cloud){
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
 // 2026-12-02 (package PERSONAL2): cosmetics, profile choices and profile stats follow the account (owned union, worn newest, counters the larger)
 PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
+// SYNC3:BEGIN (tests/sync3-2026-12-16.js evaluates this block)
+// 2026-12-16 (SYNC3, owner 19:01 "My max energy is 20 instead of 35"): paid / built / claimed keys follow the account; no merge lowers either device (rules per key; audit and limits: docs/design/sync3-log-2026-12-16.md).
+const SYNC3_MERGE = (()=>{
+  const J = s=>{ try{ return s == null ? undefined : JSON.parse(s); }catch(e){ return undefined; } };
+  const isObj = v=> !!v && typeof v === 'object' && !Array.isArray(v), isArr = Array.isArray, n = v=>{ v = Number(v); return isFinite(v) ? v : 0; };
+  // a merge over the parsed values. Theirs unreadable: mine stays. Mine missing or unreadable: theirs as sent (or blank() merged with theirs,
+  // where a field must stay on this device). Nothing gained: mine exactly as stored (no write, no push).
+  const via = (ok, fn, blank)=> (a, b)=>{ const B = J(b); if(!ok(B)) return a != null ? a : b; let A = J(a); const mine = ok(A);
+    if(!mine){ if(!blank) return b; A = blank(); }
+    const r = JSON.stringify(fn(A, B)); return mine && r === JSON.stringify(A) ? a : r; };
+  const intMax = (a, b)=>{ const y = parseInt(b, 10); if(!isFinite(y)) return a != null ? a : b; const x = parseInt(a, 10); return isFinite(x) && x >= y ? a : b; };
+  const union = (x, y)=>{ x = isArr(x) ? x : []; const s = new Set(x.map(v=> JSON.stringify(v)));
+    return x.concat((isArr(y) ? y : []).filter(v=>{ const k = JSON.stringify(v); if(s.has(k)) return false; s.add(k); return true; })); };
+  const unionOf = (r, A, B, f)=>{ if(isArr(A[f]) || isArr(B[f])) r[f] = union(A[f], B[f]); };
+  const addMissing = (x, y)=>{ const r = Object.assign({}, isObj(x) ? x : {}); if(isObj(y)) Object.keys(y).forEach(k=>{ if(!(k in r)) r[k] = y[k]; }); return r; };
+  const perId = pick=> (A, B)=>{ const r = Object.assign({}, A); Object.keys(B).forEach(k=>{ r[k] = k in A ? pick(A[k], B[k]) : B[k]; }); return r; };
+  const larger = (x, y)=> n(y) > n(x) ? y : x, longer = (x, y)=> (isArr(y) ? y.length : 0) > (isArr(x) ? x.length : 0) ? y : x;
+  const num = v=> v == null || v === '' || !isFinite(Number(v)) ? -Infinity : Number(v); // missing is below 0 (a faction track at 0 is not "none yet")
+  const maxOf = (A, B, fields)=>{ const r = Object.assign({}, A); fields.forEach(f=>{ if(num(B[f]) > num(A[f])) r[f] = B[f]; }); return r; };
+  const newer = (A, B, f)=> String(B[f] || '') > String(A[f] || '') ? B : A; // a day / week / month stamp: the later one's state
+  // the Nest: nests built (the larger) and the Nurse master (once chosen, never none again). The eggs and what sits in the nests stay on this
+  // device: merging them could hatch one egg twice (that needs a list of hatched eggs first; action-items SYNC3-2).
+  const nest = (A, B)=>{ const r = Object.assign({}, A);
+    if(Number.isFinite(B.built) && !(Number.isFinite(A.built) && A.built >= B.built)) r.built = B.built;
+    if(!A.nurse && B.nurse) r.nurse = B.nurse; return r; };
+  // the faction pool: cards collected, received and given, wins and the track's last paid map (the larger: the faction tier reads collected, the
+  // reward track pays from trackTo + 1 and every N wins), cards met (the union); the copies left to draw only ever fall (the smaller); a Faction
+  // Growth card the other device gave (a card it met but no longer lists) leaves this list too
+  const factionPool = (A, B)=>{ const r = maxOf(A, B, ['v', 'collected', 'received', 'wins', 'trackTo']);
+    const sa = isObj(A.seen) ? A.seen : {}, sb = isObj(B.seen) ? B.seen : {}; r.seen = addMissing(sa, sb);
+    const la = isObj(A.left) ? A.left : {}, lb = isObj(B.left) ? B.left : {}, left = Object.assign({}, la);
+    Object.keys(lb).forEach(id=>{ if(!(id in la) || n(lb[id]) < n(la[id])) left[id] = lb[id]; }); r.left = left;
+    if(isObj(A.given) || isObj(B.given)) r.given = perId(larger)(isObj(A.given) ? A.given : {}, isObj(B.given) ? B.given : {});
+    const ga = isArr(A.growth) ? A.growth : [], gb = isArr(B.growth) ? B.growth : [];
+    r.growth = ga.filter(id=> gb.includes(id) || !sb[id]).concat(gb.filter(id=> !ga.includes(id) && !sa[id]));
+    return r; };
+  // the Tavern's week: recruits taken (the union: one recruit a card a week, on any device); a later week's board replaces it
+  const tavern = (A, B)=>{ if(A.wk !== B.wk) return newer(A, B, 'wk'); const r = Object.assign({}, A); unionOf(r, A, B, 'taken'); if(!(A.ids || []).length && (B.ids || []).length) r.ids = B.ids; return r; };
+  // the wandering merchant's day: bought, found (and where), mystery packs bought (the larger); a later day replaces it
+  const wanderer = (A, B)=>{ if(A.day !== B.day) return newer(A, B, 'day'); const r = maxOf(A, B, ['mystery']);
+    if(B.bought && !A.bought) r.bought = true; if(B.found && !A.found){ r.found = true; if(B.where) r.where = B.where; } return r; };
+  const obj = fn=> via(isObj, fn), list = via(isArr, union), perIdMax = via(isObj, perId(larger)), stamped = (f, fn)=> via(v=> isObj(v) && !!v[f], fn);
+  return {
+    'bramblewood_forge_tier_v1': intMax,              // the Forge tier bought (1 Village ... 5 Heartfire)
+    'bramblewood_deck_slots_v1': intMax,              // deck slots bought
+    'bramblewood_shop_kit_v1': intMax,                // the day the shelf's field kit was bought: sold out on every device that day
+    'bramblewood_shop_bread_v1': intMax,              // the Leaf of bread: sold out after one
+    'bramblewood_raid_ticket_cycle_v1': intMax,       // the raid week whose ticket top-up was paid: a second device no longer tops up again
+    'bramblewood_arena_prestige': perIdMax,           // Prestige marks bought, per card
+    'bramblewood_castle_levels': perIdMax,            // bramble (castle) levels tempered
+    'bramblewood_wildpaths_v1': perIdMax,             // Wildpaths ranks learned
+    'bramblewood_nest_species_v1': perIdMax,          // cards trained or hatched per species (the Nest's Kibble price follows it)
+    'bramblewood_arena_card_dups_lifetime': perIdMax, // duplicates received per card, for life (limit breaks need them)
+    'bramblewood_dups_fed_v1': perIdMax,              // duplicates fed per card (an older save's lifetime count starts from it)
+    'bramblewood_castles_owned_v1': list,             // drop brambles (castles) owned
+    'bramblewood_arena_achievements': list,           // achievements claimed: claimed on one device, claimed on all
+    'bramblewood_card_rewards_claimed_v1': list,      // fights whose reward cards were all paid
+    'bramblewood_auto_s_v1': list,                    // fights won on Auto at rank S (Sweep needs one)
+    'bramblewood_subfactions_v1': list,               // subfactions collected
+    'bramblewood_card_rewards_got_v1': obj(perId(union)),  // a fight's reward cards paid one at a time: the union per fight
+    'bramblewood_arena_achv_cards_v1': obj(perId(longer)), // the cards each claimed achievement gave (one claim draws them all): the longer list
+    'bramblewood_res3_level_track_v1': obj((A, B)=> maxOf(A, B, ['granted'])), // the player Level whose rewards were paid last
+    'bramblewood_arena_stats': obj((A, B)=> maxOf(A, B, ['played', 'wins', 'losses', 'draws', 'bestWinStreak'])), // the vs-CPU record (achievements read it); the current streak is this device's
+    'bramblewood_hidden_skirmishes_v1': obj((A, B)=> Object.assign({}, A, {found: addMissing(A.found, B.found), popped: addMissing(A.popped, B.popped)})), // hidden skirmishes found and announced
+    'bramblewood_nest_v1': via(isObj, nest, ()=> ({})),
+    'bramblewood_faction_pool_v2': obj(factionPool),
+    // not the Trail (bramblewood_res4_trail_v1): each device turns the month (paying the old month's tiers) before its first pull, so a synced Trail
+    // would pay them twice; it waits on SYNC3-3
+    'bramblewood_tavern_week_v1': stamped('wk', tavern),
+    'bramblewood_wanderer_v1': stamped('day', wanderer),
+    'bramblewood_gd_pay_day_v1': stamped('day', (A, B)=> A.day !== B.day ? newer(A, B, 'day') : maxOf(A, B, ['n'])), // the guild dungeon's full pays today
+  };
+})();
+try{ Object.keys(SYNC3_MERGE).forEach(k=>{ if(!PROGRESS_KEYS.includes(k)) PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = SYNC3_MERGE[k]; }); }catch(e){}
+// the keys the app keeps in memory are read again after a pull or merge changed them (expeditionSaveChanged); the rest read storage each time
+const SYNC3_RELOAD = {
+  'bramblewood_arena_prestige': ()=>{ myCardPrestige = loadCardPrestige(); invalidateCardDefs(); },
+  'bramblewood_castle_levels': ()=>{ myCastleLevels = JSON.parse(localStorage.getItem('bramblewood_castle_levels') || '{}') || {}; },
+  'bramblewood_arena_achievements': ()=>{ myClaimedAchievements = loadClaimedAchievements(); },
+  'bramblewood_arena_card_dups_lifetime': ()=>{ myCardDupsLifetime = loadCardDupsLifetime(); },
+  'bramblewood_dups_fed_v1': ()=>{ myDupsFed = JSON.parse(localStorage.getItem('bramblewood_dups_fed_v1') || '{}') || {}; },
+};
+// SYNC3:END
 // ROGUE4 (2026-12-16): the Expedition save joins the progress blob on a microtask, after its module (which rides after this script) has loaded.
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
@@ -20581,8 +20664,9 @@ Promise.resolve().then(expeditionRegisterSave);
 function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
 Promise.resolve().then(expeditionLateDraw);
 // ROGUE4 (2026-12-16): after a pull or merge changed the save, stage 4's open screen reads it again (expeditionOnSaveChanged).
+// SYNC3 (2026-12-16): every pulled or merged key comes through here, so it also runs SYNC3_RELOAD (the app's in-memory copies of a SYNC3 key).
 let expeditionOnSaveChanged = null;
-function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
+function expeditionSaveChanged(k){ try{ const f = typeof SYNC3_RELOAD !== 'undefined' && SYNC3_RELOAD[k]; if(f) f(); }catch(e){} /* SYNC3 (2026-12-16) */ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
