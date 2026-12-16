@@ -1,5 +1,5 @@
 {
- "_about": "BALROAD12 (2026-12-17, BALROAD11-4 a): BUFF1 lifts (tools/budget3/fit_2026_12_03.js --buff on the cards as of 22e53b532) of the chosen Maps 21-40 list cards; apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "_about": "BALROAD12 (2026-12-17, BALROAD11-4 a): BUFF1 lifts (tools/budget3/fit_2026_12_03.js --buff on the cards as of 22e53b532) of the chosen Maps 21-40 list cards; apply with tools/budget3/apply_2026_12_03.js <this file> 2026-12-17 review: 8 cards that are Maps 0-20 content (tutorial decks, Pack 2 / 3 extras) put back and left out of this list: boar-rampager, marching-elephant, margay, rockslide-ram, stag-beetle, thornwood-palisade, trapdoor-spider, whale-shark.",
  "prices": [],
  "cards": [
   {
@@ -411,56 +411,6 @@
    "before": "L1 79% L3 74% L10 81%",
    "after": "L1 94% L3 87% L10 94%",
    "note": "2/6 -> 2/7 (Level 10 2/10 -> 2/10); raised nocturnal 1 -> 2, L7 3; use L1 79% L3 74% L10 81% -> L1 94% L3 87% L10 94%."
-  },
-  {
-   "id": "boar-rampager",
-   "pkg": "balroad12",
-   "map": 34,
-   "from": {
-    "attack": 3,
-    "health": 6,
-    "levelBonus": {
-     "4": {
-      "health": 2
-     },
-     "7": {
-      "attack": 1,
-      "skills": {
-       "sweep": 4
-      }
-     },
-     "10": {
-      "health": 3,
-      "skills": {
-       "sweep": 5
-      }
-     }
-    }
-   },
-   "to": {
-    "attack": 4,
-    "health": 10,
-    "levelBonus": {
-     "4": {
-      "health": 3
-     },
-     "7": {
-      "attack": 1,
-      "skills": {
-       "sweep": 4
-      }
-     },
-     "10": {
-      "health": 2,
-      "skills": {
-       "sweep": 5
-      }
-     }
-    }
-   },
-   "before": "L1 73% L3 68% L10 77%",
-   "after": "L1 93% L3 87% L10 93%",
-   "note": "3/6 -> 4/10 (Level 10 4/11 -> 5/15); use L1 73% L3 68% L10 77% -> L1 93% L3 87% L10 93%."
   },
   {
    "id": "carrion-beetle",
@@ -1526,101 +1476,6 @@
    "note": "2/2 -> 3/7 (Level 10 3/5 -> 3/11); use L1 61% L3 70% L10 69% -> L1 100% L3 93% L10 91%."
   },
   {
-   "id": "marching-elephant",
-   "pkg": "balroad12",
-   "map": 32,
-   "from": {
-    "health": 15,
-    "levelBonus": {
-     "2": {
-      "health": 1
-     },
-     "4": {
-      "health": 2
-     },
-     "6": {
-      "health": 2
-     },
-     "7": {
-      "skills": {
-       "armor": 3
-      }
-     }
-    }
-   },
-   "to": {
-    "health": 17,
-    "levelBonus": {
-     "2": {
-      "health": 1
-     },
-     "4": {
-      "health": 2
-     },
-     "6": {
-      "attack": 1
-     },
-     "7": {
-      "skills": {
-       "armor": 4
-      }
-     }
-    }
-   },
-   "before": "L1 86% L3 84% L10 79%",
-   "after": "L1 92% L3 89% L10 86%",
-   "note": "5/15 -> 5/17 (Level 10 5/20 -> 6/20); raised armor 2, L7 3 -> 2, L7 4; use L1 86% L3 84% L10 79% -> L1 92% L3 89% L10 86%."
-  },
-  {
-   "id": "margay",
-   "pkg": "balroad12",
-   "map": 32,
-   "from": {
-    "health": 13,
-    "effects": {
-     "blind": 1
-    },
-    "levelBonus": {
-     "4": {
-      "health": 3
-     },
-     "7": {
-      "attack": 1
-     },
-     "10": {
-      "health": 3
-     }
-    }
-   },
-   "to": {
-    "health": 17,
-    "effects": {
-     "blind": 2
-    },
-    "levelBonus": {
-     "4": {
-      "attack": 1,
-      "skills": {
-       "blind": 3
-      }
-     },
-     "7": {
-      "attack": 1,
-      "health": 1
-     },
-     "10": {
-      "health": 3,
-      "skills": {
-       "blind": 4
-      }
-     }
-    }
-   },
-   "before": "L1 80% L3 75% L10 79%",
-   "after": "L1 93% L3 87% L10 92%",
-   "note": "5/13 -> 5/17 (Level 10 6/19 -> 7/21); raised blind 1 -> 2, L4 3, L10 4; use L1 80% L3 75% L10 79% -> L1 93% L3 87% L10 92%."
-  },
-  {
    "id": "marsh-gas-toad",
    "pkg": "balroad12",
    "map": 32,
@@ -2365,64 +2220,6 @@
    "note": "3/11 -> 4/11 (Level 10 4/14 -> 4/16); use L1 83% L3 81% L10 84% -> L1 95% L3 92% L10 91%."
   },
   {
-   "id": "rockslide-ram",
-   "pkg": "balroad12",
-   "map": 21,
-   "from": {
-    "health": 9,
-    "effects": {
-     "bludgeon": true,
-     "armor": 1
-    },
-    "levelBonus": {
-     "3": {
-      "health": 1
-     },
-     "5": {
-      "health": 1
-     },
-     "7": {
-      "attack": 1
-     },
-     "8": {
-      "health": 1
-     },
-     "9": {
-      "health": 1
-     }
-    }
-   },
-   "to": {
-    "health": 10,
-    "effects": {
-     "bludgeon": true,
-     "armor": 2
-    },
-    "levelBonus": {
-     "3": {
-      "health": 1
-     },
-     "5": {
-      "attack": 1
-     },
-     "7": {
-      "skills": {
-       "armor": 3
-      }
-     },
-     "8": {
-      "health": 1
-     },
-     "9": {
-      "health": 1
-     }
-    }
-   },
-   "before": "L1 85% L3 83% L10 82%",
-   "after": "L1 93% L3 90% L10 89%",
-   "note": "3/9 -> 3/10 (Level 10 4/13 -> 4/13); raised armor 1 -> 2, L7 3; use L1 85% L3 83% L10 82% -> L1 93% L3 90% L10 89%."
-  },
-  {
    "id": "saiga",
    "pkg": "balroad12",
    "map": 32,
@@ -2745,66 +2542,6 @@
    "note": "3/8 -> 4/11 (Level 10 4/12 -> 4/16); use L1 63% L3 74% L10 79% -> L1 85% L3 94% L10 92% (as far as its caps allow)."
   },
   {
-   "id": "stag-beetle",
-   "pkg": "balroad12",
-   "map": 32,
-   "from": {
-    "attack": 3,
-    "effects": {
-     "armor": 1,
-     "sweep": 1
-    },
-    "levelBonus": {
-     "4": {
-      "health": 1,
-      "skills": {
-       "sweep": 2
-      }
-     },
-     "7": {
-      "skills": {
-       "sweep": 3,
-       "armor": 2
-      }
-     },
-     "10": {
-      "skills": {
-       "sweep": 5
-      }
-     }
-    }
-   },
-   "to": {
-    "attack": 4,
-    "effects": {
-     "armor": 2,
-     "sweep": 2
-    },
-    "levelBonus": {
-     "4": {
-      "health": 2,
-      "skills": {
-       "armor": 3
-      }
-     },
-     "7": {
-      "skills": {
-       "sweep": 3
-      }
-     },
-     "10": {
-      "skills": {
-       "sweep": 5,
-       "armor": 4
-      }
-     }
-    }
-   },
-   "before": "L1 76% L3 71% L10 73%",
-   "after": "L1 93% L3 87% L10 87%",
-   "note": "3/11 -> 4/11 (Level 10 3/12 -> 4/13); raised sweep 1, L4 2, L7 3, L10 5 -> 2, L7 3, L10 5; armor 1, L7 2 -> 2, L4 3, L10 4; use L1 76% L3 71% L10 73% -> L1 93% L3 87% L10 87%."
-  },
-  {
    "id": "tasmanian-devil",
    "pkg": "balroad12",
    "map": 21,
@@ -2913,57 +2650,6 @@
    "note": "0/14 -> 0/17 (Level 10 0/19 -> 0/24); raised armor 1 -> 2, L7 3; use L1 75% L3 70% L10 70% -> L1 91% L3 92% L10 91%."
   },
   {
-   "id": "thornwood-palisade",
-   "pkg": "balroad12",
-   "map": 32,
-   "from": {
-    "attack": 1,
-    "levelBonus": {
-     "4": {
-      "health": 1,
-      "skills": {
-       "thorns": 3
-      }
-     },
-     "7": {
-      "health": 1
-     },
-     "10": {
-      "health": 2,
-      "skills": {
-       "thorns": 4
-      }
-     }
-    }
-   },
-   "to": {
-    "attack": 3,
-    "levelBonus": {
-     "3": {
-      "health": 1
-     },
-     "4": {
-      "skills": {
-       "thorns": 3
-      }
-     },
-     "7": {
-      "attack": 1,
-      "health": 1
-     },
-     "10": {
-      "health": 2,
-      "skills": {
-       "thorns": 4
-      }
-     }
-    }
-   },
-   "before": "L1 70% L3 66% L10 74%",
-   "after": "L1 91% L3 89% L10 98%",
-   "note": "1/13 -> 3/13 (Level 10 1/17 -> 4/17); use L1 70% L3 66% L10 74% -> L1 91% L3 89% L10 98%."
-  },
-  {
    "id": "timber-wolf-pack",
    "pkg": "balroad12",
    "map": 21,
@@ -3004,111 +2690,6 @@
    "before": "L1 85% L3 83% L10 85%",
    "after": "L1 89% L3 94% L10 90%",
    "note": "2/7 -> 2/8 (Level 10 3/10 -> 3/10); raised pack 2 -> 2, L7 3; use L1 85% L3 83% L10 85% -> L1 89% L3 94% L10 90%."
-  },
-  {
-   "id": "trapdoor-spider",
-   "pkg": "balroad12",
-   "map": 32,
-   "from": {
-    "attack": 2,
-    "health": 8,
-    "effects": {
-     "poison": 1,
-     "web": 2
-    },
-    "levelBonus": {
-     "4": {
-      "health": 1
-     },
-     "7": {
-      "health": 1,
-      "skills": {
-       "poison": 2
-      }
-     },
-     "10": {
-      "attack": 1
-     }
-    }
-   },
-   "to": {
-    "attack": 3,
-    "health": 10,
-    "effects": {
-     "poison": 2,
-     "web": 2
-    },
-    "levelBonus": {
-     "4": {
-      "health": 1,
-      "skills": {
-       "poison": 3
-      }
-     },
-     "7": {
-      "health": 1
-     },
-     "10": {
-      "attack": 1,
-      "skills": {
-       "poison": 4
-      }
-     }
-    }
-   },
-   "before": "L1 67% L3 63% L10 70%",
-   "after": "L1 93% L3 87% L10 93%",
-   "note": "2/8 -> 3/10 (Level 10 3/10 -> 4/12); raised poison 1, L7 2 -> 2, L4 3, L10 4; use L1 67% L3 63% L10 70% -> L1 93% L3 87% L10 93%."
-  },
-  {
-   "id": "whale-shark",
-   "pkg": "balroad12",
-   "map": 21,
-   "from": {
-    "attack": 4,
-    "health": 8,
-    "levelBonus": {
-     "3": {
-      "health": 2
-     },
-     "4": {
-      "health": 1
-     },
-     "7": {
-      "attack": 1,
-      "skills": {
-       "armor": 3
-      }
-     },
-     "10": {
-      "health": 2
-     }
-    }
-   },
-   "to": {
-    "attack": 5,
-    "health": 14,
-    "levelBonus": {
-     "3": {
-      "health": 3
-     },
-     "4": {
-      "health": 1
-     },
-     "7": {
-      "attack": 1,
-      "skills": {
-       "armor": 3
-      }
-     },
-     "10": {
-      "attack": 1
-     }
-    }
-   },
-   "before": "L1 66% L3 67% L10 70%",
-   "after": "L1 91% L3 93% L10 93%",
-   "note": "4/8 -> 5/14 (Level 10 5/13 -> 7/18); use L1 66% L3 67% L10 70% -> L1 91% L3 93% L10 93%."
   },
   {
    "id": "whip-spider",
@@ -3202,5 +2783,15 @@
    "after": "L1 97% L3 94% L10 91%",
    "note": "5/21 -> 6/21 (Level 10 6/26 -> 7/27); use L1 90% L3 87% L10 84% -> L1 97% L3 94% L10 91%."
   }
+ ],
+ "revertedInReview": [
+  "boar-rampager",
+  "marching-elephant",
+  "margay",
+  "rockslide-ram",
+  "stag-beetle",
+  "thornwood-palisade",
+  "trapdoor-spider",
+  "whale-shark"
  ]
 }
