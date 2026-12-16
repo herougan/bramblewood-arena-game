@@ -543,7 +543,7 @@
    "log": "/home/claude/wt-save/docs/design/savefast1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T13:46:20",
-   "updated": "2026-12-16T15:49:51",
+   "updated": "2026-12-16T16:00:56",
    "last_log_line": "(through the ui lock, 292 s); smoke 4 passed, 3 cached.",
    "review": "SHIP"
   },
@@ -583,9 +583,37 @@
    "agent": "a2785329d2af27d3f",
    "brief": "/home/claude/briefs/econ4.md",
    "log": "/home/claude/wt-econ4/docs/design/econ4-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T15:45:21",
-   "updated": "2026-12-16T15:45:21",
+   "updated": "2026-12-16T16:16:07",
+   "last_log_line": "- Smoke: run interrupted by a server restart; rerun below.",
+   "review": "FIX_FIRST"
+  },
+  {
+   "id": "TESTDEBT3",
+   "kind": "tests",
+   "branch": "testdebt3",
+   "worktree": "/home/claude/wt-td3",
+   "agent": "a8347f1c83e165e84",
+   "brief": "/home/claude/briefs/testdebt3.md",
+   "log": "/home/claude/wt-td3/docs/design/testdebt3-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T16:00:56",
+   "updated": "2026-12-16T16:00:56",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PERF2",
+   "kind": "perf",
+   "branch": "perf2",
+   "worktree": "/home/claude/wt-perf2",
+   "agent": "a782148e1d60ec149",
+   "brief": "/home/claude/briefs/perf2.md",
+   "log": "/home/claude/wt-perf2/docs/design/perf2-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T16:26:28",
+   "updated": "2026-12-16T16:26:28",
    "last_log_line": "",
    "review": ""
   }
