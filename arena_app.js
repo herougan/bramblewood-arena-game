@@ -5654,9 +5654,9 @@ const CARD_ID_RENAMED = {'ember-tetra-3caj': 'ember-tetra', 'phoenix-mushrooms-u
 // NET1_OVR:BEGIN (tests/net1-2026-11-12.js evaluates this block)
 // 2026-11-12 (package NET1, owner 00:43 "network optimisation ... support 10,000 concurrent players"): every load read the whole card_overrides
 // table (243 rows, ~310 KB of JSON, half of it deleted_snapshot copies of live cards nobody reads) and every tab asked for changes every 30 s.
-// Now this device keeps the rows it read (this build only, 12 h at most) and a load asks only for each row's id + updated_at, then reads in full
-// just the rows that changed; a row gone from the server is dropped. Admins still look every 30 s; players every 5 minutes (and on coming back
-// to the tab after 5 minutes). A reload always gets the latest.
+// Now this device keeps the rows it read (12 h at most; kept across deploys since SAVEFAST1) and a load asks only for each row's id + updated_at,
+// then reads just the rows whose updated_at changed; a row gone from the server is dropped. Admins look every 30 s; players every 5 minutes (and
+// on coming back to the tab after 5 minutes).
 const NET1_OVR_CACHE_KEY = 'bw_net1_ovr_cache_v1', NET1_OVR_CACHE_MAX_MS = 12 * 3600e3, NET1_OVR_DELTA_MAX = 80, NET1_OVR_POLL_PLAYER_MS = 5 * 60e3;
 // the cached rows + the server's [{id, updated_at}] -> {keep: cached rows still current, fetch: ids to read again}, or null: read everything
 function net1OvrPlan(cache, list, build, now){
@@ -15649,11 +15649,13 @@ function sync2BaseHold(rows, whole, uid){
 async function sync2BeforePush(ids){
   const uid = cloudUserId, got = []; if(typeof copiesOtherTab === 'function' && copiesOtherTab()) return false; // another tab saved the copies since this one
   let held = null; try{ held = localStorage.getItem(SYNC2_BASE_KEY + ':' + uid); }catch(e){ return false; }
-  if(ids.length > 100){ // SAVEFAST1 (2026-12-16): one account read, not 100-card chains
+  let all = false;
+  if(ids.length > 100){ // SAVEFAST1 (2026-12-16): one account read, not 100-card chains; 1000 rows or more (PostgREST's page) reads in chunks
     const want = new Set(ids), { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid);
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
-    got.push(...data.filter(r=> r && want.has(r.card_id))); }
-  else { const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids);
+    if(data.length < 1000){ got.push(...data.filter(r=> r && want.has(r.card_id))); all = true; } }
+  for(let i = 0; !all && i < ids.length; i += 100){
+    const { data, error } = await sbClient.from('player_card_unlocks').select('card_id, level, copies').eq('profile_id', uid).in('card_id', ids.slice(i, i + 100));
     if(error || !Array.isArray(data) || uid !== cloudUserId) return false;
     got.push(...data); }
   try{ if(localStorage.getItem(SYNC2_BASE_KEY + ':' + uid) !== held) return false; }catch(e){ return false; } // a write landed while the read was out: this answer is older
@@ -15662,10 +15664,13 @@ async function sync2BeforePush(ids){
   return true;
 }
 // Before a melt / fuse / disenchant, signed in: the card's row read and merged, so a copy spent or melted elsewhere is not spent again (offline: the spend goes on).
-// SAVEFAST1 (2026-12-16, B6): the tap waits 800 ms at most; a later read still merges (three-way)
-const SYNC2_SPEND_WAIT_MS = 800;
+// SAVEFAST1 (2026-12-16, B6): the tap waits 2 s at most; a read still out then merges later and sends the spend after it (its base move would stop the spend's own push)
+const SYNC2_SPEND_WAIT_MS = 2000;
 async function sync2ReadBeforeSpend(ids){
-  try{ if(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length) await Promise.race([sync2BeforePush(ids).catch(()=> false), new Promise(r=> setTimeout(r, SYNC2_SPEND_WAIT_MS))]); }catch(e){}
+  try{ if(!(sbClient && isSignedIn() && cloudSyncSettled() && cloudCopiesColumn !== false && copyModelReady && ids && ids.length)) return;
+    const read = sync2BeforePush(ids).catch(()=> false); let late = true;
+    await Promise.race([read.then(()=>{ late = false; }), new Promise(r=> setTimeout(r, SYNC2_SPEND_WAIT_MS))]);
+    if(late) read.then(ok=>{ if(ok && typeof cloudPushCardLevels === 'function') cloudPushCardLevels(); }); }catch(e){}
 }
 // SYNC2:END
 var cloudCopiesColumn = null; // null: not known yet; false: the server has no player_card_unlocks.copies column (not applied yet)
@@ -23812,7 +23817,7 @@ function tentQuickCount(id, prev){
 // Now each match has an id (m.matchUid, carried in the resume save); the moment its result is decided it is written down
 // (RESOLVED_MATCH_KEY, the last 60) and its resume save is dropped, a resume save of a decided match is never offered or loaded, the
 // rewards of a match already decided are never paid twice, and Quit / Forfeit / Auto-win and the results' buttons wait (locked) until
-// the result's rewards are recorded (m.rewardRecorded, and the server's share settled when there is one).
+// the result's own record is in (m.rewardRecorded); the server's share settles in the background (SAVEFAST1, matchRewardSettled).
 const RESOLVED_MATCH_KEY = 'bramblewood_resolved_matches_v1';
 function matchUidOf(m){ if(!m) return null; if(!m.matchUid) m.matchUid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); return m.matchUid; }
 function resolvedMatchIds(){ try{ const a = JSON.parse(localStorage.getItem(RESOLVED_MATCH_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }

@@ -139,3 +139,14 @@ Expected:
   - first run: pr-2026-10-23 and mobfix1-2026-12-15 passed; ED failed 1 of 136 (a static #9 check still on the old rule; fixed in 7591e30cf).
   - second run (`--e2e`): ed-2026-10-21, e2e/sync2_2026_12_15 and e2e/mobfix1_2026_12_15 passed (3 / 3).
 - App byte budget: +6.0 kB, dated note in tools/audit/budget.json; audit1-2026-12-06 passes.
+
+### Review round (coordinator, 2026-12-16): fix first
+1. Capped spend read: when the timer wins, the late read R1 can move the base under the spend's push R2 (R2's `held` check fails): the spend
+   stays unpushed. Fix: when the timer wins, `read.then(ok=> ok && cloudPushCardLevels())`.
+2. Cap 800 ms -> 2000 ms (cold reads reach 1.5 s); the remaining risk stated in SAVEFAST1-2.
+3. The >100 account read: PostgREST stops at 1000 rows; 1000 or more back: the 100-card chunks.
+4. Comments that contradicted the code rewritten (NET1 "a reload always gets the latest"; the results lock "the server's share settled").
+   SAVEFAST1-3: region us-east-1 (checked by the coordinator).
+5. Backlog line: the results reward is not retried on the next load if the tab closes before submit / claim.
+Done (review round): all five items. savefast1 54/54; the 3 new checks fail on 78a52a95a (1000-row page: 0 of 150 found; cap 800 ms;
+a late read pushed nothing) and pass now.

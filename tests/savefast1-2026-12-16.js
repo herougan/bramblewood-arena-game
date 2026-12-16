@@ -39,6 +39,7 @@ function fakeDb(tables, opts){
       const err = opts.fail && opts.fail(e); if(err) return {data: null, error: err};
       let rows = (tables[table] || []).slice();
       st.f.forEach(([op, k, v])=>{ rows = rows.filter(r=> op === 'in' ? v.includes(r[k]) : op === 'eq' ? r[k] === v : r[k] > v); });
+      if(opts.cap) rows = rows.slice(0, opts.cap); // PostgREST's page (max rows 1000)
       const cols = String(st.cols || '*').split(',').map(s=> s.trim());
       if(cols[0] !== '*') rows = rows.map(r=>{ const o = {}; cols.forEach(c=> o[c] = r[c] === undefined ? null : r[c]); return o; });
       return {data: st.single ? clone(rows[0] || null) : clone(rows), error: null};
@@ -238,13 +239,16 @@ ok(!/sf1ProgressMark|bw_progress_cloud_v1/.test(between('const PROGRESS_KEYS = [
 // ======================================================================= 4. SYNC2's read before a push
 {
   const rows = Array.from({length: 250}, (_, i)=> ({profile_id: 'u1', card_id: 'c' + i, level: 1, copies: []}));
-  const mk = ()=>{ const db = fakeDb({player_card_unlocks: rows}), ls = fakeStorage(); const sent = new Map();
+  const mk = (tbl, opts)=>{ const db = fakeDb({player_card_unlocks: tbl || rows}, opts), ls = fakeStorage(); const sent = new Map();
     const ctx = {sbClient: db, cloudUserId: 'u1', localStorage: ls, SYNC2_BASE_KEY: 'bramblewood_sync2_copy_base_v1', Set, Array, Object, JSON,
       copiesOtherTab: ()=> false, copyModelOn: ()=> true, cloudApplyCopyLevels: ()=> false, saveCardLevels(){}, net1CardSent: ()=> sent, net1CardRowKey: r=> String(r.level), sync2BaseRead: ()=> ({}), sync2BaseHold(){}};
     run(fnSrc('sync2BeforePush') + '\nthis.read = sync2BeforePush;', ctx); return {db, ctx, sent}; };
   let t = mk(); ok(await t.ctx.read(rows.map(r=> r.card_id)) === true && t.db.log.length === 1 && t.sent.size === 250, '4. 250 cards: one read of the account (' + t.db.log.length + ' requests)');
   t = mk(); await t.ctx.read(['c1', 'c2', 'c300']); ok(t.db.log.length === 1 && t.db.log[0].f.some(f=> f[0] === 'in') && t.sent.size === 2, '4. a few cards: one read of just those');
   t = mk(); await t.ctx.read(rows.slice(0, 150).map(r=> r.card_id)); ok(t.sent.size === 150, '4. the account read keeps only the asked cards');
+  // review 12-16: PostgREST answers 1000 rows at most; a full page means rows may be missing, so the 100-card chunks run instead
+  const big = Array.from({length: 1200}, (_, i)=> ({profile_id: 'u1', card_id: 'b' + i, level: 1, copies: []})), want = big.slice(1000, 1150).map(r=> r.card_id);
+  t = mk(big, {cap: 1000}); ok(await t.ctx.read(want) === true && t.db.log.length === 3 && t.sent.size === 150, '4. 1000 rows back (a full page): the 100-card chunks find all 150 asked cards (' + t.db.log.length + ' requests, ' + t.sent.size + ' found)');
 }
 
 // ======================================================================= 5. no tap waits on a save
@@ -259,8 +263,17 @@ ok(!/sf1ProgressMark|bw_progress_cloud_v1/.test(between('const PROGRESS_KEYS = [
   const ctx = {sbClient: {}, isSignedIn: ()=> true, cloudSyncSettled: ()=> true, cloudCopiesColumn: true, copyModelReady: true, Promise, setTimeout, sync2BeforePush: ()=> new Promise(()=>{})};
   if(run(lineOf('const SYNC2_SPEND_WAIT_MS') + '\n' + fnSrc('sync2ReadBeforeSpend') + '\nthis.spend = sync2ReadBeforeSpend; this.W = SYNC2_SPEND_WAIT_MS;', ctx)){
     const t0 = Date.now(); await ctx.spend(['c1']); const dt = Date.now() - t0;
-    ok(ctx.W <= 1000 && dt < ctx.W + 300, `5. a melt / fuse waits ${dt} ms at most for a read that never answers (cap ${ctx.W} ms)`);
+    ok(ctx.W === 2000 && dt >= ctx.W - 50 && dt < ctx.W + 300, `5. a melt / fuse waits ${dt} ms at most for a read that never answers (cap ${ctx.W} ms: cold reads reach 1.5 s)`);
     ctx.sync2BeforePush = ()=> Promise.reject(new Error('boom')); ok(await ctx.spend(['c1']) === undefined, '5. a failed read never throws into the tap');
+  }
+  // review 12-16: a read that loses the race moves the base when it lands, which stops the spend's own push; so it sends the cards after it merged
+  { const mk2 = (ms, okv)=>{ const c = {sbClient: {}, isSignedIn: ()=> true, cloudSyncSettled: ()=> true, cloudCopiesColumn: true, copyModelReady: true, Promise, setTimeout, pushes: 0,
+      sync2BeforePush: ()=> new Promise(r=> setTimeout(()=> r(okv), ms)), cloudPushCardLevels(){ c.pushes++; }};
+      run(lineOf('const SYNC2_SPEND_WAIT_MS').replace(/= \d+;/, '= 40;') + '\n' + fnSrc('sync2ReadBeforeSpend') + '\nthis.spend = sync2ReadBeforeSpend;', c); return c; };
+    let c = mk2(120, true); await c.spend(['c1']); const at0 = c.pushes; await sleep(150);
+    ok(at0 === 0 && c.pushes === 1, `5. a read slower than the cap: the tap goes on, and once the read has merged the cards are pushed (${at0} -> ${c.pushes})`);
+    c = mk2(5, true); await c.spend(['c1']); await sleep(60); ok(c.pushes === 0, '5. a read inside the cap: no extra push (the spend\'s own save sends it)');
+    c = mk2(120, false); await c.spend(['c1']); await sleep(150); ok(c.pushes === 0, '5. a late read that failed or was stale merges nothing and pushes nothing');
   }
   // no click handler awaits a push (the market's server retries need the server's answer and are excepted)
   const PUSH = /await (cloudPush\w*|livePushProgress|deckSyncFlush|handInFight|settleFightReward|cloudPullState|livePullProgress|sync2BeforePush)\(/;
