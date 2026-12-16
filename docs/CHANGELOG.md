@@ -6,6 +6,9 @@
 - **Players:** a few Maps 21-40 cards change places (Owl Sentinel to the Shore, a swift and a skunk for the Golden Eagle in Map 24's fights, tundra cards on Map 38). Expose, Prepare now premiere on 22, Daunt on 28.
 - `canonical/map-skills.json` (6 rows), `canonical/map-pools.json`, fight decks 68-x, 20-5, 21-5, `docs/design/skalign2-2026-12-17.md`, decisions SKALIGN2-1/2.
 
+## 2026-12-17 Package GUARDZ1 - Guardian plates behind every card (owner 23:47)
+- **Players:** a Guardian's grey plates now paint under the cards beside it (Guardians too) and still show in the gaps; before, two Guardians in a row covered each other's edges. The sheen, break animation and the plates following a lunge are unchanged. A lunging Guardian keeps its own top layer.
+- **Code:** one CSS block in arena_template.html (a resting Guardian card is no stacking context; tile level 1, plates level 0); `tests/guardz1-2026-12-16.js` hit-tests a three-Guardian row at 390 / 1366, light and dark; pictures in `docs/screens/guardz1/`.
 ## 2026-12-16 Package PREMIER2 - every Maps 0-40 map premieres a skill (proposal, owner 23:07)
 - **Nothing player-visible.** Measured the skills each map premieres, counting side maps at the map they open after. Before: the 7 side maps that open by Map 40 premiere nothing on the sheet (no row); Maps 21 and 24 premiere 5. Proposed: none of the owner's picks move. The Owl Sentinel goes 21→22 (Expose, Prepare). The Golden Eagle leaves 24 (Daunt premieres on 28). New side rows: Glimmer Depths Electricity, Deep Dark Inherent Darkness, Mycelium Deep Poison Barbs and Fire Bolt, Grotto Stealth, Sunken Grove Tangle (Murgle Mayhem exempt). Three suggested skills: Earthquake (Volcano Lair), Darksight (Grotto), Immunity (Sunken Grove).
 - Files: `docs/design/premier2-2026-12-16.md`, `canonical/map-skills.premier2-proposal.json` (the live sheet is untouched), decisions PREMIER2-1 and PREMIER2-2, log `docs/design/premier2-log-2026-12-16.md`.

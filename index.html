@@ -7093,8 +7093,10 @@
                  color-mix(in srgb, var(--rarity-a, var(--surface-border)) 88%, #1c1710);}
   .battlefield .board-card.is-leader::before{inset:-7px; padding:3px; border-radius:14px;}
   .board-row > .board-card:not(.is-attacking):not(.is-entering){z-index:1;}
-  .board-row > .board-card.has-guard:not(.is-attacking):not(.is-entering){z-index:0;}
-  .board-row > .board-card.is-leader:not(.is-attacking):not(.is-entering){z-index:0;}
+  .board-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering){z-index:auto; isolation:auto;}
+  .board-card:is(.has-guard, .is-leader) > :is(.card-tile, .fly-body){position:relative; z-index:1;}
+  .board-card:is(.has-guard, .is-leader) > .guard-plates{z-index:0;}
+  .board-row > .board-card.is-leader::before{z-index:2;} .board-row > .board-card .leader-mark{z-index:2;}
   .board-card.is-leader::before{transition:opacity .3s ease;} .board-card.is-leader.is-entering::before{opacity:0;}
   .board-card .guard-plates.is-broken{visibility:hidden;}
   .board-card.has-guard .guard-plates i{overflow:hidden;}
