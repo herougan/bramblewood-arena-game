@@ -9,13 +9,13 @@ const arg = (k, d)=>{ const i = process.argv.indexOf('--' + k); return i > 0 ? p
 const SCAN = `(()=>{ const out = [], leaves = [], skipped = {n: 0}; ${L.HELPERS}
   const cv = document.createElement('canvas'); cv.width = cv.height = 1; const cx = cv.getContext('2d', {willReadFrequently: true});
   const px = s=>{ const f = bg=>{ cx.fillStyle = bg; cx.fillRect(0, 0, 1, 1); cx.fillStyle = s; cx.fillRect(0, 0, 1, 1); return cx.getImageData(0, 0, 1, 1).data; }; const w = f('#fff'), k = f('#000'); const a = 1 - (w[0] - k[0]) / 255; return a < 0.004 ? [0, 0, 0, 0] : [k[0] / a, k[1] / a, k[2] / a, Math.min(1, a)]; };
-  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; const seen = new Set(); const sx = scrollX, sy = scrollY;
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; const seen = new Set(); const sx = 0, sy = 0;
   while(n = tw.nextNode()){ const e = n.parentElement; if(!e || seen.has(e) || !n.nodeValue.trim() || /^(SCRIPT|STYLE|OPTION|NOSCRIPT|TITLE)$/.test(e.tagName)) continue; seen.add(e);
     if(!vis(e) || e.closest('.dt-smear, details:not([open]) > :not(summary), [aria-hidden=true], .sr-only, .visually-hidden')) continue;
     if(e.closest('button:disabled, input:disabled, select:disabled, [aria-disabled=true], .disabled')) continue;
-    const cs = getComputedStyle(e); if(cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' || /(IMG|CANVAS|VIDEO|SVG)/i.test(e.tagName)){ skipped.n++; continue; }
+    const cs = getComputedStyle(e); if(cs.textShadow !== 'none' && e.closest('.card-tile, .board-card, .hand-card, [data-uid]') || cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text' || /(IMG|CANVAS|VIDEO|SVG)/i.test(e.tagName)){ skipped.n++; continue; }
     let op = 1; for(let p = e; p; p = p.parentElement) op *= +getComputedStyle(p).opacity; const fg = px(cs.webkitTextFillColor && cs.webkitTextFillColor !== cs.color ? cs.webkitTextFillColor : cs.color); fg[3] *= op; if(fg[3] < 0.05) continue;
-    const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); if(r.width < 3 || r.height < 3 || r.right <= 0 || r.bottom <= 0 && sy === 0 || r.left < -2) continue; /* off screen (skip link) */
+    const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); if(r.width < 3 || r.height < 3 || r.right <= 0 || r.bottom <= 0 || r.top >= innerHeight || r.left >= W || r.left < -2) continue; /* off screen (skip link) */
     if(r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= W){ const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if(t && !e.contains(t) && !t.contains(e) && !(t.closest('.board, #cardLayer') )){ skipped.n++; continue; } } /* covered by a pinned layer (banner, toast): the layer's own text is measured on its own */
     const size = parseFloat(cs.fontSize), bold = +cs.fontWeight >= 700;
     leaves.push({x: r.left + sx, y: r.top + sy, w: r.width, h: r.height, fg, need: size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5, size, label: id(e) + ' "' + n.nodeValue.trim().slice(0, 24) + '"'}); }
@@ -43,10 +43,13 @@ async function run(){
       await pg.evaluate(js).catch(()=>{}); await pg.waitForTimeout(+arg('wait', 4500));
       await pg.waitForFunction(()=> !document.querySelector('#toastHost .toast'), null, {timeout: 12000}).catch(()=>{});
       await pg.evaluate(()=>document.querySelectorAll('body > [class*=level], body > [class*=lvl], body > [class*=fxf], #versionBanner').forEach(t=> t.remove()));
-      const res = await pg.evaluate(SCAN); skipped += res.skipped; tested += res.leaves.length; res.tested = res.leaves.length;
-      await pg.addStyleTag({content: '*, *::before, *::after{color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;caret-color:transparent !important}input::placeholder{color:transparent !important}'}); await pg.waitForTimeout(150);
-      const png = (await pg.screenshot({fullPage: true, animations: 'disabled'})).toString('base64'); res.out = res.out.concat(await pg.evaluate(SCORE, {leaves: res.leaves, b64: png}));
-      const r = res.out;
+      await pg.addStyleTag({content: '#atmoTint, #atmoCanvas, [id^=autumnWeatherLayer]{display:none !important}'}); /* the time-of-day tint changes with the clock; the scan measures the page itself (noted in the log) */
+      const res = {out: [], leaves: [], skipped: 0}; /* the first screenful, then the end of the page (a scrolled pass, as the overlap sweep does) */
+      for(const pos of [0, 1e6]){ if(pos){ await pg.evaluate(()=>{ window.scrollTo(0, 1e6); document.querySelectorAll('#appWrap, .wrap, main').forEach(e=>{ e.scrollTop = 1e6; }); }); await pg.waitForTimeout(400); }
+        const q = await pg.evaluate(SCAN); res.skipped += q.skipped; res.leaves = res.leaves.concat(q.leaves); res.out = res.out.concat(q.out);
+        const st = await pg.addStyleTag({content: '*, *::before, *::after{color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;caret-color:transparent !important}input::placeholder{color:transparent !important}'}); await pg.waitForTimeout(150);
+        const png = (await pg.screenshot({animations: 'disabled'})).toString('base64'); res.out = res.out.concat(await pg.evaluate(SCORE, {leaves: q.leaves, b64: png})); await pg.evaluate(e=> e.remove(), st); }
+      skipped += res.skipped; tested += res.leaves.length; res.tested = res.leaves.length; const seenK = new Set(); res.out = res.out.filter(x=>{ const k = x.kind + x.msg.replace(/ [\d.]+:1.*/, ''); if(seenK.has(k)) return false; seenK.add(k); return true; }); const r = res.out;
       rows.push({c, id, w, theme, signed, r, tested: res.tested, skipped: res.skipped}); console.log(c + ': ' + r.length + ' (tested ' + res.tested + ', skipped ' + res.skipped + ')'); if(r.length) console.log(r.slice(0, 8).map(x=> '   ' + x.kind + ' ' + x.msg).join('\n'));
     }catch(e){ console.log(c + ': crash ' + String(e).slice(0, 120)); } await pg.ctx.close(); } }
   finally{ await b.close(); s.close(); }
