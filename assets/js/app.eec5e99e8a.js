@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'a6e32253b4d1', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '2a1fb1ee1fb2', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -10017,15 +10017,18 @@ var cloudShardsColumn = null;
 var cloudBlossomsColumn = null;
 function cloudBlossomsColumnMissing(error){ return !!error && /blossoms/i.test(error.message || ''); }
 function cloudShardsColumnMissing(error){ return !!error && (/raid_shards/i.test(error.message || '') || error.code === 'PGRST204' || error.code === '42703'); }
+var cloudShardsHoldUntil = 0;
+function cloudShardsRefused(error){ return !!error && error.code !== 'PGRST204' && error.code !== '42703' && /raid_shards/i.test(error.message || '') && !/could not find|column/i.test(error.message || ''); }
 function cloudPushCurrencies(){
   if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return;
   if(cloudCurPushQueued) return cloudCurPushQueued;
   const send = ()=>{ cloudCurPushQueued = null; if(!sbClient || !isSignedIn() || !cloudSyncSettled()) return Promise.resolve();
     const row = { profile_id: cloudUserId, gold: myCurrencies.gold, gems: myCurrencies.gems, dust: myCurrencies.dust, metal: myCurrencies.metal||0, raid_points: myCurrencies.raidPoints||0, raid_points_updated_at: myCurrencies.raidPointsUpdatedAt||new Date().toISOString() };
-    if(cloudShardsColumn !== false) row.raid_shards = raidShardsClean(myCurrencies.raidShards);
+    if(cloudShardsColumn !== false && Date.now() >= cloudShardsHoldUntil) row.raid_shards = raidShardsClean(myCurrencies.raidShards);
     if(cloudBlossomsColumn !== false) row.blossoms = Math.max(0, Math.floor(myCurrencies.blossoms || 0));
     const retry = (error, n)=>{ let again = false;
       if(row.blossoms != null && cloudBlossomsColumnMissing(error)){ cloudBlossomsColumn = false; delete row.blossoms; again = true; }
+      else if(row.raid_shards && cloudShardsRefused(error)){ cloudShardsHoldUntil = Date.now() + 600000; delete row.raid_shards; again = true; }
       else if(row.raid_shards && cloudShardsColumnMissing(error)){ cloudShardsColumn = false; delete row.raid_shards; again = true; }
       if(!again || n > 2) return; return sbClient.from('player_currencies').upsert(row).then(r=>{ const e = r && r.error; if(e) return retry(e, n + 1); }, ()=>{}); };
     return sbClient.from('player_currencies').upsert(row).then(r=>{ const error = r && r.error;
@@ -13317,6 +13320,7 @@ function liveRefuse(cfg, errs){
     ch.on('broadcast', {event:'look'}, bye);
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
   showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
+  if(!cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000){ liveRefuse.requeuedAt = Date.now(); findLiveRankedMatch(); }
 }
 function liveCopyProblemText(counts){ const defs = getCardDefs(), cap = id=> Ghosts.capOf(defs[id]), id = Ghosts && Object.keys(counts || {}).find(k=> defs[k] && k !== HERO_ID && (counts[k] | 0) > cap(k));
   return id ? deckCopyProblemText({id, n: counts[id] | 0, cap: cap(id)}) : ''; }
@@ -13353,6 +13357,7 @@ function startLiveRankedMatch(cfg){
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
   liveMatchSub = liveMatchChannel(cfg.matchId);
+  if(!cfg.friendly) liveDisputeWatch(matchState);
   renderPlay();
   if(cfg.role==='host') broadcastLiveState();
 }
@@ -13425,7 +13430,7 @@ function leaveLiveMatch(){
   const m = matchState;
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
-    if(sbClient && m.liveMatchId) sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId}).then(()=>{}, ()=>{});
+    if(sbClient && m.liveMatchId) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
   }
   cleanupLiveMatch();
 }
@@ -13465,6 +13470,33 @@ function liveTakeRating(m, r){
   m.liveRatingDelta = Math.round(r - myRating); myRating = r; saveRatingLocal(); m.liveRankAfter = rankForRating(myRating);
 }
 function liveResultRefresh(m){ try{ const el = matchState === m && document.querySelector('.winloss-card .live-result'); if(el) el.outerHTML = liveResultHTML(m); }catch(e){} }
+const LIVE_DISPUTE_POLL_MS = 25000, LIVE_DISPUTE_GRACE_MS = 15000;
+function liveDisputeWatch(m){ setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS); }
+async function liveDisputeCheck(m){
+  if(matchState !== m || m.over || m.liveReported || m.liveDisputeAt || !sbClient) return;
+  if(!document.hidden) try{
+    const { data, error } = await sbClient.from('live_matches').select('status, reports').eq('id', m.liveMatchId).maybeSingle();
+    if(!error && data && data.status !== 'active') return;
+    if(!error && data && data.reports && data.reports[m.liveOpponentId] && matchState === m && !m.over && !m.liveReported){
+      m.liveDisputeAt = Date.now();
+      if(m.liveRole === 'peer') sendLiveIntent({type: 'sync', fromSeat: m.liveMySeat});
+      setTimeout(()=> liveDispute(m), LIVE_DISPUTE_GRACE_MS); return; }
+  }catch(e){}
+  setTimeout(()=> liveDisputeCheck(m), LIVE_DISPUTE_POLL_MS);
+}
+function liveDisputeSend(m){
+  m.liveReported = true; liveReportCancel();
+  return sbClient.rpc('dispute_live_match', {p_match_id: m.liveMatchId}).then(r=> r.error && rpcMissing(r.error)
+    ? sbClient.rpc('report_live_match_result_v2', {p_match_id: m.liveMatchId, p_winner_id: null}) : r)
+    .then(r=> r && !r.error ? r.data : null, ()=> null);
+}
+async function liveDispute(m){
+  if(matchState !== m || m.over || m.liveReported) return;
+  const d = await liveDisputeSend(m);
+  if(matchState !== m) return;
+  showToast(d && d.status === 'done' && !d.winner_id ? TX('toast.secrev3-disputed') : TX('dialog.your-opponent-left-the-match'), 'warn');
+  cleanupLiveMatch(); matchState = null; renderPlay();
+}
 const ASYNC_RUN_KEY = 'bramblewood_async_run_v1';
 const ASYNC_GHOSTS_KEY = 'bramblewood_async_ghosts_v1';
 const Ghosts = (typeof BramblewoodGhosts!=='undefined') ? BramblewoodGhosts : null;
@@ -48448,6 +48480,7 @@ async function marketLoad(){
   if(!sbClient){ Market.listings = []; return; }
   Market.loading = true;
   try{
+    if(isSignedIn()) await marketClaimProceeds();
     let q = sbClient.from('market_listings').select('*').eq('status','active');
     q = Market.sort==='new' ? q.order('created_at', {ascending:false}) : q.order('price', {ascending: Market.sort!=='dear'});
     const { data, error } = await q.limit(200); if(error) throw error;
@@ -48456,7 +48489,7 @@ async function marketLoad(){
     if(isSignedIn()){
       const { data: mine, error: mineErr } = await sbClient.from('market_listings').select('*').eq('seller_id', cloudUserId).order('created_at', {ascending:false}).limit(60);
       Market.mine = mine || []; Market.mineError = !!mineErr;
-      await marketClaimProceeds();
+      marketCopiesBack(Market.mine);
     }
   }catch(err){ Market.listings = []; Market.error = socialErrText(err); }
   Market.loading = false;
@@ -48479,6 +48512,24 @@ function marketErrText(err){
   if(/price out of range/i.test(raw)) return 'Pick a price from 1 to 100,000.';
   if(/sign in required|not authenticated/i.test(raw)) return 'Sign in to use the Flea Market.';
   return socialErrText(err);
+}
+let marketEscrowOff = false;
+function marketCreateListing(args, uid){
+  if(marketEscrowOff) return rpcV2('create_listing', args);
+  return sbClient.rpc('create_listing_v3', Object.assign({p_copy: uid || null}, args)).then(r=>{
+    if(r.error && rpcMissing(r.error)){ marketEscrowOff = true; return rpcV2('create_listing', args); } return r; });
+}
+function marketEscrowOf(row){ const e = row && row.escrow; return e && typeof e === 'object' && typeof e.u === 'string' && /^[\w-]{1,40}$/.test(e.u) ? e : null; }
+function marketCopyFrom(id, e, c){
+  c = c || {foil: false}; const b = copyBaseLevelOf(id), L = Math.max(0, Math.min(LIMIT_BREAK_LEVEL, e.l == null ? b : e.l | 0)), i = Math.min(L, Math.max(0, e.i | 0));
+  copyRekey(id, c, e.u); c.level = L; if(L < b) c.hatch = 1; else delete c.hatch; if(i > 0) c.free = i; else delete c.free;
+  if(e.f){ c.foil = true; if(typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f)) c.finish = e.f; } if(e.s) c.shiny = true;
+  return c;
+}
+const marketBackSeen = new Set();
+function marketCopiesBack(rows){
+  const ids = (rows || []).filter(l=> l && l.status === 'expired' && marketEscrowOf(l) && !marketBackSeen.has(l.id)).map(l=>{ marketBackSeen.add(l.id); return l.card_id; });
+  if(ids.length) try{ sync2ReadBeforeSpend(Array.from(new Set(ids))); }catch(e){}
 }
 async function marketClaimProceeds(){
   try{
@@ -48529,7 +48580,7 @@ function marketMineHTML(){
   if(Market.error || Market.mineError) return netErrorHTML(Market.error || TX('net.market-mine-failed'), 'marketMine', marketRetry);
   const mine = Market.mine||[];
   if(!mine.length) return '<p class="fr-empty">You haven’t listed anything yet.</p>';
-  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled'};
+  const label = {active:'For sale', sold:'Sold', cancelled:'Cancelled', expired: TX('ui.secrev3-expired')  };
   return mine.map(l=>{ const d = Registry.card(l.card_id) || {name:l.card_id, icon:'❔'};
     return `<div class="fr-row"><div class="fr-avatar">${cardIcoHTML(d)}</div><div class="fr-main"><div class="fr-name">${escapeHtml(d.name)}${l.foil?' ✨':''}</div><div class="fr-sub">${label[l.status]||l.status} · ${priceHTML(l.price, l.currency)}${l.status==='sold'?' · '+relTime(l.sold_at):''}</div></div>
       <div class="fr-actions">${l.status==='active'?`<button type="button" class="btn small" data-mk-cancel="${l.id}">Cancel</button>`:''}</div></div>`; }).join('');
@@ -48570,12 +48621,15 @@ function renderMarketInto(body){
       if(!(await bwAsk(TX('dialog.buy-for', {v1: d?d.name:'this card', price: l.price, v3: (CURRENCY_META[l.currency]||{}).label||''})))) return;
       t.disabled = true;
       try{
-        let { error } = await rpcV2('buy_listing', {p_id: l.id});
-        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ error } = await rpcV2('buy_listing', {p_id: l.id})); }
+        let { data, error } = await rpcV2('buy_listing', {p_id: l.id});
+        if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
-        unlockCardForPlayer(l.card_id, 'market');
-        if(l.foil){ const c = myCardCopies[l.card_id]; if(c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
+        const e = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length;
+        unlockCardForPlayer(l.card_id, 'market', e ? {shiny: !!e.s} : undefined);
+        { const c = myCardCopies[l.card_id];
+          if(e){ if(c && c.length > n0){ marketCopyFrom(l.card_id, e, c[c.length - 1]); saveCardCopies(); } }
+          else if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
       }catch(err){ t.disabled = false; showToast(marketErrText(err), 'error'); await marketLoad(); renderMarketInto(body); }
@@ -48586,7 +48640,8 @@ function renderMarketInto(body){
       try{
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
-        myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies();
+        const e = marketEscrowOf(data);
+        myCardCopies[data.card_id].push(e ? marketCopyFrom(data.card_id, e) : {foil: !!data.foil}); saveCardCopies();
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }
@@ -48606,8 +48661,8 @@ function renderMarketInto(body){
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     try{
       const args = {p_card: id, p_foil: foil, p_price: Market.sellPrice, p_currency: Market.sellCurrency};
-      let { error } = await rpcV2('create_listing', args);
-      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id);   await cloudPushCardLevels(); ({ error } = await rpcV2('create_listing', args)); }
+      let { error } = await marketCreateListing(args, uid);
+      if(error && /you do not own this card/i.test(String(error.message||''))){ net1CardSent().delete(id);   await cloudPushCardLevels(); ({ error } = await marketCreateListing(args, uid)); }
       if(error) throw error;
       myCardCopies[id] = (myCardCopies[id]||[]).filter((c, i)=> uid ? !c || c.uid !== uid : i !== idx); saveCardCopies();
       showToast(TX('toast.listed-for', {v1: Registry.card(id).name, sellPrice: Market.sellPrice}), 'ok');

@@ -94,7 +94,7 @@ Benchmarks (sources at the end):
 |---|---|---|---|---|---|---|
 | H1 | The 📡 Live tab works for the owner | his first open | all cards show data within 10 s | published 12-16 | his first open | LIVEHUB1 |
 | H2 | Security highs closed | SECREV reports | 0 open highs; SECREV2-1 applied | 1 waiting (his apply) | his call | SECREV2 |
-| H3 | Security mediums closed | M2 market listing, M3 ranked claim, M4 currency writes | 0 open | 3 open | 12-23 | SECREV3 |
+| H3 | Security mediums closed | M2 market listing, M3 ranked claim, M4 currency writes | 0 open | 3 proposed, waiting for his apply (SECREV3-1: escrow, shard budget, dispute; client on the branch) | 12-23 | SECREV3 |
 | H4 | Releases are safe | canary per release | 100% PASS; 0 rollbacks | 4 of 4 today | ongoing | release |
 | H5 | Packages reviewed before merge | queue.json review field | 100% | 100% today | ongoing | all |
 
