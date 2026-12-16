@@ -83,8 +83,8 @@ Benchmarks (sources at the end):
 | ID | Objective | Measure | Target (benchmark) | Now | By | Package |
 |---|---|---|---|---|---|---|
 | G1 | Nothing overlaps or overflows | tools/ui/detect.py on every screen at 390 and 1366, light and dark | 0 | the CONQ2 tips | 12-19 | UISWEEP4 |
-| G2 | Text is readable | contrast scan | ≥ 4.5:1 (WCAG 2.2 AA) | TBM | 12-20 | A11Y2 |
-| G3 | Easy to tap | target scan | ≥ 24×24 CSS px (AA); main game buttons ≥ 44 | TBM | 12-20 | A11Y2 |
+| G2 | Text is readable | contrast scan | ≥ 4.5:1 (WCAG 2.2 AA) | 12-17 (A11Y2): `tools/ui/a11y.js` first full pass 193 findings in 248 states, final pass 4 (3 fixed), 1 left | 12-20 | A11Y2 |
+| G3 | Easy to tap | target scan | ≥ 24×24 CSS px (AA); main game buttons ≥ 44 | 12-17 (A11Y2): main `.btn` 42 -> 44 px, deck minus 22 -> 40 px hit area, "Other sign-in" 85x23 -> 98x40 | 12-20 | A11Y2 |
 | G4 | Owner-facing panels show one truth | the map / pack skill panels read the sheet only | 0 stale suggestion tiles | SKILL_RECS still shown | 12-17 | SKALIGN1 |
 | G5 | Unclear UI gets 10 options | design canvas per open screen question | 10 options for each | per item | ongoing | UI |
 | G6 | Translated | i18n tests: 12 packs | 100% keys | passing | ongoing | add-texts |
