@@ -34,7 +34,6 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-a11y.js", encoding="utf-8").rea
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-guild.js", encoding="utf-8").read()
 # 2026-12-02 (package PERSONAL2): the cosmetics catalogue (canonical/cosmetics.json) and its DOM-free rules (BramblewoodCosmetics)
 ghosts_src += "\nvar __COSMETICS__ = " + json.dumps(json.load(open(SCRATCH + "canonical/cosmetics.json", encoding="utf-8")), ensure_ascii=False, separators=(",", ":")) + ";\n" + open(SCRATCH + "bramblewood-cosmetics.js", encoding="utf-8").read()
-ghosts_src += "\n" + open(SCRATCH + "bramblewood-rogue.js", encoding="utf-8").read()  # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue), DOM-free
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-places.js", encoding="utf-8").read()  # 2026-11-13 (package UIFX1): BramblewoodPlaces, the places' entrances (switchTab's hook)
 # 2026-11-13 (package UIFX3): the story staging (window.StoryUI): dialogue as a scene (sides, nameplates, typing with a voice, moods,
 # vignette / letterbox / ambience) and the battlefield bubbles' pop. Defines functions only; arena_app.js's dialogue code calls it.
@@ -52,6 +51,9 @@ _sc_src = open(SCRATCH + "tools/skill_costs.js", encoding="utf-8").read()
 ghosts_src += "\n" + (_sc_src.split("\n", 1)[1] if _sc_src.startswith("#!") else _sc_src)
 raid_bosses_literal = json.dumps(json.load(open(SCRATCH + "canonical/raid-bosses.json", encoding="utf-8")), ensure_ascii=False)
 app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
+# 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
+# call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
+app_src += "\n" + open(SCRATCH + "bramblewood-rogue.js", encoding="utf-8").read()
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP
 # core + the Flip plugin are inlined as literal script content instead of a <script src=...>
