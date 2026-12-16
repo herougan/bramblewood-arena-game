@@ -975,9 +975,9 @@
    "agent": "a7871a36972bf685c",
    "brief": "/home/claude/briefs/balroad12.md",
    "log": "docs/design/balroad12-log-2026-12-17.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T05:19:25",
-   "updated": "2026-12-17T07:23:02",
+   "updated": "2026-12-17T07:27:54",
    "last_log_line": "(budget2's out-of-band list loses alpine-marmot). Trial rows deleted from docs/balance (copies in work/balroad12/rows; numbers above).",
    "review": "SHIP"
   }
