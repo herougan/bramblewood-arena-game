@@ -107,3 +107,14 @@ Classes: **stale** = a later owner decision or package changed the rule (re-poin
 - Final tree, run directly with the built-page preload (the lock refused: disk 2.3 GB, guard 3 GB, from 16:50 to 17:00): bugs1, eng14, eng19, fx3, fx4, daunt2, dec1, content18, packs3b, shields, faction2, econsk1, res4, eng28 all pass.
 - Browser, runner under the ui lock: reward-screens 130/130 (before the rebuild); pips2, uiorder1, mapskill pass on the rebuilt page.
 - Not run: smoke and vfxd (disk guard). Next run: `bash tools/pipeline/locked.sh --class ui node tests/run.js --smoke` and `--only '^tests/vfxd-2026-12-07'` once 3 GB are free.
+
+## Review fixes (coordinator, FIX FIRST)
+1. tests/lib/redesign.js `pipelineRefitTo` reads any stamp (`<date> SPEED1 refit | SKILL2 re-fit | PRICE6 re-fit (decision PRICE6-1): A/H -> A/H`), the "after a Nov / Dec line" condition only for the old 2026-10-31 stamp; still only when it is the note's last A/H line. Loop: the 816321c9c helper read a new-stamped note false (red), now true.
+2. arena_app.js `eng28DeckLeaderLive`: no generic Natural Leader pip on the board card boardIsLeader rings (looked up by bopts.live.uid through liveEngineCardByUid); hand, Codex and any other Natural Leader keep it. Check in pips2 (stand-in board: leader L1, second Natural Leader N2). Rebuilt.
+3. tools/skill2_apply_cards_2026_10_31.py `--cards <path>`; tests/testdebt3-2026-12-16.js (in run-all.sh): copy of cards.json, runs on 12-16, 12-16 again, 12-17: every note before is the start of the note after (plains-zebra keeps its lines after an old SPEED1 line), one line a day, the real file's sha unchanged; plus the stat pin on old / new / October-only / superseded stamps. 15/15.
+4. eng14 label names the three Bola carriers; the tool header says "on the same day".
+- Backlog: TESTDEBT3-BUG1..7 (Cottontail in Pack 1, rw5 source.tier, en8 source.map, profileGoogleBtn 85x23 (A11Y2), admin buttons at 360 px, hub search index 2533 KB, effects inventory ids).
+
+## Verification after the review (17:20-17:35, tests/run.js under locked.sh, disk ok)
+- Smoke: 4 passed, 3 cached (passed before on identical inputs), 0 failed.
+- 37 tests (vfxd, reward-screens, the 14, eng28, pips2, testdebt3, uiorder1, mapskill, the 19 shapedTo users): 33 passed; bf5 (30 / 4), bal9 (22 / 29), bal12 (23 / 25) fail exactly the checks they fail on CI run 49743860411 (known, in the sort); vfxd failed one timing check beside another test (five pops at 240 ms: tops 239-413, load 5-6), passed alone 48/48 (the climber check passes): flaky under load, not this change.
