@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 ok(/console1-2026-11-19/.test(fs.readFileSync(path.join(ROOT, 'tests/run-all.sh'), 'utf8')), 'run-all.sh lists this test');
 ok(/package CONSOLE1/.test(fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8')), 'CHANGELOG entry');
-ok(/while\(host\.children\.length >= 4\) host\.firstElementChild\.remove\(\);/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'toasts: at most 4 on screen (a burst of level rewards covered the screen)');
+ok(/while\(host\.children\.length >= \(innerWidth <= 560 \? 1 : 4\)\) host\.firstElementChild\.remove\(\);/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'toasts: at most 4 on screen (a burst of level rewards covered the screen)');
 
 // offline noise: a request the sandbox aborts, and the cloud layer saying so
 const NOISE = [/Failed to load resource/i, /net::ERR_(FAILED|INTERNET_DISCONNECTED|NAME_NOT_RESOLVED|BLOCKED)/i, /supabase|realtime|websocket|\bauth\b|auth\/v1|AuthApiError|AuthRetryableFetchError/i, /Failed to fetch|NetworkError|Load failed/i];
