@@ -19,7 +19,7 @@ const sleep = L.sleep;
 // ---- the fight signature: anything that moves
 const SIG = `(()=>{ const m = matchState; if(!m) return 'none'; const p = m.players || {}; const hp = k=> p[k] && p[k].hq ? (p[k].hq.hp + '/' + (p[k].hq.shield || 0)) : '-';
   const rows = k=> p[k] && p[k].row ? ['left','center','right'].map(s=> (p[k].row[s] || []).map(c=> c.uid + ':' + (c.hp != null ? c.hp : '')).join(',')).join('|') : '';
-  return [m.round, m.over ? 1 : 0, m.resolving ? 1 : 0, hp(1), hp(2), p[1] && p[1].hand ? p[1].hand.length : '-', rows(1), rows(2), document.querySelectorAll('.coach-tip, .modal, .bw-dialog').length, m.awaitingPass ? 1 : 0, m.autoplay ? 1 : 0].join(';'); })()`;
+  return [m.round, m.over ? 1 : 0, m.resolving ? 1 : 0, hp(1), hp(2), p[1] && p[1].hand ? p[1].hand.length : '-', rows(1), rows(2), document.querySelectorAll('.coach-tip, .modal, .bw-dialog').length, m.awaitingPass ? 1 : 0, m.autoplay ? 1 : 0, window.__logN || 0].join(';'); })()`;
 const CUR = `(()=>{ try{ return JSON.stringify(myCurrencies); }catch(e){ return '{}'; } })()`;
 const curDelta = (a, b)=>{ a = JSON.parse(a); b = JSON.parse(b); const d = {}; Object.keys(Object.assign({}, a, b)).forEach(k=>{ if(typeof (b[k]) === 'number' && b[k] !== (a[k] || 0)) d[k] = b[k] - (a[k] || 0); }); return d; };
 

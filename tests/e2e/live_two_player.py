@@ -63,7 +63,7 @@ async def run_match(browser, abandon=False):
     peer, perr, pdlg = await setup_page(browser, 'peer1', pages, 'host')
     pages['host'], pages['peer'] = host, peer
     deck = await host.evaluate("JSON.stringify(myDeckCounts)")
-    row = {'id':'m-test', 'player1_id':'host1', 'player2_id':'peer1', 'host_id':'host1', 'ranked':True,
+    row = {'id':'m-test', 'status':'active', 'player1_id':'host1', 'player2_id':'peer1', 'host_id':'host1', 'ranked':True,
            'player1_rating':1500, 'player2_rating':1500, 'player1_deck':json.loads(deck), 'player2_deck':json.loads(deck),
            'player1_character':'castle', 'player2_character':'castle', 'settings':{'battleMode':'gravity'}}
     await peer.evaluate("(row)=> enterLiveMatch(row)", row); await peer.wait_for_timeout(300)

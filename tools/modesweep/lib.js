@@ -26,7 +26,7 @@ async function open(b, url, w, h, o){ o = o || {};
     Object.keys(CARD_DEFS_BASELINE).forEach(id=>{ delete CARD_DEFS_BASELINE[id].unattainable; if(liveCards[id]) delete liveCards[id].unattainable; }); try{ invalidateCardDefs(); }catch(e){}
     FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); myDeckCounts = Object.assign({}, deck); Object.entries(deck).forEach(([id, k])=>{ for(let i = 0; i < k; i++) unlockCardForPlayer(id, 'test'); });
     myLeaderId = 'thistle-baron'; myCurrencies.energy = 60; saveCurrencies && saveCurrencies(); saveEnergyState({current: 60, lastRegenAt: Date.now()}); refreshEnergyHud();
-    window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; try{ skipTriggerLesson(); }catch(e){} }, {deck: DECK});
+    { const pl = pushLog; pushLog = ev=>{ window.__logN = (window.__logN || 0) + 1; return pl(ev); }; } /* the sweep's "is anything still happening" counter */ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; try{ skipTriggerLesson(); }catch(e){} }, {deck: DECK});
   return pg; }
 // ---- generic checks on what is on screen now (a visible, laid-out box) ----
 const SCAN = `(()=>{ const out = []; const vis = e=>{ const r = e.getBoundingClientRect(); if(r.width < 4 || r.height < 4) return false; const cs = getComputedStyle(e);
