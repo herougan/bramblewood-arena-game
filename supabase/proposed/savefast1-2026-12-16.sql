@@ -1,4 +1,4 @@
--- SAVEFAST1 (2026-12-16), objective B6 (server calls p95 <= 500 ms, no UI wait on a save). Status: NOT applied.
+-- SAVEFAST1 (2026-12-16), objective B6 (server calls p95 <= 500 ms, no UI wait on a save). Status: APPLIED 2026-12-16 17:00 SGT (owner 16:57 "Apply.").
 -- Waits for the owner's "apply it" (decision SAVEFAST1-1). Notes: supabase/proposed/savefast1-2026-12-16.md.
 -- Tested on a local Postgres 16 only: bash tools/savefast1/check_local.sh (results in docs/design/savefast1-log-2026-12-16.md).
 --
