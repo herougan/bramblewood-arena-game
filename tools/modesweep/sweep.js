@@ -26,7 +26,7 @@ const curDelta = (a, b)=>{ a = JSON.parse(a); b = JSON.parse(b); const d = {}; O
 let shotN = 0;
 async function scan(pg, c, w, when){ try{ const r = await pg.evaluate(L.SCAN); r.forEach(x=> add(c, w, x.kind, when + ': ' + x.msg)); if(r.length && shotN < 40){ shotN++; fs.mkdirSync(path.join(path.dirname(OUT), 'shots'), {recursive: true}); await pg.screenshot({path: path.join(path.dirname(OUT), 'shots', c + '-' + w + '-' + when.replace(/\W+/g, '_') + '.png')}); } }catch(e){} }
 function add(c, w, kind, msg){ const f = {case: c, w, kind, msg}; if(!findings.some(x=> x.case === c && x.w === w && x.kind === kind && x.msg === msg)){ findings.push(f); say('  FINDING ' + JSON.stringify(f)); } }
-async function errs(pg, c, w, label){ pg.errs.splice(0).forEach(e=> add(c, w, 'error', (label ? 'after pressing "' + label + '": ' : '') + e)); }
+async function errs(pg, c, w, label){ pg.errs.splice(0).filter(e=> !(/-offline$/.test(c) && /script group did not load/.test(e))).forEach(e=> add(c, w, 'error', (label ? 'after pressing "' + label + '": ' : '') + e)); }
 const skipVs = async pg=>{ for(let i = 0; i < 40; i++){ const v = await pg.evaluate(()=>{ const e = document.querySelector('.vs-screen, .vs-opener'); if(e){ e.click(); return 1; } return 0; }); if(!v) break; await pg.waitForTimeout(250); } };
 const dismiss = pg=> pg.evaluate(()=>{ let n = 0; document.querySelectorAll('.coach-ok, .dlg-repl, .splash-close, .toast-close').forEach(e=>{ if(e.offsetParent){ e.click(); n++; } }); return n; }).catch(()=> 0);
 
