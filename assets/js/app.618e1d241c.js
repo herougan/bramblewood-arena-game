@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'bd11af1168b0', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '150ea8bb0987', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13319,12 +13319,12 @@ function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCa
 function liveRefuse(cfg, errs){
   console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
   standardMatchActive = false; _stdDefsCache = null;
-  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(()=>{}, ()=>{});
+  const requeue = !cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000; if(requeue) liveRefuse.requeuedAt = Date.now();
+  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(r=>{ if(requeue && r && !r.error) findLiveRankedMatch(); }, ()=>{});
     const ch = sbClient.channel('live-match-'+cfg.matchId, {config:{broadcast:{self:false}}}), bye = ()=>{ try{ ch.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} };
     ch.on('broadcast', {event:'look'}, bye);
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
   showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
-  if(!cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000){ liveRefuse.requeuedAt = Date.now(); findLiveRankedMatch(); }
 }
 function liveCopyProblemText(counts){ const defs = getCardDefs(), cap = id=> Ghosts.capOf(defs[id]), id = Ghosts && Object.keys(counts || {}).find(k=> defs[k] && k !== HERO_ID && (counts[k] | 0) > cap(k));
   return id ? deckCopyProblemText({id, n: counts[id] | 0, cap: cap(id)}) : ''; }
@@ -48665,6 +48665,21 @@ function marketCopyFrom(id, e, c){
   if(e.f){ c.foil = true; if(typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f)) c.finish = e.f; } if(e.s) c.shiny = true;
   return c;
 }
+function marketTakeCopy(id, esc, n0, h0){
+  const a = myCardCopies[id] || (myCardCopies[id] = []), fresh = a.slice(n0);
+  if(h0 != null){ const held = loadPitchHeld(); if(held.length > h0){ held.splice(h0); try{ localStorage.setItem(PITCH_HELD_KEY, JSON.stringify(held)); }catch(e){} } }
+  if(a.some(c=> c && c.uid === esc.u)) fresh.forEach(c=> a.splice(a.indexOf(c), 1));
+  else if(fresh.length) marketCopyFrom(id, esc, fresh[0]);
+  else a.push(marketCopyFrom(id, esc));
+  if(!myUnlockedCardIds.has(id)){ myUnlockedCardIds.add(id); saveUnlockedCardIds(); }
+  saveCardCopies();
+}
+function marketGrantBought(l, data){
+  const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length, h0 = loadPitchHeld().length;
+  unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
+  if(esc) return marketTakeCopy(l.card_id, esc, n0, h0);
+  const c = myCardCopies[l.card_id]; if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); }
+}
 const marketBackSeen = new Set();
 function marketCopiesBack(rows){
   const ids = (rows || []).filter(l=> l && l.status === 'expired' && marketEscrowOf(l) && !marketBackSeen.has(l.id)).map(l=>{ marketBackSeen.add(l.id); return l.card_id; });
@@ -48764,11 +48779,7 @@ function renderMarketInto(body){
         if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
-        const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length;
-        unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
-        { const c = myCardCopies[l.card_id];
-          if(esc){ if(c && c.length > n0){ marketCopyFrom(l.card_id, esc, c[c.length - 1]); saveCardCopies(); } }
-          else if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
+        marketGrantBought(l, data);
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
       }catch(err){ t.disabled = false; showToast(marketErrText(err), 'error'); await marketLoad(); renderMarketInto(body); }
@@ -48780,7 +48791,7 @@ function renderMarketInto(body){
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
         const esc = marketEscrowOf(data);
-        myCardCopies[data.card_id].push(esc ? marketCopyFrom(data.card_id, esc) : {foil: !!data.foil}); saveCardCopies();
+        if(esc) marketTakeCopy(data.card_id, esc, myCardCopies[data.card_id].length); else { myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies(); }
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }

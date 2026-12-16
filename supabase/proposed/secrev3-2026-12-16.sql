@@ -174,8 +174,9 @@ end $function$;
 -- E2. Raid trophy shards: an hourly budget, as guard_currency_write has (medium).
 --   Evidence: guard_raid_shards caps +200 per raid per write and has no hourly budget, so a modified client adds 200 a write without end.
 --   Also found: a currency save is an upsert, and Postgres fires the BEFORE INSERT trigger before the UPDATE one; the INSERT branch measured
---   the whole balance as the gain (old = 0), so a player holding more than 200 shards of a raid could save no currency at all (the row is
---   refused whole). An honest claim already reaches 204 (Leading, 40 fights: 5 x 40 + 4, bramblewood-raid.js raidReward).
+--   the whole balance as the gain (old = 0), so every save of a player holding more than 200 shards of a raid is refused. The client then
+--   sends the row again without raid_shards (cloudShardsColumnMissing; APPLY1 record, client notes): the currencies save, but that raid's
+--   shards past 200 never sync. An honest claim already reaches 204 (Leading, 40 fights: 5 x 40 + 4, bramblewood-raid.js raidReward).
 --   Numbers from the live maxima: no player holds shards yet (every raid_shards {}; raid_attempts 0); the longest raid life on live is 182
 --   fights in one owner-cycle (an admin, goliath:core) = 5 x 182 + 4 = 914 shards in one claim -> 1,000 a raid a write; a player can claim
 --   this cycle's and the last cycle's lives together -> 2,000 an hour over all raids. Admins and server grants are exempt (as for currencies).
@@ -201,8 +202,9 @@ begin
 end $function$;
 revoke all on function public.guard_raid_shards() from public, anon, authenticated;
 
--- E2b. guard_blossoms has the same upsert flaw: its INSERT pass took the whole balance as the gain (refused over 2,000 blossoms, and added
---   the whole balance to the hourly budget on every save; live max 385, so nobody is blocked yet). Only that line changes.
+-- E2b. guard_blossoms has the same upsert flaw: its INSERT pass took the whole balance as the gain (every save over 2,000 blossoms refused, so
+--   the client resends without blossoms and they stop syncing; and each save adds the whole balance to the hourly budget; live max 385, so
+--   nobody has hit it yet). Only that line changes.
 create or replace function public.guard_blossoms() returns trigger
 language plpgsql security definer set search_path = '' as $function$
 declare gain bigint;

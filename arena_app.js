@@ -20190,13 +20190,14 @@ function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCa
 function liveRefuse(cfg, errs){
   console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
   standardMatchActive = false; _stdDefsCache = null;
-  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(()=>{}, ()=>{});
+  // SECREV3 (2026-12-16): ranked goes back into the queue, once in 2 minutes (a refused rival matched again cannot loop it), and only once the
+  // abandon has landed: find_ranked_match hands back your own match while it is still active
+  const requeue = !cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000; if(requeue) liveRefuse.requeuedAt = Date.now();
+  if(sbClient){ sbClient.rpc('abandon_live_match', {p_match_id: cfg.matchId}).then(r=>{ if(requeue && r && !r.error) findLiveRankedMatch(); }, ()=>{});
     const ch = sbClient.channel('live-match-'+cfg.matchId, {config:{broadcast:{self:false}}}), bye = ()=>{ try{ ch.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} };
     ch.on('broadcast', {event:'look'}, bye); // a side that joins later says hello with its look: tell it too
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
   showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
-  // SECREV3 (2026-12-16): ranked goes back into the queue, once in 2 minutes (a refused rival matched again cannot loop it)
-  if(!cfg.friendly && Date.now() - (liveRefuse.requeuedAt || 0) > 120000){ liveRefuse.requeuedAt = Date.now(); findLiveRankedMatch(); }
 }
 // Your side, before your deck is sent: the copy limits the opponent checks (a deck saved before a rarity move was refused there with no word why)
 function liveCopyProblemText(counts){ const defs = getCardDefs(), cap = id=> Ghosts.capOf(defs[id]), id = Ghosts && Object.keys(counts || {}).find(k=> defs[k] && k !== HERO_ID && (counts[k] | 0) > cap(k));
@@ -69524,6 +69525,24 @@ function marketCopyFrom(id, e, c){
   if(e.f){ c.foil = true; if(typeof e.f === 'string' && /^[a-z]{2,12}$/.test(e.f)) c.finish = e.f; } if(e.s) c.shiny = true;
   return c;
 }
+// The copy the server put in this account joins once: the copy just granted here (index n0 on) becomes it, else it is added. A card held
+// until pitching opens (unlockCardForPlayer only noted it) loses its held entry, or it would come a second time; a sync that brought it first wins.
+function marketTakeCopy(id, esc, n0, h0){
+  const a = myCardCopies[id] || (myCardCopies[id] = []), fresh = a.slice(n0);
+  if(h0 != null){ const held = loadPitchHeld(); if(held.length > h0){ held.splice(h0); try{ localStorage.setItem(PITCH_HELD_KEY, JSON.stringify(held)); }catch(e){} } }
+  if(a.some(c=> c && c.uid === esc.u)) fresh.forEach(c=> a.splice(a.indexOf(c), 1));
+  else if(fresh.length) marketCopyFrom(id, esc, fresh[0]);
+  else a.push(marketCopyFrom(id, esc));
+  if(!myUnlockedCardIds.has(id)){ myUnlockedCardIds.add(id); saveUnlockedCardIds(); }
+  saveCardCopies();
+}
+// A bought card: granted as before; the sale's copy (the answer's escrow) when the server has one
+function marketGrantBought(l, data){
+  const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length, h0 = loadPitchHeld().length;
+  unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
+  if(esc) return marketTakeCopy(l.card_id, esc, n0, h0);
+  const c = myCardCopies[l.card_id]; if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); }
+}
 // An expired listing's copy is back in the saved list under a uid no device has seen: one merge read per listing and page adds it once
 const marketBackSeen = new Set();
 function marketCopiesBack(rows){
@@ -69632,12 +69651,7 @@ function renderMarketInto(body){
         if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
-        // SECREV3 (2026-12-16): with the secrev3 SQL the sale put the listed copy in your saved collection: the copy granted here is that one
-        const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length;
-        unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
-        { const c = myCardCopies[l.card_id];
-          if(esc){ if(c && c.length > n0){ marketCopyFrom(l.card_id, esc, c[c.length - 1]); saveCardCopies(); } }
-          else if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
+        marketGrantBought(l, data); // SECREV3 (2026-12-16): with the secrev3 SQL the sale's copy, else a granted copy as before
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
       }catch(err){ t.disabled = false; showToast(marketErrText(err), 'error'); await marketLoad(); renderMarketInto(body); }
@@ -69649,7 +69663,7 @@ function renderMarketInto(body){
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
         const esc = marketEscrowOf(data); // SECREV3 (2026-12-16): with the secrev3 SQL the server put the copy back (a new uid): that same copy here
-        myCardCopies[data.card_id].push(esc ? marketCopyFrom(data.card_id, esc) : {foil: !!data.foil}); saveCardCopies();
+        if(esc) marketTakeCopy(data.card_id, esc, myCardCopies[data.card_id].length); else { myCardCopies[data.card_id].push({foil: !!data.foil}); saveCardCopies(); }
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }

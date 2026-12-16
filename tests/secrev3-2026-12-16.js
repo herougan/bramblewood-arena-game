@@ -6,12 +6,15 @@
 //   2. the market client before / after the SQL: create_listing_v3 with the copy's uid, else (rpcMissing) v2 as before, once
 //   3. the escrow round trip on the app's own SYNC2 code (two seller devices, a buyer, a fake cloud that does what the SQL does): a listed copy
 //      leaves both devices, a cancel brings back one copy, an expiry's copy comes back once (not again on the next page), a sale gives the
-//      buyer exactly one copy; no device ever holds more copies than the account
+//      buyer exactly one copy; no device ever holds more copies than the account. 3b (review): a buyer before pitching opens (the card held by
+//      unlockCardForPlayer) gets the sale's copy once, also after pitching opens; a copy a sync brought first is not doubled.
+//      SECREV3_MARKET_SRC=<file> swaps in another market block (the interrogation's old buy path: /tmp/secrev3-interrogate/old_market.js)
 //   4. the raid shards client: a refused shard write saves the rest of the row and holds the shards 10 minutes (before: the per-write cap;
 //      after: the hourly budget); a missing column still turns them off
 //   5. the dispute path: the other side's report while this board runs -> a sync ask, 15 s, a dispute (dispute_live_match, else a draw report
 //      before the SQL); the honest last state in time -> no dispute; a hidden tab reads nothing; a settled match stops the watch; leaving disputes
-//   6. a bad live deck: refused (RANKDECK1) and, ranked, back in the queue once in 2 minutes; friendly not
+//   6. a bad live deck: refused (RANKDECK1) and, ranked, back in the queue once in 2 minutes, only after the abandon landed (the server hands
+//      back the caller's own active match); a failed abandon: no re-queue; friendly not
 //   7. the two texts in the TEXT table and all 12 packs
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), cp = require('child_process');
@@ -79,10 +82,10 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
   ok(/let \{ error \} = await marketCreateListing\(args, uid\);/.test(sell) && /await cloudPushCardLevels\(\); \(\{ error \} = await marketCreateListing\(args, uid\)\);/.test(sell) && /c\.uid !== uid/.test(sell),
     '2. the sell form lists through it (and retries once after saving), the copy leaves this browser by uid');
   const buy = src.slice(src.indexOf('if(t.dataset.mkBuy){'), src.indexOf('if(t.dataset.mkCancel){'));
-  ok(/const esc = marketEscrowOf\(data\), n0 = \(myCardCopies\[l\.card_id\] \|\| \[\]\)\.length;/.test(buy) && /if\(esc\)\{ if\(c && c\.length > n0\)\{ marketCopyFrom\(l\.card_id, esc, c\[c\.length - 1\]\)/.test(buy) && /else if\(l\.foil && c && c\.length\)/.test(buy),
-    '2. a buy: the copy granted takes the server\'s copy (uid, level, looks) when the answer has one; else the foil flag as before');
+  ok(/marketGrantBought\(l, data\);/.test(buy) && /if\(esc\) return marketTakeCopy\(l\.card_id, esc, n0, h0\);/.test(marketBlock) && /if\(l\.foil && c && c\.length\)/.test(fnSrc('marketGrantBought')),
+    '2. a buy: the server\'s copy when the answer has one (marketGrantBought / marketTakeCopy); else the foil flag as before');
   const cancel = src.slice(src.indexOf('if(t.dataset.mkCancel){'), src.indexOf("const q = document.getElementById('mkQ')"));
-  ok(/myCardCopies\[data\.card_id\]\.push\(esc \? marketCopyFrom\(data\.card_id, esc\) : \{foil: !!data\.foil\}\)/.test(cancel), '2. a cancel: the copy the server put back (its uid), else a plain one as before');
+  ok(/if\(esc\) marketTakeCopy\(data\.card_id, esc, myCardCopies\[data\.card_id\]\.length\); else \{ myCardCopies\[data\.card_id\]\.push\(\{foil: !!data\.foil\}\)/.test(cancel), '2. a cancel: the copy the server put back (its uid, once), else a plain one as before');
   const load = fnSrc('marketLoad', 'async ');
   ok(/if\(isSignedIn\(\)\) await marketClaimProceeds\(\);/.test(load) && load.indexOf('marketClaimProceeds') < load.indexOf("from('market_listings')") && /marketCopiesBack\(Market\.mine\)/.test(load),
     '2. the market load claims first (it ends expired listings), then reads; expired copies are merged back');
@@ -96,7 +99,12 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
   const FNS = ['cloudPullState', 'cloudPushCardLevels', 'cloudCopiesColumnMissing', 'saveCardCopies'];
   const LINES = [/^var copiesSavedText = .*$/m, /^function copiesOtherTab\(\).*$/m].map(re=> (src.match(re) || [''])[0]).join('\n');
   ok(nf && net1 && sync2 && FNS.every(f=> fnSrc(f)), '3. the app\'s copy, NET1 and SYNC2 code is there');
-  const BASE = {x: {id: 'x', name: 'Otter Kit', attack: 3, health: 3, rarity: 'common'}};
+  const GRANT = (src.match(/^const PITCH_OPEN_KEY = .*$/m) || [''])[0] + '\nlet lastGrantWasShiny = false;\n'
+    + ['pitchingUnlocked', 'loadPitchHeld', 'maybeOpenPitching', 'unlockCardForPlayer', 'grantCardCopy', 'lifetimeDuplicates'].map(f=> fnSrc(f)).join('\n');
+  ok(GRANT.length > 2000 && /PITCH_HELD_KEY/.test(GRANT), '3. the app\'s grant, held-card and pitching code is there');
+  const MARKET_SRC = process.env.SECREV3_MARKET_SRC ? fs.readFileSync(process.env.SECREV3_MARKET_SRC, 'utf8') : marketBlock; // the interrogation swaps in the old buy path
+  const BASE = {x: {id: 'x', name: 'Otter Kit', attack: 3, health: 3, rarity: 'common'}, y: {id: 'y', name: 'Quarry Mole', attack: 4, health: 4, rarity: 'common', cost: 1},
+    z: {id: 'z', name: 'Ember Jackal', attack: 3, health: 4, rarity: 'common', cost: 1}};
   const fakeStorage = ()=>{ const m = new Map(); return {getItem: k=> m.has(k) ? m.get(k) : null, removeItem: k=> m.delete(k), setItem: (k, v)=> m.set(k, String(v))}; };
   // the fake cloud: player_card_unlocks rows, plus what the SQL's escrow functions do to them
   const cloud = {rows: []};
@@ -125,15 +133,21 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
       myCardDupsLifetime: {}, CARD_DUPS_LIFETIME_KEY: 'k', soonCheckMilestones(){}, cardBaseLevel: ()=> 1, cardSourceOf: ()=> ({kind: 'pack'}),
       statsAtLevel: (d, L)=> ({attack: d.attack + L, health: d.health + L}), hatchlingIds: ()=> new Set(), getCardLevel: id=> 1, getCardDefs: ()=> BASE,
       isSignedIn: ()=> true, cloudSyncSettled: ()=> true, saveMyDecks(){}, renderDeckSection(){}, myCurrencies: {}, saveCurrencies(){}, settleRaidPoints(){},
-      raidShardsClean: x=> x || {}, deckSyncPull: async ()=> true, rpcMissing: ()=> false, rpcV2(){}};
+      raidShardsClean: x=> x || {}, deckSyncPull: async ()=> true, rpcMissing: ()=> false, rpcV2(){},
+      // unlockCardForPlayer's other hooks (the real grant, held-card and pitching code runs below)
+      isEasterEgg: ()=> false, EASTER_EGG_GRANT_SOURCES: new Set(), UNATTAINABLE_ADMIN_SOURCES: new Set(['admin']), isUnattainable: ()=> false, isTutorialCopySource: ()=> false,
+      tutorialCopyLevel0(){}, factionCopyLevel0(){}, babyCopyLevel0(){}, eggChoiceForNewCopy(){}, noteSighted(){}, noteGainedForSwap(){}, logTxn(){}, canLeadDef: ()=> false,
+      loadDialogueFlags: ()=> ({}), CARD_UNLOCK_SOURCES: {}, SHINY_CHANCE: 0, SoundKit: {}, swapEligibleDef: ()=> false, queueDeckSwap(){},
+      loadConquestProgress: ()=> ({completed: []}), CONQUEST_MAPS: [], conquestNodeId: (m, k)=> m + ':' + k};
     ctx.localStorage.setItem('bramblewood_card_copy_model_v', '3');
     ctx.sbClient = cloud.client(()=> ctx.cloudUserId);
     vm.createContext(ctx);
     vm.runInContext(`var cloudUserId = ${JSON.stringify(uid)}, cloudCopiesColumn = null, myCardCopies = ${JSON.stringify(copies)}, myCardLevels = {},
       myUnlockedCardIds = new Set(${JSON.stringify(Object.keys(copies))}), myDecks = [], activeDeckId = null, myDeckCounts = {}, deckDirty = false, matchState = null, currentTab = 'home';\n`
-      + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + FNS.map(f=> fnSrc(f)).join('\n') + '\n' + marketBlock, ctx);
+      + LINES + '\n' + refine + '\n' + nf + '\n' + net1 + '\n' + sync2 + '\n' + FNS.map(f=> fnSrc(f)).join('\n') + '\n' + GRANT + '\n' + MARKET_SRC, ctx);
     ctx.ensureCopyModel(); ctx.copyModelSyncAll();
-    return {ctx, pull: ()=> ctx.cloudPullState(), push: ()=> ctx.cloudPushCardLevels(), uids: ()=> (ctx.myCardCopies.x || []).map(c=> c.uid).sort().join(','), n: ()=> (ctx.myCardCopies.x || []).length,
+    return {ctx, pull: ()=> ctx.cloudPullState(), push: ()=> ctx.cloudPushCardLevels(), uids: (id)=> (ctx.myCardCopies[id || 'x'] || []).map(c=> c.uid).sort().join(','), n: (id)=> (ctx.myCardCopies[id || 'x'] || []).length,
+      held: ()=> JSON.parse(ctx.localStorage.getItem('bramblewood_pitch_held_v1') || '[]').map(h=> h.id).join(','),
       drop: u=>{ ctx.myCardCopies.x = ctx.myCardCopies.x.filter(c=> c.uid !== u); ctx.saveCardCopies(); }}; // the sell form's removal by uid
   };
   const c3 = (u, l, x)=> Object.assign({uid: u, level: l, foil: false}, x || {});
@@ -145,10 +159,10 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
   let esc = sqlTake('seller', 'x', 'a2'); A.drop('a2'); await A.push(); await B.pull();
   ok(A.uids() === 'a1,a3' && B.uids() === 'a1,a3' && cloud.list('seller', 'x').map(e=> e.u).join() === 'a1,a3', `3. listed: the copy leaves the cloud and both devices (${A.uids()} / ${B.uids()})`);
   // cancel: the server puts it back under a new uid; the cancel answer's copy joins here
-  let back = sqlPut('seller', 'x', esc); A.ctx.myCardCopies.x.push(A.ctx.marketCopyFrom('x', back)); A.ctx.saveCardCopies(); await A.push(); await B.pull(); await A.pull();
+  let back = sqlPut('seller', 'x', esc); A.ctx.marketTakeCopy('x', back, A.n()); /* the cancel answer's copy */ await A.push(); await B.pull(); await A.pull();
   ok(A.n() === 3 && B.n() === 3 && cloud.list('seller', 'x').length === 3 && A.uids() === B.uids() && A.uids().includes(back.u), `3. cancelled: one copy back everywhere, 3 again, no fourth (${A.uids()} / ${B.uids()} / cloud ${cloud.list('seller', 'x').length})`);
   // cancel before the device's own push landed (its base still holds a2): the new uid still comes back, nothing is lost
-  esc = sqlTake('seller', 'x', back.u); A.drop(back.u); back = sqlPut('seller', 'x', esc); A.ctx.myCardCopies.x.push(A.ctx.marketCopyFrom('x', back)); A.ctx.saveCardCopies();
+  esc = sqlTake('seller', 'x', back.u); A.drop(back.u); back = sqlPut('seller', 'x', esc); A.ctx.marketTakeCopy('x', back, A.n()); /* the cancel answer's copy */
   await A.push(); await A.pull(); await B.pull(); ok(A.n() === 3 && B.n() === 3 && cloud.list('seller', 'x').length === 3, '3. list + cancel with no sync between: 3 copies everywhere');
   // expiry: the server puts the copy back while the seller is away; the next market load merges it in once
   esc = sqlTake('seller', 'x', 'a3'); A.drop('a3'); await B.pull(); // no push from A between: its base still holds a3
@@ -162,10 +176,26 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
   // a sale: the buyer's client grants a copy and gives it the server's copy
   esc = sqlTake('seller', 'x', 'a1' === A.uids().split(',')[0] ? A.uids().split(',').find(u=> u !== 'a1') : 'a1'); A.drop(esc.u || ''); await A.push();
   const C = device('buyer', {x: [c3('b1', 1)]}); await C.pull(); await C.push();
-  const sold = sqlPut('buyer', 'x', esc); const n0 = C.n(); C.ctx.myCardCopies.x.push({foil: false, uid: 'tmp1', level: 1}); // unlockCardForPlayer's new copy
-  if(C.n() > n0) C.ctx.marketCopyFrom('x', sold, C.ctx.myCardCopies.x[C.n() - 1]); C.ctx.saveCardCopies(); await C.push(); await C.pull();
-  ok(C.n() === 2 && cloud.list('buyer', 'x').length === 2 && C.uids().includes(sold.u) && !C.uids().includes('tmp1'), `3. sold: the buyer holds exactly one more copy, the server's (${C.uids()})`);
+  const sold = sqlPut('buyer', 'x', esc); C.ctx.marketGrantBought({card_id: 'x', foil: false}, {escrow: sold}); await C.push(); await C.pull();
+  ok(C.n() === 2 && cloud.list('buyer', 'x').length === 2 && C.uids().includes(sold.u), `3. sold: the buyer holds exactly one more copy, the server's (${C.uids()})`);
   await B.pull(); ok(B.n() === 2 && A.n() === 2 && cloud.list('seller', 'x').length === 2, '3. and the seller one fewer, on both devices');
+  // 3b (review 2): a buyer who has not finished Map 1 (pitching closed) buys a Lumber card: unlockCardForPlayer only notes it as held; the
+  // sale's copy is in the saved list, the sync brings it, and then pitching opens (owning a Lumber card opens it) and grants the held one
+  const N = device('newbie', {x: [c3('n1', 1)]}); await N.pull(); await N.push();
+  N.ctx.localStorage.setItem('bramblewood_pitch_held_v1', JSON.stringify([{id: 'z', source: 'reward'}])); // an earlier reward, held as well
+  ok(!N.ctx.pitchingUnlocked(), '3b. the buyer: pitching closed (no Lumber card, Map 1 not done)');
+  const soldY = sqlPut('newbie', 'y', {l: 1});
+  N.ctx.marketGrantBought({card_id: 'y', foil: false}, {escrow: soldY});
+  ok(N.n('y') === 1 && N.uids('y') === soldY.u && N.held() === 'z', `3b. bought: one copy (the sale's), the earlier held card still waits (copies ${N.uids('y') || 'none'}; held ${N.held() || 'none'})`);
+  await N.push(); await N.pull();
+  ok(N.n('y') === 1 && cloud.list('newbie', 'y').length === 1, `3b. after a sync: still one (device ${N.n('y')}, cloud ${cloud.list('newbie', 'y').length})`);
+  N.ctx.maybeOpenPitching(); await N.push(); await N.pull();
+  ok(N.ctx.pitchingUnlocked() && N.n('y') === 1 && cloud.list('newbie', 'y').length === 1 && N.n('z') === 1 && N.held() === '',
+    `3b. pitching opens: the held reward arrives, the bought card does not come twice (y: device ${N.n('y')}, cloud ${cloud.list('newbie', 'y').length}; z: ${N.n('z')})`);
+  // a sync that brought the sale's copy in before the answer was handled: the copy granted here goes, no second one
+  const S2 = device('early', {x: [c3('e1', 1)]}); await S2.pull(); await S2.push(); const soldX = sqlPut('early', 'x', {l: 1}); await S2.pull();
+  S2.ctx.marketGrantBought({card_id: 'x', foil: false}, {escrow: soldX}); await S2.push(); await S2.pull();
+  ok(S2.n() === 2 && cloud.list('early', 'x').length === 2, `3b. the copy already synced in: 2 copies, not 3 (${S2.uids()})`);
   const cf = A.ctx.marketCopyFrom('x', {u: 'mz', l: 0, f: 'pearl', s: 1, i: 3});
   ok(cf.uid === 'mz' && cf.level === 0 && cf.hatch === 1 && cf.foil && cf.finish === 'pearl' && cf.shiny && !cf.free, '3. marketCopyFrom: uid, level (a Level 0 copy is a hatchling), finish, Shiny; inherited levels never above the level');
   ok(A.ctx.marketEscrowOf({escrow: {u: '1" onmouseover="x', l: 1}}) === null && A.ctx.marketEscrowOf({escrow: null}) === null && A.ctx.marketEscrowOf({}) === null, '3. an answer without escrow (before the SQL) or with an odd uid is not an escrow copy');
@@ -248,30 +278,44 @@ ok(disputeBlock.length > 500 && /LIVE_DISPUTE_POLL_MS = 25000, LIVE_DISPUTE_GRAC
   const token = Object.keys(defs).find(id=> defs[id].token);
   const honest = {}; commons.slice(0, 4).forEach(id=> honest[id] = 5);
   const bad = Object.assign({}, honest, {[commons[0]]: 4, [token]: 1});
-  const calls = [];
-  const page = ()=>{ const ctx = {console: {warn(){}, log(){}}, Promise, Object, Number, Math, String, Array, JSON, Date, timers: [], setTimeout(f, ms){ ctx.timers.push([f, ms]); return 1; }, clearTimeout(){},
+  const row = (extra)=> Object.assign({id: 'm-1', status: 'active', player1_id: 'me', player2_id: 'them', host_id: 'me', ranked: true, settings: {}, player1_deck: honest, player2_deck: bad,
+    player1_leader: null, player2_leader: null, player1_rating: 1500, player2_rating: 1500}, extra || {});
+  // the server as live: find_ranked_match hands back the caller's own match while it is active (secdb1-2026-12-09.sql 410-415); the abandon
+  // answers only when the test lets it (o.abandonErr: it fails)
+  const page = (o)=>{ o = o || {}; const calls = [], matches = []; let release = null;
+    const ctx = {calls, matches, console: {warn(){}, log(){}}, Promise, Object, Number, Math, String, Array, JSON, Date, timers: [], setTimeout(f, ms){ ctx.timers.push([f, ms]); return 1; }, clearTimeout(){},
     DECK_SIZE: 20, Ghosts: G, getCardDefs: ()=> defs, cloudUserId: 'me', myDeckCounts: Object.assign({}, honest), myCharacterId: 'castle', standardMatchActive: false, _stdDefsCache: {}, liveQueueing: false, liveQueuePollTimer: null,
     Registry: {battleMode: ()=> null, defaultBattleMode: ()=> 'open'}, loadStandardDeck: ()=> Object.assign({}, honest), nextMatchRng: ()=> Math.random, publicDeck: c=> Object.assign({}, c || {}),
     makeSimEngine(){ throw new Error('STARTED'); }, showToast(m, k){ calls.push(['toast', m]); }, TX: k=> 'TX:' + k, renderArenaSubTabIfOpen(){},
     HERO_ID: 'hero', deckCopyProblemText: ()=> 'COPY', deckTotal: c=> Object.values(c || {}).reduce((a, b)=> a + b, 0), deckRankOkOrWarn: ()=> true, deckLeaderIds: ()=> [], matchLeaderId: ()=> null,
     isSignedIn: ()=> true, requireSignIn(){}, myRating: 1500,
-    sbClient: {rpc(name, args){ calls.push(['rpc', name]); return Promise.resolve({data: null, error: null}); }, from(){ const q = {select(){ return q; }, eq(){ return q; }, maybeSingle(){ return Promise.resolve({data: null}); }}; return q; },
+    sbClient: {rpc(name, args){ calls.push(['rpc', name]);
+        if(name === 'abandon_live_match') return new Promise(r=>{ release = ()=>{ const m = matches.find(x=> x.id === args.p_match_id); if(m && !o.abandonErr) m.status = 'abandoned';
+          r(o.abandonErr ? {data: null, error: {message: 'network'}} : {data: null, error: null}); }; });
+        if(name === 'find_ranked_match'){ const mine = matches.find(x=> x.status === 'active'); return Promise.resolve({data: mine ? clone(mine) : null, error: null}); }
+        return Promise.resolve({data: null, error: null}); },
+      from(){ const q = {select(){ return q; }, eq(){ return q; }, maybeSingle(){ return Promise.resolve({data: null}); }}; return q; },
       channel(){ const c = {on(){ return c; }, subscribe(){ return c; }, send(){ return Promise.resolve(); }}; return c; }, removeChannel(){}}};
     vm.createContext(ctx); vm.runInContext([fnSrc('liveKnownDeck'), between('// RANKDECK1:BEGIN', '// RANKDECK1:END'), fnSrc('startLiveRankedMatch'), fnSrc('enterLiveMatch', 'async '),
-      fnSrc('findLiveRankedMatch', 'async '), fnSrc('pollLiveQueue', 'async '), fnSrc('cancelLiveRankedQueue')].join('\n') + '\nthis.queued = ()=> liveQueueing;', ctx); return ctx; };
-  const row = (extra)=> Object.assign({id: 'm-1', status: 'active', player1_id: 'me', player2_id: 'them', host_id: 'me', ranked: true, settings: {}, player1_deck: honest, player2_deck: bad,
-    player1_leader: null, player2_leader: null, player1_rating: 1500, player2_rating: 1500}, extra || {});
-  const enter = async (ctx, r)=>{ calls.length = 0; let started = false; try{ await ctx.enterLiveMatch(r); }catch(e){ if(e.message === 'STARTED') started = true; else throw e; } await flush(); return started; };
+      fnSrc('findLiveRankedMatch', 'async '), fnSrc('pollLiveQueue', 'async '), fnSrc('cancelLiveRankedQueue')].join('\n') + '\nthis.queued = ()=> liveQueueing;', ctx);
+    ctx.release = async ()=>{ if(release){ const f = release; release = null; f(); } await flush(10); };
+    return ctx; };
+  const enter = async (ctx, r)=>{ ctx.calls.length = 0; ctx.matches.push(r); let started = false; try{ await ctx.enterLiveMatch(clone(r)); }catch(e){ if(e.message === 'STARTED') started = true; else throw e; } await flush(10); return started; };
+  const toasts = c=> c.calls.filter(x=> x[0] === 'toast').map(x=> x[1]), finds = c=> c.calls.filter(x=> x[0] === 'rpc' && x[1] === 'find_ranked_match').length;
   const p = page();
   let started = await enter(p, row());
-  ok(!started && calls.some(c=> c[0] === 'rpc' && c[1] === 'abandon_live_match') && calls.filter(c=> c[0] === 'toast').map(c=> c[1]).join() === 'TX:toast.rankdeck1-refused', '6. an illegal deck: the match never starts, one short line');
-  ok(p.queued() && calls.some(c=> c[0] === 'rpc' && c[1] === 'find_ranked_match'), '6. ranked: back in the queue at once');
-  p.liveQueueing = false; started = await enter(p, row({id: 'm-2'}));
-  ok(!started && !calls.some(c=> c[0] === 'rpc' && c[1] === 'find_ranked_match'), '6. refused again within 2 minutes: not re-queued (a refused rival matched again cannot loop it)');
-  const f = page(); await enter(f, row({ranked: false}));
-  ok(!calls.some(c=> c[0] === 'rpc' && c[1] === 'find_ranked_match'), '6. a friendly invite: refused, no queue');
+  ok(!started && p.calls.some(c=> c[0] === 'rpc' && c[1] === 'abandon_live_match') && toasts(p).join() === 'TX:toast.rankdeck1-refused', '6. an illegal deck: the match never starts, one short line');
+  ok(finds(p) === 0, '6. no queue call while the abandon is still out (the server would hand back this same match)');
+  await p.release();
+  ok(p.queued() && finds(p) === 1 && toasts(p).join() === 'TX:toast.rankdeck1-refused' && p.matches[0].status === 'abandoned', `6. ranked: once the abandon lands, back in the queue: no second refusal (toasts ${toasts(p).length}, queue calls ${finds(p)})`);
+  p.liveQueueing = false; started = await enter(p, row({id: 'm-2'})); await p.release();
+  ok(!started && finds(p) === 0, '6. refused again within 2 minutes: not re-queued (a refused rival matched again cannot loop it)');
+  const e = page({abandonErr: true}); await enter(e, row()); await e.release();
+  ok(finds(e) === 0 && toasts(e).length === 1, '6. the abandon failed: no re-queue into the same match (one line, the queue screen)');
+  const f = page(); await enter(f, row({ranked: false})); await f.release();
+  ok(finds(f) === 0, '6. a friendly invite: refused, no queue');
   const h = page(); started = await enter(h, row({player2_deck: honest}));
-  ok(started && !calls.some(c=> c[0] === 'toast'), '6. an honest deck starts as before');
+  ok(started && !toasts(h).length, '6. an honest deck starts as before');
 }
 
 // ======================================================================= 7. texts
