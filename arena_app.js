@@ -4341,6 +4341,8 @@ let _cardHashMemo = {key: null, hash: ''};
 function currentCardDataHash(){
   if(!IntegrityM) return '';
   const key = JSON.stringify(liveCards) + '|' + Object.keys(liveDeletes).sort().join(',');
+  // 2026-12-16 (package PERF3): with no live overrides the text is the baseline's, hashed natively at the first idle slice (checkGameVersion); the JS sha256 below ran inside the tap that selects a node (prefetchFightTicket), 280 ms at 4x
+  if(_cardHashMemo.key !== key && key === '{}|' && _baselineHash){ _cardHashMemo = {key, hash: _baselineHash}; }
   if(_cardHashMemo.key !== key){ _cardHashMemo = {key, hash: IntegrityM.cardDataHash(effectiveCardDefsForHash())}; }
   return _cardHashMemo.hash;
 }

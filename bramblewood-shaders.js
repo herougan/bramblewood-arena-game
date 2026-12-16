@@ -368,23 +368,28 @@ window.addEventListener('deviceorientation', e=>{ if(e.gamma == null) return; po
 function mount(host, opts){
   opts = opts || {};
   if(!host || !isSupported()) return null;
-  const cv = document.createElement('canvas');
+  const scene = opts.preset === 'scene', isFoil = opts.preset === 'foil', poolKey = scene ? 's' : isFoil ? 'f' : 'm';
+  // 2026-12-16 (package PERF3): a closed screen's canvas, context and compiled program are parked (see destroy) and the next layer of the same kind takes them: creating a
+  // context took 250-680 ms and freeing one 800-1000 ms at 4x on the lab's software GL, inside the taps that open and close the world, the map and the fight.
+  const parked = takeParked(poolKey), cv = parked ? parked.cv : document.createElement('canvas');
   cv.className = 'bw-shader ' + (opts.className || '');
-  cv.setAttribute('aria-hidden', 'true');
-  const scene = opts.preset === 'scene', isFoil = opts.preset === 'foil';
-  const gl = cv.getContext('webgl', {premultipliedAlpha: true, alpha: !scene, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power'});
+  cv.setAttribute('aria-hidden', 'true'); if(parked) cv.removeAttribute('style');
+  const gl = parked ? parked.gl : cv.getContext('webgl', {premultipliedAlpha: true, alpha: !scene, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power'});
   if(!gl) return null;
-  let prog;
-  try{ prog = program(gl, scene ? SCENE_FRAG : isFoil ? FOIL_FRAG : MAP_FRAG); }catch(e){ console.warn('[shaders]', e.message); return null; }
-  gl.useProgram(prog);
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  let prog, buf;
+  if(parked){ prog = parked.prog; buf = parked.buf; gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+  else {
+    try{ prog = program(gl, scene ? SCENE_FRAG : isFoil ? FOIL_FRAG : MAP_FRAG); }catch(e){ console.warn('[shaders]', e.message); return null; }
+    gl.useProgram(prog);
+    buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  }
   const U = n=> gl.getUniformLocation(prog, n);
   const u = {res: U('u_res'), time: U('u_time'), mouse: U('u_mouse'), int: U('u_int'), kind: U('u_kind'), tint: U('u_tint'), tex: U('u_tex'), texSize: U('u_texSize'), focus: U('u_focus'), grid: U('u_grid'), depthTex: U('u_depthTex'), hasDepth: U('u_hasDepth'),
     lights: U('u_lights'), lightCol: U('u_lightCol'), felt: U('u_felt'), wave: U('u_wave'), waveCol: U('u_waveCol'), cards: U('u_cards'), ncards: U('u_ncards')};
   if(!scene){ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.kind, opts.kind || 0); gl.uniform1f(u.felt, opts.felt ? Number(opts.felt) : 0); }
-  const layer = {shadowSel: opts.shadows || null, host, cv, gl, u, scene, foil: isFoil, ready: !scene && !isFoil, scale: opts.scale || (scene ? 0.75 : 0.5), intensity: opts.intensity == null ? 1 : opts.intensity, w: 0, h: 0, mouse: [0,0], lights: []};
+  const layer = {shadowSel: opts.shadows || null, host, cv, gl, u, scene, foil: isFoil, ready: !scene && !isFoil, scale: opts.scale || (scene ? 0.75 : 0.5), intensity: opts.intensity == null ? 1 : opts.intensity, w: 0, h: 0, mouse: [0,0], lights: [], texs: [], poolKey, prog, buf};
   // Point light: x, y in 0..1 of the host (y down), colour [r,g,b] 0..1, strength ~0.3–1,
   // radius in host heights, life in ms. Rises in 60 ms, then fades out. At most 4 at once.
   layer.flash = (x, y, color, strength, radius, life)=>{
@@ -397,7 +402,7 @@ function mount(host, opts){
     const img = new Image();
     img.onload = ()=>{
       if(!layers.has(layer)) return;
-      const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      const tex = gl.createTexture(); layer.texs.push(tex); gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -410,7 +415,7 @@ function mount(host, opts){
         dimg.onload = ()=>{
           if(!layers.has(layer)) return;
           gl.activeTexture(gl.TEXTURE1);
-          const dt = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, dt);
+          const dt = gl.createTexture(); layer.texs.push(dt); gl.bindTexture(gl.TEXTURE_2D, dt);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, dimg);
@@ -422,7 +427,7 @@ function mount(host, opts){
     };
     img.src = opts.image;
   } else host.classList.add('has-shader');
-  cv.addEventListener('webglcontextlost', e=>{ e.preventDefault(); destroy(layer); });
+  cv.onwebglcontextlost = e=>{ e.preventDefault(); destroy(layer, true); };
   if(opts.prepend) host.insertBefore(cv, host.firstChild); else host.appendChild(cv);
   layers.add(layer);
   layer.destroy = ()=> destroy(layer);
@@ -432,12 +437,18 @@ function mount(host, opts){
 
 const lateGl = []; let lateT = 0;
 function freeContextLater(gl){ lateGl.push(gl); if(lateT) return; lateT = setTimeout(function drain(){ lateT = 0; const g = lateGl.shift(); try{ const lc = g && g.getExtension('WEBGL_lose_context'); if(lc) lc.loseContext(); }catch(e){} if(lateGl.length) lateT = setTimeout(drain, 250); }, 600); }
-function destroy(layer){
+const parkedGl = [], PARK_MAX = 2; // per kind
+function takeParked(key){ for(let i = parkedGl.length - 1; i >= 0; i--){ const e = parkedGl[i]; if(e.key !== key) continue; parkedGl.splice(i, 1); e.cv.onwebglcontextlost = null; if(!e.gl.isContextLost()) return e; } return null; }
+function destroy(layer, lost){
   if(!layers.has(layer)) return;
   layers.delete(layer);
-  freeContextLater(layer.gl); // 2026-12-16 (package PERF3): loseContext waits for the GPU process; it ran inside the tap that closed the screen (1.4-1.6 s at 4x on the world and the fight start). The canvas goes now, the context a moment later, one per tick.
-  if(layer.cv.parentNode) layer.cv.parentNode.removeChild(layer.cv);
+  const gl = layer.gl, cv = layer.cv;
+  if(cv.parentNode) cv.parentNode.removeChild(cv);
   if(layer.host && layer.host.classList) layer.host.classList.remove('has-shader');
+  let keep = !lost && parkedGl.filter(e=> e.key === layer.poolKey).length < PARK_MAX;
+  try{ if(keep && gl.isContextLost()) keep = false; if(keep){ layer.texs.forEach(t=> gl.deleteTexture(t)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); cv.width = cv.height = 1; } }catch(e){ keep = false; }
+  if(keep){ const e = {key: layer.poolKey, cv, gl, prog: layer.prog, buf: layer.buf}; parkedGl.push(e); cv.onwebglcontextlost = ()=>{ const i = parkedGl.indexOf(e); if(i >= 0) parkedGl.splice(i, 1); }; }
+  else if(!lost) freeContextLater(gl); // the overflow: freed a moment later, one per tick (loseContext waits for the GPU process)
 }
 
 let frameNo = 0;
@@ -552,7 +563,7 @@ function foil(host, opts){
   l.intensity = k; l.ready = false;
   const go = ()=>{
     if(foilLayer !== l || !layers.has(l) || !img.naturalWidth) return;
-    const gl = l.gl; l.tex = l.tex || gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, l.tex);
+    const gl = l.gl; l.tex = l.tex || (l.texs.push(gl.createTexture()), l.texs[l.texs.length - 1]); gl.bindTexture(gl.TEXTURE_2D, l.tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }catch(e){ return foilOff(); } // a cross-origin picture: the CSS foil only
