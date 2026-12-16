@@ -560,6 +560,20 @@
    "updated": "2026-12-16T15:11:45",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "ROGUE4",
+   "kind": "engine",
+   "branch": "rogue4",
+   "worktree": "/home/claude/wt-rogue4",
+   "agent": "aadafd043cc432733",
+   "brief": "/home/claude/briefs/rogue4.md",
+   "log": "/home/claude/wt-rogue4/docs/design/rogue4-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T15:12:09",
+   "updated": "2026-12-16T15:12:09",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
