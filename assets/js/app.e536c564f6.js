@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '2d47bb1299ce', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'ef3504447332', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -48049,7 +48049,7 @@ async function socialInit(){
   socialTeardown();
   if(!sbClient || !isSignedIn()) { Social.checked = true; Social.ready = false; return; }
   try{
-    const { data, error } = await (typeof cloudOwnProfile === 'function' ? cloudOwnProfile() : sbClient.from('profiles').select('friend_code').eq('id', cloudUserId).maybeSingle());
+    const { data, error } = await cloudOwnProfile();
     if(error) throw error;
     Social.myCode = data && data.friend_code || null;
     Social.ready = true; Social.initError = null;
