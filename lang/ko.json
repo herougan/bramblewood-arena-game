@@ -5719,8 +5719,8 @@
  "+{n} cards": "+{n}장",
  "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "진영 밖의 {n}장도 이 스킬을 가짐. 진영 전용으로 하면 영향을 받음.",
  "Any card of Packs 1-5 and the Hamper ({n} cards).": "팩 1-5와 햄퍼의 모든 카드 ({n}장).",
- "+{n} 🃏": "+{n} 🃏",
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "팩 1-5의 모든 카드와 길 전용 카드 ({n}장).",
  "Only in World 1 and the Wayfarers’ Hamper": "World 1과 나그네의 바구니에서만",
- "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (맵 41), 그 전에는 나그네의 바구니"
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (맵 41), 그 전에는 나그네의 바구니",
+ "+{n} card{s}": "+{n}장"
 }

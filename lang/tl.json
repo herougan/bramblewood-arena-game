@@ -5717,8 +5717,8 @@
  "+{n} cards": "+{n} card",
  "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "{n} card sa labas ng mga faction ang may kakayahang ito; maaapektuhan sila kung gagawin itong pang-faction lang.",
  "Any card of Packs 1-5 and the Hamper ({n} cards).": "Alinmang card ng Pack 1-5 at ng Hamper ({n} card).",
- "+{n} 🃏": "+{n} 🃏",
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Alinmang card ng Pack 1-5, dagdag ang mga card ng daan ({n} card).",
  "Only in World 1 and the Wayfarers’ Hamper": "Sa World 1 at sa Hamper ng mga manlalakbay lang",
- "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Mapa 41), o ang Hamper ng mga manlalakbay bago nito"
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Mapa 41), o ang Hamper ng mga manlalakbay bago nito",
+ "+{n} card{s}": "+{n} card"
 }

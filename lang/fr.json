@@ -5717,8 +5717,8 @@
  "+{n} cards": "+{n} cartes",
  "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "{n} cartes hors des factions ont aussi cette compétence ; la réserver à la faction les toucherait.",
  "Any card of Packs 1-5 and the Hamper ({n} cards).": "Toute carte des Packs 1-5 et du Panier ({n} cartes).",
- "+{n} 🃏": "+{n} 🃏",
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Toute carte des Packs 1-5, plus les cartes de la route ({n} cartes).",
  "Only in World 1 and the Wayfarers’ Hamper": "Seulement dans World 1 et le Panier des voyageurs",
- "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Carte 41), ou le Panier des voyageurs avant"
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Carte 41), ou le Panier des voyageurs avant",
+ "+{n} card{s}": "+{n} cartes"
 }

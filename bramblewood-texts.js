@@ -4454,7 +4454,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.packfac1-only-n": "{n} faction-only",
   "ui.packfac1-leg-only": "Faction only",
   "ui.packfac1-leg-also": "Also on other cards",
-  "ui.packfac1-also": "+{n} 🃏",
+  "ui.packfac1-also": "+{n} card{s}",
   "ui.packfac1-also-tip": "{n} cards outside the factions also carry this skill; making it faction-only would touch them.",
   "ui.packfac1-shelf-from": "Any card of Packs 1-5, plus the road-only cards ({n} cards)."
 }/*TEXT-TABLE-END*/;

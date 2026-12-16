@@ -27610,7 +27610,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=307f4d76d7", "es": "assets/lang/es.js?v=2349469455", "fr": "assets/lang/fr.js?v=00f2c0524d", "id": "assets/lang/id.js?v=2884a796f3", "it": "assets/lang/it.js?v=ffed73c235", "ja": "assets/lang/ja.js?v=32da9976b6", "ko": "assets/lang/ko.js?v=6d3a4e3702", "pt": "assets/lang/pt.js?v=fb0a118c40", "ta": "assets/lang/ta.js?v=fdd564c38e", "tl": "assets/lang/tl.js?v=d2771f46a9", "zh-Hans": "assets/lang/zh-Hans.js?v=37862656ee", "zh-Hant": "assets/lang/zh-Hant.js?v=a7f481f9db"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1a506aaa57", "es": "assets/lang/es.js?v=a851052a9a", "fr": "assets/lang/fr.js?v=0c2a3a6362", "id": "assets/lang/id.js?v=1465c295a5", "it": "assets/lang/it.js?v=33b83efe0f", "ja": "assets/lang/ja.js?v=271899c2ef", "ko": "assets/lang/ko.js?v=6079108c12", "pt": "assets/lang/pt.js?v=f2c84ec47e", "ta": "assets/lang/ta.js?v=e00d81ebb1", "tl": "assets/lang/tl.js?v=5e45d6317b", "zh-Hans": "assets/lang/zh-Hans.js?v=c2cd5fe19e", "zh-Hant": "assets/lang/zh-Hant.js?v=e4d502da8b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32169,7 +32169,7 @@ const TEXT =  {
   "ui.packfac1-only-n": "{n} faction-only",
   "ui.packfac1-leg-only": "Faction only",
   "ui.packfac1-leg-also": "Also on other cards",
-  "ui.packfac1-also": "+{n} 🃏",
+  "ui.packfac1-also": "+{n} card{s}",
   "ui.packfac1-also-tip": "{n} cards outside the factions also carry this skill; making it faction-only would touch them.",
   "ui.packfac1-shelf-from": "Any card of Packs 1-5, plus the road-only cards ({n} cards)."
 } ;
