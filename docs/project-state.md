@@ -358,11 +358,11 @@ Owner 2026-12-03 08:25: "Make sure skills are not always just left at 1, try to 
 
 ## Design philosophy (PHIL1, 2026-12-16)
 
-The owner's design rules in one place (owner 12-16 23:47: "you must be clear on my card design philosophy ..., card selection philosophy, skirmish deck(s) philosophy, etc."), one line each: the rule, his words, the date, the decision. `[P1]`..`[P4]` = checked in seconds by `node tools/philosophy/check.js` (test `tests/philosophy1-2026-12-16.js`); `[skspread2]` = `tests/skspread2-2026-12-15.js`. "Recorded" = his rule as written down at the time (no verbatim quote kept).
+The owner's design rules in one place (owner 12-16 23:47: "you must be clear on my card design philosophy ..., card selection philosophy, skirmish deck(s) philosophy, etc."), one line each: the rule, his words, the date, the decision. `[P1]`..`[P4]` = checked in seconds by `node tools/philosophy/check.js` (test `tests/philosophy1-2026-12-16.js`); `[skspread2]` = `tests/skspread2-2026-12-15.js`. "Recorded" = his rule as written down at the time (6 rules: no verbatim quote kept; K14, B10 and DF-1b carry no date either).
 
 **Cards**
 - Few skills: two to three, three at most [P1]. "I'm trying to be strict with the 2-3 skill limit as I balance" (11-10 11:31; SKCAP2-1 a).
-- Tide and Natural Leader count for little [P1 counts them 0]. "try not to have too many skills while Tide and Natural leader don't count for much" (12-16 23:47; how little: PHIL1-1). The other light skills (Flying, Diurnal, Nocturnal...) count half (UI27-4 a, BAL34-2 a).
+- Tide and Natural Leader count for little [P1 counts them 0]. "try not to have too many skills while Tide and Natural leader don't count for much" (12-16 23:47; PHIL1-1 c: the checks count both 0, the card editor and the budget keep today's count). The other light skills (Flying, Diurnal, Nocturnal...) count half (UI27-4 a, BAL34-2 a).
 - His redesigns are gameplay-first; the budget guides, never gates. "all my redesigns are gameplay-first ... Skill budget is only a guide, not a real gate." (12-06 11:30; FOLD9-1).
 - The skill is why you play the card; its number grows. "Make sure skills are not always just left at 1, try to increase dependence of skills" (12-03 08:25; SHAPE1).
 - A skill's number stays in its sensible range. "Amorhinga shouldnt be pierce 12! No use! Pierce is log budget - like 3, 5, 6" (12-03 15:18; BUFF1).
@@ -372,14 +372,14 @@ The owner's design rules in one place (owner 12-16 23:47: "you must be clear on 
 - A card's theme is its name and art, not its skills; no skill is added for a theme. "Thematic wise - don't care about the skills first ... just focus on art description and name." (11-10 11:31; ENG42).
 
 **Cards on a map**
-- Thematically balanced: no sudden flood of special animals or archetype units [P2]. "Not suddenly too much of special animals or archetypal units (like why are there two war elephants on the war map!)" (12-16 23:47; the line: PHIL1-2).
+- Thematically balanced: no sudden flood of special animals or archetype units [P2]. "Not suddenly too much of special animals or archetypal units (like why are there two war elephants on the war map!)" (12-16 23:47; PHIL1-2 a: an animal on 2+ special cards of a map's list or fights, or on 4+ list cards; fixed on Maps 21-40 in the card pass, Maps 0-20 stay).
 - 1-3 NEW! cards a side map; his picks are the standard. "Map "New!" cards 1-3 per submap. I think I finished my pass - so you can use what is there as the 'standard'." (11-22 22:41; PACKSET1).
 - 1-3 skills a side map's NEW! cards bring. "I want to be strict with 1-3 skills per map" (11-12 23:50; SIDE1-3 a: light skills not counted).
 - A signature skill sits on at least 2 cards. "A signature skill just means 2-3 new skills. They likely be on some cards, at least 2." (11-08 10:52; DES1-2).
 - Each map's own cards are animals of that area; a skill family a run introduces gets enough carriers (common 3-4, niche 2-3). Recorded (12-02 00:27; BIOAUDIT1).
 
 **Premieres**
-- Every map premieres at least one skill, and no map premieres them all at once [P4: 1 to 4 a map]. "not introducing all the premier skills in one ... some maps have no premier skills. if possible, help me equilibrate it out, so everyone at leasts has 1" (12-16 23:07; PREMIER2-1).
+- Every map premieres at least one skill, and no map premieres them all at once [P4: 1 to 4 a map, read as the game's `mapskPremiere` plan: sheet rows plus map keywords]. "not introducing all the premier skills in one ... some maps have no premier skills. if possible, help me equilibrate it out, so everyone at leasts has 1" (12-16 23:07; PREMIER2-1).
 - A map's first fight shows exactly one new skill; the rest spread over later fights [skspread2]. "DEFINITELY show 1 in the first map. Then maybe spread them out in the map." (12-14 23:12; SKSPREAD2-1 a).
 - Thematic premieres are welcome on Maps 21-40. "if there are really thematic skills you want to additionally introduce from 20-40 - SURE!" (12-12 01:57; SKILLGAP1-2 a).
 
@@ -391,7 +391,7 @@ The owner's design rules in one place (owner 12-16 23:47: "you must be clear on 
 - The road gets harder, at least as hard as the map before while teaching. Recorded (DF-1b); targets in `docs/evaluation-protocol.md` section 3.
 
 **Reference and optimised decks**
-- Leader variety: no one leader on most decks of a set [P3: over half flags]. "for my [account]'s optimised decks (by you), most of them use the same leader - the thistle baron." (12-16 23:47; the cap: PHIL1-3).
+- Leader variety: one leader on at most 3 of 10 decks of an account or optimised set [P3; the reference ladder is reported, not judged: it models a player leading with his best]. "for my [account]'s optimised decks (by you), most of them use the same leader - the thistle baron." (12-16 23:47; PHIL1-3 a). The cause there was mostly the optimiser: a 5-leader shortlist, the best leader per focus, no variety rule, on a top-2 leader (2nd of 31 on the screen).
 - Distinct plans, not one deck ten times. "please create new map reference decks with unique optimised deck ideas" (11-05 08:08; REFDECK-1).
 - Effects before stats when choosing a deck's focus. "Stronger effects > stronger stats" (11-04 23:17; EFFECTS-1).
 - PRO / BPRO / WPRO decks use the map's list only. "Do not use cards not in the map list." (11-22 09:56; PROLIST-1).

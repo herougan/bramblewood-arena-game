@@ -5,7 +5,8 @@
 //   node tools/philosophy/check.js [--maxmap 40] [--decks <decks.json>] [--json]
 //   node tools/philosophy/check.js leaders <final.json>   which leader each focus picked and by how much (an optimiser's leader x focus table)
 // Checks: P1 skills a card (Tide and Natural Leader count 0), P2 a special animal twice on a map's list or fights, P3 leader share in a deck
-// set, P4 premieres a map (1 to 4). Side maps are not covered (PREMIER2 covers their premieres).
+// set (account and optimised sets judged, the reference ladder reported), P4 premieres a map (1 to 4, the game's plan). Side maps are not covered
+// (PREMIER2 covers their premieres).
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.join(__dirname, '..', '..');
@@ -13,7 +14,8 @@ const BB = require(path.join(ROOT, 'bramblewood-budget.js'));
 const RANK = ['starter', 'common', 'uncommon', 'rare', 'veryrare', 'superrare', 'epic', 'heroic', 'unique', 'legendary', 'mythic', 'ancient', 'divine'];
 // archetype tags that mark a unit as special (war machines, leaders, monsters), beside rarity Very Rare and up
 const SPECIAL_TAGS = new Set(['Structure', 'Leader', 'King', 'Devil', 'Ecclesia', 'Dragon', 'Elemental', 'Fossil', 'Mythic', 'Fiend', 'Imp', 'Leviathan', 'Dragon-Turtle']);
-const MAX_SKILLS = 3, MAX_SAME_ANIMAL = 2, LEADER_SHARE = 0.5, PREMIERE_MIN = 1, PREMIERE_MAX = 4;
+// LEADER_SHARE: decision PHIL1-3 a (2026-12-16): one leader on at most 3 of 10 decks of an account or optimised set
+const MAX_SKILLS = 3, MAX_SAME_ANIMAL = 2, LEADER_SHARE = 0.3, PREMIERE_MIN = 1, PREMIERE_MAX = 4;
 const FREE_SKILLS = new Set(['tide', 'leader']); // owner 12-16 23:47: "Tide and Natural leader don't count for much"
 
 const readJson = p => fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : JSON.parse(zlib.gunzipSync(fs.readFileSync(p + '.gz')));
@@ -37,8 +39,16 @@ function leaderShare(leaders) {
   const [top, k] = Object.entries(n).sort((a, b) => b[1] - a[1])[0] || ['', 0];
   return {top, k, of: leaders.length, share: leaders.length ? k / leaders.length : 0, over: leaders.length >= 5 && k / leaders.length > LEADER_SHARE};
 }
-// P4: a map's counted premieres inside [PREMIERE_MIN, PREMIERE_MAX]
+// P4: a map's premieres inside [PREMIERE_MIN, PREMIERE_MAX], read as the game's mapskPremiere(...).plan reads them (arena_app.js): main maps in
+// order, each skill planned at the first map whose sheet row (MAP_FOCUS_SKILLS, derived from canonical/map-skills.json) or map keyword
+// (canonical/map-keywords.json) names it. A sheet name with no skill key (Fossil) plans nothing, as in the game.
 const premiereOk = n => n >= PREMIERE_MIN && n <= PREMIERE_MAX;
+function premierePlan(maps, focus, keywords) { // maps [{id, n}] -> map number -> [skill keys it premieres]
+  const plan = new Map(), by = {};
+  maps.slice().sort((a, b) => a.n - b.n).forEach(({id, n}) => [].concat(focus[n] || [], keywords[id] || []).forEach(k => { if (!plan.has(k)) plan.set(k, n); }));
+  plan.forEach((n, k) => (by[n] = by[n] || []).push(k)); return by;
+}
+function gameFocusSkills() { const m = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8').match(/^const MAP_FOCUS_SKILLS = (\{[^\n]*\});/m); return Function('return ' + m[1])(); }
 
 function run(o = {}) {
   const maxmap = o.maxmap == null ? 40 : o.maxmap;
@@ -66,11 +76,12 @@ function run(o = {}) {
   Object.values(pro).forEach(e => { if (e.map != null && e.map <= maxmap) ['pro', 'bpro'].forEach(k => (e[k] || []).forEach(d => proLeads.push((d.leaders || [])[0]))); });
   out.P3.push(Object.assign({set: 'PRO + BPRO, Maps 0-' + maxmap}, leaderShare(proLeads.filter(Boolean))));
   const lad = readJson(path.join(ROOT, 'docs/balance/ref/ref-ladder.json')).ladder || {};
-  out.P3.push(Object.assign({set: 'reference ladder, one leader a map'}, leaderShare(Object.values(lad).filter(v => !v.side).map(v => v.leader))));
+  // the ladder models a real player, who leads with his best leader: reported, not judged (PHIL1-3)
+  out.P3.push(Object.assign({set: 'reference ladder, one leader a map', reportOnly: true}, leaderShare(Object.values(lad).filter(v => !v.side).map(v => v.leader)), {over: false}));
   if (o.decks) { const d = readJson(o.decks); const arr = d.decks || d; out.P3.push(Object.assign({set: path.basename(path.dirname(o.decks)) + '/' + path.basename(o.decks)}, leaderShare(arr.map(x => x.leader || x.leader_id)))); }
-  // P4: counted premieres a map (tools/skspread1_2026_12_06.js: the premiere families on a card of the map's own list, light flags left out)
-  if (!o.noPremieres) require(path.join(ROOT, 'tools/skspread1_2026_12_06.js')).analyse().maps.filter(x => x.map <= maxmap)
-    .forEach(x => { if (!premiereOk(x.premieres.length)) out.P4.push({map: x.map, band: band(x.map), count: x.premieres.length, skills: x.premieres.join(' ')}); });
+  // P4: premieres a map, the game's plan (sheet rows + map keywords)
+  if (!o.noPremieres) { const by = premierePlan(maps, gameFocusSkills(), readJson(path.join(ROOT, 'canonical/map-keywords.json')).keywords);
+    out.P4plan = by; maps.forEach(m => { const k = by[m.n] || []; if (!premiereOk(k.length)) out.P4.push({map: m.n, band: band(m.n), count: k.length, skills: k.join(' ')}); }); }
   return out;
 }
 
@@ -98,9 +109,9 @@ if (require.main === module) {
   console.log(`   at the cap (${MAX_SKILLS}): ${split(out.P1cap)}`);
   console.log(`P2 an animal on 2+ special cards (list or fights) or ${MAX_SAME_ANIMAL + 2}+ cards (list): ${split(out.P2)}`);
   out.P2.forEach(x => console.log(`  Map ${x.map} ${x.where}: ${x.animal} x${x.cards.length} (${x.cards.join(', ')}${x.special.length ? '; special ' + x.special.join(', ') : ''})`));
-  console.log(`P3 one leader on more than ${LEADER_SHARE * 100}% of a set's decks (sets of 5+):`);
-  out.P3.forEach(x => console.log(`  ${x.over ? 'OVER' : 'ok  '} ${x.set}: ${x.top} leads ${x.k} of ${x.of}`));
-  console.log(`P4 maps outside ${PREMIERE_MIN}-${PREMIERE_MAX} counted premieres: ${split(out.P4)}`);
+  console.log(`P3 one leader on more than ${LEADER_SHARE * 100}% of an account or optimised set (sets of 5+; PHIL1-3):`);
+  out.P3.forEach(x => console.log(`  ${x.reportOnly ? 'info' : x.over ? 'OVER' : 'ok  '} ${x.set}: ${x.top} leads ${x.k} of ${x.of}`));
+  console.log(`P4 maps outside ${PREMIERE_MIN}-${PREMIERE_MAX} premieres (the game's plan: sheet rows + map keywords): ${split(out.P4)}`);
   out.P4.forEach(x => console.log(`  Map ${x.map}: ${x.count} (${x.skills})`));
 }
-module.exports = {run, skillCount, isSpecial, animalRepeats, leaderShare, premiereOk, leaderTable, MAX_SKILLS, LEADER_SHARE, PREMIERE_MAX};
+module.exports = {run, skillCount, isSpecial, animalRepeats, leaderShare, premiereOk, premierePlan, leaderTable, MAX_SKILLS, LEADER_SHARE, PREMIERE_MAX};
