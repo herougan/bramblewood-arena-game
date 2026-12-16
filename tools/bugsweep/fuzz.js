@@ -11,9 +11,11 @@
 //                                'neg'             a unit counter (Wait, Poison, Bleed, Frozen ... every makeBoardCard 0 field), a resource
 //                                                  (Lumber, Stone ...) or a bramble's Shield below 0; 'undef': one of them undefined
 //                                'hp'              a unit with max Health below 1, or Health above max
+//                                'frac'            a Health / Attack / Shield (unit or bramble) or an event's damage that is not a whole number (FX2: one rounding)
 //   units                        'dup-uid'         a uid twice over both boards and hands, or one object in two places
 //                                'dead-on-board'   a unit at 0 Health on a board when an engine call returns
 //                                'dead-acts'       a unit swings / shoots / is named the attacker after its own death in one call
+//                                'held-by-dead'    at a round's end, a unit still Lassoed by / a Parasite on a unit that left every board
 //   statuses                     'status-stuck'    a timed status (Frozen, Blind, Smoke, Shocked ..., Bleed) that never ticks: the same value at 4 round ends
 //   the game                     'hq-dead-goes-on' a bramble at 0 and resolveCombat says the game goes on; 'over-no-loser': it says over, both stand
 //                                'turn-stuck'      the turn counter did not move over a round
@@ -95,6 +97,7 @@ function checkState(Pl, ctx, call, evs){
   [1, 2].forEach(pid=>{ const pl = Pl[pid];
     RES.forEach(k=>{ if(pl[k] === undefined) return; if(!(pl[k] >= 0)) add('neg', `P${pid}.${k}=${pl[k]}`); });
     if(pl.hq && pl.hq.shield != null && !(pl.hq.shield >= 0)) add('neg', `P${pid}.hq.shield=${pl.hq.shield}`);
+    if(pl.hq) ['hp', 'shield'].forEach(k=>{ const x = pl.hq[k]; if(typeof x === 'number' && Number.isFinite(x) && x !== Math.round(x)) add('frac', `P${pid}.hq.${k}=${x}`); });
     if(!pl.hq || !Number.isFinite(pl.hq.hp) || !(pl.hq.maxHp > 0)) add('nan', `P${pid}.hq ${pl.hq && pl.hq.hp}/${pl.hq && pl.hq.maxHp}`);
     if((pl.hand || []).length > 5) add('hand-over', `P${pid} hand ${pl.hand.length}: ${(pl.hand || []).map(h=> h.defId).join(',')}`);
     (pl.hand || []).forEach(h=>{ if(h && h.uid != null){ if(uids.has(h.uid)) add('dup-uid', `uid ${h.uid} hand P${pid} and ${uids.get(h.uid)}`); uids.set(h.uid, 'hand P' + pid); } });
@@ -110,13 +113,15 @@ function checkState(Pl, ctx, call, evs){
       if(c.hp > c.maxHp + 1e-9) add('hp', `${where} hp ${c.hp} > maxHp ${c.maxHp}`);
       if(!(c.hp > 0) && !c.cageOf) add('dead-on-board', `${where} hp=${c.hp} after ${call}`);
       if(typeof c.atk === 'number' && c.atk < 0) add('neg', `${where}.atk=${c.atk}`);
+      ['hp', 'maxHp', 'atk', 'shield'].forEach(k=>{ if(typeof c[k] === 'number' && Number.isFinite(c[k]) && c[k] !== Math.round(c[k])) add('frac', `${where}.${k}=${c[k]}`); }); // FX2: one rounding, as a hit lands
     });
   });
+  if(evs) for(const e of evs){ if(e && typeof e.dmg === 'number' && Number.isFinite(e.dmg) && e.dmg !== Math.round(e.dmg)){ add('frac', `event ${e.type} dmg ${e.dmg} (${e.attDefId || e.defId || ''})`); break; } }
   // dead acting: in this call's events, a unit named as the attacker after its own death (and not back on a board)
   if(evs && evs.length){ const dead = new Map(), onBoard = new Set([...boardUnits(Pl[1]), ...boardUnits(Pl[2])].map(c=> c.uid));
     for(let i = 0; i < evs.length; i++){ const e = evs[i]; if(!e) continue;
       if(e.type === 'death' && e.uid != null && !dead.has(e.uid)) dead.set(e.uid, i);
-      else if(ACT_TYPES.has(e.type) && e.attUid != null && dead.has(e.attUid) && !onBoard.has(e.attUid) && !(e.type === 'evaded')) { add('dead-acts', `${e.attDefId || ''}#${e.attUid} ${e.type} after its death (ev ${dead.get(e.attUid)} -> ${i})`); dead.delete(e.attUid); }
+      else if(ACT_TYPES.has(e.type) && e.attUid != null && dead.has(e.attUid) && !onBoard.has(e.attUid) && !(e.type === 'evaded') && !e.boomerang /* an uncaught Boomerang comes home on its own */) { add('dead-acts', `${e.attDefId || ''}#${e.attUid} ${e.type} after its death (ev ${dead.get(e.attUid)} -> ${i})`); dead.delete(e.attUid); }
       else if(e.type === 'play' || e.type === 'revive' || e.type === 'spawn') dead.delete(e.uid);
       else if(e.uid != null && dead.has(e.uid) && !ACT_TYPES.has(e.type) && e.type !== 'death') dead.delete(e.uid); } } // its own On Perish ('triggerFired', 'nova', ...: their damage is a 'hit' from it)
   return v;
@@ -197,7 +202,11 @@ function playCase(c, o){
     if(over && !a && !b) viol.push({check: 'over-no-loser', call: 'resolveCombat', round: r, n: callNo, detail: `${Pl[1].hq.hp} / ${Pl[2].hq.hp}`});
     if(!over && (a || b)) viol.push({check: 'hq-dead-goes-on', call: 'resolveCombat', round: r, n: callNo, detail: `${Pl[1].hq.hp} / ${Pl[2].hq.hp}`});
     if(over){ endWhy = a && b ? 'both' : a ? 'B wins' : 'A wins'; break; }
-    // statuses at the round's end
+    // statuses at the round's end; links to a unit that has left every board (Lasso, a Parasite's host)
+    { const live = new Set([...boardUnits(Pl[1]), ...boardUnits(Pl[2])].map(u=> u.uid));
+      [1, 2].forEach(pid=> boardUnits(Pl[pid]).forEach(u=>{
+        if(u.lassoed > 0 && u.lassoBy != null && !live.has(u.lassoBy)) viol.push({check: 'held-by-dead', call: 'resolveCombat', round: r, n: callNo, detail: `P${pid} ${u.defId}#${u.uid} Lassoed by #${u.lassoBy}, gone`});
+        if(u.parasiteOf != null && !live.has(u.parasiteOf)) viol.push({check: 'held-by-dead', call: 'resolveCombat', round: r, n: callNo, detail: `P${pid} ${u.defId}#${u.uid} a Parasite on #${u.parasiteOf}, gone`}); })); }
     [1, 2].forEach(pid=> boardUnits(Pl[pid]).forEach(u=>{
       TIMED.forEach(k=>{ const key = u.uid + ':' + k, x = u[k] || 0, hist = timedHist.get(key) || [];
         if(touched.has(u.uid)){ timedHist.delete(key); return; }

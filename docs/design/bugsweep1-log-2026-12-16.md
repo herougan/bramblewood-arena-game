@@ -21,3 +21,6 @@ Read this first if resumed after a restart.
 - GitHub run 49685882672 (seed bs1-a, 20,000 games, the first fuzzer: discount dead-acts after onDeath and bleed stuck).
 - run bs1-a (20,000 games): 652 failing; all are BUG-1 (every dead-on-board after roundStart is an Undead unit), the two fuzzer false alarms, or single status-stuck hits (re-applied statuses; refined check).
 - BUG-2 found + fixed: 8 engine event types (bleedFade, moon, castleRegen, rally, dampened, kingSlayer, tempSoak, triggerCapped) had no logText branch: the battle log printed the raw type. Lines added (reusing existing wording where there was one); test BUG-2 (static: every engine event type has a branch).
+- pairs run 49686520230 (143,376 boards): 41 failing, all accepted mechanics (Nova's On Perish blast; a Counterattack's answer). No engine fault.
+- run bs1-b (40,000 games, after BUG-1/2): 285 failing, all Nova (fuzzer refined) + one uncaught Boomerang coming home after its thrower died (written rule). No status-stuck, no dead-on-board, no nondet, no log gap.
+- fuzzer now: 3 boards (open / gravity / gladiator), no-def, held-by-dead (Lasso, Parasite), frac (whole numbers, FX2).
