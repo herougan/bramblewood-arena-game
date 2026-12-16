@@ -27610,7 +27610,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5f3fb05e84", "es": "assets/lang/es.js?v=6087c78667", "fr": "assets/lang/fr.js?v=f9705e0c5e", "id": "assets/lang/id.js?v=b36154c805", "it": "assets/lang/it.js?v=ee2bbf3f9f", "ja": "assets/lang/ja.js?v=59c3cdbcc6", "ko": "assets/lang/ko.js?v=001817cca8", "pt": "assets/lang/pt.js?v=ee506924af", "ta": "assets/lang/ta.js?v=f353688689", "tl": "assets/lang/tl.js?v=5e679c0e1a", "zh-Hans": "assets/lang/zh-Hans.js?v=2110bd2719", "zh-Hant": "assets/lang/zh-Hant.js?v=d12437be33"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=18d9690bed", "es": "assets/lang/es.js?v=2ae25bf424", "fr": "assets/lang/fr.js?v=d0bb771856", "id": "assets/lang/id.js?v=b63c269bca", "it": "assets/lang/it.js?v=bdeb404a32", "ja": "assets/lang/ja.js?v=c179942d8e", "ko": "assets/lang/ko.js?v=524fe48a3f", "pt": "assets/lang/pt.js?v=aa209f15c8", "ta": "assets/lang/ta.js?v=d17ff23dd0", "tl": "assets/lang/tl.js?v=d0d0fda8f0", "zh-Hans": "assets/lang/zh-Hans.js?v=272a1f9dac", "zh-Hant": "assets/lang/zh-Hant.js?v=8e22682f8d"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32165,7 +32165,8 @@ const TEXT =  {
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
-  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules."
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
+  "ui.skalign1-ideas": "Ideas, not on the premier sheet ({n})"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

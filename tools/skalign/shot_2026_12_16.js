@@ -3,5 +3,5 @@ const pw=require('playwright'),path=require('path');
 await p.goto('file:///home/claude/wt-align/index.html');await p.waitForFunction(()=>typeof mapskPremiere==='function'&&typeof CONQUEST_MAPS!=='undefined',null,{timeout:120000});
 const h=await p.evaluate(()=>{const defs=getCardDefs(),ok=id=>!!defs[id],sec=mapPoolSections('mpd').find(s=>s.key==='cards');const html=ui19McSkillsHTML('mpd',sec.ids.filter(ok),defs,ok,'mpd',[]);
 document.body.innerHTML='<div style="padding:8px;background:#efe6d0">'+html+'</div>';return html;});
-console.log('SugNew tiles',(h.match(/Suggest New/g)||[]).length,'legend',(h.match(/uiq2-legend.*?<\/p>/)||[''])[0].replace(/<[^>]+>/g,'|'));
+const mainH=h.split('<details')[0]; console.log('SugNew tiles',(mainH.match(/Suggest New/g)||[]).length,'legend',(h.match(/uiq2-legend.*?<\/p>/)||[''])[0].replace(/<[^>]+>/g,'|'));
 await p.screenshot({path:'/home/claude/wt-align/docs/screens/skalign1-map20-panel-390.png',fullPage:true});await b.close();})();

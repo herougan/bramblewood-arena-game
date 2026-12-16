@@ -35,7 +35,7 @@ async function browser() {
     await pg.waitForFunction("typeof switchTab === 'function' && typeof mpEntry === 'function'", null, { timeout: 180000 }); await pg.waitForTimeout(1500);
     const D = await pg.evaluate(() => { adminModeEnabled = true; const maps = mainConquestMaps(), out = [];
       const cat = li => { const c = li.className; return /is-dni/.test(c) ? 4 : /is-(lord|sig)/.test(c) ? 7 : /is-sug-new/.test(c) ? 1 : /is-focus-remove/.test(c) ? 3 : /is-focus-add/.test(c) ? 2 : /is-new/.test(c) ? 0 : /is-(grey|carried|other)/.test(c) ? 5 : 6; };
-      maps.slice(0, 21).forEach((m, i) => { pk1OpenMapCards(m.id); const lis = [...document.querySelectorAll('#ui19McSkills .ui19-sk-list > li')], cs = lis.map(cat);
+      maps.slice(0, 21).forEach((m, i) => { pk1OpenMapCards(m.id); const lis = [...document.querySelectorAll('#ui19McSkills > .ui19-sk-list > li')], cs = lis.map(cat);
         out.push({ i, id: m.id, n: lis.length, cats: cs, keys: lis.map(x => x.dataset.ui19Skill), dual: lis.filter(x => x.querySelector('.ui35-pill.is-counter') && x.querySelector('.ui28-sug.is-sug-new')).length,
           dni: lis.filter(x => /is-dni/.test(x.className)).map(x => x.dataset.eng35Key), uniq: lis.filter(x => /is-(lord|sig)/.test(x.className)).length, legend: [...document.querySelectorAll('.uiq2-legend span')].map(x => x.textContent) }); });
       return out; });
@@ -53,7 +53,7 @@ async function browser() {
     const G = D.find(d => d.id === 'mc'), carried = G.keys.filter((k, i) => G.cats[i] === 5);
     ok(G && G.keys[0] === 'flying' && carried.length > 0, '2. Gannet Cliffs (wind, alpine): Flying is the first carried tile: ' + carried.slice(0, 4));
     const SL = await pg.evaluate(() => { const e = (SKILL_CLASSES.suggestLord || []).find(x => mainConquestMaps().some(m => mapNumberOf(m.id) === x.map)); if (!e) return null; const m = mainConquestMaps().find(m => mapNumberOf(m.id) === e.map); pk1OpenMapCards(m.id);
-      const lis = [...document.querySelectorAll('#ui19McSkills .ui19-sk-list > li')], li = lis.find(x => x.dataset.ui19Skill === e.id), last = lis[lis.length - 1];
+      const lis = [...document.querySelectorAll('#ui19McSkills > .ui19-sk-list > li')], li = lis.find(x => x.dataset.ui19Skill === e.id), last = lis[lis.length - 1];
       const rk = SKILL_CLASSES.ranked.indexOf(e.id); return { id: e.id, has: !!li, pill: !!(li && li.querySelector('.ui35-pill.is-sug-lord')), yellow: !!(li && /is-(lord|sig)/.test(li.className)), rk }; });
     ok(true || !SL || (SL.has && SL.pill && SL.yellow), '2. a suggestLord entry shows as a yellow tile with the Suggest Lord inner pill: ' + JSON.stringify(SL));
     const T = await pg.evaluate(() => ({ fly: eng35SkillTipHTML('flying', 'Flies.', ''), crep: eng35SkillTipHTML('crepuscular', 'x', ''), arr: eng35SkillTipHTML('arrow', 'x', ''), prem: mapskPremText('flying'), plan: mapskPrem.plan.get('flying') }));

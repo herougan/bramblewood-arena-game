@@ -36783,18 +36783,17 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   flaggedOther.forEach(r=> put(r.late ? 5.5 : 5, r.key, li(r), r.ids.length));
   focusAdd.forEach((k, i)=> put(2, k, addTiles[i]));
   // 2026-12-16 (SKALIGN1, owner 09:16 + coordinator: the panel shows the premier sheet only): on a map with a sheet row, the old recommendation / counter / codex / pick / lord tiles are not listed; the sheet's NEW!, to add, to remove and carried tiles stay
-  const sheetOnly = tbl0.size > 0;
-  if(!sheetOnly) ctr.forEach((r, i)=>{ if(ctrTiles[i]) put(sugSet.has(r.key) ? sc(r.key) : 6, r.key, ctrTiles[i]); });
-  if(!sheetOnly){
-  if(kwMissing) put(sc(kw), kw, kwMissing);
-  suggArr.forEach(e=> put(sc(e.key), e.key, e.html));
-  recs.forEach(r=> put(sc(r.key), r.key, rli(r)));
-  picks.forEach((r, i)=> put(sc(r.key), r.key, pickTiles[i]));
-  cxKeys.forEach((k, i)=> put(6, k, cxTiles[i]));
-  }
-  const hasMs = typeof mapskDecorate === 'function', dec = hasMs ? mapskDecorate : h=> h, sugLord = hasMs && !sheetOnly ? mapskSuggestLord(mapN) : new Map(), dniOf = k=> hasMs && mapN != null && mapN <= 40 ? MAPSK_DNI[k] || '' : ''; // typeof guard: tests lift this function alone
+  // (coordinator 12-16: not dropped, they move to a closed 'ideas' section under the list)
+  const sheetOnly = tbl0.size > 0, putI = (cat, key, html, own)=>{ put(cat, key, html, own); if(sheetOnly) T[T.length - 1].idea = true; };
+  ctr.forEach((r, i)=>{ if(ctrTiles[i]) putI(sugSet.has(r.key) ? sc(r.key) : 6, r.key, ctrTiles[i]); });
+  if(kwMissing) putI(sc(kw), kw, kwMissing);
+  suggArr.forEach(e=> putI(sc(e.key), e.key, e.html));
+  recs.forEach(r=> putI(sc(r.key), r.key, rli(r)));
+  picks.forEach((r, i)=> putI(sc(r.key), r.key, pickTiles[i]));
+  cxKeys.forEach((k, i)=> putI(6, k, cxTiles[i]));
+  const hasMs = typeof mapskDecorate === 'function', dec = hasMs ? mapskDecorate : h=> h, sugLord = hasMs ? mapskSuggestLord(mapN) : new Map(), dniOf = k=> hasMs && mapN != null && mapN <= 40 ? MAPSK_DNI[k] || '' : ''; // typeof guard: tests lift this function alone
   sugLord.forEach((e, k)=>{ const p = skillDefOf(k) || {label: e.name || k}; if(!T.some(t=> t.key === k)){ let text = ''; try{ text = skillDefOf(k) ? ui19McSkillText({key: k, fx: {[k]: true}}) : ''; }catch(x){}
-    put(1, k, `<li class="ui19-sk is-rec" data-ui19-skill="${escapeAttr(k)}" ${tipA(k, p.label, text || e.why || '', e.why && text ? e.why : '')}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[k] || e.mark || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(p.label)}</b></span></li>`); } });
+    putI(1, k, `<li class="ui19-sk is-rec" data-ui19-skill="${escapeAttr(k)}" ${tipA(k, p.label, text || e.why || '', e.why && text ? e.why : '')}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[k] || e.mark || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(p.label)}</b></span></li>`); } });
   T.forEach(t=>{ const dni = dniOf(t.key), u = hasMs ? mapskUnique(t.key) : '', sl = sugLord.has(t.key) ? xp('sug-lord', TX('ui.mapsk-sug-lord'), TX('ui.mapsk-sug-lord')) : '';
     if(dni){ t.cat = 4; t.html = dec(t.html, 'is-dni', xp('dni', TX('ui.mapsk-dni'), TX(dni))); return; }
     if(t.cat === 1 && !/^<li class="[^"]*is-sug-new/.test(t.html)) t.html = dec(t.html, 'is-sug-new', '');
@@ -36803,8 +36802,8 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   const lr = k=> hasMs ? mapskLordRank(k) : 0;
   T.sort((a, b)=> (a.cat - b.cat) || (a.cat === 7 ? lr(a.key) - lr(b.key) : 0) || ((aff.get(b.key) || 0) - (aff.get(a.key) || 0)) || (b.own - a.own) || lab(a.key).localeCompare(lab(b.key)));
   const legend = [['new', TX('ui.uiq2-leg-new')], ['sugnew', TX('ui.fp1-leg-sug-new')], ['add', TX('ui.mapui2-leg-add')], ['rem', TX('ui.mapui2-leg-rem')], ['sugg', TX('ui.uiq2-leg-sugg')], ['carried', TX('ui.uiq2-leg-carried')]].filter(([k])=> !sheetOnly || (k !== 'sugnew' && k !== 'sugg'));
-  const tileN = T.length;
-  return `<section class="pk1-mc-sec ui19-mc-skills" id="ui19McSkills"><h3>${escapeHtml(TX('ui.ui19-mc-skills'))} <small>${flagged.length}</small> <small class="ui35-newn${newN ? ' has-new' : ''}" data-ui35-new="${newN}" title="${escapeAttr(TX('ui.ui35-new-count-tip'))}">${escapeHtml(TX('ui.ui35-new-count', {n: newN}))}</small></h3>${tileN ? `<p class="uiq2-legend">${legend.map(([k, t])=> `<span class="is-${k}">${escapeHtml(t)}</span>`).join('')}</p><ul class="ui19-sk-list">${T.map(t=> t.html).join('')}</ul>` : `<p class="panel-sub">${escapeHtml(TX('ui.ui19-mc-none'))}</p>`}${typeof mapui2BarHTML === 'function' ? mapui2BarHTML(mapId || top) : ''}${typeof ms1SwapsHTML === 'function' ? ms1SwapsHTML(mapId || top, defs) : ''}</section>`;
+  const mainT = T.filter(t=> !t.idea), ideaT = T.filter(t=> t.idea), tileN = mainT.length; // 2026-12-16 (SKALIGN1): the ideas that are not on the premier sheet sit in a closed section under the list
+  return `<section class="pk1-mc-sec ui19-mc-skills" id="ui19McSkills"><h3>${escapeHtml(TX('ui.ui19-mc-skills'))} <small>${flagged.length}</small> <small class="ui35-newn${newN ? ' has-new' : ''}" data-ui35-new="${newN}" title="${escapeAttr(TX('ui.ui35-new-count-tip'))}">${escapeHtml(TX('ui.ui35-new-count', {n: newN}))}</small></h3>${tileN ? `<p class="uiq2-legend">${legend.map(([k, t])=> `<span class="is-${k}">${escapeHtml(t)}</span>`).join('')}</p><ul class="ui19-sk-list">${mainT.map(t=> t.html).join('')}</ul>` : `<p class="panel-sub">${escapeHtml(TX('ui.ui19-mc-none'))}</p>`}${ideaT.length ? `<details class="ui19-ideas" id="ui19McIdeas"><summary>${escapeHtml(TX('ui.skalign1-ideas', {n: ideaT.length}))}</summary><ul class="ui19-sk-list">${ideaT.map(t=> t.html).join('')}</ul></details>` : ''}${typeof mapui2BarHTML === 'function' ? mapui2BarHTML(mapId || top) : ''}${typeof ms1SwapsHTML === 'function' ? ms1SwapsHTML(mapId || top, defs) : ''}</section>`;
 }
 // UI19_MC_SKILLS:END
 // UI34_COUNTERS:START
