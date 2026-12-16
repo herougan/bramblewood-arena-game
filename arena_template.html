@@ -8366,6 +8366,8 @@
   .po2-pack.is-idle{animation:po2Float 3.2s ease-in-out infinite; will-change:translate, rotate;}
   .po2-pack.is-gripped{transform:scale(1.02);}
   .po2-pack.is-nudge{animation:po2Nudge .45s ease;}
+  .po2-pack.is-pending{animation:po2Press .28s ease-out;} /* 2026-12-16 (PERF2, B3): the pack answers the tap before anything is rolled: a press and a shake, rotate / translate only */
+  @keyframes po2Press{0%{translate:0 0; rotate:0deg; scale:1} 30%{translate:0 4px; rotate:-2.5deg; scale:.97} 65%{translate:0 -3px; rotate:2deg; scale:1.02} 100%{translate:0 0; rotate:0deg; scale:1}}
   @keyframes po2Float{0%,100%{translate:0 0; rotate:-1.2deg} 50%{translate:0 -8px; rotate:1.2deg}}
   @keyframes po2Nudge{0%,100%{rotate:0deg} 25%{rotate:-3deg} 60%{rotate:2.5deg}}
   .po2-body, .po2-strip-face{background:
@@ -8408,7 +8410,7 @@
   @keyframes po2StripOff{to{transform:translate(42%, -160%) rotate(-28deg); opacity:0;}}
   .po2-pack::before{content:''; position:absolute; left:14%; right:14%; top:14%; aspect-ratio:4/5; border-radius:8px; z-index:-1; background:repeating-linear-gradient(45deg, rgba(0,0,0,.12) 0 6px, transparent 6px 13px), #2f5b3a; box-shadow:inset 0 0 0 3px #d7b46a; transition:transform .6s cubic-bezier(.2,.8,.3,1);}
   .po2-pack.is-rising::before{transform:translateY(-62%);}
-  .po2-pack.is-rising{animation:po2Sink .65s ease-in .25s forwards;}
+  .po2-pack.is-rising{animation:po2Sink .45s ease-in .05s forwards;} /* 2026-12-16 (PERF2, B3): was .65s after .25s */
   @keyframes po2Sink{to{translate:0 40vh; opacity:0;}}
   /* 2026-10-15 (user: "If there's multiple packs ... you see layered packs ... the pack stack gets smaller"): the packs still to
      open sit in a fanned pile behind the one being torn, one fewer each time. */

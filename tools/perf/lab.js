@@ -75,7 +75,7 @@ function reduceTake(t){
   return {inp: inp || 16, handler: inp ? handler : 16, /* a tap under the Event Timing threshold (16 ms) counts as 16, not as missing */ longTasks: lt.length, longMax: lt.length ? Math.max(...lt) : 0, longTotal: lt.reduce((a, b)=> a + b, 0),
     cls: t.ls.filter(x=> !x[2]).reduce((s, x)=> s + x[1], 0), clsAll: t.ls.reduce((s, x)=> s + x[1], 0)};
 }
-async function packStep(pg, mo){
+async function packStep(pg, mo, cdp, prof){
   // tap Open (buys and opens). Every time is taken inside the page from the tap's own pointerdown (capture phase, e.timeStamp), so no script wait is in a number:
   // firstFeedback = the first frame that shows the pack (the next frame's start after it is in the DOM), firstCardUp = a card turned face up, allCards = the summary
   // of all cards shown. An in-page driver (one requestAnimationFrame loop) tears the pack and taps each card as soon as the page accepts it.
@@ -90,13 +90,21 @@ async function packStep(pg, mo){
     requestAnimationFrame(loop); })()`);
   await tap(pg, '#view-shop .btn.primary:visible >> nth=0', mo);
   await pg.waitForFunction("window.__pk.pack > 0", null, {timeout: 60000});
+  if(opt('--cpuprof', '') === 'open-pack-first'){ await printProf(cdp, 'open-pack tap -> first feedback', prof); await cdp.send('Profiler.start'); }
   const first = reduceTake(await pg.evaluate("window.__lab.take()"));
   await pg.waitForFunction("window.__pk.done", null, {timeout: 90000});
+  if(opt('--cpuprof', '') === 'open-pack-first') await printProf(cdp, 'open-pack first feedback -> summary', prof);
   const T = await pg.evaluate("({d: window.__lab.down, pack: __pk.pack, up: __pk.up, all: __pk.all})"), rest = reduceTake(await pg.evaluate("window.__lab.take()"));
   await pg.waitForTimeout(800);
   await pg.evaluate(CLEAR_PACKS); await pg.waitForTimeout(500);
   return Object.assign({}, first, {firstFeedback: round(T.pack - T.d), firstCardUp: round(T.up - T.d), allCards: round(T.all - T.d), clsTotal: first.cls + rest.cls, clsAllTotal: first.clsAll + rest.clsAll, longTasks: first.longTasks + rest.longTasks, longMax: Math.max(first.longMax, rest.longMax)});
 }
+async function printProf(cdp, name, prof){ const {profile} = await cdp.send('Profiler.stop'); const self = new Map(), dt = profile.timeDeltas; const byId = new Map(profile.nodes.map(n=> [n.id, n]));
+  profile.samples.forEach((id, i)=>{ const n = byId.get(id), cf = n.callFrame, k = (cf.functionName || '(anon)') + ' ' + cf.url.split('/').pop() + ':' + (cf.lineNumber + 1); self.set(k, (self.get(k) || 0) + (dt[i] || 0) / 1000); });
+  { const par = new Map(); profile.nodes.forEach(n=> (n.children || []).forEach(c=> par.set(c, n.id))); const by = new Map(); // callers of the forced-layout builtins (who pays for them)
+    profile.samples.forEach((id, i)=>{ const n = byId.get(id); if(!/^(getBoundingClientRect|focus|getClientRects|offsetWidth|getComputedStyle|scrollIntoView)$/.test(n.callFrame.functionName)) return; let q = par.get(id), p = byId.get(q); while(p && !p.callFrame.url) p = byId.get(par.get(p.id)); const k = n.callFrame.functionName + ' <- ' + (p ? p.callFrame.functionName + ' ' + p.callFrame.url.split('/').pop() + ':' + (p.callFrame.lineNumber + 1) : '?'); by.set(k, (by.get(k) || 0) + (dt[i] || 0) / 1000); });
+    console.log('FORCED-LAYOUT CALLERS'); [...by.entries()].sort((a, c)=> c[1] - a[1]).slice(0, 10).forEach(([k, v])=> console.log('  ' + v.toFixed(0).padStart(6) + '  ' + k)); }
+  console.log('CPUPROF ' + name + ' (ms self, throttle ' + prof.cpu + 'x)'); [...self.entries()].sort((a, c)=> c[1] - a[1]).slice(0, 25).forEach(([k, v])=> console.log('  ' + v.toFixed(0).padStart(6) + '  ' + k)); }
 async function runOnce(b, url, prof){
   const mo = prof.mobile, ctx = await b.newContext({viewport: prof.viewport, hasTouch: mo, isMobile: mo, deviceScaleFactor: mo ? 2 : 1});
   await ctx.route(u=> !/^https?:\/\/127\.0\.0\.1/.test(u.toString()) && !/^(data|blob):/.test(u.toString()), r=> r.abort());
@@ -122,14 +130,18 @@ async function runOnce(b, url, prof){
   await pg.waitForTimeout(1500); await pg.evaluate(CLEAR_PACKS);
   await pg.evaluate("window.__lab.take()");
   // ---- the interactions, in order, one page ----
+  const ONLY = opt('--steps', '') ? opt('--steps', '').split(',') : null, PROF = opt('--cpuprof', ''); // 2026-12-16 (PERF2): --steps a,b runs only those steps (the Home pre-step still applies); --cpuprof <step> prints that step's top self-time functions
   for(const st of STEPS){
+    if(ONLY && !ONLY.includes(st.name)) continue;
     try{
+      if(PROF === st.name || (PROF === 'open-pack-first' && st.name === 'open-pack')){ await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 200}); await cdp.send('Profiler.start'); }
       if(st.pre === 'home') await goHome(pg, mo);
       await pg.evaluate("window.__lab.take()");
       let r;
-      if(st.special === 'pack'){ r = await packStep(pg, mo); }
+      if(st.special === 'pack'){ r = await packStep(pg, mo, cdp, prof); }
       else { await st.run(pg, mo); await pg.waitForTimeout(st.settle || 1800); r = reduceTake(await pg.evaluate("window.__lab.take()")); }
       out.steps[st.name] = r;
+      if(PROF === st.name) await printProf(cdp, st.name, prof);
     }catch(e){ out.steps[st.name] = {error: String(e).slice(0, 900)}; errs.push(st.name + ": " + String(e).slice(0, 900)); if(['open-play', 'open-world', 'open-map', 'select-node'].includes(st.name) === false && st.name === 'start-fight') break; }
   }
   await ctx.close(); return out;
