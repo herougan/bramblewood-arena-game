@@ -10049,6 +10049,11 @@
   /* 2026-12-17 (package GUARDZ1, owner: "Guardian's shield effect should go behind cards"): a Guardian or leader card is no stacking context of its own (it was one layer down, so two Guardians side by side still covered each other's plates), its tile (or fly-body wrapper) is level 1 with the other cards and its plates level 0 in the row: the plates paint under every card of the row and still show in the gaps. A lunging / entering Guardian keeps its own layer. */
   .board-card:is(.has-guard, .is-leader) > :is(.card-tile, .fly-body){position:relative; z-index:1;}
   .board-card:is(.has-guard, .is-leader) > .guard-plates{z-index:0;}
+  /* 2026-12-17 (package GUARDZ2): the reserve row's scale(.84) made every card a stacking context, so a Guardian's plates could paint over its neighbours there; a resting Guardian or leader there scales its parts instead (the `scale` property, same origin) and keeps no transform of its own */
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering){transform:none;}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering) > *, .board-row.reserve-row > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering)::before{scale:.84; transform-origin:50% 0;}
+  .board-row.reserve-row.raid-rows > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering) > *, .board-row.reserve-row.raid-rows > .board-card:is(.has-guard, .is-leader):not(.is-attacking):not(.is-entering)::before{scale:.966;}
+  .board-row.reserve-row.coop-rows > .board-card:is(.has-guard, .is-leader) > *, .board-row.reserve-row.coop-rows > .board-card:is(.has-guard, .is-leader)::before{scale:none;}
   .board-row > .board-card.is-leader::before{z-index:2;} .board-row > .board-card .leader-mark{z-index:2;} /* ring and crown above the plates, below a lunging card (z 8) */
   .board-card.is-leader::before{transition:opacity .3s ease;} .board-card.is-leader.is-entering::before{opacity:0;}
   .board-card .guard-plates.is-broken{visibility:hidden;}
