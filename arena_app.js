@@ -37853,6 +37853,24 @@ function ui29MapsLine(t){
   const subs = (typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : []).filter(m=> m.sub && !packListSkipped(m) && inR((()=>{ try{ return mapUnlockNumberOf(m.id); }catch(e){ return null; } })())).map(m=> m.name);
   return `<p class="panel-sub ui29-maps" data-ui29-maps="${a}-${b}">${escapeHtml(TX('ui.ui29-draws', {a, b, maps: mains.join(', ')}))}${subs.length ? '<br>' + escapeHtml(TX('ui.ui29-side-maps', {maps: subs.join(', ')})) : ''}</p>`;
 }
+// 2026-12-16 (package PACKFAC1, owner 09:16: "list ... all unique faction skills for that faction + all skills being carried"): a faction side's skills panel, in the Map cards
+// window's tile look (ui19McSkillRows rows, eng35 hover, the .uiq2-legend colours). Red = unique to the faction (no card outside the faction pool carries it); grey = carried,
+// with a pill giving the cards outside the faction that also carry it (what moving that skill to faction-only would touch).
+function packfac1Outside(defs){
+  const ok = ui29Ok(defs), out = [];
+  Object.keys(defs).forEach(id=>{ if(!ok(id)) return; const s = cardSourceOf(defs[id]); if(s.kind === 'pack' && Number(s.tier) === 11) return; out.push(id); });
+  return out;
+}
+function packfac1SkillsHTML(l, live, defs){
+  const rows = ui19McSkillRows(live, defs).filter(r=> skillDefOf(r.key)), outRows = new Map(ui19McSkillRows(packfac1Outside(defs), defs).map(r=> [r.key, r.ids.length]));
+  if(!rows.length) return '';
+  const lab = r=> String(skillDefOf(r.key).label), tile = r=>{ const n = outRows.get(r.key) || 0, p = skillDefOf(r.key);
+    const pill = n ? ` <i class="ui35-pill is-faction-also" data-packfac1-also="${n}" title="${escapeAttr(TX('ui.packfac1-also-tip', {n}))}">${escapeHtml(TX('ui.packfac1-also', {n}))}</i>` : '';
+    return `<li class="ui19-sk ${n ? 'is-carried' : 'is-new'}" data-ui19-skill="${escapeAttr(r.key)}" data-packfac1="${n ? 'carried' : 'only'}" ${eng35TileAttrs(r.key, p.label, ui19McSkillText(r), TX('ui.ui19-mc-count', {n: r.ids.length, total: live.length}))}><span class="ui19-sk-ico" aria-hidden="true">${escapeHtml(SKILL_ICON[r.key] || '•')}</span><span class="ui19-sk-main"><b>${escapeHtml(p.label)}</b>${pill}</span></li>`; };
+  const un = r=> outRows.get(r.key) ? 0 : 1;
+  rows.sort((a, b)=> un(b) - un(a) || b.ids.length - a.ids.length || lab(a).localeCompare(lab(b))); const only = rows.filter(r=> !outRows.get(r.key)).length;
+  return `<section class="pk1-mc-sec rv2-panel ui29-sec ui19-mc-skills" data-ui29-sec="skills" data-packfac1-only="${only}"><h3>${escapeHtml(TX('ui.packfac1-skills'))} <small>${rows.length}</small> <small>${escapeHtml(TX('ui.packfac1-only-n', {n: only}))}</small></h3><p class="uiq2-legend"><span class="is-new">${escapeHtml(TX('ui.packfac1-leg-only'))}</span><span class="is-carried">${escapeHtml(TX('ui.packfac1-leg-also'))}</span></p><ul class="ui19-sk-list">${rows.map(tile).join('')}</ul></section>`;
+}
 function ui29MainHTML(l){
   const defs = getCardDefs(), P = ui29Plan(), live = ui29ListCards(l, defs), pr = ui29Proposal(l, live), pk = pr.pk, starterBy = l.kind === 'starter' ? ui29StarterPicks() : null;
   const picks = ui29PicksOf(l.plan), added = picks.added.filter(id=> defs[id] && !live.includes(id)), sug = pr.sug.filter(s=> defs[s.id]);
@@ -37870,6 +37888,7 @@ function ui29MainHTML(l){
   const aTiles = added.map(id=> ui29TileHTML(l, id, defs, 'added', null)).join('');
   return `<div class="ui29-head"><h3 id="ui29ListTitle">${escapeHtml(l.icon + ' ' + l.name)}</h3><span class="ui29-counts" id="ui29Counts">${escapeHtml(counts)}</span></div>${info.join('')}
     <section class="pk1-mc-sec rv2-panel ui29-sec" data-ui29-sec="in"><h3>${escapeHtml(TX('ui.ui29-in-list'))} <small>${live.length}</small></h3><div class="vis4-mc-row rv1-row">${tiles || `<span class="panel-sub">${escapeHtml(TX('ui.ui29-empty'))}</span>`}</div></section>
+    ${l.kind === 'faction' ? packfac1SkillsHTML(l, live, defs) : ''}
     ${sug.length ? `<section class="pk1-mc-sec rv2-panel ui29-sec ui29-sug-sec" data-ui29-sec="sug"><h3>${escapeHtml(TX('ui.ui28-suggested'))} <small>${sug.length}</small></h3><p class="panel-sub">${escapeHtml(TX('ui.ui29-suggested-sub'))}</p><div class="vis4-mc-row rv1-row">${sTiles}</div></section>` : ''}
     <section class="pk1-mc-sec rv2-panel ui29-sec" data-ui29-sec="special" data-rv-special="1"><h3>${escapeHtml(TX('ui.ui29-special-title'))} <small>${added.length}</small></h3><div class="ui28-sp-add"><button type="button" class="btn small" id="ui29Add" title="${escapeAttr(TX('ui.ui29-add-tip'))}">${escapeHtml(TX('ui.ff9-add-special'))}</button></div><div class="vis4-mc-row rv1-row">${aTiles || `<span class="panel-sub">–</span>`}</div></section>`;
 }
@@ -64755,7 +64774,8 @@ function advancedPackOf(p){
   return Object.assign({}, p, {id: p.id + '-adv', baseId: p.id, advanced:true, name: TX('ui.rw5-collector-pack', {name: p.name}) /* 2026-10-23 (package RW5, owner 19:27 item 14: "The advanced packs will be called collector packs"); was 'Advanced ' + name */, cards: RES3_COLLECTOR_CARDS, mainCards: RES3_COLLECTOR_CARDS, mainFoilChance: foil,
     cost: {gold: cc.gold || 0, gems: cc.gems || 0}, newGuaranteed: p.newGuaranteed, comingSoon:false});
 }
-function advancedPacksOpen(){ const reach = playerMapReach(); return getShopPacks().filter(p=> PACK_SALE_MAP[p.id] && (adminModeEnabled || reach >= PACK_SALE_MAP[p.id] + 25)); }
+// 2026-12-16 (package PACKFAC1, owner 09:16: "Collector packs and normal packs should have no difference"): the Collector variant differed only in price (collectorCost, 3.75x to 12x) and 10x foil; the shop sells one kind of pack now, so none is offered (advancedPackOf stays for the foil tools and old ids; a saved '-adv' id reads as its pack)
+function advancedPacksOpen(){ return []; }
 function shopPacksAll(){ const base = getShopPacks(); return base.concat(advancedPacksOpen().map(advancedPackOf)); }
 function saveShopPacksOverride(packs){
   try{ localStorage.setItem(SHOP_PACKS_OVERRIDE_KEY, JSON.stringify(packs)); }catch(e){}
@@ -66929,7 +66949,7 @@ function buyPack(packId, btnEl, qty, opts){
 // opener and runs the normal purchase (buyPack), which opens the next one. A wandering merchant's deal and reward packs never offer it.
 function ui17BuyAgainState(ba){
   if(!ba) return null;
-  const pack = shopPacksAll().find(p=> p.id === ba.packId); if(!pack) return null;
+  const pack = shopPacksAll().find(p=> p.id === String(ba.packId).replace(/-adv$/, '')); if(!pack) return null; // PACKFAC1: a saved Collector id reads as its pack
   let qty = Math.max(1, ba.qty|0 || 1);
   if(pack.id === MYSTERY_PACK_ID && !pack.anytime) qty = Math.min(qty, mysteryPacksLeft());
   const cost = qty > 1 ? packSetCost(pack, qty) : {gold: pack.cost.gold||0, gems: pack.cost.gems||0};
