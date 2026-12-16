@@ -373,9 +373,9 @@
    "agent": "a4e4395bdf0b2320b",
    "brief": "/home/claude/briefs/rogue2.md",
    "log": "/home/claude/wt-rogue/docs/design/rogue2-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T08:33:03",
-   "updated": "2026-12-16T08:33:03",
+   "updated": "2026-12-16T08:56:30",
    "last_log_line": "",
    "review": ""
   },
