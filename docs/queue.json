@@ -417,8 +417,8 @@
    "log": "/home/claude/wt-mode/docs/design/modesweep1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T08:56:54",
-   "updated": "2026-12-16T12:51:31",
-   "last_log_line": "- Left (not fixed): friends-menu prompt() (needs 12-pack texts for Block); admin editors' confirm(); offline lazy group load error from the Test Lab.",
+   "updated": "2026-12-16T13:13:30",
+   "last_log_line": "",
    "review": "SHIP"
   },
   {
@@ -459,9 +459,9 @@
    "log": "/home/claude/wt-road9/docs/design/balroad9-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T09:53:43",
-   "updated": "2026-12-16T12:45:21",
-   "last_log_line": "(diffed). card-matrix passed in the CI run. Scratch branch balroad9-try: the proxy refuses the ref delete (403), left for the coordinator.",
-   "review": ""
+   "updated": "2026-12-16T13:13:30",
+   "last_log_line": "- 13:20 review tests (local): skspread2 passed; skir1 4023 passed / 15 failed, the same 15 failing checks as base (diffed); smoke 7 / 0.",
+   "review": "SHIP"
   },
   {
    "id": "PERFLAB1",
