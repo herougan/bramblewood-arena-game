@@ -1,13 +1,16 @@
 /* ============================================================
    Cinematic board effects (package FX8, 2026-11-12, owner 23:22: "a meteor effect: first a portent, darkening of the skies, then slowly
    darkness creeping, then suddenly brightness from the ball, and then boom. Do 10 more.")
-   Eleven staged, board-wide sequences: omen, build-up, climax, aftermath, 3 to 6 seconds. NOT wired into fights yet (the Effects Lab group
-   "Cinematic (FX8)" shows them); wiring later is one line:  BramblewoodCinematic.meteor(battlefieldEl, {onImpact(){...}})
+   Eleven staged, board-wide sequences: omen, build-up, climax, aftermath, 3 to 6 seconds. Fights play them through arena_app.js's AV1-CINE
+   block (2026-12-17); the Effects Lab group "Cinematic (FX8)" shows them too.
 
    BramblewoodCinematic.<name>(boardEl, opts) -> Promise (resolves when everything is removed), with .skip() and .stop() on it
      names: meteor eclipse lightning tidalWave earthquake eruption blizzard aurora wildfire swarm stampede   (also .names, .play(name, el, opts))
      opts:  level ('none'|'low'|'med'|'high', default the game's effects level), reduced (default prefers-reduced-motion), speed (1),
-            onImpact() at the climax, onDone()
+            cut (the short cut: from CUT_LEAD s before the climax, CUT_SPEED x faster), onImpact() once (at the climax, or when a skip,
+            a still frame or an early end passes it), onDone()
+     BramblewoodCinematic.omen(name, boardEl, opts) -> {el, stop()}: the forecast a round ahead (AV1-CINE): the sky over the board takes the
+            effect's colour from the top edge, under the cards, with one low cue (opts.quiet: none). Effects None: nothing.
    Cost rules: transform / opacity on a few full-board layers (no per-card filter, no blend layer), at most one canvas for particles
    (created on the first particle, removed at the end), every node, tween and ticker removed at the end.
    Low effects: about 1.6x faster, no canvas, no shake. Reduced motion / Effects None: one still frame of the aftermath, then a fade.
@@ -19,6 +22,7 @@
 (function(){
 'use strict';
 const W = window, G = ()=> W.gsap, ORDER = ['none', 'low', 'med', 'high'];
+const CUT_LEAD = 1, CUT_SPEED = 1.6; // 2026-12-17 (package AV1-CINE): the short cut (about 2 s against the full 5.5-6 s)
 const rnd = (a, b)=> a + Math.random() * (b - a), pick = a=> a[Math.floor(Math.random() * a.length)];
 const ACTIVE = new Map();
 
@@ -83,8 +87,9 @@ function run(name, host, opts, build){
   const root = document.createElement('div'); root.className = 'cn-root'; root.dataset.cine = name; root.setAttribute('aria-hidden', 'true');
   const top = document.createElement('div'); top.className = 'cn-top'; root.appendChild(top); host.appendChild(root);
   const tl = g.timeline({paused: true, onUpdate(){ if(!root.isConnected) end(); }, onComplete: ()=> end()});
-  const P = []; let cv = null, cx = null, ck = 1, lastT = 0, ended = false, tickOn = false, skipped = false;
+  const P = []; let cv = null, cx = null, ck = 1, lastT = 0, ended = false, tickOn = false, skipped = false, impacted = false;
   const MAXP = rich ? 150 : 0;
+  const impact = ()=>{ if(impacted) return; impacted = true; try{ if(opts.onImpact) opts.onImpact(); }catch(e){} }; // 2026-12-17 (package AV1-CINE): a fight waits on it, so it always comes
 
   // layers
   const mk = (cls, style, html)=>{ const d = document.createElement('div'); d.className = cls; d.style.cssText = style || ''; if(html) d.innerHTML = html; root.insertBefore(d, top); return d; };
@@ -127,7 +132,7 @@ function run(name, host, opts, build){
     stream(at, dur, rate, f){ if(!needCv()) return; const st = {p: 0, acc: 0, last: 0};
       tl.to(st, {p: 1, duration: dur, ease: 'none', onUpdate(){ const t = this.time(), dt = Math.min(.08, t - st.last); st.last = t; if(dt <= 0) return;
         st.acc += (typeof rate === 'function' ? rate(st.p) : rate) * dt; while(st.acc >= 1){ st.acc--; add(f(0, st.p)); } }}, at); },
-    end(at){ tl.to(root, {opacity: 0, duration: .35, ease: 'sine.in'}, at); tl.call(()=> end(), null, at + .36); /* a long ambient tween never holds the promise past the fade */ },
+    end(at){ tl.to(root, {opacity: 0, duration: .35, ease: 'sine.in'}, at); tl.call(()=> end(), null, at + .36); tl.addLabel('end', at + .36); /* a long ambient tween never holds the promise past the fade */ },
     svg(style, inner){ return mk('cn-l', style, '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" style="position:absolute;inset:0;overflow:visible">' + inner + '</svg>'); },
   };
 
@@ -137,20 +142,22 @@ function run(name, host, opts, build){
     try{ tl.kill(); g.killTweensOf(root); g.killTweensOf(root.querySelectorAll('*')); if(tickOn) g.ticker.remove(tick); }catch(e){}
     host.style.translate = ''; host.style.willChange = ''; if(posFix) host.style.position = '';
     root.removeEventListener('pointerdown', onTap); root.remove(); P.length = 0; cv = cx = null;
-    try{ if(opts.onDone) opts.onDone(); }catch(e){}
+    impact(); try{ if(opts.onDone) opts.onDone(); }catch(e){}
     resolve();
   }
-  function skip(){ if(ended) return; const at = tl.labels.after; if(still || at == null || tl.time() >= at){ end(); return; } skipped = true; P.length = 0; tl.seek('after'); tl.timeScale(Math.max(1, tl.timeScale())); }
+  function skip(){ if(ended) return; const at = tl.labels.after; if(still || at == null || tl.time() >= at){ end(); return; } skipped = true; P.length = 0; tl.seek('after'); impact(); tl.timeScale(Math.max(1, tl.timeScale())); }
   function onTap(e){ e.preventDefault(); e.stopPropagation(); skip(); }
   root.addEventListener('pointerdown', onTap);
   promise.skip = skip; promise.stop = end; promise.timeline = tl; promise.root = root; promise.sim = ()=> P.length;
   ACTIVE.set(host, {stop: end});
 
   try{ build(S); }catch(err){ if(W.__fxDebug) console.warn('[cinematic] ' + name, err); end(); return promise; }
-  if(opts.onImpact && tl.labels.climax != null) tl.call(()=>{ try{ opts.onImpact(); }catch(e){} }, null, 'climax');
-  tl.timeScale((opts.speed || 1) * (low ? 1.6 : 1));
-  if(still){ const T = tl.labels.after != null ? tl.labels.after + .1 : tl.duration() * .6; tl.time(T, true); g.to(root, {opacity: 0, duration: .45, delay: 1.2, ease: 'sine.in', onComplete: end}); }
-  else if(opts.paused){ /* test harness: the caller steps promise.timeline itself */ } else tl.play(0);
+  if(tl.labels.climax != null) tl.call(impact, null, 'climax');
+  const cut = !!opts.cut && !still && tl.labels.climax != null; // 2026-12-17 (package AV1-CINE): a player who has seen it gets the build's last second, the climax and the aftermath
+  tl.timeScale((opts.speed || 1) * (low ? 1.6 : 1) * (cut ? CUT_SPEED : 1)); root.dataset.cut = cut ? '1' : '';
+  if(still){ const T = tl.labels.after != null ? tl.labels.after + .1 : tl.duration() * .6; tl.time(T, true); impact(); g.to(root, {opacity: 0, duration: .45, delay: 1.2, ease: 'sine.in', onComplete: end}); }
+  else if(opts.paused){ /* test harness: the caller steps promise.timeline itself */ }
+  else if(cut){ tl.time(Math.max(0, tl.labels.climax - CUT_LEAD), true); tl.play(); } else tl.play(0);
   return promise;
 }
 
@@ -489,6 +496,52 @@ function stampede(S){
   S.end(5.9);
 }
 
+// ---------------- omens (package AV1-CINE, 2026-12-17) ----------------
+// The forecast principle (docs/feelings.md F1): a sequence whose moment comes at the next upkeep is announced in the turn before it. The sky over
+// the board takes the effect's colour from the top edge, under the cards (z-index -1, as FLAIR1's vignette), so the player's decision time
+// stays readable; one low cue from the sequence's own set. One layer, opacity only; it breathes at Medium and High, holds still at Low and
+// under reduced motion; Effects None: nothing. [accent, sky rgb, cue, cue args]
+const OMEN = {
+  meteor:     ['radial-gradient(circle at 82% 7%,rgba(255,168,80,.6),rgba(255,120,40,.18) 9%,rgba(255,110,30,0) 20%)', '8,6,30', 'drone', [1.8]],
+  eclipse:    ['radial-gradient(circle at 70% 9%,rgba(255,246,200,.5),rgba(255,240,190,0) 11%)', '10,14,40', 'drone', [1.8]],
+  lightning:  ['linear-gradient(to bottom,rgba(200,220,255,.12),rgba(200,220,255,0) 22%)', '38,46,62', 'rumble', [1.6, .12]],
+  tidalWave:  ['linear-gradient(to top,rgba(40,120,110,.3),rgba(40,120,110,0) 30%)', '20,56,58', 'rumble', [1.6, .12]],
+  earthquake: ['linear-gradient(to top,rgba(150,96,40,.28),rgba(150,96,40,0) 26%)', '46,32,20', 'rumble', [1.6, .14]],
+  eruption:   ['linear-gradient(to top,rgba(255,90,30,.3),rgba(255,90,30,0) 28%)', '40,18,12', 'rumble', [1.6, .14]],
+  blizzard:   ['linear-gradient(to bottom,rgba(235,245,255,.32),rgba(235,245,255,0) 30%)', '96,120,150', 'wind', [1.6]],
+  aurora:     ['linear-gradient(to bottom,rgba(80,255,170,.22),rgba(150,110,255,.12) 16%,rgba(120,90,255,0) 34%)', '8,14,36', 'chime', [[392, 494, 587]]],
+  wildfire:   ['linear-gradient(to right,rgba(255,120,40,.3),rgba(255,120,40,0) 30%)', '60,36,24', 'wind', [1.4]],
+  swarm:      ['radial-gradient(circle at 76% 10%,rgba(255,236,160,.42),rgba(255,220,120,0) 16%)', '30,22,8', 'buzz', [1.2]],
+  stampede:   ['linear-gradient(to left,rgba(190,150,100,.32),rgba(190,150,100,0) 34%)', '52,36,20', 'rumble', [1.8, .12]],
+};
+function omenCss(){
+  if(document.getElementById('cn-omen-style')) return;
+  const s = document.createElement('style'); s.id = 'cn-omen-style';
+  s.textContent = '.cn-omen{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;opacity:0;animation:cn-omen-in 1.2s ease-out forwards}'
+    + '.cn-omen.is-held{animation:none;opacity:1}.cn-omen.breathe{animation:cn-omen-in 1.2s ease-out forwards,cn-omen-b 2.8s 1.2s ease-in-out infinite alternate}'
+    + '.cn-omen.is-held.breathe{animation:cn-omen-b 2.8s ease-in-out infinite alternate}'
+    + '@keyframes cn-omen-in{to{opacity:1}}@keyframes cn-omen-b{from{opacity:1}to{opacity:.68}}';
+  document.head.appendChild(s);
+}
+function omen(name, host, opts){
+  opts = opts || {}; const o = OMEN[name]; host = host || document.getElementById('battlefieldEl');
+  const lvl = levelOf(opts); if(!o || !host || lvl === 'none') return null;
+  omenCss();
+  host.querySelectorAll(':scope > .cn-omen').forEach(x=> x.remove());
+  const el = document.createElement('div'); el.className = 'cn-omen' + (opts.held ? ' is-held' : '') + (lvl !== 'low' && !reducedOf(opts) ? ' breathe' : '');
+  el.dataset.cine = name; el.setAttribute('aria-hidden', 'true');
+  el.style.background = o[0] + ',linear-gradient(to bottom,rgba(' + o[1] + ',.66) 0%,rgba(' + o[1] + ',.3) 26%,rgba(' + o[1] + ',0) 52%)';
+  host.insertBefore(el, host.firstChild);
+  if(!opts.quiet && SND[o[2]]) SND[o[2]](...o[3]);
+  return {el, stop: ()=> omenEnd(host)};
+}
+// the omen on this board fades out (its sequence takes over, or it is no longer due)
+function omenEnd(host){
+  const el = (host || document).querySelector(host ? ':scope > .cn-omen' : '#battlefieldEl > .cn-omen'); if(!el || el.dataset.out) return; el.dataset.out = '1';
+  const a = +getComputedStyle(el).opacity || 0; el.style.animation = 'none'; el.style.opacity = a;
+  try{ el.animate([{opacity: a}, {opacity: 0}], {duration: 450, easing: 'ease-in', fill: 'forwards'}); }catch(e){} setTimeout(()=> el.remove(), 470);
+}
+
 const API = {
   meteor: (el, o)=> run('meteor', el, o, meteor), eclipse: (el, o)=> run('eclipse', el, o, eclipse), lightning: (el, o)=> run('lightning', el, o, lightning),
   tidalWave: (el, o)=> run('tidalWave', el, o, tidalWave), earthquake: (el, o)=> run('earthquake', el, o, earthquake), eruption: (el, o)=> run('eruption', el, o, eruption),
@@ -498,5 +551,6 @@ const API = {
 API.names = Object.keys(API).slice();
 API.play = (name, el, o)=> API[name] ? API[name](el, o) : Promise.resolve();
 API.running = ()=> ACTIVE.size;
+API.omen = omen; API.omenEnd = omenEnd; API.omenNames = Object.keys(OMEN);
 W.BramblewoodCinematic = API;
 })();

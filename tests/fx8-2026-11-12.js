@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-11-12 (package FX8, owner 23:22): the eleven cinematic board effects (bramblewood-cinematic.js), checked in a real page.
 //   1. files: the module is in the build (assemble_arena.py) and the Lab (build.py), one entry point per effect, no filter / blend layer in the source,
-//      the Lab group and manifest, the catalogue, the cue sheet and the CHANGELOG entry; the effects are NOT called from arena_app.js (Lab only)
+//      the Lab group and manifest, the catalogue, the cue sheet and the CHANGELOG entry; arena_app.js calls them only from its AV1CINE block (2026-12-17)
 //   2. in a page: each effect runs fast-forwarded, leaves nothing behind (no .cn-root, canvas, translate, timers), at most one canvas at any time
 //   3. Low: no canvas; reduced motion: no canvas, a still frame, then it ends; a tap skips to the aftermath, a second tap ends it; stop() cleans up
 'use strict';
@@ -20,7 +20,7 @@ ok((src.match(/createElement\('canvas'\)/g) || []).length === 1, 'one canvas, ma
 ok(NAMES.every(k=> man.includes("E('" + k + "'")) && /area:'cine'/.test(man), 'the Lab manifest lists all 11 in the area "cine"');
 ok(/\['cine', 'Cinematic \(FX8\)'/.test(rd('tools/effects-lab/fxlab-catalogue.js')), 'the Lab group is titled "Cinematic (FX8)"');
 ok(/Cinematic \(FX8\)/.test(rd('docs/effects-catalogue.md')) && /package FX8/.test(rd('docs/sfx-cue-sheet.md')) && /Package FX8/.test(rd('docs/CHANGELOG.md')) /* 2026-11-14 (TESTFIX1): entries move down as later packages add theirs, so the whole file is searched */, 'catalogue, cue sheet and CHANGELOG entries');
-ok(!/BramblewoodCinematic/.test(rd('arena_app.js')), 'not wired into fights (arena_app.js untouched)');
+{ const app = rd('arena_app.js'), blk = app.slice(app.indexOf('// AV1CINE:BEGIN'), app.indexOf('// AV1CINE:END')); ok(blk.length > 1000 && !app.replace(blk, '').includes('BramblewoodCinematic'), 'fights play them only through the AV1CINE block (2026-12-17, package AV1-CINE; tests/av1cine-2026-12-17.js)'); }
 ok(NAMES.every(k=> fs.existsSync(path.join(ROOT, 'docs/screens/fx8/' + k + '-stages.webp'))), 'a contact sheet per effect (WebP since AGENT2)');
 ok(/tests\/fx8-2026-11-12\.js/.test(rd('tests/run-all.sh')), 'listed in tests/run-all.sh');
 
