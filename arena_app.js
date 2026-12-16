@@ -20071,11 +20071,7 @@ async function findLiveRankedMatch(){
     requireSignIn('to queue for Ranked 1v1 Live', ()=> findLiveRankedMatch());
     return;
   }
-  if(deckTotal(myDeckCounts)!==DECK_SIZE){
-    showToast(TX('toast.your-main-deck-has-cards-it-2', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
-    return;
-  }
-  if(!deckRankOkOrWarn(myDeckCounts, deckLeaderIds())) return; // 2026-10-22 (package DR)
+  if(!liveQueueDeckOk()) return; // RANKDECK1 (2026-12-16): size, rank caps (DR) and copy limits
   liveQueueing = true; pollLiveQueue.fails = 0; pollLiveQueue.startedAt = Date.now();
   renderArenaSubTabIfOpen();
   pollLiveQueue();
@@ -20083,6 +20079,7 @@ async function findLiveRankedMatch(){
 
 async function pollLiveQueue(){
   if(!liveQueueing) return;
+  if(!liveQueueDeckOk()){ cancelLiveRankedQueue(); return; } // RANKDECK1 (2026-12-16): each poll re-sends the deck; one edited while queued is checked again
   try{
     const { data, error } = await sbClient.rpc('find_ranked_match', {
       p_rating: myRating, p_deck: publicDeck(myDeckCounts), p_character: myCharacterId, p_leader: matchLeaderId() || null,
@@ -20107,6 +20104,7 @@ function cancelLiveRankedQueue(){
 async function enterLiveMatch(row){
   liveQueueing = false;
   if(liveQueuePollTimer){ clearTimeout(liveQueuePollTimer); liveQueuePollTimer = null; }
+  if(row.status !== 'active'){ showToast(TX('dialog.your-opponent-left-the-match'), 'warn'); renderArenaSubTabIfOpen(); return; } // RANKDECK1 (2026-12-16): a side that comes late never enters a match the other refused
   const mySeat = row.player1_id===cloudUserId ? 1 : 2;
   const oppId = mySeat===1 ? row.player2_id : row.player1_id;
   const oppRating = Number(mySeat===1 ? row.player2_rating : row.player1_rating) || 1500;
@@ -20135,8 +20133,7 @@ async function enterLiveMatch(row){
 // only cards this game knows, at most DECK_SIZE copies each (an unknown id reached the board's HTML; a count of 1e9 froze the tab)
 function liveKnownDeck(deck){ const defs = getCardDefs(), out = {}; Object.keys(deck || {}).forEach(id=>{ const n = Math.min(DECK_SIZE, Math.floor(Number(deck[id]) || 0)); if(Object.prototype.hasOwnProperty.call(defs, id) && n > 0) out[id] = n; }); return out; }
 // RANKDECK1:BEGIN (tests/rankdeck1-2026-12-16.js evaluates this block)
-// 2026-12-16 (package RANKDECK1): a modified client could still bring token, test or hero cards, or break a copy / rank cap: each side checks the other's deck
-// as the ghosts are checked; an illegal one ends the match before it starts (abandoned on the server: no rating), and the other side hears 'abandon'
+// 2026-12-16 (package RANKDECK1): each side checks the other's deck as ghosts are checked; an illegal one is abandoned (no rating) before it starts
 function liveDeckErrors(deck, leader){ return Ghosts ? Ghosts.validateDeck(getCardDefs(), liveKnownDeck(deck), leader ? [leader] : [], true) : []; }
 function liveRefuse(cfg, errs){
   console.warn('[RANKDECK1] live match ' + cfg.matchId + ' refused, the opponent deck is not legal: ' + errs.join('; '));
@@ -20146,6 +20143,14 @@ function liveRefuse(cfg, errs){
     ch.on('broadcast', {event:'look'}, bye); // a side that joins later says hello with its look: tell it too
     ch.subscribe(st=>{ if(st === 'SUBSCRIBED') bye(); }); setTimeout(()=>{ try{ sbClient.removeChannel(ch); }catch(e){} }, 60000); }
   showToast(TX('toast.rankdeck1-refused'), 'error'); renderArenaSubTabIfOpen();
+}
+// Your side, before your deck is sent: the copy limits the opponent checks (a deck saved before a rarity move was refused there with no word why)
+function liveCopyProblemText(counts){ const defs = getCardDefs(), cap = id=> Ghosts.capOf(defs[id]), id = Ghosts && Object.keys(counts || {}).find(k=> defs[k] && k !== HERO_ID && (counts[k] | 0) > cap(k));
+  return id ? deckCopyProblemText({id, n: counts[id] | 0, cap: cap(id)}) : ''; }
+function liveCopyOkOrWarn(counts){ const t = liveCopyProblemText(counts); if(t) showToast(t, 'warn'); return !t; }
+function liveQueueDeckOk(){
+  if(deckTotal(myDeckCounts)!==DECK_SIZE){ showToast(TX('toast.your-main-deck-has-cards-it-2', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn'); return false; }
+  return deckRankOkOrWarn(myDeckCounts, deckLeaderIds()) && liveCopyOkOrWarn(myDeckCounts); // + the rank caps (2026-10-22, package DR)
 }
 // RANKDECK1:END
 function startLiveRankedMatch(cfg){
@@ -68980,7 +68985,7 @@ function openInviteModal(friendId){
   const modes = liveBattleModes();
   if(!inviteSettings.battleMode || !modes.some(m=>m.id===inviteSettings.battleMode)) inviteSettings.battleMode = modes[0] ? modes[0].id : Registry.defaultBattleMode();
   const std = standardFormatOn(), inviteDeck = std ? loadStandardDeck() : myDeckCounts;
-  const rankProblem = deckTotal(inviteDeck)===DECK_SIZE ? deckRankProblemText(inviteDeck, deckLeaderIds()) : ''; // 2026-10-22 (package DR)
+  const rankProblem = deckTotal(inviteDeck)===DECK_SIZE ? (deckRankProblemText(inviteDeck, deckLeaderIds()) || liveCopyProblemText(inviteDeck)) : ''; // 2026-10-22 (package DR); + the copy limits your friend checks (RANKDECK1, 2026-12-16)
   const deckOk = deckTotal(inviteDeck)===DECK_SIZE && !rankProblem;
   const modeHTML = ()=> modes.map(m=> `<button type="button" class="tk-speed-btn ${m.id===inviteSettings.battleMode?'is-on':''}" role="radio" aria-checked="${m.id===inviteSettings.battleMode}" data-inv-mode="${m.id}">${m.icon} ${escapeHtml(m.label)}</button>`).join('');
   overlay.innerHTML = `<div class="modal invite-modal" role="dialog" aria-labelledby="invTitle">
@@ -69076,7 +69081,7 @@ function showInviteBanner(){
   document.getElementById('ibAccept').onclick = async ()=>{
     const invStd = (inv.settings||{}).format==='standard', accDeck = invStd ? loadStandardDeck() : myDeckCounts;
     if(deckTotal(accDeck)!==DECK_SIZE){ showToast(TX('toast.your-deck-needs-exactly-cards-to', {v1: invStd?'Standard ':'', DECK_SIZE}), 'error'); if(invStd) openStandardDeckBuilder(); return; }
-    if(!deckRankOkOrWarn(accDeck, deckLeaderIds())){ if(invStd) openStandardDeckBuilder(); return; } // 2026-10-22 (package DR)
+    if(!deckRankOkOrWarn(accDeck, deckLeaderIds()) || !liveCopyOkOrWarn(accDeck)){ if(invStd) openStandardDeckBuilder(); return; } // 2026-10-22 (package DR); + the copy limits (RANKDECK1, 2026-12-16)
     const b = document.getElementById('ibAccept'); b.disabled = true;
     try{
       const { data: row, error } = await sbClient.rpc('respond_match_invite', {p_id: inv.id, p_accept: true, p_deck: publicDeck(accDeck), p_character: myCharacterId, p_leader: matchLeaderId() || null});

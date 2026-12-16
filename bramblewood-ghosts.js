@@ -50,8 +50,7 @@ function cardPower(d){
   return ((d.attack||0) + (d.health||0)*0.45 + fx*1.5) / (1 + 0.3*(d.wait||0)) - 0.6*(d.cost||0);
 }
 
-function validateDeck(defs, deck, leaders, live){ // + leaders (2026-10-22, package DR): they count toward the top-rank caps
-  // + live (2026-12-16, package RANKDECK1): a live opponent's deck: no hero card, and 19 cards pass (publicDeck drops the sender's hero and its slot)
+function validateDeck(defs, deck, leaders, live){ // leaders count toward the top-rank caps (DR, 2026-10-22); live: an opponent's live deck, no hero card, 19 cards pass as publicDeck drops the hero's slot (RANKDECK1, 2026-12-16)
   const errs = [];
   let total = 0;
   Object.keys(deck||{}).forEach(id=>{
