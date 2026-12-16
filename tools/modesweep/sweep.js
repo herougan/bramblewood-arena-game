@@ -83,7 +83,7 @@ async function fightCases(b, url){
     const probe = await L.open(b, url, w, H(w)); const picks = await nodePick(probe); await probe.ctx.close();
     const cases = [];
     for(const [k, v] of Object.entries(picks)) if(v && k !== 'raidDef') cases.push(['conquest-' + k, START_CONQ(v[0], v[1])]);
-    cases.push(['quick-battle', `playSubTab='arena'; switchTab('play'); startMatch('ai')`], ['gauntlet', `playSubTab='arena'; switchTab('play'); startMatch('gauntlet')`], ['daily-dungeon-legacy', `startDungeonFight()`],
+    cases.push(['quick-battle', `playSubTab='arena'; switchTab('play'); startMatch('ai')`], ['gauntlet', `playSubTab='arena'; switchTab('play'); startMatch('gauntlet')`], ['daily-dungeon-legacy', `playSubTab='dungeons'; switchTab('play'); startDungeonFight()`],
       ['async-ghost', `playSubTab='arena'; switchTab('play'); startMatch('async')`], ['pvp-ghost', `playSubTab='arena'; switchTab('play'); startMatch('pvp')`], ['offline-raid', `playSubTab='raid'; switchTab('play'); startOfflineRaidMatch()`],
       ['tutorial-1', `localStorage.removeItem('bramblewood_arena_tutorial_done'); beginTutorialStage(1)`]);
     if(picks.raidDef) cases.push(['raid-part', `playSubTab='raid'; switchTab('play'); (()=>{ const d = allRaidDefs().find(x=> x.id === ${JSON.stringify(picks.raidDef[0])}); const f = d.parts && d.parts[0]; startRaidPartMatch(d, f && (f.id || f)); })()`]);
@@ -93,7 +93,7 @@ async function fightCases(b, url){
         if(!started){ add(c, w, 'nostart', 'the mode did not start a fight (no matchState within 12 s)'); await errs(pg, c, w); await pg.ctx.close(); continue; }
         if(/^tutorial/.test(c)){ await tutorialPlay(pg, c, w); await errs(pg, c, w); await pg.ctx.close(); continue; }
         if(c === 'pass-and-play'){ await pg.ctx.close(); continue; }
-        const r = await playOut(pg, c, w); if(r.over) await finish(pg, c, w); else await errs(pg, c, w);
+        const r = await playOut(pg, c, w, /raid/.test(c) ? {ms: 540000} : {}); if(r.over) await finish(pg, c, w); else await errs(pg, c, w);
       }catch(e){ add(c, w, 'crash', String(e).slice(0, 200)); }
       await pg.ctx.close(); }
   }
