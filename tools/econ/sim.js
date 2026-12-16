@@ -180,7 +180,7 @@ function run(PL, planName){
 const f0 = x=> x == null ? '-' : Math.round(x).toLocaleString('en-US'), pc = x=> x == null ? '-' : Math.round(100 * x) + '%', f1 = x=> x == null ? '-' : (Math.round(x * 10) / 10).toString();
 const players = opt('player', 'all') === 'all' ? Object.keys(PLAYERS) : opt('player').split(',');
 const R = {}; players.forEach(p=> ['current', 'econ2'].forEach(pl=> R[pl + ':' + p] = run(PLAYERS[p], pl)));
-if(args.includes('--json')){ process.stdout.write(JSON.stringify({road: path.relative(ROOT, ROAD), assumptions: A, econ2: ECON2, runs: R}, null, 1) + '\n'); process.exit(0); }
+if(args.includes('--json')){ process.stdout.write(JSON.stringify({road: path.relative(ROOT, ROAD), assumptions: A, econ2: ECON2, runs: R}, null, 1) + '\n'); return; } // no process.exit: it cuts a piped write at 64 KB
 console.log(`ECON2 sim (deck churn ${A.newCopiesPerMap} new copies a map from Map 12): road ${path.relative(ROOT, ROAD)} (${ROAD_FIGHTS.length} fights on Maps 0-20 incl. side maps, ${ROAD_FIGHTS.reduce((s, f)=> s + f.e / f.p, 0).toFixed(0)} Energy with retries); ${DAYS} days.`);
 players.forEach(p=> console.log(`- ${p}: ${PLAYERS[p].label}`));
 console.log('\n| Plan: player | Map reached (day 30) | Day Map 20 cleared | Wallet 🍁 / ✨ / 🍂 / 🔩 | Packs (bought) | Pack cards | Melted ✨ | Forge ✨ | Next-map BPRO copies held (mean Maps 6-20) | P1-P3 seen | ✨ over the next 3 maps\' bill | Deck level -> that ✨ lifts it to (cap) |');
