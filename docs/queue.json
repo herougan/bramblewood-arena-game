@@ -655,9 +655,9 @@
    "log": "/home/claude/wt-perf3/docs/design/perf3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T17:59:00",
-   "updated": "2026-12-16T19:34:11",
+   "updated": "2026-12-16T21:08:29",
    "last_log_line": "5. Pair: see docs/perf/perf3-2026-12-16.md. Guard: tests/perf3-2026-12-16.js.",
-   "review": "FIX_FIRST"
+   "review": "SHIP"
   },
   {
    "id": "ENERGYSYNC1",
@@ -709,11 +709,11 @@
    "agent": "a52acd8d03921a0bf",
    "brief": "/home/claude/briefs/testfix1216d.md",
    "log": "/home/claude/wt-tf4/docs/design/testfix1216d-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T19:35:51",
-   "updated": "2026-12-16T19:35:51",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T21:08:29",
+   "last_log_line": "- tests (20:40-20:45, under the lock): mobfix1 85/85; `run.js --only rogue4|rogue5|pips2|eng28` 4 passed (run fresh); smoke 2 passed, 5 cached (passed before on identical inputs). e2e mobfix1 part B 1",
+   "review": "SHIP"
   }
  ]
 }
