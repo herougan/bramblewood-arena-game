@@ -430,10 +430,12 @@ function mount(host, opts){
   return layer;
 }
 
+const lateGl = []; let lateT = 0;
+function freeContextLater(gl){ lateGl.push(gl); if(lateT) return; lateT = setTimeout(function drain(){ lateT = 0; const g = lateGl.shift(); try{ const lc = g && g.getExtension('WEBGL_lose_context'); if(lc) lc.loseContext(); }catch(e){} if(lateGl.length) lateT = setTimeout(drain, 250); }, 600); }
 function destroy(layer){
   if(!layers.has(layer)) return;
   layers.delete(layer);
-  try{ const lc = layer.gl.getExtension('WEBGL_lose_context'); if(lc) lc.loseContext(); }catch(e){}
+  freeContextLater(layer.gl); // 2026-12-16 (package PERF3): loseContext waits for the GPU process; it ran inside the tap that closed the screen (1.4-1.6 s at 4x on the world and the fight start). The canvas goes now, the context a moment later, one per tick.
   if(layer.cv.parentNode) layer.cv.parentNode.removeChild(layer.cv);
   if(layer.host && layer.host.classList) layer.host.classList.remove('has-shader');
 }

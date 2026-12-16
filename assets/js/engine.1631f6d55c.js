@@ -11154,10 +11154,12 @@ function mount(host, opts){
   if(!raf) raf = requestAnimationFrame(loop);
   return layer;
 }
+const lateGl = []; let lateT = 0;
+function freeContextLater(gl){ lateGl.push(gl); if(lateT) return; lateT = setTimeout(function drain(){ lateT = 0; const g = lateGl.shift(); try{ const lc = g && g.getExtension('WEBGL_lose_context'); if(lc) lc.loseContext(); }catch(e){} if(lateGl.length) lateT = setTimeout(drain, 250); }, 600); }
 function destroy(layer){
   if(!layers.has(layer)) return;
   layers.delete(layer);
-  try{ const lc = layer.gl.getExtension('WEBGL_lose_context'); if(lc) lc.loseContext(); }catch(e){}
+  freeContextLater(layer.gl);
   if(layer.cv.parentNode) layer.cv.parentNode.removeChild(layer.cv);
   if(layer.host && layer.host.classList) layer.host.classList.remove('has-shader');
 }
@@ -24435,7 +24437,7 @@ M.inkWash = function(host, o){ o = o || {}; const g = G(); if(!g) return Promise
     .set(blots, {opacity:0})
     .to(sweep, {x:L.W, duration:.55, ease:'power2.out'}); }); };
 M.fireflyWord = function(host, o){ o = o || {}; const g = G(); if(!g) return Promise.resolve(); const L = stage(host || document.body, 'fxg-ffword', o.z || 70), word = String(o.text || 'Victory'), n = o.n || 40;
-  const cw = 600, ch = 160, cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const cx = cv.getContext('2d');
+  const cw = 600, ch = 160, cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const cx = cv.getContext('2d', {willReadFrequently:true});
   cx.fillStyle = '#000'; cx.font = "700 120px Caveat, 'Baloo 2', cursive"; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(word, cw/2, ch/2 + 6);
   let pts = []; try{ const data = cx.getImageData(0, 0, cw, ch).data; for(let y = 0; y < ch; y += 4) for(let x = 0; x < cw; x += 4) if(data[(y*cw + x)*4 + 3] > 128) pts.push([x, y]); }catch(e){}
   if(!pts.length) for(let i = 0; i < n; i++) pts.push([cw*i/n, ch/2]);

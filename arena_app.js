@@ -43924,7 +43924,7 @@ function fightPaletteFromCss(bf){
 function fightPaletteFromArt(url){
   return new Promise(res=>{
     const img = new Image(); img.decoding = 'async';
-    img.onload = ()=>{ try{ const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(img, 0, 0, 8, 8);
+    img.onload = ()=>{ try{ const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(img, 0, 0, 8, 8); /* 2026-12-16 (package PERF3): read back, so a CPU canvas: the GPU read-back took 1.2 s at 4x in the fight start */
       const d = g.getImageData(0, 0, 8, 8).data, avg = (y0, y1)=>{ const s = [0, 0, 0]; let n = 0; for(let y = y0; y < y1; y++) for(let x = 0; x < 8; x++){ const i = (y*8 + x)*4; s[0] += d[i]; s[1] += d[i+1]; s[2] += d[i+2]; n++; } return s.map(v=> v/n).concat(1); };
       res([avg(0, 4), avg(4, 8)]); }catch(e){ res(null); } }; // a tainted canvas (file://) falls back to the CSS colours
     img.onerror = ()=> res(null); img.src = url; });
