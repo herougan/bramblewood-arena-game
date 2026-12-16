@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'bbdcfd21adae', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '8b1c4f37bdad', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -50398,9 +50398,10 @@ const item = (list, i)=> Number.isInteger(i) && i >= 0 && i < list.length ? list
 const here = run=> [run.act, run.row, run.lane];
 const has = (run, relic)=> run.relics.includes(relic);
 const rk = (ctx, id)=> Bud().rankOf((ctx.defs[id] && ctx.defs[id].rarity) || 'common');
+const KIND_OF = {skirmish:'fight', elite:'elite', boss:'boss', miniboss:'boss', subboss:'boss', finalboss:'boss', worldboss:'boss'};
 function roadFrom(mainMaps, poolOf){
   return mainMaps.map(m=>{ const nodes = {fight:[], elite:[], boss:[]};
-    (m.nodes || []).forEach(n=>{ const k = n.kind === 'skirmish' ? 'fight' : n.kind === 'miniboss' ? 'elite' : n.kind; if(nodes[k]) nodes[k].push(n.key); });
+    (m.nodes || []).forEach(n=>{ const k = KIND_OF[n.kind]; if(k) nodes[k].push(n.key); });
     return {id: m.id, nodes, cards: (poolOf(m.id) || []).slice().sort()}; });
 }
 function foeFor(ctx, run, kind, row, lane){

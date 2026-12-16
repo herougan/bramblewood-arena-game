@@ -50,10 +50,13 @@ const here = run=> [run.act, run.row, run.lane];
 const has = (run, relic)=> run.relics.includes(relic);
 const rk = (ctx, id)=> Bud().rankOf((ctx.defs[id] && ctx.defs[id].rarity) || 'common');
 
-// The road by map number (Map 0 first): {id, nodes:{fight, elite, boss}, cards}. mainMaps: CONQUEST_MAPS less submaps; poolOf: mapPoolIds.
+// The road by map number (Map 0 first): {id, nodes:{fight, elite, boss}, cards}. mainMaps: CONQUEST_MAPS less submaps, with the kinds the
+// page gives them (applyRoadKinds: a map's ender is elite on Maps 1-4, else miniboss / boss / worldboss); poolOf: mapPoolIds. The boss tier
+// (arena_app.js ROAD_CURVE_BOSSY) are the run's bosses.
+const KIND_OF = {skirmish:'fight', elite:'elite', boss:'boss', miniboss:'boss', subboss:'boss', finalboss:'boss', worldboss:'boss'};
 function roadFrom(mainMaps, poolOf){
   return mainMaps.map(m=>{ const nodes = {fight:[], elite:[], boss:[]};
-    (m.nodes || []).forEach(n=>{ const k = n.kind === 'skirmish' ? 'fight' : n.kind === 'miniboss' ? 'elite' : n.kind; if(nodes[k]) nodes[k].push(n.key); });
+    (m.nodes || []).forEach(n=>{ const k = KIND_OF[n.kind]; if(k) nodes[k].push(n.key); });
     return {id: m.id, nodes, cards: (poolOf(m.id) || []).slice().sort()}; });
 }
 // The road node a fight stop plays: rows 1-3 take the act's maps by thirds, the boss the act's top half (the last boss Maps 18-20); with

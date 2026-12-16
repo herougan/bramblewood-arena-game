@@ -18,11 +18,20 @@ function eq(a, b, msg){ ok(JSON.stringify(a) === JSON.stringify(b), msg + ': ' +
 const defs = H.loadCardDefs();
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 const i0 = app.indexOf('const CONQUEST_MAPS = ['), j0 = app.indexOf('\n];', i0);
-const MAPS = eval(app.slice(i0 + 'const CONQUEST_MAPS = '.length, j0 + 2)).filter(m=> !m.sub); // mainConquestMaps(): Map 0 first
+const CONQUEST_MAPS = eval(app.slice(i0 + 'const CONQUEST_MAPS = '.length, j0 + 2));
+// the kinds as the page has them: applyRoadKinds (arena_app.js, run at load) retypes each map's ender: elite on Maps 1-4, boss / miniboss / worldboss after
+const k0 = app.indexOf('function roadEnderKind('), k1 = app.indexOf('\napplyNodeEdits();', app.indexOf('function applyRoadKinds('));
+eval(app.slice(k0, k1) + '\napplyRoadKinds();');
+const MAPS = CONQUEST_MAPS.filter(m=> !m.sub); // mainConquestMaps(): Map 0 first
 const POOLS = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/map-pools.json'), 'utf8')).maps;
 const poolOf = id=> [...new Set([].concat((POOLS[id] || {}).cards || [], (POOLS[id] || {}).special || []))]; // mapPoolIds of a main map
 const ctx = {defs, road: R.roadFrom(MAPS, poolOf)};
 const rank = id=> B.rankOf(defs[id].rarity || 'common');
+ok(MAPS[20].nodes.some(n=> n.kind === 'worldboss') && MAPS[18].nodes.some(n=> n.kind === 'miniboss') && MAPS[2].nodes.every(n=> n.kind !== 'boss'), 'the road\'s kinds as the page has them');
+// every stop finds its foe in its own maps (rows 1-3 by thirds of the act, bosses in the act's top half, the last boss Maps 18-20)
+R.EX.ACT_MAPS.forEach(([lo, hi], a)=>{ const span = hi - lo + 1, has = (x, y, k)=> ctx.road.slice(x, y + 1).some(m=> m.nodes[k].length);
+  ok(has(a === 2 ? 18 : lo + Math.floor(span / 2), a === 2 ? 20 : hi, 'boss'), 'act ' + (a + 1) + ' has bosses in range');
+  R.ROW_STOPS.forEach((stops, r)=> ['fight', 'elite'].filter(k=> stops.includes(k)).forEach(k=> ok(has(lo + Math.floor(span * r / 3), lo + Math.floor(span * (r + 1) / 3) - 1, k), 'act ' + (a + 1) + ' row ' + (r + 1) + ' has ' + k + 's'))); });
 const BATTLES = new Set(['fight', 'elite', 'boss']);
 
 // ---- the module is DOM-free and the page loads it
