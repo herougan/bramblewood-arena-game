@@ -8107,7 +8107,8 @@
   @keyframes mseBob{50%{transform:translateY(-3px);}}
   @media (prefers-reduced-motion: reduce){ .map-subemblem .mse-ico{animation:none;} }
   /* 2026-12-01 (package UIFX1): ART19 area sprites (arena_app.js areaSpriteHTML): a small painted tile with an accent rim where the emoji was */
-  .area-sprite{display:block; width:48px; height:48px; border-radius:12px; object-fit:cover; image-rendering:pixelated; box-shadow:0 0 0 2px var(--accent), 0 5px 12px rgba(0,0,0,.45);}
+  /* 2026-12-16 (ART20, owner: "conquest map icons ... without background. So a anvil looks just like an anvil"): the icon alone, no tile, rim or corners; a soft shadow lifts it off any map */
+  .area-sprite{display:block; width:48px; height:48px; object-fit:contain; image-rendering:pixelated; filter:drop-shadow(0 3px 3px rgba(0,0,0,.55)) drop-shadow(0 0 1.5px rgba(0,0,0,.6));}
   .map-spot.has-area-sprite .map-spot-ico{width:48px; height:48px; font-size:30px;}
   .map-subcave.has-area-sprite{width:52px; height:52px; display:flex; align-items:center; justify-content:center;}
   .map-subcave.has-area-sprite:not(.map-subemblem) .mse-ico{display:inline-flex; filter:drop-shadow(0 0 8px rgba(255,240,200,.4));}
