@@ -4,6 +4,18 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**CPULUMBER1-2. Auto-play: win more, or see the big leader more often?** · Choose · Battle · asked 2026-12-16
+- Your 11-02 ask (FIX6): leaders like the Drowned Matriarch should get played. FIX6 saved Lumber up to 2 turns; a 3-4 Lumber leader then landed in about 1 game in 3 and those decks won 13-15%. Now Auto-play pitches for a leader only when that pitch pays for it: dragon decks win about 44%, but the leader lands in about 1 game in 11 (round 6). No tested middle rule kept the wins. The lasting fix is leader prices (LEADSKILL1).
+  - a) Keep the new rule (shipped).
+  - b) Back to FIX6's 2-turn save.
+- **Default:** a
+
+**PERFTEL1-1. Player-side speed data: apply the perf_events table ("apply it")** · Approve · Supabase · asked 2026-12-16
+- The hub's Live tab has no player-side speed numbers (page load, pack open, screen switch). supabase/proposed/perftel1-2026-12-16.sql adds one table the game's browsers insert timing rows into (no e-mail, IP or account id; 60 rows an hour per browser, 1,200 an hour overall); only admins read it. Once applied, the client beacon ships and the Live cards fill. Separate and yours: Vercel Web Analytics and Speed Insights are off on the project (an account setting).
+  - a) Apply it; the beacon ships next.
+  - b) Not yet.
+- **Default:** a
+
 **SECREV2-1. Security review: database limits and your account steps ("apply it")** · Approve · Supabase · asked 2026-12-16
 - supabase/proposed/secrev2-2026-12-16.sql: name length cap; limits on rows anyone can add (guest feedback, match logs, decks, refused saves, guilds); removes write grants the no-session role never needs; private live-match and invite channels (inert until a client update). Players see nothing. Your steps: turn on leaked-password protection (Auth > Passwords), MFA on both admin accounts, and say whether to enforce the CSP (report-only since October). Your e-mail was in the public repo: removed from the files, still in git history.
   - a) Apply it all; I do the account steps.
@@ -30,6 +42,14 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
 - **Default:** a
 
 ## Decided
+
+**CPULUMBER1-1. Your leader on Auto-play: save Lumber for it, or spend?** · Decide · Battle · asked 2026-12-16 · decided a
+- A seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) kept its Lumber for its leader up to 2 turns and pitched for it from 3 short (FIX6). Dragon-led decks then won 13% where the same deck with no leader won 44%; the held turns cost the turn's play. Measured 6 rules on two decks, 1,100-2,200 games each.
+  - a) Pitch for it only when that pitch pays for it; keep no Lumber for it
+  - b) Save only when it comes down within 2 turns (the brief's example)
+  - c) Never pitch for it
+- **Default:** a
+- **Outcome:** CPU-LUMBER1 2026-12-16: bramblewood-engine.js aiLeaderToGather; the road is unchanged (the Map reference deals no leader; the CPU keeps LEAD-4).
 
 **TESTDEBT2-1. Two challenge skirmishes back to back on Maps 9 and 10** · Decide · Road · asked 2026-12-16 · decided a
 - DF3 placed one challenge skirmish every two maps. Your MAPS2 order (12-12) moved Caves & Alcoves from Map 33 to Map 9, so its 8-5 (Blind Fury) now sits beside Briar Garden's 12-3 (Second Burrow) on Map 10.
@@ -63,6 +83,13 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - b) Leave the list
 - **Default:** a
 - **Outcome:** BALROAD8 2026-12-16: road balroad8-1 side 11 / 13 / 1 (was 8 / 9 / 2); 8-A-1 100 -> 96.5, 8-A-3 89 -> 66, 8-A-5 66.5 -> 42 in band; 8-A-2 88 -> 78.5, 8-A-4 71 -> 70 still over.
+
+**FREECARD1-1. A budget term for the first Lumber?** · Decide · Balance · asked 2026-12-16 · decided a
+- 18 cards, each against its twin at the other Lumber (139,200 games): the 0 → 1 Lumber step is worth 7.4 stat points [5.7, 9.6], 2.3x the budget's 3.2. A +3.5 Base term for cards costing 1+ brings 15 over-budget cards into band, puts 4 under (Chipmunk Cavalry among them) and leaves about 150 under 85% fill for a buff pass.
+  - a) +3.5 Base for the first Lumber, after your card pass
+  - b) perLumber 2.5 → 6.0 (lifts Lumber 2+ too)
+  - c) No change (BUDGETF1-1 c)
+- **Default:** a
 
 **FLY1-1. Is mass cheap Flying under-priced?** · Decide · Balance · asked 2026-12-16 · decided a
 - Open Skies (94.7% on the Maps 15-20 gauntlet, 4,128 games) is a Map 43 deck (Sky-Sovereign track Map 40, six cards Maps 22-43), outside Maps 0-20 tuning. Flying's price is the Maps 0-20 question: swapped for x1.38 stats, 94.6 vs 94.7, even only in sum (mirrors favour the stats, bosses Flying: 20-10 55/64 vs 64/64), so x1.38 rests on the pipeline's measure. Its edge over other decks: the leader alone (Baron-led 85.3, Fang 85.6, Crawlers 86.4).

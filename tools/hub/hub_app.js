@@ -12,13 +12,14 @@
   // 2026-12-06 (HUB5Xb): + Biomes -> 👹 Special monsters (the monster editor, balance_edit_tab.js); the Skills and costs view holds the cost and budget editors
   const GRP = {actions: [['actions', '🎯 Actions']], cards: [['cards', '🎴 Cards'], ['skills', '🧮 Skills and costs']], biomes: [['biomes', '🗺️ Biomes'], ['skillprem', '✨ Skill premieres'], ['fields', '🌦️ Field premieres'], ['monsters', '👹 Special monsters'], ['art', '🎨 Art queue'], ['battlefields', '🏞️ Battlefields']],  // 2026-12-06 (HUB6b, owner 12:27: "Art page and biomes page can be fused"): Art is a part of Biomes
     gallery: [['gallery', '🎨 Art']],  // 2026-12-12 (HUBART1): every kind of art in art/, sub-tabs inside (artgal_tab.js)
+    live: [['live', '📡 Live']],  // 2026-12-16 (LIVEHUB1): the second top-level mode; its code is lazy/live.js
     vfx: [['vfx', '✨ Effects'], ['lab', '🔬 Effects Lab', 1], ['playground', '🧪 VFX Playground', 1]], docs: [['docs', '📖 Docs']]};  // 2026-12-06 (HUB6): a third item = a framed page opened from the Effects page, not in the view bar
   const ALIAS = {master: 'actions', home: 'actions', review: 'actions', decisions: 'actions', changelog: 'actions', ctable: 'cards', mapcards: 'cards', budget: 'skills',
     units: 'cards', costs: 'skills', ucosts: 'skills', decks: 'biomes', design: 'biomes', progress: 'biomes', curves: 'biomes', curve: 'biomes', difficulty: 'biomes',
     balance: 'biomes', deckopt: 'biomes', library: 'art', effects: 'vfx', chips: 'vfx', feelings: 'docs', doclib: 'docs', guide: 'docs', resources: 'docs', dialogues: 'docs'};
   const SUBOF = {budget: 'skv-costs', costs: 'skv-costs', ucosts: 'skv-costs'};  // 2026-12-06 (HUB5Xb): old editor tab ids open their editor inside Skills and costs
   const grpOf = id=> Object.keys(GRP).find(g=> GRP[g].some(m=> m[0] === id));
-  const grpLast = {};
+  const grpLast = {}; let lastThink = 'actions';
   // a template with data-src holds nothing: its HTML is a file beside the page, fetched synchronously on first show (HUB4)
   const hubGet = window.hubGet = u=>{ const x = new XMLHttpRequest(); x.open('GET', u, false); x.send(); if(x.status && x.status !== 200 || !x.status && !x.responseText) throw new Error(u + ' ' + x.status); return x.responseText; };
   function stamp(p){ const t = p && p.querySelector(':scope > template.lazy');
@@ -30,7 +31,8 @@
     const sub = SUBOF[id]; id = ALIAS[id] || id; if(!$('p-' + id)) id = 'actions';
     document.querySelectorAll('main > .panel').forEach(p=> p.hidden = p.id !== 'p-' + id);
     const p = $('p-' + id); stamp(p); if(hub.onShow[id]) hub.onShow[id]();
-    const gk = grpOf(id); grpLast[gk] = id;
+    const gk = grpOf(id); grpLast[gk] = id; document.body.classList.toggle('live', id === 'live'); if(id !== 'live') lastThink = id;
+    document.querySelectorAll('nav.modebar button').forEach(b=> b.setAttribute('aria-pressed', String((b.dataset.mode === 'live') === (id === 'live'))));
     document.querySelectorAll('[data-grp]').forEach(b=>{ const on = b.dataset.grp === gk; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     if(GRP[gk].filter(m=> !m[2]).length > 1){ let bar = p.querySelector(':scope > .grpbar');
       if(!bar){ bar = document.createElement('nav'); bar.className = 'subtabs grpbar'; bar.setAttribute('aria-label', 'Views');
@@ -266,6 +268,8 @@
   // the first view: the #hash, else the last one open, else Actions (the artifact frame may drop the hash)
   // a #view link opens that view; any other #id scrolls to it if it exists (doc anchors) and otherwise does nothing
   window.addEventListener('hashchange', ()=>{ const h = location.hash.slice(1); if(!h) return; if($('p-' + h) || ALIAS[h]) return show(h); const el = $(h); if(el) el.scrollIntoView(); });
+  document.querySelector('nav.modebar').addEventListener('click', e=>{ const b = e.target.closest('button'); if(b) show(b.dataset.mode === 'live' ? 'live' : lastThink); });
+  hub.onShow.live = ()=>{ const p = $('p-live'); if(!window.hubLive){ try{ const s = document.createElement('script'); s.textContent = hubGet('lazy/live.js'); document.head.append(s); }catch(e){ p.textContent = 'Could not load the live view. Reload the page.'; return; } } window.hubLive.init(p); };
   hub.start = ()=> show(location.hash.slice(1) || (()=>{ try{ return localStorage.getItem('hub.tab'); }catch(e){ return ''; } })() || 'actions');
 })();
 
