@@ -68,6 +68,7 @@ function makeCase(seed, g){
     levelA: Math.floor(r() * 11), levelB: Math.floor(r() * 11), aiA: Math.floor(r() * 4), aiB: Math.floor(r() * 4),
     leaderA: r() < 0.7 ? P.leaders[Math.floor(r() * P.leaders.length)] : null, leaderB: r() < 0.4 ? P.leaders[Math.floor(r() * P.leaders.length)] : null, mix: null};
   if(r() < 0.25){ const [m2, k2] = P.nodes[Math.floor(r() * P.nodes.length)]; c.mix = [m2, k2]; }
+  { const m = r(); c.mode = m < 0.6 ? 'open' : m < 0.8 ? 'gravity' : 'gladiator'; } // the engine's three boards (the road plays open)
   return c;
 }
 
@@ -97,8 +98,11 @@ function checkState(Pl, ctx, call, evs){
     if(!pl.hq || !Number.isFinite(pl.hq.hp) || !(pl.hq.maxHp > 0)) add('nan', `P${pid}.hq ${pl.hq && pl.hq.hp}/${pl.hq && pl.hq.maxHp}`);
     if((pl.hand || []).length > 5) add('hand-over', `P${pid} hand ${pl.hand.length}: ${(pl.hand || []).map(h=> h.defId).join(',')}`);
     (pl.hand || []).forEach(h=>{ if(h && h.uid != null){ if(uids.has(h.uid)) add('dup-uid', `uid ${h.uid} hand P${pid} and ${uids.get(h.uid)}`); uids.set(h.uid, 'hand P' + pid); } });
+    const D = ctx && ctx.defs; // every card named on a board, in a hand, the graveyard or Exile has a definition (derived ~dv / ~mimic ids too)
+    if(D) [['hand', pl.hand], ['graveyard', pl.graveyard], ['exile', pl.exile]].forEach(([k, l])=> (l || []).forEach(h=>{ const id = h && (h.defId || h); if(typeof id === 'string' && !D[id]) add('no-def', `P${pid} ${k} ${id}`); }));
     boardUnits(pl).forEach(c=>{
       const where = `P${pid} ${c.defId}#${c.uid}`;
+      if(D && !D[c.defId]) add('no-def', `${where} on the board`);
       if(objs.has(c)) add('dup-uid', `${where}: one object in two places`); objs.add(c);
       if(uids.has(c.uid)) add('dup-uid', `${where} also ${uids.get(c.uid)}`); uids.set(c.uid, where);
       counters().forEach(k=>{ const x = c[k]; if(x === undefined || typeof x === 'boolean') return; if(typeof x !== 'number') return; if(x < 0) add('neg', `${where}.${k}=${x}`); });
@@ -146,14 +150,18 @@ function playCase(c, o){
   o = o || {}; lib();
   const {ctx, rules} = setupOf(c);
   let draws = 0; const r0 = E.mulberry32(c.seed), rnd = ()=>{ draws++; return r0(); };
-  const engine = E.makeSimEngine(ctx.defs, rnd, {recordEvents: true, battleMode: ctx.mode, rules, aiAim: true, aiLevel: c.aiB});
+  const mode = c.mode || ctx.mode;
+  const engine = E.makeSimEngine(ctx.defs, rnd, {recordEvents: true, battleMode: mode, rules, aiAim: true, aiLevel: c.aiB});
   const sideOf = id=> id === 1 ? 'A' : 'B', stats = {};
   const Pl = {1: engine.newPlayer(1, ctx.mine, ctx.myCastle), 2: engine.newPlayer(2, ctx.enemyDeck, ctx.sc.character)};
   Pl[2].loopCards = []; Object.assign(Pl[2].hq, ctx.setup.hq); if(ctx.setup.hq.shieldLayers) Pl[2].hq.shieldLayers = ctx.setup.hq.shieldLayers.slice();
-  if(ctx.setup.reserveLeaders) Pl[2].reserveLeaders = ctx.setup.reserveLeaders.slice();
-  if(c.leaderB && ctx.defs[c.leaderB]) Pl[2].reserveLeaders = Array.from(new Set([...(Pl[2].reserveLeaders || []), c.leaderB]));
   if(ctx.setup.openingExtra) Pl[2].openingExtra = ctx.setup.openingExtra;
-  if(c.leaderA) G.dealPlayerLeader(Pl[1], c.leaderA, ctx.defs);
+  if(mode === 'gladiator'){ // each side's leader pinned in the centre (simulateOneMatch): the case's leader, else its deck's first card
+    [[1, c.leaderA, ctx.mine], [2, c.leaderB, ctx.enemyDeck]].forEach(([pid, id, deck])=>{ const lid = id && ctx.defs[id] ? id : Object.keys(deck)[0]; engine.placeGladiatorLeader(Pl, sideOf, pid, lid, stats, []); }); }
+  else {
+    if(ctx.setup.reserveLeaders) Pl[2].reserveLeaders = ctx.setup.reserveLeaders.slice();
+    if(c.leaderB && ctx.defs[c.leaderB]) Pl[2].reserveLeaders = Array.from(new Set([...(Pl[2].reserveLeaders || []), c.leaderB]));
+    if(c.leaderA) G.dealPlayerLeader(Pl[1], c.leaderA, ctx.defs); }
   const viol = [], seenTypes = {}, seenKeys = {}, seenTrig = {}; let h = 2166136261, callNo = 0, round = 0, trace = o.trace ? [] : null;
   const timedHist = new Map(); let touched = new Set(); // units something aimed at this round (a status can be laid again)
   const note = (call, evs)=>{ evs.forEach(e=>{ if(!e || !e.type) return; const t = e.type === 'statusFx' ? 'statusFx:' + e.kind : e.type; seenTypes[t] = 1; if(e.type === 'triggerFired'){ if(e.hook) seenTrig['on:' + e.hook] = 1; if(e.action) seenTrig['do:' + e.action] = 1; }
