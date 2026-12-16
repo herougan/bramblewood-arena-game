@@ -331,10 +331,10 @@
    "agent": "a2c2488d01bc4f7a7",
    "brief": "/home/claude/briefs/testfix1216.md",
    "log": "/home/claude/wt-tf/docs/design/testfix1216-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T08:09:32",
-   "updated": "2026-12-16T08:13:50",
-   "last_log_line": "- item3 done: app over by 848 B after merging batch-1023e; budget raised to 7765215 with dated note. CHANGELOG added. Next: smoke, push.",
+   "updated": "2026-12-16T08:17:01",
+   "last_log_line": "",
    "review": "SHIP"
   }
  ]
