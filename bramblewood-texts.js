@@ -4456,7 +4456,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.packfac1-leg-also": "Also on other cards",
   "ui.packfac1-also": "+{n} card{s}",
   "ui.packfac1-also-tip": "{n} cards outside the factions also carry this skill; making it faction-only would touch them.",
-  "ui.packfac1-shelf-from": "Any card of Packs 1-5, plus the road-only cards ({n} cards)."
+  "ui.packfac1-shelf-from": "Any card of Packs 1-5, plus the road-only cards ({n} cards).",
+  "ui.bugsweep1-log-mend": "💚 The bramble mends {n}.",
+  "ui.bugsweep1-log-rally": "🚩 {name} rallies {n} unit{s}: +{atk} Attack.",
+  "ui.bugsweep1-log-dampened": "🧠 The Psychic Dampener shortens the Confuse by a round."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
