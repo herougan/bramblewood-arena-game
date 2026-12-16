@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '09437f1b31bc', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '89d6662f43ea', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14365,6 +14365,13 @@ function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(
 function areaSpriteHTML(name, fallback){
   return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
 }
+function spreadMapSpots(canvas){
+  if(!canvas) return; const cr = canvas.getBoundingClientRect(); const sp = [...canvas.querySelectorAll('.map-spot:not(.ui6-map-hidden)')].filter(e=> e.offsetParent).sort((a, b)=> a.getBoundingClientRect().left - b.getBoundingClientRect().left); const done = [];
+  for(const e of sp){ let r = e.getBoundingClientRect(), dx = 0;
+    for(const q of done){ const o = q.getBoundingClientRect(); if(r.left + dx < o.right + 3 && r.right + dx > o.left - 3 && r.top < o.bottom && r.bottom > o.top) dx = o.right + 4 - r.left; }
+    if(dx && r.right + dx > cr.right - 2) dx = Math.min(dx, 0) || (cr.right - 2 - r.right);
+    if(dx > 0) e.style.marginLeft = dx + 'px'; done.push(e); }
+}
 function mapSpotsHTML(map, positions, progress){
   const links = [];
   if(map.id==='m1' && !loadTutorial2Done() && !adminModeEnabled) return '';
@@ -21347,6 +21354,7 @@ function renderConquestSubTab(body){
   }
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } }
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
+  if(!conquestLayoutEdit) try{ spreadMapSpots(document.getElementById('conquestCanvas')); }catch(e){}
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){}
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }

@@ -21556,6 +21556,14 @@ function areaSpriteOf(key){ return AREA_SPRITE_OF[key] || (/^coop-/.test(String(
 function areaSpriteHTML(name, fallback){
   return name ? `<img class="area-sprite" src="${artUrl('areas/' + name)}" alt="" width="48" height="48" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback;
 }
+// 2026-12-16 (package UISWEEP4): the Map Codex / The Arena / The Forge stops sat 3-11% apart on Map 11 and their labels ran into each other at 390; left to right, a stop that touches an earlier one steps aside (in the map's own units, kept inside the canvas)
+function spreadMapSpots(canvas){
+  if(!canvas) return; const cr = canvas.getBoundingClientRect(); const sp = [...canvas.querySelectorAll('.map-spot:not(.ui6-map-hidden)')].filter(e=> e.offsetParent).sort((a, b)=> a.getBoundingClientRect().left - b.getBoundingClientRect().left); const done = [];
+  for(const e of sp){ let r = e.getBoundingClientRect(), dx = 0;
+    for(const q of done){ const o = q.getBoundingClientRect(); if(r.left + dx < o.right + 3 && r.right + dx > o.left - 3 && r.top < o.bottom && r.bottom > o.top) dx = o.right + 4 - r.left; }
+    if(dx && r.right + dx > cr.right - 2) dx = Math.min(dx, 0) || (cr.right - 2 - r.right); // no room to the right: stays put rather than leaving the map
+    if(dx > 0) e.style.marginLeft = dx + 'px'; done.push(e); }
+}
 function mapSpotsHTML(map, positions, progress){
   // 2026-10-08 (user: "a little higher; draw less opaque lines towards their unlocking skirmish"):
   // spots sit further above their skirmish, joined to it by a faint dashed line.
@@ -31707,6 +31715,7 @@ function renderConquestSubTab(body){
   // these icons are. It's default from 0-6. Then it gets 5% smaller for every next thing"): 0.95^(count - 6).
   { const cv = document.getElementById('conquestCanvas'); if(cv){ const n = cv.querySelectorAll('.map-node, .map-spot').length; cv.style.setProperty('--icon-scale', map.endless ? '1' : Math.pow(0.95, Math.max(0, n - 6)).toFixed(3)); } } // endless maps keep full-size floors
   startMapMovers(document.getElementById('conquestCanvas'), map, genDecor);
+  if(!conquestLayoutEdit) try{ spreadMapSpots(document.getElementById('conquestCanvas')); }catch(e){} // 2026-12-16 (package UISWEEP4): stop labels that share a corner stand side by side
   try{ startMapAdornments(document.getElementById('conquestCanvas'), map); }catch(e){}
   try{ mountMapFx(document.getElementById('conquestCanvas'), map); }catch(e){} // 2026-10-31 (MAPFX1): fires, crystals, water, bushes you can touch; trees that sway
   if(pendingSkirmishReopen && !matchState && adminModeEnabled){ const r = pendingSkirmishReopen; pendingSkirmishReopen = null; setTimeout(()=> openSkirmishEditor(r.mapId, r.key, r.draft), 60); }
