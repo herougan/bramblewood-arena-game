@@ -36782,8 +36782,7 @@ function ui19McSkillsHTML(top, ids, defs, ok, mapId, otherIds){
   flaggedMain.forEach(r=> put(r.late ? 5.5 : r.isNew ? (isRm(r) ? 3 : 0) : 5, r.key, li(r), r.ids.length));
   flaggedOther.forEach(r=> put(r.late ? 5.5 : 5, r.key, li(r), r.ids.length));
   focusAdd.forEach((k, i)=> put(2, k, addTiles[i]));
-  // 2026-12-16 (SKALIGN1, owner 09:16 + coordinator: the panel shows the premier sheet only): on a map with a sheet row, the old recommendation / counter / codex / pick / lord tiles are not listed; the sheet's NEW!, to add, to remove and carried tiles stay
-  // (coordinator 12-16: not dropped, they move to a closed 'ideas' section under the list)
+  // 2026-12-16 (SKALIGN1, owner 09:16): on a map with a sheet row the list shows the premier sheet only; the old recommendation / counter / codex / pick / lord tiles move to a closed ideas section under it
   const sheetOnly = tbl0.size > 0, putI = (cat, key, html, own)=>{ put(cat, key, html, own); if(sheetOnly) T[T.length - 1].idea = true; };
   ctr.forEach((r, i)=>{ if(ctrTiles[i]) putI(sugSet.has(r.key) ? sc(r.key) : 6, r.key, ctrTiles[i]); });
   if(kwMissing) putI(sc(kw), kw, kwMissing);

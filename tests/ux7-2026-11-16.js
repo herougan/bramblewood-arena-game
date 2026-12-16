@@ -38,7 +38,7 @@ async function browser(){
       const only = (k, not)=> has(k).find(id=> !not.some(x=> defs[id].effects[x] && skillValOn(defs[id].effects[x])));
       const arrow = only('arrow', ['swift', 'pounce']), bleed = only('bleed', ['arrow', 'swift', 'pounce']), pounce = only('pounce', ['arrow', 'swift']);
       const html = ui19McSkillsHTML(mapId, [arrow, bleed], defs, ()=> true, mapId, [pounce]), box = document.createElement('div'); box.innerHTML = html;
-      const tiles = [...box.querySelectorAll('.ui19-sk')], key = t=> t.dataset.ui19Skill || t.dataset.ui24Rec || t.dataset.ui34Counter || '';
+      const tiles = [...box.querySelectorAll('section > .ui19-sk-list > .ui19-sk')], key = t=> t.dataset.ui19Skill || t.dataset.ui24Rec || t.dataset.ui34Counter || '';
       out.keys = tiles.map(key); out.red = tiles.filter(t=> t.classList.contains('is-focus')).map(key); // 2026-11-20 (UIQ2): is-focus is the outline now, not red
       out.cls = tiles.map(t=> t.classList.contains('is-focus-add') ? 'add' : t.classList.contains('is-focus') ? 'red' : t.classList.contains('is-counter') ? 'counter' : t.classList.contains('is-rec') || t.classList.contains('is-sugg') || t.classList.contains('ui30-sugg-tile') ? 'sugg' : t.classList.contains('is-other') ? 'other' : 'normal');
       out.cats = tiles.map(li=>{ const c = li.className; return /is-dni/.test(c) ? 4 : /is-(lord|sig)/.test(c) ? 7 : /is-sug-new/.test(c) ? 1 : /is-focus-remove/.test(c) ? 3 : /is-focus-add/.test(c) ? 2 : /is-new/.test(c) ? 0 : /is-(grey|carried|other)/.test(c) ? 5 : 6; }); // 2026-12-07 (TESTFIX33): MAPSKILL's categories (tests/mapskill-2026-12-06.js)

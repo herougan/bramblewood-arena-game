@@ -29608,15 +29608,15 @@
    "body": {
     "cost": 1,
     "wait": 0,
-    "attack": 1,
+    "attack": 2,
     "health": 8,
     "dmg": "physical",
     "resist": []
    },
    "skills": [
     [
-     "fork",
-     null
+     "speed",
+     "kind swift"
     ]
    ],
    "types": [

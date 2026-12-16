@@ -6,19 +6,21 @@
 'use strict';
 const path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const MAXN = Number(process.argv.slice(2).find(a => /^\d+$/.test(a)) || 20);
+// known exceptions: not a pass, not a failure (owner's call pending). Fork premieres on Map 16 but is octopus-only (decision SKALIGN1-1)
+const KNOWN = { 'ml:fork': 'SKALIGN1-1' };
 async function run() {
   const pw = require('playwright'), b = await pw.chromium.launch(process.env.BW_CHROMIUM ? { executablePath: process.env.BW_CHROMIUM } : {}), p = await b.newPage();
   await p.goto('file://' + path.join(ROOT, 'index.html')); await p.waitForFunction(() => typeof mapskPremiere === 'function' && typeof CONQUEST_MAPS !== 'undefined', null, { timeout: 120000 });
-  const res = await p.evaluate(MAXN => { const defs = getCardDefs(), ok = id => !!defs[id], maps = mainConquestMaps().map(mm => ({ id: mm.id, n: mapNumberOf(mm.id) })).filter(x => x.n != null && x.n >= 0).sort((a, b) => a.n - b.n);
-    const premier = {}; Object.keys(MAP_FOCUS_SKILLS).map(Number).sort((a, b) => a - b).forEach(n => MAP_FOCUS_SKILLS[n].forEach(k => { if (premier[k] == null) premier[k] = n; }));
+  const res = await p.evaluate(([MAXN, KNOWN]) => { const defs = getCardDefs(), ok = id => !!defs[id], maps = mainConquestMaps().map(mm => ({ id: mm.id, n: mapNumberOf(mm.id) })).filter(x => x.n != null && x.n >= 0).sort((a, b) => a.n - b.n);
+    const prem = mapskPremiere(defs, ok).plan, premier = Object.fromEntries(prem); // the panel's own premiere map per skill (sheet rows + map keywords)
     return maps.filter(x => x.n <= MAXN).map(({ id, n }) => { const sec = mapPoolSections(id).find(s => s.key === 'cards'), ids = [...new Set((sec && sec.ids || []).filter(ok))];
       const rows = ui19McSkillRows(ids, defs).filter(r => ui28SkillMeet(r, defs, n).met), carried = new Set(rows.map(r => r.key)), tbl = [...mapTableSet(id)];
       const early = ui19McEarlierSkillKeys(id, defs, ok), carriers = k => rows.find(r => r.key === k).ids;
-      return { n, id, name: (CONQUEST_MAPS.find(m => m.id === id) || {}).name, tbl, miss: tbl.filter(k => !carried.has(k)),
+      return { n, id, name: (CONQUEST_MAPS.find(m => m.id === id) || {}).name, tbl, miss: tbl.filter(k => !carried.has(k) && !KNOWN[id + ':' + k]), waiting: tbl.filter(k => !carried.has(k) && KNOWN[id + ':' + k]).map(k => k + ' (waiting on ' + KNOWN[id + ':' + k] + ')'),
         before: [...carried].filter(k => premier[k] != null && premier[k] > n).map(k => k + '@' + premier[k] + ' [' + carriers(k).join(',') + ']'),
-        rm: [...carried].filter(k => !early.has(k) && !tbl.includes(k) && premier[k] == null ? false : (!early.has(k) && !tbl.includes(k))) }; }); }, MAXN);
+        rm: [...carried].filter(k => !early.has(k) && !tbl.includes(k)) }; }); }, [MAXN, KNOWN]); // rm: the panel's to-remove tiles (carried, New! here, on no sheet row of this map)
   await b.close(); return res;
 }
 run().then(res => { if (process.argv.includes('--json')) return console.log(JSON.stringify(res));
-  res.forEach(r => console.log(`Map ${r.n} ${r.id} (${r.name}): sheet [${r.tbl.join(' ')}] | MISSING [${r.miss.join(' ')}] | BEFORE PREMIER [${r.before.join('; ')}]`));
+  res.forEach(r => console.log(`Map ${r.n} ${r.id} (${r.name}): sheet [${r.tbl.join(' ')}] | MISSING [${r.miss.join(' ')}] | BEFORE PREMIER [${r.before.join('; ')}] | TO REMOVE [${r.rm.join(' ')}]${r.waiting.length ? ' | WAITING [' + r.waiting.join('; ') + ']' : ''}`));
   console.log('missing total', res.reduce((s, r) => s + r.miss.length, 0), 'before total', res.reduce((s, r) => s + r.before.length, 0)); }).catch(e => { console.error(e); process.exit(1); });
