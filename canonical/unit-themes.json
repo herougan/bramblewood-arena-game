@@ -1896,7 +1896,7 @@
     "fights": {
      "md": 9,
      "mpd": 3,
-     "mdv": 8,
+     "mdv": 7,
      "m3": 2,
      "mcm": 7,
      "mtut": 2,
@@ -5332,8 +5332,7 @@
    "status": "live",
    "rarity": "uncommon",
    "biomes": [
-    "redwood",
-    "taiga"
+    "redwood"
    ],
    "family": "mammal",
    "sub": "Ursid",
@@ -5361,13 +5360,11 @@
     "home": [
      "mr"
     ],
-    "fights": {
-     "mt": 1
-    }
+    "fights": {}
    },
    "source": "map",
    "why": {
-    "biome": "home map mr; fights mostly on taiga",
+    "biome": "home map mr",
     "family": "species Ursid",
     "faction": "hunter type / name"
    },
@@ -8691,7 +8688,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdd": 12
+     "mdd": 14
     }
    },
    "source": "pack",
@@ -12478,7 +12475,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdv": 17,
+     "mdv": 19,
      "mbb": 25
     }
    },
@@ -12529,9 +12526,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 7,
+     "m3": 3,
      "m11": 1,
-     "muc": 10
+     "muc": 6
     }
    },
    "source": "pack",
@@ -13976,7 +13973,7 @@
     "fights": {
      "m8": 5,
      "mh": 1,
-     "mn": 2,
+     "mn": 1,
      "m11": 4,
      "mx": 5
     }
@@ -14852,7 +14849,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m11": 11
+     "m11": 12
     }
    },
    "source": "pack",
@@ -26706,7 +26703,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 14,
+     "mtp": 15,
      "mi": 1,
      "mj": 1
     }
@@ -31349,7 +31346,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 19,
+     "mfs": 17,
      "mif": 3,
      "m22": 17
     }
@@ -33149,7 +33146,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 7,
+     "mtp": 8,
      "mj": 7
     }
    },
@@ -33650,7 +33647,7 @@
     ],
     "fights": {
      "mpc": 6,
-     "m11": 11,
+     "m11": 10,
      "m22": 1
     }
    },
@@ -35280,7 +35277,7 @@
     "home": [],
     "fights": {
      "mpd": 17,
-     "mdv": 6
+     "mdv": 5
     }
    },
    "source": "pack",
@@ -36048,7 +36045,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 11,
+     "mtp": 12,
      "mjd": 1,
      "mi": 1,
      "mg": 21
@@ -36350,8 +36347,7 @@
    "status": "live",
    "rarity": "common",
    "biomes": [
-    "coast",
-    "caves"
+    "coast"
    ],
    "family": "bird",
    "sub": "Bird",
@@ -36385,14 +36381,14 @@
     "home": [],
     "fights": {
      "mc": 15,
-     "mt": 2,
-     "mfs": 3,
+     "mt": 3,
+     "mfs": 4,
      "muc": 20
     }
    },
    "source": "pack",
    "why": {
-    "biome": "type Coastal; fights mostly on caves",
+    "biome": "type Coastal",
     "family": "species Bird",
     "faction": "default"
    }
@@ -40103,7 +40099,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 11,
+     "mfs": 14,
      "mi": 24
     }
    },
@@ -40268,7 +40264,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mfs": 16,
+     "mfs": 14,
      "mif": 3,
      "mfj": 9,
      "m6": 23,
@@ -41318,7 +41314,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 17,
+     "mt": 21,
      "muc": 12
     }
    },
@@ -42274,7 +42270,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 12
+     "mt": 8
     }
    },
    "source": "pack",
@@ -42545,8 +42541,9 @@
    "maps": {
     "home": [],
     "fights": {
-     "m3": 3,
-     "m9": 24
+     "m3": 7,
+     "m9": 24,
+     "muc": 4
     }
    },
    "source": "pack",
@@ -46407,7 +46404,7 @@
     "home": [],
     "fights": {
      "m4": 9,
-     "mn": 1,
+     "mn": 2,
      "mo": 6
     }
    },
@@ -47990,7 +47987,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdd": 13,
+     "mdd": 12,
      "mjr": 17
     }
    },
@@ -48361,7 +48358,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdd": 26,
+     "mdd": 25,
      "msn": 13
     }
    },
@@ -50894,7 +50891,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mtp": 11
+     "mtp": 8
     }
    },
    "source": "pack",
@@ -54506,7 +54503,6 @@
    "rarity": "uncommon",
    "biomes": [
     "coast",
-    "caves",
     "mangrove"
    ],
    "family": "bird",
