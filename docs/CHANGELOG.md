@@ -1,3 +1,6 @@
+## 2026-12-17 Repo size - 16 more old balance files as .gz
+- **Size:** 16 balance files older than 14 days that no tool or test names (pro-ease ladders and before/after rows, old curve-fix rows, a deckopt summary) are now `.gz`, read through tools/lib/gzfs.js like SHRINK2's. Headroom for today's packages under the 500 MB cap.
+
 ## 2026-12-17 Release check (morning batch 2) - size budget
 - **Budget:** the app budget rises by 27.4 kB for BALROAD12 (the lifted Maps 21-40 cards' numbers live in the app bundle). tools/audit/budget.json.
 
