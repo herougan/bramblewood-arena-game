@@ -144,7 +144,9 @@ function walk(seed, upTo, decks, opts) {
   // the starter: WINRATE_REF_DECKS.starter's copies, every Base card unlimited (Base and starter copies are made for a deck)
   let cur = { map: -1, cards: [], why: {}, earned: {}, src: {}, packs: {}, bought: {} };
   Object.keys(D).filter(id => G.cardSourceOf(D[id]).kind === 'base' && fieldable(gm, id)).forEach(id => { st.unlimited.add(id); own(id, 1, 'Base'); });
-  Object.entries(G.WINRATE_REF_DECKS.starter).forEach(([id, k]) => { if (D[id] && D[id].rarity === 'starter') st.unlimited.add(id); own(id, k, 'starter deck'); });
+  // 2026-12-17 (BALROAD12): a starter-deck card the game now gives later is not held from the start: the Otter Centurion left the starting
+  // deck for the Otter track's Map 43 (FACTION2-4, 2026-12-02); WINRATE_REF_DECKS.starter (the Map 0 reference) still lists it
+  Object.entries(G.WINRATE_REF_DECKS.starter).filter(([id]) => !(D[id] && D[id].rarity !== 'starter' && G.cardObtainMap(D[id]) > 0)).forEach(([id, k]) => { if (D[id] && D[id].rarity === 'starter') st.unlimited.add(id); own(id, k, 'starter deck'); });
   // the faction track (RW5's run, the same seed)
   const fac = gm.RW5.run({ side: SIDE, seed: fnv('ref5|faction|' + seed) }), facBy = {}; fac.log.filter(x => x.id).forEach(x => (facBy[x.map] = facBy[x.map] || []).push(x.id));
   const order = gm.SIM.roadOrder(), firstPack = P.SKIRMISH_FIRST_PACK_CARDS;
