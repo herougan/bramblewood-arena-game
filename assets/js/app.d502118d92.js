@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '75cc1d92d804', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '23b175d263f3', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -35181,6 +35181,7 @@ function showCoachTip(tip, anchorEl){
     }
     b.classList.remove('anchor-lost');
     if(tip.action && tip.done && matchState && tip.done(matchState)){ markCoachSeen(tip.id); hideCoachTip(); setTimeout(maybeShowCoachTip, 500); return; }
+    b.classList.remove('uxe-dock');
     const r = anchorEl.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight, W = window.innerWidth, H = window.innerHeight;
     let x = Math.max(8, Math.min(W - bw - 8, r.left + r.width/2 - bw/2));
     let y = r.top - bh - 14, below = false;

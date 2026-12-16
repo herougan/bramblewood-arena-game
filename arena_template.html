@@ -3763,7 +3763,7 @@
   .coach-tip .kw-jargon{color:#b4590c; background:rgba(255,190,90,.28); padding:0 4px; border-radius:4px; font-weight:800; letter-spacing:.01em;} /* 2026-10-12: game words in tips */
   .coach-shield{position:fixed; inset:0; z-index:1140; background:rgba(10,8,4,.28); cursor:not-allowed;}
   /* Tutorial spotlight (2026-10-12): everything but the target dims; a red marker bobs on the spot to press. */
-  .coach-spotlight{position:fixed; z-index:1145; pointer-events:none; border-radius:14px; box-shadow:0 0 0 200vmax rgba(8,6,3,.58), 0 0 0 3px rgba(255,90,70,.9), 0 0 22px 6px rgba(255,90,70,.45); transition:left .2s ease, top .2s ease, width .2s ease, height .2s ease;}
+  .coach-spotlight{position:fixed; z-index:1145; pointer-events:none; border-radius:14px; box-shadow:0 0 0 200vmax rgba(8,6,3,.58), 0 0 0 3px rgba(255,90,70,.9), 0 0 22px 6px rgba(255,90,70,.45);} /* 2026-12-16 (package PERFLAB1, B5): no left / top / width / height transition: its glide counted as layout shift (CLS 0.2 when a tip first showed) */
   body.pg-has-spot .coach-shield{background:transparent;}
   .coach-pointer{position:fixed; z-index:1146; pointer-events:none; width:0; height:0;}
   .coach-pointer .cp-ring{position:absolute; left:-18px; top:-18px; width:36px; height:36px; border-radius:50%; border:3px solid #ff4a36; box-shadow:0 0 10px rgba(255,74,54,.8); animation:cpRing 1.4s ease-out infinite;}
