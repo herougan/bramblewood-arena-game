@@ -403,9 +403,9 @@
    "log": "/home/claude/wt-rogue3/docs/design/rogue3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T08:56:54",
-   "updated": "2026-12-16T10:33:04",
-   "last_log_line": "no failure seen, two 10-minute caps). GitHub CI runs it after the merge.",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T10:39:58",
+   "last_log_line": "- Use mainConquestMaps() after applyRoadKinds (the page's kinds), not the CONQUEST_MAPS source literal.",
+   "review": "SHIP"
   },
   {
    "id": "MODESWEEP1",
