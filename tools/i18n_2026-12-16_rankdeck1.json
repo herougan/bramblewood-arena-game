@@ -1,0 +1,19 @@
+{
+ "tx": {
+  "toast.rankdeck1-refused": {
+   "en": "The match couldn't start: your opponent's deck breaks the rules.",
+   "fr": "Le match n’a pas pu commencer : le deck de votre adversaire enfreint les règles.",
+   "de": "Das Match konnte nicht starten: Das Deck deines Gegners verstößt gegen die Regeln.",
+   "es": "La partida no pudo empezar: el mazo de tu rival incumple las reglas.",
+   "it": "La partita non è potuta iniziare: il mazzo del tuo avversario viola le regole.",
+   "pt": "A partida não pôde começar: o baralho do teu adversário viola as regras.",
+   "tl": "Hindi nakapagsimula ang laban: lumalabag sa patakaran ang deck ng kalaban mo.",
+   "ta": "போட்டி தொடங்கவில்லை: உங்கள் எதிராளியின் அடுக்கு விதிகளை மீறுகிறது.",
+   "id": "Pertandingan tidak bisa dimulai: dek lawanmu melanggar aturan.",
+   "zh-Hans": "对局无法开始：你的对手的卡组违反了规则。",
+   "zh-Hant": "對局無法開始：你的對手的牌組違反了規則。",
+   "ja": "試合を開始できませんでした：対戦相手のデッキがルール違反です。",
+   "ko": "경기를 시작하지 못했어요: 상대의 덱이 규칙에 맞지 않아요."
+  }
+ }
+}

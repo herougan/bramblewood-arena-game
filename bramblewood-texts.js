@@ -4449,7 +4449,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.wm1-region1": "The Bramblewood",
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
-  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood"
+  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

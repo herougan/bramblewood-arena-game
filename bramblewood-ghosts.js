@@ -50,17 +50,19 @@ function cardPower(d){
   return ((d.attack||0) + (d.health||0)*0.45 + fx*1.5) / (1 + 0.3*(d.wait||0)) - 0.6*(d.cost||0);
 }
 
-function validateDeck(defs, deck, leaders){ // + leaders (2026-10-22, package DR): they count toward the top-rank caps
+function validateDeck(defs, deck, leaders, live){ // leaders count toward the top-rank caps (DR, 2026-10-22); live: an opponent's live deck, no hero card, 19 cards pass as publicDeck drops the hero's slot (RANKDECK1, 2026-12-16)
   const errs = [];
   let total = 0;
   Object.keys(deck||{}).forEach(id=>{
-    const n = deck[id]|0; total += n;
-    const d = defs[id];
+    const n = Number(deck[id]); // RANKDECK1 (2026-12-16): was deck[id]|0, which read 2^32+1 copies as 1 (a ghost deck then froze the tab) and -5 as fewer cards
+    if(!(n >= 0 && n % 1 === 0)){ errs.push(`${id} has a bad count`); return; }
+    total += n;
+    const d = Object.prototype.hasOwnProperty.call(defs, id) ? defs[id] : null; // RANKDECK1: "constructor" is no card
     if(!d){ errs.push(`unknown card ${id}`); return; }
-    if(d.token || d.test) errs.push(`${id} can't be in a deck`);
+    if(d.token || d.test || (live && d.hero)) errs.push(`${id} can't be in a deck`);
     if(n > capOf(d)) errs.push(`${id} ×${n} is over its ${d.rarity||'common'} limit of ${capOf(d)}`);
   });
-  if(total !== DECK_SIZE) errs.push(`deck has ${total} cards, needs ${DECK_SIZE}`);
+  if(total !== DECK_SIZE && !(live && total === DECK_SIZE - 1)) errs.push(`deck has ${total} cards, needs ${DECK_SIZE}`);
   rankOverErrors(defs, deck, leaders).forEach(e=> errs.push(e));
   return errs;
 }
