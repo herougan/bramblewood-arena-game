@@ -543,9 +543,9 @@
    "log": "/home/claude/wt-save/docs/design/savefast1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T13:46:20",
-   "updated": "2026-12-16T15:33:14",
-   "last_log_line": "- App byte budget: +6.0 kB, dated note in tools/audit/budget.json; audit1-2026-12-06 passes.",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T15:49:51",
+   "last_log_line": "(through the ui lock, 292 s); smoke 4 passed, 3 cached.",
+   "review": "SHIP"
   },
   {
    "id": "TESTFIX1216C",

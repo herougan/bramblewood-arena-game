@@ -61,7 +61,7 @@ async function elapse(hub, clock, ms){ for(let x = 0; x < ms; x += 50){ clock.ad
     ok(ctx.matchResultPending(m), 'results: 2 s after the decision, unrecorded: Quit still waits');
     m.resultDecidedAt = 1e9 - 16000; ok(!ctx.matchResultPending(m), 'results: 16 s after, still unrecorded (a reward step threw): Quit goes');
     m.resultDecidedAt = 1e9 - 1000; m.rewardRecorded = true; ok(!ctx.matchResultPending(m), 'results: recorded: Quit goes at once');
-    m.fightReward = {settled: false}; ok(ctx.matchResultPending(m), 'results: the server\'s share still out: Quit waits');
+    m.fightReward = {settled: false}; ok(!ctx.matchResultPending(m), 'results: the server\'s share still out: Quit goes (SAVEFAST1 2026-12-16: the share settles in the background, paid once)');
     ok(/m\.resultDecided = true; m\.resultDecidedAt = Date\.now\(\);/.test(fnSrc('noteMatchResultDecided')), 'results: the decision notes its time'); }
 
   // ---- 3. the Forge
