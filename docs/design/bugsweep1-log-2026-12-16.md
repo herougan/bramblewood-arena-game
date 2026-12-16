@@ -4,11 +4,11 @@ Brief: /home/claude/briefs/bugsweep1.md. Worktree /home/claude/wt-bug, branch bu
 Read this first if resumed after a restart.
 
 ## Steps
-- [ ] 1 inventory (docs/design/bugsweep1-inventory-2026-12-16.md)
-- [ ] 2 fuzzer (tools/bugsweep/fuzz.js) + GitHub workflow
-- [ ] 3 pairwise interactions
-- [ ] 4 fixes + tests (tests/bugsweep1-2026-12-16.js)
-- [ ] road on GitHub, card matrix, e5det, engine tests, smoke, CHANGELOG
+- [x] 1 inventory (docs/design/bugsweep1-inventory-2026-12-16.md)
+- [x] 2 fuzzer (tools/bugsweep/fuzz.js) + GitHub workflow
+- [x] 3 pairwise interactions
+- [x] 4 fixes + tests (tests/bugsweep1-2026-12-16.js)
+- [x] road on GitHub, card matrix, e5det, engine tests, smoke, CHANGELOG
 
 ## Journal
 - 12-16: started, fresh worktree, clean.
@@ -36,3 +36,5 @@ Read this first if resumed after a restart.
 - road (road-measure.yml, 400 games, seed 9100): before batch-1023e run 49687951248, after bugsweep1 run 49692259227: all 164 fights the same win rate. Main 142: 114 in band / 128 within 10 / 0 beyond 20; Side 15: 11 / 13 / 1. The CPU did not change.
 - inventory regenerated with the fuzz column (bs1-e). Never reached by the fuzzer: 16 triggers, 31 actions, 39 event types (mostly paths outside a conquest fight: Wildpath perks, raids; or on no card); 10 keys read 0 only because the fuzzer records the flat keys after the skill-params expansion (speed -> swift). The pairwise sweep plays every key and trigger a card carries.
 - local tests after the last engine change: card-matrix, e5det, bugsweep1 3/3; scenarios|two-player|async-raid|raid|keywords|trigger-layers|eng33|eng9-|sknew1|hn|eng26|irrad 46 passed, 1 cached.
+- GitHub unit run 49692262963 (bugsweep1) vs 49683673184 (the branch point): 70 vs 69 failing; only mine: fix6 (canLeadDef note broke its 200-char source check: note moved above the function, 74/74) and perf1205c (61 paints / limit 60; passes alone locally); only base: mobile-nav.
+- CHANGELOG written. Done.
