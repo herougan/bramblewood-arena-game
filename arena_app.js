@@ -20509,13 +20509,11 @@ function progressUnionCloud(cloud){
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
 // 2026-12-02 (package PERSONAL2): cosmetics, profile choices and profile stats follow the account (owned union, worn newest, counters the larger)
 PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
-// ROGUE4 (2026-12-16, ROGUE3's stage notes): the Expedition save (BramblewoodRogue.KEY) joins the progress blob with its merge (unions, counters
-// the larger, the later run). Its module rides after this script's last line, so the registration waits for a microtask: it runs once the whole
-// script (module included) has run, before any cloud pull can resolve. A guest's run so survives sign-up.
+// ROGUE4 (2026-12-16): the Expedition save joins the progress blob on a microtask, after its module (which rides after this script) has loaded.
 function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
   if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
 Promise.resolve().then(expeditionRegisterSave);
-// After a pull or merge changed the save, an open Expedition screen reads it again (stage 4 sets the hook; nothing holds a copy: expeditionUpdate).
+// ROGUE4 (2026-12-16): after a pull or merge changed the save, stage 4's open screen reads it again (expeditionOnSaveChanged).
 let expeditionOnSaveChanged = null;
 function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
@@ -22815,7 +22813,7 @@ const FIELD_ROWS_KEY = 'bramblewood_field_rows_v1', FIGHT_SERIAL_KEY = 'bramblew
 function fightSerial(){ try{ return Number(localStorage.getItem(FIGHT_SERIAL_KEY)) || 0; }catch(e){ return 0; } }
 function bumpFightSerial(){ try{ localStorage.setItem(FIGHT_SERIAL_KEY, String(fightSerial() + 1)); }catch(e){} }
 function fieldRowsSeen(){ try{ return JSON.parse(localStorage.getItem(FIELD_ROWS_KEY) || '{}') || {}; }catch(e){ return {}; } }
-function markFieldRow(key){ if(matchState && matchState.fxLib) return false; /* 🔬 the Effects library never marks a field row seen (2026-10-14) */ const st = fieldRowsSeen(); if(st[key] != null) return false; st[key] = fightSerial(); try{ localStorage.setItem(FIELD_ROWS_KEY, JSON.stringify(st)); }catch(e){} return true; }
+function markFieldRow(key){ if(matchState && (matchState.fxLib || matchState.mode === 'rogue' /* ROGUE4: a run writes nothing to the Codex */)) return false; /* 🔬 the Effects library never marks a field row seen (2026-10-14) */ const st = fieldRowsSeen(); if(st[key] != null) return false; st[key] = fightSerial(); try{ localStorage.setItem(FIELD_ROWS_KEY, JSON.stringify(st)); }catch(e){} return true; }
 // 2026-10-17 (raids: "make sure raid fields still use it correctly (and that admins see them)"): a row still "?" to the player shows its
 // words to an admin, as hidden skills do (hiddenSkillSet).
 function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled); }
@@ -26137,8 +26135,10 @@ function resumeAbandonedMatchNow(){
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
     resumeDerivedDefs(snap); // 2026-12-15 (package MOBFIX1): before the engine, which reads the card list once
-    const engine = makeSimEngine(getCardDefs(), snap.rogue ? seededRng(hashStr(snap.rogue.seed + ':' + (snap.round || 1))) /* ROGUE4: the run's seed, so a refresh deals the same round */ : nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null; // ROGUE4 (2026-12-16): the run's round rng, its draws so far
+    const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
+    if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true; // + CONTENT13 (2026-11-07): a Drill Grounds fight // 2026-10-24 (package PRO): a PRO fight resumed is still unpaid; PREF: a reference-set fight too
     lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
@@ -36009,22 +36009,17 @@ function startConquestMatch(mapId, nodeKey, opts){
   if(!(opts && opts.noOpener)) try{ showVersusOpener(found.map || CONQUEST_MAPS.find(x=> x.id===mapId), node, myCharacter, enemyCharacter); }catch(e){}
   return true;
 }
-// ROGUE2_FIGHT:BEGIN (2026-12-16, package ROGUE4 = ROGUE2 stage 3, docs/design/rogue2-spec-2026-12-16.md): an Expedition stop's fight on the
-// real engine. Your side: the run's army (no Leader, the run's levels and boons, its relics as perks) at the run's Health. The foe: the stop's
-// road node as the road builds it (deck and level, field, CPU, bramble), or a rival's ghost deck. No Energy, no payout, no Codex or card-stats
-// writes (ECON2B-1); the result goes into the run (BramblewoodRogue.fightDone). tools/rogue/sim.js plays the same setup through lib_bramble.
+// ROGUE2_FIGHT:BEGIN (2026-12-16, package ROGUE4): an Expedition stop's fight on the real engine, paying nothing outside the run (ECON2B-1); tools/rogue/sim.js plays the same setup.
 function expeditionCtx(){ return {defs: referenceBaseDefs(), road: BramblewoodRogue.roadFrom(mainConquestMaps(), mapPoolIds)}; }
 function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
-// Every change reads, changes and writes the save in one step (no copy is held between screens), so a cloud merge in between is never
-// written over. A run that has just ended is counted once (finishRun: unlocks, Ledger, the week's pick).
+// ROGUE4 (2026-12-16): read, change and write in one step (no copy held, so a cloud merge is never written over); a run that just ended is counted once.
 function expeditionUpdate(fn){
   const R = BramblewoodRogue, s = expeditionLoad(), out = fn(s); if(!out) return out;
   if(s.run && s.run.over && !s.run.counted) R.finishRun(s.meta, s.run, dungeonDayIndex());
   try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
   return out;
 }
-// The army's copies, '<id>~rg<L>': each card at the run's level for it (statsBeyondLevel and effectsAtLevel, as levelledEnemyDeck builds the
-// CPU's) plus its boon patch. Built from the base cards, never the collection's.
+// ROGUE4 (2026-12-16): the army's '<id>~rg<L>' copies from the base cards at the run's levels, boons on top, never the collection.
 function expeditionArmyDeck(run, base, overlay){
   const out = {};
   Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
@@ -36035,28 +36030,25 @@ function expeditionArmyDeck(run, base, overlay){
     overlay[did] = o; out[did] = (out[did] || 0) + n; });
   return out;
 }
-// The stop's foe: the road node (run.pending.foe = {map, id, node}), or a rival ({ghost: stage}): a ghost deck at the army's level on the
-// map of the act's row (its field and bramble).
+// ROGUE4 (2026-12-16): the stop's road node, a fresh seeded foe of its kind when a saved node is gone (a run never sticks), or a rival's ghost deck.
 function expeditionFoeNode(run){
   const R = BramblewoodRogue, p = run.pending, f = p && p.foe; if(!f) return null;
   if(f.ghost != null){ const [lo, hi] = R.EX.ACT_MAPS[run.act - 1], m = mainConquestMaps()[lo + Math.floor((hi - lo + 1) * (Math.max(1, run.row) - 1) / 3)]; if(!m) return null;
     const node = {key: 'rival', kind: 'skirmish', name: 'Rival expedition', deck: BramblewoodGhosts.generateGhostDeck(referenceBaseDefs(), f.ghost, p.seed >>> 0), enemyLevel: R.armyLevel(run)};
     NODE_MAP_HINT.set(node, m.id); return {mapId: m.id, node}; }
-  const m = CONQUEST_MAPS.find(x=> x.id === f.id), node = m && (m.nodes || []).find(n=> n.key === f.node);
-  return node ? {mapId: m.id, node} : null;
+  const find = g=>{ const m = g && CONQUEST_MAPS.find(x=> x.id === g.id), node = m && (m.nodes || []).find(n=> n.key === g.node); return node ? {mapId: m.id, node} : null; };
+  return find(f) || find(R.foeFor({road: R.roadFrom(mainConquestMaps(), ()=> [])}, run, p.kind, run.row, run.lane));
 }
-// Everything the fight needs (the derived cards go into matchDefsOverlay): the decks, the foe's bramble and setup, the field, the CPU's level,
-// your bramble at the run's top Health (the run's own, not BRAMBLE_SCALE's) and the stop's seed (spec 6: the same stop deals the same fight).
+// ROGUE4 (2026-12-16): the decks (derived cards in matchDefsOverlay), the foe's setup, field and CPU, your bramble at the run's own top Health, the stop's seed.
 function expeditionFightSetup(run){
   const foe = run && run.pending && run.pending.k === 'fight' ? expeditionFoeNode(run) : null; if(!foe) return null;
   const {mapId, node} = foe;
   matchDefsOverlay = {};
   let enemyDeck = levelledEnemyDeck(node, node.deck || {}); matchLeaderGrantMap = prepareLeaderGrants(node);
-  const setup = {2: {hq: {}}}; applySkirmishSetup(setup, node); // the foe's Shield layers, its leaders and an elite's opening hand, as on the road
+  const setup = {2: {hq: {}}}; applySkirmishSetup(setup, node);
   const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); invalidateCardDefs();
-  // The run's foe strength (BramblewoodRogue.EX.FOE by stop kind, tuned by tools/rogue/sim.js): the share of its road strength a foe brings, on its
-  // units' Attack and Health ('<id>~fo<k>' copies, its leaders too) and on its bramble's Health and Shield. The cards show what they fight with.
-  const share = (BramblewoodRogue.EX.FOE || {})[run.pending.kind], sc = skirmishCastle(node), k = Number(Array.isArray(share) ? share[run.act - 1] : share) || 1, part = v=> Math.max(1, Math.round(v * k)); // a number, or one per act
+  // ROGUE4 (2026-12-16, ROGUE4-1): the foe at EX.FOE's share of its road strength (units' Attack and Health as '<id>~fo<k>' copies, leaders, bramble), a number or one per act.
+  const share = (BramblewoodRogue.EX.FOE || {})[run.pending.kind], sc = skirmishCastle(node), k = Number(Array.isArray(share) ? share[run.act - 1] : share) || 1, part = v=> Math.max(1, Math.round(v * k));
   if(k !== 1){ const defs = getCardDefs(), tag = '~fo' + Math.round(k * 100), weak = id=>{ const d = defs[id]; if(!d || (d.attack == null && d.health == null)) return id;
       const o = matchDefsOverlay[id + tag] = Object.assign({}, d, {id: id + tag, derivedFrom: d.derivedFrom || id, locked: false});
       if(d.attack != null) o.attack = Math.round(d.attack * k); if(d.health != null) o.health = part(d.health); return id + tag; };
@@ -36069,7 +36061,7 @@ function expeditionFightSetup(run){
     mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc,
     myCastle: Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: run.maxHp, effects: {}}), seed: run.pending.seed >>> 0};
 }
-// The two sides dealt: your bramble at the run's Health, the foe's as the road sets it, three cards each, then the run's relics (applyPerkRanks).
+// ROGUE4 (2026-12-16): both sides dealt, your bramble at the run's Health, then the run's relics as perks (applyPerkRanks).
 function expeditionDeal(engine, f, run, stats, events){
   const P = {1: engine.newPlayer(1, f.mine, f.myCastle), 2: engine.newPlayer(2, f.enemyDeck, f.sc.character)}, s = f.setup;
   P[1].hq.hp = Math.max(1, Math.min(P[1].hq.maxHp, Math.round(run.hp)));
@@ -36080,39 +36072,40 @@ function expeditionDeal(engine, f, run, stats, events){
   if(f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events || []);
   return P;
 }
-// ROGUE4-2 (Claude's pick, one rule): a fight once started is never fought again. It goes on from its snapshot (the MOBFIX1 resume save, matched
-// by the match id kept in run.pending.live); with no snapshot left it counts as lost. null: no fight is waiting.
+// ROGUE4 (2026-12-16): a run fight's rng restarts each round from (stop seed, round) and counts its draws (m.rogue.rn), so a refresh deals the same round.
+function expeditionRng(rg){ let cur = null; const rnd = ()=>{ rg.rn = (rg.rn || 0) + 1; return cur(); };
+  rnd.round = (r, skip)=>{ cur = seededRng(hashStr(rg.seed + ':' + r)); rg.rn = 0; for(let i = 0; i < (skip | 0); i++) rnd(); }; rnd.round(0); return rnd; }
+// ROGUE4-2 (2026-12-16): a started fight is never fought again: it resumes from its snapshot, else it counts as lost; null when no fight waits.
 function expeditionFightRule(run, snap){
   const p = run && !run.over && run.pending; if(!p || p.k !== 'fight') return null;
   if(!p.live) return 'start';
   return snap && snap.mode === 'rogue' && snap.matchUid === p.live ? 'resume' : 'lost';
 }
 function expeditionFightLost(runId){ return expeditionUpdate(s=> !!s.run && s.run.id === runId && BramblewoodRogue.fightDone(expeditionCtx(), s.run, false, 0, Date.now())) ? 'lost' : false; }
-// The one entry for stage 4's screens: starts the waiting fight ('started'), resumes it ('resumed'), or counts it lost ('lost'); false: nothing to do.
+// ROGUE4 (2026-12-16): the one entry for stage 4's screens: 'started', 'resumed', 'lost', or false when there is nothing to do.
 function startExpeditionFight(){
   if(typeof BramblewoodRogue === 'undefined' || matchState) return false;
   const run = expeditionLoad().run, rule = expeditionFightRule(run, loadResumeSnapshot()); if(!rule) return false;
   if(rule === 'resume') return resumeAbandonedMatchNow() ? 'resumed' : expeditionFightLost(run.id);
   if(rule === 'lost') return expeditionFightLost(run.id);
   const f = expeditionFightSetup(run); if(!f) return false;
-  const engine = makeSimEngine(getCardDefs(), seededRng(f.seed), {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
+  const rogue = {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules}, rng = expeditionRng(rogue);
+  const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionDeal(engine, f, run, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
-  currentMatchSeed = f.seed;
+  rng.round(1); currentMatchSeed = f.seed;
   matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
     mode: 'rogue', active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: count(f.mine), 2: count(f.enemyDeck)},
-    speedMult: 2, aiLevel: f.cpu, battleMode: f.mode, opponentName: f.node.name, leaderDefId: null, leaderUid: null, // spec 3: fights start at Fast speed
-    conquestNode: f.node.key === 'rival' ? null : {mapId: f.mapId, nodeId: f.node.key, kind: f.node.kind, name: f.node.name}, // the map's ground, light and music
-    rogue: {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules}};
+    speedMult: 2, aiLevel: f.cpu, battleMode: f.mode, opponentName: f.node.name, leaderDefId: null, leaderUid: null, _rogueRng: rng, rogue, // spec 3: Fast speed
+    conquestNode: f.node.key === 'rival' ? null : {mapId: f.mapId, nodeId: f.node.key, kind: f.node.kind, name: f.node.name}}; // the map's ground, light and music
   const uid = matchUidOf(matchState);
   if(!expeditionUpdate(s=>{ const p = s.run && s.run.id === run.id && s.run.pending; if(!p || p.k !== 'fight' || p.live) return false;
     p.live = uid; s.run.updatedAt = Math.max(Date.now(), (s.run.updatedAt || 0) + 1); return true; })){ matchState = null; return false; }
   lastBoardSig = {1: null, 2: null}; knownBoardUids = new Set();
   renderPlay();
-  if(f.kind === 'elite' || f.kind === 'boss') try{ showVersusOpener(CONQUEST_MAPS.find(x=> x.id === f.mapId), f.node, f.myCastle, f.sc.character); }catch(e){} // spec 3: only elites and bosses
+  if(f.kind === 'elite' || f.kind === 'boss') try{ showVersusOpener(CONQUEST_MAPS.find(x=> x.id === f.mapId), f.node, f.myCastle, f.sc.character); }catch(e){} // spec 3: elites and bosses only
   return 'started';
 }
-// The result into the run, once, as soon as it is decided (resolveRound, before the end animations: a tab closed then loses nothing). A draw is
-// not a win: the run ends. Pays nothing anywhere else. Returns {won, hp, over} or null.
+// ROGUE4 (2026-12-16): the result into the run once (a draw ends it too); pays nothing elsewhere; {won, hp, over} or null.
 function settleExpeditionFight(m){
   if(!m || m.mode !== 'rogue' || !m.rogue || m.rogue.settled || m.rewardDuplicate || typeof BramblewoodRogue === 'undefined') return null;
   m.rogue.settled = true;
@@ -36122,8 +36115,13 @@ function settleExpeditionFight(m){
     out = {won, hp: run.hp, over: run.over}; return true; });
   return (m.rogueResult = out);
 }
-// ECON2B-1: the week's pick is the one card a run gives the collection. Only a live card the run could have offered (BramblewoodRogue.offerable:
-// never a token, test, hero, Leader or unknown id) is granted; a bad id is refused and the pick stays. Returns the id granted, or null.
+// ROGUE4 review (2026-12-16): decided the moment the round is fought, before its replay, so a refresh while the bramble falls cannot fight it again.
+function expeditionDecideNow(m){
+  if(!m || m.mode !== 'rogue' || m.resultDecided) return false;
+  const a = m.players[1].hq.hp <= 0, b = m.players[2].hq.hp <= 0; m.winner = m.forcedWinner != null ? m.forcedWinner : (a && b ? 0 : a ? 2 : 1);
+  noteMatchResultDecided(m); settleExpeditionFight(m); return true;
+}
+// ECON2B-1 (2026-12-16): the week's pick grants only a live card a run could offer (BramblewoodRogue.offerable); a bad id is refused and the pick waits.
 function expeditionPickOk(id){ const base = referenceBaseDefs(); return typeof id === 'string' && id !== HERO_ID && Object.prototype.hasOwnProperty.call(base, id) && BramblewoodRogue.offerable(base[id]); }
 function expeditionClaimPick(i){
   let id = null;
@@ -36131,8 +36129,7 @@ function expeditionClaimPick(i){
   if(id) try{ unlockCardForPlayer(id, 'expedition'); }catch(e){}
   return id;
 }
-// Admin / dev hook until stage 4's screens (console: bwExpedition.play(lane)): a new run when none is open, then on to the next fight (each
-// step takes that lane where it can, a stop that is not a fight its plainest answer), and the fight starts. state() reads the save.
+// ROGUE4 (2026-12-16): admin console hook until stage 4's screens: bwExpedition.play(lane) walks a run (new if none) to its next fight and starts it.
 const bwExpedition = {
   state: ()=> expeditionLoad(),
   play(lane, starter){
@@ -49945,6 +49942,7 @@ function fightRecoverRound(m, r0){
     const ev = [];
     fightSafe(()=>{ if(m.engine.roundStart && m.mode!=='tutorial' && m.mode!=='liveRanked') m.engine.roundStart(m.players, m.round, m.sideOf || (id=> id===1?'A':'B'), m.stats, ev); }, 'roundStart');
     fightSafe(()=>{ m.engine.draw(m.players[1], 1, 'A', m.stats, ev); m.engine.draw(m.players[2], 1, 'B', m.stats, ev); }, 'draw');
+    if(m._rogueRng) m._rogueRng.round(m.round); // ROGUE4 (2026-12-16): the run's rng per round (expeditionRng)
     ev.forEach(x=> fightSafe(()=> pushLog(x)));
     fightSafe(renderMatchUI, 'renderMatchUI');
 }
@@ -50018,6 +50016,7 @@ async function resolveRoundCore(opts){
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, m.round%2===0 ? 1 : 2); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
+  if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u))); // ENG19 (#12)
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0; // 2026-10-16: the round is fought (see resolveRound's recovery)
   // Wait-timer rework (2026-09-20, per explicit request: "decrement at start of turn (not end of
@@ -50808,6 +50807,7 @@ async function resolveRoundCore(opts){
     { const chilled = drawEvents.filter(ev=> ev.type==='fieldTick' && ev.field==='frozen').map(ev=> ev.uid); if(chilled.length){ m._fieldChilled = chilled; try{ SoundKit.freezeChime(); }catch(e){} } }
     m.engine.draw(m.players[1], 1, 'A', m.stats, drawEvents);
     m.engine.draw(m.players[2], 1, 'B', m.stats, drawEvents);
+    if(m._rogueRng) m._rogueRng.round(m.round); // ROGUE4 (2026-12-16): the run's rng per round (expeditionRng)
     noteSpawnOrigins(drawEvents); // 2026-10-31 (package UI8, AA5): a castle's spawn (the Trojan Horse's Raider) bounces out of its bramble
     try{ fieldGapStamp(drawEvents, m); }catch(e){} // 2026-10-23 (package FX4): two field numbers on one unit, a small gap apart
     try{ funkyStamp(drawEvents, m); }catch(e){} // FIELD3 (2026-12-01): a Funky Spores burst's throw and its statuses after it

@@ -1,10 +1,4 @@
-// 2026-12-16 (package ROGUE4 = ROGUE2 stage 3): the Expedition's fight (arena_app.js ROGUE2_FIGHT block) on the real cards, road and engine:
-// a fight settles into the run (Health carried, Shells, the picks; a loss ends the run, counted once); a fight closed mid-way follows the one
-// rule (resumed from its snapshot, else counted lost, never fought again); a run touches no main-game wallet (ECON2B-1: the generic payers leave
-// mode 'rogue' out; the fight writes nothing but the Expedition save); the save's merge key is registered after the module loads (the page's
-// order: the app, then the module); a bad weekly-pick id is refused. Also: the army's copies (run levels and boons), the foe's strength share
-// (EX.FOE), applyPerkRanks = the Wildpaths' perks. Reads arena_app.js, bramblewood-rogue.js, bramblewood-ghosts.js, tools/lib_bramble.js,
-// bramblewood-engine.js, canonical/cards.json, canonical/map-pools.json, assemble_arena.py.
+// 2026-12-16 (package ROGUE4): the Expedition fight (arena_app.js ROGUE2_FIGHT): settle, the refresh rule, no main-game wallet, the merge key after load, pick ids, army copies, foe share.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
@@ -22,13 +16,14 @@ const ctx = {defs, road: R.roadFrom(MAINS, poolOf)};
 
 // ---- the app's run functions, cut from arena_app.js, on a stub page (localStorage, the screens) with the real fight setup (lib_bramble)
 function store(){ const m = new Map(), writes = []; return {writes, getItem: k=> m.has(k) ? m.get(k) : null, setItem: (k, v)=>{ writes.push(k); m.set(k, String(v)); }, removeItem: k=> m.delete(k), keys: ()=> [...m.keys()]}; }
-const NAMES = ['expeditionCtx', 'expeditionLoad', 'expeditionUpdate', 'expeditionFightRule', 'expeditionFightLost', 'startExpeditionFight', 'settleExpeditionFight', 'expeditionPickOk', 'expeditionClaimPick'];
+const NAMES = ['hashStr', 'seededRng', 'expeditionRng', 'expeditionCtx', 'expeditionLoad', 'expeditionUpdate', 'expeditionFightRule', 'expeditionFightLost', 'startExpeditionFight', 'settleExpeditionFight', 'expeditionDecideNow', 'expeditionPickOk', 'expeditionClaimPick'];
 function page(ls, over){
-  const spy = {unlock: [], resumed: 0, rendered: 0};
+  const spy = {unlock: [], resumed: 0, rendered: 0, decided: 0};
   const env = Object.assign({localStorage: ls, referenceBaseDefs: ()=> defs, mainConquestMaps: ()=> MAINS, mapPoolIds: poolOf, dungeonDayIndex: ()=> 20437, CONQUEST_MAPS: G.CONQUEST_MAPS,
     loadResumeSnapshot: ()=> null, resumeAbandonedMatchNow: ()=>{ spy.resumed++; return true; }, expeditionFightSetup: G.expeditionFightSetup, expeditionDeal: G.expeditionDeal,
-    makeSimEngine: E.makeSimEngine, getCardDefs: G.getCardDefs, seededRng: s=> Gh.mulberry32(s), matchUidOf: m=> m.matchUid || (m.matchUid = 'mTest' + (++page.n)),
-    renderPlay: ()=>{ spy.rendered++; }, showVersusOpener: ()=>{}, HERO_ID: 'hero', unlockCardForPlayer: (id, src)=>{ spy.unlock.push([id, src]); return true; }}, over || {});
+    makeSimEngine: E.makeSimEngine, getCardDefs: G.getCardDefs, matchUidOf: m=> m.matchUid || (m.matchUid = 'mTest' + (++page.n)),
+    renderPlay: ()=>{ spy.rendered++; }, showVersusOpener: ()=>{}, HERO_ID: 'hero', unlockCardForPlayer: (id, src)=>{ spy.unlock.push([id, src]); return true; },
+    noteMatchResultDecided: m=>{ if(m.resultDecided) return true; m.resultDecided = true; spy.decided++; if(spy.onDecide) spy.onDecide(m); return true; }}, over || {});
   const body = 'let matchState = null, currentMatchSeed = null, lastBoardSig = null, knownBoardUids = null;\n' + NAMES.map(B.grab).join('\n') +
     '\nreturn {' + NAMES.join(', ') + ', get matchState(){ return matchState; }, set matchState(v){ matchState = v; }};';
   return Object.assign(new Function(...Object.keys(env), body)(...Object.values(env)), {spy});
@@ -56,7 +51,7 @@ function playOut(m){
 // ---- 1. a fight starts, plays and settles into the run (win: Health carried, Shells, the picks; loss: the run ends, counted once)
 let won = 0, lost = 0;
 for(let i = 0; i < 12 && (!won || !lost); i++){
-  const ls = store(), run = runAtFight('settle' + i, ['riverbank', 'skyward', 'bogland'][i % 3]); ls.setItem(KEY, JSON.stringify({meta: R.newMeta(), run})); ls.writes.length = 0;
+  const ls = store(), run = runAtFight('settle' + i, ['riverbank', 'skyward', 'bogland'][i % 3]); if(i % 2) run.hp = 2; ls.setItem(KEY, JSON.stringify({meta: R.newMeta(), run})); ls.writes.length = 0;
   const P = page(ls); ok(P.startExpeditionFight() === 'started', 'the waiting fight starts');
   const m = P.matchState, s0 = save(ls);
   ok(m && m.mode === 'rogue' && m.rogue.run === run.id && m.leaderDefId === null && s0.run.pending.live === m.matchUid, 'a rogue match, no Leader, the run marks the fight as live');
@@ -92,7 +87,7 @@ ok(won && lost, 'the twelve first fights saw a win and a loss (' + won + ' / ' +
   const ls2 = store(); const r2 = JSON.parse(JSON.stringify(r0)); r2.pending.live = 'mGone'; ls2.setItem(KEY, JSON.stringify({meta: R.newMeta(), run: r2}));
   const P4 = page(ls2, {resumeAbandonedMatchNow: ()=> false, loadResumeSnapshot: ()=> snapOf('mGone')}); ok(P4.startExpeditionFight() === 'lost', 'a snapshot that fails to load: lost'); }
 // the resume path keeps the run's seed and field (arena_app.js resumeAbandonedMatchNow), and the mode is resumable
-ok(/snap\.rogue \? seededRng\(hashStr\(snap\.rogue\.seed \+ ':' \+ \(snap\.round \|\| 1\)\)\)/.test(app) && /\(snap\.rogue && snap\.rogue\.rules\)/.test(app), 'a resumed Expedition fight uses the stop\'s seed and the run\'s field');
+ok(/\(snap\.rogue && snap\.rogue\.rules\)/.test(app), 'a resumed Expedition fight uses the run\'s field');
 const setOf = name=> new Set(vm.runInNewContext(app.match(new RegExp('const ' + name + ' = (new Set\\(\\[[^\\]]*\\]\\))'))[1].replace(/\/\*[\s\S]*?\*\//g, '')));
 ok(setOf('RESUMABLE_MODES').has('rogue') && /const RESUME_FIELDS = \[[^\]]*'rogue'/.test(app), 'rogue is resumable and its fields saved');
 
@@ -109,6 +104,44 @@ ok(/function noteSighted\(defIds\)\{\n  if\(!defIds \|\| \(matchState && \(match
 ok(/function settleBlossoms\(m\)\{\n  if\(!m \|\| m\.blossomsSettled \|\| m\.mode !== 'conquest'/.test(app), 'no Briar Blossoms (conquest only)');
 ok(/m\.winner = \(m\.forcedWinner!=null\)[^\n]*\n    if\(m\.mode === 'rogue'\) settleExpeditionFight\(m\);/.test(app), 'the result goes into the run as soon as it is decided');
 ok(/if\(mode==='rogue'\)\{ endMatch\(\); return; \}/.test(app), 'the results\' button never plays the same stop again');
+
+// ---- 2b. (review) a round decided lost is written before its replay: a refresh then cannot fight the stop again
+{ const ls = store(); let snap = null; ls.setItem(KEY, JSON.stringify({meta: R.newMeta(), run: runAtFight('decide1', 'riverbank')}));
+  const P = page(ls); ok(P.startExpeditionFight() === 'started', 'started');
+  const m = P.matchState; snap = {mode: 'rogue', matchUid: m.matchUid, players: {}}; P.spy.onDecide = ()=>{ snap = null; }; // the page's noteMatchResultDecided drops this match's resume save
+  m.players[1].hq.hp = 0; // the round just fought took your bramble (resolveRoundCore: over), its replay not yet shown
+  ok(P.expeditionDecideNow(m) === true && m.winner === 2 && P.spy.decided === 1 && snap === null, 'decided at once: winner 2, the resume save dropped');
+  ok(save(ls).run.over === 'fell' && save(ls).meta.n.runs === 1, 'the stop counts lost before the replay ends');
+  const R2 = page(ls, {loadResumeSnapshot: ()=> snap}); ok(R2.startExpeditionFight() === false && R2.spy.rendered === 0 && R2.spy.resumed === 0, 'a refresh mid-replay: nothing to resume, no fight again');
+  ok(P.expeditionDecideNow(m) === false && P.settleExpeditionFight(m) === null && save(ls).meta.n.runs === 1, 'the end of the replay decides nothing twice'); }
+{ const i = app.indexOf("  let over = (m.forcedWinner!=null) ? true : (opts && opts.run)"), line = app.slice(app.indexOf('\n', i) + 1, app.indexOf('\n', app.indexOf('\n', i) + 1));
+  ok(/^  if\(over && m\.mode === 'rogue'\) expeditionDecideNow\(m\);/.test(line), 'resolveRoundCore decides a run fight right after the combat, before the replay'); }
+// ---- 2c. (review) a refresh deals the same round: the run's rng restarts each round from (seed, round) and the snapshot keeps its draws
+{ const P = page(store()), rg = {seed: 4242}, live = P.expeditionRng(rg); live.round(3); for(let i = 0; i < 7; i++) live();
+  const snapRg = JSON.parse(JSON.stringify(rg)), next = [live(), live(), live()];
+  const keepRn = snapRg.rn, res = P.expeditionRng(snapRg); res.round(3, keepRn); ok(JSON.stringify([res(), res(), res()]) === JSON.stringify(next) && snapRg.rn === rg.rn, 'the resumed rng continues the round exactly (' + rg.rn + ' draws)');
+  const n = (app.match(/if\(m\._rogueRng\) m\._rogueRng\.round\(m\.round\);/g) || []).length; ok(n === 2, 'both round starts (the replay and its safety net) restart the run\'s rng (' + n + ')');
+  ok(/rogueRng = snap\.rogue \? expeditionRng\(snap\.rogue\) : null/.test(app) && /rogueRng\.round\(snap\.round \|\| 1, rogueRn\)/.test(app), 'the resume rebuilds the round\'s rng from the save');
+  // a fight: the planning's draws, a "refresh" (the players and the run's rng state as saved), and the round fought both ways comes out the same
+  const ls = store(); ls.setItem(KEY, JSON.stringify({meta: R.newMeta(), run: runAtFight('samer', 'bogland')})); const Q = page(ls); Q.startExpeditionFight(); const m = Q.matchState;
+  m.engine.setAiLevel(1); m.engine.aiTakeTurn(m.players, m.sideOf, 1, m.stats, []); m.engine.setAiLevel(m.aiLevel); m.engine.aiTakeTurn(m.players, m.sideOf, 2, m.stats, []);
+  const saved = JSON.parse(JSON.stringify({players: m.players, rogue: m.rogue}));
+  m.engine.resolveCombat(m.players, m.sideOf, m.stats, [], 2); const a = [m.players[1].hq.hp, m.players[2].hq.hp + (m.players[2].hq.shield || 0)];
+  const keep = saved.rogue.rn, r2 = Q.expeditionRng(saved.rogue), e2 = E.makeSimEngine(G.getCardDefs(), r2, {recordEvents: true, battleMode: m.battleMode, rules: m.rogue.rules, aiLevel: m.aiLevel}); r2.round(1, keep);
+  e2.resolveCombat(saved.players, m.sideOf, {}, [], 2); const b = [saved.players[1].hq.hp, saved.players[2].hq.hp + (saved.players[2].hq.shield || 0)];
+  ok(JSON.stringify(a) === JSON.stringify(b), 'the round fought after a refresh ends as the live one did (' + a + ' / ' + b + ')'); }
+// ---- 3b. (review) a run marks no field row (the main game's "?" rows stay "?")
+{ const st = {}, ls = store(); let mode = 'rogue';
+  const mark = new Function('localStorage', 'FIELD_ROWS_KEY', 'fieldRowsSeen', 'fightSerial', 'getMode', 'const matchState = {get mode(){ return getMode(); }};\n' + B.grab('markFieldRow') + '\nreturn markFieldRow;')(ls, 'rows', ()=> st, ()=> 7, ()=> mode);
+  ok(mark('field:fog') === false && !ls.writes.length, 'in a run: no field row marked');
+  mode = 'conquest'; ok(mark('field:fog') === true && ls.writes.includes('rows'), 'on the road it still marks'); }
+// ---- 6b. (review) a saved foe that no longer exists: a fresh foe of the same kind from the act's table, the same every time
+{ const run = runAtFight('gone'), real = JSON.stringify(run.pending.foe); run.pending.foe = Object.assign({}, run.pending.foe, {node: 'no-such-node'});
+  G.resetOverlay(); const f1 = G.expeditionFightSetup(run); G.resetOverlay(); const f2 = G.expeditionFightSetup(run);
+  ok(f1 && f2 && f1.node.key === f2.node.key && f1.node.key !== 'no-such-node' && G.CONQUEST_MAPS.find(m=> m.id === f1.mapId).nodes.includes(f1.node), 'a stand-in foe from the road (' + (f1 && f1.mapId + ':' + f1.node.key) + ', was ' + real + ')');
+  const k = {skirmish: 'fight', elite: 'elite', boss: 'boss', miniboss: 'boss', subboss: 'boss', finalboss: 'boss', worldboss: 'boss'}[f1.node.kind];
+  ok(k === run.pending.kind, 'of the same kind (' + f1.node.kind + ')');
+  const ls = store(); ls.setItem(KEY, JSON.stringify({meta: R.newMeta(), run})); ok(page(ls).startExpeditionFight() === 'started', 'the run goes on (no stuck stop)'); }
 
 // ---- 4. the save's merge key: registered after the module loads (the page's order: the app script, then the module at its end)
 ok(/app_src \+= "\\n" \+ open\(SCRATCH \+ "bramblewood-rogue\.js"/.test(fs.readFileSync(path.join(ROOT, 'assemble_arena.py'), 'utf8')), 'the build puts the module after the app');

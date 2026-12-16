@@ -1,16 +1,6 @@
 #!/usr/bin/env node
-// 2026-12-16 (package ROGUE4 = ROGUE2 stage 3): whole Expedition runs played by the CPU on the real engine, to tune the run's numbers against
-// the spec's first-run targets (docs/design/rogue2-spec-2026-12-16.md; SMART E2, E3): Act 1 cleared 60-70%, a full clear 20-30%, 6-7 fights and
-// 20-24 minutes a run. Also the 16-card checks: how often your deck runs out mid-fight (and what that does to the result), and turns that end
-// with a card in hand you lack the Lumber for.
-// The run is bramblewood-rogue.js (the model the page runs); each fight is the page's own setup (arena_app.js expeditionFightSetup and
-// expeditionDeal, through tools/lib_bramble.js), your seat played by the road measure's reference player (CPU level 1), the foe at its node's level.
-// The first-run player: takes the strongest card offered, rests under 70% Health, walks around elites when low, goes to the Peddler with
-// Shells to spend and buys what it can afford (a relic, a boon, a card, a Trim).
-//   node tools/rogue/sim.js local [--games 40] [--variants FILE] [--only id,id] [--seed S]     plays here and prints the summary
-//   node tools/rogue/sim.js run --variants FILE [--only ids] --games N --seed S --shard i --of n [--workers w] --out part.jsonl   (gauntlet.yml)
-//   node tools/rogue/sim.js sum rows.jsonl [more.jsonl]
-// A variant is {id, ex: {...}}: fields laid over BramblewoodRogue.EX for its runs (HP, SHELLS, PRICE, FOE ...). Runs n of every variant share seeds.
+// 2026-12-16 (package ROGUE4): whole first Expedition runs on the real engine (the page's own fight setup via lib_bramble), to tune EX against the spec's targets.
+//   node tools/rogue/sim.js local [--games N] [--variants FILE] [--only ids] [--seed S]   |   run ... --shard i --of n --workers w --out part.jsonl (gauntlet.yml)   |   sum rows.jsonl
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -23,8 +13,7 @@ const POOLS = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/map-pools.js
 const poolOf = id=> [...new Set([].concat((POOLS[id] || {}).cards || [], (POOLS[id] || {}).special || []))]; // mapPoolIds of a main map
 const ctx = {defs: B.CARD_DEFS_BASELINE, road: R.roadFrom(G.CONQUEST_MAPS.filter(m=> !m.sub), poolOf)};
 const PLAYER_AI = 1; // the road measure's reference player (playReferenceGame)
-// Minutes (qa2-2026-11-03: 5-8 rounds in 60-130 s, 9-14 in 200-340 s on CPU Auto, so about 18 s a round with the animations); the other stops
-// as the spec reckons them (20-30 s), a reward pick 8 s, the starter screen 30 s.
+// ROGUE4 (2026-12-16): minutes at about 18 s a round (qa2-2026-11-03: 5-8 rounds took 60-130 s on CPU Auto), other stops as the spec reckons them.
 const SEC = {round: 18, opener: 6, camp: 20, peddler: 30, event: 20, step: 8, start: 30};
 const power = id=> Gh.cardPower(ctx.defs[id] || {});
 

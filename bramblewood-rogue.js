@@ -11,9 +11,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
   SHELLS:{fight:[10,20], rival:[10,20], elite:[25,35], boss:[40,60]}, PRICE:{card:[40,55,70,90], boon:70, relic:120, trim:50},
   SCORE:{act:1000, stop:100}, ACT_MAPS:[[1,6],[7,13],[14,20]], LAST_BOSS:[18,20], RIVAL_STAGE:[1,3,5], DAILY_KEEP:30,
   FOE:{fight:0.8, elite:[0.72, 0.75, 0.75], boss:[0.75, 0.7, 0.68], rival:0.75}};
-// ROGUE4 (2026-12-16, Claude's tune, tools/rogue/sim.js; docs/design/rogue4-log-2026-12-16.md): HP 50 (spec 40) and FOE, the share of its road
-// strength a stop's foe brings (its units' Attack and Health, its bramble; a number, or one per act; arena_app.js expeditionFightSetup), give a
-// first run Act 1 about 65% and a full clear about 28% (spec 60-70% / 20-30%). The Act 1 boss steps: .74 gives 78%, .75 gives 62-65%.
+// ROGUE4-1 (2026-12-16): HP 50 and FOE (a foe's share of its road strength, by kind, a number or one per act) give a first run Act 1 66%, a full clear 26% (tools/rogue/sim.js).
 
 // ROGUE2-1 (Claude's pick): lanes; these rows walk a median of 7 battles (3-9) where the spec's table walked 8.
 const ROW_STOPS = [['fight','fight','event'], ['elite','event','fight'], ['camp','peddler','event']];
