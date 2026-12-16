@@ -443,10 +443,10 @@
    "agent": "aafe974a660f273df",
    "brief": "/home/claude/briefs/packfac1.md",
    "log": "/home/claude/wt-pack/docs/design/packfac1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T09:18:42",
-   "updated": "2026-12-16T09:18:42",
-   "last_log_line": "",
+   "updated": "2026-12-16T09:48:42",
+   "last_log_line": "- Coordinator call 12-16: Hamper leaves the shelf once World 1 is on sale (packOnSale); decision PACKFAC1-1 DONE; dark shots viewed.",
    "review": ""
   }
  ]
