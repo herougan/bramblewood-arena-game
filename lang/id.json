@@ -5869,5 +5869,21 @@
  "Tip: Boons never touch your collection.": "Tip: berkah tidak pernah menyentuh koleksimu.",
  "Tip: The daily's first try counts.": "Tip: percobaan pertama hari ini yang dihitung.",
  "Tip: Trim at the Peddler.": "Tip: pangkas di pedagang.",
- "Tip: Today's road scores your first try.": "Tip: Jalan hari ini menilai percobaan pertamamu."
+ "Tip: Today's road scores your first try.": "Tip: Jalan hari ini menilai percobaan pertamamu.",
+ "{skill}: {n} more to wake ({what})": "{skill}: {n} lagi untuk bangkit ({what})",
+ "{skill}: awake": "{skill}: aktif",
+ "enemy deaths it sees": "kematian musuh yang dilihat",
+ "deaths, either side": "kematian, kedua pihak",
+ "of your units to die": "unitmu yang gugur",
+ "enemy deaths": "kematian musuh",
+ "cards drawn": "kartu ditarik",
+ "damage taken in a round": "kerusakan diterima dalam satu ronde",
+ "your units on the field": "unitmu di medan",
+ "enemy units on the field": "unit musuh di medan",
+ "units on the field": "unit di medan",
+ "Health to lose, your bramble": "Nyawa yang harus hilang, semakmu",
+ "cards in your hand": "kartu di tanganmu",
+ "cards to play out of your hand": "kartu yang harus dimainkan",
+ "cards in the foe's hand": "kartu di tangan musuh",
+ "cards for the foe to play": "kartu yang harus dimainkan musuh"
 }

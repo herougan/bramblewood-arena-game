@@ -5868,5 +5868,21 @@
  "Tip: Boons never touch your collection.": "Tip: hindi kailanman gagalawin ng biyaya ang koleksyon mo.",
  "Tip: The daily's first try counts.": "Tip: bibilang ang unang subok ng araw.",
  "Tip: Trim at the Peddler.": "Tip: magputol sa manlalako.",
- "Tip: Today's road scores your first try.": "Tip: ang daan ngayon ay nagmamarka ng unang subok mo."
+ "Tip: Today's road scores your first try.": "Tip: ang daan ngayon ay nagmamarka ng unang subok mo.",
+ "{skill}: {n} more to wake ({what})": "{skill}: {n} pa bago magising ({what})",
+ "{skill}: awake": "{skill}: gising na",
+ "enemy deaths it sees": "mga kalaban na nakitang namatay",
+ "deaths, either side": "mga patay, magkabilang panig",
+ "of your units to die": "ng iyong yunit na mamatay",
+ "enemy deaths": "mga namatay na kalaban",
+ "cards drawn": "mga kartang nabunot",
+ "damage taken in a round": "pinsalang natanggap sa isang round",
+ "your units on the field": "iyong mga yunit sa larangan",
+ "enemy units on the field": "mga yunit ng kalaban sa larangan",
+ "units on the field": "mga yunit sa larangan",
+ "Health to lose, your bramble": "Buhay na mawawala, iyong tinikan",
+ "cards in your hand": "kard sa iyong kamay",
+ "cards to play out of your hand": "kard na dapat ilaro",
+ "cards in the foe's hand": "kard sa kamay ng kalaban",
+ "cards for the foe to play": "kard na dapat ilaro ng kalaban"
 }

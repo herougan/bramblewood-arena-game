@@ -4610,7 +4610,26 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.ex-tip-3": "Tip: Trim at the Peddler.",
   "ui.ex-tip-4": "Tip: Lean Army lowers your floor.",
   "ui.ex-tip-5": "Tip: Boons never touch your collection.",
-  "ui.ex-tip-6": "Tip: Today's road scores your first try."
+  "ui.ex-tip-6": "Tip: Today's road scores your first try.",
+  "ui.countpip1-tip": "{skill}: {n} more to wake ({what})",
+  "ui.countpip1-on": "{skill}: awake",
+  "ui.countpip1-w-carnage": "enemy deaths it sees",
+  "ui.countpip1-w-requiem": "deaths, either side",
+  "ui.countpip1-w-dirge": "of your units to die",
+  "ui.countpip1-w-tally": "enemy deaths",
+  "ui.countpip1-w-almanac": "cards drawn",
+  "ui.countpip1-w-riled": "damage taken in a round",
+  "ui.countpip1-w-muster": "your units on the field",
+  "ui.countpip1-w-beset": "enemy units on the field",
+  "ui.countpip1-w-throng": "units on the field",
+  "ui.countpip1-w-timbered": "Lumber",
+  "ui.countpip1-w-bedrock": "Stone",
+  "ui.countpip1-w-forged": "Metal",
+  "ui.countpip1-w-lastStand": "Health to lose, your bramble",
+  "ui.countpip1-w-plenty": "cards in your hand",
+  "ui.countpip1-w-scarcity": "cards to play out of your hand",
+  "ui.countpip1-w-foePlenty": "cards in the foe's hand",
+  "ui.countpip1-w-foeScarcity": "cards for the foe to play"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

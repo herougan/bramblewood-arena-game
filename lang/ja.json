@@ -5868,5 +5868,21 @@
  "Tip: Boons never touch your collection.": "ヒント:恩恵はコレクションに影響しない。",
  "Tip: The daily's first try counts.": "ヒント:デイリーは最初の挑戦だけが記録される。",
  "Tip: Trim at the Peddler.": "ヒント:行商人のところで削ろう。",
- "Tip: Today's road scores your first try.": "ヒント:今日の道は最初の挑戦だけが記録される。"
+ "Tip: Today's road scores your first try.": "ヒント:今日の道は最初の挑戦だけが記録される。",
+ "{skill}: {n} more to wake ({what})": "{skill}: 目覚めまであと{n}（{what}）",
+ "{skill}: awake": "{skill}: 発動中",
+ "enemy deaths it sees": "目撃した敵の死",
+ "deaths, either side": "両陣営の死",
+ "of your units to die": "味方の死",
+ "enemy deaths": "敵の死",
+ "cards drawn": "引いたカード",
+ "damage taken in a round": "1ラウンドの被ダメージ",
+ "your units on the field": "場の味方ユニット",
+ "enemy units on the field": "場の敵ユニット",
+ "units on the field": "場のユニット",
+ "Health to lose, your bramble": "減らすべき体力、あなたのブランブル",
+ "cards in your hand": "手札のカード",
+ "cards to play out of your hand": "出すべき手札",
+ "cards in the foe's hand": "敵の手札",
+ "cards for the foe to play": "敵が出すべきカード"
 }

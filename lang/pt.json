@@ -5869,5 +5869,21 @@
  "Tip: Boons never touch your collection.": "Dica: bênçãos nunca tocam na sua coleção.",
  "Tip: The daily's first try counts.": "Dica: a primeira tentativa do dia conta.",
  "Tip: Trim at the Peddler.": "Dica: apare no mascate.",
- "Tip: Today's road scores your first try.": "Dica: a estrada de hoje pontua sua primeira tentativa."
+ "Tip: Today's road scores your first try.": "Dica: a estrada de hoje pontua sua primeira tentativa.",
+ "{skill}: {n} more to wake ({what})": "{skill}: faltam {n} para despertar ({what})",
+ "{skill}: awake": "{skill}: desperto",
+ "enemy deaths it sees": "mortes inimigas vistas",
+ "deaths, either side": "mortes, dos dois lados",
+ "of your units to die": "de suas unidades a morrer",
+ "enemy deaths": "mortes inimigas",
+ "cards drawn": "cartas compradas",
+ "damage taken in a round": "dano sofrido em uma rodada",
+ "your units on the field": "suas unidades em campo",
+ "enemy units on the field": "unidades inimigas em campo",
+ "units on the field": "unidades em campo",
+ "Health to lose, your bramble": "Vida a perder, seu espinheiro",
+ "cards in your hand": "cartas na sua mão",
+ "cards to play out of your hand": "cartas a jogar da mão",
+ "cards in the foe's hand": "cartas na mão inimiga",
+ "cards for the foe to play": "cartas que o inimigo deve jogar"
 }

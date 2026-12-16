@@ -5870,5 +5870,21 @@
  "Tip: Boons never touch your collection.": "குறிப்பு: வரங்கள் உங்கள் சேகரிப்பை ஒருபோதும் தொடாது.",
  "Tip: The daily's first try counts.": "குறிப்பு: அன்றைய முதல் முயற்சிதான் கணக்கில் வரும்.",
  "Tip: Trim at the Peddler.": "குறிப்பு: வியாபாரியிடம் நீக்குங்கள்.",
- "Tip: Today's road scores your first try.": "குறிப்பு: இன்றைய பாதை உங்கள் முதல் முயற்சியைக் கணக்கிடும்."
+ "Tip: Today's road scores your first try.": "குறிப்பு: இன்றைய பாதை உங்கள் முதல் முயற்சியைக் கணக்கிடும்.",
+ "{skill}: {n} more to wake ({what})": "{skill}: விழிக்க இன்னும் {n} ({what})",
+ "{skill}: awake": "{skill}: விழித்துள்ளது",
+ "enemy deaths it sees": "அது காணும் எதிரி மரணங்கள்",
+ "deaths, either side": "இரு பக்க மரணங்கள்",
+ "of your units to die": "உங்கள் படைகளின் மரணங்கள்",
+ "enemy deaths": "எதிரி மரணங்கள்",
+ "cards drawn": "எடுத்த அட்டைகள்",
+ "damage taken in a round": "ஒரு சுற்றில் பெற்ற சேதம்",
+ "your units on the field": "களத்தில் உங்கள் படைகள்",
+ "enemy units on the field": "களத்தில் எதிரி படைகள்",
+ "units on the field": "களத்தில் படைகள்",
+ "Health to lose, your bramble": "இழக்க வேண்டிய உயிர், உங்கள் முள்புதர்",
+ "cards in your hand": "உங்கள் கையில் அட்டைகள்",
+ "cards to play out of your hand": "கையிலிருந்து விளையாட வேண்டிய அட்டைகள்",
+ "cards in the foe's hand": "எதிரியின் கையில் அட்டைகள்",
+ "cards for the foe to play": "எதிரி விளையாட வேண்டிய அட்டைகள்"
 }

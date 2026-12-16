@@ -5868,5 +5868,21 @@
  "Tip: Boons never touch your collection.": "提示:恩賜絕不會影響你的收藏。",
  "Tip: The daily's first try counts.": "提示:每日路線只算第一次嘗試。",
  "Tip: Trim at the Peddler.": "提示:在小販那裡精簡卡牌。",
- "Tip: Today's road scores your first try.": "提示:今日之路只計你的第一次嘗試。"
+ "Tip: Today's road scores your first try.": "提示:今日之路只計你的第一次嘗試。",
+ "{skill}: {n} more to wake ({what})": "{skill}：還差 {n} 即可覺醒（{what}）",
+ "{skill}: awake": "{skill}：已覺醒",
+ "enemy deaths it sees": "它目睹的敵方死亡",
+ "deaths, either side": "雙方的死亡",
+ "of your units to die": "己方單位陣亡",
+ "enemy deaths": "敵方死亡",
+ "cards drawn": "抽到的牌",
+ "damage taken in a round": "一回合內受到的傷害",
+ "your units on the field": "場上的己方單位",
+ "enemy units on the field": "場上的敵方單位",
+ "units on the field": "場上的單位",
+ "Health to lose, your bramble": "要損失的生命，你的荊棘",
+ "cards in your hand": "你手中的牌",
+ "cards to play out of your hand": "要打出的手牌",
+ "cards in the foe's hand": "敵方手中的牌",
+ "cards for the foe to play": "敵方要打出的牌"
 }

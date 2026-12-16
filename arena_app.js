@@ -2111,7 +2111,7 @@ const THR_TX = {requiem:{name:()=> TX('ui.skn-e10-requiem'), line:o=> TX('ui.sk-
   riled:{name:()=> TX('ui.skn-e10-riled'), line:o=> TX('ui.sk-e10-riled', {n: o.n, skills: o.skills})},
   carnage:{name:()=> TX('ui.skn-e10-carnage'), line:o=> TX('ui.sk-e10-carnage', {n: o.n, skills: o.skills})}, muster:{name:()=> TX('ui.skn-e10-muster'), line:o=> TX('ui.sk-e10-muster', {n: o.n, skills: o.skills})},
   beset:{name:()=> TX('ui.skn-e10-beset'), line:o=> TX('ui.sk-e10-beset', {n: o.n, skills: o.skills})}, throng:{name:()=> TX('ui.skn-e10-throng'), line:o=> TX('ui.sk-e10-throng', {n: o.n, skills: o.skills})}};
-const THR_APP = {requiem:{n:5, ico:'⚰️'}, dirge:{n:3, ico:'🎻'}, carnage:{n:3, ico:'🥩'}, muster:{n:6, ico:'🏴'}, beset:{n:6, ico:'🆘'}, throng:{n:10, ico:'🐜🐜'},
+const THR_APP = {requiem:{n:5, ico:'⚰️'}, dirge:{n:3, ico:'🎻'}, carnage:{n:3, ico:'🍖'}, muster:{n:6, ico:'🏴'}, beset:{n:6, ico:'🆘'}, throng:{n:10, ico:'🐜🐜'},
   tally:{n:3, ico:'🪦🪦'}, almanac:{n:4, ico:'📖'}, riled:{n:3, ico:'😤'} /* ENG22 */}; // icons no other skill uses
 function thrNApp(k, e){ const v = e && e[k]; return (v === true || v == null || !(Number(v) > 0)) ? THR_APP[k].n : Math.round(Number(v)); }
 function thrGrantApp(k, e){ const g = e && e[k + 'Grant']; return g && typeof g === 'object' && Object.keys(g).length ? g : {attack: 2, health: 2}; }
@@ -10925,6 +10925,19 @@ function pips3Anim(uid, k, kind){
   const el = now - r.t0; if(el >= dur){ if(kind === 'back'){ PIPS3.rec.delete(key); return null; } return {gone: true}; }
   return {cls: 'p3-' + kind, style: `--p3-d:${Math.round(dur)}ms;--p3-dl:${Math.round(-el)}ms`};
 }
+// COUNTPIP1 (2026-12-16, owner 22:52: "Carnage ... says <Meat>-N at the start ... drops to 0 ... glows like how tide glows. Other cards that activate under certain conditions follow the same
+// philosophy"): a count / distance skill's pip shows -N (the engine's pipProgress: how far from on) on its corner, and is lit (the shared .p2-on glow) at 0; the other condition skills
+// are dim while off and lit while on. One class, no timer: the chip is redrawn with the card (cardSigPiece carries the count).
+const CP1_COUNT = new Set(['requiem', 'dirge', 'carnage', 'muster', 'beset', 'throng', 'tally', 'almanac', 'riled', 'timbered', 'bedrock', 'forged', 'lastStand', 'plenty', 'scarcity', 'foePlenty', 'foeScarcity']);
+function cp1Prog(players, pid, c, k){ try{ const eng = matchState && matchState.engine; return eng && eng.pipProgress && players ? (eng.pipProgress(players, pid, c).find(x=> x.key === k) || null) : null; }catch(err){ return null; } }
+function cp1Out(k, r){ const sd = (typeof skillDefOf === 'function' && skillDefOf(k)) || {}, skill = sd.label || k;
+  return {on: r.on, n: r.on || !r.left ? undefined : '\u2212' + r.left, tip: r.on ? TX('ui.countpip1-on', {skill}) : TX('ui.countpip1-tip', {skill, n: r.left, what: TX('ui.countpip1-w-' + k)})}; }
+// a hand card (UUID-less): the fight's counts for its side (player 1), Carnage / Riled at their full N
+function cp1HandPip(k, d, html){ try{ if(!CP1_COUNT.has(k) || !d || !matchState || matchState.over) return html; const r = cp1Prog(matchState.players, 1, {defId: d.id, uid: -1}, k); if(!r) return html; const o = cp1Out(k, r);
+  return `<span class="p2-pip ${o.on ? 'p2-on' : 'p2-off'}" data-p2="${k}"${o.n ? ` data-p2n="${o.n}"` : ''} title="${escapeAttr(o.tip)}" aria-label="${escapeAttr(o.tip)}">${html.replace(/ (title|aria-label)="[^"]*"/g, '')}</span>`; }catch(err){ return html; } }
+// the -N of every count pip on a side's row, for its redraw signature (only the units that carry one are asked)
+function cp1Sig(m, rows, pid){ try{ const eng = m.engine; if(!eng || !eng.pipProgress) return ''; let o = '';
+  [].concat(rows.left, rows.center, rows.right).forEach(c=>{ if(c && c.hp > 0 && c.defId) o += eng.pipProgress(m.players, pid, c).map(r=> r.left).join(',') + ';'; }); return o.replace(/[;,]/g, '') ? o : ''; }catch(e){ return ''; } }
 function pips2State(k, c, e, lv){
   const eng = (typeof matchState !== 'undefined' && matchState && matchState.engine) || null, ratio = c && c.maxHp > 0 ? c.hp / c.maxHp : 1;
   if(PIPS2_ARRIVAL.has(k)) return {gone: true};
@@ -10938,7 +10951,8 @@ function pips2State(k, c, e, lv){
   if(k === 'rage') return {on: !!(eng && eng.isRaging && eng.isRaging(c))};
   if(k === 'chilli') return {on: !!(c.readyDone && !(c.wait > 0))};
   if(k === 'shell') return {on: c.shellUntil != null && (c.shellArmor || 0) > 0};
-  if(k === 'carnage'){ const n = c.carnageSeen || 0; return n > 0 ? {n} : {}; } // lit by ENG25 once it holds; the kills seen so far ride on the corner until then
+  if(CP1_COUNT.has(k)){ const r = cp1Prog(matchState && matchState.players, (lv && lv.pid) || 1, c, k); if(r) return cp1Out(k, r); } // COUNTPIP1 (2026-12-16): Carnage and the other count skills: -N on the corner, lit at 0
+  if(ENG25_STATE_CHIPS.has(k) || k === 'diurnal' || k === 'nocturnal') return {on: zeitLitNow(k, {live: lv})}; // COUNTPIP1: the other condition skills: dim while off, lit while on (the engine's own on-list)
   if(k === 'bloomCopy'){ const bc = eng && eng.effectsOf ? eng.effectsOf(c).bloomCopy : null; return bc && eng.bloomCopyConds(bc).includes('death') ? {on: !!c.bloomDeath} : null; } // CARDNEW3 (2026-12-11): Another dies: lit once it has seen a death since its last bloom
   if(k === 'swarm'){ let n = 0; try{ n = eng && eng.swarmBonusOf ? eng.swarmBonusOf(matchState.players, c) : 0; }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {}; }
   if(k === 'momentum' || k === 'frostbite'){ const n = (k === 'momentum' ? c.momentumKills : c.frostbiteChills) || 0; return n > 0 ? {n} : {}; } // PIPS4 (2026-12-11): kills / chills so far (engine counts)
@@ -10961,7 +10975,7 @@ function pips2Post(out, kOf, bopts){
     if(st && st.gone && !an) return;
     if(!st && !an) return; const s2 = st || {};
     if(s2.on === undefined && s2.n == null && !an) return;
-    const cls = ('p2-pip ' + (s2.on ? 'p2-on' : s2.on === false ? 'p2-off' : '') + (an ? ' ' + an.cls : '')).trim(), nh = `<span class="${cls}" data-p2="${k}"${s2.n != null ? ` data-p2n="${s2.n}"` : ''}${an ? ` style="${an.style}"` : ''}>${h}</span>`;
+    const cls = ('p2-pip ' + (s2.on ? 'p2-on' : s2.on === false ? 'p2-off' : '') + (an ? ' ' + an.cls : '')).trim(), nh = `<span class="${cls}" data-p2="${k}"${s2.n != null ? ` data-p2n="${s2.n}"` : ''}${s2.tip ? ` title="${escapeAttr(s2.tip)}" aria-label="${escapeAttr(s2.tip)}"` : ''}${an ? ` style="${an.style}"` : ''}>${s2.tip ? h.replace(/ (title|aria-label)="[^"]*"/g, '') : h}</span>`;
     out[i] = nh; kOf.set(nh, k); });
   del.sort((a, b)=> b - a).forEach(i=> out.splice(i, 1));
 }
@@ -11221,7 +11235,8 @@ function abilityBadges(d, bopts){
     if(k === 'magic') return; // 2026-10-21 (package BX, owner: "For magic units, dont have to have the magic context label since it's obvious from their attack label")
     const ui7NoNum = !!(bopts && bopts.live) && k === 'regen'; // 2026-10-31 (package UI7, owner Y1): Regeneration on a board card is the icon alone (the value is in the tooltip)
     const num = !ui7NoNum && (typeof v === 'number' || /^\d+$/.test(String(v))) ? n1(v) : '', ui7Tip = escapeAttr(ui7NoNum ? TX('ui.ui7-regen-tip', {n: v}) : eng28PipTip(k, v, e, num)); // DAUNT2 (2026-11-24, owner 23:25: Corrode's tooltip): every chip says what it does, as the ENG28 pips
-    out.push(`<span class="ab-sk${zeitLitNow(k, bopts) ? ' zeit-live' : ''}" data-sk="${k}"${ui7Tip ? ` title="${ui7Tip}" aria-label="${ui7Tip}"` : ''}>${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`); });
+    const chipH = `<span class="ab-sk${zeitLitNow(k, bopts) ? ' zeit-live' : ''}" data-sk="${k}"${ui7Tip ? ` title="${ui7Tip}" aria-label="${ui7Tip}"` : ''}>${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`;
+    out.push(bopts && bopts.hand && !bopts.live ? cp1HandPip(k, d, chipH) : chipH); }); // COUNTPIP1 (2026-12-16): a hand card's count pip too
   eng28GenericPips(e, out, bopts, n1); // ENG28 (2026-11-07, owner 23:35 #9): every other skill gets its pip by default
   pips2Post(out, kOf, bopts); // PIPS2 (2026-12-11): spent one-shots leave, counts show, conditions light / fade on a board card
   skillOrderSortChips(out, kOf); // 2026-11-28 (UIORDER1): zeitgebers, then On Play, permanent, per-turn; the triggers follow below
@@ -44611,14 +44626,14 @@ function renderBoard(opts){
   }
   const faceSig = slotView ? [...legalForViewer].map(sl=> [...p1Rows.left, ...p1Rows.center, ...p1Rows.right, ...p2Rows.left, ...p2Rows.center, ...p2Rows.right].filter(x=> x.slot === sl && x.hp > 0).map(x=> x.uid).join('.')).join(',') : ''; // 2026-12-07 (UXC): the landing preview names what is across
   const landSig = pid=> pid === viewerPid && landFaces.size ? JSON.stringify([...landFaces]) : ''; // ENGPREV1: the armed card's preview redraws the viewer's row
-  const sig2 = rowSignature(p2Rows, dancingSide===2) + (m._fog ? m._fog.key : '') + faceSig + landSig(2); // + who is fogged (2026-10-21, package FOG)
+  const sig2 = rowSignature(p2Rows, dancingSide===2) + cp1Sig(m, p2Rows, 2) + (m._fog ? m._fog.key : '') + faceSig + landSig(2); // + who is fogged (2026-10-21, package FOG)
   // 2026-10-30 (package COOP3, owner W4: "I couldn't play cards in the other slots"): the signature held only the front rows, so in a group
   // dungeon a play into the middle row (the CPU ally's, or yours there) and that row's "+" targets never redrew it: the ally's card stayed
   // invisible and a "+" stayed on a slot already taken (the claim was then refused). Your side's signature now carries your middle row's
   // cards, its targets for you and your claims waiting.
   const coopResSig = m.coop ? (()=>{ try{ const pl = m.players[1], show = !m.over && !m.resolving && !m.awaitingPass && !gdMyDone(m);
     return 'R' + (pl.reserve || []).map((rw, i)=> Object.keys(rw).map(k=> rw[k] ? k + '=' + cardSigPiece(rw[k]) : '').join(',') + '/' + (show ? CoopM.rowLegalSlots(m.coop.T, i + 1, m.coop.seat).join(',') : '')).join(';') + 'P' + Object.keys((GD.s && GD.s.pending) || {}).join(','); }catch(e){ return ''; } })() : '';
-  const sig1 = rowSignature(p1Rows, dancingSide===1) + coopResSig + faceSig + landSig(1);
+  const sig1 = rowSignature(p1Rows, dancingSide===1) + cp1Sig(m, p1Rows, 1) + coopResSig + faceSig + landSig(1);
   const touchedUidsThisRender = new Set([
     ...attackingUids, ...enteringUids, ...shovedUids,
     ...(opts.collapseLandingUids||[]), ...(opts.attackSpawnLandingUids||[]),
