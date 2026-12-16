@@ -9018,17 +9018,19 @@ function cardPower(d){
   const fx = Object.keys(d.effects||{}).length;
   return ((d.attack||0) + (d.health||0)*0.45 + fx*1.5) / (1 + 0.3*(d.wait||0)) - 0.6*(d.cost||0);
 }
-function validateDeck(defs, deck, leaders){
+function validateDeck(defs, deck, leaders, live){
   const errs = [];
   let total = 0;
   Object.keys(deck||{}).forEach(id=>{
-    const n = deck[id]|0; total += n;
-    const d = defs[id];
+    const n = Number(deck[id]);
+    if(!(n >= 0 && n % 1 === 0)){ errs.push(`${id} has a bad count`); return; }
+    total += n;
+    const d = Object.prototype.hasOwnProperty.call(defs, id) ? defs[id] : null;
     if(!d){ errs.push(`unknown card ${id}`); return; }
-    if(d.token || d.test) errs.push(`${id} can't be in a deck`);
+    if(d.token || d.test || (live && d.hero)) errs.push(`${id} can't be in a deck`);
     if(n > capOf(d)) errs.push(`${id} ×${n} is over its ${d.rarity||'common'} limit of ${capOf(d)}`);
   });
-  if(total !== DECK_SIZE) errs.push(`deck has ${total} cards, needs ${DECK_SIZE}`);
+  if(total !== DECK_SIZE && !(live && total === DECK_SIZE - 1)) errs.push(`deck has ${total} cards, needs ${DECK_SIZE}`);
   rankOverErrors(defs, deck, leaders).forEach(e=> errs.push(e));
   return errs;
 }
@@ -27611,7 +27613,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ba3cbc83b5", "es": "assets/lang/es.js?v=44b5335718", "fr": "assets/lang/fr.js?v=623c32d268", "id": "assets/lang/id.js?v=9a28384437", "it": "assets/lang/it.js?v=8928455fd7", "ja": "assets/lang/ja.js?v=b2f2b88f9b", "ko": "assets/lang/ko.js?v=fd2c453311", "pt": "assets/lang/pt.js?v=a74352cfad", "ta": "assets/lang/ta.js?v=4609e72614", "tl": "assets/lang/tl.js?v=8158b0a4c5", "zh-Hans": "assets/lang/zh-Hans.js?v=cfb01ddebe", "zh-Hant": "assets/lang/zh-Hant.js?v=0be8218b38"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=6f11d8423a", "es": "assets/lang/es.js?v=a27f9c3975", "fr": "assets/lang/fr.js?v=fcc26c76a5", "id": "assets/lang/id.js?v=5a984d93c5", "it": "assets/lang/it.js?v=388b8535c8", "ja": "assets/lang/ja.js?v=9bc42a19e1", "ko": "assets/lang/ko.js?v=1ad1441187", "pt": "assets/lang/pt.js?v=e480b2bec4", "ta": "assets/lang/ta.js?v=8adb8d8949", "tl": "assets/lang/tl.js?v=722c5af0d0", "zh-Hans": "assets/lang/zh-Hans.js?v=53372d061c", "zh-Hant": "assets/lang/zh-Hant.js?v=9ae81ba918"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32165,7 +32167,8 @@ const TEXT =  {
   "ui.wm1-region1": "The Bramblewood",
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
-  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood"
+  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the deck rules."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
