@@ -1,0 +1,310 @@
+{
+"decks": [
+"21"
+],
+"parts": [
+"left",
+"right",
+"tail",
+"core"
+],
+"share": "s1",
+"variants": [
+{
+"id": "base"
+},
+{
+"id": "sh-left-100",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 100
+}
+}
+},
+{
+"id": "sh-left-200",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 200
+}
+}
+},
+{
+"id": "sh-left-300",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 300
+}
+}
+},
+{
+"id": "sh-left-450",
+"parts": [
+"left"
+],
+"edit": {
+"partShield": {
+"left": 450
+}
+}
+},
+{
+"id": "sh-right-75",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 75
+}
+}
+},
+{
+"id": "sh-right-100",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 100
+}
+}
+},
+{
+"id": "sh-right-150",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 150
+}
+}
+},
+{
+"id": "sh-right-250",
+"parts": [
+"right"
+],
+"edit": {
+"partShield": {
+"right": 250
+}
+}
+},
+{
+"id": "sh-tail-100",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 100
+}
+}
+},
+{
+"id": "sh-tail-200",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 200
+}
+}
+},
+{
+"id": "sh-tail-300",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 300
+}
+}
+},
+{
+"id": "sh-tail-450",
+"parts": [
+"tail"
+],
+"edit": {
+"partShield": {
+"tail": 450
+}
+}
+},
+{
+"id": "sh-core-200",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 200
+}
+}
+},
+{
+"id": "sh-core-400",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 400
+}
+}
+},
+{
+"id": "sh-core-600",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 600
+}
+}
+},
+{
+"id": "sh-core-999",
+"parts": [
+"core"
+],
+"edit": {
+"partShield": {
+"core": 999
+}
+}
+},
+{
+"id": "boss:the-drowned-colossus",
+"boss": "the-drowned-colossus",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-frost-yeti-king",
+"boss": "the-frost-yeti-king",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-deep-troll-king",
+"boss": "the-deep-troll-king",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-savanna-warlord",
+"boss": "the-savanna-warlord",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-glacial-ape-king",
+"boss": "the-glacial-ape-king",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-orca-vanguard-king",
+"boss": "the-orca-vanguard-king",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:wound-reavers-domain",
+"boss": "wound-reavers-domain",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-phoenix-ember-king",
+"boss": "the-phoenix-ember-king",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-avalanche-colossus",
+"boss": "the-avalanche-colossus",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-rootworm-hive-mind",
+"boss": "the-rootworm-hive-mind",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-hollow-oath",
+"boss": "the-hollow-oath",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-warhorse-sovereign",
+"boss": "the-warhorse-sovereign",
+"decks": [
+"21",
+"30",
+"40"
+]
+},
+{
+"id": "boss:the-cave-warlord",
+"boss": "the-cave-warlord",
+"decks": [
+"21",
+"30",
+"40"
+]
+}
+]
+}
