@@ -301,7 +301,21 @@
   "2026-12-16 (BALROAD8) add fire-salamander on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials",
   "2026-12-16 (BALROAD8) add cave-pseudoscorpion on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials",
   "2026-12-16 (BALROAD8) add glowworm-cluster on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials",
-  "2026-12-16 (BALROAD8) add cave-cricket on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials"
+  "2026-12-16 (BALROAD8) add cave-cricket on mu/mz: BALROAD8: side 8 (The Mycelium Deep) opens after Map 10 and played easier than its band with its Map 8 cards; themed cards a Map 10 player has met (Fire Salamander: the Morel Hollow's own, nocturnal in the dark; Pseudoscorpion, Glowworm Cluster, Cave Cricket: Caves & Alcoves, Map 9), first map unchanged; road balroad8 GitHub trials",
+  "2026-12-16 (BALROAD10) add oystercatcher on mb/mg: BALROAD10: Smugglers' Grotto (side 3) played too hard for its band with its own cards (3-A-1 / 3-A-2 near the low edge, 3-A-5 out); the Oystercatcher, a Pebble Beach pack card (the parent's own, first map 3 unchanged), eases them; road GitHub trials A 7300 / B 9100",
+  "2026-12-17 (SKALIGN2) drop owl-sentinel off mt: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add owl-sentinel on mfs: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop golden-eagle-diver off mv: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add eagle-diver on mv: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop quarry-mole off mcq: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add owl-nightwatch on mt: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop marsh-mallow-hare off m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add musk-ox-matriarch on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop newt-doctor off m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add frost-thistle-lynx on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop cave-warlord off m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add saiga on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add thunder-lizard on mx: PREMIER2-2 b, Earthquake premieres on the Volcano Lair"
  ],
  "maps": {
   "m1": {
@@ -444,7 +458,8 @@
      "octopus-tactician",
      "limpet-clinger",
      "open-ocean-hermit-crab",
-     "driftwood-crab"
+     "driftwood-crab",
+     "oystercatcher"
     ]
    },
    "special": [
@@ -895,7 +910,6 @@
    "cards": [
     "bear-cub",
     "cone-cutter-squirrel",
-    "owl-sentinel",
     "snowshoe-hare",
     "woodland-caribou",
     "mallard-halberdier",
@@ -908,7 +922,8 @@
     "timber-wolf-pack",
     "wolfsbane-harrier",
     "icefletch-fox",
-    "snow-bunting-archer"
+    "snow-bunting-archer",
+    "owl-nightwatch"
    ],
    "submaps": {},
    "special": [
@@ -1118,7 +1133,6 @@
     "snow-leopard",
     "gale-swift",
     "eagle-owl-quartermaster",
-    "golden-eagle-diver",
     "anvil-thrush",
     "pika-hoarder",
     "quill-flinger-porcupine",
@@ -1128,7 +1142,8 @@
     "skunk-gasser",
     "raccoon-bandit",
     "raccoon-warlord",
-    "field-mouse"
+    "field-mouse",
+    "eagle-diver"
    ],
    "submaps": {},
    "special": [
@@ -1150,13 +1165,13 @@
     "pika-hoarder",
     "eyrie-warden",
     "alpine-marmot",
-    "marsh-mallow-hare",
-    "newt-doctor",
+    "musk-ox-matriarch",
+    "frost-thistle-lynx",
     "stonedrop-vulture",
     "snowcock",
     "himalayan-jumping-spider",
     "scree-goat",
-    "cave-warlord",
+    "saiga",
     "permafrost-mammoth",
     "alpine-avalanche"
    ],
@@ -1319,7 +1334,8 @@
      "cinder-hornet",
      "obsidian-scorpion",
      "ur-elk",
-     "barrow-leech-bat"
+     "barrow-leech-bat",
+     "thunder-lizard"
     ]
    },
    "special": [
@@ -1384,7 +1400,8 @@
      "electric-ray",
      "horseshoe-crab",
      "pincushion-urchin",
-     "orca-vanguard"
+     "orca-vanguard",
+     "fruit-bat-familiar"
     ],
     "mlb": [
      "baby-bat",
@@ -1663,7 +1680,8 @@
     "greenland-shark",
     "lemming-swarm",
     "puffin-diver",
-    "grey-seal-bull"
+    "grey-seal-bull",
+    "owl-sentinel"
    ],
    "submaps": {},
    "special": []
@@ -1717,8 +1735,7 @@
     "magpie-collector",
     "ore-smelter-mole",
     "badger-sapper",
-    "pika-hoarder",
-    "quarry-mole"
+    "pika-hoarder"
    ],
    "submaps": {},
    "special": []

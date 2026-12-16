@@ -53,7 +53,7 @@ By kind of change:
 - Seed every random choice; a test must give the same result on every run.
 
 ## Golden files
-- `tests/golden/card-matrix.json`: `node tests/card-matrix.js` must show 0 failures; changed results are explained in the CHANGELOG and accepted with `--update` once per release batch, after review.
+- `tests/golden/card-matrix.json.gz` (gzipped 2026-12-16): `node tests/card-matrix.js` must show 0 failures; changed results are explained in the CHANGELOG and accepted with `--update` once per release batch, after review.
 
 ## Reporting
 "N passed, M failed, K cached" from the runner's last line, plus each failure's name and one-line cause. Name what you did not run.

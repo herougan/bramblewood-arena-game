@@ -1,0 +1,59 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>PUZZLE1 mock: Next round (read a frozen board, tap what happens)</title><link rel=stylesheet href=puzzle.css>
+<style>
+.bgart{filter:saturate(.8) brightness(.42)}
+.statrow{display:flex;justify-content:center;gap:var(--sp-2);flex-wrap:wrap}
+/* the frozen board: the fight floor with a still frame on it */
+.board{position:relative;align-self:center;width:100%;max-width:380px;padding:12px 8px;border-radius:var(--r-l);background:#4f6b3a center/cover no-repeat;image-rendering:pixelated;box-shadow:inset 0 0 0 2px rgba(233,180,76,.35),var(--elev-3)}
+.board::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(14,22,10,.35)}
+.lane{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.lane+.lane{margin-top:22px}
+.side{position:relative;font:800 12px var(--font-display);color:#f6e7c6;margin:0 0 4px 2px}
+.slot{height:92px;border-radius:8px;border:2px dashed rgba(243,232,207,.28)}
+.u{position:relative;height:92px;padding:3px;border-radius:8px;border:3px solid #b9b9a8;background:linear-gradient(180deg,#f8eed4,#e6d6aa);box-shadow:var(--elev-2);cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column}
+.u.foe{border-color:#c9785e}
+.u .art{flex:1;border-radius:5px;background:#cfe0b8 center/cover no-repeat;image-rendering:pixelated}
+.u .st{display:flex;justify-content:space-between;font:800 12px/1 var(--font-display);margin-top:3px;font-variant-numeric:tabular-nums}
+.u .wet{position:absolute;left:-7px;top:-8px;width:24px;height:24px;border-radius:50%;background:#2f86c4;border:2px solid #cfe6ff;display:grid;place-items:center;font-size:12px}
+.u.hit{border-color:#ffe36b;box-shadow:0 0 0 3px #ffe36b,var(--elev-2)}
+.u.hit .bolt{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:30px;filter:drop-shadow(0 0 6px #fff3a0)}
+.u.pick{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),var(--elev-2)}
+.u.pick .ok{position:absolute;right:-7px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#3b2410;display:grid;place-items:center;font:800 13px var(--font-display);border:2px solid #fff3d6}
+.q{padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3)}
+.q h2{font:800 var(--fs-xl)/1.25 var(--font-display);color:#fff3d6}
+.q .row{justify-content:space-between}
+.legend{display:flex;gap:var(--sp-3);font-size:var(--fs-s);color:rgba(246,231,198,.86)}
+</style>
+<div class=stage>
+  <div class="bgart px" style="background-image:url(../../../art/battlefields/mp.png)"></div>
+  <div class=dock><button class="rbtn back" aria-label="Leave the puzzle">✕</button><span class=sp></span><span class=pill>🪷 Lilypad Reach</span></div>
+  <div class=wrap><div class=col>
+    <div class=ptitle><h1 class=sign><i>🔮</i> Next round</h1></div>
+    <div class=statrow><span class=chip><img src="../../../art/fields/thunderstorm.png" alt="">Thunderstorm</span><span class=chip>Round 3, frozen</span></div>
+    <div class=grow></div>
+    <div class=board style="background-image:url(../../../art/battlefields/mp.png)">
+      <div class=side>Foe</div>
+      <div class=lane>
+        <div class=slot></div>
+        <button class="u foe pick" aria-label="Lotus Frog, Wet, picked"><span class=wet aria-hidden=true>💧</span><span class=ok aria-hidden=true>✓</span><div class=art style="background-image:url(../../../assets/cards/lotus-frog.webp)"></div><div class=st><span>3</span><span>9</span></div></button>
+        <button class="u foe hit" aria-label="Raft Spider, Wet, struck by lightning"><span class=wet aria-hidden=true>💧</span><span class=bolt aria-hidden=true>⚡</span><div class=art style="background-image:url(../../../assets/cards/raft-spider.png)"></div><div class=st><span>3</span><span>10</span></div></button>
+        <button class="u foe" aria-label="Muskrat Reedgatherer"><div class=art style="background-image:url(../../../assets/cards/muskrat-reedgatherer.png)"></div><div class=st><span>2</span><span>6</span></div></button>
+        <div class=slot></div>
+      </div>
+      <div class=lane>
+        <button class=u aria-label="Beaver Builder"><div class=art style="background-image:url(../../../assets/cards/beaver-builder.png)"></div><div class=st><span>1</span><span>4</span></div></button>
+        <button class=u aria-label="Water Vole, Wet"><span class=wet aria-hidden=true>💧</span><div class=art style="background-image:url(../../../assets/cards/water-vole.png)"></div><div class=st><span>2</span><span>4</span></div></button>
+        <button class=u aria-label="Grass Snake, Wet"><span class=wet aria-hidden=true>💧</span><div class=art style="background-image:url(../../../assets/cards/grass-snake.png)"></div><div class=st><span>3</span><span>10</span></div></button>
+        <button class=u aria-label="Duck Paddler"><div class=art style="background-image:url(../../../assets/cards/duck-paddler.png)"></div><div class=st><span>1</span><span>6</span></div></button>
+        <div class=slot></div>
+      </div>
+      <div class=side style="margin:6px 0 0 2px">You</div>
+    </div>
+    <div class=legend style="justify-content:center"><span>💧 Wet</span><span>⚡ struck</span><span>✓ your pick</span></div>
+    <div class=grow></div>
+    <div class=glass><div class=q>
+      <h2>Lightning strikes the Raft Spider. Tap every unit that takes damage.</h2>
+      <div class=row><div class=reward style="background:transparent;border:0;padding:0"><div class="fdown r-common"></div><div><b>Get it right</b><span>A Common card</span></div></div><button class="btn primary">Check</button></div>
+    </div></div>
+  </div></div>
+</div>

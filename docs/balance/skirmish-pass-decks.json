@@ -1026,881 +1026,764 @@
    "from": "docs/balance/balroad3/ref-decks-c.json"
   },
   "22": {
-   "pool": 114,
-   "score": 47.9,
+   "pool": 389,
+   "score": 79.8,
    "cards": [
     {
-     "id": "bee-drone",
-     "name": "Bee Drone",
-     "n": 4
-    },
-    {
-     "id": "millipede-hauler",
-     "name": "Millipede Hauler",
-     "n": 1
-    },
-    {
-     "id": "raven-scout",
-     "name": "Raven Scout",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
     },
     {
-     "id": "monarch-wingblade",
-     "name": "Monarch Wingblade",
-     "n": 1
-    },
-    {
-     "id": "crimson-wing-duelist-cadet",
-     "name": "Crimson Wing Duelist Cadet",
-     "n": 1
-    },
-    {
-     "id": "savanna-cheetah",
-     "name": "Savanna Cheetah",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 2
     },
     {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
      "n": 1
     },
     {
-     "id": "river-carp",
-     "name": "River Carp",
-     "n": 1
-    },
-    {
-     "id": "blue-ringed-octopus",
-     "name": "Blue-ringed Octopus",
-     "n": 1
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 2
-    },
-    {
-     "id": "mudpuppy",
-     "name": "Mudpuppy",
-     "n": 3
-    }
-   ],
-   "level": 4.26,
-   "generated": "2026-12-05"
-  },
-  "23": {
-   "pool": 118,
-   "score": 93.8,
-   "cards": [
-    {
-     "id": "bee-drone",
-     "name": "Bee Drone",
-     "n": 4
-    },
-    {
-     "id": "millipede-hauler",
-     "name": "Millipede Hauler",
-     "n": 1
-    },
-    {
-     "id": "raven-scout",
-     "name": "Raven Scout",
-     "n": 3
-    },
-    {
-     "id": "monarch-wingblade",
-     "name": "Monarch Wingblade",
-     "n": 1
-    },
-    {
-     "id": "savanna-cheetah",
-     "name": "Savanna Cheetah",
-     "n": 2
-    },
-    {
-     "id": "rock-pool-starfish",
-     "name": "Rock Pool Starfish",
-     "n": 1
-    },
-    {
-     "id": "river-carp",
-     "name": "River Carp",
-     "n": 1
-    },
-    {
-     "id": "blue-ringed-octopus",
-     "name": "Blue-ringed Octopus",
-     "n": 1
-    },
-    {
-     "id": "mudpuppy",
-     "name": "Mudpuppy",
-     "n": 3
-    },
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 2
-    },
-    {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
-     "n": 1
-    }
-   ],
-   "level": 4.44,
-   "generated": "2026-12-05"
-  },
-  "24": {
-   "pool": 117,
-   "score": 90.6,
-   "cards": [
-    {
-     "id": "burrow-rabbit",
-     "name": "Burrow Rabbit",
-     "n": 4
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 3
     },
     {
      "id": "otter-centurion",
      "name": "Otter Centurion",
-     "n": 4
-    },
-    {
-     "id": "fawn-scout",
-     "name": "Fawn Scout",
-     "n": 4
-    },
-    {
-     "id": "savanna-cheetah",
-     "name": "Savanna Cheetah",
      "n": 2
     },
     {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "sunfeather-gatewarden",
+     "name": "Sunfeather Gatewarden",
+     "n": 1
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 1
+    }
+   ],
+   "level": 4.26,
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
+  },
+  "23": {
+   "pool": 405,
+   "score": 82.1,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "pike-lancer",
+     "name": "Pike Lancer",
+     "n": 1
+    },
+    {
+     "id": "truce-swan",
+     "name": "Truce Swan",
+     "n": 1
+    }
+   ],
+   "level": 4.44,
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
+  },
+  "24": {
+   "pool": 420,
+   "score": 100,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "sunfeather-gatewarden",
+     "name": "Sunfeather Gatewarden",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "riverbed-diver",
+     "name": "Riverbed Diver",
+     "n": 2
     }
    ],
    "level": 4.62,
-   "generated": "2026-10-28"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "25": {
-   "pool": 395,
-   "score": 63.4,
+   "pool": 431,
+   "score": 97.6,
    "cards": [
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat Cloud",
-     "n": 4
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 1
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
     },
     {
-     "id": "hoopoe-herald",
-     "name": "Hoopoe Herald",
-     "n": 1
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 4
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
      "n": 2
     },
     {
-     "id": "otter-flag-bearer",
-     "name": "Otter Flag Bearer",
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 2
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 1
     }
    ],
    "level": 4.8,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "26": {
-   "pool": 400,
-   "score": 52.1,
+   "pool": 444,
+   "score": 100,
    "cards": [
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 1
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
      "n": 4
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 2
-    },
-    {
-     "id": "otter-flag-bearer",
-     "name": "Otter Flag Bearer",
-     "n": 1
-    },
-    {
-     "id": "stag-beetle",
-     "name": "Stag Beetle",
-     "n": 3
-    },
-    {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
     }
    ],
    "level": 4.98,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "27": {
-   "pool": 405,
-   "score": 52.8,
+   "pool": 456,
+   "score": 79.8,
    "cards": [
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 2
     },
     {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 3
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 4
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
-    },
-    {
-     "id": "soldier-ant",
-     "name": "Soldier Ant",
-     "n": 1
-    },
-    {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
-     "n": 1
-    },
-    {
-     "id": "swordfish-spearman",
-     "name": "Swordfish Spearman",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
      "n": 2
     },
     {
-     "id": "otter-flag-bearer",
-     "name": "Otter Flag Bearer",
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
      "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 1
+    },
+    {
+     "id": "otter-scout",
+     "name": "Otter Scout",
+     "n": 1
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 2
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 2
     }
    ],
    "level": 5.16,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "28": {
-   "pool": 417,
-   "score": 26,
+   "pool": 469,
+   "score": 100,
    "cards": [
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 4
-    },
-    {
-     "id": "sunbittern-strider",
-     "name": "Sunbittern Strider",
-     "n": 1
-    },
-    {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 2
     },
     {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
      "n": 1
     },
     {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
      "n": 1
     },
     {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
+     "id": "riverbed-diver",
+     "name": "Riverbed Diver",
      "n": 3
     }
    ],
    "level": 5.34,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "29": {
-   "pool": 426,
+   "pool": 479,
    "score": 71.4,
    "cards": [
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 4
-    },
-    {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 2
     },
     {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
      "n": 1
     },
     {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 3
     },
     {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
      "n": 1
     },
     {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 1
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
+    },
+    {
+     "id": "helmeted-otter",
+     "name": "Helmeted Otter",
+     "n": 2
     }
    ],
    "level": 5.52,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "30": {
-   "pool": 437,
-   "score": 71.7,
+   "pool": 489,
+   "score": 98.8,
    "cards": [
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 4
-    },
-    {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 2
     },
     {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
      "n": 1
     },
     {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
-     "n": 1
-    },
-    {
-     "id": "stonedrop-vulture",
-     "name": "Stonedrop Vulture",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 2
     }
    ],
    "level": 5.7,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "31": {
-   "pool": 443,
-   "score": 77.4,
+   "pool": 499,
+   "score": 82.1,
    "cards": [
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 2
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 3
     },
     {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
      "n": 4
     },
     {
-     "id": "bee-sentry",
-     "name": "Bee Sentry",
-     "n": 1
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
     },
     {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "ibex-rockcaller",
-     "name": "Ibex Rockcaller",
-     "n": 1
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 3
     },
     {
      "id": "ur-elk",
      "name": "Ür-Elk",
      "n": 1
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
-     "n": 1
-    },
-    {
-     "id": "stonedrop-vulture",
-     "name": "Stonedrop Vulture",
-     "n": 1
-    },
-    {
-     "id": "nautiloid",
-     "name": "Nautiloid",
-     "n": 3
     }
    ],
    "level": 5.88,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-a.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "32": {
-   "pool": 462,
-   "score": 61.7,
+   "pool": 509,
+   "score": 96.4,
    "cards": [
     {
-     "id": "nautiloid",
-     "name": "Nautiloid",
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 3
     },
     {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
     },
     {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
+     "id": "helmeted-otter",
+     "name": "Helmeted Otter",
+     "n": 3
     },
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 4
     },
     {
-     "id": "horned-lizard",
-     "name": "Horned Lizard",
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 3
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
      "n": 2
     },
     {
      "id": "ur-elk",
      "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "ironback-gorilla",
-     "name": "Ironback Gorilla",
-     "n": 3
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
-     "n": 2
-    },
-    {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
-     "n": 1
-    },
-    {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
-     "n": 1
-    },
-    {
-     "id": "otter-flag-bearer",
-     "name": "Otter Flag Bearer",
-     "n": 1
-    },
-    {
-     "id": "honeyjoe-brewer",
-     "name": "Honeyjoe Brewer",
-     "n": 1
-    },
-    {
-     "id": "frostmoon-howler",
-     "name": "Frostmoon Howler",
      "n": 1
     }
    ],
    "level": 6.06,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "33": {
-   "pool": 469,
-   "score": 38.5,
+   "pool": 523,
+   "score": 79.8,
    "cards": [
     {
-     "id": "nautiloid",
-     "name": "Nautiloid",
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
      "n": 3
     },
     {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
      "n": 1
     },
     {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
     },
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
     },
     {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "otter-scout",
+     "name": "Otter Scout",
      "n": 2
     },
     {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
-     "n": 1
-    },
-    {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
-     "n": 1
-    },
-    {
-     "id": "honeyjoe-brewer",
-     "name": "Honeyjoe Brewer",
-     "n": 1
-    },
-    {
-     "id": "siege-rhino",
-     "name": "Siege Rhino",
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
      "n": 2
     },
     {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "n": 1
-    },
-    {
-     "id": "walrus-icebreaker",
-     "name": "Walrus Icebreaker",
-     "n": 1
-    },
-    {
-     "id": "fungus-gnat-cloud",
-     "name": "Fungus Gnat Cloud",
-     "n": 2
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 1
     }
    ],
    "level": 6.24,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "34": {
-   "pool": 472,
-   "score": 60.4,
+   "pool": 535,
+   "score": 75,
    "cards": [
     {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
-     "n": 1
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
     },
     {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
-    },
-    {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
-     "n": 1
-    },
-    {
-     "id": "ur-elk",
-     "name": "Ür-Elk",
-     "n": 1
-    },
-    {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 2
     },
     {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "cave-flitter",
+     "name": "Cave Flitter",
      "n": 1
     },
     {
-     "id": "stoat-cutthroat",
-     "name": "Stoat Cutthroat",
-     "n": 1
-    },
-    {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
-     "n": 1
-    },
-    {
-     "id": "honeyjoe-brewer",
-     "name": "Honeyjoe Brewer",
-     "n": 1
-    },
-    {
-     "id": "siege-rhino",
-     "name": "Siege Rhino",
-     "n": 2
-    },
-    {
-     "id": "arctic-tern",
-     "name": "Arctic Tern",
-     "n": 1
-    },
-    {
-     "id": "ossuary-lammergeier",
-     "name": "Ossuary Lammergeier",
-     "n": 1
-    },
-    {
-     "id": "talon-archer",
-     "name": "Talon Archer",
-     "n": 2
-    },
-    {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
      "n": 1
     }
    ],
    "level": 6.42,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
-  "36": {
-   "pool": 474,
-   "score": 20.8,
+  "35": {
+   "pool": 550,
+   "score": 100,
    "cards": [
     {
-     "id": "cricket-drummer",
-     "name": "Cricket Drummer",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
      "n": 1
     },
     {
-     "id": "carrion-fly-swarm",
-     "name": "Carrion Fly Swarm",
-     "n": 1
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
     },
     {
-     "id": "upside-down-bat",
-     "name": "Upside-Down Bat",
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
      "n": 1
     },
     {
@@ -1909,69 +1792,137 @@
      "n": 1
     },
     {
-     "id": "teatime-toad",
-     "name": "Teatime Toad",
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "truce-swan",
+     "name": "Truce Swan",
+     "n": 1
+    }
+   ],
+   "level": 6.6,
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
+  },
+  "36": {
+   "pool": 564,
+   "score": 96.4,
+   "cards": [
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
      "n": 2
     },
     {
-     "id": "ember-jackal",
-     "name": "Ember Jackal",
+     "id": "otter-scout",
+     "name": "Otter Scout",
+     "n": 3
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
      "n": 1
     },
     {
-     "id": "bramblewood-macaque",
-     "name": "Bramblewood Macaque",
-     "n": 1
-    },
-    {
-     "id": "honeyjoe-brewer",
-     "name": "Honeyjoe Brewer",
-     "n": 1
-    },
-    {
-     "id": "siege-rhino",
-     "name": "Siege Rhino",
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
      "n": 2
     },
     {
-     "id": "ossuary-lammergeier",
-     "name": "Ossuary Lammergeier",
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
      "n": 1
     },
     {
-     "id": "talon-archer",
-     "name": "Talon Archer",
-     "n": 2
-    },
-    {
-     "id": "kraken-spawnling",
-     "name": "Giant Pacific Octopus",
-     "n": 1
-    },
-    {
-     "id": "trapdoor-spider",
-     "name": "Trapdoor Spider",
-     "n": 2
-    },
-    {
-     "id": "clap-net-trapper",
-     "name": "Clap-net Trapper",
-     "n": 1
-    },
-    {
-     "id": "swordfish-spearman",
-     "name": "Swordfish Spearman",
-     "n": 1
-    },
-    {
-     "id": "kittiwake-flock",
-     "name": "Kittiwake Flock",
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
      "n": 1
     }
    ],
    "level": 6.78,
-   "generated": "2026-12-03",
-   "from": "docs/balance/road50/ref-decks-buff1-2026-12-03-b.json"
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
+  },
+  "37": {
+   "pool": 575,
+   "score": 97.6,
+   "cards": [
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "pike-lancer",
+     "name": "Pike Lancer",
+     "n": 3
+    }
+   ],
+   "level": 6.96,
+   "generated": "2026-12-16",
+   "from": "docs/balance/road50/ref-decks-walk-2026-12-17-m22-37.json"
   },
   "41": {
    "pool": 488,

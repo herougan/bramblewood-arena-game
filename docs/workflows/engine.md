@@ -5,7 +5,7 @@ For battle rules, keywords, skills (trigger × action), statuses, AI, raid and t
 ## Files you need
 - `bramblewood-engine.js` (headless rules), `bramblewood-raid.js`, `bramblewood-trench.js`, `bramblewood-autobattle.js`, `bramblewood-ghosts.js`.
 - Skill costs: `canonical/skill-costs.json`. Skill texts are TX keys in `bramblewood-texts.js`.
-- Tests: `tests/lib/harness.js` (board scenarios, seeded), `tests/scenarios/*.json`, `tests/card-matrix.js`, and its golden file `tests/golden/card-matrix.json`.
+- Tests: `tests/lib/harness.js` (board scenarios, seeded), `tests/scenarios/*.json`, `tests/card-matrix.js`, and its golden file `tests/golden/card-matrix.json.gz`.
 - Supabase: `supabase/migrations/` (applied), `supabase/proposed/` (waiting for "apply it"), `supabase/oneoff/`.
 
 ## Rules

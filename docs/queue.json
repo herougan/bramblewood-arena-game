@@ -723,11 +723,11 @@
    "agent": "a99ce421aa871b2ec",
    "brief": "/home/claude/briefs/testfix1216e.md",
    "log": "/home/claude/wt-tf5/docs/design/testfix1216e-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:41:35",
-   "updated": "2026-12-16T22:41:35",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T23:29:17",
+   "last_log_line": "- tests (23:12-23:21): `node tests/run.js --smoke` 4 passed, 3 cached (passed before on identical inputs); `node tests/run.js --only` adminreq1 / agent2s2 / audit2 / emoji-atlas / lagscan1 / rogue6 / ",
+   "review": "SHIP"
   },
   {
    "id": "BALROAD10",
@@ -737,11 +737,11 @@
    "agent": "a0f790f1d14e6f0b3",
    "brief": "/home/claude/briefs/balroad10.md",
    "log": "/home/claude/wt-bal10/docs/design/balroad10-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:41:35",
-   "updated": "2026-12-16T22:41:35",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T00:40:21",
+   "last_log_line": "left on origin for the coordinator. DONE.",
+   "review": "SHIP"
   },
   {
    "id": "A11Y2",
@@ -765,11 +765,11 @@
    "agent": "a0ba49a6f4624f0f6",
    "brief": "/home/claude/briefs/puzzle1.md",
    "log": "/home/claude/wt-puzzle1/docs/design/puzzle1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:41:41",
-   "updated": "2026-12-16T22:41:41",
-   "last_log_line": "- 23:xx started; read brief, ui.md, ui-craft skill.",
-   "review": ""
+   "updated": "2026-12-16T23:20:29",
+   "last_log_line": "- Done: doc, mockups, decisions, CHANGELOG, backlog line. Waiting on the owner: PUZZLE1-1..4.",
+   "review": "SHIP"
   },
   {
    "id": "PAGEDES1",
@@ -779,10 +779,10 @@
    "agent": "a02cc7f45862150a0",
    "brief": "/home/claude/briefs/pagedes1.md",
    "log": "/home/claude/canvas-out/summary.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:50:33",
-   "updated": "2026-12-16T22:50:33",
-   "last_log_line": "",
+   "updated": "2026-12-16T23:26:32",
+   "last_log_line": "iPad: at 1180 x 820 the PC boards fill the height (checked all 55 in shots/ipad); content stays under about 1120 px wide. Portrait 820 x 1180 uses the phone board enlarged. No iPad boards added.",
    "review": ""
   },
   {
@@ -793,11 +793,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/countpip1.md",
    "log": "/home/claude/wt-countpip/docs/design/countpip1-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T22:53:23",
-   "updated": "2026-12-16T22:53:23",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T23:54:48",
+   "last_log_line": "- Still skipped: Swarm / Defiance (per-ally bonus), Full Moon (once per fight), crepuscular.",
+   "review": "FIX_FIRST"
   },
   {
    "id": "PAGEDES2",
@@ -807,10 +807,108 @@
    "agent": "aca4d6551b98730ac",
    "brief": "/home/claude/briefs/pagedes2.md",
    "log": "/home/claude/canvas-out2/summary.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T23:00:24",
-   "updated": "2026-12-16T23:00:24",
+   "updated": "2026-12-17T00:17:11",
    "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "BALROAD11",
+   "kind": "balance",
+   "branch": "balroad11",
+   "worktree": "/home/claude/wt-bal11",
+   "agent": "",
+   "brief": "/home/claude/briefs/balroad11.md",
+   "log": "/home/claude/wt-bal11/docs/design/balroad11-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T23:04:46",
+   "updated": "2026-12-16T23:04:46",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PREMIER2",
+   "kind": "design",
+   "branch": "premier2",
+   "worktree": "/home/claude/wt-prem2",
+   "agent": "abdbb64c5b49107d3",
+   "brief": "/home/claude/briefs/premier2.md",
+   "log": "/home/claude/wt-prem2/docs/design/premier2-log-2026-12-16.md",
+   "status": "done",
+   "started": "2026-12-16T23:09:36",
+   "updated": "2026-12-17T00:17:11",
+   "last_log_line": "- Tests run: tests/hubdec1-2026-10-29.js 2848/2848 passed; tests/hubdec2-2026-12-14.js 61/61 passed (it rebuilt .hub/ and docs/decisions.md; decisions.md reverted, it is generated at release).",
+   "review": "SHIP"
+  },
+  {
+   "id": "GUARDZ1",
+   "kind": "ui",
+   "branch": "guardz1",
+   "worktree": "/home/claude/wt-guardz1",
+   "agent": "a1bcfd990113b7a51",
+   "brief": "/home/claude/briefs/guardz1.md",
+   "log": "docs/CHANGELOG.md",
+   "status": "running",
+   "started": "2026-12-16T23:51:03",
+   "updated": "2026-12-16T23:51:03",
+   "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
+   "review": ""
+  },
+  {
+   "id": "PHIL1",
+   "kind": "balance",
+   "branch": "phil1",
+   "worktree": "/home/claude/wt-phil1",
+   "agent": "a235881330e61561f",
+   "brief": "/home/claude/briefs/phil1.md",
+   "log": "docs/CHANGELOG.md",
+   "status": "done",
+   "started": "2026-12-16T23:51:03",
+   "updated": "2026-12-17T00:17:11",
+   "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
+   "review": "SHIP"
+  },
+  {
+   "id": "PAGEDES3",
+   "kind": "docs",
+   "branch": "none",
+   "worktree": "/home/claude/canvas-out3",
+   "agent": "a739fdd6f83bfcdca",
+   "brief": "/home/claude/briefs/pagedes3.md",
+   "log": "/home/claude/canvas-out3/summary.md",
+   "status": "done",
+   "started": "2026-12-16T23:51:03",
+   "updated": "2026-12-17T01:11:07",
+   "last_log_line": "- tools/shot.py waited on the machine's UI lock for over half an hour (another package's a11y run held it), so today's boards for pages after Brambles arrived late; all of them are in assets/ now.",
+   "review": ""
+  },
+  {
+   "id": "DECKS2",
+   "kind": "balance",
+   "branch": "none",
+   "worktree": "/home/claude/decks1",
+   "agent": "ac125e918e0a49d43",
+   "brief": "/home/claude/briefs/decks2.md",
+   "log": "/home/claude/decks1/state/decks2-log.md",
+   "status": "done",
+   "started": "2026-12-17T00:02:46",
+   "updated": "2026-12-17T00:26:29",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "SKALIGN2",
+   "kind": "cards",
+   "branch": "skalign2",
+   "worktree": "/home/claude/wt-skalign2",
+   "agent": "ae8b87444bdc415ba",
+   "brief": "/home/claude/briefs/skalign2.md",
+   "log": "docs/design/skalign2-2026-12-17.md",
+   "status": "running",
+   "started": "2026-12-17T01:01:33",
+   "updated": "2026-12-17T01:01:33",
+   "last_log_line": "Open: the road check of the swapped decks (BALROAD11).",
    "review": ""
   }
  ]

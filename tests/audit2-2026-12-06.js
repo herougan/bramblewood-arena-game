@@ -13,7 +13,10 @@ const appF = one(/^app\.[0-9a-f]+\.js$/), skF = one(/^skill-costs\.[0-9a-f]+\.js
 ok(appF && skF && rfF, 'app, skill-costs and ref-decks files exist');
 const app = rd('assets/js/' + appF), html = rd('index.html');
 ok(!/"ladder":\{"id":"ladder"/.test(app) && !/\{"id":"ladder"|"label":"Reference ladder"/.test(app), 'the app script holds no reference deck data');
-ok(!/"halfMiss"\s*:\s*\[/.test(app) && app.length < 8.2e6, 'the app script holds no skill-cost table (' + app.length + ' bytes)');
+// 2026-12-16 (TESTFIX1216E): the size half reads the app's budget (tools/audit/budget.json + its tolerance, which each package raises on purpose with its reason)
+// instead of AUDIT2's 8.2e6-character constant, which ROGUE5's budgeted growth passed (merge 2fb823f30, +33.6 kB at release check 2); the table (about 480 kB) back in the app still overruns it
+const AB = JSON.parse(rd('tools/audit/budget.json')), appMax = Math.round(AB.bytes['assets/js/app'] * (1 + AB.tolerance_pct / 100)), appBytes = Buffer.byteLength(app);
+ok(!/"halfMiss"\s*:\s*\[/.test(app) && appBytes <= appMax, `the app script holds no skill-cost table (${appBytes} bytes, budget ${appMax})`);
 ok(/"label":"Reference ladder"/.test(rd('assets/js/' + rfF)) && /\["ref-decks"\]=/.test(rd('assets/js/' + rfF)), 'ref-decks file holds the sets');
 ok(/"actions"/.test(rd('assets/js/' + skF)) && /\["skill-costs"\]=/.test(rd('assets/js/' + skF)), 'skill-costs file holds the table');
 ok(app.includes('assets/js/' + skF) && app.includes('assets/js/' + rfF), 'the app names both data files');
