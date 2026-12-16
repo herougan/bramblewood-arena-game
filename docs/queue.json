@@ -401,10 +401,10 @@
    "agent": "aaac2a29453960e64",
    "brief": "/home/claude/briefs/rogue3.md",
    "log": "/home/claude/wt-rogue3/docs/design/rogue3-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T08:56:54",
-   "updated": "2026-12-16T08:56:54",
-   "last_log_line": "",
+   "updated": "2026-12-16T10:19:05",
+   "last_log_line": "no failure seen, two 10-minute caps). GitHub CI runs it after the merge.",
    "review": ""
   },
   {
