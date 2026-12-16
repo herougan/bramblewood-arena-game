@@ -1,3 +1,7 @@
+## 2026-12-17 Package A11Y2 - readable text and easy taps (objectives G2, G3)
+- **Players:** text that was too pale now reads: Market / Inventory tabs and the deck chips in the dark theme (the Market's Sell and My listings tabs were invisible), Codex page numbers and Stats label, profile level strip, deck captions, count labels on lit filters; the Danger buttons sit on a surface. Main buttons are 44 px tall (were 42), the deck's round minus has a 40 px tap area, the "Other sign-in" link is 40 px tall (was 85 x 23).
+- **Tool:** `tools/ui/a11y.js` measures contrast from real pixels (text hidden, background sampled) and tap sizes over the overlap sweep's 248 states. Tokens changed: `--accent` (light), `--ink-soft`, dark `--ink-muted`. Test `tests/a11y2-2026-12-16.js`; TESTDEBT3-BUG4 / BUG5 closed. Log: `docs/design/a11y2-log-2026-12-16.md`.
+
 ## 2026-12-16 Release check 2 - unused text, app budget, repo size
 - **Nothing player-visible.** `ui.ex-again` ("Tap again to confirm") left the text table and the 12 packs: ROGUE5's review replaced the tap-twice with a confirm box. `tools/audit/budget.json` app +33.6 kB (ROGUE5 screens, UISWEEP4, SYNC3, ENERGYSYNC1). `tests/golden/card-matrix.json` is stored gzipped (7.3 MB -> 1.0 MB; `tests/card-matrix.js` reads and writes the .gz), which brings the tracked repo back under its 500 MB cap.
 
