@@ -315,7 +315,13 @@
   "2026-12-17 (SKALIGN2) add frost-thistle-lynx on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
   "2026-12-17 (SKALIGN2) drop cave-warlord off m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
   "2026-12-17 (SKALIGN2) add saiga on m21: Maps 21-40 premiere layout / P2 / variety (docs/design/skalign2-2026-12-17.md)",
-  "2026-12-17 (SKALIGN2) add thunder-lizard on mx: PREMIER2-2 b, Earthquake premieres on the Volcano Lair"
+  "2026-12-17 (SKALIGN2) add thunder-lizard on mx: PREMIER2-2 b, Earthquake premieres on the Volcano Lair",
+  "2026-12-17 (SKALIGN2) drop owl-nightwatch off mt: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop eagle-diver off mv: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop scree-goat off m21: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add wallcreeper on m21: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) add velvet-worm on ms: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
+  "2026-12-17 (SKALIGN2) drop harp-seal-pup off mfs: BALDEC1 12 new cards at most on Map 22 (Owl Sentinel joins); a seal for variety"
  ],
  "maps": {
   "m1": {
@@ -533,7 +539,8 @@
      "mudpuppy",
      "nutria-reedcutter",
      "cypress-root-lurker",
-     "cottonmouth-matriarch"
+     "cottonmouth-matriarch",
+     "velvet-worm"
     ]
    },
    "special": [
@@ -922,8 +929,7 @@
     "timber-wolf-pack",
     "wolfsbane-harrier",
     "icefletch-fox",
-    "snow-bunting-archer",
-    "owl-nightwatch"
+    "snow-bunting-archer"
    ],
    "submaps": {},
    "special": [
@@ -1142,8 +1148,7 @@
     "skunk-gasser",
     "raccoon-bandit",
     "raccoon-warlord",
-    "field-mouse",
-    "eagle-diver"
+    "field-mouse"
    ],
    "submaps": {},
    "special": [
@@ -1170,7 +1175,7 @@
     "stonedrop-vulture",
     "snowcock",
     "himalayan-jumping-spider",
-    "scree-goat",
+    "wallcreeper",
     "saiga",
     "permafrost-mammoth",
     "alpine-avalanche"
@@ -1672,7 +1677,6 @@
     "polar-bear",
     "cave-warlord",
     "ringed-seal",
-    "harp-seal-pup",
     "harbor-seal",
     "bearded-seal",
     "walrus-icebreaker",
