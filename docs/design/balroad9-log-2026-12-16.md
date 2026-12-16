@@ -26,3 +26,8 @@ Method: tune on seed A (7300) at 400 games, accept on seed B (9100) at 400, repo
   cards, rank caps, boon, skir1, SKSPREAD2, K14) capped by pick.py: 24 for out fights, 14 within 2 of an edge, 10 within 3.5 (spread over
   the predicted strength change, skirmishCardScore). 3-A-2 has no legal one-step deck. 24 trials, 994 fight-trials, scratch branch
   balroad9-try (gscan.py; rows -> docs/balance/balroad9-r1.jsonl via gcollect.py).
+- 11:15 round 1 scanned (A 7300, 24 trials, docs/balance/balroad9-r1.jsonl): 46 of 70 fights have a move closing A's gap by 2+ (choose.py,
+  closest to target); the 46 together pass skir1 (reuse limit), SKSPREAD2, K14, caps, size (combo.js). Accept trial on B (9100, run
+  49702800311, balroad9-v1.jsonl): 32 kept (B gap 2+ closer), 14 dropped (1-2, 1-4, 14-2, 3-3, 6-7, 9-3, 10-2, 12-5, 17-8, 11-6, 2-5,
+  6-A-3, 8-A-2, 20-2). Applied (balroad9-fixes-r1.jsonl, a dated note per fight with its A / B readings); decks read back = kept (32/32);
+  rebuilt; canonical/unit-themes.json regenerated (fight counts per card). Report road on C (balroad9-c1) next; round 2 = two steps.
