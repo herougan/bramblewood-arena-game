@@ -5711,5 +5711,15 @@
  "Beyond the Wood": "Oltre il Bosco",
  "Maps 0-20 · The Bramblewood": "Mappe 0-20 · Il Bosco di Rovi",
  "Maps 21-40 · Beyond the Wood": "Mappe 21-40 · Oltre il Bosco",
- "The match couldn't start: your opponent's deck breaks the rules.": "La partita non è potuta iniziare: il mazzo del tuo avversario viola le regole."
+ "The match couldn't start: your opponent's deck breaks the rules.": "La partita non è potuta iniziare: il mazzo del tuo avversario viola le regole.",
+ "{n} faction-only": "{n} solo di fazione",
+ "Faction only": "Solo fazione",
+ "Also on other cards": "Anche su altre carte",
+ "+{n} cards": "+{n} carte",
+ "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "{n} carte fuori dalle fazioni hanno anche questa abilità; renderla solo di fazione le toccherebbe.",
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "Qualsiasi carta dei Pack 1-5 e del Cesto ({n} carte).",
+ "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Qualsiasi carta dei Pack 1-5, più le carte della strada ({n} carte).",
+ "Only in World 1 and the Wayfarers’ Hamper": "Solo in World 1 e nel Cesto dei viandanti",
+ "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Mappa 41), o prima il Cesto dei viandanti",
+ "+{n} card{s}": "+{n} carte"
 }

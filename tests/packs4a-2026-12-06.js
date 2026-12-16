@@ -22,14 +22,14 @@ const ctx = {G, D, out: {}, Object, String, Number, Array, Set, JSON, parseInt, 
   getCardDefs: ()=> D, cardSourceOf: G.cardSourceOf, basicPackTierOf: G.basicPackTierOf, cardFirstMapList: G.cardFirstMapList, isUnattainable: G.isUnattainable,
   packMapRange: G.packMapRange, isEasterEgg: d=> !!d.easterEgg, isEquipmentDef: d=> d.cardType === 'equipment', hofBlocked: ()=> false, SPELLS_SHELVED: true,
   pitchingUnlocked: ()=> true, adminModeEnabled: false, rarityRevealedForPlayer: ()=> true, trackMapReached: ()=> 99,
-  mysteryPacksLeft: ()=> 0, mapIdAt: n=> G.CONQUEST_MAPS.filter(m=> !m.sub)[n].id, switchTab: ()=> 0,
+  mysteryPacksLeft: ()=> 0, conquestMapCleared: ()=> false, mapIdAt: n=> G.CONQUEST_MAPS.filter(m=> !m.sub)[n].id, switchTab: ()=> 0,
   featureUnlocked: k=> !!ctx.unlocked[k], localStorage: {getItem: ()=> ctx.saved}, copiesOwned: ()=> 0, myUnlockedCardIds: new Set()};
 vm.createContext(ctx);
 const spotRow = /\n  (\{key:'hamper',[^\n]*\}),[^\n]*\n/.exec(src);
 vm.runInContext(['ROAD_RARITY_STEPS', 'ROAD_RARITY_ALIAS', 'roadRarityStep', 'PACK_TIER_FROM_MAP', 'PACK_SCHEDULE', 'PACK_TIER_POOL', 'PACK_NUMBER_OF', 'PACK_COMMON_SHARE', 'PACK_UPPER_SHARE', 'PACK_RARITY_WEIGHT', 'PACK_MATERIA_PCT', 'PACK_SALE_MAP', 'PACK_DEFAULT_CARDS',
   'PACK_FOIL_FINISHES_DEFAULT', 'SHOP_PACKS_DEFAULT', 'SHOP_PACKS_COMING_SOON', 'SHOP_PACKS_OVERRIDE_KEY', 'MYSTERY_PACK_ID', 'BASIC_PACK_POOLS', 'BASIC_PACK_TIERS', 'OBTAIN_MAP_OF',
   'isBasicPackSource', 'packPoolOf', 'packCardReached', 'packCardPool', 'packNumberOf', 'packCommonShare', 'packRarityClass', 'packRarityShares', 'rollPackCards', 'normalizePack', 'getShopPacks',
-  'packMerchant', 'packMerchantLocked', 'packOnSale', 'wandererDealPack', 'packTierName', 'packPoolSection', 'packSectionOf'].map(B.grab).join('\n') +
+  'WORLD1_FROM_MAP', 'world1Open', 'packMerchant', 'packMerchantLocked', 'packOnSale', 'wandererDealPack', 'packTierName', 'packPoolSection', 'packSectionOf'].map(B.grab).join('\n') +
   '\nvar FEATURE_SPOTS = [' + (spotRow ? spotRow[1] : '') + '];' +
   '\n{ const raw = packCardPool, memo = {}; packCardPool = (defs, pool, exact, gated)=> (memo[[pool, !!exact, !!gated]] = memo[[pool, !!exact, !!gated]] || raw(defs, pool, exact, gated)).slice(); }' + // the cards never change here
   '\nout.f = {SHOP_PACKS_DEFAULT, PACK_MATERIA_PCT, PACK_SALE_MAP, PACK_RARITY_WEIGHT, OBTAIN_MAP_OF, FEATURE_SPOTS, packCardPool, packRarityShares, packRarityClass, rollPackCards, getShopPacks, packOnSale, wandererDealPack, packSectionOf};', ctx);

@@ -2681,7 +2681,7 @@ function packEditorCardHTML(p, i){
   const ffTot = FOIL_FINISHES.reduce((t,f)=> t + Math.max(0, +(p.foilFinishes[f.key]||0)), 0) || 1;
   const poolIds = odds.pool.slice().sort((a,b)=> RARITY_TIER_BANDS.indexOf(defs[a].rarity||'common') - RARITY_TIER_BANDS.indexOf(defs[b].rarity||'common') || (defs[a].name||'').localeCompare(defs[b].name||''));
   const basicPool = (p.pool||1) >= 1 && (p.pool||1) <= 10, extras = !basicPool ? [] : Array.isArray(p.extras) ? p.extras : packExtrasList(p.pool||1);
-  const addable = Object.keys(defs).filter(id=> !defs[id].token && !defs[id].test && !isEasterEgg(defs[id]) && packPoolOf(defs[id]) !== (p.pool||1)).sort((a,b)=> (defs[a].name||'').localeCompare(defs[b].name||''));
+  const addable = p.pool === WORLD1_POOL   ? [] : Object.keys(defs).filter(id=> !defs[id].token && !defs[id].test && !isEasterEgg(defs[id]) && packPoolOf(defs[id]) !== (p.pool||1)).sort((a,b)=> (defs[a].name||'').localeCompare(defs[b].name||''));
   const sharing = packsUsingPool(p.pool||1).filter(x=> x.id !== p.id).map(x=> x.name);
   return `<fieldset class="pe-pack" data-packidx="${i}">
     <legend>${escapeHtml(p.icon||'📦')} ${escapeHtml(p.name)} <small>(${escapeHtml(p.id)})</small></legend>
@@ -2751,6 +2751,7 @@ function wireRollTableAdmin(){
     if(e.target.classList.contains('pe-add-sel')){
       const id = e.target.value; if(!id) return;
       const packs = packEditorRead(), p = packs[+e.target.closest('.pe-pack').dataset.packidx];
+      if(p.pool === WORLD1_POOL) return;
       if((p.pool||1) <= 10){ packEditorExtrasEdit(packs, p, id, true); rerender(); return; }
       setCardPackPool(id, p.pool||1).then(()=>{ packEditorDraft = packEditorRead(); rerender(); });
       return;
