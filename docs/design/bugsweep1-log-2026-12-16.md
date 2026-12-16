@@ -1,0 +1,18 @@
+# BUGSWEEP1 log (2026-12-16)
+
+Brief: /home/claude/briefs/bugsweep1.md. Worktree /home/claude/wt-bug, branch bugsweep1 (from batch-1023e, 9e0166b74).
+Read this first if resumed after a restart.
+
+## Steps
+- [ ] 1 inventory (docs/design/bugsweep1-inventory-2026-12-16.md)
+- [ ] 2 fuzzer (tools/bugsweep/fuzz.js) + GitHub workflow
+- [ ] 3 pairwise interactions
+- [ ] 4 fixes + tests (tests/bugsweep1-2026-12-16.js)
+- [ ] road on GitHub, card matrix, e5det, engine tests, smoke, CHANGELOG
+
+## Journal
+- 12-16: started, fresh worktree, clean.
+- step 1: tools/bugsweep/inventory.py writes the inventory (27 s). Only card key the engine never names: `dictator` (an app deck rule, fine).
+- step 2: tools/bugsweep/fuzz.js (run / sum / replay / shrink), 82 ms a game locally. Runs on GitHub through gauntlet.yml (tool=tools/bugsweep/fuzz.js).
+- BUG-1 found: roundStart has no closing death sweep; a heal that hurts an Undead unit (bramble mend castleRegen, Spring Rain, ENG26) leaves it at 0 Health on the board through both turns. Case: /tmp/case-dob.json (mm 6-MM-44).
+- my own false alarms fixed in the fuzzer: turnNo moves in roundStart (round 1 has none); Bleed loses one stack a round (not all).
