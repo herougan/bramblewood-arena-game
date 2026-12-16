@@ -2684,7 +2684,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbs": 13,
+     "mbs": 12,
      "mrf": 5
     }
    },
@@ -8688,7 +8688,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdd": 14
+     "mdd": 12
     }
    },
    "source": "pack",
@@ -10915,7 +10915,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mt": 14,
+     "mt": 15,
      "m6": 9
     }
    },
@@ -19657,7 +19657,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbc": 12
+     "mbc": 14
     }
    },
    "source": "pack",
@@ -25644,7 +25644,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbs": 19
+     "mbs": 20
     }
    },
    "source": "pack",
@@ -37690,8 +37690,7 @@
     "home": [],
     "fights": {
      "mp": 21,
-     "mw": 4,
-     "mt": 1
+     "mw": 4
     }
    },
    "source": "pack",
@@ -47931,7 +47930,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdd": 15,
+     "mdd": 16,
      "msn": 9
     }
    },
@@ -47987,7 +47986,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdd": 12,
+     "mdd": 10,
      "mjr": 17
     }
    },
@@ -48521,7 +48520,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mdd": 6
+     "mdd": 9
     }
    },
    "source": "pack",
@@ -52967,7 +52966,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "mbc": 7
+     "mbc": 5
     }
    },
    "source": "pack",
