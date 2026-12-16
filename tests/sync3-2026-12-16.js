@@ -3,7 +3,8 @@
 // unlocked, claimed or counted follows the account. Runs the app's real progress code (the PROGRESS_KEYS region with SYNC3's merges,
 // SAVE_GUARD_UI12, SAVEFAST1_PROGRESS, livePullProgress / livePushProgress) against a stand-in player_progress row (no network):
 //   1. each merge: phone x PC in both argument orders gives the account's best, never lowers either side, keeps an unchanged value exactly
-//      (no needless write or push), survives junk, and the per-key rules (eggs stay on the device, later month / week / day wins, ...)
+//      (no needless write or push), survives junk, and the per-key rules (eggs stay on the device, a later week / day wins, the faction
+//      track's trackTo and wins); the Trail stays on the device until SYNC3-3
 //   2. two devices, the real pull and push, both orders (PC first, phone first) and a fresh phone: both end at the best value, the cloud too,
 //      the PC is never lowered at any step, no save is refused; ENERGYSYNC1's three Energy keys included
 //   3. progressScore reads none of these keys (guard_progress_shrink can never refuse a save over them)
@@ -30,9 +31,7 @@ const norm = v=> Array.isArray(v) ? v.map(norm).sort((a, b)=> JSON.stringify(a) 
 const same = (a, b)=> JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 
 // ======================================================================= fixtures: what the phone and the PC hold, and the account's best
-const T = {month: '2026-12', day: '2026-12-16', week: 'W2026-12-14'};
-const trailP = {v: 1, month: T.month, pts: 40, claimed: [1], chests: 0, day: T.day, dayTiers: [0], winDay: T.day, week: T.week, weekTiers: [], ch: ['c1', 'c2'], chPaid: ['c1'], decks: ['d1'], log: [{n: 10}], seen: 30, titles: []};
-const trailC = {v: 1, month: T.month, pts: 95, claimed: [1, 2, 3], chests: 1, day: T.day, dayTiers: [0, 1], winDay: '2026-12-15', week: T.week, weekTiers: [0], ch: ['c1', 'c2'], chPaid: ['c2'], decks: ['d2'], log: [{n: 20}], seen: 90, titles: ['November']};
+const T = {day: '2026-12-16', week: 'W2026-12-14'};
 const F = {
   // ENERGYSYNC1 (its own test reads the source only): Nest / Forge / Tavern Energy steps
   bramblewood_energy_nest_v2: ['0', '2', '2'], bramblewood_energy_forge_v2: ['1', '3', '3'], bramblewood_energy_tavern_v2: [null, '1', '1'],
@@ -57,16 +56,15 @@ const F = {
   bramblewood_hidden_skirmishes_v1: [{found: {'17-H': 1}, popped: {}}, {found: {'5-H': 1}, popped: {'5-H': 1}}, {found: {'17-H': 1, '5-H': 1}, popped: {'5-H': 1}}],
   bramblewood_nest_v1: [{nurse: null, eggs: [{id: 'egg-phone', kind: 'water', placed: false}], built: 1}, {nurse: 'wanderer', eggs: [{id: 'egg-pc', kind: 'woodland', placed: true, slot: 0}], built: 3}, {nurse: 'wanderer', built: 3}],
   bramblewood_faction_pool_v2: [
-    {v: 3, left: {a: 2, b: 1, c: 2}, collected: 2, growth: ['g1', 'g2'], seen: {a: 1, b: 1, c: 1, g1: 1, g2: 1}, given: {a: 1}, received: 3},
-    {v: 3, left: {a: 1, b: 1, c: 2, d: 2}, collected: 5, growth: ['g2', 'g3'], seen: {a: 1, b: 1, c: 1, d: 1, g1: 1, g2: 1, g3: 1}, given: {a: 2, d: 1}, received: 7},
-    {v: 3, left: {a: 1, b: 1, c: 2, d: 2}, collected: 5, growth: ['g2', 'g3'], seen: {a: 1, b: 1, c: 1, d: 1, g1: 1, g2: 1, g3: 1}, given: {a: 2, d: 1}, received: 7}],
-  bramblewood_res4_trail_v1: [trailP, trailC, Object.assign({}, trailC, {claimed: [1, 2, 3], dayTiers: [0, 1], winDay: T.day, weekTiers: [0], chPaid: ['c1', 'c2'], decks: ['d1', 'd2'], log: null})],
+    {v: 3, left: {a: 2, b: 1, c: 2}, collected: 2, growth: ['g1', 'g2'], seen: {a: 1, b: 1, c: 1, g1: 1, g2: 1}, given: {a: 1}, received: 3, wins: 4, trackTo: 6},
+    {v: 3, left: {a: 1, b: 1, c: 2, d: 2}, collected: 5, growth: ['g2', 'g3'], seen: {a: 1, b: 1, c: 1, d: 1, g1: 1, g2: 1, g3: 1}, given: {a: 2, d: 1}, received: 7, wins: 9, trackTo: 3},
+    {v: 3, left: {a: 1, b: 1, c: 2, d: 2}, collected: 5, growth: ['g2', 'g3'], seen: {a: 1, b: 1, c: 1, d: 1, g1: 1, g2: 1, g3: 1}, given: {a: 2, d: 1}, received: 7, wins: 9, trackTo: 6}],
   bramblewood_tavern_week_v1: [{wk: T.week, ids: ['a', 'b', 'c'], taken: ['a']}, {wk: T.week, ids: ['a', 'b', 'c'], taken: ['b']}, {wk: T.week, ids: ['a', 'b', 'c'], taken: ['a', 'b']}],
   bramblewood_wanderer_v1: [{day: T.day, found: true, where: 'Map 3'}, {day: T.day, bought: true, mystery: 2}, {day: T.day, found: true, where: 'Map 3', bought: true, mystery: 2}],
   bramblewood_gd_pay_day_v1: [{day: T.day, n: 0}, {day: T.day, n: 1}, {day: T.day, n: 1}],
 };
 // fields that stay with the device that holds them (not compared with the best; each device keeps its own)
-const DEVICE = {bramblewood_nest_v1: ['eggs'], bramblewood_arena_stats: ['curStreak', 'curStreakType'], bramblewood_res4_trail_v1: ['log']};
+const DEVICE = {bramblewood_nest_v1: ['eggs'], bramblewood_arena_stats: ['curStreak', 'curStreakType']};
 // fields whose right direction is down: the faction pool's copies left only fall, and its Growth list loses what the other device gave
 const DOWN = {bramblewood_faction_pool_v2: {left: 'down', growth: 'skip'}};
 const str = v=> v == null ? null : typeof v === 'string' ? v : JSON.stringify(v);
@@ -160,14 +158,11 @@ function world(opts){
       '1. Nest: eggs stay on the device that holds them (a fresh device gets the nests and the Nurse, never a copy of an egg)');
     ok(J(m(JSON.stringify({nurse: 'otter', built: 2}), pc)).nurse === 'otter', '1. Nest: a chosen Nurse master is never replaced or removed by the other device');
     ok(J(m(JSON.stringify({eggs: [{id: 'e'}]}), JSON.stringify({built: 2}))).built === 2 && J(m(JSON.stringify({built: 4}), JSON.stringify({}))).built === 4, '1. Nest: a save without a built count takes the other\'s; never lower'); }
-  { const m = MM('bramblewood_res4_trail_v1'), nov = Object.assign({}, trailC, {month: '2026-11', titles: ['October']}), jan = Object.assign({}, trailP, {month: '2027-01', titles: [], pts: 5});
-    const r1 = J(m(str(nov), str(trailP))), r2 = J(m(str(jan), str(trailC)));
-    ok(r1.month === '2026-12' && r1.pts === 40 && same(r1.titles, ['October']) && r2.month === '2027-01' && r2.pts === 5 && same(r2.titles, ['November']), '1. Trail: a later month replaces the earlier one; titles stay from every month');
-    const nd = J(m(str(trailP), str(Object.assign({}, trailC, {day: '2026-12-17', dayTiers: [2]}))));
-    ok(nd.day === '2026-12-17' && same(nd.dayTiers, [2]) && nd.pts === 95, '1. Trail: a later day replaces the day\'s steps (points still the larger)');
-    const nw = J(m(str(trailP), str(Object.assign({}, trailC, {week: 'W2026-12-21', ch: ['c9'], chPaid: [], weekTiers: [], decks: []}))));
-    ok(nw.week === 'W2026-12-21' && same(nw.ch, ['c9']) && same(nw.chPaid, []) && same(nw.decks, []), '1. Trail: a later week replaces the week\'s challenges and paid steps');
-    ok(m(str(trailP), str({v: 2})) === str(trailP) && m(null, str(trailC)) === str(trailC), '1. Trail: another save version is ignored; a fresh device takes the account\'s'); }
+  ok(!W0.$.PROGRESS_KEYS.includes('bramblewood_res4_trail_v1') && !M.bramblewood_res4_trail_v1, '1. the Trail stays on the device until SYNC3-3 (each device turns the month before its first pull; a synced Trail would pay the old month twice)');
+  { const m = MM('bramblewood_faction_pool_v2'), r = J(m(str({v: 3, left: {}, seen: {}, growth: []}), str({v: 3, left: {}, seen: {}, growth: [], trackTo: 0, wins: 0})));
+    ok(r.trackTo === 0 && r.wins === 0, '1. faction pool: a track paid up to Map 0 beats "none yet" (no step paid twice)');
+    const r2 = J(m(str({v: 3, trackTo: 6, wins: 4}), str({v: 3, trackTo: 3, wins: 9})));
+    ok(r2.trackTo === 6 && r2.wins === 9, '1. faction pool: the track\'s last paid map and the wins are the larger of the two'); }
   { const m = MM('bramblewood_tavern_week_v1'), old = {wk: 'W2026-12-07', ids: ['z'], taken: ['z']};
     ok(same(J(m(str(old), str(F.bramblewood_tavern_week_v1[1]))), F.bramblewood_tavern_week_v1[1]) && same(J(m(str(F.bramblewood_tavern_week_v1[1]), str(old))), F.bramblewood_tavern_week_v1[1]), '1. Tavern: a later week\'s board replaces an older one, either side'); }
   { const m = MM('bramblewood_wanderer_v1'), old = {day: '2026-12-15', bought: true};

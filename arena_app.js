@@ -20569,13 +20569,7 @@ PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
 // 2026-12-02 (package PERSONAL2): cosmetics, profile choices and profile stats follow the account (owned union, worn newest, counters the larger)
 PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
 // SYNC3:BEGIN (tests/sync3-2026-12-16.js evaluates this block)
-// 2026-12-16 (package SYNC3, after ENERGYSYNC1 and the owner's 19:01 "My max energy is 20 instead of 35"): what a player paid for, built,
-// unlocked, claimed or counted follows the account. These keys stayed on the device that earned them (0 of 5 account saves held any, read-only
-// check 12-16). Each merge runs on every pull and before every push (progressUnionCloud) and never lowers what either device holds: numbers
-// the larger, sets the union, objects field by field (the rule is beside each key). progressScore reads none of them, so guard_progress_shrink
-// never refuses a save because of them. Keys are spelled out (several consts are declared further down). Spendable stock (Energy Capsules,
-// Forge credit, field kit, held packs, eggs ...) stays on the device: a larger-wins merge would undo every spend. Audit and follow-ups:
-// docs/design/sync3-log-2026-12-16.md.
+// 2026-12-16 (SYNC3, owner 19:01 "My max energy is 20 instead of 35"): paid / built / claimed keys follow the account; no merge lowers either device (rules per key; audit and limits: docs/design/sync3-log-2026-12-16.md).
 const SYNC3_MERGE = (()=>{
   const J = s=>{ try{ return s == null ? undefined : JSON.parse(s); }catch(e){ return undefined; } };
   const isObj = v=> !!v && typeof v === 'object' && !Array.isArray(v), isArr = Array.isArray, n = v=>{ v = Number(v); return isFinite(v) ? v : 0; };
@@ -20591,33 +20585,24 @@ const SYNC3_MERGE = (()=>{
   const addMissing = (x, y)=>{ const r = Object.assign({}, isObj(x) ? x : {}); if(isObj(y)) Object.keys(y).forEach(k=>{ if(!(k in r)) r[k] = y[k]; }); return r; };
   const perId = pick=> (A, B)=>{ const r = Object.assign({}, A); Object.keys(B).forEach(k=>{ r[k] = k in A ? pick(A[k], B[k]) : B[k]; }); return r; };
   const larger = (x, y)=> n(y) > n(x) ? y : x, longer = (x, y)=> (isArr(y) ? y.length : 0) > (isArr(x) ? x.length : 0) ? y : x;
-  const maxOf = (A, B, fields)=>{ const r = Object.assign({}, A); fields.forEach(f=>{ if(n(B[f]) > n(A[f])) r[f] = B[f]; }); return r; };
+  const num = v=> v == null || v === '' || !isFinite(Number(v)) ? -Infinity : Number(v); // missing is below 0 (a faction track at 0 is not "none yet")
+  const maxOf = (A, B, fields)=>{ const r = Object.assign({}, A); fields.forEach(f=>{ if(num(B[f]) > num(A[f])) r[f] = B[f]; }); return r; };
   const newer = (A, B, f)=> String(B[f] || '') > String(A[f] || '') ? B : A; // a day / week / month stamp: the later one's state
   // the Nest: nests built (the larger) and the Nurse master (once chosen, never none again). The eggs and what sits in the nests stay on this
   // device: merging them could hatch one egg twice (that needs a list of hatched eggs first; action-items SYNC3-2).
   const nest = (A, B)=>{ const r = Object.assign({}, A);
     if(Number.isFinite(B.built) && !(Number.isFinite(A.built) && A.built >= B.built)) r.built = B.built;
     if(!A.nurse && B.nurse) r.nurse = B.nurse; return r; };
-  // the faction pool: cards collected, received and given (the larger; the faction tier reads collected), cards met (the union); the copies left
-  // to draw only ever fall (the smaller); a Faction Growth card the other device gave (a card it met but no longer lists) leaves this list too
-  const factionPool = (A, B)=>{ const r = maxOf(A, B, ['v', 'collected', 'received']);
+  // the faction pool: cards collected, received and given, wins and the track's last paid map (the larger: the faction tier reads collected, the
+  // reward track pays from trackTo + 1 and every N wins), cards met (the union); the copies left to draw only ever fall (the smaller); a Faction
+  // Growth card the other device gave (a card it met but no longer lists) leaves this list too
+  const factionPool = (A, B)=>{ const r = maxOf(A, B, ['v', 'collected', 'received', 'wins', 'trackTo']);
     const sa = isObj(A.seen) ? A.seen : {}, sb = isObj(B.seen) ? B.seen : {}; r.seen = addMissing(sa, sb);
     const la = isObj(A.left) ? A.left : {}, lb = isObj(B.left) ? B.left : {}, left = Object.assign({}, la);
     Object.keys(lb).forEach(id=>{ if(!(id in la) || n(lb[id]) < n(la[id])) left[id] = lb[id]; }); r.left = left;
     if(isObj(A.given) || isObj(B.given)) r.given = perId(larger)(isObj(A.given) ? A.given : {}, isObj(B.given) ? B.given : {});
     const ga = isArr(A.growth) ? A.growth : [], gb = isArr(B.growth) ? B.growth : [];
     r.growth = ga.filter(id=> gb.includes(id) || !sb[id]).concat(gb.filter(id=> !ga.includes(id) && !sa[id]));
-    return r; };
-  // the Trail (one month): points, Trail Chests opened and points seen the larger; tiers claimed, titles and the day's / week's paid steps the
-  // union; a later month, day or week replaces the earlier one's (its steps were paid where they were reached; titles stay from every month)
-  const trail = (A, B)=>{
-    if(A.month !== B.month){ const r = Object.assign({}, newer(A, B, 'month')); unionOf(r, A, B, 'titles'); return r; }
-    const r = maxOf(A, B, ['pts', 'chests', 'seen']); unionOf(r, A, B, 'claimed'); unionOf(r, A, B, 'titles');
-    if(String(B.winDay || '') > String(A.winDay || '')) r.winDay = B.winDay;
-    if(A.day === B.day) unionOf(r, A, B, 'dayTiers'); else if(newer(A, B, 'day') === B){ r.day = B.day; r.dayTiers = B.dayTiers; }
-    if(A.week === B.week){ ['weekTiers', 'chPaid', 'decks'].forEach(f=> unionOf(r, A, B, f)); if(!(A.ch || []).length && (B.ch || []).length) r.ch = B.ch; }
-    else if(newer(A, B, 'week') === B) ['week', 'weekTiers', 'ch', 'chPaid', 'decks'].forEach(f=>{ r[f] = B[f]; });
-    if(!(A.log || []).length && (B.log || []).length) r.log = B.log;
     return r; };
   // the Tavern's week: recruits taken (the union: one recruit a card a week, on any device); a later week's board replaces it
   const tavern = (A, B)=>{ if(A.wk !== B.wk) return newer(A, B, 'wk'); const r = Object.assign({}, A); unionOf(r, A, B, 'taken'); if(!(A.ids || []).length && (B.ids || []).length) r.ids = B.ids; return r; };
@@ -20649,7 +20634,8 @@ const SYNC3_MERGE = (()=>{
     'bramblewood_hidden_skirmishes_v1': obj((A, B)=> Object.assign({}, A, {found: addMissing(A.found, B.found), popped: addMissing(A.popped, B.popped)})), // hidden skirmishes found and announced
     'bramblewood_nest_v1': via(isObj, nest, ()=> ({})),
     'bramblewood_faction_pool_v2': obj(factionPool),
-    'bramblewood_res4_trail_v1': via(v=> isObj(v) && v.v === 1, trail),
+    // not the Trail (bramblewood_res4_trail_v1): each device turns the month (paying the old month's tiers) before its first pull, so a synced Trail
+    // would pay them twice; it waits on SYNC3-3
     'bramblewood_tavern_week_v1': stamped('wk', tavern),
     'bramblewood_wanderer_v1': stamped('day', wanderer),
     'bramblewood_gd_pay_day_v1': stamped('day', (A, B)=> A.day !== B.day ? newer(A, B, 'day') : maxOf(A, B, ['n'])), // the guild dungeon's full pays today
@@ -20673,6 +20659,7 @@ Promise.resolve().then(expeditionRegisterSave);
 function expeditionLateDraw(){ try{ if(expeditionOpen() && !matchState){ if(currentTab === 'home') renderHome(); else if(currentTab === 'play') renderPlay(); } }catch(e){} }
 Promise.resolve().then(expeditionLateDraw);
 // ROGUE4 (2026-12-16): after a pull or merge changed the save, stage 4's open screen reads it again (expeditionOnSaveChanged).
+// SYNC3 (2026-12-16): every pulled or merged key comes through here, so it also runs SYNC3_RELOAD (the app's in-memory copies of a SYNC3 key).
 let expeditionOnSaveChanged = null;
 function expeditionSaveChanged(k){ try{ const f = typeof SYNC3_RELOAD !== 'undefined' && SYNC3_RELOAD[k]; if(f) f(); }catch(e){} /* SYNC3 (2026-12-16) */ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';

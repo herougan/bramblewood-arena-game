@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '323ecf34b0bb', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'c2bbd19c530c', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13635,27 +13635,19 @@ const SYNC3_MERGE = (()=>{
   const addMissing = (x, y)=>{ const r = Object.assign({}, isObj(x) ? x : {}); if(isObj(y)) Object.keys(y).forEach(k=>{ if(!(k in r)) r[k] = y[k]; }); return r; };
   const perId = pick=> (A, B)=>{ const r = Object.assign({}, A); Object.keys(B).forEach(k=>{ r[k] = k in A ? pick(A[k], B[k]) : B[k]; }); return r; };
   const larger = (x, y)=> n(y) > n(x) ? y : x, longer = (x, y)=> (isArr(y) ? y.length : 0) > (isArr(x) ? x.length : 0) ? y : x;
-  const maxOf = (A, B, fields)=>{ const r = Object.assign({}, A); fields.forEach(f=>{ if(n(B[f]) > n(A[f])) r[f] = B[f]; }); return r; };
+  const num = v=> v == null || v === '' || !isFinite(Number(v)) ? -Infinity : Number(v);
+  const maxOf = (A, B, fields)=>{ const r = Object.assign({}, A); fields.forEach(f=>{ if(num(B[f]) > num(A[f])) r[f] = B[f]; }); return r; };
   const newer = (A, B, f)=> String(B[f] || '') > String(A[f] || '') ? B : A;
   const nest = (A, B)=>{ const r = Object.assign({}, A);
     if(Number.isFinite(B.built) && !(Number.isFinite(A.built) && A.built >= B.built)) r.built = B.built;
     if(!A.nurse && B.nurse) r.nurse = B.nurse; return r; };
-  const factionPool = (A, B)=>{ const r = maxOf(A, B, ['v', 'collected', 'received']);
+  const factionPool = (A, B)=>{ const r = maxOf(A, B, ['v', 'collected', 'received', 'wins', 'trackTo']);
     const sa = isObj(A.seen) ? A.seen : {}, sb = isObj(B.seen) ? B.seen : {}; r.seen = addMissing(sa, sb);
     const la = isObj(A.left) ? A.left : {}, lb = isObj(B.left) ? B.left : {}, left = Object.assign({}, la);
     Object.keys(lb).forEach(id=>{ if(!(id in la) || n(lb[id]) < n(la[id])) left[id] = lb[id]; }); r.left = left;
     if(isObj(A.given) || isObj(B.given)) r.given = perId(larger)(isObj(A.given) ? A.given : {}, isObj(B.given) ? B.given : {});
     const ga = isArr(A.growth) ? A.growth : [], gb = isArr(B.growth) ? B.growth : [];
     r.growth = ga.filter(id=> gb.includes(id) || !sb[id]).concat(gb.filter(id=> !ga.includes(id) && !sa[id]));
-    return r; };
-  const trail = (A, B)=>{
-    if(A.month !== B.month){ const r = Object.assign({}, newer(A, B, 'month')); unionOf(r, A, B, 'titles'); return r; }
-    const r = maxOf(A, B, ['pts', 'chests', 'seen']); unionOf(r, A, B, 'claimed'); unionOf(r, A, B, 'titles');
-    if(String(B.winDay || '') > String(A.winDay || '')) r.winDay = B.winDay;
-    if(A.day === B.day) unionOf(r, A, B, 'dayTiers'); else if(newer(A, B, 'day') === B){ r.day = B.day; r.dayTiers = B.dayTiers; }
-    if(A.week === B.week){ ['weekTiers', 'chPaid', 'decks'].forEach(f=> unionOf(r, A, B, f)); if(!(A.ch || []).length && (B.ch || []).length) r.ch = B.ch; }
-    else if(newer(A, B, 'week') === B) ['week', 'weekTiers', 'ch', 'chPaid', 'decks'].forEach(f=>{ r[f] = B[f]; });
-    if(!(A.log || []).length && (B.log || []).length) r.log = B.log;
     return r; };
   const tavern = (A, B)=>{ if(A.wk !== B.wk) return newer(A, B, 'wk'); const r = Object.assign({}, A); unionOf(r, A, B, 'taken'); if(!(A.ids || []).length && (B.ids || []).length) r.ids = B.ids; return r; };
   const wanderer = (A, B)=>{ if(A.day !== B.day) return newer(A, B, 'day'); const r = maxOf(A, B, ['mystery']);
@@ -13685,7 +13677,6 @@ const SYNC3_MERGE = (()=>{
     'bramblewood_hidden_skirmishes_v1': obj((A, B)=> Object.assign({}, A, {found: addMissing(A.found, B.found), popped: addMissing(A.popped, B.popped)})),
     'bramblewood_nest_v1': via(isObj, nest, ()=> ({})),
     'bramblewood_faction_pool_v2': obj(factionPool),
-    'bramblewood_res4_trail_v1': via(v=> isObj(v) && v.v === 1, trail),
     'bramblewood_tavern_week_v1': stamped('wk', tavern),
     'bramblewood_wanderer_v1': stamped('day', wanderer),
     'bramblewood_gd_pay_day_v1': stamped('day', (A, B)=> A.day !== B.day ? newer(A, B, 'day') : maxOf(A, B, ['n'])),
