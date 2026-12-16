@@ -48,7 +48,7 @@ R.STARTERS.forEach(s=>{
   eq(G.validateDeck(defs, deck).filter(e=> !/^deck has \d+ cards/.test(e)), [], s.id + ' is legal');
   Object.keys(deck).forEach(id=>{ ok(early.has(id), s.id + ': ' + id + ' is not on a Maps 1-6 list'); ok(defs[id] && !(defs[id].effects || {}).leader, s.id + ': ' + id + ' is a Leader'); });
   const run = R.newRun('x', s.id, 1);
-  ok(Object.values(run.levels).every(l=> l === 1) && run.leader === null && run.hp === 40, s.id + ' starts at Level 1, no Leader, 40 Health');
+  ok(Object.values(run.levels).every(l=> l === 1) && run.leader === null && run.hp === R.EX.HP && run.maxHp === R.EX.HP, s.id + ' starts at Level 1, no Leader, the run\'s Health'); // ROGUE4 (2026-12-16): Health tuned 40 -> 50
 });
 
 // ---- the relics: the Wildpaths perks at their top rank, as arena_app.js WILDPATH_TREES has them (less Prospector and the card marks)

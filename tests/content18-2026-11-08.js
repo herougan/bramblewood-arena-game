@@ -38,13 +38,19 @@ const ELEMENTS = ['physical', 'heat', 'cold', 'shock', 'poison', 'acid', 'water'
 ok(ELEMENTS.every(el=> C.SHOOTERS.some(s=> s.element === el)) && C.SHOOTERS.length === ELEMENTS.length, '1 one shooter for each element the engine has rules for');
 const DT = (app.match(/const DMG_TYPES = \[([^\]]+)\]/) || [])[1] || '';
 ok(['stone', 'metal'].every(x=> DT.includes(`'${x}'`)) && !/dmgType ?=== ?'stone'|dmgType ?=== ?'metal'/.test(eng), '1 stone / metal are editor names only (no engine rule): no shooter for them');
-const BOLT_EL = {fireBolt: 'heat', fireArrow: 'heat', iceBolt: 'cold', iceArrow: 'cold', shockBolt: 'shock', poisonBolt: 'poison', acidBolt: 'acid', waterBolt: 'water' /* ENG51 */, arrow: 'physical'};
+const BOLT_EL = {fireBolt: 'heat', fireArrow: 'heat', iceBolt: 'cold', iceArrow: 'cold', shockBolt: 'shock', poisonBolt: 'poison', acidBolt: 'acid', waterBolt: 'water' /* ENG51 */, arrow: 'physical', serratedArrow: 'physical' /* 2026-12-16 (TESTDEBT3): the engine shoots Serrated Arrow as physical (dmgType 'physical', bleed); SKMAP1-CARDS (owner 12-12 01:56) gave it to the Acorn Pelter */};
 C.SHOOTERS.forEach(s=>{
   const c = by[s.id]; ok(!!c, `1 ${s.id} exists`); if(!c) return;
   // 2026-11-18 (TESTFIX): placed or re-made on purpose since: Archerfish is a Map 21 pack card (BOLT2, owner 11-17 17:32); FOLD6 made Glow-worm an
   // obtainable Illuminate + Web card (REDESIGN3 clearUnattainable), so the magic shooter's checks no longer apply to it
   if(MADE_OBTAINABLE.has(s.id) && !ranged(c.effects)) return;
   const placed = redesigned(s.id) && !!(c.source || MADE_OBTAINABLE.has(s.id));
+  // 2026-12-16 (TESTDEBT3): SKMAP1-CARDS (owner 12-12 01:56) re-made the Snapgun Shrimp as The Sea Grotto's Stun carrier (its dated line: a shock bolt -> stunOnHit;
+  // Electric Bolt is Mangrove Shallows' own). A shooter re-made so by such a line is no shooter now; its element must still have one: another in-play card shoots it.
+  const remade = !ranged(c.effects) && /2026-12-12 \(SKMAP1-CARDS, owner 12-12 01:56\): [^\n]*?\(effects \{"arrow": \{[^}]*\}\} -> \{"(?!arrow)/.test(c.creatorNote || '');
+  if(remade){ const BOLT_KEY = Object.keys(BOLT_EL).filter(k=> BOLT_EL[k] === s.element), XP = require(path.join(ROOT, 'bramblewood-skillparams.js')).expand;
+    const other = Object.values(by).filter(d=> d.id !== s.id && d.source && !d.unattainable && BOLT_KEY.some(k=> XP(d.effects || {})[k])).map(d=> d.id);
+    ok(other.length > 0, `1 ${s.id}: re-made by SKMAP1-CARDS (no shot); ${s.element} still has a shooter in play (${other.slice(0, 3)})`); return; }
   ok(ranged(c.effects), `1 ${s.id} is ranged (canonical/skill-delivery.json)`);
   // FIX12 (2026-11-10): ENG39 (DES2-3 a) stores the bolts and arrows as kinds of Arrow ({arrow: {v, type, form}}); read the element from the
   // expanded keys (fireBolt, iceArrow ...), as the build and the engine do

@@ -35,7 +35,8 @@ ok(JSON.stringify(H.SHIELD_RULE_MULT) === JSON.stringify(MULT), 'the multipliers
 
 // --- 1. every node follows the rule; the come-back-later fights on Map 0's side maps count as the map that opens them
 // (coordinator 2026-10-18): T-2 / T-3 / T-4 as Maps 1 / 8 / 18 (TUT_SIDE_GATE), the Old Bramble as Map 17 (shieldMap)
-const EFFECTIVE = {'T-2':1, 'T-3':8, 'T-4':18, '0-B-1':11, '0-B-2':11, '0-B-3':11, '0-B-4':11}; // 2026-11-30 (MAPORDER1-B): the Old Bramble is main Map 12; 2026-12-08 (TESTFIX39): Map 11 since MAPORDER3 (12-05)
+const OLD_BRAMBLE = H.mapNumberOf('mo'); // 2026-12-16 (TESTDEBT3): the owner's Maps 0-40 order (MAPS2 12-12, MAPS3 12-13) moved it again (Map 49 now): read the game's number
+const EFFECTIVE = {'T-2':1, 'T-3':8, 'T-4':18, '0-B-1':OLD_BRAMBLE, '0-B-2':OLD_BRAMBLE, '0-B-3':OLD_BRAMBLE, '0-B-4':OLD_BRAMBLE}; // 2026-11-30 (MAPORDER1-B): the Old Bramble is main Map 12; 2026-12-08 (TESTFIX39): Map 11 since MAPORDER3 (12-05)
 let n = 0, nOverride = 0; const seen = {};
 // 2026-10-19 (BF5, owner 21:36: "HALF everything"): a fight's bramble and its Shield are built at BRAMBLE_SCALE 0.5 (the stored numbers stay)
 const BS = v=> v > 0 ? Math.max(1, Math.round(v * 0.5)) : v;
@@ -55,14 +56,17 @@ const byKey = (mapId, key)=> CONQUEST_MAPS.find(m=> m.id === mapId).nodes.find(x
 const sh = (mapId, key)=> H.skirmishCastle(byKey(mapId, key)).rule; // the rule's value (a node the skirmish pass tuned shows its override, checked above)
 ok(sh('m1', '0-2') === 0 && sh('m1', '0-4') === 0, 'Map 0: no Shield (skirmish, boss)');
 // 2026-11-30 (MAPORDER1-B, MAPORDER2): pins at the new numbers: Quiet Summit 27, Gannet Cliffs 5, Murgle off Map 8, Eye of the Volcano main 31, Sundered Peak 32, Old Bramble main 12
-ok(sh('m21', '21-1') === BS(27) && sh('m21', '21-4') === BS(41) && sh('m21', '21-6') === BS(81), 'Map 27 (the Quiet Summit): skirmish 27, elite round(40.5) = 41, boss 81 (halved: 14, 21, 41)');
+// 2026-12-16 (TESTDEBT3): MAPS2 / MAPS3 renumbered the maps below (m21 The Frozen Crown 38, the Eye 55, the Sundered Peak 40); the pins read the game's
+// number and the node's kind, and the rule (map x 1 / 1.5 / 2 / 3, a side map a map past its parent, halved) is applied to it as before
+const pin = (mapId, key, num)=> BS(Math.round(num * MULT[byKey(mapId, key).kind || 'skirmish'])), NM = id=> H.mapNumberOf(id);
+{ const q = NM('m21'); ok(sh('m21', '21-1') === BS(q) && sh('m21', '21-4') === BS(Math.round(q * 1.5)) && sh('m21', '21-6') === pin('m21', '21-6', q), `Map ${q} (m21): skirmish ${q}, elite round(${q * 1.5}), its last fight x${MULT[byKey('m21', '21-6').kind]} (halved: ${sh('m21', '21-1')}, ${sh('m21', '21-4')}, ${sh('m21', '21-6')})`); }
 ok(sh('mc', '3-1') === BS(5) && sh('mc', '3-5') === BS(8) && sh('mc', '3-7') === BS(15), 'Map 5 (Gannet Cliffs): skirmish 5, elite round(7.5) = 8, boss 15 (halved: 3, 4, 8)');
 // 2026-10-19 (BF): a side map counts a map past its parent, so Murgle Mayhem (off Map 6) is Map 7 and its floor 10 Map 11.5
 ok(sh('mm', '6-MM-10') === BS(25), 'a mini-boss on a Map 7 endless floor 10: 25 (BF: the side map counts as Map 8, the floor as Map 12.5; 2026-12-08 (TESTFIX39): Sable Swampmire is Map 7 since MAPORDER3)');
-ok(sh('me', '20-A-4') === BS(47) && sh('mx', '20-B-4') === BS(99) && sh('m11', '20-10') === BS(96) && sh('m11', '20-R') === BS(96), 'Maps 31-32: the Eye\'s dungeon 47 (main Map 31), the Lair\'s world boss 99 (a side map of 32 counts as 33), the Peak\'s campaign boss 96, raid 96');
+ok(sh('me', '20-A-4') === pin('me', '20-A-4', NM('me')) && sh('mx', '20-B-4') === pin('mx', '20-B-4', NM('m11') + 1) && sh('m11', '20-10') === pin('m11', '20-10', NM('m11')) && sh('m11', '20-R') === pin('m11', '20-R', NM('m11')), `the Eye's dungeon (main Map ${NM('me')}), the Lair's world boss (a side map of ${NM('m11')} counts as ${NM('m11') + 1}), the Peak's campaign boss and raid (Map ${NM('m11')}): ${sh('me', '20-A-4')}, ${sh('mx', '20-B-4')}, ${sh('m11', '20-10')}, ${sh('m11', '20-R')}`);
 { const tot = (m, k)=> H.skirmishCastle(byKey(m, k)).total, shv = (m, k)=> H.skirmishCastle(byKey(m, k)).rule;
   ok(shv('mtut', 'T-2') === BS(1) && shv('mtut', 'T-3') === BS(8) && shv('mtut', 'T-4') === BS(27), `T-2 / T-3 / T-4 Shield ${shv('mtut', 'T-2')} / ${shv('mtut', 'T-3')} / ${shv('mtut', 'T-4')}`);
-  ok(shv('mo', '0-B-1') === BS(11) && shv('mo', '0-B-4') === BS(33), `the Old Bramble (main Map 11 since MAPORDER3): skirmish 11, boss 33 (halved: 6, 17)`); // 2026-12-08 (TESTFIX39): was Map 12
+  ok(shv('mo', '0-B-1') === BS(OLD_BRAMBLE) && shv('mo', '0-B-4') === pin('mo', '0-B-4', OLD_BRAMBLE), `the Old Bramble (main Map ${OLD_BRAMBLE}): skirmish ${OLD_BRAMBLE}, its last fight x${MULT[byKey('mo', '0-B-4').kind]} (halved: ${shv('mo', '0-B-1')}, ${shv('mo', '0-B-4')})`); // 2026-12-08 (TESTFIX39): was Map 12; 2026-12-16 (TESTDEBT3): the game's number since MAPS2 / MAPS3
   console.log(`  come-back-later totals: T-2 ${tot('mtut', 'T-2')}, T-3 ${tot('mtut', 'T-3')}, T-4 ${tot('mtut', 'T-4')}, 0-B-1 ${tot('mo', '0-B-1')}, 0-B-2 ${tot('mo', '0-B-2')}, 0-B-3 ${tot('mo', '0-B-3')}, 0-B-4 ${tot('mo', '0-B-4')}`); }
 // 2026-10-19 (package CB): the card pass's curve retune gave 21-1 a Shield of its own (shieldOverride 63), so the canary reads the fight
 // without it: its old hqHp 180 still must not turn into Shield

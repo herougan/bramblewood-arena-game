@@ -64,7 +64,7 @@ ok(/function stuckFast\(c(?:, [\w, ]+)?\)\{ return !!\(c && \(c\.pinned \|\| c\.
 ok(ar && SC.skillCost('anadromous', true) === 1.4, 'Anadromous costs 1.4 (the ENG15 rework)'); }
 { const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8'));
   // 2026-10-31 (package ENG15): the owner's picks are in: Net Thrower and the new Bolas Spider (Bola), Wrong-Way Salmon (Anadromous)
-  ok(cards.filter(c=> c.effects && c.effects.bola).map(c=> c.id).sort().join() === 'bolas-spider,net-thrower,yeti-snarer,yeti-tracker' /* 2026-11-08 (CONTENT17): the Yeti Tracker throws a Bola too; 2026-11-18 (SKAUD1): Lasso merged into Bola (Yeti Snarer) */ && cards.filter(c=> c.effects && c.effects.anadromous).map(c=> c.id).join() === 'wrong-way-salmon', 'Bola on Net Thrower and the Bolas Spider, Anadromous on Wrong-Way Salmon (decisions ENG14-3 / ENG14-4)'); }
+  ok(cards.filter(c=> c.effects && c.effects.bola).map(c=> c.id).sort().join() === 'net-thrower,yeti-snarer,yeti-tracker' /* 2026-11-08 (CONTENT17): the Yeti Tracker throws a Bola too; 2026-11-18 (SKAUD1): Lasso merged into Bola (Yeti Snarer); 2026-12-16 (TESTDEBT3): SKMAP1-CARDS (owner 12-12 01:56) made the Bolas Spider The Canopy's Tangle carrier (bola 2 -> strangle bind 1, its creatorNote) */ && cards.filter(c=> c.effects && c.effects.anadromous).map(c=> c.id).join() === 'wrong-way-salmon', 'Bola on the Net Thrower, Yeti Snarer and Yeti Tracker (the Bolas Spider: Tangle since SKMAP1-CARDS), Anadromous on Wrong-Way Salmon (decisions ENG14-3 / ENG14-4)'); }
 
 // ---- X20 Anadromous -------------------------------------------------------------------------------------------------------------------
 // 2026-10-31 (package ENG15, owner Y2): reworked; the sea half now needs a Tide map too (tests/eng15-2026-10-31.js has the three states)
@@ -80,7 +80,10 @@ ok(ar && SC.skillCost('anadromous', true) === 1.4, 'Anadromous costs 1.4 (the EN
   // ---- X6: 8-8 Pitch Black --------------------------------------------------------------------------------------------------------------
   const m4 = G.CONQUEST_MAPS.find(m=> m.id === 'm4'), n88 = m4.nodes.find(x=> x.key === '8-8');
   ok(G.fightRules('m4', n88).dark === 'pitch', `8-8 (${n88.name}) is Pitch Black: miss 1 in 2`);
-  ok(G.fightRules('m4', m4.nodes.find(x=> x.key === '8-7')).dark === 'dark', 'the rest of Map 8 keeps the map\'s Darkness (1 in 4)');
+  // 2026-12-16 (TESTDEBT3): since BIOME3 / FIELD3 each fight plays the fields canonical/map-fields.json lists, and BALROAD2 (d88010d9b, 12-14) gave 8-7
+  // Stalactites + Echoes from the map's pool toward the road curve (was Darkness + Sulphur Fumes). The rule kept: every other Map 8 fight that lists Darkness is 1 in 4, none Pitch Black.
+  { const MF = require(path.join(ROOT, 'canonical', 'map-fields.json')).maps.m4.fights, rest = m4.nodes.filter(x=> x.key !== '8-8'), darkOnes = rest.filter(x=> ((MF[x.key] || {}).fields || []).includes('dark'));
+    ok(darkOnes.length >= 3 && darkOnes.every(x=> G.fightRules('m4', x).dark === 'dark') && rest.every(x=> G.fightRules('m4', x).dark !== 'pitch'), `the rest of Map 8 keeps the map's Darkness (1 in 4) where its fields list it (${darkOnes.map(x=> x.key)})`); }
 
   // ---- X25: elite +1 card ----------------------------------------------------------------------------------------------------------------
   const elite = m4.nodes.find(x=> x.kind === 'elite'), skirm = m4.nodes.find(x=> x.kind === 'skirmish');

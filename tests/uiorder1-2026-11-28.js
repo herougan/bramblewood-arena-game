@@ -39,6 +39,9 @@ async function browser(){
       const A = mk('uo-a', {arrow:1, thorns:2, pounce:1, flying:true, diurnal:1, armor:1, triggers:[{on:'onDeath', do:'drawCard', count:1}]});
       const B = mk('uo-b', {arrow:1, thorns:2, flying:true, pounce:1});
       const defs = getCardDefs(); defs['uo-a'] = A; defs['uo-b'] = B;
+      // 2026-12-16 (TESTDEBT3): CODEXDISC1 (owner 12-12 01:24) shows a skill the player has not met as (?) on every surface; the player here has met the
+      // probe's skills (coachSeen, as the game notes a met skill; tipfix1 does the same), so the order is read on named skills
+      ['diurnal', 'flying', 'pounce', 'thorns', 'arrow', 'armor'].forEach(k=> coachSeen.add('skill-' + k));
       const strip = h=> [...(h.match(/data-ik="[^"]+"/g) || [])].map(x=> x.slice(9, -1));
       const rk = k=> skillOrderRank(k);
       const lines = describeEffects(A, null, {terse:true}).map(l=> l.replace(/<[^>]+>/g, ''));

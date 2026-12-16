@@ -1,0 +1,12 @@
+[
+  {"id": "base", "ex": {}},
+  {"id": "h40f80e75b70", "ex": {"HP": 40, "FOE": {"fight": 0.8, "elite": 0.75, "boss": 0.7, "rival": 0.75}}},
+  {"id": "h45f80e75b70", "ex": {"HP": 45, "FOE": {"fight": 0.8, "elite": 0.75, "boss": 0.7, "rival": 0.75}}},
+  {"id": "h50f80e75b70", "ex": {"HP": 50, "FOE": {"fight": 0.8, "elite": 0.75, "boss": 0.7, "rival": 0.75}}},
+  {"id": "h45f80e70b70", "ex": {"HP": 45, "FOE": {"fight": 0.8, "elite": 0.7, "boss": 0.7, "rival": 0.7}}},
+  {"id": "h45f80e75b72", "ex": {"HP": 45, "FOE": {"fight": 0.8, "elite": 0.75, "boss": 0.72, "rival": 0.75}}},
+  {"id": "h50f82e75b72", "ex": {"HP": 50, "FOE": {"fight": 0.82, "elite": 0.75, "boss": 0.72, "rival": 0.75}}},
+  {"id": "h45f78e72b70", "ex": {"HP": 45, "FOE": {"fight": 0.78, "elite": 0.72, "boss": 0.7, "rival": 0.72}}},
+  {"id": "h45lowshell", "ex": {"HP": 45, "FOE": {"fight": 0.8, "elite": 0.75, "boss": 0.7, "rival": 0.75}, "SHELLS": {"fight": [8, 14], "rival": [8, 14], "elite": [20, 30], "boss": [35, 50]}}},
+  {"id": "h45lowprice", "ex": {"HP": 45, "FOE": {"fight": 0.8, "elite": 0.75, "boss": 0.7, "rival": 0.75}, "PRICE": {"card": [35, 45, 60, 80], "boon": 60, "relic": 100, "trim": 40}}}
+]

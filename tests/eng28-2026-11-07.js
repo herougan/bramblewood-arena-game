@@ -120,7 +120,7 @@ ok(/newEffects\.devour\.grant = c\.effects\.devour\.grant/.test(app) && /if\(p\.
   const src = app.slice(a, b) + app.slice(ta, tb) + JSON.stringify((app.match(/const CHIP_FALLBACK_SKILLS = \[[^\]]*\]/) || [''])[0]);
   const handled = k=> new RegExp('\\be\\.' + k + '\\b|[\'"]' + k + '[\'"]').test(src);
   ok(!handled('poisonBarbs') && handled('thorns') && handled('pounce') && handled('sonar'), 'Poison Barbs had no pip (it gets the default one); Thorns, Pounce, Sonar keep their own');
-  ok(/eng28GenericPips\(e, out, bopts, n1\);/.test(app) && /const ENG28_PIP_OPT_OUT = new Set\(\['mulligan', 'leader', 'archerStyle', 'hatchling', 'fodder'\]\);/.test(app), 'every other skill gets a pip; the opt-outs are listed'); }
+  ok(/eng28GenericPips\(e, out, bopts, n1\);/.test(app) && /const ENG28_PIP_OPT_OUT = new Set\(\['mulligan', 'archerStyle', 'hatchling', 'fodder'\]\);/.test(app) /* 2026-12-16 (TESTDEBT3): 'leader' is the Natural Leader skill since SKNEW1 and gets its pip */, 'every other skill gets a pip; the opt-outs are listed'); }
 
 // ---- 23:35 #11 Sonar / Keen Sense ----------------------------------------------------------------------------------------------
 ok(/sonar:       \{from:8, darkMap:true\}/.test(app) && /keenSense:   \{from:8, darkMap:true\}/.test(app) && /SKILL_REVEAL_MAP\[k\]\.darkMap/.test(app), 'Sonar and Keen Sense read "?" until Map 8 or a dark map');

@@ -178,7 +178,7 @@ async function browser(){
     const last = s1 ? s1.items[s1.items.length - 1] : '';
     ok(s1 && s1.items.length === 8 && s1.items.some(x=> /is-item/.test(x)), `B1. eight rewards: XP, three currencies, two raid cards, the Bonus Raid Ticket, the title (${s1 && s1.items.length})`);
     ok(s1 && /^w-1 is-xp\|.*\+500XP$/.test(s1.items[0]) && /is-title/.test(last) && /Goliath-Slayer/.test(last), `1. XP first, the title last (${s1 && [s1.items[0], last].join(' / ')})`);
-    ok(s1 && s1.items.some(x=> new RegExp('is-currency.*\\+' + s1.paid.gold + '.*Maple Leaves').test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.dust) && /Magic Dust/.test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.metal) && /Metal/.test(x)) && s1.items.filter(x=> /is-card/.test(x)).length === 2, `B1. every currency (as paid: ${s1 && JSON.stringify(s1.paid)}) and both cards are on it`);
+    ok(s1 && s1.items.some(x=> new RegExp('is-currency.*\\+' + s1.paid.gold + '.*Maple Leaves').test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.dust) && /Magic Dust/.test(x)) && s1.items.some(x=> x.includes('+' + s1.paid.metal) && new RegExp('\\+' + s1.paid.metal + '\\s*Ore$').test(x)) /* 2026-12-16 (TESTDEBT3): ECON3 (ECON2B-3) shows the wallet's metal as Ore; the key stays metal */ && s1.items.filter(x=> /is-card/.test(x)).length === 2, `B1. every currency (as paid: ${s1 && JSON.stringify(s1.paid)}) and both cards are on it`);
     ok(s1 && /has fallen!/.test(s1.title) && s1.tier === 'Top 1%' && s1.boss, 'B1. the title, the Top 1% badge and the Goliath');
     ok(s1 && s1.claimed && s1.gold === s1.paid.gold, `B1. the claim is recorded and paid (+${s1 && s1.gold} gold, ${s1 && s1.paid.gold} after ECON1)`);
     await pg.mouse.click(30, 30); await pg.waitForTimeout(300);
