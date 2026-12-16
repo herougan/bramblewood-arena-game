@@ -18,6 +18,7 @@ const FIND = `(()=>{ const out = []; ${L.HELPERS} const H = innerHeight; const h
   const inView = r=> r.bottom > 0 && r.top < H && r.right > 0 && r.left < W;
   const clip = (e, r)=>{ for(let p = e.parentElement; p && p !== document.body; p = p.parentElement){ const c = getComputedStyle(p); if(/(auto|scroll|hidden|clip)/.test(c.overflowX + c.overflowY)){ const q = p.getBoundingClientRect(); const ix = Math.min(r.right, q.right) - Math.max(r.left, q.left), iy = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top); if(ix < Math.min(6, r.width) || iy < Math.min(6, r.height)) return true; } } return false; };
   const pinned = e=>{ for(let p = e; p && p !== document.body; p = p.parentElement){ const c = getComputedStyle(p).position; if(c === 'fixed' || c === 'sticky') return p; } return null; };
+  const layered = (x, y)=>{ const p = pinned(x), q = pinned(y); return !!p !== !!q || (!!p && p !== q && getComputedStyle(p).position === 'sticky' && getComputedStyle(q).position === 'sticky'); };
   const boxes = []; const seen = new Set();
   document.querySelectorAll('button, a[href], input, select, textarea, [role=button], [role=tab]').forEach(e=>{ if(vis2(e)) boxes.push(e); });
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while(n = tw.nextNode()){ const p = n.parentElement; if(!p || !n.nodeValue.trim() || /^(SCRIPT|STYLE|OPTION|NOSCRIPT)$/.test(p.tagName) || seen.has(p)) continue; seen.add(p); if(vis2(p) && !p.closest('button, a[href], [role=button], [role=tab]')) boxes.push(p); }
@@ -33,7 +34,7 @@ const FIND = `(()=>{ const out = []; ${L.HELPERS} const H = innerHeight; const h
     const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top); if(ix <= 3 || iy <= 3) continue;
     const small = Math.min(a.r.width * a.r.height, b.r.width * b.r.height); if(ix * iy < 0.3 * small) continue;
     const ca = a.e.closest('.card-tile, .board-card, .hand-card, [data-uid], .rank-hex'), cb = b.e.closest('.card-tile, .board-card, .hand-card, [data-uid], .rank-hex'); if(ca && ca === cb) continue; /* parts of one card sit on its art by design */
-    if(isOverlay(a.e) !== isOverlay(b.e) || covered(a) || covered(b) || (pinned(a.e) !== pinned(b.e))) continue; /* two things in different pinned layers, or one pinned and one scrolling (header, sticky tabs over content), is layering, not a clash */
+    if(isOverlay(a.e) !== isOverlay(b.e) || covered(a) || covered(b) || layered(a.e, b.e)) continue; /* two things in different pinned layers, or one pinned and one scrolling (header, sticky tabs over content), is layering, not a clash */
     out.push({kind: 'overlap', msg: id(a.e) + ' "' + (a.e.textContent || '').trim().slice(0, 18) + '" x ' + id(b.e) + ' "' + (b.e.textContent || '').trim().slice(0, 18) + '" ' + Math.round(ix) + 'x' + Math.round(iy)}); }
   if(document.documentElement.scrollWidth > W + 2) out.push({kind: 'page-wide', msg: 'scrollWidth ' + document.documentElement.scrollWidth + ' > ' + W});
   const seenM = new Set(); return out.filter(x=>{ const k = x.kind + x.msg; if(seenM.has(k)) return false; seenM.add(k); return true; }).slice(0, 40); })()`;
