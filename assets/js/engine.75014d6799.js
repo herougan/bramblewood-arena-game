@@ -32189,7 +32189,6 @@ const TEXT =  {
   "ui.econ4-bought": "Bought {name}",
   "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf",
   "ui.ex-act": "Act {n}/3",
-  "ui.ex-again": "Tap again to confirm",
   "ui.ex-army-aria": "{n} cards, {relics} relics. Open the army.",
   "ui.ex-b-armor": "Armor +2",
   "ui.ex-b-flying": "Flying",
