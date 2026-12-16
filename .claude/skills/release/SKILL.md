@@ -41,7 +41,7 @@ The two shas: Vercel `list_deployments` (project bramblewood-arena, target produ
 ## After the push, in the background (`run_in_background`)
 ```bash
 node tests/run.js --full                              # the one full unit run of the batch
-node tests/card-matrix.js                             # review golden diffs, then --update once and commit tests/golden/card-matrix.json
+node tests/card-matrix.js                             # review golden diffs, then --update once and commit tests/golden/card-matrix.json.gz
 node tests/run.js --e2e --only e2e                    # or at least ui_smoke, flows and the batch's e2e scripts
 ```
 Wait for the completion notice; do not poll with `tail`. Failures are fixed in the next batch. Revert test-written screenshots before committing (see `merge-and-test`, step 3). Then `python3 tools/shot.py` on the changed screens.

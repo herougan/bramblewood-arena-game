@@ -1,0 +1,47 @@
+/* PUZZLE1 mock (2026-12-16): the five World 1 puzzle kinds on the UISWEEP tokens. Mock only, no game code. */
+@import url(../uisweep-mock/tokens.css);
+/* the ui-craft ladders over the UISWEEP tokens: type 12 / 15 / 18 / 22 / 30, every tap 44 px */
+:root{--fs-xs:12px;--fs-s:12px;--fs-m:15px;--fs-l:18px;--fs-xl:22px;--fs-2xl:30px;--tap:44px}
+.btn.sm{height:44px}
+.wrap{position:absolute;inset:0;padding:calc(var(--tap) + var(--sp-5)) var(--sp-4) var(--sp-4);display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);overflow:hidden}
+.col{width:min(440px,100%);height:100%;display:flex;flex-direction:column;gap:var(--sp-3)}
+.grow{flex:1;min-height:0}
+.row{display:flex;align-items:center;gap:var(--sp-3)}
+.px{image-rendering:pixelated}
+.sub{color:rgba(246,231,198,.86);font-size:var(--fs-m);line-height:1.4}
+.hint{color:rgba(246,231,198,.78);font-size:var(--fs-s)}
+/* the title: the house sign, the kind's glyph first */
+.ptitle{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center}
+.ptitle .sign{font-size:var(--fs-xl)}
+.ptitle .sign i{font-style:normal;font-size:22px}
+/* stars: earned gold, still to earn hollow */
+.stars{display:inline-flex;gap:2px;font-size:18px;line-height:1}
+.stars .off{filter:grayscale(1) brightness(.6);opacity:.55}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border-radius:var(--r-pill);background:rgba(26,17,9,.7);border:1px solid var(--glass-line);font:800 var(--fs-s)/1.2 var(--font-display);color:#f6e7c6;font-variant-numeric:tabular-nums}
+.chip img{width:20px;height:20px;image-rendering:pixelated;border-radius:4px}
+/* the reward: a face-down card in its rarity rim (the first reveal stays a surprise) */
+.reward{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:var(--glass-2);border:1px solid var(--glass-line)}
+.fdown{position:relative;width:38px;height:52px;flex:none;border-radius:6px;border:3px solid var(--rim,#9aa58a);background:repeating-linear-gradient(45deg,#6b4a22 0 6px,#5a3d1b 6px 12px);box-shadow:var(--elev-1)}
+.fdown::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:800 18px var(--font-display);color:#f3e8cf;text-shadow:0 1px 0 #000}
+.r-common{--rim:#b9b9a8}.r-uncommon{--rim:#5fb562}.r-rare{--rim:#4f8fe0}.r-veryrare{--rim:#a46be0}
+.reward b{font:800 var(--fs-m)/1.2 var(--font-display);color:#fff3d6;display:block}
+.reward span{font-size:var(--fs-s);color:rgba(246,231,198,.82)}
+/* dialogue dock: the game's playDialogue look, simplified */
+.dlg{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3)}
+.dlg .face{width:52px;height:52px;flex:none;border-radius:var(--r-m);border:2px solid var(--gold);background:#3b2a14 center/86% no-repeat;image-rendering:pixelated}
+.dlg .who{font:800 var(--fs-s) var(--font-display);color:var(--gold)}
+.dlg p{font-size:var(--fs-m);color:#fff3d6;line-height:1.4}
+/* small card face (no name strip under 104 px; the name lives in aria-label) */
+.cmini{position:relative;width:58px;flex:none;border-radius:8px;padding:3px;background:linear-gradient(180deg,#f8eed4,#e6d6aa);border:3px solid var(--rim,#9aa58a);box-shadow:var(--elev-1);color:var(--ink)}
+.cmini .art{height:50px;border-radius:5px;background:#cfe0b8 center/cover no-repeat;image-rendering:pixelated}
+.cmini .st{display:flex;justify-content:space-between;font:800 12px/1 var(--font-display);margin-top:3px;font-variant-numeric:tabular-nums}
+.cmini .cost{position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;background:#6b4a22;color:#fff3d6;display:grid;place-items:center;font:800 12px var(--font-display);border:2px solid var(--gold)}
+.cmini .stat{position:absolute;right:-6px;top:-7px;min-width:22px;height:22px;padding:0 4px;border-radius:var(--r-pill);background:#2f5f8a;color:#fff;display:grid;place-items:center;font:800 12px var(--font-display);border:2px solid #cfe6ff}
+/* glints: the one moving thing on the hidden-things map */
+.glint{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.glint::before{content:"";width:8px;height:8px;border-radius:50%;background:radial-gradient(#fffbe0,#e9e27a 45%,rgba(233,226,122,0) 72%);box-shadow:0 0 10px 4px rgba(214,255,150,.45)}
+.glint::after{content:"";position:absolute;width:22px;height:22px;background:conic-gradient(from 45deg,transparent 0 10%,rgba(255,251,220,.9) 12% 13%,transparent 15% 35%,rgba(255,251,220,.9) 37% 38%,transparent 40% 60%,rgba(255,251,220,.9) 62% 63%,transparent 65% 85%,rgba(255,251,220,.9) 87% 88%,transparent 90%);border-radius:50%;opacity:.75;animation:tw 2.4s ease-in-out infinite}
+.glint.dim::after{opacity:.35;animation-delay:1.1s}
+@keyframes tw{0%,100%{transform:scale(.7) rotate(0)}50%{transform:scale(1.05) rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){ .glint::after{animation:none} }
+@media (min-width:900px){ .col{width:min(520px,100%)} }

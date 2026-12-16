@@ -168,6 +168,25 @@ Otherwise take the summary as the report: the changed cards are `changed` in the
 There is a short report: what moved, by how much, and why, with the data file named. Owner calls go to `docs/decisions.json`. Only the result doc goes to the Project, not the working notes.
 
 
+## Maps 21-40: the one-hour cycle (PHIL1, 2026-12-16)
+Owner 12-16 23:47: "spin off a new agent to define and cut down the different activities done to achieve this, cutting the time down to 1h max." One cycle = design checks, cards, decks, one measured retune round, in that order (the road building order below). The owner's rules are `docs/project-state.md` "Design philosophy". Times: "measured" = a run named; "estimate" otherwise.
+
+| # | Step | Command | Agent | Files | Today | Cycle |
+|---|---|---|---|---|---|---|
+| 1 | Premiere layout: every map 1-4, one new skill in fight 1 | `node tools/philosophy/check.js` (P4, the game's premiere plan, 7 s) + `node tools/skalign/check.js 40` (12 s) + `node tests/skspread2-2026-12-15.js` (12 s); edit only flagged maps | card-data-editor | `canonical/map-skills.json` | PREMIER2: about 30 min, brief to last commit (measured, commits 23:24-23:35 plus reading) | 5 |
+| 2 | Card assignment: the layout's carriers on each list, no special animal twice | same runs: skalign MISSING / BEFORE PREMIER / TO REMOVE, check.js P2; move only flagged cards | card-data-editor | `canonical/map-pools.json` | SKALIGN-style pass: 60+ (estimate) | 10 |
+| 3 | Card numbers: refit the moved cards only | `tools/pipeline/run.sh refit --dry --ids=<moved ids>` (with the `=`: without it the ids read as `true`), then without `--dry`; check.js P1 (skills a card); owner cards flagged, never moved | balance-analyst | `canonical/cards.json` via the pipeline | whole pipeline 30-60 (estimate) | 10 |
+| 4 | Skirmish decks: refill fights whose list changed | `skirmish_pass.js curve 50 --from=<A base> --only=<changed maps> --decks-only --keep-leaders --keep-first --keep-size --pool --distinct --maxmap=40`, then `--only 'skir1\|skspread2\|bal7-\|philosophy1'` | balance-analyst | road decks via `skirmish_pass apply` | 20-40 (estimate) | 10 |
+| 5 | Road measure, A (7300) and B (9100) side by side | `gh workflow run road-measure.yml --ref balroad10 -f maxmap=40 -f games=400 -f seed=7300` (and `seed=9100`): the `maxmap` input is on branch balroad10 (or its merged successor) until it merges; the base workflow still hard-codes `--maxmap=20`. Read `tools/ci/road_summary.js` | balance-analyst | `docs/balance/skirmish-pass-<tag>.jsonl` | 3.5 (A0, run 49828081183) and 5.1 (B0, run 49828090368), measured | 5 |
+| 6 | One retune round, biggest gaps first | BALROAD11's scan on A, sequential (below); accept on B | balance-analyst | road decks, `shieldOverride` | round 1: 14 trial runs 15:09-15:48 UTC = 39 min, measured (balroad11-try) | 20 |
+
+Cuts that make the hour:
+- **GitHub, never the box:** every measure is road-measure.yml (20 shards; Maps 0-40 at 400 games took 4.3 min, run 49825706497). The 2-core box measured Maps 0-20 at 400 games in about 25 min (above); it runs only the checks and the tools.
+- **Stop early (sequential):** a retune trial plays 100 games on A first (a quarter of the cost, about +/-10 points); a trial more than 10 points further from target than the base, or a fight already in band by 10+, stops there. Survivors play the full 400 on A; only the pick plays B (9100), once, and stays only if it closes the gap by 2+ points (`docs/evaluation-protocol.md` section 4: tune 7300, accept 9100, one fresh seed read once for the report, at the end of the night, not each hour).
+- **Checks replace audits:** steps 1-3 were design packages that read the panel by hand; the three checks (about 30 s together) say which maps and cards to touch, and only those move.
+- **Cache:** a check or measure whose inputs did not change is not re-run (`tests/run.js` skips identical inputs; a road measure is reused while decks, cards and engine are unchanged, reported as cached).
+- **Once, not hourly:** Maps 22-37 play only the Map 21 and Map 24 reference decks (BALROAD11 log 23:25); rebuild them on the current map order (`bash tools/road50/ref_decks.sh decks`, `node tools/road50/bake_ref_decks.js`) before the first cycle, or every cycle chases the wrong player.
+
 ## Road building order (owner 2026-12-01 00:00)
 "when building the road, tune by design FIRST (w/ good spread), skill budgeting SECOND, then simulation tuning THIRD. Make sure skills like resources with tertiary effects are measured effectively and correctly such as delivery and a skill that gives all allies +N armour until end of turn when ready."
 1. Design: each map's lists and decks chosen for a good spread of roles, skills and costs.
