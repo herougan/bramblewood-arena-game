@@ -89,6 +89,18 @@ def build(root, out_dir, cards, maps, bf):
     ar = _png(A('areas')) + [f for f in (A('splash.png'), A('splash_depth.png')) if os.path.exists(f)]
     it, sh = native('areas', 'ag-areas.webp', ar, group=lambda f: 'Splash' if 'splash' in f else 'Areas')
     tab('areas', 'Areas', 'art/areas: the home-screen place pictures, and the splash art.', 1, 0.5, it, sh)
+    # --- map icons (2026-12-16, ART20): every kind of map stop, painted sprite where there is one, else its Fluent emoji; tools/art/map_icons.json
+    mi = json.load(open(os.path.join(root, 'tools', 'art', 'map_icons.json'), encoding='utf-8'))
+    at = json.load(open(os.path.join(root, 'tools', 'emoji', 'atlas', 'fluent.json'))); atim = Image.open(os.path.join(root, 'tools', 'emoji', 'atlas', 'fluent.webp')).convert('RGBA')
+    def mi_img(a):
+        if a.startswith('emoji:'):
+            i = at['keys'].index(a[6:]); x, y = (i % at['cols']) * at['pitch'] + at['pad'], (i // at['cols']) * at['pitch'] + at['pad']; return atim.crop((x, y, x + at['cell'], y + at['cell']))
+        return Image.open(A(a + '.png')).convert('RGBA')
+    ims = [(r['id'], mi_img(r['art'])) for r in mi]; pos, size = _grid(out_dir, 'ag-mapicons.webp', ims, 96, 10, 85)
+    its = [{'n': r['name'], 'f': ('art/%s.png' % r['art']) if not r['art'].startswith('emoji:') else 'Fluent emoji ' + r['art'][6:], 'w': 256 if not r['art'].startswith('emoji:') else 64, 'h': 256 if not r['art'].startswith('emoji:') else 64,
+            'sh': 'ag-mapicons.webp', 'x': pos[r['id']][0], 'y': pos[r['id']][1], 'cw': 96, 'ch': 96, 'g': 'In use' if r['status'].startswith('in use') else 'Prepared (future)',
+            'u': r['status'] + '. Used: ' + r['where'] + '.' + (' Painted version later, prompt: ' + r['prompt'] if r['prompt'] else ''), 'q': r['id'] + ' ' + r['status']} for r in mi]
+    tab('mapicons', 'Map icons', 'Every kind of map stop and its icon, drawn alone with no tile: a painted sprite (art/areas) where there is one, else a Fluent emoji stand-in with a prompt for a painted version. Source: tools/art/map_icons.json.', 1, 1, its, {'ag-mapicons.webp': list(size)})
     it, sh = native('npc', 'ag-npc.webp', _png(A('npc'))); tab('npc', 'NPCs', 'art/npc: the people and creatures you meet on the road.', 1, 1, it, sh)
     it, sh = native('raids', 'ag-raids.webp', _png(A('raids')))
     skipped = [os.path.basename(f) for f in glob.glob(A('raids', '*')) if not f.endswith('.png')]

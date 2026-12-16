@@ -4,10 +4,57 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**SKALIGN1-1. Fork premieres on Map 16, but Fork is for octopi only** · Decide · Balance · asked 2026-12-16
+- Your sheet premieres Fork on Map 16 (The Long Grass) and no card there is an octopus. SKMAP1-2 a (12-14) kept Fork octopus-only and left Map 16 without a carrier. Built and measured: Pronghorn Racer + Fork leaves the road unchanged (Swift stays its Level 1 skill). Not applied. Default c.
+  - a) Pronghorn Racer gets Fork
+  - b) An octopus joins The Long Grass list
+  - c) Fork leaves Map 16's sheet row and premieres where an octopus is (Map 14)
+- **Default:** c
+
+**SKALIGN1-2. 11 skills first appear on a map but are on no sheet row** · Decide · Skills · asked 2026-12-16
+- These skills first appear on these maps' cards, but your Maps 0-40 sheet (canonical/map-skills.json) has no row for them: Map 14 Leader, Map 18 Pack Leader, Map 22 Frostbite, 23 Octolash, 24 Fletcher, 27 Embolden Hit, 28 Loyal, 30 Enfeeble Hit, 31 Unearth, 38 Archer and Herbalist. The panel shows them as "to remove". For each: add it to the sheet on that map, or take it off those cards in your card pass.
+  - a) Add them all to the sheet where they appear
+  - b) I'll decide per skill in my card pass
+- **Default:** b
+
 **CPULUMBER1-2. Auto-play: win more, or see the big leader more often?** · Choose · Battle · asked 2026-12-16
 - Your 11-02 ask (FIX6): leaders like the Drowned Matriarch should get played. FIX6 saved Lumber up to 2 turns; a 3-4 Lumber leader then landed in about 1 game in 3 and those decks won 13-15%. Now Auto-play pitches for a leader only when that pitch pays for it: dragon decks win about 44%, but the leader lands in about 1 game in 11 (round 6). No tested middle rule kept the wins. The lasting fix is leader prices (LEADSKILL1).
   - a) Keep the new rule (shipped).
   - b) Back to FIX6's 2-turn save.
+- **Default:** a
+
+**ROGUE2-1. Expedition (roguelite): the run map's shape?** · Choose · Modes · asked 2026-12-16
+- Claude's pick, built first: lanes, 3 acts of 3 lanes x 4 rows, move to the same or a neighbouring lane, boss on top, one act per phone screen. The spec lists all 10 shapes with a line each (section 3 and its appendix). Pick another and stage 2 changes the map generator only.
+  - a) Lanes (built)
+  - b) Doors
+  - c) Fixed line
+  - d) Y-road
+  - e) Mini Conquest maps
+  - f) Endless climb
+  - g) Hub and spokes
+  - h) Territory
+  - i) Map cards
+  - j) Board game
+- **Default:** a
+
+**ROGUE2-2. Expedition: how does a run's 16-card army start?** · Choose · Modes · asked 2026-12-16
+- Claude's pick, built first: three themed starters (Riverbank, Skyward, Bogland; Maps 1-6 cards, Level 1, each wins Act 1's first fight 85-90%), three more unlocked in the Ledger. The other 9 options are in the spec (section 2 and its appendix).
+  - a) Three themed (built)
+  - b) Draft
+  - c) Your own deck
+  - d) Tutorial side + random
+  - e) Spirit families
+  - f) Daily fixed
+  - g) 8 fixed + 8 drafted
+  - h) Random with re-rolls
+  - i) Archetype starters
+  - j) 10 cards + 6 picks
+- **Default:** a
+
+**ROGUE2-3. Expedition: Awakening names and wording (yours)** · Name · Skills · asked 2026-12-16
+- The run's strongest rewards (BOON1 Awakenings: you pick a trigger and an effect for a card) are your skills' territory. Stage 2-7 build without them (relics reuse the 19 Wildpaths perks, boons reuse run-only card copies); stage 8 adds Awakenings once you name them. The spec's section 6 lists the triggers and effects with placeholder names.
+  - a) I'll name them later; build the rest
+  - b) Use the placeholder names for now
 - **Default:** a
 
 **PERFTEL1-1. Player-side speed data: apply the perf_events table ("apply it")** · Approve · Supabase · asked 2026-12-16
@@ -41,7 +88,61 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - b) Leave them too hard
 - **Default:** a
 
+**BUGSWEEP1-1. Should your own heals skip your Undead units?** · Rule · Battle rules · asked 2026-12-16
+- A heal hurts an Undead unit (ENG26). Heals that pick a random hurt ally (your bramble's mend, Nurse, Herb Refinery) can pick your own Undead and hurt or kill it. The fuzzer saw a bramble kill its own Ashbone Ghoul. Heals that hit everyone (Spring Rain) are not asked about.
+  - a) Picked heals skip your Undead units (they still hurt an enemy's)
+  - b) Keep it: any heal hurts any Undead
+- **Default:** a
+
 ## Decided
+
+**ECON2B-1. What an Expedition run pays into the main game** · Decide · Economy · asked 2026-12-16 · decided k
+- Shells, run cards and boons stay in the run (ROGUE2). Guests can play it, so any Leaves, Dust or cards would be a farm. My pick: the day's first finished run gives 20 Trek points (40 for a full clear; at most 8 tiers a month, about 120 Leaves, 120 Dust, 1-2 packs), and Ledger milestones give card backs, frames and titles.
+  - a) A title for the first full clear only
+  - b) Trek points for the day's first run + Ledger cosmetics
+  - c) Leaves by score, capped
+  - d) Dust by score, capped
+  - e) One card from the final army a day (signed in)
+  - f) A pack for a weekly full clear (signed in)
+  - g) A cosmetic-only Expedition shop
+  - h) A Wildpaths perk rank per milestone
+  - i) Gold Leaves for the daily board's top 10%
+  - j) A road starter deck per Ledger starter
+  - k) The week's first full clear: one card pick; Ledger milestones: cosmetics
+- **Default:** b
+
+**ECON2B-2. Idle Dust: a player who keeps one deck holds 19.9k spare on day 30** · Decide · Economy · asked 2026-12-16 · decided b
+- Sim, free casual player: 19.9k Dust idle on day 30 against a 12.2k Forge bill; a player who rebuilds every map needs all of it (22.6k). Nothing but levels spends Dust before Map 24. My pick: Foil and Hex finishes open with the Forge (Map 11) at 400 Dust + 200 Leaves and 600 + 300 (was 220 + 550 and 330 + 825, Map 24): idle Dust 19.9k -> 2.0k, pace and cover unchanged.
+  - a) Nothing: it banks for Maps 21-30
+  - b) Foil and Hex from Map 11, priced in Dust
+  - c) Half the first-clear Dust before Map 11 paid as Leaves
+  - d) Duplicate protection in packs (changes DV4)
+  - e) Melt extra copies at half
+  - f) Levels 7-8 from Map 21
+  - g) Max Energy without Materia
+  - h) Craft a chosen pack card for Dust
+  - i) Mastery stars: Dust past the gate buys a cosmetic star
+  - j) Every Forge step +50%
+- **Default:** b
+
+**ECON2B-3. The wallet's Metal shares its name with the in-fight Metal** · Decide · Economy · asked 2026-12-16 · decided b
+- Wallet Metal (Forge tiers, 15 in all) and the fight resource Metal (Lumber, Stone, Metal) are two things with one name and the same word on cards and the Forge. A rename is a label and its 12 translations; nothing else changes.
+  - a) Forge Iron
+  - b) Ore
+  - c) Keep "Metal"
+- **Default:** c
+
+**ECON2B-4. Packs on sale from the first map of their series; the Tidemire Chest pays no Metal** · Decide · Economy · asked 2026-12-16 · decided a
+- Leaves banked 2,262 before the first pack (the Cart is on Map 5), then 40 packs went in one day; Pack 2's series starts on Map 7 but the Chest was sold from Map 8. The Chest's 1 Metal made Metal pile up (71 against 15 of sinks).
+  - a) Pouch from Map 3, Chest from Map 7, Chest Metal 0
+  - b) As built
+- **Default:** a
+
+**ECON2B-5. Laurels get their first sink; the guest Shop names the sign-in reward** · Decide · Economy · asked 2026-12-16 · decided a
+- Laurels (PvP) have no spend site in the code. A guest cannot buy packs and on day 30 holds 12,455 Leaves with nothing saying so.
+  - a) A Laurel shelf (6 cosmetics, 40-150 Laurels, earned only) and a guest Shop line "Sign in to spend your N Leaves"
+  - b) As built
+- **Default:** a
 
 **CPULUMBER1-1. Your leader on Auto-play: save Lumber for it, or spend?** · Decide · Battle · asked 2026-12-16 · decided a
 - A seat the engine plays for you (Auto-play, the sims' reference player, a PvP ghost) kept its Lumber for its leader up to 2 turns and pitched for it from 3 short (FIX6). Dragon-led decks then won 13% where the same deck with no leader won 44%; the held turns cost the turn's play. Measured 6 rules on two decks, 1,100-2,200 games each.
@@ -809,6 +910,14 @@ _Generated from `decisions.json` (2026-12-16). The hub has a searchable, filtera
   - c) Map 50 (the Babel Spire)
 - **Default:** a
 - **Outcome:** Decided by Claude under the standing order ("Clear all my decisions and decide by yourself"): a) Map 45, as you said ("after Map 45 maybe"); it waits until Map 45 is charted.
+
+**PACKFAC1-1. World 1 and the Hamper** · Decide · Packs · asked 2026-12-16 · decided 2026-12-16
+- World 1 (Packs 1-5 plus the Hamper's 8 cards, 5 cards, 135 Maple Leaves, Pack 6 odds) is sold and shown first once Map 41 is cleared. The Hamper leaves the shop from then on: two near-twin packs confuse. Before Map 41 nothing changes. 135 is the same value per card as Packs 1-5, no discount.
+  - a) Hamper leaves when World 1 opens, 135
+  - b) Keep both
+  - c) World 1 at about 109 (20% off)
+- **Default:** a
+- **Outcome:** Decided by Claude (owner 12-16 09:26: "a differentiated product that's not confusing"): a). The Hamper stays in the pack table, so history and Buy again still read it.
 
 **PACKS4-3. What Series 0 holds** · Decide · Cards · asked 2026-12-06 · decided 2026-12-06
 - Every card gets a set: Series 0 or Factions (the Factions pool, later the sub-factions). Series 0 can hold every other card first obtainable on Maps 0-40: Packs 1-5, the Hamper, the Mystery Booster, starter cards, skirmish rewards, Specials, Nest and raid cards (581). Or only your list: packs, Hamper, Mystery, starter and challenge rewards (424); skirmish rewards and Specials wait for a later call.

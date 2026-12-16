@@ -1,0 +1,186 @@
+[
+ {
+  "id": "arena",
+  "name": "The Arena",
+  "where": "Conquest map spot (Map 11), Arena tab",
+  "status": "in use",
+  "art": "areas/arena",
+  "prompt": null
+ },
+ {
+  "id": "daily",
+  "name": "Daily dungeon entrance",
+  "where": "Side-map entrance on maps with a daily dungeon",
+  "status": "in use",
+  "art": "areas/daily",
+  "prompt": null
+ },
+ {
+  "id": "nest",
+  "name": "Nest",
+  "where": "Conquest map spot (Map 5)",
+  "status": "in use",
+  "art": "areas/nest",
+  "prompt": null
+ },
+ {
+  "id": "raid",
+  "name": "Raid Banner",
+  "where": "Conquest map spot (Map 13), Raid tab",
+  "status": "in use",
+  "art": "areas/raid",
+  "prompt": null
+ },
+ {
+  "id": "market",
+  "name": "Market stall",
+  "where": "Map stop kind: shops (Traveller's Cart, Gilded Caravan, Ember Peddler); painted, not yet wired to all shops",
+  "status": "in use",
+  "art": "areas/market",
+  "prompt": null
+ },
+ {
+  "id": "forge",
+  "name": "The Forge",
+  "where": "Conquest map spot (Map 11), Forge tab",
+  "status": "in use (stand-in: hammer emoji)",
+  "art": "emoji:1f528",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a stone forge with a glowing furnace and an anvil on a stump, one bright accent of ember orange, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "gate",
+  "name": "Side-map gate",
+  "where": "Side-map entrance (cave / gate)",
+  "status": "in use (stand-in: door emoji)",
+  "art": "emoji:1f6aa",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, an arched stone gate with a wooden door and a hanging lantern, one bright accent of lantern yellow, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "dungeon",
+  "name": "Co-op dungeon",
+  "where": "Conquest map spot (co-op dungeon)",
+  "status": "in use (stand-in: pick emoji)",
+  "art": "emoji:26cf",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a cave mouth with stairs down and a glowing teal lantern, one bright accent of teal glow, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "smith",
+  "name": "Smith",
+  "where": "Not on a map yet (Smith spot is planned)",
+  "status": "prepared (stand-in: hammers emoji)",
+  "art": "emoji:2692",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, an anvil and a fitted breastplate on a stand, one bright accent of steel blue, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "fight",
+  "name": "Fight (skirmish)",
+  "where": "Expedition and conquest stop: a fight",
+  "status": "prepared",
+  "art": "emoji:1f43e",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a trampled round clearing with a torn banner and paw prints, one bright accent of red, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "elite",
+  "name": "Elite",
+  "where": "Expedition stop: an elite (pays a boon); conquest elite fights",
+  "status": "prepared",
+  "art": "emoji:1f480",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a horned skull totem on a mossy stone plinth, one bright accent of bone white and red eyes, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "boss",
+  "name": "Boss",
+  "where": "Expedition and conquest boss node",
+  "status": "prepared",
+  "art": "emoji:1f451",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a great crowned stone seat on a rocky ledge, one bright accent of gold, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "event",
+  "name": "Event",
+  "where": "Expedition stop: an event",
+  "status": "prepared",
+  "art": "emoji:2753",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a small wooden signpost with a glowing question mark rune, one bright accent of violet, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "peddler",
+  "name": "Peddler (Old Cinder)",
+  "where": "Expedition stop: the shop",
+  "status": "prepared",
+  "art": "emoji:1f3ee",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a pedlar's cart with hanging paper lanterns, one bright accent of ember orange, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "camp",
+  "name": "Camp",
+  "where": "Expedition stop: Rest or Train; the Camp spot on Map 0",
+  "status": "prepared",
+  "art": "emoji:26fa",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a small tent with a campfire and a bedroll, one bright accent of fire orange, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "relic",
+  "name": "Relic",
+  "where": "Expedition: a relic pick after a boss",
+  "status": "prepared",
+  "art": "emoji:1f52e",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a glowing crystal on a carved stone altar, one bright accent of cyan, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "chest",
+  "name": "Treasure",
+  "where": "Future: hidden chest / curio on a map",
+  "status": "prepared",
+  "art": "emoji:1f4e6",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a banded wooden chest half open on a grass tile, one bright accent of gold, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "quest",
+  "name": "Quest board",
+  "where": "Conquest map spot (Quest Board, Notices)",
+  "status": "prepared",
+  "art": "emoji:1f4cc",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a wooden notice board with pinned papers, one bright accent of red, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "farm",
+  "name": "Farm",
+  "where": "Far future: the player's own map (production)",
+  "status": "prepared",
+  "art": "emoji:1f33e",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a small fenced vegetable plot with a scarecrow, one bright accent of green, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "mine",
+  "name": "Mine",
+  "where": "Far future: the player's own map (production)",
+  "status": "prepared",
+  "art": "emoji:26cf",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a timber-framed mine entrance with a ore cart, one bright accent of copper, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "tent",
+  "name": "Home camp",
+  "where": "Far future: the player's own map",
+  "status": "prepared",
+  "art": "emoji:1f3d5",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a patched tent beside a log and a cooking pot, one bright accent of warm yellow, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "well",
+  "name": "Old well",
+  "where": "Conquest map decor spot (Map 0)",
+  "status": "prepared",
+  "art": "emoji:1faa3",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a round stone well with a little wooden roof, one bright accent of blue, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ },
+ {
+  "id": "trail",
+  "name": "Trek stop",
+  "where": "Trek tab, a rest stop",
+  "status": "prepared",
+  "art": "emoji:1f9ed",
+  "prompt": "Pokemon-style pixel art, clean dark outlines, rich readable palette, one bright accent, game map icon, a trail marker stone with a compass-shaped carving, one bright accent of green, small ground tile under it, centred, slight low angle, soft light from the upper left, simple plain background, no creatures, no text"
+ }
+]
