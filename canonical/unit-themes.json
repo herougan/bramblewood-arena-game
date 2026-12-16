@@ -39298,7 +39298,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 4,
-   "firstMap": 38,
+   "firstMap": 46,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -39326,9 +39326,7 @@
     "home": [
      "m10"
     ],
-    "fights": {
-     "m21": 2
-    }
+    "fights": {}
    },
    "source": null,
    "poolSlot": "pack",
@@ -52156,7 +52154,7 @@
    "maps": {
     "home": [],
     "fights": {
-     "m21": 8
+     "m21": 9
     }
    },
    "source": "pack",
@@ -52212,7 +52210,7 @@
     "home": [],
     "fights": {
      "mpc": 16,
-     "m21": 10
+     "m21": 11
     }
    },
    "source": "pack",

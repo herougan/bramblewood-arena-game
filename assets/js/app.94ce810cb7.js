@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '3b85853f7a59', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
+const BUILD_ID = '373e656d7922', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17923,9 +17923,9 @@ const CONQUEST_MAPS = [
     ]},
   { id:"m21", unlockAfter:"mfj", name:"The Frozen Crown"  , icon:"🏔️", blurb:"Above the clouds, the storm has passed. The air is thin and still, and everything that lives this high has had all night to rest.", sequential:true,
     nodes: [
-      { key:"21-1", kind:"skirmish", name:"Thaw Path", icon:"🐐", leaders:["fumarole-ibex"], showcase:"mountain-goat-climber", shieldOverride:0, deck:{"apollo-butterfly":1,"himalayan-jumping-spider":2,"mountain-goat-climber":4,"snowcock":4,"stonedrop-vulture":4,"wallcreeper":1}                            , hqHp:180, flavor:"Meltwater runs down a path the goats have walked since before the storm.", requires:[] },
+      { key:"21-1", kind:"skirmish", name:"Thaw Path", icon:"🐐", leaders:["fumarole-ibex"], showcase:"mountain-goat-climber", shieldOverride:0, deck:{"apollo-butterfly":1,"himalayan-jumping-spider":3,"mountain-goat-climber":4,"snowcock":4,"stonedrop-vulture":4}                              , hqHp:180, flavor:"Meltwater runs down a path the goats have walked since before the storm.", requires:[] },
       { key:"21-2", kind:"skirmish", name:"Tarn Shore", icon:"🧊", shieldOverride:0, leaders:["bar-headed-goose-leader"], showcase:"archerfish", deck:{"alpine-swift":4,"bar-headed-goose-leader":4,"glacier-yak":4,"snowcock":3,"permafrost-mammoth":4}                      , hqHp:200, flavor:"The tarn is so still the sky sits in it twice.", requires:["21-1"] },
-      { key:"21-3", kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Cloud Ledge", icon:"☁️", leaders:["glacier-yak"], shieldOverride:21, deck:{"glacier-yak":3,"alpine-swift":4,"stonedrop-vulture":4,"himalayan-jumping-spider":4,"wallcreeper":1}                      , flavor:"Step off the ledge and you land on cloud. Probably.", requires:["21-1"], showcase:"alpine-swift" },
+      { key:"21-3", kind:"skirmish", rewardTokens:["energyCapsule"]  , name:"Cloud Ledge", icon:"☁️", leaders:["glacier-yak"], shieldOverride:21, deck:{"glacier-yak":3,"alpine-swift":4,"stonedrop-vulture":4,"himalayan-jumping-spider":4,"snowcock":1}                        , flavor:"Step off the ledge and you land on cloud. Probably.", requires:["21-1"], showcase:"alpine-swift" },
       { key:"21-4", kind:"elite", name:"The Avalanche's Wake", icon:"🏔️", shieldOverride:57, leaders:["glacier-yak"], showcase:"glacier-yak", deck:{"alpine-swift":4,"glacier-yak":4,"himalayan-jumping-spider":4,"mountain-goat-climber":3,"stonedrop-vulture":4,"snowcock":1}                    , flavor:"The snow came down last night. The rams are still standing on top of it.", requires:["21-2"] },
       { key:"21-5", kind:"elite", name:"Snow Owl Parliament", icon:"🦉", leaders:["owl-sentinel"], showcase:"owl-sentinel", shieldOverride:6, deck:{"owl-sentinel":3,"alpine-swift":3,"bar-headed-goose-leader":3,"mountain-goat-climber":3,"alpine-marmot":1,"peak-condor":1,"frost-thistle-lynx":1}                          , flavor:"They have been debating your arrival since dawn. They have reached no decision, only a verdict.", requires:["21-3"] },
       { key:"21-6", kind:"boss", name:"The Cathedral Eagle", icon:"🦅", shieldOverride:76, leaders:["cathedral-eagle"], showcase:"glacier-yak", deck:{"alpine-swift":4,"bar-headed-goose-leader":3,"glacier-yak":4,"stonedrop-vulture":4,"alpine-marmot":4}                              , flavor:"It nests on the very top of the world, and it saw you coming three maps ago.", requires:["21-4","21-5"], rules:{"quietContemplation":true} },
