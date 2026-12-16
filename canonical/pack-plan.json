@@ -1864,6 +1864,28 @@
     "remove": []
    },
    "proposedCount": 43
+  },
+  "world1": {
+   "kind": "shop",
+   "name": "World 1",
+   "pool": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    98
+   ],
+   "saleMap": 41,
+   "note": "PACKFAC1 (2026-12-16): the union of Packs 1-5 (Maps 0-40) plus the Hamper's 8 cards; 5 cards, 135 Maple Leaves, Pack 6 odds; sold and featured first once Map 41 is cleared. Added by hand: the generator does not know it.",
+   "current": {
+    "count": 417
+   },
+   "proposal": {
+    "add": [],
+    "remove": []
+   },
+   "proposedCount": 417
   }
  },
  "achievements": {

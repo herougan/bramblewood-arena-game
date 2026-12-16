@@ -5710,5 +5710,11 @@
  "Beyond the Wood": "林外之地",
  "Maps 0-20 · The Bramblewood": "地图 0-20 · 荆棘林",
  "Maps 21-40 · Beyond the Wood": "地图 21-40 · 林外之地",
- "The match couldn't start: your opponent's deck breaks the rules.": "对局无法开始：你的对手的卡组违反了规则。"
+ "The match couldn't start: your opponent's deck breaks the rules.": "对局无法开始：你的对手的卡组违反了规则。",
+ "{n} faction-only": "{n} 个阵营专属",
+ "Faction only": "阵营专属",
+ "Also on other cards": "其他卡牌也有",
+ "+{n} cards": "+{n} 张",
+ "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "阵营之外还有 {n} 张卡牌带有此技能；改为阵营专属会影响它们。",
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "第 1-5 包与行囊中的任意卡牌（{n} 张）。"
 }

@@ -5710,5 +5710,11 @@
  "Beyond the Wood": "Au-delà du Bois",
  "Maps 0-20 · The Bramblewood": "Cartes 0-20 · Le Bois-Ronce",
  "Maps 21-40 · Beyond the Wood": "Cartes 21-40 · Au-delà du Bois",
- "The match couldn't start: your opponent's deck breaks the rules.": "Le match n’a pas pu commencer : le deck de votre adversaire enfreint les règles."
+ "The match couldn't start: your opponent's deck breaks the rules.": "Le match n’a pas pu commencer : le deck de votre adversaire enfreint les règles.",
+ "{n} faction-only": "{n} propres à la faction",
+ "Faction only": "Faction seule",
+ "Also on other cards": "Aussi sur d'autres cartes",
+ "+{n} cards": "+{n} cartes",
+ "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "{n} cartes hors des factions ont aussi cette compétence ; la réserver à la faction les toucherait.",
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "Toute carte des Packs 1-5 et du Panier ({n} cartes)."
 }

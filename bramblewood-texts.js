@@ -4450,7 +4450,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
   "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
-  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules."
+  "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
+  "ui.packfac1-skills": "Skills on these cards",
+  "ui.packfac1-only-n": "{n} faction-only",
+  "ui.packfac1-leg-only": "Faction only",
+  "ui.packfac1-leg-also": "Also on other cards",
+  "ui.packfac1-also": "+{n} cards",
+  "ui.packfac1-also-tip": "{n} cards outside the factions also carry this skill; making it faction-only would touch them.",
+  "ui.packfac1-shelf-from": "Any card of Packs 1-5 and the Hamper ({n} cards)."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

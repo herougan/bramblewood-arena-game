@@ -5710,5 +5710,11 @@
  "Beyond the Wood": "森の彼方",
  "Maps 0-20 · The Bramblewood": "マップ 0-20 · ブランブルウッド",
  "Maps 21-40 · Beyond the Wood": "マップ 21-40 · 森の彼方",
- "The match couldn't start: your opponent's deck breaks the rules.": "試合を開始できませんでした：対戦相手のデッキがルール違反です。"
+ "The match couldn't start: your opponent's deck breaks the rules.": "試合を開始できませんでした：対戦相手のデッキがルール違反です。",
+ "{n} faction-only": "{n} 陣営限定",
+ "Faction only": "陣営限定",
+ "Also on other cards": "他のカードにも",
+ "+{n} cards": "+{n} 枚",
+ "{n} cards outside the factions also carry this skill; making it faction-only would touch them.": "陣営外の {n} 枚もこのスキルを持つ。陣営限定にするとそれらに影響する。",
+ "Any card of Packs 1-5 and the Hamper ({n} cards).": "パック1-5とハンパーのどのカードも出る（{n}枚）。"
 }
