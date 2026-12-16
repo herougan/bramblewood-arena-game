@@ -63,8 +63,8 @@ async function finish(pg, c, w){
       const s1 = await pg.evaluate(SNAP); if(s1 === s0 && await pg.evaluate(()=> matchState && matchState.winner === 1 && !matchState.towerReplay)) add(c, w, 'reward-none', 'Claim Rewards on a win changed nothing (currencies and saved data the same)');
       await pg.evaluate(()=>{ const b = document.getElementById('wlPrimaryBtn'); if(b) b.click(); }); await pg.waitForTimeout(1500); const s2 = await pg.evaluate(SNAP);
       const d = curDelta(s1, s2).cur; if(JSON.parse(s1).cur && JSON.stringify(JSON.parse(s1).cur) !== JSON.stringify(JSON.parse(s2).cur)) add(c, w, 'reward-twice', 'currencies moved after the claim was taken: ' + JSON.stringify(curDelta(JSON.stringify(JSON.parse(s1).cur), JSON.stringify(JSON.parse(s2).cur)))); }
-    if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b){ b.click(); b.click(); } }); await pg.waitForTimeout(1500); }
-    if(await pg.evaluate(()=> !!matchState)) add(c, w, 'stuck', 'cannot leave the results (matchState still set after Quit)');
+    if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b){ b.click(); b.click(); } }); const q0 = Date.now(); while(Date.now() - q0 < 12000 && await pg.evaluate(()=> !!matchState)) await pg.waitForTimeout(250); if(Date.now() - q0 > 3500 && !(await pg.evaluate(()=> !!matchState))) add(c, w, 'slow', 'leaving the results took ' + Math.round((Date.now() - q0) / 1000) + ' s'); }
+    if(await pg.evaluate(()=> !!matchState)) add(c, w, 'stuck', 'cannot leave the results (matchState still set 12 s after Quit)');
     const cur2 = await pg.evaluate(CUR); await pg.waitForTimeout(3000); const cur3 = await pg.evaluate(CUR); const d3 = curDelta(cur2, cur3); if(Object.keys(d3).length) add(c, w, 'reward-twice', 'currencies moved again after leaving: ' + JSON.stringify(d3)); }
   await errs(pg, c, w);
 }
@@ -113,7 +113,7 @@ async function humanPassWorks(pg, c, w, label){ // a human Pass must move the ro
   // the owner's 12-15 case: pitch a card and play one, then Pass (a stuck round ignored it)
   await pg.evaluate(async()=>{ const m = matchState, me = m && m.players[1]; if(!me || m.over) return; try{ if(me.hand.length && !me.discardUsedThisTurn) await discardCardByUid(me.hand[0].uid);
     const h = me.hand.find(x=> m.engine.canPlay(me, x.defId, x.uid)); if(h && !me.playedThisTurn) await playCardByUid(h.uid, 'left'); }catch(e){} }).catch(()=>{}); await pg.waitForTimeout(600);
-  const b = await pg.$('#skipZone'); if(!b){ add(c, w, 'dead', label + ': no Pass button'); return; }
+  const b = await pg.$('#skipZone'); if(!b){ add(c, w, 'dead', label + ': no Pass button; ' + await pg.evaluate(()=>{ const m = matchState; return m ? JSON.stringify({over: m.over, round: m.round, resolving: m.resolving, await: m.awaitingPass, auto: m.autoplay, cls: document.body.className.slice(0, 80), modal: [...document.querySelectorAll('.modal-overlay, .coach-tip')].map(e=> e.className).join(',')}) : 'no match'; })); return; }
   await b.click({timeout: 4000}).catch(()=>{}); let moved = false;
   for(let i = 0; i < 30; i++){ await pg.waitForTimeout(700); const st = await pg.evaluate(()=> matchState ? [matchState.round, matchState.over] : null); if(!st || st[1] || st[0] !== r0){ moved = true; break; } if(i === 12) await b.click({timeout: 2000}).catch(()=>{}); }
   if(!moved) add(c, w, 'dead', label + ': Pass does nothing (the round stays ' + r0 + ' for 20 s)');

@@ -75,7 +75,7 @@ async def main():
         browser = await p.chromium.launch(executable_path=EXE)
         page, errs = await new_page(browser)
         # 1. the lobby, two clients on an in-page hub
-        card = await page.evaluate("()=>{ const d = document.createElement('div'); renderDungeonsSubTab(d); return {card: !!d.querySelector('.dg-group [data-gd-open=\"create\"]'), facts: (d.querySelector('.dg-group .gd-facts')||{}).textContent || ''}; }")
+        card = await page.evaluate("()=>{ const d = document.createElement('div'); renderDungeonsSubTab(d); return {card: !!d.querySelector('.dg-group [data-gd-open=\"solo\"]'), facts: (d.querySelector('.dg-group .gd-facts')||{}).textContent || ''}; }")
         check(card['card'] and '2' in card['facts'], f"the Dungeons tab shows the vault's entrance with its fixed player count ({card['facts']})")
         await page.evaluate("""()=>{ const C = BramblewoodCoop, hub = C.createHub(); window.__hub = hub;
           gdBegin('local', 'RACE28', true, {transport: hub.connect('pA'), peerId: 'pA'});
@@ -138,7 +138,7 @@ async def main():
             await page.evaluate(TURN)
             st = await page.evaluate(STATE); rounds.append(st)
             if st['over']: break
-        check(all(r['page'] == r['bot'] for r in rounds) and rounds[-1]['round'] >= 4, f"rounds: the page's normal round and the headless client's agree after every round (rounds {[r['round'] for r in rounds]})")
+        check(all(r['page'] == r['bot'] for r in rounds) and rounds[-1]['round'] >= 4, f"rounds: the page's normal round and the headless client's agree after every round (rounds {[r['round'] for r in rounds]}; page/bot {[(r['page'], r['bot']) for r in rounds]})")
         check(rounds[-1]['desyncPage'] == 0 and rounds[-1]['desyncBot'] == 0, 'rounds: no desync on either client')
         await shot(page, 'fight')
         # 5. the floor won: both tables' vault bramble emptied (the same change on both), then a round
