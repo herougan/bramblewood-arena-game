@@ -3,10 +3,16 @@
 # The variants file must be in the checkout (e.g. tools/fly1/variants-2026-12-16.json). 20 jobs each play every 20th (variant, opponent)
 # pair; the merge job prints the summary and the rows between BEGIN-ROWS / END-ROWS in its log (artifact storage is unreachable from the
 # Claude sandbox). Nothing is committed.
+# 2026-12-16 (package FREECARD1): input tool, any script with the same run / sum CLI (default the FLY1 gauntlet), e.g.
+# tools/freecard1/twins_2026_12_16.js (the Lumber 0 -> 1 twins on the road's decks and the bench).
 name: Gauntlet
 on:
   workflow_dispatch:
     inputs:
+      tool:
+        description: 'Script with the run / sum CLI'
+        required: false
+        default: 'tools/fly1/gauntlet_2026_12_16.js'
       variants:
         description: 'Variants file in the repo'
         required: true
@@ -30,6 +36,7 @@ on:
 permissions:
   contents: read
 env:
+  TOOL: ${{ inputs.tool || 'tools/fly1/gauntlet_2026_12_16.js' }}
   VARIANTS: ${{ inputs.variants }}
   ONLY: ${{ inputs.only }}
   GAMES: ${{ inputs.games }}
@@ -52,7 +59,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p part
-          node tools/fly1/gauntlet_2026_12_16.js run --variants "$VARIANTS" ${ONLY:+--only "$ONLY"} --games "$GAMES" --seed "$SEED" \
+          node "$TOOL" run --variants "$VARIANTS" ${ONLY:+--only "$ONLY"} --games "$GAMES" --seed "$SEED" \
             --shard ${{ matrix.shard }} --of 20 --workers "$(nproc)" --out "part/${{ matrix.shard }}.jsonl"
           touch "part/${{ matrix.shard }}.jsonl"
       - uses: actions/upload-artifact@v4
@@ -74,7 +81,7 @@ jobs:
         shell: bash
         run: |
           cat parts/*.jsonl > rows.jsonl
-          node tools/fly1/gauntlet_2026_12_16.js sum rows.jsonl | tee summary.txt
+          node "$TOOL" sum rows.jsonl | tee summary.txt
           echo "BEGIN-ROWS $TAG"; cat rows.jsonl; echo "END-ROWS"
           n=$(ls parts/*.jsonl | wc -l)
           { echo '```'; cat summary.txt; echo '```'; echo "$n of 20 shards, $(wc -l < rows.jsonl) rows"; } >> "$GITHUB_STEP_SUMMARY"
