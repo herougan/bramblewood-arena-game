@@ -473,9 +473,9 @@
    "log": "/home/claude/wt-perflab/docs/design/perflab1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T10:46:29",
-   "updated": "2026-12-16T13:58:07",
-   "last_log_line": "- NEXT: start-fight handler; snap-guard getAnimations (110 ms per 2.5 s of a fight at 1x); lab flag to run with fx none so INP is not dominated by SwiftShader.",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T15:17:18",
+   "last_log_line": "- Pack timings now in-page (default fx, phone, p75): first feedback 1270 ms (target 200), first card up 2811, all cards 7596 (target 1000).",
+   "review": "SHIP"
   },
   {
    "id": "ECON3",
