@@ -27078,7 +27078,7 @@ function run(name, host, opts, build){
   }
   function skip(){ if(ended) return; const at = tl.labels.after; if(still || at == null || tl.time() >= at){ end(); return; } skipped = true; P.length = 0; tl.seek('after'); impact(); tl.timeScale(Math.max(1, tl.timeScale())); }
   function onTap(e){ e.preventDefault(); e.stopPropagation(); skip(); }
-  root.addEventListener('pointerdown', onTap);
+  if(opts.passive) root.style.pointerEvents = 'none'; else root.addEventListener('pointerdown', onTap);
   promise.skip = skip; promise.stop = end; promise.timeline = tl; promise.root = root; promise.sim = ()=> P.length;
   ACTIVE.set(host, {stop: end});
   try{ build(S); }catch(err){ if(W.__fxDebug) console.warn('[cinematic] ' + name, err); end(); return promise; }

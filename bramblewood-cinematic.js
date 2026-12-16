@@ -7,8 +7,8 @@
    BramblewoodCinematic.<name>(boardEl, opts) -> Promise (resolves when everything is removed), with .skip() and .stop() on it
      names: meteor eclipse lightning tidalWave earthquake eruption blizzard aurora wildfire swarm stampede   (also .names, .play(name, el, opts))
      opts:  level ('none'|'low'|'med'|'high', default the game's effects level), reduced (default prefers-reduced-motion), speed (1),
-            cut (the short cut: from CUT_LEAD s before the climax, CUT_SPEED x faster), onImpact() once (at the climax, or when a skip,
-            a still frame or an early end passes it), onDone()
+            cut (the short cut: from CUT_LEAD s before the climax, CUT_SPEED x faster), passive (taps and drops pass through; no tap skip),
+            onImpact() once (at the climax, or when a skip, a still frame or an early end passes it), onDone()
      BramblewoodCinematic.omen(name, boardEl, opts) -> {el, stop()}: the forecast a round ahead (AV1-CINE): the sky over the board takes the
             effect's colour from the top edge, under the cards, with one low cue (opts.quiet: none). Effects None: nothing.
    Cost rules: transform / opacity on a few full-board layers (no per-card filter, no blend layer), at most one canvas for particles
@@ -147,7 +147,7 @@ function run(name, host, opts, build){
   }
   function skip(){ if(ended) return; const at = tl.labels.after; if(still || at == null || tl.time() >= at){ end(); return; } skipped = true; P.length = 0; tl.seek('after'); impact(); tl.timeScale(Math.max(1, tl.timeScale())); }
   function onTap(e){ e.preventDefault(); e.stopPropagation(); skip(); }
-  root.addEventListener('pointerdown', onTap);
+  if(opts.passive) root.style.pointerEvents = 'none'; else root.addEventListener('pointerdown', onTap); // 2026-12-17 (package AV1-CINE): during your turn the board stays yours
   promise.skip = skip; promise.stop = end; promise.timeline = tl; promise.root = root; promise.sim = ()=> P.length;
   ACTIVE.set(host, {stop: end});
 

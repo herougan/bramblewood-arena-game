@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '58a7dd0989d2', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
+const BUILD_ID = 'e033794141a8', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -32432,8 +32432,8 @@ async function playCardByUid(uid, side, dropPoint, popts){
   if(capturedHandOrigin && playEv) pendingEntranceOrigins.set(String(playEv.uid), capturedHandOrigin);
   fightSafe(()=> ui14NoteArrivalSpawns(events), 'ui14NoteArrivalSpawns');
   let pIdx = events.findIndex(ev=> ev.type==='pounce' || ev.type==='ambush');
-  if(pIdx < 0) pIdx = av1CineArrivalIdx(events, m);
   if(pIdx < 0 && events.some(ev=> ev.type==='death')) pIdx = events.findIndex(ev=> ev.type==='hit' || ev.type==='hitHQ' || ev.type==='evaded' || ev.type==='death' || ev.type==='statusFx');
+  { const c = av1CineArrivalIdx(events, m); if(c >= 0 && (pIdx < 0 || c < pIdx)) pIdx = c; }
   if(pIdx >= 0 && m.mode!=='pc' && m.mode!=='liveRanked' && !events.some(ev=> ev.type==='fieldSet')){
     const keep = new Set(['play', 'lumber', 'pitch', 'draw', 'discard', 'converge']);
     const later = events.slice(pIdx).filter(ev=> !keep.has(ev.type));
@@ -42070,7 +42070,7 @@ function av1CinePlay(ev, m){
   const plan = av1CinePlan(m, name), host = document.getElementById('battlefieldEl'); (m._av1Played || (m._av1Played = new Set())).add(name); BramblewoodCinematic.omenEnd(host);
   if(!plan || !host) return none;
   let hit; const climax = new Promise(r=> hit = r), reduced = reducedMotion();
-  const p = BramblewoodCinematic[name](host, {cut: plan === 'cut', speed: Math.max(1, m.speedMult || 1), reduced, onImpact: hit});
+  const p = BramblewoodCinematic[name](host, {cut: plan === 'cut', speed: Math.max(1, m.speedMult || 1), reduced, onImpact: hit, passive: !m.resolving});
   if(plan === 'full' && !reduced){ const s = av1CineSeen(); s.add(name); try{ localStorage.setItem(AV1_CINE_SEEN_KEY, JSON.stringify([...s])); }catch(e){} }
   m._rrBeat = performance.now();
   return {climax: Promise.race([climax, p, sleep(plan === 'cut' ? 2500 : 5000)]), done: Promise.race([p, sleep(8000)]), on: true, name, plan, p};

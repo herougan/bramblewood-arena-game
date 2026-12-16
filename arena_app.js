@@ -47959,9 +47959,9 @@ async function playCardByUid(uid, side, dropPoint, popts){
   // the board, so there was nothing to leap and the number just appeared. Like the enemy's arrivals (aiActNow), they now wait until
   // the card has landed (afterPlayerAction → replayAiArrivalEvents).
   let pIdx = events.findIndex(ev=> ev.type==='pounce' || ev.type==='ambush'); // + an enemy Ambush on the card just played (2026-10-16)
-  if(pIdx < 0) pIdx = av1CineArrivalIdx(events, m); // 2026-12-17 (package AV1-CINE): an arrival's cinematic plays once the card has landed
   // 2026-10-17: any arrival that kills (a trap, Skyfall, an Earthquake...) waits for the landing too, so the death plays after its blow
   if(pIdx < 0 && events.some(ev=> ev.type==='death')) pIdx = events.findIndex(ev=> ev.type==='hit' || ev.type==='hitHQ' || ev.type==='evaded' || ev.type==='death' || ev.type==='statusFx');
+  { const c = av1CineArrivalIdx(events, m); if(c >= 0 && (pIdx < 0 || c < pIdx)) pIdx = c; } // 2026-12-17 (package AV1-CINE): an arrival's cinematic plays once the card has landed (the earlier of the two holds)
   if(pIdx >= 0 && m.mode!=='pc' && m.mode!=='liveRanked' && !events.some(ev=> ev.type==='fieldSet')){
     const keep = new Set(['play', 'lumber', 'pitch', 'draw', 'discard', 'converge']);
     const later = events.slice(pIdx).filter(ev=> !keep.has(ev.type));
@@ -60662,7 +60662,7 @@ function av1CinePlay(ev, m){
   const plan = av1CinePlan(m, name), host = document.getElementById('battlefieldEl'); (m._av1Played || (m._av1Played = new Set())).add(name); BramblewoodCinematic.omenEnd(host);
   if(!plan || !host) return none;
   let hit; const climax = new Promise(r=> hit = r), reduced = reducedMotion();
-  const p = BramblewoodCinematic[name](host, {cut: plan === 'cut', speed: Math.max(1, m.speedMult || 1), reduced, onImpact: hit});
+  const p = BramblewoodCinematic[name](host, {cut: plan === 'cut', speed: Math.max(1, m.speedMult || 1), reduced, onImpact: hit, passive: !m.resolving}); // passive: in your turn (an arrival) taps and drops pass through
   if(plan === 'full' && !reduced){ const s = av1CineSeen(); s.add(name); try{ localStorage.setItem(AV1_CINE_SEEN_KEY, JSON.stringify([...s])); }catch(e){} }
   m._rrBeat = performance.now(); // MOBFIX1's safety net counts this as a step
   return {climax: Promise.race([climax, p, sleep(plan === 'cut' ? 2500 : 5000)]), done: Promise.race([p, sleep(8000)]), on: true, name, plan, p};

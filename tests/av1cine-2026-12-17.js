@@ -23,7 +23,9 @@ const app = rd('arena_app.js'), blk = app.slice(app.indexOf('// AV1CINE:BEGIN'),
 ok(blk.length > 1000, 'the AV1CINE block is in arena_app.js');
 ok(!app.replace(blk, '').includes('BramblewoodCinematic'), 'the game calls BramblewoodCinematic only from the AV1CINE block');
 ok(/PROGRESS_KEYS\.push\('bramblewood_cine_seen_v1'\); PROGRESS_MERGE_KEYS\['bramblewood_cine_seen_v1'\] = PROGRESS_MERGE_KEYS\['bramblewood_arena_discovered'\]/.test(app), 'the seen effects follow the account, merged as a union');
-ok(/av1CinePlay\(ev, m\); if\(a\.on\)\{ await a\.climax; if\(matchState !== m \|\| m\._rrGen !== gen\) return; \} \}/.test(app) && /av1CineUpkeep\(drawEvents, m\)/.test(app) && /pIdx = av1CineArrivalIdx\(events, m\)/.test(app) && /av1CineOmenSync\(m\)/.test(app), 'wired: the combat replay, the upkeep, the arrivals, the player\'s play and the redraw');
+ok(/av1CinePlay\(ev, m\); if\(a\.on\)\{ await a\.climax; if\(matchState !== m \|\| m\._rrGen !== gen\) return; \} \}/.test(app) && /av1CineUpkeep\(drawEvents, m\)/.test(app) && /av1CineOmenSync\(m\)/.test(app), 'wired: the combat replay, the upkeep, the arrivals and the redraw');
+{ const i = app.indexOf("if(pIdx < 0 && events.some(ev=> ev.type==='death')) pIdx = "), j = app.indexOf('{ const c = av1CineArrivalIdx(events, m); if(c >= 0 && (pIdx < 0 || c < pIdx)) pIdx = c; }');
+  ok(i > 0 && j > i && j - i < 400, "the player's play: an arrival's sequence holds from the earlier of its event and the death rule's (a trap that kills before the quake keeps its order)"); }
 ok(/tests\/av1cine-2026-12-17\.js/.test(rd('tests/run-all.sh')), 'listed in tests/run-all.sh');
 ok(/AV1-CINE/.test(rd('docs/effects-catalogue.md')) && /AV1-CINE/.test(rd('docs/CHANGELOG.md')) && /AV1-CINE/.test(rd('docs/sfx-cue-sheet.md')), 'catalogue, CHANGELOG and cue sheet entries');
 
@@ -110,6 +112,13 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     ok(x.r1.on && x.r1.plan === 'full' && x.r1.name === k && x.r1.len > 4, k + ': its event plays the full sequence the first time (' + (x.r1.len || 0).toFixed(2) + ' s)');
     ok(x.r2.on && x.r2.plan === 'cut' && x.r2.len > 1 && x.r2.len < x.r1.len * .5, k + ': the short cut after (' + (x.r2.len || 0).toFixed(2) + ' s)');
     ok(x.again === false, k + ': once a fight'); }
+
+  // 3b. in your turn (an enemy's arrival in PvP, your own play) the sequence lets taps and drops through; in the round's fight it takes a tap to skip
+  o = await pg.evaluate(async EV=>{ const m = matchState, r = {}, pe = ()=>{ const el = document.querySelector('#battlefieldEl > .cn-root'); return el ? getComputedStyle(el).pointerEvents : null; };
+    const hit = ()=>{ const b = document.getElementById('battlefieldEl').getBoundingClientRect(), el = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!(el && el.closest('.cn-root')); };
+    for(const res of [false, true]){ m._av1Played = new Set(); m.resolving = res; const a = av1CinePlay(EV, m); r[res ? 'fight' : 'turn'] = {pe: pe(), hit: hit()}; if(a.p) a.p.stop(); await a.done; }
+    m.resolving = false; return r; }, EVENTS.tidalWave);
+  ok(o.turn.pe === 'none' && !o.turn.hit && o.fight.pe === 'auto' && o.fight.hit, 'in your turn the sequence lets taps and drops through; in the fight it takes a tap ' + JSON.stringify(o));
 
   // 4. the settings
   o = await pg.evaluate(async EV=>{ const m = matchState, r = {};
