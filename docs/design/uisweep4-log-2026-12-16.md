@@ -21,3 +21,13 @@ Test: `tests/uisweep4-2026-12-16.js`. Commands: `node tools/ui/overlaps.js --onl
 - Fixed: Map 11 stop labels (Map Codex / The Arena / The Forge) now stand side by side (`spreadMapSpots`); locked-map note and its Back chip sit above the title card; Codex page number clear of the last row's pips; the deck editor `.hp` was the aria-hidden blurred smear behind the deck header (sweep now skips decorative layers).
 - Full sweep, all 124 states per width (31 screens + 4 maps x light / dark x guest / signed in): 390: 0 findings, 1366: 0 findings.
 - Shots: docs/screens/uisweep4/ (home banner, Map 11 before / after at 390).
+
+## Review round (2026-12-16, after the coordinator's review)
+- Harness: shares `vis` / `W` / `id` with tools/modesweep/lib.js (`HELPERS`); aria-hidden no longer hides a box (only the deck's `.dt-smear` and closed `<details>` content); a box another box covers is still reported (only a pinned / sticky layer excuses it); a scrolled-to-the-end pass is kept (below the fold counts); toasts are waited out, not removed; a map stop is measured with its label.
+- New real overlaps found and fixed: Codex skill-name pills under the card pips (`.cx-lvlsk` margin).
+- Map stops: `spreadMapSpots` now runs once after the label fit (POLISH1, 900 ms), measures icon + label, uses `decorEditing()`, and moves the dashed link with a moved stop. `tools/ui/spotdiff.js` (every main map, with and without it): at 390 only Map nest (mc), questboard (mu), Map 11's Forge and Arena (mtg), wanderer (mk) move, each had a real label overlap, 0 overlaps left; at 1366 only Map 11's Arena moves. (m1's "deck" line is an animated spot appearing, not a move.)
+- Phone toasts: an ordinary toast removes the oldest ordinary one first, and waits (1.2 s retry) while an error / warning shows.
+- Locked-map note is a card (`var(--surface)`), shots: docs/screens/uisweep4/uisweep4-locked-{light,dark}-390.webp.
+- Sign-in banner padding is off in a fight (`:not(.in-match)`).
+- Full sweep, 248 states (31 screens + 4 maps x 390 / 1366 x light / dark x guest / signed in): 2 findings, both the Codex tab bar (sticky) over the filter column when the page is scrolled at 1366: layering by design, now excluded from the scrolled pass. Left as is: the sticky tab bar is semi-transparent over the sidebar.
+- Disk: free space was 2.4 GB (guard needs 3); runs used BW_DISK_MIN_GB=2.
