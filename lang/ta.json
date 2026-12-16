@@ -3547,7 +3547,6 @@
  "{v1} {v2} +{dust} Dust, +{gold} Maple Leaves{v5}": "{v1} {v2} +{dust} தூசி, +{gold} மேப்பிள் இலைகள்{v5}",
  "{v1} — now in your Codex": "{v1} — இப்போது உங்கள் நூலகத்தில்",
  "{v1} — now in your collection": "{v1} — இப்போது உங்கள் சேகரிப்பில்",
- "{v1} — type REMOVE to unfriend, or BLOCK to block.": "{v1} — நட்பை நீக்க REMOVE, தடுக்க BLOCK என்று தட்டச்சு செய்யுங்கள்.",
  "{who} inspires {target}: +{n} Creativity.": "{who} {target}ஐ ஊக்குவிக்கிறது: +{n} படைப்பாற்றல்.",
  "{x} new cards, {y} carried cards": "{x} புதிய அட்டைகள், {y} எடுத்துச்சென்ற அட்டைகள்",
  "{x}/{n} new cards": "{x}/{n} புதிய அட்டைகள்",

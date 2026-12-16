@@ -3544,7 +3544,6 @@
  "{v1} {v2} +{dust} Dust, +{gold} Maple Leaves{v5}": "{v1} {v2} +{dust} 粉尘，+{gold} 枫叶{v5}",
  "{v1} — now in your Codex": "{v1} — 已加入你的图鉴",
  "{v1} — now in your collection": "{v1} — 已加入你的收藏",
- "{v1} — type REMOVE to unfriend, or BLOCK to block.": "{v1} — 输入 REMOVE 删除好友，或输入 BLOCK 屏蔽。",
  "{who} inspires {target}: +{n} Creativity.": "{who} 激发了 {target}：+{n} 创意。",
  "{x} new cards, {y} carried cards": "{x} 张新卡，{y} 张沿用卡",
  "{x}/{n} new cards": "{x}/{n} 张新卡",

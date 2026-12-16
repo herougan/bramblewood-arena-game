@@ -3547,7 +3547,6 @@
  "{v1} {v2} +{dust} Dust, +{gold} Maple Leaves{v5}": "{v1} {v2} 가루 +{dust}, 단풍잎 +{gold}{v5}",
  "{v1} — now in your Codex": "{v1} — 이제 도감에 있어요",
  "{v1} — now in your collection": "{v1} — 이제 컬렉션에 있어요",
- "{v1} — type REMOVE to unfriend, or BLOCK to block.": "{v1} — 친구 삭제는 REMOVE, 차단은 BLOCK을 입력하세요.",
  "{who} inspires {target}: +{n} Creativity.": "{who}이(가) {target}에게 영감을 줬어요: 창의력 +{n}.",
  "{x} new cards, {y} carried cards": "새 카드 {x}, 이월 카드 {y}",
  "{x}/{n} new cards": "새 카드 {x}/{n}",

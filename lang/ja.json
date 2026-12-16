@@ -3544,7 +3544,6 @@
  "{v1} {v2} +{dust} Dust, +{gold} Maple Leaves{v5}": "{v1} {v2} 粉 +{dust}、カエデの葉 +{gold}{v5}",
  "{v1} — now in your Codex": "{v1} — 図鑑に追加",
  "{v1} — now in your collection": "{v1} — コレクションに追加",
- "{v1} — type REMOVE to unfriend, or BLOCK to block.": "{v1} — フレンド解除は REMOVE、ブロックは BLOCK と入力してください。",
  "{who} inspires {target}: +{n} Creativity.": "{who} が {target} をひらめかせた：創造性+{n}。",
  "{x} new cards, {y} carried cards": "新カード {x}、持ち越しカード {y}",
  "{x}/{n} new cards": "新カード {x}/{n}",
