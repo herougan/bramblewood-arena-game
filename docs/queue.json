@@ -697,9 +697,9 @@
    "log": "/home/claude/wt-rogue6/docs/design/rogue6-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T19:34:47",
-   "updated": "2026-12-16T20:56:46",
-   "last_log_line": "- tl / ta / ja / ko are DRAFTS; terms follow the ROGUE5 glossary (Shells, boons, bramble). One existing row (\"Got it\" or \"Skip tips\") was kept by the tool (1 differ).",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T21:30:32",
+   "last_log_line": "- Follow-up (not this package): at 1366 the dock sits over the top bar and hides line 5's lit ❤; an Expedition dock position (action item).",
+   "review": "SHIP"
   },
   {
    "id": "TESTFIX1216D",
