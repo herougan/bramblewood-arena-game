@@ -784,6 +784,20 @@
    "updated": "2026-12-16T22:50:33",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "COUNTPIP1",
+   "kind": "ui",
+   "branch": "countpip1",
+   "worktree": "/home/claude/wt-countpip",
+   "agent": "",
+   "brief": "/home/claude/briefs/countpip1.md",
+   "log": "/home/claude/wt-countpip/docs/design/countpip1-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T22:53:23",
+   "updated": "2026-12-16T22:53:23",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
