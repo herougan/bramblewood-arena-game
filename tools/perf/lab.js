@@ -77,7 +77,7 @@ async function packStep(pg, mo, cdp){
   // tap Open (buys and opens), first feedback = the pack is on screen and painted; tear it; tap the first card up; tap on to the summary
   await pg.evaluate("window.__lab.take(); window.__packLab = {t0: 0}");
   const t0 = await pg.evaluate("performance.now()");
-  await tap(pg, '#view-shop .btn.primary', mo);
+  await tap(pg, '#view-shop .btn.primary:visible >> nth=0', mo);
   const stamp = sel=> pg.waitForFunction(`!!document.querySelector(${JSON.stringify(sel)})`, null, {timeout: 60000, polling: 'raf'}).then(()=> pg.evaluate("performance.now()"));
   const tPack = await stamp('#poPack.po2-pack'), r1 = await pg.evaluate("new Promise(r=> requestAnimationFrame(()=> requestAnimationFrame(()=> r(performance.now()))))");
   const first = reduceTake(await pg.evaluate("window.__lab.take()"));
