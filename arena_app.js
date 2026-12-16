@@ -11234,7 +11234,7 @@ function abilityBadges(d, bopts){
     if(k === 'remember' && en20RememberSpent(bopts) && !pips3Ghost(bopts)) return; // ENG20-1 (2026-11-02): a used Remember's pip is gone
     if(k === 'magic') return; // 2026-10-21 (package BX, owner: "For magic units, dont have to have the magic context label since it's obvious from their attack label")
     const ui7NoNum = !!(bopts && bopts.live) && k === 'regen'; // 2026-10-31 (package UI7, owner Y1): Regeneration on a board card is the icon alone (the value is in the tooltip)
-    const num = !ui7NoNum && (typeof v === 'number' || /^\d+$/.test(String(v))) ? n1(v) : '', ui7Tip = escapeAttr(ui7NoNum ? TX('ui.ui7-regen-tip', {n: v}) : eng28PipTip(k, v, e, num)); // DAUNT2 (2026-11-24, owner 23:25: Corrode's tooltip): every chip says what it does, as the ENG28 pips
+    const num = !ui7NoNum && !(CP1_COUNT.has(k) && bopts && (bopts.live || bopts.hand)) /* COUNTPIP1: the corner says -N, the chip need not repeat N */ && (typeof v === 'number' || /^\d+$/.test(String(v))) ? n1(v) : '', ui7Tip = escapeAttr(ui7NoNum ? TX('ui.ui7-regen-tip', {n: v}) : eng28PipTip(k, v, e, num)); // DAUNT2 (2026-11-24, owner 23:25: Corrode's tooltip): every chip says what it does, as the ENG28 pips
     const chipH = `<span class="ab-sk${zeitLitNow(k, bopts) ? ' zeit-live' : ''}" data-sk="${k}"${ui7Tip ? ` title="${ui7Tip}" aria-label="${ui7Tip}"` : ''}>${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`;
     out.push(bopts && bopts.hand && !bopts.live ? cp1HandPip(k, d, chipH) : chipH); }); // COUNTPIP1 (2026-12-16): a hand card's count pip too
   eng28GenericPips(e, out, bopts, n1); // ENG28 (2026-11-07, owner 23:35 #9): every other skill gets its pip by default

@@ -1,3 +1,7 @@
+## 2026-12-16 Package COUNTPIP1 - condition skills count down on their pip, then glow
+- **Players:** a Carnage unit's pip is now the meat 🍖 with "−3" at the start; the number drops as enemy deaths it sees add up and at 0 the pip glows like the Tide pip (a death before it came does not count). Requiem, Dirge, Tally, Muster, Beset, Throng, Almanac, Riled, Timbered / Bedrock / Forged (Lumber, Stone, Metal), Plenty / Scarcity (cards in hand) and Last Stand (Health above the line) do the same; Day / Night, weather, season, Loyal / Usurper / Liege pips are dim while off, lit while on. Hover or long-press: "<Skill>: N more to wake (what)". Hand cards show the count too. Not covered: Swarm / Defiance (a bonus per ally, no threshold), Full Moon (once per fight).
+- **Files:** `bramblewood-engine.js` (`pipProgress`, read-only, no rule calls it), `arena_app.js` (`cp1*`, `pips2State`), `arena_template.html` (3 rules, the shared `.p2-on`), 19 texts x 12 packs (`tools/i18n_2026-12-16_countpip1.json`; **tl / ta / ja / ko are drafts**), `tests/countpip1-2026-12-16.js`.
+
 ## 2026-12-16 Release check 2 - unused text, app budget, repo size
 - **Nothing player-visible.** `ui.ex-again` ("Tap again to confirm") left the text table and the 12 packs: ROGUE5's review replaced the tap-twice with a confirm box. `tools/audit/budget.json` app +33.6 kB (ROGUE5 screens, UISWEEP4, SYNC3, ENERGYSYNC1). `tests/golden/card-matrix.json` is stored gzipped (7.3 MB -> 1.0 MB; `tests/card-matrix.js` reads and writes the .gz), which brings the tracked repo back under its 500 MB cap.
 
