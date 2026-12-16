@@ -1,3 +1,7 @@
+## 2026-12-16 Package SKALIGN1 - Maps 0-20 carry the skills the sheet premieres
+- **Player-visible:** Map 16 (The Long Grass) now has a Fork carrier: Pronghorn (Swift + Fork, 1/8 at Level 1, Swift arrives at Level 4). It was the only gap: every other sheet skill on Maps 0-20 already had a carrier and no skill sits before its premier map.
+- Checker `tools/skalign/check.js` (the panel's own functions through the built page), test `tests/skalign1-2026-12-16.js`, script `tools/skalign/skalign1_2026_12_16.js`. Log: `docs/design/skalign1-log-2026-12-16.md`.
+
 ## 2026-12-16 Package LIVEHUB1 - the master hub has a 📡 Live and a 🧠 Thinking mode
 - **Owner-facing (hub only, no game change):** a mode bar above the tabs: 🧠 Thinking is today's five tabs unchanged; 📡 Live reads, when opened and every few minutes, through the viewer's own claude.ai connectors (no token in the page): players (accounts, signed in vs guest, new / active 1 / 7 / 30 days, top 5 by fights as short hashes), play (fights per day by mode for 14 days, live matches, refused saves, cheat flags), server speed per API path for 24 h (requests, p50 / p95, errors, auth refusals per hour) and Vercel deploys. Without connectors it shows only "Connect Supabase / Vercel in claude.ai to see live data".
 - **Fast:** the Live code is `.hub/lazy/live.js`, fetched on first open (`tools/hub/live_tab.js`, one SVG chart helper, no library); index.html stays 1.16 MB.
