@@ -1,0 +1,122 @@
+# Bramblewood Arena: SMART objectives (canonical)
+
+Owner 12-16 09:26: "build a whole big list of activities w SMART targets and dont relent until your objectives that meet or surpass field benchmarks are completed." Split of work (12-16 08:20): he redesigns cards; Claude owns everything else.
+
+How to use this file:
+- Every package brief names the objective IDs it moves.
+- Every check-in starts the package for the objective furthest behind its date.
+- A row is only ticked with its measure's command or run named in the row.
+- "Now" is the last measured value with its date. **TBM** means the value is to be measured first: the B0 and C0 rows build those measures.
+- Dates are 2026 unless marked otherwise. The closed playtest date (2027-01-06) is a proposal, not the owner's date.
+
+Benchmarks (sources at the end):
+- **Core Web Vitals "good" at the 75th percentile:** LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.
+- **RAIL:** handle input in ≤ 50 ms; produce an animation frame in ≤ 10 ms (60 fps).
+- **Crash-free sessions:** 99.95% is the industry median; the top quartile reaches 99.99%.
+- **Retention (GameAnalytics 2025 data):** median D1 22%, D7 4%, D30 0.7%. Top 10%: 40 / 12 / 4. A "realistic good" target is 35 / 15 / 5.
+- **Tutorial completion:** about 75-80% is typical.
+- **WCAG 2.2 AA:** text contrast 4.5:1; targets at least 24×24 CSS px (44×44 is the AAA best practice).
+
+## A. Stability and bugs ("every mechanic, interaction and mode bug free")
+| ID | Objective | Measure | Target (benchmark) | Now | By | Package |
+|---|---|---|---|---|---|---|
+| A1 | No uncaught error in any mode | MODESWEEP1 sweep: console errors across every mode at 390 and 1366 | 0 | TBM | 12-18 | MODESWEEP1 |
+| A2 | Error-free sessions in the field | PERFTEL1 `error` events ÷ sessions | ≥ 99.95% (median), stretch 99.99% | no telemetry | 7 days after PERFTEL1-1 is applied | PERFTEL2 |
+| A3 | The engine keeps its invariants | BUGSWEEP1 fuzzer: seeded CPU-vs-CPU games, invariants checked after every action | 0 violations in 100,000 games | TBM | 12-18 | BUGSWEEP1 |
+| A4 | Skill and status pairs behave | BUGSWEEP1 pairwise boards | 100% of meeting pairs scripted, 0 failures | TBM | 12-19 | BUGSWEEP1, BUGSWEEP2 |
+| A5 | No stuck game | MODESWEEP1 stress cases: hidden tab, refresh mid-fight, pass after return, double taps, slow network | 0 states still for over 20 s | owner hit it 12-15 | 12-18 | MODESWEEP1 |
+| A6 | Replays are exact | same seed, same log, over 10,000 seeds | 100% | e5det passes | 12-18 | BUGSWEEP1 |
+| A7 | The full test suite is green | GitHub tests.yml failing tests | 0 known failures (−10 a day) | 71 (run 49675812845) | 12-23 | TESTDEBT3+ |
+| A8 | Every bug fix carries a test | reviewer check per package | 100% | review practice | ongoing | all |
+
+## B. Speed (SLA; owner 08:27: "how long diff pages load, packs load")
+| ID | Objective | Measure | Target (benchmark) | Now | By | Package |
+|---|---|---|---|---|---|---|
+| B0 | Lab measures exist | tools/perf: LCP, INP and CLS per screen at 390, 4× CPU and Fast-4G throttle, median of 5 runs | measure in CI | partial (LAG tools) | 12-18 | PERFLAB1 |
+| B1 | First load | LCP p75 (lab B0; field PERFTEL1) | ≤ 2.5 s (CWV good) | TBM | lab 12-20, field +7 days | PERFLAB1, LOADCUT2 |
+| B2 | Taps feel instant | INP p75 on: play, pass, pitch, tab switch, open map, open deck | ≤ 200 ms (CWV); handlers ≤ 50 ms (RAIL) | TBM | 12-20 | PERFLAB1 |
+| B3 | Packs open fast | tap Open → first card visible | ≤ 200 ms to first feedback; ≤ 1.0 s to all cards | TBM | 12-20 | PERFLAB1 |
+| B4 | Fights run smooth | frame time during attacks and effects on a mid phone profile | p95 ≤ 16.7 ms (60 fps); script ≤ 10 ms a frame (RAIL); long tasks ≤ 50 ms | partly measured (LAG3) | 12-22 | PERF |
+| B5 | No layout jumps | CLS per screen | ≤ 0.1 (CWV) | TBM | 12-20 | PERFLAB1 |
+| B6 | Saves are quick and never block | Supabase edge logs: player_progress / player_decks p95 origin time; the UI never waits on a save | p95 ≤ 500 ms; 0 blocking waits | p95 946 / 1,221 ms (12-16) | 12-22 | SAVEFAST1 |
+| B7 | Few API calls | edge requests per active player-hour; card_overrides and raid_bosses polls | ≤ 60 per player-hour | 58k a day for 1 player, mostly tests (12-16) | 12-20 | NETDIET1 |
+| B8 | Player-side timings recorded | perf_events table and client beacon | live in the 📡 hub tab | waits on PERFTEL1-1 | apply + 1 day | PERFTEL2 |
+
+## C. First session and retention (needs telemetry, so measured from the closed playtest)
+| ID | Objective | Measure | Target (benchmark) | Now | By | Package |
+|---|---|---|---|---|---|---|
+| C0 | Funnel events | tutorial step, first fight, first win, first pack, D1/D7 return; no personal data | events flowing | none | PERFTEL1-1 + 2 days | FUNNEL1 |
+| C1 | Most players finish the tutorial | completions ÷ starts | ≥ 80% (typical 75-80%) | TBM | closed playtest | TUT3 |
+| C2 | Fast to the fun | first load → first fight started | ≤ 60 s; first win ≤ 5 min (value within 5-15 min) | lab TBM | 12-22 (lab) | FTUE1 |
+| C3 | Players come back | D1 / D7 / D30 | ≥ 35 / 15 / 5 (realistic good; top 10%: 40 / 12 / 4) | no players | closed playtest + 30 days | all |
+| C4 | Expedition is learnt fast | its own tutorial, timed by script | ≤ 60 s (owner) | spec: about 45 s | 12-21 | ROGUE stage 5 |
+
+## D. Balance (Maps 0-20 tuned; 21-40 next)
+| ID | Objective | Measure | Target | Now | By | Package |
+|---|---|---|---|---|---|---|
+| D1 | The road is fair | road-measure.yml, 200 games | ≥ 135 / 142 in band, 0 beyond 20 | 132 / 132 / 0 | 12-19 | BALROAD9 |
+| D2 | Side maps are fair | same | ≥ 13 / 15 in band, 0 beyond 20 | 11 / 13 / 1 | 12-19 | BALROAD9 |
+| D3 | Cards fit the premier sheet | tools/skalign/check.js | Maps 0-40: 0 missing, 0 early | Maps 0-20: 0 / 0 | 12-17 | SKALIGN1 |
+| D4 | Cards fit the budget | in band, in-play Maps 0-20 cards | ≥ 95% (owner cards may sit outside) | 350 / 390 (90%) | after his card pass | FREECARD2 |
+| D5 | No deck reachable by Map 20 dominates | DECKS1 gauntlet on Maps 0-20-reachable decks | best ≤ 10 points over the median top-10 deck | TBM (Open Skies is a Map 43 deck) | 12-21 | DECKS2 |
+| D6 | Skill prices follow measures | pipeline drift per skill | ≤ 10% | per run | ongoing | PRICE |
+
+## E. Expedition (roguelite; owner 08:20, 09:26)
+| ID | Objective | Measure | Target | Now | By | Package |
+|---|---|---|---|---|---|---|
+| E1 | Anyone can play after the tutorial | guest e2e: tutorial part 1 → Expedition | works signed out | spec | 12-21 | ROGUE stages 3-4 |
+| E2 | Run length | tools/rogue/sim.js and the timed e2e | 20-24 min a run; 6-7 fights | spec | 12-21 | ROGUE stage 3 |
+| E3 | Difficulty | sim: first-run results | Act 1 win 60-70%; full clear 20-30% | spec | 12-21 | ROGUE stage 3 |
+| E4 | Separate economy | test: no currency crosses to the main game except the weekly card pick and Ledger cosmetics | 0 leaks | ECON2B-1 done | 12-21 | ROGUE stage 3 |
+| E5 | A guest's run is kept on sign-up | merge test, two devices | 100% | spec | 12-17 | ROGUE3 |
+
+## F. Economy (differentiated and not confusing; owner 09:26)
+| ID | Objective | Measure | Target | Now | By | Package |
+|---|---|---|---|---|---|---|
+| F1 | Spare Dust has a use | tools/econ/sim.js, free player on day 30 | idle Dust ≤ 2.5k | 19.9k | 12-20 | FINISH11 |
+| F2 | Every currency has a sink | currency table | 100% | Laurels have none | 12-19 | LAUREL1 |
+| F3 | One name means one thing | glossary scan over texts | 0 clashes (Metal → Ore) | 1 | 12-19 | ORE1 |
+| F4 | A simple pack line-up | shop | Collector = normal; World 1 featured after Map 41 | in progress | 12-17 | PACKFAC1 |
+| F5 | Guests understand sign-in | guest shop names the sign-in reward | 100% of guest walls explained | ECON2B-5 | 12-19 | GUESTHOOK |
+
+## G. UI / UX
+| ID | Objective | Measure | Target (benchmark) | Now | By | Package |
+|---|---|---|---|---|---|---|
+| G1 | Nothing overlaps or overflows | tools/ui/detect.py on every screen at 390 and 1366, light and dark | 0 | the CONQ2 tips | 12-19 | UISWEEP4 |
+| G2 | Text is readable | contrast scan | ≥ 4.5:1 (WCAG 2.2 AA) | TBM | 12-20 | A11Y2 |
+| G3 | Easy to tap | target scan | ≥ 24×24 CSS px (AA); main game buttons ≥ 44 | TBM | 12-20 | A11Y2 |
+| G4 | Owner-facing panels show one truth | the map / pack skill panels read the sheet only | 0 stale suggestion tiles | SKILL_RECS still shown | 12-17 | SKALIGN1 |
+| G5 | Unclear UI gets 10 options | design canvas per open screen question | 10 options for each | per item | ongoing | UI |
+| G6 | Translated | i18n tests: 12 packs | 100% keys | passing | ongoing | add-texts |
+
+## H. Data, security and process
+| ID | Objective | Measure | Target | Now | By | Package |
+|---|---|---|---|---|---|---|
+| H1 | The 📡 Live tab works for the owner | his first open | all cards show data within 10 s | published 12-16 | his first open | LIVEHUB1 |
+| H2 | Security highs closed | SECREV reports | 0 open highs; SECREV2-1 applied | 1 waiting (his apply) | his call | SECREV2 |
+| H3 | Security mediums closed | M2 market listing, M3 ranked claim, M4 currency writes | 0 open | 3 open | 12-23 | SECREV3 |
+| H4 | Releases are safe | canary per release | 100% PASS; 0 rollbacks | 4 of 4 today | ongoing | release |
+| H5 | Packages reviewed before merge | queue.json review field | 100% | 100% today | ongoing | all |
+
+## Order of work (from today)
+1. **Running now:** BUGSWEEP1 (A3, A4, A6), MODESWEEP1 (A1, A5), ROGUE3 (E5), SKALIGN1 (D3, G4), PACKFAC1 (F4).
+2. **Next:**
+   - PERFLAB1 (B0, B1, B2, B3, B5);
+   - NETDIET1 (B7);
+   - SAVEFAST1 (B6);
+   - TESTDEBT3 (A7);
+   - BALROAD9 (D1, D2);
+   - the ECON2 packages (F1, F2, F3, F5);
+   - ROGUE stages 3-5 (E1-E4, C4);
+   - UISWEEP4 and A11Y2 (G1-G3);
+   - SECREV3 (H3);
+   - DECKS2 (D5).
+3. **After the owner's calls:** PERFTEL2 and FUNNEL1 (A2, B8, C0) once PERFTEL1-1 is applied; FREECARD2 (D4) after his card pass.
+
+## Sources
+- web.dev, "How the Core Web Vitals metrics thresholds were defined" and "Web Vitals" (LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile).
+- web.dev, "Measure performance with the RAIL model" (50 ms input handling, 10 ms per frame).
+- Luciq / Instabug, "Mobile App Stability Outlook 2025" (median crash-free sessions 99.95%; top quartile 99.99%).
+- GameAnalytics 2026 Mobile & PC Benchmarks (2025 data, 16k+ games), via investgame.net and gamigion.com summaries (D1 / D7 / D30 medians and top deciles; "35 / 15 / 5").
+- devtodev / Game Developer, "How to optimize the tutorial for your game" (75% pass example); "Effective testing of free-to-play games" (about 80% tutorial completion).
+- W3C, WCAG 2.2 SC 2.5.8 Target Size (Minimum); WCAG contrast minimum 4.5:1.
