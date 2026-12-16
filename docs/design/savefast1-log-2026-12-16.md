@@ -150,3 +150,5 @@ Expected:
 5. Backlog line: the results reward is not retried on the next load if the tab closes before submit / claim.
 Done (review round): all five items. savefast1 54/54; the 3 new checks fail on 78a52a95a (1000-row page: 0 of 150 found; cap 800 ms;
 a late read pushed nothing) and pass now.
+Review-round runs (after ad025e5af): run.js savefast1 / net1 / sync2 / ui12-save-guard (+ testnet1 by the pattern) 5 passed; mobfix1 passed
+(through the ui lock, 292 s); smoke 4 passed, 3 cached.
