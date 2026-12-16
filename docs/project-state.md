@@ -373,6 +373,7 @@ The owner's design rules in one place (owner 12-16 23:47: "you must be clear on 
 
 **Cards on a map**
 - Thematically balanced: no sudden flood of special animals or archetype units [P2]. "Not suddenly too much of special animals or archetypal units (like why are there two war elephants on the war map!)" (12-16 23:47; PHIL1-2 a: an animal on 2+ special cards of a map's list or fights, or on 4+ list cards; fixed on Maps 21-40 in the card pass, Maps 0-20 stay).
+  - The goal is variety, the check a floor (owner 12-17 00:18: "When you say war elephants - dont take that command verbatim. It's supposed to talk about the philosophy of what cards to select. i.e. a good variation of creatures."): each map's list and each fight's deck should show a good variation of creatures (species, families, roles); P2 only catches the worst repeats.
 - 1-3 NEW! cards a side map; his picks are the standard. "Map "New!" cards 1-3 per submap. I think I finished my pass - so you can use what is there as the 'standard'." (11-22 22:41; PACKSET1).
 - 1-3 skills a side map's NEW! cards bring. "I want to be strict with 1-3 skills per map" (11-12 23:50; SIDE1-3 a: light skills not counted).
 - A signature skill sits on at least 2 cards. "A signature skill just means 2-3 new skills. They likely be on some cards, at least 2." (11-08 10:52; DES1-2).
