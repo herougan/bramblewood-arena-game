@@ -1,0 +1,918 @@
+{
+ "note": "COMPARISON ONLY (not baked): Maps 22-37 reference decks on the road pool (Base + earlier rewards, no packs), gauntlet run 49864784056",
+ "road": {
+  "22": {
+   "pool": 110,
+   "score": 47.6,
+   "cards": [
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 4
+    },
+    {
+     "id": "millipede-hauler",
+     "name": "Millipede",
+     "n": 1
+    },
+    {
+     "id": "crimson-wing-duelist-cadet",
+     "name": "Crimson Wing Duelist Cadet",
+     "n": 1
+    },
+    {
+     "id": "savanna-cheetah",
+     "name": "Cheetah",
+     "n": 2
+    },
+    {
+     "id": "river-carp",
+     "name": "Common Carp",
+     "n": 1
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe",
+     "n": 3
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "n": 1
+    },
+    {
+     "id": "banded-sea-krait",
+     "name": "Banded Sea Krait",
+     "n": 1
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern",
+     "n": 2
+    },
+    {
+     "id": "giant-cave-huntsman",
+     "name": "Huntsman Spider",
+     "n": 3
+    },
+    {
+     "id": "lucky-hopper",
+     "name": "Lucky Hopper",
+     "n": 1
+    }
+   ],
+   "level": 4.26,
+   "generated": "2026-12-16"
+  },
+  "23": {
+   "pool": 113,
+   "score": 83.3,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "sunbittern-strider",
+     "name": "Sunbittern",
+     "n": 2
+    }
+   ],
+   "level": 4.44,
+   "generated": "2026-12-16"
+  },
+  "24": {
+   "pool": 115,
+   "score": 100,
+   "cards": [
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "pike-lancer",
+     "name": "Pike Lancer",
+     "n": 1
+    },
+    {
+     "id": "truce-swan",
+     "name": "Truce Swan",
+     "n": 1
+    },
+    {
+     "id": "greenland-shark",
+     "name": "Greenland Shark",
+     "n": 3
+    },
+    {
+     "id": "barrel-cactus",
+     "name": "Barrel Cactus",
+     "n": 2
+    }
+   ],
+   "level": 4.62,
+   "generated": "2026-12-16"
+  },
+  "25": {
+   "pool": 119,
+   "score": 100,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "sunfeather-gatewarden",
+     "name": "Sunfeather Gatewarden",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "riverbed-diver",
+     "name": "Riverbed Diver",
+     "n": 2
+    },
+    {
+     "id": "eagle-owl-quartermaster",
+     "name": "Eagle-Owl",
+     "n": 1
+    }
+   ],
+   "level": 4.8,
+   "generated": "2026-12-16"
+  },
+  "26": {
+   "pool": 121,
+   "score": 100,
+   "cards": [
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 2
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 2
+    },
+    {
+     "id": "dust-devil-kestrel",
+     "name": "Common Kestrel",
+     "n": 2
+    },
+    {
+     "id": "eagle-owl-quartermaster",
+     "name": "Eagle-Owl",
+     "n": 3
+    },
+    {
+     "id": "quicksand-queen",
+     "name": "Quicksand Queen",
+     "n": 1
+    }
+   ],
+   "level": 4.98,
+   "generated": "2026-12-16"
+  },
+  "27": {
+   "pool": 123,
+   "score": 90.5,
+   "cards": [
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "n": 3
+    },
+    {
+     "id": "banded-sea-krait",
+     "name": "Banded Sea Krait",
+     "n": 1
+    },
+    {
+     "id": "cobalt-talon-skirmisher",
+     "name": "Cobalt Talon Skirmisher",
+     "n": 2
+    },
+    {
+     "id": "gale-swift",
+     "name": "Common Swift",
+     "n": 1
+    }
+   ],
+   "level": 5.16,
+   "generated": "2026-12-16"
+  },
+  "28": {
+   "pool": 126,
+   "score": 98.8,
+   "cards": [
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 1
+    },
+    {
+     "id": "otter-scout",
+     "name": "Otter Scout",
+     "n": 1
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 2
+    },
+    {
+     "id": "polar-bear",
+     "name": "Polar Bear",
+     "n": 2
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "n": 1
+    }
+   ],
+   "level": 5.34,
+   "generated": "2026-12-16"
+  },
+  "29": {
+   "pool": 128,
+   "score": 81,
+   "cards": [
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 3
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 1
+    },
+    {
+     "id": "riverbed-diver",
+     "name": "Riverbed Diver",
+     "n": 3
+    },
+    {
+     "id": "eagle-owl-quartermaster",
+     "name": "Eagle-Owl",
+     "n": 2
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 3
+    }
+   ],
+   "level": 5.52,
+   "generated": "2026-12-16"
+  },
+  "30": {
+   "pool": 131,
+   "score": 98.8,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 2
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "ur-elk",
+     "name": "\u00dcr-Elk",
+     "n": 2
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Great Barracuda",
+     "n": 1
+    },
+    {
+     "id": "cobalt-talon-skirmisher",
+     "name": "Cobalt Talon Skirmisher",
+     "n": 2
+    }
+   ],
+   "level": 5.7,
+   "generated": "2026-12-16"
+  },
+  "31": {
+   "pool": 133,
+   "score": 84.5,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 3
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "golden-pheasant",
+     "name": "Golden Pheasant",
+     "n": 2
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    },
+    {
+     "id": "polar-bear",
+     "name": "Polar Bear",
+     "n": 2
+    }
+   ],
+   "level": 5.88,
+   "generated": "2026-12-16"
+  },
+  "32": {
+   "pool": 136,
+   "score": 95.2,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "cave-olm",
+     "name": "Cave Olm",
+     "n": 3
+    },
+    {
+     "id": "ur-elk",
+     "name": "\u00dcr-Elk",
+     "n": 1
+    },
+    {
+     "id": "eagle-owl-quartermaster",
+     "name": "Eagle-Owl",
+     "n": 3
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "n": 1
+    }
+   ],
+   "level": 6.06,
+   "generated": "2026-12-16"
+  },
+  "33": {
+   "pool": 138,
+   "score": 83.3,
+   "cards": [
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 3
+    },
+    {
+     "id": "cave-cricket",
+     "name": "Cave Cricket",
+     "n": 2
+    },
+    {
+     "id": "ur-elk",
+     "name": "\u00dcr-Elk",
+     "n": 1
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 3
+    },
+    {
+     "id": "ravenous-wolverine",
+     "name": "Wolverine",
+     "n": 3
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 1
+    }
+   ],
+   "level": 6.24,
+   "generated": "2026-12-16"
+  },
+  "34": {
+   "pool": 140,
+   "score": 72.6,
+   "cards": [
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "naked-mole-rat-digger",
+     "name": "Naked Mole-rat Digger",
+     "n": 2
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "\u00dcr-Elk",
+     "n": 1
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "n": 2
+    }
+   ],
+   "level": 6.42,
+   "generated": "2026-12-16"
+  },
+  "35": {
+   "pool": 143,
+   "score": 97.6,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "talon-archer",
+     "name": "Red-tailed Hawk",
+     "n": 2
+    },
+    {
+     "id": "echo-screecher",
+     "name": "Echo Screecher",
+     "n": 1
+    },
+    {
+     "id": "bee-drone",
+     "name": "Bee Drone",
+     "n": 3
+    },
+    {
+     "id": "eagle-owl-quartermaster",
+     "name": "Eagle-Owl",
+     "n": 1
+    }
+   ],
+   "level": 6.6,
+   "generated": "2026-12-16"
+  },
+  "36": {
+   "pool": 146,
+   "score": 95.2,
+   "cards": [
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "gold-throated-acolyte",
+     "name": "Gold-throated Acolyte",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 3
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "n": 1
+    },
+    {
+     "id": "ur-elk",
+     "name": "\u00dcr-Elk",
+     "n": 1
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "truce-swan",
+     "name": "Truce Swan",
+     "n": 1
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "n": 3
+    }
+   ],
+   "level": 6.78,
+   "generated": "2026-12-16"
+  },
+  "37": {
+   "pool": 148,
+   "score": 97.6,
+   "cards": [
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "otter-centurion",
+     "name": "Otter Centurion",
+     "n": 3
+    },
+    {
+     "id": "rivergate-toll-keeper",
+     "name": "Rivergate Toll-keeper",
+     "n": 4
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 2
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 2
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 1
+    },
+    {
+     "id": "cobalt-talon-skirmisher",
+     "name": "Cobalt Talon Skirmisher",
+     "n": 1
+    },
+    {
+     "id": "giant-cave-huntsman",
+     "name": "Huntsman Spider",
+     "n": 1
+    },
+    {
+     "id": "inkcoat-jaguar",
+     "name": "Inkcoat Jaguar",
+     "n": 2
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    }
+   ],
+   "level": 6.96,
+   "generated": "2026-12-16"
+  }
+ }
+}
