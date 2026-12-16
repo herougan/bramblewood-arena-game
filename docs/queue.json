@@ -361,9 +361,9 @@
    "log": "/home/claude/wt-bug/docs/design/bugsweep1-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T08:33:03",
-   "updated": "2026-12-16T09:53:43",
+   "updated": "2026-12-16T09:58:44",
    "last_log_line": "- CHANGELOG written. Done.",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "ROGUE2",
