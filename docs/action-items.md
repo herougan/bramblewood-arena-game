@@ -20,6 +20,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] TESTDEBT3-BUG2 (12-16, rw5): 5 cards store a `source.tier` that is not their map's (armored-mastiff 1@mrf, bramblewood-macaque 1@mdv, webspire-sentinel 1@mdd, carrion-fly-swarm 2@mo, raccoon-warlord 1@mcm) after MAPS2 / MAPS3; inert (packs deal by basicPackTierOf): re-derive with tools/fixc3_tiers_2026_12_04.js (card-data track).
 - [ ] TESTDEBT3-BUG3 (12-16, en8): Marmot Stonecutter (source.map mv, listed on mcq) and Carrion Crow (source.map mt, listed on mtr): `source.map` trails the SKMAP2 list moves; re-derive (card-data track). Also en8's Salvage check: the owner's table revives Salvage on mbk (Map 36): re-point.
 - [x] TESTDEBT3-BUG4 (12-16, ux1207, A11Y2): the profile's Google button (profileGoogleBtn) is 85 x 23 at 390 px, under the 40 x 40 tap rule (light and dark).
+- [ ] A11Y2-LEFT (12-17): the "? [Lvl 7]" pill in the dark Codex reference page reads 3.6:1 in `tools/ui/a11y.js`; cause not found.
 - [x] TESTDEBT3-BUG5 (12-16, mobile-nav): at 360 x 640 with Admin on, the top buttons overlap (⛶ not on the 🧭 row, 🚨 not under ⛶).
 - [ ] TESTDEBT3-BUG6 (12-16, hub4): the hub's search index is 2533 KB, over its 2.5 MB budget (docs growth): trim the index (hub track).
 - [ ] TESTDEBT3-BUG7 (12-16, lab-errors): the Effects Lab manifest registers st-bludgeon-hit and 7 more ids that docs/effects-inventory-2026-10-15.json lacks: add them (FX track).
