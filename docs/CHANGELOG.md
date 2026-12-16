@@ -1,3 +1,8 @@
+## 2026-12-16 Package PHIL1 - the owner's design philosophy as checks; the Maps 21-40 one-hour cycle (owner 23:47)
+- **Nothing player-visible.** `docs/project-state.md` gains "Design philosophy": 27 rules (cards, cards on a map, premieres, skirmish decks, reference decks), each with his words, date and decision id.
+- **Checks:** `node tools/philosophy/check.js` (11 s): P1 skills a card (Tide, Natural Leader 0), P2 a special animal twice on a map, P3 one leader on most of a deck set, P4 1-4 premieres a map; `leaders <final.json>` reads an optimiser's leader x focus table. Today on Maps 0-40: P1 0, P2 7 (0-20) / 3 (21-40), P3 the owner's 10 decks (Thistle Baron 7 of 10), P4 Maps 9, 11 / 27, 35 at 5. Test `tests/philosophy1-2026-12-16.js`.
+- **Plan:** `docs/workflows/balance.md` "Maps 21-40: the one-hour cycle". Decisions PHIL1-1..3.
+
 ## 2026-12-16 Art: 16 card source files restored (owner 23:02 "are there card arts there are missing?")
 - **Nothing player-visible.** `tools/art/audit.py` found 16 cards whose picture lives in canonical/cards.json but whose source copy art/cards/<id>.png was missing (alley-cat, armored-mastiff, ash-cloud-condor, bee-swarmling, bramblewood-lynx, caustic-scorpion, forager-ant, glacier-wolf-pack, great-horned-owl, jaguar-stalker, otter-scout, otter-shieldback, silverback-brawler, terrier-pup, tunnel-wyrm, war-panther); written byte for byte from the card data (128 x 128 PNG). Still open: 5 cards with no art at all (barking-gecko-elder, firehawk, owl-scholar, raccoon-burglar, tithe-taker; all unattainable, not in play) and art/scenes/canopy-floor.png: they need a generator run.
 ## 2026-12-16 Package PUZZLE1 - puzzles across World 1, and its reward pool (design for the owner's review)
