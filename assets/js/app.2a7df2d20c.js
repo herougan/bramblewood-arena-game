@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b1dd82a5ebc4', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = 'e2d94b817692', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -45138,7 +45138,7 @@ function bwTextDialog({title, body, value, placeholder, okLabel, readonly}){
     setTimeout(()=>{ ta.focus(); if(readonly) ta.select(); }, 30);
   });
 }
-function bwCopy(text, okText){ const bad = ()=> showToast(text, 'warn'); try{ navigator.clipboard.writeText(text).then(()=> showToast(okText, 'ok'), bad); }catch(e){ bad(); } }
+function bwCopy(text, okText){ const bad = ()=> bwTextDialog({title: TX('ui.modesweep1-copy-title'), value: text, readonly: true}); try{ navigator.clipboard.writeText(text).then(()=> showToast(okText, 'ok'), bad); }catch(e){ bad(); } }
 function exportDeckCode(d, btnEl){
   const code = encodeDeckCode(d);
   const onCopied = ()=>{ SoundKit.codeCopy(); if(btnEl) floatText(btnEl, '📋 Copied!', 'heal'); };
@@ -48216,10 +48216,10 @@ function wireFriends(){
     if(t.dataset.frInvite) return openInviteModal(t.dataset.frInvite);
     if(t.dataset.frMenu){
       const id = t.dataset.frMenu; const p = Registry.users._cache.get(id) || {};
-      const choice = prompt(TX('dialog.type-remove-to-unfriend-or-block', {v1: p.display_name||'Player'}));
-      if(!choice) return;
-      if(/^remove$/i.test(choice.trim()) && confirm(TX('dialog.remove-from-your-friends', {v1: p.display_name||'this player'}))) return run(()=> socialRemove(id), 'Removed.');
-      if(/^block$/i.test(choice.trim()) && confirm(TX('dialog.block-they-won-t-be-able', {v1: p.display_name||'this player'}))) return run(async ()=>{ const { error } = await sbClient.rpc('block_player', {p_target: id}); if(error) throw error; }, 'Blocked.');
+      const nm = p.display_name || 'Player';
+      const choice = await bwChoice({title: nm, body: '', choices: [{key:'remove', label: TX('ui.mp-remove'), primary:true}, {key:'block', label: TX('ui.modesweep1-block')}, {key:'stay', label: TX('ui.guild-rename-cancel'), ghost:true}]});
+      if(choice === 'remove' && await bwAsk(TX('dialog.remove-from-your-friends', {v1: nm}))) return run(()=> socialRemove(id), 'Removed.');
+      if(choice === 'block' && await bwAsk(TX('dialog.block-they-won-t-be-able', {v1: nm}))) return run(async ()=>{ const { error } = await sbClient.rpc('block_player', {p_target: id}); if(error) throw error; }, 'Blocked.');
     }
   };
 }

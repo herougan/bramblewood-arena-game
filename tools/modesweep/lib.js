@@ -28,7 +28,10 @@ async function open(b, url, w, h, o){ o = o || {};
   const ctx = await b.newContext({viewport: {width: w, height: h}, isMobile: w < 700, hasTouch: w < 700, deviceScaleFactor: 1});
   const pg = await ctx.newPage(); pg.ctx = ctx; pg.errs = [];
   pg.on('pageerror', e=> pg.errs.push('pageerror: ' + String(e).slice(0, 200)));
-  pg.on('console', m=>{ if(m.type() === 'error'){ const t = m.text(); if(!/Failed to load resource|net::ERR|favicon|supabase|ERR_NAME_NOT_RESOLVED|GSI_LOGGER/i.test(t)) pg.errs.push('console.error: ' + t.slice(0, 200)); } });
+  pg.on('console', m=>{ if(m.type() === 'error'){ const t = m.text(); if(!/Failed to load resource|net::ERR_(INTERNET_DISCONNECTED|BLOCKED_BY_CLIENT|FAILED|NAME_NOT_RESOLVED)|favicon|GSI_LOGGER/i.test(t)) pg.errs.push('console.error: ' + t.slice(0, 200)); } });
+  // the sweep never touches the live database: every supabase.co request is stopped, and one made after boot is a finding
+  await ctx.route(/supabase\.co/, r=> r.abort()); pg.live = false;
+  pg.on('request', rq=>{ if(pg.live && /supabase\.co/.test(rq.url())) pg.errs.push('supabase request: ' + rq.method() + ' ' + rq.url().slice(0, 90)); });
   pg.on('dialog', d=>{ pg.errs.push('native-dialog: ' + d.type() + ' "' + d.message().slice(0, 80) + '"'); d.dismiss().catch(()=>{}); });
   if(o.signed) await pg.addInitScript(PLAIN_SB);
   for(const x of (o.init || [])) await pg.addInitScript(x);
@@ -38,7 +41,7 @@ async function open(b, url, w, h, o){ o = o || {};
     FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); myDeckCounts = Object.assign({}, deck); Object.entries(deck).forEach(([id, k])=>{ for(let i = 0; i < k; i++) unlockCardForPlayer(id, 'test'); });
     myLeaderId = 'thistle-baron'; myCurrencies.energy = 60; saveCurrencies && saveCurrencies(); saveEnergyState({current: 60, lastRegenAt: Date.now()}); refreshEnergyHud();
     { const pl = pushLog; pushLog = ev=>{ window.__logN = (window.__logN || 0) + 1; return pl(ev); }; } /* the sweep's "is anything still happening" counter */ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; try{ skipTriggerLesson(); }catch(e){} }, {deck: DECK});
-  return pg; }
+  pg.live = true; return pg; }
 // ---- generic checks on what is on screen now (a visible, laid-out box) ----
 const SCAN = `(()=>{ const out = []; const vis = e=>{ const r = e.getBoundingClientRect(); if(r.width < 4 || r.height < 4) return false; const cs = getComputedStyle(e);
     if(cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < 0.1) return false; for(let p = e; p && p !== document.body; p = p.parentElement){ const c = getComputedStyle(p); if(c.display === 'none' || c.visibility === 'hidden' || (+c.opacity === 0)) return false; } return true; };

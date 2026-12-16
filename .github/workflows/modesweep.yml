@@ -1,11 +1,8 @@
 # 2026-12-16 (package MODESWEEP1): the game-mode sweep (tools/modesweep/sweep.js) on GitHub's runners: every mode played end to end at 390 and
-# 1366 px, the owner's 12-15 stress cases, every screen's buttons. By hand (Actions -> "Modesweep" -> Run workflow) and on pushes to modesweep1.
+# 1366 px, the owner's 12-15 stress cases, every screen's buttons. By hand only (Actions -> "Modesweep" -> Run workflow, pick the branch).
 # One job per group and width; each uploads its JSON (findings and log) as "modesweep-<group>-<width>".
 name: Modesweep
 on:
-  push:
-    branches: [modesweep1]
-    paths: ['tools/modesweep/**', '.github/workflows/modesweep.yml', 'arena_app.js', 'arena_template.html', 'index.html']
   workflow_dispatch:
 permissions:
   contents: read

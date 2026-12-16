@@ -5724,5 +5724,7 @@
  "Any card of Packs 1-5, plus the road-only cards ({n} cards).": "Toute carte des Packs 1-5, plus les cartes de la route ({n} cartes).",
  "Only in World 1 and the Wayfarers’ Hamper": "Seulement dans World 1 et le Panier des voyageurs",
  "World 1 (Map 41), or the Wayfarers’ Hamper before it": "World 1 (Carte 41), ou le Panier des voyageurs avant",
- "+{n} card{s}": "+{n} cartes"
+ "+{n} card{s}": "+{n} cartes",
+ "Block": "Bloquer",
+ "Copy this": "Copiez ceci"
 }

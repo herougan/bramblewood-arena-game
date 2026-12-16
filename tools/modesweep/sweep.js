@@ -187,6 +187,7 @@ async function screenCases(b, url){
 (async()=>{
   const s = await L.serve(), url = `http://127.0.0.1:${s.address().port}/index.html`; const PW = L.pwLib();
   const b = await PW.chromium.launch({args: ['--no-sandbox']});
+  if(!['fights', 'stress', 'screens'].includes(GROUP)){ console.error('modesweep: unknown --group ' + GROUP + ' (fights, stress, screens)'); process.exit(1); }
   try{ if(GROUP === 'fights') await fightCases(b, url); else if(GROUP === 'stress') await stressCases(b, url); else if(GROUP === 'screens') await screenCases(b, url); }
   finally { await b.close(); s.close(); }
   fs.mkdirSync(path.dirname(OUT), {recursive: true}); fs.writeFileSync(OUT, JSON.stringify({group: GROUP, widths: WIDTHS, findings, log}, null, 1));

@@ -64541,8 +64541,7 @@ function renderDeckListTab(body){
 // In-game text dialog (2026-10-08, user: "the import deck code should be native UI, not Chrome
 // UI"): a parchment modal in the game's own style instead of window.prompt. Resolves to the text,
 // or null when cancelled. readonly mode shows a code to copy, with a Copy button.
-// 2026-12-16 (package MODESWEEP1): a sentence from the texts as an on-page Yes / Cancel (never the browser's confirm(): it blocks the timers, and a phone's Safari shows the page's address);
-// the first sentence is the title, the rest the body. Resolves true / false.
+// 2026-12-16 (MODESWEEP1): a TX sentence as an on-page OK / Cancel (first sentence the title), never confirm(); resolves true / false.
 function bwAsk(text, okLabel){ const t = String(text), i = t.search(/[?.!]\s/); return bwConfirm({title: i < 0 ? t : t.slice(0, i + 1), body: i < 0 ? '' : t.slice(i + 2), okLabel, centre: true}); }
 function bwChoice({title, body, choices}){
   return new Promise(resolve=>{
@@ -64602,8 +64601,8 @@ function bwTextDialog({title, body, value, placeholder, okLabel, readonly}){
     setTimeout(()=>{ ta.focus(); if(readonly) ta.select(); }, 30);
   });
 }
-// 2026-12-16 (package MODESWEEP1): a copy that says so only when it worked (it used to toast "copied" before the browser answered, and a refusal on a phone was an unhandled error); a refusal shows the text itself.
-function bwCopy(text, okText){ const bad = ()=> showToast(text, 'warn'); try{ navigator.clipboard.writeText(text).then(()=> showToast(okText, 'ok'), bad); }catch(e){ bad(); } }
+// 2026-12-16 (MODESWEEP1): "copied" only after the browser said yes; a refusal opens a selectable read-only box with the text.
+function bwCopy(text, okText){ const bad = ()=> bwTextDialog({title: TX('ui.modesweep1-copy-title'), value: text, readonly: true}); try{ navigator.clipboard.writeText(text).then(()=> showToast(okText, 'ok'), bad); }catch(e){ bad(); } }
 function exportDeckCode(d, btnEl){
   const code = encodeDeckCode(d);
   const onCopied = ()=>{ SoundKit.codeCopy(); if(btnEl) floatText(btnEl, '📋 Copied!', 'heal'); };
@@ -69009,10 +69008,10 @@ function wireFriends(){
     if(t.dataset.frInvite) return openInviteModal(t.dataset.frInvite);
     if(t.dataset.frMenu){
       const id = t.dataset.frMenu; const p = Registry.users._cache.get(id) || {};
-      const choice = prompt(TX('dialog.type-remove-to-unfriend-or-block', {v1: p.display_name||'Player'}));
-      if(!choice) return;
-      if(/^remove$/i.test(choice.trim()) && confirm(TX('dialog.remove-from-your-friends', {v1: p.display_name||'this player'}))) return run(()=> socialRemove(id), 'Removed.');
-      if(/^block$/i.test(choice.trim()) && confirm(TX('dialog.block-they-won-t-be-able', {v1: p.display_name||'this player'}))) return run(async ()=>{ const { error } = await sbClient.rpc('block_player', {p_target: id}); if(error) throw error; }, 'Blocked.');
+      const nm = p.display_name || 'Player'; // 2026-12-16 (MODESWEEP1): on-page choices, not prompt() / confirm()
+      const choice = await bwChoice({title: nm, body: '', choices: [{key:'remove', label: TX('ui.mp-remove'), primary:true}, {key:'block', label: TX('ui.modesweep1-block')}, {key:'stay', label: TX('ui.guild-rename-cancel'), ghost:true}]});
+      if(choice === 'remove' && await bwAsk(TX('dialog.remove-from-your-friends', {v1: nm}))) return run(()=> socialRemove(id), 'Removed.');
+      if(choice === 'block' && await bwAsk(TX('dialog.block-they-won-t-be-able', {v1: nm}))) return run(async ()=>{ const { error } = await sbClient.rpc('block_player', {p_target: id}); if(error) throw error; }, 'Blocked.');
     }
   };
 }
