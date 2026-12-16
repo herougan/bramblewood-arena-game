@@ -49,6 +49,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] EGG1 (minor, owner 15:09 item 6): an easter-egg card for the game "Peak" (an original nod, maybe a Bing Bong-like plush; not a copy of its art or character).
 
 ## ⚖️ Balance (Maps 0-20 first; ROAD56-1)
+- [ ] VARIETY-MAP3 (BALROAD10 review 12-17; owner 12-17 00:18 "a good variation of creatures"): the Oystercatcher is now in 9 of the 11 fights across Map 3 (Pebble Beach) and Smugglers' Grotto; the Grotto's Hermit Crab fell from 4 fights to 1. Rebalance creature variety there in the next Maps 0-20 pass without moving the road.
 - [x] FLY1 (balance): mass cheap Flying is not under-priced; Flying stays x1.38, nothing changed (FLY1-1 a; docs/design/fly1-log-2026-12-16.md).
 - [ ] LEADSKILL1 (balance, with BALROAD4's Maps 21-40 pass): price leader skills on leaders; the Sky-Sovereign's Esprit + Kinship read 17 points over their price (canon: 2.27 at Esprit 1).
 - [x] FREECARD1 (balance): the 0 -> 1 Lumber step is worth 7.4 stat points on the road (2.3x the budget's 3.2; bench 7.8); FREECARD1-1 a: a first-Lumber term +3.5 Base, after the owner's card pass (docs/design/freecard1-log-2026-12-16.md).
