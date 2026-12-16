@@ -20,6 +20,9 @@ if(a[0] === 'run'){
   const N = +opt('games', 60), g0 = Number(opt('seed', 0)) || 0, sh = +opt('shard', 0), of = +opt('of', 1), out = opt('out', 'part.jsonl');
   const sim = require(path.join(ROOT, 'tools/raid_full_sim.js')), Gh = require(path.join(ROOT, 'bramblewood-ghosts.js')), B = require(path.join(ROOT, 'tools/lib_bramble.js'));
   const RAID0 = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/raids.json'), 'utf8'))[0], BOSSES = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical/raid-bosses.json'), 'utf8'));
+  { const extra = {}; // "<N>+<k>": the Map N reference at referencePlayerLevel(N) + k (mp1_raid.js's RAIDBAL1 W8 decks)
+    [].concat(V.decks || [], ...V.variants.map(v=> v.decks || [])).filter(d=> /^\d+\+\d+(\.\d+)?$/.test(d)).forEach(d=>{ const [n, k] = d.split('+').map(Number), lvl = sim.A.referencePlayerLevel(n) + k;
+      extra[d] = {parts: B.G.levelMixDeck(B.G.WINRATE_REF_DECKS.road[n], lvl), level: +lvl.toFixed(2)}; }); sim.setDecks(extra); }
   const decks = V.decks || ['21'], parts = V.parts || ['left', 'right', 'tail', 'core'], share = V.share || 's1';
   const raidOf = ed=>{ const r = JSON.parse(JSON.stringify(RAID0)); if(!ed) return r;
     Object.keys(ed.castle || {}).forEach(id=>{ const p = r.parts.find(x=> x.id === id); p.fight = Object.assign({}, p.fight, {castleHp: ed.castle[id]}); });
