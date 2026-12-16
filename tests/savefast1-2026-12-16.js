@@ -286,12 +286,12 @@ ok(!/sf1ProgressMark|bw_progress_cloud_v1/.test(between('const PROGRESS_KEYS = [
 // ======================================================================= 6. the SQL proposal, the log, the CHANGELOG
 {
   const sqlP = path.join(ROOT, 'supabase/proposed/savefast1-2026-12-16.sql'), sql = fs.existsSync(sqlP) ? fs.readFileSync(sqlP, 'utf8') : '';
-  ok(/NOT applied/.test(sql) && /create or replace function public\.progress_patch_v2\(/i.test(sql), '6. the proposal is filed, NOT applied, with progress_patch_v2');
+  ok(/NOT applied|APPLIED 2026-12-16/.test(sql) && /create or replace function public\.progress_patch_v2\(/i.test(sql), '6. the proposal is filed with progress_patch_v2 (applied 12-16 17:00 SGT on the owner\'s "Apply.", SAVEFAST1-1)');
   ok(/security invoker/i.test(sql) && /set search_path = ''/i.test(sql) && /\(select auth\.uid\(\)\)/.test(sql) && /updated_at = p_expect/.test(sql), '6. it runs as the caller (RLS and guard_progress_shrink apply), fixed search_path, own row only, conditional on updated_at');
   ok(/revoke all on function public\.progress_patch_v2[^;]*from public, anon/i.test(sql) && /grant execute on function public\.progress_patch_v2[^;]*to authenticated/i.test(sql), '6. only signed-in players may call it');
   ok(/-- Rollback: drop function if exists public\.progress_patch_v2/i.test(sql), '6. one rollback line');
   const logP = path.join(ROOT, 'docs/design/savefast1-log-2026-12-16.md'); ok(fs.existsSync(logP) && /origin_time/.test(fs.readFileSync(logP, 'utf8')), '6. the log holds the evidence');
-  ok(/SAVEFAST1/.test(fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8').slice(0, 6000)), '6. the CHANGELOG entry is at the top');
+  ok(/^## .*Package SAVEFAST1\b/m.test(fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8')), '6. the CHANGELOG has the SAVEFAST1 entry (later packages sit above it)');
 }
 console.log(`savefast1: ${n - fail}/${n} passed`);
 process.exit(fail ? 1 : 0);
