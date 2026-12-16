@@ -27,6 +27,15 @@ function put(e, P, pid, id, side){ e.debugSpawnCard(P, so, pid, id, side || 'lef
   const u = put(e, P, 1, 'bs-undead'); u.hp = 2; const ev = []; e.roundStart(P, 2, so, {}, ev);
   ok(!all(P[1]).includes(u), 'BUG-1: Spring Rain killing an Undead unit sweeps it too'); }
 
+// ---- BUG-4: Endurance, Thanatosis and Undead's return set Health to 1 whatever the max: a unit whose max Health was drained to 0
+// (Irradiation, Wither) stood at 1 / 0 (Health above its max)
+for(const [k, fx] of [['endurance', {endurance: true}], ['thanatosis', {thanatosis: true}], ['undead', {undead: true}]]){
+  defs['bs-' + k] = U('bs-' + k, fx, {health: 4});
+  const {e, P} = mk(); const u = put(e, P, 1, 'bs-' + k); u.maxHp = 0; u.hp = 0; // its max drained away (Irradiation's hp points)
+  const ev = []; e.removeDeadCards(P, so, {}, {}, ev);
+  const back = all(P[1]).find(c=> c.uid === u.uid) || all(P[1]).find(c=> c.defId === 'bs-' + k);
+  ok(!back || (back.maxHp >= 1 && back.hp <= back.maxHp), `BUG-4: ${k} saves it with Health within its max (${back ? back.hp + '/' + back.maxHp : 'gone'})`); }
+
 // ---- BUG-2: engine events with no battle-log branch fell to logText's default, which prints the raw type ("bleedFade", "moon", "rally" ...)
 { const fs = require('fs'), path = require('path'), F = require('../tools/bugsweep/fuzz.js');
   const handled = F.logHandled(), src = fs.readFileSync(path.join(__dirname, '..', 'bramblewood-engine.js'), 'utf8');

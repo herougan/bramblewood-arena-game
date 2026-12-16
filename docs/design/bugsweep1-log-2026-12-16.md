@@ -28,3 +28,7 @@ Read this first if resumed after a restart.
 - fuzzer: slot-clash check (one unit a slot, Huge tails count); leader bands read from arena_app.js (lib_bramble does not export RARITY_TIER_BANDS: every card had been a leader candidate).
 - road before: run 49687951248 (batch-1023e, 400 games, tag bs1-before).
 - BUG-3 also: pickGladiatorLeader (Gladiator, not live) pinned the deck's strongest card even if equipment (Dragonscale Mail 0/11) or a spell; now creatures only. Fuzzer gladiator fallback picks a creature. TIMED + pairs statuses widened (Bound, Tangled, Webbed, Pinned, Wound, arrival shields; Petrified, Silenced ...).
+- run bs1-c (60,000 games): 243 gladiator non-creature leaders (BUG-3 / my band slip, both fixed since) + 1 new: BUG-4.
+- pairs2 (143,376 boards, no-def / slot-clash / frac): 0 failing.
+- BUG-4 found + fixed: Endurance, Thanatosis and Undead's return set Health to 1 whatever the max; Irradiation had drained Bar-headed Goose Leader's max to 0, Endurance left it 1 / 0. Each save now lifts max Health to at least 1 (who lives is unchanged). Test BUG-4 (3 checks, red before).
+- tests so far (after BUG-3): smoke 7/7; bugsweep1|card-matrix|e5det|keywords|trigger-layers|hn|eng26|eng33: 26/26 (card matrix: no golden change).
