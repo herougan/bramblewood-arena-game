@@ -529,9 +529,9 @@
    "log": "/home/claude/wt-ui4/docs/design/uisweep4-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T13:46:20",
-   "updated": "2026-12-16T16:52:11",
-   "last_log_line": "- Shots: docs/screens/uisweep4/ (home banner, Map 11 before / after at 390).",
-   "review": "FIX_FIRST"
+   "updated": "2026-12-16T20:35:27",
+   "last_log_line": "- Final full sweep after merging batch-1023e (ROGUE4, TESTDEBT3, PERF2, SECREV3): 248 states, 0 findings. Smoke 4 passed / 3 cached; console1, uisweep4, ui24, ui27, ui28: 5 passed, 0 cached.",
+   "review": "SHIP"
   },
   {
    "id": "SAVEFAST1",
@@ -655,9 +655,9 @@
    "log": "/home/claude/wt-perf3/docs/design/perf3-log-2026-12-16.md",
    "status": "done",
    "started": "2026-12-16T17:59:00",
-   "updated": "2026-12-16T19:25:25",
+   "updated": "2026-12-16T19:34:11",
    "last_log_line": "5. Pair: see docs/perf/perf3-2026-12-16.md. Guard: tests/perf3-2026-12-16.js.",
-   "review": ""
+   "review": "FIX_FIRST"
   },
   {
    "id": "ENERGYSYNC1",
@@ -672,6 +672,48 @@
    "updated": "2026-12-16T19:25:25",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "SYNC3",
+   "kind": "backend",
+   "branch": "sync3",
+   "worktree": "/home/claude/wt-sync3",
+   "agent": "af6810d8b5adb03e7",
+   "brief": "/home/claude/briefs/sync3.md",
+   "log": "/home/claude/wt-sync3/docs/design/sync3-log-2026-12-16.md",
+   "status": "done",
+   "started": "2026-12-16T19:34:10",
+   "updated": "2026-12-16T20:35:28",
+   "last_log_line": "| `fxf:*` | seen / announced marker: at worst a hint shows once more |",
+   "review": "SHIP"
+  },
+  {
+   "id": "ROGUE6",
+   "kind": "ui",
+   "branch": "rogue6",
+   "worktree": "/home/claude/wt-rogue6",
+   "agent": "af25f8b7ef5f89d8c",
+   "brief": "/home/claude/briefs/rogue6.md",
+   "log": "/home/claude/wt-rogue6/docs/design/rogue6-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T19:34:47",
+   "updated": "2026-12-16T19:34:47",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "TESTFIX1216D",
+   "kind": "tests",
+   "branch": "testfix1216d",
+   "worktree": "/home/claude/wt-tf4",
+   "agent": "a52acd8d03921a0bf",
+   "brief": "/home/claude/briefs/testfix1216d.md",
+   "log": "/home/claude/wt-tf4/docs/design/testfix1216d-log-2026-12-16.md",
+   "status": "running",
+   "started": "2026-12-16T19:35:51",
+   "updated": "2026-12-16T19:35:51",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
