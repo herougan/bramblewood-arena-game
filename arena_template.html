@@ -9879,9 +9879,9 @@
   .dt-slot:hover{transform:translateY(-3px); background:color-mix(in srgb, var(--gold, #e3b23c) 14%, transparent);}
   .dt-slot:focus-visible{outline:2px solid var(--gold, #e3b23c); outline-offset:2px;}
   .dt-tile{display:block;}
-  .dt-cap{display:flex; flex-direction:column; align-items:center; line-height:1.15; text-align:center; max-width:var(--card-full-w); color:var(--ink); background:color-mix(in srgb, var(--surface) 88%, transparent); border-radius:8px; padding:1px 6px; /* 2026-12-16 (package A11Y2): the caption sat on the blurred card art */}
+  .dt-cap{display:flex; flex-direction:column; align-items:center; line-height:1.15; text-align:center; max-width:var(--card-full-w); box-sizing:border-box; color:var(--ink); background:color-mix(in srgb, var(--surface) 88%, transparent); border-radius:8px; padding:1px 6px; /* 2026-12-16 (package A11Y2): the caption sat on the blurred card art */}
   .dt-cap span{font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-muted);}
-  .dt-cap b{font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:var(--card-full-w);}
+  .dt-cap b{font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%;}
   .dt-change{position:absolute; top:8px; right:8px; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(20,14,8,.78); color:#ffe2a0; border:1px solid #c9a46a; opacity:0; transition:opacity .15s; pointer-events:none;}
   .dt-slot:hover .dt-change, .dt-slot:focus-visible .dt-change{opacity:1;}
   @media (hover:none){ .dt-change{opacity:1; top:-9px; right:-4px; z-index:3;} } /* always shown on touch, so it sits on the corner instead of over the card's name scroll */
