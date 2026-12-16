@@ -22,6 +22,17 @@ Each track works in layers: a strategy pass first (a short design doc + owner de
 5. **Also:** CPU play quality, onboarding and tutorial clarity, performance, test robustness, accessibility and translations, new species (art when PixelLab downloads work), open owner decisions waiting on a build.
 Never: map-list, pack, Special or reward changes while the owner has them paused (11-27 11:22); purchases; live database writes without "apply it".
 
+## When everything is clear: bigger items, and items that waited on the owner (owner 2026-12-16 23:51)
+"if everything's clear, start working on bigger items, or items you thought needed me, but after processing, you decide, can be worked on, on you alone. I can make certain decisions or calls, or even do "apply its". But actually, you can change almost everything. It will go by me in the end anyway. For example, the cards - i will reject the art, or I will redesign a card to suit my tastes, or change out a card if I really dont like a card. (something about the name or the art for example)"
+- **Clear** means: no stale queue row, no owner ask left unstarted, a free slot. Then don't idle on small items. Take a bigger item (story and talking characters, sound and music, VFX / 3D, the Village, new modes) or an item marked as waiting on the owner: YET rows in `docs/decisions.json`, "waiting on you" lines in `docs/action-items.md`.
+- **Process each waiting item, then decide whether you can do it alone.** Most items qualify: card designs and card choices, art, names, skills and their wording, texts, UI, economy, modes. He reviews at the end; he can reject the art, redesign a card or swap it out.
+- **Record each call** in `docs/decisions.json` as DONE: "Claude decided (owner 12-16 23:51)", plus the reason. List it in the next report under **Decided for you**, one line each, so he can reverse it.
+- **Keep it easy to undo:** work on a branch, go through the usual review, merge and release, and keep the old version in git. His rejection is then a one-step revert.
+- **Still his**, whatever this section says:
+  - CLAUDE.md's hard rules: purchases; accounts, passwords and tokens; his email; live database writes beyond the standing clears, folds and flags (schema, RLS / auth, player data, currencies and rewards still wait for his "apply it");
+  - releases outside his window;
+  - any step that cannot be undone, such as deleting his files.
+
 ## Background CPU when otherwise idle (one job at a time, sharded, commit progress)
 - A full road measure after any rule or card change (25 min; docs/workflows/balance.md).
 - Skill and card simulations: card power ratings (tools/card_balance.js --resume), skill worth.
