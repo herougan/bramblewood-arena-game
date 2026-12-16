@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'b05b70841b33', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
+const BUILD_ID = 'b03e6160451a', BUILD_CARD_HASH = '6114867a887f039b60b238a3914e584588a66eee6d01e453a54617d47aeb9af1';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17739,7 +17739,7 @@ const CONQUEST_MAPS = [
       { key:"16-3", enemyLevel:4, kind:"skirmish", challenge:true, showcase:"woodland-caribou", name:"Elk Crossing", icon:"🦌", shieldOverride:11, leaders:["woodland-caribou"], deck:{"woodland-caribou":4,"cone-cutter-squirrel":4,"mallard-halberdier":3,"icefletch-fox":1,"snow-bunting-archer":4,"dam-keeper-beaver":4}                                            , rules:{"boon":"snowVeil"}, flavor:"The herd crosses here every winter. You are in the way.", requires:["16-2"]   },
       { key:"16-4", kind:"skirmish", name:"Lynx Shadow", icon:"🐈", shieldOverride:0, showcase:"snowshoe-hare"  , leaders:["taiga-lynx"], deck:{"taiga-lynx":1,"puffin-diver":1,"mallard-halberdier":3,"snow-bunting-archer":4,"icefletch-fox":4,"snowshoe-hare":3}                                                      , flavor:"Tufted ears in every shadow.", requires:["16-3"]   },
       { key:"16-5", kind:"elite", name:"The Running Pack", icon:"🐺", showcase:"woodland-caribou"  , shieldOverride:0, leaders:["timber-wolf-pack"], deck:{"woodland-caribou":3,"grizzly-vanguard":3,"mallard-marauder":1,"mallard-halberdier":3,"dam-keeper-beaver":4,"timber-wolf-pack":4,"wolfsbane-harrier":1}                                          , flavor:"They run in a line, and the line never breaks.", requires:["16-4"] },
-      { key:"16-6", kind:"elite", name:"Bear's Hollow"  , icon:"🐺", shieldOverride:32, showcase:"grizzly-vanguard"  , leaders:["grizzly-vanguard"], deck:{"grizzly-vanguard":3,"raft-spider":1,"mallard-halberdier":3,"snowshoe-hare":4,"icefletch-fox":1,"snow-bunting-archer":3,"dam-keeper-beaver":3}                                                      , rules:{"consternation":true}, flavor:"Bones in the snow, and fresh ones.", requires:["16-5"]   },
+      { key:"16-6", kind:"elite", name:"Bear's Hollow"  , icon:"🐺", shieldOverride:32, showcase:"grizzly-vanguard"  , leaders:["grizzly-vanguard"], deck:{"grizzly-vanguard":3,"mallard-halberdier":3,"snowshoe-hare":5,"icefletch-fox":1,"snow-bunting-archer":3,"dam-keeper-beaver":3}                                                        , rules:{"consternation":true}, flavor:"Bones in the snow, and fresh ones.", requires:["16-5"]   },
       { key:"16-7", kind:"boss", name:"The Howling Alpha", icon:"🐺", leaders:["timber-wolf-pack"], shieldOverride:2, deck:{"woodland-caribou":4,"wolfsbane-harrier":1,"timber-wolf-pack":2,"snow-bunting-archer":4,"icefletch-fox":4,"dam-keeper-beaver":4,"puffin-diver":1}                                                  , showcase:"timber-wolf-pack"  , hqHp:87, rules:{"field":"frozen","frostCount":1,"frostResist":["Tundra","Frost","Taiga"]}, flavor:"Every wolf in the taiga answers to one voice.", requires:["16-6"]   },
     ]},
   { id:"mfs", unlockAfter:"mt", mapField:{field:"frozen"}, name:"Frostbitten Shore", icon:"❄️", blurb:"A frozen beach where the surf turns to slush — everything here sleeps through the worst of it.", sequential:true,
@@ -17800,7 +17800,7 @@ const CONQUEST_MAPS = [
   { id:"mbs", unlockAfter:"mcq", mapField:{slippery:30}, name:"The Border Skirmish", icon:"⚔️", blurb:"Two banners and no treaty — a muddy frontier where every scuffle is a small war.", sequential:true,
     nodes: [
       { key:"65-1", kind:"skirmish", name:"The Picket Line", icon:"🚩", leaders:["meerkat-sentry"], showcase:"meerkat-sentry", deck:{"armored-mastiff":4,"meerkat-sentry":4,"trebuchet-crew":3,"woodpecker-sapper":4}  , requires:[]   },
-      { key:"65-2", kind:"skirmish", name:"Mud Ford", icon:"🌾", leaders:["cape-buffalo-bulwark"], showcase:"golden-pheasant", deck:{"cape-buffalo-bulwark":2,"armored-mastiff":4,"meerkat-sentry":4,"golden-pheasant":3,"woodpecker-sapper":3}, requires:["65-1"]   },
+      { key:"65-2", kind:"skirmish", name:"Mud Ford", icon:"🌾", leaders:["cape-buffalo-bulwark"], showcase:"golden-pheasant", deck:{"cape-buffalo-bulwark":2,"armored-mastiff":3,"meerkat-sentry":5,"golden-pheasant":3,"woodpecker-sapper":3}  , requires:["65-1"]   },
       { key:"65-3", kind:"skirmish", name:"Burnt Farmstead", icon:"🏚️", leaders:["war-hound"], showcase:"rockslide-ram", deck:{"war-hound":3,"goose-sentry":4,"rockslide-ram":3,"meerkat-sentry":5,"squires-mount":1}  , requires:["65-2"]   },
       { key:"65-4", kind:"elite", name:"Signal Hill", icon:"⛰️", leaders:["golden-pheasant"], showcase:"trebuchet-crew", deck:{"golden-pheasant":3,"squires-mount":3,"trebuchet-crew":3,"meerkat-sentry":4,"woodpecker-sapper":4,"war-hound":1}, requires:["65-3"]   },
       { key:"65-5", kind:"skirmish", name:"Supply Wagons", icon:"🛒", leaders:["squires-mount"], showcase:"squires-mount", deck:{"squires-mount":3,"rockslide-ram":4,"goose-sentry":4,"armored-mastiff":2,"woodpecker-sapper":4}, requires:["65-4"]   },
@@ -17843,7 +17843,7 @@ const CONQUEST_MAPS = [
       { key:"69-2", kind:"skirmish", name:"Dig Site", icon:"⛏️", leaders:["pangolin-roller"], showcase:"pangolin-roller", deck:{"pangolin-roller":3,"badger-trench-digger":4,"raptor-fossil":3,"trilobite-fossil":2,"flagellant-vulture":3}, requires:["69-1"]   },
       { key:"69-3", kind:"skirmish", name:"Ribcage Arch", icon:"🏛️", leaders:["naked-mole-rat-digger"], showcase:"naked-mole-rat-digger", deck:{"naked-mole-rat-digger":3,"sabretooth-fossil":3,"dire-wolf-fossil":2,"skull-vulture":4,"ravenous-wolverine":3}, requires:["69-2"]   },
       { key:"69-4", kind:"skirmish", name:"Harbinger Ridge", icon:"🦅", leaders:["ent"], showcase:"ent", deck:{"ent":3,"night-watchman":4,"skull-vulture":4,"flagellant-vulture":4}, requires:["69-3"]   },
-      { key:"69-5", kind:"elite", name:"Carrion Court", icon:"🪶", leaders:["ossuary-lammergeier"], showcase:"ossuary-lammergeier", deck:{"ossuary-lammergeier":1,"ravenous-wolverine":3,"badger-trench-digger":4,"trilobite-fossil":2,"ammonite-fossil":5,"raptor-fossil":2,"dire-wolf-fossil":1}  , requires:["69-4"]   },
+      { key:"69-5", kind:"elite", name:"Carrion Court", icon:"🪶", leaders:["ossuary-lammergeier"], showcase:"ossuary-lammergeier", deck:{"ossuary-lammergeier":1,"ravenous-wolverine":3,"badger-trench-digger":4,"ammonite-fossil":5,"raptor-fossil":2,"dire-wolf-fossil":1,"night-watchman":2}    , requires:["69-4"]   },
       { key:"69-6", kind:"elite", name:"The Sleeper's Hall", icon:"🕳️", leaders:["naked-mole-rat-digger"], showcase:"pangolin-roller", deck:{"pangolin-roller":3,"naked-mole-rat-digger":3,"sabretooth-fossil":4,"badger-trench-digger":5,"night-watchman":4}  , requires:["69-5"]   },
       { key:"69-7", kind:"miniboss", name:"The Bone Keeper", icon:"👑", leaders:["ossuary-lammergeier"], showcase:"ossuary-lammergeier", deck:{"ossuary-lammergeier":1,"badger-trench-digger":4,"ent":3,"flagellant-vulture":4,"raptor-fossil":3,"night-watchman":4,"sabretooth-fossil":1}    , requires:["69-6"]   },
     ]},
@@ -17869,7 +17869,7 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mdd", unlockAfter:"mkf", mapField:{field:"rain", tangledRoots:true}, name:"The Jungle"  , icon:"🌇", blurb:"Deep jungle under a dripping canopy — dart frogs, webs and hungry things in the leaves.", sequential:true,
     nodes: [
-      { key:"28-1", kind:"skirmish", name:"Amber Light", icon:"🌇", leaders:["spectral-tarsier"], showcase:"leaf-chameleon", deck:{"spectral-tarsier":4,"leaf-chameleon":4,"tapir":4,"poison-dart-frog":4}  , requires:[]   },
+      { key:"28-1", kind:"skirmish", name:"Amber Light", icon:"🌇", leaders:["spectral-tarsier"], showcase:"leaf-chameleon", deck:{"spectral-tarsier":4,"leaf-chameleon":4,"poison-dart-frog":2,"tapir":2,"kakapo":1,"goliath-birdeater":3}    , requires:[]   },
       { key:"28-2", kind:"skirmish", name:"Vine Crossing", icon:"🌿", leaders:["nightgrazer-tapir"], showcase:"trapdoor-spider", deck:{"nightgrazer-tapir":3,"trapdoor-spider":2,"spectral-tarsier":5,"kakapo":3,"webspire-sentinel":3}    , requires:["28-1"]   },
       { key:"28-3", kind:"skirmish", name:"The Mimic Bough", icon:"🦋", leaders:["mirrorhide-mutant"], showcase:"mirrorhide-mutant", deck:{"mirrorhide-mutant":3,"leaf-chameleon":5,"spectral-tarsier":4,"kakapo":2,"tapir":4}  , requires:["28-2"]   },
       { key:"28-4", kind:"elite", name:"Dart Frog Pool", icon:"🐸", leaders:["poison-dart-frog"], showcase:"poison-dart-frog", deck:{"poison-dart-frog":5,"goliath-birdeater":3,"spectral-tarsier":4,"leaf-chameleon":3,"tapir":1,"kakapo":1}    , requires:["28-3"]   },
