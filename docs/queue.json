@@ -639,11 +639,11 @@
    "agent": "a11161bddf20af954",
    "brief": "/home/claude/briefs/rogue5.md",
    "log": "/home/claude/wt-rogue5/docs/design/rogue5-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T17:58:35",
-   "updated": "2026-12-16T17:58:35",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T19:04:49",
+   "last_log_line": "- Not done (by brief): tutorial lines (stage 5), content (stage 6), Share seed has no entry box (stage 7), the Ledger shows counts and milestones only, no per-card list. Other match starters (dungeon,",
+   "review": "FIX_FIRST"
   },
   {
    "id": "PERF3",
