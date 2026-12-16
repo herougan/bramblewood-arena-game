@@ -347,9 +347,9 @@
    "log": "/home/claude/wt-live/docs/design/livehub1-log-2026-12-16.md",
    "status": "running",
    "started": "2026-12-16T08:33:03",
-   "updated": "2026-12-16T08:33:03",
-   "last_log_line": "- Step 0: read the hub build (tools/hub/build_hub.py, hub_app.js, build.py). Plan: mode bar (Live / Thinking) above the tab bar; Live panel p-live; code lazy-loaded from lazy/live.js on first open; fi",
-   "review": ""
+   "updated": "2026-12-16T08:46:08",
+   "last_log_line": "- Wrote perftel1 SQL + record, decision PERFTEL1-1, CHANGELOG.",
+   "review": "SHIP"
   },
   {
    "id": "BUGSWEEP1",
