@@ -56,10 +56,10 @@ function foeFor(ctx, run, kind, row, lane){
   return opts.length ? opts[Math.floor(rngFor(run.seed, run.act, row, lane, 'foe')() * opts.length)] : null;
 }
 // Card offers come from the act's map lists: never tokens, test, Easter-egg, hero, raid or Leader cards, nor one over its copy or rank cap.
+const offerable = d=> !!d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader;
 function cardPool(ctx, act){
   const [lo, hi] = EX.ACT_MAPS[act - 1], out = new Set();
-  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ const d = ctx.defs[id];
-    if(d && !d.token && !d.test && !d.hallOfFame && !d.pool && !d.easterEgg && !d.hero && !d.raid && !d.hidden && !(d.effects || {}).leader) out.add(id); });
+  for(let n = lo; n <= hi; n++) ((ctx.road[n] || {}).cards || []).forEach(id=>{ if(offerable(ctx.defs[id])) out.add(id); });
   return [...out].sort();
 }
 function canAdd(ctx, run, id){ const G = Gh(), d = ctx.defs[id]; return !!d && (run.army[id] || 0) < G.capOf(d) && !G.rankBlocks(ctx.defs, run.army, id, run.leader ? [run.leader] : []); }
@@ -268,7 +268,7 @@ function keepRun(x, y){
 }
 
 const api = {KEY, EX, ROW_STOPS, STARTERS, PERK_TOP, RELICS, BOONS, EVENTS, makeMap, starters, starterArmy, roadFrom, foeFor, cardPool, cardOffers, boonOffers,
-  newRun, reachable, enter, fightDone, choose, abandon, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
+  offerable, newRun, reachable, enter, fightDone, choose, abandon, armySize, armyLevel, relicRanks, score, dailySeed, newDailyRun, newMeta, finishRun,
   MILESTONES, milestones, weekOf, takePick, parseSave, mergeSave, merge: {[KEY]: mergeSave}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodRogue = api;

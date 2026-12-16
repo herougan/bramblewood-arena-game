@@ -3977,7 +3977,7 @@ function hiddenSkillSet(){
 // ENG23 (2026-11-04): a reveal row's seenWith (keenEye): met once a card the player has seen (seenCardIds) carries one of those skills.
 function eng23SeenWithMet(r){ if(!r || !Array.isArray(r.seenWith) || !r.seenWith.length) return false;
   try{ const defs = getCardDefs0(); for(const id of seenCardIds()){ const e = defs[id] && defs[id].effects; if(e && r.seenWith.some(k=> skillValOn(e[k]))) return true; } }catch(e){} return false; }
-function skillHiddenNow(key){ if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true; /* SKL0: T-1 / T-2 */ return hiddenSkillSet().has(key); }
+function skillHiddenNow(key){ try{ if(matchState && matchState.mode === 'rogue') return false; }catch(e){} /* ROGUE4 (spec 7): off in runs (matchState is declared further down) */ if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true; /* SKL0: T-1 / T-2 */ return hiddenSkillSet().has(key); }
 // ENG9 (2026-10-26, EN8-4): between a gated skill's nameFrom and its from map, its name shows with "?" for its effect.
 function skillNameOnlyNow(key){ const r = SKILL_REVEAL_MAP[key]; if(!r || r.nameFrom == null) return false; if(typeof adminModeEnabled !== 'undefined' && adminModeEnabled) return false;
   try{ if(skillRevealState().keys.includes(key) || ui27Ungated(key)) return false; /* UI27 #11 */ const far = furthestMapReached(); return far >= r.nameFrom && far < r.from; }catch(e){ return false; } }
@@ -4898,7 +4898,7 @@ function ui23CardTagsHTML(seenNew, got, cls){ return (seenNew ? `<span class="${
 function ui23NoNumbers(a, b){ const A = String(a || '').split(/(\d+)/), B = String(b || '').split(/(\d+)/); if(A.length !== B.length) return String(a || '').replace(/\d+/g, 'N');
   return A.map((t, i)=> i % 2 && t !== B[i] ? 'N' : t).join(''); }
 function noteSighted(defIds){
-  if(!defIds || (matchState && matchState.fxLib)) return; // the Effects library's stand-ins aren't sightings (2026-10-14)
+  if(!defIds || (matchState && (matchState.fxLib || matchState.mode === 'rogue'))) return; // the Effects library's stand-ins aren't sightings (2026-10-14); ROGUE4 (spec 12): a run writes nothing to the Codex
   const defs = getCardDefs();
   defIds = defIds.map(id=> (defs[id] && defs[id].derivedFrom) || id); // a tutorial/levelled copy counts as its card
   let changed = false;
@@ -12182,7 +12182,7 @@ function cardStatsLater(fn){ try{ if(typeof requestIdleCallback === 'function'){
 function recordCardStatsForMatch(m){
   if(!m || m._cardStatsDone) return; m._cardStatsDone = true;
   const lists = m._csEv || []; m._csEv = null;
-  if(m.mode === 'sandbox' || m.fxLib || m.testKit || m.adminTest) return;
+  if(m.mode === 'sandbox' || m.mode === 'rogue' /* ROGUE4: a run writes no card records */ || m.fxLib || m.testKit || m.adminTest) return;
   const side = (m.mode === 'liveRanked' && m.liveMySeat === 2) ? 'B' : 'A', stats = m.stats;
   cardStatsLater(()=> addCardStats(tallyCardStats(side, stats, lists)));
 }
@@ -20463,7 +20463,7 @@ function progressUnionCloud(cloud){
   Object.keys(PROGRESS_MERGE_KEYS).forEach(k=>{ try{
     const mine = localStorage.getItem(k), theirs = cloud && typeof cloud[k] === 'string' ? cloud[k] : null;
     const m = theirs == null ? mine : PROGRESS_MERGE_KEYS[k](mine, theirs);
-    if(m != null && m !== mine) localStorage.setItem(k, m);
+    if(m != null && m !== mine){ localStorage.setItem(k, m); expeditionSaveChanged(k); }
     if(m != null && m !== theirs) ahead = true; }catch(e){} });
   try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
   mySeenCardIds = null;
@@ -20474,6 +20474,15 @@ function progressUnionCloud(cloud){
 PROGRESS_KEYS.push('bramblewood_card_sockets_v1', 'bramblewood_materia_v1');
 // 2026-12-02 (package PERSONAL2): cosmetics, profile choices and profile stats follow the account (owned union, worn newest, counters the larger)
 PROGRESS_KEYS.push('bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'); ['bramblewood_cosmetics', 'bramblewood_profile', 'bramblewood_stats'].forEach(k=>{ PROGRESS_MERGE_KEYS[k] = BramblewoodCosmetics.merge[k]; });
+// ROGUE4 (2026-12-16, ROGUE3's stage notes): the Expedition save (BramblewoodRogue.KEY) joins the progress blob with its merge (unions, counters
+// the larger, the later run). Its module rides after this script's last line, so the registration waits for a microtask: it runs once the whole
+// script (module included) has run, before any cloud pull can resolve. A guest's run so survives sign-up.
+function expeditionRegisterSave(){ const R = typeof BramblewoodRogue !== 'undefined' ? BramblewoodRogue : null; if(!R) return false;
+  if(!PROGRESS_KEYS.includes(R.KEY)) PROGRESS_KEYS.push(R.KEY); PROGRESS_MERGE_KEYS[R.KEY] = R.mergeSave; return true; }
+Promise.resolve().then(expeditionRegisterSave);
+// After a pull or merge changed the save, an open Expedition screen reads it again (stage 4 sets the hook; nothing holds a copy: expeditionUpdate).
+let expeditionOnSaveChanged = null;
+function expeditionSaveChanged(k){ try{ if(typeof BramblewoodRogue !== 'undefined' && k === BramblewoodRogue.KEY && typeof expeditionOnSaveChanged === 'function') expeditionOnSaveChanged(); }catch(e){} }
 const PROGRESS_LOCAL_AT_KEY = 'bramblewood_progress_local_at';
 function progressSnapshot(){ const d = {}; PROGRESS_KEYS.forEach(k=>{ try{ const v = localStorage.getItem(k); if(v!=null) d[k] = v; }catch(e){} }); return d; }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
@@ -20520,7 +20529,7 @@ async function livePullProgress(){
     if(decision === 'pull'){
       Object.entries(data.data).forEach(([k,v])=>{ if(!PROGRESS_KEYS.includes(k) || typeof v!=='string') return; try{
         v = migrateStoredNodeValue(k, v); // 2026-10-14: a blob pushed by an older build still names fights by the old ids (f-1 → 1-1)
-        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); }catch(e){} });
+        const merge = PROGRESS_MERGE_KEYS[k]; localStorage.setItem(k, merge ? merge(localStorage.getItem(k), v) : v); expeditionSaveChanged(k); }catch(e){} });
       try{ myDiscoveredCardIds = new Set(JSON.parse(localStorage.getItem(DISCOVERED_KEY)||'[]')); }catch(e){}
       mySeenCardIds = null; // 2026-10-18 (package C): read the merged seen list back (seenCardIds)
       try{ reloadCardSockets(); myMateria = JSON.parse(localStorage.getItem('bramblewood_materia_v1')||'null'); invalidateCardDefs(); }catch(e){} // 2026-10-24 (package H1)
@@ -26010,8 +26019,8 @@ function saveAndExitAsyncMatch(){ if(matchResultPending(matchState)){ showToast(
    mid-fight leaves that snapshot behind, and the next launch drops you straight back in.
    Quitting on purpose (or finishing) clears it. Async Arena keeps its own separate save. ---- */
 const RESUME_KEY = 'bramblewood_resume_match_v1';
-const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp']);
-const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */]; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
+const RESUMABLE_MODES = new Set(['ai','conquest','gauntlet','tutorial','pvp','rogue' /* ROGUE4 (2026-12-16): an Expedition fight goes on after a refresh (expeditionFightRule) */]);
+const RESUME_FIELDS = ['matchUid' /* 2026-10-21 (package ED): which match the save is */, 'aiLevel','players','stats','round','selectedUid','deckTotals','leaderDefId','leaderUid','mode','conquestNode','battleMode','gladiatorLeaderDefs','tutorialStage','tutorialFaction','tutorialArrangedIds','gauntletWins','opponentName','speedMult','pvpGhost','pvpStage','asyncGhost','asyncStage','enemyBehaviour','drawOffered','discoveredThisMatch','caged','arenaRuleset','standard','dungeonKeyStaked','cardLooks','itemsUsed','towerReplay','towerEnergyPaid','towerRefunded', 'proFight', 'refDeck' /* 2026-10-25 (package PREF) */, 'rogue' /* ROGUE4 */]; // + the field kit's count and the Spire's free replay / refund (2026-10-18, package Z); + a PRO fight's key (2026-10-24, PRO: a resumed one still pays nothing)
 function saveResumeSnapshot(){
   const m = matchState;
   if(!m || !RESUMABLE_MODES.has(m.mode) || m.resolving) return;
@@ -26031,7 +26040,7 @@ function loadResumeSnapshot(){
 }
 // Story pass 2026-10-03 (US-07): an unfinished fight is OFFERED, not forced — Home opens with a
 // small "Resume / Discard" card instead of dropping you straight back into the match.
-const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight'};
+const RESUME_MODE_LABEL = {pvp:'PvP fight', ai:'Quick Battle', conquest:'Conquest fight', gauntlet:'Gauntlet fight', tutorial:'tutorial fight', rogue:'Expedition fight'};
 function tryResumeAbandonedMatch(){
   // 2026-10-08 (user: "Unfinished fight: makes the Play button a different colour and change the text
   // to Continue ... There is no option to discard or resume. Clicking the button continues."): no
@@ -26043,7 +26052,7 @@ function resumeAbandonedMatchNow(){
   try{
     standardMatchActive = !!snap.standard; _stdDefsCache = null;
     resumeDerivedDefs(snap); // 2026-12-15 (package MOBFIX1): before the engine, which reads the card list once
-    const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    const engine = makeSimEngine(getCardDefs(), snap.rogue ? seededRng(hashStr(snap.rogue.seed + ':' + (snap.round || 1))) /* ROGUE4: the run's seed, so a refresh deals the same round */ : nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
     if(matchState.proFight || matchState.refDeck || (matchState.conquestNode && c13NodeIsAdminTest(matchState.conquestNode.mapId))) matchState.adminTest = true; // + CONTENT13 (2026-11-07): a Drill Grounds fight // 2026-10-24 (package PRO): a PRO fight resumed is still unpaid; PREF: a reference-set fight too
@@ -35912,6 +35921,134 @@ function startConquestMatch(mapId, nodeKey, opts){
   if(!(opts && opts.noOpener)) try{ showVersusOpener(found.map || CONQUEST_MAPS.find(x=> x.id===mapId), node, myCharacter, enemyCharacter); }catch(e){}
   return true;
 }
+// ROGUE2_FIGHT:BEGIN (2026-12-16, package ROGUE4 = ROGUE2 stage 3, docs/design/rogue2-spec-2026-12-16.md): an Expedition stop's fight on the
+// real engine. Your side: the run's army (no Leader, the run's levels and boons, its relics as perks) at the run's Health. The foe: the stop's
+// road node as the road builds it (deck and level, field, CPU, bramble), or a rival's ghost deck. No Energy, no payout, no Codex or card-stats
+// writes (ECON2B-1); the result goes into the run (BramblewoodRogue.fightDone). tools/rogue/sim.js plays the same setup through lib_bramble.
+function expeditionCtx(){ return {defs: referenceBaseDefs(), road: BramblewoodRogue.roadFrom(mainConquestMaps(), mapPoolIds)}; }
+function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
+// Every change reads, changes and writes the save in one step (no copy is held between screens), so a cloud merge in between is never
+// written over. A run that has just ended is counted once (finishRun: unlocks, Ledger, the week's pick).
+function expeditionUpdate(fn){
+  const R = BramblewoodRogue, s = expeditionLoad(), out = fn(s); if(!out) return out;
+  if(s.run && s.run.over && !s.run.counted) R.finishRun(s.meta, s.run, dungeonDayIndex());
+  try{ localStorage.setItem(R.KEY, JSON.stringify(s)); }catch(e){}
+  return out;
+}
+// The army's copies, '<id>~rg<L>': each card at the run's level for it (statsBeyondLevel and effectsAtLevel, as levelledEnemyDeck builds the
+// CPU's) plus its boon patch. Built from the base cards, never the collection's.
+function expeditionArmyDeck(run, base, overlay){
+  const out = {};
+  Object.keys(run.army).sort().forEach(id=>{ const n = run.army[id] | 0, b = base[id]; if(n <= 0 || !b) return;
+    const L = Math.max(0, Math.round(Number(run.levels[id]) || 1)), p = run.patches[id] || {}, did = id + '~rg' + L;
+    const st = b.attack == null && b.health == null ? b : statsBeyondLevel(b, Math.max(cardBaseLevel(b), L));
+    const o = Object.assign({}, b, {id: did, derivedFrom: id, level: L, baseLevel: cardBaseLevel(b), locked: false, effects: Object.assign(effectsAtLevel(b, L), p.add || {})});
+    if(b.attack != null) o.attack = Math.max(0, st.attack + (p.atk || 0)); if(b.health != null) o.health = Math.max(1, st.health + (p.hp || 0));
+    overlay[did] = o; out[did] = (out[did] || 0) + n; });
+  return out;
+}
+// The stop's foe: the road node (run.pending.foe = {map, id, node}), or a rival ({ghost: stage}): a ghost deck at the army's level on the
+// map of the act's row (its field and bramble).
+function expeditionFoeNode(run){
+  const R = BramblewoodRogue, p = run.pending, f = p && p.foe; if(!f) return null;
+  if(f.ghost != null){ const [lo, hi] = R.EX.ACT_MAPS[run.act - 1], m = mainConquestMaps()[lo + Math.floor((hi - lo + 1) * (Math.max(1, run.row) - 1) / 3)]; if(!m) return null;
+    const node = {key: 'rival', kind: 'skirmish', name: 'Rival expedition', deck: BramblewoodGhosts.generateGhostDeck(referenceBaseDefs(), f.ghost, p.seed >>> 0), enemyLevel: R.armyLevel(run)};
+    NODE_MAP_HINT.set(node, m.id); return {mapId: m.id, node}; }
+  const m = CONQUEST_MAPS.find(x=> x.id === f.id), node = m && (m.nodes || []).find(n=> n.key === f.node);
+  return node ? {mapId: m.id, node} : null;
+}
+// Everything the fight needs (the derived cards go into matchDefsOverlay): the decks, the foe's bramble and setup, the field, the CPU's level,
+// your bramble at the run's top Health (the run's own, not BRAMBLE_SCALE's) and the stop's seed (spec 6: the same stop deals the same fight).
+function expeditionFightSetup(run){
+  const foe = run && run.pending && run.pending.k === 'fight' ? expeditionFoeNode(run) : null; if(!foe) return null;
+  const {mapId, node} = foe;
+  matchDefsOverlay = {};
+  const enemyDeck = levelledEnemyDeck(node, node.deck || {}); matchLeaderGrantMap = prepareLeaderGrants(node);
+  const setup = {2: {hq: {}}}; applySkirmishSetup(setup, node); // the foe's Shield layers, its leaders and an elite's opening hand, as on the road
+  const mine = expeditionArmyDeck(run, referenceBaseDefs(), matchDefsOverlay); invalidateCardDefs();
+  return {mapId, node, kind: run.pending.kind, mine, enemyDeck, setup: setup[2], rules: fightRules(mapId, node), cpu: cpuAiLevelForNode(mapId, node),
+    mode: node.battleMode && node.battleMode !== 'gladiator' ? node.battleMode : CONQUEST_DEFAULT_MODE, sc: skirmishCastle(node),
+    myCastle: Object.assign({}, CHARACTER_DEFS.castle || {id: 'castle', name: 'Bramble'}, {health: run.maxHp, effects: {}}), seed: run.pending.seed >>> 0};
+}
+// The two sides dealt: your bramble at the run's Health, the foe's as the road sets it, three cards each, then the run's relics (applyPerkRanks).
+function expeditionDeal(engine, f, run, stats, events){
+  const P = {1: engine.newPlayer(1, f.mine, f.myCastle), 2: engine.newPlayer(2, f.enemyDeck, f.sc.character)}, s = f.setup;
+  P[1].hq.hp = Math.max(1, Math.min(P[1].hq.maxHp, Math.round(run.hp)));
+  Object.assign(P[2].hq, s.hq); if(s.hq.shieldLayers) P[2].hq.shieldLayers = s.hq.shieldLayers.slice();
+  if(s.reserveLeaders) P[2].reserveLeaders = s.reserveLeaders.slice(); if(s.openingExtra) P[2].openingExtra = s.openingExtra; P[2].loopCards = [];
+  engine.draw(P[1], 3, 'A', stats, events); engine.draw(P[2], 3, 'B', stats, events);
+  applyPerkRanks(BramblewoodRogue.relicRanks(run), engine, P[1], stats);
+  if(f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events || []);
+  return P;
+}
+// ROGUE2-3 (Claude's pick, one rule): a fight once started is never fought again. It goes on from its snapshot (the MOBFIX1 resume save, matched
+// by the match id kept in run.pending.live); with no snapshot left it counts as lost. null: no fight is waiting.
+function expeditionFightRule(run, snap){
+  const p = run && !run.over && run.pending; if(!p || p.k !== 'fight') return null;
+  if(!p.live) return 'start';
+  return snap && snap.mode === 'rogue' && snap.matchUid === p.live ? 'resume' : 'lost';
+}
+function expeditionFightLost(runId){ return expeditionUpdate(s=> !!s.run && s.run.id === runId && BramblewoodRogue.fightDone(expeditionCtx(), s.run, false, 0, Date.now())) ? 'lost' : false; }
+// The one entry for stage 4's screens: starts the waiting fight ('started'), resumes it ('resumed'), or counts it lost ('lost'); false: nothing to do.
+function startExpeditionFight(){
+  if(typeof BramblewoodRogue === 'undefined' || matchState) return false;
+  const run = expeditionLoad().run, rule = expeditionFightRule(run, loadResumeSnapshot()); if(!rule) return false;
+  if(rule === 'resume') return resumeAbandonedMatchNow() ? 'resumed' : expeditionFightLost(run.id);
+  if(rule === 'lost') return expeditionFightLost(run.id);
+  const f = expeditionFightSetup(run); if(!f) return false;
+  const engine = makeSimEngine(getCardDefs(), seededRng(f.seed), {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
+  const players = expeditionDeal(engine, f, run, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
+  currentMatchSeed = f.seed;
+  matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
+    mode: 'rogue', active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: count(f.mine), 2: count(f.enemyDeck)},
+    speedMult: 2, aiLevel: f.cpu, battleMode: f.mode, opponentName: f.node.name, leaderDefId: null, leaderUid: null, // spec 3: fights start at Fast speed
+    conquestNode: f.node.key === 'rival' ? null : {mapId: f.mapId, nodeId: f.node.key, kind: f.node.kind, name: f.node.name}, // the map's ground, light and music
+    rogue: {run: run.id, kind: f.kind, seed: f.seed, rules: f.rules}};
+  const uid = matchUidOf(matchState);
+  if(!expeditionUpdate(s=>{ const p = s.run && s.run.id === run.id && s.run.pending; if(!p || p.k !== 'fight' || p.live) return false;
+    p.live = uid; s.run.updatedAt = Math.max(Date.now(), (s.run.updatedAt || 0) + 1); return true; })){ matchState = null; return false; }
+  lastBoardSig = {1: null, 2: null}; knownBoardUids = new Set();
+  renderPlay();
+  if(f.kind === 'elite' || f.kind === 'boss') try{ showVersusOpener(CONQUEST_MAPS.find(x=> x.id === f.mapId), f.node, f.myCastle, f.sc.character); }catch(e){} // spec 3: only elites and bosses
+  return 'started';
+}
+// The result into the run, once, as soon as it is decided (resolveRound, before the end animations: a tab closed then loses nothing). A draw is
+// not a win: the run ends. Pays nothing anywhere else. Returns {won, hp, over} or null.
+function settleExpeditionFight(m){
+  if(!m || m.mode !== 'rogue' || !m.rogue || m.rogue.settled || m.rewardDuplicate || typeof BramblewoodRogue === 'undefined') return null;
+  m.rogue.settled = true;
+  const won = m.winner === 1, hp = won ? Math.max(0, m.players[1].hq.hp) : 0; let out = null;
+  expeditionUpdate(s=>{ const run = s.run, p = run && run.pending;
+    if(!run || run.id !== m.rogue.run || !p || p.k !== 'fight' || p.live !== m.matchUid || !BramblewoodRogue.fightDone(expeditionCtx(), run, won, hp, Date.now())) return false;
+    out = {won, hp: run.hp, over: run.over}; return true; });
+  return (m.rogueResult = out);
+}
+// ECON2B-1: the week's pick is the one card a run gives the collection. Only a live card the run could have offered (BramblewoodRogue.offerable:
+// never a token, test, hero, Leader or unknown id) is granted; a bad id is refused and the pick stays. Returns the id granted, or null.
+function expeditionPickOk(id){ const base = referenceBaseDefs(); return typeof id === 'string' && id !== HERO_ID && Object.prototype.hasOwnProperty.call(base, id) && BramblewoodRogue.offerable(base[id]); }
+function expeditionClaimPick(i){
+  let id = null;
+  expeditionUpdate(s=>{ const p = s.meta.pick, want = p && Number.isInteger(i) ? p.o[i] : null; if(!expeditionPickOk(want)) return false; id = BramblewoodRogue.takePick(s.meta, i); return !!id; });
+  if(id) try{ unlockCardForPlayer(id, 'expedition'); }catch(e){}
+  return id;
+}
+// Admin / dev hook until stage 4's screens (console: bwExpedition.play(lane)): a new run when none is open, the next stop in that lane (any
+// stop that is not a fight takes its first answer), and a waiting fight starts. state() reads the save.
+const bwExpedition = {
+  state: ()=> expeditionLoad(),
+  play(lane, starter){
+    if(!adminModeEnabled || typeof BramblewoodRogue === 'undefined') return false;
+    const R = BramblewoodRogue, ctx = expeditionCtx();
+    expeditionUpdate(s=>{ if(!s.run || s.run.over) s.run = R.newRun('dev' + Date.now(), starter || 'riverbank', Date.now());
+      const run = s.run; if(!run.pending){ const st = R.reachable(run).find(x=> x.lane === lane) || R.reachable(run)[0]; if(st) R.enter(ctx, run, st.lane, Date.now()); }
+      for(let k = 0; k < 8 && run.pending && run.pending.k !== 'fight' && !run.over; k++){ const p = run.pending, ids = Object.keys(run.army).sort();
+        if(!R.choose(ctx, run, p.k === 'camp' ? {pick: 'rest'} : p.k === 'shop' ? {leave: true} : p.k === 'event' ? {pick: 1} : {skip: true, card: ids[0]}, Date.now())) break; }
+      return true; });
+    return startExpeditionFight();
+  },
+};
+try{ if(typeof window !== 'undefined') window.bwExpedition = bwExpedition; }catch(e){}
+// ROGUE2_FIGHT:END
 // Versus opener (2026-10-05, immersion #3 "rivals with presence"): a short beat before each
 // skirmish — your banner on the left, the rival's on the right, a line of trash talk, then the
 // board. Bosses get a longer, heavier entrance. Tap anywhere to skip. A rival always says the same
@@ -42741,7 +42878,7 @@ function renderMatchUI(){
         ${(!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         <div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
-          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
+          <button class="btn ${m.nextBattle && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : '')}</button>
           ${m.mode==='conquest' && !isTutorial ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>` /* 2026-12-08 (UXG): the only way back was the corner ✕ */ : ''}
           ${isTutorial && m.winner===1 && (m.tutorialStage||1) < 2 && (m.tutorialReplay || m.adminTest) ? `<button class="btn big" id="wlTutMapBtn" title="Back to the map (your rewards are kept)">🗺️ Back to the map</button>` : ''}
           ${isTutorial && m.winner!==1 && !m.adminTest ? `<div class="winloss-secondary"><button class="btn ghost" id="wlSkipTutBtn" title="Finish the tutorial now with the starter deck">Skip the tutorial</button></div>` : ''}
@@ -42952,6 +43089,7 @@ function renderMatchUI(){
         if(first) popTutorialRewardStep(()=> openDeckTopUpStep(tutorialRewards2(pick, true /* RW5: the grant may draw them */), onToMap), onToMap); else onToMap();
         return;
       }
+      if(mode==='rogue'){ endMatch(); return; } // ROGUE4 (2026-12-16): the result is in the run already; stage 4 opens the Expedition here
       if(mode==='dungeon'){
         // Win -> straight into the next stage's fight (startDungeonFight reads the just-saved
         // run and continues it). Run complete or failed -> resolveRound's dungeon branch has
@@ -50180,6 +50318,7 @@ async function resolveRoundCore(opts){
     noteMatchResultDecided(m); // 2026-10-21 (package ED, owner #9): written down at once; its resume save goes; a stale copy pays nothing (m.rewardDuplicate)
     const p1dead = m.players[1].hq.hp<=0, p2dead = m.players[2].hq.hp<=0;
     m.winner = (m.forcedWinner!=null) ? m.forcedWinner : ((p1dead&&p2dead)?0:(p1dead?2:1));
+    if(m.mode === 'rogue') settleExpeditionFight(m); // ROGUE4 (2026-12-16): into the run at once, before the end animations
     dbgJ('end', {winner: m.winner, reason: m.endReason || null}); dbgUpload('end'); // MOBFIX1: the admin's debug journal goes up with the result
     if(m.xpBefore == null) m.xpBefore = loadXp().xp; // 2026-10-18 (package RW follow-up): the results' XP bar fills from here
     // 2026-10-15 (user: "Earthquake and Player victory should be logs in the log."): the result is the log's last line.
@@ -50205,8 +50344,8 @@ async function resolveRoundCore(opts){
     // Tutorial (2026-09-23, batch #28) excluded for the same reason Sandbox is: a scripted
     // onboarding fight against a fixed Basics-tier opponent isn't a real result and shouldn't
     // pollute the player's actual win/loss ledger.
-    if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
-    try{ if(!['pc','sandbox','tutorial','liveRanked'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
+    if(m.mode!=='pc' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: ECON2B-1 */ && !(m.mode==='conquest' && (m.adminTest || m.proFight))) recordMatchResult(m.winner, m.mode); /* 2026-11-03 (FIX8, QA2 M4): road (conquest) fights count on the ledger too, so First Victory and the Battles medals move; recordMatchResult pays nothing for them (gold/dust only for quick battles) */ // + COOP2: a vault floor pays as a raid fight, not on the win/loss ledger
+    try{ if(!['pc','sandbox','tutorial','liveRanked','rogue'].includes(m.mode) && !m.adminTest && !m.towerReplay && !m.rewardDuplicate) heroAwardBattle(m); }catch(e){} // 2026-10-18 (package Z): a free Spire replay gives nothing
     if(QUEST_COUNTING_MODES.has(m.mode) && m.mode!=='liveRanked'){
       try{ recordRecentOpponent({name: m.opponentName || (m.conquestNode && m.conquestNode.name) || (m.raidBoss && m.raidBoss.name) || 'Computer', mode: m.mode, deck: opponentDeckFromMatch(m), result: m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw'), standard: !!m.standard || undefined, myDeck: m.standard ? 'Standard deck' : ((getActiveDeck() || {}).name || undefined)}); }catch(e){} // 2026-10-21 (package AR): + your deck's name and the format, for the Profile's match log
     }
@@ -50229,7 +50368,7 @@ async function resolveRoundCore(opts){
     // personal result, not hot-seat/Conquest/Sandbox/tutorial), but ALSO gated on being signed
     // in (see logMatchHistory's own comment) — unlike the local win/loss ledger, this persists
     // the full event log server-side, so it only makes sense for a durable account.
-    if(m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop') logMatchHistory(m); // + COOP2 (no history label for it yet)
+    if(m.mode!=='pc' && m.mode!=='conquest' && m.mode!=='sandbox' && m.mode!=='tutorial' && m.mode!=='coop' && m.mode!=='rogue' /* ROGUE4: no server calls */) logMatchHistory(m); // + COOP2 (no history label for it yet)
     if(m.mode==='tutorial' && m.winner!==1 && !m.adminTest) noteTutorialProgress({level:3, lostAt:Date.now()});
     if(m.mode==='tutorial' && m.winner===1){
       const firstTime = !loadTutorialDone();
@@ -51588,7 +51727,7 @@ async function acceptDrawOffer(){
   m.forcedWinner = 0; m.endReason = 'drawOffer';
   await resolveRound();
 }
-const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp']);
+const FORFEIT_MODES = new Set(['ai','conquest','gauntlet','dungeon','async','raidOffline','raidOnline','pvp','rogue' /* ROGUE4: a forfeit ends the run */]);
 async function forfeitMatch(){
   const m = matchState; if(!m || m.over || m.resolving || m.resultDecided || !FORFEIT_MODES.has(m.mode)) return; // + decided (2026-10-21, package ED)
   // 2026-10-08 playtest: an in-game dialog (not the browser's), and Forfeit is the cancel-focused choice
@@ -52438,7 +52577,7 @@ function cos2AfterClear(node, was){
   cos2Granted(got);
 }
 // a finished fight: the profile stats (road, skirmish, PvP, Arena, Async; not Practice, Sandbox or tests) and one drop roll on a won skirmish
-const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice']);
+const COS2_UNCOUNTED = new Set(['pc', 'sandbox', 'tutorial', 'practice', 'rogue' /* ROGUE4: ECON2B-1, a run's fights earn no profile cosmetics */]);
 function cos2FightEnd(m){
   if(!m || m._cos2Done) return; m._cos2Done = true;
   if(COS2_UNCOUNTED.has(m.mode) || m.fxLib || m.testKit || m.adminTest || m.proFight || m.towerReplay) return;
@@ -63995,8 +64134,10 @@ const WILDPATH_KEY = 'bramblewood_wildpaths_v1';
 // Wildpath effects that are live (2026-10-13): applied to your side at the start of every Conquest fight. The rest of the
 // marks still read "preview" in their detail panel until their engine hooks exist.
 const WILDPATH_LIVE = new Set(['r1','r2','r3','r4','r5','r6','r7','t1','t2','t3','t4','t5','t6','t7','b1','b2','b3','b4','b5','b6','b7', 'r8','t8','b8' /* CONTENT18: the card marks */]);
-function applyWildpathPerks(engine, pl, stats){
-  const rk = wildpathRanks(); if(!pl || !Object.keys(rk).length) return;
+function applyWildpathPerks(engine, pl, stats){ applyPerkRanks(wildpathRanks(), engine, pl, stats); }
+// ROGUE4 (2026-12-16): the perks from any ranks {id: rank}: the Wildpaths' own (above) and an Expedition run's relics (BramblewoodRogue.relicRanks)
+function applyPerkRanks(rk, engine, pl, stats){
+  if(!pl || !rk || !Object.keys(rk).length) return;
   const r = id=> rk[id] || 0, perks = {};
   if(r('r1')){ pl.hq.hp += 2*r('r1'); pl.hq.maxHp += 2*r('r1'); }
   if(r('b1')) pl.lumber = (pl.lumber||0) + r('b1');
