@@ -1104,7 +1104,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "toast.you-re-now-friends": "👥 You’re now friends!",
   "toast.already-friends": "Already friends.",
   "toast.friend-request-sent": "Friend request sent.",
-  "dialog.type-remove-to-unfriend-or-block": "{v1} — type REMOVE to unfriend, or BLOCK to block.",
   "dialog.remove-from-your-friends": "Remove {v1} from your friends?",
   "dialog.block-they-won-t-be-able": "Block {v1}? They won’t be able to add or invite you.",
   "toast.invite-sent-to": "Invite sent to {v1}.",
