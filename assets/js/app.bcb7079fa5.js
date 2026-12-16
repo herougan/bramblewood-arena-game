@@ -2924,7 +2924,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '87eba888dc5f', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
+const BUILD_ID = '20f4b0097a97', BUILD_CARD_HASH = 'a6bead1463980cdd7bc7d687d4b34145b2dce529f2d9737f48597774ee45813c';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -48626,10 +48626,10 @@ function renderMarketInto(body){
         if(error && /not enough leaves/i.test(String(error.message||''))){ await cloudPushCurrencies(); ({ data, error } = await rpcV2('buy_listing', {p_id: l.id})); }
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
-        const e = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length;
-        unlockCardForPlayer(l.card_id, 'market', e ? {shiny: !!e.s} : undefined);
+        const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length;
+        unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
         { const c = myCardCopies[l.card_id];
-          if(e){ if(c && c.length > n0){ marketCopyFrom(l.card_id, e, c[c.length - 1]); saveCardCopies(); } }
+          if(esc){ if(c && c.length > n0){ marketCopyFrom(l.card_id, esc, c[c.length - 1]); saveCardCopies(); } }
           else if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
@@ -48641,8 +48641,8 @@ function renderMarketInto(body){
       try{
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
-        const e = marketEscrowOf(data);
-        myCardCopies[data.card_id].push(e ? marketCopyFrom(data.card_id, e) : {foil: !!data.foil}); saveCardCopies();
+        const esc = marketEscrowOf(data);
+        myCardCopies[data.card_id].push(esc ? marketCopyFrom(data.card_id, esc) : {foil: !!data.foil}); saveCardCopies();
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }

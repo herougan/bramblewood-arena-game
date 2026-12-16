@@ -79,10 +79,10 @@ ok(marketBlock.length > 500, '2. the SECREV3_MARKET block is there');
   ok(/let \{ error \} = await marketCreateListing\(args, uid\);/.test(sell) && /await cloudPushCardLevels\(\); \(\{ error \} = await marketCreateListing\(args, uid\)\);/.test(sell) && /c\.uid !== uid/.test(sell),
     '2. the sell form lists through it (and retries once after saving), the copy leaves this browser by uid');
   const buy = src.slice(src.indexOf('if(t.dataset.mkBuy){'), src.indexOf('if(t.dataset.mkCancel){'));
-  ok(/const e = marketEscrowOf\(data\), n0 = \(myCardCopies\[l\.card_id\] \|\| \[\]\)\.length;/.test(buy) && /if\(e\)\{ if\(c && c\.length > n0\)\{ marketCopyFrom\(l\.card_id, e, c\[c\.length - 1\]\)/.test(buy) && /else if\(l\.foil && c && c\.length\)/.test(buy),
+  ok(/const esc = marketEscrowOf\(data\), n0 = \(myCardCopies\[l\.card_id\] \|\| \[\]\)\.length;/.test(buy) && /if\(esc\)\{ if\(c && c\.length > n0\)\{ marketCopyFrom\(l\.card_id, esc, c\[c\.length - 1\]\)/.test(buy) && /else if\(l\.foil && c && c\.length\)/.test(buy),
     '2. a buy: the copy granted takes the server\'s copy (uid, level, looks) when the answer has one; else the foil flag as before');
   const cancel = src.slice(src.indexOf('if(t.dataset.mkCancel){'), src.indexOf("const q = document.getElementById('mkQ')"));
-  ok(/myCardCopies\[data\.card_id\]\.push\(e \? marketCopyFrom\(data\.card_id, e\) : \{foil: !!data\.foil\}\)/.test(cancel), '2. a cancel: the copy the server put back (its uid), else a plain one as before');
+  ok(/myCardCopies\[data\.card_id\]\.push\(esc \? marketCopyFrom\(data\.card_id, esc\) : \{foil: !!data\.foil\}\)/.test(cancel), '2. a cancel: the copy the server put back (its uid), else a plain one as before');
   const load = fnSrc('marketLoad', 'async ');
   ok(/if\(isSignedIn\(\)\) await marketClaimProceeds\(\);/.test(load) && load.indexOf('marketClaimProceeds') < load.indexOf("from('market_listings')") && /marketCopiesBack\(Market\.mine\)/.test(load),
     '2. the market load claims first (it ends expired listings), then reads; expired copies are merged back');

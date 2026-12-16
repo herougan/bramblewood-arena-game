@@ -69472,10 +69472,10 @@ function renderMarketInto(body){
         if(error) throw error;
         myCurrencies[l.currency] = (myCurrencies[l.currency]||0) - l.price; saveCurrencies();
         // SECREV3 (2026-12-16): with the secrev3 SQL the sale put the listed copy in your saved collection: the copy granted here is that one
-        const e = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length;
-        unlockCardForPlayer(l.card_id, 'market', e ? {shiny: !!e.s} : undefined);
+        const esc = marketEscrowOf(data), n0 = (myCardCopies[l.card_id] || []).length;
+        unlockCardForPlayer(l.card_id, 'market', esc ? {shiny: !!esc.s} : undefined);
         { const c = myCardCopies[l.card_id];
-          if(e){ if(c && c.length > n0){ marketCopyFrom(l.card_id, e, c[c.length - 1]); saveCardCopies(); } }
+          if(esc){ if(c && c.length > n0){ marketCopyFrom(l.card_id, esc, c[c.length - 1]); saveCardCopies(); } }
           else if(l.foil && c && c.length){ c[c.length-1].foil = true; saveCardCopies(); } }
         showToast(TX('toast.bought-it-s-in-your-nest', {v1: d?d.name:'a card'}), 'ok');
         await marketLoad(); renderMarketInto(body); { const row = document.getElementById('shopCurrencyRow'); if(row) row.innerHTML = shopCurrencyRowInnerHTML(); }
@@ -69487,8 +69487,8 @@ function renderMarketInto(body){
       try{
         const { data, error } = await sbClient.rpc('cancel_listing', {p_id: t.dataset.mkCancel}); if(error) throw error;
         if(!myCardCopies[data.card_id]) myCardCopies[data.card_id] = [];
-        const e = marketEscrowOf(data); // SECREV3 (2026-12-16): with the secrev3 SQL the server put the copy back (a new uid): that same copy here
-        myCardCopies[data.card_id].push(e ? marketCopyFrom(data.card_id, e) : {foil: !!data.foil}); saveCardCopies();
+        const esc = marketEscrowOf(data); // SECREV3 (2026-12-16): with the secrev3 SQL the server put the copy back (a new uid): that same copy here
+        myCardCopies[data.card_id].push(esc ? marketCopyFrom(data.card_id, esc) : {foil: !!data.foil}); saveCardCopies();
         showToast(TX('toast.listing-cancelled-the-card-is-back'));
         await marketLoad(); renderMarketInto(body);
       }catch(err){ t.disabled = false; showToast(socialErrText(err), 'error'); }
