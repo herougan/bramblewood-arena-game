@@ -27611,7 +27611,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=159f4e7971", "es": "assets/lang/es.js?v=67aa6fd522", "fr": "assets/lang/fr.js?v=03d8d8bb5e", "id": "assets/lang/id.js?v=a5be3341d8", "it": "assets/lang/it.js?v=5e5ca30acb", "ja": "assets/lang/ja.js?v=619f1ea61f", "ko": "assets/lang/ko.js?v=c59b0a992f", "pt": "assets/lang/pt.js?v=78f750d4d7", "ta": "assets/lang/ta.js?v=e6de8cb3eb", "tl": "assets/lang/tl.js?v=87253c8be3", "zh-Hans": "assets/lang/zh-Hans.js?v=ddc203785b", "zh-Hant": "assets/lang/zh-Hant.js?v=653edaf732"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=cc39087f1b", "es": "assets/lang/es.js?v=b1761f75d3", "fr": "assets/lang/fr.js?v=c18e4a9a24", "id": "assets/lang/id.js?v=ee16ab67ed", "it": "assets/lang/it.js?v=420edd6f02", "ja": "assets/lang/ja.js?v=9673ee15d4", "ko": "assets/lang/ko.js?v=f204693d53", "pt": "assets/lang/pt.js?v=d5100f7077", "ta": "assets/lang/ta.js?v=7fd4ebf425", "tl": "assets/lang/tl.js?v=c6b54e2c5d", "zh-Hans": "assets/lang/zh-Hans.js?v=905295f627", "zh-Hant": "assets/lang/zh-Hant.js?v=3d5e180e7b"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32189,7 +32189,6 @@ const TEXT =  {
   "ui.econ4-bought": "Bought {name}",
   "ui.econ4-hint": "🌿 {n} Laurels on the Arena shelf",
   "ui.ex-act": "Act {n}/3",
-  "ui.ex-again": "Tap again to confirm",
   "ui.ex-army-aria": "{n} cards, {relics} relics. Open the army.",
   "ui.ex-b-armor": "Armor +2",
   "ui.ex-b-flying": "Flying",

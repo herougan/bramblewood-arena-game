@@ -695,11 +695,11 @@
    "agent": "af25f8b7ef5f89d8c",
    "brief": "/home/claude/briefs/rogue6.md",
    "log": "/home/claude/wt-rogue6/docs/design/rogue6-log-2026-12-16.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-16T19:34:47",
-   "updated": "2026-12-16T19:34:47",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-16T20:56:46",
+   "last_log_line": "- tl / ta / ja / ko are DRAFTS; terms follow the ROGUE5 glossary (Shells, boons, bramble). One existing row (\"Got it\" or \"Skip tips\") was kept by the tool (1 differ).",
+   "review": "FIX_FIRST"
   },
   {
    "id": "TESTFIX1216D",

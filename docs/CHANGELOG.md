@@ -1,3 +1,6 @@
+## 2026-12-16 Release check 2 - unused text, app budget, repo size
+- **Nothing player-visible.** `ui.ex-again` ("Tap again to confirm") left the text table and the 12 packs: ROGUE5's review replaced the tap-twice with a confirm box. `tools/audit/budget.json` app +33.6 kB (ROGUE5 screens, UISWEEP4, SYNC3, ENERGYSYNC1). `tests/golden/card-matrix.json` is stored gzipped (7.3 MB -> 1.0 MB; `tests/card-matrix.js` reads and writes the .gz), which brings the tracked repo back under its 500 MB cap.
+
 ## 2026-12-16 Package UISWEEP4 - nothing overlaps on the key screens (objective G1)
 - **Players:** the "Sign in to keep your progress safe" banner no longer hides Home's Profile / Flea Market / Trail buttons or the last rows of a page (the page keeps room under its last button while the banner is up); on a phone only one toast shows at a time, so a first visit's three toasts no longer pile over the conquest map's lower nodes.
 - **Tool:** `tools/ui/overlaps.js` walks 31 screens (and 4 maps) at 390 / 1366, light / dark, guest / signed in, and lists overlaps, boxes under a fixed layer, clipped labels, wide pages. Log: `docs/design/uisweep4-log-2026-12-16.md`.

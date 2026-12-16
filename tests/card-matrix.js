@@ -22,7 +22,8 @@ const H = require('./lib/harness.js');
 
 const args = new Set(process.argv.slice(2));
 const FULL = args.has('--full'), UPDATE = args.has('--update');
-const GOLDEN = path.join(__dirname, 'golden', FULL ? 'card-matrix-full.json' : 'card-matrix.json');
+const GOLDEN = path.join(__dirname, 'golden', FULL ? 'card-matrix-full.json' : 'card-matrix.json.gz'); // 2026-12-16 (coordinator): gzipped, 7 MB -> under 1 MB tracked (repo cap 500 MB)
+const zlib = require('zlib'), gzGold = GOLDEN.endsWith('.gz');
 const defs = H.loadCardDefs();
 const ids = H.fieldableIds(defs);
 const t0 = Date.now();
@@ -92,10 +93,10 @@ Object.keys(results).filter((k,i)=> k.startsWith('duel') && i % 25 === 0).forEac
 let diffs = [];
 if(UPDATE || !fs.existsSync(GOLDEN)){
   fs.mkdirSync(path.dirname(GOLDEN), {recursive:true});
-  fs.writeFileSync(GOLDEN, JSON.stringify(results));
+  fs.writeFileSync(GOLDEN, gzGold ? zlib.gzipSync(JSON.stringify(results), {level: 9}) : JSON.stringify(results));
   console.log(`golden ${UPDATE ? 'updated' : 'created'}: ${path.relative(H.ROOT, GOLDEN)} (${Object.keys(results).length} fights)`);
 }else{
-  const gold = JSON.parse(fs.readFileSync(GOLDEN, 'utf8'));
+  const gold = JSON.parse(gzGold ? zlib.gunzipSync(fs.readFileSync(GOLDEN)).toString('utf8') : fs.readFileSync(GOLDEN, 'utf8'));
   Object.keys(results).forEach(k=>{
     if(!(k in gold)) diffs.push(`new      ${k}`);
     else if(JSON.stringify(gold[k])!==JSON.stringify(results[k])) diffs.push(`changed  ${k}\n           was ${JSON.stringify(gold[k])}\n           now ${JSON.stringify(results[k])}`);
