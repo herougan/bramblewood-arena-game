@@ -581,8 +581,8 @@ S.stage = function(lines, opts){
     later(()=>{ try{ el.focus({preventScroll:true}); }catch(e){} }, 60);
     let netLeft = 120000, netT0 = Date.now(); const net = ()=>{ if(!document.hidden) netLeft -= Math.min(Date.now() - netT0, 6000); netT0 = Date.now(); if(netLeft <= 0) end(false); else later(net, Math.min(netLeft, 5000)); };
     later(net, 5000); // belt and braces: a stage never outlives two minutes of being looked at (a hidden tab's time is not counted: every 5 s tick adds time only while visible)
-    // 2026-12-18 (STORYSAFE1): the watchdog, every 400 ms: a fight under it, its element gone (the screen was rebuilt), or no first line within 5 s (a script that failed) closes it
-    const t0 = Date.now(); const dog = ()=>{ if(!host && inFight()) end(true, 'fight'); else if(!el.isConnected) end(true, 'gone'); else if(!st.shown && Date.now() - t0 > 5000) end(true, 'stuck'); else later(dog, 400); };
+    // 2026-12-18 (STORYSAFE1): the watchdog, every 400 ms: a fight under it, its element gone (the screen was rebuilt), or no first line in 5 s of being looked at (a script that failed) closes it
+    let seenMs = 0; const dog = ()=>{ if(!document.hidden) seenMs += 400; if(!host && inFight()) end(true, 'fight'); else if(!el.isConnected) end(true, 'gone'); else if(!st.shown && seenMs > 5000) end(true, 'stuck'); else later(dog, 400); }; // only visible time counts (a hidden tab runs no frames)
     later(dog, 400);
     (async ()=>{ try{
       const frame = ()=> new Promise(r=> requestAnimationFrame(()=> r()));

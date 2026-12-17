@@ -20083,6 +20083,7 @@ function startDungeonFight(){
   const stats = {};
   engine.draw(players[1], 3, 'A', stats, []);
   engine.draw(players[2], 3, 'B', stats, []);
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'dungeon', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     dungeonStage: run.stage,
@@ -20257,6 +20258,7 @@ function startLiveRankedMatch(cfg){
     engine.draw(players[1], 3, 'A', stats, []);
     engine.draw(players[2], 3, 'B', stats, []);
   }
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {
     engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'liveRanked', active:liveFirstSeat(1), turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
@@ -20570,6 +20572,9 @@ const PROGRESS_MERGE_KEYS = {
       out[id] = cardStatsTrim(r); });
     return JSON.stringify(out); },
 };
+// 2026-12-18 (STORYSAFE1): the story flags (seen: / s1l: / boss:) merge key by key, true wins, so a pull from a device further on never replays a beat; a broken side never wipes the other
+PROGRESS_MERGE_KEYS['bramblewood_dialogue_flags_v1'] = (a, b)=>{ const rd = x=>{ try{ const o = JSON.parse(x || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } };
+  const A = rd(a), B = rd(b), out = Object.assign({}, B, A); Object.keys(B).forEach(k=>{ if(B[k] === true) out[k] = true; }); return JSON.stringify(out); };
 // 2026-10-18 (package C): the Codex's seen cards follow the account, merged as a union like the discoveries.
 PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
 // 2026-11-26 (FIXPACK1): the Codex's (and every page's) filters, sort and view toggles follow the account too; the newer blob wins
@@ -21237,18 +21242,16 @@ function dialogueReadMs(text){ return Math.round(Math.min(DIALOGUE_READ_MAX_MS, 
 // 2026-11-19 (package REL3, items 3 + 6): leaving a tab closes its NPC lines, the castle / card speech bubbles and a deck-swap sheet. A running conversation
 // sees the epoch change and stops adding lines. The tutorial's own conversations and a teaching swap (Cancel only) stay.
 let dialogueEpoch = 0;
-// 2026-12-18 (STORYSAFE1): a fight starting by any route (map node, Fight button, deck pick, PvP, Expedition, raid, daily, a key) closes the stage first and, once the tutorials are done,
-// the dock's lines too; the stage never sits over a board. A tab change closes the stage as well (rel3CloseOnTabChange).
-function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }catch(e){} }
 function rel3CloseOnTabChange(){
   try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('tab'); }catch(e){}
-  if(loadTutorialDone() && loadTutorial2Done()){
-    dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){}
-    const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren();
-  }
+  storyClearDock();
   document.querySelectorAll('.speech-bubble').forEach(b=> b.remove()); try{ bubbleFollowers.clear(); }catch(e){}
   const sw = document.getElementById('deckSwapOverlay'); if(sw && sw.querySelector('#dsKeep')) sw.remove();
 }
+// 2026-12-18 (STORYSAFE1): the dock's lines leave and a running conversation stops (shared by a tab change and a fight start); the tutorials' own conversations stay
+function storyClearDock(){ if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
+// 2026-12-18 (STORYSAFE1): a fight starting by any route (every starter calls this before it sets matchState) closes the stage first and the dock's lines too; the stage never sits over a board
+function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
 let dialogueAdvance = null; // ends the current wait early; resolves true when it was a tap
 function dialogueWait(ms){ return new Promise(res=>{ let t = 0; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); }; t = setTimeout(()=> done(false), ms); dialogueAdvance = done; }); }
 function loadDialogueFlags(){ try{ return JSON.parse(localStorage.getItem(DIALOGUE_FLAGS_KEY)||'{}') || {}; }catch(e){ return {}; } }
@@ -21474,7 +21477,7 @@ function playDialogue(id, opts){
     dialogueLastPlayed[id] = Date.now();
     // 2026-12-18 (STORYSAFE1): 'seen' is written when the beat finishes or is skipped, not when it starts: a refresh or a closed tab mid-beat plays it once more next time
     const staged = opts.stage ? await storyStagePlay(script, id) : 0;
-    if(staged < 0) return {replies:[], interrupted:true}; // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
+    if(staged < 0){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[], interrupted:true}; } // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
     if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
@@ -21576,7 +21579,7 @@ async function storyStagePlay(script, id){
   const sc = (StoryUI.scenes || {})[String(id).split('@')[0]] || {};
   const r = await StoryUI.stage(storyStageLines(mode === 'short' ? run.slice(0, 1) : run), {kind: (script.scene || sc.scene) === 'boss' ? 'boss' : 'story', mul: dialogueSpeedMul(), readMs: dialogueReadMs,
     label: TX('ui.story1stage-label'), skipLabel: TX('ui.story1stage-skip')});
-  return r && r.dismissed ? -1 : r && r.shown ? run.length : 0; // -1: the game closed it (a fight, a tab change, a failed script): the beat is not finished
+  return r && r.dismissed ? -1 : r && r.shown ? run.length : 0; // 2026-12-18 (STORYSAFE1): -1: the game closed it (a fight, a tab change, a failed script): the beat is not finished
 }
 function bossBanterId(){ const base = dialogueScript('boss_banter'); if(!base) return null; if(factionVoice() !== 'aurelia') return 'boss_banter';
   const swap = {shieldback:'aurelia', swiftpaw:'vesper'}; DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))}); return 'boss_banter@birds'; }
@@ -21651,6 +21654,8 @@ async function s1lPlay(map, rows, o){
 // a map is shown: its unplayed arrival lines (Map 0's wait for the Outskirts reveal, which plays them first), and the far roads' tip once an ender there is beaten
 function storyGuideArrive(map, o){
   try{ if(!map || !loadTutorialDone() || s1lRun) return; const n = map.sub ? null : mapNumberOf(map.id);
+    { const f0 = loadDialogueFlags(); if(f0['tw:pending'] && !f0['seen:training_wheels_off'] && !dialoguesPending.has('training_wheels_off')){ // 2026-12-18 (STORYSAFE1): a refresh mid-beat leaves it unseen: it plays once from the next map visit
+        s1lWhenFree(map).then(ok=>{ if(ok) playDialogue('training_wheels_off', {stage:true, once:true}); }); return; } }
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
     const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
     return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
@@ -26427,6 +26432,7 @@ function resumeAsyncMatch(){
   if(!snap){ showToast(TX('dialog.no-saved-async-arena-match-found'), 'warn'); renderPlay(); return; }
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode:'open'});
   const sideOf = id=> id===1?'A':'B';
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players:snap.players, sideOf, stats:snap.stats||{}, over:false, winner:0, selectedUid:snap.selectedUid||null,
     log:snap.log||[], round:snap.round||1, resolving:false, mode:'async', active:1, turnDone:{1:false,2:false}, awaitingPass:false,
     deckTotals: snap.deckTotals || {1:snap.players[1].deck.length, 2:snap.players[2].deck.length}, speedMult: snap.speedMult||1,
@@ -30666,6 +30672,7 @@ function gdStartFloorMatch(T){
   const seat = S.mySeat() != null ? S.mySeat() : 0;
   T.dgStart = T.players[2].hq.maxHp;
   try{ if(T.players[2].character) T.players[2].character.name = gdFloorName(T.floorIdx, T.typeId); }catch(e){} // the vault's bramble goes by the floor's name (a label only: not in the hash)
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine: T.W, players: T.players, sideOf: id=> id === 1 ? 'A' : 'B', stats: T.stats, over: false, winner: 0, selectedUid: null, log: [], round: T.round, resolving: false,
     mode: 'coop', active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: CoopM.seatData(T, seat).deck.length + 3, 2: T.players[2].deck.length + 3}, speedMult: 1,
     battleMode: 'open', leaderDefId: null, leaderUid: T.leaderUids[seat] != null ? T.leaderUids[seat] : null, raidRoundCap: T.cap, coopRoundOffset: (T.partStart || 1) - 1 /* DUNGEON1: the part's own turn count */, opponentName: gdFloorName(T.floorIdx, T.typeId),
@@ -31697,9 +31704,9 @@ function ds2CrossSwap(root, pairs){
   }catch(e){}
 }
 let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;
-// A map's title banner is due or on screen (FX.G's .fxg-title-stage): a swap window waits for it, at most ~9 s (2026-10-23, package RW4).
 // 2026-12-18 (STORYHOLD1): the card itself holds the lines: from the moment one is due until its element has been shown and gone (a card later than the timer, up to 2.5 s, still holds; none at all releases at the timer's end + 2.5 s)
 let mapTitleDue = false;
+// A map's title banner is due or on screen (FX.G's .fxg-title-stage): a swap window waits for it, at most ~9 s (2026-10-23, package RW4).
 function mapTitleHold(){ const shown = !!document.querySelector('.fxg-title-stage'); if(shown && mapTitleDue) mapTitleDue = 'shown'; else if(!shown && mapTitleDue === 'shown') mapTitleDue = false;
   const on = Date.now() < mapTitleHoldUntil || shown || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
   if(!on){ mapTitleHoldSince = 0; mapTitleDue = false; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; mapTitleDue = false; return false; } return true; }
@@ -32201,7 +32208,7 @@ function renderConquestSubTab(body){
   // 2026-10-23 (package RW4, owner 13:16 #5: "After winning Map 0's last skirmish and moving to Map 1, show the map banner animation BEFORE the
   // swap screen"): while the map's title banner is due or playing, a waiting swap holds (maybeOfferDeckSwap reads mapTitleHold).
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
-    if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = true; } } }catch(e){}
+    if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = fxAtLeast('med') && !reducedMotion(); } } }catch(e){} // STORYHOLD1: only when FX.G will show the card
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){} // 2026-12-17 (MAPUI1)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
@@ -32505,6 +32512,7 @@ function startOfflineRaidMatch(){
   const stats = {};
   engine.draw(players[1], 3, 'A', stats, []);
   engine.draw(players[2], 3, 'B', stats, []);
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'raidOffline', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     raidBoss: boss, raidCycle: st.cycle, raidCastleStart: castle, opponentName: boss.name, leaderDefId: matchLeaderId(), leaderUid: null};
@@ -33705,6 +33713,7 @@ function startRaidPartMatch(def, partId){
   const deckTotals = {1: players[1].deck.length, 2: players[2].deck.length};
   const stats = {};
   engine.draw(players[1], 3, 'A', stats, []); engine.draw(players[2], 3, 'B', stats, []);
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'raidOffline', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     raidBoss: {id: def.id+':'+partId, name: `${def.name} — ${f.part.name}`, strength: 6, deck: f.deck}, raidDef: def, raidPart: partId, raidCycle: st.cycle,
@@ -33732,6 +33741,7 @@ function startRaidFullBattle(def, partId, f, st){
   const b = buildRaidFullFight(def, partId, f, st, {rng, rand: raidRand, allies, myCastle: myCastleDef(), myDeck: ownedDeckForMatch(myDeckCounts), leaderId: matchLeaderId()}); // 2026-10-18 (package NF): your deck fights as its own copies, each at its own level (ownedDeckForMatch)
   matchDefsOverlay = b.overlay;
   const {engine, players, sideOf, stats, cfg, mine} = b, bossHpBonus = b.bossHpBonus;
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false, battleMode:'open',
     mode:'raidOffline', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals: b.deckTotals, speedMult:1, raidFull:true,
     raidBoss: {id: def.id+':'+partId, name: `${def.name} — ${f.part.name}`, strength: 6, deck: f.deck}, raidDef: def, raidPart: partId, raidCycle: st.cycle,
@@ -35346,6 +35356,7 @@ function startTutorialMatch(stage, arrangedIds, opts){
   engine.draw(players[1], hand, 'A', stats, []);
   engine.draw(players[2], hand, 'B', stats, []);
   if(!(opts && opts.adminTest)){ const tp = loadTutorialProgress(); noteTutorialProgress({level:2, faction:pick, attempts:(tp.attempts||0) + 1, startedAt: tp.startedAt || Date.now()}); }
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'tutorial', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     // 2026-09-25, explicit request ("Let's make a leader card for the tutorial - call them
@@ -36355,6 +36366,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   try{ if(wildpathsOpen()) applyWildpathPerks(engine, players[1], stats); }catch(e){}
   if(node.floor > 1 && !node.tower) players[2].perks = Object.assign({}, players[2].perks || {}, {floorPct: (node.floor - 1) * ENDLESS_FLOOR_CURVE.floorPct}); // 2026-10-19 (LV): was 0.04 a floor // endless dungeon floors (the Tower's strength is its levels instead, 2026-10-16)
   if(node.rules && node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(players[2], 'B', stats, []); // Actions per turn (2026-10-11): the side playing second is compensated
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'conquest', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1, aiLevel,
     conquestNode:{mapId, nodeId:nodeKey, kind:node.kind, name:node.name},
@@ -36462,6 +36474,7 @@ function startExpeditionFight(){
   const engine = makeSimEngine(getCardDefs(), rng, {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), stats = {};
   const players = expeditionDeal(engine, f, run, stats, []), count = d=> Object.values(d).reduce((a, b)=> a + b, 0);
   rng.round(1); currentMatchSeed = f.seed;
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf: id=> id === 1 ? 'A' : 'B', stats, over: false, winner: 0, selectedUid: null, log: [], round: 1, resolving: false,
     mode: 'rogue', active: 1, turnDone: {1: false, 2: false}, awaitingPass: false, deckTotals: {1: count(f.mine), 2: count(f.enemyDeck)},
     speedMult: 2, aiLevel: f.cpu, battleMode: f.mode, opponentName: f.node.name, leaderDefId: null, leaderUid: null, _rogueRng: rng, rogue, // spec 3: Fast speed
@@ -39392,6 +39405,7 @@ function startSandboxMatch(){
   const stats = {};
   sandboxTarget = {pid:1, side:'left'};
   sandboxSearch = '';
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'sandbox', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     leaderDefId:null, leaderUid:null};
@@ -40559,6 +40573,7 @@ function fxlBuildStage(){
   matchDefsOverlay = fxlDefs(sc, false); invalidateCardDefs();
   const {E, P} = fxlNewEngine(sc, matchDefsOverlay, Math.random), so = id=> id===1?'A':'B', stats = {};
   const rs = sc.rules && Object.keys(sc.rules).length ? {id:'fxlib', name: entry.name, icon: entry.icon, text: entry.field ? entry.field.text() : '', rules: sc.rules} : null;
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine:E, players:P, sideOf:so, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false, mode:'sandbox', fxLib:true,
     active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals:{1:0,2:0}, speedMult:fxLib.speed, leaderDefId:null, leaderUid:null, battleMode:'open', arenaRuleset: rs, rainy: !!sc.rainy};
   lastBoardSig = {1:null, 2:null}; knownBoardUids = new Set();
@@ -41673,6 +41688,7 @@ function startRaidMatch(bossId){
   const stats = {};
   engine.draw(players[1], 3, 'A', stats, []);
   engine.draw(players[2], 3, 'B', stats, []);
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false,
     mode:'raidOnline', active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     raidBoss: boss, leaderDefId: matchLeaderId(), leaderUid: null};
@@ -42427,6 +42443,7 @@ function startMatchInner(mode, opts, standardDeck){
     if(mode==='pc') engine.placeCage(players, id=> id===1?'A':'B', 1, 2, -4, 'wandering-traveller', hp, []);
     caged = {level, hp, A, B};
   }
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): every way into a fight closes the stage (and the dock's lines) first
   matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false, arenaRuleset, caged, battleMode: arenaMode,
     mode: mode==='pc' ? 'pc' : (mode==='async' ? 'async' : (mode==='pvp' ? 'pvp' : (mode==='gauntlet' ? 'gauntlet' : 'ai'))), active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
     // Epic A (2026-09-18, "Leader slot + in-match summon"): snapshotted once at match start —
@@ -43778,7 +43795,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
+          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true, once:true}); }catch(e){} }; setDialogueFlag('tw:pending', true); setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
         };
         // 2026-10-16: out of the fight first; the "two more cards" window pops in a moment later.
         // 2026-10-18 (package T, owner: "The bramblewood outskirts map title should wait till the player puts their new cards into the

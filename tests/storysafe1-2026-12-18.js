@@ -15,6 +15,8 @@ ok(/S\.dismiss = reason=>/.test(story) && /end\(true, 'fight'\)/.test(story) && 
 ok(/function storyBeforeFight\(\)/.test(app) && /function startMatchInner\(mode, opts, standardDeck\)\{\n  storyBeforeFight\(\)/.test(app) && /storyBeforeFight\(\); \/\/ 2026-12-18 \(STORYSAFE1\): any fight start/.test(app), 'every fight start calls storyBeforeFight');
 ok(/StoryUI\.dismiss\('tab'\)/.test(app), 'a tab change dismisses the stage');
 ok(!/if\(opts\.once\) setDialogueFlag\('seen:'\+id, true\);\n    const staged/.test(app), "'seen' is not written when a beat starts");
+ok((app.match(/storyBeforeFight\(\); \/\/ 2026-12-18 \(STORYSAFE1\): every way into a fight/g) || []).length >= 14, 'every starter that sets matchState calls storyBeforeFight');
+ok(/PROGRESS_MERGE_KEYS\['bramblewood_dialogue_flags_v1'\]/.test(app) && /mapTitleDue = fxAtLeast\('med'\) && !reducedMotion\(\)/.test(app) && /'tw:pending'/.test(app) && /seenMs > 5000/.test(story), 'flag merge, title due only when FX.G shows it, training wheels resume, visible-time watchdog');
 ok(/ui\.s1l-/.test(app) && /res && !res\.interrupted/.test(app), 'a text that did not load shows nothing; the arrival flags follow the finished beat');
 ok(/let mapTitleDue = false;/.test(app) && /mapTitleDue = true/.test(app), 'the title card holds the lines (STORYHOLD1)');
 ok(/STAGEFLAKE1/.test(read('tests/story1stage-2026-12-17.js')), 'story1stage: the first open is best-of-3');
@@ -71,6 +73,29 @@ async function browser(){
       await stage(pg); await pg.evaluate("document.querySelector('.sty-stg-skip').click()"); await pg.waitForFunction('window.__r', null, {timeout:5000}).catch(()=>{}); r = await res(pg); ok(r && r.skipped, `@${w} Skip closes it offline`);
       await ctx.close();
     }
+    // every way into a fight, driven for real: PvP (stubbed opponent), Expedition, Online Raid (stubbed boss): the stage and the dock's lines are gone, a fight runs
+    { const {ctx, pg} = await open(390, "localStorage.setItem('bramblewood_story_scenes_v1','off');");
+      const routes = {pvp:"(()=>{ const d = window.__bwMainDeck(); return startLiveRankedMatch({myDeck:d, oppDeck:d, mySeat:1, myCharacter:'castle', oppCharacter:'castle', oppName:'Stub'}); })()",
+        expedition:"(()=>{ expeditionStartRun((R, now)=> R.newDailyRun(dungeonDayIndex(), now)); expeditionUpdate(s=>{ s.run.pending = {k:'fight', foe:{ghost:1}, seed:5}; return true; }); return startExpeditionFight(); })()",
+        raid:"(()=>{ isSignedIn = ()=> true; myCurrencies.raidPoints = 10; deckSizeOkOrWarn = ()=> true; cloudRaidBosses = [{id:'bx', name:'Bx', stats:{hqHp:60, deck:window.__bwMainDeck()}}]; return startRaidMatch('bx'); })()"};
+      await pg.evaluate("window.dialogueReadMs = ()=> 600000; DIALOGUES.ss_d = {lines:[{who:'shieldback', text:'Dock one.'}, {who:'swiftpaw', text:'Dock two.'}]};");
+      for(const [k, code] of Object.entries(routes)){
+        await pg.evaluate("matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
+        await stage(pg); await pg.evaluate(code); const s = await up(pg), m = await pg.evaluate('!!matchState');
+        ok(m && s.el === 0 && !s.staging && s.dock === 0, `${k}: the fight runs, the stage and the dock's lines are gone ` + JSON.stringify([m, s])); }
+      await ctx.close(); }
+    // a hidden tab runs no frames: a stage opened there is not closed as stuck
+    { const {ctx, pg} = await open(390);
+      await pg.evaluate("Object.defineProperty(document, 'hidden', {get: ()=> true, configurable: true}); window.requestAnimationFrame = ()=> 0;");
+      await stage(pg).catch(()=>{}); await pg.waitForTimeout(6500);
+      ok((await up(pg)).staging, 'a stage opened while the tab is hidden is still there after 6.5 s'); await pg.evaluate("StoryUI.dismiss('x')"); await ctx.close(); }
+    // the story flags merge on a pull: true wins per key, a broken side never wipes the other
+    { const {ctx, pg} = await open(390);
+      const m = (a, b)=> pg.evaluate(`JSON.parse(PROGRESS_MERGE_KEYS['bramblewood_dialogue_flags_v1'](${JSON.stringify(a)}, ${JSON.stringify(b)}))`);
+      const x = await m('{"seen:a":true,"s1l:z":false}', '{"seen:b":true,"s1l:z":true}'); ok(x['seen:a'] && x['seen:b'] && x['s1l:z'] === true, 'both devices\' seen flags survive a pull ' + JSON.stringify(x));
+      const y = await m('not json', '{"seen:b":true}'), z = await m('{"seen:a":true}', '[1,2'); ok(y['seen:b'] === true && z['seen:a'] === true, 'a broken side never wipes the other');
+      ok(await pg.evaluate("PROGRESS_KEYS.includes('bramblewood_dialogue_flags_v1')"), 'the flags are synced');
+      await ctx.close(); }
     // 'seen': a refresh mid-beat does not mark it; finishing or skipping does; a fight cutting it does not
     { const {ctx, pg} = await open(390, "localStorage.setItem('bramblewood_story_scenes_v1','full');");
       const seen = ()=> pg.evaluate("!!loadDialogueFlags()['seen:ss_t']");

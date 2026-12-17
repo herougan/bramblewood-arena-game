@@ -148,6 +148,7 @@ async function browser(){
       await pg.evaluate("switchTab('play'); 1");
       await pg.waitForFunction("[...document.querySelectorAll('.dlg-line .dlg-text')].some(x=> /Small ones come in numbers/.test(x.textContent))", null, {timeout: 40000}).catch(()=>{});
       ok(await pg.evaluate("[...document.querySelectorAll('.dlg-line .dlg-text')].some(x=> /Small ones come in numbers/.test(x.textContent))"), 'a real Map 0 visit plays its arrival line on the dock');
+      await pg.waitForFunction("s1lSeen('m0a1')", null, {timeout: 40000}).catch(()=>{}); ok(await pg.evaluate("s1lSeen('m0a1')"), 'and it is seen once that beat has ended (STORYSAFE1)');
       await ctx.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); }
