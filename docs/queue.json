@@ -1297,9 +1297,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/balroad16.md",
    "log": "/home/claude/wt-balroad16/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T02:54:21",
-   "updated": "2026-12-18T05:57:26",
+   "updated": "2026-12-18T06:00:19",
    "last_log_line": "",
    "review": "SHIP"
   }
