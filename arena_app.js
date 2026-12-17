@@ -7050,7 +7050,8 @@ const SoundKit = (()=>{
   // 2026-12-15 (package LAG1): the pack opener's cues are baked in idle slices too (each is a few ms, the legendary shimmer's 0.9 s of noise 10+ ms at 1x), not inside the tear / reveal frames;
   // twice for the noise cues (two takes per kind, fnoiseTake); the same buffers the cue would bake itself, so the sound is unchanged
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
-    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); });
+    ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); },
+    ()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); K.babble('folk', 'abc'); K.babble('folk', 'abc'); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1)
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -21582,7 +21583,8 @@ function storyBossStage(mapId, nodeKey, node, opts){
   if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
   const id = bossBanterId(), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
   setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
-  storyStagePlay(script, id).then(()=> startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false})));
+  storyStagePlay(script, id).then(()=>{ if(matchState && !matchState.over) return; // a fight already runs: no second start
+    if(!startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false}))) setDialogueFlag('boss:' + mapId + ':' + nodeKey, false); }); // the first-meeting flag stays only if the Energy was paid (the start went through)
   return true;
 }
 // the portraits load and decode when the boss's panel opens, so the stage shows at once
@@ -43634,7 +43636,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first) setTimeout(()=>{ try{ playDialogue('training_wheels_off', {stage:true}); }catch(e){} }, 900); // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights: its opening line on the stage
+          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay') || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): waits for the map title card and veil (pl1XpOnMapSoon's busy check) before the first meeting; the opening line on the // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights: its opening line on the stage
         };
         // 2026-10-16: out of the fight first; the "two more cards" window pops in a moment later.
         // 2026-10-18 (package T, owner: "The bramblewood outskirts map title should wait till the player puts their new cards into the
@@ -69406,7 +69408,7 @@ function wireAdminProfileTools(){
 // itself, Admin Mode, device settings (sound, effects, language, dialogue speed, music picks, atmosphere, shaders), the admin's editor
 // content (card, map, skirmish, speech and tutorial edits, pack overrides, test rules) and infinite Energy, which is switched on.
 // Not reachable from the client: the server-only rating, friends and guild membership (they stay).
-const UI17_RESET_KEEP = /^(bramblewood_arena_(adminmode|devmode|admin_infenergy|card_overlay|shop_packs_override)|bramblewood_(dialogue_edits_v1|forge_tier_edits_v1|node_edits_v1|tutorial_cfg_v2|map_layout_v1|ui_flags_v1|card_txns_v1|lang_v1|dialogue_speed_v1|battle_music|calm_music|atmosphere_v1|shaders_v1|test_rules_v1|testkit_prefs|fxlib_prefs_v1)|bw_soundMuted)$/;
+const UI17_RESET_KEEP = /^(bramblewood_arena_(adminmode|devmode|admin_infenergy|card_overlay|shop_packs_override)|bramblewood_(dialogue_edits_v1|forge_tier_edits_v1|node_edits_v1|tutorial_cfg_v2|map_layout_v1|ui_flags_v1|card_txns_v1|lang_v1|dialogue_speed_v1|story_scenes_v1|battle_music|calm_music|atmosphere_v1|shaders_v1|test_rules_v1|testkit_prefs|fxlib_prefs_v1)|bw_soundMuted)$/;
 const UI17_NEW_CURRENCIES = {gold:200, gems:20, dust:60, metal:0, raid_points:5};
 const UI17_RESET_NOTE_KEY = 'bw_ui17_reset_note';
 function ui17ResetKeys(keys){ return keys.filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k) && !UI17_RESET_KEEP.test(k)); }

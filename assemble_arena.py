@@ -43,9 +43,7 @@ ghosts_src += "\n" + open(SCRATCH + "bramblewood-guild.js", encoding="utf-8").re
 # 2026-12-02 (package PERSONAL2): the cosmetics catalogue (canonical/cosmetics.json) and its DOM-free rules (BramblewoodCosmetics)
 ghosts_src += "\nvar __COSMETICS__ = " + _page_json("canonical/cosmetics.json", ("_about", "look", "era", "exists")) + ";\n" + open(SCRATCH + "bramblewood-cosmetics.js", encoding="utf-8").read()
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-places.js", encoding="utf-8").read()  # 2026-11-13 (package UIFX1): BramblewoodPlaces, the places' entrances (switchTab's hook)
-# 2026-11-13 (package UIFX3): the story staging (window.StoryUI): dialogue as a scene (sides, nameplates, typing with a voice, moods,
-# vignette / letterbox / ambience) and the battlefield bubbles' pop. Defines functions only; arena_app.js's dialogue code calls it.
-ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()
+# 2026-12-17 (package STORY1-STAGE): bramblewood-ui-story.js (window.StoryUI, UIFX3) moved to the end of the app script below: the engine script was over perf1205d's 3.4e6 ceiling.
 # 2026-11-13 (package UIFX2): the world as a journey: map seasons, the travel beat between maps, the season ambient (BramblewoodWorld). DOM-only, self-guarding.
 ghosts_src += "\n" + open(SCRATCH + "bramblewood-ui-world.js", encoding="utf-8").read()
 # 2026-10-19 (package BF): the stat budget N(L) = (Base - 1 + L) x (1 + L/20) and the Forge level curve (BramblewoodBudget), DOM-free;
@@ -62,6 +60,7 @@ app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
 app_src += "\n" + open(SCRATCH + "bramblewood-rogue.js", encoding="utf-8").read()
+app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP
 # core + the Flip plugin are inlined as literal script content instead of a <script src=...>

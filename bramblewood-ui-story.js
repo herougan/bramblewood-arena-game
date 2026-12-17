@@ -67,7 +67,7 @@ function peopleOf(who, sp){
 const TOK = {legion:'#7b2f22', river:'#2b5e7e', sun:'#a0541a', tribes:'#9d1f40', void:'#4b2c6f', road:'#3f4a7b', ember:'#9b4511', folk:'#6b4a2c',
   moss:'#3f6a2f', stone:'#55585f', beast:'#5d3a1d', 'plate-ink':'#fff8e6', shade:'rgba(0,0,0,.3)', 'whisper-ink':'#6e5c4a', bar:'#0b0805',
   'bar-edge':'rgba(224,184,90,.7)', 'bar-edge-boss':'rgba(214,52,44,.9)', vig:'rgba(24,13,4,.38)', 'vig-boss':'rgba(72,8,6,.44)', 'vig-sad':'rgba(14,26,46,.42)',
-  ff:'#fbffc4', 'ff-glow':'rgba(226,255,120,.6)', spark:'#ffb24e', 'spark-glow':'rgba(255,128,32,.6)', rain:'rgba(210,226,255,.5)'};
+  ff:'#fbffc4', 'ff-glow':'rgba(226,255,120,.6)', spark:'#ffb24e', 'spark-glow':'rgba(255,128,32,.6)', rain:'rgba(210,226,255,.5)', 'stg-night':'#1d140c', 'stg-gold':'#f0d690', 'stg-wood':'#6b4421', 'stg-ink':'#2b2117', 'stg-ink-2':'#5a4630', 'stg-ink-wash':'rgba(43,33,23,.08)', 'stg-ink-wash-2':'rgba(43,33,23,.15)'}; // 2026-12-17 (STORY1-STAGE): the stage's own colours
 const TOK_DARK = {vig:'rgba(0,0,0,.46)', 'vig-sad':'rgba(4,12,30,.5)'};
 const decl = o=> Object.keys(o).map(k=> `--sty-${k}:${o[k]};`).join(' ');
 const CSS = () => `
@@ -192,14 +192,14 @@ const CSS = () => `
 .sty-stg-dim{opacity:0; transition:opacity .25s ease;}
 .sty-stg-fig.is-dim .sty-stg-dim{opacity:1;}
 /* a speaker whose cut failed: its own art, background and all, in an arched window (the art stays at the whole-number scale, the window crops its edges) */
-.sty-stg-frame{position:absolute; left:12.5%; right:12.5%; top:12.5%; bottom:0; overflow:hidden; border-radius:50% 50% 8px 8px / 30% 30% 8px 8px; background:#1d140c;
-  box-shadow:0 0 0 4px #f0d690, 0 0 0 7px #6b4421, 0 12px 24px rgba(0,0,0,.45);}
+.sty-stg-frame{position:absolute; left:12.5%; right:12.5%; top:12.5%; bottom:0; overflow:hidden; border-radius:50% 50% 8px 8px / 30% 30% 8px 8px; background:var(--sty-stg-night);
+  box-shadow:0 0 0 4px var(--sty-stg-gold), 0 0 0 7px var(--sty-stg-wood), 0 12px 24px rgba(0,0,0,.45);}
 .sty-stg-frame img{position:absolute; bottom:0; left:50%; width:var(--sty-s); height:var(--sty-s); margin-left:calc(var(--sty-s) / -2);}
 .sty-stg-init{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:800 calc(var(--sty-s) / 2.4)/1 'Baloo 2',system-ui,sans-serif; color:var(--sty-c); text-shadow:0 3px 0 rgba(0,0,0,.4);} /* no portrait yet (the Mage): the speaker's initial in the window */
 .sty-stg-frame .sty-stg-dim{position:absolute; inset:0; background:rgba(14,9,4,.5);}
 /* the box hugs its text; the name plate rides its top edge on the speaker's side; Skip sits inside at the top right */
 .sty-stg-box{position:relative; z-index:3; box-sizing:border-box; width:var(--sty-w); min-height:84px; margin:0 auto; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:6px;
-  padding:18px 8px 14px 16px; border-radius:16px; background:#fff8e6; color:#2b2117;
+  padding:18px 8px 14px 16px; border-radius:16px; background:var(--sty-plate-ink); color:var(--sty-stg-ink);
   box-shadow:0 0 0 2px color-mix(in srgb, var(--sty-c) 55%, transparent), 0 4px 0 rgba(43,33,23,.5), 0 14px 30px rgba(0,0,0,.42);}
 .sty-stg-line{position:relative; min-width:0; padding-right:14px;}
 .sty-stg-name{position:absolute; top:-18px; left:-2px; translate:0 -55%; max-width:100%; box-sizing:border-box; padding:3px 12px 2px; border-radius:9px;
@@ -209,8 +209,8 @@ const CSS = () => `
 .sty-stg-text{font:600 16px/1.42 Nunito,system-ui,sans-serif; min-height:2.84em;}
 .sty-stg-text.sty-whisper{font-style:italic; color:var(--sty-whisper-ink);}
 .sty-stg-skip{align-self:start; margin:-10px -2px 0 0; min-width:44px; min-height:44px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; gap:3px;
-  border:0; border-radius:12px; background:rgba(43,33,23,.08); color:#5a4630; font:800 13px/1 'Baloo 2',system-ui,sans-serif; letter-spacing:.04em; cursor:pointer;}
-.sty-stg-skip:hover{background:rgba(43,33,23,.15);}
+  border:0; border-radius:12px; background:var(--sty-stg-ink-wash); color:var(--sty-stg-ink-2); font:800 13px/1 'Baloo 2',system-ui,sans-serif; letter-spacing:.04em; cursor:pointer;}
+.sty-stg-skip:hover{background:var(--sty-stg-ink-wash-2);}
 .sty-stg-skip:focus-visible, .sty-stage:focus-visible .sty-stg-box{outline:3px solid var(--sty-c); outline-offset:2px;}
 .sty-stg-skip svg{width:14px; height:14px; flex:0 0 auto;}
 .sty-stg-next{position:absolute; right:14px; bottom:10px; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid var(--sty-c);}
@@ -579,8 +579,10 @@ S.stage = function(lines, opts){
     requestAnimationFrame(()=>{ if(!st.done) scene.classList.add('is-on', 'is-bars'); }); // the next frame, so opening forces no page-wide flush; then the bars run on CSS
     sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble');
     later(()=>{ try{ el.focus({preventScroll:true}); }catch(e){} }, 60);
-    later(()=> end(false), 120000); // belt and braces: a stage never outlives two minutes
+    let netLeft = 120000, netT0 = Date.now(); const net = ()=>{ if(!document.hidden) netLeft -= Date.now() - netT0; netT0 = Date.now(); if(netLeft <= 0) end(false); else later(net, Math.min(netLeft, 5000)); };
+    later(net, 5000); // belt and braces: a stage never outlives two minutes of being looked at (a hidden tab's time is not counted: every 5 s tick adds time only while visible)
     (async ()=>{
+      await new Promise(r=> requestAnimationFrame(()=> r())); // the first line shows on the next frame, so the call itself stays cheap (the stage's frame is already up)
       for(let i = 0; i < lines.length && !st.done; i++){
         const ms = show(lines[i], i), text = String(lines[i].text);
         const read = opts.readMs ? opts.readMs(text) : Math.round(Math.min(8000, Math.max(1800, 1000 + text.length * 55)) * mul);
