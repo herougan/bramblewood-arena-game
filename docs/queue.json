@@ -1120,6 +1120,48 @@
    "updated": "2026-12-17T16:35:45",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "BALROAD15",
+   "kind": "package",
+   "branch": "balroad15",
+   "worktree": "/home/claude/wt-balroad15",
+   "agent": "",
+   "brief": "/home/claude/briefs/balroad15.md",
+   "log": "docs/design/balroad15-log-2026-12-17.md",
+   "status": "running",
+   "started": "2026-12-17T20:16:12",
+   "updated": "2026-12-17T20:16:12",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "STORY1LINES",
+   "kind": "package",
+   "branch": "story1lines",
+   "worktree": "/home/claude/wt-story1lines",
+   "agent": "",
+   "brief": "/home/claude/briefs/story1lines.md",
+   "log": "docs/design/story1lines-log-2026-12-17.md",
+   "status": "running",
+   "started": "2026-12-17T20:16:31",
+   "updated": "2026-12-17T20:16:31",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "RAINFX1",
+   "kind": "package",
+   "branch": "rainfx1",
+   "worktree": "/home/claude/wt-rainfx1",
+   "agent": "",
+   "brief": "/home/claude/briefs/rainfx1.md",
+   "log": "-",
+   "status": "running",
+   "started": "2026-12-17T20:54:40",
+   "updated": "2026-12-17T20:54:40",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
