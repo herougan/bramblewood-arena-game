@@ -79,6 +79,12 @@ _mdir = f'{LAB}/manifest'
 _scr = lambda s: s.replace('</script', '<\\/script')
 # one <script> per manifest, so a syntax error in one batch's file can't take the others down
 manifests = '\n'.join(f'<script>// ---- manifest/{f} ----\n' + _scr(open(os.path.join(_mdir, f), encoding='utf-8').read()) + '\n</script>' for f in sorted(os.listdir(_mdir)) if f.endswith('.js'))
+# 2026-12-17 (package STORY1-STAGE): the stage demo's portraits inline (the Lab page has no art folder beside it): two cut-outs and a framed speaker's own art
+import base64 as _b64
+_uri = lambda rel: 'data:image/png;base64,' + _b64.b64encode(open(f'{ROOT}/{rel}', 'rb').read()).decode()
+_stage_art = {k: {'cut': True, 'src': _uri(f'art/portraits/{k}.png'), 'dim': _uri(f'art/portraits/{k}-dim.png')} for k in ('shieldback', 'traveller')}
+_stage_art['heron'] = {'cut': False, 'src': _uri('art/npc/heron.png')}
+manifests = '<script>window.STORY_STAGE_ART = ' + json.dumps(_stage_art) + ';</script>\n' + manifests
 inventory_js, sk40_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2 = map(_scr, [inventory_js, sk40_js, fixtures_js, fxcore, fxcatalogue, fxbatches, unitfx, fxwar, raidjs, fxlab2, fxbuilt, fxideas, fxideas2])
 C=lambda k,v='plain': cards[k][v]
 page_css = r'''

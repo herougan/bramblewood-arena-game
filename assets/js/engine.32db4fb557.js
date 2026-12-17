@@ -33476,7 +33476,7 @@ const CSS = () => `
 }
 /* STORY1STAGE:BEGIN 2026-12-17 (package STORY1-STAGE): the stage, a big-portrait scene over the live screen (docs/design/bigitems1-2026-12-17.md 1.3).
    Portraits stand on the box's top edge at a whole-number scale of the 128 px art (--sty-s), the box is 8 px from the sides on a phone and 720 px at most. */
-.sty-stage{position:fixed; inset:0; z-index:1140; cursor:pointer; transition:opacity .22s ease; -webkit-tap-highlight-color:transparent; outline:none;
+.sty-stage{position:fixed; inset:0; z-index:1140; contain:layout paint style; cursor:pointer; transition:opacity .22s ease; -webkit-tap-highlight-color:transparent; outline:none;
   --sty-s:256px; --sty-w:min(calc(100% - 16px), 720px); --sty-c:var(--sty-folk);}
 @media (min-width:900px) and (min-height:800px){ .sty-stage{--sty-s:384px;} }
 @media (max-height:559px){ .sty-stage{--sty-s:128px;} }
@@ -33504,6 +33504,7 @@ const CSS = () => `
 .sty-stg-frame{position:absolute; left:12.5%; right:12.5%; top:12.5%; bottom:0; overflow:hidden; border-radius:50% 50% 8px 8px / 30% 30% 8px 8px; background:#1d140c;
   box-shadow:0 0 0 4px #f0d690, 0 0 0 7px #6b4421, 0 12px 24px rgba(0,0,0,.45);}
 .sty-stg-frame img{position:absolute; bottom:0; left:50%; width:var(--sty-s); height:var(--sty-s); margin-left:calc(var(--sty-s) / -2);}
+.sty-stg-init{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:800 calc(var(--sty-s) / 2.4)/1 'Baloo 2',system-ui,sans-serif; color:var(--sty-c); text-shadow:0 3px 0 rgba(0,0,0,.4);} /* no portrait yet (the Mage): the speaker's initial in the window */
 .sty-stg-frame .sty-stg-dim{position:absolute; inset:0; background:rgba(14,9,4,.5);}
 /* the box hugs its text; the name plate rides its top edge on the speaker's side; Skip sits inside at the top right */
 .sty-stg-box{position:relative; z-index:3; box-sizing:border-box; width:var(--sty-w); min-height:84px; margin:0 auto; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:6px;
@@ -33757,15 +33758,15 @@ S.bubble = function(b, holdS){
 const CUT = {aurelia:27, beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
 S.portrait = (who, src)=> CUT[who] != null ? {cut:true, src:'art/portraits/' + who + '.png', dim:'art/portraits/' + who + '-dim.png', drop:CUT[who]} : {cut:false, src:src || '', drop:0};
 const decoded = new Map();
-S.prefetch = lines=> Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
-  return [a.src, a.dim].filter(Boolean).map(u=>{ if(!decoded.has(u)){ const im = new Image(); im.src = u; decoded.set(u, (im.decode ? im.decode() : Promise.resolve()).catch(()=>{})); } return decoded.get(u); }); }));
+S.prefetch = lines=>{ ensureCss(); return Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
+  return [a.src, a.dim].filter(Boolean).map(u=>{ if(!decoded.has(u)){ const im = new Image(); im.src = u; decoded.set(u, (im.decode ? im.decode() : Promise.resolve()).catch(()=>{})); } return decoded.get(u); }); })); };
 let stg = null;
 S.staging = ()=> !!stg;
 const SKIP_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3l6 5-6 5zM8 3l6 5-6 5z" fill="currentColor"/></svg>';
-function figHTML(a, side, drop){
+function figHTML(a, side, drop, label){
   const img = (u, c)=> `<img class="${c}" src="${esc(u)}" alt="" draggable="false">`;
   return a.cut ? `<div class="sty-stg-fig is-cut is-${side === 'R' ? 'r' : 'l'}" style="--sty-drop:${drop | 0}">${img(a.src, 'sty-stg-lit')}${a.dim ? img(a.dim, 'sty-stg-dim') : ''}</div>`
-    : `<div class="sty-stg-fig is-framed is-${side === 'R' ? 'r' : 'l'}"><span class="sty-stg-frame">${a.src ? img(a.src, 'sty-stg-lit') : ''}<i class="sty-stg-dim"></i></span></div>`;
+    : `<div class="sty-stg-fig is-framed is-${side === 'R' ? 'r' : 'l'}"><span class="sty-stg-frame">${a.src ? img(a.src, 'sty-stg-lit') : `<b class="sty-stg-init">${esc(String(label || '?').replace(/^(the|a|an)\s+/i, '').trim().charAt(0).toUpperCase() || '?')}</b>`}<i class="sty-stg-dim"></i></span></div>`;
 }
 S.stage = function(lines, opts){
   opts = opts || {}; lines = (lines || []).filter(l=> l && l.text);
@@ -33816,7 +33817,7 @@ S.stage = function(lines, opts){
       let fig = st.figs[who];
       if(!fig){
         Object.keys(st.figs).forEach(k=>{ if(st.sides[k] === side){ st.figs[k].remove(); delete st.figs[k]; } });
-        figs.insertAdjacentHTML('beforeend', figHTML(a, side, a.drop)); fig = st.figs[who] = figs.lastElementChild;
+        figs.insertAdjacentHTML('beforeend', figHTML(a, side, a.drop, who)); fig = st.figs[who] = figs.lastElementChild;
         if(anim) g.fromTo(fig, {y:48, opacity:0}, {y:0, opacity:1, duration:.46, ease:'back.out(2.2)', clearProps:'transform,opacity'});
         sound('storyArrive');
       } else if(changed && anim) g.fromTo(fig, {y:-4}, {y:0, duration:.3, ease:'bounce.out', clearProps:'transform'});
@@ -33849,9 +33850,9 @@ S.stage = function(lines, opts){
     el.addEventListener('click', e=>{ if(!(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))) tap(); });
     q('.sty-stg-skip').addEventListener('click', e=>{ e.stopPropagation(); end(true); });
     document.addEventListener('keydown', onKey, true); document.addEventListener('visibilitychange', onVis);
-    void el.offsetWidth; scene.classList.add('is-on', 'is-bars');
+    requestAnimationFrame(()=>{ if(!st.done) scene.classList.add('is-on', 'is-bars'); });
     sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble');
-    try{ el.focus({preventScroll:true}); }catch(e){}
+    later(()=>{ try{ el.focus({preventScroll:true}); }catch(e){} }, 60);
     later(()=> end(false), 120000);
     (async ()=>{
       for(let i = 0; i < lines.length && !st.done; i++){

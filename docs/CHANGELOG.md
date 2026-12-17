@@ -1,3 +1,8 @@
+## 2026-12-17 Package STORY1-STAGE - the big-portrait talking screen
+- **Players:** a scene can now take the screen: speakers stand big (cut-outs from their card art, on a whole-number scale of the 128 px picture; a framed window when there is no cut-out, or no portrait yet, with the speaker's initial), the speaker talking is bright and the other dim, a name plate in the people's colour, Skip inside the box. A tap completes the line, the next tap goes on; Esc or Skip ends it; never in a fight. It plays at a boss's first meeting (before the fight starts) and the first meeting after the tutorial's fights; everything else stays in the dock. New Settings choice **Story scenes**: Full (default) / Short (first line only) / Off.
+- **Code:** `StoryUI.stage` (bramblewood-ui-story.js), hooks in arena_app.js (`storyStagePlay`, `storyBossStage`), the Effects Lab entry `story-stage` (three variants, the art inlined by build.py). The Mage's portrait is still to come; it uses the framed window.
+- **Test:** `tests/story1stage-2026-12-17.js`. App size budget raised by the package's growth (see budget.json note).
+
 ## 2026-12-17 Package STORY1-GUIDES - the Wandering Traveller and Wandering Mage script (docs only)
 - **Players:** none yet. 99 guide lines are written for the talking screen: the Traveller on Maps 0-20, a hand-off scene at Map 20 to 21, the Mage on Maps 21-40, five side maps and the far roads (43-56). Each arrival teaches a real skill or field by its game name.
 - **Docs:** `docs/design/story1-guides-2026-12-17.md` (tables per band with the player-text key each line was read against). No code, texts or language packs touched; STORY1-LINES wires them in. BIGITEMS1-8 d: bosses stay generic.
