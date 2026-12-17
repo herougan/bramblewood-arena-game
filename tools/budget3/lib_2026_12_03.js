@@ -12,10 +12,11 @@ function load(costsOverride){
   const SC = require(path.join(ROOT, 'tools', 'skill_costs.js'));
   const table = costsOverride || J('canonical/skill-costs.json'), T = SC.make(table);
   const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = LB.G, lmp = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));
-  const cfg = J('tools/pipeline/config.json'), OWNER = new Set(cfg.refit.ownerCards.concat((cfg.refit.roadLifts || []).map(l=> l.card))); // 2026-12-18 (BALROAD16-4): road lifts (refit.roadLifts) are held the same way, not the owner's
+  const cfg = J('tools/pipeline/config.json'), OWNER = new Set(cfg.refit.ownerCards);
+  const ROAD = new Set((cfg.refit.roadLifts || []).map(l=> l.card)); // 2026-12-18 (BALROAD16-4): road lifts (refit.roadLifts), held like owner cards but flagged as road lifts, not the owner's
   const OWNER_RE = /owner'?s? (live )?edit|owner live edit/i; // tools/lvl10/gen_2026_11_18.js isOwner
   const BB = require(path.join(ROOT, 'bramblewood-budget.js'));
-  return {SC, T, table, LB, G, lmp, OWNER, OWNER_RE, BB};
+  return {SC, T, table, LB, G, lmp, OWNER, OWNER_RE, ROAD, BB};
 }
 function scopeOf(ctx, c){
   const d = ctx.LB.CARD_DEFS_BASELINE[c.id]; if(!d) return 'nodef';
@@ -37,10 +38,11 @@ function reading(ctx, c){
 function creature(c){ return !c.token && !c.test && !c.pool && !c.hallOfFame && !c.worldBoss && !c.hazard && !c.field && !c.equip && !c.spell && !c.cardType && !c.eggKind && !c.hatchInto
   && c.id !== 'hero' && !c.isCastle && !(c.archetypes || []).includes('Castle') && typeof c.attack === 'number' && typeof c.health === 'number' && (c.attack > 0 || c.health > 0); }
 function owned(ctx, c){ return ctx.OWNER.has(c.id) || ctx.OWNER_RE.test(c.creatorNote || ''); }
+function roadLift(ctx, c){ return !!(ctx.ROAD && ctx.ROAD.has(c.id)); } // 2026-12-18 (BALROAD16-4): a card lifted above N on purpose for its road map
 function measure(ctx, cards){
   const SCm = ctx.SC.measured, out = [];
-  cards.filter(c=> SCm(c) && c.health != null).forEach(c=>{ let scope = scopeOf(ctx, c); if(!creature(c)) scope = 'notCreature:' + scope; const r = reading(ctx, c); r.scope = scope; r.owner = owned(ctx, c); r.map = ctx.LB.CARD_DEFS_BASELINE[c.id] ? ctx.G.cardObtainMap(ctx.LB.CARD_DEFS_BASELINE[c.id]) : null; out.push(r); });
+  cards.filter(c=> SCm(c) && c.health != null).forEach(c=>{ let scope = scopeOf(ctx, c); if(!creature(c)) scope = 'notCreature:' + scope; const r = reading(ctx, c); r.scope = scope; r.owner = owned(ctx, c); r.road = roadLift(ctx, c); r.map = ctx.LB.CARD_DEFS_BASELINE[c.id] ? ctx.G.cardObtainMap(ctx.LB.CARD_DEFS_BASELINE[c.id]) : null; out.push(r); });
   return out;
 }
 function counts(rows){ const o = {}; rows.forEach(r=>{ const s = o[r.scope] = o[r.scope] || {all: 0, over: 0, band: 0, under: 0}; s.all++; s[r.status]++; }); return o; }
-module.exports = {ROOT, LEVELS, FLOOR, J, load, scopeOf, reading, measure, counts, owned, at, creature};
+module.exports = {ROOT, LEVELS, FLOOR, J, load, scopeOf, reading, measure, counts, owned, roadLift, at, creature};
