@@ -43477,7 +43477,7 @@ function renderMatchUI(){
       </div>
       ${hpRibbonHTML(m, 'A', bottomLabel)}
       <svg class="facing-svg" id="facingSvg" aria-hidden="true"></svg>
-      ${/* 2026-12-17 (FIELDPERF1): about 40% fewer flakes (each animated flake cost a style pass a frame) */''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true" style="--rh:${(document.getElementById('battlefieldEl') || {}).clientHeight || 520}px">${Array.from({length: Math.round((fxAtLeast('high') ? 18 : 10) * [1, 1, 1.3, 1.6][frostLevelOf(m)])}, (_, k)=> `<i style="left:${(k*37)%100}%; animation-delay:-${((k*0.73)%6).toFixed(2)}s; animation-duration:${(5 + (k*1.31)%4).toFixed(2)}s; --dx:${((k%5)-2)*14}px; font-size:${8 + (k*7)%9}px">❄</i>`).join('')}</div>` : ''}
+      ${/* 2026-12-17 (FIELDPERF1): about 40% fewer flakes (each animated flake cost a style pass a frame) */''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true">${'<i></i>'.repeat((fxAtLeast('high') ? 2 : 1) + (frostLevelOf(m) >= 2 ? 1 : 0))}</div>` : ''}
       ${fieldOverlayHTML(fieldEffectOf(m))}
       ${fieldResSideHTML(m, true)}${fieldResSideHTML(m, false)}
     </div>
@@ -51605,11 +51605,10 @@ function fieldEffectOf(m){
 // Field looks (2026-10-09): each field gets its own layer over the board, like Frozen Ground's snow.
 function fieldOverlayHTML(id){
   if(!id || id==='frozen' || !fxAtLeast('low')) return '';
-  const n = fxAtLeast('high') ? 36 : 18;
   // 2026-12-08 (PERF1208): rain drops fall by translate over --rh (the board's height; was top, a layout every frame)
   // 2026-12-17 (RAINFX1): the Rain field's drops are FX.V.rain (rainSync), one layer for every kind of rain
   if(id==='fog') return `<div class="field-fx field-fog" aria-hidden="true"><span></span><span></span><span></span></div>`;
-  if(id==='heatwave') return `<div class="field-fx field-heat" aria-hidden="true">${Array.from({length: Math.round(n/2)}, (_, k)=> `<i style="left:${(k*41)%100}%; animation-delay:-${((k*0.9)%5).toFixed(2)}s"></i>`).join('')}</div>`;
+  if(id==='heatwave') return `<div class="field-fx field-heat" aria-hidden="true"><b>${fxAtLeast('high') ? '<i></i><i></i>' : '<i></i>'}</b></div>`;
   if(id==='moon') return `<div class="field-fx field-moon" aria-hidden="true"><span class="fm-moon">🌕</span></div>`;
   return '';
 }

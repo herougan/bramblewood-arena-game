@@ -25610,8 +25610,9 @@ M.rain = function(bf, on, paused){
   if(!e){ e = document.createElement('div'); e.className = 'field-fx field-rain'; e.setAttribute('aria-hidden', 'true'); e.appendChild(document.createElement('i')); bf.appendChild(e); }
   e.classList.toggle('is-paused', !!paused); return e;
 };
+const cssDraws = m=>{ const f = fieldOf(m); return f === 'frozen' || f === 'heatwave'; };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
-  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain()); } };
+  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain() || cssDraws(m)); } };
 css('cage', `.fxv-bars{border-top:4px solid #4a3220; border-bottom:4px solid #4a3220; box-sizing:border-box; image-rendering:pixelated;
   background:repeating-linear-gradient(90deg, transparent 0 9%, #3a2614 9% 13%, #7a5432 13% 15%, transparent 15% 20%);}`);
 M.cageClose = function(card, o){

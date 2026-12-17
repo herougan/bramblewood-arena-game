@@ -529,8 +529,9 @@ M.rain = function(bf, on, paused){
   if(!e){ e = document.createElement('div'); e.className = 'field-fx field-rain'; e.setAttribute('aria-hidden', 'true'); e.appendChild(document.createElement('i')); bf.appendChild(e); }
   e.classList.toggle('is-paused', !!paused); return e;
 };
+const cssDraws = m=>{ const f = fieldOf(m); return f === 'frozen' || f === 'heatwave'; };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
-  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain()); } }; // 2026-12-17 (RAINFX1 review): the storm's columns stay off while the shader draws the rain (glow and flash stay)
+  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain() || cssDraws(m)); } }; /* 2026-12-18 (FIELDPERF2): Frigid / Scorching draw their own CSS sheets (snow, heat haze): their pixel columns would be a second layer */ // // 2026-12-17 (RAINFX1 review): the storm's columns stay off while the shader draws the rain (glow and flash stay)
 
 // =====================================================================================================================
 // 3. BOSSES
