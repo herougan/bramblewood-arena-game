@@ -1,3 +1,8 @@
+## 2026-12-17 Owner calls (08:22) - SECREV2 applied, the 11-27 pause lifted, story and reference notes
+- **Live database:** SECREV2's SQL applied 08:35 on the owner's "ApplyIt" (name length cap; growth limits on feedback, match logs, decks, refused saves and guilds; anon write grants removed; private live-match / invite topics, inert until a client package). Players see nothing. PERFTEL1 is not applied yet (the database tool's confirmation went unanswered); SECREV3 waits until after 19:00 (a day after its client).
+- **Rules:** the 11-27 pause on map-list, pack, Special and reward changes is lifted (continue skill). `docs/evaluation-protocol.md` section 2 records his note that each map is read with its own reference deck.
+- **Decisions:** SECREV2-1 a, BIGITEMS1-8 d (generic boss lines for now; the Wandering Traveller and Wandering Mage talk along Maps 0-40 and 50+).
+
 ## 2026-12-17 Repo size - 16 more old balance files as .gz
 - **Size:** 16 balance files older than 14 days that no tool or test names (pro-ease ladders and before/after rows, old curve-fix rows, a deckopt summary) are now `.gz`, read through tools/lib/gzfs.js like SHRINK2's. Headroom for today's packages under the 500 MB cap.
 
