@@ -4677,7 +4677,27 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s1l-m9a": "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.",
   "ui.s1l-m9e": "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.",
   "ui.s1l-m10a": "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.",
-  "ui.s1l-m10e": "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it."
+  "ui.s1l-m10e": "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it.",
+  "ui.s1l-m11a": "Orchard hares don't queue. Pounce hits the foe facing it the moment it lands.",
+  "ui.s1l-m11e": "Payday at the Doe Mother's: 1 Lumber a side every 3 rounds. Offspring buys half-size copies.",
+  "ui.s1l-m12a": "Shield bugs know: Shield soaks damage before Health, and once spent, there's no refund.",
+  "ui.s1l-m12e": "The Stag-Lord's elk Taunts. Yours facing it, or one column over, must hit it.",
+  "ui.s1l-m13a": "Shells are a poor buy in the Mangroves. Pierce's melee hits ignore Armor, some or all of it.",
+  "ui.s1l-m13e": "Each Ebb at the Tide Witch's, two slots a side go to Mud. Wait +1, no Swift, no Pounce.",
+  "ui.s1l-m14a": "Bad footing in the Grotto. On Slippery stone, attacks can slip and on-hit tricks can fail.",
+  "ui.s1l-m14e": "The drowned matriarch Inks when first hit: Smoke for it and its neighbours. Sly old thing.",
+  "ui.s1l-m15a": "Reef fish are hard to pin down. Evasive dodges half of all single-target attacks and skills.",
+  "ui.s1l-m15e": "Double currents at the Octopus's. Two units a side swept 1 to 3 columns. Crashes hurt both.",
+  "ui.s1l-m16a": "Warhorses graze here, and they're Mighty: every hit deals double. Price that in.",
+  "ui.s1l-m16e": "The Horse-Lord's destrier Pounces for 4 as it lands. This Tall Grass doubles any Pounce.",
+  "ui.s1l-m17a": "Elephants don't haggle. Bulldoze ploughs to the centre, full hit to every enemy in the way.",
+  "ui.s1l-m17e": "The Warlord's plain is Scorching and stormy. From round 2, lightning strikes a unit a side.",
+  "ui.s1l-m18a": "Howlers shout prices down. Intimidate: the foe facing it attacks for less, Ready or not.",
+  "ui.s1l-m18e": "High Branches on the Jaguar's Path: two slots a side where shots deal 1 more. Rent one.",
+  "ui.s1l-m19a": "The dunes sing, then swallow. From round 2, Quicksand takes units that end a round low.",
+  "ui.s1l-m19e": "Pack Dry for the Widow Queen. Half fire damage, no Scorching, and its aim beats Sandstorm.",
+  "ui.s1l-m20a": "Don't half-kill a camel. Below half Health, Rage doubles Attack, and it takes half damage.",
+  "ui.s1l-m20e": "World boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
