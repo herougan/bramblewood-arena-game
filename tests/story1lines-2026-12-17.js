@@ -68,8 +68,10 @@ async function browser(){
       await here(pg, 'mf');
       await pg.evaluate("window.__p = storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === 'mf'), {now:true}); 1"); await pg.waitForTimeout(600);
       let d = await pg.evaluate("({ids: Object.keys(DIALOGUES).filter(k=> k.startsWith('s1l:')), flags: Object.keys(loadDialogueFlags()).filter(k=> k.startsWith('s1l:')), text: [...document.querySelectorAll('.dlg-line .dlg-text')].map(x=> x.textContent)})");
-      ok(d.ids.join() === 's1l:m1a1,m1a2,m1a' && d.flags.join() === 's1l:m1a1,s1l:m1a2,s1l:m1a', `@${w} Map 1 arrival: Thimble's two lines, then the Traveller's, flags set ` + JSON.stringify(d.ids));
+      ok(d.ids.join() === 's1l:m1a1,m1a2,m1a' && d.flags.length === 0, `@${w} Map 1 arrival: Thimble's two lines, then the Traveller's; not seen while it plays (STORYSAFE1) ` + JSON.stringify([d.ids, d.flags]));
       ok(/Mind the thistles/.test(d.text.join(' | ')), `@${w} the first line is on the dock ` + JSON.stringify(d.text));
+      await pg.waitForFunction("s1lSeen('m1a1') && s1lSeen('m1a2') && s1lSeen('m1a')", null, {timeout:40000}).catch(()=>{});
+      d = await pg.evaluate("({flags: Object.keys(loadDialogueFlags()).filter(k=> k.startsWith('s1l:'))})"); ok(d.flags.join() === 's1l:m1a1,s1l:m1a2,s1l:m1a', `@${w} the flags are set when the beat ends ` + JSON.stringify(d.flags));
       await pg.evaluate("window.__p"); await pg.waitForTimeout(100);
       await pg.evaluate("storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === 'mf'), {now:true}); 1"); await pg.waitForTimeout(300);
       d = await pg.evaluate("Object.keys(DIALOGUES).filter(k=> k.startsWith('s1l:')).length"); ok(d === 1, `@${w} a second arrival plays nothing (once per line)`);
@@ -79,7 +81,7 @@ async function browser(){
       await here(pg, 'mw');
       await pg.evaluate(`storyGuideEnder(${m6}, ${m6}.nodes[0]); 1`); await pg.waitForTimeout(300);
       ok(await pg.evaluate("!Object.keys(DIALOGUES).some(k=> k === 's1l:m6e')"), `@${w} a map's first fight does not play the ender line`);
-      await pg.evaluate(`storyGuideEnder(${m6}, ${e6}); 1`); await pg.waitForTimeout(1500);
+      await pg.evaluate(`storyGuideEnder(${m6}, ${e6}); 1`); await pg.waitForFunction("s1lSeen('m6e')", null, {timeout:20000}).catch(()=>{});
       ok(await pg.evaluate("Object.keys(DIALOGUES).includes('s1l:m6e') && s1lSeen('m6e')"), `@${w} the ender's panel plays the ender line`);
       // one at a time
       await pg.evaluate("s1lRun = true; 1"); await pg.evaluate(`storyGuideArrive(CONQUEST_MAPS.find(m=> m.id === 'mb'), {now:true}); 1`); await pg.waitForTimeout(200);
@@ -93,7 +95,7 @@ async function browser(){
       ok(await pg.evaluate("!s1lSeen('m3a1') && !s1lSeen('m3a')"), `@${w} no line while a window is open`);
       await pg.evaluate("document.getElementById('__w').remove(); document.body.insertAdjacentHTML('beforeend', '<div class=\"fxg-title-stage\" id=\"__t\"></div>'); 1"); await pg.waitForTimeout(900);
       ok(await pg.evaluate("!s1lSeen('m3a1')"), `@${w} no line over a map's title card`);
-      await pg.evaluate("document.getElementById('__t').remove(); 1"); await pg.waitForFunction("s1lSeen('m3a1')", null, {timeout:6000}).catch(()=>{});
+      await pg.evaluate("document.getElementById('__t').remove(); 1"); await pg.waitForFunction("s1lSeen('m3a1')", null, {timeout:40000}).catch(()=>{});
       ok(await pg.evaluate("s1lSeen('m3a1')"), `@${w} the line comes once the window and the title card are gone`);
       await pg.evaluate("s1lRun = false; dialoguesPending.clear(); dialogueEpoch++; 1");
       // the hand-off: Off keeps the stage away (the dock plays it), Full opens the stage, Short shows the first line only
@@ -144,8 +146,9 @@ async function browser(){
       await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:180000}); await pg.waitForTimeout(3000);
       ok(await pg.evaluate("document.querySelectorAll('#splashScreen, #factionScreen, #tutorialDeckPickerScreen').length === 3 && !storyWindowUp()"), 'the three hidden screens are in the page and are no open window');
       await pg.evaluate("switchTab('play'); 1");
-      await pg.waitForFunction("s1lSeen('m0a1')", null, {timeout: 40000}).catch(()=>{});
-      ok(await pg.evaluate("s1lSeen('m0a1') && [...document.querySelectorAll('.dlg-line .dlg-text')].some(x=> /Small ones come in numbers/.test(x.textContent))"), 'a real Map 0 visit plays its arrival line on the dock');
+      await pg.waitForFunction("[...document.querySelectorAll('.dlg-line .dlg-text')].some(x=> /Small ones come in numbers/.test(x.textContent))", null, {timeout: 40000}).catch(()=>{});
+      ok(await pg.evaluate("[...document.querySelectorAll('.dlg-line .dlg-text')].some(x=> /Small ones come in numbers/.test(x.textContent))"), 'a real Map 0 visit plays its arrival line on the dock');
+      await pg.waitForFunction("s1lSeen('m0a1')", null, {timeout: 40000}).catch(()=>{}); ok(await pg.evaluate("s1lSeen('m0a1')"), 'and it is seen once that beat has ended (STORYSAFE1)');
       await ctx.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); }
