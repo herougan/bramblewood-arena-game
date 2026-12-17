@@ -1176,6 +1176,34 @@
    "updated": "2026-12-17T23:39:08",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FIELDPERF2",
+   "kind": "package",
+   "branch": "fieldperf2",
+   "worktree": "/home/claude/wt-fieldperf2",
+   "agent": "",
+   "brief": "/home/claude/briefs/fieldperf2.md",
+   "log": "/home/claude/wt-fieldperf2/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T00:04:29",
+   "updated": "2026-12-18T00:04:29",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "BUDGETSTALE1",
+   "kind": "package",
+   "branch": "budgetstale1",
+   "worktree": "/home/claude/wt-budgetstale1",
+   "agent": "",
+   "brief": "/home/claude/briefs/budgetstale1.md",
+   "log": "/home/claude/wt-budgetstale1/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T00:04:29",
+   "updated": "2026-12-18T00:29:47",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
