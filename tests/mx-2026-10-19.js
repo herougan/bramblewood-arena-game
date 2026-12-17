@@ -20,7 +20,7 @@ const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
 const {TEXT, TX} = require(path.join(ROOT, 'bramblewood-texts.js'));
 const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8'));
-const goliath = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'raids.json'), 'utf8')).find(r=> r.id === 'goliath');
+let goliath = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'raids.json'), 'utf8')).find(r=> r.id === 'goliath');
 const SHOTS = !!process.env.MX_SHOTS;
 let pass = 0, fail = 0; const ok = (c, m)=>{ if(c) pass++; else { fail++; console.log('  FAIL ' + m); } };
 
@@ -31,6 +31,10 @@ function stateAt(def, share){
   return R.raidState(def, atts, 0, {cycle: 0});
 }
 ok(R.RAID_SHIELD_DEFAULT === 50 && goliath.shield === 50, 'the Goliath\'s Shield is 50 (the default too)');
+// 2026-12-17 (BALROAD13, RAIDRETUNE1): each Goliath part now sets its own Shield (left 250, right 80, tail 190, core 700: the parts at their
+// 60% / 40% targets again at the Map 21 gate). The raid-wide rule below is checked on the Goliath without those part Shields (`bare`).
+ok(['left', 'right', 'tail', 'core'].map(id=> R.raidShieldMax(goliath, id)).join(' / ') === '250 / 80 / 190 / 700', 'RAIDRETUNE1: the parts\' own Shields 250 / 80 / 190 / 700');
+const shipped = goliath; { const bare = Object.assign({}, goliath, {parts: goliath.parts.map(p=>{ const q = Object.assign({}, p); delete q.shield; delete q.shieldNote; return q; })}); goliath = bare; }
 { const at = s=> R.raidShield(goliath, stateAt(goliath, s), 'left').shield;
   ok(at(1) === 50 && at(0.5) === 25 && at(0.1) === 5 && at(0) === 0, `50 fresh, 25 at half, 5 at 10%, 0 at the end (${[1, 0.5, 0.1, 0].map(at).join(' / ')})`);
   const st = stateAt(goliath, 0.5); ok(R.raidShield(goliath, st, 'left').share === R.weakenShare(st, 'left'), 'the same share as the boss\'s weakening'); }
@@ -50,7 +54,9 @@ ok(R.RAID_SHIELD_DEFAULT === 50 && goliath.shield === 50, 'the Goliath\'s Shield
   const st = stateAt(goliath, 1), f = R.fightFor(goliath, st, 'left', {});
   const b = A.buildRaidFullFight(goliath, 'left', f, st, {rng: A.seededRng(1), rand: A.seededRng(2), allies: [], myDeck: {}, recordEvents: false});
   ok(/pl\.hq\.shield > 0 && toHp > 0\)\{ const soak = Math\.min\(pl\.hq\.shield, toHp\)/.test(fs.readFileSync(path.join(ROOT, 'bramblewood-engine.js'), 'utf8')), 'the engine spends a bramble\'s Shield before its Health');
-  ok(b.players[2].hq.hp === 470 && b.players[2].hq.shield === 25, 'fresh: 940 Health behind 50 Shield (BF5: halved, 470 behind 25)'); } // 2026-11-25 (TESTFIX11): MP1 #5's Left 940
+  ok(b.players[2].hq.hp === 470 && b.players[2].hq.shield === 25, 'fresh: 940 Health behind 50 Shield (BF5: halved, 470 behind 25)'); // 2026-11-25 (TESTFIX11): MP1 #5's Left 940
+  const st2 = stateAt(shipped, 1), b2 = A.buildRaidFullFight(shipped, 'left', R.fightFor(shipped, st2, 'left', {}), st2, {rng: A.seededRng(1), rand: A.seededRng(2), allies: [], myDeck: {}, recordEvents: false});
+  ok(b2.players[2].hq.hp === 470 && b2.players[2].hq.shield === 125, `the shipped Left Tentacle: 470 behind its own Shield 250, halved to 125 (got ${b2.players[2].hq.shield})`); } // 2026-12-17 (BALROAD13)
 ok(/\{ const r = \(RaidM && RaidM\.raidShield\) \? RaidM\.raidShield\(raidDefScaled\(def\), st, partId\) : null; if\(r\)\{ const q = players\[2\]\.hq; q\.shield = r\.shield;/.test(src), 'the one-row raid fight (startRaidPartMatch) gets the Shield too');
 // the editor: "Shield" beside "Energy", raid and part, saved
 ok(/value="\$\{draft\.cost\.energy\|\|4\}"><\/label>\n\s*<label title="[^"]*">Shield<input id="reShield" type="number" min="0" max="999"/.test(src), 'the raid editor: a Shield field right after "Energy per fight"');
@@ -179,7 +185,7 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
       // 1. the raid screen's line. Offline, the stand-ins wear the raid down through the week (standIns.perDayPct), so the Shield the page
       // shows is 50 x what is left; first that, then the raid frozen fresh (no stand-ins) for the pictures: 50.
       const live = await pg.evaluate("(()=>{ const def = liveRaidDefs().find(d=> d.id === 'goliath'), st = currentRaidStateFor(def); return {want: raidShieldNow(def, st), left: RaidM.raidShield(raidDefScaled(def), st, 'left').shield, share: RaidM.weakenShare(st, 'left')}; })()");
-      ok(live && live.want === live.left && live.want === Math.round(25 * live.share), `${tag} 1. the page's raid as it stands: Shield ${live && live.want} = 25 (BF5: 50 halved) x ${live && live.share.toFixed(2)}`);
+      ok(live && live.want === live.left && live.want === Math.round(125 * live.share) /* 2026-12-17 (BALROAD13): the Left Tentacle's own Shield 250, halved */, `${tag} 1. the page's raid as it stands: Shield ${live && live.want} = 125 (the left part's 250 halved) x ${live && live.share.toFixed(2)}`);
       await pg.evaluate("(()=>{ const orig = currentRaidStateFor; currentRaidStateFor = (def, now, opts)=> orig(Object.assign({}, def, {standIns: {perDayPct: 0}}), now, opts); return 1; })()");
       await pg.evaluate("(()=>{ playSubTab = 'raid'; raidView = 'raid'; switchTab('play'); try{ renderPlay(); }catch(e){} return 1; })()"); await pg.waitForTimeout(1500);
       // 1. a raid fight: the VS card's line, then the boss bramble's 🔷 50 on the board
@@ -189,15 +195,15 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
       const vsSeen = await pg.evaluate("(()=>{ const l = document.querySelector('.vs-screen .mx-raid-shield'), r = l && l.getBoundingClientRect(); return r ? {top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, sc: window.__mxVsScroll} : null; })()");
       ok(vsSeen && vsSeen.top >= 0 && vsSeen.bottom <= vsSeen.h, `${tag} 1. the VS card's Shield line can be scrolled into view (${JSON.stringify(vsSeen)})`);
       await pg.waitForTimeout(250);
-      ok(vs && /Shield 25/.test(vs) /* BF5 */, `${tag} 1. the VS boss card: "${vs}"`);
+      ok(vs && /Shield 125/.test(vs) /* BF5; 2026-12-17 (BALROAD13): the left part's own 250, halved */, `${tag} 1. the VS boss card: "${vs}"`);
       await shot('raid-shield-vs');
       await pg.waitForFunction("typeof matchState !== 'undefined' && matchState && matchState.raidFull && document.querySelector('#appWrap.in-match')", null, {timeout: 20000}).catch(()=>{});
       await pg.waitForTimeout(2500);
-      const hq = await pg.evaluate("(()=>{ const m = matchState; if(!m) return null; const badges = [...document.querySelectorAll('.castle-shield')].filter(e=> /^\\D*25$/.test(e.textContent.trim()) && e.getBoundingClientRect().width > 0).map(e=> e.className + ':' + e.textContent.trim()); return {shield: m.players[2].hq.shield, max: m.players[2].hq.maxShield, hp: m.players[2].hq.hp, badges}; })()");
-      ok(hq && hq.shield === 25 && hq.max === 25 && hq.hp === 470 /* 2026-11-25 (TESTFIX11): MP1 #5's Left 940, halved */, `${tag} 1. in the fight: the boss bramble 470 Health + 25 Shield (BF5: 940 + 50 halved) (${JSON.stringify(hq && {shield: hq.shield, max: hq.max, hp: hq.hp})})`);
-      ok(hq && hq.badges.length > 0, `${tag} 1. the board shows 🔷25 on the boss bramble (${hq && hq.badges.join(' | ')})`);
+      const hq = await pg.evaluate("(()=>{ const m = matchState; if(!m) return null; const badges = [...document.querySelectorAll('.castle-shield')].filter(e=> /^\\D*125$/.test(e.textContent.trim()) && e.getBoundingClientRect().width > 0).map(e=> e.className + ':' + e.textContent.trim()); return {shield: m.players[2].hq.shield, max: m.players[2].hq.maxShield, hp: m.players[2].hq.hp, badges}; })()");
+      ok(hq && hq.shield === 125 && hq.max === 125 && hq.hp === 470 /* 2026-12-17 (BALROAD13): Shield 250 halved */ /* 2026-11-25 (TESTFIX11): MP1 #5's Left 940, halved */, `${tag} 1. in the fight: the boss bramble 470 Health + 125 Shield (BF5: 940 + the left part's 250, halved) (${JSON.stringify(hq && {shield: hq.shield, max: hq.max, hp: hq.hp})})`);
+      ok(hq && hq.badges.length > 0, `${tag} 1. the board shows 🔷125 on the boss bramble (${hq && hq.badges.join(' | ')})`);
       // the Shield badge and the Health number both readable on the boss's bramble tile (they overlapped on phones at 🔷50 / 350)
-      const lap = await pg.evaluate("(()=>{ const s = [...document.querySelectorAll('.castle-shield')].find(e=> e.getBoundingClientRect().width > 0 && /25$/.test(e.textContent.trim())); /* BF5 */ if(!s) return null; const t = s.closest('.card-tile'), hp = t && t.querySelector('.hp'); if(!hp) return {noHp: true}; const a = s.getBoundingClientRect(), b = hp.getBoundingClientRect(); return {tile: Math.round(t.getBoundingClientRect().width), overlap: !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top), hp: hp.textContent.trim()}; })()");
+      const lap = await pg.evaluate("(()=>{ const s = [...document.querySelectorAll('.castle-shield')].find(e=> e.getBoundingClientRect().width > 0 && /125$/.test(e.textContent.trim())); /* BF5; BALROAD13: 125 */ if(!s) return null; const t = s.closest('.card-tile'), hp = t && t.querySelector('.hp'); if(!hp) return {noHp: true}; const a = s.getBoundingClientRect(), b = hp.getBoundingClientRect(); return {tile: Math.round(t.getBoundingClientRect().width), overlap: !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top), hp: hp.textContent.trim()}; })()");
       ok(lap && !lap.overlap, `${tag} 1. the 🔷 badge and the Health (${lap && lap.hp}) don't overlap (${JSON.stringify(lap)})`);
       await shot('raid-shield-board');
       await ctx.close();

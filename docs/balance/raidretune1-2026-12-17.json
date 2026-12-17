@@ -1,0 +1,781 @@
+{
+"package": "BALROAD13 RAIDRETUNE1",
+"date": "2026-12-17",
+"tool": "tools/raidretune1/gh_raid_2026_12_17.js (gauntlet.yml)",
+"runs": {
+"r1": {
+"run": 49934318188,
+"cells": {
+"base|21|core": {
+"wins": 103,
+"n": 120,
+"pct": 85.8
+},
+"base|21|left": {
+"wins": 108,
+"n": 120,
+"pct": 90.0
+},
+"base|21|right": {
+"wins": 86,
+"n": 120,
+"pct": 71.7
+},
+"base|21|tail": {
+"wins": 104,
+"n": 120,
+"pct": 86.7
+},
+"boss:the-avalanche-colossus|21|boss": {
+"wins": 117,
+"n": 120,
+"pct": 97.5
+},
+"boss:the-avalanche-colossus|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-avalanche-colossus|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-cave-warlord|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-cave-warlord|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-cave-warlord|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-deep-troll-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-deep-troll-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-deep-troll-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-drowned-colossus|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-drowned-colossus|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-drowned-colossus|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-frost-yeti-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-frost-yeti-king|30|boss": {
+"wins": 117,
+"n": 120,
+"pct": 97.5
+},
+"boss:the-frost-yeti-king|40|boss": {
+"wins": 119,
+"n": 120,
+"pct": 99.2
+},
+"boss:the-glacial-ape-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-glacial-ape-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-glacial-ape-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-hollow-oath|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-hollow-oath|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-hollow-oath|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-orca-vanguard-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-orca-vanguard-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-orca-vanguard-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-phoenix-ember-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-phoenix-ember-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-phoenix-ember-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-rootworm-hive-mind|21|boss": {
+"wins": 111,
+"n": 120,
+"pct": 92.5
+},
+"boss:the-rootworm-hive-mind|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-rootworm-hive-mind|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-savanna-warlord|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-savanna-warlord|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-savanna-warlord|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-warhorse-sovereign|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-warhorse-sovereign|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-warhorse-sovereign|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:wound-reavers-domain|21|boss": {
+"wins": 116,
+"n": 120,
+"pct": 96.7
+},
+"boss:wound-reavers-domain|30|boss": {
+"wins": 107,
+"n": 120,
+"pct": 89.2
+},
+"boss:wound-reavers-domain|40|boss": {
+"wins": 110,
+"n": 120,
+"pct": 91.7
+},
+"sh-core-200|21|core": {
+"wins": 96,
+"n": 120,
+"pct": 80.0
+},
+"sh-core-400|21|core": {
+"wins": 84,
+"n": 120,
+"pct": 70.0
+},
+"sh-core-600|21|core": {
+"wins": 59,
+"n": 120,
+"pct": 49.2
+},
+"sh-core-999|21|core": {
+"wins": 20,
+"n": 120,
+"pct": 16.7
+},
+"sh-left-100|21|left": {
+"wins": 102,
+"n": 120,
+"pct": 85.0
+},
+"sh-left-200|21|left": {
+"wins": 83,
+"n": 120,
+"pct": 69.2
+},
+"sh-left-300|21|left": {
+"wins": 50,
+"n": 120,
+"pct": 41.7
+},
+"sh-left-450|21|left": {
+"wins": 20,
+"n": 120,
+"pct": 16.7
+},
+"sh-right-100|21|right": {
+"wins": 71,
+"n": 120,
+"pct": 59.2
+},
+"sh-right-150|21|right": {
+"wins": 63,
+"n": 120,
+"pct": 52.5
+},
+"sh-right-250|21|right": {
+"wins": 31,
+"n": 120,
+"pct": 25.8
+},
+"sh-right-75|21|right": {
+"wins": 77,
+"n": 120,
+"pct": 64.2
+},
+"sh-tail-100|21|tail": {
+"wins": 94,
+"n": 120,
+"pct": 78.3
+},
+"sh-tail-200|21|tail": {
+"wins": 66,
+"n": 120,
+"pct": 55.0
+},
+"sh-tail-300|21|tail": {
+"wins": 38,
+"n": 120,
+"pct": 31.7
+},
+"sh-tail-450|21|tail": {
+"wins": 20,
+"n": 120,
+"pct": 16.7
+}
+},
+"games": "0-119"
+},
+"r2": {
+"run": 49935812461,
+"cells": {
+"base|21+2|core": {
+"wins": 107,
+"n": 120,
+"pct": 89.2
+},
+"base|21+2|left": {
+"wins": 118,
+"n": 120,
+"pct": 98.3
+},
+"base|21+2|right": {
+"wins": 102,
+"n": 120,
+"pct": 85.0
+},
+"base|21+2|tail": {
+"wins": 114,
+"n": 120,
+"pct": 95.0
+},
+"base|21|core": {
+"wins": 102,
+"n": 120,
+"pct": 85.0
+},
+"base|21|left": {
+"wins": 117,
+"n": 120,
+"pct": 97.5
+},
+"base|21|right": {
+"wins": 75,
+"n": 120,
+"pct": 62.5
+},
+"base|21|tail": {
+"wins": 108,
+"n": 120,
+"pct": 90.0
+},
+"sh-core-650|21+2|core": {
+"wins": 63,
+"n": 120,
+"pct": 52.5
+},
+"sh-core-650|21|core": {
+"wins": 54,
+"n": 120,
+"pct": 45.0
+},
+"sh-core-700|21+2|core": {
+"wins": 58,
+"n": 120,
+"pct": 48.3
+},
+"sh-core-700|21|core": {
+"wins": 49,
+"n": 120,
+"pct": 40.8
+},
+"sh-core-750|21+2|core": {
+"wins": 49,
+"n": 120,
+"pct": 40.8
+},
+"sh-core-750|21|core": {
+"wins": 46,
+"n": 120,
+"pct": 38.3
+},
+"sh-left-220|21+2|left": {
+"wins": 108,
+"n": 120,
+"pct": 90.0
+},
+"sh-left-220|21|left": {
+"wins": 87,
+"n": 120,
+"pct": 72.5
+},
+"sh-left-240|21+2|left": {
+"wins": 106,
+"n": 120,
+"pct": 88.3
+},
+"sh-left-240|21|left": {
+"wins": 80,
+"n": 120,
+"pct": 66.7
+},
+"sh-left-260|21+2|left": {
+"wins": 102,
+"n": 120,
+"pct": 85.0
+},
+"sh-left-260|21|left": {
+"wins": 73,
+"n": 120,
+"pct": 60.8
+},
+"sh-right-100|21+2|right": {
+"wins": 96,
+"n": 120,
+"pct": 80.0
+},
+"sh-right-100|21|right": {
+"wins": 63,
+"n": 120,
+"pct": 52.5
+},
+"sh-right-110|21+2|right": {
+"wins": 94,
+"n": 120,
+"pct": 78.3
+},
+"sh-right-110|21|right": {
+"wins": 60,
+"n": 120,
+"pct": 50.0
+},
+"sh-right-90|21+2|right": {
+"wins": 96,
+"n": 120,
+"pct": 80.0
+},
+"sh-right-90|21|right": {
+"wins": 67,
+"n": 120,
+"pct": 55.8
+},
+"sh-tail-170|21+2|tail": {
+"wins": 94,
+"n": 120,
+"pct": 78.3
+},
+"sh-tail-170|21|tail": {
+"wins": 86,
+"n": 120,
+"pct": 71.7
+},
+"sh-tail-185|21+2|tail": {
+"wins": 90,
+"n": 120,
+"pct": 75.0
+},
+"sh-tail-185|21|tail": {
+"wins": 78,
+"n": 120,
+"pct": 65.0
+},
+"sh-tail-200|21+2|tail": {
+"wins": 87,
+"n": 120,
+"pct": 72.5
+},
+"sh-tail-200|21|tail": {
+"wins": 73,
+"n": 120,
+"pct": 60.8
+}
+},
+"games": "1000-1119"
+},
+"r3": {
+"run": 49936787015,
+"cells": {
+"base|21+2|core": {
+"wins": 128,
+"n": 150,
+"pct": 85.3
+},
+"base|21+2|left": {
+"wins": 148,
+"n": 150,
+"pct": 98.7
+},
+"base|21+2|right": {
+"wins": 131,
+"n": 150,
+"pct": 87.3
+},
+"base|21+2|tail": {
+"wins": 139,
+"n": 150,
+"pct": 92.7
+},
+"base|21|core": {
+"wins": 130,
+"n": 150,
+"pct": 86.7
+},
+"base|21|left": {
+"wins": 142,
+"n": 150,
+"pct": 94.7
+},
+"base|21|right": {
+"wins": 102,
+"n": 150,
+"pct": 68.0
+},
+"base|21|tail": {
+"wins": 136,
+"n": 150,
+"pct": 90.7
+},
+"pick|21+2|core": {
+"wins": 65,
+"n": 150,
+"pct": 43.3
+},
+"pick|21+2|left": {
+"wins": 122,
+"n": 150,
+"pct": 81.3
+},
+"pick|21+2|right": {
+"wins": 128,
+"n": 150,
+"pct": 85.3
+},
+"pick|21+2|tail": {
+"wins": 110,
+"n": 150,
+"pct": 73.3
+},
+"pick|21|core": {
+"wins": 64,
+"n": 150,
+"pct": 42.7
+},
+"pick|21|left": {
+"wins": 94,
+"n": 150,
+"pct": 62.7
+},
+"pick|21|right": {
+"wins": 92,
+"n": 150,
+"pct": 61.3
+},
+"pick|21|tail": {
+"wins": 92,
+"n": 150,
+"pct": 61.3
+}
+},
+"games": "2000-2149"
+},
+"prelift": {
+"run": 49937321228,
+"cells": {
+"base|21|core": {
+"wins": 95,
+"n": 120,
+"pct": 79.2
+},
+"base|21|left": {
+"wins": 92,
+"n": 120,
+"pct": 76.7
+},
+"base|21|right": {
+"wins": 68,
+"n": 120,
+"pct": 56.7
+},
+"base|21|tail": {
+"wins": 83,
+"n": 120,
+"pct": 69.2
+},
+"boss:the-avalanche-colossus|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-avalanche-colossus|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-avalanche-colossus|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-cave-warlord|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-cave-warlord|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-cave-warlord|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-deep-troll-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-deep-troll-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-deep-troll-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-drowned-colossus|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-drowned-colossus|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-drowned-colossus|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-frost-yeti-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-frost-yeti-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-frost-yeti-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-glacial-ape-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-glacial-ape-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-glacial-ape-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-hollow-oath|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-hollow-oath|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-hollow-oath|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-orca-vanguard-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-orca-vanguard-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-orca-vanguard-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-phoenix-ember-king|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-phoenix-ember-king|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-phoenix-ember-king|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-rootworm-hive-mind|21|boss": {
+"wins": 115,
+"n": 120,
+"pct": 95.8
+},
+"boss:the-rootworm-hive-mind|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-rootworm-hive-mind|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-savanna-warlord|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-savanna-warlord|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-savanna-warlord|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-warhorse-sovereign|21|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-warhorse-sovereign|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:the-warhorse-sovereign|40|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:wound-reavers-domain|21|boss": {
+"wins": 116,
+"n": 120,
+"pct": 96.7
+},
+"boss:wound-reavers-domain|30|boss": {
+"wins": 120,
+"n": 120,
+"pct": 100.0
+},
+"boss:wound-reavers-domain|40|boss": {
+"wins": 110,
+"n": 120,
+"pct": 91.7
+}
+},
+"games": "0-119 on 22e53b532 (before BALROAD12 lifts)"
+}
+}
+}
