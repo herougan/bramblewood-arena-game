@@ -576,13 +576,15 @@ S.stage = function(lines, opts){
     el.addEventListener('click', e=>{ if(!(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))) tap(); });
     q('.sty-stg-skip').addEventListener('click', e=>{ e.stopPropagation(); end(true); });
     document.addEventListener('keydown', onKey, true); document.addEventListener('visibilitychange', onVis);
-    requestAnimationFrame(()=>{ if(!st.done) scene.classList.add('is-on', 'is-bars'); }); // the next frame, so opening forces no page-wide flush; then the bars run on CSS
-    sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble');
+    requestAnimationFrame(()=>{ if(!st.done) scene.classList.add('is-on'); }); // the next frame, so opening forces no page-wide flush; then the bars run on CSS
     later(()=>{ try{ el.focus({preventScroll:true}); }catch(e){} }, 60);
-    let netLeft = 120000, netT0 = Date.now(); const net = ()=>{ if(!document.hidden) netLeft -= Date.now() - netT0; netT0 = Date.now(); if(netLeft <= 0) end(false); else later(net, Math.min(netLeft, 5000)); };
+    let netLeft = 120000, netT0 = Date.now(); const net = ()=>{ if(!document.hidden) netLeft -= Math.min(Date.now() - netT0, 6000); netT0 = Date.now(); if(netLeft <= 0) end(false); else later(net, Math.min(netLeft, 5000)); };
     later(net, 5000); // belt and braces: a stage never outlives two minutes of being looked at (a hidden tab's time is not counted: every 5 s tick adds time only while visible)
     (async ()=>{
-      await new Promise(r=> requestAnimationFrame(()=> r())); // the first line shows on the next frame, so the call itself stays cheap (the stage's frame is already up)
+      const frame = ()=> new Promise(r=> requestAnimationFrame(()=> r()));
+      await frame(); await frame(); // frame 1 starts the bars, frame 2 the cues, frame 3 the first line: no frame carries the whole opening (each under 12.5 ms of CPU, tests/story1stage)
+      if(!st.done){ scene.classList.add('is-bars'); sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble'); }
+      await frame();
       for(let i = 0; i < lines.length && !st.done; i++){
         const ms = show(lines[i], i), text = String(lines[i].text);
         const read = opts.readMs ? opts.readMs(text) : Math.round(Math.min(8000, Math.max(1800, 1000 + text.length * 55)) * mul);

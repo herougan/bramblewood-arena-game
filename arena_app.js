@@ -7051,7 +7051,7 @@ const SoundKit = (()=>{
   // twice for the noise cues (two takes per kind, fnoiseTake); the same buffers the cue would bake itself, so the sound is unchanged
   WARM.push(()=>{ K.pickup(); K.cardFlip(); K.cardFlip(); }, ()=>{ K.pageTurn(); K.pageTurn(); K.newCard(); K.newCard(); }, ()=>{ K.packReveal(0); K.packReveal(5); K.packReveal(8); K.packReveal(8); },
     ()=>{ K.packReveal(12); K.packReveal(12); K.rareRise(false); K.rareRise(false); K.unlockChime(); },
-    ()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); K.babble('folk', 'abc'); K.babble('folk', 'abc'); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1)
+    ()=>{ K.storyLetterbox(false); K.storyLetterbox(false); K.storyLetterbox(true); K.storyLetterbox(true); K.bossRumble(); K.bossRumble(); K.storyArrive(); K.storyArrive(); }); // 2026-12-17 (STORY1-STAGE): the stage's cues bake their buffers while idle, so the first stage opens fast (twice each, as LAG1)
   Object.keys(K).forEach(n=>{ if(typeof K[n] === 'function' && !NOT_CUES.has(n)) K[n] = cueGate(n, K[n]); });
   return new Proxy(K, {set(t, n, v){ t[n] = typeof v === 'function' && !NOT_CUES.has(n) && !v.__gated ? Object.assign(cueGate(n, v), {__gated: true}) : v; return true; }});
 })();
@@ -43636,7 +43636,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay') || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): waits for the map title card and veil (pl1XpOnMapSoon's busy check) before the first meeting; the opening line on the // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights: its opening line on the stage
+          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, [role="dialog"]:not(.sty-stage)') || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
         };
         // 2026-10-16: out of the fight first; the "two more cards" window pops in a moment later.
         // 2026-10-18 (package T, owner: "The bramblewood outskirts map title should wait till the player puts their new cards into the
