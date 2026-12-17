@@ -25951,12 +25951,24 @@ function questNoteFall(g){
   return a;
 }
 let questsKeyHandler = null;
+// 2026-12-17 (package MAPUI1, owner: "Notices that can be cleared aren't obvious enough. 1) rank them to the top 2) change their colour abit, and shake them abit"): a finished notice
+// or writ (is-ready) goes to the top of its list, takes the green is-clearable look, and shakes on arrival and about every 8 s while it waits (never with reduced motion).
+let noticeShakeT = 0;
+function noticesClearableFirst(root){
+  clearInterval(noticeShakeT);
+  const hot = [...root.querySelectorAll('.qn-note.is-ready, .er-writ.is-ready')];
+  hot.reverse().forEach(n=>{ n.classList.add('is-clearable'); n.parentElement.prepend(n); });
+  if(!hot.length || reducedMotion()) return;
+  const shake = ()=>{ if(!root.isConnected || root.hidden){ clearInterval(noticeShakeT); return; }
+    root.querySelectorAll('.is-clearable').forEach(n=>{ n.classList.remove('is-shaking'); void n.offsetWidth; n.classList.add('is-shaking'); }); };
+  shake(); noticeShakeT = setInterval(shake, 8000);
+}
 function openQuestsModal(focus){
   const overlay = document.getElementById('authGateOverlay'); if(!overlay) return;
   const prevScroll = overlay.querySelector('.quests-modal') ? overlay.querySelector('.quests-modal').scrollTop : 0;
   const opening = overlay.hidden || !overlay.querySelector('.quests-modal');
   if(focus === 'errands' || focus === 'notices' || focus === 'scales') noticesSubTab = focus; // 2026-10-16: the Errands sub-tab (2026-10-18: and the Scale Trail)
-  overlay.innerHTML = questsModalHTML(); overlay.hidden = false;
+  overlay.innerHTML = questsModalHTML(); overlay.hidden = false; noticesClearableFirst(overlay);
   if(opening) questBoardEntrance(overlay.querySelector('.quests-modal'));
   fxHook('questBoardOpen', overlay.querySelector('.quests-modal'), opening); // pinned papers lift in the draught (FX.E, 2026-10-15)
   overlay.querySelector('.quests-modal').scrollTop = prevScroll;
@@ -28958,6 +28970,22 @@ function rollSRankFind(mapId, rank, rng){
 // 2026-10-23 (package PG, owner item 13: "After map 0 complete, it doesnt unlock Map 1 automatically"): the win that clears a main map
 // opens the next one at once (isMapUnlocked) and, back on the map, the road takes you there (renderConquestSubTab reads this once).
 var conquestAutoAdvanceTo = null;
+// 2026-12-17 (package MAPUI1, owner: "opening a new map should be slightly more triumphant ... 'travel into' the new map like how we zoom into submaps, but translation instead of zoom"):
+// on the first arrival at a map by the win that opened it, the cleared map's ground slides out to the left and the new map slides in from the right (1.5 s; a tap skips it;
+// reduced motion: a 0.4 s cross-fade). It runs before the title card, which waits (mapTitleHold) as the story lines do.
+let mapTravel = null, mapTravelRuns = 0;
+function mapTravelPlay(t){
+  const lay = document.getElementById('conquestLayout'); if(!t || !lay || !lay.animate) return;
+  mapTravelRuns++; const calm = reducedMotion(), ms = calm ? 400 : 1500, ease = 'cubic-bezier(.45,0,.2,1)', art = MAP_ART_ALIAS[t.from];
+  const g = document.createElement('div'); g.className = `conquest-layout map-travel-ghost map-theme-${t.from}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || t.from) ? ' has-map-art' : ''}`; g.setAttribute('aria-hidden', 'true');
+  lay.after(g);
+  const anims = calm ? [g.animate([{opacity: 1}, {opacity: 0}], {duration: ms})]
+    : [g.animate([{transform: 'translateX(0)'}, {transform: 'translateX(-100%)'}], {duration: ms, easing: ease}), lay.animate([{transform: 'translateX(100%)'}, {transform: 'translateX(0)'}], {duration: ms, easing: ease})];
+  const end = ()=>{ g.remove(); };
+  g.addEventListener('pointerdown', ()=> anims.forEach(a=> a.finish())); // a tap skips
+  anims[0].finished.then(end, end);
+  mapTitleHoldUntil = Math.max(mapTitleHoldUntil, Date.now() + ms + 700);
+}
 // 2026-10-23 (package MK, owner 11:29: "I told you previously that i'm stuck in Map 0 in my new account ... check if the last unlocking
 // map is completed, if so, manually unlock the next map for the person"): Map 1 was open (isMapUnlocked) but out of reach. Until the
 // world opens (worldRevealed: Thistlewood's reward fight) a map shows no map list and no › edge, every page load starts on Map 0
@@ -29734,7 +29762,10 @@ function ambushRoadSpot(map, positions){
 }
 function ambushOnRoad(map, pos){ const sp = ambushRoadSpot(map, pos); if(sp) pos[sp.index] = {x: sp.x, y: sp.y}; return pos; }
 function mapNodePositions(map){
-  return ambushOnRoad(map, mapNodePositionsRaw(map));
+  const pos = ambushOnRoad(map, mapNodePositionsRaw(map));
+  // 2026-12-17 (package MAPUI1): the canvas sits between the bands, so keep every node a node-radius inside its edge (the layout editor shows the real spots)
+  if(map.endless || (typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)) return pos;
+  return pos.map(p=> p && isFinite(p.x) && isFinite(p.y) ? Object.assign({}, p, {x: Math.min(96, Math.max(4, p.x)), y: Math.min(95, Math.max(5, p.y))}) : p);
 }
 function mapNodePositionsRaw(map){
   // Hidden skirmishes (2026-10-15) stand where they were placed and don't reshuffle the rest of the trail.
@@ -31808,7 +31839,11 @@ function renderConquestSubTab(body){
       if(!conquestAutoAdvanceTo && here && !here.sub && !worldRevealed() && mains.indexOf(here) < mains.indexOf(far)) conquestAutoAdvanceTo = far.id; } }
   // 2026-10-23 (package PG): the fight that just cleared a map opened the next one; back on the map, you are taken there (once)
   if(conquestAutoAdvanceTo && !matchState && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)){ const nx = CONQUEST_MAPS.find(m=> m.id === conquestAutoAdvanceTo); conquestAutoAdvanceTo = null;
-    if(nx && isMapUnlocked(nx, loadConquestProgress())){ conquestSelectedMap = nx.id; conquestSelectedNodeKey = null; conquestWorldView = false; } }
+    if(nx && isMapUnlocked(nx, loadConquestProgress())){
+      // 2026-12-17 (package MAPUI1): the first time a map is opened by the win that cleared the one before it, the view travels there (mapTravelPlay)
+      try{ const was = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap), seen = JSON.parse(localStorage.getItem('bramblewood_maps_opened') || '[]');
+        if(was && !was.sub && was.id !== nx.id && !seen.includes(nx.id)) mapTravel = {from: was.id, to: nx.id}; }catch(e){}
+      conquestSelectedMap = nx.id; conquestSelectedNodeKey = null; conquestWorldView = false; } }
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900); // 2026-11-03 (FIX8, QA2 M1)
   setTimeout(raidgateOpen, 1000); // 2026-11-19 (RAIDGATE)
@@ -32157,6 +32192,7 @@ function renderConquestSubTab(body){
   // swap screen"): while the map's title banner is due or playing, a waiting swap holds (maybeOfferDeckSwap reads mapTitleHold).
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
     if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
+  try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){} // 2026-12-17 (MAPUI1)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){} // 2026-12-17 (STORY1-LINES): a map's own people and its guide speak once, in the dock, after the title card
@@ -71180,7 +71216,7 @@ let conquestVeiledMap = null, mapVeilShownThisSession = false;
 // Banners step aside (2026-10-10, user: "The banner on the top left should also disappear when hovering on top of it, so
 // I can click on things behind it. Same for all the banner UI"): the map's title banner and the admin layout bar let the
 // pointer through; while the pointer is over one (and not over one of its buttons) it fades almost away.
-const GHOST_BANNERS = '.conquest-main > .conquest-headline, .conquest-main > .map-layout-bar';
+const GHOST_BANNERS = '.conquest-main > .conquest-headline'; // 2026-12-17 (MAPUI1): the admin bar is no longer ghosted (it sat under the top bar at a tenth of its strength)
 (function(){
   let raf = 0, last = null;
   const run = ()=>{ raf = 0; if(!last) return; const {x, y} = last;

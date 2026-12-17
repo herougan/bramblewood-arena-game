@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '0adec5e6424f', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
+const BUILD_ID = '4e68f03769b5', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17020,12 +17020,22 @@ function questNoteFall(g){
   return a;
 }
 let questsKeyHandler = null;
+let noticeShakeT = 0;
+function noticesClearableFirst(root){
+  clearInterval(noticeShakeT);
+  const hot = [...root.querySelectorAll('.qn-note.is-ready, .er-writ.is-ready')];
+  hot.reverse().forEach(n=>{ n.classList.add('is-clearable'); n.parentElement.prepend(n); });
+  if(!hot.length || reducedMotion()) return;
+  const shake = ()=>{ if(!root.isConnected || root.hidden){ clearInterval(noticeShakeT); return; }
+    root.querySelectorAll('.is-clearable').forEach(n=>{ n.classList.remove('is-shaking'); void n.offsetWidth; n.classList.add('is-shaking'); }); };
+  shake(); noticeShakeT = setInterval(shake, 8000);
+}
 function openQuestsModal(focus){
   const overlay = document.getElementById('authGateOverlay'); if(!overlay) return;
   const prevScroll = overlay.querySelector('.quests-modal') ? overlay.querySelector('.quests-modal').scrollTop : 0;
   const opening = overlay.hidden || !overlay.querySelector('.quests-modal');
   if(focus === 'errands' || focus === 'notices' || focus === 'scales') noticesSubTab = focus;
-  overlay.innerHTML = questsModalHTML(); overlay.hidden = false;
+  overlay.innerHTML = questsModalHTML(); overlay.hidden = false; noticesClearableFirst(overlay);
   if(opening) questBoardEntrance(overlay.querySelector('.quests-modal'));
   fxHook('questBoardOpen', overlay.querySelector('.quests-modal'), opening);
   overlay.querySelector('.quests-modal').scrollTop = prevScroll;
@@ -19333,6 +19343,19 @@ function rollSRankFind(mapId, rank, rng){
   return pool[Math.floor((rng || Math.random)()*pool.length)];
 }
 var conquestAutoAdvanceTo = null;
+let mapTravel = null, mapTravelRuns = 0;
+function mapTravelPlay(t){
+  const lay = document.getElementById('conquestLayout'); if(!t || !lay || !lay.animate) return;
+  mapTravelRuns++; const calm = reducedMotion(), ms = calm ? 400 : 1500, ease = 'cubic-bezier(.45,0,.2,1)', art = MAP_ART_ALIAS[t.from];
+  const g = document.createElement('div'); g.className = `conquest-layout map-travel-ghost map-theme-${t.from}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || t.from) ? ' has-map-art' : ''}`; g.setAttribute('aria-hidden', 'true');
+  lay.after(g);
+  const anims = calm ? [g.animate([{opacity: 1}, {opacity: 0}], {duration: ms})]
+    : [g.animate([{transform: 'translateX(0)'}, {transform: 'translateX(-100%)'}], {duration: ms, easing: ease}), lay.animate([{transform: 'translateX(100%)'}, {transform: 'translateX(0)'}], {duration: ms, easing: ease})];
+  const end = ()=>{ g.remove(); };
+  g.addEventListener('pointerdown', ()=> anims.forEach(a=> a.finish()));
+  anims[0].finished.then(end, end);
+  mapTitleHoldUntil = Math.max(mapTitleHoldUntil, Date.now() + ms + 700);
+}
 var mkRoadLandedFor = null;
 function healMapProgress(){
   try{
@@ -19868,7 +19891,9 @@ function ambushRoadSpot(map, positions){
 }
 function ambushOnRoad(map, pos){ const sp = ambushRoadSpot(map, pos); if(sp) pos[sp.index] = {x: sp.x, y: sp.y}; return pos; }
 function mapNodePositions(map){
-  return ambushOnRoad(map, mapNodePositionsRaw(map));
+  const pos = ambushOnRoad(map, mapNodePositionsRaw(map));
+  if(map.endless || (typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)) return pos;
+  return pos.map(p=> p && isFinite(p.x) && isFinite(p.y) ? Object.assign({}, p, {x: Math.min(96, Math.max(4, p.x)), y: Math.min(95, Math.max(5, p.y))}) : p);
 }
 function mapNodePositionsRaw(map){
   const sec = map.nodes.some(n=> n.secret || n.jumper || n.ambush);
@@ -21475,7 +21500,10 @@ function renderConquestSubTab(body){
     if(far && far.id !== mkRoadLandedFor){ mkRoadLandedFor = far.id; const mains = mainConquestMaps(), here = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap);
       if(!conquestAutoAdvanceTo && here && !here.sub && !worldRevealed() && mains.indexOf(here) < mains.indexOf(far)) conquestAutoAdvanceTo = far.id; } }
   if(conquestAutoAdvanceTo && !matchState && !(typeof conquestLayoutEdit !== 'undefined' && conquestLayoutEdit)){ const nx = CONQUEST_MAPS.find(m=> m.id === conquestAutoAdvanceTo); conquestAutoAdvanceTo = null;
-    if(nx && isMapUnlocked(nx, loadConquestProgress())){ conquestSelectedMap = nx.id; conquestSelectedNodeKey = null; conquestWorldView = false; } }
+    if(nx && isMapUnlocked(nx, loadConquestProgress())){
+      try{ const was = CONQUEST_MAPS.find(m=> m.id === conquestSelectedMap), seen = JSON.parse(localStorage.getItem('bramblewood_maps_opened') || '[]');
+        if(was && !was.sub && was.id !== nx.id && !seen.includes(nx.id)) mapTravel = {from: was.id, to: nx.id}; }catch(e){}
+      conquestSelectedMap = nx.id; conquestSelectedNodeKey = null; conquestWorldView = false; } }
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900);
   setTimeout(raidgateOpen, 1000);
@@ -21703,6 +21731,7 @@ function renderConquestSubTab(body){
   const tutTitleWait = map.id === 'mtut' && (!loadTutorial2Done() || (()=>{ try{ return localStorage.getItem('bramblewood_tut_title_ok_v1') !== '1'; }catch(e){ return false; } })());
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
     if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
+  try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){}
@@ -50001,7 +50030,7 @@ document.addEventListener('click', e=>{
   const nm = head.querySelector('.cqh-name'); b.setAttribute('aria-label', (nm ? nm.textContent : '') + ' · ' + tip);
 });
 let conquestVeiledMap = null, mapVeilShownThisSession = false;
-const GHOST_BANNERS = '.conquest-main > .conquest-headline, .conquest-main > .map-layout-bar';
+const GHOST_BANNERS = '.conquest-main > .conquest-headline';
 (function(){
   let raf = 0, last = null;
   const run = ()=>{ raf = 0; if(!last) return; const {x, y} = last;

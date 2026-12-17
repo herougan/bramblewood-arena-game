@@ -16749,6 +16749,34 @@ body.settings-open .dialogue-dock{display:none;}
 .board-card.slot-target{position:relative;} .board-card.slot-target .slot-faces{position:absolute; left:2px; right:2px; bottom:3px; font:800 11px/1.2 'Baloo 2',system-ui,sans-serif; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff8e0; text-shadow:0 0 3px #1a1006, 0 1px 3px #1a1006;}
 /* UXC:END */
 
+/* 2026-12-17 (package MAPUI1, owner: "The map is slightly blocked by the UI ... separate both of them in chunks"; board p20-03): the map has its own chunk. The top band (120 px phone,
+   140 px PC) and the bottom band are reserved: the canvas, so every node, trail and map label, lives between them; the ground fades into the wood colour toward the top; the floating
+   buttons and the title start below the band. Immersive (full screen) has no bars, so it keeps a small 56 px top margin for its two floating buttons. */
+body.conquest-full{--map-top:120px; --map-bot:calc(84px + env(safe-area-inset-bottom, 0px));}
+@media (min-width:900px){ body.conquest-full{--map-top:140px;} }
+body.conquest-full.conquest-immersive{--map-top:56px; --map-bot:12px;}
+body.conquest-full .conquest-main{padding-top:var(--map-top) !important; padding-bottom:var(--map-bot) !important; box-sizing:border-box;}
+body.conquest-full .conquest-main:has(> .conquest-node-panel){padding-bottom:calc(var(--map-bot) + min(46dvh, 380px)) !important;}
+body.conquest-full .conquest-map-canvas:not(.endless-map){min-height:calc(100dvh - var(--map-top) - var(--map-bot)) !important; height:calc(100dvh - var(--map-top) - var(--map-bot));}
+body.conquest-full .conquest-layout::after{content:''; position:absolute; left:0; right:0; top:0; height:var(--map-top); z-index:6; pointer-events:none; background:linear-gradient(180deg, var(--page-wood) 0%, color-mix(in srgb, var(--page-wood) 70%, transparent) 55%, transparent 100%);}
+body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:calc(var(--map-top) + 8px) !important;}
+body.conquest-full .conquest-admin-btn{top:calc(var(--map-top) + 54px) !important;}
+body.conquest-full.conquest-immersive .conquest-world-btn, body.conquest-full.conquest-immersive .conquest-fs-btn{top:8px !important;} body.conquest-full.conquest-immersive .conquest-admin-btn{top:54px !important;}
+/* the admin tools (Layout / Links / Skirmishes / Map cards ...): their own row under the band, opaque, never ghosted (they showed at a tenth of their strength under the top bar), and only when the admin opens them */
+body.conquest-full .conquest-main > .map-layout-bar{position:absolute; top:calc(var(--map-top) + 54px); left:8px; right:60px; max-width:none; z-index:9; margin:0; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); opacity:1 !important; pointer-events:auto;}
+body.conquest-full .map-layout-bar .btn.ghost{color:var(--ink); border-color:var(--surface-border); background:transparent;}
+@media (min-width:900px){ body.conquest-full .conquest-main > .map-layout-bar{top:calc(var(--map-top) + 8px); left:430px; right:120px;} }
+@media (min-width:900px){ body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--map-top) + 8px);} }
+@media (max-width:899px){ body.conquest-full .conquest-main > .conquest-headline{position:absolute; top:calc(var(--map-top) + 8px); left:8px; margin:0; max-width:calc(100% - 112px);} body.conquest-full .conquest-main > .conquest-headline.is-chip{max-width:calc(100% - 112px);} }
+
+/* 2026-12-17 (package MAPUI1): a notice that can be cleared (finished, waiting to be claimed) sorts first, is greener than the rest, and shakes a little on arrival and about every 8 s (noticesClearableFirst) */
+.qn-note.is-clearable, .er-writ.is-clearable{background-image:linear-gradient(0deg, rgba(95,174,74,.34), rgba(95,174,74,.34)); box-shadow:0 0 0 3px #5fae4a, 0 0 22px rgba(95,174,74,.7), 0 6px 12px rgba(30,60,0,.35);}
+.qn-note.is-clearable .qn-claimhint, .er-writ.is-clearable .er-claimhint{color:#1f6b17;}
+@keyframes qnClearShake{0%,100%{translate:0 0;} 15%{translate:-4px 0;} 35%{translate:4px 0;} 55%{translate:-3px 0;} 75%{translate:2px 0;}}
+.is-clearable.is-shaking{animation:qnClearShake .55s ease-in-out 1;}
+@media (prefers-reduced-motion:reduce){ .is-clearable.is-shaking{animation:none;} }
+/* 2026-12-17 (package MAPUI1): the cleared map's ground, sliding away while the new map travels in (mapTravelPlay); a tap on it skips */
+.map-travel-ghost{z-index:51; background-color:#1b2418; cursor:pointer;}
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
