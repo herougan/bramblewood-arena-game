@@ -18,7 +18,7 @@ ok(!/if\(opts\.once\) setDialogueFlag\('seen:'\+id, true\);\n    const staged/.t
 ok((app.match(/storyBeforeFight\(\); \/\/ 2026-12-18 \(STORYSAFE1\): every way into a fight/g) || []).length >= 14, 'every starter that sets matchState calls storyBeforeFight');
 ok(/PROGRESS_MERGE_KEYS\['bramblewood_dialogue_flags_v1'\]/.test(app) && /mapTitleDue = fxAtLeast\('med'\) && !reducedMotion\(\)/.test(app) && /'tw:pending'/.test(app) && /seenMs > 5000/.test(story), 'flag merge, title due only when FX.G shows it, training wheels resume, visible-time watchdog');
 ok(/ui\.s1l-/.test(app) && /res && !res\.interrupted/.test(app), 'a text that did not load shows nothing; the arrival flags follow the finished beat');
-ok(/let mapTitleDue = false;/.test(app) && /mapTitleDue = true/.test(app), 'the title card holds the lines (STORYHOLD1)');
+ok(/let mapTitleDue = false;/.test(app) && /mapTitleDue = fxAtLeast/.test(app), 'the title card holds the lines (STORYHOLD1)');
 ok(/STAGEFLAKE1/.test(read('tests/story1stage-2026-12-17.js')), 'story1stage: the first open is best-of-3');
 ok(/^## 2026-12-18 Package STORYSAFE1/m.test(read('docs/CHANGELOG.md')), 'CHANGELOG entry');
 ok(/tests\/storysafe1-2026-12-18\.js/.test(read('tests/run-all.sh')), 'in run-all.sh');
