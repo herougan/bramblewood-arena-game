@@ -1185,9 +1185,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/fieldperf2.md",
    "log": "/home/claude/wt-fieldperf2/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T00:04:29",
-   "updated": "2026-12-18T02:26:02",
+   "updated": "2026-12-18T02:29:07",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1227,9 +1227,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/storysafe1.md",
    "log": "/home/claude/wt-storysafe1/.agent.log",
-   "status": "queued",
-   "started": "",
-   "updated": "2026-12-18T01:10:50",
+   "status": "running",
+   "started": "2026-12-18T02:29:29",
+   "updated": "2026-12-18T02:29:29",
    "last_log_line": "",
    "review": ""
   },
@@ -1271,9 +1271,9 @@
    "log": "/home/claude/wt-uiux1g/.agent.log",
    "status": "running",
    "started": "2026-12-18T01:49:28",
-   "updated": "2026-12-18T01:49:28",
+   "updated": "2026-12-18T02:50:31",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "UIUX1-A",
