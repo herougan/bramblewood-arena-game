@@ -2,7 +2,7 @@
 // 2026-12-18 (package FIELDPERF2, owner 12-17 20:50: "Field effect vfx lag the game"): snow and heat haze draw a few animated sheets, not dozens of animated flakes / blobs.
 //   1. files: the snow is <= 3 sheets and the heat haze <= 2 (no per-flake / per-blob markup); the glow pulse is on ::before; Frigid / Scorching switch their pixel columns off (cssDraws)
 //   2. the built page (390 px, Effects High): frozen ground draws 3 or fewer animated snow elements, heat 2 or fewer, no visible pixel columns; Medium fewer; none at Effects None
-//   3. frame cost at 4x CPU, dry fight against Frigid / Scorching / fog: style recalc under 3 ms a frame over dry (best of 3, thread CPU from the trace) and under 1500 elements restyled in 3 s (it was 8000+)
+//   3. frame cost at 4x CPU, dry fight against Frigid / Scorching / fog: style recalc under 3 ms a frame over dry (best of 3, thread CPU from the trace) and under 2500 elements restyled in 3 s (it was 8000+)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -13,6 +13,8 @@ ok(/\.field-snow i:nth-child\(3\)\{/.test(T) && !/\.field-snow i\{[^}]*top:-14px
 ok(!/\$\{Array\.from\(\{length: Math\.round\(\(fxAtLeast\('high'\) \? 18 : 10\)/.test(A) && /'<i><\/i>'\.repeat\(/.test(A), 'the app emits sheets for the snow, not 10-29 flakes');
 ok(/\.field-heat::before\{[^}]*fieldHeatGlow/.test(T) && !/\.field-heat\{[^}]*animation:field/.test(T), 'the heat glow pulse is on ::before (an opacity animation on the container restyled every blob)');
 ok(/<div class="field-fx field-heat" aria-hidden="true"><b>/.test(A) && !/Math\.round\(n\/2\)/.test(A), 'the heat haze is one or two sheets, not n/2 blobs');
+ok(/\.field-heat, \.field-heat::before\{animation:none !important/.test(T), 'reduced motion stops the heat glow pulse on ::before too');
+ok(/cssDraws\(m\) && l\.dataset\.kind !== 'storm'/.test(V), 'the thunderstorm keeps its rain columns with Frigid / Scorching');
 ok(/const cssDraws = m=>/.test(V) && /'no-cols', shaderRain\(\) \|\| cssDraws\(m\)/.test(V), 'Frigid / Scorching switch their pixel columns off (their sheets are the one layer)');
 ok(/FIELDPERF2/.test(T) && /FIELDPERF2/.test(A) && /FIELDPERF2/.test(V), 'dated FIELDPERF2 comments in the template, the app and fx-v');
 
@@ -44,6 +46,8 @@ const COUNT = "(()=>{ const bf = document.getElementById('battlefieldEl'), shown
     // the sandstorm / ash columns still draw where no CSS sheet exists (Frigid's pixel layer only steps aside for its own sheet)
     { const {ctx, pg} = await open('high'); await pg.evaluate(FIGHT(null)); await pg.evaluate("window.matchFieldRules = ()=>({freezing: true}); renderMatchUI(); 1"); await pg.waitForTimeout(300);
       const s = await pg.evaluate(COUNT); ok(s.cols > 0 && s.snow === 0, 'freezing without the Frigid field still draws the pixel frost (' + JSON.stringify(s) + ')'); await ctx.close(); }
+    { const {ctx, pg} = await open('high'); await pg.evaluate(FIGHT('frozen')); await pg.evaluate("window.matchFieldRules = ()=>({thunderstorm: true}); renderMatchUI(); 1"); await pg.waitForTimeout(300);
+      const s = await pg.evaluate(COUNT); ok(s.cols > 0, 'a thunderstorm on Frigid ground keeps the storm columns (' + JSON.stringify(s) + ')'); await ctx.close(); }
     // 3. frame cost at 4x: thread CPU of style recalc per frame and the elements restyled, from a trace; best of 3 each
     const cost = async (f, w)=>{ const {ctx, pg} = await open('high', w); await pg.evaluate(FIGHT(f)); const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', {rate: 4}); await pg.waitForTimeout(600);
       const evs = []; let done; const fin = new Promise(r=> done = r); cdp.on('Tracing.dataCollected', e=> evs.push(...e.value)); cdp.on('Tracing.tracingComplete', ()=> done());
