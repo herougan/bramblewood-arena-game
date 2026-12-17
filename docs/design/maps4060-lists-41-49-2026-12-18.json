@@ -1,0 +1,1277 @@
+{
+ "_about": "MAPS4060 (2026-12-18) proposal, NOT applied: the Map 41-49 card lists (canonical/map-pools.json entries, whole entries by map id), the Undercroft list drops, and the premiere rows (canonical/map-skills.json, then node tools/mapfocus_from_skills_2026_12_13.js --apply). Plan: docs/design/maps4060-plan-2026-12-18.md. Own = first listed on that map; carried = first listed earlier in BOTH the current order and the MAPS4 order (so it holds either way). Checked on a scratch build (branch maps4060-try): own/carried in both orders, no faction card, nothing leaves every list, P2 and P4 clean on Maps 41-49, skalign MISSING 0 and BEFORE PREMIER 0 on 41-49.",
+ "status": "proposal",
+ "order": {
+  "m10": {
+   "name": "Eyrie Heights",
+   "now": 46,
+   "proposed": 41
+  },
+  "m6": {
+   "name": "Wolfsbane Tundra",
+   "now": 43,
+   "proposed": 42
+  },
+  "mi": {
+   "name": "The Ice Hollow",
+   "now": 44,
+   "proposed": 43
+  },
+  "m22": {
+   "name": "Rimefire Springs",
+   "now": 45,
+   "proposed": 44
+  },
+  "mbb": {
+   "name": "Bamboo Forest",
+   "now": 47,
+   "proposed": 45
+  },
+  "m23": {
+   "name": "The Goldfeather Siege",
+   "now": 41,
+   "proposed": 46
+  },
+  "m24": {
+   "name": "Goldfeather Keep",
+   "now": 42,
+   "proposed": 47
+  },
+  "mcm": {
+   "name": "The Caravan Market",
+   "now": 48,
+   "proposed": 48
+  },
+  "mo": {
+   "name": "The Old Bramble",
+   "now": 49,
+   "proposed": 49
+  }
+ },
+ "mapPools": {
+  "m10": {
+   "cards": [
+    "dung-beetle",
+    "great-horned-owl",
+    "ibex-rockcaller",
+    "yeti",
+    "peregrine-stooper",
+    "alpine-salamander",
+    "chamois-leaper",
+    "golden-eagle-diver",
+    "caldera-snow-leopard",
+    "anvil-thrush",
+    "pika-hoarder",
+    "ossuary-lammergeier",
+    "flagellant-vulture",
+    "apollo-butterfly",
+    "nightshade-moth",
+    "glasswing-moth",
+    "red-billed-chough",
+    "scree-goat",
+    "alpine-marmot",
+    "snowcock",
+    "alpine-swift",
+    "himalayan-jumping-spider"
+   ],
+   "submaps": {
+    "muc": [
+     "alpha-howler",
+     "ant-warrior",
+     "antlion-pit",
+     "banded-sea-krait",
+     "bison-bulldozer",
+     "border-collie",
+     "bramblewood-lynx",
+     "cave-olm",
+     "clownfish-scout",
+     "colossal-squid",
+     "compost-grub",
+     "cunning-vixen",
+     "dhole-matriarch",
+     "dhole-runner",
+     "dromedary",
+     "dust-devil-kestrel",
+     "dust-hyena",
+     "echidna-quillshot",
+     "echo-screecher",
+     "fawn-scout",
+     "fennec-fox",
+     "fox-kit",
+     "frost-hare-sprinter",
+     "fulmar-spitter",
+     "fungal-colossus",
+     "giant-cave-huntsman",
+     "glacier-wolf-pack",
+     "golden-eagle-diver",
+     "great-barracuda",
+     "grizzly-vanguard",
+     "hedge-weasel",
+     "hedgehog-scout",
+     "hollow-oath-keeper",
+     "hoopoe-herald",
+     "kittiwake-flock",
+     "lone-grey-wolf",
+     "lyrebird-mimic",
+     "magma-titan",
+     "mangrove-kingfisher",
+     "mangrove-manatee",
+     "mangrove-monitor",
+     "muskrat-lodgekeeper",
+     "obsidian-scorpion",
+     "old-sturgeon",
+     "owl-nightwatch",
+     "pangolin-roller",
+     "peak-condor",
+     "planarian-splitter",
+     "platypus-spur",
+     "polar-bear",
+     "porcupine-roller",
+     "puffin-diver",
+     "pyrenean-desman",
+     "quill-volley",
+     "quillguard",
+     "raccoon-bandit",
+     "ravenous-wolverine",
+     "razorbill",
+     "red-billed-chough",
+     "reef-shark",
+     "roadrunner-courier",
+     "savanna-cheetah",
+     "scree-goat",
+     "seed-cache-squirrel",
+     "shimmerwing-stag",
+     "snow-ermine",
+     "snowshoe-hare",
+     "spitting-cobra",
+     "stable-colt",
+     "star-nosed-mole",
+     "stoat-cutthroat",
+     "stone-turtle-warden",
+     "sunbittern-strider",
+     "swift-fox",
+     "swordfish-spearman",
+     "taiga-lynx",
+     "talon-archer",
+     "truffle-piglet",
+     "vampire-bat",
+     "walrus-icebreaker",
+     "warhorse-charger",
+     "weaver-bird",
+     "whip-spider",
+     "wolf-spider-mother",
+     "woodland-caribou"
+    ]
+   },
+   "special": [
+    "eagle-owl-quartermaster",
+    "swamp-alligator",
+    "sparrow-chick"
+   ]
+  },
+  "m6": {
+   "cards": [
+    "musk-ox-calf",
+    "frostmoon-howler",
+    "trickster-fox",
+    "yeti-tracker",
+    "common-eider",
+    "ringed-seal",
+    "arctic-tern",
+    "polar-bear",
+    "walrus-icebreaker",
+    "woodland-caribou",
+    "snowshoe-hare",
+    "ur-elk",
+    "wolfsbane-harrier",
+    "icefletch-fox",
+    "snow-bunting-archer",
+    "musk-ox-matriarch",
+    "frost-hare-sprinter",
+    "snow-owl-sentinel",
+    "frostbitten-wolverine",
+    "ashwing-ptarmigan",
+    "arctic-fox-raider"
+   ],
+   "submaps": {
+    "mif": [
+     "walrus-icebreaker",
+     "polar-bear",
+     "ringed-seal",
+     "beluga",
+     "arctic-tern",
+     "ice-petrel",
+     "harp-seal-pup",
+     "narwhal-lancer",
+     "harbor-seal",
+     "snow-owl-sentinel",
+     "bearded-seal",
+     "bowhead-whale"
+    ]
+   },
+   "special": [
+    "wolfsbane-alpha"
+   ]
+  },
+  "mi": {
+   "cards": [
+    "arc-bat",
+    "shoal-shark",
+    "ice-crevasse-wolf",
+    "arctic-cod",
+    "chipmunk-hoarder",
+    "glacier-yak",
+    "lemming-swarm",
+    "arctic-fox-raider",
+    "greenland-shark",
+    "beluga",
+    "snow-ermine",
+    "ringed-seal",
+    "ice-crawler",
+    "ice-worm",
+    "ice-petrel",
+    "riptide-eel",
+    "moon-jelly",
+    "badger-berserker",
+    "dormouse",
+    "glow-worm",
+    "pincushion-urchin"
+   ],
+   "submaps": {},
+   "special": []
+  },
+  "m22": {
+   "cards": [
+    "tardigrade",
+    "cinder-stoker",
+    "grave-grin-hyena",
+    "sulfur-vent-crab",
+    "woodland-brawler",
+    "cinder-gecko",
+    "ashwing-ptarmigan",
+    "scree-goat",
+    "ember-jackal",
+    "caldera-snow-leopard",
+    "ur-elk",
+    "ice-petrel",
+    "glacier-wolf-pack",
+    "mountain-hare",
+    "snowcock",
+    "frost-thistle-lynx",
+    "marmot-stonecutter",
+    "permafrost-mammoth",
+    "dust-hyena",
+    "lava-lizard",
+    "pumice-beetle"
+   ],
+   "submaps": {},
+   "special": [
+    "bramblewood-macaque",
+    "ravenous-wolverine",
+    "glacier-yak",
+    "fumarole-ibex"
+   ]
+  },
+  "mbb": {
+   "cards": [
+    "rainmaker-frog",
+    "red-panda",
+    "bamboo-rat",
+    "takin",
+    "bamboo-pit-viper",
+    "muntjac-barker",
+    "badger-sapper",
+    "boar-rampager",
+    "porcupine-roller",
+    "golden-pheasant",
+    "quill-volley",
+    "pack-mule",
+    "slow-loris",
+    "night-monkey-lookout",
+    "woodpecker-sapper",
+    "mud-dauber-wasp",
+    "bullet-ant-sentry",
+    "acorn-pelter-squirrel",
+    "himalayan-jumping-spider",
+    "marsh-gas-toad",
+    "cave-centipede",
+    "cone-cutter-squirrel"
+   ],
+   "submaps": {},
+   "special": []
+  },
+  "m23": {
+   "cards": [
+    "testudo-tortoise",
+    "village-miller",
+    "sworn-shieldbearer",
+    "meerkat-burrower",
+    "secretary-bird-stomper",
+    "badger-trench-digger",
+    "howdah-archers",
+    "beetle-battering-ram",
+    "siege-rhino",
+    "mouse-sapper",
+    "stoat-cutthroat",
+    "eagle-owl-quartermaster",
+    "border-collie",
+    "bison-bulldozer",
+    "pangolin-roller",
+    "acacia-giraffe",
+    "hoopoe-herald",
+    "raccoon-bandit",
+    "cape-buffalo-bulwark",
+    "meerkat-sentry",
+    "proboscis-monkey"
+   ],
+   "submaps": {},
+   "special": [
+    "marshal-tuskwell",
+    "triumvirate",
+    "pack-mule",
+    "lodge-engineer"
+   ]
+  },
+  "m24": {
+   "cards": [
+    "gilded-swan-knight",
+    "iron-warden",
+    "battlement-heron",
+    "duckling-squadron",
+    "tax-collector-teal",
+    "caddisfly-casemaker",
+    "balloon-archer",
+    "elderhorn-monarch",
+    "mallard-halberdier",
+    "lodge-engineer",
+    "land-tiller",
+    "badger-trench-digger",
+    "ore-smelter-mole",
+    "stoat-cutthroat",
+    "siege-rhino",
+    "beetle-battering-ram",
+    "howdah-archers",
+    "testudo-tortoise",
+    "border-collie",
+    "raccoon-bandit",
+    "acacia-giraffe",
+    "star-nosed-mole",
+    "cape-buffalo-bulwark"
+   ],
+   "submaps": {},
+   "special": [
+    "magnate-duck"
+   ]
+  },
+  "mcm": {
+   "cards": [
+    "elephant",
+    "drongo-mocker",
+    "alley-cat",
+    "rinkhals-spitter",
+    "crown-pretender",
+    "buzzed-chipmunk",
+    "tithe-collector",
+    "magpie-collector",
+    "prospector-mole",
+    "gravel-mole",
+    "raccoon-warlord",
+    "raccoon-bandit",
+    "dromedary",
+    "dune-packrat",
+    "howdah-archers",
+    "cunning-vixen",
+    "caustic-scorpion",
+    "pack-mule",
+    "village-miller",
+    "land-tiller",
+    "hoopoe-herald",
+    "border-collie"
+   ],
+   "submaps": {},
+   "special": []
+  },
+  "mo": {
+   "cards": [
+    "beetle-grunt",
+    "carrion-fly-swarm",
+    "firetail-trickster",
+    "strangler-vine",
+    "tusked-vanguard",
+    "praying-mantis-striker",
+    "garden-tiger-moth",
+    "glow-worm",
+    "ent",
+    "hedgehog-herbalist",
+    "grass-snake",
+    "phoenix-mushrooms",
+    "wolf-spider-mother",
+    "barkplate-beetle",
+    "moonlit-assassin-bug",
+    "night-watchman",
+    "smoke-raccoon",
+    "skunk-gasser",
+    "stag-beetle",
+    "owl-sentinel",
+    "strangler-fig-sapling",
+    "trapdoor-spider"
+   ],
+   "submaps": {},
+   "special": []
+  }
+ },
+ "undercroftDrop": {
+  "from": "maps.m10.submaps.muc",
+  "remove": [
+   "cinder-stoker",
+   "dung-beetle",
+   "frostmoon-howler",
+   "grave-grin-hyena",
+   "peregrine-stooper",
+   "yeti"
+  ],
+  "why": "the Undercroft opens with Eyrie Heights (Map 41 in the MAPS4 order): these are Maps 41-49 own cards, so they must be first listed on their own map"
+ },
+ "mapSkills": {
+  "m10": {
+   "number": 46,
+   "name": "Eyrie Heights",
+   "ownerPicks": [],
+   "added": [
+    "Decay",
+    "Backstab"
+   ],
+   "featured": [
+    "Decay",
+    "Backstab"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "m6": {
+   "number": 43,
+   "name": "Wolfsbane Tundra",
+   "ownerPicks": [],
+   "added": [
+    "Pack Howl",
+    "Bola"
+   ],
+   "featured": [
+    "Pack Howl",
+    "Bola"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "mi": {
+   "number": 44,
+   "name": "The Ice Hollow",
+   "ownerPicks": [],
+   "added": [
+    "Electricity"
+   ],
+   "featured": [
+    "Electricity"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "m22": {
+   "number": 45,
+   "name": "Rimefire Springs",
+   "ownerPicks": [],
+   "added": [
+    "Heat"
+   ],
+   "featured": [
+    "Heat"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "mbb": {
+   "number": 47,
+   "name": "Bamboo Forest",
+   "ownerPicks": [],
+   "added": [
+    "Rainmaker"
+   ],
+   "featured": [
+    "Rainmaker"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "m23": {
+   "number": 41,
+   "name": "The Goldfeather Siege",
+   "ownerPicks": [],
+   "added": [
+    "Pitchfork"
+   ],
+   "featured": [
+    "Pitchfork"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "m24": {
+   "number": 42,
+   "name": "Goldfeather Keep",
+   "ownerPicks": [],
+   "added": [
+    "Hoard",
+    "Stem",
+    "Armourer"
+   ],
+   "featured": [
+    "Hoard",
+    "Stem",
+    "Armourer"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "mcm": {
+   "number": 48,
+   "name": "The Caravan Market",
+   "ownerPicks": [],
+   "added": [
+    "Usurper",
+    "Coffee"
+   ],
+   "featured": [
+    "Usurper",
+    "Coffee"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "mo": {
+   "number": 49,
+   "name": "The Old Bramble",
+   "ownerPicks": [],
+   "added": [
+    "Assault"
+   ],
+   "featured": [
+    "Assault"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  }
+ },
+ "perMap": {
+  "m10": {
+   "name": "Eyrie Heights",
+   "now": 46,
+   "proposed": 41,
+   "own": [
+    "dung-beetle",
+    "great-horned-owl",
+    "ibex-rockcaller",
+    "yeti",
+    "peregrine-stooper",
+    "alpine-salamander"
+   ],
+   "carried": [
+    "chamois-leaper",
+    "golden-eagle-diver",
+    "caldera-snow-leopard",
+    "anvil-thrush",
+    "pika-hoarder",
+    "ossuary-lammergeier",
+    "flagellant-vulture",
+    "apollo-butterfly",
+    "nightshade-moth",
+    "glasswing-moth",
+    "red-billed-chough",
+    "scree-goat",
+    "alpine-marmot",
+    "snowcock",
+    "alpine-swift",
+    "himalayan-jumping-spider"
+   ],
+   "special": [
+    "eagle-owl-quartermaster",
+    "swamp-alligator",
+    "sparrow-chick"
+   ],
+   "premieres": [
+    {
+     "skill": "decay",
+     "carrier": "dung-beetle",
+     "shownIn": "first fight"
+    },
+    {
+     "skill": "backstab",
+     "carrier": "great-horned-owl",
+     "shownIn": "the ender (its reward)"
+    }
+   ],
+   "listBefore": 19,
+   "listAfter": 22,
+   "removed": [
+    "gannet-nestweaver",
+    "beaver-lumberjack",
+    "eagle-sharpshooter",
+    "kittiwake-flock",
+    "chipmunk-hoarder"
+   ],
+   "added": [
+    "dung-beetle",
+    "great-horned-owl",
+    "red-billed-chough",
+    "scree-goat",
+    "alpine-marmot",
+    "snowcock",
+    "alpine-swift",
+    "himalayan-jumping-spider"
+   ],
+   "why": {
+    "dung-beetle": "in: out of play (Tar Pits pack card on no list); Decay, the rot under the ash (BAND1 alchemy strand), first fight's premiere",
+    "red-billed-chough": "SPECIAL -> MAP: an alpine crow, a plain list card",
+    "great-horned-owl": "SPECIAL -> MAP: Backstab needs a list carrier (skalign); still 11-10's reward",
+    "chipmunk-hoarder": "own -> the Ice Hollow (a hibernating chipmunk; the Hollow had 4 own)",
+    "golden-eagle-diver": "kept as a list card; 11-5 West Ledge is led by the Peregrine Stooper instead (P2: two eagle-led fights)",
+    "scree-goat": "in: mountain goat (Map 0)",
+    "alpine-marmot": "in: alpine (Map 38)",
+    "snowcock": "in: alpine (Map 38)",
+    "alpine-swift": "in: alpine (Map 38)",
+    "himalayan-jumping-spider": "in: the highest-living animal (Map 28)",
+    "gannet-nestweaver": "out: a sea-cliff bird (stays on Map 5)",
+    "kittiwake-flock": "out: a sea-cliff bird (stays on Map 5)",
+    "beaver-lumberjack": "out: a river animal (stays on Map 14)",
+    "eagle-sharpshooter": "out: third eagle on the map (P2 flagged eagles x2 in fights; stays on Map 0)"
+   }
+  },
+  "m6": {
+   "name": "Wolfsbane Tundra",
+   "now": 43,
+   "proposed": 42,
+   "own": [
+    "musk-ox-calf",
+    "frostmoon-howler",
+    "trickster-fox",
+    "yeti-tracker",
+    "common-eider"
+   ],
+   "carried": [
+    "ringed-seal",
+    "arctic-tern",
+    "polar-bear",
+    "walrus-icebreaker",
+    "woodland-caribou",
+    "snowshoe-hare",
+    "ur-elk",
+    "wolfsbane-harrier",
+    "icefletch-fox",
+    "snow-bunting-archer",
+    "musk-ox-matriarch",
+    "frost-hare-sprinter",
+    "snow-owl-sentinel",
+    "frostbitten-wolverine",
+    "ashwing-ptarmigan",
+    "arctic-fox-raider"
+   ],
+   "special": [
+    "wolfsbane-alpha"
+   ],
+   "submaps": {
+    "mif": [
+     "walrus-icebreaker",
+     "polar-bear",
+     "ringed-seal",
+     "beluga",
+     "arctic-tern",
+     "ice-petrel",
+     "harp-seal-pup",
+     "narwhal-lancer",
+     "harbor-seal",
+     "snow-owl-sentinel",
+     "bearded-seal",
+     "bowhead-whale"
+    ]
+   },
+   "premieres": [
+    {
+     "skill": "packHowl",
+     "carrier": "frostmoon-howler",
+     "shownIn": "first fight"
+    },
+    {
+     "skill": "bola",
+     "carrier": "yeti-tracker",
+     "shownIn": "a later fight"
+    }
+   ],
+   "listBefore": 18,
+   "listAfter": 21,
+   "removed": [
+    "cone-cutter-squirrel",
+    "border-collie",
+    "warhorse-charger",
+    "elderhorn-monarch",
+    "cataphract-destrier",
+    "briarback-hedgehog",
+    "pinecone-sapper",
+    "timber-wolf-pack"
+   ],
+   "added": [
+    "musk-ox-calf",
+    "frostmoon-howler",
+    "trickster-fox",
+    "yeti-tracker",
+    "common-eider",
+    "musk-ox-matriarch",
+    "frost-hare-sprinter",
+    "snow-owl-sentinel",
+    "frostbitten-wolverine",
+    "ashwing-ptarmigan",
+    "arctic-fox-raider"
+   ],
+   "why": {
+    "musk-ox-calf": "in: out of play, made for this map (Pack 4, m6); rides Frostbite (already on 3 cards of Maps 22-37, so not a premiere here)",
+    "frostmoon-howler": "in: a Pack 4 extra for m6, listed nowhere but the Undercroft; Pack Howl",
+    "trickster-fox": "in: out of play (Taiga fox)",
+    "yeti-tracker": "in: awaiting a source (lore bible, Tundra); Bola. Budget check at its map on apply",
+    "common-eider": "mif -> main: made for m6 (Pack 4); the side map keeps 2 NEW (1-3 rule)",
+    "musk-ox-matriarch": "in: musk ox family beside the calf (Map 38)",
+    "wolfsbane-harrier": "SPECIAL -> MAP only: it sat on both tiers",
+    "frost-hare-sprinter": "in: Frostbite rider (Map 37)",
+    "frostbitten-wolverine": "in: Frostbite rider (Map 24)",
+    "snow-owl-sentinel": "in: tundra owl (Map 38)",
+    "ashwing-ptarmigan": "in: tundra grouse (Map 29)",
+    "arctic-fox-raider": "in: arctic fox (Map 37)",
+    "cone-cutter-squirrel": "out: taiga (stays on Map 21)",
+    "border-collie": "out: farm dog",
+    "warhorse-charger": "out: war horse",
+    "elderhorn-monarch": "out: deer of Map 16",
+    "cataphract-destrier": "out: war horse",
+    "briarback-hedgehog": "out: hedgerow",
+    "pinecone-sapper": "out: pangolin",
+    "timber-wolf-pack": "out: a fourth wolf (P2: wolves x4 in fights)",
+    "arctic-cod": "mif -> Ice Hollow main (its own card there)",
+    "lone-grey-wolf": "off the lists and the decks, still 17-8's first-clear reward (its source): P2, two special wolves on one map"
+   }
+  },
+  "mi": {
+   "name": "The Ice Hollow",
+   "now": 44,
+   "proposed": 43,
+   "own": [
+    "arc-bat",
+    "shoal-shark",
+    "ice-crevasse-wolf",
+    "arctic-cod",
+    "chipmunk-hoarder"
+   ],
+   "carried": [
+    "glacier-yak",
+    "lemming-swarm",
+    "arctic-fox-raider",
+    "greenland-shark",
+    "beluga",
+    "snow-ermine",
+    "ringed-seal",
+    "ice-crawler",
+    "ice-worm",
+    "ice-petrel",
+    "riptide-eel",
+    "moon-jelly",
+    "badger-berserker",
+    "dormouse",
+    "glow-worm",
+    "pincushion-urchin"
+   ],
+   "special": [],
+   "premieres": [
+    {
+     "skill": "electricity",
+     "carrier": "arc-bat",
+     "shownIn": "first fight"
+    }
+   ],
+   "listBefore": 21,
+   "listAfter": 21,
+   "removed": [
+    "limpet-clinger",
+    "cormorant",
+    "rock-pool-starfish",
+    "giant-clam"
+   ],
+   "added": [
+    "ice-crevasse-wolf",
+    "arctic-cod",
+    "chipmunk-hoarder",
+    "glow-worm"
+   ],
+   "why": {
+    "ice-crevasse-wolf": "in: made for this map (Pack 4, mi), on no list",
+    "arctic-cod": "in from the Ice Floes: cod under the ice",
+    "dormouse": "kept: hibernates in the hollow",
+    "glow-worm": "in: light in the dark hollow (the field punishes dark-blind units; Illuminate answers it)",
+    "limpet-clinger": "out: rock pool (stays on Map 3)",
+    "cormorant": "out: coast (stays on Map 5)",
+    "rock-pool-starfish": "out: rock pool (stays on Map 23)",
+    "giant-clam": "out: reef (stays on Map 15)",
+    "chipmunk-hoarder": "in from Eyrie: hibernates in the hollow"
+   }
+  },
+  "m22": {
+   "name": "Rimefire Springs",
+   "now": 45,
+   "proposed": 44,
+   "own": [
+    "tardigrade",
+    "cinder-stoker",
+    "grave-grin-hyena",
+    "sulfur-vent-crab",
+    "woodland-brawler"
+   ],
+   "carried": [
+    "cinder-gecko",
+    "ashwing-ptarmigan",
+    "scree-goat",
+    "ember-jackal",
+    "caldera-snow-leopard",
+    "ur-elk",
+    "ice-petrel",
+    "glacier-wolf-pack",
+    "mountain-hare",
+    "snowcock",
+    "frost-thistle-lynx",
+    "marmot-stonecutter",
+    "permafrost-mammoth",
+    "dust-hyena",
+    "lava-lizard",
+    "pumice-beetle"
+   ],
+   "special": [
+    "bramblewood-macaque",
+    "ravenous-wolverine",
+    "glacier-yak",
+    "fumarole-ibex"
+   ],
+   "premieres": [
+    {
+     "skill": "heat",
+     "carrier": "cinder-stoker",
+     "shownIn": "first fight"
+    }
+   ],
+   "listBefore": 22,
+   "listAfter": 21,
+   "removed": [
+    "badger-berserker",
+    "leafy-sea-dragon",
+    "opossum-faker",
+    "spitfire-sawfly-grubs",
+    "slow-worm",
+    "rot-swollen-carcass",
+    "walrus-icebreaker",
+    "bramblewood-macaque",
+    "wolfsbane-harrier",
+    "ravenous-wolverine"
+   ],
+   "added": [
+    "sulfur-vent-crab",
+    "woodland-brawler",
+    "mountain-hare",
+    "snowcock",
+    "frost-thistle-lynx",
+    "marmot-stonecutter",
+    "permafrost-mammoth",
+    "lava-lizard",
+    "pumice-beetle"
+   ],
+   "why": {
+    "sulfur-vent-crab": "in: out of play; a vent crab for the geysers",
+    "bramblewood-macaque": "MAP -> SPECIAL only: it sat on both tiers; the springs' snow monkey stays a special card (leaders and challenge cards)",
+    "ravenous-wolverine": "MAP -> SPECIAL only: it sat on both tiers",
+    "woodland-brawler": "Bamboo -> here: brown bears of the geyser valleys (Bamboo had 8 own)",
+    "marmot-stonecutter": "in: Quarrying, the mineral springs (alchemy strand base)",
+    "permafrost-mammoth": "in: the boss's own animal on the list",
+    "mountain-hare": "in: snow hare (Map 40)",
+    "snowcock": "in: (Map 38)",
+    "frost-thistle-lynx": "in: (Map 38)",
+    "lava-lizard": "in: the hot half (Map 39)",
+    "pumice-beetle": "in: the hot half (Map 39)",
+    "badger-berserker": "out (Map 0)",
+    "leafy-sea-dragon": "out: a sea animal",
+    "opossum-faker": "out (Map 1)",
+    "spitfire-sawfly-grubs": "out (Map 1)",
+    "slow-worm": "out (Map 1)",
+    "rot-swollen-carcass": "out (Map 7)",
+    "walrus-icebreaker": "out: a sea animal (on Wolfsbane)",
+    "wolfsbane-harrier": "out: on Wolfsbane"
+   }
+  },
+  "mbb": {
+   "name": "Bamboo Forest",
+   "now": 47,
+   "proposed": 45,
+   "own": [
+    "rainmaker-frog",
+    "red-panda",
+    "bamboo-rat",
+    "takin",
+    "bamboo-pit-viper",
+    "muntjac-barker"
+   ],
+   "carried": [
+    "badger-sapper",
+    "boar-rampager",
+    "porcupine-roller",
+    "golden-pheasant",
+    "quill-volley",
+    "pack-mule",
+    "slow-loris",
+    "night-monkey-lookout",
+    "woodpecker-sapper",
+    "mud-dauber-wasp",
+    "bullet-ant-sentry",
+    "acorn-pelter-squirrel",
+    "himalayan-jumping-spider",
+    "marsh-gas-toad",
+    "cave-centipede",
+    "cone-cutter-squirrel"
+   ],
+   "special": [],
+   "premieres": [
+    {
+     "skill": "rainmaker",
+     "carrier": "rainmaker-frog",
+     "shownIn": "first fight"
+    }
+   ],
+   "listBefore": 13,
+   "listAfter": 22,
+   "removed": [
+    "tusked-vanguard",
+    "woodland-brawler"
+   ],
+   "added": [
+    "pack-mule",
+    "slow-loris",
+    "night-monkey-lookout",
+    "woodpecker-sapper",
+    "mud-dauber-wasp",
+    "bullet-ant-sentry",
+    "acorn-pelter-squirrel",
+    "himalayan-jumping-spider",
+    "marsh-gas-toad",
+    "cave-centipede",
+    "cone-cutter-squirrel"
+   ],
+   "why": {
+    "tusked-vanguard": "own -> the Old Bramble (Bamboo had 8 own; THEME6-1: 5)",
+    "woodland-brawler": "own -> Rimefire Springs",
+    "pack-mule": "in: the fled army's strays, the tech strand's first sign (BAND1 \"First Green\")",
+    "marsh-gas-toad": "in: Dynamite, a stray explosive (tech strand)",
+    "slow-loris": "in: Asian forest (Map 35)",
+    "night-monkey-lookout": "in (Map 35)",
+    "woodpecker-sapper": "in (Map 27)",
+    "mud-dauber-wasp": "in (Map 28)",
+    "bullet-ant-sentry": "in (Map 35)",
+    "acorn-pelter-squirrel": "in (Map 24)",
+    "himalayan-jumping-spider": "in (Map 28)",
+    "cave-centipede": "in (Map 21)",
+    "cone-cutter-squirrel": "in: Forestry (Map 21)",
+    "_list": "list 13 -> 22 (THEME6-1: 5 own + 16 carried)"
+   }
+  },
+  "m23": {
+   "name": "The Goldfeather Siege",
+   "now": 41,
+   "proposed": 46,
+   "own": [
+    "testudo-tortoise",
+    "village-miller",
+    "sworn-shieldbearer",
+    "meerkat-burrower",
+    "secretary-bird-stomper"
+   ],
+   "carried": [
+    "badger-trench-digger",
+    "howdah-archers",
+    "beetle-battering-ram",
+    "siege-rhino",
+    "mouse-sapper",
+    "stoat-cutthroat",
+    "eagle-owl-quartermaster",
+    "border-collie",
+    "bison-bulldozer",
+    "pangolin-roller",
+    "acacia-giraffe",
+    "hoopoe-herald",
+    "raccoon-bandit",
+    "cape-buffalo-bulwark",
+    "meerkat-sentry",
+    "proboscis-monkey"
+   ],
+   "special": [
+    "marshal-tuskwell",
+    "triumvirate",
+    "pack-mule",
+    "lodge-engineer"
+   ],
+   "premieres": [
+    {
+     "skill": "pitchfork",
+     "carrier": "village-miller",
+     "shownIn": "first fight"
+    }
+   ],
+   "listBefore": 28,
+   "listAfter": 21,
+   "removed": [
+    "war-elephant",
+    "alley-cat",
+    "pronghorn-racer",
+    "tsetse-drainer",
+    "drongo-mocker",
+    "rinkhals-spitter",
+    "taiga-lynx"
+   ],
+   "added": [],
+   "why": {
+    "alley-cat": "own -> the Caravan Market (a town cat; Siege had 9 own)",
+    "drongo-mocker": "own -> the Caravan Market (the mimic trader)",
+    "rinkhals-spitter": "own -> the Caravan Market (the snake charmer's cobra)",
+    "triumvirate": "Dictator stays the boss card's skill: Triumvirate leads 23-8 beside the Marshal (no premiere row: a leader card is on no list)",
+    "war-elephant": "off the list and the decks, still 23-8's first-clear reward: the owner's \"two war elephants on the war map\" (PHIL1-2); the Marshal is the one elephant",
+    "pronghorn-racer": "out (Map 16)",
+    "tsetse-drainer": "out (Map 16)",
+    "taiga-lynx": "out: taiga (Map 21)"
+   }
+  },
+  "m24": {
+   "name": "Goldfeather Keep",
+   "now": 42,
+   "proposed": 47,
+   "own": [
+    "gilded-swan-knight",
+    "iron-warden",
+    "battlement-heron",
+    "duckling-squadron",
+    "tax-collector-teal",
+    "caddisfly-casemaker",
+    "balloon-archer"
+   ],
+   "carried": [
+    "elderhorn-monarch",
+    "mallard-halberdier",
+    "lodge-engineer",
+    "land-tiller",
+    "badger-trench-digger",
+    "ore-smelter-mole",
+    "stoat-cutthroat",
+    "siege-rhino",
+    "beetle-battering-ram",
+    "howdah-archers",
+    "testudo-tortoise",
+    "border-collie",
+    "raccoon-bandit",
+    "acacia-giraffe",
+    "star-nosed-mole",
+    "cape-buffalo-bulwark"
+   ],
+   "special": [
+    "magnate-duck"
+   ],
+   "premieres": [
+    {
+     "skill": "hoard",
+     "carrier": "tax-collector-teal",
+     "shownIn": "first fight"
+    },
+    {
+     "skill": "stem",
+     "carrier": "duckling-squadron",
+     "shownIn": "fight 2"
+    },
+    {
+     "skill": "armourer",
+     "carrier": "caddisfly-casemaker",
+     "shownIn": "fight 4"
+    }
+   ],
+   "listBefore": 22,
+   "listAfter": 23,
+   "removed": [
+    "alley-cat"
+   ],
+   "added": [
+    "caddisfly-casemaker",
+    "cape-buffalo-bulwark"
+   ],
+   "why": {
+    "caddisfly-casemaker": "SPECIAL -> MAP: Armourer needs a list carrier",
+    "balloon-archer": "stays an own card: three of the Keep's own cards are first-clear rewards (Battlement Heron, Iron Warden, Gilded Swan Knight), which may not sit in other fights, so its 8 decks need a fourth usable own card to stay under the reuse line",
+    "magnate-duck": "King stays the boss's own skill, not a premiere row (a leader card is on no list)",
+    "alley-cat": "out: now the Caravan Market's own card (a later map may not list it first)",
+    "cape-buffalo-bulwark": "in: a wall of the keep (Map 27)"
+   }
+  },
+  "mcm": {
+   "name": "The Caravan Market",
+   "now": 48,
+   "proposed": 48,
+   "own": [
+    "elephant",
+    "drongo-mocker",
+    "alley-cat",
+    "rinkhals-spitter",
+    "crown-pretender",
+    "buzzed-chipmunk"
+   ],
+   "carried": [
+    "tithe-collector",
+    "magpie-collector",
+    "prospector-mole",
+    "gravel-mole",
+    "raccoon-warlord",
+    "raccoon-bandit",
+    "dromedary",
+    "dune-packrat",
+    "howdah-archers",
+    "cunning-vixen",
+    "caustic-scorpion",
+    "pack-mule",
+    "village-miller",
+    "land-tiller",
+    "hoopoe-herald",
+    "border-collie"
+   ],
+   "special": [],
+   "premieres": [
+    {
+     "skill": "usurper",
+     "carrier": "crown-pretender",
+     "shownIn": "first fight"
+    },
+    {
+     "skill": "coffee",
+     "carrier": "buzzed-chipmunk",
+     "shownIn": "a later fight"
+    }
+   ],
+   "listBefore": 12,
+   "listAfter": 22,
+   "removed": [],
+   "added": [
+    "drongo-mocker",
+    "alley-cat",
+    "rinkhals-spitter",
+    "crown-pretender",
+    "buzzed-chipmunk",
+    "pack-mule",
+    "village-miller",
+    "land-tiller",
+    "hoopoe-herald",
+    "border-collie"
+   ],
+   "why": {
+    "crown-pretender": "in: out of play (Village); Usurper, the market's pretender king",
+    "alley-cat": "in from the Siege as an own card: a town cat (the Siege had 9 own)",
+    "drongo-mocker": "in from the Siege as an own card: the mimic trader",
+    "rinkhals-spitter": "in from the Siege as an own card: the snake charmer's cobra",
+    "buzzed-chipmunk": "in: out of play (Village); Coffee, the market's coffee stall",
+    "pack-mule": "in: a caravan mule",
+    "village-miller": "in: the town miller (Siege's own)",
+    "land-tiller": "in: a farmer at market (Map 2)",
+    "hoopoe-herald": "in: the market crier (Map 17)",
+    "border-collie": "in: a drover's dog (Map 16)",
+    "_list": "list 12 -> 22"
+   }
+  },
+  "mo": {
+   "name": "The Old Bramble",
+   "now": 49,
+   "proposed": 49,
+   "own": [
+    "beetle-grunt",
+    "carrion-fly-swarm",
+    "firetail-trickster",
+    "strangler-vine",
+    "tusked-vanguard",
+    "praying-mantis-striker"
+   ],
+   "carried": [
+    "garden-tiger-moth",
+    "glow-worm",
+    "ent",
+    "hedgehog-herbalist",
+    "grass-snake",
+    "phoenix-mushrooms",
+    "wolf-spider-mother",
+    "barkplate-beetle",
+    "moonlit-assassin-bug",
+    "night-watchman",
+    "smoke-raccoon",
+    "skunk-gasser",
+    "stag-beetle",
+    "owl-sentinel",
+    "strangler-fig-sapling",
+    "trapdoor-spider"
+   ],
+   "special": [],
+   "premieres": [
+    {
+     "skill": "assault",
+     "carrier": "praying-mantis-striker",
+     "shownIn": "first fight"
+    }
+   ],
+   "listBefore": 21,
+   "listAfter": 22,
+   "removed": [
+    "stoat-cutthroat",
+    "earthworm",
+    "bramble-sprout",
+    "cricket-drummer",
+    "farm-dog"
+   ],
+   "added": [
+    "tusked-vanguard",
+    "praying-mantis-striker",
+    "stag-beetle",
+    "owl-sentinel",
+    "strangler-fig-sapling",
+    "trapdoor-spider"
+   ],
+   "why": {
+    "praying-mantis-striker": "in: out of play (Insect/Forest); Assault",
+    "tusked-vanguard": "in from Bamboo: a boar of the old wood",
+    "stag-beetle": "in (Map 36)",
+    "owl-sentinel": "in (Map 22)",
+    "strangler-fig-sapling": "in: the bramble's kin (Map 35)",
+    "trapdoor-spider": "in (Map 34)",
+    "earthworm": "out: a Map 0 starter",
+    "farm-dog": "out: a Map 0 card",
+    "bramble-sprout": "out (Map 1)",
+    "cricket-drummer": "out (Map 1)",
+    "stoat-cutthroat": "out: on 6 other lists"
+   }
+  }
+ }
+}
