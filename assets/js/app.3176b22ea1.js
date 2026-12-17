@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '2dfe8618358f', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
+const BUILD_ID = 'ab1718cdf8a1', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -11886,7 +11886,7 @@ function rollPackCastle(){
 function castleUnlocked(ch){
   if(ch && ch.drop) return ownedDropCastles().has(ch.id);
   if(!ch || !ch.unlockMap) return true;
-  try{ const m = CONQUEST_MAPS.find(x=> x.id===ch.unlockMap); const b = m && m.nodes.find(n=> n.kind==='boss' || n.kind==='finalboss'); return !!(b && (loadConquestProgress().completed||[]).includes(conquestNodeId(m.id, b.key))); }catch(e){ return false; }
+  try{ const m = CONQUEST_MAPS.find(x=> x.id===ch.unlockMap); const b = m && (m.nodes.find(n=> n.ender) || m.nodes.find(n=> n.kind==='boss' || n.kind==='finalboss')); return !!(b && (loadConquestProgress().completed||[]).includes(conquestNodeId(m.id, b.key))); }catch(e){ return false; }
 }
 const CASTLE_LIMIT_MAX = 25;
 function castleLevelOf(id){ return Math.max(0, Math.min(CASTLE_LIMIT_MAX, (myCastleLevels && myCastleLevels[id])|0)); }

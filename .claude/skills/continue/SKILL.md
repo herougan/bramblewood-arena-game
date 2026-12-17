@@ -20,7 +20,7 @@ Each track works in layers: a strategy pass first (a short design doc + owner de
 3. **Personalisation:** foil treatments, special animations, skins (static / moving lines / animated), tribe flourishes (a Swarm of Ants makes this, a Swarm of birds makes that).
 4. **Card design passes:** cards that are dull, duplicate, or a glass cannon / wall only by stat fit.
 5. **Also:** CPU play quality, onboarding and tutorial clarity, performance, test robustness, accessibility and translations, new species (art when PixelLab downloads work), open owner decisions waiting on a build.
-Never: map-list, pack, Special or reward changes while the owner has them paused (11-27 11:22); purchases; live database writes without "apply it".
+Never: purchases; live database writes without "apply it". (The 11-27 11:22 pause on map-list, pack, Special and reward changes was lifted 2026-12-17 08:22: "27 Nov - no pause -> continue".)
 
 ## When everything is clear: bigger items, and items that waited on the owner (owner 2026-12-16 23:51)
 "if everything's clear, start working on bigger items, or items you thought needed me, but after processing, you decide, can be worked on, on you alone. I can make certain decisions or calls, or even do "apply its". But actually, you can change almost everything. It will go by me in the end anyway. For example, the cards - i will reject the art, or I will redesign a card to suit my tastes, or change out a card if I really dont like a card. (something about the name or the art for example)"

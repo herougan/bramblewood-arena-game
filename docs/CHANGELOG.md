@@ -1,3 +1,18 @@
+## 2026-12-17 Package STORY1-GUIDES - the Wandering Traveller and Wandering Mage script (docs only)
+- **Players:** none yet. 99 guide lines are written for the talking screen: the Traveller on Maps 0-20, a hand-off scene at Map 20 to 21, the Mage on Maps 21-40, five side maps and the far roads (43-56). Each arrival teaches a real skill or field by its game name.
+- **Docs:** `docs/design/story1-guides-2026-12-17.md` (tables per band with the player-text key each line was read against). No code, texts or language packs touched; STORY1-LINES wires them in. BIGITEMS1-8 d: bosses stay generic.
+- **Revised (same day):** 95 lines rewritten in the guides' own voices (the Traveller haggles, the Mage marvels, the fire spirit pipes up in 11 lines), and 43 rule claims fixed against the card lines, field rows and engine (retired Bloom, Expose's old crit text, Hasten, Rage's half damage, Slippery's real odds, names such as Cinder, Tangleweed and Slant Path; before-ender lines now forecast only what the ender's panel shows). The doc's new Fact check list names each source.
+
+## 2026-12-17 Package BRUNLOCK1 - map brambles open when their map's last fight is beaten
+- **Players:** 18 of the 20 brambles that a map unlocks never opened for anyone. The game looked for a fight marked "boss", but those maps end in an elite, a mini-boss or a world boss (only Maps 10 and 15 end in a "boss"). Now each map bramble opens when its map's ender is beaten, the same fight that already gave a spare copy at rank S. Players who have already beaten those enders find the brambles open on their next visit.
+- **Code:** `castleUnlocked` reads the map's `ender` node first, then the old boss rule (arena_app.js). Found by LEAD1.
+- **Test:** `tests/brunlock1-2026-12-17.js`: 104 checks (each map bramble locked before its ender, open after; drop and free brambles unchanged); 18 fail on the old code.
+
+## 2026-12-17 Owner calls (08:22) - SECREV2 applied, the 11-27 pause lifted, story and reference notes
+- **Live database:** SECREV2's SQL applied 08:35 on the owner's "ApplyIt" (name length cap; growth limits on feedback, match logs, decks, refused saves and guilds; anon write grants removed; private live-match / invite topics, inert until a client package). Players see nothing. PERFTEL1's perf_events table applied 08:51 on his "Try again." (the 08:36 try stopped on an unanswered confirmation); SECREV3 waits until after 19:00 (a day after its client).
+- **Rules:** the 11-27 pause on map-list, pack, Special and reward changes is lifted (continue skill). `docs/evaluation-protocol.md` section 2 records his note that each map is read with its own reference deck.
+- **Decisions:** SECREV2-1 a, BIGITEMS1-8 d (generic boss lines for now; the Wandering Traveller and Wandering Mage talk along Maps 0-40 and 50+).
+
 ## 2026-12-17 Repo size - 16 more old balance files as .gz
 - **Size:** 16 balance files older than 14 days that no tool or test names (pro-ease ladders and before/after rows, old curve-fix rows, a deckopt summary) are now `.gz`, read through tools/lib/gzfs.js like SHRINK2's. Headroom for today's packages under the 500 MB cap.
 
