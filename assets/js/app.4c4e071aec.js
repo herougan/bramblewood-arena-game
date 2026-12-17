@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '6b59c56dc300', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
+const BUILD_ID = '8342c4bbfd94', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14422,18 +14422,88 @@ async function storyStagePlay(script, id){
 }
 function bossBanterId(){ const base = dialogueScript('boss_banter'); if(!base) return null; if(factionVoice() !== 'aurelia') return 'boss_banter';
   const swap = {shieldback:'aurelia', swiftpaw:'vesper'}; DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))}); return 'boss_banter@birds'; }
-function storyBossPending(mapId, node){ return !!node && /boss/.test(node.kind || '') && loadTutorialDone() && !loadDialogueFlags()['boss:' + mapId + ':' + node.key] && storyScenesMode() !== 'off'; }
+function storyBossPending(mapId, node){ return !!node && !!storyFightScriptId(mapId, node)   && loadTutorialDone() && !loadDialogueFlags()['boss:' + mapId + ':' + node.key] && storyScenesMode() !== 'off'; }
 function storyBossStage(mapId, nodeKey, node, opts){
   if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
   if(StoryUI.staging()) return true;
   if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
-  const id = bossBanterId(), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
+  const id = storyFightScriptId(mapId, node), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
   setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
   storyStagePlay(script, id).then(()=>{ if(matchState && !matchState.over) return;
     if(!startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false}))) setDialogueFlag('boss:' + mapId + ':' + nodeKey, false); });
   return true;
 }
-function storyBossPrefetch(mapId, node){ try{ if(storyBossPending(mapId, node) && window.StoryUI && StoryUI.prefetch){ const id = bossBanterId(), s = id && dialogueScript(id); if(s) StoryUI.prefetch(storyStageLines(storyStageRun(s))); } }catch(e){} }
+function storyBossPrefetch(mapId, node){ try{ if(storyBossPending(mapId, node) && window.StoryUI && StoryUI.prefetch){ const id = storyFightScriptId(mapId, node), s = id && dialogueScript(id); if(s) StoryUI.prefetch(storyStageLines(storyStageRun(s))); } }catch(e){} }
+const S1L = [
+  ['m0a1','shieldback','arr',0], ['m0a2','swiftpaw','arr',0], ['m1a1','hedgehog','arr',1], ['m1a2','hedgehog','arr',1], ['m2a1','mouse','arr',2],
+  ['m2a2','mouse','arr',2], ['m3a1','heron','arr',3], ['m3a2','heron','arr',3], ['m4a1','frog','arr',4], ['m4a2','frog','arr',4],
+  ['m5a1','aurelia','arr',5], ['m5a2','aurelia','arr',5], ['m0e','traveller','end',0], ['m1a','traveller','arr',1], ['m2a','traveller','arr',2],
+  ['m3a','traveller','arr',3], ['m4a','traveller','arr',4], ['m5a','traveller','arr',5], ['m6a','traveller','arr',6], ['m6e','traveller','end',6],
+  ['m7a','traveller','arr',7], ['m7e','traveller','end',7], ['m8a','traveller','arr',8], ['m8e','traveller','end',8], ['m9a','traveller','arr',9],
+  ['m9e','traveller','end',9], ['m10a','traveller','arr',10], ['m10e','traveller','end',10], ['m11a','traveller','arr',11], ['m11e','traveller','end',11],
+  ['m12a','traveller','arr',12], ['m12e','traveller','end',12], ['m13a','traveller','arr',13], ['m13e','traveller','end',13], ['m14a','traveller','arr',14],
+  ['m14e','traveller','end',14], ['m15a','traveller','arr',15], ['m15e','traveller','end',15], ['m16a','traveller','arr',16], ['m16e','traveller','end',16],
+  ['m17a','traveller','arr',17], ['m17e','traveller','end',17], ['m18a','traveller','arr',18], ['m18e','traveller','end',18], ['m19a','traveller','arr',19],
+  ['m19e','traveller','end',19], ['m20a','traveller','arr',20], ['m20e','traveller','end',20], ['h1','traveller','arr',21,1], ['h2','traveller','arr',21,1],
+  ['h3','wandering-mage','arr',21,1], ['h4','wandering-mage','arr',21,1], ['m21a','wandering-mage','arr',21], ['m21e','wandering-mage','end',21], ['m22a','wandering-mage','arr',22],
+  ['m22e','wandering-mage','end',22], ['m23a','wandering-mage','arr',23], ['m23e','wandering-mage','end',23], ['m24a','wandering-mage','arr',24], ['m24e','wandering-mage','end',24],
+  ['m25a','wandering-mage','arr',25], ['m25e','wandering-mage','end',25], ['m26a','wandering-mage','arr',26], ['m26e','wandering-mage','end',26], ['m27a','wandering-mage','arr',27],
+  ['m27e','wandering-mage','end',27], ['m28a','wandering-mage','arr',28], ['m28e','wandering-mage','end',28], ['m29a','wandering-mage','arr',29], ['m29e','wandering-mage','end',29],
+  ['m30a','wandering-mage','arr',30], ['m30e','wandering-mage','end',30], ['m31a','wandering-mage','arr',31], ['m31e','wandering-mage','end',31], ['m32a','wandering-mage','arr',32],
+  ['m32e','wandering-mage','end',32], ['m33a','wandering-mage','arr',33], ['m33e','wandering-mage','end',33], ['m34a','wandering-mage','arr',34], ['m34e','wandering-mage','end',34],
+  ['m35a','wandering-mage','arr',35], ['m35e','wandering-mage','end',35], ['m36a','wandering-mage','arr',36], ['m36e','wandering-mage','end',36], ['m37a','wandering-mage','arr',37],
+  ['m37e','wandering-mage','end',37], ['m38a','wandering-mage','arr',38], ['m38e','wandering-mage','end',38], ['m39a','wandering-mage','arr',39], ['m39e','wandering-mage','end',39],
+  ['m40a','wandering-mage','arr',40], ['m40e','wandering-mage','end',40], ['sgd','traveller','arr','mn'], ['sdd','traveller','arr','mjd'], ['smd','traveller','arr','mz'],
+  ['ssg','traveller','arr','ms'], ['svl','wandering-mage','arr','mx'], ['f43a','wandering-mage','arr',[43]], ['f43e','wandering-mage','end',[43, 45]], ['f44a','wandering-mage','arr',44],
+  ['f45a','wandering-mage','arr',45], ['f46a','wandering-mage','arr',46], ['f47a','wandering-mage','arr',47], ['f48a','wandering-mage','arr',48], ['f49a','wandering-mage','arr',49],
+  ['f51a','wandering-mage','arr',51], ['f52a','wandering-mage','arr',52], ['f54a','wandering-mage','arr',54], ['f55a','wandering-mage','arr',55], ['f56a','wandering-mage','arr',56],
+  ['fclr','wandering-mage','clr','far'],
+];
+const S1L_FAR = [43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56];
+let s1lRun = false;
+function s1lTx(k){ return TX('ui.s1l-' + k); }
+function s1lSeen(k){ return !!loadDialogueFlags()['s1l:' + k]; }
+function s1lWho(w){ return factionVoice() === 'aurelia' ? ({shieldback:'aurelia', swiftpaw:'vesper'}[w] || w) : w; }
+function s1lAt(row, map){ const n = map.sub ? null : mapNumberOf(map.id), w = row[3]; return w === 'far' ? S1L_FAR.includes(n) : (Array.isArray(w) ? w : [w]).some(x=> typeof x === 'number' ? x === n : x === map.id); }
+function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (loadConquestProgress().completed || []).includes(conquestNodeId(map.id, e.key))); }
+function s1lBusy(){ try{ return !!(document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, [role="dialog"]:not(.sty-stage)') || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
+async function s1lWhenFree(map){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || conquestSelectedMap !== map.id) return false; if(!s1lBusy()) return true; await sleep(400); } return false; }
+async function s1lPlay(map, rows, o){
+  if(s1lRun) return; s1lRun = true;
+  try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
+      if(!(o && o.now) && !(await s1lWhenFree(map))) return;
+      grp.forEach(r=> setDialogueFlag('s1l:' + r[0], true));
+      const id = 's1l:' + grp.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: grp.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
+      await playDialogue(id, {force:true, stage: !!grp[0][4]}); } }
+  finally{ s1lRun = false; }
+}
+function storyGuideArrive(map, o){
+  try{ if(!map || !loadTutorialDone() || s1lRun) return; const n = map.sub ? null : mapNumberOf(map.id);
+    if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
+    const rows = S1L.filter(r=> !s1lSeen(r[0]) && s1lAt(r, map) && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
+    return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
+}
+function storyGuideEnder(map, node){
+  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone() || s1lEnderDone(map)) return;
+    const rows = S1L.filter(r=> r[2] === 'end' && !s1lSeen(r[0]) && s1lAt(r, map)); if(rows.length) s1lPlay(map, rows); }catch(err){}
+}
+function s1lBaronScript(){ DIALOGUES.s1l_baron = {scene:'boss', lines:[{who:'thistle-baron', text:s1lTx('bp1'), mood:'shout'}, {who:'thistle-baron', text:s1lTx('bp2')}]}; return 's1l_baron'; }
+function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') ? bossBanterId() : null; }
+function storyBaronDue(round, every){ return round >= 2 && (round + 1) % every === 0; }
+function storyBaronBark(m){
+  if(!m || m.over || m.resolving || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5' || voiceLinesMode() === 'off') return;
+  const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}; if(!g || r.bossGimmick !== 'thistlePrick' || !storyBaronDue(m.round || 1, g.every) || m._s1lBark === m.round) return;
+  const E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B', boss = m.players && m.players[side === 'A' ? 1 : 2];
+  const c = E && E.allBoardCards && boss && E.allBoardCards(boss).find(x=> x && !x.gap && x.defId === 'thistle-baron' && x.hp > 0), el = (c && boardCardEl(c.uid)) || hqTileEl(side); if(!el) return;
+  m._s1lBark = m.round; showSpeechBubble(el, s1lTx('bark'), 's1l-bark', {hold: 2.2});
+}
+function storyResultsHTML(m){
+  try{ if(!m || !m.over || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5' || (m.winner !== 1 && m.winner !== 2)) return '';
+    if(m._s1lRes == null){ const fk = m.winner === 1 ? 'win' : 'loss'; m._s1lRes = '';
+      if(!s1lSeen('res:' + fk)){ setDialogueFlag('s1l:res:' + fk, true);
+        m._s1lRes = (m.winner === 1 ? ['bw', 'bh'] : ['bl']).map(k=>{ const sp = speakerFor(k === 'bh' ? 'hedgehog' : 'thistle-baron'); return `<div class="s1l-chip">${speakerPortraitHTML(sp)}<div><b>${escapeHtml(sp.name)}</b><span>${escapeHtml(s1lTx(k))}</span></div></div>`; }).join(''); } }
+    return m._s1lRes ? `<div class="s1l-res" role="note">${m._s1lRes}</div>` : ''; }catch(e){ return ''; }
+}
 const UNLOCKS_KEY = 'bramblewood_unlocks_v1';
 function mapIdAt(n){ const m = mainConquestMaps()[n]; return m ? m.id : '~map' + n; }
 function nthFightKey(mapId, k){ const m = CONQUEST_MAPS.find(x=> x.id===mapId); const f = m ? m.nodes.filter(x=> x.kind!=='tutorial' && x.kind!=='raidboss') : []; return f[k-1] ? f[k-1].key : null; }
@@ -15042,7 +15112,7 @@ function leavesRevealToMap(){
   for(let i=0;i<160;i++){ const gx = i%16, gy = Math.floor(i/16); const x = Math.min(99, (gx + rnd())*6.4 - 1), y = Math.min(99, (gy + rnd())*10.4 - 2); html += `<span class="lc-leaf" style="left:${x}%; top:${y}%; font-size:${46 + (i*7)%40}px; transform:rotate(${(i*47)%360}deg)" data-side="${x<50?-1:1}">${glyphs[i%glyphs.length]}</span>`; }
   cover.innerHTML = html;
   document.body.appendChild(cover);
-  const done = ()=>{ cover.remove(); playDialogue('outskirts_reveal', {once:true}); };
+  const done = ()=>{ cover.remove(); Promise.resolve(storyGuideArrive(CONQUEST_MAPS.find(x=> x.id === 'm1'), {now:true})).catch(()=>{}).then(()=> playDialogue('outskirts_reveal', {once:true})); };
   if(!hasGsap()){ setTimeout(done, 400); return; }
   try{ if(SoundKit.shift) SoundKit.shift(); }catch(e){}
   const tl = gsap.timeline({delay:.5, onComplete: done});
@@ -21628,6 +21698,7 @@ function renderConquestSubTab(body){
     if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
+  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait && !map.sub) setTimeout(()=> vfxcTitle(mapNumberOf(map.id) | 0, 0), 300); }catch(e){}
   try{ const ak = BramblewoodShaders.MAP_KIND[map.id]; Ambience.play(ak == null ? 0 : ak, map.id, ambienceFx(map.id, {rain: worldRaining() && mapIsOutdoors(map.id)})); }catch(e){}
   fxHook('mapShown', conquestShaderHost(), map, document.getElementById('conquestCanvas'), progress);
@@ -21748,6 +21819,7 @@ function renderConquestSubTab(body){
     panelEl.querySelectorAll('[data-ed-edit]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); edOpenCardEditor(b.dataset.edEdit, null, ()=>{ if(currentTab === 'play' && !matchState) renderPlay(); }); }));
     const fb = document.getElementById('cnpFightBtn');
     if(fb) fb.addEventListener('click', ()=> selectedNode.pro ? startProFight(selectedNode.key) : startConquestMatch(map.id, selectedNode.key, {stage:true}));
+    storyGuideEnder(map, selectedNode);
     if(fb && !selectedNode.pro) storyBossPrefetch(map.id, selectedNode);
     { const so = document.getElementById('cnpSweepOpen'); if(so) so.addEventListener('click', e=>{ e.stopPropagation(); if(so.dataset.locked) return dungeonSweepLocked(so); openSweepMenu(so, map, selectedNode, energyCost, body, isDailyDungeonMap(map) ? {noIdle:true} : undefined); }); }
     const seBtn = document.getElementById('cnpEditSkirmish');
@@ -24310,9 +24382,9 @@ function startConquestMatch(mapId, nodeKey, opts){
     energyPaid = cost;
     if(node.tower) towerEnergyPaid = cost; else bumpQuestCounter('energyConquest', cost);
   }
-  if(/boss/.test(node.kind||'') && loadTutorialDone() && !loadDialogueFlags()['boss:'+mapId+':'+nodeKey]){
+  if(storyFightScriptId(mapId, node) && loadTutorialDone() && !loadDialogueFlags()['boss:'+mapId+':'+nodeKey]){
     setDialogueFlag('boss:'+mapId+':'+nodeKey, true);
-    setTimeout(()=>{ try{ const id = bossBanterId(); if(id) playDialogue(id); }catch(e){} }, 3200);
+    setTimeout(()=>{ try{ const id = storyFightScriptId(mapId, node); if(id) playDialogue(id); }catch(e){} }, 3200);
   }
   const dungeonKeyStaked = dungeonEntry && dungeonStakeKey(mapId);
   if(dungeonKeyStaked){ showToast(TX('toast.dungeon-key-used', {n: dungeonTicketsLeft()}), 'ok'); try{ refreshTopbarDungeonKey(currentTab); }catch(e){} }
@@ -29613,6 +29685,7 @@ function renderMatchUI(){
         <h2 class="wl-title">${m.raidFull ? (m.winner===1 ? 'Absolute Victory!' : 'Raid complete!')   : m.winner===0?'Draw!':isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(m.winner===1?winTitle(m):lossTitle(m))}</h2>
         ${gloryBadgesHTML(m)}${!isPc && isTowerResults(m) ? towerAscentHTML(m) : ''}${lossRankHeadlineHTML(m)}${rankLessonHTML(m)}
         ${isTutorial?tutorialWinLossSubtitleHTML(m):''}
+        ${storyResultsHTML(m)  }
         ${m.endReason ? `<p class="winloss-reason">${({surrender:`🏳️ ${escapeHtml(m.opponentName || (m.conquestNode && m.conquestNode.name) || 'The enemy')} surrendered — out of moves.`, drawOffer:'🤝 You accepted the draw offer.', forfeit:'🏳️ You forfeited.', stalled:'Nobody had anything left to play and the board stopped changing.', cap:`Turn ${DRAW_ROUND_CAP} reached — the match is a draw.`, raidTime:`⏳ Turn ${m.raidRoundCap}: the ${escapeHtml(m.opponentName||'boss')} sinks back into the deep.`})[m.endReason]||''}</p>` : ''}
         ${matchStatsHTML(m)}
         ${m.raidersTook ? raidersTookHTML(m) : ''  }
@@ -29824,6 +29897,7 @@ function renderMatchUI(){
   setTimeout(maybeShowCoachTip, 600); setTimeout(maybeShowCoachTip, 2200); setTimeout(maybeShowCoachTip, 4500);
   try{ ui14PostBattleEditBtns(m); }catch(e){}
   try{ ui14SyncFumes(m); }catch(e){}
+  try{ storyBaronBark(m); }catch(e){}
   try{ av1CineOmenSync(m); }catch(e){}
 }
 function ui14PostBattleEditBtns(m){

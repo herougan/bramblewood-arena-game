@@ -1,3 +1,14 @@
+## 2026-12-17 Package STORY1-LINES (with BRUNLOCK2 and SLIPTXT1) - the story lines, the road guides, two text fixes
+- **Players:**
+  - **Maps 0-5:** each map's own people speak once on arrival in the dock (12 lines: Shieldback and Swiftpaw, Thimble, Burdock, Old Heron Wade, Croaker, Aurelia; a Sunfeather player hears Aurelia and Vesper on Map 0), and the Traveller adds one line after them.
+  - **Thistle Baron (1-5):** two lines on the stage before the first fight, a bubble "Rent's due next round." in your turn the round before each Thistle Prick (rounds 2, 5, 8, one round before the engine's pricks in 3, 6, 9), and his lines on the first win or loss (Thimble answers a win).
+  - **The road:** the Traveller walks Maps 0-20 and the Mage (a cat in a starry hat, its fire spirit chipping in) Maps 21-40, the five side maps and the far roads (43-56): an arrival line, and on the map's last fight a forecast line when its panel opens. 99 lines from `docs/design/story1-guides-2026-12-17.md`. The Map 20 to 21 hand-off (Traveller says goodbye, Mage says hello) is four lines on the stage.
+  - Every line plays once per account, one at a time, never over a title card, the map veil or a window. Story scenes Off keeps the stage away (the lines go to the dock); Short shows the hand-off's first line. The Mage has no portrait yet: the framed fallback.
+  - **BRUNLOCK2:** beating a map's last fight shows the bramble it opens as a "New bramble: name" card among that win's rewards, once. The lock hint reads "Beat Map N's last fight to unlock" and is translated.
+  - **SLIPTXT1:** the Slippery field row and tooltip show the fight's real odds (30% on Maps 21-40's fights, 50% where the field has no number) instead of "1 in 2". The number is the engine's own: `slipOdds()` = `min(100, fxN(rules.slippery, 50)) / 100`.
+- **Files:** `arena_app.js` (STORY1LINES block, hooks at the map render, the ender panel, the Map 0 reveal, the fight's boss-banter start, the match redraw, the results card), `arena_template.html` (results chip), 121 TX keys in `bramblewood-texts.js` and the 12 packs (`tools/i18n_2026-12-17_story1lines_p1..p6.json`; Tagalog, Tamil, Japanese and Korean are drafts), `tests/story1lines-2026-12-17.js` (new), `tests/run-all.sh`.
+- **Not done:** the forecast outline on the prick's target (only the bark); results chips are a 56-72 px portrait, not 96.
+
 ## 2026-12-17 SECREV3 applied (live database, 19:06)
 - **Players:** a listed card now leaves your collection until it sells, is cancelled or expires (14 days); one copy backs one listing. Raid shards and blossoms past 200 / 2,000 sync again (the old check refused every save above them), with an hourly gain budget. In ranked, a result the other side reports while your board still runs can be disputed (no winner, no rating change).
 - **Database:** `secrev3_2026_12_16` (owner "ApplyIt" 08:22, a day after its client shipped). Read-back as recorded in supabase/proposed/secrev3-2026-12-16.md.
