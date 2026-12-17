@@ -19,7 +19,7 @@ Worst 8 (win - target; negative = too hard):
 
 Maps 21-40, curve fights, 400 games a fight, seeds K + 37g with K = 7300.
 
-- **Main 21-40:** 139 fights: 57 in band, 63 within 10, 54 beyond 20
+- **Main 21-40:** 139 fights: 57 in band, 63 within 10, 56 beyond 20
 - **Side 21-40:** 8 fights: 3 in band, 3 within 10, 3 beyond 20
 - **No curve target (21-40):** 40-A-1 Cinder Slopes (older target 85), 40-A-2 Obsidian Run (older target 72.5), 40-A-3 The Wyrm's Antechamber (older target 60), 40-A-4 The Caldera Wyrm (older target 20)
 
@@ -29,11 +29,11 @@ Worst 10 of Maps 21-40:
 |---|---|---|---|---|
 | 30-7 The Tar Monarch | 30 The Tar Pits | 99.3 | 28.2 (20.2-36.2) | +71.1 |
 | 35-7 The Cenote Warden | 35 The Cenote | 84.5 | 23.2 (15.2-31.2) | +61.3 |
+| 40-10 The Cave Warlord | 40 The Sundered Peak | 76.5 | 18.8 (10.8-26.8) | +57.7 |
 | 37-5 Whale Song | 37 The Frozen Fjord | 97.5 | 40.5 (32.5-48.5) | +57 |
 | 32-6 The Wall Walk | 32 The Watchtowers | 99 | 42.3 (34.3-50.3) | +56.7 |
 | 36-5 Dynamite Cache | 36 The Broken Siege | 97 | 42.1 (34.1-50.1) | +54.9 |
 | 39-6 The Wild Yak King | 39 Ashen Slopes | 73.8 | 19.6 (11.6-27.6) | +54.2 |
-| 40-10 The Cave Warlord | 40 The Sundered Peak | 71.5 | 18.8 (10.8-26.8) | +52.7 |
 | 30-6 Oil Slick | 30 The Tar Pits | 97.3 | 45.2 (37.2-53.2) | +52.1 |
 | 38-6 The Cathedral Eagle | 38 The Frozen Crown | 72 | 20.5 (12.5-28.5) | +51.5 |
-| 38-3 Cloud Ledge | 38 The Frozen Crown | 94 | 46.5 (38.5-54.5) | +47.5 |
+| 40-9 The Ancient Sloth Titan | 40 The Sundered Peak | 77.3 | 26.7 (18.7-34.7) | +50.6 |
