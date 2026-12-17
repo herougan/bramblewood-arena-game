@@ -56,7 +56,9 @@ function applyCards(list){
     // 2026-12-05 (ROAD55): its fit lists (pkg road55) say why: the card's obtain map moved with MAPORDER3 (MAPORDER1-3 a "lists travel, then fit")
     // 2026-12-17 (BALROAD12): its lists (pkg balroad12) lift Maps 21-40 list cards under 85% of N by BUFF1's rule (BALROAD11-4 a)
     // 2026-12-17 (BALROAD14): its lists (pkg balroad14) lift Maps 38-40 list cards a little above the band (owner 12-17 "overbalance the cards there abit")
-    const stamp = f.pkg === 'balroad14' ? ' 2026-12-17 (BALROAD14, owner 12-17: "overbalance the cards there abit"; a Maps 38-40 list card lifted at most 15% of 3A+H): '
+    // 2026-12-18 (BALROAD16): its list (pkg balroad16) lifts Maps 26, 27, 35, 36 cards first met there, scaled by that map (N x (1 + 0.004 x (map - 20)))
+    const stamp = f.pkg === 'balroad16' ? ' 2026-12-18 (BALROAD16, owner 12-17: "overbalance the cards there abit"; a card first met on this map lifted to about N x (1 + 0.004 x (map - 20)), at most 15% of 3A+H): '
+      : f.pkg === 'balroad14' ? ' 2026-12-17 (BALROAD14, owner 12-17: "overbalance the cards there abit"; a Maps 38-40 list card lifted at most 15% of 3A+H): '
       : f.pkg === 'balroad12' ? ' 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1\'s rule): '
       : f.pkg === 'road55' ? ' 2026-12-05 (ROAD55, MAPORDER1-3 a "lists travel, then fit": re-fitted to its obtain map after MAPORDER3): '
       : f.pkg === 'BUFF1b' ? ' 2026-12-03 (BUFF1b, BUFF1-1 a: the owner\'s weak cards buffed the same way, numbers into range): '

@@ -12,7 +12,7 @@ function load(costsOverride){
   const SC = require(path.join(ROOT, 'tools', 'skill_costs.js'));
   const table = costsOverride || J('canonical/skill-costs.json'), T = SC.make(table);
   const LB = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = LB.G, lmp = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));
-  const cfg = J('tools/pipeline/config.json'), OWNER = new Set(cfg.refit.ownerCards);
+  const cfg = J('tools/pipeline/config.json'), OWNER = new Set(cfg.refit.ownerCards.concat((cfg.refit.roadLifts || []).map(l=> l.card))); // 2026-12-18 (BALROAD16-4): road lifts (refit.roadLifts) are held the same way, not the owner's
   const OWNER_RE = /owner'?s? (live )?edit|owner live edit/i; // tools/lvl10/gen_2026_11_18.js isOwner
   const BB = require(path.join(ROOT, 'bramblewood-budget.js'));
   return {SC, T, table, LB, G, lmp, OWNER, OWNER_RE, BB};
