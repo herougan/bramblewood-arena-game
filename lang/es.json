@@ -5886,5 +5886,11 @@
  "rounds until day": "rondas hasta el día",
  "rounds until night": "rondas hasta la noche",
  "your units' deaths": "muertes de tus unidades",
- "bramble Health to lose": "vida de la zarza por perder"
+ "bramble Health to lose": "vida de la zarza por perder",
+ "Story scene": "Escena de historia",
+ "All lines": "Todas las frases",
+ "First line": "Primera frase",
+ "Story scenes: {v}": "Escenas de historia: {v}",
+ "Story scenes": "Escenas de historia",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "Retratos grandes cuando hablan los personajes. Desactivado: las frases quedan en la esquina."
 }

@@ -5888,5 +5888,11 @@
  "rounds until day": "round al giorno",
  "rounds until night": "round alla notte",
  "your units' deaths": "morti delle tue unità",
- "bramble Health to lose": "salute del roveto da perdere"
+ "bramble Health to lose": "salute del roveto da perdere",
+ "Story scene": "Scena della storia",
+ "All lines": "Tutte le battute",
+ "First line": "Prima battuta",
+ "Story scenes: {v}": "Scene della storia: {v}",
+ "Story scenes": "Scene della storia",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "Ritratti grandi quando i personaggi parlano. Spento: le battute restano nell'angolo."
 }

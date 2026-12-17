@@ -5887,5 +5887,11 @@
  "rounds until day": "tours avant le jour",
  "rounds until night": "tours avant la nuit",
  "your units' deaths": "la mort de vos unités",
- "bramble Health to lose": "PV de la ronce à perdre"
+ "bramble Health to lose": "PV de la ronce à perdre",
+ "Story scene": "Scène du récit",
+ "All lines": "Toutes les répliques",
+ "First line": "Première réplique",
+ "Story scenes: {v}": "Scènes du récit : {v}",
+ "Story scenes": "Scènes du récit",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "De grands portraits quand les personnages parlent. Désactivé : les répliques restent dans le coin."
 }
