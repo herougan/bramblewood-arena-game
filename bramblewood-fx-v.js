@@ -521,6 +521,7 @@ M.fieldKind = function(m){
 };
 // 2026-12-17 (package RAINFX1, owner: "weird lined version of the rain ... two rains stacked"): the board's one rain below the shader is .field-rain (CSS in arena_template.html):
 // one sheet of short drops, one angle (12deg), one stepped transform loop. Replaces the old skewed streak sheet, the pixel columns and the per-card drops. arena_app.js rainSync adds it.
+// (replaces PERF1205's lowRain sheet, itself the fix for the board's repainting ::after)
 M.rain = function(bf, on, paused){
   let e = bf.querySelector(':scope > .field-rain');
   if(!on){ if(e) e.remove(); return null; }

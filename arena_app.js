@@ -59465,8 +59465,8 @@ function fxBatchVfx(ev){
 }
 // 2026-12-17 (package RAINFX1): exactly one rain layer, one angle. The shader's rain (Medium and up with WebGL) or FX.V.rain's .field-rain drops (Low, Medium without WebGL, High without WebGL);
 // none at Effects None and with reduced motion (the board keeps its static is-raining tint); the thunderstorm's own columns replace it at Medium and up.
-// 2026-12-06 (UIFIX5): a redraw puts the WebGL rain back only later in the same pass, so "covered" is judged from the setting, not from has-shader, to avoid a one-pass flash.
 function rainSync(m){
+  // 2026-12-06 (UIFIX5): a redraw puts the WebGL rain back only later in the same pass, so "covered" is judged from the setting, not from has-shader, to avoid a one-pass flash.
   const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.rain) return;
   const covered = !!m && !m.testKit && fxAtLeast('med') && shadersEnabled();
   const storm = fxAtLeast('med') && !!bf.querySelector(':scope > .fxv-f-storm');
