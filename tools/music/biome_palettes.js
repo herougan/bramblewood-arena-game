@@ -16,7 +16,7 @@ const NAMES = {'0:0': 'grand piano', '0:8': 'celesta', '0:9': 'glockenspiel', '0
   '0:21': 'accordion', '0:22': 'harmonica', '0:24': 'nylon-string guitar', '16:25': 'mandolin', '0:32': 'upright bass', '0:43': 'contrabass', '0:45': 'pizzicato strings',
   '0:46': 'harp', '0:47': 'timpani', '0:48': 'strings', '0:49': 'slow strings', '0:52': 'choir (aah)', '0:53': 'voices (ooh)', '0:60': 'French horn', '0:71': 'clarinet',
   '0:73': 'concert flute', '0:74': 'recorder', '0:75': 'pan flute', '0:76': 'blown bottle', '0:77': 'shakuhachi', '0:78': 'tin whistle', '0:79': 'ocarina', '0:104': 'sitar',
-  '0:105': 'banjo', '0:106': 'shamisen', '0:107': 'koto', '0:108': 'kalimba', '0:110': 'fiddle', '0:114': 'steel drum', '1:115': 'temple blocks', '0:116': 'taiko',
+  '0:105': 'banjo', '0:106': 'shamisen', '0:107': 'koto', '0:108': 'kalimba', '0:110': 'fiddle', '0:114': 'steel drum', '0:116': 'taiko',
   '0:117': 'melodic tom', '0:119': 'cymbal swell', '0:122': 'ocean drum (sea-shore wash)',
   'kit:36': 'concert bass drum', 'kit:60': 'high bongo', 'kit:61': 'low bongo', 'kit:62': 'muted conga', 'kit:63': 'open conga', 'kit:64': 'low conga', 'kit:69': 'cabasa',
   'kit:70': 'maracas', 'kit:74': 'long guiro', 'kit:77': 'low wood block', 'kit:81': 'open triangle', 'kit:82': 'shaker', 'kit:86': 'muted surdo', 'kit:87': 'open surdo'};
@@ -55,8 +55,8 @@ const PALETTES = {
     add: [{double: 'harp', prog: 12, vel: 0.6, gain: 0.45}, {perc: 'conga', key: 63, pat: {4: 'X.....x.....x...'}, vel: 0.42},
       {perc: 'bongo', key: 60, pat: {4: '..o..o.o..o...o.'}, vel: 0.36, from: 3}, {perc: 'maracas', key: 70, pat: {4: 'x.o.x.o.x.o.x.o.'}, vel: 0.36, from: 5}]},
   rainforest: {biome: 'rainforest', name: 'Canopy',
-    why: 'Rain, frogs, a jaguar: an ocarina for the flute, marimba for the harp and the glockenspiel drips, temple blocks for the frog plucks, melodic toms for the timpani groove, a muted surdo, a soft shaker for the rain.',
-    swap: {flute: {prog: 79}, harp: {prog: 12}, glock: {prog: 12}, vcspic: {prog: [1, 115], gain: 0.8}, timp: {prog: 117, gain: 0.9}, bdrum: {key: 86}},
+    why: 'Rain, frogs, a jaguar: an ocarina for the flute, marimba for the harp, the glockenspiel drips and the frog plucks, melodic toms for the timpani groove, a muted surdo, a soft shaker for the rain.',
+    swap: {flute: {prog: 79}, harp: {prog: 12}, glock: {prog: 12}, vcspic: {prog: 12, gain: 0.8}, timp: {prog: 117, gain: 0.9}, bdrum: {key: 86}},
     add: [{perc: 'rain', key: 82, pat: {4: 'oxoxoxoxoxoxoxox'}, vel: 0.48}]},
   // the desert: three options for the owner (owner 12-16 "generate examples, leaving for me to review"); DESERT_DEFAULT plays on the page
   'desert-1': {biome: 'savanna and desert', sector: 'desert', option: 1, name: 'Ney and frame drum',

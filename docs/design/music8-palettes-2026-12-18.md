@@ -36,7 +36,7 @@ Roles are the tracks' kinds. A swapped voice is level-matched to the one it repl
 | Hollow | 8 | ocarina | kalimba, music box | as home | (none) | a waltz under the mushrooms |
 | Cave | 9 | (piano) | kalimba, celesta | as home | choir doubling the string pads | drips and echoes |
 | Savanna | 17 | pan flute | kalimba with a soft marimba | open conga on the 3+3+2 over a low conga, bongos, maracas, melodic toms for the timpani | upright bass | warm and bouncy, a horn across the grass |
-| Rainforest | 18 | ocarina | marimba (harp and drips), temple blocks (the frog plucks) | melodic toms, muted surdo, a soft shaker (rain) | (none) | rain, frogs, a jaguar |
+| Rainforest | 18 | ocarina | marimba (harp, drips and the frog plucks) | melodic toms, muted surdo, a soft shaker (rain) | (none) | rain, frogs, a jaguar |
 | Desert | 19, 20 | the owner's pick of three, below | | | | |
 
 Every biome border along the road brings at least one voice the map before lacks (tested in `tests/music8-2026-12-18.js`).
@@ -60,7 +60,7 @@ Default: option 1. The owner asked for "tribal"; the ney-like breath, frame drum
 | Shore and sea (again) | 23 Tide Pools, 25 Storm Reef, 33 Kelp Forest | as shore / deep sea | vibraphone, steel drum | 25: taiko and timpani rolls for the storm | choir; ocean-drum wash | the road returns to the water; the storm is the one loud sea |
 | Canyon and badlands | 26 Copper Quarry | harmonica (soft) | steel-string guitar, banjo | wood block, anvil-like agogo (sparse) | upright bass | the western quarry |
 | Desert of bones (sector) | 28 Painted Canyon, 29 Death Valley, 30 The Tar Pits, 31 Bone Canyon | the desert option the owner keeps; 31 takes option 3's blown bottle | koto / sitar / shamisen | frame drum (surdo) and tek, taiko; 30 slower: taiko only | 30: contrabass, bassoon, low choir (the tar); 29: voices drone | the "desert of bones" the owner imagines: one family from 28 to 31, starker each map |
-| Jungle | 34 The Jungle | ocarina | marimba, kalimba, temple blocks | congas and bongos (busier than 18), shaker | upright bass | the rainforest at full volume |
+| Jungle | 34 The Jungle | ocarina | marimba, kalimba, woodblock (sparse; FluidR3Mono's temple blocks sound only on keys 58-62) | congas and bongos (busier than 18), shaker | upright bass | the rainforest at full volume |
 | Jungle: cenote | 35 The Cenote | concert flute | kalimba, vibraphone | soft shaker only | choir | water in a sinkhole: the cave and the sea together |
 | The sieges | 24 Scout Camp, 27 Border Skirmish, 32 The Watchtowers, 36 The Broken Siege | 24: tin whistle and nylon guitar (a campfire); others: horn and brass section, piccolo as a fife (soft) | harp | concert snare (Orchestra kit), timpani, bass drum | trombone, tuba, low strings | martial but warm; 36 the broken one: slow, a muffled snare |
 | Volcano | 39 Ashen Slopes, 40 The Sundered Peak | horn, bassoon | tubular bells (low) | taiko, timpani | contrabass, low choir, church organ (low register, soft) | heat and weight; 40 the finale of the second road |

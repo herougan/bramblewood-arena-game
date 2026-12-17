@@ -9,10 +9,13 @@
 //      starts below its peak and ends below it, short notes too; tongued notes scoop up in pitch; long notes swing in pitch (vibrato); notes
 //      before a rest end earlier than written; harp, piano and pads keep only the swell's CC11
 //   3. same tunes: every original track's note pitches and onsets are prepare()'s; the second loop repeats the first (notes one loop apart, the
-//      lead's CC11 the same one loop later): a seamless cut; with palette and phrasing off: no per-note CC11, AICAP2's programs, no added voices
+//      lead's CC11 the same one loop later): a seamless cut; with palette and phrasing off the MIDI has AICAP2's events, 21/21 (hashes of
+//      AICAP2's song2midi, HEAD~1 of this package: each theme's events decoded, sorted, sha256)
+//   5. every swapped or added voice sounds at every pitch it plays (gm_levels.json's per-key levels above -100 dB; the drum keys too), in all 21
+//      themes and the 6 desert renders (2026-12-18 review: FluidR3Mono's temple blocks sound only on keys 58-62, Map 18's frogs plucked 52-56)
 //   4. the tools parse (gm_render.mjs, gm_levels.mjs, lead_shapes.py), gm_levels.json measured every palette voice, docs and CHANGELOG
 'use strict';
-const fs = require('fs'), path = require('path'), cp = require('child_process');
+const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
 ok(/music8-2026-12-18/.test(rd('tests/run-all.sh')), 'run-all.sh lists this test');
@@ -81,8 +84,26 @@ ok(shortN > 50 && shortShaped >= 0.95 * shortN, `2. short notes in runs get a qu
 ok(scoopN > 50 && scoops >= 0.9 * scoopN, `2. tongued notes scoop up in pitch: ${scoops} / ${scoopN}`);
 ok(vibN > 20 && vibs >= 0.9 * vibN, `2. long notes swing in pitch (vibrato): ${vibs} / ${vibN}`);
 ok(restN > 30 && restCut >= 0.95 * restN, `2. notes before a rest end early (a breath): ${restCut} / ${restN}`);
-for(const s of byMap){ const r = G.song2midi(s, {palette: false, phrasing: false});
-  ok(!r.leads.length && !r.voices.some(v=> v.add || v.swapped), `3. ${s.key}: palette and phrasing off: no lead shapes, AICAP2's voices`); }
+const AICAP2 = {"m1":"f79358b83ab5fe9e7790ad3e","mf":"40f30024eced6f70aaef67ea","mq":"0ea593fb297bca93499a9b7f","mb":"a96bc1775c50d50c81c77e1c","mp":"66f8e931ff6b0cafeb8b3757","mc":"ee87fabed5c559c655744ac5","mw":"1a73237b00dfe15b7b63b1b0","m8":"ad7f565f98018a354c4aee43","mu":"22ab32a17550ce8a310b6b1f","m4":"129c5a20648e55256f53d514","mh":"de06d85839cb25b48b42d792","mtg":"ff4703b14d6b96bd36346635","mr":"1de1ddf0e2d8b70b6f47a23b","mk":"309ac47be222b4bcc2698c69","m2":"9d8d82573970f2d66a95c982","m7":"0abfae932031a5a33c863352","ml":"84112f28c5154b97bc001b7a","m5":"cb879da763fdb7b8b2ad4239","my":"a5234cdf12027cd1bf3ed86f","md":"85ce945fa4710aec1a7d1c8f","mpd":"65a4c9406b48a21a45a4106f"};
+const decode = mid=>{ let i = 22, t = 0; const out = [], vlq = ()=>{ let v = 0, b; do{ b = mid[i++]; v = (v << 7) | (b & 0x7f); }while(b & 0x80); return v; };
+  while(i < mid.length){ t += vlq(); const st = mid[i]; if(st === 0xff){ const ty = mid[i + 1]; i += 2; const L = vlq(); out.push(t + ':ff' + ty + ':' + Array.from(mid.slice(i, i + L)).join(',')); i += L; continue; }
+    const k = (st & 0xf0) === 0xc0 || (st & 0xf0) === 0xd0 ? 2 : 3; out.push(t + ':' + Array.from(mid.slice(i, i + k)).join(',')); i += k; }
+  return out; };
+let plain = 0;
+for(const s of byMap){ const r = G.song2midi(s, {palette: false, phrasing: false}), h = crypto.createHash('sha256').update(decode(r.mid).sort().join('\n')).digest('hex').slice(0, 24);
+  ok(!r.leads.length && !r.voices.some(v=> v.add || v.swapped), `3. ${s.key}: palette and phrasing off: no lead shapes, AICAP2's voices`);
+  ok(h === AICAP2[s.key], `3. ${s.key}: palette and phrasing off: AICAP2's events exactly (${h} vs ${AICAP2[s.key]})`); if(h === AICAP2[s.key]) plain++; }
+ok(plain === 21, `3. palette and phrasing off = AICAP2 event for event: ${plain}/21`);
+
+// ---- 5. every swapped or added voice sounds where it plays
+const KEYS = LEV.keys || {}; let voicesChecked = 0, notesChecked = 0;
+const renders = [...byMap.map(s=> [s, undefined]), ...['desert-1', 'desert-2', 'desert-3'].flatMap(o=> ['md', 'mpd'].map(k=> [SONGS.find(s=> s.key === k), o]))];
+for(const [s, o] of renders){ const r = G.song2midi(s, {palette: o}), label = s.key + (o ? ' ' + o : '');
+  for(const v of r.voices){ if(!v.swapped && !v.add) continue; const kit = Array.isArray(v.prog) && v.prog[0] === 'kit';
+    const keys = [...new Set(r.ev.filter(([, , b])=> b.on && b.on[0] === v.ch && (!kit || b.on[1] === v.prog[1])).map(([, , b])=> b.on[1]))];
+    const dead = keys.filter(k=> kit ? !(LEV['kit:' + k] > -100) : !((KEYS[pk(v.prog)] || [])[k - 21] > -100)); voicesChecked++; notesChecked += keys.length;
+    ok(keys.length > 0 && !dead.length, `5. ${label}: ${PAL.NAMES[kit ? 'kit:' + v.prog[1] : pk(v.prog)] || pk(v.prog)} (${v.add || v.inst}) sounds at the pitches it plays${dead.length ? ': silent at keys ' + dead.join(' ') : keys.length ? '' : ': plays nothing'}`); } }
+ok(voicesChecked > 100, `5. voices checked: ${voicesChecked} (${notesChecked} distinct pitches) in ${renders.length} renders`);
 
 // ---- 4. the tools
 ok(cp.spawnSync('node', ['--check', 'tools/music/gm_render.mjs'], {cwd: ROOT}).status === 0 && cp.spawnSync('node', ['--check', 'tools/music/gm_levels.mjs'], {cwd: ROOT}).status === 0, '4. gm_render.mjs and gm_levels.mjs parse');

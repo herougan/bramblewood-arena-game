@@ -47,7 +47,7 @@ function prepare(song, loops){
         const sorted = n.notes.slice().sort((a, b)=> a - b), from = prev && prev.slur && sorted.length === 1 && prev.notes.length === 1 ? prev.notes[0] + (tr.oct || 0) : null;
         sorted.forEach((m0, i)=>{ const m = m0 + (tr.oct || 0), roll = (tr.roll || 0)*i*(0.75 + 0.5*r()), v = Math.max(0.05, Math.min(1, base*(1 + gauss(r)*hv)));
           const s0 = Math.max(shift, t0 + roll); // never before its own loop's start: every loop the same, and a cut loop loses no attack
-          ev.push({ti, m, t0: s0, t1: Math.max(s0 + 0.05, t1), v, from, b: n.b, d: n.d, slur: n.slur, k, nn: sorted.length}); // b / d / slur / k / nn: MUSIC8's B phrasing (gm_midi.js); A ignores them
+          ev.push({ti, m, t0: s0, t1: Math.max(s0 + 0.05, t1), v, from, b: n.b, d: n.d, slur: n.slur, k, nn: sorted.length}); // 2026-12-18 (MUSIC8): b / d / slur / k / nn (beat, length, slur, loop, notes in the chord) so B's phrasing (gm_midi.js) can find rests, slurs and chords; A ignores them
           if(tr.ghost) ev.push({ti, m: m + 12, t0: s0, t1: Math.max(s0 + 0.05, t1), v: v*tr.ghost, ghost: true}); });
         prev = n; }); } });
   ev.sort((a, b)=> a.t0 - b.t0);

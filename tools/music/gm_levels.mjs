@@ -3,7 +3,9 @@
 // (C2 C3 C4 C5 C6, velocity 90, held 0.8 s, measured over 1.2 s: what a listener hears of it, decay included), drum keys on the Orchestra kit.
 // Lead voices also get their own envelope (an A4 held 2 s: "drop", the first 0.4 s peak over the 0.4-1.9 s mean, dB): a shakuhachi's sample
 // already breathes hard (about 10 dB down after its attack), so gm_midi.js shapes it less and lifts its level.
-// Writes tools/music/gm_levels.json ({"bank:prog": {"36": dB, ...}, "kit:key": dB, "drop": {"0:77": dB}}); gm_midi.js reads it.
+// And every key 21-108 of every voice ("keys": {"bank:prog": [dB at 21, 22, ...]}, -199 where the SoundFont has no sample: 2026-12-18 review, the
+// temple blocks sound only on keys 58-62), so tests/music8 can check each palette voice sounds at the pitches it plays.
+// Writes tools/music/gm_levels.json ({"bank:prog": {"36": dB, ...}, "kit:key": dB, "drop": {"0:77": dB}, "keys": {...}}); gm_midi.js reads it.
 //   node tools/music/gm_levels.mjs --soundfont FluidR3Mono_GM.sf3 [--modules /home/claude/music-gm/node_modules]
 import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), arg = (k, d)=>{ const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -28,6 +30,7 @@ const PROGS = [[0, 0], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 14], [0, 2
 const out = {};
 for(const [bk, pg] of PROGS){ const row = out[bk + ':' + pg] = {}; for(const k of [36, 48, 60, 72, 84]) row[k] = await db(0, bk, pg, k); }
 for(const k of [36, 41, 43, 60, 61, 62, 63, 64, 69, 70, 73, 74, 75, 76, 77, 80, 81, 82, 86, 87]) out['kit:' + k] = await db(9, 0, 48, k);   // the drum channel, Orchestra kit
+out.keys = {}; for(const [bk, pg] of PROGS){ const row = out.keys[bk + ':' + pg] = []; for(let k = 21; k <= 108; k++) row.push(Math.max(-199, Math.round(10 * await db(0, bk, pg, k)) / 10)); }
 out.drop = {}; for(const [bk, pg] of [[0, 22], [0, 42], [0, 48], [0, 49], [0, 60], [0, 71], [0, 73], [0, 74], [0, 75], [0, 76], [0, 77], [0, 78], [0, 79], [0, 110]]) out.drop[bk + ':' + pg] = await drop(bk, pg);
 fs.writeFileSync(path.join(HERE, 'gm_levels.json'), JSON.stringify({note: 'dB (mean power) of one dry note, velocity 90, 0.8 s held, 1.2 s measured; made by gm_levels.mjs from ' + path.basename(SF), levels: out}, null, 0).replace(/},"/g, '},\n"'));
 console.log(Object.keys(out).length, 'voices measured');
