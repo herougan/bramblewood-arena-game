@@ -16573,6 +16573,7 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px));}
 html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:calc(72px + env(safe-area-inset-bottom, 0px)) !important;}
 @media (min-width:768px){ html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:12px; left:calc(var(--n3-rail) + 12px);} html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:24px !important; left:calc(50% + var(--n3-rail) / 2);} }
+@media (min-width:768px){ html[data-layout="A"] body.conquest-full:not(.conquest-immersive) .conquest-layout{left:var(--n3-rail); width:auto !important;} } /* the full-screen map starts at the rail's edge (its admin bar sat under the rail at 820) */
 /* A and C in fights: the HUD's quick actions move to one bottom bar (the real buttons stay, hidden, and get clicked) */
 html[data-layout="B"] #appWrap.in-match .top-row-controls > .btn, html[data-layout="B"] #appWrap.in-match .top-row-controls .settings-btn{min-width:40px; height:40px;}
 html[data-layout="B"] #appWrap.in-match .top-row-controls{justify-content:flex-end; gap:6px;}
