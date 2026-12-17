@@ -1,3 +1,15 @@
+## 2026-12-17 Repo size - 16 more old balance files as .gz
+- **Size:** 16 balance files older than 14 days that no tool or test names (pro-ease ladders and before/after rows, old curve-fix rows, a deckopt summary) are now `.gz`, read through tools/lib/gzfs.js like SHRINK2's. Headroom for today's packages under the 500 MB cap.
+
+## 2026-12-17 Release check (morning batch 2) - size budget
+- **Budget:** the app budget rises by 27.4 kB for BALROAD12 (the lifted Maps 21-40 cards' numbers live in the app bundle). tools/audit/budget.json.
+
+## 2026-12-17 Package STORY1-CUT - cut-out portraits for the speakers (tool and first 17)
+- **Players:** nothing yet; the talking screen (STORY1-STAGE) reads these next.
+- **Tool:** `tools/art/cutout.py` runs rembg with u2net and isnet-general-use, snaps to the 128 px grid, scores each pass (subject 12-75%, one body 90%+, height 55%+), keeps the better, bakes a 1 px outline, writes `art/portraits/<id>.png` + `-dim.png` and a contact sheet.
+- **Result:** 17 pictures (16 speakers + the Thistle Baron): 12 cut, 5 framed (Cinder, Heron Wade, Burdock failed the score; Whisper-of-Ash kept its moon and Pip the mole kept rock debris at the eye check). `art/portraits/index.json` lists each; `reject.json` holds the eye-check rejections. About 130 kB, each file 5 kB or less.
+- **Files:** `tools/art/cutout.py`, `art/portraits/`, `docs/art/story1cut-sheet.webp`.
+
 ## 2026-12-17 Package FXLAYER1 - no resting card effect paints over the neighbouring cards
 - **Players:** the night light pools under leaders and Light Aura units now slide under the cards beside them (they covered the left neighbour); the leader's crown and ring sit in the gap between cards instead of on the neighbour. Attack lunges and hit flashes still cross over.
 - **Checked:** 17 resting effects (leader, guard plates, 4 light pools, shell, tide chip, wings, flying shadow, frozen, petrified, gladiator, float-up, desperado, raging, token); only the light pools and the leader's crown / ring broke the rule.
