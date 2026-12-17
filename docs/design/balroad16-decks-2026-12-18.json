@@ -165,7 +165,8 @@
     "26-4 x4: A 95.5 -> 96.5, B 96 -> 95, fresh 94.8 -> 93.8 (target 63.9)",
     "26-6 x1: A 95.5 -> 95.3, B 96.5 -> 96.8, fresh 96.3 -> 96.5 (target 51.2)",
     "36-3 x4: A 100 -> 100, B 99.8 -> 99.8, fresh 100 -> 100 (target 53.0)"
-   ]
+   ],
+   "note": "5/15 -> 5/16 (Level 10 6/22 -> 6/23), Map 26 x1.024, at most +15% of 3A+H and inside N x1.024 at every level; use of N L1 98% L3 97% L10 97% -> L1 101% L3 100% L10 100% (true N)"
   },
   {
    "id": "magpie-collector",
@@ -188,7 +189,8 @@
     "26-3 x4: A 89 -> 91.8, B 91 -> 92.3, fresh 91.3 -> 92.3 (target 70.3)",
     "26-4 x2: A 95.5 -> 96.5, B 96 -> 95, fresh 94.8 -> 93.8 (target 63.9)",
     "26-5 x2: A 56.5 -> 57.8, B 59.3 -> 61.5, fresh 53.3 -> 56.8 (target 57.6)"
-   ]
+   ],
+   "note": "2/11 -> 2/12 (Level 10 3/13 -> 3/14), Map 26 x1.024, at most +15% of 3A+H and inside N x1.024 at every level; use of N L1 92% L3 86% L10 90% -> L1 98% L3 91% L10 94% (true N)"
   },
   {
    "id": "marmot-stonecutter",
@@ -212,7 +214,8 @@
     "26-1 x4: A 92.3 -> 87, B 91 -> 83.8, fresh 92.8 -> 87.3 (target 83.0)",
     "26-3 x2: A 89 -> 91.8, B 91 -> 92.3, fresh 91.3 -> 92.3 (target 70.3)",
     "26-5 x2: A 56.5 -> 57.8, B 59.3 -> 61.5, fresh 53.3 -> 56.8 (target 57.6)"
-   ]
+   ],
+   "note": "2/8 -> 2/10 (Level 10 3/10 -> 3/12), Map 26 x1.024, at most +15% of 3A+H and inside N x1.024 at every level; use of N L1 81% L3 76% L10 79% -> L1 91% L3 85% L10 85% (true N)"
   },
   {
    "id": "quarry-troll",
@@ -284,7 +287,8 @@
     "26-7 x4: A 62.3 -> 61.3, B 58 -> 54, fresh 57.5 -> 56.3 (target 32.7)",
     "26-4 x4: A 95.5 -> 96.5, B 96 -> 95, fresh 94.8 -> 93.8 (target 63.9)",
     "26-6 x4: A 95.5 -> 95.3, B 96.5 -> 96.8, fresh 96.3 -> 96.5 (target 51.2)"
-   ]
+   ],
+   "note": "4/13 -> 4/14 (Level 10 5/20 -> 5/21), Map 26 x1.024, at most +15% of 3A+H and inside N x1.024 at every level; use of N L1 97% L3 96% L10 97% -> L1 100% L3 99% L10 100% (true N)"
   },
   {
    "id": "armored-mastiff",
@@ -350,7 +354,8 @@
     "27-2 x3: A 87.3 -> 88.3, B 82.3 -> 86, fresh 86.5 -> 89.8 (target 75.2)",
     "27-5 x2: A 98.5 -> 98.3, B 98.3 -> 98.3, fresh 98 -> 97.8 (target 56.1)",
     "27-6 x3: A 52.3 -> 52.3, B 58.8 -> 59.5, fresh 60 -> 60.3 (target 49.7)"
-   ]
+   ],
+   "note": "5/17 -> 5/18 (Level 10 7/22 -> 7/24), Map 27 x1.028, at most +15% of 3A+H and inside N x1.028 at every level; use of N L1 98% L3 99% L10 97% -> L1 100% L3 101% L10 100% (true N)"
   },
   {
    "id": "cape-buffalo-bulwark",
@@ -417,7 +422,8 @@
     "27-2 x2: A 87.3 -> 88.3, B 82.3 -> 86, fresh 86.5 -> 89.8 (target 75.2)",
     "27-6 x3: A 52.3 -> 52.3, B 58.8 -> 59.5, fresh 60 -> 60.3 (target 49.7)",
     "27-7 x3: A 57 -> 49, B 60.5 -> 52.3, fresh 53.3 -> 45.8 (target 31.5)"
-   ]
+   ],
+   "note": "5/16 -> 5/17 (Level 10 6/24 -> 6/25), Map 27 x1.028, at most +15% of 3A+H and inside N x1.028 at every level; use of N L1 97% L3 93% L10 97% -> L1 100% L3 101% L10 100% (true N)"
   },
   {
    "id": "golden-pheasant",
@@ -426,21 +432,42 @@
    "firstMetMap": 27,
    "factor": 1.028,
    "kind": "health",
-   "stats": "3/12 -> 3/13",
+   "stats": "3/12 (unchanged; Level 3 3/12 -> 3/13)",
    "level10": "4/14 -> 4/15",
    "useOfN": "L1 90% L3 97% L10 94% -> L1 94% L3 100% L10 97%",
    "budget": "band -> over",
    "from": {
-    "health": 12
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
    },
    "to": {
-    "health": 13
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
    },
    "fights": [
     "27-2 x3: A 87.3 -> 88.3, B 82.3 -> 86, fresh 86.5 -> 89.8 (target 75.2)",
     "27-4 x3: A 62.8 -> 65.3, B 67 -> 68.5, fresh 67.8 -> 65.3 (target 62.5)",
     "27-7 x3: A 57 -> 49, B 60.5 -> 52.3, fresh 53.3 -> 45.8 (target 31.5)"
-   ]
+   ],
+   "note": "3/12 printed (Level 3 3/12 -> 3/13) (Level 10 4/14 -> 4/15), Map 27 x1.028, at most +15% of 3A+H and inside N x1.028 at every level; use of N L1 90% L3 97% L10 94% -> L1 90% L3 100% L10 97% (true N)",
+   "review": "review 12-18: the +1 Health from Level 3; printed it read 104% of N at Level 2, over Map 27's x1.028"
   },
   {
    "id": "trebuchet-crew",
@@ -502,7 +529,8 @@
     "32-6 x3: A 99 -> 99.3, B 97 -> 98.3, fresh 98.8 -> 99 (target 42.3)",
     "27-4 x3: A 62.8 -> 65.3, B 67 -> 68.5, fresh 67.8 -> 65.3 (target 62.5)",
     "27-6 x3: A 52.3 -> 52.3, B 58.8 -> 59.5, fresh 60 -> 60.3 (target 49.7)"
-   ]
+   ],
+   "note": "0/31 -> 0/32 (Level 10 0/41 -> 0/42), Map 27 x1.028, at most +15% of 3A+H and inside N x1.028 at every level; use of N L1 98% L3 99% L10 98% -> L1 100% L3 101% L10 100% (true N)"
   },
   {
    "id": "woodpecker-sapper",
@@ -512,14 +540,37 @@
    "factor": 1.028,
    "kind": "capped",
    "stats": "1/12 -> 1/14",
-   "level10": "3/16 -> 3/18",
+   "level10": "3/16 -> 3/17",
    "useOfN": "L1 89% L3 83% L10 98% -> L1 97% L3 91% L10 104%",
    "budget": "band -> over",
    "from": {
-    "health": 12
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
    },
    "to": {
-    "health": 14
+    "health": 14,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "attack": 1
+     }
+    }
    },
    "fights": [
     "32-5 x4: A 94.3 -> 91, B 94.8 -> 91.8, fresh 94.5 -> 92.3 (target 48.4)",
@@ -529,7 +580,9 @@
     "27-4 x4: A 62.8 -> 65.3, B 67 -> 68.5, fresh 67.8 -> 65.3 (target 62.5)",
     "27-5 x4: A 98.5 -> 98.3, B 98.3 -> 98.3, fresh 98 -> 97.8 (target 56.1)",
     "27-7 x2: A 57 -> 49, B 60.5 -> 52.3, fresh 53.3 -> 45.8 (target 31.5)"
-   ]
+   ],
+   "note": "1/12 -> 1/14 (Level 10 3/16 -> 3/17), Map 27 x1.028, at most +15% of 3A+H and inside N x1.028 at every level; use of N L1 89% L3 83% L10 98% -> L1 97% L3 91% L10 101% (true N)",
+   "review": "review 12-18: Level 10's +1 Health dropped; it read 104% of N, over Map 27's x1.028"
   },
   {
    "id": "chained-binturong",
@@ -568,22 +621,13 @@
      "2": {
       "health": 1
      },
-     "3": {
-      "health": 1
-     },
      "4": {
-      "health": 1
-     },
-     "5": {
       "health": 2
      },
      "6": {
-      "health": 1
+      "health": 4
      },
      "7": {
-      "health": 1
-     },
-     "8": {
       "health": 1
      },
      "9": {
@@ -595,7 +639,9 @@
     "35-3 x4: A 48 -> 54.8, B 55.8 -> 53.8, fresh 49.5 -> 51.8 (target 55.0)",
     "35-6 x3: A 51.8 -> 37.8, B 51 -> 36, fresh 50.5 -> 31 (target 38.0)",
     "35-7 x3: A 84.5 -> 78.5, B 85.8 -> 82.3, fresh 82.3 -> 80 (target 23.2)"
-   ]
+   ],
+   "note": "5/13 -> 5/17 (Level 10 6/20 -> 6/25), Map 35 x1.06, at most +15% of 3A+H and inside N x1.06 at every level; use of N L1 92% L3 88% L10 92% -> L1 103% L3 100% L10 103% (true N)",
+   "review": "review 12-18: level Health re-spread (Levels 2 / 4 / 6 / 7: +1 / +2 / +4 / +1) so no level gains over 15% of 3A+H (Levels 3 and 5 were +17% / +19%)"
   },
   {
    "id": "strangler-fig-sapling",
@@ -619,7 +665,8 @@
    "fights": [
     "35-3 x3: A 48 -> 54.8, B 55.8 -> 53.8, fresh 49.5 -> 51.8 (target 55.0)",
     "35-6 x4: A 51.8 -> 37.8, B 51 -> 36, fresh 50.5 -> 31 (target 38.0)"
-   ]
+   ],
+   "note": "4/15 -> 5/16 (Level 10 6/19 -> 7/20), Map 35 x1.06, at most +15% of 3A+H and inside N x1.06 at every level; use of N L1 89% L3 86% L10 90% -> L1 101% L3 97% L10 99% (true N)"
   },
   {
    "id": "marsh-gas-toad",
@@ -644,10 +691,11 @@
     "36-4 x5: A 51 -> 43.5, B 50 -> 40.3, fresh 51.8 -> 40.5 (target 47.6)",
     "36-5 x4: A 97 -> 94.8, B 97 -> 94.5, fresh 96 -> 94.8 (target 42.1)",
     "36-6 x5: A 43.8 -> 37, B 45.8 -> 36, fresh 45.3 -> 35.5 (target 36.6)"
-   ]
+   ],
+   "note": "4/12 -> 4/14 (Level 10 5/18 -> 5/20), Map 36 x1.064, at most +15% of 3A+H and inside N x1.064 at every level; use of N L1 96% L3 97% L10 98% -> L1 104% L3 104% L10 103% (true N)"
   }
  ],
- "liftRule": "Cards first met on the map (earliest list), creatures, not the owner's, in no Maps 0-20 content (lists, fights, Pack 1-3 extras, references 0-20, tutorial / starter, Maps 0-20 PRO) and in no Maps 21-40 reference deck. BUFF1 fit (fit_2026_12_03.js --buff, BUFF_LOW / TGT / FLOOR 0.99 / 0.98 / 0.95) against N x (1 + 0.004 x (map - 20)): Map 26 1.024, 27 1.028, 35 1.06, 36 1.064 (BALROAD14 used 1.08 on Maps 38-40); at most +15% of 3A+H, else a capped lift (printed Health, Attack where the shape needs it). A card with no fit takes the largest printed Health step inside 98% of its scaled N (Magpie Collector, Golden Pheasant +1). Kept by map only where the map's gaps closed on both A and B.",
+ "liftRule": "Cards first met on the map (earliest list), creatures, not the owner's, in no Maps 0-20 content (lists, fights, Pack 1-3 extras, references 0-20, tutorial / starter, Maps 0-20 PRO) and in no Maps 21-40 reference deck. BUFF1 fit (fit_2026_12_03.js --buff, BUFF_LOW / TGT / FLOOR 0.99 / 0.98 / 0.95) against N x (1 + 0.004 x (map - 20)): Map 26 1.024, 27 1.028, 35 1.06, 36 1.064 (BALROAD14 used 1.08 on Maps 38-40); at most +15% of 3A+H, else a capped lift (printed Health, Attack where the shape needs it). A card with no fit takes the largest printed Health step inside 98% of its scaled N (Magpie Collector, Golden Pheasant +1). Kept by map only where the map's gaps closed on both A and B. Review 12-18: the +15% cap and the scale hold at EVERY level (work lift/lvlcheck.js; mklift.py exits 1 when a card breaks either).",
  "testEntries": {
   "why": "card-pass test 1 and budget2 test 2 flag four lifted cards over N (marsh-gas-toad, chained-binturong, trebuchet-crew, strangler-fig-sapling); every other failing line is the same as base (road-rarity, level-curve, budget2, skir1, bal7). BALROAD14 precedent: add them to tests/lib/known-out-of-band.js, card-pass's BALROAD14-style set, and refit.ownerCards with a dated ownerWhy. Checked in a scratch copy: with those entries card-pass passes and budget2 shows base's line. RETRO1 says ownerCards holds only the owner's own cards; BALROAD14 put its owner-asked lifts there: the coordinator's call. Applied as BALROAD16-4 instead: refit.roadLifts (BALROAD14's 17 moved out of ownerCards + these 9).",
   "knownOutOfBand": [
@@ -754,5 +802,13 @@
    "title": "Maps 25, 26, 27, 32, 36 stay too easy: accepted as weak",
    "body": "Their decks hold Maps 0-20 cards that no lift may touch, and no skill-legal swap or list card helps. A Map 10 deck at their level still wins 11-31 points over target on average. Recorded, not pushed further (as BALROAD15-4 for Maps 38 and 40). Also 30-6, 30-7, 31-2, 35-7, 28-4."
   }
- ]
+ ],
+ "review": {
+  "runs": {
+   "A7300": 50166545554,
+   "B9100": 50166575566
+  },
+  "tags": "balroad16-review-7300 / -9100 (Maps 27, 32, 35)",
+  "changed": "A: 35-3 54.8 -> 55.0, 35-6 37.8 -> 38.5, 35-7 78.5 -> 81.3; B: 35-3 53.8 -> 54.5, 35-6 36.0 -> 36.5, 35-7 82.3 -> 84.5, 27-4 68.5 -> 68.8; every other row the same; band counts unchanged"
+ }
 }
