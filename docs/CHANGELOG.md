@@ -1,3 +1,8 @@
+## 2026-12-17 Package MAPUI1 - the map in its own chunk; travelling into a new map; clearable notices first
+- **Players:** the map sits between a reserved top band (120 px phone, 140 px PC, ground fading into the wood colour) and a bottom band, so no node, trail or button lies under the top bar; the Layout / Links / Skirmishes tools are an admin-only opaque row, never faded. First arrival at a new map by the clearing win slides the old map out and the new one in (1.5 s, tap skips, reduced motion cross-fades) before the title card. Finished notices go first, green, with a small shake on arrival and every ~8 s (none with reduced motion).
+- **Cause of the faded buttons:** the admin map bar was drawn at the top under the bar and the hover-ghost rule dropped it to 10% opacity.
+- **Review fixes:** the map pane is a column (name row, admin row, then the canvas filling what is left) so the map strip, the name pill and the admin row never push the map off screen; wood fade matches board 3; tokens `--clear`, `--clear-ink`, `--map-ground`; budget raised by the real growth (app +2.4 kB, index +3.2 kB).
+- **Files:** `arena_app.js`, `arena_template.html`, `tools/audit/budget.json`, `tests/mapui1-2026-12-17.js`, `tests/run-all.sh`, `docs/screens/mapui1/`. No new texts.
 ## 2026-12-17 TESTFIX (after RELEASE1217F) - two map tests caught up with BALROAD15
 - **Tests only:** tests/mapexec1 reads BALROAD15's dated swap notes as superseding November's ops (Bombardier Beetle left Map 40's list; it was put there as a Cinder carrier, and a later card pass gave it Armor and Arrow instead). tests/mapswap1 expects 1 To remove tile left (BALROAD15 resolved one). Found by MAPUI1; both failed on the batch since BALROAD15.
 
