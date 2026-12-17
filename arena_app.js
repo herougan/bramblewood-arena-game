@@ -30133,7 +30133,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.body.c
 let conquestWorldView = false;
 // Admin map tools behind a button (2026-10-11, user: "The admin menu should only appear after I click an admin button - that
 // looks like a police or alarm icon. only available to me"): the 🚨 button (Admin Mode only) shows or hides the layout bar.
-let conquestAdminBarOpen = false;
+let conquestAdminBarOpen = true; // 2026-12-17 (MAPUI1, owner: "The admin controls are hidden"): an admin sees the row at once; the 🚨 button folds it
 let conquestZoomIn = false;
 // 2026-10-08 (user: "Going from map to world map should have a zoom-like animation as well"): the
 // map shrinks away and blurs, then the World settles in from slightly too close — the reverse of

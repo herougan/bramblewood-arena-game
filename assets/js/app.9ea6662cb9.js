@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '4e68f03769b5', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
+const BUILD_ID = '9c877bef48d7', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -20169,7 +20169,7 @@ document.addEventListener('fullscreenchange', ()=>{
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.body.classList.contains('conquest-immersive') && !document.fullscreenElement) toggleConquestImmersive(); });
 let conquestWorldView = false;
-let conquestAdminBarOpen = false;
+let conquestAdminBarOpen = true;
 let conquestZoomIn = false;
 function openConquestWorld(body){
   abandonMapLayoutEdit();

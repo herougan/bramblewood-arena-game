@@ -6,6 +6,29 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 ok(/GHOST_BANNERS = '\.conquest-main > \.conquest-headline'/.test(app), 'the admin bar is not one of the banners that fade');
+async function adminPass(b, INIT){
+  // admin mode on, at five widths: every admin map button is visible, on screen, under no bar, and the one a tap would hit
+  for(const [w, h] of [[390, 844], [820, 1180], [1366, 860], [1920, 1080], [2560, 1300]]){
+    const ctx = await b.newContext({viewport: {width: w, height: h}}); await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
+    const pg = await ctx.newPage(); await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 90000});
+    await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
+    const r = await pg.evaluate(async ()=>{
+      const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; const mains = mainConquestMaps();
+      adminModeEnabled = true; switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = mains[26].id; conquestWorldView = false; renderPlay(); await sleep(6000);
+      const hit = (a, c)=> a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top, out = {bad: [], n: 0};
+      const bars = [...document.querySelectorAll('.topbar-wrap, .conquest-maps')].map(e=> e.getBoundingClientRect()).filter(x=> x.width);
+      const btns = [...document.querySelectorAll('.conquest-main > .map-layout-bar button')]; out.n = btns.length;
+      btns.forEach(e=>{ const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, top = document.elementFromPoint(cx, cy);
+        if(!(r.width && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight)) out.bad.push(e.id + ' off screen');
+        else if(bars.some(c=> hit(r, c))) out.bad.push(e.id + ' under a bar');
+        else if(!(top && (top === e || e.contains(top)))) out.bad.push(e.id + ' covered by ' + (top && (top.id || top.className))); });
+      const bar = document.querySelector('.conquest-main > .map-layout-bar'); out.opaque = !!bar && +getComputedStyle(bar).opacity === 1;
+      const a = bar && bar.getBoundingClientRect(); out.clash = bar ? [...document.querySelectorAll('#conquestCanvas .map-node')].filter(e=> { const c = e.getBoundingClientRect(); return c.width && hit(a, c); }).length : -1;
+      return out; });
+    ok(r.n >= 4 && !r.bad.length, `admin ${w}px: ${r.n} buttons, all reachable (${r.bad.join('; ')})`); ok(r.opaque && r.clash === 0, `admin ${w}px: row opaque, no node under it (${r.opaque}, ${r.clash})`);
+    await ctx.close();
+  }
+}
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
@@ -13,6 +36,7 @@ async function browser(){
   const b = await pw.chromium.launch({executablePath: EXE});
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
   try{
+    await adminPass(b, INIT);
     for(const [w, h, world] of [[390, 844, 0], [390, 844, 1], [820, 1180, 0], [820, 1180, 1], [1366, 860, 0], [1366, 860, 1]]){
       const ctx = await b.newContext({viewport: {width: w, height: h}});
       await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
