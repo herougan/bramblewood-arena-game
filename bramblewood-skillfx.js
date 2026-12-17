@@ -1812,8 +1812,8 @@ function w2Css(){
 .board-card.is-bound .card-tile{filter:saturate(.8);}
 .board-card.is-invisible .card-tile{opacity:.42; filter:saturate(.4) contrast(.9); animation:sfxW2Shimmer 2.4s ease-in-out infinite;}
 @keyframes sfxW2Shimmer{0%,100%{opacity:.36;} 50%{opacity:.52;}}
-.board-card.is-invincible .card-tile{box-shadow:0 0 0 2px rgba(255,226,120,.95), 0 0 16px 4px rgba(255,210,80,.65); animation:sfxW2Gold 1.6s ease-in-out infinite;}
-@keyframes sfxW2Gold{0%,100%{box-shadow:0 0 0 2px rgba(255,226,120,.95), 0 0 12px 3px rgba(255,210,80,.5);} 50%{box-shadow:0 0 0 2px rgba(255,240,170,1), 0 0 20px 6px rgba(255,220,100,.8);}}
+.board-card.is-invincible .card-tile{box-shadow:0 0 0 2px rgba(255,226,120,.95);} /* 2026-12-17 (FXLAYER1): the pulsing glow moved to .fx-under (template) */
+@keyframes sfxW2Gold{0%,100%{box-shadow:0 0 12px 3px rgba(255,210,80,.5);} 50%{box-shadow:0 0 20px 6px rgba(255,220,100,.8);}}
 .board-card.is-toxic .card-tile{box-shadow:inset 0 0 14px rgba(70,200,30,.65);}
 .board-card.is-crystal .card-tile{filter:hue-rotate(170deg) saturate(.6) brightness(1.15); box-shadow:inset 0 0 18px rgba(170,220,255,.9), 0 0 10px rgba(120,190,255,.6);}
 .abadge.bound{background:#2e6b28; color:#eaffd8;} .abadge.toxin{background:#1f3a12; color:#b8ff6a;} .abadge.invisible{background:#4a4f63; color:#eef;} .abadge.invincible{background:#a07a10; color:#fff6d0;}
