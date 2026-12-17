@@ -4697,7 +4697,31 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s1l-m19a": "The dunes sing, then swallow. From round 2, Quicksand takes units that end a round low.",
   "ui.s1l-m19e": "Pack Dry for the Widow Queen. Half fire damage, no Scorching, and its aim beats Sandstorm.",
   "ui.s1l-m20a": "Don't half-kill a camel. Below half Health, Rage doubles Attack, and it takes half damage.",
-  "ui.s1l-m20e": "World boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round."
+  "ui.s1l-m20e": "World boss ahead. From round 2, Mirage hands each side a fresh 1/1 Illusion every round.",
+  "ui.s1l-h1": "That's my road's end. My pack's too light for snow, and my boots know it.",
+  "ui.s1l-h2": "Ahead, a cat in a starry hat. Won't haggle, but the directions are free.",
+  "ui.s1l-h3": "Hello, walker! Starlight on the frost tonight. I walk the far roads, and you look ready.",
+  "ui.s1l-h4": "Stay close, then. [fire spirit: Warm company.] Shall we?",
+  "ui.s1l-m21a": "Foxes here fletch with frost! Ice Arrow Freezes its mark, and the Frozen can't act.",
+  "ui.s1l-m21e": "Hear that howl? The Alpha's wolves are a Pack: side by side, +1/+1 each per Pack point.",
+  "ui.s1l-m22a": "The bears here Hibernate: 2 rounds asleep, deaf to hits, then healed in full and +1/+1.",
+  "ui.s1l-m22e": "Hail at the Frost Warden's: from round 2, 1 ice a round on everyone. [fire spirit: Hide me.]",
+  "ui.s1l-m23a": "Look, starfish regrowing arms! A Regenerate unit heals itself every upkeep on the board.",
+  "ui.s1l-m23e": "The Pool Warden's Cove Tide breathes! From round 2, Flood lends Tide units Attack, Ebb Armor.",
+  "ui.s1l-m24a": "Porcupines with two bows! Twin Shot looses two arrows a round, each at a random enemy.",
+  "ui.s1l-m24e": "A Bounty raccoon leads the Roost Mother's: 2 Lumber to them on play, 2 to you when it dies.",
+  "ui.s1l-m25a": "Barracudas swell with every catch! Momentum adds Attack per kill. [fire spirit: So hungry.]",
+  "ui.s1l-m25e": "What a sky at the Reef Tyrant's! Turning wind, and from round 2, lightning on a unit a side.",
+  "ui.s1l-m26a": "Hear the picks? Mining earns Metal and Quarrying earns Stone, each turn the unit is Ready.",
+  "ui.s1l-m26e": "Loose stone over the Quarry Boss: 1 round in 4, a Landslide hits three columns for 3.",
+  "ui.s1l-m27a": "Squires' mounts Hasten a friend: each turn a neighbour gets Haste, Speed 2 while it lasts.",
+  "ui.s1l-m27e": "Rain and ice at the Marshal's! Every unit heals 2 a round, and Slippery spoils some swings.",
+  "ui.s1l-m28a": "Goats dance on these ledges! Field and terrain hazards pass a Mountain Climber by.",
+  "ui.s1l-m28e": "Echoes at the Warden's! From round 2, a unit a side is Frightened and skips its attack.",
+  "ui.s1l-m29a": "Even wolverines limp in here! Injured units arrive hurt, never below 1 Health, and can heal.",
+  "ui.s1l-m29e": "Sandstorm at the Valley Lord's: attacks at units miss 1 in 4, unless a Dry unit throws them.",
+  "ui.s1l-m30a": "These boars wallow in tar! Corrode's hits strip Armor for good; shells won't stay shells.",
+  "ui.s1l-m30e": "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
