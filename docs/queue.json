@@ -1047,9 +1047,9 @@
    "log": "docs/design/lead1-log-2026-12-17.md",
    "status": "done",
    "started": "2026-12-17T08:33:21",
-   "updated": "2026-12-17T12:05:16",
+   "updated": "2026-12-17T12:15:47",
    "last_log_line": "- Review ask (coordinator): merged batch-1023e (9ef969ac1, RELEASE1217C: BALROAD13 + BRUNLOCK1). Re-led 338 reference decks (tools/lead1/relead_refs_2026_12_17.js) and baked them (ref_decks.js --apply",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "BRUNLOCK1",
