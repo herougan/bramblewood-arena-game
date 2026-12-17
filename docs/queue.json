@@ -1129,11 +1129,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/balroad15.md",
    "log": "docs/design/balroad15-log-2026-12-17.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T20:16:12",
-   "updated": "2026-12-17T20:16:12",
-   "last_log_line": "",
-   "review": ""
+   "updated": "2026-12-17T21:46:57",
+   "last_log_line": "note), then the tests and smoke one at a time.",
+   "review": "SHIP"
   },
   {
    "id": "STORY1LINES",
@@ -1143,9 +1143,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/story1lines.md",
    "log": "docs/design/story1lines-log-2026-12-17.md",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T20:16:31",
-   "updated": "2026-12-17T20:16:31",
+   "updated": "2026-12-17T21:08:02",
    "last_log_line": "",
    "review": ""
   },
