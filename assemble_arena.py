@@ -60,6 +60,9 @@ app_src = open(SCRATCH + "arena_app.js", encoding="utf-8").read()
 # 2026-12-16 (package ROGUE3): the Expedition's run model (BramblewoodRogue, DOM-free) rides at the end of the app script: only the app's screens
 # call it, and the engine script sits at its 3.4 MB ceiling (tests/perf1205d). At the end, so the debug account bar stays the first statement.
 app_src += "\n" + open(SCRATCH + "bramblewood-rogue.js", encoding="utf-8").read()
+# 2026-12-18 (package UIUX1-G): the deck checks and Suggest swap (BramblewoodDeckCheck, DOM-free), here for the same two reasons (engine ceiling,
+# debug bar first); the deck editor reads window.BramblewoodDeckCheck when Suggest is pressed, never at load.
+app_src += "\n" + open(SCRATCH + "bramblewood-deckcheck.js", encoding="utf-8").read()
 app_src += "\n" + open(SCRATCH + "bramblewood-ui-story.js", encoding="utf-8").read()  # 2026-12-17 (STORY1-STAGE): StoryUI (defines functions only; the dialogue code calls it at run time)
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP
