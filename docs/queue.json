@@ -1064,6 +1064,20 @@
    "updated": "2026-12-17T08:59:56",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "STORY1GUIDES",
+   "kind": "package",
+   "branch": "batch-1023e",
+   "worktree": "/home/claude/bramblewood-arena-game",
+   "agent": "",
+   "brief": "/home/claude/briefs/story1guides.md",
+   "log": "-",
+   "status": "done",
+   "started": "2026-12-17T09:04:50",
+   "updated": "2026-12-17T09:37:15",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
