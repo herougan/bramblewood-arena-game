@@ -1,0 +1,1785 @@
+{
+ "_about": "MAPS4060 (2026-12-18) proposal, NOT applied: every fight deck of Maps 41-49 and the Ice Floes (72 fights) on the proposed lists, the skirmish rules of tools/skir1/lib_fight_2026_11_11.js (pool, size kept, 5-6 / 5-7 different cards, copies <= min(4, rarity cap), K14, kept cards, showcase leader, challenge boon) all passing, each map's first fight showing exactly its one premiere. Flavour first: a fight keeps its cards that stay on the map, then the map's own cards that share its animals and name, then carried singles. shieldOverride null = back on the Shield rule (variant B of the measures); shieldWas keeps the old value for a reversal. Apply: tools/lib_bramble.js writeNodeEdits for deck, but clear shieldOverride with its TRAILING comma: writeNodeEdits removes \", shieldOverride:N\" and breaks a line where a comment sits before the key (17-4 failed the build on the scratch branch). Leader edits by hand (below).",
+ "status": "proposal",
+ "nodeEdits": [
+  {
+   "map": "m10",
+   "key": "11-1",
+   "name": "Goat Trail Runners",
+   "kind": "skirmish",
+   "deck": {
+    "dung-beetle": 4,
+    "pika-hoarder": 1,
+    "scree-goat": 1,
+    "alpine-salamander": 3,
+    "apollo-butterfly": 3
+   },
+   "was": {
+    "pika-hoarder": 1,
+    "beaver-lumberjack": 1,
+    "yeti": 2,
+    "peak-condor": 4,
+    "flagellant-vulture": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 2
+  },
+  {
+   "map": "m10",
+   "key": "11-2",
+   "name": "Avalanche Ridge",
+   "kind": "skirmish",
+   "deck": {
+    "golden-eagle-diver": 3,
+    "apollo-butterfly": 3,
+    "eagle-owl-quartermaster": 1,
+    "ibex-rockcaller": 2,
+    "glasswing-moth": 2,
+    "nightshade-moth": 2
+   },
+   "was": {
+    "eagle-owl-quartermaster": 2,
+    "golden-eagle-diver": 4,
+    "beaver-lumberjack": 1,
+    "gannet-nestweaver": 1,
+    "yeti": 4,
+    "apollo-butterfly": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 1
+  },
+  {
+   "map": "m10",
+   "key": "11-3",
+   "name": "Cliffside Herd",
+   "kind": "skirmish",
+   "deck": {
+    "nightshade-moth": 4,
+    "anvil-thrush": 1,
+    "chamois-leaper": 3,
+    "eagle-owl-quartermaster": 1,
+    "golden-eagle-diver": 3
+   },
+   "was": {
+    "eagle-owl-quartermaster": 2,
+    "caldera-snow-leopard": 2,
+    "nightshade-moth": 3,
+    "anvil-thrush": 1,
+    "peak-condor": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 2
+  },
+  {
+   "map": "m10",
+   "key": "11-4",
+   "name": "Ridge Fork",
+   "kind": "skirmish",
+   "deck": {
+    "great-horned-owl": 3,
+    "nightshade-moth": 2,
+    "apollo-butterfly": 2,
+    "eagle-owl-quartermaster": 1,
+    "peregrine-stooper": 2,
+    "alpine-salamander": 2
+   },
+   "was": {
+    "nightshade-moth": 1,
+    "eagle-owl-quartermaster": 2,
+    "caldera-snow-leopard": 2,
+    "apollo-butterfly": 3,
+    "kittiwake-flock": 1,
+    "great-horned-owl": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 2
+  },
+  {
+   "map": "m10",
+   "key": "11-5",
+   "name": "West Ledge",
+   "kind": "elite",
+   "deck": {
+    "golden-eagle-diver": 3,
+    "ibex-rockcaller": 2,
+    "peregrine-stooper": 3,
+    "apollo-butterfly": 3,
+    "dung-beetle": 3,
+    "glasswing-moth": 2
+   },
+   "was": {
+    "golden-eagle-diver": 4,
+    "ibex-rockcaller": 2,
+    "apollo-butterfly": 2,
+    "gannet-nestweaver": 1,
+    "peak-condor": 3,
+    "yeti": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m10",
+   "key": "11-6",
+   "name": "East Ledge",
+   "kind": "elite",
+   "deck": {
+    "chamois-leaper": 4,
+    "nightshade-moth": 4,
+    "alpine-marmot": 1,
+    "alpine-swift": 1,
+    "himalayan-jumping-spider": 1,
+    "alpine-salamander": 3
+   },
+   "was": {
+    "chamois-leaper": 3,
+    "caldera-snow-leopard": 2,
+    "nightshade-moth": 4,
+    "peak-condor": 4,
+    "kittiwake-flock": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 16
+  },
+  {
+   "map": "m10",
+   "key": "11-7",
+   "name": "Eyrie Wardens",
+   "kind": "elite",
+   "deck": {
+    "eyrie-warden": 4,
+    "anvil-thrush": 1,
+    "golden-eagle-diver": 3,
+    "apollo-butterfly": 3,
+    "snowcock": 1,
+    "swamp-alligator": 1,
+    "dung-beetle": 3
+   },
+   "was": {
+    "eyrie-warden": 4,
+    "apollo-butterfly": 4,
+    "caldera-snow-leopard": 2,
+    "gannet-nestweaver": 1,
+    "anvil-thrush": 1,
+    "yeti": 3,
+    "kittiwake-flock": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 19
+  },
+  {
+   "map": "m10",
+   "key": "11-8",
+   "name": "Summit Approach",
+   "kind": "elite",
+   "deck": {
+    "caldera-snow-leopard": 2,
+    "nightshade-moth": 3,
+    "pika-hoarder": 1,
+    "golden-eagle-diver": 2,
+    "apollo-butterfly": 2,
+    "glasswing-moth": 2,
+    "peregrine-stooper": 2
+   },
+   "was": {
+    "caldera-snow-leopard": 2,
+    "golden-eagle-diver": 1,
+    "nightshade-moth": 4,
+    "apollo-butterfly": 3,
+    "gannet-nestweaver": 1,
+    "pika-hoarder": 1,
+    "yeti": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 9
+  },
+  {
+   "map": "m10",
+   "key": "11-9",
+   "name": "The Condor Sovereign",
+   "kind": "elite",
+   "deck": {
+    "peak-condor": 4,
+    "chamois-leaper": 4,
+    "nightshade-moth": 3,
+    "golden-eagle-diver": 3,
+    "eagle-owl-quartermaster": 1,
+    "alpine-marmot": 1,
+    "alpine-salamander": 3
+   },
+   "was": {
+    "peak-condor": 4,
+    "chamois-leaper": 4,
+    "eagle-owl-quartermaster": 3,
+    "golden-eagle-diver": 3,
+    "nightshade-moth": 4,
+    "gannet-nestweaver": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m10",
+   "key": "11-10",
+   "name": "The Avalanche Colossus",
+   "kind": "miniboss",
+   "deck": {
+    "great-horned-owl": 4,
+    "ibex-rockcaller": 2,
+    "yeti": 4,
+    "red-billed-chough": 1,
+    "anvil-thrush": 1,
+    "scree-goat": 1,
+    "golden-eagle-diver": 3
+   },
+   "was": {
+    "yeti": 2,
+    "great-horned-owl": 3,
+    "ibex-rockcaller": 2,
+    "red-billed-chough": 3,
+    "golden-eagle-diver": 3,
+    "caldera-snow-leopard": 2,
+    "anvil-thrush": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 73
+  },
+  {
+   "map": "m6",
+   "key": "17-1",
+   "name": "Ice Fang Patrol",
+   "kind": "skirmish",
+   "deck": {
+    "frostmoon-howler": 2,
+    "arctic-tern": 3,
+    "snow-bunting-archer": 3,
+    "ringed-seal": 3,
+    "arctic-fox-raider": 3
+   },
+   "was": {
+    "ringed-seal": 4,
+    "glacier-yak": 4,
+    "snow-bunting-archer": 4,
+    "arctic-tern": 1,
+    "snowshoe-hare": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m6",
+   "key": "17-2",
+   "name": "Frostbitten Pack",
+   "kind": "skirmish",
+   "deck": {
+    "ringed-seal": 3,
+    "snow-bunting-archer": 3,
+    "frostmoon-howler": 3,
+    "common-eider": 3,
+    "icefletch-fox": 3
+   },
+   "was": {
+    "ringed-seal": 4,
+    "lone-grey-wolf": 2,
+    "pinecone-sapper": 4,
+    "briarback-hedgehog": 1,
+    "snow-bunting-archer": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m6",
+   "key": "17-3",
+   "name": "Snowshoe Line",
+   "kind": "skirmish",
+   "deck": {
+    "ringed-seal": 4,
+    "icefletch-fox": 4,
+    "polar-bear": 1,
+    "snowshoe-hare": 3,
+    "frost-hare-sprinter": 1
+   },
+   "was": {
+    "polar-bear": 1,
+    "ringed-seal": 1,
+    "glacier-yak": 4,
+    "pinecone-sapper": 4,
+    "icefletch-fox": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m6",
+   "key": "17-4",
+   "name": "Lynx Ambush",
+   "kind": "skirmish",
+   "deck": {
+    "arctic-tern": 4,
+    "ringed-seal": 4,
+    "snow-bunting-archer": 4,
+    "snowshoe-hare": 1,
+    "musk-ox-matriarch": 3,
+    "trickster-fox": 3
+   },
+   "was": {
+    "arctic-tern": 1,
+    "pinecone-sapper": 4,
+    "ringed-seal": 2,
+    "glacier-yak": 4,
+    "snow-bunting-archer": 4,
+    "snowshoe-hare": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m6",
+   "key": "17-5",
+   "name": "Musk Ox Bulwark",
+   "kind": "elite",
+   "deck": {
+    "glacier-yak": 3,
+    "yeti-tracker": 2,
+    "arctic-tern": 3,
+    "ringed-seal": 2,
+    "musk-ox-matriarch": 2,
+    "snow-bunting-archer": 2
+   },
+   "was": {
+    "glacier-yak": 4,
+    "ringed-seal": 2,
+    "elderhorn-monarch": 1,
+    "cataphract-destrier": 1,
+    "snow-bunting-archer": 4,
+    "arctic-tern": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m6",
+   "key": "17-6",
+   "name": "Glacier Herd",
+   "kind": "elite",
+   "deck": {
+    "elderhorn-monarch": 4,
+    "ringed-seal": 3,
+    "snowshoe-hare": 1,
+    "snow-bunting-archer": 3,
+    "common-eider": 3,
+    "trickster-fox": 3,
+    "yeti-tracker": 3
+   },
+   "was": {
+    "elderhorn-monarch": 4,
+    "ringed-seal": 3,
+    "warhorse-charger": 1,
+    "pinecone-sapper": 3,
+    "glacier-yak": 4,
+    "snow-bunting-archer": 4,
+    "snowshoe-hare": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 1
+  },
+  {
+   "map": "m6",
+   "key": "17-7",
+   "name": "Alpha Howler's Den",
+   "kind": "elite",
+   "deck": {
+    "arctic-tern": 4,
+    "frostmoon-howler": 3,
+    "ringed-seal": 4,
+    "snowshoe-hare": 1,
+    "snow-owl-sentinel": 1,
+    "common-eider": 3,
+    "icefletch-fox": 3
+   },
+   "was": {
+    "pinecone-sapper": 4,
+    "arctic-tern": 1,
+    "ringed-seal": 3,
+    "glacier-yak": 4,
+    "snow-bunting-archer": 4,
+    "snowshoe-hare": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m6",
+   "key": "17-8",
+   "name": "The Walrus Icebreaker",
+   "kind": "miniboss",
+   "deck": {
+    "walrus-icebreaker": 2,
+    "arctic-tern": 4,
+    "ashwing-ptarmigan": 1,
+    "musk-ox-matriarch": 3,
+    "trickster-fox": 3,
+    "yeti-tracker": 3
+   },
+   "was": {
+    "walrus-icebreaker": 1,
+    "lone-grey-wolf": 2,
+    "wolfsbane-harrier": 3,
+    "ringed-seal": 4,
+    "arctic-tern": 2,
+    "snow-bunting-archer": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mi",
+   "key": "17-A-1",
+   "name": "Frost Tunnel",
+   "kind": "skirmish",
+   "deck": {
+    "arctic-fox-raider": 3,
+    "arc-bat": 2,
+    "glacier-yak": 3,
+    "ringed-seal": 2,
+    "snow-ermine": 1,
+    "arctic-cod": 2
+   },
+   "was": {
+    "arc-bat": 1,
+    "arctic-fox-raider": 3,
+    "glacier-yak": 5,
+    "greenland-shark": 1,
+    "ringed-seal": 2,
+    "snow-ermine": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 21
+  },
+  {
+   "map": "mi",
+   "key": "17-A-2",
+   "name": "Glacier Gut",
+   "kind": "skirmish",
+   "deck": {
+    "glacier-yak": 3,
+    "ringed-seal": 3,
+    "lemming-swarm": 3,
+    "arc-bat": 3,
+    "riptide-eel": 1,
+    "badger-berserker": 2
+   },
+   "was": {
+    "ringed-seal": 4,
+    "arc-bat": 2,
+    "glacier-yak": 4,
+    "arctic-fox-raider": 1,
+    "lemming-swarm": 3,
+    "riptide-eel": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 21
+  },
+  {
+   "map": "mi",
+   "key": "17-A-3",
+   "name": "The Rime Hall",
+   "kind": "skirmish",
+   "deck": {
+    "badger-berserker": 3,
+    "shoal-shark": 3,
+    "glacier-yak": 3,
+    "lemming-swarm": 2,
+    "ringed-seal": 2,
+    "beluga": 1
+   },
+   "was": {
+    "badger-berserker": 3,
+    "beluga": 1,
+    "ringed-seal": 3,
+    "glacier-yak": 2,
+    "shoal-shark": 1,
+    "lemming-swarm": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 21
+  },
+  {
+   "map": "mi",
+   "key": "17-A-5",
+   "name": "Snow Den",
+   "kind": "skirmish",
+   "deck": {
+    "arctic-fox-raider": 3,
+    "lemming-swarm": 3,
+    "arc-bat": 3,
+    "ringed-seal": 3,
+    "arctic-cod": 2
+   },
+   "was": {
+    "arctic-fox-raider": 3,
+    "lemming-swarm": 4,
+    "arc-bat": 2,
+    "ringed-seal": 4,
+    "greenland-shark": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 21
+  },
+  {
+   "map": "mi",
+   "key": "17-A-6",
+   "name": "Lemming Run",
+   "kind": "skirmish",
+   "deck": {
+    "lemming-swarm": 4,
+    "glacier-yak": 4,
+    "badger-berserker": 3,
+    "beluga": 1,
+    "arc-bat": 3
+   },
+   "was": {
+    "lemming-swarm": 5,
+    "glacier-yak": 4,
+    "arctic-fox-raider": 3,
+    "arc-bat": 2,
+    "beluga": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 5
+  },
+  {
+   "map": "mi",
+   "key": "17-A-7",
+   "name": "The Blue Vault",
+   "kind": "elite",
+   "deck": {
+    "glacier-yak": 3,
+    "badger-berserker": 3,
+    "lemming-swarm": 4,
+    "ringed-seal": 3,
+    "chipmunk-hoarder": 3
+   },
+   "was": {
+    "glacier-yak": 4,
+    "lemming-swarm": 4,
+    "badger-berserker": 3,
+    "arctic-fox-raider": 2,
+    "ringed-seal": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 21
+  },
+  {
+   "map": "mi",
+   "key": "17-A-4",
+   "name": "The Hollow King",
+   "kind": "miniboss",
+   "deck": {
+    "greenland-shark": 3,
+    "moon-jelly": 1,
+    "pincushion-urchin": 1,
+    "shoal-shark": 4,
+    "lemming-swarm": 4,
+    "beluga": 1,
+    "ice-crawler": 3
+   },
+   "was": {
+    "greenland-shark": 3,
+    "ringed-seal": 4,
+    "moon-jelly": 1,
+    "beluga": 1,
+    "arctic-fox-raider": 3,
+    "pincushion-urchin": 1,
+    "lemming-swarm": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 44
+  },
+  {
+   "map": "m22",
+   "key": "22-5",
+   "name": "The Geyser Field",
+   "kind": "skirmish",
+   "deck": {
+    "ember-jackal": 3,
+    "ashwing-ptarmigan": 3,
+    "cinder-gecko": 3,
+    "lava-lizard": 2,
+    "cinder-stoker": 2,
+    "sulfur-vent-crab": 2
+   },
+   "was": {
+    "cinder-gecko": 2,
+    "spitfire-sawfly-grubs": 4,
+    "ember-jackal": 3,
+    "glacier-wolf-pack": 2,
+    "glacier-yak": 1,
+    "ashwing-ptarmigan": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m22",
+   "key": "22-1",
+   "name": "Snowmelt Switchbacks",
+   "kind": "skirmish",
+   "deck": {
+    "scree-goat": 3,
+    "ice-petrel": 2,
+    "cinder-stoker": 2,
+    "ashwing-ptarmigan": 2,
+    "cinder-gecko": 2,
+    "glacier-yak": 1
+   },
+   "was": {
+    "ashwing-ptarmigan": 2,
+    "ice-petrel": 3,
+    "cinder-gecko": 1,
+    "scree-goat": 4,
+    "badger-berserker": 1,
+    "glacier-yak": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 5
+  },
+  {
+   "map": "m22",
+   "key": "22-2",
+   "name": "Steam Vents",
+   "kind": "skirmish",
+   "deck": {
+    "cinder-gecko": 4,
+    "glacier-wolf-pack": 4,
+    "ice-petrel": 4,
+    "scree-goat": 4,
+    "woodland-brawler": 2
+   },
+   "was": {
+    "cinder-gecko": 4,
+    "spitfire-sawfly-grubs": 4,
+    "glacier-wolf-pack": 4,
+    "ice-petrel": 4,
+    "caldera-snow-leopard": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m22",
+   "key": "22-3",
+   "name": "Frozen Lava Flow",
+   "kind": "skirmish",
+   "deck": {
+    "glacier-wolf-pack": 4,
+    "ice-petrel": 4,
+    "scree-goat": 4,
+    "glacier-yak": 1,
+    "ur-elk": 2,
+    "lava-lizard": 1
+   },
+   "was": {
+    "glacier-wolf-pack": 4,
+    "scree-goat": 4,
+    "glacier-yak": 1,
+    "caldera-snow-leopard": 2,
+    "ice-petrel": 4,
+    "fumarole-ibex": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 1
+  },
+  {
+   "map": "m22",
+   "key": "22-4",
+   "name": "Hailstone Ridge",
+   "kind": "skirmish",
+   "deck": {
+    "badger-berserker": 3,
+    "glacier-wolf-pack": 4,
+    "caldera-snow-leopard": 2,
+    "ashwing-ptarmigan": 3,
+    "cinder-gecko": 4,
+    "ice-petrel": 4
+   },
+   "was": {
+    "ashwing-ptarmigan": 3,
+    "badger-berserker": 3,
+    "scree-goat": 4,
+    "ice-petrel": 3,
+    "cinder-gecko": 3,
+    "glacier-wolf-pack": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 6
+  },
+  {
+   "map": "m22",
+   "key": "22-6",
+   "name": "Ashfall Cornice",
+   "kind": "elite",
+   "deck": {
+    "caldera-snow-leopard": 2,
+    "glacier-wolf-pack": 3,
+    "scree-goat": 3,
+    "ashwing-ptarmigan": 3,
+    "sulfur-vent-crab": 3
+   },
+   "was": {
+    "caldera-snow-leopard": 2,
+    "ashwing-ptarmigan": 3,
+    "glacier-wolf-pack": 3,
+    "grave-grin-hyena": 3,
+    "scree-goat": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m22",
+   "key": "22-7",
+   "name": "The Steam Wall",
+   "kind": "elite",
+   "deck": {
+    "tardigrade": 3,
+    "glacier-wolf-pack": 4,
+    "cinder-gecko": 4,
+    "scree-goat": 3,
+    "caldera-wyrm": 1,
+    "woodland-brawler": 2
+   },
+   "was": {
+    "tardigrade": 2,
+    "spitfire-sawfly-grubs": 3,
+    "cinder-gecko": 3,
+    "glacier-wolf-pack": 3,
+    "scree-goat": 4,
+    "caldera-snow-leopard": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m22",
+   "key": "22-8",
+   "name": "The Rimeheart Mammoth",
+   "kind": "boss",
+   "deck": {
+    "grave-grin-hyena": 4,
+    "tardigrade": 3,
+    "permafrost-mammoth": 4,
+    "ice-petrel": 4,
+    "bramblewood-macaque": 1,
+    "dust-hyena": 1,
+    "frost-thistle-lynx": 1
+   },
+   "was": {
+    "tardigrade": 2,
+    "ravenous-wolverine": 3,
+    "grave-grin-hyena": 1,
+    "glacier-wolf-pack": 4,
+    "ice-petrel": 3,
+    "spitfire-sawfly-grubs": 4,
+    "rot-swollen-carcass": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mbb",
+   "key": "35-1",
+   "name": "Stem Thicket",
+   "kind": "skirmish",
+   "deck": {
+    "porcupine-roller": 4,
+    "rainmaker-frog": 3,
+    "badger-sapper": 4,
+    "muntjac-barker": 3
+   },
+   "was": {
+    "porcupine-roller": 4,
+    "badger-sapper": 5,
+    "boar-rampager": 3,
+    "tusked-vanguard": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mbb",
+   "key": "35-2",
+   "name": "Quill Path",
+   "kind": "skirmish",
+   "deck": {
+    "muntjac-barker": 3,
+    "badger-sapper": 3,
+    "porcupine-roller": 4,
+    "bamboo-pit-viper": 3,
+    "bamboo-rat": 3
+   },
+   "was": {
+    "badger-sapper": 4,
+    "porcupine-roller": 4,
+    "muntjac-barker": 4,
+    "boar-rampager": 2,
+    "tusked-vanguard": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mbb",
+   "key": "35-3",
+   "name": "Mist in the Stalks",
+   "kind": "skirmish",
+   "deck": {
+    "muntjac-barker": 4,
+    "badger-sapper": 4,
+    "porcupine-roller": 4,
+    "red-panda": 4
+   },
+   "was": {
+    "porcupine-roller": 4,
+    "muntjac-barker": 4,
+    "badger-sapper": 5,
+    "boar-rampager": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mbb",
+   "key": "35-4",
+   "name": "Boar Wallow",
+   "kind": "elite",
+   "deck": {
+    "boar-rampager": 3,
+    "badger-sapper": 4,
+    "porcupine-roller": 3,
+    "takin": 2
+   },
+   "was": {
+    "boar-rampager": 3,
+    "porcupine-roller": 1,
+    "badger-sapper": 4,
+    "muntjac-barker": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mbb",
+   "key": "35-5",
+   "name": "Sett Under the Roots",
+   "kind": "skirmish",
+   "deck": {
+    "badger-sapper": 4,
+    "woodpecker-sapper": 1,
+    "porcupine-roller": 4,
+    "bamboo-pit-viper": 3,
+    "bamboo-rat": 3
+   },
+   "was": {
+    "badger-sapper": 5,
+    "porcupine-roller": 4,
+    "muntjac-barker": 1,
+    "tusked-vanguard": 3,
+    "boar-rampager": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 5
+  },
+  {
+   "map": "mbb",
+   "key": "35-6",
+   "name": "The Quill Wall",
+   "kind": "elite",
+   "deck": {
+    "porcupine-roller": 4,
+    "badger-sapper": 3,
+    "rainmaker-frog": 3,
+    "red-panda": 3,
+    "takin": 2
+   },
+   "was": {
+    "porcupine-roller": 4,
+    "badger-sapper": 4,
+    "boar-rampager": 2,
+    "tusked-vanguard": 2,
+    "muntjac-barker": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mbb",
+   "key": "35-7",
+   "name": "The Bamboo Brawler",
+   "kind": "miniboss",
+   "deck": {
+    "bamboo-pit-viper": 4,
+    "bamboo-rat": 4,
+    "acorn-pelter-squirrel": 1,
+    "bullet-ant-sentry": 1,
+    "cone-cutter-squirrel": 1,
+    "rainmaker-frog": 4,
+    "red-panda": 3
+   },
+   "was": {
+    "boar-rampager": 3,
+    "tusked-vanguard": 3,
+    "badger-sapper": 4,
+    "muntjac-barker": 4,
+    "porcupine-roller": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 98
+  },
+  {
+   "map": "m23",
+   "key": "23-5",
+   "name": "Under the Walls",
+   "kind": "skirmish",
+   "deck": {
+    "siege-rhino": 2,
+    "badger-trench-digger": 5,
+    "pack-mule": 1,
+    "beetle-battering-ram": 2,
+    "balloon-archer": 3,
+    "cape-buffalo-bulwark": 3
+   },
+   "was": {
+    "badger-trench-digger": 5,
+    "beetle-battering-ram": 2,
+    "lodge-engineer": 1,
+    "mouse-sapper": 3,
+    "siege-rhino": 2,
+    "rinkhals-spitter": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 67
+  },
+  {
+   "map": "m23",
+   "key": "23-1",
+   "name": "The Picket Line",
+   "kind": "skirmish",
+   "deck": {
+    "siege-rhino": 2,
+    "village-miller": 2,
+    "howdah-archers": 3,
+    "badger-trench-digger": 3,
+    "beetle-battering-ram": 2,
+    "proboscis-monkey": 1
+   },
+   "was": {
+    "badger-trench-digger": 5,
+    "howdah-archers": 3,
+    "pack-mule": 1,
+    "beetle-battering-ram": 2,
+    "siege-rhino": 1,
+    "proboscis-monkey": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 79
+  },
+  {
+   "map": "m23",
+   "key": "23-2",
+   "name": "Trench Works",
+   "kind": "skirmish",
+   "deck": {
+    "testudo-tortoise": 3,
+    "beetle-battering-ram": 2,
+    "badger-trench-digger": 4,
+    "pangolin-roller": 1,
+    "meerkat-burrower": 3,
+    "secretary-bird-stomper": 3
+   },
+   "was": {
+    "badger-trench-digger": 5,
+    "beetle-battering-ram": 2,
+    "bison-bulldozer": 1,
+    "mouse-sapper": 1,
+    "pack-mule": 1,
+    "testudo-tortoise": 3,
+    "pangolin-roller": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 10
+  },
+  {
+   "map": "m23",
+   "key": "23-3",
+   "name": "Elephant Road",
+   "kind": "skirmish",
+   "deck": {
+    "siege-rhino": 2,
+    "howdah-archers": 3,
+    "mouse-sapper": 1,
+    "beetle-battering-ram": 2,
+    "badger-trench-digger": 4,
+    "sworn-shieldbearer": 4
+   },
+   "was": {
+    "badger-trench-digger": 2,
+    "beetle-battering-ram": 2,
+    "howdah-archers": 3,
+    "siege-rhino": 2,
+    "testudo-tortoise": 3,
+    "mouse-sapper": 3,
+    "pack-mule": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 75
+  },
+  {
+   "map": "m23",
+   "key": "23-4",
+   "name": "Siege Camp",
+   "kind": "skirmish",
+   "deck": {
+    "siege-rhino": 2,
+    "howdah-archers": 3,
+    "beetle-battering-ram": 2,
+    "balloon-archer": 4,
+    "cape-buffalo-bulwark": 3,
+    "meerkat-burrower": 3
+   },
+   "was": {
+    "badger-trench-digger": 5,
+    "beetle-battering-ram": 2,
+    "howdah-archers": 3,
+    "pangolin-roller": 1,
+    "siege-rhino": 2,
+    "testudo-tortoise": 3,
+    "pack-mule": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 81
+  },
+  {
+   "map": "m23",
+   "key": "23-6",
+   "name": "The Elephant Line",
+   "kind": "elite",
+   "deck": {
+    "siege-rhino": 2,
+    "howdah-archers": 2,
+    "bison-bulldozer": 1,
+    "mouse-sapper": 1,
+    "pangolin-roller": 1,
+    "secretary-bird-stomper": 2,
+    "sworn-shieldbearer": 2,
+    "village-miller": 2
+   },
+   "was": {
+    "badger-trench-digger": 1,
+    "beetle-battering-ram": 2,
+    "bison-bulldozer": 1,
+    "howdah-archers": 3,
+    "mouse-sapper": 1,
+    "war-elephant": 1,
+    "siege-rhino": 2,
+    "pangolin-roller": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 113
+  },
+  {
+   "map": "m23",
+   "key": "23-7",
+   "name": "The Barbican",
+   "kind": "elite",
+   "deck": {
+    "siege-rhino": 2,
+    "bison-bulldozer": 1,
+    "mouse-sapper": 1,
+    "pangolin-roller": 1,
+    "raccoon-bandit": 1,
+    "balloon-archer": 4,
+    "cape-buffalo-bulwark": 3,
+    "meerkat-burrower": 4
+   },
+   "was": {
+    "badger-trench-digger": 5,
+    "beetle-battering-ram": 2,
+    "bison-bulldozer": 1,
+    "howdah-archers": 3,
+    "mouse-sapper": 2,
+    "pangolin-roller": 1,
+    "siege-rhino": 2,
+    "war-elephant": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 119
+  },
+  {
+   "map": "m23",
+   "key": "23-8",
+   "name": "Marshal Tuskwell",
+   "kind": "miniboss",
+   "deck": {
+    "siege-rhino": 2,
+    "marshal-tuskwell": 1,
+    "triumvirate": 1,
+    "bison-bulldozer": 1,
+    "pangolin-roller": 1,
+    "secretary-bird-stomper": 3,
+    "sworn-shieldbearer": 4,
+    "village-miller": 3
+   },
+   "was": {
+    "beetle-battering-ram": 2,
+    "bison-bulldozer": 1,
+    "howdah-archers": 3,
+    "mouse-sapper": 1,
+    "pangolin-roller": 3,
+    "siege-rhino": 2,
+    "war-elephant": 1,
+    "rinkhals-spitter": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 75
+  },
+  {
+   "map": "m24",
+   "key": "24-1",
+   "name": "Breach the Gate",
+   "kind": "skirmish",
+   "deck": {
+    "mallard-halberdier": 3,
+    "tax-collector-teal": 3,
+    "elderhorn-monarch": 2,
+    "acacia-giraffe": 1,
+    "badger-trench-digger": 1
+   },
+   "was": {
+    "duckling-squadron": 3,
+    "elderhorn-monarch": 2,
+    "lodge-engineer": 1,
+    "mallard-halberdier": 2,
+    "tax-collector-teal": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 69
+  },
+  {
+   "map": "m24",
+   "key": "24-2",
+   "name": "The Bailey",
+   "kind": "skirmish",
+   "deck": {
+    "mallard-halberdier": 3,
+    "duckling-squadron": 4,
+    "elderhorn-monarch": 4,
+    "tax-collector-teal": 3,
+    "howdah-archers": 1,
+    "beetle-battering-ram": 1
+   },
+   "was": {
+    "duckling-squadron": 5,
+    "elderhorn-monarch": 3,
+    "howdah-archers": 1,
+    "mallard-halberdier": 3,
+    "ore-smelter-mole": 1,
+    "tax-collector-teal": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 82
+  },
+  {
+   "map": "m24",
+   "key": "24-3",
+   "name": "The Counting House",
+   "kind": "skirmish",
+   "deck": {
+    "mallard-halberdier": 3,
+    "duckling-squadron": 3,
+    "elderhorn-monarch": 2,
+    "tax-collector-teal": 2,
+    "howdah-archers": 1,
+    "cape-buffalo-bulwark": 1
+   },
+   "was": {
+    "elderhorn-monarch": 1,
+    "howdah-archers": 1,
+    "lodge-engineer": 1,
+    "mallard-halberdier": 3,
+    "tax-collector-teal": 4,
+    "duckling-squadron": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 69
+  },
+  {
+   "map": "m24",
+   "key": "24-4",
+   "name": "The Courtyard Fountain",
+   "kind": "skirmish",
+   "deck": {
+    "gilded-swan-knight": 1,
+    "caddisfly-casemaker": 3,
+    "mallard-halberdier": 3,
+    "duckling-squadron": 4,
+    "elderhorn-monarch": 3
+   },
+   "was": {
+    "duckling-squadron": 5,
+    "elderhorn-monarch": 4,
+    "mallard-halberdier": 3,
+    "gilded-swan-knight": 1,
+    "balloon-archer": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 83
+  },
+  {
+   "map": "m24",
+   "key": "24-5",
+   "name": "The Battlements",
+   "kind": "skirmish",
+   "deck": {
+    "battlement-heron": 3,
+    "mallard-halberdier": 3,
+    "duckling-squadron": 3,
+    "tax-collector-teal": 3,
+    "caddisfly-casemaker": 3
+   },
+   "was": {
+    "battlement-heron": 3,
+    "mallard-halberdier": 3,
+    "duckling-squadron": 5,
+    "elderhorn-monarch": 2,
+    "tax-collector-teal": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 77
+  },
+  {
+   "map": "m24",
+   "key": "24-6",
+   "name": "The Gilded Guard",
+   "kind": "elite",
+   "deck": {
+    "iron-warden": 1,
+    "gilded-swan-knight": 1,
+    "land-tiller": 1,
+    "badger-trench-digger": 1,
+    "mallard-halberdier": 3,
+    "caddisfly-casemaker": 2,
+    "duckling-squadron": 3
+   },
+   "was": {
+    "gilded-swan-knight": 1,
+    "iron-warden": 1,
+    "lodge-engineer": 1,
+    "elderhorn-monarch": 2,
+    "badger-trench-digger": 1,
+    "land-tiller": 1,
+    "duckling-squadron": 5
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m24",
+   "key": "24-7",
+   "name": "The Treasury",
+   "kind": "elite",
+   "deck": {
+    "iron-warden": 1,
+    "mallard-halberdier": 3,
+    "badger-trench-digger": 1,
+    "raccoon-bandit": 1,
+    "siege-rhino": 1,
+    "caddisfly-casemaker": 2,
+    "tax-collector-teal": 2
+   },
+   "was": {
+    "duckling-squadron": 4,
+    "iron-warden": 1,
+    "mallard-halberdier": 3,
+    "tax-collector-teal": 2,
+    "balloon-archer": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "m24",
+   "key": "24-8",
+   "name": "The Magnate Duck",
+   "kind": "miniboss",
+   "deck": {
+    "gilded-swan-knight": 1,
+    "magnate-duck": 1,
+    "iron-warden": 1,
+    "badger-trench-digger": 1,
+    "mallard-halberdier": 3,
+    "stoat-cutthroat": 1,
+    "duckling-squadron": 4,
+    "tax-collector-teal": 3
+   },
+   "was": {
+    "gilded-swan-knight": 1,
+    "iron-warden": 1,
+    "lodge-engineer": 1,
+    "tax-collector-teal": 3,
+    "duckling-squadron": 4,
+    "badger-trench-digger": 1,
+    "mallard-halberdier": 3,
+    "magnate-duck": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 2
+  },
+  {
+   "map": "mcm",
+   "key": "26-1",
+   "name": "Spice Row",
+   "kind": "skirmish",
+   "deck": {
+    "tithe-collector": 4,
+    "crown-pretender": 3,
+    "dune-packrat": 1,
+    "magpie-collector": 3,
+    "alley-cat": 3
+   },
+   "was": {
+    "tithe-collector": 4,
+    "dune-packrat": 3,
+    "cunning-vixen": 4,
+    "raccoon-bandit": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": null
+  },
+  {
+   "map": "mcm",
+   "key": "26-2",
+   "name": "Camel Yard",
+   "kind": "skirmish",
+   "deck": {
+    "dromedary": 4,
+    "elephant": 4,
+    "magpie-collector": 3,
+    "gravel-mole": 1,
+    "howdah-archers": 1,
+    "drongo-mocker": 3
+   },
+   "was": {
+    "dromedary": 4,
+    "elephant": 4,
+    "gravel-mole": 4,
+    "howdah-archers": 2,
+    "magpie-collector": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": null
+  },
+  {
+   "map": "mcm",
+   "key": "26-3",
+   "name": "Pickpocket Alley",
+   "kind": "skirmish",
+   "deck": {
+    "cunning-vixen": 4,
+    "raccoon-bandit": 1,
+    "magpie-collector": 4,
+    "alley-cat": 3,
+    "dune-packrat": 1,
+    "dromedary": 3
+   },
+   "was": {
+    "cunning-vixen": 4,
+    "magpie-collector": 4,
+    "raccoon-warlord": 3,
+    "dune-packrat": 2,
+    "raccoon-bandit": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": null
+  },
+  {
+   "map": "mcm",
+   "key": "26-4",
+   "name": "The Gate Toll",
+   "kind": "elite",
+   "deck": {
+    "raccoon-warlord": 4,
+    "prospector-mole": 4,
+    "tithe-collector": 3,
+    "caustic-scorpion": 1
+   },
+   "was": {
+    "raccoon-warlord": 3,
+    "prospector-mole": 3,
+    "tithe-collector": 3,
+    "caustic-scorpion": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": null
+  },
+  {
+   "map": "mcm",
+   "key": "26-5",
+   "name": "Grain Hall",
+   "kind": "skirmish",
+   "deck": {
+    "prospector-mole": 4,
+    "buzzed-chipmunk": 3,
+    "gravel-mole": 1,
+    "elephant": 4,
+    "rinkhals-spitter": 3
+   },
+   "was": {
+    "prospector-mole": 5,
+    "gravel-mole": 5,
+    "elephant": 5
+   },
+   "shieldOverride": null,
+   "shieldWas": null
+  },
+  {
+   "map": "mcm",
+   "key": "26-6",
+   "name": "The Bazaar Guard",
+   "kind": "elite",
+   "deck": {
+    "elephant": 4,
+    "tithe-collector": 3,
+    "caustic-scorpion": 1,
+    "howdah-archers": 1,
+    "buzzed-chipmunk": 3,
+    "crown-pretender": 3
+   },
+   "was": {
+    "elephant": 4,
+    "howdah-archers": 3,
+    "caustic-scorpion": 4,
+    "tithe-collector": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": null
+  },
+  {
+   "map": "mcm",
+   "key": "26-7",
+   "name": "The Caravan Master",
+   "kind": "miniboss",
+   "deck": {
+    "raccoon-warlord": 4,
+    "dromedary": 4,
+    "raccoon-bandit": 1,
+    "prospector-mole": 3,
+    "tithe-collector": 3,
+    "magpie-collector": 3
+   },
+   "was": {
+    "raccoon-warlord": 3,
+    "dromedary": 4,
+    "magpie-collector": 3,
+    "prospector-mole": 4,
+    "raccoon-bandit": 2,
+    "tithe-collector": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": null
+  },
+  {
+   "map": "mo",
+   "key": "0-B-1",
+   "name": "Thorn Path",
+   "kind": "skirmish",
+   "deck": {
+    "strangler-vine": 2,
+    "hedgehog-herbalist": 3,
+    "praying-mantis-striker": 2,
+    "firetail-trickster": 2,
+    "barkplate-beetle": 1,
+    "beetle-grunt": 2
+   },
+   "was": {
+    "barkplate-beetle": 1,
+    "earthworm": 1,
+    "firetail-trickster": 3,
+    "hedgehog-herbalist": 3,
+    "stoat-cutthroat": 1,
+    "strangler-vine": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mo",
+   "key": "0-B-2",
+   "name": "The Briar Ring",
+   "kind": "skirmish",
+   "deck": {
+    "smoke-raccoon": 3,
+    "beetle-grunt": 3,
+    "firetail-trickster": 3,
+    "carrion-fly-swarm": 3,
+    "glow-worm": 2
+   },
+   "was": {
+    "beetle-grunt": 4,
+    "farm-dog": 1,
+    "firetail-trickster": 3,
+    "stoat-cutthroat": 3,
+    "smoke-raccoon": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mo",
+   "key": "0-B-3",
+   "name": "Root Gate",
+   "kind": "skirmish",
+   "deck": {
+    "strangler-vine": 3,
+    "carrion-fly-swarm": 3,
+    "glow-worm": 4,
+    "beetle-grunt": 4,
+    "firetail-trickster": 3,
+    "hedgehog-herbalist": 3
+   },
+   "was": {
+    "beetle-grunt": 4,
+    "carrion-fly-swarm": 3,
+    "firetail-trickster": 3,
+    "garden-tiger-moth": 4,
+    "glow-worm": 3,
+    "strangler-vine": 3
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mo",
+   "key": "0-B-4",
+   "name": "The Old Bramble",
+   "kind": "miniboss",
+   "deck": {
+    "ent": 3,
+    "hedgehog-herbalist": 3,
+    "glow-worm": 3,
+    "moonlit-assassin-bug": 3,
+    "night-watchman": 3
+   },
+   "was": {
+    "ent": 3,
+    "stoat-cutthroat": 2,
+    "glow-worm": 3,
+    "hedgehog-herbalist": 3,
+    "beetle-grunt": 4
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mif",
+   "key": "22-A-1",
+   "name": "Open Lead",
+   "kind": "skirmish",
+   "deck": {
+    "harp-seal-pup": 4,
+    "harbor-seal": 4,
+    "narwhal-lancer": 4,
+    "ringed-seal": 4
+   },
+   "was": {
+    "harp-seal-pup": 5,
+    "narwhal-lancer": 5,
+    "harbor-seal": 4,
+    "ringed-seal": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mif",
+   "key": "22-A-2",
+   "name": "Seal Hole",
+   "kind": "skirmish",
+   "deck": {
+    "harbor-seal": 4,
+    "ice-petrel": 3,
+    "narwhal-lancer": 3,
+    "bearded-seal": 3,
+    "ringed-seal": 3
+   },
+   "was": {
+    "harbor-seal": 5,
+    "harp-seal-pup": 3,
+    "narwhal-lancer": 4,
+    "ice-petrel": 2,
+    "elderhorn-monarch": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mif",
+   "key": "22-A-3",
+   "name": "The Haul-out",
+   "kind": "elite",
+   "deck": {
+    "narwhal-lancer": 3,
+    "arctic-tern": 4,
+    "harbor-seal": 4,
+    "walrus-icebreaker": 2,
+    "beluga": 3
+   },
+   "was": {
+    "narwhal-lancer": 5,
+    "harbor-seal": 5,
+    "harp-seal-pup": 4,
+    "arctic-tern": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mif",
+   "key": "22-A-4",
+   "name": "Narwhal Pod",
+   "kind": "elite",
+   "deck": {
+    "narwhal-lancer": 3,
+    "harbor-seal": 3,
+    "ringed-seal": 3,
+    "beluga": 3,
+    "snow-owl-sentinel": 1,
+    "arctic-tern": 3
+   },
+   "was": {
+    "harp-seal-pup": 5,
+    "narwhal-lancer": 4,
+    "harbor-seal": 2,
+    "ringed-seal": 1,
+    "elderhorn-monarch": 2,
+    "glacier-yak": 2
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  },
+  {
+   "map": "mif",
+   "key": "22-A-5",
+   "name": "The Floe Hunter",
+   "kind": "boss",
+   "deck": {
+    "ice-petrel": 3,
+    "polar-bear": 2,
+    "arctic-tern": 3,
+    "narwhal-lancer": 3,
+    "bearded-seal": 2,
+    "snow-owl-sentinel": 1,
+    "beluga": 2
+   },
+   "was": {
+    "harbor-seal": 5,
+    "narwhal-lancer": 3,
+    "harp-seal-pup": 3,
+    "arctic-tern": 1,
+    "ice-petrel": 1,
+    "snow-ermine": 2,
+    "siege-rhino": 1
+   },
+   "shieldOverride": null,
+   "shieldWas": 0
+  }
+ ],
+ "leaderEdits": [
+  {
+   "map": "m23",
+   "key": "23-8",
+   "leaders": [
+    "marshal-tuskwell",
+    "triumvirate"
+   ],
+   "was": [
+    "marshal-tuskwell",
+    "war-elephant"
+   ],
+   "why": "two war elephants on the war map (owner 12-16 23:47, PHIL1-2): the War Elephant stays 23-8's first-clear reward but leaves the fight; Triumvirate (Dictator) leads beside the Marshal"
+  },
+  {
+   "map": "m10",
+   "key": "11-5",
+   "leaders": [
+    "peregrine-stooper"
+   ],
+   "showcase": "peregrine-stooper",
+   "was": {
+    "leaders": [
+     "golden-eagle-diver"
+    ],
+    "showcase": "golden-eagle-diver"
+   },
+   "why": "P2: two eagle-led fights on Eyrie Heights (11-5, 11-7); the West Ledge is the falcon's"
+  }
+ ],
+ "keptRewardsOutOfFights": {
+  "war-elephant": "23-8 reward, not in any deck",
+  "lone-grey-wolf": "17-8 reward, not in any deck (two special wolves on Wolfsbane: P2)"
+ },
+ "slack": {
+  "maps": {
+   "m24": [
+    "24-6:duckling-squadron",
+    "24-7:tax-collector-teal",
+    "24-8:duckling-squadron",
+    "24-8:tax-collector-teal"
+   ]
+  },
+  "why": "the skir1 reuse line (a card in at most half the map's fights) +1 for these own cards: Goldfeather Keep's rewards (Battlements heron, Iron Warden, Swan Knight) may not sit in other fights, so its first fights draw on two own cards once more (as docs/balance/skir1/slack-2026-11-11.json allows on a thin list)"
+ },
+ "measures": {
+  "reference": "the Map reference decks as baked (built 12-03 for an older order: rebuild them first, plan section 7)",
+  "seed": 7300,
+  "games": 400,
+  "baseline": {
+   "run": 50111745975,
+   "file": "docs/balance/skirmish-pass-maps4060-base.jsonl",
+   "inBand": 10,
+   "within10": 12,
+   "beyond20": 50,
+   "fights": 72
+  },
+  "A_listsDecks": {
+   "run": 50117098948,
+   "commit": "9b7c0ba4d (maps4060-try)",
+   "file": "docs/balance/skirmish-pass-maps4060-A.jsonl",
+   "inBand": 11,
+   "within10": 14,
+   "beyond20": 41
+  },
+  "B_plusShieldRule": {
+   "run": 50117558789,
+   "commit": "bd8caafb0 (maps4060-try)",
+   "file": "docs/balance/skirmish-pass-maps4060-B.jsonl",
+   "inBand": 11,
+   "within10": 21,
+   "beyond20": 28
+  },
+  "B_seed9100": {
+   "run": 50118108405,
+   "commit": "bd8caafb0 (maps4060-try)",
+   "file": "docs/balance/skirmish-pass-maps4060-B9100.jsonl",
+   "inBand": 16,
+   "within10": 18,
+   "beyond20": 29
+  }
+ },
+ "checks": {
+  "skir1Rules": "72 fights, 0 breaks (scratch build)",
+  "philosophy": "P2 and P4 clean on Maps 41-49 (scratch build)",
+  "skalign": "Maps 41-49: MISSING 0, BEFORE PREMIER 0; TO REMOVE: Siege [hardenHit darksight] (as before), Wolfsbane [keenEye] (the Yeti Tracker)"
+ }
+}
