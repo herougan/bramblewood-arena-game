@@ -1,0 +1,184 @@
+{
+ "aurelia": {
+  "name": "Matriarch Aurelia",
+  "source": "art/cards/sunthroat-courier.png",
+  "status": "cut",
+  "model": "u2net",
+  "area": 0.182,
+  "body": 1.0,
+  "height": 0.727,
+  "file": "art/portraits/aurelia.png",
+  "dim": "art/portraits/aurelia-dim.png"
+ },
+ "beetle": {
+  "name": "Sister Carapace",
+  "source": "art/npc/beetle.png",
+  "status": "cut",
+  "model": "u2net",
+  "area": 0.169,
+  "body": 1.0,
+  "height": 0.727,
+  "file": "art/portraits/beetle.png",
+  "dim": "art/portraits/beetle-dim.png"
+ },
+ "frog": {
+  "name": "Croaker, a pond warden",
+  "source": "art/npc/frog.png",
+  "status": "cut",
+  "model": "u2net",
+  "area": 0.235,
+  "body": 1.0,
+  "height": 0.672,
+  "file": "art/portraits/frog.png",
+  "dim": "art/portraits/frog-dim.png"
+ },
+ "golem": {
+  "name": "Cobble, the Forge golem",
+  "source": "art/npc/golem.png",
+  "status": "cut",
+  "model": "isnet-general-use",
+  "area": 0.483,
+  "body": 1.0,
+  "height": 0.891,
+  "file": "art/portraits/golem.png",
+  "dim": "art/portraits/golem-dim.png"
+ },
+ "hedgehog": {
+  "name": "Thimble the hedgehog",
+  "source": "art/npc/hedgehog.png",
+  "status": "cut",
+  "model": "u2net",
+  "area": 0.198,
+  "body": 1.0,
+  "height": 0.672,
+  "file": "art/portraits/hedgehog.png",
+  "dim": "art/portraits/hedgehog-dim.png"
+ },
+ "heron": {
+  "name": "Old Heron Wade",
+  "source": "art/npc/heron.png",
+  "status": "framed",
+  "model": "u2net",
+  "area": 0.113,
+  "body": 1.0,
+  "height": 0.609,
+  "why": "area"
+ },
+ "mole": {
+  "name": "Pip, a lost mole",
+  "source": "art/npc/mole.png",
+  "status": "framed",
+  "model": "isnet-general-use",
+  "area": 0.397,
+  "body": 1.0,
+  "height": 0.664,
+  "why": "eye: rock debris at top left and a cropped body"
+ },
+ "mouse": {
+  "name": "Burdock the courier mouse",
+  "source": "art/npc/mouse.png",
+  "status": "framed",
+  "model": "u2net",
+  "area": 0.074,
+  "body": 1.0,
+  "height": 0.273,
+  "why": "area,height"
+ },
+ "otternarian": {
+  "name": "Brother Ripple, the otternarian",
+  "source": "art/npc/otternarian.png",
+  "status": "cut",
+  "model": "u2net",
+  "area": 0.218,
+  "body": 1.0,
+  "height": 0.734,
+  "file": "art/portraits/otternarian.png",
+  "dim": "art/portraits/otternarian-dim.png"
+ },
+ "peddler": {
+  "name": "Old Cinder, the Ember Peddler",
+  "source": "art/cards/quarry-mole.png",
+  "status": "framed",
+  "model": "u2net",
+  "area": 0.033,
+  "body": 0.77,
+  "height": 0.289,
+  "why": "area,body,height"
+ },
+ "shieldback": {
+  "name": "High Marshal Shieldback",
+  "source": "art/cards/otter-shieldback.png",
+  "status": "cut",
+  "model": "u2net",
+  "area": 0.35,
+  "body": 1.0,
+  "height": 0.766,
+  "file": "art/portraits/shieldback.png",
+  "dim": "art/portraits/shieldback-dim.png"
+ },
+ "silverstream": {
+  "name": "Queen Silverstream",
+  "source": "art/cards/river-warden.png",
+  "status": "cut",
+  "model": "isnet-general-use",
+  "area": 0.305,
+  "body": 1.0,
+  "height": 0.602,
+  "file": "art/portraits/silverstream.png",
+  "dim": "art/portraits/silverstream-dim.png"
+ },
+ "swiftpaw": {
+  "name": "Captain Swiftpaw",
+  "source": "art/cards/otter-scout.png",
+  "status": "cut",
+  "model": "u2net",
+  "area": 0.326,
+  "body": 1.0,
+  "height": 0.797,
+  "file": "art/portraits/swiftpaw.png",
+  "dim": "art/portraits/swiftpaw-dim.png"
+ },
+ "thistle-baron": {
+  "name": "The Thistle Baron",
+  "source": "art/cards/thistle-baron.png",
+  "status": "cut",
+  "model": "isnet-general-use",
+  "area": 0.278,
+  "body": 1.0,
+  "height": 0.75,
+  "file": "art/portraits/thistle-baron.png",
+  "dim": "art/portraits/thistle-baron-dim.png"
+ },
+ "traveller": {
+  "name": "The Wandering Traveller",
+  "source": "art/cards/wandering-traveller.png",
+  "status": "cut",
+  "model": "isnet-general-use",
+  "area": 0.382,
+  "body": 1.0,
+  "height": 0.875,
+  "file": "art/portraits/traveller.png",
+  "dim": "art/portraits/traveller-dim.png"
+ },
+ "vesper": {
+  "name": "Warlord Vesper",
+  "source": "art/cards/crimson-wing-duelist-cadet.png",
+  "status": "cut",
+  "model": "isnet-general-use",
+  "area": 0.247,
+  "body": 1.0,
+  "height": 0.75,
+  "file": "art/portraits/vesper.png",
+  "dim": "art/portraits/vesper-dim.png"
+ },
+ "whisper": {
+  "name": "Whisper-of-Ash",
+  "source": "art/cards/voidfeather-scout.png",
+  "status": "framed",
+  "model": "u2net",
+  "area": 0.535,
+  "body": 1.0,
+  "height": 0.836,
+  "why": "eye: moon and stars kept as background"
+ }
+}

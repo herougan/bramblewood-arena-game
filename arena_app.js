@@ -18240,7 +18240,9 @@ function rollPackCastle(){ // 3% a basic pack: a castle from a map you've reache
 function castleUnlocked(ch){
   if(ch && ch.drop) return ownedDropCastles().has(ch.id);
   if(!ch || !ch.unlockMap) return true;
-  try{ const m = CONQUEST_MAPS.find(x=> x.id===ch.unlockMap); const b = m && m.nodes.find(n=> n.kind==='boss' || n.kind==='finalboss'); return !!(b && (loadConquestProgress().completed||[]).includes(conquestNodeId(m.id, b.key))); }catch(e){ return false; }
+  // 2026-12-17 (BRUNLOCK1): the map's ender first, as the spare drop and the road read it; only Maps 10 and 15 end in a "boss" node,
+  // so 18 of the 20 map brambles never opened (their maps end in an elite, mini-boss or world boss).
+  try{ const m = CONQUEST_MAPS.find(x=> x.id===ch.unlockMap); const b = m && (m.nodes.find(n=> n.ender) || m.nodes.find(n=> n.kind==='boss' || n.kind==='finalboss')); return !!(b && (loadConquestProgress().completed||[]).includes(conquestNodeId(m.id, b.key))); }catch(e){ return false; }
 }
 const CASTLE_LIMIT_MAX = 25; // castles break past 20 (2026-10-12), with advanced materia
 function castleLevelOf(id){ return Math.max(0, Math.min(CASTLE_LIMIT_MAX, (myCastleLevels && myCastleLevels[id])|0)); }
