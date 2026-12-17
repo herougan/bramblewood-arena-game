@@ -13,8 +13,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const T = rd('arena_template.html'), A = rd('arena_app.js'), V = rd('bramblewood-fx-v.js');
 ok(!/\.fxv-lowrain\{|fxvLowRain|lowRainSync|M\.lowRain/.test(T + A + V), 'the streak sheet (.fxv-lowrain, lowRain, lowRainSync) is gone');
 ok(!/\.fxv-f-rain/.test(T + V) && !/FIELD = \{rain:/.test(V), 'the pixel rain columns (.fxv-f-rain) are gone');
-ok(/\.board-card \.rain-drops\{display:none !important;\}/.test(T) && !/data-fx="high"\] \.board-card \.rain-drops/.test(T), 'the per-card drops never show');
-{ const svg = decodeURIComponent((T.match(/\.field-fx\.field-rain > i\{[^}]*url\("data:image\/svg\+xml,([^"]*)"/) || [, ''])[1]), ls = [...svg.matchAll(/x1=['"]([\d.]+)['"] y1=['"]([\d.]+)['"] x2=['"]([\d.]+)['"] y2=['"]([\d.]+)['"]/g)];
+{ const svg = decodeURIComponent((T.match(/\.field-fx\.field-rain > i\{[^}]*url\("data:image\/svg\+xml,([^"]*)"/) || [, ''])[1]), ls = [...svg.matchAll(/line x1=['"]([\d.]+)['"] y1=['"]([\d.]+)['"] x2=['"]([\d.]+)['"] y2=['"]([\d.]+)['"]/g)];
   const angs = [...new Set(ls.map(l=> Math.round(Math.atan2(+l[1] - +l[3], +l[4] - +l[2]) * 180 / Math.PI)))];
   ok(ls.length >= 12 && angs.length === 1 && angs[0] === 12, 'the one rain sheet: every drop in its tile leans the same 12deg (' + ls.length + ' drops, angles ' + angs + ')'); }
 ok(!/\.rain-drops/.test(T), 'the dead per-card .rain-drops rule is gone');
@@ -34,7 +33,7 @@ const OWNJS = "adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature
 const FIGHT = rain=> "(async()=>{ switchTab('play'); startConquestMatch('m1','0-1',{skipEnergyCost:true,noAmbush:true}); await new Promise(r=> setTimeout(r, 2800)); const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 1200)); "
   + (rain ? "window.matchIsRainy = ()=> true; renderMatchUI(); " : "") + "await new Promise(r=> setTimeout(r, 1000)); return 1; })()";
 const LAYERS = `(()=>{ const bf = document.getElementById('battlefieldEl'), vis = e=> getComputedStyle(e).display !== 'none';
-  const drops = [...bf.querySelectorAll('.field-rain > i')], ang = drops.length ? (()=>{ const u = decodeURIComponent((getComputedStyle(drops[0]).backgroundImage.match(/svg\+xml,([^"')]*)/) || [, ''])[1]); return [...new Set([...u.matchAll(/x1=['"]([\d.]+)['"] y1=['"]([\d.]+)['"] x2=['"]([\d.]+)['"] y2=['"]([\d.]+)['"]/g)].map(l=> Math.round(Math.atan2(l[1] - l[3], l[4] - l[2]) * 180 / Math.PI)))]; })() : [];
+  const drops = [...bf.querySelectorAll('.field-rain > i')], ang = drops.length ? (()=>{ const u = decodeURIComponent((getComputedStyle(drops[0]).backgroundImage.match(/svg\+xml,([^"')]*)/) || [, ''])[1]); return [...new Set([...u.matchAll(/line x1=['"]([\d.]+)['"] y1=['"]([\d.]+)['"] x2=['"]([\d.]+)['"] y2=['"]([\d.]+)['"]/g)].map(l=> Math.round(Math.atan2(l[1] - l[3], l[4] - l[2]) * 180 / Math.PI)))]; })() : [];
   return {field: bf.querySelectorAll('.field-rain').length, old: bf.querySelectorAll('.fxv-lowrain, .fxv-f-rain').length, cardDrops: [...bf.querySelectorAll('.rain-drops')].filter(vis).length,
     shader: !!bf.querySelector('canvas.bw-shader-battle'), n: drops.length, ang, running: drops.length ? drops[0].getAnimations().some(a=> a.playState === 'running') : false}; })()`;
 (async ()=>{
