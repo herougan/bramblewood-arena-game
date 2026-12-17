@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '35f011848526', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
+const BUILD_ID = 'e7b464c6a13d', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17910,7 +17910,7 @@ const CONQUEST_MAPS = [
       { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:36, hqHp:16, deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"horseshoe-crab":1,"orca-vanguard":2,"reef-shark":1}             },
       { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:36, deck:{"cave-centipede":4,"cave-pseudoscorpion":5,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}               },
       { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:54, deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1}             },
-      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:108, deck:{"goliath-tentacle":1,"cave-pseudoscorpion":5,"cave-cricket":4,"dolphin-knight":3,"orca-vanguard":3}                   },
+      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:108, deck:{"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}                     },
     ]},
   { id:"mfj", unlockAfter:"mbk", mapField:{field:"frozen"}, name:"The Frozen Fjord", icon:"🏔️", blurb:"Cold water between black cliffs — ice that shatters at a glance and whales under the floes.", sequential:true,
     nodes: [
