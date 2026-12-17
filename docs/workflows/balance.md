@@ -36,6 +36,13 @@ In this order; each step settles before the next leans on it, and a later step n
 - Run simulations alone on the machine (2 cores). Never run them alongside other agents' builds or test suites.
 - Every number in a report comes from a run in this session or a saved result file named in the report.
 - Never bend a rule to get green (RETRO1, 2026-12-11: twice in one night). `refit.ownerCards` holds only the owner's own cards (his list or the worklist's owner column), never a card that tested over cap; no test gets an exemption to pass; when the price tool refuses a change (e.g. a terrain skill's cut, SKILL2-4), raise a decision in `docs/decisions.json` instead of going around it. A card that will not fit goes back under the cap and is reported weak.
+- **Road levers, in order (RETRO 2026-12-17: BALROAD14 broke two settled owner rules in one day, both named in its brief):**
+  1. deck swaps from the map's own list (skirmish choice rules);
+  2. small card number lifts on cards first met there (owner 12-17: "overbalance the cards there abit"; no Maps 0-20 content);
+  3. list changes.
+  - **Not levers:** per-fight Enemy levels, which follow the schedule (BAL2-1, owner 10-24: "use our agreed philosophy and schedule, not my balancing"; again 12-17), and new Shields above the rule for difficulty (B10; tests/level-curve caps the count at 50).
+  - Lowering a Shield or level for a too-hard fight is fine (ROADFIX8-2).
+  - A brief that names a lever off this list is wrong: say so instead of using it.
 - Changes to card stats follow `card-data.md`. Changes to the formula update `bramblewood-budget.js` and its test (`tests/level-curve-2026-10-19.js`, `tests/forge-curve-2026-10-19.js`).
 
 ## Measuring a skill's worth: the standard test (owner, 2026-10-21 16:33)
