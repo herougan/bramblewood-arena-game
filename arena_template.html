@@ -3029,22 +3029,8 @@
   .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+1){color:var(--health);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n+2){color:var(--accent);} .tfx-funky .tfx-dance > [aria-hidden]:nth-child(3n){color:var(--attack);}
   @media (prefers-reduced-motion: reduce){ .tfx, .tfx > *{animation:none !important;} }
   html[data-fx="none"] .tfx, html[data-fx="none"] .tfx > *{animation:none !important;}
-  /* Raindrops on cards (2026-10-07): see isWetField(). A tall layer of droplets slides slowly down
-     inside each card's art box (transform only). Each card's drops start at a different point. */
-  .board-card .rain-drops{display:none;} html[data-fx="high"] .board-card .rain-drops{display:block; position:absolute; inset:0; overflow:hidden; border-radius:inherit; pointer-events:none; z-index:3;}
-  html[data-fx="high"] .board-card .rain-drops::before{content:''; position:absolute; left:0; right:0; top:-100%; height:200%; pointer-events:none; z-index:2; opacity:.85;
-    background-image:
-      radial-gradient(3.4px 5px at 18% 12%, rgba(235,248,255,.95), rgba(160,210,240,.55) 60%, transparent 70%),
-      radial-gradient(2.8px 4.2px at 64% 27%, rgba(235,248,255,.9), rgba(160,210,240,.5) 60%, transparent 70%),
-      radial-gradient(3.6px 5.4px at 82% 46%, rgba(235,248,255,.95), rgba(160,210,240,.55) 60%, transparent 70%),
-      radial-gradient(2.6px 3.8px at 36% 63%, rgba(235,248,255,.85), rgba(160,210,240,.45) 60%, transparent 70%),
-      radial-gradient(3px 4.6px at 52% 84%, rgba(235,248,255,.9), rgba(160,210,240,.5) 60%, transparent 70%),
-      linear-gradient(180deg, transparent 0 40%, rgba(200,230,255,.10) 41%, transparent 43%);
-    background-size:100% 50%; background-repeat:repeat-y; animation:cardRain 7s linear infinite;}
-  html[data-fx="high"] .board-card:nth-child(2n) .rain-drops::before{animation-duration:9s; animation-delay:-3s;}
-  html[data-fx="high"] .board-card:nth-child(3n) .rain-drops::before{animation-duration:8s; animation-delay:-5s;}
-  @keyframes cardRain{from{transform:translateY(0);} to{transform:translateY(50%);}}
-  @media (prefers-reduced-motion: reduce){ .board-card .rain-drops{display:none !important;} }
+  /* 2026-12-17 (RAINFX1): the per-card raindrops (High) are gone: one rain layer, one angle. */
+  .board-card .rain-drops{display:none !important;}
   /* Seasonal maps (2026-10-07): see currentSeason(). One overlay per map, plain alpha, no blending. */
   .season-veil{position:absolute; inset:0; z-index:3; pointer-events:none; border-radius:inherit;}
   .season-veil.season-autumn{background:radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgba(170,80,20,.26) 100%);}
@@ -7499,9 +7485,9 @@
   .lava-geyser.is-water:not(.is-splash) .lg-col{animation:geyserQuick .55s cubic-bezier(.2,.9,.3,1) forwards;}
   .lava-geyser.is-water:not(.is-splash) b{animation-duration:.6s;}
   @keyframes geyserQuick{0%{transform:scaleY(.2); opacity:0;} 14%{transform:scaleY(1.05); opacity:1;} 55%{opacity:.85;} 100%{transform:scaleY(.7); opacity:0;}}
-  .field-snow{container-type:size; position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; border-radius:inherit;}
+  .field-snow{contain:strict; position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; border-radius:inherit;}
   .field-snow i{position:absolute; top:-14px; color:#fff; font-style:normal; opacity:.85; text-shadow:0 0 4px rgba(180,220,255,.9); animation:fieldSnow linear infinite;}
-  @keyframes fieldSnow{0%{translate:0 0; rotate:0deg;} 100%{translate:var(--dx,0px) calc(104cqh + 14px); rotate:240deg;}} /* 2026-12-16 (package LAG3, LAGSCAN1 #5): the fall is a translate (container height in cqh), not an animated top: no layout per flake per frame */
+  @keyframes fieldSnow{0%{translate:0 0; rotate:0deg;} 100%{translate:var(--dx,0px) calc(var(--rh, 520px) + 14px); rotate:240deg;}} /* 2026-12-17 (FIELDPERF1): px from --rh, not cqh (a container-unit keyframe was re-resolved every frame) */ /* 2026-12-16 (package LAG3, LAGSCAN1 #5): the fall is a translate (container height in cqh), not an animated top: no layout per flake per frame */
   .ice-pulse{position:absolute; inset:-14%; border-radius:18%; pointer-events:none; z-index:9;
     background:radial-gradient(closest-side, rgba(255,255,255,.0) 40%, rgba(200,240,255,.85) 62%, rgba(120,200,255,.55) 78%, transparent 100%);
     box-shadow:0 0 22px rgba(160,220,255,.9), inset 0 0 18px rgba(255,255,255,.8); animation:icePulse .75s cubic-bezier(.2,.8,.3,1) forwards;}
@@ -7511,14 +7497,15 @@
   /* Field looks (2026-10-09) */
   .field-fx{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:3; border-radius:inherit;}
   .field-rain i{position:absolute; top:-20px; width:1.5px; height:18px; background:linear-gradient(180deg, transparent, rgba(190,225,255,.85)); border-radius:1px; animation:fieldRain linear infinite; rotate:12deg;}
-  @keyframes fieldRain{to{translate:-28px calc(var(--rh, 520px) + 20px);}} /* 2026-12-08 (PERF1208): was top:105%, which laid out all 36 drops every frame; translate runs on the compositor (--rh = the overlay height in px, set by fieldOverlayHTML) */
-  .field-rain{background:linear-gradient(180deg, rgba(60,90,130,.18), rgba(60,90,130,.06));}
-  .field-fog span{position:absolute; inset:-20% -40%; background:radial-gradient(ellipse at 30% 50%, rgba(235,240,245,.3), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(225,232,240,.24), transparent 55%); animation:fieldFog 22s ease-in-out infinite alternate; filter:blur(6px);}
+  @keyframes fieldRain{to{translate:calc(var(--rh, 520px) * -.2126 - 4px) calc(var(--rh, 520px) + 20px);}} /* 2026-12-17 (RAINFX1): the slide follows the 12deg lean (tan 12deg = .2126), so drops fall along their length */ /* 2026-12-08 (PERF1208): was top:105%, which laid out all 36 drops every frame; translate runs on the compositor (--rh = the overlay height in px, set by fieldOverlayHTML) */
+  .field-rain{background:linear-gradient(180deg, rgba(60,90,130,.18), rgba(60,90,130,.06)); contain:strict;}
+  .field-rain.is-paused i{animation-play-state:paused;}
+  .field-fog span{position:absolute; inset:-20% -40%; background:radial-gradient(ellipse at 30% 50%, rgba(235,240,245,.3), transparent 60%), radial-gradient(ellipse at 75% 40%, rgba(225,232,240,.24), transparent 55%); animation:fieldFog 22s ease-in-out infinite alternate;} /* 2026-12-17 (FIELDPERF1): no blur filter on the animated mist (the gradients are already soft) */
   .field-fog span:nth-child(2){animation-duration:31s; animation-delay:-9s; opacity:.8; top:10%;}
   .field-fog span:nth-child(3){animation-duration:40s; animation-delay:-20s; opacity:.6; top:-10%;}
   @keyframes fieldFog{0%{translate:-12% 0;} 100%{translate:12% 2%;}}
   .field-heat{background:linear-gradient(0deg, rgba(255,120,30,.22), rgba(255,170,60,.05) 60%, transparent); animation:fieldHeatGlow 3.2s ease-in-out infinite;}
-  .field-heat i{position:absolute; bottom:-30px; width:26px; height:60px; border-radius:50%; background:radial-gradient(ellipse, rgba(255,210,150,.35), transparent 70%); filter:blur(3px); animation:fieldHeat 5s ease-in infinite;}
+  .field-heat i{position:absolute; bottom:-30px; width:26px; height:60px; border-radius:50%; background:radial-gradient(ellipse, rgba(255,210,150,.35), transparent 70%); animation:fieldHeat 5s ease-in infinite;}
   @keyframes fieldHeat{0%{transform:translateY(0) scaleX(1); opacity:0;} 30%{opacity:.9;} 100%{transform:translateY(-260px) scaleX(1.8); opacity:0;}}
   @keyframes fieldHeatGlow{0%,100%{opacity:.75;} 50%{opacity:1;}}
   .field-moon{background:radial-gradient(circle at 85% 12%, rgba(200,215,255,.35), rgba(40,60,120,.25) 40%, rgba(10,20,50,.25));}
@@ -9953,20 +9940,7 @@
   .board-card .card-tile .nm, .hand-strip .card-tile .nm, #handStrip .card-tile .nm, .drag-ghost-host .card-tile .nm{filter:none !important; box-shadow:0 1px 2px rgba(0,0,0,.35);}
   body.in-fight #atmoTint{mix-blend-mode:normal !important; opacity:.12 !important; z-index:9000;}
 
-  /* Rain on the battlefield without shaders (Effects Low / None; the shader draws its own when it's on, FX.V's pixel rain at Medium and up).
-     2026-12-05 (package PERF1205): was a ::after whose 17 (Low: 9) gradient layers slid by animating background-position, so the whole board repainted every frame
-     (about 2 paints a frame, 4x the raster work of a dry fight). Now one child div (FX.V.lowRain, fx-v.js) holding one 420 x 480 tile of 9 thin streaks, moved by a
-     translate loop (compositor only, stepped at 30 fps, paused while a round resolves). Streaks are at the old Low weight (0.6px, 9 of the 17); the three parallax
-     speeds became one (about 600 px/s, the old mean); a different random scatter. CSS only, no script per frame. */
-  .fxv-lowrain{position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; border-radius:inherit; contain:strict;}
-  .fxv-lowrain > i{position:absolute; left:-12%; right:-12%; top:-480px; bottom:0; opacity:.3; transform:skewX(-14deg); will-change:transform; background-repeat:repeat; background-size:420px 480px;
-    background-image:radial-gradient(ellipse .6px 9px at 262px 284px, rgba(214,230,250,0.46) 0 40%, transparent 100%),radial-gradient(ellipse .6px 12px at 66px 192px, rgba(214,230,250,0.37) 0 40%, transparent 100%),radial-gradient(ellipse .6px 14px at 76px 24px, rgba(214,230,250,0.72) 0 40%, transparent 100%),radial-gradient(ellipse .6px 9px at 32px 405px, rgba(214,230,250,0.73) 0 40%, transparent 100%),radial-gradient(ellipse .6px 13px at 228px 52px, rgba(214,230,250,0.53) 0 40%, transparent 100%),radial-gradient(ellipse .6px 11px at 403px 217px, rgba(214,230,250,0.25) 0 40%, transparent 100%),radial-gradient(ellipse .6px 9px at 171px 411px, rgba(214,230,250,0.72) 0 40%, transparent 100%),radial-gradient(ellipse .6px 15px at 300px 350px, rgba(214,230,250,0.54) 0 40%, transparent 100%),radial-gradient(ellipse .6px 11px at 362px 131px, rgba(214,230,250,0.44) 0 40%, transparent 100%);
-    animation:fxvLowRain .8s steps(24) infinite;}
-  /* 2026-12-05 (TESTFIX29): the loop moves `transform` alone (the lean rides in both keyframes): the `translate` property beside a static `transform` and will-change:translate
-     got no compositor layer in CI's Chromium 141 headless shell (no GPU), so the sheet repainted at every step (135 paints in 2 s); one transform property composites everywhere */
-  @keyframes fxvLowRain{from{transform:translate(0,0) skewX(-14deg);} to{transform:translate(0,480px) skewX(-14deg);}}
-  .fxv-lowrain.is-paused > i{animation-play-state:paused;}
-  @media (prefers-reduced-motion:reduce){ .fxv-lowrain > i{animation:none;} }
+  /* 2026-12-17 (RAINFX1): the board's one rain is .field-rain (field looks below); the old streak sheet .fxv-lowrain is gone. */
   .battlefield.is-raining{box-shadow:inset 0 0 0 999px rgba(40,60,90,.10);}
 
   /* ===== Skill effects (bramblewood-skillfx.js, 2026-10-06) ===== */
