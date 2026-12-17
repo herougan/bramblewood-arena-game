@@ -30,8 +30,8 @@ function game(ctx, g, deal){
 }
 
 // a) the player's leader: who may lead, the default, the choice kept on the deck
-{ const D = B.CARD_DEFS_BASELINE, dm = D['drowned-matriarch'];
-  ok(dm && dm.rarity === 'uncommon' && dm.effects.leader, 'Drowned Matriarch: Uncommon with the Leader skill (it may lead: canLeadDef)');
+{ const D = B.CARD_DEFS_BASELINE, dm = D['legate-of-rivergate']; // 2026-12-17 (LEAD1-1): the Drowned Matriarch lost its Natural Leader passive; the Legate (Rare, faction) keeps it
+  ok(dm && dm.rarity === 'rare' && dm.effects.leader, 'Legate of Rivergate: Rare with the Leader skill (it may lead: canLeadDef)');
   ok(/function canLeadDef\(d\)\{[\s\S]{0,200}effects\.leader \|\| d\.effects\.dictator\)\) return true;/.test(app), 'canLeadDef: the Leader skill makes any rarity a leader');
   ok(/return 'wandering-traveller';\n\}/.test(app) && /var DECK_DEFAULT_LEADER_ID = 'wandering-traveller';/.test(app), 'no leader chosen: the Wandering Traveller leads (loadMyLeader, DECK_DEFAULT_LEADER_ID)');
   ok(/else \{ myLeaderId = id \|\| null; saveMyLeader\(\); \}/.test(app) && /d\.leaderId = myLeaderId;\n  saveMyDecks\(\);/.test(app), 'the picker writes the choice onto the active deck (it sticks)');

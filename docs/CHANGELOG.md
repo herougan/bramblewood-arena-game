@@ -1,3 +1,10 @@
+## 2026-12-17 Package LEAD1 - natural leaders on Maps 0-40 down to 4; why the Thistle Baron led; DECKS3 proposal
+- **Players:** Old Shell, Old Snapjaw, Heron Hag, Echo Matriarch, Drowned Matriarch, Reef Admiral, Pride Queen and Alpha Howler no longer lead your deck (Natural Leader removed); they stay on their maps and may still lead CPU fights. Leaders by Map 40: the Wandering Traveller, your faction's Legate of Rivergate / Gold-throat Elder (Map 14), the Yeti Chieftain (Map 40); Heroic+ cards still lead by rank (LEAD1-1).
+- **Baron:** not over its budget (91% of N, card test ok); the optimiser picked the top score with no variety rule and 5 of its 7 Baron picks were within noise. No retune.
+- **Measure:** the 8 maps involved, 61 fights on identical seeds: 60 unchanged, 17-8 32.5 -> 30 (green). `docs/balance/skirmish-pass-lead1-*.jsonl`.
+- **Open:** reference decks still name the old leaders (ladder 250 / 400, Random 88 / 105; tests/fix6 flags it) and 8 PvP test decks lead with Old Shell / Reef Admiral: a re-lead needs arena_app.js. `castleUnlocked` misses maps that end in an elite / mini-boss / world boss (18 of 20 unlock brambles never open).
+- **Files:** `canonical/cards.json`, `docs/decisions.json`, tests bal9 / fix6 / relprep1 / rogue4, `docs/design/lead1-2026-12-17.md`, log `docs/design/lead1-log-2026-12-17.md`.
+
 ## 2026-12-17 Owner calls (08:22) - SECREV2 applied, the 11-27 pause lifted, story and reference notes
 - **Live database:** SECREV2's SQL applied 08:35 on the owner's "ApplyIt" (name length cap; growth limits on feedback, match logs, decks, refused saves and guilds; anon write grants removed; private live-match / invite topics, inert until a client package). Players see nothing. PERFTEL1 is not applied yet (the database tool's confirmation went unanswered); SECREV3 waits until after 19:00 (a day after its client).
 - **Rules:** the 11-27 pause on map-list, pack, Special and reward changes is lifted (continue skill). `docs/evaluation-protocol.md` section 2 records his note that each map is read with its own reference deck.

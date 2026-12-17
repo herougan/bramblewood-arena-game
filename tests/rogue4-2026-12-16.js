@@ -170,7 +170,7 @@ ok(/app_src \+= "\\n" \+ open\(SCRATCH \+ "bramblewood-rogue\.js"/.test(fs.readF
   ok(!P.spy.unlock.length && save(ls).meta.pick && save(ls).meta.pick.o.length === 3, 'nothing granted, the pick still waits');
   put(['hero', 'constructor', 'kittiwake-flock']);
   ok(P.expeditionClaimPick(0) === null && P.expeditionClaimPick(1) === null && !P.spy.unlock.length, 'the Hero and a prototype key refused');
-  ok(P.expeditionPickOk('kittiwake-flock') && !P.expeditionPickOk('alpha-howler') && !P.expeditionPickOk('__proto__'), 'a run card passes; a Leader and a prototype key do not');
+  ok(P.expeditionPickOk('kittiwake-flock') && !P.expeditionPickOk('yeti-chieftain') /* 2026-12-17 (LEAD1-1): Alpha Howler lost its Natural Leader passive; the Yeti Chieftain keeps it */ && !P.expeditionPickOk('__proto__'), 'a run card passes; a Leader and a prototype key do not');
   ok(P.expeditionClaimPick(2) === 'kittiwake-flock' && P.spy.unlock.length === 1 && P.spy.unlock[0][1] === 'expedition', 'a good id is granted once, through unlockCardForPlayer');
   const s = save(ls); ok(s.meta.pick === null && s.meta.n.pickWeek === 2919 && P.expeditionClaimPick(2) === null && P.spy.unlock.length === 1, 'the week is claimed; no second grant'); }
 
