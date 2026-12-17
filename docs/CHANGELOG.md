@@ -1,5 +1,5 @@
 ## 2026-12-17 Package BRUNLOCK1 - map brambles open when their map's last fight is beaten
-- **Players:** 18 of the 20 brambles that a map unlocks never opened for anyone. The game looked for a fight marked "boss", but those maps end in an elite, a mini-boss or a world boss (only Maps 10 and 12 end in a "boss"). Now each map bramble opens when its map's ender is beaten, the same fight that already gave a spare copy at rank S. Players who have already beaten those enders find the brambles open on their next visit.
+- **Players:** 18 of the 20 brambles that a map unlocks never opened for anyone. The game looked for a fight marked "boss", but those maps end in an elite, a mini-boss or a world boss (only Maps 10 and 15 end in a "boss"). Now each map bramble opens when its map's ender is beaten, the same fight that already gave a spare copy at rank S. Players who have already beaten those enders find the brambles open on their next visit.
 - **Code:** `castleUnlocked` reads the map's `ender` node first, then the old boss rule (arena_app.js). Found by LEAD1.
 - **Test:** `tests/brunlock1-2026-12-17.js`: 104 checks (each map bramble locked before its ender, open after; drop and free brambles unchanged); 18 fail on the old code.
 
