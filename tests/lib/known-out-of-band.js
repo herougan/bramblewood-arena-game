@@ -9,5 +9,5 @@ const KNOWN = ['echo-matriarch', 'otter-angler', 'bramble-sprout', 'venomlord-se
 // 2026-12-17 (BALROAD14, owner 12-17 "you can try to overbalance the cards there abit"): Maps 38-40 list cards lifted on purpose to about
 // 101-108% of N (at most +15% of 3A+H), on the owner-card list (tools/pipeline/config.json refit.ownerCards) too; docs/balance/balroad14/lift-2026-12-17.json
 KNOWN.push('glacier-yak', 'frost-thistle-lynx', 'snowcock', 'alpine-avalanche', 'anvilwhisker-otter', 'cinder-hornet', 'deep-cave-troll', 'geode-scorpion', 'land-iguana',
-  'ember-revenant', 'rimeheart-colossus', 'yeti-chieftain', 'alpha-howler', 'ancient-sloth-titan', 'ash-moth', 'fire-drake-hatchling'); // + bar-headed-goose-leader, granite-ox-golem (above)
+  'ember-revenant', 'rimeheart-colossus', 'yeti-chieftain', 'alpha-howler', 'ancient-sloth-titan', 'ash-moth'); // + bar-headed-goose-leader, granite-ox-golem (above)
 module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };
