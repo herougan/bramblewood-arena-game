@@ -488,17 +488,18 @@ html[data-fx="low"] .fxv-field, html[data-fx="none"] .fxv-field{display:none;}
 const FIELD = {storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15],
   spore:[16, 'c', 6, 10, .4], leaf:[12, 'c', 9, 15, .35], funky:[18, 'c', 6, 10, .34]}; // + FIELD3 (2026-12-01): Funky Spores' motes in its three colours, the glow drifting // + VFX5 (2026-11-30): Spore Cloud / Swamp Fever motes rise, Undergrowth / High Canopy / Tall Grass leaves drift
 const seeded = (n, seed, fn)=>{ let x = seed; const r = ()=> (x = (x * 9301 + 49297) % 233280) / 233280; return Array.from({length:n}, (_, i)=> fn(r, i)); };
-const fieldHTML = k=>{ const [n, kind, lo, hi, share] = FIELD[k];
+const fieldHTML = (k, full)=>{ const [n0, kind, lo, hi, share] = FIELD[k], n = full ? n0 : Math.round(n0 * .6); // 2026-12-18 (FIELDPERF2): Medium draws 60% of the particles (each animated one costs a style pass a tick)
+ 
   return '<i class="fxv-glow"></i>' + seeded(n, k.length * 7 + 3, (r, i)=>{ const d = lo + r()*(hi - lo), at = (r()*100).toFixed(1), sec = i < n*share ? ' s' : '';
     return `<i class="fxv-${kind}${sec}" style="${kind === 'c' ? 'left' : 'top'}:${at}%; animation-duration:${d.toFixed(2)}s; animation-delay:${(-r()*d).toFixed(2)}s; animation-timing-function:steps(${Math.max(2, Math.round(d*30))})"></i>`; }).join('')
     + (k === 'storm' ? '<i class="fxv-flash"></i>' : ''); };
 M.FIELD_KINDS = Object.keys(FIELD);
 // fieldAmbient(host, kind): adds, swaps or clears the board's layer (kind null clears). Returns the layer.
-M.fieldAmbient = function(host, kind){
+M.fieldAmbient = function(host, kind, full){
   host = host || document.getElementById('battlefieldEl'); if(!host) return null;
   let l = host.querySelector(':scope > .fxv-field'); const want = FIELD[kind] ? kind : null;
-  if(l && l.dataset.kind === want) return l; if(l){ l.remove(); l = null; } if(!want) return null;
-  l = document.createElement('div'); l.className = 'fxv-field fxv-f-' + want; l.dataset.kind = want; l.setAttribute('aria-hidden', 'true'); l.innerHTML = fieldHTML(want);
+  const fl = String(full !== false); if(l && l.dataset.kind === want && l.dataset.full === fl) return l; if(l){ l.remove(); l = null; } if(!want) return null;
+  l = document.createElement('div'); l.className = 'fxv-field fxv-f-' + want; l.dataset.kind = want; l.dataset.full = fl; l.setAttribute('aria-hidden', 'true'); l.innerHTML = fieldHTML(want, full !== false);
   host.insertBefore(l, host.firstChild); return l;
 };
 // The fight's weather: the field card in play first (engine.getField), then the fight's rules. Flood / High Tide (the standing tide),
@@ -531,7 +532,7 @@ M.rain = function(bf, on, paused){
 };
 const cssDraws = m=>{ const f = fieldOf(m); return f === 'frozen' || f === 'heatwave'; };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
-  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain() || cssDraws(m)); } }; /* 2026-12-18 (FIELDPERF2): Frigid / Scorching draw their own CSS sheets (snow, heat haze): their pixel columns would be a second layer */ // // 2026-12-17 (RAINFX1 review): the storm's columns stay off while the shader draws the rain (glow and flash stay)
+  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null, env.fxAtLeast('high')); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain() || cssDraws(m)); } }; /* 2026-12-18 (FIELDPERF2): Frigid / Scorching draw their own CSS sheets (snow, heat haze): their pixel columns would be a second layer */ // // 2026-12-17 (RAINFX1 review): the storm's columns stay off while the shader draws the rain (glow and flash stay)
 
 // =====================================================================================================================
 // 3. BOSSES
