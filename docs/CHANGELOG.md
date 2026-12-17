@@ -1,5 +1,5 @@
 ## 2026-12-18 Package TUT2-SLOTH - Ancient Sloth Titan's Level 1 back inside its budget
-- **Card:** Ancient Sloth Titan Level 1 9/32 -> 9/31 (100.7% -> 99.1% of N at Map 40), +2 Health at Level 2 (was +1), so Levels 2-10 keep BALROAD14's lift (Level 10 11/41 unchanged). Fixes tut2's Slow check (77/78 -> 78/78; decision TUT2SLOTH-1).
+- **Card:** Ancient Sloth Titan Level 1 9/32 -> 9/31 (100.7% -> 99.1% of N at Map 40), +2 Health at Level 2 (was +1), so Levels 2-10 keep BALROAD14's lift (Level 10 11/41 unchanged). Fixes tut2's Slow check (77/78 -> 79/79 with the new probe; decision TUT2SLOTH-1).
 - **Measured:** card power 34.2% at 9/32 and 9/31 (common band 35-60, 400 games); Map 40 road (GitHub, 400 games, seed 7300) row for row unchanged. Record: `docs/balance/tut2sloth/measure-2026-12-18.json`.
 
 ## 2026-12-18 Package BALROAD16 - Maps 25-36: 12 small card lifts, two decks, five maps accepted as weak
