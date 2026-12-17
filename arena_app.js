@@ -20574,7 +20574,7 @@ const PROGRESS_MERGE_KEYS = {
 };
 // 2026-12-18 (STORYSAFE1): the story flags (seen: / s1l: / boss:) merge key by key, true wins, so a pull from a device further on never replays a beat; a broken side never wipes the other
 PROGRESS_MERGE_KEYS['bramblewood_dialogue_flags_v1'] = (a, b)=>{ const rd = x=>{ try{ const o = JSON.parse(x || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } };
-  const A = rd(a), B = rd(b), out = Object.assign({}, B, A); Object.keys(B).forEach(k=>{ if(B[k] === true) out[k] = true; }); return JSON.stringify(out); };
+  const A = rd(a), B = rd(b), out = Object.assign({}, B, A); Object.keys(B).forEach(k=>{ if(B[k] === true && /^(seen|s1l|boss|tw):/.test(k)) out[k] = true; }); return JSON.stringify(out); }; // true wins only for the once-only story flags; the rest (raidgate_note, lesson:*) keep this device's value
 // 2026-10-18 (package C): the Codex's seen cards follow the account, merged as a union like the discoveries.
 PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
 // 2026-11-26 (FIXPACK1): the Codex's (and every page's) filters, sort and view toggles follow the account too; the newer blob wins
@@ -21477,8 +21477,8 @@ function playDialogue(id, opts){
     dialogueLastPlayed[id] = Date.now();
     // 2026-12-18 (STORYSAFE1): 'seen' is written when the beat finishes or is skipped, not when it starts: a refresh or a closed tab mid-beat plays it once more next time
     const staged = opts.stage ? await storyStagePlay(script, id) : 0;
-    if(staged < 0){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[], interrupted:true}; } // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
-    if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
+    if(staged < 0){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[], interrupted:true}; } // 2026-12-18 (STORYSAFE1): closed by the game: the beat is unfinished, but whoever waits on it (onDone) is told, as for a cut-off conversation
+    if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; } // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
@@ -21512,9 +21512,10 @@ function playDialogue(id, opts){
           let used = 0, last = Date.now(), hover = false;
           row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
           const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
-            const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
+            if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; } /* 2026-12-18 (STORYSAFE1): a fight or a tab change ends the question */ const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
           row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
         });
+        if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; } // 2026-12-18 (STORYSAFE1): cut off mid-question: no AFK line over the next screen
         // 2026-10-12 (user: "If the player doesn't interact, the NPC says they'll go for now and come back later. Don't penalise
         // AFK players"): no answer ends the scene kindly, nothing is decided for you, and it plays again next time.
         if(!choice){
@@ -26482,6 +26483,7 @@ function resumeAbandonedMatchNow(){
     resumeDerivedDefs(snap); // 2026-12-15 (package MOBFIX1): before the engine, which reads the card list once
     const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null; // ROGUE4 (2026-12-16): the run's round rng, its draws so far
     const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    storyBeforeFight(); // 2026-12-18 (STORYSAFE1): a resumed fight closes the stage and the dock's lines too
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2)); // COIN1 (2026-12-02): the saved coin (an old save: the round's parity)
@@ -32208,7 +32210,7 @@ function renderConquestSubTab(body){
   // 2026-10-23 (package RW4, owner 13:16 #5: "After winning Map 0's last skirmish and moving to Map 1, show the map banner animation BEFORE the
   // swap screen"): while the map's title banner is due or playing, a waiting swap holds (maybeOfferDeckSwap reads mapTitleHold).
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
-    if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = fxAtLeast('med') && !reducedMotion(); } } }catch(e){} // STORYHOLD1: only when FX.G will show the card
+    if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = fxAtLeast('med') && !reducedMotion(); } } }catch(e){} // 2026-12-18 (STORYHOLD1): due only when FX.G will show the card (Medium and up, motion allowed); otherwise no card ever comes and every render would hold the lines for nothing
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){} // 2026-12-17 (MAPUI1)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
@@ -36304,7 +36306,6 @@ function startConquestMatch(mapId, nodeKey, opts){
   const dungeonEntry = !(opts && opts.skipEnergyCost) && isDailyDungeonMap(CONQUEST_MAPS.find(m=> m.id === mapId));
   if(dungeonEntry && !dungeonGateOk(mapId)){ try{ SoundKit.deny && SoundKit.deny(); }catch(e){} showToast('🗝️ ' + dungeonNoKeysText(), 'warn'); return false; } // 2026-10-18 (package DK)
   if(storyBossStage(mapId, nodeKey, node, opts)) return true; // 2026-12-17 (package STORY1-STAGE): a boss's first meeting on the stage; the fight starts when it ends
-  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): any fight start closes the stage first
   // Energy gate (2026-09-22): skipped only by the admin "jump to progress" tool (opts.skipEnergyCost)
   // -- a normal player always pays here, cost scaled by node kind (see ENERGY_COST).
   // 2026-10-18 (package Z): a cleared Babel Spire floor is free (towerReplay); a new floor's Energy is held (towerEnergyPaid) so a
@@ -42367,7 +42368,6 @@ function startMatch(mode, opts){
   return startMatchInner(mode, opts, null);
 }
 function startMatchInner(mode, opts, standardDeck){
-  storyBeforeFight(); // 2026-12-18 (STORYSAFE1)
   const myDeckCounts = standardDeck || window.__bwMainDeck();
   // Deck size gate (2026-09-16, per explicit request: "a valid deck is 20 cards. Do not
   // allow a deck with <20 or >20 cards.") — checked here rather than hard-blocking every
@@ -52795,7 +52795,8 @@ function basicTutorialTipIds(){ return GUIDED_STEPS.concat(PITCH_LESSON, TRIGGER
 function resetTutorials(all){
   if(all) coachSeen.clear(); else basicTutorialTipIds().forEach(id=> coachSeen.delete(id));
   try{ localStorage.setItem(COACH_SEEN_KEY, JSON.stringify([...coachSeen])); }catch(e){}
-  try{ const f = loadDialogueFlags(); Object.keys(f).forEach(k=>{ if(all ? /^lesson:/.test(k) : k === LUMBER_LESSON_FLAG) delete f[k]; }); localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f)); }catch(e){}
+  try{ const f = loadDialogueFlags(); Object.keys(f).forEach(k=>{ if(all ? /^lesson:/.test(k) : k === LUMBER_LESSON_FLAG) f[k] = false; }); // 2026-12-18 (STORYSAFE1): false, not deleted, so the flag merge on the next sync cannot bring it back
+   localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f)); }catch(e){}
   if(all) try{ localStorage.removeItem(LUMBER_NUDGE_KEY); }catch(e){}
 }
 function peekGateTip(m){

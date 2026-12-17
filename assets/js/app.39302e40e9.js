@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'aaced3f7e69f', BUILD_CARD_HASH = 'e052e8db4a7e2f76654d438d2f359c1ee75d24a07cc9fe0c1c57b93cfb291c29';
+const BUILD_ID = '1c2a0c05c100', BUILD_CARD_HASH = 'e052e8db4a7e2f76654d438d2f359c1ee75d24a07cc9fe0c1c57b93cfb291c29';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -13625,7 +13625,7 @@ const PROGRESS_MERGE_KEYS = {
     return JSON.stringify(out); },
 };
 PROGRESS_MERGE_KEYS['bramblewood_dialogue_flags_v1'] = (a, b)=>{ const rd = x=>{ try{ const o = JSON.parse(x || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }catch(e){ return {}; } };
-  const A = rd(a), B = rd(b), out = Object.assign({}, B, A); Object.keys(B).forEach(k=>{ if(B[k] === true) out[k] = true; }); return JSON.stringify(out); };
+  const A = rd(a), B = rd(b), out = Object.assign({}, B, A); Object.keys(B).forEach(k=>{ if(B[k] === true && /^(seen|s1l|boss|tw):/.test(k)) out[k] = true; }); return JSON.stringify(out); };
 PROGRESS_KEYS.push(SEEN_KEY); PROGRESS_MERGE_KEYS[SEEN_KEY] = PROGRESS_MERGE_KEYS['bramblewood_arena_discovered'];
 PROGRESS_KEYS.push(UI_FILTERS_KEY, 'bramblewood_codex_separate', 'bramblewood_codex_flat_v1', CODEX_LEVEL_KEY);
 try{ STAMINA_ORDER.forEach(w=>{ const k = STAMINA_PLACES[w].key; PROGRESS_KEYS.push(k); PROGRESS_MERGE_KEYS[k] = (a, b)=> String(Math.max(parseInt(a, 10) || 0, parseInt(b, 10) || 0)); }); }catch(e){}
@@ -14362,9 +14362,10 @@ function playDialogue(id, opts){
           let used = 0, last = Date.now(), hover = false;
           row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
           const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
-            const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
+            if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; }   const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
           row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
         });
+        if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; }
         if(!choice){
           b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); b.classList.remove('dlg-to-you');
           const bye = document.createElement('div'); bye.className = 'dlg-line';
@@ -17490,6 +17491,7 @@ function resumeAbandonedMatchNow(){
     resumeDerivedDefs(snap);
     const rogueRn = snap.rogue ? snap.rogue.rn | 0 : 0, rogueRng = snap.rogue ? expeditionRng(snap.rogue) : null;
     const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
+    storyBeforeFight();
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     delete matchState.savedAt; delete matchState.coin; delete matchState.defsOverlay; if(engine.setCoin) engine.setCoin(snap.coin || ((snap.round || 1) % 2 === 0 ? 1 : 2));
@@ -24424,7 +24426,6 @@ function startConquestMatch(mapId, nodeKey, opts){
   const dungeonEntry = !(opts && opts.skipEnergyCost) && isDailyDungeonMap(CONQUEST_MAPS.find(m=> m.id === mapId));
   if(dungeonEntry && !dungeonGateOk(mapId)){ try{ SoundKit.deny && SoundKit.deny(); }catch(e){} showToast('🗝️ ' + dungeonNoKeysText(), 'warn'); return false; }
   if(storyBossStage(mapId, nodeKey, node, opts)) return true;
-  storyBeforeFight();
   const towerReplay = !!node.tower && towerFloorCleared(node); let towerEnergyPaid = 0, energyPaid = 0;
   if(!(opts && opts.skipEnergyCost) && !towerReplay){
     const cost = nodeEnergyCost(mapId, node) || 1;
@@ -28903,7 +28904,6 @@ function startMatch(mode, opts){
   return startMatchInner(mode, opts, null);
 }
 function startMatchInner(mode, opts, standardDeck){
-  storyBeforeFight();
   const myDeckCounts = standardDeck || window.__bwMainDeck();
   if(deckTotal(myDeckCounts)!==DECK_SIZE){
     showToast(TX('toast.your-main-deck-has-cards-it-3', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
@@ -35832,7 +35832,8 @@ function basicTutorialTipIds(){ return GUIDED_STEPS.concat(PITCH_LESSON, TRIGGER
 function resetTutorials(all){
   if(all) coachSeen.clear(); else basicTutorialTipIds().forEach(id=> coachSeen.delete(id));
   try{ localStorage.setItem(COACH_SEEN_KEY, JSON.stringify([...coachSeen])); }catch(e){}
-  try{ const f = loadDialogueFlags(); Object.keys(f).forEach(k=>{ if(all ? /^lesson:/.test(k) : k === LUMBER_LESSON_FLAG) delete f[k]; }); localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f)); }catch(e){}
+  try{ const f = loadDialogueFlags(); Object.keys(f).forEach(k=>{ if(all ? /^lesson:/.test(k) : k === LUMBER_LESSON_FLAG) f[k] = false; });
+   localStorage.setItem(DIALOGUE_FLAGS_KEY, JSON.stringify(f)); }catch(e){}
   if(all) try{ localStorage.removeItem(LUMBER_NUDGE_KEY); }catch(e){}
 }
 function peekGateTip(m){

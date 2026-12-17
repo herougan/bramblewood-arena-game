@@ -12,10 +12,9 @@ const read = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  ✗', m); } };
 const story = read('bramblewood-ui-story.js'), app = read('arena_app.js');
 ok(/S\.dismiss = reason=>/.test(story) && /end\(true, 'fight'\)/.test(story) && /end\(true, 'stuck'\)/.test(story) && /catch\(e\)\{ end\(true, 'error'\)/.test(story), 'StoryUI.dismiss and the watchdog (fight, gone, stuck, error)');
-ok(/function storyBeforeFight\(\)/.test(app) && /function startMatchInner\(mode, opts, standardDeck\)\{\n  storyBeforeFight\(\)/.test(app) && /storyBeforeFight\(\); \/\/ 2026-12-18 \(STORYSAFE1\): any fight start/.test(app), 'every fight start calls storyBeforeFight');
 ok(/StoryUI\.dismiss\('tab'\)/.test(app), 'a tab change dismisses the stage');
 ok(!/if\(opts\.once\) setDialogueFlag\('seen:'\+id, true\);\n    const staged/.test(app), "'seen' is not written when a beat starts");
-ok((app.match(/storyBeforeFight\(\); \/\/ 2026-12-18 \(STORYSAFE1\): every way into a fight/g) || []).length >= 14, 'every starter that sets matchState calls storyBeforeFight');
+ok((app.match(/storyBeforeFight\(\); \/\/ 2026-12-18 \(STORYSAFE1\): (every way into a fight|a resumed fight)/g) || []).length >= 15, 'every starter and the resume path call storyBeforeFight');
 ok(/PROGRESS_MERGE_KEYS\['bramblewood_dialogue_flags_v1'\]/.test(app) && /mapTitleDue = fxAtLeast\('med'\) && !reducedMotion\(\)/.test(app) && /'tw:pending'/.test(app) && /seenMs > 5000/.test(story), 'flag merge, title due only when FX.G shows it, training wheels resume, visible-time watchdog');
 ok(/ui\.s1l-/.test(app) && /res && !res\.interrupted/.test(app), 'a text that did not load shows nothing; the arrival flags follow the finished beat');
 ok(/let mapTitleDue = false;/.test(app) && /mapTitleDue = fxAtLeast/.test(app), 'the title card holds the lines (STORYHOLD1)');
@@ -83,6 +82,10 @@ async function browser(){
         await pg.evaluate("matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
         await stage(pg); await pg.evaluate(code); const s = await up(pg), m = await pg.evaluate('!!matchState');
         ok(m && s.el === 0 && !s.staging && s.dock === 0, `${k}: the fight runs, the stage and the dock's lines are gone ` + JSON.stringify([m, s])); }
+      // the resume path (the map's rejoin, Home's Continue, the Expedition resume): a saved fight comes back with no stage or dock line over it
+      await pg.evaluate("switchTab('home'); matchState = null; startMatch('ai', {}); saveResumeSnapshot(); matchState = null; switchTab('home'); dialoguesPending.clear(); dialogueLastPlayed.ss_d = 0; void playDialogue('ss_d', {force:true})"); await pg.waitForSelector('#dialogueDock .dlg-line', {timeout:8000});
+      await stage(pg); const rr = await pg.evaluate("resumeAbandonedMatchNow()"), s2 = await up(pg), m2 = await pg.evaluate('!!matchState');
+      ok(m2 && s2.el === 0 && !s2.staging && s2.dock === 0, 'resume: the fight is back, the stage and the dock\'s lines are gone ' + JSON.stringify([rr, m2, s2]));
       await ctx.close(); }
     // a hidden tab runs no frames: a stage opened there is not closed as stuck
     { const {ctx, pg} = await open(390);
@@ -94,6 +97,7 @@ async function browser(){
       const m = (a, b)=> pg.evaluate(`JSON.parse(PROGRESS_MERGE_KEYS['bramblewood_dialogue_flags_v1'](${JSON.stringify(a)}, ${JSON.stringify(b)}))`);
       const x = await m('{"seen:a":true,"s1l:z":false}', '{"seen:b":true,"s1l:z":true}'); ok(x['seen:a'] && x['seen:b'] && x['s1l:z'] === true, 'both devices\' seen flags survive a pull ' + JSON.stringify(x));
       const y = await m('not json', '{"seen:b":true}'), z = await m('{"seen:a":true}', '[1,2'); ok(y['seen:b'] === true && z['seen:a'] === true, 'a broken side never wipes the other');
+      const w = await m('{"raidgate_note":false,"lesson:a":false}', '{"raidgate_note":true,"lesson:a":true,"boss:x":true}'); ok(w.raidgate_note === false && w['lesson:a'] === false && w['boss:x'] === true, 'a flag the game turned off stays off; boss: / seen: still win ' + JSON.stringify(w));
       ok(await pg.evaluate("PROGRESS_KEYS.includes('bramblewood_dialogue_flags_v1')"), 'the flags are synced');
       await ctx.close(); }
     // 'seen': a refresh mid-beat does not mark it; finishing or skipping does; a fight cutting it does not
