@@ -27,7 +27,7 @@
 
 ## 2026-12-17 Package FXLAYER1 - no resting card effect paints over the neighbouring cards
 - **Players:** the night light pools under leaders and Light Aura units now slide under the cards beside them (they covered the left neighbour); the leader's crown and ring sit in the gap between cards instead of on the neighbour. Attack lunges and hit flashes still cross over.
-- **Checked:** 17 resting effects (leader, guard plates, 4 light pools, shell, tide chip, wings, flying shadow, frozen, petrified, gladiator, float-up, desperado, raging, token); only the light pools and the leader's crown / ring broke the rule.
+- **Checked:** 17 resting effects (leader, guard plates, 4 light pools, shell, tide chip, wings, flying shadow, frozen, petrified, gladiator, float-up, desperado, raging, token); the light pools, the leader's crown / ring, the evolve stack and its badge, the phase-aura spores and glow, and the glows of gilded / crowned / veteran / enraged / matured / championed, Invincible, Blooming, evolved, Gladiator, raid-telegraph and tutorial-pick cards broke the rule (glows now live on a level-0 `.fx-under` layer; CD1 tiles and the evo stack at level 0). The test adds a pixel check (hit-test cannot see glows); FX_OLD=1 fails 46 of 531 checks at 390 light (reserve-row guard plates and light pools still show 4-11 px on a neighbour at 390; owner may want a follow-up).
 - **Files:** `arena_template.html`, `arena_app.js` (`has-light` class), `tests/fxlayer1-2026-12-17.js`, `tests/guardz1-2026-12-16.js`, `tests/run-all.sh`, `docs/screens/fxlayer1/`.
 
 ## 2026-12-17 Package BALROAD12 - Maps 21-40: 95 weak cards made stronger; the Maps 22-37 test player fixed (SMART D1b)

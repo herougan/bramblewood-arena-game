@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
-ok(/\.is-leader, \.has-light, \.is-lit-by-foe, \.has-evo-stack, \.is-crowned, \.phase-aura, \.tf-gilded, :has\(> \.cd1-tile\)\) > :is\(\.unit-light, \.evo-stack, \.cd1-tile, \.fx-under\)\{z-index:0;\}/.test(tpl) && /has-light/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'resting effect layers are level 0 (CSS and the has-light hook)');
+ok(/\.is-leader, \.has-light, \.is-lit-by-foe, \.has-evo-stack, \.is-crowned, \.phase-aura, \.tf-gilded, [^)]*:has\(> \.cd1-tile\)\) > :is\(\.unit-light, \.evo-stack, \.cd1-tile, \.fx-under\)\{z-index:0;\}/.test(tpl) && /has-light/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'resting effect layers are level 0 (CSS and the has-light hook)');
 
 // each effect: how to put it on the carrier (a .board-card); returns nothing, the page reloads the board between effects
 const FX = {
