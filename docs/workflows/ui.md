@@ -13,6 +13,9 @@ For screens, layout, the deck editor, Codex, Forge, map, raid UI, filters, anima
 - New texts: `python3 tools/i18n_add.py <table>` (TOOLS1, docs/guides/i18n.md). After text edits by hand, run `python3 tools/text/keyify.py && python3 tools/text/export_texts.py`.
   - **Warning (2026-10-21, package AR):** keyify.py deletes TX keys that the game looks up by building their names (e.g. `'ui.tf-' + name`, `'ui.fog-row-' + k`). Always check `git diff bramblewood-texts.js` after running it, and restore any key it dropped.
 - Labels leave out what their position already says. Confirmations are on-page (tap twice), never browser dialogs.
+- **The map and the UI sit in separate chunks (owner 2026-12-17 20:50).** Owner: "The map is slightly blocked by the UI. I think make it rule to separate both of them in chunks."
+  - On the conquest map (and any map-like view), bars and panels own their own bands. The map's playable area starts and ends inside what is left, so no node, path or map label ever sits under a bar, a tab row or a floating button.
+  - Check it at 390 and 1366 by listing every node's box against every bar's box; a test does this (MAPUI1).
 
 ## How the game says things (owner, 2026-10-22: "dont ever write rank B. it should be an emblem")
 - **Ranks are always the hex emblem** (`.rank-hex rank-<R>`: `<span class="rank-hex rank-B"><i></i><b>B</b></span>`), never the words "rank B" or "B+". The rule covers fight panels, rewards, drops, results and tooltips. Screen-reader text may still say it (`aria-label`).
