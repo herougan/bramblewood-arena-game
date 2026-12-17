@@ -41,7 +41,7 @@ const BUILT = fs.existsSync(path.join(ROOT, 'index.html')) ? ['index.html', ...[
 const evalUse = BUILT.filter(f=> /\bnew Function\(|[^.\w$]eval\(|\bWebAssembly\.(compile|instantiate)|set(Timeout|Interval)\(\s*['"`]/.test(rd(f)));
 ok(evalUse.length === 0, "1. the built page and its scripts make no string-to-code call (eval, new Function, string timers, WebAssembly): 'unsafe-eval' stays out (" + evalUse.join(', ') + ')');
 ok(/cspenf1-2026-12-17/.test(rd('tests/run-all.sh')), '1. run-all.sh lists this test');
-ok(/package CSPENF1/.test(rd('docs/CHANGELOG.md')), '1. CHANGELOG entry');
+ok(/Package CSPENF1/.test(rd('docs/CHANGELOG.md')), '1. CHANGELOG entry');
 ok(/CSPENF1/.test(rd('docs/action-items.md')) && /nonce|hash/i.test(rd('docs/action-items.md').split('\n').filter(l=> /CSPENF1/.test(l)).join(' ')), "1. action-items: the follow-up (drop 'unsafe-inline' with nonces / hashes)");
 ok(/M1[\s\S]{0,400}(done|DONE|enforced)[\s\S]{0,200}CSPENF1|CSPENF1[\s\S]{0,400}M1/.test(rd('docs/design/secrev2-2026-12-16.md')), '1. SECREV2 M1 says it is done');
 
