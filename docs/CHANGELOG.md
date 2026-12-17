@@ -1,3 +1,7 @@
+## 2026-12-17 SECREV3 applied (live database, 19:06)
+- **Players:** a listed card now leaves your collection until it sells, is cancelled or expires (14 days); one copy backs one listing. Raid shards and blossoms past 200 / 2,000 sync again (the old check refused every save above them), with an hourly gain budget. In ranked, a result the other side reports while your board still runs can be disputed (no winner, no rating change).
+- **Database:** `secrev3_2026_12_16` (owner "ApplyIt" 08:22, a day after its client shipped). Read-back as recorded in supabase/proposed/secrev3-2026-12-16.md.
+
 ## 2026-12-17 Package SHRINK3 - repo 495 -> 485 MB tracked (docs only)
 - **Players:** none. 111 older docs/balance measure files (not read by name or stem in tools / tests / app, last commit over 7 days ago, not in the pipeline) are now `.gz` (tools/lib/gzfs.js reads them). docs/screens was already all WebP (no PNG left). Five files read by stem in tools stayed plain.
 - **Not reached:** the 480 MB target. What is left plain is read by name (docs/balance 105 MB: skill-worth, card-balance, decks, the pipeline). Next candidates: docs/balance/opt (2.8 MB, read by old tools without gzfs), skm/results, cardpow4 (read by directory), docs/art/fx10-sheet.png (2.8 MB, a test names the .png), docs/screens at quality 75.
