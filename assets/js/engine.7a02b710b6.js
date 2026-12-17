@@ -27683,7 +27683,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=497b261c04", "es": "assets/lang/es.js?v=007f3decb7", "fr": "assets/lang/fr.js?v=c4f89c6af0", "id": "assets/lang/id.js?v=24c1e02ae3", "it": "assets/lang/it.js?v=14abe2b80f", "ja": "assets/lang/ja.js?v=46c41dd83b", "ko": "assets/lang/ko.js?v=29c27a647e", "pt": "assets/lang/pt.js?v=349af397ad", "ta": "assets/lang/ta.js?v=d3398885e2", "tl": "assets/lang/tl.js?v=7fbdfc5ba0", "zh-Hans": "assets/lang/zh-Hans.js?v=779febf7f3", "zh-Hant": "assets/lang/zh-Hant.js?v=31f286c64d"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=a648a0e24a", "es": "assets/lang/es.js?v=f7a3e8fcc3", "fr": "assets/lang/fr.js?v=5c7144443d", "id": "assets/lang/id.js?v=3d212f8925", "it": "assets/lang/it.js?v=69911314f7", "ja": "assets/lang/ja.js?v=7826812e19", "ko": "assets/lang/ko.js?v=fd9e8cd2e0", "pt": "assets/lang/pt.js?v=c2025063cd", "ta": "assets/lang/ta.js?v=33ee6679d9", "tl": "assets/lang/tl.js?v=f3934e33b5", "zh-Hans": "assets/lang/zh-Hans.js?v=93b23928ed", "zh-Hant": "assets/lang/zh-Hant.js?v=7366e4c763"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();

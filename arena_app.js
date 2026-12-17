@@ -54320,7 +54320,7 @@ function rewardCastleDrops(m){ return ((m && m.conquestCastleDrops) || []).filte
 function rewardCastleCardHTML(x){
   const ch = CHARACTER_DEFS[x.id], spare = x.kind !== 'new';
   const tip = spare ? TX('results.spare-bramble-tip', {name: ch.name}) : x.why === 'ender' ? TX('ui.brunlock2-new', {name: ch.name}) : TX('results.now-in-your-collection', {v1: ch.name}); // BRUNLOCK2: "New bramble: X" when its map's ender opened it
-  return `<div class="rw-card is-unlock rw-castle is-first-seen${spare ? ' is-spare' : ''}" data-castle="${escapeAttr(ch.id)}" data-tip="${escapeAttr(tip)}">${cardTileHTML(Object.assign({}, ch, {icon: ch.icon || '🏰'}), {isCastle:true, inPlay:true, size:'full' /* 2026-10-30 (CS-A) */})}<span class="rw-lock" aria-hidden="true"><i class="l">🔒</i></span><span class="rw-new${spare ? ' rw-spare' : ''}" aria-hidden="true">${spare ? TX('results.spare') : TX('results.new')}</span></div>`;
+  return `<div class="rw-card is-unlock rw-castle is-first-seen${spare ? ' is-spare' : ''}" data-castle="${escapeAttr(ch.id)}" data-tip="${escapeAttr(tip)}"${x.why === 'ender' ? ` aria-label="${escapeAttr(tip)}"` : ''}>${cardTileHTML(Object.assign({}, ch, {icon: ch.icon || '🏰'}), {isCastle:true, inPlay:true, size:'full' /* 2026-10-30 (CS-A) */})}<span class="rw-lock" aria-hidden="true"><i class="l">🔒</i></span><span class="rw-new${spare ? ' rw-spare' : ''}" aria-hidden="true">${spare ? TX('results.spare') : TX('results.new')}</span></div>`;
 }
 // A reward card this win was not good enough for (2026-10-22, package RW): a lock, a card and the rank emblem it needs (m.conquestCardsNeedRank = [{id, rank}]).
 function lockedCardChipsHTML(m, cls){
