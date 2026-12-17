@@ -25606,10 +25606,7 @@ M.fieldKind = function(m){
 M.rain = function(bf, on, paused){
   let e = bf.querySelector(':scope > .field-rain');
   if(!on){ if(e) e.remove(); return null; }
-  if(!e){ const n = typeof fxAtLeast === 'function' && fxAtLeast('high') ? 28 : fxAtLeast('med') ? 20 : 14;
-    e = document.createElement('div'); e.className = 'field-fx field-rain'; e.setAttribute('aria-hidden', 'true'); e.style.setProperty('--rh', (bf.clientHeight || 520) + 'px');
-    e.innerHTML = Array.from({length:n}, (_, k)=> `<i style="left:${(k*29)%100}%; animation-delay:-${((k*0.37)%1.2).toFixed(2)}s; animation-duration:${(0.7 + (k*0.13)%0.5).toFixed(2)}s"></i>`).join('');
-    bf.appendChild(e); }
+  if(!e){ e = document.createElement('div'); e.className = 'field-fx field-rain'; e.setAttribute('aria-hidden', 'true'); e.appendChild(document.createElement('i')); bf.appendChild(e); }
   e.classList.toggle('is-paused', !!paused); return e;
 };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
