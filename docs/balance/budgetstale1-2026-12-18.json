@@ -96,7 +96,7 @@
    "forBudget": -2.7,
    "inBand": "basic 45-68"
   },
-  "decision": "re-fit, not hold: power sits on the fit line (-1.8, well inside rmse), so testing gives no reason to keep it over N; not an owner card. Smallest change by the refit rule (an over card only loses): 4/12 -> 4/11, same body shape, use L1 96% L3 97% L10 93% (Level 10 5/16 -> 5/15). The pipeline refit step leaves it (outside before any price change)."
+  "decision": "re-fit, not hold: power sits on the fit line (-1.8, well inside rmse), so testing gives no reason to keep it over N; not an owner card. Smallest change by the refit rule (an over card only loses): 4/12 -> 4/11, same body shape, use L1 96% L3 97% L10 99% (Level 10 5/16 -> 5/15). The pipeline refit step leaves it (outside before any price change)."
  },
  "road": {
   "fights": [
