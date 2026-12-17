@@ -323,13 +323,12 @@
   "2026-12-17 (BALROAD11 finding, coordinator) drop wallcreeper off m21, scree-goat back: the Wallcreeper is a pool card (pool:true) the measure tools cannot deal; Map 38 keeps 19 animals in 20 cards",
   "2026-12-17 (SKALIGN2) add velvet-worm on ms: review fixes, variety / premiere carriers (docs/design/skalign2-2026-12-17.md)",
   "2026-12-17 (SKALIGN2) drop harp-seal-pup off mfs: BALDEC1 12 new cards at most on Map 22 (Owl Sentinel joins); a seal for variety",
-  "2026-12-17 (BALROAD14) add ember-revenant on m3: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-1)",
-  "2026-12-17 (BALROAD14) add scree-goat on m11: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-1)",
-  "2026-12-17 (BALROAD14) add ember-revenant on m11: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-1)",
-  "2026-12-17 (BALROAD14) add cave-pseudoscorpion on m11: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-1)",
-  "2026-12-17 (BALROAD14) add cave-pseudoscorpion on mx: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-1)",
-  "2026-12-17 (BALROAD14) add vampire-bat on mx: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-1)",
-  "2026-12-17 (BALROAD14) add ember-revenant on mx: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-1)"
+  "2026-12-17 (BALROAD14) add scree-goat on m11: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-5)",
+  "2026-12-17 (BALROAD14) add ember-revenant on m11: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-5)",
+  "2026-12-17 (BALROAD14) add cave-pseudoscorpion on m11: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-5)",
+  "2026-12-17 (BALROAD14) add cave-pseudoscorpion on mx: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-5)",
+  "2026-12-17 (BALROAD14) add vampire-bat on mx: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-5)",
+  "2026-12-17 (BALROAD14) add ember-revenant on mx: Maps 38-40 hold old Maps 19-21 cards; a stronger card of the biome whose skills the fight already shows (BALROAD14-5)"
  ],
  "maps": {
   "m1": {
@@ -1250,8 +1249,7 @@
     "pumice-beetle",
     "land-iguana",
     "ember-wisp",
-    "lava-lizard",
-    "ember-revenant"
+    "lava-lizard"
    ],
    "submaps": {},
    "special": [
