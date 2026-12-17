@@ -15,7 +15,7 @@ ok(/\.field-heat::before\{[^}]*fieldHeatGlow/.test(T) && !/\.field-heat\{[^}]*an
 ok(/<div class="field-fx field-heat" aria-hidden="true"><b>/.test(A) && !/Math\.round\(n\/2\)/.test(A), 'the heat haze is one or two sheets, not n/2 blobs');
 ok(/\.field-heat, \.field-heat::before\{animation:none !important/.test(T), 'reduced motion stops the heat glow pulse on ::before too');
 ok(/cssDraws\(m\) && l\.dataset\.kind !== 'storm'/.test(V), 'the thunderstorm keeps its rain columns with Frigid / Scorching');
-ok(/const cssDraws = m=>/.test(V) && /'no-cols', shaderRain\(\) \|\| cssDraws\(m\)/.test(V), 'Frigid / Scorching switch their pixel columns off (their sheets are the one layer)');
+ok(/const cssDraws = m=>/.test(V) && /'no-cols', shaderRain\(\) \|\| \(cssDraws\(m\)/.test(V), 'Frigid / Scorching switch their pixel columns off (their sheets are the one layer)');
 ok(/FIELDPERF2/.test(T) && /FIELDPERF2/.test(A) && /FIELDPERF2/.test(V), 'dated FIELDPERF2 comments in the template, the app and fx-v');
 
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }
