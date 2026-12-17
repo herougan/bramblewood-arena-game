@@ -157,7 +157,7 @@ const EVENTS = [
     for(const [name, js, ms] of EVENTS){ await rm.evaluate(()=>{ localStorage.setItem('bramblewood_fx_level', 'high'); applyFxLevel(); }); ok(await count(rm, js, ms) === 0, `${name}: nothing with reduced motion`); }
     ok(await count(rm, `(()=>{ FX.V.swiftDash(${`boardCardEl(${U('1:0')})`}); FX.V.cageClose(${`boardCardEl(${U('2:0')})`}); FX.V.seaRise(); })()`, 100) === 0, 'the looks called directly do nothing with reduced motion');
     const rr = await rm.evaluate(async(u)=>{ RT1.seen.clear(); RT1.lit.clear(); lastBoardSig = {1: null, 2: null}; renderBoard(); const r = boardCardEl(u).querySelector('.rt1-rite'), cd = r && r.querySelector('.rt1-candle');
-      const l = FX.V.fieldAmbient(document.getElementById('battlefieldEl'), 'rain'), d = getComputedStyle(l).display; FX.V.fieldAmbient(document.getElementById('battlefieldEl'), null);
+      const l = FX.V.fieldAmbient(document.getElementById('battlefieldEl'), 'rain'), d = l ? getComputedStyle(l).display : 'none'; /* 2026-12-18 (TESTFIX): since RAINFX1 reduced motion draws no rain layer at all, which counts as hidden */ FX.V.fieldAmbient(document.getElementById('battlefieldEl'), null);
       return {rite: !!r, enter: r && r.classList.contains('rt1-enter'), lit: r ? r.querySelectorAll('.is-lit').length : 0, anim: cd ? getComputedStyle(cd).animationName : null, field: d}; }, await rm.evaluate(()=> window.__u['1:1']));
     ok(rr.rite && !rr.enter && rr.lit === 1 && rr.anim === 'none' && rr.field === 'none', `reduced motion: the rite without fades, the lit candle shown, no weather layer (${JSON.stringify(rr)})`);
     await rm.close();
