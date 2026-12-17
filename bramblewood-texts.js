@@ -4721,7 +4721,27 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s1l-m29a": "Even wolverines limp in here! Injured units arrive hurt, never below 1 Health, and can heal.",
   "ui.s1l-m29e": "Sandstorm at the Valley Lord's: attacks at units miss 1 in 4, unless a Dry unit throws them.",
   "ui.s1l-m30a": "These boars wallow in tar! Corrode's hits strip Armor for good; shells won't stay shells.",
-  "ui.s1l-m30e": "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units."
+  "ui.s1l-m30e": "Sulphur Fumes here! From round 2, all deal 1 less, save Dry, Flying and fire-resistant units.",
+  "ui.s1l-m31a": "Bones in every wall! Excavate draws a Fossil from your deck, or a random discard if none.",
+  "ui.s1l-m31e": "The Bone Keeper's vulture has Carrion: any other death heals it 2. [fire spirit: How grim.]",
+  "ui.s1l-m32a": "Turtles that bring their own walls! Bulwark raises Log Walls in free front-row slots.",
+  "ui.s1l-m32e": "Not a star at the Tower Warden's! Thick Fog: attacks miss 1 in 3, but Flyers see over it.",
+  "ui.s1l-m33a": "Cuttlefish wear borrowed faces! Mimic copies a random ally: its skills, and the higher stats.",
+  "ui.s1l-m33e": "The Matron's sea turns day, night, day, night, then Twilight, my hour: everyone's awake.",
+  "ui.s1l-m34a": "Tapirs feast now, nap later! Gorge costs no Lumber and no play, but your next turn has none.",
+  "ui.s1l-m34e": "Lianas at the Dusk Queen's! From round 2 they Web a unit a side: no dodging, no moving.",
+  "ui.s1l-m35a": "Wasps and mayflies, so small! Tiny cards use no play: lay as many as your Lumber allows.",
+  "ui.s1l-m35e": "Mind the Cenote Warden's margay! Its prey is Blind for a round and misses half its swings.",
+  "ui.s1l-m36a": "Packrats with fuses! Dynamite burns down each upkeep, then blows fire all around it.",
+  "ui.s1l-m36e": "Ashy air at the Siege Master's: Flyers are grounded, and attacks at units miss 1 in 5.",
+  "ui.s1l-m37a": "Glass moths and ice worms make things Fragile here, and anything Fragile takes double.",
+  "ui.s1l-m37e": "Thin Ice at the Fjord Lord's: attacks at units may slip, and triggers may fail. Step softly!",
+  "ui.s1l-m38a": "These goats refuse to fall! Endurance: once a fight, a killing blow leaves it on 1 Health.",
+  "ui.s1l-m38e": "Hush! Up at the Eagle's peak, Quiet Contemplation: nothing doubles, and no extra turns.",
+  "ui.s1l-m39a": "Malachite golems, geode scorpions! Petrify's attacks turn the target to stone for a round.",
+  "ui.s1l-m39e": "Scorching II at the Yak King's: by day, 3 a side take 1 fire. [fire spirit: Ooh, cosy.]",
+  "ui.s1l-m40a": "Apes the size of hills! Huge takes 2 slots, and your next turn's play too.",
+  "ui.s1l-m40e": "A world boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
