@@ -481,6 +481,7 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-f-storm .fxv-flash{inset:0; background:#e8f0ff; opacity:0; animation:fxvFlash 11s steps(1, end) infinite;}
 @keyframes fxvFlash{0%, 91%{opacity:0;} 92%{opacity:.14;} 93%{opacity:0;} 94%{opacity:.1;} 95%, 100%{opacity:0;}}
 .fxv-field.is-paused *{animation-play-state:paused;}
+.fxv-field.no-cols .fxv-c{display:none;}
 html[data-fx="low"] .fxv-field, html[data-fx="none"] .fxv-field{display:none;}
 @media (prefers-reduced-motion: reduce){ .fxv-field{display:none;} }`);
 // kind: [particles, row (sideways) or column, seconds min, max, share of the second look (.s)]
@@ -501,8 +502,8 @@ M.fieldAmbient = function(host, kind){
   host.insertBefore(l, host.firstChild); return l;
 };
 // The fight's weather: the field card in play first (engine.getField), then the fight's rules. Flood / High Tide (the standing tide),
-// Thick Fog and Full Moon (FX.B.fieldLayer) and the dark (FX.B's darkness) already have their own layers. Spring Rain stays off when the
-// WebGL weather already rains on this board (battleWeather kind 11).
+// Thick Fog and Full Moon (FX.B.fieldLayer) and the dark (FX.B's darkness) already have their own layers. Rain has no pixel layer here (2026-12-17, RAINFX1):
+// FX.V.rain draws it, or the WebGL weather (battleWeather kind 11); the storm's columns step aside while the shader rains.
 const rulesOf = m=>{ try{ return (typeof matchFieldRules === 'function' && matchFieldRules(m)) || (m && m.rules) || {}; }catch(e){ return {}; } };
 const fieldOf = m=>{ try{ const f = m && m.engine && m.engine.getField ? m.engine.getField() : null; return f ? (f.id || f) : null; }catch(e){ return null; } };
 const shaderRain = ()=>{ try{ return typeof battleWeather !== 'undefined' && battleWeather && battleWeather.kindId === 11; }catch(e){ return false; } };
@@ -529,7 +530,7 @@ M.rain = function(bf, on, paused){
   e.classList.toggle('is-paused', !!paused); return e;
 };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
-  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l) l.classList.toggle('is-paused', !!(m && m.resolving)); };
+  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain()); } }; // 2026-12-17 (RAINFX1 review): the storm's columns stay off while the shader draws the rain (glow and flash stay)
 
 // =====================================================================================================================
 // 3. BOSSES

@@ -59468,7 +59468,7 @@ function fxBatchVfx(ev){
 function rainSync(m){
   // 2026-12-06 (UIFIX5): a redraw puts the WebGL rain back only later in the same pass, so "covered" is judged from the setting, not from has-shader, to avoid a one-pass flash.
   const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.rain) return;
-  const covered = !!m && !m.testKit && fxAtLeast('med') && shadersEnabled();
+  const covered = !!m && !m.testKit && shadersEnabled(); // 2026-12-17 (RAINFX1 review): any level that draws the shader (Minimal too) gets its rain, not ours
   const storm = fxAtLeast('med') && !!bf.querySelector(':scope > .fxv-f-storm');
   FX.V.rain(bf, !!m && !m.over && bf.classList.contains('is-raining') && fxAtLeast('low') && !reducedMotion() && !covered && !bf.classList.contains('has-shader') && !storm, m && m.resolving);
 }

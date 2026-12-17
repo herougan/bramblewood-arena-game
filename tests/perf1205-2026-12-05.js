@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 2026-12-05 (package PERF1205, owner 00:52 "with the new changes, the game is very laggy ... redrawing stuff" / "the lag starts the moment you enter the game"
 // / "the fungal lines in Morel Hollow lag"; record docs/perf-2026-12-05.md): what repainted or redrew without need.
-//   1. files: the Low / None rain is the .fxv-lowrain sheet moved by `translate` (no ::after sliding background-position); the soft atmosphere motes draw into a half-size
+//   1. files: the Low rain is one translating sheet (now .field-rain; see rainfx1; no ::after sliding background-position); the soft atmosphere motes draw into a half-size
 //      canvas; the map ambience's pools and the fungal threads' still lines are cached sprites (no gradient per frame); the Mycelium foil grows by scale / opacity (no
 //      animated mask, no filter); the art warm-up stands still during a fight
 //   2. the built page at 390 px, Effects Low, a rainy fight: the sheet exists and runs, the board has no ::after, and a 2 s trace holds a few paints (counts, not times:
@@ -48,8 +48,6 @@ const FIGHT = "(async()=>{ switchTab('play'); startConquestMatch('m1','0-1',{ski
     pg.on('pageerror', e=> errs.push(String(e).slice(0, 80)));
     await pg.addInitScript(INIT(lvl)); await pg.goto('file://' + path.join(ROOT, 'index.html') + '?tod=night'); await pg.waitForTimeout(2500); await pg.evaluate(OWNJS + ' 1'); return {ctx, pg, errs};
   }
-  const sheet = ()=> `(()=>{ const e = document.querySelector('#battlefieldEl > .fxv-lowrain'), i = e && e.firstElementChild; const bf = document.getElementById('battlefieldEl'); const af = getComputedStyle(bf, '::after');
-    return {has: !!e, running: !!(i && i.getAnimations().filter(a=> a.animationName === 'fxvLowRain' && a.playState === 'running').length), name: i ? getComputedStyle(i).animationName : '', afterContent: af.content, bfAnim: af.animationName, field: !!bf.querySelector(':scope > .fxv-field')}; })()`;
   try{
     { const {ctx, pg} = await open('high', false);
       const r = await pg.evaluate(async()=>{ const out = {}; for(const id of ['moonlit', 'golden', 'rain', 'autumn']){ setAtmosphere(id); await new Promise(r=> setTimeout(r, 150)); const cv = document.getElementById('atmoCanvas'), cs = getComputedStyle(cv); out[id] = [cv.width, cv.height, innerWidth, innerHeight, Math.round(parseFloat(cs.width)), Math.round(parseFloat(cs.height))]; } return out; });
