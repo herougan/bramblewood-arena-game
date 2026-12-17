@@ -17,10 +17,7 @@ const lineOf = re=> (src.match(re) || [''])[0];
 ok(/settleUntil = now \+ 2500/.test(src) && /if\(now < settleUntil\)/.test(src), '1. FxAutoLower ignores the frames of a round change');
 // 2026-12-05 (PERF1205): the Low rain is now one translating sheet (.fxv-lowrain > i) and the full ::after sheet is gone, so "half or less" reads
 // against the old full sheet's 17 streaks: at most 9
-{ const m = /\.fxv-lowrain > i\{[^}]*?background-image:([^;]*);/.exec(tpl);
-  const cnt = s=> (s.match(/radial-gradient/g) || []).length;
-  ok(m && cnt(m[1]) >= 1 && cnt(m[1]) <= 9, `1. low rain draws ${m && cnt(m[1])} streaks (half of the old 17 or less)`);
-  ok(m && !/ellipse 1px/.test(m[1]) && /ellipse \.6px/.test(m[1]), '1. and thinner (0.6px)'); }
+// 2026-12-17 (RAINFX1): the streak sheet is gone; the one rain layer is pinned in tests/rainfx1-2026-12-17.js
 
 // ---- 2. rain schedule
 const code = ['seededRng', 'rainChanceFor', 'rainAtRound'].map(fnSrc).join('\n') + '\n' + lineOf(/\nconst RAIN_BIOME_CHANCE = [^\n]*/) + '\n' + lineOf(/\nconst MAP_BIOME_OF = [^\n]*/) + '\nthis.X = {rainAtRound, rainChanceFor};';

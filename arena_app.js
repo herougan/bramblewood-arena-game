@@ -43441,7 +43441,7 @@ function renderMatchUI(){
       </div>
       ${hpRibbonHTML(m, 'A', bottomLabel)}
       <svg class="facing-svg" id="facingSvg" aria-hidden="true"></svg>
-      ${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true">${Array.from({length: Math.round((fxAtLeast('high') ? 28 : 14) * [1, 1, 1.6, 2.2][frostLevelOf(m)])}, (_, k)=> `<i style="left:${(k*37)%100}%; animation-delay:-${((k*0.73)%6).toFixed(2)}s; animation-duration:${(5 + (k*1.31)%4).toFixed(2)}s; --dx:${((k%5)-2)*14}px; font-size:${8 + (k*7)%9}px">❄</i>`).join('')}</div>` : ''}
+      ${/* 2026-12-17 (FIELDPERF1): about 40% fewer flakes (each animated flake cost a style pass a frame) */''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true" style="--rh:${(document.getElementById('battlefieldEl') || {}).clientHeight || 520}px">${Array.from({length: Math.round((fxAtLeast('high') ? 18 : 10) * [1, 1, 1.3, 1.6][frostLevelOf(m)])}, (_, k)=> `<i style="left:${(k*37)%100}%; animation-delay:-${((k*0.73)%6).toFixed(2)}s; animation-duration:${(5 + (k*1.31)%4).toFixed(2)}s; --dx:${((k%5)-2)*14}px; font-size:${8 + (k*7)%9}px">❄</i>`).join('')}</div>` : ''}
       ${fieldOverlayHTML(fieldEffectOf(m))}
       ${fieldResSideHTML(m, true)}${fieldResSideHTML(m, false)}
     </div>
@@ -43814,7 +43814,7 @@ function renderMatchUI(){
   renderBoard();
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; }); // 2026-10-23 (package UI4): which match drew these rows
   syncWindField(m); // 2026-10-15: the wind layer survives the repaint
-  try{ fxHook('matchUI', m); }catch(e){} try{ lowRainSync(m); }catch(e){} // 2026-12-05 (PERF1205): the rain sheet for Low / None / reduced motion (after FX.V's pixel rain, which covers Medium and up)
+  try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){} // 2026-12-17 (RAINFX1): the one rain layer
   // FX batch B (2026-10-15): darkness falls / lifts, field layers, dusk, perma-tide
   try{ syncTideScene(m); }catch(e){} // the standing Tide's water (2026-10-18)
   if(!showPassOverlay) renderHand();
@@ -51571,7 +51571,7 @@ function fieldOverlayHTML(id){
   if(!id || id==='frozen' || !fxAtLeast('low')) return '';
   const n = fxAtLeast('high') ? 36 : 18;
   // 2026-12-08 (PERF1208): rain drops fall by translate over --rh (the board's height; was top, a layout every frame)
-  if(id==='rain') return `<div class="field-fx field-rain" aria-hidden="true" style="--rh:${(document.getElementById('battlefieldEl') || {}).clientHeight || 520}px">${Array.from({length:n}, (_, k)=> `<i style="left:${(k*29)%100}%; animation-delay:-${((k*0.37)%1.2).toFixed(2)}s; animation-duration:${(0.7 + (k*0.13)%0.5).toFixed(2)}s"></i>`).join('')}</div>`;
+  // 2026-12-17 (RAINFX1): the Rain field's drops are FX.V.rain (rainSync), one layer for every kind of rain
   if(id==='fog') return `<div class="field-fx field-fog" aria-hidden="true"><span></span><span></span><span></span></div>`;
   if(id==='heatwave') return `<div class="field-fx field-heat" aria-hidden="true">${Array.from({length: Math.round(n/2)}, (_, k)=> `<i style="left:${(k*41)%100}%; animation-delay:-${((k*0.9)%5).toFixed(2)}s"></i>`).join('')}</div>`;
   if(id==='moon') return `<div class="field-fx field-moon" aria-hidden="true"><span class="fm-moon">🌕</span></div>`;
@@ -59560,14 +59560,14 @@ function fxBatchVfx(ev){
   FX_BATCHES.forEach(k=>{ const M = FX[k]; if(!M || typeof M.onEvent !== 'function') return;
     try{ M.onEvent(ev, env || (env = fxEnv())); }catch(e){ if(window.__fxDebug) console.warn('FX.' + k + '.onEvent', e); } });
 }
-// 2026-12-05 (package PERF1205): the rain below Effects Medium (and with reduced motion) is FX.V's one translating .fxv-lowrain sheet, shown when the board is raining, no WebGL
-// rain (has-shader) and no pixel-rain layer cover it. It replaces the board's ::after whose sliding background-position repainted the whole board every frame.
-function lowRainSync(m){
-  const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.lowRain) return;
-  // 2026-12-06 (package UIFIX5, owner: "rain transitions, then I click any button, it turns on the low-qual rain for 1-2s"): a click redraws the board, and the WebGL rain
-  // (has-shader) is only put back by mountBattleWeather further down the same redraw, so the sheet was added for one pass; at Medium and up the shader (or FX.V's pixel rain) is the rain
-  const covered = !!m && !m.testKit && fxAtLeast('med') && shadersEnabled();
-  FX.V.lowRain(bf, !!m && !m.over && bf.classList.contains('is-raining') && !covered && !bf.classList.contains('has-shader') && !bf.querySelector(':scope > .fxv-field'), m && m.resolving);
+// 2026-12-17 (package RAINFX1): exactly one rain layer, one angle. The shader's rain (Medium and up with WebGL) or FX.V.rain's .field-rain drops (Low, Medium without WebGL, High without WebGL);
+// none at Effects None and with reduced motion (the board keeps its static is-raining tint); the thunderstorm's own columns replace it at Medium and up.
+function rainSync(m){
+  // 2026-12-06 (UIFIX5): a redraw puts the WebGL rain back only later in the same pass, so "covered" is judged from the setting, not from has-shader, to avoid a one-pass flash.
+  const bf = document.getElementById('battlefieldEl'); if(!bf || !window.FX || !FX.V || !FX.V.rain) return;
+  const covered = !!m && !m.testKit && shadersEnabled(); // 2026-12-17 (RAINFX1 review): any level that draws the shader (Minimal too) gets its rain, not ours
+  const storm = fxAtLeast('med') && !!bf.querySelector(':scope > .fxv-f-storm');
+  FX.V.rain(bf, !!m && !m.over && bf.classList.contains('is-raining') && fxAtLeast('low') && !reducedMotion() && !covered && !bf.classList.contains('has-shader') && !storm, m && m.resolving);
 }
 function fxHook(name, ...args){
   const FX = window.FX; if(!FX || reducedMotion() || fxLevel() === 'none') return;

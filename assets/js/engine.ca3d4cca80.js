@@ -25544,8 +25544,8 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-field .fxv-c::before{content:''; position:absolute; left:0; top:0; width:2px;}
 .fxv-field .fxv-r{left:0; width:100%; height:2px; will-change:transform;}
 .fxv-field .fxv-r::before{content:''; position:absolute; right:0; top:0; height:1px;}
-.fxv-f-rain .fxv-c::before, .fxv-f-storm .fxv-c::before{height:10px; background:rgba(205,225,255,.6);}
-.fxv-f-rain .fxv-c, .fxv-f-storm .fxv-c{animation-name:fxvFall;} .fxv-f-storm .fxv-c{rotate:14deg; top:-20%; height:125%;}
+.fxv-f-storm .fxv-c::before{height:10px; background:rgba(205,225,255,.6);}
+.fxv-f-storm .fxv-c{animation-name:fxvFall; rotate:12deg; top:-20%; height:125%;} /* 2026-12-17 (RAINFX1): 12deg, the one rain angle (.field-rain) */
 .fxv-f-frost .fxv-c::before{width:3px; height:3px; background:rgba(255,255,255,.88);} .fxv-f-frost .fxv-c.s::before{width:2px; height:2px; background:rgba(230,240,255,.65);} .fxv-f-frost .fxv-c{animation-name:fxvSway;}
 .fxv-f-ash .fxv-c::before{width:2px; height:2px; background:rgba(170,165,160,.8);} .fxv-f-ash .fxv-c.s::before{background:rgba(255,140,60,.95);} .fxv-f-ash .fxv-c{animation-name:fxvSway;}
 .fxv-f-heat .fxv-c{top:0; height:100%;} .fxv-f-heat .fxv-c::before{top:auto; bottom:0; height:2px; background:rgba(255,196,90,.8);} .fxv-f-heat .fxv-c.s::before{background:rgba(255,240,170,.9);} .fxv-f-heat .fxv-c{animation-name:fxvRise;}
@@ -25570,10 +25570,10 @@ css('field', `.fxv-field{position:absolute; inset:0; z-index:-1; pointer-events:
 .fxv-f-storm .fxv-flash{inset:0; background:#e8f0ff; opacity:0; animation:fxvFlash 11s steps(1, end) infinite;}
 @keyframes fxvFlash{0%, 91%{opacity:0;} 92%{opacity:.14;} 93%{opacity:0;} 94%{opacity:.1;} 95%, 100%{opacity:0;}}
 .fxv-field.is-paused *{animation-play-state:paused;}
+.fxv-field.no-cols .fxv-c{display:none;}
 html[data-fx="low"] .fxv-field, html[data-fx="none"] .fxv-field{display:none;}
-html[data-fx="med"] .fxv-f-rain .fxv-c{display:none;} /* 2026-12-08 (PERF1208 follow-up): at Medium the field's own rain (fieldRain) falls alone; the two rain looks together cost about 68 style recalcs a second */
 @media (prefers-reduced-motion: reduce){ .fxv-field{display:none;} }`);
-const FIELD = {rain:[32, 'c', .5, .8, 0], storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15],
+const FIELD = {storm:[40, 'c', .32, .5, 0], heat:[14, 'c', 4, 7, .35], frost:[22, 'c', 7, 12, .4], sand:[18, 'r', .9, 1.6, .4], ash:[18, 'c', 8, 13, .15],
   spore:[16, 'c', 6, 10, .4], leaf:[12, 'c', 9, 15, .35], funky:[18, 'c', 6, 10, .34]};
 const seeded = (n, seed, fn)=>{ let x = seed; const r = ()=> (x = (x * 9301 + 49297) % 233280) / 233280; return Array.from({length:n}, (_, i)=> fn(r, i)); };
 const fieldHTML = k=>{ const [n, kind, lo, hi, share] = FIELD[k];
@@ -25594,7 +25594,7 @@ const shaderRain = ()=>{ try{ return typeof battleWeather !== 'undefined' && bat
 M.fieldKind = function(m){
   if(!m || m.over) return null; const r = rulesOf(m), f = fieldOf(m) || r.field;
   if(r.thunderstorm) return 'storm';
-  if(f === 'rain' || (typeof matchIsRainy === 'function' && (()=>{ try{ return matchIsRainy(m); }catch(e){ return false; } })())) return shaderRain() ? null : 'rain';
+  if(f === 'rain' || (typeof matchIsRainy === 'function' && (()=>{ try{ return matchIsRainy(m); }catch(e){ return false; } })())) return null;
   if(f === 'frozen' || r.freezing || r.frostbite || r.hail || r.frostCount) return 'frost';
   if(r.sandstorm) return 'sand';
   if(r.ashRain || r.volcano) return 'ash';
@@ -25604,14 +25604,14 @@ M.fieldKind = function(m){
   if(r.undergrowth || r.canopy || r.tallGrass) return 'leaf';
   return null;
 };
-M.lowRain = function(bf, on, paused){
-  let e = bf.querySelector(':scope > .fxv-lowrain');
+M.rain = function(bf, on, paused){
+  let e = bf.querySelector(':scope > .field-rain');
   if(!on){ if(e) e.remove(); return null; }
-  if(!e){ e = document.createElement('div'); e.className = 'fxv-lowrain'; e.setAttribute('aria-hidden', 'true'); e.appendChild(document.createElement('i')); bf.insertBefore(e, bf.firstChild); }
+  if(!e){ e = document.createElement('div'); e.className = 'field-fx field-rain'; e.setAttribute('aria-hidden', 'true'); e.appendChild(document.createElement('i')); bf.appendChild(e); }
   e.classList.toggle('is-paused', !!paused); return e;
 };
 const fieldSync = (m, env)=>{ const bf = document.getElementById('battlefieldEl'); if(!bf) return;
-  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l) l.classList.toggle('is-paused', !!(m && m.resolving)); };
+  const l = M.fieldAmbient(bf, m && env.fxAtLeast('med') ? M.fieldKind(m) : null); if(l){ l.classList.toggle('is-paused', !!(m && m.resolving)); l.classList.toggle('no-cols', shaderRain()); } };
 css('cage', `.fxv-bars{border-top:4px solid #4a3220; border-bottom:4px solid #4a3220; box-sizing:border-box; image-rendering:pixelated;
   background:repeating-linear-gradient(90deg, transparent 0 9%, #3a2614 9% 13%, #7a5432 13% 15%, transparent 15% 20%);}`);
 M.cageClose = function(card, o){
@@ -26730,7 +26730,7 @@ M.hooks.boardRendered = (m, env)=>{
     if(cages.length){ CAGED.add(m); later(()=> cages.forEach((c, i)=> later(()=>{ if(c.isConnected) M.cageClose(c, {level:env.level}); }, i*180)), 350); }
   }
 };
-M.hooks.resultsShown = ()=>{ const bf = document.getElementById('battlefieldEl'); if(bf) M.lowRain(bf, false); return M.fieldAmbient(bf, null); };
+M.hooks.resultsShown = ()=>{ const bf = document.getElementById('battlefieldEl'); if(bf) M.rain(bf, false); return M.fieldAmbient(bf, null); };
 const TOKS = ['vulnerable', 'feeble', 'hardened', 'emboldened'];
 function tokenSync(root, env){ const m = env.match; if(!m || !root || !root.querySelectorAll) return; const seen = memo(m).tok, ticks = [];
   (root.matches && root.matches('.board-card[data-uid]') ? [root] : [...root.querySelectorAll('.board-card[data-uid]')]).forEach(card=>{ const uid = card.getAttribute('data-uid');
