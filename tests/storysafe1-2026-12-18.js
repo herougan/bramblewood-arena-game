@@ -52,10 +52,10 @@ async function browser(){
       await pg.evaluate("switchTab('home')"); await pg.waitForTimeout(500);
       await pg.evaluate("try{ if(typeof endMatchNow === 'function') endMatchNow(); }catch(e){} matchState = null;");
       // a fight that begins by any other route (matchState set): the watchdog closes the stage within a second
-      await stage(pg); await pg.evaluate("matchState = {over:false}"); await pg.waitForFunction('!StoryUI.staging()', null, {timeout:3000}).catch(()=>{}); s = await up(pg);
-      ok(s.el === 0 && !s.staging, `@${w} a fight by another route closes it ` + JSON.stringify(s)); await pg.evaluate("matchState = null");
+      await stage(pg); await pg.evaluate("window.__rp = window.__rp || renderPlay; renderPlay = ()=>{}; matchState = {over:false}"); await pg.waitForFunction('!StoryUI.staging()', null, {timeout:3000}).catch(()=>{}); s = await up(pg);
+      ok(s.el === 0 && !s.staging, `@${w} a fight by another route closes it ` + JSON.stringify(s)); await pg.evaluate("matchState = null; if(window.__rp) renderPlay = window.__rp;");
       // while a fight runs the stage refuses
-      await pg.evaluate("matchState = {over:false}"); r = await pg.evaluate(`StoryUI.stage(${LINES}, ${OPTS})`); ok(r && r.refused === 'fight', `@${w} no stage under a fight`); await pg.evaluate("matchState = null");
+      await pg.evaluate("window.__rp = window.__rp || renderPlay; renderPlay = ()=>{}; matchState = {over:false}"); r = await pg.evaluate(`StoryUI.stage(${LINES}, ${OPTS})`); ok(r && r.refused === 'fight', `@${w} no stage under a fight`); await pg.evaluate("matchState = null; if(window.__rp) renderPlay = window.__rp;");
       // the tab changes
       await stage(pg); await pg.evaluate("switchTab('codex')"); s = await up(pg); ok(s.el === 0 && !s.staging, `@${w} a tab change closes it`);
       await pg.evaluate("switchTab('home')");
