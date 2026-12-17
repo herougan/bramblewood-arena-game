@@ -287,9 +287,9 @@ async def auth1(b, url, w):
     ok(await pg.evaluate("window.__calls.map(x=> x[0]).join()") == 'oauth', 'and it uses signInWithOAuth')
     await done(pg)
     vj = json.load(open(os.path.join(ROOT, 'vercel.json')))
-    csp = [h['value'] for blk in vj['headers'] for h in blk['headers'] if h['key'] == 'Content-Security-Policy-Report-Only'][0]
+    csp = [h['value'] for blk in vj['headers'] for h in blk['headers'] if h['key'] == 'Content-Security-Policy'][0]  # 2026-12-17 (CSPENF1): enforced, was -Report-Only
     d = {k.strip().split(' ')[0]: k.strip() for k in csp.split(';')}
-    ok('https://accounts.google.com/gsi/client' in d['script-src'] and 'https://accounts.google.com/gsi/' in d['frame-src'] and 'https://accounts.google.com/gsi/' in d['connect-src'] and 'https://accounts.google.com/gsi/style' in d['style-src'], 'vercel.json CSP (report-only) allows accounts.google.com in script-src, frame-src, connect-src, style-src')
+    ok('https://accounts.google.com/gsi/client' in d['script-src'] and 'https://accounts.google.com/gsi/' in d['frame-src'] and 'https://accounts.google.com/gsi/' in d['connect-src'] and 'https://accounts.google.com/gsi/style' in d['style-src'], 'vercel.json CSP (enforced) allows accounts.google.com in script-src, frame-src, connect-src, style-src')
 
 PARTS = {'ee8': ee8, 'ee37': ee37, 'ee2': ee2, 'ee1': ee1, 'ee6': ee6, 'ee4': ee4, 'ee5': ee5, 'auth1': auth1}
 async def main():
