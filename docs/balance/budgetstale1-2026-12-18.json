@@ -1,0 +1,124 @@
+{
+ "_about": "2026-12-18 (BUDGETSTALE1): canonical/card-obtain-maps.json regenerated (node tools/forge_curve_2026_10_19.js maps); the six moves, the budget check after, Fruit Bat Familiar's card power at its true map (node tools/card_balance.js --v3 --scope=all --only=fruit-bat-familiar --workers=2, 400 games basic + 400 advanced, seed 2211) and its re-fit.",
+ "obtainMoves": [
+  {
+   "id": "fruit-bat-familiar",
+   "from": 32,
+   "to": 21,
+   "why": "SKALIGN2 (12-17) put it on The Deep Dark list (mjd, unlocks at Map 21, Pack 4); before that its first list was The Cenote (msf, Map 35, Pack 5 = 32)"
+  },
+  {
+   "id": "frost-thistle-lynx",
+   "from": 21,
+   "to": 32,
+   "why": "SKALIGN2 moved it to The Frozen Crown list (m21, Map 38, Pack 5 = 32)"
+  },
+  {
+   "id": "vampire-bat",
+   "from": 7,
+   "to": 32,
+   "why": "BALROAD14 (12-17) added it to Volcano Lair (mx, Map 40, Pack 5 = 32); its only list before, The Undercroft, counts for no pack, so it read its source tier (Pack 2 = 7)"
+  },
+  {
+   "id": "harp-seal-pup",
+   "from": 21,
+   "to": 43,
+   "why": "SKALIGN2 third review left it only on The Ice Floes (mif, Map 43, Pack 6 = 43)"
+  },
+  {
+   "id": "musk-ox-matriarch",
+   "from": null,
+   "to": 32,
+   "why": "was on no list (not in the file); SKALIGN2 put it on The Frozen Crown (Map 38, Pack 5 = 32)"
+  },
+  {
+   "id": "saiga",
+   "from": null,
+   "to": 32,
+   "why": "was on no list (not in the file); SKALIGN2 put it on The Frozen Crown (Map 38, Pack 5 = 32)"
+  }
+ ],
+ "budgetAfterMove": {
+  "fruit-bat-familiar": {
+   "stats": "4/12",
+   "N": 25.94,
+   "x1": 26,
+   "use": "100.2%",
+   "ok": false
+  },
+  "frost-thistle-lynx": {
+   "stats": "3/11",
+   "N": 30.96,
+   "x1": 29.7,
+   "ok": true
+  },
+  "vampire-bat": {
+   "stats": "2/5",
+   "N": 26.53,
+   "x1": 19.62,
+   "ok": true
+  },
+  "harp-seal-pup": {
+   "stats": "2/9",
+   "N": 24.11,
+   "x1": 15,
+   "ok": true,
+   "note": "62% of N, just above the 60% floor"
+  },
+  "musk-ox-matriarch": {
+   "stats": "4/14",
+   "N": 36.51,
+   "x1": 28.33,
+   "ok": true
+  },
+  "saiga": {
+   "stats": "2/7",
+   "N": 27.34,
+   "x1": 19.5,
+   "ok": true
+  }
+ },
+ "fruitBatPower": {
+  "map": 21,
+  "fit": "expected = 20.535 + 0.668 x N (docs/balance/bal25/card-power.json fit, rmse 17.8)",
+  "4/12": {
+   "winRate": 59.6,
+   "advRate": 12.5,
+   "power": 36.1,
+   "expected": 37.9,
+   "forBudget": -1.8
+  },
+  "4/11": {
+   "winRate": 58.3,
+   "advRate": 12.0,
+   "power": 35.2,
+   "expected": 37.9,
+   "forBudget": -2.7,
+   "inBand": "basic 45-68"
+  },
+  "decision": "re-fit, not hold: power sits on the fit line (-1.8, well inside rmse), so testing gives no reason to keep it over N; not an owner card. Smallest change by the refit rule (an over card only loses): 4/12 -> 4/11, same body shape, use L1 96% L3 97% L10 99% (Level 10 5/16 -> 5/15). The pipeline refit step leaves it (outside before any price change)."
+ },
+ "road": {
+  "fights": [
+   "29-5 Moonlit Boughs (Map 35 The Cenote, leader, 4 copies)"
+  ],
+  "referenceDecks": "none hold it",
+  "pro": "two PRO decks hold 1-2 copies",
+  "measure": {
+   "seed": 9100,
+   "games": 400,
+   "maxmap": 40,
+   "only": "msf",
+   "base": "GitHub run 50097641400 (main 2be8c1fc8), docs/balance/skirmish-pass-bs1-base-msf.jsonl",
+   "after": "GitHub run 50097648505 (budgetstale1-try 0f865847e), docs/balance/skirmish-pass-bs1-after-msf.jsonl",
+   "35-5 Moonlit Boughs": {
+    "before": 70.3,
+    "after": 71.8,
+    "target": 43.7,
+    "band": "35.7-51.7"
+   },
+   "other Cenote fights": "identical (35-1 66, 35-2 65.5, 35-3 55.8, 35-4 73.8, 35-6 51, 35-7 85.8)",
+   "bandCounts": "3 in band, 3 within 10, 3 beyond 20 of 7, before and after: no fight changes band"
+  }
+ }
+}

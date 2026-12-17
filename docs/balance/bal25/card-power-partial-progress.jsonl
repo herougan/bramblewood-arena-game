@@ -1,11 +1,3 @@
-{"settings":{"games":400,"mode":"open","seed":2211,"only":"barking-gecko-elder,firehawk,owl-scholar,raccoon-burglar,tithe-taker","filler":"warren-scout,fawn-scout,bee-sentry,mouse-sapper,poison-dart-croaker,termite-forager,land-tiller","v":3,"top":0.4,"advMix":20,"scopeMaxMap":20,"phases":"cycle:0.5,day:0.25,night:0.25","fields":true,"scope":"all"}}
-{"phase":"basic","id":"firehawk","m":{"games":400,"played":400,"wins":326,"rate":0.815,"rateAll":0.815,"byPhase":{"cycle":[216,179.5],"day":[94,72.5],"night":[90,74]}}}
-{"phase":"basic","id":"barking-gecko-elder","m":{"games":400,"played":400,"wins":198,"rate":0.495,"rateAll":0.495,"byPhase":{"cycle":[216,109.5],"day":[94,43.5],"night":[90,45]}}}
-{"phase":"basic","id":"owl-scholar","m":{"games":400,"played":400,"wins":345.5,"rate":0.86375,"rateAll":0.86375,"byPhase":{"cycle":[216,190.5],"day":[94,81],"night":[90,74]}}}
-{"phase":"basic","id":"raccoon-burglar","m":{"games":400,"played":400,"wins":330,"rate":0.825,"rateAll":0.825,"byPhase":{"cycle":[216,179],"day":[94,78],"night":[90,73]}}}
-{"phase":"basic","id":"tithe-taker","m":{"games":400,"played":400,"wins":383.5,"rate":0.95875,"rateAll":0.95875,"byPhase":{"cycle":[216,208.5],"day":[94,89],"night":[90,86]}}}
-{"phase":"adv","id":"barking-gecko-elder","m":{"games":400,"played":400,"wins":19.5,"rate":0.04875,"rateAll":0.04875,"byPhase":{"cycle":[216,10],"day":[94,4.5],"night":[90,5]}}}
-{"phase":"adv","id":"firehawk","m":{"games":400,"played":400,"wins":78.5,"rate":0.19625,"rateAll":0.19625,"byPhase":{"cycle":[216,38],"day":[94,19.5],"night":[90,21]}}}
-{"phase":"adv","id":"owl-scholar","m":{"games":400,"played":400,"wins":57.5,"rate":0.14375,"rateAll":0.14375,"byPhase":{"cycle":[216,24],"day":[94,18.5],"night":[90,15]}}}
-{"phase":"adv","id":"raccoon-burglar","m":{"games":400,"played":400,"wins":41.5,"rate":0.10375,"rateAll":0.10375,"byPhase":{"cycle":[216,21],"day":[94,10.5],"night":[90,10]}}}
-{"phase":"adv","id":"tithe-taker","m":{"games":400,"played":400,"wins":108.5,"rate":0.27125,"rateAll":0.27125,"byPhase":{"cycle":[216,53],"day":[94,29.5],"night":[90,26]}}}
+{"settings":{"games":400,"mode":"open","seed":2211,"only":"fruit-bat-familiar","filler":"warren-scout,fawn-scout,bee-sentry,mouse-sapper,poison-dart-croaker,termite-forager,land-tiller","v":3,"top":0.4,"advMix":20,"scopeMaxMap":20,"phases":"cycle:0.5,day:0.25,night:0.25","fields":true,"scope":"all"}}
+{"phase":"basic","id":"fruit-bat-familiar","m":{"games":400,"played":400,"wins":233,"rate":0.5825,"rateAll":0.5825,"byPhase":{"cycle":[216,135.5],"day":[94,40.5],"night":[90,57]}}}
+{"phase":"adv","id":"fruit-bat-familiar","m":{"games":400,"played":399,"wins":48,"rate":0.12030075187969924,"rateAll":0.12,"byPhase":{"cycle":[216,24],"day":[93,14],"night":[90,10]}}}

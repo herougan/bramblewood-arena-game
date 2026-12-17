@@ -33375,7 +33375,7 @@
     "wait": 1,
     "attack": 4,
     "flavor": "Wherever it hangs, the room gets a little darker.",
-    "health": 12,
+    "health": 11,
     "locked": true,
     "rarity": "uncommon",
     "resist": [],
@@ -33396,7 +33396,7 @@
       "Bat",
       "Devil"
     ],
-    "creatorNote": "2026-10-16: one card for Inherent Darkness, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 19-A-6 Furnace Mouth (Basalt Foundry), its card reward (suggested: Map 18). 2026-10-17 (balance pass): 3/8 -> 4/8 (win-rate: below its band (45-68%)). 2026-10-19 retune (v5 L/10): was 4/8 (well under: 2A+H+S 42.1% -> 65.7% of N 38.03). 2026-10-19 halve (BF5): was 6/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/6. 2026-10-21 human pass I (owner's hub skill costs): 3/12 -> 3/10. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/9 (Level 10 3/14 -> 4/12); use L1 95% L3 89% L10 100%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msf list (a pack card of that map). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 3/9 -> 4/12 (Level 10 4/12 -> 5/16); use L1 70% L3 66% L10 74% -> L1 91% L3 92% L10 93%.",
+    "creatorNote": "2026-10-16: one card for Inherent Darkness, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 19-A-6 Furnace Mouth (Basalt Foundry), its card reward (suggested: Map 18). 2026-10-17 (balance pass): 3/8 -> 4/8 (win-rate: below its band (45-68%)). 2026-10-19 retune (v5 L/10): was 4/8 (well under: 2A+H+S 42.1% -> 65.7% of N 38.03). 2026-10-19 halve (BF5): was 6/13. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/6. 2026-10-21 human pass I (owner's hub skill costs): 3/12 -> 3/10. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/9 (Level 10 3/14 -> 4/12); use L1 95% L3 89% L10 100%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msf list (a pack card of that map). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 3/9 -> 4/12 (Level 10 4/12 -> 5/16); use L1 70% L3 66% L10 74% -> L1 91% L3 92% L10 93%. 2026-12-18 (BUDGETSTALE1): its budget map is 21 (The Deep Dark list, SKALIGN2), not 32 (card-obtain-maps.json was stale), so 4/12 read 100.2% of N; card power v3 at Map 21 (400 games): 4/12 power 36.1 vs 37.9 expected (-1.8, on the fit line), so a re-fit, not a hold: 4/12 -> 4/11 (Level 10 5/16 -> 5/15); use L1 96% L3 97% L10 99%.",
     "devilryCost": 0,
     "mechanicLine": "devilry",
     "splashEffect": "none",
