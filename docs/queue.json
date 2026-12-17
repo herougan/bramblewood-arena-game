@@ -1227,9 +1227,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/storysafe1.md",
    "log": "/home/claude/wt-storysafe1/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T02:29:29",
-   "updated": "2026-12-18T05:40:10",
+   "updated": "2026-12-18T05:43:17",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1283,9 +1283,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/uiux1a.md",
    "log": "/home/claude/wt-uiux1a/.agent.log",
-   "status": "queued",
-   "started": "",
-   "updated": "2026-12-18T01:49:29",
+   "status": "running",
+   "started": "2026-12-18T05:45:07",
+   "updated": "2026-12-18T05:45:07",
    "last_log_line": "",
    "review": ""
   },
@@ -1299,9 +1299,9 @@
    "log": "/home/claude/wt-balroad16/.agent.log",
    "status": "running",
    "started": "2026-12-18T02:54:21",
-   "updated": "2026-12-18T02:54:21",
+   "updated": "2026-12-18T05:57:26",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   }
  ]
 }
