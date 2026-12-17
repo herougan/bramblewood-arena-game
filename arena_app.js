@@ -18238,7 +18238,7 @@ function rollPackCastle(){ // 3% a basic pack: a castle from a map you've reache
   if(!pool.length) return null; const pick = pool[Math.floor(Math.random() * pool.length)];
   return {id: pick.id, kind: grantDropCastle(pick.id)};
 }
-function mapEnderNodeOf(mapId){ const m = CONQUEST_MAPS.find(x=> x.id===mapId); return m ? (m.nodes.find(n=> n.ender) || m.nodes.find(n=> n.kind==='boss' || n.kind==='finalboss') || null) : null; } // 2026-12-17 (BRUNLOCK2): the one reading of a map's last fight
+function mapEnderNodeOf(mapId){ const m = CONQUEST_MAPS.find(x=> x.id===mapId); return m ? (m.nodes.find(n=> n.ender) || m.nodes.find(n=> n.kind==='boss' || n.kind==='finalboss') || null) : null; } // 2026-12-17 (BRUNLOCK2): a map's last fight as castleUnlocked reads it; mapRewardNodeKey is a near-twin (the same ender first, then a last-boss fallback)
 function castleUnlocked(ch){
   if(ch && ch.drop) return ownedDropCastles().has(ch.id);
   if(!ch || !ch.unlockMap) return true;
@@ -21628,7 +21628,9 @@ function s1lWho(w){ return factionVoice() === 'aurelia' ? ({shieldback:'aurelia'
 function s1lAt(row, map){ const n = map.sub ? null : mapNumberOf(map.id), w = row[3]; return w === 'far' ? S1L_FAR.includes(n) : (Array.isArray(w) ? w : [w]).some(x=> typeof x === 'number' ? x === n : x === map.id); }
 function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (loadConquestProgress().completed || []).includes(conquestNodeId(map.id, e.key))); }
 // the busy check of pl1XpOnMapSoon's wait, plus a running fight, the stage and any other conversation
-function s1lBusy(){ try{ return !!(document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, [role="dialog"]:not(.sty-stage)') || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
+// a window is up only when it is shown: the page keeps #splashScreen, #factionScreen and #tutorialDeckPickerScreen as hidden role=dialog (a [hidden] or display:none one is no window)
+function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
+function s1lBusy(){ try{ return !!(storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 async function s1lWhenFree(map){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || conquestSelectedMap !== map.id) return false; if(!s1lBusy()) return true; await sleep(400); } return false; }
 async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
@@ -21643,23 +21645,29 @@ async function s1lPlay(map, rows, o){
 function storyGuideArrive(map, o){
   try{ if(!map || !loadTutorialDone() || s1lRun) return; const n = map.sub ? null : mapNumberOf(map.id);
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
-    const rows = S1L.filter(r=> !s1lSeen(r[0]) && s1lAt(r, map) && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
+    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
     return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
 }
 // the ender's panel opens: its forecast line, until the ender is beaten
 function storyGuideEnder(map, node){
-  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone() || s1lEnderDone(map)) return;
-    const rows = S1L.filter(r=> r[2] === 'end' && !s1lSeen(r[0]) && s1lAt(r, map)); if(rows.length) s1lPlay(map, rows); }catch(err){}
+  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map)) return;
+    const fl = loadDialogueFlags(), rows = S1L.filter(r=> r[2] === 'end' && s1lAt(r, map) && !fl['s1l:' + r[0]]); if(rows.length) s1lPlay(map, rows); }catch(err){}
 }
 // The Thistle Baron (1-5): two lines on the stage before the first fight (a boss scene), a bark the round before each prick, and results lines
 function s1lBaronScript(){ DIALOGUES.s1l_baron = {scene:'boss', lines:[{who:'thistle-baron', text:s1lTx('bp1'), mood:'shout'}, {who:'thistle-baron', text:s1lTx('bp2')}]}; return 's1l_baron'; }
 function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') ? bossBanterId() : null; }
 function storyBaronDue(round, every){ return round >= 2 && (round + 1) % every === 0; } // the engine pricks in round r when r > 1 and r % every === 0 (bossGimmickTick): the bark is in the round before
 function storyBaronBark(m){
-  if(!m || m.over || m.resolving || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5' || voiceLinesMode() === 'off') return;
-  const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}; if(!g || r.bossGimmick !== 'thistlePrick' || !storyBaronDue(m.round || 1, g.every) || m._s1lBark === m.round) return;
-  const E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B', boss = m.players && m.players[side === 'A' ? 1 : 2];
-  const c = E && E.allBoardCards && boss && E.allBoardCards(boss).find(x=> x && !x.gap && x.defId === 'thistle-baron' && x.hp > 0), el = (c && boardCardEl(c.uid)) || hqTileEl(side); if(!el) return;
+  if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
+  const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}, E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B';
+  const due = !m.over && !m.resolving && !!g && r.bossGimmick === 'thistlePrick' && storyBaronDue(m.round || 1, g.every);
+  document.querySelectorAll('.s1l-prick').forEach(x=> x.classList.remove('s1l-prick')); // the forecast outline (F1): your unit(s) with the most Health, the round before the prick; a board redraw re-adds it
+  if(!due || !E || !E.allBoardCards) return;
+  const foe = m.players && m.players[side === 'A' ? 2 : 1], mine = foe ? E.allBoardCards(foe).filter(x=> x && !x.gap && x.hp > 0) : [], top = Math.max(0, ...mine.map(x=> x.hp | 0));
+  mine.filter(x=> (x.hp | 0) === top).forEach(x=>{ const el = boardCardEl(x.uid); if(el) el.classList.add('s1l-prick'); });
+  if(voiceLinesMode() === 'off' || m._s1lBark === m.round) return;
+  const boss = m.players && m.players[side === 'A' ? 1 : 2];
+  const c = boss && E.allBoardCards(boss).find(x=> x && !x.gap && x.defId === 'thistle-baron' && x.hp > 0), el = (c && boardCardEl(c.uid)) || hqTileEl(side); if(!el) return;
   m._s1lBark = m.round; showSpeechBubble(el, s1lTx('bark'), 's1l-bark', {hold: 2.2});
 }
 function storyResultsHTML(m){
@@ -43722,7 +43730,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, [role="dialog"]:not(.sty-stage)') || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
+          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); } // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights, on the stage once the map title, the veil and any window are gone (pl1XpOnMapSoon's busy check)
         };
         // 2026-10-16: out of the fight first; the "two more cards" window pops in a moment later.
         // 2026-10-18 (package T, owner: "The bramblewood outskirts map title should wait till the player puts their new cards into the

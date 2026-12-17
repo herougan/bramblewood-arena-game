@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9bdad95b012f', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
+const BUILD_ID = '90071cb336f7', BUILD_CARD_HASH = 'c2208b7df653fa9bc36108ade018a9f34bfd930f2cf15a56496b0324af2fea29';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14466,7 +14466,8 @@ function s1lSeen(k){ return !!loadDialogueFlags()['s1l:' + k]; }
 function s1lWho(w){ return factionVoice() === 'aurelia' ? ({shieldback:'aurelia', swiftpaw:'vesper'}[w] || w) : w; }
 function s1lAt(row, map){ const n = map.sub ? null : mapNumberOf(map.id), w = row[3]; return w === 'far' ? S1L_FAR.includes(n) : (Array.isArray(w) ? w : [w]).some(x=> typeof x === 'number' ? x === n : x === map.id); }
 function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (loadConquestProgress().completed || []).includes(conquestNodeId(map.id, e.key))); }
-function s1lBusy(){ try{ return !!(document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, [role="dialog"]:not(.sty-stage)') || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
+function storyWindowUp(){ try{ return [...document.querySelectorAll('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay, .ds2-overlay, #packOpenOverlay, .rr-stage, [role="dialog"]:not(.sty-stage)')].some(e=> !e.hidden && !e.closest('[hidden]') && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'); }catch(e){ return false; } }
+function s1lBusy(){ try{ return !!(storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 async function s1lWhenFree(map){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || conquestSelectedMap !== map.id) return false; if(!s1lBusy()) return true; await sleep(400); } return false; }
 async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
@@ -14480,21 +14481,27 @@ async function s1lPlay(map, rows, o){
 function storyGuideArrive(map, o){
   try{ if(!map || !loadTutorialDone() || s1lRun) return; const n = map.sub ? null : mapNumberOf(map.id);
     if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
-    const rows = S1L.filter(r=> !s1lSeen(r[0]) && s1lAt(r, map) && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
+    const fl = loadDialogueFlags(), rows = S1L.filter(r=> s1lAt(r, map) && !fl['s1l:' + r[0]] && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
     return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
 }
 function storyGuideEnder(map, node){
-  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone() || s1lEnderDone(map)) return;
-    const rows = S1L.filter(r=> r[2] === 'end' && !s1lSeen(r[0]) && s1lAt(r, map)); if(rows.length) s1lPlay(map, rows); }catch(err){}
+  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone()) return; if(s1lEnderDone(map)) return;
+    const fl = loadDialogueFlags(), rows = S1L.filter(r=> r[2] === 'end' && s1lAt(r, map) && !fl['s1l:' + r[0]]); if(rows.length) s1lPlay(map, rows); }catch(err){}
 }
 function s1lBaronScript(){ DIALOGUES.s1l_baron = {scene:'boss', lines:[{who:'thistle-baron', text:s1lTx('bp1'), mood:'shout'}, {who:'thistle-baron', text:s1lTx('bp2')}]}; return 's1l_baron'; }
 function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') ? bossBanterId() : null; }
 function storyBaronDue(round, every){ return round >= 2 && (round + 1) % every === 0; }
 function storyBaronBark(m){
-  if(!m || m.over || m.resolving || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5' || voiceLinesMode() === 'off') return;
-  const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}; if(!g || r.bossGimmick !== 'thistlePrick' || !storyBaronDue(m.round || 1, g.every) || m._s1lBark === m.round) return;
-  const E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B', boss = m.players && m.players[side === 'A' ? 1 : 2];
-  const c = E && E.allBoardCards && boss && E.allBoardCards(boss).find(x=> x && !x.gap && x.defId === 'thistle-baron' && x.hp > 0), el = (c && boardCardEl(c.uid)) || hqTileEl(side); if(!el) return;
+  if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
+  const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}, E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B';
+  const due = !m.over && !m.resolving && !!g && r.bossGimmick === 'thistlePrick' && storyBaronDue(m.round || 1, g.every);
+  document.querySelectorAll('.s1l-prick').forEach(x=> x.classList.remove('s1l-prick'));
+  if(!due || !E || !E.allBoardCards) return;
+  const foe = m.players && m.players[side === 'A' ? 2 : 1], mine = foe ? E.allBoardCards(foe).filter(x=> x && !x.gap && x.hp > 0) : [], top = Math.max(0, ...mine.map(x=> x.hp | 0));
+  mine.filter(x=> (x.hp | 0) === top).forEach(x=>{ const el = boardCardEl(x.uid); if(el) el.classList.add('s1l-prick'); });
+  if(voiceLinesMode() === 'off' || m._s1lBark === m.round) return;
+  const boss = m.players && m.players[side === 'A' ? 1 : 2];
+  const c = boss && E.allBoardCards(boss).find(x=> x && !x.gap && x.defId === 'thistle-baron' && x.hp > 0), el = (c && boardCardEl(c.uid)) || hqTileEl(side); if(!el) return;
   m._s1lBark = m.round; showSpeechBubble(el, s1lTx('bark'), 's1l-bark', {hold: 2.2});
 }
 function storyResultsHTML(m){
@@ -29826,7 +29833,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, [role="dialog"]:not(.sty-stage)') || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); }
+          if(first){ let tw = 0; const twGo = ()=>{ try{ if(++tw < 60 && (storyWindowUp() || mapTitleHold() || window.__pl2MapReturnBusy)) return setTimeout(twGo, 400); playDialogue('training_wheels_off', {stage:true}); }catch(e){} }; setTimeout(twGo, 900); }
         };
         const onToMap = ()=>{ toMap(null); after(); };
         if(first) popTutorialRewardStep(()=> openDeckTopUpStep(tutorialRewards2(pick, true  ), onToMap), onToMap); else onToMap();

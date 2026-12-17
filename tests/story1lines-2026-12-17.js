@@ -51,7 +51,7 @@ async function browser(){
     await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
     const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(INIT);
     await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:180000}); await pg.waitForTimeout(3000);
-    await pg.evaluate("document.querySelectorAll('#splashScreen,#factionScreen,#tutorialDeckPickerScreen').forEach(e=> e.remove()); adminModeEnabled = true; try{ skipTriggerLesson(); }catch(e){} FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id, k])=>{ for(let i = 0; i < k; i++) unlockCardForPlayer(id, 'test'); }); saveEnergyState({current: 60, lastRegenAt: Date.now()}); window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; switchTab('home'); try{ gsap.ticker.lagSmoothing(0); }catch(e){} 1"); return {ctx, pg}; };
+    await pg.evaluate("adminModeEnabled = true; try{ skipTriggerLesson(); }catch(e){} FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id, k])=>{ for(let i = 0; i < k; i++) unlockCardForPlayer(id, 'test'); }); saveEnergyState({current: 60, lastRegenAt: Date.now()}); window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; switchTab('home'); try{ gsap.ticker.lagSmoothing(0); }catch(e){} 1"); return {ctx, pg}; };
   // the map is shown; its own title banner and veil are cleared (they hold the lines, tested apart below)
   const here = async (pg, id)=>{ await pg.evaluate(`switchTab('play'); conquestSelectedMap = ${JSON.stringify(id)}; currentTab = 'play'; 1`); await pg.waitForTimeout(400); await pg.evaluate("document.querySelectorAll('.fxg-title-stage, .map-veil').forEach(e=> e.remove()); mapTitleHoldUntil = 0; 1"); };
   try{
@@ -127,13 +127,25 @@ async function browser(){
       await pg.evaluate("localStorage.setItem('bramblewood_dialogue_flags_v1', '{}'); 1");
       const started = await pg.evaluate("(()=>{ switchTab('play'); return !!startConquestMatch('mf', '1-5', {skipEnergyCost:true, stage:false}); })()"); await pg.waitForTimeout(2500);
       ok(started && await pg.evaluate("!!matchState && matchState.conquestNode && matchState.conquestNode.nodeId === '1-5'"), 'a 1-5 fight starts');
-      const bk = await pg.evaluate(`(async()=>{ const m = matchState, out = {}; m.over = false; m.resolving = false; setVoiceLinesMode('all');
+      const bk = await pg.evaluate(`(async()=>{ const m = matchState, out = {}; m.over = false; m.resolving = false; setVoiceLinesMode('on');
         for(const r of [1, 2, 2, 3, 4, 5, 6]){ m.round = r; document.querySelectorAll('.speech-bubble.s1l-bark').forEach(x=> x.remove()); const before = m._s1lBark; storyBaronBark(m); await new Promise(res=> setTimeout(res, 120)); (out[r] = out[r] || []).push(document.querySelectorAll('.speech-bubble.s1l-bark').length); }
-        m.round = 8; m._s1lBark = null; setVoiceLinesMode('off'); storyBaronBark(m); out.off = document.querySelectorAll('.speech-bubble.s1l-bark').length; setVoiceLinesMode('all');
+        m.round = 8; m._s1lBark = null; setVoiceLinesMode('off'); storyBaronBark(m); out.off = document.querySelectorAll('.speech-bubble.s1l-bark').length; setVoiceLinesMode('on');
         m.round = 8; m.resolving = true; storyBaronBark(m); out.busy = document.querySelectorAll('.speech-bubble.s1l-bark').length; m.resolving = false;
         const txt = (document.querySelector('.speech-bubble.s1l-bark') || {}).textContent; out.text = txt; return out; })()`);
       ok(bk[1][0] === 0 && bk[2][0] === 1 && bk[2][1] === 0 && bk[3][0] === 0 && bk[4][0] === 0 && bk[5][0] === 1 && bk[6][0] === 0, 'the bubble shows in rounds 2 and 5 only, once each ' + JSON.stringify(bk));
+      const ol = await pg.evaluate(`(()=>{ const m = matchState; m.round = 2; m.over = false; m.resolving = false; renderMatchUI && renderMatchUI(); storyBaronBark(m); const on = document.querySelectorAll('.board-card.s1l-prick').length; const top = Math.max(0, ...m.engine.allBoardCards(m.players[2]).map(c=> c.hp|0)); m.round = 3; storyBaronBark(m); return {on, off: document.querySelectorAll('.board-card.s1l-prick').length, top}; })()`);
+      ok(ol.off === 0 && (ol.top === 0 ? ol.on === 0 : ol.on >= 1), 'the Prick outline marks your most-Health unit(s) in the due round and clears after ' + JSON.stringify(ol));
       ok(bk.off === 0 && bk.busy === 0, 'Voice lines Off, or a round being fought, keeps it quiet ' + JSON.stringify(bk));
+      await ctx.close(); }
+    // a real Map 0 visit, as a player: the page's hidden splash / faction / deck screens stay in the page, no admin, no helper; the arrival line plays
+    { const ctx = await b.newContext({viewport:{width:390, height:844}}); await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
+      const pg = await ctx.newPage(); pg.on('pageerror', e=> errs.push(String(e)));
+      await pg.addInitScript("localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_dialogue_flags_v1', JSON.stringify({'seen:outskirts_reveal': true}));");
+      await pg.goto(URL, {waitUntil:'domcontentloaded', timeout:180000}); await pg.waitForTimeout(3000);
+      ok(await pg.evaluate("document.querySelectorAll('#splashScreen, #factionScreen, #tutorialDeckPickerScreen').length === 3 && !storyWindowUp()"), 'the three hidden screens are in the page and are no open window');
+      await pg.evaluate("switchTab('play'); 1");
+      await pg.waitForFunction("s1lSeen('m0a1')", null, {timeout: 40000}).catch(()=>{});
+      ok(await pg.evaluate("s1lSeen('m0a1') && [...document.querySelectorAll('.dlg-line .dlg-text')].some(x=> /Small ones come in numbers/.test(x.textContent))"), 'a real Map 0 visit plays its arrival line on the dock');
       await ctx.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); }
