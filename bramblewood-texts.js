@@ -4741,7 +4741,26 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s1l-m39a": "Malachite golems, geode scorpions! Petrify's attacks turn the target to stone for a round.",
   "ui.s1l-m39e": "Scorching II at the Yak King's: by day, 3 a side take 1 fire. [fire spirit: Ooh, cosy.]",
   "ui.s1l-m40a": "Apes the size of hills! Huge takes 2 slots, and your next turn's play too.",
-  "ui.s1l-m40e": "A world boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve."
+  "ui.s1l-m40e": "A world boss under Ash Rain! From round 2 both brambles take 1 a round; day bonuses halve.",
+  "ui.s1l-sgd": "Static bats in the depths. Electricity's hits arc to a unit beside the target. Spread out.",
+  "ui.s1l-sdd": "Darkness is the coin down here. Inherent Darkness earns you some every upkeep while Ready.",
+  "ui.s1l-smd": "Beetles spit Cinder here: fire at the foe facing it, every upkeep while Ready. Mind your fur.",
+  "ui.s1l-ssg": "Sticky goods in the Grove. Tangleweed's hits Bind the target: it can't attack for a round.",
+  "ui.s1l-svl": "The Lair shakes! Earthquake hits every other non-Flyer, yours too. [fire spirit: Hold on!]",
+  "ui.s1l-f43a": "Frigid lands! Each round, random units a side get +1 Wait; the cold-weak also take 1.",
+  "ui.s1l-f43e": "Here the frost is theirs: each enemy unit it chills gains +1/+1. [fire spirit: How rude.]",
+  "ui.s1l-f44a": "No stars under the ice: dark-blind units miss 1 in 4. Bring Illuminate, or Nocturnal eyes.",
+  "ui.s1l-f45a": "Fire under frost! From round 2, a Geyser scalds a random column. [fire spirit: Like home!]",
+  "ui.s1l-f46a": "Eyrie winds: a Gale every round! Tailwind Flyers get Speed 2. [fire spirit: Wheee, again!]",
+  "ui.s1l-f47a": "Bamboo roots run everywhere. From round 2, Tangled Roots Web a unit a side for the round.",
+  "ui.s1l-f48a": "A Traveller's kind of place! Barter pays what you lack in Gold: Lumber 1, Stone 2, Metal 4.",
+  "ui.s1l-f49a": "Skunks with smoke! Each round, 1 in 2, a Smoke Bomb hides an ally or Blinds an enemy.",
+  "ui.s1l-f51a": "The river never ebbs here: River Rapids keep the Tide in all match, and nothing turns it.",
+  "ui.s1l-f52a": "River storms! From round 2, lightning strikes a unit a side, and a Wet one takes 1 more.",
+  "ui.s1l-f54a": "The Steps boil! From round 2, a Lava Spout burns a random column. [fire spirit: Ahh, warm.]",
+  "ui.s1l-f55a": "No true night in the Eye: the volcano's glow keeps it Day, then Night, and around again.",
+  "ui.s1l-f56a": "Like a sky upside down! From round 2, Crushing Depths deal every unit 1 water a round.",
+  "ui.s1l-fclr": "Another road walked! Read the next map's weather before you pack. [fire spirit: And snacks.]"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
