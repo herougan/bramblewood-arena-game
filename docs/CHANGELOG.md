@@ -1,3 +1,8 @@
+## 2026-12-17 Package FXLAYER1 - no resting card effect paints over the neighbouring cards
+- **Players:** the night light pools under leaders and Light Aura units now slide under the cards beside them (they covered the left neighbour); the leader's crown and ring sit in the gap between cards instead of on the neighbour. Attack lunges and hit flashes still cross over.
+- **Checked:** 17 resting effects (leader, guard plates, 4 light pools, shell, tide chip, wings, flying shadow, frozen, petrified, gladiator, float-up, desperado, raging, token); only the light pools and the leader's crown / ring broke the rule.
+- **Files:** `arena_template.html`, `arena_app.js` (`has-light` class), `tests/fxlayer1-2026-12-17.js`, `tests/guardz1-2026-12-16.js`, `tests/run-all.sh`, `docs/screens/fxlayer1/`.
+
 ## 2026-12-17 Package BALROAD12 - Maps 21-40: 95 weak cards made stronger; the Maps 22-37 test player fixed (SMART D1b)
 - **Players:** 95 cards met only from Map 21 on hit harder or last longer, about a sixth more on average (Kelpborn Otter 2/2 -> 3/7, Bar-headed Goose 1/5 -> 2/8, Alpine Marmot 2/7 -> 2/16, Whip Spider 3/6 -> 4/11); 30 of them also get a bigger number on a skill they already had. No new skills; the owner's cards unchanged.
 - **Scope:** the Maps 21-40 road fights, their PRO fights, the raids (they open after Map 21) and Maps 41+ where these cards also appear. Unchanged: Maps 0-20, the tutorial, Packs 1-3 and the Expedition (none of their cards moved).
