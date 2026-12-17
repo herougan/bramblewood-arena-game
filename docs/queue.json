@@ -991,9 +991,9 @@
    "log": "docs/CHANGELOG.md",
    "status": "running",
    "started": "2026-12-17T07:37:05",
-   "updated": "2026-12-17T08:03:30",
+   "updated": "2026-12-17T12:52:18",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
-   "review": "FIX_FIRST"
+   "review": "SHIP"
   },
   {
    "id": "BALROAD13",
@@ -1076,6 +1076,20 @@
    "status": "done",
    "started": "2026-12-17T09:04:50",
    "updated": "2026-12-17T09:37:15",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "BALROAD14",
+   "kind": "package",
+   "branch": "balroad14",
+   "worktree": "/home/claude/wt-balroad14",
+   "agent": "",
+   "brief": "/home/claude/briefs/balroad14.md",
+   "log": "docs/design/balroad14-log-2026-12-17.md",
+   "status": "running",
+   "started": "2026-12-17T12:51:16",
+   "updated": "2026-12-17T12:51:16",
    "last_log_line": "",
    "review": ""
   }
