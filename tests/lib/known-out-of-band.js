@@ -6,8 +6,7 @@ const KNOWN = ['echo-matriarch', 'otter-angler', 'bramble-sprout', 'venomlord-se
   'inside-out-hedgehog', 'hedge-changeling', 'meerkat-wayfarer', 'stonedrop-vulture', 'shellwright-apprentice', 'harbor-seal', 'pika-hoarder', 'slow-worm', 'robin-redbreast',
   'leopard-slug', 'pond-algae', 'nutria-reedcutter', 'matamata', 'fruit-bat', 'glow-worm', 'bar-headed-goose-leader', 'praying-mantis-striker', 'spitfire-sawfly-grubs',
   'soft-shell-crab-newmoult', 'raccoon-nightcrew', 'irradiated-axolotl', 'salvager-hermit-crab', 'granite-ox-golem', 'sandfish', 'spitting-spider', 'squires-mount'];
-// 2026-12-17 (BALROAD14, owner 12-17 "you can try to overbalance the cards there abit"): Maps 38-40 list cards lifted on purpose to about
-// 101-108% of N (at most +15% of 3A+H), on the owner-card list (tools/pipeline/config.json refit.ownerCards) too; docs/balance/balroad14/lift-2026-12-17.json
-KNOWN.push('glacier-yak', 'frost-thistle-lynx', 'snowcock', 'alpine-avalanche', 'anvilwhisker-otter', 'cinder-hornet', 'deep-cave-troll', 'geode-scorpion', 'land-iguana',
-  'ember-revenant', 'rimeheart-colossus', 'yeti-chieftain', 'alpha-howler', 'ancient-sloth-titan', 'ash-moth'); // + bar-headed-goose-leader, granite-ox-golem (above)
+// 2026-12-17 (BALROAD14, owner 12-17 "you can try to overbalance the cards there abit"): road-map cards lifted on purpose to about 101-108% of N (at most +15% of
+// 3A+H). 2026-12-18 (BALROAD16-4): read from their own list, tools/pipeline/config.json refit.roadLifts (card, map, reason, package; not the owner-card list)
+KNOWN.push(...(require('../../tools/pipeline/config.json').refit.roadLifts || []).map(l=> l.card).filter(id=> !KNOWN.includes(id)));
 module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };
