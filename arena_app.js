@@ -21575,22 +21575,101 @@ async function storyStagePlay(script, id){
 }
 function bossBanterId(){ const base = dialogueScript('boss_banter'); if(!base) return null; if(factionVoice() !== 'aurelia') return 'boss_banter';
   const swap = {shieldback:'aurelia', swiftpaw:'vesper'}; DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))}); return 'boss_banter@birds'; }
-function storyBossPending(mapId, node){ return !!node && /boss/.test(node.kind || '') && loadTutorialDone() && !loadDialogueFlags()['boss:' + mapId + ':' + node.key] && storyScenesMode() !== 'off'; }
+function storyBossPending(mapId, node){ return !!node && !!storyFightScriptId(mapId, node) /* 2026-12-17 (STORY1-LINES): a boss, or the Thistle Baron */ && loadTutorialDone() && !loadDialogueFlags()['boss:' + mapId + ':' + node.key] && storyScenesMode() !== 'off'; }
 // A boss's first meeting: its lines on the stage, then the fight starts (the versus card follows). Only for a paid start the player asked for (opts.stage: the
 // Fight button, a second tap on the node, Next battle); free starts (tests, PRO, Admin) and a start that would be refused keep the lines in the dock after the start.
 function storyBossStage(mapId, nodeKey, node, opts){
   if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
   if(StoryUI.staging()) return true; // a second press while it plays
   if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
-  const id = bossBanterId(), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
+  const id = storyFightScriptId(mapId, node), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
   setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
   storyStagePlay(script, id).then(()=>{ if(matchState && !matchState.over) return; // a fight already runs: no second start
     if(!startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false}))) setDialogueFlag('boss:' + mapId + ':' + nodeKey, false); }); // the first-meeting flag stays only if the Energy was paid (the start went through)
   return true;
 }
 // the portraits load and decode when the boss's panel opens, so the stage shows at once
-function storyBossPrefetch(mapId, node){ try{ if(storyBossPending(mapId, node) && window.StoryUI && StoryUI.prefetch){ const id = bossBanterId(), s = id && dialogueScript(id); if(s) StoryUI.prefetch(storyStageLines(storyStageRun(s))); } }catch(e){} }
+function storyBossPrefetch(mapId, node){ try{ if(storyBossPending(mapId, node) && window.StoryUI && StoryUI.prefetch){ const id = storyFightScriptId(mapId, node), s = id && dialogueScript(id); if(s) StoryUI.prefetch(storyStageLines(storyStageRun(s))); } }catch(e){} }
 // STORY1STAGE:END
+// STORY1LINES:BEGIN (2026-12-17, package STORY1-LINES): the Maps 0-5 speakers, the Thistle Baron and the Wandering Traveller / Mage along the road
+// (docs/design/bigitems1-2026-12-17.md 1.7, docs/design/story1-guides-2026-12-17.md). Rows: [key, speaker, moment, where, stage?]; the line is TX('ui.s1l-<key>').
+// Moments: 'arr' (the map's first arrival), 'end' (the map's ender panel opens), 'clr' (the far roads' tip, once an ender is beaten). where: a main map's number, a side map's id, or 'far' (Maps 43-56).
+// Each line plays once (flag s1l:<key> with the other story flags); one at a time, in the dock (the hand-off at Map 21 on the stage), never over a title card, the map veil or a window.
+const S1L = [
+  ['m0a1','shieldback','arr',0], ['m0a2','swiftpaw','arr',0], ['m1a1','hedgehog','arr',1], ['m1a2','hedgehog','arr',1], ['m2a1','mouse','arr',2],
+  ['m2a2','mouse','arr',2], ['m3a1','heron','arr',3], ['m3a2','heron','arr',3], ['m4a1','frog','arr',4], ['m4a2','frog','arr',4],
+  ['m5a1','aurelia','arr',5], ['m5a2','aurelia','arr',5], ['m0e','traveller','end',0], ['m1a','traveller','arr',1], ['m2a','traveller','arr',2],
+  ['m3a','traveller','arr',3], ['m4a','traveller','arr',4], ['m5a','traveller','arr',5], ['m6a','traveller','arr',6], ['m6e','traveller','end',6],
+  ['m7a','traveller','arr',7], ['m7e','traveller','end',7], ['m8a','traveller','arr',8], ['m8e','traveller','end',8], ['m9a','traveller','arr',9],
+  ['m9e','traveller','end',9], ['m10a','traveller','arr',10], ['m10e','traveller','end',10], ['m11a','traveller','arr',11], ['m11e','traveller','end',11],
+  ['m12a','traveller','arr',12], ['m12e','traveller','end',12], ['m13a','traveller','arr',13], ['m13e','traveller','end',13], ['m14a','traveller','arr',14],
+  ['m14e','traveller','end',14], ['m15a','traveller','arr',15], ['m15e','traveller','end',15], ['m16a','traveller','arr',16], ['m16e','traveller','end',16],
+  ['m17a','traveller','arr',17], ['m17e','traveller','end',17], ['m18a','traveller','arr',18], ['m18e','traveller','end',18], ['m19a','traveller','arr',19],
+  ['m19e','traveller','end',19], ['m20a','traveller','arr',20], ['m20e','traveller','end',20], ['h1','traveller','arr',21,1], ['h2','traveller','arr',21,1],
+  ['h3','wandering-mage','arr',21,1], ['h4','wandering-mage','arr',21,1], ['m21a','wandering-mage','arr',21], ['m21e','wandering-mage','end',21], ['m22a','wandering-mage','arr',22],
+  ['m22e','wandering-mage','end',22], ['m23a','wandering-mage','arr',23], ['m23e','wandering-mage','end',23], ['m24a','wandering-mage','arr',24], ['m24e','wandering-mage','end',24],
+  ['m25a','wandering-mage','arr',25], ['m25e','wandering-mage','end',25], ['m26a','wandering-mage','arr',26], ['m26e','wandering-mage','end',26], ['m27a','wandering-mage','arr',27],
+  ['m27e','wandering-mage','end',27], ['m28a','wandering-mage','arr',28], ['m28e','wandering-mage','end',28], ['m29a','wandering-mage','arr',29], ['m29e','wandering-mage','end',29],
+  ['m30a','wandering-mage','arr',30], ['m30e','wandering-mage','end',30], ['m31a','wandering-mage','arr',31], ['m31e','wandering-mage','end',31], ['m32a','wandering-mage','arr',32],
+  ['m32e','wandering-mage','end',32], ['m33a','wandering-mage','arr',33], ['m33e','wandering-mage','end',33], ['m34a','wandering-mage','arr',34], ['m34e','wandering-mage','end',34],
+  ['m35a','wandering-mage','arr',35], ['m35e','wandering-mage','end',35], ['m36a','wandering-mage','arr',36], ['m36e','wandering-mage','end',36], ['m37a','wandering-mage','arr',37],
+  ['m37e','wandering-mage','end',37], ['m38a','wandering-mage','arr',38], ['m38e','wandering-mage','end',38], ['m39a','wandering-mage','arr',39], ['m39e','wandering-mage','end',39],
+  ['m40a','wandering-mage','arr',40], ['m40e','wandering-mage','end',40], ['sgd','traveller','arr','mn'], ['sdd','traveller','arr','mjd'], ['smd','traveller','arr','mz'],
+  ['ssg','traveller','arr','ms'], ['svl','wandering-mage','arr','mx'], ['f43a','wandering-mage','arr',[43]], ['f43e','wandering-mage','end',[43, 45]], ['f44a','wandering-mage','arr',44],
+  ['f45a','wandering-mage','arr',45], ['f46a','wandering-mage','arr',46], ['f47a','wandering-mage','arr',47], ['f48a','wandering-mage','arr',48], ['f49a','wandering-mage','arr',49],
+  ['f51a','wandering-mage','arr',51], ['f52a','wandering-mage','arr',52], ['f54a','wandering-mage','arr',54], ['f55a','wandering-mage','arr',55], ['f56a','wandering-mage','arr',56],
+  ['fclr','wandering-mage','clr','far'],
+];
+const S1L_FAR = [43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56];
+let s1lRun = false;
+function s1lTx(k){ return TX('ui.s1l-' + k); }
+function s1lSeen(k){ return !!loadDialogueFlags()['s1l:' + k]; }
+function s1lWho(w){ return factionVoice() === 'aurelia' ? ({shieldback:'aurelia', swiftpaw:'vesper'}[w] || w) : w; } // a Sunfeather player hears Aurelia and Vesper (as the boss banter does)
+function s1lAt(row, map){ const n = map.sub ? null : mapNumberOf(map.id), w = row[3]; return w === 'far' ? S1L_FAR.includes(n) : (Array.isArray(w) ? w : [w]).some(x=> typeof x === 'number' ? x === n : x === map.id); }
+function s1lEnderDone(map){ const e = mapEnderNodeOf(map.id); return !!(e && (loadConquestProgress().completed || []).includes(conquestNodeId(map.id, e.key))); }
+// the busy check of pl1XpOnMapSoon's wait, plus a running fight, the stage and any other conversation
+function s1lBusy(){ try{ return !!(document.querySelector('.map-veil, .fxg-title-stage, .winloss-overlay, #deckSwapOverlay, .modal-overlay:not([hidden]), .ds2-overlay, #packOpenOverlay:not([hidden]), .rr-stage, [role="dialog"]:not(.sty-stage)') || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
+async function s1lWhenFree(map){ for(let i = 0; i < 75; i++){ if(currentTab !== 'play' || conquestSelectedMap !== map.id) return false; if(!s1lBusy()) return true; await sleep(400); } return false; }
+async function s1lPlay(map, rows, o){
+  if(s1lRun) return; s1lRun = true;
+  try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
+      if(!(o && o.now) && !(await s1lWhenFree(map))) return;
+      grp.forEach(r=> setDialogueFlag('s1l:' + r[0], true));
+      const id = 's1l:' + grp.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: grp.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
+      await playDialogue(id, {force:true, stage: !!grp[0][4]}); } }
+  finally{ s1lRun = false; }
+}
+// a map is shown: its unplayed arrival lines (Map 0's wait for the Outskirts reveal, which plays them first), and the far roads' tip once an ender there is beaten
+function storyGuideArrive(map, o){
+  try{ if(!map || !loadTutorialDone() || s1lRun) return; const n = map.sub ? null : mapNumberOf(map.id);
+    if(n === 0 && !(o && o.now) && !loadDialogueFlags()['seen:outskirts_reveal']) return;
+    const rows = S1L.filter(r=> !s1lSeen(r[0]) && s1lAt(r, map) && (r[2] === 'arr' || (r[2] === 'clr' && s1lEnderDone(map))));
+    return rows.length ? s1lPlay(map, rows, o) : null; }catch(e){ return null; }
+}
+// the ender's panel opens: its forecast line, until the ender is beaten
+function storyGuideEnder(map, node){
+  try{ const e = node && mapEnderNodeOf(map.id); if(!e || e.key !== node.key || s1lRun || !loadTutorialDone() || s1lEnderDone(map)) return;
+    const rows = S1L.filter(r=> r[2] === 'end' && !s1lSeen(r[0]) && s1lAt(r, map)); if(rows.length) s1lPlay(map, rows); }catch(err){}
+}
+// The Thistle Baron (1-5): two lines on the stage before the first fight (a boss scene), a bark the round before each prick, and results lines
+function s1lBaronScript(){ DIALOGUES.s1l_baron = {scene:'boss', lines:[{who:'thistle-baron', text:s1lTx('bp1'), mood:'shout'}, {who:'thistle-baron', text:s1lTx('bp2')}]}; return 's1l_baron'; }
+function storyFightScriptId(mapId, node){ if(mapId === 'mf' && node && node.key === '1-5') return s1lBaronScript(); return node && /boss/.test(node.kind || '') ? bossBanterId() : null; }
+function storyBaronDue(round, every){ return round >= 2 && (round + 1) % every === 0; } // the engine pricks in round r when r > 1 and r % every === 0 (bossGimmickTick): the bark is in the round before
+function storyBaronBark(m){
+  if(!m || m.over || m.resolving || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5' || voiceLinesMode() === 'off') return;
+  const g = bossGimmickDefOf('thistlePrick'), r = matchFieldRules(m) || {}; if(!g || r.bossGimmick !== 'thistlePrick' || !storyBaronDue(m.round || 1, g.every) || m._s1lBark === m.round) return;
+  const E = m.engine, side = r.bossSide === 'A' ? 'A' : 'B', boss = m.players && m.players[side === 'A' ? 1 : 2];
+  const c = E && E.allBoardCards && boss && E.allBoardCards(boss).find(x=> x && !x.gap && x.defId === 'thistle-baron' && x.hp > 0), el = (c && boardCardEl(c.uid)) || hqTileEl(side); if(!el) return;
+  m._s1lBark = m.round; showSpeechBubble(el, s1lTx('bark'), 's1l-bark', {hold: 2.2});
+}
+function storyResultsHTML(m){
+  try{ if(!m || !m.over || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5' || (m.winner !== 1 && m.winner !== 2)) return '';
+    if(m._s1lRes == null){ const fk = m.winner === 1 ? 'win' : 'loss'; m._s1lRes = '';
+      if(!s1lSeen('res:' + fk)){ setDialogueFlag('s1l:res:' + fk, true);
+        m._s1lRes = (m.winner === 1 ? ['bw', 'bh'] : ['bl']).map(k=>{ const sp = speakerFor(k === 'bh' ? 'hedgehog' : 'thistle-baron'); return `<div class="s1l-chip">${speakerPortraitHTML(sp)}<div><b>${escapeHtml(sp.name)}</b><span>${escapeHtml(s1lTx(k))}</span></div></div>`; }).join(''); } }
+    return m._s1lRes ? `<div class="s1l-res" role="note">${m._s1lRes}</div>` : ''; }catch(e){ return ''; }
+}
+// STORY1LINES:END
 // ---- Conquest-first onboarding (2026-10-03, explicit: "When you finish the tutorial, the leaves
 // push apart, and your map is revealed. At the start, there isn't even the map tab, just this small
 // map and possibility. No shop, no deck edit. But as you conquer, you spot 'game interactibles' as
@@ -22395,7 +22474,7 @@ function leavesRevealToMap(){
   for(let i=0;i<160;i++){ const gx = i%16, gy = Math.floor(i/16); const x = Math.min(99, (gx + rnd())*6.4 - 1), y = Math.min(99, (gy + rnd())*10.4 - 2); html += `<span class="lc-leaf" style="left:${x}%; top:${y}%; font-size:${46 + (i*7)%40}px; transform:rotate(${(i*47)%360}deg)" data-side="${x<50?-1:1}">${glyphs[i%glyphs.length]}</span>`; }
   cover.innerHTML = html;
   document.body.appendChild(cover);
-  const done = ()=>{ cover.remove(); playDialogue('outskirts_reveal', {once:true}); };
+  const done = ()=>{ cover.remove(); Promise.resolve(storyGuideArrive(CONQUEST_MAPS.find(x=> x.id === 'm1'), {now:true})).catch(()=>{}).then(()=> playDialogue('outskirts_reveal', {once:true})); }; // 2026-12-17 (STORY1-LINES): Map 0's two local lines come first
   if(!hasGsap()){ setTimeout(done, 400); return; }
   try{ if(SoundKit.shift) SoundKit.shift(); }catch(e){}
   const tl = gsap.timeline({delay:.5, onComplete: done});
@@ -32072,6 +32151,7 @@ function renderConquestSubTab(body){
     if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
+  try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) storyGuideArrive(map); }catch(e){} // 2026-12-17 (STORY1-LINES): a map's own people and its guide speak once, in the dock, after the title card
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait && !map.sub) setTimeout(()=> vfxcTitle(mapNumberOf(map.id) | 0, 0), 300); }catch(e){} // 2026-12-07 (package VFXC, prop-24 / prop-25): frost on Map 22's title, reeds swaying on Map 4's
   // 2026-10-16 (user: "Ah the Murgle sidemap intro title should follow the same format! But since its a daily dungeon - make the background a
   // little darker and castle-dungeony. with dripping swamp shit"): Murgle Mayhem's theme is now FX.G's 'dungeon' (the ribbon banner in its
@@ -32246,6 +32326,7 @@ function renderConquestSubTab(body){
     panelEl.querySelectorAll('[data-ed-edit]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); edOpenCardEditor(b.dataset.edEdit, null, ()=>{ if(currentTab === 'play' && !matchState) renderPlay(); }); })); // 2026-10-21 (package ED, #14)
     const fb = document.getElementById('cnpFightBtn');
     if(fb) fb.addEventListener('click', ()=> selectedNode.pro ? startProFight(selectedNode.key) : startConquestMatch(map.id, selectedNode.key, {stage:true})); // PL2 (2026-10-25): a PRO fight starts free and unpaid
+    storyGuideEnder(map, selectedNode); // 2026-12-17 (STORY1-LINES): the guide's forecast when the map's last fight is opened
     if(fb && !selectedNode.pro) storyBossPrefetch(map.id, selectedNode); // 2026-12-17 (STORY1-STAGE): {stage:true} plays a boss's first meeting first; its portraits decode now
     { const so = document.getElementById('cnpSweepOpen'); if(so) so.addEventListener('click', e=>{ e.stopPropagation(); if(so.dataset.locked) return dungeonSweepLocked(so); openSweepMenu(so, map, selectedNode, energyCost, body, isDailyDungeonMap(map) ? {noIdle:true} : undefined); }); } // 2026-10-18 (package Z): a locked dungeon Sweep says why
     // 2026-10-18 (WP4): the panel's own sweep count, Sweep button and idle checkbox (#cnpSweepN/#cnpSweepBtn/#cnpIdleSweep) went; the
@@ -36176,9 +36257,9 @@ function startConquestMatch(mapId, nodeKey, opts){
   // stood in): the two-line exchange plays once per boss per save, after the fight is paid for (a refused start no longer uses it
   // up), never before the tutorial is done. playDialogue keeps the NPC dialogue speed and its 3-minute repeat guard. The voices
   // follow your side like playFactionWarning: the otter pair, or Aurelia and Vesper for the Hummingbirds.
-  if(/boss/.test(node.kind||'') && loadTutorialDone() && !loadDialogueFlags()['boss:'+mapId+':'+nodeKey]){
+  if(storyFightScriptId(mapId, node) && loadTutorialDone() && !loadDialogueFlags()['boss:'+mapId+':'+nodeKey]){ // 2026-12-17 (STORY1-LINES): + the Thistle Baron's two lines
     setDialogueFlag('boss:'+mapId+':'+nodeKey, true);
-    setTimeout(()=>{ try{ const id = bossBanterId(); if(id) playDialogue(id); }catch(e){} }, 3200);
+    setTimeout(()=>{ try{ const id = storyFightScriptId(mapId, node); if(id) playDialogue(id); }catch(e){} }, 3200);
   }
   const dungeonKeyStaked = dungeonEntry && dungeonStakeKey(mapId); // 2026-10-18 (package DK): the fight uses a key, win or lose (was: a win gave it back)
   if(dungeonKeyStaked){ showToast(TX('toast.dungeon-key-used', {n: dungeonTicketsLeft()}), 'ok'); try{ refreshTopbarDungeonKey(currentTab); }catch(e){} }
@@ -43432,6 +43513,7 @@ function renderMatchUI(){
         <h2 class="wl-title">${m.raidFull ? (m.winner===1 ? 'Absolute Victory!' : 'Raid complete!') /* 2026-10-12 (user: "Even failure and draw is success. It's about how much you deal. However, if you win the match somehow, the colour is yellow and it says Absolute Victory") */ : m.winner===0?'Draw!':isPc?`Player ${m.winner} Wins!`:isTutorial?tutorialWinLossTitle(m):(m.winner===1?winTitle(m):lossTitle(m))}</h2>
         ${gloryBadgesHTML(m)}${!isPc && isTowerResults(m) ? towerAscentHTML(m) : ''}${lossRankHeadlineHTML(m)}${rankLessonHTML(m)}
         ${isTutorial?tutorialWinLossSubtitleHTML(m):''}
+        ${storyResultsHTML(m) /* 2026-12-17 (STORY1-LINES): the Thistle Baron's first win / loss lines */}
         ${m.endReason ? `<p class="winloss-reason">${({surrender:`🏳️ ${escapeHtml(m.opponentName || (m.conquestNode && m.conquestNode.name) || 'The enemy')} surrendered — out of moves.`, drawOffer:'🤝 You accepted the draw offer.', forfeit:'🏳️ You forfeited.', stalled:'Nobody had anything left to play and the board stopped changing.', cap:`Turn ${DRAW_ROUND_CAP} reached — the match is a draw.`, raidTime:`⏳ Turn ${m.raidRoundCap}: the ${escapeHtml(m.opponentName||'boss')} sinks back into the deep.`})[m.endReason]||''}</p>` : ''}
         ${matchStatsHTML(m)}
         ${m.raidersTook ? raidersTookHTML(m) : '' /* the surprise challenge lost (2026-10-15) */}
@@ -43743,6 +43825,7 @@ function renderMatchUI(){
   setTimeout(maybeShowCoachTip, 600); setTimeout(maybeShowCoachTip, 2200); setTimeout(maybeShowCoachTip, 4500); // an open tip stays put across re-renders (2026-10-05); the later tries catch anchors that weren't up yet (the versus opener)
   try{ ui14PostBattleEditBtns(m); }catch(e){} // 2026-11-02 (package UI14, JJ4)
   try{ ui14SyncFumes(m); }catch(e){} // 2026-11-02 (package UI14, JJ23): the fumes fade back in for your turn
+  try{ storyBaronBark(m); }catch(e){} // 2026-12-17 (STORY1-LINES): the Baron's "Rent's due next round.", the round before each prick
   try{ av1CineOmenSync(m); }catch(e){} // 2026-12-17 (package AV1-CINE): a cinematic due at the next upkeep shows its omen
 }
 // 2026-11-02 (package UI14, owner JJ4: "admin: edit cards from the post-battle analysis (open the card editor on a card there)"): once the results
