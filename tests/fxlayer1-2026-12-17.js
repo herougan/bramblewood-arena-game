@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8');
-ok(/\.has-light, \.is-lit-by-foe\) > \.unit-light\{z-index:0;\}/.test(tpl) && /has-light/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'light pools sit under the neighbours (CSS and the has-light hook)');
+ok(/\.has-light, \.is-lit-by-foe, \.has-evo-stack, \.is-crowned, \.phase-aura, \.tf-gilded, :has\(> \.cd1-tile\)\) > :is\(\.unit-light, \.evo-stack, \.cd1-tile, \.fx-under\)\{z-index:0;\}/.test(tpl) && /has-light/.test(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8')), 'resting effect layers are level 0 (CSS and the has-light hook)');
 
 // each effect: how to put it on the carrier (a .board-card); returns nothing, the page reloads the board between effects
 const FX = {
@@ -21,8 +21,17 @@ const FX = {
   wings: "el.insertAdjacentHTML('beforeend', '<span class=\"angel-wings\"><i class=\"aw-l\"></i><i class=\"aw-r\"></i></span>');",
   flying: "el.classList.add('is-flying'); el.insertAdjacentHTML('beforeend', '<span class=\"fly-shadow\"></span>');",
   frozen: "el.classList.add('is-frozen');", petrified: "el.classList.add('is-petrified');", gladiator: "el.classList.add('is-gladiator-leader');",
+  evostack: "el.classList.add('has-evo-stack'); el.insertAdjacentHTML('afterbegin', '<span class=\"evo-stack\"><i></i><i></i><i></i></span><span class=\"evo-stack-badge\">x4</span>');",
+  'cd1-deepWater': "el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-deepWater\"></span>');", 'cd1-lava': "el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-lava\"></span>');",
+  'cd1-camouflage': "el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-camouflage\"></span>');", 'cd1-stage': "el.insertAdjacentHTML('afterbegin', '<span class=\"cd1-tile cd1-t-stage\"></span>');",
+  'phase-aura': "el.classList.add('phase-aura'); el.insertAdjacentHTML('beforeend', '<span class=\"phase-spores\"><i></i><i></i><i></i></span>');", crowned: "el.classList.add('is-crowned');", gilded: "el.classList.add('tf-on', 'tf-gilded');",
+  revive: "el.classList.add('has-revive'); el.insertAdjacentHTML('beforeend', '<span class=\"revive-mark\"><i class=\"rm-ring\"></i><i class=\"rm-feather\"></i></span>');",
   floatup: "el.classList.add('eng36-floatup');", desperado: "el.classList.add('is-desperado');", raging: "el.classList.add('raging');", token: "el.classList.add('is-token');"
 };
+
+// every other resting state class of a board card (statuses, targets, marks): measured the same way
+['is-held', 'pl1-lethal', 'is-poisoned', 'is-bled', 'is-stunned', 'is-chained', 'is-ritual', 'is-asleep', 'is-paralyzed', 'is-blind', 'is-tipsy', 'is-confused', 'is-shocked', 'is-corroded', 'is-staggered', 'is-crystal', 'is-relic', 'is-bound', 'is-invisible', 'is-invincible', 'is-toxic', 'has-shield', 'is-low-hp', 'is-cursed', 'is-caged', 'is-blooming', 'evo-target', 'evo-evolved', 'slot-target', 'is-facing-src', 'is-faced', 'raid-tele', 'boon-touched', 'is-fogged', 'tk-subject', 'tf-on tf-championed', 'tf-on tf-veteran', 'tf-on tf-enraged', 'tf-on tf-matured', 'phase-night']
+  .forEach(k=>{ FX['cls ' + k] = "el.classList.add(" + k.split(' ').map(x=> "'" + x + "'").join(',') + ");"; });
 
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
@@ -30,7 +39,10 @@ async function browser(){
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
   const http = require('http'); const mime = {'.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png'};
   const OLD = !!process.env.FX_OLD;
-  const srv = http.createServer((q, r)=>{ const u = decodeURIComponent(q.url.split('?')[0]); const f = path.join(ROOT, u === '/' ? 'index.html' : u); fs.readFile(f, (e, d)=>{ if(e){ r.writeHead(404); r.end(); } else { if(OLD && u === '/') d = Buffer.from(String(d).replace(/\.board-card:is\(\.has-light, \.is-lit-by-foe\) > \.unit-light\{z-index:0;\}/, '').split('.has-light, .is-lit-by-foe').join('.x-none').replace('.board-card .leader-mark{left:-2px;', '.x-none{')); r.writeHead(200, {'content-type': mime[path.extname(f)] || 'application/octet-stream'}); r.end(d); } }); }).listen(0);
+  // FX_OLD: the page as it was before this package (the extra :is() hooks off, crown 9px out, ring -7px, glows back on the tiles, no under layer): the test must fail on it
+  const OLD_HTML = h=> h.split(', .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)').join('').replace('.board-row > .board-card > .leader-mark{left:-2px;', '.x-none{').replace('inset:-4px; padding:3px; border-radius:11px;', 'inset:-7px; padding:3px; border-radius:14px;')
+    .replace('</head>', '<style>.board-card > .fx-under{display:none !important;} .board-card.phase-aura > .card-tile, .board-card.phase-aura .fly-body > .card-tile{box-shadow:0 0 0 2px rgba(120,230,120,.85), 0 0 18px 4px rgba(90,220,110,.55), 0 0 36px 8px rgba(60,200,90,.25) !important;} .board-card.is-crowned > .card-tile{box-shadow:0 0 0 2px rgba(255,214,90,.9), 0 0 12px 2px rgba(255,200,60,.55) !important;} .board-card.tf-on.tf-gilded > .card-tile{box-shadow:0 0 0 2px #f2c94c, 0 0 16px 4px rgba(242,182,50,.75) !important;}</style></head>');
+  const srv = http.createServer((q, r)=>{ const u = decodeURIComponent(q.url.split('?')[0]); const f = path.join(ROOT, u === '/' ? 'index.html' : u); fs.readFile(f, (e, d)=>{ if(e){ r.writeHead(404); r.end(); } else { if(OLD && u === '/') d = Buffer.from(OLD_HTML(String(d))); r.writeHead(200, {'content-type': mime[path.extname(f)] || 'application/octet-stream'}); r.end(d); } }); }).listen(0);
   const url = 'http://127.0.0.1:' + srv.address().port + '/'; const b = await pw.chromium.launch({executablePath: EXE});
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
   const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');}); saveEnergyState({current:60, lastRegenAt:Date.now()}); window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
@@ -47,6 +59,15 @@ async function browser(){
       for(let fx = .02; fx < 1; fx += .12) for(let fy = .02; fy < 1; fy += .12){ const x = r.left + r.width * fx, y = r.top + r.height * fy; if(x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue; pts++; const h = document.elementFromPoint(x, y);
         if(h && el.contains(h)){ bad++; if(why.length < 2) why.push((h && (h.tagName + '.' + String(h.className).slice(0, 40))) || 'none'); } } }
     el.replaceWith(keep); return {pts, bad, why}; }`;
+  // pixel check: the neighbours' tiles look the same with and without the effect on the carrier (box-shadow glows and filters included; the hit-test cannot see those)
+  const APPLY = `(sel, code)=>{ const cards = [...document.querySelector(sel).querySelectorAll(':scope > .board-card')].filter(c=> c.querySelector('.card-tile')); const el = cards[1]; window.__keep = el.cloneNode(true); window.__el = el; new Function('el', code)(el);
+    document.getAnimations().forEach(a=>{ try{ a.pause(); const d = a.effect && a.effect.getTiming().duration; a.currentTime = (typeof d === 'number' ? d : 1000) * .45; }catch(e){} });
+    return [cards[0], cards[2]].map(c=>{ const r = c.querySelector('.card-tile').getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height}; }); }`;
+  const DIFF = `async ([a, bb])=>{ const dec = async s=>{ const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()); const c = new OffscreenCanvas(im.width, im.height); const x = c.getContext('2d'); x.drawImage(im, 0, 0); return x.getImageData(0, 0, im.width, im.height); };
+    let n = 0; for(let i = 0; i < 2; i++){ const A = await dec(a[i]), B = await dec(bb[i]); for(let k = 0; k < A.data.length; k += 4){ if(Math.abs(A.data[k] - B.data[k]) + Math.abs(A.data[k + 1] - B.data[k + 1]) + Math.abs(A.data[k + 2] - B.data[k + 2]) > 30) n++; } } return n; }`;
+  const shoot = async (pg, sel, code)=>{ const rects = await pg.evaluate(`(${APPLY})(${JSON.stringify(sel)}, ${JSON.stringify(code)})`); await pg.waitForTimeout(120); const out = [];
+    for(const r of rects) out.push((await pg.screenshot({clip: {x: Math.round(r.x), y: Math.round(r.y), width: Math.max(1, Math.round(r.w)), height: Math.max(1, Math.round(r.h))}})).toString('base64'));
+    await pg.evaluate("window.__el.replaceWith(window.__keep)"); return out; };
   for(const [w, dark] of [[390, false], [1366, false], [390, true], [1366, true]]){
     const pg = await b.newPage({viewport: {width: w, height: w < 700 ? 844 : 860}, colorScheme: dark ? 'dark' : 'light'}); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(url); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
@@ -58,11 +79,22 @@ async function browser(){
     await pg.evaluate(`['rowMine', 'rowEnemy'].forEach(id=>{ const src = document.getElementById(id), row = document.createElement('div'); row.className = 'board-row reserve-row raid-rows ' + (id === 'rowMine' ? 'mine' : 'enemy') + ' fx-res-' + id; src.parentNode.insertBefore(row, src.nextSibling); [...src.querySelectorAll(':scope > .board-card')].filter(c=> c.querySelector('.card-tile')).forEach(c=>{ const k = c.cloneNode(true); k.classList.add('is-reserve'); row.appendChild(k); }); })`);
     await pg.waitForTimeout(500);
     if(process.env.FX_DBG){ console.log(await pg.evaluate(`(()=>{ const c = [...document.querySelectorAll('#rowMine > .board-card')]; return c.length + ' ' + c.map(k=>{ const r = k.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2); return Math.round(r.left)+','+Math.round(r.top)+','+Math.round(r.width) + ' ' + (h && h.className) + ' pe=' + getComputedStyle(k).pointerEvents; }).join(' | '); })()`)); await pg.screenshot({path: '/tmp/dbg.png'}); }
+    const pixBase = {};
     for(const [sel, label] of [['#rowMine', 'my row'], ['#rowEnemy', 'their row'], ['.fx-res-rowMine', 'my reserve row'], ['.fx-res-rowEnemy', 'their reserve row']]){
       for(const [name, code] of Object.entries(FX)){
         const res = await pg.evaluate(`(${CHECK})(${JSON.stringify(sel)}, ${JSON.stringify(code)})`).catch(e=> ({err: String(e).slice(0, 100)}));
         ok(!res.err && res.pts > 20 && res.bad === 0, `${w}${dark ? ' dark' : ''} ${label}: ${name} paints under its neighbours (${res.err || res.pts + ' points, ' + res.bad + ' wrong ' + JSON.stringify(res.why)})`);
-      } }
+        const base = pixBase[sel] || (pixBase[sel] = await shoot(pg, sel, '')); const shots = await shoot(pg, sel, code); const px = await pg.evaluate(`(${DIFF})(${JSON.stringify([shots, base])})`);
+        ok(px <= 4, `${w}${dark ? ' dark' : ''} ${label}: ${name}: no pixel of it shows on the neighbours (${px} px differ)`);
+      }
+    }
+    { // a live lunge: the lunging card stays on top (transient, may cross): a neighbour lunging onto a lit carrier, and the lit carrier lunging
+      const lg = await pg.evaluate(`(async()=>{ const cards = [...document.querySelectorAll('#rowMine > .board-card')].filter(c=> c.querySelector('.card-tile')); const [l, c, r] = cards; c.classList.add('has-light'); c.insertAdjacentHTML('afterbegin', '<span class="unit-light ul-aura" style="opacity:1"></span>');
+        const st = document.createElement('style'); st.textContent = '.board-card *{pointer-events:auto !important;}'; document.head.appendChild(st); const res = {};
+        for(const [name, mover, other] of [['neighbour', r, c], ['carrier', c, r]]){ mover.classList.add('is-attacking'); const t = mover.querySelector('.card-tile'); t.style.transform = 'translate(' + (name === 'neighbour' ? -50 : 50) + 'px, 0)'; await new Promise(q=> setTimeout(q, 200));
+          const tr = t.getBoundingClientRect(), orr = other.querySelector('.card-tile').getBoundingClientRect(); const x = name === 'neighbour' ? tr.left + 8 : tr.right - 8, y = tr.top + tr.height / 2; const h = document.elementFromPoint(x, y); res[name] = !!h && mover.contains(h); mover.classList.remove('is-attacking'); t.style.transform = ''; }
+        st.remove(); return res; })()`);
+      ok(lg.neighbour && lg.carrier, `${w}${dark ? ' dark' : ''}: a lunging card stays on top of a lit card and of its neighbour (${JSON.stringify(lg)})`); }
     ok(!errs.length, `${w}${dark ? ' dark' : ''}: no page errors ${errs.join('|').slice(0, 120)}`);
     if(process.env.FX_SHOTS){ await pg.evaluate(`(()=>{ const f = (id, i, code)=>{ const c = [...document.querySelectorAll('#' + id + ' > .board-card')].filter(k=> k.querySelector('.card-tile'))[i]; new Function('el', code)(c); }; f('rowMine', 0, ${JSON.stringify(FX.leader)}); f('rowMine', 1, ${JSON.stringify(FX.guard)}); f('rowMine', 2, ${JSON.stringify(FX.leader)}); f('rowEnemy', 1, ${JSON.stringify(FX['light-aura'])}); f('rowEnemy', 0, ${JSON.stringify(FX.guard)}); document.querySelector('#battlefieldEl').classList.add('is-dark-scene'); })()`); await pg.waitForTimeout(1500); fs.mkdirSync(process.env.FX_SHOTS, {recursive: true}); await pg.screenshot({path: path.join(process.env.FX_SHOTS, `fxlayer1-${w}${dark ? '-dark' : ''}.png`)}); }
     await pg.close(); }

@@ -10042,26 +10042,32 @@
      card keeps its own higher layer. */
   .board-row > .board-card:not(.is-attacking):not(.is-entering){z-index:1;}
   /* 2026-12-17 (package GUARDZ1): a Guardian or leader card is no stacking context of its own (see the GUARDZ1 block below); the others sit at 1 */
-  .board-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering){z-index:auto; isolation:auto;}
+  .board-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering){z-index:auto; isolation:auto;}
   /* 2026-12-15 (package MOBFIX1, owner "The leader on our side's rainbow aura overlaps over the adjacent cards'"): a leader one layer down, its ring hidden while it drops in */
   /* 2026-12-17 (package GUARDZ1, owner: "Guardian's shield effect should go behind cards"): a Guardian or leader card is no stacking context of its own (it was one layer down, so two Guardians side by side still covered each other's plates), its tile (or fly-body wrapper) is level 1 with the other cards and its plates level 0 in the row: the plates paint under every card of the row and still show in the gaps. A lunging / entering Guardian keeps its own layer. */
-  .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe) > :is(.card-tile, .fly-body){position:relative; z-index:1;}
-  .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe) > .guard-plates, .board-card:is(.has-light, .is-lit-by-foe) > .unit-light{z-index:0;}
+  .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)) > :is(.card-tile, .fly-body){position:relative; z-index:1;}
+  .board-card:is(.has-guard, .is-leader.has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)) > .guard-plates{z-index:0;}
+  /* 2026-12-17 (package FXLAYER1): every resting effect layer of such a card is level 0 in the row (under the neighbours' tiles, in the gaps) */
+  .board-row > .board-card:is(.has-guard, .is-leader.has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)) > :is(.unit-light, .evo-stack, .cd1-tile, .fx-under){z-index:0;}
+  .board-card > .fx-under{position:absolute; inset:0; border-radius:10px; pointer-events:none;} /* the glows of a crowned / phase-aura / gilded card (box-shadows on the tile itself, level 1: over the left neighbour) */
+  .board-card.is-crowned > .fx-under{box-shadow:0 0 12px 2px rgba(255,200,60,.55);}
+  .board-card.phase-aura > .fx-under{box-shadow:0 0 18px 4px rgba(90,220,110,.55), 0 0 36px 8px rgba(60,200,90,.25); animation:phaseAuraPulse 2.4s ease-in-out infinite;}
+  .board-card.tf-on.tf-gilded > .fx-under{box-shadow:0 0 16px 4px rgba(242,182,50,.75); animation:none;}
   /* 2026-12-17 (package FXLAYER1, owner: "their effects shouldn't overlay atop of their adjacent allies' cards"): the same for the night light pools (a carrier of .unit-light gets .has-light, or .is-lit-by-foe), and the leader's crown sits 2px (was 9px) outside the card's left edge so it stays in the gap (4px at 390) with a smaller glow; the other resting effects (shell, tide chip, wings, frozen, petrified, desperado, floatup, flying shadow) already stay inside the card's box (tests/fxlayer1-2026-12-17.js) */
   .board-row > .board-card > .leader-mark{left:-2px; box-shadow:0 0 0 2px #ffd75e, 0 -2px 5px 0 rgba(255,200,80,.7);}
   /* 2026-12-17 (package GUARDZ2): the reserve rows (a raid's middle and back rows) scale their cards (.84, .966 in raids), and that transform, like the old per-card dim filter, made each a stacking context, so a Guardian's plates painted over its neighbours there. A resting Guardian or leader there keeps no transform: its parts scale by --rs (the `scale` property, origin at the card's top centre), and the dim is on the row */
-  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering){transform:none; --rs:.84;}
-  .board-row.reserve-row.raid-rows > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering){--rs:.966;}
-  .board-row.reserve-row.coop-rows > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe){--rs:1;}
-  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering) > *, .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering)::before{scale:var(--rs); transform-origin:50% 0;}
-  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering) > .guard-plates{scale:var(--rs) var(--rs);}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering){transform:none; --rs:.84;}
+  .board-row.reserve-row.raid-rows > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering){--rs:.966;}
+  .board-row.reserve-row.coop-rows > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)){--rs:1;}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering) > *, .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering)::before{scale:var(--rs); transform-origin:50% 0;}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering) > .guard-plates{scale:var(--rs) var(--rs);}
   /* 2026-12-17 (GUARDZ2 review): the crown and the night glow scale about the card's own top centre, so they land where base put them (0px off at 390 / 1366, light and dark) */
-  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering) > .leader-mark{transform-origin:calc(var(--match-card-w, 118px) / 2 + 2px) 9px;}
-  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering) > .unit-light{transform-origin:0 calc(var(--match-card-h, 149px) / -2);}
-  .board-row.reserve-row > .board-card.guard-down:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe) > .guard-plates{scale:calc(.45 * var(--rs, 1)) var(--rs, 1);}
-  #appWrap.in-match .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe) > .fly-shadow{translate:calc(var(--fs-x, 0px) * var(--rs, 1)) calc(var(--fs-y, 0px) * var(--rs, 1)); scale:calc(var(--fs-s, 1) * var(--rs, 1)); transform-origin:50% calc(2px - var(--match-card-h, 149px));}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering) > .leader-mark{transform-origin:calc(var(--match-card-w, 118px) / 2 + 2px) 9px;}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering) > .unit-light{transform-origin:0 calc(var(--match-card-h, 149px) / -2);}
+  .board-row.reserve-row > .board-card.guard-down:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)) > .guard-plates{scale:calc(.45 * var(--rs, 1)) var(--rs, 1);}
+  #appWrap.in-match .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)) > .fly-shadow{translate:calc(var(--fs-x, 0px) * var(--rs, 1)) calc(var(--fs-y, 0px) * var(--rs, 1)); scale:calc(var(--fs-s, 1) * var(--rs, 1)); transform-origin:50% calc(2px - var(--match-card-h, 149px));}
   .board-row.reserve-row:not(.coop-rows){filter:saturate(.8) brightness(.92);}
-  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe):not(.is-attacking):not(.is-entering).is-tipsy > .card-tile{transform-origin:50% 90%; translate:0 calc(var(--match-card-h, 149px) * -.9 * (1 - var(--rs)));}
+  .board-row.reserve-row > .board-card:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)):not(.is-attacking):not(.is-entering).is-tipsy > .card-tile{transform-origin:50% 90%; translate:0 calc(var(--match-card-h, 149px) * -.9 * (1 - var(--rs)));}
   .board-row > .board-card.is-leader::before{z-index:2;} .board-row > .board-card .leader-mark{z-index:2;} /* ring and crown above the plates, below a lunging card (z 8) */
   .board-card.is-leader::before{transition:opacity .3s ease;} .board-card.is-leader.is-entering::before{opacity:0;}
   .board-card .guard-plates.is-broken{visibility:hidden;}
@@ -10081,7 +10087,7 @@
   @keyframes fx9GuardOut0{from{opacity:1;} to{opacity:0;}}
   html[data-fx="none"] .board-card:is(.gp-rise, .gp-fall) .guard-plates{animation:none;}
   @media (prefers-reduced-motion: reduce){ .board-card.has-guard .guard-plates i::after{animation:none; transform:translateX(-110%);} .board-card.guard-down .guard-plates{scale:var(--rs, 1);} .board-card.gp-rise .guard-plates{animation-name:fx9GuardIn0;} .board-card.gp-fall .guard-plates{animation-name:fx9GuardOut0;} }
-  @media (prefers-reduced-motion: reduce){ .board-row.reserve-row > .board-card.guard-down:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe) > .guard-plates{scale:var(--rs, 1);} }
+  @media (prefers-reduced-motion: reduce){ .board-row.reserve-row > .board-card.guard-down:is(.has-guard, .is-leader, .has-light, .is-lit-by-foe, .has-evo-stack, .is-crowned, .phase-aura, .tf-gilded, :has(> .cd1-tile)) > .guard-plates{scale:var(--rs, 1);} }
   /* Initiative coin on top (user: "The initiative coin should be placed at the highest layer, appearing above the darkness and battle
      boundary. Though, the map status could affect a small shading of the coin, looking like it's reflecting the battle status - lava,
      night, day, flood, ebb. etc."): above the dark veil, the lantern and the HP ribbons; data-mood (initCoinMood) lays a small
@@ -11209,8 +11215,8 @@
   .card-tile.art-framed > .rarity-band{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.12)) !important; box-shadow:none !important; height:22% !important;}
 
   /* Phase aura (2026-10-10): a unit buffed by night (or day) glows green and leaks drifting spores while it lasts. */
-  .board-card.phase-aura > .card-tile, .board-card.phase-aura .fly-body > .card-tile{box-shadow:0 0 0 2px rgba(120,230,120,.85), 0 0 18px 4px rgba(90,220,110,.55), 0 0 36px 8px rgba(60,200,90,.25) !important; animation:phaseAuraPulse 2.4s ease-in-out infinite;}
-  @keyframes phaseAuraPulse{50%{box-shadow:0 0 0 2px rgba(150,255,150,.95), 0 0 26px 7px rgba(110,240,130,.7), 0 0 48px 12px rgba(60,200,90,.32);}}
+  .board-card.phase-aura > .card-tile, .board-card.phase-aura .fly-body > .card-tile{box-shadow:0 0 0 2px rgba(120,230,120,.85) !important;} /* 2026-12-17 (FXLAYER1): the blur and its pulse moved to .fx-under */
+  @keyframes phaseAuraPulse{50%{box-shadow:0 0 26px 7px rgba(110,240,130,.7), 0 0 48px 12px rgba(60,200,90,.32);}}
   .board-card .phase-spores{position:absolute; inset:-6px; z-index:5; pointer-events:none; overflow:visible;}
   .board-card .phase-spores i{position:absolute; bottom:12%; width:6px; height:6px; border-radius:50%; background:radial-gradient(circle, #e9ffd0 0%, #7fe07a 55%, rgba(80,200,90,0) 72%); opacity:0; animation:sporeRise 2.6s ease-out infinite;}
   .board-card .phase-spores i:nth-child(1){left:12%; animation-delay:0s;} .board-card .phase-spores i:nth-child(2){left:28%; animation-delay:.4s; width:4px; height:4px;}
@@ -13263,11 +13269,11 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .board-card .sklead-tag{position:absolute; left:50%; top:calc(var(--match-card-h, 149px) * .30); translate:-50% 0; z-index:36; width:max-content; max-width:94%; text-align:center; overflow-wrap:anywhere;
     font-weight:800; font-size:max(8px, calc(var(--match-card-w, 118px) * .08)); line-height:1.1; padding:1px 5px; border-radius:6px; color:#f3e8ff; background:rgba(88,28,135,.88); border:1px solid #c084fc; pointer-events:auto; cursor:help;}
   @keyframes crownShine{0%{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 16px #ffd75a) brightness(1.6);} 100%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(255,214,90,.85));}}
-  .board-card.is-crowned > .card-tile, .board-card.is-crowned .fly-body > .card-tile{box-shadow:0 0 0 2px rgba(255,214,90,.9), 0 0 12px 2px rgba(255,200,60,.55);}
+  .board-card.is-crowned > .card-tile, .board-card.is-crowned .fly-body > .card-tile{box-shadow:0 0 0 2px rgba(255,214,90,.9);}
   .crown-fly{position:fixed; z-index:9000; font-size:24px; line-height:1; transform:translate(-50%, -50%); pointer-events:none; filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,214,90,.9));}
   .crown-fly.is-fading{filter:drop-shadow(0 0 10px rgba(255,236,150,.95));}
   .hud-pill.gold{color:#ffd75a;}
-  .board-card.tf-on.tf-gilded > .card-tile, .board-card.tf-on.tf-gilded .fly-body > .card-tile{box-shadow:0 0 0 2px #f2c94c, 0 0 16px 4px rgba(242,182,50,.75) !important;}
+  .board-card.tf-on.tf-gilded > .card-tile, .board-card.tf-on.tf-gilded .fly-body > .card-tile{box-shadow:0 0 0 2px #f2c94c !important;}
   .board-card .tf-sheen{position:absolute; inset:0; z-index:5; border-radius:10px; pointer-events:none; mix-blend-mode:screen; background-image:linear-gradient(115deg, rgba(255,233,140,0) 30%, rgba(255,233,140,.35) 45%, rgba(255,250,215,.55) 50%, rgba(255,233,140,.35) 55%, rgba(255,233,140,0) 70%); background-size:250% 100%; animation:gildSheen 3.2s linear infinite;}
   @keyframes gildSheen{0%{background-position:120% 0;} 100%{background-position:-120% 0;}}
   .board-card.tf-on.tf-championed > .card-tile, .board-card.tf-on.tf-championed .fly-body > .card-tile{box-shadow:0 0 0 2px #e8b04a, 0 0 14px 3px rgba(214,70,60,.6) !important;}
