@@ -1106,6 +1106,20 @@
    "updated": "2026-12-17T15:10:11",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "SHRINK3",
+   "kind": "package",
+   "branch": "batch-1023e",
+   "worktree": "/home/claude/bramblewood-arena-game",
+   "agent": "",
+   "brief": "/home/claude/briefs/shrink3.md",
+   "log": "-",
+   "status": "done",
+   "started": "2026-12-17T16:22:35",
+   "updated": "2026-12-17T16:35:45",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
