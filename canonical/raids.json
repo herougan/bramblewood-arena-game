@@ -54,7 +54,9 @@
         },
         "cost": {
           "energy": 3
-        }
+        },
+        "shield": 250,
+        "shieldNote": "2026-12-17 (BALROAD13, RAIDRETUNE1): this part's own Shield 50 -> 250 (the fight halves it; it falls with the raid, MX). BALROAD12's lifted Maps 21-40 cards (the CPU allies' Owl Fletcher / Timber Wolf Pack) made the part easier at the Map 21 gate; Map 21 reference, fresh part, 150 fresh games (2000-2149): 94.7 -> 62.7% (target 60). tools/raidretune1/gh_raid_2026_12_17.js on GitHub."
       },
       {
         "id": "right",
@@ -86,7 +88,9 @@
         },
         "cost": {
           "energy": 3
-        }
+        },
+        "shield": 80,
+        "shieldNote": "2026-12-17 (BALROAD13, RAIDRETUNE1): this part's own Shield 50 -> 80 (the fight halves it; it falls with the raid, MX). BALROAD12's lifted Maps 21-40 cards (the CPU allies' Owl Fletcher / Timber Wolf Pack) made the part easier at the Map 21 gate; Map 21 reference, fresh part, 150 fresh games (2000-2149): 68.0 -> 61.3% (target 60). tools/raidretune1/gh_raid_2026_12_17.js on GitHub."
       },
       {
         "id": "tail",
@@ -117,7 +121,9 @@
         },
         "cost": {
           "energy": 3
-        }
+        },
+        "shield": 190,
+        "shieldNote": "2026-12-17 (BALROAD13, RAIDRETUNE1): this part's own Shield 50 -> 190 (the fight halves it; it falls with the raid, MX). BALROAD12's lifted Maps 21-40 cards (the CPU allies' Owl Fletcher / Timber Wolf Pack) made the part easier at the Map 21 gate; Map 21 reference, fresh part, 150 fresh games (2000-2149): 90.7 -> 61.3% (target 60). tools/raidretune1/gh_raid_2026_12_17.js on GitHub."
       },
       {
         "id": "core",
@@ -198,7 +204,9 @@
         },
         "cost": {
           "energy": 5
-        }
+        },
+        "shield": 700,
+        "shieldNote": "2026-12-17 (BALROAD13, RAIDRETUNE1): this part's own Shield 50 -> 700 (the fight halves it; it falls with the raid, MX). BALROAD12's lifted Maps 21-40 cards (the CPU allies' Owl Fletcher / Timber Wolf Pack) made the part easier at the Map 21 gate; Map 21 reference, fresh part, 150 fresh games (2000-2149): 86.7 -> 42.7% (target 40). tools/raidretune1/gh_raid_2026_12_17.js on GitHub."
       }
     ],
     "stages": [
