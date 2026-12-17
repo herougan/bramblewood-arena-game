@@ -28,7 +28,7 @@ const D = {
   bdrum: {inst: 'bdrum', vel: 0.4, layerAt: [0.58], lp: [500, 1800], gain: 0.65, send: {plate: 0.3}},
   cymbal: {inst: 'cymbal', vel: 0.36, lead: 3.2, lp: [1500, 3500], gain: 0.45, send: {plate: 0.3, shimmer: 0.2}},
 };
-const t = (kind, o)=> Object.assign({}, D[kind], o);
+const t = (kind, o)=> Object.assign({kind}, D[kind], o); // kind: 2026-12-18 MUSIC8, B's phrasing and biome palettes pick tracks by it
 const ACC8 = [0.62, 0.42, 0.52, 0.42, 0.58, 0.42, 0.5, 0.42]; // eighths that lean on the beat
 
 const S = [];
@@ -139,7 +139,7 @@ S.push({key: 'mp', map: 4, name: 'Lilypad Reach', title: 'Still Water', scale: '
     t('piano', {parts: [[1, 'r:1 Bb5:.5 G5:.5 F5:1 Eb5:1 | r:1 C6:.5 Bb5:.5 G5:1.5 r:.5 | r:1 Eb6:.5 C6:.5 Bb5:1 G5:1 | F5:3 r:1 | ' +
       'r:1 Bb5:.5 G5:.5 F5:1 Eb5:1 | r:1 C6:.5 Eb6:.5 F6:1.5/0.5 r:.5 | r:1 Eb6:.5 C6:.5 Ab5:1 F5:1 | F5:2 D5:1 r:1']], vel: 0.42, ghost: 0.2, lp: [1500, 6000]}),
     t('piano', {parts: [[1, 'Eb2:2 Bb2:2 | Ab2:2 Eb3:2 | C3:2 G3:2 | Bb2:2 F3:2 | Eb2:2 Bb2:2 | Ab2:2 Eb3:2 | F2:2 C3:2 | Bb2:2 F3:2']], vel: 0.3, gain: 0.75, lp: [1200, 4000]}),
-    t('pad', {inst: 'cellos', parts: [[1, 'Bb2:4 | Ab2:2~ C3:2 | G2:3 Bb2:1 | F2:4 | Bb2:4 | C3:2~ Eb3:2 | F3:3 Eb3:1 | D3:4']], vel: 0.46, att: 0.3, rel: 1, glide: 0.1,
+    t('pad', {inst: 'cellos', phrase: true, parts: [[1, 'Bb2:4 | Ab2:2~ C3:2 | G2:3 Bb2:1 | F2:4 | Bb2:4 | C3:2~ Eb3:2 | F3:3 Eb3:1 | D3:4']], vel: 0.46, att: 0.3, rel: 1, glide: 0.1,
       lp: [1300, 4200], pan: 0.15, gain: 0.7, swell: [[1, 0.85], [3, 1], [5, 0.9], [7, 1.05], [9, 0.85]]}),
     t('pad', {inst: 'violas', parts: [[1, hold(['G3 Bb3', 'G3 C4', 'G3 Bb3', 'Ab3 Bb3', 'G3 Bb3', 'G3 C4', 'Ab3 C4', 'F3 Bb3'], 4)]], vel: 0.32, pan: -0.2,
       swell: [[1, 0.7], [4, 0.9], [5, 0.75], [8, 0.95], [9, 0.7]]}),
@@ -203,7 +203,7 @@ S.push({key: 'm8', map: 7, name: 'Sable Swampmire', title: 'Fireflies After Dark
   dyn: [[1, 0.9], [4, 1], [7, 0.95], [9, 1.02], [13, 0.9]],
   fx: {plate: 3, plateWet: 0.25, shimmer: 6.5, shimmerWet: 0.38, lp: 9000, shelf: -4, shelfF: 2800, warm: 2, gain: 0.8},
   tracks: [
-    t('pad', {inst: 'cellos', parts: [[1, 'B2:2~ C#3:1 | D3:2 F#3:1 | E3:3 | A#2:2 C#3:1 | B2:2 D3:1 | G3:2~ F#3:1 | E3:1 D3:1 C3:1 | C#3:3 | B2:3 | G2:3 | E2:3 | F#2:3']],
+    t('pad', {inst: 'cellos', phrase: true, parts: [[1, 'B2:2~ C#3:1 | D3:2 F#3:1 | E3:3 | A#2:2 C#3:1 | B2:2 D3:1 | G3:2~ F#3:1 | E3:1 D3:1 C3:1 | C#3:3 | B2:3 | G2:3 | E2:3 | F#2:3']],
       vel: 0.48, att: 0.3, rel: 1, glide: 0.1, lp: [1300, 4200], pan: 0.12, gain: 0.72, swell: [[1, 0.9], [4, 1.05], [7, 0.95], [9, 0.8], [13, 0.9]]}),
     t('flute', {parts: [[7, 'r:1 G5:1~ E5:1 | F#5:2 A#4:1 | B4:3 | r:1 D5:1~ B4:1 | G4:1.5 F#4:.5 E4:1 | F#4:3']], vel: 0.46, pan: -0.1, vib: {delay: 0.5, rate: 4.8, depth: 15, fade: 0.8}}),
     t('pad', {inst: 'violas', parts: [[1, hold(['D3 F#3', 'D3 F#3', 'D3 F#3', 'C#3 E3', 'D3 F#3', 'E3 G3', 'E3 G3', 'E3 A#3', 'D3 F#3', 'D3 G3', 'E3 G3', 'E3 A#3'], 3)]], vel: 0.32, pan: -0.2,
@@ -294,7 +294,7 @@ S.push({key: 'mtg', map: 11, name: 'Windfall Orchard', title: 'Windfall', scale:
     t('piano', {parts: [[1, fall('A5 F5 D5 A4 F4 D4', 0.46) + ' r:1 | r:2 F5:2/0.34 | ' + fall('C6 A5 F5 C5 A4 F4', 0.46) + ' r:1 | r:2 E5:2/0.34 | ' +
       fall('D6 A5 F5 D5 A4 F4', 0.48) + ' r:1 | r:2 D5:2/0.34 | ' + fall('D6 Bb5 G5 F5 D5 Bb4', 0.46) + ' r:1 | r:2 C#5:2/0.36 | ' +
       fall('D6 Bb5 F5 D5 Bb4 F4', 0.48) + ' r:1 | r:2 C5:2/0.34 | ' + fall('F5 D5 Bb4 G4 F4 D4', 0.44) + ' r:1 | r:2 E5:2/0.32']], ghost: 0.15, lp: [1500, 6000]}),
-    t('pad', {inst: 'cellos', parts: [[1, 'A3:2 F3:1 D3:1 | D3:1.5 F3:.5 Bb3:2 | A3:3~ G3:1 | E3:2 C3:2 | A3:2 D4:1 C4:1 | Bb3:1.5 A3:.5 F3:2 | G3:1 Bb3:1 D4:1 F3:1 | E3:2 C#3:2 | ' +
+    t('pad', {inst: 'cellos', phrase: true, parts: [[1, 'A3:2 F3:1 D3:1 | D3:1.5 F3:.5 Bb3:2 | A3:3~ G3:1 | E3:2 C3:2 | A3:2 D4:1 C4:1 | Bb3:1.5 A3:.5 F3:2 | G3:1 Bb3:1 D4:1 F3:1 | E3:2 C#3:2 | ' +
       'D3:1 F3:1 Bb3:1 C4:1 | A3:3 G3:1 | F3:2 E3:1 D3:1 | C3:4']], vel: 0.48, att: 0.22, rel: 0.9, glide: 0.09, lp: [1300, 4200], pan: 0.12, gain: 0.72,
       swell: [[1, 0.9], [5, 1.02], [8, 0.95], [9, 1.05], [12, 0.92], [13, 0.9]]}),
     t('pad', {inst: 'violas', parts: [[1, hold(['F3 A3', 'F3 Bb3', 'F3 A3', 'E3 G3', 'F3 A3', 'F3 Bb3', 'F3 Bb3', 'E3 G3', 'F3 Bb3', 'F3 A3', 'F3 Bb3', 'E3 G3'], 4)]], vel: 0.3, gain: 0.4, pan: -0.2}),

@@ -1215,9 +1215,9 @@
    "log": "/home/claude/wt-music8/.agent.log",
    "status": "running",
    "started": "2026-12-18T01:06:36",
-   "updated": "2026-12-18T01:06:36",
+   "updated": "2026-12-18T02:18:28",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "STORYSAFE1",
@@ -1255,9 +1255,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/maps4060.md",
    "log": "/home/claude/wt-maps4060/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T01:12:23",
-   "updated": "2026-12-18T02:11:44",
+   "updated": "2026-12-18T02:18:09",
    "last_log_line": "",
    "review": "SHIP"
   },
