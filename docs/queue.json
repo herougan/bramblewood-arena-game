@@ -1187,9 +1187,9 @@
    "log": "/home/claude/wt-fieldperf2/.agent.log",
    "status": "running",
    "started": "2026-12-18T00:04:29",
-   "updated": "2026-12-18T00:04:29",
+   "updated": "2026-12-18T02:26:02",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "BUDGETSTALE1",
@@ -1213,9 +1213,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/music8.md",
    "log": "/home/claude/wt-music8/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T01:06:36",
-   "updated": "2026-12-18T02:18:28",
+   "updated": "2026-12-18T02:21:21",
    "last_log_line": "",
    "review": "SHIP"
   },
