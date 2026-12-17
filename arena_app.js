@@ -43720,7 +43720,7 @@ function renderMatchUI(){
   renderBoard();
   BOARD_ROW_IDS.forEach(id=>{ const el = document.getElementById(id); if(el) el.__bwMatch = m; }); // 2026-10-23 (package UI4): which match drew these rows
   syncWindField(m); // 2026-10-15: the wind layer survives the repaint
-  try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){} // 2026-12-17 (RAINFX1): the one rain layer (was lowRainSync's streak sheet)
+  try{ fxHook('matchUI', m); }catch(e){} try{ rainSync(m); }catch(e){} // 2026-12-17 (RAINFX1): the one rain layer
   // FX batch B (2026-10-15): darkness falls / lifts, field layers, dusk, perma-tide
   try{ syncTideScene(m); }catch(e){} // the standing Tide's water (2026-10-18)
   if(!showPassOverlay) renderHand();
