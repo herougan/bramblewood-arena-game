@@ -4639,7 +4639,29 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.story1stage-full": "All lines",
   "ui.story1stage-short": "First line",
   "ui.story1stage-off": "Off",
-  "toast.story1stage-set": "🎭 Story scenes: {v}"
+  "toast.story1stage-set": "🎭 Story scenes: {v}",
+  "ui.s1l-m0a1": "Small ones come in numbers here. Each fights harder beside its own kind.",
+  "ui.s1l-m0a2": "The ones with full cheeks are foragers. Leave them be and they patch up their friends.",
+  "ui.s1l-m1a1": "Mind the thistles. Everything in Thistlewood pricks back when you bite it. Me included.",
+  "ui.s1l-m1a2": "And the Baron counts every stalk. Trample one and he sends you the bill.",
+  "ui.s1l-m2a1": "Clovermead! Nobody here's in a hurry. Except the hares. Hares are always in a hurry.",
+  "ui.s1l-m2a2": "Swift ones swing first and slip half your blows. I'd charge extra for that, if I were a hare.",
+  "ui.s1l-m3a1": "Watch the water, not the crabs. From the second round the tide comes in, goes out, comes in.",
+  "ui.s1l-m3a2": "At Flood, every Tide card hits harder. At Ebb, they shell up. Count the waves.",
+  "ui.s1l-m4a1": "Quiet on my pond. Ducks own the lilies, beavers own the dam, and nobody owns the frogs.",
+  "ui.s1l-m4a2": "That one floating belly-up isn't dead. Give it a round and it bobs back up.",
+  "ui.s1l-m5a1": "Every ledge here belongs to a bird. Sing loud, and one of them belongs to us.",
+  "ui.s1l-m5a2": "The sky fights for us up here. Claws without wings miss a flyer half the time.",
+  "ui.s1l-bp1": "Four hundred and twelve stalks, and you're standing on three of them.",
+  "ui.s1l-bp2": "Every third round my thistles take rent from your healthiest. One prick. I keep receipts.",
+  "ui.s1l-bark": "Rent's due next round.",
+  "ui.s1l-bw": "Fine. Take the field. I'll be counting what you trample.",
+  "ui.s1l-bl": "Off my stalks. And wipe your feet.",
+  "ui.s1l-bh": "He'll send a bill. He always does. Nobody's ever paid one.",
+  "ui.sliptxt1-text": "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.",
+  "ui.sliptxt1-short": "Swings and triggers fail {n}%",
+  "ui.brunlock2-new": "New bramble: {name}",
+  "ui.brunlock2-lock": "Beat Map {n}'s last fight to unlock"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
