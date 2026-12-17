@@ -1229,9 +1229,9 @@
    "log": "/home/claude/wt-storysafe1/.agent.log",
    "status": "running",
    "started": "2026-12-18T02:29:29",
-   "updated": "2026-12-18T02:29:29",
+   "updated": "2026-12-18T05:40:10",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "UIPLAN1",
@@ -1269,9 +1269,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/uiux1g-logic.md",
    "log": "/home/claude/wt-uiux1g/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T01:49:28",
-   "updated": "2026-12-18T02:50:31",
+   "updated": "2026-12-18T02:53:17",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1286,6 +1286,20 @@
    "status": "queued",
    "started": "",
    "updated": "2026-12-18T01:49:29",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "BALROAD16",
+   "kind": "package",
+   "branch": "balroad16",
+   "worktree": "/home/claude/wt-balroad16",
+   "agent": "",
+   "brief": "/home/claude/briefs/balroad16.md",
+   "log": "/home/claude/wt-balroad16/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T02:54:21",
+   "updated": "2026-12-18T02:54:21",
    "last_log_line": "",
    "review": ""
   }

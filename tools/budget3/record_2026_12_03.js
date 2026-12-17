@@ -92,8 +92,8 @@ out.push('| Card | Status | Why |', '|---|---|---|'); (fix.flags || []).forEach(
 // a cap broken at a level between 1 and 10 other than the three measured (tests/lvl10-2026-11-18.js check 2 reads every level)
 const midBreaks = scope.map(id=>{ const c = by[id], from = ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[id] || c), bad = [];
   for(let Lv = Math.max(2, from + 1); Lv <= 10; Lv++){ if(L.LEVELS.includes(Lv)) continue; const b = ctx.T.budgetAt(c, Lv, from); if(!b.ok) bad.push('L' + Lv + ' ' + Math.round(b.x1 / b.N * 1000) / 10 + '%'); }
-  return bad.length ? {id, bad, owner: L.owned(ctx, c)} : null; }).filter(Boolean);
-out.push('', `Caps broken at another level now (2, 4-9; the band is read at 1, 3 and 10): ${midBreaks.map(m=> m.id + (m.owner ? ' (owner card)' : '') + ' ' + m.bad.join(', ')).join('; ') || 'none'}.`);
+  return bad.length ? {id, bad, owner: L.owned(ctx, c), road: L.roadLift(ctx, c)} : null; }).filter(Boolean);
+out.push('', `Caps broken at another level now (2, 4-9; the band is read at 1, 3 and 10): ${midBreaks.map(m=> m.id + (m.owner ? ' (owner card)' : m.road ? ' (road lift)' : '') + ' ' + m.bad.join(', ')).join('; ') || 'none'}.`);
 if(afterB){ const b3 = fix.cards.filter(f=> f.pkg === 'BUDGET3b');
   out.push('', '## BUDGET3b: the owner cards (2026-12-03)', '', 'Owner 07:41 on BUDGET3-1: "Decision for 11 cards: a." (Claude trims or lifts each with the smallest stat change, skills kept). The same fit, with the shape read as the card\'s own Attack : Health ratio (ATKHP1: existing cards keep their current shape): Levels 1 and 10 stay within a factor of 1.5 of their old ratio, so Peak Condor is 1/3 (0.33 against 0.4), not 2/2 or 1/5. Every level 1-10 inside both caps (Forager Ant was over at Level 7 only). Fungal Colossus (not an owner card) takes one level-table step: its On Death token is Bramble Sprout, and the token-growth price (LVL11) reads the token\'s stats, so the Sprout\'s trim (1/5 -> 1/4) put the Colossus 0.03 over at Level 8.', '');
   out.push(`Maps 0-50: ${line('m0-50', after).split(' | ').slice(1).join(' / ')} (over / in band / under) -> ${line('m0-50', afterB).split(' | ').slice(1).join(' / ')}.`, '');
