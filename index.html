@@ -13,7 +13,7 @@
     --surface-border:#c9b483; --ink:#2c3320; --ink-muted:#4f5a3e; --ink-soft:#586345;
     --accent:#8e5418; --accent-strong:#7d4a15; --accent-ink:#fff6e4;
     --banner:#3f5c3a; --banner-2:#2f4a2c; --banner-ink:#eee6cd;
-    --attack:#a5342a; --health:#3d6e2e;
+    --attack:#a5342a; --health:#3d6e2e; --clear:#5fae4a; --clear-ink:#1f6b17; --map-ground:#1b2418;
     --card-atk-color:#ff7a5e; --card-hp-color:#8de66d;
     --dmg-float-color:#ff9284;
     --wait:#2f6d94; --wait-soft:#cfe3ee;
@@ -51,7 +51,7 @@
       --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#a29b7b;
       --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08;
       --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
-      --attack:#e17564; --health:#82c25f; --wait:#6fb3e0; --wait-soft:#182634;
+      --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
       --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
       --grace:#b28aef; --grace-soft:#2c2338; --exile:#b9ab94; --exile-soft:#2c281f;
       --stone:#9aa8b0; --stone-soft:#2a3236;
@@ -69,7 +69,7 @@
     --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#a29b7b;
     --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08;
     --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
-    --attack:#e17564; --health:#82c25f; --wait:#6fb3e0; --wait-soft:#182634;
+    --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
     --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
     --grace:#b28aef; --grace-soft:#2c2338; --exile:#b9ab94; --exile-soft:#2c281f;
     --stone:#9aa8b0; --stone-soft:#2a3236;
@@ -12618,24 +12618,24 @@ body.settings-open .dialogue-dock{display:none;}
 body.conquest-full{--map-top:120px; --map-bot:calc(84px + env(safe-area-inset-bottom, 0px));}
 @media (min-width:900px){ body.conquest-full{--map-top:140px;} }
 body.conquest-full.conquest-immersive{--map-top:56px; --map-bot:12px;}
-body.conquest-full .conquest-main{padding-top:var(--map-top) !important; padding-bottom:var(--map-bot) !important; box-sizing:border-box;}
-body.conquest-full .conquest-main:has(> .conquest-node-panel){padding-bottom:calc(var(--map-bot) + min(46dvh, 380px)) !important;}
-body.conquest-full .conquest-map-canvas:not(.endless-map){min-height:calc(100dvh - var(--map-top) - var(--map-bot)) !important; height:calc(100dvh - var(--map-top) - var(--map-bot));}
-body.conquest-full .conquest-layout::after{content:''; position:absolute; left:0; right:0; top:0; height:var(--map-top); z-index:6; pointer-events:none; background:linear-gradient(180deg, var(--page-wood) 0%, color-mix(in srgb, var(--page-wood) 70%, transparent) 55%, transparent 100%);}
+body.conquest-full .conquest-main{display:flex !important; flex-direction:column; padding-top:var(--map-top) !important; padding-bottom:var(--map-bot) !important; box-sizing:border-box;}
+@media (max-width:899px){ body.conquest-full:not(.world-hidden):not(.conquest-immersive) .conquest-main{padding-top:12px !important;} }
+body.conquest-full .conquest-main:has(> .conquest-node-panel){padding-bottom:var(--map-bot) !important;}
+body.conquest-full .conquest-main > .conquest-map-canvas:not(.endless-map){flex:1 1 0; height:auto; min-height:min(300px, 50dvh) !important;}
+body.conquest-full .conquest-main > .conquest-headline, body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{position:relative; top:auto; left:auto; margin:0 0 8px; flex:0 0 auto; align-self:flex-start; max-width:min(400px, calc(100% - 112px));}
+body.conquest-full .conquest-layout::after{content:''; position:absolute; left:0; right:0; top:0; height:var(--map-top); z-index:6; pointer-events:none; background:linear-gradient(180deg, var(--page-wood) 0%, color-mix(in srgb, var(--page-wood) 90%, transparent) 30%, color-mix(in srgb, var(--page-wood) 45%, transparent) 65%, transparent 100%);}
 body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:calc(var(--map-top) + 8px) !important;}
 body.conquest-full .conquest-admin-btn{top:calc(var(--map-top) + 54px) !important;}
+@media (max-width:899px){ body.conquest-full:not(.world-hidden):not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-world-btn, body.conquest-full:not(.world-hidden):not(.conquest-immersive) #appWrap.cq-hud:not(.in-match) .conquest-fs-btn{top:8px !important;} body.conquest-full:not(.world-hidden):not(.conquest-immersive) .conquest-admin-btn{top:54px !important;} }
 body.conquest-full.conquest-immersive .conquest-world-btn, body.conquest-full.conquest-immersive .conquest-fs-btn{top:8px !important;} body.conquest-full.conquest-immersive .conquest-admin-btn{top:54px !important;}
-body.conquest-full .conquest-main > .map-layout-bar{position:absolute; top:calc(var(--map-top) + 54px); left:8px; right:60px; max-width:none; z-index:9; margin:0; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); opacity:1 !important; pointer-events:auto;}
-body.conquest-full .map-layout-bar .btn.ghost{color:var(--ink); border-color:var(--surface-border); background:transparent;}
-@media (min-width:900px){ body.conquest-full .conquest-main > .map-layout-bar{top:calc(var(--map-top) + 8px); left:430px; right:120px;} }
-@media (min-width:900px){ body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--map-top) + 8px);} }
-@media (max-width:899px){ body.conquest-full .conquest-main > .conquest-headline{position:absolute; top:calc(var(--map-top) + 8px); left:8px; margin:0; max-width:calc(100% - 112px);} body.conquest-full .conquest-main > .conquest-headline.is-chip{max-width:calc(100% - 112px);} }
-.qn-note.is-clearable, .er-writ.is-clearable{background-image:linear-gradient(0deg, rgba(95,174,74,.34), rgba(95,174,74,.34)); box-shadow:0 0 0 3px #5fae4a, 0 0 22px rgba(95,174,74,.7), 0 6px 12px rgba(30,60,0,.35);}
-.qn-note.is-clearable .qn-claimhint, .er-writ.is-clearable .er-claimhint{color:#1f6b17;}
+body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto; left:auto; right:auto; max-width:none; flex:0 0 auto; margin:0 56px 8px 0; flex-wrap:nowrap; overflow-x:auto; opacity:1 !important; pointer-events:auto;}
+body.conquest-full .conquest-main > .map-layout-bar > *{flex:0 0 auto;}
+.qn-note.is-clearable, .er-writ.is-clearable{background-image:linear-gradient(0deg, color-mix(in srgb, var(--clear) 34%, transparent), color-mix(in srgb, var(--clear) 34%, transparent)); box-shadow:0 0 0 3px var(--clear), 0 0 22px color-mix(in srgb, var(--clear) 70%, transparent), 0 6px 12px rgba(30,60,0,.35);}
+.qn-note.is-clearable .qn-claimhint, .er-writ.is-clearable .er-claimhint{color:var(--clear-ink);}
 @keyframes qnClearShake{0%,100%{translate:0 0;} 15%{translate:-4px 0;} 35%{translate:4px 0;} 55%{translate:-3px 0;} 75%{translate:2px 0;}}
 .is-clearable.is-shaking{animation:qnClearShake .55s ease-in-out 1;}
 @media (prefers-reduced-motion:reduce){ .is-clearable.is-shaking{animation:none;} }
-.map-travel-ghost{z-index:51; background-color:#1b2418; cursor:pointer;}</style>
+.map-travel-ghost{z-index:51; background-color:var(--map-ground); cursor:pointer;}</style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu
      at the top of the screen so i can 'change accounts'... an account that is perpetually in
