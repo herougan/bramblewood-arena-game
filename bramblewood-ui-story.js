@@ -583,7 +583,7 @@ S.stage = function(lines, opts){
     (async ()=>{
       const frame = ()=> new Promise(r=> requestAnimationFrame(()=> r()));
       await frame(); await frame(); // frame 1 starts the bars, frame 2 the cues, frame 3 the first line: no frame carries the whole opening (each under 12.5 ms of CPU, tests/story1stage)
-      if(!st.done){ scene.classList.add('is-bars'); sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble'); }
+      if(!st.done){ scene.classList.add('is-bars'); later(()=>{ sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble'); }, 90); } // the cues a beat after the bars start, in a task of their own
       await frame();
       for(let i = 0; i < lines.length && !st.done; i++){
         const ms = show(lines[i], i), text = String(lines[i].text);

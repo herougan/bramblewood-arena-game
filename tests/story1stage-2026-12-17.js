@@ -95,8 +95,8 @@ async function browser(){
         await pg.evaluate('new Promise(r=> requestAnimationFrame(r))'); const f1 = await th(); await pg.evaluate('new Promise(r=> requestAnimationFrame(r))'); const f2 = await th(); await pg.waitForTimeout(500); return {open:+(z - a).toFixed(1), f1:+(f1 - z).toFixed(1), f2:+(f2 - f1).toFixed(1)}; };
       const first = await cost(); let second = null; for(let k = 0; k < 3; k++){ await pg.keyboard.press('Escape'); await pg.waitForTimeout(1000); const c = await cost(); if(!second || c.open + c.f1 + c.f2 < second.open + second.f1 + second.f2) second = c; } // the best of three
       console.log(`  thread CPU ms at 1x: first open ${JSON.stringify(first)}, later open ${JSON.stringify(second)}`);
-      ok(first.open <= 12.5 && Math.max(first.f1, first.f2) <= 25, 'FIRST OPEN (open task 12.5 ms; the frames 25 ms: the probe itself adds a few ms and a single run cannot be repeated) '+ JSON.stringify(first));
-      ok(Math.max(second.open, second.f1, second.f2) <= 12.5 + 4, 'a later open: the same cap ' + JSON.stringify(second));
+      ok(Math.max(first.open, first.f1, first.f2) <= 12.5, 'the first open: the opening task and each of the next two frames at most 12.5 ms of CPU at 1x '+ JSON.stringify(first));
+      ok(Math.max(second.open, second.f1, second.f2) <= 12.5, 'a later open: the same cap ' + JSON.stringify(second));
       await ctx.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   } finally { await b.close(); }

@@ -1,6 +1,7 @@
 ## 2026-12-17 Package STORY1-STAGE - the big-portrait talking screen
 - **Players:** a scene can now take the screen: speakers stand big (cut-outs from their card art, on a whole-number scale of the 128 px picture; a framed window when there is no cut-out, or no portrait yet, with the speaker's initial), the speaker talking is bright and the other dim, a name plate in the people's colour, Skip inside the box. A tap completes the line, the next tap goes on; Esc or Skip ends it; never in a fight. It plays at a boss's first meeting (before the fight starts) and the first meeting after the tutorial's fights; everything else stays in the dock. New Settings choice **Story scenes**: Full (default) / Short (first line only) / Off.
 - **Code:** `StoryUI.stage` (bramblewood-ui-story.js), hooks in arena_app.js (`storyStagePlay`, `storyBossStage`), the Effects Lab entry `story-stage` (three variants, the art inlined by build.py). The Mage's portrait is still to come; it uses the framed window.
+- **Speed:** the opening is spread over frames (the call, then bars' fade, cues, first line); at 1x thread CPU each is under 12.5 ms on a quiet box (traced: frame 1 is one style recalc, no layout, no new nodes; the bars and scrim already move by transform and opacity only; the 20 ms seen earlier was box load). StoryUI rides in the app script (engine ceiling).
 - **Test:** `tests/story1stage-2026-12-17.js`. App size budget raised by the package's growth (see budget.json note).
 
 ## 2026-12-17 Package STORY1-GUIDES - the Wandering Traveller and Wandering Mage script (docs only)
