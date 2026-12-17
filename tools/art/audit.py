@@ -20,6 +20,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ROOT0 = os.path.normpath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(ROOT0, 'tools'))
+import card_art  # 2026-12-18 (SHRINK4): cards.json holds a path or a data URI; card_art.art_bytes reads both
 SHARED_MAX = 3          # a card picture used by more cards than this is "shared" (siblings differ on art; tokens may reuse)
 # kind-fit thresholds, from art/grounds (4 golden top-down grounds: horizon step <= 12, top-vs-bottom brightness <= 4) with margin (2026-12-14)
 HZ_STEP, VGRAD = 25.0, 30.0
@@ -54,8 +56,9 @@ def data_checks(root, flags):
     use = collections.defaultdict(list)
     for c in cards:
         if c['id'].startswith('test-'): continue          # test fixtures have no art on purpose
-        if not (isinstance(c.get('art'), str) and c['art'].startswith('data:image')): flag('canonical/cards.json#' + c['id'], 'card', 'data: card has no art'); continue
-        use[c['art']].append(c['id'])
+        ab = card_art.art_bytes(c, root)
+        if ab is None: flag('canonical/cards.json#' + c['id'], 'card', 'data: card has no art'); continue
+        use[hashlib.sha1(ab).hexdigest()].append(c['id'])   # SHRINK4: group by the picture's bytes, not the art string
         if not os.path.exists(os.path.join(root, 'art', 'cards', c['id'] + '.png')): flag('art/cards/%s.png' % c['id'], 'card', 'gap: cards.json has the art, art/cards/<id>.png is missing (the source copy)')
     for ids in use.values():
         if len(ids) > SHARED_MAX:

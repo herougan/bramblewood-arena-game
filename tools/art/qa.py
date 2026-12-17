@@ -66,6 +66,8 @@ def sources(t):
             for c in json.load(open(os.path.join(ROOT, 'canonical', s), encoding='utf-8')):
                 if isinstance(c.get('art'), str) and c['art'].startswith('data:image'):
                     out.append((('castle:' if s == 'characters.json' else '') + c['id'], c['art']))
+                elif s == 'cards.json' and isinstance(c.get('art'), str) and c['art'] and os.path.isfile(os.path.join(ROOT, c['art'])):
+                    out.append((c['id'], os.path.join(ROOT, c['art'])))   # 2026-12-18 (SHRINK4): card art is a repo path
         else:
             out += [(os.path.relpath(f, ROOT), f) for f in sorted(glob.glob(os.path.join(ROOT, s)))]
     return out

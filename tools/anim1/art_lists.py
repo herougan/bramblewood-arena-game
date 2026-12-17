@@ -3,13 +3,15 @@
 import json, io, base64, os
 from PIL import Image
 from collections import Counter
+import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import card_art  # 2026-12-18 (SHRINK4)
 cards = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'canonical', 'cards.json'), encoding='utf-8'))}
 grey = []; small = []; mid = []
 for cid, c in cards.items():
     a = c.get('art') or ''
-    if not a.startswith('data:'): continue
-    im = Image.open(io.BytesIO(base64.b64decode(a.split(',', 1)[1]))).convert('RGB'); w, h = im.size; px = im.load()
+    if not a: continue
+    im = Image.open(io.BytesIO(card_art.art_bytes(a))).convert('RGB'); w, h = im.size; px = im.load()
     cnt = Counter(im.getdata())
     flat = sum(n for col, n in cnt.items() if max(col) - min(col) <= 7 and 168 <= col[0] <= 186) / (w * h)
     border = [px[x, 0] for x in range(w)] + [px[x, h - 1] for x in range(w)] + [px[0, y] for y in range(h)] + [px[w - 1, y] for y in range(h)]

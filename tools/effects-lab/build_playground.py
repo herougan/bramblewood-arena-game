@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Builds the VFX Playground (tools/effects-lab/playground.src.html) into one self-contained page:
 GSAP 3.13 + plugins inlined, card art and a map image as data URIs. Output: .fxcat/playground.html"""
-import base64, json, os
+import base64, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 src = open(os.path.join(HERE, 'playground.src.html')).read()
 cards = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'canonical', 'cards.json')))}
-art = lambda i: cards[i].get('art', '')
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import card_art  # 2026-12-18 (SHRINK4)
+art = lambda i: 'data:image/png;base64,' + base64.b64encode(card_art.art_bytes(cards[i])).decode() if card_art.art_bytes(cards[i]) else ''
 mp = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(ROOT, 'assets', 'maps', 'm1.png'), 'rb').read()).decode()
 V = os.path.join(HERE, 'vendor', 'gsap-3.13.0')
 order = ['gsap', 'MotionPathPlugin', 'Physics2DPlugin', 'SplitText', 'DrawSVGPlugin', 'MorphSVGPlugin', 'CustomEase', 'CustomWiggle', 'CustomBounce', 'ScrambleTextPlugin']
