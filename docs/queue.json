@@ -1157,9 +1157,23 @@
    "agent": "",
    "brief": "/home/claude/briefs/rainfx1.md",
    "log": "-",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-17T20:54:40",
-   "updated": "2026-12-17T20:54:40",
+   "updated": "2026-12-17T22:13:58",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "MAPUI1",
+   "kind": "package",
+   "branch": "mapui1",
+   "worktree": "/home/claude/wt-mapui1",
+   "agent": "",
+   "brief": "/home/claude/briefs/mapui1.md",
+   "log": "docs/design/mapui1-log-2026-12-17.md",
+   "status": "running",
+   "started": "2026-12-17T22:13:36",
+   "updated": "2026-12-17T22:13:36",
    "last_log_line": "",
    "review": ""
   }
