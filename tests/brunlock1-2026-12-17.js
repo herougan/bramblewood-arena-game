@@ -18,7 +18,7 @@ ok(mapB.length >= 20, `20+ map brambles (got ${mapB.length})`);
 let completed = [];
 const ctx = {CONQUEST_MAPS: G.MAPS, loadConquestProgress: ()=> ({completed}), ownedDropCastles: ()=> new Set(['reed-raft'])};
 vm.createContext(ctx);
-vm.runInContext([fnSrc('conquestNodeId'), fnSrc('castleUnlocked')].join('\n') + '\n;this.R = {castleUnlocked, conquestNodeId};', ctx);
+vm.runInContext([fnSrc('conquestNodeId'), fnSrc('mapEnderNodeOf'), fnSrc('castleUnlocked')].join('\n') + '\n;this.R = {castleUnlocked, conquestNodeId};', ctx);
 const {castleUnlocked, conquestNodeId} = ctx.R;
 for(const ch of mapB){
   const m = G.MAPS.find(x=> x.id === ch.unlockMap);
