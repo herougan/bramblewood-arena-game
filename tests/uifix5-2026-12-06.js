@@ -10,7 +10,7 @@ const A = rd('arena_app.js');
 { const m = A.match(/const ART19_FRAME = (\{[^}]*\});/); const fr = m ? new Function('return ' + m[1])() : null;
   ok(fr && Object.keys(fr).join() === 'mu' && fr.mu === 'mushroom', '1. ART19_FRAME holds only The Morel Hollow (mu: mushroom)');
   ok(fs.existsSync(path.join(ROOT, 'art/boardframes/wood.png')) && fs.existsSync(path.join(ROOT, 'art/boardframes/mushroom.png')), '1. the frame pictures stay in the repo'); }
-ok(/lowRainSync[\s\S]{0,900}UIFIX5/.test(A), '9. lowRainSync carries its dated comment');
+ok(/function rainSync[\s\S]{0,1200}UIFIX5/.test(A), '9. rainSync carries the UIFIX5 note');
 ok(/UIFIX5/.test(rd('docs/CHANGELOG.md')) && /tests\/uifix5-2026-12-06\.js/.test(rd('tests/run-all.sh')), 'CHANGELOG, run-all.sh');
 
 function pw(){ try{ return require('playwright'); }catch(e){ try{ return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }catch(e2){ return require('/opt/npm-tools/node_modules/playwright'); } } }
@@ -21,9 +21,9 @@ const OWNJS = "adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature
 const START = (map, key)=> `(async()=>{ switchTab('play'); startConquestMatch('${map}','${key}',{skipEnergyCost:true,noAmbush:true}); await new Promise(r=> setTimeout(r, 2800)); const vs = document.querySelector('.vs-screen'); if(vs) vs.click(); await new Promise(r=> setTimeout(r, 1200)); return 1; })()`;
 // rain off -> on -> off -> on, a redraw (what any button does) right after each switch and again 300 ms later; counts every .fxv-lowrain that gets added
 const RUN = `(async()=>{ const w = ms=> new Promise(r=> setTimeout(r, ms)); window.__lr = 0; window.__lrWhen = [];
-  new MutationObserver(ms=> ms.forEach(m=> m.addedNodes.forEach(x=>{ if(x.nodeType === 1 && x.classList.contains('fxv-lowrain')){ window.__lr++; window.__lrWhen.push(Math.round(performance.now())); } }))).observe(document.body, {childList: true, subtree: true});
+  new MutationObserver(ms=> ms.forEach(m=> m.addedNodes.forEach(x=>{ if(x.nodeType === 1 && x.classList.contains('field-rain')){ window.__lr++; window.__lrWhen.push(Math.round(performance.now())); } }))).observe(document.body, {childList: true, subtree: true});
   for(const rain of [false, true, false, true, false]){ window.matchIsRainy = ()=> rain; renderMatchUI(); await w(60); renderMatchUI(); await w(300); renderMatchUI(); await w(900); }
-  return {added: window.__lr, now: !!document.querySelector('.fxv-lowrain')}; })()`;
+  return {added: window.__lr, now: !!document.querySelector('.field-rain')}; })()`;
 (async ()=>{
   const {chromium} = pw();
   const b = await chromium.launch({executablePath: EXE, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
@@ -37,9 +37,9 @@ const RUN = `(async()=>{ const w = ms=> new Promise(r=> setTimeout(r, ms)); wind
       const r = await pg.evaluate(RUN); ok(r.added === 0, `Effects ${lvl}: no low-quality rain sheet through rain on / off with redraws (${JSON.stringify(r)})`); await ctx.close();
     }
     { const {ctx, pg} = await open('low', false); await pg.evaluate(START('m1', '0-1')); await pg.evaluate("window.matchIsRainy = ()=> true; renderMatchUI(); 1"); await pg.waitForTimeout(300);
-      ok(await pg.evaluate("!!document.querySelector('#battlefieldEl > .fxv-lowrain')"), 'Effects Low: the sheet still shows when it rains'); await ctx.close(); }
+      ok(await pg.evaluate("!!document.querySelector('#battlefieldEl > .field-rain')"), 'Effects Low: the sheet still shows when it rains'); await ctx.close(); }
     { const {ctx, pg} = await open('high', true); await pg.evaluate(START('m1', '0-1')); await pg.evaluate("window.matchIsRainy = ()=> true; renderMatchUI(); 1"); await pg.waitForTimeout(300);
-      ok(await pg.evaluate("!!document.querySelector('#battlefieldEl > .fxv-lowrain')"), 'reduced motion: the sheet still shows when it rains'); await ctx.close(); }
+      ok(!(await pg.evaluate("!!document.querySelector('#battlefieldEl > .field-rain')")), 'reduced motion: no rain animation (static tint only)'); await ctx.close(); }
     // frames: the computed frame element on a few maps, at 390 and 1366
     for(const w of [1366, 390]){
       const {ctx, pg} = await open('high', false, w);

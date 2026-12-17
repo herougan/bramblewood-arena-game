@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..');
 const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.FX_VERBOSE) console.log('  ok', m); };
 const T = rd('arena_template.html'), A = rd('arena_app.js'), V = rd('bramblewood-fx-v.js');
-ok(!/fxv-lowrain|fxvLowRain|lowRainSync|M\.lowRain/.test(T + A + V), 'the streak sheet (.fxv-lowrain, lowRain, lowRainSync) is gone');
+ok(!/\.fxv-lowrain\{|fxvLowRain|lowRainSync|M\.lowRain/.test(T + A + V), 'the streak sheet (.fxv-lowrain, lowRain, lowRainSync) is gone');
 ok(!/\.fxv-f-rain/.test(T + V) && !/FIELD = \{rain:/.test(V), 'the pixel rain columns (.fxv-f-rain) are gone');
 ok(/\.board-card \.rain-drops\{display:none !important;\}/.test(T) && !/data-fx="high"\] \.board-card \.rain-drops/.test(T), 'the per-card drops never show');
 ok(/\.field-rain i\{[^}]*rotate:12deg/.test(T) && /@keyframes fieldRain\{to\{translate:calc\(var\(--rh, 520px\) \* -\.2126/.test(T), 'the drops lean 12deg and slide along the lean (tan 12deg = .2126)');

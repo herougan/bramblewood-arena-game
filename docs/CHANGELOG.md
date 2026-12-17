@@ -1,3 +1,7 @@
+## 2026-12-17 Package RAINFX1 + FIELDPERF1 - one calm rain, cheaper field effects
+- **Players:** rain is one layer of thin drops at one angle (the lined streak sheet, the pixel columns and the per-card drops are gone); none at Effects None or with reduced motion (a static tint stays). Snow, mist and heat haze look the same and cost less.
+- **Dev:** `FX.V.rain` / `rainSync` replace `FX.V.lowRain` / `lowRainSync`; snow falls in px from `--rh` (no container units), no blur filter on the mist or heat. Test `tests/rainfx1-2026-12-17.js`; the old sheet checks in perf1205, ui32, uifix3, uifix5 were retired or moved.
+
 ## 2026-12-17 SECREV3 applied (live database, 19:06)
 - **Players:** a listed card now leaves your collection until it sells, is cancelled or expires (14 days); one copy backs one listing. Raid shards and blossoms past 200 / 2,000 sync again (the old check refused every save above them), with an hourly gain budget. In ranked, a result the other side reports while your board still runs can be disputed (no winner, no rating change).
 - **Database:** `secrev3_2026_12_16` (owner "ApplyIt" 08:22, a day after its client shipped). Read-back as recorded in supabase/proposed/secrev3-2026-12-16.md.

@@ -80,10 +80,6 @@ ok(/function ui32McSkillIds\(top, mapId, ok\)/.test(app) && /ui32McRefreshSkills
 // 8 the medium / low rain: sparse random streaks, no tiled stripes
 // 2026-12-05 (PERF1205): the board's ::after rain (17 layers sliding by background-position, a full-board repaint every frame) became one translating
 // sheet, .fxv-lowrain > i (fx-v.js FX.V.lowRain); its one 420 x 480 tile replaces the three tile sizes, so the checks read that rule
-{ const tpl = read('arena_template.html'), rule = (tpl.match(/\.fxv-lowrain > i\{[^}]*\}/) || [''])[0];
-  ok(!/repeating-linear-gradient/.test(rule) && (rule.match(/radial-gradient\(ellipse/g) || []).length >= 6, 'the fallback rain is single streaks (radial gradients), not repeating lines');
-  const size = (rule.match(/background-size:\s*(\d+)px (\d+)px;/) || []).slice(1).map(Number); ok(size.length === 2 && Math.min(...size) >= 400, 'one large tile (400 px or more), so the repeats sit far apart');
-  ok(/opacity:\.3;/.test(rule) && /transform:skewX\(/.test(rule) && /animation:fxvLowRain [^;]*infinite/.test(rule) && !/background-position/.test(rule.split('background-image')[0]), 'low opacity, leaned, CSS animation only (no script), moved by translate');
-  ok(/html\[data-fx="high"\] \.board-card \.rain-drops/.test(tpl), 'high quality keeps its own rain'); }
+// 2026-12-17 (RAINFX1): the streak sheet is gone (tests/rainfx1-2026-12-17.js); the board's one rain is .field-rain
 
 console.log(`ui32: ${checks - fail}/${checks} checks passed`); process.exit(fail ? 1 : 0);

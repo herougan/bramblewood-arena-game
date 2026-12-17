@@ -15,15 +15,8 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 
 // ---- 1. files
 const T = rd('arena_template.html'), V = rd('bramblewood-fx-v.js'), E = rd('bramblewood-fx-e.js'), D = rd('bramblewood-fx-d.js'), A = rd('arena_app.js');
-{ const rule = (T.match(/\.fxv-lowrain > i\{[^}]*\}/) || [''])[0], kf = (T.match(/@keyframes fxvLowRain\{[^\n]*\}/) || [''])[0];
-  ok(rule && /animation:fxvLowRain \.8s steps\(24\) infinite/.test(rule) && /opacity:\.3;/.test(rule) && /transform:skewX\(/.test(rule), 'the low rain sheet: one stepped loop, low opacity, leaned');
-  // 2026-12-05 (TESTFIX29): the keyframes animate one transform (translate, then the same skewX lean) and the sheet asks for a transform layer: the `translate` property beside
-  // a static transform, with will-change:translate, repainted at every step in CI's Chromium 141 (135 paints); was /translate:0 480px/
-  ok(/from\{transform:translate\(0,0\) skewX\((-?[\d.]+deg)\);\} to\{transform:translate\(0,480px\) skewX\(\1\);\}/.test(kf) && !/background-position|[{; ]translate:/.test(kf) && /will-change:transform;/.test(rule), 'its keyframes move one transform only (the lean held), and the sheet asks for a transform layer');
-  ok(!/is-raining:not\(\.has-shader\)::after/.test(T) && !/@keyframes rainFall/.test(T), 'the ::after rain with its sliding background-position is gone');
-  ok(/\.fxv-lowrain\{[^}]*contain:strict/.test(T) && /\.fxv-lowrain\{[^}]*overflow:hidden/.test(T), 'the sheet is clipped to the board (contain strict, overflow hidden)');
-  ok(/prefers-reduced-motion:reduce\)\{ \.fxv-lowrain > i\{animation:none;\} \}/.test(T), 'reduced motion (Effects High): the sheet stands still'); }
-ok(/M\.lowRain = function/.test(V) && /M\.lowRain\(bf, false\)/.test(V) && /function lowRainSync\(m\)/.test(A) && /try\{ lowRainSync\(m\); \}catch\(e\)\{\}/.test(A), 'arena_app.js adds the sheet (lowRainSync, outside fxHook, which skips None and reduced motion) when the board rains with no shader and no pixel-rain layer; FX.V removes it at the results');
+// 2026-12-17 (RAINFX1): the streak sheet (.fxv-lowrain) is gone; tests/rainfx1-2026-12-17.js pins the one rain layer and its cost
+ok(!/is-raining:not\(\.has-shader\)::after/.test(T) && !/@keyframes rainFall/.test(T), 'the ::after rain with its sliding background-position is gone');
 ok(/const K = \(fx==='moonlit' \|\| fx==='golden'\) \? \.5 : 1;/.test(A) && /ctx\.setTransform\(K,0,0,K,0,0\)/.test(A) && /#atmoTint, #atmoCanvas\{position:fixed; inset:0; width:100%; height:100%;/.test(T), 'the atmosphere motes draw half size, CSS keeps them full screen');
 ok(/function poolSprite\(c\)/.test(E) && !/\(R\.pools \|\| \[\]\)\.forEach\([^\n]*\n[^\n]*createRadialGradient/.test(E) && /A\._thBase/.test(E), 'ambience pools are cached sprites and the fungal threads\' base lines are drawn once per size');
 { const i = D.indexOf("  mycelium:{label:'Mycelium'"), blk = D.slice(i, D.indexOf("  spores:{label:'Spore glow'")); 
@@ -58,31 +51,6 @@ const FIGHT = "(async()=>{ switchTab('play'); startConquestMatch('m1','0-1',{ski
   const sheet = ()=> `(()=>{ const e = document.querySelector('#battlefieldEl > .fxv-lowrain'), i = e && e.firstElementChild; const bf = document.getElementById('battlefieldEl'); const af = getComputedStyle(bf, '::after');
     return {has: !!e, running: !!(i && i.getAnimations().filter(a=> a.animationName === 'fxvLowRain' && a.playState === 'running').length), name: i ? getComputedStyle(i).animationName : '', afterContent: af.content, bfAnim: af.animationName, field: !!bf.querySelector(':scope > .fxv-field')}; })()`;
   try{
-    { const {ctx, pg, errs} = await open('low', false); await pg.evaluate(FIGHT);
-      const s = await pg.evaluate(sheet()); ok(s.has && s.running, 'Effects Low, rain: the sheet is there and its loop runs (' + JSON.stringify(s) + ')');
-      ok((s.afterContent === 'none' || s.afterContent === 'normal' || s.afterContent === '') && (s.bfAnim === 'none' || s.bfAnim === ''), 'the board has no ::after rain (' + s.afterContent + ' / ' + s.bfAnim + ')');
-      ok(await pg.evaluate("document.body.dataset.tod") === 'night', 'the clock is pinned to night (?tod=night)'); // 2026-12-05 (TESTFIX30)
-      // 2026-12-15 (TESTFIX1215B, TESTDEBT2): the sheet's own paints: the same fight traced 2 s with the sheet stopped, then 2 s with it running; the bound holds
-      // the difference (GitHub's shared runners swing the page's other paints, #document and the sky: 43 once, 18-20 here)
-      const cdp = await ctx.newCDPSession(pg), trace = async()=>{ const evs = []; let done; const fin = new Promise(r=> done = r), on = e=> evs.push(...e.value), end = ()=> done();
-        cdp.on('Tracing.dataCollected', on); cdp.on('Tracing.tracingComplete', end);
-        await cdp.send('Tracing.start', {categories: 'devtools.timeline', transferMode: 'ReportEvents'}); await pg.waitForTimeout(2000); await cdp.send('Tracing.end'); await fin;
-        cdp.off('Tracing.dataCollected', on); cdp.off('Tracing.tracingComplete', end); return evs.filter(e=> e.name === 'Paint'); };
-      const sheetRuns = on=> pg.evaluate(on=>{ FX.V.lowRain(document.getElementById('battlefieldEl'), true, !on); return 1; }, on); // the game's own pause (CSS play-state), as a resolving round
-      await sheetRuns(false); const P0 = await trace(); await sheetRuns(true);
-      ok(await pg.evaluate("document.querySelector('.fxv-lowrain > i').getAnimations().some(a=> a.animationName === 'fxvLowRain' && a.playState === 'running')"), 'the sheet runs again for the second trace');
-      const evs = await trace();
-      // 2026-12-05 (TESTFIX29): a failure names the elements that repainted most (CI's Chromium differs from the dev machine's, where this reads 0)
-      const P = evs, paints = P.length - P0.length, by = {}; P.forEach(e=>{ const id = ((e.args || {}).data || {}).nodeId; by[id] = (by[id] || 0) + 1; }); let who = '';
-      if(paints >= 40){ try{ await cdp.send('DOM.getDocument', {depth: 0}); }catch(e){} for(const [id, c] of Object.entries(by).sort((x, y)=> y[1] - x[1]).slice(0, 3)){ let d = '?';
-        try{ const nd = (await cdp.send('DOM.describeNode', {backendNodeId: +id})).node; d = nd.nodeName + (((nd.attributes || []).join(' ').match(/class (\S+)/) || [])[1] ? '.' + (nd.attributes.join(' ').match(/class (\S+)/))[1] : ''); }catch(e){} who += `; ${c} on ${d}`; } }
-      ok(paints < 40, `a 2 s trace of the rainy Low fight: the running sheet adds ${paints} paints to the same 2 s with it stopped (${P.length} vs ${P0.length}; under 40; the sliding background-position made about 140)${who}`);
-      // its round resolves: paused; the results take it away
-      await pg.evaluate("matchState.resolving = true; FX.V.lowRain(document.getElementById('battlefieldEl'), true, true); 1"); ok(await pg.evaluate("document.querySelector('.fxv-lowrain').classList.contains('is-paused') && document.querySelector('.fxv-lowrain > i').getAnimations().every(a=> a.playState === 'paused')"), 'the sheet pauses while a round resolves');
-      await pg.evaluate("matchState.resolving = false; fxHook('resultsShown'); 1"); ok(!(await pg.evaluate("!!document.querySelector('.fxv-lowrain')")), 'the results take the sheet away');
-      ok(errs.length === 0, 'no page error at Low (' + errs.join('; ') + ')'); await ctx.close(); }
-    { const {ctx, pg} = await open('high', false); await pg.evaluate(FIGHT); const s = await pg.evaluate(sheet()); ok(!s.has && s.field, 'Effects High: the pixel rain layer, not the sheet (' + JSON.stringify(s) + ')'); await ctx.close(); }
-    { const {ctx, pg} = await open('high', true); await pg.evaluate(FIGHT); const s = await pg.evaluate(sheet()); ok(s.has && !s.running && s.name === 'none', 'reduced motion (Effects High): the sheet stands still (' + JSON.stringify(s) + ')'); await ctx.close(); }
     { const {ctx, pg} = await open('high', false);
       const r = await pg.evaluate(async()=>{ const out = {}; for(const id of ['moonlit', 'golden', 'rain', 'autumn']){ setAtmosphere(id); await new Promise(r=> setTimeout(r, 150)); const cv = document.getElementById('atmoCanvas'), cs = getComputedStyle(cv); out[id] = [cv.width, cv.height, innerWidth, innerHeight, Math.round(parseFloat(cs.width)), Math.round(parseFloat(cs.height))]; } return out; });
       ok(r.moonlit[0] === Math.round(r.moonlit[2] * .5) && r.golden[1] === Math.round(r.golden[3] * .5), 'moonlit / golden draw half size (' + JSON.stringify([r.moonlit, r.golden]) + ')');
