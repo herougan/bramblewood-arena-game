@@ -21465,13 +21465,17 @@ function playDialogue(id, opts){
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
     if(opts.once) setDialogueFlag('seen:'+id, true);
+    const staged = opts.stage ? await storyStagePlay(script, id) : 0; // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
+    if(staged && staged >= script.lines.length){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
     const replies = [];
     const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
-    let i = 0, guard = 0;
+    let i = staged, guard = 0;
     while(i < script.lines.length && guard++ < 50 && epoch0 === dialogueEpoch){
+      while(window.StoryUI && StoryUI.staging && StoryUI.staging()) await sleep(250); // 2026-12-17 (STORY1-STAGE): a conversation is in one place at a time; the dock waits for the stage
+      if(epoch0 !== dialogueEpoch) break;
       const line = script.lines[i];
       const sp = speakerFor(line.who);
       const b = document.createElement('div');
@@ -21547,6 +21551,41 @@ function playDialogue(id, opts){
   dialogueQueue = p.catch(()=>{});
   return p;
 }
+// STORY1STAGE:BEGIN (2026-12-17, package STORY1-STAGE): a script's opening lines on the stage (StoryUI.stage, big portraits), a question after them in the
+// dock; the Story scenes setting: Full, Short (the first line only) or Off (the dock as before). Never in a fight. docs/design/bigitems1-2026-12-17.md 1.2-1.4.
+const STORY_SCENES_KEY = 'bramblewood_story_scenes_v1', STORY_SCENES_MODES = ['full', 'short', 'off'];
+function storyScenesMode(){ try{ const v = localStorage.getItem(STORY_SCENES_KEY); return STORY_SCENES_MODES.includes(v) ? v : 'full'; }catch(e){ return 'full'; } }
+function setStoryScenesMode(v){ try{ localStorage.setItem(STORY_SCENES_KEY, STORY_SCENES_MODES.includes(v) ? v : 'full'); }catch(e){} }
+// the lines a stage can take: the opening run before any question, act or jump (a question keeps the dock and its 30 s rule)
+function storyStageRun(script){ const out = []; for(const l of (script && script.lines) || []){ if(l.options || l.act || l.goto || l.label) break; out.push(l); } return out; }
+function storyStageLines(lines){ const defs = getCardDefs(); return lines.map(l=>{ const sp = speakerFor(l.who), d = sp.card && defs[sp.card];
+  return {who: DIALOGUE_SPEAKERS[l.who] ? l.who : (sp.card || String(l.who || '')), card: sp.card, name: sp.name, text: l.text, mood: l.mood, src: sp.art || (d && d.art) || ''}; }); }
+// resolves to how many of the script's lines the stage took (0: no stage, the dock plays them all)
+async function storyStagePlay(script, id){
+  const mode = storyScenesMode(), run = storyStageRun(script);
+  if(mode === 'off' || !run.length || !window.StoryUI || !StoryUI.stage || (matchState && !matchState.over)) return 0;
+  const sc = (StoryUI.scenes || {})[String(id).split('@')[0]] || {};
+  const r = await StoryUI.stage(storyStageLines(mode === 'short' ? run.slice(0, 1) : run), {kind: (script.scene || sc.scene) === 'boss' ? 'boss' : 'story', mul: dialogueSpeedMul(), readMs: dialogueReadMs,
+    label: TX('ui.story1stage-label'), skipLabel: TX('ui.story1stage-skip')});
+  return r && r.shown ? run.length : 0;
+}
+function bossBanterId(){ const base = dialogueScript('boss_banter'); if(!base) return null; if(factionVoice() !== 'aurelia') return 'boss_banter';
+  const swap = {shieldback:'aurelia', swiftpaw:'vesper'}; DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))}); return 'boss_banter@birds'; }
+function storyBossPending(mapId, node){ return !!node && /boss/.test(node.kind || '') && loadTutorialDone() && !loadDialogueFlags()['boss:' + mapId + ':' + node.key] && storyScenesMode() !== 'off'; }
+// A boss's first meeting: its lines on the stage, then the fight starts (the versus card follows). Only for a paid start the player asked for (opts.stage: the
+// Fight button, a second tap on the node, Next battle); free starts (tests, PRO, Admin) and a start that would be refused keep the lines in the dock after the start.
+function storyBossStage(mapId, nodeKey, node, opts){
+  if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
+  if(StoryUI.staging()) return true; // a second press while it plays
+  if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
+  const id = bossBanterId(), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
+  setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
+  storyStagePlay(script, id).then(()=> startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false})));
+  return true;
+}
+// the portraits load and decode when the boss's panel opens, so the stage shows at once
+function storyBossPrefetch(mapId, node){ try{ if(storyBossPending(mapId, node) && window.StoryUI && StoryUI.prefetch){ const id = bossBanterId(), s = id && dialogueScript(id); if(s) StoryUI.prefetch(storyStageLines(storyStageRun(s))); } }catch(e){} }
+// STORY1STAGE:END
 // ---- Conquest-first onboarding (2026-10-03, explicit: "When you finish the tutorial, the leaves
 // push apart, and your map is revealed. At the start, there isn't even the map tab, just this small
 // map and possibility. No shop, no deck edit. But as you conquer, you spot 'game interactibles' as
@@ -32109,7 +32148,7 @@ function renderConquestSubTab(body){
     // can freely browse the trail without accidentally launching a match two clicks in.
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return; // layout editing: clicks are drags, never fights
-      if(conquestSelectedNodeKey === node.key){ startConquestMatch(map.id, node.key); return; }
+      if(conquestSelectedNodeKey === node.key){ startConquestMatch(map.id, node.key, {stage:true}); return; } // 2026-12-17 (STORY1-STAGE): a boss's first meeting on the stage
       conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       // Phones (2026-10-10): the fight panel covers the lower part of the screen, so scroll the chosen fight above it.
       // 2026-10-17: also on a tall map (the Babel Spire) on any screen, where the pinned panel covers the lower floors; after the
@@ -32198,7 +32237,8 @@ function renderConquestSubTab(body){
     panelEl.querySelectorAll('[data-sqdef]').forEach(b=> b.addEventListener('click', ()=> openCardDetail(b.dataset.sqdef, {shownLevel: +b.dataset.shownLevel}))); // 2026-10-21 (package ED): at the enemy's level
     panelEl.querySelectorAll('[data-ed-edit]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); edOpenCardEditor(b.dataset.edEdit, null, ()=>{ if(currentTab === 'play' && !matchState) renderPlay(); }); })); // 2026-10-21 (package ED, #14)
     const fb = document.getElementById('cnpFightBtn');
-    if(fb) fb.addEventListener('click', ()=> selectedNode.pro ? startProFight(selectedNode.key) : startConquestMatch(map.id, selectedNode.key)); // PL2 (2026-10-25): a PRO fight starts free and unpaid
+    if(fb) fb.addEventListener('click', ()=> selectedNode.pro ? startProFight(selectedNode.key) : startConquestMatch(map.id, selectedNode.key, {stage:true})); // PL2 (2026-10-25): a PRO fight starts free and unpaid
+    if(fb && !selectedNode.pro) storyBossPrefetch(map.id, selectedNode); // 2026-12-17 (STORY1-STAGE): {stage:true} plays a boss's first meeting first; its portraits decode now
     { const so = document.getElementById('cnpSweepOpen'); if(so) so.addEventListener('click', e=>{ e.stopPropagation(); if(so.dataset.locked) return dungeonSweepLocked(so); openSweepMenu(so, map, selectedNode, energyCost, body, isDailyDungeonMap(map) ? {noIdle:true} : undefined); }); } // 2026-10-18 (package Z): a locked dungeon Sweep says why
     // 2026-10-18 (WP4): the panel's own sweep count, Sweep button and idle checkbox (#cnpSweepN/#cnpSweepBtn/#cnpIdleSweep) went; the
     // ⚡ menu (openSweepMenu) has done all three since it replaced them.
@@ -36109,6 +36149,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   // Daily dungeons (2026-10-15; 2026-10-16: a key per floor, given back on a win): a floor needs a 🗝️ Dungeon key (see DAILY_DUNGEONS).
   const dungeonEntry = !(opts && opts.skipEnergyCost) && isDailyDungeonMap(CONQUEST_MAPS.find(m=> m.id === mapId));
   if(dungeonEntry && !dungeonGateOk(mapId)){ try{ SoundKit.deny && SoundKit.deny(); }catch(e){} showToast('🗝️ ' + dungeonNoKeysText(), 'warn'); return false; } // 2026-10-18 (package DK)
+  if(storyBossStage(mapId, nodeKey, node, opts)) return true; // 2026-12-17 (package STORY1-STAGE): a boss's first meeting on the stage; the fight starts when it ends
   // Energy gate (2026-09-22): skipped only by the admin "jump to progress" tool (opts.skipEnergyCost)
   // -- a normal player always pays here, cost scaled by node kind (see ENERGY_COST).
   // 2026-10-18 (package Z): a cleared Babel Spire floor is free (towerReplay); a new floor's Energy is held (towerEnergyPaid) so a
@@ -36129,13 +36170,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   // follow your side like playFactionWarning: the otter pair, or Aurelia and Vesper for the Hummingbirds.
   if(/boss/.test(node.kind||'') && loadTutorialDone() && !loadDialogueFlags()['boss:'+mapId+':'+nodeKey]){
     setDialogueFlag('boss:'+mapId+':'+nodeKey, true);
-    setTimeout(()=>{ try{
-      const base = dialogueScript('boss_banter'); if(!base) return;
-      if(factionVoice() !== 'aurelia') return playDialogue('boss_banter');
-      const swap = {shieldback:'aurelia', swiftpaw:'vesper'};
-      DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))});
-      playDialogue('boss_banter@birds');
-    }catch(e){} }, 3200);
+    setTimeout(()=>{ try{ const id = bossBanterId(); if(id) playDialogue(id); }catch(e){} }, 3200);
   }
   const dungeonKeyStaked = dungeonEntry && dungeonStakeKey(mapId); // 2026-10-18 (package DK): the fight uses a key, win or lose (was: a win gave it back)
   if(dungeonKeyStaked){ showToast(TX('toast.dungeon-key-used', {n: dungeonTicketsLeft()}), 'ok'); try{ refreshTopbarDungeonKey(currentTab); }catch(e){} }
@@ -43597,7 +43632,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first) setTimeout(()=>{ try{ playDialogue('training_wheels_off'); }catch(e){} }, 900);
+          if(first) setTimeout(()=>{ try{ playDialogue('training_wheels_off', {stage:true}); }catch(e){} }, 900); // 2026-12-17 (STORY1-STAGE): the first meeting after the tutorial's fights: its opening line on the stage
         };
         // 2026-10-16: out of the fight first; the "two more cards" window pops in a moment later.
         // 2026-10-18 (package T, owner: "The bramblewood outskirts map title should wait till the player puts their new cards into the
@@ -43640,7 +43675,7 @@ function renderMatchUI(){
       }
       endMatch(); holdPacksForReplay(); // 2026-10-17: the packs won wait until you stop playing
       conquestSelectedMap = nb.mapId; playSubTab = 'conquest';
-      if(!startConquestMatch(nb.mapId, nb.key)){ packHoldForReplay = 0; conquestSelectedNodeKey = nb.key; switchTab('play'); }
+      if(!startConquestMatch(nb.mapId, nb.key, {stage:true})){ packHoldForReplay = 0; conquestSelectedNodeKey = nb.key; switchTab('play'); } // STORY1-STAGE (2026-12-17): a boss's first meeting on the stage
     });
     // 2026-10-24 (package PL1, owner 21:20 #4: "5-3: Upon completing - and pressing X - the character token should move the next skirmish on the
     // conquest map."): root cause, X (Back to the map) left the fight just won selected (package MK keeps the selection so a replay doesn't send
@@ -71534,6 +71569,14 @@ function wireSettingsButton(idSuffix){
     dsSel.innerHTML = [['slow','Slow'],['medium','Medium'],['fast','Fast']].map(([v, l])=> `<option value="${v}">${l}</option>`).join('');
     dsSel.value = dialogueSpeed();
     dsSel.addEventListener('change', ()=>{ setDialogueSpeed(dsSel.value); document.querySelectorAll('select[id^="dialogueSpeedSelect"]').forEach(x=>{ x.value = dialogueSpeed(); }); showToast((TX('toast.npc-dialogue') + ' ') + dsSel.options[dsSel.selectedIndex].text); });
+  }
+  // Story scenes (2026-12-17, package STORY1-STAGE): Full (default) / Short / Off (see storyScenesMode). Every open copy follows the change.
+  const ssSel = document.getElementById('storyScenesSelect'+idSuffix);
+  if(ssSel){
+    const ssName = {full: TX('ui.story1stage-full'), short: TX('ui.story1stage-short'), off: TX('ui.story1stage-off')}; // whole keys: keyify drops keys built from pieces
+    ssSel.innerHTML = STORY_SCENES_MODES.map(v=> `<option value="${v}">${escapeHtml(ssName[v])}</option>`).join('');
+    ssSel.value = storyScenesMode();
+    ssSel.addEventListener('change', ()=>{ setStoryScenesMode(ssSel.value); document.querySelectorAll('select[id^="storyScenesSelect"]').forEach(x=>{ x.value = storyScenesMode(); }); showToast(TX('toast.story1stage-set', {v: ssSel.options[ssSel.selectedIndex].text})); });
   }
   // Emoji style (2026-10-14): 2026-10-17: Fluent (default) / Twemoji / Noto Emoji / System, all bundled. A set whose file can't
   // load falls back to System quietly.

@@ -5888,5 +5888,11 @@
  "rounds until day": "ronde hingga siang",
  "rounds until night": "ronde hingga malam",
  "your units' deaths": "kematian unitmu",
- "bramble Health to lose": "nyawa semak yang harus hilang"
+ "bramble Health to lose": "nyawa semak yang harus hilang",
+ "Story scene": "Adegan cerita",
+ "All lines": "Semua dialog",
+ "First line": "Dialog pertama",
+ "Story scenes: {v}": "Adegan cerita: {v}",
+ "Story scenes": "Adegan cerita",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "Potret besar saat tokoh berbicara. Mati: dialog tetap di pojok."
 }

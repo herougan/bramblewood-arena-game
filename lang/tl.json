@@ -5887,5 +5887,11 @@
  "rounds until day": "mga round bago mag-araw",
  "rounds until night": "mga round bago gabi",
  "your units' deaths": "pagkamatay ng iyong mga yunit",
- "bramble Health to lose": "buhay ng tinikan na mawawala"
+ "bramble Health to lose": "buhay ng tinikan na mawawala",
+ "Story scene": "Eksena ng kuwento",
+ "All lines": "Lahat ng linya",
+ "First line": "Unang linya",
+ "Story scenes: {v}": "Mga eksena ng kuwento: {v}",
+ "Story scenes": "Mga eksena ng kuwento",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "Malalaking larawan kapag nagsasalita ang mga tauhan. Off: nasa sulok ang mga linya."
 }

@@ -5887,5 +5887,11 @@
  "rounds until day": "昼までのラウンド",
  "rounds until night": "夜までのラウンド",
  "your units' deaths": "味方の死",
- "bramble Health to lose": "減らすべきブランブルの体力"
+ "bramble Health to lose": "減らすべきブランブルの体力",
+ "Story scene": "ストーリーシーン",
+ "All lines": "全セリフ",
+ "First line": "最初のセリフ",
+ "Story scenes: {v}": "ストーリーシーン：{v}",
+ "Story scenes": "ストーリーシーン",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "キャラクターが話すとき大きな立ち絵を表示。オフ：セリフは隅に表示。"
 }

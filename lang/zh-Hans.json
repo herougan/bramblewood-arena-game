@@ -5887,5 +5887,11 @@
  "rounds until day": "距离白天的回合数",
  "rounds until night": "距离夜晚的回合数",
  "your units' deaths": "己方单位的死亡",
- "bramble Health to lose": "荆棘要损失的生命"
+ "bramble Health to lose": "荆棘要损失的生命",
+ "Story scene": "剧情场景",
+ "All lines": "全部台词",
+ "First line": "仅第一句",
+ "Story scenes: {v}": "剧情场景：{v}",
+ "Story scenes": "剧情场景",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "角色说话时显示大立绘。关闭：台词留在角落。"
 }

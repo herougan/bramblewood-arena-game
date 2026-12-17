@@ -165,6 +165,56 @@ const CSS = () => `
   .sty-tw i, .sty-em.is-pop, .sty-next, .sty-ff, .sty-spark, .sty-rain i, .sty-k-boss.is-on .sty-vig, .speech-bubble.sty-bub::after{animation:none !important;}
   .sty-scene, .sty-bar, .sty-bar i, .dlg-line.sty-dim, .dlg-line.sty-line .dlg-portrait{transition:none !important;}
 }
+/* STORY1STAGE:BEGIN 2026-12-17 (package STORY1-STAGE): the stage, a big-portrait scene over the live screen (docs/design/bigitems1-2026-12-17.md 1.3).
+   Portraits stand on the box's top edge at a whole-number scale of the 128 px art (--sty-s), the box is 8 px from the sides on a phone and 720 px at most. */
+.sty-stage{position:fixed; inset:0; z-index:1140; cursor:pointer; transition:opacity .22s ease; -webkit-tap-highlight-color:transparent; outline:none;
+  --sty-s:256px; --sty-w:min(calc(100% - 16px), 720px); --sty-c:var(--sty-folk);}
+@media (min-width:900px) and (min-height:800px){ .sty-stage{--sty-s:384px;} }
+@media (max-height:559px){ .sty-stage{--sty-s:128px;} }
+.sty-stage.is-x1{--sty-s:128px;} .sty-stage.is-x2{--sty-s:256px;} .sty-stage.is-x3{--sty-s:384px;}
+.sty-stage.is-hosted{position:absolute; z-index:7; overflow:hidden;}
+.sty-stage.is-leaving{opacity:0;}
+.sty-stage.is-still, .sty-stage.is-still *{transition:none !important; animation:none !important;}
+.sty-staging .dialogue-dock{visibility:hidden;}
+.sty-stg-foot{position:absolute; left:0; right:0; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); z-index:60;}
+.sty-stg-figs{position:relative; height:var(--sty-s); pointer-events:none;}
+/* a figure sits on the box's end (desktop) or a sixth over the screen's edge (phone); --sty-drop: the empty rows under the feet in the 128 px art */
+.sty-stg-fig{position:absolute; bottom:calc(var(--sty-s) / -128 * var(--sty-drop, 0)); width:var(--sty-s); height:var(--sty-s);
+  --sty-edge:max(calc((100% - var(--sty-w)) / 2 - var(--sty-s) / 2), calc(var(--sty-s) / -6));}
+.sty-stg-fig.is-framed{--sty-edge:max(calc((100% - var(--sty-w)) / 2 - var(--sty-s) / 2), calc(8px - var(--sty-s) / 8));} /* a window never runs off the screen */
+.sty-stg-fig.is-l{left:var(--sty-edge);} .sty-stg-fig.is-r{right:var(--sty-edge);}
+.sty-stg-fig.is-lit{z-index:2;} .sty-stg-fig.is-dim{z-index:1;}
+.sty-stg-fig::before{content:''; position:absolute; left:22%; right:22%; height:18px; bottom:calc(var(--sty-s) / 128 * var(--sty-drop, 0) - 9px);
+  border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.45), transparent);}
+.sty-stg-fig img{display:block; image-rendering:pixelated; image-rendering:crisp-edges; -webkit-user-drag:none; user-select:none;}
+.sty-stg-fig.is-cut img{position:absolute; inset:0; width:100%; height:100%;}
+.sty-stg-fig.is-r.is-cut img, .sty-stg-fig.is-r .sty-stg-frame{transform:scaleX(-1);}
+.sty-stg-dim{opacity:0; transition:opacity .25s ease;}
+.sty-stg-fig.is-dim .sty-stg-dim{opacity:1;}
+/* a speaker whose cut failed: its own art, background and all, in an arched window (the art stays at the whole-number scale, the window crops its edges) */
+.sty-stg-frame{position:absolute; left:12.5%; right:12.5%; top:12.5%; bottom:0; overflow:hidden; border-radius:50% 50% 8px 8px / 30% 30% 8px 8px; background:#1d140c;
+  box-shadow:0 0 0 4px #f0d690, 0 0 0 7px #6b4421, 0 12px 24px rgba(0,0,0,.45);}
+.sty-stg-frame img{position:absolute; bottom:0; left:50%; width:var(--sty-s); height:var(--sty-s); margin-left:calc(var(--sty-s) / -2);}
+.sty-stg-frame .sty-stg-dim{position:absolute; inset:0; background:rgba(14,9,4,.5);}
+/* the box hugs its text; the name plate rides its top edge on the speaker's side; Skip sits inside at the top right */
+.sty-stg-box{position:relative; z-index:3; box-sizing:border-box; width:var(--sty-w); min-height:84px; margin:0 auto; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:6px;
+  padding:18px 8px 14px 16px; border-radius:16px; background:#fff8e6; color:#2b2117;
+  box-shadow:0 0 0 2px color-mix(in srgb, var(--sty-c) 55%, transparent), 0 4px 0 rgba(43,33,23,.5), 0 14px 30px rgba(0,0,0,.42);}
+.sty-stg-line{position:relative; min-width:0; padding-right:14px;}
+.sty-stg-name{position:absolute; top:-18px; left:-2px; translate:0 -55%; max-width:100%; box-sizing:border-box; padding:3px 12px 2px; border-radius:9px;
+  background:var(--sty-c); color:var(--sty-plate-ink); font:800 14px/1.3 'Baloo 2',system-ui,sans-serif; letter-spacing:.05em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  box-shadow:0 2px 0 var(--sty-shade);}
+.sty-stg-box.is-r .sty-stg-name{left:auto; right:0;}
+.sty-stg-text{font:600 16px/1.42 Nunito,system-ui,sans-serif; min-height:2.84em;}
+.sty-stg-text.sty-whisper{font-style:italic; color:var(--sty-whisper-ink);}
+.sty-stg-skip{align-self:start; margin:-10px -2px 0 0; min-width:44px; min-height:44px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  border:0; border-radius:12px; background:rgba(43,33,23,.08); color:#5a4630; font:800 13px/1 'Baloo 2',system-ui,sans-serif; letter-spacing:.04em; cursor:pointer;}
+.sty-stg-skip:hover{background:rgba(43,33,23,.15);}
+.sty-stg-skip:focus-visible, .sty-stage:focus-visible .sty-stg-box{outline:3px solid var(--sty-c); outline-offset:2px;}
+.sty-stg-skip svg{width:14px; height:14px; flex:0 0 auto;}
+.sty-stg-next{position:absolute; right:14px; bottom:10px; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid var(--sty-c);}
+@media (min-width:900px){ .sty-stg-text{font-size:18px;} .sty-stg-name{font-size:16px;} }
+/* STORY1STAGE:END */
 `;
 function ensureCss(){
   if(document.getElementById('sty-style')) return;
@@ -419,6 +469,125 @@ S.bubble = function(b, holdS){
     .to(b, {duration:holdS != null ? holdS : 1.4})
     .to(b, {opacity:0, y:-7, scaleX:.9, scaleY:.9, duration:.2, ease:'power1.in'});
   return true;
+};
+
+// ---- the stage (2026-12-17, package STORY1-STAGE): a scene's lines with big portraits over the live screen, one line at a time ----
+//   StoryUI.stage(lines, opts) → Promise<{shown, skipped, refused?}>   lines [{who, name, text, mood?, people?, card?, src?, art?}], src: the speaker's own art (the framed window)
+//     opts {kind:'story'|'boss', mul, readMs(text), label, skipLabel, host (Lab: inside this element), scale 1|2|3}
+//   StoryUI.staging() → true while a stage is up;   StoryUI.prefetch(lines) → decodes the portraits;   StoryUI.portrait(who, src) → {cut, src, dim, drop}
+// A tap completes a typing line, the next tap goes on; Skip or Esc ends it; a line also goes on after its reading time (the clock stops while the tab is hidden).
+// Never in a live fight. Transform and opacity only, nothing loops; Effects None or reduced motion: no movement, each line whole at once.
+// The cut-outs of art/portraits/index.json (STORY1-CUT), each with the empty rows under its feet in the 128 px picture (so the speaker stands on the box);
+// any other speaker shows its own art in an arched window. tests/story1stage-2026-12-17.js keeps this list equal to index.json.
+const CUT = {aurelia:27, beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
+S.portrait = (who, src)=> CUT[who] != null ? {cut:true, src:'art/portraits/' + who + '.png', dim:'art/portraits/' + who + '-dim.png', drop:CUT[who]} : {cut:false, src:src || '', drop:0};
+const decoded = new Map();
+S.prefetch = lines=> Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
+  return [a.src, a.dim].filter(Boolean).map(u=>{ if(!decoded.has(u)){ const im = new Image(); im.src = u; decoded.set(u, (im.decode ? im.decode() : Promise.resolve()).catch(()=>{})); } return decoded.get(u); }); }));
+let stg = null;
+S.staging = ()=> !!stg;
+const SKIP_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3l6 5-6 5zM8 3l6 5-6 5z" fill="currentColor"/></svg>';
+function figHTML(a, side, drop){
+  const img = (u, c)=> `<img class="${c}" src="${esc(u)}" alt="" draggable="false">`;
+  return a.cut ? `<div class="sty-stg-fig is-cut is-${side === 'R' ? 'r' : 'l'}" style="--sty-drop:${drop | 0}">${img(a.src, 'sty-stg-lit')}${a.dim ? img(a.dim, 'sty-stg-dim') : ''}</div>`
+    : `<div class="sty-stg-fig is-framed is-${side === 'R' ? 'r' : 'l'}"><span class="sty-stg-frame">${a.src ? img(a.src, 'sty-stg-lit') : ''}<i class="sty-stg-dim"></i></span></div>`;
+}
+S.stage = function(lines, opts){
+  opts = opts || {}; lines = (lines || []).filter(l=> l && l.text);
+  if(!lines.length) return Promise.resolve({shown:0, refused:'empty'});
+  if(stg) return Promise.resolve({shown:0, refused:'busy'});
+  if(!opts.host && inFight()) return Promise.resolve({shown:0, refused:'fight'});
+  ensureCss(); S.prefetch(lines);
+  const g = G(), anim = !!g && at('low'), host = opts.host || null, kind = opts.kind === 'boss' ? 'boss' : 'story', mul = opts.mul || speedMul();
+  const el = document.createElement('div');
+  el.className = 'sty-stage' + (host ? ' is-hosted' : '') + (anim ? '' : ' is-still') + (opts.scale ? ' is-x' + opts.scale : '');
+  el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', opts.label || 'Story');
+  el.innerHTML = `<div class="sty-scene sty-k-${kind}${host ? ' is-hosted' : ''}" aria-hidden="true"><div class="sty-vig"></div><div class="sty-bar t"><i></i></div><div class="sty-bar b"><i></i></div></div>`
+    + `<div class="sty-stg-foot"><div class="sty-stg-figs" aria-hidden="true"></div><div class="sty-stg-box"><div class="sty-stg-line"><b class="sty-stg-name"></b><div class="sty-stg-text" aria-live="polite"></div></div>`
+    + `<button type="button" class="sty-stg-skip" aria-label="${esc(opts.skipLabel || 'Skip')}">${esc(opts.skipLabel || 'Skip')}${SKIP_SVG}</button><i class="sty-stg-next" aria-hidden="true" hidden></i></div></div>`;
+  const q = s=> el.querySelector(s), scene = q('.sty-scene'), figs = q('.sty-stg-figs'), box = q('.sty-stg-box'), lineEl = q('.sty-stg-line'), nameEl = q('.sty-stg-name'), tEl = q('.sty-stg-text'), nextEl = q('.sty-stg-next');
+  return new Promise(resolve=>{
+    const st = stg = {done:false, timers:[], typing:null, advance:null, onVis:null, sides:{}, figs:{}, lastWho:null, lastSide:null, shown:0, boxH:0, prevFocus:document.activeElement};
+    const later = (fn, ms)=>{ const t = setTimeout(()=>{ const i = st.timers.indexOf(t); if(i >= 0) st.timers.splice(i, 1); if(!st.done) call(fn); }, Math.max(0, ms | 0)); st.timers.push(t); return t; };
+    const finish = ()=>{ const ty = st.typing; if(!ty || ty.done) return; ty.done = true; ty.timers.forEach(clearTimeout); tEl.classList.add('is-done'); nextEl.hidden = false;
+      if(ty.react && !ty.react.fired){ clearTimeout(ty.react.t); ty.react.fired = true; call(ty.react.fn); } };
+    const tap = ()=>{ if(st.done) return; if(st.typing && !st.typing.done){ finish(); return; } if(st.advance) st.advance(); };
+    const onKey = e=>{ if(st.done) return;
+      if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); end(true); }
+      else if((e.key === 'Enter' || e.key === ' ') && !(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))){ e.preventDefault(); e.stopPropagation(); tap(); }
+      else if(e.key === 'Tab'){ e.preventDefault(); const sk = q('.sty-stg-skip'); (document.activeElement === sk ? el : sk).focus({preventScroll:true}); } }; // focus stays on the stage
+    const onVis = ()=>{ if(st.onVis) st.onVis(); };
+    function end(skipped){
+      if(st.done) return; st.done = true; stg = null;
+      st.timers.forEach(clearTimeout); st.timers.length = 0; if(st.typing){ st.typing.done = true; st.typing.timers.forEach(clearTimeout); }
+      document.removeEventListener('keydown', onKey, true); document.removeEventListener('visibilitychange', onVis);
+      if(!host) document.body.classList.remove('sty-staging');
+      if(g) g.killTweensOf(el.querySelectorAll('.sty-stg-fig, .sty-stg-line'));
+      el.classList.add('is-leaving'); el.style.pointerEvents = anim ? '' : 'none'; // the leave (220 ms) still takes stray taps, so none reaches the screen below
+      setTimeout(()=> el.remove(), anim ? 240 : 0);
+      try{ const f = st.prevFocus; if(f && f.isConnected && f.focus) f.focus({preventScroll:true}); }catch(e){}
+      if(st.advance) st.advance();
+      resolve({shown:st.shown, skipped:!!skipped});
+    }
+    // the line's clock: its reading time, paused while the tab is hidden; a tap ends it early
+    const hold = ms=> new Promise(res=>{ let left = ms, t0 = 0, t = 0;
+      const fin = tapped=>{ clearTimeout(t); st.onVis = null; st.advance = null; res(tapped); };
+      const go = ()=>{ t0 = Date.now(); clearTimeout(t); t = setTimeout(()=> fin(false), Math.max(0, left)); };
+      st.onVis = ()=>{ if(document.hidden){ clearTimeout(t); left -= Date.now() - t0; } else go(); };
+      st.advance = ()=> fin(true); if(!document.hidden) go(); });
+    const show = (l, i)=>{
+      const who = String(l.who || ''), people = peopleOf(who, {people:l.people, card:l.card}), a = l.art || S.portrait(who, l.src);
+      let side = st.sides[who]; if(!side){ side = st.lastSide === 'L' ? 'R' : 'L'; st.sides[who] = side; }
+      const changed = st.lastWho !== who; st.lastWho = who; st.lastSide = side;
+      let fig = st.figs[who];
+      if(!fig){
+        Object.keys(st.figs).forEach(k=>{ if(st.sides[k] === side){ st.figs[k].remove(); delete st.figs[k]; } }); // one speaker a side: a third one takes the place
+        figs.insertAdjacentHTML('beforeend', figHTML(a, side, a.drop)); fig = st.figs[who] = figs.lastElementChild;
+        if(anim) g.fromTo(fig, {y:48, opacity:0}, {y:0, opacity:1, duration:.46, ease:'back.out(2.2)', clearProps:'transform,opacity'});
+        sound('storyArrive');
+      } else if(changed && anim) g.fromTo(fig, {y:-4}, {y:0, duration:.3, ease:'bounce.out', clearProps:'transform'});
+      Object.keys(st.figs).forEach(k=>{ st.figs[k].classList.toggle('is-lit', k === who); st.figs[k].classList.toggle('is-dim', k !== who); });
+      box.classList.toggle('is-r', side === 'R'); el.style.setProperty('--sty-c', 'var(--sty-' + people + ')');
+      nameEl.textContent = l.name || who; nextEl.hidden = true;
+      const text = String(l.text), mood = /^(shout|laugh|whisper|ask|sad)$/.test(l.mood || '') ? l.mood : moodOf(text);
+      let shown = text; try{ const tr = root.BramblewoodI18n && root.BramblewoodI18n.translate(text); if(tr) shown = tr; }catch(e){} // translated first, as on the dock
+      const english = shown === text && /^en\b/i.test((document.documentElement && document.documentElement.lang) || 'en');
+      const runs = runsOf(shown, english), tl = timeline(runs, stepFor(mood, mul), CAP_MS * mul), typing = anim;
+      tEl.setAttribute('translate', 'no'); tEl.className = 'sty-stg-text sty-tw' + (typing ? '' : ' is-done') + (mood === 'whisper' ? ' sty-whisper' : '');
+      tEl.innerHTML = render(runs, tl);
+      const h = box.offsetHeight; if(h > st.boxH){ st.boxH = h; box.style.minHeight = h + 'px'; } // the box only grows within a scene, so the speakers never bob down
+      if(anim) g.fromTo(lineEl, {x:side === 'R' ? 30 : -30, opacity:0}, {x:0, opacity:1, duration:.34, ease:'power3.out', clearProps:'transform,opacity'});
+      st.shown = i + 1;
+      const ms = typing ? tl.ms : 0, ty = st.typing = {done:!typing, timers:[], react:null};
+      if(typing){
+        const voice = VOICE_OF[who] || VOICE[people] || 'folk'; let lastT = -1e9;
+        tl.words.forEach((w, k)=>{ if(!w.w || (mood === 'whisper' && k % 2) || w.t - lastT < 75) return; lastT = w.t;
+          ty.timers.push(later(()=>{ if(!document.hidden) sound('babble', voice, w.w.slice(0, 3)); }, w.t)); });
+        ty.timers.push(later(finish, ms));
+      } else nextEl.hidden = false;
+      const fire = g && at('med') && REACT[mood];
+      if(fire){ const when = mood === 'shout' ? (tl.bang != null && typing ? tl.bang + 40 : 90) : mood === 'laugh' ? 160 : ms + 60;
+        const r = ty.react = {fired:false, fn:()=>{ if(fig.isConnected) fire(fig, el, side); }}; r.t = later(()=>{ if(!r.fired){ r.fired = true; r.fn(); } }, when); }
+      return ms;
+    };
+    (host || document.body).appendChild(el);
+    if(!host) document.body.classList.add('sty-staging');
+    el.addEventListener('click', e=>{ if(!(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))) tap(); });
+    q('.sty-stg-skip').addEventListener('click', e=>{ e.stopPropagation(); end(true); });
+    document.addEventListener('keydown', onKey, true); document.addEventListener('visibilitychange', onVis);
+    void el.offsetWidth; scene.classList.add('is-on', 'is-bars'); // one style flush, then the bars run on CSS
+    sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble');
+    try{ el.focus({preventScroll:true}); }catch(e){}
+    later(()=> end(false), 120000); // belt and braces: a stage never outlives two minutes
+    (async ()=>{
+      for(let i = 0; i < lines.length && !st.done; i++){
+        const ms = show(lines[i], i), text = String(lines[i].text);
+        const read = opts.readMs ? opts.readMs(text) : Math.round(Math.min(8000, Math.max(1800, 1000 + text.length * 55)) * mul);
+        await hold(Math.max(read, ms + 1200 * mul));
+      }
+      end(false);
+    })();
+  });
 };
 
 // ---- the Effects Lab and the tests: a script in a stand-in dock inside `host` ----

@@ -5889,5 +5889,11 @@
  "rounds until day": "பகல் வரை சுற்றுகள்",
  "rounds until night": "இரவு வரை சுற்றுகள்",
  "your units' deaths": "உங்கள் படைகளின் மரணங்கள்",
- "bramble Health to lose": "இழக்க வேண்டிய முள்புதர் உயிர்"
+ "bramble Health to lose": "இழக்க வேண்டிய முள்புதர் உயிர்",
+ "Story scene": "கதைக் காட்சி",
+ "All lines": "எல்லா வரிகளும்",
+ "First line": "முதல் வரி",
+ "Story scenes: {v}": "கதைக் காட்சிகள்: {v}",
+ "Story scenes": "கதைக் காட்சிகள்",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "கதாபாத்திரங்கள் பேசும்போது பெரிய உருவப்படங்கள். அணை: வரிகள் மூலையில் இருக்கும்."
 }

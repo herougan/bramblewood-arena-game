@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'c8f77bb1686e', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
+const BUILD_ID = 'eb92dd41e1ba', BUILD_CARD_HASH = '319127f967e04a00834e10d68c6f9965815b34ffee4cee80e850b78c460c4f95';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14324,13 +14324,17 @@ function playDialogue(id, opts){
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
     if(opts.once) setDialogueFlag('seen:'+id, true);
+    const staged = opts.stage ? await storyStagePlay(script, id) : 0;
+    if(staged && staged >= script.lines.length){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
     const replies = [];
     const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
-    let i = 0, guard = 0;
+    let i = staged, guard = 0;
     while(i < script.lines.length && guard++ < 50 && epoch0 === dialogueEpoch){
+      while(window.StoryUI && StoryUI.staging && StoryUI.staging()) await sleep(250);
+      if(epoch0 !== dialogueEpoch) break;
       const line = script.lines[i];
       const sp = speakerFor(line.who);
       const b = document.createElement('div');
@@ -14400,6 +14404,33 @@ function playDialogue(id, opts){
   dialogueQueue = p.catch(()=>{});
   return p;
 }
+const STORY_SCENES_KEY = 'bramblewood_story_scenes_v1', STORY_SCENES_MODES = ['full', 'short', 'off'];
+function storyScenesMode(){ try{ const v = localStorage.getItem(STORY_SCENES_KEY); return STORY_SCENES_MODES.includes(v) ? v : 'full'; }catch(e){ return 'full'; } }
+function setStoryScenesMode(v){ try{ localStorage.setItem(STORY_SCENES_KEY, STORY_SCENES_MODES.includes(v) ? v : 'full'); }catch(e){} }
+function storyStageRun(script){ const out = []; for(const l of (script && script.lines) || []){ if(l.options || l.act || l.goto || l.label) break; out.push(l); } return out; }
+function storyStageLines(lines){ const defs = getCardDefs(); return lines.map(l=>{ const sp = speakerFor(l.who), d = sp.card && defs[sp.card];
+  return {who: DIALOGUE_SPEAKERS[l.who] ? l.who : (sp.card || String(l.who || '')), card: sp.card, name: sp.name, text: l.text, mood: l.mood, src: sp.art || (d && d.art) || ''}; }); }
+async function storyStagePlay(script, id){
+  const mode = storyScenesMode(), run = storyStageRun(script);
+  if(mode === 'off' || !run.length || !window.StoryUI || !StoryUI.stage || (matchState && !matchState.over)) return 0;
+  const sc = (StoryUI.scenes || {})[String(id).split('@')[0]] || {};
+  const r = await StoryUI.stage(storyStageLines(mode === 'short' ? run.slice(0, 1) : run), {kind: (script.scene || sc.scene) === 'boss' ? 'boss' : 'story', mul: dialogueSpeedMul(), readMs: dialogueReadMs,
+    label: TX('ui.story1stage-label'), skipLabel: TX('ui.story1stage-skip')});
+  return r && r.shown ? run.length : 0;
+}
+function bossBanterId(){ const base = dialogueScript('boss_banter'); if(!base) return null; if(factionVoice() !== 'aurelia') return 'boss_banter';
+  const swap = {shieldback:'aurelia', swiftpaw:'vesper'}; DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))}); return 'boss_banter@birds'; }
+function storyBossPending(mapId, node){ return !!node && /boss/.test(node.kind || '') && loadTutorialDone() && !loadDialogueFlags()['boss:' + mapId + ':' + node.key] && storyScenesMode() !== 'off'; }
+function storyBossStage(mapId, nodeKey, node, opts){
+  if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
+  if(StoryUI.staging()) return true;
+  if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
+  const id = bossBanterId(), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
+  setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
+  storyStagePlay(script, id).then(()=> startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false})));
+  return true;
+}
+function storyBossPrefetch(mapId, node){ try{ if(storyBossPending(mapId, node) && window.StoryUI && StoryUI.prefetch){ const id = bossBanterId(), s = id && dialogueScript(id); if(s) StoryUI.prefetch(storyStageLines(storyStageRun(s))); } }catch(e){} }
 const UNLOCKS_KEY = 'bramblewood_unlocks_v1';
 function mapIdAt(n){ const m = mainConquestMaps()[n]; return m ? m.id : '~map' + n; }
 function nthFightKey(mapId, k){ const m = CONQUEST_MAPS.find(x=> x.id===mapId); const f = m ? m.nodes.filter(x=> x.kind!=='tutorial' && x.kind!=='raidboss') : []; return f[k-1] ? f[k-1].key : null; }
@@ -19288,7 +19319,7 @@ const XREF_KEY_RE = /^\d+(?:-[A-Z])?-REF$/;
 const SKIRM_SPECIAL_ODDS = 0.25;
 function skirmDecksOf(ent){ const b = (ent && ent.bpro) || []; return b.length ? b : ((ent && ent.pro) || []); }
 function skirmWeakDecksOf(ent){ return (ent && ent.wpro) || []; }
-const BAL24_PRO_MARKS = {"rule": {"band": [0.15, 0.3], "skEasy": 0.85, "wkStrong": 0.5}, "file": "docs/balance/pro-ease-skwk4-after.json", "marks": {"0-SK": {"win": 0.077, "n": 400, "mapRef": 0.45, "flag": null, "flagDecks": [], "flagRef": null}, "0-WK": {"win": 0.005, "n": 800, "mapRef": 0.963, "flag": null, "flagDecks": [], "flagRef": null}, "1-SK": {"win": 0.256, "n": 1200, "mapRef": 0.692, "flag": null, "flagDecks": [], "flagRef": null}, "1-WK": {"win": 0.155, "n": 800, "mapRef": 0.6, "flag": null, "flagDecks": [], "flagRef": null}, "2-B-SK": {"win": 0.273, "n": 400, "mapRef": 0.6, "flag": null, "flagDecks": [], "flagRef": null}, "2-B-WK": {"win": 0.255, "n": 400, "mapRef": 0.75, "flag": null, "flagDecks": [], "flagRef": null}, "5-A-SK": {"win": 0.161, "n": 1200, "mapRef": 0.817, "flag": null, "flagDecks": [], "flagRef": null}, "5-A-WK": {"win": 0.0, "n": 400, "mapRef": 1.0, "flag": null, "flagDecks": [], "flagRef": null}, "7-A-SK": {"win": 0.164, "n": 800, "mapRef": 0.275, "flag": null, "flagDecks": [], "flagRef": null}, "7-A-WK": {"win": 0.001, "n": 800, "mapRef": 0.963, "flag": null, "flagDecks": [], "flagRef": null}, "8-A-SK": {"win": 0.221, "n": 1600, "mapRef": 0.7, "flag": null, "flagDecks": [], "flagRef": null}, "8-A-WK": {"win": 0.191, "n": 800, "mapRef": 0.787, "flag": null, "flagDecks": [], "flagRef": null}, "20-SK": {"win": 0.036, "n": 1200, "mapRef": 0.908, "flag": "weak", "flagDecks": ["20-BPRO-1", "20-BPRO-2", "20-BPRO-3"], "flagRef": 0.95}, "20-WK": {"win": 0.026, "n": 800, "mapRef": 0.912, "flag": null, "flagDecks": [], "flagRef": null}, "21-SK": {"win": 0.292, "n": 1200, "mapRef": 0.733, "flag": null, "flagDecks": [], "flagRef": null}, "21-WK": {"win": 0.02, "n": 800, "mapRef": 0.988, "flag": null, "flagDecks": [], "flagRef": null}, "24-SK": {"win": 0.207, "n": 800, "mapRef": 0.863, "flag": "weak", "flagDecks": ["24-BPRO-1"], "flagRef": 0.875}, "24-WK": {"win": 0.087, "n": 400, "mapRef": 0.975, "flag": null, "flagDecks": [], "flagRef": null}, "38-SK": {"win": null, "n": 0, "mapRef": 0.881, "flag": "weak", "flagDecks": ["38-PRO-4", "38-BPRO-1", "38-BPRO-2", "38-BPRO-3"], "flagRef": 0.975}, "39-SK": {"win": 0.453, "n": 1200, "mapRef": 0.808, "flag": "weak", "flagDecks": ["39-BPRO-3"], "flagRef": 0.875}, "39-WK": {"win": 0.052, "n": 800, "mapRef": 0.963, "flag": null, "flagDecks": [], "flagRef": null}, "40-SK": {"win": 0.083, "n": 800, "mapRef": 0.975, "flag": "weak", "flagDecks": ["40-BPRO-1", "40-BPRO-2"], "flagRef": 0.975}, "40-WK": {"win": 0.004, "n": 800, "mapRef": 1.0, "flag": null, "flagDecks": [], "flagRef": null}, "20-B-SK": {"win": 0.348, "n": 1200, "mapRef": 0.758, "flag": null, "flagDecks": [], "flagRef": null}, "20-B-WK": {"win": 0.001, "n": 800, "mapRef": 1.0, "flag": null, "flagDecks": [], "flagRef": null}, "41-SK": {"win": null, "n": 0, "mapRef": 0.517, "flag": null, "flagDecks": [], "flagRef": null}, "42-SK": {"win": null, "n": 0, "mapRef": 0.35, "flag": null, "flagDecks": [], "flagRef": null}, "43-SK": {"win": 0.261, "n": 1200, "mapRef": 0.742, "flag": null, "flagDecks": [], "flagRef": null}, "43-WK": {"win": 0.066, "n": 800, "mapRef": 0.912, "flag": null, "flagDecks": [], "flagRef": null}, "44-SK": {"win": 0.299, "n": 1600, "mapRef": 0.662, "flag": null, "flagDecks": [], "flagRef": null}, "44-WK": {"win": 0.035, "n": 800, "mapRef": 0.925, "flag": null, "flagDecks": [], "flagRef": null}, "45-SK": {"win": null, "n": 0, "mapRef": 0.338, "flag": null, "flagDecks": [], "flagRef": null}, "46-SK": {"win": 0.299, "n": 1600, "mapRef": 0.731, "flag": null, "flagDecks": [], "flagRef": null}, "46-WK": {"win": 0.068, "n": 800, "mapRef": 0.963, "flag": null, "flagDecks": [], "flagRef": null}, "49-SK": {"win": 0.237, "n": 1200, "mapRef": 0.633, "flag": null, "flagDecks": [], "flagRef": null}, "49-WK": {"win": 0.189, "n": 800, "mapRef": 0.725, "flag": null, "flagDecks": [], "flagRef": null}, "54-SK": {"win": 0.204, "n": 800, "mapRef": 0.762, "flag": null, "flagDecks": [], "flagRef": null}, "54-WK": {"win": 0.025, "n": 800, "mapRef": 0.863, "flag": null, "flagDecks": [], "flagRef": null}, "55-SK": {"win": 0.025, "n": 400, "mapRef": 1.0, "flag": "weak", "flagDecks": ["55-BPRO-1"], "flagRef": 1.0}, "55-WK": {"win": 0.005, "n": 400, "mapRef": 1.0, "flag": null, "flagDecks": [], "flagRef": null}, "56-SK": {"win": 0.155, "n": 1200, "mapRef": 0.758, "flag": null, "flagDecks": [], "flagRef": null}, "56-WK": {"win": 0.083, "n": 800, "mapRef": 0.762, "flag": null, "flagDecks": [], "flagRef": null}}, "generated": "2026-11-19T15:17:44.150Z"};
+const BAL24_PRO_MARKS = {"rule": {"band": [0.15, 0.3], "skEasy": 0.85, "wkStrong": 0.5}, "file": "docs/balance/pro-ease-skwk2-2-after-e1.json", "marks": {"1-SK": {"win": 0.288, "n": 1200, "mapRef": 0.742, "flag": null, "flagDecks": [], "flagRef": null}, "1-WK": {"win": 0.409, "n": 800, "mapRef": 0.65, "flag": null, "flagDecks": [], "flagRef": null}, "7-A-SK": {"win": 0.034, "n": 800, "mapRef": 0.863, "flag": "weak", "flagDecks": ["7-A-BPRO-1"], "flagRef": 0.9}, "7-A-WK": {"win": 0.0, "n": 800, "mapRef": 1.0, "flag": null, "flagDecks": [], "flagRef": null}}, "generated": "2026-11-18T19:42:28.558Z"};
 function bal24Mark(key){ return ((BAL24_PRO_MARKS && BAL24_PRO_MARKS.marks) || {})[key] || null; }
 function bal24PillHTML(key){ const m = adminModeEnabled ? bal24Mark(key) : null; if(!m || !m.flag) return '';
   const r = BAL24_PRO_MARKS.rule || {}, tip = TX(m.flag === 'weak' ? 'ui.bal24-sk-tip' : 'ui.bal24-wk-tip', {key, decks: (m.flagDecks || []).join(', '), pct: Math.round((m.flagRef != null ? m.flagRef : m.mapRef) * 100), cut: Math.round((m.flag === 'weak' ? r.skEasy : r.wkStrong) * 100)});
@@ -21652,7 +21683,7 @@ function renderConquestSubTab(body){
     el.addEventListener('mouseleave', ()=>{ tooltipEl.hidden = true; });
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return;
-      if(conquestSelectedNodeKey === node.key){ startConquestMatch(map.id, node.key); return; }
+      if(conquestSelectedNodeKey === node.key){ startConquestMatch(map.id, node.key, {stage:true}); return; }
       conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true);   prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       if(innerWidth <= 820 || (map.endless && map.axis !== 'x')) setTimeout(()=> requestAnimationFrame(()=>{ const main = document.querySelector('.conquest-main'), sel = document.querySelector('.map-node.selected'), panel = document.querySelector('.conquest-main > .conquest-node-panel');
         if(!main || !sel || !panel) return; const nr = sel.getBoundingClientRect(), pr = panel.getBoundingClientRect();
@@ -21711,7 +21742,8 @@ function renderConquestSubTab(body){
     panelEl.querySelectorAll('[data-sqdef]').forEach(b=> b.addEventListener('click', ()=> openCardDetail(b.dataset.sqdef, {shownLevel: +b.dataset.shownLevel})));
     panelEl.querySelectorAll('[data-ed-edit]').forEach(b=> b.addEventListener('click', e=>{ e.stopPropagation(); edOpenCardEditor(b.dataset.edEdit, null, ()=>{ if(currentTab === 'play' && !matchState) renderPlay(); }); }));
     const fb = document.getElementById('cnpFightBtn');
-    if(fb) fb.addEventListener('click', ()=> selectedNode.pro ? startProFight(selectedNode.key) : startConquestMatch(map.id, selectedNode.key));
+    if(fb) fb.addEventListener('click', ()=> selectedNode.pro ? startProFight(selectedNode.key) : startConquestMatch(map.id, selectedNode.key, {stage:true}));
+    if(fb && !selectedNode.pro) storyBossPrefetch(map.id, selectedNode);
     { const so = document.getElementById('cnpSweepOpen'); if(so) so.addEventListener('click', e=>{ e.stopPropagation(); if(so.dataset.locked) return dungeonSweepLocked(so); openSweepMenu(so, map, selectedNode, energyCost, body, isDailyDungeonMap(map) ? {noIdle:true} : undefined); }); }
     const seBtn = document.getElementById('cnpEditSkirmish');
     if(seBtn) seBtn.addEventListener('click', ()=> openSkirmishEditor(map.id, selectedNode.key));
@@ -24262,6 +24294,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   if(node.dialogue && DIALOGUES[node.dialogue]) setTimeout(()=> playDialogue(node.dialogue), 3200);
   const dungeonEntry = !(opts && opts.skipEnergyCost) && isDailyDungeonMap(CONQUEST_MAPS.find(m=> m.id === mapId));
   if(dungeonEntry && !dungeonGateOk(mapId)){ try{ SoundKit.deny && SoundKit.deny(); }catch(e){} showToast('🗝️ ' + dungeonNoKeysText(), 'warn'); return false; }
+  if(storyBossStage(mapId, nodeKey, node, opts)) return true;
   const towerReplay = !!node.tower && towerFloorCleared(node); let towerEnergyPaid = 0, energyPaid = 0;
   if(!(opts && opts.skipEnergyCost) && !towerReplay){
     const cost = nodeEnergyCost(mapId, node) || 1;
@@ -24274,13 +24307,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   }
   if(/boss/.test(node.kind||'') && loadTutorialDone() && !loadDialogueFlags()['boss:'+mapId+':'+nodeKey]){
     setDialogueFlag('boss:'+mapId+':'+nodeKey, true);
-    setTimeout(()=>{ try{
-      const base = dialogueScript('boss_banter'); if(!base) return;
-      if(factionVoice() !== 'aurelia') return playDialogue('boss_banter');
-      const swap = {shieldback:'aurelia', swiftpaw:'vesper'};
-      DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))});
-      playDialogue('boss_banter@birds');
-    }catch(e){} }, 3200);
+    setTimeout(()=>{ try{ const id = bossBanterId(); if(id) playDialogue(id); }catch(e){} }, 3200);
   }
   const dungeonKeyStaked = dungeonEntry && dungeonStakeKey(mapId);
   if(dungeonKeyStaked){ showToast(TX('toast.dungeon-key-used', {n: dungeonTicketsLeft()}), 'ok'); try{ refreshTopbarDungeonKey(currentTab); }catch(e){} }
@@ -29721,7 +29748,7 @@ function renderMatchUI(){
           if(first && pick === 'both'){ try{ const bonus = (tutorialCfg && tutorialCfg.bothBonus) || STARTER_CFG_DEFAULT.bothBonus, b = getCardDefs()[bonus];
             if(b){ unlockCardForPlayer(b.id, 'tutorialBonus'); setTimeout(()=> showToast(TX('toast.for-choosing-both-joins-your-collection', {name: b.name}), 'ok'), 2600); }
             setTimeout(()=>{ try{ playDialogue('both_peace'); }catch(e){} }, 4200); }catch(e){} }
-          if(first) setTimeout(()=>{ try{ playDialogue('training_wheels_off'); }catch(e){} }, 900);
+          if(first) setTimeout(()=>{ try{ playDialogue('training_wheels_off', {stage:true}); }catch(e){} }, 900);
         };
         const onToMap = ()=>{ toMap(null); after(); };
         if(first) popTutorialRewardStep(()=> openDeckTopUpStep(tutorialRewards2(pick, true  ), onToMap), onToMap); else onToMap();
@@ -29749,7 +29776,7 @@ function renderMatchUI(){
       }
       endMatch(); holdPacksForReplay();
       conquestSelectedMap = nb.mapId; playSubTab = 'conquest';
-      if(!startConquestMatch(nb.mapId, nb.key)){ packHoldForReplay = 0; conquestSelectedNodeKey = nb.key; switchTab('play'); }
+      if(!startConquestMatch(nb.mapId, nb.key, {stage:true})){ packHoldForReplay = 0; conquestSelectedNodeKey = nb.key; switchTab('play'); }
     });
     { const mb = document.getElementById('uxgMapBtn'); if(mb) mb.addEventListener('click', ()=>{ const q = document.getElementById('wlQuitBtn'); if(q) q.click(); }); }
     const wlQuitBtn = document.getElementById('wlQuitBtn'); if(wlQuitBtn) wlQuitBtn.addEventListener('click', ()=>{
@@ -50281,6 +50308,13 @@ function wireSettingsButton(idSuffix){
     dsSel.innerHTML = [['slow','Slow'],['medium','Medium'],['fast','Fast']].map(([v, l])=> `<option value="${v}">${l}</option>`).join('');
     dsSel.value = dialogueSpeed();
     dsSel.addEventListener('change', ()=>{ setDialogueSpeed(dsSel.value); document.querySelectorAll('select[id^="dialogueSpeedSelect"]').forEach(x=>{ x.value = dialogueSpeed(); }); showToast((TX('toast.npc-dialogue') + ' ') + dsSel.options[dsSel.selectedIndex].text); });
+  }
+  const ssSel = document.getElementById('storyScenesSelect'+idSuffix);
+  if(ssSel){
+    const ssName = {full: TX('ui.story1stage-full'), short: TX('ui.story1stage-short'), off: TX('ui.story1stage-off')};
+    ssSel.innerHTML = STORY_SCENES_MODES.map(v=> `<option value="${v}">${escapeHtml(ssName[v])}</option>`).join('');
+    ssSel.value = storyScenesMode();
+    ssSel.addEventListener('change', ()=>{ setStoryScenesMode(ssSel.value); document.querySelectorAll('select[id^="storyScenesSelect"]').forEach(x=>{ x.value = storyScenesMode(); }); showToast(TX('toast.story1stage-set', {v: ssSel.options[ssSel.selectedIndex].text})); });
   }
   const emSel = document.getElementById('emojiStyleSelect'+idSuffix);
   if(emSel){

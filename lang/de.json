@@ -5886,5 +5886,11 @@
  "rounds until day": "Runden bis zum Tag",
  "rounds until night": "Runden bis zur Nacht",
  "your units' deaths": "der Tod deiner Einheiten",
- "bramble Health to lose": "Dornbusch-Leben zu verlieren"
+ "bramble Health to lose": "Dornbusch-Leben zu verlieren",
+ "Story scene": "Erzählszene",
+ "All lines": "Alle Sätze",
+ "First line": "Erster Satz",
+ "Story scenes: {v}": "Erzählszenen: {v}",
+ "Story scenes": "Erzählszenen",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "Große Porträts, wenn Figuren sprechen. Aus: Die Sätze bleiben in der Ecke."
 }

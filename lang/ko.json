@@ -5889,5 +5889,11 @@
  "rounds until day": "낮까지 남은 라운드",
  "rounds until night": "밤까지 남은 라운드",
  "your units' deaths": "아군의 죽음",
- "bramble Health to lose": "잃어야 할 가시덤불 체력"
+ "bramble Health to lose": "잃어야 할 가시덤불 체력",
+ "Story scene": "스토리 장면",
+ "All lines": "모든 대사",
+ "First line": "첫 대사만",
+ "Story scenes: {v}": "스토리 장면: {v}",
+ "Story scenes": "스토리 장면",
+ "Big portraits when characters speak. Off: lines stay in the corner.": "캐릭터가 말할 때 큰 초상화를 보여 줍니다. 끄기: 대사는 구석에 표시됩니다."
 }

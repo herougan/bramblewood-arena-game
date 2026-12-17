@@ -4633,7 +4633,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.countpip1-w-rage": "Health to lose",
   "ui.countpip1-w-desperado": "Health to lose",
   "ui.countpip1-w-diurnal": "rounds until day",
-  "ui.countpip1-w-nocturnal": "rounds until night"
+  "ui.countpip1-w-nocturnal": "rounds until night",
+  "ui.story1stage-label": "Story scene",
+  "ui.story1stage-skip": "Skip",
+  "ui.story1stage-full": "All lines",
+  "ui.story1stage-short": "First line",
+  "ui.story1stage-off": "Off",
+  "toast.story1stage-set": "🎭 Story scenes: {v}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
