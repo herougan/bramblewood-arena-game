@@ -1302,6 +1302,34 @@
    "updated": "2026-12-18T06:00:19",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "TUT2-SLOTH",
+   "kind": "package",
+   "branch": "tut2sloth",
+   "worktree": "/home/claude/wt-tut2sloth",
+   "agent": "",
+   "brief": "/home/claude/briefs/tut2sloth.md",
+   "log": "/home/claude/wt-tut2sloth/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T07:00:56",
+   "updated": "2026-12-18T07:00:56",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "SHRINK4-PLAN",
+   "kind": "package",
+   "branch": "shrink4plan",
+   "worktree": "/home/claude/wt-shrink4",
+   "agent": "",
+   "brief": "/home/claude/briefs/shrink4plan.md",
+   "log": "/home/claude/wt-shrink4/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T07:00:56",
+   "updated": "2026-12-18T07:10:03",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
