@@ -1,3 +1,7 @@
+## 2026-12-17 Package STORY1-GUIDES - the Wandering Traveller and Wandering Mage script (docs only)
+- **Players:** none yet. 99 guide lines are written for the talking screen: the Traveller on Maps 0-20, a hand-off scene at Map 20 to 21, the Mage on Maps 21-40, five side maps and the far roads (43-56). Each arrival teaches a real skill or field by its game name.
+- **Docs:** `docs/design/story1-guides-2026-12-17.md` (tables per band with the player-text key each line was read against). No code, texts or language packs touched; STORY1-LINES wires them in. BIGITEMS1-8 d: bosses stay generic.
+
 ## 2026-12-17 Package BRUNLOCK1 - map brambles open when their map's last fight is beaten
 - **Players:** 18 of the 20 brambles that a map unlocks never opened for anyone. The game looked for a fight marked "boss", but those maps end in an elite, a mini-boss or a world boss (only Maps 10 and 15 end in a "boss"). Now each map bramble opens when its map's ender is beaten, the same fight that already gave a spare copy at rank S. Players who have already beaten those enders find the brambles open on their next visit.
 - **Code:** `castleUnlocked` reads the map's `ender` node first, then the old boss rule (arena_app.js). Found by LEAD1.
