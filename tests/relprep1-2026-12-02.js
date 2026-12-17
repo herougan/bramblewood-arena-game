@@ -82,7 +82,7 @@ async function browser(){
     const r = await pg.evaluate(`(async()=>{ const m = matchState, e = m.engine; if(!m) return {err:'no match'}; m.resolving = true;
       [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; });
       const put = (pid, id, slot, extra)=>{ const c = e.makeBoardCard(id); c.wait = 0; c.slot = slot; Object.assign(c, extra || {}); const pl = m.players[pid]; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); return c; };
-      const mine = put(1, 'wandering-traveller', 0, {isLeader:true}), loyal = put(1, 'sworn-shieldbearer', 1, {_ctxOn:'loyal'}), foe = put(2, 'honey-bee', 0, {isLeader:true}), nat = put(2, 'old-shell', 1, {isLeader:true}), plain = put(2, 'bee-forager', -1, {});
+      const mine = put(1, 'wandering-traveller', 0, {isLeader:true}), loyal = put(1, 'sworn-shieldbearer', 1, {_ctxOn:'loyal'}), foe = put(2, 'honey-bee', 0, {isLeader:true}), nat = put(2, 'yeti-chieftain', 1, {isLeader:true}) /* 2026-12-17 (LEAD1-1): a natural leader that kept the passive (Old Shell lost it) */, plain = put(2, 'bee-forager', -1, {});
       m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 700));
       const el = u=> boardCardEl(u), has = (u, s)=> !!(el(u) && el(u).querySelector(s));
       const pipLit = ()=>{ const p = el(loyal.uid) && el(loyal.uid).querySelector('[data-sk="loyal"]'); return p ? p.classList.contains('zeit-live') : null; };

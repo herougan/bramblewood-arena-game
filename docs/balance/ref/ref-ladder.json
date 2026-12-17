@@ -2646,7 +2646,7 @@
     "1-A-4",
     "1-A-5"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -2775,7 +2775,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 231 cards)",
      "player": 1,
      "selectWin": 70,
@@ -2865,7 +2865,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 232 cards)",
      "player": 6,
      "selectWin": 72.5,
@@ -2991,7 +2991,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 230 cards)",
      "player": 4,
      "selectWin": 75,
@@ -3105,7 +3105,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 232 cards)",
      "player": 10,
      "selectWin": 75,
@@ -3189,7 +3189,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 232 cards)",
      "player": 7,
      "selectWin": 77.5,
@@ -3267,7 +3267,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 231 cards)",
      "player": 9,
      "selectWin": 82.5,
@@ -3369,7 +3369,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 231 cards)",
      "player": 5,
      "selectWin": 85,
@@ -3465,7 +3465,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 230 cards)",
      "player": 8,
      "selectWin": 85,
@@ -3549,7 +3549,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 230 cards)",
      "player": 3,
      "selectWin": 85,
@@ -3657,7 +3657,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 232 cards)",
      "player": 2,
      "selectWin": 85,
@@ -4483,7 +4483,7 @@
     "2-B-3",
     "2-B-4"
    ],
-   "leader": "drowned-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -4612,7 +4612,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 152 cards)",
      "player": 10,
      "selectWin": 59.4,
@@ -4707,7 +4707,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 151 cards)",
      "player": 7,
      "selectWin": 62.5,
@@ -4844,7 +4844,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 150 cards)",
      "player": 8,
      "selectWin": 65.6,
@@ -4927,7 +4927,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 150 cards)",
      "player": 4,
      "selectWin": 68.8,
@@ -5064,7 +5064,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 150 cards)",
      "player": 2,
      "selectWin": 71.9,
@@ -5153,7 +5153,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 148 cards)",
      "player": 6,
      "selectWin": 71.9,
@@ -5212,7 +5212,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 154 cards)",
      "player": 9,
      "selectWin": 71.9,
@@ -5295,7 +5295,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 152 cards)",
      "player": 5,
      "selectWin": 75,
@@ -5354,7 +5354,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 150 cards)",
      "player": 1,
      "selectWin": 78.1,
@@ -5419,7 +5419,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 150 cards)",
      "player": 3,
      "selectWin": 81.3,
@@ -5448,7 +5448,7 @@
     "2-A-6",
     "2-A-7"
    ],
-   "leader": "drowned-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -5523,7 +5523,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 139 cards)",
      "player": 5,
      "selectWin": 83.9,
@@ -5609,7 +5609,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 137 cards)",
      "player": 6,
      "selectWin": 89.3,
@@ -5731,7 +5731,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 140 cards)",
      "player": 3,
      "selectWin": 94.6,
@@ -5877,7 +5877,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 139 cards)",
      "player": 7,
      "selectWin": 96.4,
@@ -5957,7 +5957,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 138 cards)",
      "player": 4,
      "selectWin": 98.2,
@@ -6103,7 +6103,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 139 cards)",
      "player": 1,
      "selectWin": 98.2,
@@ -6243,7 +6243,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 142 cards)",
      "player": 9,
      "selectWin": 98.2,
@@ -6383,7 +6383,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 138 cards)",
      "player": 8,
      "selectWin": 98.2,
@@ -6517,7 +6517,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 137 cards)",
      "player": 2,
      "selectWin": 98.2,
@@ -6663,7 +6663,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 140 cards)",
      "player": 10,
      "selectWin": 100,
@@ -6695,7 +6695,7 @@
     "3-6",
     "3-7"
    ],
-   "leader": "old-shell",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -6800,7 +6800,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 78 cards)",
      "player": 7,
      "selectWin": 64.3,
@@ -6916,7 +6916,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 79 cards)",
      "player": 1,
      "selectWin": 69.6,
@@ -7032,7 +7032,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 79 cards)",
      "player": 4,
      "selectWin": 71.4,
@@ -7172,7 +7172,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 80 cards)",
      "player": 2,
      "selectWin": 71.4,
@@ -7318,7 +7318,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 80 cards)",
      "player": 9,
      "selectWin": 73.2,
@@ -7398,7 +7398,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 80 cards)",
      "player": 6,
      "selectWin": 75,
@@ -7484,7 +7484,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 80 cards)",
      "player": 10,
      "selectWin": 76.8,
@@ -7594,7 +7594,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 79 cards)",
      "player": 8,
      "selectWin": 76.8,
@@ -7734,7 +7734,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 81 cards)",
      "player": 3,
      "selectWin": 78.6,
@@ -7850,7 +7850,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 81 cards)",
      "player": 5,
      "selectWin": 83.9,
@@ -7880,7 +7880,7 @@
     "4-4",
     "4-5"
    ],
-   "leader": "old-shell",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -8003,7 +8003,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 103 cards)",
      "player": 9,
      "selectWin": 85,
@@ -8105,7 +8105,7 @@
        0
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 103 cards)",
      "player": 5,
      "selectWin": 90,
@@ -8225,7 +8225,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 97 cards)",
      "player": 4,
      "selectWin": 90,
@@ -8363,7 +8363,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 96 cards)",
      "player": 1,
      "selectWin": 92.5,
@@ -8465,7 +8465,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 97 cards)",
      "player": 2,
      "selectWin": 95,
@@ -8573,7 +8573,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 97 cards)",
      "player": 8,
      "selectWin": 95,
@@ -8705,7 +8705,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 104 cards)",
      "player": 3,
      "selectWin": 95,
@@ -8831,7 +8831,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 101 cards)",
      "player": 7,
      "selectWin": 95,
@@ -8921,7 +8921,7 @@
        0
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 98 cards)",
      "player": 6,
      "selectWin": 97.5,
@@ -9029,7 +9029,7 @@
        1
       ]
      ],
-     "leader": "old-shell",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 103 cards)",
      "player": 10,
      "selectWin": 97.5,
@@ -9059,7 +9059,7 @@
     "5-6",
     "5-7"
    ],
-   "leader": "drowned-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -9158,7 +9158,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 129 cards)",
      "player": 2,
      "selectWin": 73.2,
@@ -9268,7 +9268,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 133 cards)",
      "player": 10,
      "selectWin": 80.4,
@@ -9372,7 +9372,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 128 cards)",
      "player": 6,
      "selectWin": 82.1,
@@ -9512,7 +9512,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 131 cards)",
      "player": 8,
      "selectWin": 82.1,
@@ -9658,7 +9658,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 131 cards)",
      "player": 7,
      "selectWin": 82.1,
@@ -9804,7 +9804,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 129 cards)",
      "player": 4,
      "selectWin": 82.1,
@@ -9920,7 +9920,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 128 cards)",
      "player": 1,
      "selectWin": 87.5,
@@ -10030,7 +10030,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 134 cards)",
      "player": 5,
      "selectWin": 91.1,
@@ -10176,7 +10176,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 132 cards)",
      "player": 3,
      "selectWin": 91.1,
@@ -10316,7 +10316,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 132 cards)",
      "player": 9,
      "selectWin": 91.1,
@@ -10345,7 +10345,7 @@
     "5-A-3",
     "5-A-4"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -10480,7 +10480,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 245 cards)",
      "player": 5,
      "selectWin": 56.3,
@@ -10575,7 +10575,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 245 cards)",
      "player": 10,
      "selectWin": 59.4,
@@ -10688,7 +10688,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 246 cards)",
      "player": 6,
      "selectWin": 65.6,
@@ -10801,7 +10801,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 244 cards)",
      "player": 3,
      "selectWin": 68.8,
@@ -10908,7 +10908,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 245 cards)",
      "player": 1,
      "selectWin": 68.8,
@@ -11021,7 +11021,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 243 cards)",
      "player": 8,
      "selectWin": 71.9,
@@ -11128,7 +11128,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 244 cards)",
      "player": 4,
      "selectWin": 78.1,
@@ -11229,7 +11229,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 244 cards)",
      "player": 2,
      "selectWin": 78.1,
@@ -11336,7 +11336,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 245 cards)",
      "player": 9,
      "selectWin": 78.1,
@@ -11431,7 +11431,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 245 cards)",
      "player": 7,
      "selectWin": 84.4,
@@ -11461,7 +11461,7 @@
     "6-7",
     "6-8"
    ],
-   "leader": "drowned-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -11596,7 +11596,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 139 cards)",
      "player": 1,
      "selectWin": 81.3,
@@ -11683,7 +11683,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 142 cards)",
      "player": 9,
      "selectWin": 85.9,
@@ -11824,7 +11824,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 139 cards)",
      "player": 7,
      "selectWin": 85.9,
@@ -11971,7 +11971,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 139 cards)",
      "player": 5,
      "selectWin": 85.9,
@@ -12112,7 +12112,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 138 cards)",
      "player": 8,
      "selectWin": 87.5,
@@ -12247,7 +12247,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 140 cards)",
      "player": 10,
      "selectWin": 89.1,
@@ -12334,7 +12334,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 137 cards)",
      "player": 6,
      "selectWin": 90.6,
@@ -12457,7 +12457,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 140 cards)",
      "player": 3,
      "selectWin": 92.2,
@@ -12592,7 +12592,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 137 cards)",
      "player": 2,
      "selectWin": 92.2,
@@ -12733,7 +12733,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 138 cards)",
      "player": 4,
      "selectWin": 96.9,
@@ -12765,7 +12765,7 @@
     "7-5",
     "7-6"
    ],
-   "leader": "drowned-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -12888,7 +12888,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 150 cards)",
      "player": 4,
      "selectWin": 41.7,
@@ -13027,7 +13027,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 154 cards)",
      "player": 9,
      "selectWin": 60.4,
@@ -13166,7 +13166,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 152 cards)",
      "player": 5,
      "selectWin": 64.6,
@@ -13233,7 +13233,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 152 cards)",
      "player": 10,
      "selectWin": 66.7,
@@ -13300,7 +13300,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 150 cards)",
      "player": 3,
      "selectWin": 77.1,
@@ -13367,7 +13367,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 150 cards)",
      "player": 1,
      "selectWin": 79.2,
@@ -13434,7 +13434,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 151 cards)",
      "player": 7,
      "selectWin": 81.3,
@@ -13501,7 +13501,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 150 cards)",
      "player": 2,
      "selectWin": 81.3,
@@ -13568,7 +13568,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 148 cards)",
      "player": 6,
      "selectWin": 81.3,
@@ -13635,7 +13635,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 150 cards)",
      "player": 8,
      "selectWin": 87.5,
@@ -13664,7 +13664,7 @@
     "7-A-4",
     "7-A-5"
    ],
-   "leader": "drowned-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -13799,7 +13799,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 168 cards)",
      "player": 8,
      "selectWin": 82.5,
@@ -13931,7 +13931,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 170 cards)",
      "player": 5,
      "selectWin": 85,
@@ -14015,7 +14015,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 167 cards)",
      "player": 2,
      "selectWin": 87.5,
@@ -14159,7 +14159,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 169 cards)",
      "player": 7,
      "selectWin": 90,
@@ -14243,7 +14243,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 171 cards)",
      "player": 9,
      "selectWin": 90,
@@ -14339,7 +14339,7 @@
        0
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 168 cards)",
      "player": 1,
      "selectWin": 90,
@@ -14453,7 +14453,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 166 cards)",
      "player": 6,
      "selectWin": 95,
@@ -14537,7 +14537,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 169 cards)",
      "player": 10,
      "selectWin": 95,
@@ -14681,7 +14681,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 168 cards)",
      "player": 4,
      "selectWin": 97.5,
@@ -14771,7 +14771,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 167 cards)",
      "player": 3,
      "selectWin": 100,
@@ -14802,7 +14802,7 @@
     "8-7",
     "8-8"
    ],
-   "leader": "drowned-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -14937,7 +14937,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 169 cards)",
      "player": 10,
      "selectWin": 56.3,
@@ -15078,7 +15078,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 168 cards)",
      "player": 4,
      "selectWin": 57.8,
@@ -15165,7 +15165,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 169 cards)",
      "player": 7,
      "selectWin": 68.8,
@@ -15300,7 +15300,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 167 cards)",
      "player": 2,
      "selectWin": 68.8,
@@ -15447,7 +15447,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 171 cards)",
      "player": 9,
      "selectWin": 70.3,
@@ -15594,7 +15594,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 168 cards)",
      "player": 8,
      "selectWin": 73.4,
@@ -15729,7 +15729,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 166 cards)",
      "player": 6,
      "selectWin": 73.4,
@@ -15870,7 +15870,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 167 cards)",
      "player": 3,
      "selectWin": 76.6,
@@ -16017,7 +16017,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 168 cards)",
      "player": 1,
      "selectWin": 76.6,
@@ -16164,7 +16164,7 @@
        1
       ]
      ],
-     "leader": "drowned-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 170 cards)",
      "player": 5,
      "selectWin": 81.3,
@@ -16194,7 +16194,7 @@
     "8-A-3",
     "8-A-4"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -16311,7 +16311,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 289 cards)",
      "player": 7,
      "selectWin": 43.8,
@@ -16430,7 +16430,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 287 cards)",
      "player": 5,
      "selectWin": 43.8,
@@ -16501,7 +16501,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 287 cards)",
      "player": 10,
      "selectWin": 50,
@@ -16644,7 +16644,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 8 (bal24-8, 287 cards)",
      "player": 8,
      "selectWin": 50,
@@ -16769,7 +16769,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 3 (bal24-3, 289 cards)",
      "player": 3,
      "selectWin": 53.1,
@@ -16894,7 +16894,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 290 cards)",
      "player": 4,
      "selectWin": 56.3,
@@ -17037,7 +17037,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 288 cards)",
      "player": 1,
      "selectWin": 59.4,
@@ -17174,7 +17174,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 288 cards)",
      "player": 6,
      "selectWin": 62.5,
@@ -17299,7 +17299,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 9 (bal24-9, 287 cards)",
      "player": 9,
      "selectWin": 65.6,
@@ -17424,7 +17424,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 285 cards)",
      "player": 2,
      "selectWin": 68.8,
@@ -17453,7 +17453,7 @@
     "9-6",
     "9-7"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -17540,7 +17540,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 185 cards)",
      "player": 5,
      "selectWin": 62.5,
@@ -17632,7 +17632,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 182 cards)",
      "player": 9,
      "selectWin": 64.3,
@@ -17778,7 +17778,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 181 cards)",
      "player": 3,
      "selectWin": 67.9,
@@ -17876,7 +17876,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 183 cards)",
      "player": 1,
      "selectWin": 71.4,
@@ -17974,7 +17974,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 181 cards)",
      "player": 6,
      "selectWin": 71.4,
@@ -18072,7 +18072,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 183 cards)",
      "player": 8,
      "selectWin": 73.2,
@@ -18170,7 +18170,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 183 cards)",
      "player": 10,
      "selectWin": 75,
@@ -18262,7 +18262,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 183 cards)",
      "player": 4,
      "selectWin": 78.6,
@@ -18360,7 +18360,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 184 cards)",
      "player": 7,
      "selectWin": 80.4,
@@ -18500,7 +18500,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 182 cards)",
      "player": 2,
      "selectWin": 80.4,
@@ -18534,7 +18534,7 @@
     "10-8",
     "10-9"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -18633,7 +18633,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 193 cards)",
      "player": 3,
      "selectWin": 69.4,
@@ -18733,7 +18733,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 194 cards)",
      "player": 9,
      "selectWin": 72.2,
@@ -18827,7 +18827,7 @@
        0
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 195 cards)",
      "player": 10,
      "selectWin": 73.6,
@@ -18975,7 +18975,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 196 cards)",
      "player": 2,
      "selectWin": 76.4,
@@ -19069,7 +19069,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 198 cards)",
      "player": 7,
      "selectWin": 79.2,
@@ -19175,7 +19175,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 197 cards)",
      "player": 5,
      "selectWin": 79.2,
@@ -19269,7 +19269,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 195 cards)",
      "player": 1,
      "selectWin": 80.6,
@@ -19363,7 +19363,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 196 cards)",
      "player": 8,
      "selectWin": 80.6,
@@ -19505,7 +19505,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 195 cards)",
      "player": 4,
      "selectWin": 81.9,
@@ -19599,7 +19599,7 @@
        1
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 195 cards)",
      "player": 6,
      "selectWin": 83.3,
@@ -19631,7 +19631,7 @@
     "10-A-4",
     "10-A-5"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -19766,7 +19766,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 211 cards)",
      "player": 3,
      "selectWin": 77.5,
@@ -19868,7 +19868,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 213 cards)",
      "player": 6,
      "selectWin": 82.5,
@@ -19964,7 +19964,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 213 cards)",
      "player": 10,
      "selectWin": 87.5,
@@ -20060,7 +20060,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 212 cards)",
      "player": 5,
      "selectWin": 87.5,
@@ -20156,7 +20156,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 212 cards)",
      "player": 2,
      "selectWin": 87.5,
@@ -20264,7 +20264,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 211 cards)",
      "player": 8,
      "selectWin": 92.5,
@@ -20360,7 +20360,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 211 cards)",
      "player": 1,
      "selectWin": 92.5,
@@ -20468,7 +20468,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 210 cards)",
      "player": 4,
      "selectWin": 95,
@@ -20558,7 +20558,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 211 cards)",
      "player": 9,
      "selectWin": 95,
@@ -20660,7 +20660,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 213 cards)",
      "player": 7,
      "selectWin": 95,
@@ -20693,7 +20693,7 @@
     "11-9",
     "11-10"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -20780,7 +20780,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 211 cards)",
      "player": 1,
      "selectWin": 37.5,
@@ -20881,7 +20881,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 212 cards)",
      "player": 5,
      "selectWin": 46.3,
@@ -20988,7 +20988,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 211 cards)",
      "player": 9,
      "selectWin": 52.5,
@@ -21089,7 +21089,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 213 cards)",
      "player": 6,
      "selectWin": 56.3,
@@ -21184,7 +21184,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 212 cards)",
      "player": 2,
      "selectWin": 60,
@@ -21285,7 +21285,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 211 cards)",
      "player": 3,
      "selectWin": 61.3,
@@ -21386,7 +21386,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 210 cards)",
      "player": 4,
      "selectWin": 67.5,
@@ -21487,7 +21487,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 211 cards)",
      "player": 8,
      "selectWin": 68.8,
@@ -21588,7 +21588,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 213 cards)",
      "player": 10,
      "selectWin": 70,
@@ -21713,7 +21713,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 213 cards)",
      "player": 7,
      "selectWin": 72.5,
@@ -21745,7 +21745,7 @@
     "11-A-3",
     "11-A-4"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -21874,7 +21874,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 3 (bal24-3, 273 cards)",
      "player": 3,
      "selectWin": 53.1,
@@ -21999,7 +21999,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 271 cards)",
      "player": 1,
      "selectWin": 56.3,
@@ -22136,7 +22136,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 272 cards)",
      "player": 4,
      "selectWin": 62.5,
@@ -22261,7 +22261,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 272 cards)",
      "player": 10,
      "selectWin": 62.5,
@@ -22392,7 +22392,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 271 cards)",
      "player": 2,
      "selectWin": 65.6,
@@ -22535,7 +22535,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 270 cards)",
      "player": 5,
      "selectWin": 68.8,
@@ -22660,7 +22660,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 9 (bal24-9, 271 cards)",
      "player": 9,
      "selectWin": 68.8,
@@ -22791,7 +22791,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 273 cards)",
      "player": 7,
      "selectWin": 68.8,
@@ -22928,7 +22928,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 272 cards)",
      "player": 6,
      "selectWin": 71.9,
@@ -23047,7 +23047,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 8 (bal24-8, 271 cards)",
      "player": 8,
      "selectWin": 78.1,
@@ -23076,7 +23076,7 @@
     "12-6",
     "12-7"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -23205,7 +23205,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 231 cards)",
      "player": 9,
      "selectWin": 48.2,
@@ -23297,7 +23297,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 230 cards)",
      "player": 4,
      "selectWin": 50,
@@ -23389,7 +23389,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 232 cards)",
      "player": 7,
      "selectWin": 51.8,
@@ -23481,7 +23481,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 232 cards)",
      "player": 10,
      "selectWin": 58.9,
@@ -23573,7 +23573,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 230 cards)",
      "player": 3,
      "selectWin": 58.9,
@@ -23713,7 +23713,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 231 cards)",
      "player": 5,
      "selectWin": 60.7,
@@ -23805,7 +23805,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 232 cards)",
      "player": 2,
      "selectWin": 67.9,
@@ -23945,7 +23945,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 230 cards)",
      "player": 8,
      "selectWin": 69.6,
@@ -24091,7 +24091,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 231 cards)",
      "player": 1,
      "selectWin": 69.6,
@@ -24183,7 +24183,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 232 cards)",
      "player": 6,
      "selectWin": 71.4,
@@ -24216,7 +24216,7 @@
     "13-7",
     "13-8"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -24303,7 +24303,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 245 cards)",
      "player": 7,
      "selectWin": 34.4,
@@ -24450,7 +24450,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 245 cards)",
      "player": 1,
      "selectWin": 42.2,
@@ -24579,7 +24579,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 244 cards)",
      "player": 3,
      "selectWin": 48.4,
@@ -24726,7 +24726,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 245 cards)",
      "player": 9,
      "selectWin": 56.3,
@@ -24837,7 +24837,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 244 cards)",
      "player": 2,
      "selectWin": 57.8,
@@ -24948,7 +24948,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 243 cards)",
      "player": 8,
      "selectWin": 60.9,
@@ -25053,7 +25053,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 245 cards)",
      "player": 10,
      "selectWin": 62.5,
@@ -25158,7 +25158,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 246 cards)",
      "player": 6,
      "selectWin": 65.6,
@@ -25263,7 +25263,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 245 cards)",
      "player": 5,
      "selectWin": 68.8,
@@ -25374,7 +25374,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 244 cards)",
      "player": 4,
      "selectWin": 70.3,
@@ -25408,7 +25408,7 @@
     "14-7",
     "14-8"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -25513,7 +25513,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 259 cards)",
      "player": 2,
      "selectWin": 39.1,
@@ -25624,7 +25624,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 8 (bal24-8, 259 cards)",
      "player": 8,
      "selectWin": 48.4,
@@ -25729,7 +25729,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 260 cards)",
      "player": 7,
      "selectWin": 53.1,
@@ -25840,7 +25840,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 260 cards)",
      "player": 4,
      "selectWin": 56.3,
@@ -25933,7 +25933,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 259 cards)",
      "player": 10,
      "selectWin": 57.8,
@@ -26050,7 +26050,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 259 cards)",
      "player": 1,
      "selectWin": 57.8,
@@ -26161,7 +26161,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 9 (bal24-9, 260 cards)",
      "player": 9,
      "selectWin": 64.1,
@@ -26272,7 +26272,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 260 cards)",
      "player": 5,
      "selectWin": 65.6,
@@ -26377,7 +26377,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 260 cards)",
      "player": 6,
      "selectWin": 68.8,
@@ -26488,7 +26488,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 260 cards)",
      "player": 3,
      "selectWin": 68.8,
@@ -27902,7 +27902,7 @@
     "15-6",
     "15-7"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -28019,7 +28019,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 8 (bal24-8, 271 cards)",
      "player": 8,
      "selectWin": 60.7,
@@ -28165,7 +28165,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 271 cards)",
      "player": 2,
      "selectWin": 62.5,
@@ -28293,7 +28293,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 272 cards)",
      "player": 6,
      "selectWin": 62.5,
@@ -28421,7 +28421,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 272 cards)",
      "player": 10,
      "selectWin": 67.9,
@@ -28567,7 +28567,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 273 cards)",
      "player": 7,
      "selectWin": 67.9,
@@ -28695,7 +28695,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 3 (bal24-3, 273 cards)",
      "player": 3,
      "selectWin": 71.4,
@@ -28823,7 +28823,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 271 cards)",
      "player": 1,
      "selectWin": 71.4,
@@ -28951,7 +28951,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 270 cards)",
      "player": 5,
      "selectWin": 73.2,
@@ -29079,7 +29079,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 272 cards)",
      "player": 4,
      "selectWin": 80.4,
@@ -29207,7 +29207,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 9 (bal24-9, 271 cards)",
      "player": 9,
      "selectWin": 85.7,
@@ -29239,7 +29239,7 @@
     "16-6",
     "16-7"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -29374,7 +29374,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 290 cards)",
      "player": 4,
      "selectWin": 48.2,
@@ -29502,7 +29502,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 3 (bal24-3, 289 cards)",
      "player": 3,
      "selectWin": 53.6,
@@ -29630,7 +29630,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 287 cards)",
      "player": 10,
      "selectWin": 55.4,
@@ -29758,7 +29758,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 9 (bal24-9, 287 cards)",
      "player": 9,
      "selectWin": 55.4,
@@ -29886,7 +29886,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 8 (bal24-8, 287 cards)",
      "player": 8,
      "selectWin": 58.9,
@@ -30032,7 +30032,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 5 (bal24-5, 287 cards)",
      "player": 5,
      "selectWin": 58.9,
@@ -30160,7 +30160,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 289 cards)",
      "player": 7,
      "selectWin": 58.9,
@@ -30282,7 +30282,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 2 (bal24-2, 285 cards)",
      "player": 2,
      "selectWin": 69.6,
@@ -30410,7 +30410,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 288 cards)",
      "player": 6,
      "selectWin": 71.4,
@@ -30556,7 +30556,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 288 cards)",
      "player": 1,
      "selectWin": 73.2,
@@ -30589,7 +30589,7 @@
     "17-7",
     "17-8"
    ],
-   "leader": "echo-matriarch",
+   "leader": "wandering-traveller",
    "source": "bal24-sim",
    "decks": [
     {
@@ -30724,7 +30724,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 6 (bal24-6, 298 cards)",
      "player": 6,
      "selectWin": 42.2,
@@ -30871,7 +30871,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 10 (bal24-10, 297 cards)",
      "player": 10,
      "selectWin": 50,
@@ -30988,7 +30988,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 5 (bal24-5, 297 cards)",
      "player": 5,
      "selectWin": 56.3,
@@ -31135,7 +31135,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 4 (bal24-4, 300 cards)",
      "player": 4,
      "selectWin": 56.3,
@@ -31252,7 +31252,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 3 (bal24-3, 299 cards)",
      "player": 3,
      "selectWin": 62.5,
@@ -31393,7 +31393,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 2 (bal24-2, 296 cards)",
      "player": 2,
      "selectWin": 65.6,
@@ -31540,7 +31540,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 1 (bal24-1, 298 cards)",
      "player": 1,
      "selectWin": 67.2,
@@ -31657,7 +31657,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 8 (bal24-8, 296 cards)",
      "player": 8,
      "selectWin": 67.2,
@@ -31768,7 +31768,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "legate-of-rivergate",
      "from": "simulated player 9 (bal24-9, 298 cards)",
      "player": 9,
      "selectWin": 68.8,
@@ -31885,7 +31885,7 @@
        3
       ]
      ],
-     "leader": "echo-matriarch",
+     "leader": "wandering-traveller",
      "from": "simulated player 7 (bal24-7, 300 cards)",
      "player": 7,
      "selectWin": 70.3,
@@ -43001,7 +43001,7 @@
     "21-5",
     "21-6"
    ],
-   "leader": "old-snapjaw",
+   "leader": "wandering-traveller",
    "decks": [
     {
      "rank": 1,
@@ -43073,7 +43073,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.57",
      "selectWin": 8.3
     },
@@ -43141,7 +43141,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.04",
      "selectWin": 16.7
     },
@@ -43203,7 +43203,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.61",
      "selectWin": 19.4
     },
@@ -43271,7 +43271,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.39",
      "selectWin": 33.3
     },
@@ -43339,7 +43339,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.09",
      "selectWin": 41.7
     },
@@ -43407,7 +43407,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.26",
      "selectWin": 47.2
     },
@@ -43469,7 +43469,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.00",
      "selectWin": 55.6
     },
@@ -43537,7 +43537,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.13",
      "selectWin": 66.7
     },
@@ -43611,7 +43611,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=0.96",
      "selectWin": 72.2
     },
@@ -43685,7 +43685,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "wandering-traveller",
      "from": "sampled q=1.00",
      "selectWin": 80.6
     }
@@ -43707,7 +43707,7 @@
     "22-7",
     "22-8"
    ],
-   "leader": "old-snapjaw",
+   "leader": "yeti-chieftain",
    "decks": [
     {
      "rank": 1,
@@ -43788,7 +43788,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.22",
      "selectWin": 2.1
     },
@@ -43877,7 +43877,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.48",
      "selectWin": 8.3
     },
@@ -43966,7 +43966,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.17",
      "selectWin": 14.6
     },
@@ -44043,7 +44043,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.04",
      "selectWin": 18.8
     },
@@ -44132,7 +44132,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.91",
      "selectWin": 27.1
     },
@@ -44221,7 +44221,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.35",
      "selectWin": 33.3
     },
@@ -44304,7 +44304,7 @@
        4
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.96",
      "selectWin": 35.4
     },
@@ -44376,7 +44376,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.78",
      "selectWin": 37.5
     },
@@ -44465,7 +44465,7 @@
        4
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=0.87",
      "selectWin": 47.9
     },
@@ -44554,7 +44554,7 @@
        5
       ]
      ],
-     "leader": "old-snapjaw",
+     "leader": "yeti-chieftain",
      "from": "sampled q=1.00",
      "selectWin": 58.3
     }
