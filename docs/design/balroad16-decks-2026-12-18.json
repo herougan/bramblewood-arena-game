@@ -1,0 +1,758 @@
+{
+ "_about": "BALROAD16 (2026-12-18): proposals for a deck round on Maps 25-36, measured on the scratch branch balroad16-try (GitHub road-measure, maxmap 40, 400 games), not applied (tonight the app file is held). Levers in order: deck swaps from each map's own list, small lifts on cards first met on the map, list changes. The coordinator applies with: node tools/skirmish_pass.js apply --fixes=balroad16-fixes; node tools/budget3/apply_2026_12_03.js docs/balance/balroad16/lift-2026-12-18.json; the test entries below; rebuild; then one re-measure (A 7300 / B 9100 / a fresh seed). Log: docs/design/balroad16-log-2026-12-18.md.",
+ "totals": {
+  "maps21to40main (in band / within 10 / beyond 20)": {
+   "A7300": [
+    "63 / 67 / 49",
+    "66 / 69 / 49"
+   ],
+   "B9100": [
+    "61 / 65 / 51",
+    "63 / 66 / 51"
+   ],
+   "fresh14221763": [
+    "55 / 62 / 51",
+    "60 / 64 / 50"
+   ]
+  },
+  "maps0to20main": {
+   "A7300": [
+    "132 / 137 / 0",
+    "132 / 137 / 0"
+   ],
+   "B9100": [
+    "129 / 138 / 0",
+    "129 / 138 / 0"
+   ],
+   "fresh14221763": [
+    "130 / 135 / 0",
+    "130 / 135 / 0"
+   ],
+   "note": "row for row the same: no Maps 0-20 content moves"
+  },
+  "runs": {
+   "A0": 50131985507,
+   "B0": 50131990151,
+   "finalA": 50140521621,
+   "finalB": 50140554663,
+   "fresh": 50140605762,
+   "freshBase": 50140638245,
+   "mapTenBase": 50132581610,
+   "mapTenFinal": 50140699911
+  }
+ },
+ "decks": [
+  {
+   "fight": "31-6",
+   "map": "mbc",
+   "key": "69-6",
+   "name": "The Sleeper's Hall",
+   "kind": "elite",
+   "mapName": "Bone Canyon",
+   "target": 43.7,
+   "band": [
+    35.7,
+    51.7
+   ],
+   "before": {
+    "pangolin-roller": 3,
+    "naked-mole-rat-digger": 3,
+    "sabretooth-fossil": 4,
+    "badger-trench-digger": 5,
+    "night-watchman": 4
+   },
+   "after": {
+    "pangolin-roller": 3,
+    "naked-mole-rat-digger": 3,
+    "sabretooth-fossil": 4,
+    "badger-trench-digger": 5,
+    "night-watchman": 3,
+    "trilobite-fossil": 1
+   },
+   "change": "night-watchman -1 / trilobite-fossil +1",
+   "win": {
+    "A7300": [
+     28.8,
+     38.5
+    ],
+    "B9100": [
+     31.3,
+     44.3
+    ],
+    "fresh14221763": [
+     31,
+     40
+    ]
+   },
+   "mapTenYardstick": [
+    32.3,
+    37
+   ],
+   "reason": "Too hard (the urgent side): one Night Watchman for one Trilobite Fossil (an owner fossil, Bone Canyon flavour). Two fossils overshot on B (31.3 -> 59.5); one lands on target on both seeds."
+  },
+  {
+   "fight": "35-3",
+   "map": "msf",
+   "key": "29-3",
+   "name": "Hollow Trunk",
+   "kind": "skirmish",
+   "mapName": "The Cenote",
+   "target": 55,
+   "band": [
+    47,
+    63
+   ],
+   "before": {
+    "chained-binturong": 4,
+    "slow-loris": 4,
+    "aye-aye-prowler": 4,
+    "strangler-fig-sapling": 3,
+    "mayfly-dancer": 3
+   },
+   "after": {
+    "chained-binturong": 4,
+    "slow-loris": 2,
+    "aye-aye-prowler": 4,
+    "strangler-fig-sapling": 3,
+    "mayfly-dancer": 3,
+    "paper-wasp": 2
+   },
+   "change": "slow-loris -2 / paper-wasp +2",
+   "win": {
+    "A7300": [
+     48,
+     54.8
+    ],
+    "B9100": [
+     55.8,
+     53.8
+    ],
+    "fresh14221763": [
+     49.5,
+     51.8
+    ],
+    "A7300 with the lifts, old deck": 40,
+    "B9100 with the lifts, old deck": 44.5
+   },
+   "mapTenYardstick": [
+    55,
+    65
+   ],
+   "reason": "Strangler Fig and Chained Binturong lifts (for 35-6 / 35-7) made Hollow Trunk too hard (A 48.0 -> 40.0, B 55.8 -> 44.5); two Slow Loris for two Paper Wasps puts it back on target."
+  }
+ ],
+ "lifts": [
+  {
+   "id": "badger-sapper",
+   "name": "Badger Sapper",
+   "rarity": "common",
+   "firstMetMap": 26,
+   "factor": 1.024,
+   "kind": "fit",
+   "stats": "5/15 -> 5/16",
+   "level10": "6/22 -> 6/23",
+   "useOfN": "L1 98% L3 97% L10 97% -> L1 101% L3 100% L10 100%",
+   "budget": "band -> over",
+   "from": {
+    "health": 15
+   },
+   "to": {
+    "health": 16
+   },
+   "fights": [
+    "26-7 x3: A 62.3 -> 61.3, B 58 -> 54, fresh 57.5 -> 56.3 (target 32.7)",
+    "26-1 x3: A 92.3 -> 87, B 91 -> 83.8, fresh 92.8 -> 87.3 (target 83.0)",
+    "26-4 x4: A 95.5 -> 96.5, B 96 -> 95, fresh 94.8 -> 93.8 (target 63.9)",
+    "26-6 x1: A 95.5 -> 95.3, B 96.5 -> 96.8, fresh 96.3 -> 96.5 (target 51.2)",
+    "36-3 x4: A 100 -> 100, B 99.8 -> 99.8, fresh 100 -> 100 (target 53.0)"
+   ]
+  },
+  {
+   "id": "magpie-collector",
+   "name": "Magpie Collector",
+   "rarity": "uncommon",
+   "firstMetMap": 26,
+   "factor": 1.024,
+   "kind": "health",
+   "stats": "2/11 -> 2/12",
+   "level10": "3/13 -> 3/14",
+   "useOfN": "L1 92% L3 86% L10 90% -> L1 98% L3 91% L10 94%",
+   "budget": "band -> band",
+   "from": {
+    "health": 11
+   },
+   "to": {
+    "health": 12
+   },
+   "fights": [
+    "26-3 x4: A 89 -> 91.8, B 91 -> 92.3, fresh 91.3 -> 92.3 (target 70.3)",
+    "26-4 x2: A 95.5 -> 96.5, B 96 -> 95, fresh 94.8 -> 93.8 (target 63.9)",
+    "26-5 x2: A 56.5 -> 57.8, B 59.3 -> 61.5, fresh 53.3 -> 56.8 (target 57.6)"
+   ]
+  },
+  {
+   "id": "marmot-stonecutter",
+   "name": "Marmot Stonecutter",
+   "rarity": "common",
+   "firstMetMap": 26,
+   "factor": 1.024,
+   "kind": "capped",
+   "stats": "2/8 -> 2/10",
+   "level10": "3/10 -> 3/12",
+   "useOfN": "L1 81% L3 76% L10 79% -> L1 91% L3 85% L10 85%",
+   "budget": "band -> band",
+   "from": {
+    "health": 8
+   },
+   "to": {
+    "health": 10
+   },
+   "fights": [
+    "26-7 x1: A 62.3 -> 61.3, B 58 -> 54, fresh 57.5 -> 56.3 (target 32.7)",
+    "26-1 x4: A 92.3 -> 87, B 91 -> 83.8, fresh 92.8 -> 87.3 (target 83.0)",
+    "26-3 x2: A 89 -> 91.8, B 91 -> 92.3, fresh 91.3 -> 92.3 (target 70.3)",
+    "26-5 x2: A 56.5 -> 57.8, B 59.3 -> 61.5, fresh 53.3 -> 56.8 (target 57.6)"
+   ]
+  },
+  {
+   "id": "quarry-troll",
+   "name": "Quarry Troll",
+   "rarity": "uncommon",
+   "firstMetMap": 26,
+   "factor": 1.024,
+   "kind": "fit",
+   "stats": "4/13 -> 4/14",
+   "level10": "5/20 -> 5/21",
+   "useOfN": "L1 97% L3 96% L10 97% -> L1 100% L3 99% L10 100%",
+   "budget": "band -> band",
+   "from": {
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "7": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 14,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "fights": [
+    "26-7 x4: A 62.3 -> 61.3, B 58 -> 54, fresh 57.5 -> 56.3 (target 32.7)",
+    "26-4 x4: A 95.5 -> 96.5, B 96 -> 95, fresh 94.8 -> 93.8 (target 63.9)",
+    "26-6 x4: A 95.5 -> 95.3, B 96.5 -> 96.8, fresh 96.3 -> 96.5 (target 51.2)"
+   ]
+  },
+  {
+   "id": "armored-mastiff",
+   "name": "Armored Mastiff",
+   "rarity": "common",
+   "firstMetMap": 27,
+   "factor": 1.028,
+   "kind": "fit",
+   "stats": "5/17 -> 5/18",
+   "level10": "7/22 -> 7/24",
+   "useOfN": "L1 98% L3 99% L10 97% -> L1 100% L3 101% L10 100%",
+   "budget": "band -> over",
+   "from": {
+    "health": 17,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "5": {
+      "health": 2
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "9": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 18,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "7": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "fights": [
+    "32-5 x1: A 94.3 -> 91, B 94.8 -> 91.8, fresh 94.5 -> 92.3 (target 48.4)",
+    "27-1 x4: A 77.8 -> 85.5, B 76 -> 84.5, fresh 72.8 -> 84.3 (target 81.6)",
+    "32-2 x4: A 98 -> 98, B 99 -> 99, fresh 99.3 -> 99.3 (target 66.6)",
+    "27-2 x3: A 87.3 -> 88.3, B 82.3 -> 86, fresh 86.5 -> 89.8 (target 75.2)",
+    "27-5 x2: A 98.5 -> 98.3, B 98.3 -> 98.3, fresh 98 -> 97.8 (target 56.1)",
+    "27-6 x3: A 52.3 -> 52.3, B 58.8 -> 59.5, fresh 60 -> 60.3 (target 49.7)"
+   ]
+  },
+  {
+   "id": "cape-buffalo-bulwark",
+   "name": "Cape Buffalo Bulwark",
+   "rarity": "rare",
+   "firstMetMap": 27,
+   "factor": 1.028,
+   "kind": "fit",
+   "stats": "5/16 -> 5/17",
+   "level10": "6/24 -> 6/25",
+   "useOfN": "L1 97% L3 93% L10 97% -> L1 100% L3 101% L10 100%",
+   "budget": "band -> over",
+   "from": {
+    "health": 16,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "health": 3
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "health": 17,
+    "levelBonus": {
+     "2": {
+      "health": 2
+     },
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     }
+    }
+   },
+   "fights": [
+    "27-2 x2: A 87.3 -> 88.3, B 82.3 -> 86, fresh 86.5 -> 89.8 (target 75.2)",
+    "27-6 x3: A 52.3 -> 52.3, B 58.8 -> 59.5, fresh 60 -> 60.3 (target 49.7)",
+    "27-7 x3: A 57 -> 49, B 60.5 -> 52.3, fresh 53.3 -> 45.8 (target 31.5)"
+   ]
+  },
+  {
+   "id": "golden-pheasant",
+   "name": "Golden Pheasant",
+   "rarity": "rare",
+   "firstMetMap": 27,
+   "factor": 1.028,
+   "kind": "health",
+   "stats": "3/12 -> 3/13",
+   "level10": "4/14 -> 4/15",
+   "useOfN": "L1 90% L3 97% L10 94% -> L1 94% L3 100% L10 97%",
+   "budget": "band -> over",
+   "from": {
+    "health": 12
+   },
+   "to": {
+    "health": 13
+   },
+   "fights": [
+    "27-2 x3: A 87.3 -> 88.3, B 82.3 -> 86, fresh 86.5 -> 89.8 (target 75.2)",
+    "27-4 x3: A 62.8 -> 65.3, B 67 -> 68.5, fresh 67.8 -> 65.3 (target 62.5)",
+    "27-7 x3: A 57 -> 49, B 60.5 -> 52.3, fresh 53.3 -> 45.8 (target 31.5)"
+   ]
+  },
+  {
+   "id": "trebuchet-crew",
+   "name": "Trebuchet Crew",
+   "rarity": "uncommon",
+   "firstMetMap": 27,
+   "factor": 1.028,
+   "kind": "fit",
+   "stats": "0/31 -> 0/32",
+   "level10": "0/41 -> 0/42",
+   "useOfN": "L1 98% L3 99% L10 98% -> L1 100% L3 101% L10 100%",
+   "budget": "band -> over",
+   "from": {
+    "health": 31,
+    "levelBonus": {
+     "3": {
+      "health": 3
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "puncture": 3
+      }
+     },
+     "10": {
+      "health": 4
+     }
+    }
+   },
+   "to": {
+    "health": 32,
+    "levelBonus": {
+     "3": {
+      "health": 3
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 3
+     },
+     "7": {
+      "skills": {
+       "puncture": 3
+      }
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "fights": [
+    "27-1 x3: A 77.8 -> 85.5, B 76 -> 84.5, fresh 72.8 -> 84.3 (target 81.6)",
+    "32-6 x3: A 99 -> 99.3, B 97 -> 98.3, fresh 98.8 -> 99 (target 42.3)",
+    "27-4 x3: A 62.8 -> 65.3, B 67 -> 68.5, fresh 67.8 -> 65.3 (target 62.5)",
+    "27-6 x3: A 52.3 -> 52.3, B 58.8 -> 59.5, fresh 60 -> 60.3 (target 49.7)"
+   ]
+  },
+  {
+   "id": "woodpecker-sapper",
+   "name": "Woodpecker Sapper",
+   "rarity": "common",
+   "firstMetMap": 27,
+   "factor": 1.028,
+   "kind": "capped",
+   "stats": "1/12 -> 1/14",
+   "level10": "3/16 -> 3/18",
+   "useOfN": "L1 89% L3 83% L10 98% -> L1 97% L3 91% L10 104%",
+   "budget": "band -> over",
+   "from": {
+    "health": 12
+   },
+   "to": {
+    "health": 14
+   },
+   "fights": [
+    "32-5 x4: A 94.3 -> 91, B 94.8 -> 91.8, fresh 94.5 -> 92.3 (target 48.4)",
+    "27-1 x4: A 77.8 -> 85.5, B 76 -> 84.5, fresh 72.8 -> 84.3 (target 81.6)",
+    "32-6 x4: A 99 -> 99.3, B 97 -> 98.3, fresh 98.8 -> 99 (target 42.3)",
+    "27-2 x3: A 87.3 -> 88.3, B 82.3 -> 86, fresh 86.5 -> 89.8 (target 75.2)",
+    "27-4 x4: A 62.8 -> 65.3, B 67 -> 68.5, fresh 67.8 -> 65.3 (target 62.5)",
+    "27-5 x4: A 98.5 -> 98.3, B 98.3 -> 98.3, fresh 98 -> 97.8 (target 56.1)",
+    "27-7 x2: A 57 -> 49, B 60.5 -> 52.3, fresh 53.3 -> 45.8 (target 31.5)"
+   ]
+  },
+  {
+   "id": "chained-binturong",
+   "name": "Chained Binturong",
+   "rarity": "uncommon",
+   "firstMetMap": 35,
+   "factor": 1.06,
+   "kind": "fit",
+   "stats": "5/13 -> 5/17",
+   "level10": "6/20 -> 6/25",
+   "useOfN": "L1 92% L3 88% L10 92% -> L1 103% L3 102% L10 103%",
+   "budget": "band -> over",
+   "from": {
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "health": 3
+     },
+     "7": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "health": 17,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "5": {
+      "health": 2
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     }
+    }
+   },
+   "fights": [
+    "35-3 x4: A 48 -> 54.8, B 55.8 -> 53.8, fresh 49.5 -> 51.8 (target 55.0)",
+    "35-6 x3: A 51.8 -> 37.8, B 51 -> 36, fresh 50.5 -> 31 (target 38.0)",
+    "35-7 x3: A 84.5 -> 78.5, B 85.8 -> 82.3, fresh 82.3 -> 80 (target 23.2)"
+   ]
+  },
+  {
+   "id": "strangler-fig-sapling",
+   "name": "Strangler Fig Sapling",
+   "rarity": "uncommon",
+   "firstMetMap": 35,
+   "factor": 1.06,
+   "kind": "capped",
+   "stats": "4/15 -> 5/16",
+   "level10": "6/19 -> 7/20",
+   "useOfN": "L1 89% L3 86% L10 90% -> L1 101% L3 97% L10 99%",
+   "budget": "band -> over",
+   "from": {
+    "health": 15,
+    "attack": 4
+   },
+   "to": {
+    "health": 16,
+    "attack": 5
+   },
+   "fights": [
+    "35-3 x3: A 48 -> 54.8, B 55.8 -> 53.8, fresh 49.5 -> 51.8 (target 55.0)",
+    "35-6 x4: A 51.8 -> 37.8, B 51 -> 36, fresh 50.5 -> 31 (target 38.0)"
+   ]
+  },
+  {
+   "id": "marsh-gas-toad",
+   "name": "Marsh Gas Toad",
+   "rarity": "common",
+   "firstMetMap": 36,
+   "factor": 1.064,
+   "kind": "fit",
+   "stats": "4/12 -> 4/14",
+   "level10": "5/18 -> 5/20",
+   "useOfN": "L1 96% L3 97% L10 98% -> L1 104% L3 104% L10 103%",
+   "budget": "band -> over",
+   "from": {
+    "health": 12
+   },
+   "to": {
+    "health": 14
+   },
+   "fights": [
+    "36-7 x5: A 52.5 -> 52, B 50 -> 51.8, fresh 54 -> 50.2 (target 22.2)",
+    "36-1 x4: A 91.8 -> 91, B 93.3 -> 89.5, fresh 94.5 -> 90.8 (target 64.0)",
+    "36-4 x5: A 51 -> 43.5, B 50 -> 40.3, fresh 51.8 -> 40.5 (target 47.6)",
+    "36-5 x4: A 97 -> 94.8, B 97 -> 94.5, fresh 96 -> 94.8 (target 42.1)",
+    "36-6 x5: A 43.8 -> 37, B 45.8 -> 36, fresh 45.3 -> 35.5 (target 36.6)"
+   ]
+  }
+ ],
+ "liftRule": "Cards first met on the map (earliest list), creatures, not the owner's, in no Maps 0-20 content (lists, fights, Pack 1-3 extras, references 0-20, tutorial / starter, Maps 0-20 PRO) and in no Maps 21-40 reference deck. BUFF1 fit (fit_2026_12_03.js --buff, BUFF_LOW / TGT / FLOOR 0.99 / 0.98 / 0.95) against N x (1 + 0.004 x (map - 20)): Map 26 1.024, 27 1.028, 35 1.06, 36 1.064 (BALROAD14 used 1.08 on Maps 38-40); at most +15% of 3A+H, else a capped lift (printed Health, Attack where the shape needs it). A card with no fit takes the largest printed Health step inside 98% of its scaled N (Magpie Collector, Golden Pheasant +1). Kept by map only where the map's gaps closed on both A and B.",
+ "testEntries": {
+  "why": "card-pass test 1 and budget2 test 2 flag four lifted cards over N (marsh-gas-toad, chained-binturong, trebuchet-crew, strangler-fig-sapling); every other failing line is the same as base (road-rarity, level-curve, budget2, skir1, bal7). BALROAD14 precedent: add them to tests/lib/known-out-of-band.js, card-pass's BALROAD14-style set, and refit.ownerCards with a dated ownerWhy. Checked in a scratch copy: with those entries card-pass passes and budget2 shows base's line. RETRO1 says ownerCards holds only the owner's own cards; BALROAD14 put its owner-asked lifts there: the coordinator's call.",
+  "knownOutOfBand": [
+   "marsh-gas-toad",
+   "chained-binturong",
+   "trebuchet-crew",
+   "strangler-fig-sapling"
+  ],
+  "cardPassSet": [
+   "marsh-gas-toad",
+   "chained-binturong",
+   "trebuchet-crew",
+   "strangler-fig-sapling"
+  ],
+  "ownerCardsIfPrecedent": [
+   "badger-sapper",
+   "armored-mastiff",
+   "cape-buffalo-bulwark",
+   "golden-pheasant",
+   "trebuchet-crew",
+   "woodpecker-sapper",
+   "chained-binturong",
+   "strangler-fig-sapling",
+   "marsh-gas-toad"
+  ]
+ },
+ "lists": [],
+ "triedAndDropped": [
+  "30-6 Oil Slick, Timber Wolf Pack x4 -> Basalt Boar x5, Dire Wolf Fossil 3 -> 2: A 97.3 -> 92.0, B 93.5 -> 93.5 (no gain on B)",
+  "31-6, two Trilobite Fossils: A 28.8 -> 52.8, B 31.3 -> 59.5 (overshoots on B; one fossil kept instead)",
+  "26-4, Badger Sapper -3 -> Marmot Stonecutter x3: A 95.5 -> 94.5",
+  "Round 1: 65 new legal decks on 15 fights (320 more were BALROAD15's, cached); no other survivor 3+ closer at 100 games",
+  "Lifts: Nightgrazer Tapir + Webspire Sentinel (Map 34 got easier: 34-7 24.8 -> 59.0), Woodpecker Finch (39-5 63.0 -> 75.8), Flagellant Vulture (30-7 99.3 -> 99.0; 31-4 / 31-7 3-5 harder), Map 25 (Hammerhead, Manta, Tithe no room; two level-table moves changed nothing), Mud-dauber Wasp (its Level 5 line unchanged), Map 32's four (sum of gap changes -1.7 A / -0.2 B)",
+  "Lists: no Cenote candidate (biome, Maps 23-45, skills the fight shows); Salamander Pyromancer on Map 36 and Orca Vanguard on Map 25 (1 copy each, K14) moved 25-1 / 25-2 / 25-3 / 36-2 / 36-7 by -1 to +2.5; Ford Black Stork (a faction-track card) and Osprey Plunger (coast) left out on flavour"
+ ],
+ "acceptedWeak": {
+  "rule": "Brief item 4 / owner 12-17: read against the map's own reference and a Map 10 deck at the fight's level; still too easy against both -> accepted weak, stop.",
+  "maps": {
+   "25": {
+    "ownMeanGap": 25.6,
+    "freshMeanGap": 25.1,
+    "mapTenMeanGap": 18.9
+   },
+   "26": {
+    "ownMeanGap": 19.6,
+    "freshMeanGap": 18.4,
+    "mapTenMeanGap": 16.3
+   },
+   "27": {
+    "ownMeanGap": 15.7,
+    "freshMeanGap": 15.7,
+    "mapTenMeanGap": 22.6
+   },
+   "32": {
+    "ownMeanGap": 26.7,
+    "freshMeanGap": 26.4,
+    "mapTenMeanGap": 31.3
+   },
+   "36": {
+    "ownMeanGap": 27.3,
+    "freshMeanGap": 26.8,
+    "mapTenMeanGap": 11.3
+   }
+  },
+  "fights": [
+   "25-2 Breaker Line: own +22, Map 10 deck +22",
+   "25-3 The Eel Garden: own +28, Map 10 deck +27",
+   "25-5 Surge Channel: own +40, Map 10 deck +26",
+   "25-6 The Eye Wall: own +29, Map 10 deck +36",
+   "25-7 The Reef Tyrant: own +43, Map 10 deck +22",
+   "26-4 Pickaxe Row: own +32, Map 10 deck +22",
+   "26-6 The Smelter: own +45, Map 10 deck +36",
+   "26-7 The Quarry Boss: own +25, Map 10 deck +29",
+   "27-3 Burnt Farmstead: own +23, Map 10 deck +24",
+   "27-5 Supply Wagons: own +42, Map 10 deck +38",
+   "28-4 Dry Wash: own +36, Map 10 deck +22",
+   "30-6 Oil Slick: own +50, Map 10 deck +24",
+   "30-7 The Tar Monarch: own +71, Map 10 deck +26",
+   "31-2 Dig Site: own +31, Map 10 deck +31",
+   "32-2 Gate Tower: own +32, Map 10 deck +32",
+   "32-4 The Signal Fire: own +22, Map 10 deck +30",
+   "32-5 The Lookout Stair: own +43, Map 10 deck +37",
+   "32-6 The Wall Walk: own +56, Map 10 deck +52",
+   "32-1 The Ford: own +25, Map 10 deck +22",
+   "35-7 The Cenote Warden: own +57, Map 10 deck +55",
+   "36-5 Dynamite Cache: own +53, Map 10 deck +33",
+   "36-2 Toppled Tower: own +41, Map 10 deck +39",
+   "36-3 Scrap Yard: own +47, Map 10 deck +46"
+  ]
+ },
+ "decisions": [
+  {
+   "id": "BALROAD16-1",
+   "title": "Maps 26, 27, 35, 36: 12 cards first met there lifted a little",
+   "body": "Owner 12-17: overbalance the cards there a bit. Lift scaled by the map: N x (1 + 0.004 x (map - 20)), at most +15% of 3A+H, numbers only. Kept only where the map's gaps closed on both seeds: 35-6 51 -> 37 (target 38), 35-7 85 -> 80, 36-6 45 -> 36, 27-7 57 -> 49, 26-1 92 -> 87. Map 25, 28, 32, 34 lifts moved nothing or the wrong way: left out."
+  },
+  {
+   "id": "BALROAD16-2",
+   "title": "Two decks: 31-6 easier, 35-3 back on target",
+   "body": "31-6 The Sleeper's Hall was too hard (29-31%, target 44): one Night Watchman for one Trilobite Fossil, 38-44%. 35-3 Hollow Trunk got too hard from the Cenote lifts: two Slow Loris for two Paper Wasps, 52-55% (target 55). Leaders, first-clear cards and sizes kept."
+  },
+  {
+   "id": "BALROAD16-3",
+   "title": "Maps 25, 26, 27, 32, 36 stay too easy: accepted as weak",
+   "body": "Their decks hold Maps 0-20 cards that no lift may touch, and no skill-legal swap or list card helps. A Map 10 deck at their level still wins 11-31 points over target on average. Recorded, not pushed further (as BALROAD15-4 for Maps 38 and 40). Also 30-6, 30-7, 31-2, 35-7, 28-4."
+  }
+ ]
+}
