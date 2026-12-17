@@ -43477,7 +43477,7 @@ function renderMatchUI(){
       </div>
       ${hpRibbonHTML(m, 'A', bottomLabel)}
       <svg class="facing-svg" id="facingSvg" aria-hidden="true"></svg>
-      ${/* 2026-12-17 (FIELDPERF1): about 40% fewer flakes (each animated flake cost a style pass a frame) */''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true">${'<i></i>'.repeat((fxAtLeast('high') ? 2 : 1) + (frostLevelOf(m) >= 2 ? 1 : 0))}</div>` : ''}
+      ${/* 2026-12-18 (FIELDPERF2): the snow is 1-3 animated sheets (was 10-29 flakes): each animated element cost a style pass a tick */''}${fieldEffectOf(m)==='frozen' && fxAtLeast('low') ? `<div class="field-snow frost-lv${frostLevelOf(m)}" aria-hidden="true">${'<i></i>'.repeat((fxAtLeast('high') ? 2 : 1) + (frostLevelOf(m) >= 2 ? 1 : 0))}</div>` : ''}
       ${fieldOverlayHTML(fieldEffectOf(m))}
       ${fieldResSideHTML(m, true)}${fieldResSideHTML(m, false)}
     </div>
@@ -51604,6 +51604,7 @@ function fieldEffectOf(m){
 }
 // Field looks (2026-10-09): each field gets its own layer over the board, like Frozen Ground's snow.
 function fieldOverlayHTML(id){
+  // 2026-12-18 (FIELDPERF2): the heat haze is 1-2 sheets under one static mask (was 9-18 animated blobs)
   if(!id || id==='frozen' || !fxAtLeast('low')) return '';
   // 2026-12-08 (PERF1208): rain drops fall by translate over --rh (the board's height; was top, a layout every frame)
   // 2026-12-17 (RAINFX1): the Rain field's drops are FX.V.rain (rainSync), one layer for every kind of rain
