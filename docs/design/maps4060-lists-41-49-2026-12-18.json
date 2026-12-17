@@ -307,7 +307,6 @@
     "sworn-shieldbearer",
     "meerkat-burrower",
     "secretary-bird-stomper",
-    "balloon-archer",
     "badger-trench-digger",
     "howdah-archers",
     "beetle-battering-ram",
@@ -341,6 +340,7 @@
     "duckling-squadron",
     "tax-collector-teal",
     "caddisfly-casemaker",
+    "balloon-archer",
     "elderhorn-monarch",
     "mallard-halberdier",
     "lodge-engineer",
@@ -755,6 +755,7 @@
     "yeti-tracker": "in: awaiting a source (lore bible, Tundra); Bola. Budget check at its map on apply",
     "common-eider": "mif -> main: made for m6 (Pack 4); the side map keeps 2 NEW (1-3 rule)",
     "musk-ox-matriarch": "in: musk ox family beside the calf (Map 38)",
+    "wolfsbane-harrier": "SPECIAL -> MAP only: it sat on both tiers",
     "frost-hare-sprinter": "in: Frostbite rider (Map 37)",
     "frostbitten-wolverine": "in: Frostbite rider (Map 24)",
     "snow-owl-sentinel": "in: tundra owl (Map 38)",
@@ -904,6 +905,8 @@
    ],
    "why": {
     "sulfur-vent-crab": "in: out of play; a vent crab for the geysers",
+    "bramblewood-macaque": "MAP -> SPECIAL only: it sat on both tiers; the springs' snow monkey stays a special card (leaders and challenge cards)",
+    "ravenous-wolverine": "MAP -> SPECIAL only: it sat on both tiers",
     "woodland-brawler": "Bamboo -> here: brown bears of the geyser valleys (Bamboo had 8 own)",
     "marmot-stonecutter": "in: Quarrying, the mineral springs (alchemy strand base)",
     "permafrost-mammoth": "in: the boss's own animal on the list",
@@ -1005,8 +1008,7 @@
     "village-miller",
     "sworn-shieldbearer",
     "meerkat-burrower",
-    "secretary-bird-stomper",
-    "balloon-archer"
+    "secretary-bird-stomper"
    ],
    "carried": [
     "badger-trench-digger",
@@ -1040,7 +1042,7 @@
     }
    ],
    "listBefore": 28,
-   "listAfter": 22,
+   "listAfter": 21,
    "removed": [
     "war-elephant",
     "alley-cat",
@@ -1050,9 +1052,7 @@
     "rinkhals-spitter",
     "taiga-lynx"
    ],
-   "added": [
-    "balloon-archer"
-   ],
+   "added": [],
    "why": {
     "alley-cat": "own -> the Caravan Market (a town cat; Siege had 9 own)",
     "drongo-mocker": "own -> the Caravan Market (the mimic trader)",
@@ -1074,7 +1074,8 @@
     "battlement-heron",
     "duckling-squadron",
     "tax-collector-teal",
-    "caddisfly-casemaker"
+    "caddisfly-casemaker",
+    "balloon-archer"
    ],
    "carried": [
     "elderhorn-monarch",
@@ -1115,9 +1116,8 @@
     }
    ],
    "listBefore": 22,
-   "listAfter": 22,
+   "listAfter": 23,
    "removed": [
-    "balloon-archer",
     "alley-cat"
    ],
    "added": [
@@ -1126,7 +1126,7 @@
    ],
    "why": {
     "caddisfly-casemaker": "SPECIAL -> MAP: Armourer needs a list carrier",
-    "balloon-archer": "own -> the Siege (a siege balloon; the Keep keeps 6 own)",
+    "balloon-archer": "stays an own card: three of the Keep's own cards are first-clear rewards (Battlement Heron, Iron Warden, Gilded Swan Knight), which may not sit in other fights, so its 8 decks need a fourth usable own card to stay under the reuse line",
     "magnate-duck": "King stays the boss's own skill, not a premiere row (a leader card is on no list)",
     "alley-cat": "out: now the Caravan Market's own card (a later map may not list it first)",
     "cape-buffalo-bulwark": "in: a wall of the keep (Map 27)"
@@ -1192,6 +1192,9 @@
    ],
    "why": {
     "crown-pretender": "in: out of play (Village); Usurper, the market's pretender king",
+    "alley-cat": "in from the Siege as an own card: a town cat (the Siege had 9 own)",
+    "drongo-mocker": "in from the Siege as an own card: the mimic trader",
+    "rinkhals-spitter": "in from the Siege as an own card: the snake charmer's cobra",
     "buzzed-chipmunk": "in: out of play (Village); Coffee, the market's coffee stall",
     "pack-mule": "in: a caravan mule",
     "village-miller": "in: the town miller (Siege's own)",

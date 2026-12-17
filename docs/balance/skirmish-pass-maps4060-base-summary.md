@@ -1,22 +1,25 @@
-## Road measure: skirmish-pass-maps4060-base.jsonl
+## Road measure, Maps 40-60: skirmish-pass-maps4060-base.jsonl
 
-Maps 21-40, curve fights, 400 games a fight, seeds K + 37g with K = 7300.
+As today. Run 50111745975, 400 games a fight, seeds K + 37g with K = 7300; the Map reference decks as baked. Tallied per map (tools/ci/road_summary.js prints Maps 0-40 only). Gap = mean (win - target) of the map's curve fights; + = too easy.
 
-- **Main 21-40:** 10 fights: 2 in band, 2 within 10, 6 beyond 20
-- **Side 21-40:** 0 fights: 0 in band, 0 within 10, 0 beyond 20
-- **No curve target (21-40):** 40-A-1 Cinder Slopes (older target 85), 40-A-2 Obsidian Run (older target 72.5), 40-A-3 The Wyrm's Antechamber (older target 60), 40-A-4 The Caldera Wyrm (older target 20)
-
-Worst 10 of Maps 21-40:
-
-| fight | map | win | target (band) | gap |
-|---|---|---|---|---|
-| 40-10 The Cave Warlord | 40 The Sundered Peak | 69.3 | 18.8 (10.8-26.8) | +50.5 |
-| 40-9 The Ancient Sloth Titan | 40 The Sundered Peak | 71.5 | 26.7 (18.7-34.7) | +44.8 |
-| 40-1 Silverback Watch | 40 The Sundered Peak | 94.3 | 54.2 (46.2-62.2) | +40.1 |
-| 40-2 Grizzly Frontier | 40 The Sundered Peak | 89.5 | 50.9 (42.9-58.9) | +38.6 |
-| 40-4 Shrine Steps | 40 The Sundered Peak | 79.8 | 44.3 (36.3-52.3) | +35.5 |
-| 40-8 The Iron Cataphract | 40 The Sundered Peak | 62.3 | 31.2 (23.2-39.2) | +31.1 |
-| 40-3 Panther Ledge | 40 The Sundered Peak | 61.5 | 47.6 (39.6-55.6) | +13.9 |
-| 40-7 The Mountain Ram | 40 The Sundered Peak | 47.5 | 34.5 (26.5-42.5) | +13 |
-| 40-6 The Constrictor Sovereign | 40 The Sundered Peak | 44.3 | 37.8 (29.8-45.8) | +6.5 |
-| 40-5 Cave Warlord's Guard | 40 The Sundered Peak | 40.8 | 41.1 (33.1-49.1) | -0.3 |
+| map | curve fights | in band | within 10 | beyond 20 | mean gap |
+|---|---|---|---|---|---|
+| 40 The Sundered Peak | 10 | 2 | 2 | 6 | 27.4 |
+| side 40 Volcano Lair | 0 | 0 | 0 | 0 | - |
+| 41 The Goldfeather Siege | 8 | 3 | 5 | 0 | -4.8 |
+| 42 Goldfeather Keep | 8 | 0 | 0 | 5 | 28.4 |
+| 43 Wolfsbane Tundra | 8 | 1 | 1 | 4 | 19.1 |
+| side 43 The Ice Floes | 5 | 0 | 0 | 5 | 39.3 |
+| 44 The Ice Hollow | 7 | 0 | 0 | 7 | 40.1 |
+| 45 Rimefire Springs | 8 | 2 | 2 | 6 | 34.1 |
+| 46 Eyrie Heights | 10 | 1 | 1 | 9 | 38.0 |
+| 47 Bamboo Forest | 7 | 1 | 1 | 5 | 25.4 |
+| 48 The Caravan Market | 7 | 2 | 2 | 5 | 30.6 |
+| 49 The Old Bramble | 4 | 0 | 0 | 4 | 64.5 |
+| 51 Waterfall Gorge | 7 | 0 | 0 | 6 | 31.8 |
+| 52 Jungle River | 7 | 0 | 0 | 6 | 28.1 |
+| 53 Storm Night | 7 | 3 | 3 | 0 | -6.6 |
+| 54 The Basalt Steps | 10 | 0 | 0 | 10 | 54.1 |
+| 55 Eye of the Volcano | 7 | 0 | 0 | 7 | 60.0 |
+| 56 The Open Blue | 5 | 0 | 0 | 5 | 60.4 |
+| **all** | 125 | 15 | 17 | 90 | |
