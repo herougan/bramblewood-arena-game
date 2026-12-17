@@ -1,0 +1,210 @@
+{
+ "note": "BALROAD13 2026-12-17: Maps 38-40 reference decks rebuilt on the walk (gauntlet run 49934511478, tools/road50/gh_refdecks_2026_12_17.js, skirmish_pass decks --pool=walk)",
+ "pool": "walk",
+ "road": {
+  "38": {
+   "pool": 577,
+   "score": 91.7,
+   "cards": [
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 3
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "n": 1
+    },
+    {
+     "id": "ghost-crayfish",
+     "name": "Cave Crayfish",
+     "n": 3
+    },
+    {
+     "id": "cave-flitter",
+     "name": "Cave Flitter",
+     "n": 1
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "n": 1
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "n": 1
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 1
+    },
+    {
+     "id": "blobfish",
+     "name": "Pressure Blobfish",
+     "n": 1
+    }
+   ],
+   "level": 7.14,
+   "generated": "2026-12-16"
+  },
+  "39": {
+   "pool": 591,
+   "score": 94.1,
+   "cards": [
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "red-billed-chough",
+     "name": "Red-billed Chough",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "alpine-swift",
+     "name": "Alpine Swift",
+     "n": 1
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 2
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "n": 2
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "n": 1
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "otter-scout",
+     "name": "Otter Scout",
+     "n": 1
+    }
+   ],
+   "level": 7.32,
+   "generated": "2026-12-16"
+  },
+  "40": {
+   "pool": 602,
+   "score": 85.8,
+   "cards": [
+    {
+     "id": "alpine-marmot",
+     "name": "Alpine Marmot",
+     "n": 1
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "n": 2
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Hooded Pitohui",
+     "n": 1
+    },
+    {
+     "id": "owl-fletcher",
+     "name": "Owl Fletcher",
+     "n": 1
+    },
+    {
+     "id": "red-billed-chough",
+     "name": "Red-billed Chough",
+     "n": 1
+    },
+    {
+     "id": "riverstone-slinger",
+     "name": "Riverstone Slinger",
+     "n": 3
+    },
+    {
+     "id": "shellwright-apprentice",
+     "name": "Shellwright Apprentice",
+     "n": 4
+    },
+    {
+     "id": "snowshoe-hare",
+     "name": "Snowshoe Hare",
+     "n": 1
+    },
+    {
+     "id": "alpine-swift",
+     "name": "Alpine Swift",
+     "n": 1
+    },
+    {
+     "id": "cave-bat-swarm",
+     "name": "Cave Bat Swarm",
+     "n": 2
+    },
+    {
+     "id": "guano-beetle",
+     "name": "Guano Beetle",
+     "n": 2
+    },
+    {
+     "id": "cave-pseudoscorpion",
+     "name": "Pseudoscorpion",
+     "n": 1
+    }
+   ],
+   "level": 7.5,
+   "generated": "2026-12-16"
+  }
+ }
+}
