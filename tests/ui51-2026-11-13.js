@@ -25,9 +25,13 @@ ok(/const newArt = v=>\{[^\n]*applyArtReview\(editingCard, false\)[^\n]*rs\.valu
 t = open('canonical/cards.json', encoding='utf-8').read(); cid = json.loads(t)[3]['id']; k = '"id": "%s",' % cid
 r = t.replace(k, k + '\\n    "artReview": {\\n      "status": "rejected",\\n      "reason": "blurry"\\n    },', 1)
 c = [x for x in json.loads(a2.set_art(r, cid, 'n.png')) if x['id'] == cid][0]
-print(json.dumps({'gone': 'artReview' not in c, 'art': c['art'], 'may': a2.may_replace(r, cid), 'mayNo': a2.may_replace(t, cid), 'force': a2.may_replace(t, cid, True)}))`;
+import tempfile, base64, os
+td = tempfile.mkdtemp(); png = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==')
+c2 = [x for x in json.loads(a2.set_art(r, cid, 'data:image/png;base64,' + base64.b64encode(png).decode(), td)) if x['id'] == cid][0]  # SHRINK4 (2026-12-18): a URI in, the path out, the file written (temp dir)
+print(json.dumps({'uriPath': c2['art'] == 'art/cards/%s.png' % cid, 'uriFile': open(os.path.join(td, c2['art']), 'rb').read() == png, 'gone': 'artReview' not in c, 'art': c['art'], 'may': a2.may_replace(r, cid), 'mayNo': a2.may_replace(t, cid), 'force': a2.may_replace(t, cid, True)}))`;
   let o = null; try{ o = JSON.parse(cp.execFileSync('python3', ['-c', py], {cwd: ROOT, encoding: 'utf8'}).trim().split('\n').pop()); }catch(e){ console.log('  (python check failed: ' + e.message.slice(0, 120) + ')'); }
   ok(o && o.gone && o.art === 'n.png', '1 set_art writes the art and drops artReview ' + JSON.stringify(o));
+  ok(o && o.uriPath && o.uriFile, '1 set_art: a data URI in -> art/cards/<id>.png out, and the file is written (SHRINK4)');
   ok(o && o.may === true && o.mayNo === false && o.force === true, '1 may_replace: only art rejected with a reason, or --force');
   ['art2_import_2026_10_29', 'art7_import_2026_11_03', 'art8_import_2026_11_03', 'art9_import_2026_11_05', 'art12_import_2026_11_12'].forEach(f=>{ const t = rd('tools/art/' + f + '.py');
     ok(/'--force'/.test(t) && /may_replace\(text, cid, a\.force\)/.test(t), `1 ${f}: --force and the may_replace skip before the picture is written`); }); }

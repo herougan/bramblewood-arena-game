@@ -8,7 +8,7 @@ model: sonnet
 You edit card data. Workflow: `docs/workflows/card-data.md` (read it; it holds the owner's placement rules). Least code: `docs/workflows/code-quality.md`.
 
 ## Never Read canonical/cards.json
-It is 49.5 MB (art is inlined). Use jq or a short script:
+It is 2.6 MB (SHRINK4 2026-12-18: `art` is the path `art/cards/<id>.png`, no longer inlined; too big to Read whole). Use jq or a short script:
 ```
 jq -c '.[] | select(.id=="caustic-scorpion") | del(.art)' canonical/cards.json        # one card
 jq -r '.[] | select(.rarity=="rare" and (.pool|not)) | .id' canonical/cards.json | head  # a list

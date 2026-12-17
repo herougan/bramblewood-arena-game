@@ -31,7 +31,7 @@ LIST.forEach(id=>{ const c = byId[id]; if(!c) return ok(false, id + ' exists');
   ok(c.easterEgg === true && c.source && c.source.kind === 'easteregg', `${id}: easterEgg flag and source easteregg`);
   ok((typeof c.animal === 'string' && c.animal) || c.cardType === 'equipment', `${id}: has an animal field (an item: none needed, UT's rule)`);   // 2026-10-19 (UT merge)
   // 2026-11-04 (TESTFIX1): the eggs were painted on 2026-11-02 by ART5 (owner JJ9: art for the 121 cards that had none); a placeholder emoji or painted art
-  ok(c.icon && (id === 'creeper' ? /^data:image\/png;base64,/.test(c.art || '') : (!c.art || /^data:image\/png;base64,/.test(c.art))), id === 'creeper' ? 'creeper: its old art is back (2026-10-19, package EQ, owner: "We can use the existing creeper art.")' : `${id}: a placeholder emoji, no art yet`);
+  ok(c.icon && (id === 'creeper' ? ((a)=>/^art\/cards\/[\w-]+\.png$/.test(a||'')&&require('fs').existsSync(require('path').join(__dirname,'..',a)))(c.art) : (!c.art || ((a)=>/^art\/cards\/[\w-]+\.png$/.test(a||'')&&require('fs').existsSync(require('path').join(__dirname,'..',a)))(c.art))), id === 'creeper' ? 'creeper: its old art is back (2026-10-19, package EQ, owner: "We can use the existing creeper art.")' : `${id}: a placeholder emoji, no art yet`);
   ok(/package EE/.test(c.creatorNote || '') && /N = [\d.]+; S = /.test(c.creatorNote), `${id}: creatorNote shows the budget`);
   ok(c.locked === true, `${id}: locked`); });
 ok(byId.terraumbra && byId.terraumbra.mechanicLine === 'evolution' && byId.terraumbra.cardType === 'equipment', 'Terraumbra: an Evomax (evolution) equipment card');

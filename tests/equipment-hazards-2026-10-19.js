@@ -174,7 +174,7 @@ const hz = (e, P, pid, id, tpid, sl)=>{ fresh(P[pid]); const u = give(P[pid], id
   ok(/EASTER_EGG_IDS = \[[^\]]*'bucketknee-wolf'/.test(R('arena_app.js')), '8. it is on EASTER_EGG_IDS');
   ['frost-slick', 'magma-vent', 'bog-seep', 'miasma', 'rockfall'].forEach(id=>{ const c = by[id];
     ok(c.cardType === 'spell' && c.spell.do === 'hazard' && c.hazard && ['ice', 'lava', 'poison', 'gas', 'rubble'].includes(c.hazard.kind) && ['uncommon', 'rare'].includes(c.rarity) && !c.source, `8. ${id}: a hazard spell, Uncommon or Rare, no source`); });
-  ok(/^data:image\/png;base64,/.test(by.creeper.art || '') && by.creeper.art === 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'art/cards/creeper.png')).toString('base64'), '8. Creeper wears its old art again (art/cards/creeper.png)');
+  ok(by.creeper.art === 'art/cards/creeper.png' && fs.existsSync(path.join(ROOT, 'art/cards/creeper.png')), '8. Creeper wears its old art again (art/cards/creeper.png; SHRINK4: a path)');
   const sk = JSON.parse(R('canonical/skill-costs.json')).skills.map(s=> s.id);
   ['weaponMaster', 'pry', 'hazardIce', 'hazardRubble'].forEach(k=> ok(sk.includes(k), `8. skill-costs.json has ${k}`));
   ok(JSON.parse(R('canonical/skill-costs.json')).triggers.some(t=> t.id === 'onEnterSlot'), '8. skill-costs.json has the On Enter Slot trigger');

@@ -9,7 +9,7 @@ Rough costs: about 4 characters per token for prose and code; a picture costs ab
 | `arena_template.html` | 15.6k lines, 216 chars a line | 2,000 lines ≈ 108k | grep the selector (cut to 200 chars), read 30 lines | ≈ 1.5k |
 | `bramblewood-engine.js` | 12.4k lines, its header alone 120 lines | 2,000 lines ≈ 52k | grep the function, read 80 | ≈ 2k |
 | `docs/code-map.md` | 43 KB | ≈ 11k | `docs/guides/arena-app-index.md` (7.6 KB, names only) | ≈ 2k |
-| `canonical/cards.json` | 49.5 MB (art inlined) | impossible | jq, one card without `art` (command 1 below) | ≈ 300 |
+| `canonical/cards.json` | 2.6 MB (art is a path since SHRINK4) | impossible | jq, one card without `art` (command 1 below) | ≈ 300 |
 | `docs/CHANGELOG.md` | 1.27 MB | | `head -30` to add an entry; `grep -n "Package XX"` to find one | small |
 | `docs/decisions.json` | 0.9 MB | | jq select (command 2 below) | small |
 | `docs/action-items.md` | 223 KB | ≈ 55k | `grep -n "ITEM-ID" docs/action-items.md` | small |

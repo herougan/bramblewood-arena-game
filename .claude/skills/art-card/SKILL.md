@@ -10,7 +10,7 @@ Package ARTSKILL1, 2026-12-09. Owner 12-09 08:18: "art is quite random in qualit
 ## What the game draws
 | | Creature card | Castle card | Raid boss / NPC |
 |---|---|---|---|
-| File | `art/cards/<id>.png`, the same PNG as a data URI in that card's `art` in `canonical/cards.json` (canonical), built `assets/cards/` | data URI in `canonical/characters.json`, built `assets/castles/` | `art/raids/<id>.png`, `art/npc/<speaker>.png` |
+| File | `art/cards/<id>.png`, the path `art/cards/<id>.png` in that card's `art` in `canonical/cards.json` (SHRINK4 2026-12-18: no data URI there; write art only through `tools/card_art.py` `set_art_file`, and `python3 tools/card_art.py --check` must pass), built `assets/cards/` | data URI in `canonical/characters.json`, built `assets/castles/` | `art/raids/<id>.png`, `art/npc/<speaker>.png` |
 | Size | **256 x 256**, made as 128 x 128 doubled nearest (pixel grid x2) | 128 x 128 (64 px art doubled) | 128 x 128 (64 px art doubled) |
 | Colours | palette PNG, **256 or fewer** (golden set 28-256) | 32 | 32 |
 | Shown | `.card-tile .ico .card-art-img{object-fit:cover; image-rendering:pixelated}` in a 4:5 tile | the same card tile (`opts.isCastle`) | raid panel square; NPC `.dlg-portrait` a **40 px circle** (30 px in the dialogue dock) |

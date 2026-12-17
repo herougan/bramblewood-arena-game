@@ -37,7 +37,7 @@ const ids = new Set(); cards.forEach(c=> ids.add(c.numericId)); ok(ids.size === 
 const prompts = R('docs/art-style-prompts.md'), BANNED = ['no clothes', 'spiked', 'studded', 'monitor', 'sperm', 'corpse', 'sword', 'spear', 'axe', 'dagger', 'bow and arrow', 'weapon', 'blade'];
 NEW.forEach(s=>{ const c = byId[s.id]; ok(!!c, `${s.id}: in cards.json`); if(!c) return;
   ok(s.fx.every(k=> c.effects && c.effects[k]) && Object.keys(c.effects).length === 2, `${s.id}: carries ${s.fx.join(' + ')} (two skills)`);
-  ok(/^data:image\/png;base64,/.test(c.art || "") && !!c.icon, `${s.id}: has its ART9 card art and keeps its icon`); // 2026-11-05 (ART9): the art came in; was "the emoji placeholder"
+  ok(((a)=>/^art\/cards\/[\w-]+\.png$/.test(a||'')&&require('fs').existsSync(require('path').join(__dirname,'..',a)))(c.art) && !!c.icon, `${s.id}: has its ART9 card art and keeps its icon`); // 2026-11-05 (ART9): the art came in; was "the emoji placeholder"
   // 2026-11-12 (TESTFIX1): SKIR3 cut the side lists to the owner's picks (3 own cards each) and both cards left play. An out-of-play card ('unplaced') carries
   // the unattainable flag, sits on no list and is exempt from the budget (LMP.budgetHold); a card still on a list keeps every original check
   const outOfPlay = require(path.join(ROOT, 'tools', 'lib_map_pools.js')).budgetHold(s.id) === 'unplaced';

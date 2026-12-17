@@ -131,10 +131,10 @@ ok(/\nconst DECK_PROMPT_FLOORS = \[/.test(src) && /level = collectionStats\(\)\.
   // main map's decks without it (off their list); it walks in the Pale Desert's skirmishes
   const mpd = CONQUEST_MAPS.find(m=> m.id === 'mpd');
   ok(md.nodes.concat((mpd && mpd.nodes) || []).some(n=> n.kind === 'skirmish' && (n.deck || {}).dromedary > 0), '8. ...and it walks in a Glass Dunes deck (or its side map, the Pale Desert: BAL16)');
-  ok(typeof d.art === 'string' && d.art.startsWith('data:image/png;base64,'), '8. its art is embedded (wire_art)');
+  ok(d.art === 'art/cards/' + d.id + '.png', '8. its art is the card file path (wire_art; SHRINK4 2026-12-18: was embedded)');
   const png = fs.readFileSync(path.join(ROOT, 'art/cards/dromedary.png'));
   ok(png.readUInt32BE(16) === 256 && png.readUInt32BE(20) === 256 && png[25] === 3, '8. art/cards/dromedary.png is 256×256, palette (256 colours)');
-  ok(d.art === 'data:image/png;base64,' + png.toString('base64'), '8. the embedded art is that file');
+  ok(fs.readFileSync(path.join(ROOT, d.art)).equals(png), '8. the art path holds that file');
   CODES.forEach(c=>{ const P = readJSON(`lang/cards/${c}.json`); ok(typeof P.Dromedary === 'string' && P.Dromedary && P.Dromedary !== 'Dromedary' || (c === 'tl' && P.Dromedary), `8. lang/cards/${c}.json names it (${P.Dromedary})`); }); }
 
 console.log(fail ? `decisions-2026-10-18: ${fail} of ${checks} checks FAILED` : `decisions-2026-10-18: all ${checks} checks pass`);

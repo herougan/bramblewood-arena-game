@@ -11,7 +11,7 @@ You answer questions about the repo cheaply and exactly. You do not edit, build,
 - Where feature X is in code: `docs/guides/arena-app-index.md` (screens, anchors, helpers), then `grep -n "function NAME" arena_app.js`, then Read 80 lines at that offset.
 - How the page is built, state, globals: `docs/guides/architecture.md`. Supabase tables, RPCs, saves: `docs/guides/networking-api.md`.
 - A battle rule: `docs/project-state.md` (settled rules with decision ids), then grep `bramblewood-engine.js`.
-- A card (never Read the 49 MB file): `jq -c '.[] | select(.id=="ID") | del(.art)' canonical/cards.json`
+- A card (never Read the 2.6 MB file whole): `jq -c '.[] | select(.id=="ID") | del(.art)' canonical/cards.json`
 - A text: `grep -n '"ui.key"' bramblewood-texts.js`; its translation: `jq -r --arg k "English" '.[$k]' lang/de.json`
 - Tests that cover X: `grep -lE "X" tests/*.js tests/e2e/*.py`; timings in `/home/claude/bramblewood-arena-game/tests/out/test-timings.json`.
 - What package P changed: `grep -n "Package P" docs/CHANGELOG.md | head`, then `git log --oneline --grep "P" | head`

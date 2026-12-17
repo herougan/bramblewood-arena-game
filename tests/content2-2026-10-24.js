@@ -49,7 +49,7 @@ for(const s of C2.NEW){ const c = by[s.id];
   // 2026-11-12 (TESTFIX1): the Driftwood Crab is an owner card now (his live edit folded by CONTENT12: Guardian + Crab Claws + On Attacked Lumber); the two-skill rule binds the cards CONTENT2 made
   ok(skillCount(c.effects) <= 2 || require(path.join(ROOT, 'tools', 'pipeline', 'config.json')).refit.ownerCards.includes(s.id), `${s.id}: two skills at most (${JSON.stringify(c.effects)})`);
   ok(c.attack >= 1 && c.health >= 1 && /Fit: the formula line/.test(c.creatorNote || ''), `${s.id}: fitted by the formula (${c.attack}/${c.health})`);
-  ok(!c.art || /^data:image\/png;base64,/.test(c.art), `${s.id}: placeholder art (its emoji ${c.icon}), or its painted art since (2026-11-04 TESTFIX1: ART2 painted them on 10-29)`);
+  ok(!c.art || ((a)=>/^art\/cards\/[\w-]+\.png$/.test(a||'')&&require('fs').existsSync(require('path').join(__dirname,'..',a)))(c.art), `${s.id}: placeholder art (its emoji ${c.icon}), or its painted art since (2026-11-04 TESTFIX1: ART2 painted them on 10-29)`);
   if(s.place){ const [map, tier] = s.place;
     // 2026-11-05 (CONTENT10, LISTFIX2-1 b): the Driftwood Crab is 2-5's skirmish reward now (for the Grey Seal Bull), a reward of the same map
     const c10 = s.id === 'driftwood-crab' && c.source && c.source.kind === 'map' && c.source.id === map && c.source.node === '2-5';

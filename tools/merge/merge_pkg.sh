@@ -47,6 +47,8 @@ if ((conflicted)); then
     python3 tools/code_map.py >/dev/null && git add -- docs/code-map.md docs/guides/arena-app-index.md || { echo "code_map.py FAILED: fix the cause, then rerun this script to resume"; exit 7; }
   fi
 fi
+# 2026-12-18 (SHRINK4): a branch cut before the flip can bring a data-URI art back; this turns it into art/cards/<id>.png (a no-op when none)
+python3 tools/card_art.py --migrate || { echo "card_art --migrate FAILED"; exit 4; }
 node tools/merge/prune_ui_lang.js
 python3 assemble_arena.py >/dev/null && mv bramblewood-arena.html index.html || { echo "BUILD FAILED"; exit 3; }
 for f in lang/*.json lang/ui/*.json canonical/*.json; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || { echo "BAD JSON $f"; exit 4; }; done

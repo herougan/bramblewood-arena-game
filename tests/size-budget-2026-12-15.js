@@ -5,12 +5,14 @@
 // measures as .gz, read through tools/lib/gzfs.js; doc pictures WebP; the old hub/ copy and the WAV samplers out).
 // Fails: above CAP_MB tracked; a PNG / JPG / GIF in docs/screens (WebP only, docs/screens/README.md); a tracked picture under tests/
 // (tests write pictures to tests/out/); a new file over 10 MB. The brief's 400 MB is the target, printed, not enforced: what is left
-// above it is game data (canonical/cards.json holds 49 MB of inline art), balance files tests read by name, and doc pictures.
+// above it is game data, balance files tests read by name, and doc pictures.
+// 2026-12-18 (package SHRINK4): the card art left canonical/cards.json (51.6 -> 2.6 MB; art is a path to art/cards/<id>.png), so cards.json is no longer
+// allowed over 10 MB, and no data-URI art may come back (tools/card_art.py --check; an old import or fold tool would re-add it, --migrate repairs).
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const CAP_MB = 500, TARGET_MB = 400, BIG = 10e6;
-const BIG_OK = new Set(['canonical/cards.json']); // over 10 MB on purpose (the card data and its art)
+const BIG_OK = new Set([]); // 2026-12-18 (SHRINK4): cards.json is under 10 MB now; nothing is over 10 MB on purpose
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const files = cp.execFileSync('git', ['ls-files', '-z'], {cwd: ROOT, encoding: 'utf8', maxBuffer: 64e6}).split('\0').filter(Boolean);
 let total = 0; const big = [], by = {};
@@ -28,6 +30,7 @@ ok(!shotsBad.length, `docs/screens keeps WebP only (python3 tools/agent/webp.py 
 const testPics = files.filter(f=> f.startsWith('tests/') && /\.(png|jpe?g|gif|webp)$/i.test(f));
 ok(!testPics.length, `tests write pictures to tests/out/ (gitignored), not into the repo: ${testPics.slice(0, 5).join(', ')}`);
 ok(!big.length, `no tracked file over 10 MB besides ${[...BIG_OK].join(', ')}: ${big.join(', ')}`);
+{ const r = cp.spawnSync('python3', ['tools/card_art.py', '--check'], {cwd: ROOT, encoding: 'utf8'}); ok(r.status === 0, 'card art is a path to an existing file, never a data URI (python3 tools/card_art.py --migrate): ' + (r.stdout || '').split('\n').slice(0, 3).join(' | ')); }
 ok(fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n').includes('tests/out/'), 'tests/out/ is gitignored');
 console.log(`size-budget: ${n - fail}/${n} passed`);
 process.exit(fail ? 1 : 0);

@@ -48,8 +48,9 @@ def _scan(text):
     """[(id, uri_start, uri_end)] of every data-URI art line in cards.json text (2-space list, 4-space keys)."""
     out = []
     for m in re.finditer(r'\n    "art": "(data:image/[a-z+]+;base64,[^"]*)"', text):
-        i = text.rfind('\n    "id": "', 0, m.start())
-        cid = re.match(r'\n    "id": "([^"]+)"', text[i:]).group(1)
+        b = text.rfind('\n  {\n', 0, m.start())   # the card's own block (a few cards list "art" before "id")
+        e = text.find('\n  }', m.end())
+        cid = re.search(r'\n    "id": "([^"]+)"', text[b:e]).group(1)
         out.append((cid, m.start(1), m.end(1)))
     return out
 
