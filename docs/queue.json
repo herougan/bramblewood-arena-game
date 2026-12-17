@@ -1313,9 +1313,9 @@
    "log": "/home/claude/wt-tut2sloth/.agent.log",
    "status": "running",
    "started": "2026-12-18T07:00:56",
-   "updated": "2026-12-18T07:00:56",
+   "updated": "2026-12-18T07:20:25",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "SHRINK4-PLAN",
@@ -1325,9 +1325,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/shrink4plan.md",
    "log": "/home/claude/wt-shrink4/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T07:00:56",
-   "updated": "2026-12-18T07:10:03",
+   "updated": "2026-12-18T07:13:28",
    "last_log_line": "",
    "review": "SHIP"
   }

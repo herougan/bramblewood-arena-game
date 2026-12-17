@@ -1,0 +1,184 @@
+{
+ "_about": "2026-12-18 TUT2-SLOTH: Ancient Sloth Titan (not an owner card; refit.roadLifts BALROAD14, Map 40). tut2 check 5 failed: Level 1 9/32 2A+H+S 65.1 > N 64.65. Fix: Level 1 9/31, levelBonus 2 Health +1 -> +2, Levels 2-10 unchanged. Card power: node tools/card_balance.js 400 --v3 --scope=all --only=ancient-sloth-titan --workers=1 (before and after). Road: GitHub road-measure.yml run 50180826451 on tut2sloth-try, only m11, maxmap 40, 400 games, seed 7300 (docs/balance/skirmish-pass-tut2sloth-7300.jsonl), compared with the cached docs/balance/skirmish-pass-balroad16-applied-7300.jsonl.gz: every Map 40 row identical.",
+ "budgetUse": {
+  "before": {
+   "1": "9/32 65.1/64.65 100.7%",
+   "2": "9/33 98.9%",
+   "4": "10/34 98.5%",
+   "7": "11/37 97.9%",
+   "10": "11/41 97.1%"
+  },
+  "after": {
+   "1": "9/31 64.1/64.65 99.1%",
+   "2": "9/33 98.9%",
+   "4": "10/34 98.5%",
+   "7": "11/37 97.9%",
+   "10": "11/41 97.1%"
+  }
+ },
+ "liftVsPreBalroad14": "3A+H at Level 1 52 -> 58 (+11.5%), Level 2 53 -> 60 (+13.2%), Level 9 67 -> 74 (+10.4%): inside BALROAD16's +15% at every level",
+ "cardPower": {
+  "before_9_32": {
+   "attack": 9,
+   "health": 32,
+   "winRate": 34.2,
+   "advRate": 4.9,
+   "played": 177,
+   "games": 400,
+   "power": 19.6,
+   "verdict": "weak",
+   "band": [
+    35,
+    60
+   ],
+   "budget": {
+    "N": 64.65,
+    "S": 6.1,
+    "x1": 65.1,
+    "x2": 297.3,
+    "N2": 729.11,
+    "ok": false
+   },
+   "map": 40,
+   "measuredAt": 1,
+   "forBudget": -44.1
+  },
+  "after_9_31": {
+   "attack": 9,
+   "health": 31,
+   "winRate": 34.2,
+   "advRate": 4.9,
+   "played": 177,
+   "games": 400,
+   "power": 19.6,
+   "verdict": "weak",
+   "band": [
+    35,
+    60
+   ],
+   "budget": {
+    "N": 64.65,
+    "S": 6.1,
+    "x1": 64.1,
+    "x2": 288.3,
+    "N2": 729.11,
+    "ok": true
+   },
+   "map": 40,
+   "measuredAt": 1,
+   "forBudget": -44.1
+  }
+ },
+ "road7300": [
+  {
+   "code": "40-1",
+   "name": "Silverback Watch",
+   "kind": "skirmish",
+   "win": 94.3,
+   "target": 54.2,
+   "lo": 46.2,
+   "hi": 62.2,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-2",
+   "name": "Grizzly Frontier",
+   "kind": "skirmish",
+   "win": 89.5,
+   "target": 50.9,
+   "lo": 42.9,
+   "hi": 58.9,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-3",
+   "name": "Panther Ledge",
+   "kind": "skirmish",
+   "win": 61.5,
+   "target": 47.6,
+   "lo": 39.6,
+   "hi": 55.6,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-4",
+   "name": "Shrine Steps",
+   "kind": "skirmish",
+   "win": 79.8,
+   "target": 44.3,
+   "lo": 36.3,
+   "hi": 52.3,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-5",
+   "name": "Cave Warlord's Guard",
+   "kind": "elite",
+   "win": 40.8,
+   "target": 41.1,
+   "lo": 33.1,
+   "hi": 49.1,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-6",
+   "name": "The Constrictor Sovereign",
+   "kind": "elite",
+   "win": 44.3,
+   "target": 37.8,
+   "lo": 29.8,
+   "hi": 45.8,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-7",
+   "name": "The Mountain Ram",
+   "kind": "elite",
+   "win": 47.5,
+   "target": 34.5,
+   "lo": 26.5,
+   "hi": 42.5,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-8",
+   "name": "The Iron Cataphract",
+   "kind": "elite",
+   "win": 62.3,
+   "target": 31.2,
+   "lo": 23.2,
+   "hi": 39.2,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-9",
+   "name": "The Ancient Sloth Titan",
+   "kind": "boss",
+   "win": 71.5,
+   "target": 26.7,
+   "lo": 18.7,
+   "hi": 34.7,
+   "games": 400,
+   "seed": 7300
+  },
+  {
+   "code": "40-10",
+   "name": "The Cave Warlord",
+   "kind": "worldboss",
+   "win": 69.3,
+   "target": 18.8,
+   "lo": 10.8,
+   "hi": 26.8,
+   "games": 400,
+   "seed": 7300
+  }
+ ]
+}
