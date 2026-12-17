@@ -5917,5 +5917,21 @@
  "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.": "온통 얼음: 유닛에 대한 공격이 {n}% 확률로 빗나가고, 발동 및 적중 시 효과는 {n}% 확률로 실패합니다.",
  "Swings and triggers fail {n}%": "공격과 발동이 {n}% 확률로 실패",
  "New bramble: {name}": "새 가시덤불: {name}",
- "Beat Map {n}'s last fight to unlock": "맵 {n}의 마지막 전투에서 이겨 잠금 해제"
+ "Beat Map {n}'s last fight to unlock": "맵 {n}의 마지막 전투에서 이겨 잠금 해제",
+ "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.": "때까치 선봉대는 봄비 속에서 싸워요. 모든 유닛이 매 라운드 2씩 회복하죠. 작은 상처는 공짜로 낫습니다.",
+ "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.": "엉겅퀴 숲은 시간이 묘해요. 낮, 밤, 낮, 밤, 그다음 황혼, 그러면 모두 깨어 있죠.",
+ "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.": "클로버는 예쁜데 하늘은 끔찍하죠. 2라운드부터 양쪽 유닛 하나씩에 번개가 내리칩니다.",
+ "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.": "여기 게들은 모두 저금을 두르고 있어요. 갑옷은 공격, 화살, 뱉기를 줄여 주죠. 마법은 그냥 지나갑니다.",
+ "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.": "여기 비버들은 물 볼트를 뱉어요. 젖은 유닛은 번개 피해를 1 더 받고, 폭풍도 실제로 옵니다.",
+ "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.": "사방이 날개라서 도둑갈매기와 매는 재주를 익혔어요. 공중전 달인은 비행 유닛을 더 세게 칩니다.",
+ "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.": "늪의 시세는 이렇죠. 독성은 근접 공격마다 독을 더하고, 치료 유닛은 제값을 합니다.",
+ "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.": "늙은 딱턱이네에선 발밑을 조심하세요. 2라운드부터 낙우송 무릎뿌리가 양쪽 유닛 하나씩을 거미줄처럼 붙잡습니다.",
+ "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.": "칠흑 늪지 공기에선 치료가 잘 팔려요. 2라운드부터 늪 열병이 매 라운드 각 유닛에 독 1을 줄 수 있습니다.",
+ "Eyes in the Water at the King's. From round 2, two a side are Frightened and skip attacking.": "악어왕에겐 물속의 눈이 있어요. 2라운드부터 양쪽 유닛 둘씩이 겁에 질려 공격하지 못합니다.",
+ "Mushroom folk sell powders, not punches: Poison or Sleep, after the arrows, never damage.": "버섯 족은 주먹이 아니라 가루를 팔아요. 화살 뒤에 독이나 수면을 주고, 피해는 주지 않죠.",
+ "Every 2 rounds the Monarch's Funky Spores leave two a side Asleep, Confused or Poisoned.": "2라운드마다 군주의 펑키 포자가 양쪽 유닛 둘씩을 수면, 혼란, 독 상태로 만듭니다.",
+ "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.": "이 아래선 양초를 팔지 않아요. 어둠에 눈먼 유닛은 4번에 1번 빗나가죠, 조명이 우리 편을 밝히기 전까지는요.",
+ "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.": "파수꾼에겐 칠흑이 깔려 있어요. 어둠에 눈먼 유닛은 2번에 1번 빗나가죠. 어둠은 반향정위를 속이지 못합니다.",
+ "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.": "이 정원 울타리는 손이 거칠어요. 2라운드부터 가시덤불이 양쪽 유닛 하나씩을 휘감아 행동의 절반이 실패합니다.",
+ "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it.": "여왕의 비스듬한 길을 조심하세요. 그 위에 선 유닛은 맞으면 피해를 2 더 받아요. 거기 서 있지 마세요."
 }

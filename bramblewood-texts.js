@@ -4661,7 +4661,23 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sliptxt1-text": "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.",
   "ui.sliptxt1-short": "Swings and triggers fail {n}%",
   "ui.brunlock2-new": "New bramble: {name}",
-  "ui.brunlock2-lock": "Beat Map {n}'s last fight to unlock"
+  "ui.brunlock2-lock": "Beat Map {n}'s last fight to unlock",
+  "ui.s1l-m0e": "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.",
+  "ui.s1l-m1a": "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.",
+  "ui.s1l-m2a": "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.",
+  "ui.s1l-m3a": "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.",
+  "ui.s1l-m4a": "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.",
+  "ui.s1l-m5a": "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.",
+  "ui.s1l-m6a": "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.",
+  "ui.s1l-m6e": "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.",
+  "ui.s1l-m7a": "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.",
+  "ui.s1l-m7e": "Eyes in the Water at the King's. From round 2, two a side are Frightened and skip attacking.",
+  "ui.s1l-m8a": "Mushroom folk sell powders, not punches: Poison or Sleep, after the arrows, never damage.",
+  "ui.s1l-m8e": "Every 2 rounds the Monarch's Funky Spores leave two a side Asleep, Confused or Poisoned.",
+  "ui.s1l-m9a": "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.",
+  "ui.s1l-m9e": "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.",
+  "ui.s1l-m10a": "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.",
+  "ui.s1l-m10e": "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

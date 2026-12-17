@@ -5917,5 +5917,21 @@
  "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.": "எங்கும் பனி: அலகுகள் மீதான தாக்குதல்கள் {n}% தவறும்; தூண்டுதல்களும் தாக்கு விளைவுகளும் {n}% தோற்கும்.",
  "Swings and triggers fail {n}%": "அடிகளும் தூண்டுதல்களும் {n}% தோற்கும்",
  "New bramble: {name}": "புதிய முட்புதர்: {name}",
- "Beat Map {n}'s last fight to unlock": "திறக்க வரைபடம் {n}-இன் கடைசிச் சண்டையை வெல்லுங்கள்"
+ "Beat Map {n}'s last fight to unlock": "திறக்க வரைபடம் {n}-இன் கடைசிச் சண்டையை வெல்லுங்கள்",
+ "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.": "ஷ்ரைக்கின் முன்னணிப் படை வசந்த மழையில் போரிடும். ஒவ்வோர் அலகும் சுற்றுக்கு 2 குணமாகும். சிறு வெட்டுகள் இலவசமாக ஆறும்.",
+ "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.": "முட்செடிக் காட்டுக்கு விசித்திர நேரம். பகல், இரவு, பகல், இரவு, பிறகு அந்தி, எல்லோரும் விழித்திருப்பார்கள்.",
+ "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.": "அழகான க்ளோவர், மோசமான வானம். சுற்று 2 முதல் இரு பக்கமும் ஓர் அலகை மின்னல் தாக்கும்.",
+ "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.": "இங்கே ஒவ்வொரு நண்டும் தன் சேமிப்பை அணிந்திருக்கும். கவசம் அடி, அம்பு, உமிழ்வைக் குறைக்கும். மாயம் கடந்து போகும்.",
+ "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.": "இங்கே நீர்நாய்கள் நீர் போல்ட்களை உமிழும். நனைந்தவை மின்னலில் 1 கூடுதல் பெறும், புயல்களும் வரும்.",
+ "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.": "எங்கும் இறக்கைகள், அதனால் ஸ்குவாக்களும் பருந்துகளும் ஒரு தொழில் கற்றன. வான்போர் வீரன் பறப்பவற்றை வலிமையாகத் தாக்கும்.",
+ "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.": "சதுப்பு விலைகள்: நஞ்சுள்ளது ஒவ்வொரு அருகடியிலும் நஞ்சைச் சேர்க்கும். குணமாக்கும் அலகு தன் விலையைத் தானே ஈடுசெய்யும்.",
+ "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.": "முதிய கடிவாயனிடம் உன் கால்களைக் கவனி. சுற்று 2 முதல் சைப்ரஸ் முழங்கால்கள் இரு பக்கமும் ஓர் அலகை வலையில் சிக்கவைக்கும்.",
+ "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.": "கருஞ்சேற்றுச் சதுப்பின் காற்றில் குணமாக்கல் விற்கப்படும். சுற்று 2 முதல் சதுப்புக் காய்ச்சல் ஒவ்வோர் அலகுக்கும் சுற்றுக்கு 1 நஞ்சு தரலாம்.",
+ "Eyes in the Water at the King's. From round 2, two a side are Frightened and skip attacking.": "அரசனிடம் நீரில் கண்கள். சுற்று 2 முதல் ஒவ்வொரு பக்கமும் இரண்டு அலகுகள் அஞ்சி தாக்காமல் நிற்கும்.",
+ "Mushroom folk sell powders, not punches: Poison or Sleep, after the arrows, never damage.": "காளான் மக்கள் பொடிகளை விற்கிறார்கள், குத்துகளை அல்ல: அம்புகளுக்குப் பின் நஞ்சு அல்லது உறக்கம், சேதம் ஒருபோதும் இல்லை.",
+ "Every 2 rounds the Monarch's Funky Spores leave two a side Asleep, Confused or Poisoned.": "ஒவ்வொரு 2 சுற்றிலும் மன்னனின் கிறுக்கு வித்துகள் இரு பக்கமும் இரண்டு அலகுகளை உறங்கவோ, குழம்பவோ, நஞ்சூட்டவோ செய்யும்.",
+ "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.": "இங்கே மெழுகுவர்த்தி விற்பதில்லை. இருளில் பார்வையற்ற அலகுகள் 4-இல் 1 முறை தவறும், ஒளியூட்டு உங்கள் பக்கத்தை ஒளிரச்செய்யும் வரை.",
+ "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.": "காவலனிடம் கும்மிருட்டு. இருளில் பார்வையற்ற அலகுகள் 2-இல் 1 முறை தவறும். இருள் எதிரொலி இடமறிதலை ஏமாற்றாது.",
+ "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.": "பிடிக்கும் வேலிகள், இந்தத் தோட்டம். சுற்று 2 முதல் முட்புதர்கள் இரு பக்கமும் ஓர் அலகைச் சிக்கவைக்கும். அதன் பாதி நகர்வுகள் தோற்கும்.",
+ "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it.": "அரசியின் சாய்வுப் பாதையில் கவனம். அங்கு நிற்கும் அலகைத் தாக்கினால் 2 கூடுதல் சேதம். அங்கே நிற்காதே."
 }

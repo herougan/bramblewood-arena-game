@@ -5915,5 +5915,21 @@
  "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.": "遍地是冰：对单位的攻击有{n}%会落空；触发和命中效果有{n}%会失效。",
  "Swings and triggers fail {n}%": "攻击和触发有{n}%失效",
  "New bramble: {name}": "新荆棘：{name}",
- "Beat Map {n}'s last fight to unlock": "击败第{n}张地图的最后一战即可解锁"
+ "Beat Map {n}'s last fight to unlock": "击败第{n}张地图的最后一战即可解锁",
+ "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.": "伯劳先锋队在春雨中作战。每个单位每回合恢复 2 点。小伤口免费愈合。",
+ "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.": "蓟木林的作息很怪。白天、夜晚、白天、夜晚，然后是黄昏，大家都醒着。",
+ "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.": "三叶草很美，天色很糟。从第 2 回合起，闪电会劈中每方各一个单位。",
+ "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.": "这里每只螃蟹都披着自己的积蓄。护甲能削减挥击、箭矢和吐射。魔法直接穿过。",
+ "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.": "这里的河狸会吐水弹。潮湿的单位挨闪电多受 1 点伤害，而且暴风雨真会来。",
+ "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.": "这里到处是翅膀，所以贼鸥和鹰学了一门手艺。空战手对飞行单位打得更重。",
+ "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.": "沼泽的行情：毒性让每次近战攻击附加中毒。带净化的单位自己就能回本。",
+ "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.": "在老咔嚓颚那里留意脚下。从第 2 回合起，落羽杉膝根会缠住每方各一个单位。",
+ "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.": "漆黑泥沼的空气里卖净化。从第 2 回合起，沼泽热病可能每回合给每个单位 1 层中毒。",
+ "Eyes in the Water at the King's. From round 2, two a side are Frightened and skip attacking.": "在鳄王那里有水中之眼。从第 2 回合起，每方各有两个单位受惊，不再攻击。",
+ "Mushroom folk sell powders, not punches: Poison or Sleep, after the arrows, never damage.": "蘑菇族卖的是粉，不是拳头：箭矢之后是中毒或睡眠，从不造成伤害。",
+ "Every 2 rounds the Monarch's Funky Spores leave two a side Asleep, Confused or Poisoned.": "每 2 回合，君主的迷幻孢子会让每方各两个单位陷入睡眠、混乱或中毒。",
+ "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.": "这下面不卖蜡烛。在黑暗中失明的单位有 1/4 概率落空，直到照明点亮你这一方。",
+ "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.": "守卫那里漆黑一片。在黑暗中失明的单位有 1/2 概率落空。黑暗骗不过回声定位。",
+ "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.": "这座花园的树篱爱抓人。从第 2 回合起，荆棘会缠住每方各一个单位，它一半的行动会失败。",
+ "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it.": "留意女王的斜路。打在站在那里的单位身上，多造成 2 点伤害。别停在上面。"
 }

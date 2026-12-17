@@ -5915,5 +5915,21 @@
  "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.": "一面の氷：ユニットへの攻撃は{n}%の確率で外れ、トリガーや命中時効果は{n}%の確率で失敗する。",
  "Swings and triggers fail {n}%": "攻撃とトリガーが{n}%の確率で失敗",
  "New bramble: {name}": "新しいイバラ：{name}",
- "Beat Map {n}'s last fight to unlock": "マップ {n} の最後の戦いに勝つと解放"
+ "Beat Map {n}'s last fight to unlock": "マップ {n} の最後の戦いに勝つと解放",
+ "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.": "モズの先鋒隊は春雨の中で戦う。全ユニットが毎ラウンド2回復する。かすり傷はタダで治る。",
+ "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.": "アザミの森は時間が変だ。昼、夜、昼、夜、そして薄明。みんな起きてる。",
+ "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.": "クローバーはきれいだが、空模様は最悪だ。ラウンド2から、雷が両陣営のユニットを1体ずつ撃つ。",
+ "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.": "ここのカニはみんな貯金を背負ってる。アーマーは攻撃・矢・吐きつけを減らす。魔法は素通りだ。",
+ "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.": "ここのビーバーはウォーターボルトを吐く。濡れたものは雷のダメージが1増えるし、嵐も来る。",
+ "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.": "どこも翼だらけ。だからトウゾクカモメやタカは技を覚えた。空中戦の達人は飛ぶ相手に強く当たる。",
+ "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.": "沼の相場はこうだ。毒性は近接攻撃のたびに毒を足す。治療持ちのユニットは元が取れる。",
+ "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.": "老いたパクリ顎のところでは足元に注意。ラウンド2から、ラクウショウの膝根が両陣営のユニットを1体ずつ絡め取る。",
+ "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.": "漆黒の沼地の空気じゃ治療が売れる。ラウンド2から、沼熱が毎ラウンド各ユニットに毒1を与えることがある。",
+ "Eyes in the Water at the King's. From round 2, two a side are Frightened and skip attacking.": "王のところには水面の目がある。ラウンド2から、両陣営それぞれ2体が怯えて攻撃できなくなる。",
+ "Mushroom folk sell powders, not punches: Poison or Sleep, after the arrows, never damage.": "キノコの民が売るのは粉で、拳じゃない。矢のあとに毒か眠りを与えるが、ダメージは与えない。",
+ "Every 2 rounds the Monarch's Funky Spores leave two a side Asleep, Confused or Poisoned.": "2ラウンドごとに、君主のファンキー胞子が両陣営2体ずつを眠り、混乱、毒のいずれかにする。",
+ "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.": "ここじゃロウソクは売ってない。闇で目の利かないユニットは4回に1回外す。照明が味方を照らすまでな。",
+ "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.": "番人のところは真っ暗闇。闇で目の利かないユニットは2回に1回外す。闇はエコーロケーションを惑わせない。",
+ "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.": "つかみたがりの生け垣だよ、この庭は。ラウンド2から、いばらが両陣営のユニットを1体ずつ絡める。行動の半分は失敗する。",
+ "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it.": "女王の斜めの道に気をつけろ。そこに立つユニットへの攻撃は2多く入る。止まるんじゃないぞ。"
 }

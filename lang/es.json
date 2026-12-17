@@ -5914,5 +5914,21 @@
  "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.": "Hielo por todas partes: los ataques a unidades fallan el {n}% de las veces; los disparadores y efectos al golpear fallan el {n}%.",
  "Swings and triggers fail {n}%": "Golpes y disparadores fallan el {n}%",
  "New bramble: {name}": "Nueva zarza: {name}",
- "Beat Map {n}'s last fight to unlock": "Vence el último combate del Mapa {n} para desbloquear"
+ "Beat Map {n}'s last fight to unlock": "Vence el último combate del Mapa {n} para desbloquear",
+ "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.": "La Vanguardia de Shrike lucha bajo la Lluvia de primavera. Cada unidad cura 2 por ronda. Los cortes pequeños sanan gratis.",
+ "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.": "El Bosque de Cardos tiene horarios raros. Día, noche, día, noche, luego Crepúsculo, y todos están despiertos.",
+ "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.": "Qué trébol tan lindo, qué cielo tan feo. Desde la ronda 2, un rayo cae sobre una unidad de cada bando.",
+ "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.": "Aquí cada cangrejo lleva sus ahorros. La Armadura recorta golpes, flechas y escupitajos. La magia pasa de largo.",
+ "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.": "Aquí los castores escupen Saetas de agua. Lo Mojado recibe 1 más del rayo, y las tormentas llegan.",
+ "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.": "Alas por todas partes, así que págalos y halcones aprendieron un oficio. Cazador aéreo golpea más fuerte a los voladores.",
+ "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.": "Precios del pantano: Venenoso añade Veneno con cada golpe cuerpo a cuerpo. Una unidad de Sanar se paga sola.",
+ "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.": "Cuidado con los pies en casa de Viejo Mandíbulas. Desde la ronda 2, las Rodillas de ciprés enredan una unidad de cada bando.",
+ "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.": "El aire de la Ciénaga Negra vende Sanar. Desde la ronda 2, la Fiebre del pantano puede dar 1 Veneno a cada unidad por ronda.",
+ "Eyes in the Water at the King's. From round 2, two a side are Frightened and skip attacking.": "Ojos en el agua en casa del Rey. Desde la ronda 2, dos unidades por bando se asustan y no atacan.",
+ "Mushroom folk sell powders, not punches: Poison or Sleep, after the arrows, never damage.": "La gente setera vende polvos, no puñetazos: Veneno o Sueño, después de las flechas, nunca daño.",
+ "Every 2 rounds the Monarch's Funky Spores leave two a side Asleep, Confused or Poisoned.": "Cada 2 rondas, las Esporas locas del Monarca dejan a dos unidades por bando Dormidas, Confundidas o Envenenadas.",
+ "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.": "Aquí abajo no se venden velas. Las unidades ciegas en la oscuridad fallan 1 de cada 4, hasta que Iluminar alumbra tu bando.",
+ "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.": "Negro absoluto en casa del Guardián. Las unidades ciegas en la oscuridad fallan 1 de cada 2. La oscuridad nunca engaña a la Ecolocalización.",
+ "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.": "Setos agarradores, este jardín. Desde la ronda 2, las zarzas enredan una unidad por bando. La mitad de sus acciones fallan.",
+ "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it.": "Cuidado con la Senda Oblicua de la Reina. Un golpe a una unidad ahí hace 2 más. No te estaciones en ella."
 }

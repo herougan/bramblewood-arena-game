@@ -5915,5 +5915,21 @@
  "Ice everywhere: attacks at units miss {n}% of the time; triggers and on-hit effects fail {n}%.": "Yelo kahit saan: nagmimintis ang mga atake sa yunit nang {n}% ng oras; pumapalya ang mga trigger at on-hit na epekto nang {n}%.",
  "Swings and triggers fail {n}%": "Pumapalya ang hampas at trigger nang {n}%",
  "New bramble: {name}": "Bagong bramble: {name}",
- "Beat Map {n}'s last fight to unlock": "Talunin ang huling laban ng Mapa {n} para ma-unlock"
+ "Beat Map {n}'s last fight to unlock": "Talunin ang huling laban ng Mapa {n} para ma-unlock",
+ "Shrike's Vanguard fights in Spring Rain. Every unit heals 2 a round. Small cuts mend free.": "Lumalaban ang Vanguard ni Shrike sa Ulan ng Tagsibol. Gumagaling ang bawat yunit ng 2 bawat round. Libreng gumagaling ang maliliit na sugat.",
+ "Thistlewood keeps odd hours. Day, night, day, night, then Twilight, and everyone's awake.": "Kakaiba ang oras sa Gubat ng Dawag. Araw, gabi, araw, gabi, saka Takipsilim, at gising ang lahat.",
+ "Lovely clover, terrible sky. From round 2, lightning strikes one unit on each side.": "Magandang klober, masamang langit. Mula round 2, tinatamaan ng kidlat ang isang yunit sa bawat panig.",
+ "Every crab here wears its savings. Armor trims swings, arrows and spits. Magic walks past.": "Suot ng bawat alimango rito ang ipon nito. Binabawasan ng Baluti ang hampas, palaso at dura. Lumalampas ang mahika.",
+ "Beavers spit Water Bolts here. Wet things take 1 more from lightning, and storms do come.": "Dito, dumudura ng Water Bolt ang mga kastor. Dagdag na 1 mula sa kidlat ang Basa, at dumarating ang mga bagyo.",
+ "Wings everywhere, so skuas and hawks learnt a trade. Dogfighter hits Flyers harder.": "Pakpak kahit saan, kaya natuto ng pangkabuhayan ang mga skua at lawin. Mas malakas tumama ang Mandirigma sa Himpapawid sa mga lumilipad.",
+ "Swamp prices: Venomous adds Poison with every melee hit. A Cure unit pays for itself.": "Presyo sa latian: Nagdaragdag ng Lason ang Makamandag sa bawat hampas sa malapitan. Bumabawi ang sarili ng yunit na may Cure.",
+ "Mind your feet at Old Snapjaw's. From round 2, Cypress Knees Web one unit a side.": "Mag-ingat sa paa mo kina Matandang Kagat-Panga. Mula round 2, binabalot ng Tuhod ng Sipres ang isang yunit sa bawat panig.",
+ "Swampmire air sells Cures. From round 2, Swamp Fever may give each unit 1 Poison a round.": "Nagbebenta ng Cure ang hangin sa Maitim na Latian. Mula round 2, maaaring magbigay ang Lagnat ng Latian ng 1 Lason sa bawat yunit kada round.",
+ "Eyes in the Water at the King's. From round 2, two a side are Frightened and skip attacking.": "Mga Mata sa Tubig sa palasyo ng Hari. Mula round 2, dalawang yunit sa bawat panig ang natatakot at hindi umaatake.",
+ "Mushroom folk sell powders, not punches: Poison or Sleep, after the arrows, never damage.": "Pulbos ang ibinebenta ng mga kabute, hindi suntok: Lason o Tulog, pagkatapos ng palaso, hindi pinsala.",
+ "Every 2 rounds the Monarch's Funky Spores leave two a side Asleep, Confused or Poisoned.": "Kada 2 round, nag-iiwan ang Sumasayaw na Spora ng Monarko ng dalawang yunit sa bawat panig na Tulog, Litong-lito o Nalason.",
+ "No candles sold down here. Dark-blind units miss 1 in 4, till Illuminate lights your side.": "Walang kandilang ibinebenta rito. Nagmimintis nang 1 sa 4 ang mga yunit na bulag sa dilim, hanggang liwanagan ng Illuminate ang panig mo.",
+ "Pitch Black at the Warden's. Dark-blind units miss 1 in 2. The dark never fools Echolocation.": "Napakadilim sa Tagapagbantay. Nagmimintis nang 1 sa 2 ang mga yunit na bulag sa dilim. Hindi nalilinlang ng dilim ang Ekolokasyon.",
+ "Grabby hedges, this garden. From round 2, briars Tangle a unit a side. Half its moves fail.": "Mapangagaw na bakod ang hardin na ito. Mula round 2, nasasabit ng mga tinik ang isang yunit sa bawat panig. Kalahati ng galaw nito ay pumapalya.",
+ "Mind the Queen's Slant Path. A hit on a unit standing there deals 2 more. Don't park on it.": "Mag-ingat sa Pahilis na Landas ng Reyna. Ang tama sa yunit na nakatayo roon ay may dagdag na 2. Huwag kang tumigil dito."
 }
