@@ -110,7 +110,7 @@
   {
    "id": "pvp1-02",
    "name": "Fox Tempo: Bee Sentry",
-   "leader": "old-shell",
+   "leader": "wolfsbane-alpha",
    "cards": {
     "cunning-vixen": 3,
     "springtail-hopper": 3,
@@ -127,7 +127,8 @@
    "shape": "Tempo",
    "anchor": "Insect",
    "avgCost": 0.45,
-   "code": "BWD1:eyJuIjoiRm94IFRlbXBvOiBCZWUgU2VudHJ5IiwiYyI6ImNhc3RsZSIsImwiOiJvbGQtc2hlbGwiLCJkIjp7ImN1bm5pbmctdml4ZW4iOjMsInNwcmluZ3RhaWwtaG9wcGVyIjozLCJibHVlLXJpbmdlZC1vY3RvcHVzIjozLCJmaXJldGFpbC10cmlja3N0ZXIiOjMsImJlZS1zZW50cnkiOjMsInN0YXItbm9zZWQtbW9sZSI6MywiZ2xvdy13b3JtIjoyfX0="
+   "code": "BWD1:eyJuIjoiRm94IFRlbXBvOiBCZWUgU2VudHJ5IiwiYyI6ImNhc3RsZSIsImwiOiJ3b2xmc2JhbmUtYWxwaGEiLCJkIjp7ImN1bm5pbmctdml4ZW4iOjMsInNwcmluZ3RhaWwtaG9wcGVyIjozLCJibHVlLXJpbmdlZC1vY3RvcHVzIjozLCJmaXJldGFpbC10cmlja3N0ZXIiOjMsImJlZS1zZW50cnkiOjMsInN0YXItbm9zZWQtbW9sZSI6MywiZ2xvdy13b3JtIjoyfX0=",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> wolfsbane-alpha (Fox: the one Canid leader); gauntletWin / fieldWin measured with the old leader"
   },
   {
    "id": "pvp1-03",
@@ -402,7 +403,7 @@
   {
    "id": "pvp1-15",
    "name": "Desert Tempo: Antlion Pit",
-   "leader": "old-shell",
+   "leader": "sunspire-sky-sovereign",
    "cards": {
     "glass-octopus": 3,
     "meadow-rabbit": 3,
@@ -419,7 +420,8 @@
    "shape": "Tempo",
    "anchor": "Desert",
    "avgCost": 0.6,
-   "code": "BWD1:eyJuIjoiRGVzZXJ0IFRlbXBvOiBBbnRsaW9uIFBpdCIsImMiOiJjYXN0bGUiLCJsIjoib2xkLXNoZWxsIiwiZCI6eyJnbGFzcy1vY3RvcHVzIjozLCJtZWFkb3ctcmFiYml0IjozLCJob2xsb3ctYmVsbHktcmF0IjozLCJodXNoLXdpbmctc3B5IjozLCJhbnRsaW9uLXBpdCI6MywiYmFsbG9vbi1hcmNoZXIiOjMsInJpdmVyZ2F0ZS1yZWNydWl0IjoyfX0="
+   "code": "BWD1:eyJuIjoiRGVzZXJ0IFRlbXBvOiBBbnRsaW9uIFBpdCIsImMiOiJjYXN0bGUiLCJsIjoic3Vuc3BpcmUtc2t5LXNvdmVyZWlnbiIsImQiOnsiZ2xhc3Mtb2N0b3B1cyI6MywibWVhZG93LXJhYmJpdCI6MywiaG9sbG93LWJlbGx5LXJhdCI6MywiaHVzaC13aW5nLXNweSI6MywiYW50bGlvbi1waXQiOjMsImJhbGxvb24tYXJjaGVyIjozLCJyaXZlcmdhdGUtcmVjcnVpdCI6Mn19",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> sunspire-sky-sovereign (Desert: no desert leader; the deck's hummingbirds (Hush-wing Spy)); gauntletWin / fieldWin measured with the old leader"
   },
   {
    "id": "pvp1-16",
@@ -447,7 +449,7 @@
   {
    "id": "pvp1-17",
    "name": "Village Tempo: Cocoon",
-   "leader": "reef-admiral",
+   "leader": "legate-of-rivergate",
    "cards": {
     "leopard-slug": 3,
     "egg-bug": 3,
@@ -464,12 +466,13 @@
    "shape": "Tempo",
    "anchor": "Village",
    "avgCost": 0.55,
-   "code": "BWD1:eyJuIjoiVmlsbGFnZSBUZW1wbzogQ29jb29uIiwiYyI6ImNhc3RsZSIsImwiOiJyZWVmLWFkbWlyYWwiLCJkIjp7Imxlb3BhcmQtc2x1ZyI6MywiZWdnLWJ1ZyI6MywicXVhcnJ5LW1vbGUiOjMsImZhcm0tZG9nIjozLCJoZWRnZWhvZy1oZXJiYWxpc3QiOjMsIm1hbGxhcmQtaGFsYmVyZGllciI6MywiYmFsbG9vbi1hcmNoZXIiOjJ9fQ=="
+   "code": "BWD1:eyJuIjoiVmlsbGFnZSBUZW1wbzogQ29jb29uIiwiYyI6ImNhc3RsZSIsImwiOiJsZWdhdGUtb2Ytcml2ZXJnYXRlIiwiZCI6eyJsZW9wYXJkLXNsdWciOjMsImVnZy1idWciOjMsInF1YXJyeS1tb2xlIjozLCJmYXJtLWRvZyI6MywiaGVkZ2Vob2ctaGVyYmFsaXN0IjozLCJtYWxsYXJkLWhhbGJlcmRpZXIiOjMsImJhbGxvb24tYXJjaGVyIjoyfX0=",
+   "lead1": "2026-12-17 (LEAD1-1): leader reef-admiral -> legate-of-rivergate (Village: the Ford town's legate); gauntletWin / fieldWin measured with the old leader"
   },
   {
    "id": "pvp1-18",
    "name": "Coral Reef Midrange: Blue-ringed Octopus",
-   "leader": "reef-admiral",
+   "leader": "goliath-broodmother",
    "cards": {
     "blue-ringed-octopus": 3,
     "sea-turtle-elder": 3,
@@ -486,12 +489,13 @@
    "shape": "Midrange",
    "anchor": "Coral Reef",
    "avgCost": 0.85,
-   "code": "BWD1:eyJuIjoiQ29yYWwgUmVlZiBNaWRyYW5nZTogQmx1ZS1yaW5nZWQgT2N0b3B1cyIsImMiOiJjYXN0bGUiLCJsIjoicmVlZi1hZG1pcmFsIiwiZCI6eyJibHVlLXJpbmdlZC1vY3RvcHVzIjozLCJzZWEtdHVydGxlLWVsZGVyIjozLCJyYWNjb29uLWJhbmRpdCI6MywiY29yYWwtY3VycmVudC1lZWwiOjMsImhlZGdlaG9nLWhlcmJhbGlzdCI6MywiY29yYWwtcG9seXAtY29sb255IjozLCJsZWFmeS1zZWEtZHJhZ29uIjoyfX0="
+   "code": "BWD1:eyJuIjoiQ29yYWwgUmVlZiBNaWRyYW5nZTogQmx1ZS1yaW5nZWQgT2N0b3B1cyIsImMiOiJjYXN0bGUiLCJsIjoiZ29saWF0aC1icm9vZG1vdGhlciIsImQiOnsiYmx1ZS1yaW5nZWQtb2N0b3B1cyI6Mywic2VhLXR1cnRsZS1lbGRlciI6MywicmFjY29vbi1iYW5kaXQiOjMsImNvcmFsLWN1cnJlbnQtZWVsIjozLCJoZWRnZWhvZy1oZXJiYWxpc3QiOjMsImNvcmFsLXBvbHlwLWNvbG9ueSI6MywibGVhZnktc2VhLWRyYWdvbiI6Mn19",
+   "lead1": "2026-12-17 (LEAD1-1): leader reef-admiral -> goliath-broodmother (Coral Reef: an ocean octopus beside its Blue-ringed Octopuses); gauntletWin / fieldWin measured with the old leader"
   },
   {
    "id": "pvp1-19",
    "name": "Arachnid Tempo: Chipmunk Skirmisher",
-   "leader": "old-shell",
+   "leader": "caldera-wyrm",
    "cards": {
     "cormorant": 3,
     "whip-spider": 3,
@@ -508,7 +512,8 @@
    "shape": "Tempo",
    "anchor": "Arachnid",
    "avgCost": 0.45,
-   "code": "BWD1:eyJuIjoiQXJhY2huaWQgVGVtcG86IENoaXBtdW5rIFNraXJtaXNoZXIiLCJjIjoiY2FzdGxlIiwibCI6Im9sZC1zaGVsbCIsImQiOnsiY29ybW9yYW50IjozLCJ3aGlwLXNwaWRlciI6Mywib2JzaWRpYW4tc2NvcnBpb24iOjMsImxhbmQtdGlsbGVyIjozLCJjaGlwbXVuay1za2lybWlzaGVyIjozLCJzY3JlZS1nb2F0IjozLCJjb3R0b250YWlsIjoyfX0="
+   "code": "BWD1:eyJuIjoiQXJhY2huaWQgVGVtcG86IENoaXBtdW5rIFNraXJtaXNoZXIiLCJjIjoiY2FzdGxlIiwibCI6ImNhbGRlcmEtd3lybSIsImQiOnsiY29ybW9yYW50IjozLCJ3aGlwLXNwaWRlciI6Mywib2JzaWRpYW4tc2NvcnBpb24iOjMsImxhbmQtdGlsbGVyIjozLCJjaGlwbXVuay1za2lybWlzaGVyIjozLCJzY3JlZS1nb2F0IjozLCJjb3R0b250YWlsIjoyfX0=",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> caldera-wyrm (Arachnid: no arachnid leader; Volcanic, as its Obsidian Scorpion); gauntletWin / fieldWin measured with the old leader"
   },
   {
    "id": "pvp1-20",
@@ -647,7 +652,7 @@
   {
    "id": "pvp1-26",
    "name": "Duck Tempo: Mallard Marauder",
-   "leader": "old-shell",
+   "leader": "gold-throat-elder",
    "cards": {
     "pond-paddler": 3,
     "mallard-marauder": 3,
@@ -664,12 +669,13 @@
    "shape": "Tempo",
    "anchor": "Duck",
    "avgCost": 0.6,
-   "code": "BWD1:eyJuIjoiRHVjayBUZW1wbzogTWFsbGFyZCBNYXJhdWRlciIsImMiOiJjYXN0bGUiLCJsIjoib2xkLXNoZWxsIiwiZCI6eyJwb25kLXBhZGRsZXIiOjMsIm1hbGxhcmQtbWFyYXVkZXIiOjMsInNhbHZhZ2VyLWhlcm1pdC1jcmFiIjozLCJzcGl0dGluZy1jb2JyYSI6MywicG9uZC1kdWNrIjozLCJ2b2x0YWljLWVlbCI6MywiYmVhdmVyLWx1bWJlcmphY2siOjJ9fQ=="
+   "code": "BWD1:eyJuIjoiRHVjayBUZW1wbzogTWFsbGFyZCBNYXJhdWRlciIsImMiOiJjYXN0bGUiLCJsIjoiZ29sZC10aHJvYXQtZWxkZXIiLCJkIjp7InBvbmQtcGFkZGxlciI6MywibWFsbGFyZC1tYXJhdWRlciI6Mywic2FsdmFnZXItaGVybWl0LWNyYWIiOjMsInNwaXR0aW5nLWNvYnJhIjozLCJwb25kLWR1Y2siOjMsInZvbHRhaWMtZWVsIjozLCJiZWF2ZXItbHVtYmVyamFjayI6Mn19",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> gold-throat-elder (Duck: a bird leader); gauntletWin / fieldWin measured with the old leader"
   },
   {
    "id": "pvp1-27",
    "name": "Mammal Tempo: Armadillo Guard",
-   "leader": "old-shell",
+   "leader": "yeti-chieftain",
    "cards": {
     "red-backed-salamander": 3,
     "tapir": 3,
@@ -686,7 +692,8 @@
    "shape": "Tempo",
    "anchor": "Mammal",
    "avgCost": 0.65,
-   "code": "BWD1:eyJuIjoiTWFtbWFsIFRlbXBvOiBBcm1hZGlsbG8gR3VhcmQiLCJjIjoiY2FzdGxlIiwibCI6Im9sZC1zaGVsbCIsImQiOnsicmVkLWJhY2tlZC1zYWxhbWFuZGVyIjozLCJ0YXBpciI6MywiZmVyYWwtdG9tY2F0IjozLCJhcm1hZGlsbG8tZ3VhcmQiOjMsImxhbnRlcm4tYmVhcmVyIjozLCJwbGF0eXB1cy1zcHVyIjozLCJjYXBlLWJ1ZmZhbG8tYnVsd2FyayI6Mn19"
+   "code": "BWD1:eyJuIjoiTWFtbWFsIFRlbXBvOiBBcm1hZGlsbG8gR3VhcmQiLCJjIjoiY2FzdGxlIiwibCI6InlldGktY2hpZWZ0YWluIiwiZCI6eyJyZWQtYmFja2VkLXNhbGFtYW5kZXIiOjMsInRhcGlyIjozLCJmZXJhbC10b21jYXQiOjMsImFybWFkaWxsby1ndWFyZCI6MywibGFudGVybi1iZWFyZXIiOjMsInBsYXR5cHVzLXNwdXIiOjMsImNhcGUtYnVmZmFsby1idWx3YXJrIjoyfX0=",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> yeti-chieftain (Mammal: the mammal leader); gauntletWin / fieldWin measured with the old leader"
   },
   {
    "id": "pvp1-28",
@@ -737,7 +744,7 @@
   {
    "id": "pvp1-30",
    "name": "Forest Tempo: Bloodscent Shark",
-   "leader": "old-shell",
+   "leader": "old-willow-of-the-ford",
    "cards": {
     "bloodscent-shark": 3,
     "leopard-slug": 3,
@@ -754,7 +761,8 @@
    "shape": "Tempo",
    "anchor": "random",
    "avgCost": 0.55,
-   "code": "BWD1:eyJuIjoiRm9yZXN0IFRlbXBvOiBCbG9vZHNjZW50IFNoYXJrIiwiYyI6ImNhc3RsZSIsImwiOiJvbGQtc2hlbGwiLCJkIjp7ImJsb29kc2NlbnQtc2hhcmsiOjMsImxlb3BhcmQtc2x1ZyI6MywibW9zc3dpbmctbGFib3JlciI6MywicmVkLWJhY2tlZC1zYWxhbWFuZGVyIjozLCJzdWJ0ZXJyYW5lYW5lciI6Mywib3R0ZXItY2VudHVyaW9uIjozLCJnb2xkZW4tZWFnbGUtZGl2ZXIiOjJ9fQ=="
+   "code": "BWD1:eyJuIjoiRm9yZXN0IFRlbXBvOiBCbG9vZHNjZW50IFNoYXJrIiwiYyI6ImNhc3RsZSIsImwiOiJvbGQtd2lsbG93LW9mLXRoZS1mb3JkIiwiZCI6eyJibG9vZHNjZW50LXNoYXJrIjozLCJsZW9wYXJkLXNsdWciOjMsIm1vc3N3aW5nLWxhYm9yZXIiOjMsInJlZC1iYWNrZWQtc2FsYW1hbmRlciI6Mywic3VidGVycmFuZWFuZXIiOjMsIm90dGVyLWNlbnR1cmlvbiI6MywiZ29sZGVuLWVhZ2xlLWRpdmVyIjoyfX0=",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> old-willow-of-the-ford (Forest: the tree); gauntletWin / fieldWin measured with the old leader"
   }
  ]
 }

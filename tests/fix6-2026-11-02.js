@@ -46,13 +46,16 @@ function game(ctx, g, deal){
   ok(/function aiLeaderToGather\(players, aiId\)\{\n    const ai = players\[aiId\]; if\(!ai \|\| !ai\.leaderPlan/.test(eng), 'aiLeaderToGather: leaderPlan seats only');
   const ctx = G.referenceFightSetup('mw', B.byKey('mw', '5-7'), {refSet: 'prog-1'});
   ok(ctx.ref.leader === G.REF_DECK_SETS.prog.decks[5][0].leader, `5-7 with Reference (Random) 1: its leader is that deck's (${ctx.ref.leader})`);
-  const N = 12, runs = {}; ['none', 'reserve', 'plan'].forEach(k=>{ runs[k] = []; for(let g = 0; g < N; g++) runs[k].push(game(ctx, g, k)); });
+  // 2026-12-17 (LEAD1-1): Reference (Random)'s Map 5 decks now lead with the Wandering Traveller (cost 0: the CPU rule always affords it), so
+  // the LEAD-4 checks below play the same deck with a cost-1 natural leader, as they did with the Old Shell
+  const ctx1 = G.referenceFightSetup('mw', B.byKey('mw', '5-7'), {refSet: 'prog-1', leader: 'legate-of-rivergate'});
+  const N = 12, runs = {}; ['none', 'reserve', 'plan'].forEach(k=>{ runs[k] = []; for(let g = 0; g < N; g++) runs[k].push(game(ctx1, g, k)); });
   const out = k=> runs[k].filter(r=> r.A.length).length;
   ok(out('none') === 0, '5-7: no leader dealt, none summoned');
   ok(out('reserve') <= N / 2, `5-7: the CPU's rule alone (no Lumber saved) rarely brings a cost-1 leader out in a free-card deck (${out('reserve')}/${N}; LEAD-4)`);
   ok(out('plan') === N, `5-7: dealt with leaderPlan, the leader comes out every game (${out('plan')}/${N})`);
   ok(runs.plan.every(r=> r.A.length <= 1), 'the leader is summoned at most once');
-  ok(runs.plan.every(r=> !r.A.length || r.A[0].defId === ctx.ref.leader), 'it is the deck\'s leader that comes out');
+  ok(runs.plan.every(r=> !r.A.length || r.A[0].defId === ctx1.ref.leader), 'it is the deck\'s leader that comes out');
   // 2026-12-04 (TESTFIX27): ROAD53 dropped 5-7's own Enemy level 3 (BAL2-1: the schedule decides), so the CPU loses in about 8 rounds and,
   // never banking Lumber (LEAD-4), never starts a turn with its cost-2 Old Snapjaw's 2 (0/12 here, 1/12 at Lv 3; the engine is unchanged).
   // LEAD-4 says such a leader rarely comes out, so the check plays the same deal on 4-5, whose CPU leader (cost 1) LEAD-4 lets out.
