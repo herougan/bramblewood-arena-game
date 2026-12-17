@@ -106,6 +106,23 @@ function walk(deck, map, leader, n){
   ok(s2.none && s2.reason === 'none-allowed', `with only the Common: none, "none-allowed" (${s2.reason})`);
   defs['weak-leader'] = Object.assign(mk('weak-leader', 'common', 1, 1), {isLeader: true}); world.deck = {'weak-leader': 1, 'filler': 19}; world.owned['weak-leader'] = 1;
   ok(DCK.suggest(world.deck, ['big-common', 'big-rare'], ctx).none, 'a leader card in the deck never goes out'); }
+{ // 2026-12-18 (review): swapOutAllowed refuses by the incoming card too (the Legendary cap of 3): eight stronger Legendaries refused for the
+  // starter must not stop a Rare that may come in for it (refusals counted per deck card and incoming rarity)
+  const mk = (id, rarity, a, h)=> ({id, name: id, rarity, attack: a, health: h, cost: 0, wait: 0, effects: {}});
+  const defs = {'starter-11': mk('starter-11', 'starter', 1, 1), 'rare-in': mk('rare-in', 'rare', 4, 4)}, deck = {'starter-11': 1};
+  ['a', 'b', 'c'].forEach(x=>{ defs['leg-' + x] = mk('leg-' + x, 'legendary', 6, 6); deck['leg-' + x] = 1; });
+  [1, 2, 3, 4].forEach(x=>{ defs['filler-' + x] = mk('filler-' + x, 'common', 5, 5); deck['filler-' + x] = 4; });
+  const pool = ['rare-in']; for(let x = 1; x <= 8; x++){ defs['leg-p' + x] = mk('leg-p' + x, 'legendary', 9, 9); pool.unshift('leg-p' + x); }
+  world.defs = defs; world.deck = deck; world.map = 0; world.leader = null; world.owned = {}; Object.keys(defs).forEach(id=> world.owned[id] = Math.max(1, deck[id] || 0));
+  const ctx = Object.assign(ctxOf(), {defs, copyLimit: id=> S.deckCopyLimit(id, defs)}), s = DCK.suggest(deck, pool, ctx);
+  ok(total(deck) === 20 && pool.slice(0, 8).every(id=> !S.swapOutAllowed('starter-11', id)), 'a deck at the Legendary cap: no Legendary may come in');
+  ok(s.out === 'starter-11' && s.in === 'rare-in', `the starter still gets its Rare (${s.out} -> ${s.in})`); }
+{ // ctx.eligible is the app's swapEligibleDef, required; the try cap says "none-left" (pairs untried), not "none-better"
+  reset(STARTER); const c = ctxOf(); delete c.eligible; let err = '';
+  try{ DCK.suggest(STARTER, ALL, c); }catch(e){ err = e.message; } ok(/ctx\.eligible/.test(err), `suggest without ctx.eligible throws (${err})`);
+  err = ''; try{ DCK.checks(STARTER, ALL, c); }catch(e){ err = e.message; } ok(/ctx\.eligible/.test(err), 'checks without it throws too');
+  const keep = DCK.DC.TRIES; DCK.DC.TRIES = 0; const s = DCK.suggest(STARTER, ALL, ctxOf()); DCK.DC.TRIES = keep;
+  ok(s.none && s.reason === 'none-left' && s.capped, `the try cap reached: "none-left" (${s.reason})`); }
 { // a full deck with nothing better: the starting deck against a collection of nothing stronger than its weakest card and no spare copy of
   // its own cards; then Next to the end on a real collection
   reset(STARTER); const floor = Math.min(...Object.keys(STARTER).map(id=> S.swapStrength(BASE[id]))), weak = ALL.filter(id=> S.swapStrength(BASE[id]) <= floor && !STARTER[id]);

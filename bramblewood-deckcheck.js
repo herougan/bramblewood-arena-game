@@ -1,6 +1,7 @@
 // 2026-12-18 (package UIUX1-G, logic half; owner 12-16 22:59: "Deck editor should contain a "suggest swap" button as well."): the deck
 // editor's weak-spot checks and Suggest swap, DOM-free (BramblewoodDeckCheck). Nothing calls it yet; the UI half wires it.
-//   checks(deck, pool, ctx)        -> [{key, ok, ...numbers, fixIds}] for caps, flying, slow, level (words-ready: the UI owns the texts)
+//   checks(deck, pool, ctx)        -> [{key, ok, ...numbers, fixIds}] for caps, flying, slow, level (words-ready: the UI owns the texts);
+//                                     fixIds: collection cards to bring in for flying / slow, deck cards to cut or Forge for caps / level
 //   suggest(deck, pool, ctx, skip) -> one swap {out, in, key, reason, fixes, opens, numbers}, or {none: true, reason}
 //   apply(deck, s) / revert(deck, s) -> a new deck with the swap made / undone
 // deck: {cardId: copies}; pool: the collection (ids, a Set or {id: copies}); skip: the keys ('out>in') already shown.
@@ -9,7 +10,7 @@
 // basic / weak cards go; never a leader, never rarer-for-commoner, never past the rank caps or copy limits). swapOutAllowed reads the app's
 // myDeckCounts, so `deck` must be that deck while it runs. ctx: {defs, swapClearlyBetter, swapOutAllowed, strength: swapStrength,
 // eligible: swapEligibleDef, copyLimit: deckCopyLimit, costBracket: swapCostBracket, levelOf: getCardLevel, leaderId, foe: the next fight's deck};
-// all but defs and the two rules are optional.
+// defs, the two rules and eligible are required; the rest is optional.
 (function(root){
 'use strict';
 
@@ -20,8 +21,8 @@ function Deliv(){ return (root && root.__SKILL_DELIVERY__) || (typeof __SKILL_DE
 
 // FLY_MIN copies that hit a Flyer (the ref ladder's 400 decks: 7% hold fewer); EARLY: half the deck at Wait 0-1 (none of the 400 hold
 // fewer); LEVEL_GAP levels under the deck's mean; POWER_DRIFT: deckPower (bramblewood-ghosts.js) moves at most 3; TRIES: rule calls per
-// suggest (the 50 ms cap at 4x; the 250 ladder decks need at most 900); OUT_GIVEUP: a deck card swapOutAllowed refused that often is tried
-// no more (a card you won, not a starter; no ladder deck loses a swap by it).
+// suggest (the 50 ms cap at 4x; the 250 ladder decks need at most 900); OUT_GIVEUP: a deck card swapOutAllowed refused that often for
+// incoming cards of one rarity is tried no more with that rarity (a card you won; or the deck is at the Legendary / Mythic cap).
 const DC = {FLY_MIN: 2, EARLY_WAIT: 1, EARLY_SHARE: 0.5, LEVEL_GAP: 3, POWER_DRIFT: 3, TRIES: 1500, OUT_GIVEUP: 6, FIX_IDS: 6};
 const CHECKS = ['caps', 'flying', 'slow', 'level']; // the order the UI lists them; caps is a hard error (the fight refuses the deck)
 
@@ -36,7 +37,8 @@ function hitsFlyers(d){
 const flies = d=>{ const e = (d && d.effects) || {}; return on(e.flying) || on(e.mach); };
 function idsOf(pool){ return !pool ? [] : Array.isArray(pool) ? pool : pool instanceof Set ? [...pool] : Object.keys(pool).filter(k=> pool[k] > 0); }
 function skipSet(skip){ const s = new Set(); (skip instanceof Set ? [...skip] : skip || []).forEach(x=> s.add(typeof x === 'string' ? x : x && (x.out + '>' + x.in))); return s; }
-const eligibleOf = ctx=> ctx.eligible || (d=> !!(d && !d.token && !d.test && !d.hero && !d.isLeader && (!d.cardType || d.cardType === 'unit') && typeof d.attack === 'number' && (d.health || 0) > 0));
+// 2026-12-18 (UIUX1-G review): the app's swapEligibleDef only (eggs, the Wandering Traveller ...), never a partial copy
+const eligibleOf = ctx=>{ if(typeof ctx.eligible !== 'function') throw new Error('BramblewoodDeckCheck: ctx.eligible (the app\'s swapEligibleDef) is required'); return ctx.eligible; };
 // swapStrength is per def; getCardDefs keeps its objects until the cards change, so a Next or a second open costs nothing
 const S_CACHE = new WeakMap();
 function strengthFn(ctx){
@@ -95,13 +97,13 @@ function suggest(deck, pool, ctx, skip){
     pairs.push({out: o, in: i, after, weak, wait: fo.w - fi.w, lead: fi.lead - fo.lead, gain: fi.s - fo.s}); }); });
   pairs.sort((a, b)=> b.weak - a.weak || b.wait - a.wait || b.lead - a.lead || b.gain - a.gain || (a.out < b.out ? -1 : a.out > b.out ? 1 : a.in < b.in ? -1 : 1));
   const G = Gh(), dp = ctx.deckPower || (G && G.deckPower), p0 = dp ? dp(defs, deck) : 0, refused = new Map();
-  let tries = 0, better = 0, shown = 0;
+  let tries = 0, better = 0, shown = 0, capped = false;
   for(const p of pairs){
     const key = p.out + '>' + p.in; if(seen.has(key)){ shown++; continue; }
-    if((refused.get(p.out) || 0) >= DC.OUT_GIVEUP) continue;
-    if(++tries > DC.TRIES) break;
+    const rk = p.out + '|' + (defs[p.in].rarity || 'common'); if((refused.get(rk) || 0) >= DC.OUT_GIVEUP) continue;
+    if(++tries > DC.TRIES){ capped = true; break; }
     if(!ctx.swapClearlyBetter(defs[p.in], defs[p.out])) continue; better++;
-    if(!ctx.swapOutAllowed(p.out, p.in)){ refused.set(p.out, (refused.get(p.out) || 0) + 1); continue; }
+    if(!ctx.swapOutAllowed(p.out, p.in)){ refused.set(rk, (refused.get(rk) || 0) + 1); continue; }
     const next = apply(deck, p), p1 = dp ? dp(defs, next) : 0; if(Math.abs(p1 - p0) > DC.POWER_DRIFT) continue;
     const t1 = tally(next, ctx), r2 = x=> Math.round(x * 100) / 100;
     const fixes = KEYS.filter((k, j)=> !before[k] && p.after[j]), opens = KEYS.filter((k, j)=> before[k] && !p.after[j]);
@@ -110,8 +112,9 @@ function suggest(deck, pool, ctx, skip){
       strength: [r2(sOf(p.out)), r2(sOf(p.in))], wait: [+defs[p.out].wait || 0, +defs[p.in].wait || 0], power: [r2(p0), r2(p1)],
       meanWait: [t.n ? r2(t.wait / t.n) : 0, t1.n ? r2(t1.wait / t1.n) : 0], level: ctx.levelOf ? [+ctx.levelOf(p.out) || 0, +ctx.levelOf(p.in) || 0] : null}};
   }
-  // none: every good swap already shown, a better card exists but no deck card may go for it (your own picks), or nothing is better
-  return {none: true, reason: shown ? 'none-left' : better ? 'none-allowed' : 'none-better', tried: Math.min(tries, DC.TRIES)};
+  // none: every good swap already shown or pairs left untried (the TRIES cap), a better card exists but no deck card may go for it (your
+  // own picks), or nothing is better
+  return {none: true, reason: shown || capped ? 'none-left' : better ? 'none-allowed' : 'none-better', tried: Math.min(tries, DC.TRIES), capped};
 }
 function apply(deck, s){ const d = Object.assign({}, deck); if(!s || s.none) return d; d[s.out] = (d[s.out] | 0) - 1; if(d[s.out] <= 0) delete d[s.out]; d[s.in] = (d[s.in] | 0) + 1; return d; }
 function revert(deck, s){ return s && !s.none ? apply(deck, {out: s.in, in: s.out}) : Object.assign({}, deck); }
