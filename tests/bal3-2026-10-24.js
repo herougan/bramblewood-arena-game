@@ -30,19 +30,15 @@ const ROADFIX82 = {'18-5': 3.5, '14-1': 2.5, '14-3': 3, '14-4': 3, '14-5': 3, '1
 // 2026-12-03 (FIELD4, owner 12-03 15:18: no field effect may name a skill before it premieres): Wild Rage (Rage, on no Maps 0-40 card) left these two
 // challenge skirmishes with their challenge flag; they keep the Enemy level the road tuning gave them, so the fights are as hard as before
 const FIELD4 = {'13-4': 2.5, '20-4': 6.5};
-// 2026-12-17 (BALROAD14, decision BALROAD14-1): Maps 38-40 hold old Maps 19-21 cards and read 40 points too easy on their own reference; their
-// fights carry their own Enemy level (above the schedule's 6-7, never past 10), measured on A 7300 and kept on B 9100 (docs/balance/balroad14-fixes.jsonl)
-const BALROAD14 = {'21-1': 7, '21-2': 10, '21-3': 7, '21-4': 6.35, '21-5': 6.6, '21-6': 6.75, '19-1': 10, '19-2': 9.5, '19-3': 9.5, '19-4': 8, '19-5': 9.75, '19-6': 10, 'm3-c1': 10,
-  '20-1': 10, '20-10': 10, '20-2': 10, '20-3': 10, '20-4': 10, '20-5': 9, '20-6': 10, '20-7': 10, '20-8': 10, '20-9': 9.5, '20-B-1': 7, '20-B-2': 10, '20-B-3': 10, '20-B-4': 10};
 { const left = [];
-  MAPS.forEach(m=>{ if(!roadMap(m)) return; (m.nodes || []).forEach(n=>{ if(n.enemyLevel != null && n.enemyLevel !== '' && !n.challenge && SIDE24[n.key] !== n.enemyLevel && ROADFIX82[n.key] !== n.enemyLevel && FIELD4[n.key] !== n.enemyLevel && BALROAD14[n.key] !== n.enemyLevel) left.push(n.key); }); });
+  MAPS.forEach(m=>{ if(!roadMap(m)) return; (m.nodes || []).forEach(n=>{ if(n.enemyLevel != null && n.enemyLevel !== '' && !n.challenge && SIDE24[n.key] !== n.enemyLevel && ROADFIX82[n.key] !== n.enemyLevel && FIELD4[n.key] !== n.enemyLevel) left.push(n.key); }); });
   ok(!left.length, '1. only challenge skirmishes carry an Enemy level: ' + left.join(', '));
   let bad = [];
   MAPS.forEach(m=>{ if(!roadMap(m)) return; (m.nodes || []).forEach(n=>{ if(!n.deck || n.challenge || !/elite|boss/.test(n.kind || '')) return; G.NODE_MAP_HINT.set(n, m.id);
     const no = G.mapNumberOf(m.id); if(no == null || no < 2 || (!m.sub && no <= 1)) return;
     const L = G.roadEnemyLevelExact(n), S = G.roadEnemyScheduleLevel(G.roadMapOfFight(n), G.roadFightHardness(n));
     const mega = /^(finalboss|worldboss)$/.test(n.kind || '') && G.roadMapOfFight(n) >= 100;
-    if(!mega && SIDE24[n.key] !== L && ROADFIX82[n.key] !== L && BALROAD14[n.key] !== L && Math.abs(L - Math.min(n.floor > 1 ? 99 : 10, S)) > 1e-9) bad.push(`${n.key} ${L} vs ${S}`); }); });
+    if(!mega && SIDE24[n.key] !== L && ROADFIX82[n.key] !== L && Math.abs(L - Math.min(n.floor > 1 ? 99 : 10, S)) > 1e-9) bad.push(`${n.key} ${L} vs ${S}`); }); });
   ok(!bad.length, '1. every road elite and boss is at the schedule: ' + bad.slice(0, 8).join('; ')); }
 
 // ---- 2. side maps: the main road's rarity steps
