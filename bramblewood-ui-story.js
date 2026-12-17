@@ -518,18 +518,19 @@ S.stage = function(lines, opts){
       else if((e.key === 'Enter' || e.key === ' ') && !(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))){ e.preventDefault(); e.stopPropagation(); tap(); }
       else if(e.key === 'Tab'){ e.preventDefault(); const sk = q('.sty-stg-skip'); (document.activeElement === sk ? el : sk).focus({preventScroll:true}); } }; // focus stays on the stage
     const onVis = ()=>{ if(st.onVis) st.onVis(); };
-    function end(skipped){
+    function end(skipped, reason){ // 2026-12-18 (STORYSAFE1): reason = the game closed it (a fight, another tab, a failed script): it leaves at once and resolves {dismissed:reason}
       if(st.done) return; st.done = true; stg = null;
       st.timers.forEach(clearTimeout); st.timers.length = 0; if(st.typing){ st.typing.done = true; st.typing.timers.forEach(clearTimeout); }
       document.removeEventListener('keydown', onKey, true); document.removeEventListener('visibilitychange', onVis);
       if(!host) document.body.classList.remove('sty-staging');
       if(g) g.killTweensOf(el.querySelectorAll('.sty-stg-fig, .sty-stg-line'));
       el.classList.add('is-leaving'); el.style.pointerEvents = anim ? '' : 'none'; // the leave (220 ms) still takes stray taps, so none reaches the screen below
-      setTimeout(()=> el.remove(), anim ? 240 : 0);
+      if(reason) el.remove(); else setTimeout(()=> el.remove(), anim ? 240 : 0);
       try{ const f = st.prevFocus; if(f && f.isConnected && f.focus) f.focus({preventScroll:true}); }catch(e){}
       if(st.advance) st.advance();
-      resolve({shown:st.shown, skipped:!!skipped});
+      resolve(reason ? {shown:st.shown, skipped:false, dismissed:reason} : {shown:st.shown, skipped:!!skipped});
     }
+    st.end = end; st.host = host;
     // the line's clock: its reading time, paused while the tab is hidden; a tap ends it early
     const hold = ms=> new Promise(res=>{ let left = ms, t0 = 0, t = 0;
       const fin = tapped=>{ clearTimeout(t); st.onVis = null; st.advance = null; res(tapped); };
@@ -580,7 +581,10 @@ S.stage = function(lines, opts){
     later(()=>{ try{ el.focus({preventScroll:true}); }catch(e){} }, 60);
     let netLeft = 120000, netT0 = Date.now(); const net = ()=>{ if(!document.hidden) netLeft -= Math.min(Date.now() - netT0, 6000); netT0 = Date.now(); if(netLeft <= 0) end(false); else later(net, Math.min(netLeft, 5000)); };
     later(net, 5000); // belt and braces: a stage never outlives two minutes of being looked at (a hidden tab's time is not counted: every 5 s tick adds time only while visible)
-    (async ()=>{
+    // 2026-12-18 (STORYSAFE1): the watchdog, every 400 ms: a fight under it, its element gone (the screen was rebuilt), or no first line within 5 s (a script that failed) closes it
+    const t0 = Date.now(); const dog = ()=>{ if(!host && inFight()) end(true, 'fight'); else if(!el.isConnected) end(true, 'gone'); else if(!st.shown && Date.now() - t0 > 5000) end(true, 'stuck'); else later(dog, 400); };
+    later(dog, 400);
+    (async ()=>{ try{
       const frame = ()=> new Promise(r=> requestAnimationFrame(()=> r()));
       await frame(); await frame(); // frame 1 starts the bars, frame 2 the cues, frame 3 the first line: no frame carries the whole opening (each under 12.5 ms of CPU, tests/story1stage)
       if(!st.done){ scene.classList.add('is-bars'); later(()=>{ sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble'); }, 90); } // the cues a beat after the bars start, in a task of their own
@@ -591,9 +595,10 @@ S.stage = function(lines, opts){
         await hold(Math.max(read, ms + 1200 * mul));
       }
       end(false);
-    })();
+    } catch(e){ end(true, 'error'); } })();
   });
 };
+S.dismiss = reason=>{ const st = stg; if(st && !st.host && st.end){ st.end(true, reason || 'closed'); return true; } return false; }; // 2026-12-18 (STORYSAFE1): the game closes the stage (a fight starts, the tab changes)
 
 // ---- the Effects Lab and the tests: a script in a stand-in dock inside `host` ----
 // script {scene?, ambient?, lines:[{who, name, icon, people?, text, mood?}]}; opts {maxLines, hold (ms after the typing), mul (typing speed), tail}

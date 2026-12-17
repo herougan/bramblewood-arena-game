@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'fa664cf9bd6c', BUILD_CARD_HASH = 'e052e8db4a7e2f76654d438d2f359c1ee75d24a07cc9fe0c1c57b93cfb291c29';
+const BUILD_ID = '2e12c0dd1692', BUILD_CARD_HASH = 'e052e8db4a7e2f76654d438d2f359c1ee75d24a07cc9fe0c1c57b93cfb291c29';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -14213,7 +14213,9 @@ function setDialogueSpeed(v){ try{ localStorage.setItem(DIALOGUE_SPEED_KEY, DIAL
 function dialogueSpeedMul(){ return DIALOGUE_SPEEDS[dialogueSpeed()] || 1; }
 function dialogueReadMs(text){ return Math.round(Math.min(DIALOGUE_READ_MAX_MS, Math.max(1800, 1000 + String(text||'').length * 55)) * dialogueSpeedMul()); }
 let dialogueEpoch = 0;
+function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }catch(e){} }
 function rel3CloseOnTabChange(){
+  try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('tab'); }catch(e){}
   if(loadTutorialDone() && loadTutorial2Done()){
     dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){}
     const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren();
@@ -14325,9 +14327,9 @@ function playDialogue(id, opts){
   const run0 = async ()=>{
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
-    if(opts.once) setDialogueFlag('seen:'+id, true);
     const staged = opts.stage ? await storyStagePlay(script, id) : 0;
-    if(staged && staged >= script.lines.length){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
+    if(staged < 0) return {replies:[], interrupted:true};
+    if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
@@ -14368,7 +14370,6 @@ function playDialogue(id, opts){
           dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
           try{ fxHook('dialogueAfk', bye); }catch(e){}
           while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-          if(opts.once) setDialogueFlag('seen:'+id, false);
           await sleep(2600);
           Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
           if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
@@ -14396,10 +14397,11 @@ function playDialogue(id, opts){
       }
       i = next;
     }
-    if(epoch0 === dialogueEpoch) await sleep(1800 * dialogueSpeedMul());
+    const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
+    if(whole) await sleep(1800 * dialogueSpeedMul());
     Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
-    return {replies};
+    return whole ? {replies} : {replies, interrupted:true};
   };
   const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } };
   const p = dialogueQueue.then(run, run);
@@ -14418,7 +14420,7 @@ async function storyStagePlay(script, id){
   const sc = (StoryUI.scenes || {})[String(id).split('@')[0]] || {};
   const r = await StoryUI.stage(storyStageLines(mode === 'short' ? run.slice(0, 1) : run), {kind: (script.scene || sc.scene) === 'boss' ? 'boss' : 'story', mul: dialogueSpeedMul(), readMs: dialogueReadMs,
     label: TX('ui.story1stage-label'), skipLabel: TX('ui.story1stage-skip')});
-  return r && r.shown ? run.length : 0;
+  return r && r.dismissed ? -1 : r && r.shown ? run.length : 0;
 }
 function bossBanterId(){ const base = dialogueScript('boss_banter'); if(!base) return null; if(factionVoice() !== 'aurelia') return 'boss_banter';
   const swap = {shieldback:'aurelia', swiftpaw:'vesper'}; DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))}); return 'boss_banter@birds'; }
@@ -14428,8 +14430,8 @@ function storyBossStage(mapId, nodeKey, node, opts){
   if(StoryUI.staging()) return true;
   if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
   const id = storyFightScriptId(mapId, node), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
-  setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
-  storyStagePlay(script, id).then(()=>{ if(matchState && !matchState.over) return;
+  storyStagePlay(script, id).then(n=>{ if(n < 0 || (matchState && !matchState.over)) return;
+    setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
     if(!startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false}))) setDialogueFlag('boss:' + mapId + ':' + nodeKey, false); });
   return true;
 }
@@ -14473,9 +14475,11 @@ async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
   try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
       if(!(o && o.now) && !(await s1lWhenFree(map))) return;
-      grp.forEach(r=> setDialogueFlag('s1l:' + r[0], true));
-      const id = 's1l:' + grp.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: grp.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
-      await playDialogue(id, {force:true, stage: !!grp[0][4]}); } }
+      const ok = grp.filter(r=>{ const t = s1lTx(r[0]); return t && t.indexOf('ui.s1l-') !== 0; });
+      if(!ok.length) continue;
+      const id = 's1l:' + ok.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: ok.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
+      const res = await playDialogue(id, {force:true, stage: !!grp[0][4]});
+      if(res && !res.interrupted) ok.forEach(r=> setDialogueFlag('s1l:' + r[0], true)); else return; } }
   finally{ s1lRun = false; }
 }
 function storyGuideArrive(map, o){
@@ -21393,8 +21397,10 @@ function ds2CrossSwap(root, pairs){
   }catch(e){}
 }
 let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;
-function mapTitleHold(){ const on = Date.now() < mapTitleHoldUntil || !!document.querySelector('.fxg-title-stage');
-  if(!on){ mapTitleHoldSince = 0; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; return false; } return true; }
+let mapTitleDue = false;
+function mapTitleHold(){ const shown = !!document.querySelector('.fxg-title-stage'); if(shown && mapTitleDue) mapTitleDue = 'shown'; else if(!shown && mapTitleDue === 'shown') mapTitleDue = false;
+  const on = Date.now() < mapTitleHoldUntil || shown || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
+  if(!on){ mapTitleHoldSince = 0; mapTitleDue = false; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; mapTitleDue = false; return false; } return true; }
 const PL1_SWAPPED_OUT_KEY = 'bramblewood_swapped_out_v1';
 function pl1SwappedOut(){ try{ return new Set(JSON.parse(localStorage.getItem(PL1_SWAPPED_OUT_KEY) || '[]')); }catch(e){ return new Set(); } }
 function pl1NoteSwappedOut(id){ try{ const s0 = pl1SwappedOut(); s0.add(id); localStorage.setItem(PL1_SWAPPED_OUT_KEY, JSON.stringify([...s0].slice(-200))); }catch(e){} }
@@ -21730,7 +21736,7 @@ function renderConquestSubTab(body){
   if(map.id === 'm1' && loadTutorial2Done()){ try{ localStorage.setItem('bramblewood_tut_title_ok_v1', '1'); }catch(e){} }
   const tutTitleWait = map.id === 'mtut' && (!loadTutorial2Done() || (()=>{ try{ return localStorage.getItem('bramblewood_tut_title_ok_v1') !== '1'; }catch(e){ return false; } })());
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
-    if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
+    if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = true; } } }catch(e){}
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){}
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
@@ -24408,6 +24414,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   const dungeonEntry = !(opts && opts.skipEnergyCost) && isDailyDungeonMap(CONQUEST_MAPS.find(m=> m.id === mapId));
   if(dungeonEntry && !dungeonGateOk(mapId)){ try{ SoundKit.deny && SoundKit.deny(); }catch(e){} showToast('🗝️ ' + dungeonNoKeysText(), 'warn'); return false; }
   if(storyBossStage(mapId, nodeKey, node, opts)) return true;
+  storyBeforeFight();
   const towerReplay = !!node.tower && towerFloorCleared(node); let towerEnergyPaid = 0, energyPaid = 0;
   if(!(opts && opts.skipEnergyCost) && !towerReplay){
     const cost = nodeEnergyCost(mapId, node) || 1;
@@ -28881,6 +28888,7 @@ function startMatch(mode, opts){
   return startMatchInner(mode, opts, null);
 }
 function startMatchInner(mode, opts, standardDeck){
+  storyBeforeFight();
   const myDeckCounts = standardDeck || window.__bwMainDeck();
   if(deckTotal(myDeckCounts)!==DECK_SIZE){
     showToast(TX('toast.your-main-deck-has-cards-it-3', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
@@ -51985,18 +51993,19 @@ S.stage = function(lines, opts){
       else if((e.key === 'Enter' || e.key === ' ') && !(e.target && e.target.closest && e.target.closest('.sty-stg-skip'))){ e.preventDefault(); e.stopPropagation(); tap(); }
       else if(e.key === 'Tab'){ e.preventDefault(); const sk = q('.sty-stg-skip'); (document.activeElement === sk ? el : sk).focus({preventScroll:true}); } };
     const onVis = ()=>{ if(st.onVis) st.onVis(); };
-    function end(skipped){
+    function end(skipped, reason){
       if(st.done) return; st.done = true; stg = null;
       st.timers.forEach(clearTimeout); st.timers.length = 0; if(st.typing){ st.typing.done = true; st.typing.timers.forEach(clearTimeout); }
       document.removeEventListener('keydown', onKey, true); document.removeEventListener('visibilitychange', onVis);
       if(!host) document.body.classList.remove('sty-staging');
       if(g) g.killTweensOf(el.querySelectorAll('.sty-stg-fig, .sty-stg-line'));
       el.classList.add('is-leaving'); el.style.pointerEvents = anim ? '' : 'none';
-      setTimeout(()=> el.remove(), anim ? 240 : 0);
+      if(reason) el.remove(); else setTimeout(()=> el.remove(), anim ? 240 : 0);
       try{ const f = st.prevFocus; if(f && f.isConnected && f.focus) f.focus({preventScroll:true}); }catch(e){}
       if(st.advance) st.advance();
-      resolve({shown:st.shown, skipped:!!skipped});
+      resolve(reason ? {shown:st.shown, skipped:false, dismissed:reason} : {shown:st.shown, skipped:!!skipped});
     }
+    st.end = end; st.host = host;
     const hold = ms=> new Promise(res=>{ let left = ms, t0 = 0, t = 0;
       const fin = tapped=>{ clearTimeout(t); st.onVis = null; st.advance = null; res(tapped); };
       const go = ()=>{ t0 = Date.now(); clearTimeout(t); t = setTimeout(()=> fin(false), Math.max(0, left)); };
@@ -52046,7 +52055,9 @@ S.stage = function(lines, opts){
     later(()=>{ try{ el.focus({preventScroll:true}); }catch(e){} }, 60);
     let netLeft = 120000, netT0 = Date.now(); const net = ()=>{ if(!document.hidden) netLeft -= Math.min(Date.now() - netT0, 6000); netT0 = Date.now(); if(netLeft <= 0) end(false); else later(net, Math.min(netLeft, 5000)); };
     later(net, 5000);
-    (async ()=>{
+    const t0 = Date.now(); const dog = ()=>{ if(!host && inFight()) end(true, 'fight'); else if(!el.isConnected) end(true, 'gone'); else if(!st.shown && Date.now() - t0 > 5000) end(true, 'stuck'); else later(dog, 400); };
+    later(dog, 400);
+    (async ()=>{ try{
       const frame = ()=> new Promise(r=> requestAnimationFrame(()=> r()));
       await frame(); await frame();
       if(!st.done){ scene.classList.add('is-bars'); later(()=>{ sound('storyLetterbox', kind === 'boss'); if(kind === 'boss') sound('bossRumble'); }, 90); }
@@ -52057,9 +52068,10 @@ S.stage = function(lines, opts){
         await hold(Math.max(read, ms + 1200 * mul));
       }
       end(false);
-    })();
+    } catch(e){ end(true, 'error'); } })();
   });
 };
+S.dismiss = reason=>{ const st = stg; if(st && !st.host && st.end){ st.end(true, reason || 'closed'); return true; } return false; };
 S.demo = function(host, script, opts){
   opts = opts || {}; host = host || document.body; script = script || {lines:[]}; ensureCss();
   const id = 'demo:' + (++demoN), dock = document.createElement('div');

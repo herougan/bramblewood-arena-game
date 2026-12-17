@@ -21237,7 +21237,11 @@ function dialogueReadMs(text){ return Math.round(Math.min(DIALOGUE_READ_MAX_MS, 
 // 2026-11-19 (package REL3, items 3 + 6): leaving a tab closes its NPC lines, the castle / card speech bubbles and a deck-swap sheet. A running conversation
 // sees the epoch change and stops adding lines. The tutorial's own conversations and a teaching swap (Cancel only) stay.
 let dialogueEpoch = 0;
+// 2026-12-18 (STORYSAFE1): a fight starting by any route (map node, Fight button, deck pick, PvP, Expedition, raid, daily, a key) closes the stage first and, once the tutorials are done,
+// the dock's lines too; the stage never sits over a board. A tab change closes the stage as well (rel3CloseOnTabChange).
+function storyBeforeFight(){ try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); if(loadTutorialDone() && loadTutorial2Done()){ dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){} const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }catch(e){} }
 function rel3CloseOnTabChange(){
+  try{ if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('tab'); }catch(e){}
   if(loadTutorialDone() && loadTutorial2Done()){
     dialogueEpoch++; try{ if(dialogueAdvance) dialogueAdvance(false); }catch(e){}
     const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren();
@@ -21468,9 +21472,10 @@ function playDialogue(id, opts){
   const run0 = async ()=>{
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
-    if(opts.once) setDialogueFlag('seen:'+id, true);
-    const staged = opts.stage ? await storyStagePlay(script, id) : 0; // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
-    if(staged && staged >= script.lines.length){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
+    // 2026-12-18 (STORYSAFE1): 'seen' is written when the beat finishes or is skipped, not when it starts: a refresh or a closed tab mid-beat plays it once more next time
+    const staged = opts.stage ? await storyStagePlay(script, id) : 0;
+    if(staged < 0) return {replies:[], interrupted:true}; // 2026-12-17 (package STORY1-STAGE): the opening lines on the stage; a question after them comes to the dock
+    if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
     const dock = dialogueDock();
     if(opts.expand) expandDialogueDock();
     if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
@@ -21516,7 +21521,6 @@ function playDialogue(id, opts){
           dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'}); // 2026-11-13 (UIFX3)
           try{ fxHook('dialogueAfk', bye); }catch(e){} // 2026-10-15 batch F
           while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
-          if(opts.once) setDialogueFlag('seen:'+id, false);
           await sleep(2600);
           Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
           if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
@@ -21545,10 +21549,11 @@ function playDialogue(id, opts){
       }
       i = next;
     }
-    if(epoch0 === dialogueEpoch) await sleep(1800 * dialogueSpeedMul()); // the last line's time on screen follows the dialogue speed too (2026-10-17)
+    const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
+    if(whole) await sleep(1800 * dialogueSpeedMul()); // the last line's time on screen follows the dialogue speed too (2026-10-17)
     Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
-    return {replies};
+    return whole ? {replies} : {replies, interrupted:true};
   };
   const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} } }; // 2026-11-13 (UIFX3): the scene ends with its conversation
   const p = dialogueQueue.then(run, run);
@@ -21571,7 +21576,7 @@ async function storyStagePlay(script, id){
   const sc = (StoryUI.scenes || {})[String(id).split('@')[0]] || {};
   const r = await StoryUI.stage(storyStageLines(mode === 'short' ? run.slice(0, 1) : run), {kind: (script.scene || sc.scene) === 'boss' ? 'boss' : 'story', mul: dialogueSpeedMul(), readMs: dialogueReadMs,
     label: TX('ui.story1stage-label'), skipLabel: TX('ui.story1stage-skip')});
-  return r && r.shown ? run.length : 0;
+  return r && r.dismissed ? -1 : r && r.shown ? run.length : 0; // -1: the game closed it (a fight, a tab change, a failed script): the beat is not finished
 }
 function bossBanterId(){ const base = dialogueScript('boss_banter'); if(!base) return null; if(factionVoice() !== 'aurelia') return 'boss_banter';
   const swap = {shieldback:'aurelia', swiftpaw:'vesper'}; DIALOGUES['boss_banter@birds'] = Object.assign({}, base, {lines: base.lines.map(l=> Object.assign({}, l, {who: swap[l.who] || l.who}))}); return 'boss_banter@birds'; }
@@ -21583,8 +21588,8 @@ function storyBossStage(mapId, nodeKey, node, opts){
   if(StoryUI.staging()) return true; // a second press while it plays
   if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < (nodeEnergyCost(mapId, node) || 1)) return false;
   const id = storyFightScriptId(mapId, node), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
-  setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
-  storyStagePlay(script, id).then(()=>{ if(matchState && !matchState.over) return; // a fight already runs: no second start
+  storyStagePlay(script, id).then(n=>{ if(n < 0 || (matchState && !matchState.over)) return; // closed by the game (2026-12-18, STORYSAFE1: seen only once it ended) or a fight already runs: no second start
+    setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
     if(!startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false}))) setDialogueFlag('boss:' + mapId + ':' + nodeKey, false); }); // the first-meeting flag stays only if the Energy was paid (the start went through)
   return true;
 }
@@ -21636,9 +21641,11 @@ async function s1lPlay(map, rows, o){
   if(s1lRun) return; s1lRun = true;
   try{ for(const grp of [rows.filter(r=> r[4]), rows.filter(r=> !r[4])]){ if(!grp.length) continue;
       if(!(o && o.now) && !(await s1lWhenFree(map))) return;
-      grp.forEach(r=> setDialogueFlag('s1l:' + r[0], true));
-      const id = 's1l:' + grp.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: grp.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
-      await playDialogue(id, {force:true, stage: !!grp[0][4]}); } }
+      const ok = grp.filter(r=>{ const t = s1lTx(r[0]); return t && t.indexOf('ui.s1l-') !== 0; }); // 2026-12-18 (STORYSAFE1): a text that did not load shows nothing
+      if(!ok.length) continue;
+      const id = 's1l:' + ok.map(r=> r[0]).join(','); DIALOGUES[id] = {lines: ok.map(r=> ({who: s1lWho(r[1]), text: s1lTx(r[0])}))};
+      const res = await playDialogue(id, {force:true, stage: !!grp[0][4]});
+      if(res && !res.interrupted) ok.forEach(r=> setDialogueFlag('s1l:' + r[0], true)); else return; } } // seen when the beat ends (a refresh mid-beat plays it once more)
   finally{ s1lRun = false; }
 }
 // a map is shown: its unplayed arrival lines (Map 0's wait for the Outskirts reveal, which plays them first), and the far roads' tip once an ender there is beaten
@@ -31691,8 +31698,11 @@ function ds2CrossSwap(root, pairs){
 }
 let mapTitleHoldUntil = 0, mapTitleHoldSince = 0;
 // A map's title banner is due or on screen (FX.G's .fxg-title-stage): a swap window waits for it, at most ~9 s (2026-10-23, package RW4).
-function mapTitleHold(){ const on = Date.now() < mapTitleHoldUntil || !!document.querySelector('.fxg-title-stage');
-  if(!on){ mapTitleHoldSince = 0; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; return false; } return true; }
+// 2026-12-18 (STORYHOLD1): the card itself holds the lines: from the moment one is due until its element has been shown and gone (a card later than the timer, up to 2.5 s, still holds; none at all releases at the timer's end + 2.5 s)
+let mapTitleDue = false;
+function mapTitleHold(){ const shown = !!document.querySelector('.fxg-title-stage'); if(shown && mapTitleDue) mapTitleDue = 'shown'; else if(!shown && mapTitleDue === 'shown') mapTitleDue = false;
+  const on = Date.now() < mapTitleHoldUntil || shown || (mapTitleDue === true && Date.now() < mapTitleHoldUntil + 2500);
+  if(!on){ mapTitleHoldSince = 0; mapTitleDue = false; return false; } if(!mapTitleHoldSince) mapTitleHoldSince = Date.now(); if(Date.now() - mapTitleHoldSince > 9000){ mapTitleHoldUntil = 0; mapTitleDue = false; return false; } return true; }
 // 2026-10-24 (package PL1, owner P24-8, SS#1: "The two recommended cards bottom right are basic cards; why recommended? And they were just taken
 // out."): root cause, the right-hand column ("Not in your deck") offered any card you own outside the deck that beats a deck card, so the
 // Basics an earlier swap had just traded away came straight back as picks. It now leaves out the cards a swap may itself trade away
@@ -32191,7 +32201,7 @@ function renderConquestSubTab(body){
   // 2026-10-23 (package RW4, owner 13:16 #5: "After winning Map 0's last skirmish and moving to Map 1, show the map banner animation BEFORE the
   // swap screen"): while the map's title banner is due or playing, a waiting swap holds (maybeOfferDeckSwap reads mapTitleHold).
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
-    if(!seenT.includes(map.id)) mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; } }catch(e){}
+    if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = true; } } }catch(e){}
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){} // 2026-12-17 (MAPUI1)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait) fxHook('mapTitle', document.getElementById('conquestLayout'), {id:map.id, name:map.name, icon:map.icon, biome:MAP_BIOME_OF[map.id] || MAP_BIOME_OF[map.parent], sub:isDailyDungeonMap(map) ? 'Daily dungeon' : map.sub ? 'Side map' : (mapNumberOf(map.id) != null ? 'Map ' + mapNumberOf(map.id) : ''), delay:(document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300}); }catch(e){}
@@ -36283,6 +36293,7 @@ function startConquestMatch(mapId, nodeKey, opts){
   const dungeonEntry = !(opts && opts.skipEnergyCost) && isDailyDungeonMap(CONQUEST_MAPS.find(m=> m.id === mapId));
   if(dungeonEntry && !dungeonGateOk(mapId)){ try{ SoundKit.deny && SoundKit.deny(); }catch(e){} showToast('🗝️ ' + dungeonNoKeysText(), 'warn'); return false; } // 2026-10-18 (package DK)
   if(storyBossStage(mapId, nodeKey, node, opts)) return true; // 2026-12-17 (package STORY1-STAGE): a boss's first meeting on the stage; the fight starts when it ends
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1): any fight start closes the stage first
   // Energy gate (2026-09-22): skipped only by the admin "jump to progress" tool (opts.skipEnergyCost)
   // -- a normal player always pays here, cost scaled by node kind (see ENERGY_COST).
   // 2026-10-18 (package Z): a cleared Babel Spire floor is free (towerReplay); a new floor's Energy is held (towerEnergyPaid) so a
@@ -42340,6 +42351,7 @@ function startMatch(mode, opts){
   return startMatchInner(mode, opts, null);
 }
 function startMatchInner(mode, opts, standardDeck){
+  storyBeforeFight(); // 2026-12-18 (STORYSAFE1)
   const myDeckCounts = standardDeck || window.__bwMainDeck();
   // Deck size gate (2026-09-16, per explicit request: "a valid deck is 20 cards. Do not
   // allow a deck with <20 or >20 cards.") — checked here rather than hard-blocking every
