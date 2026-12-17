@@ -1022,6 +1022,20 @@
    "updated": "2026-12-17T07:46:59",
    "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
    "review": "SHIP"
+  },
+  {
+   "id": "STORY1STAGE",
+   "kind": "ui",
+   "branch": "story1stage",
+   "worktree": "/home/claude/wt-story1stage",
+   "agent": "ad252b73b624347e9",
+   "brief": "/home/claude/briefs/story1stage.md",
+   "log": "docs/CHANGELOG.md",
+   "status": "running",
+   "started": "2026-12-17T08:01:36",
+   "updated": "2026-12-17T08:01:36",
+   "last_log_line": "- First tracked build (28 Sep): the Bramblewood Arena auto-battler with Conquest, Codex, Nest and Forge, built up over design versions 17–30 since mid-September.",
+   "review": ""
   }
  ]
 }
