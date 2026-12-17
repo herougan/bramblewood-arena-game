@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '1c2a0c05c100', BUILD_CARD_HASH = 'e052e8db4a7e2f76654d438d2f359c1ee75d24a07cc9fe0c1c57b93cfb291c29';
+const BUILD_ID = 'f8d79db074ef', BUILD_CARD_HASH = 'e052e8db4a7e2f76654d438d2f359c1ee75d24a07cc9fe0c1c57b93cfb291c29';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -29561,7 +29561,7 @@ function renderMatchUI(){
   const root = document.getElementById('view-play');
   const wrapEl = document.getElementById('appWrap');
   if(wrapEl){
-    wrapEl.classList.add('in-match'); document.body.classList.add('bw-in-match');
+    wrapEl.classList.add('in-match'); document.body.classList.add('bw-in-match'); bwSheetClose();
     wrapEl.classList.toggle('mb2-raid', !!(matchState && matchState.raidFull));
     wrapEl.classList.remove('wide-map');
   }
@@ -45943,6 +45943,27 @@ function bwConfirm({title, body, list, okLabel, focusCancel, centre}){
     setTimeout(()=> ov.querySelector(focusCancel ? '.modal-actions [data-x]' : '[data-ok]').focus(), 30);
   });
 }
+let bwSheetCur = null;
+function bwSheetClose(){ if(bwSheetCur) bwSheetCur(); }
+function bwSheet({title, body, actions, onClose, onOpen}){
+  bwSheetClose();
+  const ov = document.createElement('div'); ov.className = 'modal-overlay bw-sheet-ov';
+  ov.innerHTML = `<section class="bw-sheet" role="dialog" aria-modal="true" aria-label="${escapeAttr(title || '')}"><div class="bws-grab" aria-hidden="true"></div>
+    <header class="bws-head"><h2>${escapeHtml(title || '')}</h2><button type="button" class="modal-close-btn" data-x aria-label="${escapeAttr(_t('Close'))}">✕</button></header>
+    <div class="bws-body"></div>${actions && actions.length ? `<div class="bws-actions">${actions.map((a, i)=> `<button type="button" class="btn ${a.primary ? 'primary' : a.ghost ? 'ghost' : ''}" data-a="${i}">${escapeHtml(a.label)}</button>`).join('')}</div>` : ''}</section>`;
+  const bd = ov.querySelector('.bws-body'); if(body && body.nodeType) bd.appendChild(body); else bd.innerHTML = body || '';
+  document.body.appendChild(ov);
+  const undo = bwInertOthers(ov); let closed = false;
+  const close = ()=>{ if(closed) return; closed = true; bwSheetCur = null; undo(); ov.remove(); try{ if(onClose) onClose(); }catch(e){} };
+  bwSheetCur = close;
+  ov.addEventListener('click', e=>{ if(e.target === ov || e.target.closest('[data-x]')){ close(); return; } const b = e.target.closest('[data-a]'); if(!b) return; const a = actions[+b.dataset.a]; if(a.onClick) a.onClick(); if(!a.keepOpen) close(); });
+  ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); return; }
+    if(e.key === 'Tab'){ const f = [...ov.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(x=> !x.disabled && x.getClientRects().length); if(!f.length) return;
+      if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); } else if(!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); } } });
+  if(onOpen) onOpen(ov);
+  setTimeout(()=>{ if(!closed) (ov.querySelector('.bws-body button, .bws-actions .primary, [data-x]')).focus(); }, 30);
+  return {close, el: ov};
+}
 function bwTextDialog({title, body, value, placeholder, okLabel, readonly}){
   return new Promise(resolve=>{
     const ov = document.createElement('div'); ov.className = 'modal-overlay bw-text-dialog';
@@ -46363,16 +46384,28 @@ function refreshPageBar(tab){
   requestAnimationFrame(()=>{ const row = bar.querySelector('.pb-shortcuts'), cur = row && row.querySelector('.pb-sc.is-here, .pb-sc[aria-current]'); if(cur && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, row.scrollLeft + cur.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - cur.offsetWidth) / 2); });
 }
 const NAV3_KEY = 'bramblewood_layout';
-function nav3Layout(){ try{ const v = localStorage.getItem(NAV3_KEY); return v === 'A' || v === 'C' ? v : 'B'; }catch(e){ return 'B'; } }
+function nav3Layout(){ try{ const v = localStorage.getItem(NAV3_KEY); return v === 'B' || v === 'C' ? v : 'A'; }catch(e){ return 'A'; } }
 function nav3SetLayout(v){ try{ localStorage.setItem(NAV3_KEY, v); }catch(e){} nav3Apply(); try{ if(currentTab === 'home') renderHome(); refreshPageBar(); }catch(e){} }
-const NAV3_CARDS_TABS = ['codex', 'deck', 'nest', 'inventory', 'promotion'];
+const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
-  {k: 'home', ico: '🏠', label: ()=> _t('Home'), go: ()=> switchTab('home'), here: ()=> currentTab === 'home'},
-  {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav3-road'), here: ()=> (currentTab === 'play' && !['arena', 'raid', 'dungeons'].includes(playSubTab)) || currentTab === 'trail',
+  {k: 'home', ico: '🏠', label: ()=> _t('Home'), go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
+  {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
     go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest' && !playerStatsOpen) return; ui14GoToMap(); }},
-  {k: 'cards', ico: '🃏', label: ()=> TX('ui.nav3-cards'), go: ()=> homeGo('codex'), here: ()=> NAV3_CARDS_TABS.includes(currentTab) && !(currentTab === 'codex' && codexSubTab === 'forge')},
-  {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: ()=> currentTab === 'play' && playSubTab === 'arena'},
-  {k: 'forge', ico: '🔨', label: ()=> TX('ui.u4-forge'), open: 'forge', go: ()=>{ exitConquestImmersive(); codexSubTab = 'forge'; switchTab('codex'); }, here: ()=> currentTab === 'codex' && codexSubTab === 'forge'}];
+  {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
+  {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
+  {k: 'shop', ico: '🛒', label: ()=> _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
+  {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), cls: 'n3-rail', open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: nav3Is('arena'), root: true},
+  {k: 'dungeons', ico: '🗝️', label: ()=> _t('Dungeons'), cls: 'n3-rail', ok: ()=> dailyDungeonsOpen() || tabOpen('raid'), go: ()=> openDungeonsFromKey(), here: nav3Is('dungeons')},
+  {k: 'profile', ico: '👤', label: ()=> _t('Profile'), cls: 'n3-rail n3-foot', go: ()=> switchTab('profile'), here: nav3Is('profile')},
+  {k: 'settings', ico: '⚙️', label: ()=> _t('Settings'), cls: 'n3-rail', go: ()=> document.getElementById('settingsBtn').click(), here: ()=> !!(SETTINGS_OPEN && SETTINGS_OPEN.size)},
+  {k: 'more', ico: '⋯', label: ()=> TX('ui.uiux1a-more'), cls: 'n3-more', go: ()=> nav3MoreSheet(), here: nav3Is('codex', 'arena', 'dungeons', 'profile')}];
+const nav3Locked = t=> t.ok ? !t.ok() : !!(t.open && !tabOpen(t.open));
+function nav3MoreSheet(){
+  const rows = NAV3_TABS.filter(t=> t.cls && t.cls.includes('n3-rail'));
+  bwSheet({title: TX('ui.uiux1a-more'), body: `<div class="n3-more-list">${rows.map(t=> `<button type="button" class="n3-more-it${nav3Locked(t) ? ' is-locked' : ''}" data-n3m="${t.k}"><span aria-hidden="true">${t.ico}</span>${escapeHtml(t.label())}</button>`).join('')}</div>`,
+    onOpen: root=> root.addEventListener('click', e=>{ const b = e.target.closest('[data-n3m]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3m);
+      if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } bwSheetClose(); setTimeout(t.go, 0); })});
+}
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return; const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
 function nav3Mount(){
   if(document.getElementById('nav3Tabs')) return;
@@ -46383,9 +46416,9 @@ function nav3Mount(){
   const coins = mk('span', 'nav3Coins', 'energy-pill'); coins.setAttribute('aria-label', 'Maple Leaves'); tb.insertBefore(coins, chip);
   const av = mk('button', 'nav3Avatar', 'account-chip', '<span class="account-chip-ico">👤</span>'); av.type = 'button'; av.setAttribute('aria-haspopup', 'true'); av.setAttribute('aria-label', TX('ui.home-profile')); tb.appendChild(av);
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
+  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
-    if(t.open && !tabOpen(t.open)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
+    if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);
   const menu = mk('div', 'nav3Menu'); menu.hidden = true; menu.setAttribute('role', 'menu'); document.body.appendChild(menu);
   const items = ()=> [['👤', TX('ui.home-profile'), ()=> switchTab('profile')], ['👗', TX('ui.cos2-wardrobe'), ()=> cos2OpenWardrobe('avatar')], ['⚙️', _t('Settings'), ()=> document.getElementById('settingsBtn').click()]].concat(isSignedIn() ? [['🚪', _t('Sign out'), ()=> signOutAndSwitch()]] : []);
@@ -46414,10 +46447,10 @@ function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if
 function nav3Sync(){
   try{ nav3Mount(); }catch(e){ console.error('[nav3]', e); }
   const L = nav3Layout(); document.documentElement.dataset.layout = L;
-  const nav = document.getElementById('nav3Tabs'); if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = t.open && !tabOpen(t.open);
+  const nav = document.getElementById('nav3Tabs'); if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = nav3Locked(t);
     b.classList.toggle('is-here', on); b.classList.toggle('is-locked', !!lock); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.querySelector('.n3l').textContent = t.label(); });
   try{ nav3Coins(); nav3FightSync(); }catch(e){}
-  document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.k !== 'home' && t.here() && !['trail', 'deck', 'nest', 'inventory', 'promotion'].includes(currentTab) && !(currentTab === 'play' && playSubTab === 'autobattle')));
+  document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.root && t.here() && currentTab !== 'trail' && !(currentTab === 'play' && playSubTab === 'autobattle')));
   document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });
 }
 function nav3Apply(){ document.querySelectorAll('select[id^="layoutSelect"]').forEach(x=>{ x.value = nav3Layout(); }); nav3Sync(); }
@@ -49484,7 +49517,7 @@ function switchTab(tab, covered){
     placeSwap(tab, tab === 'shop' && shopMode === 'premium' ? 'premium' : tab, ()=> switchTab(tab, true)); return;
   }
   if(placeCoverPending && !covered){ placeCoverPending.swap = ()=> switchTab(tab, true); if(!['shop','nest','codex','deck','stomp','inventory'].includes(tab)) try{ BramblewoodPlaces.jump(); }catch(e){} return; }
-  tabSwitchSeq++; pageBackOverride = null;
+  tabSwitchSeq++; pageBackOverride = null; bwSheetClose();
   if(!covered && tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) setTimeout(()=> uxbPageEnter(document.getElementById('view-' + currentTab)), 0);
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null) && document.getElementById('signInBanner')) hideSignInBanner();
   if(tab !== (typeof currentTab !== 'undefined' ? currentTab : null)) rel3CloseOnTabChange();

@@ -27684,7 +27684,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=a648a0e24a", "es": "assets/lang/es.js?v=f7a3e8fcc3", "fr": "assets/lang/fr.js?v=5c7144443d", "id": "assets/lang/id.js?v=3d212f8925", "it": "assets/lang/it.js?v=69911314f7", "ja": "assets/lang/ja.js?v=7826812e19", "ko": "assets/lang/ko.js?v=fd9e8cd2e0", "pt": "assets/lang/pt.js?v=c2025063cd", "ta": "assets/lang/ta.js?v=33ee6679d9", "tl": "assets/lang/tl.js?v=f3934e33b5", "zh-Hans": "assets/lang/zh-Hans.js?v=93b23928ed", "zh-Hant": "assets/lang/zh-Hant.js?v=7366e4c763"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1d8df2021b", "es": "assets/lang/es.js?v=03dc840f54", "fr": "assets/lang/fr.js?v=9fefbd8d8a", "id": "assets/lang/id.js?v=47f0a45294", "it": "assets/lang/it.js?v=fe7b24a58b", "ja": "assets/lang/ja.js?v=43598aa842", "ko": "assets/lang/ko.js?v=4575714c2d", "pt": "assets/lang/pt.js?v=f9f079e721", "ta": "assets/lang/ta.js?v=b2f2165411", "tl": "assets/lang/tl.js?v=a9c3021e4b", "zh-Hans": "assets/lang/zh-Hans.js?v=ac4d1bd7a7", "zh-Hant": "assets/lang/zh-Hant.js?v=85f3058177"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32549,7 +32549,8 @@ const TEXT =  {
   "ui.s1l-f54a": "The Steps boil! From round 2, a Lava Spout burns a random column. [fire spirit: Ahh, warm.]",
   "ui.s1l-f55a": "No true night in the Eye: the volcano's glow keeps it Day, then Night, and around again.",
   "ui.s1l-f56a": "Like a sky upside down! From round 2, Crushing Depths deal every unit 1 water a round.",
-  "ui.s1l-fclr": "Another road walked! Read the next map's weather before you pack. [fire spirit: And snacks.]"
+  "ui.s1l-fclr": "Another road walked! Read the next map's weather before you pack. [fire spirit: And snacks.]",
+  "ui.uiux1a-more": "More"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
