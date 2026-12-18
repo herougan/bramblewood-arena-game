@@ -16,7 +16,7 @@
 // FIELD BITE. A counter group is a field a card can be built against (GROUPS: who the engine spares or resists, read from the card data) or a
 // selfish boon (on for a side whose deck is half on its theme). Each deck's prepared variant raises its counter copies to half the deck (10)
 // with the counter cards the player holds, newest first, dropping the lowest-scored other copies; the off variant plays the fight with that
-// group's rules taken out. Bite = off - as built (decks under half); counterplay = prepared - as built.
+// group's rules taken out. Bite = off - as built (decks under half); counterplay = (prepared - as built) - (prepared off - off).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -131,8 +131,9 @@ function check() {
 
 // ---------------------------------------------------------------- one fight (tools/skirmish_pass.js measure --ref=fave [--bite])
 // Each deck plays ceil(games / 8) games on seeds seed0 + 37g (every deck the same draws); win = the decks' mean. --bite: for every counter group
-// of the fight, each deck with the group's rules taken out and its prepared variant, as many games: bite[g] = [[as built, off, prepared], ...]
-// (prepared: 'r' = already half counter cards, null = no counter card held).
+// of the fight, each deck with the group's rules taken out, its prepared variant, and that with the rules out, as many games:
+// bite[g] = [[as built, off, prepared, prepared off], ...] ([as built, off, 'r']: already half counter cards; [.., null]: no counter card held).
+// Field counterplay = (prepared - as built) - (prepared off - off): what preparing gains because of the field, not from the swap itself.
 function measureFight(G, f, node, games, seed0, opt) {
   const M = mapFor(load(), G.referenceDeckFor(f.map, node).mapNo), per = Math.max(1, Math.ceil(games / M.decks.length)), pc = x => Math.round(x * 1000) / 10;
   const play = (deck, leader, rules) => { const ctx = G.referenceFightSetup(f.map, node, { deck, leader, seed0 }); if (rules) ctx.rules = rules(ctx.rules);
@@ -144,7 +145,8 @@ function measureFight(G, f, node, games, seed0, opt) {
     fave: M.decks.map((d, i) => ({ k: d.k, theme: d.theme, win: pc(base[i].win) })) };
   if (opt && opt.bite) { const gs = groupsIn(c0.rules); if (gs.length) { out.bite = {};
     gs.forEach(g => { out.bite[g] = M.decks.map((d, i) => { const p = d.prep[g];
-      return [pc(base[i].win), pc(play(d.counts, d.leader, r => strip(r, g)).win), p == null ? null : p.ready ? 'r' : pc(play(prepared(d.counts, p), d.leader).win)]; }); }); } }
+      const row = [pc(base[i].win), pc(play(d.counts, d.leader, r => strip(r, g)).win)]; if (p == null || p.ready) return row.concat(p == null ? null : 'r');
+      const x = prepared(d.counts, p); return row.concat(pc(play(x, d.leader).win), pc(play(x, d.leader, r => strip(r, g)).win)); }); }); } }
   return out;
 }
 
