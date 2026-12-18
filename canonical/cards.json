@@ -24361,7 +24361,7 @@
     "name": "Iron Badger",
     "icon": "\ud83d\udee1\ufe0f",
     "attack": 0,
-    "health": 47,
+    "health": 41,
     "archetypes": [
       "Structure"
     ],
@@ -49904,7 +49904,7 @@
     "icon": "\ud83d\udc18",
     "cost": 0,
     "wait": 2,
-    "attack": 4,
+    "attack": 3,
     "health": 11,
     "rarity": "common",
     "locked": true,
@@ -50411,7 +50411,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 12,
+    "health": 15,
     "rarity": "uncommon",
     "locked": true,
     "test": false,
@@ -50592,7 +50592,7 @@
     "icon": "\ud83d\udc1b",
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 5,
     "health": 15,
     "rarity": "rare",
     "locked": true,
@@ -50623,7 +50623,7 @@
     "art": "art/cards/caddisfly-casemaker.png",
     "levelBonus": {
       "3": {
-        "attack": 1
+        "health": 2
       },
       "4": {
         "skills": {
@@ -50631,7 +50631,7 @@
         }
       },
       "7": {
-        "health": 2
+        "attack": 1
       },
       "10": {
         "health": 2,
