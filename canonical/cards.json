@@ -41052,7 +41052,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 1,
-    "health": 2,
+    "health": 1,
     "rarity": "uncommon",
     "species": [
       "Insect"
