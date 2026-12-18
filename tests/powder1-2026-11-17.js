@@ -3,6 +3,8 @@
 // would be Speed -1 actions."): 1 speed order (after the arrows and the swings; Blitz 10), 2 the statuses (Sleep N, Poison N; Wakeful, Immune,
 // poison-proof, Venom Master; never on a sleeping unit; no damage; no puff on an empty board; Evasive dodges, Flying doesn't), 3 one skill as a
 // family, its price, delivery and counters, 4 determinism, 5 the CPU's slot, 6 texts, editor, effect, docs (no card carries it).
+// 2026-12-19 (POWDER2, owner 12-19 02:58: "(aka front 3)"): a puff now reaches the three enemies in front; the single-target cases below keep one
+// enemy in those lanes (or none: the nearest), so they read as before. The front-3 rule is tests/powder2-2026-12-19.js.
 'use strict';
 const H = require('./lib/harness.js');
 const E = H.Engine;
@@ -82,7 +84,7 @@ const puffOf = uid=> x=> x.type === 'powder' && x.uid === uid;
 { const {e, P} = mk(); const p = put(e, P, 1, 'pw-sleep', 0), q = put(e, P, 1, 'pw-poison', 1); const ev = fight(e, P);
   ok(!ev.some(x=> x.type === 'powder') && !ev.some(x=> x.type === 'hitHQ' && (x.attUid === p.uid || x.attUid === q.uid)) && P[2].hq.hp === 500, 'no enemy unit: no puff, the bramble untouched'); }
 { const {e, P} = mk(); const p = put(e, P, 1, 'pw-sleep', 0), t = put(e, P, 2, 'pw-hitter', 2); const ev = fight(e, P);
-  ok(ev.some(x=> puffOf(p.uid)(x) && x.targetUid === t.uid) && t.asleep === 1, 'nothing facing it: the nearest enemy'); }
+  ok(ev.some(x=> puffOf(p.uid)(x) && x.targetUid === t.uid) && t.asleep === 1, 'nothing in the three lanes in front: the nearest enemy (POWDER2)'); }
 { let dodged = 0, landed = 0; for(let s = 1; s <= 30; s++){ const {e, P} = mk(100 + s); put(e, P, 1, 'pw-poison', 0); const t = put(e, P, 2, 'pw-evasive', 0); const ev = fight(e, P);
     if(ev.some(x=> x.type === 'evaded' && x.targetUid === t.uid && x.ranged)) dodged++; if(t.poison > 0) landed++; }
   ok(dodged > 5 && landed > 5, `Evasive dodges a puff about 1 in 2 (${dodged} dodged, ${landed} landed of 30)`); }
