@@ -44,7 +44,7 @@ const round = (x, d)=> x == null ? null : Math.round(x * Math.pow(10, d || 0)) /
 
 // ---- the steps (an action = one tap; "after" says when it is done) ----
 // each step: name, run(pg, ctx) does the tap(s) and returns {firstMs?, allMs?} extras; the harness wraps it with take() before and after (settle).
-async function tap(pg, sel, mobile){ if(/handStrip|dropDiscard|rowMine|skipZone/.test(sel)) await pg.evaluate("(()=>{ const b = document.querySelector('.coach-tip .coach-ok'); if(b) b.click(); })()"); // a coach tip docked over the Graveyard takes the tap: the player's Got it first
+async function tap(pg, sel, mobile){ if(/handStrip|dropDiscard|rowMine|skipZone|n3fPass/.test(sel)) await pg.evaluate("(()=>{ const b = document.querySelector('.coach-tip .coach-ok'); if(b) b.click(); })()"); // a coach tip docked over the Graveyard takes the tap: the player's Got it first
    if(mobile) await pg.tap(sel, {timeout: 20000}); else await pg.click(sel, {timeout: 20000}); }
 const pickCard = pg=> pg.evaluate(()=>{ const m = matchState, pl = m.players[1], c = pl.hand.find(h=> m.engine.canPlay(pl, h.defId, h.uid)); return c ? c.uid : (pl.hand[0] && pl.hand[0].uid); });
 const STEPS = [
@@ -54,9 +54,9 @@ const STEPS = [
   {name: 'select-node', run: (pg, mo)=> tap(pg, '.map-node.kind-skirmish', mo)},
   {name: 'start-fight', settle: 3000, run: async (pg, mo)=>{ await tap(pg, '#cnpFightBtn', mo); await pg.waitForFunction("typeof matchState !== 'undefined' && matchState && matchState.players && document.querySelector('#handStrip [data-handuid]')", null, {timeout: 60000}); }},
   {name: 'play-card', run: async (pg, mo)=>{ const u = await pickCard(pg); await tap(pg, `#handStrip [data-handuid="${u}"]`, mo); await pg.waitForTimeout(500); await pg.evaluate("window.__lab.take()"); await tap(pg, '#rowMine [data-slot]', mo); }},
-  {name: 'pass', settle: 2500, run: (pg, mo)=> tap(pg, '#skipZone', mo)},
+  {name: 'pass', settle: 2500, run: (pg, mo)=> tap(pg, '#n3fPass', mo) /* 2026-12-18 (TESTFIX1218B): layout A moves the real HUD buttons off screen; the fight bar's copies are the taps */},
   {name: 'pitch', run: async (pg, mo)=>{ await pg.waitForFunction("matchState && !matchState.resolving", null, {timeout: 60000}); await pg.waitForTimeout(1500); const u = await pg.evaluate(()=> matchState.players[1].hand[0].uid); await tap(pg, `#handStrip [data-handuid="${u}"]`, mo); await pg.waitForTimeout(500); await pg.evaluate("window.__lab.take()"); await tap(pg, '#dropDiscard', mo); }},
-  {name: 'quit-to-home', settle: 2000, run: (pg, mo)=> tap(pg, '#quitMatchBtn', mo)},
+  {name: 'quit-to-home', settle: 2000, run: async (pg, mo)=>{ await tap(pg, '#n3fMore', mo); await tap(pg, '#nav3Sheet [data-real="quitMatchBtn"]', mo); await tap(pg, '#nav3Sheet [data-real="quitMatchBtn"]', mo); /* tap twice to quit */ }},
   {name: 'open-deck', run: (pg, mo)=> tap(pg, '[data-hometab="deck"]', mo), pre: 'home'},
   {name: 'return-home-from-deck', run: (pg, mo)=> tap(pg, '#nav3Home', mo)},
   {name: 'open-codex', settle: 2500, run: (pg, mo)=> tap(pg, '[data-hometab="codex"]', mo), pre: 'home'},
