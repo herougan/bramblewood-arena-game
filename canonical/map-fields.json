@@ -2744,8 +2744,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2767,8 +2766,7 @@
       "tideSpout": false,
       "phase": "cycle",
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2790,8 +2788,7 @@
       "tideSpout": false,
       "phase": "cycle",
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2811,8 +2808,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2833,8 +2829,7 @@
       "tideSpout": false,
       "phase": "cycle",
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2855,8 +2850,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2883,8 +2877,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -2916,8 +2909,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2935,8 +2927,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2956,8 +2947,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2976,8 +2966,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -2995,8 +2984,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3017,8 +3005,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3042,8 +3029,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -3075,8 +3061,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3094,8 +3079,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3116,8 +3100,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3135,8 +3118,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3155,8 +3137,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3176,8 +3157,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3201,8 +3181,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -3233,8 +3212,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3254,8 +3232,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3275,8 +3252,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3300,8 +3276,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -3333,7 +3308,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "homeArmor",
+       "awayChill"
       ]
      }
     },
@@ -3350,7 +3326,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "homeArmor",
+       "awayChill"
       ]
      }
     },
@@ -3369,7 +3346,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "homeArmor",
+       "awayChill"
       ]
      }
     },
@@ -3388,7 +3366,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "homeArmor",
+       "awayChill"
       ]
      }
     },
@@ -3406,7 +3385,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "homeArmor",
+       "awayChill"
       ]
      }
     },
@@ -3426,7 +3406,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "homeArmor",
+       "awayChill"
       ]
      }
     },
@@ -3449,7 +3430,8 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayWet"
+       "homeArmor",
+       "awayChill"
       ]
      }
     }
@@ -3480,7 +3462,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "tunnelers"
       ]
      }
     },
@@ -3499,7 +3481,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "tunnelers"
       ]
      }
     },
@@ -3520,7 +3502,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "tunnelers"
       ]
      }
     },
@@ -3538,7 +3520,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "tunnelers"
       ]
      }
     },
@@ -3556,7 +3538,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "tunnelers"
       ]
      }
     },
@@ -3577,7 +3559,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "tunnelers"
       ]
      }
     },
@@ -3601,7 +3583,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "caveArmor"
+       "tunnelers"
       ]
      }
     }
@@ -3632,8 +3614,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3650,8 +3631,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3670,8 +3650,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3689,8 +3668,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3708,8 +3686,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3728,8 +3705,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3751,8 +3727,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -3785,8 +3760,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3803,8 +3777,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3824,8 +3797,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3844,8 +3816,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3864,8 +3835,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3885,8 +3855,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3910,8 +3879,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -3943,8 +3911,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3962,8 +3929,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -3984,8 +3950,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4003,8 +3968,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4023,8 +3987,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4044,8 +4007,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4069,8 +4031,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -4101,7 +4062,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "tarStuck"
       ]
      }
     },
@@ -4119,7 +4080,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "tarStuck"
       ]
      }
     },
@@ -4139,7 +4100,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "tarStuck"
       ]
      }
     },
@@ -4157,7 +4118,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "tarStuck"
       ]
      }
     },
@@ -4175,7 +4136,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "tarStuck"
       ]
      }
     },
@@ -4195,7 +4156,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "tarStuck"
       ]
      }
     },
@@ -4218,7 +4179,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeRaptors"
+       "tarStuck"
       ]
      }
     }
@@ -4250,8 +4211,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4270,8 +4230,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4292,8 +4251,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4312,8 +4270,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4331,8 +4288,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4354,8 +4310,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4380,8 +4335,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -4411,7 +4365,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeNightRaid"
+       "homeGuardians"
       ]
      }
     },
@@ -4429,7 +4383,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeNightRaid"
+       "homeGuardians"
       ]
      }
     },
@@ -4449,7 +4403,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeNightRaid"
+       "homeGuardians"
       ]
      }
     },
@@ -4466,7 +4420,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeNightRaid"
+       "homeGuardians"
       ]
      }
     },
@@ -4484,7 +4438,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeNightRaid"
+       "homeGuardians"
       ]
      }
     },
@@ -4503,7 +4457,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeNightRaid"
+       "homeGuardians"
       ]
      }
     },
@@ -4525,7 +4479,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeNightRaid"
+       "homeGuardians"
       ]
      }
     }
@@ -4556,8 +4510,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4575,8 +4528,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4596,8 +4548,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4615,8 +4566,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4634,8 +4584,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4655,8 +4604,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4679,8 +4627,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -4712,8 +4659,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4732,8 +4678,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4754,8 +4699,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4774,8 +4718,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4793,8 +4736,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4816,8 +4758,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4842,8 +4783,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -4874,8 +4814,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4894,8 +4833,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4915,8 +4853,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4935,8 +4872,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4953,8 +4889,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -4976,8 +4911,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -5001,8 +4935,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -5033,8 +4966,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeArmor"
+       "homeMend"
       ]
      }
     },
@@ -5052,8 +4984,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeArmor"
+       "homeMend"
       ]
      }
     },
@@ -5073,8 +5004,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeArmor"
+       "homeMend"
       ]
      }
     },
@@ -5092,8 +5022,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeArmor"
+       "homeMend"
       ]
      }
     },
@@ -5111,8 +5040,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeArmor"
+       "homeMend"
       ]
      }
     },
@@ -5132,8 +5060,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeArmor"
+       "homeMend"
       ]
      }
     },
@@ -5156,8 +5083,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "awayChill",
-       "homeArmor"
+       "homeMend"
       ]
      }
     }
@@ -5190,7 +5116,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "thickFur",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5208,7 +5134,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "thickFur",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5228,7 +5154,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "thickFur",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5248,7 +5174,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "thickFur",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5267,7 +5193,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "thickFur",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5288,7 +5214,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "thickFur",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5312,7 +5238,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "thickFur",
-       "awayChill"
+       "homeTithe"
       ]
      }
     }
@@ -5341,8 +5267,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -5360,8 +5285,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -5381,8 +5305,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -5400,8 +5323,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -5421,8 +5343,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     },
@@ -5445,8 +5366,7 @@
       "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
-       "homeArmor",
-       "homeTithe"
+       "homeMend"
       ]
      }
     }
@@ -5478,7 +5398,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5497,7 +5417,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5517,7 +5437,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5537,7 +5457,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5559,7 +5479,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5585,7 +5505,7 @@
       "tideSpout": false,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     }
@@ -5618,7 +5538,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5638,7 +5558,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5661,7 +5581,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5680,7 +5600,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5702,7 +5622,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5722,7 +5642,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5745,7 +5665,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5764,7 +5684,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5785,7 +5705,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     },
@@ -5815,7 +5735,7 @@
       "eruption": 0,
       "fieldKinds": [
        "emberKin",
-       "awayChill"
+       "homeTithe"
       ]
      }
     }
