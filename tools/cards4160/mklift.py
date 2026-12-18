@@ -7,7 +7,7 @@
 # every level: lvlcheck.js reads the lifted cards and this script exits 1 when a card breaks either (re-spread its level table by hand).
 #   python3 mklift.py '<json {id: map}>' <out json> [cap=0.15]
 import json, sys, math, os
-R = '/home/claude/wt-cards4160/'; W = '/home/claude/work/cards4160/lift/'
+import os.path as _p; R = _p.join(_p.dirname(_p.abspath(__file__)), '..', '..') + '/'; W = os.environ.get('LIFT_DIR', '.') + '/'  # 2026-12-18: the fit outputs (fixes-m<map>.json, cardsfit-m<map>.json, costs-m<map>.json) in LIFT_DIR
 sel = json.loads(sys.argv[1]); out = sys.argv[2]; CAP = float(sys.argv[3]) if len(sys.argv) > 3 else 0.15
 import os; BASE = os.environ.get('CARDS_BASE', R + 'canonical/cards.json')  # the cards before the lift
 cards = {c['id']: c for c in json.load(open(BASE))}
@@ -26,7 +26,7 @@ for id, m in sel.items():
             res.append(e); print('%-26s m%d x%s fit    %d/%d -> %d/%d (+%.0f%%) %s' % (id, m, fac, a, h, a1, h1, 100 * ((3 * a1 + h1) / p0 - 1), (t or {}).get('after', {}).get('L10', ''))); continue
     if not f and id not in FORCE:  # no stat line from the fit: hsearch.js's largest printed Health lift inside 98% of the map's scaled N (none: not lifted)
         import subprocess
-        hs = json.loads(subprocess.run(['node', W + 'hsearch.js', id, str(m)], capture_output=True, text=True).stdout)
+        hs = json.loads(subprocess.run(['node', _p.join(_p.dirname(_p.abspath(__file__)), 'hsearch.js'), id, str(m)], capture_output=True, text=True).stdout)
         if not hs['dH']: print('%-26s m%d no lift (no fit; +1 Health already over 98%% of N x%s: %s)' % (id, m, fac, hs['before'])); continue
         res.append({'id': id, 'pkg': 'cards4160', 'map': m, 'kind': 'health x%s' % fac, 'from': {'health': h}, 'to': {'health': h + hs['dH']}, 'before': hs['before'], 'after': hs['after'],
                     'note': '%d/%d -> %d/%d: printed Health only (no BUFF1 line; inside 98%% of N x%s), use %s -> %s' % (a, h, a, h + hs['dH'], fac, hs['before'], hs['after'])})
@@ -51,6 +51,6 @@ for e in res:
         else: byl[e['id']][k] = v
 tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(lifted, tmp); tmp.close()
 tl = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump({'cards': res}, tl); tl.close()
-chk = subprocess.run(['node', W + 'lvlcheck.js', BASE, tmp.name, tl.name], capture_output=True, text=True)
+chk = subprocess.run(['node', _p.join(_p.dirname(_p.abspath(__file__)), 'lvlcheck.js'), BASE, tmp.name, tl.name], capture_output=True, text=True)
 print(chk.stdout, end='')
 if chk.returncode: sys.exit('per-level check: a lift breaks the +15% cap or the map scale at some level (see CAP / SCALE above)')

@@ -37,7 +37,7 @@ for(const id of ids){ const c = by[id]; if(!c) continue; const r = L.reading(ctx
     leak: leak[id] || [], fights: u, easy: easy.length, lead: u.filter(x=> x.lead).map(x=> x.code)}); }
 const hard = x=> x.leak.filter(w=> !w.startsWith('(raid'));
 out.forEach(x=>{ x.ok = !!(x.creature && !x.owner && !x.road && !hard(x).length && x.easy); });
-fs.writeFileSync(__dirname + '/cands41.json', JSON.stringify(out, null, 0));
+fs.writeFileSync((process.env.LIFT_DIR || '.') + '/cands41.json', JSON.stringify(out, null, 0));
 out.sort((a, b)=> a.map - b.map || (a.id < b.id ? -1 : 1));
 for(const x of out){
   console.log((x.ok ? 'LIFT ' : 'skip ') + String(x.map).padEnd(3) + x.id.padEnd(26), x.rarity.padEnd(9), (x.a + '/' + x.h).padEnd(6), 'u', x.u.join('/'), x.owner ? 'OWNER' : '', x.road ? 'ROADLIFT' : '', x.creature ? '' : 'NOTCREATURE', hard(x).slice(0, 2).join('; '),

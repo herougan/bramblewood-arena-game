@@ -2,9 +2,10 @@
 # CARDS4160: a trial canonical/cards.json committed off branch cards4160 (a temporary index, no checkout) onto refs/heads/cards4160-try (scratch, never
 # merged), then one road-measure dispatch on it.   ghrun.sh <cards.json> <message> <tag> <seed> <games> <maxmap> [only]  -> "<commit> <run id>"
 set -eu
-exec 8>/home/claude/work/cards4160/dispatch.lock; flock 8
-cd /home/claude/wt-cards4160
-export GIT_INDEX_FILE=/home/claude/work/cards4160/try.idx
+WORK=${CARDS4160_WORK:-/tmp/cards4160}; mkdir -p "$WORK"  # 2026-12-18: lock and temporary index outside the checkout
+exec 8>"$WORK/dispatch.lock"; flock 8
+cd "$(dirname "$0")/../.."
+export GIT_INDEX_FILE="$WORK/try.idx"
 git read-tree cards4160
 cb=$(git hash-object -w "$1"); git update-index --cacheinfo 100644,$cb,canonical/cards.json
 tree=$(git write-tree)

@@ -2,7 +2,7 @@
 // printed stats) and its use of the true N against the map's scale (1 + 0.004 x (map - 20)).
 //   node lvlcheck.js <base cards.json> <lifted cards.json> <lift json>   -> a line a card, "CAP" / "SCALE" where broken; exit 1 if any
 'use strict';
-const fs = require('fs'), ROOT = '/home/claude/wt-cards4160', B = require(ROOT + '/tools/lib_bramble.js'), G = B.G, L = require(ROOT + '/tools/budget3/lib_2026_12_03.js'), ctx = L.load();
+const fs = require('fs'), ROOT = require('path').join(__dirname, '..', '..'), B = require(ROOT + '/tools/lib_bramble.js'), G = B.G, L = require(ROOT + '/tools/budget3/lib_2026_12_03.js'), ctx = L.load();
 const [b0, b1, lf] = process.argv.slice(2).map(f=> JSON.parse(fs.readFileSync(f, 'utf8')));
 const by0 = Object.fromEntries(b0.map(c=> [c.id, c])), by1 = Object.fromEntries(b1.map(c=> [c.id, c])); let bad = 0;
 for(const f of (lf.cards || lf)){ const c0 = by0[f.id], c1 = by1[f.id], fac = 1 + 0.004 * (f.map - 20), from = G.cardBaseLevel(Object.assign({effects: {}}, c1));
