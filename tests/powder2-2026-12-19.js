@@ -38,7 +38,8 @@ const slotsHit = (ev, uid, ts)=> puffsOf(ev, uid).map(x=> (ts.find(t=> t.uid ===
 { const {e, P} = mk(); const p = put(e, P, 1, 'p2-poison', 0), ts = [-2, -1, 0, 1, 2].map(s=> put(e, P, 2, 'p2-hitter', s)); const ev = fight(e, P);
   ok(slotsHit(ev, p.uid, ts) === '0,-1,1', `a puff at each of the three in front, the one facing it first, then left, right (${slotsHit(ev, p.uid, ts)})`);
   ok(ts.map(t=> t.poison || 0).join() === '0,2,2,2,0', `Poison Powder 2 on each of the three, none two lanes away (${ts.map(t=> t.poison || 0).join()})`);
-  ok(ts.every(t=> t.hp === 500), 'no damage'); }
+  ok(ts.every(t=> t.hp === 500), 'no damage');
+  ok(puffsOf(ev, p.uid).map(x=> x.front3).join() === '0,1,2' && new Set(puffsOf(ev, p.uid).map(x=> x.targetUid)).size === 3, 'one powder event a target, front3 its place in the set (the app can puff the three at once)'); }
 { const {e, P} = mk(); const p = put(e, P, 1, 'p2-sleep', 0), ts = [-1, 1].map(s=> put(e, P, 2, 'p2-hitter', s)); const ev = fight(e, P);
   ok(slotsHit(ev, p.uid, ts) === '-1,1' && ts.every(t=> t.asleep === 1), `nothing facing it: both units beside its lane, Sleep 1 each (${slotsHit(ev, p.uid, ts)})`); }
 { const {e, P} = mk(); const p = put(e, P, 1, 'p2-stun', -3), ts = [-3, -2].map(s=> put(e, P, 2, 'p2-hitter', s)); const ev = fight(e, P);
