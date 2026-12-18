@@ -66,7 +66,7 @@ async function browser(){
     await pg.goto(URL, {waitUntil: 'domcontentloaded', timeout: 120000}); await pg.waitForTimeout(2200);
     await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); 1");
     // Settings stays open after a change, and after a stray click that follows it; a later click outside still closes it
-    await pg.click('#settingsBtn'); await pg.waitForTimeout(300);
+    await pg.click('#nav3Avatar'); await pg.click('#nav3Menu [data-i="2"]') /* 2026-12-18 (TESTFIX1218B): layout A opens Settings from the avatar menu */; await pg.waitForTimeout(300);
     await pg.selectOption('#dialogueSpeedSelect', 'fast'); await pg.waitForTimeout(400);
     ok(await pg.evaluate("!document.getElementById('settingsPanel').hidden"), 'Settings stays open after a change');
     await pg.evaluate("document.body.click(); 1"); await pg.waitForTimeout(200);
