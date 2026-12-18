@@ -1507,7 +1507,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(recordEvents && events) events.push({type:'statusFx', kind:'castleSpawn', side, targetSide:side, targetDefId:sp.defId, amount:sp.count||1}); } }
   }
   function roundStart(players, round, sideOf, stats, events){ const r = roundStartInner(players, round, sideOf, stats, events);
-    if([1,2].some(pid=> players[pid] && rowsUnitsOf(players[pid]).some(c=> c && !c.gap && c.hp <= 0))) removeDeadCards(players, sideOf, {}, stats, events);
+    settleFalls(players, sideOf, stats, events);
     try{ watchScan(players, sideOf, stats, events); }catch(e){} return r; }
   function roundStartInner(players, round, sideOf, stats, events){
     curPlayers = players; turnNo += 1;
@@ -1586,9 +1586,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     } else if(f === 'heatwave' && scorchingOn()){
       const L = Math.max(1, Math.min(3, Number(rules.heatLevel)||1));
       [1,2].forEach(pid=>{ const cards = allLive(players[pid]).filter(c=> resistFactor(c.defId, 'heat') >= 1 && !climbsPast(c, sideOf(pid), f, events));
-        for(let k = 0; k <= L && cards.length; k++){ const c = cards.splice(Math.floor(rnd()*cards.length), 1)[0]; const hp0 = c.hp;
+        for(let k = 0; k <= L && cards.length; k++){ const c = cards.splice(Math.floor(rnd()*cards.length), 1)[0]; if(!(c.hp > 0)) continue;   const hp0 = c.hp;
           damageCardFlat(c, VOLCANO_EVERY, 'heat'); const dmg = Math.max(0, hp0 - c.hp);
-          if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, mods:dnModsFor(c.uid)}); } });
+          if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events);   } });
       removeDeadCards(players, sideOf, {}, stats, events);
     } else if(f === 'rain'){
       [1,2].forEach(pid=> allLive(players[pid]).forEach(c=>{ if(relictOf(c)) return;   const h = applyHeal(c, 2, sideOf(pid), events); if(h > 0){
@@ -1663,7 +1663,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
           if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
           const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
-          if(fb > 0){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1;   if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); } } });
+          if(fb > 0 && c.hp > 0  ){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1;   if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); } } });
       if(iced) removeDeadCards(players, sideOf, {}, stats, events);
   }
   const F20_DEF = {cols:2, span:2, odds:25, stalactite:2, timber:4};
@@ -1691,7 +1691,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const ev = o=>{ if(recordEvents && events) events.push(o); };
     let hurt = false;
     const hit = (pid, c, n, type, field, extra)=>{ if(!c || !(c.hp > 0) || !(n > 0) || relictOf(c)  ) return 0; const hp0 = c.hp; damageCardFlat(c, n, type); const dmg = Math.max(0, hp0 - c.hp); hurt = true;
-      ensureStat(stats, sideOf(pid), c.defId).taken += dmg; ev(Object.assign({type:'fieldTick', field, side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, dmgType:type, mods:dnModsFor(c.uid)}, extra || {})); return dmg; };
+      ensureStat(stats, sideOf(pid), c.defId).taken += dmg; ev(Object.assign({type:'fieldTick', field, side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, dmgType:type, mods:dnModsFor(c.uid)}, extra || {})); settleFalls(players, sideOf, stats, events);   return dmg; };
     if(rules.leylines2 || rules.leylines3) [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl) return;
       const l = (rules.leylines2 ? 1 : 0) + (rules.leylines3 ? 1 : 0); const got = addLumber(pl, l); ev({type:'lumber', side:sideOf(pid), defId:null, amount:got, rule:true, leylines:true});
       if(rules.leylines3){ const st = addOre(pl, 'stone', 1); ev({type:'stone', side:sideOf(pid), defId:null, amount:st, bonus:(st - 1) || undefined, rule:true, leylines:true}); } });
@@ -2881,6 +2881,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     card.hp = Math.max(0, card.hp - dmg);
     if(dmg > 0){ if(card._dmgTurn !== turnNo) card._dmgAmt = 0; card._dmgAmt = (card._dmgAmt||0) + dmg; card._dmgTurn = turnNo; }
     if(o.suddenDeath && o.suddenDeath(dmg)) card.hp = 0;
+    if(card.hp <= 0 && card.kind !== 'hq') card.fell = true;
     if(o.killerUid != null && hp0 > 0 && card.hp <= 0) noteKiller(card, o.killerUid, o.killerDefId);
     if(o.wake && dmg > 0 && card.asleep > 0 && !card.hibernating  ){ if(o.wokeBy !== undefined) card._wokeBy = o.wokeBy ? Object.assign({uid: o.wokeBy.uid, n: card.asleep, t: o.wokeBy.t}) : null; card.asleep = 0; card._wokeRound = turnNo  ; noteWoke(card); }
     if(o.shell) shellUp(card);
@@ -3394,7 +3395,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function eng33CanPlayDead(c){ return !!(c && !c.gap && c.hp <= 0 && !c.thanatosisUsed && !c.nullified && !c.cageOf && !isStructureCard(c) && effectsOf(c).thanatosis); }
   function eng33PlayDead(players, sideOf, killCredit, events){ let n = 0;
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{ if(!eng33CanPlayDead(c)) return;
-      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0);   n++;
+      c.thanatosisUsed = true; c.playingDead = eng33Pass; c.hp = 1; c.fell = false;   c.maxHp = Math.max(1, c.maxHp || 0);   n++;
       if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       c.poison = 0; c.gpoison = 0; c.toxin = 0; c.decay = 0; c.bleed = 0; c.exposed = 0; c.exploit = 0; c.vulnerable = 0; c.feeble = 0;   c.scar = 0; c.stunned = false; c.frozen = 0; c.paralyzed = 0; c.brittle = 0;
       if(recordEvents && events) events.push({type:'statusFx', kind:'thanatosis', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId}); }));
@@ -4805,7 +4806,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function sknew1Endure(players, sideOf, killCredit, events){
     [1,2].forEach(pid=> players[pid] && (RESERVE_ACTS ? rowsUnitsOf(players[pid]) : allBoardCards(players[pid])).forEach(c=>{
       if(!c || c.gap || !(c.hp <= 0) || c.enduranceUsed || c.nullified || c.cageOf || isStructureCard(c) || !effectsOf(c).endurance) return;
-      c.enduranceUsed = true; c.hp = 1; c.maxHp = Math.max(1, c.maxHp || 0);   if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
+      c.enduranceUsed = true; c.hp = 1; c.fell = false;   c.maxHp = Math.max(1, c.maxHp || 0);   if(killCredit) delete killCredit[c.uid]; c.killedBy = null; c.killedByDef = null; c.killedByPid = null;
       if(recordEvents && events) events.push({type:'statusFx', kind:'endurance', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, hp:1}); })); }
   function sknew1Corrode(att, n, t, side, tSide, events){
     if(!t || !(t.hp > 0) || !(n > 0) || !eng36Lands(t, 'corrode')) return 0;
@@ -5603,10 +5604,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     let any = false;
     [players[1], players[2]].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{
       if(!(c.wither > 0) || !(c.hp > 0)) return; any = true; const n = eng36Dot(c, 'wither', c.wither);
-      c.maxHp = Math.max(0, (c.maxHp||0) - n); c.hp = Math.max(0, Math.min(c.maxHp, c.hp - n));
+      c.maxHp = Math.max(0, (c.maxHp||0) - n); c.hp = Math.max(0, Math.min(c.maxHp, c.hp - n)); if(c.hp <= 0) c.fell = true;
       c.witherLeft = Math.max(0, (c.witherLeft||1) - 1); if(!c.witherLeft) c.wither = 0;
       ensureStat(stats, sideOf(pl.id), c.defId).taken += n;
       if(recordEvents && events) events.push({type:'witherTick', side:sideOf(pl.id), defId:c.defId, uid:c.uid, n, left:c.witherLeft});
+      settleFalls(players, sideOf, stats, events);
     }));
     if(any) removeDeadCards(players, sideOf, {}, stats, events);
   }
@@ -5763,7 +5765,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(eng36Rel(c, 'burn') === 'immune'){ c.burn = 0; return; }
       const hp0 = c.hp; damageCardFlat(c, eng36Dot(c, 'burn', EN20.burnDmg)  , 'heat', null, null, {tick: true}); const dmg = Math.max(0, hp0 - c.hp); c.burn = Math.max(0, c.burn - 1);
       ensureStat(stats, sideOf(pl.id), c.defId).taken += dmg;
-      if(recordEvents && events) events.push({type:'burnTick', side:sideOf(pl.id), defId:c.defId, uid:c.uid, dmg, left:c.burn, mods:dnModsFor(c.uid)}); }));
+      if(recordEvents && events) events.push({type:'burnTick', side:sideOf(pl.id), defId:c.defId, uid:c.uid, dmg, left:c.burn, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events);   }));
     if(any) removeDeadCards(players, sideOf, {}, stats, events); }
   function dryWeatherNow(){ return !!((field && field.id === 'heatwave' && scorchingOn()) || ashyNow() || sandstormOn()); }
   function en20DryWeather(players, sideOf, events){ if(!dryWeatherNow()) return;
@@ -6179,6 +6181,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(hitCard && shot.status) applyShotStatus(shot.status, (shot.n || 1) + (shot.status === 'poison' ? venomBoost(bounced ? otherId(pid) : pid) : 0), hitCard, c, sideOf(pid), sideOf(otherId(pid)), events, ensureStat(stats, sideOf(pid), c.defId));
           if(hitCard && shot.tip && !bounced) en7HitStatuses(c, hitCard, sideOf(pid), sideOf(otherId(pid)), events, 'shot', shot.tip);
           if(hitCard && shot.spitfire && !bounced && rnd() < 0.5){ const by = adjacentFoesOf(enemy, hitCard); if(by.length) skillAreaHit(players, sideOf, pid, c, by[Math.floor(rnd()*by.length)], 1, 'heat', stats, events, {spitfireSplash:true}); }
+          settleFalls(players, sideOf, stats, events, killCredit);
         });
         if(fired) en8DauntUse(c, events, sideOf, pid, 'shot');
       }
@@ -7207,14 +7210,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(n > 0) cursed.push({pl, card:c, n, ground: gn > 0}); })));
     const hot = []; [p1,p2].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{ if(c.chilli > 0 && c.hp > 0) hot.push({pl, card:c}); }));
     for(const {pl,card} of hot){ if(card.hp<=0) continue; const dmg = damageCardFlat(card, 1, 'chilli'); ensureStat(stats, sideOf(pl.id), card.defId).taken += dmg;
-      if(recordEvents && events) events.push({type:'statusFx', kind:'chilliBurn', side:sideOf(pl.id), attDefId:card.defId, attUid:card.uid, targetSide:sideOf(pl.id), targetDefId:card.defId, targetUid:card.uid, amount:dmg, mods:dnModsFor(card.uid)}); }
+      if(recordEvents && events) events.push({type:'statusFx', kind:'chilliBurn', side:sideOf(pl.id), attDefId:card.defId, attUid:card.uid, targetSide:sideOf(pl.id), targetDefId:card.defId, targetUid:card.uid, amount:dmg, mods:dnModsFor(card.uid)}); settleFalls(players, sideOf, stats, events);   }
     { let w2Hurt = false;
       [p1,p2].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{ if(!c || c.gap || !(c.hp > 0)) return;
         if(c.toxin > 0 && eng36Rel(c, 'toxin') === 'immune') c.toxin = 0;
         if(c.toxin > 0){ const dmg = damageCardFlat(c, eng36Dot(c, 'toxin', c.toxin)  , 'poison'); w2Hurt = true; ensureStat(stats, sideOf(pl.id), c.defId).taken += dmg;
-          if(recordEvents && events) events.push({type:'toxinTick', side:sideOf(pl.id), defId:c.defId, uid:c.uid, dmg, stack:c.toxin, mods:dnModsFor(c.uid)}); }
+          if(recordEvents && events) events.push({type:'toxinTick', side:sideOf(pl.id), defId:c.defId, uid:c.uid, dmg, stack:c.toxin, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events);   }
         if(c.hp > 0 && c.bound > 0 && c.boundDmg > 0){ const dmg = damageCardFlat(c, eng36Dot(c, 'strangle', c.boundDmg)  , 'strangle'); w2Hurt = true; ensureStat(stats, sideOf(pl.id), c.defId).taken += dmg;
-          if(recordEvents && events) events.push({type:'strangleTick', side:sideOf(pl.id), defId:c.defId, uid:c.uid, dmg, mods:dnModsFor(c.uid)}); } }));
+          if(recordEvents && events) events.push({type:'strangleTick', side:sideOf(pl.id), defId:c.defId, uid:c.uid, dmg, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events);   } }));
       if(w2Hurt && !poisoned.length && !cursed.length && !greater.length){ removeDeadCards(players, sideOf, {}, stats, events); return; } }
     if(!poisoned.length && !cursed.length && !greater.length){ if(hot.length) removeDeadCards(players, sideOf, {}, stats, events); return; }
     for(const {pl,card} of poisoned){
@@ -7224,6 +7227,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const decay = !statusDecayHeld() && card.poison > 0;
       if(decay) card.poison -= 1;
       if(recordEvents && events) events.push({type:'poisonTick', side:sideOf(pl.id), defId:card.defId, uid:card.uid, dmg, decay, mods:dnModsFor(card.uid)});
+      settleFalls(players, sideOf, stats, events);
     }
     for(const {pl,card} of greater){
       if(card.hp<=0) continue;
@@ -7231,12 +7235,14 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       ensureStat(stats, sideOf(pl.id), card.defId).taken += dmg;
       const decay = false;
       if(recordEvents && events) events.push({type:'greaterPoisonTick', side:sideOf(pl.id), defId:card.defId, uid:card.uid, dmg, stack, decay, mods:dnModsFor(card.uid)});
+      settleFalls(players, sideOf, stats, events);
     }
     for(const {pl,card,n,ground} of cursed){
       if(card.hp<=0) continue;
       const dmg = damageCardFlat(card, n, 'curse');
       ensureStat(stats, sideOf(pl.id), card.defId).taken += dmg;
       if(recordEvents && events) events.push({type:'curseTick', side:sideOf(pl.id), defId:card.defId, uid:card.uid, dmg, mods:dnModsFor(card.uid), ground: ground || undefined});
+      settleFalls(players, sideOf, stats, events);
     }
     removeDeadCards(players, sideOf, {}, stats, events);
   }
@@ -7253,6 +7259,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const dmg = damageCardFlat(card, amt, 'decay');
       ensureStat(stats, sideOf(pl.id), card.defId).taken += dmg;
       if(recordEvents && events) events.push({type:'decayTick', side:sideOf(pl.id), defId:card.defId, uid:card.uid, dmg, atk:amt, mods:dnModsFor(card.uid)});
+      settleFalls(players, sideOf, stats, events);
     }
     removeDeadCards(players, sideOf, {}, stats, events);
   }
@@ -7854,7 +7861,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     for(let guard=0; guard<TRIGGER_LAYER_CAP + 1; guard++){
       trigLayer = layer0 + guard;
       try{ removeDeadCardsPass(players, sideOf, book, stats, events, kills); } finally{ trigLayer = layer0; }
-      if(![players[1], players[2]].some(pl=> pl && (RESERVE_ACTS ? rowsUnitsOf(pl) : allBoardCards(pl)).some(c=> c.hp<=0))) break;
+      if(![players[1], players[2]].some(pl=> pl && (RESERVE_ACTS ? rowsUnitsOf(pl) : allBoardCards(pl)).some(c=> c.hp<=0 || c.fell))) break;
     }
     if(RESERVE_ROWS) sweepDeadReserves(players, sideOf, book, stats, events, kills);
     exposeLonely(players, sideOf, events);
@@ -7886,9 +7893,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       allLive(me).forEach(c=>{ if(!(c.exploit > 0)) return; const had = c.exploit; c.exploit = 0;
         if(recordEvents && events){ const sd = sideOf ? sideOf(pid) : (pid===1 ? 'A' : 'B'); events.push({type:'statusFx', kind:'exploitFade', side:sd, targetSide:sd, targetUid:c.uid, targetDefId:c.defId, amount:had}); } }); });
   }
+  function isFallen(c){ return !!(c && !c.gap && (c.hp <= 0 || c.fell)); }
+  function settleFalls(players, sideOf, stats, events, book){ if([1, 2].some(pid=> players[pid] && rowsUnitsOf(players[pid]).some(isFallen))) removeDeadCards(players, sideOf, book || {}, stats || {}, events); }
   function removeDeadCardsPass(players, sideOf, killCredit, stats, events, kills){
     const [p1, p2] = coinFirst(players);
     const deadEntries = [];
+    [p1, p2].forEach(pl=> pl && rowsUnitsOf(pl).forEach(c=>{ if(c && c.fell && c.hp > 0) c.hp = 0; }));
     sknew1Endure(players, sideOf, killCredit, events);
     eng33PlayDead(players, sideOf, killCredit, events);
     [p1,p2].forEach(pl=>{
@@ -7903,7 +7913,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       for(const z of [pl.graveyard, pl.exile]){ const k = z.indexOf(rv.entry); if(k >= 0){ z.splice(k, 1); break; } }
       delete killCredit[card.uid];
       card.revivedOnce = true; card.hasRemovalCounter = true; card.undeadToken = true; card.token = true;
-      card.hp = 1; card.maxHp = Math.max(1, card.maxHp || 0);   card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
+      card.hp = 1; card.fell = false;   card.maxHp = Math.max(1, card.maxHp || 0);   card.killedBy = null; card.killedByDef = null; card.killedByPid = null;
       card.poison = 0; card.gpoison = 0;   card.decay = 0; card.exposed = 0; card.exploit = 0;   card.vulnerable = 0; card.feeble = 0;   card.scar = 0; card.stunned = false;
       card.frozen = 0; card.asleep = 0; card._wokeRound = null;   card.paralyzed = 0; card.bleed = 0; card.prayerTokens = 0; card.brittle = 0;
       card.shellArmor = 0; card.shellSkip = false; card.shellNext = 0; card.tempHp = 0; card.shellUntil = null; card.shellQuiet = null;
@@ -8684,7 +8694,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
               rollStatusOnHit('sleep', attDef.effects.sleep, c2, mySide, a.att, sideOf, a.enemyId, events);
               rollStatusOnHit('paralyze', attDef.effects.paralyze, c2, mySide, a.att, sideOf, a.enemyId, events);
               rollStatusOnHit('stunOnHit', attDef.effects.stunOnHit, c2, mySide, a.att, sideOf, a.enemyId, events);
-              if(attDef.effects.sap && r3.dmg>0){ const healed3 = Math.min(a.att.maxHp - a.att.hp, sapHealOf(attDef.effects, r3.dmg)  ); if(healed3>0){ a.att.hp += healed3; if(recordEvents && events) events.push({type:'sap', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, amount:healed3}); } }
+              if(attDef.effects.sap && r3.dmg>0 && a.att.hp > 0  ){ const healed3 = Math.min(a.att.maxHp - a.att.hp, sapHealOf(attDef.effects, r3.dmg)  ); if(healed3>0){ a.att.hp += healed3; if(recordEvents && events) events.push({type:'sap', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, amount:healed3}); } }
               eng34MeleeHit(players, sideOf, otherId(a.enemyId), a.att, c2, r3.dmg, events, killCredit, 'prong', ENG34_PRONG_SKIP, {stats, elemental: r3.elementalAmount > 0});
               if(c2.hp<=0){ if(!killCredit[c2.uid]) killCredit[c2.uid] = new Set(); killCredit[c2.uid].add(statKey(mySide, a.att.defId)); }
               else if(!nullF){
@@ -8696,7 +8706,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
               const flankDmg = damageHQ(players[a.enemyId], castleSwingAmt(a.att, atkThisRound));
               aStat.dealt += flankDmg; aStat.faceDamage += flankDmg;
               inspMark(a.att); if(recordEvents && events) events.push({type:'hitHQ', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, targetSide:sideOf(a.enemyId), dmg:flankDmg, fork:true, prong: prong || null, festerBonus, ruptureBonus});
-              if(attDef.effects.sap && flankDmg>0){
+              if(attDef.effects.sap && flankDmg>0 && a.att.hp > 0  ){
                 const healedFlank = Math.min(a.att.maxHp - a.att.hp, sapHealOf(attDef.effects, flankDmg)  );
                 if(healedFlank>0){ a.att.hp += healedFlank; if(recordEvents && events) events.push({type:'sap', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, amount:healedFlank}); }
               }
@@ -8816,7 +8826,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           rollStatusOnHit('stagger', attDef.effects.stagger, defCard, mySide, a.att, sideOf, a.enemyId, events);
         }
         if(e40M && !nullHit && defCard.hp > 0 && effectsOf(a.att).sequestration) eng24Sequester(a.att, defCard, mySide, sideOf(a.enemyId), events);
-        if(e40M && attDef.effects && attDef.effects.sap && dmg>0){
+        if(e40M && attDef.effects && attDef.effects.sap && dmg>0 && a.att.hp > 0  ){
           const healed = Math.min(a.att.maxHp - a.att.hp, sapHealOf(attDef.effects, dmg)  );
           if(healed>0){
             a.att.hp += healed;
@@ -8881,7 +8891,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(dmg > 0 && attDef.effects && attDef.effects.skitter) eng23SkitterMark(a.att, a.attId, sideOf, events);
         { const th = players[a.enemyId].castleThorns; if(th > 0 && dmg > 0 && a.att.hp > 0){ const td = damageCardFlat(a.att, th, 'thorns'); aStat.taken = (aStat.taken||0) + td;
           if(recordEvents && events) events.push({type:'statusFx', kind:'castleThorns', side:sideOf(a.enemyId), targetSide:mySide, targetDefId:a.att.defId, targetUid:a.att.uid, amount:td}); } }
-        if(attDef.effects && attDef.effects.sap && dmg>0){
+        if(attDef.effects && attDef.effects.sap && dmg>0 && a.att.hp > 0  ){
           const healedHq = Math.min(a.att.maxHp - a.att.hp, sapHealOf(attDef.effects, dmg)  );
           if(healedHq>0){ a.att.hp += healedHq; if(recordEvents && events) events.push({type:'sap', side:mySide, attDefId:a.att.defId, attUid:a.att.uid, amount:healedHq}); }
         }
