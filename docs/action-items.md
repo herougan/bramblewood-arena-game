@@ -8,6 +8,7 @@ Every document in `docs/` is read in the master hub's 📖 Library tab (owner, 1
 Open items only: one short line each, with its package id, under the roadmap milestones (owner 12-06 11:43: "split hte action items by Roadmap milestone"). Decisions live in `docs/decisions.json`; architecture and tech notes in `docs/architecture/notes.md`; parked design ideas in `docs/design/parked-ideas-2026-12-14.md`. The dated sections under History keep the owner's messages word for word and the finished items. TRIAGE1 (12-14, owner 23:12 "Clear up all items that have already been discussed and decided") cleared and condensed this list; the list as it stood before is in History, word for word.
 
 ## 📌 Now (12-14 night): the owner's latest asks
+- [ ] Owner 12-19 03:06 (verbatim): "do the chest opeing animation for dungeons - then depending on the size (and design) of the chest, it shows, 1x3, 2x3, 3x4... etc size of slots." -> CHEST3.
 - [ ] Owner 12-19 03:03 (verbatim): "why is there a case that this happens? I suspect its because it CAN gain life at the end of turn. That doesn't matter. If a creature reaches 0hp or below (e.g. during the simulation), it dying is queued as next 'event'." (a Puffball at 0 Health on the board) -> DEATH0.
 - [ ] Owner 12-19 03:02 (verbatim): "please organise the columns - each side starts at the same horizontal position" (the fight's ... menu) -> UIUX1-E.
 - [ ] Owner 12-19 03:01 (verbatim): "That label is not required "Skirmish Leader". It's supposed to be listed in its skills..." -> PIPS5.
