@@ -1677,9 +1677,9 @@
    "log": "/home/claude/wt-balwall1/.agent.log",
    "status": "running",
    "started": "2026-12-19T02:03:47",
-   "updated": "2026-12-19T02:03:47",
+   "updated": "2026-12-19T05:09:00",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "FIELDFIX1",
@@ -1759,9 +1759,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/chest3.md",
    "log": "/home/claude/wt-chest3/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T03:07:07",
-   "updated": "2026-12-19T04:51:06",
+   "updated": "2026-12-19T05:08:55",
    "last_log_line": "",
    "review": "SHIP"
   }
