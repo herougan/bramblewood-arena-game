@@ -161,7 +161,7 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
   const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'tests', 'out', 'screens', 'mx');
   if(SHOTS) fs.mkdirSync(OUT, {recursive: true});
-  const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
+  const INIT = "localStorage.setItem('bramblewood_layout','B'); /* 2026-12-18 (TESTFIX1218B): the topbar key badge is layout B's control; layout A keeps keys on the Dungeons page */ localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
   const QUIET = '[class^="coach-"], .coach-tip, .coach-pointer, .coach-spotlight, .coach-shield, .dlg-overlay, .dialogue-overlay, .toast{display:none !important;}';
   const b = await pw.chromium.launch({executablePath: EXE}); const errs = [];
   try{

@@ -66174,7 +66174,7 @@ function nav3Mount(){
   const coins = mk('span', 'nav3Coins', 'energy-pill'); coins.setAttribute('aria-label', 'Maple Leaves'); tb.insertBefore(coins, chip);
   const av = mk('button', 'nav3Avatar', 'account-chip', '<span class="account-chip-ico">👤</span>'); av.type = 'button'; av.setAttribute('aria-haspopup', 'true'); av.setAttribute('aria-label', TX('ui.home-profile')); tb.appendChild(av);
   const nav = mk('nav', 'nav3Tabs'); nav.setAttribute('aria-label', 'Main');
-  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
+  nav.innerHTML = NAV3_TABS.map(t=> `<button type="button" data-n3="${t.k}"${t.k === 'home' ? ' id="nav3Home"' : ''}${t.cls ? ' class="' + t.cls + '"' : ''}><span class="n3i" aria-hidden="true">${t.ico}</span><span class="n3l"></span></button>`).join('');
   nav.addEventListener('click', e=>{ const b = e.target.closest('[data-n3]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3); try{ SoundKit.woodKnock(); }catch(_){}
     if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); });
   document.body.appendChild(nav);

@@ -58,15 +58,15 @@ const STEPS = [
   {name: 'pitch', run: async (pg, mo)=>{ await pg.waitForFunction("matchState && !matchState.resolving", null, {timeout: 60000}); await pg.waitForTimeout(1500); const u = await pg.evaluate(()=> matchState.players[1].hand[0].uid); await tap(pg, `#handStrip [data-handuid="${u}"]`, mo); await pg.waitForTimeout(500); await pg.evaluate("window.__lab.take()"); await tap(pg, '#dropDiscard', mo); }},
   {name: 'quit-to-home', settle: 2000, run: (pg, mo)=> tap(pg, '#quitMatchBtn', mo)},
   {name: 'open-deck', run: (pg, mo)=> tap(pg, '[data-hometab="deck"]', mo), pre: 'home'},
-  {name: 'return-home-from-deck', run: (pg, mo)=> tap(pg, '#homeNavBtn', mo)},
+  {name: 'return-home-from-deck', run: (pg, mo)=> tap(pg, '#nav3Home', mo)},
   {name: 'open-codex', settle: 2500, run: (pg, mo)=> tap(pg, '[data-hometab="codex"]', mo), pre: 'home'},
-  {name: 'return-home-from-codex', run: (pg, mo)=> tap(pg, '#homeNavBtn', mo)},
+  {name: 'return-home-from-codex', run: (pg, mo)=> tap(pg, '#nav3Home', mo)},
   {name: 'open-shop', run: (pg, mo)=> tap(pg, '[data-hometab="shop"]', mo), pre: 'home'},
   {name: 'open-pack', special: 'pack'},
-  {name: 'return-home', run: (pg, mo)=> tap(pg, '#homeNavBtn', mo)}
+  {name: 'return-home', run: (pg, mo)=> tap(pg, '#nav3Home', mo)}
 ];
 const IS_HOME = "document.body.dataset.tab === 'home'";
-async function goHome(pg, mo){ if(!(await pg.evaluate(IS_HOME))){ await tap(pg, '#homeNavBtn', mo); await pg.waitForFunction(IS_HOME, null, {timeout: 20000}); await pg.waitForTimeout(1500); } }
+async function goHome(pg, mo){ if(!(await pg.evaluate(IS_HOME))){ await tap(pg, '#nav3Home', mo); await pg.waitForFunction(IS_HOME, null, {timeout: 20000}); await pg.waitForTimeout(1500); } }
 // reduce a take(): the tap's interaction (longest event duration of the interaction with the longest), handler ms (processingEnd - processingStart summed over its events), long tasks, CLS
 function reduceTake(t){
   const byId = {}; t.ev.forEach(e=>{ (byId[e.id] = byId[e.id] || []).push(e); });

@@ -52,7 +52,7 @@ async function browser(){
           const small = [...document.querySelectorAll('${NAVBTN}')].filter(vis).map(e=>{ const r = e.getBoundingClientRect(); return {id: e.id || e.className.split(' ')[0] + ':' + (e.textContent || '').trim().slice(0, 12), w: Math.round(r.width), h: Math.round(r.height)}; }).filter(x=> x.w < 44 || x.h < 44);
           const navs = [...document.querySelectorAll('${SUBNAV}')].filter(vis).map(e=>{ const cs = getComputedStyle(e); const act = e.querySelector('.is-here, .active, .primary, [aria-selected="true"]'); const idle = [...e.children].find(c=> c !== act && /BUTTON/.test(c.tagName));
             return {cls: e.className.split(' ')[0], bg: cs.backgroundColor, rad: cs.borderRadius, act: act ? getComputedStyle(act).backgroundColor : null, idle: idle ? getComputedStyle(idle).backgroundColor : null, over: e.scrollWidth > e.clientWidth + 2, fade: e.classList.contains('fade-r') || e.classList.contains('fade-l')}; });
-          const labels = [...document.querySelectorAll('.topbar .pb-sc b')].filter(vis).length, sc = [...document.querySelectorAll('.topbar .pb-sc')].filter(vis).length;
+          /* 2026-12-18 (TESTFIX1218B): layout A shows the name on the current shortcut only; the others are icons with the full name in aria-label */ const labels = [...document.querySelectorAll('.topbar .pb-sc')].filter(e=> vis(e) && e.getAttribute('aria-label') && (!e.classList.contains('is-here') || vis(e.querySelector('b')))).length, sc = [...document.querySelectorAll('.topbar .pb-sc')].filter(vis).length;
           const t = document.getElementById('pbTitle'), v = document.getElementById('view-' + currentTab);
           const plaque = v ? getComputedStyle(v, '::after').content : 'none';
           const right = Math.max(...[...document.querySelectorAll('.topbar > *, .topbar .page-back-bar > *')].filter(vis).map(e=> e.getBoundingClientRect().right));
@@ -72,7 +72,7 @@ async function browser(){
       await pg.evaluate("homeGo('home'); 1"); await pg.waitForTimeout(500);
       ok(await pg.evaluate("(()=>{ const g = document.querySelector('.home-grid').getBoundingClientRect(), n = document.querySelector('.home-notes').getBoundingClientRect(); return n.top >= g.bottom - 1; })()"), '390 Home: the small pages sit under the tiles');
       // Settings is a bottom sheet
-      await pg.click('#settingsBtn'); await pg.waitForTimeout(300);
+      await pg.click('#nav3Avatar'); await pg.click('#nav3Menu [data-i="2"]') /* 2026-12-18 (TESTFIX1218B): layout A opens Settings from the avatar menu */; await pg.waitForTimeout(300);
       const s = await pg.evaluate("(()=>{ const r = document.getElementById('settingsPanel').getBoundingClientRect(); return {l: r.left, r: r.right, b: r.bottom}; })()");
       ok(s.l <= 1 && s.r >= 389 && Math.abs(s.b - 844) <= 1, `390 Settings: a bottom sheet across the screen (${JSON.stringify(s)})`);
       await ctx.close(); }
