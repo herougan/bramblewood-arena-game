@@ -1395,9 +1395,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/eval2.md",
    "log": "/home/claude/wt-eval2/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T11:35:09",
-   "updated": "2026-12-18T13:38:44",
+   "updated": "2026-12-18T13:42:36",
    "last_log_line": "",
    "review": "SHIP"
   },
