@@ -2995,8 +2995,7 @@
    "pool": [
     "frozen",
     "longNight",
-    "consternation",
-    "windy"
+    "consternation"
    ],
    "fights": {
     "16-1": {
@@ -3109,7 +3108,8 @@
     "16-7": {
      "fields": [
       "frozen",
-      "windy"
+      "longNight",
+      "consternation"
      ],
      "tuned": [
       "frozen"
@@ -3117,14 +3117,15 @@
      "rules": {
       "field": "frozen",
       "frostCount": 2,
-      "wind": "windy",
+      "phase": "night",
+      "consternation": 1,
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false,
-      "phase": "cycle"
+      "tideSpout": false
      }
     }
    }
@@ -4664,8 +4665,7 @@
    "pool": [
     "dark",
     "tide",
-    "twilight",
-    "fog"
+    "twilight"
    ],
    "fights": {
     "70-1": {
@@ -4705,13 +4705,12 @@
     "70-3": {
      "fields": [
       "tide",
-      "fog"
+      "dark"
      ],
      "rules": {
       "tide": true,
-      "field": "fog",
+      "dark": "dark",
       "misty": false,
-      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
