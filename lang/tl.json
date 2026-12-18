@@ -6083,5 +6083,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: dumating si {name} na may +{n} Hintay.",
  "{kind}: {name} arrives Wet.": "{kind}: dumating si {name} na Basa.",
  "{kind}: {name} arrives Quick.": "{kind}: dumating si {name} na Mabilis.",
- "Quick!": "Mabilis!"
+ "Quick!": "Mabilis!",
+ "Wooden Chest": "Baul na kahoy",
+ "Iron-Bound Chest": "Baul na bakal",
+ "Gilded Chest": "Baul na ginto",
+ "Bramble Chest": "Baul ng dawag"
 }

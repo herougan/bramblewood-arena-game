@@ -6082,5 +6082,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} llega con +{n} de Espera.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} llega Mojado.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} llega Rápido.",
- "Quick!": "¡Rápido!"
+ "Quick!": "¡Rápido!",
+ "Wooden Chest": "Cofre de madera",
+ "Iron-Bound Chest": "Cofre de hierro",
+ "Gilded Chest": "Cofre dorado",
+ "Bramble Chest": "Cofre del zarzal"
 }
