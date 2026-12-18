@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
-ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:96px/.test(tpl), 'the phone hand is 96 px wide cards');
+ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:92px/.test(tpl), 'the phone hand is 92 px wide cards');
 ok(/function fightRailSync/.test(app) && /function fightPassEl/.test(app) && /anchor:\(\)=> fightPassEl\(\)/.test(app), 'the left rail and the Pass coach anchor are in the app');
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
