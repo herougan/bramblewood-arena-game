@@ -1089,7 +1089,6 @@
     "health": 15,
     "effects": {
       "flying": true,
-      "nocturnal": true,
       "triggers": [
         {
           "on": "onReady",
@@ -1113,7 +1112,7 @@
       "Bird"
     ],
     "animal": "great horned owl",
-    "creatorNote": "2026-10-17 (balance pass): 7/22 -> 6/21 (budget: over stat budget v3; the Test Lab Fit values). 2026-10-19 (card pass, package CB): source: 15-7 The Horse-Lord (boss, The Long Grass) (it fights there; 1 fight(s) field it). 2026-10-21 (BF5, two skills at most): cut bounty, nocturnal; keeps onReadyDamage + flying. 2026-10-19 halve (BF5): was 6/21. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 3/11. 2026-10-21 human pass I (owner's hub skill costs): 2/10 -> 2/12. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/12 -> 2/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/14 -> 2/15. 2026-10-28 ENG12 re-fit (L5 / L11: Shock and the time of day priced by the 4-round rule): 2/15 -> 2/14. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from m10 11-10 (was {\"kind\":\"pack\",\"tier\":3,\"map\":\"ml\"}). 2026-12-02 (BIOAUDIT1): BIOAUDIT1 skill spread (owner 12-02 00:27 standing order): +backstab 1 (was {\"flying\":true,\"nocturnal\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"damage\",\"amount\":4,\"dmgType\":\"physical\"}]}): Backstab's second carrier in Run H (Nightshade Moth is the first): a silent owl strikes from behind; levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/14 -> 3/11 (Level 10 2/19 -> 4/13); backstab 1, L4 4, L10 5 -> 2, L4 4, L10 5; use L1 76% L3 74% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 4/13 (Level 10 4/13 -> 5/14); use L1 76% L3 74% L10 86% -> L1 91% L3 88% L10 95%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 4/13 -> 4/12 by the refit rule (cap-1 use 0.91 before, 1.04 with the new prices, now within the band). 2026-12-18 (CARDS4160, owner 12-17: \"overbalance the cards there abit\"; a card first met on this Maps 41-49 map lifted to about N x (1 + 0.004 x (map - 20)), at most 15% of 3A+H, kept where its fights closed on seeds 7300 and 9100): 4/12 -> 4/15: a capped lift (+12% of 3A+H, CARDS4160, map 46 x1.104), the level table unchanged",
+    "creatorNote": "2026-10-17 (balance pass): 7/22 -> 6/21 (budget: over stat budget v3; the Test Lab Fit values). 2026-10-19 (card pass, package CB): source: 15-7 The Horse-Lord (boss, The Long Grass) (it fights there; 1 fight(s) field it). 2026-10-21 (BF5, two skills at most): cut bounty, nocturnal; keeps onReadyDamage + flying. 2026-10-19 halve (BF5): was 6/21. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 3/11. 2026-10-21 human pass I (owner's hub skill costs): 2/10 -> 2/12. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/12 -> 2/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/14 -> 2/15. 2026-10-28 ENG12 re-fit (L5 / L11: Shock and the time of day priced by the 4-round rule): 2/15 -> 2/14. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from m10 11-10 (was {\"kind\":\"pack\",\"tier\":3,\"map\":\"ml\"}). 2026-12-02 (BIOAUDIT1): BIOAUDIT1 skill spread (owner 12-02 00:27 standing order): +backstab 1 (was {\"flying\":true,\"nocturnal\":true,\"triggers\":[{\"on\":\"onReady\",\"do\":\"damage\",\"amount\":4,\"dmgType\":\"physical\"}]}): Backstab's second carrier in Run H (Nightshade Moth is the first): a silent owl strikes from behind; levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/14 -> 3/11 (Level 10 2/19 -> 4/13); backstab 1, L4 4, L10 5 -> 2, L4 4, L10 5; use L1 76% L3 74% L10 86%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 4/13 (Level 10 4/13 -> 5/14); use L1 76% L3 74% L10 86% -> L1 91% L3 88% L10 95%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 4/13 -> 4/12 by the refit rule (cap-1 use 0.91 before, 1.04 with the new prices, now within the band). 2026-12-18 (CARDS4160, owner 12-17: \"overbalance the cards there abit\"; a card first met on this Maps 41-49 map lifted to about N x (1 + 0.004 x (map - 20)), at most 15% of 3A+H, kept where its fights closed on seeds 7300 and 9100): 4/12 -> 4/15: a capped lift (+12% of 3A+H, CARDS4160, map 46 x1.104), the level table unchanged 2026-12-18 (CARDFIXB): third skill off (two-skill rule): nocturnal.",
     "source": {
       "kind": "map",
       "id": "m10",
@@ -2675,8 +2674,8 @@
     "icon": "\ud83e\udd9d",
     "cost": 0,
     "wait": 1,
-    "attack": 2,
-    "health": 9,
+    "attack": 1,
+    "health": 5,
     "effects": {
       "nocturnal": true,
       "bounty": 2
@@ -2712,7 +2711,7 @@
         "*washes something in the moat*"
       ]
     },
-    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 4/6 (win-rate: below its band (52-75%)). 2026-10-19 (card pass, package CB): source: 15-5 Charge of the Warhorses (elite, The Long Grass) (it fights there; 3 fight(s) field it). 2026-10-19 retune (v5 L/10): was 4/6 (well under: 2A+H+S 51% -> 68.8% of N 33.69). 2026-10-19 halve (BF5): was 6/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/3. 2026-10-21 human pass I (owner's hub skill costs): 4/6 -> 4/5. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/5 -> 4/6. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/6 -> 4/7. 2026-10-24 BAL2 re-fit (N22-10: Bounty 3 -> 2.5 a point): 4/7 -> 4/8. 2026-10-28 ENG12 re-fit (L5 / L11: Shock and the time of day priced by the 4-round rule): 4/8 -> 4/7. 2026-10-28 BAL7 M1 re-balance (contribution 10.3, +8.9 vs its band): 4/7 -> 3/6. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 64% L3 60% L10 72% -> L1 64% L3 63% L10 72%; 3/6 -> 3/6; levelBonus 4:0/2 7:0/2 10:1/0 -> 2:0/1 4:0/1 7:0/2 10:1/0 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/6 -> 2/7 (Level 10 4/10 -> 3/9); bounty 1, L7 2 -> 2, L4 3, L10 4; use L1 63% L3 63% L10 71%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 3/12 (Level 10 3/9 -> 4/14); use L1 63% L3 63% L10 71% -> L1 91% L3 95% L10 92%. 2026-12-12 (SKMAP1-CARDS, card power): 3/12 -> 3/7 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 3/7 -> 3/9 (between the two measured lines (card power)). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 97% L3 102%! L10 100% -> L1 97% L3 90% L10 100%; 3/9 -> 3/9; levelBonus 3:1/0 4:0/0 7:0/1 10:0/1 -> 4:0/0 6:1/0 7:0/1 10:0/1 (skills and their levels kept). 2026-10-31 SPEED1 refit: 3/9 -> 2/9, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.97 of N before SKILL2, 1.1 with the new skill prices, now 0.98).",
+    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 4/6 (win-rate: below its band (52-75%)). 2026-10-19 (card pass, package CB): source: 15-5 Charge of the Warhorses (elite, The Long Grass) (it fights there; 3 fight(s) field it). 2026-10-19 retune (v5 L/10): was 4/6 (well under: 2A+H+S 51% -> 68.8% of N 33.69). 2026-10-19 halve (BF5): was 6/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/3. 2026-10-21 human pass I (owner's hub skill costs): 4/6 -> 4/5. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/5 -> 4/6. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/6 -> 4/7. 2026-10-24 BAL2 re-fit (N22-10: Bounty 3 -> 2.5 a point): 4/7 -> 4/8. 2026-10-28 ENG12 re-fit (L5 / L11: Shock and the time of day priced by the 4-round rule): 4/8 -> 4/7. 2026-10-28 BAL7 M1 re-balance (contribution 10.3, +8.9 vs its band): 4/7 -> 3/6. 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): under L1 64% L3 60% L10 72% -> L1 64% L3 63% L10 72%; 3/6 -> 3/6; levelBonus 4:0/2 7:0/2 10:1/0 -> 2:0/1 4:0/1 7:0/2 10:1/0 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/6 -> 2/7 (Level 10 4/10 -> 3/9); bounty 1, L7 2 -> 2, L4 3, L10 4; use L1 63% L3 63% L10 71%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 3/12 (Level 10 3/9 -> 4/14); use L1 63% L3 63% L10 71% -> L1 91% L3 95% L10 92%. 2026-12-12 (SKMAP1-CARDS, card power): 3/12 -> 3/7 (into its rarity band (card power) inside the budget band). 2026-12-12 (SKMAP1-CARDS, card power): 3/7 -> 3/9 (between the two measured lines (card power)). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 97% L3 102%! L10 100% -> L1 97% L3 90% L10 100%; 3/9 -> 3/9; levelBonus 3:1/0 4:0/0 7:0/1 10:0/1 -> 4:0/0 6:1/0 7:0/1 10:0/1 (skills and their levels kept). 2026-10-31 SPEED1 refit: 3/9 -> 2/9, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.97 of N before SKILL2, 1.1 with the new skill prices, now 0.98). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 98% L3 91% L10 111%! -> L1 68% L3 64% L10 89%; 2/9 -> 1/5 (skills and their levels kept).",
     "source": {
       "kind": "pack",
       "tier": 3,
@@ -3194,7 +3193,6 @@
     "health": 7,
     "effects": {
       "flying": true,
-      "diurnal": true,
       "pounce": 2,
       "pierce": 3
     },
@@ -3216,7 +3214,7 @@
       "map": "mc"
     },
     "art": "art/cards/eagle-diver.png",
-    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 3/5 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 3/5 -> 2/5 (above its band (52-75%); 90% -> 77.5% at 40 games). 2026-10-21 (BF5, two skills at most): cut bounty, diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/4 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 2/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/2 -> 3/3. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Pounce 2, Pierce 1 (was {\"flying\":true,\"pounce\":2,\"diurnal\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/3 -> 2/6 (Level 10 3/6 -> 2/8); pierce 1 -> 1, L7 2; use L1 82% L3 76% L10 80%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 2/8 (Level 10 2/8 -> 3/9); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 82% L3 76% L10 80% -> L1 93% L3 91% L10 96%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/8 -> 2/7 by the refit rule (cap-1 use 0.92 before, 1.04 with the new prices, now within the band).",
+    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 3/5 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 3/5 -> 2/5 (above its band (52-75%); 90% -> 77.5% at 40 games). 2026-10-21 (BF5, two skills at most): cut bounty, diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/4 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 2/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/2 -> 3/3. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Pounce 2, Pierce 1 (was {\"flying\":true,\"pounce\":2,\"diurnal\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/3 -> 2/6 (Level 10 3/6 -> 2/8); pierce 1 -> 1, L7 2; use L1 82% L3 76% L10 80%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 2/8 (Level 10 2/8 -> 3/9); pierce 1, L7 2 -> 3, L7 4 (range 3-6); use L1 82% L3 76% L10 80% -> L1 93% L3 91% L10 96%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/8 -> 2/7 by the refit rule (cap-1 use 0.92 before, 1.04 with the new prices, now within the band). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): diurnal.",
     "levelBonus": {
       "3": {
         "health": 1
@@ -4517,8 +4515,8 @@
     "icon": "\ud83d\udc0d",
     "cost": 1,
     "wait": 1,
-    "attack": 3,
-    "health": 11,
+    "attack": 2,
+    "health": 8,
     "effects": {
       "ambush": 1,
       "poison": 3
@@ -4536,18 +4534,15 @@
       "Reptile"
     ],
     "animal": "adder",
-    "creatorNote": "2026-10-17 (balance pass): 4/10 -> 3/10 (win-rate: above its band (52-75%)). 2026-10-19 (card pass, package CB): source: 6-7 Adder Gauntlet (elite, Sable Swampmire) (a reward on a Sable Swampmire fight: its theme has the card's type (Snake/Reptile), near its home map (Sable Swampmire)). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took shedding: an adder: the Poison is the card. 2026-10-21 human pass I (owner's hub skill costs): 1/4 -> 2/9. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/9 -> 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/10 -> 2/11. 2026-11-02 BAL9 rewards: reward slot m8:6-8 released (first listed on ml (Map 15), not m8); now a basic-pack card 2026-11-18 (DATAFIX): source map m8 6-8 -> pack tier 3 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-18 LVL10 (owner 21:22): poison from Level 5; Level 1 re-fit 2/11 -> 2/14. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Ambush 1, Venomous 1 (was {\"ambush\":3} + {\"5\":{\"poison\":1}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/14 -> 3/11 (Level 10 2/19 -> 4/12); ambush 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 109%! L3 101%! L10 107%!. 2026-12-06 (FOLD9, owner \"consider my edits\"): the owner's live edit of 2026-11-23 folded in (effects {\"ambush\":1,\"poison\":3}); kept the file's newer attack, health, levelBonus.",
+    "creatorNote": "2026-10-17 (balance pass): 4/10 -> 3/10 (win-rate: above its band (52-75%)). 2026-10-19 (card pass, package CB): source: 6-7 Adder Gauntlet (elite, Sable Swampmire) (a reward on a Sable Swampmire fight: its theme has the card's type (Snake/Reptile), near its home map (Sable Swampmire)). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took shedding: an adder: the Poison is the card. 2026-10-21 human pass I (owner's hub skill costs): 1/4 -> 2/9. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/9 -> 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/10 -> 2/11. 2026-11-02 BAL9 rewards: reward slot m8:6-8 released (first listed on ml (Map 15), not m8); now a basic-pack card 2026-11-18 (DATAFIX): source map m8 6-8 -> pack tier 3 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-18 LVL10 (owner 21:22): poison from Level 5; Level 1 re-fit 2/11 -> 2/14. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Ambush 1, Venomous 1 (was {\"ambush\":3} + {\"5\":{\"poison\":1}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/14 -> 3/11 (Level 10 2/19 -> 4/12); ambush 1 -> 1, L7 2; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 109%! L3 101%! L10 107%!. 2026-12-06 (FOLD9, owner \"consider my edits\"): the owner's live edit of 2026-11-23 folded in (effects {\"ambush\":1,\"poison\":3}); kept the file's newer attack, health, levelBonus. 2026-12-18 (CARDFIXB): Poison 2 -> 3 at Level 7 (was 3 -> 2), 3/11 -> 2/7 (Level 1 was 131% of N), all levels inside both caps. 2026-12-18 (CARDFIXB): Poison 3 kept, 4 at Level 7 (was 3 -> 2), 3/11 -> 2/8 (Level 1 was 131% of N); all levels inside both caps. (Replaces the first CARDFIXB line.)",
     "source": {
       "kind": "pack",
       "tier": 3
     },
     "levelBonus": {
-      "4": {
-        "health": 1
-      },
       "7": {
         "skills": {
-          "poison": 2,
+          "poison": 4,
           "ambush": 2
         }
       },
@@ -4729,12 +4724,15 @@
       "Bat"
     ],
     "animal": "bat",
-    "creatorNote": "2026-10-17 (balance pass): 4/6 -> 3/6 (win-rate: above its band (52-75%)). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps onReadyDamage + flying. 2026-10-19 halve (BF5): was 3/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/3. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/6. 2026-10-21 human pass I (owner's hub skill costs): 1/4 -> 2/7. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/7 -> 2/8. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/8 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.96). 2026-10-31 SKILL2 re-fit: 2/7 -> 2/5, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.96 of N before SKILL2, 1.09 with the new skill prices, now 0.96). 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): 2/5 -> 3/5; budget fill 73.3% -> 88.2% at its level, power -22 (docs/balance/cardpow2-2026-11-18.md). 2026-12-01 (MAPORDER1-D): PACKS2 exclusive moved 8-8 -> 8-6, so m4 has one on a skirmish (RW3 GD2-3). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Keen Sense, Expose 1, Intimidate 1 (was {\"flying\":true,\"nocturnal\":true,\"keenSense\":{\"sees\":\"dark\"}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/7 (Level 10 3/11 -> 3/11); intimidate 1, L4 2, L7 4, L10 5 -> 2, L7 4, L10 5; trimmed expose; use L1 71% L3 66% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 3/9 (Level 10 3/11 -> 3/12); use L1 71% L3 66% L10 85% -> L1 91% L3 92% L10 88%. 2026-12-12 (MAPS2): Rare -> Uncommon: Caves & Alcoves is Map 9 now (Rare in skirmishes from Map 10); re-fit by formula after. 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 3/9 -> 2/7. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Intimidate premieres on Map 18 (Echolocation, Map 9, is not built yet) (effects {\"flying\": true, \"intimidate\": 2, \"keenSense\": {\"sees\": \"dark\"}, \"nocturnal\": true} -> {\"flying\": true, \"keenSense\": {\"sees\": \"dark\"}, \"nocturnal\": true}). 2026-12-12 (SKMAP1-CARDS, card power): 2/7 -> 3/7 (into its rarity band, first guess from the 100-game test). 2026-12-12 (ECHO1, the owner's Maps 0-40 plan: Echolocation on Map 9): the Echolocation carrier of Caves & Alcoves its SKMAP1 note waited for; Echolocation hears through the dark, so it replaces Darksight (effects {\"flying\": true, \"nocturnal\": true, \"keenSense\": {\"sees\": \"dark\"}} -> {\"flying\": true, \"nocturnal\": true, \"sonar\": true}). 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/7 -> 3/6 by the refit rule (cap-1 use 0.91 before, 1.04 with the new prices, now within the band).",
+    "creatorNote": "2026-10-17 (balance pass): 4/6 -> 3/6 (win-rate: above its band (52-75%)). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps onReadyDamage + flying. 2026-10-19 halve (BF5): was 3/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/3. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/6. 2026-10-21 human pass I (owner's hub skill costs): 1/4 -> 2/7. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/7 -> 2/8. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/8 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.96). 2026-10-31 SKILL2 re-fit: 2/7 -> 2/5, the skill re-pricing (BUDGET2-1) pushed it over (cap-1 use 0.96 of N before SKILL2, 1.09 with the new skill prices, now 0.96). 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): 2/5 -> 3/5; budget fill 73.3% -> 88.2% at its level, power -22 (docs/balance/cardpow2-2026-11-18.md). 2026-12-01 (MAPORDER1-D): PACKS2 exclusive moved 8-8 -> 8-6, so m4 has one on a skirmish (RW3 GD2-3). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Keen Sense, Expose 1, Intimidate 1 (was {\"flying\":true,\"nocturnal\":true,\"keenSense\":{\"sees\":\"dark\"}}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/7 (Level 10 3/11 -> 3/11); intimidate 1, L4 2, L7 4, L10 5 -> 2, L7 4, L10 5; trimmed expose; use L1 71% L3 66% L10 85%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/7 -> 3/9 (Level 10 3/11 -> 3/12); use L1 71% L3 66% L10 85% -> L1 91% L3 92% L10 88%. 2026-12-12 (MAPS2): Rare -> Uncommon: Caves & Alcoves is Map 9 now (Rare in skirmishes from Map 10); re-fit by formula after. 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 3/9 -> 2/7. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Intimidate premieres on Map 18 (Echolocation, Map 9, is not built yet) (effects {\"flying\": true, \"intimidate\": 2, \"keenSense\": {\"sees\": \"dark\"}, \"nocturnal\": true} -> {\"flying\": true, \"keenSense\": {\"sees\": \"dark\"}, \"nocturnal\": true}). 2026-12-12 (SKMAP1-CARDS, card power): 2/7 -> 3/7 (into its rarity band, first guess from the 100-game test). 2026-12-12 (ECHO1, the owner's Maps 0-40 plan: Echolocation on Map 9): the Echolocation carrier of Caves & Alcoves its SKMAP1 note waited for; Echolocation hears through the dark, so it replaces Darksight (effects {\"flying\": true, \"nocturnal\": true, \"keenSense\": {\"sees\": \"dark\"}} -> {\"flying\": true, \"nocturnal\": true, \"sonar\": true}). 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/7 -> 3/6 by the refit rule (cap-1 use 0.91 before, 1.04 with the new prices, now within the band). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 98% L3 103%! L10 87% -> L1 98% L3 97% L10 87%; 3/6 -> 3/6; levelBonus 3:0/2 4:0/1 -> 3:0/1 4:0/1 6:0/1 (skills and their levels kept).",
     "levelBonus": {
       "3": {
-        "health": 2
+        "health": 1
       },
       "4": {
+        "health": 1
+      },
+      "6": {
         "health": 1
       }
     }
@@ -7188,8 +7186,7 @@
       "harden": {
         "v": 1,
         "when": "hit"
-      },
-      "thorns": 1
+      }
     },
     "flavor": "The herd forms a wall. This one IS the wall.",
     "locked": true,
@@ -7206,7 +7203,7 @@
       "tier": 6,
       "map": "m6"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 17-5 Musk Ox Bulwark (elite, Wolfsbane Tundra) (it fights there (its namesake fight); 7 fight(s) field it). 2026-10-19 halve (BF5): was 5/24. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/10. 2026-10-21 human pass I (owner's hub skill costs): 2/14 -> 2/15. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/15 -> 2/18. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/18 -> 2/20. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Guardian, Harden 1, Thorns 1 (was {\"thorns\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/20 -> 4/14 (Level 10 2/28 -> 4/20); wall (Guardian / Taunt): up to 1 : 5; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 112%! L3 108%! L10 107%!. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Harden written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Harden gives its tokens every turn now. No change in play or price.",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 17-5 Musk Ox Bulwark (elite, Wolfsbane Tundra) (it fights there (its namesake fight); 7 fight(s) field it). 2026-10-19 halve (BF5): was 5/24. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/10. 2026-10-21 human pass I (owner's hub skill costs): 2/14 -> 2/15. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/15 -> 2/18. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/18 -> 2/20. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Guardian, Harden 1, Thorns 1 (was {\"thorns\":2}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/20 -> 4/14 (Level 10 2/28 -> 4/20); wall (Guardian / Taunt): up to 1 : 5; over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 112%! L3 108%! L10 107%!. 2026-12-12 (SKNEW1, TOKSK1, owner 12-12 01:24): Harden written as its On Hit kind ({when: hit}, every level), the rule it always had; a plain Harden gives its tokens every turn now. No change in play or price. 2026-12-18 (CARDFIXB): third skill off (two-skill rule): thorns.",
     "unattainable": true,
     "levelBonus": {
       "2": {
@@ -7216,10 +7213,7 @@
         "health": 1
       },
       "7": {
-        "health": 4,
-        "skills": {
-          "thorns": 2
-        }
+        "health": 4
       },
       "10": {
         "skills": {
@@ -7700,8 +7694,7 @@
     "effects": {
       "flying": true,
       "diurnal": 2,
-      "daunt": 2,
-      "pounce": 2
+      "daunt": 2
     },
     "flavor": "Stoops from a height that makes the math feel unfair.",
     "locked": true,
@@ -7718,12 +7711,11 @@
       "map": "mpc"
     },
     "art": "art/cards/golden-eagle-diver.png",
-    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/4. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (name \"Golden Eagle\", wait 1, attack 3, health 5, effects {\"daunt\":2,\"flying\":true,\"diurnal\":1}). 2026-11-02 BAL9 rewards: reward slot mc:3-7 released (first listed on m10 (Map 11), not mc); now a basic-pack card 2026-11-18 (DATAFIX): source map mc 3-7 -> pack tier 2 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Daunt 1, Pounce 1 (was {\"daunt\":2,\"flying\":true,\"diurnal\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/5 (Level 10 3/9 -> 2/7); daunt 1, L4 3, L7 6, L10 9 -> 2, L4 3, L7 6, L10 9; diurnal 1 -> 2, L7 3; pounce 1 -> 2, L7 3; use L1 82% L3 76% L10 86%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 2/5 -> 2/7 (Level 10 2/7 -> 3/8); daunt 2, L4 3, L7 6, L10 9 -> 2, L7 3, L10 4 (range 1-4); use L1 82% L3 76% L10 86% -> L1 91% L3 89% L10 94%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/7 -> 2/6 by the refit rule (cap-1 use 0.94 before, 1.03 with the new prices, now within the band). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mpc list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 98% L3 97% L10 103%! -> L1 98% L3 92% L10 99%; 2/6 -> 2/6; levelBonus 3:0/1 7:0/0 10:1/0 -> 7:0/0 10:1/0 (skills and their levels kept).",
+    "creatorNote": "2026-10-21 (BF5, two skills at most): cut diurnal; keeps flying + pounce. 2026-10-19 halve (BF5): was 2/4. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): diurnal back (BF5 cut it only because one of these counted). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-07 folded in (name \"Golden Eagle\", wait 1, attack 3, health 5, effects {\"daunt\":2,\"flying\":true,\"diurnal\":1}). 2026-11-02 BAL9 rewards: reward slot mc:3-7 released (first listed on m10 (Map 11), not mc); now a basic-pack card 2026-11-18 (DATAFIX): source map mc 3-7 -> pack tier 2 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Diurnal, Daunt 1, Pounce 1 (was {\"daunt\":2,\"flying\":true,\"diurnal\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/5 -> 2/5 (Level 10 3/9 -> 2/7); daunt 1, L4 3, L7 6, L10 9 -> 2, L4 3, L7 6, L10 9; diurnal 1 -> 2, L7 3; pounce 1 -> 2, L7 3; use L1 82% L3 76% L10 86%. 2026-12-03 (BUFF1b, BUFF1-1 a: the owner's weak cards buffed the same way, numbers into range): 2/5 -> 2/7 (Level 10 2/7 -> 3/8); daunt 2, L4 3, L7 6, L10 9 -> 2, L7 3, L10 4 (range 1-4); use L1 82% L3 76% L10 86% -> L1 91% L3 89% L10 94%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/7 -> 2/6 by the refit rule (cap-1 use 0.94 before, 1.03 with the new prices, now within the band). 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mpc list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 98% L3 97% L10 103%! -> L1 98% L3 92% L10 99%; 2/6 -> 2/6; levelBonus 3:0/1 7:0/0 10:1/0 -> 7:0/0 10:1/0 (skills and their levels kept). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): pounce (his Diurnal stays).",
     "levelBonus": {
       "7": {
         "skills": {
           "diurnal": 3,
-          "pounce": 3,
           "daunt": 3
         }
       },
@@ -12297,7 +12289,6 @@
     "health": 5,
     "effects": {
       "flying": true,
-      "nocturnal": true,
       "paralysisPowder": 2,
       "enfeeble": {
         "v": 1,
@@ -12324,7 +12315,7 @@
       "tier": 6,
       "map": "m10"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 7-A-2 Glowcap Grotto (skirmish, The Mycelium Deep) (it fights there; 3 fight(s) field it). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps sleep + flying. 2026-10-19 halve (BF5): was 3/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/5 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/1 -> 2/2. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Paralysis Powder 1, Backstab 1 (was {\"flying\":true,\"nocturnal\":true,\"paralysisPowder\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 62% L3 58% L10 86% -> L1 62% L3 62% L10 86%; 2/2 -> 2/2; levelBonus 4:1/0 7:1/0 10:0/3 -> 2:0/1 4:1/0 7:1/0 10:0/2 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 4/5 -> 3/8); paralysisPowder 1, L4 2, L7 4, L10 6 -> 2, L7 4, L10 6; backstab 1 -> 2, L7 3; use L1 62% L3 75% L10 90%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 2/8 (Level 10 3/8 -> 3/9); paralysisPowder 2, L7 4, L10 6 -> 2, L7 3, L10 4 (range 1-4); use L1 62% L3 75% L10 90% -> L1 95% L3 88% L10 92%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 3/9 -> 3/9); use L1 98% L3 92% L10 95%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Enfeeble carrier of Eyrie Heights (nightshade weakens) (effects {\"backstab\": 2, \"flying\": true, \"nocturnal\": true, \"paralysisPowder\": 2} -> {\"enfeeble\": 1, \"flying\": true, \"nocturnal\": true, \"paralysisPowder\": 2}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 111%! L3 104%! L10 101%! -> L1 82% L3 77% L10 79%; 2/8 -> 1/5 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, card power): 1/5 -> 1/7 (into its rarity band (card power) inside the budget band). 2026-12-15 (PRICE6 re-fit, decision PRICE6-1): 1/7 -> 1/5, back under its cap at the measured prices (the pipeline refit read it outside before under the game budget; card-pass reads it over at Level 1)",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 7-A-2 Glowcap Grotto (skirmish, The Mycelium Deep) (it fights there; 3 fight(s) field it). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps sleep + flying. 2026-10-19 halve (BF5): was 3/7. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/3 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/5 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/1 -> 2/2. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Paralysis Powder 1, Backstab 1 (was {\"flying\":true,\"nocturnal\":true,\"paralysisPowder\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 62% L3 58% L10 86% -> L1 62% L3 62% L10 86%; 2/2 -> 2/2; levelBonus 4:1/0 7:1/0 10:0/3 -> 2:0/1 4:1/0 7:1/0 10:0/2 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 4/5 -> 3/8); paralysisPowder 1, L4 2, L7 4, L10 6 -> 2, L7 4, L10 6; backstab 1 -> 2, L7 3; use L1 62% L3 75% L10 90%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 2/8 (Level 10 3/8 -> 3/9); paralysisPowder 2, L7 4, L10 6 -> 2, L7 3, L10 4 (range 1-4); use L1 62% L3 75% L10 90% -> L1 95% L3 88% L10 92%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/8 -> 2/8 (Level 10 3/9 -> 3/9); use L1 98% L3 92% L10 95%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Enfeeble carrier of Eyrie Heights (nightshade weakens) (effects {\"backstab\": 2, \"flying\": true, \"nocturnal\": true, \"paralysisPowder\": 2} -> {\"enfeeble\": 1, \"flying\": true, \"nocturnal\": true, \"paralysisPowder\": 2}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 111%! L3 104%! L10 101%! -> L1 82% L3 77% L10 79%; 2/8 -> 1/5 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, card power): 1/5 -> 1/7 (into its rarity band (card power) inside the budget band). 2026-12-15 (PRICE6 re-fit, decision PRICE6-1): 1/7 -> 1/5, back under its cap at the measured prices (the pipeline refit read it outside before under the game budget; card-pass reads it over at Level 1) 2026-12-18 (CARDFIXB): third skill off (two-skill rule): nocturnal.",
     "levelBonus": {
       "7": {
         "skills": {
@@ -18046,7 +18037,7 @@
     "wait": 0,
     "attack": 1,
     "flavor": "Hungry, loud, and surprisingly brave.",
-    "health": 4,
+    "health": 5,
     "locked": true,
     "rarity": "starter",
     "resist": [],
@@ -18107,7 +18098,7 @@
     "mechanicLine": "none",
     "splashEffect": "none",
     "art": "art/cards/sparrow-chick.png",
-    "creatorNote": "2026-10-19 retune (server override folded): was 1/2 starter (live server version of 2026-10-12; well under: 2A+H+S 48% -> 70% of N 20.77). 2026-10-19 halve (BF5): was 2/3. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took bleed: a chick: Flying is the card. 2026-10-23 (package EN, owner EV-6: \"They will be the only NOT-evomax cards with Fodder. Treat all baby-like cards like this. Oh, and they only gain this at lvl1.\"): Stem (Fodder) from Level 1 (levelSkills 1). 2026-10-23 (package FX4, owner on EB-1: \"Remove Sparrow Chick. That's for Gannet Cliffs onwards.\"): out of the starting deck; a Gannet Cliffs (Map 3) basic-pack card (source pack, map mc; canonical/map-pools.json), was a Base card (rarity starter, no source). 2026-10-24 (package EN8) (owner 21:20 #7: \"since evomax is only in play in 20-40, don't introduce stem first\"): Fodder (Stem from Level 1) removed; first obtainable on Map 0. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/2 (cap-1 use 0.98 of N under 2A + H, 1.16 under 3A + H, now 0.87). 2026-11-03 (package ENG22, owner DESIGN1-2: \"For starter cards that start at level 0, their abilities first come out at level 1.\"): base Level 0, so flying arrives at Level 1 (levelSkills \"1\"); its Level 0 copy is vanilla. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-06 folded in (effects {}, levelSkills {\"1\":{\"bleed\":1,\"flying\":true,\"hatchling\":true}}). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m10:11-1 (was alpine-marmot: first listed on mh (Map 12), not m10); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-18 (DATAFIX): source pack mc tier 1 -> map m10 11-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L0 63% L1 57% L3 59% L10 61% -> L0 71% L1 64% L3 85% L10 81%; 1/3 -> 1/4; levelBonus 2:0/1 7:0/0 10:0/1 -> 2:1/1 7:0/0 10:0/1 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/4 -> 1/3 (Level 10 2/6 -> 2/5); bleed 1, L7 2 -> 2, L7 3; use L0 76% L1 68% L3 95% L10 84%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/3 -> 1/5 (Level 10 2/5 -> 2/5); use L0 76% L1 68% L3 95% L10 84% -> L0 91% L1 82% L3 95% L10 84% (as far as its caps allow). 2026-12-06 (NAME1): first sighting of sparrow; was Sparrow Chick. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map; its Flying arrives by level): 1/5 -> 1/4, back inside its budget band.",
+    "creatorNote": "2026-10-19 retune (server override folded): was 1/2 starter (live server version of 2026-10-12; well under: 2A+H+S 48% -> 70% of N 20.77). 2026-10-19 halve (BF5): was 2/3. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took bleed: a chick: Flying is the card. 2026-10-23 (package EN, owner EV-6: \"They will be the only NOT-evomax cards with Fodder. Treat all baby-like cards like this. Oh, and they only gain this at lvl1.\"): Stem (Fodder) from Level 1 (levelSkills 1). 2026-10-23 (package FX4, owner on EB-1: \"Remove Sparrow Chick. That's for Gannet Cliffs onwards.\"): out of the starting deck; a Gannet Cliffs (Map 3) basic-pack card (source pack, map mc; canonical/map-pools.json), was a Base card (rarity starter, no source). 2026-10-24 (package EN8) (owner 21:20 #7: \"since evomax is only in play in 20-40, don't introduce stem first\"): Fodder (Stem from Level 1) removed; first obtainable on Map 0. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 2/2 (cap-1 use 0.98 of N under 2A + H, 1.16 under 3A + H, now 0.87). 2026-11-03 (package ENG22, owner DESIGN1-2: \"For starter cards that start at level 0, their abilities first come out at level 1.\"): base Level 0, so flying arrives at Level 1 (levelSkills \"1\"); its Level 0 copy is vanilla. 2026-11-16 (FOLD5, CONTENT11-2 a): the owner's live edit of 2026-11-06 folded in (effects {}, levelSkills {\"1\":{\"bleed\":1,\"flying\":true,\"hatchling\":true}}). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m10:11-1 (was alpine-marmot: first listed on mh (Map 12), not m10); a new card of that map, picked at random (seeded) inside the fight's rare cap 2026-11-18 (DATAFIX): source pack mc tier 1 -> map m10 11-1 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L0 63% L1 57% L3 59% L10 61% -> L0 71% L1 64% L3 85% L10 81%; 1/3 -> 1/4; levelBonus 2:0/1 7:0/0 10:0/1 -> 2:1/1 7:0/0 10:0/1 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/4 -> 1/3 (Level 10 2/6 -> 2/5); bleed 1, L7 2 -> 2, L7 3; use L0 76% L1 68% L3 95% L10 84%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/3 -> 1/5 (Level 10 2/5 -> 2/5); use L0 76% L1 68% L3 95% L10 84% -> L0 91% L1 82% L3 95% L10 84% (as far as its caps allow). 2026-12-06 (NAME1): first sighting of sparrow; was Sparrow Chick. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map; its Flying arrives by level): 1/5 -> 1/4, back inside its budget band. 2026-12-18 (CARDFIXB, TESTDEBT4-B1): 1/4 -> 1/5 (under 60% of N, the BAL12 re-fit).",
     "source": {
       "kind": "map",
       "id": "m10",
@@ -26112,7 +26103,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 11,
+    "health": 9,
     "rarity": "uncommon",
     "locked": true,
     "archetypes": [
@@ -26131,7 +26122,7 @@
     "numericId": 501,
     "uuid": "a9915fd8-d5cf-44ce-8914-23f4f85b9849",
     "art": "art/cards/subterraneaner.png",
-    "creatorNote": "2026-10-17 (balance pass): 5/8 -> 7/10 (rework: below its band (45-68%); Ambush rework). 2026-10-18 (balance pass 2): 7/10 -> 8/10 (below its band (45-68%); 20% -> 37.5% at 40 games). 2026-10-19 (card pass, package CB): source: 8-5 Sulfur Vent Path (skirmish, Caves & Alcoves) (a reward on a Caves & Alcoves fight: its theme has the card's type (Cave/Mole), near its home map (Caves & Alcoves)). 2026-10-19 retune (v5 L/10): was 8/10 (over budget: 2A+H+S 107.5% -> 99.1% of N 35.75). 2026-10-21 (BF5, two skills at most): cut darksight, keenSense; keeps stealth + ambush. 2026-10-19 halve (BF5): was 7/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/6. 2026-10-21 human pass I (owner's hub skill costs): 4/7 -> 4/6. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/6 -> 4/7. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/7 -> 4/8. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/8 -> 3/11 (Level 10 4/9 -> 3/12); use L1 95% L3 89% L10 74%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 3/11 (Level 10 3/12 -> 4/16); use L1 95% L3 89% L10 74% -> L1 95% L3 89% L10 93%.",
+    "creatorNote": "2026-10-17 (balance pass): 5/8 -> 7/10 (rework: below its band (45-68%); Ambush rework). 2026-10-18 (balance pass 2): 7/10 -> 8/10 (below its band (45-68%); 20% -> 37.5% at 40 games). 2026-10-19 (card pass, package CB): source: 8-5 Sulfur Vent Path (skirmish, Caves & Alcoves) (a reward on a Caves & Alcoves fight: its theme has the card's type (Cave/Mole), near its home map (Caves & Alcoves)). 2026-10-19 retune (v5 L/10): was 8/10 (over budget: 2A+H+S 107.5% -> 99.1% of N 35.75). 2026-10-21 (BF5, two skills at most): cut darksight, keenSense; keeps stealth + ambush. 2026-10-19 halve (BF5): was 7/9. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 4/6. 2026-10-21 human pass I (owner's hub skill costs): 4/7 -> 4/6. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 4/6 -> 4/7. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/7 -> 4/8. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/8 -> 3/11 (Level 10 4/9 -> 3/12); use L1 95% L3 89% L10 74%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/11 -> 3/11 (Level 10 3/12 -> 4/16); use L1 95% L3 89% L10 74% -> L1 95% L3 89% L10 93%. 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 106%! L3 99% L10 103%! -> L1 98% L3 92% L10 97%; 3/11 -> 3/9 (skills and their levels kept).",
     "source": {
       "kind": "pack",
       "tier": 4,
@@ -27185,7 +27176,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 6,
     "rarity": "common",
     "species": [
       "Myriapod"
@@ -27211,11 +27202,8 @@
     "numericId": 520,
     "uuid": "e4770e33-7b86-45b1-b0af-6d4a3bce9303",
     "art": "art/cards/cave-centipede.png",
-    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 2/6 (win-rate: above its band (35-60%)). 2026-10-21 (BF5, two skills at most): cut darksight; keeps quick + poison. 2026-10-19 halve (BF5): was 2/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took quick: a centipede's Poison stays. 2026-10-21 human pass I (owner's hub skill costs): 2/8 -> 2/9. 2026-10-24 EN5 re-fit (Bleed / Poison by the measured curve, Bloom's chain, new skills): 2/9 -> 2/8. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/8 -> 2/9. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mjd 10-B-2's skirmish-exclusive card (was {\"kind\":\"pack\",\"tier\":2,\"map\":\"m4\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Venomous 1, Pounce 1 (was {\"poison\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/5 (Level 10 2/12 -> 2/8); poison 1, L4 2, L10 3 -> 2, L10 3; pounce 1 -> 2, L7 3; use L1 81% L3 75% L10 81%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 2/8 (Level 10 2/8 -> 3/8); use L1 81% L3 75% L10 81% -> L1 93% L3 87% L10 90%. 2026-12-06 (BIOME2-C): joins the Caves & Alcoves main list (33) and stays on the Deep Dark.",
+    "creatorNote": "2026-10-17 (balance pass): 3/6 -> 2/6 (win-rate: above its band (35-60%)). 2026-10-21 (BF5, two skills at most): cut darksight; keeps quick + poison. 2026-10-19 halve (BF5): was 2/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took quick: a centipede's Poison stays. 2026-10-21 human pass I (owner's hub skill costs): 2/8 -> 2/9. 2026-10-24 EN5 re-fit (Bleed / Poison by the measured curve, Bloom's chain, new skills): 2/9 -> 2/8. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/8 -> 2/9. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mjd 10-B-2's skirmish-exclusive card (was {\"kind\":\"pack\",\"tier\":2,\"map\":\"m4\"}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Venomous 1, Pounce 1 (was {\"poison\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/9 -> 2/5 (Level 10 2/12 -> 2/8); poison 1, L4 2, L10 3 -> 2, L10 3; pounce 1 -> 2, L7 3; use L1 81% L3 75% L10 81%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 2/8 (Level 10 2/8 -> 3/8); use L1 81% L3 75% L10 81% -> L1 93% L3 87% L10 90%. 2026-12-06 (BIOME2-C): joins the Caves & Alcoves main list (33) and stays on the Deep Dark. 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 108%! L3 100%! L10 104%! -> L1 98% L3 92% L10 87%; 2/8 -> 2/6; levelBonus 4:1/0 7:0/0 10:0/0 -> 7:0/0 10:0/0 (skills and their levels kept).",
     "levelBonus": {
-      "4": {
-        "attack": 1
-      },
       "7": {
         "skills": {
           "pounce": 3
@@ -28985,7 +28973,6 @@
     ],
     "effects": {
       "flying": true,
-      "nocturnal": true,
       "poisonPowder": 2,
       "illuminate": true
     },
@@ -29002,7 +28989,7 @@
       "id": "m11",
       "node": "20-3"
     },
-    "creatorNote": "2026-10-16: placed on 20-4 Shrine Steps (The Sundered Peak), its card reward. 2026-10-19 halve (BF5): was 2/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/7. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/7 -> 1/8. 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m11:20-3 (was fire-salamander: first listed on m3 (Map 19), not m11); a new card of that map, picked at random (seeded) inside the fight's superrare cap 2026-11-18 (DATAFIX): source pack m11 tier 3 -> map m11 20-3 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"heat\"] removed (default none; not super relevant to the animal). 2026-11-25 (CARDVET1c, owner 00:22 vet pass): a common vanilla moth on Map 20: its dust is Poison Powder (Map 7). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Poison Powder 1, Illuminate (was {\"flying\":true,\"nocturnal\":true,\"poisonPowder\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/9 -> 1/4 (Level 10 1/12 -> 2/6); poisonPowder 1, L7 2 -> 2, L7 3; use L1 77% L3 72% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 2/5 (Level 10 2/6 -> 2/7); use L1 77% L3 72% L10 87% -> L1 97% L3 91% L10 91%. 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 2/5 -> 2/5 (Level 10 2/7 -> 2/8); use L1 95% L3 89% L10 94% -> L1 95% L3 94% L10 98% (as far as its caps allow). 2026-12-17 (BALROAD14, owner 12-17: \"overbalance the cards there abit\"; a Maps 38-40 list card lifted at most 15% of 3A+H): 2/5 -> 2/6: a capped lift (+9% of 3A+H, BALROAD14), the level table unchanged",
+    "creatorNote": "2026-10-16: placed on 20-4 Shrine Steps (The Sundered Peak), its card reward. 2026-10-19 halve (BF5): was 2/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/7. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 1/7 -> 1/8. 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m11:20-3 (was fire-salamander: first listed on m3 (Map 19), not m11); a new card of that map, picked at random (seeded) inside the fight's superrare cap 2026-11-18 (DATAFIX): source pack m11 tier 3 -> map m11 20-3 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-11-24 (CARDS1, owner 2026-11-23 23:39 #11): resist [\"heat\"] removed (default none; not super relevant to the animal). 2026-11-25 (CARDVET1c, owner 00:22 vet pass): a common vanilla moth on Map 20: its dust is Poison Powder (Map 7). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Poison Powder 1, Illuminate (was {\"flying\":true,\"nocturnal\":true,\"poisonPowder\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/9 -> 1/4 (Level 10 1/12 -> 2/6); poisonPowder 1, L7 2 -> 2, L7 3; use L1 77% L3 72% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 1/4 -> 2/5 (Level 10 2/6 -> 2/7); use L1 77% L3 72% L10 87% -> L1 97% L3 91% L10 91%. 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 2/5 -> 2/5 (Level 10 2/7 -> 2/8); use L1 95% L3 89% L10 94% -> L1 95% L3 94% L10 98% (as far as its caps allow). 2026-12-17 (BALROAD14, owner 12-17: \"overbalance the cards there abit\"; a Maps 38-40 list card lifted at most 15% of 3A+H): 2/5 -> 2/6: a capped lift (+9% of 3A+H, BALROAD14), the level table unchanged 2026-12-18 (CARDFIXB): third skill off (two-skill rule): nocturnal.",
     "levelBonus": {
       "2": {
         "health": 1
@@ -29847,8 +29834,8 @@
     "icon": "\ud83c\udf3a",
     "cost": 1,
     "wait": 0,
-    "attack": 1,
-    "health": 4,
+    "attack": 2,
+    "health": 6,
     "flavor": "The biggest flower in the forest, and it smells like a week-old carcass. Whatever stands across from it slowly loses the will to fight.",
     "locked": true,
     "archetypes": [
@@ -29883,7 +29870,7 @@
     },
     "unattainable": true,
     "art": "art/cards/rafflesia.png",
-    "creatorNote": "2026-10-19 (card pass, package CB): 0/13 -> 1/15 (below its rare band (52-75%); the nearest budget-legal step, toward the band; 19% -> 49.8% at 400 games, band 52-75%); source: the basic pack pool (Hedgerow Pouch, Tidemire Chest, Highcrest Case) (a 2026-10-14 design card with no fight of its own). 2026-10-19 halve (BF5): was 1/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-10-26 (package ENG10): type Rainforest/Flora -> Rainforest/Flower (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 2/8 -> 2/8); use L1 78% L3 73% L10 87%.",
+    "creatorNote": "2026-10-19 (card pass, package CB): 0/13 -> 1/15 (below its rare band (52-75%); the nearest budget-legal step, toward the band; 19% -> 49.8% at 400 games, band 52-75%); source: the basic pack pool (Hedgerow Pouch, Tidemire Chest, Highcrest Case) (a 2026-10-14 design card with no fight of its own). 2026-10-19 halve (BF5): was 1/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 1/1 -> 2/2. 2026-10-26 (package ENG10): type Rainforest/Flora -> Rainforest/Flower (owner ENG9-5: \"Can existing Funghi have a type of mushroom? Then flora is the phyla, and trees, fruits, flowers etc are the type.\"). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/2 -> 1/4 (Level 10 2/8 -> 2/8); use L1 78% L3 73% L10 87%. 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): under L1 55% L3 52% L10 62% -> L1 75% L3 70% L10 77%; 1/4 -> 2/6 (skills and their levels kept).",
     "levelBonus": {
       "4": {
         "attack": 1,
@@ -30129,7 +30116,6 @@
     "animal": "bat",
     "effects": {
       "flying": true,
-      "nocturnal": true,
       "electricity": 2,
       "evasive": true
     },
@@ -30142,11 +30128,8 @@
     },
     "unattainable": true,
     "art": "art/cards/static-bat.png",
-    "creatorNote": "2026-10-19 (card pass, package CB): source: the basic pack pool (Hedgerow Pouch, Tidemire Chest, Highcrest Case) (a 2026-10-14 design card with no fight of its own). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps flying + electricity. 2026-10-19 halve (BF5): was 2/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/6 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 2/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/2 -> 3/3. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/3 (cap-1 use 0.99 of N under 2A + H, 1.12 under 3A + H, now 0.97). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Electricity 1, Evasive (was {\"flying\":true,\"electricity\":1,\"nocturnal\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 64% L3 60% L10 86% -> L1 64% L3 64% L10 86%; 2/4 -> 2/4; levelBonus 4:0/2 7:0/1 10:0/2 -> 2:0/1 4:0/1 7:0/1 10:0/2 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/4 -> 2/5 (Level 10 2/9 -> 2/8); electricity 1, L4 2, L7 4, L10 6 -> 2, L7 4, L10 6; use L1 75% L3 70% L10 82%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 2/8 (Level 10 2/8 -> 3/8); use L1 75% L3 70% L10 82% -> L1 90% L3 97% L10 93%. 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 2/8 -> 2/7. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/7 -> 2/6 by the refit rule (cap-1 use 0.95 before, 1.06 with the new prices, now within the band).",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: the basic pack pool (Hedgerow Pouch, Tidemire Chest, Highcrest Case) (a 2026-10-14 design card with no fight of its own). 2026-10-21 (BF5, two skills at most): cut nocturnal; keeps flying + electricity. 2026-10-19 halve (BF5): was 2/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/2. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): nocturnal back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 1/6 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 2/2. 2026-10-22 BF7 re-fit (half-miss x1.5 on the stats only, Fragile x0.7 on the caps, the four pass III cuts): 2/2 -> 3/3. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/3 (cap-1 use 0.99 of N under 2A + H, 1.12 under 3A + H, now 0.97). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Flying, Nocturnal, Electricity 1, Evasive (was {\"flying\":true,\"electricity\":1,\"nocturnal\":true}); levelBonus re-fit (LVL10 generator). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): under L1 64% L3 60% L10 86% -> L1 64% L3 64% L10 86%; 2/4 -> 2/4; levelBonus 4:0/2 7:0/1 10:0/2 -> 2:0/1 4:0/1 7:0/1 10:0/2 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/4 -> 2/5 (Level 10 2/9 -> 2/8); electricity 1, L4 2, L7 4, L10 6 -> 2, L7 4, L10 6; use L1 75% L3 70% L10 82%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/5 -> 2/8 (Level 10 2/8 -> 3/8); use L1 75% L3 70% L10 82% -> L1 90% L3 97% L10 93%. 2026-12-12 (MAPS2): re-fit by formula after the Maps 0-40 order moved its map (obtain map changed): 2/8 -> 2/7. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 2/7 -> 2/6 by the refit rule (cap-1 use 0.95 before, 1.06 with the new prices, now within the band). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): nocturnal. 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 93% L3 105%! L10 100%! -> L1 93% L3 87% L10 86%; 2/6 -> 2/6; levelBonus 3:1/0 7:0/0 10:0/0 -> 7:0/0 10:0/0 (skills and their levels kept).",
     "levelBonus": {
-      "3": {
-        "attack": 1
-      },
       "7": {
         "skills": {
           "electricity": 4
@@ -35370,8 +35353,7 @@
     "dmgType": "physical",
     "effects": {
       "keenSense": true,
-      "foraging": 2,
-      "evasive": true
+      "foraging": 2
     },
     "species": [
       "Bird"
@@ -35386,7 +35368,7 @@
       "Bird",
       "Cave"
     ],
-    "creatorNote": "2026-10-16: one card for Sonar, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 8-A-2 The Echo Pool (The Glimmer Depths), its card reward (suggested: Map 17). 2026-10-17 (balance pass): 3/8 -> 4/8 (win-rate: below its band (45-68%)). 2026-10-19 retune (v5 L/10): was 4/8 (well under: 2A+H+S 44.8% -> 67.1% of N 35.75). 2026-10-19 halve (BF5): was 6/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/6. 2026-10-21 human pass I (owner's hub skill costs): 3/12 -> 3/10. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mlb 22-LB-1's skirmish-exclusive card (was {}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Keen Sense, Foraging 1, Evasive (was {\"keenSense\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/8 (Level 10 4/13 -> 4/12); foraging 1, L7 2 -> 2, L7 3; use L1 81% L3 76% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/8 -> 3/11 (Level 10 4/12 -> 4/13); use L1 81% L3 76% L10 87% -> L1 93% L3 87% L10 90%. 2026-12-05 (BIOME2-B) (owner BIOME2-1 a, 12-05 21:17): placed on mwg; source {\"kind\":\"map\",\"id\":\"mlb\",\"node\":\"22-LB-1\"} -> {\"kind\":\"pack\",\"tier\":4,\"map\":\"mwg\"}.",
+    "creatorNote": "2026-10-16: one card for Sonar, a skill that was on no card (\"Add 1 card for all our no-card skills\"). Art to come; placed 2026-10-16 on 8-A-2 The Echo Pool (The Glimmer Depths), its card reward (suggested: Map 17). 2026-10-17 (balance pass): 3/8 -> 4/8 (win-rate: below its band (45-68%)). 2026-10-19 retune (v5 L/10): was 4/8 (well under: 2A+H+S 44.8% -> 67.1% of N 35.75). 2026-10-19 halve (BF5): was 6/12. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/6. 2026-10-21 human pass I (owner's hub skill costs): 3/12 -> 3/10. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/10 (cap-1 use 0.99 of N under 2A + H, 1.03 under 3A + H, now 0.98). 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): mlb 22-LB-1's skirmish-exclusive card (was {}). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Keen Sense, Foraging 1, Evasive (was {\"keenSense\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/8 (Level 10 4/13 -> 4/12); foraging 1, L7 2 -> 2, L7 3; use L1 81% L3 76% L10 87%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/8 -> 3/11 (Level 10 4/12 -> 4/13); use L1 81% L3 76% L10 87% -> L1 93% L3 87% L10 90%. 2026-12-05 (BIOME2-B) (owner BIOME2-1 a, 12-05 21:17): placed on mwg; source {\"kind\":\"map\",\"id\":\"mlb\",\"node\":\"22-LB-1\"} -> {\"kind\":\"pack\",\"tier\":4,\"map\":\"mwg\"}. 2026-12-18 (CARDFIXB): third skill off (two-skill rule): evasive.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -36315,14 +36297,6 @@
     "dmgType": "physical",
     "effects": {
       "dry": true,
-      "triggers": [
-        {
-          "on": "onReady",
-          "do": "buff",
-          "amount2": 1,
-          "who": "self"
-        }
-      ],
       "rage": true
     },
     "species": [
@@ -36338,7 +36312,7 @@
       "Desert",
       "Mammal"
     ],
-    "creatorNote": "2026-10-18 (owner: \"New dromedary card\", owner's own pixel art): a sturdy desert walker for the Glass Dunes. Dry (sees through Sandstorms, half Heat damage, Scorching days can't touch it), resists Heat, Regeneration 1 (it carries its own water). Budget v3 at Level 1, Uncommon, Wait 2, Lumber 2: N = 20 + 2 + 2 + 12 + 2 + 8 + 1.6 = 47.6; Skills 2 (Dry 1, Regeneration 1); 2A+H+S = 38 < 47.6 and A*H+S = 132 < (N/3)^2 = 251.8. Placed on Map 18: the card reward of 18-3 Widow's Web (Uncommon is within a Map 18 skirmish's cap) and one copy in 18-4 Sandstorm's deck. 2026-10-18 (skirmish pass SKB, coordinator: it measured 25% at 2 Lumber, band 45-68%): cut to 1 Lumber and refit to budget v3: N = 20 + 2 + 2 + 12 + 2 + 4 + 0.4 = 42.4; at 1 Lumber 5/26 measured 88% (too strong), 4/x stays 76-83% whatever its Health, so Attack 5 -> 3 and Health kept at 26: 2A+H+S = 34 < 42.4, A*H+S = 80 < 199.75, 65.8% over 120 games (tools/card_balance.js). 2026-10-19 halve (BF5): was 3/26. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/9; took regen: a camel: Dry is the card. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/15 -> 2/16. 2026-10-24 EN6 (owner 03:17 / 12:02): Drought: the camel outlasts the dry spell (the savanna, a weather map). 2026-10-24 EN6 re-fit (the new skill priced by the 4-round rule x uptime): 2/16 -> 2/15. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Dry, Guardian, \u23f1\ufe0f On Ready +0/+1 self (was {\"dry\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/15 -> 3/12 (Level 10 3/20 -> 4/17); wall (Guardian / Taunt): up to 1 : 5; use L1 90% L3 87% L10 89%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Rage carrier of The Pale Desert (a camel's temper) (effects {\"dry\": true, \"guardian\": true, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onReady\", \"who\": \"self\"}]} -> {\"dry\": true, \"rage\": true, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onReady\", \"who\": \"self\"}]}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 100%! L3 97% L10 97% -> L1 97% L3 94% L10 94%; 3/12 -> 3/11 (skills and their levels kept).",
+    "creatorNote": "2026-10-18 (owner: \"New dromedary card\", owner's own pixel art): a sturdy desert walker for the Glass Dunes. Dry (sees through Sandstorms, half Heat damage, Scorching days can't touch it), resists Heat, Regeneration 1 (it carries its own water). Budget v3 at Level 1, Uncommon, Wait 2, Lumber 2: N = 20 + 2 + 2 + 12 + 2 + 8 + 1.6 = 47.6; Skills 2 (Dry 1, Regeneration 1); 2A+H+S = 38 < 47.6 and A*H+S = 132 < (N/3)^2 = 251.8. Placed on Map 18: the card reward of 18-3 Widow's Web (Uncommon is within a Map 18 skirmish's cap) and one copy in 18-4 Sandstorm's deck. 2026-10-18 (skirmish pass SKB, coordinator: it measured 25% at 2 Lumber, band 45-68%): cut to 1 Lumber and refit to budget v3: N = 20 + 2 + 2 + 12 + 2 + 4 + 0.4 = 42.4; at 1 Lumber 5/26 measured 88% (too strong), 4/x stays 76-83% whatever its Health, so Attack 5 -> 3 and Health kept at 26: 2A+H+S = 34 < 42.4, A*H+S = 80 < 199.75, 65.8% over 120 games (tools/card_balance.js). 2026-10-19 halve (BF5): was 3/26. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/9; took regen: a camel: Dry is the card. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/15 -> 2/16. 2026-10-24 EN6 (owner 03:17 / 12:02): Drought: the camel outlasts the dry spell (the savanna, a weather map). 2026-10-24 EN6 re-fit (the new skill priced by the 4-round rule x uptime): 2/16 -> 2/15. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Dry, Guardian, \u23f1\ufe0f On Ready +0/+1 self (was {\"dry\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/15 -> 3/12 (Level 10 3/20 -> 4/17); wall (Guardian / Taunt): up to 1 : 5; use L1 90% L3 87% L10 89%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Rage carrier of The Pale Desert (a camel's temper) (effects {\"dry\": true, \"guardian\": true, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onReady\", \"who\": \"self\"}]} -> {\"dry\": true, \"rage\": true, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onReady\", \"who\": \"self\"}]}). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 100%! L3 97% L10 97% -> L1 97% L3 94% L10 94%; 3/12 -> 3/11 (skills and their levels kept). 2026-12-18 (CARDFIXB): third skill off (two-skill rule): triggers.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -36633,11 +36607,7 @@
     "dmgType": "physical",
     "effects": {
       "pounce": 2,
-      "mountainClimber": true,
-      "loyal": [
-        1,
-        2
-      ]
+      "mountainClimber": true
     },
     "species": [
       "Mammal"
@@ -36652,7 +36622,7 @@
       "Mountain",
       "Volcanic"
     ],
-    "creatorNote": "2026-10-17 (new maps 22-24): Map 22 reward (22-4 Hailstone Ridge). Dry: Sulphur Fumes and Scorching pass it by; Mountain Climber: the volcano too. 2026-10-17 (balance pass): 3/8 -> 4/8 (win-rate: below its band (52-75%)). 2026-10-21 (BF5, two skills at most): cut dry; keeps mountainClimber + pounce. 2026-10-19 halve (BF5): was 4/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/13 -> 1/12. 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): pounce 2 -> 3, 1/12 -> 2/12; budget fill 70.5% -> 87% at its level, power -27 (docs/balance/cardpow2-2026-11-18.md). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Pounce 2, \u2b06\ufe0f Rend 1 (was {\"pounce\":3}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 2/17 -> 4/12); use L1 77% L3 75% L10 89%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/9 -> 4/10 (Level 10 4/12 -> 4/14); pounce 2, L4 4, L7 5, L10 7 -> 2, L4 4, L7 5, L10 6 (range 1-6); use L1 77% L3 75% L10 89% -> L1 91% L3 88% L10 91%. 2026-12-05 (SKDIST3): \u2b06\ufe0f Rend (Map 29) leaves; Pounce + Mountain Climber: the ibex of the fumaroles. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 107%! L3 103%! L10 104%! -> L1 96% L3 93% L10 96%; 4/10 -> 3/10 (skills and their levels kept). 2026-12-06 (BIOME2-C): moved: Quiet Summit leaves for Rimefire Springs (28), where it is already a Special: steam vents in the snow. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): carries Map 40's Loyal premiere: an ibex herd keeps to its old male, +1/+2 while an ally leader stands (Loyal); 3/10 pounce 2, mountainClimber -> 3/10 pounce 2, mountainClimber, loyal [1,2]. 2026-12-11 (RD9, card power 100 games against the rarity band; owner 12-06 11:30: \"Skill budget is only a guide, not a real gate\"): power 44% weak (rare band 52-75) -> 65% in band; 3/10 c1 w1 -> 3/13 c1 w1; use L1 96% L3 93% L10 96% -> L1 107% L3 103% L10 104%; over cap 1 at Levels 1-10 (101-108%): Pounce / Mountain Climber / Loyal read weaker in the duel test than their price, on the owner-card list. 2026-12-11 (RD9, tests/lvl10 check 2): Pounce 4 moves from Level 4 to 5, Level 7 takes +1 Health (was +2) and Level 10 +2 (was +1), so no later level reads past Level 1 on cap 1; Level 10 3/14 -> 3/17. 2026-12-13 (CONSIST1): the first-clear card of Map 28 Painted Canyon 66-7 The Canyon Warden (was a pack card (tier 5)), so it is obtainable on the first Maps 0-40 map that lists it.",
+    "creatorNote": "2026-10-17 (new maps 22-24): Map 22 reward (22-4 Hailstone Ridge). Dry: Sulphur Fumes and Scorching pass it by; Mountain Climber: the volcano too. 2026-10-17 (balance pass): 3/8 -> 4/8 (win-rate: below its band (52-75%)). 2026-10-21 (BF5, two skills at most): cut dry; keeps mountainClimber + pounce. 2026-10-19 halve (BF5): was 4/8. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/4. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 1/13 -> 1/12. 2026-11-18 (CARDPOW2, owner 11-17 23:41 overnight plan): pounce 2 -> 3, 1/12 -> 2/12; budget fill 70.5% -> 87% at its level, power -27 (docs/balance/cardpow2-2026-11-18.md). 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Pounce 2, \u2b06\ufe0f Rend 1 (was {\"pounce\":3}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 2/17 -> 4/12); use L1 77% L3 75% L10 89%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 3/9 -> 4/10 (Level 10 4/12 -> 4/14); pounce 2, L4 4, L7 5, L10 7 -> 2, L4 4, L7 5, L10 6 (range 1-6); use L1 77% L3 75% L10 89% -> L1 91% L3 88% L10 91%. 2026-12-05 (SKDIST3): \u2b06\ufe0f Rend (Map 29) leaves; Pounce + Mountain Climber: the ibex of the fumaroles. 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 107%! L3 103%! L10 104%! -> L1 96% L3 93% L10 96%; 4/10 -> 3/10 (skills and their levels kept). 2026-12-06 (BIOME2-C): moved: Quiet Summit leaves for Rimefire Springs (28), where it is already a Special: steam vents in the snow. 2026-12-10 (RD34, owner 12-10 00:23: \"can you redesign, rebalance, reassign ALL the cards\"; Maps 21-40, SKDIST3 premieres): carries Map 40's Loyal premiere: an ibex herd keeps to its old male, +1/+2 while an ally leader stands (Loyal); 3/10 pounce 2, mountainClimber -> 3/10 pounce 2, mountainClimber, loyal [1,2]. 2026-12-11 (RD9, card power 100 games against the rarity band; owner 12-06 11:30: \"Skill budget is only a guide, not a real gate\"): power 44% weak (rare band 52-75) -> 65% in band; 3/10 c1 w1 -> 3/13 c1 w1; use L1 96% L3 93% L10 96% -> L1 107% L3 103% L10 104%; over cap 1 at Levels 1-10 (101-108%): Pounce / Mountain Climber / Loyal read weaker in the duel test than their price, on the owner-card list. 2026-12-11 (RD9, tests/lvl10 check 2): Pounce 4 moves from Level 4 to 5, Level 7 takes +1 Health (was +2) and Level 10 +2 (was +1), so no later level reads past Level 1 on cap 1; Level 10 3/14 -> 3/17. 2026-12-13 (CONSIST1): the first-clear card of Map 28 Painted Canyon 66-7 The Canyon Warden (was a pack card (tier 5)), so it is obtainable on the first Maps 0-40 map that lists it. 2026-12-18 (CARDFIXB): third skill off (two-skill rule): loyal.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -38618,8 +38588,7 @@
     "dmgType": "physical",
     "effects": {
       "dry": true,
-      "pierce": 3,
-      "desperado": true
+      "pierce": 3
     },
     "species": [
       "Mammal"
@@ -38634,7 +38603,7 @@
       "Desert",
       "Mammal"
     ],
-    "creatorNote": "2026-10-18 (package PD): a white desert antelope for the Pale Desert (side map 18-A). Dry, Pierce (its horns ignore Armor). Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 2 (Dry 1, Pierce 1); 2A+H+S = 25 < 34.9 and A*H+S = 53 < (N/3)^2 = 135.3. tools/card_balance.js (40 games): 62.5%, band 45-68 (5/17 won 92.5%, 4/14 and 4/12 77.5%, 3/13 35%). Card reward of 18-A-7 Oryx Crossing. Skills stay \"?\" until Map 18 is cleared (revealAfter). No art yet (NightCafe: a white oryx with long straight horns in a heat haze). 2026-10-19 halve (BF5): was 3/17. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/11. 2026-10-21 human pass I (owner's hub skill costs): 2/11 -> 2/9. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/9 -> 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/10 -> 2/11. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Dry, Pierce 1, Pounce 1 (was {\"dry\":true,\"pierce\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/11 -> 2/8 (Level 10 2/15 -> 3/12); pounce 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; pierce 1 -> 2, L7 3; use L1 88% L3 82% L10 96%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/12 -> 3/12); pierce 2, L7 3 -> 3, L7 4 (range 3-6); use L1 88% L3 82% L10 96% -> L1 89% L3 94% L10 96%. 2026-12-06 (NAME1): first sighting of oryx; was Pale Oryx. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): Cornered, it lowers its rapier horns: carries Map 20's premiere Rage (Desperado, at 25%); Pounce dropped for it. Was 2/8 dry, pierce 3, pounce 2; now 2/10 dry, pierce 3, desperado (Level 10 3/14 dry, pierce 5, desperado); use L1 88% L3 86% L10 89%. 2026-12-11 (RD9, card power 100 games against the rarity band; owner 12-06 11:30: \"Skill budget is only a guide, not a real gate\"): power 32% weak (uncommon band 45-68) -> 46% in band; 2/10 c1 w1 -> 3/9 c1 w1; use L1 88% L3 86% L10 89% -> L1 96% L3 94% L10 95%.",
+    "creatorNote": "2026-10-18 (package PD): a white desert antelope for the Pale Desert (side map 18-A). Dry, Pierce (its horns ignore Armor). Budget v3 at Level 1, Uncommon, Wait 1, Lumber 1: N = 20 + 2 + 2 + 6 + 0.5 + 4 + 0.4 = 34.9; S = 2 (Dry 1, Pierce 1); 2A+H+S = 25 < 34.9 and A*H+S = 53 < (N/3)^2 = 135.3. tools/card_balance.js (40 games): 62.5%, band 45-68 (5/17 won 92.5%, 4/14 and 4/12 77.5%, 3/13 35%). Card reward of 18-A-7 Oryx Crossing. Skills stay \"?\" until Map 18 is cleared (revealAfter). No art yet (NightCafe: a white oryx with long straight horns in a heat haze). 2026-10-19 halve (BF5): was 3/17. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/11. 2026-10-21 human pass I (owner's hub skill costs): 2/11 -> 2/9. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 2/9 -> 2/10. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/10 -> 2/11. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Dry, Pierce 1, Pounce 1 (was {\"dry\":true,\"pierce\":true}); levelBonus re-fit (LVL10 generator). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/11 -> 2/8 (Level 10 2/15 -> 3/12); pounce 1, L4 2, L7 3, L10 4 -> 2, L7 3, L10 4; pierce 1 -> 2, L7 3; use L1 88% L3 82% L10 96%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/8 -> 2/8 (Level 10 3/12 -> 3/12); pierce 2, L7 3 -> 3, L7 4 (range 3-6); use L1 88% L3 82% L10 96% -> L1 89% L3 94% L10 96%. 2026-12-06 (NAME1): first sighting of oryx; was Pale Oryx. 2026-12-10 (RD2, owner 12-10 00:23 \"redesign, rebalance, reassign ALL the cards\"; Maps 11-20 on the SKDIST3 premieres): Cornered, it lowers its rapier horns: carries Map 20's premiere Rage (Desperado, at 25%); Pounce dropped for it. Was 2/8 dry, pierce 3, pounce 2; now 2/10 dry, pierce 3, desperado (Level 10 3/14 dry, pierce 5, desperado); use L1 88% L3 86% L10 89%. 2026-12-11 (RD9, card power 100 games against the rarity band; owner 12-06 11:30: \"Skill budget is only a guide, not a real gate\"): power 32% weak (uncommon band 45-68) -> 46% in band; 2/10 c1 w1 -> 3/9 c1 w1; use L1 88% L3 86% L10 89% -> L1 96% L3 94% L10 95%. 2026-12-18 (CARDFIXB): third skill off (two-skill rule): desperado.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -50851,7 +50820,7 @@
     },
     "numericId": 9238,
     "uuid": "38e098ff-0840-5002-9017-8837eb109cee",
-    "creatorNote": "2026-11-18 (package CONTENT13, spec docs/design/content13-2026-11-18.json): Submap upgrader on Map 22 or 24 (Amplifier is an upgrader candidate). Level 1 budget, Map 22 term (S 3 of N 27.34). Art ART16 variant B. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from m22 22-8 (was {\"kind\":\"pack\",\"tier\":4,\"map\":\"m22\"}). 2026-12-02 (BIOAUDIT1): leaves m22 (Map 28) special for Bramblewood Macaque (BIOAUDIT1 biome fit: A mole cricket is weak in a crater). 2026-12-02 (BIOAUDIT1): its reward m22 22-8 went to the card that took its place (BIOAUDIT1); on no built list: out of play, waits for a later run (source was {\"kind\":\"map\",\"id\":\"m22\",\"node\":\"22-8\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/21 -> 4/12 (Level 10 1/27 -> 4/16); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 109%! L3 102%! L10 97%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Inspire carrier of Map 1 (its burrow throws its song); placed from no list, Uncommon (Rares open on Map 5) (effects {\"amplifier\": 1} -> {\"inspiring\": 2}; rarity uncommon). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 141%! L3 131%! L10 120%! -> L1 84% L3 79% L10 77%; 4/12 -> 2/6 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, card power): 2/6 -> 3/8 (into its rarity band, first guess from the 100-game test). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 108%! L3 100%! L10 95% -> L1 84% L3 79% L10 77%; 3/8 -> 2/6 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): card power 36 (Uncommon band 45-68) at its budget line 2/6: re-ranked Common (effects {\"inspiring\": 2} -> {\"inspiring\": 2}; rarity common).",
+    "creatorNote": "2026-11-18 (package CONTENT13, spec docs/design/content13-2026-11-18.json): Submap upgrader on Map 22 or 24 (Amplifier is an upgrader candidate). Level 1 budget, Map 22 term (S 3 of N 27.34). Art ART16 variant B. 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48): map-only, won from m22 22-8 (was {\"kind\":\"pack\",\"tier\":4,\"map\":\"m22\"}). 2026-12-02 (BIOAUDIT1): leaves m22 (Map 28) special for Bramblewood Macaque (BIOAUDIT1 biome fit: A mole cricket is weak in a crater). 2026-12-02 (BIOAUDIT1): its reward m22 22-8 went to the card that took its place (BIOAUDIT1); on no built list: out of play, waits for a later run (source was {\"kind\":\"map\",\"id\":\"m22\",\"node\":\"22-8\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/21 -> 4/12 (Level 10 1/27 -> 4/16); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 109%! L3 102%! L10 97%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Inspire carrier of Map 1 (its burrow throws its song); placed from no list, Uncommon (Rares open on Map 5) (effects {\"amplifier\": 1} -> {\"inspiring\": 2}; rarity uncommon). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 141%! L3 131%! L10 120%! -> L1 84% L3 79% L10 77%; 4/12 -> 2/6 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, card power): 2/6 -> 3/8 (into its rarity band, first guess from the 100-game test). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 108%! L3 100%! L10 95% -> L1 84% L3 79% L10 77%; 3/8 -> 2/6 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): card power 36 (Uncommon band 45-68) at its budget line 2/6: re-ranked Common (effects {\"inspiring\": 2} -> {\"inspiring\": 2}; rarity common). 2026-12-18 (CARDFIXB): Level 8 Inspiring 2 -> 3 (a skill number only rises).",
     "art": "art/cards/mole-cricket-megaphone.png",
     "levelBonus": {
       "4": {
@@ -50862,7 +50831,7 @@
       },
       "8": {
         "skills": {
-          "inspiring": 2
+          "inspiring": 3
         }
       }
     }
@@ -56648,15 +56617,7 @@
         "health": 1
       },
       "7": {
-        "skills": {
-          "triggers": [
-            {
-              "on": "onSpawn",
-              "do": "grantShield",
-              "adjacent": 3
-            }
-          ]
-        }
+        "health": 1
       },
       "10": {
         "attack": 1
@@ -56668,7 +56629,7 @@
       "tier": 6,
       "map": "m6"
     },
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3a, the plan's needed card for m6/mif): *Somateria mollissima*; Level 1 2/7, Level 10 from its table."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3a, the plan's needed card for m6/mif): *Somateria mollissima*; Level 1 2/7, Level 10 from its table. 2026-12-18 (CARDFIXB): Level 7 step: Shield for 3 neighbours (a trigger number the table cannot grow) -> +1 Health."
   },
   {
     "id": "bowhead-whale",
@@ -58272,8 +58233,8 @@
     "icon": "\ud83e\udd9d",
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 12,
+    "attack": 3,
+    "health": 11,
     "rarity": "uncommon",
     "locked": true,
     "species": [
@@ -58291,9 +58252,20 @@
     "subfaction": "thieves-guild",
     "numericId": 9627,
     "uuid": "b1726af3-f8f3-5fd0-879f-b1e4239151e9",
-    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 15 (cap-1 use 98% of N).",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 15 (cap-1 use 98% of N). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 114%! L3 107%! L10 100% -> L1 95% L3 89% L10 86%; 4/12 -> 3/11 (skills and their levels kept).",
     "unattainable": true,
-    "awaitingSource": true
+    "awaitingSource": true,
+    "levelBonus": {
+      "4": {
+        "health": 1
+      },
+      "7": {
+        "health": 1
+      },
+      "10": {
+        "health": 2
+      }
+    }
   },
   {
     "id": "firehawk",
@@ -58301,8 +58273,8 @@
     "icon": "\ud83d\udd25",
     "cost": 1,
     "wait": 1,
-    "attack": 2,
-    "health": 7,
+    "attack": 1,
+    "health": 4,
     "rarity": "uncommon",
     "locked": true,
     "species": [
@@ -58326,9 +58298,21 @@
     "subfaction": "kindlers",
     "numericId": 9628,
     "uuid": "9d413d67-659e-53f3-8d63-b348a8551782",
-    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 17 (cap-1 use 98% of N).",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 17 (cap-1 use 98% of N). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 117%! L3 109%! L10 99% -> L1 78% L3 72% L10 70%; 2/7 -> 1/4 (skills and their levels kept).",
     "unattainable": true,
-    "awaitingSource": true
+    "awaitingSource": true,
+    "levelBonus": {
+      "7": {
+        "health": 1,
+        "skills": {
+          "arrow": {
+            "v": 2,
+            "type": "fire",
+            "form": "bolt"
+          }
+        }
+      }
+    }
   },
   {
     "id": "owl-scholar",
@@ -58336,8 +58320,8 @@
     "icon": "\ud83e\udd89",
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 13,
+    "attack": 3,
+    "health": 11,
     "rarity": "rare",
     "locked": true,
     "species": [
@@ -58355,9 +58339,20 @@
     "subfaction": "lantern-athenaeum",
     "numericId": 9629,
     "uuid": "45bf4c44-b2b7-53eb-8029-d502098653db",
-    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 20 (cap-1 use 96% of N).",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 20 (cap-1 use 96% of N). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 116%! L3 108%! L10 101%! -> L1 94% L3 87% L10 84%; 4/13 -> 3/11 (skills and their levels kept).",
     "unattainable": true,
-    "awaitingSource": true
+    "awaitingSource": true,
+    "levelBonus": {
+      "4": {
+        "health": 1
+      },
+      "7": {
+        "health": 1
+      },
+      "10": {
+        "health": 2
+      }
+    }
   },
   {
     "id": "tithe-taker",
@@ -58365,8 +58360,8 @@
     "icon": "\ud83d\ude08",
     "cost": 1,
     "wait": 1,
-    "attack": 4,
-    "health": 13,
+    "attack": 3,
+    "health": 10,
     "rarity": "rare",
     "locked": true,
     "species": [
@@ -58384,9 +58379,17 @@
     "subfaction": "hollow-tithe",
     "numericId": 9630,
     "uuid": "79d2449d-9984-5953-839c-de388ee56f77",
-    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 30 (cap-1 use 95% of N).",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 30 (cap-1 use 95% of N). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 126%! L3 117%! L10 101%! -> L1 99% L3 92% L10 81%; 4/13 -> 3/10 (skills and their levels kept).",
     "unattainable": true,
-    "awaitingSource": true
+    "awaitingSource": true,
+    "levelBonus": {
+      "4": {
+        "health": 1
+      },
+      "10": {
+        "health": 1
+      }
+    }
   },
   {
     "id": "barking-gecko-elder",
@@ -58395,7 +58398,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 8,
     "rarity": "uncommon",
     "locked": true,
     "species": [
@@ -58414,8 +58417,19 @@
     "subfaction": "dune-chorus",
     "numericId": 9631,
     "uuid": "6d3e9368-1d95-5134-8fc6-92ac788ef674",
-    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 19 (cap-1 use 90% of N).",
+    "creatorNote": "2026-12-13 (SUBFAC1, owner 17:55: skeleton, not dedicated): one card for its subfaction, on no map, pack, reward or skirmish; budget-fit at Map 19 (cap-1 use 90% of N). 2026-12-18 (CARDFIXB re-fit, TESTDEBT4-B1): over L1 109%! L3 102%! L10 100% -> L1 100% L3 93% L10 93%; 3/10 -> 3/8 (skills and their levels kept).",
     "unattainable": true,
-    "awaitingSource": true
+    "awaitingSource": true,
+    "levelBonus": {
+      "4": {
+        "health": 1
+      },
+      "7": {
+        "health": 2
+      },
+      "10": {
+        "health": 2
+      }
+    }
   }
 ]
