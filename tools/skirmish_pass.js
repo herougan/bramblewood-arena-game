@@ -71,6 +71,10 @@ const TUNE_SEED = +opt('seed', 7300);
 // reader; one copy now, and it carries the map win-rate panel's reference player, so this tool and the panel play the same fight)
 const B = require('./lib_bramble.js'), G = B.G, CARD_DEFS_BASELINE = B.CARD_DEFS_BASELINE, CHARACTER_DEFS = B.CHARACTER_DEFS;
 const MAPS = G.CONQUEST_MAPS;
+// 2026-12-18 (ROAD4160): --series-set=shieldX:1.5,levelUp:1 sets a road series' levers (arena_app.js ROAD_CURVE_SERIES) for this run only, to
+// measure a series-wide lever before it is written into the game; --series-from=41 names the series (default: the first)
+{ const v = (process.argv.find(a=> a.startsWith('--series-set=')) || '').slice(13); if(v && G.ROAD_CURVE_SERIES){ const from = +((process.argv.find(a=> a.startsWith('--series-from=')) || '').slice(14)) || null;
+  const S = G.ROAD_CURVE_SERIES.find(s=> from == null || s.from === from); v.split(',').forEach(kv=>{ const [k, x] = kv.split(':'); S[k] = +x; }); console.log('series', S.from + '-' + S.to, 'levers', v); } }
 // 2026-10-25 (package PREF, REF-2): --ref=<set> plays a reference set from docs/balance/ref/ (baked into arena_app.js REF_DECK_SETS by
 // tools/opt/ref_decks.js) instead of the map's reference deck: `measure 40 --ref=ref2 --tag=ref2`. 'map' (the default) is the usual deck.
 const RP = require(path.join(ROOT, 'tools', 'opt', 'ref_pool.js')); // BAL6: per-map reference sets

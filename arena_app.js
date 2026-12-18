@@ -22680,7 +22680,8 @@ function fightMapNumber(node){
 function shieldRuleMult(kind){ const k = kind || 'skirmish'; return SHIELD_RULE_MULT[k] != null ? SHIELD_RULE_MULT[k] : (SHIELD_RULE_MULT[baseKind(k)] != null ? SHIELD_RULE_MULT[baseKind(k)] : 1); }
 // 2026-10-19 (LV): an endless dungeon's floor f counts ENDLESS_FLOOR_CURVE.floorMaps maps a floor further on for its Shield too (it had the parent map's Shield on every floor)
 function shieldMapOf(node){ let no = fightMapNumber(node); /* 2026-10-19 (BF): a side map counts a map ahead */ const m = node && node.floor > 1 ? mapOfNode(node) : null; if(m && m.endless && !m.tower) no += (node.floor - 1) * ENDLESS_FLOOR_CURVE.floorMaps; return no; }
-function ruleShieldOf(node){ return Math.max(0, Math.round(shieldMapOf(node) * shieldRuleMult(node && node.kind))); }
+// 2026-12-18 (ROAD4160): a road series' own Shield step (ROAD_CURVE_SERIES shieldX, by the fight's map: nodeMapNumber, as its targets)
+function ruleShieldOf(node){ const S = roadCurveSeries(nodeMapNumber(node)), k = S && S.shieldX > 0 ? S.shieldX : 1; return Math.max(0, Math.round(shieldMapOf(node) * shieldRuleMult(node && node.kind) * k)); }
 function shieldOverrideOf(node){
   const o = node && node.shieldOverride; if(o == null || o === '') return null;
   const raw = Array.isArray(o) ? o : [o], out = [];
@@ -36252,7 +36253,8 @@ function roadEnemyLevelExact(node){
   const no = roadMapOfFight(node), C = ROAD_LEVEL_CURVE;
   if(C.enemySchedule && !C.enemyKeepsPace){ if(no == null) return 0; const cap = node.floor > 1 && !node.tower ? ENDLESS_FLOOR_CURVE.levelCap : 10;
     const mega = /^(finalboss|worldboss)$/.test(node.kind || '') && no >= ROAD_LEVEL_CURVE.enemySchedule.intro[10]; // the mega boss limit-breaks (BAL2)
-    return mega ? ROAD_LEVEL_CURVE.enemySchedule.megaBoss : Math.min(cap, Math.round(roadEnemyScheduleLevel(no, roadFightHardness(node)) * 100) / 100); }
+    const S = roadCurveSeries(nodeMapNumber(node)), up = S && S.levelUp > 0 ? S.levelUp : 0; // 2026-12-18 (ROAD4160): a road series' own level step (ROAD_CURVE_SERIES levelUp)
+    return mega ? ROAD_LEVEL_CURVE.enemySchedule.megaBoss : Math.min(cap, Math.round((roadEnemyScheduleLevel(no, roadFightHardness(node)) + up) * 100) / 100); }
   if(no == null || no <= C.enemyFrom) return 0;
   const cap = node.floor > 1 && !node.tower ? ENDLESS_FLOOR_CURVE.levelCap : 10; // an endless floor past Lv 10 limit-breaks (Lv 11)
   const g = (no - C.enemyFrom) * C.enemyGainPerMap;
