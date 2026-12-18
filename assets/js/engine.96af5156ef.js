@@ -27773,7 +27773,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e0a70edf5e", "es": "assets/lang/es.js?v=55783b3ebc", "fr": "assets/lang/fr.js?v=99d632f0b1", "id": "assets/lang/id.js?v=58434ad2b2", "it": "assets/lang/it.js?v=b42c40fca5", "ja": "assets/lang/ja.js?v=9553e7207a", "ko": "assets/lang/ko.js?v=e1a7a2797e", "pt": "assets/lang/pt.js?v=aff4882137", "ta": "assets/lang/ta.js?v=34c774eec7", "tl": "assets/lang/tl.js?v=839d242f47", "zh-Hans": "assets/lang/zh-Hans.js?v=013b5ccdf1", "zh-Hant": "assets/lang/zh-Hant.js?v=b00323b875"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=17a5684b51", "es": "assets/lang/es.js?v=9401d0f94d", "fr": "assets/lang/fr.js?v=cf2a04dd35", "id": "assets/lang/id.js?v=6a858eb949", "it": "assets/lang/it.js?v=dd1e2a4281", "ja": "assets/lang/ja.js?v=2a8729cee3", "ko": "assets/lang/ko.js?v=8ed9164ebf", "pt": "assets/lang/pt.js?v=b5a440af6c", "ta": "assets/lang/ta.js?v=126454e526", "tl": "assets/lang/tl.js?v=b30a3556a3", "zh-Hans": "assets/lang/zh-Hans.js?v=e4ec985e59", "zh-Hant": "assets/lang/zh-Hant.js?v=f6a78c9e40"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32704,7 +32704,10 @@ const TEXT =  {
   "ui.fk-log-wait": "{kind}: {name} arrives with +{n} Wait.",
   "ui.fk-log-wet": "{kind}: {name} arrives Wet.",
   "ui.fk-log-quick": "{kind}: {name} arrives Quick.",
-  "ui.fk-float-quick": "Quick!"
+  "ui.fk-float-quick": "Quick!",
+  "ui.uiux1d2-maps": "Maps",
+  "ui.uiux1d2-pick": "Choose a map (now: {name})",
+  "ui.uiux1d2-fog": "Clear {name} to reveal more"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

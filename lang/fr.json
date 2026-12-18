@@ -6083,5 +6083,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind} : {name} arrive avec +{n} Attente.",
  "{kind}: {name} arrives Wet.": "{kind} : {name} arrive Mouillé.",
  "{kind}: {name} arrives Quick.": "{kind} : {name} arrive Vif.",
- "Quick!": "Vif !"
+ "Quick!": "Vif !",
+ "Maps": "Cartes",
+ "Choose a map (now: {name})": "Choisir une carte (actuelle : {name})",
+ "Clear {name} to reveal more": "Vainquez {name} pour en révéler plus"
 }

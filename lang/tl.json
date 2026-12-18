@@ -6083,5 +6083,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: dumating si {name} na may +{n} Hintay.",
  "{kind}: {name} arrives Wet.": "{kind}: dumating si {name} na Basa.",
  "{kind}: {name} arrives Quick.": "{kind}: dumating si {name} na Mabilis.",
- "Quick!": "Mabilis!"
+ "Quick!": "Mabilis!",
+ "Maps": "Mga mapa",
+ "Choose a map (now: {name})": "Pumili ng mapa (ngayon: {name})",
+ "Clear {name} to reveal more": "Talunin si {name} para ibunyag pa"
 }

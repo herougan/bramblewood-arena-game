@@ -6084,5 +6084,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} arriva con +{n} Attesa.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} arriva Bagnato.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} arriva Rapido.",
- "Quick!": "Rapido!"
+ "Quick!": "Rapido!",
+ "Maps": "Mappe",
+ "Choose a map (now: {name})": "Scegli una mappa (ora: {name})",
+ "Clear {name} to reveal more": "Sconfiggi {name} per svelare di più"
 }

@@ -571,6 +571,7 @@ run node tests/uiux1a-2026-12-18.js   # 2026-12-18 (package UIUX1-A): A is the d
 run node tests/uiux1b-2026-12-18.js   # 2026-12-18 (package UIUX1-B): icon bar + filter sheet on Codex cards; 44 px icons, long press label, badge, <= 8 worded controls, rarity ladder order
 run node tests/uiux1c-2026-12-18.js   # 2026-12-18 (package UIUX1-C): Home v2: one gold Fight, the ribbon, chips open their places, nothing under the bar, the More sheet lists the 7
 run node tests/uiux1d-2026-12-18.js   # 2026-12-18 (package UIUX1-D): the Conquest map: portraits, sheet, boss locked / centred, reveal once
+run node tests/uiux1d2-2026-12-19.js   # 2026-12-19 (package UIUX1-D2): Conquest mini shell, map pill + sheet, world map 2x gap, fog of war
 run node tests/nav4-2026-12-06.js   # 2026-12-06 (package NAV4): the nav map: every Tier 1 page reachable, one Tier 2 home per screen, the title matches the page, never three nav bars
 run node tests/fx1205-2026-12-05.js   # 2026-12-05 (package FX1205): Natural Leader's arrival once (inside UIFIX3's one throne arrival, or a plain play), the Feeble / Sun-shy pip pulse once a blow, the Storm / Full Moon / Meld bloom once a turning on, Sequestration's snatch; Low smaller, None nothing, reduced motion a 250 ms pip flash and the cue; Lab entries, hub table
 run node tests/cssfix1-2026-12-05.js   # 2026-12-05 (package CSSFIX1): every <style> block of the template has balanced ( ) and { } (UIFIX3's unclosed rain gradients swallowed the rest of a stylesheet); .sfx is position:fixed on the built page

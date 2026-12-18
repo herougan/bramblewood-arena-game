@@ -6083,5 +6083,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}：{name} 登场时 +{n} 等待。",
  "{kind}: {name} arrives Wet.": "{kind}：{name} 登场即潮湿。",
  "{kind}: {name} arrives Quick.": "{kind}：{name} 登场即获得敏捷。",
- "Quick!": "敏捷！"
+ "Quick!": "敏捷！",
+ "Maps": "地图",
+ "Choose a map (now: {name})": "选择地图(当前:{name})",
+ "Clear {name} to reveal more": "通关{name}以揭开更多"
 }

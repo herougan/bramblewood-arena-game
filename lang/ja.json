@@ -6083,5 +6083,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}：{name}が待機+{n}で登場。",
  "{kind}: {name} arrives Wet.": "{kind}：{name}が濡れた状態で登場。",
  "{kind}: {name} arrives Quick.": "{kind}：{name}が素早い状態で登場。",
- "Quick!": "素早い！"
+ "Quick!": "素早い！",
+ "Maps": "マップ",
+ "Choose a map (now: {name})": "マップを選ぶ(今:{name})",
+ "Clear {name} to reveal more": "{name}をクリアしてもっと見る"
 }

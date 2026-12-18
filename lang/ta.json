@@ -6085,5 +6085,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} +{n} காத்திருப்புடன் வருகிறது.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} நனைந்து வருகிறது.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} விரைவாக வருகிறது.",
- "Quick!": "விரைவு!"
+ "Quick!": "விரைவு!",
+ "Maps": "வரைபடங்கள்",
+ "Choose a map (now: {name})": "வரைபடத்தைத் தேர்ந்தெடு (இப்போது: {name})",
+ "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்"
 }

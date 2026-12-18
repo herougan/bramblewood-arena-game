@@ -6085,5 +6085,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name}이(가) 대기 +{n}으로 등장했어요.",
  "{kind}: {name} arrives Wet.": "{kind}: {name}이(가) 젖은 채로 등장했어요.",
  "{kind}: {name} arrives Quick.": "{kind}: {name}이(가) 신속하게 등장했어요.",
- "Quick!": "신속!"
+ "Quick!": "신속!",
+ "Maps": "지도",
+ "Choose a map (now: {name})": "지도 선택 (현재: {name})",
+ "Clear {name} to reveal more": "{name} 클리어로 더 보기"
 }

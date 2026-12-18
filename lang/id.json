@@ -6084,5 +6084,8 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} datang dengan +{n} Tunggu.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} datang Basah.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} datang Cepat.",
- "Quick!": "Cepat!"
+ "Quick!": "Cepat!",
+ "Maps": "Peta",
+ "Choose a map (now: {name})": "Pilih peta (sekarang: {name})",
+ "Clear {name} to reveal more": "Kalahkan {name} untuk melihat lebih banyak"
 }
