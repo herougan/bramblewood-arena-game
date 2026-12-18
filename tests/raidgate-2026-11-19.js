@@ -74,7 +74,7 @@ ok(/\.map-theme-mjd\{--mt-a:/.test(rd('arena_template.html')), '5. its palette')
 
 // 6. texts
 const keys = [...txt.matchAll(/"(ui\.raidgate-[a-z-]+)": "([^"]*)"/g)];
-ok(keys.length === 2, '6. two raidgate texts');
+ok(keys.length === 1, '6. one raidgate text'); // 2026-12-18 (FIXB-TOOLS): ui.raidgate-note removed, unused since UIUX1-C
 const lits = [dd.name, dd.blurb].concat(fights.map(f=> f.name)); // MAPORDER1-B: a main map, no entrance label
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){
   const pack = JSON.parse(rd('lang/' + code + '.json')), ui = JSON.parse(rd('lang/ui/' + code + '.json'));

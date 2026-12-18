@@ -6024,5 +6024,9 @@
  "Places": "Tempat",
  "Raid boss health {n}%": "Nyawa bos raid {n}%",
  "Egg hatches in {t}": "Telur menetas dalam {t}",
- "An egg is ready to hatch": "Telur siap menetas"
+ "An egg is ready to hatch": "Telur siap menetas",
+ "Mist hides the end of the trail.": "Kabut menutupi ujung jalan.",
+ "{name} awaits.": "{name} menunggu.",
+ "Scroll for the trail": "Gulir ke jalan",
+ "Replay": "Ulangi"
 }
