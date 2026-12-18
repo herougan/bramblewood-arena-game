@@ -134,9 +134,11 @@ function check() {
 // of the fight, each deck with the group's rules taken out, its prepared variant, and that with the rules out, as many games:
 // bite[g] = [[as built, off, prepared, prepared off], ...] ([as built, off, 'r']: already half counter cards; [.., null]: no counter card held).
 // Field counterplay = (prepared - as built) - (prepared off - off): what preparing gains because of the field, not from the swap itself.
+// 2026-12-18 (EVAL2 review): every deck as the Map reference plays it in Absolute darkness (36-4): G.refPreparedSight swaps in its sight carriers.
 function measureFight(G, f, node, games, seed0, opt) {
-  const M = mapFor(load(), G.referenceDeckFor(f.map, node).mapNo), per = Math.max(1, Math.ceil(games / M.decks.length)), pc = x => Math.round(x * 1000) / 10;
-  const play = (deck, leader, rules) => { const ctx = G.referenceFightSetup(f.map, node, { deck, leader, seed0 }); if (rules) ctx.rules = rules(ctx.rules);
+  const no = G.referenceDeckFor(f.map, node).mapNo, M = mapFor(load(), no), per = Math.max(1, Math.ceil(games / M.decks.length)), pc = x => Math.round(x * 1000) / 10;
+  const play = (deck, leader, rules) => { const sight = G.refPreparedSight(f.map, node, no, deck); if (sight) deck = sight.deck;
+    const ctx = G.referenceFightSetup(f.map, node, { deck, leader, seed0 }); if (rules) ctx.rules = rules(ctx.rules);
     let w = 0, l = 0, wr = 0, lost = 0; for (let g = 0; g < per; g++) { const r = G.playReferenceGame(ctx, g); if (r.win) { w++; wr += r.rounds; lost += 1 - r.hpLeft; } else { if (r.loss) l++; lost += 1; } }
     return { win: w / per, loss: l / per, wr, w, lost: lost / per, ctx }; };
   const base = M.decks.map(d => play(d.counts, d.leader)), c0 = base[0].ctx, mean = a => a.reduce((t, x) => t + x, 0) / a.length;

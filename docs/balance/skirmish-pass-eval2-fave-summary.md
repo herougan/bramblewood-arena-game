@@ -1,4 +1,6 @@
 ## Road measure: skirmish-pass-eval2-fave.jsonl
+> Note (2026-12-18, EVAL2 review): this CI summary grades the Fave set's rows against the Map reference's road curve (the old line), not the Fave reading, so its counts and worst list say nothing about the Fave set. The Fave reading: `docs/balance/eval2/eval2-eval2-fave.md` (`node tools/eval2/report.js`).
+
 Maps 0-20, curve fights, 400 games a fight, seeds K + 37g with K = 11900.
 
 - **Main:** 142 fights: 8 in band, 10 within 10, 118 beyond 20

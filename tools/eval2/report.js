@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// 2026-12-18 (package EVAL2): the Fave set's road reading (decisions EVAL2-1..3). Reads a Fave measure (skirmish_pass measure --ref=fave --bite)
+// 2026-12-18 (package EVAL2): the Fave set's road reading (decisions EVAL2-1..3), a second lens beside the Map reference (owner 12-18: it drives no retune). Reads a Fave measure (skirmish_pass measure --ref=fave --bite)
 // and a Map reference measure on the same seed, writes docs/balance/eval2/eval2-<fave tag>.json + .md.
 //   node tools/eval2/report.js --fave <tag> --map <tag> [--anchors 65,50,40,30]
 // ANCHORS (EVAL2-2): fitted on Maps 0-20's main fights with no own target (not a challenge, no curveTarget, not Map 0's boss): the line
 // fights' Fave win rate against their place x = (pos - 1) / (of - 1) by least squares (first = x 0, last = x 1), the mini-bosses' and the
 // bosses' means; rounded. --anchors sets them instead. A fight's Fave target: its role's anchor (a line fight between first and last by x),
 // the side map's step (ROAD_CURVE_SIDE_DR logits a map ahead, as the road curve), plus its own offset from the road curve (a challenge's -10,
-// a curveTarget, Map 0's boss +5). Flat at every map. Band +/- 8. The Map reference is the ceiling check: trivial over 90% (a boss over 70%).
+// a curveTarget, Map 0's boss +5). Flat at every map. Band +/- 8. A reading, not a target (owner 12-18). Flag: trivial when the Map reference wins over 90% (a boss over 70%).
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance');
@@ -53,13 +53,20 @@ function main() {
     trivial: M.os.filter(o => o.trivial).map(o => o.r.code) }));
   // the field bite (EVAL2-3), per fight: bite = off - as built over the decks under half counter cards; swap = prepared - as built; counterplay =
   // swap - (prepared off - off), the part of the swap the field gives (a file without prepared-off games: the swap alone)
+  // 2026-12-18 (EVAL2 review): each group's counter copies a deck holds as built and prepared (mean of 20), from fave-decks.json: preparing
+  // reaches half the deck only where the player holds the counter cards (poison on Maps 6-8: about 3)
+  const F = require('./fave_decks.js'), set = F.load(), D = require('../opt/deckopt.js').loadGame(ROOT).D;
+  const copies = (g, r) => { const M = set.maps[String(r.stage).split(' ')[1]], ok = id => D[id] && F.GROUPS[g].ok(D[id]), n = c => Object.keys(c).filter(ok).reduce((t, id) => t + c[id], 0);
+    return M ? M.decks.map(d => { const p = d.prep[g]; return [n(d.counts), p && p.add ? n(F.prepared(d.counts, p)) : n(d.counts)]; }) : []; };
   const bite = {}; Object.values(fave).filter(r => r.bite && at(r) <= 40).forEach(r => Object.entries(r.bite).forEach(([g, ds]) => {
     const un = ds.filter(d => d[2] !== 'r'), pr = ds.filter(d => typeof d[2] === 'number');
-    const e = bite[g] = bite[g] || { fights: [], bites: [], swaps: [], gains: [], held: 0, decks: 0 };
-    e.fights.push(r.code); e.decks += ds.length; e.held += ds.filter(d => d[2] != null).length;
+    const e = bite[g] = bite[g] || { fights: [], bites: [], swaps: [], gains: [], held: 0, decks: 0, built: [], prep: [], maps: [] };
+    e.fights.push(r.code); e.decks += ds.length; e.held += ds.filter(d => d[2] != null).length; e.maps.push(r.mapNo);
+    copies(g, r).forEach(([b, p]) => { e.built.push(b); e.prep.push(p); });
     if (un.length) e.bites.push(mean(un.map(d => d[1] - d[0]))); if (pr.length) { e.swaps.push(mean(pr.map(d => d[2] - d[0]))); e.gains.push(mean(pr.map(d => d[3] == null ? d[2] - d[0] : d[2] - d[0] - (d[3] - d[1])))); } }));
   const biteRows = Object.entries(bite).map(([g, e]) => { const b = mean(e.bites), gn = mean(e.gains), se = a => a.length > 1 ? r1(sdOf(a) / Math.sqrt(a.length)) : null;
     return { group: g, fights: e.fights.length, bite: r1(b), biteSE: se(e.bites), swap: r1(mean(e.swaps)), gain: r1(gn), gainSE: se(e.gains), held: Math.round(e.held / e.decks * 100),
+      copies: [r1(mean(e.built)), r1(mean(e.prep))], maps: [Math.min(...e.maps), Math.max(...e.maps)],
       flags: [b != null && b < BITE_MIN ? 'defanged even unprepared' : null, gn == null ? 'no counter card held' : gn < GAIN_MIN ? 'no counterplay' : null].filter(Boolean), examples: e.fights.slice(0, 6) }; })
     .sort((a, b) => (a.bite == null) - (b.bite == null) || a.bite - b.bite);
   const doc = { about: 'Package EVAL2: the Fave set (docs/balance/eval2/fave-decks.json) against every road fight of Maps 0-40 (tools/eval2/report.js header). Win rates in %.', fave: FT, mapRef: MT,
@@ -73,14 +80,16 @@ function md(d) {
   const c = x => `${x.inBand} / ${x.within10} / ${x.beyond20} of ${x.n}`, s = x => x == null ? '-' : (x > 0 ? '+' : '') + x;
   const L = [`# EVAL2: the road against the Fave set (${d.fave}, Map reference ${d.mapRef})`, '',
     `Fave set: 8 player-like decks a map (docs/balance/eval2/fave-decks.json), ${d.games} games a fight (each deck an eighth), seeds K + 37g, K = ${d.seed}. Map reference on the same seeds.`, '',
+    'A second reading beside the Map reference, which stays the headline and the tuning target (owner 12-18: "Nothing changes. It\'s just a different way for us to measure balance"). It shows where for-fun players stand on the road; it drives no retune.', '',
     `**Anchors (EVAL2-2)** measured on Maps 0-20's main fights: first ${d.anchorsMeasured.first}, last ${d.anchorsMeasured.last}, mini-boss ${d.anchorsMeasured.miniboss}, boss ${d.anchorsMeasured.boss} (${d.anchorsMeasured.n.line} line fights, ${d.anchorsMeasured.n.miniboss} mini-bosses, ${d.anchorsMeasured.n.boss} bosses). Used: **${d.anchors.first} / ${d.anchors.last} / ${d.anchors.miniboss} / ${d.anchors.boss}**, flat at every map, band +/- ${d.tol}.`, '',
-    '| Part | Fave: in band / within 10 / beyond 20 | Map reference (old measure) | trivial (Map ref > 90, boss > 70) |', '|---|---|---|---|',
+    '| Part | Fave: in band / within 10 / beyond 20 | Map reference (the headline) | trivial (Map ref > 90, boss > 70) |', '|---|---|---|---|',
     ...Object.entries(d.totals).map(([k, t]) => `| ${k} | ${c(t.fave)} | ${c(t.mapRef)} | ${t.trivial} |`), '',
-    '## Per main map', '', '| Map | fights | Fave mean | Fave target | gap | in band | Map ref mean | Map ref gap | in band (old) | trivial |', '|---|---|---|---|---|---|---|---|---|---|',
+    '## Per main map', '', '| Map | fights | Fave mean | Fave line | gap | in band | Map ref mean | Map ref gap | in band (Map ref) | trivial |', '|---|---|---|---|---|---|---|---|---|---|',
     ...d.perMap.map(m => `| ${m.map} ${m.name} | ${m.fights} | ${m.fave} | ${m.faveTarget} | ${s(m.faveGap)} | ${m.faveIn} | ${m.mapRef} | ${s(m.mapGap)} | ${m.mapIn} | ${m.trivial.join(' ') || '-'} |`), '',
     '## Field bite (EVAL2-3)', '', `Bite: the field taken out minus as built, over the decks under half counter cards. Swap: the prepared deck (counter cards to half the deck from what the player holds, its weakest copies out) minus as built. Counterplay: the swap's gain with the field minus its gain with the field taken out (what preparing gains because of the field). Flags: bite under ${BITE_MIN} = defanged even unprepared; counterplay under ${GAIN_MIN} = no counterplay.`, '',
-    '| Group | fights | bite (SE) | swap | counterplay (SE) | decks holding a counter | flags | e.g. |', '|---|---|---|---|---|---|---|---|',
-    ...d.bite.map(b => `| ${b.group} | ${b.fights} | ${s(b.bite)} (${b.biteSE == null ? '-' : b.biteSE}) | ${s(b.swap)} | ${s(b.gain)} (${b.gainSE == null ? '-' : b.gainSE}) | ${b.held}% | ${b.flags.join(', ') || '-'} | ${b.examples.join(' ')} |`)];
+    '| Group | fights | bite (SE) | swap | counterplay (SE) | counter copies: as built -> prepared (mean of 20) | decks holding a counter | flags | e.g. |', '|---|---|---|---|---|---|---|---|---|',
+    ...d.bite.map(b => `| ${b.group} | ${b.fights} | ${s(b.bite)} (${b.biteSE == null ? '-' : b.biteSE}) | ${s(b.swap)} | ${s(b.gain)} (${b.gainSE == null ? '-' : b.gainSE}) | ${b.copies[0]} -> ${b.copies[1]} | ${b.held}% | ${b.flags.join(', ') || '-'} | ${b.examples.join(' ')} |`), '',
+    ...d.bite.filter(b => b.held && b.copies[1] < 6).map(b => `- ${b.group} (fights on ${b.maps[0] === b.maps[1] ? 'Map ' + b.maps[0] : 'Maps ' + b.maps.join('-')}): prepared decks hold only about ${Math.round(b.copies[1])} counter ${Math.round(b.copies[1]) === 1 ? 'copy' : 'copies'}, not 10: the players hold few such cards by then (swap ${s(b.swap)}, counterplay ${s(b.gain)}).`)];
   return L.join('\n') + '\n';
 }
 if (require.main === module) main();

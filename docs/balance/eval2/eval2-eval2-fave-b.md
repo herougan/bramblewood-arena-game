@@ -2,9 +2,11 @@
 
 Fave set: 8 player-like decks a map (docs/balance/eval2/fave-decks.json), 400 games a fight (each deck an eighth), seeds K + 37g, K = 13100. Map reference on the same seeds.
 
+A second reading beside the Map reference, which stays the headline and the tuning target (owner 12-18: "Nothing changes. It's just a different way for us to measure balance"). It shows where for-fun players stand on the road; it drives no retune.
+
 **Anchors (EVAL2-2)** measured on Maps 0-20's main fights: first 54.1, last 21.7, mini-boss null, boss 8.9 (113 line fights, 0 mini-bosses, 20 bosses). Used: **54 / 22 / 15 / 10**, flat at every map, band +/- 8.
 
-| Part | Fave: in band / within 10 / beyond 20 | Map reference (old measure) | trivial (Map ref > 90, boss > 70) |
+| Part | Fave: in band / within 10 / beyond 20 | Map reference (the headline) | trivial (Map ref > 90, boss > 70) |
 |---|---|---|---|
 | Maps 0-20 main | 49 / 69 / 28 of 142 | 131 / 132 / 0 of 142 | 19 |
 | Maps 0-20 side | 7 / 8 / 2 of 15 | 14 / 14 / 1 of 15 | 2 |
@@ -13,7 +15,7 @@ Fave set: 8 player-like decks a map (docs/balance/eval2/fave-decks.json), 400 ga
 
 ## Per main map
 
-| Map | fights | Fave mean | Fave target | gap | in band | Map ref mean | Map ref gap | in band (old) | trivial |
+| Map | fights | Fave mean | Fave line | gap | in band | Map ref mean | Map ref gap | in band (Map ref) | trivial |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 Bramblewood Outskirts | 4 | 62.3 | 32.3 | +30.1 | 0 | 63.5 | -4 | 3 | 0-1 |
 | 1 Thistlewood | 5 | 45 | 39.4 | +5.6 | 1 | 79.4 | +4.4 | 3 | 1-1 1-2 |
@@ -61,25 +63,29 @@ Fave set: 8 player-like decks a map (docs/balance/eval2/fave-decks.json), 400 ga
 
 Bite: the field taken out minus as built, over the decks under half counter cards. Swap: the prepared deck (counter cards to half the deck from what the player holds, its weakest copies out) minus as built. Counterplay: the swap's gain with the field minus its gain with the field taken out (what preparing gains because of the field). Flags: bite under 8 = defanged even unprepared; counterplay under 5 = no counterplay.
 
-| Group | fights | bite (SE) | swap | counterplay (SE) | decks holding a counter | flags | e.g. |
-|---|---|---|---|---|---|---|---|
-| haunt | 27 | -5.7 (1) | - | - (-) | 0% | defanged even unprepared, no counter card held | 26-7 7-2 31-2 28-4 31-3 7-MM-1 |
-| poison | 19 | -3.3 (1.7) | -12.9 | -2.3 (0.8) | 100% | defanged even unprepared, no counterplay | 8-A-3 8-A-4 8-3 6-A-4 8-4 8-5 |
-| cold | 24 | -2.5 (0.9) | +16.1 | +4.7 (2.1) | 42% | defanged even unprepared, no counterplay | 20-8 37-3 22-2 38-5 22-3 20-1 |
-| ash | 8 | -2.1 (0.8) | +6 | +2.3 (0.9) | 100% | defanged even unprepared, no counterplay | 36-7 39-2 39-4 39-5 39-6 36-1 |
-| roots | 23 | -0.8 (0.7) | +6.5 | +0.1 (0.6) | 100% | defanged even unprepared, no counterplay | 35-4 13-7 34-1 34-4 6-3 34-6 |
-| boon:hiveChorus | 1 | 0 (-) | +7.7 | 0 (-) | 100% | defanged even unprepared, no counterplay | 8-A-2 |
-| boon:snowVeil | 1 | 0 (-) | -1.1 | -0.3 (-) | 88% | defanged even unprepared, no counterplay | 21-3 |
-| depths | 4 | +0.5 (1.4) | +6.1 | +1.4 (2.1) | 100% | defanged even unprepared, no counterplay | 9-B-1 9-B-2 9-B-3 9-B-4 |
-| sand | 10 | +0.6 (1.1) | +4.8 | +0.9 (1.4) | 100% | defanged even unprepared, no counterplay | 29-6 29-7 19-5 19-6 19-7 29-1 |
-| heat | 45 | +1.7 (0.7) | +9.2 | +1.6 (0.5) | 100% | defanged even unprepared, no counterplay | 17-8 40-2 20-9 29-7 40-3 28-3 |
-| falls | 15 | +1.8 (1.2) | +16.7 | +4 (1.9) | 100% | defanged even unprepared, no counterplay | 9-7 12-5 26-7 9-8 5-5 5-6 |
-| fumes | 16 | +2.5 (1.9) | +26 | +8.8 (1.1) | 100% | defanged even unprepared | 9-7 36-7 9-1 9-3 9-6 30-1 |
-| boon:skyAmbush | 2 | +2.5 (2.2) | +7.4 | -4 (0.3) | 100% | defanged even unprepared, no counterplay | 9-A-3 24-1 |
-| boon:sandVeil | 2 | +3.8 (3.8) | +0.6 | -0.4 (0.4) | 100% | defanged even unprepared, no counterplay | 20-3 19-4 |
-| boon:secondBurrow | 1 | +4.9 (-) | -2 | -2.3 (-) | 100% | defanged even unprepared, no counterplay | 10-3 |
-| dark | 23 | +5.6 (2.9) | +21.1 | +18.1 (1.9) | 100% | defanged even unprepared | 8-A-3 9-8 8-A-4 14-2 3-A-1 3-A-2 |
-| boon:risingTide | 2 | +9.1 (9.1) | +10.3 | +0.8 (0.7) | 100% | no counterplay | 13-4 6-A-2 |
-| boon:emberBorn | 1 | +11 (-) | +19 | -1.5 (-) | 100% | no counterplay | 40-A-1 |
-| boon:venomGlands | 1 | +11.3 (-) | +1 | -0.2 (-) | 100% | no counterplay | 6-3 |
-| boon:blindFury | 1 | +17.5 (-) | +7.3 | +5.8 (-) | 100% | - | 9-5 |
+| Group | fights | bite (SE) | swap | counterplay (SE) | counter copies: as built -> prepared (mean of 20) | decks holding a counter | flags | e.g. |
+|---|---|---|---|---|---|---|---|---|
+| haunt | 27 | -5.7 (1) | - | - (-) | 0 -> 0 | 0% | defanged even unprepared, no counter card held | 26-7 7-2 31-2 28-4 31-3 7-MM-1 |
+| poison | 19 | -3.3 (1.7) | -12.9 | -2.3 (0.8) | 0 -> 3 | 100% | defanged even unprepared, no counterplay | 8-A-3 8-A-4 8-3 6-A-4 8-4 8-5 |
+| cold | 24 | -2.5 (0.9) | +16.1 | +4.7 (2.1) | 0.1 -> 2.4 | 42% | defanged even unprepared, no counterplay | 20-8 37-3 22-2 38-5 22-3 20-1 |
+| ash | 8 | -2.1 (0.8) | +6 | +2.3 (0.9) | 0.2 -> 10 | 100% | defanged even unprepared, no counterplay | 36-7 39-2 39-4 39-5 39-6 36-1 |
+| roots | 23 | -0.8 (0.7) | +6.5 | +0.1 (0.6) | 2.8 -> 10.2 | 100% | defanged even unprepared, no counterplay | 35-4 13-7 34-1 34-4 6-3 34-6 |
+| boon:hiveChorus | 1 | 0 (-) | +7.7 | 0 (-) | 3.9 -> 10.4 | 100% | defanged even unprepared, no counterplay | 8-A-2 |
+| boon:snowVeil | 1 | 0 (-) | -1.1 | -0.3 (-) | 0.1 -> 1 | 88% | defanged even unprepared, no counterplay | 21-3 |
+| depths | 4 | +0.5 (1.4) | +6.1 | +1.4 (2.1) | 5.3 -> 10.3 | 100% | defanged even unprepared, no counterplay | 9-B-1 9-B-2 9-B-3 9-B-4 |
+| sand | 10 | +0.6 (1.1) | +4.8 | +0.9 (1.4) | 0.5 -> 10 | 100% | defanged even unprepared, no counterplay | 29-6 29-7 19-5 19-6 19-7 29-1 |
+| heat | 45 | +1.7 (0.7) | +9.2 | +1.6 (0.5) | 0.1 -> 9.9 | 100% | defanged even unprepared, no counterplay | 17-8 40-2 20-9 29-7 40-3 28-3 |
+| falls | 15 | +1.8 (1.2) | +16.7 | +4 (1.9) | 2.2 -> 10.2 | 100% | defanged even unprepared, no counterplay | 9-7 12-5 26-7 9-8 5-5 5-6 |
+| fumes | 16 | +2.5 (1.9) | +26 | +8.8 (1.1) | 2 -> 10.1 | 100% | defanged even unprepared | 9-7 36-7 9-1 9-3 9-6 30-1 |
+| boon:skyAmbush | 2 | +2.5 (2.2) | +7.4 | -4 (0.3) | 4.6 -> 10.9 | 100% | defanged even unprepared, no counterplay | 9-A-3 24-1 |
+| boon:sandVeil | 2 | +3.8 (3.8) | +0.6 | -0.4 (0.4) | 0.8 -> 10 | 100% | defanged even unprepared, no counterplay | 20-3 19-4 |
+| boon:secondBurrow | 1 | +4.9 (-) | -2 | -2.3 (-) | 4.1 -> 11.3 | 100% | defanged even unprepared, no counterplay | 10-3 |
+| dark | 23 | +5.6 (2.9) | +21.1 | +18.1 (1.9) | 2 -> 9.5 | 100% | defanged even unprepared | 8-A-3 9-8 8-A-4 14-2 3-A-1 3-A-2 |
+| boon:risingTide | 2 | +9.1 (9.1) | +10.3 | +0.8 (0.7) | 3 -> 10 | 100% | no counterplay | 13-4 6-A-2 |
+| boon:emberBorn | 1 | +11 (-) | +19 | -1.5 (-) | 1 -> 10 | 100% | no counterplay | 40-A-1 |
+| boon:venomGlands | 1 | +11.3 (-) | +1 | -0.2 (-) | 1.9 -> 10 | 100% | no counterplay | 6-3 |
+| boon:blindFury | 1 | +17.5 (-) | +7.3 | +5.8 (-) | 0.5 -> 10 | 100% | - | 9-5 |
+
+- poison (fights on Maps 6-8): prepared decks hold only about 3 counter copies, not 10: the players hold few such cards by then (swap -12.9, counterplay -2.3).
+- cold (fights on Maps 20-38): prepared decks hold only about 2 counter copies, not 10: the players hold few such cards by then (swap +16.1, counterplay +4.7).
+- boon:snowVeil (fights on Map 21): prepared decks hold only about 1 counter copy, not 10: the players hold few such cards by then (swap -1.1, counterplay -0.3).
