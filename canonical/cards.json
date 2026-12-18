@@ -26012,7 +26012,7 @@
     "icon": "\ud83e\udeb2",
     "cost": 0,
     "wait": 0,
-    "attack": 1,
+    "attack": 2,
     "health": 4,
     "rarity": "uncommon",
     "locked": true,
@@ -26033,10 +26033,10 @@
     "art": "art/cards/dung-beetle.png",
     "source": {
       "kind": "pack",
-      "tier": 1,
-      "map": "mtr"
+      "tier": 6,
+      "map": "m10"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 7-1 Spore Drift (skirmish, The Morel Hollow) (it fights there; 2 fight(s) field it). 2026-10-19 retune (v5 L/10): was 1/4 (well under: 2A+H+S 30.1% -> 73.1% of N 23.25). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-28 BAL7 M1 re-balance (contribution 14.8, +16.7 vs its band): 2/7 -> 1/5. 2026-11-02 BAL12 rar1: RAR-1 (owner 20:19): Common -> Uncommon 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/7 -> 1/4); use L1 91% L3 84% L10 80%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtr list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 67% L3 63% L10 60% -> L1 67% L3 63% L10 64%; 1/4 -> 1/4; levelBonus 5:0/0 8:0/0 10:0/0 -> 4:0/1 5:0/0 8:0/0 10:0/0 (skills and their levels kept).",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 7-1 Spore Drift (skirmish, The Morel Hollow) (it fights there; 2 fight(s) field it). 2026-10-19 retune (v5 L/10): was 1/4 (well under: 2A+H+S 30.1% -> 73.1% of N 23.25). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-28 BAL7 M1 re-balance (contribution 14.8, +16.7 vs its band): 2/7 -> 1/5. 2026-11-02 BAL12 rar1: RAR-1 (owner 20:19): Common -> Uncommon 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/7 -> 1/4); use L1 91% L3 84% L10 80%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtr list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 67% L3 63% L10 60% -> L1 67% L3 63% L10 64%; 1/4 -> 1/4; levelBonus 5:0/0 8:0/0 10:0/0 -> 4:0/1 5:0/0 8:0/0 10:0/0 (skills and their levels kept). 2026-12-18 (MAPS4060-DATA1): now Eyrie Heights' own card (source mtr -> m10, pack tier 6; Decay premiere on Map 46), 1/4 was under its band at Map 46 (12.8 of N 24.8, floor 14.9); 1/4 -> 2/4 (15.8), levelBonus kept.",
     "levelBonus": {
       "4": {
         "health": 1

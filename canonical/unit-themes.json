@@ -24318,13 +24318,13 @@
    "animalGroup": "beetle",
    "subtype": null,
    "faction": "wild",
-   "size": "tiny",
+   "size": "small",
    "stage": 4,
    "firstMap": 46,
    "body": {
     "cost": 0,
     "wait": 0,
-    "attack": 1,
+    "attack": 2,
     "health": 4,
     "dmg": "physical",
     "resist": []
