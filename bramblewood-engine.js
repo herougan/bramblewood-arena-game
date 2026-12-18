@@ -227,27 +227,7 @@ function selfishBoonWho(def, b){ if(!def || !b) return false; if(b.who === 'all'
 function selfishBoonCount(defs, counts, id){ const b = SELFISH_BOONS[id]; if(!b) return null; let have = 0, total = 0;
   Object.keys(counts || {}).forEach(k=>{ const n = Math.max(0, Number(counts[k]) || 0); total += n; if(selfishBoonThemeOf(defs && defs[k], b)) have += n; });
   const need = Math.max(1, Math.ceil(total / 2)); return {id, have, total, need, on: total > 0 && have >= need}; }
-// ---- Field kinds (2026-12-18, package FIELDKINDS1; owner 12-18, after EVAL2 found the hazards barely move a fight: "create asymetric symetric
-// effects AND complete asymetric effects like opposing field gets +1 def or somthing. asym sym are like "beavers get 1 lumber on spawn" or etc.").
-// Two kinds of field effect beside the hazards, as data. A fight lists them in rules.fieldKinds: an id below, {id, ...keys} (that entry with
-// some keys changed) or a whole entry. On no map or fight yet (the catalogue and a proposed placement: docs/design/fieldkinds1-2026-12-18.md).
-//   side   'both': asymmetric-symmetric, one rule for both players that touches only the units `match` names (it rewards the deck that fits);
-//          'home': the map's side only (the CPU, B); 'away': the player's side only (A). rules.fieldKindsHome 'A' turns it round (tests).
-//   match  family / biome (taxonomy Types, any of each), keyword (skill keys, any), element (its swing's damage type or its arrow's, any),
-//          resist (resists or is immune to one, any), structure (true / false), not (a match that must not hold). Keys all hold; {} = every unit.
-//          Relicts, cages and the bramble are never touched.
-//   on     'spawn'  as a unit takes the field, played or spawned (from:'played': played cards only): lumber / stone N to its side, atk / hp +N
-//                   for the fight, wait +N, grant {skill: N} (a number adds to its own), status {wet|poison|burn|freeze|blind|tangled|stun|confused: N}
-//          'round'  at each round start from round 2, unless Field Breaker holds the field: dmg N of `dmgType` (field damage: Resist counts), heal N,
-//                   atk / hp +N for good, status {...}, lumber / stone N (once to a side with a matching unit; to the side anyway when match is {});
-//                   every K (rounds that are a multiple of K), odds P (% a unit), count N (N matching units a side, seeded), once (its first act)
-//          'hit'    a unit's swing or shot landing on a unit: dmg +N / -N before Resist and Armor, never below 0; as 'attacker' (default: the
-//                   matching unit's hits) or 'target' (hits at the matching unit); vs (a match the other unit must meet); of (damage types)
-//          'aura'   while it stands on the field: atk / hp / armor / speed +N (Attack and Health move with the round's situational stats, as Nocturnal's)
-//   when   a condition the entry needs, read as it acts: Bloom's (tide, ebb, night, day, twilight, wind, wet, dark, heat, frost, rain, sunny,
-//          fullmoon) or storm (a Thunderstorm fight) / fog; '!' before it turns it round ('!wind': calm).
-// Events: 'fieldTick' {field:'fieldKind', fk:id, hook, uid, defId, ...what changed}; Lumber / Stone are 'lumber' / 'stone' events {fieldKind:id}.
-// Worth: the estimates in the design doc; nothing is priced until a placement measures it.
+// ---- Field kinds (FIELDKINDS1 2026-12-18, owner 12-18 "asymetric symetric effects AND complete asymetric effects"; placed by FIELDKINDS2): the spec is docs/design/fieldkinds1-2026-12-18.md section 2.
 const FIELD_KINDS = Object.freeze({
   // asymmetric-symmetric (both sides)
   beaverLumber:  {side:'both', on:'spawn', from:'played', match:{family:['Beaver']}, lumber:1}, // the owner's example
@@ -290,16 +270,21 @@ function fieldKindEntries(list){ const out = [];
     const e = Object.assign({}, base || {}, typeof x === 'object' ? x : {}); if(!FIELD_KIND_HOOKS.includes(e.on)) return;
     out.push(Object.freeze(Object.assign(e, {id, side: ['home', 'away'].includes(e.side) ? e.side : 'both', match: e.match || {}, ix: out.length}))); });
   return out; }
-// the elements a card's own hits carry (its swing's damage type, its arrow's: fire -> heat, ice -> cold) and the ones it resists or is immune to
-function fieldKindElementsOf(def){ const e = def.effects || {}, a = e.arrow && typeof e.arrow === 'object' ? e.arrow.type : null;
-  return [def.dmgType || 'physical'].concat(a ? [a === 'fire' ? 'heat' : a === 'ice' ? 'cold' : a] : []); }
-function fieldKindResistsOf(def){ const e = def.effects || {}; return [].concat(def.resist || [], e.resist || [], e.immune || [], e.dry ? ['heat'] : []).map(r=> r === 'fire' ? 'heat' : r); }
 // does a card (its def) meet a field kind's match? Pure (the Environment card's "fits N of your cards" can use it too).
 function fieldKindMatch(def, m){ if(!def) return false; m = m || {}; const e = def.effects || {}, any = (l, f)=> !(l || []).length || l.some(f);
-  if(!any(m.family, t=> txIsA(def, t)) || !any(m.biome, t=> txIsA(def, t))) return false;
-  if(!any(m.keyword, k=> !!e[k]) || !any(m.element, t=> fieldKindElementsOf(def).includes(t)) || !any(m.resist, t=> fieldKindResistsOf(def).includes(t))) return false;
+  if(!any(m.family, t=> txIsA(def, t)) || !any(m.biome, t=> txIsA(def, t)) || !any(m.keyword, k=> !!e[k])) return false;
   if(m.structure != null && !!((def.archetypes || []).includes('Structure') || def.type === 'Structure' || def.cardType === 'structure') !== !!m.structure) return false;
   return !(m.not && Object.keys(m.not).length && fieldKindMatch(def, m.not)); }
+// FIELDKINDS2 (2026-12-18, review of FIELDKINDS1: "show a `when` kind only on fights where it can hold"): can an entry's `when` hold in a fight with
+// these rules (fightRules) when these cards may play (both decks' defs)? Storm: a Thunderstorm fight; night: a day / night cycle or a night fight;
+// wind: a windy one; tide / ebb: the fight's tide or a Moonpull / Tsunami card (a Tide card no longer starts it); rain / heat: the fight's weather or a
+// Rain / Heatwave card (Rainmaker too). Pure; the Environment card leaves out an entry that cannot hold.
+function fieldKindCanHold(e, rules, defs){ const k = String((e && e.when) || ''), r = rules || {}; if(!k || k[0] === '!') return true; // a '!' condition: taken as possible
+  const has = f=> (defs || []).some(d=> d && f(d.effects || {}, (d.field && d.field.id) || null)), tide = !!(r.tide || r.highTide || has(x=> x.moonpull || x.tsunami));
+  const v = k === 'storm' ? !!r.thunderstorm : k === 'night' ? !r.crushingDepths && !['day', 'off'].includes(r.phase || 'day')
+    : k === 'wind' ? !!(r.wind || r.sandstorm || r.glassStorm || r.tunnelWind) : k === 'tide' ? !!(r.permaTide || r.rapids) || tide : k === 'ebb' ? !(r.permaTide || r.rapids) && tide
+    : k === 'rain' ? r.field === 'rain' || has((x, f)=> x.rainmaker || f === 'rain') : k === 'heat' ? r.field === 'heatwave' || has((x, f)=> f === 'heatwave') : true;
+  return v; }
 // ---- Boss gimmicks (2026-11-05, package CONTENT11; IDEA-EARLY-2, owner 11-04 22:34: "you do it, no need small intent icons. just unique
 // design."): each boss of Maps 0-5 and their side maps does one thing of its own, on a rhythm the player can learn. A fight sets
 // rules.bossGimmick to an id below; it acts for the boss's side only (the CPU, side B; rules.bossSide 'A' turns it round, for tests),
@@ -1180,31 +1165,23 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // FIELDKINDS1 (2026-12-18): the fight's field kinds (FIELD_KINDS at the top), sorted by hook. With none listed every hook below is one
   // length check: no event, no random draw, so a fight without them plays exactly as before.
   const FK = fieldKindEntries(rules.fieldKinds), FK_ON = {spawn: [], round: [], hit: [], aura: []}; FK.forEach(e=> FK_ON[e.on].push(e));
-  const fkMatchMemo = new Map(), fkOnceDone = new Set();
+  const fkMatchMemo = new Map();
   function fkSideOk(e, pid){ return e.side === 'both' || (e.side === 'home') === (pid === (rules.fieldKindsHome === 'A' ? 1 : 2)); }
   function fkWhen(e){ if(!e.when) return true; const w = String(e.when), not = w[0] === '!', k = not ? w.slice(1) : w;
-    const v = k === 'storm' ? !!rules.thunderstorm : k === 'fog' ? !!(field && field.id === 'fog') : bloomCond(k); return not ? !v : v; }
+    const v = k === 'storm' ? !!rules.thunderstorm : bloomCond(k); return not ? !v : v; }
   function fkFits(e, c){ const k = e.ix + '|' + c.defId; let v = fkMatchMemo.get(k); if(v === undefined){ v = fieldKindMatch(CARD_DEFS[c.defId], e.match); fkMatchMemo.set(k, v); } return v; }
   function fkApplies(e, c, pid){ return !!(c && pid && !c.gap && c.kind !== 'hq' && !c.cageOf && !relictOf(c) && fkSideOk(e, pid) && fkFits(e, c) && fkWhen(e)); }
   // aura: the +N of one stat a unit of side pid has from the auras now
   function fkAuraN(c, pid, stat){ let n = 0; for(const e of FK_ON.aura) if(e[stat] && fkApplies(e, c, pid)) n += Number(e[stat]) || 0; return n; }
   function fkArmorOf(c){ return FK_ON.aura.length && c && c.kind !== 'hq' ? fkAuraN(c, pidOfLive(c), 'armor') : 0; }
   // hit: the damage a hit of att on tgt gains or loses (a unit's swing or shot on a unit)
-  function fkHitAdj(att, tgt, dmgType){ let n = 0;
-    for(const e of FK_ON.hit){ if(e.of && !e.of.includes(dmgType || 'physical')) continue; const me = e.as === 'target' ? tgt : att, other = e.as === 'target' ? att : tgt;
-      if(!fkApplies(e, me, pidOfLive(me)) || (e.vs && !(other && fieldKindMatch(CARD_DEFS[other.defId], e.vs)))) continue; n += Number(e.dmg) || 0; }
+  // (a unit's skill damage counts as a hit too: damageCardFlat's flatAtt, so an area skill gains or loses it on each unit it hits; the measure ran so)
+  function fkHitAdj(att, tgt){ let n = 0;
+    for(const e of FK_ON.hit){ const me = e.as === 'target' ? tgt : att; if(fkApplies(e, me, pidOfLive(me))) n += Number(e.dmg) || 0; }
     return n; }
-  // a status of a spawn / round entry on a unit; what landed ({wet: 1, ...})
-  function fkStatus(c, st){ const out = {};
-    Object.keys(st || {}).forEach(k=>{ const n = Math.max(1, Math.round(Number(st[k]) || 1));
-      if(k === 'wet' || k === 'confused'){ if(tileStatus(c, k, n)) out[k] = n; }
-      else if(k === 'poison'){ if(addPoison(c, n)) out.poison = n; }
-      else if(k === 'burn'){ if(!(c.water > 0) && resistFactor(c.defId, 'heat') >= 1 && eng36Lands(c, 'burn')){ c.burn = (c.burn || 0) + n; out.burn = n; } }
-      else if(k === 'freeze'){ if(resistFactor(c.defId, 'cold') >= 1 && eng36Lands(c, 'freeze')){ c.frozen = (c.frozen || 0) + n; out.freeze = n; } }
-      else if(k === 'blind'){ if(eng36Lands(c, 'blind')){ c.blind = Math.max(c.blind || 0, n); out.blind = n; } }
-      else if(k === 'stun'){ if(eng36Lands(c, 'stun')){ c.stunned = Math.max(c.stunned | 0, n); out.stun = n; } }
-      else if(k === 'tangled'){ c.tangled = Math.max(c.tangled || 0, n); out.tangled = n; } });
-    return out; }
+  // FIELDKINDS2 (2026-12-18, review): a status of a spawn / round entry: Wet only, the one the placement uses (awayWet); the other statuses went
+  // (Stun missed _stunnedJustSet, Freeze stacked on its single counter)
+  function fkStatus(c, st){ const n = Math.max(1, Math.round(Number((st || {}).wet) || 0)); return (st || {}).wet && tileStatus(c, 'wet', n) ? {wet: n} : {}; }
   // what a spawn / round entry does to one unit (not its side's Lumber / Stone); the change, for the event
   function fkUnitAct(e, c, pid, sideOf, events, hook){ const o = {};
     if(e.dmg && hook === 'round'){ const hp0 = c.hp; damageCardFlat(c, Number(e.dmg) || 0, e.dmgType || 'physical'); o.dmg = Math.max(0, hp0 - c.hp); o.dmgType = e.dmgType || 'physical'; }
@@ -1217,21 +1194,17 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.status){ const s = fkStatus(c, e.status); if(Object.keys(s).length) o.status = s; }
     if(Object.keys(o).length && recordEvents && events) events.push(Object.assign({type:'fieldTick', field:'fieldKind', fk:e.id, hook, side:sideOf(pid), uid:c.uid, defId:c.defId}, o));
     return o; }
-  function fkResource(e, pl, pid, sideOf, events, c){ ['lumber', 'stone'].forEach(r=>{ const n = Number(e[r]) || 0; if(!(n > 0)) return;
-    const got = r === 'lumber' ? addLumber(pl, n) : addOre(pl, 'stone', n);
-    if(recordEvents && events) events.push({type:r, side:sideOf(pid), defId: c ? c.defId : null, uid: c ? c.uid : undefined, amount:got, rule:true, fieldKind:e.id}); }); }
+  function fkResource(e, pl, pid, sideOf, events, c){ const n = Number(e.lumber) || 0; if(!(n > 0)) return; const got = addLumber(pl, n);
+    if(recordEvents && events) events.push({type:'lumber', side:sideOf(pid), defId: c ? c.defId : null, uid: c ? c.uid : undefined, amount:got, rule:true, fieldKind:e.id}); }
   // spawn: once a unit (played or spawned), from fireSpawnFamilyTriggers
   function fkSpawn(players, sideOf, pid, c, kind, events){ if(!c || c._fkIn) return; c._fkIn = true;
     for(const e of FK_ON.spawn){ if((e.from === 'played' && kind !== 'played') || !fkApplies(e, c, pid)) continue; fkResource(e, players[pid], pid, sideOf, events, c); fkUnitAct(e, c, pid, sideOf, events, 'spawn'); } }
   // round: each round start from round 2 (roundStartInner, after the hazards)
   function fkRoundTick(players, round, sideOf, stats, events){ let hurt = false;
-    for(const e of FK_ON.round){ if((e.every > 1 && round % e.every !== 0) || (e.once && fkOnceDone.has(e.ix)) || !fkWhen(e)) continue; let acted = false;
-      [1, 2].forEach(pid=>{ const pl = players[pid]; if(!pl || !fkSideOk(e, pid)) return; let units = liveUnits(pl).filter(c=> fkApplies(e, c, pid));
-        if((e.lumber || e.stone) && (units.length || !Object.keys(e.match).length)){ fkResource(e, pl, pid, sideOf, events, null); acted = true; }
-        if(e.count > 0 && units.length > e.count){ const pick = []; for(let k = 0; k < e.count; k++) pick.push(units.splice(Math.floor(rnd() * units.length), 1)[0]); units = pick; }
-        if(e.odds != null) units = units.filter(()=> rnd() * 100 < Number(e.odds));
-        units.forEach(c=>{ const o = fkUnitAct(e, c, pid, sideOf, events, 'round'); if(Object.keys(o).length) acted = true; if(o.dmg){ hurt = true; ensureStat(stats, sideOf(pid), c.defId).taken += o.dmg; } }); });
-      if(acted && e.once) fkOnceDone.add(e.ix); }
+    for(const e of FK_ON.round){ if((e.every > 1 && round % e.every !== 0) || !fkWhen(e)) continue;
+      [1, 2].forEach(pid=>{ const pl = players[pid]; if(!pl || !fkSideOk(e, pid)) return; const units = liveUnits(pl).filter(c=> fkApplies(e, c, pid));
+        if(e.lumber && (units.length || !Object.keys(e.match).length)) fkResource(e, pl, pid, sideOf, events, null);
+        units.forEach(c=>{ const o = fkUnitAct(e, c, pid, sideOf, events, 'round'); if(o.dmg){ hurt = true; ensureStat(stats, sideOf(pid), c.defId).taken += o.dmg; } }); }); }
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events); }
   // Perma-tide (2026-10-14, user: "River - effect: Perma-tide. (In codex only: Can't be affected by Tide affecting effects)"):
   // rules.permaTide. The Tide is always in: Flow every round from round 1, never Ebb or High tide, whether or not a Tide card was
@@ -3857,7 +3830,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // lands a hit on it (see the application site in resolveCombat).
     if(targetCard.scar>0) amt += targetCard.scar;
     if(attCard){ const sb = swarmBonus(attCard) + defianceBonus(attCard) + phaseBonus(attCard) + (attCard.inspired||0) + tideAtk(attCard) + firstBloodBonus(attCard) - chokeOf(attCard); if(sb) amt = Math.max(0, amt + sb); } // − Sulphur Fumes' choke (2026-10-17)
-    if(FK_ON.hit.length && attCard && targetCard.kind !== 'hq'){ const fa = fkHitAdj(attCard, targetCard, dmgType); if(fa) amt = Math.max(0, amt + fa); } // FIELDKINDS1 (2026-12-18): a field kind's on-hit
+    if(FK_ON.hit.length && attCard && targetCard.kind !== 'hq'){ const fa = fkHitAdj(attCard, targetCard); if(fa) amt = Math.max(0, amt + fa); } // FIELDKINDS1 (2026-12-18): a field kind's on-hit
     // (Ebb's old "1 less per hit" is now +1 Armour, in nominalArmor below; 2026-10-12)
     if(attCard && isRaging(attCard) && !quietOn()) amt = amt * 2; // not under Quiet Contemplation (2026-10-19); Rage's half damage taken stays
     if(attCard && attCard.boon){ amt = amt * boonSwingFactor(attCard); boonHitNote(attCard); } // a selfish boon (2026-10-24, package DF3): Blind Fury's 2x; the others say they are at work
@@ -4077,7 +4050,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!en20Tick) crackShield(attDef, card, dmgType); // Crack N (MAPORDER1-E): shots too
     if(card.kind !== 'hq') amount += attuneBonus(flatAtt, dmgType); // Attunement N (SKILLS3-11, 2026-11-27): a unit's shot or skill of that element
     amount += wetShockBonus(card, dmgType); // Wet (2026-10-17): +1 lightning damage per Wet counter, from any shock hit
-    if(FK_ON.hit.length && flatAtt && card.kind !== 'hq'){ const fa = fkHitAdj(flatAtt, card, dmgType); if(fa) amount = Math.max(0, amount + fa); } // FIELDKINDS1 (2026-12-18): a field kind's on-hit, shots too (flatAtt: a unit's shot, not a tick)
+    if(FK_ON.hit.length && flatAtt && card.kind !== 'hq'){ const fa = fkHitAdj(flatAtt, card); if(fa) amount = Math.max(0, amount + fa); } // FIELDKINDS1 (2026-12-18): a field kind's on-hit, shots too (flatAtt: a unit's shot, not a tick)
     // Feeble/Mighty (2026-09-29) apply to ranged/flat hits too, same "applies everywhere"
     // precedent Expose/King Slayer just above already set for this path.
     const atkFactor = attackerDamageFactor(attDef, flatAtt); // ENG50 (2026-11-17): a shot or skill of a Feeble unit too; FOCUS2 (2026-11-20): + Embolden's Mighty
@@ -13422,6 +13395,6 @@ if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports
 if(typeof module !== 'undefined' && module.exports) module.exports.quickNowOf = quickNowOf; // HASTENUI (2026-12-09): the "is Quick now" rule, for its test
 if(typeof module !== 'undefined' && module.exports) module.exports.SK2_DEFAULTS = SK2_DEFAULTS;
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SELFISH_BOONS, selfishBoonCount, selfishBoonThemeOf, selfishBoonWho, BOSS_GIMMICKS /* CONTENT11 (2026-11-05) */}); // Package DF3 (2026-10-24): the selfish boons // Package SK2 (2026-10-19): the economy / structure skill numbers, for tools and tests
-if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {FIELD_KINDS, fieldKindEntries, fieldKindMatch}); // FIELDKINDS1 (2026-12-18): the field kinds' catalogue and pure helpers
+if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {FIELD_KINDS, fieldKindEntries, fieldKindMatch, fieldKindCanHold}); // FIELDKINDS1 (2026-12-18): the field kinds' catalogue and pure helpers
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SKILL_DELIVERY, skillDeliveryOf, skillRidesOn, rangedSwingOf}); // ENG34 (2026-11-07): skill delivery (canonical/skill-delivery.json)
 if(typeof module !== 'undefined' && module.exports) module.exports.SKILL_PARAMS_LIB = SKILL_PARAMS_LIB; if(typeof module !== 'undefined' && module.exports) module.exports.ENG36_STATUS = ENG36_STATUS; // ENG36 (2026-11-08) // ENG35 (2026-11-07): fused skill parameters (bramblewood-skillparams.js)

@@ -1,28 +1,28 @@
 {
  "_meta": {
   "about": "FIELDKINDS2-M revised placement (tools/fieldkinds2m/pick.js header): per map the list most fights carry (fieldKinds), byFight for the rest; from = which measured option each fight took (none, v1 = the FIELDKINDS1 proposal, r1..r6 = the trial menus in trials/).",
-  "schema": "{maps:[{map, id, name, fieldKinds, fights:\"all\", byFight:{nodeKey:[ids]}, palette, from, reason}]}"
+  "schema": "{maps:[{map, id, name, fieldKinds, fights:\"all\", byFight:{nodeKey:[ids]}, palette, from, reason}]}",
+  "fieldkinds2": "FIELDKINDS2 (2026-12-18): applied (tools/field3_apply.py folds it into canonical/map-fields.json); a both-sides kind that fits no card on either side of a fight is off there (each map's fieldkinds2 note)."
  },
  "maps": [
   {
    "map": 0,
    "id": "m1",
    "name": "Bramblewood Outskirts",
-   "fieldKinds": [
-    "beaverLumber"
-   ],
+   "fieldKinds": [],
    "fights": "all",
    "byFight": {},
    "palette": [
     "beaverLumber"
    ],
    "from": {
-    "0-1": "v1",
-    "0-2": "v1",
-    "0-3": "v1",
-    "0-4": "v1"
+    "0-1": "none",
+    "0-2": "none",
+    "0-3": "none",
+    "0-4": "none"
    },
-   "reason": "beaverLumber (the owner's example) on all 4: no measurable bite; gap -1.8 -> -1.8."
+   "reason": "beaverLumber (the owner's example) on all 4: no measurable bite; gap -1.8 -> -1.8.",
+   "fieldkinds2": "FIELDKINDS2 (12-18): beaverLumber off 0-1, 0-2, 0-3, 0-4: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
    "map": 1,
@@ -78,18 +78,22 @@
     "crabShell"
    ],
    "fights": "all",
-   "byFight": {},
+   "byFight": {
+    "2-1": [],
+    "2-2": []
+   },
    "palette": [
     "crabShell"
    ],
    "from": {
-    "2-1": "v1",
-    "2-2": "v1",
+    "2-1": "none",
+    "2-2": "none",
     "2-3": "v1",
     "2-4": "v1",
     "2-5": "v1"
    },
-   "reason": "crabShell on all 5: under a point."
+   "reason": "crabShell on all 5: under a point.",
+   "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 2-1, 2-2: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
    "map": 4,
@@ -100,21 +104,24 @@
    ],
    "fights": "all",
    "byFight": {
-    "2-A-6": []
+    "2-A-6": [],
+    "2-A-2": [],
+    "2-A-4": []
    },
    "palette": [
     "frogChorus"
    ],
    "from": {
-    "2-A-2": "v1",
+    "2-A-2": "none",
     "2-A-3": "v1",
     "2-A-1": "v1",
-    "2-A-4": "v1",
+    "2-A-4": "none",
     "2-A-5": "v1",
     "2-A-6": "none",
     "2-A-7": "v1"
    },
-   "reason": "frogChorus on all but 4-6 (it fell 56 -> 46, out of band); no bite elsewhere."
+   "reason": "frogChorus on all but 4-6 (it fell 56 -> 46, out of band); no bite elsewhere.",
+   "fieldkinds2": "FIELDKINDS2 (12-18): frogChorus off 2-A-2, 2-A-4: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
    "map": 5,
@@ -148,24 +155,23 @@
    "map": 6,
    "id": "mw",
    "name": "Gatorback Swamp",
-   "fieldKinds": [
-    "kelpCover"
-   ],
+   "fieldKinds": [],
    "fights": "all",
    "byFight": {},
    "palette": [
     "kelpCover"
    ],
    "from": {
-    "5-1": "v1",
-    "5-2": "v1",
-    "5-3": "v1",
-    "5-4": "v1",
-    "5-5": "v1",
-    "5-6": "v1",
-    "5-7": "v1"
+    "5-1": "none",
+    "5-2": "none",
+    "5-3": "none",
+    "5-4": "none",
+    "5-5": "none",
+    "5-6": "none",
+    "5-7": "none"
    },
-   "reason": "kelpCover on all 7: no measurable bite."
+   "reason": "kelpCover on all 7: no measurable bite.",
+   "fieldkinds2": "FIELDKINDS2 (12-18): kelpCover off 5-1, 5-2, 5-3, 5-4, 5-5, 5-6, 5-7: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
    "map": 7,
@@ -326,20 +332,24 @@
     "crabShell"
    ],
    "fights": "all",
-   "byFight": {},
+   "byFight": {
+    "9-3": [],
+    "9-7": []
+   },
    "palette": [
     "crabShell"
    ],
    "from": {
-    "9-7": "v1",
+    "9-7": "none",
     "9-1": "v1",
     "9-2": "v1",
-    "9-3": "v1",
+    "9-3": "none",
     "9-4": "v1",
     "9-5": "v1",
     "9-6": "v1"
    },
-   "reason": "crabShell on all 7: no measurable bite."
+   "reason": "crabShell on all 7: no measurable bite.",
+   "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 9-3, 9-7: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
    "map": 14,
@@ -595,7 +605,9 @@
     "62-5": [
      "awayChill"
     ],
-    "62-7": []
+    "62-7": [],
+    "62-2": [],
+    "62-4": []
    },
    "palette": [
     "awayChill",
@@ -605,12 +617,13 @@
     "62-5": "fk2m-t-r1",
     "62-6": "v1",
     "62-1": "v1",
-    "62-2": "v1",
+    "62-2": "none",
     "62-3": "v1",
-    "62-4": "v1",
+    "62-4": "none",
     "62-7": "none"
    },
-   "reason": "In band: crabShell kept (no measurable bite) except the too-hard boss 23-7; awayChill on 23-5, the one fight above band (73 -> 64)."
+   "reason": "In band: crabShell kept (no measurable bite) except the too-hard boss 23-7; awayChill on 23-5, the one fight above band (73 -> 64).",
+   "fieldkinds2": "FIELDKINDS2 (12-18): crabShell off 62-2, 62-4: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
    "map": 24,
@@ -964,22 +977,28 @@
    "byFight": {
     "28-5": [
      "homeArmor"
-    ]
+    ],
+    "28-1": [],
+    "28-2": [],
+    "28-3": [],
+    "28-6": [],
+    "28-7": []
    },
    "palette": [
     "frogChorus",
     "homeArmor"
    ],
    "from": {
-    "28-1": "v1",
-    "28-2": "v1",
-    "28-3": "v1",
+    "28-1": "none",
+    "28-2": "none",
+    "28-3": "none",
     "28-4": "v1",
     "28-5": "fk2m-t-r3",
-    "28-6": "v1",
-    "28-7": "v1"
+    "28-6": "none",
+    "28-7": "none"
    },
-   "reason": "In band: frogChorus kept (no bite); homeArmor on 34-5, above band (59 -> 44)."
+   "reason": "In band: frogChorus kept (no bite); homeArmor on 34-5, above band (59 -> 44).",
+   "fieldkinds2": "FIELDKINDS2 (12-18): frogChorus off 28-1, 28-2, 28-3, 28-6, 28-7: it fits no card there (the CPU deck, the Map reference, the 8 Fave decks), so it changed nothing (the same 40 games before and after)."
   },
   {
    "map": 35,
