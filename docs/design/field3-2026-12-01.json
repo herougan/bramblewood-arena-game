@@ -1783,7 +1783,8 @@
    "node": "16-7",
    "picks": [
     "frozen",
-    "longNight"
+    "longNight",
+    "slippery"
    ],
    "tuned": {}
   }
@@ -1965,7 +1966,7 @@
     "midsummer"
    ],
    "64-2": [
-    "landslide"
+    "midsummer"
    ],
    "64-3": [
     "landslide",
@@ -2169,25 +2170,25 @@
    "gale",
    "heatwave",
    "tremors",
-   "longNight"
+   "windy"
   ],
   "fights": {
    "69-1": [
-    "longNight",
+    "windy",
     "heatwave"
    ],
    "69-2": [
     "tremors"
    ],
    "69-3": [
-    "longNight",
+    "windy",
     "tremors"
    ],
    "69-4": [
     "heatwave"
    ],
    "69-5": [
-    "longNight"
+    "windy"
    ],
    "69-6": [
     "heatwave",
@@ -2197,7 +2198,7 @@
   "boss": {
    "node": "69-7",
    "picks": [
-    "longNight",
+    "windy",
     "heatwave",
     "tremors"
    ],
@@ -2272,8 +2273,8 @@
     "tide"
    ],
    "70-5": [
-    "twilight",
-    "crushingDepths"
+    "crushingDepths",
+    "tangledRoots"
    ],
    "70-6": [
     "tide",
