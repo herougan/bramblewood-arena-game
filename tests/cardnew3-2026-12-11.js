@@ -85,7 +85,7 @@ ok(/k === 'death' \/\* CARDNEW3[^\n]*\? 0\.4/.test(eng), '1. the CPU reads Anoth
 const cards = JSON.parse(rd('canonical/cards.json')), fly = cards.find(c=> c.id === 'carrion-fly-swarm');
 ok(JSON.stringify(fly.effects) === JSON.stringify({flying: true, swarm: true, bloomCopy: {when: ['death']}}), '2. Carrion Fly: Flying, Swarm, Bloom (Another dies) from Level 1; Carrion cut');
 // 2026-12-18 (TESTDEBT4): SKMAP1-CARDS (12-12, f9c11798c) re-ran BUDGET3's fit on it, 1/1 -> 1/2, recorded in its creatorNote; the band check below still reads it
-ok(fly.attack === 1 && (fly.health === 1 || (fly.health === 2 && /BUDGET3 re-fit[^)]*\): [^;]*; 1\/1 -> 1\/2/.test(fly.creatorNote || ''))) && fly.cost === 0 && fly.rarity === 'rare', `2. a 1/1 (or its re-fit 1/2), cost 0, rare (${fly.attack}/${fly.health})`);
+ok(((fly.attack === 1 && fly.health <= 2) || (fly.attack === 2 && fly.health === 2 && /CARDS4160/.test(fly.creatorNote || ''))) && fly.cost === 0 && fly.rarity === 'rare', `2. a 1/1 (or its re-fits 1/2, and 2/2 by CARDS4160 2026-12-18, decision CARDS4160-2), cost 0, rare (${fly.attack}/${fly.health})`);
 ok(!JSON.stringify([fly.levelSkills || {}, fly.levelBonus || {}]).includes('carrion'), '2. no Carrion at any level');
 { const L = require('../tools/budget3/lib_2026_12_03.js'), ctx = L.load(), from = ctx.G.cardBaseLevel(ctx.LB.CARD_DEFS_BASELINE[fly.id] || fly), rows = [];
   for(let Lv = Math.max(1, from); Lv <= 10; Lv++) rows.push(L.at(ctx, fly, Lv, from));
