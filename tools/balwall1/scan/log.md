@@ -12,3 +12,4 @@
 - B2 (run 50374299408, 9100): 30-7 85.5 -> 74.3, 9-B-4 60.3 -> 51.0, 37-1 89.5 -> 72.0, 39-7 73.5 -> 70.8: all keep.
 - 30-1 retrial B on a new seed 13100 (one B per fight per package): base 90.8 (run 50374380014) -> 86.8 (run 50374348905): closes 4.0, keep.
 - Rule check on all picks (scratch tree /home/claude/wt-bw1-check): chk2140 135 -> 129 fights with breaks, no new break; philosophy check identical; skspread2 identical (321 / 1 failed, Map 40 20-1, base).
+- B3 (run 50375916044, 9100): 21-2 59.3 -> 71 (closes 11.7). Final reads dispatched: A 50376447125, B 50376474273, C 191919 50376501304, base C 50376528579 (server restart meanwhile; runs kept).

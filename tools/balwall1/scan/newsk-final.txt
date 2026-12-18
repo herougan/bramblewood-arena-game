@@ -1,0 +1,19 @@
+mt:16-2      21-2   | new skills: pierce | gone: twinStrike,shield | grizzly-vanguard -4, icefletch-fox +1, mallard-halberdier +3
+mt:16-4      21-4   | new skills: twinStrike,shield,wet | gone: - | puffin-diver -1, mallard-halberdier -3, snow-bunting-archer -1, grizzly-vanguard +4, raft-spider +1
+mtp:62-7     23-7   | new skills: cure,triggers | gone: - | rock-pool-starfish -4, cleaner-wrasse +4
+mcq:64-6     26-6   | new skills: prospecting | gone: - | pika-hoarder -4, gravel-mole +4
+mbs:65-5     27-5   | new skills: nocturnal | gone: - | armored-mastiff -2, woodpecker-sapper -4, beetle-battering-ram +2, trebuchet-crew +4
+mdv:67-3     29-3   | new skills: thorns,guardian | gone: - | bramblewood-macaque -2, porcupine-roller -2, thorny-devil +4
+mtr:68-1     30-1   | new skills: - | gone: triggers,foraging | corpse-flower-beetle -3, sabretooth-fossil +3
+mtr:68-6     30-6   | new skills: carnage | gone: - | dire-wolf-fossil -1, skull-vulture +1
+mtr:68-7     30-7   | new skills: nocturnal,carnage | gone: - | basalt-boar -1, skull-vulture +1
+mrf:27-5     32-5   | new skills: flying,nocturnal | gone: bludgeon | armored-mastiff -1, snow-owl-sentinel +1
+mrf:27-6     32-6   | new skills: armor | gone: - | woodpecker-sapper -3, marching-elephant +3
+msf:29-7     35-7   | new skills: keenSense | gone: - | paper-wasp -3, mayfly-dancer -1, night-monkey-lookout +4
+mbk:71-2     36-2   | new skills: flying,daunt | gone: arrow | termite-mound -4, cinder-hornet +4
+mfj:72-1     37-1   | new skills: arrow | gone: - | ringed-seal -4, frost-hare-sprinter +1, beluga +3
+mfj:72-5     37-5   | new skills: armor,overwhelm | gone: - | ringed-seal -4, old-sturgeon +4
+m3:m3-c1     39-7   | new skills: blast,dynamite | gone: poison,pierce,shield | obsidian-scorpion -2, armadillo-guard -1, chilli-parrot +1, marsh-gas-toad +2
+mn:8-A-3     9-A-3  | new skills: parasite,arrow | gone: sonar | cave-olm -1, echo-screecher -2, sulfur-cinder-moth -1, glow-worm -1, barrow-leech-bat +1, spitting-spider +4
+mjd:10-B-1   9-B-1  | new skills: delivery,inspiring | gone: pierce,bleed | horseshoe-crab -1, reef-shark -1, giant-clam +1, sea-turtle-elder +1
+mjd:10-B-4   9-B-4  | new skills: thorns,delivery,armor | gone: wave | orca-vanguard -2, pincushion-urchin +1, giant-clam +1
