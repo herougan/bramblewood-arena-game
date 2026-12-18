@@ -757,7 +757,7 @@
    "byFight": {
     "66-4": [
      "homeArmor",
-     "homeTithe"
+     "homeMend"
     ],
     "66-6": [
      "homeArmor",
@@ -772,19 +772,20 @@
    },
    "palette": [
     "homeArmor",
+    "homeMend",
     "homeTithe",
     "desertHardy"
    ],
    "from": {
     "66-3": "none",
-    "66-4": "fk2m-t-r5",
+    "66-4": "fk2m-f1-map-a",
     "66-5": "none",
     "66-6": "fk2m-t-r5",
     "66-7": "fk2m-t-r2",
     "66-1": "v1",
     "66-2": "none"
    },
-   "reason": "Too easy (+15.4): desertHardy on 28-1 only (no bite); homeArmor + homeTithe on 28-4 / 28-6, homeTithe on the boss 28-7. Gap -> +1.5; 28-4 overshoots (97 -> 44, target 61), 28-2 / 28-3 stay just above band."
+   "reason": "Too easy (+15.4): desertHardy on 28-1 only (no bite); homeArmor + homeMend on 28-4 (97 -> 62; homeArmor + homeTithe overshot to 44), homeArmor + homeTithe on 28-6, homeTithe on the boss 28-7. Gap -> +4.1; 28-2 / 28-3 stay just above band."
   },
   {
    "map": 29,
@@ -817,39 +818,39 @@
    "id": "mtr",
    "name": "The Tar Pits",
    "fieldKinds": [
-    "homeRaptors"
+    "awayChill",
+    "homeTithe"
    ],
    "fights": "all",
    "byFight": {
+    "68-1": [
+     "homeRaptors"
+    ],
     "68-2": [],
     "68-3": [
      "awayChill"
     ],
-    "68-5": [],
-    "68-6": [
-     "awayChill",
-     "homeTithe"
+    "68-4": [
+     "homeMend"
     ],
-    "68-7": [
-     "awayChill",
-     "homeTithe"
-    ]
+    "68-5": []
    },
    "palette": [
     "homeRaptors",
     "awayChill",
+    "homeMend",
     "homeTithe"
    ],
    "from": {
     "68-1": "fk2m-t-r5",
     "68-2": "none",
     "68-3": "fk2m-t-r1",
-    "68-4": "fk2m-t-r5",
+    "68-4": "fk2m-f1-map-a",
     "68-5": "none",
     "68-6": "fk2m-t-r4",
     "68-7": "fk2m-t-r4"
    },
-   "reason": "Too easy (+28.3): tarStuck dropped (it hurt both sides; 30-5 got easier); homeRaptors (CPU 28% Flyers) on 30-1 / 30-4, awayChill on 30-3, awayChill + homeTithe on 30-6 / the boss 30-7. Gap -> +12.5; 30-1 (93) and the boss (86 vs 28) are deck-level."
+   "reason": "Too easy (+28.3): tarStuck dropped (it hurt both sides; 30-5 got easier); homeRaptors (CPU 28% Flyers) on 30-1, homeMend on 30-4 (89 -> 60; homeRaptors overshot to 48), awayChill on 30-3, awayChill + homeTithe on 30-6 / the boss 30-7. Gap -> +14.2; 30-1 (93) and the boss (86 vs 28) are deck-level."
   },
   {
    "map": 31,

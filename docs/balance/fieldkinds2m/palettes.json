@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "about": "FIELDKINDS2-M palettes: the field kinds each map may use (pick.js chooses per fight within them for Maps 21-40; Maps 0-20 keep or drop the FIELDKINDS1 proposal by fight, their palette is that list) and one reason a map, written from the measures (Map reference gap = mean over the map's fights of win - target, seeds 7300 / 9100; before -> the revised placement, fk2m-v2)."
+  "about": "FIELDKINDS2-M palettes: the field kinds each map may use (pick.js chooses per fight within them for Maps 21-40; Maps 0-20 keep or drop the FIELDKINDS1 proposal by fight, their palette is that list) and one reason a map, written from the measures (Map reference gap = mean over the map's fights of win - target, seeds 7300 / 9100; before -> the revised placement: fk2m-v2, with the one-fight trial f1 on 28-4 / 30-4)."
  },
  "maps": {
   "0": {
@@ -182,9 +182,10 @@
    "palette": [
     "desertHardy",
     "homeArmor",
-    "homeTithe"
+    "homeTithe",
+    "homeMend"
    ],
-   "reason": "Too easy (+15.4): desertHardy on 28-1 only (no bite); homeArmor + homeTithe on 28-4 / 28-6, homeTithe on the boss 28-7. Gap -> +1.5; 28-4 overshoots (97 -> 44, target 61), 28-2 / 28-3 stay just above band."
+   "reason": "Too easy (+15.4): desertHardy on 28-1 only (no bite); homeArmor + homeMend on 28-4 (97 -> 62; homeArmor + homeTithe overshot to 44), homeArmor + homeTithe on 28-6, homeTithe on the boss 28-7. Gap -> +4.1; 28-2 / 28-3 stay just above band."
   },
   "29": {
    "palette": [
@@ -196,9 +197,10 @@
    "palette": [
     "homeRaptors",
     "awayChill",
-    "homeTithe"
+    "homeTithe",
+    "homeMend"
    ],
-   "reason": "Too easy (+28.3): tarStuck dropped (it hurt both sides; 30-5 got easier); homeRaptors (CPU 28% Flyers) on 30-1 / 30-4, awayChill on 30-3, awayChill + homeTithe on 30-6 / the boss 30-7. Gap -> +12.5; 30-1 (93) and the boss (86 vs 28) are deck-level."
+   "reason": "Too easy (+28.3): tarStuck dropped (it hurt both sides; 30-5 got easier); homeRaptors (CPU 28% Flyers) on 30-1, homeMend on 30-4 (89 -> 60; homeRaptors overshot to 48), awayChill on 30-3, awayChill + homeTithe on 30-6 / the boss 30-7. Gap -> +14.2; 30-1 (93) and the boss (86 vs 28) are deck-level."
   },
   "31": {
    "palette": [
