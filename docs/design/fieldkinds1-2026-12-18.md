@@ -61,6 +61,8 @@ Power: win-rate points for the player's deck in a fight near 50%, by the 4-round
 
 ### 3b. Complete asymmetric (one side): 12
 
+- **CPU fights only** (review 12-18): one-sided kinds go on conquest fights and raids (side B is the CPU or the boss), never in `ARENA_RULESETS`: there side B is another player's ghost deck, so "home" would favour a player.
+
 | Id | Wording (English, draft) | Engine | Biomes / maps | Player's deck |
 |---|---|---|---|---|
 | homeArmor | Enemy units gain +1 Armor. (owner: "opposing field gets +1 def") | aura, home, every unit, armor 1 | fortified, reef: 25, 36 | -12 |
