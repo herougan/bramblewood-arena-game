@@ -1437,9 +1437,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/maps4060-data1.md",
    "log": "/home/claude/wt-maps4060data1/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T13:22:33",
-   "updated": "2026-12-18T14:23:38",
+   "updated": "2026-12-18T14:28:36",
    "last_log_line": "",
    "review": "SHIP"
   }
