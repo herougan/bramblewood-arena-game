@@ -1,5 +1,5 @@
 ## 2026-12-18 Package MAPS4060-DATA1 - Maps 41-49: lists, premieres and decks
-- **Players:** each of Maps 41-49 now has 5-7 cards of its own and 16 carried ones (off-biome cards gone: no warhorses on the tundra); every map shows its new skills in fight 1; the 72 fights are re-decked with Shields back on the rule (Wolfsbane keeps its own). The War Elephant and the Lone Grey Wolf are rewards only; the Marshal fights beside the Triumvirate (23-8); West Ledge is the Peregrine Stooper's.
+- **Players:** each of Maps 41-49 now has 5-7 cards of its own and 16 carried ones (off-biome cards gone: no warhorses on the tundra); every map shows a new skill in fight 1; the 72 fights are re-decked with Shields back on the rule (Wolfsbane keeps its own). The War Elephant and the Lone Grey Wolf are rewards only; the Marshal fights beside the Triumvirate (23-8); West Ledge is the Peregrine Stooper's.
 - **Under the hood:** `canonical/map-pools.json`, `canonical/map-skills.json` (+ `MAP_FOCUS_SKILLS`), `arena_app.js` decks; decisions MAPS4060-1..4.
 ## 2026-12-18 Package EVAL2 - the Fave set: a second difficulty reading with player-like decks, beside the Map reference (tools, docs, measures only)
 - **Players:** nothing changes (no fight, field, card or reference picker touched; owner 12-18: "Nothing changes. It's just a different way for us to measure balance").

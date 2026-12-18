@@ -8626,8 +8626,7 @@
       "10": {
         "health": 2
       }
-    },
-    "unattainable": true
+    }
   },
   {
     "id": "fire-drake-hatchling",
@@ -24618,7 +24617,6 @@
     },
     "wait": 1,
     "cost": 1,
-    "unattainable": true,
     "source": {
       "kind": "pack",
       "tier": 1
@@ -49554,8 +49552,6 @@
     "flavor": "It reads a yeti track like a letter: how big, how hungry, how long ago.",
     "numericId": 9215,
     "uuid": "7cd554f5-51c8-5097-987c-ae5bfebd0176",
-    "awaitingSource": true,
-    "unattainable": true,
     "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home Wolfsbane Tundra (Map 17 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity uncommon, map term Map 17): S 6.60, N 25.01, 2A + H + S 23.60: 2/11. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/11 -> 3/8 (Level 10 2/13 -> 3/10); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 112%! L3 105%! L10 98%.",
     "art": "art/cards/yeti-tracker.png",
     "levelBonus": {
@@ -49570,6 +49566,11 @@
       "10": {
         "health": 1
       }
+    },
+    "source": {
+      "kind": "pack",
+      "tier": 4,
+      "map": "m6"
     }
   },
   {
@@ -50918,8 +50919,7 @@
           "ambush": 2
         }
       }
-    },
-    "unattainable": true
+    }
   },
   {
     "id": "secretary-bird-stomper",
