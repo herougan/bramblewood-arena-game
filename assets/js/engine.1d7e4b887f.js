@@ -572,6 +572,53 @@ function selfishBoonWho(def, b){ if(!def || !b) return false; if(b.who === 'all'
 function selfishBoonCount(defs, counts, id){ const b = SELFISH_BOONS[id]; if(!b) return null; let have = 0, total = 0;
   Object.keys(counts || {}).forEach(k=>{ const n = Math.max(0, Number(counts[k]) || 0); total += n; if(selfishBoonThemeOf(defs && defs[k], b)) have += n; });
   const need = Math.max(1, Math.ceil(total / 2)); return {id, have, total, need, on: total > 0 && have >= need}; }
+const FIELD_KINDS = Object.freeze({
+  beaverLumber:  {side:'both', on:'spawn', from:'played', match:{family:['Beaver']}, lumber:1},
+  stormFlyers:   {side:'both', on:'round', when:'storm', match:{keyword:['flying']}, dmg:1, dmgType:'shock'},
+  tideSwimmers:  {side:'both', on:'aura', when:'tide', match:{family:['Aquatic']}, speed:1},
+  emberKin:      {side:'both', on:'aura', match:{biome:['Volcanic']}, atk:1},
+  thickFur:      {side:'both', on:'spawn', match:{biome:['Tundra', 'Taiga', 'Frost']}, hp:2},
+  desertHardy:   {side:'both', on:'round', when:'heat', match:{biome:['Desert']}, heal:1},
+  caveArmor:     {side:'both', on:'aura', match:{biome:['Cave']}, armor:1},
+  tunnelers:     {side:'both', on:'spawn', match:{family:SELFISH_BURROWERS}, atk:1, hp:1},
+  frogChorus:    {side:'both', on:'round', when:'rain', match:{family:['Amphibian']}, heal:1},
+  crabShell:     {side:'both', on:'aura', when:'ebb', match:{family:['Crab']}, armor:1},
+  seabirdGust:   {side:'both', on:'aura', when:'wind', match:{family:['Seabird']}, atk:1},
+  wolfMoon:      {side:'both', on:'aura', when:'night', match:{family:['Wolf']}, atk:1},
+  tarStuck:      {side:'both', on:'spawn', match:{not:{keyword:['flying']}}, wait:1},
+  rustRain:      {side:'both', on:'hit', as:'target', when:'rain', match:{keyword:['armor']}, dmg:1},
+  kelpCover:     {side:'both', on:'hit', as:'target', when:'tide', match:{family:['Fish', 'Cephalopod']}, dmg:-1},
+  nightFangs:    {side:'both', on:'hit', when:'night', match:{family:['Snake', 'Spider']}, dmg:1},
+  meadowDash:    {side:'both', on:'spawn', match:{family:['Rabbit']}, grant:{quick:true}},
+  homeArmor:     {side:'home', on:'aura', match:{}, armor:1},
+  awayWet:       {side:'away', on:'spawn', match:{}, status:{wet:1}},
+  homeGuardians: {side:'home', on:'aura', match:{keyword:['guardian']}, armor:1},
+  homeHardy:     {side:'home', on:'spawn', match:{}, hp:1},
+  homeNightRaid: {side:'home', on:'hit', when:'night', match:{}, dmg:1},
+  homeTithe:     {side:'home', on:'round', every:3, match:{}, lumber:1},
+  awayChill:     {side:'away', on:'spawn', match:{}, wait:1},
+  homeMend:      {side:'home', on:'round', match:{}, heal:1},
+  homeWalls:     {side:'home', on:'spawn', match:{structure:true}, hp:4},
+  homeRaptors:   {side:'home', on:'aura', match:{keyword:['flying']}, atk:1},
+  awayUndertow:  {side:'away', on:'hit', as:'target', when:'tide', match:{}, dmg:1},
+  homeReef:      {side:'home', on:'aura', when:'tide', match:{family:['Aquatic']}, atk:1},
+});
+const FIELD_KIND_HOOKS = ['spawn', 'round', 'hit', 'aura'];
+function fieldKindEntries(list){ const out = [];
+  (Array.isArray(list) ? list : list ? [list] : []).forEach((x, i)=>{
+    const id = typeof x === 'string' ? x : (x && x.id) || ('fieldKind' + i), base = FIELD_KINDS[id] || null;
+    if(typeof x === 'string' ? !base : !(x && typeof x === 'object')) return;
+    const e = Object.assign({}, base || {}, typeof x === 'object' ? x : {}); if(!FIELD_KIND_HOOKS.includes(e.on)) return;
+    out.push(Object.freeze(Object.assign(e, {id, side: ['home', 'away'].includes(e.side) ? e.side : 'both', match: e.match || {}, ix: out.length}))); });
+  return out; }
+function fieldKindElementsOf(def){ const e = def.effects || {}, a = e.arrow && typeof e.arrow === 'object' ? e.arrow.type : null;
+  return [def.dmgType || 'physical'].concat(a ? [a === 'fire' ? 'heat' : a === 'ice' ? 'cold' : a] : []); }
+function fieldKindResistsOf(def){ const e = def.effects || {}; return [].concat(def.resist || [], e.resist || [], e.immune || [], e.dry ? ['heat'] : []).map(r=> r === 'fire' ? 'heat' : r); }
+function fieldKindMatch(def, m){ if(!def) return false; m = m || {}; const e = def.effects || {}, any = (l, f)=> !(l || []).length || l.some(f);
+  if(!any(m.family, t=> txIsA(def, t)) || !any(m.biome, t=> txIsA(def, t))) return false;
+  if(!any(m.keyword, k=> !!e[k]) || !any(m.element, t=> fieldKindElementsOf(def).includes(t)) || !any(m.resist, t=> fieldKindResistsOf(def).includes(t))) return false;
+  if(m.structure != null && !!((def.archetypes || []).includes('Structure') || def.type === 'Structure' || def.cardType === 'structure') !== !!m.structure) return false;
+  return !(m.not && Object.keys(m.not).length && fieldKindMatch(def, m.not)); }
 const BOSS_GIMMICKS = Object.freeze({
   coldSnap:     {icon:'❄️', every:3, node:'0-4'},
   thistlePrick: {icon:'🌾', every:3, dmg:1, node:'1-5'},
@@ -1105,6 +1152,54 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   let field = opts.field && FIELDS[opts.field] ? {id: opts.field, rounds: null} : null;
   const dayNight = opts.dayNight !== false;
   const rules = opts.rules || {};
+  const FK = fieldKindEntries(rules.fieldKinds), FK_ON = {spawn: [], round: [], hit: [], aura: []}; FK.forEach(e=> FK_ON[e.on].push(e));
+  const fkMatchMemo = new Map(), fkOnceDone = new Set();
+  function fkSideOk(e, pid){ return e.side === 'both' || (e.side === 'home') === (pid === (rules.fieldKindsHome === 'A' ? 1 : 2)); }
+  function fkWhen(e){ if(!e.when) return true; const w = String(e.when), not = w[0] === '!', k = not ? w.slice(1) : w;
+    const v = k === 'storm' ? !!rules.thunderstorm : k === 'fog' ? !!(field && field.id === 'fog') : bloomCond(k); return not ? !v : v; }
+  function fkFits(e, c){ const k = e.ix + '|' + c.defId; let v = fkMatchMemo.get(k); if(v === undefined){ v = fieldKindMatch(CARD_DEFS[c.defId], e.match); fkMatchMemo.set(k, v); } return v; }
+  function fkApplies(e, c, pid){ return !!(c && pid && !c.gap && c.kind !== 'hq' && !c.cageOf && !relictOf(c) && fkSideOk(e, pid) && fkFits(e, c) && fkWhen(e)); }
+  function fkAuraN(c, pid, stat){ let n = 0; for(const e of FK_ON.aura) if(e[stat] && fkApplies(e, c, pid)) n += Number(e[stat]) || 0; return n; }
+  function fkArmorOf(c){ return FK_ON.aura.length && c && c.kind !== 'hq' ? fkAuraN(c, pidOfLive(c), 'armor') : 0; }
+  function fkHitAdj(att, tgt, dmgType){ let n = 0;
+    for(const e of FK_ON.hit){ if(e.of && !e.of.includes(dmgType || 'physical')) continue; const me = e.as === 'target' ? tgt : att, other = e.as === 'target' ? att : tgt;
+      if(!fkApplies(e, me, pidOfLive(me)) || (e.vs && !(other && fieldKindMatch(CARD_DEFS[other.defId], e.vs)))) continue; n += Number(e.dmg) || 0; }
+    return n; }
+  function fkStatus(c, st){ const out = {};
+    Object.keys(st || {}).forEach(k=>{ const n = Math.max(1, Math.round(Number(st[k]) || 1));
+      if(k === 'wet' || k === 'confused'){ if(tileStatus(c, k, n)) out[k] = n; }
+      else if(k === 'poison'){ if(addPoison(c, n)) out.poison = n; }
+      else if(k === 'burn'){ if(!(c.water > 0) && resistFactor(c.defId, 'heat') >= 1 && eng36Lands(c, 'burn')){ c.burn = (c.burn || 0) + n; out.burn = n; } }
+      else if(k === 'freeze'){ if(resistFactor(c.defId, 'cold') >= 1 && eng36Lands(c, 'freeze')){ c.frozen = (c.frozen || 0) + n; out.freeze = n; } }
+      else if(k === 'blind'){ if(eng36Lands(c, 'blind')){ c.blind = Math.max(c.blind || 0, n); out.blind = n; } }
+      else if(k === 'stun'){ if(eng36Lands(c, 'stun')){ c.stunned = Math.max(c.stunned | 0, n); out.stun = n; } }
+      else if(k === 'tangled'){ c.tangled = Math.max(c.tangled || 0, n); out.tangled = n; } });
+    return out; }
+  function fkUnitAct(e, c, pid, sideOf, events, hook){ const o = {};
+    if(e.dmg && hook === 'round'){ const hp0 = c.hp; damageCardFlat(c, Number(e.dmg) || 0, e.dmgType || 'physical'); o.dmg = Math.max(0, hp0 - c.hp); o.dmgType = e.dmgType || 'physical'; }
+    if(e.heal){ const h = applyHeal(c, Number(e.heal) || 0, sideOf(pid), events); if(h > 0) o.heal = h; }
+    if(e.atk){ const a = Number(e.atk) || 0; c.atk = Math.max(0, c.atk + a); c.baseAtk = Math.max(0, c.baseAtk + a); o.atk = a; }
+    if(e.hp){ const h = Number(e.hp) || 0; c.maxHp = Math.max(1, c.maxHp + h); c.hp = h > 0 ? c.hp + h : Math.max(1, Math.min(c.hp, c.maxHp)); o.hp = h; }
+    if(e.wait){ const w = Number(e.wait) || 0; c.wait = Math.max(0, (c.wait || 0) + w); o.wait = w; }
+    if(e.grant && typeof e.grant === 'object'){ const own = effectsOf(c), g = {}; Object.keys(e.grant).forEach(k=>{ const v = e.grant[k]; g[k] = typeof v === 'number' && typeof own[k] === 'number' ? own[k] + v : v; });
+      patchUnitDef(c, g); o.grant = Object.keys(g); }
+    if(e.status){ const s = fkStatus(c, e.status); if(Object.keys(s).length) o.status = s; }
+    if(Object.keys(o).length && recordEvents && events) events.push(Object.assign({type:'fieldTick', field:'fieldKind', fk:e.id, hook, side:sideOf(pid), uid:c.uid, defId:c.defId}, o));
+    return o; }
+  function fkResource(e, pl, pid, sideOf, events, c){ ['lumber', 'stone'].forEach(r=>{ const n = Number(e[r]) || 0; if(!(n > 0)) return;
+    const got = r === 'lumber' ? addLumber(pl, n) : addOre(pl, 'stone', n);
+    if(recordEvents && events) events.push({type:r, side:sideOf(pid), defId: c ? c.defId : null, uid: c ? c.uid : undefined, amount:got, rule:true, fieldKind:e.id}); }); }
+  function fkSpawn(players, sideOf, pid, c, kind, events){ if(!c || c._fkIn) return; c._fkIn = true;
+    for(const e of FK_ON.spawn){ if((e.from === 'played' && kind !== 'played') || !fkApplies(e, c, pid)) continue; fkResource(e, players[pid], pid, sideOf, events, c); fkUnitAct(e, c, pid, sideOf, events, 'spawn'); } }
+  function fkRoundTick(players, round, sideOf, stats, events){ let hurt = false;
+    for(const e of FK_ON.round){ if((e.every > 1 && round % e.every !== 0) || (e.once && fkOnceDone.has(e.ix)) || !fkWhen(e)) continue; let acted = false;
+      [1, 2].forEach(pid=>{ const pl = players[pid]; if(!pl || !fkSideOk(e, pid)) return; let units = liveUnits(pl).filter(c=> fkApplies(e, c, pid));
+        if((e.lumber || e.stone) && (units.length || !Object.keys(e.match).length)){ fkResource(e, pl, pid, sideOf, events, null); acted = true; }
+        if(e.count > 0 && units.length > e.count){ const pick = []; for(let k = 0; k < e.count; k++) pick.push(units.splice(Math.floor(rnd() * units.length), 1)[0]); units = pick; }
+        if(e.odds != null) units = units.filter(()=> rnd() * 100 < Number(e.odds));
+        units.forEach(c=>{ const o = fkUnitAct(e, c, pid, sideOf, events, 'round'); if(Object.keys(o).length) acted = true; if(o.dmg){ hurt = true; ensureStat(stats, sideOf(pid), c.defId).taken += o.dmg; } }); });
+      if(acted && e.once) fkOnceDone.add(e.ix); }
+    if(hurt) removeDeadCards(players, sideOf, {}, stats, events); }
   const permaTide = !!(rules.permaTide || rules.rapids);
   function tideEvadeOn(){
     if(rules.tideEvade || opts.tideEvade) return true;
@@ -1256,6 +1351,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         let [a, h] = ph ? phaseStatsOf(e, ph) : [0, 0]; const pa = c.phaseAtk||0, ph0 = c.phaseHp||0;
         a += c.packChainBonus; h += c.packChainBonus;
         { const [wa, wh] = eqSituational(c, pid, players); a += wa; h += wh; }
+        if(FK_ON.aura.length){ a += fkAuraN(c, pid, 'atk'); h += fkAuraN(c, pid, 'hp'); }
         try{ en6HibernateSync(c, e, sideOf ? sideOf(pid) : (pid===1?'A':'B'), events); }catch(err){}
         { const was5 = c._en5On || '', wasCtx = c._ctxOn || ''; const [ca, ch, grant] = condStatsOf(c, e, pid, players); a += ca; h += ch;
           if((c._ctxOn || '') !== wasCtx && recordEvents && events) events.push({type:'statusFx', kind:'ctxSkill', ctxOn:c._ctxOn || '', side:sideOf ? sideOf(pid) : (pid===1?'A':'B'), attUid:c.uid, attDefId:c._condBase || c.defId, targetUid:c.uid, targetDefId:c._condBase || c.defId});
@@ -1493,6 +1589,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(rules.bossGimmick && round > 1) bossGimmickTick(players, round, sideOf, stats, events);
     if(round > 1){ proliferateTick(players, sideOf, events); miasmaTick(players, sideOf, events); }
     if(round > 1 && !fPause) fieldEffects2Tick(players, round, sideOf, stats, events);
+    if(FK_ON.round.length && round > 1 && !fPause) fkRoundTick(players, round, sideOf, stats, events);
     if(rules.desertChill && round > 1 && !fPause && getPhase() === 'night') frostTick(players, sideOf, stats, events, 'desertChill');
     if(!field) return;
     const f = field.id;
@@ -2152,7 +2249,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           adjacentOf(pl, c).forEach(n=>{ if(n && !n.gap && n.hp > 0) quick.add(n); }); });
       }
       cards.forEach(c=>{ if(!c || c.gap) return; const e = effectsOf(c);
-        const v = Number(e.speed)||0;
+        const v = (Number(e.speed)||0) + (FK_ON.aura.length ? fkAuraN(c, pid, 'speed') : 0);
         if(v || c.speed) c.speed = v;
         if(quick.has(c)) c._hasteQuick = true; else if(c._hasteQuick) c._hasteQuick = false; });
     });
@@ -2713,6 +2810,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     amt += sk1ExploitUse(targetCard);
     if(targetCard.scar>0) amt += targetCard.scar;
     if(attCard){ const sb = swarmBonus(attCard) + defianceBonus(attCard) + phaseBonus(attCard) + (attCard.inspired||0) + tideAtk(attCard) + firstBloodBonus(attCard) - chokeOf(attCard); if(sb) amt = Math.max(0, amt + sb); }
+    if(FK_ON.hit.length && attCard && targetCard.kind !== 'hq'){ const fa = fkHitAdj(attCard, targetCard, dmgType); if(fa) amt = Math.max(0, amt + fa); }
     if(attCard && isRaging(attCard) && !quietOn()) amt = amt * 2;
     if(attCard && attCard.boon){ amt = amt * boonSwingFactor(attCard); boonHitNote(attCard); }
     if(attCard && attCard.bound > 0 && amt > 0){ amt = amt / 2; mods.push('bound'); }
@@ -2732,7 +2830,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const tdef = CARD_DEFS[targetCard.defId];
     const ae = (attDef && attDef.effects) || {};
     const pierceN = (ae.pierce === true || ae.supreme || ae.pulverise  ) ? Infinity :   (Number(ae.pierce)||0) + (Number(ae.perforate)||0);
-    const nominalArmor = Math.max(0, ((tdef.effects && tdef.effects.armor) || 0) - (targetCard.armorLoss || 0)) + (targetCard.shellArmor || 0) + tideArmor(targetCard) + prayerWardOf(targetCard) + sk3ArmorOf(targetCard) + cowerArmorOf(targetCard)   + eng37ShieldArmorOf(targetCard)   + chainArmorOf(targetCard)  ;
+    const nominalArmor = Math.max(0, ((tdef.effects && tdef.effects.armor) || 0) - (targetCard.armorLoss || 0)) + (targetCard.shellArmor || 0) + tideArmor(targetCard) + prayerWardOf(targetCard) + sk3ArmorOf(targetCard) + cowerArmorOf(targetCard)   + eng37ShieldArmorOf(targetCard)   + chainArmorOf(targetCard)   + fkArmorOf(targetCard)  ;
     const physicalHit = !isMagicDmg(dmgType) && dmgType !== 'true';
     const armor = physicalHit ? Math.max(0, nominalArmor - pierceN) : 0;
     const rend = pierceN > 0;
@@ -2845,6 +2943,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!en20Tick) crackShield(attDef, card, dmgType);
     if(card.kind !== 'hq') amount += attuneBonus(flatAtt, dmgType);
     amount += wetShockBonus(card, dmgType);
+    if(FK_ON.hit.length && flatAtt && card.kind !== 'hq'){ const fa = fkHitAdj(flatAtt, card, dmgType); if(fa) amount = Math.max(0, amount + fa); }
     const atkFactor = attackerDamageFactor(attDef, flatAtt);
     if(atkFactor!==1) amount = amount * atkFactor;
     const crush = !!(attDef && attDef.effects && attDef.effects.supreme); if(crush) dmgType = 'magic';
@@ -2858,7 +2957,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(card.shocked>0){ dmg = dmg * 1.5; mods.push('shocked'); }
     if(fo && fo.armor && dmg > 0 && !isMagicDmg(dmgType) && dmgType !== 'true' && !crush){ const ae = (attDef && attDef.effects) || {}, td = CARD_DEFS[card.defId] || {};
       const pierceN = (ae.pierce === true || ae.supreme || ae.pulverise) ? Infinity : (Number(ae.pierce)||0) + (Number(ae.perforate)||0);
-      const nom = Math.max(0, (Number((td.effects || {}).armor) || 0) - (card.armorLoss || 0)) + (card.shellArmor || 0) + tideArmor(card) + prayerWardOf(card) + sk3ArmorOf(card) + cowerArmorOf(card)   + eng37ShieldArmorOf(card)   + chainArmorOf(card)  , ar = Math.max(0, nom - pierceN);
+      const nom = Math.max(0, (Number((td.effects || {}).armor) || 0) - (card.armorLoss || 0)) + (card.shellArmor || 0) + tideArmor(card) + prayerWardOf(card) + sk3ArmorOf(card) + cowerArmorOf(card)   + eng37ShieldArmorOf(card)   + chainArmorOf(card)   + fkArmorOf(card)  , ar = Math.max(0, nom - pierceN);
       if(ar > 0){ const d0 = dmg; dmg = Math.max(0, dmg - ar); if(dmg < d0) mods.push('armor'); lastFlatArmorSoak = d0 - dmg; } }
     { const ma = magicArmorOf(card); if(ma > 0 && dmg > 0 && isMagicDmg(dmgType) && !crush){ dmg = Math.max(0, dmg - ma); mods.push('magicArmor'); } }
     if((dmgType === 'physical' || dmgType === 'magic') && shelledByCower(card) && !crush){ if(roundDmg(dmg) > 0) mods.push('immune'); dmg = 0; }
@@ -6591,6 +6690,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function espritForArrival(players, sideOf, playerId, newCard, events){ const pl = players[playerId]; if(!pl) return; upkeepUnitsOf(pl).forEach(src=> espritFrom(sideOf, playerId, src, newCard, events)); }
   function fireSpawnFamilyTriggers(players, sideOf, playerId, newlyPlacedCard, stats, events, kind){
     if(kind==='spawned') sk3TokenBoost(players, sideOf, playerId, newlyPlacedCard, events);
+    if(FK_ON.spawn.length) fkSpawn(players, sideOf, playerId, newlyPlacedCard, kind, events);
     const allyHook = kind==='spawned' ? 'onAllySpawn' : 'onAllyPlayed';
     const enemyHook = kind==='spawned' ? 'onEnemySpawn' : 'onEnemyPlayed';
     const pl = players[playerId];
@@ -9006,6 +9106,7 @@ if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports
 if(typeof module !== 'undefined' && module.exports) module.exports.quickNowOf = quickNowOf;
 if(typeof module !== 'undefined' && module.exports) module.exports.SK2_DEFAULTS = SK2_DEFAULTS;
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SELFISH_BOONS, selfishBoonCount, selfishBoonThemeOf, selfishBoonWho, BOSS_GIMMICKS  });
+if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {FIELD_KINDS, fieldKindEntries, fieldKindMatch});
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SKILL_DELIVERY, skillDeliveryOf, skillRidesOn, rangedSwingOf});
 if(typeof module !== 'undefined' && module.exports) module.exports.SKILL_PARAMS_LIB = SKILL_PARAMS_LIB; if(typeof module !== 'undefined' && module.exports) module.exports.ENG36_STATUS = ENG36_STATUS;
 

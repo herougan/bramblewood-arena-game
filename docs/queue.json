@@ -1425,9 +1425,9 @@
    "log": "/home/claude/wt-fieldkinds1/.agent.log",
    "status": "running",
    "started": "2026-12-18T13:00:51",
-   "updated": "2026-12-18T13:00:51",
+   "updated": "2026-12-18T15:29:19",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "MAPS4060-DATA1",
@@ -1442,6 +1442,20 @@
    "updated": "2026-12-18T14:28:36",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UIUX1-B",
+   "kind": "package",
+   "branch": "uiux1b",
+   "worktree": "/home/claude/wt-uiux1b",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1b.md",
+   "log": "/home/claude/wt-uiux1b/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T14:29:19",
+   "updated": "2026-12-18T14:29:19",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
