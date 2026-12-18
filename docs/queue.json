@@ -1423,9 +1423,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/fieldkinds1.md",
    "log": "/home/claude/wt-fieldkinds1/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T13:00:51",
-   "updated": "2026-12-18T15:29:19",
+   "updated": "2026-12-18T15:36:22",
    "last_log_line": "",
    "review": "SHIP"
   },
