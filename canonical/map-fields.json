@@ -3119,17 +3119,12 @@
     "16-7": {
      "fields": [
       "frozen",
-      "longNight",
-      "slippery"
+      "longNight"
      ],
-     "tuned": [
-      "frozen"
-     ],
+     "tuned": [],
      "rules": {
       "field": "frozen",
-      "frostCount": 2,
       "phase": "night",
-      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -3680,10 +3675,10 @@
     },
     "64-2": {
      "fields": [
-      "fog"
+      "landslide"
      ],
      "rules": {
-      "field": "fog",
+      "landslide": 25,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4380,20 +4375,22 @@
    "pool": [
     "gale",
     "heatwave",
-    "tremors"
+    "tremors",
+    "longNight"
    ],
    "fights": {
     "69-1": {
      "fields": [
-      "gale",
+      "longNight",
       "heatwave"
      ],
      "rules": {
-      "wind": "gale",
+      "phase": "night",
       "field": "heatwave",
       "heatLevel": 1,
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -4425,15 +4422,16 @@
     },
     "69-3": {
      "fields": [
-      "gale",
+      "longNight",
       "tremors"
      ],
      "rules": {
-      "wind": "gale",
+      "phase": "night",
       "haunted": true,
       "hauntedAs": "tremors",
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -4464,12 +4462,13 @@
     },
     "69-5": {
      "fields": [
-      "gale"
+      "longNight"
      ],
      "rules": {
-      "wind": "gale",
+      "phase": "night",
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -4497,19 +4496,20 @@
     },
     "69-7": {
      "fields": [
-      "gale",
+      "longNight",
       "heatwave",
       "tremors"
      ],
      "tuned": [],
      "rules": {
-      "wind": "gale",
+      "phase": "night",
       "field": "heatwave",
       "heatLevel": 1,
       "haunted": true,
       "hauntedAs": "tremors",
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -4747,11 +4747,11 @@
     },
     "70-5": {
      "fields": [
-      "slippery",
+      "twilight",
       "crushingDepths"
      ],
      "rules": {
-      "slippery": 30,
+      "twilight": true,
       "crushingDepths": true,
       "misty": false,
       "dark": false,
