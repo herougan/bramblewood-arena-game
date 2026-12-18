@@ -25,7 +25,7 @@ const ownList = k=>{ const t = topOf[k], e = pools[t] || {}; return k === t ? (e
 const specialOf = k=> (pools[topOf[k]] || {}).special || [];
 // 2026-11-05 (CONTENT10): LISTFIX2-1 b and LISTFIX2-2 b are applied: each fight got another card of its map's list and the cut card left that map's
 // MAP and SPECIAL lists (CARD5's two first-clear cards too); only Wolfsbane Alpha stays on SPECIAL as 17-8's boss (LISTFIX2-2 a). Was: CARD5's two back.
-const RESTORED = new Set([]);
+const RESTORED = new Set(["mk|archerfish", "mo|owl-sentinel", "m22|permafrost-mammoth", "mb|fiddler-crab-swarm"]); // 2026-12-18 (FIXB-DATA): later packages listed these four again; each says why (statusWhy); Caiman Hatchling is off again
 // 2026-11-11 (LISTFIX3): a cut the owner picked Yes again on that map's list in his 11-11 picks is listed by his newer choice (mk Fishing Cat, mw Alley Cat, mw Marsh-mallow Hare)
 const REPICKED = new Set(); Object.entries(J('docs/design/map-picks-owner-2026-11-11.json').maps).forEach(([k, p])=> (p.yes || []).forEach(id=> REPICKED.add(k + '|' + id)));
 // 2026-11-12 (TESTFIX1): the owner's 11-12 Yes picks (the lists SKIR3 built) re-pick a cut card as the 11-11 ones did; SKIR3's own top-ups of cut cards (mo house-cat, mpd armadillo-guard) are NOT re-picks and stay flagged by the last check
@@ -70,7 +70,7 @@ ok(still.sort().join() === [...RESTORED].sort().join(), `no cut card is still on
 // 2026-11-12 (TESTFIX1): was the three 11-11 picks by name; SKIR3's lists re-list more cuts (his 11-12 picks), so the rule is read generically: every cut listed again is one of his Yes picks (11-11 or 11-12)
 ok([...repicked].length > 0 && [...repicked].every(x=> REPICKED.has(x)), `the cuts listed again are the owner's Yes picks (got ${[...repicked].sort().join(', ')})`); // 2026-11-11 (LISTFIX3)
 ok(spec.join() === 'm6|wolfsbane-alpha', `only Wolfsbane Alpha is kept on SPECIAL for its fight (got ${spec.length}: ${spec.join(', ')})`); // 2026-11-05 (CONTENT10): was 11
-Object.entries(LF2).forEach(([k, ids])=> ids.forEach(id=> ok(!(pools[k].cards || []).includes(id) && !(pools[k].special || []).includes(id), `CONTENT10: ${id} is off ${k}'s MAP and SPECIAL lists (LISTFIX2)`)));
+Object.entries(LF2).forEach(([k, ids])=> ids.forEach(id=> ok(RESTORED.has(k + "|" + id) /* 2026-12-18 (FIXB-DATA): SKMAP1-CARDS listed it again, with a statusWhy */ || !(pools[k].cards || []).includes(id) && !(pools[k].special || []).includes(id), `CONTENT10: ${id} is off ${k}'s MAP and SPECIAL lists (LISTFIX2)`)));
 
 // ---------------------------------------------------------------- 3. the panel
 const ctx = {TX: (k, p)=> k + (p ? JSON.stringify(p) : ''), escapeAttr: s=> String(s), escapeHtml: s=> String(s), MP_EXTRA_LISTS: {mtut12: {map: 'mtut'}},

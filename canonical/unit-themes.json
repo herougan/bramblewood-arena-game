@@ -1983,7 +1983,7 @@
    "faction": "hives",
    "size": "large",
    "stage": 1,
-   "firstMap": 4,
+   "firstMap": 5,
    "body": {
     "cost": 2,
     "wait": 4,
@@ -3167,8 +3167,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "large",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 3,
     "wait": 4,
@@ -3862,7 +3862,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -3969,7 +3969,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -4861,7 +4861,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 3,
@@ -4971,8 +4971,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -6952,7 +6952,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -7715,7 +7715,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 3,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -9097,8 +9097,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -9268,8 +9268,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -10010,7 +10010,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -10169,7 +10169,7 @@
    "faction": "hollow-kin",
    "size": "swarm",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 2,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -11175,7 +11175,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -15128,8 +15128,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -15983,7 +15983,7 @@
      "mtg": 9
     }
    },
-   "source": "pack",
+   "source": null,
    "base": true,
    "why": {
     "biome": "type Rabbit",
@@ -18059,7 +18059,7 @@
    "faction": "spirits",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -18107,7 +18107,7 @@
    "faction": "spirits",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -18159,7 +18159,7 @@
    "faction": "spirits",
    "size": "medium",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -18211,7 +18211,7 @@
    "faction": "spirits",
    "size": "medium",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -22153,7 +22153,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -23881,7 +23881,6 @@
     }
    },
    "source": "pack",
-   "enemyOnly": true,
    "why": {
     "biome": "type Volcanic",
     "family": "species Bird",
@@ -24007,7 +24006,7 @@
    "faction": "supporting-folk",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 1,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -26193,8 +26192,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -26805,6 +26804,7 @@
     "fights": {}
    },
    "source": "pack",
+   "enemyOnly": true,
    "why": {
     "biome": "type Swamp",
     "family": "species Reptile",
@@ -26814,7 +26814,7 @@
     "tier": "young",
     "of": null,
     "kind": "existing",
-    "audience": "player"
+    "audience": "enemy-only"
    }
   },
   {
@@ -29169,8 +29169,8 @@
    "subtype": "were",
    "faction": "supporting-folk",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -30746,7 +30746,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -31869,7 +31869,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -32334,8 +32334,8 @@
    "subtype": null,
    "faction": "beasts",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -33017,7 +33017,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -36976,7 +36976,7 @@
    "faction": "beasts",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -37429,7 +37429,7 @@
    "faction": "wild",
    "size": "large",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -38391,7 +38391,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 2,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -38891,7 +38891,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 2,
+   "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -40358,8 +40358,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -40718,8 +40718,8 @@
    "subtype": "plant",
    "faction": "wild",
    "size": "huge",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 5,
     "wait": 3,
@@ -41084,7 +41084,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 3,
    "body": {
     "cost": 0,
     "wait": 1,
@@ -41132,7 +41132,7 @@
    "faction": "wild",
    "size": "small",
    "stage": 1,
-   "firstMap": 5,
+   "firstMap": 2,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -41619,7 +41619,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 2,
    "body": {
     "cost": 2,
     "wait": 2,
@@ -41830,8 +41830,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -42306,8 +42306,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "tiny",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 0,
     "wait": 0,
@@ -44479,7 +44479,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 1,
+   "firstMap": 4,
    "body": {
     "cost": 1,
     "wait": 2,
@@ -44740,8 +44740,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 2,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -47296,8 +47296,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "small",
-   "stage": 1,
-   "firstMap": 4,
+   "stage": 2,
+   "firstMap": 6,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -47408,7 +47408,7 @@
    "faction": "wild",
    "size": "medium",
    "stage": 1,
-   "firstMap": 4,
+   "firstMap": 5,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -51424,8 +51424,8 @@
    "subtype": null,
    "faction": "otters",
    "size": "large",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 1,
@@ -52536,8 +52536,8 @@
    "subtype": null,
    "faction": "wild",
    "size": "medium",
-   "stage": 1,
-   "firstMap": 5,
+   "stage": 2,
+   "firstMap": 7,
    "body": {
     "cost": 1,
     "wait": 1,

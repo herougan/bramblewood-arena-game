@@ -72,7 +72,7 @@ ok(N.HOME['grovebearer-dragon-turtle'].kind === 'map' && N.HOME['grovebearer-dra
 // ---- 3. the applied placement, and only it
 ok(JSON.stringify(Object.keys(N.APPLY)) === '["petrified-tree"]', 'one placement applied: the Petrified Tree');
 const pt = by['petrified-tree'];
-ok(pt && !pt.awaitingSource && JSON.stringify(pt.source) === '{"kind":"pack","tier":4,"map":"m22"}', `the Petrified Tree: Pack 4, the Rimefire Caldera (${JSON.stringify(pt && pt.source)})`);
+ok(pt && !pt.awaitingSource && JSON.stringify(pt.source) === '{"kind":"pack","tier":6,"map":"m22"}' /* 2026-12-18 (FIXB-DATA): Map 45 is Pack 6 on PACK_SCHEDULE */, `the Petrified Tree: Pack 6, the Rimefire Caldera (${JSON.stringify(pt && pt.source)})`);
 // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): THEME2 leaves the Petrified Tree off every list (not obtainable yet: its obtain map reads 0)
 const ptPools = Object.entries(pools).filter(([, P])=> P.cards.includes('petrified-tree') || P.special.includes('petrified-tree') || Object.values(P.submaps).some(s=> s.includes('petrified-tree'))).length;
 ok(pools.m22.cards.includes('petrified-tree') === t2Has('m22', 'petrified-tree') && ptPools === (t2Any('petrified-tree') ? 1 : 0), `the Petrified Tree is on the Caldera's list where THEME2 puts it, on one list at most (${ptPools})`);
@@ -91,7 +91,7 @@ const ut = J('canonical/unit-themes.json').units.find(u=> u.id === 'petrified-tr
 G.CONQUEST_MAPS.filter(m=> ['m21', 'm22', 'm23', 'm24'].includes(m.id)).forEach(m=>{ const no = G.mapUnlockNumberOf(m.id);
   cards.filter(c=> c.source && c.source.kind === 'map' && c.source.id === m.id && c.source.node && !(c.archetypes || []).includes('Leader')).forEach(c=>{ const nd = m.nodes.find(x=> x.key === c.source.node);
     ok(nd && STEP(c.rarity) <= STEP(G.roadRarityCap(no, nd.kind || 'skirmish')), `${m.id}: skirmish-base ${c.id} (${c.rarity}) under ${c.source.node}'s cap`); });
-  cards.filter(c=> c.source && c.source.kind === 'pack' && c.source.map === m.id).forEach(c=> ok(c.source.tier === N.packTierOf(no) && G.rarityIntroMap(c.rarity) <= no, `${m.id}: pack card ${c.id} is Pack ${N.packTierOf(no)} (its map's pack, 2026-12-04 FIXC3: was a fixed 4) and revealed`)); });
+  cards.filter(c=> c.source && c.source.kind === 'pack' && c.source.map === m.id).forEach(c=> ok(c.source.tier === G.packTierOfMapNumber(no) && G.rarityIntroMap(c.rarity) <= no, `${m.id}: pack card ${c.id} is Pack ${G.packTierOfMapNumber(no)} (its map's pack, 2026-12-04 FIXC3: was a fixed 4) and revealed`)); });
 
 // ---- 4. the proposed maps
 ok(N.packTierOf(21) === 4 && N.packTierOf(31) === 4 && N.packTierOf(32) === 5 && N.packTierOf(41) === 5 && N.packTierOf(20) === 3, 'pack tiers: 4 = 21-31, 5 = 32-41 (N221-1; 2026-12-04 FIXC3: PACKS3b moved Pack 5 to Map 32, no Pack 6)');

@@ -4489,7 +4489,7 @@
      "id": "fiddler-crab-swarm",
      "why": "Owner Q1; kept on SPECIAL as the skirmish reward of 2-1",
      "by": "owner",
-     "statusWhy": "CONTENT10 (11-05) (LISTFIX2-1 b): off this map fully; 2-1's reward is now Rock Pool Starfish"
+     "statusWhy": "SKMAP1-CARDS (12-12): listed again as a Pack card of the Tidepool Shallows; 2-1's reward stays Rock Pool Starfish"
     },
     {
      "id": "grey-seal-bull",
@@ -4647,7 +4647,8 @@
     {
      "id": "caiman-hatchling",
      "why": "Owner 11-01: cut",
-     "by": "owner"
+     "by": "owner",
+     "statusWhy": "TESTDEBT1-1 (12-14) / FIXB-DATA (12-18): off Gatorback Swamp again (the owner's 11-01 cut; only the BIOME2-C pass had re-listed it)"
     }
    ],
    "m8": [
@@ -4825,7 +4826,8 @@
     {
      "id": "archerfish",
      "why": "CONTENT10 (11-05) (THEME6-1 count: own 9 on Map 9): cut by Claude, the weakest fit left by the order (fit, active skills, deck use). Flip it to keep it.",
-     "by": "claude"
+     "by": "claude",
+     "statusWhy": "TESTDEBT1-1 (12-14): stays on Mangrove Shallows: it is the 9-2 skirmish reward and the owner's 12-11 tabling sheet lists it there, after the 11-01 cut (a Claude cut)"
     }
    ],
    "m7": [
@@ -5259,7 +5261,8 @@
     {
      "id": "owl-sentinel",
      "why": "Q7: a Map 0 common; the Old Bramble plays as Map 21 now",
-     "by": "claude"
+     "by": "claude",
+     "statusWhy": "SKMAP1 / MAPS4060 (12-12): placed on the Old Bramble list as a Map 0 common (Pack 1); the Q7 cut no longer applies"
     },
     {
      "id": "terrier-pup",
@@ -5323,7 +5326,8 @@
     {
      "id": "permafrost-mammoth",
      "why": "CONTENT10 (11-05) (THEME6-1 count: own 7 on Map 22): cut by Claude, a second mammoth on this list (\"each card must feel distinct\"); the weakest fit left by the order (fit, active skills, deck use). Flip it to keep it.",
-     "by": "claude"
+     "by": "claude",
+     "statusWhy": "MAPS4060-DATA1 (12-18): set on the Maps 41-49 lists (m22 is Map 45); the 11-05 cut was Claude's count trim of the old Map 22 list"
     },
     {
      "id": "ashwing-ptarmigan",

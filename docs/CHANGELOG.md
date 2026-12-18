@@ -1,10 +1,11 @@
-<<<<<<< HEAD
+## 2026-12-18 Package FIXB-DATA - card source and list fixes from the test triage (TESTDEBT4-B15 / B16 / B22 / B37; B9 left)
+- **Players:** Cottontail (a T-1 / T-2 base card) is in no pack any more: its pack source is gone (it had dropped from Pack 1 via Map 0's list), and it stays on Windfall Orchard's list for the road decks that field it. Caiman Hatchling leaves Gatorback Swamp (it stays a REWARD3 General drop). Ember Revenant was already in Pack 5; its stale flag is cleared. No card stats changed.
+- **Data:** 251 pack tiers re-derived from PACK_SCHEDULE; source.map moved for only 2 cards (Marmot Stonecutter, Carrion Crow); 34 cards on no list re-tiered; about 180 pack cards still point at a map whose list no longer holds them (FIXB-DATA-F1; players unaffected: the game reads basicPackTierOf). Tools `tools/fixb_data_*_2026_12_18.js`; unit themes and obtain maps regenerated; tests n221 / rw5 / en4 / en8 / listfix2 follow the schedule and later placements. Follow-ups: B9 (26 slots, arena_app.js; re-filling releases over-budget cards), bal9 JJ24 (PRO decks 6-PRO-3, 7-PRO-1 hold Caiman Hatchling; another package rebuilds PRO decks). Decision FIXB-DATA-1.
+
 ## 2026-12-18 (UIUX1-D): Conquest map
 - Stops show the fight's leader as a round portrait, cleared ones a tick; a stop opens a bottom sheet (enemy faces, flavour, cost, gold Fight; Details for sweep, drops, admin); the boss sits in mist at the top of the trail, lit and centred once unlocked, with a one-time mist-lifting reveal (a fade under reduced motion). 3 texts x 12 packs; tests/uiux1d-2026-12-18.js; shots in docs/screens/uiux1d/.
-=======
 ## 2026-12-18 Package TESTFIX1218D - the 5 CI failures after RELEASE1218F (tests and tools only; one reset line in the app)
 - **Players:** nothing visible. perf lab and 4 tests re-pointed after UIUX1-C's new Home (the bar's Map / Camp / Codex / Shop, no Next chip); `ui.u4-forge` text removed; the seen-skill split is reset after the rider hide so the fast path equals the scan.
->>>>>>> batch-1023e
 
 ## 2026-12-18 Package ROAD4160 - Maps 41-49 tuned to the series line (proposal; nothing in the game changed yet)
 - **Players (once applied):** 32 of the 72 Maps 41-49 fights get a new deck or Shield (swaps from each fight's own list, no new skill in a fight). The Ice Hollow stops being a walkover (its fights win 94% -> 68% against the series reference). The Elephant Line (41-6) loses its Shield (too hard: 29% -> 48%, target 59).
