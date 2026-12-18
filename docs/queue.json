@@ -1554,6 +1554,20 @@
    "updated": "2026-12-18T18:30:52",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "TESTFIX1218D",
+   "kind": "package",
+   "branch": "testfix1218d",
+   "worktree": "/home/claude/wt-testfix1218d",
+   "agent": "",
+   "brief": "/home/claude/briefs/testfix1218d.md",
+   "log": "/home/claude/wt-testfix1218d/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T19:01:16",
+   "updated": "2026-12-18T19:01:16",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
