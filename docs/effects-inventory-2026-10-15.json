@@ -22377,5 +22377,185 @@
   "lab": "vfx6.js",
   "inGameHook": "onEvent: hit by a Dogfighter unit on a flyer, at the impact",
   "added": "2026-12-03"
+ },
+ {
+  "id": "st-bludgeon-hit",
+  "area": "status",
+  "name": "Bludgeon hit",
+  "trigger": "a Bludgeon hit lands (statusFx bludgeon): hammer wheel, shake, Armor broken",
+  "current": "onEvent: statusFx bludgeon",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/b.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "b.js",
+  "inGameHook": "onEvent: statusFx bludgeon",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "story-stage",
+  "area": "tutorial-dialogue",
+  "name": "Story stage",
+  "trigger": "a dialogue or conquest match starts with {stage:true}: big portraits, the speaker lit",
+  "current": "playDialogue(id, {stage:true}) / startConquestMatch(..., {stage:true}) → StoryUI.stage(lines, opts)",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/story.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "story.js",
+  "inGameHook": "playDialogue(id, {stage:true}) / startConquestMatch(..., {stage:true}) → StoryUI.stage(lines, opts)",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "tile-laid-status-wind",
+  "area": "field",
+  "name": "Tile laid: status, wait, wind",
+  "trigger": "a laid tile sets, ticks (status | wait) and ends in wind",
+  "current": "eqVfx (arena_app.js): floorSet / floorTick / floorEnd",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/w2.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "w2.js",
+  "inGameHook": "eqVfx (arena_app.js): floorSet / floorTick / floorEnd",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "fx-tf20-gator",
+  "area": "field",
+  "name": "Gator Channels: the channels fill",
+  "trigger": "the fight starts on Map 6: Deep Water on 2 slots a side",
+  "current": "tf20Vfx: fieldTick gatorChannels (ev.cols)",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/tf20.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "tf20.js",
+  "inGameHook": "tf20Vfx: fieldTick gatorChannels (ev.cols)",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "fx-tf20-branches",
+  "area": "field",
+  "name": "High Branches: the boughs settle",
+  "trigger": "the fight starts on Map 18: High Ground on 2 slots a side",
+  "current": "tf20Vfx: fieldTick highBranches (ev.cols)",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/tf20.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "tf20.js",
+  "inGameHook": "tf20Vfx: fieldTick highBranches (ev.cols)",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "fx-tf20-mudflats",
+  "area": "field",
+  "name": "Mud Flats: the Ebb bares the mud",
+  "trigger": "each Ebb on Map 13: Mud on 2 slots a side (a unit there sinks in)",
+  "current": "tf20Vfx: fieldTick mudFlats (empty slots)",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/tf20.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "tf20.js",
+  "inGameHook": "tf20Vfx: fieldTick mudFlats (empty slots)",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "fx-tf20-stalactites",
+  "area": "field",
+  "name": "Stalactites: one drops on a unit",
+  "trigger": "a round on Map 9, 1 in 4: 2 to a unit, its slot Rubble",
+  "current": "tf20Vfx: fieldTick stalactites (ev.uid)",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/tf20.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "tf20.js",
+  "inGameHook": "tf20Vfx: fieldTick stalactites (ev.uid)",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "fx-tf20-timberfall",
+  "area": "field",
+  "name": "Timberfall: a redwood comes down",
+  "trigger": "a round on Map 12, 1 in 4: 4 to both units of a column, both slots Rubble",
+  "current": "tf20Vfx: fieldTick timberfall (ev.uids, ev.col)",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/tf20.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "tf20.js",
+  "inGameHook": "tf20Vfx: fieldTick timberfall (ev.uids, ev.col)",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "fx-tf20-chill",
+  "area": "field",
+  "name": "Desert Chill: the night freezes",
+  "trigger": "each night round on Map 20: a unit a side gets a freeze counter",
+  "current": "tf20Vfx: fieldTick desertChill (ev.uid)",
+  "quality": "good — live look, registered in the Lab",
+  "priority": 3,
+  "themeNotes": "FIXB-TOOLS (2026-12-18, TESTDEBT4-B38): added to the inventory; the Lab manifest registered it earlier without this row.",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "tools/effects-lab/manifest/tf20.js"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "tf20.js",
+  "inGameHook": "tf20Vfx: fieldTick desertChill (ev.uid)",
+  "added": "2026-12-18"
  }
 ]

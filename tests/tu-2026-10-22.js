@@ -22,12 +22,12 @@ function fnSrc(name){
 }
 
 // --- 1. Profile on the phone's Home menu
-ok(TEXT['ui.home-profile'] === 'Profile' && typeof TEXT['ui.home-profile-sub'] === 'string', '1. TX keys ui.home-profile / ui.home-profile-sub');
+ok(TEXT['ui.home-profile'] === 'Profile', '1. TX keys ui.home-profile (2026-12-18 FIXB-TOOLS: ui.home-profile-sub went unused with UIUX1-C)');
 ok(/TX\('ui\.home-profile'\)/.test(src) && /k: 'profile'[^\n]*switchTab\('profile'\)/.test(src), '1. Profile is a place of the shell (the Home note went to the rail and the More sheet in UIUX1-C)');
 ok(!/note-profile/.test(tpl), '1. the old Home note CSS is gone');
 for(const c of ['de','es','fr','id','it','ja','ko','pt','ta','tl','zh-Hans','zh-Hant']){
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8'));
-  ok(d['Profile'] && d[TEXT['ui.home-profile-sub']], `1. ${c} translates both lines`);
+  ok(d['Profile'], `1. ${c} translates the line`);
 }
 
 // --- 2. the start map

@@ -35,7 +35,7 @@ ok(rd('bramblewood-fx-c.js').includes('!t.getBoundingClientRect().width'), '4. t
 ok(app.includes('function rel2FirstMapHint()') && app.includes("'rel2_map0_hint'"), '4. first map view after Tutorial II says the next step');
 // 5. texts: every rel2 key in the table and in all 12 packs
 const keys = [...txt.matchAll(/"(ui\.rel2-[a-z0-9-]+)": "([^"]*)"/g)];
-ok(keys.length >= 8, '5. ' + keys.length + ' rel2 texts');
+ok(keys.length >= 7, '5. ' + keys.length + ' rel2 texts'); // 2026-12-18 (FIXB-TOOLS): ui.rel2-murgle-keys removed, unused since UIUX1-C
 for(const code of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){
   const pack = JSON.parse(rd('lang/' + code + '.json')); const miss = keys.filter(k=> !pack[k[2].replace(/^[^\p{L}\p{N}{]+/u, '')] && !pack[k[2]]);
   ok(!miss.length, '5. ' + code + ' misses ' + miss.map(k=> k[1]).join(', '));

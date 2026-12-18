@@ -12,8 +12,9 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 const app = rd('arena_app.js'), tpl = rd('arena_template.html');
 ok(/\/\/ NAV3:BEGIN[\s\S]*function nav3Layout\(\)[\s\S]*\/\/ NAV3:END/.test(app) && /\/\* NAV3:BEGIN[\s\S]*\/\* NAV3:END \*\//.test(tpl), 'NAV3 blocks in the game and the template');
 ok(/id="layoutSelect"/.test(tpl) && /v === 'B' \|\| v === 'C' \? v : 'A'/.test(app), 'the Settings Layout select; A is the default (UIUX1-A)');
-{ const T = rd('bramblewood-texts.js'); const keys = ['road', 'cards', 'layout-a', 'layout-b', 'layout-c', 'quit-again'].map(k=> 'ui.nav3-' + k);
-  ok(keys.every(k=> T.includes('"' + k + '"')), 'the 6 TX keys');
+// 2026-12-18 (FIXB-TOOLS): ui.nav3-cards removed (unused since UIUX1-A)
+{ const T = rd('bramblewood-texts.js'); const keys = ['road', 'layout-a', 'layout-b', 'layout-c', 'quit-again'].map(k=> 'ui.nav3-' + k);
+  ok(keys.every(k=> T.includes('"' + k + '"')), 'the 5 TX keys');
   const en = keys.map(k=> (T.match(new RegExp('"' + k + '": "([^"]*)"')) || [])[1]);
   const bad = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].filter(c=>{ const p = JSON.parse(rd('lang/' + c + '.json')); return !en.every(e=> p[e]); });
   ok(!bad.length, 'every key translated in all 12 packs' + (bad.length ? ' (missing: ' + bad.join(',') + ')' : '')); }
