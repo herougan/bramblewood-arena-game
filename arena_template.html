@@ -16512,6 +16512,8 @@ html[data-layout="A"] #homeNavBtn, html[data-layout="A"] #ui14MapNavBtn, html[da
 html[data-layout="A"] .topbar .settings-wrap{position:static; order:9; width:0; height:0;}
 html[data-layout="A"] #nav3Coins{display:inline-flex; height:34px;} html[data-layout="A"] #nav3Coins svg{width:16px; height:16px;}
 html[data-layout="A"] .topbar .energy-pill{height:34px !important;}
+/* 2026-12-18 (TESTFIX1218B): the energy pill is a button: 44 px tap target on a phone */
+@media (max-width:640px), (pointer:coarse){ html[data-layout="A"] .topbar .energy-pill{height:44px !important; min-width:44px; margin:0 2px;} }
 html[data-layout="A"] #nav3Avatar{margin:2px 0; display:inline-flex; order:8; width:40px; height:40px; min-width:40px; padding:0; justify-content:center; align-items:center; border-radius:50%;}
 html[data-layout="A"] .topbar:not(:has(.pb-back))::before{content:none;}
 html[data-layout="A"] body[data-tab="home"] .topbar::before{content:'Bramblewood'; display:block; position:static; inset:auto; flex:1 1 0; font:800 17px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink); background:none; border:0; box-shadow:none; z-index:auto;}
@@ -16536,6 +16538,8 @@ html[data-layout="A"] body.conquest-full #appWrap.cq-hud:not(.cq-no-tabs) #view-
 @media (min-width:768px){
   html[data-layout="A"]{--n3-rail:92px;}
   html[data-layout="A"] #appWrap{padding-left:var(--n3-rail);}
+  /* 2026-12-18 (TESTFIX1218B): the rail is hidden in a fight, so its gutter goes too (the board kept its old width) */
+  html[data-layout="A"] body.bw-in-match #appWrap, html[data-layout="A"] body.pg-has-vs #appWrap{padding-left:0;}
   html[data-layout="A"] .wrap{padding-bottom:34px;}
   html[data-layout="A"] #nav3Tabs{top:0; right:auto; width:var(--n3-rail); height:auto; flex-direction:column; justify-content:flex-start; gap:6px; padding:64px 8px 8px; border-top:0; border-right:1px solid var(--surface-border); box-shadow:2px 0 10px rgba(0,0,0,.18);}
   html[data-layout="A"] #nav3Tabs button{flex:0 0 auto; width:100%; min-height:56px; border-radius:12px;}
