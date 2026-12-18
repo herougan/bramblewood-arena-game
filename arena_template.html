@@ -14804,6 +14804,13 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 .fs-sec.fs-kinds .ux-kind{width:100%; min-height:44px; justify-content:flex-start; text-align:left;}
 .fs-sec .ux-cx-level{display:flex; flex-direction:column; gap:4px;} .fs-sec .ux-cx-level .chip{width:100%; min-height:44px;}
 .cx-tab > span{font-weight:800;}
+/* 2026-12-18 (UIUX1-B, review): the ladder has its own full-width row on a panel (readable on the wood), counts in --ink; dark glyphs in the sheet get a light halo */
+.ib-bar{flex-wrap:wrap;} .ib-primary{flex:1 1 100%; order:-1;}
+.cx-ladder{background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:3px 4px;}
+.cx-ladder.has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);}
+.cx-rung{color:var(--ink); font-size:11px;} .cx-rung .cx-rn{color:var(--ink);} .cx-rung[hidden]{display:none;}
+:root[data-theme="dark"] .fs-kinds .ux-kind img.emoji{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .fs-kinds .ux-kind img.emoji{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);} }
 .ux-cx-kinds{display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin:0 0 10px;}
 .ux-kind-chips{display:flex; gap:6px; flex-wrap:wrap; flex:1 1 auto; min-width:0;}
 .ux-kind, .ux-lv{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(255,255,255,.06)); color:var(--ink); font:700 12.5px/1.1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap;}
@@ -16473,7 +16480,7 @@ body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{paddi
   #codexBody > .nav2-rail #codexToolbar > *{flex:none; width:100%; min-width:0; box-sizing:border-box;}
   #codexBody > .nav2-rail #codexToolbar > .u4-switch{width:auto;}
   #codexBody > .nav2-rail .ux-cx-kinds{flex-wrap:wrap; margin:0;}
-  #codexBody > .nav2-rail .ib-bar{flex-direction:column; align-items:stretch; margin:0;} #codexBody > .nav2-rail .cx-ladder{flex-wrap:wrap; overflow:visible;} #codexBody > .nav2-rail .ib-icons{margin:0; justify-content:space-between;} /* 2026-12-18 (UIUX1-B) */
+  #codexBody > .nav2-rail .ib-bar{flex-direction:column; align-items:stretch; margin:0;} #codexBody > .nav2-rail .ib-primary{flex:0 0 auto;} #codexBody > .nav2-rail .cx-ladder{flex-wrap:wrap; overflow:visible;} #codexBody > .nav2-rail .ib-icons{margin:0; justify-content:space-between;} /* 2026-12-18 (UIUX1-B) */
 }
 @media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);}
   /* 2026-12-16 (package CONQ1): on a wide screen the floating bar (two rows) lay over the World chip and the first map chips, and over the 🧭 / ⛶ buttons: both start below it */

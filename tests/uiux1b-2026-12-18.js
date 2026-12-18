@@ -19,6 +19,17 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
       const rungs = await pg.evaluate(()=> [...document.querySelectorAll('.cx-rung')].map(b=> b.dataset.rung));
       const order = await pg.evaluate(()=> RARITY_DEFS.map(r=> r.key));
       ok(rungs.length >= 5 && rungs.every((k, i, a)=> !i || order.indexOf(a[i - 1]) < order.indexOf(k)), `${w}: rarity gems in rank order (${rungs.length})`);
+      { // review fixes: every gem with cards is visible and on top; the count reads at 4.5:1 in both themes
+        const g = await pg.evaluate(()=> [...document.querySelectorAll('.cx-rung:not([hidden])')].map(b=>{ b.scrollIntoView({inline: 'center', block: 'nearest'}); const r = b.getBoundingClientRect(); const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return {k: b.dataset.rung, top: !!t && t.closest('.cx-rung') === b, lab: !!b.getAttribute('aria-label') && !!b.title, shown: r.width > 4}; }));
+        ok(g.length >= 1 && g.every(x=> x.top && x.lab && x.shown), `${w}: ${g.length} gems visible, on top, labelled (${g.filter(x=> !x.top).map(x=> x.k)})`);
+        ok(await pg.evaluate(()=> !document.querySelector('.cx-rung:not([hidden])[data-rung] .cx-rl') || ![...document.querySelectorAll('.cx-rung[aria-pressed="true"]')].length), `${w}: the All state names no rarity`);
+        for(const th of ['light', 'dark']){
+          const cr = await pg.evaluate(th=>{ document.documentElement.dataset.theme = th; const b = document.querySelector('.cx-rung:not([hidden])'), n = b.querySelector('.cx-rn'), L = b.closest('.cx-ladder');
+            const px = c=>{ const m = c.match(/[\d.]+/g).map(Number); return m; }, lum = ([r, g, bl])=>{ const f = v=>{ v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(bl); };
+            const a = lum(px(getComputedStyle(n).color)), bg = lum(px(getComputedStyle(L).backgroundColor)); return (Math.max(a, bg) + .05) / (Math.min(a, bg) + .05); }, th);
+          ok(cr >= 4.5, `${w}: count contrast ${cr.toFixed(1)} in ${th}`); }
+        await pg.evaluate(()=>{ delete document.documentElement.dataset.theme; });
+      }
       const m = await C.measure(pg, '#view-codex'); ok(m.worded <= 8 && m.maxRow <= 3, `${w}: first screen ${m.worded} worded, longest row ${m.maxRow} (${m.items})`);
       ok(await pg.evaluate(()=> document.querySelectorAll('#view-codex .cx-tab[aria-label]').length >= 4 && document.querySelectorAll('#view-codex .cx-tab > span').length === 1), `${w}: section tabs are icons, one labelled`);
       // long press shows the label bubble and does not click
@@ -39,7 +50,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
       ok(await pg.evaluate(()=> codexFilter.rarity === '' && document.getElementById('cxRarity').value === ''), `${w}: Clear empties the filters`);
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
       ok(await pg.evaluate(()=> !!document.getElementById('codexToolbar').contains(document.getElementById('cxRarity'))), `${w}: controls go home when the sheet closes`);
-      await pg.click('.cx-rung[data-rung="rare"]'); ok(await pg.evaluate(()=> codexFilter.rarity === 'rare'), `${w}: a gem sets the rarity`);
+      const rk = await pg.evaluate(()=> document.querySelector('.cx-rung:not([hidden])').dataset.rung); await pg.click(`.cx-rung[data-rung="${rk}"]`); ok(await pg.evaluate(k=> codexFilter.rarity === k && document.querySelector('.cx-rung[aria-pressed="true"] .cx-rl').offsetWidth > 0, rk), `${w}: a gem sets the rarity and shows its name`);
       for(const k of ['sort', 'more']){ await pg.click(`[data-ib="${k}"]`); await pg.waitForTimeout(300); const r = await C.measure(pg, '.bw-sheet'); ok(r.maxRow <= 3, `${w}: ${k} sheet longest row ${r.maxRow}`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); }
     });
   }
