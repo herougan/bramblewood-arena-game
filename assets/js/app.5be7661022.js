@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd04d5d807ff7', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
+const BUILD_ID = 'efe7d3967904', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21605,7 +21605,7 @@ function mapBossWire(map, body, fresh){
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
   const calm = reducedMotion(), first = !seen[map.id]; let tries = 0;
   const go = ()=>{ if(!el.isConnected || currentTab !== 'play') return;
-    if(++tries < 40 && (mapTitleHold() || storyWindowUp() || document.querySelector('.map-veil, .map-travel-ghost, .fxg-title-stage') || (typeof matchState !== 'undefined' && matchState))) return setTimeout(go, 400);
+    if(++tries < 40 && (mapTitleHold() || storyWindowUp() || (typeof matchState !== 'undefined' && matchState))) return setTimeout(go, 400);
     const main = document.getElementById('conquestMain'); if(main){ el.style.marginTop = Math.max(0, Math.round(main.clientHeight / 2 - el.offsetHeight / 2 - 24)) + 'px';   const r = el.getBoundingClientRect(), m = main.getBoundingClientRect(); main.scrollBy({top: (r.top + r.height / 2) - (m.top + m.height / 2), behavior: calm ? 'auto' : 'smooth'}); }
     if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); try{ seen[map.id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} } };
   setTimeout(go, 700);
