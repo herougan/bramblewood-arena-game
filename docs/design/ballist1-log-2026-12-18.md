@@ -61,3 +61,16 @@ then decks rebuilt from the new lists under the skirmish choice rules. Not used:
 - Proposals: docs/design/ballist1-lists-2026-12-18.json; apply input docs/balance/ballist1-fixes.jsonl (skirmish_pass apply, 9 decks); decisions
   BALLIST1-1..3 in the proposals (to record on apply).
 - Apply dry run (scratch tree only): `node tools/skirmish_pass.js apply --fixes=ballist1-fixes` applied 9 fixes, decks read back 9 / 9 as measured.
+
+## Applied (coordinator 12-18: "Apply it now on ballist1"; rule bend allowed: BALLIST1-4)
+- Merged batch-1023e (ffa6b368c: docs/action-items.md, tools/report/roadmap_png.py only). Lists: Storm Reef + Leopard Seal, Narwhal; The
+  Watchtowers + Snowy Owl (snow-owl-sentinel: no cost elsewhere: same pack, budget unchanged, K14 identical, Map 38 keeps 15 first-met cards);
+  map-pools.json equals the measured file; forge maps (leopard-seal 32 -> 21, narwhal-lancer 43 -> 21), --check current; `skirmish_pass apply
+  --fixes=ballist1-fixes` 9 / 9 read back; page rebuilt (00105e4a4).
+- Re-measure of the applied tree (trial commits with the tree of 00105e4a4; runs 50223852070 A 7300, 50223875938 B 9100, 50223898639 fresh
+  18121218; tags ballist1-applied-*): row for row the proposal reads (315 / 315 on each seed). Maps 0-20 main A 132 / 137 / 0, B 129 / 138 / 0,
+  fresh 128 / 135 / 0 (side 14 / 14 / 1, 14 / 14 / 1, 13 / 14 / 1); Maps 21-40 main A 68 / 71 / 46, B 65 / 68 / 49, fresh 60 / 65 / 48 (side
+  3 / 3 / 3, 3 / 3 / 3, 3 / 4 / 3).
+- Checks on the applied tree: philosophy/check.js, skalign/check.js 40 and K14 (every fight) identical to base; card-pass passes; budget2 fails
+  its base line (cinder-stoker, glass-frog, red-panda, salp, sabretooth-fossil, dire-wolf-fossil: same 6 cards as base); smoke 6 passed + 1
+  cached. Decisions BALLIST1-1..4 recorded; CHANGELOG with the cards' names; D1b row updated.
