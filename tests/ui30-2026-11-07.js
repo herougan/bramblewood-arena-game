@@ -106,7 +106,13 @@ async function browser(){
         const subs = CONQUEST_MAPS.filter(m=> mpIsSub(m.id)).map(m=>{ pk1OpenMapCards(m.id); const k = document.querySelectorAll('#pk1MapCardsOverlay .ui30-sugg').length; document.getElementById('pk1McClose').click(); return k; });
         return {out, subPills: subs.reduce((a, b)=> a + b, 0), subs: subs.length}; })()`);
       ok(scan.out.length >= 25 && scan.out.every(x=> x.pills === 0), `@${w} #16 (MAPUI2: was every main map has a Sugg. Intro pill) no New! / carried tile wears Suggested (${scan.out.filter(x=> x.pills).map(x=> x.id).join(',') || 'none'})`);
-      ok(scan.out.some(x=> x.tiles > 0), `@${w} #16 a pick no card has shows as its own tile (${scan.out.filter(x=> x.tiles).map(x=> x.id).join(',')})`);
+      // 2026-12-18 (TESTFIX1218C): MAPS4060-DATA1 gave Maps 23 and 24, the last main maps without one, a skill-table row (m23 Pitchfork; m24 Hoard, Stem, Armourer), and a map
+      // with a row takes no Sugg. Intro (MAPUI2 #8), so no live map has such a pick now; the tile is checked on Map 0 with its row cleared and a pick no card has (Dragon Lightning)
+      const inj = await pg.evaluate(`(()=>{ const m = mainConquestMaps().find(x=> !x.reserved).id, n = mapNumberOf(m), had = MAP_INTRO_SUGG[m], cfg0 = mapFocusCfg; let t = [];
+        mapFocusCfg = Object.assign({}, cfg0 || {}, {[n]: []}); MAP_INTRO_SUGG[m] = [{skill: 'dragonLightning', why: 'test'}];
+        try{ pk1OpenMapCards(m); t = [...document.querySelectorAll('#pk1MapCardsOverlay #ui19McSkills .ui30-sugg-tile')].map(x=> x.dataset.ui19Skill); document.getElementById('pk1McClose').click(); }
+        finally{ mapFocusCfg = cfg0; if(had) MAP_INTRO_SUGG[m] = had; else delete MAP_INTRO_SUGG[m]; } return {m, t}; })()`);
+      ok(inj.t.includes('dragonLightning'), `@${w} #16 a pick no card has shows as its own tile (${inj.m} with no table row: ${inj.t.join(',') || 'none'}; live: ${scan.out.filter(x=> x.tiles).map(x=> x.id).join(',') || 'none'})`);
       ok(scan.subs > 0 && scan.subPills === 0, `@${w} #16 sub-maps show no pill (${scan.subs} checked)`);
       // #14, #7
       // 2026-11-18 (TESTFIX): FOLD5 took Tribe Delivery off the Bee Drone (no card carries it now); the badge is checked on a def that has it

@@ -12906,7 +12906,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mp:2-A-3': 'muskrat-reedgatherer', // 2026-12-13 (CONSIST1): Map 4 Lilypad Reach 2-A-3 Beaver Dam: a pack card new on the map's list (GD-5 house pattern of Maps 0-21) (was pond-algae, first obtainable on a later map)
   'mp:2-A-4': 'raft-spider', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mo:0-B-2': 'firetail-trickster', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
-  'mo:0-B-3': 'stoat-cutthroat', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
+  'mo:0-B-3': 'carrion-fly-swarm', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list; 2026-12-18 (TESTFIX1218C): was stoat-cutthroat, off the Old Bramble list since MAPS4060-DATA1; now the fight's showcase, an own rare of the map (same rarity share)
   'm2:m2-c1': 'kraken-spawnling', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mj:10-A-2': 'coral-reef-shark', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mj:10-A-3': 'humpback-elder', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
