@@ -6020,5 +6020,10 @@
  "More": "더보기",
  "Search": "검색",
  "Filters": "필터",
- "Show {n} cards": "카드 {n}장 보기"
+ "Show {n} cards": "카드 {n}장 보기",
+ "Next stop": "다음 지점",
+ "Places": "장소",
+ "Raid boss health {n}%": "레이드 보스 체력 {n}%",
+ "Egg hatches in {t}": "알이 {t} 후 부화",
+ "An egg is ready to hatch": "부화할 알이 있어요"
 }

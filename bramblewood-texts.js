@@ -4767,7 +4767,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uiux1b-filters": "Filters",
   "ui.uiux1b-show": "Show {n} cards",
   "ui.uiux1b-clear": "Clear",
-  "ui.uiux1b-go-deck": "Go to Deck"
+  "ui.uiux1b-go-deck": "Go to Deck",
+  "ui.uiux1c-next": "Next stop",
+  "ui.uiux1c-places": "Places",
+  "ui.uiux1c-chip-raid": "Raid boss health {n}%",
+  "ui.uiux1c-chip-egg": "Egg hatches in {t}",
+  "ui.uiux1c-chip-egg-ready": "An egg is ready to hatch",
+  "ui.uiux1c-chip-claim": "{n} ready to claim"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

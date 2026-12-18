@@ -6018,5 +6018,10 @@
  "More": "その他",
  "Search": "検索",
  "Filters": "絞り込み",
- "Show {n} cards": "{n}枚を表示"
+ "Show {n} cards": "{n}枚を表示",
+ "Next stop": "次の地点",
+ "Places": "場所",
+ "Raid boss health {n}%": "レイドボスの体力 {n}%",
+ "Egg hatches in {t}": "卵は {t} 後にかえる",
+ "An egg is ready to hatch": "卵がかえる準備ができました"
 }

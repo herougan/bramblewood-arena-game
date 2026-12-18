@@ -6018,5 +6018,10 @@
  "More": "Iba pa",
  "Search": "Hanapin",
  "Filters": "Mga filter",
- "Show {n} cards": "Ipakita ang {n} card"
+ "Show {n} cards": "Ipakita ang {n} card",
+ "Next stop": "Susunod na hinto",
+ "Places": "Mga lugar",
+ "Raid boss health {n}%": "Health ng raid boss {n}%",
+ "Egg hatches in {t}": "Mapipisa ang itlog sa {t}",
+ "An egg is ready to hatch": "May itlog na handang mapisa"
 }

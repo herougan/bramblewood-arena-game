@@ -6017,5 +6017,10 @@
  "More": "Más",
  "Search": "Buscar",
  "Filters": "Filtros",
- "Show {n} cards": "Ver {n} cartas"
+ "Show {n} cards": "Ver {n} cartas",
+ "Next stop": "Próxima parada",
+ "Places": "Lugares",
+ "Raid boss health {n}%": "Salud del jefe de incursión {n} %",
+ "Egg hatches in {t}": "El huevo eclosiona en {t}",
+ "An egg is ready to hatch": "Un huevo está listo para eclosionar"
 }
