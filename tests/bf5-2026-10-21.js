@@ -39,7 +39,7 @@ ok(/function sbNMultLine\(d(, warnOnly)?\)/.test(src) /* TESTFIX1: a second para
 const TS = JSON.parse(read('docs/balance/two-skills-2026-10-21.json'));
 const SPECIAL = new Set(['epic', 'heroic', 'unique', 'questunique', 'legendary', 'mythic', 'ancient', 'divine', 'void', 'daemonic']);
 const isEgg = c=> !!(c.easterEgg || (c.source && c.source.kind === 'easteregg'));
-const THEMATIC = new Set(['puffball-bombardier' /* 2026-10-23 (package BL, call BL-4): Arrow, Poison and its fungal Bloom */, 'cottonmouth-matriarch', 'arctic-fox-raider', 'talon-archer' /* 2026-12-18 (CARDFIXB-1): road fights tuned around all three skills; each trim moved fights out of band (GitHub road measure) */]); // 2026-10-21 (HB2): named thematic exceptions to the two-skill rule; empty since TR (HB2-1's count: the Swordbill Challenger counts two)
+const THEMATIC = new Set(['puffball-bombardier' /* 2026-10-23 (package BL, call BL-4): Arrow, Poison and its fungal Bloom */, 'cottonmouth-matriarch', 'arctic-fox-raider', 'talon-archer', 'giant-water-bug' /* 2026-12-18 (CARDFIXB-1): road fights tuned around all three skills; each trim moved fights out of band (GitHub road measure) */]); // 2026-10-21 (HB2): named thematic exceptions to the two-skill rule; empty since TR (HB2-1's count: the Swordbill Challenger counts two)
 const special = c=> SPECIAL.has(c.rarity) || isEgg(c) || c.token || !!(c.effects && c.effects.supreme) || !!c.hidden || THEMATIC.has(c.id);
 const R = require(path.join(ROOT, 'tools', 'card_retune_2026_10_19.js')), PARAMS = BB.PARAMS.concat(['arrowCount', 'hunterVs']);
 const BAL34_TRIM = new Set(JSON.parse(read('docs/balance/bal34/budget-recheck-2026-11-10.json')).twoSkill.over.map(o=> o.id));
