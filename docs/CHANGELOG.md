@@ -1,3 +1,6 @@
+## 2026-12-18 (UIUX1-D): Conquest map
+- Stops show the fight's leader as a round portrait, cleared ones a tick; a stop opens a bottom sheet (enemy faces, flavour, cost, gold Fight; Details for sweep, drops, admin); the boss sits in mist at the top of the trail, lit and centred once unlocked, with a one-time mist-lifting reveal (a fade under reduced motion). 3 texts x 12 packs; tests/uiux1d-2026-12-18.js; shots in docs/screens/uiux1d/.
+
 ## 2026-12-18 Package REF4160 - the series reference for Maps 41-60 (proposal; nothing in the game changed)
 - **Reference:** `docs/balance/ref4160/series-ref-21-40.json`, the 8 best decks (6+ copies apart) from the cards the game gives through Map 40, Yeti Chieftain leading, Lv 7.5; 40 starts hill-climbed and ranked on the Maps 31-40 curve fights on GitHub (gauntlet.yml runs 50253574602 / 50259265306). Method and commands: `tools/ref4160/series_ref.js` (pool, seeds, run, rank, pick, tally, measureFight), repeatable for 61-80.
 - **Measured (Maps 41-49, 72 fights, 400 games, seeds 7300 / 9100 / fresh):** series reference 85% mean (no leader 77, the Map 40 road deck 72, today's per-map reference 43 on stale 12-03 decks); against the REF4160-1 line in band / within 10 / beyond 20: 5/9/44, 7/10/42, 6/7/45. Too hard: 41-6, 43-3, 43-8. Proposal and next steps: `docs/balance/ref4160/ref4160-2026-12-18.md`.
