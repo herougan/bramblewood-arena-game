@@ -8083,6 +8083,7 @@ function fullCardHTML(defId, liveCard, opts){
   const hv = liveCard ? eng28HoverDef(d, liveCard) : null; // ENG28 (2026-11-07, owner 22:16 #4): the printed card, its spent one-shots marked used
   const lines = describeEffects(hv ? hv.def : d, liveCard, {terse:true}); // 2026-10-21 (package UI3): no species / Wait / damage-type lines
   if(hv) hv.spentLines.forEach(l=> lines.push(l));
+  if(opts.sklead) lines.push(escapeHtml(TX('ui.sklead1-tag') + ': ' + TX('ui.sklead1-tip'))); // 2026-12-19 (PIPS5, owner: "It's supposed to be listed in its skills"): display only, no skill or rule
   const [rA, rB] = rarityStops(d.rarity||'common');
   const mechLine = inferMechanicLine(d);
   const abilityHTML = lines.length
@@ -8381,7 +8382,7 @@ function castleHoverHTML(hqSide){
       // all skills as is"): a unit on the board shows its card as printed (its Attack and Health at its level, every skill it was printed with);
       // what happened to it in this fight (damage, buffs, statuses, a lost skill) stays on its tile. Only its own hit log is still added.
       const liveForLog = liveCardFromHoverEl(el);
-      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null /* 2026-11-07 (UI24 #2) */, logUid: liveForLog ? liveForLog.uid : null, showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList') /* 2026-11-18 (UI60) */, lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null /* 2026-10-21 (package ED) */, line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || '' /* 2026-10-30 (CS-C) */});
+      const html = fogEl ? fogPopHTML(fogEl) : /^cond/.test(el.dataset.fieldhover || '') ? fieldCondHoverHTML(el.dataset.fieldhover.slice(5)) : el.dataset.fieldhover ? fieldHoverHTML() : hqSide ? castleHoverHTML(hqSide) : fullCardHTML(el.getAttribute('data-defid'), null, {draftDef: (typeof editorPreviewDraft !== 'undefined' && editorPreviewDraft && el.closest && el.closest('#cePreview')) ? editorPreviewDraft : null /* 2026-11-07 (UI24 #2) */, logUid: liveForLog ? liveForLog.uid : null, sklead: !!((el.closest('.board-card') || el).querySelector && (el.closest('.board-card') || el).querySelector('.ab-sklead')) /* 2026-12-19 (PIPS5) */, showPitchYield: isHandTile, showLevel: !!matchState || !!el.closest('#myDeckPool, #myDeckList') /* 2026-11-18 (UI60) */, lookClass, shownLevel: el.dataset.shownLevel != null && el.dataset.shownLevel !== '' ? +el.dataset.shownLevel : null /* 2026-10-21 (package ED) */, line: (el.closest('[data-pop-line]') || {dataset:{}}).dataset.popLine || '' /* 2026-10-30 (CS-C) */});
       if(!html) return;
       pop.innerHTML = html;
       pop.classList.toggle('show-levels', !!el.closest('.show-levels, #nestGrid, #forgePool'));
@@ -11345,19 +11346,23 @@ function abilityBadges(d, bopts){
   // with dataset.i unset, so a card re-rendered between ticks restarted while the others carried on, and they drifted apart. Now the
   // overflow set is split into pages of maxSlots pips and EVERY slot flips to the next page together; the shown page comes from one
   // shared tick counter (BADGE_CYCLE_TICK), so a re-render lands on the same page as every other card. Interval 2 s -> 3 s.
+  // PIPS5 (2026-12-19): the lit pips share ONE gold pill, here too: the pill is fixed beside the strip, which cycles only the unlit ones
+  const pip5 = b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`, lit5 = b=> /p2-on|tide-live|zeit-live|cower-live/.test(b) && !/tide-hand-off|is-spent/.test(b), act5 = out.filter(lit5);
+  const pill5 = act5.length ? `<span class="badge-pill" data-n="${act5.length}">${act5.map(pip5).join('')}</span>` : '';
   if(out.length > maxSlots){
-    const pages = []; for(let i = 0; i < out.length; i += maxSlots) pages.push(out.slice(i, i + maxSlots));
+    const rest5 = out.filter(b=> !lit5(b)), cap5 = Math.max(1, maxSlots - (act5.length ? 1 : 0));
+    if(act5.length && rest5.length <= cap5) return `<div class="badges badge-slots">${rest5.map(pip5).join('')}${pill5}</div>`;
+    const pages = []; for(let i = 0; i < rest5.length; i += cap5) pages.push(rest5.slice(i, i + cap5));
     const shown = BADGE_CYCLE_TICK % pages.length;
-    const slots = []; for(let j = 0; j < maxSlots; j++) slots.push(`<span class="abadge badge-cycle${pages[shown][j] == null ? ' is-gone' : ''}"${j === 0 ? ` title="${out.length} skills, cycling"` : ''}>${pages.map((pg, p)=> `<span class="bc-item${p === shown ? ' is-shown' : ''}${pg[j] == null ? ' is-empty' : ''}">${pg[j] == null ? '' : pg[j]}</span>`).join('')}</span>`);
-    return `<div class="badges badge-slots has-cycle">${slots.join('')}</div>`;
+    const slots = []; for(let j = 0; j < cap5; j++) slots.push(`<span class="abadge badge-cycle${pages[shown][j] == null ? ' is-gone' : ''}"${j === 0 ? ` title="${rest5.length} skills, cycling"` : ''}>${pages.map((pg, p)=> `<span class="bc-item${p === shown ? ' is-shown' : ''}${pg[j] == null ? ' is-empty' : ''}">${pg[j] == null ? '' : pg[j]}</span>`).join('')}</span>`);
+    return `<div class="badges badge-slots has-cycle">${slots.join('')}${pill5}</div>`;
   }
   // 2026-10-15 (user: "Why do those enemy cards have that slim weird & grey rectangle where their ability context icons would be.
   // Is that 'Bounty'?"): yes — on the board the opponent's Bounty shows as the Lumber bubble and its 🏆 slot is hidden, which left
   // the strip's empty pill behind. A strip holding only the Bounty is marked so the CSS hides the whole strip with it.
   const onlyBounty = out.every(b=> /class="ab-bounty"/.test(b));
   // PIPS5 (2026-12-19, owner 03:01): the active pips (lit condition pips, a live Tide, a lit zeitgeber) sit side by side in their order inside ONE gold pill; the rest stay outside it, before
-  const pip5 = b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`, lit5 = b=> /p2-on|tide-live|zeit-live|cower-live/.test(b) && !/tide-hand-off|is-spent/.test(b), act5 = out.filter(lit5);
-  if(true) return `<div class="badges badge-slots${onlyBounty ? ' only-bounty' : ''}">${out.filter(b=> !lit5(b)).map(pip5).join('')}${act5.length ? `<span class="badge-pill" data-n="${act5.length}">${act5.map(pip5).join('')}</span>` : ''}</div>`;
+  if(true) return `<div class="badges badge-slots${onlyBounty ? ' only-bounty' : ''}">${out.filter(b=> !lit5(b)).map(pip5).join('')}${pill5}</div>`;
   const pills = out.map(b=>`<span class="abadge${ui11IconOnly(b)}">${b}</span>`);
   // 2026-09-29, per explicit request ("depending on how many symbols there are, they might have
   // to stack on each other. If > 8 symbols, they start stacking on two rows"): keep a single row
