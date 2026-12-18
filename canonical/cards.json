@@ -7379,8 +7379,7 @@
           "bleed": 3
         }
       }
-    },
-    "unattainable": true
+    }
   },
   {
     "id": "clownfish-scout",
@@ -9705,7 +9704,6 @@
   },
   {
     "id": "trickster-fox",
-    "unattainable": true,
     "name": "Trickster Fox",
     "icon": "\ud83e\udd8a",
     "cost": 1,
@@ -9737,7 +9735,7 @@
     "source": {
       "kind": "pack",
       "tier": 4,
-      "map": "mt"
+      "map": "m6"
     },
     "creatorNote": "2026-10-19 (card pass, package CB): source: 16-2 Pinecone Drop (skirmish, The Pinewood Taiga) (it fights there; 3 fight(s) field it). 2026-10-19 retune (v5 L/10): was 3/7 (well under: 2A+H+S 43.8% -> 70.8% of N 29.66). 2026-10-19 halve (BF5): was 5/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/5. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/11 -> 2/12. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 2/15 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 113%! L3 105%! L10 98%.",
     "levelBonus": {
@@ -27512,7 +27510,6 @@
     "numericId": 526,
     "uuid": "2ef16e96-c4e3-4218-9778-dd4990ad5a1f",
     "id": "buzzed-chipmunk",
-    "unattainable": true,
     "name": "Buzzed Chipmunk",
     "icon": "\u2615",
     "cost": 1,
@@ -27534,7 +27531,7 @@
     "source": {
       "kind": "pack",
       "tier": 1,
-      "map": "mw"
+      "map": "mcm"
     },
     "flavor": "Third cup. Fourth? Who is counting. Not the chipmunk.",
     "art": "art/cards/buzzed-chipmunk.png",
@@ -43452,7 +43449,6 @@
       "map": "m6"
     },
     "kind": "baby",
-    "unattainable": true,
     "levelBonus": {
       "3": {
         "health": 1
