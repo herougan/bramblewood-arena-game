@@ -75,10 +75,11 @@ const MAPS = G.CONQUEST_MAPS;
 // tools/opt/ref_decks.js) instead of the map's reference deck: `measure 40 --ref=ref2 --tag=ref2`. 'map' (the default) is the usual deck.
 const RP = require(path.join(ROOT, 'tools', 'opt', 'ref_pool.js')); // BAL6: per-map reference sets
 const REF_SET = (()=>{ const v = opt('ref', null) || (argv.includes('--ref') ? argv[argv.indexOf('--ref') + 1] : null); if(!v || v === 'map') return null;
+  if(v === 'fave') return v; // 2026-12-18 (package EVAL2): the Fave set, 8 decks a map (tools/eval2/fave_decks.js measureFight; --bite adds the field bite)
   if(!G.REF_DECK_SETS[v] && !RP.toolSetIds(ROOT).includes(v)) throw new Error('--ref: no reference set ' + v + ' (known: ' + G.refSetIds().concat(RP.toolSetIds(ROOT)).join(', ') + ')'); return v; })();
 // 2026-10-27 (package BAL6, K17): a per-map set (docs/balance/ref/ref-pool.json, "decks" by map) is not baked into the game; its map's deck goes
 // in as the trial deck, which plays at the Map reference's level (referencePlayerLevel)
-const REF_TOOL_SET = REF_SET && !G.REF_DECK_SETS[REF_SET] ? RP.loadSet(ROOT, REF_SET) : null;
+const REF_TOOL_SET = REF_SET && REF_SET !== 'fave' && !G.REF_DECK_SETS[REF_SET] ? RP.loadSet(ROOT, REF_SET) : null;
 
 // ---- the fights
 const mains = MAPS.filter(m=> !m.sub);
@@ -185,6 +186,7 @@ function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
 // as the skirmish editor's win-rate panel; it also gives the fight its leader grants, which this tool's copy had commented out)
 function measure(f, node, games, seed0, deckOverride){
   node = node || f.n; G.NODE_MAP_HINT.set(node, f.map);
+  if(REF_SET === 'fave' && !deckOverride) return require('./eval2/fave_decks.js').measureFight(G, f, node, games, seed0 || 9100, {bite: argv.includes('--bite')}); // EVAL2
   if(!deckOverride && REF_TOOL_SET) deckOverride = RP.deckFor(REF_TOOL_SET, G.referenceDeckFor(f.map, node).mapNo); // BAL6: a per-map set
   const r = G.simulateReferenceFight(f.map, node, games, {seed0: seed0 || 9100, deck: deckOverride || null, refSet: REF_SET}); // BAL6: with a deck in hand the game ignores refSet (referenceFightSetup), so a per-map set plays its deck // PREF: --ref=ref2 plays that reference set
   return {win: Math.round(r.wins / games * 1000) / 10, loss: Math.round(r.losses / games * 1000) / 10, rounds: r.avgRounds == null ? null : Math.round(r.avgRounds * 10) / 10,
