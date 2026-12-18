@@ -9,4 +9,6 @@ const KNOWN = ['echo-matriarch', 'otter-angler', 'bramble-sprout', 'venomlord-se
 // 2026-12-17 (BALROAD14, owner 12-17 "you can try to overbalance the cards there abit"): road-map cards lifted on purpose to about 101-108% of N (at most +15% of
 // 3A+H). 2026-12-18 (BALROAD16-4): read from their own list, tools/pipeline/config.json refit.roadLifts (card, map, reason, package; not the owner-card list)
 KNOWN.push(...(require('../../tools/pipeline/config.json').refit.roadLifts || []).map(l=> l.card).filter(id=> !KNOWN.includes(id)));
+// 2026-12-18 (BUDGET11): non-owner cards held under the 60% floor because card power at their map puts them in or over their rarity band (tools/pipeline/config.json refit.heldUnder)
+KNOWN.push(...(require('../../tools/pipeline/config.json').refit.heldUnder || []).map(l=> l.card).filter(id=> !KNOWN.includes(id)));
 module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };

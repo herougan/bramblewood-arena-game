@@ -1,0 +1,347 @@
+{
+ "_about": "2026-12-18 BUDGET11: the 11 cards tests/budget2-2026-10-31.js listed under their band (cap 1 at or below 60% of N at Level 1). Card power: node tools/card_balance.js 400 --v3 --scope=all --only=<id> --workers=1 (400 basic + 400 advanced games, seed 2211, one card at a time; raw lines docs/balance/budget11/card-power-runs.jsonl, rows folded into docs/balance/bal25/card-power.json). Lifts at most +15% of 3A+H at every level (BALROAD16), skills, names, wording and level tables unchanged. Use of N: tools/budget3/lib_2026_12_03.js (bramblewood-budget.js through tools/skill_costs.js).",
+ "whyOut": {
+  "non-fossil four": "SKMAP1-CARDS (12-12) tuned them by card power inside the budget band at their obtain maps then; MAPS3 (12-13, commit 96db97887, obtain maps regenerated) moved those maps past 40: cinder-stoker 21 -> 45 (Rimefire Springs), glass-frog 32 -> 52 (Jungle River), red-panda 21 -> 47 (Bamboo Forest), salp 43 -> 56 (The Open Blue); +0.2 N a map put each under 60%. card-obtain-maps.json is current (regenerated 12-18, no change).",
+  "fossils": "SKMAP2-CARDS (12-13, commit 9d1b75c1c) made them deliberately weak (owner 12-13 17:11: no budget fit, intended-weak, on the owner-card list, not as test skips); budget2 exempts only named owner-card groups (FOLD9B, PRICE1), so they show."
+ },
+ "cards": {
+  "cinder-stoker": {
+   "decision": "BUDGET11-1",
+   "ownerCard": false,
+   "roadFights": [],
+   "before": {
+    "stats": "1/6",
+    "winRate": 32.5,
+    "advRate": 3.9,
+    "power": 18.2,
+    "expected": 36.2,
+    "forBudget": -18,
+    "verdict": "weak",
+    "band": [
+     35,
+     60
+    ],
+    "map": 45,
+    "useOfN": 53.4,
+    "N": 23.43,
+    "games": 400,
+    "played": 400
+   },
+   "after": {
+    "stats": "1/7",
+    "winRate": 46.3,
+    "advRate": 5.4,
+    "power": 25.9,
+    "expected": 36.2,
+    "forBudget": -10.3,
+    "verdict": "ok",
+    "band": [
+     35,
+     60
+    ],
+    "map": 45,
+    "useOfN": 57.6,
+    "N": 23.43,
+    "games": 400,
+    "played": 400
+   },
+   "change": "1/6 -> 1/7 (Level 10 2/10 -> 2/11), +11.1% of 3A+H at Level 1",
+   "outcome": "card power weak -> in band; 57.6% of N, the 60% floor needs 1/8 (+22%, past the cap): held under, named"
+  },
+  "glass-frog": {
+   "decision": "BUDGET11-2",
+   "ownerCard": false,
+   "roadFights": [
+    "52-1..52-7 Jungle River (mjr), 2-4 copies each (Map 52, past the tuned road of Maps 0-40)"
+   ],
+   "before": {
+    "stats": "3/6",
+    "winRate": 37.5,
+    "advRate": 7.8,
+    "power": 22.7,
+    "expected": 39.8,
+    "forBudget": -17.1,
+    "verdict": "ok",
+    "band": [
+     35,
+     60
+    ],
+    "map": 52,
+    "useOfN": 52,
+    "N": 28.86,
+    "games": 400,
+    "played": 400
+   },
+   "change": "none (held 3/6; 3/7 tried and reverted)",
+   "outcome": "held 3/6: card power already in its band (37.5%, common 35-60) and no lift inside the 15% cap reaches the 60% floor (3/9 needed, +20%; 3/8 read strong); 3/7 moved Map 52 away from its targets on seed 7300. Guardian is priced 0 (4-round rule, never measured) while +2 Health on its Guardian body moves the basic rate 25 points: the budget miss is Guardian's price.",
+   "tried": {
+    "3/8": {
+     "stats": "3/8",
+     "winRate": 62.8,
+     "advRate": 14.1,
+     "power": 38.4,
+     "expected": 39.8,
+     "forBudget": -1.4,
+     "verdict": "strong",
+     "band": [
+      35,
+      60
+     ],
+     "map": 52,
+     "useOfN": 58.9,
+     "N": 28.86,
+     "games": 400,
+     "played": 400
+    },
+    "3/7": {
+     "stats": "3/7",
+     "winRate": 56.8,
+     "advRate": 11.4,
+     "power": 34.1,
+     "expected": 39.8,
+     "forBudget": -5.7,
+     "verdict": "ok",
+     "band": [
+      35,
+      60
+     ],
+     "map": 52,
+     "useOfN": 55.4,
+     "N": 28.86,
+     "games": 400,
+     "played": 400
+    }
+   },
+   "road": {
+    "how": "GitHub road-measure.yml, only mjr, maxmap 52, 400 games, seed 7300: run 50224472851 (base be6e0c3be, 3/6) and run 50224721148 (44bc15cf2, 3/7); docs/balance/skirmish-pass-budget11-{before,after}-7300.jsonl",
+    "rows": [
+     {
+      "code": "52-1",
+      "name": "Hoatzin Bank",
+      "kind": "skirmish",
+      "target": 30,
+      "win3_6": 48.8,
+      "win3_7": 53
+     },
+     {
+      "code": "52-2",
+      "name": "Piranha Shallows",
+      "kind": "skirmish",
+      "target": 28,
+      "win3_6": 68.3,
+      "win3_7": 76.3
+     },
+     {
+      "code": "52-3",
+      "name": "Muddy Bend",
+      "kind": "skirmish",
+      "target": 26,
+      "win3_6": 60.3,
+      "win3_7": 64.5
+     },
+     {
+      "code": "52-4",
+      "name": "The Swiftlet Cave",
+      "kind": "elite",
+      "target": 24,
+      "win3_6": 47.5,
+      "win3_7": 55.3
+     },
+     {
+      "code": "52-5",
+      "name": "Tapir Ford",
+      "kind": "skirmish",
+      "target": 22,
+      "win3_6": 42.5,
+      "win3_7": 44
+     },
+     {
+      "code": "52-6",
+      "name": "The Eel Pool",
+      "kind": "elite",
+      "target": 20,
+      "win3_6": 44.5,
+      "win3_7": 44.8
+     },
+     {
+      "code": "52-7",
+      "name": "The Old Coil",
+      "kind": "miniboss",
+      "target": 12,
+      "win3_6": 46.5,
+      "win3_7": 45.5
+     }
+    ],
+    "read": "Map 52 is past the tuned road (Maps 0-40) and already too easy (reference wins 42-68 against targets 12-30); at 3/7 the reference won 3.6 points more on average (51.2 -> 54.8; 52-2 +8.0, 52-4 +7.8), the wrong way. The Map 52 reference deck holds no Glass Frog."
+   }
+  },
+  "red-panda": {
+   "decision": "BUDGET11-3",
+   "ownerCard": false,
+   "roadFights": [],
+   "before": {
+    "stats": "3/8",
+    "winRate": 42.3,
+    "advRate": 8.9,
+    "power": 25.6,
+    "expected": 44.8,
+    "forBudget": -19.2,
+    "verdict": "weak",
+    "band": [
+     45,
+     68
+    ],
+    "map": 47,
+    "useOfN": 57.7,
+    "N": 36.39,
+    "games": 400,
+    "played": 400
+   },
+   "after": {
+    "stats": "3/9",
+    "winRate": 53.5,
+    "advRate": 9.4,
+    "power": 31.5,
+    "expected": 44.8,
+    "forBudget": -13.3,
+    "verdict": "ok",
+    "band": [
+     45,
+     68
+    ],
+    "map": 47,
+    "useOfN": 60.4,
+    "N": 36.39,
+    "games": 400,
+    "played": 400
+   },
+   "change": "3/8 -> 3/9 (Level 10 4/12 -> 4/13), +5.9% of 3A+H at Level 1",
+   "outcome": "card power weak -> in band (uncommon 45-68); 60.4% of N, inside its band"
+  },
+  "salp": {
+   "decision": "BUDGET11-4",
+   "ownerCard": false,
+   "roadFights": [
+    "56-2 The Drowned Deck (The Open Blue, mj), 1 copy"
+   ],
+   "before": {
+    "stats": "2/7",
+    "winRate": 67.5,
+    "advRate": 25.4,
+    "power": 46.5,
+    "expected": 40.4,
+    "forBudget": 6.1,
+    "verdict": "strong",
+    "band": [
+     35,
+     60
+    ],
+    "map": 56,
+    "useOfN": 55.8,
+    "N": 29.79,
+    "games": 400,
+    "played": 400
+   },
+   "change": "none (held 2/7)",
+   "outcome": "card power strong (67.5%, band 35-60) while the budget reads 55.8%: the test deck holds 8 Salps, and Swarm gains Attack for each ally of its own species, so the measure overrates it; no lift either way: held, named"
+  }
+ },
+ "fossils": {
+  "decision": "BUDGET11-5",
+  "rule": "Fossil family: tag Fossil + refit.ownerCards (owner 12-13 17:11 intended-weak); held, no budget fit",
+  "fresh": {
+   "sabretooth-fossil": {
+    "stats": "2/3",
+    "winRate": 12.4,
+    "advRate": 1.7,
+    "power": 7.1,
+    "expected": 35.3,
+    "forBudget": -28.2,
+    "verdict": "weak",
+    "band": [
+     35,
+     60
+    ],
+    "map": 21,
+    "useOfN": 40.9,
+    "N": 22.03,
+    "games": 400,
+    "played": 400
+   }
+  },
+  "cached": {
+   "dire-wolf-fossil": {
+    "stats": "1/4",
+    "winRate": 15.9,
+    "advRate": 1.6,
+    "power": 8.8,
+    "expected": 35.3,
+    "forBudget": -26.5,
+    "verdict": "weak",
+    "map": 21,
+    "source": "cached: docs/balance/bal25/card-power.json (SKMAP2-CARDS 12-13, at today's stats)"
+   },
+   "trilobite-fossil": {
+    "stats": "1/3",
+    "winRate": 17.1,
+    "advRate": 1.6,
+    "power": 9.4,
+    "expected": 35.3,
+    "forBudget": -25.9,
+    "verdict": "weak",
+    "map": 21,
+    "source": "cached: docs/balance/bal25/card-power.json (SKMAP2-CARDS 12-13, at today's stats)"
+   },
+   "ammonite-fossil": {
+    "stats": "1/5",
+    "winRate": 18.1,
+    "advRate": 1.6,
+    "power": 9.9,
+    "expected": 35.3,
+    "forBudget": -25.4,
+    "verdict": "weak",
+    "map": 21,
+    "source": "cached: docs/balance/bal25/card-power.json (SKMAP2-CARDS 12-13, at today's stats)"
+   },
+   "raptor-fossil": {
+    "stats": "2/2",
+    "winRate": 16.9,
+    "advRate": 1.6,
+    "power": 9.3,
+    "expected": 35.3,
+    "forBudget": -26,
+    "verdict": "weak",
+    "map": 21,
+    "source": "cached: docs/balance/bal25/card-power.json (SKMAP2-CARDS 12-13, at today's stats)"
+   },
+   "megalodon-fossil": {
+    "stats": "2/1",
+    "winRate": 19.4,
+    "advRate": 1.8,
+    "power": 10.6,
+    "expected": 37.1,
+    "forBudget": -26.5,
+    "verdict": "weak",
+    "map": 32,
+    "source": "cached: docs/balance/bal25/card-power.json (SKMAP2-CARDS 12-13, at today's stats)"
+   },
+   "mammoth-fossil": {
+    "stats": "1/6",
+    "winRate": 17.4,
+    "advRate": 1.5,
+    "power": 9.5,
+    "expected": 37.1,
+    "forBudget": -27.6,
+    "verdict": "weak",
+    "map": 32,
+    "source": "cached: docs/balance/bal25/card-power.json (SKMAP2-CARDS 12-13, at today's stats)"
+   }
+  },
+  "roadFights": "Maps 30, 31, 33, 37 (Tar Pits, Bone Canyon, Kelp Forest, Frozen Fjord) as written; unchanged"
+ },
+ "budget2After": "tests/budget2-2026-10-31.js check 2 names cinder-stoker, glass-frog, salp (held under: tools/pipeline/config.json refit.heldUnder) and the 7 fossils (owner intended-weak). docs/balance/budget11/tests-budget2-heldunder-fossils.patch (2 test lines: known-out-of-band reads refit.heldUnder; budget2 skips owner cards tagged Fossil) makes it 33/33 (run in this session).",
+ "otherUses": {
+  "cinder-stoker": "in PRO / BPRO decks of m22 (Map 45) and m9 (Map 54), canonical/pro-skirmishes.json; no road fight or road reference deck",
+  "red-panda": "no road fight, reference or PRO deck"
+ }
+}
