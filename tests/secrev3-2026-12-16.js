@@ -50,7 +50,9 @@ const read = f=> { try{ return fs.readFileSync(path.join(ROOT, f), 'utf8'); }cat
   ok(/^-- ROLLBACK/.test(rb) && /perform public\.market_copy_put\(x\.seller_id, x\.card_id, x\.escrow\)/.test(rb) && /drop column if exists escrow/.test(rb) && /drop function if exists public\.dispute_live_match/.test(rb),
     '1. the rollback hands escrowed copies back first, then restores the live definitions');
   ok(fs.existsSync(path.join(ROOT, 'supabase/proposed/secrev3-2026-12-16-check/check_local.sh')) && /LOCAL TEST ONLY/.test(read('supabase/proposed/secrev3-2026-12-16-check/mock.sql')), '1. the local proof (mock, checks, honest play) is beside it');
-  ok(/SECREV3/.test(read('supabase/proposed/secrev3-2026-12-16.md')) && /NOT applied/i.test(read('supabase/proposed/secrev3-2026-12-16.md')), '1. the record is beside it');
+  // 2026-12-18 (TESTDEBT4): applied on live 12-17 on the owner's "ApplyIt" (decision SECREV3-1, cbec12076); the record says so, with the date and decision
+  const rec3 = read('supabase/proposed/secrev3-2026-12-16.md');
+  ok(/SECREV3/.test(rec3) && (/NOT applied/i.test(rec3) || /Status: \*\*APPLIED 2026-12-\d\d[^*]*\*\*[^.]*decision SECREV3-1/.test(rec3)), '1. the record is beside it (proposed, or applied with its date and decision)');
   if(process.env.SECREV3_PG === '1'){
     const out = cp.execFileSync('bash', [path.join(ROOT, 'supabase/proposed/secrev3-2026-12-16-check/check_local.sh')], {encoding: 'utf8', timeout: 600000});
     const part = (a, b)=> out.slice(out.indexOf(a), b ? out.indexOf(b) : undefined);
