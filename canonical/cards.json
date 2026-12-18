@@ -28225,7 +28225,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 1,
-    "health": 2,
+    "health": 3,
     "rarity": "common",
     "species": [
       "Insect"
@@ -42833,7 +42833,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 1,
-    "health": 1,
+    "health": 2,
     "rarity": "common",
     "species": [
       "Insect"
