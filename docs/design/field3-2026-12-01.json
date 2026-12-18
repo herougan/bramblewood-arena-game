@@ -2249,28 +2249,30 @@
   "mapId": "mkf",
   "name": "Kelp Forest",
   "pool": [
-   "dark",
    "tide",
    "twilight",
-   "midsummer"
+   "slippery",
+   "tangledRoots",
+   "crushingDepths"
   ],
   "fights": {
    "70-1": [
-    "dark",
+    "slippery",
     "tide"
    ],
    "70-2": [
     "twilight"
    ],
    "70-3": [
-    "tide",
-    "midsummer"
+    "tangledRoots",
+    "slippery"
    ],
    "70-4": [
     "tide"
    ],
    "70-5": [
-    "dark"
+    "slippery",
+    "crushingDepths"
    ],
    "70-6": [
     "tide",
@@ -2280,7 +2282,7 @@
   "boss": {
    "node": "70-7",
    "picks": [
-    "dark",
+    "slippery",
     "tide",
     "twilight"
    ],

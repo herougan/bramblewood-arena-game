@@ -4664,21 +4664,23 @@
    "map": 33,
    "name": "Kelp Forest",
    "pool": [
-    "dark",
     "tide",
     "twilight",
-    "midsummer"
+    "slippery",
+    "tangledRoots",
+    "crushingDepths"
    ],
    "fights": {
     "70-1": {
      "fields": [
-      "dark",
+      "slippery",
       "tide"
      ],
      "rules": {
-      "dark": "dark",
+      "slippery": 30,
       "tide": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -4706,12 +4708,12 @@
     },
     "70-3": {
      "fields": [
-      "tide",
-      "midsummer"
+      "tangledRoots",
+      "slippery"
      ],
      "rules": {
-      "tide": true,
-      "phase": "day",
+      "tangledRoots": true,
+      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4741,11 +4743,14 @@
     },
     "70-5": {
      "fields": [
-      "dark"
+      "slippery",
+      "crushingDepths"
      ],
      "rules": {
-      "dark": "dark",
+      "slippery": 30,
+      "crushingDepths": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -4778,16 +4783,17 @@
     },
     "70-7": {
      "fields": [
-      "dark",
+      "slippery",
       "tide",
       "twilight"
      ],
      "tuned": [],
      "rules": {
-      "dark": "dark",
+      "slippery": 30,
       "tide": true,
       "twilight": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
