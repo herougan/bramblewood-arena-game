@@ -101,6 +101,7 @@ ok(used.every(id=> ctx.FIELD_KIND_LOOK[id]), '6. the look table names every plac
 ok(/'wildfireSweep', 'fieldKind' \/\* FIELDKINDS2: fkVfx \*\/\]\.includes\(ev\.field\)/.test(app) && /try\{ fkVfx\(ev\); \}catch\(e\)\{\}/.test(app), '6. the look: fkVfx plays it, the generic field tick does not');
 ok(/\{ const fk = fkLogText\(ev, nm\); if\(fk\) return fk; \}/.test(app) && /fieldKindRows\(r, defs\)\.forEach\(row=> rows\.push\(row\)\)/.test(app), '6. wired: the log chain and fieldConditionRows');
 ok(/function fieldRowState\(key\)\{ if\(key === 'boon' \|\| \/\^fk-\/\.test\(key\)\)/.test(app), '6. a field kind\'s row is known from the start (a deck can be built for it)');
+ok(/ev\.type === 'lumber' && ev\.rule && !ev\.fieldKind && r\.lumberEvery/.test(app), '6. a Beaver\'s Lumber does not teach the Timber Fair row (Maps 11 / 12 have both)');
 ok(/fieldConditionRows\(fr \|\| \{\}, matchFieldKindDefs\(m\)\)/.test(app) && /fieldKindDefsOf\(node\.deck, myDeckCounts\)/.test(app), '6. the fight and the preview pass the decks (a `when` a card can bring)');
 
 console.log(fail ? `fieldkinds2: ${fail} of ${n} checks failed` : `fieldkinds2: all ${n} checks passed`);

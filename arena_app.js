@@ -23468,7 +23468,7 @@ function matchFieldKindDefs(m){ try{ return m && m.players ? fieldKindDefsOf(m.p
 function fkIcon(id){ return (FIELD_KIND_LOOK[id] || ['🌿'])[0]; }
 function fkLogText(ev, nm){
   if(!ev) return null;
-  if((ev.type === 'lumber' || ev.type === 'stone') && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
+  if(ev.type === 'lumber' && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
     : TX(ev.side === 'A' ? 'ui.fk-log-lumber-you' : 'ui.fk-log-lumber-foe', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), n: ev.amount}))};
   if(ev.type !== 'fieldTick' || ev.field !== 'fieldKind') return null;
   const o = {kind: TX('ui.fk-' + ev.fk + '-name'), name: nm(ev.defId)}, icon = fkIcon(ev.fk) + ' ';
@@ -23607,7 +23607,7 @@ function noteFieldEvent(ev){
   else if(ev.type === 'evaded' && ev.reason === 'ashy') hit = markFieldRow(r.ashy ? 'ashy' : 'ashyAfter');
   else if((ev.type === 'psychic' && ev.dampened) || ev.type === 'dampened') hit = markFieldRow('psychicDampener'); // 2026-10-17
   else if(ev.type === 'quiet') hit = markFieldRow('quietContemplation'); // 2026-10-19 (package RV)
-  else if(ev.type === 'lumber' && ev.rule && r.lumberEvery) hit = markFieldRow('lumberEvery'); // the Arena's Lumber Rush / Timber Fair (2026-10-17)
+  else if(ev.type === 'lumber' && ev.rule && !ev.fieldKind && r.lumberEvery) hit = markFieldRow('lumberEvery'); // the Arena's Lumber Rush / Timber Fair (2026-10-17); not a field kind's Lumber (FIELDKINDS2)
   if(hit){ const p = document.getElementById('fieldCondCard'); if(p){ p.classList.add('has-new'); try{ fxHook('fieldReveal', p); }catch(e){} } }
 }
 // The terrain pill on the board became a field card on the enemy's side (2026-10-14): see fieldCondCardHTML.
@@ -57897,7 +57897,7 @@ function fieldTickRowKey(ev, r){
   if(ev && ev.type === 'bossGimmick') return bossGimmickRowKey(ev.gimmick); // CONTENT11 (2026-11-05): the boss gimmick's card
   // 2026-11-30 (package VFX5): the rows that act by other events (the live ones light in vfx5EnvLive, the rest with the upkeep)
   if(ev && ev.type === 'statusFx') return ev.kind === 'frostbite' ? 'frostbite' : ev.kind === 'surge' ? 'bossSurge' : null;
-  if(ev && (ev.type === 'lumber' || ev.type === 'stone') && ev.fieldKind) return 'fk-' + ev.fieldKind; // FIELDKINDS2 (2026-12-18): Lumber a field kind pays
+  if(ev && ev.type === 'lumber' && ev.fieldKind) return 'fk-' + ev.fieldKind; // FIELDKINDS2 (2026-12-18): Lumber a field kind pays
   if(ev && ev.type === 'lumber') return ev.cause === 'windfall' ? 'windfall' : null;
   if(ev && ev.type === 'roundStart') return r && r.enemyOre && (ev.round | 0) >= 2 ? 'enemyOre' : null;
   if(ev && ev.type === 'tide') return ev.moonpull ? null : r && r.highTide ? 'highTide' : 'tide';

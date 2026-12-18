@@ -31,6 +31,22 @@ The owner asked for two kinds (12-18): both-sides kinds ("beavers get 1 lumber o
 
 Map ref per seed, Maps 21-40: A 116 / 119 / 10 (seed 7300) and 110 / 113 / 11 (seed 9100); B 85 / 91 / 35 and 81 / 85 / 36. In both variants, no fight in Maps 0-40 leaves its band on either seed. Since the 28-4 / 30-4 fix, no fight crosses from above its band to below it. Side fights move under 3 points. Maps 0-20 are the same in A and B.
 
+## FIELDKINDS2: A in the game, and the held-out seed C (2026-12-18)
+
+The owner picked A (FIELDKINDS2-1). `tools/field3_apply.py` folds `placement.json` into `canonical/map-fields.json` (`tools/fieldkinds2m/apply.py --check` in `tests/fieldkinds2-2026-12-18.js`).
+
+- **Kinds that fit no card, taken off (24 fights):** a both-sides kind with no matching card in the fight's CPU deck, the Map reference or the map's 8 Fave decks: beaverLumber on Map 0 (0-1..0-4), kelpCover on Map 6 (all 7), crabShell on 2-1, 2-2, 9-3, 9-7, 62-2, 62-4, frogChorus on 2-A-2, 2-A-4, 28-1, 28-2, 28-3, 28-6, 28-7 (each map's `fieldkinds2` note in `placement.json`). The same 40 games before and after on both lenses (seed 7300, win / loss / rounds identical on all 24): `nofit/`.
+- **The engine trims** (FIELDKINDS1 review) play the placed kinds event for event as before (200 whole fights compared, each kind with and without its weather).
+- **Seed C** (held out, K = 131071, 400 games a fight, Map reference, run 50323767653 on `fieldkinds2-try`, tag `fk2-c`): main road fights, in band / within 10 / beyond 20.
+
+| | A, seed 7300 | A, seed 9100 | **A, seed C** |
+|---|---|---|---|
+| Maps 0-20 (142) | 134 / 139 / 0 | 131 / 140 / 0 | **129 / 135 / 0** |
+| Maps 21-40 (139) | 116 / 119 / 10 | 110 / 113 / 11 | **105 / 110 / 10** |
+
+  Seed C reads 2-5 fights lower on Maps 0-20 and 5-11 lower on Maps 21-40 than A's two seeds (about the push-to-push noise of 400 games, plus C not being a seed A was picked on). Worst on C: 30-7 +55, 36-3 +47, 39-7 +43.5, 32-6 +43 (the deck-work fights named below), 21-4 -30, 21-2 -27. Rows: `docs/balance/skirmish-pass-fk2-c.jsonl` and its summary.
+- **What players see:** an Environment card per kind (Map 25: `docs/screens/fieldkinds2/fk2-m25-env-1366.webp`, `fk2-m25-env-390.webp`, dark: `fk2-m25-env-1366-dark.webp`, `fk2-m25-env-390-dark.webp`).
+
 ## The too-easy maps (Map ref gap = mean of win - target over the map's fights; Fave gap = mean of win - its line)
 
 | Map | Map ref: before / A / B | Fights in band: before / A / B | Fave gap: before / A / B |

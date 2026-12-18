@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '467a267c33e7', BUILD_CARD_HASH = '9882031b42973a25cfacd8e362475494bf60b9af5f74e2b3fd995a9b0b017bdd';
+const BUILD_ID = 'e566e6bcbd66', BUILD_CARD_HASH = '9882031b42973a25cfacd8e362475494bf60b9af5f74e2b3fd995a9b0b017bdd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -15777,7 +15777,7 @@ function matchFieldKindDefs(m){ try{ return m && m.players ? fieldKindDefsOf(m.p
 function fkIcon(id){ return (FIELD_KIND_LOOK[id] || ['🌿'])[0]; }
 function fkLogText(ev, nm){
   if(!ev) return null;
-  if((ev.type === 'lumber' || ev.type === 'stone') && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
+  if(ev.type === 'lumber' && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
     : TX(ev.side === 'A' ? 'ui.fk-log-lumber-you' : 'ui.fk-log-lumber-foe', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), n: ev.amount}))};
   if(ev.type !== 'fieldTick' || ev.field !== 'fieldKind') return null;
   const o = {kind: TX('ui.fk-' + ev.fk + '-name'), name: nm(ev.defId)}, icon = fkIcon(ev.fk) + ' ';
@@ -15880,7 +15880,7 @@ function noteFieldEvent(ev){
   else if(ev.type === 'evaded' && ev.reason === 'ashy') hit = markFieldRow(r.ashy ? 'ashy' : 'ashyAfter');
   else if((ev.type === 'psychic' && ev.dampened) || ev.type === 'dampened') hit = markFieldRow('psychicDampener');
   else if(ev.type === 'quiet') hit = markFieldRow('quietContemplation');
-  else if(ev.type === 'lumber' && ev.rule && r.lumberEvery) hit = markFieldRow('lumberEvery');
+  else if(ev.type === 'lumber' && ev.rule && !ev.fieldKind && r.lumberEvery) hit = markFieldRow('lumberEvery');
   if(hit){ const p = document.getElementById('fieldCondCard'); if(p){ p.classList.add('has-new'); try{ fxHook('fieldReveal', p); }catch(e){} } }
 }
 const WIND_TEXT = {windy: TX('ui.fx-windy'), gale: TX('ui.fx-gale')};
@@ -39749,7 +39749,7 @@ function fieldTickRowKey(ev, r){
   if(ev && ev.type === 'boonFire') return 'boon';
   if(ev && ev.type === 'bossGimmick') return bossGimmickRowKey(ev.gimmick);
   if(ev && ev.type === 'statusFx') return ev.kind === 'frostbite' ? 'frostbite' : ev.kind === 'surge' ? 'bossSurge' : null;
-  if(ev && (ev.type === 'lumber' || ev.type === 'stone') && ev.fieldKind) return 'fk-' + ev.fieldKind;
+  if(ev && ev.type === 'lumber' && ev.fieldKind) return 'fk-' + ev.fieldKind;
   if(ev && ev.type === 'lumber') return ev.cause === 'windfall' ? 'windfall' : null;
   if(ev && ev.type === 'roundStart') return r && r.enemyOre && (ev.round | 0) >= 2 ? 'enemyOre' : null;
   if(ev && ev.type === 'tide') return ev.moonpull ? null : r && r.highTide ? 'highTide' : 'tide';

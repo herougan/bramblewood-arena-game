@@ -2578,3 +2578,13 @@ The six Maps 0-20 fields that lay tiles (owner's design session 12-13). Code: `t
 
 ### 2026-12-18 (UIUX1-D): Conquest map boss reveal [CSS]
 ✅ live. A locked boss sits in layered drifting fog with two red eyes at the top of the trail; on the first open with him unlocked the fog slides off to both sides, the eyes light and the name lands (reduced motion: a fade). CSS animations only (transform / opacity, no per-frame JS, no filter on cards). Hook: `mapBossWire`; lab entry `map-boss-reveal-uiux1d` (manifest/uiux1d.js).
+
+## 2026-12-18 additions (package FIELDKINDS2): the field kinds on the board
+The engine's `FIELD_KINDS` placed on Maps 1-40 (`rules.fieldKinds`). Code: `fieldKindRows` / `fkLogText` / `fkVfx` in `arena_app.js` (FIELDKINDS2 block); no new cue: each reuses the status's own.
+
+| Moment (trigger) | What shows | Off |
+|---|---|---|
+| A kind's Environment card | one card per kind (its icon on the kind's biome colour, the rule on three lines); ⏱ for a round kind, ⬆️ for an arrival kind | - |
+| An arrival kind (`fieldTick fieldKind`, `hook:'spawn'`) | its card lights at once (`vfx5EnvLive`); the unit floats the kind's icon and +1/+1, +2 ❤️, +1 ⏳, Wet or Quick! (`trigger`, `waitTickTone`, `drip`, `quick` cues), the `boon-touched` glow | reduced motion: the float only |
+| A round kind (`fieldTick fieldKind`, `hook:'round'`) | its card lights with the upkeep (`envCardsFire`); a heal floats icon +N (`healTone`), Charged Skies' lightning its number (`shockTone`) | as above |
+| Lumber a kind pays (`lumber` with `fieldKind`) | the usual Lumber float; the kind's card lights; Beaver Dams at once, War Chest with the upkeep | - |
