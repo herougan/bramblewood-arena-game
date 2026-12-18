@@ -16843,6 +16843,28 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 @media (prefers-reduced-motion:reduce){ .is-clearable.is-shaking{animation:none;} }
 /* 2026-12-17 (package MAPUI1): the cleared map's ground, sliding away while the new map travels in (mapTravelPlay); a tap on it skips */
 .map-travel-ghost{z-index:51; background-color:var(--map-ground); cursor:pointer;}
+/* UIUX1E:BEGIN 2026-12-19 (package UIUX1-E): the hand fans low with bigger cards and a cost pip each; a left rail of both castles' Health / Lumber / Energy; the right rail's tools are 44 px icons (the board, rules and Pass colour stay) */
+#handStrip > .card-tile[data-handuid]{rotate:calc(var(--fan, 0) * 3deg); translate:0 calc(var(--fan, 0) * var(--fan, 0) * 6px); transform-origin:50% 100%; transition:translate .14s ease, rotate .14s ease;}
+#handStrip > .card-tile[data-handuid].armed, #handStrip > .card-tile[data-handuid]:hover, #handStrip > .card-tile[data-handuid]:focus-visible{rotate:0deg; translate:0 -12px;}
+#handStrip > .card-tile[data-handuid].dragging{rotate:0deg;}
+@media (prefers-reduced-motion:reduce){ #handStrip > .card-tile[data-handuid]{transition:none;} }
+#handStrip .card-tile .costbadge.is-free{opacity:.8;}
+@media (max-width:560px){
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{--match-card-h:120px; --match-card-w:96px; padding-top:18px !important; padding-bottom:20px !important;}
+  #handStrip .card-tile :is(.costbadge, .waitbadge){top:-4px !important; left:-4px !important;}
+}
+#fightRailL{display:none;}
+body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; gap:6px; position:fixed; left:3px; top:230px; z-index:60; pointer-events:none;}
+#fightRailL .fr-side{display:flex; flex-direction:column; gap:2px; padding:3px; border-radius:10px; background:color-mix(in srgb, var(--surface) 82%, transparent); border:1px solid var(--surface-border); box-shadow:0 2px 6px rgba(0,0,0,.25);}
+#fightRailL .fr-foe{border-color:var(--attack);} #fightRailL .fr-me{border-color:var(--health);}
+#fightRailL .fr-chip{display:flex; align-items:center; justify-content:flex-start; gap:2px; min-width:36px; font:800 12px/1.2 'Baloo 2', system-ui, sans-serif; color:var(--ink);}
+#fightRailL .fr-chip i{font-style:normal; font-size:12px;} #fightRailL .fr-chip b{font-weight:800;}
+#nav3FightBar{gap:6px;}
+#nav3FightBar button:not(.n3-pass):not(#n3fSpeed){width:44px; padding:0; font-size:18px;}
+#nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}
+#nav3FightBar #n3fQuit.is-armed{background:var(--attack); color:#fff; border-color:var(--attack);}
+@media (min-width:900px){ #nav3FightBar .n3-pass{max-width:none;} #nav3FightBar button:not(.n3-pass){width:100%;} body.bw-in-match #fightRailL:not([hidden]){left:8px;} }
+/* UIUX1E:END */
 </style>
 
 <!-- Debug account-switch bar (2026-09-23, batch #29, per explicit request: "do a shift debug menu

@@ -47882,6 +47882,9 @@ function renderHand(){
     return cardTileHTML(d, {inPlay:true, size:'compact' /* 2026-10-30 (CS-D) */, hand:{whyNot}, extraClass:`${can?'playable':'unplayable'} ${m.selectedUid===hc.uid?'armed':''} ${canDrag?'draggable-card':''} ${hl}${lookModeOk(m) ? p3TileCls(hc.defId, 'tile') : '' /* 2026-12-02 (package PERSONAL3) */}`,
       extraAttrs:`tabindex="0" role="button" aria-label="${escapeAttr(d.name+', '+d.attack+' attack, '+d.health+' health'+(whyNot?' — '+whyNot:''))}" draggable="${canDrag}" data-handuid="${hc.uid}"${whyNot?` data-whynot="${escapeAttr(whyNot)}"`:''}`});
   }).join('');
+  // 2026-12-19 (UIUX1-E): the hand fans low: each card gets its place on the arc (--fan -1..1, CSS tilts and drops it) and a cost pip (a free card shows 0)
+  { const cs = [...strip.querySelectorAll(':scope > .card-tile[data-handuid]')], n = cs.length;
+    cs.forEach((el, i)=>{ el.style.setProperty('--fan', n > 1 ? ((i - (n - 1) / 2) / ((n - 1) / 2)).toFixed(2) : '0'); if(!el.querySelector(':scope > .costbadge')) el.insertAdjacentHTML('afterbegin', '<div class="costbadge is-free" aria-hidden="true">0</div>'); }); }
   ui5TideHandFx(m, strip); // 2026-10-30 (package UI5, W5): red fade-out / green fade-in of a hand card's Tide chip
   applyHandPreviewStats(m, me, strip); // 2026-10-23 (package UI4): blue numbers for what a card would have if played now
   drawFlipNewHandCards(m, strip);
@@ -52740,7 +52743,7 @@ const GUIDED_STEPS = [
   {id:'g-play', stage:1, action:true, text:TX('coach.drag-a-card-onto-the-field'), anchor:()=>{ const h = coachHighlightTile(); return (h && h.classList.contains('playable')) ? h : document.querySelector('#handStrip .card-tile.playable'); } /* 2026-10-18: the hint points at the highlighted card when it can be played */, done:m=> [1].some(p=> ['left','center','right'].some(s=> m.players[p].row[s].length))},
   {id:'g-castle', stage:1, block:true, text:TX('coach.the-enemy-castle-break-it-to'), anchor:()=> hqTileEl('B')},
   // 2026-12-07 (package UXF): after your first card nothing said how a turn ends: a timed tip points at Pass (no lock, no button)
-  {id:'g-pass', stage:1, fadeMs:7000, when:m=> Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('ui.uxf-press-pass'), anchor:()=> document.getElementById('skipZone')},
+  {id:'g-pass', stage:1, fadeMs:7000, when:m=> Date.now() - coachLastClosedAt >= COACH_TIMED_GAP_MS, text:TX('ui.uxf-press-pass'), anchor:()=> fightPassEl()},
   // g-mycastle removed 2026-10-12 (user: "In the tutorial, you talked about my castle health - skip that one").
   // 2026-10-18 (package T, owner: "by then, the player would have played their 2nd card. The CPU MUST play a card in the opposite
   // direction. So the tutorial would show these 2 creatures their 'attacking preview line'"): the step waits for the board that shows
@@ -53127,7 +53130,7 @@ function showCoachTip(tip, anchorEl){
     if(!tip.block && W <= 640 && matchState){ const hud = document.querySelector('#view-play .top-row-controls'), hr = hud && hud.getBoundingClientRect();
       if(hr && hr.height > 0 && y < hr.bottom + 4 && y + bh > hr.top - 4){ y = Math.min(H - bh - 8, hr.bottom + 8); below = true; } }
     // 2026-12-07 (package UXE): on a phone a passive tip that would sit over the board docks as a slim banner between the board and your hand (left of Pass), so it covers no unit and no landing slot; Got it stays a 40 px target
-    if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = document.getElementById('skipZone');
+    if(!tip.block && W <= 640 && matchState){ const bf = document.getElementById('battlefieldEl'), hs = document.getElementById('handStrip'), ps = fightPassEl(); // 2026-12-19 (UIUX1-E): the bar's Pass in layouts A / C
       const br = bf && bf.getBoundingClientRect(), hr = hs && hs.getBoundingClientRect(), pr = ps && ps.getBoundingClientRect(), gd = document.getElementById('dropDiscard'), grr = gd && gd.getBoundingClientRect(); // 2026-12-16 (PERFLAB1): reviewed in the lagscan baseline: one more rect read in the 250 ms tip tick, in the same read block as the others
       if(br && hr && hr.height > 0 && ((y < br.bottom && y + bh > br.top) || y + bh > hr.top + 2 /* 2026-12-08 (UXH): a tip over your hand or Pass (the Wait tip) docks too */)){
         b.style.setProperty('--dock-w', Math.max(200, Math.min(pr && pr.width > 0 && pr.left > W/2 ? pr.left - 6 : W - 8, grr && grr.width > 0 && grr.left > W/3 ? grr.left - 6 : W - 8) - 8)+'px'); /* 2026-12-16 (package PERFLAB1): the banner ends at the Graveyard too (it sat over it: a tap there hit Got it) */ b.classList.add('uxe-dock');
@@ -66377,13 +66380,14 @@ function nav3Mount(){
   document.addEventListener('click', e=>{ if(!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
   // the fight's action bar (A and C): buttons that click the real ones in the HUD, so their wiring and state stay where they are
   const fb = mk('div', 'nav3FightBar'); fb.setAttribute('role', 'toolbar');
-  fb.innerHTML = `<button type="button" data-real="ffBtn" id="n3fSpeed"></button><button type="button" data-real="battleLogHudBtn" id="n3fLog">📜</button><button type="button" data-real="fsBtn" class="n3-c">⤢</button><button type="button" data-real="settingsBtnHud" class="n3-c">⚙️</button><button type="button" id="n3fMore" aria-haspopup="true">⋯</button><button type="button" data-real="skipZone" id="n3fPass" class="n3-pass"></button>`;
+  fb.innerHTML = `<button type="button" data-real="ffBtn" id="n3fSpeed"></button><button type="button" data-real="battleLogHudBtn" id="n3fLog">📜</button><button type="button" data-real="fsBtn" class="n3-c">⤢</button><button type="button" data-real="settingsBtnHud">⚙️</button><button type="button" data-real="quitMatchBtn" id="n3fQuit">🚪</button><button type="button" id="n3fMore" aria-label="${TX('ui.uiux1a-more')}" aria-haspopup="true">⋯</button><button type="button" data-real="skipZone" id="n3fPass" class="n3-pass"></button>`;
   document.body.appendChild(fb);
   const sheet = mk('div', 'nav3Sheet'); sheet.hidden = true; document.body.appendChild(sheet);
   const closeSheet = ()=>{ sheet.hidden = true; };
   fb.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return;
     if(b.id === 'n3fMore'){ if(!sheet.hidden) return closeSheet(); sheet.innerHTML = ['fsBtn', 'settingsBtnHud'].concat(TRC_EXTRA_IDS.filter(x=> x !== 'fsBtn')).map(id=>{ const r = document.getElementById(id); if(!r) return ''; const ico = (r.querySelector('.trc-ico') || r).textContent.trim().slice(0, 2) || '•';
         return `<button type="button" data-real="${id}"><span aria-hidden="true">${escapeHtml(ico)}</span>${escapeHtml(r.getAttribute('aria-label') || r.title || '')}</button>`; }).join(''); sheet.hidden = false; return; }
+    if(b.id === 'n3fQuit' && !b.classList.contains('is-armed')){ b.classList.add('is-armed'); b.textContent = '?'; clearTimeout(b._dis); b._dis = setTimeout(()=>{ b.classList.remove('is-armed'); b.textContent = '🚪'; }, 3500); return; } // 2026-12-19 (UIUX1-E): Quit is an icon; tap twice, never a browser dialog
     const r = document.getElementById(b.dataset.real); if(r) r.click(); setTimeout(nav3FightSync, 60); });
   sheet.addEventListener('click', e=>{ const b = e.target.closest('[data-real]'); if(!b) return; const id = b.dataset.real;
     if(id === 'quitMatchBtn' && !b.classList.contains('is-armed')){ b.classList.add('is-armed'); b.lastChild.textContent = ' ' + TX('ui.nav3-quit-again'); return; } // tap twice to quit
@@ -66391,9 +66395,24 @@ function nav3Mount(){
   document.addEventListener('pointerdown', e=>{ if(!sheet.hidden && !sheet.contains(e.target) && e.target.id !== 'n3fMore') closeSheet(); }, true);
   const vp = document.getElementById('view-play'); if(vp) new MutationObserver(nav3FightSync).observe(vp, {childList: true});
 }
+// 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
+function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && b.offsetParent && !b.hidden) ? b : document.getElementById('skipZone'); }
+// 2026-12-19 (UIUX1-E): the left rail: both castles' Health, their Lumber and Energy, stacked at a glance (the board's own tiles stay as they are); read-only, so it never blocks a drag
+function fightRailSync(){
+  let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
+  if(!on){ if(r) r.hidden = true; return; }
+  if(!r){ r = document.createElement('div'); r.id = 'fightRailL'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', _t('Castle')); document.body.appendChild(r); }
+  const me = viewerHandPid(m), foe = me === 1 ? 2 : 1, hp = pid=>{ const side = pid === 1 ? 'A' : 'B'; return (m.resolving && m.displayHqHp && m.displayHqHp[side] != null) ? m.displayHqHp[side] : m.players[pid].hq.hp; };
+  const chip = (cls, ico, n, label)=> `<span class="fr-chip ${cls}" aria-label="${escapeAttr(label + ': ' + n)}"><i aria-hidden="true">${ico}</i><b>${n}</b></span>`;
+  const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
+    return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + 'Energy') : ''}</div>`; };
+  const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
+  r.hidden = false; const bf = document.getElementById('battlefieldEl'), t = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; if(t > 0) r.style.top = t + 'px';
+}
+setInterval(()=>{ try{ if(document.getElementById('fightRailL') || document.body.classList.contains('bw-in-match')) fightRailSync(); }catch(e){} }, 400);
 function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };
   set('n3fSpeed', e=>{ e.innerHTML = ff ? ff.innerHTML : '⏩'; e.setAttribute('aria-label', ff ? ff.getAttribute('aria-label') || '' : ''); e.hidden = !ff; });
-  set('n3fPass', e=>{ e.textContent = sk ? sk.textContent.replace('⏭', '').trim() : ''; e.hidden = !sk; e.classList.toggle('disabled', !!(sk && sk.classList.contains('disabled'))); });
+  fightRailSync(); set('n3fPass', e=>{ e.textContent = sk ? sk.textContent.replace('⏭', '').trim() : ''; e.hidden = !sk; e.classList.toggle('disabled', !!(sk && sk.classList.contains('disabled'))); });
   fb.querySelectorAll('[data-real]').forEach(b=>{ const r = document.getElementById(b.dataset.real); if(b.id !== 'n3fSpeed' && b.id !== 'n3fPass'){ b.hidden = !r; if(r) b.setAttribute('aria-label', r.getAttribute('aria-label') || r.title || ''); } }); }
 function nav3Sync(){
   try{ nav3Mount(); }catch(e){ console.error('[nav3]', e); }
