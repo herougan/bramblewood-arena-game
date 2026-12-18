@@ -1451,9 +1451,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/uiux1b.md",
    "log": "/home/claude/wt-uiux1b/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T14:29:19",
-   "updated": "2026-12-18T15:43:45",
+   "updated": "2026-12-18T15:48:31",
    "last_log_line": "",
    "review": "SHIP"
   }
