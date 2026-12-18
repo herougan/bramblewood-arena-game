@@ -1577,9 +1577,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/fixb-tools.md",
    "log": "/home/claude/wt-fixb-tools/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T21:01:42",
-   "updated": "2026-12-18T22:42:18",
+   "updated": "2026-12-18T22:49:35",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1591,9 +1591,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/fixb-data.md",
    "log": "/home/claude/wt-fixb-data/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T21:01:44",
-   "updated": "2026-12-18T22:38:40",
+   "updated": "2026-12-18T22:49:35",
    "last_log_line": "",
    "review": "SHIP"
   }
