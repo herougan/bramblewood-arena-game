@@ -74,6 +74,7 @@ const MAPS = G.CONQUEST_MAPS;
 // 2026-10-25 (package PREF, REF-2): --ref=<set> plays a reference set from docs/balance/ref/ (baked into arena_app.js REF_DECK_SETS by
 // tools/opt/ref_decks.js) instead of the map's reference deck: `measure 40 --ref=ref2 --tag=ref2`. 'map' (the default) is the usual deck.
 const RP = require(path.join(ROOT, 'tools', 'opt', 'ref_pool.js')); // BAL6: per-map reference sets
+const REF_ARG = argv.some(a=> a === '--ref' || a.startsWith('--ref=')); // 2026-12-18 (REF4160): any --ref, --ref=map too, turns the series reference off
 const REF_SET = (()=>{ const v = opt('ref', null) || (argv.includes('--ref') ? argv[argv.indexOf('--ref') + 1] : null); if(!v || v === 'map') return null;
   if(v === 'fave') return v; // 2026-12-18 (package EVAL2): the Fave set, 8 decks a map (tools/eval2/fave_decks.js measureFight; --bite adds the field bite)
   if(!G.REF_DECK_SETS[v] && !RP.toolSetIds(ROOT).includes(v)) throw new Error('--ref: no reference set ' + v + ' (known: ' + G.refSetIds().concat(RP.toolSetIds(ROOT)).join(', ') + ')'); return v; })();
@@ -187,6 +188,10 @@ function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
 function measure(f, node, games, seed0, deckOverride){
   node = node || f.n; G.NODE_MAP_HINT.set(node, f.map);
   if(REF_SET === 'fave' && !deckOverride) return require('./eval2/fave_decks.js').measureFight(G, f, node, games, seed0 || 9100, {bite: argv.includes('--bite')}); // EVAL2
+  // 2026-12-18 (package REF4160, SERIES1-1): a fight whose reference map sits in a road series (arena_app.js ROAD_CURVE_SERIES, Map 41+) plays the
+  // series reference, the fixed best decks of the series before (tools/ref4160/series_ref.js measureFight), unless --ref names a set (--ref=map: the map's own deck)
+  if(!deckOverride && !REF_ARG && G.roadCurveSeries){ const S = G.roadCurveSeries(G.referenceDeckFor(f.map, node).mapNo);
+    if(S && S.ref) return require('./ref4160/series_ref.js').measureFight(G, f, node, games, seed0 || 9100, `docs/balance/ref4160/series-ref-${S.ref}.json`); }
   if(!deckOverride && REF_TOOL_SET) deckOverride = RP.deckFor(REF_TOOL_SET, G.referenceDeckFor(f.map, node).mapNo); // BAL6: a per-map set
   const r = G.simulateReferenceFight(f.map, node, games, {seed0: seed0 || 9100, deck: deckOverride || null, refSet: REF_SET}); // BAL6: with a deck in hand the game ignores refSet (referenceFightSetup), so a per-map set plays its deck // PREF: --ref=ref2 plays that reference set
   return {win: Math.round(r.wins / games * 1000) / 10, loss: Math.round(r.losses / games * 1000) / 10, rounds: r.avgRounds == null ? null : Math.round(r.avgRounds * 10) / 10,

@@ -1596,6 +1596,34 @@
    "updated": "2026-12-18T22:49:35",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FIELDKINDS2",
+   "kind": "package",
+   "branch": "fieldkinds2",
+   "worktree": "/home/claude/wt-fieldkinds2",
+   "agent": "",
+   "brief": "/home/claude/briefs/fieldkinds2.md",
+   "log": "/home/claude/wt-fieldkinds2/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T22:58:45",
+   "updated": "2026-12-18T22:58:45",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "ROAD4160-APPLY",
+   "kind": "package",
+   "branch": "road4160-apply",
+   "worktree": "/home/claude/wt-road4160apply",
+   "agent": "",
+   "brief": "docs/balance/road4160/apply.sh",
+   "log": "/tmp/road4160apply.log",
+   "status": "done",
+   "started": "2026-12-18T22:58:56",
+   "updated": "2026-12-18T23:06:44",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
