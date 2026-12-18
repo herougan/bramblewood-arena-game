@@ -21,7 +21,7 @@ Each skill gives the exact size and crop the game uses, the look rules, the gene
 - Direction: `docs/style-guideline.md`. Prompt patterns: `docs/art-style-prompts.md`. Briefs: `docs/art/*-briefs.md`.
 - Card art:
   - `art/cards/<id>.png`: square, 256 px, quantized to 256 colours;
-  - the same PNG as a data URI in that card's `art` field in `canonical/cards.json`;
+  - the path `art/cards/<id>.png` in that card's `art` field in `canonical/cards.json` (SHRINK4, 2026-12-18: never a data URI; `tools/card_art.py` reads and writes it, `--migrate` repairs an old tool's URI);
   - built copies in `assets/cards/*.webp`.
 - Reuse map: `tools/art_reuse_map.py`, `docs/art/art-reuse-map.md`.
 - Rejected art: a card's `artReview {status:'rejected', reason}` (set in the in-game card editor) is the review queue.

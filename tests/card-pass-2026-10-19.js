@@ -95,9 +95,9 @@ const SKMPRICE = new Set(['shellwright-apprentice', 'clownfish-scout', 'mouse-sa
 // 2026-12-13 (package PRICE1, SKMAP1-3 c: Flying x1.19 -> 1.38 from its home-map measure, the in-play fliers re-fit): the owner card it put over is held for his call (decision PRICE1-1; owner cards are never re-fit)
 const PRICE1 = new Set(['eagle-owl-quartermaster']);
 // 2026-12-17 (BALROAD14, owner 12-17 "you can try to overbalance the cards there abit"): Maps 38-40 list cards lifted on purpose to about 101-108% of N
-// (at most +15% of 3A+H; docs/balance/balroad14/lift-2026-12-17.json), on the owner-card list
-const BALROAD14 = new Set(['bar-headed-goose-leader', 'glacier-yak', 'frost-thistle-lynx', 'snowcock', 'alpine-avalanche', 'anvilwhisker-otter', 'cinder-hornet', 'deep-cave-troll', 'geode-scorpion',
-  'land-iguana', 'ember-revenant', 'rimeheart-colossus', 'yeti-chieftain', 'alpha-howler', 'ancient-sloth-titan', 'ash-moth', 'granite-ox-golem']);
+// (at most +15% of 3A+H; docs/balance/balroad14/lift-2026-12-17.json). 2026-12-18 (BALROAD16-4): read from tools/pipeline/config.json refit.roadLifts (card, map,
+// reason, package), BALROAD14's and BALROAD16's road lifts, not the owner-card list
+const BALROAD14 = new Set((require('../tools/pipeline/config.json').refit.roadLifts || []).map(l=> l.card));
 const over = live.filter(c=> band(c) && !BALROAD14.has(c.id) && !PRICE1.has(c.id) && !SKMPRICE.has(c.id) && !ENG52.has(c.id) && !FOLD8.has(c.id) && !OVER_OK.has(c.id) && !CONTENT12.has(c.id) && !FOLD5.has(c.id) && !SKIR3.has(c.id) && !ENG27.has(c.id) && !QUEUE.has(c.id) && !HELD.has(c.id) && !PACK1_OVER.has(c.id) && !HOLD(c.id) && !SKILL2.has(c.id) && !BAL11.has(c.id) && !BAL12.has(c.id) && !BAL14.has(c.id) && !DEC1.has(c.id) && !ENG22.has(c.id) && !ENG21.has(c.id) && !ENG25.has(c.id) && !BAL30.has(c.id) && !FIX10.has(c.id) && !(SCN.budget(c, {level: 1}).ok && SCN.budget(c, {level: lvOf(c)}).ok)).map(c=> `${c.id} ${c.attack}/${c.health}`);
 ok(!over.length, '1. today\'s budget passes for every live card but the owner-call list, the post-balance queue and the held list: ' + over.slice(0, 8).join('; '));
 // the pass's own fits still hold under the costs it was made with (every applied entry back at its prevValue), or the card is queued

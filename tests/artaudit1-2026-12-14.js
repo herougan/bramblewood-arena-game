@@ -10,7 +10,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 const T = fs.mkdtempSync(path.join(os.tmpdir(), 'artaudit1-')), w = (f, d)=>{ fs.mkdirSync(path.dirname(path.join(T, f)), {recursive: true}); fs.writeFileSync(path.join(T, f), d); };
 const uri = 'data:image/png;base64,' + png.toString('base64');
 w('arena_app.js', "const SCENE_OF_MAP = {m1:'meadow'};\nconst ART19_BF = new Set(['m1','mzz']);\nconst MAP_ART_IDS = new Set([\"m1\"]);\nconst FIELD_ART = {\n  rain:{art:'art/fields/rain.png'}, wind:{art:'art/fields/wind.png'}, fog:{art:'art/fields/fog.png'},\n};\n");
-w('canonical/cards.json', JSON.stringify(['a', 'b', 'c', 'd', 'e', 'f'].map(i=> ({id: 'card-' + i, art: i === 'f' ? 'data:image/png;base64,AAAA' : uri}))));
+w('canonical/cards.json', JSON.stringify(['a', 'b', 'c', 'd', 'e', 'f'].map(i=> ({id: 'card-' + i, art: i === 'f' ? 'data:image/png;base64,AAAA' : i === 'e' ? 'art/cards/card-e.png' : uri}  /* SHRINK4 2026-12-18: card-e is the path form (audit reads both) */))));
 ['art/battlefields/m1.png', 'art/maps/m1.png', 'art/scenes/meadow-bg.png', 'art/scenes/meadow-floor.png', 'art/fields/rain.png', 'art/fields/wind.png', 'art/fields/stray-leaf.png'].forEach(f=> w(f, f.includes('stray') ? Buffer.concat([png, Buffer.from('x')]) : png));
 ['a', 'b', 'c', 'd', 'e', 'f'].forEach(i=> w('art/cards/card-' + i + '.png', png));
 fs.mkdirSync(path.join(T, 'docs/art-audit'), {recursive: true});

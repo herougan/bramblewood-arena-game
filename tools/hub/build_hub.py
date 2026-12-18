@@ -23,6 +23,8 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, '.hub')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'hub'))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import card_art  # 2026-12-18 (SHRINK4): card art is a path in cards.json; art_bytes reads both forms
 # 2026-11-07 (package HUB3): the gitignored caches (.fxcat, .vislib) live only in the main checkout, so a worktree finds them there when its own folder
 # has none. Without .vislib the Visual Library page comes from tools/hub/library-fallback.html.
 def _main_checkout():
@@ -158,14 +160,14 @@ print('cards:', len(LIVE), 'of', len(CD['cards']), '· skills', len(CD['skills']
 # 6) Thumbnails: one sprite sheet (cards-thumbs.webp). 2026-12-06 (HUB5X): 80 px (was 96) and only the cards the hub lists, to keep the hub small.
 THUMB = 80
 _assets = {os.path.splitext(f)[0]: f for f in os.listdir(os.path.join(ROOT, 'assets', 'cards'))}
-_thumb_ids = [c['id'] for c in LIVE if c['id'] in _assets or ((_canon.get(c['id']) or {}).get('art') or '').startswith('data:image')]
+_thumb_ids = [c['id'] for c in LIVE if c['id'] in _assets or card_art.art_bytes(_canon.get(c['id']) or {}) is not None]
 cols = 1
 if _thumb_ids:
     import base64, io
     cols = math.ceil(math.sqrt(len(_thumb_ids)))
     sheet = Image.new('RGBA', (cols * THUMB, math.ceil(len(_thumb_ids) / cols) * THUMB), (0, 0, 0, 0))
     for i, cid in enumerate(_thumb_ids):
-        src = os.path.join(ROOT, 'assets', 'cards', _assets[cid]) if cid in _assets else io.BytesIO(base64.b64decode(_canon[cid]['art'].split(',', 1)[1]))
+        src = os.path.join(ROOT, 'assets', 'cards', _assets[cid]) if cid in _assets else io.BytesIO(card_art.art_bytes(_canon[cid]))
         im = Image.open(src).convert('RGBA')
         im = im.resize((THUMB, THUMB), Image.NEAREST if im.size[0] < THUMB else Image.LANCZOS)  # pixel sprites stay crisp (HUB3)
         sheet.paste(im, ((i % cols) * THUMB, (i // cols) * THUMB))

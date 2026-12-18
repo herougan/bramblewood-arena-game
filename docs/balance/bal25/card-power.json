@@ -1745,78 +1745,78 @@
    "rarity": "common",
    "cost": 3,
    "wait": 6,
-   "attack": 8,
-   "health": 28,
+   "attack": 9,
+   "health": 31,
    "skills": [
     "bulwark",
     "slow"
    ],
-   "winRate": 47.4,
-   "advRate": 13.7,
-   "played": 363,
+   "winRate": 34.2,
+   "advRate": 4.9,
+   "played": 177,
    "games": 400,
-   "playedShare": 0.908,
-   "wins": 172,
-   "winRateAll": 44.8,
+   "playedShare": 0.443,
+   "wins": 60.5,
+   "winRateAll": 29.3,
    "adv": {
-    "played": 306,
+    "played": 143,
     "games": 400,
-    "playedShare": 0.765,
-    "wins": 42,
-    "rateAll": 10.8
+    "playedShare": 0.358,
+    "wins": 7,
+    "rateAll": 3.5
    },
    "band": [
     35,
     60
    ],
-   "verdict": "ok",
+   "verdict": "weak",
    "locked": true,
    "source": "map",
    "startsAt0": false,
    "budget": {
-    "N": 62.78,
+    "N": 64.65,
     "S": 6.1,
-    "x1": 58.1,
-    "x2": 233.3,
-    "N2": 687.54,
+    "x1": 64.1,
+    "x2": 288.3,
+    "N2": 729.11,
     "ok": true
    },
-   "map": 32,
+   "map": 40,
    "rarityClass": "common",
    "measuredAt": 1,
    "byPhase": {
     "cycle": [
-     207,
-     101.5
+     129,
+     43.5
     ],
     "day": [
-     80,
-     40.5
+     22,
+     8
     ],
     "night": [
-     76,
-     30
+     26,
+     9
     ]
    },
    "advByPhase": {
     "cycle": [
-     180,
-     20.5
+     111,
+     6
     ],
     "day": [
-     66,
-     10.5
+     17,
+     0
     ],
     "night": [
-     60,
-     11
+     15,
+     1
     ]
    },
-   "N": 62.78,
+   "N": 64.65,
    "scope": "extra",
-   "power": 30.6,
-   "expected": 62.5,
-   "forBudget": -31.9
+   "power": 19.6,
+   "expected": 63.7,
+   "forBudget": -44.1
   },
   {
    "id": "andean-hillstar",
@@ -80283,6 +80283,20 @@
    "games": 400,
    "cards": [
     "fruit-bat-familiar"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "games": 400,
+   "cards": [
+    "ancient-sloth-titan"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "games": 400,
+   "cards": [
+    "ancient-sloth-titan"
    ]
   }
  ],

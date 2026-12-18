@@ -16,6 +16,8 @@ Steps: (0) tools/effects-lab/build.py rebuilds the Effects Lab page (.fxcat/effe
     the cost editor its rows and Apply buttons.
 Publishing is not done here: the coordinator publishes .hub/ with the Artifact tool (docs/workflows/release.md, hub section)."""
 import functools, glob, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import card_art  # 2026-12-18 (SHRINK4)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = os.path.join(ROOT, '.hub'); INDEX = os.path.join(OUT, 'index.html')
@@ -235,9 +237,9 @@ def art_thumb_ok(items):
         print('art queue: empty (no flagged card)'); return True
     for it in items:
         if it['t'] < 0 or int(it['x']) != it['t'] % it['cols'] or int(it['y']) != it['t'] // it['cols']: print(f"FAIL: art thumb of {it['id']} points at the wrong tile ({it})"); ok = False; continue
-        a = canon[it['id']].get('art') or ''
-        if not a.startswith('data:image'): continue
-        own = Image.open(io.BytesIO(base64.b64decode(a.split(',', 1)[1]))).convert('RGBA').resize((T, T))
+        ab = card_art.art_bytes(canon[it['id']])   # 2026-12-18 (SHRINK4): a path or a data URI
+        if ab is None: continue
+        own = Image.open(io.BytesIO(ab)).convert('RGBA').resize((T, T))
         tile = sheet.crop(((it['t'] % it['cols']) * T, (it['t'] // it['cols']) * T, (it['t'] % it['cols'] + 1) * T, (it['t'] // it['cols'] + 1) * T))
         bg = Image.new('RGBA', (T, T), (128, 128, 128, 255))   # cut-outs are compared over grey; own tiles differ by 6-8, another card's by 30-140
         d = sum(ImageStat.Stat(ImageChops.difference(Image.alpha_composite(bg, own).convert('RGB'), Image.alpha_composite(bg, tile).convert('RGB'))).mean) / 3

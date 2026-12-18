@@ -33,7 +33,7 @@ One static page, no framework, no bundler, no server code of ours except Supabas
 | `bramblewood-budget.js` | 570 | N(L), stat checks, Forge curve (`BramblewoodBudget`) |
 | `bramblewood-raid.js`, `-trench.js`, `-ghosts.js`, `-autobattle.js`, `-coop.js`, `-guild.js` | small | DOM-free models, each `root.Bramblewood<Name>`, each with a Node test |
 | `bramblewood-fx-*.js`, `-skillfx.js`, `-unitfx.js`, `-procfx.js`, `-shaders.js`, `-splash.js` | 0.3-2k each | Visual effects (`FX.A..G`, `SkillFX`, `UnitFX`, `ProcFX`, `BramblewoodShaders`) |
-| `canonical/*.json` | | Data sources: `cards.json` (49 MB, art inlined: never Read it), raids, map pools, skill costs, PRO decks |
+| `canonical/*.json` | | Data sources: `cards.json` (2.6 MB, art is a path `art/cards/<id>.png`: never Read it whole), raids, map pools, skill costs, PRO decks |
 | `tools/` | | Python/Node tools: build helpers, balance sims, i18n scripts, hub, merge |
 | `tests/` | | `run-all.sh` (the list), `run.js` (runner), Node unit tests, `tests/e2e/*.py` (Playwright) |
 | `electron/` | | Desktop wrapper (proof of concept): loads the built `index.html` from `app://` |

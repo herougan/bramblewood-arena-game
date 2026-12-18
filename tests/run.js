@@ -104,6 +104,8 @@ function walk(dir, filter, skip = []) {
 const CANDIDATES = [
   ...fs.readdirSync(ROOT).filter(f => /\.(js|html|py|json)$/.test(f)),
   ...walk('canonical', f => f.endsWith('.json')),
+  // 2026-12-18 (SHRINK4): card art is a file now, not a string in cards.json; a PNG swap changes only the PNG, so a test that reads art/cards must re-run
+  ...walk('art/cards', f => f.endsWith('.png')),
   ...walk('lang', f => f.endsWith('.json')),
   ...walk('assets/lang', f => f.endsWith('.js')),
   ...walk('tests/golden', () => true),
@@ -146,10 +148,11 @@ function referencedInputs(rel, seen = new Set()) {
   try { src = fs.readFileSync(path.join(ROOT, rel), 'utf8'); } catch (e) { }
   const refs = new Set([rel]);
   const named = namedBases(src), dirHit = new Map(); // one regex per folder name, not per file
+  const artCardsHit = /art\/cards|['"`]art['"`]\s*,\s*['"`]cards['"`]/.test(src); // SHRINK4: 'art/cards/' + id (a string, so the folder-name rule above misses it)
   for (const c of CANDIDATES) {
     const dir = path.dirname(c).split(path.sep).pop();
     if (dir && dir !== '.' && !dirHit.has(dir)) dirHit.set(dir, new RegExp(`['"\`]${dir}['"\`/]`).test(src));
-    if (named.has(path.basename(c)) || dirHit.get(dir)) refs.add(c);
+    if (named.has(path.basename(c)) || dirHit.get(dir) || (c.startsWith('art/cards/') && artCardsHit)) refs.add(c);
   }
   // local helpers it requires (tests/lib/*, other test files): their inputs count too
   const reqRe = /require\(\s*(?:path\.join\([^)]*?)?['"`]([^'"`]+)['"`]/g;

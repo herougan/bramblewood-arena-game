@@ -103,6 +103,7 @@ const rows = L.measure(ctx, cards).filter(r=> (IDS0 ? IDS0.has(r.id) : r.scope =
 const fixes = [], flags = [];
 rows.forEach(r=>{ const c = by[r.id], ose = ownerStatEdit(c);
   if(ctx.OWNER.has(c.id) && !OWNER_OK.has(c.id)){ flags.push({id: c.id, status: r.status, kind: 'owner', why: 'owner card (config refit.ownerCards): ' + why(c, r)}); return; }
+  if(L.roadLift(ctx, c)){ flags.push({id: c.id, status: r.status, kind: 'road lift', why: 'road lift (config refit.roadLifts, BALROAD16-4): ' + why(c, r)}); return; } // 2026-12-18: held, not an owner card
   if(ose && !OWNER_OK.has(c.id)){ flags.push({id: c.id, status: r.status, kind: 'owner', why: 'owner live edit holds its stats (' + JSON.stringify(ose) + '): ' + why(c, r)}); return; }
   const f = fit(c, r.status); if(!f){ flags.push({id: c.id, status: r.status, kind: 'nofit', why: 'no stat line fits: ' + why(c, r)}); return; }
   const from = {attack: c.attack, health: c.health}, to = {attack: f.d.attack, health: f.d.health};
@@ -397,6 +398,7 @@ function buffMain(H){
     if(!lines.length && !weak) return;
     const lineStr = x=> x.k + ' ' + fmtLine(x.V, from) + ' -> ' + fmtLine(x.W, from) + ' (range ' + x.rg.min + '-' + x.rg.max + ')';
     const ose = ownerStatEdit(c), base = {id: c.id, map: r.map, scope: r.scope, weak: weak ? 'L' + lowAt(r).join('/') : null, ranges: lines.map(lineStr)};
+    if(L.roadLift(ctx, c)){ flags.push(Object.assign(base, {kind: 'road lift', why: 'road lift (config refit.roadLifts, BALROAD16-4): ' + why(c, r)})); return; } // 2026-12-18: held, not an owner card
     if((ctx.OWNER.has(c.id) || ose) && !OWNER_OK.has(c.id)){ flags.push(Object.assign(base, {kind: 'owner', why: (ose ? 'owner live edit holds its stats (' + JSON.stringify(ose) + ')' : 'owner card (config refit.ownerCards)') + ': ' + why(c, r)})); return; }
     if(r.status === 'over' && r.scope === 'm0-50'){ flags.push(Object.assign(base, {kind: 'over', why: 'over a cap before: ' + why(c, Object.assign({}, r, {rows: r.rows.filter(x=> !x.ok)}))})); return; }
     const d = clone(c), bad = lines.filter(x=> !writeLine1(H, d, x.k, x.W, from)).map(x=> x.k);

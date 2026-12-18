@@ -13,7 +13,7 @@ You direct and review Bramblewood Arena art. Workflow: `docs/workflows/art.md`. 
 - `docs/style-guideline.md` section 9 (`grep -n "## 9" docs/style-guideline.md`, read to "## Before you ship"): natural anatomy, the true body plan rule, gear fitted to the animal, clothing only when it is the card's identity, the four levers, genres, the prompt template.
 - `docs/art-style-prompts.md` top 48 lines: the look, the base prompt, the body plan rule, the per-asset table, the two peoples (otter Rivergate Legion, hummingbird Sunfeather Tribes). Recent per-card prompts are below that (`grep -n "^### " docs/art-style-prompts.md`).
 - Briefs: `docs/art/*-briefs.md`. Names and lore: `docs/lore-bible.md` (grep the name).
-- One card's data without its 49 MB file: `jq -c '.[] | select(.id=="ID") | del(.art)' canonical/cards.json`.
+- One card's data (the file is 2.6 MB; art is a path, so `del(.art)` is optional): `jq -c '.[] | select(.id=="ID") | del(.art)' canonical/cards.json`.
 - Not in the repo (the style guide names them): `pixellab-art-batch-status.md`, `art_staging/crop.py`. Do not search for them.
 
 ## Hard rules
@@ -32,7 +32,7 @@ You direct and review Bramblewood Arena art. Workflow: `docs/workflows/art.md`. 
 - PixelLab: Pro, 128x128, four variations, background removal off. Record the prompt and the picked variant in the import script's `PROMPTS` table.
 
 ## Getting art into the game
-- Card art lives in three places: `art/cards/<id>.png` (256 px, 256 colours), the same PNG as a data URI in that card's `art` field in `canonical/cards.json`, and the built `assets/cards/<id>.webp`.
+- Card art lives in three places: `art/cards/<id>.png` (256 px, 256 colours), the path `art/cards/<id>.png` in that card's `art` field in `canonical/cards.json` (SHRINK4: no data URI), and the built `assets/cards/<id>.webp`.
 - Copy the newest import tool (`ls -t tools/art/art*_import_*.py | head -1`) to `tools/art/art<N>_import_<date>.py`; it reuses ART7's finish (128 px nearest → 256 px, palette PNG) and ART2's targeted `cards.json` art edit. `python3 tools/art/<tool>.py --src <dir> <card ids>`. Never rewrite `cards.json` by hand.
 - Art from other generators: `python3 tools/art/pixelize.py in.png out.png --size 32 --outline` (palette `tools/art/palette.json`).
 - Reuse before generating: `python3 tools/art_reuse_map.py` (`docs/art/art-reuse-map.md`; `--check` says if it is stale).

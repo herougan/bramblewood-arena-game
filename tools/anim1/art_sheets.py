@@ -3,7 +3,9 @@
 -> tests/out/anim1/art-metrics.json. Review only. Cards come from canonical/cards.json (embedded art); the map is the first main map whose canonical/map-pools.json lists it."""
 import json, os, io, base64, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageStat
+import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import card_art  # 2026-12-18 (SHRINK4)
 cards = json.load(open(os.path.join(ROOT, 'canonical', 'cards.json'), encoding='utf-8'))
 pools = json.load(open(os.path.join(ROOT, 'canonical', 'map-pools.json'), encoding='utf-8'))['maps']
 OUT = os.path.join(ROOT, 'docs', 'art'); OUTD = os.path.join(ROOT, 'tests', 'out', 'anim1'); os.makedirs(OUTD, exist_ok=True)
@@ -21,8 +23,8 @@ for c in cards:
 def mapkey(m): return (m == 'none', int(''.join(ch for ch in m if ch.isdigit()) or 0), m)
 def load(c):
     a = c.get('art') or ''
-    if a.startswith('data:'):
-        return Image.open(io.BytesIO(base64.b64decode(a.split(',', 1)[1]))).convert('RGB')
+    if card_art.art_bytes(a) is not None:
+        return Image.open(io.BytesIO(card_art.art_bytes(a))).convert('RGB')
     p = os.path.join(ROOT, 'art', 'cards', c['id'] + '.png')
     return Image.open(p).convert('RGB') if os.path.exists(p) else None
 font = ImageFont.load_default()

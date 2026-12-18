@@ -22,6 +22,7 @@ function classify(r, cfg, byId) {
   const [a0, h0] = sp(r.stats), a1 = r.attack, h1 = r.health, dA = a1 == null ? 0 : a1 - (a0 || 0), dH = h1 - h0, pts = Math.abs(dA) + Math.abs(dH), why = [];
   const c = byId[r.id] || {};
   if (cfg.ownerCards.includes(r.id)) why.push('named owner card (' + cfg.ownerWhy + ')');
+  if ((cfg.roadLifts || []).some(l => l.card === r.id)) why.push('road lift (' + cfg.roadLiftsWhy + ')'); // 2026-12-18 (BALROAD16-4): held like an owner card, not one
   if ((c.effects || {})[cfg.skipSkills[0]]) why.push(cfg.skipSkills[0] + ': ' + cfg.skipWhy);
   if (pts > cfg.maxStatPoints) why.push(`${pts} stat points change (limit ${cfg.maxStatPoints})`);
   if (r.plainOk === false) why.push("tools/skill_costs.js budget() (the tests' and the bench's view: a flat x1.5 per half-miss skill, MISS_MULT_BY not read) still puts the new stats outside the band; the game's own check accepts them");

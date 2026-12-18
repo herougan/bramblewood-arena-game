@@ -79,11 +79,16 @@ ok(/const TUT12_SHOWN = new Set\(\[\]\);/.test(app), '2. the T-1 / T-2 mask has 
   ok(row && row.scale === 'mult' && row.value === 0.85 && row.note.includes('The price should be *0.85 instead'), '5. Slow is a x0.85 multiplier in canonical/skill-costs.json (was fixed -0.8)');
   ok(BB.SLOW_S_MULT === 0.85 && BB.slowSMultOf({slow: true}, row) === 0.85 && BB.slowSMultOf({}, row) === 1, '5. bramblewood-budget.js slowSMultOf');
   ok(T.cardS({slow: true}).S === 0 && Math.abs(T.cardS({armor: 1, slow: true}).S - T.cardS({armor: 1}).S * 0.85) < 0.011, `5. Slow alone costs 0; with Armor 1 the S is x0.85 (${T.cardS({armor: 1}).S} -> ${T.cardS({armor: 1, slow: true}).S})`);
+  // 2026-12-18 (TUT2-SLOTH, coordinator): a card lifted over N on purpose and recorded (tests/lib/known-out-of-band.js: refit.roadLifts, the TESTFIX9
+  // list) is excused from the budget part here as in budget2 / card-pass; the x0.85 is still checked. An unrecorded card over N still fails (the probe).
+  const KO = require('./lib/known-out-of-band.js'), slowBudgetOk = (id, b)=> b.ok || KO.isKnown(id);
+  { const s = byId['ancient-sloth-titan'], over = Object.assign({}, s, {attack: s.attack + 2, obtainMap: 40}), bk = T.budget(over), bu = T.budget(Object.assign({}, over, {id: 'tut2-unrecorded-probe'}));
+    ok(!bk.ok && !bu.ok && slowBudgetOk(s.id, bk) && !slowBudgetOk('tut2-unrecorded-probe', bu), `5. a recorded road lift is excused, an unrecorded card over N is not (${bu.x1} > N ${bu.N})`); }
   ['ancient-sloth-titan', 'old-growth-tortoise', 'garden-snail'].forEach(id=>{ const c = byId[id]; ok(c && c.effects.slow === true, `5. ${id} has Slow`);
     // 2026-11-25 (TESTFIX11): CARDS1 (owner 11-23 #6) made the Garden Snail a Level 0 starter budgeted at Level 1, where its Armor 1 (levelSkills "1") has arrived
     const fx1 = Object.assign({}, c.effects, ...Object.keys(c.levelSkills || {}).filter(k=> +k <= 1).map(k=> c.levelSkills[k]));
     const lv = SC.levelOf(c), b = T.budget(c), raw = T.cardS(Object.fromEntries(Object.entries(fx1).filter(([k])=> k !== 'slow')), c).S;
-    ok(b.ok && Math.abs(b.S - raw * 0.85) < 0.011, `5. ${id} (Level ${lv}): S ${raw} -> ${b.S}, 2A+H+S ${b.x1} <= N ${b.N}; cap 2 ${b.x2} <= ${b.N2}`); });
+    ok(slowBudgetOk(id, b) && Math.abs(b.S - raw * 0.85) < 0.011, `5. ${id} (Level ${lv}): S ${raw} -> ${b.S}, 2A+H+S ${b.x1} <= N ${b.N}; cap 2 ${b.x2} <= ${b.N2}${b.ok ? '' : ' (over N: a recorded road lift)'}`); });
   // 2026-11-03 (package ENG22, owner DESIGN1-2): its Armor 1 now arrives at Level 1 (levelSkills "1"); Slow (a drawback) still from Level 0
   ok(!T12.includes('garden-snail') && !(byId['garden-snail'].levelSkills && byId['garden-snail'].levelSkills['1'] && byId['garden-snail'].levelSkills['1'].slow != null), '5. the Garden Snail is not on mtut12: Slow from Level 0'); }
 

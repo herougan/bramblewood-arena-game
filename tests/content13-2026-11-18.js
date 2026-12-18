@@ -20,7 +20,7 @@ const LMP = require('../tools/lib_map_pools.js'), outOfPlay = id=> !!by[id].unat
 const inExtras = id=> { try{ return !!(require('../tools/lib_bramble.js').G.packIndex().extra || {})[id]; }catch(e){ return false; } };
 spec.forEach(id=>{ const c = by[id];
   if(!c){ ok(false, id + ' is in cards.json'); return; }
-  ok(!c.awaitingSource && c.uuid && c.numericId >= 9228 && /^data:image\/png;base64,/.test(c.art) && c.flavor && c.icon && c.creatorNote, id + ': fields, art, no awaitingSource');
+  ok(!c.awaitingSource && c.uuid && c.numericId >= 9228 && ((a)=>/^art\/cards\/[\w-]+\.png$/.test(a||'')&&require('fs').existsSync(require('path').join(__dirname,'..',a)))(c.art) && c.flavor && c.icon && c.creatorNote, id + ': fields, art, no awaitingSource');
   const b = K.budget(c); ok(outOfPlay(id) || (b.ok && !(b.missing || []).length), id + ': budget ok (or out of play)');
   ok(!P0.needsRetire(c.effects), id + ': no retired key');
   ok(listed(id) || inExtras(id) || outOfPlay(id) || (c.source && c.source.kind === 'pack' && c.source.tier === 98) /* 2026-12-06 (PACKS4-A): the Osprey Plunger is a Hamper card */, id + ': on a map list, in a pack\'s extras, a Hamper card, or flagged out of play'); });

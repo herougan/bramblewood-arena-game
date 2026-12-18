@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """ANIM1 (2026-11-03): writes the art half of docs/anim1-2026-11-03.md to tests/out/anim1/art-section.md from art-lists.json, cards.json and the hand-made lists below."""
-import json, os
+import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import card_art  # 2026-12-18 (SHRINK4)
 cards = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'canonical', 'cards.json'), encoding='utf-8'))}
 L = json.load(open(os.path.join(ROOT, 'tests', 'out', 'anim1', 'art-lists.json')))
 BASE = ('Pixel art, 32-bit era card illustration, crisp hard edges, limited palette, dark 1-pixel outline, soft light from the upper left, warm muted colours with one bright accent, '
@@ -26,7 +27,7 @@ for cid in fix1:
     if px is None:
         import io, base64
         from PIL import Image
-        px = Image.open(io.BytesIO(base64.b64decode(c['art'].split(',', 1)[1]))).size[0]
+        px = Image.open(io.BytesIO(card_art.art_bytes(c))).size[0]
     why = ('grey field %d%% of the edge' % round(g[3] * 100) if g else 'no grey field, but') + (' · %d px, soft' % px if px < 128 else '')
     if not g: why = '%d px, soft at card size' % px
     w(f"| `{cid}` | {c.get('animal')} | {px} | {why} |")

@@ -118,10 +118,13 @@ def may_replace(text, cid, force=False):
     return False
 
 
-def set_art(text, cid, uri):
+def set_art(text, cid, uri, root=None):
     """Targeted edit of one card's "art" line in cards.json text; drops its "artReview" (status and reason)."""
     start, end = _block(text, cid)
     block = text[start:end]
+    # 2026-12-18 (SHRINK4): cards.json stores the path art/cards/<id>.png; a data URI is written to that file first (tools/card_art.py)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import card_art
+    uri = card_art.uri_to_path(cid, uri, root or card_art.ROOT)
     line = '    "art": "%s"' % uri
     am = re.search(r'\n    "art": "[^"]*"', block)
     if am:

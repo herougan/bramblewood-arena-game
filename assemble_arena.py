@@ -114,15 +114,17 @@ def _to_webp(data):
         res = None
     _WEBP_CACHE[k] = res
     return res
+def bytes_to_asset(rel_base, data, sub="png"):
+    """2026-12-18 (SHRINK4): the bytes-in core of data_uri_to_asset, so a card whose art is a path (art/cards/<id>.png) builds exactly the same file and URL."""
+    ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(sub, sub)
+    if not INLINE and sub in ("png", "jpeg") and len(data) > 40000:
+        w = _to_webp(data)
+        if w: return asset_url("%s.webp" % rel_base, w, "image/webp")
+    return asset_url("%s.%s" % (rel_base, ext), data, "image/" + sub)
 def data_uri_to_asset(rel_base, uri):
     m = _re.match(r"data:image/([a-z+]+);base64,(.*)$", uri or "", _re.S)
     if not m: return uri
-    ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(m.group(1), m.group(1))
-    data = base64.b64decode(m.group(2))
-    if not INLINE and m.group(1) in ("png", "jpeg") and len(data) > 40000:
-        w = _to_webp(data)
-        if w: return asset_url("%s.webp" % rel_base, w, "image/webp")
-    return asset_url("%s.%s" % (rel_base, ext), data, "image/" + m.group(1))
+    return bytes_to_asset(rel_base, base64.b64decode(m.group(2)), m.group(1))
 
 # Language packs (2026-10-05): lang/<code>.json -> assets/lang/<code>.js, loaded on demand by
 # bramblewood-i18n.js (or all inlined with BW_INLINE=1).
@@ -212,11 +214,22 @@ card_defs_obj = {}
 # candidates marked "pool": true are not live cards. They never enter __CARD_DEFS__ (so no pack, reward, Codex, CPU deck or card
 # list of the game can see them, and the card-data hash is unchanged); Admin's Manage Cards lists them from __POOL_CARD_DEFS__.
 pool_defs_obj = {c["id"]: dict(c) for c in canonical if c.get("pool")}
+# 2026-12-18 (SHRINK4): cards.json holds art as a path (art/cards/<id>.png); tools/card_art.py reads either form. The pool cards (Admin only)
+# keep shipping the identical data URI, and the live cards below go through bytes_to_asset, so the built files and URLs do not move.
+import card_art as _ca
+for _pd in pool_defs_obj.values():
+    if isinstance(_pd.get("art"), str) and _pd["art"] and not _pd["art"].startswith("data:"):
+        _b = _ca.art_bytes(_pd["art"], SCRATCH)
+        if _b is not None: _pd["art"] = "data:image/png;base64," + base64.b64encode(_b).decode("ascii")
 for c in canonical:
     if c.get("pool"): continue
     d = dict(c)  # keep 'id' inside the object too (many call sites read d.id directly)
     if isinstance(d.get("art"), str) and d["art"].startswith("data:"):
         d["art"] = data_uri_to_asset("cards/" + _re.sub(r"[^a-z0-9_-]", "-", d["id"].lower()), d["art"])
+    elif isinstance(d.get("art"), str) and d["art"]:  # SHRINK4 (2026-12-18): a repo path
+        _b = _ca.art_bytes(d["art"], SCRATCH)
+        if _b is None: raise SystemExit("card art file missing: %s (%s)" % (d["id"], d["art"]))
+        d["art"] = bytes_to_asset("cards/" + _re.sub(r"[^a-z0-9_-]", "-", d["id"].lower()), _b, "png")
     card_defs_obj[d["id"]] = d
 card_defs_literal = json.dumps(card_defs_obj, ensure_ascii=False)
 
