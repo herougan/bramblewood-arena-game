@@ -472,8 +472,8 @@
     "icon": "\ud83d\udc02",
     "cost": 3,
     "wait": 5,
-    "attack": 7,
-    "health": 27,
+    "attack": 6,
+    "health": 24,
     "dmgType": "cold",
     "resist": [
       "cold"
@@ -1086,7 +1086,7 @@
     "cost": 2,
     "wait": 3,
     "attack": 4,
-    "health": 15,
+    "health": 12,
     "effects": {
       "flying": true,
       "nocturnal": true,
@@ -1847,7 +1847,7 @@
     "icon": "\ud83e\udeb0",
     "cost": 0,
     "wait": 1,
-    "attack": 2,
+    "attack": 1,
     "health": 2,
     "effects": {
       "flying": true,
@@ -3421,7 +3421,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 10,
+    "health": 8,
     "flavor": "Small, angry, and completely uninterested in which direction anyone else is running.",
     "locked": true,
     "archetypes": [
@@ -18219,7 +18219,7 @@
     "wait": 1,
     "attack": 2,
     "flavor": "Polished shell, simple orders, no complaints.",
-    "health": 7,
+    "health": 6,
     "locked": true,
     "rarity": "common",
     "resist": [],
@@ -24619,7 +24619,7 @@
     "id": "crown-pretender",
     "name": "Crown Pretender",
     "icon": "\ud83e\udd8a",
-    "attack": 4,
+    "attack": 3,
     "health": 11,
     "archetypes": [
       "Village"
@@ -24716,7 +24716,7 @@
     "name": "Rainmaker Frog",
     "icon": "\ud83d\udc38",
     "attack": 4,
-    "health": 15,
+    "health": 12,
     "archetypes": [
       "Frog"
     ],
@@ -50411,7 +50411,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 15,
+    "health": 12,
     "rarity": "uncommon",
     "locked": true,
     "test": false,
@@ -51771,7 +51771,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 3,
-    "health": 11,
+    "health": 9,
     "rarity": "uncommon",
     "locked": true,
     "test": false,
@@ -56194,7 +56194,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 14,
+    "health": 11,
     "rarity": "uncommon",
     "species": [
       "Rodent"
@@ -56308,7 +56308,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 12,
+    "health": 10,
     "rarity": "uncommon",
     "species": [
       "Reptile"
@@ -56369,8 +56369,8 @@
     "icon": "\ud83d\udc10",
     "cost": 2,
     "wait": 2,
-    "attack": 5,
-    "health": 17,
+    "attack": 4,
+    "health": 16,
     "rarity": "veryrare",
     "species": [
       "Bovine"
