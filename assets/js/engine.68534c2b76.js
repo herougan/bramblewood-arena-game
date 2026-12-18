@@ -27785,7 +27785,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ba0d7053e3", "es": "assets/lang/es.js?v=cf0bee874c", "fr": "assets/lang/fr.js?v=57921452f2", "id": "assets/lang/id.js?v=3a53957e9b", "it": "assets/lang/it.js?v=305ccf3989", "ja": "assets/lang/ja.js?v=a1f1084ba9", "ko": "assets/lang/ko.js?v=ab1ea9a814", "pt": "assets/lang/pt.js?v=4ee8b3a54c", "ta": "assets/lang/ta.js?v=fc5ea3cd64", "tl": "assets/lang/tl.js?v=ce4dcdadb0", "zh-Hans": "assets/lang/zh-Hans.js?v=34246db449", "zh-Hant": "assets/lang/zh-Hant.js?v=f124456ba5"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=9de489d26c", "es": "assets/lang/es.js?v=5bd59d77fa", "fr": "assets/lang/fr.js?v=85094f9e63", "id": "assets/lang/id.js?v=b72ffc3f5f", "it": "assets/lang/it.js?v=afc97df120", "ja": "assets/lang/ja.js?v=2073f09fc0", "ko": "assets/lang/ko.js?v=627f84d1b6", "pt": "assets/lang/pt.js?v=91cab6b57e", "ta": "assets/lang/ta.js?v=5eb9e0b09d", "tl": "assets/lang/tl.js?v=aa5b79e155", "zh-Hans": "assets/lang/zh-Hans.js?v=c1236347d5", "zh-Hant": "assets/lang/zh-Hant.js?v=b13228cff4"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32661,7 +32661,10 @@ const TEXT =  {
   "ui.uiux1c-chip-raid": "Raid boss health {n}%",
   "ui.uiux1c-chip-egg": "Egg hatches in {t}",
   "ui.uiux1c-chip-egg-ready": "An egg is ready to hatch",
-  "ui.uiux1c-chip-claim": "{n} ready to claim"
+  "ui.uiux1c-chip-claim": "{n} ready to claim",
+  "ui.uiux1d-locked": "Mist hides the end of the trail.",
+  "ui.uiux1d-ready": "{name} awaits.",
+  "ui.uiux1d-scroll": "Scroll for the trail"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

@@ -6024,5 +6024,8 @@
  "Places": "Luoghi",
  "Raid boss health {n}%": "Salute del boss del raid {n}%",
  "Egg hatches in {t}": "L'uovo si schiude tra {t}",
- "An egg is ready to hatch": "Un uovo è pronto a schiudersi"
+ "An egg is ready to hatch": "Un uovo è pronto a schiudersi",
+ "Mist hides the end of the trail.": "La nebbia nasconde la fine del sentiero.",
+ "{name} awaits.": "{name} ti aspetta.",
+ "Scroll for the trail": "Scorri per il sentiero"
 }

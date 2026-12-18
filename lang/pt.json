@@ -6024,5 +6024,8 @@
  "Places": "Lugares",
  "Raid boss health {n}%": "Vida do chefe da incursão {n}%",
  "Egg hatches in {t}": "O ovo choca em {t}",
- "An egg is ready to hatch": "Um ovo está pronto para chocar"
+ "An egg is ready to hatch": "Um ovo está pronto para chocar",
+ "Mist hides the end of the trail.": "A névoa esconde o fim da trilha.",
+ "{name} awaits.": "{name} espera.",
+ "Scroll for the trail": "Role para a trilha"
 }

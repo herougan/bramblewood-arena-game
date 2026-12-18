@@ -6023,5 +6023,8 @@
  "Places": "地点",
  "Raid boss health {n}%": "突袭首领生命 {n}%",
  "Egg hatches in {t}": "蛋将在 {t} 后孵化",
- "An egg is ready to hatch": "有蛋可以孵化了"
+ "An egg is ready to hatch": "有蛋可以孵化了",
+ "Mist hides the end of the trail.": "迷雾遮住了小路的尽头。",
+ "{name} awaits.": "{name}在等你。",
+ "Scroll for the trail": "下滑查看小路"
 }
