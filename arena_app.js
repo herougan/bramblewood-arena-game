@@ -22929,8 +22929,18 @@ const ROAD_CURVE_SIDE_DR = 0.19; // 2026-10-19 (BF): one map's step on the logit
 // [Maps 0-20, Map 50]: Maps 0-20 keep the R2 curve the owner tuned and played (bossBand the boss's green 30-49%, Map 0's boss 45%); from Map 21
 // each anchor falls logit-linearly by map number to its Map 50 value, flat from Map 50 on. A band is the target +/- ROAD_CURVE_TOL, never under floor.
 const ROAD_CURVE_LINE = {from: 20, to: 50, floor: .05, first: [.90, .30], last: [.60, .20], miniboss: [.50, .18], boss: [.40, .12], bossBand: [.30, .49], map0Boss: .45};
+// 2026-12-18 (package REF4160, owner 12-18 13:43, SERIES1-1: "0-20 as is, 21-40 using best decks from 0-20, 40-60 using best decks from 21-40 and
+// so on ... win rate linear drop should be slight"): from Map 41 the road is balanced series by series. A series of 20 maps is measured against one
+// fixed reference, the best decks built from the cards of the series before (ref: docs/balance/ref4160/series-ref-<ref>.json, built by
+// tools/ref4160/series_ref.js; tools/skirmish_pass.js plays it for the series' fights), and each anchor falls linearly by map from its first value
+// (the series' first map) to its last (the series' last map). Green is the target +/- ROAD_CURVE_TOL. Maps 0-40, and any map past every series,
+// keep ROAD_CURVE_LINE. roadCurveLine keeps x (ROAD50's place on the 20 -> 50 ramp) so readers that ask "past Map 20?" still read L.x > 0.
+const ROAD_CURVE_SERIES = [{from: 41, to: 60, ref: '21-40', first: [.80, .70], last: [.55, .45], miniboss: [.45, .38], boss: [.35, .28]}];
+function roadCurveSeries(mapNo){ const n = Number(mapNo) || 0; return ROAD_CURVE_SERIES.find(s=> n >= s.from && n <= s.to) || null; }
 function roadCurveLine(mapNo){
   const L = ROAD_CURVE_LINE, x = Math.min(1, Math.max(0, ((Number(mapNo) || 0) - L.from) / (L.to - L.from))), lg = v=> Math.log(v / (1 - v));
+  const S = roadCurveSeries(mapNo); if(S){ const p = ((Number(mapNo) || 0) - S.from) / Math.max(1, S.to - S.from), on = ab=> Math.round((ab[0] + p * (ab[1] - ab[0])) * 1000) / 1000, b = on(S.boss); // REF4160
+    return {x, series: S, first: on(S.first), last: on(S.last), miniboss: on(S.miniboss), boss: b, bossLo: Math.max(L.floor, b - ROAD_CURVE_TOL), bossHi: b + ROAD_CURVE_TOL}; }
   const at = ab=> x ? Math.round(1000 / (1 + Math.exp(-(lg(ab[0]) + x * (lg(ab[1]) - lg(ab[0])))))) / 1000 : ab[0], boss = at(L.boss);
   return {x, first: at(L.first), last: at(L.last), miniboss: at(L.miniboss), boss, bossLo: x ? Math.max(L.floor, boss - ROAD_CURVE_TOL) : L.bossBand[0], bossHi: x ? boss + ROAD_CURVE_TOL : L.bossBand[1]};
 }
