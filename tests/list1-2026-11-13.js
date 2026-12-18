@@ -41,15 +41,22 @@ const MOVES = [];
 J('canonical/map-pools.json')._changes.forEach(x => {
   if (x.slice(0, 10) < '2026-12-02') return; // after CARDMAP1 (the base), as SWAPS: MAPEXEC1's 11-25 add / drop notes are in it already
   const p = x.match(/^\d{4}-\d\d-\d\d \([A-Z][A-Z0-9-]*\): .*?\.json: (.+)$/);
-  if (p) return p[1].split('; ').forEach(s => { const m = s.match(/^([a-z0-9-]+) \+(\S*) -(\S*)$/); if (m) { m[3].split(',').filter(Boolean).forEach(id => MOVES.push(['drop', id, m[1]])); m[2].split(',').filter(Boolean).forEach(id => MOVES.push(['add', id, m[1]])); } });
-  const a = x.match(/^\d{4}-\d\d-\d\d \(?[A-Z][A-Z0-9-]*\)? (add|drop) (\S+) (?:on|off) (?:\S+\/)?([a-z0-9-]+):/); if (a) MOVES.push([a[1], a[2], a[3]]); });
+  if (p) return p[1].split('; ').forEach(s => { const m = s.match(/^([a-z0-9-]+) \+(\S*) -(\S*)$/); if (m) { m[3].split(',').filter(Boolean).forEach(id => MOVES.push(['drop', id, m[1], x.slice(0, 10)])); m[2].split(',').filter(Boolean).forEach(id => MOVES.push(['add', id, m[1], x.slice(0, 10)])); } });
+  const a = x.match(/^\d{4}-\d\d-\d\d \(?[A-Z][A-Z0-9-]*\)? (add|drop) (\S+) (?:on|off) (?:\S+\/)?([a-z0-9-]+):/); if (a) MOVES.push([a[1], a[2], a[3], x.slice(0, 10)]);
+  // 2026-12-18 (TESTDEBT4): BALROAD15 (12-17, BALROAD15-1, owner 12-17 on Maps 38-40) logs a swap as "<out> -> <in> on <map> (Map N):"
+  const w = x.match(/^\d{4}-\d\d-\d\d \([A-Z][A-Z0-9-]*\) ([a-z0-9-]+) -> ([a-z0-9-]+) on ([a-z0-9-]+)[ :]/); if (w) MOVES.push(['drop', w[1], w[3], x.slice(0, 10)], ['add', w[2], w[3], x.slice(0, 10)]);
+  // 2026-12-18 (TESTDEBT4): the coordinator's BALROAD11 finding (12-17) reads "drop <out> off <map>, <back> back:"
+  const bk = x.match(/^\d{4}-\d\d-\d\d \([^)]*\) drop ([a-z0-9-]+) off ([a-z0-9-]+), ([a-z0-9-]+) back:/); if (bk) MOVES.push(['drop', bk[1], bk[2], x.slice(0, 10)], ['add', bk[3], bk[2], x.slice(0, 10)]); });
 // the two SKMAP1-CARDS moves (12-12) its notes don't spell out: Anvil Thrush back on mb (a free-text note: the owner's MAPEXEC1 pick); the Man o' War left m7 unplaced
 // (docs/design/skmap1/plan-11-20c.json: a CONTENT7 proposal awaiting the owner's placement; its note reads "m7 + -")
 MOVES.push(['add', 'anvil-thrush', 'mb'], ['drop', 'man-o-war', 'm7']);
+const SETS = {}, SET_AT = {}; J('canonical/map-pools.json')._changes.forEach(x => { const f = x.match(/^\d{4}-\d\d-\d\d \(MAPS4060-DATA1\): (docs\/design\/\S+\.json):/); if (!f) return;
+  const r = J(f[1]); Object.entries(r.mapPools || {}).forEach(([k, e]) => { SETS[k] = (e.cards || []).slice(); SET_AT[k] = x.slice(0, 10); Object.entries(e.submaps || {}).forEach(([sk, l]) => { if (Array.isArray(l)) { SETS[sk] = l.slice(); SET_AT[sk] = x.slice(0, 10); } }); }); });
 Object.entries(picks).forEach(([k, e]) => {
   if (cm1[k]) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || [], want = cm1[k].map(id => ({ 'tide-spirit': 'leafy-sea-dragon', 'rimefire-salamander': 'cinder-stoker', 'ashbone-ghoul': 'grave-grin-hyena', 'cinder-skeleton': 'scree-goat', 'phoenix-fledgling': 'secretary-bird-stomper', 'the-contradiction': 'giant-tube-worm', 'salamander-pyromancer': 'komodo-warlord' })[id] || id) /* SKILLVAR1-3's swaps */;
     const wantNow0 = BIOME2_OPS.filter(o => o.map === k).reduce((acc, o) => o.op === 'remove' ? acc.filter(x => x !== o.id) : acc.includes(o.id) ? acc : acc.concat(o.id), SWAPS.reduce((acc, [, , mid, a, b]) => mid === k ? acc.map(x => x === a ? b : x) : acc, want)).concat(...ADDS.filter(([m]) => m === k).map(([, ids]) => ids)); // 2026-12-03 (TESTFIX24): + the later dated swaps; 2026-12-06 (BIOME2-C): + the adds / removes of BIOME2-B and -C (docs/balance/biome2c/list-ops-2026-12-06.json)
-    const wantNow = MOVES.filter(([, , m]) => m === k).reduce((acc, [op, id]) => op === 'drop' ? acc.filter(x => x !== id) : acc.includes(id) ? acc : acc.concat(id), wantNow0); // 2026-12-16 (TESTDEBT2): + MOVES
+    // 2026-12-18 (TESTDEBT4): MAPS4060-DATA1 (MAPS4060-1, 12-18) set whole lists for Maps 41-49; its _changes line is cut short, the full lists are in the record it names (mapPools)
+    const SET = SETS[k], wantNow = MOVES.filter(([, , m, d]) => m === k && (!SET || (d && d >= SET_AT[k]))).reduce((acc, [op, id]) => op === 'drop' ? acc.filter(x => x !== id) : acc.includes(id) ? acc : acc.concat(id), SET || wantNow0); // 2026-12-16 (TESTDEBT2): + MOVES
     ok(same(l.filter(id => !(kept(id) && !wantNow.includes(id))), wantNow), `1. ${k}: the list is CARDMAP1's, with the later dated swaps (${l.filter(x => !wantNow.includes(x) && !kept(x)).concat(wantNow.filter(x => !l.includes(x))).join(' ')})`); return; }
   if (e.sub) { const l = parentOf(k) ? P[parentOf(k)].submaps[k] : (P[k] || {}).cards || []; /* 2026-11-30 (MAPORDER1-B): a promoted side map's list is its own entry */ ok(e.yes.filter(id => C[id] && !(k === 'm9' && id === 'granite-ox-golem')).every(id => l.includes(id)) /* 2026-11-19 DEC19-DATA (LIST1-1 a): Granite Ox Golem left the Basalt Foundry for Malachite Golem */, `1. side ${k}: every Yes is on its list`); return; }
   // 2026-11-18 (TESTFIX): + BOLT2's moves (owner 11-17 17:32), then FOLD6's list moves and CONTENT13's cards (OWN-1117-3)

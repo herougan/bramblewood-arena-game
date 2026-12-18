@@ -179,7 +179,11 @@ for(const lv of [0, 1, 2]){
   // 2026-11-18 (TESTFIX): SKAUD1 merged or removed Stonecutter, Prospector, Felling and Driftwood (docs/design/skaud1-2026-11-17.json): no carrier owed
   const RETIRED = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/design/skaud1-2026-11-17.json'), 'utf8')).skills.filter(x=> ['merge', 'remove'].includes(x.verdict)).map(x=> x.key));
   // 2026-11-25 (TESTFIX11): CARDVET1a took Salvage off its carriers (no Maps 0-20 row uses it; docs/design/cardvet1a-2026-11-25.md); it stays priced and in the engine
-  RETIRED.add('salvage'); ok(!cards.some(c=> c.effects && c.effects.salvage && !c.pool && !c.awaitingSource), 'Salvage is on no placed card (CARDVET1a)');
+  // 2026-12-18 (TESTDEBT4): the owner's skill table (MAPS3, 12-13, canonical/map-skills.json) features Salvager on The Broken Siege (Map 36), and SKMAP1-CARDS (owner 12-12 01:56)
+  // gave it two carriers there: Salvage is back from its featured map on, and still on no card a player gets before it
+  const salvFirst = Math.min(...Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'map-skills.json'), 'utf8')).maps).filter(m=> (m.featured || []).includes('Salvager')).map(m=> m.number));
+  const LBS = require(path.join(ROOT, 'tools', 'lib_bramble.js')), firstList = id=> { const f = LBS.CARD_DEFS_BASELINE[id] && LBS.G.cardFirstMapList(LBS.CARD_DEFS_BASELINE[id]); return f ? f.n : null; };
+  RETIRED.add('salvage'); ok(!cards.some(c=> c.effects && c.effects.salvage && !c.pool && !c.awaitingSource && !(firstList(c.id) != null && firstList(c.id) >= salvFirst)), `Salvage is on no placed card before its featured map (CARDVET1a; the owner's table: Map ${salvFirst}, by the card's first map list)`);
   const skills = ['stonecutter', 'prospector', 'felling', 'pearlBed', 'coppice', 'driftwood', 'scavenge', 'salvage', 'magicArmor'].filter(k=> !RETIRED.has(k));
   skills.forEach(k=> ok(cards.some(c=> c.effects && (c.effects[k] || (k === 'pearlBed' && (c.effects.pearl || c.effects.deliveryRes === 'pearl')) /* 2026-11-06 (ENG27, ENG25-6): Delivery {Pearl} */) && !c.pool && !c.awaitingSource), `a placed card carries ${k}`)); // 2026-11-03 (DEC1, ENG19-3): the Shellfish carry Pearl (Pearl Bed's old once rule) now
   const pearls = c=> c.effects.pearl || (c.effects.delivery && c.effects.deliveryRes === 'pearl'); // 2026-11-06 (ENG27, owner ENG25-6): Delivery {Pearl x1}
