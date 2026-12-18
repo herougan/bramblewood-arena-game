@@ -1,0 +1,12 @@
+[
+ {"name": "P", "set": {
+  "31": {"69-1": ["longNight", "heatwave"], "69-3": ["longNight", "tremors"], "69-5": ["longNight"], "boss": ["longNight", "heatwave", "tremors"]},
+  "21": {"boss": ["frozen", "longNight"], "bossTuned": {}},
+  "33": {"70-5": ["twilight", "crushingDepths"]},
+  "26": {"64-2": ["landslide"]}}},
+ {"name": "Q", "set": {
+  "31": {"69-1": ["windy", "heatwave"], "69-3": ["windy", "tremors"], "69-5": ["windy"], "boss": ["windy", "heatwave", "tremors"]},
+  "21": {"boss": ["frozen", "longNight", "slippery"], "bossTuned": {}},
+  "33": {"70-5": ["crushingDepths", "tangledRoots"]},
+  "26": {"64-2": ["midsummer"]}}}
+]

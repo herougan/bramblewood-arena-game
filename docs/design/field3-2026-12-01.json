@@ -1753,8 +1753,7 @@
   "pool": [
    "frozen",
    "longNight",
-   "consternation",
-   "slippery"
+   "consternation"
   ],
   "fights": {
    "16-1": [
@@ -1783,8 +1782,7 @@
    "node": "16-7",
    "picks": [
     "frozen",
-    "longNight",
-    "slippery"
+    "longNight"
    ],
    "tuned": {}
   }
@@ -1966,7 +1964,7 @@
     "midsummer"
    ],
    "64-2": [
-    "midsummer"
+    "fog"
    ],
    "64-3": [
     "landslide",
@@ -2167,10 +2165,9 @@
   "mapId": "mbc",
   "name": "Bone Canyon",
   "pool": [
-   "gale",
+   "windy",
    "heatwave",
-   "tremors",
-   "windy"
+   "tremors"
   ],
   "fights": {
    "69-1": [
@@ -2273,8 +2270,8 @@
     "tide"
    ],
    "70-5": [
-    "crushingDepths",
-    "tangledRoots"
+    "slippery",
+    "crushingDepths"
    ],
    "70-6": [
     "tide",

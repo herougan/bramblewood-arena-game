@@ -40,11 +40,11 @@ PLAN = {
     '12': {'pool': ['timberfall', 'fog', 'rain', 'timberFair', 'thunderstorm'],
            'fights': {'13-1': ['rain'], '13-2': ['timberfall', 'fog'], '13-3': ['timberfall', 'timberFair'], '13-4': ['timberFair', 'thunderstorm'],
                       '13-5': ['timberfall', 'fog'], '13-6': ['timberfall', 'timberFair'], '13-7': ['fog', 'timberFair']}, 'boss': ['timberfall', 'fog']},
-    # Map 21 Pinewood Taiga: Wolf Howl goes to the Border Skirmish; Consternation (the owner's signature here) stays; the boss takes icy
-    # ground (Slippery) for the howl (with Consternation it measured 37 points too hard)
-    '21': {'pool': ['frozen', 'longNight', 'consternation', 'slippery'],
+    # Map 21 Pinewood Taiga: Wolf Howl goes to the Border Skirmish; Consternation (the owner's signature here) stays; the boss keeps Frigid
+    # and the Long Night, untuned (with Consternation it measured 37 points too hard, Frigid x2 alone 5-10 too hard on seed 9100)
+    '21': {'pool': ['frozen', 'longNight', 'consternation'],
            'fights': {'16-1': ['frozen', 'longNight'], '16-2': ['consternation'], '16-3': ['frozen'], '16-4': ['longNight', 'consternation'],
-                      '16-5': ['frozen', 'consternation'], '16-6': ['longNight']}, 'boss': ['frozen', 'longNight', 'slippery']},
+                      '16-5': ['frozen', 'consternation'], '16-6': ['longNight']}, 'boss': ['frozen', 'longNight'], 'tuned': {}},
     # Map 22 Frostbitten Shore: Drifting Floes is the Ice Floes' own; the polar night (Long Night) and the icy shore (Slippery) take its
     # fights (Tide, the owner's list, measured 10-15 points too hard)
     '22': {'pool': ['frozen', 'hail', 'slippery', 'longNight'],
@@ -82,10 +82,11 @@ PLAN = {
     '30': {'pool': ['quicksand', 'sulphurFumes', 'fog', 'geyser'],
            'fights': {'68-1': ['quicksand', 'sulphurFumes'], '68-2': ['fog', 'geyser'], '68-3': ['quicksand', 'fog'], '68-4': ['sulphurFumes'],
                       '68-5': ['quicksand', 'geyser'], '68-6': ['sulphurFumes', 'fog']}, 'boss': ['quicksand', 'sulphurFumes', 'fog']},
-    # Map 31 Bone Canyon: Burrow Dust is the Long Burrow's; Gale (the owner's list) takes its fights
-    '31': {'pool': ['gale', 'heatwave', 'tremors'],
-           'fights': {'69-1': ['gale', 'heatwave'], '69-2': ['tremors'], '69-3': ['gale', 'tremors'], '69-4': ['heatwave'], '69-5': ['gale'],
-                      '69-6': ['heatwave', 'tremors']}, 'boss': ['gale', 'heatwave', 'tremors']},
+    # Map 31 Bone Canyon: Burrow Dust is the Long Burrow's; the canyon wind (Windy) takes its fights (Gale, the owner's list, measured 5-8
+    # points too hard, the Long Night 5-11)
+    '31': {'pool': ['windy', 'heatwave', 'tremors'],
+           'fights': {'69-1': ['windy', 'heatwave'], '69-2': ['tremors'], '69-3': ['windy', 'tremors'], '69-4': ['heatwave'], '69-5': ['windy'],
+                      '69-6': ['heatwave', 'tremors']}, 'boss': ['windy', 'heatwave', 'tremors']},
     # Map 32 The Watchtowers: Owl Calls (the night watch) of its own on 27-3, in Thick Fog's place (until Entrenched / Fortified Bramble)
     '32': {'pool': ['fog', 'windy', 'longNight', 'owlCalls'],
            'fights': {'27-1': ['fog', 'windy'], '27-2': ['longNight'], '27-3': ['longNight', 'owlCalls'], '27-4': ['windy'],
@@ -123,7 +124,7 @@ def apply(d):
         e = d[num]
         e['pool'] = p['pool']; e['fights'] = p['fights']
         b = e['boss']; b['picks'] = p['boss']
-        b['tuned'] = {f: t for f, t in b['tuned'].items() if f in p['boss']}
+        b['tuned'] = p['tuned'] if 'tuned' in p else {f: t for f, t in b['tuned'].items() if f in p['boss']}
     d['_meta']['fieldfix1'] = ('2026-12-19 (FIELDFIX1, TESTDEBT4-B11, decision FIELDFIX1-1): every Maps 0-40 map and side map has a field of its own '
                                'and no field names a skill before its premiere; renamed fields back on one map each; stand-ins (Restless Sky 1, Seasons 11, '
                                'Sea Surge 23, Prairie Grass 24, Wolf Howl 27, Tunnel Wind 28, Monsoon 29, Geyser 30, Owl Calls 32, High Canopy 34, '

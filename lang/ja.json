@@ -6083,5 +6083,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}：{name}が待機+{n}で登場。",
  "{kind}: {name} arrives Wet.": "{kind}：{name}が濡れた状態で登場。",
  "{kind}: {name} arrives Quick.": "{kind}：{name}が素早い状態で登場。",
- "Quick!": "素早い！"
+ "Quick!": "素早い！",
+ "Wooden Chest": "木の宝箱",
+ "Iron-Bound Chest": "鉄の宝箱",
+ "Gilded Chest": "金の宝箱",
+ "Bramble Chest": "いばらの宝箱"
 }

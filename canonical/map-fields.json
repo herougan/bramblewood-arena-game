@@ -3005,8 +3005,7 @@
    "pool": [
     "frozen",
     "longNight",
-    "consternation",
-    "slippery"
+    "consternation"
    ],
    "fights": {
     "16-1": {
@@ -3119,14 +3118,12 @@
     "16-7": {
      "fields": [
       "frozen",
-      "longNight",
-      "slippery"
+      "longNight"
      ],
      "tuned": [],
      "rules": {
       "field": "frozen",
       "phase": "night",
-      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -3677,10 +3674,10 @@
     },
     "64-2": {
      "fields": [
-      "midsummer"
+      "fog"
      ],
      "rules": {
-      "phase": "day",
+      "field": "fog",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4375,10 +4372,9 @@
    "map": 31,
    "name": "Bone Canyon",
    "pool": [
-    "gale",
+    "windy",
     "heatwave",
-    "tremors",
-    "windy"
+    "tremors"
    ],
    "fights": {
     "69-1": {
@@ -4745,12 +4741,12 @@
     },
     "70-5": {
      "fields": [
-      "crushingDepths",
-      "tangledRoots"
+      "slippery",
+      "crushingDepths"
      ],
      "rules": {
+      "slippery": 30,
       "crushingDepths": true,
-      "tangledRoots": true,
       "misty": false,
       "dark": false,
       "wind": false,
