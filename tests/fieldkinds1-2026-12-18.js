@@ -5,7 +5,8 @@
 //      examples among them, every entry a known hook, each match naming fieldable cards (and not all of them, for a 'both' entry);
 //   2. the resolver: an id, {id, ...changes}, a whole entry; an unknown id or hook is left out;
 //   3. each hook acts on the matching units only, on its side: spawn (Lumber, +N/+N, Wait, Wet, a granted skill), round (heal, field damage,
-//      count / odds / every / once), hit (attacker and target, swings and shots, not the bramble), aura (Attack, Health, Armor, Speed), `when`;
+//      every), hit (attacker and target, swings and shots, not the bramble), aura (Attack, Health, Armor, Speed), `when`;
+//      (FIELDKINDS2, 2026-12-18: count / odds / once, vs / of, stone, element / resist, fog and the statuses but Wet went: no placement used them)
 //   4. deterministic, and off means off: a match nobody meets plays a whole fight event for event as no field kind; the whole catalogue plays
 //      the same fight twice alike and changes it.
 'use strict';
@@ -81,18 +82,12 @@ ok(fits('tideSwimmers', GAR) && !fits('tideSwimmers', SHREW) && fits('wolfMoon',
   const dash = scene({rules: {fieldKinds: ['meadowDash']}, A: [{id: RABBIT}, {id: SHREW}]});
   ok(dash.defs[dash.A[0].defId].effects.quick === true && !dash.defs[dash.A[1].defId].effects.quick, '3. spawn: meadowDash grants Quick to the rabbit only'); }
 
-// round: heal on the map's side, field damage on Flyers, count / odds / every / once; `when`
+// round: heal on the map's side, field damage on Flyers, every; `when`
 { const mk = (fk, o)=>{ const s = scene(Object.assign({rules: {fieldKinds: fk}, A: [{id: BIG, hp: 3}, {id: SHREW, hp: 2}], B: [{id: BIG, hp: 3}, {id: SHREW, hp: 2}, {id: CHIP, hp: 1}]}, o || {})); return s; };
   const s = mk(['homeMend']); roundStart(s, 2);
   ok(s.B.map(c=> c.hp).join() === '4,3,2' && s.A.map(c=> c.hp).join() === '3,2', `3. round: homeMend heals the map's side 1 a round, not the player's (B ${s.B.map(c=> c.hp)}, A ${s.A.map(c=> c.hp)})`);
-  const c1 = mk([{id: 'homeMend', count: 1}], {seed: 5}), c2 = mk([{id: 'homeMend', count: 1}], {seed: 5}); roundStart(c1, 2); roundStart(c2, 2);
-  ok(fkTicks(c1).length === 1 && JSON.stringify(c1.B.map(c=> c.hp)) === JSON.stringify(c2.B.map(c=> c.hp)), '3. round: count 1 heals one unit, the same one on the same seed');
-  const z = mk([{id: 'homeMend', odds: 0}]), all = mk([{id: 'homeMend', odds: 100}]); roundStart(z, 2); roundStart(all, 2);
-  ok(fkTicks(z).length === 0 && fkTicks(all).length === 3, '3. round: odds 0 heals none, odds 100 all three');
   const ev = mk([{id: 'homeMend', every: 3}]); roundStart(ev, 2); const after2 = fkTicks(ev).length; roundStart(ev, 3);
   ok(after2 === 0 && fkTicks(ev).length === 3, '3. round: every 3 waits for round 3');
-  const once = mk([{id: 'homeTithe', every: 1, once: true}]), l0 = once.P[2].lumber; roundStart(once, 2); roundStart(once, 3);
-  ok(once.P[2].lumber - l0 === 1 && once.P[1].lumber === mk([]).P[1].lumber, '3. round: once pays the map\'s side 1 Lumber, the first time only');
   const tithe = mk(['homeTithe']), t0 = tithe.P[2].lumber; roundStart(tithe, 2); roundStart(tithe, 3);
   ok(tithe.P[2].lumber - t0 === 1, '3. round: homeTithe pays on round 3 (every 3)');
   const fly = (fk)=>{ const x = scene({rules: {fieldKinds: fk}, A: [{id: SWIFT}, {id: SHREW}], B: [{id: SWIFT}, {id: SHREW}]}); const hp0 = [...x.A, ...x.B].map(c=> c.hp); roundStart(x, 2); return [...x.A, ...x.B].map((c, i)=> hp0[i] - c.hp).join(); };
@@ -143,8 +138,8 @@ function play(rules, seed, deckA, deckB){ const e = E.makeSimEngine(Object.assig
 { const dA = {[BEAVER]: 4, [SWIFT]: 3, [CHIP]: 3, [RABBIT]: 3, [GAR]: 3}, dB = {[SHREW]: 4, [IMP]: 3, [WOLF]: 3, [BIG]: 3, [SQUIRREL]: 3};
   const changeling = [...Object.keys(dA), ...Object.keys(dB)].some(id=> (D0[id].effects || {}).changeling); ok(!changeling, '4. the test decks hold no Changeling (it would fit every type)');
   for(const seed of [11, 12]){ const none = play({}, seed, dA, dB), empty = play({fieldKinds: []}, seed, dA, dB);
-    const nobody = play({fieldKinds: [{side: 'both', on: 'aura', match: {family: ['Dragon']}, atk: 1, armor: 1, speed: 1}, {side: 'both', on: 'round', match: {family: ['Dragon']}, heal: 1, count: 1, odds: 50},
-      {side: 'both', on: 'spawn', match: {family: ['Dragon']}, lumber: 1, status: {freeze: 1}}, {side: 'both', on: 'hit', match: {family: ['Dragon']}, dmg: 1}]}, seed, dA, dB);
+    const nobody = play({fieldKinds: [{side: 'both', on: 'aura', match: {family: ['Dragon']}, atk: 1, armor: 1, speed: 1}, {side: 'both', on: 'round', match: {family: ['Dragon']}, heal: 1},
+      {side: 'both', on: 'spawn', match: {family: ['Dragon']}, lumber: 1, status: {wet: 1}}, {side: 'both', on: 'hit', match: {family: ['Dragon']}, dmg: 1}]}, seed, dA, dB);
     ok(none.sig === empty.sig && none.sig === nobody.sig, `4. seed ${seed}: no field kind, an empty list and kinds nobody fits play the same fight, event for event`);
     const all1 = play({fieldKinds: KEYS}, seed, dA, dB), all2 = play({fieldKinds: KEYS}, seed, dA, dB);
     ok(all1.sig === all2.sig, `4. seed ${seed}: the whole catalogue plays the same fight twice alike`);

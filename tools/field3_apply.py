@@ -65,8 +65,15 @@ def build():
     return out
 
 
+def with_field_kinds(d):
+    # 2026-12-18 (package FIELDKINDS2, owner picked A, FIELDKINDS2-1): the field-kinds placement (docs/balance/fieldkinds2m/placement.json) as
+    # each listed fight's rules.fieldKinds, 'fieldKinds' among the keys; tools/fieldkinds2m/apply.py place() does it
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'fieldkinds2m')); import apply as fk
+    return fk.place(d, json.load(open(fk.PLACEMENT, encoding='utf-8')))
+
+
 if __name__ == '__main__':
-    text = json.dumps(build(), ensure_ascii=False, indent=1) + '\n'
+    text = json.dumps(with_field_kinds(build()), ensure_ascii=False, indent=1) + '\n'
     if '--check' in sys.argv:
         same = os.path.exists(OUT) and open(OUT, encoding='utf-8').read() == text
         print('map-fields.json ' + ('up to date' if same else 'differs')); sys.exit(0 if same else 1)

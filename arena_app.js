@@ -23231,7 +23231,7 @@ function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeo
 // 2026-10-18 (package U, user: "Psychic Dampener is ? until you win Map 41+."): a FIELD2 row with revealAfter stays "?" (unknown)
 // until its gate is met (revealAfterMet, in the SKILL_REVEAL block), even once it has happened; admins still read it (fieldRowHidden).
 function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
-function fieldRowState(key){ if(key === 'boon'){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24) */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
+function fieldRowState(key){ if(key === 'boon' || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24); a field kind too (FIELDKINDS2, 2026-12-18) */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
 // Rows that are in force from the first round (no event to wait for) count as happening when the fight starts.
 const FIELD_ROWS_AT_START = new Set(['boon' /* 2026-10-24 (package DF3): a selfish boon */, 'quietContemplation' /* 2026-10-19 (package RV): in force all fight */, 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar' /* 2026-10-21 (package FOG): in force all fight */, 'tunnelWind' /* BIOME3 (2026-12-06) */, 'gatorChannels', 'highBranches' /* TILES1-FIELDS20 (2026-12-14): their tiles lie there from the start */]); // + field effects 2 that have no event of their own (2026-10-16); Ashy all fight and the Volcano Glow (2026-10-17)
 // Volcano hazards with odds (2026-10-14, user: "Volcano: Lava Tide, Petrification, Eruption - 1%, 2%, 3% (Hovering says 'Very Low'),
@@ -23376,7 +23376,7 @@ const ASHY_AFTER_TEXT = TX('ui.fx-ashy-after'); // 2026-10-18 (package D): terse
 // 2026-10-16 (user: "Tide-spout should be one-off. Without Tide, there won't be flood or ebb."): the spout no longer brings the Tide in.
 const TIDESPOUT_TEXT = TX('ui.fx-tide-spout'); // 2026-10-18 (package D): terse
 const FIELD2_SCORCHING3_TEXT = TX('ui.e11-scorching3'); // ENG11 (K10): by day // 2026-10-23 (FX3): 1 each (was 3)
-function fieldConditionRows(r){
+function fieldConditionRows(r, defs){
   // 2026-10-14 (user: "For field effects with many multiple effects, split into multiple field cards"): every row also has a short
   // line (`short`) for its own Environment card on the board. The terrain row went with home ground (user: "Remove the Home ground
   // explanation").
@@ -23446,9 +23446,51 @@ function fieldConditionRows(r){
   if(r.boon && boonDefOf(r.boon)){ const row = add('boon', boonDefOf(r.boon).icon, boonName(r.boon), boonShortText(r.boon), '', boonName(r.boon)); row.selfish = r.boon; } // PL1 (2026-10-24): the short words
   if(r.bossGimmick && bossGimmickDefOf(r.bossGimmick)){ const id = r.bossGimmick; const row = add(bossGimmickRowKey(id), bossGimmickDefOf(id).icon, TX('ui.c11-' + id + '-name'), TX('ui.c11-' + id), TX('ui.c11-boss-tag'), TX('ui.c11-' + id + '-name')); row.bossGimmick = id; } // CONTENT11 (2026-11-05, IDEA-EARLY-2): the boss's own gimmick, "?" until it first happens
   // BIOME3 (2026-12-06): a renamed field keeps its row key (pips, logs, seen state) and shows the map's name; a boss's "×N" stays
+  fieldKindRows(r, defs).forEach(row=> rows.push(row)); // FIELDKINDS2 (2026-12-18): the fight's field kinds
   rows.forEach(row=>{ const id = r[row.key + 'As'], a = FIELD_AS[id]; if(!a) return; row.as = id; row.icon = a.icon; row.name = a.name; if(a.text) row.text = a.text; });
   rows.forEach(row=>{ if(row.key === 'gale') row.grade = 2; if(row.grade > 1) row.name = fieldGradeName(row.name, row.grade); }); // TILES1-FIELDS20 (2026-12-14): the grade's numeral, after a map's own name (Owl Calls II); Gale is the wind's II (owner 12-13: Windy / Gale II / Heavy Wind III)
   return rows;
+}
+// ---- Field kinds (2026-12-18, package FIELDKINDS2; owner picked placement A, FIELDKINDS2-1): the engine's FIELD_KINDS a fight lists in
+// rules.fieldKinds (canonical/map-fields.json), one Environment row each ('fk-<id>'): icon and card colour here, the words TX ui.fk-<id>-name /
+// ui.fk-<id> (who it touches, with its numbers). Always known, as a selfish boon is: the player builds for them. A `when` kind shows only where it
+// can hold (fieldKindCanHold: the fight's rules, and the decks when the caller passes their defs). The card lights on its fieldTick
+// (field 'fieldKind') and on Lumber it pays (fieldTickRowKey); a log line and a float each (fkLogText, fkVfx).
+const FIELD_KIND_LOOK = {beaverLumber:['🦫', 'forest'], meadowDash:['🐇', 'meadow'], stormFlyers:['🌩️', 'alpine'], crabShell:['🦀', 'beach'], frogChorus:['🐸', 'swamp'],
+  seabirdGust:['🕊️', 'beach'], kelpCover:['🌿', 'reef'], nightFangs:['🐍', 'swamp'], caveArmor:['🪨', 'cave'], tunnelers:['🕳️', 'meadow'], tideSwimmers:['🌊', 'water'],
+  desertHardy:['🌵', 'savanna'], wolfMoon:['🐺', 'forest'], thickFur:['🧣', 'tundra'], awayChill:['🥶', 'tundra'], homeTithe:['🪵', 'forest'], awayWet:['💧', 'water'],
+  homeArmor:['🛡️', 'alpine'], homeMend:['💚', 'forest'], homeRaptors:['🦅', 'alpine'], homeNightRaid:['🌙', 'cave'], emberKin:['🔥', 'ash']};
+function fieldKindRows(r, defs){ if(!(r && r.fieldKinds)) return []; let list = []; try{ list = fieldKindEntries(r.fieldKinds); }catch(e){} if(!Array.isArray(list)) return [];
+  return list.filter(e=> FIELD_KIND_LOOK[e.id] && fieldKindCanHold(e, r, defs)).map(e=>{ const rule = TX('ui.fk-' + e.id), codex = e.id === 'tunnelers' ? ' ' + TX('ui.fk-tunnelers-codex') : '';
+    return {key: 'fk-' + e.id, fk: e.id, fkOn: e.on, icon: FIELD_KIND_LOOK[e.id][0], name: TX('ui.fk-' + e.id + '-name'), text: rule + codex, tip: '', short: rule}; }); }
+function fieldKindDefsOf(...counts){ const d = getCardDefs(); return [...new Set(counts.flatMap(c=> Object.keys(c || {})))].map(id=> d[id]).filter(Boolean); }
+function matchFieldKindDefs(m){ try{ return m && m.players ? fieldKindDefsOf(m.players[1] && m.players[1].deckCounts, m.players[2] && m.players[2].deckCounts) : null; }catch(e){ return null; } }
+function fkIcon(id){ return (FIELD_KIND_LOOK[id] || ['🌿'])[0]; }
+function fkLogText(ev, nm){
+  if(!ev) return null;
+  if(ev.type === 'lumber' && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
+    : TX(ev.side === 'A' ? 'ui.fk-log-lumber-you' : 'ui.fk-log-lumber-foe', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), n: ev.amount}))};
+  if(ev.type !== 'fieldTick' || ev.field !== 'fieldKind') return null;
+  const kind = TX('ui.fk-' + ev.fk + '-name'), name = nm(ev.defId);
+  const line = ev.dmg ? TX('ui.fk-log-dmg', {kind, name, n: ev.dmg}) : ev.heal ? TX('ui.fk-log-heal', {kind, name, n: ev.heal})
+    : ev.atk && ev.hp ? TX('ui.fk-log-atkhp', {kind, name, a: ev.atk, h: ev.hp}) : ev.hp ? TX('ui.fk-log-hp', {kind, name, n: ev.hp})
+    : ev.wait ? TX('ui.fk-log-wait', {kind, name, n: ev.wait}) : ev.status && ev.status.wet ? TX('ui.fk-log-wet', {kind, name}) : (ev.grant || []).includes('quick') ? TX('ui.fk-log-quick', {kind, name}) : null;
+  return line ? {cls: ev.heal ? 'heal' : '', text: fkIcon(ev.fk) + ' ' + line} : null;
+}
+// the unit it touched: its number or word floats, with a cue the status already has (heal, lightning, Wait, Wet, Quick); upkeep heals and damage
+// move the replay's Health as the boss gimmicks' do
+function fkVfx(ev){
+  if(!ev || ev.type !== 'fieldTick' || ev.field !== 'fieldKind' || !matchState) return; const m = matchState, el = boardCardEl(ev.uid), rc = m.replayCards && m.replayCards[ev.uid], ic = fkIcon(ev.fk);
+  if(rc && ev.hook === 'round'){ if(ev.dmg) rc.hp = Math.max(0, (rc.hp || 0) - ev.dmg); if(ev.heal) rc.hp = Math.min(rc.maxHp || rc.hp + ev.heal, (rc.hp || 0) + ev.heal); }
+  try{ updateCardHpDisplay(ev.uid); updateCardStatusDisplay(ev.uid); }catch(e){}
+  if(!el) return;
+  try{ if(ev.dmg){ dnFloat(el, ev.dmg, {type: ev.dmgType || 'shock'}); SoundKit.shockTone && SoundKit.shockTone(); }
+    else if(ev.heal){ floatText(el, ic + ' +' + ev.heal, 'heal'); SoundKit.healTone && SoundKit.healTone(); }
+    else if(ev.atk || ev.hp){ floatText(el, ic + ' ' + (ev.atk ? '+' + ev.atk + '/+' + (ev.hp || 0) : '+' + ev.hp + ' ❤️'), 'buff'); SoundKit.trigger && SoundKit.trigger(); }
+    else if(ev.wait){ floatText(el, ic + ' +' + ev.wait + ' ⏳', 'debuff'); SoundKit.waitTickTone && SoundKit.waitTickTone(); }
+    else if(ev.status && ev.status.wet){ floatText(el, ic + ' ' + TX('ui.skn-wet'), 'debuff'); SoundKit.drip && SoundKit.drip(); }
+    else if((ev.grant || []).includes('quick')){ floatText(el, ic + ' ' + TX('ui.fk-float-quick'), 'quick'); SoundKit.quick && SoundKit.quick(); } }catch(e){}
+  el.classList.add('boon-touched'); setTimeout(()=> el.classList.remove('boon-touched'), 900);
 }
 // ---- Selfish boons (2026-10-24, package DF3; DF-3, owner 22:23 #6 "only in challenge skirmishes", 01:57 "marked with a redder outline").
 // The library and its count are the engine's (SELFISH_BOONS, selfishBoonCount in bramblewood-engine.js); the words are TX keys
@@ -23504,7 +23546,8 @@ function matchFieldRules(m){ const r = matchFieldRulesBase(m);
 function matchFieldRulesBase(m){ try{ return m && m.conquestNode ? fightRules(m.conquestNode.mapId, findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId).node) : (m && m.raidFieldRules) || (m && m.arenaRuleset && m.arenaRuleset.rules) || null; }catch(e){ return null; } } // + the raid's field (2026-10-17)
 function skirmishFieldHTML(mapId, node){
   if(!node || node.virtual) return ''; let r = null; try{ r = fightRules(mapId, node); }catch(e){ return ''; }
-  const rows = fieldConditionRows(r); rows.forEach(row=>{ if(row.selfish) boonRowWithCount(row, boonCountOf(node.deck, row.selfish)); }); // DF3 (2026-10-24): a selfish boon's count
+  let fkDefs = null; try{ fkDefs = fieldKindDefsOf(node.deck, myDeckCounts); }catch(e){} // FIELDKINDS2 (2026-12-18): a field kind's `when` can hold by a card of either deck
+  const rows = fieldConditionRows(r, fkDefs); rows.forEach(row=>{ if(row.selfish) boonRowWithCount(row, boonCountOf(node.deck, row.selfish)); }); // DF3 (2026-10-24): a selfish boon's count
   const chal = node.challenge ? `<li class="cnp-fpill is-challenge" tabindex="0" aria-expanded="false"><span>${escapeHtml(TX('ui.df3-challenge'))}</span><span class="sr-only">: ${escapeHtml(TX('ui.df3-challenge-tip'))}</span><span class="tp-tip" role="tooltip">${pillTipHTML(TX('ui.df3-challenge'), [TX('ui.df3-challenge-tip')])}</span></li>` : ''; // RES3 (2026-10-26, G5): the cream tooltip
   if(!rows.length && !chal) return '';
   // 2026-10-24 (package NE, owner 11:26: "Put the field effect (if presented) in the top row, under the BR to save vertical space. Make
@@ -23564,7 +23607,7 @@ function noteFieldEvent(ev){
   else if(ev.type === 'evaded' && ev.reason === 'ashy') hit = markFieldRow(r.ashy ? 'ashy' : 'ashyAfter');
   else if((ev.type === 'psychic' && ev.dampened) || ev.type === 'dampened') hit = markFieldRow('psychicDampener'); // 2026-10-17
   else if(ev.type === 'quiet') hit = markFieldRow('quietContemplation'); // 2026-10-19 (package RV)
-  else if(ev.type === 'lumber' && ev.rule && r.lumberEvery) hit = markFieldRow('lumberEvery'); // the Arena's Lumber Rush / Timber Fair (2026-10-17)
+  else if(ev.type === 'lumber' && ev.rule && !ev.fieldKind && r.lumberEvery) hit = markFieldRow('lumberEvery'); // the Arena's Lumber Rush / Timber Fair (2026-10-17); not a field kind's Lumber (FIELDKINDS2)
   if(hit){ const p = document.getElementById('fieldCondCard'); if(p){ p.classList.add('has-new'); try{ fxHook('fieldReveal', p); }catch(e){} } }
 }
 // The terrain pill on the board became a field card on the enemy's side (2026-10-14): see fieldCondCardHTML.
@@ -52215,11 +52258,11 @@ function matchFieldTileHTML(def, cls, attrs, badges){
 // Each card says one short line; hover (or hold) shows that rule in full. The stack keeps the old #fieldCondCard id, so the
 // terrain banner still flies into it and a new row still lights it.
 const FIELD2_BIOME = {quicksand:'desert' /* ENG16 (2026-11-02) */, quietContemplation:'alpine' /* 2026-10-19: the Quiet Summit */, psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'}; // 2026-10-16
-function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; return key === 'dark' ? 'cave' : (key === 'gale' || key === 'wind') ? 'alpine' : /tide|Spout/i.test(key) ? 'water' : /frost/.test(key) ? 'tundra' : (key === 'night' || key === 'twilight' || key === 'misty') ? 'cave' : 'ash'; }
+function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; if(/^fk-/.test(key)) return (FIELD_KIND_LOOK[key.slice(3)] || [0, 'forest'])[1]; /* FIELDKINDS2 */ return key === 'dark' ? 'cave' : (key === 'gale' || key === 'wind') ? 'alpine' : /tide|Spout/i.test(key) ? 'water' : /frost/.test(key) ? 'tundra' : (key === 'night' || key === 'twilight' || key === 'misty') ? 'cave' : 'ash'; }
 // The field's rows in a fight (2026-10-15): Map 0's Mist is only a pill (its hover says "?"), not a card; a misty map that cares about
 // the moon adds "The Moon is not visible." to its Mist card.
 function matchFieldCondRows(m, fr){
-  let rows = fieldConditionRows(fr || {});
+  let rows = fieldConditionRows(fr || {}, fr && fr.fieldKinds ? matchFieldKindDefs(m) : null); // + the decks, for a field kind's `when` (FIELDKINDS2, 2026-12-18)
   if(m && m.arenaRuleset && !m.conquestNode && !m.raidFieldRules) rows = rows.concat(arenaExtraRows(m.arenaRuleset)); // the Arena's rules (2026-10-17)
   if(matchFieldUnrevealed(m)) rows = rows.filter(r=> r.key !== 'misty');
   rows.forEach(r=>{ if(r.key === 'misty' && mistHidesMoon(m)){ r.text = MISTY_TEXT + ' ' + MISTY_MOON_TEXT; r.short = MISTY_SHORT + ', no moon'; } });
@@ -52289,10 +52332,10 @@ const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rai
 const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall' /* FIELD3 */, 'stalactites', 'timberfall', 'mudFlats', 'desertChill' /* TILES1-FIELDS20 */, 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
   'frostbite', 'tide', 'highTide', 'windfall', 'enemyOre' /* VFX5 */].map(k=> [k, '⏱']).concat([['psychicDampener', '⬆️'], ['freezing', '⬆️'], ['bossSurge', '⬆️'] /* VFX5 */]));
 // 2026-11-30 (package VFX5): a boss gimmick that acts every N rounds wears ⏱ too
-function fieldPipOf(row){ if(!row) return ''; if(FIELD_PIP[row.key]) return FIELD_PIP[row.key]; const g = row.bossGimmick && bossGimmickDefOf(row.bossGimmick); return g && g.every ? '⏱' : ''; }
+function fieldPipOf(row){ if(!row) return ''; if(FIELD_PIP[row.key]) return FIELD_PIP[row.key]; if(row.fkOn) return row.fkOn === 'round' ? '⏱' : row.fkOn === 'spawn' ? '⬆️' : ''; /* FIELDKINDS2: per turn / as a unit arrives */ const g = row.bossGimmick && bossGimmickDefOf(row.bossGimmick); return g && g.every ? '⏱' : ''; }
 function fieldCondCardHTML(m){
   const fr = matchFieldRules(m), rows = matchFieldCondRows(m, fr);
-  if(m && m.mode !== 'tutorial' && !matchFieldUnrevealed(m)) rows.forEach(row=>{ if(FIELD_ROWS_AT_START.has(row.key)) markFieldRow(row.key); }); // not on Map 0 (2026-10-15)
+  if(m && m.mode !== 'tutorial' && !matchFieldUnrevealed(m)) rows.forEach(row=>{ if(FIELD_ROWS_AT_START.has(row.key) || /^fk-/.test(row.key)) markFieldRow(row.key); }); // not on Map 0 (2026-10-15); + a field kind (FIELDKINDS2)
   const tr = terrainOfMatch(m);
   if(tr) maybeTerrainIntro(m);
   if(!rows.length) return '';
@@ -52302,7 +52345,7 @@ function fieldCondCardHTML(m){
     const def = {id:'__fieldcond', name: row.name.replace(/ · .*$/, ''), icon: row.icon, art: fieldArtOf(fieldArtKeyOfRow(row, fr)), rarity:'common', field:{label:'🌿 <span class="fl-w">Environment</span>', title: unknown ? '?' : row.text}}; /* 2026-11-28 (UIPOLISH1 #1): the picture shows before the rule is known */ // 2026-10-15 (user: "Remove 'Environment Card: a rule of this battlefield'")
     const pip = fieldPipOf(row) ? `<span class="env-pip" aria-hidden="true">${fieldPipOf(row)}</span>` : ''; /* 2026-11-28 (UIPOLISH1 #5): the context pip of a rule that fires */
     const line = `${pip}<div class="env-line">${unknown ? '?' : escapeHtml(row.short)}</div><div class="env-ribbon" aria-hidden="true">${row.selfish ? escapeHtml(TX('ui.df3-theirs')) : 'Environment'}</div>`; // a selfish boon: "Theirs" (DF3)
-    return matchFieldTileHTML(def, `field-cond env-card biome-${fieldEnvBiome(row.key)}${st === 'new' ? ' has-new' : ''}${row.selfish ? ' is-selfish ' + (row.boonOn ? 'is-boon-on' : 'is-boon-off') : ''}`, `tabindex="0" data-fieldhover="cond:${escapeAttr(row.key)}" role="button" style="--i:${i}" aria-label="${escapeAttr('Environment: ' + row.name + '. ' + (unknown ? fieldRowQTip(row) : row.text))}"`, line);
+    return matchFieldTileHTML(def, `field-cond env-card biome-${fieldEnvBiome(row.key)}${st === 'new' ? ' has-new' : ''}${row.fk ? ' is-fk' : ''}${row.selfish ? ' is-selfish ' + (row.boonOn ? 'is-boon-on' : 'is-boon-off') : ''}`, `tabindex="0" data-fieldhover="cond:${escapeAttr(row.key)}" role="button" style="--i:${i}" aria-label="${escapeAttr('Environment: ' + row.name + '. ' + (unknown ? fieldRowQTip(row) : row.text))}"`, line);
   }).join('');
   return `<div class="env-stack${n > 1 ? ' is-fanned' : ''}" id="fieldCondCard" style="--n:${n}" role="group" aria-label="Environment cards">${cards}</div>`;
 }
@@ -55166,6 +55209,7 @@ function logText(ev){
   { const q = eqLogText(ev, nm); if(q) return q; } // package EQ: equipment on the slots, slot hazards (2026-10-19)
   { const q = eq2LogText(ev, nm); if(q) return q; } // package EQ2 (2026-10-24): breaks, Dive, Parasite, the Beak Strike
   { const f3 = field3LogText(ev, nm); if(f3) return f3; } // FIELD3 (2026-12-01): Funky Spores, Icefall
+  { const fk = fkLogText(ev, nm); if(fk) return fk; } // FIELDKINDS2 (2026-12-18): the field kinds
   { const g = giLogText(ev, nm); if(g) return g; } // package GI skills and fields (2026-10-19)
   { const k = sk1LogText(ev, nm); if(k) return k; }
   { const k = sknew1LogText(ev, nm); if(k) return k; } // SKNEW1 (2026-12-12)
@@ -57853,12 +57897,14 @@ function fieldTickRowKey(ev, r){
   if(ev && ev.type === 'bossGimmick') return bossGimmickRowKey(ev.gimmick); // CONTENT11 (2026-11-05): the boss gimmick's card
   // 2026-11-30 (package VFX5): the rows that act by other events (the live ones light in vfx5EnvLive, the rest with the upkeep)
   if(ev && ev.type === 'statusFx') return ev.kind === 'frostbite' ? 'frostbite' : ev.kind === 'surge' ? 'bossSurge' : null;
+  if(ev && ev.type === 'lumber' && ev.fieldKind) return 'fk-' + ev.fieldKind; // FIELDKINDS2 (2026-12-18): Lumber a field kind pays
   if(ev && ev.type === 'lumber') return ev.cause === 'windfall' ? 'windfall' : null;
   if(ev && ev.type === 'roundStart') return r && r.enemyOre && (ev.round | 0) >= 2 ? 'enemyOre' : null;
   if(ev && ev.type === 'tide') return ev.moonpull ? null : r && r.highTide ? 'highTide' : 'tide';
   if(ev && ev.type === 'evaded') return ev.reason === 'canopy' ? (r && r.canopy ? 'canopy' : 'undergrowth') : ev.reason === 'sandstorm' ? 'sandstorm' : ev.reason === 'ashy' ? (r && r.ashy ? 'ashy' : 'ashyAfter') : null;
   if(ev && ev.type === 'hit' && (ev.tallGrass || ev.laneBonus > 0)) return ev.tallGrass ? 'tallGrass' : (ev.lane === 'bishop' || (ev.lane !== 'rook' && r && r.bishopPath)) ? 'bishopPath' : 'rookRow';
   if(!ev || ev.type !== 'fieldTick') return null; const f = ev.field;
+  if(f === 'fieldKind') return 'fk-' + ev.fk; // FIELDKINDS2 (2026-12-18)
   if(f === 'quicksandSink') return 'quicksand';
   if(f === 'scorched') return 'eruption';
   if(f === 'wildfire' || f === 'wildfireSweep') return 'wildfire';
@@ -57918,7 +57964,7 @@ function envCardsFire(events, m){
 // dodge, Sandstorm / Ashy miss, Tall Grass x2, Rook's Row / Bishop's Path). One light a row per 600 ms. The tide lights only when it turns.
 const VFX5_LIVE = new Set(['freezing', 'quicksand', 'bossSurge', 'canopy', 'undergrowth', 'sandstorm', 'ashy', 'ashyAfter', 'tallGrass', 'rookRow', 'bishopPath']);
 function vfx5EnvLive(ev){
-  const m = matchState; if(!m || !ev || m.mode === 'tutorial') return; const k = fieldTickRowKey(ev, matchFieldRules(m) || {}); if(!k || !VFX5_LIVE.has(k)) return;
+  const m = matchState; if(!m || !ev || m.mode === 'tutorial') return; const k = fieldTickRowKey(ev, matchFieldRules(m) || {}); if(!k || !(VFX5_LIVE.has(k) || (/^fk-/.test(k) && (ev.hook === 'spawn' || (ev.type !== 'fieldTick' && ev.uid != null))))) return; // + a field kind's spawn act (FIELDKINDS2)
   const lit = m._vfx5Lit || (m._vfx5Lit = {}), now = performance.now(); if(lit[k] && now - lit[k] < 600) return; lit[k] = now;
   envCardsFire([ev], m);
 }
@@ -61065,6 +61111,7 @@ function renderVfxForEvent(ev){
   try{ sk3Vfx(ev); }catch(e){} // package SK3 skills (2026-10-19)
   try{ giVfx(ev); }catch(e){} // package GI skills and fields (2026-10-19)
   try{ field3Vfx(ev); }catch(e){} // FIELD3 (2026-12-01): Funky Spores' warp and poison, Icefall
+  try{ fkVfx(ev); }catch(e){} // FIELDKINDS2 (2026-12-18): a field kind on a unit
   try{ tf20Vfx(ev); }catch(e){} // TILES1-FIELDS20 (2026-12-14): the tile fields' moments
   try{ sk1Vfx(ev); }catch(e){} // package SK1 skills (2026-10-19)
   try{ sknew1Vfx(ev); }catch(e){} // SKNEW1 (2026-12-12): Haste, Temper, Sharpen, Endurance, Hibernate's waking, a Dart's flight
@@ -61994,7 +62041,7 @@ function renderVfxForEvent(ev){
     try{ updateCardStatusDisplay(ev.uid); }catch(e){} }
   if(ev.type==='fieldTick' && (ev.field === 'scorchedSweep' || ev.field === 'wildfireSweep' || ev.field === 'wildfire')){ try{ scorchSweepVfx(ev); }catch(e){} } // the line of fire (FX3, 2026-10-23; Wildfire Front since FX4)
   if(ev.type==='fieldTick' && ev.field === 'scorched'){ try{ groundBoilVfx(ev); }catch(e){} } // Scorched Ground: the ground boils under the unit (FX4, 2026-10-23)
-  if(ev.type==='fieldTick' && !['frozen', 'tideSpout', 'comet', 'cometRain', 'eruptionReset', 'swampFever', 'freezing', 'scorched', 'scorchedSweep', 'wildfire', 'wildfireSweep'].includes(ev.field) && !FIELD2_OWN_TICKS.has(ev.field)){ const el = boardCardEl(ev.uid); // field effects 2 play in field2Vfx (2026-10-16)
+  if(ev.type==='fieldTick' && !['frozen', 'tideSpout', 'comet', 'cometRain', 'eruptionReset', 'swampFever', 'freezing', 'scorched', 'scorchedSweep', 'wildfire', 'wildfireSweep', 'fieldKind' /* FIELDKINDS2: fkVfx */].includes(ev.field) && !FIELD2_OWN_TICKS.has(ev.field)){ const el = boardCardEl(ev.uid); // field effects 2 play in field2Vfx (2026-10-16)
     // 2026-10-14: Petrification has no number (it turns the card to stone); Irradiated withers max Health; Lava Tide burns.
     const fieldGlyph = {eruption:'🌋', lavaTide:'🌋', irradiated:'☢️', scorched:'🔥'}[ev.field] || '🔥';
     if(el) try{ ev.field === 'petrify' ? floatText(el, '🪨 Stone', 'debuff') : ev.field === 'irradiated' ? floatText(el, `☢️ +${ev.tokens||0}`, 'debuff') : (ev.dmg ? dnFloat(el, ev.dmg, {type: ev.dmgType || (ev.freeze ? 'cold' : 'heat'), mods: ev.mods}) : floatText(el, `🌧️+${ev.heal}`, 'heal')); }catch(e){} /* DN2: <type><number><mark> (fieldGlyph was the source) */ // Immolation's burn is a fire number (2026-10-16)

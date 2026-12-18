@@ -7,6 +7,8 @@ Owner 12-18, after EVAL2 measured that the hazards barely move a fight: "nono, n
 
 Status: built as data in the engine, tested, **on no map or fight**. The wording below stays here until a placement package adds the TX keys (12 packs), the Environment card rows, the log line and the look. Decision FIELDKINDS1-1.
 
+**2026-12-18 (FIELDKINDS2): placed.** Placement A (FIELDKINDS2-1) is in `canonical/map-fields.json`; the words are TX `ui.fk-<id>-name` / `ui.fk-<id>` (the drafts below changed in places; the texts file wins), the Environment rows, log lines and look are in `arena_app.js` (FIELDKINDS2 block). Section 2 below is the spec the engine's one-line comment points to; it is updated to the trimmed engine.
+
 ## 1. What exists today, by kind
 
 | Kind | Today's effects | EVAL2 reading |
@@ -20,18 +22,18 @@ Status: built as data in the engine, tested, **on no map or fight**. The wording
 
 A fight lists them in `rules.fieldKinds`: a catalogue id (`'beaverLumber'`), `{id, ...keys}` (that entry with keys changed, e.g. `{id:'homeArmor', armor:2}`), or a whole entry. `bramblewood-engine.js` `FIELD_KINDS` holds the catalogue; `fieldKindEntries`, `fieldKindMatch` are exported.
 
-API in one line: `{side:'both'|'home'|'away', match:{family, biome, keyword, element, resist, structure, not}, on:'spawn'|'round'|'hit'|'aura', when?, ...}`.
+API in one line: `{side:'both'|'home'|'away', match:{family, biome, keyword, structure, not}, on:'spawn'|'round'|'hit'|'aura', when?, ...}`. (FIELDKINDS2 trimmed what no entry used: `element` / `resist` matches, Stone, `vs` / `of`, `count` / `odds` / `once`, `fog`, every status but Wet: Stun missed `_stunnedJustSet` and Freeze stacked its single counter. The placed kinds play event for event as before the trim.)
 
 | Hook | When | What it can do |
 |---|---|---|
-| `spawn` | a unit takes the field, played or spawned (`from:'played'`: played only) | `lumber` / `stone` N, `atk` / `hp` +N, `wait` +N, `grant {skill: N}` (adds to its own), `status {wet, poison, burn, freeze, blind, tangled, stun, confused}` |
-| `round` | each round start from round 2 (not while Field Breaker holds the field) | `dmg` N of `dmgType` (field damage, Resist counts), `heal` N, `atk` / `hp` +N, `status`, `lumber` / `stone` to the side; `every` K, `odds` P%, `count` N (seeded), `once` |
-| `hit` | a unit's swing or shot lands on a unit (not the bramble, not a tick) | `dmg` +N / -N before Resist and Armor; `as:'attacker'` or `'target'`; `vs` (a match for the other unit), `of` (damage types) |
+| `spawn` | a unit takes the field, played or spawned (`from:'played'`: played only) | `lumber` N, `atk` / `hp` +N, `wait` +N, `grant {skill: N}` (adds to its own), `status {wet}` |
+| `round` | each round start from round 2 (not while Field Breaker holds the field) | `dmg` N of `dmgType` (field damage, Resist counts), `heal` N, `atk` / `hp` +N, `status`, `lumber` to the side; `every` K |
+| `hit` | a unit's swing, shot or skill damage lands on a unit (not the bramble, not a tick; an area skill gains it on each unit it hits, as measured) | `dmg` +N / -N before Resist and Armor; `as:'attacker'` or `'target'` |
 | `aura` | while it stands on the field | `atk` / `hp` (situational, like Nocturnal), `armor`, `speed` |
 
-`when`: Bloom's conditions (tide, ebb, night, day, twilight, wind, wet, dark, heat, frost, rain, sunny, fullmoon) plus `storm` and `fog`; `'!wind'` turns one round. `home` is side B (the CPU); `rules.fieldKindsHome: 'A'` flips it. Relicts, cages and the bramble are never touched. Events: `fieldTick {field:'fieldKind', fk, hook, ...}`, and `lumber` / `stone` events tagged `fieldKind`; an aura's Attack / Health shows through the existing `phaseGrow` / `phaseFade`. With no entry listed, nothing runs and no random number is drawn (the test plays whole fights event for event alike).
+`when`: Bloom's conditions (tide, ebb, night, day, twilight, wind, wet, dark, heat, frost, rain, sunny, fullmoon) plus `storm` (`fieldKindCanHold(entry, rules, defs)` says whether one can hold in a fight: the Environment card shows a `when` kind only then); `'!wind'` turns one round. `home` is side B (the CPU); `rules.fieldKindsHome: 'A'` flips it. Relicts, cages and the bramble are never touched. Events: `fieldTick {field:'fieldKind', fk, hook, ...}`, and `lumber` events tagged `fieldKind`; an aura's Attack / Health shows through the existing `phaseGrow` / `phaseFade`. With no entry listed, nothing runs and no random number is drawn (the test plays whole fights event for event alike).
 
-Not built yet (the placement package): the CPU does not value fitting cards more; the app has no Environment row, log line or look for them; `tools/field3_apply.py` / `canonical/map-fields.json` `keys` need `fieldKinds` so a listed fight clears it.
+Not built: the CPU does not value fitting cards more (placement A was measured without it). Built by FIELDKINDS2: the Environment rows, log lines and look; `fieldKinds` in `canonical/map-fields.json` `keys` (tools/field3_apply.py folds the placement in).
 
 ## 3. The catalogue
 
