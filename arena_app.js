@@ -22929,8 +22929,14 @@ const ROAD_CURVE_SIDE_DR = 0.19; // 2026-10-19 (BF): one map's step on the logit
 // [Maps 0-20, Map 50]: Maps 0-20 keep the R2 curve the owner tuned and played (bossBand the boss's green 30-49%, Map 0's boss 45%); from Map 21
 // each anchor falls logit-linearly by map number to its Map 50 value, flat from Map 50 on. A band is the target +/- ROAD_CURVE_TOL, never under floor.
 const ROAD_CURVE_LINE = {from: 20, to: 50, floor: .05, first: [.90, .30], last: [.60, .20], miniboss: [.50, .18], boss: [.40, .12], bossBand: [.30, .49], map0Boss: .45};
+// 2026-12-18 (REF4160, SERIES1-1 / REF4160-1): from Map 41 each series of 20 maps is read against one fixed reference, the best decks of the series
+// before (docs/balance/ref4160/series-ref-<ref>.json); each anchor falls linearly by map across the series. Other maps keep ROAD_CURVE_LINE.
+const ROAD_CURVE_SERIES = [{from: 41, to: 60, ref: '21-40', first: [.80, .75], last: [.55, .50], miniboss: [.45, .40], boss: [.35, .30]}];
+function roadCurveSeries(mapNo){ const n = Number(mapNo) || 0; return ROAD_CURVE_SERIES.find(s=> n >= s.from && n <= s.to) || null; }
 function roadCurveLine(mapNo){
   const L = ROAD_CURVE_LINE, x = Math.min(1, Math.max(0, ((Number(mapNo) || 0) - L.from) / (L.to - L.from))), lg = v=> Math.log(v / (1 - v));
+  const S = roadCurveSeries(mapNo); if(S){ const p = ((Number(mapNo) || 0) - S.from) / Math.max(1, S.to - S.from), on = ab=> Math.round((ab[0] + p * (ab[1] - ab[0])) * 1000) / 1000, b = on(S.boss); // REF4160: x stays ROAD50's, so L.x > 0 still reads 'past Map 20'
+    return {x, series: S, first: on(S.first), last: on(S.last), miniboss: on(S.miniboss), boss: b, bossLo: Math.max(L.floor, b - ROAD_CURVE_TOL), bossHi: b + ROAD_CURVE_TOL}; }
   const at = ab=> x ? Math.round(1000 / (1 + Math.exp(-(lg(ab[0]) + x * (lg(ab[1]) - lg(ab[0])))))) / 1000 : ab[0], boss = at(L.boss);
   return {x, first: at(L.first), last: at(L.last), miniboss: at(L.miniboss), boss, bossLo: x ? Math.max(L.floor, boss - ROAD_CURVE_TOL) : L.bossBand[0], bossHi: x ? boss + ROAD_CURVE_TOL : L.bossBand[1]};
 }
