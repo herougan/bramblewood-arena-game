@@ -43,7 +43,9 @@ const THEMATIC = new Set(['puffball-bombardier' /* 2026-10-23 (package BL, call 
 const special = c=> SPECIAL.has(c.rarity) || isEgg(c) || c.token || !!(c.effects && c.effects.supreme) || !!c.hidden || THEMATIC.has(c.id);
 const R = require(path.join(ROOT, 'tools', 'card_retune_2026_10_19.js')), PARAMS = BB.PARAMS.concat(['arrowCount', 'hunterVs']);
 const BAL34_TRIM = new Set(JSON.parse(read('docs/balance/bal34/budget-recheck-2026-11-10.json')).twoSkill.over.map(o=> o.id));
-const over = cards.filter(c=> R.live(c) && !special(c) && BB.skillCountOf(c.effects, PARAMS) > 2.5 && !BAL34_TRIM.has(c.id)); // 2026-11-18 (TESTFIX): BAL34-2 a allows 2.5 (two skills plus a light one); its cards at 3+ wait on the owner's trim list 2026-10-21 (TR, owner HB2-1): plain Flying / Tide / Diurnal / Nocturnal don't count; several count 1
+// 2026-12-18 (TESTDEBT4): the owner's own cards keep his skills (owner 12-06 11:30: "all my redesigns are gameplay-first ... keep his skills"; tools/pipeline/config.json refit.ownerCards)
+const OWNC = new Set(JSON.parse(read('tools/pipeline/config.json')).refit.ownerCards), KO = require('./lib/known-out-of-band.js');
+const over = cards.filter(c=> R.live(c) && !special(c) && BB.skillCountOf(c.effects, PARAMS) > 2.5 && !BAL34_TRIM.has(c.id) && !OWNC.has(c.id)); // 2026-11-18 (TESTFIX): BAL34-2 a allows 2.5 (two skills plus a light one); its cards at 3+ wait on the owner's trim list 2026-10-21 (TR, owner HB2-1): plain Flying / Tide / Diurnal / Nocturnal don't count; several count 1
 ok(!over.length, '3. no live, non-special card has more than two skills (2.5 with a light one, BAL34-2 a): ' + over.slice(0, 6).map(c=> c.id + ' ' + BB.abilitiesOf(c.effects, PARAMS).join('+')).join('; '));
 ok(TS.cut >= 90 && TS.rows.filter(r=> r.dropped.length).every(r=> byId[r.id] && r.dropped.every(k=> !k.startsWith('trigger:') && ((byId[r.id].effects || {})[k] == null || /TR, owner HB2-1/.test(byId[r.id].creatorNote || '') || /\(MAPORDER1-E\): SKILLVAR1-1 a line \(owner 12-01\)/.test(byId[r.id].creatorNote || '') /* 2026-12-08 (TESTFIX39): the owner's SKILLVAR1-1 a line re-set the card's skills (European Lobster: Crab Claws, Armor 1) */) || k.startsWith('trigger:'))), `3. the record's ${TS.cut} cuts are in the cards (or given back by TR, HB2-1)`);
 const sc = byId['ant-scout'], so = byId['soldier-ant'], tu = byId['tunnel-ant'];
@@ -54,7 +56,8 @@ ok(sc && JSON.stringify(Object.keys(sc.effects)) === '["swarm"]' && (sc.wait || 
 ok(so && !so.effects.swarm && !so.effects.formation && so.attack === 3 && so.health === 7 && so.wait === 1 && (so.cost || 0) === 0, '3. Soldier Ant: 3/7, no skill, Wait 1 (the owner\'s 11-18 edits, FOLD7 / FOLD8)');
 ok(tu && tu.effects.swarm && tu.effects.ambush === 2 && tu.wait === 1 && tu.cost === 1, '3. Tunnel Ant: Swarm + Ambush 2, Wait 1, Lumber 1');
 // 2026-11-16 (TESTFIX5): BF6 (10-21, the halved coefficients) took its Poison ("a huntsman spider hunts"); Pounce is the skill it keeps
-ok(byId['giant-cave-huntsman'].effects.pounce != null && /BF6[^.]*took poison/.test(byId['giant-cave-huntsman'].creatorNote || ''), '3. the owner\'s scary spider keeps Pounce (BF6 took Poison)');
+// 2026-12-18 (TESTDEBT4): SKPREM1 (owner 12-14 15:32: premier skills) moved Pounce's premiere to Map 11, so the Map 9 huntsman hunts by Ambush 2 now (recorded in its creatorNote)
+ok((byId['giant-cave-huntsman'].effects.pounce != null || (byId['giant-cave-huntsman'].effects.ambush && /SKPREM1, owner 12-14 15:32[^)]*\): Pounce premieres on Map 11: Ambush 2/.test(byId['giant-cave-huntsman'].creatorNote || ''))) && /BF6[^.]*took poison/.test(byId['giant-cave-huntsman'].creatorNote || ''), '3. the owner\'s scary spider keeps Pounce, or SKPREM1\'s Ambush 2 (BF6 took Poison)');
 // 2026-11-16 (TESTFIX5): the owner's live edit of 11-05 (folded by CONTENT12, CONTENT11-2 a) set it to Tide + Poison 4
 // 2026-11-18 (TESTFIX): the owner's next live edit (11-07, folded by FOLD5) took the Poison: Tide stays
 ok(byId['moon-jelly'].effects.tide && (byId['moon-jelly'].effects.poison === 4 || redesigned('moon-jelly')), '3. Moon Jelly keeps Tide (+ Poison 4, the owner\'s 11-05 edit)');
@@ -63,9 +66,11 @@ ok(byId['moon-jelly'].effects.tide && (byId['moon-jelly'].effects.poison === 4 |
 const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')), T = SC.make(table);
 const P = JSON.parse(read('docs/balance/halve-plan-2026-10-19.json')), ownerIds = new Set(P.rows.filter(r=> r.verdict === 'owner' || r.verdict === 'target').map(r=> r.id));
 const bad = [];
-cards.filter(R.live).forEach(c=>{ const b = T.budget(c, {level: 1}); if(!(b.ok && !b.missing.length) && !ownerIds.has(c.id) && !(c.id === 'caldera-wyrm')) bad.push(`${c.id} ${c.attack}/${c.health} x1 ${b.x1} N ${b.N}`); });
+// 2026-12-18 (TESTDEBT4): BUDGET2 (10-31, decision BUDGET2-1) re-fits and checks in-play cards only (tests/budget2: lmp.isOutOfPlay); a card on no map is not met by a player
+const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js')), LBR = require(path.join(ROOT, 'tools', 'lib_bramble.js')), inPlay = c=> !!LBR.CARD_DEFS_BASELINE[c.id] && !LMP.isOutOfPlay(LBR.G, LBR.CARD_DEFS_BASELINE[c.id]);
+cards.filter(R.live).filter(inPlay).forEach(c=>{ const b = T.budget(c, {level: 1}); if(!(b.ok && !b.missing.length) && !ownerIds.has(c.id) && !(c.id === 'caldera-wyrm') && !OWNC.has(c.id) && !KO.isKnown(c.id) /* 2026-12-18 (TESTDEBT4): the owner-card list (owner 12-06 11:30: his cards may sit outside the band) and known-out-of-band (road lifts BALROAD16-4, held-under BUDGET11, the 11-22 list), as budget2 / bal12 read them */) bad.push(`${c.id} ${c.attack}/${c.health} x1 ${b.x1} N ${b.N}`); });
 ok(!bad.length, '4. every live card fits the halved budget at Level 1, or is a listed owner call: ' + bad.slice(0, 6).join('; '));
-const under = cards.filter(R.live).filter(c=>{ const b = T.budget(c, {level: 1}); return b.ok && b.x1 / b.N <= 0.6 && !ownerIds.has(c.id) && !P.prop.some(r=> r.id === c.id) && P.rows.some(r=> r.id === c.id && r.verdict === 'band'); });
+const under = cards.filter(R.live).filter(inPlay).filter(c=>{ const b = T.budget(c, {level: 1}); return b.ok && b.x1 / b.N <= 0.6 && !ownerIds.has(c.id) && !OWNC.has(c.id) && !KO.isKnown(c.id) /* 2026-12-18 (TESTDEBT4): as check 4 above */ && !P.prop.some(r=> r.id === c.id) && P.rows.some(r=> r.id === c.id && r.verdict === 'band'); });
 ok(!under.length, '4. the re-derived cards sit over 60% of N: ' + under.slice(0, 6).map(c=> c.id).join(', '));
 ok(P.owner === 16 && P.skillsFillN.length === 2, `4. the plan lists 16 owner calls (17 before main's obtain maps moved the Cinder Gecko into the band), 2 of them skills that alone fill N (${P.owner}, ${P.skillsFillN})`);
 // 2026-11-16 (TESTFIX5): the owner's hub skill costs (human pass I, 10-21) made it 2/2
