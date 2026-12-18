@@ -23460,7 +23460,7 @@ const FIELD_KIND_LOOK = {beaverLumber:['🦫', 'forest'], meadowDash:['🐇', 'm
   seabirdGust:['🕊️', 'beach'], kelpCover:['🌿', 'reef'], nightFangs:['🐍', 'swamp'], caveArmor:['🪨', 'cave'], tunnelers:['🕳️', 'meadow'], tideSwimmers:['🌊', 'water'],
   desertHardy:['🌵', 'savanna'], wolfMoon:['🐺', 'forest'], thickFur:['🧣', 'tundra'], awayChill:['🥶', 'tundra'], homeTithe:['🪵', 'forest'], awayWet:['💧', 'water'],
   homeArmor:['🛡️', 'alpine'], homeMend:['💚', 'forest'], homeRaptors:['🦅', 'alpine'], homeNightRaid:['🌙', 'cave'], emberKin:['🔥', 'ash']};
-function fieldKindRows(r, defs){ let list = []; try{ list = fieldKindEntries((r || {}).fieldKinds); }catch(e){ return []; }
+function fieldKindRows(r, defs){ if(!(r && r.fieldKinds)) return []; let list = []; try{ list = fieldKindEntries(r.fieldKinds); }catch(e){} if(!Array.isArray(list)) return [];
   return list.filter(e=> FIELD_KIND_LOOK[e.id] && fieldKindCanHold(e, r, defs)).map(e=>{ const rule = TX('ui.fk-' + e.id), codex = e.id === 'tunnelers' ? ' ' + TX('ui.fk-tunnelers-codex') : '';
     return {key: 'fk-' + e.id, fk: e.id, fkOn: e.on, icon: FIELD_KIND_LOOK[e.id][0], name: TX('ui.fk-' + e.id + '-name'), text: rule + codex, tip: '', short: rule}; }); }
 function fieldKindDefsOf(...counts){ const d = getCardDefs(); return [...new Set(counts.flatMap(c=> Object.keys(c || {})))].map(id=> d[id]).filter(Boolean); }

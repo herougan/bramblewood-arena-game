@@ -611,14 +611,16 @@ function fieldKindEntries(list){ const out = [];
     const e = Object.assign({}, base || {}, typeof x === 'object' ? x : {}); if(!FIELD_KIND_HOOKS.includes(e.on)) return;
     out.push(Object.freeze(Object.assign(e, {id, side: ['home', 'away'].includes(e.side) ? e.side : 'both', match: e.match || {}, ix: out.length}))); });
   return out; }
-function fieldKindElementsOf(def){ const e = def.effects || {}, a = e.arrow && typeof e.arrow === 'object' ? e.arrow.type : null;
-  return [def.dmgType || 'physical'].concat(a ? [a === 'fire' ? 'heat' : a === 'ice' ? 'cold' : a] : []); }
-function fieldKindResistsOf(def){ const e = def.effects || {}; return [].concat(def.resist || [], e.resist || [], e.immune || [], e.dry ? ['heat'] : []).map(r=> r === 'fire' ? 'heat' : r); }
 function fieldKindMatch(def, m){ if(!def) return false; m = m || {}; const e = def.effects || {}, any = (l, f)=> !(l || []).length || l.some(f);
-  if(!any(m.family, t=> txIsA(def, t)) || !any(m.biome, t=> txIsA(def, t))) return false;
-  if(!any(m.keyword, k=> !!e[k]) || !any(m.element, t=> fieldKindElementsOf(def).includes(t)) || !any(m.resist, t=> fieldKindResistsOf(def).includes(t))) return false;
+  if(!any(m.family, t=> txIsA(def, t)) || !any(m.biome, t=> txIsA(def, t)) || !any(m.keyword, k=> !!e[k])) return false;
   if(m.structure != null && !!((def.archetypes || []).includes('Structure') || def.type === 'Structure' || def.cardType === 'structure') !== !!m.structure) return false;
   return !(m.not && Object.keys(m.not).length && fieldKindMatch(def, m.not)); }
+function fieldKindCanHold(e, rules, defs){ const k = String((e && e.when) || ''), r = rules || {}; if(!k || k[0] === '!') return true;
+  const has = f=> (defs || []).some(d=> d && f(d.effects || {}, (d.field && d.field.id) || null)), tide = !!(r.tide || r.highTide || has(x=> x.moonpull || x.tsunami));
+  const v = k === 'storm' ? !!r.thunderstorm : k === 'night' ? !r.crushingDepths && !['day', 'off'].includes(r.phase || 'day')
+    : k === 'wind' ? !!(r.wind || r.sandstorm || r.glassStorm || r.tunnelWind) : k === 'tide' ? !!(r.permaTide || r.rapids) || tide : k === 'ebb' ? !(r.permaTide || r.rapids) && tide
+    : k === 'rain' ? r.field === 'rain' || has((x, f)=> x.rainmaker || f === 'rain') : k === 'heat' ? r.field === 'heatwave' || has((x, f)=> f === 'heatwave') : true;
+  return v; }
 const BOSS_GIMMICKS = Object.freeze({
   coldSnap:     {icon:'❄️', every:3, node:'0-4'},
   thistlePrick: {icon:'🌾', every:3, dmg:1, node:'1-5'},
@@ -1153,28 +1155,18 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   const dayNight = opts.dayNight !== false;
   const rules = opts.rules || {};
   const FK = fieldKindEntries(rules.fieldKinds), FK_ON = {spawn: [], round: [], hit: [], aura: []}; FK.forEach(e=> FK_ON[e.on].push(e));
-  const fkMatchMemo = new Map(), fkOnceDone = new Set();
+  const fkMatchMemo = new Map();
   function fkSideOk(e, pid){ return e.side === 'both' || (e.side === 'home') === (pid === (rules.fieldKindsHome === 'A' ? 1 : 2)); }
   function fkWhen(e){ if(!e.when) return true; const w = String(e.when), not = w[0] === '!', k = not ? w.slice(1) : w;
-    const v = k === 'storm' ? !!rules.thunderstorm : k === 'fog' ? !!(field && field.id === 'fog') : bloomCond(k); return not ? !v : v; }
+    const v = k === 'storm' ? !!rules.thunderstorm : bloomCond(k); return not ? !v : v; }
   function fkFits(e, c){ const k = e.ix + '|' + c.defId; let v = fkMatchMemo.get(k); if(v === undefined){ v = fieldKindMatch(CARD_DEFS[c.defId], e.match); fkMatchMemo.set(k, v); } return v; }
   function fkApplies(e, c, pid){ return !!(c && pid && !c.gap && c.kind !== 'hq' && !c.cageOf && !relictOf(c) && fkSideOk(e, pid) && fkFits(e, c) && fkWhen(e)); }
   function fkAuraN(c, pid, stat){ let n = 0; for(const e of FK_ON.aura) if(e[stat] && fkApplies(e, c, pid)) n += Number(e[stat]) || 0; return n; }
   function fkArmorOf(c){ return FK_ON.aura.length && c && c.kind !== 'hq' ? fkAuraN(c, pidOfLive(c), 'armor') : 0; }
-  function fkHitAdj(att, tgt, dmgType){ let n = 0;
-    for(const e of FK_ON.hit){ if(e.of && !e.of.includes(dmgType || 'physical')) continue; const me = e.as === 'target' ? tgt : att, other = e.as === 'target' ? att : tgt;
-      if(!fkApplies(e, me, pidOfLive(me)) || (e.vs && !(other && fieldKindMatch(CARD_DEFS[other.defId], e.vs)))) continue; n += Number(e.dmg) || 0; }
+  function fkHitAdj(att, tgt){ let n = 0;
+    for(const e of FK_ON.hit){ const me = e.as === 'target' ? tgt : att; if(fkApplies(e, me, pidOfLive(me))) n += Number(e.dmg) || 0; }
     return n; }
-  function fkStatus(c, st){ const out = {};
-    Object.keys(st || {}).forEach(k=>{ const n = Math.max(1, Math.round(Number(st[k]) || 1));
-      if(k === 'wet' || k === 'confused'){ if(tileStatus(c, k, n)) out[k] = n; }
-      else if(k === 'poison'){ if(addPoison(c, n)) out.poison = n; }
-      else if(k === 'burn'){ if(!(c.water > 0) && resistFactor(c.defId, 'heat') >= 1 && eng36Lands(c, 'burn')){ c.burn = (c.burn || 0) + n; out.burn = n; } }
-      else if(k === 'freeze'){ if(resistFactor(c.defId, 'cold') >= 1 && eng36Lands(c, 'freeze')){ c.frozen = (c.frozen || 0) + n; out.freeze = n; } }
-      else if(k === 'blind'){ if(eng36Lands(c, 'blind')){ c.blind = Math.max(c.blind || 0, n); out.blind = n; } }
-      else if(k === 'stun'){ if(eng36Lands(c, 'stun')){ c.stunned = Math.max(c.stunned | 0, n); out.stun = n; } }
-      else if(k === 'tangled'){ c.tangled = Math.max(c.tangled || 0, n); out.tangled = n; } });
-    return out; }
+  function fkStatus(c, st){ const n = Math.max(1, Math.round(Number((st || {}).wet) || 0)); return (st || {}).wet && tileStatus(c, 'wet', n) ? {wet: n} : {}; }
   function fkUnitAct(e, c, pid, sideOf, events, hook){ const o = {};
     if(e.dmg && hook === 'round'){ const hp0 = c.hp; damageCardFlat(c, Number(e.dmg) || 0, e.dmgType || 'physical'); o.dmg = Math.max(0, hp0 - c.hp); o.dmgType = e.dmgType || 'physical'; }
     if(e.heal){ const h = applyHeal(c, Number(e.heal) || 0, sideOf(pid), events); if(h > 0) o.heal = h; }
@@ -1186,19 +1178,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(e.status){ const s = fkStatus(c, e.status); if(Object.keys(s).length) o.status = s; }
     if(Object.keys(o).length && recordEvents && events) events.push(Object.assign({type:'fieldTick', field:'fieldKind', fk:e.id, hook, side:sideOf(pid), uid:c.uid, defId:c.defId}, o));
     return o; }
-  function fkResource(e, pl, pid, sideOf, events, c){ ['lumber', 'stone'].forEach(r=>{ const n = Number(e[r]) || 0; if(!(n > 0)) return;
-    const got = r === 'lumber' ? addLumber(pl, n) : addOre(pl, 'stone', n);
-    if(recordEvents && events) events.push({type:r, side:sideOf(pid), defId: c ? c.defId : null, uid: c ? c.uid : undefined, amount:got, rule:true, fieldKind:e.id}); }); }
+  function fkResource(e, pl, pid, sideOf, events, c){ const n = Number(e.lumber) || 0; if(!(n > 0)) return; const got = addLumber(pl, n);
+    if(recordEvents && events) events.push({type:'lumber', side:sideOf(pid), defId: c ? c.defId : null, uid: c ? c.uid : undefined, amount:got, rule:true, fieldKind:e.id}); }
   function fkSpawn(players, sideOf, pid, c, kind, events){ if(!c || c._fkIn) return; c._fkIn = true;
     for(const e of FK_ON.spawn){ if((e.from === 'played' && kind !== 'played') || !fkApplies(e, c, pid)) continue; fkResource(e, players[pid], pid, sideOf, events, c); fkUnitAct(e, c, pid, sideOf, events, 'spawn'); } }
   function fkRoundTick(players, round, sideOf, stats, events){ let hurt = false;
-    for(const e of FK_ON.round){ if((e.every > 1 && round % e.every !== 0) || (e.once && fkOnceDone.has(e.ix)) || !fkWhen(e)) continue; let acted = false;
-      [1, 2].forEach(pid=>{ const pl = players[pid]; if(!pl || !fkSideOk(e, pid)) return; let units = liveUnits(pl).filter(c=> fkApplies(e, c, pid));
-        if((e.lumber || e.stone) && (units.length || !Object.keys(e.match).length)){ fkResource(e, pl, pid, sideOf, events, null); acted = true; }
-        if(e.count > 0 && units.length > e.count){ const pick = []; for(let k = 0; k < e.count; k++) pick.push(units.splice(Math.floor(rnd() * units.length), 1)[0]); units = pick; }
-        if(e.odds != null) units = units.filter(()=> rnd() * 100 < Number(e.odds));
-        units.forEach(c=>{ const o = fkUnitAct(e, c, pid, sideOf, events, 'round'); if(Object.keys(o).length) acted = true; if(o.dmg){ hurt = true; ensureStat(stats, sideOf(pid), c.defId).taken += o.dmg; } }); });
-      if(acted && e.once) fkOnceDone.add(e.ix); }
+    for(const e of FK_ON.round){ if((e.every > 1 && round % e.every !== 0) || !fkWhen(e)) continue;
+      [1, 2].forEach(pid=>{ const pl = players[pid]; if(!pl || !fkSideOk(e, pid)) return; const units = liveUnits(pl).filter(c=> fkApplies(e, c, pid));
+        if(e.lumber && (units.length || !Object.keys(e.match).length)) fkResource(e, pl, pid, sideOf, events, null);
+        units.forEach(c=>{ const o = fkUnitAct(e, c, pid, sideOf, events, 'round'); if(o.dmg){ hurt = true; ensureStat(stats, sideOf(pid), c.defId).taken += o.dmg; } }); }); }
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events); }
   const permaTide = !!(rules.permaTide || rules.rapids);
   function tideEvadeOn(){
@@ -2810,7 +2798,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     amt += sk1ExploitUse(targetCard);
     if(targetCard.scar>0) amt += targetCard.scar;
     if(attCard){ const sb = swarmBonus(attCard) + defianceBonus(attCard) + phaseBonus(attCard) + (attCard.inspired||0) + tideAtk(attCard) + firstBloodBonus(attCard) - chokeOf(attCard); if(sb) amt = Math.max(0, amt + sb); }
-    if(FK_ON.hit.length && attCard && targetCard.kind !== 'hq'){ const fa = fkHitAdj(attCard, targetCard, dmgType); if(fa) amt = Math.max(0, amt + fa); }
+    if(FK_ON.hit.length && attCard && targetCard.kind !== 'hq'){ const fa = fkHitAdj(attCard, targetCard); if(fa) amt = Math.max(0, amt + fa); }
     if(attCard && isRaging(attCard) && !quietOn()) amt = amt * 2;
     if(attCard && attCard.boon){ amt = amt * boonSwingFactor(attCard); boonHitNote(attCard); }
     if(attCard && attCard.bound > 0 && amt > 0){ amt = amt / 2; mods.push('bound'); }
@@ -2943,7 +2931,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!en20Tick) crackShield(attDef, card, dmgType);
     if(card.kind !== 'hq') amount += attuneBonus(flatAtt, dmgType);
     amount += wetShockBonus(card, dmgType);
-    if(FK_ON.hit.length && flatAtt && card.kind !== 'hq'){ const fa = fkHitAdj(flatAtt, card, dmgType); if(fa) amount = Math.max(0, amount + fa); }
+    if(FK_ON.hit.length && flatAtt && card.kind !== 'hq'){ const fa = fkHitAdj(flatAtt, card); if(fa) amount = Math.max(0, amount + fa); }
     const atkFactor = attackerDamageFactor(attDef, flatAtt);
     if(atkFactor!==1) amount = amount * atkFactor;
     const crush = !!(attDef && attDef.effects && attDef.effects.supreme); if(crush) dmgType = 'magic';
@@ -9106,7 +9094,7 @@ if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports
 if(typeof module !== 'undefined' && module.exports) module.exports.quickNowOf = quickNowOf;
 if(typeof module !== 'undefined' && module.exports) module.exports.SK2_DEFAULTS = SK2_DEFAULTS;
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SELFISH_BOONS, selfishBoonCount, selfishBoonThemeOf, selfishBoonWho, BOSS_GIMMICKS  });
-if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {FIELD_KINDS, fieldKindEntries, fieldKindMatch});
+if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {FIELD_KINDS, fieldKindEntries, fieldKindMatch, fieldKindCanHold});
 if(typeof module !== 'undefined' && module.exports) Object.assign(module.exports, {SKILL_DELIVERY, skillDeliveryOf, skillRidesOn, rangedSwingOf});
 if(typeof module !== 'undefined' && module.exports) module.exports.SKILL_PARAMS_LIB = SKILL_PARAMS_LIB; if(typeof module !== 'undefined' && module.exports) module.exports.ENG36_STATUS = ENG36_STATUS;
 
@@ -27785,7 +27773,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=a313f2cd08", "es": "assets/lang/es.js?v=20c234f20b", "fr": "assets/lang/fr.js?v=9fdd9fdb2b", "id": "assets/lang/id.js?v=71a4a6ea47", "it": "assets/lang/it.js?v=7e5a15dfc0", "ja": "assets/lang/ja.js?v=b41d336458", "ko": "assets/lang/ko.js?v=8c2fb542e6", "pt": "assets/lang/pt.js?v=d406a2104e", "ta": "assets/lang/ta.js?v=f7c13ee7eb", "tl": "assets/lang/tl.js?v=f45a26a44a", "zh-Hans": "assets/lang/zh-Hans.js?v=f6c4aeed39", "zh-Hant": "assets/lang/zh-Hant.js?v=3d2497e0f6"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e0a70edf5e", "es": "assets/lang/es.js?v=55783b3ebc", "fr": "assets/lang/fr.js?v=99d632f0b1", "id": "assets/lang/id.js?v=58434ad2b2", "it": "assets/lang/it.js?v=b42c40fca5", "ja": "assets/lang/ja.js?v=9553e7207a", "ko": "assets/lang/ko.js?v=e1a7a2797e", "pt": "assets/lang/pt.js?v=aff4882137", "ta": "assets/lang/ta.js?v=34c774eec7", "tl": "assets/lang/tl.js?v=839d242f47", "zh-Hans": "assets/lang/zh-Hans.js?v=013b5ccdf1", "zh-Hant": "assets/lang/zh-Hant.js?v=b00323b875"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32660,7 +32648,63 @@ const TEXT =  {
   "ui.uiux1d-locked": "Mist hides the end of the trail.",
   "ui.uiux1d-ready": "{name} awaits.",
   "ui.uiux1d-scroll": "Scroll for the trail",
-  "ui.uiux1d-replay": "Replay"
+  "ui.uiux1d-replay": "Replay",
+  "ui.fk-beaverLumber-name": "Beaver Dams",
+  "ui.fk-beaverLumber": "Beavers get 1 Lumber on spawn.",
+  "ui.fk-meadowDash-name": "Meadow Dash",
+  "ui.fk-meadowDash": "Rabbits arrive Quick.",
+  "ui.fk-stormFlyers-name": "Charged Skies",
+  "ui.fk-stormFlyers": "Thunderstorm: Flyers take 1 lightning damage a round.",
+  "ui.fk-crabShell-name": "Crab Shells",
+  "ui.fk-crabShell": "Crabs gain +1 Armor at Ebb.",
+  "ui.fk-frogChorus-name": "Rain Chorus",
+  "ui.fk-frogChorus": "In the Rain, Amphibians heal 1 each round.",
+  "ui.fk-seabirdGust-name": "Sea Gusts",
+  "ui.fk-seabirdGust": "Seabirds gain +1 Attack while the wind blows.",
+  "ui.fk-kelpCover-name": "Kelp Cover",
+  "ui.fk-kelpCover": "In the tide, Fish and Cephalopods take 1 less per hit.",
+  "ui.fk-nightFangs-name": "Night Fangs",
+  "ui.fk-nightFangs": "At night, Snakes and Spiders deal +1 per hit, skills too.",
+  "ui.fk-caveArmor-name": "Cave Hide",
+  "ui.fk-caveArmor": "Cave units gain +1 Armor.",
+  "ui.fk-tunnelers-name": "Soft Earth",
+  "ui.fk-tunnelers": "Burrowers arrive with +1/+1.",
+  "ui.fk-tideSwimmers-name": "Riptide",
+  "ui.fk-tideSwimmers": "In the tide, Aquatic units gain +1 Speed.",
+  "ui.fk-desertHardy-name": "Desert Grit",
+  "ui.fk-desertHardy": "In Scorching heat, Desert units heal 1 each round.",
+  "ui.fk-wolfMoon-name": "Wolf Moon",
+  "ui.fk-wolfMoon": "Wolves gain +1 Attack at night.",
+  "ui.fk-thickFur-name": "Thick Fur",
+  "ui.fk-thickFur": "Tundra, Taiga and Frost units arrive with +2 Health.",
+  "ui.fk-awayChill-name": "Cold Welcome",
+  "ui.fk-awayChill": "Your units arrive with +1 Wait.",
+  "ui.fk-homeTithe-name": "War Chest",
+  "ui.fk-homeTithe": "The enemy gets 1 Lumber every 3 rounds.",
+  "ui.fk-awayWet-name": "Sea Spray",
+  "ui.fk-awayWet": "Your units arrive Wet.",
+  "ui.fk-homeArmor-name": "Fortified",
+  "ui.fk-homeArmor": "Enemy units gain +1 Armor.",
+  "ui.fk-homeMend-name": "Mending Ground",
+  "ui.fk-homeMend": "Enemy units heal 1 each round.",
+  "ui.fk-homeRaptors-name": "Raptor Roost",
+  "ui.fk-homeRaptors": "Enemy Flyers gain +1 Attack.",
+  "ui.fk-homeNightRaid-name": "Night Raid",
+  "ui.fk-homeNightRaid": "At night, enemy units deal +1 per hit, skills too.",
+  "ui.fk-emberKin-name": "Ember Kin",
+  "ui.fk-emberKin": "Volcanic units gain +1 Attack.",
+  "ui.fk-tunnelers-codex": "Burrowers: rodents, hedgehogs, rabbits, moles, worms, badgers.",
+  "ui.fk-log-lumber": "{kind}: {name} brings {n} Lumber.",
+  "ui.fk-log-lumber-you": "{kind}: you get {n} Lumber.",
+  "ui.fk-log-lumber-foe": "{kind}: the enemy gets {n} Lumber.",
+  "ui.fk-log-heal": "{kind}: {name} heals {n}.",
+  "ui.fk-log-dmg": "{kind}: {name} takes {n} damage.",
+  "ui.fk-log-atkhp": "{kind}: {name} arrives +{a}/+{h}.",
+  "ui.fk-log-hp": "{kind}: {name} arrives with +{n} Health.",
+  "ui.fk-log-wait": "{kind}: {name} arrives with +{n} Wait.",
+  "ui.fk-log-wet": "{kind}: {name} arrives Wet.",
+  "ui.fk-log-quick": "{kind}: {name} arrives Quick.",
+  "ui.fk-float-quick": "Quick!"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
