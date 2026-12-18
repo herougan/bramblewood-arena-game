@@ -161,7 +161,7 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
   const URL = 'file://' + path.join(ROOT, 'index.html'), OUT = path.join(ROOT, 'tests', 'out', 'screens', 'mx');
   if(SHOTS) fs.mkdirSync(OUT, {recursive: true});
-  const INIT = "localStorage.setItem('bramblewood_layout','B'); /* 2026-12-18 (TESTFIX1218B): the topbar key badge is layout B's control; layout A keeps keys on the Dungeons page */ localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
+  const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); localStorage.setItem('bramblewood_tutorial2_done_v1','1'); localStorage.setItem('bramblewood_world_open_v1','1'); sessionStorage.setItem('bramblewood_seen_splash','1');";
   const QUIET = '[class^="coach-"], .coach-tip, .coach-pointer, .coach-spotlight, .coach-shield, .dlg-overlay, .dialogue-overlay, .toast{display:none !important;}';
   const b = await pw.chromium.launch({executablePath: EXE}); const errs = [];
   try{
@@ -174,6 +174,7 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
       const shot = async name=>{ if(SHOTS) await pg.screenshot({path: path.join(OUT, `${name}-${tag}.png`)}); };
       await pg.evaluate("(()=>{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); adminModeEnabled = true; window.playDialogue = ()=> null; const s = loadDungeonTickets(); s.n = 0; saveDungeonTickets(s); window.deckSizeOkOrWarn = ()=> true; return 1; })()"); // 2026-11-04 (REG1): the starter deck holds copies a fresh test profile does not own (deckCopyProblem, package PG 10-23), so startRaidPartMatch opened no VS card or fight; the copy gate is waved through, as CS-D did for battle_ui
       // 2. the key badge at 0: the Play cluster, then the topbar on another tab
+      await pg.evaluate("nav3SetLayout('B'); 1"); /* 2026-12-18 (TESTFIX1218B): the topbar key badge is layout B's control (layout A keeps keys on the Dungeons page); B only around this check */
       await pg.evaluate("(()=>{ conquestWorldView = false; playSubTab = 'conquest'; switchTab('play'); try{ renderPlay(); }catch(e){} return 1; })()"); await pg.waitForTimeout(1200);
       const kp = await pg.evaluate("(()=>{ const b = document.getElementById('dungeonKeyBtnTop'); if(!b) return null; const c = b.querySelector('.dk-n'), r = c.getBoundingClientRect(); return {text: c.textContent, empty: b.classList.contains('is-empty'), tip: b.title, shown: r.width > 0 && getComputedStyle(c).display !== 'none', bg: getComputedStyle(c).backgroundColor}; })()");
       ok(kp && kp.text === '0' && kp.empty && kp.shown && /No keys left/.test(kp.tip) /* 2026-11-04 (REG1): UI6's X19 wording */, `${tag} 2. the Play 🗝️ says 0, greyed, with the refill tip (${JSON.stringify(kp)})`);
@@ -181,6 +182,7 @@ async function browser(){ if(process.env.MX_NO_BROWSER) return;
       await pg.evaluate("(()=>{ switchTab('codex'); return 1; })()"); await pg.waitForTimeout(900);
       const kt = await pg.evaluate("(()=>{ const b = document.getElementById('dungeonKeyBtnTop'); if(!b || b.hidden) return null; const c = b.querySelector('.dk-n'); return {text: c.textContent, empty: b.classList.contains('is-empty')}; })()");
       ok(kt && kt.text === '0' && kt.empty, `${tag} 2. the topbar 🗝️ says 0, greyed (${JSON.stringify(kt)})`);
+      await pg.evaluate("nav3SetLayout('A'); 1");
       await shot('key-badge-0-topbar');
       // 1. the raid screen's line. Offline, the stand-ins wear the raid down through the week (standIns.perDayPct), so the Shield the page
       // shows is 50 x what is left; first that, then the raid frozen fresh (no stand-ins) for the pictures: 50.
