@@ -1287,12 +1287,11 @@
     },
     "8-6": {
      "fields": [
-      "stalactites"
+      "dark"
      ],
      "rules": {
-      "stalactites": 25,
+      "dark": "dark",
       "misty": false,
-      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -1305,11 +1304,12 @@
     },
     "8-7": {
      "fields": [
-      "dark"
+      "stalactites"
      ],
      "rules": {
-      "dark": "dark",
+      "stalactites": 25,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -1640,7 +1640,8 @@
     "timberfall",
     "fog",
     "rain",
-    "timberFair"
+    "timberFair",
+    "thunderstorm"
    ],
    "fights": {
     "13-1": {
@@ -1703,12 +1704,10 @@
     },
     "13-4": {
      "fields": [
-      "timberfall",
-      "rain"
+      "thunderstorm"
      ],
      "rules": {
-      "timberfall": 25,
-      "field": "rain",
+      "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2995,7 +2994,8 @@
    "pool": [
     "frozen",
     "longNight",
-    "consternation"
+    "consternation",
+    "hail"
    ],
    "fights": {
     "16-1": {
@@ -3109,16 +3109,13 @@
      "fields": [
       "frozen",
       "longNight",
-      "consternation"
+      "hail"
      ],
-     "tuned": [
-      "frozen"
-     ],
+     "tuned": [],
      "rules": {
       "field": "frozen",
-      "frostCount": 2,
       "phase": "night",
-      "consternation": 1,
+      "hail": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -3901,17 +3898,15 @@
      "fields": [
       "slippery",
       "rain",
-      "wolfHowl"
+      "windy"
      ],
      "tuned": [],
      "rules": {
       "slippery": 30,
       "field": "rain",
-      "haunted": true,
-      "hauntedAs": "wolfHowl",
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -3930,21 +3925,20 @@
     "heatwave",
     "windy",
     "tunnelWind",
-    "fog"
+    "midsummer"
    ],
    "fights": {
     "66-1": {
      "fields": [
       "heatwave",
-      "tunnelWind"
+      "windy"
      ],
      "rules": {
       "field": "heatwave",
       "heatLevel": 1,
-      "tunnelWind": true,
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -3987,15 +3981,14 @@
     },
     "66-4": {
      "fields": [
-      "heatwave",
-      "fog"
+      "midsummer",
+      "windy"
      ],
      "rules": {
-      "field": "fog",
-      "heatLevel": 1,
+      "phase": "day",
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -4225,8 +4218,7 @@
     "quicksand",
     "sulphurFumes",
     "fog",
-    "geyser",
-    "crushingDepths"
+    "geyser"
    ],
    "fights": {
     "68-1": {
@@ -4252,11 +4244,12 @@
     "68-2": {
      "fields": [
       "fog",
-      "crushingDepths"
+      "geyser"
      ],
      "rules": {
       "field": "fog",
-      "crushingDepths": true,
+      "lavaSpout": true,
+      "lavaSpoutAs": "geyser",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4671,8 +4664,7 @@
     "dark",
     "tide",
     "twilight",
-    "slippery",
-    "crushingDepths"
+    "highTide"
    ],
    "fights": {
     "70-1": {
@@ -4711,18 +4703,17 @@
     },
     "70-3": {
      "fields": [
-      "slippery",
+      "highTide",
       "twilight"
      ],
      "rules": {
-      "slippery": 30,
+      "highTide": true,
       "twilight": true,
       "misty": false,
       "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
-      "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
        "kelpCover"
@@ -4746,18 +4737,15 @@
     },
     "70-5": {
      "fields": [
-      "crushingDepths",
-      "tide"
+      "highTide"
      ],
      "rules": {
-      "crushingDepths": true,
-      "tide": true,
+      "highTide": true,
       "misty": false,
       "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
-      "highTide": false,
       "tideSpout": false,
       "fieldKinds": [
        "kelpCover"
@@ -5098,7 +5086,7 @@
     "sulphurFumes",
     "glowingFungi",
     "fog",
-    "lavaSpout"
+    "crushingDepths"
    ],
    "fights": {
     "71-1": {
@@ -5177,11 +5165,11 @@
     "71-5": {
      "fields": [
       "sulphurFumes",
-      "lavaSpout"
+      "crushingDepths"
      ],
      "rules": {
       "sulphurFumes": 1,
-      "lavaSpout": true,
+      "crushingDepths": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -5508,7 +5496,8 @@
    "pool": [
     "heatwave",
     "windy",
-    "ashy"
+    "ashy",
+    "volcano"
    ],
    "fights": {
     "19-1": {
@@ -5533,10 +5522,12 @@
     },
     "19-2": {
      "fields": [
-      "ashy"
+      "ashy",
+      "volcano"
      ],
      "rules": {
       "ashy": true,
+      "volcano": "low",
       "misty": false,
       "dark": false,
       "wind": false,
