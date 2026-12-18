@@ -21,6 +21,7 @@
 //   node tools/ref4160/series_ref.js sum rows.jsonl [more]                                         one line a deck, best first
 //   node tools/ref4160/series_ref.js rankfile --rows a.jsonl --series 41-60                       -> docs/balance/ref4160/rank-<from>.json
 //   node tools/ref4160/series_ref.js pick --rows rank.jsonl [--k 8] [--apart 6] [--series 41-60] -> docs/balance/ref4160/series-ref-<prev>.json
+//   node tools/ref4160/series_ref.js tally <rows.jsonl> [--maps 41-49] [--retarget]               a road measure per map
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..'), DIR = path.join(ROOT, 'docs', 'balance', 'ref4160');
@@ -159,6 +160,22 @@ function cmdPick() {
   fs.writeFileSync(OUT_SET, JSON.stringify(set, null, 1) + '\n'); console.log(pick.length, 'decks ->', path.relative(ROOT, OUT_SET)); pick.forEach((r, i) => console.log(i + 1, r.id, r.mean));
 }
 
+// ---------------------------------------------------------------- tally: a road measure per map (road_summary's counts; it prints Maps 0-40 only)
+// node tools/ref4160/series_ref.js tally <rows.jsonl> [--maps 41-49] [--retarget]   --retarget scores the rows against the targets of the checkout
+// (skirmishTargetBand: on a branch with ROAD_CURVE_SERIES, the series line). In band = lo <= win <= hi; within 10 / beyond 20 = |win - target|.
+function cmdTally(files) {
+  const [lo, hi] = range(arg('maps', '41-49')), G = argv.includes('--retarget') ? lib().G : null;
+  const rows = readRows(files).filter(r => r.curve !== false && Math.max(r.mapNo, r.unlock || 0) >= lo && Math.max(r.mapNo, r.unlock || 0) <= hi).map(r => { if (!G) return r;
+    const m = G.CONQUEST_MAPS.find(x => x.id === r.map), n = m.nodes.find(x => x.key === r.key); G.NODE_MAP_HINT.set(n, m.id); const b = G.skirmishTargetBand(m.id, n);
+    return Object.assign({}, r, { target: pc(b.t), lo: pc(b.lo), hi: pc(b.hi) }); });
+  const groups = {}; rows.forEach(r => { const k = (r.side ? 'side ' : '') + Math.max(r.mapNo, r.unlock || 0) + ' ' + r.mapName; (groups[k] = groups[k] || []).push(r); });
+  const line = (k, rs) => { const g = rs.map(r => r.win - r.target), m = a => a.reduce((t, x) => t + x, 0) / a.length;
+    return `| ${k} | ${rs.length} | ${rs.filter(r => r.lo <= r.win && r.win <= r.hi).length} | ${g.filter(x => Math.abs(x) <= 10).length} | ${g.filter(x => Math.abs(x) > 20).length} | ${(Math.round(m(g) * 10) / 10).toFixed(1)} | ${m(rs.map(r => r.win)).toFixed(1)} | ${m(rs.map(r => r.target)).toFixed(1)} |`; };
+  console.log('| map | curve fights | in band | within 10 | beyond 20 | mean gap | mean win | mean target |\n|---|---|---|---|---|---|---|---|');
+  Object.keys(groups).sort((a, b) => parseInt(a.replace(/^side /, '')) - parseInt(b.replace(/^side /, '')) || (a < b ? -1 : 1)).forEach(k => console.log(line(k, groups[k])));
+  console.log(line('**all**', rows));
+}
+
 // ---------------------------------------------------------------- 5. measure (skirmish_pass)
 // The series set's row for one fight: each deck plays ceil(games / K) games on the same seeds; the fight's win rate is the decks' mean.
 const SETS = {}; function loadSet(file) { const f = path.resolve(ROOT, file || OUT_SET); return SETS[f] || (SETS[f] = JSON.parse(fs.readFileSync(f, 'utf8'))); }
@@ -173,7 +190,7 @@ function measureFight(G, f, node, games, seed0, file) {
 if (require.main === module) {
   const c = argv[0];
   if (c === 'pool') cmdPool(); else if (c === 'seeds') cmdSeeds(); else if (c === 'run') cmdRun(); else if (c === 'sum') cmdSum(argv.slice(1).filter(x => !x.startsWith('--')));
-  else if (c === 'rankfile') cmdRankFile(); else if (c === 'pick') cmdPick();
+  else if (c === 'rankfile') cmdRankFile(); else if (c === 'tally') cmdTally(argv.slice(1).filter((x, i, a) => !x.startsWith('--') && !(a[i - 1] || '').startsWith('--maps'))); else if (c === 'pick') cmdPick();
   else { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 24).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(1); }
 }
 module.exports = { curveFights, setup, play, measureFight, loadSet };
