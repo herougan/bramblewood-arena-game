@@ -5,6 +5,7 @@
 # node). arena_app.js fightRules already copies a listed fight's rules, so no app change is needed. Fights the file does not list (challenge
 # skirmishes m2-c1 / m3-c1, side maps) get none. tools/field3_apply.py rewrites map-fields.json without them: the placement package that
 # ships them folds this step into it (or runs this after it).
+# A map may have several entries: they apply in order, so a later entry naming fights overrides those fights (fieldKinds [] = none there).
 # Usage: python3 tools/fieldkinds2m/apply.py [--placement=<file>] [--clear] [--check]
 #   --clear: take every fieldKinds out; --check: exit 1 if the file on disk differs from the placement applied.
 import json, os, sys
@@ -37,6 +38,7 @@ def build(placement, clear):
         for k in keys:
             if k not in m['fights']: raise SystemExit(f"Map {e['map']}: no fight {k}")
             if fk: m['fights'][k]['rules']['fieldKinds'] = fk
+            else: m['fights'][k]['rules'].pop('fieldKinds', None)
     return d
 
 
