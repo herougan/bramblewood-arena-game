@@ -163,11 +163,14 @@ function cmdPick() {
 // ---------------------------------------------------------------- tally: a road measure per map (road_summary's counts; it prints Maps 0-40 only)
 // node tools/ref4160/series_ref.js tally <rows.jsonl> [--maps 41-49] [--retarget]   --retarget scores the rows against the targets of the checkout
 // (skirmishTargetBand: on a branch with ROAD_CURVE_SERIES, the series line). In band = lo <= win <= hi; within 10 / beyond 20 = |win - target|.
+const CHALLENGE_DROP = 0.10; // tools/skirmish_pass.js's (DF3-1: a challenge skirmish's target minus 10 points)
 function cmdTally(files) {
   const [lo, hi] = range(arg('maps', '41-49')), G = argv.includes('--retarget') ? lib().G : null;
   const rows = readRows(files).filter(r => r.curve !== false && Math.max(r.mapNo, r.unlock || 0) >= lo && Math.max(r.mapNo, r.unlock || 0) <= hi).map(r => { if (!G) return r;
     const m = G.CONQUEST_MAPS.find(x => x.id === r.map), n = m.nodes.find(x => x.key === r.key); G.NODE_MAP_HINT.set(n, m.id); const b = G.skirmishTargetBand(m.id, n);
-    return Object.assign({}, r, { target: pc(b.t), lo: pc(b.lo), hi: pc(b.hi) }); });
+    // 2026-12-18 (ROAD4160 review): a challenge fight aims 10 lower, as skirmish_pass fightBand (CHALLENGE_DROP, DF3-1), so --retarget scores the rows as the measure did
+    const t = n.challenge && b.curve ? Math.max(G.ROAD_CURVE_LINE.floor, b.t - CHALLENGE_DROP) : b.t, blo = t === b.t ? b.lo : Math.max(G.ROAD_CURVE_LINE.floor, t - G.ROAD_CURVE_TOL), bhi = t === b.t ? b.hi : t + G.ROAD_CURVE_TOL;
+    return Object.assign({}, r, { target: pc(t), lo: pc(blo), hi: pc(bhi) }); });
   const groups = {}; rows.forEach(r => { const k = (r.side ? 'side ' : '') + Math.max(r.mapNo, r.unlock || 0) + ' ' + r.mapName; (groups[k] = groups[k] || []).push(r); });
   const line = (k, rs) => { const g = rs.map(r => r.win - r.target), m = a => a.reduce((t, x) => t + x, 0) / a.length;
     return `| ${k} | ${rs.length} | ${rs.filter(r => r.lo <= r.win && r.win <= r.hi).length} | ${g.filter(x => Math.abs(x) <= 10).length} | ${g.filter(x => Math.abs(x) > 20).length} | ${(Math.round(m(g) * 10) / 10).toFixed(1)} | ${m(rs.map(r => r.win)).toFixed(1)} | ${m(rs.map(r => r.target)).toFixed(1)} |`; };
