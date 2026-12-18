@@ -14,7 +14,9 @@ const gm = O.loadGame(ROOT), G = gm.G, file = JSON.parse(fs.readFileSync(path.jo
 // 1. the check of every PRO deck (the 6/4 rule, legality, the map rule, a focus)
 const problems = D1.checkAll(gm); problems.forEach(p => ok(false, p)); ok(problems.length === 0, 'every PRO deck: 6 different cards, 4 copies, legal, a focus');
 // 2. every map 0-20 with its own list has 2-4 DECK1 decks, distinct focuses, ids N-PRO-k / N-L-PRO-k in order
-const maps = D1.mapsUpTo20(gm, null); ok(maps.length >= 30, `the maps 0-20 with their own list (${maps.length})`);
+// 2026-12-18 (TESTDEBT4): the map order (MAPORDER1-B, MAPS3 12-13) left 25 PRO maps on Maps 0-20 (was 36, CONSIST1); DECK1's maps are those that open by Map 20 (mn opens at 21)
+const maps = D1.mapsUpTo20(gm, null), band20 = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'pro-skirmishes.json'), 'utf8')).maps).filter(id => { const e = JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'pro-skirmishes.json'), 'utf8')).maps[id]; return e.map <= 20; });
+ok(maps.length >= 20 && maps.every(m => band20.includes(m.id)) && band20.filter(id => !maps.some(m => m.id === id)).every(id => gm.G.mapUnlockNumberOf(id) > 20), `the maps 0-20 with their own list (${maps.length}; every Maps 0-20 PRO map that opens by Map 20)`);
 maps.forEach(m => { const e = file.maps[m.id]; if (!e) { ok(false, m.id + ': no PRO entry'); return; }
   const pro = e.pro || [], pre = P.proPrefix(gm, m);
   ok(pro.length >= 2 && pro.length <= 4, `${m.id}: ${pro.length} PRO decks (2-4)`);
@@ -32,7 +34,9 @@ ok(withHist.length >= 30, `the previous PRO decks are kept under history (${with
 ok(P.limitProblems({ a: 5, b: 3, c: 3, d: 3, e: 2, f: 2, g: 2 }, { maxUnique: 6, maxCopies: 4 }).length === 2, 'pro_skirmishes: 7 cards and 5 copies are both flagged');
 ok(P.limitProblems({ a: 4, b: 4, c: 4, d: 4, e: 2, f: 2 }, { maxUnique: 6, maxCopies: 4 }).length === 0, 'pro_skirmishes: a 6/4 deck passes');
 ok(P.parseArgs([]).maxUnique === 6 && P.parseArgs([]).maxCopies === 4, 'pro_skirmishes: 6/4 by default');
-const lateMo = E.lateLevelOf(gm, 'mo'); ok(lateMo > 1, `pro_ease: the Old Bramble's PRO plays at PREF-3's level (${lateMo})`);
+// 2026-12-18 (TESTDEBT4): the map order made the Old Bramble (mo) Map 49, a main map; the rule is read on a side map that opens after its own number (mn: Map 9, opens at 21)
+const lateSide = gm.G.CONQUEST_MAPS.find(m => m.sub && gm.G.mapUnlockNumberOf(m.id) > gm.G.mapNumberOf(m.id) && (E.lateLevelOf(gm, m.id) || 0) > 1), lateMo = lateSide ? E.lateLevelOf(gm, lateSide.id) : null;
+ok(lateMo > 1, `pro_ease: a late side map's PRO plays at PREF-3's level (${lateSide && lateSide.id}: ${lateMo})`);
 ok(E.lateLevelOf(gm, 'mb') == null, 'pro_ease: a main map keeps Level 1');
 // 5. the build bakes the DECK1 decks in
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), d0 = file.maps.mb.pro[0];
