@@ -1802,6 +1802,17 @@
   .p2-pip.p2-off.p2-cnt{opacity:.8;}
   .p2-pip.p2-on > .ab-sk.zeit-live[data-sk]{background:none; box-shadow:none;}
   .p2-n{font:700 .8em/1 inherit; margin-left:.12em; font-variant-numeric:tabular-nums; color:inherit;}
+  /* PIPS5 (2026-12-19, owner 03:01): glyphs centred in their slot; the active pips share ONE gold pill (.badge-pill) so their own rings step down; a count rides UNDER the glyph at half its size (.p2-col); Swarm is never faded, only greyed (.p2-grey) while no other ally of its kind is out */
+  .p2-pip{justify-content:center; line-height:1;}
+  .p2-pip.p2-col{flex-direction:column; align-items:center; justify-content:center;}
+  .p2-pip.p2-col[data-p2n]::after{position:static; display:block; min-width:0; padding:0; margin-top:.05em; background:none; color:inherit; font-size:.5em; font-weight:800; line-height:1; border-radius:0;}
+  .p2-pip.p2-col > .p2-n{display:block; margin:.05em 0 0; font-size:.5em;}
+  .p2-pip.p2-grey{filter:grayscale(1); opacity:1;}
+  .badges .badge-pill{display:inline-flex; align-items:center; justify-content:center; gap:2px; padding:1px 4px; border-radius:999px; background:rgba(240,190,70,.30); box-shadow:0 0 0 1.5px rgba(250,205,90,.95), 0 0 8px rgba(240,190,70,.65); box-sizing:border-box;}
+  .badges .badge-pill[data-n="1"]{min-width:1.7em; aspect-ratio:1; padding:1px;}
+  .badge-pill .p2-pip.p2-on, .badge-pill .ab-tide.tide-live, .badge-pill .wind-live, .badge-pill .ab-cower.cower-live, .badge-pill .ab-sk.zeit-live{background:none !important; box-shadow:none !important;}
+  .badge-pill > .abadge{padding:0; margin:0 !important;}
+  .ab-sklead{display:inline-flex; align-items:center; justify-content:center; color:#f3e8ff; background:rgba(88,28,135,.88); border-radius:999px; box-shadow:0 0 0 1px #c084fc; padding:0 2px; cursor:help;}
   .p2-pip.p2-on[data-p2="nocturnal"]{background:rgba(90,110,220,.32); box-shadow:0 0 0 1.5px rgba(140,160,255,.9), 0 0 8px rgba(120,140,255,.6);}
   /* PIPS3 (2026-12-11, owner 13:15): a spent pip turns grey, holds, fades out; a pip the fight cannot use fades out after the card lands and back in when it matters. The pip only (opacity + grayscale), one CSS animation, cascade by animation-delay (--p3-dl); reduced motion never gets the class (the pip is just gone) */
   .p2-pip.p3-spent, .p2-pip.p3-away, .p2-pip.p3-back{animation-duration:var(--p3-d,1250ms); animation-delay:var(--p3-dl,0ms); animation-fill-mode:both; animation-timing-function:ease-in-out; pointer-events:none;}

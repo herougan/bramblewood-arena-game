@@ -11013,7 +11013,7 @@ function cp1Out(k, r){ const sd = (typeof skillDefOf === 'function' && skillDefO
   return {on: r.on, inl: r.on || !r.left ? undefined : '\u2212' + r.left, tip: r.on ? TX('ui.countpip1-on', {skill}) : TX('ui.countpip1-tip', {skill, n: r.left, what: TX('ui.countpip1-w-' + k)})}; }
 // a hand card (UUID-less): the fight's counts for its side (the viewer's side, viewerHandPid), Carnage / Riled at their full N
 function cp1HandPip(k, d, html){ try{ if(!CP1_COUNT.has(k) || !d || !matchState || matchState.over) return html; const r = cp1Prog(matchState.players, viewerHandPid(matchState), {defId: d.id, uid: -1}, k); if(!r) return html; const o = cp1Out(k, r);
-  return `<span class="p2-pip p2-cnt ${o.on ? 'p2-on' : 'p2-off'}" data-p2="${k}" title="${escapeAttr(o.tip)}" aria-label="${escapeAttr(o.tip)}">${html.replace(/ (title|aria-label)="[^"]*"/g, '')}${o.inl ? `<b class="p2-n">${o.inl}</b>` : ''}</span>`; }catch(err){ return html; } }
+  return `<span class="p2-pip p2-cnt ${o.on ? 'p2-on' : 'p2-off'}${o.inl ? ' p2-col' : ''}" data-p2="${k}" title="${escapeAttr(o.tip)}" aria-label="${escapeAttr(o.tip)}">${html.replace(/ (title|aria-label)="[^"]*"/g, '')}${o.inl ? `<b class="p2-n">${o.inl}</b>` : ''}</span>`; }catch(err){ return html; } }
 // the -N of every count pip on a side's row, for its redraw signature (only the units that carry one are asked)
 function cp1Sig(m, rows, pid){ try{ const eng = m.engine; if(!eng || !eng.pipProgress) return ''; let o = '';
   [].concat(rows.left, rows.center, rows.right).forEach(c=>{ if(c && c.hp > 0 && c.defId) o += eng.pipProgress(m.players, pid, c).map(r=> r.left).join(',') + ';'; }); return o.replace(/[;,]/g, '') ? o : ''; }catch(e){ return ''; } }
@@ -11033,7 +11033,7 @@ function pips2State(k, c, e, lv){
   if(k === 'shell') return {on: c.shellUntil != null && (c.shellArmor || 0) > 0};
   if(ENG25_STATE_CHIPS.has(k) || k === 'diurnal' || k === 'nocturnal') return {on: zeitLitNow(k, {live: lv})}; // COUNTPIP1: the other condition skills: dim while off, lit while on (the engine's own on-list)
   if(k === 'bloomCopy'){ const bc = eng && eng.effectsOf ? eng.effectsOf(c).bloomCopy : null; return bc && eng.bloomCopyConds(bc).includes('death') ? {on: !!c.bloomDeath} : null; } // CARDNEW3 (2026-12-11): Another dies: lit once it has seen a death since its last bloom
-  if(k === 'swarm'){ let n = 0; try{ n = eng && eng.swarmBonusOf ? eng.swarmBonusOf(matchState.players, c) : 0; }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {}; }
+  if(k === 'swarm'){ let n = 0; try{ n = eng && eng.swarmBonusOf ? eng.swarmBonusOf(matchState.players, c) : 0; }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {grey: true}; } // PIPS5 (2026-12-19): Swarm is never faded; greyed (full opacity) while no other ally of its kind is on the board
   if(k === 'momentum' || k === 'frostbite'){ const n = (k === 'momentum' ? c.momentumKills : c.frostbiteChills) || 0; return n > 0 ? {n} : {}; } // PIPS4 (2026-12-11): kills / chills so far (engine counts)
   if(PIPS2_READY_ONLY.has(k)) return {on: !(c.wait > 0 || lv.wait > 0)};
   return null;
@@ -11053,8 +11053,8 @@ function pips2Post(out, kOf, bopts){
     if(an && an.gone){ del.push(i); return; }
     if(st && st.gone && !an) return;
     if(!st && !an) return; const s2 = st || {};
-    if(s2.on === undefined && s2.n == null && !an) return;
-    const cls = ('p2-pip ' + (s2.on ? 'p2-on' : s2.on === false ? 'p2-off' : '') + (an ? ' ' + an.cls : '')).trim(), nh = `<span class="${cls}${s2.tip ? ' p2-cnt' : ''}" data-p2="${k}"${s2.n != null ? ` data-p2n="${s2.n}"` : ''}${s2.tip ? ` title="${escapeAttr(s2.tip)}" aria-label="${escapeAttr(s2.tip)}"` : ''}${an ? ` style="${an.style}"` : ''}>${s2.tip ? h.replace(/ (title|aria-label)="[^"]*"/g, '') : h}${s2.inl ? `<b class="p2-n">${s2.inl}</b>` : ''}</span>`;
+    if(s2.on === undefined && s2.n == null && !s2.grey && !an) return;
+    const cls = ('p2-pip ' + (s2.on ? 'p2-on' : s2.on === false ? 'p2-off' : '') + (s2.grey ? ' p2-grey' : '') + (s2.n != null || s2.inl ? ' p2-col' : '') + (an ? ' ' + an.cls : '')).trim(), nh = `<span class="${cls}${s2.tip ? ' p2-cnt' : ''}" data-p2="${k}"${s2.n != null ? ` data-p2n="${s2.n}"` : ''}${s2.tip ? ` title="${escapeAttr(s2.tip)}" aria-label="${escapeAttr(s2.tip)}"` : ''}${an ? ` style="${an.style}"` : ''}>${s2.tip ? h.replace(/ (title|aria-label)="[^"]*"/g, '') : h}${s2.inl ? `<b class="p2-n">${s2.inl}</b>` : ''}</span>`;
     out[i] = nh; kOf.set(nh, k); });
   del.sort((a, b)=> b - a).forEach(i=> out.splice(i, 1));
 }
@@ -11316,6 +11316,7 @@ function abilityBadges(d, bopts){
     const num = !ui7NoNum && !(CP1_COUNT.has(k) && !CP1_KEEPN.has(k) && bopts && (bopts.live || bopts.hand)) /* COUNTPIP1: the corner says -N, the chip need not repeat N */ && (typeof v === 'number' || /^\d+$/.test(String(v))) ? n1(v) : '', ui7Tip = escapeAttr(ui7NoNum ? TX('ui.ui7-regen-tip', {n: v}) : eng28PipTip(k, v, e, num)); // DAUNT2 (2026-11-24, owner 23:25: Corrode's tooltip): every chip says what it does, as the ENG28 pips
     const chipH = `<span class="ab-sk${zeitLitNow(k, bopts) ? ' zeit-live' : ''}" data-sk="${k}"${ui7Tip ? ` title="${ui7Tip}" aria-label="${ui7Tip}"` : ''}>${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`;
     out.push(bopts && bopts.hand && !bopts.live ? cp1HandPip(k, d, chipH) : chipH); }); // COUNTPIP1 (2026-12-16): a hand card's count pip too
+  { const lv = bopts && bopts.live; if(lv && lv.uid != null){ try{ const lc = currentCardByUidSafe(lv.uid); if(lc && lv.pid === 2 && boardIsLeader(lc) && !canLeadDef(d)){ const t = escapeAttr(TX('ui.sklead1-tag') + ': ' + TX('ui.sklead1-tip')); put('sklead', `<span class="ab-sklead" title="${t}" aria-label="${t}">${iconHTML('sklead', '🚩')}</span>`); } }catch(err){} } } // 2026-12-19 (PIPS5): Skirmish Leader as a skill pip, not a label over the art
   eng28GenericPips(e, out, bopts, n1); // ENG28 (2026-11-07, owner 23:35 #9): every other skill gets its pip by default
   pips2Post(out, kOf, bopts); // PIPS2 (2026-12-11): spent one-shots leave, counts show, conditions light / fade on a board card
   skillOrderSortChips(out, kOf); // 2026-11-28 (UIORDER1): zeitgebers, then On Play, permanent, per-turn; the triggers follow below
@@ -11354,7 +11355,9 @@ function abilityBadges(d, bopts){
   // Is that 'Bounty'?"): yes — on the board the opponent's Bounty shows as the Lumber bubble and its 🏆 slot is hidden, which left
   // the strip's empty pill behind. A strip holding only the Bounty is marked so the CSS hides the whole strip with it.
   const onlyBounty = out.every(b=> /class="ab-bounty"/.test(b));
-  if(true) return `<div class="badges badge-slots${onlyBounty ? ' only-bounty' : ''}">${out.map(b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`).join('')}</div>`;
+  // PIPS5 (2026-12-19, owner 03:01): the active pips (lit condition pips, a live Tide, a lit zeitgeber) sit side by side in their order inside ONE gold pill; the rest stay outside it, before
+  const pip5 = b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`, lit5 = b=> /p2-on|tide-live|zeit-live|cower-live/.test(b) && !/tide-hand-off|is-spent/.test(b), act5 = out.filter(lit5);
+  if(true) return `<div class="badges badge-slots${onlyBounty ? ' only-bounty' : ''}">${out.filter(b=> !lit5(b)).map(pip5).join('')}${act5.length ? `<span class="badge-pill" data-n="${act5.length}">${act5.map(pip5).join('')}</span>` : ''}</div>`;
   const pills = out.map(b=>`<span class="abadge${ui11IconOnly(b)}">${b}</span>`);
   // 2026-09-29, per explicit request ("depending on how many symbols there are, they might have
   // to stack on each other. If > 8 symbols, they start stacking on two rows"): keep a single row
@@ -47628,8 +47631,8 @@ function trTfName(d){ const tf = d && d.effects && d.effects.transform; return t
 // purple skill text "Skirmish Leader" if they are not fit to be leaders naturally"): a CPU leader that canLeadDef refuses carries that purple line.
 function boardIsLeader(c){ return !!c && !!(c.isLeader || c.gladiatorLeader || (matchState && matchState.leaderUid != null && String(c.uid) === String(matchState.leaderUid))); }
 function leaderMarkHTML(c, d, pid){ if(!boardIsLeader(c)) return '';
-  const tip = TX('ui.ui16-vs-leader'), skl = pid === 2 && !canLeadDef(d);
-  return `<span class="leader-mark" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">👑</span>${skl ? `<span class="sklead-tag" title="${escapeAttr(TX('ui.sklead1-tip'))}">${escapeHtml(TX('ui.sklead1-tag'))}</span>` : ''}`; }
+  const tip = TX('ui.ui16-vs-leader');
+  return `<span class="leader-mark" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">👑</span>`; } // 2026-12-19 (PIPS5, owner: the "Skirmish Leader" label is not wanted on the card face): it is a skill pip now (abilityBadges, ab-sklead)
 function trCrownHTML(c, d){ if(!c || !c.crowned) return '';
   const tip = TX('ui.crown-badge', {skills: grantText(kinglyOfApp((d && d.effects) || {}))});
   return `<span class="crown-badge" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">👑</span>`; }
