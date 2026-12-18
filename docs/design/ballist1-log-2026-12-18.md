@@ -10,9 +10,9 @@ then decks rebuilt from the new lists under the skirmish choice rules. Not used:
 
 ## Steps
 - [x] 0. A0 / B0 on this head (Maps 0-40, 400 games)
-- [ ] 1. Candidates per map: biome-true, skills already on the map's list (or none / light), road rarity, budget at the card's new obtain map
-- [ ] 2. Trial lists + legal decks (100 games on A, survivors 400), pick, B 9100 accept
-- [ ] 3. Fresh seed read, Maps 0-20 hold, checks (philosophy, skalign, card-obtain-maps, budget), proposals JSON, CHANGELOG
+- [x] 1. Candidates per map: biome-true, skills already on the map's list (or none / light), road rarity, budget at the card's new obtain map
+- [x] 2. Trial lists + legal decks (100 games on A, survivors 400), pick, B 9100 accept
+- [x] 3. Fresh seed read, Maps 0-20 hold, checks (philosophy, skalign, card-obtain-maps, budget), proposals JSON, CHANGELOG
 
 ## Entries
 - A0 / B0 (runs 50213438324 / 50213458529 on 7ad20c354 = this head; tags ballist1-a0 / -b0): row for row BALROAD16's applied reads but
@@ -40,3 +40,24 @@ then decks rebuilt from the new lists under the skirmish choice rules. Not used:
 - Survivors (surv.py; futile ones out: 30-1/3/6/7, 36-2/3/5, 27-5, 26-7, 27-2; 12 fights, 35 trials, 400 games A, rows ballist1-t1s.jsonl):
   25-1 95.5 -> 78.8, 25-2 99.8 -> 91.5, 25-3 100 -> 91.5, 25-5 99 -> 82, 25-6 80 -> 55, 25-7 73 -> 63.8, 26-4 96.5 -> 86.5 (an old-list swap;
   Tunnel Wyrm x4 84), 27-7 49 -> 46, 30-4 88.8 -> 85.5, 32-1 98.3 -> 93.3, 32-6 99.3 -> 94.5, 36-7 52 -> 34. One pick a fight went to B 9100.
+- B accept (run 50218074094, 9100, rows ballist1-t1b.jsonl): kept (2+ closer) 25-1 96.5 -> 79.8, 25-2 99.8 -> 93.3, 25-3 100 -> 93, 25-5 99 ->
+  81.8, 25-6 84 -> 56, 25-7 80.3 -> 70.8, 26-4 95 -> 85.3, 32-1 97.5 -> 95.5, 32-6 98.3 -> 94.8, 36-7 51.8 -> 30.8; dropped 27-7 52.3 -> 54,
+  30-4 88.3 -> 87.3. Unused list cards out: Eyrie Warden, War Panther, Woodland Brawler, Alpha Howler, Quillback Elder, Colossal Squid, Musk Ox
+  Matriarch, Tunnel Wyrm (26-4 keeps an old-list swap that read 86.5 against the Wyrm's 84).
+- Final reads (lists + 10 decks; runs 50219712565 A 7300, 50220191271 B 9100, 50220210213 fresh K 18121218, base on the fresh seed 50220230200;
+  a first dispatch ran on the wrong commit (relative path in ghtry): its runs 50218409147 / 50218889431 / 50219379437 were cancelled or ignored).
+  Row for row: only the changed decks' rows move (305 of 315 identical to base on every seed).
+- K14 check (work k14cmp.js, every road fight): moving the Egyptian Vulture's first list to Map 36 makes it non-unique on Map 38, where 38-1/3/4/6
+  hold it x2-x4: four new K14 breaks. 36-7 (B 51.8 -> 30.8, fresh 49 -> 35) dropped with it; final2 = the final reads with 36-7's base row from
+  the base run on the same seed (exact, as above). With it out: K14 identical to base on every fight.
+- **Final2: Maps 21-40 main A 66 / 69 / 49 -> 68 / 71 / 46, B 63 / 66 / 51 -> 65 / 68 / 49, fresh 58 / 63 / 50 -> 60 / 65 / 48. Maps 0-20 main
+  row for row unchanged (A 132 / 137 / 0, B 129 / 138 / 0, fresh 128 / 135 / 0).** Map 25 mean gap +24.6 / +26.5 / +25.6 -> +12.5 / +14.4 /
+  +13.5; 26 -1.3 to -1.4; 32 -0.5 to -1.4; 27, 30, 36 unchanged.
+- Checks on the proposal tree (/home/claude/wt-bl1-try: lists, obtain maps, 9 decks, page rebuilt; not committed): philosophy/check.js and
+  skalign/check.js 40 identical to base; card-obtain-maps current (leopard-seal 32 -> 21, narwhal-lancer 43 -> 21); budget use of N at the new
+  obtain map: Leopard Seal 97 / 90 / 95% (L1 / L3 / L10), Narwhal 90 / 87 / 92%, Snow Owl Sentinel unchanged; tests level-curve|bal3|card-pass|
+  budget2|bal2-|pack1|skir1|bal7-|philosophy1|road-rarity|mapswap1|mapexec1|skspread2|card-pool --no-cache: 17 passed / 5 failed on base and on
+  the proposal tree, failing lines identical.
+- Proposals: docs/design/ballist1-lists-2026-12-18.json; apply input docs/balance/ballist1-fixes.jsonl (skirmish_pass apply, 9 decks); decisions
+  BALLIST1-1..3 in the proposals (to record on apply).
+- Apply dry run (scratch tree only): `node tools/skirmish_pass.js apply --fixes=ballist1-fixes` applied 9 fixes, decks read back 9 / 9 as measured.
