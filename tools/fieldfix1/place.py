@@ -37,10 +37,11 @@ PLAN = {
     '12': {'pool': ['timberfall', 'fog', 'rain', 'timberFair'],
            'fights': {'13-1': ['rain'], '13-2': ['timberfall', 'fog'], '13-3': ['timberfall', 'timberFair'], '13-4': ['timberfall', 'rain'],
                       '13-5': ['timberfall', 'fog'], '13-6': ['rain', 'timberFair'], '13-7': ['fog', 'timberFair']}, 'boss': ['timberfall', 'fog']},
-    # Map 21 Pinewood Taiga: Wolf Howl goes to the Border Skirmish; Consternation (the owner's signature here) stays
-    '21': {'pool': ['frozen', 'longNight', 'consternation'],
+    # Map 21 Pinewood Taiga: Wolf Howl goes to the Border Skirmish; Consternation (the owner's signature here) stays; the boss takes icy ground
+    # (Slippery) for the howl (with Consternation it measured 37 points too hard)
+    '21': {'pool': ['frozen', 'longNight', 'consternation', 'slippery'],
            'fights': {'16-1': ['frozen', 'longNight'], '16-2': ['consternation'], '16-3': ['frozen'], '16-4': ['longNight', 'consternation'],
-                      '16-5': ['frozen', 'consternation'], '16-6': ['longNight']}, 'boss': ['frozen', 'longNight', 'consternation']},
+                      '16-5': ['frozen', 'consternation'], '16-6': ['longNight']}, 'boss': ['frozen', 'longNight', 'slippery']},
     # Map 22 Frostbitten Shore: Drifting Floes is the Ice Floes' own; Tide (the owner's list) takes its fights
     '22': {'pool': ['frozen', 'tide', 'hail'],
            'fights': {'61-1': ['frozen', 'tide'], '61-2': ['hail'], '61-3': ['frozen', 'hail'], '61-4': ['tide'], '61-5': ['frozen'],
@@ -81,10 +82,11 @@ PLAN = {
     '32': {'pool': ['fog', 'windy', 'longNight', 'owlCalls'],
            'fights': {'27-1': ['fog', 'windy'], '27-2': ['longNight', 'owlCalls'], '27-3': ['fog', 'longNight'], '27-4': ['windy'],
                       '27-5': ['fog', 'owlCalls'], '27-6': ['windy', 'longNight']}, 'boss': ['fog', 'windy', 'longNight']},
-    # Map 33 Kelp Forest: Underwater Currents is Map 15's; Darkness (the owner's list) takes its fights; Twilight is its own
-    '33': {'pool': ['dark', 'tide', 'twilight'],
-           'fights': {'70-1': ['dark', 'tide'], '70-2': ['twilight'], '70-3': ['dark', 'twilight'], '70-4': ['tide'], '70-5': ['dark'],
-                      '70-6': ['tide', 'twilight']}, 'boss': ['dark', 'tide', 'twilight']},
+    # Map 33 Kelp Forest: Underwater Currents is Map 15's; Twilight is its own; slick kelp (Slippery), the holdfasts (Tangled Roots) and the deep
+    # (Crushing Depths) take the currents' fights (Darkness, the owner's list, measured 20-40 points too easy; Tide pairs 15-40 too hard)
+    '33': {'pool': ['tide', 'twilight', 'slippery', 'tangledRoots', 'crushingDepths'],
+           'fights': {'70-1': ['slippery', 'tide'], '70-2': ['twilight'], '70-3': ['tangledRoots', 'slippery'], '70-4': ['tide'],
+                      '70-5': ['slippery', 'crushingDepths'], '70-6': ['tide', 'twilight']}, 'boss': ['slippery', 'tide', 'twilight']},
     # Map 34 The Jungle: Lianas is the Canopy's (plain Tangled Roots, same rule, here); Jungle Dusk is the Cenote's; High Canopy of its own
     '34': {'pool': ['rain', 'tangledRoots', 'canopy'],
            'fights': {'28-1': ['rain', 'tangledRoots'], '28-2': ['canopy'], '28-3': ['rain', 'canopy'], '28-4': ['tangledRoots'], '28-5': ['rain'],

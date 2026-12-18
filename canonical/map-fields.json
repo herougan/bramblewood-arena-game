@@ -2995,7 +2995,8 @@
    "pool": [
     "frozen",
     "longNight",
-    "consternation"
+    "consternation",
+    "slippery"
    ],
    "fights": {
     "16-1": {
@@ -3109,7 +3110,7 @@
      "fields": [
       "frozen",
       "longNight",
-      "consternation"
+      "slippery"
      ],
      "tuned": [
       "frozen"
@@ -3118,7 +3119,7 @@
       "field": "frozen",
       "frostCount": 2,
       "phase": "night",
-      "consternation": 1,
+      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4663,20 +4664,23 @@
    "map": 33,
    "name": "Kelp Forest",
    "pool": [
-    "dark",
     "tide",
-    "twilight"
+    "twilight",
+    "slippery",
+    "tangledRoots",
+    "crushingDepths"
    ],
    "fights": {
     "70-1": {
      "fields": [
-      "dark",
+      "slippery",
       "tide"
      ],
      "rules": {
-      "dark": "dark",
+      "slippery": 30,
       "tide": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -4704,13 +4708,14 @@
     },
     "70-3": {
      "fields": [
-      "dark",
-      "twilight"
+      "tangledRoots",
+      "slippery"
      ],
      "rules": {
-      "dark": "dark",
-      "twilight": true,
+      "tangledRoots": true,
+      "slippery": 30,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -4738,11 +4743,14 @@
     },
     "70-5": {
      "fields": [
-      "dark"
+      "slippery",
+      "crushingDepths"
      ],
      "rules": {
-      "dark": "dark",
+      "slippery": 30,
+      "crushingDepths": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
@@ -4775,16 +4783,17 @@
     },
     "70-7": {
      "fields": [
-      "dark",
+      "slippery",
       "tide",
       "twilight"
      ],
      "tuned": [],
      "rules": {
-      "dark": "dark",
+      "slippery": 30,
       "tide": true,
       "twilight": true,
       "misty": false,
+      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
