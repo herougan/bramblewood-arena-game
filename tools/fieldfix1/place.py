@@ -33,10 +33,9 @@ PLAN = {
     '11': {'pool': ['rain', 'windy', 'timberFair', 'seasons'],
            'fights': {'25-1': ['rain', 'windy'], '25-2': ['timberFair', 'seasons'], '25-3': ['rain', 'timberFair'], '25-4': ['windy'],
                       '25-5': ['rain', 'seasons'], '25-6': ['windy', 'timberFair']}, 'boss': ['rain', 'windy', 'timberFair']},
-    # Map 12 Redwood Giants: Fern Thicket names Evasive (15) and leaves; Spring Rain (13-1), Timberfall + Timber Fair (13-6) and a storm in the
-    # redwoods (13-4, Timber Fair + Thunderstorm: the others measured 10-20 points too easy) take its fights
-    '12': {'pool': ['timberfall', 'fog', 'rain', 'timberFair', 'thunderstorm'],
-           'fights': {'13-1': ['rain'], '13-2': ['timberfall', 'fog'], '13-3': ['timberfall', 'timberFair'], '13-4': ['timberFair', 'thunderstorm'],
+    # Map 12 Redwood Giants: Fern Thicket names Evasive (15) and leaves; Rain and Timber Fair (its own pool) take its fights
+    '12': {'pool': ['timberfall', 'fog', 'rain', 'timberFair'],
+           'fights': {'13-1': ['rain'], '13-2': ['timberfall', 'fog'], '13-3': ['timberfall', 'timberFair'], '13-4': ['timberfall', 'rain'],
                       '13-5': ['timberfall', 'fog'], '13-6': ['rain', 'timberFair'], '13-7': ['fog', 'timberFair']}, 'boss': ['timberfall', 'fog']},
     # Map 21 Pinewood Taiga: Wolf Howl goes to the Border Skirmish; Consternation (the owner's signature here) stays
     '21': {'pool': ['frozen', 'longNight', 'consternation'],
@@ -46,13 +45,11 @@ PLAN = {
     '22': {'pool': ['frozen', 'tide', 'hail'],
            'fights': {'61-1': ['frozen', 'tide'], '61-2': ['hail'], '61-3': ['frozen', 'hail'], '61-4': ['tide'], '61-5': ['frozen'],
                       '61-6': ['tide', 'hail']}, 'boss': ['frozen', 'tide', 'hail']},
-    # Map 23 The Tide Pools: Cove Tide is Smugglers' Grotto's own; plain Tide (same rule) here, and Sea Surge of its own on 62-1 (until Rock Pools;
-    # on 62-2, 62-4 or 62-6 it measured 8-30 points too hard)
+    # Map 23 The Tide Pools: Cove Tide is Smugglers' Grotto's own; plain Tide (same rule) here, and Sea Surge of its own (until Rock Pools)
     '23': {'pool': ['tide', 'slippery', 'midsummer', 'seaSurge'],
            'fights': {'62-1': ['tide', 'slippery'], '62-2': ['midsummer'], '62-3': ['tide', 'midsummer'], '62-4': ['seaSurge'], '62-5': ['tide'],
                       '62-6': ['seaSurge', 'midsummer']}, 'boss': ['tide', 'slippery', 'midsummer']},
-    # Map 24 The Scout Camp: Icefall names Mountain Climber (28) and leaves; Prairie Grass (the high meadow) of its own; the boss trades its Gale
-    # for Spring Rain (Storm 2 a bolt chains through the wet row: the boss was 7-9 points too easy without Icefall)
+    # Map 24 The Scout Camp: Icefall names Mountain Climber (28) and leaves; Prairie Grass (the high meadow) of its own
     '24': {'pool': ['thunderstorm', 'gale', 'prairieGrass', 'rain'],
            'fights': {'11-A-1': ['thunderstorm', 'gale'], '11-A-2': ['prairieGrass', 'rain'], '11-A-3': ['thunderstorm', 'prairieGrass']},
            'boss': ['thunderstorm', 'gale', 'prairieGrass']},
@@ -60,16 +57,15 @@ PLAN = {
     '26': {'pool': ['landslide', 'midsummer', 'dark'],
            'fights': {'64-1': ['landslide', 'midsummer'], '64-2': ['dark'], '64-3': ['landslide', 'dark'], '64-4': ['midsummer'], '64-5': ['landslide'],
                       '64-6': ['midsummer', 'dark']}, 'boss': ['landslide', 'midsummer', 'dark']},
-    # Map 27 The Border Skirmish: Wolf Howl of its own on 65-3 (until Reinforcements); elsewhere it measured 8-35 points too easy
+    # Map 27 The Border Skirmish: Wolf Howl of its own (until Reinforcements)
     '27': {'pool': ['slippery', 'rain', 'windy', 'wolfHowl'],
            'fights': {'65-1': ['slippery', 'rain'], '65-2': ['windy', 'wolfHowl'], '65-3': ['slippery', 'windy'], '65-4': ['rain'],
                       '65-5': ['slippery', 'wolfHowl'], '65-6': ['rain', 'windy']}, 'boss': ['slippery', 'rain', 'windy']},
-    # Map 28 Painted Canyon: Echoes is Map 9's; Tunnel Wind (the canyon funnels the wind from their end) of its own (until Flash Flood), on
-    # 66-4, 66-6 and the boss; 66-1 Scorching + Windy, 66-4 with the thin shade's Midsummer (Tunnel Wind alone measured 20 points too hard)
-    '28': {'pool': ['heatwave', 'windy', 'tunnelWind', 'midsummer'],
-           'fights': {'66-1': ['heatwave', 'windy'], '66-2': ['windy'], '66-3': ['heatwave', 'windy'], '66-4': ['midsummer', 'tunnelWind'], '66-5': ['heatwave'],
+    # Map 28 Painted Canyon: Echoes is Map 9's; Tunnel Wind (the canyon funnels the wind from their end) of its own (until Flash Flood)
+    '28': {'pool': ['heatwave', 'windy', 'tunnelWind'],
+           'fights': {'66-1': ['heatwave', 'tunnelWind'], '66-2': ['windy'], '66-3': ['heatwave', 'windy'], '66-4': ['tunnelWind'], '66-5': ['heatwave'],
                       '66-6': ['tunnelWind']}, 'boss': ['heatwave', 'tunnelWind']},
-    # Map 29 Death Valley: Monsoon (the flash-flood storms) of its own on 67-2 (until Sunbaked Stones)
+    # Map 29 Death Valley: Monsoon of its own (until Sunbaked Stones)
     '29': {'pool': ['heatwave', 'sandstorm', 'mirage', 'monsoon'],
            'fights': {'67-1': ['heatwave', 'sandstorm'], '67-2': ['mirage', 'monsoon'], '67-3': ['heatwave', 'mirage'], '67-4': ['sandstorm'],
                       '67-5': ['heatwave', 'monsoon'], '67-6': ['sandstorm', 'mirage']}, 'boss': ['heatwave', 'sandstorm', 'mirage']},
@@ -81,7 +77,7 @@ PLAN = {
     '31': {'pool': ['gale', 'heatwave', 'tremors'],
            'fights': {'69-1': ['gale', 'heatwave'], '69-2': ['tremors'], '69-3': ['gale', 'tremors'], '69-4': ['heatwave'], '69-5': ['gale'],
                       '69-6': ['heatwave', 'tremors']}, 'boss': ['gale', 'heatwave', 'tremors']},
-    # Map 32 The Watchtowers: Owl Calls (the night watch) of its own on 27-3, in Thick Fog's place (until Entrenched / Fortified Bramble)
+    # Map 32 The Watchtowers: Owl Calls (the night watch) of its own (until Entrenched / Fortified Bramble)
     '32': {'pool': ['fog', 'windy', 'longNight', 'owlCalls'],
            'fights': {'27-1': ['fog', 'windy'], '27-2': ['longNight', 'owlCalls'], '27-3': ['fog', 'longNight'], '27-4': ['windy'],
                       '27-5': ['fog', 'owlCalls'], '27-6': ['windy', 'longNight']}, 'boss': ['fog', 'windy', 'longNight']},
@@ -89,8 +85,7 @@ PLAN = {
     '33': {'pool': ['dark', 'tide', 'twilight'],
            'fights': {'70-1': ['dark', 'tide'], '70-2': ['twilight'], '70-3': ['dark', 'twilight'], '70-4': ['tide'], '70-5': ['dark'],
                       '70-6': ['tide', 'twilight']}, 'boss': ['dark', 'tide', 'twilight']},
-    # Map 34 The Jungle: Lianas is the Canopy's (plain Tangled Roots, same rule, here); Jungle Dusk is the Cenote's; High Canopy (the dripping
-    # canopy) of its own on 28-2 and 28-3 (until Humid); off 28-6 and the boss, where it measured 5-10 points too hard
+    # Map 34 The Jungle: Lianas is the Canopy's (plain Tangled Roots, same rule, here); Jungle Dusk is the Cenote's; High Canopy of its own
     '34': {'pool': ['rain', 'tangledRoots', 'canopy'],
            'fights': {'28-1': ['rain', 'tangledRoots'], '28-2': ['canopy'], '28-3': ['rain', 'canopy'], '28-4': ['tangledRoots'], '28-5': ['rain'],
                       '28-6': ['tangledRoots', 'canopy']}, 'boss': ['rain', 'tangledRoots', 'canopy']},
@@ -98,16 +93,10 @@ PLAN = {
     '35': {'pool': ['dark', 'stranglerFig', 'jungleDusk'],
            'fights': {'29-1': ['dark', 'stranglerFig'], '29-2': ['jungleDusk'], '29-3': ['dark', 'jungleDusk'], '29-4': ['stranglerFig'], '29-5': ['dark'],
                       '29-6': ['stranglerFig', 'jungleDusk']}, 'boss': ['dark', 'stranglerFig', 'jungleDusk']},
-    # Map 36 The Broken Siege: Ashy stays (without it its fights measured 15-25 points too easy); Lava Spout (burning pitch in the works) of its
-    # own on 71-5 (until Bog); Glowing Fungi measured 10-25 points too easy
-    '36': {'pool': ['sulphurFumes', 'ashy', 'fog', 'lavaSpout'],
-           'fights': {'71-1': ['sulphurFumes', 'ashy'], '71-2': ['fog'], '71-3': ['sulphurFumes', 'fog'], '71-4': ['ashy'],
-                      '71-5': ['sulphurFumes', 'lavaSpout'], '71-6': ['ashy', 'fog']}, 'boss': ['sulphurFumes', 'ashy', 'fog']},
-    # Map 39 Ashen Slopes: Ashy is shared with the Broken Siege; Volcano (low odds, its flank) of its own on 19-2, measured the same (the owner's
-    # list has Lava Spout here and Volcano on Map 40: FIELDS40 re-places both)
-    '39': {'pool': ['heatwave', 'windy', 'ashy', 'volcano'],
-           'fights': {'19-1': ['heatwave', 'windy'], '19-2': ['ashy', 'volcano'], '19-3': ['heatwave'], '19-4': ['windy', 'ashy'], '19-5': ['heatwave', 'ashy']},
-           'boss': ['heatwave', 'ashy', 'windy']},
+    # Map 36 The Broken Siege: Ashy is Map 39's; Glowing Fungi (rot in the abandoned works) of its own (until Bog)
+    '36': {'pool': ['sulphurFumes', 'glowingFungi', 'fog'],
+           'fights': {'71-1': ['sulphurFumes', 'glowingFungi'], '71-2': ['fog'], '71-3': ['sulphurFumes', 'fog'], '71-4': ['glowingFungi'],
+                      '71-5': ['sulphurFumes'], '71-6': ['glowingFungi', 'fog']}, 'boss': ['sulphurFumes', 'glowingFungi', 'fog']},
 }
 
 
@@ -120,8 +109,8 @@ def apply(d):
         b['tuned'] = {f: t for f, t in b['tuned'].items() if f in p['boss']}
     d['_meta']['fieldfix1'] = ('2026-12-19 (FIELDFIX1, TESTDEBT4-B11, decision FIELDFIX1-1): every Maps 0-40 map and side map has a field of its own '
                                'and no field names a skill before its premiere; renamed fields back on one map each; stand-ins (Restless Sky 1, Seasons 11, '
-                               'Sea Surge 23, Prairie Grass 24, Wolf Howl 27, Tunnel Wind 28, Monsoon 29, Geyser 30, Owl Calls 32, High Canopy 34, '
-                               'Lava Spout 36, Volcano 39) until the TILES1 fields are built; fights measured back in band (tools/fieldfix1/place.py)')
+                               'Prairie Grass 24, Sea Surge 23, Tunnel Wind 28, Monsoon 29, Geyser 30, Owl Calls 32, High Canopy 34, Glowing Fungi 36, '
+                               'Wolf Howl 27) until the TILES1 fields are built (tools/fieldfix1/place.py)')
     return d
 
 

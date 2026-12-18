@@ -1748,7 +1748,7 @@
    "frozen",
    "longNight",
    "consternation",
-   "rain"
+   "slippery"
   ],
   "fights": {
    "16-1": [
@@ -1778,7 +1778,7 @@
    "picks": [
     "frozen",
     "longNight",
-    "rain"
+    "slippery"
    ],
    "tuned": {
     "frozen": {
@@ -2252,7 +2252,7 @@
    "dark",
    "tide",
    "twilight",
-   "tangledRoots"
+   "midsummer"
   ],
   "fights": {
    "70-1": [
@@ -2264,7 +2264,7 @@
    ],
    "70-3": [
     "tide",
-    "tangledRoots"
+    "midsummer"
    ],
    "70-4": [
     "tide"

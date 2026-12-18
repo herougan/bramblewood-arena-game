@@ -2996,7 +2996,7 @@
     "frozen",
     "longNight",
     "consternation",
-    "rain"
+    "slippery"
    ],
    "fights": {
     "16-1": {
@@ -3110,15 +3110,16 @@
      "fields": [
       "frozen",
       "longNight",
-      "rain"
+      "slippery"
      ],
      "tuned": [
       "frozen"
      ],
      "rules": {
-      "field": "rain",
+      "field": "frozen",
       "frostCount": 2,
       "phase": "night",
+      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4666,7 +4667,7 @@
     "dark",
     "tide",
     "twilight",
-    "tangledRoots"
+    "midsummer"
    ],
    "fights": {
     "70-1": {
@@ -4706,11 +4707,11 @@
     "70-3": {
      "fields": [
       "tide",
-      "tangledRoots"
+      "midsummer"
      ],
      "rules": {
       "tide": true,
-      "tangledRoots": true,
+      "phase": "day",
       "misty": false,
       "dark": false,
       "wind": false,
