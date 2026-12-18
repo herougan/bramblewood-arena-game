@@ -25,10 +25,6 @@ def art_bytes(card_or_art, root=ROOT):
     return open(p, 'rb').read() if os.path.isfile(p) else None
 
 
-def has_art(card):
-    return art_bytes(card) is not None
-
-
 def set_art_file(cid, data, root=ROOT):
     """Write art/cards/<cid>.png when the bytes differ; return the repo path to store in cards.json."""
     rel = art_path(cid); p = os.path.join(root, rel)
@@ -48,7 +44,7 @@ def _scan(text):
     """[(id, uri_start, uri_end)] of every data-URI art line in cards.json text (2-space list, 4-space keys)."""
     out = []
     for m in re.finditer(r'\n    "art": "(data:image/[a-z+]+;base64,[^"]*)"', text):
-        b = text.rfind('\n  {\n', 0, m.start())   # the card's own block (a few cards list "art" before "id")
+        b = text.rfind('\n  {\n', 0, m.start() + 1)   # the card's own block; +1 so "art" as the FIRST key still finds its own "{" (a few cards list "art" before "id")
         e = text.find('\n  }', m.end())
         cid = re.search(r'\n    "id": "([^"]+)"', text[b:e]).group(1)
         out.append((cid, m.start(1), m.end(1)))
@@ -57,14 +53,24 @@ def _scan(text):
 
 def migrate(path=CARDS, root=ROOT):
     text = open(path, encoding='utf-8').read()
-    todo = _scan(text); changed = 0
+    todo = _scan(text)
+    new, files = text, []
     for cid, s, e in reversed(todo):
-        rel = uri_to_path(cid, text[s:e], root)
-        text = text[:s] + rel + text[e:]
+        data = base64.b64decode(_URI.match(text[s:e]).group(1))
+        files.append((cid, data)); new = new[:s] + art_path(cid) + new[e:]
     if todo:
-        json.loads(text)  # still valid JSON, or fail before writing
-        open(path, 'w', encoding='utf-8').write(text)
-    print('%d to move' % len(todo) if not todo else 'moved %d card arts to art/cards/<id>.png' % len(todo))
+        # 2026-12-18 (SHRINK4 review): verify from the parsed JSON BEFORE any file or the cards.json is written: every migrated card
+        # gets exactly art/cards/<its own id>.png, and nothing but "art" changed.
+        old_cards, new_cards = json.loads(text), json.loads(new)
+        assert len(old_cards) == len(new_cards)
+        for o, n in zip(old_cards, new_cards):
+            if isinstance(o.get('art'), str) and o['art'].startswith('data:'):
+                if n['art'] != art_path(o['id']): raise SystemExit('migrate: %s would get %s, not %s: nothing written' % (o['id'], n['art'], art_path(o['id'])))
+            elif o != n: raise SystemExit('migrate: %s changed but had no data-URI art: nothing written' % o['id'])
+        assert len(files) == len({c for c, _ in files}) == sum(1 for o in old_cards if str(o.get('art') or '').startswith('data:'))
+        for cid, data in files: set_art_file(cid, data, root)
+        open(path, 'w', encoding='utf-8').write(new)
+    print('0 to move' if not todo else 'moved %d card arts to art/cards/<id>.png' % len(todo))
     return len(todo)
 
 

@@ -24,12 +24,12 @@ def norm_art(cards, side):
         data = card_art.art_bytes(a); rel = card_art.art_path(c['id']); cur = card_art.art_bytes(rel)
         if side == 'theirs' and data != cur:
             bm = next((x for x in base if x['id'] == c['id']), None)
-            bb = card_art.art_bytes(bm['art']) if bm and bm.get('art', '').startswith('data:') else git_bytes(mb, rel)
+            bb = card_art.art_bytes(bm['art']) if bm and (bm.get('art') or '').startswith('data:') else git_bytes(mb, rel)
             if data != bb:
                 if cur is None or cur == bb: card_art.set_art_file(c['id'], data); art_notes.append(f'{c["id"]}: new art from their branch written to {rel}')
                 else: art_conflicts.append(f'{c["id"]}.art (both sides changed the picture)')
         c['art'] = rel
-for _cards, _side in ((base, 'base'), (ours, 'ours'), (theirs, 'theirs')): norm_art(_cards, _side)
+for _cards, _side in ((theirs, 'theirs'), (base, 'base'), (ours, 'ours')): norm_art(_cards, _side)  # theirs first: it reads the base's data: art
 B = {c['id']: c for c in base}; T = {c['id']: c for c in theirs}; O = {c['id']: c for c in ours}
 MISSING = object()
 conflicts, out = [], []
