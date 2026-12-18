@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// 2026-12-18 (package ROAD4160): a copy of tools/road50/skir1_rules.js whose fights may sit on any map (skir1's lib scopes Maps 0-20), for Maps 41-49.
 // 2026-12-03 (package ROAD50 phase 2b; coordinator 12-03: "make your re-pick tool check skir1's rules before accepting a move"): the deck rules of
 // tests/skir1-2026-11-11.js (2: pool, size, different cards, copy caps, kept cards, K14, Stone before Map 21, the showcase leader, the boon; 3: a
 // card in at most the map's reuse limit of its fights, two cards of a two-card family never in one fight, the map's mix of kinds), read from the same library
@@ -10,8 +11,8 @@
 //        docs/balance/<out>.jsonl for `node tools/skirmish_pass.js apply --fixes=<out>`
 'use strict';
 const fs = require('fs'), path = require('path');
-const ROOT = '/home/claude/wt-road4160-try', J = f=> JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const L = require('/home/claude/wt-road4160-try/tools/skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
+const ROOT = path.resolve(__dirname, '..', '..'), J = f=> JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const L = require('../skir1/lib_fight_2026_11_11.js'), G = L.G, D = L.D;
 const UT = {}; J('canonical/unit-themes.json').units.forEach(u=>{ UT[u.id] = u; }); const AT = {}; J('canonical/animal-tags.json').cards.forEach(t=>{ AT[t.id] = t; });
 const family = id=> (UT[id] || {}).animalGroup || (AT[id] || {}).group || (D[id] || {}).animal || id;
 const S3SLACK = (()=>{ try{ return J('docs/balance/skir3/slack-2026-11-12.json').maps || {}; }catch(e){ return {}; } })();

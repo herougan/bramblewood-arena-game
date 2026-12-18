@@ -1,7 +1,8 @@
 # ROAD4160: python3 pick.py <base A tag> <round,...> <out.json> [prev picks.json]: per fight the A 400 trial closest to target, kept if it closes
 # |gap| on A by 2+ against the base A (or the previous pick's A); a pick carries its deck, Shield override and move tag
 import json, sys
-B = '/home/claude/wt-road4160-try/docs/balance/'; W = '/home/claude/work/road4160/'
+import os
+B = os.environ.get('B', 'docs/balance/'); W = os.environ.get('W', './')  # rows dir, work dir
 base = {r['map'] + ':' + r['key']: r for r in map(json.loads, open(B + 'skirmish-pass-%s.jsonl' % sys.argv[1]))}
 prev = json.load(open(W + sys.argv[4])) if len(sys.argv) > 4 else {}
 rows = []
