@@ -1708,6 +1708,20 @@
    "updated": "2026-12-19T02:43:40",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "POWDER2",
+   "kind": "package",
+   "branch": "powder2",
+   "worktree": "/home/claude/wt-powder2",
+   "agent": "",
+   "brief": "/home/claude/briefs/powder2.md",
+   "log": "/home/claude/wt-powder2/.agent.log",
+   "status": "running",
+   "started": "2026-12-19T02:59:15",
+   "updated": "2026-12-19T02:59:15",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
