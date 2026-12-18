@@ -37,6 +37,7 @@ async def boot(pg):
 
 
 async def type_into(pg, sel, text):
+    if sel == '#cxSearch' and not await pg.is_visible(sel): await pg.click('[data-ib="search"]')  # 2026-12-18 (UIUX1-B): the field opens from the search icon
     await pg.click(sel); await pg.fill(sel, ''); await pg.type(sel, text, delay=10); await pg.wait_for_timeout(400)
 
 

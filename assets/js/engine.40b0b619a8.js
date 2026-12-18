@@ -32555,7 +32555,8 @@ const TEXT =  {
   "ui.uiux1b-sort": "Sort",
   "ui.uiux1b-filters": "Filters",
   "ui.uiux1b-show": "Show {n} cards",
-  "ui.uiux1b-clear": "Clear"
+  "ui.uiux1b-clear": "Clear",
+  "ui.uiux1b-go-deck": "Go to Deck"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

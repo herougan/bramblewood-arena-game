@@ -54,14 +54,14 @@ async def codex_part(b, w, h, phone):
     tag = f'{w}'
     ctx, pg, errs = await open_page(b, w, h, phone)
     await pg.evaluate("(()=>{ adminModeEnabled = true; codexSubTab = 'browse'; switchTab('codex'); return 1; })()"); await pg.wait_for_timeout(900)
-    await pg.evaluate("(()=>{ const t = document.getElementById('cxFiltersToggle'); if(t && getComputedStyle(t).display !== 'none' && t.getAttribute('aria-expanded') !== 'true') t.click(); return 1; })()"); await pg.wait_for_timeout(300)
+    await pg.click('[data-ib="more"]'); await pg.wait_for_timeout(400)  # 2026-12-18 (UIUX1-B): the switches live in the More sheet
     await pg.evaluate(CLEAN)
     probe = """(id)=>{ const i = document.getElementById(id); if(!i) return null; const l = i.closest('label'), r = i.getBoundingClientRect(), c = getComputedStyle(i), a = getComputedStyle(i, '::after'), lc = getComputedStyle(l);
       return {w:r.width, h:r.height, checked:i.checked, role:i.getAttribute('role'), bg:c.backgroundColor, tick:a.content, tickOp:a.opacity, on:l.classList.contains('is-on'), ring:lc.boxShadow}; }"""
     off = await pg.evaluate(probe, 'cxFlatById')
     check(off and off['w'] <= 22 and off['h'] <= 22 and off['role'] == 'switch', f'{tag}: All by ID is a small switch box ({off})')
     check(off and not off['checked'] and off['tickOp'] == '0' and not off['on'] and off['ring'] == 'none', f'{tag}: off = an empty box, no ring ({off})')
-    await shot(pg, f'codex-switches-off-{tag}', '#codexToolbar')
+    await shot(pg, f'codex-switches-off-{tag}', '.bw-sheet')
     await pg.click('#cxShowUnseen'); await pg.wait_for_timeout(300)
     await pg.click('#cxFlatById'); await pg.wait_for_timeout(500)
     on = await pg.evaluate(probe, 'cxFlatById'); un = await pg.evaluate(probe, 'cxShowUnseen')
@@ -69,7 +69,7 @@ async def codex_part(b, w, h, phone):
         check(x and x['checked'] and x['tickOp'] == '1' and '✓' in x['tick'] and x['on'] and x['ring'] != 'none' and x['bg'] != off['bg'], f'{tag}: {nm} on = a gold box with a ✓ and a ringed pill ({x})')
     # a set filter wears the ring; the chosen type chip has its ✓
     await pg.evaluate("(()=>{ const s = document.getElementById('cxRarity'); if(s && s.options.length > 1){ s.selectedIndex = 1; s.dispatchEvent(new Event('change')); } return 1; })()"); await pg.wait_for_timeout(400)
-    r = await pg.evaluate("""(()=>{ const s = document.getElementById('cxRarity'), a = document.getElementById('cxArch'); const k = document.querySelector('#cxKindRow .ux-kind.on'), lv = document.querySelector('#cxKindRow .ux-lv.on');
+    r = await pg.evaluate("""(()=>{ const s = document.getElementById('cxRarity'), a = document.getElementById('cxArch'); const k = document.querySelector('#cxKindRow .ux-kind.on'), lv = document.querySelector('.ux-lv.on');
       return {set: s && s.classList.contains('u4-set'), archSet: a && a.classList.contains('u4-set'), kind: k && getComputedStyle(k, '::before').content, lv: lv && getComputedStyle(lv, '::before').content}; })()""")
     check(r['set'] and not r['archSet'], f'{tag}: a set filter is ringed, an "All" one is not ({r})')
     check('✓' in (r['kind'] or '') and '✓' in (r['lv'] or ''), f'{tag}: the chosen type and level chips carry a ✓ ({r})')

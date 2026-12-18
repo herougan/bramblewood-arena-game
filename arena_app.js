@@ -398,8 +398,8 @@ const IB_SVG = {
 };
 function iconBarHTML(o){
   const lab = {search: TX('ui.uiux1b-search'), sort: TX('ui.uiux1b-sort'), filters: TX('ui.uiux1b-filters'), more: TX('ui.uiux1a-more')};
-  const btn = (k, extra)=> `<button type="button" class="ib-btn" data-ib="${k}" ${k === 'filters' ? 'id="cxFiltersToggle" ' : ''}aria-label="${escapeAttr(lab[k])}" title="${escapeAttr(lab[k])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IB_SVG[k]}</svg>${extra || ''}</button>`;
-  return `<div class="ib-bar">${o.primary ? `<div class="ib-primary">${o.primary}</div>` : ''}<div class="ib-icons">${o.search ? `<span class="ib-search">${o.search.html}</span>${btn('search')}` : ''}${o.sort ? btn('sort') : ''}${o.filters ? btn('filters', o.filters.count ? `<b class="cx-fcount ib-badge">${o.filters.count}</b>` : '') : ''}${o.overflow ? btn('more') : ''}</div></div>`;
+  const btn = (k, extra)=> `<button type="button" class="ib-btn" data-ib="${k}" ${k === 'filters' && o.filters.id ? `id="${o.filters.id}" ` : ''}aria-label="${escapeAttr(lab[k])}" title="${escapeAttr(lab[k])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IB_SVG[k]}</svg>${extra || ''}</button>`;
+  return `<div class="ib-bar${o.search && o.search.open ? ' ib-search-open' : ''}">${o.primary ? `<div class="ib-primary">${o.primary}</div>` : ''}<div class="ib-icons">${o.search ? `<span class="ib-search">${o.search.html}</span>${btn('search')}` : ''}${o.sort ? btn('sort') : ''}${o.filters ? btn('filters', o.filters.count ? `<b class="cx-fcount ib-badge">${o.filters.count}</b>` : '') : ''}${o.overflow ? btn('more') : ''}</div></div>`;
 }
 function wireIconBar(root, h){
   let pressed = false;
@@ -416,7 +416,7 @@ let filterSheetCur = null;
 function filterSheetSync(n){ const c = filterSheetCur; if(c && c.btn && c.btn.isConnected){ c.n = n; c.btn.textContent = TX('ui.uiux1b-show', {n}); } }
 function filterSheet({title, sections, onClear, n}){
   bwSheetClose();
-  const body = document.createElement('div'), homes = [];
+  const body = document.createElement('div'), homes = []; body.className = 'fs-body';
   (sections || []).forEach(s=>{ const sec = document.createElement('section'); sec.className = 'fs-sec codex-toolbar' + (s.cls ? ' ' + s.cls : '');
     (s.nodes || []).filter(Boolean).forEach(nd=>{ homes.push([nd, nd.parentNode]); sec.appendChild(nd); }); if(sec.childNodes.length) body.appendChild(sec); });
   const sh = bwSheet({title, body, actions: [{label: TX('ui.uiux1b-show', {n: n | 0}), primary: true}].concat(onClear ? [{label: TX('ui.uiux1b-clear'), ghost: true, keepOpen: true, onClick: onClear}] : []),
@@ -4310,7 +4310,6 @@ function nextMatchRng(){
   forcedNextSeed = null;
   return seededRng(currentMatchSeed);
 }
-let codexFiltersOpen = false; // UX A7: phone-only Codex filter disclosure
 const CARD_DEFS_BASELINE = __CARD_DEFS__;
 // Pool cards (2026-10-19, package AN, owner 23:04: "More thematic animals ... I'll pick and choose when balancing for a map"): the
 // candidates marked "pool": true in canonical/cards.json. The build keeps them OUT of CARD_DEFS_BASELINE, so no pack, reward, Codex,
@@ -8705,7 +8704,7 @@ function codexShell(){
          deck"): a direct cross-nav shortcut in the same top-right corner Play's own sub-tab row
          already uses for its Home/Settings pair (margin-left:auto pushes it right within this
          same flex row — see .codex-sub-tabs's plain display:flex, no restructuring needed). -->
-    <button class="btn small ghost subnav-right-btn" id="codexToDeckBtn" title="Go to Deck" aria-label="Go to Deck">🃏</button>
+    <button class="btn small ghost subnav-right-btn" id="codexToDeckBtn" title="${escapeAttr(TX('ui.uiux1b-go-deck'))}" aria-label="${escapeAttr(TX('ui.uiux1b-go-deck'))}">🃏</button>
   </div>
   <div id="codexBody"></div>
   <div id="codexScore" class="cx-score-wrap"></div>`; /* 2026-10-18 (package C): the collection score, at the bottom of every Codex tab */
@@ -8937,8 +8936,8 @@ function renderCodex(){
   const archetypes = [...new Set(Object.values(defs).flatMap(d=>archetypesOf(d)))].sort();
   body.classList.add('nav2-railed');
   body.innerHTML = `<div class="nav2-rail">${'' /* 2026-12-01 (package NAV2): the filters are a rail beside the grid from 561 px */}
-    ${iconBarHTML({primary: codexLadderHTML(defs), search: {html: `<input data-text-filter autocomplete="off" id="cxSearch" type="text" aria-label="${escapeAttr(TX('ui.uiux1b-search'))}" placeholder="Search card name…" value="${escapeAttr(codexFilter.q)}">`}, sort: true, filters: {count: codexFilterCount()}, overflow: true}) /* 2026-12-18 (UIUX1-B): the rarity ladder + four icons; the old toolbar below is the sheets' stock (hidden; its controls move into a sheet while it is open) */}
-    <div class="codex-toolbar cx-holder filters-open" id="codexToolbar" hidden>
+    ${iconBarHTML({primary: codexLadderHTML(defs), search: {open: !!codexFilter.q, html: `<input data-text-filter autocomplete="off" id="cxSearch" type="text" aria-label="${escapeAttr(TX('ui.uiux1b-search'))}" placeholder="Search card name…" value="${escapeAttr(codexFilter.q)}">`}, sort: true, filters: {count: codexFilterCount(), id: 'cxFiltersToggle'}, overflow: true}) /* 2026-12-18 (UIUX1-B): the rarity ladder + four icons; the old toolbar below is the sheets' stock (hidden; its controls move into a sheet while it is open) */}
+    <div class="codex-toolbar cx-holder" id="codexToolbar" hidden>
       <select id="cxArch" aria-label="${escapeAttr(TX('ui.tx-type'))}">${txTypeOptionsHTML(defs, codexFilter.archetype) /* 2026-10-21 (package TX): own types + the wider ones, through the taxonomy */}</select>
       <select id="cxAnimal" aria-label="${escapeAttr(TX('ui.codex-animal-filter'))}"><option value="">🐾 ${escapeHtml(TX('ui.codex-all-animals'))}</option>${codexAnimalOptionsHTML(defs)}</select>${'' /* 2026-10-19 (package UT): the animal filter */}
       ${phylaUnlocked() ? `<select id="cxPhylum" aria-label="${escapeAttr(TX('ui.tx-phylum'))}"><option value="">🧬 ${escapeHtml(TX('ui.tx-all-phyla'))}</option>${[...new Set(Object.values(SPECIES_PHYLUM))].sort().map(ph=> `<option value="${ph}" ${codexFilter.phylum===ph?'selected':''}>${PHYLUM_ICON[ph]||'🧬'} ${ph}</option>`).join('')}</select>` : ''}
@@ -9245,7 +9244,6 @@ function codexLadderUpdate(defs, ids, visible){
   row.querySelectorAll('[data-rung]').forEach(b=>{ const k = b.dataset.rung, t = tot[k] | 0, o = own[k] | 0;
     b.querySelector('.cx-rn').textContent = o + '/' + t; b.querySelector('.cx-bar b').style.width = (t ? Math.round(100 * o / t) : 0) + '%';
     b.setAttribute('aria-pressed', codexFilter.rarity === k); b.setAttribute('aria-label', rarityLabelOf(k) + ' ' + o + '/' + t); b.classList.toggle('is-empty', !t); b.hidden = !t && codexFilter.rarity !== k; }); /* 2026-12-18: only rarities with cards in the pool */
-  row.classList.toggle('has-more', row.scrollWidth > row.clientWidth + 2);
 }
 function codexClearFilters(){
   Object.assign(codexFilter, {archetype:'', animal:'', phylum:'', rarity:'', series:'', sub:'', mechLine:'', kind:'', skills:[]});
@@ -9257,8 +9255,9 @@ function codexClearFilters(){
 function wireCodexIconBar(body){
   const $ = id=> document.getElementById(id), lab = id=>{ const e = $(id); return e && e.closest('label'); };
   const n = ()=> codexNavIds.length;
+  requestAnimationFrame(()=>{ const l = document.querySelector('.cx-ladder'); if(l) l.classList.toggle('has-more', l.scrollWidth > l.clientWidth + 2); }); // once per draw of the page, not per grid draw
   wireIconBar(body, {
-    sort: ()=> filterSheet({title: TX('ui.uiux1b-sort'), n: n(), sections: [{nodes: [$('cxSort'), $('cxSortDir')], cls: 'fs-row'}]}),
+    sort: ()=> filterSheet({title: TX('ui.uiux1b-sort'), n: n(), sections: [{nodes: [$('cxSort'), $('cxSortDir')]}]}),
     filters: ()=> { try{ track('filter_used', {screen: 'codex'}); }catch(e){} filterSheet({title: TX('ui.uiux1b-filters'), n: n(), onClear: codexClearFilters, sections: [
       {nodes: [$('cxArch'), $('cxAnimal'), $('cxPhylum'), $('cxRarity'), $('cxSeries'), $('cxSub'), $('cxMechLine')]},
       {nodes: [document.querySelector('#cxKindRow .ux-kind-chips')], cls: 'fs-kinds'}, {nodes: [$('cxSkillBtn'), $('cxSkillPanel')]}]}); },
@@ -9283,13 +9282,13 @@ function codexKindRowUpdate(counts, all){
 function wireCodexKindRow(){
   const row = document.getElementById('cxKindRow'); if(!row) return;
   { const chips = row.querySelector('.ux-kind-chips'), on = row.querySelector('.ux-kind.on'); if(chips && on && on !== chips.firstElementChild /* 2026-12-09 (package PERFCODEX2): the first chip is already in view; no layout read */ && on.offsetLeft + on.offsetWidth > chips.clientWidth) chips.scrollLeft = on.offsetLeft - 8; } // a phone's row starts at the chosen type
-  row.querySelectorAll('[data-cxkind]').forEach(b=> b.addEventListener('click', ()=>{ const row = document;
+  row.querySelectorAll('[data-cxkind]').forEach(b=> b.addEventListener('click', ()=>{
     const k = b.dataset.cxkind;
-    if(k === 'bramble'){ codexSubTab = 'brambles'; renderCodex(); try{ codexPageTurn('fwd'); }catch(e){} return; } // their own page
-    codexFilter.kind = k; row.querySelectorAll('[data-cxkind]').forEach(x=>{ const on = x.dataset.cxkind === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    if(k === 'bramble'){ bwSheetClose(); codexSubTab = 'brambles'; renderCodex(); try{ codexPageTurn('fwd'); }catch(e){} return; } // their own page
+    codexFilter.kind = k; document.querySelectorAll('[data-cxkind]').forEach(x=>{ const on = x.dataset.cxkind === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     renderCodexGrid(); }));
-  row.querySelectorAll('[data-cxlevel]').forEach(b=> b.addEventListener('click', ()=>{ const row = document;
-    const v = setCodexLevelMode(b.dataset.cxlevel); row.querySelectorAll('[data-cxlevel]').forEach(x=>{ const on = x.dataset.cxlevel === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  row.querySelectorAll('[data-cxlevel]').forEach(b=> b.addEventListener('click', ()=>{
+    const v = setCodexLevelMode(b.dataset.cxlevel); document.querySelectorAll('[data-cxlevel]').forEach(x=>{ const on = x.dataset.cxlevel === v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     renderCodexGrid(true); }));
 }
 let codexNavIds = []; // 2026-11-07 (package UI27 #17): every card the Codex shows now, in its order (all pages), for the card editor's Previous / Next
@@ -9558,7 +9557,7 @@ function cardHasSkill(d, key, p){
   const e = (d && d.effects) || {}; p = p === undefined ? skillDefOf(key) : p;
   try{ return p && p.get ? p.get(e) !== undefined : (e[key] != null && e[key] !== false); }catch(_){ return false; }
 }
-function codexFilterCount(){ return [codexFilter.archetype, codexFilter.animal, codexFilter.mechLine, codexFilter.rarity, codexFilter.series, codexFilter.sub, codexSkillsChosen().length ? 1 : '', (codexFilter.groupBy && codexFilter.groupBy!=='advance') ? 1 : '', codexViewMode==='full' ? 1 : ''].filter(Boolean).length; }
+function codexFilterCount(){ return [codexFilter.archetype, codexFilter.animal, codexFilter.mechLine, codexFilter.rarity, codexFilter.series, codexFilter.sub, codexSkillsChosen().length ? 1 : '', codexFilter.phylum, codexFilter.kind].filter(Boolean).length; } // 2026-12-18 (UIUX1-B): + phylum and type; the view terms (grouping, Full Art) live under More and Clear leaves them alone
 function codexFilterBadge(){
   const t = document.getElementById('cxFiltersToggle'); if(!t) return; const n = codexFilterCount(); let b = t.querySelector('.cx-fcount');
   if(!n){ if(b) b.remove(); return; } if(!b){ b = document.createElement('b'); b.className = 'cx-fcount'; t.append(' ', b); } b.textContent = n;

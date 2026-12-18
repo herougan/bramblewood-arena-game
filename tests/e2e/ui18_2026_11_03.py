@@ -31,7 +31,8 @@ async def run(b, url, w):
     ok(r['bk'], 'Bee Knight exists')
     ok(not r['unseenOffered'], 'the filter offers only seen skills')
     ok(r['chips'] < r['allSkills'], 'fewer chips than skills that exist')
-    await pg.evaluate("(()=>{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); codexViewMode = 'compressed'; codexFiltersOpen = true; codexSubTab = 'browse'; switchTab('codex'); })()"); await pg.wait_for_timeout(1800)
+    await pg.evaluate("(()=>{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); codexViewMode = 'compressed'; codexSubTab = 'browse'; switchTab('codex'); })()"); await pg.wait_for_timeout(1800)
+    await pg.click('[data-ib="filters"]'); await pg.wait_for_timeout(300)  # 2026-12-18 (UIUX1-B): the skill button lives in the filter sheet
     await pg.click('#cxSkillBtn'); await pg.wait_for_timeout(400)
     has = await pg.evaluate("!!document.querySelector('#cxSkillPanel [data-cxskill=\"mystery\"]')")
     ok(has == (r['mystery'] > 0), f'the mystery chip is there exactly when cards carry an unseen skill ({r["mystery"]} cards)')

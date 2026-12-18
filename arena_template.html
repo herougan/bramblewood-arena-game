@@ -149,13 +149,13 @@
        ~15% alongside it to keep matching, per that rule's own "must move together" note. */
     --match-card-w:119px; --match-card-h:149px;
     /* 2026-10-26 (package RES4): the Trail Mix Trek's camper van and road */
-    --trail-van:#2f8f86; --trail-van-top:#f6ecd2; --trail-win:#9fd3e6; --trail-tyre:#2a2622; --trail-road:#4a4741; --trail-road-edge:#6f6a5f; --trail-line:#f2c94c; --trail-glow:#f2b84c;
+    --trail-van:#2f8f86; --trail-van-top:#f6ecd2; --trail-win:#9fd3e6; --trail-tyre:#2a2622; --glyph-halo:transparent; --trail-road:#4a4741; --trail-road-edge:#6f6a5f; --trail-line:#f2c94c; --trail-glow:#f2b84c;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
       --bg:#141d12; --bg-2:#101609; --surface:#26211a; --surface-2:#332c21; --surface-3:#3d3323;
       --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#a29b7b;
-      --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08;
+      --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08; --glyph-halo:#fff;
       --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
       --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
       --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
@@ -173,7 +173,7 @@
   :root[data-theme="dark"]{
     --bg:#141d12; --bg-2:#101609; --surface:#26211a; --surface-2:#332c21; --surface-3:#3d3323;
     --surface-border:#4a3f2c; --ink:#ede4c8; --ink-muted:#c4bb9d; --ink-soft:#a29b7b;
-    --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08;
+    --accent:#d99a4e; --accent-strong:#f0b972; --accent-ink:#2a1c08; --glyph-halo:#fff;
     --banner:#2f4a2c; --banner-2:#1e3220; --banner-ink:#ede4c8;
     --attack:#e17564; --health:#82c25f; --clear:#6fc157; --clear-ink:#1f6b17; --map-ground:#0e140c; --wait:#6fb3e0; --wait-soft:#182634;
     --gold:#e8c15c; --gold-text:#e8c15c; --dust-color:#e06acb; --metal-color:#cbd5e1; --gems-color:#a78bfa; --energy-ink:#e8b04a; --gold-soft:#3a301a; --grave:#a89e8c; --grave-soft:#2c281f;
@@ -1304,17 +1304,7 @@
      card; now search stays visible and the rest sit behind one "Filters" toggle. Desktop unchanged. */
   /* D16 (2026-10-03): desktop too — search and sort stay out; types, archetypes, grouping and
      view density sit behind Filters (which shows how many are active). */
-  .cx-filters-toggle{display:inline-flex;}
-  #codexToolbar #cxSearch{flex:1 1 260px; min-width:0;}
-  #codexToolbar:not(.filters-open) > :not(#cxSearch):not(.cx-filters-toggle):not(#cxSort):not(#cxSortDir){display:none;}
-  @media (max-width:560px){
-    #codexToolbar:not(.filters-open) > #cxSort, #codexToolbar:not(.filters-open) > #cxSortDir{display:none;}
-    .codex-toolbar{gap:8px;}
-    .codex-toolbar #cxSearch{flex:1 1 60%; min-width:0;}
-    .cx-filters-toggle{display:inline-flex;}
-    #codexToolbar:not(.filters-open) > :not(#cxSearch):not(.cx-filters-toggle){display:none;}
-    .codex-toolbar.filters-open > select{flex:1 1 45%; min-width:0;}
-  }
+  @media (max-width:560px){ .codex-toolbar{gap:8px;} }
   .codex-toolbar input, .codex-toolbar select{font-family:'Nunito'; font-size:13.5px; padding:8px 10px; border:1px solid var(--surface-border); border-radius:9px; background:var(--surface); color:var(--ink);}
   .codex-toolbar input{flex:1; min-width:160px;}
   .codex-sub-tabs{display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap;}
@@ -14781,8 +14771,8 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 /* 11 + 9: the Codex's card types and its Base level / My best toggle */
 /* 2026-12-18 (UIUX1-B): the icon bar, the rarity ladder and the filter sheet's stacked lists */
 .cx-holder[hidden]{display:none !important;}
-.ib-bar{display:flex; align-items:center; gap:6px; margin:0 0 8px; min-width:0;}
-.ib-primary{flex:1 1 auto; min-width:0;}
+.ib-bar{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 8px; min-width:0;}
+.ib-primary{flex:1 1 100%; order:-1; min-width:0;} /* the ladder has its own full-width row */
 .ib-icons{display:flex; align-items:center; gap:4px; flex:0 0 auto; margin-left:auto;}
 .ib-btn{position:relative; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border:1px solid var(--surface-border); border-radius:12px; background:var(--surface); color:var(--ink); cursor:pointer;}
 .ib-btn:hover{background:var(--surface-2);} .ib-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
@@ -14790,8 +14780,8 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 .ib-bubble{position:absolute; top:calc(100% + 6px); right:0; z-index:5; padding:5px 10px; border-radius:8px; background:var(--ink); color:var(--bg); font:700 12px/1.2 'Nunito',sans-serif; white-space:nowrap; pointer-events:none;}
 .ib-search{display:none; flex:1 1 auto; min-width:0;} .ib-search input{width:100%; min-width:0; box-sizing:border-box; height:44px; font:600 14px 'Nunito',sans-serif; padding:0 12px; border:1px solid var(--surface-border); border-radius:12px; background:var(--surface); color:var(--ink);}
 .ib-search-open .ib-search{display:block;} .ib-search-open .ib-primary{display:none;} .ib-search-open .ib-icons{flex:1 1 auto;}
-.cx-ladder{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; padding:2px 0;} .cx-ladder::-webkit-scrollbar{display:none;}
-.cx-rung{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:44px; min-height:44px; padding:3px 4px; border:1px solid transparent; border-radius:10px; background:transparent; color:var(--ink-muted); cursor:pointer; font:700 10px/1 'Nunito',sans-serif;}
+.cx-ladder{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; padding:3px 4px; background:var(--surface); border:1px solid var(--surface-border); border-radius:12px;} .cx-ladder.has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);} .cx-ladder::-webkit-scrollbar{display:none;}
+.cx-rung{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:44px; min-height:44px; padding:3px 4px; border:1px solid transparent; border-radius:10px; background:transparent; color:var(--ink); cursor:pointer; font:700 11px/1 'Nunito',sans-serif;} .cx-rung[hidden]{display:none;}
 .cx-rung .cx-gem{display:block; width:14px; height:14px; transform:rotate(45deg) scale(.82); border-radius:3px; background:var(--g); box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.35);}
 .cx-rung .cx-bar{display:block; width:28px; height:3px; border-radius:2px; background:var(--surface-3);} .cx-rung .cx-bar b{display:block; height:100%; border-radius:2px; background:var(--accent);}
 .cx-rung .cx-rl{display:none; font-size:11px; color:var(--ink);} .cx-rung.is-empty{opacity:.45;}
@@ -14801,16 +14791,10 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 .fs-sec select, .fs-sec .btn, .fs-sec .cx-test-toggle{width:100%; box-sizing:border-box; min-height:44px;}
 .fs-sec .cx-skill-panel{position:static;}
 .fs-sec.fs-kinds .ux-kind-chips{display:flex; flex-direction:column; flex-wrap:nowrap; overflow:visible; -webkit-mask-image:none; mask-image:none; gap:4px;}
+.fs-sec.fs-kinds .ux-kind img.emoji{filter:drop-shadow(0 0 1px var(--glyph-halo)) drop-shadow(0 0 1px var(--glyph-halo));}
 .fs-sec.fs-kinds .ux-kind{width:100%; min-height:44px; justify-content:flex-start; text-align:left;}
 .fs-sec .ux-cx-level{display:flex; flex-direction:column; gap:4px;} .fs-sec .ux-cx-level .chip{width:100%; min-height:44px;}
 .cx-tab > span{font-weight:800;}
-/* 2026-12-18 (UIUX1-B, review): the ladder has its own full-width row on a panel (readable on the wood), counts in --ink; dark glyphs in the sheet get a light halo */
-.ib-bar{flex-wrap:wrap;} .ib-primary{flex:1 1 100%; order:-1;}
-.cx-ladder{background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; padding:3px 4px;}
-.cx-ladder.has-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent); mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);}
-.cx-rung{color:var(--ink); font-size:11px;} .cx-rung .cx-rn{color:var(--ink);} .cx-rung[hidden]{display:none;}
-:root[data-theme="dark"] .fs-kinds .ux-kind img.emoji{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .fs-kinds .ux-kind img.emoji{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);} }
 .ux-cx-kinds{display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap; margin:0 0 10px;}
 .ux-kind-chips{display:flex; gap:6px; flex-wrap:wrap; flex:1 1 auto; min-width:0;}
 .ux-kind, .ux-lv{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; border:1px solid var(--surface-border); background:var(--surface-2, rgba(255,255,255,.06)); color:var(--ink); font:700 12.5px/1.1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap;}

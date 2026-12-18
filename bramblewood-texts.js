@@ -4766,7 +4766,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uiux1b-sort": "Sort",
   "ui.uiux1b-filters": "Filters",
   "ui.uiux1b-show": "Show {n} cards",
-  "ui.uiux1b-clear": "Clear"
+  "ui.uiux1b-clear": "Clear",
+  "ui.uiux1b-go-deck": "Go to Deck"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
