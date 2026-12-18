@@ -31952,7 +31952,8 @@ function mapBossWire(map, body, fresh){
   const calm = reducedMotion(), first = !seen[map.id]; let tries = 0;
   const go = ()=>{ if(!el.isConnected || currentTab !== 'play') return;
     if(++tries < 40 && (mapTitleHold() || storyWindowUp() || (typeof matchState !== 'undefined' && matchState))) return setTimeout(go, 400);
-    const main = document.getElementById('conquestMain'); if(main){ el.style.marginTop = Math.max(0, Math.round(main.clientHeight / 2 - el.offsetHeight / 2 - 24)) + 'px'; /* room above him, so the scroll can centre him */ const r = el.getBoundingClientRect(), m = main.getBoundingClientRect(); main.scrollBy({top: (r.top + r.height / 2) - (m.top + m.height / 2), behavior: calm ? 'auto' : 'smooth'}); }
+    const main = document.getElementById('conquestMain'); if(main){ const ch = main.clientHeight, eh = el.offsetHeight, ot = el.offsetTop, cur = parseFloat(el.style.marginTop) || 0, mt = Math.max(0, Math.round(ch / 2 - eh / 2 - 24)); // read once, then write in a frame
+      requestAnimationFrame(()=>{ if(!el.isConnected) return; el.style.marginTop = mt + 'px'; /* room above him, so the scroll can centre him */ main.scrollTo({top: Math.max(0, ot - cur + mt + eh / 2 - ch / 2), behavior: calm ? 'auto' : 'smooth'}); }); }
     if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); try{ seen[map.id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} } };
   setTimeout(go, 700);
 }
