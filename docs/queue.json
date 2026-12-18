@@ -1540,6 +1540,20 @@
    "updated": "2026-12-18T18:19:47",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "FIELDKINDS2-M",
+   "kind": "package",
+   "branch": "fieldkinds2m",
+   "worktree": "/home/claude/wt-fieldkinds2m",
+   "agent": "",
+   "brief": "/home/claude/briefs/fieldkinds2m.md",
+   "log": "/home/claude/wt-fieldkinds2m/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T18:30:52",
+   "updated": "2026-12-18T18:30:52",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
