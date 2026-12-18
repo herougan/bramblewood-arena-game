@@ -4826,7 +4826,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.fk-log-wait": "{kind}: {name} arrives with +{n} Wait.",
   "ui.fk-log-wet": "{kind}: {name} arrives Wet.",
   "ui.fk-log-quick": "{kind}: {name} arrives Quick.",
-  "ui.fk-float-quick": "Quick!"
+  "ui.fk-float-quick": "Quick!",
+  "ui.chest3-wood": "Wooden Chest",
+  "ui.chest3-iron": "Iron-Bound Chest",
+  "ui.chest3-gilded": "Gilded Chest",
+  "ui.chest3-bramble": "Bramble Chest"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

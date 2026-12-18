@@ -16739,14 +16739,20 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 summary:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px;} /* 2026-12-08 (A11Y1208): the Shop info toggle and the Story toggle are <summary>: the browser's 1 px dark ring vanished on the dark theme */
 /* A11Y1208:END */
 /* CHEST2:BEGIN 2026-12-09 (package CHEST2): the loot slots of a chest (FX.V.chestSlots): face-down, tinted by tier, roll, flip */
-.fxv-chest2 .c2-grid{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:20px 12px; max-width:min(92vw, 560px);}
 .c2-slot{--bg:color-mix(in srgb, var(--c) 42%, #1b1410);} .c2-slot[data-tier="0"]{--bg:color-mix(in srgb, var(--c) 22%, #1b1410);}
 .c2-back,.c2-front{position:absolute; inset:0; border-radius:inherit; display:grid; place-items:center;} .c2-back{background:radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--bg) 70%, #fff), var(--bg) 78%); font-size:calc(var(--ts)*.46); line-height:1;} .c2-front{opacity:0;}
 .c2-reel{display:block;} .c2-glow{position:absolute; inset:-8px; border-radius:12px; opacity:0; pointer-events:none; box-shadow:0 0 14px 4px var(--c);}
 .c2-slot[data-tier="1"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 8px 2px var(--c);} .c2-slot[data-tier="2"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 14px 4px var(--c);} .c2-slot[data-tier="3"]{box-shadow:0 0 0 3px var(--c), 0 0 0 5px #2b1709, 0 0 20px 6px var(--c);}
 .c2-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin:0;}
-@media (max-width:560px){ .fxv-chest2 .c2-grid{gap:18px 10px; max-width:94vw;} }
 /* CHEST2:END */
+/* CHEST3:BEGIN 2026-12-19 (package CHEST3): a dungeon chest's slot grid in its kind's colours (FX.V.chestSlots): every cell a socket, the loot fills the first ones */
+.fxv-chest2 .c3-grid{list-style:none; margin:0; padding:12px 12px 16px; display:grid; grid-template-columns:repeat(var(--cols), var(--ts)); gap:18px 12px; justify-content:center; max-width:none; border-radius:12px;
+  background:color-mix(in srgb, var(--c3-tray) 72%, transparent); box-shadow:0 0 0 3px var(--c3-rim), 0 0 0 5px var(--c3-n), 0 12px 28px rgba(0,0,0,.45);}
+.c3-cell{width:var(--ts); height:var(--ts); border-radius:6px; background:rgba(0,0,0,.34); box-shadow:inset 0 0 0 2px rgba(255,255,255,.07), inset 0 4px 8px rgba(0,0,0,.5);}
+.fxv-chest2 .fxv-chest-box{margin-bottom:20px;} .c3-name{position:absolute; left:50%; top:100%; translate:-50% 0; margin-top:6px; white-space:nowrap; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c3-ink); text-shadow:0 2px 0 var(--c3-n);}
+.c3-side .fxv-chest-col{display:grid; grid-template-areas:"box loot" "foot loot"; align-items:center; justify-content:center; column-gap:calc(var(--px)*6); row-gap:calc(var(--px)*2);}
+.c3-side .c3-grid{grid-area:loot;} .c3-side .fxv-chest-box{grid-area:box; align-self:end;} .c3-side .fxv-chest-foot{grid-area:foot; align-self:start;}
+/* CHEST3:END */
 /* CODEXSK1:BEGIN */
 .bk-fav{color:var(--accent-strong); font-size:15px;}
 .bk-planned{font-size:11px; padding:1px 6px; border-radius:8px; background:var(--surface-3); color:var(--ink-muted); border:1px dashed var(--surface-border);}

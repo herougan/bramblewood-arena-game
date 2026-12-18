@@ -26221,32 +26221,62 @@ function chestTrack(el, prop, pts, total){
   try{ return el.animate(kf, {duration:total, fill:'both'}); }catch(e){ return null; }
 }
 const CHEST_LEVELS = ['reduced', 'low', 'med', 'high'];
+const chestPaint = (rows, pts)=> rows.map((r, y)=> pts.reduce((s, [py, x, ch])=> py === y ? s.slice(0, x) + ch + s.slice(x + 1) : s, r));
+const CHEST_KINDS = [
+  {id:'wood', rows:1, cols:3, scale:.75, ink:'#f0cf94', pal:Object.assign({}, CHEST_PAL, {d:'#7a4a22', w:'#b07a40', W:'#d6a060', h:'#f0cf94', L:'#9a6430', I:'#5c3816', g:'#d9b25e', G:'#8a6a2a'})},
+  {id:'iron', rows:2, cols:3, scale:.88, ink:'#d7dee8', pal:CHEST_PAL},
+  {id:'gilded', rows:3, cols:4, scale:1, ink:'#fff0a0', pal:Object.assign({}, CHEST_PAL, {d:'#5e1c12', w:'#8a3020', W:'#b2442e', h:'#e2806a', L:'#fff0a0', I:'#e0a92a', m:'#4a1408', n:'#22070a'})},
+  {id:'bramble', rows:4, cols:4, scale:1.15, ink:'#b8f08a', pal:Object.assign({}, CHEST_PAL, {d:'#1f3322', w:'#2e4630', W:'#3f5a3a', h:'#6f8f5a', L:'#9fdc6a', I:'#4f8a3a', g:'#d8a8ff', G:'#7a3fd0', m:'#2a1240', n:'#12061e', t:'#e9f5c0', r:'#e0507a'}),
+    marks:{chestLid:[[2, 4, 't'], [2, 19, 't'], [4, 7, 't'], [4, 16, 't'], [3, 2, 'r'], [5, 21, 'r']],
+      chestBody:[[1, 4, 't'], [3, 7, 't'], [6, 4, 't'], [8, 7, 't'], [1, 19, 't'], [3, 16, 't'], [6, 19, 't'], [8, 16, 't'], [2, 2, 'r'], [2, 3, 'r'], [4, 21, 'r'], [7, 20, 'r']]}},
+];
+CHEST_KINDS.forEach(k=> ['chestLid', 'chestOpen', 'chestBody'].forEach(s=>{ SPRITES[s + '.' + k.id] = {pal:k.pal, rows: k.marks && k.marks[s] ? chestPaint(SPRITES[s].rows, k.marks[s]) : SPRITES[s].rows}; }));
+const chestKindIx = (o, n, top)=>{ const f = typeof o.kind === 'number' ? o.kind : CHEST_KINDS.findIndex(k=> k.id === o.kind); if(CHEST_KINDS[f]) return f;
+  const fit = CHEST_KINDS.findIndex(k=> k.rows*k.cols >= n); return Math.min(CHEST_KINDS.length - 1, (fit < 0 ? CHEST_KINDS.length - 1 : fit) + (o.moment || top >= 3 ? 1 : 0)); };
+const chestFit = (k, px0)=>{ const W = innerWidth, H = innerHeight, side = W > H*1.2 && H < 560, tsMax = W >= 600 ? 76 : 56; let px = Math.max(4, Math.round(px0*k.scale));
+  if(side){ px = Math.min(px, Math.max(3, Math.floor((H - 150)/23)));
+    return {side, px, ts: Math.max(24, Math.floor(Math.min(tsMax, (H - 92 - (k.rows - 1)*18)/k.rows, (W*.94 - 24*px - 60 - (k.cols - 1)*12)/k.cols)))}; }
+  px = Math.min(px, Math.max(3, Math.floor((H - 170 - k.rows*36 - (k.rows - 1)*18)/26)));
+  return {side, px, ts: Math.max(36, Math.floor(Math.min(tsMax, (Math.min(W*.94, 620) - 28 - (k.cols - 1)*12)/k.cols, (H - 26*px - 170 - (k.rows - 1)*18)/k.rows)))}; };
+const CHEST2_BAND = [0, 4, 7, 11], CHEST2_ROLL = [110, 450, 750, 1000], CHEST2_HOLD = [0, 120, 180, 250], CHEST2_GAP = [30, 250, 300, 400], CHEST2_ICONS = ['🍃', '💎', '🃏', '🥚', '🍂', '✨', '🍄', '🪙'];
 let chestCur = null;
 M.chestOpen = function(items, o){
-  o = o || {}; const level = CHEST_LEVELS.includes(o.level) ? o.level : (o.level === 'none' ? 'none' : (RM() ? 'reduced' : 'high'));
-  items = (items || []).filter(it=> it && it.html != null).slice(0, 8);
+  o = o || {}; const level = CHEST_LEVELS.includes(o.level) ? o.level : (o.level === 'none' ? 'none' : (RM() ? 'reduced' : 'high')), slots = !!o.slots;
+  items = (items || []).filter(it=> it && it.html != null).slice(0, slots ? 16 : 8);
   if(level === 'none' || !items.length || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
   if(chestCur) chestCur.close(true);
   items = items.map((it, i)=> ({it, i})).sort((a, b)=> ((a.it.tier | 0) - (b.it.tier | 0)) || a.i - b.i).map(x=> x.it);
   const top = items[items.length - 1], tier = Math.max(0, Math.min(3, top.tier | 0)), col = top.color || '#ffd04a', L = o.labels || {};
-  const red = level === 'reduced', lo = level === 'low', hi = level === 'high', n = items.length;
-  const px = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), ts = innerWidth >= 600 ? 64 : 52;
-  const wob = red ? 0 : lo ? (tier >= 2 ? 2 : 1) : 1 + tier, dropMs = lo ? 320 : 380, land = 120 + dropMs, wob0 = land + (lo ? 260 : 380), wobMs = 300, wobGap = 90;
-  const burst = red ? 0 : wob0 + wob*(wobMs + wobGap) + (lo ? 60 : 160), gap = lo ? 210 : 300, rise = lo ? 380 : 520, first = burst + (lo ? 160 : 260);
-  const itemAt = i=> red ? 150 : first + i*gap, settle = red ? 450 : itemAt(n - 1) + rise + 140, total = settle + (red ? 250 : 650);
-  const sparks = red ? 0 : lo ? 6 : hi ? Math.min(40, 22 + 6*tier) : 16;
+  const red = level === 'reduced', lo = level === 'low', hi = level === 'high', n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0)));
+  const ki = slots ? chestKindIx(o, n, tier) : -1, kind = CHEST_KINDS[ki] || null, heat = kind ? Math.max(tier, ki) : tier, kname = kind && L.kinds ? L.kinds[kind.id] || '' : '';
+  const px0 = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), fit = kind ? chestFit(kind, px0) : null;
+  const px = fit ? fit.px : px0, ts = fit ? fit.ts : innerWidth >= 600 ? 64 : 52;
+  const wob = red ? 0 : kind ? (lo ? [1, 1, 1, 2] : [1, 1, 2, 3])[ki] : lo ? (tier >= 2 ? 2 : 1) : 1 + tier, dropMs = lo ? 320 : 380, land = 120 + dropMs, wob0 = land + (lo ? 260 : 380), wobMs = 300, wobGap = 90;
+  const burst = red ? 0 : wob0 + wob*(wobMs + wobGap) + (lo ? 60 : 160), gap = kind ? (n > 6 ? 60 : 90) : lo ? 210 : 300, rise = kind ? (lo ? 380 : 460) : lo ? 380 : 520, first = burst + (lo ? 160 : kind ? 220 : 260);
+  const itemAt = i=> red ? 150 : first + i*gap;
+  let cur = 0; const seen = new Set();
+  const flips = kind ? tiers.map((t, i)=>{ if(red) return {t, roll:0, flip:150 + i*60}; const q = t && seen.has(t) ? .6 : 1; seen.add(t);
+    const roll = Math.max(cur, itemAt(i) + rise + 60), p = {t, roll, flip: roll + (CHEST2_ROLL[t] + CHEST2_HOLD[t])*q}; cur = p.flip + CHEST2_GAP[t]*q; return p; }) : [];
+  const settle = kind ? (red ? Math.max(450, 150 + n*60 + 200) : cur + 200) : red ? 450 : itemAt(n - 1) + rise + 140, total = settle + (red ? 250 : kind ? 300 : 650);
+  const sparks = red ? 0 : lo ? 6 : hi ? Math.min(40, 22 + 6*heat) : 16;
   const plan = {level, tier, wobbles: wob, land, burst, settle, total, sparks, color: col, items: n};
-  const root = document.createElement('div'); root.className = 'fxv-chest is-' + level; root.tabIndex = -1;
-  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(L.aria) root.setAttribute('aria-label', L.aria);
-  root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier);
+  if(kind) Object.assign(plan, {kind: kind.id, rows: kind.rows, cols: kind.cols, cells: kind.rows*kind.cols, tiers, flips: flips.map(p=> p.flip), ins: items.map((it, i)=> red ? 0 : itemAt(i) + rise)});
+  const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id + (fit.side ? ' c3-side' : '') : '') + ' is-' + level; root.tabIndex = -1;
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(kname || L.aria) root.setAttribute('aria-label', kname || L.aria);
+  root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier); if(kind){ root.dataset.kind = kind.id; root.dataset.tiers = tiers.join(''); }
   root.style.setProperty('--px', px + 'px'); root.style.setProperty('--ts', ts + 'px'); root.style.setProperty('--c', col);
-  const spr = (name, cls, row)=>{ const s = sprite(name, px), e = document.createElement('i'); e.className = 'fxv-chest-spr ' + cls; e.setAttribute('aria-hidden', 'true');
+  if(kind){ root.style.setProperty('--c3-tray', kind.pal.d); root.style.setProperty('--c3-rim', kind.pal.L); root.style.setProperty('--c3-ink', kind.ink); root.style.setProperty('--c3-n', kind.pal.n); }
+  const sfx = kind ? '.' + kind.id : '';
+  const spr = (name, cls, row)=>{ const s = sprite(name + sfx, px), e = document.createElement('i'); e.className = 'fxv-chest-spr ' + cls; e.setAttribute('aria-hidden', 'true');
     e.style.cssText = `left:${-px}px; top:${row*px - px}px; box-shadow:${s.sh}; transform-origin:${px + s.w/2}px ${px + s.h}px;`; return e; };
   const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
-  const toks = items.map(it=> `<div class="fxv-chest-tok${tier > 0 && (it.tier | 0) === tier ? ' is-top' : ''}" role="img" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><span class="fxv-chest-art" aria-hidden="true">${it.html}<i class="fxv-chest-shine"></i></span>${it.n ? `<b class="fxv-chest-n" aria-hidden="true">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : ''}</div>`).join('');
-  root.innerHTML = `<div class="fxv-chest-col"><div class="fxv-chest-loot">${toks}</div><div class="fxv-chest-box"><i class="fxv-chest-rays" aria-hidden="true"></i><div class="fxv-chest-rig"></div><i class="fxv-chest-flash" aria-hidden="true"></i></div>
+  const badge = it=> it.n ? `<b class="fxv-chest-n" aria-hidden="true">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : '';
+  const loot = kind ? `<ul class="fxv-chest-loot c3-grid" role="list" style="--cols:${kind.cols}">${items.map((it, i)=> `<li class="c3-cell"><div class="fxv-chest-tok c2-slot" role="img" data-tier="${tiers[i]}" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><i class="c2-glow" aria-hidden="true"></i><span class="c2-back" aria-hidden="true"><span class="c2-reel"></span></span><span class="c2-front" aria-hidden="true"><span class="fxv-chest-art">${it.html}</span>${badge(it)}</span></div></li>`).join('')}${'<li class="c3-cell is-empty" aria-hidden="true"></li>'.repeat(kind.rows*kind.cols - n)}</ul><p class="c2-sr" role="status"></p>`
+    : `<div class="fxv-chest-loot">${items.map(it=> `<div class="fxv-chest-tok${tier > 0 && (it.tier | 0) === tier ? ' is-top' : ''}" role="img" aria-label="${esc(it.label)}" style="--c:${esc(it.color || col)}"><span class="fxv-chest-art" aria-hidden="true">${it.html}<i class="fxv-chest-shine"></i></span>${badge(it)}</div>`).join('')}</div>`;
+  root.innerHTML = `<div class="fxv-chest-col">${loot}<div class="fxv-chest-box"><i class="fxv-chest-rays" aria-hidden="true"></i><div class="fxv-chest-rig"></div><i class="fxv-chest-flash" aria-hidden="true"></i>${kname ? `<b class="c3-name" aria-hidden="true">${esc(kname)}</b>` : ''}</div>
     <div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div></div>`;
   const col0 = root.firstElementChild, box = root.querySelector('.fxv-chest-box'), rig = root.querySelector('.fxv-chest-rig'), rays = root.querySelector('.fxv-chest-rays'), flash = root.querySelector('.fxv-chest-flash');
+  const grid = root.querySelector('.c3-grid'), sr = root.querySelector('.c2-sr'), nameEl = root.querySelector('.c3-name');
   const lidOpen = spr('chestOpen', 'fxv-chest-lidopen', 0), glow = document.createElement('i'), body = spr('chestBody', 'fxv-chest-body', 8), lid = spr('chestLid', 'fxv-chest-lid', 0), seam = document.createElement('i');
   glow.className = 'fxv-chest-glow'; seam.className = 'fxv-chest-seam'; [glow, seam].forEach(e=> e.setAttribute('aria-hidden', 'true'));
   const beams = hi ? [3, 11.5, 20].map(x=>{ const b = document.createElement('i'); b.className = 'fxv-chest-beam'; b.setAttribute('aria-hidden', 'true'); b.style.left = (x*px) + 'px'; return b; }) : [];
@@ -26262,7 +26292,7 @@ M.chestOpen = function(items, o){
   T(root, 'opacity', [[0, 0], [red ? 200 : 220, 1]]);
   if(red){
     T(lid, 'opacity', [[0, 0]]); T(lidOpen, 'opacity', [[0, 1]]); T(glow, 'opacity', [[0, .8]]); T(rays, 'opacity', [[0, .3]]);
-    tokEls.forEach(t=> T(t, 'opacity', [[0, 0], [150, 0], [450, 1]]));
+    if(!kind) tokEls.forEach(t=> T(t, 'opacity', [[0, 0], [150, 0], [450, 1]]));
   } else {
     T(rig, 'translate', [[0, `0px ${-Math.round(innerHeight*.75)}px`], [120, `0px ${-Math.round(innerHeight*.75)}px`, 'cubic-bezier(.55,0,1,.45)'], [land, '0px 0px', 'cubic-bezier(.2,.8,.4,1)'], [land + 110, `0px ${-px*2}px`, 'cubic-bezier(.6,0,1,.6)'], [land + 220, '0px 0px']]);
     rig.style.transformOrigin = '50% 100%';
@@ -26286,6 +26316,8 @@ M.chestOpen = function(items, o){
     T(flash, 'scale', [[burst, '.3'], [burst + 420, lo ? '1.2' : '1.8']]);
     T(rays, 'opacity', [[burst + 60, 0], [burst + 360, lo ? .45 : .9], [settle, lo ? .45 : .9], [total, lo ? .4 : .55]]);
     if(!lo){ T(rays, 'scale', [[burst + 60, '.4', 'cubic-bezier(.2,.9,.4,1)'], [burst + 500, '1']]); T(rays, 'rotate', [[burst, '0deg'], [total, ((total - burst)*.015).toFixed(1) + 'deg']]); }
+    if(nameEl){ T(nameEl, 'opacity', [[land, 0], [land + 160, 1]]); T(nameEl, 'translate', [[land, '-50% 8px', 'cubic-bezier(.2,.9,.4,1.4)'], [land + 220, '-50% 0px']]); }
+    if(grid){ T(grid, 'opacity', [[burst + 20, 0], [burst + 200, 1]]); T(grid, 'scale', [[burst + 20, '.82', 'cubic-bezier(.2,.9,.4,1.3)'], [burst + 220, '1']]); }
     if(hi) T(col0, 'translate', [[land, '0px 0px'], [land + 40, `0px ${px}px`], [land + 90, `0px ${-px*.5}px`], [land + 150, '0px 0px']]);
     const bit = (x, y, sz, c, kf)=>{ const e = document.createElement('i'); e.className = 'fxv-chest-bit'; e.setAttribute('aria-hidden', 'true');
       e.style.cssText = `left:${(x - sz/2).toFixed(1)}px; top:${(y - sz/2).toFixed(1)}px; width:${sz}px; height:${sz}px; background:${c};`; box.appendChild(e); KF(e, kf); };
@@ -26297,31 +26329,42 @@ M.chestOpen = function(items, o){
       bit(px*12 + (Math.random()*2 - 1)*px*4, px*7, Math.max(3, Math.round(px*(k % 3 ? 1 : 1.6))), palette[k % 4],
         [{offset:0, opacity:0, translate:'0px 0px'}, {offset:at(t0), opacity:0, translate:'0px 0px'}, {offset:at(t0 + 30), opacity:1, translate:'0px 0px', easing:'cubic-bezier(.2,.8,.4,1)'}, {offset:at(t0 + d*.45), opacity:1, translate:`${(dx*.6).toFixed(1)}px ${dy.toFixed(1)}px`, easing:'cubic-bezier(.5,0,.8,.5)'},
           {offset:at(t0 + d), opacity:0, translate:`${dx.toFixed(1)}px ${(dy + fall).toFixed(1)}px`}, {offset:1, opacity:0, translate:`${dx.toFixed(1)}px ${(dy + fall).toFixed(1)}px`}]); }
-    tokEls.forEach((t, i)=>{ const t0 = itemAt(i), s = slot[i], big = t.classList.contains('is-top');
+    tokEls.forEach((t, i)=>{ const t0 = itemAt(i), s = slot[i], big = t.classList.contains('is-top'), f = flips[i];
       T(t, 'opacity', [[t0, 0], [t0 + 60, 1]]);
       T(t, 'translate', [[t0, `${s.dx.toFixed(1)}px ${s.dy.toFixed(1)}px`, 'cubic-bezier(.2,.75,.45,1)'], [t0 + rise*.55, `${(s.dx*.12).toFixed(1)}px ${(-ts*.55).toFixed(1)}px`, 'cubic-bezier(.5,0,.75,.4)'], [t0 + rise, '0px 0px']]);
-      T(t, 'scale', [[t0, '.25'], [t0 + rise*.55, big ? '1.3' : '1.12'], [t0 + rise, '1 1'], [t0 + rise + 70, '1.14 .86'], [t0 + rise + 170, '1 1']]);
+      T(t, 'scale', [[t0, '.25'], [t0 + rise*.55, big ? '1.3' : '1.12'], [t0 + rise, '1 1'], [t0 + rise + 70, '1.14 .86'], [t0 + rise + 170, '1 1']].concat(f ? [[f.flip, '1', 'ease-out'], [f.flip + 110, f.t ? '1.24' : '1.1'], [f.flip + 280, '1']] : []));
       const sh = t.querySelector('.fxv-chest-shine'); if(sh && !lo) T(sh, 'translate', [[settle - 120 + i*60, '-120% 0'], [settle + 300 + i*60, '320% 0']]); });
   }
+  flips.forEach((p, i)=>{ const t = tokEls[i], q = t.querySelector.bind(t), f = p.flip, fade = red ? 120 : 90;
+    T(q('.c2-back'), 'opacity', [[f, 1], [f + fade, 0]]); T(q('.c2-front'), 'opacity', [[f, 0], [f + fade, 1]]);
+    if(red) return;
+    T(q('.c2-reel'), 'opacity', [[p.roll, 0], [p.roll + 20, 1], [f, 1], [f + 40, 0]]);
+    if(p.t) T(q('.c2-glow'), 'opacity', [[f - CHEST2_HOLD[p.t] - 150, 0], [f, 1], [f + 150 + p.t*100, p.t > 1 ? .8 : .55], [total, p.t > 1 ? .8 : .55]]); });
   T(hint, 'opacity', [[0, red ? 0 : 1], [Math.max(0, settle - 200), red ? 0 : 1], [settle, 0]]);
   T(go, 'opacity', [[settle, 0], [settle + 220, 1]]); if(!red) T(go, 'translate', [[settle, '0px 8px', 'ease-out'], [settle + 220, '0px 0px']]);
   const timers = new Set(), timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
   const S = (ms, name, ...a)=> timer(ms, ()=> snd(name, ...a));
   const kit = (ms, name, ...a)=> timer(ms, ()=>{ try{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K[name] === 'function') K[name](...a); }catch(e){} });
-  if(red) S(80, 'chestBurst', tier);
-  else { S(land, 'chestThud'); for(let j = 0; j < wob; j++) S(wob0 + j*(wobMs + wobGap), 'chestRattle', j); if(tier >= 2 && !lo) kit(wob0, 'rareRise', tier >= 3);
-    S(burst, 'chestBurst', tier); items.forEach((it, i)=>{ if((it.tier | 0) >= 1) kit(itemAt(i) + rise*.5, 'unlockChime'); else S(itemAt(i) + rise*.5, 'lootPop', i); }); }
+  if(red) S(80, 'chestBurst', heat);
+  else { S(land, 'chestThud'); for(let j = 0; j < wob; j++) S(wob0 + j*(wobMs + wobGap), 'chestRattle', j); if(heat >= 2 && !lo) kit(wob0, 'rareRise', heat >= 3);
+    S(burst, 'chestBurst', heat); items.forEach((it, i)=>{ if(!kind && (it.tier | 0) >= 1) kit(itemAt(i) + rise*.5, 'unlockChime'); else S(itemAt(i) + rise*.5, 'lootPop', i % 8); }); }
+  flips.forEach(p=> timer(p.flip, ()=>{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K.packReveal === 'function') K.packReveal(CHEST2_BAND[p.t]); }));
+  const t00 = performance.now(); let tick = null;
+  if(kind && !red) timer(flips[0].roll, ()=>{ tick = setInterval(()=>{ const now = performance.now() - t00;
+    tokEls.forEach((t, i)=>{ if(now >= flips[i].roll && now < flips[i].flip) t.querySelector('.c2-reel').textContent = CHEST2_ICONS[(Math.random()*CHEST2_ICONS.length) | 0]; }); }, 70); });
   let settled = false, closing = false, skipped = false, idle = null, settledAt = 0, resolve = null;
   const done = new Promise(r=> resolve = r);
-  const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled');
+  const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled'); clearInterval(tick);
+    if(sr) sr.textContent = items.map(it=> it.label).filter(Boolean).join(', ');
     try{ go.focus({preventScroll:true}); }catch(e){}
     if(!red && !lo) try{ const a0 = (total - burst)*.015; idle = rays.animate([{rotate:a0 + 'deg'}, {rotate:(a0 + 360) + 'deg'}], {duration:24000, iterations:Infinity}); }catch(e){}
-    const dwell = o.dwell != null ? o.dwell : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0) timer(dwell, ()=> close()); };
+    const dwell = o.dwell != null ? o.dwell : kind ? 6000 : red ? 2000 : lo ? 2200 : 2600; if(dwell > 0) timer(dwell, ()=> close()); };
   const skip = ()=>{ if(settled || closing) return; const late = A.length && A[0].currentTime != null && A[0].currentTime >= settle; skipped = !late;
-    timers.forEach(clearTimeout); timers.clear(); A.forEach(a=>{ try{ a.finish(); }catch(e){} }); if(skipped) snd('lootPop', 3); onSettle(); };
-  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); document.removeEventListener('keydown', onKey, true);
+    timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); A.forEach(a=>{ try{ a.finish(); }catch(e){} }); root.querySelectorAll('.c2-reel').forEach(r=> r.textContent = '');
+    if(skipped) snd('lootPop', 3); onSettle(); };
+  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); document.removeEventListener('keydown', onKey, true);
     A.concat(idle ? [idle] : []).forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
-  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); root.style.pointerEvents = 'none';
+  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); root.style.pointerEvents = 'none';
     if(now || red) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
     let gone = false; const fin = ()=>{ if(gone) return; gone = true; try{ f && f.cancel(); }catch(e){} end(); };
     if(f) f.onfinish = fin; setTimeout(fin, 420); };
@@ -26335,59 +26378,10 @@ M.chestOpen = function(items, o){
   try{ root.focus({preventScroll:true}); }catch(e){}
   const api = {root, plan, close, skip, timers, anims: A};
   chestCur = api;
-  return done;
-};
-const CHEST2_BAND = [0, 4, 7, 11], CHEST2_ROLL = [110, 450, 750, 1000], CHEST2_HOLD = [0, 120, 180, 250], CHEST2_GAP = [30, 250, 300, 400], CHEST2_ICONS = ['🍃', '💎', '🃏', '🥚', '🍂', '✨', '🍄', '🪙'];
-M.chestSlots = function(items, o){
-  o = o || {}; const red = o.level === 'reduced' || (o.level !== 'none' && RM());
-  items = (items || []).filter(it=> it && it.html != null).slice(0, 12);
-  if(o.level === 'none' || !items.length || typeof document.body.animate !== 'function') return Promise.resolve({skipped:false, shown:false});
-  if(chestCur) chestCur.close(true);
-  items = items.map((it, i)=> ({it, i})).sort((a, b)=> ((a.it.tier | 0) - (b.it.tier | 0)) || a.i - b.i).map(x=> x.it);
-  const L = o.labels || {}, n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0))), ts = innerWidth >= 600 ? 76 : 56;
-  const esc = s=> String(s == null ? '' : s).replace(/[&<>"]/g, c=> ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
-  let cur = red ? 0 : 280; const plan = tiers.map((t, i)=>{ if(red) return {t, roll:0, flip:150 + i*60}; const p = {t, roll:cur, flip:cur + CHEST2_ROLL[t] + CHEST2_HOLD[t]}; cur = p.flip + CHEST2_GAP[t]; return p; });
-  const settle = red ? 150 + n*60 + 200 : cur + 200, total = settle + 300;
-  const root = document.createElement('div'); root.className = 'fxv-chest fxv-chest2 is-' + (red ? 'reduced' : 'high'); root.tabIndex = -1;
-  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(L.aria) root.setAttribute('aria-label', L.aria); root.style.setProperty('--ts', ts + 'px');
-  root.dataset.level = red ? 'reduced' : 'high'; root.dataset.tiers = tiers.join('');
-  const slots = items.map((it, i)=> `<li class="fxv-chest-tok c2-slot" data-tier="${tiers[i]}" aria-label="${esc(it.label)}" style="--c:${esc(it.color || '#ffd04a')}"><i class="c2-glow" aria-hidden="true"></i><span class="c2-back" aria-hidden="true"><span class="c2-reel"></span></span><span class="c2-front" aria-hidden="true"><span class="fxv-chest-art">${it.html}</span>${it.n ? `<b class="fxv-chest-n">${it.n > 0 ? '+' : ''}${esc(it.n)}</b>` : ''}</span></li>`).join('');
-  root.innerHTML = `<div class="fxv-chest-col"><ul class="c2-grid" role="list">${slots}</ul><p class="c2-sr" role="status"></p><div class="fxv-chest-foot"><span class="fxv-chest-hint">${esc(L.skip || '')}</span><button type="button" class="btn primary big fxv-chest-go">${esc(L.collect || 'OK')}</button></div></div>`;
-  const tokEls = [...root.querySelectorAll('.c2-slot')], hint = root.querySelector('.fxv-chest-hint'), go = root.querySelector('.fxv-chest-go'), sr = root.querySelector('.c2-sr');
-  document.body.appendChild(root); try{ o.onMount && o.onMount(root); }catch(e){}
-  const A = [], T = (el, prop, pts)=>{ const a = chestTrack(el, prop, pts, total); if(a) A.push(a); return a; };
-  T(root, 'opacity', [[0, 0], [red ? 120 : 200, 1]]);
-  tokEls.forEach((t, i)=>{ const p = plan[i], f = p.flip, q = t.querySelector.bind(t), fade = red ? 120 : 90;
-    T(q('.c2-back'), 'opacity', [[f, 1], [f + fade, 0]]); T(q('.c2-front'), 'opacity', [[f, 0], [f + fade, 1]]);
-    if(red) return;
-    T(q('.c2-reel'), 'opacity', [[p.roll, 0], [p.roll + 20, 1], [f, 1], [f + 40, 0]]);
-    T(t, 'scale', [[f, '1', 'ease-out'], [f + 110, p.t ? '1.24' : '1.1'], [f + 280, '1']]);
-    if(p.t) T(q('.c2-glow'), 'opacity', [[f - CHEST2_HOLD[p.t] - 150, 0], [f, 1], [f + 150 + p.t*100, p.t > 1 ? .8 : .55], [total, p.t > 1 ? .8 : .55]]); });
-  T(hint, 'opacity', [[0, 1], [Math.max(0, settle - 150), 1], [settle, 0]]); T(go, 'opacity', [[settle, 0], [settle + 200, 1]]);
-  const timers = new Set(), timer = (ms, fn)=>{ const id = setTimeout(()=>{ timers.delete(id); try{ fn(); }catch(e){} }, ms); timers.add(id); return id; };
-  plan.forEach(p=> timer(p.flip, ()=>{ try{ const K = typeof SoundKit !== 'undefined' ? SoundKit : null; if(K && typeof K.packReveal === 'function') K.packReveal(CHEST2_BAND[p.t]); }catch(e){} }));
-  const t0 = performance.now(); let tick = null; if(!red) tick = setInterval(()=>{ const now = performance.now() - t0;
-    tokEls.forEach((t, i)=>{ if(now >= plan[i].roll && now < plan[i].flip) t.querySelector('.c2-reel').textContent = CHEST2_ICONS[(Math.random()*CHEST2_ICONS.length) | 0]; }); }, 70);
-  let settled = false, closing = false, skipped = false, settledAt = 0, resolve = null; const done = new Promise(r=> resolve = r);
-  const onSettle = ()=>{ if(settled || closing) return; settled = true; settledAt = performance.now(); root.classList.add('is-settled'); clearInterval(tick);
-    sr.textContent = items.map(it=> it.label).filter(Boolean).join(', '); try{ go.focus({preventScroll:true}); }catch(e){}
-    const dwell = o.dwell != null ? o.dwell : 6000; if(dwell > 0) timer(dwell, ()=> close()); };
-  const skip = ()=>{ if(settled || closing) return; skipped = !(A.length && A[0].currentTime != null && A[0].currentTime >= settle); timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); A.forEach(a=>{ try{ a.finish(); }catch(e){} });
-    tokEls.forEach(t=> t.querySelector('.c2-reel').textContent = ''); if(skipped) snd('lootPop', 3); onSettle(); };
-  const end = ()=>{ timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); document.removeEventListener('keydown', onKey, true); A.forEach(a=>{ try{ a.cancel(); }catch(e){} }); root.remove(); if(chestCur === api) chestCur = null; resolve({skipped, shown:true}); };
-  const close = now=>{ if(closing) return; closing = true; timers.forEach(clearTimeout); timers.clear(); clearInterval(tick); root.style.pointerEvents = 'none';
-    if(now || red) return end(); let f = null; try{ f = root.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); }catch(e){}
-    let gone = false; const fin = ()=>{ if(gone) return; gone = true; try{ f && f.cancel(); }catch(e){} end(); }; if(f) f.onfinish = fin; setTimeout(fin, 420); };
-  const onKey = e=>{ if(closing) return; const k = e.key;
-    if(k === 'Enter' || k === ' ' || k === 'Escape'){ e.preventDefault(); e.stopPropagation(); if(settled) close(); else skip(); }
-    else if(k === 'Tab'){ e.preventDefault(); try{ (settled ? go : root).focus({preventScroll:true}); }catch(err){} } };
-  root.addEventListener('pointerdown', e=>{ if(closing || e.target.closest('.fxv-chest-go')) return; if(!settled) skip(); else if(performance.now() - settledAt > 250) close(); });
-  go.addEventListener('click', e=>{ e.stopPropagation(); close(); }); document.addEventListener('keydown', onKey, true);
-  timer(settle, onSettle); try{ root.focus({preventScroll:true}); }catch(e){}
-  const api = {root, plan: {level: red ? 'reduced' : 'high', tier: Math.max(...tiers), items: n, tiers, flips: plan.map(p=> p.flip), settle, total}, close, skip, timers, anims: A}; chestCur = api;
   if(document.hidden) skip();
   return done;
 };
+M.chestSlots = function(items, o){ return M.chestOpen(items, Object.assign({}, o, {slots:true})); };
 M.chestStop = function(){ if(chestCur) chestCur.close(true); };
 M.chestState = function(){ const c = chestCur; return c ? {open:true, plan:c.plan, timers:c.timers.size, anims:c.anims} : {open:false, plan:null, timers:0, anims:[]}; };
 const lvOK = ()=>{ try{ return typeof fxAtLeast !== 'function' || fxAtLeast('low'); }catch(e){ return true; } };
@@ -27773,7 +27767,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=e0a70edf5e", "es": "assets/lang/es.js?v=55783b3ebc", "fr": "assets/lang/fr.js?v=99d632f0b1", "id": "assets/lang/id.js?v=58434ad2b2", "it": "assets/lang/it.js?v=b42c40fca5", "ja": "assets/lang/ja.js?v=9553e7207a", "ko": "assets/lang/ko.js?v=e1a7a2797e", "pt": "assets/lang/pt.js?v=aff4882137", "ta": "assets/lang/ta.js?v=34c774eec7", "tl": "assets/lang/tl.js?v=839d242f47", "zh-Hans": "assets/lang/zh-Hans.js?v=013b5ccdf1", "zh-Hant": "assets/lang/zh-Hant.js?v=b00323b875"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7280c0444d", "es": "assets/lang/es.js?v=daa1e6b167", "fr": "assets/lang/fr.js?v=b57f47cd68", "id": "assets/lang/id.js?v=1392e50011", "it": "assets/lang/it.js?v=e96e56947a", "ja": "assets/lang/ja.js?v=24aefe2c2a", "ko": "assets/lang/ko.js?v=a06935aa4e", "pt": "assets/lang/pt.js?v=78f82e349b", "ta": "assets/lang/ta.js?v=810ea19b65", "tl": "assets/lang/tl.js?v=7286afc173", "zh-Hans": "assets/lang/zh-Hans.js?v=cc6824afb7", "zh-Hant": "assets/lang/zh-Hant.js?v=d058691b21"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32704,7 +32698,11 @@ const TEXT =  {
   "ui.fk-log-wait": "{kind}: {name} arrives with +{n} Wait.",
   "ui.fk-log-wet": "{kind}: {name} arrives Wet.",
   "ui.fk-log-quick": "{kind}: {name} arrives Quick.",
-  "ui.fk-float-quick": "Quick!"
+  "ui.fk-float-quick": "Quick!",
+  "ui.chest3-wood": "Wooden Chest",
+  "ui.chest3-iron": "Iron-Bound Chest",
+  "ui.chest3-gilded": "Gilded Chest",
+  "ui.chest3-bramble": "Bramble Chest"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

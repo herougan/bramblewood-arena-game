@@ -6083,5 +6083,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}：{name} 登场时 +{n} 等待。",
  "{kind}: {name} arrives Wet.": "{kind}：{name} 登场即潮湿。",
  "{kind}: {name} arrives Quick.": "{kind}：{name} 登场即获得敏捷。",
- "Quick!": "敏捷！"
+ "Quick!": "敏捷！",
+ "Wooden Chest": "木宝箱",
+ "Iron-Bound Chest": "铁箍宝箱",
+ "Gilded Chest": "鎏金宝箱",
+ "Bramble Chest": "荆棘宝箱"
 }

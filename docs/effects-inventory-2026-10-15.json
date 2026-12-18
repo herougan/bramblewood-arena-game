@@ -21950,11 +21950,33 @@
   "id": "chest-open",
   "area": "rewards-results",
   "name": "Dungeon reward chest",
-  "trigger": "a daily dungeon floor won (before the results), the group dungeon's run (before its rewards window), the cosmetic pack (before the item's card)",
+  "trigger": "the cosmetic pack (before the item's card); dungeon loot opens in its slot mode (chest-kinds, CHEST3)",
   "current": "FX.V.chestOpen: a pixel chest drops in with a thud and dust, wobbles 1 + its top tier times while that rarity's colour leaks from the seam, crouches, the lid bursts (flash, turning rays, up to 40 sparks), the loot rises one by one (rarest last), a glint, Collect; a tap skips, the dwell closes it (≈ 3-4.5 s; chestThud, chestRattle, chestBurst, lootPop, rareRise, unlockChime); Low: 1-2 wobbles, still rays, 6 sparks; reduced motion: opened, the loot fades in; None: no chest",
   "priority": 2,
   "themeNotes": "CHEST1 (FX.V section 10); owner 2026-12-02 21:41.",
-  "inGameHook": "resolveRoundCore (chest1ForMatch), gdRewardsShow, cos2Reveal (arena_app.js CHEST1 block)"
+  "inGameHook": "cos2Reveal (arena_app.js CHEST1 block)"
+ },
+ {
+  "quality": "good — CHEST3",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "bramblewood-fx-v.js",
+   "arena_app.js",
+   "arena_template.html"
+  ],
+  "batch": "V",
+  "status": "live",
+  "lab": "chest3.js",
+  "added": "2026-12-19",
+  "id": "chest-kinds",
+  "area": "rewards-results",
+  "name": "Dungeon chest kinds and their slot grids",
+  "trigger": "a daily dungeon floor won (before the results), a chest:true node won, the group dungeon's run (before its rewards window)",
+  "current": "FX.V.chestSlots (chestOpen in slot mode): the kind's chest (wood 1x3, iron 2x3, gilded 3x4, bramble 4x4; own palette and size, 1-3 wobbles; bramble has thorns and berries) drops, bursts, its name lands, its grid of sockets springs up with the light, the loot flies out face-down into the first sockets, then CHEST2's roll and flip by rarity (a slot once it is in; a rare tier's repeat x .6 quicker); empty sockets stay dim. Kind: the smallest grid that holds the loot, one size up for a boss / a run cleared / a Legendary-tier item. Low: 1-2 wobbles, 6 sparks; reduced motion: opened, faces fade; None: no chest",
+  "priority": 2,
+  "themeNotes": "CHEST3 (FX.V section 10); owner 2026-12-19 03:06.",
+  "inGameHook": "chest1Play (items.slots): resolveRoundCore (chest1ForMatch), gdRewardsShow (arena_app.js CHEST1 block)"
  },
  {
   "quality": "good — PERSONAL3",
