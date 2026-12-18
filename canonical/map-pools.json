@@ -1626,7 +1626,8 @@
     "otter-riverguard",
     "thornwood-palisade",
     "ember-centipede",
-    "kamchatka-bear"
+    "kamchatka-bear",
+    "snow-owl-sentinel"
    ],
    "submaps": {},
    "special": []
@@ -1741,7 +1742,9 @@
     "whale-shark",
     "sea-turtle-elder",
     "electric-ray",
-    "reef-shark"
+    "reef-shark",
+    "leopard-seal",
+    "narwhal-lancer"
    ],
    "submaps": {},
    "special": []
