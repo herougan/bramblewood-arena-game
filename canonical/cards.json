@@ -41343,8 +41343,8 @@
     "icon": "\ud83e\udd82",
     "cost": 0,
     "wait": 0,
-    "attack": 2,
-    "health": 5,
+    "attack": 3,
+    "health": 9,
     "rarity": "common",
     "species": [
       "Arachnid"
@@ -41366,7 +41366,7 @@
     "test": false,
     "numericId": 1290,
     "uuid": "99d53280-cd96-5fed-831f-00dddd1fa601",
-    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m4 (a pack card), not live until placed from Admin's Pool cards filter. Venom-tipped claws: Darksight, Poison 1. Budget v3 at Level 1, Common, Wait 0, Lumber 0: N = 20 + 2 + 1 + 0 + 0 + 0 + 0 = 23; S = 2 (darksight 1, poison 1); 2A+H+S = 4 + 5 + 2 = 11 < 23 and A*H+S = 10 + 2 = 12 < (N/3)^2 = 58.78. Measured 57.5% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9052) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 halve (BF5): was 2/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took darksight: Darksight goes first (BF5 order). 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/7. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Venomous 2, Parasite (was {\"poison\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 57% L3 53% L10 87% -> L1 66% L3 62% L10 94%; 1/7 -> 1/9 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/9 -> 2/6 (Level 10 2/15 -> 3/12); use L1 66% L3 62% L10 94%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 3/9 (Level 10 3/12 -> 3/12); use L1 66% L3 62% L10 94% -> L1 94% L3 88% L10 94%. 2026-12-06 (BIOME2-C): joins the Caves & Alcoves main list (33) and stays on the Deep Dark. 2026-12-06 (NAME1): first sighting of pseudoscorpion; was Cave Pseudoscorpion. 2026-12-18 (CARDFIXB): 3/9 -> 2/5 (was 145% of N; 97% at Level 1; the 1/5 fit moved 14 fights out of band).",
+    "creatorNote": "2026-10-19 (package AN, owner 23:04: \"More thematic animals ... I'll pick and choose when balancing for a map\"): POOL candidate for m4 (a pack card), not live until placed from Admin's Pool cards filter. Venom-tipped claws: Darksight, Poison 1. Budget v3 at Level 1, Common, Wait 0, Lumber 0: N = 20 + 2 + 1 + 0 + 0 + 0 + 0 = 23; S = 2 (darksight 1, poison 1); 2A+H+S = 4 + 5 + 2 = 11 < 23 and A*H+S = 10 + 2 = 12 < (N/3)^2 = 58.78. Measured 57.5% over 120 games (tools/card_balance.js yardstick; Common band 35-60%). 2026-10-19 (package TH, thematic pass): placed from the pool (pool #9052) as the basic packs (pack pool 1: Hedgerow Pouch, Tidemire Chest, Highcrest Case). 2026-10-19 halve (BF5): was 2/5. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/1; took darksight: Darksight goes first (BF5 order). 2026-10-21 human pass I (owner's hub skill costs): 1/6 -> 1/7. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): Venomous 2, Parasite (was {\"poison\":1}); levelBonus re-fit (LVL10 generator). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 57% L3 53% L10 87% -> L1 66% L3 62% L10 94%; 1/7 -> 1/9 (skills and their levels kept). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/9 -> 2/6 (Level 10 2/15 -> 3/12); use L1 66% L3 62% L10 94%. 2026-12-03 (BUFF1, owner 15:18: \"buff up those weak cards ... Pierce is log budget - like 3, 5, 6\"; skill numbers in their range): 2/6 -> 3/9 (Level 10 3/12 -> 3/12); use L1 66% L3 62% L10 94% -> L1 94% L3 88% L10 94%. 2026-12-06 (BIOME2-C): joins the Caves & Alcoves main list (33) and stays on the Deep Dark. 2026-12-06 (NAME1): first sighting of pseudoscorpion; was Cave Pseudoscorpion.",
     "art": "art/cards/cave-pseudoscorpion.png",
     "source": {
       "kind": "pack",
@@ -41380,7 +41380,7 @@
         }
       },
       "7": {
-        "health": 1
+        "health": 2
       },
       "10": {
         "health": 1,

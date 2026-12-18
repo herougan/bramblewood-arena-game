@@ -11,4 +11,6 @@ const KNOWN = ['echo-matriarch', 'otter-angler', 'bramble-sprout', 'venomlord-se
 KNOWN.push(...(require('../../tools/pipeline/config.json').refit.roadLifts || []).map(l=> l.card).filter(id=> !KNOWN.includes(id)));
 // 2026-12-18 (BUDGET11): non-owner cards held under the 60% floor because card power at their map puts them in or over their rarity band (tools/pipeline/config.json refit.heldUnder)
 KNOWN.push(...(require('../../tools/pipeline/config.json').refit.heldUnder || []).map(l=> l.card).filter(id=> !KNOWN.includes(id)));
+// 2026-12-18 (CARDFIXB-2): the Cave Pseudoscorpion (3/9, 145% of N) is a key card of the player's reference decks on Maps 22-40 and an enemy on Maps 8-9; the 1/5 fit and a 2/5 fit moved 10-15 points off 40+ road fights (GitHub road measure, seeds 7300 / 9100). Held over until the road is re-tuned around a card inside N.
+KNOWN.push('cave-pseudoscorpion');
 module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };
