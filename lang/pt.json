@@ -6085,8 +6085,8 @@
  "{kind}: {name} arrives Wet.": "{kind}: {name} chega Molhado.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} chega Rápido.",
  "Quick!": "Rápido!",
- "Each turn, after the arrows: Sleep {n} on the 3 enemies in front (or the nearest), if awake. No damage.": "A cada turno, depois das flechas: Sono {n} nos 3 inimigos à frente (ou no mais próximo), se acordados. Sem dano.",
- "Each turn, after the arrows: {n} Poison on the 3 enemies in front (or the nearest). No damage.": "A cada turno, depois das flechas: {n} Veneno nos 3 inimigos à frente (ou no mais próximo). Sem dano.",
- "Each turn, after the arrows: Stun {n} on the 3 enemies in front (or the nearest), unless stunned. No damage.": "A cada turno, depois das flechas: Atordoamento {n} nos 3 inimigos à frente (ou no mais próximo), se não estiverem. Sem dano.",
- "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front. Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Todos os pós contam juntos como uma habilidade. Ao contrário de um virote, atingem os 3 inimigos à frente. Velocidade -1, depois das flechas. Evasivo esquiva metade; Voo não."
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "A cada turno, depois das flechas: Sono {n} nos 3 inimigos à frente, se acordados. Sem dano.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "A cada turno, depois das flechas: {n} Veneno nos 3 inimigos à frente. Sem dano.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "A cada turno, depois das flechas: Atordoamento {n} nos 3 inimigos à frente, se não estiverem. Sem dano.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Todos os pós contam juntos como uma habilidade. Ao contrário de um virote, atingem os 3 inimigos à frente (se não houver, o mais próximo). Velocidade -1, depois das flechas. Evasivo esquiva metade; Voo não."
 }

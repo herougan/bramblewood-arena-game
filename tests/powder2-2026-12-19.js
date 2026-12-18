@@ -84,8 +84,8 @@ ok(rowFight(1, 2) === 2, `alone against 2 (between them): both (${rowFight(1, 2)
 
 // ---- 7. texts, docs ----
 const T = require('../bramblewood-texts.js').TEXT;
-['ui.sk-sleep-powder', 'ui.sk-poison-powder', 'ui.sk-paralysis-powder'].forEach(k=> ok(/the 3 enemies in front \(or the nearest\)/.test(T[k]) && T[k].split(/\s+/).length <= 20, `${k}: the three in front, 20 words at most`));
-ok(/3 enemies in front/.test(T['ui.sk-powder-family-codex']) && /bolt/.test(T['ui.sk-powder-family-codex']), 'the Codex note: unlike a bolt, the three in front');
+['ui.sk-sleep-powder', 'ui.sk-poison-powder', 'ui.sk-paralysis-powder'].forEach(k=> ok(/the 3 enemies in front[,.]/.test(T[k]) && T[k].split(/\s+/).length < 20, `${k}: the three in front, under 20 words`));
+ok(/3 enemies in front \(none there: the nearest\)/.test(T['ui.sk-powder-family-codex']) && /bolt/.test(T['ui.sk-powder-family-codex']), 'the Codex note: unlike a bolt, the three in front, else the nearest');
 for(const L of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pk = J('lang/' + L + '.json');
   ok(['ui.sk-sleep-powder', 'ui.sk-poison-powder', 'ui.sk-paralysis-powder', 'ui.sk-powder-family-codex'].every(k=> pk[T[k]] && (!/\{n\}/.test(T[k]) || /\{n\}/.test(pk[T[k]]))), `${L}: the POWDER2 texts are translated, {n} kept`); }
 { const D = J('docs/decisions.json'), list = Array.isArray(D) ? D : (D.items || []), d = list.find(x=> x.id === 'POWDER2-1');
