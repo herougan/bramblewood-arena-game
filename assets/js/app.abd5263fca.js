@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '2dd82474b18d', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
+const BUILD_ID = 'b09e0dd32f52', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21597,6 +21597,7 @@ function mapBossHTML(map, progress, visibleFlags){
     ${ready ? `<b class="mb-name">${name}</b><p class="mb-sub">${escapeHtml(TX('ui.uiux1d-scroll'))} ↓</p>` : `<p class="mb-sub">${escapeHtml(TX('ui.uiux1d-locked'))}</p>`}
     ${ready ? `<ol class="mb-ticks" aria-hidden="true">${stops.map(n=> `<li class="${cleared.includes(n) ? 'on' : ''}"></li>`).join('')}</ol>` : ''}</section>`;
 }
+function mapBossMarkSeen(seen, id){ try{ seen[id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} }
 function mapBossWire(map, body, fresh){
   const el = document.getElementById('mapBoss'); if(!el) return;
   const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); openMapSheet(map, bn, body); } };
@@ -21608,7 +21609,7 @@ function mapBossWire(map, body, fresh){
     if(++tries < 40 && (mapTitleHold() || storyWindowUp() || (typeof matchState !== 'undefined' && matchState))) return setTimeout(go, 400);
     const main = document.getElementById('conquestMain'); if(main){ const ch = main.clientHeight, eh = el.offsetHeight, ot = el.offsetTop, cur = parseFloat(el.style.marginTop) || 0, mt = Math.max(0, Math.round(ch / 2 - eh / 2 - 24));
       requestAnimationFrame(()=>{ if(!el.isConnected) return; el.style.marginTop = mt + 'px';   main.scrollTo({top: Math.max(0, ot - cur + mt + eh / 2 - ch / 2), behavior: calm ? 'auto' : 'smooth'}); }); }
-    if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); try{ seen[map.id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} } };
+    if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } };
   setTimeout(go, 700);
 }
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
