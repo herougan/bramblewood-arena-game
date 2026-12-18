@@ -1493,9 +1493,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/testfix1218c.md",
    "log": "/home/claude/wt-testfix1218c/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T16:48:44",
-   "updated": "2026-12-18T17:33:29",
+   "updated": "2026-12-18T17:40:42",
    "last_log_line": "",
    "review": "SHIP"
   },
