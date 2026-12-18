@@ -1703,12 +1703,12 @@
     },
     "13-4": {
      "fields": [
-      "fog",
-      "timberFair"
+      "timberfall",
+      "rain"
      ],
      "rules": {
-      "field": "fog",
-      "lumberEvery": 3,
+      "timberfall": 25,
+      "field": "rain",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2996,7 +2996,7 @@
     "frozen",
     "longNight",
     "consternation",
-    "hail"
+    "windy"
    ],
    "fights": {
     "16-1": {
@@ -3110,7 +3110,7 @@
      "fields": [
       "frozen",
       "longNight",
-      "hail"
+      "windy"
      ],
      "tuned": [
       "frozen"
@@ -3119,10 +3119,9 @@
       "field": "frozen",
       "frostCount": 2,
       "phase": "night",
-      "hail": 1,
+      "wind": "windy",
       "misty": false,
       "dark": false,
-      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
@@ -3928,8 +3927,7 @@
    "pool": [
     "heatwave",
     "windy",
-    "tunnelWind",
-    "midsummer"
+    "tunnelWind"
    ],
    "fights": {
     "66-1": {
@@ -3986,13 +3984,10 @@
     },
     "66-4": {
      "fields": [
-      "heatwave",
-      "midsummer"
+      "tunnelWind"
      ],
      "rules": {
-      "field": "heatwave",
-      "heatLevel": 1,
-      "phase": "day",
+      "tunnelWind": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4671,8 +4666,8 @@
     "dark",
     "tide",
     "twilight",
-    "tangledRoots",
-    "slippery"
+    "crushingDepths",
+    "tangledRoots"
    ],
    "fights": {
     "70-1": {
@@ -4711,12 +4706,12 @@
     },
     "70-3": {
      "fields": [
-      "tangledRoots",
-      "slippery"
+      "crushingDepths",
+      "tangledRoots"
      ],
      "rules": {
+      "crushingDepths": true,
       "tangledRoots": true,
-      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4746,14 +4741,11 @@
     },
     "70-5": {
      "fields": [
-      "tangledRoots",
-      "slippery"
+      "dark"
      ],
      "rules": {
-      "tangledRoots": true,
-      "slippery": 30,
+      "dark": "dark",
       "misty": false,
-      "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
