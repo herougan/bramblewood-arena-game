@@ -125,13 +125,18 @@ const withTimeout = (p, ms, what)=> Promise.race([p, new Promise((_, rej)=> setT
     ok(bossOk, 'every main map\'s last fight is its boss fight: Maps 0-20 target 40-45%, green 30-49%; Map 21+ its map\'s boss target +/- 8');
     // ROAD50: the line at Maps 20, 35 and 50 against the owner's anchors (Map 20 = today's; Map 50: 30 / 20 / 18 / 12; logit-linear between), flat past 50
     { const lg = v=> Math.log(v / (1 - v)), mid = (a, b)=> Math.round(1000 / (1 + Math.exp(-(lg(a) + lg(b)) / 2))) / 1000, same = (L, w)=> ['first', 'last', 'miniboss', 'boss'].every((k, i)=> Math.abs(L[k] - w[i]) < 1e-9);
-      const L20 = G.roadCurveLine(20), L35 = G.roadCurveLine(35), L50 = G.roadCurveLine(50), L80 = G.roadCurveLine(80);
+      // 2026-12-18 (REF4160, SERIES1-1): Maps 41-60 read their series line (checked below), so ROAD50's flat end is read past every series
+      const PAST = Math.max(50, ...(G.ROAD_CURVE_SERIES || []).map(s=> s.to + 1)), L20 = G.roadCurveLine(20), L35 = G.roadCurveLine(35), L50 = G.roadCurveLine(PAST), L80 = G.roadCurveLine(PAST + 20);
       ok(same(L20, [.90, .60, .50, .40]) && L20.bossLo === .30 && L20.bossHi === .49, 'ROAD50: Map 20 keeps 90 / 60, the mini-boss 50, the boss 40 (30-49)');
       ok(same(L35, [mid(.90, .30), mid(.60, .20), mid(.50, .18), mid(.40, .12)]) && L35.first < .70 && L35.boss > .20, `ROAD50: Map 35 sits halfway on the logit scale (${L35.first} / ${L35.last} / ${L35.miniboss} / ${L35.boss})`);
-      ok(same(L50, [.30, .20, .18, .12]) && same(L80, [.30, .20, .18, .12]), 'ROAD50: Map 50 is 30 / 20, the mini-boss 18, the boss 12, and flat after it');
+      ok(same(L50, [.30, .20, .18, .12]) && same(L80, [.30, .20, .18, .12]), `ROAD50: Map ${PAST} (past every series) is 30 / 20, the mini-boss 18, the boss 12, and flat after it`);
+      // REF4160: a series falls linearly by map from its first map's anchors to its last map's, green +/- 8 (Maps 41-60: 80 -> 75, 55 -> 50, 45 -> 40, 35 -> 30, REF4160-1)
+      (G.ROAD_CURVE_SERIES || []).forEach(S=>{ const a = G.roadCurveLine(S.from), z = G.roadCurveLine(S.to), mid = G.roadCurveLine(S.from + 10), k4 = ['first', 'last', 'miniboss', 'boss'];
+        ok(same(a, k4.map(k=> S[k][0])) && same(z, k4.map(k=> S[k][1])) && k4.every(k=> Math.abs(mid[k] - Math.round((S[k][0] + (S[k][1] - S[k][0]) * 10 / (S.to - S.from)) * 1000) / 1000) < 1e-9) && a.x > 0
+          && Math.abs(a.bossHi - (a.boss + .08)) < 1e-9 && G.roadCurveLine(S.from - 1).series == null, `REF4160: Maps ${S.from}-${S.to} read their series line (${a.first} -> ${z.first} first, ${a.boss} -> ${z.boss} boss)`); });
       // the 5% floor: Map 50's boss band is 5-20 (12 - 8 would be 4), on a real fight read as Map 50 (Goldfeather Keep's boss, a draft with shieldMap 50)
-      const m24 = G.CONQUEST_MAPS.find(m=> m.id === 'm24'), fl = G.roadCurveFights(m24), e = fl.find(n=> n.ender) || fl[fl.length - 1], d = Object.assign(JSON.parse(JSON.stringify(e)), {shieldMap: 50}); G.NODE_MAP_HINT.set(d, 'm24');
-      const db = G.skirmishTargetBand('m24', d); ok(L50.bossLo === .05 && db.role === 'boss' && db.t === .12 && db.lo === .05 && Math.abs(db.hi - .20) < 1e-9, `ROAD50: the band never goes under 5% (Map 50's boss: ${db.lo}-${db.hi})`); }
+      const m24 = G.CONQUEST_MAPS.find(m=> m.id === 'm24'), fl = G.roadCurveFights(m24), e = fl.find(n=> n.ender) || fl[fl.length - 1], d = Object.assign(JSON.parse(JSON.stringify(e)), {shieldMap: PAST}); /* REF4160: past every series */ G.NODE_MAP_HINT.set(d, 'm24');
+      const db = G.skirmishTargetBand('m24', d); ok(L50.bossLo === .05 && db.role === 'boss' && db.t === .12 && db.lo === .05 && Math.abs(db.hi - .20) < 1e-9, `ROAD50: the band never goes under 5% (Map ${PAST}'s boss: ${db.lo}-${db.hi})`); }
     ok(G.skirmishTargetBand('m1', B.byKey('m1', '0-4')).t === .45, 'Map 0\'s Frost Vanguard keeps a gentler 45%');
     // 2026-12-03 (ROAD50): The Sundered Peak is Map 32 since MAPORDER, so its mini-boss reads Map 32's line (was 50%: Maps 0-20's mini-boss)
     { const mb = G.skirmishTargetBand('m11', B.byKey('m11', '20-9')), w = G.roadCurveLine(G.mapNumberOf('m11')).miniboss;
