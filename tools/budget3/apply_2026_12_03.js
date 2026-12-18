@@ -57,7 +57,10 @@ function applyCards(list){
     // 2026-12-17 (BALROAD12): its lists (pkg balroad12) lift Maps 21-40 list cards under 85% of N by BUFF1's rule (BALROAD11-4 a)
     // 2026-12-17 (BALROAD14): its lists (pkg balroad14) lift Maps 38-40 list cards a little above the band (owner 12-17 "overbalance the cards there abit")
     // 2026-12-18 (BALROAD16): its list (pkg balroad16) lifts Maps 26, 27, 35, 36 cards first met there, scaled by that map (N x (1 + 0.004 x (map - 20)))
-    const stamp = f.pkg === 'balroad16' ? ' 2026-12-18 (BALROAD16, owner 12-17: "overbalance the cards there abit"; a card first met on this map lifted to about N x (1 + 0.004 x (map - 20)), at most 15% of 3A+H): '
+    // 2026-12-18 (CARDS4160): its lists lift Maps 41-49 cards first met there by BALROAD16's rule (pkg cards4160), and fit two under-band ones into band (pkg cards4160fit)
+    const stamp = f.pkg === 'cards4160' ? ' 2026-12-18 (CARDS4160, owner 12-17: "overbalance the cards there abit"; a card first met on this Maps 41-49 map lifted to about N x (1 + 0.004 x (map - 20)), at most 15% of 3A+H, kept where its fights closed on seeds 7300 and 9100): '
+      : f.pkg === 'cards4160fit' ? ' 2026-12-18 (CARDS4160: under the 60% floor at its first map; BUDGET3\'s smallest fit into band, the pipeline refit having no rule-clean proposal): '
+      : f.pkg === 'balroad16' ? ' 2026-12-18 (BALROAD16, owner 12-17: "overbalance the cards there abit"; a card first met on this map lifted to about N x (1 + 0.004 x (map - 20)), at most 15% of 3A+H): '
       : f.pkg === 'balroad14' ? ' 2026-12-17 (BALROAD14, owner 12-17: "overbalance the cards there abit"; a Maps 38-40 list card lifted at most 15% of 3A+H): '
       : f.pkg === 'balroad12' ? ' 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1\'s rule): '
       : f.pkg === 'road55' ? ' 2026-12-05 (ROAD55, MAPORDER1-3 a "lists travel, then fit": re-fitted to its obtain map after MAPORDER3): '

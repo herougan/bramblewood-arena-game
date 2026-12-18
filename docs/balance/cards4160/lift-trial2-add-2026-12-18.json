@@ -1,0 +1,114 @@
+{
+ "_about": "CARDS4160 (2026-12-18, BALROAD16 rule; owner 12-17 \"overbalance the cards there a bit\"): Maps 41-49 lifts on cards first met there, N x (1 + 0.004 x (map - 20)); a proposal: apply with tools/budget3/apply_2026_12_03.js <this file>",
+ "prices": [],
+ "cards": [
+  {
+   "id": "meerkat-burrower",
+   "pkg": "cards4160",
+   "map": 41,
+   "kind": "capped x1.084",
+   "from": {
+    "health": 11,
+    "attack": 3
+   },
+   "to": {
+    "health": 11,
+    "attack": 4
+   },
+   "note": "3/11 -> 4/11: a capped lift (+15% of 3A+H, CARDS4160, map 41 x1.084), the level table unchanged"
+  },
+  {
+   "id": "balloon-archer",
+   "pkg": "cards4160",
+   "map": 42,
+   "kind": "capped x1.088",
+   "from": {
+    "health": 8
+   },
+   "to": {
+    "health": 10
+   },
+   "note": "2/8 -> 2/10: a capped lift (+14% of 3A+H, CARDS4160, map 42 x1.088), the level table unchanged"
+  },
+  {
+   "id": "frostmoon-howler",
+   "pkg": "cards4160",
+   "map": 43,
+   "kind": "capped x1.092",
+   "from": {
+    "health": 8
+   },
+   "to": {
+    "health": 10
+   },
+   "note": "2/8 -> 2/10: a capped lift (+14% of 3A+H, CARDS4160, map 43 x1.092), the level table unchanged"
+  },
+  {
+   "id": "sulfur-vent-crab",
+   "pkg": "cards4160",
+   "map": 45,
+   "kind": "capped x1.1",
+   "from": {
+    "health": 8
+   },
+   "to": {
+    "health": 10
+   },
+   "note": "2/8 -> 2/10: a capped lift (+14% of 3A+H, CARDS4160, map 45 x1.1), the level table unchanged"
+  },
+  {
+   "id": "great-horned-owl",
+   "pkg": "cards4160",
+   "map": 46,
+   "kind": "capped x1.104",
+   "from": {
+    "health": 12
+   },
+   "to": {
+    "health": 15
+   },
+   "note": "4/12 -> 4/15: a capped lift (+12% of 3A+H, CARDS4160, map 46 x1.104), the level table unchanged"
+  },
+  {
+   "id": "yeti",
+   "pkg": "cards4160",
+   "map": 46,
+   "kind": "capped x1.104",
+   "from": {
+    "health": 24,
+    "attack": 6
+   },
+   "to": {
+    "health": 27,
+    "attack": 7
+   },
+   "note": "6/24 -> 7/27: a capped lift (+14% of 3A+H, CARDS4160, map 46 x1.104), the level table unchanged"
+  },
+  {
+   "id": "buzzed-chipmunk",
+   "pkg": "cards4160",
+   "map": 48,
+   "kind": "capped x1.112",
+   "from": {
+    "health": 10
+   },
+   "to": {
+    "health": 13
+   },
+   "note": "4/10 -> 4/13: a capped lift (+14% of 3A+H, CARDS4160, map 48 x1.112), the level table unchanged"
+  },
+  {
+   "id": "beetle-grunt",
+   "pkg": "cards4160",
+   "map": 49,
+   "kind": "capped x1.116",
+   "from": {
+    "health": 6
+   },
+   "to": {
+    "health": 7
+   },
+   "note": "2/6 -> 2/7: a capped lift (+8% of 3A+H, CARDS4160, map 49 x1.116), the level table unchanged"
+  }
+ ]
+}
