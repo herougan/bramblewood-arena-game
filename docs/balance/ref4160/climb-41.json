@@ -1,0 +1,690 @@
+{
+ "about": "REF4160 climb starts for series 41-60 (tools/ref4160/series_ref.js seeds)",
+ "mode": "climb",
+ "series": "41-60",
+ "train": [
+  31,
+  40
+ ],
+ "variants": [
+  {
+   "id": "mapref-35",
+   "why": "the Map 35 reference deck (baked), clamped to the pool",
+   "deck": {
+    "cave-bat-swarm": 3,
+    "owl-fletcher": 1,
+    "shellwright-apprentice": 4,
+    "blobfish": 1,
+    "dune-packrat": 1,
+    "ur-elk": 1,
+    "cinder-gecko": 3,
+    "ghost-crayfish": 3,
+    "spectral-tarsier": 1,
+    "baby-bat": 1,
+    "cave-pseudoscorpion": 1
+   }
+  },
+  {
+   "id": "mapref-36",
+   "why": "the Map 36 reference deck (baked), clamped to the pool",
+   "deck": {
+    "dune-packrat": 2,
+    "guano-beetle": 3,
+    "riverstone-slinger": 3,
+    "shellwright-apprentice": 4,
+    "snowshoe-hare": 1,
+    "apollo-butterfly": 1,
+    "aye-aye-prowler": 1,
+    "night-monkey-lookout": 1,
+    "ur-elk": 1,
+    "cave-pseudoscorpion": 3
+   }
+  },
+  {
+   "id": "mapref-37",
+   "why": "the Map 37 reference deck (baked), clamped to the pool",
+   "deck": {
+    "cave-bat-swarm": 3,
+    "dune-packrat": 2,
+    "hooded-pitohui": 1,
+    "shellwright-apprentice": 4,
+    "snowshoe-hare": 1,
+    "apollo-butterfly": 1,
+    "ghost-crayfish": 3,
+    "cave-flitter": 1,
+    "fruit-bat": 1,
+    "baby-bat": 1,
+    "gravel-mole": 1,
+    "guano-beetle": 1
+   }
+  },
+  {
+   "id": "mapref-38",
+   "why": "the Map 38 reference deck (baked), clamped to the pool",
+   "deck": {
+    "cave-bat-swarm": 3,
+    "dune-packrat": 2,
+    "hooded-pitohui": 1,
+    "shellwright-apprentice": 4,
+    "snowshoe-hare": 1,
+    "apollo-butterfly": 1,
+    "ghost-crayfish": 3,
+    "cave-flitter": 1,
+    "fruit-bat": 1,
+    "gravel-mole": 1,
+    "guano-beetle": 1,
+    "blobfish": 1
+   }
+  },
+  {
+   "id": "mapref-39",
+   "why": "the Map 39 reference deck (baked), clamped to the pool",
+   "deck": {
+    "hooded-pitohui": 1,
+    "owl-fletcher": 1,
+    "red-billed-chough": 1,
+    "riverstone-slinger": 3,
+    "shellwright-apprentice": 4,
+    "snowshoe-hare": 1,
+    "alpine-swift": 1,
+    "cave-pseudoscorpion": 2,
+    "prospector-mole": 2,
+    "ember-centipede": 1,
+    "dune-packrat": 2,
+    "otter-scout": 1
+   }
+  },
+  {
+   "id": "mapref-40",
+   "why": "the Map 40 reference deck (baked), clamped to the pool",
+   "deck": {
+    "alpine-marmot": 1,
+    "dune-packrat": 2,
+    "hooded-pitohui": 1,
+    "owl-fletcher": 1,
+    "red-billed-chough": 1,
+    "riverstone-slinger": 3,
+    "shellwright-apprentice": 4,
+    "snowshoe-hare": 1,
+    "alpine-swift": 1,
+    "cave-bat-swarm": 2,
+    "guano-beetle": 2,
+    "cave-pseudoscorpion": 1
+   }
+  },
+  {
+   "id": "strength",
+   "why": "the strongest cards, all copies",
+   "deck": {
+    "alpine-marmot": 1,
+    "cave-bat-swarm": 3,
+    "dune-packrat": 2,
+    "guano-beetle": 4,
+    "hooded-pitohui": 1,
+    "owl-fletcher": 1,
+    "red-billed-chough": 1,
+    "riverstone-slinger": 3,
+    "shellwright-apprentice": 4
+   }
+  },
+  {
+   "id": "lumber",
+   "why": "two Lumber makers x3, then the strongest",
+   "deck": {
+    "cave-swiftlet": 1,
+    "pond-paddler": 3,
+    "alpine-marmot": 1,
+    "cave-bat-swarm": 3,
+    "dune-packrat": 2,
+    "guano-beetle": 4,
+    "hooded-pitohui": 1,
+    "owl-fletcher": 1,
+    "red-billed-chough": 1,
+    "riverstone-slinger": 3
+   }
+  },
+  {
+   "id": "tribe-mustelid",
+   "why": "tribe Mustelid first, then the strongest",
+   "deck": {
+    "riverstone-slinger": 3,
+    "shellwright-apprentice": 5,
+    "otter-scout": 3,
+    "clap-net-trapper": 5,
+    "fleetfootd": 4
+   }
+  },
+  {
+   "id": "tribe-insect",
+   "why": "tribe Insect first, then the strongest",
+   "deck": {
+    "guano-beetle": 4,
+    "apollo-butterfly": 1,
+    "cave-cricket": 2,
+    "ice-crawler": 1,
+    "bullet-ant-sentry": 1,
+    "tsetse-drainer": 2,
+    "bee-drone": 4,
+    "pumice-beetle": 1,
+    "ash-moth": 1,
+    "fungus-gnat-cloud": 3
+   }
+  },
+  {
+   "id": "tribe-river",
+   "why": "tribe River first, then the strongest",
+   "deck": {
+    "riverstone-slinger": 3,
+    "otter-scout": 3,
+    "star-nosed-mole": 3,
+    "fleetfootd": 4,
+    "rivergate-drummer": 4,
+    "sunbittern-strider": 1,
+    "optio-of-the-ford": 1,
+    "river-dolphin": 1
+   }
+  },
+  {
+   "id": "tribe-cave",
+   "why": "tribe Cave first, then the strongest",
+   "deck": {
+    "cave-bat-swarm": 3,
+    "guano-beetle": 4,
+    "cave-cricket": 2,
+    "cave-pseudoscorpion": 3,
+    "gravel-mole": 1,
+    "prospector-mole": 2,
+    "baby-bat": 1,
+    "cave-olm": 3,
+    "ember-centipede": 1
+   }
+  },
+  {
+   "id": "tribe-hummingbird",
+   "why": "tribe Hummingbird first, then the strongest",
+   "deck": {
+    "honeyjoe-brewer": 1,
+    "lantern-bearer": 1,
+    "cobalt-talon-skirmisher": 5,
+    "crimson-wing-duelist-cadet": 5,
+    "nectar-sipper": 2,
+    "hummingbird-needler": 1,
+    "cobalt-talon-honour-guard": 1,
+    "sunfeather-scout": 2,
+    "dawn-bellringer": 1,
+    "sunthroat-courier": 1
+   }
+  },
+  {
+   "id": "tribe-arachnid",
+   "why": "tribe Arachnid first, then the strongest",
+   "deck": {
+    "cave-pseudoscorpion": 3,
+    "trapdoor-spider": 1,
+    "goliath-birdeater": 1,
+    "whip-spider": 1,
+    "spitting-spider": 1,
+    "geode-scorpion": 1,
+    "wolf-spider-mother": 1,
+    "giant-cave-huntsman": 1,
+    "obsidian-scorpion": 1,
+    "horseshoe-crab": 3,
+    "bolas-spider": 3,
+    "glimmer-spider": 1,
+    "himalayan-jumping-spider": 1,
+    "gallery-orb-weaver": 1
+   }
+  },
+  {
+   "id": "tribe-bat",
+   "why": "tribe Bat first, then the strongest",
+   "deck": {
+    "cave-bat-swarm": 3,
+    "baby-bat": 1,
+    "cave-flitter": 3,
+    "upside-down-bat": 2,
+    "fruit-bat": 1,
+    "vampire-bat": 1,
+    "static-bat": 1,
+    "echo-screecher": 1,
+    "barrow-leech-bat": 4,
+    "fruit-bat-familiar": 3
+   }
+  },
+  {
+   "id": "tribe-cetacean",
+   "why": "tribe Cetacean first, then the strongest",
+   "deck": {
+    "dolphin-knight": 2,
+    "sperm-whale-elder": 1,
+    "river-dolphin": 4,
+    "beluga": 1,
+    "bowhead-whale": 1,
+    "humpback-elder": 1,
+    "orca-vanguard": 1,
+    "narwhal-lancer": 1,
+    "alpine-marmot": 1,
+    "cave-bat-swarm": 3,
+    "dune-packrat": 2,
+    "guano-beetle": 2
+   }
+  },
+  {
+   "id": "tribe-fish",
+   "why": "tribe Fish first, then the strongest",
+   "deck": {
+    "blobfish": 1,
+    "pike-lancer": 3,
+    "greenland-shark": 1,
+    "ice-fish": 1,
+    "whale-shark": 1,
+    "wrong-way-salmon": 2,
+    "clownfish-scout": 2,
+    "myxozoan": 3,
+    "great-barracuda": 1,
+    "electric-catfish": 2,
+    "old-sturgeon": 1,
+    "swordfish-spearman": 2
+   }
+  },
+  {
+   "id": "kw-flying",
+   "why": "keyword flying first, then the strongest",
+   "deck": {
+    "cave-bat-swarm": 3,
+    "hooded-pitohui": 1,
+    "owl-fletcher": 1,
+    "red-billed-chough": 1,
+    "alpine-swift": 1,
+    "apollo-butterfly": 1,
+    "baby-bat": 1,
+    "cave-flitter": 3,
+    "upside-down-bat": 2,
+    "cave-swiftlet": 1,
+    "arctic-tern": 1,
+    "raven-scout": 1,
+    "gale-swift": 1,
+    "honeyjoe-brewer": 1,
+    "lantern-bearer": 1
+   }
+  },
+  {
+   "id": "kw-poison",
+   "why": "keyword poison first, then the strongest",
+   "deck": {
+    "cave-pseudoscorpion": 3,
+    "ember-centipede": 1,
+    "trapdoor-spider": 1,
+    "bullet-ant-sentry": 1,
+    "slow-loris": 1,
+    "yellow-bellied-sea-snake": 2,
+    "banded-sea-krait": 1,
+    "obsidian-scorpion": 1,
+    "blue-ringed-octopus": 1,
+    "glimmer-spider": 1,
+    "spitting-cobra": 1,
+    "gangrenous-leech": 1,
+    "bogfire-newt": 1,
+    "sleepless-shrew": 2,
+    "cottonmouth-matriarch": 2
+   }
+  },
+  {
+   "id": "kw-armor",
+   "why": "keyword armor first, then the strongest",
+   "deck": {
+    "gravel-mole": 1,
+    "ghost-crayfish": 4,
+    "marching-elephant": 1,
+    "optio-of-the-ford": 1,
+    "rockslide-ram": 2,
+    "whale-shark": 1,
+    "giant-clam": 3,
+    "ford-crayfish": 1,
+    "old-sturgeon": 1,
+    "stalactite-golem": 3,
+    "bombardier-beetle": 2
+   }
+  },
+  {
+   "id": "kw-guardian",
+   "why": "keyword guardian first, then the strongest",
+   "deck": {
+    "dolphin-knight": 2,
+    "bullet-ant-sentry": 1,
+    "optio-of-the-ford": 1,
+    "badger-lumberjack": 4,
+    "nightgrazer-tapir": 1,
+    "stalactite-golem": 3,
+    "lucky-hopper": 1,
+    "mudpuppy": 1,
+    "woodland-caribou": 1,
+    "thorny-devil": 1,
+    "kittiwake-flock": 4
+   }
+  },
+  {
+   "id": "kw-swarm",
+   "why": "keyword swarm first, then the strongest",
+   "deck": {
+    "cave-bat-swarm": 3,
+    "lemming-swarm": 1,
+    "ice-worm": 1,
+    "wolf-spider-mother": 1,
+    "krill-swarm": 1,
+    "myxozoan": 3,
+    "kittiwake-flock": 5,
+    "springtail-hopper": 5
+   }
+  },
+  {
+   "id": "kw-pierce",
+   "why": "keyword pierce first, then the strongest",
+   "deck": {
+    "pike-lancer": 3,
+    "gale-swift": 1,
+    "dolphin-knight": 2,
+    "ossuary-lammergeier": 1,
+    "feral-tomcat": 3,
+    "hummingbird-needler": 1,
+    "tidefolk-harpooner": 3,
+    "obsidian-scorpion": 1,
+    "horseshoe-crab": 3,
+    "nautiloid": 2
+   }
+  },
+  {
+   "id": "kw-regen",
+   "why": "keyword regen first, then the strongest",
+   "deck": {
+    "teatime-toad": 1,
+    "rock-pool-starfish": 1,
+    "greater-siren": 3,
+    "sea-cucumber": 1,
+    "alpine-marmot": 1,
+    "cave-bat-swarm": 3,
+    "dune-packrat": 2,
+    "guano-beetle": 4,
+    "hooded-pitohui": 1,
+    "owl-fletcher": 1,
+    "red-billed-chough": 1,
+    "riverstone-slinger": 1
+   }
+  },
+  {
+   "id": "kw-pounce",
+   "why": "keyword pounce first, then the strongest",
+   "deck": {
+    "fen-mink": 4,
+    "golden-eagle-diver": 1,
+    "ford-crayfish": 1,
+    "arctic-fox-raider": 1,
+    "caldera-snow-leopard": 1,
+    "yeti-snarer": 1,
+    "dust-devil-kestrel": 1,
+    "ford-kingfisher": 1,
+    "mallard-marauder": 2,
+    "mangrove-kingfisher": 2,
+    "himalayan-jumping-spider": 1,
+    "otter-angler": 4
+   }
+  },
+  {
+   "id": "random-1",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "prospector-mole": 2,
+    "fruit-bat": 1,
+    "plains-zebra": 3,
+    "gravel-mole": 1,
+    "alpine-marmot": 1,
+    "night-monkey-lookout": 1,
+    "cave-pseudoscorpion": 3,
+    "owl-fletcher": 1,
+    "dolphin-knight": 2,
+    "bramblewood-macaque": 1,
+    "cinder-gecko": 3,
+    "cave-bat-swarm": 1
+   }
+  },
+  {
+   "id": "random-2",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "alpine-marmot": 1,
+    "riverstone-slinger": 3,
+    "teatime-toad": 1,
+    "prospector-mole": 2,
+    "dune-packrat": 2,
+    "star-nosed-mole": 3,
+    "bramblewood-macaque": 1,
+    "inkcoat-jaguar": 1,
+    "cave-flitter": 3,
+    "gale-swift": 1,
+    "night-monkey-lookout": 1,
+    "greenland-shark": 1
+   }
+  },
+  {
+   "id": "random-3",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "aye-aye-prowler": 1,
+    "cave-olm": 3,
+    "alpine-marmot": 1,
+    "riverstone-slinger": 3,
+    "plains-zebra": 3,
+    "ember-centipede": 1,
+    "shellwright-apprentice": 5,
+    "fruit-bat": 1,
+    "ice-fish": 1,
+    "snowshoe-hare": 1
+   }
+  },
+  {
+   "id": "random-4",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "clap-net-trapper": 5,
+    "snowshoe-hare": 1,
+    "cave-flitter": 3,
+    "ember-centipede": 1,
+    "mountain-goat-climber": 1,
+    "apollo-butterfly": 1,
+    "guano-beetle": 4,
+    "dune-packrat": 2,
+    "lantern-bearer": 1,
+    "mountain-hare": 1
+   }
+  },
+  {
+   "id": "random-5",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "cave-swiftlet": 1,
+    "alpine-marmot": 1,
+    "toucan-courier": 1,
+    "plains-zebra": 3,
+    "raven-scout": 1,
+    "mountain-goat-climber": 1,
+    "ossuary-lammergeier": 1,
+    "upside-down-bat": 2,
+    "trapdoor-spider": 1,
+    "inkcoat-jaguar": 1,
+    "cave-bat-swarm": 3,
+    "riverstone-slinger": 3,
+    "guano-beetle": 1
+   }
+  },
+  {
+   "id": "random-6",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "dune-packrat": 2,
+    "ice-petrel": 1,
+    "cave-pseudoscorpion": 3,
+    "sperm-whale-elder": 1,
+    "cave-olm": 3,
+    "owl-fletcher": 1,
+    "prospector-mole": 2,
+    "lantern-bearer": 1,
+    "pangolin-roller": 1,
+    "mountain-goat-climber": 1,
+    "plains-zebra": 3,
+    "spectral-tarsier": 1
+   }
+  },
+  {
+   "id": "random-7",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "cave-cricket": 2,
+    "cave-pseudoscorpion": 3,
+    "ice-crawler": 1,
+    "ember-centipede": 1,
+    "inkcoat-jaguar": 1,
+    "rivergate-drummer": 4,
+    "plains-zebra": 3,
+    "guano-beetle": 4,
+    "alpine-marmot": 1
+   }
+  },
+  {
+   "id": "random-8",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "rivergate-drummer": 4,
+    "lantern-bearer": 1,
+    "fruit-bat": 1,
+    "clap-net-trapper": 5,
+    "baby-bat": 1,
+    "ur-elk": 1,
+    "lemming-swarm": 1,
+    "arctic-tern": 1,
+    "trapdoor-spider": 1,
+    "cave-bat-swarm": 3,
+    "cave-olm": 1
+   }
+  },
+  {
+   "id": "random-9",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "shellwright-apprentice": 5,
+    "bramblewood-macaque": 1,
+    "cave-cricket": 2,
+    "cave-swiftlet": 1,
+    "ice-crawler": 1,
+    "trapdoor-spider": 1,
+    "prospector-mole": 2,
+    "cave-bat-swarm": 3,
+    "snow-ermine": 1,
+    "plains-zebra": 3
+   }
+  },
+  {
+   "id": "random-10",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "pike-lancer": 3,
+    "bramblewood-macaque": 1,
+    "alpine-swift": 1,
+    "ice-petrel": 1,
+    "cave-bat-swarm": 3,
+    "ice-crawler": 1,
+    "shellwright-apprentice": 5,
+    "trapdoor-spider": 1,
+    "mountain-goat-climber": 1,
+    "red-billed-chough": 1,
+    "night-monkey-lookout": 1,
+    "cave-flitter": 1
+   }
+  },
+  {
+   "id": "random-11",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "fruit-bat": 1,
+    "cave-pseudoscorpion": 3,
+    "alpine-marmot": 1,
+    "plains-zebra": 3,
+    "clap-net-trapper": 5,
+    "cave-bat-swarm": 3,
+    "owl-fletcher": 1,
+    "honeyjoe-brewer": 1,
+    "sperm-whale-elder": 1,
+    "dune-packrat": 1
+   }
+  },
+  {
+   "id": "random-12",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "baby-bat": 1,
+    "alpine-marmot": 1,
+    "ossuary-lammergeier": 1,
+    "raven-scout": 1,
+    "blobfish": 1,
+    "red-billed-chough": 1,
+    "ur-elk": 1,
+    "inkcoat-jaguar": 1,
+    "snow-ermine": 1,
+    "greenland-shark": 1,
+    "pike-lancer": 3,
+    "owl-fletcher": 1,
+    "dune-packrat": 2,
+    "apollo-butterfly": 1,
+    "ice-petrel": 1,
+    "toucan-courier": 1,
+    "fleetfootd": 1
+   }
+  },
+  {
+   "id": "random-13",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "bramblewood-macaque": 1,
+    "ossuary-lammergeier": 1,
+    "clap-net-trapper": 5,
+    "arctic-tern": 1,
+    "honeyjoe-brewer": 1,
+    "guano-beetle": 4,
+    "cave-olm": 3,
+    "cave-pseudoscorpion": 3,
+    "greenland-shark": 1
+   }
+  },
+  {
+   "id": "random-14",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "dune-packrat": 2,
+    "trapdoor-spider": 1,
+    "fleetfootd": 4,
+    "star-nosed-mole": 3,
+    "clap-net-trapper": 5,
+    "blobfish": 1,
+    "riverstone-slinger": 3,
+    "cave-cricket": 1
+   }
+  },
+  {
+   "id": "random-15",
+   "why": "a seeded random order of the strongest 60",
+   "deck": {
+    "honeyjoe-brewer": 1,
+    "owl-fletcher": 1,
+    "snowshoe-hare": 1,
+    "red-billed-chough": 1,
+    "shellwright-apprentice": 5,
+    "star-nosed-mole": 3,
+    "lemming-swarm": 1,
+    "cave-swiftlet": 1,
+    "marching-elephant": 1,
+    "pangolin-roller": 1,
+    "riverstone-slinger": 3,
+    "teatime-toad": 1
+   }
+  }
+ ]
+}

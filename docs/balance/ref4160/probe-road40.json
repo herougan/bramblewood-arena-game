@@ -1,0 +1,28 @@
+{
+ "id": "series-probe-road40",
+ "about": "REF4160 probe: the Map 40 reference deck (WINRATE_REF_DECKS.road[40], rebuilt 12-17 on today's map order), no leader, at Lv 7.5: the road player arriving at Map 41, read against Maps 41-49 beside the series reference. Not a reference.",
+ "level": 7.5,
+ "levelAt": 40,
+ "leader": null,
+ "decks": [
+  {
+   "k": 1,
+   "id": "mapref-40",
+   "counts": {
+    "alpine-marmot": 1,
+    "dune-packrat": 2,
+    "hooded-pitohui": 1,
+    "owl-fletcher": 1,
+    "red-billed-chough": 1,
+    "riverstone-slinger": 3,
+    "shellwright-apprentice": 4,
+    "snowshoe-hare": 1,
+    "alpine-swift": 1,
+    "cave-bat-swarm": 2,
+    "guano-beetle": 2,
+    "cave-pseudoscorpion": 1
+   },
+   "names": "1x Alpine Marmot, 2x Dune Packrat, 1x Hooded Pitohui, 1x Owl Fletcher, 1x Red-billed Chough, 3x Riverstone Slinger, 4x Shellwright Apprentice, 1x Snowshoe Hare, 1x Alpine Swift, 2x Cave Bat Swarm, 2x Guano Beetle, 1x Pseudoscorpion"
+  }
+ ]
+}
