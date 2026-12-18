@@ -1,0 +1,97 @@
+diff --git a/arena_app.js b/arena_app.js
+index f4d2b0157..c0dcae7b5 100644
+--- a/arena_app.js
++++ b/arena_app.js
+@@ -22929,8 +22929,20 @@ const ROAD_CURVE_SIDE_DR = 0.19; // 2026-10-19 (BF): one map's step on the logit
+ // [Maps 0-20, Map 50]: Maps 0-20 keep the R2 curve the owner tuned and played (bossBand the boss's green 30-49%, Map 0's boss 45%); from Map 21
+ // each anchor falls logit-linearly by map number to its Map 50 value, flat from Map 50 on. A band is the target +/- ROAD_CURVE_TOL, never under floor.
+ const ROAD_CURVE_LINE = {from: 20, to: 50, floor: .05, first: [.90, .30], last: [.60, .20], miniboss: [.50, .18], boss: [.40, .12], bossBand: [.30, .49], map0Boss: .45};
++// 2026-12-18 (package REF4160, owner 12-18 13:43, SERIES1-1: "0-20 as is, 21-40 using best decks from 0-20, 40-60 using best decks from 21-40 and
++// so on ... win rate linear drop should be slight"): from Map 41 the road is balanced series by series. A series of 20 maps is measured against one
++// fixed reference, the best decks built from the cards of the series before (ref: docs/balance/ref4160/series-ref-<ref>.json, built by
++// tools/ref4160/series_ref.js; tools/skirmish_pass.js plays it for the series' fights), and each anchor falls linearly by map from its first value
++// (the series' first map) to its last (the series' last map). Green is the target +/- ROAD_CURVE_TOL. Maps 0-40, and any map past every series,
++// keep ROAD_CURVE_LINE. roadCurveLine keeps x (ROAD50's place on the 20 -> 50 ramp) so readers that ask "past Map 20?" still read L.x > 0.
++// REF4160-1 (2026-12-18): the drop across the series is 5 points (SERIES1-1's draft had 10): the owner's "slight" and his 30% example; the
++// series reference wins about 0.8 logits more than the Map 40 road deck (no leader), so the draft's 28% last boss read about 15% for a self-built deck.
++const ROAD_CURVE_SERIES = [{from: 41, to: 60, ref: '21-40', first: [.80, .75], last: [.55, .50], miniboss: [.45, .40], boss: [.35, .30]}];
++function roadCurveSeries(mapNo){ const n = Number(mapNo) || 0; return ROAD_CURVE_SERIES.find(s=> n >= s.from && n <= s.to) || null; }
+ function roadCurveLine(mapNo){
+   const L = ROAD_CURVE_LINE, x = Math.min(1, Math.max(0, ((Number(mapNo) || 0) - L.from) / (L.to - L.from))), lg = v=> Math.log(v / (1 - v));
++  const S = roadCurveSeries(mapNo); if(S){ const p = ((Number(mapNo) || 0) - S.from) / Math.max(1, S.to - S.from), on = ab=> Math.round((ab[0] + p * (ab[1] - ab[0])) * 1000) / 1000, b = on(S.boss); // REF4160
++    return {x, series: S, first: on(S.first), last: on(S.last), miniboss: on(S.miniboss), boss: b, bossLo: Math.max(L.floor, b - ROAD_CURVE_TOL), bossHi: b + ROAD_CURVE_TOL}; }
+   const at = ab=> x ? Math.round(1000 / (1 + Math.exp(-(lg(ab[0]) + x * (lg(ab[1]) - lg(ab[0])))))) / 1000 : ab[0], boss = at(L.boss);
+   return {x, first: at(L.first), last: at(L.last), miniboss: at(L.miniboss), boss, bossLo: x ? Math.max(L.floor, boss - ROAD_CURVE_TOL) : L.bossBand[0], bossHi: x ? boss + ROAD_CURVE_TOL : L.bossBand[1]};
+ }
+diff --git a/tests/winrate-panel-2026-10-19.js b/tests/winrate-panel-2026-10-19.js
+index 93f725252..ccf0f579d 100644
+--- a/tests/winrate-panel-2026-10-19.js
++++ b/tests/winrate-panel-2026-10-19.js
+@@ -125,13 +125,18 @@ const withTimeout = (p, ms, what)=> Promise.race([p, new Promise((_, rej)=> setT
+     ok(bossOk, 'every main map\'s last fight is its boss fight: Maps 0-20 target 40-45%, green 30-49%; Map 21+ its map\'s boss target +/- 8');
+     // ROAD50: the line at Maps 20, 35 and 50 against the owner's anchors (Map 20 = today's; Map 50: 30 / 20 / 18 / 12; logit-linear between), flat past 50
+     { const lg = v=> Math.log(v / (1 - v)), mid = (a, b)=> Math.round(1000 / (1 + Math.exp(-(lg(a) + lg(b)) / 2))) / 1000, same = (L, w)=> ['first', 'last', 'miniboss', 'boss'].every((k, i)=> Math.abs(L[k] - w[i]) < 1e-9);
+-      const L20 = G.roadCurveLine(20), L35 = G.roadCurveLine(35), L50 = G.roadCurveLine(50), L80 = G.roadCurveLine(80);
++      // 2026-12-18 (REF4160, SERIES1-1): Maps 41-60 read their series line (checked below), so ROAD50's flat end is read past every series
++      const PAST = Math.max(50, ...(G.ROAD_CURVE_SERIES || []).map(s=> s.to + 1)), L20 = G.roadCurveLine(20), L35 = G.roadCurveLine(35), L50 = G.roadCurveLine(PAST), L80 = G.roadCurveLine(PAST + 20);
+       ok(same(L20, [.90, .60, .50, .40]) && L20.bossLo === .30 && L20.bossHi === .49, 'ROAD50: Map 20 keeps 90 / 60, the mini-boss 50, the boss 40 (30-49)');
+       ok(same(L35, [mid(.90, .30), mid(.60, .20), mid(.50, .18), mid(.40, .12)]) && L35.first < .70 && L35.boss > .20, `ROAD50: Map 35 sits halfway on the logit scale (${L35.first} / ${L35.last} / ${L35.miniboss} / ${L35.boss})`);
+-      ok(same(L50, [.30, .20, .18, .12]) && same(L80, [.30, .20, .18, .12]), 'ROAD50: Map 50 is 30 / 20, the mini-boss 18, the boss 12, and flat after it');
++      ok(same(L50, [.30, .20, .18, .12]) && same(L80, [.30, .20, .18, .12]), `ROAD50: Map ${PAST} (past every series) is 30 / 20, the mini-boss 18, the boss 12, and flat after it`);
++      // REF4160: a series falls linearly by map from its first map's anchors to its last map's, green +/- 8 (Maps 41-60: 80 -> 75, 55 -> 50, 45 -> 40, 35 -> 30, REF4160-1)
++      (G.ROAD_CURVE_SERIES || []).forEach(S=>{ const a = G.roadCurveLine(S.from), z = G.roadCurveLine(S.to), mid = G.roadCurveLine(S.from + 10), k4 = ['first', 'last', 'miniboss', 'boss'];
++        ok(same(a, k4.map(k=> S[k][0])) && same(z, k4.map(k=> S[k][1])) && k4.every(k=> Math.abs(mid[k] - Math.round((S[k][0] + (S[k][1] - S[k][0]) * 10 / (S.to - S.from)) * 1000) / 1000) < 1e-9) && a.x > 0
++          && Math.abs(a.bossHi - (a.boss + .08)) < 1e-9 && G.roadCurveLine(S.from - 1).series == null, `REF4160: Maps ${S.from}-${S.to} read their series line (${a.first} -> ${z.first} first, ${a.boss} -> ${z.boss} boss)`); });
+       // the 5% floor: Map 50's boss band is 5-20 (12 - 8 would be 4), on a real fight read as Map 50 (Goldfeather Keep's boss, a draft with shieldMap 50)
+-      const m24 = G.CONQUEST_MAPS.find(m=> m.id === 'm24'), fl = G.roadCurveFights(m24), e = fl.find(n=> n.ender) || fl[fl.length - 1], d = Object.assign(JSON.parse(JSON.stringify(e)), {shieldMap: 50}); G.NODE_MAP_HINT.set(d, 'm24');
+-      const db = G.skirmishTargetBand('m24', d); ok(L50.bossLo === .05 && db.role === 'boss' && db.t === .12 && db.lo === .05 && Math.abs(db.hi - .20) < 1e-9, `ROAD50: the band never goes under 5% (Map 50's boss: ${db.lo}-${db.hi})`); }
++      const m24 = G.CONQUEST_MAPS.find(m=> m.id === 'm24'), fl = G.roadCurveFights(m24), e = fl.find(n=> n.ender) || fl[fl.length - 1], d = Object.assign(JSON.parse(JSON.stringify(e)), {shieldMap: PAST}); /* REF4160: past every series */ G.NODE_MAP_HINT.set(d, 'm24');
++      const db = G.skirmishTargetBand('m24', d); ok(L50.bossLo === .05 && db.role === 'boss' && db.t === .12 && db.lo === .05 && Math.abs(db.hi - .20) < 1e-9, `ROAD50: the band never goes under 5% (Map ${PAST}'s boss: ${db.lo}-${db.hi})`); }
+     ok(G.skirmishTargetBand('m1', B.byKey('m1', '0-4')).t === .45, 'Map 0\'s Frost Vanguard keeps a gentler 45%');
+     // 2026-12-03 (ROAD50): The Sundered Peak is Map 32 since MAPORDER, so its mini-boss reads Map 32's line (was 50%: Maps 0-20's mini-boss)
+     { const mb = G.skirmishTargetBand('m11', B.byKey('m11', '20-9')), w = G.roadCurveLine(G.mapNumberOf('m11')).miniboss;
+diff --git a/tools/lib_bramble.js b/tools/lib_bramble.js
+index 712e88567..cc88c3c2a 100644
+--- a/tools/lib_bramble.js
++++ b/tools/lib_bramble.js
+@@ -54,7 +54,7 @@ const NAMES = [/* 2026-10-22 (package SK): the skirmish leader rule and the batt
+   /* 2026-10-19 (LV): the level curves */ 'ROAD_LEVEL_CURVE', 'LEVEL_STAT_STEPS', 'levelForGain', 'levelMix', 'levelMixDeck', 'ENDLESS_FLOOR_CURVE', 'roadMapOfFight', /* 2026-10-21 (TT: ED's Enemy level, read first by roadEnemyLevelExact) */ 'nodeEnemyLevelOverride', /* 2026-10-23 (EB): the early road's enemy level */ 'EARLY_ENEMY_LEVEL', 'earlyEnemyLevel', 'roadEnemyLevelExact', 'roadEnemyLevel', /* MAPORDER1-E (BOSSLVL1) */ 'bosslvl1StepDust', 'bosslvl1Bonus', 'bosslvl1Exp', 'bosslvl1LevelOf', 'bosslvl1Boss', 'levelledEnemyDeck', 'hashStr', 'KIND_BASE', 'baseKind',
+   // 2026-10-19 (W2): the map win-rate panel's reference player, so the tools play exactly what the skirmish editor's panel plays
+   'seededRng', 'sleep', 'CONQUEST_DEFAULT_MODE', 'levelGateMap', 'WINRATE_REF_DECKS', 'referencePlayerLevel', 'referenceDeckFor', /* 2026-12-04 (ROAD52): the prepared player in Absolute darkness */ 'REF_PREPARED_SIGHT', 'refPreparedSight', 'referenceBaseDefs', /* BAL2 (DF-2) */ 'BASE_CARD_LEVEL_CAP', 'isBaseLevelCapped', 'referencePlayerDeck', /* 2026-10-25 (package PREF): the reference sets (Reference-2 ...) */ 'refPartsDeck', 'REF_DECK_SETS', 'refSetIds', /* 2026-10-30 (REF5): per-map sets */ 'refMultiOf', 'refMultiMapNo', 'refMultiLabel', 'refDeckName' /* 2026-11-02 (BAL13): a ladder deck's name */, 'refSetCopyLevels', 'refSetFor',
+-  'referenceFightSetup', /* FIX6 (2026-11-02): your seat's leader in the sims */ 'dealPlayerLeader', 'playReferenceGame', 'simulateReferenceFight', 'skirmishTargetWinRate', /* 2026-10-19 (R2): the road curve */ 'ROAD_CURVE_TOL', /* + _SKIP, _ENDER: one declaration */ 'ROAD_CURVE_BOSSY', /* 2026-12-03 (ROAD50): the map's line by map number */ 'ROAD_CURVE_LINE', 'roadCurveLine', 'roadCurveFights', 'roadCurveTarget', 'skirmishTargetBand', 'skirmishCurveCache', 'skirmishCurveNote', 'skirmishCurveChipHTML', 'SKIRMISH_CURVE_SIMS', 'skirmishCurveSimCache', 'SKIRMISH_CURVE_GAME_MS', /* + _FIGHT_MS, _BUDGET_MS: one declaration */ 'roadEnderKind', 'applyRoadKinds',
++  'referenceFightSetup', /* FIX6 (2026-11-02): your seat's leader in the sims */ 'dealPlayerLeader', 'playReferenceGame', 'simulateReferenceFight', 'skirmishTargetWinRate', /* 2026-10-19 (R2): the road curve */ 'ROAD_CURVE_TOL', /* + _SKIP, _ENDER: one declaration */ 'ROAD_CURVE_BOSSY', /* 2026-12-03 (ROAD50): the map's line by map number */ 'ROAD_CURVE_LINE', /* 2026-12-18 (REF4160): the series lines from Map 41 */ 'ROAD_CURVE_SERIES', 'roadCurveSeries', 'roadCurveLine', 'roadCurveFights', 'roadCurveTarget', 'skirmishTargetBand', 'skirmishCurveCache', 'skirmishCurveNote', 'skirmishCurveChipHTML', 'SKIRMISH_CURVE_SIMS', 'skirmishCurveSimCache', 'SKIRMISH_CURVE_GAME_MS', /* + _FIGHT_MS, _BUDGET_MS: one declaration */ 'roadEnderKind', 'applyRoadKinds',
+   'skirmishCurveSig', 'skirmishCurveErrText', 'checkSkirmishCurve',
+   /* 2026-10-19 (BF): the budget Forge curve, its gain tables, side maps a map ahead */ 'FORGE_CURVE_CACHE', 'forgeCurveOf', 'FORGE_MEAN_GAIN', 'LEGACY_LEVEL_GAIN', 'gainTableAt', 'gainOfLevel', 'legacyGainOfLevel', 'forgeGainShift', 'ENEMY_PACE_CACHE', 'LEGACY_STEP', 'legacyCardGain', 'legacyStatsAt', 'deckStatGain', 'legacyLevelForGain', 'enemyLevelKeepingPace', 'SIDE_MAP_AHEAD', 'sideMapAhead', 'fightMapNumber', 'ROAD_CURVE_SIDE_DR', /* BAL2 */ 'roadLevelIntroSteps', 'roadFightHardness', 'roadEnemyScheduleLevel', /* BF2: Base's map term */ 'OBTAIN_MAP_OF', /* BAL2 */ 'PACK_TIER_FROM_MAP', /* FACTION2 (2026-12-01): the faction cards' release maps */ 'FACTION2_TRACK', 'FACTION2_GENERIC', 'FACTION2_MAP', 'faction2MapOf', 'cardObtainMap',
+   /* 2026-10-28 (package PACK1): a basic pack's pool and a pack card's map come from the map lists (MAP_POOLS_BASE and PACK_EXTRAS_BASE are set in body) */ 'mpClean', 'mpEntry', 'PACK_SCHEDULE', 'packIdxCache', 'packIndexReset', 'packTierOfMapNumber', 'packMapRange', 'packListSkipped', 'packExtrasList', 'packIndex', 'packIndexBuild', 'cardFirstMapList', 'isBasicPackSource', 'basicPackTierOf', 'packTierCardIds', 'packViewSourceOf',
+@@ -84,7 +84,7 @@ const body = [
+   'applyRoadKinds();',
+   'return {CONQUEST_MAPS, skirmishLeadersOf, LEADER_KINDS,nodeShowcaseId, enemyDeckLevel, ratingWeightOf, ratingLevelFactor, RATING_WEIGHT, SKIRMISH_LEADER_FROM_MAP, mapNumberOf, mapUnlockNumberOf /* RW5 */, nodeMapNumber, ruleShieldOf, skirmishCastle, BRAMBLE_SCALE, brambleHp /* 2026-12-04 (ROAD53): hqHp searches in the game scale */, prepareLeaderGrants, applySkirmishSetup, fightRules, levelledEnemyDeck, roadEnemyLevel, cpuAiLevelForNode,',
+   '  expectedPlayerDeck, cardSourceOf, roadRarityOk, roadRarityCap, roadRarityStep, ROAD_RARITY_STEPS, RARITY_INTRO, SIDE_RARITY_INTRO, ROAD_MAIN_FROM, ROAD_NEVER, roadNever, rarityIntroMap, roadRevealedCap, /* DV 2026-10-22 */ statsAtLevel, cardBaseLevel, maxCopiesForRarity, skirmishCardScore, NODE_MAP_HINT, baseKind, nodeRewardCardIds,',
+-  '  roadEnderKind, roadCurveFights /* BAL2 */, WINRATE_REF_DECKS, referencePlayerLevel, referenceDeckFor, refPreparedSight /* 2026-12-18 (EVAL2 review): the Fave set\'s prepared player */, referenceFightSetup, dealPlayerLeader /* FIX6 */, playReferenceGame, simulateReferenceFight, skirmishTargetWinRate, roadCurveTarget, skirmishTargetBand, ROAD_CURVE_TOL, ROAD_CURVE_LINE, roadCurveLine /* ROAD50 */, skirmishCurveChipHTML, skirmishCurveCache, skirmishCurveNote, checkSkirmishCurve, skirmishCurveSimCache, SKIRMISH_CURVE_SIMS,',
++  '  roadEnderKind, roadCurveFights /* BAL2 */, WINRATE_REF_DECKS, referencePlayerLevel, referenceDeckFor, refPreparedSight /* 2026-12-18 (EVAL2 review): the Fave set\'s prepared player */, referenceFightSetup, dealPlayerLeader /* FIX6 */, playReferenceGame, simulateReferenceFight, skirmishTargetWinRate, roadCurveTarget, skirmishTargetBand, ROAD_CURVE_TOL, ROAD_CURVE_LINE, roadCurveLine /* ROAD50 */, ROAD_CURVE_SERIES, roadCurveSeries /* REF4160 */, skirmishCurveChipHTML, skirmishCurveCache, skirmishCurveNote, checkSkirmishCurve, skirmishCurveSimCache, SKIRMISH_CURVE_SIMS,',
+   '  ROAD_LEVEL_CURVE, ENDLESS_FLOOR_CURVE, levelForGain, levelMix, levelMixDeck, roadEnemyLevelExact, roadMapOfFight, shieldMapOf,',
+   '  bosslvl1Boss /* MAPORDER1-E */, roadEnemyScheduleLevel, roadFightHardness, roadLevelIntroSteps /* BAL2 */, cardObtainMap, OBTAIN_MAP_OF, FACTION2_TRACK, FACTION2_GENERIC, faction2MapOf /* FACTION2 */, /* PACK1 */ basicPackTierOf, cardFirstMapList, packTierCardIds, packTierOfMapNumber, packMapRange, packIndex, packViewSourceOf, cardObtainableFrom, isUnattainable, deckStatGain, enemyLevelKeepingPace, legacyLevelForGain, shieldRuleMult, forgeCurveOf, gainOfLevel, legacyGainOfLevel, forgeGainShift, FORGE_MEAN_GAIN, sideMapAhead, fightMapNumber, ROAD_CURVE_SIDE_DR, curveStatsAtLevel: typeof curveStatsAtLevel === "function" ? curveStatsAtLevel : null, cardMaxLevel, mapOfNode, earlyBrambleHp, earlyHomeBramble, EARLY_BRAMBLE_LEAD, earlyEnemyLevel, EARLY_ENEMY_LEVEL,',
+   '  REF_DECK_SETS, refSetIds, refSetCopyLevels, refSetFor, refPartsDeck /* PREF */, referenceBaseDefs, overlay: ()=> matchDefsOverlay, resetOverlay: ()=>{ matchDefsOverlay = {}; matchLeaderGrantMap = null; }, setGrantMap: m=>{ matchLeaderGrantMap = m; }, getCardDefs,',
+diff --git a/tools/skirmish_pass.js b/tools/skirmish_pass.js
+index 7ca4f2b28..28ed4238d 100644
+--- a/tools/skirmish_pass.js
++++ b/tools/skirmish_pass.js
+@@ -74,6 +74,7 @@ const MAPS = G.CONQUEST_MAPS;
+ // 2026-10-25 (package PREF, REF-2): --ref=<set> plays a reference set from docs/balance/ref/ (baked into arena_app.js REF_DECK_SETS by
+ // tools/opt/ref_decks.js) instead of the map's reference deck: `measure 40 --ref=ref2 --tag=ref2`. 'map' (the default) is the usual deck.
+ const RP = require(path.join(ROOT, 'tools', 'opt', 'ref_pool.js')); // BAL6: per-map reference sets
++const REF_ARG = argv.some(a=> a === '--ref' || a.startsWith('--ref=')); // 2026-12-18 (REF4160): any --ref, --ref=map too, turns the series reference off
+ const REF_SET = (()=>{ const v = opt('ref', null) || (argv.includes('--ref') ? argv[argv.indexOf('--ref') + 1] : null); if(!v || v === 'map') return null;
+   if(v === 'fave') return v; // 2026-12-18 (package EVAL2): the Fave set, 8 decks a map (tools/eval2/fave_decks.js measureFight; --bite adds the field bite)
+   if(!G.REF_DECK_SETS[v] && !RP.toolSetIds(ROOT).includes(v)) throw new Error('--ref: no reference set ' + v + ' (known: ' + G.refSetIds().concat(RP.toolSetIds(ROOT)).join(', ') + ')'); return v; })();
+@@ -187,6 +188,10 @@ function buildRoadDeck(mapNo, fightsOfMap, seed, prev){
+ function measure(f, node, games, seed0, deckOverride){
+   node = node || f.n; G.NODE_MAP_HINT.set(node, f.map);
+   if(REF_SET === 'fave' && !deckOverride) return require('./eval2/fave_decks.js').measureFight(G, f, node, games, seed0 || 9100, {bite: argv.includes('--bite')}); // EVAL2
++  // 2026-12-18 (package REF4160, SERIES1-1): a fight whose reference map sits in a road series (arena_app.js ROAD_CURVE_SERIES, Map 41+) plays the
++  // series reference, the fixed best decks of the series before (tools/ref4160/series_ref.js measureFight), unless --ref names a set (--ref=map: the map's own deck)
++  if(!deckOverride && !REF_ARG && G.roadCurveSeries){ const S = G.roadCurveSeries(G.referenceDeckFor(f.map, node).mapNo);
++    if(S && S.ref) return require('./ref4160/series_ref.js').measureFight(G, f, node, games, seed0 || 9100, `docs/balance/ref4160/series-ref-${S.ref}.json`); }
+   if(!deckOverride && REF_TOOL_SET) deckOverride = RP.deckFor(REF_TOOL_SET, G.referenceDeckFor(f.map, node).mapNo); // BAL6: a per-map set
+   const r = G.simulateReferenceFight(f.map, node, games, {seed0: seed0 || 9100, deck: deckOverride || null, refSet: REF_SET}); // BAL6: with a deck in hand the game ignores refSet (referenceFightSetup), so a per-map set plays its deck // PREF: --ref=ref2 plays that reference set
+   return {win: Math.round(r.wins / games * 1000) / 10, loss: Math.round(r.losses / games * 1000) / 10, rounds: r.avgRounds == null ? null : Math.round(r.avgRounds * 10) / 10,
