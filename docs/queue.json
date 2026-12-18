@@ -1694,6 +1694,20 @@
    "updated": "2026-12-19T02:11:29",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "UIUX1-D2",
+   "kind": "package",
+   "branch": "uiux1d2",
+   "worktree": "/home/claude/wt-uiux1d2",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1d2.md",
+   "log": "/home/claude/wt-uiux1d2/.agent.log",
+   "status": "running",
+   "started": "2026-12-19T02:43:40",
+   "updated": "2026-12-19T02:43:40",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
