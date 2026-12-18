@@ -134,7 +134,7 @@ function check() {
 // of the fight, each deck with the group's rules taken out, its prepared variant, and that with the rules out, as many games:
 // bite[g] = [[as built, off, prepared, prepared off], ...] ([as built, off, 'r']: already half counter cards; [.., null]: no counter card held).
 // Field counterplay = (prepared - as built) - (prepared off - off): what preparing gains because of the field, not from the swap itself.
-// 2026-12-18 (EVAL2 review): every deck as the Map reference plays it in Absolute darkness (36-4): G.refPreparedSight swaps in its sight carriers.
+// 2026-12-18 (EVAL2 review): every deck as the Map reference plays it in Absolute darkness (none on the road 2026-12-18): G.refPreparedSight swaps in its sight carriers.
 function measureFight(G, f, node, games, seed0, opt) {
   const no = G.referenceDeckFor(f.map, node).mapNo, M = mapFor(load(), no), per = Math.max(1, Math.ceil(games / M.decks.length)), pc = x => Math.round(x * 1000) / 10;
   const play = (deck, leader, rules) => { const sight = G.refPreparedSight(f.map, node, no, deck); if (sight) deck = sight.deck;
