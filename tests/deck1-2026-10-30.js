@@ -34,9 +34,10 @@ ok(withHist.length >= 30, `the previous PRO decks are kept under history (${with
 ok(P.limitProblems({ a: 5, b: 3, c: 3, d: 3, e: 2, f: 2, g: 2 }, { maxUnique: 6, maxCopies: 4 }).length === 2, 'pro_skirmishes: 7 cards and 5 copies are both flagged');
 ok(P.limitProblems({ a: 4, b: 4, c: 4, d: 4, e: 2, f: 2 }, { maxUnique: 6, maxCopies: 4 }).length === 0, 'pro_skirmishes: a 6/4 deck passes');
 ok(P.parseArgs([]).maxUnique === 6 && P.parseArgs([]).maxCopies === 4, 'pro_skirmishes: 6/4 by default');
-// 2026-12-18 (TESTDEBT4): the map order made the Old Bramble (mo) Map 49, a main map; the rule is read on a side map that opens after its own number (mn: Map 9, opens at 21)
-const lateSide = gm.G.CONQUEST_MAPS.find(m => m.sub && gm.G.mapUnlockNumberOf(m.id) > gm.G.mapNumberOf(m.id) && (E.lateLevelOf(gm, m.id) || 0) > 1), lateMo = lateSide ? E.lateLevelOf(gm, lateSide.id) : null;
-ok(lateMo > 1, `pro_ease: a late side map's PRO plays at PREF-3's level (${lateSide && lateSide.id}: ${lateMo})`);
+// 2026-12-18 (TESTDEBT4): the map order made the Old Bramble (mo) Map 49, a main map; the rule is read on every side map that opens after its own number
+// (mn, mjd, mg, mz, ms, mm, mlb today): there is one at least, and each plays above Level 1
+const lateSides = gm.G.CONQUEST_MAPS.filter(m => m.sub && !m.reserved && gm.G.mapUnlockNumberOf(m.id) > gm.G.mapNumberOf(m.id));
+ok(lateSides.length >= 1 && lateSides.every(m => (E.lateLevelOf(gm, m.id) || 0) > 1), `pro_ease: every late side map's PRO plays at PREF-3's level (${lateSides.map(m => m.id + ' ' + E.lateLevelOf(gm, m.id)).join(', ')})`);
 ok(E.lateLevelOf(gm, 'mb') == null, 'pro_ease: a main map keeps Level 1');
 // 5. the build bakes the DECK1 decks in
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), d0 = file.maps.mb.pro[0];

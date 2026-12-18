@@ -66,7 +66,7 @@ ok(byId['moon-jelly'].effects.tide && (byId['moon-jelly'].effects.poison === 4 |
 const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')), T = SC.make(table);
 const P = JSON.parse(read('docs/balance/halve-plan-2026-10-19.json')), ownerIds = new Set(P.rows.filter(r=> r.verdict === 'owner' || r.verdict === 'target').map(r=> r.id));
 const bad = [];
-// 2026-12-18 (TESTDEBT4): BUDGET2 (10-31, decision BUDGET2-1) re-fits and checks in-play cards only (tests/budget2: lmp.isOutOfPlay); a card on no map is not met by a player
+// 2026-12-18 (TESTDEBT4): LISTFIX1 (owner 10-29 22:47: cards on no list are out of play) takes such cards out of the budget checks, as tests/budget2 applies it (lmp.isOutOfPlay)
 const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js')), LBR = require(path.join(ROOT, 'tools', 'lib_bramble.js')), inPlay = c=> !!LBR.CARD_DEFS_BASELINE[c.id] && !LMP.isOutOfPlay(LBR.G, LBR.CARD_DEFS_BASELINE[c.id]);
 cards.filter(R.live).filter(inPlay).forEach(c=>{ const b = T.budget(c, {level: 1}); if(!(b.ok && !b.missing.length) && !ownerIds.has(c.id) && !(c.id === 'caldera-wyrm') && !OWNC.has(c.id) && !KO.isKnown(c.id) /* 2026-12-18 (TESTDEBT4): the owner-card list (owner 12-06 11:30: his cards may sit outside the band) and known-out-of-band (road lifts BALROAD16-4, held-under BUDGET11, the 11-22 list), as budget2 / bal12 read them */) bad.push(`${c.id} ${c.attack}/${c.health} x1 ${b.x1} N ${b.N}`); });
 ok(!bad.length, '4. every live card fits the halved budget at Level 1, or is a listed owner call: ' + bad.slice(0, 6).join('; '));
