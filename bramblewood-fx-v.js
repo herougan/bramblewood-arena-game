@@ -1205,8 +1205,13 @@ const CHEST_KINDS = [
 CHEST_KINDS.forEach(k=> ['chestLid', 'chestOpen', 'chestBody'].forEach(s=>{ SPRITES[s + '.' + k.id] = {pal:k.pal, rows: k.marks && k.marks[s] ? chestPaint(SPRITES[s].rows, k.marks[s]) : SPRITES[s].rows}; }));
 const chestKindIx = (o, n, top)=>{ const f = typeof o.kind === 'number' ? o.kind : CHEST_KINDS.findIndex(k=> k.id === o.kind); if(CHEST_KINDS[f]) return f;
   const fit = CHEST_KINDS.findIndex(k=> k.rows*k.cols >= n); return Math.min(CHEST_KINDS.length - 1, (fit < 0 ? CHEST_KINDS.length - 1 : fit) + (o.moment || top >= 3 ? 1 : 0)); };
-// a slot's size: the kind's grid, the chest, its name and the foot fit the screen
-const chestCell = (k, px)=> Math.max(36, Math.min(innerWidth >= 600 ? 76 : 56, Math.floor(Math.min((Math.min(innerWidth*.94, 620) - 28 - (k.cols - 1)*12)/k.cols, (innerHeight - 26*px - 170 - (k.rows - 1)*18)/k.rows))));
+// the chest's pixel and a slot's size so the grid, the chest, its name and Collect fit the screen: side by side on a short landscape screen (the
+// chest and Collect left, the grid right), else stacked; stacked, the chest shrinks before a cell goes under 36 px
+const chestFit = (k, px0)=>{ const W = innerWidth, H = innerHeight, side = W > H*1.2 && H < 560, tsMax = W >= 600 ? 76 : 56; let px = Math.max(4, Math.round(px0*k.scale));
+  if(side){ px = Math.min(px, Math.max(3, Math.floor((H - 150)/23)));
+    return {side, px, ts: Math.max(24, Math.floor(Math.min(tsMax, (H - 92 - (k.rows - 1)*18)/k.rows, (W*.94 - 24*px - 60 - (k.cols - 1)*12)/k.cols)))}; }
+  px = Math.min(px, Math.max(3, Math.floor((H - 170 - k.rows*36 - (k.rows - 1)*18)/26)));
+  return {side, px, ts: Math.max(36, Math.floor(Math.min(tsMax, (Math.min(W*.94, 620) - 28 - (k.cols - 1)*12)/k.cols, (H - 26*px - 170 - (k.rows - 1)*18)/k.rows)))}; };
 // CHEST2 (2026-12-09, owner 23:45: "each slot rolls, revealing quickly, then slowly for 'rare' slots"): in slot mode each slot, face-down and tinted
 // by its tier, rolls (an icon flicker) and flips in tier order: plain ones about 140 ms apart, a rare one with a longer roll, a pause and a glow in
 // its colour, the rarest last (about 1.4 s). Reduced motion: a quick fade per slot, no flicker.
@@ -1223,8 +1228,8 @@ M.chestOpen = function(items, o){
   const red = level === 'reduced', lo = level === 'low', hi = level === 'high', n = items.length, tiers = items.map(it=> Math.max(0, Math.min(3, it.tier | 0)));
   // slot mode (CHEST3): the kind's look, size and grid; a bigger kind wobbles more and burns hotter
   const ki = slots ? chestKindIx(o, n, tier) : -1, kind = CHEST_KINDS[ki] || null, heat = kind ? Math.max(tier, ki) : tier, kname = kind && L.kinds ? L.kinds[kind.id] || '' : '';
-  const px0 = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), px = kind ? Math.max(4, Math.round(px0*kind.scale)) : px0;
-  const ts = kind ? chestCell(kind, px) : innerWidth >= 600 ? 64 : 52;
+  const px0 = Math.max(5, Math.min(10, Math.round(Math.min(innerWidth, innerHeight*.9) / 56))), fit = kind ? chestFit(kind, px0) : null;
+  const px = fit ? fit.px : px0, ts = fit ? fit.ts : innerWidth >= 600 ? 64 : 52;
   // the plan (ms from the start)
   const wob = red ? 0 : kind ? (lo ? [1, 1, 1, 2] : [1, 1, 2, 3])[ki] : lo ? (tier >= 2 ? 2 : 1) : 1 + tier, dropMs = lo ? 320 : 380, land = 120 + dropMs, wob0 = land + (lo ? 260 : 380), wobMs = 300, wobGap = 90;
   const burst = red ? 0 : wob0 + wob*(wobMs + wobGap) + (lo ? 60 : 160), gap = kind ? (n > 6 ? 60 : 90) : lo ? 210 : 300, rise = kind ? (lo ? 380 : 460) : lo ? 380 : 520, first = burst + (lo ? 160 : kind ? 220 : 260);
@@ -1238,11 +1243,11 @@ M.chestOpen = function(items, o){
   const plan = {level, tier, wobbles: wob, land, burst, settle, total, sparks, color: col, items: n};
   if(kind) Object.assign(plan, {kind: kind.id, rows: kind.rows, cols: kind.cols, cells: kind.rows*kind.cols, tiers, flips: flips.map(p=> p.flip), ins: items.map((it, i)=> red ? 0 : itemAt(i) + rise)});
   // the overlay
-  const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id : '') + ' is-' + level; root.tabIndex = -1;
+  const root = document.createElement('div'); root.className = 'fxv-chest' + (kind ? ' fxv-chest2 c3-' + kind.id + (fit.side ? ' c3-side' : '') : '') + ' is-' + level; root.tabIndex = -1;
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); if(kname || L.aria) root.setAttribute('aria-label', kname || L.aria);
   root.dataset.level = level; root.dataset.wobbles = String(wob); root.dataset.tier = String(tier); if(kind){ root.dataset.kind = kind.id; root.dataset.tiers = tiers.join(''); }
   root.style.setProperty('--px', px + 'px'); root.style.setProperty('--ts', ts + 'px'); root.style.setProperty('--c', col);
-  if(kind){ root.style.setProperty('--c3-tray', kind.pal.d); root.style.setProperty('--c3-rim', kind.pal.L); root.style.setProperty('--c3-ink', kind.ink); }
+  if(kind){ root.style.setProperty('--c3-tray', kind.pal.d); root.style.setProperty('--c3-rim', kind.pal.L); root.style.setProperty('--c3-ink', kind.ink); root.style.setProperty('--c3-n', kind.pal.n); }
   const sfx = kind ? '.' + kind.id : '';
   const spr = (name, cls, row)=>{ const s = sprite(name + sfx, px), e = document.createElement('i'); e.className = 'fxv-chest-spr ' + cls; e.setAttribute('aria-hidden', 'true');
     e.style.cssText = `left:${-px}px; top:${row*px - px}px; box-shadow:${s.sh}; transform-origin:${px + s.w/2}px ${px + s.h}px;`; return e; };

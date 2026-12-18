@@ -15,7 +15,7 @@ const LOOT = {
 };
 const LABELS = {aria:'Your chest', skip:'Tap to skip', collect:'Collect', kinds:{wood:'Wooden Chest', iron:'Iron-Bound Chest', gilded:'Gilded Chest', bramble:'Bramble Chest'}};
 const open = (kind, level, extra)=> V().chestSlots(LOOT[kind], Object.assign({kind, level, dwell:1500, labels:LABELS}, extra || {}));
-R({id:'chest-kinds', stage:'screen', note:'CHEST3: a dungeon chest of its kind (wood 1x3, iron 2x3, gilded 3x4, bramble 4x4; its own palette and size, 1-3 wobbles) drops, bursts, its grid of sockets springs up, the loot flies out face-down into the first ones, then each slot rolls and flips by rarity (CHEST2), a slot as soon as it is in; a rare tier's repeat quicker. Empty sockets stay dim. A tap skips to all revealed. Effects Low: 1-2 wobbles, 6 sparks; reduced motion: opened, the faces fade; Effects None: no chest.',
+R({id:'chest-kinds', stage:'screen', note:'CHEST3: a dungeon chest of its kind (wood 1x3, iron 2x3, gilded 3x4, bramble 4x4; its own palette and size, 1-3 wobbles) drops, bursts, its grid of sockets springs up, the loot flies out face-down into the first ones, then each slot rolls and flips by rarity (CHEST2), a slot as soon as it is in; a second slot of the same rare tier quicker. Empty sockets stay dim. A tap skips to all revealed. Effects Low: 1-2 wobbles, 6 sparks; reduced motion: opened, the faces fade; Effects None: no chest.',
   inGameHook:'chest1Play (slots): a daily dungeon floor won, a chest:true node, the group dungeon (arena_app.js CHEST1 block)', variants:[
   {key:'C3W', label:'CHEST3 · Wooden Chest, 1x3: a plain floor (one wobble)', play:()=> open('wood', 'high')},
   {key:'C3I', label:'CHEST3 · Iron-Bound Chest, 2x3: five items, a Rare card (one wobble)', play:()=> open('iron', 'high')},

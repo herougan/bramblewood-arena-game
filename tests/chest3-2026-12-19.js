@@ -6,7 +6,7 @@
 //   2. the built page at 390 px: each kind's grid size and look; the pick (smallest grid that holds the loot, one size up for a moment); the chest
 //      opens before any slot shows, the slots fly out of its mouth face-down, then flip; every dungeon reward path opens a chest (a real daily
 //      dungeon floor, a mini-boss floor, a chest node, the group dungeon); reduced motion fades; Effects None skips; Esc / tap skip then close;
-//      Collect closes and nothing sticks after a reload; bounded DOM; at 390 x 844 and 1366 x 768 the grid, chest and Collect fit the screen
+//      Collect closes and nothing sticks after a reload; bounded DOM; at 390 x 844, 1366 x 768 and 844 x 390 the grid, chest and Collect fit
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..');
@@ -23,8 +23,9 @@ ok(KEYS.every(k=> new RegExp('"' + k + '": "').test(TXT)) && KEYS.every(k=> new 
 { const en = KEYS.map(k=> (TXT.match(new RegExp('"' + k + '": "([^"]+)"')) || [])[1]);
   const packs = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].map(c=> JSON.parse(rd('lang/' + c + '.json')));
   ok(en.every(Boolean) && packs.every(p=> en.every(e=> p[e] && p[e] !== e)), 'the four names in all 12 packs'); }
-ok(/out\.moment = !!\(n && \(\/boss\$\/\.test\(n\.kind \|\| ''\) \|\| n\.kind === 'dungeon'\)\)/.test(app) && /loot\.slots = true; loot\.moment = won && !more;/.test(app), 'the game marks a moment: a boss / mini-boss / a dungeon\'s last door, the group dungeon run cleared');
+ok(/out\.moment = !!\(n && \(\/boss\$\/\.test\(n\.kind \|\| ''\) \|\| n\.kind === 'dungeon'\)\)/.test(app) && /\n    loot\.moment = won && !more; \/\/ 2026-12-19 \(package CHEST3\)/.test(app), 'the game marks a moment: a boss / mini-boss / a dungeon\'s last door, the group dungeon run cleared');
 { const man = rd('tools/effects-lab/manifest/chest3.js'), inv = JSON.parse(rd('docs/effects-inventory-2026-10-15.json'));
+  let parses = true; try{ new Function(man); }catch(e){ parses = false; } ok(parses, 'the Lab manifest parses (a syntax error drops the whole entry)');
   ok(/id:'chest-kinds'/.test(man) && ['C3W', 'C3I', 'C3G', 'C3B', 'C3L', 'C3R', 'C3S'].every(k=> man.includes(`key:'${k}'`)) && /chestSlots\(/.test(man), 'the Effects Lab registers chest-kinds, one variant a kind, Low, reduced, skip');
   ok(inv.some(e=> e.id === 'chest-kinds' && e.lab === 'chest3.js' && e.status === 'live'), 'its inventory row'); }
 ok(/package CHEST3/.test(rd('docs/effects-catalogue.md')) && /(^|\n)## 2026-12-19 Package CHEST3/.test(rd('docs/CHANGELOG.md')) && /tests\/chest3-2026-12-19\.js/.test(rd('tests/run-all.sh')), 'catalogue, CHANGELOG, run-all.sh');
@@ -133,15 +134,16 @@ const GONE = `(()=> ({open: !!document.querySelector('.fxv-chest'), inert: [...d
       await new Promise(x=> setTimeout(x, o.settle + 200)); o.up = [...r.querySelectorAll('.c2-front')].every(e=> +getComputedStyle(e).opacity === 1); o.flicker = [...r.querySelectorAll('.c2-reel')].some(e=> e.textContent); FX.V.chestStop(); return o; });
     ok(red.level === 'reduced' && red.kind === 'bramble' && red.props === 'opacity' && red.lid === 1 && red.grid === 1 && red.bits === 0 && red.settle <= 1400 && red.up && !red.flicker, `reduced motion: open from the start, the grid there, only opacity fades, no sparks or flicker (${JSON.stringify(red)})`);
     await rg.close();
-    // i. the layout: every kind's grid, chest and Collect inside the screen, at 390 x 844 and 1366 x 768
-    for(const vp of [{width: 390, height: 844}, {width: 1366, height: 768}]){
+    // i. the layout: every kind's grid, chest and Collect inside the screen, at 390 x 844, 1366 x 768 and a landscape phone (844 x 390: side by side)
+    for(const vp of [{width: 390, height: 844}, {width: 1366, height: 768}, {width: 844, height: 390}]){
       const lp = await open(vp);
       const fit = await lp.evaluate(()=> ['wood', 'iron', 'gilded', 'bramble'].map(k=>{ FX.V.chestSlots(__loot({wood: 3, iron: 6, gilded: 12, bramble: 16}[k]), {kind: k, level: 'high', dwell: 0, labels: __lab});
         const st = FX.V.chestState(); st.anims.forEach(a=> a.finish()); const r = document.querySelector('.fxv-chest'), q = s=> r.querySelector(s).getBoundingClientRect();
         const g = q('.c3-grid'), bx = q('.fxv-chest-box'), go = q('.fxv-chest-go'), nm = q('.c3-name'); const ts = parseFloat(r.style.getPropertyValue('--ts'));
-        const o = {k, ts, top: Math.round(g.top), bottom: Math.round(go.bottom), right: Math.round(g.right), left: Math.round(g.left), apart: g.bottom <= bx.top + 1 && bx.bottom <= nm.top + 1 && nm.bottom <= go.top + 1};
+        const side = r.classList.contains('c3-side'), o = {k, ts, side, top: Math.round(Math.min(g.top, bx.top)), bottom: Math.round(Math.max(go.bottom, g.bottom)), right: Math.round(g.right), left: Math.round(Math.min(g.left, bx.left)),
+          apart: (side ? g.left >= bx.right - 1 : g.bottom <= bx.top + 1) && bx.bottom <= nm.top + 1 && nm.bottom <= go.top + 1};
         FX.V.chestStop(); return o; }));
-      ok(fit.every(f=> f.top >= 0 && f.bottom <= vp.height && f.left >= 0 && f.right <= vp.width && f.apart && f.ts >= 36), `${vp.width} x ${vp.height}: grid, chest, name and Collect fit and do not overlap (${JSON.stringify(fit)})`);
+      ok(fit.every(f=> f.top >= 0 && f.bottom <= vp.height && f.left >= 0 && f.right <= vp.width && f.apart && f.ts >= (f.side ? 24 : 36) && f.side === (vp.height < 560)), `${vp.width} x ${vp.height}: grid, chest, name and Collect fit and do not overlap (${JSON.stringify(fit)})`);
       await lp.close(); }
     ok(errs.length === 0, 'no page errors ' + errs.slice(0, 2).join(' | '));
   }catch(e){ ok(false, 'threw ' + (e.stack || e)); }
