@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '3901e4672b7a', BUILD_CARD_HASH = '47e8f0f310f3983c5dbe66dd70e6829196d4c0060d1355d47991e5a12a3e708e';
+const BUILD_ID = '8c4b7f03fa29', BUILD_CARD_HASH = '47e8f0f310f3983c5dbe66dd70e6829196d4c0060d1355d47991e5a12a3e708e';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -29969,7 +29969,7 @@ function renderMatchUI(){
   const ffBtn = document.getElementById('ffBtn');
   if(ffBtn){
     const steps = speedSteps();
-    if(!m._speedInit){ m._speedInit = true; const keep = keptSpeed(); if(keep && steps.includes(keep) && m.speedMult === 1){ m.speedMult = keep; } try{ speedUnlockBanner(m, ffBtn); }catch(e){}   }
+    if(!m._speedInit){ m._speedInit = true; const keep = keptSpeed(); if(keep && m.speedMult === 1){ const k2 = steps.includes(keep) ? keep : Math.max(1, ...steps.filter(x=> x <= keep)); m.speedMult = k2;   } try{ speedUnlockBanner(m, ffBtn); }catch(e){}   }
     ffBtn.innerHTML = ffBtnLabel(m.speedMult); ffBtn.title = steps.length > 1 ? ffBtnTitle(m.speedMult) : 'Faster playback opens after your first skirmish';
     if(steps.length < 2) ffBtn.setAttribute('aria-disabled', 'true');
     const stepSpeed = dir=>{
@@ -30423,8 +30423,8 @@ function updateControlsDisabled(){
   const ffEl = document.getElementById('ffBtn'); if(ffEl){ ffEl.innerHTML = ffBtnLabel(m.speedMult); ffEl.title = ffBtnTitle(m.speedMult); }
 }
 const SPEED_KEEP_KEY = 'bramblewood_speed_keep_v1';
-const SPEED_GATES = [{speed:3, map:20}, {speed:4, map:40}, {speed:5, map:60}];
-const SPEED_15_MAP = 1, SPEED_2X_MAP = 3, SPEED_KEEP_ALWAYS = true, SPEED_ANNOUNCED_KEY = 'bramblewood_speed_announced_v1';
+const SPEED_GATES = [{speed:3, map:20}, {speed:4, map:40}, {speed:5, map:100}, {speed:6, map:200}];
+const SPEED_15_MAP = 1, SPEED_2X_MAP = 5, SPEED_05_MAP = 1, SPEED_KEEP_ALWAYS = true, SPEED_ANNOUNCED_KEY = 'bramblewood_speed_announced_v1';
 function speedUnlockNews(steps){
   let seen = []; try{ seen = JSON.parse(localStorage.getItem(SPEED_ANNOUNCED_KEY) || '[]') || []; }catch(e){ seen = []; }
   const fresh = (steps || []).filter(s=> s > 1 && !seen.includes(s)); if(!fresh.length) return null;
@@ -30441,15 +30441,16 @@ function speedUnlockBanner(m, ffBtn){
   setTimeout(()=>{ b.classList.add('is-out'); setTimeout(()=>{ b.remove(); try{ ffBtn && ffBtn.classList.remove('rw5-ff-new'); }catch(e){} }, 700); }, 3200);
 }
 function speedStepsFor(p){
-  if(p && p.admin) return [1, 1.5, 2, 3, 4, 5, 0.5];
+  if(p && p.admin) return [1, 1.5, 2, 3, 4, 5, 6, 0.5];
   const out = [1];
   try{
     if(p && (p.skirmWon && p.skirmWon(SPEED_15_MAP) || p.cleared && p.cleared(SPEED_15_MAP))) out.push(1.5);
     if(p && (p.skirmWon && p.skirmWon(SPEED_2X_MAP) || p.cleared && p.cleared(SPEED_2X_MAP))) out.push(2);
     SPEED_GATES.forEach(g=>{ if(p && p.cleared && p.cleared(g.map)) out.push(g.speed); });
   }catch(e){}
-  out.push(0.5);
-  return out;
+  try{ if(p && p.cleared && p.cleared(SPEED_05_MAP)) out.push(0.5); }catch(e){}
+  if(out.includes(6)) return [1, 1.5, 3, 6, 0.5].filter(x=> x === 1 || out.includes(x));
+  return out.includes(5) ? out.filter(x=> x !== 4) : out;
 }
 function speedSteps(){
   let p = {admin: !!adminModeEnabled};
@@ -30471,7 +30472,8 @@ function speedLockedHints(){
 function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
 function speedKeeps(){ if(SPEED_KEEP_ALWAYS) return true;   try{ const mains = mainConquestMaps(); return adminModeEnabled || !!(mains[5] && conquestMapCleared(mains[5].id)); }catch(e){ return false; } }
 function keptSpeed(){ if(!speedKeeps()) return 0; try{ return +localStorage.getItem(SPEED_KEEP_KEY) || 0; }catch(e){ return 0; } }
-function ffBtnLabel(mult){ if(mult > 0 && mult < 1) return `<span class="ff-arrows">▷</span> ${mult}×`; const m = (!mult || mult<=1) ? 1 : mult, n = m >= 4 ? 5 : m >= 3 ? 4 : m >= 2 ? 3 : m > 1 ? 2 : 1; return `<span class="ff-arrows">${'▶'.repeat(n)}</span> ${m}×`; }
+function ffBtnLabel(mult){ const m = (!mult || mult <= 0) ? 1 : mult, n = m >= 3 ? 3 : m >= 1.5 ? 2 : 1;
+  return `<span class="ff-arrows">${(m < 1 ? '▷' : '▶').repeat(n)}</span><span class="ff-n">${m}×</span>`; }
 function ffBtnTitle(mult){
   return TX('ui.tip1-speed'); }
 function entranceCardTweenDur(mult){
@@ -31209,6 +31211,7 @@ function measureBoardLean(inner, containerWidth){
   return {c: sum/cards.length, minX, maxX, W: containerWidth || r.width, colW: cw + gp};
 }
 function setBoardLean(lean, scale, panMax){
+  lean = null;
   if(!lean){ battlefieldLeanX = 0; battlefieldTilt = 0; battlefieldPanLo = -panMax; battlefieldPanHi = panMax; return; }
   const margin = 24, half = lean.W/2;
   let lo = -half + margin - lean.minX*scale, hi = half - margin - lean.maxX*scale;
@@ -31575,7 +31578,8 @@ function fitBattlefieldZoomNowCore(instant){
   const widthForCount = (n)=> n<=0 ? 0 : (n*cardWidth + Math.max(0,n-1)*gap + padX);
   const raidCols = matchState && matchState.raidFull && matchState._slotRange ? 2*matchState._slotRange + 1 : 0;
   const ui2Span = !mb2Span && !raidCols && matchState && isSlotMatch(matchState) && matchState._ui2Span ? Math.min(matchState._ui2Span, Math.max(rowEnemy.children.length, rowMine.children.length)) : 0;
-  const neededWidth = mb2Span ? widthForCount(mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length));
+  const uiCols = Math.max(ui2Span || 0, ui2Span ? 0 : Math.max(rowEnemy.children.length, rowMine.children.length)), uiCut = (!mb2Span && !raidCols && uiCols > 7) ? 0.2 * cardWidth : 0;
+  const neededWidth = (mb2Span ? widthForCount(mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length))) - uiCut;
   function measure(){
     inner.style.transform = '';
     const containerWidth = inner.clientWidth;
@@ -46622,8 +46626,8 @@ function nav3Mount(){
   const sheet = mk('div', 'nav3Sheet'); sheet.hidden = true; document.body.appendChild(sheet);
   const closeSheet = ()=>{ sheet.hidden = true; };
   fb.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return;
-    if(b.id === 'n3fMore'){ if(!sheet.hidden) return closeSheet(); sheet.innerHTML = ['fsBtn', 'settingsBtnHud'].concat(TRC_EXTRA_IDS.filter(x=> x !== 'fsBtn')).map(id=>{ const r = document.getElementById(id); if(!r) return ''; const ico = (r.querySelector('.trc-ico') || r).textContent.trim().slice(0, 2) || '•';
-        return `<button type="button" data-real="${id}"><span aria-hidden="true">${escapeHtml(ico)}</span>${escapeHtml(r.getAttribute('aria-label') || r.title || '')}</button>`; }).join(''); sheet.hidden = false; return; }
+    if(b.id === 'n3fMore'){ if(!sheet.hidden) return closeSheet(); sheet.innerHTML = ['fsBtn', 'settingsBtnHud'].concat(TRC_EXTRA_IDS.filter(x=> x !== 'fsBtn')).map(id=>{ const r = document.getElementById(id); if(!r) return ''; const ico = NAV3_MORE_ICO[id] || (r.querySelector('.trc-ico') || r).textContent.trim().slice(0, 2) || '•', lbl = r.getAttribute('aria-label') || r.title || '', ar = id === 'quitMatchBtn' && /Save/.test(lbl) ? '💾' : ico;
+        return `<button type="button" data-real="${id}" aria-label="${escapeAttr(lbl)}"><span class="n3-ic" aria-hidden="true">${escapeHtml(ar)}</span><span class="n3-lbl">${escapeHtml(lbl)}</span></button>`; }).join(''); sheet.hidden = false; return; }
     if(b.id === 'n3fQuit' && !b.classList.contains('is-armed')){ b.classList.add('is-armed'); b.textContent = '?'; clearTimeout(b._dis); b._dis = setTimeout(()=>{ b.classList.remove('is-armed'); b.textContent = '🚪'; }, 3500); return; }
     const r = document.getElementById(b.dataset.real); if(r) r.click(); setTimeout(nav3FightSync, 60); });
   sheet.addEventListener('click', e=>{ const b = e.target.closest('[data-real]'); if(!b) return; const id = b.dataset.real;
@@ -46632,6 +46636,7 @@ function nav3Mount(){
   document.addEventListener('pointerdown', e=>{ if(!sheet.hidden && !sheet.contains(e.target) && e.target.id !== 'n3fMore') closeSheet(); }, true);
   const vp = document.getElementById('view-play'); if(vp) new MutationObserver(nav3FightSync).observe(vp, {childList: true});
 }
+const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'};
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && b.offsetParent && !b.hidden) ? b : document.getElementById('skipZone'); }
 function fightRailSync(){
   let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');

@@ -43850,7 +43850,7 @@ function renderMatchUI(){
   // clicked. Always clickable (not gated on m.resolving) so the pace can be set ahead of time.
   if(ffBtn){
     const steps = speedSteps();
-    if(!m._speedInit){ m._speedInit = true; const keep = keptSpeed(); if(keep && steps.includes(keep) && m.speedMult === 1){ m.speedMult = keep; } try{ speedUnlockBanner(m, ffBtn); }catch(e){} /* RW5: "2× unlocked!" */ }
+    if(!m._speedInit){ m._speedInit = true; const keep = keptSpeed(); if(keep && m.speedMult === 1){ const k2 = steps.includes(keep) ? keep : Math.max(1, ...steps.filter(x=> x <= keep)); m.speedMult = k2; /* 2026-12-19 (UIUX1-E): a saved speed no longer in the cycle falls back to the nearest lower one */ } try{ speedUnlockBanner(m, ffBtn); }catch(e){} /* RW5: "2× unlocked!" */ }
     ffBtn.innerHTML = ffBtnLabel(m.speedMult); ffBtn.title = steps.length > 1 ? ffBtnTitle(m.speedMult) : 'Faster playback opens after your first skirmish';
     if(steps.length < 2) ffBtn.setAttribute('aria-disabled', 'true');
     // 2026-10-14 (user: "I don't know how to go back in speed. it always goes to 5x, then 1x. Include the 0.5x. Anyway, shift click
@@ -44575,7 +44575,7 @@ const SPEED_KEEP_KEY = 'bramblewood_speed_keep_v1';
 // 2026-10-19 (package BU, owner: "Fast forward - 3x, 4x, 5x should only be unlocked at Map 20, 40, and 60."): 3× opens when Map 20
 // is cleared, 4× at Map 40 and 5× at Map 60 (were Maps 2, 15 and 30). Map numbers are play order (mainConquestMaps, Map 0 first),
 // as the Forge's Map 11. A locked speed is left out of the cycle; Admin Mode has them all. 1.5× and 2× keep their gates.
-const SPEED_GATES = [{speed:3, map:20}, {speed:4, map:40}, {speed:5, map:60}];
+const SPEED_GATES = [{speed:3, map:20}, {speed:4, map:40}, {speed:5, map:100}, {speed:6, map:200}]; // 2026-12-19 (UIUX1-E, owner 02:58): 0.5x Map 1, 2x Map 5, 3x 20, 4x 40, 5x 100, 6x 200
 // 2026-10-23 (package RW5, owner 19:27 item 18: "Push 2x speed to be unlocked 1 map ahead. And it to be announced! liek 2x unlocked, in the
 // skirmish. Remember my 2x setting across skirmishes. Push 3x, 4x, 5x to further maps ahead. Like Map 20, 40, 60."): 2× opens with Map 0
 // cleared (its last fight), one map before the first elite (1-5) that opened it; the speed you pick is kept from fight to fight from the
@@ -44583,7 +44583,7 @@ const SPEED_GATES = [{speed:3, map:20}, {speed:4, map:40}, {speed:5, map:60}];
 // 3×, 4×, 5× stay at Maps 20, 40, 60 (BU).
 // 2026-11-06 (package UI23 #29, owner): 1.5× opens with the first skirmish won on Map 1, 2× with the first skirmish won on Gannet Cliffs (Map 3).
 // Before: 1.5× with any first win (a Map 0 fight did it) and 2× with Map 0 cleared or a first elite. A cleared map counts too (an old save).
-const SPEED_15_MAP = 1, SPEED_2X_MAP = 3, SPEED_KEEP_ALWAYS = true, SPEED_ANNOUNCED_KEY = 'bramblewood_speed_announced_v1';
+const SPEED_15_MAP = 1, SPEED_2X_MAP = 5, SPEED_05_MAP = 1, SPEED_KEEP_ALWAYS = true, SPEED_ANNOUNCED_KEY = 'bramblewood_speed_announced_v1';
 function speedUnlockNews(steps){
   let seen = []; try{ seen = JSON.parse(localStorage.getItem(SPEED_ANNOUNCED_KEY) || '[]') || []; }catch(e){ seen = []; }
   const fresh = (steps || []).filter(s=> s > 1 && !seen.includes(s)); if(!fresh.length) return null;
@@ -44603,15 +44603,17 @@ function speedUnlockBanner(m, ffBtn){
 function speedStepsFor(p){
   // 2026-10-14 (user: "it always goes to 5x, then 1x. Include the 0.5x."): Admin Mode returned early with every fast speed and
   // skipped the 0.5× added below, so an admin's cycle wrapped from 5× straight back to 1×.
-  if(p && p.admin) return [1, 1.5, 2, 3, 4, 5, 0.5];
+  if(p && p.admin) return [1, 1.5, 2, 3, 4, 5, 6, 0.5];
   const out = [1];
   try{
     if(p && (p.skirmWon && p.skirmWon(SPEED_15_MAP) || p.cleared && p.cleared(SPEED_15_MAP))) out.push(1.5); // UI23 (#29): a Map 1 skirmish won
     if(p && (p.skirmWon && p.skirmWon(SPEED_2X_MAP) || p.cleared && p.cleared(SPEED_2X_MAP))) out.push(2); // UI23 (#29): a Gannet Cliffs skirmish won
     SPEED_GATES.forEach(g=>{ if(p && p.cleared && p.cleared(g.map)) out.push(g.speed); });
   }catch(e){}
-  out.push(0.5); // 2026-10-14 (user: "We need a 0.5x mode."): slow motion is always there, last in the cycle before normal
-  return out;
+  // 2026-12-19 (UIUX1-E): slow motion opens with Map 1 (was always there); 5x takes 4x out of the cycle; with 6x it is exactly 0.5x, 1x, 1.5x, 3x, 6x
+  try{ if(p && p.cleared && p.cleared(SPEED_05_MAP)) out.push(0.5); }catch(e){}
+  if(out.includes(6)) return [1, 1.5, 3, 6, 0.5].filter(x=> x === 1 || out.includes(x));
+  return out.includes(5) ? out.filter(x=> x !== 4) : out;
 }
 function speedSteps(){
   let p = {admin: !!adminModeEnabled};
@@ -44643,7 +44645,8 @@ function speedLockedHints(){
 function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(1); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
 function speedKeeps(){ if(SPEED_KEEP_ALWAYS) return true; /* RW5 */ try{ const mains = mainConquestMaps(); return adminModeEnabled || !!(mains[5] && conquestMapCleared(mains[5].id)); }catch(e){ return false; } }
 function keptSpeed(){ if(!speedKeeps()) return 0; try{ return +localStorage.getItem(SPEED_KEEP_KEY) || 0; }catch(e){ return 0; } }
-function ffBtnLabel(mult){ if(mult > 0 && mult < 1) return `<span class="ff-arrows">▷</span> ${mult}×`; const m = (!mult || mult<=1) ? 1 : mult, n = m >= 4 ? 5 : m >= 3 ? 4 : m >= 2 ? 3 : m > 1 ? 2 : 1; return `<span class="ff-arrows">${'▶'.repeat(n)}</span> ${m}×`; }
+function ffBtnLabel(mult){ const m = (!mult || mult <= 0) ? 1 : mult, n = m >= 3 ? 3 : m >= 1.5 ? 2 : 1; // 2026-12-19 (UIUX1-E, owner): every speed is one column, the arrows on top (3 at most), "N×" under them
+  return `<span class="ff-arrows">${(m < 1 ? '▷' : '▶').repeat(n)}</span><span class="ff-n">${m}×</span>`; }
 // 2026-10-14: the tooltip names the whole cycle and how to go back (Shift-click, or a long press on a touch screen).
 function ffBtnTitle(mult){ /* 2026-10-30 (TIP1, owner 23:30): "simplify to what it exactly does": one short line; the cycle, the carry-over and the locked speeds (speedLockedHints) are no longer in the tooltip */
   return TX('ui.tip1-speed'); }
@@ -46156,6 +46159,7 @@ function setBoardLean(lean, scale, panMax){
   // leave the frame (24 px margin) and it falls back to the middle when the board is empty (lean null). No jitter: the camera keeps where it
   // is until the mass has moved by about a third of a column (units trading places, one more card in a row), then eases (smoothIfChanged) to the
   // new mean. The old "stays put while every card sits in the middle five columns" rule is gone, since it kept the camera off the mass.
+  lean = null; // 2026-12-19 (UIUX1-E, owner: "Battlefield is not centered - center it."): the camera rests on the board's middle, not on the mass of units
   if(!lean){ battlefieldLeanX = 0; battlefieldTilt = 0; battlefieldPanLo = -panMax; battlefieldPanHi = panMax; return; }
   const margin = 24, half = lean.W/2;
   let lo = -half + margin - lean.minX*scale, hi = half - margin - lean.maxX*scale;
@@ -46692,7 +46696,9 @@ function fitBattlefieldZoomNowCore(instant){
   const raidCols = matchState && matchState.raidFull && matchState._slotRange ? 2*matchState._slotRange + 1 : 0;
   // 2026-10-29 (UI2, R1): a slot board counts the columns its units stand in (ui2UnitSpan), not its empty edge columns
   const ui2Span = !mb2Span && !raidCols && matchState && isSlotMatch(matchState) && matchState._ui2Span ? Math.min(matchState._ui2Span, Math.max(rowEnemy.children.length, rowMine.children.length)) : 0;
-  const neededWidth = mb2Span ? widthForCount(mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length));
+  // 2026-12-19 (UIUX1-E, owner: "At >7 cards per side, just zoom out enough to see all cards... the last col(s) on both side can be slightly covered up (e.g. 10%)"): above 7 columns the outermost one each side may be 10% cut
+  const uiCols = Math.max(ui2Span || 0, ui2Span ? 0 : Math.max(rowEnemy.children.length, rowMine.children.length)), uiCut = (!mb2Span && !raidCols && uiCols > 7) ? 0.2 * cardWidth : 0;
+  const neededWidth = (mb2Span ? widthForCount(mb2Span.cols) : raidCols ? widthForCount(raidCols) : ui2Span ? widthForCount(ui2Span) : Math.max(widthForCount(rowEnemy.children.length), widthForCount(rowMine.children.length))) - uiCut;
 
   // 2026-09-20 (explicit bug report: "Cards are not fitting in reduced PC screen size mode"):
   // this function used to ONLY ever measure horizontal overflow, so a browser window that was
@@ -66385,8 +66391,8 @@ function nav3Mount(){
   const sheet = mk('div', 'nav3Sheet'); sheet.hidden = true; document.body.appendChild(sheet);
   const closeSheet = ()=>{ sheet.hidden = true; };
   fb.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return;
-    if(b.id === 'n3fMore'){ if(!sheet.hidden) return closeSheet(); sheet.innerHTML = ['fsBtn', 'settingsBtnHud'].concat(TRC_EXTRA_IDS.filter(x=> x !== 'fsBtn')).map(id=>{ const r = document.getElementById(id); if(!r) return ''; const ico = (r.querySelector('.trc-ico') || r).textContent.trim().slice(0, 2) || '•';
-        return `<button type="button" data-real="${id}"><span aria-hidden="true">${escapeHtml(ico)}</span>${escapeHtml(r.getAttribute('aria-label') || r.title || '')}</button>`; }).join(''); sheet.hidden = false; return; }
+    if(b.id === 'n3fMore'){ if(!sheet.hidden) return closeSheet(); sheet.innerHTML = ['fsBtn', 'settingsBtnHud'].concat(TRC_EXTRA_IDS.filter(x=> x !== 'fsBtn')).map(id=>{ const r = document.getElementById(id); if(!r) return ''; const ico = NAV3_MORE_ICO[id] || (r.querySelector('.trc-ico') || r).textContent.trim().slice(0, 2) || '•', lbl = r.getAttribute('aria-label') || r.title || '', ar = id === 'quitMatchBtn' && /Save/.test(lbl) ? '💾' : ico; // 2026-12-19 (UIUX1-E): a real icon in a fixed column, the label in the next, aria-label on the row
+        return `<button type="button" data-real="${id}" aria-label="${escapeAttr(lbl)}"><span class="n3-ic" aria-hidden="true">${escapeHtml(ar)}</span><span class="n3-lbl">${escapeHtml(lbl)}</span></button>`; }).join(''); sheet.hidden = false; return; }
     if(b.id === 'n3fQuit' && !b.classList.contains('is-armed')){ b.classList.add('is-armed'); b.textContent = '?'; clearTimeout(b._dis); b._dis = setTimeout(()=>{ b.classList.remove('is-armed'); b.textContent = '🚪'; }, 3500); return; } // 2026-12-19 (UIUX1-E): Quit is an icon; tap twice, never a browser dialog
     const r = document.getElementById(b.dataset.real); if(r) r.click(); setTimeout(nav3FightSync, 60); });
   sheet.addEventListener('click', e=>{ const b = e.target.closest('[data-real]'); if(!b) return; const id = b.dataset.real;
@@ -66395,6 +66401,7 @@ function nav3Mount(){
   document.addEventListener('pointerdown', e=>{ if(!sheet.hidden && !sheet.contains(e.target) && e.target.id !== 'n3fMore') closeSheet(); }, true);
   const vp = document.getElementById('view-play'); if(vp) new MutationObserver(nav3FightSync).observe(vp, {childList: true});
 }
+const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && b.offsetParent && !b.hidden) ? b : document.getElementById('skipZone'); }
 // 2026-12-19 (UIUX1-E): the left rail: both castles' Health, their Lumber and Energy, stacked at a glance (the board's own tiles stay as they are); read-only, so it never blocks a drag

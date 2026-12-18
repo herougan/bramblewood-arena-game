@@ -61,11 +61,11 @@ ok(/if\(ref\.kind === 'end'\) return \{id:p\.id, name: p\.name/.test(app), '27: 
 ok(/\.winloss-achv\{position:fixed !important; top:12px/.test(tpl) && /\.po2-sum-grid\.is-dense\{width:min\(980px, 94vw\);\}/.test(tpl), '27: the achievement toast at the top; open-all cards at full width');
 
 // ---- 29 speed gates (the game's own function)
-{ const sp = new Function('const SPEED_GATES = [{speed:3, map:20}, {speed:4, map:40}, {speed:5, map:60}]; const SPEED_15_MAP = 1, SPEED_2X_MAP = 3;\n' + fnSrc('speedStepsFor') + '\nreturn speedStepsFor;')();
+{ const sp = new Function('const SPEED_GATES = [{speed:3, map:20}, {speed:4, map:40}, {speed:5, map:100}, {speed:6, map:200}]; const SPEED_15_MAP = 1, SPEED_2X_MAP = 5, SPEED_05_MAP = 1; // 2026-12-19 (UIUX1-E): the new gates\n' + fnSrc('speedStepsFor') + '\nreturn speedStepsFor;')();
   const S = o=> JSON.stringify(sp(o));
-  ok(S({skirmWon: ()=> false, cleared: ()=> false}) === '[1,0.5]', '29: a Map 0 win alone opens nothing');
-  ok(S({skirmWon: n=> n === 1, cleared: ()=> false}) === '[1,1.5,0.5]', '29: a Map 1 skirmish opens 1.5x');
-  ok(S({skirmWon: n=> n <= 3, cleared: ()=> false}) === '[1,1.5,2,0.5]', '29: a Gannet Cliffs skirmish opens 2x'); }
+  ok(S({skirmWon: ()=> false, cleared: ()=> false}) === '[1]', '29: a Map 0 win alone opens nothing');
+  ok(S({skirmWon: n=> n === 1, cleared: ()=> false}) === '[1,1.5]', '29: a Map 1 skirmish opens 1.5x');
+  ok(S({skirmWon: n=> n <= 5, cleared: ()=> false}) === '[1,1.5,2]', '29: a Map 5 skirmish opens 2x'); }
 
 // ---- 30, 31, 33, 35, 37, 39, ENG23
 ok(!/W - 46/.test(fnSrc('res3RankEmblemFlight')) && /rank === 'A'/.test(fnSrc('res3RankEmblemFlight')) && /ui23-rank-shine/.test(tpl), '30: the emblem pops from its node; A bounces, S+ shines');

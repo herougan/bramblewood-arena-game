@@ -10824,7 +10824,7 @@
   @keyframes wanderFresh{50%{box-shadow:0 0 0 4px rgba(255,213,110,.5), 0 0 24px rgba(255,213,110,.45);}}
   @media (max-width:560px){ .wander-card{flex-wrap:wrap;} .wander-card .btn{width:100%;} }
   @media (prefers-reduced-motion: reduce){ .map-wanderer, .wander-card.is-fresh{animation:none;} }
-  #ffBtn .ff-arrows{letter-spacing:-.28em; margin-right:.28em; font-size:.92em;}
+  #ffBtn .ff-arrows{letter-spacing:-.28em; margin-right:.28em; font-size:.92em;} /* replaced by the UIUX1E column below */
 
   /* Sub-map exit (2026-10-10): daylight spilling out of the cave mouth, a slow breathing shine. */
   .map-subexit{width:72px; height:52px;}
@@ -16864,6 +16864,11 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
 #nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}
 #nav3FightBar #n3fQuit.is-armed{background:var(--attack); color:#fff; border-color:var(--attack);}
 @media (min-width:900px){ #nav3FightBar .n3-pass{max-width:none;} #nav3FightBar button:not(.n3-pass){width:100%;} body.bw-in-match #fightRailL:not([hidden]){left:8px;} }
+#ffBtn, #n3fSpeed{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1; white-space:nowrap;}
+#ffBtn .ff-arrows, #n3fSpeed .ff-arrows{display:block; margin:0 0 0 -.28em; font-size:11px; letter-spacing:-.28em; line-height:1;} #ffBtn .ff-n, #n3fSpeed .ff-n{display:block; font-size:13px; font-weight:800; line-height:1.1;}
+#nav3Sheet button{display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:10px; align-items:start; padding-top:10px; padding-bottom:10px;}
+#nav3Sheet button .n3-ic{width:36px; text-align:center; font-size:20px; line-height:24px;} #nav3Sheet button .n3-lbl{text-align:left; line-height:24px; overflow-wrap:anywhere;}
+@media (min-width:900px){ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match{padding-left:92px !important;} } /* the board centred between the rails (they were reserved on the right only) */
 /* UIUX1E:END */
 </style>
 
