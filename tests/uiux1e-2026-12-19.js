@@ -36,7 +36,7 @@ async function browser(){
     ok(info.pips === info.n, L + 'every hand card has a cost pip (' + info.pips + '/' + info.n + ')');
     ok(/-?\d/.test(info.fan) && info.fan.split('|')[0] !== info.fan.split('|')[1], L + 'the hand fans (' + info.fan + ')');
     ok(info.inView, L + 'every hand card is on screen'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
-    ok(info.rail && info.rail.chips >= 4 && info.rail.l >= 0 && info.rail.w <= 60 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
+    ok(info.rail && info.rail.chips >= 4 && info.rail.l >= 0 && info.rail.w <= 100 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
     ok(info.tools.length >= 4 && info.tools.every(t=> t.w >= 44 && t.h >= 44 && t.a), L + 'the tools are 44 px icons with aria-labels ' + JSON.stringify(info.tools));
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
     // drag a card to my row: it leaves the hand

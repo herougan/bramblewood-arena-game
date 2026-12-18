@@ -66414,7 +66414,11 @@ function fightRailSync(){
   const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
     return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + 'Energy') : ''}</div>`; };
   const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
-  r.hidden = false; const bf = document.getElementById('battlefieldEl'), t = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; if(t > 0) r.style.top = t + 'px';
+  { const fb = document.getElementById('nav3FightBar'); if(fb){ let f = fb.querySelector('.n3-foe'); if(!f){ f = document.createElement('div'); f.className = 'n3-foe'; fb.insertBefore(f, fb.firstChild); } // 2026-12-19 (UIUX1-E): on a wide screen the enemy castle's Health leads the right rail (the left rail is yours)
+    const fh = chip('fr-hp', '❤️', Math.max(0, hp(foe)), _t('Enemy') + ' ' + _t('Health')); if(f.dataset.h !== fh){ f.dataset.h = fh; f.innerHTML = fh; } } }
+  r.hidden = false; const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom');
+  if(innerWidth < 900 && dk){ const q = dk.getBoundingClientRect(); if(q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; } } // 2026-12-19 (UIUX1-E): on a phone the rail sits in the gap beside your Deck, never over the board's cards
+  r.classList.remove('fr-inline'); r.style.left = ''; const t = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; if(t > 0) r.style.top = t + 'px';
 }
 setInterval(()=>{ try{ if(document.getElementById('fightRailL') || document.body.classList.contains('bw-in-match')) fightRailSync(); }catch(e){} }, 400);
 function nav3FightSync(){ const fb = document.getElementById('nav3FightBar'); if(!fb) return; const ff = document.getElementById('ffBtn'), sk = document.getElementById('skipZone'), set = (id, f)=>{ const e = fb.querySelector('#' + id); if(e) f(e); };

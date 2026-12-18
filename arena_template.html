@@ -16844,7 +16844,7 @@ body.conquest-full .conquest-main > .map-layout-bar{position:relative; top:auto;
 /* 2026-12-17 (package MAPUI1): the cleared map's ground, sliding away while the new map travels in (mapTravelPlay); a tap on it skips */
 .map-travel-ghost{z-index:51; background-color:var(--map-ground); cursor:pointer;}
 /* UIUX1E:BEGIN 2026-12-19 (package UIUX1-E): the hand fans low with bigger cards and a cost pip each; a left rail of both castles' Health / Lumber / Energy; the right rail's tools are 44 px icons (the board, rules and Pass colour stay) */
-#handStrip > .card-tile[data-handuid]{rotate:calc(var(--fan, 0) * 3deg); translate:0 calc(var(--fan, 0) * var(--fan, 0) * 6px); transform-origin:50% 100%; transition:translate .14s ease, rotate .14s ease;}
+#handStrip > .card-tile[data-handuid]{rotate:calc(var(--fan, 0) * 7.5deg); translate:0 calc(.75px + var(--fan, 0) * var(--fan, 0) * 6px); transform-origin:50% 100%; transition:translate .14s ease, rotate .14s ease;}
 #handStrip > .card-tile[data-handuid].armed, #handStrip > .card-tile[data-handuid]:hover, #handStrip > .card-tile[data-handuid]:focus-visible{rotate:0deg; translate:0 -12px;}
 #handStrip > .card-tile[data-handuid].dragging{rotate:0deg;}
 @media (prefers-reduced-motion:reduce){ #handStrip > .card-tile[data-handuid]{transition:none;} }
@@ -16869,6 +16869,25 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
 #nav3Sheet button{display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:10px; align-items:start; padding-top:10px; padding-bottom:10px;}
 #nav3Sheet button .n3-ic{width:36px; text-align:center; font-size:20px; line-height:24px;} #nav3Sheet button .n3-lbl{text-align:left; line-height:24px; overflow-wrap:anywhere;}
 @media (min-width:900px){ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match{padding-left:92px !important;} } /* the board centred between the rails (they were reserved on the right only) */
+#handStrip .card-tile .costbadge{background:var(--gold) !important; color:var(--gold-ink) !important;}
+#nav3FightBar .n3-foe{display:none;} #fightRailL .fr-chip i{font-size:inherit;}
+@media (min-width:561px){ /* the board's cards as large as the window allows (the cap was 149 px) */
+  #appWrap.in-match:not(.mb2-raid){--mc-max:260px;}
+  #appWrap.in-match:not(.mb2-raid), #appWrap.in-match:not(.mb2-raid) .battlefield{--match-card-h:calc(clamp(var(--mc-min), min((100dvh - var(--mc-top)) / 4.8 * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * var(--mc-k, 1));}
+}
+@media (min-width:1200px){ /* the hand: big cards that scale with the window, overlapping a little, fanned */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{--match-card-w:clamp(110px, min(10.3vw, (100dvh - 200px) / 4.9), 260px); --match-card-h:calc(var(--match-card-w) * 1.25); gap:0 !important;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{flex-wrap:nowrap !important;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip > .card-tile + .card-tile{margin-left:clamp(calc(var(--match-card-w) * -.62), calc((100% - var(--hand-n, 1) * var(--match-card-w)) / max(1, var(--hand-n, 1) - 1)), -10px) !important;}
+}
+@media (min-width:900px){ /* the rails as in the pick: yours on the left, the enemy castle's Health then the tools on the right, Pass big at the bottom right */
+  body.bw-in-match #fightRailL:not([hidden]){left:10px; top:50% !important; transform:translateY(-50%);} #fightRailL .fr-foe{display:none;}
+  #fightRailL .fr-side{padding:6px; gap:6px; border-radius:14px;} #fightRailL .fr-chip{min-width:56px; height:56px; flex-direction:column; justify-content:center; gap:0; font-size:18px; line-height:1;} #fightRailL .fr-chip i{font-size:20px;}
+  #nav3FightBar .n3-foe{display:block; width:100%;} #nav3FightBar .n3-foe .fr-chip{display:flex; flex-direction:column; align-items:center; justify-content:center; height:56px; font:800 18px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink); border-bottom:1px solid var(--surface-border); margin-bottom:2px;}
+  html[data-layout="A"] body.bw-in-match #nav3FightBar{width:72px; top:0; bottom:0; transform:none; height:fit-content; margin:auto 0;} /* no transform: Pass is fixed to the window, not to the rail */ #nav3FightBar button:not(.n3-pass){height:56px; min-height:56px;}
+  #nav3FightBar .n3-pass{position:fixed; right:16px; bottom:16px; width:240px; height:64px; min-width:0; max-width:none; margin:0; font-size:20px; z-index:97;}
+}
+body.bw-in-match #fightRailL.fr-inline:not([hidden]){flex-direction:row; gap:6px;} #fightRailL.fr-inline .fr-chip{min-width:44px; font-size:15px;} #fightRailL.fr-inline .fr-chip i{font-size:14px;}
 /* UIUX1E:END */
 </style>
 
