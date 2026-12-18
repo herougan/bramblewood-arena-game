@@ -1311,9 +1311,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/tut2sloth.md",
    "log": "/home/claude/wt-tut2sloth/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T07:00:56",
-   "updated": "2026-12-18T07:20:25",
+   "updated": "2026-12-18T07:23:13",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1330,6 +1330,34 @@
    "updated": "2026-12-18T07:13:28",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "SHRINK4",
+   "kind": "package",
+   "branch": "shrink4",
+   "worktree": "/home/claude/wt-shrink4b",
+   "agent": "",
+   "brief": "/home/claude/briefs/shrink4.md",
+   "log": "/home/claude/wt-shrink4b/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T07:23:34",
+   "updated": "2026-12-18T08:03:22",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "TESTFIX1218",
+   "kind": "package",
+   "branch": "testfix1218",
+   "worktree": "/home/claude/wt-testfix1218",
+   "agent": "",
+   "brief": "/home/claude/briefs/testfix1218.md",
+   "log": "/home/claude/wt-testfix1218/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T07:51:22",
+   "updated": "2026-12-18T07:51:22",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
