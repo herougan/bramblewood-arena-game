@@ -76,6 +76,11 @@ async function browser(){
       const again = await pg.evaluate(()=>{ const before = __c.vfx; leaderThroneVfx(matchState.leaderUid, {defId: matchState.leaderDefId}); return document.querySelectorAll('.throne-crown').length; });
       await pg.waitForTimeout(3000); const c = await pg.evaluate(()=> window.__c);
       ok(c.vfx === 2 && c.crown === 1 && c.ribbon === 1 && c.ring === 1, `4. ${w}px: one leader arrival, a repeat call draws nothing more (${JSON.stringify(c)}, crowns right after ${again})`);
+      // 2026-12-18 (TESTFIX1218): the loaded-CI case without the load: a fresh arrival, then its 3 s stamp aged (a slow device: the repeat came 7 s later at 8x CPU) while
+      // its crown is still on screen: the repeat is still dropped (red before the fix: a second crown)
+      const aged = await pg.evaluate(()=>{ try{ localStorage.setItem(FX_AUTO_KEY, 'off'); setFxLevel('high'); }catch(e){} /* the auto-lowering may have stepped to Low (no crown) during the fight */ const u = matchState.leaderUid, k = String(u), n = ()=> document.querySelectorAll('.throne-crown').length, n0 = n(); leaderThroneVfx.seen[k] = -1e9;
+        leaderThroneVfx(u, {defId: matchState.leaderDefId}); const n1 = n(); leaderThroneVfx.seen[k] -= 5000; leaderThroneVfx(u, {defId: matchState.leaderDefId}); return [n0, n1, n()]; });
+      ok(aged[1] === aged[0] + 1 && aged[2] === aged[1], `4. ${w}px: past the 3 s, a repeat while the first crown is on screen draws nothing more (crowns ${aged.join(' -> ')})`);
       await ctx.close(); }
     // 5. the skirmish panel
     for(const dark of [false, true]){

@@ -49965,7 +49965,10 @@ function leaderThroneVfx(uid, opts){
   const el = (uid && uid.nodeType) ? uid : boardCardEl(uid); if(!el) return;
   // 2026-12-03 (UIFIX3, owner 15:18: "leader summon animation on phone happens twice"): a leader arrives once. A second call for the same card within 3 s (a re-render or a
   // second listener on the phone's drop-then-tap path) is dropped here, so the crown, ring, ribbon and slam can never play twice.
-  { const k = String((uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid), now = performance.now(); leaderThroneVfx.seen = leaderThroneVfx.seen || {}; if(now - (leaderThroneVfx.seen[k] || -1e9) < 3000) return; leaderThroneVfx.seen[k] = now; }
+  // 2026-12-18 (TESTFIX1218): ...or while that card's crown is still on screen: a slow device stretches the arrival (GSAP's lag smoothing) past the 3 s, and a call
+  // 7 s after the first (8x CPU) drew a second crown, ribbon and ring over the first (uifix3 in CI)
+  { const k = String((uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid), now = performance.now(); leaderThroneVfx.seen = leaderThroneVfx.seen || {}; const live = leaderThroneVfx.live = leaderThroneVfx.live || {};
+    if(now - (leaderThroneVfx.seen[k] || -1e9) < 3000 || (live[k] && live[k].isConnected)) return; leaderThroneVfx.seen[k] = now; }
   noteMatchFx(fxAtLeast('med') && hasGsap() && !reducedMotion() ? LEADER_THRONE_WAIT_MS : 500); // 2026-10-14: the round waits for it (×0.75 since 2026-10-18)
   const enemy = !!opts.enemy;
   const defs = getCardDefs(), defId = opts.defId || (el.getAttribute('data-defid') || ((el.querySelector('[data-defid]') || {}).getAttribute ? el.querySelector('[data-defid]').getAttribute('data-defid') : null)), def = defs[defId] || {};
@@ -50013,7 +50016,7 @@ function leaderThroneVfx(uid, opts){
                              : `left:${r.left + r.width/2}px; top:${r.top + r.height}px; width:${r.width*1.3}px;`;
   const crown = document.createElement('div'); crown.className = 'throne-crown' + (enemy ? ' is-enemy' : ''); crown.textContent = '👑'; crown.setAttribute('aria-hidden','true');
   crown.style.cssText = `left:${r.left + r.width/2}px; top:${r.top}px;`;
-  document.body.append(beam, crown);
+  document.body.append(beam, crown); leaderThroneVfx.live[String(uidKey0)] = crown; // 2026-12-18 (TESTFIX1218): the guard above holds while it is on screen
   // 2026-10-12 (user: "the leader VFX stray from the card; the VFX must follow the card"): the beam and the crown re-read
   // the card's place every frame (the camera or a re-render may move it), so they stay on it.
   const uidKey = (uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid;
