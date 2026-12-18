@@ -130,7 +130,7 @@ const withTimeout = (p, ms, what)=> Promise.race([p, new Promise((_, rej)=> setT
       ok(same(L20, [.90, .60, .50, .40]) && L20.bossLo === .30 && L20.bossHi === .49, 'ROAD50: Map 20 keeps 90 / 60, the mini-boss 50, the boss 40 (30-49)');
       ok(same(L35, [mid(.90, .30), mid(.60, .20), mid(.50, .18), mid(.40, .12)]) && L35.first < .70 && L35.boss > .20, `ROAD50: Map 35 sits halfway on the logit scale (${L35.first} / ${L35.last} / ${L35.miniboss} / ${L35.boss})`);
       ok(same(L50, [.30, .20, .18, .12]) && same(L80, [.30, .20, .18, .12]), `ROAD50: Map ${PAST} (past every series) is 30 / 20, the mini-boss 18, the boss 12, and flat after it`);
-      // REF4160: a series falls linearly by map from its first map's anchors to its last map's, green +/- 8 (Maps 41-60: 80 -> 70, 55 -> 45, 45 -> 38, 35 -> 28)
+      // REF4160: a series falls linearly by map from its first map's anchors to its last map's, green +/- 8 (Maps 41-60: 80 -> 75, 55 -> 50, 45 -> 40, 35 -> 30, REF4160-1)
       (G.ROAD_CURVE_SERIES || []).forEach(S=>{ const a = G.roadCurveLine(S.from), z = G.roadCurveLine(S.to), mid = G.roadCurveLine(S.from + 10), k4 = ['first', 'last', 'miniboss', 'boss'];
         ok(same(a, k4.map(k=> S[k][0])) && same(z, k4.map(k=> S[k][1])) && k4.every(k=> Math.abs(mid[k] - Math.round((S[k][0] + (S[k][1] - S[k][0]) * 10 / (S.to - S.from)) * 1000) / 1000) < 1e-9) && a.x > 0
           && Math.abs(a.bossHi - (a.boss + .08)) < 1e-9 && G.roadCurveLine(S.from - 1).series == null, `REF4160: Maps ${S.from}-${S.to} read their series line (${a.first} -> ${z.first} first, ${a.boss} -> ${z.boss} boss)`); });

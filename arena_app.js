@@ -22935,7 +22935,9 @@ const ROAD_CURVE_LINE = {from: 20, to: 50, floor: .05, first: [.90, .30], last: 
 // tools/ref4160/series_ref.js; tools/skirmish_pass.js plays it for the series' fights), and each anchor falls linearly by map from its first value
 // (the series' first map) to its last (the series' last map). Green is the target +/- ROAD_CURVE_TOL. Maps 0-40, and any map past every series,
 // keep ROAD_CURVE_LINE. roadCurveLine keeps x (ROAD50's place on the 20 -> 50 ramp) so readers that ask "past Map 20?" still read L.x > 0.
-const ROAD_CURVE_SERIES = [{from: 41, to: 60, ref: '21-40', first: [.80, .70], last: [.55, .45], miniboss: [.45, .38], boss: [.35, .28]}];
+// REF4160-1 (2026-12-18): the drop across the series is 5 points (SERIES1-1's draft had 10): the owner's "slight" and his 30% example; the
+// series reference wins about 0.8 logits more than the Map 40 road deck (no leader), so the draft's 28% last boss read about 15% for a self-built deck.
+const ROAD_CURVE_SERIES = [{from: 41, to: 60, ref: '21-40', first: [.80, .75], last: [.55, .50], miniboss: [.45, .40], boss: [.35, .30]}];
 function roadCurveSeries(mapNo){ const n = Number(mapNo) || 0; return ROAD_CURVE_SERIES.find(s=> n >= s.from && n <= s.to) || null; }
 function roadCurveLine(mapNo){
   const L = ROAD_CURVE_LINE, x = Math.min(1, Math.max(0, ((Number(mapNo) || 0) - L.from) / (L.to - L.from))), lg = v=> Math.log(v / (1 - v));
