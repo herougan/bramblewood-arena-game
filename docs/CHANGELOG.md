@@ -1,3 +1,7 @@
+## 2026-12-18 Package FIXB-DATA - card source and list fixes from the test triage (TESTDEBT4-B9 / B15 / B16 / B22 / B37)
+- **Players:** the Cottontail no longer drops from Pack 2 (Moonlit Hare takes its list place); Ember Revenant is obtainable (Pack 5, Map 39); Caiman Hatchling leaves Gatorback Swamp; the 26 reward slots of B9 are left for a package that owns arena_app.js. No card stats changed.
+- **Data:** pack tiers re-derived from PACK_SCHEDULE (`tools/fixb_data_tiers_2026_12_18.js`, 251 cards, 2 source maps), `tools/fixb_data_misc_2026_12_18.js`, unit themes and obtain maps regenerated; tests n221 / rw5 / en8 / listfix2 follow the schedule and the later placements. Open: B9 (26 slots, arena_app.js; re-filling releases over-budget cards). Decision FIXB-DATA-1.
+
 ## 2026-12-18 Package TESTFIX1218D - the 5 CI failures after RELEASE1218F (tests and tools only; one reset line in the app)
 - **Players:** nothing visible. perf lab and 4 tests re-pointed after UIUX1-C's new Home (the bar's Map / Camp / Codex / Shop, no Next chip); `ui.u4-forge` text removed; the seen-skill split is reset after the rider hide so the fast path equals the scan.
 

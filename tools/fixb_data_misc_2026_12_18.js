@@ -24,3 +24,7 @@ fs.writeFileSync(P('map-review.json'), JSON.stringify(rv, null, 1) + '\n');
 { const cs = rd(P('cards.json')), c = cs.find(x=> x.id === 'cottontail');
   if(c.source){ delete c.source; c.creatorNote += ' 2026-12-18 (FIXB-DATA, TESTDEBT4-B37): off the mtg pack list (Moonlit Hare takes its place) and its pack source removed: a T-1 / T-2 base card is in no pack (REWARD3).';
     fs.writeFileSync(P('cards.json'), JSON.stringify(cs, null, 2).replace(/[\u007f-￿]/g, ch=> '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0')) + '\n'); } }
+// B22 (cont.): the hatchling is on no list now: rw5 reads that phrase as out of play on purpose
+{ const cs = rd(P('cards.json')), c = cs.find(x=> x.id === 'caiman-hatchling');
+  if(!/on no list \(out of play\)/.test(c.creatorNote)){ c.creatorNote += ' 2026-12-18 (FIXB-DATA, TESTDEBT4-B22): off Gatorback Swamp (the owner 11-01 cut, TESTDEBT1-1); on no list (out of play).';
+    fs.writeFileSync(P('cards.json'), JSON.stringify(cs, null, 2).replace(/[\u007f-￿]/g, ch=> '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0')) + '\n'); } }
