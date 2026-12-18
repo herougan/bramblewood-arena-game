@@ -62,12 +62,15 @@ ok(/#handStrip \[data-handuid\] \.ab-trig/.test(chipSrc) && /for\(const p of \[2
   skip(); ok(['tl-what', 'tl-when', 'trig-off', 'trig-on'].every(i=> seen.has(i)), '3. Skip ends the lesson and the two passive trigger tips');
   const cs = new Set(['tl-what', 'tl-when', 'trig-off', 'trig-on', 'wait']); const store = {};
   // 2026-11-13 (package UI52): the replay is the Profile's Reset basic tutorials (resetTutorials(false)); 'skill-flying' is not a basic tip, so it stays seen
-  cs.add('skill-flying'); const flags = {'lesson:lumber': true, 'lesson:rarity': true};
+  cs.add('skill-flying'); const flags = {'lesson:lumber': true, 'lesson:rarity': true, 'scene:prologue': true};
   const rep = new Function('TRIGGER_LESSON', 'GUIDED_STEPS', 'PITCH_LESSON', 'PITCH_WAIT_TIP', 'PEEK_GATE', 'coachSeen', 'COACH_SEEN_KEY', 'localStorage', 'loadDialogueFlags', 'LUMBER_LESSON_FLAG', 'DIALOGUE_FLAGS_KEY', 'LUMBER_NUDGE_KEY',
     fnSrc('basicTutorialTipIds') + '\n' + fnSrc('resetTutorials') + '\nreturn resetTutorials;')([{id:'tl-what'}], [{id:'g-hand'}], [{id:'pl-need'}], {id:'pl-wait'}, {id:'g-peek'}, cs, 'k', {setItem: (k, v)=> { store[k] = v; }, removeItem: ()=>{}}, ()=> Object.assign({}, flags), 'lesson:lumber', 'f', 'n');
   rep(false); ok(!cs.has('tl-what') && !cs.has('tl-when') && !cs.has('trig-off') && !cs.has('trig-on') && !cs.has('wait') && cs.has('skill-flying') && JSON.parse(store.k).includes('skill-flying'), '3. Reset basic tutorials clears the trigger tips and the early ones, and saves');
-  ok(!('lesson:lumber' in JSON.parse(store.f)) && JSON.parse(store.f)['lesson:rarity'], '3. ...and the Lumber lesson flag only');
-  rep(true); ok(cs.size === 0 && !('lesson:rarity' in JSON.parse(store.f)), '3. Reset all tutorials clears every tip and lesson flag');
+  // 2026-12-18 (TESTFIX1218): STORYSAFE1 clears a flag by writing false, not by deleting it, so the next sync's flag merge cannot bring it back;
+  // cleared = present and false (the readers test the flag's truth). A story scene's flag stays set.
+  const fl = ()=> JSON.parse(store.f);
+  ok(fl()['lesson:lumber'] === false && fl()['lesson:rarity'] === true && fl()['scene:prologue'] === true, '3. ...and the Lumber lesson flag only');
+  rep(true); ok(cs.size === 0 && fl()['lesson:lumber'] === false && fl()['lesson:rarity'] === false && fl()['scene:prologue'] === true, '3. Reset all tutorials clears every tip and lesson flag (story scenes stay seen)');
 }
 
 // --- 4. MAP-3

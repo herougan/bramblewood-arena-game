@@ -1339,9 +1339,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/shrink4.md",
    "log": "/home/claude/wt-shrink4b/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T07:23:34",
-   "updated": "2026-12-18T08:03:22",
+   "updated": "2026-12-18T08:07:04",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1355,9 +1355,9 @@
    "log": "/home/claude/wt-testfix1218/.agent.log",
    "status": "running",
    "started": "2026-12-18T07:51:22",
-   "updated": "2026-12-18T07:51:22",
+   "updated": "2026-12-18T08:25:46",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   }
  ]
 }

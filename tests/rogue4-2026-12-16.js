@@ -18,11 +18,11 @@ const ctx = {defs, road: R.roadFrom(MAINS, poolOf)};
 function store(){ const m = new Map(), writes = []; return {writes, getItem: k=> m.has(k) ? m.get(k) : null, setItem: (k, v)=>{ writes.push(k); m.set(k, String(v)); }, removeItem: k=> m.delete(k), keys: ()=> [...m.keys()]}; }
 const NAMES = ['hashStr', 'seededRng', 'expeditionRng', 'expeditionCtx', 'expeditionLoad', 'expeditionUpdate', 'expeditionFightRule', 'expeditionFightLost', 'startExpeditionFight', 'settleExpeditionFight', 'expeditionDecideNow', 'expeditionPickOk', 'expeditionClaimPick'];
 function page(ls, over){
-  const spy = {unlock: [], resumed: 0, rendered: 0, decided: 0};
+  const spy = {unlock: [], resumed: 0, rendered: 0, decided: 0, story: 0};
   const env = Object.assign({localStorage: ls, referenceBaseDefs: ()=> defs, mainConquestMaps: ()=> MAINS, mapPoolIds: poolOf, dungeonDayIndex: ()=> 20437, CONQUEST_MAPS: G.CONQUEST_MAPS,
     loadResumeSnapshot: ()=> null, resumeAbandonedMatchNow: ()=>{ spy.resumed++; return true; }, expeditionFightSetup: G.expeditionFightSetup, expeditionDeal: G.expeditionDeal,
     makeSimEngine: E.makeSimEngine, getCardDefs: G.getCardDefs, matchUidOf: m=> m.matchUid || (m.matchUid = 'mTest' + (++page.n)),
-    renderPlay: ()=>{ spy.rendered++; }, showVersusOpener: ()=>{}, HERO_ID: 'hero', unlockCardForPlayer: (id, src)=>{ spy.unlock.push([id, src]); return true; },
+    renderPlay: ()=>{ spy.rendered++; }, showVersusOpener: ()=>{}, storyBeforeFight: ()=>{ spy.story++; } /* 2026-12-18 (TESTFIX1218): STORYSAFE1 closes the story stage first; its DOM part is stubbed like the screens */, HERO_ID: 'hero', unlockCardForPlayer: (id, src)=>{ spy.unlock.push([id, src]); return true; },
     noteMatchResultDecided: m=>{ if(m.resultDecided) return true; m.resultDecided = true; spy.decided++; if(spy.onDecide) spy.onDecide(m); return true; }}, over || {});
   const body = 'let matchState = null, currentMatchSeed = null, lastBoardSig = null, knownBoardUids = null;\n' + NAMES.map(B.grab).join('\n') +
     '\nreturn {' + NAMES.join(', ') + ', get matchState(){ return matchState; }, set matchState(v){ matchState = v; }};';
@@ -52,7 +52,7 @@ function playOut(m){
 let won = 0, lost = 0;
 for(let i = 0; i < 12 && (!won || !lost); i++){
   const ls = store(), run = runAtFight('settle' + i, ['riverbank', 'skyward', 'bogland'][i % 3]); if(i % 2) run.hp = 2; ls.setItem(KEY, JSON.stringify({meta: R.newMeta(), run})); ls.writes.length = 0;
-  const P = page(ls); ok(P.startExpeditionFight() === 'started', 'the waiting fight starts');
+  const P = page(ls); ok(P.startExpeditionFight() === 'started' && P.spy.story === 1, 'the waiting fight starts, the story stage closed first (STORYSAFE1)');
   const m = P.matchState, s0 = save(ls);
   ok(m && m.mode === 'rogue' && m.rogue.run === run.id && m.leaderDefId === null && s0.run.pending.live === m.matchUid, 'a rogue match, no Leader, the run marks the fight as live');
   ok(Object.keys(m.players[1].deck.concat(m.players[1].hand.map(h=> h.defId)).reduce((o, id)=> (o[id] = 1, o), {})).every(id=> /~rg\d+$/.test(id)), 'your side fights with the run\'s own copies (~rg), not the collection');

@@ -137,8 +137,13 @@ const bv = sk('bleed').value, pv = sk('poison').value;
   const BAL34_OVER = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/bal34/budget-recheck-2026-11-10.json'), 'utf8')).twoSkill.overAnyMap);
   // FIX12 (2026-11-10): ENG39 (DES2-3 a) stores Breach as a kind of Puncture ({puncture: {v, kind: 'breach'}}); either form counts
   const hasK = (e, k)=> !!(e && (e[k] || Object.values(e).some(v=> v && typeof v === 'object' && v.kind === k)));
-  Object.entries(want).forEach(([id, k])=>{ const x = c(id), b = x && T.budget(x, {level: 1}); ok(x && (hasK(x.effects, k) || redesigned(id)) /* 2026-11-18 (TESTFIX): the redesign (OWN-1117-3) re-set its skills */ && b && (b.ok || HOLD(id)), `${id}: ${k}, inside the budget (${x && x.attack}/${x && x.health}, ${b && b.x1} <= ${b && b.N})`);
+  // 2026-12-18 (TESTFIX1218): a card lifted over N on purpose and recorded (tests/lib/known-out-of-band.js: refit.roadLifts, the TESTFIX9 list; BALROAD16
+  // lifted badger-sapper for Map 26) is reported, not failed, as in budget2 / tut2. An unrecorded card over N still fails (the probe below).
+  const KO = require('./lib/known-out-of-band.js'), KNOWN_OVER = (id, b)=>{ const k = !b.ok && KO.isKnown(id); if(k) console.log(`  · ${id}: over N (${b.x1} > ${b.N}), a recorded lift (tests/lib/known-out-of-band.js)`); return k; };
+  Object.entries(want).forEach(([id, k])=>{ const x = c(id), b = x && T.budget(x, {level: 1}); ok(x && (hasK(x.effects, k) || redesigned(id)) /* 2026-11-18 (TESTFIX): the redesign (OWN-1117-3) re-set its skills */ && b && (b.ok || HOLD(id) || KNOWN_OVER(id, b)), `${id}: ${k}, inside the budget (${x && x.attack}/${x && x.health}, ${b && b.x1} <= ${b && b.N})`);
     ok(x && (BB.skillCountOf(x.effects) <= 2 || BAL34_OVER.has(id)), `${id}: two skills at most, or on BAL34's list (${x && BB.skillCountOf(x.effects)})`); });
+  { const s = c('badger-sapper'), over = Object.assign({}, s, {attack: s.attack + 2}), bk = T.budget(over, {level: 1}), bu = T.budget(Object.assign({}, over, {id: 'en5-unrecorded-probe'}), {level: 1});
+    ok(!bk.ok && !bu.ok && KO.isKnown(s.id) && !(bu.ok || HOLD('en5-unrecorded-probe') || KNOWN_OVER('en5-unrecorded-probe', bu)), `a recorded road lift is excused, an unrecorded card over N is not (${bu.x1} > N ${bu.N})`); }
   const rf = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/en5-refit-2026-10-24.json'), 'utf8'));
   ok(Array.isArray(rf.up) && Array.isArray(rf.down) && Array.isArray(rf.held), `the re-fit is filed (${rf.up.length} up, ${rf.down.length} down, ${rf.held.length} held)`);
   const ENG27_BLOOM = new Set(['puffball-bombardier']);

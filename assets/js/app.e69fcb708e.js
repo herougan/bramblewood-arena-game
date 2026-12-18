@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'a02e967184f1', BUILD_CARD_HASH = '34f90cda185a2fe40d3c01871336cd5e62ba551731c5cf7a131538df4452bd99';
+const BUILD_ID = 'b4bb26019b7a', BUILD_CARD_HASH = '34f90cda185a2fe40d3c01871336cd5e62ba551731c5cf7a131538df4452bd99';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -33874,7 +33874,8 @@ function leaderThroneVfx(uid, opts){
   opts = opts || {};
   const landed = !!(opts.fromHand || opts.landed);
   const el = (uid && uid.nodeType) ? uid : boardCardEl(uid); if(!el) return;
-  { const k = String((uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid), now = performance.now(); leaderThroneVfx.seen = leaderThroneVfx.seen || {}; if(now - (leaderThroneVfx.seen[k] || -1e9) < 3000) return; leaderThroneVfx.seen[k] = now; }
+  { const k = String((uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid), now = performance.now(); leaderThroneVfx.seen = leaderThroneVfx.seen || {}; const live = leaderThroneVfx.live = leaderThroneVfx.live || {};
+    if(now - (leaderThroneVfx.seen[k] || -1e9) < 3000 || (live[k] && live[k].isConnected)) return; leaderThroneVfx.seen[k] = now; }
   noteMatchFx(fxAtLeast('med') && hasGsap() && !reducedMotion() ? LEADER_THRONE_WAIT_MS : 500);
   const enemy = !!opts.enemy;
   const defs = getCardDefs(), defId = opts.defId || (el.getAttribute('data-defid') || ((el.querySelector('[data-defid]') || {}).getAttribute ? el.querySelector('[data-defid]').getAttribute('data-defid') : null)), def = defs[defId] || {};
@@ -33913,7 +33914,7 @@ function leaderThroneVfx(uid, opts){
                              : `left:${r.left + r.width/2}px; top:${r.top + r.height}px; width:${r.width*1.3}px;`;
   const crown = document.createElement('div'); crown.className = 'throne-crown' + (enemy ? ' is-enemy' : ''); crown.textContent = '👑'; crown.setAttribute('aria-hidden','true');
   crown.style.cssText = `left:${r.left + r.width/2}px; top:${r.top}px;`;
-  document.body.append(beam, crown);
+  document.body.append(beam, crown); leaderThroneVfx.live[String(uidKey0)] = crown;
   const uidKey = (uid && uid.nodeType) ? uid.getAttribute('data-uid') : uid;
   const follow = ()=>{ const cur = (uidKey != null && boardCardEl(uidKey)) || el; if(!cur || !cur.isConnected) return; const q = cur.getBoundingClientRect(); if(!q.width) return;
     beam.style.left = (q.left + q.width/2) + 'px'; beam.style.top = (enemy ? Math.max(bfr.top, q.top - q.height*0.6) : q.top + q.height) + 'px'; crown.style.left = (q.left + q.width/2) + 'px'; crown.style.top = q.top + 'px'; };

@@ -44,7 +44,11 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       const bf = document.createElement('div'); bf.id = 'battlefieldEl'; bf.style.cssText = 'position:fixed;left:0;top:300px;width:300px;height:300px'; document.body.appendChild(bf);
       const saveM = matchState, m = {mode: 'test', players: {}, engine: {}}; matchState = m; try{ battleWeather = null; try{ localStorage.setItem(SHADER_KEY, 'on'); }catch(e){} out.shadersOn = shadersEnabled();
         mountBattleWeather(m); mountBattleWeather(m); out.sync = battleWeather === null && mountBattleWeather._wait === true;
-        await new Promise(r=> setTimeout(r, 500)); out.after = !!battleWeather && mountBattleWeather._wait === false && bf.querySelectorAll('canvas.bw-shader-battle').length === 1; }catch(e){ out.err = String(e); }
+        // 2026-12-18 (TESTFIX1218): the wait follows the mount (it waits for the board's first frame), up to 5 s, then 300 ms more for a second mount, instead of a fixed
+        // 500 ms: red in 2 of 5 CI runs on identical code since tonight's run-all.sh lines put it beside rainfx1 (2 jobs on 2 vCPUs); 8 local runs (plain, 4-20x CPU, one core beside busy loops) never failed
+        for(let t = 0; t < 5000 && (mountBattleWeather._wait || !battleWeather); t += 50) await new Promise(r=> setTimeout(r, 50)); await new Promise(r=> setTimeout(r, 300));
+        out.after = !!battleWeather && mountBattleWeather._wait === false && bf.querySelectorAll('canvas.bw-shader-battle').length === 1;
+        out.state = {layer: !!battleWeather, wait: mountBattleWeather._wait, canvases: bf.querySelectorAll('canvas.bw-shader-battle').length, sameMatch: matchState === m, shaders: shadersEnabled(), sameEl: document.getElementById('battlefieldEl') === bf}; }catch(e){ out.err = String(e); }
       finally{ if(battleWeather){ battleWeather.destroy(); battleWeather = null; } matchState = saveM; bf.remove(); }
       // the card hash: the native baseline first (checkGameVersion), then no JS fallback in currentCardDataHash
       try{ await checkGameVersion(true); }catch(e){} out.base = !!_baselineHash; _cardHashMemo = {key: null, hash: ''};
@@ -54,7 +58,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     ok(r.reuse, 'page: the next layer takes the parked canvas and context, with its style reset');
     ok(r.lostNow === 0 && r.lostLater === 1, `page: the overflow context is freed later (${r.lostNow} lost at once, ${r.lostLater} after 1.5 s)`);
     ok(r.sync, `page: the first battle layer is deferred (not mounted in the call, one wait) ${JSON.stringify({sync: r.sync, err: r.err, shadersOn: r.shadersOn})}`);
-    ok(r.after, 'page: the deferred layer mounts once and clears the wait');
+    ok(r.after, 'page: the deferred layer mounts once and clears the wait ' + JSON.stringify(r.state || r.err));
     ok(r.base && r.viaBaseline && r.hash === r.js, `page: the native baseline hash is set, currentCardDataHash returns it (not the JS path, ${Math.round(r.hashMs)} ms) and it equals the JS hash`);
   }finally{ await b.close(); srv.close(); }
   ok(errs.length === 0, 'no page errors ' + errs.join(' | ').slice(0, 200));
