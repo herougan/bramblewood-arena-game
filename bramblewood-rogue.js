@@ -21,7 +21,7 @@ function makeMap(seed){ return [1, 2, 3].map(act=> ROW_STOPS.map((stops, i)=> sh
 const STARTERS = [
   {id:'riverbank', icon:'🦦', deck:{'water-vole':3, 'muskrat-reedgatherer':2, 'beaver-builder':2, 'limpet-clinger':2, 'conch-crawler':2, 'raft-spider':2, 'grass-snake':1, 'lodge-engineer':1, 'river-dolphin':1}},
   {id:'skyward', icon:'🪶', deck:{'kittiwake-flock':3, 'shell-drop-gull':2, 'cormorant':2, 'gannet-nestweaver':2, 'skylark':2, 'great-skua':2, 'hawk-arrowkeeper':1, 'razorbill':1, 'eagle-sharpshooter':1}},
-  {id:'bogland', icon:'🐸', deck:{'springtail-hopper':3, 'cricket-drummer':2, 'caiman-hatchling':2, 'mudpuppy':2, 'bog-leech':2, 'fire-ant-raft':2, 'soldier-ant':1, 'cottonmouth-matriarch':1, 'lotus-frog':1}},
+  {id:'bogland', icon:'🐸', deck:{'springtail-hopper':3, 'cricket-drummer':2, 'muskrat-reedgatherer':2 /* 2026-12-19 (FIXB-DATA follow-up): was the Caiman Hatchling, back off Map 5's list (the owner's 11-01 cut); the Muskrat is the same common 0-cost bog card on Maps 5-6 */, 'mudpuppy':2, 'bog-leech':2, 'fire-ant-raft':2, 'soldier-ant':1, 'cottonmouth-matriarch':1, 'lotus-frog':1}},
 ];
 function starters(meta){ const u = (meta && meta.unlocks) || []; return STARTERS.filter(s=> !s.unlock || u.includes(s.unlock)); }
 function starterArmy(id){ const s = STARTERS.find(x=> x.id === id); return s ? Object.assign({}, s.deck) : null; }
