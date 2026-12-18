@@ -1,3 +1,3 @@
-{"settings":{"games":400,"mode":"open","seed":2211,"only":"fruit-bat-familiar","filler":"warren-scout,fawn-scout,bee-sentry,mouse-sapper,poison-dart-croaker,termite-forager,land-tiller","v":3,"top":0.4,"advMix":20,"scopeMaxMap":20,"phases":"cycle:0.5,day:0.25,night:0.25","fields":true,"scope":"all"}}
-{"phase":"basic","id":"fruit-bat-familiar","m":{"games":400,"played":400,"wins":233,"rate":0.5825,"rateAll":0.5825,"byPhase":{"cycle":[216,135.5],"day":[94,40.5],"night":[90,57]}}}
-{"phase":"adv","id":"fruit-bat-familiar","m":{"games":400,"played":399,"wins":48,"rate":0.12030075187969924,"rateAll":0.12,"byPhase":{"cycle":[216,24],"day":[93,14],"night":[90,10]}}}
+{"settings":{"games":400,"mode":"open","seed":2211,"only":"sabretooth-fossil","filler":"warren-scout,fawn-scout,bee-sentry,mouse-sapper,poison-dart-croaker,termite-forager,land-tiller","v":3,"top":0.4,"advMix":20,"scopeMaxMap":20,"phases":"cycle:0.5,day:0.25,night:0.25","fields":true,"scope":"all"}}
+{"phase":"basic","id":"sabretooth-fossil","m":{"games":400,"played":400,"wins":49.5,"rate":0.12375,"rateAll":0.12375,"byPhase":{"cycle":[216,29],"day":[94,9.5],"night":[90,11]}}}
+{"phase":"adv","id":"sabretooth-fossil","m":{"games":400,"played":390,"wins":6.5,"rate":0.016666666666666666,"rateAll":0.01625,"byPhase":{"cycle":[211,4],"day":[92,2.5],"night":[87,0]}}}

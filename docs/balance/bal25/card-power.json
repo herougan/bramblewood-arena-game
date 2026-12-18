@@ -870,8 +870,8 @@
    },
    "N": 25.47,
    "power": 51.6,
-   "expected": 37.5,
-   "forBudget": 14.1,
+   "expected": 37.6,
+   "forBudget": 14,
    "ratedOn": "2026-11-28",
    "scope": "extra"
   },
@@ -13399,77 +13399,78 @@
    "rarity": "common",
    "cost": 0,
    "wait": 0,
-   "attack": 3,
-   "health": 6,
+   "attack": 1,
+   "health": 7,
    "skills": [
-    "heat"
+    "heat",
+    "regen"
    ],
-   "winRate": 77.5,
-   "advRate": 34.6,
+   "winRate": 46.3,
+   "advRate": 5.4,
    "played": 400,
    "games": 400,
    "playedShare": 1,
-   "wins": 310,
-   "winRateAll": 77.5,
+   "wins": 185,
+   "winRateAll": 46.3,
    "adv": {
     "played": 400,
     "games": 400,
     "playedShare": 1,
-    "wins": 138.5,
-    "rateAll": 34.6
+    "wins": 21.5,
+    "rateAll": 5.4
    },
    "band": [
     35,
     60
    ],
-   "verdict": "strong",
+   "verdict": "ok",
    "locked": true,
    "source": "pack",
    "startsAt0": false,
    "budget": {
-    "N": 17.83,
-    "S": 1.2,
-    "x1": 16.2,
-    "x2": 18.36,
-    "N2": 55.46,
+    "N": 23.43,
+    "S": 3.5,
+    "x1": 13.5,
+    "x2": 10.06,
+    "N2": 95.76,
     "ok": true
    },
-   "map": 21,
+   "map": 45,
    "rarityClass": "common",
    "measuredAt": 1,
    "byPhase": {
     "cycle": [
      216,
-     175.5
+     94.5
     ],
     "day": [
      94,
-     63.5
+     43.5
     ],
     "night": [
      90,
-     71
+     47
     ]
    },
    "advByPhase": {
     "cycle": [
      216,
-     62.5
+     13
     ],
     "day": [
      94,
-     37
+     3.5
     ],
     "night": [
      90,
-     39
+     5
     ]
    },
-   "N": 17.83,
+   "N": 23.43,
    "scope": "extra",
-   "power": 56.1,
-   "expected": 32.4,
-   "forBudget": 23.7
+   "power": 25.9,
+   "expected": 36.2,
+   "forBudget": -10.3
   },
   {
    "id": "clap-net-trapper",
@@ -25120,8 +25121,8 @@
    },
    "N": 15.29,
    "power": 30.1,
-   "expected": 30.7,
-   "forBudget": -0.6
+   "expected": 30.8,
+   "forBudget": -0.7
   },
   {
    "id": "fox-sharpshot",
@@ -25437,8 +25438,8 @@
    },
    "N": 30.26,
    "power": 35.4,
-   "expected": 40.7,
-   "forBudget": -5.3
+   "expected": 40.8,
+   "forBudget": -5.4
   },
   {
    "id": "frog-imp",
@@ -28121,82 +28122,81 @@
   },
   {
    "id": "glass-frog",
-   "name": "Glassbelly Frog",
+   "name": "Glass Frog",
    "rarity": "common",
    "cost": 0,
    "wait": 1,
    "attack": 3,
-   "health": 13,
+   "health": 7,
    "skills": [
-    "guardian",
-    "expose"
+    "guardian"
    ],
-   "winRate": 95.8,
-   "advRate": 52,
+   "winRate": 56.8,
+   "advRate": 11.4,
    "played": 400,
    "games": 400,
    "playedShare": 1,
-   "wins": 383,
-   "winRateAll": 95.8,
+   "wins": 227,
+   "winRateAll": 56.8,
    "adv": {
     "played": 400,
     "games": 400,
     "playedShare": 1,
-    "wins": 208,
-    "rateAll": 52
+    "wins": 45.5,
+    "rateAll": 11.4
    },
    "band": [
     35,
     60
    ],
-   "verdict": "strong",
+   "verdict": "ok",
    "locked": true,
    "source": "pack",
    "startsAt0": false,
    "budget": {
-    "N": 24.19,
-    "S": 0.18,
-    "x1": 22.18,
-    "x2": 39.01,
-    "N2": 102.08,
+    "N": 28.86,
+    "S": 0,
+    "x1": 16,
+    "x2": 21,
+    "N2": 145.29,
     "ok": true
    },
-   "map": 32,
+   "map": 52,
    "rarityClass": "common",
    "measuredAt": 1,
    "byPhase": {
     "cycle": [
      216,
-     206
+     123.5
     ],
     "day": [
      94,
-     89
-    ],
-    "night": [
-     90,
-     88
-    ]
-   },
-   "advByPhase": {
-    "cycle": [
-     216,
-     101
-    ],
-    "day": [
-     94,
-     55
+     51.5
     ],
     "night": [
      90,
      52
     ]
    },
-   "N": 24.19,
+   "advByPhase": {
+    "cycle": [
+     216,
+     23
+    ],
+    "day": [
+     94,
+     12.5
+    ],
+    "night": [
+     90,
+     10
+    ]
+   },
+   "N": 28.86,
    "scope": "extra",
-   "power": 73.9,
-   "expected": 36.7,
-   "forBudget": 37.2
+   "power": 34.1,
+   "expected": 39.8,
+   "forBudget": -5.7
   },
   {
    "id": "glass-golem",
@@ -29290,8 +29290,8 @@
    },
    "N": 25.47,
    "power": 59.3,
-   "expected": 37.5,
-   "forBudget": 21.8
+   "expected": 37.6,
+   "forBudget": 21.7
   },
   {
    "id": "gold-throated-acolyte",
@@ -38802,8 +38802,8 @@
    },
    "N": 25.47,
    "power": 56.6,
-   "expected": 37.5,
-   "forBudget": 19.1
+   "expected": 37.6,
+   "forBudget": 19
   },
   {
    "id": "lemming-swarm",
@@ -57738,81 +57738,81 @@
   },
   {
    "id": "red-panda",
-   "name": "Ringtail Red Panda",
+   "name": "Red Panda",
    "rarity": "uncommon",
    "cost": 1,
    "wait": 2,
    "attack": 3,
-   "health": 8,
+   "health": 9,
    "skills": [
-    "evasive"
+    "gorge"
    ],
-   "winRate": 42.5,
-   "advRate": 3.5,
-   "played": 100,
-   "games": 100,
+   "winRate": 53.5,
+   "advRate": 9.4,
+   "played": 400,
+   "games": 400,
    "playedShare": 1,
-   "wins": 42.5,
-   "winRateAll": 42.5,
+   "wins": 214,
+   "winRateAll": 53.5,
    "adv": {
-    "played": 99,
-    "games": 100,
-    "playedShare": 0.99,
-    "wins": 3.5,
-    "rateAll": 3.5
+    "played": 400,
+    "games": 400,
+    "playedShare": 1,
+    "wins": 37.5,
+    "rateAll": 9.4
    },
    "band": [
     45,
     68
    ],
-   "verdict": "weak",
+   "verdict": "ok",
    "locked": true,
    "source": "pack",
    "startsAt0": false,
    "budget": {
-    "N": 32.89,
-    "S": 0,
-    "x1": 20.06,
-    "x2": 28.32,
-    "N2": 188.71,
+    "N": 36.39,
+    "S": 3.99,
+    "x1": 21.99,
+    "x2": 30.98,
+    "N2": 231,
     "ok": true
    },
-   "map": 32,
+   "map": 47,
    "rarityClass": "uncommon",
    "measuredAt": 1,
    "byPhase": {
     "cycle": [
-     60,
-     29
+     216,
+     116.5
     ],
     "day": [
-     29,
-     9.5
+     94,
+     47.5
     ],
     "night": [
-     11,
-     4
+     90,
+     50
     ]
    },
    "advByPhase": {
     "cycle": [
-     60,
-     2
+     216,
+     20
     ],
     "day": [
-     29,
-     1.5
+     94,
+     10.5
     ],
     "night": [
-     10,
-     0
+     90,
+     7
     ]
    },
-   "N": 32.89,
+   "N": 36.39,
    "scope": "extra",
-   "power": 23,
-   "expected": 42.5,
-   "forBudget": -19.5
+   "power": 31.5,
+   "expected": 44.8,
+   "forBudget": -13.3
   },
   {
    "id": "redwood-woodpecker",
@@ -61189,19 +61189,19 @@
    "attack": 2,
    "health": 3,
    "skills": [],
-   "winRate": 19.1,
-   "advRate": 1,
+   "winRate": 12.4,
+   "advRate": 1.7,
    "played": 400,
    "games": 400,
    "playedShare": 1,
-   "wins": 76.5,
-   "winRateAll": 19.1,
+   "wins": 49.5,
+   "winRateAll": 12.4,
    "adv": {
-    "played": 384,
+    "played": 390,
     "games": 400,
-    "playedShare": 0.96,
-    "wins": 4,
-    "rateAll": 1
+    "playedShare": 0.975,
+    "wins": 6.5,
+    "rateAll": 1.6
    },
    "band": [
     35,
@@ -61225,36 +61225,36 @@
    "byPhase": {
     "cycle": [
      216,
-     40
+     29
     ],
     "day": [
      94,
-     13.5
+     9.5
     ],
     "night": [
      90,
-     23
+     11
     ]
    },
    "advByPhase": {
     "cycle": [
-     207,
-     2
+     211,
+     4
     ],
     "day": [
-     90,
-     1
+     92,
+     2.5
     ],
     "night": [
      87,
-     1
+     0
     ]
    },
    "N": 22.03,
    "scope": "extra",
-   "power": 10.1,
+   "power": 7.1,
    "expected": 35.3,
-   "forBudget": -25.2
+   "forBudget": -28.2
   },
   {
    "id": "saiga",
@@ -61410,8 +61410,8 @@
    "N": 35.05,
    "scope": "extra",
    "power": 84.9,
-   "expected": 43.9,
-   "forBudget": 41,
+   "expected": 44,
+   "forBudget": 40.9,
    "ratedOn": "2026-11-30"
   },
   {
@@ -61421,76 +61421,77 @@
    "cost": 0,
    "wait": 1,
    "attack": 2,
-   "health": 6,
+   "health": 7,
    "skills": [
     "tide",
     "swarm"
    ],
-   "winRate": 57.8,
-   "advRate": 8.3,
+   "winRate": 67.5,
+   "advRate": 25.4,
    "played": 400,
    "games": 400,
    "playedShare": 1,
-   "wins": 231,
-   "winRateAll": 57.8,
+   "wins": 270,
+   "winRateAll": 67.5,
    "adv": {
     "played": 400,
     "games": 400,
     "playedShare": 1,
-    "wins": 33,
-    "rateAll": 8.3
+    "wins": 101.5,
+    "rateAll": 25.4
    },
    "band": [
     35,
     60
    ],
-   "verdict": "ok",
+   "verdict": "strong",
    "locked": true,
    "source": "pack",
    "startsAt0": false,
    "budget": {
-    "N": 19.75,
+    "N": 29.79,
     "S": 3.63,
-    "x1": 15.63,
-    "x2": 15.29,
-    "N2": 68.04,
+    "x1": 16.63,
+    "x2": 17.29,
+    "N2": 154.81,
     "ok": true
    },
-   "map": 13,
+   "map": 56,
    "rarityClass": "common",
    "measuredAt": 1,
    "byPhase": {
     "cycle": [
      216,
-     122.5
+     141.5
     ],
     "day": [
      94,
-     52.5
+     66.5
     ],
     "night": [
      90,
-     56
+     62
     ]
    },
    "advByPhase": {
     "cycle": [
      216,
-     16
+     55
     ],
     "day": [
      94,
-     10
+     23.5
     ],
     "night": [
      90,
-     7
+     23
     ]
    },
-   "N": 19.75,
-   "power": 33.1,
-   "expected": 33.7,
-   "forBudget": -0.6
+   "N": 29.79,
+   "scope": "extra",
+   "power": 46.5,
+   "expected": 40.4,
+   "forBudget": 6.1
   },
   {
    "id": "salvager-hermit-crab",
@@ -79752,7 +79753,7 @@
   "maxMap": 20,
   "rule": "card-obtain-maps.json map <= 20, plus unlisted faction / Starter / Base-source cards and unlisted (Map 0) cards the game hands out; --scope=all: also every other playable card (rows marked scope \"extra\": Map 21+, in no list, tokens, fields, pool candidates), left out of the advanced pool and the fit",
   "cards": 1012,
-  "maps0to20": 423,
+  "maps0to20": 422,
   "extraFrom": "CARDPOW3 2026-12-04: Maps 0-20 scope re-rated (fresh pool and fit), then every card a player can own past Map 20 (--scope=all --only); 312 rows no player can own kept from the report before (marked ratedOn)"
  },
  "env": {
@@ -80298,13 +80299,76 @@
    "cards": [
     "ancient-sloth-titan"
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "cinder-stoker"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "glass-frog"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "red-panda"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "salp"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "red-panda"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "cinder-stoker"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "glass-frog"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "glass-frog"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "sabretooth-fossil"
+   ]
   }
  ],
  "fit": {
   "formula": "expected = a + b × N",
-  "a": 20.535,
+  "a": 20.538,
   "b": 0.668,
-  "n": 408,
+  "n": 407,
   "r2": 0.077,
   "rmse": 17.8,
   "leftOut": [
