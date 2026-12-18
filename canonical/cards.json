@@ -1847,7 +1847,7 @@
     "icon": "\ud83e\udeb0",
     "cost": 0,
     "wait": 1,
-    "attack": 1,
+    "attack": 2,
     "health": 2,
     "effects": {
       "flying": true,
@@ -3421,7 +3421,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 10,
     "flavor": "Small, angry, and completely uninterested in which direction anyone else is running.",
     "locked": true,
     "archetypes": [
@@ -8590,7 +8590,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 10,
+    "health": 8,
     "archetypes": [
       "Volcanic"
     ],
@@ -13092,7 +13092,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 10,
+    "health": 8,
     "rarity": "rare",
     "species": [
       "Canid"
@@ -27508,7 +27508,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 13,
+    "health": 10,
     "archetypes": [
       "Chipmunk",
       "Village"
@@ -28492,7 +28492,7 @@
     "icon": "\ud83d\udc3f\ufe0f",
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 3,
     "health": 11,
     "rarity": "common",
     "species": [
@@ -50592,7 +50592,7 @@
     "icon": "\ud83d\udc1b",
     "cost": 1,
     "wait": 1,
-    "attack": 5,
+    "attack": 4,
     "health": 15,
     "rarity": "rare",
     "locked": true,
@@ -50623,7 +50623,7 @@
     "art": "art/cards/caddisfly-casemaker.png",
     "levelBonus": {
       "3": {
-        "health": 2
+        "attack": 1
       },
       "4": {
         "skills": {
@@ -50631,7 +50631,7 @@
         }
       },
       "7": {
-        "attack": 1
+        "health": 2
       },
       "10": {
         "health": 2,
