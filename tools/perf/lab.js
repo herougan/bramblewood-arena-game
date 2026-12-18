@@ -48,7 +48,7 @@ async function tap(pg, sel, mobile){ if(/handStrip|dropDiscard|rowMine|skipZone|
    if(mobile) await pg.tap(sel, {timeout: 20000}); else await pg.click(sel, {timeout: 20000}); }
 const pickCard = pg=> pg.evaluate(()=>{ const m = matchState, pl = m.players[1], c = pl.hand.find(h=> m.engine.canPlay(pl, h.defId, h.uid)); return c ? c.uid : (pl.hand[0] && pl.hand[0].uid); });
 const STEPS = [
-  {name: 'open-play', run: (pg, mo)=> tap(pg, '[data-hometab="play"]', mo)},
+  {name: 'open-play', run: (pg, mo)=> tap(pg, '[data-n3="road"]', mo) /* 2026-12-18 (TESTFIX1218D): UIUX1-C removed Home's Play hero; the bar's Map is the route to the maps */},
   {name: 'open-world', run: (pg, mo)=> tap(pg, '#conquestWorldBtn', mo)},
   {name: 'open-map', run: (pg, mo)=> tap(pg, '.conquest-map-item.tier-1', mo)},
   {name: 'select-node', run: (pg, mo)=> tap(pg, '.map-node.kind-skirmish', mo)},

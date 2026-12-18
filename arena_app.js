@@ -73019,7 +73019,7 @@ SKILL_DEFS.forEach(d=>{ if(!d || !/Grant$/.test(d.key)) return; const plain = d.
 // "+ Add Skill" entry, no editor row, no Codex entry. A card that has one keeps it (the editor's Save keeps a parameter beside its shot; the card text still
 // reads "Arrow 2 – bramble"). Which cards should drop theirs: decision ENG35-4.
 const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys(EN7_TIP_APP)));
-[PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(d && ENG35_RIDER_KEYS.has(d.key)){ d.hidden = true; d.eng35Rider = true; d.get = ()=> undefined; } }));
+[PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(d && ENG35_RIDER_KEYS.has(d.key)){ d.hidden = true; d.eng35Rider = true; d.get = ()=> undefined; } })); skillBookSeen._sp = null; // 2026-12-18 (TESTFIX1218D): the seen-skill split (PERFCODEX2) may have been built before these getters changed; drop it so a rider key is not met by a card that carries it
 // ENG39 (2026-11-09, decision DES2-3 a; docs/design/skill-plan-maps-0-20-2026-11-08.md section 3: "Retire Swift (on no card)"): Swift is Speed {kind: swift};
 // on no card, so it leaves "+ Add Skill" and the Version field (a card or saved deck that has it still reads it). Fights and prices unchanged.
 // 2026-11-24 (MAPUI2 #9, owner: "I can't see swift as a choice in ability selection"): Swift is pickable again (the hide line is gone; the picker lists it beside Speed)
