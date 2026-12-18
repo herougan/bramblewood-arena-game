@@ -79,7 +79,7 @@ async function browser(){
         out.clearN = document.querySelectorAll('.qn-note.is-clearable').length; const fl = notes.map(x=> x.classList.contains('is-clearable')); out.otherClear = fl.join().includes('false,true'); // all clearable ones come before any other
         return out; }, world);
       const t = w + 'px' + (world ? ' (world open)' : '');
-      ok(r.nodes >= 3, `${t}: nodes drawn (${r.nodes})`); ok(r.bars.includes('topbar-wrap'), `${t}: top bar found (${r.bars})`);
+      ok(r.nodes >= 2, /* 2026-12-19 (UIUX1-D2): the fog shows the current stop and the next */  `${t}: nodes drawn (${r.nodes})`); ok(r.bars.includes('topbar-wrap'), `${t}: top bar found (${r.bars})`);
       if(world) ok(r.bars.includes('conquest-maps') || w >= 900, `${t}: the map strip is counted as a bar (${r.bars})`);
       ok(r.cvBottom <= r.vh && r.cvTop >= 100, `${t}: the canvas sits on screen (${r.cvTop}..${r.cvBottom} of ${r.vh})`); ok(r.edgesOn, `${t}: the < > arrows are on screen`);
       ok(!r.clash.length, `${t}: no node under a bar: ${r.clash.join('; ')}`);
