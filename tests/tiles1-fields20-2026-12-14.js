@@ -32,14 +32,17 @@ const F3 = J('docs/design/field3-2026-12-01.json'), FL = F3._fields, MF = J('can
 const WANT = {gatorChannels:{gatorChannels:2}, stalactites:{stalactites:25}, timberfall:{timberfall:25}, mudFlats:{mudFlats:2, tide:true}, highBranches:{highBranches:2}, desertChill:{desertChill:true}};
 Object.entries(WANT).forEach(([f, r])=> ok(FL[f] && JSON.stringify(FL[f].rules) === JSON.stringify(r) && FL[f].built, `1. field ${f}: ${JSON.stringify(r)}`));
 ok(!FL.caveIn && !Object.values(MF).some(m=> m.map <= 40 && (m.pool.includes('caveIn') || Object.values(m.fights).some(f=> f.fields.includes('caveIn')))), '1. Cave-in is gone from Maps 0-40 (Stalactites replace it)');
-const POOL = {mf:['twilight', 'midsummer', 'rain'], mw:['gatorChannels', 'cypressKnees', 'fog', 'tide'], mu:['sporeCloud', 'funkySpores', 'longNight', 'rain'], m4:['dark', 'stalactites', 'sulphurFumes', 'echoes'],
-  mr:['timberfall', 'fernThicket', 'fog', 'rain', 'timberFair'], mk:['mudFlats', 'tide', 'mangroveRoots', 'fog'], m2:['slippery', 'tide', 'dark'], m7:['awash', 'tide', 'thunderstorm'],
+// 2026-12-19 (FIELDFIX1, decision FIELDFIX1-1, the owner's rules 12-03 / 12-06): Map 1 Twilight -> Restless Sky (Twilight names Nocturnal, Map 7),
+// Map 9 -Sulphur Fumes (names Dry, Map 19) +Thick Fog, Map 12 -Fern Thicket (names Evasive, Map 15) +Thunderstorm; was his TILES1 list for these three
+const POOL = {mf:['restless', 'midsummer', 'rain'], mw:['gatorChannels', 'cypressKnees', 'fog', 'tide'], mu:['sporeCloud', 'funkySpores', 'longNight', 'rain'], m4:['dark', 'stalactites', 'echoes', 'fog'],
+  mr:['timberfall', 'fog', 'rain', 'timberFair', 'thunderstorm'], mk:['mudFlats', 'tide', 'mangroveRoots', 'fog'], m2:['slippery', 'tide', 'dark'], m7:['awash', 'tide', 'thunderstorm'],
   ml:['tallGrass', 'midsummer', 'windy'], my:['highBranches', 'undergrowth', 'lianas', 'rain'], mpd:['mirage', 'desertChill', 'heatwave2', 'quicksand']};
 Object.entries(POOL).forEach(([mid, p])=>{ const m = MF[mid]; if(!ok(m, `1. ${mid} in the file`)) return; ok([...m.pool].sort().join() === [...p].sort().join(), `1. Map ${m.map} ${m.name}: pool ${p.join(', ')} (${m.pool.join(', ')})`);
   ok(Object.values(m.fights).every(f=> f.fields.every(x=> p.includes(x))), `1. Map ${m.map}: every fight plays its pool's fields`);
   const own = p[0]; if(['gatorChannels', 'stalactites', 'timberfall', 'mudFlats', 'highBranches', 'desertChill', 'tallGrass'].includes(own)) ok(Object.values(m.fights).filter(f=> f.fields.includes(own)).length >= 3, `1. Map ${m.map}: its own ${own} plays in 3+ fights`); });
 ok(MF.mh.name === 'Briar Garden', '1. Map 10 is "Briar Garden" (was The Briar Glade)');
-ok(JSON.stringify(MF.mtg.pool) === JSON.stringify(['rain', 'windy', 'timberFair']), '1. Map 11 (the orchard) is untouched: Windfall, Harvest Moon, Wasp Nest wait for TILES1-8 / -9');
+// 2026-12-19 (FIELDFIX1-1): Seasons is the orchard's own field until Windfall, Harvest Moon and Wasp Nest are built (TILES1-8 / -9)
+ok(JSON.stringify(MF.mtg.pool) === JSON.stringify(['rain', 'windy', 'timberFair', 'seasons']), '1. Map 11 (the orchard): its three fields and Seasons (FIELDFIX1); Windfall, Harvest Moon, Wasp Nest wait for TILES1-8 / -9');
 { const r = (mid, k)=> G.fightRules(mid, G.CONQUEST_MAPS.find(m=> m.id === mid).nodes.find(x=> x.key === k));
   ok(r('m4', '8-8').stalactites === 50 && r('m4', '8-8').dark === 'pitch' && !r('m4', '8-8').landslide, '1. the Caves boss: Stalactites 1 in 2 (was Cave-in 50) and Pitch Black');
   ok(r('mpd', '18-A-9').heatLevel === 3 && r('mpd', '18-A-9').quicksand === 3 && r('mpd', '18-A-1').desertChill === true && r('mpd', '18-A-2').heatLevel === 2 && !r('mpd', '18-A-3').sandstorm, '1. the Pale Desert: Desert Chill, Scorching II, no Sandstorm; the finale tunes Scorching III');
