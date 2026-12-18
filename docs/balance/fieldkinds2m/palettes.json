@@ -1,0 +1,156 @@
+{
+ "_meta": {
+  "about": "FIELDKINDS2-M palettes: the field kinds each Map 21-40 may use (pick.js chooses per fight within them); one reason a map. Maps 0-20 use the FIELDKINDS1 proposal only (kept or dropped by fight)."
+ },
+ "maps": {
+  "21": {
+   "palette": [
+    "wolfMoon",
+    "thickFur"
+   ],
+   "reason": "Near its line (-3): the proposal kept where it keeps a fight in band; out on 21-2 / 21-4, already too hard."
+  },
+  "22": {
+   "palette": [
+    "thickFur"
+   ],
+   "reason": "In band: thickFur (CPU 80% Tundra) cost 15 points and pushed 4 fights out; kept on 22-2 / 22-4 only, which have room."
+  },
+  "23": {
+   "palette": [
+    "crabShell",
+    "awayChill"
+   ],
+   "reason": "In band: crabShell kept (no measurable bite); awayChill on 23-5, the one fight above band."
+  },
+  "24": {
+   "palette": [
+    "stormFlyers",
+    "homeTithe"
+   ],
+   "reason": "stormFlyers kept on 24-2 / 24-4 (24-4 into band); off 24-1 (it helped the player there); homeTithe on 24-3, above band."
+  },
+  "25": {
+   "palette": [
+    "homeArmor",
+    "awayWet"
+   ],
+   "reason": "Too easy (+12): the proposal pair together took the storm fights 35-65 points down; split by fight: awayWet on two storm fights, homeArmor on two calm ones, none on the in-band four."
+  },
+  "26": {
+   "palette": [
+    "caveArmor",
+    "tunnelers",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+19): the proposal pair crushed 26-1 / 26-5 (to 40 / 3); kept on 26-3 / 26-7 only, caveArmor alone on 26-2, homeTithe on 26-4 / 26-6."
+  },
+  "27": {
+   "palette": [
+    "homeArmor",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+15): rustRain and homeHardy did nothing measurable; homeArmor / homeTithe by fight on the four fights above band."
+  },
+  "28": {
+   "palette": [
+    "desertHardy",
+    "homeArmor",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+14): desertHardy kept (no bite, CPU 20% Desert); homeArmor / homeTithe on the three fights far above band."
+  },
+  "29": {
+   "palette": [
+    "desertHardy"
+   ],
+   "reason": "Near its line (-4): desertHardy kept except 29-3 / 29-7, where it moved the fight away from target."
+  },
+  "30": {
+   "palette": [
+    "homeRaptors",
+    "awayChill",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+29): tarStuck hurt both sides alike (30-5 got easier); homeRaptors (CPU 28% Flyers) and awayChill / homeTithe by fight. 30-1 / 30-7 stay over 85: deck-level."
+  },
+  "31": {
+   "palette": [
+    "tunnelers",
+    "homeTithe",
+    "homeArmor"
+   ],
+   "reason": "Near its line (+4) with two trivial fights: tunnelers kept where in band; homeTithe on 31-1, homeArmor + homeTithe on 31-2 (99%)."
+  },
+  "32": {
+   "palette": [
+    "homeNightRaid",
+    "awayChill",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+25): homeNightRaid alone on 32-4, homeTithe on 32-1, awayChill + homeTithe on the three fights over 90%; the proposal pair crushed 32-3 (63 -> 28)."
+  },
+  "33": {
+   "palette": [
+    "kelpCover",
+    "homeTithe"
+   ],
+   "reason": "In band: kelpCover kept except 33-1 / 33-4 (pushed out); homeTithe on 33-2, above band."
+  },
+  "34": {
+   "palette": [
+    "frogChorus",
+    "homeArmor"
+   ],
+   "reason": "In band: frogChorus kept (no bite); homeArmor on 34-5, above band."
+  },
+  "35": {
+   "palette": [
+    "nightFangs",
+    "awayChill",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+17): nightFangs kept (no Snakes or Spiders in either deck); awayChill on 35-4 / 35-5, awayChill + homeTithe on the boss (81%)."
+  },
+  "36": {
+   "palette": [
+    "homeArmor",
+    "homeTithe",
+    "awayChill"
+   ],
+   "reason": "Too easy (+28): the proposal pair crushed the in-band elites (43 / 37 -> 3 / 4); now only on the fights above band, homeTithe alone on 36-1 / 36-7, awayChill + homeTithe on 36-5. 36-2 / 36-3 stay over 85: deck-level."
+  },
+  "37": {
+   "palette": [
+    "thickFur",
+    "awayChill",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+14): thickFur (CPU 86% Tundra) pushed 3 in-band fights out; kept on 37-4 / 37-7; awayChill on 37-1, awayChill + homeTithe on 37-5 (98%)."
+  },
+  "38": {
+   "palette": [
+    "thickFur",
+    "homeArmor",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+21): thickFur kept (no bite, CPU 15% Tundra); homeArmor on three fights above band, homeArmor + homeTithe on the mini-boss (72% vs 21)."
+  },
+  "39": {
+   "palette": [
+    "emberKin",
+    "homeTithe",
+    "homeArmor"
+   ],
+   "reason": "Too easy (+29): emberKin (CPU 50% Volcanic) kept where it lands in band; homeTithe / homeArmor where more is needed. 39-7 is a challenge fight off the file: unchanged."
+  },
+  "40": {
+   "palette": [
+    "emberKin",
+    "awayChill",
+    "homeTithe"
+   ],
+   "reason": "Too easy (+27): emberKin kept on its in-band fights; with awayChill or homeTithe on the fights above band, awayChill + homeTithe on the bosses and 40-1."
+  }
+ }
+}
