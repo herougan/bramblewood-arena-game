@@ -97,7 +97,7 @@ function skillShapedTo(idOrCard, key) {
 function bandTierOf(mapId) {
   const G = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, byId = id => G.CONQUEST_MAPS.find(m => m.id === id);
   const unlock = id => { const m = byId(id); if (!m) return null; if (!m.sub) return G.mapNumberOf(id); const a = m.entry && m.entry.afterMapCleared; return Math.max(G.mapNumberOf(id) || 0, a ? unlock(a) || 0 : 0); };
-  const n = unlock(mapId); return n == null ? null : n <= 6 ? 1 : n <= 13 ? 2 : n <= 20 ? 3 : 4;
+  const n = unlock(mapId); return n == null ? null : G.packTierOfMapNumber(n); // 2026-12-18 (FIXB-DATA): PACKS3b's schedule
 }
 // 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56 "assign the cards, redesign, balance"): the 0-40 skill plan swapped skills on ~245 cards, each with a dated
 // line "2026-12-12 (SKMAP1-CARDS, ...): <why> (effects {before} -> {after})". skmap1Swapped(id, key): that line took `key` off the card (it held it before,

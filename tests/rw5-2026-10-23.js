@@ -29,7 +29,7 @@ const outOfPlay = c=> /on no list \(out of play\)/.test(c.creatorNote || '') && 
 const basic = cards.filter(c=> live(c) && !outOfPlay(c) && c.source && c.source.kind === 'pack' && +c.source.tier >= 1 && +c.source.tier <= 4);
 const mapById = {}; G.CONQUEST_MAPS.forEach(m=> mapById[m.id] = m);
 const unlock = id=>{ const m = mapById[id]; if(!m) return null; if(!m.sub) return G.mapNumberOf(id); const a = m.entry && m.entry.afterMapCleared; return Math.max(G.mapNumberOf(id) || 0, a ? unlock(a) || 0 : 0); };
-const tierOf = n=> n <= 6 ? 1 : n <= 13 ? 2 : n <= 20 ? 3 : 4;
+const tierOf = n=> G.packTierOfMapNumber(n) /* 2026-12-18 (FIXB-DATA): PACKS3b's PACK_SCHEDULE (Pack 2 = Maps 7-12), not the old 7-13 band */;
 ok(basic.length > 150, `1. live basic-pack cards (${basic.length})`);
 // 2026-10-29 RELFIX3: since PACK1 a basic-pack card's map is its first map list (cardFirstMapList), not source.map; LISTFIX1 (APPLY1-4) gave
 // the listed cards with no source their first map's pack without a source.map (ant-hill, owl-sentinel, ...). So: a map from either
