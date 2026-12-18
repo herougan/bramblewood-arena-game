@@ -1215,7 +1215,6 @@
     "echoes"
    ],
    "8-6": [
-    "dark",
     "fog"
    ],
    "8-7": [
@@ -1332,7 +1331,7 @@
    "fog",
    "rain",
    "timberFair",
-   "windy"
+   "thunderstorm"
   ],
   "fights": {
    "13-1": [
@@ -1348,7 +1347,7 @@
    ],
    "13-4": [
     "timberfall",
-    "windy"
+    "thunderstorm"
    ],
    "13-5": [
     "timberfall",
@@ -1750,7 +1749,8 @@
   "pool": [
    "frozen",
    "longNight",
-   "consternation"
+   "consternation",
+   "fog"
   ],
   "fights": {
    "16-1": [
@@ -1779,9 +1779,14 @@
    "node": "16-7",
    "picks": [
     "frozen",
-    "longNight"
+    "longNight",
+    "fog"
    ],
-   "tuned": {}
+   "tuned": {
+    "frozen": {
+     "frostCount": 2
+    }
+   }
   }
  },
  "22": {
@@ -1894,7 +1899,7 @@
    "node": "11-A-4",
    "picks": [
     "thunderstorm",
-    "prairieGrass",
+    "gale",
     "rain"
    ],
    "tuned": {
@@ -2005,8 +2010,8 @@
     "wolfHowl"
    ],
    "65-3": [
-    "windy",
-    "wolfHowl"
+    "slippery",
+    "windy"
    ],
    "65-4": [
     "rain"
@@ -2016,8 +2021,8 @@
     "wolfHowl"
    ],
    "65-6": [
-    "rain",
-    "windy"
+    "windy",
+    "wolfHowl"
    ]
   },
   "boss": {
@@ -2037,12 +2042,12 @@
    "heatwave",
    "windy",
    "tunnelWind",
-   "midsummer"
+   "fog"
   ],
   "fights": {
    "66-1": [
     "heatwave",
-    "midsummer"
+    "tunnelWind"
    ],
    "66-2": [
     "windy"
@@ -2052,7 +2057,7 @@
     "windy"
    ],
    "66-4": [
-    "midsummer"
+    "fog"
    ],
    "66-5": [
     "heatwave"
@@ -2250,7 +2255,7 @@
    "dark",
    "tide",
    "twilight",
-   "slippery"
+   "crushingDepths"
   ],
   "fights": {
    "70-1": [
@@ -2261,15 +2266,14 @@
     "twilight"
    ],
    "70-3": [
-    "tide",
+    "crushingDepths",
     "twilight"
    ],
    "70-4": [
     "tide"
    ],
    "70-5": [
-    "slippery",
-    "tide"
+    "crushingDepths"
    ],
    "70-6": [
     "tide",
@@ -2333,8 +2337,7 @@
   "pool": [
    "dark",
    "stranglerFig",
-   "jungleDusk",
-   "midsummer"
+   "jungleDusk"
   ],
   "fights": {
    "29-1": [
@@ -2345,7 +2348,7 @@
     "jungleDusk"
    ],
    "29-3": [
-    "midsummer",
+    "dark",
     "jungleDusk"
    ],
    "29-4": [
@@ -2376,7 +2379,7 @@
    "sulphurFumes",
    "glowingFungi",
    "fog",
-   "crushingDepths"
+   "lavaSpout"
   ],
   "fights": {
    "71-1": [
@@ -2385,7 +2388,7 @@
    ],
    "71-2": [
     "fog",
-    "crushingDepths"
+    "lavaSpout"
    ],
    "71-3": [
     "sulphurFumes",
