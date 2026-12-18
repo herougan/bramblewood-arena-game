@@ -27,8 +27,8 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     const errs = [];
     // before Tutorial Part 1: no tab, no note, the sub-tab falls back to Conquest
     let pg = await b.newPage({viewport: {width: w, height: 860}, reducedMotion: 'reduce'}); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SPLASH); await pg.goto(url); await pg.waitForTimeout(1200);
-    const pre = await pg.evaluate(()=>{ playSubTab = 'expedition'; return {open: expeditionOpen(), tab: nav1PlayTabs().includes('expedition'), note: expeditionHomeNoteHTML()}; });
-    ok(!pre.open && !pre.tab && pre.note === '', w + ' px: the Expedition is closed before Tutorial Part 1 (tab and note hidden)');
+    const pre = await pg.evaluate(()=>{ playSubTab = 'expedition'; return {open: expeditionOpen(), tab: nav1PlayTabs().includes('expedition'), note: homePlaces().some(p=> p.k === 'exp')}; });
+    ok(!pre.open && !pre.tab && !pre.note, w + ' px: the Expedition is closed before Tutorial Part 1 (tab and note hidden)');
     await pg.close();
     // a guest after Tutorial Part 1
     pg = await b.newPage({viewport: {width: w, height: 860}, reducedMotion: 'reduce'}); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SPLASH + DONE); await pg.goto(url); await pg.waitForTimeout(1300);

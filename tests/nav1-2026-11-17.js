@@ -23,9 +23,9 @@ ok(/'dr'/.test(fn('nav1PlayPage')) && /'arena'/.test(fn('nav1PlayPage')), 'Play 
 ok(/nav1PlayTabs\(\)\.length > 1/.test(fn('renderPlay')) && /id="ui14MapNavBtn"/.test(tpl) && /key: 'dungeons'/.test(app.slice(app.indexOf('const NAV4_T2')))  /* 2026-11-27 (UISWEEP3): the bar's 🗺️ and the slot's 🐲 */, 'each Play page shows its own tabs; the corner cluster reaches Conquest and Dungeons & Raids');
 // main menu
 const home = fn('renderHome');
-ok(/homeV2HTML\(/.test(home) && !/note-nest|note-inv|note-paths|homeCodexBtn/.test(home) && /'nest'|nest:/.test(fn('homeTrayHTML')) , 'Home (UIUX1-C): ribbon, sheet, chips and a tray of places; the notes are in the More sheet; the Codex is a place');
+ok(/homeV2HTML\(/.test(home) && !/note-nest|note-inv|note-paths|homeCodexBtn/.test(home) && /_t\('Camp'\)/.test(fn('homeV2HTML')) , 'Home (UIUX1-C): ribbon, sheet, chips and a tray of places; the notes are in the More sheet; the Codex is a place');
 { const v2 = fn('homeV2HTML'); ok(/'codex', 'codex'/.test(v2) && /id: 'homeRaidBtn'/.test(v2) && /id: 'homeArenaBtn'/.test(v2) && /'deck', 'camp'/.test(v2) && /'shop', 'shop'/.test(v2), 'Home places: Arena, Dungeons & Raids, Camp, Shop, Codex, and the fight sheet for Play'); }
-ok(/#view-home \.home-notes\{display:flex;/.test(tpl) && /#view-home \.home-notes > \.home-note, #view-home \.home-notes > \.home-note-wrap\{position:relative;/.test(tpl), 'CSS: the board pins every note in the flow');
+ok(/html:not\(\[data-layout="A"\]\) \.hv2-more\{display:grid/.test(tpl) && !/home-notes/.test(tpl), 'CSS: B and C show the tray\'s ⋯; the old note board is gone');
 const css = tpl.slice(tpl.indexOf('(package NAV1, owner 23:43)'), tpl.indexOf('.nav1-shop-tabs .btn'));
 ok(css && !/:has\(|filter:|#[0-9a-fA-F]{3,6}\b/.test(css.replace(/#view-home/g, '')), 'NAV1 CSS: tokens only, no :has(), no filter');
 // texts

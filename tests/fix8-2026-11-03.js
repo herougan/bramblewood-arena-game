@@ -106,7 +106,7 @@ const fn = name=>{ let i = src.indexOf(`\nfunction ${name}(`); if(i < 0) throw n
   ok(/body > \.speech-bubble/.test(fn('endMatch')), 'minor 3: leaving a fight clears its last speech bubble');
   ok(/waited < 5000/.test(fn('wireWinLossRewardAnim')), 'minor 7: the reward count starts after 5 s at most');
   ok(/mapLockReason\(firstLocked, progress\)/.test(src), 'minor 8: the locked map\'s tip names the fights still to win');
-  ok(/playMap = map\.id/.test(fn('homeTileDetails')) && /data-fix8map/.test(src) && /conquestSelectedMap = pm\.id/.test(src), 'minor 9: Home\'s Play opens the map its "Next" fight is on');
+  ok(/startConquestMatch\(nf\.map\.id, nf\.node\.key/.test(fn('renderHome')) && /return \{map, node: vis\[at\]\.n/.test(fn('homeNextFight')), 'minor 9: Home\'s Fight starts the map fight its "Next stop" sheet shows (UIUX1-C)');
   ok(/isMapUnlocked\(map, loadConquestProgress\(\)\)\) \)?;? ?\}catch|!map\.reserved && isMapUnlocked/.test(src), 'minor 12: the Battlefield list holds only maps you can open (no Reserved ones)');
   ok(/@media \(max-width:560px\)\{ \.tip-ticker\{min-height:5\.8em;\} \}/.test(css), 'minor 13: the tip ticker has room for three lines at 390');
 }

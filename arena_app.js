@@ -401,15 +401,19 @@ function iconBarHTML(o){
   const btn = (k, extra)=> `<button type="button" class="ib-btn" data-ib="${k}" ${k === 'filters' && o.filters.id ? `id="${o.filters.id}" ` : ''}aria-label="${escapeAttr(lab[k])}" title="${escapeAttr(lab[k])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IB_SVG[k]}</svg>${extra || ''}</button>`;
   return `<div class="ib-bar${o.search && o.search.open ? ' ib-search-open' : ''}">${o.primary ? `<div class="ib-primary">${o.primary}</div>` : ''}<div class="ib-icons">${o.search ? `<span class="ib-search">${o.search.html}</span>${btn('search')}` : ''}${o.sort ? btn('sort') : ''}${o.filters ? btn('filters', o.filters.count ? `<b class="cx-fcount ib-badge">${o.filters.count}</b>` : '') : ''}${o.overflow ? btn('more') : ''}</div></div>`;
 }
+// 2026-12-18 (UIUX1-C fix): the long-press label bubble, shared by the icon bars and Home's tray; returns a "was it a long press" checker (clears itself)
+function wireLongPressLabel(b){
+  let t = null, pressed = false;
+  const bubble = ()=>{ pressed = true; const e = document.createElement('div'); e.className = 'ib-bubble'; e.setAttribute('role', 'status'); e.textContent = b.getAttribute('aria-label'); b.appendChild(e); setTimeout(()=> e.remove(), 1400); };
+  b.addEventListener('pointerdown', ()=>{ pressed = false; clearTimeout(t); t = setTimeout(bubble, 450); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev=> b.addEventListener(ev, ()=> clearTimeout(t)));
+  b.addEventListener('contextmenu', e=>{ if(pressed) e.preventDefault(); });
+  return ()=>{ const was = pressed; pressed = false; return was; };
+}
 function wireIconBar(root, h){
-  let pressed = false;
   root.querySelectorAll('.ib-btn').forEach(b=>{
-    let t = null; const k = b.dataset.ib;
-    const bubble = ()=>{ pressed = true; const e = document.createElement('div'); e.className = 'ib-bubble'; e.setAttribute('role', 'status'); e.textContent = b.getAttribute('aria-label'); b.appendChild(e); setTimeout(()=> e.remove(), 1400); };
-    b.addEventListener('pointerdown', ()=>{ pressed = false; clearTimeout(t); t = setTimeout(bubble, 450); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev=> b.addEventListener(ev, ()=> clearTimeout(t)));
-    b.addEventListener('contextmenu', e=>{ if(pressed) e.preventDefault(); });
-    b.addEventListener('click', ()=>{ if(pressed){ pressed = false; return; } if(k === 'search'){ const bar = b.closest('.ib-bar'); bar.classList.toggle('ib-search-open'); const i = bar.querySelector('.ib-search input'); if(bar.classList.contains('ib-search-open') && i) i.focus(); } else if(h && h[k === 'more' ? 'overflow' : k]) h[k === 'more' ? 'overflow' : k](b); });
+    const k = b.dataset.ib, wasLong = wireLongPressLabel(b);
+    b.addEventListener('click', ()=>{ if(wasLong()) return; if(k === 'search'){ const bar = b.closest('.ib-bar'); bar.classList.toggle('ib-search-open'); const i = bar.querySelector('.ib-search input'); if(bar.classList.contains('ib-search-open') && i) i.focus(); } else if(h && h[k === 'more' ? 'overflow' : k]) h[k === 'more' ? 'overflow' : k](b); });
   });
 }
 let filterSheetCur = null;
@@ -25451,7 +25455,7 @@ function questDoneDrop(n){
   if(!(n > 0)) return;
   questDonePending += n; clearTimeout(questDoneTimer); // a fight's several counters land as one note
   const go = ()=>{ const k = questDonePending; questDonePending = 0; try{ const F = window.FX && window.FX.F; if(!F || !F.errandOffer || reducedMotion() || fxLevel() === 'none') return;
-    const b = document.getElementById('homeQuestsBtn'), on = b && b.offsetParent && currentTab === 'home';
+    const b = (currentTab === 'home' && document.getElementById('homeChipClaim')) || document.querySelector('.topbar-wrap'), on = b && b.offsetParent; // 2026-12-18 (UIUX1-C): the Home chip, else the bar
     F.errandOffer(on ? b : null, {text: k > 1 ? `${k} quests done!` : 'Quest done!'}); try{ SoundKit.pageTurn && SoundKit.pageTurn(); }catch(e){} }catch(e){} };
   questDoneTimer = setTimeout(go, (typeof matchState !== 'undefined' && matchState) ? 2200 : 300);
 }
@@ -36774,12 +36778,6 @@ function expeditionAct(a, b){
   else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
   else if(a === 'share'){ const run = expeditionLoad().run; if(run){ try{ navigator.clipboard.writeText(run.seed).catch(()=>{}); }catch(e){} showToast(TX('ui.ex-seed', {seed: run.seed}), 'good'); } return; }
   draw();
-}
-// Home's pinned note: the run in progress, else today's road.
-function expeditionHomeNoteHTML(){
-  if(!expeditionOpen()) return '';
-  const run = expeditionLoad().run, live = run && !run.over, sub = live ? TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}) : TX('ui.ex-daily');
-  return `<button type="button" class="home-note note-exp" id="homeExpBtn" title="${escapeAttr(TX('ui.ex-title'))}"><i class="pin" aria-hidden="true">📌</i><b>📌 ${escapeHtml(TX('ui.ex-title'))}</b><small>${escapeHtml(sub)}</small></button>`;
 }
 // ROGUE5 (2026-12-16): another fight may not quietly replace a paused Expedition fight (it would count as lost): ask first; true = asked, the caller stops and go() runs on OK.
 let expGuardSkip = false; // true while a confirmed start runs, so the starts inside it do not ask again
@@ -64384,25 +64382,6 @@ async function forgePrestige(btn){
     return forgeSmithAnimation(beforeHTML, afterHTML, true); }); }catch(e){}
   forgeBusy = false; renderForge();
 }
-/* ---- Home landing page (2026-09-20, per explicit request: "Have a 'Home' landing page...
-   contains the Play, Deck, Codex" + "Shop (in main nav)" + "Settings and Profile button will be
-   ...below the Codex button... share a row") — this REPLACES the old always-visible topbar tab
-   strip (Codex/Play/Forge/Simulator) as the app's primary navigation. Forge lives inside Codex
-   now (see codexShell above) and the Simulator lives inside the new Deck section (below); Home
-   itself just has four big section buttons plus a Settings/Profile row underneath. ---- */
-function homeTileDetails(){
-  const out = {};
-  try{
-    const p = loadConquestProgress();
-    for(const map of CONQUEST_MAPS){ if(!isMapUnlocked(map, p)) continue; const i = map.nodes.findIndex((n, k)=> n.kind!=='tutorial' && isNodeVisible(map, n, k, p) && !p.completed.includes(conquestNodeId(map.id, n.key))); if(i >= 0){ out.play = `Next: ${map.nodes[i].icon||''} ${map.nodes[i].name}`; out.playMap = map.id; /* 2026-11-03 (FIX8, QA2 minor 9) */ break; } }
-  }catch(e){}
-  try{ const d = (myDecks||[]).find(x=> x.id===activeDeckId); out.deck = `${(d && d.name) || 'Your deck'} · ⚔ ${mainDeckLevel(myDeckCounts, myLeaderId) || 1}`; }catch(e){}
-  try{ const defs = getCardDefs(), ids = Object.keys(defs).filter(id=> !defs[id].test && !defs[id].token && !isHofVariant(defs[id])); out.codex = (()=>{ const c = collectionStats(); return `${c.owned} / ${c.total} cards`; })(); }catch(e){}
-  try{ const owned = Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length; out.nest = owned ? `${owned} card${owned===1?'':'s'} collected` : 'Win cards to fill it'; }catch(e){}
-  try{ const packs = (typeof SHOP_PACKS_DEFAULT!=='undefined' ? SHOP_PACKS_DEFAULT : []).filter(x=> packOnSale(x) && x.cost && x.cost.gold); if(packs.length){ const c = Math.min(...packs.map(x=> x.cost.gold)); out.shop = `Packs from ${c}\u00a0🍁`; } }catch(e){}
-  try{ const live = liveRaidDefs(); if(live.length) out.raid = live.length >= 2 ? `${live.length} bosses this week` : `This week: ${live[0].name}`; }catch(e){}
-  return out;
-}
 // Community page (2026-10-10, user: "Clicking community should jump you straight to a community page. Over there, then
 // you can switch between the different options."): Ranking, Friends and Guild share one switcher above whichever is open.
 // 2026-10-15 (user, on a screenshot of the bar: "This bar does not look very good. Friends should be the default section."): Friends
@@ -64421,12 +64400,11 @@ function syncCommunityTabs(tab){
   bar.hidden = false;
   bar.querySelectorAll('[data-commtab]').forEach(b=> b.onclick = ()=> switchTab(b.dataset.commtab));
 }
-// 2026-12-18 (UIUX1-C, owner pick 12-16 22:59 Home v2 1 / 7 / 8 / 10): Home is the road ribbon (the next stops over the map's ground), the next fight's sheet (three enemy cards, a flavour line, the reward, the cost, one gold Fight),
-// live chips (raid health, egg timer, ready to claim) and a tray of painted places. The list of 7 lives in the More sheet (homePlaces). The sheet is a function so the map's node panel can use it later (UIUX1-D).
+// 2026-12-18 (UIUX1-C, owner pick 12-16 22:59): Home v2 = road ribbon, next fight's sheet, live chips, tray of places; the list of 7 is in More (homePlaces); fightSheetHTML is reusable (UIUX1-D).
 function homeNextFight(){
   try{
     const p = loadConquestProgress();
-    for(const map of CONQUEST_MAPS){ if(!isMapUnlocked(map, p)) continue;
+    for(const map of mainConquestMaps()){ if(!isMapUnlocked(map, p)) continue; // the road's own maps, in road order (never a side map or a daily dungeon)
       const vis = map.nodes.map((n, k)=> ({n, k})).filter(x=> x.n.kind !== 'tutorial' && isNodeVisible(map, x.n, x.k, p));
       const at = vis.findIndex(x=> !p.completed.includes(conquestNodeId(map.id, x.n.key)));
       if(at >= 0){ const all = map.nodes.filter(n=> n.kind !== 'tutorial'), from = all.indexOf(vis[at].n); // the stops after it that the map still hides show as unnamed dots
@@ -64464,7 +64442,7 @@ function homeChipsHTML(){
   return out.length ? `<div class="hv2-chips">${out.join('')}</div>` : '';
 }
 function homeTrayHTML(places){
-  const sp = {arena: 'arena', raid: 'raid', dungeon: 'dungeon', camp: 'nest', shop: 'market', codex: 'forge'};
+  const sp = {arena: 'arena', raid: 'raid', dungeon: 'dungeon', camp: 'nest', shop: 'market', forge: 'forge'}; // Codex has no art of its own (📖); the Forge keeps forge.png
   return `<nav class="hv2-tray" aria-label="${escapeAttr(TX('ui.uiux1c-places'))}">${places.map(p=> `<button type="button" class="hv2-place" ${p.id ? `id="${p.id}"` : `data-hometab="${p.tab}"`} aria-label="${escapeAttr(p.label)}" title="${escapeAttr(p.label)}">${areaSpriteHTML(sp[p.art], p.ico)}</button>`).join('')}<button type="button" class="hv2-place hv2-more" id="homeMoreBtn" aria-label="${escapeAttr(TX('ui.uiux1a-more'))}" title="${escapeAttr(TX('ui.uiux1a-more'))}"><span aria-hidden="true">⋯</span></button></nav>`;
 }
 // the list of 7 (and what used to sit beside it) for the More sheet: what is open, with a count where there is something to claim
@@ -64485,33 +64463,18 @@ function homeV2HTML(o){
   const nf = homeNextFight(), places = [], add = (tab, art, ico, label)=>{ if(tabOpen(tab)) places.push({tab, art, ico, label}); };
   if(o.arenaHome) places.push({id: 'homeArenaBtn', art: 'arena', ico: '🏟️', label: _t('Arena')});
   if(o.raidHome || o.dgHome) places.push({id: 'homeRaidBtn', art: o.raidHome ? 'raid' : 'dungeon', ico: '🐲', label: o.drLabel});
-  if(nav3Layout() === 'C' && tabOpen('forge')) places.push({id: 'homeForgeBtn', art: 'codex', ico: '🔨', label: _t('Forge')}); // layout C keeps its Forge place
+  if(nav3Layout() === 'C' && tabOpen('forge')) places.push({id: 'homeForgeBtn', art: 'forge', ico: '🔨', label: _t('Forge')}); // layout C keeps its Forge place
   add('deck', 'camp', '⛺', _t('Camp')); add('shop', 'shop', '🛒', _t(merchantsUnlocked().length >= 2 ? 'Shops' : 'Shop')); add('codex', 'codex', '📖', _t('Codex'));
-  const play = nf ? fightSheetHTML(nf.map, nf.node, o.rejoin ? {id: 'homeRejoinBtn', label: _t('Continue'), sub: o.rejoin} : {})
+  const cont = `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" id="homeRejoinBtn"><span>${escapeHtml(_t('Continue'))} ▶️</span><small>${escapeHtml(o.rejoin || '')}</small></button></section>`; // a paused fight never loses Continue
+  const play = o.rejoin ? cont : nf ? fightSheetHTML(nf.map, nf.node)
     : `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" data-hometab="play"><span>${escapeHtml(_t('Play'))} ⚔️</span></button></section>`;
   return `<div class="hv2">${nf ? homeRibbonHTML(nf) : ''}${play}${homeChipsHTML()}${homeTrayHTML(places)}</div>`;
 }
 function renderHome(){
-  // Home (2026-10-03, D1 — explicit: "Play has to be the biggest button - maybe its own 1x2, the rest
-  // can be 2x2" + "I don't want too many menu items"): the global header (energy, profile chip, ⚙)
-  // now shows here too, so Settings/Profile/Admin/Workshop left Home. Play is the hero; Deck, Codex,
-  // Shop and Nest are a 2×2 grid; Quests and Community (Ranking/Friends/Guild) are the only extras.
   const root = document.getElementById('view-home');
-  // 2026-10-08 (user: "the main page looks a bit boring; don't put quests as a button like that"):
-  // every tile carries one live detail line, and Quests / Community are notes pinned to the board.
-  const sub = homeTileDetails();
-  const big = (tab, ico, label)=> tabOpen(tab) ? `<button class="btn primary big home-menu-btn home-tile" data-hometab="${tab}"><span class="tab-emoji">${ico}</span><span>${label}</span>${sub[tab] ? `<small class="home-sub">${escapeHtml(sub[tab])}</small>` : ''}</button>` : '';
-  const community = ['friends','ranking','guild'].filter(t=> tabOpen(t)); // 2026-10-15: Friends is the default Community section
-  // 2026-10-10 (user: "Add an Arena button to the menu once its unlocked" + "Rename Deck to Armoury... which button can
-  // we replace"): once the Arena is open it takes the Codex's tile; the Codex becomes a note pinned beside Quests.
-  // (2026-11-17, package NAV1: every page is a tile again, the Codex too; see the board below.)
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
-  // 2026-10-11 (user: "Raid as a menu item, beside Arena"): once Raids are open, Arena and Raid share the row under Play,
-  // Armoury and Shop the next, and the Nest becomes a pinned note (keeps the grid even: "I don't want too many menu items").
-  const raidHome = tabOpen('raid') && featureUnlocked('raid'), dgHome = dungeonsTabOpen(); // 2026-11-17 (package NAV1): Dungeons & Raids is a page of its own (no longer waits on the Arena)
+  const raidHome = tabOpen('raid') && featureUnlocked('raid'), dgHome = dungeonsTabOpen(); // 2026-11-17 (package NAV1): Dungeons & Raids is a page of its own
   const drLabel = raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
-  const arenaTile = `<button class="btn primary big home-menu-btn home-tile" id="homeArenaBtn"><span class="tab-emoji">🏟️</span><span>Arena</span><small class="home-sub">${escapeHtml(sub.arena || 'Quick battles, challenges, ranked')}</small></button>`;
-  const qn = tabOpen('quests') ? claimableQuestCount() : 0;
   const rsnap = (!matchState && loadTutorialDone()) ? loadResumeSnapshot() : null;
   const rejoin = rsnap ? `${(rsnap.conquestNode && rsnap.conquestNode.name) || RESUME_MODE_LABEL[rsnap.mode] || 'Your fight'} · round ${rsnap.round||1}` : '';
   root.innerHTML = `${homeSceneHTML()}
@@ -64524,20 +64487,16 @@ function renderHome(){
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
-    if(t === 'play' && b.dataset.fix8map && !matchState){ try{ const pm = CONQUEST_MAPS.find(x=> x.id === b.dataset.fix8map); if(pm && isMapUnlocked(pm, loadConquestProgress()) && !(typeof dungeonHiddenFromPlayer === 'function' && dungeonHiddenFromPlayer(pm))){ conquestSelectedMap = pm.id; conquestSelectedNodeKey = null; playSubTab = 'conquest'; } }catch(e){} } // 2026-11-03 (FIX8, QA2 minor 9): "Play - Next: X" opens the map X is on
     if(t === 'tavern') openTavern(); else homeGo(t); }));
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
   setTimeout(()=>{ try{ if(currentTab === 'home' && raidgateOpen()) renderHome(); }catch(e){} }, 1300); // 2026-11-19 (RAIDGATE)
   { const nf = homeNextFight(), fb = document.getElementById('homeFightBtn'); if(fb && nf) fb.addEventListener('click', ()=> nf.node.pro ? startProFight(nf.node.key) : startConquestMatch(nf.map.id, nf.node.key, {stage:true})); // 2026-12-18 (UIUX1-C): the sheet's Fight starts the fight; the Energy gate is startConquestMatch's
     root.querySelectorAll('.hv2-card[data-defid]').forEach(c=> c.addEventListener('click', ()=> openCardDetail(c.dataset.defid, {shownLevel: +c.dataset.shownLevel})));
     const on = (id, f)=>{ const e = document.getElementById(id); if(e) e.addEventListener('click', f); };
-    on('homeChipRaid', ()=> homeGo('play', 'raid')); on('homeChipEgg', ()=> switchTab('nest')); on('homeChipClaim', ()=>{ if(homeReadyCount().q) openQuestsModal(); else homeGo('achievements'); }); on('homeMoreBtn', ()=> nav3MoreSheet()); }
+    on('homeChipRaid', ()=> homeGo('play', 'raid')); on('homeChipEgg', ()=> switchTab('nest')); on('homeChipClaim', ()=>{ if(homeReadyCount().q) openQuestsModal(); else homeGo('achievements'); }); on('homeMoreBtn', ()=> nav3MoreSheet()); root.querySelectorAll('.hv2-place').forEach(b=>{ const was = wireLongPressLabel(b); b.addEventListener('click', e=>{ if(was()){ e.stopImmediatePropagation(); e.preventDefault(); } }, true); }); } // a long press names the place instead of opening it
   const rj = document.getElementById('homeRejoinBtn'); if(rj) rj.addEventListener('click', ()=>{ if(!resumeAbandonedMatchNow()) renderHome(); });
-  const questsBtn = document.getElementById('homeQuestsBtn'); if(questsBtn){ questsBtn.addEventListener('click', openQuestsModal); refreshQuestBadge(); }
-  const cb = document.getElementById('homeCommunityBtn');
-  if(cb) cb.addEventListener('click', e=>{ e.stopPropagation(); const t = community[0]; if(t) switchTab(t); });
   const ab = document.getElementById('homeArenaBtn'); if(ab) ab.addEventListener('click', ()=> homeGo('play', 'arena'));
-  { const fg = document.getElementById('homeForgeBtn'); if(fg) fg.addEventListener('click', ()=>{ codexSubTab = 'forge'; switchTab('codex'); }); const tk = document.getElementById('homeTrekBtn'); if(tk) tk.addEventListener('click', ()=> switchTab('trail')); } // 2026-12-04 (NAV3): layout C's hub holds the map's Forge and Trek buttons
+  { const fg = document.getElementById('homeForgeBtn'); if(fg) fg.addEventListener('click', ()=>{ codexSubTab = 'forge'; switchTab('codex'); }) } // 2026-12-04 (NAV3): layout C keeps its Forge place
   const rb = document.getElementById('homeRaidBtn'); if(rb) rb.addEventListener('click', ()=> homeGo('play', raidHome ? 'raid' : 'dungeons')); // NAV1
   setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 900);
   wireHomeMenuFlourish(root);
@@ -69580,12 +69539,6 @@ function renderTrailPage(){
   wirePick();
   const all = document.getElementById('trClaimAll'); if(all) all.onclick = ()=>{ const r = all.getBoundingClientRect(), cur = res4TrailClaimAll(); renderTrailPage(); try{ rewardRush(r, cur); }catch(e){} };
   const chest = document.getElementById('trChest'); if(chest) chest.onclick = ()=>{ if(res4TrailClaimChest()) renderTrailPage(); else denyShake(chest); };
-}
-function res4TrailHomeNoteHTML(){
-  if(!res4TrailOpen()) return '';
-  let st = null; try{ st = res4TrailState(); }catch(e){ return ''; }
-  const n = res4TrailClaimable(st), t = res4TrailTier(st.pts);
-  return `<button type="button" class="home-note note-trail" data-hometab="trail" data-trail-badge title="${escapeAttr(TX('ui.res4-trail-name'))}"><i class="pin" aria-hidden="true">📌</i><b>🚐 ${escapeHtml(TX('ui.res4-trail-name'))}</b><small>${escapeHtml(TX(res4TrailDaysLeft() === 1 ? 'ui.res4-home-sub-1' : 'ui.res4-home-sub', {n: t, d: res4TrailDaysLeft()}))}</small>${n ? `<span class="home-badge">${n}</span>` : ''}</button>`;
 }
 setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500); // a new month's leftovers are paid soon after start-up
 function profileHeroHTML(){

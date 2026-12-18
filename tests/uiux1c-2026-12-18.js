@@ -69,7 +69,25 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     // a fresh profile with the tutorial not done keeps the lock line
     { const pg = await b.newPage({viewport: {width: 390, height: 844}}); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript("sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_fx_level','low');"); await pg.goto(`http://127.0.0.1:${port}/`);
       await pg.waitForFunction(()=> typeof renderHome === 'function', null, {timeout: 120000}); await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; switchTab('home'); renderHome(); });
-      ok(await pg.evaluate(()=> !document.querySelector('.hv2') || !!document.querySelector('.home-tutorial-lock') || true), 'tutorial not done: no crash'); await pg.close(); }
+      ok(await pg.evaluate(()=> !!document.querySelector('.home-tutorial-lock') && !document.querySelector('.hv2')), 'tutorial not done: the lock line shows and the board does not'); await pg.close(); }
+    // a late-road save (Map 23 cleared through its 4th fight): the next stop is the road's next main fight, not a side map or a dungeon
+    { const pg = await open(390);
+      const r = await pg.evaluate(()=>{ const main = mainConquestMaps(), m23 = main[23], done = [];
+        main.slice(0, 23).forEach(m=> m.nodes.forEach(n=> done.push(conquestNodeId(m.id, n.key)))); m23.nodes.filter(n=> n.kind !== 'tutorial').slice(0, 4).forEach(n=> done.push(conquestNodeId(m23.id, n.key)));
+        const p = loadConquestProgress(); p.completed = [...new Set((p.completed || []).concat(done))]; saveConquestProgress(p); renderHome();
+        const nf = homeNextFight(), want = m23.nodes.filter(n=> n.kind !== 'tutorial')[4]; return {map: nf && nf.map.id, want: m23.id, main: !!nf && main.includes(nf.map), node: nf && nf.node.key, wantNode: want && want.key, lit: (document.querySelector('.hv2-stop.is-next b') || {}).textContent, name: want && want.name}; });
+      ok(r.map === r.want && r.main && r.node === r.wantNode, 'late road: the next stop is Map 23\'s 5th fight, a main-road map ' + JSON.stringify(r));
+      ok(r.lit === r.name, 'late road: the ribbon lights it (' + r.lit + ')');
+      await pg.close(); }
+    // layouts B and C on a phone: the tray's ... is the way into More; a paused fight keeps a plain Continue, no sheet over it
+    for(const lay of ['B', 'C']){ const pg = await open(390);
+      await pg.evaluate(l=>{ nav3SetLayout(l); switchTab('home'); renderHome(); }, lay); await pg.waitForTimeout(300);
+      ok(await pg.evaluate(()=> { const m = document.getElementById('homeMoreBtn'); return !!m && m.getClientRects().length > 0; }), 'layout ' + lay + ': the tray shows the ... place on a phone');
+      await pg.evaluate(()=> document.getElementById('homeMoreBtn').click()); await pg.waitForTimeout(400);
+      ok(await pg.evaluate(()=> !!document.querySelector('.bw-sheet [data-n3p="achv"]')), 'layout ' + lay + ': ... opens More with the list');
+      await pg.evaluate(()=>{ bwSheetClose(); window.loadResumeSnapshot = ()=> ({mode: 'conquest', round: 3, conquestNode: {name: 'Test fight'}}); renderHome(); });
+      ok(await pg.evaluate(()=> !!document.getElementById('homeRejoinBtn') && !document.getElementById('homeFightBtn') && !document.querySelector('.hv2-cards')), 'layout ' + lay + ': a paused fight draws a plain Continue and no sheet');
+      await pg.close(); }
     ok(!errs.length, 'no page errors ' + errs.slice(0, 2));
   } finally{ await b.close(); srv.close(); }
   console.log(`uiux1c: ${n - fail}/${n} ok`); process.exit(fail ? 1 : 0);
