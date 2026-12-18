@@ -27767,7 +27767,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=853d2ac331", "es": "assets/lang/es.js?v=33b476f6ea", "fr": "assets/lang/fr.js?v=dcb4f04273", "id": "assets/lang/id.js?v=a5595def44", "it": "assets/lang/it.js?v=658c6cf743", "ja": "assets/lang/ja.js?v=417c0d4545", "ko": "assets/lang/ko.js?v=ee9ca04917", "pt": "assets/lang/pt.js?v=6a1185bb0a", "ta": "assets/lang/ta.js?v=14db5768fc", "tl": "assets/lang/tl.js?v=9f5d97a08a", "zh-Hans": "assets/lang/zh-Hans.js?v=26c424608b", "zh-Hant": "assets/lang/zh-Hant.js?v=77e8c47730"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=2581fbe6d1", "es": "assets/lang/es.js?v=8d527c50dd", "fr": "assets/lang/fr.js?v=7431687902", "id": "assets/lang/id.js?v=b054356343", "it": "assets/lang/it.js?v=9612c812e0", "ja": "assets/lang/ja.js?v=136646d506", "ko": "assets/lang/ko.js?v=296dc0f218", "pt": "assets/lang/pt.js?v=e4b20bf155", "ta": "assets/lang/ta.js?v=756b89e0ba", "tl": "assets/lang/tl.js?v=344a96ea6f", "zh-Hans": "assets/lang/zh-Hans.js?v=3d9f28717b", "zh-Hant": "assets/lang/zh-Hant.js?v=7cef8bb404"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32313,7 +32313,6 @@ const TEXT =  {
   "ui.wm1-region1": "The Bramblewood",
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
-  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
   "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
   "ui.packfac1-only-n": "{n} faction-only",
   "ui.packfac1-leg-only": "Faction only",
