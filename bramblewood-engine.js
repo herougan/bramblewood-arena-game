@@ -4050,7 +4050,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(!en20Tick) crackShield(attDef, card, dmgType); // Crack N (MAPORDER1-E): shots too
     if(card.kind !== 'hq') amount += attuneBonus(flatAtt, dmgType); // Attunement N (SKILLS3-11, 2026-11-27): a unit's shot or skill of that element
     amount += wetShockBonus(card, dmgType); // Wet (2026-10-17): +1 lightning damage per Wet counter, from any shock hit
-    if(FK_ON.hit.length && flatAtt && card.kind !== 'hq'){ const fa = fkHitAdj(flatAtt, card); if(fa) amount = Math.max(0, amount + fa); } // FIELDKINDS1 (2026-12-18): a field kind's on-hit, shots too (flatAtt: a unit's shot, not a tick)
+    if(FK_ON.hit.length && flatAtt && card.kind !== 'hq'){ const fa = fkHitAdj(flatAtt, card); if(fa) amount = Math.max(0, amount + fa); } // FIELDKINDS1 (2026-12-18): a field kind's on-hit, skills too (flatAtt: any damage with an attacker, a skill's included; not a tick)
     // Feeble/Mighty (2026-09-29) apply to ranged/flat hits too, same "applies everywhere"
     // precedent Expose/King Slayer just above already set for this path.
     const atkFactor = attackerDamageFactor(attDef, flatAtt); // ENG50 (2026-11-17): a shot or skill of a Feeble unit too; FOCUS2 (2026-11-20): + Embolden's Mighty
