@@ -6082,5 +6082,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} kommt mit +{n} Warten.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} kommt Nass.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} kommt Schnell.",
- "Quick!": "Schnell!"
+ "Quick!": "Schnell!",
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front (or the nearest), if awake. No damage.": "Jede Runde nach den Pfeilen: Schlaf {n} auf die 3 Gegner davor (oder den nächsten), wenn wach. Kein Schaden.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front (or the nearest). No damage.": "Jede Runde nach den Pfeilen: {n} Gift auf die 3 Gegner davor (oder den nächsten). Kein Schaden.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front (or the nearest), unless stunned. No damage.": "Jede Runde nach den Pfeilen: Betäubung {n} auf die 3 Gegner davor (oder den nächsten), wenn nicht betäubt. Kein Schaden.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front. Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Alle Pulver zählen zusammen als eine Fähigkeit. Anders als ein Bolzen treffen sie die 3 Gegner davor. Tempo -1, nach den Pfeilen. Ausweichend weicht der Hälfte aus, Fliegend nicht."
 }

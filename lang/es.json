@@ -6082,5 +6082,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} llega con +{n} de Espera.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} llega Mojado.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} llega Rápido.",
- "Quick!": "¡Rápido!"
+ "Quick!": "¡Rápido!",
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front (or the nearest), if awake. No damage.": "Cada turno, tras las flechas: Sueño {n} a los 3 enemigos de enfrente (o al más cercano), si están despiertos. Sin daño.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front (or the nearest). No damage.": "Cada turno, tras las flechas: {n} Veneno a los 3 enemigos de enfrente (o al más cercano). Sin daño.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front (or the nearest), unless stunned. No damage.": "Cada turno, tras las flechas: Aturdimiento {n} a los 3 enemigos de enfrente (o al más cercano), si no lo están. Sin daño.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front. Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Todos los polvos cuentan juntos como una habilidad. A diferencia de una saeta, alcanzan a los 3 enemigos de enfrente. Velocidad -1, tras las flechas. Evasión esquiva la mitad; Vuelo no."
 }

@@ -1,0 +1,64 @@
+{
+ "tx": {
+  "ui.sk-sleep-powder": {
+   "en": "Each turn, after the arrows: Sleep {n} on the 3 enemies in front (or the nearest), if awake. No damage.",
+   "fr": "À chaque tour, après les flèches : Sommeil {n} sur les 3 ennemis en face (ou le plus proche), s’ils sont éveillés. Aucun dégât.",
+   "de": "Jede Runde nach den Pfeilen: Schlaf {n} auf die 3 Gegner davor (oder den nächsten), wenn wach. Kein Schaden.",
+   "es": "Cada turno, tras las flechas: Sueño {n} a los 3 enemigos de enfrente (o al más cercano), si están despiertos. Sin daño.",
+   "it": "Ogni turno, dopo le frecce: Sonno {n} sui 3 nemici di fronte (o sul più vicino), se svegli. Nessun danno.",
+   "pt": "A cada turno, depois das flechas: Sono {n} nos 3 inimigos à frente (ou no mais próximo), se acordados. Sem dano.",
+   "tl": "Bawat turn, pagkatapos ng mga palaso: Tulog {n} sa 3 kalaban sa harap (o pinakamalapit), kung gising. Walang pinsala.",
+   "ta": "ஒவ்வொரு முறையும், அம்புகளுக்குப் பின்: முன்னுள்ள 3 (அல்லது அருகிலுள்ள) விழித்திருக்கும் எதிரிகளுக்கு உறக்கம் {n}. சேதம் இல்லை.",
+   "id": "Tiap giliran, setelah panah: Tidur {n} pada 3 musuh di depan (atau terdekat), jika sedang bangun. Tanpa kerusakan.",
+   "zh-Hans": "每回合在箭之后：对前方3个（没有则最近）醒着的敌人施加睡眠 {n}。不造成伤害。",
+   "zh-Hant": "每回合在箭之後：對前方3個（沒有則最近）醒著的敵人施加睡眠 {n}。不造成傷害。",
+   "ja": "毎ターン、矢の後に：前方3体（いなければ最も近い敵）の起きている敵に睡眠 {n}。ダメージなし。",
+   "ko": "매 턴 화살 다음에: 앞의 3명(없으면 가장 가까운)의 깨어 있는 적에게 수면 {n}. 피해 없음."
+  },
+  "ui.sk-poison-powder": {
+   "en": "Each turn, after the arrows: {n} Poison on the 3 enemies in front (or the nearest). No damage.",
+   "fr": "À chaque tour, après les flèches : {n} Poison sur les 3 ennemis en face (ou le plus proche). Aucun dégât.",
+   "de": "Jede Runde nach den Pfeilen: {n} Gift auf die 3 Gegner davor (oder den nächsten). Kein Schaden.",
+   "es": "Cada turno, tras las flechas: {n} Veneno a los 3 enemigos de enfrente (o al más cercano). Sin daño.",
+   "it": "Ogni turno, dopo le frecce: {n} Veleno sui 3 nemici di fronte (o sul più vicino). Nessun danno.",
+   "pt": "A cada turno, depois das flechas: {n} Veneno nos 3 inimigos à frente (ou no mais próximo). Sem dano.",
+   "tl": "Bawat turn, pagkatapos ng mga palaso: {n} Lason sa 3 kalaban sa harap (o pinakamalapit). Walang pinsala.",
+   "ta": "ஒவ்வொரு முறையும், அம்புகளுக்குப் பின்: முன்னுள்ள 3 (அல்லது அருகிலுள்ள) எதிரிகளுக்கு {n} நஞ்சு. சேதம் இல்லை.",
+   "id": "Tiap giliran, setelah panah: {n} Racun pada 3 musuh di depan (atau terdekat). Tanpa kerusakan.",
+   "zh-Hans": "每回合在箭之后：对前方3个（没有则最近）敌人施加 {n} 层中毒。不造成伤害。",
+   "zh-Hant": "每回合在箭之後：對前方3個（沒有則最近）敵人施加 {n} 層中毒。不造成傷害。",
+   "ja": "毎ターン、矢の後に：前方3体（いなければ最も近い敵）に毒 {n}。ダメージなし。",
+   "ko": "매 턴 화살 다음에: 앞의 적 3명(없으면 가장 가까운 적)에게 독 {n}. 피해 없음."
+  },
+  "ui.sk-paralysis-powder": {
+   "en": "Each turn, after the arrows: Stun {n} on the 3 enemies in front (or the nearest), unless stunned. No damage.",
+   "fr": "À chaque tour, après les flèches : Étourdissement {n} sur les 3 ennemis en face (ou le plus proche), sauf s’ils le sont. Aucun dégât.",
+   "de": "Jede Runde nach den Pfeilen: Betäubung {n} auf die 3 Gegner davor (oder den nächsten), wenn nicht betäubt. Kein Schaden.",
+   "es": "Cada turno, tras las flechas: Aturdimiento {n} a los 3 enemigos de enfrente (o al más cercano), si no lo están. Sin daño.",
+   "it": "Ogni turno, dopo le frecce: Stordimento {n} sui 3 nemici di fronte (o sul più vicino), se non lo sono già. Nessun danno.",
+   "pt": "A cada turno, depois das flechas: Atordoamento {n} nos 3 inimigos à frente (ou no mais próximo), se não estiverem. Sem dano.",
+   "tl": "Bawat turn, pagkatapos ng mga palaso: Pagkahilo {n} sa 3 kalaban sa harap (o pinakamalapit), kung hindi pa hilo. Walang pinsala.",
+   "ta": "ஒவ்வொரு முறையும், அம்புகளுக்குப் பின்: முன்னுள்ள 3 (அல்லது அருகிலுள்ள) மயங்காத எதிரிகளுக்கு மயக்கம் {n}. சேதம் இல்லை.",
+   "id": "Tiap giliran, setelah panah: Pingsan {n} pada 3 musuh di depan (atau terdekat), jika belum pingsan. Tanpa kerusakan.",
+   "zh-Hans": "每回合在箭之后：对前方3个（没有则最近）未眩晕的敌人施加眩晕 {n}。不造成伤害。",
+   "zh-Hant": "每回合在箭之後：對前方3個（沒有則最近）未暈眩的敵人施加暈眩 {n}。不造成傷害。",
+   "ja": "毎ターン、矢の後に：前方3体（いなければ最も近い敵）のスタンしていない敵にスタン {n}。ダメージなし。",
+   "ko": "매 턴 화살 다음에: 앞의 3명(없으면 가장 가까운)의 기절하지 않은 적에게 기절 {n}. 피해 없음."
+  },
+  "ui.sk-powder-family-codex": {
+   "en": "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front. Speed -1, after the arrows. Evasive dodges half; Flying doesn't.",
+   "fr": "Toutes les poudres comptent ensemble pour une seule compétence. Contrairement à un carreau, elles touchent les 3 ennemis en face. Vitesse -1, après les flèches. Évasion en esquive la moitié ; Vol non.",
+   "de": "Alle Pulver zählen zusammen als eine Fähigkeit. Anders als ein Bolzen treffen sie die 3 Gegner davor. Tempo -1, nach den Pfeilen. Ausweichend weicht der Hälfte aus, Fliegend nicht.",
+   "es": "Todos los polvos cuentan juntos como una habilidad. A diferencia de una saeta, alcanzan a los 3 enemigos de enfrente. Velocidad -1, tras las flechas. Evasión esquiva la mitad; Vuelo no.",
+   "it": "Tutte le polveri contano insieme come un’abilità. A differenza di un dardo, raggiungono i 3 nemici di fronte. Velocità -1, dopo le frecce. Elusione ne schiva metà; Volo no.",
+   "pt": "Todos os pós contam juntos como uma habilidade. Ao contrário de um virote, atingem os 3 inimigos à frente. Velocidade -1, depois das flechas. Evasivo esquiva metade; Voo não.",
+   "tl": "Iisang skill lang ang bilang ng lahat ng pulbos. Hindi tulad ng bolt, inaabot nito ang 3 kalaban sa harap. Speed -1, pagkatapos ng mga palaso. Kalahati ang naiiwasan ng Evasive; hindi ng Flying.",
+   "ta": "எல்லாப் பொடிகளும் சேர்ந்து ஒரே திறன். போல்ட் போலன்றி, முன்னுள்ள 3 எதிரிகளை அடையும். வேகம் -1, அம்புகளுக்குப் பின். தப்பித்தல் பாதியைத் தவிர்க்கும்; பறத்தல் தவிர்க்காது.",
+   "id": "Semua serbuk dihitung bersama sebagai satu skill. Tak seperti bolt, serbuk mengenai 3 musuh di depan. Kecepatan -1, setelah panah. Mengelak menghindari separuh; Terbang tidak.",
+   "zh-Hans": "所有粉类技能合计只算一个技能。与弩箭不同，粉会波及前方3个敌人。速度 -1，在箭之后。闪避能躲开一半；飞行不能。",
+   "zh-Hant": "所有粉類技能合計只算一個技能。與弩箭不同，粉會波及前方3個敵人。速度 -1，在箭之後。閃避能躲開一半；飛行不能。",
+   "ja": "こなのスキルはすべて合わせて1つとして数える。ボルトと違い、こなは前方の敵3体に届く。速度-1、矢の後。回避は半分をかわし、飛行はかわせない。",
+   "ko": "가루 스킬은 모두 합쳐 하나의 스킬로 센다. 볼트와 달리 가루는 앞의 적 3명에게 닿는다. 속도 -1, 화살 다음. 회피는 절반을 피하고 비행은 못 피한다."
+  }
+ }
+}

@@ -6083,5 +6083,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: dumating si {name} na may +{n} Hintay.",
  "{kind}: {name} arrives Wet.": "{kind}: dumating si {name} na Basa.",
  "{kind}: {name} arrives Quick.": "{kind}: dumating si {name} na Mabilis.",
- "Quick!": "Mabilis!"
+ "Quick!": "Mabilis!",
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front (or the nearest), if awake. No damage.": "Bawat turn, pagkatapos ng mga palaso: Tulog {n} sa 3 kalaban sa harap (o pinakamalapit), kung gising. Walang pinsala.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front (or the nearest). No damage.": "Bawat turn, pagkatapos ng mga palaso: {n} Lason sa 3 kalaban sa harap (o pinakamalapit). Walang pinsala.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front (or the nearest), unless stunned. No damage.": "Bawat turn, pagkatapos ng mga palaso: Pagkahilo {n} sa 3 kalaban sa harap (o pinakamalapit), kung hindi pa hilo. Walang pinsala.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front. Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Iisang skill lang ang bilang ng lahat ng pulbos. Hindi tulad ng bolt, inaabot nito ang 3 kalaban sa harap. Speed -1, pagkatapos ng mga palaso. Kalahati ang naiiwasan ng Evasive; hindi ng Flying."
 }

@@ -8764,7 +8764,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   };
   // The Powders (2026-11-17, package POWDER1, owner 11-17 17:32, OWN-1117-1: "Status Powder: Start with Sleeping Powder and Poison Powder for
   // now. Powders would be Speed -1 actions."): every round while Ready, at Speed -1 (after the arrows), a puff at the enemy unit opposite (the
-  // nearest one if none is; no puff when the enemy has no unit). No damage: Poison Bolt's no-damage spit (Evasive, Mach, Invisible, the dark,
+  // nearest one if none is; no puff when the enemy has no unit; POWDER2, 2026-12-19: at each of the three in front, powderFront3). No damage: Poison Bolt's no-damage spit (Evasive, Mach, Invisible, the dark,
   // a Helmet and Reflect apply as for any shot; Flying does not dodge it), carrying its status. One skill as a family (bramblewood-budget.js).
   //   Sleeping Powder N  N Sleep tokens (the Sleep status: a hit wakes it; Wakeful, Resist / Immune Sleep apply). Not on a unit asleep (or
   //                      woken this round), as Ice Arrow skips a Frozen unit, so it can't keep one unit asleep every round.
@@ -8778,6 +8778,22 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     paralysisPowder: {element:'paralysis', status:'stun'}, // ENG50 (2026-11-17)
   };
   const POWDER_KEYS = Object.keys(POWDERS);
+  // POWDER2 (2026-12-19, owner 12-19 02:58: "Powder attacks btw, are different from bolts - they attack surrounding enemies. (aka front 3)"):
+  // a puff reaches the three enemies in front: the live enemy units in its own lane and the lane either side (the Trident's lines, prongLanes;
+  // a Huge unit in two of them once), the one facing it first, then left, then right. An area: Taunt, Guardian, Spellward, Shield Call and
+  // Warning Colours don't pull these puffs (as Blast's side bolts; Guardian takes no area hit). Each puff is still a spit (Evasive, Mach,
+  // Invisible, the dark, a Helmet and Reflect apply to each). None of the three lanes holds a unit: one puff at the nearest (POWDER1's rule,
+  // pulled as before). A middle / back-row puffer counts the lanes from its column, as arrowTargetOf aims.
+  function powderFront3(players, pid, c){
+    const myCols = combatColumnsOf(players[pid]), enemyCols = ritualOut(combatColumnsOf(players[otherId(pid)])); // ENG-RC1: not a unit in its Ritual
+    let myCol = null; Object.keys(myCols).forEach(k=>{ const e = myCols[k]; if(e.kind === 'card' && e.card.uid === c.uid) myCol = Number(k); });
+    if(myCol === null && slotMode && Number.isInteger(c.slot) && reserveRowOf(players[pid], c)) myCol = c.slot;
+    if(myCol === null) return [];
+    const L = prongLanes(myCols, enemyCols, myCol), out = [];
+    (L.integer ? [L.at(0), L.left, L.right] : [L.left, L.right]).forEach(col=>{ const en = col != null ? enemyCols[col] : null, u = en && en.kind === 'card' ? en.card : null;
+      if(u && u.hp > 0 && !u.gap && !u.cageOf && !out.includes(u)) out.push(u); });
+    return out;
+  }
   // Blast (SKNEW1, 2026-12-12, decision SKMAP1-1 a: "Bolt's area form"): every 2nd round it is Ready (its own clock, c.blastClock), at the Bolts' Speed,
   // its bolt hits the target (the enemy facing it, else the nearest; Taunt / Guardian pull it as a bolt) and both units beside that target (no pull),
   // each with its kind's Bolt rule (BOLT_ELEMENTS). The plain key is Ice Blast; kinds Fire, Water, Poison, Electric (shock). No enemy unit: the bramble.
@@ -8904,8 +8920,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // random enemy unit (the castle if there are none), and 1 in 2 the flames catch a unit beside it for 1.
         if(wantB && fx.spitfire){ const foes = liveFoesOf(enemy).filter(x=> !isInvisible(x, c)), n = w2N(def, 'spitfire');
           shots.push({amount:n, n, dmgType:'heat', bolt:'fire', boltKey:'spitfire', spitfire:true, at: foes.length ? foes[Math.floor(rnd()*foes.length)] : 'hq'}); }
-        if(wantP && liveFoesOf(enemy).length) POWDER_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return; // POWDER1 (2026-11-17): a puff per powder
-          shots.push({amount: 0, n, dmgType: POWDERS[k].dmgType || 'poison', powder: POWDERS[k].element, powderKey: k, status: POWDERS[k].status}); });
+        if(wantP && liveFoesOf(enemy).length){ const f3 = powderFront3(players, pid, c); POWDER_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return; // POWDER1 (2026-11-17): a puff per powder
+          const puff = {amount: 0, n, dmgType: POWDERS[k].dmgType || 'poison', powder: POWDERS[k].element, powderKey: k, status: POWDERS[k].status};
+          if(f3.length) f3.forEach(u=> shots.push(Object.assign({}, puff, {at: u, noPull: true}))); else shots.push(puff); }); } // POWDER2 (2026-12-19): one puff at each of the front 3, else the nearest
         if(shots.length && c.invisible > 0){ c.invisible = 0; if(recordEvents && events) events.push({type:'statusEnd', status:'invisible', side:sideOf(pid), uid:c.uid, defId:c.defId, attacked:true}); } // shooting gives it away (2026-10-16)
         // Snipe N (2026-10-13, user: "Snipe N: If there is no opposing unit, shoot a random enemy for N damage").
         // EN2 (2026-10-23): a Headwind doubles Snipe too (an active skill, like Arrow); asked once, so Quiet Contemplation logs once.

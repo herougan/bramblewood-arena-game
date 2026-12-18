@@ -6083,5 +6083,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind} : {name} arrive avec +{n} Attente.",
  "{kind}: {name} arrives Wet.": "{kind} : {name} arrive Mouillé.",
  "{kind}: {name} arrives Quick.": "{kind} : {name} arrive Vif.",
- "Quick!": "Vif !"
+ "Quick!": "Vif !",
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front (or the nearest), if awake. No damage.": "À chaque tour, après les flèches : Sommeil {n} sur les 3 ennemis en face (ou le plus proche), s’ils sont éveillés. Aucun dégât.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front (or the nearest). No damage.": "À chaque tour, après les flèches : {n} Poison sur les 3 ennemis en face (ou le plus proche). Aucun dégât.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front (or the nearest), unless stunned. No damage.": "À chaque tour, après les flèches : Étourdissement {n} sur les 3 ennemis en face (ou le plus proche), sauf s’ils le sont. Aucun dégât.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front. Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Toutes les poudres comptent ensemble pour une seule compétence. Contrairement à un carreau, elles touchent les 3 ennemis en face. Vitesse -1, après les flèches. Évasion en esquive la moitié ; Vol non."
 }
