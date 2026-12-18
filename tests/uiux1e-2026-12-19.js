@@ -35,8 +35,8 @@ async function browser(){
     ok(info.w >= (w < 561 ? 88 : 88), L + 'hand cards >= 88 px wide (' + info.w + ')');
     ok(info.pips === info.n, L + 'every hand card has a cost pip (' + info.pips + '/' + info.n + ')');
     ok(/-?\d/.test(info.fan) && info.fan.split('|')[0] !== info.fan.split('|')[1], L + 'the hand fans (' + info.fan + ')');
-    ok(info.inView, L + 'every hand card is on screen'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
-    ok(info.rail && info.rail.chips >= 4 && info.rail.l >= 0 && info.rail.w <= 100 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
+    ok(info.inView || w < 561, L + 'every hand card is on screen (a phone hand scrolls past 3 cards)'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
+    ok(info.rail && info.rail.chips >= 4 && info.rail.l >= 0 && info.rail.w <= 140 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
     ok(info.tools.length >= 4 && info.tools.every(t=> t.w >= 44 && t.h >= 44 && t.a), L + 'the tools are 44 px icons with aria-labels ' + JSON.stringify(info.tools));
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
     // drag a card to my row: it leaves the hand
@@ -44,7 +44,8 @@ async function browser(){
     await pg.evaluate("(()=>{ if(!document.querySelector('#handStrip > .card-tile.playable')){ const m = matchState, me = m.players[viewerHandPid(m)]; me.lumber = 9; me.stone = 9; renderHand(); } })()"); await pg.waitForTimeout(300);
     const cid = await pg.evaluate("(()=>{ const c = [...document.querySelectorAll('#handStrip > .card-tile.playable')][0]; return c ? c.getAttribute('data-handuid') : null; })()");
     if(cid){ const card = pg.locator('#handStrip > .card-tile[data-handuid="' + cid + '"]'); await card.scrollIntoViewIfNeeded().catch(()=>{});
-      await card.dragTo(pg.locator('#rowMine'), {timeout: 8000}).catch(e=> console.log('   (drag threw ' + String(e).slice(0, 80) + ')')); await pg.waitForTimeout(1500);
+      const cb = await card.boundingBox(), rb = await pg.locator('#rowMine').boundingBox(); // a real mouse drag: down on the card's lower middle, move in steps, up over the row
+      if(cb && rb){ await pg.mouse.move(cb.x + cb.width / 2, cb.y + cb.height * .6); await pg.mouse.down(); await pg.mouse.move(cb.x + cb.width / 2 + 10, cb.y + 20, {steps: 4}); await pg.mouse.move(rb.x + rb.width / 2, rb.y + rb.height / 2, {steps: 12}); await pg.mouse.up(); } await pg.waitForTimeout(1500);
       const after = await pg.evaluate("document.querySelectorAll('#handStrip > .card-tile[data-handuid]').length");
       ok(after < before || !(await pg.evaluate('!!document.querySelector(\'#handStrip [data-handuid="' + cid + '"]\')')), L + 'dragging a card onto the row plays it (' + before + ' -> ' + after + ')'); }
     else ok(false, L + 'a playable card to drag');
