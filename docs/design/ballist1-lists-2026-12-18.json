@@ -1,0 +1,537 @@
+{
+ "_about": "BALLIST1 (2026-12-18): proposals for lever 3 (list changes) on the weak Maps 25-36 after BALROAD16, measured on the scratch branch ballist1-try (GitHub road-measure, maxmap 40, 400 games; lists in a scratch worktree with card-obtain-maps regenerated). Not applied: the coordinator applies when arena_app.js is free (map-pools edits below, then node tools/forge_curve_2026_10_19.js maps, then node tools/skirmish_pass.js apply --fixes=ballist1-fixes, rebuild, re-measure once).",
+ "apply": [
+  "canonical/map-pools.json: append the \"add\" ids to maps.<id>.cards (listed cards stay on their later lists; nothing removed)",
+  "node tools/forge_curve_2026_10_19.js maps (leopard-seal 32 -> 21, narwhal-lancer 43 -> 21; snow-owl-sentinel stays 32)",
+  "node tools/skirmish_pass.js apply --fixes=ballist1-fixes (9 decks), rebuild, road measure A 7300 / B 9100 maxmap 40: rows must equal docs/balance/skirmish-pass-ballist1-final2-*.jsonl"
+ ],
+ "totals": {
+  "maps21to40main (in band / within 10 / beyond 20, of 139)": {
+   "A7300": [
+    "66 / 69 / 49",
+    "68 / 71 / 46"
+   ],
+   "B9100": [
+    "63 / 66 / 51",
+    "65 / 68 / 49"
+   ],
+   "fresh18121218": [
+    "58 / 63 / 50",
+    "60 / 65 / 48"
+   ]
+  },
+  "maps0to20main (of 142)": {
+   "A7300": [
+    "132 / 137 / 0",
+    "132 / 137 / 0"
+   ],
+   "B9100": [
+    "129 / 138 / 0",
+    "129 / 138 / 0"
+   ],
+   "fresh18121218": [
+    "128 / 135 / 0",
+    "128 / 135 / 0"
+   ],
+   "note": "row for row the same on all three seeds"
+  },
+  "mapMeanGap (A / B / fresh, before -> after)": {
+   "25": "+24.6 / +26.5 / +25.6 -> +12.5 / +14.4 / +13.5",
+   "26": "+20.1 / +19.0 / +18.2 -> +18.7 / +17.6 / +16.9",
+   "27": "+15.3 / +16.1 / +16.6 unchanged",
+   "30": "+28.5 / +28.2 / +28.5 unchanged",
+   "32": "+26.6 / +26.8 / +27.0 -> +25.2 / +26.0 / +26.5",
+   "36": "+27.7 / +26.8 / +26.8 unchanged"
+  }
+ },
+ "runs": {
+  "base": {
+   "A7300": 50213438324,
+   "B9100": 50213458529,
+   "fresh18121218": 50220230200
+  },
+  "final": {
+   "A7300": 50219712565,
+   "B9100": 50220191271,
+   "fresh18121218": 50220210213
+  },
+  "final2": "skirmish-pass-ballist1-final2-<seed>.jsonl = the final runs with 36-7 back to its base row from the base run on the same seed (36-7 dropped, see triedAndDropped); exact: the 305 rows whose deck did not change are identical to base on every seed, so each fight reads only its own deck"
+ },
+ "lists": [
+  {
+   "map": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "add": [
+    "leopard-seal",
+    "narwhal-lancer"
+   ],
+   "why": {
+    "leopard-seal": "Leopard Seal (rare 5/14, Ambush 2): an ocean hunter, first listed on Map 33 (Kelp Forest, which keeps it in 33-5/6/7 and stays map-unique there by source.map, K14 unchanged); Pack 2 -> Pack 1, obtain 32 -> 21, use of N L1/L3/L10 89/84/88% -> 97/90/95%. Ambush (premiered Map 6) is new to Map 25 and to its six fights: the one skill this proposal brings in.",
+    "narwhal-lancer": "Narwhal (common 4/13, Tide only): a cetacean beside the Humpback Elder, first listed on the Map 43 side map (keeps it, map-unique there by source.map); obtain 43 -> 21, use of N 76/74/78% -> 90/87/92%."
+   },
+   "decksUsing": [
+    "25-1",
+    "25-2",
+    "25-3",
+    "25-5",
+    "25-6",
+    "25-7"
+   ]
+  },
+  {
+   "map": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "add": [
+    "snow-owl-sentinel"
+   ],
+   "why": {
+    "snow-owl-sentinel": "Snow Owl Sentinel (superrare 4/8, Flying, Nocturnal): a lookout owl on the towers, first listed on Map 38 (keeps it, 1 copy in 38-5 and 40-7/9/10, K14 unchanged); Pack 2 both ways, obtain 32 unchanged, budget unchanged. Gain is small (B 2.0 / 3.5): low value, optional."
+   },
+   "decksUsing": [
+    "32-1",
+    "32-6"
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "fight": "25-1",
+   "map": "msr",
+   "key": "63-1",
+   "name": "First Squall",
+   "kind": "skirmish",
+   "target": 84.4,
+   "band": [
+    76.4,
+    92.4
+   ],
+   "before": {
+    "electric-ray": 4,
+    "hammerhead-shark": 3,
+    "reef-manta-glider": 4,
+    "coral-current-eel": 3,
+    "whale-shark": 1
+   },
+   "after": {
+    "electric-ray": 4,
+    "hammerhead-shark": 3,
+    "reef-manta-glider": 4,
+    "whale-shark": 1,
+    "leopard-seal": 3
+   },
+   "change": "coral-current-eel -3 / leopard-seal +3",
+   "newListCards": [
+    "leopard-seal"
+   ],
+   "A7300": [
+    95.5,
+    78.8
+   ],
+   "B9100": [
+    96.5,
+    79.8
+   ],
+   "fresh18121218": [
+    96.3,
+    79
+   ],
+   "trialMove": "greedy 1 (coral-current-eel -> leopard-seal)"
+  },
+  {
+   "fight": "25-2",
+   "map": "msr",
+   "key": "63-2",
+   "name": "Breaker Line",
+   "kind": "skirmish",
+   "target": 78.1,
+   "band": [
+    70.1,
+    86.1
+   ],
+   "before": {
+    "humpback-elder": 3,
+    "coral-reef-shark": 4,
+    "reef-manta-glider": 4,
+    "sea-turtle-elder": 3,
+    "reef-shark": 2
+   },
+   "after": {
+    "coral-reef-shark": 4,
+    "reef-manta-glider": 4,
+    "sea-turtle-elder": 3,
+    "reef-shark": 2,
+    "leopard-seal": 3
+   },
+   "change": "humpback-elder -3 / leopard-seal +3",
+   "newListCards": [
+    "leopard-seal"
+   ],
+   "A7300": [
+    99.8,
+    91.5
+   ],
+   "B9100": [
+    99.8,
+    93.3
+   ],
+   "fresh18121218": [
+    100,
+    93.5
+   ],
+   "trialMove": "humpback-elder -> leopard-seal"
+  },
+  {
+   "fight": "25-3",
+   "map": "msr",
+   "key": "63-3",
+   "name": "The Eel Garden",
+   "kind": "skirmish",
+   "target": 71.7,
+   "band": [
+    63.7,
+    79.7
+   ],
+   "before": {
+    "voltaic-eel": 3,
+    "coral-current-eel": 3,
+    "electric-ray": 4,
+    "reef-manta-glider": 3,
+    "whale-shark": 3
+   },
+   "after": {
+    "voltaic-eel": 3,
+    "coral-current-eel": 2,
+    "reef-manta-glider": 4,
+    "leopard-seal": 3,
+    "narwhal-lancer": 4
+   },
+   "change": "coral-current-eel -1, electric-ray -4, whale-shark -3 / leopard-seal +3, narwhal-lancer +4, reef-manta-glider +1",
+   "newListCards": [
+    "leopard-seal",
+    "narwhal-lancer"
+   ],
+   "A7300": [
+    100,
+    91.5
+   ],
+   "B9100": [
+    100,
+    93
+   ],
+   "fresh18121218": [
+    100,
+    93.8
+   ],
+   "trialMove": "random 1"
+  },
+  {
+   "fight": "25-5",
+   "map": "msr",
+   "key": "63-5",
+   "name": "Surge Channel",
+   "kind": "elite",
+   "target": 59,
+   "band": [
+    51,
+    67
+   ],
+   "before": {
+    "coral-reef-shark": 4,
+    "great-barracuda": 3,
+    "voltaic-eel": 3,
+    "humpback-elder": 4,
+    "reef-shark": 4
+   },
+   "after": {
+    "coral-reef-shark": 4,
+    "great-barracuda": 3,
+    "voltaic-eel": 3,
+    "reef-shark": 4,
+    "leopard-seal": 3,
+    "narwhal-lancer": 1
+   },
+   "change": "humpback-elder -4 / leopard-seal +3, narwhal-lancer +1",
+   "newListCards": [
+    "leopard-seal",
+    "narwhal-lancer"
+   ],
+   "A7300": [
+    99,
+    82
+   ],
+   "B9100": [
+    99,
+    81.8
+   ],
+   "fresh18121218": [
+    99,
+    83.5
+   ],
+   "trialMove": "greedy 2 (humpback-elder -> narwhal-lancer)"
+  },
+  {
+   "fight": "25-6",
+   "map": "msr",
+   "key": "63-6",
+   "name": "The Eye Wall",
+   "kind": "elite",
+   "target": 52.7,
+   "band": [
+    44.7,
+    60.7
+   ],
+   "before": {
+    "goblin-shark": 3,
+    "bloodscent-shark": 4,
+    "coral-current-eel": 3,
+    "whale-shark": 3,
+    "electric-ray": 4,
+    "reef-shark": 1
+   },
+   "after": {
+    "goblin-shark": 3,
+    "bloodscent-shark": 1,
+    "coral-current-eel": 3,
+    "whale-shark": 3,
+    "electric-ray": 4,
+    "reef-shark": 1,
+    "leopard-seal": 3
+   },
+   "change": "bloodscent-shark -3 / leopard-seal +3",
+   "newListCards": [
+    "leopard-seal"
+   ],
+   "A7300": [
+    80,
+    55
+   ],
+   "B9100": [
+    84,
+    56
+   ],
+   "fresh18121218": [
+    79.5,
+    54.3
+   ],
+   "trialMove": "bloodscent-shark -3 -> leopard-seal x3"
+  },
+  {
+   "fight": "25-7",
+   "map": "msr",
+   "key": "63-7",
+   "name": "The Reef Tyrant",
+   "kind": "boss",
+   "target": 33.9,
+   "band": [
+    25.9,
+    41.9
+   ],
+   "before": {
+    "goblin-shark": 3,
+    "voltaic-eel": 3,
+    "coral-reef-shark": 4,
+    "great-barracuda": 3,
+    "humpback-elder": 3,
+    "bloodscent-shark": 4
+   },
+   "after": {
+    "goblin-shark": 3,
+    "great-barracuda": 3,
+    "coral-reef-shark": 4,
+    "leopard-seal": 3,
+    "narwhal-lancer": 4,
+    "bloodscent-shark": 3
+   },
+   "change": "bloodscent-shark -1, humpback-elder -3, voltaic-eel -3 / leopard-seal +3, narwhal-lancer +4",
+   "newListCards": [
+    "leopard-seal",
+    "narwhal-lancer"
+   ],
+   "A7300": [
+    73,
+    63.8
+   ],
+   "B9100": [
+    80.3,
+    70.8
+   ],
+   "fresh18121218": [
+    81.5,
+    68
+   ],
+   "trialMove": "random 3"
+  },
+  {
+   "fight": "26-4",
+   "map": "mcq",
+   "key": "64-4",
+   "name": "Pickaxe Row",
+   "kind": "elite",
+   "target": 63.9,
+   "band": [
+    55.9,
+    71.9
+   ],
+   "before": {
+    "honey-badger-fury": 4,
+    "quarry-troll": 4,
+    "badger-sapper": 4,
+    "badger-stonemason": 4,
+    "magpie-collector": 2
+   },
+   "after": {
+    "honey-badger-fury": 4,
+    "quarry-troll": 4,
+    "badger-stonemason": 4,
+    "magpie-collector": 2,
+    "marmot-stonecutter": 4
+   },
+   "change": "badger-sapper -4 / marmot-stonecutter +4",
+   "newListCards": [],
+   "A7300": [
+    96.5,
+    86.5
+   ],
+   "B9100": [
+    95,
+    85.3
+   ],
+   "fresh18121218": [
+    96,
+    86.5
+   ],
+   "trialMove": "badger-sapper -> marmot-stonecutter"
+  },
+  {
+   "fight": "32-1",
+   "map": "mrf",
+   "key": "27-1",
+   "name": "The Ford",
+   "kind": "skirmish",
+   "target": 72.7,
+   "band": [
+    64.7,
+    80.7
+   ],
+   "before": {
+    "beaver-builder": 4,
+    "marching-elephant": 3,
+    "muskrat-lodgekeeper": 3,
+    "otter-riverguard": 3,
+    "shieldbearer-hound": 1
+   },
+   "after": {
+    "beaver-builder": 4,
+    "marching-elephant": 2,
+    "muskrat-lodgekeeper": 3,
+    "otter-riverguard": 3,
+    "shieldbearer-hound": 1,
+    "snow-owl-sentinel": 1
+   },
+   "change": "marching-elephant -1 / snow-owl-sentinel +1",
+   "newListCards": [
+    "snow-owl-sentinel"
+   ],
+   "A7300": [
+    98.3,
+    93.3
+   ],
+   "B9100": [
+    97.5,
+    95.5
+   ],
+   "fresh18121218": [
+    97.5,
+    95.8
+   ],
+   "trialMove": "marching-elephant -1 -> snow-owl-sentinel x1"
+  },
+  {
+   "fight": "32-6",
+   "map": "mrf",
+   "key": "27-6",
+   "name": "The Wall Walk",
+   "kind": "elite",
+   "target": 42.3,
+   "band": [
+    34.3,
+    50.3
+   ],
+   "before": {
+    "trebuchet-crew": 3,
+    "woodpecker-sapper": 4,
+    "great-gate": 2,
+    "war-hound": 3,
+    "squires-mount": 3
+   },
+   "after": {
+    "trebuchet-crew": 3,
+    "woodpecker-sapper": 5,
+    "war-hound": 3,
+    "squires-mount": 3,
+    "snow-owl-sentinel": 1
+   },
+   "change": "great-gate -2 / snow-owl-sentinel +1, woodpecker-sapper +1",
+   "newListCards": [
+    "snow-owl-sentinel"
+   ],
+   "A7300": [
+    99.3,
+    94.5
+   ],
+   "B9100": [
+    98.3,
+    94.8
+   ],
+   "fresh18121218": [
+    97.5,
+    95.8
+   ],
+   "trialMove": "greedy 1 (great-gate -> snow-owl-sentinel)"
+  }
+ ],
+ "triedAndDropped": [
+  "Map 30: Eyrie Warden (38; golden eagles are La Brea's commonest bird; would be a road lift at obtain 21, 103% of N), War Panther (unplaced), Woodland Brawler (47): 100 games A: 30-7 98-100, 30-6 94-98, 30-1 96-100, 30-3 80-82; 30-4 Woodland Brawler x2 A 88.8 -> 85.5, B 88.3 -> 87.3 (1 point: dropped).",
+  "Map 36: Egyptian Vulture (stonedrop-vulture, 38) and Alpha Howler (40): 36-2/3/5 93-100 even with Egyptian Vulture x4 + Alpha Howler x4; 36-7 Marsh Gas Toad x5 -> Egyptian Vulture x4 A 52 -> 34, B 51.8 -> 30.8, fresh 18121218 49 -> 35, but the move makes the vulture non-unique on Map 38 and breaks K14 in 38-1/3/4/6 (x2-x4 there): dropped unless a later package re-decks Map 38 (accepted weak).",
+  "Map 32: Quillback Elder (39): never in a surviving deck. Map 27: Musk Ox Matriarch (38): 27-7 A 49 -> 46, B 52.3 -> 54 (dropped). Map 26: Tunnel Wyrm (unplaced, Overwhelm new, a \"wyrm\" name on a no-magic map): 26-4 Tunnel Wyrm x4 A 84 (400 games) against 86.5 for the old-list swap: the swap kept instead (no new card or skill). Map 25: Colossal Squid (unplaced, Sweep new): in no pick.",
+  "Scan: 30 out-of-band fights, 307 legal decks at 100 games A 7300 (rows ballist1-t1.jsonl.gz), 35 survivors at 400 games (ballist1-t1s.jsonl), 12 picks at B 9100 (ballist1-t1b.jsonl): 27-7 and 30-4 failed B."
+ ],
+ "acceptedWeak": {
+  "why": "The list lever runs out here: the pool of natural, biome-true cards whose skills the map already shows is thin (Maps 25-31 are Pack 1, budgeted from Map 21), and the worst fights do not move even with 4 copies of the strongest legal card (36-5 100 with Egyptian Vulture x4 + Alpha Howler x4; 30-7 98-100). The Map 10 yardstick (BALROAD16, balroad16-y10-final) reads 30-7 +26, 32-6 +52, 36-5 +33, 36-3 +47 too: a matchup the decks cannot reach under the skirmish rules.",
+  "maps": {
+   "30": "all fights (30-7 +71, 30-6 +50)",
+   "36": "36-1/2/3/5/7",
+   "32": "32-1/2/4/5/6",
+   "27": "27-3/5/7",
+   "26": "26-3/4/6/7",
+   "25": "25-2/3/5/7 still 15-37 over, 25-1 and 25-6 now in band"
+  }
+ },
+ "checks": {
+  "philosophy": "tools/philosophy/check.js identical to base (P1-P4)",
+  "skalign": "tools/skalign/check.js 40 identical to base",
+  "obtainMaps": "card-obtain-maps.json current after forge maps (2 cards move)",
+  "k14": "every road fight's K14 violations identical to base (work k14cmp.js)",
+  "tests": "level-curve|bal3|card-pass|budget2|bal2-|pack1|skir1|bal7-|philosophy1|road-rarity|mapswap1|mapexec1|skspread2|card-pool --no-cache: 17 passed / 5 failed on base and on the proposal tree, failing lines identical",
+  "scratchTree": "/home/claude/wt-bl1-try (not committed)"
+ },
+ "decisions": [
+  {
+   "id": "BALLIST1-1",
+   "title": "Storm Reef (Map 25) gets the Leopard Seal and the Narwhal; six decks use them",
+   "body": "Lever 3 for the weak Maps 25-36. Leopard Seal (from Map 33) and Narwhal (from a Map 43 side map) are now first met on Map 25 (Pack 1). Six Storm Reef decks take them: map gap +25 -> +13 on three seeds; 25-1 and 25-6 in band. Ambush comes with the seal (an old skill, new to the map). Both cards stay on their later lists."
+  },
+  {
+   "id": "BALLIST1-2",
+   "title": "Copper Quarry 26-4 and two Watchtowers decks",
+   "body": "26-4 Pickaxe Row: four Badger Sappers for four Marmot Stonecutters (A 96.5 -> 86.5, B 95 -> 85.3). The Snow Owl Sentinel joins the Watchtowers list (from Map 38, same pack) for 32-1 and 32-6 (2-5 points each)."
+  },
+  {
+   "id": "BALLIST1-3",
+   "title": "Maps 26, 27, 30, 32, 36 stay too easy: list lever spent",
+   "body": "No natural card on the lists moves their worst fights; even four copies of the strongest legal card leave 30-7, 36-5 at 98-100%. The Egyptian Vulture to Map 36 helped 36-7 (52 -> 31) but breaks the map-unique copy rule on Map 38. Recorded, as BALROAD16-3; the next lever is the difficulty measure itself."
+  }
+ ]
+}

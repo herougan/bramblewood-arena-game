@@ -1367,9 +1367,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/testfix1218b.md",
    "log": "/home/claude/wt-testfix1218b/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T10:55:28",
-   "updated": "2026-12-18T13:07:15",
+   "updated": "2026-12-18T13:14:00",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1383,9 +1383,9 @@
    "log": "/home/claude/wt-ballist1/.agent.log",
    "status": "running",
    "started": "2026-12-18T10:55:46",
-   "updated": "2026-12-18T10:55:46",
+   "updated": "2026-12-18T13:14:14",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "EVAL2",
