@@ -4,6 +4,8 @@
 # stat tiles (road in band, decisions waiting, shipped today, ...). Fonts: the game's own (fonts/*.woff2, converted once to /tmp).
 # Usage: python3 tools/report/roadmap_png.py --out /tmp/roadmap.png --step 1 --step-progress 0.55 \
 #          --tile "Road in band|78/151|0.52" --tile "Decisions waiting|22|" --tile "Shipped today|9|" --note "Balance: cards wait for the owner's sheet"
+# 2026-12-18 (owner 11:32: "Let's have sub-notes in the roadmap image you always publish, under balancing node. So we can see which stage it is at?"):
+#   --sub "label|done|now|todo" (repeatable) draws the current step's stages under its node; tiles move down to make room.
 import argparse, os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -28,9 +30,12 @@ def main():
     ap.add_argument("--tile", action="append", default=[], help="label|value|fraction (fraction optional, draws a bar)")
     ap.add_argument("--note", default="")
     ap.add_argument("--title", default="Bramblewood Arena: where we are")
+    ap.add_argument("--sub", action="append", default=[], help="label|done or label|now or label|todo: a stage under the current step")
     a = ap.parse_args()
 
-    W, H = 1200, 430 if a.tile else 260
+    subs = [((t.split("|") + ["todo"])[:2]) for t in a.sub[:8]]
+    sub_h = (len(subs) * 27 + 14) if subs else 0
+    W, H = 1200, (430 if a.tile else 260) + sub_h
     img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img)
     fT, fS, fB, fV, fL = font("baloo-2-latin-700-normal", 34), font("nunito-latin-600-normal", 17), font("nunito-latin-800-normal", 18), font("baloo-2-latin-700-normal", 40), font("nunito-latin-600-normal", 16)
     d.text((40, 24), a.title, font=fT, fill=INK)
@@ -57,9 +62,19 @@ def main():
         cx = x0 + gap * cur; tw = d.textlength(lab, font=fL)
         d.text((max(20, min(W - tw - 20, cx - tw / 2)), y - 52), lab, font=fL, fill=NOW)
 
+    # the current step's stages, under its node
+    if subs:
+        sx = max(24, x0 + gap * cur - 70); sy = y + 66
+        d.line([(x0 + gap * cur, y + 56), (x0 + gap * cur, sy + len(subs) * 27 - 18)], fill=LINE, width=2)
+        for i, (label, state) in enumerate(subs):
+            yy = sy + i * 27; col = {"done": DONE, "now": NOW}.get(state.strip(), TODO)
+            d.ellipse([sx + 62, yy + 3, sx + 78, yy + 19], fill=col, outline=BG, width=2)
+            if state.strip() == "done": d.line([(sx + 66, yy + 11), (sx + 69, yy + 14), (sx + 74, yy + 7)], fill="white", width=2)
+            d.text((sx + 88, yy), label, font=fB if state.strip() == "now" else fL, fill=INK if state.strip() != "todo" else MUTED)
+
     # stat tiles
     if a.tile:
-        k = len(a.tile[:4]); tw_ = (W - 80 - 24 * (k - 1)) / k; ty = 250
+        k = len(a.tile[:4]); tw_ = (W - 80 - 24 * (k - 1)) / k; ty = 250 + sub_h
         for i, t in enumerate(a.tile[:4]):
             parts = (t.split("|") + ["", "", ""])[:3]
             label, value, frac = parts[0], parts[1], parts[2]
