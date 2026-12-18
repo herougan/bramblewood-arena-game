@@ -1624,6 +1624,34 @@
    "updated": "2026-12-18T23:06:44",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CARDS4160",
+   "kind": "package",
+   "branch": "cards4160",
+   "worktree": "/home/claude/wt-cards4160",
+   "agent": "",
+   "brief": "/home/claude/briefs/cards4160.md",
+   "log": "/home/claude/wt-cards4160/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T23:22:25",
+   "updated": "2026-12-18T23:22:25",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "CARDFIX-B",
+   "kind": "package",
+   "branch": "cardfixb",
+   "worktree": "/home/claude/wt-cardfixb",
+   "agent": "",
+   "brief": "/home/claude/briefs/cardfixb.md",
+   "log": "/home/claude/wt-cardfixb/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T23:22:28",
+   "updated": "2026-12-18T23:22:28",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
