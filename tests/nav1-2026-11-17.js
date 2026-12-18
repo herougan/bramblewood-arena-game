@@ -23,8 +23,8 @@ ok(/'dr'/.test(fn('nav1PlayPage')) && /'arena'/.test(fn('nav1PlayPage')), 'Play 
 ok(/nav1PlayTabs\(\)\.length > 1/.test(fn('renderPlay')) && /id="ui14MapNavBtn"/.test(tpl) && /key: 'dungeons'/.test(app.slice(app.indexOf('const NAV4_T2')))  /* 2026-11-27 (UISWEEP3): the bar's 🗺️ and the slot's 🐲 */, 'each Play page shows its own tabs; the corner cluster reaches Conquest and Dungeons & Raids');
 // main menu
 const home = fn('renderHome');
-ok(/class="home-notes"/.test(home) && !/note-nest|note-inv|note-paths|homeCodexBtn/.test(home), 'Home: notes on one board; Nest, Inventory, Wildpaths moved into the Camp bar; the Codex is a tile');
-ok(/big\('codex','📖','Codex'\)/.test(home) && /id="homeRaidBtn"/.test(home) && /id="homeArenaBtn"|arenaTile/.test(home), 'Home tiles: Play, Arena, Dungeons & Raids, Camp, Shop, Codex');
+ok(/homeV2HTML\(/.test(home) && !/note-nest|note-inv|note-paths|homeCodexBtn/.test(home) && /'nest'|nest:/.test(fn('homeTrayHTML')) , 'Home (UIUX1-C): ribbon, sheet, chips and a tray of places; the notes are in the More sheet; the Codex is a place');
+{ const v2 = fn('homeV2HTML'); ok(/'codex', 'codex'/.test(v2) && /id: 'homeRaidBtn'/.test(v2) && /id: 'homeArenaBtn'/.test(v2) && /'deck', 'camp'/.test(v2) && /'shop', 'shop'/.test(v2), 'Home places: Arena, Dungeons & Raids, Camp, Shop, Codex, and the fight sheet for Play'); }
 ok(/#view-home \.home-notes\{display:flex;/.test(tpl) && /#view-home \.home-notes > \.home-note, #view-home \.home-notes > \.home-note-wrap\{position:relative;/.test(tpl), 'CSS: the board pins every note in the flow');
 const css = tpl.slice(tpl.indexOf('(package NAV1, owner 23:43)'), tpl.indexOf('.nav1-shop-tabs .btn'));
 ok(css && !/:has\(|filter:|#[0-9a-fA-F]{3,6}\b/.test(css.replace(/#view-home/g, '')), 'NAV1 CSS: tokens only, no :has(), no filter');
@@ -51,14 +51,7 @@ async function browser(){
       const t = `@${w}`;
       const r = await pg.evaluate(`(async()=>{ const wait = ms=> new Promise(r=> setTimeout(r, ms)); const skip = ()=>{ try{ BramblewoodPlaces.skip(); }catch(e){} }; const out = {};
         switchTab('home'); await wait(300);
-        const grid = document.querySelector('#view-home .home-grid'), board = document.querySelector('#view-home .home-notes'), gr = grid.getBoundingClientRect(), br = board.getBoundingClientRect();
-        const notes = [...board.children].filter(e=> getComputedStyle(e).display !== 'none'), nr = notes.map(e=> e.getBoundingClientRect());
-        out.tiles = [...grid.querySelectorAll('.home-tile')].map(e=> e.dataset.hometab || e.id);
-        // 2026-12-01 (package UIFX1): NAV2-3 puts the board in a rail beside the tiles from 561 px (top-aligned with them, every note inside it); phones keep it under the tiles at the grid's width
-        out.beside = br.left >= gr.right - 2; out.rail = {gap: Math.round(br.left - gr.right), dTop: Math.round(br.top - gr.top)};
-        out.tethered = nr.length > 0 && nr.every(r=> r.left >= br.left - 6 && r.right <= br.right + 6 && (out.beside ? r.top >= br.top - 6 && r.bottom <= br.bottom + 6 : r.top >= gr.bottom))
-          && (out.beside ? Math.abs(br.top - gr.top) < 2 && br.left - gr.right < 40 : Math.abs(br.left - gr.left) < 2 && Math.abs(br.width - gr.width) < 2);
-        out.sameW = nr.length > 0 && Math.max(...nr.map(r=> r.width)) - Math.min(...nr.map(r=> r.width)) < 3;
+        out.tiles = [...document.querySelectorAll('#view-home .hv2-place')].map(e=> e.dataset.hometab || e.id); out.fight = !!document.getElementById('homeFightBtn') || !!document.querySelector('#view-home [data-hometab="play"]'); // 2026-12-18 (UIUX1-C)
         // Camp -> Forge -> back to Camp
         homeGo('deck'); skip(); await wait(400);
         const camp = [...document.querySelectorAll('#pageBackBar [data-pbsc]')].map(b=> b.dataset.pbsc).filter(k=> k !== 'sim' /* the admin-only Simulator */); out.camp = camp; out.wp = wildpathsOpen();
@@ -82,8 +75,7 @@ async function browser(){
         out.conq = {tabs: tabsOf(), dr: false, key: !document.getElementById('dungeonKeyBtnTop').hidden, n: document.querySelectorAll('#pageBackBar .pb-sc').length};
         homeGo('play', 'arena'); await wait(700); out.arena = {tabs: tabsOf(), map: !!document.getElementById('ui14MapNavBtn') && !document.getElementById('ui14MapNavBtn').hidden};
         switchTab('home'); await wait(200); return out; })()`);
-      ok(['play', 'homeArenaBtn', 'homeRaidBtn', 'deck', 'shop', 'codex'].every(x=> r.tiles.includes(x)), `${t} Home tiles are the pages (${r.tiles})`);
-      ok(r.beside === (w > 560) && r.tethered && r.sameW, `${t} the notes sit on one board ${w > 560 ? 'in a rail beside the tiles, top-aligned' : "under the tiles, the grid's width"}, one size (${r.beside}, ${r.tethered}, ${r.sameW}, ${JSON.stringify(r.rail)})`);
+      ok(r.fight && ['homeArenaBtn', 'homeRaidBtn', 'deck', 'shop', 'codex'].every(x=> r.tiles.includes(x)), `${t} Home: the fight sheet and the tray's pages (${r.tiles})`);
       ok(r.camp.join() === 'deck,forge,nest,stomp,inventory' + (r.wp ? ',paths' : ''), `${t} the Camp bar: Camp, Forge, Nest, Stomping Grounds, Chest, Wildpaths once open (${r.camp}; Wildpaths open: ${r.wp})`);
       ok(r.forge && r.backToCamp === 'deck' && r.nestToCamp === 'deck', `${t} Camp -> Forge -> back to Camp; Nest -> Camp (${r.forge}, ${r.backToCamp}, ${r.nestToCamp})`);
       ok(r.codex, `${t} the Codex is its own page (Browse, no Camp bar)`);

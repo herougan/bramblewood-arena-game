@@ -32,9 +32,11 @@ async function browser(){
     await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(3500);
     await pg.evaluate("(()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} })()");
     await pg.evaluate("switchTab('home')"); await pg.waitForTimeout(1500);
-    const small = await pg.evaluate("[...document.querySelectorAll('.home-note small')].map(e=> e.textContent)");
+    await pg.evaluate("nav3MoreSheet()"); await pg.waitForTimeout(600); // 2026-12-18 (UIUX1-C): the Home notes moved into the More sheet
+    const small = await pg.evaluate("[...document.querySelectorAll('.bw-sheet [data-n3p]')].map(e=> e.textContent.trim())"); const de = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang/de.json'), 'utf8'));
     // 2026-11-18 (TESTFIX): NAV1 moved the Inventory into the Camp bar; the home's Profile note (Stats, wallet, medals) stands in its place
-    ok(small.includes('Mit Spielern handeln') && (small.includes('Materia, Eier, Packs') || small.includes('Werte, Geldbeutel, Medaillen')) && small.includes('Freunde · Rangliste · Gilde'), 'home notes are German (' + small.join(' | ') + ')');
+    ok(small.length >= 5 && ['Community', 'Achievements', 'Flea Market'].every(k=> de[k] && small.some(x=> x.includes(de[k]))), 'the More rows are German (' + small.join(' | ') + ')');
+    await pg.evaluate("bwSheetClose()");
     await pg.evaluate("switchTab('codex')"); await pg.waitForTimeout(1800);
     const ph = await pg.evaluate("[...document.querySelectorAll('input[placeholder]')].map(i=> i.placeholder)");
     ok(ph.length && ph.every(x=> !/^Search/.test(x)), 'Codex placeholders are translated (' + ph.join(' | ') + ')');

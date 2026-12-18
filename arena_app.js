@@ -64485,6 +64485,7 @@ function homeV2HTML(o){
   const nf = homeNextFight(), places = [], add = (tab, art, ico, label)=>{ if(tabOpen(tab)) places.push({tab, art, ico, label}); };
   if(o.arenaHome) places.push({id: 'homeArenaBtn', art: 'arena', ico: '🏟️', label: _t('Arena')});
   if(o.raidHome || o.dgHome) places.push({id: 'homeRaidBtn', art: o.raidHome ? 'raid' : 'dungeon', ico: '🐲', label: o.drLabel});
+  if(nav3Layout() === 'C' && tabOpen('forge')) places.push({id: 'homeForgeBtn', art: 'codex', ico: '🔨', label: _t('Forge')}); // layout C keeps its Forge place
   add('deck', 'camp', '⛺', _t('Camp')); add('shop', 'shop', '🛒', _t(merchantsUnlocked().length >= 2 ? 'Shops' : 'Shop')); add('codex', 'codex', '📖', _t('Codex'));
   const play = nf ? fightSheetHTML(nf.map, nf.node, o.rejoin ? {id: 'homeRejoinBtn', label: _t('Continue'), sub: o.rejoin} : {})
     : `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" data-hometab="play"><span>${escapeHtml(_t('Play'))} ⚔️</span></button></section>`;
@@ -64525,9 +64526,6 @@ function renderHome(){
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
     if(t === 'play' && b.dataset.fix8map && !matchState){ try{ const pm = CONQUEST_MAPS.find(x=> x.id === b.dataset.fix8map); if(pm && isMapUnlocked(pm, loadConquestProgress()) && !(typeof dungeonHiddenFromPlayer === 'function' && dungeonHiddenFromPlayer(pm))){ conquestSelectedMap = pm.id; conquestSelectedNodeKey = null; playSubTab = 'conquest'; } }catch(e){} } // 2026-11-03 (FIX8, QA2 minor 9): "Play - Next: X" opens the map X is on
     if(t === 'tavern') openTavern(); else homeGo(t); }));
-  { const eb = document.getElementById('homeExpBtn'); if(eb) eb.addEventListener('click', ()=>{ expView = 'front'; homeGo('play', 'expedition'); }); } // ROGUE5 (2026-12-16)
-  { const rg = document.getElementById('homeRaidgateBtn'); if(rg) rg.addEventListener('click', ()=> homeGo('play', 'raid')); } // 2026-11-19 (RAIDGATE)
-  { const mb = document.getElementById('homeMurgleBtn'); if(mb) mb.addEventListener('click', ()=>{ conquestSelectedMap = 'm8'; conquestSelectedNodeKey = null; playSubTab = 'conquest'; switchTab('play'); }); } // 2026-11-19 (REL2): Murgle's entrance is on Map 6
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
   setTimeout(()=>{ try{ if(currentTab === 'home' && raidgateOpen()) renderHome(); }catch(e){} }, 1300); // 2026-11-19 (RAIDGATE)
   { const nf = homeNextFight(), fb = document.getElementById('homeFightBtn'); if(fb && nf) fb.addEventListener('click', ()=> nf.node.pro ? startProFight(nf.node.key) : startConquestMatch(nf.map.id, nf.node.key, {stage:true})); // 2026-12-18 (UIUX1-C): the sheet's Fight starts the fight; the Energy gate is startConquestMatch's

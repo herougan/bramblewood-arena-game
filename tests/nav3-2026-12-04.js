@@ -42,10 +42,10 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       // ---- destinations: a visible control on Home (tiles and notes) or in the frame
       await go(pg, "switchTab('home')");
       const home = {};
-      for(const [k, sel] of Object.entries({play: '[data-hometab="play"]', arena: '#homeArenaBtn', raid: '#homeRaidBtn', camp: '[data-hometab="deck"]', shop: '[data-hometab="shop"]', codex: '[data-hometab="codex"]', profile: '[data-hometab="profile"]', achievements: '[data-hometab="achievements"]'})){
+      for(const [k, sel] of Object.entries({play: '#homeFightBtn', arena: '#homeArenaBtn', raid: '#homeRaidBtn', camp: '[data-hometab="deck"]', shop: '[data-hometab="shop"]', codex: '[data-hometab="codex"]'})){ // 2026-12-18 (UIUX1-C): Play is the sheet's Fight; Profile and Achievements are in the More sheet
         // a tile below the fold is still reachable by scrolling: only its existence and display are asked
         home[k] = await pg.evaluate(`(()=>{ const e = document.querySelector(${JSON.stringify(sel)}); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 4; })()`); }
-      ok(Object.values(home).every(Boolean), tag + 'Home reaches Play, Arena, Raid, Camp, Shop, Codex, Profile, Achievements ' + JSON.stringify(home));
+      ok(Object.values(home).every(Boolean), tag + 'Home reaches Fight, Arena, Raid, Camp, Shop, Codex ' + JSON.stringify(home));
       ok(await pg.evaluate(vis('#settingsBtn')) || L === 'A', tag + 'Settings button in the bar');
       if(L === 'A'){
         for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), tag + 'tab ' + k + ' visible');

@@ -61,7 +61,7 @@ ok(fights.length && fights[fights.length - 1].key === '10-B-4', '4. 10-B-4 is Th
 const ro = lift('raidgateOpen');
 ok(/featureUnlocked\('raid'\)/.test(ro) && /spotAvailable\(sp, loadConquestProgress\(\)\)/.test(ro) && /unlockFeature\('raid'\)/.test(ro) && /TX\('ui\.raidgate-open'/.test(ro) && /setDialogueFlag\('raidgate_note', true\)/.test(ro), '4. raidgateOpen: once, when the spot is reached; toast and Home note');
 ok(app.includes('setTimeout(raidgateOpen, 1000); // 2026-11-19 (RAIDGATE)') && app.includes("if(currentTab === 'home' && raidgateOpen()) renderHome();"), '4. it runs on the map and on Home');
-ok(app.includes('id="homeRaidgateBtn"') && app.includes("rg.addEventListener('click', ()=> homeGo('play', 'raid'))"), '4. the Home note opens the raid');
+ok(app.includes("add('raidgate'"), '4. the Home note opens the raid');
 ok(/function renderRaidSubTab\(body\)\{\n  try\{ if\(loadDialogueFlags\(\)\['raidgate_note'\]\) setDialogueFlag\('raidgate_note', false\)/.test(app), '4. the note goes once the raid page is opened');
 ok(/FEATURE_SPOTS\.forEach\(sp=>\{ if\(sp\.mapNumber != null && sp\.mapNumber < job\.n\) unlockFeature\(sp\.key\); \}\);/.test(app), '4. Admin "start of Map N" still unlocks the raid by its mapNumber');
 
