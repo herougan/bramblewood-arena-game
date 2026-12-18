@@ -39,7 +39,7 @@ const near = (a, b, e) => Math.abs(a - b) <= (e || 1e-3);
   const snap = await P.pull({ local: ROOT });
   ok(fs.existsSync(path.join(snap.root, 'arena_app.js')) && fs.existsSync(path.join(snap.root, 'tools', 'skirmish_pass.js')) && !fs.existsSync(path.join(snap.root, 'docs', 'screens')), 'local pull copies the sim files only');
   ok(/^[0-9a-f]{12}$/.test(snap.dataHash) && snap.dataHash === P.dataHash(snap.root), 'data hash of the inputs');
-  const saved = fs.readdirSync(path.join(ROOT, 'docs', 'balance')).filter(x => /^skirmish-pass-.*\.jsonl$/.test(x)).sort().reverse().find(x => /"target":\d/.test(fs.readFileSync(path.join(ROOT, 'docs', 'balance', x), 'utf8').slice(0, 2000)));
+  const saved = fs.readdirSync(path.join(ROOT, 'docs', 'balance')).filter(x => /^skirmish-pass-.*\.jsonl$/.test(x)).sort((x, y) => fs.statSync(path.join(ROOT, 'docs', 'balance', y)).size - fs.statSync(path.join(ROOT, 'docs', 'balance', x)).size /* 2026-12-18 (TESTFIX1218B): the biggest saved road measure, not the newest (TUT2-SLOTH saved a 10-fight spot check) */).find(x => /"target":\d/.test(fs.readFileSync(path.join(ROOT, 'docs', 'balance', x), 'utf8').slice(0, 2000)));
   const imp = await I.importRoad(snap, { match: new RegExp(saved.replace(/[.]/g, '\\.') + '$') });
   const ir = S.all().find(r => r.source === 'import' && r.kind === 'road');
   ok(imp.added === 1 && ir && ir.rows.length > 10 && ir.headline.main.total > 0, 'importer reads ' + saved + ' (' + (ir ? ir.rows.length : 0) + ' fights)');

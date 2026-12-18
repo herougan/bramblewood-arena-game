@@ -137,14 +137,14 @@ async function browser(){
       await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); 1");
       for(const tab of ['conquest', 'arena', 'raid']){
         await pg.evaluate(`(()=>{ playSubTab = '${tab}'; switchTab('play'); return 1; })()`); await pg.waitForTimeout(500);
-        const home = await pg.evaluate(vis('homeNavBtn')), list = await pg.evaluate(vis('conquestMapList')), bar = await pg.evaluate(vis('playHomeTabBtn'));
-        ok(home && home.l >= 0 && home.r <= w + 1 && home.t >= 0 && home.b <= 80, `B1. ${w}x${h} ${tab}: the 🌰 Home is on screen, top right (${JSON.stringify(home)})`);
+        const home = await pg.evaluate(vis('nav3Home')), list = await pg.evaluate(vis('conquestMapList')), bar = await pg.evaluate(vis('playHomeTabBtn'));
+        ok(home && home.l >= 0 && home.r <= w + 1 && home.t >= 0 && home.b <= h + 2, `B1. ${w}x${h} ${tab}: Home is on screen, the nav bar's first button (/* 2026-12-18 (TESTFIX1218B): layout A */ ${JSON.stringify(home)})`);
         ok(!bar, `B1. ${w}x${h} ${tab}: one Home (none in the tab bar, U3)`);
         if(tab === 'conquest'){ ok(!!list, `B1. ${w}x${h}: the map list is there (the phone strip is back, U3)`);
           ok(!!(await pg.evaluate(vis('conquestWorldBtn'))), `B1. ${w}x${h}: the 🧭 World button is there to change maps`); }
       }
       await pg.evaluate("(()=>{ playSubTab = 'conquest'; switchTab('play'); return 1; })()"); await pg.waitForTimeout(400);
-      await pg.click('#homeNavBtn'); await pg.waitForTimeout(500);
+      await pg.click('#nav3Home'); await pg.waitForTimeout(500);
       ok(await pg.evaluate("currentTab === 'home' && !document.getElementById('view-home').hidden"), `B1. ${w}x${h}: the 🌰 goes Home`);
       // the raid's VS screen: you, your side's parts and total, the boss; the button below the art; nothing cut off
       await pg.evaluate("(()=>{ Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');}); /* 2026-10-23 (PG): a deck fights only with copies it owns */ playSubTab='raid'; switchTab('play'); window.payRaidAttempt = ()=> true; window.raidLeaderCapCheck = ()=> ({ok:true}); startRaidPartMatch(activeRaidDef(), 'tail'); return 1; })()"); await pg.waitForTimeout(1200);
