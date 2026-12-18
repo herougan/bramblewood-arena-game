@@ -519,6 +519,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   let curInitiative = 2; // who holds the coin: this round's first strike (resolveCombatInner), the next round's between rounds (resolveCombat's end)
   // COIN1 (2026-12-02, owner 12-01 00:03: "If you have the 'coin' (priority), your skills go first on tie"): both players, the coin holder first
   function coinFirst(players){ return curInitiative === 1 ? [players[1], players[2]] : [players[2], players[1]]; }
+  function coinIds(){ return curInitiative === 1 ? [1, 2] : [2, 1]; } // DEATH0 (2026-12-19, review): the same order by id, for the field loops that settle a death per hit
   let passOnlyUid = null; // Test Kit's manual Attack: only this card acts in the pass
   function inUpkeep(pl){ return !passUpkeepIds || passUpkeepIds.includes(pl.id); }
   function isSuddenDeath(){ return suddenDeath; }
@@ -1882,8 +1883,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // 2026-10-23 (package FX3, owner 01:57 note 7: "1 damage for every turn ones"): every level burns for 1 (was L); the level is the
       // number of units, L+1 a side (2, 3, 4).
       const L = Math.max(1, Math.min(3, Number(rules.heatLevel)||1));
-      [1,2].forEach(pid=>{ const cards = allLive(players[pid]).filter(c=> resistFactor(c.defId, 'heat') >= 1 && !climbsPast(c, sideOf(pid), f, events)); // + Mountain Climber (2026-10-16)
-        for(let k = 0; k <= L && cards.length; k++){ const c = cards.splice(Math.floor(rnd()*cards.length), 1)[0]; if(!(c.hp > 0)) continue; /* DEATH0: a death the last hit set off took it */ const hp0 = c.hp;
+      coinIds().forEach(pid=>{ const cards = allLive(players[pid]).filter(c=> resistFactor(c.defId, 'heat') >= 1 && !climbsPast(c, sideOf(pid), f, events)); // + Mountain Climber (2026-10-16); DEATH0 (2026-12-19, review): the coin holder's side first (COIN1; was player 1's)
+        for(let k = 0; k <= L && cards.length; k++){ const c = cards.splice(Math.floor(rnd()*cards.length), 1)[0]; if(!(c.hp > 0)){ k--; continue; } /* DEATH0 (2026-12-19): a death the last hit set off took it; pick again (no extra draw when none is dead) */ const hp0 = c.hp;
           damageCardFlat(c, VOLCANO_EVERY, 'heat'); const dmg = Math.max(0, hp0 - c.hp); // weakness doubles inside damageCardFlat; 1 at every level (FX3)
           if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events); /* DEATH0 */ } }); // + mods (DN2, 2026-10-22)
       removeDeadCards(players, sideOf, {}, stats, events);
@@ -1977,14 +1978,15 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // units a side get chilled; each gets +1 Wait. Units weak to cold also take 1 ice damage.
       const fc = Math.max(1, Number(rules.frostCount)||1, Number(rules.frostWait)||1), immune = new Set(rules.frostResist||[]);
       let iced = false;
-      [1,2].forEach(pid=>{ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbsPast(c, sideOf(pid), f, events)) return false; /* Mountain Climber (2026-10-16) */ if(pid === 2 && immune.size && txIsAny(d, immune)) return false; /* 2026-10-21 (package TX) */ return true; });
+      coinIds().forEach(pid=>{ /* DEATH0 (2026-12-19, review): the coin holder's side first (COIN1; was player 1's) */ let cards = allLive(players[pid]).filter(c=>{ const d = CARD_DEFS[c.defId] || {}; if(resistFactor(c.defId, 'cold') < 1 || climbsPast(c, sideOf(pid), f, events)) return false; /* Mountain Climber (2026-10-16) */ if(pid === 2 && immune.size && txIsAny(d, immune)) return false; /* 2026-10-21 (package TX) */ return true; });
         // Freeze counters (2026-10-14, user: "Freeze - instead of giving a +Wait, it gives a freeze counter. The clock DOES +1. But
         // it looks icy"): the chill is a freeze counter now, not +1 Wait; it holds the unit exactly as long (see endOfRoundUpkeep).
-        for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!eng36Lands(c, 'freeze')) continue; /* ENG36 (2026-11-08) */ c.frozen = (c.frozen||0) + 1;
+        for(let k = 0; k < fc && cards.length; k++){ const i = Math.floor(rnd()*cards.length), c = cards.splice(i, 1)[0]; if(!(c.hp > 0)){ k--; continue; } /* DEATH0 (2026-12-19): a death the last chill set off took it; pick again */ if(!eng36Lands(c, 'freeze')) continue; /* ENG36 (2026-11-08) */ c.frozen = (c.frozen||0) + 1;
           const weak = weaknessFactor(c.defId, 'cold') > 1; if(weak){ damageCardFlat(c, 1, 'cold'); iced = true; }
           if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, wait:1, freeze:1, dmg: weak ? 1 : 0});
           const fb = (Number(((CARD_DEFS[c.defId]||{}).effects||{}).frostbite)||0) + (pid === 2 ? (Number(rules.frostbite)||0) : 0);
-          if(fb > 0 && c.hp > 0 /* DEATH0 (2026-12-19): no Frostbite growth for a unit the cold just dropped */){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1; /* PIPS4 (2026-12-11): the chills so far, for its pip; no rule reads it */ if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); } } });
+          if(fb > 0 && c.hp > 0 /* DEATH0 (2026-12-19): no Frostbite growth for a unit the cold just dropped */){ c.atk += fb; c.baseAtk += fb; c.hp += fb; c.maxHp += fb; c.frostbiteChills = (c.frostbiteChills||0) + 1; /* PIPS4 (2026-12-11): the chills so far, for its pip; no rule reads it */ if(recordEvents && events) events.push({type:'statusFx', kind:'frostbite', side:sideOf(pid), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:fb}); }
+          if(weak) settleFalls(players, sideOf, stats, events); /* DEATH0 (2026-12-19, review): a unit the cold dropped dies now, before the next chill */ } });
       if(iced) removeDeadCards(players, sideOf, {}, stats, events);
   }
   // ---- TILES1-FIELDS20 (2026-12-14, TILESPLAN1 row 2; owner's design session 12-13, MAPS 0-40 fields column): the fields that lay tiles,
@@ -2033,8 +2035,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const l = (rules.leylines2 ? 1 : 0) + (rules.leylines3 ? 1 : 0); const got = addLumber(pl, l); ev({type:'lumber', side:sideOf(pid), defId:null, amount:got, rule:true, leylines:true});
       if(rules.leylines3){ const st = addOre(pl, 'stone', 1); ev({type:'stone', side:sideOf(pid), defId:null, amount:st, bonus:(st - 1) || undefined, rule:true, leylines:true}); } });
     // Leylines III: the lines burn: 1 magic damage (3 until 2026-10-22, package FX) to every unit and to both castles (a castle never drops below 1 from it). Atheists: none.
+    // DEATH0 (2026-12-19, review): the loops below that hit units one by one settle each death at once (hit), so they go the coin holder's side first (COIN1; was player 1's)
     if(rules.leylines3){ const ly = FIELD_DMG_DEFAULT; ev({type:'fieldTick', field:'leylines', round, amount:ly});
-      [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl) return;
+      coinIds().forEach(pid=>{ const pl = players[pid]; if(!pl) return;
         fieldUnits(pl).forEach(c=>{ if(isAtheist(c)){ ev({type:'fieldTick', field:'leylinesHit', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:0, atheist:true}); return; } hit(pid, c, ly, 'magic', 'leylinesHit'); });
         if(pl.hq && pl.hq.hp > 1){ const d = Math.min(ly, pl.hq.hp - 1); pl.hq.hp -= d; ev({type:'fieldTick', field:'leylinesCastle', side:sideOf(pid), dmg:d}); } }); }
     // Field effects 3 (2026-10-17). Sulphur Fumes: every unit that doesn't resist fire, isn't Dry and isn't Flying chokes this round (−N Attack).
@@ -2058,13 +2061,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // 2026-10-22 (package FX2, owner 14:12: "Landslide 1/4 chance to deal 3"): 3 (was 5); a map's own landslideDmg is capped at HAZARD_HIT_MAX (5).
     if(rules.landslide && rnd() < landslideOdds()){ const n = hazardHit(rules.landslideDmg, LANDSLIDE_DMG); const cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'landslide', events) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
+        coinIds().forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'landslide', events) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'landslide', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'physical', 'landslideHit')); } }
     // FIELD3 (2026-12-01): Icefall (rules.icefall %, default 25): Landslide's rule as falling ice: three columns, 3 cold, Flyers and Mountain Climbers spared.
     if(rules.icefall && rnd() < Math.min(100, fxN(rules.icefall, 25)) / 100){ const n = LANDSLIDE_DMG, cb = columnBurst(players);
       if(cb){ const cs = [cb.col - 1, cb.col, cb.col + 1], victims = [];
-        [1,2].forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'icefall', events) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
+        coinIds().forEach(pid=> cs.forEach(col=>{ const en = cb.cols[pid][col]; if(!en || en.kind !== 'card' || !en.card || !(en.card.hp > 0) || en.card.cageOf) return; const c = en.card; if(effectsOf(c).flying || climbsPast(c, sideOf(pid), 'icefall', events) || victims.some(v=> v[1] === c) /* a Huge unit's two columns: one hit (HUGE1) */) return; victims.push([pid, c]); }));
         ev({type:'fieldTick', field:'icefall', round, amount:n, col:cb.col, cols:cs, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, n, 'cold', 'icefallHit')); } }
     // TILES1-FIELDS20 (2026-12-14): Stalactites (one slot: 2, then Rubble) and Timberfall (a column, both sides: 4, then Rubble); see F20_DEF.
@@ -2079,7 +2082,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         f20Rubble(pid, cb.col, 'stalactites'); } }
     if(rules.timberfall && rnd() < Math.min(100, fxN(rules.timberfall, F20_DEF.odds)) / 100){ const cb = columnBurst(players);
       if(cb){ const victims = [];
-        [1,2].forEach(pid=>{ const c = f20Unit(cb, pid); if(c && !effectsOf(c).flying && !climbsPast(c, sideOf(pid), 'timberfall', events)) victims.push([pid, c]); });
+        coinIds().forEach(pid=>{ const c = f20Unit(cb, pid); if(c && !effectsOf(c).flying && !climbsPast(c, sideOf(pid), 'timberfall', events)) victims.push([pid, c]); });
         ev({type:'fieldTick', field:'timberfall', round, amount:F20_DEF.timber, col:cb.col, uids:victims.map(v=> v[1].uid)});
         victims.forEach(([pid, c])=> hit(pid, c, F20_DEF.timber, 'physical', 'timberfallHit', {col:cb.col}));
         [1,2].forEach(pid=> f20Rubble(pid, cb.col, 'timberfall')); } }
@@ -2089,18 +2092,18 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // Resist halves it again inside damageCardFlat; the hit is rounded once, where it lands. At the default 1: anyone 1, a Swimmer 0.5 -> 1,
       // a Swimmer that resists water 0.25 -> 0. At 5: 5, 2.5 -> 3, 1.25 -> 1. (FX's "at least 1" on the half, and its rounding down when
       // both halvings stacked, are gone: the one rounding gives the same 1 and 0 at the default.)
-      [1,2].forEach(pid=> fieldUnits(players[pid]).forEach(c=>{ const tide = isTide(c), both = tide && resistFactor(c.defId, 'water') < 1;
+      coinIds().forEach(pid=> fieldUnits(players[pid]).forEach(c=>{ const tide = isTide(c), both = tide && resistFactor(c.defId, 'water') < 1;
         const d = tide ? n / 2 : n;
         hit(pid, c, d, 'water', 'crushingHit', tide ? {swimmer: true, resisted: both || undefined} : undefined); })); }
     // Hail: N (1; was 3 until 2026-10-22, package FX) cold damage to every unit.
-    if(rules.hail){ const n = fxN(rules.hail, FIELD_DMG_DEFAULT); ev({type:'fieldTick', field:'hail', round, amount:n}); [1,2].forEach(pid=> fieldUnits(players[pid]).forEach(c=> hit(pid, c, n, 'cold', 'hailHit'))); }
+    if(rules.hail){ const n = fxN(rules.hail, FIELD_DMG_DEFAULT); ev({type:'fieldTick', field:'hail', round, amount:n}); coinIds().forEach(pid=> fieldUnits(players[pid]).forEach(c=> hit(pid, c, n, 'cold', 'hailHit'))); }
     // Glass-storm: every unit is buffeted by flying glass for its own random 1–3 damage.
     // 2026-10-22 (package FX): 1 each (was a random 1–3); a number on the flag is the most a unit can roll (1 to N), so rules.glassStorm: 3 is the old storm.
     if(rules.glassStorm){ const top = Math.max(1, Math.round(fxN(rules.glassStorm, FIELD_DMG_DEFAULT))); ev({type:'fieldTick', field:'glassStorm', round, amount:top});
-      [1,2].forEach(pid=> fieldUnits(players[pid]).forEach(c=>{ const r = top > 1 ? 1 + Math.floor(rnd()*top) : 1; hit(pid, c, r, 'physical', 'glassHit', top > 1 ? {roll:r} : undefined); })); }
+      coinIds().forEach(pid=> fieldUnits(players[pid]).forEach(c=>{ const r = top > 1 ? 1 + Math.floor(rnd()*top) : 1; hit(pid, c, r, 'physical', 'glassHit', top > 1 ? {roll:r} : undefined); })); }
     // Lava Spout: one random column bursts: N (1; was 3 until 2026-10-22, package FX) fire damage to the units there, both sides.
     if(rules.lavaSpout){ const b = columnBurst(players); if(b){ const n = Math.min(VOLCANO_EVERY, fxN(rules.lavaSpout, FIELD_DMG_DEFAULT)); /* every round: 1 at most (FX3, 2026-10-23) */ ev({type:'fieldTick', field:'lavaSpout', col:b.col, round, amount:n});
-      [1,2].forEach(pid=>{ const en = b.cols[pid][b.col], c = en && en.kind === 'card' ? en.card : null; if(c && !c.gap && !c.cageOf) hit(pid, c, n, 'heat', 'lavaSpoutHit', {col:b.col}); }); } }
+      coinIds().forEach(pid=>{ const en = b.cols[pid][b.col], c = en && en.kind === 'card' ? en.card : null; if(c && !c.gap && !c.cageOf) hit(pid, c, n, 'heat', 'lavaSpoutHit', {col:b.col}); }); } }
     // Consternation: every card in each hand loses 1/1 (N/N). The loss rides on the hand card (h.consterned) and comes onto the field with it.
     if(rules.consternation){ const n = consternationN(); [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl || !pl.hand.length) return; let k = 0;
       pl.hand.forEach(h=>{ const d = CARD_DEFS[h.defId]; if(!d || d.field || ['spell', 'equipment', 'materia'].includes(d.cardType)) return; h.consterned = (h.consterned||0) + n; k++; });
@@ -2162,7 +2165,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
             const had = c.asleep||0; c.asleep = Math.max(had, Math.min(had + 1, 2)); ev(Object.assign({type:'statusFx', kind:'sleep', left:c.asleep}, base)); continue; }
           if(!eng36Lands(c, 'confuse')) continue; c.confused = Math.max(c.confused||0, 1); ev(Object.assign({type:'statusFx', kind:'confuse'}, base)); } }); }
     if(rules.thunderstorm){ const n = fxN(rules.thunderstorm, FIELD_DMG_DEFAULT); /* 2026-10-22 (package FX): 1, was 2 */ ev({type:'fieldTick', field:'thunderstorm', round, amount:n});
-      let struck = false; [1,2].forEach(pid=> giPick(pid, ()=> true, 'thunderstorm').forEach(c=>{ hit(pid, c, n, 'shock', 'thunderHit', {wet: wetCountOf(c) || undefined}); struck = true; }));
+      let struck = false; coinIds().forEach(pid=> giPick(pid, ()=> true, 'thunderstorm').forEach(c=>{ hit(pid, c, n, 'shock', 'thunderHit', {wet: wetCountOf(c) || undefined}); struck = true; })); // DEATH0 (2026-12-19, review): coin holder's side first (COIN1)
       if(struck) removeDeadCards(players, sideOf, {}, stats, events); }
     if(rules.tangledRoots){ ev({type:'fieldTick', field:'tangledRoots', round});
       [1,2].forEach(pid=> giPick(pid, x=> !effectsOf(x).flying && !isStructureCard(x), 'tangledRoots').forEach(c=>{ c.webbed = Math.max(c.webbed||0, 1);
@@ -2233,11 +2236,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     const tideIn = false;
     if(recordEvents && events) events.push({type:'fieldTick', field:'tideSpout', col, round, tideIn});
     let hurt = false;
-    [1,2].forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null;
+    coinIds().forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null; // DEATH0 (2026-12-19, review): the coin holder's side first (COIN1)
       if(!c || c.gap || !(c.hp > 0) || c.cageOf) return;
       c.wait = (c.wait||0) + 1; let dmg = 0;
       let mods; if(!isTide(c)){ const hp0 = c.hp; damageCardFlat(c, 1, 'water'); dmg = Math.max(0, hp0 - c.hp); hurt = true; mods = dnModsFor(c.uid); }
-      if(recordEvents && events) events.push({type:'wash', spout:true, side:sideOf(pid), targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, dmg, col, mods}); }); // + mods (DN2, 2026-10-22)
+      if(recordEvents && events) events.push({type:'wash', spout:true, side:sideOf(pid), targetSide:sideOf(pid), targetUid:c.uid, targetDefId:c.defId, dmg, col, mods}); settleFalls(players, sideOf, stats, events); /* DEATH0 (2026-12-19, review): its death is the next event */ }); // + mods (DN2, 2026-10-22)
     if(hurt) removeDeadCards(players, sideOf, {}, stats, events);
   }
   function volcanoTick(players, round, sideOf, stats, events, paused){
@@ -2251,9 +2254,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     // ground (2026-10-14, user: "The damage effect of the volcanic ground - firstly has to be renamed, secondly, have to show damage
     // numbers!"): the old guaranteed eruption every round is Scorched Ground now (field 'scorched'); the volcano's Eruption hazard
     // keeps its name. dmg is what the unit really lost.
-    const erupt = (n, ground)=> [1,2].forEach(pid=>{ const cs = allLive(players[pid]).filter(c=> !groundProof(c, pid, ground ? 'scorched' : 'eruption')); if(!cs.length) return;
+    const erupt = (n, ground)=> coinIds().forEach(pid=>{ const cs = allLive(players[pid]).filter(c=> !groundProof(c, pid, ground ? 'scorched' : 'eruption')); if(!cs.length) return;
       const c = cs[Math.floor(rnd()*cs.length)]; const hp0 = c.hp; damageCardFlat(c, n, 'heat'); burnt = true;
-      if(recordEvents && events) events.push({type:'fieldTick', field: ground ? 'scorched' : 'eruption', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), mods:dnModsFor(c.uid)}); }); // + mods (DN2)
+      if(recordEvents && events) events.push({type:'fieldTick', field: ground ? 'scorched' : 'eruption', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), mods:dnModsFor(c.uid)});
+      settleFalls(players, sideOf, stats, events); /* DEATH0 (2026-12-19, review): its death is the next event; the coin holder's side first (COIN1) */ }); // + mods (DN2)
     // 2026-10-23 (package FX4, owner on FX3-1: "Still do the line of fire thing ... all take 1 fire damage. It doing damage one by one as
     // the line passes them feels very interactive too. (Find a name for this field effect)"): FX3's line of fire is its own field effect now,
     // Wildfire Front (rules.wildfire): from round 2, every round, it crosses both front lines column by column from the left and every unit
@@ -2263,10 +2267,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       const keys = [...new Set([...Object.keys(cols[1]), ...Object.keys(cols[2])].map(Number))].sort((x, y)=> x - y);
       if(recordEvents && events) events.push({type:'fieldTick', field:'wildfireSweep', round, cols: keys, dmg: VOLCANO_EVERY});
       const seen = new Set(); // HUGE1 (2026-12-02): a Huge unit's two columns burn it once
-      keys.forEach(col=> [1,2].forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null;
+      keys.forEach(col=> coinIds().forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null; // DEATH0 (2026-12-19, review): in a column, the coin holder's side first (COIN1)
         if(!c || c.gap || !(c.hp > 0) || c.cageOf || groundProof(c, pid, 'wildfire') || seen.has(c)) return; seen.add(c);
         const hp0 = c.hp; damageCardFlat(c, VOLCANO_EVERY, 'heat'); burnt = true;
-        if(recordEvents && events) events.push({type:'fieldTick', field:'wildfire', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); })); }; // FX3 (2026-10-23)
+        if(recordEvents && events) events.push({type:'fieldTick', field:'wildfire', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events); /* DEATH0 (2026-12-19, review) */ })); }; // FX3 (2026-10-23)
     // Comets (2026-10-14, user: "After eruption, the cycle resets, but for the next 3 turns, comets rain down, dealing 2-5 (random)
     // fire damage to each unit. The damage dealt to each unit is random."): for 3 rounds after an Eruption, at the start of the round
     // every unit on both sides is struck for its own 2–5 fire damage (the fight's seeded roll; fire-resistant units take half).
@@ -2274,8 +2278,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       cometRounds -= 1;
       if(recordEvents && events) events.push({type:'fieldTick', field:'cometRain', round, left: cometRounds});
       // 2026-10-22 (package FX2): 1 fire each (was a random 2-5): comets fall on every unit three rounds running, so 1 is the most that keeps a round's average at 1.
-      [1,2].forEach(pid=> allLive(players[pid]).filter(c=> !c.cageOf && !climbsPast(c, sideOf(pid), 'comet', events)).forEach(c=>{ const n = VOLCANO_HIT, hp0 = c.hp; damageCardFlat(c, n, 'heat'); burnt = true;
-        if(recordEvents && events) events.push({type:'fieldTick', field:'comet', side:sideOf(pid), uid:c.uid, defId:c.defId, roll:n, dmg:Math.max(0, hp0 - c.hp), mods:dnModsFor(c.uid)}); })); // + mods (DN2)
+      coinIds().forEach(pid=> allLive(players[pid]).filter(c=> !c.cageOf && !climbsPast(c, sideOf(pid), 'comet', events)).forEach(c=>{ if(!(c.hp > 0)) return; /* DEATH0 (2026-12-19, review): a death an earlier comet set off took it */ const n = VOLCANO_HIT, hp0 = c.hp; damageCardFlat(c, n, 'heat'); burnt = true;
+        if(recordEvents && events) events.push({type:'fieldTick', field:'comet', side:sideOf(pid), uid:c.uid, defId:c.defId, roll:n, dmg:Math.max(0, hp0 - c.hp), mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events); /* DEATH0: its death is the next event; the coin holder's side first (COIN1) */ })); // + mods (DN2)
     }
     const vc = round > 1 ? volcanoChances(round) : null;
     if(vc){
@@ -2284,10 +2288,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(lava){ const cols = {1: combatColumnsOf(players[1]), 2: combatColumnsOf(players[2])};
         const keys = [...new Set([...Object.keys(cols[1]), ...Object.keys(cols[2])].map(Number))].sort((x, y)=> x - y);
         if(keys.length){ const col = keys[Math.floor(rnd()*keys.length)];
-          [1,2].forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null;
+          coinIds().forEach(pid=>{ const en = cols[pid][col], c = en && en.kind === 'card' ? en.card : null; // DEATH0 (2026-12-19, review): the coin holder's side first (COIN1)
             if(!c || c.gap || !(c.hp > 0) || c.cageOf || isFlyingCard(c) || climbsPast(c, sideOf(pid), 'lavaTide', events)) return;
             const hp0 = c.hp; damageCardFlat(c, VOLCANO_SINGLE, 'heat'); burnt = true; // 2 (FX3, 2026-10-23: a single-target chance hit, a unit a side; FX2 had 1, before it 3)
-            if(recordEvents && events) events.push({type:'fieldTick', field:'lavaTide', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); }); } } // + mods (DN2)
+            if(recordEvents && events) events.push({type:'fieldTick', field:'lavaTide', side:sideOf(pid), uid:c.uid, defId:c.defId, dmg:Math.max(0, hp0 - c.hp), col, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events); /* DEATH0 (2026-12-19, review) */ }); } } // + mods (DN2)
       if(stone) [1,2].forEach(pid=>{ const cs = allLive(players[pid]).filter(c=> !c.cageOf && !climbsPast(c, sideOf(pid), 'petrify', events)); if(!cs.length) return;
         const c = cs[Math.floor(rnd()*cs.length)]; c.petrified = true;
         if(recordEvents && events) events.push({type:'fieldTick', field:'petrify', side:sideOf(pid), uid:c.uid, defId:c.defId}); });
@@ -2310,13 +2314,13 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(Number(rules.eruption) > 0 && round > 1 && !volcanoOn() && !rules.wildfire) erupt(VOLCANO_EVERY, true);
     }
     if(rules.wildfire && round > 1) scorchSweep(); // Wildfire Front (FX4, 2026-10-23)
-    [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl) return;
+    coinIds().forEach(pid=>{ const pl = players[pid]; if(!pl) return; // DEATH0 (2026-12-19, review): the coin holder's side first (COIN1)
       liveRowsOf(pl).forEach(src=>{ const k = Number(((CARD_DEFS[src.defId]||{}).effects||{}).immolation)||0; if(!(k > 0) || !(src.hp > 0)) return; // + a raid's middle / back rows, their own row's neighbours (2026-10-19, RR)
         const order = rowOrderOf(pl, src), i = order.indexOf(src), hits = [];
         adjacentOf(pl, src).forEach(c=>{ if(c && c.hp > 0) hits.push([pid, c]); }); // adjacent (2026-10-22, GD2: + in front / behind in a raid; was order[i±1])
         const opp = opposingCardOf(players, pid, src); if(opp && opp.card && opp.card.hp > 0) hits.push([otherId(pid), opp.card]);
-        hits.forEach(([tp, c])=>{ if(heatProof(c)) return; damageCardFlat(c, k, 'heat'); burnt = true;
-          if(recordEvents && events) events.push({type:'fieldTick', field:'immolation', side:sideOf(tp), uid:c.uid, defId:c.defId, dmg:k, srcUid:src.uid, srcDefId:src.defId, mods:dnModsFor(c.uid)}); }); }); }); // + mods (DN2)
+        hits.forEach(([tp, c])=>{ if(heatProof(c) || !(c.hp > 0) || !(src.hp > 0) /* DEATH0 (2026-12-19, review): a death an earlier burn set off took it, or the burner */) return; damageCardFlat(c, k, 'heat'); burnt = true;
+          if(recordEvents && events) events.push({type:'fieldTick', field:'immolation', side:sideOf(tp), uid:c.uid, defId:c.defId, dmg:k, srcUid:src.uid, srcDefId:src.defId, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events); /* DEATH0: its death is the next event */ }); }); }); // + mods (DN2)
     // Irradiated N (reworked 2026-10-14, user: "Irradiation tokens - Irradiated ..."; see irradiationTick): every upkeep it gives
     // N Irradiation tokens to the enemy facing it and to the units beside it (yours too), and 1 to itself. A 'radiation' Resist
     // halves the tokens a unit gets; Immunity stops them.
@@ -2328,7 +2332,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         hits.push([pid, src, 1]);
         hits.forEach(([tp, c, n])=>{ const got = irradiate(c, n); if(!got) return;
           if(recordEvents && events) events.push({type:'fieldTick', field:'irradiated', side:sideOf(tp), uid:c.uid, defId:c.defId, tokens:got, total:c.irradiation, srcUid:src.uid, srcDefId:src.defId, self: c === src}); }); }); });
-    if(irradiationTick(players, sideOf, events)) burnt = true;
+    if(irradiationTick(players, sideOf, events, stats)) burnt = true; // + stats (DEATH0, 2026-12-19: it settles a death per unit)
     if(burnt) removeDeadCards(players, sideOf, {}, stats, events);
   }
   function fogMiss(attCard){
@@ -3440,11 +3444,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(pick === 'atk'){ c.atk = Math.max(0, c.atk - 1); if(c.baseAtk != null) c.baseAtk = Math.max(0, c.baseAtk - 1); c.irrAtk = (c.irrAtk||0) + 1; return {kind:'atk'}; }
     return Object.assign({kind:'skill'}, irrDegrade(c, typeof pick === 'string' ? {key:pick} : pick));
   }
-  function irradiationTick(players, sideOf, events){
+  function irradiationTick(players, sideOf, events, stats){
     let died = false;
-    [1,2].forEach(pid=>{ const pl = players[pid]; if(!pl) return;
+    coinIds().forEach(pid=>{ const pl = players[pid]; if(!pl) return; // DEATH0 (2026-12-19, review): the coin holder's side first (COIN1; was player 1's)
       liveRowsOf(pl).forEach(c=>{ // + a raid's middle / back rows (2026-10-19, RR)
-        const n = c.irradiation|0; if(n <= 0) return;
+        const n = c.irradiation|0; if(n <= 0 || !(c.hp > 0) /* DEATH0: a death an earlier unit's set off took it */) return;
         const points = [];
         for(let k = 0; k < n && c.hp > 0; k++){
           const opts = [{w:3, kind:'hp'}]; if(c.atk > 0) opts.push({w:2, kind:'atk'}); irrAbilities(c).forEach(a=> opts.push({w:1, kind:'skill', a}));
@@ -3457,6 +3461,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         c.irradiation = n - 1;
         if(c.hp <= 0) died = true;
         if(recordEvents && events) events.push({type:'irradiation', side:sideOf(pid), uid:c.uid, defId:c.defId, points, left:c.irradiation});
+        if(c.hp <= 0) settleFalls(players, sideOf, stats, events); // DEATH0 (2026-12-19, review): its death is the next event
       }); });
     return died;
   }
@@ -8098,7 +8103,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   function noHeal(c){ return !!c && (c.wither > 0 || c.wound > 0 || c.decay > 0 /* RULES2 (2026-12-15, ELEM1-1 a): a Decaying unit can't heal */); }
   function applyWitherTicks(players, sideOf, stats, events){
     let any = false;
-    [players[1], players[2]].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{ // + a raid's middle / back rows (2026-10-19, RR)
+    coinFirst(players).filter(inUpkeep).forEach(pl=> /* DEATH0 (2026-12-19, review): the coin holder's side first (COIN1; was player 1's) */ upkeepUnitsOf(pl).forEach(c=>{ // + a raid's middle / back rows (2026-10-19, RR)
       if(!(c.wither > 0) || !(c.hp > 0)) return; any = true; const n = eng36Dot(c, 'wither', c.wither); // ENG36 (2026-11-08): Wither Resist / Weakness / Immune
       c.maxHp = Math.max(0, (c.maxHp||0) - n); c.hp = Math.max(0, Math.min(c.maxHp, c.hp - n)); if(c.hp <= 0) c.fell = true; // DEATH0 (2026-12-19)
       c.witherLeft = Math.max(0, (c.witherLeft||1) - 1); if(!c.witherLeft) c.wither = 0;
@@ -8315,7 +8320,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   }
   // Burn's tick, at a round's start after Poison, Decay and Wither: burnDmg fire to every Burning unit, then one round off.
   function en20BurnTicks(players, sideOf, stats, events){ let any = false;
-    [players[1], players[2]].filter(p=> p && inUpkeep(p)).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{
+    coinFirst(players).filter(p=> p && inUpkeep(p)).forEach(pl=> /* DEATH0 (2026-12-19, review): the coin holder's side first (COIN1; was player 1's) */ upkeepUnitsOf(pl).forEach(c=>{
       if(!c || c.gap || !(c.burn > 0) || !(c.hp > 0)) return; any = true;
       if(eng36Rel(c, 'burn') === 'immune'){ c.burn = 0; return; } // ENG36 (2026-11-08): Burn Immune
       const hp0 = c.hp; damageCardFlat(c, eng36Dot(c, 'burn', EN20.burnDmg) /* ENG36 */, 'heat', null, null, {tick: true}); const dmg = Math.max(0, hp0 - c.hp); c.burn = Math.max(0, c.burn - 1);
@@ -10473,7 +10478,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     }
   }
   function applyPoisonTicks(players, sideOf, stats, events){
-    const p1=players[1], p2=players[2];
+    const [p1, p2] = coinFirst(players); // DEATH0 (2026-12-19, review): a death settles per tick, so the coin holder's side ticks first (COIN1; was player 1's)
     const poisoned = [];
     // Bleed wears down by 1 every round (2026-10-18, user: "Bleed and poison both tick down by 1 per turn."). Its damage still comes
     // on the unit's own attacks and skills (bleedTick); only the stack's countdown moved here. Festering holds it, as before.
@@ -10506,7 +10511,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       if(w2Hurt && !poisoned.length && !cursed.length && !greater.length){ removeDeadCards(players, sideOf, {}, stats, events); return; } }
     if(!poisoned.length && !cursed.length && !greater.length){ if(hot.length) removeDeadCards(players, sideOf, {}, stats, events); return; }
     for(const {pl,card} of poisoned){
-      if(card.hp<=0) continue;
+      if(card.hp<=0 || !(card.poison>0)) continue; // DEATH0 (2026-12-19, review): + its stack gone (Thanatosis or Undead's return cleared it): no 0 tick
       const dmg = damageCardFlat(card, eng36Dot(card, 'venom', card.poison) /* ENG36 (2026-11-08): Venom Resist halves, rounded down */, 'poison');
       ensureStat(stats, sideOf(pl.id), card.defId).taken += dmg;
       const decay = !statusDecayHeld() && card.poison > 0; // 2026-10-10: each tick wears the stack down by 1 (see bleedTick)
@@ -10515,7 +10520,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       settleFalls(players, sideOf, stats, events); // DEATH0 (2026-12-19): a unit its tick drops dies now, before the next unit's tick (was: after every tick)
     }
     for(const {pl,card} of greater){ // EN4 (2026-10-23): Greater Poison, 1 a stack; owner 23:45: its stack is not removed on a tick
-      if(card.hp<=0) continue;
+      if(card.hp<=0 || !(card.gpoison>0)) continue; // DEATH0 (2026-12-19, review): + its stack gone
       const stack = card.gpoison, dmg = damageCardFlat(card, eng36Dot(card, 'venom', GP_PER_STACK * stack) /* ENG36 */, 'poison');
       ensureStat(stats, sideOf(pl.id), card.defId).taken += dmg;
       const decay = false;
@@ -10541,12 +10546,12 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
   // (floored at 0) -- Decay is meant to be a compounding, ATK-eroding debuff, not just a damage
   // stack.
   function applyDecayTicks(players, sideOf, stats, events){
-    const p1=players[1], p2=players[2];
+    const [p1, p2] = coinFirst(players); // DEATH0 (2026-12-19, review): the coin holder's side first (COIN1; was player 1's)
     const decayed = [];
     [p1,p2].filter(inUpkeep).forEach(pl=> upkeepUnitsOf(pl).forEach(c=>{ eng24Cleanse(c); /* ENG24 */ if(c.decay>0 && eng36Rel(c, 'decay') === 'immune') c.decay = 0; /* ENG36 (2026-11-08) */ if(c.decay>0) decayed.push({pl,card:c}); })); // + a raid's middle / back rows (2026-10-19, TS)
     if(!decayed.length) return;
     for(const {pl,card} of decayed){
-      if(card.hp<=0) continue;
+      if(card.hp<=0 || !(card.decay>0)) continue; // DEATH0 (2026-12-19, review): + its stack gone (Thanatosis or Undead's return cleared it)
       const amt = eng36Dot(card, 'decay', card.decay); // ENG36 (2026-11-08): Resist halves the tick (its Attack loss too), Weakness doubles it
       card.atk = Math.max(0, card.atk - amt);
       if(card.baseAtk!=null) card.baseAtk = Math.max(0, card.baseAtk - amt);
