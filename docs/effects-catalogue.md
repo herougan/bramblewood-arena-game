@@ -2579,6 +2579,9 @@ The six Maps 0-20 fields that lay tiles (owner's design session 12-13). Code: `t
 ### 2026-12-18 (UIUX1-D): Conquest map boss reveal [CSS]
 ✅ live. A locked boss sits in layered drifting fog with two red eyes at the top of the trail; on the first open with him unlocked the fog slides off to both sides, the eyes light and the name lands (reduced motion: a fade). CSS animations only (transform / opacity, no per-frame JS, no filter on cards). Hook: `mapBossWire`; lab entry `map-boss-reveal-uiux1d` (manifest/uiux1d.js).
 
+### 2026-12-19 (UIUX1-D2): Conquest map fog of war lift [CSS]
+✅ live. Everything above the stops still to fight sits under a brown fog gradient with a "Clear X to reveal more" tag. After a won stop the fog slides up from 18% below (`fogLift`, 700 ms, opacity + transform) and the newly shown stops fade in (`fogNew`, 600 ms); under reduced motion only the fade. CSS keyframes, once per win, no JS per frame. Lab: listed in the effects table; no live demo card (it needs a map).
+
 ## 2026-12-18 additions (package FIELDKINDS2): the field kinds on the board
 The engine's `FIELD_KINDS` placed on Maps 1-40 (`rules.fieldKinds`). Code: `fieldKindRows` / `fkLogText` / `fkVfx` in `arena_app.js` (FIELDKINDS2 block); no new cue: each reuses the status's own.
 
