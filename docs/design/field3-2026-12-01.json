@@ -1203,8 +1203,7 @@
     "echoes"
    ],
    "8-3": [
-    "dark",
-    "echoes"
+    "stalactites"
    ],
    "8-4": [
     "dark",
@@ -1215,6 +1214,7 @@
     "echoes"
    ],
    "8-6": [
+    "stalactites",
     "echoes"
    ],
    "8-7": [
@@ -1244,7 +1244,7 @@
    "graspingBriars",
    "rookRow",
    "bishopPath",
-   "midsummer"
+   "fog"
   ],
   "fights": {
    "12-1": [
@@ -1255,7 +1255,7 @@
    ],
    "12-3": [
     "bishopPath",
-    "midsummer"
+    "fog"
    ],
    "12-4": [
     "graspingBriars",
@@ -1347,14 +1347,15 @@
     "timberFair"
    ],
    "13-4": [
-    "timberfall"
+    "timberfall",
+    "timberFair"
    ],
    "13-5": [
     "timberfall",
     "fog"
    ],
    "13-6": [
-    "fog"
+    "rain"
    ],
    "13-7": [
     "fog",
@@ -1777,7 +1778,7 @@
    "node": "16-7",
    "picks": [
     "frozen",
-    "longNight"
+    "consternation"
    ],
    "tuned": {
     "frozen": {
@@ -1793,12 +1794,12 @@
    "frozen",
    "tide",
    "hail",
-   "longNight"
+   "windy"
   ],
   "fights": {
    "61-1": [
     "frozen",
-    "longNight"
+    "windy"
    ],
    "61-2": [
     "hail"
@@ -1808,13 +1809,13 @@
     "hail"
    ],
    "61-4": [
-    "longNight"
+    "windy"
    ],
    "61-5": [
     "frozen"
    ],
    "61-6": [
-    "longNight",
+    "windy",
     "hail"
    ]
   },
@@ -1822,7 +1823,7 @@
    "node": "61-7",
    "picks": [
     "frozen",
-    "longNight",
+    "windy",
     "hail"
    ],
    "tuned": {}
@@ -1839,11 +1840,11 @@
   ],
   "fights": {
    "62-1": [
-    "seaSurge",
+    "tide",
     "slippery"
    ],
    "62-2": [
-    "midsummer"
+    "seaSurge"
    ],
    "62-3": [
     "tide",
@@ -1897,7 +1898,8 @@
    "node": "11-A-4",
    "picks": [
     "thunderstorm",
-    "gale"
+    "gale",
+    "rain"
    ],
    "tuned": {
     "thunderstorm": {
@@ -1954,7 +1956,7 @@
    "landslide",
    "midsummer",
    "dark",
-   "fog"
+   "windy"
   ],
   "fights": {
    "64-1": [
@@ -1962,11 +1964,11 @@
     "midsummer"
    ],
    "64-2": [
-    "fog"
+    "windy"
    ],
    "64-3": [
     "landslide",
-    "fog"
+    "windy"
    ],
    "64-4": [
     "midsummer"
@@ -1976,7 +1978,7 @@
    ],
    "64-6": [
     "midsummer",
-    "fog"
+    "windy"
    ]
   },
   "boss": {
@@ -1984,7 +1986,7 @@
    "picks": [
     "landslide",
     "midsummer",
-    "fog"
+    "windy"
    ],
    "tuned": {}
   }
@@ -2011,14 +2013,15 @@
     "windy"
    ],
    "65-4": [
-    "rain"
+    "rain",
+    "wolfHowl"
    ],
    "65-5": [
     "slippery"
    ],
    "65-6": [
     "rain",
-    "wolfHowl"
+    "windy"
    ]
   },
   "boss": {
@@ -2041,7 +2044,8 @@
   ],
   "fights": {
    "66-1": [
-    "heatwave"
+    "heatwave",
+    "windy"
    ],
    "66-2": [
     "windy"
@@ -2051,7 +2055,7 @@
     "windy"
    ],
    "66-4": [
-    "windy"
+    "heatwave"
    ],
    "66-5": [
     "heatwave"
@@ -2084,15 +2088,15 @@
     "sandstorm"
    ],
    "67-2": [
-    "mirage",
-    "monsoon"
+    "mirage"
    ],
    "67-3": [
     "heatwave",
     "mirage"
    ],
    "67-4": [
-    "sandstorm"
+    "sandstorm",
+    "monsoon"
    ],
    "67-5": [
     "heatwave"
@@ -2215,11 +2219,12 @@
     "longNight"
    ],
    "27-3": [
-    "longNight",
-    "owlCalls"
+    "fog",
+    "longNight"
    ],
    "27-4": [
-    "windy"
+    "windy",
+    "owlCalls"
    ],
    "27-5": [
     "fog"
@@ -2246,25 +2251,25 @@
    "dark",
    "tide",
    "twilight",
-   "tangledRoots"
+   "fog"
   ],
   "fights": {
    "70-1": [
-    "tangledRoots",
+    "fog",
     "tide"
    ],
    "70-2": [
     "twilight"
    ],
    "70-3": [
-    "tangledRoots",
+    "fog",
     "twilight"
    ],
    "70-4": [
     "tide"
    ],
    "70-5": [
-    "tangledRoots"
+    "fog"
    ],
    "70-6": [
     "tide",
@@ -2274,7 +2279,7 @@
   "boss": {
    "node": "70-7",
    "picks": [
-    "tangledRoots",
+    "fog",
     "tide",
     "twilight"
    ],
@@ -2308,7 +2313,8 @@
     "rain"
    ],
    "28-6": [
-    "tangledRoots"
+    "rain",
+    "canopy"
    ]
   },
   "boss": {
@@ -2327,25 +2333,25 @@
    "dark",
    "stranglerFig",
    "jungleDusk",
-   "midsummer"
+   "fog"
   ],
   "fights": {
    "29-1": [
-    "midsummer",
+    "fog",
     "stranglerFig"
    ],
    "29-2": [
     "jungleDusk"
    ],
    "29-3": [
-    "stranglerFig",
+    "fog",
     "jungleDusk"
    ],
    "29-4": [
     "stranglerFig"
    ],
    "29-5": [
-    "midsummer"
+    "fog"
    ],
    "29-6": [
     "stranglerFig",
@@ -2355,7 +2361,7 @@
   "boss": {
    "node": "29-7",
    "picks": [
-    "midsummer",
+    "fog",
     "stranglerFig",
     "jungleDusk"
    ],
@@ -2377,8 +2383,7 @@
     "ashy"
    ],
    "71-2": [
-    "fog",
-    "glowingFungi"
+    "fog"
    ],
    "71-3": [
     "sulphurFumes",
@@ -2388,7 +2393,8 @@
     "ashy"
    ],
    "71-5": [
-    "sulphurFumes"
+    "sulphurFumes",
+    "glowingFungi"
    ],
    "71-6": [
     "ashy",
@@ -2501,11 +2507,11 @@
     "windy"
    ],
    "19-2": [
-    "ashy"
+    "ashy",
+    "lavaSpout"
    ],
    "19-3": [
-    "heatwave",
-    "lavaSpout"
+    "heatwave"
    ],
    "19-4": [
     "windy",
