@@ -88,7 +88,7 @@ const T = require('../bramblewood-texts.js').TEXT;
 ok(/3 enemies in front/.test(T['ui.sk-powder-family-codex']) && /bolt/.test(T['ui.sk-powder-family-codex']), 'the Codex note: unlike a bolt, the three in front');
 for(const L of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pk = J('lang/' + L + '.json');
   ok(['ui.sk-sleep-powder', 'ui.sk-poison-powder', 'ui.sk-paralysis-powder', 'ui.sk-powder-family-codex'].every(k=> pk[T[k]] && (!/\{n\}/.test(T[k]) || /\{n\}/.test(pk[T[k]]))), `${L}: the POWDER2 texts are translated, {n} kept`); }
-{ const D = J('docs/decisions.json'), list = Array.isArray(D) ? D : (D.decisions || []), d = list.find(x=> x.id === 'POWDER2-1');
+{ const D = J('docs/decisions.json'), list = Array.isArray(D) ? D : (D.items || []), d = list.find(x=> x.id === 'POWDER2-1');
   ok(d && d.status === 'DONE', 'decisions.json: POWDER2-1, the owner\'s rule, DONE'); }
 ok(/POWDER2/.test(rd('docs/project-state.md')) && /front 3/.test(rd('docs/project-state.md')), 'project-state: the Powders line names POWDER2 and the owner\'s words');
 ok(/POWDER2/.test(rd('docs/CHANGELOG.md').slice(0, 20000)), 'CHANGELOG entry at the top');
