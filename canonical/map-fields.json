@@ -1640,8 +1640,7 @@
     "timberfall",
     "fog",
     "rain",
-    "timberFair",
-    "thunderstorm"
+    "timberFair"
    ],
    "fights": {
     "13-1": {
@@ -1704,12 +1703,12 @@
     },
     "13-4": {
      "fields": [
-      "timberFair",
-      "thunderstorm"
+      "fog",
+      "timberFair"
      ],
      "rules": {
+      "field": "fog",
       "lumberEvery": 3,
-      "thunderstorm": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -2996,7 +2995,8 @@
    "pool": [
     "frozen",
     "longNight",
-    "consternation"
+    "consternation",
+    "hail"
    ],
    "fights": {
     "16-1": {
@@ -3109,15 +3109,17 @@
     "16-7": {
      "fields": [
       "frozen",
-      "longNight"
+      "longNight",
+      "hail"
      ],
      "tuned": [
       "frozen"
      ],
      "rules": {
       "field": "frozen",
-      "frostbite": 1,
+      "frostCount": 2,
       "phase": "night",
+      "hail": 1,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -3984,12 +3986,13 @@
     },
     "66-4": {
      "fields": [
-      "midsummer",
-      "tunnelWind"
+      "heatwave",
+      "midsummer"
      ],
      "rules": {
+      "field": "heatwave",
+      "heatLevel": 1,
       "phase": "day",
-      "tunnelWind": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4668,8 +4671,8 @@
     "dark",
     "tide",
     "twilight",
-    "slippery",
-    "crushingDepths"
+    "tangledRoots",
+    "slippery"
    ],
    "fights": {
     "70-1": {
@@ -4708,12 +4711,12 @@
     },
     "70-3": {
      "fields": [
-      "slippery",
-      "crushingDepths"
+      "tangledRoots",
+      "slippery"
      ],
      "rules": {
+      "tangledRoots": true,
       "slippery": 30,
-      "crushingDepths": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4743,12 +4746,12 @@
     },
     "70-5": {
      "fields": [
-      "slippery",
-      "crushingDepths"
+      "tangledRoots",
+      "slippery"
      ],
      "rules": {
+      "tangledRoots": true,
       "slippery": 30,
-      "crushingDepths": true,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -5502,8 +5505,7 @@
    "pool": [
     "heatwave",
     "windy",
-    "ashy",
-    "volcano"
+    "ashy"
    ],
    "fights": {
     "19-1": {
@@ -5546,13 +5548,11 @@
     },
     "19-3": {
      "fields": [
-      "heatwave",
-      "volcano"
+      "heatwave"
      ],
      "rules": {
       "field": "heatwave",
       "heatLevel": 1,
-      "volcano": "low",
       "misty": false,
       "dark": false,
       "wind": false,

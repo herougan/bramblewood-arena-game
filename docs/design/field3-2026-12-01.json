@@ -1329,8 +1329,7 @@
    "timberfall",
    "fog",
    "rain",
-   "timberFair",
-   "thunderstorm"
+   "timberFair"
   ],
   "fights": {
    "13-1": [
@@ -1345,8 +1344,8 @@
     "timberFair"
    ],
    "13-4": [
-    "timberFair",
-    "thunderstorm"
+    "fog",
+    "timberFair"
    ],
    "13-5": [
     "timberfall",
@@ -1748,7 +1747,8 @@
   "pool": [
    "frozen",
    "longNight",
-   "consternation"
+   "consternation",
+   "hail"
   ],
   "fights": {
    "16-1": [
@@ -1777,11 +1777,12 @@
    "node": "16-7",
    "picks": [
     "frozen",
-    "longNight"
+    "longNight",
+    "hail"
    ],
    "tuned": {
     "frozen": {
-     "frostbite": 1
+     "frostCount": 2
     }
    }
   }
@@ -2054,8 +2055,8 @@
     "windy"
    ],
    "66-4": [
-    "midsummer",
-    "tunnelWind"
+    "heatwave",
+    "midsummer"
    ],
    "66-5": [
     "heatwave"
@@ -2253,8 +2254,8 @@
    "dark",
    "tide",
    "twilight",
-   "slippery",
-   "crushingDepths"
+   "tangledRoots",
+   "slippery"
   ],
   "fights": {
    "70-1": [
@@ -2265,15 +2266,15 @@
     "twilight"
    ],
    "70-3": [
-    "slippery",
-    "crushingDepths"
+    "tangledRoots",
+    "slippery"
    ],
    "70-4": [
     "tide"
    ],
    "70-5": [
-    "slippery",
-    "crushingDepths"
+    "tangledRoots",
+    "slippery"
    ],
    "70-6": [
     "tide",
@@ -2500,8 +2501,7 @@
   "pool": [
    "heatwave",
    "windy",
-   "ashy",
-   "volcano"
+   "ashy"
   ],
   "fights": {
    "19-1": [
@@ -2512,8 +2512,7 @@
     "ashy"
    ],
    "19-3": [
-    "heatwave",
-    "volcano"
+    "heatwave"
    ],
    "19-4": [
     "windy",
