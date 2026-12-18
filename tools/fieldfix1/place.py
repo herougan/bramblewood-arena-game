@@ -41,9 +41,10 @@ PLAN = {
            'fights': {'13-1': ['rain'], '13-2': ['timberfall', 'fog'], '13-3': ['timberfall', 'timberFair'], '13-4': ['timberFair', 'thunderstorm'],
                       '13-5': ['timberfall', 'fog'], '13-6': ['timberfall', 'timberFair'], '13-7': ['fog', 'timberFair']}, 'boss': ['timberfall', 'fog']},
     # Map 21 Pinewood Taiga: Wolf Howl goes to the Border Skirmish; Consternation (the owner's signature here) stays; the boss keeps Frigid
-    # and the Long Night, untuned (with Consternation it measured 37 points too hard, Frigid x2 alone 5-10 too hard on seed 9100)
-    '21': {'pool': ['frozen', 'longNight', 'consternation'],
-           'fights': {'16-1': ['frozen', 'longNight'], '16-2': ['consternation'], '16-3': ['frozen'], '16-4': ['longNight', 'consternation'],
+    # and the Long Night, untuned (with Consternation it measured 37 points too hard, Frigid x2 alone 5-10 too hard on seed 9100); with
+    # BALWALL1's decks 16-2 takes a snow fog beside Consternation (alone it measured 1-5 points under its band)
+    '21': {'pool': ['frozen', 'longNight', 'consternation', 'fog'],
+           'fights': {'16-1': ['frozen', 'longNight'], '16-2': ['consternation', 'fog'], '16-3': ['frozen'], '16-4': ['longNight', 'consternation'],
                       '16-5': ['frozen', 'consternation'], '16-6': ['longNight']}, 'boss': ['frozen', 'longNight'], 'tuned': {}},
     # Map 22 Frostbitten Shore: Drifting Floes is the Ice Floes' own; the polar night (Long Night) and the icy shore (Slippery) take its
     # fights (Tide, the owner's list, measured 10-15 points too hard)
@@ -61,10 +62,11 @@ PLAN = {
            'fights': {'11-A-1': ['thunderstorm', 'gale'], '11-A-2': ['prairieGrass', 'rain'], '11-A-3': ['thunderstorm', 'prairieGrass']},
            'boss': ['thunderstorm', 'prairieGrass', 'rain']},
     # Map 26 Copper Quarry: Burrow Dust (the Long Burrow's) and Echoes (Map 9's) leave; Midsummer (the owner's list) for the dust; the pit's
-    # dust (Thick Fog) and wind for the echoes (Darkness measured 5-10 points too easy)
+    # dust (Thick Fog) and wind for the echoes (Darkness measured 5-10 points too easy); with BALWALL1's decks 64-6 takes Landslide for the wind
+    # (Midsummer + Windy measured 1.4 under its band)
     '26': {'pool': ['landslide', 'midsummer', 'fog', 'windy'],
            'fights': {'64-1': ['landslide', 'midsummer'], '64-2': ['fog'], '64-3': ['landslide', 'fog'], '64-4': ['midsummer'], '64-5': ['landslide'],
-                      '64-6': ['midsummer', 'windy']}, 'boss': ['landslide', 'midsummer', 'windy']},
+                      '64-6': ['landslide', 'midsummer']}, 'boss': ['landslide', 'midsummer', 'windy']},
     # Map 27 The Border Skirmish: Wolf Howl of its own on 65-3 (until Reinforcements); elsewhere it measured 8-35 points too easy
     '27': {'pool': ['slippery', 'rain', 'windy', 'wolfHowl'],
            'fights': {'65-1': ['slippery', 'rain'], '65-2': ['windy'], '65-3': ['windy', 'wolfHowl'], '65-4': ['rain'],

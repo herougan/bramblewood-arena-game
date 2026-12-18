@@ -1753,7 +1753,8 @@
   "pool": [
    "frozen",
    "longNight",
-   "consternation"
+   "consternation",
+   "fog"
   ],
   "fights": {
    "16-1": [
@@ -1761,7 +1762,8 @@
     "longNight"
    ],
    "16-2": [
-    "consternation"
+    "consternation",
+    "fog"
    ],
    "16-3": [
     "frozen"
@@ -1977,8 +1979,8 @@
     "landslide"
    ],
    "64-6": [
-    "midsummer",
-    "windy"
+    "landslide",
+    "midsummer"
    ]
   },
   "boss": {

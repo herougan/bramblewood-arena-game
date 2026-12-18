@@ -3005,7 +3005,8 @@
    "pool": [
     "frozen",
     "longNight",
-    "consternation"
+    "consternation",
+    "fog"
    ],
    "fights": {
     "16-1": {
@@ -3027,10 +3028,12 @@
     },
     "16-2": {
      "fields": [
-      "consternation"
+      "consternation",
+      "fog"
      ],
      "rules": {
       "consternation": 1,
+      "field": "fog",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -3746,14 +3749,15 @@
     },
     "64-6": {
      "fields": [
-      "midsummer",
-      "windy"
+      "landslide",
+      "midsummer"
      ],
      "rules": {
+      "landslide": 25,
       "phase": "day",
-      "wind": "windy",
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,

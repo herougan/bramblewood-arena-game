@@ -1,0 +1,5 @@
+[
+ {"name": "R", "set": {"21": {"16-2": ["longNight"]}, "26": {"64-6": ["midsummer"]}}},
+ {"name": "S", "set": {"21": {"16-2": ["consternation", "fog"]}, "26": {"64-6": ["midsummer", "fog"]}}},
+ {"name": "T", "set": {"21": {"16-2": ["longNight", "fog"]}, "26": {"64-6": ["landslide", "midsummer"]}}}
+]
