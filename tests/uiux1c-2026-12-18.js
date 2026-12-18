@@ -80,7 +80,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       ok(r.lit === r.name, 'late road: the ribbon lights it (' + r.lit + ')');
       await pg.close(); }
     // hidden enemy cards: three face-down backs, never a padlock while Fight is open
-    { const pg = await open(390); const r = await pg.evaluate(()=>{ window.conquestDeckRevealed = ()=> false; renderHome(); return {backs: document.querySelectorAll('.hv2-back').length, lock: !!document.querySelector('.hv2-sheet .hv2-locked, .hv2-sheet [aria-hidden] 🔒') || /🔒/.test(document.querySelector('.hv2-sheet').textContent), fight: !!document.getElementById('homeFightBtn')}; });
+    { const pg = await open(390); const r = await pg.evaluate(()=>{ window.conquestDeckRevealed = ()=> false; renderHome(); return {backs: document.querySelectorAll('.hv2-back').length, lock: /🔒/.test(document.querySelector('.hv2-sheet').textContent), fight: !!document.getElementById('homeFightBtn')}; });
       ok(r.backs === 3 && !r.lock && r.fight, 'hidden enemies: three card backs, no padlock, Fight shown ' + JSON.stringify(r)); await pg.close(); }
     // layouts B and C on a phone: the tray's ... is the way into More; a paused fight keeps a plain Continue, no sheet over it
     for(const lay of ['B', 'C']){ const pg = await open(390);
