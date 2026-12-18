@@ -67,11 +67,15 @@ ok(![...lines.entries()].some(([code, l]) => /^5-/.test(code) && /BAL21/.test(l)
 // ---- 2. PRO fixes ----
 const pro = J('canonical/pro-skirmishes.json'), proDir = path.join(ROOT, 'docs', 'balance', 'bal21', 'pro');
 const plan = J('docs/balance/bal16/refdecks-plan-2026-11-05.json');
+const inHist = (m, id, k, any) => ((pro.maps[m] || {}).history || []).some(h => (h[k] || []).some(e => e.id === id && (any || e.bal21 || /BAL21/.test(e.bal13 || '')))); // any: a deck BAL21 did not keep carries no note
 const fixes = fs.existsSync(proDir) ? fs.readdirSync(proDir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(proDir, f), 'utf8'))) : [];
 ok(fixes.length >= 7, 'the seven flagged PRO decks were worked on: ' + fixes.map(x => x.id).join(', '));
 for (const x of fixes) {
   // 2026-11-11 (SKIR1): a map whose PRO set SKIR1 searched again on its 2026-11-11 list (tests/deck1, pro, skill2 check it) drops BAL21's pins
   if ((pro.maps[x.map].pro || []).some(y => ((y.source || {}).package === 'SKIR1') || y.kept1)) continue;
+  // 2026-12-18 (TESTDEBT4): SKIR1 moved these BAL21 decks into the map's history (11-11), and SKIR3 / SIDE2 / BALROAD1's DECK1 re-apply (12-14) replaced SKIR1's
+  // decks in turn, so the check above no longer finds them: a BAL21 deck recorded in its map's history as replaced is not pinned
+  if (inHist(x.map, x.id, 'pro', !x.keep) && !(pro.maps[x.map].pro || []).some(y => y.id === x.id && y.bal21)) continue;
   const ent = pro.maps[x.map], e = (ent.pro || []).find(y => y.id === x.id); ok(e, x.id + ': still in the file'); if (!e) continue;
   if (!x.keep) { ok(!e.bal21, x.id + ': not kept, no bal21 note'); continue; }
   ok(/BAL21/.test(e.bal21 || '') && JSON.stringify(e.deck) === JSON.stringify(x.pick.deck), x.id + ': the kept deck with its dated bal21 note');
@@ -116,10 +120,15 @@ const DK = require(path.join(ROOT, 'tools', 'bal13', 'decks_2026_11_02.js')), pl
 const lateRows = (rows, G, root) => { const mp = JSON.parse(fs.readFileSync(path.join(root, 'canonical', 'map-pools.json'), 'utf8')), M = mp.maps || mp;
   return rows.filter(r => { const mm = G.CONQUEST_MAPS.find(x => x.id === r.loc), nd = mm && (mm.nodes || []).find(x => x.key === r.key), th = (nd && nd.theme) || r.loc, s = JSON.stringify(M[th] || {});
     return !r.moves.every(v => s.includes('"' + v.out + '"')); }); };
-pl4.rows = lateRows(pl4.rows, G, ROOT);
+// 2026-12-18 (TESTDEBT4): PROLIST-1 (owner 11-22 09:56): a PRO deck may hold what a player holds by then (deck1Pools' rule); Siege Rhino is held by Maps 18-19, as in bal13
+const D1 = require(path.join(ROOT, 'tools', 'opt', 'deck1_2026_10_30.js')), heldRows = rows => rows.filter(r => { if (!r.pro || r.pro.kind !== 'pro') return true;
+  const m = G.CONQUEST_MAPS.find(x => x.id === r.loc), rule = m && D1.deck1Pools(gm, m).rule; return !(rule && r.moves.every(v => rule(v.out) == null)); });
+pl4.rows = heldRows(lateRows(pl4.rows, G, ROOT));
 ok(pl4.rows.length === 0, 'no deck holds a late-priced card before its map: ' + pl4.rows.map(r => r.where).join(', '));
-['14-A-PRO-2'].filter(() => !(pro.maps.my.pro || []).some(y => (y.source || {}).package === 'SKIR1' || y.kept1) /* 2026-11-11 (SKIR1) */).forEach(id => { const e = pro.maps.my.pro.find(y => y.id === id); ok(e && !e.deck['hercules-beetle'] && /BAL21/.test(e.bal13 || ''), id + ': Hercules Beetle swapped out, dated note'); });
-{ const e = (pro.maps.my.wpro || []).find(y => y.id === '14-A-WPRO-2'); ok(e && !e.deck['hercules-beetle'], '14-A-WPRO-2: Hercules Beetle swapped out'); }
+// 2026-12-18 (TESTDEBT4): the BAL21 14-A decks sit in The Canopy's history (replaced by SKIR1, 11-11) and the map's decks are 18-* since the map order moved it to
+// Map 18 (MAPORDER1); the rule kept on whatever decks the map holds now: no Hercules Beetle in a PRO or WPRO deck of The Canopy
+['14-A-PRO-2'].filter(() => !(pro.maps.my.pro || []).some(y => (y.source || {}).package === 'SKIR1' || y.kept1) /* 2026-11-11 (SKIR1) */).forEach(id => { const e = pro.maps.my.pro.find(y => y.id === id); ok(e ? !e.deck['hercules-beetle'] && /BAL21/.test(e.bal13 || '') : inHist('my', id, 'pro') && !(pro.maps.my.pro || []).some(y => y.deck['hercules-beetle']), id + ': Hercules Beetle swapped out, dated note (or replaced: no current PRO deck holds it)'); });
+{ const e = (pro.maps.my.wpro || []).find(y => y.id === '14-A-WPRO-2'); ok(e ? !e.deck['hercules-beetle'] : inHist('my', '14-A-WPRO-2', 'wpro') && !(pro.maps.my.wpro || []).some(y => y.deck['hercules-beetle']), '14-A-WPRO-2: Hercules Beetle swapped out (or replaced: no current WPRO deck holds it)'); }
 
 // ---- 5. skill costs ----
 const sc = J('canonical/skill-costs.json'), SC = require(path.join(ROOT, 'tools', 'skill_costs.js')).make(sc);
@@ -128,7 +137,8 @@ ok(mr && mr.value === -0.1 && orow && orow.value === 0, 'skill-costs.json: Mulli
 { const a = SC.cardS({ mulligan: true }), b = SC.cardS({ offspring: 2 }); ok(a.S === -0.1 && !a.missing.length && b.S === 0 && !b.missing.length, 'the balance tools price both (no "missing")'); }
 const BUD = require(path.join(ROOT, 'bramblewood-budget.js'));
 ok(BUD.ENG28_SKILL_PRICES === undefined && !/const ENG28_SKILL_PRICES/.test(fs.readFileSync(path.join(ROOT, 'bramblewood-budget.js'), 'utf8')), 'bramblewood-budget.js: the ENG28 fallback is gone');
-ok(BUD.offspringBodyMult({ offspring: 2 }) === 1.04, 'Offspring keeps its body multiplier (1 + 0.02 N; 2026-11-22 TESTFIX9: the constant was 0.32 at ENG28, 0.02 since the budget file moved it)');
+// 2026-12-18 (TESTDEBT4): PRICE1 (12-13, SKMAP1-3 c) measured Offspring 1 on its home map: OFFSPRING_COPY 0.02 -> 0.03 (bramblewood-budget.js), so 2 copies read 1.06
+ok(BUD.offspringBodyMult({ offspring: 2 }) === 1.06 && BUD.OFFSPRING_COPY === 0.03, 'Offspring keeps its body multiplier (1 + 0.03 N since PRICE1; 2026-11-22 TESTFIX9: the constant was 0.32 at ENG28, 0.02 since the budget file moved it)');
 
 // ---- 6. owner rules ----
 ok(!/BAL21/.test(fs.readFileSync(path.join(ROOT, 'canonical', 'cards.json'), 'utf8')), 'cards.json: no BAL21 edit');
