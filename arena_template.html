@@ -16603,6 +16603,33 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
   .hv2-more{display:grid;} .hv2-place{flex-basis:calc((100% - 40px) / 6);} .hv2-stop b{font-size:12px;} 
 }
 @media (min-width:900px){ .bws-grab{display:none;} .bw-sheet-ov{align-items:stretch; justify-content:flex-end;} .bw-sheet{width:380px; max-width:380px; max-height:none; height:100%; border:0; border-left:1px solid var(--surface-border); border-radius:0; box-shadow:-6px 0 24px rgba(0,0,0,.35); padding-bottom:14px; animation:none;} .n3-more-list{grid-template-columns:1fr;} }
+/* 2026-12-18 (UIUX1-D, owner 12-16 22:59): the Conquest map: leader portraits on the stops, ticks, the boss in mist at the top of the trail, a thin scroll bar */
+.map-node-face{display:block; width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative;}
+.map-node-face .card-art-img{width:100%; height:100%; object-fit:cover; display:block;} .map-node-face .ico-emoji-fallback{width:100%; height:100%; align-items:center; justify-content:center;}
+.map-node-tick{position:absolute; right:-3px; top:-3px; width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font:800 12px/1 'Baloo 2', system-ui, sans-serif; font-style:normal; background:var(--accent); color:var(--accent-ink); border:2px solid var(--surface); pointer-events:none; z-index:2;}
+.conquest-main{scrollbar-width:thin;}
+.map-boss{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; margin:0 auto 10px; padding:6px 0 4px; max-width:340px; color:var(--ink); text-align:center;}
+.map-boss.is-ready{cursor:pointer;} .map-boss.is-ready:focus-visible{outline:3px solid var(--accent-strong); outline-offset:2px;}
+.mb-face{position:relative; width:112px; height:112px; border-radius:50%; overflow:hidden; background:var(--surface-3); border:3px solid var(--surface-border); display:grid; place-items:center; font-size:56px;}
+.mb-face .card-art-img{width:100%; height:100%; object-fit:cover; display:block;} .mb-face .ico-emoji-fallback{width:100%; height:100%; align-items:center; justify-content:center; font-size:56px;}
+.map-boss.is-locked .mb-face{border-color:var(--attack);} .map-boss.is-ready .mb-face{border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 22px var(--accent);}
+.mb-eyes{position:absolute; left:50%; top:38%; display:flex; gap:22px; transform:translateX(-50%); pointer-events:none;} .mb-eyes i{width:9px; height:9px; border-radius:50%; background:var(--attack); box-shadow:0 0 8px 3px var(--attack);}
+.map-boss.is-ready .mb-eyes i{opacity:0;} .map-boss.is-ready.reveal-mist .mb-eyes i{animation:mbEyes 2.6s .5s both;} /* the eyes light in the reveal, then fade: the lit portrait has none */
+.mb-mist{position:absolute; inset:0; pointer-events:none; display:none;} .mb-mist b{position:absolute; top:0; bottom:0; width:56%; background:color-mix(in srgb, var(--surface) 88%, transparent);} .mb-mist .ml{left:0;} .mb-mist .mr{right:0;}
+.map-boss.is-locked .mb-mist{display:block;} .map-boss.is-locked .mb-mist b{width:140%; left:-20%; right:auto; opacity:.9; animation:mbDrift 9s ease-in-out infinite alternate;}
+.map-boss.is-locked .mb-mist .ml{background:radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--surface) 72%, transparent) 25%, transparent 70%), radial-gradient(ellipse at 80% 85%, color-mix(in srgb, var(--surface) 62%, transparent) 20%, transparent 65%);}
+.map-boss.is-locked .mb-mist .mr{background:radial-gradient(ellipse at 70% 55%, color-mix(in srgb, var(--surface) 70%, transparent) 25%, transparent 70%), radial-gradient(ellipse at 20% 15%, color-mix(in srgb, var(--surface) 60%, transparent) 20%, transparent 65%); animation-duration:13s; animation-direction:alternate-reverse;}
+.map-boss.is-locked .mb-face{filter:none; opacity:1; background:var(--bg);} .map-boss.is-locked .mb-face > img, .map-boss.is-locked .mb-face > .mb-emoji{filter:brightness(.45) saturate(.5);}
+.map-boss.is-locked .mb-eyes{z-index:3; top:40%; gap:24px;} .map-boss.is-locked .mb-eyes i{width:13px; height:9px; border-radius:50% 50% 60% 60%; box-shadow:0 0 6px 2px var(--attack), 0 0 16px 6px color-mix(in srgb, var(--attack) 70%, transparent); animation:mbGlow 2.4s ease-in-out infinite alternate;}
+@keyframes mbDrift{from{transform:translateX(-12%);} to{transform:translateX(12%);}} @keyframes mbGlow{from{opacity:.65;} to{opacity:1;}}
+.map-boss.reveal-mist .mb-mist{display:block;} .map-boss.reveal-mist .mb-mist .ml{animation:mbMistL 1.4s ease-in forwards;} .map-boss.reveal-mist .mb-mist .mr{animation:mbMistR 1.4s ease-in forwards;}
+.map-boss.reveal-mist .mb-name{animation:mbName .6s 1.2s both cubic-bezier(.2,1.4,.4,1);} .map-boss.reveal-fade .mb-face, .map-boss.reveal-fade .mb-name{animation:mbFade .5s both;}
+.mb-name, .mb-sub{padding:3px 12px; border-radius:999px; background:var(--surface); border:1px solid var(--surface-border); box-shadow:0 2px 6px rgba(0,0,0,.25);} /* a chip, so the words read over the map decor in both themes */
+.mb-name{font:800 18px/1.1 'Baloo 2', system-ui, sans-serif; color:var(--ink);} .mb-sub{margin:0; font-size:12px; color:var(--ink);} .map-boss.is-locked .mb-sub{font-style:italic;}
+.mb-ticks{display:flex; gap:5px; list-style:none; margin:0; padding:0;} .mb-ticks li{width:10px; height:10px; border-radius:50%; background:var(--surface-3); border:1px solid var(--surface-border);} .mb-ticks li.on{background:var(--accent); border-color:var(--accent-strong);}
+@keyframes mbMistL{to{transform:translateX(-110%); opacity:0;}} @keyframes mbMistR{to{transform:translateX(110%); opacity:0;}}
+@keyframes mbEyes{0%{opacity:0; transform:scale(.4);} 35%{opacity:.9; transform:none;} 70%{opacity:.9;} 100%{opacity:0;}} @keyframes mbName{from{opacity:0; transform:translateY(-14px) scale(.9);} to{opacity:1; transform:none;}} @keyframes mbFade{from{opacity:0;} to{opacity:1;}}
+@media (prefers-reduced-motion:reduce){ .map-boss.reveal-mist *, .map-boss.is-locked .mb-mist b, .map-boss.is-locked .mb-eyes i{animation:none !important;} } /* the fade (reveal-fade) is the reduced-motion version */
 /* the dialogue dock and toasts sit above the bar (the Traveller's dock covered the Forge's bottom) */
 html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px));}
 html[data-layout="A"] body:not(.bw-in-match) .toast-host:not(.at-top){bottom:calc(72px + env(safe-area-inset-bottom, 0px)) !important;}

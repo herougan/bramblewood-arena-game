@@ -1537,9 +1537,9 @@
    "log": "/home/claude/wt-uiux1d/.agent.log",
    "status": "running",
    "started": "2026-12-18T18:19:47",
-   "updated": "2026-12-18T18:19:47",
+   "updated": "2026-12-18T22:27:10",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "FIELDKINDS2-M",
@@ -1549,11 +1549,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/fieldkinds2m.md",
    "log": "/home/claude/wt-fieldkinds2m/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T18:30:52",
-   "updated": "2026-12-18T18:30:52",
+   "updated": "2026-12-18T21:50:14",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "TESTFIX1218D",
@@ -1568,6 +1568,34 @@
    "updated": "2026-12-18T21:00:58",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FIXB-TOOLS",
+   "kind": "package",
+   "branch": "fixb-tools",
+   "worktree": "/home/claude/wt-fixb-tools",
+   "agent": "",
+   "brief": "/home/claude/briefs/fixb-tools.md",
+   "log": "/home/claude/wt-fixb-tools/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T21:01:42",
+   "updated": "2026-12-18T21:01:42",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "FIXB-DATA",
+   "kind": "package",
+   "branch": "fixb-data",
+   "worktree": "/home/claude/wt-fixb-data",
+   "agent": "",
+   "brief": "/home/claude/briefs/fixb-data.md",
+   "log": "/home/claude/wt-fixb-data/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T21:01:44",
+   "updated": "2026-12-18T21:01:44",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }

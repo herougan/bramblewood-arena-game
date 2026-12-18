@@ -1,6 +1,6 @@
 {
  "note": "LAGSCAN1 2026-12-16: the reviewed heat 4-5 (per tick / per frame) findings of tools/perf/lagscan.js, by stable id (kind|file|function|text|n). A new id fails tests/lagscan1-2026-12-16.js. Fix a finding and run `node tools/perf/lagscan.js --write-baseline` to shrink the list; add one only after review.",
- "count": 1047,
+ "count": 1052,
  "ids": [
   "card-defs|arena_app.js|barkIdleHover|getCardDefs()|1",
   "card-defs|arena_app.js|cardBackingKind|getCardDefs()|1",
@@ -1048,6 +1048,11 @@
   "timeout-loop|arena_app.js|waitVeil|setTimeout(waitVeil, #)|1",
   "timeout-loop|arena_app.js|wait|setTimeout(wait, #)|1",
   "timeout-loop|bramblewood-coop.js|flush|clock.setTimeout(flush, #)|1",
-  "timeout-loop|bramblewood-shaders.js|poll|setTimeout(poll, #)|1"
+  "timeout-loop|bramblewood-shaders.js|poll|setTimeout(poll, #)|1",
+  "storage-write|arena_app.js|mapBossMarkSeen|localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen))|1",
+  "json|arena_app.js|mapBossMarkSeen|JSON.stringify(seen)|1",
+  "layout-hot|arena_app.js|go|main.clientHeight|1",
+  "layout-hot|arena_app.js|go|el.offsetHeight|1",
+  "layout-hot|arena_app.js|go|el.offsetTop|1"
  ]
 }

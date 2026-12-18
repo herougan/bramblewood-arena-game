@@ -6025,5 +6025,9 @@
  "Places": "இடங்கள்",
  "Raid boss health {n}%": "ரெய்டு தலைவர் உடல்நலம் {n}%",
  "Egg hatches in {t}": "முட்டை {t} இல் பொரிக்கும்",
- "An egg is ready to hatch": "ஒரு முட்டை பொரிக்கத் தயார்"
+ "An egg is ready to hatch": "ஒரு முட்டை பொரிக்கத் தயார்",
+ "Mist hides the end of the trail.": "பாதையின் முடிவை மூடுபனி மறைக்கிறது.",
+ "{name} awaits.": "{name} காத்திருக்கிறது.",
+ "Scroll for the trail": "பாதைக்கு உருட்டவும்",
+ "Replay": "மீண்டும் விளையாடு"
 }

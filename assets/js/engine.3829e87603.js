@@ -27785,7 +27785,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ba0d7053e3", "es": "assets/lang/es.js?v=cf0bee874c", "fr": "assets/lang/fr.js?v=57921452f2", "id": "assets/lang/id.js?v=3a53957e9b", "it": "assets/lang/it.js?v=305ccf3989", "ja": "assets/lang/ja.js?v=a1f1084ba9", "ko": "assets/lang/ko.js?v=ab1ea9a814", "pt": "assets/lang/pt.js?v=4ee8b3a54c", "ta": "assets/lang/ta.js?v=fc5ea3cd64", "tl": "assets/lang/tl.js?v=ce4dcdadb0", "zh-Hans": "assets/lang/zh-Hans.js?v=34246db449", "zh-Hant": "assets/lang/zh-Hant.js?v=f124456ba5"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=a313f2cd08", "es": "assets/lang/es.js?v=20c234f20b", "fr": "assets/lang/fr.js?v=9fdd9fdb2b", "id": "assets/lang/id.js?v=71a4a6ea47", "it": "assets/lang/it.js?v=7e5a15dfc0", "ja": "assets/lang/ja.js?v=b41d336458", "ko": "assets/lang/ko.js?v=8c2fb542e6", "pt": "assets/lang/pt.js?v=d406a2104e", "ta": "assets/lang/ta.js?v=f7c13ee7eb", "tl": "assets/lang/tl.js?v=f45a26a44a", "zh-Hans": "assets/lang/zh-Hans.js?v=f6c4aeed39", "zh-Hant": "assets/lang/zh-Hant.js?v=3d2497e0f6"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32660,7 +32660,11 @@ const TEXT =  {
   "ui.uiux1c-chip-raid": "Raid boss health {n}%",
   "ui.uiux1c-chip-egg": "Egg hatches in {t}",
   "ui.uiux1c-chip-egg-ready": "An egg is ready to hatch",
-  "ui.uiux1c-chip-claim": "{n} ready to claim"
+  "ui.uiux1c-chip-claim": "{n} ready to claim",
+  "ui.uiux1d-locked": "Mist hides the end of the trail.",
+  "ui.uiux1d-ready": "{name} awaits.",
+  "ui.uiux1d-scroll": "Scroll for the trail",
+  "ui.uiux1d-replay": "Replay"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

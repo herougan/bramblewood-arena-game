@@ -7,7 +7,8 @@ fs.writeFileSync(F, JSON.stringify(cards, null, 2).replace(/[\u007f-￿]/g, ch=>
 // 2026-12-18 FIXB-DATA: B37 (Cottontail off Windfall Orchard's list, Moonlit Hare in), B22 (statusWhy for the re-added cuts; Caiman Hatchling back off Gatorback Swamp)
 const rd = f=> JSON.parse(fs.readFileSync(f, 'utf8')), P = path => require('path').join(__dirname, '..', 'canonical', path);
 const pools = rd(P('map-pools.json')), mtg = pools.maps.mtg.cards, ci = mtg.indexOf('cottontail');
-if(ci >= 0){ mtg[ci] = 'moonlit-hare'; pools._changes.push('2026-12-18 FIXB-DATA (TESTDEBT4-B37) mtg (Map 11): -cottontail +moonlit-hare (the Cottontail is a tutorial base card, in no pack: REWARD3)'); }
+// 2026-12-18 (review): the Cottontail stays on mtg's list (road decks 25-1 / 25-2 field it, bal7 K14); its missing source alone takes it out of every pack
+
 const mw = pools.maps.mw.cards, wi = mw.indexOf('caiman-hatchling');
 if(wi >= 0){ mw.splice(wi, 1); pools._changes.push("2026-12-18 FIXB-DATA (TESTDEBT4-B22) mw (Map 6): -caiman-hatchling (the owner's 11-01 cut; TESTDEBT1-1 ruled it off Gatorback Swamp)"); }
 fs.writeFileSync(P('map-pools.json'), JSON.stringify(pools, null, 1));

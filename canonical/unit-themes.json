@@ -26804,6 +26804,7 @@
     "fights": {}
    },
    "source": "pack",
+   "enemyOnly": true,
    "why": {
     "biome": "type Swamp",
     "family": "species Reptile",
@@ -26813,7 +26814,7 @@
     "tier": "young",
     "of": null,
     "kind": "existing",
-    "audience": "player"
+    "audience": "enemy-only"
    }
   },
   {

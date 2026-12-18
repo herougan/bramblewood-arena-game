@@ -2575,3 +2575,6 @@ The six Maps 0-20 fields that lay tiles (owner's design session 12-13). Code: `t
 | Stalactites (`fieldTick stalactites`, `ev.uid`) | two stone spires drop onto the unit and kick up dust (`FX.A.landslide(..., {spire:true})`); its `stalactiteHit` floats the number and shakes it; a flyer shows 🪽 | below Low: the cue, the number |
 | Timberfall (`fieldTick timberfall`, `ev.uids` / `ev.col`) | logs tumble onto the column's units (or its empty slots), both sides (`{log:true}`), the board's `erupt-rumble`; each `timberfallHit` floats its number | as above |
 | Desert Chill (`fieldTick desertChill`, night rounds) | SkillFX's `frostChill` on the chilled unit, the `nightChill` cue once a round | below Low: the cue |
+
+### 2026-12-18 (UIUX1-D): Conquest map boss reveal [CSS]
+✅ live. A locked boss sits in layered drifting fog with two red eyes at the top of the trail; on the first open with him unlocked the fog slides off to both sides, the eyes light and the name lands (reduced motion: a fade). CSS animations only (transform / opacity, no per-frame JS, no filter on cards). Hook: `mapBossWire`; lab entry `map-boss-reveal-uiux1d` (manifest/uiux1d.js).

@@ -6025,5 +6025,9 @@
  "Places": "장소",
  "Raid boss health {n}%": "레이드 보스 체력 {n}%",
  "Egg hatches in {t}": "알이 {t} 후 부화",
- "An egg is ready to hatch": "부화할 알이 있어요"
+ "An egg is ready to hatch": "부화할 알이 있어요",
+ "Mist hides the end of the trail.": "안개가 길의 끝을 가리고 있다.",
+ "{name} awaits.": "{name}이(가) 기다린다.",
+ "Scroll for the trail": "스크롤해서 길 보기",
+ "Replay": "다시 하기"
 }

@@ -6023,5 +6023,9 @@
  "Places": "Lieux",
  "Raid boss health {n}%": "Santé du boss de raid {n} %",
  "Egg hatches in {t}": "L'œuf éclot dans {t}",
- "An egg is ready to hatch": "Un œuf est prêt à éclore"
+ "An egg is ready to hatch": "Un œuf est prêt à éclore",
+ "Mist hides the end of the trail.": "La brume cache la fin du sentier.",
+ "{name} awaits.": "{name} vous attend.",
+ "Scroll for the trail": "Faites défiler le sentier",
+ "Replay": "Rejouer"
 }

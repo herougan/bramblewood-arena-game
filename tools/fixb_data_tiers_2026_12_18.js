@@ -1,6 +1,7 @@
 // 2026-12-18 FIXB-DATA (TESTDEBT4-B16): re-derive every basic pack card's source.map / source.tier after MAPS3 renumbered the maps.
-// source.map stays when that map's list still holds the card, else it is the main map whose list first holds it (cardFirstMapList);
-// source.tier is the game's pack of that map (PACK_SCHEDULE via packTierOfMapNumber). Data only; cards on no list keep their source.
+// source.tier is the game's pack of source.map (PACK_SCHEDULE via packTierOfMapNumber). source.map moves only for the two cards in MOVE (marmot-stonecutter,
+// carrion-crow); ~180 pack cards still point at a map whose list no longer holds them (FIXB-DATA-F1; players unaffected: the game reads basicPackTierOf).
+// 34 cards on no list are re-tiered from their stored map. Data only.
 const fs = require('fs'), path = require('path'), F = path.join(__dirname, '..', 'canonical', 'cards.json');
 const G = require('./lib_bramble.js').G, cards = JSON.parse(fs.readFileSync(F, 'utf8')), P = require('../canonical/map-pools.json').maps;
 const mapById = {}; G.CONQUEST_MAPS.forEach(m=> mapById[m.id] = m);
