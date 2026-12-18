@@ -3027,18 +3027,17 @@
     },
     "16-2": {
      "fields": [
-      "consternation"
+      "longNight"
      ],
      "rules": {
-      "consternation": 1,
+      "phase": "night",
       "misty": false,
       "dark": false,
       "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,
-      "tideSpout": false,
-      "phase": "cycle"
+      "tideSpout": false
      }
     },
     "16-3": {
@@ -3746,14 +3745,13 @@
     },
     "64-6": {
      "fields": [
-      "midsummer",
-      "windy"
+      "midsummer"
      ],
      "rules": {
       "phase": "day",
-      "wind": "windy",
       "misty": false,
       "dark": false,
+      "wind": false,
       "permaTide": false,
       "rapids": false,
       "highTide": false,

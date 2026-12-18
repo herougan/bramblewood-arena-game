@@ -1761,7 +1761,7 @@
     "longNight"
    ],
    "16-2": [
-    "consternation"
+    "longNight"
    ],
    "16-3": [
     "frozen"
@@ -1977,8 +1977,7 @@
     "landslide"
    ],
    "64-6": [
-    "midsummer",
-    "windy"
+    "midsummer"
    ]
   },
   "boss": {
