@@ -46,7 +46,9 @@ ok(/rememberLastMap\(mapId, nodeKey, true\)/.test(fnSrc('startConquestMatch')) &
   ok(/dbgJ\('act', a\)/.test(fnSrc('recordFightAction')) && /dbgJ\('error'/.test(fnSrc('fightSafe')) && /dbgJ\('cpu'/.test(fnSrc('aiActNow')) && /dbgJ\('end'[^\n]*dbgUpload\('end'\)/.test(A), '1. moves, the CPU, errors and the end go into it');
   ok(/from\('feedback'\)\.select\('\*'\)\.or\('context->>kind\.is\.null,context->>kind\.neq\.debug-game'\)\.order\('created_at', \{ascending:false\}\)\.limit\(200\)/.test(A), '1. the Admin feedback list leaves the journals out in its query (before its 200)'); }
 { const rel = rd('docs/workflows/release.md'); ok(/## Debug journal/.test(rel) && /context->>'kind' = 'debug-game'/.test(rel) && /tools\/debug\/replay\.js/.test(rel) && fs.existsSync(path.join(ROOT, 'tools/debug/replay.js')), '1. release.md: how to read the newest row and replay it (tools/debug/replay.js)'); }
-ok(/\.board-row > \.board-card\.is-leader:not\(\.is-attacking\):not\(\.is-entering\)\{z-index:0;\}/.test(T) && /\.board-card\.is-leader\.is-entering::before\{opacity:0;\}/.test(T), '1. a leader sits a layer below its row-mates; its ring waits while it drops in');
+// 2026-12-18 (TESTDEBT4): GUARDZ1 / FXLAYER1 (12-17) made a leader (with Guardian and the other effect carriers) no stacking context of its own: z-index auto, under the
+// neighbours' z-index 1, its resting layers at level 0 in the row; the leader rule reads either form
+ok((/\.board-row > \.board-card\.is-leader:not\(\.is-attacking\):not\(\.is-entering\)\{z-index:0;\}/.test(T) || /\.board-row > \.board-card:is\([^)]*\.is-leader[^{]*\):not\(\.is-attacking\):not\(\.is-entering\)\{z-index:auto; isolation:auto;\}/.test(T)) && /\.board-card\.is-leader\.is-entering::before\{opacity:0;\}/.test(T), '1. a leader sits a layer below its row-mates; its ring waits while it drops in');
 ok(/html, body\{overscroll-behavior:none;\}/.test(T) && /\.conquest-map-canvas:not\(\.layout-editing\):not\(\.endless-x\)\{touch-action:pan-y;\}/.test(T) && /#appWrap\.in-match \.battlefield\{touch-action:none;\}/.test(T), '1. overscroll none on the page; the map and the board take their moves');
 // 2026-12-15 (coordinator): later entries push MOBFIX1's below the first 6000 characters; it must be in the CHANGELOG, anywhere
 ok(/Package MOBFIX1/.test(rd('docs/CHANGELOG.md')) && /tests\/mobfix1-2026-12-15\.js/.test(rd('tests/run-all.sh')) && /tests\/e2e\/mobfix1_2026_12_15\.js/.test(rd('tests/run-all.sh')), '1. CHANGELOG and run-all.sh name the package');
@@ -162,7 +164,8 @@ const IOS_AUDIO = `(()=>{ const AC = window.AudioContext; if(!AC) return; let ac
           out[k] = {lead: Cc.className.includes('is-leader'), z: [getComputedStyle(A).zIndex, getComputedStyle(Cc).zIndex, getComputedStyle(D).zIndex], a: r(A).toJSON(), c: r(Cc).toJSON(), d: r(D).toJSON()}; });
         return out; });
       for(const k of ['mine', 'enemy']){ const g = geo[k]; if(!ok(g && g.lead, `9 ${w} ${k}: the board shows a leader between two cards`)) continue;
-        ok(+g.z[1] < +g.z[0] && +g.z[1] < +g.z[2], `9 ${w} ${k}: the leader sits a layer below both neighbours (${g.z.join(' / ')})`);
+        const zv = v=> v === 'auto' ? 0 : +v; // 2026-12-18 (TESTDEBT4): GUARDZ1's auto is level 0 in the row, below the neighbours' 1
+        ok(zv(g.z[1]) < zv(g.z[0]) && zv(g.z[1]) < zv(g.z[2]), `9 ${w} ${k}: the leader sits a layer below both neighbours (${g.z.join(' / ')})`);
         // pixels: the band where the ring (7 px outside the leader) meets each neighbour looks the same with the ring hidden: the neighbour covers it
         for(const [side, nb] of [['left', g.a], ['right', g.d]]){
           const x0 = side === 'left' ? Math.max(nb.right - 6, g.c.left - 7) : nb.left, x1 = side === 'left' ? nb.right : Math.min(nb.left + 6, g.c.right + 7);

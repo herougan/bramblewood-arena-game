@@ -70,7 +70,8 @@ const R = ev=> `renderVfxForEvent(${ev})`;
 // board A: Natural Leader, Feeble, Sun-shy (yours); Weakness, Storm, Sequestration (theirs). Board B: two Meld units and a Full Moon unit (yours),
 // a Natural Leader and a lone Meld unit (theirs)
 const BOARD_A = [[['wandering-traveller', -1], ['slow-loris', 0], ['aye-aye-prowler', 1]], [['rabid-jackal', -1], ['static-fennec', 0], ['nudibranch', 1]]];
-const BOARD_B = [[['leafcutter-gardener', -1], ['leafcutter-gardener', 0], ['lunar-howler', 1]], [['old-shell', 0], ['leafcutter-gardener', 1]]];
+// 2026-12-18 (TESTDEBT4): LEAD1-1 (12-17) took Natural Leader from the Old Shell; the enemy's leader here is the Yeti Chieftain, one of the four LEAD1 kept
+const BOARD_B = [[['leafcutter-gardener', -1], ['leafcutter-gardener', 0], ['lunar-howler', 1]], [['yeti-chieftain', 0], ['leafcutter-gardener', 1]]];
 // [name, board, js, ms, again: 'same' (each event its own look) | 'none' (nothing until the condition turns on again), cue]
 const STORM_ON = `{type:'statusFx', kind:'stateSkill', name:'storm', on:true, side:'B', attUid:${U('2:0')}, attDefId:'static-fennec', targetUid:${U('2:0')}, targetDefId:'static-fennec'}`;
 const EVENTS = [
@@ -131,12 +132,12 @@ const EVENTS = [
     await board(pg, 'B'); await level(pg, 'high');
     const one = await count(pg, `FX.V.leaderCrown(boardCardEl(${U('2:0')}), {level:'high'})`, 900);
     await board(pg, 'B');
-    const thr = await count(pg, `(()=>{ renderVfxForEvent({type:'play', side:'B', defId:'old-shell', uid:${U('2:0')}, boardSide:'center', slot:0, leader:true});
-      setTimeout(()=> leaderThroneVfx(${U('2:0')}, {enemy:true, defId:'old-shell', landed:true}), 450); })()`, 1800);
+    const thr = await count(pg, `(()=>{ renderVfxForEvent({type:'play', side:'B', defId:'yeti-chieftain', uid:${U('2:0')}, boardSide:'center', slot:0, leader:true});
+      setTimeout(()=> leaderThroneVfx(${U('2:0')}, {enemy:true, defId:'yeti-chieftain', landed:true}), 450); })()`, 1800);
     ok(one.n > 0 && thr.n === one.n, `the enemy's leader play plus a second throne call (the phone's double) draw one arrival look (${thr.n}, one look is ${one.n})`);
     ok(thr.snd.filter(s=> s === 'crownTaDa').length === 1, `the leader's cue plays once (${thr.snd.join(',')})`);
     await pg.waitForTimeout(3200);
-    const late = await count(pg, `leaderThroneVfx(${U('2:0')}, {enemy:true, defId:'old-shell', landed:true})`, 1200);
+    const late = await count(pg, `leaderThroneVfx(${U('2:0')}, {enemy:true, defId:'yeti-chieftain', landed:true})`, 1200);
     ok(late.n === 0, `a throne call after UIFIX3's 3 s guard draws no second arrival look (once a fight: ${late.n})`);
     const notLead = await count(pg, `leaderThroneVfx(${U('2:1')}, {enemy:true, defId:'leafcutter-gardener', landed:true})`, 1200);
     ok(notLead.n === 0, `a leader without Natural Leader draws none (${notLead.n})`);
@@ -153,7 +154,7 @@ const EVENTS = [
       'the flash sits on the Feeble pip, then is gone after 250 ms');
     ok(await rm.evaluate(()=> !!boardCardEl(window.__u['1:0']).querySelector('[data-sk="feeble"]')), 'the Feeble card shows its pip (the pulse has a target)');
     await board(rm, 'B');
-    const rmLead = await count(rm, `leaderThroneVfx(${U('2:0')}, {enemy:true, defId:'old-shell', landed:true})`, 900);
+    const rmLead = await count(rm, `leaderThroneVfx(${U('2:0')}, {enemy:true, defId:'yeti-chieftain', landed:true})`, 900);
     ok(rmLead.n === 0 && rmLead.fl === 1 && rmLead.snd.includes('crownTaDa'), `reduced motion: the throne's Natural Leader flashes once with its cue (${rmLead.n} nodes, ${rmLead.fl} flashes, ${rmLead.snd.join(',')})`);
     ok(await count(rm, `(()=>{ const t = boardCardEl(${U('2:0')}); FX.V.leaderCrown(t); FX.V.pipPulse(t, 'feeble'); FX.V.condBloom(t, 'storm'); FX.V.seqSnatch(t, t); })()`, 200).then(r=> r.n === 0), 'the looks called directly draw nothing with reduced motion');
     await rm.close();
