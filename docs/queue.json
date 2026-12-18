@@ -1512,6 +1512,20 @@
    "updated": "2026-12-18T17:21:06",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "TESTDEBT4",
+   "kind": "package",
+   "branch": "testdebt4",
+   "worktree": "/home/claude/wt-testdebt4",
+   "agent": "",
+   "brief": "/home/claude/briefs/testdebt4.md",
+   "log": "/home/claude/wt-testdebt4/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T17:42:36",
+   "updated": "2026-12-18T17:42:36",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
