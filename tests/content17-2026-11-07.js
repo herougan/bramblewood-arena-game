@@ -23,6 +23,21 @@ const cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c=> [
 const BIO_SWAPS = J('canonical/map-pools.json')._changes.map(x=> x.match(/^2026-12-0\d BIOAUDIT1 (\S+) \(Map \d+\) \w+: \S+ -> (\S+)/)).filter(Boolean);
 const bioSwap = (m, id)=> BIO_SWAPS.some(x=> x[1] === m && x[2] === id), placedByBio = id=> b2c(id) || (BIO_SWAPS.some(x=> x[2] === id) && !!(by[id] && by[id].source) && /\(BIOAUDIT1\): takes/.test(by[id].creatorNote || '')) || (!!(by[id] && by[id].source) && /2026-12-05 \(BIOME2-B\) \(owner BIOME2-1 a, 12-05 21:17\): placed on/.test(by[id].creatorNote || '')) /* 2026-12-05 (BIOME2-B): a card it placed on Maps 34-36 */;
 const b2c = id => !!(by[id] && by[id].source) && /2026-12-06 \(BIOME2-C\): (placed on|moved|joins|Quiet Summit|Ice Hollow|Volcano|new card)/.test(by[id].creatorNote || ''); // 2026-12-06 (BIOME2-C): a card its moves / placements put on a list
+// 2026-12-18 (TESTDEBT4): later packages placed CONTENT17's cards and listed several picks (MAPORDER1-D's CARDMAP1 12-01, BIOAUDIT1 12-02, SKMAP1-CARDS / SKMAP2-CARDS
+// 12-12..13 owner 12-12 01:56, BALROAD14 / BALROAD15 12-17; card placement is Claude's since owner 12-14 22:14). Taken up = a dated placement: a map-pools _changes record
+// (from 11-12, after the picks) that adds the card to that map, or the card's own dated "placed on the <map> list" / "placed from no list" / "takes ... place on" note.
+// A card listed with no such record still fails (Yeti Tracker and Musk Ox Matriarch on m6: MAPS4060-DATA1's whole-list record, TESTDEBT4-B42)
+const ADDS = []; J('canonical/map-pools.json')._changes.forEach(x=>{ const d = x.slice(0, 10); if(d < '2026-11-12') return;
+  for(const m of x.matchAll(/(?:^|[;:] )([a-z][a-z0-9]*) \+([a-z0-9,-]+)/g)) m[2].split(',').filter(Boolean).forEach(id=> ADDS.push([m[1], id]));
+  const a = x.match(/ add ([a-z0-9-]+) on ([a-z0-9]+)[ :]/); if(a) ADDS.push([a[2], a[1]]);
+  const w = x.match(/\) [a-z0-9-]+ -> ([a-z0-9-]+) on ([a-z0-9]+)[ :]/); if(w) ADDS.push([w[2], w[1]]);
+  const c = x.match(/ ([a-z][a-z0-9]*) \(Map \d+\) cards: [a-z0-9-]+ -> ([a-z0-9-]+)/); if(c) ADDS.push([c[1], c[2]]);
+  const k = x.match(/ CARDMAP1 ([a-z][a-z0-9]*) \(Map \d+\): (.*)$/); if(k) for(const q of k[2].split(';')[0].matchAll(/ \+([a-z0-9-]+)/g)) ADDS.push([k[1], q[1]]); }); // MAPORDER1-D's CARDMAP1 lines: "<map> (Map N): ... +id +id -id; ..." 
+const noteOn = (id, m)=> new RegExp(`2026-12-\\d\\d \\((SKMAP1-CARDS, owner 12-12 01:56|SKMAP2-CARDS, owner table 12-13)\\): [^.]*placed on the ${m} list`).test((by[id] || {}).creatorNote || '');
+const famOf = m=> { const top = parent[m] || m; return [m, top].concat(Object.keys((POOLS[top] || {}).submaps || {})); };
+const listedLater = (m, id)=> famOf(m).some(x=> ADDS.some(([am, aid])=> am === x && aid === id) || noteOn(id, x));
+const placedNote = id=> /2026-12-\d\d \((SKMAP1-CARDS, owner 12-12 01:56|SKMAP2-CARDS, owner table 12-13|BIOAUDIT1)\)[^.]*(placed on the \w+ list|placed from no list|takes [^.]*place on)/.test((by[id] || {}).creatorNote || '');
+const liveNow = id=> !!(by[id] && by[id].source && !by[id].awaitingSource && !by[id].unattainable && (placedNote(id) || ADDS.some(([, aid])=> aid === id)));
 const POOLS = J('canonical/map-pools.json').maps, DELIV = J('canonical/skill-delivery.json'), CN = J('canonical/claude-new-cards.json');
 const LMP = require(path.join(ROOT, 'tools', 'lib_map_pools.js'));
 const isRanged = c=> Object.keys(c.effects || {}).some(k=> DELIV.delivery[k] === 'ranged' || (DELIV.swing || []).includes(k));
@@ -69,7 +84,7 @@ MAPS.forEach(m=>{
     if(eng40Reach) p.delivery = want; // the live label, for the ranged count below
     ok(p.source === (newIds.has(p.id) ? 'new' : 'existing'), `${m}: ${p.id} source ${p.source}`);
     ok(typeof p.why === 'string' && p.why.trim().length > 3, `${m}: ${p.id} has a why`);
-    ok(!lists.has(p.id) || tookUp(m, p.id) || MADE_OBTAINABLE.has(p.id) || listAdded(parent[m] || m, p.id) /* 2026-11-18 (TESTFIX): FOLD6 listed it */ || bioSwap(m, p.id) /* 2026-12-03 (TESTFIX24) */ || b2c(p.id) /* 2026-12-06 (BIOME2-C) */ || (m === 'm6' && p.id === 'harp-seal-pup' && ((J('canonical/map-pools.json').maps.m6 || {}).submaps || {}).mif /* 2026-12-05 (BIOME2-B): the Ice Floes (a side map of m6) lists it */), `${m}: ${p.id} is not already on this map's lists (or the 11-11 picks / adds / suggestions put it there)`); });
+    ok(!lists.has(p.id) || tookUp(m, p.id) || MADE_OBTAINABLE.has(p.id) || listAdded(parent[m] || m, p.id) /* 2026-11-18 (TESTFIX): FOLD6 listed it */ || bioSwap(m, p.id) /* 2026-12-03 (TESTFIX24) */ || b2c(p.id) /* 2026-12-06 (BIOME2-C) */ || (m === 'm6' && p.id === 'harp-seal-pup' && ((J('canonical/map-pools.json').maps.m6 || {}).submaps || {}).mif /* 2026-12-05 (BIOME2-B): the Ice Floes (a side map of m6) lists it */) || listedLater(m, p.id) /* 2026-12-18 (TESTDEBT4): a later dated placement took the pick up */, `${m}: ${p.id} is not already on this map's lists (or the 11-11 picks / adds / suggestions put it there)`); });
   const r = picks.filter(p=> p.delivery === 'ranged').length; ranged += r; ok(r >= 1, `${m}: at least one ranged pick`);
 });
 ok(total >= 34 * 8, `1: ${total} picks in all, ${ranged} ranged`);
@@ -92,12 +107,12 @@ ok(blk.length === C17.NEW.length && blk[blk.length - 1] - blk[0] + 1 === blk.len
 C17.NEW.forEach(s=>{ const c = by[s.id]; ok(!!c, `${s.id}: in cards.json`); if(!c) return;
   // 2026-12-01 (MAPORDER1-D): PACKS2 (owner 12-01 07:48) placed some: a pack card, a pack-only extra or a skirmish card now, its note says so
   const ps2 = /\(MAPORDER1-D\): PACKS2/.test(c.creatorNote || '') || /\(MAPORDER1-D\): .*PACKS2/.test(c.creatorNote || '');
-  ok(ps2 || placedByBio(s.id) ? !!c.source && !c.awaitingSource : (c.awaitingSource === true && c.unattainable === true && !c.source), `${s.id}: awaitingSource + unattainable, no source (or placed by PACKS2 / BIOAUDIT1)`);
-  ok((!listed.has(s.id) || Object.values(SUGGEST).some(l=> l.includes(s.id)) || OWN1113.has(s.id) || CM1ALL.has(s.id) /* 2026-12-01 (MAPORDER1-D): placed by CARDMAP1-3 a */ || placedByBio(s.id)) && (!JSON.stringify(extras).includes('"' + s.id + '"') || ps2) /* 2026-12-01 (MAPORDER1-D): a PACKS2 pack-only extra */, `${s.id}: on no list (or a THEME8 suggestion SKIR1 listed, still awaiting the owner's placement) and in no pack's extras`); // 2026-11-11 (LISTFIX3)
+  ok(ps2 || placedByBio(s.id) || liveNow(s.id) /* 2026-12-18 (TESTDEBT4) */ ? !!c.source && !c.awaitingSource : (c.awaitingSource === true && c.unattainable === true && !c.source), `${s.id}: awaitingSource + unattainable, no source (or placed by PACKS2 / BIOAUDIT1)`);
+  ok((!listed.has(s.id) || Object.values(SUGGEST).some(l=> l.includes(s.id)) || OWN1113.has(s.id) || CM1ALL.has(s.id) /* 2026-12-01 (MAPORDER1-D): placed by CARDMAP1-3 a */ || placedByBio(s.id) || liveNow(s.id) /* 2026-12-18 (TESTDEBT4) */) && (!JSON.stringify(extras).includes('"' + s.id + '"') || ps2) /* 2026-12-01 (MAPORDER1-D): a PACKS2 pack-only extra */, `${s.id}: on no list (or a THEME8 suggestion SKIR1 listed, still awaiting the owner's placement) and in no pack's extras`); // 2026-11-11 (LISTFIX3)
   // 2026-12-03 (TESTFIX24): counted as the two-skill rule counts (HB2-1: plain Flying, Tide, Diurnal, Nocturnal do not count)
   ok(Object.keys(c.effects || {}).filter(k=> !(['flying', 'tide', 'diurnal', 'nocturnal'].includes(k) && c.effects[k] === true)).length <= 2, `${s.id}: two skills at most (${Object.keys(c.effects || {}).join(', ')})`);
   const b = T.budget(Object.assign({}, c, {obtainMap: mapN[s.map]}), {level: 1});
-  if(!(c.source && c.source.kind === 'map' && ['mwg', 'mbb', 'mjr'].includes(c.source.id))) /* 2026-12-05 (BIOME2-B): placed on Maps 34-36 (budget3 re-fit there), not at its old suggested map */
+  if(!(c.source && c.source.kind === 'map' && ['mwg', 'mbb', 'mjr'].includes(c.source.id)) && !liveNow(s.id) /* 2026-12-18 (TESTDEBT4): a placed card's budget is checked at its real map (budget2, card-pass) */) /* 2026-12-05 (BIOME2-B): placed on Maps 34-36 (budget3 re-fit there), not at its old suggested map */
   ok(b.ok && b.x1 <= b.N && !(b.missing && b.missing.length), `${s.id}: inside the budget at Level 1, Map ${mapN[s.map]} (${(+b.x1).toFixed(2)} / ${(+b.N).toFixed(2)})`);
   ok(/CONTENT17/.test(c.creatorNote || ''), `${s.id}: creatorNote names CONTENT17`);
   ok(Object.values(c17).some(e=> e.groups && e.groups.some(g=> g.picks.some(p=> p.id === s.id))), `${s.id}: a pick on at least one map`);
@@ -108,7 +123,8 @@ C17.NEW.forEach(s=>{ const c = by[s.id]; ok(!!c, `${s.id}: in cards.json`); if(!
 });
 ['yeti-tracker', 'icefletch-fox', 'yeti-snarer'].forEach(id=> ok(by[id] && isRanged(by[id]), `2: yeti hunter ${id} is ranged`));
 // FIX12 (2026-11-10): ENG40 (2026-11-09, owner ENG34-1 b "reach counts as melee"): Reach left skill-delivery.json's swing list; was "the Trident Caiman throws (Reach: its swing is ranged)"
-ok(by['trident-caiman'] && by['trident-caiman'].effects.reach === true && !isRanged(by['trident-caiman']), '2: the Trident Caiman keeps Reach, a melee swing since ENG40');
+// 2026-12-18 (TESTDEBT4): SKMAP1-CARDS (owner 12-12 01:56) made it the Nocturnal carrier of Map 7 ("Reach on no list"), recorded in its creatorNote
+ok(by['trident-caiman'] && ((by['trident-caiman'].effects.reach === true && !isRanged(by['trident-caiman'])) || (!by['trident-caiman'].effects.reach && /SKMAP1-CARDS, owner 12-12 01:56\): Nocturnal carrier of Map 7[^.]*Reach on no list/.test(by['trident-caiman'].creatorNote || ''))), '2: the Trident Caiman keeps Reach, a melee swing since ENG40 (or SKMAP1-CARDS took it)');
 ok(/function c17LiveDelivery\(/.test(R('arena_app.js')) && /delivery: c17LiveDelivery\(p, defs\[p\.id\]\)/.test(R('arena_app.js')), '3: the Map cards window marks a pick by its live delivery (FIX12, after ENG40)');
 ok(by['icefletch-fox'] && Number(by['icefletch-fox'].effects.iceArrow) > 0, '2: an ice animal with Ice Arrow');
 ok(['peat-smoke-shaman', 'mossmother-newt'].every(id=> by[id] && (by[id].effects.healing || by[id].effects.nursing)), '2: the bog healers heal'); // 2026-11-18 (TESTFIX): SKAUD1 merged Heal into Nursing
@@ -138,7 +154,7 @@ const run = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools', 'content17_
 // 2026-11-11 (LISTFIX3): the tool's "already on this map's lists" lines are the picks the 11-11 lists took up (section 1); any other problem fails
 // 2026-12-01 (MAPORDER1-D): a card PACKS2 placed is live on purpose (its note says so), so the tool's "id taken by a live card" line for it is expected
 const placedByPacks2 = id=> /\(MAPORDER1-D\): .*PACKS2/.test((by[id] || {}).creatorNote || '') || placedByBio(id) /* 2026-12-03 (TESTFIX24): or by BIOAUDIT1 */;
-const runProbs = (run.stdout.split('PROBLEMS:')[1] || '').split('\n').map(l=> l.trim()).filter(Boolean).filter(l=> !((l.match(/^id taken by a live card: ([a-z0-9-]+)$/) || [])[1] && (placedByPacks2(l.match(/^id taken by a live card: ([a-z0-9-]+)$/)[1]) || b2c(l.match(/^id taken by a live card: ([a-z0-9-]+)$/)[1])))).filter(l=>{ const m = l.match(/^(\w+): ([a-z0-9-]+) is already on this map's lists$/); return !(m && ((m[1] === 'm6' && m[2] === 'harp-seal-pup') /* 2026-12-05 (BIOME2-B): on the Ice Floes' list */ || tookUp(m[1], m[2]) || MADE_OBTAINABLE.has(m[2]) || listAdded(parent[m[1]] || m[1], m[2]) || bioSwap(m[1], m[2]) /* 2026-12-03 (TESTFIX24): BIOAUDIT1's dated swaps */ || b2c(m[2]) /* 2026-12-06 (BIOME2-C) */)); });
+const runProbs = (run.stdout.split('PROBLEMS:')[1] || '').split('\n').map(l=> l.trim()).filter(Boolean).filter(l=> !((l.match(/^id taken by a live card: ([a-z0-9-]+)$/) || [])[1] && (placedByPacks2(l.match(/^id taken by a live card: ([a-z0-9-]+)$/)[1]) || b2c(l.match(/^id taken by a live card: ([a-z0-9-]+)$/)[1]) || liveNow(l.match(/^id taken by a live card: ([a-z0-9-]+)$/)[1]) /* 2026-12-18 (TESTDEBT4) */))).filter(l=>{ const m = l.match(/^(\w+): ([a-z0-9-]+) is already on this map's lists$/); return !(m && ((m[1] === 'm6' && m[2] === 'harp-seal-pup') /* 2026-12-05 (BIOME2-B): on the Ice Floes' list */ || tookUp(m[1], m[2]) || MADE_OBTAINABLE.has(m[2]) || listAdded(parent[m[1]] || m[1], m[2]) || bioSwap(m[1], m[2]) /* 2026-12-03 (TESTFIX24): BIOAUDIT1's dated swaps */ || b2c(m[2]) /* 2026-12-06 (BIOME2-C) */ || listedLater(m[1], m[2]) /* 2026-12-18 (TESTDEBT4): as section 1 */)); });
 ok((run.status === 0 || /PROBLEMS:/.test(run.stdout)) && !runProbs.length, `4: a dry run of tools/content17_2026_11_07.js reports no problem but picks the 11-11 lists took up (${runProbs.slice(0, 3).join('; ')})`);
 const dec = J('docs/decisions.json'), decs = JSON.stringify(dec);
 ok(/CONTENT17-1/.test(decs), '4: decisions CONTENT17-* in docs/decisions.json');

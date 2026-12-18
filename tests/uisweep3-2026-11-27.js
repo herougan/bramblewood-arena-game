@@ -59,6 +59,9 @@ async function browser(){
     // one bar per page, the fixed core, one Home, one back
     for(const w of [1366, 390]){
       const {ctx, pg} = await open(null, w, w > 700 ? 860 : 844);
+      // 2026-12-18 (TESTDEBT4): UIUX1-A (12-18) made layout A (Rail + Sheet) the default; this sweep reads layout B's top bar (.topbar core, .pb-back, .pb-sc), so B is
+      // pinned around it as tests/mx does (TESTFIX1218B); layout A's rail is UIUX1's tests'
+      await pg.evaluate("nav3SetLayout('B'); 1"); await pg.waitForTimeout(300);
       const PAGES = [['home'], ['play'], ['deck'], ['shop'], ['nest'], ['codex'], ['profile'], ['achievements'], ['inventory'], ['market'], ['stomp'], ['trail']];
       for(const [tab] of PAGES){
         await pg.evaluate(`switchTab('${tab}'); 1`); await pg.waitForTimeout(500);
@@ -94,7 +97,7 @@ async function browser(){
       // Feedback and Settings: one panel
       await pg.click('#settingsBtn'); await pg.waitForTimeout(250);
       ok(await pg.evaluate("document.querySelectorAll('.settings-panel').length >= 1 && !!document.querySelector('#settingsPanel #feedbackBtn') && !document.getElementById('settingsPanel').hidden"), `${w}: Feedback is inside the Settings panel (the fight HUD keeps its own)`);
-      await ctx.close();
+      await pg.evaluate("nav3SetLayout('A'); 1"); await ctx.close();
     }
     // the Codex filter row on a phone: the type chips end before the toggle, which is two icons
     { const {ctx, pg} = await open(null, 390, 844);

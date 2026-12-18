@@ -93,6 +93,9 @@ async def cluster_part(b, w, h, phone):
     tag = f'{w}'
     ctx, pg, errs = await open_page(b, w, h, phone)
     await pg.wait_for_timeout(1500); await pg.evaluate(CLEAN)
+    # 2026-12-18 (TESTDEBT4, U4E2E-A): UIUX1-A (12-18) made layout A (Rail + Sheet) the default; this block reads layout B's top bar (.topbar core, .pb-sc,
+    # #pageBackBar's Forge slot), so B is pinned around it as tests/mx does (TESTFIX1218B) and A is put back after; layout A's rail is UIUX1's tests'
+    await pg.evaluate("nav3SetLayout('B'); 1"); await pg.wait_for_timeout(400)
     for tab in ['conquest', 'arena', 'raid', 'dungeons']:
         await pg.evaluate(f"(()=>{{ playSubTab = '{tab}'; switchTab('play'); return 1; }})()"); await pg.wait_for_timeout(700)
         await pg.evaluate(CLEAN)
@@ -121,6 +124,7 @@ async def cluster_part(b, w, h, phone):
     went = await pg.evaluate("({tab: currentTab, sub: codexSubTab, forge: !!document.querySelector('#view-forge')})")
     check(went['tab'] == 'codex' and went['sub'] == 'forge' and went['forge'], f'{tag}: the Forge button opens the Forge ({went})')
     check(not errs, f'{tag}: no page errors on the Play screens ({errs[:2]})')
+    await pg.evaluate("nav3SetLayout('A'); 1")
     await ctx.close()
 
 async def sort_part(b):

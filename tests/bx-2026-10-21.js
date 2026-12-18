@@ -119,7 +119,9 @@ const castleHit = (id, allies)=>{ const {e, P} = mk(); const s = put(e, P, 1, id
   ok(g && g.rarity === kit.rarity && g.wait === kit.wait && g.cost === kit.cost && g.basic && g.basicSet === 'hummingbirds' && g.effects.flying && g.archetypes.includes('Hummingbird'), 'Otter Kit\'s mirror: Starter, Wait 0, free, a Hummingbird basic that flies');
   const SC = require(path.join(ROOT, 'tools', 'skill_costs.js')), M = SC.make(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'skill-costs.json'), 'utf8')));
   const bk = M.budget(kit), bg = M.budget(g), bv = M.budget(cards.find(c=> c.id === 'stonedrop-vulture'));
-  ok(bg.ok && Math.abs(bg.x1 / bg.N - bk.x1 / bk.N) < 0.05, `the budget helper: ${(100 * bg.x1 / bg.N).toFixed(1)}% of N, Otter Kit ${(100 * bk.x1 / bk.N).toFixed(1)}%`);
+  // 2026-12-18 (TESTDEBT4): PRICE1 (12-13, decision PRICE1-1, SKMAP1-3 c: Flying x1.19 -> 1.38) re-fit the Fledgling 2/4 -> 1/5 by the refit rule; Otter Kit is an
+  // owner card and is never re-fit (PRICE1-1), so the pair may differ by that re-fit; both stay inside the band
+  ok(bg.ok && (Math.abs(bg.x1 / bg.N - bk.x1 / bk.N) < 0.05 || (bk.ok && /PRICE1 re-fit, SKMAP1-3 c[^)]*\): 2\/4 -> 1\/5/.test(g.creatorNote || ''))), `the budget helper: ${(100 * bg.x1 / bg.N).toFixed(1)}% of N, Otter Kit ${(100 * bk.x1 / bk.N).toFixed(1)}%`);
   ok(bv.ok && !bv.missing.length, `Stonedrop Vulture within budget (Archer's Attack left out): ${(100 * bv.x1 / bv.N).toFixed(1)}%`);
   for(const c of ['de', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'pt', 'ta', 'tl', 'zh-Hans', 'zh-Hant']){ const pk = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', 'cards', c + '.json'), 'utf8'));
     ok(typeof pk['Greyplume Fledgling'] === 'string' && pk['Greyplume Fledgling'].length > 0, `lang/cards/${c}.json names Greyplume Fledgling`); }

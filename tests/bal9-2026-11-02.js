@@ -45,7 +45,8 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
   const obtain = run(['tools/forge_curve_2026_10_19.js', 'maps', '--check']); ok(/current/.test(obtain), 'JJ21 canonical/card-obtain-maps.json is current'); }
 
 // ---- JJ5: Grey Seal Bull and the urchin ---------------------------------------------------------------------------------------
-ok(C['grey-seal-bull'].attack === 3 && C['grey-seal-bull'].health === 12, `JJ5 Grey Seal Bull 3/12 (${C['grey-seal-bull'].attack}/${C['grey-seal-bull'].health})`);
+// 2026-12-18 (TESTDEBT4): BUDGET3's re-fit (owner 12-03 00:56 "Budget pass now") set it 3/13 -> 3/11, recorded in its creatorNote
+ok(C['grey-seal-bull'].attack === 3 && (C['grey-seal-bull'].health === 12 || (C['grey-seal-bull'].health === 11 && /BUDGET3 re-fit[^)]*\)[^;]*; 3\/1\d -> 3\/11/.test(C['grey-seal-bull'].creatorNote || ''))), `JJ5 Grey Seal Bull 3/12, or BUDGET3's 3/11 (${C['grey-seal-bull'].attack}/${C['grey-seal-bull'].health})`);
 // 2026-11-02 (release 11-02a): BAL9's 2/3 was reverted to the owner-set 2/4 (BAL-ROLES: Claude does not re-tune owner-set cards)
 // 2026-12-04 (TESTFIX26): BUFF1b (BUFF1-1 a, 12-03) buffed it 0/6 -> 0/7 (its dated line); still a 0-Attack wall
 ok(C['pincushion-urchin'].attack === 0 && (C['pincushion-urchin'].health === 6 || require('./lib/redesign.js').shapedTo('pincushion-urchin')), 'JJ5 Pincushion Urchin 0/6 (owner-set, BAL-ROLES; his live edit of 2026-11-05 folded in by CONTENT12)');
@@ -53,9 +54,12 @@ ok(fs.existsSync(path.join(ROOT, 'docs/balance/bench-contrib-map02-mb-bpro-2026-
 
 // ---- JJ28: a defender on every main map 1-19 -----------------------------------------------------------------------------------
 { const DK = require(path.join(ROOT, 'tools', 'bal9', 'decks_2026_11_02.js')), o = DK.cmdDefenders(false);
-  const mains = o.lists.filter(l => l.map >= 1 && l.map <= 19 && !/^m(tut|o)/.test(l.loc) && !l.loc.includes('_')).filter(l => J('canonical/map-pools.json').maps[l.loc]);
+  // 2026-12-18 (TESTDEBT4): the owner's skill table (MAPS3, 12-13, canonical/map-skills.json) first features Guardian on Clovermead (Map 2); before its map a
+  // keyword skill is at most a light, so the rule starts at Guardian's first featured map (Thistlewood, Map 1, has none since the table)
+  const gFirst = Math.min(...Object.values(J('canonical/map-skills.json').maps).filter(m => (m.featured || []).includes('Guardian')).map(m => m.number));
+  const mains = o.lists.filter(l => l.map >= Math.max(1, gFirst) && l.map <= 19 && !/^m(tut|o)/.test(l.loc) && !l.loc.includes('_')).filter(l => J('canonical/map-pools.json').maps[l.loc]);
   ok(mains.every(l => l.defenders.length > 0), `JJ28 every main map 1-19 has a defender on its list (${mains.filter(l => !l.defenders.length).map(l => l.loc).join(', ') || mains.length + ' maps'})`);
-  const plan = J('docs/balance/bal9/defenders-plan-2026-11-02.json'); ok(plan.edits.length >= 8 && plan.edits.every(e => C[e.id].effects.guardian === true || require('./lib/redesign.js').skillsAt10(e.id).guardian === true) /* 2026-12-08 (TESTFIX39): MAPORDER1-E's re-fit (12-01) moved the Gaboon Viper's (venomlord-serpent) Guardian to Level 2: read by Level 10, as LVL10 cards are */, `JJ28 the Guardian walls are applied (${plan.edits.length})`);
+  const plan = J('docs/balance/bal9/defenders-plan-2026-11-02.json'); ok(plan.edits.length >= 8 && plan.edits.every(e => C[e.id].effects.guardian === true || require('./lib/redesign.js').skillsAt10(e.id).guardian === true || /SKMAP1-CARDS, owner 12-12 01:56\): [^;]*?\(effects \{[^}]*"guardian": true[^}]*\} -> \{(?![^}]*"guardian")/.test(C[e.id].creatorNote || '') /* 2026-12-18 (TESTDEBT4): SKMAP1-CARDS (owner 12-12 01:56) gave Grizzly Vanguard Shield 2 and Marula Elephant Overwhelm in place of Guardian, recorded in each creatorNote */) /* 2026-12-08 (TESTFIX39): MAPORDER1-E's re-fit (12-01) moved the Gaboon Viper's (venomlord-serpent) Guardian to Level 2: read by Level 10, as LVL10 cards are */, `JJ28 the Guardian walls are applied (${plan.edits.length})`);
   const sk = J('canonical/skill-costs.json').skills.find(x => x.id === 'bulwark'); ok(sk && ((sk.pow > 0 && sk.pow < 1) || (sk.eng33Was && sk.eng33Was.pow > 0 && sk.eng33Was.pow < 1 && sk.pow === 1)), /* 2026-11-07 (ENG33): N Log Walls, linear by reasoning; the measured curve kept in eng33Was */ `JJ28 Bulwark is priced by its measured curve, or linear since ENG33 (v x N^${sk && sk.pow})`); }
 
 // ---- JJ22: the Map 40+ deck-fill rule ------------------------------------------------------------------------------------------
