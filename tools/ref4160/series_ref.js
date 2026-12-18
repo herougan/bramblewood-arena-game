@@ -181,9 +181,10 @@ function cmdTally(files) {
 const SETS = {}; function loadSet(file) { const f = path.resolve(ROOT, file || OUT_SET); return SETS[f] || (SETS[f] = JSON.parse(fs.readFileSync(f, 'utf8'))); }
 function measureFight(G, f, node, games, seed0, file) {
   const S = loadSet(file), per = Math.max(1, Math.ceil(games / S.decks.length)), ff = { map: f.map, node }, mean = a => a.reduce((t, x) => t + x, 0) / a.length;
-  const res = S.decks.map(d => { const ctx = setup(G, ff, d.counts, S.leader, S.level, seed0, node, S.levelAt); return { r: play(G, ctx, per), ctx }; }), c0 = res[0].ctx;
+  const lead = process.argv.includes('--series-no-leader') ? null : S.leader; // a reading of the leader's share (REF4160)
+  const res = S.decks.map(d => { const ctx = setup(G, ff, d.counts, lead, S.level, seed0, node, S.levelAt); return { r: play(G, ctx, per), ctx }; }), c0 = res[0].ctx;
   return { win: pc(mean(res.map(x => x.r.w / per))), loss: pc(mean(res.map(x => x.r.l / per))), rounds: res.some(x => x.r.w) ? Math.round(res.reduce((t, x) => t + x.r.wr, 0) / res.reduce((t, x) => t + x.r.w, 0) * 10) / 10 : null,
-    hpLost: pc(mean(res.map(x => x.r.lost / per))), cpu: c0.cpu, stage: 'series ' + S.id.replace(/^series-/, ''), level: S.level, hp: c0.sc.hp, shield: c0.sc.shield, overridden: c0.sc.overridden, perDeck: per,
+    hpLost: pc(mean(res.map(x => x.r.lost / per))), cpu: c0.cpu, stage: 'series ' + S.id.replace(/^series-/, '') + (lead ? '' : ' no leader'), level: S.level, hp: c0.sc.hp, shield: c0.sc.shield, overridden: c0.sc.overridden, perDeck: per,
     series: S.decks.map((d, i) => ({ k: d.k, win: pc(res[i].r.w / per) })) };
 }
 
