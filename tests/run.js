@@ -233,7 +233,8 @@ const results = [];
 const queue = plan.filter(t => !t.cached).sort((a, b) => (timings[b.name] || 0) - (timings[a.name] || 0)); // slowest first
 // 2026-12-11 (TESTDEBT1): tests that time the page in a browser (uisweep3's curtain: swap at about 400 ms) fail beside another browser test
 // (1088 ms at 05:34, beside nav4 again today) and pass alone (53-55 s): they run after the pool, one at a time, with nothing beside them
-const SOLO = new Set(['tests/uisweep3-2026-11-27.js']), solo = queue.filter(t => SOLO.has(t.file));
+// 2026-12-18 (TESTFIX1218): perf3 and fieldperf2 time frames too and failed only beside a long browser test, so they run alone as well
+const SOLO = new Set(['tests/uisweep3-2026-11-27.js', 'tests/perf3-2026-12-16.js', 'tests/fieldperf2-2026-12-18.js']), solo = queue.filter(t => SOLO.has(t.file));
 solo.forEach(t => queue.splice(queue.indexOf(t), 1));
 // 2026-12-15 (AGENT2): on this machine a browser test runs under the pipeline's lock (tools/pipeline/locked.sh --class ui), so two packages'
 // browser tests or a simulation never run beside it (timing checks failed at load 8-9); its time limit starts once it holds the lock
