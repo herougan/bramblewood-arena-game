@@ -1192,8 +1192,7 @@
   "pool": [
    "dark",
    "stalactites",
-   "echoes",
-   "fog"
+   "echoes"
   ],
   "fights": {
    "8-1": [
@@ -1215,10 +1214,10 @@
     "echoes"
    ],
    "8-6": [
-    "fog"
+    "stalactites"
    ],
    "8-7": [
-    "stalactites"
+    "dark"
    ]
   },
   "boss": {
@@ -1330,8 +1329,7 @@
    "timberfall",
    "fog",
    "rain",
-   "timberFair",
-   "thunderstorm"
+   "timberFair"
   ],
   "fights": {
    "13-1": [
@@ -1347,7 +1345,7 @@
    ],
    "13-4": [
     "timberfall",
-    "thunderstorm"
+    "rain"
    ],
    "13-5": [
     "timberfall",
@@ -1749,8 +1747,7 @@
   "pool": [
    "frozen",
    "longNight",
-   "consternation",
-   "fog"
+   "consternation"
   ],
   "fights": {
    "16-1": [
@@ -1780,7 +1777,7 @@
    "picks": [
     "frozen",
     "longNight",
-    "fog"
+    "consternation"
    ],
    "tuned": {
     "frozen": {
@@ -1900,7 +1897,7 @@
    "picks": [
     "thunderstorm",
     "gale",
-    "rain"
+    "prairieGrass"
    ],
    "tuned": {
     "thunderstorm": {
@@ -2021,8 +2018,8 @@
     "wolfHowl"
    ],
    "65-6": [
-    "windy",
-    "wolfHowl"
+    "rain",
+    "windy"
    ]
   },
   "boss": {
@@ -2030,7 +2027,7 @@
    "picks": [
     "slippery",
     "rain",
-    "windy"
+    "wolfHowl"
    ],
    "tuned": {}
   }
@@ -2057,6 +2054,7 @@
     "windy"
    ],
    "66-4": [
+    "heatwave",
     "fog"
    ],
    "66-5": [
@@ -2126,7 +2124,8 @@
    "quicksand",
    "sulphurFumes",
    "fog",
-   "geyser"
+   "geyser",
+   "crushingDepths"
   ],
   "fights": {
    "68-1": [
@@ -2135,7 +2134,7 @@
    ],
    "68-2": [
     "fog",
-    "geyser"
+    "crushingDepths"
    ],
    "68-3": [
     "quicksand",
@@ -2255,6 +2254,7 @@
    "dark",
    "tide",
    "twilight",
+   "slippery",
    "crushingDepths"
   ],
   "fights": {
@@ -2266,14 +2266,15 @@
     "twilight"
    ],
    "70-3": [
-    "crushingDepths",
+    "slippery",
     "twilight"
    ],
    "70-4": [
     "tide"
    ],
    "70-5": [
-    "crushingDepths"
+    "crushingDepths",
+    "tide"
    ],
    "70-6": [
     "tide",
@@ -2387,8 +2388,7 @@
     "glowingFungi"
    ],
    "71-2": [
-    "fog",
-    "lavaSpout"
+    "fog"
    ],
    "71-3": [
     "sulphurFumes",
@@ -2398,7 +2398,8 @@
     "glowingFungi"
    ],
    "71-5": [
-    "sulphurFumes"
+    "sulphurFumes",
+    "lavaSpout"
    ],
    "71-6": [
     "glowingFungi",
