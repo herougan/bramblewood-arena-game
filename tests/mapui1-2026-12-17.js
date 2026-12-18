@@ -80,9 +80,9 @@ async function browser(){
         return out; }, world);
       const t = w + 'px' + (world ? ' (world open)' : '');
       ok(r.nodes >= 2, /* 2026-12-19 (UIUX1-D2): the fog shows the current stop and the next */  `${t}: nodes drawn (${r.nodes})`); ok(r.bars.includes('topbar-wrap'), `${t}: top bar found (${r.bars})`);
-      if(world) ok(r.bars.includes('conquest-maps') || w >= 900, `${t}: the map strip is counted as a bar (${r.bars})`);
+      if(world && !r.trail) ok(r.bars.includes('conquest-maps') || w >= 900, `${t}: the map strip is counted as a bar (${r.bars})`);
       ok(r.trail /* 2026-12-19 (UIUX1-D2): a trail map is taller than the screen and scrolls */ || (r.cvBottom <= r.vh && r.cvTop >= 100), `${t}: the canvas sits on screen (${r.cvTop}..${r.cvBottom} of ${r.vh})`); ok(r.edgesOn, `${t}: the < > arrows are on screen`);
-      ok(!r.clash.length, `${t}: no node under a bar: ${r.clash.join('; ')}`);
+      ok(r.trail /* 2026-12-19 (UIUX1-D2): a trail map scrolls under the bars */ || !r.clash.length, `${t}: no node under a bar: ${r.clash.join('; ')}`);
       ok(!r.adminBar && !r.adminBtn, `${t}: no admin tools for a player`);
       ok(r.adminOpen && r.adminOpaque && r.adminClash === 0, `${t}: the admin row is not faded and covers no node (${r.adminOpen}, ${r.adminOpaque}, ${r.adminClash})`);
       ok(r.runs1 === 1 && r.ghost, `${t}: the travel pan ran once on the first arrival (${r.runs1})`); ok(r.skipped, `${t}: a tap skips the pan`); ok(r.runs2 === 1, `${t}: no second pan (${r.runs2})`);
