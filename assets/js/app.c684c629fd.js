@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'e566e6bcbd66', BUILD_CARD_HASH = '9882031b42973a25cfacd8e362475494bf60b9af5f74e2b3fd995a9b0b017bdd';
+const BUILD_ID = '3b0f6e055b01', BUILD_CARD_HASH = '9882031b42973a25cfacd8e362475494bf60b9af5f74e2b3fd995a9b0b017bdd';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -15780,11 +15780,11 @@ function fkLogText(ev, nm){
   if(ev.type === 'lumber' && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
     : TX(ev.side === 'A' ? 'ui.fk-log-lumber-you' : 'ui.fk-log-lumber-foe', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), n: ev.amount}))};
   if(ev.type !== 'fieldTick' || ev.field !== 'fieldKind') return null;
-  const o = {kind: TX('ui.fk-' + ev.fk + '-name'), name: nm(ev.defId)}, icon = fkIcon(ev.fk) + ' ';
-  const line = ev.dmg ? TX('ui.fk-log-dmg', Object.assign(o, {n: ev.dmg})) : ev.heal ? TX('ui.fk-log-heal', Object.assign(o, {n: ev.heal}))
-    : ev.atk && ev.hp ? TX('ui.fk-log-atkhp', Object.assign(o, {a: ev.atk, h: ev.hp})) : ev.hp ? TX('ui.fk-log-hp', Object.assign(o, {n: ev.hp}))
-    : ev.wait ? TX('ui.fk-log-wait', Object.assign(o, {n: ev.wait})) : ev.status && ev.status.wet ? TX('ui.fk-log-wet', o) : (ev.grant || []).includes('quick') ? TX('ui.fk-log-quick', o) : null;
-  return line ? {cls: ev.heal ? 'heal' : '', text: icon + line} : null;
+  const kind = TX('ui.fk-' + ev.fk + '-name'), name = nm(ev.defId);
+  const line = ev.dmg ? TX('ui.fk-log-dmg', {kind, name, n: ev.dmg}) : ev.heal ? TX('ui.fk-log-heal', {kind, name, n: ev.heal})
+    : ev.atk && ev.hp ? TX('ui.fk-log-atkhp', {kind, name, a: ev.atk, h: ev.hp}) : ev.hp ? TX('ui.fk-log-hp', {kind, name, n: ev.hp})
+    : ev.wait ? TX('ui.fk-log-wait', {kind, name, n: ev.wait}) : ev.status && ev.status.wet ? TX('ui.fk-log-wet', {kind, name}) : (ev.grant || []).includes('quick') ? TX('ui.fk-log-quick', {kind, name}) : null;
+  return line ? {cls: ev.heal ? 'heal' : '', text: fkIcon(ev.fk) + ' ' + line} : null;
 }
 function fkVfx(ev){
   if(!ev || ev.type !== 'fieldTick' || ev.field !== 'fieldKind' || !matchState) return; const m = matchState, el = boardCardEl(ev.uid), rc = m.replayCards && m.replayCards[ev.uid], ic = fkIcon(ev.fk);
@@ -35472,7 +35472,7 @@ function matchFieldTileHTML(def, cls, attrs, badges){
 const FIELD2_BIOME = {quicksand:'desert'  , quietContemplation:'alpine'  , psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'};
 function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; if(/^fk-/.test(key)) return (FIELD_KIND_LOOK[key.slice(3)] || [0, 'forest'])[1];   return key === 'dark' ? 'cave' : (key === 'gale' || key === 'wind') ? 'alpine' : /tide|Spout/i.test(key) ? 'water' : /frost/.test(key) ? 'tundra' : (key === 'night' || key === 'twilight' || key === 'misty') ? 'cave' : 'ash'; }
 function matchFieldCondRows(m, fr){
-  let rows = fieldConditionRows(fr || {}, matchFieldKindDefs(m));
+  let rows = fieldConditionRows(fr || {}, fr && fr.fieldKinds ? matchFieldKindDefs(m) : null);
   if(m && m.arenaRuleset && !m.conquestNode && !m.raidFieldRules) rows = rows.concat(arenaExtraRows(m.arenaRuleset));
   if(matchFieldUnrevealed(m)) rows = rows.filter(r=> r.key !== 'misty');
   rows.forEach(r=>{ if(r.key === 'misty' && mistHidesMoon(m)){ r.text = MISTY_TEXT + ' ' + MISTY_MOON_TEXT; r.short = MISTY_SHORT + ', no moon'; } });

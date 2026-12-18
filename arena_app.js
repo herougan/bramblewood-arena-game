@@ -23471,11 +23471,11 @@ function fkLogText(ev, nm){
   if(ev.type === 'lumber' && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
     : TX(ev.side === 'A' ? 'ui.fk-log-lumber-you' : 'ui.fk-log-lumber-foe', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), n: ev.amount}))};
   if(ev.type !== 'fieldTick' || ev.field !== 'fieldKind') return null;
-  const o = {kind: TX('ui.fk-' + ev.fk + '-name'), name: nm(ev.defId)}, icon = fkIcon(ev.fk) + ' ';
-  const line = ev.dmg ? TX('ui.fk-log-dmg', Object.assign(o, {n: ev.dmg})) : ev.heal ? TX('ui.fk-log-heal', Object.assign(o, {n: ev.heal}))
-    : ev.atk && ev.hp ? TX('ui.fk-log-atkhp', Object.assign(o, {a: ev.atk, h: ev.hp})) : ev.hp ? TX('ui.fk-log-hp', Object.assign(o, {n: ev.hp}))
-    : ev.wait ? TX('ui.fk-log-wait', Object.assign(o, {n: ev.wait})) : ev.status && ev.status.wet ? TX('ui.fk-log-wet', o) : (ev.grant || []).includes('quick') ? TX('ui.fk-log-quick', o) : null;
-  return line ? {cls: ev.heal ? 'heal' : '', text: icon + line} : null;
+  const kind = TX('ui.fk-' + ev.fk + '-name'), name = nm(ev.defId);
+  const line = ev.dmg ? TX('ui.fk-log-dmg', {kind, name, n: ev.dmg}) : ev.heal ? TX('ui.fk-log-heal', {kind, name, n: ev.heal})
+    : ev.atk && ev.hp ? TX('ui.fk-log-atkhp', {kind, name, a: ev.atk, h: ev.hp}) : ev.hp ? TX('ui.fk-log-hp', {kind, name, n: ev.hp})
+    : ev.wait ? TX('ui.fk-log-wait', {kind, name, n: ev.wait}) : ev.status && ev.status.wet ? TX('ui.fk-log-wet', {kind, name}) : (ev.grant || []).includes('quick') ? TX('ui.fk-log-quick', {kind, name}) : null;
+  return line ? {cls: ev.heal ? 'heal' : '', text: fkIcon(ev.fk) + ' ' + line} : null;
 }
 // the unit it touched: its number or word floats, with a cue the status already has (heal, lightning, Wait, Wet, Quick); upkeep heals and damage
 // move the replay's Health as the boss gimmicks' do
@@ -52262,7 +52262,7 @@ function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; if(
 // The field's rows in a fight (2026-10-15): Map 0's Mist is only a pill (its hover says "?"), not a card; a misty map that cares about
 // the moon adds "The Moon is not visible." to its Mist card.
 function matchFieldCondRows(m, fr){
-  let rows = fieldConditionRows(fr || {}, matchFieldKindDefs(m)); // + the decks, for a field kind's `when` (FIELDKINDS2, 2026-12-18)
+  let rows = fieldConditionRows(fr || {}, fr && fr.fieldKinds ? matchFieldKindDefs(m) : null); // + the decks, for a field kind's `when` (FIELDKINDS2, 2026-12-18)
   if(m && m.arenaRuleset && !m.conquestNode && !m.raidFieldRules) rows = rows.concat(arenaExtraRows(m.arenaRuleset)); // the Arena's rules (2026-10-17)
   if(matchFieldUnrevealed(m)) rows = rows.filter(r=> r.key !== 'misty');
   rows.forEach(r=>{ if(r.key === 'misty' && mistHidesMoon(m)){ r.text = MISTY_TEXT + ' ' + MISTY_MOON_TEXT; r.short = MISTY_SHORT + ', no moon'; } });

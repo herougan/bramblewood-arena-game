@@ -103,7 +103,7 @@ ok(/'wildfireSweep', 'fieldKind' \/\* FIELDKINDS2: fkVfx \*\/\]\.includes\(ev\.f
 ok(/\{ const fk = fkLogText\(ev, nm\); if\(fk\) return fk; \}/.test(app) && /fieldKindRows\(r, defs\)\.forEach\(row=> rows\.push\(row\)\)/.test(app), '6. wired: the log chain and fieldConditionRows');
 ok(/function fieldRowState\(key\)\{ if\(key === 'boon' \|\| \/\^fk-\/\.test\(key\)\)/.test(app), '6. a field kind\'s row is known from the start (a deck can be built for it)');
 ok(/ev\.type === 'lumber' && ev\.rule && !ev\.fieldKind && r\.lumberEvery/.test(app), '6. a Beaver\'s Lumber does not teach the Timber Fair row (Maps 11 / 12 have both)');
-ok(/fieldConditionRows\(fr \|\| \{\}, matchFieldKindDefs\(m\)\)/.test(app) && /fieldKindDefsOf\(node\.deck, myDeckCounts\)/.test(app), '6. the fight and the preview pass the decks (a `when` a card can bring)');
+ok(/fieldConditionRows\(fr \|\| \{\}, fr && fr\.fieldKinds \? matchFieldKindDefs\(m\) : null\)/.test(app) && /fieldKindDefsOf\(node\.deck, myDeckCounts\)/.test(app), '6. the fight and the preview pass the decks (a `when` a card can bring)');
 
 // ---- 7. the Expedition: its fights are road fights through fightRules (Maps 1-20), so the both-sides kinds play there too; a run's fight on one hands
 //         the engine its kinds and plays through, the weakened foe copies ('<id>~fo<k>') fitting as their cards do
