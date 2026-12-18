@@ -28127,23 +28127,23 @@
    "cost": 0,
    "wait": 1,
    "attack": 3,
-   "health": 7,
+   "health": 6,
    "skills": [
     "guardian"
    ],
-   "winRate": 56.8,
-   "advRate": 11.4,
+   "winRate": 37.5,
+   "advRate": 7.4,
    "played": 400,
    "games": 400,
    "playedShare": 1,
-   "wins": 227,
-   "winRateAll": 56.8,
+   "wins": 150,
+   "winRateAll": 37.5,
    "adv": {
     "played": 400,
     "games": 400,
     "playedShare": 1,
-    "wins": 45.5,
-    "rateAll": 11.4
+    "wins": 29.5,
+    "rateAll": 7.4
    },
    "band": [
     35,
@@ -28156,8 +28156,8 @@
    "budget": {
     "N": 28.86,
     "S": 0,
-    "x1": 16,
-    "x2": 21,
+    "x1": 15,
+    "x2": 18,
     "N2": 145.29,
     "ok": true
    },
@@ -28167,36 +28167,36 @@
    "byPhase": {
     "cycle": [
      216,
-     123.5
+     77.5
     ],
     "day": [
      94,
-     51.5
+     29.5
     ],
     "night": [
      90,
-     52
+     43
     ]
    },
    "advByPhase": {
     "cycle": [
      216,
-     23
+     15
     ],
     "day": [
      94,
-     12.5
+     5.5
     ],
     "night": [
      90,
-     10
+     9
     ]
    },
    "N": 28.86,
    "scope": "extra",
-   "power": 34.1,
+   "power": 22.5,
    "expected": 39.8,
-   "forBudget": -5.7
+   "forBudget": -17.3
   },
   {
    "id": "glass-golem",
@@ -80361,6 +80361,13 @@
    "games": 400,
    "cards": [
     "sabretooth-fossil"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "games": 400,
+   "cards": [
+    "glass-frog"
    ]
   }
  ],

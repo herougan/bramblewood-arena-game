@@ -72,44 +72,108 @@
     "games": 400,
     "played": 400
    },
+   "change": "none (held 3/6; 3/7 tried and reverted)",
+   "outcome": "held 3/6: card power already in its band (37.5%, common 35-60) and no lift inside the 15% cap reaches the 60% floor (3/9 needed, +20%; 3/8 read strong); 3/7 moved Map 52 away from its targets on seed 7300. Guardian is priced 0 (4-round rule, never measured) while +2 Health on its Guardian body moves the basic rate 25 points: the budget miss is Guardian's price.",
    "tried": {
-    "stats": "3/8",
-    "winRate": 62.8,
-    "advRate": 14.1,
-    "power": 38.4,
-    "expected": 39.8,
-    "forBudget": -1.4,
-    "verdict": "strong",
-    "band": [
-     35,
-     60
-    ],
-    "map": 52,
-    "useOfN": 58.9,
-    "N": 28.86,
-    "games": 400,
-    "played": 400
+    "3/8": {
+     "stats": "3/8",
+     "winRate": 62.8,
+     "advRate": 14.1,
+     "power": 38.4,
+     "expected": 39.8,
+     "forBudget": -1.4,
+     "verdict": "strong",
+     "band": [
+      35,
+      60
+     ],
+     "map": 52,
+     "useOfN": 58.9,
+     "N": 28.86,
+     "games": 400,
+     "played": 400
+    },
+    "3/7": {
+     "stats": "3/7",
+     "winRate": 56.8,
+     "advRate": 11.4,
+     "power": 34.1,
+     "expected": 39.8,
+     "forBudget": -5.7,
+     "verdict": "ok",
+     "band": [
+      35,
+      60
+     ],
+     "map": 52,
+     "useOfN": 55.4,
+     "N": 28.86,
+     "games": 400,
+     "played": 400
+    }
    },
-   "after": {
-    "stats": "3/7",
-    "winRate": 56.8,
-    "advRate": 11.4,
-    "power": 34.1,
-    "expected": 39.8,
-    "forBudget": -5.7,
-    "verdict": "ok",
-    "band": [
-     35,
-     60
+   "road": {
+    "how": "GitHub road-measure.yml, only mjr, maxmap 52, 400 games, seed 7300: run 50224472851 (base be6e0c3be, 3/6) and run 50224721148 (44bc15cf2, 3/7); docs/balance/skirmish-pass-budget11-{before,after}-7300.jsonl",
+    "rows": [
+     {
+      "code": "52-1",
+      "name": "Hoatzin Bank",
+      "kind": "skirmish",
+      "target": 30,
+      "win3_6": 48.8,
+      "win3_7": 53
+     },
+     {
+      "code": "52-2",
+      "name": "Piranha Shallows",
+      "kind": "skirmish",
+      "target": 28,
+      "win3_6": 68.3,
+      "win3_7": 76.3
+     },
+     {
+      "code": "52-3",
+      "name": "Muddy Bend",
+      "kind": "skirmish",
+      "target": 26,
+      "win3_6": 60.3,
+      "win3_7": 64.5
+     },
+     {
+      "code": "52-4",
+      "name": "The Swiftlet Cave",
+      "kind": "elite",
+      "target": 24,
+      "win3_6": 47.5,
+      "win3_7": 55.3
+     },
+     {
+      "code": "52-5",
+      "name": "Tapir Ford",
+      "kind": "skirmish",
+      "target": 22,
+      "win3_6": 42.5,
+      "win3_7": 44
+     },
+     {
+      "code": "52-6",
+      "name": "The Eel Pool",
+      "kind": "elite",
+      "target": 20,
+      "win3_6": 44.5,
+      "win3_7": 44.8
+     },
+     {
+      "code": "52-7",
+      "name": "The Old Coil",
+      "kind": "miniboss",
+      "target": 12,
+      "win3_6": 46.5,
+      "win3_7": 45.5
+     }
     ],
-    "map": 52,
-    "useOfN": 55.4,
-    "N": 28.86,
-    "games": 400,
-    "played": 400
-   },
-   "change": "3/6 -> 3/7 (Level 10 4/10 -> 4/11), +6.7% of 3A+H at Level 1",
-   "outcome": "card power low in band -> mid band, near the fit line (-17.1 -> -5.7); 3/8 read strong (62.8%); 55.4% of N: Guardian is priced 0 (4-round rule, never measured) yet +2 Health on a Guardian body moves the basic rate 25 points; the floor needs 3/9 (+20%, past the cap): held under, named"
+    "read": "Map 52 is past the tuned road (Maps 0-40) and already too easy (reference wins 42-68 against targets 12-30); at 3/7 the reference won 3.6 points more on average (51.2 -> 54.8; 52-2 +8.0, 52-4 +7.8), the wrong way. The Map 52 reference deck holds no Glass Frog."
+   }
   },
   "red-panda": {
    "decision": "BUDGET11-3",
@@ -275,5 +339,9 @@
   },
   "roadFights": "Maps 30, 31, 33, 37 (Tar Pits, Bone Canyon, Kelp Forest, Frozen Fjord) as written; unchanged"
  },
- "budget2After": "see the package report: remaining names cinder-stoker, glass-frog, salp (held under, refit.heldUnder) and the 7 fossils (owner intended-weak)"
+ "budget2After": "tests/budget2-2026-10-31.js check 2 names cinder-stoker, glass-frog, salp (held under: tools/pipeline/config.json refit.heldUnder) and the 7 fossils (owner intended-weak). docs/balance/budget11/tests-budget2-heldunder-fossils.patch (2 test lines: known-out-of-band reads refit.heldUnder; budget2 skips owner cards tagged Fossil) makes it 33/33 (run in this session).",
+ "otherUses": {
+  "cinder-stoker": "in PRO / BPRO decks of m22 (Map 45) and m9 (Map 54), canonical/pro-skirmishes.json; no road fight or road reference deck",
+  "red-panda": "no road fight, reference or PRO deck"
+ }
 }
