@@ -6082,5 +6082,9 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} kommt mit +{n} Warten.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} kommt Nass.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} kommt Schnell.",
- "Quick!": "Schnell!"
+ "Quick!": "Schnell!",
+ "Wooden Chest": "Holztruhe",
+ "Iron-Bound Chest": "Eisentruhe",
+ "Gilded Chest": "Goldtruhe",
+ "Bramble Chest": "Dornentruhe"
 }

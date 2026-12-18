@@ -1,0 +1,6 @@
+{"tx": {
+  "ui.chest3-wood": {"en": "Wooden Chest", "fr": "Coffre en bois", "de": "Holztruhe", "es": "Cofre de madera", "it": "Forziere di legno", "pt": "Baú de madeira", "tl": "Baul na kahoy", "ta": "மரப் பெட்டி", "id": "Peti kayu", "zh-Hans": "木宝箱", "zh-Hant": "木寶箱", "ja": "木の宝箱", "ko": "나무 상자"},
+  "ui.chest3-iron": {"en": "Iron-Bound Chest", "fr": "Coffre cerclé de fer", "de": "Eisentruhe", "es": "Cofre de hierro", "it": "Forziere ferrato", "pt": "Baú de ferro", "tl": "Baul na bakal", "ta": "இரும்புப் பெட்டி", "id": "Peti besi", "zh-Hans": "铁箍宝箱", "zh-Hant": "鐵箍寶箱", "ja": "鉄の宝箱", "ko": "철제 상자"},
+  "ui.chest3-gilded": {"en": "Gilded Chest", "fr": "Coffre doré", "de": "Goldtruhe", "es": "Cofre dorado", "it": "Forziere dorato", "pt": "Baú dourado", "tl": "Baul na ginto", "ta": "பொன் பெட்டி", "id": "Peti emas", "zh-Hans": "鎏金宝箱", "zh-Hant": "鎏金寶箱", "ja": "金の宝箱", "ko": "황금 상자"},
+  "ui.chest3-bramble": {"en": "Bramble Chest", "fr": "Coffre du roncier", "de": "Dornentruhe", "es": "Cofre del zarzal", "it": "Forziere del rovo", "pt": "Baú do silvado", "tl": "Baul ng dawag", "ta": "முட்புதர்ப் பெட்டி", "id": "Peti semak", "zh-Hans": "荆棘宝箱", "zh-Hant": "荊棘寶箱", "ja": "いばらの宝箱", "ko": "덤불 상자"}
+}}
