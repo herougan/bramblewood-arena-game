@@ -4773,7 +4773,8 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uiux1c-chip-claim": "{n} ready to claim",
   "ui.uiux1d-locked": "Mist hides the end of the trail.",
   "ui.uiux1d-ready": "{name} awaits.",
-  "ui.uiux1d-scroll": "Scroll for the trail"
+  "ui.uiux1d-scroll": "Scroll for the trail",
+  "ui.uiux1d-replay": "Replay"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

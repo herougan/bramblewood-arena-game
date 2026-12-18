@@ -31917,7 +31917,7 @@ function openSweepMenu(anchor, map, node, energyCost, body, how){
 }
 // 2026-12-18 (UIUX1-D, owner pick 12-16 22:59): the Conquest map. A stop shows the fight's leader card as a round portrait (the emoji badge when it has none or its deck is hidden), a cleared one a tick;
 // the node panel is a bwSheet (fightSheetHTML, as on Home) with the gold Fight in the thumb zone and Details for the rare flows (sweep, drops, admin); the boss sits at the top of the trail in mist, lit and centred once unlocked.
-let conquestDetailsKey = null, mapBossRevealRuns = 0, mapSheetKey = null;
+let conquestDetailsKey = null, mapBossRevealRuns = 0; const mapBossPad = {}; // 2026-12-18 (UIUX1-D fix 2): the centring pad for each map, drawn again by every render
 const MAP_BOSS_SEEN_KEY = 'bramblewood_boss_reveal_v1';
 function mapStopFaceHTML(map, node, progress, done){
   let id = null; const tick = done ? '<i class="map-node-tick" aria-hidden="true">✓</i>' : '';
@@ -31937,32 +31937,33 @@ function mapBossHTML(map, progress, visibleFlags){
   const face = d && d.art ? cardIcoHTML(d, true) : `<span class="mb-emoji">${bn.icon || '👑'}</span>`;
   const stops = map.nodes.filter(n=> n.kind !== 'tutorial' && n !== bn && !(n.chance > 0) && !n.secret && !n.ambush), cleared = stops.filter(n=> progress.completed.includes(conquestNodeId(map.id, n.key)));
   const name = escapeHtml(bn.name || '');
-  return `<section class="map-boss ${ready ? 'is-ready' : 'is-locked'}${won ? ' is-won' : ''}" id="mapBoss" data-boss="${escapeAttr(bn.key)}"${ready ? ` role="button" tabindex="0" aria-label="${escapeAttr(TX('ui.uiux1d-ready', {name: bn.name || ''}))}"` : ` role="img" aria-label="${escapeAttr(TX('ui.uiux1d-locked'))}"`}>
+  return `<section class="map-boss ${ready ? 'is-ready' : 'is-locked'}${won ? ' is-won' : ''}" id="mapBoss" data-boss="${escapeAttr(bn.key)}"${ready && mapBossPad[map.id] ? ` style="margin-top:${mapBossPad[map.id]}px"` : ''}${ready ? ` role="button" tabindex="0" aria-label="${escapeAttr(TX('ui.uiux1d-ready', {name: bn.name || ''}))}"` : ` role="img" aria-label="${escapeAttr(TX('ui.uiux1d-locked'))}"`}>
     <div class="mb-face">${face}<span class="mb-eyes" aria-hidden="true"><i></i><i></i></span><span class="mb-mist" aria-hidden="true"><b class="ml"></b><b class="mr"></b></span></div>
     ${ready ? `<b class="mb-name">${name}</b><p class="mb-sub">${escapeHtml(TX('ui.uiux1d-scroll'))} ↓</p>` : `<p class="mb-sub">${escapeHtml(TX('ui.uiux1d-locked'))}</p>`}
     ${ready ? `<ol class="mb-ticks" aria-hidden="true">${stops.map(n=> `<li class="${cleared.includes(n) ? 'on' : ''}"></li>`).join('')}</ol>` : ''}</section>`;
 }
 // the unlocked boss scrolls to the centre of the pane and, once for each map, the mist lifts (after the travel, the title card and any story beat; a fade under reduced motion)
+function mapBossBusy(){ try{ return !!(s1lBusy() || document.querySelector('.fxf-lvlh, .fxf-lvl')); }catch(e){ return false; } }
 function mapBossMarkSeen(seen, id){ try{ seen[id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} }
 function mapBossWire(map, body, fresh){
   const el = document.getElementById('mapBoss'); if(!el) return;
-  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); openMapSheet(map, bn, body); } };
+  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); if(mapUsesSheet(map, bn)) openMapSheet(map, bn, body); } };
   if(el.classList.contains('is-ready')){ el.addEventListener('click', open); el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } }); }
   if(!el.classList.contains('is-ready') || el.classList.contains('is-won') || !fresh) return;
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
   const calm = reducedMotion(), first = !seen[map.id]; let tries = 0;
   const go = ()=>{ if(!el.isConnected || currentTab !== 'play') return;
-    if(++tries < 40 && (mapTitleHold() || storyWindowUp() || (typeof matchState !== 'undefined' && matchState))) return setTimeout(go, 400);
-    const main = document.getElementById('conquestMain'); if(main){ const ch = main.clientHeight, eh = el.offsetHeight, ot = el.offsetTop, cur = parseFloat(el.style.marginTop) || 0, mt = Math.max(0, Math.round(ch / 2 - eh / 2 - 24)); // read once, then write in a frame
-      requestAnimationFrame(()=>{ if(!el.isConnected) return; el.style.marginTop = mt + 'px'; /* room above him, so the scroll can centre him */ main.scrollTo({top: Math.max(0, ot - cur + mt + eh / 2 - ch / 2), behavior: calm ? 'auto' : 'smooth'}); }); }
-    if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } }; // 2026-12-18 (UIUX1-D): the once-a-map write lives outside the poll timer
+    if(mapBossBusy()){ if(++tries < 60) return setTimeout(go, 400); return; } // 2026-12-18 (UIUX1-D fix 2): waits on the story stage, dock lines, the map return, the title and the level-up moment; on a timeout it leaves the map unmarked, so the reveal plays another time
+    const main = document.getElementById('conquestMain'); if(main){ const ch = main.clientHeight, eh = el.offsetHeight, ot = el.offsetTop, cur = mapBossPad[map.id] || 0, mt = Math.max(0, Math.round(ch / 2 - eh / 2 - 24)); // read once, then write in a frame
+      requestAnimationFrame(()=>{ if(!el.isConnected) return; mapBossPad[map.id] = mt; el.style.marginTop = mt + 'px'; /* room above him, so the scroll can centre him */ main.scrollTo({top: Math.max(0, ot - cur + mt + eh / 2 - ch / 2), behavior: calm ? 'auto' : 'smooth'}); }); }
+    if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } }; // 2026-12-18 (UIUX1-D): the seen-write is its own function (lagscan reviewed: once for each map)
   setTimeout(go, 700);
 }
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
 function openMapSheet(map, node, body){
-  const key = node.key; let fought = false, details = false; mapSheetKey = key;
+  const key = node.key; let fought = false, details = false;
   const sh = bwSheet({title: map.name || '', body: fightSheetHTML(map, node, {id: 'mapSheetFight'}), actions: [{label: _t('Details'), ghost: true, keepOpen: false, onClick: ()=>{ details = true; }}],
-    onClose: ()=>{ mapSheetKey = null; if(fought || matchState) return; if(details){ conquestDetailsKey = key; } else if(conquestSelectedNodeKey === key) conquestSelectedNodeKey = null; if(currentTab === 'play') try{ renderConquestSubTab(body); }catch(e){} }});
+    onClose: ()=>{ if(fought || matchState) return; if(details){ conquestDetailsKey = key; } else if(conquestSelectedNodeKey === key) conquestSelectedNodeKey = null; if(currentTab === 'play') try{ renderConquestSubTab(body); }catch(e){} }});
   const fb = sh.el.querySelector('#mapSheetFight'); if(fb) fb.addEventListener('click', ()=>{ fought = true; sh.close(); startConquestMatch(map.id, key, {stage: true}); });
   storyBossPrefetch(map.id, node);
 }
@@ -32429,7 +32430,7 @@ function renderConquestSubTab(body){
     // can freely browse the trail without accidentally launching a match two clicks in.
     el.addEventListener('click', ()=>{
       if(conquestLayoutEdit && adminModeEnabled) return; // layout editing: clicks are drags, never fights
-      if(conquestSelectedNodeKey === node.key){ startConquestMatch(map.id, node.key, {stage:true}); return; } // 2026-12-17 (STORY1-STAGE): a boss's first meeting on the stage
+      if(conquestSelectedNodeKey === node.key && !mapUsesSheet(map, node)){ startConquestMatch(map.id, node.key, {stage:true}); return; } // 2026-12-17 (STORY1-STAGE): a boss's first meeting on the stage
       conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
       if(mapUsesSheet(map, node)){ openMapSheet(map, node, body); return; } // 2026-12-18 (UIUX1-D): the sheet, not the panel
       // Phones (2026-10-10): the fight panel covers the lower part of the screen, so scroll the chosen fight above it.
@@ -64478,7 +64479,7 @@ function fightSheetHTML(map, node, opts){
   const ids = Object.keys(sum.deck || {}).filter(id=> defs[id]).sort((a, b)=> (defs[b].cost || 0) - (defs[a].cost || 0) || ((defs[b].attack || 0) + (defs[b].health || 0)) - ((defs[a].attack || 0) + (defs[a].health || 0))).slice(0, 3);
   const cards = shown ? ids.map(id=> `<span class="hv2-card" data-defid="${escapeAttr(id)}" data-shown-level="${edShownLevel(sum, id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(edEnemyShownDef(sum, id), {inPlay: true, size: 'compact'})}</span>`).join('') : '<span class="hv2-card hv2-back" aria-hidden="true">?</span>'.repeat(3) /* 2026-12-18 (UIUX1-C fix): hidden enemies are three face-down cards, not a padlock (Fight is open) */;
   const cost = (node.virtual || node.pro) ? 0 : fightEnergyCost(map, node), can = currentEnergy() >= cost;
-  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(TX('ui.uiux1c-next'))} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
+  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
     <div class="hv2-cards">${cards}</div>${node.flavor ? `<p class="hv2-flavor">${escapeHtml(node.flavor)}</p>` : ''}
     <div class="hv2-reward">${cnpRewardStripHTML(map.id, node, done, null)}</div>
     <button type="button" class="btn primary hv2-fight home-play home-tile" id="${escapeAttr(opts.id || 'homeFightBtn')}" data-energy-cost="${cost}"${can || opts.label ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr((opts.label || _t(done ? 'Fight again' : 'Fight')) + ' · ' + (opts.sub || cost + '⚡'))}"><span>${escapeHtml(opts.label || _t(done ? 'Fight again' : 'Fight'))} ${opts.label ? '▶️' : '⚔️'}</span>${opts.sub ? `<small>${escapeHtml(opts.sub)}</small>` : ''}</button></section>`;

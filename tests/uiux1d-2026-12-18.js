@@ -41,7 +41,7 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     ok(await reopen(), `${w}: it opens again`); await pg.mouse.click(w / 2, 20); await pg.waitForTimeout(300); ok(!(await pg.evaluate(()=> !!document.querySelector('.bw-sheet'))), `${w}: the scrim closes it`);
     ok(await reopen(), `${w}: and again`); await pg.goBack().catch(()=>{}); await pg.waitForTimeout(400); ok(!(await pg.evaluate(()=> !!document.querySelector('.bw-sheet'))), `${w}: Back closes it`);
     // unlocked boss: scrolled to the centre, the reveal runs once
-    await go(true);
+    await go(true); await pg.waitForFunction('mapBossRevealRuns >= 1', null, {timeout: 40000}).catch(async()=>{ console.log('  busy:', await pg.evaluate(()=> JSON.stringify({s1l: s1lBusy(), story: storyWindowUp(), title: mapTitleHold(), pl2: !!window.__pl2MapReturnBusy, dlg: dialoguesPending.size, lvl: !!document.querySelector('.fxf-lvlh, .fxf-lvl')}))); }); await pg.waitForTimeout(1500);
     const U = await pg.evaluate(()=>{ const bs = document.getElementById('mapBoss'), mn = document.getElementById('conquestMain'), r = bs.getBoundingClientRect(), mr = mn.getBoundingClientRect();
       return {ready: bs.classList.contains('is-ready'), dy: Math.abs((r.top + r.height / 2) - (mr.top + mr.height / 2)), cls: bs.className, runs: mapBossRevealRuns, name: !!bs.querySelector('.mb-name'), ticks: bs.querySelectorAll('.mb-ticks li.on').length}; });
     ok(U.ready && U.name, `${w}: the boss is lit with his name once the stops are cleared`); ok(U.dy < 60, `${w}: the boss is centred after the scroll (off by ${U.dy})`);
@@ -52,6 +52,11 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     await pg.evaluate(async ()=>{ document.querySelector('#conquestCanvas button.map-node[data-nodekey]').click(); await new Promise(r=> setTimeout(r, 400)); });
     await pg.reload(); await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
     ok(!(await pg.evaluate(()=> !!document.querySelector('.bw-sheet, .bw-sheet-ov'))), `${w}: no sheet after a reload`);
+    // a restored selection (after a reload or a loss): one tap opens the sheet, never starts a fight
+    const R = await pg.evaluate(async ()=>{ const sleep = ms=> new Promise(r=> setTimeout(r, ms)); window.isMapUnlocked = ()=> true; const m = mainConquestMaps().find(x=> x.id === 'mc'); conquestSelectedMap = m.id; conquestWorldView = false; switchTab('play'); playSubTab = 'conquest'; renderPlay(); await sleep(1500);
+      const el = document.querySelector('#conquestCanvas button.map-node[data-nodekey]:not(.done)'); if(!el) return null; conquestSelectedNodeKey = el.getAttribute('data-nodekey'); renderConquestSubTab(document.getElementById('conquestMain') ? document.getElementById('conquestMain').parentElement : null); await sleep(300);
+      document.querySelector('#conquestCanvas button.map-node[data-nodekey="' + conquestSelectedNodeKey + '"]').click(); await sleep(600); return {sheet: !!document.querySelector('.bw-sheet'), match: !!(typeof matchState !== 'undefined' && matchState)}; });
+    ok(R && R.sheet && !R.match, `${w}: a restored selection: one tap opens the sheet and starts no fight (${JSON.stringify(R)})`);
     ok(!errs.length, `${w}: no page errors ${errs.slice(0, 2)}`); await ctx.close(); }
   await b.close(); console.log(`uiux1d: ${n - fail}/${n} passed`); process.exit(fail ? 1 : 0);
 })();
