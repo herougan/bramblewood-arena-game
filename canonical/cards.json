@@ -28223,9 +28223,9 @@
     "name": "Clouded Yellow",
     "icon": "\ud83e\udd8b",
     "cost": 0,
-    "wait": 1,
+    "wait": 0,
     "attack": 1,
-    "health": 2,
+    "health": 1,
     "rarity": "common",
     "species": [
       "Insect"
@@ -42831,7 +42831,7 @@
     "name": "Garden Tiger Moth",
     "icon": "\ud83e\udd8b",
     "cost": 0,
-    "wait": 1,
+    "wait": 0,
     "attack": 1,
     "health": 1,
     "rarity": "common",
