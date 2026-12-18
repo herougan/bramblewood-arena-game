@@ -8083,7 +8083,7 @@ function fullCardHTML(defId, liveCard, opts){
   const hv = liveCard ? eng28HoverDef(d, liveCard) : null; // ENG28 (2026-11-07, owner 22:16 #4): the printed card, its spent one-shots marked used
   const lines = describeEffects(hv ? hv.def : d, liveCard, {terse:true}); // 2026-10-21 (package UI3): no species / Wait / damage-type lines
   if(hv) hv.spentLines.forEach(l=> lines.push(l));
-  if(opts.sklead) lines.push(escapeHtml(TX('ui.sklead1-tag') + ': ' + TX('ui.sklead1-tip'))); // 2026-12-19 (PIPS5, owner: "It's supposed to be listed in its skills"): display only, no skill or rule
+  if(opts.sklead) lines.push(escapeHtml(TX('ui.sklead1-tag') + ' — ' + TX('ui.sklead1-tip'))); // 2026-12-19 (PIPS5, owner: "It's supposed to be listed in its skills"): display only, no skill or rule
   const [rA, rB] = rarityStops(d.rarity||'common');
   const mechLine = inferMechanicLine(d);
   const abilityHTML = lines.length
@@ -11034,7 +11034,7 @@ function pips2State(k, c, e, lv){
   if(k === 'shell') return {on: c.shellUntil != null && (c.shellArmor || 0) > 0};
   if(ENG25_STATE_CHIPS.has(k) || k === 'diurnal' || k === 'nocturnal') return {on: zeitLitNow(k, {live: lv})}; // COUNTPIP1: the other condition skills: dim while off, lit while on (the engine's own on-list)
   if(k === 'bloomCopy'){ const bc = eng && eng.effectsOf ? eng.effectsOf(c).bloomCopy : null; return bc && eng.bloomCopyConds(bc).includes('death') ? {on: !!c.bloomDeath} : null; } // CARDNEW3 (2026-12-11): Another dies: lit once it has seen a death since its last bloom
-  if(k === 'swarm'){ let n = 0; try{ n = eng && eng.swarmBonusOf ? eng.swarmBonusOf(matchState.players, c) : 0; }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {grey: true}; } // PIPS5 (2026-12-19): Swarm is never faded; greyed (full opacity) while no other ally of its kind is on the board
+  if(k === 'swarm'){ let n = 0; try{ n = liveSwarmBonus(c); }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {grey: true}; } // PIPS5 (2026-12-19): Swarm is never faded; greyed (full opacity) while no other ally of its kind is on the board
   if(k === 'momentum' || k === 'frostbite'){ const n = (k === 'momentum' ? c.momentumKills : c.frostbiteChills) || 0; return n > 0 ? {n} : {}; } // PIPS4 (2026-12-11): kills / chills so far (engine counts)
   if(PIPS2_READY_ONLY.has(k)) return {on: !(c.wait > 0 || lv.wait > 0)};
   return null;
@@ -11317,7 +11317,7 @@ function abilityBadges(d, bopts){
     const num = !ui7NoNum && !(CP1_COUNT.has(k) && !CP1_KEEPN.has(k) && bopts && (bopts.live || bopts.hand)) /* COUNTPIP1: the corner says -N, the chip need not repeat N */ && (typeof v === 'number' || /^\d+$/.test(String(v))) ? n1(v) : '', ui7Tip = escapeAttr(ui7NoNum ? TX('ui.ui7-regen-tip', {n: v}) : eng28PipTip(k, v, e, num)); // DAUNT2 (2026-11-24, owner 23:25: Corrode's tooltip): every chip says what it does, as the ENG28 pips
     const chipH = `<span class="ab-sk${zeitLitNow(k, bopts) ? ' zeit-live' : ''}" data-sk="${k}"${ui7Tip ? ` title="${ui7Tip}" aria-label="${ui7Tip}"` : ''}>${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`;
     out.push(bopts && bopts.hand && !bopts.live ? cp1HandPip(k, d, chipH) : chipH); }); // COUNTPIP1 (2026-12-16): a hand card's count pip too
-  { const lv = bopts && bopts.live; if(lv && lv.uid != null){ try{ const lc = currentCardByUidSafe(lv.uid); if(lc && lv.pid === 2 && boardIsLeader(lc) && !canLeadDef(d)){ const t = escapeAttr(TX('ui.sklead1-tag') + ': ' + TX('ui.sklead1-tip')); put('sklead', `<span class="ab-sklead" title="${t}" aria-label="${t}">${iconHTML('sklead', '🚩')}</span>`); } }catch(err){} } } // 2026-12-19 (PIPS5): Skirmish Leader as a skill pip, not a label over the art
+  { const lv = bopts && bopts.live; if(lv && lv.uid != null){ try{ const lc = currentCardByUidSafe(lv.uid); if(lc && lv.pid === 2 && boardIsLeader(lc) && !canLeadDef(d)){ const t = escapeAttr(TX('ui.sklead1-tag') + ' — ' + TX('ui.sklead1-tip')); put('sklead', `<span class="ab-sklead" title="${t}" aria-label="${t}">${iconHTML('sklead', '🚩')}</span>`); } }catch(err){} } } // 2026-12-19 (PIPS5): Skirmish Leader as a skill pip, not a label over the art
   eng28GenericPips(e, out, bopts, n1); // ENG28 (2026-11-07, owner 23:35 #9): every other skill gets its pip by default
   pips2Post(out, kOf, bopts); // PIPS2 (2026-12-11): spent one-shots leave, counts show, conditions light / fade on a board card
   skillOrderSortChips(out, kOf); // 2026-11-28 (UIORDER1): zeitgebers, then On Play, permanent, per-turn; the triggers follow below
@@ -11347,10 +11347,10 @@ function abilityBadges(d, bopts){
   // overflow set is split into pages of maxSlots pips and EVERY slot flips to the next page together; the shown page comes from one
   // shared tick counter (BADGE_CYCLE_TICK), so a re-render lands on the same page as every other card. Interval 2 s -> 3 s.
   // PIPS5 (2026-12-19): the lit pips share ONE gold pill, here too: the pill is fixed beside the strip, which cycles only the unlit ones
-  const pip5 = b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`, lit5 = b=> /p2-on|tide-live|zeit-live|cower-live/.test(b) && !/tide-hand-off|is-spent/.test(b), act5 = out.filter(lit5);
+  const pip5 = b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`, lit5 = b=> /p2-on|tide-live|zeit-live|cower-live|wind-live/.test(b) && !/tide-hand-off|is-spent/.test(b), act5 = out.filter(lit5);
   const pill5 = act5.length ? `<span class="badge-pill" data-n="${act5.length}">${act5.map(pip5).join('')}</span>` : '';
   if(out.length > maxSlots){
-    const rest5 = out.filter(b=> !lit5(b)), cap5 = Math.max(1, maxSlots - (act5.length ? 1 : 0));
+    const rest5 = out.filter(b=> !lit5(b)), cap5 = Math.max(1, maxSlots - act5.length); // the pill's pips each take a slot, so a compact card (3) never draws 5 icons
     if(act5.length && rest5.length <= cap5) return `<div class="badges badge-slots">${rest5.map(pip5).join('')}${pill5}</div>`;
     const pages = []; for(let i = 0; i < rest5.length; i += cap5) pages.push(rest5.slice(i, i + cap5));
     const shown = BADGE_CYCLE_TICK % pages.length;
@@ -47632,8 +47632,8 @@ function evoStackHTML(c, defs){
 const TR_SHEEN = '<span class="tf-sheen" aria-hidden="true"></span>'; // Gilded's moving gold sheen over the card
 function trTfName(d){ const tf = d && d.effects && d.effects.transform; return tf && tf.name && TRANSFORM_ICON[tf.name] && tf.name !== 'lycanthropy' ? tf.name : null; }
 // 2026-12-02 (LEADER1, owner 12-01 22:43: "it's not clear which unit is the leader. Next time make it more apparent"): a leader wears a gold-ringed
-// banner badge at its top-left corner (the Crown's 👑 sits top-centre), shown in every effects level. SKLEAD1 (same note: "The leader comes out with
-// purple skill text "Skirmish Leader" if they are not fit to be leaders naturally"): a CPU leader that canLeadDef refuses carries that purple line.
+// banner badge at its top-left corner (the Crown's 👑 sits top-centre), shown in every effects level. SKLEAD1 (same note): a CPU leader that canLeadDef
+// refuses gets a "Skirmish Leader" skill pip (abilityBadges, PIPS5) and a line in its hover skills list (fullCardHTML opts.sklead); no label on the art.
 function boardIsLeader(c){ return !!c && !!(c.isLeader || c.gladiatorLeader || (matchState && matchState.leaderUid != null && String(c.uid) === String(matchState.leaderUid))); }
 function leaderMarkHTML(c, d, pid){ if(!boardIsLeader(c)) return '';
   const tip = TX('ui.ui16-vs-leader');

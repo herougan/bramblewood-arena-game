@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '9978b6be7a66', BUILD_CARD_HASH = '47e8f0f310f3983c5dbe66dd70e6829196d4c0060d1355d47991e5a12a3e708e';
+const BUILD_ID = '895657d9975e', BUILD_CARD_HASH = '47e8f0f310f3983c5dbe66dd70e6829196d4c0060d1355d47991e5a12a3e708e';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -5571,7 +5571,7 @@ function fullCardHTML(defId, liveCard, opts){
   const hv = liveCard ? eng28HoverDef(d, liveCard) : null;
   const lines = describeEffects(hv ? hv.def : d, liveCard, {terse:true});
   if(hv) hv.spentLines.forEach(l=> lines.push(l));
-  if(opts.sklead) lines.push(escapeHtml(TX('ui.sklead1-tag') + ': ' + TX('ui.sklead1-tip')));
+  if(opts.sklead) lines.push(escapeHtml(TX('ui.sklead1-tag') + ' — ' + TX('ui.sklead1-tip')));
   const [rA, rB] = rarityStops(d.rarity||'common');
   const mechLine = inferMechanicLine(d);
   const abilityHTML = lines.length
@@ -7662,7 +7662,7 @@ function pips2State(k, c, e, lv){
   if(k === 'shell') return {on: c.shellUntil != null && (c.shellArmor || 0) > 0};
   if(ENG25_STATE_CHIPS.has(k) || k === 'diurnal' || k === 'nocturnal') return {on: zeitLitNow(k, {live: lv})};
   if(k === 'bloomCopy'){ const bc = eng && eng.effectsOf ? eng.effectsOf(c).bloomCopy : null; return bc && eng.bloomCopyConds(bc).includes('death') ? {on: !!c.bloomDeath} : null; }
-  if(k === 'swarm'){ let n = 0; try{ n = eng && eng.swarmBonusOf ? eng.swarmBonusOf(matchState.players, c) : 0; }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {grey: true}; }
+  if(k === 'swarm'){ let n = 0; try{ n = liveSwarmBonus(c); }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {grey: true}; }
   if(k === 'momentum' || k === 'frostbite'){ const n = (k === 'momentum' ? c.momentumKills : c.frostbiteChills) || 0; return n > 0 ? {n} : {}; }
   if(PIPS2_READY_ONLY.has(k)) return {on: !(c.wait > 0 || lv.wait > 0)};
   return null;
@@ -7842,7 +7842,7 @@ function abilityBadges(d, bopts){
     const num = !ui7NoNum && !(CP1_COUNT.has(k) && !CP1_KEEPN.has(k) && bopts && (bopts.live || bopts.hand))   && (typeof v === 'number' || /^\d+$/.test(String(v))) ? n1(v) : '', ui7Tip = escapeAttr(ui7NoNum ? TX('ui.ui7-regen-tip', {n: v}) : eng28PipTip(k, v, e, num));
     const chipH = `<span class="ab-sk${zeitLitNow(k, bopts) ? ' zeit-live' : ''}" data-sk="${k}"${ui7Tip ? ` title="${ui7Tip}" aria-label="${ui7Tip}"` : ''}>${iconHTML(k, SKILL_ICON[k] || '✦')}${num}</span>`;
     out.push(bopts && bopts.hand && !bopts.live ? cp1HandPip(k, d, chipH) : chipH); });
-  { const lv = bopts && bopts.live; if(lv && lv.uid != null){ try{ const lc = currentCardByUidSafe(lv.uid); if(lc && lv.pid === 2 && boardIsLeader(lc) && !canLeadDef(d)){ const t = escapeAttr(TX('ui.sklead1-tag') + ': ' + TX('ui.sklead1-tip')); put('sklead', `<span class="ab-sklead" title="${t}" aria-label="${t}">${iconHTML('sklead', '🚩')}</span>`); } }catch(err){} } }
+  { const lv = bopts && bopts.live; if(lv && lv.uid != null){ try{ const lc = currentCardByUidSafe(lv.uid); if(lc && lv.pid === 2 && boardIsLeader(lc) && !canLeadDef(d)){ const t = escapeAttr(TX('ui.sklead1-tag') + ' — ' + TX('ui.sklead1-tip')); put('sklead', `<span class="ab-sklead" title="${t}" aria-label="${t}">${iconHTML('sklead', '🚩')}</span>`); } }catch(err){} } }
   eng28GenericPips(e, out, bopts, n1);
   pips2Post(out, kOf, bopts);
   skillOrderSortChips(out, kOf);
@@ -7854,10 +7854,10 @@ function abilityBadges(d, bopts){
   if(out.every(b=> /ab-trig is-spent/.test(b))){ const age = Number((/animation-delay:-(\d+)ms/.exec(out[0])||[])[1])||0;
     return `<div class="badges badge-slots is-all-spent" style="animation-delay:-${age}ms">${out.map(b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`).join('')}</div>`; }
   const maxSlots = (bopts && bopts.compact) ? 3 : 4;
-  const pip5 = b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`, lit5 = b=> /p2-on|tide-live|zeit-live|cower-live/.test(b) && !/tide-hand-off|is-spent/.test(b), act5 = out.filter(lit5);
+  const pip5 = b=> `<span class="abadge${ui11IconOnly(b)}">${b}</span>`, lit5 = b=> /p2-on|tide-live|zeit-live|cower-live|wind-live/.test(b) && !/tide-hand-off|is-spent/.test(b), act5 = out.filter(lit5);
   const pill5 = act5.length ? `<span class="badge-pill" data-n="${act5.length}">${act5.map(pip5).join('')}</span>` : '';
   if(out.length > maxSlots){
-    const rest5 = out.filter(b=> !lit5(b)), cap5 = Math.max(1, maxSlots - (act5.length ? 1 : 0));
+    const rest5 = out.filter(b=> !lit5(b)), cap5 = Math.max(1, maxSlots - act5.length);
     if(act5.length && rest5.length <= cap5) return `<div class="badges badge-slots">${rest5.map(pip5).join('')}${pill5}</div>`;
     const pages = []; for(let i = 0; i < rest5.length; i += cap5) pages.push(rest5.slice(i, i + cap5));
     const shown = BADGE_CYCLE_TICK % pages.length;

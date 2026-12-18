@@ -43,6 +43,9 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       if(pill){ const a = pill.querySelector('.abadge').getBoundingClientRect(), pr = pill.getBoundingClientRect(); o.cx = Math.abs((a.left + a.width / 2) - (pr.left + pr.width / 2)); o.cy = Math.abs((a.top + a.height / 2) - (pr.top + pr.height / 2)); }
       // skirmish leader: a pip, not a label
       cur = {uid: 7, defId: 'pond-trout', hp: 10, maxHp: 10, wait: 0, isLeader: true}; h = show({}, {pid: 2}); o.sklead = h.querySelectorAll('.ab-sklead').length; o.leaderTag = !!h.querySelector('.sklead-tag');
+      // two lit pips (Swarm + Diurnal by day): in card order inside the one pill
+      matchState.engine.zeitPhase = ()=> 'day'; swarm = 2; h = show({swarm: true, diurnal: true, evasive: true});
+      { const pl = h.querySelector('.badge-pill'), ks = pl ? [...pl.querySelectorAll(':scope > .abadge')].map(a=>{ const e = a.querySelector('[data-p2],[data-sk]'); return e ? (e.dataset.p2 || e.dataset.sk) : '?'; }) : []; o.order = ks.join(','); o.orderOk = !!pl && ks.join(',') === 'diurnal,swarm' /* the strip's order: zeitgebers first (UIORDER1) */ && pl.querySelectorAll('.abadge').length === 2 && h.querySelectorAll('.badge-pill').length === 1; }
       // more than 4 pips: the lit ones stay in one fixed pill beside the cycling strip
       cur = {uid: 7, defId: 'pond-trout', hp: 10, maxHp: 10, wait: 0}; swarm = 2; h = show({swarm: true, evasive: true, thorns: 2, rabid: 2, shell: 2, coffee: 1});
       o.cyc = !!h.querySelector('.has-cycle') && h.querySelectorAll('.badge-pill').length === 1 && !h.querySelector('.badge-cycle .badge-pill') && !!h.querySelector('.badge-pill [data-p2="swarm"]');
@@ -53,6 +56,7 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     ok(st.cnt && st.cnt.n === '2' && st.cnt.pos === 'static' && st.cnt.below > 0 && Math.abs(st.cnt.below / st.cnt.glyph - 0.5) < 0.12, W + ': the count sits under the glyph at about half size ' + JSON.stringify(st.cnt));
     ok(st.pillHasOnlyActive, W + ': the active pip is in the pill, the inactive one outside');
     ok(st.cx != null && st.cx <= 1 && st.cy <= 1.5, W + ': the glyph is centred in its pill (' + st.cx + ', ' + st.cy + ')');
+    ok(st.orderOk, W + ': two lit pips sit in one pill in order (' + st.order + ')');
     ok(st.cyc, W + ': past 4 pips the lit ones sit in one fixed pill beside the cycling strip');
     ok(st.detail, W + ': the Skirmish Leader line is in the hover / detail skills list ' + st.dl);
     ok(st.leaderTag === false, W + ': no Skirmish Leader pill on the card');

@@ -90,11 +90,11 @@ async function browser(){
       const before = pipLit(); en5Vfx({type:'statusFx', kind:'ctxSkill', ctxOn:'', side:'A', attUid:loyal.uid, attDefId:loyal.defId, targetUid:loyal.uid, targetDefId:loyal.defId}); const after = pipLit();
       const mk = el(foe.uid) && el(foe.uid).querySelector('.leader-mark'), rr = mk ? mk.getBoundingClientRect() : null;
       return {mine: has(mine.uid, '.leader-mark'), foe: has(foe.uid, '.leader-mark'), plain: has(plain.uid, '.leader-mark'), cls: !!(el(foe.uid) && el(foe.uid).classList.contains('is-leader')),
-        tagFoe: has(foe.uid, '.ab-sklead') ? 'Skirmish Leader' : '', tagNat: has(nat.uid, '.ab-sklead'), tagMine: has(mine.uid, '.ab-sklead'), oldPill: has(foe.uid, '.sklead-tag'), size: rr ? Math.round(rr.width) : 0, before, after}; })()`);
+        tagFoe: (el(foe.uid) && el(foe.uid).querySelector('.ab-sklead') || {title: ''}).title, tagNat: has(nat.uid, '.ab-sklead'), tagMine: has(mine.uid, '.ab-sklead'), oldPill: has(foe.uid, '.sklead-tag'), size: rr ? Math.round(rr.width) : 0, before, after}; })()`);
     ok(!r.err, 'the fight opened (' + (r.err || 'ok') + ')');
     ok(r.mine && r.foe && !r.plain && r.cls, `the crown badge marks both leaders and nobody else (${JSON.stringify(r)})`);
     ok(r.size >= 20, `the badge reads at 390 px (${r.size} px wide)`);
-    ok(r.tagFoe === 'Skirmish Leader' && !r.tagNat && !r.tagMine && !r.oldPill, `"Skirmish Leader" only on the CPU leader that is not a natural one (${r.tagFoe}, natural ${r.tagNat}, yours ${r.tagMine})`);
+    ok(r.tagFoe.startsWith('Skirmish Leader') && !r.tagNat && !r.tagMine && !r.oldPill, `"Skirmish Leader" only on the CPU leader that is not a natural one (${r.tagFoe}, natural ${r.tagNat}, yours ${r.tagMine})`);
     ok(r.before === true && r.after === false, `the Loyal pip goes dark the moment ctxSkill says so (${r.before} -> ${r.after})`);
     await ctx.close();
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | '));
