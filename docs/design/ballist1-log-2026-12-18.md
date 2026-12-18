@@ -32,3 +32,11 @@ then decks rebuilt from the new lists under the skirmish choice rules. Not used:
 - Deck rule for the trial: the skirmish choice rules as BALROAD16 (leaders, first-clear, showcase, size, distinct, K14, caps, skspread2, fossils,
   variety), and "no skill new to the fight" for every card but the trial's new list cards (their skills come in with them; all are skills of
   the map's list except the three marked). cands5 GREEDY 10 / RANDOM 20 / SALT bl1 on the 30 fights: 307 fight-trials, 14 trials, 100 games A.
+- Scan t1 (100 games A 7300, 14 runs listed in work t1-runs.txt, rows docs/balance/ballist1-t1.jsonl.gz): Map 25 moves (Leopard Seal x3:
+  25-1 95.5 -> 83, 25-6 80 -> 62, 25-5 99 -> 79 with a Narwhal), 26-4 96.5 -> 80, 36-7 52 -> 31 (Egyptian Vulture x4); Maps 30, 32, 36's worst
+  fights do not move: 30-7 98-100 with Woodland Brawler / Carrion Crow, 30-6 94-98 (Eyrie Warden x2 96), 36-5 93-100 even with Egyptian Vulture
+  x4 + Alpha Howler x4, 32-6 93-99. The Map 10 yardstick (BALROAD16) reads them 24-52 over target too: a matchup the list cannot reach.
+- Server restart (about 11:30): runs on GitHub finished meanwhile; rows collected, the round went on.
+- Survivors (surv.py; futile ones out: 30-1/3/6/7, 36-2/3/5, 27-5, 26-7, 27-2; 12 fights, 35 trials, 400 games A, rows ballist1-t1s.jsonl):
+  25-1 95.5 -> 78.8, 25-2 99.8 -> 91.5, 25-3 100 -> 91.5, 25-5 99 -> 82, 25-6 80 -> 55, 25-7 73 -> 63.8, 26-4 96.5 -> 86.5 (an old-list swap;
+  Tunnel Wyrm x4 84), 27-7 49 -> 46, 30-4 88.8 -> 85.5, 32-1 98.3 -> 93.3, 32-6 99.3 -> 94.5, 36-7 52 -> 34. One pick a fight went to B 9100.
