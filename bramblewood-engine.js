@@ -238,7 +238,7 @@ function selfishBoonCount(defs, counts, id){ const b = SELFISH_BOONS[id]; if(!b)
 //          Relicts, cages and the bramble are never touched.
 //   on     'spawn'  as a unit takes the field, played or spawned (from:'played': played cards only): lumber / stone N to its side, atk / hp +N
 //                   for the fight, wait +N, grant {skill: N} (a number adds to its own), status {wet|poison|burn|freeze|blind|tangled|stun|confused: N}
-//          'round'  at each round start from round 2, unless Field Breaker holds the field: dmg N of `type` (field damage: Resist counts), heal N,
+//          'round'  at each round start from round 2, unless Field Breaker holds the field: dmg N of `dmgType` (field damage: Resist counts), heal N,
 //                   atk / hp +N for good, status {...}, lumber / stone N (once to a side with a matching unit; to the side anyway when match is {});
 //                   every K (rounds that are a multiple of K), odds P (% a unit), count N (N matching units a side, seeded), once (its first act)
 //          'hit'    a unit's swing or shot landing on a unit: dmg +N / -N before Resist and Armor, never below 0; as 'attacker' (default: the
@@ -251,7 +251,7 @@ function selfishBoonCount(defs, counts, id){ const b = SELFISH_BOONS[id]; if(!b)
 const FIELD_KINDS = Object.freeze({
   // asymmetric-symmetric (both sides)
   beaverLumber:  {side:'both', on:'spawn', from:'played', match:{family:['Beaver']}, lumber:1}, // the owner's example
-  stormFlyers:   {side:'both', on:'round', when:'storm', match:{keyword:['flying']}, dmg:1, type:'shock'},
+  stormFlyers:   {side:'both', on:'round', when:'storm', match:{keyword:['flying']}, dmg:1, dmgType:'shock'},
   tideSwimmers:  {side:'both', on:'aura', when:'tide', match:{family:['Aquatic']}, speed:1},
   emberKin:      {side:'both', on:'aura', match:{biome:['Volcanic']}, atk:1},
   thickFur:      {side:'both', on:'spawn', match:{biome:['Tundra', 'Taiga', 'Frost']}, hp:2},
@@ -1207,7 +1207,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     return out; }
   // what a spawn / round entry does to one unit (not its side's Lumber / Stone); the change, for the event
   function fkUnitAct(e, c, pid, sideOf, events, hook){ const o = {};
-    if(e.dmg && hook === 'round'){ const hp0 = c.hp; damageCardFlat(c, Number(e.dmg) || 0, e.type || 'physical'); o.dmg = Math.max(0, hp0 - c.hp); o.dmgType = e.type || 'physical'; }
+    if(e.dmg && hook === 'round'){ const hp0 = c.hp; damageCardFlat(c, Number(e.dmg) || 0, e.dmgType || 'physical'); o.dmg = Math.max(0, hp0 - c.hp); o.dmgType = e.dmgType || 'physical'; }
     if(e.heal){ const h = applyHeal(c, Number(e.heal) || 0, sideOf(pid), events); if(h > 0) o.heal = h; }
     if(e.atk){ const a = Number(e.atk) || 0; c.atk = Math.max(0, c.atk + a); c.baseAtk = Math.max(0, c.baseAtk + a); o.atk = a; }
     if(e.hp){ const h = Number(e.hp) || 0; c.maxHp = Math.max(1, c.maxHp + h); c.hp = h > 0 ? c.hp + h : Math.max(1, Math.min(c.hp, c.maxHp)); o.hp = h; }

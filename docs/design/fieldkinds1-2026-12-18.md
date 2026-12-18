@@ -25,7 +25,7 @@ API in one line: `{side:'both'|'home'|'away', match:{family, biome, keyword, ele
 | Hook | When | What it can do |
 |---|---|---|
 | `spawn` | a unit takes the field, played or spawned (`from:'played'`: played only) | `lumber` / `stone` N, `atk` / `hp` +N, `wait` +N, `grant {skill: N}` (adds to its own), `status {wet, poison, burn, freeze, blind, tangled, stun, confused}` |
-| `round` | each round start from round 2 (not while Field Breaker holds the field) | `dmg` N of `type` (field damage, Resist counts), `heal` N, `atk` / `hp` +N, `status`, `lumber` / `stone` to the side; `every` K, `odds` P%, `count` N (seeded), `once` |
+| `round` | each round start from round 2 (not while Field Breaker holds the field) | `dmg` N of `dmgType` (field damage, Resist counts), `heal` N, `atk` / `hp` +N, `status`, `lumber` / `stone` to the side; `every` K, `odds` P%, `count` N (seeded), `once` |
 | `hit` | a unit's swing or shot lands on a unit (not the bramble, not a tick) | `dmg` +N / -N before Resist and Armor; `as:'attacker'` or `'target'`; `vs` (a match for the other unit), `of` (damage types) |
 | `aura` | while it stands on the field | `atk` / `hp` (situational, like Nocturnal), `armor`, `speed` |
 
