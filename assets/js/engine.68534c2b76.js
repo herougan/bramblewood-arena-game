@@ -29238,7 +29238,6 @@ const TEXT =  {
   "ui.tip1-speed": "Changes the speed of the animation. Shift+Click to go back.",
   "ui.u4-arena": "Arena",
   "ui.u4-arena-tip": "The Arena",
-  "ui.u4-forge": "Forge",
   "ui.u4-sort-advance": "Sort: Advancement",
   "ui.u3-map-chip-tip": "Map {n}: {name} ({done}/{total} cleared)",
   "ui.u3-map-chip-tip-cleared": "Map {n}: {name} (cleared)",

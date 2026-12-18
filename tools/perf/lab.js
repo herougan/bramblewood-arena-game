@@ -48,7 +48,7 @@ async function tap(pg, sel, mobile){ if(/handStrip|dropDiscard|rowMine|skipZone|
    if(mobile) await pg.tap(sel, {timeout: 20000}); else await pg.click(sel, {timeout: 20000}); }
 const pickCard = pg=> pg.evaluate(()=>{ const m = matchState, pl = m.players[1], c = pl.hand.find(h=> m.engine.canPlay(pl, h.defId, h.uid)); return c ? c.uid : (pl.hand[0] && pl.hand[0].uid); });
 const STEPS = [
-  {name: 'open-play', run: (pg, mo)=> tap(pg, '[data-hometab="play"]', mo)},
+  {name: 'open-play', run: (pg, mo)=> tap(pg, '[data-n3="road"]', mo) /* 2026-12-18 (TESTFIX1218D): UIUX1-C removed Home's Play hero; the bar's Map is the route to the maps */},
   {name: 'open-world', run: (pg, mo)=> tap(pg, '#conquestWorldBtn', mo)},
   {name: 'open-map', run: (pg, mo)=> tap(pg, '.conquest-map-item.tier-1', mo)},
   {name: 'select-node', run: (pg, mo)=> tap(pg, '.map-node.kind-skirmish', mo)},
@@ -57,11 +57,11 @@ const STEPS = [
   {name: 'pass', settle: 2500, run: (pg, mo)=> tap(pg, '#n3fPass', mo) /* 2026-12-18 (TESTFIX1218B): layout A moves the real HUD buttons off screen; the fight bar's copies are the taps */},
   {name: 'pitch', run: async (pg, mo)=>{ await pg.waitForFunction("matchState && !matchState.resolving", null, {timeout: 60000}); await pg.waitForTimeout(1500); const u = await pg.evaluate(()=> matchState.players[1].hand[0].uid); await tap(pg, `#handStrip [data-handuid="${u}"]`, mo); await pg.waitForTimeout(500); await pg.evaluate("window.__lab.take()"); await tap(pg, '#dropDiscard', mo); }},
   {name: 'quit-to-home', settle: 2000, run: async (pg, mo)=>{ await tap(pg, '#n3fMore', mo); await tap(pg, '#nav3Sheet [data-real="quitMatchBtn"]', mo); await tap(pg, '#nav3Sheet [data-real="quitMatchBtn"]', mo); /* tap twice to quit */ }},
-  {name: 'open-deck', run: (pg, mo)=> tap(pg, '[data-hometab="deck"]', mo), pre: 'home'},
+  {name: 'open-deck', run: (pg, mo)=> tap(pg, '[data-n3="camp"]' /* 2026-12-18 (TESTFIX1218D): Home's tile list moved to the bar */, mo), pre: 'home'},
   {name: 'return-home-from-deck', run: (pg, mo)=> tap(pg, '#nav3Home', mo)},
-  {name: 'open-codex', settle: 2500, run: (pg, mo)=> tap(pg, '[data-hometab="codex"]', mo), pre: 'home'},
+  {name: 'open-codex', settle: 2500, run: (pg, mo)=> tap(pg, '[data-n3="codex"]' /* 2026-12-18 (TESTFIX1218D): Home's tile list moved to the bar */, mo), pre: 'home'},
   {name: 'return-home-from-codex', run: (pg, mo)=> tap(pg, '#nav3Home', mo)},
-  {name: 'open-shop', run: (pg, mo)=> tap(pg, '[data-hometab="shop"]', mo), pre: 'home'},
+  {name: 'open-shop', run: (pg, mo)=> tap(pg, '[data-n3="shop"]' /* 2026-12-18 (TESTFIX1218D): Home's tile list moved to the bar */, mo), pre: 'home'},
   {name: 'open-pack', special: 'pack'},
   {name: 'return-home', run: (pg, mo)=> tap(pg, '#nav3Home', mo)}
 ];

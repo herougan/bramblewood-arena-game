@@ -56,7 +56,7 @@ ok(/try\{ const v = localStorage\.getItem\('bramblewood_dbp_sort_v1'\);/.test(dp
   ok(Object.keys(defs).sort(S()).join('') === 'acdbe', '3. Base, Map 1 (its side map after it), Map 2, then the rest'); }
 
 // ---- texts and packs
-const KEYS = ['ui.u4-arena', 'ui.u4-arena-tip', 'ui.sw2-practice-back' /* was ui.u4-arena-back (TESTFIX12, UISWEEP2) */, 'ui.u4-forge', 'ui.u4-sort-advance'];
+const KEYS = ['ui.u4-arena', 'ui.u4-arena-tip', 'ui.sw2-practice-back' /* was ui.u4-arena-back (TESTFIX12, UISWEEP2) */, 'ui.u4-sort-advance'];
 KEYS.forEach(k=> ok(typeof TEXT[k] === 'string' && src.includes(`'${k}'`), `TX ${k} is in the table and used`));
 for(const c of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'lang', c + '.json'), 'utf8'));

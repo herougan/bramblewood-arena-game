@@ -28,9 +28,9 @@ const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
     delete codexSleeveAR['1x16']; switchTab('codex'); await new Promise(r=> setTimeout(r, 1500));
     const g = document.querySelector('#codexGrid .al-grid'), slots = document.querySelectorAll('#codexGrid .al-slot').length, ar = codexSleeveAR[albumLayout().key], sar = g && g.style.getPropertyValue('--al-sar');
     const on = document.querySelector('#cxKindRow .ux-kind.on');
-    return {same: A === B, n: B.split(',').length, slots, ar: ar || 0, sar: sar || '', on: !!on, tiles: document.querySelectorAll('#codexGrid .card-tile').length};
+    const as = new Set(A.split(',')), bs = new Set(B.split(',')); return {onlyOld: [...as].filter(k=> !bs.has(k)).join(','), onlyNew: [...bs].filter(k=> !as.has(k)).join(','), same: A === B, n: B.split(',').length, slots, ar: ar || 0, sar: sar || '', on: !!on, tiles: document.querySelectorAll('#codexGrid .card-tile').length};
   });
-  ok(r.same && r.n > 30, `the seen-skill set equals the old scan (${r.n} skills)`);
+  ok(r.same && r.n > 30, `the seen-skill set equals the old scan (${r.n} skills)` + (r.same ? '' : ` onlyOld[${r.onlyOld}] onlyNew[${r.onlyNew}]`));
   ok(r.tiles > 0 && r.ar > .3 && r.ar < 1.2 && r.sar === String(r.ar) || (r.ar > .3 && r.sar === ''), `the sleeve proportions were measured (${r.ar}, set ${r.sar}, ${r.slots} empty slots)`);
   ok(r.on, 'a kind chip is chosen');
   ok(!errs.length, 'no page errors ' + errs.join(';'));

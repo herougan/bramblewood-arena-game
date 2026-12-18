@@ -1,0 +1,1220 @@
+{
+ "_meta": {
+  "about": "FIELDKINDS2-M one-fight trial f1 (review 12-18): the revised placement with 28-4 (mpc 66-4) = homeArmor+homeMend and 30-4 (mtr 68-4) = homeMend; measured on those two fights only (only=mpc:66-4,mtr:68-4)."
+ },
+ "maps": [
+  {
+   "map": 0,
+   "id": "m1",
+   "name": "Bramblewood Outskirts",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "beaverLumber"
+   ],
+   "from": {
+    "0-1": "v1",
+    "0-2": "v1",
+    "0-3": "v1",
+    "0-4": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "fieldKinds": [
+    "meadowDash"
+   ],
+   "fights": "all",
+   "byFight": {
+    "1-5": []
+   },
+   "palette": [
+    "meadowDash"
+   ],
+   "from": {
+    "1-1": "v1",
+    "1-2": "v1",
+    "1-3": "v1",
+    "1-4": "v1",
+    "1-5": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 2,
+   "id": "mq",
+   "name": "Clovermead",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "1-A-5": []
+   },
+   "palette": [
+    "stormFlyers"
+   ],
+   "from": {
+    "1-A-2": "v1",
+    "1-A-3": "v1",
+    "1-A-4": "v1",
+    "1-A-5": "none",
+    "1-A-1": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 3,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "crabShell"
+   ],
+   "from": {
+    "2-1": "v1",
+    "2-2": "v1",
+    "2-3": "v1",
+    "2-4": "v1",
+    "2-5": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {
+    "2-A-6": []
+   },
+   "palette": [
+    "frogChorus"
+   ],
+   "from": {
+    "2-A-2": "v1",
+    "2-A-3": "v1",
+    "2-A-1": "v1",
+    "2-A-4": "v1",
+    "2-A-5": "v1",
+    "2-A-6": "none",
+    "2-A-7": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "3-6": [
+     "seabirdGust"
+    ],
+    "3-2": [
+     "seabirdGust"
+    ]
+   },
+   "palette": [
+    "seabirdGust"
+   ],
+   "from": {
+    "3-5": "none",
+    "3-6": "v1",
+    "3-7": "none",
+    "3-1": "none",
+    "3-2": "v1",
+    "3-3": "none",
+    "3-4": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "kelpCover"
+   ],
+   "from": {
+    "5-1": "v1",
+    "5-2": "v1",
+    "5-3": "v1",
+    "5-4": "v1",
+    "5-5": "v1",
+    "5-6": "v1",
+    "5-7": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "fieldKinds": [
+    "nightFangs"
+   ],
+   "fights": "all",
+   "byFight": {
+    "6-7": []
+   },
+   "palette": [
+    "nightFangs"
+   ],
+   "from": {
+    "6-1": "v1",
+    "6-2": "v1",
+    "6-3": "v1",
+    "6-4": "v1",
+    "6-5": "v1",
+    "6-6": "v1",
+    "6-7": "none",
+    "6-8": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "frogChorus"
+   ],
+   "from": {
+    "7-3": "v1",
+    "7-4": "v1",
+    "7-5": "v1",
+    "7-6": "v1",
+    "7-1": "v1",
+    "7-2": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "fieldKinds": [
+    "caveArmor"
+   ],
+   "fights": "all",
+   "byFight": {
+    "8-2": [],
+    "8-4": [],
+    "8-5": []
+   },
+   "palette": [
+    "caveArmor"
+   ],
+   "from": {
+    "8-7": "v1",
+    "8-8": "v1",
+    "8-1": "v1",
+    "8-2": "none",
+    "8-3": "v1",
+    "8-4": "none",
+    "8-5": "none",
+    "8-6": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "fieldKinds": [
+    "tunnelers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "12-3": [],
+    "12-5": []
+   },
+   "palette": [
+    "tunnelers"
+   ],
+   "from": {
+    "12-1": "v1",
+    "12-2": "v1",
+    "12-3": "none",
+    "12-4": "v1",
+    "12-5": "none",
+    "12-6": "v1",
+    "12-7": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "beaverLumber"
+   ],
+   "from": {
+    "25-2": "v1",
+    "25-3": "v1",
+    "25-4": "v1",
+    "25-5": "v1",
+    "25-6": "v1",
+    "25-7": "v1",
+    "25-1": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "byFight": {
+    "13-6": []
+   },
+   "palette": [
+    "beaverLumber"
+   ],
+   "from": {
+    "13-5": "v1",
+    "13-6": "none",
+    "13-1": "v1",
+    "13-2": "v1",
+    "13-3": "v1",
+    "13-4": "v1",
+    "13-7": "v1",
+    "13-8": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "crabShell"
+   ],
+   "from": {
+    "9-7": "v1",
+    "9-1": "v1",
+    "9-2": "v1",
+    "9-3": "v1",
+    "9-4": "v1",
+    "9-5": "v1",
+    "9-6": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "byFight": {
+    "4-3": []
+   },
+   "palette": [
+    "kelpCover"
+   ],
+   "from": {
+    "4-1": "v1",
+    "4-2": "v1",
+    "4-3": "none",
+    "4-4": "v1",
+    "4-5": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "fieldKinds": [
+    "tideSwimmers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "10-5": []
+   },
+   "palette": [
+    "tideSwimmers"
+   ],
+   "from": {
+    "10-4": "v1",
+    "10-5": "none",
+    "10-1": "v1",
+    "10-2": "v1",
+    "10-3": "v1",
+    "10-6": "v1",
+    "10-7": "v1",
+    "10-8": "v1",
+    "10-9": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "fieldKinds": [
+    "meadowDash"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "meadowDash"
+   ],
+   "from": {
+    "15-5": "v1",
+    "15-6": "v1",
+    "15-7": "v1",
+    "15-1": "v1",
+    "15-2": "v1",
+    "15-3": "v1",
+    "15-4": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "14-2": [
+     "stormFlyers"
+    ],
+    "14-4": [
+     "stormFlyers"
+    ]
+   },
+   "palette": [
+    "stormFlyers"
+   ],
+   "from": {
+    "14-8": "none",
+    "14-1": "none",
+    "14-2": "v1",
+    "14-3": "none",
+    "14-4": "v1",
+    "14-5": "none",
+    "14-6": "none",
+    "14-7": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "frogChorus"
+   ],
+   "from": {
+    "14-A-1": "v1",
+    "14-A-2": "v1",
+    "14-A-3": "v1",
+    "14-A-4": "v1",
+    "14-A-5": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "18-5": [
+     "desertHardy"
+    ],
+    "18-1": [
+     "desertHardy"
+    ],
+    "18-3": [
+     "desertHardy"
+    ]
+   },
+   "palette": [
+    "desertHardy"
+   ],
+   "from": {
+    "18-5": "v1",
+    "18-6": "none",
+    "18-7": "none",
+    "18-1": "v1",
+    "18-2": "none",
+    "18-3": "v1",
+    "18-4": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "byFight": {
+    "18-A-9": [],
+    "18-A-4": [],
+    "18-A-7": []
+   },
+   "palette": [
+    "desertHardy"
+   ],
+   "from": {
+    "18-A-8": "v1",
+    "18-A-9": "none",
+    "18-A-1": "v1",
+    "18-A-2": "v1",
+    "18-A-3": "v1",
+    "18-A-4": "none",
+    "18-A-5": "v1",
+    "18-A-6": "v1",
+    "18-A-7": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "16-5": [
+     "wolfMoon",
+     "thickFur"
+    ],
+    "16-6": [
+     "wolfMoon",
+     "thickFur"
+    ]
+   },
+   "palette": [
+    "wolfMoon",
+    "thickFur"
+   ],
+   "from": {
+    "16-1": "none",
+    "16-2": "none",
+    "16-3": "none",
+    "16-4": "none",
+    "16-5": "v1",
+    "16-6": "v1",
+    "16-7": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "61-2": [
+     "thickFur"
+    ],
+    "61-4": [
+     "thickFur"
+    ]
+   },
+   "palette": [
+    "thickFur"
+   ],
+   "from": {
+    "61-2": "v1",
+    "61-3": "none",
+    "61-4": "v1",
+    "61-5": "none",
+    "61-6": "none",
+    "61-7": "none",
+    "61-1": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "byFight": {
+    "62-5": [
+     "awayChill"
+    ],
+    "62-7": []
+   },
+   "palette": [
+    "awayChill",
+    "crabShell"
+   ],
+   "from": {
+    "62-5": "fk2m-t-r1",
+    "62-6": "v1",
+    "62-1": "v1",
+    "62-2": "v1",
+    "62-3": "v1",
+    "62-4": "v1",
+    "62-7": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "11-A-1": [],
+    "11-A-3": [
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "stormFlyers",
+    "homeTithe"
+   ],
+   "from": {
+    "11-A-1": "none",
+    "11-A-2": "v1",
+    "11-A-3": "fk2m-t-r2",
+    "11-A-4": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "63-5": [
+     "awayWet"
+    ],
+    "63-7": [
+     "homeArmor"
+    ],
+    "63-2": [
+     "homeArmor",
+     "awayWet"
+    ],
+    "63-3": [
+     "awayWet"
+    ]
+   },
+   "palette": [
+    "awayWet",
+    "homeArmor"
+   ],
+   "from": {
+    "63-4": "none",
+    "63-5": "fk2m-t-r5",
+    "63-6": "none",
+    "63-7": "fk2m-t-r3",
+    "63-1": "none",
+    "63-2": "v1",
+    "63-3": "fk2m-t-r5"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "fieldKinds": [
+    "caveArmor",
+    "tunnelers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "64-1": [],
+    "64-2": [
+     "caveArmor"
+    ],
+    "64-4": [
+     "homeTithe"
+    ],
+    "64-5": [],
+    "64-6": [
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "caveArmor",
+    "tunnelers",
+    "homeTithe"
+   ],
+   "from": {
+    "64-7": "v1",
+    "64-1": "none",
+    "64-2": "fk2m-t-r5",
+    "64-3": "v1",
+    "64-4": "fk2m-t-r2",
+    "64-5": "none",
+    "64-6": "fk2m-t-r2"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "65-2": [
+     "homeArmor"
+    ],
+    "65-3": [
+     "homeTithe"
+    ],
+    "65-5": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "65-7": [
+     "homeArmor"
+    ]
+   },
+   "palette": [
+    "homeArmor",
+    "homeTithe"
+   ],
+   "from": {
+    "65-1": "none",
+    "65-2": "fk2m-t-r3",
+    "65-3": "fk2m-t-r2",
+    "65-4": "none",
+    "65-5": "fk2m-t-r5",
+    "65-6": "none",
+    "65-7": "fk2m-t-r3"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "66-4": [
+     "homeArmor",
+     "homeMend"
+    ],
+    "66-6": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "66-7": [
+     "homeTithe"
+    ],
+    "66-1": [
+     "desertHardy"
+    ]
+   },
+   "palette": [
+    "homeArmor",
+    "homeTithe",
+    "desertHardy"
+   ],
+   "from": {
+    "66-3": "none",
+    "66-4": "fk2m-t-r5",
+    "66-5": "none",
+    "66-6": "fk2m-t-r5",
+    "66-7": "fk2m-t-r2",
+    "66-1": "v1",
+    "66-2": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "byFight": {
+    "67-7": [],
+    "67-3": []
+   },
+   "palette": [
+    "desertHardy"
+   ],
+   "from": {
+    "67-6": "v1",
+    "67-7": "none",
+    "67-1": "v1",
+    "67-2": "v1",
+    "67-3": "none",
+    "67-4": "v1",
+    "67-5": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "fieldKinds": [
+    "homeRaptors"
+   ],
+   "fights": "all",
+   "byFight": {
+    "68-2": [],
+    "68-3": [
+     "awayChill"
+    ],
+    "68-5": [],
+    "68-6": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "68-7": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "68-4": [
+     "homeMend"
+    ]
+   },
+   "palette": [
+    "homeRaptors",
+    "awayChill",
+    "homeTithe"
+   ],
+   "from": {
+    "68-1": "fk2m-t-r5",
+    "68-2": "none",
+    "68-3": "fk2m-t-r1",
+    "68-4": "fk2m-t-r5",
+    "68-5": "none",
+    "68-6": "fk2m-t-r4",
+    "68-7": "fk2m-t-r4"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "fieldKinds": [
+    "tunnelers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "69-2": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "69-5": [],
+    "69-6": [],
+    "69-1": [
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "homeArmor",
+    "homeTithe",
+    "tunnelers"
+   ],
+   "from": {
+    "69-2": "fk2m-t-r5",
+    "69-3": "v1",
+    "69-4": "v1",
+    "69-5": "none",
+    "69-6": "none",
+    "69-7": "v1",
+    "69-1": "fk2m-t-r2"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "fieldKinds": [
+    "awayChill",
+    "homeTithe"
+   ],
+   "fights": "all",
+   "byFight": {
+    "27-1": [
+     "homeTithe"
+    ],
+    "27-3": [],
+    "27-4": [
+     "homeNightRaid"
+    ],
+    "27-7": []
+   },
+   "palette": [
+    "awayChill",
+    "homeTithe",
+    "homeNightRaid"
+   ],
+   "from": {
+    "27-5": "fk2m-t-r4",
+    "27-6": "fk2m-t-r4",
+    "27-1": "fk2m-t-r2",
+    "27-2": "fk2m-t-r4",
+    "27-3": "none",
+    "27-4": "fk2m-t-r5",
+    "27-7": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "byFight": {
+    "70-1": [],
+    "70-2": [
+     "homeTithe"
+    ],
+    "70-4": [],
+    "70-7": []
+   },
+   "palette": [
+    "homeTithe",
+    "kelpCover"
+   ],
+   "from": {
+    "70-1": "none",
+    "70-2": "fk2m-t-r2",
+    "70-3": "v1",
+    "70-4": "none",
+    "70-5": "v1",
+    "70-6": "v1",
+    "70-7": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {
+    "28-5": [
+     "homeArmor"
+    ]
+   },
+   "palette": [
+    "frogChorus",
+    "homeArmor"
+   ],
+   "from": {
+    "28-1": "v1",
+    "28-2": "v1",
+    "28-3": "v1",
+    "28-4": "v1",
+    "28-5": "fk2m-t-r3",
+    "28-6": "v1",
+    "28-7": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "fieldKinds": [
+    "nightFangs"
+   ],
+   "fights": "all",
+   "byFight": {
+    "29-4": [
+     "awayChill"
+    ],
+    "29-5": [
+     "awayChill"
+    ],
+    "29-7": [
+     "awayChill",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "awayChill",
+    "nightFangs",
+    "homeTithe"
+   ],
+   "from": {
+    "29-4": "fk2m-t-r1",
+    "29-5": "fk2m-t-r1",
+    "29-1": "v1",
+    "29-2": "v1",
+    "29-3": "v1",
+    "29-6": "v1",
+    "29-7": "fk2m-t-r4"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "71-7": [
+     "awayChill"
+    ],
+    "71-1": [
+     "homeTithe"
+    ],
+    "71-2": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "71-5": [
+     "awayChill",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "awayChill",
+    "homeTithe",
+    "homeArmor"
+   ],
+   "from": {
+    "71-7": "fk2m-t-r1",
+    "71-1": "fk2m-t-r2",
+    "71-2": "v1",
+    "71-3": "none",
+    "71-4": "none",
+    "71-5": "fk2m-t-r4",
+    "71-6": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "72-1": [
+     "awayChill"
+    ],
+    "72-4": [
+     "thickFur"
+    ],
+    "72-5": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "72-7": [
+     "thickFur"
+    ]
+   },
+   "palette": [
+    "awayChill",
+    "thickFur",
+    "homeTithe"
+   ],
+   "from": {
+    "72-2": "none",
+    "72-3": "none",
+    "72-1": "fk2m-t-r1",
+    "72-4": "v1",
+    "72-5": "fk2m-t-r4",
+    "72-6": "none",
+    "72-7": "v1"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "byFight": {
+    "21-6": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "21-1": [],
+    "21-2": [
+     "homeTithe"
+    ],
+    "21-4": []
+   },
+   "palette": [
+    "homeArmor",
+    "homeTithe"
+   ],
+   "from": {
+    "21-5": "fk2m-t-r3",
+    "21-6": "fk2m-t-r5",
+    "21-1": "none",
+    "21-2": "fk2m-t-r2",
+    "21-3": "fk2m-t-r3",
+    "21-4": "none"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "fieldKinds": [
+    "homeTithe"
+   ],
+   "fights": "all",
+   "byFight": {
+    "19-2": [
+     "emberKin"
+    ],
+    "19-3": [
+     "homeArmor"
+    ],
+    "19-4": [
+     "emberKin"
+    ],
+    "19-6": [
+     "emberKin",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "homeTithe",
+    "emberKin",
+    "homeArmor"
+   ],
+   "from": {
+    "19-1": "fk2m-t-r2",
+    "19-2": "v1",
+    "19-3": "fk2m-t-r3",
+    "19-4": "v1",
+    "19-5": "fk2m-t-r2",
+    "19-6": "fk2m-t-r6"
+   },
+   "reason": "trial f1"
+  },
+  {
+   "map": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "fieldKinds": [
+    "emberKin"
+   ],
+   "fights": "all",
+   "byFight": {
+    "20-2": [
+     "emberKin",
+     "awayChill"
+    ],
+    "20-1": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "20-4": [
+     "emberKin",
+     "homeTithe"
+    ],
+    "20-8": [
+     "awayChill"
+    ],
+    "20-9": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "20-10": [
+     "awayChill",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "emberKin",
+    "awayChill",
+    "homeTithe"
+   ],
+   "from": {
+    "20-2": "fk2m-t-r5",
+    "20-3": "v1",
+    "20-1": "fk2m-t-r4",
+    "20-4": "fk2m-t-r6",
+    "20-5": "v1",
+    "20-6": "v1",
+    "20-7": "v1",
+    "20-8": "fk2m-t-r1",
+    "20-9": "fk2m-t-r4",
+    "20-10": "fk2m-t-r4"
+   },
+   "reason": "trial f1"
+  }
+ ]
+}

@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 ## 2026-12-18 (UIUX1-D): Conquest map
 - Stops show the fight's leader as a round portrait, cleared ones a tick; a stop opens a bottom sheet (enemy faces, flavour, cost, gold Fight; Details for sweep, drops, admin); the boss sits in mist at the top of the trail, lit and centred once unlocked, with a one-time mist-lifting reveal (a fade under reduced motion). 3 texts x 12 packs; tests/uiux1d-2026-12-18.js; shots in docs/screens/uiux1d/.
+=======
+## 2026-12-18 Package TESTFIX1218D - the 5 CI failures after RELEASE1218F (tests and tools only; one reset line in the app)
+- **Players:** nothing visible. perf lab and 4 tests re-pointed after UIUX1-C's new Home (the bar's Map / Camp / Codex / Shop, no Next chip); `ui.u4-forge` text removed; the seen-skill split is reset after the rider hide so the fast path equals the scan.
+>>>>>>> batch-1023e
 
 ## 2026-12-18 Package ROAD4160 - Maps 41-49 tuned to the series line (proposal; nothing in the game changed yet)
 - **Players (once applied):** 32 of the 72 Maps 41-49 fights get a new deck or Shield (swaps from each fight's own list, no new skill in a fight). The Ice Hollow stops being a walkover (its fights win 94% -> 68% against the series reference). The Elephant Line (41-6) loses its Shield (too hard: 29% -> 48%, target 59).
@@ -9,6 +14,10 @@
 ## 2026-12-18 Package TESTDEBT4 - the 70 older CI failures triaged (tests only; nothing in the game changed)
 - **Triage:** docs/testdebt4-2026-12-18.md, one row a failing check (class, cause, fix): A 41, B 60, C 2, D 2. 36 tests re-pointed to the decisions that moved them (dated comments); 17 now pass in full; 52 fail only on real game / data faults, filed as TESTDEBT4-B1..B42 under Now in docs/action-items.md; 2 load flakes on PERFLABFLAKE1.
 - **Also:** ui_smoke's pack step reads the pack's card count (ECON1-2: 5 cards) and taps to the summary; u4 and uisweep3 pin layout B around their top-bar checks (as mx), with a layout A page sweep left as an action item.
+## 2026-12-18 Package FIELDKINDS2-M - the field-kinds placement, measured: two variants for the owner (proposal; nothing in the game changed)
+- **Variants:** A revised (`docs/balance/fieldkinds2m/placement.json`, one-sided kinds wherever they bring a Maps 21-40 fight toward its target; departs from FIELDKINDS1 section 4) and B gentle (`placement-b.json`, one-sided kinds only where the Fave set stays within 10 of its line). Picked by `tools/fieldkinds2m/pick.js` (`--gentle` for B); `python3 tools/fieldkinds2m/apply.py [--placement=<file>]` writes one into `canonical/map-fields.json` (no app change). Measured on scratch branch fieldkinds2m-try only.
+- **Map reference (400 games, seeds 7300 / 9100, in band / within 10 / beyond 20):** Maps 0-20 131 / 138 / 0 -> 133 / 140 / 0 in both; Maps 21-40 66 / 70 / 47 -> A 112 / 118 / 10, B 83 / 89 / 36. Too-easy maps 25 / 30 / 32 / 36: +13.5 / +28.3 / +25.6 / +27.3 -> A +1.5 / +14.2 / +10.6 / +9.7, B +8.2 / +24.2 / +25.6 / +23.6. One-fight trials fixed A's two overshoots (28-4 homeArmor + homeMend 62, 30-4 homeMend 60).
+- **Fave set, Maps 21-40:** beyond 20 73 -> A 91, B 75; mean gap -17.6 -> A -24.0, B -18.7; A leaves the Fave set at 2-6% on Maps 26 / 28 / 35 / 37 / 39 / 40 (walls for decks built for fun). Doc: `docs/balance/fieldkinds2m/fieldkinds2m-2026-12-18.md`.
 ## 2026-12-18 Package REF4160 - the series reference for Maps 41-60 (proposal; nothing in the game changed)
 - **Reference:** `docs/balance/ref4160/series-ref-21-40.json`, the 8 best decks (6+ copies apart) from the cards the game gives through Map 40, Yeti Chieftain leading, Lv 7.5; 40 starts hill-climbed and ranked on the Maps 31-40 curve fights on GitHub (gauntlet.yml runs 50253574602 / 50259265306). Method and commands: `tools/ref4160/series_ref.js` (pool, seeds, run, rank, pick, tally, measureFight), repeatable for 61-80.
 - **Measured (Maps 41-49, 72 fights, 400 games, seeds 7300 / 9100 / fresh):** series reference 85% mean (no leader 77, the Map 40 road deck 72, today's per-map reference 43 on stale 12-03 decks); against the REF4160-1 line in band / within 10 / beyond 20: 5/9/44, 7/10/42, 6/7/45. Too hard: 41-6, 43-3, 43-8. Proposal and next steps: `docs/balance/ref4160/ref4160-2026-12-18.md`.

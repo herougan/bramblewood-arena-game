@@ -1,0 +1,425 @@
+{
+ "_meta": {
+  "about": "FIELDKINDS2-M placement v1: docs/design/fieldkinds1-2026-12-18.md section 4 as proposed (one-sided kinds on conquest fights only). Applied by tools/fieldkinds2m/apply.py into canonical/map-fields.json rules.fieldKinds.",
+  "schema": "{maps:[{map, id, name, fieldKinds:[catalogue id | {id, ...keys}], fights:\"all\" | [node keys], reason}]}"
+ },
+ "maps": [
+  {
+   "map": 0,
+   "id": "m1",
+   "name": "Bramblewood Outskirts",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "fieldKinds": [
+    "meadowDash"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 2,
+   "id": "mq",
+   "name": "Clovermead",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 3,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "fieldKinds": [
+    "seabirdGust"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "fieldKinds": [
+    "nightFangs"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "fieldKinds": [
+    "caveArmor"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "fieldKinds": [
+    "tunnelers"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "fieldKinds": [
+    "tideSwimmers"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "fieldKinds": [
+    "meadowDash"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "fieldKinds": [
+    "wolfMoon",
+    "thickFur"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "fieldKinds": [
+    "thickFur"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "fieldKinds": [
+    "homeArmor",
+    "awayWet"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "fieldKinds": [
+    "caveArmor",
+    "tunnelers"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "fieldKinds": [
+    "rustRain",
+    "homeHardy"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "fieldKinds": [
+    "tarStuck",
+    "homeRaptors"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "fieldKinds": [
+    "tunnelers"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "fieldKinds": [
+    "homeGuardians",
+    "homeNightRaid"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "fieldKinds": [
+    "nightFangs"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "fieldKinds": [
+    "homeArmor",
+    "homeTithe"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "fieldKinds": [
+    "thickFur"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "fieldKinds": [
+    "thickFur"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "fieldKinds": [
+    "emberKin"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  },
+  {
+   "map": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "fieldKinds": [
+    "emberKin"
+   ],
+   "fights": "all",
+   "reason": "FIELDKINDS1 section 4 as proposed"
+  }
+ ]
+}

@@ -55,7 +55,7 @@ T.TEXT_FX.forEach(k=> ok(new RegExp('\\.tfx-' + k + '[ {>]').test(tpl) && T.text
 ok(/<span class="sr-only">Hi you<\/span>/.test(T.textFxHTML('Hi you', 'dance')) && (T.textFxHTML('Hi you', 'dance').match(/aria-hidden="true"/g) || []).length === 6, '3. dance: one hidden span a letter, the words kept for screen readers');
 ok(/@media \(prefers-reduced-motion: reduce\)\{ \.tfx, \.tfx > \*\{animation:none !important;\} \}/.test(tpl) && /html\[data-fx="none"\] \.tfx/.test(tpl), '3. still under reduced motion and Effects Off');
 ok(/textFxHTML\(node\.name, k\)/.test(fn('bossEntrance')) && /fxName\('jiggle'\)/.test(fn('bossEntrance')) && /fxName\('flicker'\)/.test(fn('bossEntrance')) && /textFxHTML\(FIELD2\.funkySpores\.name, 'dance'\)/.test(fn('funkyBanner'))
-  && /textFxHTML\(sub\.play, 'gradient'\)/.test(app) && /textFxHTML\(rar\.textContent, 'gradient'\)/.test(app), '3. used on a boss title, Funky Spores\' banner, Home\'s Next chip and a Rare-and-up pull');
+  && /textFxHTML\(rar\.textContent, 'gradient'\)/.test(app), '3. used on a boss title, Funky Spores\' banner and a Rare-and-up pull (Home\'s Next chip dropped 2026-12-18: UIUX1-C removed it)');
 const tcss = tpl.slice(tpl.indexOf('(package TEXTFX1)'), tpl.indexOf('html[data-fx="none"] .tfx'));
 ok(tcss && !/filter:|:has\(|transform:/.test(tcss), '3. text fx CSS: no filter, no :has(), no transform (GSAP owns transform)');
 ok(/fun-text-fx/.test(read('tools/effects-lab/manifest/uifx1.js')) && /fun-twin-strike-pace/.test(read('tools/effects-lab/manifest/uifx1.js')), '3. both in the Effects Lab');

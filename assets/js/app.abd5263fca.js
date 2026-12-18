@@ -2961,7 +2961,11 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
+<<<<<<<< HEAD:assets/js/app.abd5263fca.js
 const BUILD_ID = 'b09e0dd32f52', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
+========
+const BUILD_ID = '89b669e5cdda', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
+>>>>>>>> batch-1023e:assets/js/app.69a9ada955.js
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -51478,7 +51482,7 @@ const ENG25_EVERGREEN = new Set(['converge', 'moonpull', 'earthquake', 'tornado'
 SKILL_DEFS.forEach(d=>{ if(!d || !/Grant$/.test(d.key)) return; const plain = d.key.replace(/Grant$/, '');
   if(ZEIT_TWIN[plain] || ZEIT_TWIN_BACK[d.key] || !SKILL_DEFS.some(x=> x.key === plain)) return; ZEIT_TWIN[plain] = d.key; ZEIT_TWIN_BACK[d.key] = plain; });
 const ENG35_RIDER_KEYS = new Set(Object.keys(EN6_BRAMBLE_APP).concat(Object.keys(EN7_TIP_APP)));
-[PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(d && ENG35_RIDER_KEYS.has(d.key)){ d.hidden = true; d.eng35Rider = true; d.get = ()=> undefined; } }));
+[PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(d && ENG35_RIDER_KEYS.has(d.key)){ d.hidden = true; d.eng35Rider = true; d.get = ()=> undefined; } })); skillBookSeen._sp = null;
 { const sapText0 = SKILL_TEXT.sap, sapNum = v=> typeof v === 'number' && v > 0;
   SKILL_TEXT.sap = (v, n, e)=> sapNum(v) ? TX('ui.eng35-leech-n-short', {n: v}) : sapText0(v, n, e);
   [PASSIVE_DEFS, SKILL_DEFS].forEach(list=> list.forEach(d=>{ if(!d || d.key !== 'sap') return; const desc0 = d.desc;
