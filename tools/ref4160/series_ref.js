@@ -180,6 +180,7 @@ function cmdTally(files) {
 // The series set's row for one fight: each deck plays ceil(games / K) games on the same seeds; the fight's win rate is the decks' mean.
 const SETS = {}; function loadSet(file) { const f = path.resolve(ROOT, file || OUT_SET); return SETS[f] || (SETS[f] = JSON.parse(fs.readFileSync(f, 'utf8'))); }
 function measureFight(G, f, node, games, seed0, file) {
+  const alt = process.argv.find(x => x.startsWith('--series-file=')); if (alt) file = alt.slice(14); // a probe set in its place (REF4160: the Map 40 road deck)
   const S = loadSet(file), per = Math.max(1, Math.ceil(games / S.decks.length)), ff = { map: f.map, node }, mean = a => a.reduce((t, x) => t + x, 0) / a.length;
   const lead = process.argv.includes('--series-no-leader') ? null : S.leader; // a reading of the leader's share (REF4160)
   const res = S.decks.map(d => { const ctx = setup(G, ff, d.counts, lead, S.level, seed0, node, S.levelAt); return { r: play(G, ctx, per), ctx }; }), c0 = res[0].ctx;
