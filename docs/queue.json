@@ -1568,6 +1568,34 @@
    "updated": "2026-12-18T21:00:58",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "FIXB-TOOLS",
+   "kind": "package",
+   "branch": "fixb-tools",
+   "worktree": "/home/claude/wt-fixb-tools",
+   "agent": "",
+   "brief": "/home/claude/briefs/fixb-tools.md",
+   "log": "/home/claude/wt-fixb-tools/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T21:01:42",
+   "updated": "2026-12-18T21:01:42",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "FIXB-DATA",
+   "kind": "package",
+   "branch": "fixb-data",
+   "worktree": "/home/claude/wt-fixb-data",
+   "agent": "",
+   "brief": "/home/claude/briefs/fixb-data.md",
+   "log": "/home/claude/wt-fixb-data/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T21:01:44",
+   "updated": "2026-12-18T21:01:44",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
