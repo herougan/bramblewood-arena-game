@@ -1,3 +1,6 @@
+## 2026-12-18 Package TESTFIX1218D - the 5 CI failures after RELEASE1218F (tests and tools only; one reset line in the app)
+- **Players:** nothing visible. perf lab and 4 tests re-pointed after UIUX1-C's new Home (the bar's Map / Camp / Codex / Shop, no Next chip); `ui.u4-forge` text removed; the seen-skill split is reset after the rider hide so the fast path equals the scan.
+
 ## 2026-12-18 Package ROAD4160 - Maps 41-49 tuned to the series line (proposal; nothing in the game changed yet)
 - **Players (once applied):** 32 of the 72 Maps 41-49 fights get a new deck or Shield (swaps from each fight's own list, no new skill in a fight). The Ice Hollow stops being a walkover (its fights win 94% -> 68% against the series reference). The Elephant Line (41-6) loses its Shield (too hard: 29% -> 48%, target 59).
 - **Measured (72 fights, 400 games; in band / within 10 / beyond 20):** seed 7300 4/8/45 -> 18/22/34; 9100 6/9/43 -> 16/19/32; fresh 15462133 6/9/45 -> 19/24/34. No series-wide lever: a Shield rule up to x3 moved fights 7.5 points at most, and enemy levels only bite at +3 (Lv 9-10), against the level schedule (ROAD4160-1).
