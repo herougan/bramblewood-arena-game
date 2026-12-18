@@ -1747,7 +1747,8 @@
   "pool": [
    "frozen",
    "longNight",
-   "consternation"
+   "consternation",
+   "rain"
   ],
   "fights": {
    "16-1": [
@@ -1777,7 +1778,7 @@
    "picks": [
     "frozen",
     "longNight",
-    "consternation"
+    "rain"
    ],
    "tuned": {
     "frozen": {
@@ -2250,7 +2251,8 @@
   "pool": [
    "dark",
    "tide",
-   "twilight"
+   "twilight",
+   "tangledRoots"
   ],
   "fights": {
    "70-1": [
@@ -2262,7 +2264,7 @@
    ],
    "70-3": [
     "tide",
-    "dark"
+    "tangledRoots"
    ],
    "70-4": [
     "tide"
