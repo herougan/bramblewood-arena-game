@@ -2245,7 +2245,7 @@ Object.assign(SKILL_ICON, {forestry:'🌲', quarrying:'⛰️', mining:'⚒️',
 sk1Patch(PASSIVE_DEFS, 'smelter', {hidden:true}); // ECONSK1: Refining replaces it in "+ Add Skill"; an old card still reads it
 sk1Patch(PASSIVE_DEFS, 'deliveryEvery', {hidden:true}); // ECONSK1: Forestry / Quarrying / Mining replace it; an old card still reads it
 // ==== POWDER1 (2026-11-17, owner 11-17 17:32, OWN-1117-1; rules in bramblewood-engine.js POWDERS, prices in canonical/skill-costs.json): the powders.
-// A Speed -1 puff (after the arrows) at the enemy in front or nearest: its status, no damage. All powders count as one skill (BramblewoodBudget.POWDER_FAMILY).
+// A Speed -1 puff (after the arrows) at the three enemies in front (none there: the nearest; POWDER2, 2026-12-19, owner 12-19 02:58): its status, no damage. All powders count as one skill (BramblewoodBudget.POWDER_FAMILY).
 PASSIVE_DEFS.push(
   {key:'sleepPowder', category:'evergreen', label:TX('ui.skn-sleep-powder'), kind:'number', min:1, defaultValue:1, desc:v=> TX('ui.sk-sleep-powder', {n: numOr(v, 1)})},
   {key:'poisonPowder', category:'evergreen', label:TX('ui.skn-poison-powder'), kind:'number', min:1, defaultValue:2, desc:v=> TX('ui.sk-poison-powder', {n: numOr(v, 2)})});
@@ -54307,7 +54307,7 @@ function delayForEvent(ev, prevKind){
   else if(ev.type==='forkSwing') base = 0; // the swing's lines follow at once (2026-10-17)
   else if(ev.type==='rampart' || ev.type==='brambleArmor') base = 0; // 2026-10-27 (package VIS4, K4): the hit they share plays at once, so the block lands with the blow
   else if(ev.type==='shieldSoak' && matchState && matchState.resolving) base = 0; // 2026-10-27 (package VIS4, K7): the same for a Shield's soak and the blow it soaks
-  else if(ev.type==='powder') base = 620; // POWDER1 (2026-11-17): the spores drift over (FX.H.powderPuff, 0.56 s) before the status mark
+  else if(ev.type==='powder') base = (ev.front3n > 1 && ev.front3 < ev.front3n - 1) ? 0 : 620; // POWDER1 (2026-11-17): the spores drift over (FX.H.powderPuff, 0.56 s) before the status mark; POWDER2 (2026-12-19): a front-3 set puffs at once, the beat after its last
   else if(ev.type==='rebuild') base = 560; // Rebuild (2026-10-17): the planks are in the air; the bar fills as they land
   else if(ev.type==='statusFx' && ev.kind==='inspired') base = (prevKind!=null && vfxKindOf(ev)===prevKind) ? 60 : 380; // PL2 (2026-10-25, #4): the horn, and its allies' Attack going up 0.3 s in
   // Generic bucket pacing (was 200/500 through 2026-09-20; trimmed 2026-09-21 per explicit

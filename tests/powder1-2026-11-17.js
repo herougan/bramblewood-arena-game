@@ -129,7 +129,7 @@ KEYS.forEach(k=> ok(T[k] && app.includes(`'${k}'`), `${k}: a text, used`));
 ok(/\{key:'sleepPowder', category:'evergreen'/.test(app) && /\{key:'poisonPowder', category:'evergreen'/.test(app), 'both in PASSIVE_DEFS (the card editor\'s skill picker, the Codex)');
 ok(/sleepPowder:'😴', poisonPowder:'🍄'/.test(app), 'icons');
 ok(/B\.POWDER_FAMILY/.test(app.slice(app.indexOf('function skillFamilies('), app.indexOf('function skillFamilyId('))) && /'ui\.sk-powder-family-codex'/.test(app), 'the Codex filter groups the powders under one chip, with the family note');
-ok(/case 'powder':/.test(app) && /ev\.type==='powder'\) base = 620/.test(app), 'a log line and a beat for the powder event');
+ok(/case 'powder':/.test(app) && /ev\.type==='powder'\) base = [^;]*620/.test(app) /* 2026-12-19 (POWDER2): a front-3 set's first puffs get 0 ms, the last 620 */, 'a log line and a beat for the powder event');
 for(const L of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pk = J('lang/' + L + '.json'); ok(KEYS.every(k=> pk[T[k]]), `${L}: the POWDER1 texts are translated`); }
 const FXH = rd('bramblewood-fx-h.js');
 ok(/\nM\.powderPuff = function/.test(FXH) && /\n  sporePuff\(P, el\)\{/.test(FXH) && /powder1Event\(ev, env\)/.test(FXH), 'FX.H.powderPuff, its cue, wired from FX.H.onEvent (renderVfxForEvent → fxBatchVfx)');

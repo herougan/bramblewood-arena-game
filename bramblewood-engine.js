@@ -8922,7 +8922,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           shots.push({amount:n, n, dmgType:'heat', bolt:'fire', boltKey:'spitfire', spitfire:true, at: foes.length ? foes[Math.floor(rnd()*foes.length)] : 'hq'}); }
         if(wantP && liveFoesOf(enemy).length && POWDER_KEYS.some(k=> Number(fx[k]) > 0 || fx[k] === true)){ const f3 = powderFront3(players, pid, c); POWDER_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return; // POWDER1 (2026-11-17): a puff per powder
           const puff = {amount: 0, n, dmgType: POWDERS[k].dmgType || 'poison', powder: POWDERS[k].element, powderKey: k, status: POWDERS[k].status};
-          if(f3.length) f3.forEach((u, i)=> shots.push(Object.assign({}, puff, {at: u, noPull: true, front3: i}))); else shots.push(puff); }); } // POWDER2 (2026-12-19): one puff at each of the front 3 (front3: its place in the set, for the picture), else the nearest
+          if(f3.length) f3.forEach((u, i)=> shots.push(Object.assign({}, puff, {at: u, noPull: true, front3: i, front3n: f3.length}))); else shots.push(puff); }); } // POWDER2 (2026-12-19): one puff at each of the front 3 (front3: its place in the set of front3n, for the picture), else the nearest
         if(shots.length && c.invisible > 0){ c.invisible = 0; if(recordEvents && events) events.push({type:'statusEnd', status:'invisible', side:sideOf(pid), uid:c.uid, defId:c.defId, attacked:true}); } // shooting gives it away (2026-10-16)
         // Snipe N (2026-10-13, user: "Snipe N: If there is no opposing unit, shoot a random enemy for N damage").
         // EN2 (2026-10-23): a Headwind doubles Snipe too (an active skill, like Arrow); asked once, so Quiet Contemplation logs once.
@@ -8937,7 +8937,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(shots.length && hwTwice()) shots.push(...shots.map(x=> Object.assign({}, x))); // Headwind: skills twice (not under Quiet Contemplation, 2026-10-19)
         if(shots.length && fx.doubleTime && !quietStills(c, sideOf(pid), events, 'doubleTime')) shots.push(...shots.map(x=> Object.assign({}, x))); // Double Time (ENG27): its shots twice
         if(shots.length && fx.coffee && c._coffeeShot !== combatNo && coffeeRound(c, sideOf(pid), events)){ c._coffeeShot = combatNo; if(!coffeeStill(c, sideOf(pid), events)) shots.push(...shots.map(x=> Object.assign({}, x))); } // Coffee N (ENG11, K2): its shots twice
-        shots.forEach(shot=>{
+        shots.forEach((shot, si)=>{
           if(!(c.hp > 0)) return;
           let target;
           if(shot.at === 'hq') target = {kind:'hq'};
@@ -8948,8 +8948,11 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(shot.powder && target.kind !== 'card') return; // POWDER1: a puff is for a unit, never the bramble
           const pulled = (shot.volley || shot.noPull) ? null : lastShotPull; lastShotPull = null;
           const tEv = {side: sideOf(pid), defId: c.defId, uid: c.uid, targetSide: sideOf(otherId(pid)), targetUid: target.kind==='card' ? target.card.uid : null, targetDefId: target.kind==='card' ? target.card.defId : null, amount: (shot.bolt || shot.powder) ? shot.n : shot.amount, guardianRedirect: pulled === 'guardian' || undefined, taunted: pulled === 'taunt' || undefined};
-          if(recordEvents && events) events.push(shot.powder ? Object.assign({type:'powder', element: shot.powder, key: shot.powderKey, front3: shot.front3 /* POWDER2 */}, tEv) /* POWDER1 */ : shot.bolt ? Object.assign({type:'bolt', element: shot.bolt, key: shot.boltKey, blast: shot.blast || undefined /* SKNEW1 */}, tEv)
+          if(recordEvents && events && !shot._evOut) events.push(shot.powder ? Object.assign({type:'powder', element: shot.powder, key: shot.powderKey, front3: shot.front3, front3n: shot.front3n /* POWDER2 */}, tEv) /* POWDER1 */ : shot.bolt ? Object.assign({type:'bolt', element: shot.bolt, key: shot.boltKey, blast: shot.blast || undefined /* SKNEW1 */}, tEv)
             : Object.assign({type:'arrow', fire: !!shot.fire, ice: shot.ice || undefined, twin: shot.twin || undefined, volley: shot.volley || undefined, bola: shot.bola || undefined /* ENG14 */, lasso: shot.lasso || undefined /* ENG15 */, serrated: shot.serrated || undefined, poison: shot.poisonArrow || undefined /* SKNEW1 */}, tEv));
+          // POWDER2 (2026-12-19): a front-3 set's powder events go out together, before any of its statuses, so the app puffs the three at once
+          if(recordEvents && events && shot.powder && shot.front3 === 0) for(let j = si + 1; j < shots.length && shots[j].front3 > 0 && shots[j].powderKey === shot.powderKey; j++){ const sh = shots[j], u = sh.at; if(!(u && u.hp > 0)) continue; sh._evOut = true;
+            events.push(Object.assign({type:'powder', element: sh.powder, key: sh.powderKey, front3: sh.front3, front3n: sh.front3n}, tEv, {targetUid: u.uid, targetDefId: u.defId, amount: sh.n, guardianRedirect: undefined, taunted: undefined})); }
           fired = true;
           if(eng28DarkShotMiss(c, pid, target)){ if(recordEvents && events) events.push({type:'blindMiss', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetKind:target.kind, targetUid: target.kind === 'card' && target.card ? target.card.uid : undefined, night:true, ranged:true, eng28:true}); return; } // ENG28: the dark
           if(helmetDeflects(target, sideOf(otherId(pid)), events)) return;

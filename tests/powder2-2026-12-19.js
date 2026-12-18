@@ -82,6 +82,15 @@ ok(rowFight(1, 2) === 2, `alone against 2 (between them): both (${rowFight(1, 2)
     const out = []; for(let r = 1; r <= 4; r++) out.push(fight(e, P, r)); return JSON.stringify(out); };
   ok(run(42) === run(42), 'the same seed replays the same fight'); }
 
+// ---- 6b. the picture: a set's powder events before its statuses; the app puffs them at once, one cue ----
+{ const {e, P} = mk(); const p = put(e, P, 1, 'p2-poison', 0); [-1, 0, 1].forEach(s=> put(e, P, 2, 'p2-hitter', s)); const ev = fight(e, P);
+  const iP = ev.map((x, i)=> x.type === 'powder' && x.uid === p.uid ? i : -1).filter(i=> i >= 0), iS = ev.map((x, i)=> x.type === 'statusFx' && x.attUid === p.uid ? i : -1).filter(i=> i >= 0);
+  ok(iP.length === 3 && iS.length === 3 && Math.max(...iP) < Math.min(...iS) && iP[2] - iP[0] === 2 && ev[iP[0]].front3n === 3, `the three powder events in a row, then the statuses (${iP} / ${iS})`); }
+{ const app = rd('arena_app.js'), fxh = rd('bramblewood-fx-h.js');
+  ok(/ev\.type==='powder'\) base = \(ev\.front3n > 1 && ev\.front3 < ev\.front3n - 1\) \? 0 : 620/.test(app), 'delayForEvent: 0 ms inside a set, 620 after its last');
+  ok(/quiet: ev\.front3 > 0/.test(fxh) && /if\(!o\.quiet\) snd\('sporePuff'/.test(fxh) && /String\(ev\.attUid\) \+ '>' \+ ev\.targetUid/.test(fxh), 'FX.H: one sporePuff cue a set; a dodge thins the right puff');
+  ok(/at the three enemies in front \(none there: the nearest; POWDER2/.test(app), 'the editor comment names the three in front'); }
+
 // ---- 7. texts, docs ----
 const T = require('../bramblewood-texts.js').TEXT;
 ['ui.sk-sleep-powder', 'ui.sk-poison-powder', 'ui.sk-paralysis-powder'].forEach(k=> ok(/the 3 enemies in front[,.]/.test(T[k]) && T[k].split(/\s+/).length < 20, `${k}: the three in front, under 20 words`));
