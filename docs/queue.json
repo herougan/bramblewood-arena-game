@@ -1680,6 +1680,20 @@
    "updated": "2026-12-19T02:03:47",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "FIELDFIX1",
+   "kind": "package",
+   "branch": "fieldfix1",
+   "worktree": "/home/claude/wt-fieldfix1",
+   "agent": "",
+   "brief": "/home/claude/briefs/fieldfix1.md",
+   "log": "/home/claude/wt-fieldfix1/.agent.log",
+   "status": "running",
+   "started": "2026-12-19T02:11:29",
+   "updated": "2026-12-19T02:11:29",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
