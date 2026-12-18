@@ -37,14 +37,14 @@ async function browser(){
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
   if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
   const b = await pw.chromium.launch({executablePath: EXE});
-  const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
+  const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_layout','LAYOUT'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
   try{
-    for(const dark of [false, true]){
-      const tag = dark ? 'dark' : 'light';
+    for(const L of ['B', 'A']) for(const dark of [false, true]){ // 2026-12-18 (UIUX1-A): both frames
+      const tag = L + ' ' + (dark ? 'dark' : 'light');
       const ctx = await b.newContext({viewport: {width: 1280, height: 860}, colorScheme: dark ? 'dark' : 'light', reducedMotion: dark ? 'reduce' : 'no-preference'});
       await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
       const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
-      await pg.addInitScript(INIT);
+      await pg.addInitScript(INIT.replace('LAYOUT', L));
       await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 90000});
       await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(3000);
       await pg.evaluate("(()=>{ try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} })()");
@@ -67,7 +67,7 @@ async function browser(){
       // focus ring colour on a button that sits on a light or dark surface (the top bar's own gold ring is on wood)
       await pg.evaluate("switchTab('codex')"); await pg.waitForTimeout(1200);
       const want = await pg.evaluate("(()=>{ const probe = document.createElement('i'); probe.style.color = getComputedStyle(document.documentElement).getPropertyValue('--focus-ring'); document.body.appendChild(probe); const w = getComputedStyle(probe).color; probe.remove(); return w; })()");
-      await pg.evaluate("document.getElementById('pageBackBtn').focus()");
+      await pg.evaluate(L === 'A' ? "document.querySelector('#nav3Tabs [data-n3=\"shop\"]').focus()" : "document.getElementById('pageBackBtn').focus()");
       const col2 = await pg.evaluate("(()=>{ const c = getComputedStyle(document.activeElement); return [c.outlineColor, c.outlineStyle, c.outlineWidth]; })()");
       ok(col2[1] === 'solid' && col2[0] === want, `${tag}: a focused page button gets the --focus-ring outline (${col2} vs ${want})`);
       // reduced motion (dark run emulates it)
@@ -77,10 +77,10 @@ async function browser(){
       }
       // Escape closes the settings panel and gives focus back
       await pg.evaluate("switchTab('home')"); await pg.waitForTimeout(800);
-      await pg.evaluate("(()=>{ const b = document.querySelector('[id^=settingsBtn]'); b.focus(); b.click(); })()"); await pg.waitForTimeout(900);
+      if(L === 'A') await pg.click('#nav3Tabs [data-n3="settings"]'); else await pg.evaluate("(()=>{ const b = document.querySelector('[id^=settingsBtn]'); b.focus(); b.click(); })()"); await pg.waitForTimeout(900);
       ok(await pg.evaluate("(()=>{ const p = document.getElementById('settingsPanel'); return !!p && !p.hidden && p.contains(document.activeElement) && p.getAttribute('role') === 'dialog'; })()"), `${tag}: settings opens as a dialog with focus inside`);
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(700);
-      ok(await pg.evaluate("(()=>{ const p = document.getElementById('settingsPanel'); return !p || p.hidden || !p.getClientRects().length; })()") && await pg.evaluate("document.activeElement && document.activeElement.id === 'settingsBtn'"), `${tag}: Escape closes settings and focus returns to the gear`);
+      ok(await pg.evaluate("(()=>{ const p = document.getElementById('settingsPanel'); return !p || p.hidden || !p.getClientRects().length; })()") && await pg.evaluate("document.activeElement && (document.activeElement.id === 'settingsBtn' || document.activeElement.dataset.n3 === 'settings')"), `${tag}: Escape closes settings and focus returns to the gear`);
       // a dialog opened from a control that is rebuilt while the dialog is open: focus finds the rebuilt control (by id, and by aria-label)
       for(const by of ['id', 'label']){
         await pg.evaluate(`(()=>{ document.querySelectorAll('.a11y2-t').forEach(e=> e.remove());

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 2026-12-04 (package NAV3): the three switchable layouts (Settings > Layout: A bottom tabs, B top bar default, C home tiles).
+// 2026-12-04 (package NAV3): the three switchable layouts (Settings > Layout: A bottom tabs, B top bar, A is the default since UIUX1-A, C home tiles).
 //   1. files: NAV3 blocks, the Settings select, the 6 TX keys in all 12 packs, default B
 //   2. per layout at 390 px: every destination has a visible control, the bar is identical across pages, nothing overlaps or sits under 12 px,
 //      the frame's own buttons reach their pages; a fight shows its actions (A and C: the bottom bar with a double-tap quit; B: the HUD row)
@@ -11,7 +11,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x'
 
 const app = rd('arena_app.js'), tpl = rd('arena_template.html');
 ok(/\/\/ NAV3:BEGIN[\s\S]*function nav3Layout\(\)[\s\S]*\/\/ NAV3:END/.test(app) && /\/\* NAV3:BEGIN[\s\S]*\/\* NAV3:END \*\//.test(tpl), 'NAV3 blocks in the game and the template');
-ok(/id="layoutSelect"/.test(tpl) && /v === 'A' \|\| v === 'C' \? v : 'B'/.test(app), 'the Settings Layout select; B is the default');
+ok(/id="layoutSelect"/.test(tpl) && /v === 'B' \|\| v === 'C' \? v : 'A'/.test(app), 'the Settings Layout select; A is the default (UIUX1-A)');
 { const T = rd('bramblewood-texts.js'); const keys = ['road', 'cards', 'layout-a', 'layout-b', 'layout-c', 'quit-again'].map(k=> 'ui.nav3-' + k);
   ok(keys.every(k=> T.includes('"' + k + '"')), 'the 6 TX keys');
   const en = keys.map(k=> (T.match(new RegExp('"' + k + '": "([^"]*)"')) || [])[1]);
@@ -48,7 +48,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       ok(Object.values(home).every(Boolean), tag + 'Home reaches Play, Arena, Raid, Camp, Shop, Codex, Profile, Achievements ' + JSON.stringify(home));
       ok(await pg.evaluate(vis('#settingsBtn')) || L === 'A', tag + 'Settings button in the bar');
       if(L === 'A'){
-        for(const k of ['home', 'road', 'cards', 'arena', 'forge']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), tag + 'tab ' + k + ' visible');
+        for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), tag + 'tab ' + k + ' visible');
         const h = await pg.evaluate(()=> { const r = document.getElementById('nav3Tabs').getBoundingClientRect(); return Math.round(innerHeight - r.top); });
         ok(h >= 56 && h <= 100, tag + 'tab bar 56 px plus the safe area (' + h + ')');
         const st = await pg.evaluate(()=> Math.round(document.querySelector('.topbar').getBoundingClientRect().height)); ok(st === 44 || st === 45 || st === 46, tag + 'strip about 44 px on Home (' + st + ')');
@@ -60,7 +60,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
         await pg.evaluate(()=>{ try{ cos2CloseWardrobe(); }catch(e){} });
         await pg.click('#nav3Avatar'); await pg.click('#nav3Menu [data-i="2"]'); await pg.waitForTimeout(400); ok(await pg.evaluate(()=> !document.getElementById('settingsPanel').hidden), tag + 'avatar menu: Settings opens');
         await pg.evaluate(()=> document.getElementById('settingsBtn').click());
-        const seq = [['road', "currentTab === 'play' && playSubTab === 'conquest'"], ['cards', "currentTab === 'codex' && codexSubTab !== 'forge'"], ['arena', "currentTab === 'play' && playSubTab === 'arena'"], ['forge', "currentTab === 'codex' && codexSubTab === 'forge'"], ['home', "currentTab === 'home'"]];
+        const seq = [['road', "currentTab === 'play' && playSubTab === 'conquest'"], ['camp', "currentTab === 'deck'"], ['shop', "currentTab === 'shop'"], ['home', "currentTab === 'home'"]];
         for(const [k, cond] of seq){ await pg.click(`#nav3Tabs [data-n3="${k}"]`); await pg.waitForTimeout(900); ok(await pg.evaluate(cond), tag + 'tab ' + k + ' goes there'); ok(await pg.evaluate(`document.querySelector('#nav3Tabs [data-n3="${k}"]').classList.contains('is-here')`), tag + 'tab ' + k + ' is raised there'); }
       } else {
         for(const id of ['energyPill', 'accountChip']) ok(await pg.evaluate(vis('#' + id)), tag + id + ' in the bar');
@@ -111,8 +111,8 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       }
       await pg.close();
     }
-    // ---- wide screens: A's rail (92 px from 900, 224 px from 1300), no horizontal scroll
-    for(const [w, rail] of [[1024, 92], [1440, 224]]){
+    // ---- wide screens: A's rail (92 px from 768, 224 px from 1200), no horizontal scroll
+    for(const [w, rail] of [[768, 92], [1024, 92], [1440, 224]]){
       const pg = await open('A', w); await go(pg, "switchTab('codex')");
       const r = await pg.evaluate(()=>{ const t = document.getElementById('nav3Tabs').getBoundingClientRect(), tb = document.querySelector('.topbar-wrap').getBoundingClientRect(); return {railW: Math.round(t.width), railLeft: Math.round(t.left), barLeft: Math.round(tb.left), sw: document.documentElement.scrollWidth, iw: innerWidth}; });
       ok(r.railW === rail && r.railLeft === 0 && r.barLeft === rail && r.sw <= r.iw, `[A] ${w}: left rail ${rail} px, the bar starts after it (${JSON.stringify(r)})`);
