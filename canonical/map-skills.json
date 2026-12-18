@@ -883,39 +883,31 @@
    "name": "Wolfsbane Tundra",
    "ownerPicks": [],
    "added": [
-    "Pack",
-    "Embolden",
-    "Ice Arrow"
+    "Pack Howl",
+    "Bola"
    ],
    "featured": [
-    "Pack",
-    "Embolden",
-    "Ice Arrow"
+    "Pack Howl",
+    "Bola"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the wolf pack rallies",
-   "thematicAdditions": [
-    "Pack"
-   ]
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
   },
   "mi": {
    "number": 44,
    "name": "The Ice Hollow",
    "ownerPicks": [],
    "added": [
-    "Embrittle",
-    "Ice Bolt",
-    "Ice Dart"
+    "Electricity"
    ],
    "featured": [
-    "Embrittle",
-    "Ice Bolt",
-    "Ice Dart"
+    "Electricity"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "cold makes things brittle; icicles",
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
    "thematicAdditions": []
   },
   "m22": {
@@ -923,58 +915,46 @@
    "name": "Rimefire Springs",
    "ownerPicks": [],
    "added": [
-    "Regenerate",
-    "Injured",
-    "Fire Dart"
+    "Heat"
    ],
    "featured": [
-    "Regenerate",
-    "Injured",
-    "Fire Dart"
+    "Heat"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the hurt come to heal; geysers spit",
-   "thematicAdditions": [
-    "Regenerate"
-   ]
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
   },
   "m10": {
    "number": 46,
    "name": "Eyrie Heights",
    "ownerPicks": [],
    "added": [
-    "Mountain Climber",
-    "Carrion",
-    "Enfeeble"
+    "Decay",
+    "Backstab"
    ],
    "featured": [
-    "Mountain Climber",
-    "Carrion",
-    "Enfeeble"
+    "Decay",
+    "Backstab"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "vultures; thin air",
-   "thematicAdditions": [
-    "Mountain Climber"
-   ]
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
   },
   "mbb": {
    "number": 47,
    "name": "Bamboo Forest",
    "ownerPicks": [],
    "added": [
-    "Gorge",
-    "Serrated Dart"
+    "Rainmaker"
    ],
    "featured": [
-    "Gorge",
-    "Serrated Dart"
+    "Rainmaker"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "pandas; bamboo darts",
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
    "thematicAdditions": []
   },
   "mcm": {
@@ -982,18 +962,16 @@
    "name": "The Caravan Market",
    "ownerPicks": [],
    "added": [
-    "Barter",
-    "Prospecting",
-    "Bounty"
+    "Usurper",
+    "Coffee"
    ],
    "featured": [
-    "Barter",
-    "Prospecting",
-    "Bounty"
+    "Usurper",
+    "Coffee"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "Gold starts here",
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
    "thematicAdditions": []
   },
   "mo": {
@@ -1001,18 +979,14 @@
    "name": "The Old Bramble",
    "ownerPicks": [],
    "added": [
-    "Wither",
-    "Harbinger",
-    "Smoke Bomb"
+    "Assault"
    ],
    "featured": [
-    "Wither",
-    "Harbinger",
-    "Smoke Bomb"
+    "Assault"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "decay and omens in the fog",
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
    "thematicAdditions": []
   },
   "mwg": {
@@ -1336,6 +1310,40 @@
     "phase": "exempt",
     "lists": {}
    }
+  },
+  "m23": {
+   "number": 41,
+   "name": "The Goldfeather Siege",
+   "ownerPicks": [],
+   "added": [
+    "Pitchfork"
+   ],
+   "featured": [
+    "Pitchfork"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
+  },
+  "m24": {
+   "number": 42,
+   "name": "Goldfeather Keep",
+   "ownerPicks": [],
+   "added": [
+    "Hoard",
+    "Stem",
+    "Armourer"
+   ],
+   "featured": [
+    "Hoard",
+    "Stem",
+    "Armourer"
+   ],
+   "ridesAlong": "",
+   "placeholders": [],
+   "why": "MAPS4060 proposal (2026-12-18): Maps 41-49 premieres from built skills on their own cards (BAND1-1 arc); was a copy of skills that premiered on Maps 21-40",
+   "thematicAdditions": []
   }
  }
 }
