@@ -7379,8 +7379,7 @@
           "bleed": 3
         }
       }
-    },
-    "unattainable": true
+    }
   },
   {
     "id": "clownfish-scout",
@@ -8627,8 +8626,7 @@
       "10": {
         "health": 2
       }
-    },
-    "unattainable": true
+    }
   },
   {
     "id": "fire-drake-hatchling",
@@ -9705,7 +9703,6 @@
   },
   {
     "id": "trickster-fox",
-    "unattainable": true,
     "name": "Trickster Fox",
     "icon": "\ud83e\udd8a",
     "cost": 1,
@@ -9737,7 +9734,7 @@
     "source": {
       "kind": "pack",
       "tier": 4,
-      "map": "mt"
+      "map": "m6"
     },
     "creatorNote": "2026-10-19 (card pass, package CB): source: 16-2 Pinecone Drop (skirmish, The Pinewood Taiga) (it fights there; 3 fight(s) field it). 2026-10-19 retune (v5 L/10): was 3/7 (well under: 2A+H+S 43.8% -> 70.8% of N 29.66). 2026-10-19 halve (BF5): was 5/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/5. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 2/11 -> 2/12. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/12 -> 3/9 (Level 10 2/15 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 113%! L3 105%! L10 98%.",
     "levelBonus": {
@@ -24620,7 +24617,6 @@
     },
     "wait": 1,
     "cost": 1,
-    "unattainable": true,
     "source": {
       "kind": "pack",
       "tier": 1
@@ -26016,7 +26012,7 @@
     "icon": "\ud83e\udeb2",
     "cost": 0,
     "wait": 0,
-    "attack": 1,
+    "attack": 2,
     "health": 4,
     "rarity": "uncommon",
     "locked": true,
@@ -26037,10 +26033,10 @@
     "art": "art/cards/dung-beetle.png",
     "source": {
       "kind": "pack",
-      "tier": 1,
-      "map": "mtr"
+      "tier": 6,
+      "map": "m10"
     },
-    "creatorNote": "2026-10-19 (card pass, package CB): source: 7-1 Spore Drift (skirmish, The Morel Hollow) (it fights there; 2 fight(s) field it). 2026-10-19 retune (v5 L/10): was 1/4 (well under: 2A+H+S 30.1% -> 73.1% of N 23.25). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-28 BAL7 M1 re-balance (contribution 14.8, +16.7 vs its band): 2/7 -> 1/5. 2026-11-02 BAL12 rar1: RAR-1 (owner 20:19): Common -> Uncommon 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/7 -> 1/4); use L1 91% L3 84% L10 80%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtr list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 67% L3 63% L10 60% -> L1 67% L3 63% L10 64%; 1/4 -> 1/4; levelBonus 5:0/0 8:0/0 10:0/0 -> 4:0/1 5:0/0 8:0/0 10:0/0 (skills and their levels kept).",
+    "creatorNote": "2026-10-19 (card pass, package CB): source: 7-1 Spore Drift (skirmish, The Morel Hollow) (it fights there; 2 fight(s) field it). 2026-10-19 retune (v5 L/10): was 1/4 (well under: 2A+H+S 30.1% -> 73.1% of N 23.25). 2026-10-19 halve (BF5): was 3/10. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/5. 2026-10-28 BAL7 M1 re-balance (contribution 14.8, +16.7 vs its band): 2/7 -> 1/5. 2026-11-02 BAL12 rar1: RAR-1 (owner 20:19): Common -> Uncommon 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 1/5 -> 1/4 (Level 10 1/7 -> 1/4); use L1 91% L3 84% L10 80%. 2026-12-13 (SKMAP2-CARDS, owner table 12-13): placed on the mtr list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 67% L3 63% L10 60% -> L1 67% L3 63% L10 64%; 1/4 -> 1/4; levelBonus 5:0/0 8:0/0 10:0/0 -> 4:0/1 5:0/0 8:0/0 10:0/0 (skills and their levels kept). 2026-12-18 (MAPS4060-DATA1): now Eyrie Heights' own card (source mtr -> m10, pack tier 6; Decay premiere on Map 46), 1/4 was under its band at Map 46 (12.8 of N 24.8, floor 14.9); 1/4 -> 2/4 (15.8), levelBonus kept.",
     "levelBonus": {
       "4": {
         "health": 1
@@ -27512,7 +27508,6 @@
     "numericId": 526,
     "uuid": "2ef16e96-c4e3-4218-9778-dd4990ad5a1f",
     "id": "buzzed-chipmunk",
-    "unattainable": true,
     "name": "Buzzed Chipmunk",
     "icon": "\u2615",
     "cost": 1,
@@ -27534,7 +27529,7 @@
     "source": {
       "kind": "pack",
       "tier": 1,
-      "map": "mw"
+      "map": "mcm"
     },
     "flavor": "Third cup. Fourth? Who is counting. Not the chipmunk.",
     "art": "art/cards/buzzed-chipmunk.png",
@@ -43452,7 +43447,6 @@
       "map": "m6"
     },
     "kind": "baby",
-    "unattainable": true,
     "levelBonus": {
       "3": {
         "health": 1
@@ -49558,8 +49552,6 @@
     "flavor": "It reads a yeti track like a letter: how big, how hungry, how long ago.",
     "numericId": 9215,
     "uuid": "7cd554f5-51c8-5097-987c-ae5bfebd0176",
-    "awaitingSource": true,
-    "unattainable": true,
     "creatorNote": "2026-11-07 (package CONTENT17, owner 23:55: \"More Claude recommendations per map ... I can't fit arrow-ers in Maps 0-20 much ... where are the yeti hunters?\"): unlisted Claude pick; proposed home Wolfsbane Tundra (Map 17 term), shown in that map's Map cards window under Claude New (canonical/claude-new-cards.json content17). Priced with the budget (tools/skill_costs.js budget, Level 1, rarity uncommon, map term Map 17): S 6.60, N 25.01, 2A + H + S 23.60: 2/11. Ranged (canonical/skill-delivery.json). Skills from existing keywords only. Art: the emoji until drawn; prompt in docs/art-style-prompts.md (CONTENT17). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 2/11 -> 3/8 (Level 10 2/13 -> 3/10); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 112%! L3 105%! L10 98%.",
     "art": "art/cards/yeti-tracker.png",
     "levelBonus": {
@@ -49574,6 +49566,11 @@
       "10": {
         "health": 1
       }
+    },
+    "source": {
+      "kind": "pack",
+      "tier": 4,
+      "map": "m6"
     }
   },
   {
@@ -50922,8 +50919,7 @@
           "ambush": 2
         }
       }
-    },
-    "unattainable": true
+    }
   },
   {
     "id": "secretary-bird-stomper",

@@ -1,0 +1,51 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-18T06:17:45.224Z",
+ "finished": "2026-12-18T06:17:49.638Z",
+ "durationSec": 4.4,
+ "args": [
+  "--dry",
+  "--ids=dung-beetle"
+ ],
+ "head": "3f3c9a7f9",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "eb6145d399",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 799,
+  "pushed out": 5,
+  "rule-clean": 0,
+  "flagged": 1,
+  "out of play (not touched)": 0,
+  "outside before (left)": 130,
+  "applied": 0
+ },
+ "changed": [],
+ "flagged": [
+  {
+   "id": "worker-ant",
+   "why": "held: RECOST1-5 (owner: hold them) (1/4, use 1.1)",
+   "proposal": null
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-18-1417.json"
+}
