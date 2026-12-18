@@ -385,6 +385,7 @@ run node tests/eng37-2026-11-08.js   # 2026-11-08 (package ENG37, owner 09:27 #1
 # browser check for package ENG37: python3 tests/e2e/eng37_2026_11_08.py (needs Playwright; not run by run.js): the editor's Shield: Armor / Shell: when rows, a Reach diagonal strike in a Gannet Cliffs match; screenshots in tests/out/screens/eng37/
 run node tests/content18-2026-11-08.js   # 2026-11-08 (package CONTENT18, owner 10:52 #8 #12 #14, 09:27 #7): nine shooters (one per element, on no list, in budget), a Starpath-only card mark on each Wildpaths trail (Epic+, source starpath, granted on learning), the Canopy Bower (Rainforest / Savanna +1/+2) in The Canopy's fights, canopy fields, texts in 12 packs, art prompts
 # browser check for package CONTENT18: python3 tests/e2e/content18_2026_11_08.py (needs Playwright; not run by run.js): a star path card mark learned (the card granted, the Codex pill), the Canopy Bower in a Canopy fight; screenshots in tests/out/screens/content18/
+run node tests/eval2-2026-12-18.js   # 2026-12-18 (package EVAL2 review): docs/balance/eval2/fave-decks.json: 8 decks a map, each 20 legal cards within the copy caps, the leader out of the deck, every prepared variant 20 cards (tools/eval2/fave_decks.js check, about 3 s)
 if [[ $fail == 0 ]]; then echo "ALL PASSED"; else echo "SOME SUITES FAILED"; fi
 run python3 tools/ci/check_skills.py   # 2026-12-14 (package HOOKS1): skill-file rules (frontmatter, kebab name = folder, description <= 1024 and no angle brackets, known keys); tests/run.js runs it inside tests/hooks1-2026-12-14.js
 exit $fail

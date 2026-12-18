@@ -1381,9 +1381,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/ballist1.md",
    "log": "/home/claude/wt-ballist1/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T10:55:46",
-   "updated": "2026-12-18T13:14:14",
+   "updated": "2026-12-18T13:21:42",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1395,11 +1395,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/eval2.md",
    "log": "/home/claude/wt-eval2/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T11:35:09",
-   "updated": "2026-12-18T11:35:09",
+   "updated": "2026-12-18T13:42:36",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "BUDGET11",
@@ -1409,11 +1409,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/budget11.md",
    "log": "/home/claude/wt-budget11/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T12:02:53",
-   "updated": "2026-12-18T12:02:53",
+   "updated": "2026-12-18T13:38:39",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "FIELDKINDS1",
@@ -1426,6 +1426,20 @@
    "status": "running",
    "started": "2026-12-18T13:00:51",
    "updated": "2026-12-18T13:00:51",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "MAPS4060-DATA1",
+   "kind": "package",
+   "branch": "maps4060-data1",
+   "worktree": "/home/claude/wt-maps4060data1",
+   "agent": "",
+   "brief": "/home/claude/briefs/maps4060-data1.md",
+   "log": "/home/claude/wt-maps4060data1/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T13:22:33",
+   "updated": "2026-12-18T13:22:33",
    "last_log_line": "",
    "review": ""
   }

@@ -35,6 +35,10 @@ on:
         description: 'Last map measured (20 = the tuned road, Maps 0-20 and their side maps; 40 = Maps 0-40, owner 12-16 22:50)'
         required: false
         default: '20'
+      args:
+        description: 'More measure flags, e.g. "--ref=fave --bite" (EVAL2: the Fave set and the field bite); empty = the Map reference'
+        required: false
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -46,6 +50,7 @@ env:
   SEED: ${{ inputs.seed }}
   ONLY: ${{ inputs.only }}
   MAXMAP: ${{ inputs.maxmap || '20' }} # 2026-12-16 (BALROAD10): pushes and runs without the input keep Maps 0-20
+  ARGS: ${{ inputs.args }} # 2026-12-18 (package EVAL2): e.g. --ref=fave --bite; word-split into flags, never evaluated
   TAG: ${{ inputs.tag || (github.event_name == 'push' && format('main-{0}', github.sha) || format('ci-{0}', github.run_number)) }}
 jobs:
   measure:
@@ -66,7 +71,7 @@ jobs:
           SEED=${SEED:-$((100000 + GITHUB_RUN_NUMBER * 14801))} # 2026-12-16 (BALROAD9 review): a fresh seed each run, the same in every shard
           rm -f "docs/balance/skirmish-pass-$TAG.jsonl"
           node tools/skirmish_pass.js measure "$GAMES" "${{ matrix.shard }}" "$NSHARDS" --maxmap="$MAXMAP" --tag="$TAG" \
-            --seed=$SEED ${ONLY:+--only=$ONLY}
+            --seed=$SEED ${ONLY:+--only=$ONLY} $ARGS
           touch "docs/balance/skirmish-pass-$TAG.jsonl"
           mkdir -p part && mv "docs/balance/skirmish-pass-$TAG.jsonl" "part/${{ matrix.shard }}.jsonl"
       - uses: actions/upload-artifact@v4
