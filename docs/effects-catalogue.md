@@ -2001,6 +2001,9 @@ Owner 11-17 23:14 / 23:36 (OWN-1117-2, REDESIGN3-1). Code: `bramblewood-fx-h.js`
 | 2026-11-17 | Vulnerable / Feeble tokens given (`statusFx` rend / enfeeble) and used (vulnHit / feebleHit) | a float ("💔 Vulnerable", "🪶 Feeble"; "💔 ×2", "🪶 ×½" as one is used) and a 💔 / 🪶 badge with the count; the damage number's 💢 mark on a doubled hit | `exposeTone` | live |
 | 2026-11-17 | Grant (`statusFx` grant) | "🎁 <skill>" floats on the unit, as Grant {skill} N's | `rallyTone` | live |
 
+## 2026-12-19 (package POWDER2): a puff at each of the three in front
+Owner 12-19 02:58: "Powder attacks btw, are different from bolts - they attack surrounding enemies. (aka front 3)". The engine sends one `powder` event a target (the one facing it first, then left, right), each with `front3` 0 / 1 / 2 (absent for the lone puff at the nearest). The app plays each as POWDER1's puff, one 0.62 s beat after another (`delayForEvent`); a `front3` 1 / 2 event at a 0 ms beat would puff the three at once (an `arena_app.js` change, not made here). Check: `tests/powder2-2026-12-19.js`.
+
 ## 2026-11-17 (package POWDER1): the powders' spore puff
 Owner 11-17 17:32 (OWN-1117-1): "Status Powder: Start with Sleeping Powder and Poison Powder for now. Powders would be Speed -1 actions." Code: section 6 of `bramblewood-fx-h.js` (`FX.H.powderPuff`, `powder1Event` from `FX.H.onEvent`); the engine's `powder` event (`fireShotsOf`), a 0.62 s beat in `delayForEvent` and a log line in `arena_app.js`. Transform / opacity only, no filter or blend mode; reduced motion and Effects None draw nothing (the status mark still shows). Lab: `tools/effects-lab/manifest/h.js` (`sk-sleep-powder`, `sk-poison-powder`). Check: `tests/powder1-2026-11-17.js`.
 
