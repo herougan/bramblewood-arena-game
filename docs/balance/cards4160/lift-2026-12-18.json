@@ -1,0 +1,142 @@
+{
+ "_about": "CARDS4160 (2026-12-18, BALROAD16 rule; owner 12-17 \"overbalance the cards there a bit\"): 10 cards first met on Maps 46-49 lifted to about N x (1 + 0.004 x (map - 20)), at most +15% of 3A+H at every level, each within N; kept where their fights closed on 7300 and 9100 (docs/balance/cards4160/cards4160-2026-12-18.md). Apply: node tools/budget3/apply_2026_12_03.js docs/balance/cards4160/lift-2026-12-18.json",
+ "prices": [],
+ "cards": [
+  {
+   "id": "bamboo-pit-viper",
+   "pkg": "cards4160",
+   "map": 47,
+   "kind": "capped x1.108",
+   "from": {
+    "health": 10
+   },
+   "to": {
+    "health": 12
+   },
+   "note": "3/10 -> 3/12: a capped lift (+11% of 3A+H, CARDS4160, map 47 x1.108), the level table unchanged"
+  },
+  {
+   "id": "bamboo-rat",
+   "pkg": "cards4160",
+   "map": 47,
+   "kind": "capped x1.108",
+   "from": {
+    "health": 11
+   },
+   "to": {
+    "health": 14
+   },
+   "note": "4/11 -> 4/14: a capped lift (+13% of 3A+H, CARDS4160, map 47 x1.108), the level table unchanged"
+  },
+  {
+   "id": "rainmaker-frog",
+   "pkg": "cards4160",
+   "map": 47,
+   "kind": "capped x1.108",
+   "from": {
+    "health": 12
+   },
+   "to": {
+    "health": 15
+   },
+   "note": "4/12 -> 4/15: a capped lift (+12% of 3A+H, CARDS4160, map 47 x1.108), the level table unchanged"
+  },
+  {
+   "id": "red-panda",
+   "pkg": "cards4160",
+   "map": 47,
+   "kind": "capped x1.108",
+   "from": {
+    "health": 9
+   },
+   "to": {
+    "health": 11
+   },
+   "note": "3/9 -> 3/11: a capped lift (+11% of 3A+H, CARDS4160, map 47 x1.108), the level table unchanged"
+  },
+  {
+   "id": "takin",
+   "pkg": "cards4160",
+   "map": 47,
+   "kind": "capped x1.108",
+   "from": {
+    "health": 16,
+    "attack": 4
+   },
+   "to": {
+    "health": 17,
+    "attack": 5
+   },
+   "note": "4/16 -> 5/17: a capped lift (+14% of 3A+H, CARDS4160, map 47 x1.108), the level table unchanged"
+  },
+  {
+   "id": "crown-pretender",
+   "pkg": "cards4160",
+   "map": 48,
+   "kind": "capped x1.112",
+   "from": {
+    "health": 11,
+    "attack": 3
+   },
+   "to": {
+    "health": 11,
+    "attack": 4
+   },
+   "note": "3/11 -> 4/11: a capped lift (+15% of 3A+H, CARDS4160, map 48 x1.112), the level table unchanged"
+  },
+  {
+   "id": "drongo-mocker",
+   "pkg": "cards4160",
+   "map": 48,
+   "kind": "capped x1.112",
+   "from": {
+    "health": 12
+   },
+   "to": {
+    "health": 15
+   },
+   "note": "4/12 -> 4/15: a capped lift (+12% of 3A+H, CARDS4160, map 48 x1.112), the level table unchanged"
+  },
+  {
+   "id": "yeti",
+   "pkg": "cards4160",
+   "map": 46,
+   "kind": "capped x1.104",
+   "from": {
+    "health": 24,
+    "attack": 6
+   },
+   "to": {
+    "health": 27,
+    "attack": 7
+   },
+   "note": "6/24 -> 7/27: a capped lift (+14% of 3A+H, CARDS4160, map 46 x1.104), the level table unchanged"
+  },
+  {
+   "id": "great-horned-owl",
+   "pkg": "cards4160",
+   "map": 46,
+   "kind": "capped x1.104",
+   "from": {
+    "health": 12
+   },
+   "to": {
+    "health": 15
+   },
+   "note": "4/12 -> 4/15: a capped lift (+12% of 3A+H, CARDS4160, map 46 x1.104), the level table unchanged"
+  },
+  {
+   "id": "beetle-grunt",
+   "pkg": "cards4160",
+   "map": 49,
+   "kind": "capped x1.116",
+   "from": {
+    "health": 6
+   },
+   "to": {
+    "health": 7
+   },
+   "note": "2/6 -> 2/7: a capped lift (+8% of 3A+H, CARDS4160, map 49 x1.116), the level table unchanged"
+  }
+ ]
+}
