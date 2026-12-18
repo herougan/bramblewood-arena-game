@@ -1479,9 +1479,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/ref4160.md",
    "log": "/home/claude/wt-ref4160/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T15:57:29",
-   "updated": "2026-12-18T17:15:54",
+   "updated": "2026-12-18T17:20:26",
    "last_log_line": "",
    "review": "SHIP"
   },
