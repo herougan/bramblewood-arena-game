@@ -131,11 +131,8 @@ function put(e, P, pid, id, slot, ev){ const pl = P[pid]; e.debugSpawnCard(P, so
   ['tornado','avalanche','tsunami','dragonLightning','witherTick','hatch'].forEach(t=> ok(src.includes(`case '${t}':`) && src.includes(`ev.type==='${t}'`), `${t}: a log line and a VFX handler`));
   ok(/const FUTURE_MAPS = \[[\s\S]*?id:'dragonic-spire', name:'Dragonic Spire'[\s\S]*?signature:\['dragonLightning','wither'\][\s\S]*?blurb:/.test(src), 'FUTURE_MAPS lists the Dragonic Spire');
   // 2026-10-16 ("Add 1 card for all our no-card skills"): Thunder Lizard and Corpse-flower Beetle carry them, but on no map yet (no source).
-  // 2026-12-16 (TESTDEBT2): the owner's Maps 0-40 table (SKMAP2, 12-13; canonical/map-skills.json) features Wither on Death Valley and The Old Bramble, and SKMAP1 / SKMAP2-CARDS
-  // placed its carriers there; Dragon Lightning is still on no card you can get
-  // 2026-12-18 (TESTFIX1218C): MAPS4060-DATA1 (12-18) gave The Old Bramble (Map 49) its own premiere (Assault) in place of its copied Wither row (Wither premieres
-  // on Death Valley, Map 29; MAPS4060-2); its Wither cards (Strangler Vine, Moonlit Assassin Bug) stay. The rule is the settled one, "no skill shows before its
-  // premiere" (P4): a Wither card's map is the first map the table features Wither on, or a later one
+  // 2026-12-18 (TESTFIX1218C): Wither premieres on Death Valley, Map 29 (the owner's SKMAP2 table); MAPS4060-2 replaced Claude's SKMAP1 Wither row on The Old Bramble; its two Wither cards stay
+  // (rule: no skill before its map, canonical/map-skills.json _about, SKMAP1); Dragon Lightning is still on no card you can get
   const MSK = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'canonical', 'map-skills.json'), 'utf8')).maps;
   const WITHER_MAPS = Object.entries(MSK).filter(([, v])=> (v.featured || []).includes('Wither')).map(([k])=> k), WITHER_FROM = Math.min(...WITHER_MAPS.map(k=> MSK[k].number));
   const witherOk = d=>{ const m = MSK[d.source.map || d.source.id]; return !!m && m.number >= WITHER_FROM; };
