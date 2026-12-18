@@ -1,0 +1,130 @@
+mt 16-5 two-card family mallard-marauder + mallard-halberdier 
+mt 16-6 snowshoe-hare x5 over 4 
+mt 16-7 wolfsbane-harrier not in the fight's pool; two-card family wolfsbane-harrier + timber-wolf-pack 
+mfs 61-1 puffin-diver x5 over 4; puffin-diver x5 
+mfs 61-2 grey-seal-bull x3; ice-petrel in 5 of the map's fights (at most 4) 
+mfs 61-3 lemming-swarm x5 over 4; ice-petrel in 5 of the map's fights (at most 4) 
+mfs 61-4 ice-petrel in 5 of the map's fights (at most 4) 
+mfs 61-5 puffin-diver x4 
+mfs 61-6 ice-petrel in 5 of the map's fights (at most 4); two-card family polar-bear + cave-warlord 
+mfs 61-7 polar-bear not in the fight's pool; ice-petrel in 5 of the map's fights (at most 4); two-card family polar-bear + cave-warlord 
+mtp 62-1 limpet-clinger x3; pincushion-urchin x3; limpet-clinger in 5 of the map's fights (at most 4); the map's decks show 2 wait0 card(s) 
+mtp 62-2 giant-clam x5 over 4; limpet-clinger in 5 of the map's fights (at most 4); the map's decks show 2 wait0 card(s) 
+mtp 62-3 tidepool-trapper-crab x5 over 4; giant-clam x5 over 4; limpet-clinger x2; limpet-clinger in 5 of the map's fights (at most 4); the map's decks show 2 wait0 card(s) 
+mtp 62-4 pincushion-urchin x4; the map's decks show 2 wait0 card(s) 
+mtp 62-5 sea-cucumber not in the fight's pool; pincushion-urchin x4; limpet-clinger x3; 7 non-unique copies; limpet-clinger in 5 of the map's fights (at most 4); the map's decks show 2 wait0 card(s); two-card family shingle-urchin + pincushion-urchin 
+mtp 62-6 moon-jelly x5 over 4; tidepool-trapper-crab x5 over 4; limpet-clinger in 5 of the map's fights (at most 4); the map's decks show 2 wait0 card(s) 
+mtp 62-7 sea-hare x5 over 4; sea-cucumber not in the fight's pool; the map's decks show 2 wait0 card(s) 
+mv 11-A-1 anvil-thrush in 4 of the map's fights (at most 3); the map's decks show 2 wait0 card(s); the map's decks show 0 lumber card(s); the map's decks show 1 status card(s); two-card family anvil-thrush + pinecone-crossbill 
+mv 11-A-2 anvil-thrush in 4 of the map's fights (at most 3); the map's decks show 2 wait0 card(s); the map's decks show 0 lumber card(s); the map's decks show 1 status card(s); two-card family pinecone-crossbill + anvil-thrush 
+mv 11-A-3 snow-leopard not in the fight's pool; anvil-thrush in 4 of the map's fights (at most 3); the map's decks show 2 wait0 card(s); the map's decks show 0 lumber card(s); the map's decks show 1 status card(s) 
+mv 11-A-4 anvil-thrush in 4 of the map's fights (at most 3); the map's decks show 2 wait0 card(s); the map's decks show 0 lumber card(s); the map's decks show 1 status card(s); two-card family anvil-thrush + pinecone-crossbill 
+msr 63-1 leopard-seal in 6 of the map's fights (at most 4) 
+msr 63-2 sea-turtle-elder x3; leopard-seal in 6 of the map's fights (at most 4) 
+msr 63-3 leopard-seal in 6 of the map's fights (at most 4); two-card family voltaic-eel + coral-current-eel 
+msr 63-4 hammerhead-shark x5 over 4 
+msr 63-5 great-barracuda not in the fight's pool; voltaic-eel not in the fight's pool; leopard-seal in 6 of the map's fights (at most 4) 
+msr 63-6 leopard-seal in 6 of the map's fights (at most 4) 
+msr 63-7 leopard-seal in 6 of the map's fights (at most 4) 
+mcq 64-2 gravel-mole x5 over 4 
+mcq 64-3 gravel-mole x5 over 4 
+mcq 64-5 ore-smelter-mole not in the fight's pool 
+mbs 65-2 meerkat-sentry x5 over 4 
+mbs 65-3 meerkat-sentry x5 over 4 
+mbs 65-4 war-hound not in the fight's pool 
+mbs 65-7 golden-pheasant not in the fight's pool 
+mpc 66-1 himalayan-jumping-spider x5 over 4; himalayan-jumping-spider in 6 of the map's fights (at most 4) 
+mpc 66-2 himalayan-jumping-spider x5 over 4; himalayan-jumping-spider in 6 of the map's fights (at most 4) 
+mpc 66-3 skull-vulture x4; himalayan-jumping-spider in 6 of the map's fights (at most 4) 
+mpc 66-4 skull-vulture x4 
+mpc 66-5 himalayan-jumping-spider x5 over 4; mud-dauber-wasp x5 over 4; himalayan-jumping-spider in 6 of the map's fights (at most 4) 
+mpc 66-6 chamois-leaper not in the fight's pool; himalayan-jumping-spider x5 over 4; himalayan-jumping-spider in 6 of the map's fights (at most 4) 
+mpc 66-7 himalayan-jumping-spider x5 over 4; mud-dauber-wasp x5 over 4; horned-lizard x3; himalayan-jumping-spider in 6 of the map's fights (at most 4) 
+mdv 67-1 caustic-scorpion x4; fennec-fox in 5 of the map's fights (at most 4) 
+mdv 67-2 dromedary x4; fennec-fox in 5 of the map's fights (at most 4) 
+mdv 67-3 fennec-fox in 5 of the map's fights (at most 4) 
+mdv 67-4 dromedary x3; fennec-fox in 5 of the map's fights (at most 4) 
+mdv 67-5 tarantula-hawk x5 over 4 
+mdv 67-6 caustic-scorpion x4 
+mdv 67-7 ember-jackal not in the fight's pool; dromedary x4; fennec-fox in 5 of the map's fights (at most 4) 
+mtr 68-2 raven-scout not in the fight's pool; skull-vulture x4; two-card family raven-scout + carrion-crow 
+mtr 68-3 dire-wolf-fossil x5 over 4; two-card family timber-wolf-pack + dire-wolf-fossil 
+mtr 68-4 carrion-crow x5 over 4; sandstorm-roc not in the fight's pool; skull-vulture x4; two-card family raven-scout + carrion-crow 
+mtr 68-5 sandstorm-roc not in the fight's pool; corpse-flower-beetle x3; two-card family grindstone-boar + basalt-boar 
+mtr 68-6 raven-scout not in the fight's pool; timber-wolf-pack not in the fight's pool; two-card family timber-wolf-pack + dire-wolf-fossil 
+mtr 68-7 grindstone-boar not in the fight's pool; raven-scout not in the fight's pool; two-card family basalt-boar + grindstone-boar 
+mbc 69-1 skull-vulture x3 
+mbc 69-2 flagellant-vulture not in the fight's pool; flagellant-vulture x3 
+mbc 69-3 ravenous-wolverine not in the fight's pool; skull-vulture x4; ravenous-wolverine x3; 9 non-unique copies 
+mbc 69-4 flagellant-vulture not in the fight's pool; skull-vulture x3; flagellant-vulture x4; 7 non-unique copies; two-card family ent + night-watchman; two-card family skull-vulture + flagellant-vulture 
+mbc 69-5 ravenous-wolverine not in the fight's pool; ammonite-fossil x5 over 4; ravenous-wolverine x3 
+mbc 69-6 badger-trench-digger x5 over 4; sabretooth-fossil x4 
+mbc 69-7 ent not in the fight's pool; flagellant-vulture not in the fight's pool; flagellant-vulture x4; two-card family ossuary-lammergeier + flagellant-vulture; two-card family ent + night-watchman 
+mrf 27-1 beaver-builder x4 
+mrf 27-2 war-hound not in the fight's pool; war-hound x3; two-card family shieldbearer-hound + war-hound + armored-mastiff 
+mrf 27-3 war-hound not in the fight's pool; beaver-builder x5 over 4; beaver-builder x5 
+mrf 27-4 muskrat-lodgekeeper not in the fight's pool; two-card family turtle-bastion + moat-snapper 
+mrf 27-5 beaver-builder x5 over 4; beaver-builder x5 
+mrf 27-6 war-hound not in the fight's pool; war-hound x3 
+mrf 27-7 two-card family moat-snapper + turtle-bastion 
+mkf 70-1 purple-sea-urchin x3; megalodon-fossil in 5 of the map's fights (at most 4) 
+mkf 70-2 kelpborn-otter x5 over 4; purple-sea-urchin x2 
+mkf 70-3 megalodon-fossil x5 over 4; harbor-seal x3; megalodon-fossil in 5 of the map's fights (at most 4) 
+mkf 70-4 cuttlefish-illusionist not in the fight's pool; octopus-tactician not in the fight's pool; moray-ambusher x4; two-card family glass-octopus + octopus-tactician 
+mkf 70-5 kelpborn-otter x5 over 4; purple-sea-urchin x4; megalodon-fossil in 5 of the map's fights (at most 4) 
+mkf 70-6 megalodon-fossil x5 over 4; harbor-seal x5 over 4; harbor-seal x5; megalodon-fossil in 5 of the map's fights (at most 4) 
+mkf 70-7 moray-ambusher x3; megalodon-fossil in 5 of the map's fights (at most 4); two-card family octopus-tactician + glass-octopus 
+mdd 28-1 kakapo in 6 of the map's fights (at most 4) 
+mdd 28-2 spectral-tarsier x5 over 4; spectral-tarsier in 6 of the map's fights (at most 4); kakapo in 6 of the map's fights (at most 4) 
+mdd 28-3 leaf-chameleon x5 over 4; spectral-tarsier in 6 of the map's fights (at most 4); kakapo in 6 of the map's fights (at most 4) 
+mdd 28-4 poison-dart-frog x5 over 4; spectral-tarsier in 6 of the map's fights (at most 4); kakapo in 6 of the map's fights (at most 4) 
+mdd 28-5 spectral-tarsier in 6 of the map's fights (at most 4); kakapo in 6 of the map's fights (at most 4) 
+mdd 28-6 spectral-tarsier x5 over 4; spectral-tarsier in 6 of the map's fights (at most 4) 
+mdd 28-7 mirrorhide-mutant not in the fight's pool; spectral-tarsier in 6 of the map's fights (at most 4); kakapo in 6 of the map's fights (at most 4) 
+msf 29-1 bullet-ant-sentry x5 over 4; fruit-bat not in the fight's pool; slow-loris x5 over 4; fruit-bat x2; the map's decks show 0 lumber card(s); two-card family aye-aye-prowler + slow-loris 
+msf 29-2 mayfly-dancer not in the fight's pool; the map's decks show 0 lumber card(s) 
+msf 29-3 strangler-fig-sapling not in the fight's pool; the map's decks show 0 lumber card(s); two-card family slow-loris + aye-aye-prowler 
+msf 29-4 fruit-bat not in the fight's pool; kinkajou-lurker not in the fight's pool; fruit-bat x2; kinkajou-lurker x4; the map's decks show 0 lumber card(s) 
+msf 29-5 mayfly-dancer not in the fight's pool; fruit-bat not in the fight's pool; slow-loris x5 over 4; fruit-bat x2; the map's decks show 0 lumber card(s) 
+msf 29-6 chained-binturong not in the fight's pool; the map's decks show 0 lumber card(s) 
+msf 29-7 kinkajou-lurker not in the fight's pool; mayfly-dancer not in the fight's pool; kinkajou-lurker x3; the map's decks show 0 lumber card(s) 
+mbk 71-1 two-card family hollow-belly-rat + dynamite-packrat 
+mbk 71-2 hollow-belly-rat not in the fight's pool; hollow-belly-rat x4 
+mbk 71-3 badger-sapper x4 
+mbk 71-4 marsh-gas-toad x5 over 4 
+mbk 71-5 hollow-belly-rat not in the fight's pool; hollow-belly-rat x4; two-card family dynamite-packrat + hollow-belly-rat 
+mbk 71-6 whip-spider not in the fight's pool; marsh-gas-toad x5 over 4 
+mbk 71-7 marsh-gas-toad x5 over 4 
+mn 8-A-1 stalactite-golem x5 over 4 
+mn 8-A-4 cave-flitter not in the fight's pool 
+mjd 10-B-1 cave-pseudoscorpion x5 over 4; cave-pseudoscorpion in 4 of the map's fights (at most 2) 
+mjd 10-B-2 cave-pseudoscorpion x5 over 4; cave-pseudoscorpion in 4 of the map's fights (at most 2) 
+mjd 10-B-3 cave-pseudoscorpion x5 over 4; blind-cave-fish not in the fight's pool; cave-pseudoscorpion in 4 of the map's fights (at most 2) 
+mjd 10-B-4 cave-cricket x5 over 4; cave-pseudoscorpion x5 over 4; cave-pseudoscorpion in 4 of the map's fights (at most 2) 
+mfj 72-5 two-card family bowhead-whale + beluga 
+mfj 72-6 walrus-icebreaker not in the fight's pool; walrus-icebreaker x2; two-card family frostbitten-wolverine + snow-ermine 
+mfj 72-7 frostbitten-wolverine not in the fight's pool; frost-hare-sprinter x5 over 4; glasswing-moth x5 over 4 
+m21 21-1 stonedrop-vulture in 4 of the map's fights (at most 3); snowcock in 4 of the map's fights (at most 3); the map's decks show 1 status card(s); two-card family mountain-goat-climber + scree-goat 
+m21 21-2 alpine-swift not in the fight's pool; glacier-yak x5 over 4; snowcock x5 over 4; snowcock in 4 of the map's fights (at most 3); the map's decks show 1 status card(s) 
+m21 21-3 snowcock x5 over 4; snowcock in 4 of the map's fights (at most 3); stonedrop-vulture in 4 of the map's fights (at most 3); the map's decks show 1 status card(s) 
+m21 21-4 alpine-swift not in the fight's pool; stonedrop-vulture in 4 of the map's fights (at most 3); snowcock in 4 of the map's fights (at most 3); the map's decks show 1 status card(s) 
+m21 21-5 the map's decks show 1 status card(s); two-card family owl-sentinel + snow-owl-sentinel 
+m21 21-6 alpine-swift not in the fight's pool; stonedrop-vulture in 4 of the map's fights (at most 3); the map's decks show 1 status card(s) 
+m3 19-1 cinder-hornet x5 over 4; the map's decks show 2 cost0 card(s) 
+m3 19-2 the map's decks show 2 cost0 card(s) 
+m3 19-3 pinecone-sapper x5 over 4; the map's decks show 2 cost0 card(s) 
+m3 19-4 caldera-snow-leopard not in the fight's pool; the map's decks show 2 cost0 card(s); two-card family ember-wisp + pumice-beetle 
+m3 19-5 the map's decks show 2 cost0 card(s) 
+m3 19-6 caldera-snow-leopard not in the fight's pool; caustic-scorpion x2; the map's decks show 2 cost0 card(s) 
+m3 m3-c1 the map's decks show 2 cost0 card(s) 
+m11 20-1 deep-cave-troll x5 over 4; the map's decks show 1 lumber card(s); two-card family cataphract-destrier + pack-mule 
+m11 20-2 basalt-boar x5 over 4; yeti-chieftain not in the fight's pool; the map's decks show 1 lumber card(s) 
+m11 20-3 obsidian-scorpion x3; the map's decks show 1 lumber card(s); two-card family bogfire-newt + salamander-pyromancer 
+m11 20-4 basalt-boar x5 over 4; stalactite-golem x5 over 4; the map's decks show 1 lumber card(s) 
+m11 20-5 the map's decks show 1 lumber card(s); two-card family salamander-pyromancer + bogfire-newt 
+m11 20-6 basalt-boar x5 over 4; fumarole-ibex not in the fight's pool; fumarole-ibex x2; the map's decks show 1 lumber card(s); two-card family fumarole-ibex + scree-goat 
+m11 20-7 fumarole-ibex x2; the map's decks show 1 lumber card(s); two-card family fumarole-ibex + scree-goat 
+m11 20-8 the map's decks show 1 lumber card(s); two-card family cataphract-destrier + pack-mule 
+m11 20-9 fumarole-ibex not in the fight's pool; fumarole-ibex x2; the map's decks show 1 lumber card(s); two-card family fumarole-ibex + scree-goat 
+m11 20-10 the map's decks show 1 lumber card(s) 
+151 fights, 129 with breaks
