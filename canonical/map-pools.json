@@ -1626,7 +1626,9 @@
     "otter-riverguard",
     "thornwood-palisade",
     "ember-centipede",
-    "kamchatka-bear"
+    "kamchatka-bear",
+    "snow-owl-sentinel",
+    "quillback-elder"
    ],
    "submaps": {},
    "special": []
@@ -1741,7 +1743,10 @@
     "whale-shark",
     "sea-turtle-elder",
     "electric-ray",
-    "reef-shark"
+    "reef-shark",
+    "narwhal-lancer",
+    "leopard-seal",
+    "colossal-squid"
    ],
    "submaps": {},
    "special": []
@@ -1758,7 +1763,8 @@
     "magpie-collector",
     "ore-smelter-mole",
     "badger-sapper",
-    "pika-hoarder"
+    "pika-hoarder",
+    "tunnel-wyrm"
    ],
    "submaps": {},
    "special": []
@@ -1776,7 +1782,8 @@
     "rockslide-ram",
     "war-hound",
     "armored-mastiff",
-    "ur-elk"
+    "ur-elk",
+    "musk-ox-matriarch"
    ],
    "submaps": {},
    "special": []
@@ -1831,7 +1838,10 @@
     "skull-vulture",
     "bison-bulldozer",
     "corpse-flower-beetle",
-    "booming-bittern"
+    "booming-bittern",
+    "eyrie-warden",
+    "war-panther",
+    "woodland-brawler"
    ],
    "submaps": {},
    "special": []
@@ -1889,7 +1899,9 @@
     "stag-beetle",
     "hollow-belly-rat",
     "badger-sapper",
-    "beetle-battering-ram"
+    "beetle-battering-ram",
+    "stonedrop-vulture",
+    "alpha-howler"
    ],
    "submaps": {},
    "special": []
