@@ -1456,6 +1456,34 @@
    "updated": "2026-12-18T15:48:31",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UIUX1-C",
+   "kind": "package",
+   "branch": "uiux1c",
+   "worktree": "/home/claude/wt-uiux1c",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1c.md",
+   "log": "/home/claude/wt-uiux1c/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T15:57:27",
+   "updated": "2026-12-18T15:57:27",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "REF4160",
+   "kind": "package",
+   "branch": "ref4160",
+   "worktree": "/home/claude/wt-ref4160",
+   "agent": "",
+   "brief": "/home/claude/briefs/ref4160.md",
+   "log": "/home/claude/wt-ref4160/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T15:57:29",
+   "updated": "2026-12-18T15:57:29",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
