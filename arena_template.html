@@ -16877,7 +16877,9 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
 }
 @media (min-width:1200px){ /* the hand: big cards that scale with the window, overlapping a little, fanned */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{--match-card-w:clamp(110px, min(10.3vw, (100dvh - 200px) / 4.9), 260px); --match-card-h:calc(var(--match-card-w) * 1.25); gap:0 !important;}
-  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{flex-wrap:nowrap !important;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row{flex-wrap:nowrap;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row::after{display:none;}
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row .graveyard-pile{order:3; margin-left:12px !important;} #appWrap.in-match:not(.mb2-raid) .bottom-play-row #leaderWidgetWrap{order:4;} /* the Graveyard moves beside the Deck so the hand gets the row's width */
+  #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{flex:1 1 0 !important; min-width:0; order:5; justify-content:center !important; flex-wrap:nowrap !important;}
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip > .card-tile + .card-tile{margin-left:clamp(calc(var(--match-card-w) * -.62), calc((100% - var(--hand-n, 1) * var(--match-card-w)) / max(1, var(--hand-n, 1) - 1)), -10px) !important;}
 }
 @media (min-width:900px){ /* the rails as in the pick: yours on the left, the enemy castle's Health then the tools on the right, Pass big at the bottom right */
