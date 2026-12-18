@@ -6019,5 +6019,10 @@
  "More": "Altro",
  "Search": "Cerca",
  "Filters": "Filtri",
- "Show {n} cards": "Mostra {n} carte"
+ "Show {n} cards": "Mostra {n} carte",
+ "Next stop": "Prossima tappa",
+ "Places": "Luoghi",
+ "Raid boss health {n}%": "Salute del boss del raid {n}%",
+ "Egg hatches in {t}": "L'uovo si schiude tra {t}",
+ "An egg is ready to hatch": "Un uovo è pronto a schiudersi"
 }

@@ -256,15 +256,18 @@ function iconBarHTML(o){
   const btn = (k, extra)=> `<button type="button" class="ib-btn" data-ib="${k}" ${k === 'filters' && o.filters.id ? `id="${o.filters.id}" ` : ''}aria-label="${escapeAttr(lab[k])}" title="${escapeAttr(lab[k])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IB_SVG[k]}</svg>${extra || ''}</button>`;
   return `<div class="ib-bar${o.search && o.search.open ? ' ib-search-open' : ''}">${o.primary ? `<div class="ib-primary">${o.primary}</div>` : ''}<div class="ib-icons">${o.search ? `<span class="ib-search">${o.search.html}</span>${btn('search')}` : ''}${o.sort ? btn('sort') : ''}${o.filters ? btn('filters', o.filters.count ? `<b class="cx-fcount ib-badge">${o.filters.count}</b>` : '') : ''}${o.overflow ? btn('more') : ''}</div></div>`;
 }
+function wireLongPressLabel(b){
+  let t = null, pressed = false;
+  const bubble = ()=>{ pressed = true; const e = document.createElement('div'); e.className = 'ib-bubble'; e.setAttribute('role', 'status'); e.textContent = b.getAttribute('aria-label'); b.appendChild(e); setTimeout(()=> e.remove(), 1400); };
+  b.addEventListener('pointerdown', ()=>{ pressed = false; clearTimeout(t); t = setTimeout(bubble, 450); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev=> b.addEventListener(ev, ()=> clearTimeout(t)));
+  b.addEventListener('contextmenu', e=>{ if(pressed) e.preventDefault(); });
+  return ()=>{ const was = pressed; pressed = false; return was; };
+}
 function wireIconBar(root, h){
-  let pressed = false;
   root.querySelectorAll('.ib-btn').forEach(b=>{
-    let t = null; const k = b.dataset.ib;
-    const bubble = ()=>{ pressed = true; const e = document.createElement('div'); e.className = 'ib-bubble'; e.setAttribute('role', 'status'); e.textContent = b.getAttribute('aria-label'); b.appendChild(e); setTimeout(()=> e.remove(), 1400); };
-    b.addEventListener('pointerdown', ()=>{ pressed = false; clearTimeout(t); t = setTimeout(bubble, 450); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev=> b.addEventListener(ev, ()=> clearTimeout(t)));
-    b.addEventListener('contextmenu', e=>{ if(pressed) e.preventDefault(); });
-    b.addEventListener('click', ()=>{ if(pressed){ pressed = false; return; } if(k === 'search'){ const bar = b.closest('.ib-bar'); bar.classList.toggle('ib-search-open'); const i = bar.querySelector('.ib-search input'); if(bar.classList.contains('ib-search-open') && i) i.focus(); } else if(h && h[k === 'more' ? 'overflow' : k]) h[k === 'more' ? 'overflow' : k](b); });
+    const k = b.dataset.ib, wasLong = wireLongPressLabel(b);
+    b.addEventListener('click', ()=>{ if(wasLong()) return; if(k === 'search'){ const bar = b.closest('.ib-bar'); bar.classList.toggle('ib-search-open'); const i = bar.querySelector('.ib-search input'); if(bar.classList.contains('ib-search-open') && i) i.focus(); } else if(h && h[k === 'more' ? 'overflow' : k]) h[k === 'more' ? 'overflow' : k](b); });
   });
 }
 let filterSheetCur = null;
@@ -2958,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '2764d056b740', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
+const BUILD_ID = '14d2e1144703', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16605,7 +16608,7 @@ function questDoneDrop(n){
   if(!(n > 0)) return;
   questDonePending += n; clearTimeout(questDoneTimer);
   const go = ()=>{ const k = questDonePending; questDonePending = 0; try{ const F = window.FX && window.FX.F; if(!F || !F.errandOffer || reducedMotion() || fxLevel() === 'none') return;
-    const b = document.getElementById('homeQuestsBtn'), on = b && b.offsetParent && currentTab === 'home';
+    const b = (currentTab === 'home' && document.getElementById('homeChipClaim')) || document.querySelector('.topbar-wrap'), on = b && b.offsetParent;
     F.errandOffer(on ? b : null, {text: k > 1 ? `${k} quests done!` : 'Quest done!'}); try{ SoundKit.pageTurn && SoundKit.pageTurn(); }catch(e){} }catch(e){} };
   questDoneTimer = setTimeout(go, (typeof matchState !== 'undefined' && matchState) ? 2200 : 300);
 }
@@ -24856,11 +24859,6 @@ function expeditionAct(a, b){
   else if(a === 'claimpick'){ const id = expeditionClaimPick(Number(v)); if(id) showToast(TX('ui.ex-picked', {name: (referenceBaseDefs()[id] || {}).name || id}), 'good'); else expeditionFail(); }
   else if(a === 'share'){ const run = expeditionLoad().run; if(run){ try{ navigator.clipboard.writeText(run.seed).catch(()=>{}); }catch(e){} showToast(TX('ui.ex-seed', {seed: run.seed}), 'good'); } return; }
   draw();
-}
-function expeditionHomeNoteHTML(){
-  if(!expeditionOpen()) return '';
-  const run = expeditionLoad().run, live = run && !run.over, sub = live ? TX('ui.ex-note-run', {act: run.act, stop: run.pending ? run.row : run.row + 1, hp: run.hp, max: run.maxHp}) : TX('ui.ex-daily');
-  return `<button type="button" class="home-note note-exp" id="homeExpBtn" title="${escapeAttr(TX('ui.ex-title'))}"><i class="pin" aria-hidden="true">📌</i><b>📌 ${escapeHtml(TX('ui.ex-title'))}</b><small>${escapeHtml(sub)}</small></button>`;
 }
 let expGuardSkip = false;
 function expeditionGuardStart(go){
@@ -45005,19 +45003,6 @@ async function forgePrestige(btn){
     return forgeSmithAnimation(beforeHTML, afterHTML, true); }); }catch(e){}
   forgeBusy = false; renderForge();
 }
-function homeTileDetails(){
-  const out = {};
-  try{
-    const p = loadConquestProgress();
-    for(const map of CONQUEST_MAPS){ if(!isMapUnlocked(map, p)) continue; const i = map.nodes.findIndex((n, k)=> n.kind!=='tutorial' && isNodeVisible(map, n, k, p) && !p.completed.includes(conquestNodeId(map.id, n.key))); if(i >= 0){ out.play = `Next: ${map.nodes[i].icon||''} ${map.nodes[i].name}`; out.playMap = map.id;   break; } }
-  }catch(e){}
-  try{ const d = (myDecks||[]).find(x=> x.id===activeDeckId); out.deck = `${(d && d.name) || 'Your deck'} · ⚔ ${mainDeckLevel(myDeckCounts, myLeaderId) || 1}`; }catch(e){}
-  try{ const defs = getCardDefs(), ids = Object.keys(defs).filter(id=> !defs[id].test && !defs[id].token && !isHofVariant(defs[id])); out.codex = (()=>{ const c = collectionStats(); return `${c.owned} / ${c.total} cards`; })(); }catch(e){}
-  try{ const owned = Object.keys(myCardCopies||{}).filter(k=> (myCardCopies[k]||[]).length).length; out.nest = owned ? `${owned} card${owned===1?'':'s'} collected` : 'Win cards to fill it'; }catch(e){}
-  try{ const packs = (typeof SHOP_PACKS_DEFAULT!=='undefined' ? SHOP_PACKS_DEFAULT : []).filter(x=> packOnSale(x) && x.cost && x.cost.gold); if(packs.length){ const c = Math.min(...packs.map(x=> x.cost.gold)); out.shop = `Packs from ${c}\u00a0🍁`; } }catch(e){}
-  try{ const live = liveRaidDefs(); if(live.length) out.raid = live.length >= 2 ? `${live.length} bosses this week` : `This week: ${live[0].name}`; }catch(e){}
-  return out;
-}
 const COMMUNITY_TABS = [['friends','👥', 'Friends'], ['ranking','🏆', 'Ranking'], ['guild','🛡️', 'Guild']];
 function syncCommunityTabs(tab){
   if(tab !== 'friends') try{ npcSuggestRevealed = false; }catch(e){}
@@ -45031,63 +45016,100 @@ function syncCommunityTabs(tab){
   bar.hidden = false;
   bar.querySelectorAll('[data-commtab]').forEach(b=> b.onclick = ()=> switchTab(b.dataset.commtab));
 }
+function homeNextFight(){
+  try{
+    const p = loadConquestProgress();
+    for(const map of mainConquestMaps()){ if(!isMapUnlocked(map, p)) continue;
+      const vis = map.nodes.map((n, k)=> ({n, k})).filter(x=> x.n.kind !== 'tutorial' && isNodeVisible(map, x.n, x.k, p));
+      const at = vis.findIndex(x=> !p.completed.includes(conquestNodeId(map.id, x.n.key)));
+      if(at >= 0){ const all = map.nodes.filter(n=> n.kind !== 'tutorial'), from = all.indexOf(vis[at].n);
+        return {map, node: vis[at].n, stops: all.slice(from, from + 4).map(n=> vis.some(x=> x.n === n) ? n : {hidden: true}), done: at}; } }
+  }catch(e){}
+  return null;
+}
+function homeRibbonHTML(nf){
+  const art = nf.map.id && (MAP_ART_ALIAS[nf.map.id] || nf.map.id), bg = MAP_ART_IDS.has(art) ? `style="background-image:url('${escapeAttr(artUrl('maps/' + art))}')"` : '';
+  return `<section class="hv2-ribbon" ${bg} aria-label="${escapeAttr(nf.map.name || '')}"><ol class="hv2-stops">${nf.stops.map((n, i)=> `<li class="hv2-stop${i === 0 ? ' is-next' : ''}${n.hidden ? ' is-hidden' : ''}"${i === 0 ? ' aria-current="step"' : ''}><span class="hv2-dot" aria-hidden="true">${n.hidden ? '?' : escapeHtml(n.icon || '⚔️')}</span>${n.hidden ? '' : `<b>${escapeHtml(n.name || '')}</b>`}</li>`).join('')}</ol></section>`;
+}
+function fightSheetHTML(map, node, opts){
+  opts = opts || {}; const defs = getCardDefs(), prog = loadConquestProgress(), sum = node.kind === 'tutorial' ? tutorialSummaryNode(node) : node;
+  const shown = conquestDeckRevealed(map, node, prog), done = prog.completed.includes(conquestNodeId(map.id, node.key));
+  const ids = Object.keys(sum.deck || {}).filter(id=> defs[id]).sort((a, b)=> (defs[b].cost || 0) - (defs[a].cost || 0) || ((defs[b].attack || 0) + (defs[b].health || 0)) - ((defs[a].attack || 0) + (defs[a].health || 0))).slice(0, 3);
+  const cards = shown ? ids.map(id=> `<span class="hv2-card" data-defid="${escapeAttr(id)}" data-shown-level="${edShownLevel(sum, id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(edEnemyShownDef(sum, id), {inPlay: true, size: 'compact'})}</span>`).join('') : '<span class="hv2-card hv2-back" aria-hidden="true">?</span>'.repeat(3)  ;
+  const cost = (node.virtual || node.pro) ? 0 : fightEnergyCost(map, node), can = currentEnergy() >= cost;
+  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(TX('ui.uiux1c-next'))} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
+    <div class="hv2-cards">${cards}</div>${node.flavor ? `<p class="hv2-flavor">${escapeHtml(node.flavor)}</p>` : ''}
+    <div class="hv2-reward">${cnpRewardStripHTML(map.id, node, done, null)}</div>
+    <button type="button" class="btn primary hv2-fight home-play home-tile" id="${escapeAttr(opts.id || 'homeFightBtn')}" data-energy-cost="${cost}"${can || opts.label ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr((opts.label || _t(done ? 'Fight again' : 'Fight')) + ' · ' + (opts.sub || cost + '⚡'))}"><span>${escapeHtml(opts.label || _t(done ? 'Fight again' : 'Fight'))} ${opts.label ? '▶️' : '⚔️'}</span>${opts.sub ? `<small>${escapeHtml(opts.sub)}</small>` : ''}</button></section>`;
+}
+function homeReadyCount(){
+  let q = 0, a = 0; try{ q = tabOpen('quests') ? claimableQuestCount() : 0; }catch(e){}
+  try{ if(tabOpen('deck')){ const ctx = achievementContext(); a = ACHIEVEMENT_DEFS.filter(d=>{ const st = achievementStatus(d, ctx); return st.claimable && !st.claimed; }).length; } }catch(e){}
+  return {q, a};
+}
+function homeChipsHTML(){
+  const out = []; const chip = (id, ico, n, label)=> `<button type="button" class="hv2-chip" id="${id}" aria-label="${escapeAttr(label)}"><span aria-hidden="true">${ico}</span><b>${escapeHtml(n)}</b></button>`;
+  try{ if(tabOpen('raid') && featureUnlocked('raid')){ const d = liveRaidDefs()[0]; if(d){ const st = currentRaidStateFor(d), pct = st.total ? Math.max(0, Math.min(100, Math.round(100 * st.remaining / st.total))) : 0; out.push(chip('homeChipRaid', '🐲', pct + '%', TX('ui.uiux1c-chip-raid', {n: pct}))); } } }catch(e){}
+  try{ const eggs = nestState().eggs.filter(e=> e.hatchAt), now = Date.now(); if(eggs.length){ const soon = Math.min(...eggs.map(e=> e.hatchAt)), left = soon - now;
+    out.push(chip('homeChipEgg', '🥚', left <= 0 ? '✓' : fmtCountdown(left), left <= 0 ? TX('ui.uiux1c-chip-egg-ready') : TX('ui.uiux1c-chip-egg', {t: fmtCountdown(left)}))); } }catch(e){}
+  const r = homeReadyCount(), n = r.q + r.a; if(n) out.push(chip('homeChipClaim', '🎁', String(n), TX('ui.uiux1c-chip-claim', {n})));
+  return out.length ? `<div class="hv2-chips">${out.join('')}</div>` : '';
+}
+function homeTrayHTML(places){
+  const sp = {arena: 'arena', raid: 'raid', dungeon: 'dungeon', camp: 'nest', shop: 'market', forge: 'forge'};
+  return `<nav class="hv2-tray" aria-label="${escapeAttr(TX('ui.uiux1c-places'))}">${places.map(p=> `<button type="button" class="hv2-place" ${p.id ? `id="${p.id}"` : `data-hometab="${p.tab}"`} aria-label="${escapeAttr(p.label)}" title="${escapeAttr(p.label)}">${areaSpriteHTML(sp[p.art], p.ico)}</button>`).join('')}<button type="button" class="hv2-place hv2-more" id="homeMoreBtn" aria-label="${escapeAttr(TX('ui.uiux1a-more'))}" title="${escapeAttr(TX('ui.uiux1a-more'))}"><span aria-hidden="true">⋯</span></button></nav>`;
+}
+function homePlaces(){
+  const r = homeReadyCount(), out = [], community = ['friends', 'ranking', 'guild'].filter(t=> tabOpen(t)), add = (k, ico, label, n, go, clear)=> out.push({k, ico, label, n, go, clear});
+  if(expeditionOpen()) add('exp', '📌', TX('ui.ex-title'), 0, ()=>{ expView = 'front'; homeGo('play', 'expedition'); });
+  if(tabOpen('quests')) add('quests', '📌', 'Notices', r.q, ()=> openQuestsModal(), r.q > 0);
+  if(tabOpen('deck')) add('achv', '🏆', 'Achievements', r.a, ()=> homeGo('achievements'));
+  if(featureUnlocked('tavern')) add('tavern', '🍺', 'The Tavern', 0, ()=> openTavern());
+  if(community.length) add('comm', '👥', 'Community', 0, ()=> switchTab(community[0]));
+  if(res4TrailOpen()) add('trek', '🚐', TX('ui.res4-trail-name'), 0, ()=> switchTab('trail'));
+  if(featureUnlocked('market')) add('market', '🧺', 'Flea Market', 0, ()=> homeGo('market'));
+  try{ if(tabOpen('raid') && featureUnlocked('raid') && loadDialogueFlags()['raidgate_note']) add('raidgate', '🐲', raidTabLabel(), 0, ()=> homeGo('play', 'raid')); }catch(e){}
+  try{ if(rel2MurgleOpen()) add('murgle', '🐸', 'Murgle Mayhem', 0, ()=>{ conquestSelectedMap = 'm8'; conquestSelectedNodeKey = null; playSubTab = 'conquest'; switchTab('play'); }); }catch(e){}
+  return out;
+}
+function homeV2HTML(o){
+  const nf = homeNextFight(), places = [], add = (tab, art, ico, label)=>{ if(tabOpen(tab)) places.push({tab, art, ico, label}); };
+  if(o.arenaHome) places.push({id: 'homeArenaBtn', art: 'arena', ico: '🏟️', label: _t('Arena')});
+  if(o.raidHome || o.dgHome) places.push({id: 'homeRaidBtn', art: o.raidHome ? 'raid' : 'dungeon', ico: '🐲', label: o.drLabel});
+  if(nav3Layout() === 'C' && tabOpen('forge')) places.push({id: 'homeForgeBtn', art: 'forge', ico: '🔨', label: _t('Forge')});
+  add('deck', 'camp', '⛺', _t('Camp')); add('shop', 'shop', '🛒', _t(merchantsUnlocked().length >= 2 ? 'Shops' : 'Shop')); add('codex', 'codex', '📖', _t('Codex'));
+  const cont = `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" id="homeRejoinBtn"><span>${escapeHtml(_t('Continue'))} ▶️</span><small>${escapeHtml(o.rejoin || '')}</small></button></section>`;
+  const play = o.rejoin ? cont : nf ? fightSheetHTML(nf.map, nf.node)
+    : `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" data-hometab="play"><span>${escapeHtml(_t('Play'))} ⚔️</span></button></section>`;
+  return `<div class="hv2">${nf ? homeRibbonHTML(nf) : ''}${play}${homeChipsHTML()}${homeTrayHTML(places)}</div>`;
+}
 function renderHome(){
   const root = document.getElementById('view-home');
-  const sub = homeTileDetails();
-  const big = (tab, ico, label)=> tabOpen(tab) ? `<button class="btn primary big home-menu-btn home-tile" data-hometab="${tab}"><span class="tab-emoji">${ico}</span><span>${label}</span>${sub[tab] ? `<small class="home-sub">${escapeHtml(sub[tab])}</small>` : ''}</button>` : '';
-  const community = ['friends','ranking','guild'].filter(t=> tabOpen(t));
   const arenaHome = tabOpen('arena') && featureUnlocked('arena');
   const raidHome = tabOpen('raid') && featureUnlocked('raid'), dgHome = dungeonsTabOpen();
   const drLabel = raidHome && dgHome ? TX('ui.nav1-dungeons-raids') : raidHome ? (()=>{ try{ return liveRaidDefs().length >= 2 ? 'Raids' : 'Raid'; }catch(e){ return 'Raid'; } })() : dungeonTabLabel();
-  const arenaTile = `<button class="btn primary big home-menu-btn home-tile" id="homeArenaBtn"><span class="tab-emoji">🏟️</span><span>Arena</span><small class="home-sub">${escapeHtml(sub.arena || 'Quick battles, challenges, ranked')}</small></button>`;
-  const qn = tabOpen('quests') ? claimableQuestCount() : 0;
   const rsnap = (!matchState && loadTutorialDone()) ? loadResumeSnapshot() : null;
   const rejoin = rsnap ? `${(rsnap.conquestNode && rsnap.conquestNode.name) || RESUME_MODE_LABEL[rsnap.mode] || 'Your fight'} · round ${rsnap.round||1}` : '';
   root.innerHTML = `${homeSceneHTML()}
-    <div class="home-menu">
+    <div class="home-menu is-hv2">
       <div class="home-menu-mark">🌰</div>
       <h1 class="home-menu-title">Bramblewood Arena</h1>
       ${levelBadgeHTML()}
       ${''  }
-      ${loadTutorialDone() || adminModeEnabled || devModeEnabled ? `<div class="home-grid">
-        ${rejoin ? `<button class="btn primary big home-menu-btn home-tile home-play is-rejoin" id="homeRejoinBtn"><span class="tab-emoji">▶️</span><span>Continue</span><small class="home-sub">${escapeHtml(rejoin)}</small></button>`
-          : `<button class="btn primary big home-menu-btn home-tile home-play" data-hometab="play"${sub.playMap ? ` data-fix8map="${escapeAttr(sub.playMap)}"` : ''}><span class="tab-emoji">⚔️</span><span>Play</span>${sub.play ? `<small class="home-sub">${textFxHTML(sub.play, 'gradient')  }</small>` : ''}</button>`}
-        ${arenaHome ? arenaTile : ''}
-        ${raidHome || dgHome ? `<button class="btn primary big home-menu-btn home-tile" id="homeRaidBtn"><span class="tab-emoji">🐲</span><span>${escapeHtml(drLabel)}</span><small class="home-sub">${escapeHtml(sub.raid || (dgHome ? dungeonTabLabel() : 'Team up against a raid boss'))}</small></button>` : ''}
-        ${big('deck','⛺','Camp')}${big('shop','🛒', merchantsUnlocked().length >= 2 ? 'Shops' : 'Shop')}${big('codex','📖','Codex')}${nav3Layout() === 'C' ? `${tabOpen('forge') ? `<button class="btn primary big home-menu-btn home-tile" id="homeForgeBtn"><span class="tab-emoji">🔨</span><span>${escapeHtml(TX('ui.u4-forge'))}</span></button>` : ''}${res4TrailOpen() ? `<button class="btn primary big home-menu-btn home-tile" id="homeTrekBtn"><span class="tab-emoji">🚐</span><span>${escapeHtml(TX('ui.res4-trail-name'))}</span></button>` : ''}` : ''}
-      </div>
-      ${'' 
-}
-      <div class="home-notes">
-        ${expeditionHomeNoteHTML()  }
-        ${tabOpen('quests') ? `<button type="button" class="home-note note-quests" id="homeQuestsBtn" title="Notices"><i class="pin" aria-hidden="true">📌</i><b>📌 Notices</b><small>${qn ? `${qn} to claim!` : 'Dailies &amp; quests'}</small></button>` : ''}
-        ${tabOpen('deck') ? (()=>{ try{ const ctx = achievementContext(); const ready = ACHIEVEMENT_DEFS.filter(d=>{ const st = achievementStatus(d, ctx); return st.claimable && !st.claimed; }).length; const got = ACHIEVEMENT_DEFS.filter(d=> myClaimedAchievements.has(d.id)).length;
-          return `<button type="button" class="home-note note-achv" data-hometab="achievements" title="Achievements"><i class="pin" aria-hidden="true">📌</i><b>🏆 Achievements</b><small>${ready ? `${ready} ready to claim!` : `${got}/${ACHIEVEMENT_DEFS.length} claimed`}</small>${ready ? `<span class="home-badge">${ready}</span>` : ''}</button>`; }catch(e){ return ''; } })() : ''}
-        ${raidHome && loadDialogueFlags()['raidgate_note'] ? `<button type="button" class="home-note note-murgle" id="homeRaidgateBtn"><i class="pin" aria-hidden="true">📌</i><b>🐲 ${escapeHtml(raidTabLabel())}</b><small>${escapeHtml(TX('ui.raidgate-note'))}</small></button>` : ''  }
-        ${rel2MurgleOpen() ? `<button type="button" class="home-note note-murgle" id="homeMurgleBtn" title="Murgle Mayhem"><i class="pin" aria-hidden="true">📌</i><b>🐸 Murgle Mayhem</b><small>${escapeHtml(TX('ui.rel2-murgle-keys', {n: dungeonTicketsLeft()}))}</small></button>` : ''}
-        ${featureUnlocked('tavern') ? (()=>{ try{ settleWeeklyBeer(); }catch(e){} const beer = myCurrencies.beer||0; return `<button type="button" class="home-note note-tavern" data-hometab="tavern" title="The Tavern: recruit cards, raise your max Energy"><i class="pin" aria-hidden="true">📌</i><b>🍺 The Tavern</b><small>${beer ? `${beer} Beer · Recruit` : 'Recruit · Stamina'}</small></button>`; })() : ''}
-        ${community.length ? `<div class="home-community-wrap home-note-wrap"><button type="button" class="home-note note-community" id="homeCommunityBtn" aria-haspopup="true" aria-expanded="false"><i class="pin" aria-hidden="true">📌</i><b>👥 Community</b><small>${community.map(t=> _t(({ranking:'Ranking', friends:'Friends', guild:'Guild'})[t])).join(' · ')  }</small></button>
-          <div class="home-community-menu" id="homeCommunityMenu" hidden>${community.map(t=> `<button type="button" class="btn ghost small" data-hometab="${t}">${({ranking:'🏆 Ranking', friends:'👥 Friends', guild:'🛡️ Guild'})[t]}</button>`).join('')}</div></div>` : ''}
-        ${res4TrailHomeNoteHTML()  }
-        ${featureUnlocked('market') ? `<button type="button" class="home-note note-market" data-hometab="market" title="Flea Market"><i class="pin" aria-hidden="true">📌</i><b>🧺 Flea Market</b><small>Trade with players</small></button>` : ''}
-        <button type="button" class="home-note note-profile" data-hometab="profile" title="${escapeAttr(TX('ui.home-profile'))}"><i class="pin" aria-hidden="true">📌</i><b>👤 ${escapeHtml(TX('ui.home-profile'))}</b><small>${escapeHtml(TX('ui.home-profile-sub'))}</small></button>
-      </div>` : `<p class="home-tutorial-lock">🔒 Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there.</p>`}
+      ${loadTutorialDone() || adminModeEnabled || devModeEnabled ? homeV2HTML({rejoin, arenaHome, raidHome, dgHome, drLabel})   : `<p class="home-tutorial-lock">🔒 Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there.</p>`}
       <p class="home-discover-hint tip-ticker" id="homeTipTicker" aria-live="polite"></p>
     </div>`;
   root.querySelectorAll('[data-hometab]').forEach(b=> b.addEventListener('click', ()=>{ const t = b.getAttribute('data-hometab');
-    if(t === 'play' && b.dataset.fix8map && !matchState){ try{ const pm = CONQUEST_MAPS.find(x=> x.id === b.dataset.fix8map); if(pm && isMapUnlocked(pm, loadConquestProgress()) && !(typeof dungeonHiddenFromPlayer === 'function' && dungeonHiddenFromPlayer(pm))){ conquestSelectedMap = pm.id; conquestSelectedNodeKey = null; playSubTab = 'conquest'; } }catch(e){} }
     if(t === 'tavern') openTavern(); else homeGo(t); }));
-  { const eb = document.getElementById('homeExpBtn'); if(eb) eb.addEventListener('click', ()=>{ expView = 'front'; homeGo('play', 'expedition'); }); }
-  { const rg = document.getElementById('homeRaidgateBtn'); if(rg) rg.addEventListener('click', ()=> homeGo('play', 'raid')); }
-  { const mb = document.getElementById('homeMurgleBtn'); if(mb) mb.addEventListener('click', ()=>{ conquestSelectedMap = 'm8'; conquestSelectedNodeKey = null; playSubTab = 'conquest'; switchTab('play'); }); }
   setTimeout(()=>{ try{ if(currentTab === 'home') rel2TellMurgle(); }catch(e){} }, 1200);
   setTimeout(()=>{ try{ if(currentTab === 'home' && raidgateOpen()) renderHome(); }catch(e){} }, 1300);
+  { const nf = homeNextFight(), fb = document.getElementById('homeFightBtn'); if(fb && nf) fb.addEventListener('click', ()=> nf.node.pro ? startProFight(nf.node.key) : startConquestMatch(nf.map.id, nf.node.key, {stage:true}));
+    root.querySelectorAll('.hv2-card[data-defid]').forEach(c=> c.addEventListener('click', ()=> openCardDetail(c.dataset.defid, {shownLevel: +c.dataset.shownLevel})));
+    const on = (id, f)=>{ const e = document.getElementById(id); if(e) e.addEventListener('click', f); };
+    on('homeChipRaid', ()=> homeGo('play', 'raid')); on('homeChipEgg', ()=> switchTab('nest')); on('homeChipClaim', ()=>{ if(homeReadyCount().q) openQuestsModal(); else homeGo('achievements'); }); on('homeMoreBtn', ()=> nav3MoreSheet()); root.querySelectorAll('.hv2-place').forEach(b=>{ const was = wireLongPressLabel(b); b.addEventListener('click', e=>{ if(was()){ e.stopImmediatePropagation(); e.preventDefault(); } }, true); }); }
   const rj = document.getElementById('homeRejoinBtn'); if(rj) rj.addEventListener('click', ()=>{ if(!resumeAbandonedMatchNow()) renderHome(); });
-  const questsBtn = document.getElementById('homeQuestsBtn'); if(questsBtn){ questsBtn.addEventListener('click', openQuestsModal); refreshQuestBadge(); }
-  const cb = document.getElementById('homeCommunityBtn');
-  if(cb) cb.addEventListener('click', e=>{ e.stopPropagation(); const t = community[0]; if(t) switchTab(t); });
   const ab = document.getElementById('homeArenaBtn'); if(ab) ab.addEventListener('click', ()=> homeGo('play', 'arena'));
-  { const fg = document.getElementById('homeForgeBtn'); if(fg) fg.addEventListener('click', ()=>{ codexSubTab = 'forge'; switchTab('codex'); }); const tk = document.getElementById('homeTrekBtn'); if(tk) tk.addEventListener('click', ()=> switchTab('trail')); }
+  { const fg = document.getElementById('homeForgeBtn'); if(fg) fg.addEventListener('click', ()=>{ codexSubTab = 'forge'; switchTab('codex'); }) }
   const rb = document.getElementById('homeRaidBtn'); if(rb) rb.addEventListener('click', ()=> homeGo('play', raidHome ? 'raid' : 'dungeons'));
   setTimeout(()=>{ try{ checkXpMilestones(); }catch(e){} }, 900);
   wireHomeMenuFlourish(root);
@@ -46470,8 +46492,10 @@ const NAV3_TABS = [
 const nav3Locked = t=> t.ok ? !t.ok() : !!(t.open && !tabOpen(t.open));
 function nav3MoreSheet(){
   const rows = NAV3_TABS.filter(t=> t.cls && t.cls.includes('n3-rail'));
-  bwSheet({title: TX('ui.uiux1a-more'), body: `<div class="n3-more-list">${rows.map(t=> `<button type="button" class="n3-more-it${nav3Locked(t) ? ' is-locked' : ''}" data-n3m="${t.k}"><span aria-hidden="true">${t.ico}</span>${escapeHtml(t.label())}</button>`).join('')}</div>`,
-    onOpen: root=> root.addEventListener('click', e=>{ const b = e.target.closest('[data-n3m]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3m);
+  const pl = homePlaces();
+  bwSheet({title: TX('ui.uiux1a-more'), body: `<div class="n3-more-list">${rows.map(t=> `<button type="button" class="n3-more-it${nav3Locked(t) ? ' is-locked' : ''}" data-n3m="${t.k}"><span aria-hidden="true">${t.ico}</span>${escapeHtml(t.label())}</button>`).join('')}${pl.map(p=> `<button type="button" class="n3-more-it${p.clear ? ' is-clearable is-shaking' : ''}" data-n3p="${p.k}"><span aria-hidden="true">${p.ico}</span>${escapeHtml(_t(p.label))}${p.n ? `<b class="n3-more-n">${p.n}</b>` : ''}</button>`).join('')}</div>`,
+    onOpen: root=> root.addEventListener('click', e=>{ const pb = e.target.closest('[data-n3p]'); if(pb){ const p = pl.find(x=> x.k === pb.dataset.n3p); bwSheetClose(); setTimeout(p.go, 0); return; }
+      const b = e.target.closest('[data-n3m]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3m);
       bwSheetClose(); if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } setTimeout(t.go, 0); })});
 }
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return; const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
@@ -48648,12 +48672,6 @@ function renderTrailPage(){
   wirePick();
   const all = document.getElementById('trClaimAll'); if(all) all.onclick = ()=>{ const r = all.getBoundingClientRect(), cur = res4TrailClaimAll(); renderTrailPage(); try{ rewardRush(r, cur); }catch(e){} };
   const chest = document.getElementById('trChest'); if(chest) chest.onclick = ()=>{ if(res4TrailClaimChest()) renderTrailPage(); else denyShake(chest); };
-}
-function res4TrailHomeNoteHTML(){
-  if(!res4TrailOpen()) return '';
-  let st = null; try{ st = res4TrailState(); }catch(e){ return ''; }
-  const n = res4TrailClaimable(st), t = res4TrailTier(st.pts);
-  return `<button type="button" class="home-note note-trail" data-hometab="trail" data-trail-badge title="${escapeAttr(TX('ui.res4-trail-name'))}"><i class="pin" aria-hidden="true">📌</i><b>🚐 ${escapeHtml(TX('ui.res4-trail-name'))}</b><small>${escapeHtml(TX(res4TrailDaysLeft() === 1 ? 'ui.res4-home-sub-1' : 'ui.res4-home-sub', {n: t, d: res4TrailDaysLeft()}))}</small>${n ? `<span class="home-badge">${n}</span>` : ''}</button>`;
 }
 setTimeout(()=>{ try{ if(res4TrailOpen()) res4TrailState(); }catch(e){} }, 1500);
 function profileHeroHTML(){

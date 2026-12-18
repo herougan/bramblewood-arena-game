@@ -6018,5 +6018,10 @@
  "More": "Plus",
  "Search": "Rechercher",
  "Filters": "Filtres",
- "Show {n} cards": "Voir {n} cartes"
+ "Show {n} cards": "Voir {n} cartes",
+ "Next stop": "Prochaine étape",
+ "Places": "Lieux",
+ "Raid boss health {n}%": "Santé du boss de raid {n} %",
+ "Egg hatches in {t}": "L'œuf éclot dans {t}",
+ "An egg is ready to hatch": "Un œuf est prêt à éclore"
 }

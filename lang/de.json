@@ -6017,5 +6017,10 @@
  "More": "Mehr",
  "Search": "Suchen",
  "Filters": "Filter",
- "Show {n} cards": "{n} Karten zeigen"
+ "Show {n} cards": "{n} Karten zeigen",
+ "Next stop": "Nächster Halt",
+ "Places": "Orte",
+ "Raid boss health {n}%": "Raid-Boss-Leben {n} %",
+ "Egg hatches in {t}": "Ei schlüpft in {t}",
+ "An egg is ready to hatch": "Ein Ei ist schlupfbereit"
 }

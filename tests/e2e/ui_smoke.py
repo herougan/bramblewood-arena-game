@@ -66,12 +66,12 @@ async def main():
         # 2: Home
         await pg.evaluate("switchTab('home'); 1"); await pg.wait_for_timeout(300)
         # 2026-11-17 (package NAV1): the grid holds the pages (Play, Arena, Dungeons & Raids, Camp, Shop, Codex, as opened); the notes sit on the board under it
-        check(await pg.evaluate("!!document.querySelector('.home-grid .home-play') && document.querySelectorAll('.home-grid .home-tile').length>=4 && !document.querySelector('.home-grid .home-note') && !!document.querySelector('.home-notes .home-note')"), 'Home should have a Play hero + page tiles, and the notes on their board')
-        await pg.click('#settingsBtn'); await pg.wait_for_timeout(150)
+        check(await pg.evaluate("!!document.querySelector('.hv2 .hv2-fight') && document.querySelectorAll('.hv2-place').length>=3 && !document.querySelector('.home-grid, .home-notes')"), 'Home (UIUX1-C) should have the ribbon, the fight sheet with one Fight, and a tray of places')
+        await pg.evaluate("document.getElementById('settingsBtn').click()"); await pg.wait_for_timeout(150)
         links = await pg.evaluate("[...document.querySelectorAll('#settingsLinks button')].map(b=>b.textContent)")
         check(any('Workshop' in l for l in links), 'Settings should link to the Workshop')
-        await pg.click('#settingsBtn')
-        await pg.click('#homeCommunityBtn'); await pg.wait_for_timeout(150)
+        await pg.evaluate("document.getElementById('settingsBtn').click()")
+        await pg.evaluate("nav3MoreSheet()"); await pg.wait_for_timeout(300); await pg.click('.bw-sheet [data-n3p=comm]'); await pg.wait_for_timeout(150)
         # 2026-10-15 (user: "Friends should be the default section"): Community opens on Friends
         check(await pg.evaluate("currentTab==='friends' && !!document.querySelector('#pageBackBar [data-pbsc=friends].is-here')"), 'Community should open the community page with its switcher (the Profile row of the bar, NAV4)')
         await pg.evaluate("switchTab('home'); 1"); await pg.wait_for_timeout(150)

@@ -27,8 +27,8 @@ const R = s=> `(()=>{ const e = document.querySelector(${JSON.stringify(s)}); if
       await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; try{ FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); }catch(e){} }); await pg.waitForTimeout(1500);
       const go = async js=>{ await pg.evaluate(`(async()=>{ ${js} })()`); await pg.waitForTimeout(1200); };
       await go("switchTab('home')");
-      let r = await pg.evaluate(R('.home-grid > .home-tile:last-child')); ok(r && r.b <= 844, tag + 'home: the last tile (Codex) ends on the first screen (' + (r && r.b) + ')');
-      const t = await pg.evaluate("[...document.querySelectorAll('.home-grid > .home-tile:not(.home-play)')].map(e=> Math.round(e.getBoundingClientRect().height))"); ok(t.length >= 4 && t.every(h=> h <= 80), tag + 'home: the small tiles are at most 80 px tall (' + t + ')');
+      let r = await pg.evaluate(R('.hv2-tray')); ok(r && r.b <= 844, tag + 'home (UIUX1-C): the tray of places ends on the first screen (' + (r && r.b) + ')');
+      const t = await pg.evaluate("[...document.querySelectorAll('.hv2-place')].filter(e=> e.getClientRects().length).map(e=> Math.round(e.getBoundingClientRect().height))"); ok(t.length >= 4 && t.every(h=> h <= 80), tag + 'home: the places are at most 80 px tall (' + t + ')');
       await go("homeGo('play','arena')");
       const a = await pg.evaluate(`(()=>{ const c = document.querySelector('.ar3-chips'), p = document.querySelector('#startPvpBtn'); if(!c || !p) return null; const cr = c.getBoundingClientRect(), pr = p.getBoundingClientRect(), ks = [...c.children].map(e=> Math.round(e.getBoundingClientRect().top));
         return {tk: !!c.querySelector('.ar3-tk'), sd: !!c.querySelector('#stdDeckBtn'), foot: !!document.querySelector('.ar3-pvp-foot'), oneRow: new Set(ks).size === 1, gap: pr.top - cr.bottom, first: pr.top}; })()`);

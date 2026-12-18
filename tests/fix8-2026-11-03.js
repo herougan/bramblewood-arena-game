@@ -34,7 +34,7 @@ const fn = name=>{ let i = src.indexOf(`\nfunction ${name}(`); if(i < 0) throw n
   ok(log.dialogues.length === 1 && log.dialogues[0][0] === 'unlock_deck' && log.dialogues[0][1].once, 'M1: and its conversation plays once');
   ok(ctx.go() === false && log.dialogues.length === 1, 'M1: an open Camp is left alone');
   ok(/setTimeout\(fix8AutoCamp, 900\)/.test(fn('renderConquestSubTab')), 'M1: the map draw calls it');
-  ok(/'deck'.*tabs:\['deck'\]/.test(src) && /big\('deck','⛺','Camp'\)/.test(src), 'M1: Home keeps a Camp tile (it shows once the Camp is open, so the way back is always there)');
+  ok(/'deck'.*tabs:\['deck'\]/.test(src) && /add\('deck', 'camp', '⛺', _t\('Camp'\)\)/.test(src), 'M1: Home keeps a Camp place (it shows once the Camp is open, so the way back is always there)');
 }
 
 // ------------------------------------------------------------ M6 / M2 packs
@@ -106,7 +106,7 @@ const fn = name=>{ let i = src.indexOf(`\nfunction ${name}(`); if(i < 0) throw n
   ok(/body > \.speech-bubble/.test(fn('endMatch')), 'minor 3: leaving a fight clears its last speech bubble');
   ok(/waited < 5000/.test(fn('wireWinLossRewardAnim')), 'minor 7: the reward count starts after 5 s at most');
   ok(/mapLockReason\(firstLocked, progress\)/.test(src), 'minor 8: the locked map\'s tip names the fights still to win');
-  ok(/playMap = map\.id/.test(fn('homeTileDetails')) && /data-fix8map/.test(src) && /conquestSelectedMap = pm\.id/.test(src), 'minor 9: Home\'s Play opens the map its "Next" fight is on');
+  ok(/startConquestMatch\(nf\.map\.id, nf\.node\.key/.test(fn('renderHome')) && /return \{map, node: vis\[at\]\.n/.test(fn('homeNextFight')), 'minor 9: Home\'s Fight starts the map fight its "Next stop" sheet shows (UIUX1-C)');
   ok(/isMapUnlocked\(map, loadConquestProgress\(\)\)\) \)?;? ?\}catch|!map\.reserved && isMapUnlocked/.test(src), 'minor 12: the Battlefield list holds only maps you can open (no Reserved ones)');
   ok(/@media \(max-width:560px\)\{ \.tip-ticker\{min-height:5\.8em;\} \}/.test(css), 'minor 13: the tip ticker has room for three lines at 390');
 }

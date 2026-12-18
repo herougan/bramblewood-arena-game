@@ -2,6 +2,7 @@
 // 2026-12-16 (package ROGUE6, Expedition stage 5): the tutorial and tips on the built page. The seven lines read in <= 60 s (SMART C4, summed from dialogueReadMs, also at the slowest speed),
 // each is one tap, "Skip tips" works from any step, a returning player never sees them again, a guest and an account (progress blob + merge) alike, "How it works" replays them, tips sit on the hand-off and the End screen.
 'use strict';
+const homeExp = async p=>{ await p.evaluate(()=> nav3MoreSheet()); await p.waitForTimeout(400); await p.locator('.bw-sheet [data-n3p="exp"]').click(); }; // 2026-12-18 (UIUX1-C): the Expedition note moved into the More sheet
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } return !!c; };
@@ -31,7 +32,7 @@ const TK = 'bramblewood_ex_tut_v1';
     ok(Object.values(sums).length >= 1 && Object.values(sums).every(v=> v > 0 && v <= 60000), w + ' px: the seven lines read in <= 60 s at every dialogue speed');
     ok(await pg.evaluate(()=> EXP_TUT_LINES.length === 7 && EXP_TUT_LINES.every(k=> !/^ui\./.test(TX('ui.ex-tut-' + k)))), w + ' px: seven lines, all with texts');
     // moment 1: Front, first open; one tap
-    await pg.locator('#homeExpBtn').click(); await pg.waitForTimeout(600);
+    await homeExp(pg); await pg.waitForTimeout(600);
     ok(await ask(pg, await T(pg, 'ui.ex-tut-1')), w + ' px: line 1 on the Front, spoken by the Traveller with Got it / Skip tips');
     ok(/Traveller/.test(await pg.evaluate(()=> (document.querySelector('#dialogueDock .dlg-name') || {}).textContent || '')), w + ' px: the speaker is the Wandering Traveller');
     ok(await pg.locator('#dialogueDock .dlg-reply').count() === 2, w + ' px: one tap goes on, "Skip tips" sits beside it');
@@ -65,7 +66,7 @@ const TK = 'bramblewood_ex_tut_v1';
     const seed = await pg.evaluate(()=>{ const R = BramblewoodRogue; for(let i = 0; i < 300; i++){ const sd = 'e' + i.toString(36).padStart(6, '0'), r = R.newRun(sd, 'riverbank', Date.now()); r.row = 1; r.lane = 1; r.path = '1'; if(R.reachable(r).some(x=> x.kind === 'elite')){ expeditionUpdate(s=>{ s.run = r; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); return sd; } } return null; });
     ok(seed && await ask(pg, await T(pg, 'ui.ex-tut-4')), w + ' px: line 4 on a map that offers an elite'); if(shot) await pg.screenshot({path: path.join(shot, 'tut4-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
     // a returning player: reload keeps the flag, nothing speaks again on the Front, the Starter or the map
-    await pg.close(); pg = await open(); await pg.locator('#homeExpBtn').click(); await pg.waitForTimeout(600);
+    await pg.close(); pg = await open(); await homeExp(pg); await pg.waitForTimeout(600);
     ok(!(await ask(pg)) , w + ' px: a returning player hears no line again (Front)');
     await pg.locator('[data-ex="front"]').count(); f = await flag(pg); ok(f && f.seen['1'] === 1, w + ' px: the flag survived the reload');
     // the flag follows the account: it is in the progress blob and merges to the union
@@ -76,7 +77,7 @@ const TK = 'bramblewood_ex_tut_v1';
     // Skip tips from a step: no more lines, no tips
     const c2 = await b.newContext({viewport: {width: w, height: 860}, reducedMotion: 'reduce'});
     pg = await c2.newPage(); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SPLASH + DONE); await pg.goto(url); await pg.waitForTimeout(1800);
-    await pg.locator('#homeExpBtn').click(); await pg.waitForTimeout(600); await ask(pg); await tap(pg, 0);
+    await homeExp(pg); await pg.waitForTimeout(600); await ask(pg); await tap(pg, 0);
     await pg.locator('[data-ex="new"]').click(); ok(await ask(pg, await T(pg, 'ui.ex-tut-2')), w + ' px: (skip test) line 2 shows'); await pg.locator('#dialogueDock .dlg-reply').nth(1).click(); f = await flag(pg); ok(f && f.off === 1, w + ' px: the Skip tap itself switches the tips off (nothing waits for the line to end)');
     await pg.locator('[data-ex="go"]').click(); await pg.waitForTimeout(500); ok(!(await ask(pg)), w + ' px: no line 3 after Skip tips');
     await pg.evaluate(()=>{ const R = BramblewoodRogue; const l = R.reachable(expeditionLoad().run).find(x=> x.kind === 'fight').lane; document.querySelector('.ex-n.next[data-v="' + l + '"]').click(); }); await pg.waitForTimeout(500);
@@ -91,11 +92,11 @@ const TK = 'bramblewood_ex_tut_v1';
       // no answer: it does not repeat this session, it comes back after a reload; and no line starts inside a fight
       const c3 = await b.newContext({viewport: {width: w, height: 860}, reducedMotion: 'reduce'}); let p3 = await c3.newPage(); p3.on('pageerror', e=> errs.push(String(e)));
       await p3.addInitScript(SPLASH + DONE + "if(!localStorage.getItem('bramblewood_dialogue_speed_v1')) localStorage.setItem('bramblewood_dialogue_speed_v1','fast');"); await p3.goto(url); await p3.waitForTimeout(1800);
-      await p3.locator('#homeExpBtn').click(); ok(await ask(p3), w + ' px: (no answer) line 1 shows');
+      await homeExp(p3); ok(await ask(p3), w + ' px: (no answer) line 1 shows');
       await p3.waitForFunction(()=> !document.querySelector('#dialogueDock .dlg-reply') && !(document.querySelector('#dialogueDock .dlg-lines') || {children: []}).children.length, null, {timeout: 40000}).catch(()=>{});
       f = await flag(p3); ok(!f || !f.seen['1'], w + ' px: an unanswered line is not marked seen');
       await p3.evaluate(()=>{ expView = 'front'; renderExpeditionSubTab(document.getElementById('playSubBody')); }); ok(!(await ask(p3)), w + ' px: it does not repeat this session');
-      await p3.reload(); await p3.waitForTimeout(1800); await p3.locator('#homeExpBtn').click(); ok(await ask(p3), w + ' px: it comes back after a reload');
+      await p3.reload(); await p3.waitForTimeout(1800); await homeExp(p3); ok(await ask(p3), w + ' px: it comes back after a reload');
       await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
       await p3.locator('[data-ex="new"]').click(); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
       await p3.locator('[data-ex="go"]').click(); await p3.waitForTimeout(500); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);

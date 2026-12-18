@@ -27785,7 +27785,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ca2ee06239", "es": "assets/lang/es.js?v=14cc0fcc62", "fr": "assets/lang/fr.js?v=c5573df664", "id": "assets/lang/id.js?v=1153215a9d", "it": "assets/lang/it.js?v=90713352da", "ja": "assets/lang/ja.js?v=c438e01b94", "ko": "assets/lang/ko.js?v=7462c031bb", "pt": "assets/lang/pt.js?v=c59ff666f8", "ta": "assets/lang/ta.js?v=641cae39fa", "tl": "assets/lang/tl.js?v=d2e4c3d81b", "zh-Hans": "assets/lang/zh-Hans.js?v=b66a08deca", "zh-Hant": "assets/lang/zh-Hant.js?v=70d625424f"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ba0d7053e3", "es": "assets/lang/es.js?v=cf0bee874c", "fr": "assets/lang/fr.js?v=57921452f2", "id": "assets/lang/id.js?v=3a53957e9b", "it": "assets/lang/it.js?v=305ccf3989", "ja": "assets/lang/ja.js?v=a1f1084ba9", "ko": "assets/lang/ko.js?v=ab1ea9a814", "pt": "assets/lang/pt.js?v=4ee8b3a54c", "ta": "assets/lang/ta.js?v=fc5ea3cd64", "tl": "assets/lang/tl.js?v=ce4dcdadb0", "zh-Hans": "assets/lang/zh-Hans.js?v=34246db449", "zh-Hant": "assets/lang/zh-Hant.js?v=f124456ba5"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -30851,8 +30851,6 @@ const TEXT =  {
   "ui.res4-way-win": "First win of the day",
   "ui.res4-way-week": "Weekly quest tiers",
   "ui.res4-tr-recent": "Recent",
-  "ui.res4-home-sub": "Tier {n} · {d} days left",
-  "ui.res4-home-sub-1": "Tier {n} · last day",
   "ui.res4-tr-leftovers": "{month}'s trek: {n} rewards you reached were paid",
   "ui.res4-tr-reached": "Trail Mix Trek: tier {n} reached!",
   "ui.res4-why-notice": "Notice (rank {rank})",
@@ -32657,7 +32655,13 @@ const TEXT =  {
   "ui.uiux1b-filters": "Filters",
   "ui.uiux1b-show": "Show {n} cards",
   "ui.uiux1b-clear": "Clear",
-  "ui.uiux1b-go-deck": "Go to Deck"
+  "ui.uiux1b-go-deck": "Go to Deck",
+  "ui.uiux1c-next": "Next stop",
+  "ui.uiux1c-places": "Places",
+  "ui.uiux1c-chip-raid": "Raid boss health {n}%",
+  "ui.uiux1c-chip-egg": "Egg hatches in {t}",
+  "ui.uiux1c-chip-egg-ready": "An egg is ready to hatch",
+  "ui.uiux1c-chip-claim": "{n} ready to claim"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

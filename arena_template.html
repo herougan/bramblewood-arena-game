@@ -13406,9 +13406,6 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   .home-note.note-tavern{left:-130px; top:272px; rotate:-3deg;} /* 2026-10-13 UI audit: it had no spot and sat on the Play tile */
   @media (max-width:899px){ .home-note.note-tavern{position:static; rotate:0deg;} }
   @media (max-width:899px){ .home-note.note-inv{position:static; rotate:0deg;} }
-  /* 2026-10-22 (package TU, owner: "In mobile mode, the Profile icon should be a button in the main menu"): phones only; desktop keeps the top bar's 👤 chip */
-  .home-note.note-profile{display:none;}
-  @media (max-width:899px){ .home-note.note-profile{display:flex; position:static; rotate:0deg;} }
   /* Dragon scale glint on the map */
   .map-node-scale{position:absolute; right:-6px; bottom:-4px; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle, #fff6d0 0%, #ffcf6a 40%, rgba(255,140,40,0) 70%); animation:scaleGlint 2.6s ease-in-out infinite; pointer-events:none;}
   .map-node-scale.is-found{width:auto; height:auto; background:none; font-size:12px; animation:none; filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));}
@@ -16265,13 +16262,6 @@ html .fxb.fxb-dk > .fxb-spill{background:radial-gradient(ellipse at 50% 30%, var
   #view-home .home-grid > .home-tile:nth-child(3n+2):last-child .home-sub{flex-basis:100%;}
   #view-home .home-grid > .home-tile:nth-child(even):last-child:not(:nth-child(3n+2)){flex-direction:column; flex-wrap:nowrap;}
 }
-#view-home .home-notes{display:flex; flex-wrap:wrap; justify-content:center; gap:16px 12px; width:100%; margin:14px auto 4px; padding:20px 12px 14px; box-sizing:border-box;
-  border-radius:14px; background:color-mix(in srgb, var(--surface) 22%, transparent); border:1px solid color-mix(in srgb, var(--surface-border) 60%, transparent);}
-#view-home .home-notes > .home-note, #view-home .home-notes > .home-note-wrap{position:relative; left:auto; right:auto !important; top:auto; flex:0 1 calc((100% - 24px) / 3); min-width:0; box-sizing:border-box;}
-#view-home .home-notes > .home-note:nth-child(odd){rotate:-1.5deg;} #view-home .home-notes > .home-note:nth-child(even){rotate:1.5deg;}
-#view-home .home-notes .home-note-wrap .home-note{position:relative; width:100%; rotate:1deg;}
-#view-home .home-notes .home-note{min-height:58px; justify-content:center;}
-@media (max-width:560px){ #view-home .home-notes > .home-note, #view-home .home-notes > .home-note-wrap{flex-basis:calc((100% - 12px) / 2);} #view-home .home-notes{padding:12px 8px 10px; gap:10px;} #view-home .home-notes .home-note{padding:8px 6px 7px; min-height:52px;} #view-home .home-notes .home-note b{font-size:14px; line-height:1.2;} }
 .nav1-shop-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px;}
 .nav1-shop-tabs .btn{min-height:36px;}
 @media (max-width:560px){ #settingsPanelHud{position:fixed !important; left:8px !important; right:8px !important; top:56px !important; width:auto !important; max-height:70vh; overflow-y:auto; transform:none !important;} }
@@ -16435,14 +16425,6 @@ body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{paddi
 #view-home .home-play .home-sub{display:inline-block; width:auto; max-width:92%; margin-top:6px; padding:3px 12px; border-radius:999px; background:color-mix(in srgb, var(--accent-strong) 70%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 25%, transparent);}
 #view-home .home-grid .home-tile:not(.home-play) .tab-emoji{display:grid; place-items:center; flex:0 0 auto; width:1.9em; height:1.9em; aspect-ratio:1; border-radius:50%; background:color-mix(in srgb, var(--accent-ink) 14%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 18%, transparent);}
 #view-home .home-menu-btn.home-tile:active:not(:disabled){transform:translateY(1px); filter:brightness(1.1); transition:transform .05s linear, filter .05s linear;}
-#view-home .home-notes{gap:8px; padding:8px; margin-top:10px;}
-#view-home .home-notes > .home-note:nth-child(n), #view-home .home-notes > .home-note-wrap{flex:0 1 calc((100% - 8px) / 2); rotate:0deg;}
-#view-home .home-notes .home-note, #view-home .home-notes .home-note-wrap .home-note{rotate:0deg; flex-direction:row; align-items:center; justify-content:flex-start; gap:6px; min-height:44px; padding:6px 12px; border-radius:12px; width:100%;}
-#view-home .home-notes .home-note .pin{display:none;}
-#view-home .home-notes .home-note b{font-size:14px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
-#view-home .home-notes .home-note small{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
-#view-home .home-notes .home-note .home-badge{position:static; margin-left:auto; flex:none;}
-@media (hover:hover){ #view-home .home-notes .home-note:hover{transform:translateY(-1px);} }
 @media (prefers-reduced-motion: reduce){ #view-home .home-menu-btn.home-tile:active:not(:disabled){transform:none;} }
 /* 7. iPad and up: Home is two columns (the pages, then the small pages as a list beside them); the Codex's Browse has a filter rail */
 @media (min-width:561px){
@@ -16450,11 +16432,6 @@ body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{paddi
   #view-home .home-menu{max-width:min(1040px, 100%); display:grid; grid-template-columns:minmax(0, 1fr) minmax(210px, 30%); column-gap:18px; align-items:start; margin-top:20px;}
   #view-home .home-menu > *{grid-column:1 / -1;}
   #view-home .home-menu > .home-grid{grid-column:1; grid-row:4; width:100%; margin:0;}
-  #view-home .home-menu > .home-notes{grid-column:2; grid-row:4; flex-direction:column; flex-wrap:nowrap; margin:0; padding:8px;}
-  #view-home .home-notes > .home-note:nth-child(n), #view-home .home-notes > .home-note-wrap{flex:none; width:100%;}
-  #view-home .home-notes .home-note, #view-home .home-notes .home-note-wrap .home-note{flex-direction:column; align-items:flex-start; gap:0; min-height:48px; padding:6px 12px;}
-  #view-home .home-notes .home-note small{position:static; width:auto; height:auto; clip-path:none; overflow:hidden; text-overflow:ellipsis; max-width:100%; font-size:12px;}
-  #view-home .home-notes .home-note .home-badge{position:absolute; top:-6px; right:-6px;}
   #view-home .home-menu-title{margin-bottom:4px;}
   body[data-tab="codex"] .content-wrap{max-width:min(1330px, 100%);}
   #codexBody.nav2-railed{display:grid; grid-template-columns:minmax(196px, 236px) minmax(0, 1fr); column-gap:18px; align-items:start;}
@@ -16589,6 +16566,42 @@ html[data-layout="A"] #nav3Tabs .n3l{max-width:100%; overflow:hidden; text-overf
 .n3-more-it{display:flex; align-items:center; gap:10px; min-height:52px; padding:0 12px; background:var(--surface-2); border:1px solid var(--surface-border); border-radius:12px; color:var(--ink); font:700 15px 'Baloo 2', system-ui, sans-serif; cursor:pointer;} .n3-more-it.is-locked{opacity:.45;}
 @keyframes bwsUp{from{transform:translateY(40px); opacity:.4;} to{transform:none; opacity:1;}}
 @media (prefers-reduced-motion:reduce){ .bw-sheet{animation:none;} }
+/* 2026-12-18 (UIUX1-C, Home v2 1 / 7 / 8 / 10): the road ribbon, the fight sheet, live chips and a tray of painted places; phone is one column, from 768 px the ribbon is left and the sheet right with chips and tray beneath */
+#view-home .home-menu.is-hv2{display:flex; flex-direction:column; max-width:min(560px, 100%); margin-top:10px; gap:8px;}
+#view-home .home-menu.is-hv2 .home-menu-mark{display:none;}
+#view-home .home-menu.is-hv2 .home-menu-title{font-size:20px; margin:0;}
+.hv2{display:flex; flex-direction:column; gap:10px; text-align:left;}
+.hv2-ribbon{position:relative; height:128px; border-radius:16px; overflow:hidden; background:var(--surface-3) center/cover no-repeat; border:1px solid var(--surface-border); display:flex; align-items:flex-end;}
+.hv2-ribbon::before{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 70%);}
+.hv2-stops{position:relative; list-style:none; margin:0; padding:0 10px 10px; display:flex; width:100%; gap:6px; justify-content:space-between;}
+.hv2-stop{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; opacity:.85;}
+.hv2-stop.is-next{opacity:1;} .hv2-stop.is-hidden{opacity:.6;} .hv2-stop.is-hidden .hv2-dot{background:var(--surface-3); color:var(--ink-muted);}
+.hv2-dot{width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:18px; background:var(--surface-2); border:2px solid var(--surface-border);}
+.hv2-stop.is-next .hv2-dot{width:44px; height:44px; font-size:24px; background:var(--accent); border-color:var(--accent-strong); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 18px var(--accent);}
+.hv2-stop b{max-width:100%; font:700 11px/1.1 'Baloo 2', system-ui, sans-serif; padding:2px 6px; border-radius:8px; background:var(--surface); color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.hv2-sheet{display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:16px; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border);}
+.hv2-kicker{margin:0; font-size:13px; color:var(--ink-muted);} .hv2-kicker b{color:var(--ink); font-size:15px;}
+.hv2-cards{display:flex; gap:8px; justify-content:center;}
+.hv2-card{flex:0 0 auto; width:var(--card-compact-w); cursor:pointer;} .hv2-card .card-tile{width:100% !important; height:auto !important; font-size:7px; margin:0; pointer-events:none;}
+.hv2-back{display:grid; place-items:center; aspect-ratio:4/5; border-radius:8px; border:2px solid var(--accent); background:repeating-linear-gradient(45deg, var(--surface-3) 0 4px, var(--surface-2) 4px 9px); color:var(--ink-muted); font:800 22px 'Baloo 2', system-ui, sans-serif; cursor:default;}
+.hv2-flavor{margin:0; font-size:13px; font-style:italic; color:var(--ink-soft);}
+.hv2-reward{display:flex; justify-content:center; min-height:0; padding:6px; border-radius:12px; background:var(--map-ground);} /* the strip is drawn for a dark panel */
+.hv2-fight{min-height:52px; display:flex; align-items:center; justify-content:center; gap:10px; font-size:18px; width:100%;} .hv2-fight small{font-size:13px; opacity:.85;}
+.hv2-chips{display:flex; gap:8px; flex-wrap:wrap;}
+.hv2-chip{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 12px; border-radius:999px; background:var(--surface-2); border:1px solid var(--surface-border); color:var(--ink); font:700 14px 'Baloo 2', system-ui, sans-serif; cursor:pointer;}
+.hv2-tray{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start;} /* 7 places in layout C wrap to a second row */
+.hv2-place{flex:0 0 calc((100% - 32px) / 5); min-width:0; height:62px; border-radius:14px; background:var(--surface-2); border:1px solid var(--surface-border); display:grid; place-items:center; cursor:pointer; color:var(--ink); font-size:26px;}
+.hv2-place .area-sprite{width:min(46px, 88%); height:auto; max-height:46px; object-fit:contain;} /* 7 places in layout C: the pictures shrink to their cell */
+.hv2-reward > *{width:100%; justify-content:center;}
+.hv2-more{display:none;} html:not([data-layout="A"]) .hv2-more{display:grid;} /* B and C have no nav3 tabs: the tray's ⋯ is their way into More */
+.n3-more-n{margin-left:auto; min-width:22px; padding:2px 6px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-size:12px; text-align:center;}
+.n3-more-it.is-clearable{background-image:linear-gradient(0deg, color-mix(in srgb, var(--clear) 34%, transparent), color-mix(in srgb, var(--clear) 34%, transparent)); box-shadow:0 0 0 2px var(--clear);}
+@media (min-width:768px){
+  #view-home .home-menu.is-hv2{max-width:min(1040px, 100%);}
+  .hv2{display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(300px, .85fr); grid-template-areas:"rib sheet" "chips tray"; column-gap:16px; align-items:stretch;}
+  .hv2-ribbon{grid-area:rib; height:auto; min-height:260px;} .hv2-sheet{grid-area:sheet;} .hv2-chips{grid-area:chips; align-self:center;} .hv2-tray{grid-area:tray;}
+  .hv2-more{display:grid;} .hv2-place{flex-basis:calc((100% - 40px) / 6);} .hv2-stop b{font-size:12px;} 
+}
 @media (min-width:900px){ .bws-grab{display:none;} .bw-sheet-ov{align-items:stretch; justify-content:flex-end;} .bw-sheet{width:380px; max-width:380px; max-height:none; height:100%; border:0; border-left:1px solid var(--surface-border); border-radius:0; box-shadow:-6px 0 24px rgba(0,0,0,.35); padding-bottom:14px; animation:none;} .n3-more-list{grid-template-columns:1fr;} }
 /* the dialogue dock and toasts sit above the bar (the Traveller's dock covered the Forge's bottom) */
 html[data-layout="A"] body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px));}

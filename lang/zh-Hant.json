@@ -6018,5 +6018,10 @@
  "More": "更多",
  "Search": "搜尋",
  "Filters": "篩選",
- "Show {n} cards": "顯示 {n} 張卡"
+ "Show {n} cards": "顯示 {n} 張卡",
+ "Next stop": "下一站",
+ "Places": "地點",
+ "Raid boss health {n}%": "突襲首領生命 {n}%",
+ "Egg hatches in {t}": "蛋將在 {t} 後孵化",
+ "An egg is ready to hatch": "有蛋可以孵化了"
 }

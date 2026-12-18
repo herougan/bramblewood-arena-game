@@ -6019,5 +6019,10 @@
  "More": "Lainnya",
  "Search": "Cari",
  "Filters": "Filter",
- "Show {n} cards": "Tampilkan {n} kartu"
+ "Show {n} cards": "Tampilkan {n} kartu",
+ "Next stop": "Pemberhentian berikut",
+ "Places": "Tempat",
+ "Raid boss health {n}%": "Nyawa bos raid {n}%",
+ "Egg hatches in {t}": "Telur menetas dalam {t}",
+ "An egg is ready to hatch": "Telur siap menetas"
 }

@@ -2961,8 +2961,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.res4-way-win": "First win of the day",
   "ui.res4-way-week": "Weekly quest tiers",
   "ui.res4-tr-recent": "Recent",
-  "ui.res4-home-sub": "Tier {n} · {d} days left",
-  "ui.res4-home-sub-1": "Tier {n} · last day",
   "ui.res4-tr-leftovers": "{month}'s trek: {n} rewards you reached were paid",
   "ui.res4-tr-reached": "Trail Mix Trek: tier {n} reached!",
   "ui.res4-why-notice": "Notice (rank {rank})",
@@ -4767,7 +4765,13 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.uiux1b-filters": "Filters",
   "ui.uiux1b-show": "Show {n} cards",
   "ui.uiux1b-clear": "Clear",
-  "ui.uiux1b-go-deck": "Go to Deck"
+  "ui.uiux1b-go-deck": "Go to Deck",
+  "ui.uiux1c-next": "Next stop",
+  "ui.uiux1c-places": "Places",
+  "ui.uiux1c-chip-raid": "Raid boss health {n}%",
+  "ui.uiux1c-chip-egg": "Egg hatches in {t}",
+  "ui.uiux1c-chip-egg-ready": "An egg is ready to hatch",
+  "ui.uiux1c-chip-claim": "{n} ready to claim"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

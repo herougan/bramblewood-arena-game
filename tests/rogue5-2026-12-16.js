@@ -3,6 +3,7 @@
 // the save is written after each stop, a sign-up merge keeps the run, the tab and note stay hidden before Tutorial Part 1, a paused Expedition fight is not replaced unasked,
 // and no screen has overlapping controls at 390 and 1366 px (tools/ui/overlaps.js does not exist, so the check is here).
 'use strict';
+const homeExp = async p=>{ await p.evaluate(()=> nav3MoreSheet()); await p.waitForTimeout(400); await p.locator('.bw-sheet [data-n3p="exp"]').click(); }; // 2026-12-18 (UIUX1-C): the Expedition note moved into the More sheet
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } return !!c; };
@@ -26,8 +27,8 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     const errs = [];
     // before Tutorial Part 1: no tab, no note, the sub-tab falls back to Conquest
     let pg = await b.newPage({viewport: {width: w, height: 860}, reducedMotion: 'reduce'}); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SPLASH); await pg.goto(url); await pg.waitForTimeout(1200);
-    const pre = await pg.evaluate(()=>{ playSubTab = 'expedition'; return {open: expeditionOpen(), tab: nav1PlayTabs().includes('expedition'), note: expeditionHomeNoteHTML()}; });
-    ok(!pre.open && !pre.tab && pre.note === '', w + ' px: the Expedition is closed before Tutorial Part 1 (tab and note hidden)');
+    const pre = await pg.evaluate(()=>{ playSubTab = 'expedition'; return {open: expeditionOpen(), tab: nav1PlayTabs().includes('expedition'), note: homePlaces().some(p=> p.k === 'exp')}; });
+    ok(!pre.open && !pre.tab && !pre.note, w + ' px: the Expedition is closed before Tutorial Part 1 (tab and note hidden)');
     await pg.close();
     // a guest after Tutorial Part 1
     pg = await b.newPage({viewport: {width: w, height: 860}, reducedMotion: 'reduce'}); pg.on('pageerror', e=> errs.push(String(e))); await pg.addInitScript(SPLASH + DONE); await pg.goto(url); await pg.waitForTimeout(1300);
@@ -35,9 +36,9 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     const save = ()=> pg.evaluate(k=> JSON.parse(localStorage.getItem(k) || 'null'), KEY);
     const look = async name=>{ const o = await pg.evaluate(OVERLAPS); ok(o.bad.length === 0 && !o.wide, w + ' px ' + name + ': no overlapping controls, no sideways scroll ' + JSON.stringify(o.bad.slice(0, 3)) + (o.wide ? ' wide' : ''));
       if(shot) await pg.screenshot({path: path.join(shot, name + '-' + w + '.png')}); };
-    ok(await pg.locator('#homeExpBtn').count() === 1 && /Today's road/.test(await pg.locator('#homeExpBtn').innerText()), w + ' px: Home shows the 📌 Expedition note with Today\'s road');
+    await pg.evaluate(()=> nav3MoreSheet()); await pg.waitForTimeout(400); ok(await pg.locator('.bw-sheet [data-n3p="exp"]').count() === 1, w + ' px: the More sheet lists the 📌 Expedition'); await pg.evaluate(()=> bwSheetClose());
     if(shot) await pg.screenshot({path: path.join(shot, 'homenote-' + w + '.png')});
-    await pg.locator('#homeExpBtn').click(); await pg.waitForTimeout(500);
+    await homeExp(pg); await pg.waitForTimeout(500);
     ok(await screen() === 'front', w + ' px: the note opens the Front'); ok(await pg.locator('[data-playtab="expedition"]').count() === 1, w + ' px: the third Play tab is there');
     await look('front');
     await pg.locator('[data-ex="new"]').click(); ok(await screen() === 'starter', w + ' px: New expedition opens the starter pick'); await look('starter');

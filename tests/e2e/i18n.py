@@ -17,16 +17,16 @@ async def main():
         await pg.goto('file://' + os.path.join(ROOT, 'index.html')); await pg.wait_for_timeout(1300)
         await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); switchTab('home')")
         langs = await pg.evaluate("BramblewoodI18n.LANGS.map(l=>l.code)")
-        playSel = "document.querySelector('.home-play > span:nth-of-type(2)').textContent.trim()"
+        playSel = "document.querySelector('.hv2-fight > span').textContent.replace(/[^\\p{L}\\p{M}\\p{N} ]/gu,'').trim()"
         for code in langs:
             if code == 'en': continue
-            want = json.load(open(os.path.join(ROOT, 'lang', code + '.json'), encoding='utf-8')).get('Play')
+            want = json.load(open(os.path.join(ROOT, 'lang', code + '.json'), encoding='utf-8')).get('Fight')
             got_lang = await pg.evaluate(f"setGameLanguage('{code}').then(()=> BramblewoodI18n.current())"); await pg.wait_for_timeout(300)
             txt = await pg.evaluate(playSel)
             if got_lang != code: bad.append(f'{code}: pack did not load')
-            elif txt != want: bad.append(f'{code}: Play shows {txt!r}, expected {want!r}')
+            elif txt != want: bad.append(f'{code}: Fight shows {txt!r}, expected {want!r}')
         await pg.evaluate("setGameLanguage('en')"); await pg.wait_for_timeout(300)
-        if await pg.evaluate(playSel) != 'Play': bad.append('switching back to English did not restore "Play"')
+        if await pg.evaluate(playSel) != 'Fight': bad.append('switching back to English did not restore "Fight"')
         if errs: bad.append('page errors: ' + '; '.join(errs[:3]))
         await b.close()
     for x in bad: print('  FAIL', x)
