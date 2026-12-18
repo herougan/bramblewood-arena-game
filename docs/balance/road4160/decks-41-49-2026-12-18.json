@@ -1,0 +1,1317 @@
+{
+ "about": "ROAD4160 (2026-12-18): Maps 41-49 deck and Shield proposals against the REF4160 series line (SERIES1-1 / REF4160-1). Apply with docs/balance/road4160/apply.sh (skirmish_pass apply --fixes=road4160/fixes).",
+ "rules": "swaps from the fight's pool: leaders, first-clear cards, showcase and size kept; no skill new to the fight; no animal repeated unless the fight's theme; K14, copy and rank caps, the reuse line, skir1 / SKSPREAD2 with no new break (tools/road4160/chk41.js); Shields only toward the rule, or lower on a fight measured too hard (ROADFIX8-2)",
+ "proposals": [
+  {
+   "fight": "41-1",
+   "key": "23-1",
+   "map": "m23",
+   "name": "The Picket Line",
+   "role": "skirmish",
+   "target": 80,
+   "change": "howdah-archers -1, proboscis-monkey -1 / village-miller +2",
+   "deckBefore": {
+    "siege-rhino": 2,
+    "village-miller": 2,
+    "badger-trench-digger": 3,
+    "beetle-battering-ram": 2,
+    "howdah-archers": 3,
+    "proboscis-monkey": 1
+   },
+   "deckAfter": {
+    "siege-rhino": 2,
+    "badger-trench-digger": 3,
+    "village-miller": 4,
+    "howdah-archers": 2,
+    "beetle-battering-ram": 2
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    89.8,
+    79
+   ],
+   "B9100": [
+    88,
+    80.5
+   ],
+   "C15462133": [
+    94,
+    85.2
+   ],
+   "reason": "too easy (pooled A+B 88.9 against 80.0); the legal move closest to target on A (random 1), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "41-6",
+   "key": "23-6",
+   "map": "m23",
+   "name": "The Elephant Line",
+   "role": "elite",
+   "target": 59.2,
+   "change": "Shield 62 (the rule) -> 0 (ROADFIX8-2: lowered only where measured too hard)",
+   "deckBefore": {
+    "siege-rhino": 2,
+    "bison-bulldozer": 1,
+    "mouse-sapper": 1,
+    "pangolin-roller": 1,
+    "sworn-shieldbearer": 3,
+    "village-miller": 3,
+    "acacia-giraffe": 1,
+    "meerkat-sentry": 1
+   },
+   "deckAfter": {
+    "siege-rhino": 2,
+    "bison-bulldozer": 1,
+    "mouse-sapper": 1,
+    "pangolin-roller": 1,
+    "sworn-shieldbearer": 3,
+    "village-miller": 3,
+    "acacia-giraffe": 1,
+    "meerkat-sentry": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": 0,
+   "A7300": [
+    25.3,
+    45.5
+   ],
+   "B9100": [
+    27.5,
+    45
+   ],
+   "C15462133": [
+    34.5,
+    52.8
+   ],
+   "reason": "too hard (pooled A+B 26.4 against 59.2); the legal move closest to target on A (Shield 62 -> 0), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "41-7",
+   "key": "23-7",
+   "map": "m23",
+   "name": "The Barbican",
+   "role": "elite",
+   "target": 55,
+   "change": "pangolin-roller -1 / sworn-shieldbearer +1",
+   "deckBefore": {
+    "siege-rhino": 2,
+    "bison-bulldozer": 1,
+    "mouse-sapper": 1,
+    "pangolin-roller": 1,
+    "cape-buffalo-bulwark": 3,
+    "meerkat-burrower": 3,
+    "secretary-bird-stomper": 3,
+    "sworn-shieldbearer": 3
+   },
+   "deckAfter": {
+    "siege-rhino": 2,
+    "bison-bulldozer": 1,
+    "mouse-sapper": 1,
+    "cape-buffalo-bulwark": 3,
+    "meerkat-burrower": 3,
+    "secretary-bird-stomper": 3,
+    "sworn-shieldbearer": 4
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    61.5,
+    55
+   ],
+   "B9100": [
+    63,
+    54.5
+   ],
+   "C15462133": [
+    63.3,
+    55.8
+   ],
+   "reason": "too easy (pooled A+B 62.2 against 55.0); the legal move closest to target on A (pangolin-roller -1 -> sworn-shieldbearer +1), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "42-8",
+   "key": "24-8",
+   "map": "m24",
+   "name": "The Magnate Duck",
+   "role": "boss",
+   "target": 34.7,
+   "change": "badger-trench-digger -1 / land-tiller +1",
+   "deckBefore": {
+    "gilded-swan-knight": 1,
+    "magnate-duck": 1,
+    "iron-warden": 1,
+    "badger-trench-digger": 1,
+    "mallard-halberdier": 3,
+    "star-nosed-mole": 1,
+    "caddisfly-casemaker": 3,
+    "duckling-squadron": 4
+   },
+   "deckAfter": {
+    "gilded-swan-knight": 1,
+    "magnate-duck": 1,
+    "iron-warden": 1,
+    "mallard-halberdier": 3,
+    "star-nosed-mole": 1,
+    "caddisfly-casemaker": 3,
+    "duckling-squadron": 4,
+    "land-tiller": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    46.7,
+    40
+   ],
+   "B9100": [
+    42.8,
+    40.3
+   ],
+   "C15462133": [
+    46,
+    43.5
+   ],
+   "reason": "too easy (pooled A+B 44.8 against 34.7); the legal move closest to target on A (greedy 1 (badger-trench-digger -> land-tiller)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "43-2",
+   "key": "17-2",
+   "map": "m6",
+   "name": "Frostbitten Pack",
+   "role": "skirmish",
+   "target": 75.3,
+   "change": "Shield 0 -> 43 (rule 43)",
+   "deckBefore": {
+    "ringed-seal": 3,
+    "snow-bunting-archer": 3,
+    "frostmoon-howler": 3,
+    "common-eider": 3,
+    "icefletch-fox": 3
+   },
+   "deckAfter": {
+    "ringed-seal": 3,
+    "snow-bunting-archer": 3,
+    "frostmoon-howler": 3,
+    "common-eider": 3,
+    "icefletch-fox": 3
+   },
+   "shieldBefore": 0,
+   "shieldAfter": 43,
+   "A7300": [
+    96,
+    93.3
+   ],
+   "B9100": [
+    97.2,
+    93.5
+   ],
+   "C15462133": [
+    97.5,
+    94.5
+   ],
+   "reason": "too easy (pooled A+B 96.6 against 75.3); the legal move closest to target on A (Shield 0 -> 43), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "43-5",
+   "key": "17-5",
+   "map": "m6",
+   "name": "Musk Ox Bulwark",
+   "role": "elite",
+   "target": 62.8,
+   "change": "Shield 0 -> 43 (rule 65)",
+   "deckBefore": {
+    "glacier-yak": 3,
+    "yeti-tracker": 2,
+    "arctic-tern": 3,
+    "ringed-seal": 2,
+    "musk-ox-matriarch": 2,
+    "snow-bunting-archer": 2
+   },
+   "deckAfter": {
+    "glacier-yak": 3,
+    "yeti-tracker": 2,
+    "arctic-tern": 3,
+    "ringed-seal": 2,
+    "musk-ox-matriarch": 2,
+    "snow-bunting-archer": 2
+   },
+   "shieldBefore": 0,
+   "shieldAfter": 43,
+   "A7300": [
+    79.3,
+    63.3
+   ],
+   "B9100": [
+    79.5,
+    64.3
+   ],
+   "C15462133": [
+    78,
+    63
+   ],
+   "reason": "too easy (pooled A+B 79.4 against 62.8); the legal move closest to target on A (Shield 0 -> 43), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "43-6",
+   "key": "17-6",
+   "map": "m6",
+   "name": "Glacier Herd",
+   "role": "elite",
+   "target": 58.7,
+   "change": "Shield 1 -> 65 (rule 65)",
+   "deckBefore": {
+    "elderhorn-monarch": 4,
+    "snowshoe-hare": 1,
+    "ringed-seal": 3,
+    "snow-bunting-archer": 3,
+    "common-eider": 3,
+    "trickster-fox": 3,
+    "yeti-tracker": 3
+   },
+   "deckAfter": {
+    "elderhorn-monarch": 4,
+    "snowshoe-hare": 1,
+    "ringed-seal": 3,
+    "snow-bunting-archer": 3,
+    "common-eider": 3,
+    "trickster-fox": 3,
+    "yeti-tracker": 3
+   },
+   "shieldBefore": 1,
+   "shieldAfter": 65,
+   "A7300": [
+    98.5,
+    96.5
+   ],
+   "B9100": [
+    98.5,
+    94.5
+   ],
+   "C15462133": [
+    99.3,
+    97
+   ],
+   "reason": "too easy (pooled A+B 98.5 against 58.7); the legal move closest to target on A (Shield 1 -> 65), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "43-7",
+   "key": "17-7",
+   "map": "m6",
+   "name": "Alpha Howler's Den",
+   "role": "elite",
+   "target": 54.5,
+   "change": "Shield 0 -> 65 (rule 65)",
+   "deckBefore": {
+    "arctic-tern": 4,
+    "frostmoon-howler": 3,
+    "snowshoe-hare": 1,
+    "ringed-seal": 4,
+    "snow-owl-sentinel": 1,
+    "common-eider": 3,
+    "icefletch-fox": 3
+   },
+   "deckAfter": {
+    "arctic-tern": 4,
+    "frostmoon-howler": 3,
+    "snowshoe-hare": 1,
+    "ringed-seal": 4,
+    "snow-owl-sentinel": 1,
+    "common-eider": 3,
+    "icefletch-fox": 3
+   },
+   "shieldBefore": 0,
+   "shieldAfter": 65,
+   "A7300": [
+    84.5,
+    77.8
+   ],
+   "B9100": [
+    86,
+    81.8
+   ],
+   "C15462133": [
+    83.8,
+    79
+   ],
+   "reason": "too easy (pooled A+B 85.2 against 54.5); the legal move closest to target on A (Shield 0 -> 65), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "43-8",
+   "key": "17-8",
+   "map": "m6",
+   "name": "The Walrus Icebreaker",
+   "role": "boss",
+   "target": 34.5,
+   "change": "arctic-tern -1 / yeti-tracker +1",
+   "deckBefore": {
+    "walrus-icebreaker": 2,
+    "arctic-tern": 4,
+    "ashwing-ptarmigan": 1,
+    "musk-ox-matriarch": 3,
+    "trickster-fox": 3,
+    "yeti-tracker": 3
+   },
+   "deckAfter": {
+    "walrus-icebreaker": 2,
+    "arctic-tern": 3,
+    "ashwing-ptarmigan": 1,
+    "musk-ox-matriarch": 3,
+    "trickster-fox": 3,
+    "yeti-tracker": 4
+   },
+   "shieldBefore": 0,
+   "shieldAfter": null,
+   "A7300": [
+    15.8,
+    22.3
+   ],
+   "B9100": [
+    14.5,
+    19
+   ],
+   "C15462133": [
+    17.8,
+    23.2
+   ],
+   "reason": "too hard (pooled A+B 15.2 against 34.5); the legal move closest to target on A (arctic-tern -1 -> yeti-tracker +1), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "44-1",
+   "key": "17-A-1",
+   "map": "mi",
+   "name": "Frost Tunnel",
+   "role": "challenge",
+   "target": 69.2,
+   "change": "ringed-seal -2 / ice-worm +2",
+   "deckBefore": {
+    "arctic-fox-raider": 3,
+    "arc-bat": 2,
+    "glacier-yak": 3,
+    "ringed-seal": 2,
+    "snow-ermine": 1,
+    "arctic-cod": 2
+   },
+   "deckAfter": {
+    "arctic-fox-raider": 3,
+    "arc-bat": 2,
+    "glacier-yak": 3,
+    "snow-ermine": 1,
+    "arctic-cod": 2,
+    "ice-worm": 2
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    96.8,
+    68.8
+   ],
+   "B9100": [
+    98.8,
+    73
+   ],
+   "C15462133": [
+    96.5,
+    65.5
+   ],
+   "reason": "too easy (pooled A+B 97.8 against 69.2); the legal move closest to target on A (ringed-seal -> ice-worm), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "44-2",
+   "key": "17-A-2",
+   "map": "mi",
+   "name": "Glacier Gut",
+   "role": "skirmish",
+   "target": 74.2,
+   "change": "arc-bat -3, badger-berserker -2, riptide-eel -1 / arctic-cod +4, lemming-swarm +1, moon-jelly +1",
+   "deckBefore": {
+    "glacier-yak": 3,
+    "ringed-seal": 3,
+    "lemming-swarm": 3,
+    "arc-bat": 3,
+    "riptide-eel": 1,
+    "badger-berserker": 2
+   },
+   "deckAfter": {
+    "glacier-yak": 3,
+    "ringed-seal": 3,
+    "lemming-swarm": 4,
+    "arctic-cod": 4,
+    "moon-jelly": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    98.8,
+    74.5
+   ],
+   "B9100": [
+    97.8,
+    69.3
+   ],
+   "C15462133": [
+    98,
+    79
+   ],
+   "reason": "too easy (pooled A+B 98.3 against 74.2); the legal move closest to target on A (greedy 3 (riptide-eel -1 -> lemming-swarm +1)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "44-4",
+   "key": "17-A-5",
+   "map": "mi",
+   "name": "Snow Den",
+   "role": "skirmish",
+   "target": 64.2,
+   "change": "arc-bat -2 / arctic-cod +1, ice-worm +1",
+   "deckBefore": {
+    "arctic-fox-raider": 3,
+    "lemming-swarm": 3,
+    "arc-bat": 3,
+    "ringed-seal": 3,
+    "arctic-cod": 2
+   },
+   "deckAfter": {
+    "arctic-fox-raider": 3,
+    "lemming-swarm": 3,
+    "arc-bat": 1,
+    "ringed-seal": 3,
+    "arctic-cod": 3,
+    "ice-worm": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    93.5,
+    60.8
+   ],
+   "B9100": [
+    91.5,
+    67.3
+   ],
+   "C15462133": [
+    92.7,
+    69.5
+   ],
+   "reason": "too easy (pooled A+B 92.5 against 64.2); the legal move closest to target on A (greedy 1 (arc-bat -1 -> arctic-cod +1)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "44-5",
+   "key": "17-A-6",
+   "map": "mi",
+   "name": "Lemming Run",
+   "role": "skirmish",
+   "target": 59.2,
+   "change": "arc-bat -3, beluga -1, glacier-yak -4 / arctic-cod +4, moon-jelly +1, ringed-seal +3",
+   "deckBefore": {
+    "lemming-swarm": 4,
+    "glacier-yak": 4,
+    "badger-berserker": 3,
+    "beluga": 1,
+    "arc-bat": 3
+   },
+   "deckAfter": {
+    "lemming-swarm": 4,
+    "badger-berserker": 3,
+    "arctic-cod": 4,
+    "moon-jelly": 1,
+    "ringed-seal": 3
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    93.3,
+    69.5
+   ],
+   "B9100": [
+    94,
+    66.5
+   ],
+   "C15462133": [
+    95.5,
+    66
+   ],
+   "reason": "too easy (pooled A+B 93.7 against 59.2); the legal move closest to target on A (greedy 3 (arc-bat -> ringed-seal)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "44-6",
+   "key": "17-A-7",
+   "map": "mi",
+   "name": "The Blue Vault",
+   "role": "elite",
+   "target": 54.2,
+   "change": "badger-berserker -3, ringed-seal -3 / arctic-cod +4, chipmunk-hoarder +1, moon-jelly +1",
+   "deckBefore": {
+    "glacier-yak": 3,
+    "badger-berserker": 3,
+    "lemming-swarm": 4,
+    "ringed-seal": 3,
+    "chipmunk-hoarder": 3
+   },
+   "deckAfter": {
+    "glacier-yak": 3,
+    "lemming-swarm": 4,
+    "chipmunk-hoarder": 4,
+    "arctic-cod": 4,
+    "moon-jelly": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    87.5,
+    61.3
+   ],
+   "B9100": [
+    88,
+    63.3
+   ],
+   "C15462133": [
+    86.7,
+    59.3
+   ],
+   "reason": "too easy (pooled A+B 87.8 against 54.2); the legal move closest to target on A (greedy 3 (badger-berserker -> moon-jelly (spill weak))), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "44-7",
+   "key": "17-A-4",
+   "map": "mi",
+   "name": "The Hollow King",
+   "role": "boss",
+   "target": 34.2,
+   "change": "beluga -1, shoal-shark -4 / arctic-cod +4, ice-crawler +1",
+   "deckBefore": {
+    "greenland-shark": 3,
+    "moon-jelly": 1,
+    "pincushion-urchin": 1,
+    "shoal-shark": 4,
+    "lemming-swarm": 4,
+    "beluga": 1,
+    "ice-crawler": 3
+   },
+   "deckAfter": {
+    "greenland-shark": 3,
+    "moon-jelly": 1,
+    "pincushion-urchin": 1,
+    "lemming-swarm": 4,
+    "ice-crawler": 4,
+    "arctic-cod": 4
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    90,
+    38.8
+   ],
+   "B9100": [
+    87.3,
+    45.5
+   ],
+   "C15462133": [
+    89,
+    39
+   ],
+   "reason": "too easy (pooled A+B 88.7 against 34.2); the legal move closest to target on A (beluga -1 -> ice-crawler +1), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "45-1",
+   "key": "22-1",
+   "map": "m22",
+   "name": "Snowmelt Switchbacks",
+   "role": "skirmish",
+   "target": 78.9,
+   "change": "ashwing-ptarmigan -2, glacier-yak -1 / cinder-stoker +2, snowcock +1",
+   "deckBefore": {
+    "scree-goat": 3,
+    "ice-petrel": 2,
+    "cinder-stoker": 2,
+    "ashwing-ptarmigan": 2,
+    "cinder-gecko": 2,
+    "glacier-yak": 1
+   },
+   "deckAfter": {
+    "scree-goat": 3,
+    "cinder-gecko": 2,
+    "ice-petrel": 2,
+    "cinder-stoker": 4,
+    "snowcock": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    98.2,
+    93
+   ],
+   "B9100": [
+    96.7,
+    92.5
+   ],
+   "C15462133": [
+    95.5,
+    90
+   ],
+   "reason": "too easy (pooled A+B 97.5 against 78.9); the legal move closest to target on A (random 4), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "45-5",
+   "key": "22-5",
+   "map": "m22",
+   "name": "The Geyser Field",
+   "role": "challenge",
+   "target": 52.2,
+   "change": "cinder-gecko -3 / cinder-stoker +2, mountain-hare +1",
+   "deckBefore": {
+    "ember-jackal": 3,
+    "ashwing-ptarmigan": 3,
+    "cinder-gecko": 3,
+    "lava-lizard": 2,
+    "cinder-stoker": 2,
+    "sulfur-vent-crab": 2
+   },
+   "deckAfter": {
+    "ember-jackal": 3,
+    "ashwing-ptarmigan": 3,
+    "lava-lizard": 2,
+    "cinder-stoker": 4,
+    "sulfur-vent-crab": 2,
+    "mountain-hare": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    62.3,
+    50
+   ],
+   "B9100": [
+    62.5,
+    53.8
+   ],
+   "C15462133": [
+    66.5,
+    54
+   ],
+   "reason": "too easy (pooled A+B 62.4 against 52.2); the legal move closest to target on A (greedy 1 (cinder-gecko -> mountain-hare)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "45-6",
+   "key": "22-6",
+   "map": "m22",
+   "name": "Ashfall Cornice",
+   "role": "elite",
+   "target": 58.1,
+   "change": "glacier-wolf-pack -1, scree-goat -2 / bramblewood-macaque +1, snowcock +1, sulfur-vent-crab +1",
+   "deckBefore": {
+    "caldera-snow-leopard": 2,
+    "glacier-wolf-pack": 3,
+    "scree-goat": 3,
+    "ashwing-ptarmigan": 3,
+    "sulfur-vent-crab": 3
+   },
+   "deckAfter": {
+    "caldera-snow-leopard": 2,
+    "ashwing-ptarmigan": 3,
+    "bramblewood-macaque": 1,
+    "snowcock": 1,
+    "sulfur-vent-crab": 4,
+    "glacier-wolf-pack": 2,
+    "scree-goat": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    93.5,
+    82.3
+   ],
+   "B9100": [
+    94,
+    89
+   ],
+   "C15462133": [
+    95.3,
+    89.8
+   ],
+   "reason": "too easy (pooled A+B 93.8 against 58.1); the legal move closest to target on A (glacier-wolf-pack -1 -> scree-goat x1), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "45-7",
+   "key": "22-7",
+   "map": "m22",
+   "name": "The Steam Wall",
+   "role": "elite",
+   "target": 53.9,
+   "change": "lava-lizard -1 / snowcock +1",
+   "deckBefore": {
+    "tardigrade": 3,
+    "glacier-wolf-pack": 4,
+    "cinder-gecko": 4,
+    "scree-goat": 4,
+    "caldera-wyrm": 1,
+    "lava-lizard": 1
+   },
+   "deckAfter": {
+    "tardigrade": 3,
+    "glacier-wolf-pack": 4,
+    "cinder-gecko": 4,
+    "scree-goat": 4,
+    "caldera-wyrm": 1,
+    "snowcock": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    95.3,
+    89.7
+   ],
+   "B9100": [
+    95.5,
+    93
+   ],
+   "C15462133": [
+    93.3,
+    89.3
+   ],
+   "reason": "too easy (pooled A+B 95.4 against 53.9); the legal move closest to target on A (lava-lizard -> snowcock), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "46-10",
+   "key": "11-10",
+   "map": "m10",
+   "name": "The Avalanche Colossus",
+   "role": "boss",
+   "target": 33.7,
+   "change": "anvil-thrush -1, scree-goat -1 / himalayan-jumping-spider +1, snowcock +1",
+   "deckBefore": {
+    "great-horned-owl": 4,
+    "ibex-rockcaller": 2,
+    "yeti": 4,
+    "red-billed-chough": 1,
+    "anvil-thrush": 1,
+    "scree-goat": 1,
+    "golden-eagle-diver": 3
+   },
+   "deckAfter": {
+    "great-horned-owl": 4,
+    "ibex-rockcaller": 2,
+    "yeti": 4,
+    "red-billed-chough": 1,
+    "golden-eagle-diver": 3,
+    "himalayan-jumping-spider": 1,
+    "snowcock": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    84.3,
+    77.3
+   ],
+   "B9100": [
+    78.3,
+    75.5
+   ],
+   "C15462133": [
+    85.8,
+    80.8
+   ],
+   "reason": "too easy (pooled A+B 81.3 against 33.7); the legal move closest to target on A (greedy 2 (anvil-thrush -> snowcock)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "46-2",
+   "key": "11-2",
+   "map": "m10",
+   "name": "Avalanche Ridge",
+   "role": "skirmish",
+   "target": 75.6,
+   "change": "apollo-butterfly -1, nightshade-moth -2 / glasswing-moth +2, snowcock +1",
+   "deckBefore": {
+    "golden-eagle-diver": 3,
+    "apollo-butterfly": 3,
+    "eagle-owl-quartermaster": 1,
+    "ibex-rockcaller": 2,
+    "glasswing-moth": 2,
+    "nightshade-moth": 2
+   },
+   "deckAfter": {
+    "ibex-rockcaller": 2,
+    "golden-eagle-diver": 3,
+    "snowcock": 1,
+    "eagle-owl-quartermaster": 1,
+    "glasswing-moth": 4,
+    "apollo-butterfly": 2
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    91.8,
+    81.5
+   ],
+   "B9100": [
+    92.5,
+    86.2
+   ],
+   "C15462133": [
+    90.5,
+    88.8
+   ],
+   "reason": "too easy (pooled A+B 92.2 against 75.6); the legal move closest to target on A (random 13), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "46-8",
+   "key": "11-8",
+   "map": "m10",
+   "name": "Summit Approach",
+   "role": "elite",
+   "target": 56.8,
+   "change": "nightshade-moth -2, swamp-alligator -1 / alpine-salamander +1, apollo-butterfly +2",
+   "deckBefore": {
+    "caldera-snow-leopard": 2,
+    "nightshade-moth": 3,
+    "pika-hoarder": 1,
+    "golden-eagle-diver": 3,
+    "apollo-butterfly": 2,
+    "swamp-alligator": 1,
+    "alpine-salamander": 2
+   },
+   "deckAfter": {
+    "caldera-snow-leopard": 2,
+    "nightshade-moth": 1,
+    "pika-hoarder": 1,
+    "golden-eagle-diver": 3,
+    "apollo-butterfly": 4,
+    "alpine-salamander": 3
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    84.7,
+    65.8
+   ],
+   "B9100": [
+    85,
+    71.5
+   ],
+   "C15462133": [
+    88.3,
+    73
+   ],
+   "reason": "too easy (pooled A+B 84.8 against 56.8); the legal move closest to target on A (greedy 3 (nightshade-moth -1 -> alpine-salamander +1)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "46-9",
+   "key": "11-9",
+   "map": "m10",
+   "name": "The Condor Sovereign",
+   "role": "elite",
+   "target": 53.7,
+   "change": "chamois-leaper -4, nightshade-moth -4 / apollo-butterfly +4, dung-beetle +1, golden-eagle-diver +1, himalayan-jumping-spider +1, snowcock +1",
+   "deckBefore": {
+    "peak-condor": 4,
+    "chamois-leaper": 4,
+    "nightshade-moth": 4,
+    "golden-eagle-diver": 3,
+    "eagle-owl-quartermaster": 1,
+    "dung-beetle": 3
+   },
+   "deckAfter": {
+    "peak-condor": 4,
+    "golden-eagle-diver": 4,
+    "eagle-owl-quartermaster": 1,
+    "dung-beetle": 4,
+    "apollo-butterfly": 4,
+    "himalayan-jumping-spider": 1,
+    "snowcock": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    86.8,
+    62.5
+   ],
+   "B9100": [
+    86.3,
+    69
+   ],
+   "C15462133": [
+    87,
+    63.5
+   ],
+   "reason": "too easy (pooled A+B 86.5 against 53.7); the legal move closest to target on A (greedy 3 (chamois-leaper -> snowcock)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "47-3",
+   "key": "35-3",
+   "map": "mbb",
+   "name": "Mist in the Stalks",
+   "role": "skirmish",
+   "target": 68.4,
+   "change": "takin -2 / porcupine-roller +1, slow-loris +1",
+   "deckBefore": {
+    "muntjac-barker": 4,
+    "badger-sapper": 4,
+    "porcupine-roller": 3,
+    "takin": 2,
+    "bamboo-pit-viper": 3
+   },
+   "deckAfter": {
+    "muntjac-barker": 4,
+    "badger-sapper": 4,
+    "porcupine-roller": 4,
+    "bamboo-pit-viper": 3,
+    "slow-loris": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    95.8,
+    90
+   ],
+   "B9100": [
+    98,
+    90.8
+   ],
+   "C15462133": [
+    98.3,
+    93.3
+   ],
+   "reason": "too easy (pooled A+B 96.9 against 68.4); the legal move closest to target on A (greedy 1 (takin -> slow-loris)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "47-4",
+   "key": "35-4",
+   "map": "mbb",
+   "name": "Boar Wallow",
+   "role": "elite",
+   "target": 63.4,
+   "change": "rainmaker-frog -1 / porcupine-roller +1",
+   "deckBefore": {
+    "boar-rampager": 3,
+    "badger-sapper": 3,
+    "porcupine-roller": 2,
+    "bamboo-rat": 2,
+    "rainmaker-frog": 2
+   },
+   "deckAfter": {
+    "boar-rampager": 3,
+    "badger-sapper": 3,
+    "porcupine-roller": 3,
+    "bamboo-rat": 2,
+    "rainmaker-frog": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    81,
+    77.3
+   ],
+   "B9100": [
+    79,
+    77
+   ],
+   "C15462133": [
+    80.5,
+    78.5
+   ],
+   "reason": "too easy (pooled A+B 80.0 against 63.4); the legal move closest to target on A (rainmaker-frog -1 -> porcupine-roller +1), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "47-7",
+   "key": "35-7",
+   "map": "mbb",
+   "name": "The Bamboo Brawler",
+   "role": "boss",
+   "target": 33.4,
+   "change": "takin -2 / rainmaker-frog +1, slow-loris +1",
+   "deckBefore": {
+    "bamboo-rat": 4,
+    "mud-dauber-wasp": 1,
+    "night-monkey-lookout": 1,
+    "rainmaker-frog": 3,
+    "red-panda": 3,
+    "takin": 2,
+    "bamboo-pit-viper": 4
+   },
+   "deckAfter": {
+    "bamboo-rat": 4,
+    "mud-dauber-wasp": 1,
+    "night-monkey-lookout": 1,
+    "rainmaker-frog": 4,
+    "red-panda": 3,
+    "bamboo-pit-viper": 4,
+    "slow-loris": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    91.5,
+    89.3
+   ],
+   "B9100": [
+    92.5,
+    88.8
+   ],
+   "C15462133": [
+    91.8,
+    84.5
+   ],
+   "reason": "too easy (pooled A+B 92.0 against 33.4); the legal move closest to target on A (greedy 2 (red-panda -1 -> rainmaker-frog +1)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "48-2",
+   "key": "26-2",
+   "map": "mcm",
+   "name": "Camel Yard",
+   "role": "skirmish",
+   "target": 73.2,
+   "change": "howdah-archers -1, magpie-collector -1 / alley-cat +1, drongo-mocker +1",
+   "deckBefore": {
+    "dromedary": 4,
+    "elephant": 4,
+    "magpie-collector": 3,
+    "gravel-mole": 1,
+    "howdah-archers": 1,
+    "alley-cat": 3
+   },
+   "deckAfter": {
+    "dromedary": 4,
+    "elephant": 4,
+    "magpie-collector": 2,
+    "gravel-mole": 1,
+    "alley-cat": 4,
+    "drongo-mocker": 1
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    89,
+    77
+   ],
+   "B9100": [
+    88.8,
+    83.8
+   ],
+   "C15462133": [
+    85.3,
+    81.3
+   ],
+   "reason": "too easy (pooled A+B 88.9 against 73.2); the legal move closest to target on A (howdah-archers -> drongo-mocker), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "48-3",
+   "key": "26-3",
+   "map": "mcm",
+   "name": "Pickpocket Alley",
+   "role": "skirmish",
+   "target": 68.2,
+   "change": "dune-packrat -1, magpie-collector -4, raccoon-bandit -1 / alley-cat +1, drongo-mocker +3, elephant +2",
+   "deckBefore": {
+    "cunning-vixen": 4,
+    "magpie-collector": 4,
+    "alley-cat": 3,
+    "dune-packrat": 1,
+    "raccoon-bandit": 1,
+    "dromedary": 3
+   },
+   "deckAfter": {
+    "cunning-vixen": 4,
+    "dromedary": 3,
+    "elephant": 2,
+    "drongo-mocker": 3,
+    "alley-cat": 4
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    76.8,
+    67.5
+   ],
+   "B9100": [
+    84.2,
+    72.8
+   ],
+   "C15462133": [
+    81.5,
+    66.8
+   ],
+   "reason": "too easy (pooled A+B 80.5 against 68.2); the legal move closest to target on A (random 16), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "48-7",
+   "key": "26-7",
+   "map": "mcm",
+   "name": "The Caravan Master",
+   "role": "boss",
+   "target": 33.2,
+   "change": "magpie-collector -3 / drongo-mocker +3",
+   "deckBefore": {
+    "raccoon-warlord": 4,
+    "dromedary": 4,
+    "prospector-mole": 3,
+    "raccoon-bandit": 1,
+    "tithe-collector": 3,
+    "magpie-collector": 3
+   },
+   "deckAfter": {
+    "raccoon-warlord": 4,
+    "dromedary": 4,
+    "prospector-mole": 3,
+    "raccoon-bandit": 1,
+    "tithe-collector": 3,
+    "drongo-mocker": 3
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    84.5,
+    75.5
+   ],
+   "B9100": [
+    85.2,
+    79.3
+   ],
+   "C15462133": [
+    84.3,
+    74.3
+   ],
+   "reason": "too easy (pooled A+B 84.8 against 33.2); the legal move closest to target on A (magpie-collector -> drongo-mocker), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "49-1",
+   "key": "0-B-1",
+   "map": "mo",
+   "name": "Thorn Path",
+   "role": "skirmish",
+   "target": 77.9,
+   "change": "barkplate-beetle -1, firetail-trickster -1 / beetle-grunt +2",
+   "deckBefore": {
+    "strangler-vine": 2,
+    "hedgehog-herbalist": 3,
+    "praying-mantis-striker": 2,
+    "firetail-trickster": 2,
+    "barkplate-beetle": 1,
+    "beetle-grunt": 2
+   },
+   "deckAfter": {
+    "strangler-vine": 2,
+    "hedgehog-herbalist": 3,
+    "praying-mantis-striker": 2,
+    "firetail-trickster": 1,
+    "beetle-grunt": 4
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    88.8,
+    77.3
+   ],
+   "B9100": [
+    92.8,
+    82.5
+   ],
+   "C15462133": [
+    87.8,
+    73.5
+   ],
+   "reason": "too easy (pooled A+B 90.8 against 77.9); the legal move closest to target on A (greedy 2 (firetail-trickster -1 -> beetle-grunt +1)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "49-3",
+   "key": "0-B-3",
+   "map": "mo",
+   "name": "Root Gate",
+   "role": "skirmish",
+   "target": 52.9,
+   "change": "hedgehog-herbalist -3 / moonlit-assassin-bug +3",
+   "deckBefore": {
+    "strangler-vine": 3,
+    "carrion-fly-swarm": 3,
+    "glow-worm": 4,
+    "beetle-grunt": 4,
+    "firetail-trickster": 3,
+    "hedgehog-herbalist": 3
+   },
+   "deckAfter": {
+    "strangler-vine": 3,
+    "carrion-fly-swarm": 3,
+    "glow-worm": 4,
+    "beetle-grunt": 4,
+    "firetail-trickster": 3,
+    "moonlit-assassin-bug": 3
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    90.5,
+    87.5
+   ],
+   "B9100": [
+    90.5,
+    87.5
+   ],
+   "C15462133": [
+    89.3,
+    84
+   ],
+   "reason": "too easy (pooled A+B 90.5 against 52.9); the legal move closest to target on A (greedy 1 (hedgehog-herbalist -> moonlit-assassin-bug)), kept because B closed |gap| by 2+"
+  },
+  {
+   "fight": "49-4",
+   "key": "0-B-4",
+   "map": "mo",
+   "name": "The Old Bramble",
+   "role": "boss",
+   "target": 32.9,
+   "change": "glow-worm -3, hedgehog-herbalist -3, moonlit-assassin-bug -1 / night-watchman +4, tusked-vanguard +3",
+   "deckBefore": {
+    "ent": 3,
+    "hedgehog-herbalist": 3,
+    "glow-worm": 3,
+    "carrion-fly-swarm": 3,
+    "moonlit-assassin-bug": 3
+   },
+   "deckAfter": {
+    "ent": 3,
+    "carrion-fly-swarm": 3,
+    "tusked-vanguard": 3,
+    "night-watchman": 4,
+    "moonlit-assassin-bug": 2
+   },
+   "shieldBefore": "rule",
+   "shieldAfter": null,
+   "A7300": [
+    69.8,
+    38.5
+   ],
+   "B9100": [
+    72.3,
+    38.8
+   ],
+   "C15462133": [
+    72.5,
+    41.3
+   ],
+   "reason": "too easy (pooled A+B 71.0 against 32.9); the legal move closest to target on A (random 5), kept because B closed |gap| by 2+"
+  }
+ ],
+ "dropped": [
+  {
+   "fight": "46-3",
+   "why": "B 9100 did not close |gap| by 2+ (88.3 -> 87.5, target 72.5)"
+  },
+  {
+   "fight": "43-4",
+   "why": "B 9100 did not close |gap| by 2+ (99.5 -> 98, target 67)"
+  },
+  {
+   "fight": "47-1",
+   "why": "B 9100 did not close |gap| by 2+ (97 -> 95.2, target 78.4)"
+  },
+  {
+   "fight": "47-2",
+   "why": "B 9100 did not close |gap| by 2+ (99.3 -> 98.8, target 73.4)"
+  },
+  {
+   "fight": "47-6",
+   "why": "B 9100 did not close |gap| by 2+ (67.3 -> 66.5, target 53.4)"
+  },
+  {
+   "fight": "49-2",
+   "why": "B 9100 did not close |gap| by 2+ (78.5 -> 78, target 65.4)"
+  }
+ ],
+ "measures": "Rows: skirmish-pass-road4160-{base,after}-{7300,9100,c}.jsonl (C = seed 15462133, read once). after = the final picks run (final-*) for the 32 kept fights and the base rows for the other 40 (unchanged fights read identically on the same seeds: checked, 34 of 34 on each seed). Tally: node tools/ref4160/series_ref.js tally <rows> --maps 41-49 (on a checkout with the series line)."
+}
