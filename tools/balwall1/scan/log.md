@@ -7,3 +7,8 @@
 - r2 (100 g A, from r1 bests: 21-2, 30-7, 31-2, 37-1, 39-7, 9-B-2, 9-B-4) and r2s (400 g A): no r2 deck beat its r1s pick but 9-B-4 (mantis-shrimp -1 -> giant-clam x1: 59.3 -> 54); 31-2 1.8 closer (drop).
 - B1 (run 50368951481, 9100, 400 g, 15 r1s picks, tag balwall1-b1-9100): 14 close 2+ (9-B-2 0.0 dropped). 30-1 overshoots: B 94 -> 67.3 (band 68.5-84.5; A 68.8): too hard by 9 after too easy by 17.5.
 - r3 (100 g A): 21-2 and 22-1, untested legal decks (grizzly-vanguard out / more arctic terns). r4 (400 g A): 30-1 without the skull vulture (beetle -> fossils).
+- r3 (100 g A): 21-2 grizzly-vanguard -> mallard-halberdier (spill weak) 64 -> 77; 22-1 nothing (best 66 vs 77 now). r3s (400 g A): 21-2 59.8 -> 76.5.
+- r4 (400 g A): 30-1 without the skull vulture: corpse-flower-beetle -> sabretooth-fossil x3 91.5 -> 85 (in reach of band, no crossing). Picked over the skull vulture (B1 67.3, below band).
+- B2 (run 50374299408, 9100): 30-7 85.5 -> 74.3, 9-B-4 60.3 -> 51.0, 37-1 89.5 -> 72.0, 39-7 73.5 -> 70.8: all keep.
+- 30-1 retrial B on a new seed 13100 (one B per fight per package): base 90.8 (run 50374380014) -> 86.8 (run 50374348905): closes 4.0, keep.
+- Rule check on all picks (scratch tree /home/claude/wt-bw1-check): chk2140 135 -> 129 fights with breaks, no new break; philosophy check identical; skspread2 identical (321 / 1 failed, Map 40 20-1, base).
