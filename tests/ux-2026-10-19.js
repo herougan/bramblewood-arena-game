@@ -256,7 +256,8 @@ async function browser(){
       ok(kinds && kinds.base, `${tag} 9. Base level is on by default`);
       ok(await hscroll() <= 1, `${tag} no sideways scroll in the Codex`);
       await shot('codex-types');
-      await pg.click('[data-cxkind="structure"]'); await pg.waitForTimeout(900);
+      await pg.click('[data-ib="filters"]'); await pg.waitForTimeout(400); // 2026-12-18 (UIUX1-B): the type list lives in the filter sheet now
+      await pg.click('[data-cxkind="structure"]'); await pg.waitForTimeout(900); await pg.keyboard.press('Escape'); await pg.waitForTimeout(300);
       const st = await pg.evaluate(`(()=>{ const defs = getCardDefs(), t = [...document.querySelectorAll('#codexGrid .card-tile[data-defid]')].map(e=> e.dataset.defid); return {n: t.length, all: t.every(id=> isStructure(defs[id]))}; })()`);
       ok(st.n > 0 && st.all, `${tag} 11. Structures shows only structures (${st.n})`);
       await shot('codex-structures');

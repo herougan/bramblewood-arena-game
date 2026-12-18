@@ -27684,7 +27684,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=1d8df2021b", "es": "assets/lang/es.js?v=03dc840f54", "fr": "assets/lang/fr.js?v=9fefbd8d8a", "id": "assets/lang/id.js?v=47f0a45294", "it": "assets/lang/it.js?v=fe7b24a58b", "ja": "assets/lang/ja.js?v=43598aa842", "ko": "assets/lang/ko.js?v=4575714c2d", "pt": "assets/lang/pt.js?v=f9f079e721", "ta": "assets/lang/ta.js?v=b2f2165411", "tl": "assets/lang/tl.js?v=a9c3021e4b", "zh-Hans": "assets/lang/zh-Hans.js?v=ac4d1bd7a7", "zh-Hant": "assets/lang/zh-Hant.js?v=85f3058177"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=ca2ee06239", "es": "assets/lang/es.js?v=14cc0fcc62", "fr": "assets/lang/fr.js?v=c5573df664", "id": "assets/lang/id.js?v=1153215a9d", "it": "assets/lang/it.js?v=90713352da", "ja": "assets/lang/ja.js?v=c438e01b94", "ko": "assets/lang/ko.js?v=7462c031bb", "pt": "assets/lang/pt.js?v=c59ff666f8", "ta": "assets/lang/ta.js?v=641cae39fa", "tl": "assets/lang/tl.js?v=d2e4c3d81b", "zh-Hans": "assets/lang/zh-Hans.js?v=b66a08deca", "zh-Hant": "assets/lang/zh-Hant.js?v=70d625424f"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32550,7 +32550,12 @@ const TEXT =  {
   "ui.s1l-f55a": "No true night in the Eye: the volcano's glow keeps it Day, then Night, and around again.",
   "ui.s1l-f56a": "Like a sky upside down! From round 2, Crushing Depths deal every unit 1 water a round.",
   "ui.s1l-fclr": "Another road walked! Read the next map's weather before you pack. [fire spirit: And snacks.]",
-  "ui.uiux1a-more": "More"
+  "ui.uiux1a-more": "More",
+  "ui.uiux1b-search": "Search",
+  "ui.uiux1b-sort": "Sort",
+  "ui.uiux1b-filters": "Filters",
+  "ui.uiux1b-show": "Show {n} cards",
+  "ui.uiux1b-clear": "Clear"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

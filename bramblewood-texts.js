@@ -4761,7 +4761,12 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.s1l-f55a": "No true night in the Eye: the volcano's glow keeps it Day, then Night, and around again.",
   "ui.s1l-f56a": "Like a sky upside down! From round 2, Crushing Depths deal every unit 1 water a round.",
   "ui.s1l-fclr": "Another road walked! Read the next map's weather before you pack. [fire spirit: And snacks.]",
-  "ui.uiux1a-more": "More"
+  "ui.uiux1a-more": "More",
+  "ui.uiux1b-search": "Search",
+  "ui.uiux1b-sort": "Sort",
+  "ui.uiux1b-filters": "Filters",
+  "ui.uiux1b-show": "Show {n} cards",
+  "ui.uiux1b-clear": "Clear"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
