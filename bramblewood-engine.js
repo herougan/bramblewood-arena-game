@@ -8920,7 +8920,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         // random enemy unit (the castle if there are none), and 1 in 2 the flames catch a unit beside it for 1.
         if(wantB && fx.spitfire){ const foes = liveFoesOf(enemy).filter(x=> !isInvisible(x, c)), n = w2N(def, 'spitfire');
           shots.push({amount:n, n, dmgType:'heat', bolt:'fire', boltKey:'spitfire', spitfire:true, at: foes.length ? foes[Math.floor(rnd()*foes.length)] : 'hq'}); }
-        if(wantP && liveFoesOf(enemy).length){ const f3 = powderFront3(players, pid, c); POWDER_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return; // POWDER1 (2026-11-17): a puff per powder
+        if(wantP && liveFoesOf(enemy).length && POWDER_KEYS.some(k=> Number(fx[k]) > 0 || fx[k] === true)){ const f3 = powderFront3(players, pid, c); POWDER_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return; // POWDER1 (2026-11-17): a puff per powder
           const puff = {amount: 0, n, dmgType: POWDERS[k].dmgType || 'poison', powder: POWDERS[k].element, powderKey: k, status: POWDERS[k].status};
           if(f3.length) f3.forEach((u, i)=> shots.push(Object.assign({}, puff, {at: u, noPull: true, front3: i}))); else shots.push(puff); }); } // POWDER2 (2026-12-19): one puff at each of the front 3 (front3: its place in the set, for the picture), else the nearest
         if(shots.length && c.invisible > 0){ c.invisible = 0; if(recordEvents && events) events.push({type:'statusEnd', status:'invisible', side:sideOf(pid), uid:c.uid, defId:c.defId, attacked:true}); } // shooting gives it away (2026-10-16)
