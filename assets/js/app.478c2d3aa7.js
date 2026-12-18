@@ -2958,7 +2958,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '512d956a6295', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
+const BUILD_ID = '2764d056b740', BUILD_CARD_HASH = 'cdd62ba2dddeafa71ab502789780cabbc13df27271a5d6a5ab21c1432e9d3818';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -8992,7 +8992,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mp:2-A-3': 'muskrat-reedgatherer',
   'mp:2-A-4': 'raft-spider',
   'mo:0-B-2': 'firetail-trickster',
-  'mo:0-B-3': 'stoat-cutthroat',
+  'mo:0-B-3': 'carrion-fly-swarm',
   'm2:m2-c1': 'kraken-spawnling',
   'mj:10-A-2': 'coral-reef-shark',
   'mj:10-A-3': 'humpback-elder',
@@ -15990,7 +15990,7 @@ function playReferenceGame(ctx, g, maxMs){
   return {win: !!(over && b && !a), loss: !!(over && a && !b), rounds: r, hpLeft: Math.max(0, P[1].hq.hp) / P[1].hq.maxHp, timedOut};
 }
 function simulateReferenceFight(){ return ensureGroup("admin").then(()=> simulateReferenceFight.apply(this, arguments)); }
-const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.e4b1f89bb3.js", "skill-costs": "assets/js/skill-costs.12f303bd5e.js"} ;
+const BW_DATA_URLS =  {"ref-decks": "assets/js/ref-decks.e4b1f89bb3.js", "skill-costs": "assets/js/skill-costs.aa54bf8be6.js"} ;
 const BW_DATA_LOADED = {}, BW_DATA_PENDING = {};
 function bwDataInit(name){ const d = typeof __BW_DATA !== 'undefined' ? __BW_DATA[name] : null; if(d) BW_DATA_LOADED[name] = true; return Object.assign({}, d || {}); }
 function bwDataReady(name){ return !BW_DATA_URLS[name] || !!BW_DATA_LOADED[name]; }

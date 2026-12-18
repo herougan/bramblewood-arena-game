@@ -68,10 +68,11 @@ ok(/const TUT12_SHOWN = new Set\(\[\]\);/.test(app), '2. the T-1 / T-2 mask has 
 { const row = table.skills.find(r=> r.id === 'canopyCover'), S = require(path.join(ROOT, 'tools', 'tut2_canopy_share_2026_10_30.js')).share();
   // 2026-12-01 (MAPORDER1-E): the share re-derived on the CARDMAP1 lists and SKILLVAR1 lines (tools/tut2_canopy_share_2026_10_30.js: 171 of 820 = 0.209), was 0.22 (162 of 739)
   // 2026-12-10 (RDTEST): re-derived on the redesign-1210 cards and lists (176 of 888 = 0.198), was 0.21
-  ok(BB.CANOPY_SHARE === 0.20 && row && row.attackShare === BB.CANOPY_SHARE, `4. Canopy Cover's attack share 0.20 in the budget and the table (${BB.CANOPY_SHARE}, ${row && row.attackShare})`);
+  // 2026-12-18 (TESTFIX1218C): re-derived on the MAPS4060-DATA1 lists (Maps 41-49; 231 of 1227 = 0.188), was 0.20
+  ok(BB.CANOPY_SHARE === 0.19 && row && row.attackShare === BB.CANOPY_SHARE, `4. Canopy Cover's attack share 0.19 in the budget and the table (${BB.CANOPY_SHARE}, ${row && row.attackShare})`);
   ok(Math.abs(S.share - BB.CANOPY_SHARE) < 0.01, `4. the share still matches the map lists (${S.covered} / ${S.attacks} = ${S.share})`);
   // 2026-11-02 (QA1): Evasive's own multiplier is read, not 1.37: the SPEED1 pipeline (2026-10-31, owner SKILL2-2) measured it at x1.16
-  ok(Math.abs(BB.canopyMultOf({canopyCover: true}) - (1 + (BB.missMultFor('evasive') - 1) * 0.4 * 0.20)) < 1e-9 && BB.canopyMultOf({canopyCover: true}) < 1.148, `4. multiplier x${BB.canopyMultOf({canopyCover: true})} (was x1.148)`);
+  ok(Math.abs(BB.canopyMultOf({canopyCover: true}) - (1 + (BB.missMultFor('evasive') - 1) * 0.4 * 0.19 /* 2026-12-18 (TESTFIX1218C): the re-derived share */)) < 1e-9 && BB.canopyMultOf({canopyCover: true}) < 1.148, `4. multiplier x${BB.canopyMultOf({canopyCover: true})} (was x1.148)`);
   ok(row && /2026-10-30/.test(row.note) && row.note.includes('just use logic and reduce it, no need to remeasure.') && /162 of 739/.test(row.note) && /171 of 820/.test(row.note) && /176 of 888/.test(row.note) /* 2026-12-10 (RDTEST) */, '4. the entry\'s note: date, owner quote, the counts'); }
 
 // ---- 5. Slow

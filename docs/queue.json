@@ -1495,7 +1495,21 @@
    "log": "/home/claude/wt-testfix1218c/.agent.log",
    "status": "running",
    "started": "2026-12-18T16:48:44",
-   "updated": "2026-12-18T16:48:44",
+   "updated": "2026-12-18T17:33:29",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ROAD4160",
+   "kind": "package",
+   "branch": "road4160",
+   "worktree": "/home/claude/wt-road4160",
+   "agent": "",
+   "brief": "/home/claude/briefs/road4160.md",
+   "log": "/home/claude/wt-road4160/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T17:21:06",
+   "updated": "2026-12-18T17:21:06",
    "last_log_line": "",
    "review": ""
   }
