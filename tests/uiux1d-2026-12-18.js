@@ -20,7 +20,7 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 90000});
     await pg.waitForFunction("typeof switchTab === 'function' && typeof openMapSheet === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
     const go = async(clearMap)=> pg.evaluate(async (clearMap)=>{
-      const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};
+      const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.mapTrailOn = ()=> false; /* 2026-12-19 (UIUX1-D2): a trail map docks its sheet (tests/uiux1d2); this file keeps the modal sheet of the other maps */ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};
       const m = mainConquestMaps().find(x=> mapBossNode(x) && x.id === 'mc'), p = loadConquestProgress(), boss = mapBossNode(m); p.completed = p.completed.filter(id=> !id.startsWith(m.id + ':'));
       m.nodes.forEach(nd=>{ if(nd === boss) return; if(clearMap || nd === m.nodes[0]) p.completed.push(conquestNodeId(m.id, nd.key)); }); saveConquestProgress(p);
       try{ sessionStorage.setItem('bw_fxg_map_titles', JSON.stringify([m.id])); }catch(e){}
