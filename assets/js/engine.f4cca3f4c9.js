@@ -30851,8 +30851,6 @@ const TEXT =  {
   "ui.res4-way-win": "First win of the day",
   "ui.res4-way-week": "Weekly quest tiers",
   "ui.res4-tr-recent": "Recent",
-  "ui.res4-home-sub": "Tier {n} · {d} days left",
-  "ui.res4-home-sub-1": "Tier {n} · last day",
   "ui.res4-tr-leftovers": "{month}'s trek: {n} rewards you reached were paid",
   "ui.res4-tr-reached": "Trail Mix Trek: tier {n} reached!",
   "ui.res4-why-notice": "Notice (rank {rank})",

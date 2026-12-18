@@ -34,7 +34,7 @@ const fn = name=>{ let i = src.indexOf(`\nfunction ${name}(`); if(i < 0) throw n
   ok(log.dialogues.length === 1 && log.dialogues[0][0] === 'unlock_deck' && log.dialogues[0][1].once, 'M1: and its conversation plays once');
   ok(ctx.go() === false && log.dialogues.length === 1, 'M1: an open Camp is left alone');
   ok(/setTimeout\(fix8AutoCamp, 900\)/.test(fn('renderConquestSubTab')), 'M1: the map draw calls it');
-  ok(/'deck'.*tabs:\['deck'\]/.test(src) && /big\('deck','⛺','Camp'\)/.test(src), 'M1: Home keeps a Camp tile (it shows once the Camp is open, so the way back is always there)');
+  ok(/'deck'.*tabs:\['deck'\]/.test(src) && /add\('deck', 'camp', '⛺', _t\('Camp'\)\)/.test(src), 'M1: Home keeps a Camp place (it shows once the Camp is open, so the way back is always there)');
 }
 
 // ------------------------------------------------------------ M6 / M2 packs
