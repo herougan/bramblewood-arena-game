@@ -1722,6 +1722,48 @@
    "updated": "2026-12-19T02:59:15",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "PIPS5",
+   "kind": "package",
+   "branch": "pips5",
+   "worktree": "/home/claude/wt-pips5",
+   "agent": "",
+   "brief": "/home/claude/briefs/pips5.md",
+   "log": "/home/claude/wt-pips5/.agent.log",
+   "status": "running",
+   "started": "2026-12-19T03:01:41",
+   "updated": "2026-12-19T03:01:41",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "DEATH0",
+   "kind": "package",
+   "branch": "death0",
+   "worktree": "/home/claude/wt-death0",
+   "agent": "",
+   "brief": "/home/claude/briefs/death0.md",
+   "log": "/home/claude/wt-death0/.agent.log",
+   "status": "running",
+   "started": "2026-12-19T03:04:01",
+   "updated": "2026-12-19T03:04:01",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "CHEST3",
+   "kind": "package",
+   "branch": "chest3",
+   "worktree": "/home/claude/wt-chest3",
+   "agent": "",
+   "brief": "/home/claude/briefs/chest3.md",
+   "log": "/home/claude/wt-chest3/.agent.log",
+   "status": "running",
+   "started": "2026-12-19T03:07:07",
+   "updated": "2026-12-19T03:07:07",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
