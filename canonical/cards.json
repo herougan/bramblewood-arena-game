@@ -3421,7 +3421,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 10,
     "flavor": "Small, angry, and completely uninterested in which direction anyone else is running.",
     "locked": true,
     "archetypes": [
@@ -4179,7 +4179,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 8,
+    "health": 10,
     "dmgType": "heat",
     "effects": {
       "pounce": 1,
@@ -6834,7 +6834,7 @@
     "icon": "\ud83c\udf3f",
     "cost": 1,
     "wait": 2,
-    "attack": 3,
+    "attack": 4,
     "health": 11,
     "archetypes": [
       "Rainforest",
@@ -10983,7 +10983,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 9,
+    "health": 10,
     "archetypes": [
       "Duck"
     ],
@@ -11015,14 +11015,12 @@
       }
     },
     "levelBonus": {
-      "4": {
-        "health": 1
-      },
       "7": {
         "health": 2
       },
       "10": {
-        "attack": 1
+        "attack": 1,
+        "health": 1
       }
     }
   },
@@ -24361,7 +24359,7 @@
     "name": "Iron Badger",
     "icon": "\ud83d\udee1\ufe0f",
     "attack": 0,
-    "health": 41,
+    "health": 47,
     "archetypes": [
       "Structure"
     ],
@@ -24619,7 +24617,7 @@
     "id": "crown-pretender",
     "name": "Crown Pretender",
     "icon": "\ud83e\udd8a",
-    "attack": 3,
+    "attack": 4,
     "health": 11,
     "archetypes": [
       "Village"
@@ -24716,7 +24714,7 @@
     "name": "Rainmaker Frog",
     "icon": "\ud83d\udc38",
     "attack": 4,
-    "health": 12,
+    "health": 15,
     "archetypes": [
       "Frog"
     ],
@@ -26740,8 +26738,8 @@
     "id": "triumvirate",
     "name": "Triumphvirate",
     "icon": "\ud83e\udd81",
-    "attack": 5,
-    "health": 18,
+    "attack": 6,
+    "health": 19,
     "rarity": "epic",
     "species": [
       "Felid"
@@ -37034,9 +37032,9 @@
     "test": false,
     "uuid": "359a1cba-eca1-5608-af50-0fbc8626b4d5",
     "wait": 2,
-    "attack": 5,
+    "attack": 6,
     "flavor": "Shell up, head in, and let the arrows rain. It has been rained on before.",
-    "health": 17,
+    "health": 18,
     "locked": true,
     "rarity": "rare",
     "resist": [],
@@ -37409,7 +37407,7 @@
     "wait": 0,
     "attack": 2,
     "flavor": "Every hit comes with a receipt.",
-    "health": 7,
+    "health": 8,
     "locked": true,
     "rarity": "uncommon",
     "resist": [],
@@ -37471,7 +37469,7 @@
     "wait": 1,
     "attack": 4,
     "flavor": "It stands on one leg on the wall walk for hours, and then it does not miss.",
-    "health": 11,
+    "health": 14,
     "locked": true,
     "rarity": "rare",
     "resist": [],
@@ -49904,7 +49902,7 @@
     "icon": "\ud83d\udc18",
     "cost": 0,
     "wait": 2,
-    "attack": 3,
+    "attack": 4,
     "health": 11,
     "rarity": "common",
     "locked": true,
@@ -50411,7 +50409,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 12,
+    "health": 15,
     "rarity": "uncommon",
     "locked": true,
     "test": false,
@@ -50592,7 +50590,7 @@
     "icon": "\ud83d\udc1b",
     "cost": 1,
     "wait": 1,
-    "attack": 4,
+    "attack": 5,
     "health": 15,
     "rarity": "rare",
     "locked": true,
@@ -50623,7 +50621,7 @@
     "art": "art/cards/caddisfly-casemaker.png",
     "levelBonus": {
       "3": {
-        "attack": 1
+        "health": 2
       },
       "4": {
         "skills": {
@@ -50631,7 +50629,7 @@
         }
       },
       "7": {
-        "health": 2
+        "attack": 1
       },
       "10": {
         "health": 2,
@@ -50924,7 +50922,7 @@
     "cost": 2,
     "wait": 1,
     "attack": 4,
-    "health": 13,
+    "health": 16,
     "rarity": "rare",
     "locked": true,
     "test": false,
@@ -51771,7 +51769,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 3,
-    "health": 9,
+    "health": 11,
     "rarity": "uncommon",
     "locked": true,
     "test": false,
@@ -56194,7 +56192,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 11,
+    "health": 14,
     "rarity": "uncommon",
     "species": [
       "Rodent"
@@ -56308,7 +56306,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 3,
-    "health": 10,
+    "health": 12,
     "rarity": "uncommon",
     "species": [
       "Reptile"
@@ -56369,8 +56367,8 @@
     "icon": "\ud83d\udc10",
     "cost": 2,
     "wait": 2,
-    "attack": 4,
-    "health": 16,
+    "attack": 5,
+    "health": 17,
     "rarity": "veryrare",
     "species": [
       "Bovine"
@@ -56606,7 +56604,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 7,
+    "health": 8,
     "rarity": "common",
     "species": [
       "Bird"
