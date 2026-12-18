@@ -1619,9 +1619,9 @@
    "agent": "",
    "brief": "docs/balance/road4160/apply.sh",
    "log": "/tmp/road4160apply.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T22:58:56",
-   "updated": "2026-12-18T23:02:23",
+   "updated": "2026-12-18T23:06:44",
    "last_log_line": "",
    "review": "SHIP"
   }
