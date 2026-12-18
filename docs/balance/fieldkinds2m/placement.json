@@ -1,0 +1,1219 @@
+{
+ "_meta": {
+  "about": "FIELDKINDS2-M revised placement (tools/fieldkinds2m/pick.js header): per map the list most fights carry (fieldKinds), byFight for the rest; from = which measured option each fight took (none, v1 = the FIELDKINDS1 proposal, r1..r6 = the trial menus in trials/).",
+  "schema": "{maps:[{map, id, name, fieldKinds, fights:\"all\", byFight:{nodeKey:[ids]}, palette, from, reason}]}"
+ },
+ "maps": [
+  {
+   "map": 0,
+   "id": "m1",
+   "name": "Bramblewood Outskirts",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "beaverLumber"
+   ],
+   "from": {
+    "0-1": "v1",
+    "0-2": "v1",
+    "0-3": "v1",
+    "0-4": "v1"
+   },
+   "reason": "beaverLumber (the owner's example) on all 4: no measurable bite; gap -1.8 -> -1.8."
+  },
+  {
+   "map": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "fieldKinds": [
+    "meadowDash"
+   ],
+   "fights": "all",
+   "byFight": {
+    "1-5": []
+   },
+   "palette": [
+    "meadowDash"
+   ],
+   "from": {
+    "1-1": "v1",
+    "1-2": "v1",
+    "1-3": "v1",
+    "1-4": "v1",
+    "1-5": "none"
+   },
+   "reason": "meadowDash on 1-1..1-4 (under a point); off the boss 1-5, which it took from 38 to 30 on both seeds (band 30-49)."
+  },
+  {
+   "map": 2,
+   "id": "mq",
+   "name": "Clovermead",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "1-A-5": []
+   },
+   "palette": [
+    "stormFlyers"
+   ],
+   "from": {
+    "1-A-2": "v1",
+    "1-A-3": "v1",
+    "1-A-4": "v1",
+    "1-A-5": "none",
+    "1-A-1": "v1"
+   },
+   "reason": "stormFlyers on 2-1..2-4: brings the too-easy 2-2 / 2-4 into band (gap +10.1 -> +2.3, 2 -> 4 of 5 in band); off the boss 2-5 (49 -> 19 under the proposal)."
+  },
+  {
+   "map": 3,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "crabShell"
+   ],
+   "from": {
+    "2-1": "v1",
+    "2-2": "v1",
+    "2-3": "v1",
+    "2-4": "v1",
+    "2-5": "v1"
+   },
+   "reason": "crabShell on all 5: under a point."
+  },
+  {
+   "map": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {
+    "2-A-6": []
+   },
+   "palette": [
+    "frogChorus"
+   ],
+   "from": {
+    "2-A-2": "v1",
+    "2-A-3": "v1",
+    "2-A-1": "v1",
+    "2-A-4": "v1",
+    "2-A-5": "v1",
+    "2-A-6": "none",
+    "2-A-7": "v1"
+   },
+   "reason": "frogChorus on all but 4-6 (it fell 56 -> 46, out of band); no bite elsewhere."
+  },
+  {
+   "map": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "3-6": [
+     "seabirdGust"
+    ],
+    "3-2": [
+     "seabirdGust"
+    ]
+   },
+   "palette": [
+    "seabirdGust"
+   ],
+   "from": {
+    "3-5": "none",
+    "3-6": "v1",
+    "3-7": "none",
+    "3-1": "none",
+    "3-2": "v1",
+    "3-3": "none",
+    "3-4": "none"
+   },
+   "reason": "seabirdGust on 5-2 / 5-6 only: on the other five it cost 18-25 points and took every one out of band (gap -0.1 -> -15.7 under the proposal)."
+  },
+  {
+   "map": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "kelpCover"
+   ],
+   "from": {
+    "5-1": "v1",
+    "5-2": "v1",
+    "5-3": "v1",
+    "5-4": "v1",
+    "5-5": "v1",
+    "5-6": "v1",
+    "5-7": "v1"
+   },
+   "reason": "kelpCover on all 7: no measurable bite."
+  },
+  {
+   "map": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "fieldKinds": [
+    "nightFangs"
+   ],
+   "fights": "all",
+   "byFight": {
+    "6-7": []
+   },
+   "palette": [
+    "nightFangs"
+   ],
+   "from": {
+    "6-1": "v1",
+    "6-2": "v1",
+    "6-3": "v1",
+    "6-4": "v1",
+    "6-5": "v1",
+    "6-6": "v1",
+    "6-7": "none",
+    "6-8": "v1"
+   },
+   "reason": "nightFangs on all but 7-7 (it put seed B's 54 under the band's 52); under a point elsewhere."
+  },
+  {
+   "map": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "frogChorus"
+   ],
+   "from": {
+    "7-3": "v1",
+    "7-4": "v1",
+    "7-5": "v1",
+    "7-6": "v1",
+    "7-1": "v1",
+    "7-2": "v1"
+   },
+   "reason": "frogChorus on all 6: under a point."
+  },
+  {
+   "map": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "fieldKinds": [
+    "caveArmor"
+   ],
+   "fights": "all",
+   "byFight": {
+    "8-2": [],
+    "8-4": [],
+    "8-5": []
+   },
+   "palette": [
+    "caveArmor"
+   ],
+   "from": {
+    "8-7": "v1",
+    "8-8": "v1",
+    "8-1": "v1",
+    "8-2": "none",
+    "8-3": "v1",
+    "8-4": "none",
+    "8-5": "none",
+    "8-6": "v1"
+   },
+   "reason": "caveArmor on 9-1, 9-3, 9-6..9-8; off 9-2 / 9-4 / 9-5, which it took out of band (9-5 58 -> 41)."
+  },
+  {
+   "map": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "fieldKinds": [
+    "tunnelers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "12-3": [],
+    "12-5": []
+   },
+   "palette": [
+    "tunnelers"
+   ],
+   "from": {
+    "12-1": "v1",
+    "12-2": "v1",
+    "12-3": "none",
+    "12-4": "v1",
+    "12-5": "none",
+    "12-6": "v1",
+    "12-7": "v1"
+   },
+   "reason": "tunnelers on all but 10-3 (69 -> 54, out of band) and 10-5 (to the band's edge on seed B)."
+  },
+  {
+   "map": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "beaverLumber"
+   ],
+   "from": {
+    "25-2": "v1",
+    "25-3": "v1",
+    "25-4": "v1",
+    "25-5": "v1",
+    "25-6": "v1",
+    "25-7": "v1",
+    "25-1": "v1"
+   },
+   "reason": "beaverLumber on all 7: no measurable bite."
+  },
+  {
+   "map": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "fieldKinds": [
+    "beaverLumber"
+   ],
+   "fights": "all",
+   "byFight": {
+    "13-6": []
+   },
+   "palette": [
+    "beaverLumber"
+   ],
+   "from": {
+    "13-5": "v1",
+    "13-6": "none",
+    "13-1": "v1",
+    "13-2": "v1",
+    "13-3": "v1",
+    "13-4": "v1",
+    "13-7": "v1",
+    "13-8": "v1"
+   },
+   "reason": "beaverLumber on all but 12-6 (61 -> 57, under its band)."
+  },
+  {
+   "map": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "crabShell"
+   ],
+   "from": {
+    "9-7": "v1",
+    "9-1": "v1",
+    "9-2": "v1",
+    "9-3": "v1",
+    "9-4": "v1",
+    "9-5": "v1",
+    "9-6": "v1"
+   },
+   "reason": "crabShell on all 7: no measurable bite."
+  },
+  {
+   "map": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "byFight": {
+    "4-3": []
+   },
+   "palette": [
+    "kelpCover"
+   ],
+   "from": {
+    "4-1": "v1",
+    "4-2": "v1",
+    "4-3": "none",
+    "4-4": "v1",
+    "4-5": "v1"
+   },
+   "reason": "kelpCover on all but 14-3 (it nudged seed A's 83 over the band)."
+  },
+  {
+   "map": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "fieldKinds": [
+    "tideSwimmers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "10-5": []
+   },
+   "palette": [
+    "tideSwimmers"
+   ],
+   "from": {
+    "10-4": "v1",
+    "10-5": "none",
+    "10-1": "v1",
+    "10-2": "v1",
+    "10-3": "v1",
+    "10-6": "v1",
+    "10-7": "v1",
+    "10-8": "v1",
+    "10-9": "v1"
+   },
+   "reason": "tideSwimmers on all but 15-5 (67 -> 62, under its band)."
+  },
+  {
+   "map": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "fieldKinds": [
+    "meadowDash"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "meadowDash"
+   ],
+   "from": {
+    "15-5": "v1",
+    "15-6": "v1",
+    "15-7": "v1",
+    "15-1": "v1",
+    "15-2": "v1",
+    "15-3": "v1",
+    "15-4": "v1"
+   },
+   "reason": "meadowDash on all 7: no measurable bite on the Map reference."
+  },
+  {
+   "map": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "14-2": [
+     "stormFlyers"
+    ],
+    "14-4": [
+     "stormFlyers"
+    ]
+   },
+   "palette": [
+    "stormFlyers"
+   ],
+   "from": {
+    "14-8": "none",
+    "14-1": "none",
+    "14-2": "v1",
+    "14-3": "none",
+    "14-4": "v1",
+    "14-5": "none",
+    "14-6": "none",
+    "14-7": "none"
+   },
+   "reason": "stormFlyers on 17-2 / 17-4 only: on the rest it cost 10-27 points and took five fights out of band (gap -3.1 -> -17.4 under the proposal)."
+  },
+  {
+   "map": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {},
+   "palette": [
+    "frogChorus"
+   ],
+   "from": {
+    "14-A-1": "v1",
+    "14-A-2": "v1",
+    "14-A-3": "v1",
+    "14-A-4": "v1",
+    "14-A-5": "v1"
+   },
+   "reason": "frogChorus on all 5: no measurable bite."
+  },
+  {
+   "map": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "18-5": [
+     "desertHardy"
+    ],
+    "18-1": [
+     "desertHardy"
+    ],
+    "18-3": [
+     "desertHardy"
+    ]
+   },
+   "palette": [
+    "desertHardy"
+   ],
+   "from": {
+    "18-5": "v1",
+    "18-6": "none",
+    "18-7": "none",
+    "18-1": "v1",
+    "18-2": "none",
+    "18-3": "v1",
+    "18-4": "none"
+   },
+   "reason": "desertHardy on 19-1 / 19-3 / 19-5 only: on the rest it cost 14-20 points and took four fights out of band (gap -0.5 -> -9.5 under the proposal)."
+  },
+  {
+   "map": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "byFight": {
+    "18-A-9": [],
+    "18-A-4": [],
+    "18-A-7": []
+   },
+   "palette": [
+    "desertHardy"
+   ],
+   "from": {
+    "18-A-8": "v1",
+    "18-A-9": "none",
+    "18-A-1": "v1",
+    "18-A-2": "v1",
+    "18-A-3": "v1",
+    "18-A-4": "none",
+    "18-A-5": "v1",
+    "18-A-6": "v1",
+    "18-A-7": "none"
+   },
+   "reason": "desertHardy on all but 20-4 / 20-7 / 20-9 (each fell 8-11 points and left its band on a seed)."
+  },
+  {
+   "map": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "16-5": [
+     "wolfMoon",
+     "thickFur"
+    ],
+    "16-6": [
+     "wolfMoon",
+     "thickFur"
+    ]
+   },
+   "palette": [
+    "wolfMoon",
+    "thickFur"
+   ],
+   "from": {
+    "16-1": "none",
+    "16-2": "none",
+    "16-3": "none",
+    "16-4": "none",
+    "16-5": "v1",
+    "16-6": "v1",
+    "16-7": "none"
+   },
+   "reason": "Near its line (-4) and too hard on 21-2 / 21-4: wolfMoon + thickFur only on 21-5 / 21-6, above target (72 -> 66 on 21-6); none elsewhere. Gap -4.1 -> -6.0."
+  },
+  {
+   "map": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "61-2": [
+     "thickFur"
+    ],
+    "61-4": [
+     "thickFur"
+    ]
+   },
+   "palette": [
+    "thickFur"
+   ],
+   "from": {
+    "61-2": "v1",
+    "61-3": "none",
+    "61-4": "v1",
+    "61-5": "none",
+    "61-6": "none",
+    "61-7": "none",
+    "61-1": "none"
+   },
+   "reason": "In band: thickFur (CPU 80% Tundra) cost 15 points and pushed four fights out; kept on 22-2 / 22-4 only, which had room (both nearer target)."
+  },
+  {
+   "map": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "fieldKinds": [
+    "crabShell"
+   ],
+   "fights": "all",
+   "byFight": {
+    "62-5": [
+     "awayChill"
+    ],
+    "62-7": []
+   },
+   "palette": [
+    "awayChill",
+    "crabShell"
+   ],
+   "from": {
+    "62-5": "fk2m-t-r1",
+    "62-6": "v1",
+    "62-1": "v1",
+    "62-2": "v1",
+    "62-3": "v1",
+    "62-4": "v1",
+    "62-7": "none"
+   },
+   "reason": "In band: crabShell kept (no measurable bite) except the too-hard boss 23-7; awayChill on 23-5, the one fight above band (73 -> 64)."
+  },
+  {
+   "map": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "fieldKinds": [
+    "stormFlyers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "11-A-1": [],
+    "11-A-3": [
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "stormFlyers",
+    "homeTithe"
+   ],
+   "from": {
+    "11-A-1": "none",
+    "11-A-2": "v1",
+    "11-A-3": "fk2m-t-r2",
+    "11-A-4": "v1"
+   },
+   "reason": "stormFlyers on 24-2 / 24-4 (24-4 45 -> 30, into band); off 24-1 (it helped the player there); homeTithe on 24-3 (67 -> 54). Gap +5.5 -> -1.6, 4 of 4 in band."
+  },
+  {
+   "map": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "63-5": [
+     "awayWet"
+    ],
+    "63-7": [
+     "homeArmor"
+    ],
+    "63-2": [
+     "homeArmor",
+     "awayWet"
+    ],
+    "63-3": [
+     "awayWet"
+    ]
+   },
+   "palette": [
+    "awayWet",
+    "homeArmor"
+   ],
+   "from": {
+    "63-4": "none",
+    "63-5": "fk2m-t-r5",
+    "63-6": "none",
+    "63-7": "fk2m-t-r3",
+    "63-1": "none",
+    "63-2": "v1",
+    "63-3": "fk2m-t-r5"
+   },
+   "reason": "Too easy (+13.5): the proposal pair took the storm fights 35-65 points down; split: awayWet on 25-3 / 25-5, homeArmor on 25-7, the pair on 25-2 only; none on the in-band 25-1 / 25-4 / 25-6. Gap -> +1.5."
+  },
+  {
+   "map": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "fieldKinds": [
+    "caveArmor",
+    "tunnelers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "64-1": [],
+    "64-2": [
+     "caveArmor"
+    ],
+    "64-4": [
+     "homeTithe"
+    ],
+    "64-5": [],
+    "64-6": [
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "caveArmor",
+    "tunnelers",
+    "homeTithe"
+   ],
+   "from": {
+    "64-7": "v1",
+    "64-1": "none",
+    "64-2": "fk2m-t-r5",
+    "64-3": "v1",
+    "64-4": "fk2m-t-r2",
+    "64-5": "none",
+    "64-6": "fk2m-t-r2"
+   },
+   "reason": "Too easy (+18.2): the proposal pair crushed 26-1 / 26-5 (to 38 / 3), so none there; the pair on 26-3 / 26-7, caveArmor on 26-2, homeTithe on 26-4 / 26-6. Gap -> +6.0; 26-6 stays above band (78 vs 51)."
+  },
+  {
+   "map": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "65-2": [
+     "homeArmor"
+    ],
+    "65-3": [
+     "homeTithe"
+    ],
+    "65-5": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "65-7": [
+     "homeArmor"
+    ]
+   },
+   "palette": [
+    "homeArmor",
+    "homeTithe"
+   ],
+   "from": {
+    "65-1": "none",
+    "65-2": "fk2m-t-r3",
+    "65-3": "fk2m-t-r2",
+    "65-4": "none",
+    "65-5": "fk2m-t-r5",
+    "65-6": "none",
+    "65-7": "fk2m-t-r3"
+   },
+   "reason": "Too easy (+15.7): rustRain and homeHardy did nothing measurable; homeArmor on 27-2 / 27-7, homeTithe on 27-3, both on 27-5; none on the in-band 27-1 / 27-4 / 27-6. Gap -> +5.2."
+  },
+  {
+   "map": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "66-4": [
+     "homeArmor",
+     "homeMend"
+    ],
+    "66-6": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "66-7": [
+     "homeTithe"
+    ],
+    "66-1": [
+     "desertHardy"
+    ]
+   },
+   "palette": [
+    "homeArmor",
+    "homeMend",
+    "homeTithe",
+    "desertHardy"
+   ],
+   "from": {
+    "66-3": "none",
+    "66-4": "fk2m-f1-map-a",
+    "66-5": "none",
+    "66-6": "fk2m-t-r5",
+    "66-7": "fk2m-t-r2",
+    "66-1": "v1",
+    "66-2": "none"
+   },
+   "reason": "Too easy (+15.4): desertHardy on 28-1 only (no bite); homeArmor + homeMend on 28-4 (97 -> 62; homeArmor + homeTithe overshot to 44), homeArmor + homeTithe on 28-6, homeTithe on the boss 28-7. Gap -> +4.1; 28-2 / 28-3 stay just above band."
+  },
+  {
+   "map": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "fieldKinds": [
+    "desertHardy"
+   ],
+   "fights": "all",
+   "byFight": {
+    "67-7": [],
+    "67-3": []
+   },
+   "palette": [
+    "desertHardy"
+   ],
+   "from": {
+    "67-6": "v1",
+    "67-7": "none",
+    "67-1": "v1",
+    "67-2": "v1",
+    "67-3": "none",
+    "67-4": "v1",
+    "67-5": "v1"
+   },
+   "reason": "Near its line (-5): desertHardy kept except 29-3 / 29-7, where it moved the fight away from target. Gap unchanged."
+  },
+  {
+   "map": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "fieldKinds": [
+    "awayChill",
+    "homeTithe"
+   ],
+   "fights": "all",
+   "byFight": {
+    "68-1": [
+     "homeRaptors"
+    ],
+    "68-2": [],
+    "68-3": [
+     "awayChill"
+    ],
+    "68-4": [
+     "homeMend"
+    ],
+    "68-5": []
+   },
+   "palette": [
+    "homeRaptors",
+    "awayChill",
+    "homeMend",
+    "homeTithe"
+   ],
+   "from": {
+    "68-1": "fk2m-t-r5",
+    "68-2": "none",
+    "68-3": "fk2m-t-r1",
+    "68-4": "fk2m-f1-map-a",
+    "68-5": "none",
+    "68-6": "fk2m-t-r4",
+    "68-7": "fk2m-t-r4"
+   },
+   "reason": "Too easy (+28.3): tarStuck dropped (it hurt both sides; 30-5 got easier); homeRaptors (CPU 28% Flyers) on 30-1, homeMend on 30-4 (89 -> 60; homeRaptors overshot to 48), awayChill on 30-3, awayChill + homeTithe on 30-6 / the boss 30-7. Gap -> +14.2; 30-1 (93) and the boss (86 vs 28) are deck-level."
+  },
+  {
+   "map": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "fieldKinds": [
+    "tunnelers"
+   ],
+   "fights": "all",
+   "byFight": {
+    "69-2": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "69-5": [],
+    "69-6": [],
+    "69-1": [
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "homeArmor",
+    "homeTithe",
+    "tunnelers"
+   ],
+   "from": {
+    "69-2": "fk2m-t-r5",
+    "69-3": "v1",
+    "69-4": "v1",
+    "69-5": "none",
+    "69-6": "none",
+    "69-7": "v1",
+    "69-1": "fk2m-t-r2"
+   },
+   "reason": "Near its line (+5) with two trivial fights: homeTithe on 31-1 (90 -> 75), homeArmor + homeTithe on 31-2 (99 -> 80); tunnelers kept on 31-3 / 31-4 / 31-7; none on 31-5 / 31-6. Gap -> -0.5."
+  },
+  {
+   "map": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "fieldKinds": [
+    "awayChill",
+    "homeTithe"
+   ],
+   "fights": "all",
+   "byFight": {
+    "27-1": [
+     "homeTithe"
+    ],
+    "27-3": [],
+    "27-4": [
+     "homeNightRaid"
+    ],
+    "27-7": []
+   },
+   "palette": [
+    "awayChill",
+    "homeTithe",
+    "homeNightRaid"
+   ],
+   "from": {
+    "27-5": "fk2m-t-r4",
+    "27-6": "fk2m-t-r4",
+    "27-1": "fk2m-t-r2",
+    "27-2": "fk2m-t-r4",
+    "27-3": "none",
+    "27-4": "fk2m-t-r5",
+    "27-7": "none"
+   },
+   "reason": "Too easy (+25.6): awayChill + homeTithe on 32-2 / 32-5 / 32-6 (the fights over 90%), homeTithe on 32-1, homeNightRaid on 32-4; none on 32-3 / 32-7 (the proposal pair crushed 32-3, 63 -> 27). Gap -> +10.6; 32-5 / 32-6 stay above band (66 / 81)."
+  },
+  {
+   "map": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "fieldKinds": [
+    "kelpCover"
+   ],
+   "fights": "all",
+   "byFight": {
+    "70-1": [],
+    "70-2": [
+     "homeTithe"
+    ],
+    "70-4": [],
+    "70-7": []
+   },
+   "palette": [
+    "homeTithe",
+    "kelpCover"
+   ],
+   "from": {
+    "70-1": "none",
+    "70-2": "fk2m-t-r2",
+    "70-3": "v1",
+    "70-4": "none",
+    "70-5": "v1",
+    "70-6": "v1",
+    "70-7": "none"
+   },
+   "reason": "In band: kelpCover on 33-3 / 33-5 / 33-6 (off 33-1 / 33-4, which it pushed out, and 33-7); homeTithe on 33-2, above band (77 -> 66)."
+  },
+  {
+   "map": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "fieldKinds": [
+    "frogChorus"
+   ],
+   "fights": "all",
+   "byFight": {
+    "28-5": [
+     "homeArmor"
+    ]
+   },
+   "palette": [
+    "frogChorus",
+    "homeArmor"
+   ],
+   "from": {
+    "28-1": "v1",
+    "28-2": "v1",
+    "28-3": "v1",
+    "28-4": "v1",
+    "28-5": "fk2m-t-r3",
+    "28-6": "v1",
+    "28-7": "v1"
+   },
+   "reason": "In band: frogChorus kept (no bite); homeArmor on 34-5, above band (59 -> 44)."
+  },
+  {
+   "map": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "fieldKinds": [
+    "nightFangs"
+   ],
+   "fights": "all",
+   "byFight": {
+    "29-4": [
+     "awayChill"
+    ],
+    "29-5": [
+     "awayChill"
+    ],
+    "29-7": [
+     "awayChill",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "awayChill",
+    "nightFangs",
+    "homeTithe"
+   ],
+   "from": {
+    "29-4": "fk2m-t-r1",
+    "29-5": "fk2m-t-r1",
+    "29-1": "v1",
+    "29-2": "v1",
+    "29-3": "v1",
+    "29-6": "v1",
+    "29-7": "fk2m-t-r4"
+   },
+   "reason": "Too easy (+16.6): nightFangs kept (no Snakes or Spiders in either deck); awayChill on 35-4 / 35-5, awayChill + homeTithe on the boss 35-7 (83 -> 47, target 23). Gap -> +3.9."
+  },
+  {
+   "map": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "71-7": [
+     "awayChill"
+    ],
+    "71-1": [
+     "homeTithe"
+    ],
+    "71-2": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "71-5": [
+     "awayChill",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "awayChill",
+    "homeTithe",
+    "homeArmor"
+   ],
+   "from": {
+    "71-7": "fk2m-t-r1",
+    "71-1": "fk2m-t-r2",
+    "71-2": "v1",
+    "71-3": "none",
+    "71-4": "none",
+    "71-5": "fk2m-t-r4",
+    "71-6": "none"
+   },
+   "reason": "Too easy (+27.3): the proposal pair crushed the in-band elites (42 / 37 -> 4 / 4), so it stays on 36-2 only; homeTithe on 36-1, awayChill + homeTithe on 36-5, awayChill on the boss 36-7. Gap -> +9.7; 36-2 (87) and 36-3 (100) are deck-level."
+  },
+  {
+   "map": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "fieldKinds": [],
+   "fights": "all",
+   "byFight": {
+    "72-1": [
+     "awayChill"
+    ],
+    "72-4": [
+     "thickFur"
+    ],
+    "72-5": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "72-7": [
+     "thickFur"
+    ]
+   },
+   "palette": [
+    "awayChill",
+    "thickFur",
+    "homeTithe"
+   ],
+   "from": {
+    "72-2": "none",
+    "72-3": "none",
+    "72-1": "fk2m-t-r1",
+    "72-4": "v1",
+    "72-5": "fk2m-t-r4",
+    "72-6": "none",
+    "72-7": "v1"
+   },
+   "reason": "Too easy (+14.1): thickFur (CPU 86% Tundra) pushed three in-band fights out, so only on 37-4 / 37-7; awayChill on 37-1, awayChill + homeTithe on 37-5 (98 -> 60). Gap -> +5.2."
+  },
+  {
+   "map": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "byFight": {
+    "21-6": [
+     "homeArmor",
+     "homeTithe"
+    ],
+    "21-1": [],
+    "21-2": [
+     "homeTithe"
+    ],
+    "21-4": []
+   },
+   "palette": [
+    "homeArmor",
+    "homeTithe"
+   ],
+   "from": {
+    "21-5": "fk2m-t-r3",
+    "21-6": "fk2m-t-r5",
+    "21-1": "none",
+    "21-2": "fk2m-t-r2",
+    "21-3": "fk2m-t-r3",
+    "21-4": "none"
+   },
+   "reason": "Too easy (+22.2): homeArmor on 38-3 / 38-5, homeTithe on 38-2, homeArmor + homeTithe on the mini-boss 38-6 (71 -> 14, target 21); none on 38-1 / 38-4 (just above band; every measured kind overshot). Gap -> +1.8."
+  },
+  {
+   "map": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "fieldKinds": [
+    "homeTithe"
+   ],
+   "fights": "all",
+   "byFight": {
+    "19-2": [
+     "emberKin"
+    ],
+    "19-3": [
+     "homeArmor"
+    ],
+    "19-4": [
+     "emberKin"
+    ],
+    "19-6": [
+     "emberKin",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "homeTithe",
+    "emberKin",
+    "homeArmor"
+   ],
+   "from": {
+    "19-1": "fk2m-t-r2",
+    "19-2": "v1",
+    "19-3": "fk2m-t-r3",
+    "19-4": "v1",
+    "19-5": "fk2m-t-r2",
+    "19-6": "fk2m-t-r6"
+   },
+   "reason": "Too easy (+28.1): emberKin (CPU 50% Volcanic) on 39-2 / 39-4, where it lands in band; homeTithe on 39-1 / 39-5, homeArmor on 39-3, emberKin + homeTithe on 39-6. 39-7 is a challenge fight off the file: unchanged. Gap -> +8.2."
+  },
+  {
+   "map": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "fieldKinds": [
+    "emberKin"
+   ],
+   "fights": "all",
+   "byFight": {
+    "20-2": [
+     "emberKin",
+     "awayChill"
+    ],
+    "20-1": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "20-4": [
+     "emberKin",
+     "homeTithe"
+    ],
+    "20-8": [
+     "awayChill"
+    ],
+    "20-9": [
+     "awayChill",
+     "homeTithe"
+    ],
+    "20-10": [
+     "awayChill",
+     "homeTithe"
+    ]
+   },
+   "palette": [
+    "emberKin",
+    "awayChill",
+    "homeTithe"
+   ],
+   "from": {
+    "20-2": "fk2m-t-r5",
+    "20-3": "v1",
+    "20-1": "fk2m-t-r4",
+    "20-4": "fk2m-t-r6",
+    "20-5": "v1",
+    "20-6": "v1",
+    "20-7": "v1",
+    "20-8": "fk2m-t-r1",
+    "20-9": "fk2m-t-r4",
+    "20-10": "fk2m-t-r4"
+   },
+   "reason": "Too easy (+26.9): emberKin on its in-band 40-3 / 40-5..40-7; with awayChill on 40-2, with homeTithe on 40-4; awayChill on 40-8; awayChill + homeTithe on 40-1 / 40-9 / 40-10. Gap -> +0.2, 9 of 10 in band."
+  }
+ ]
+}

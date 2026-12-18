@@ -1,0 +1,375 @@
+{
+ "_meta": {
+  "about": "FIELDKINDS2-M trial r3: Maps 21-40, every fight one candidate list (tuning menu on seed 7300, Map reference, --only Maps 21-40); Maps 0-20 none."
+ },
+ "maps": [
+  {
+   "map": 0,
+   "id": "m1",
+   "name": "Bramblewood Outskirts",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 2,
+   "id": "mq",
+   "name": "Clovermead",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 3,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "fieldKinds": [],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  },
+  {
+   "map": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "fieldKinds": [
+    "homeArmor"
+   ],
+   "fights": "all",
+   "reason": "trial r3"
+  }
+ ]
+}
