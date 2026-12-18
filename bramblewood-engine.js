@@ -1883,7 +1883,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
       // number of units, L+1 a side (2, 3, 4).
       const L = Math.max(1, Math.min(3, Number(rules.heatLevel)||1));
       [1,2].forEach(pid=>{ const cards = allLive(players[pid]).filter(c=> resistFactor(c.defId, 'heat') >= 1 && !climbsPast(c, sideOf(pid), f, events)); // + Mountain Climber (2026-10-16)
-        for(let k = 0; k <= L && cards.length; k++){ const c = cards.splice(Math.floor(rnd()*cards.length), 1)[0]; const hp0 = c.hp;
+        for(let k = 0; k <= L && cards.length; k++){ const c = cards.splice(Math.floor(rnd()*cards.length), 1)[0]; if(!(c.hp > 0)) continue; /* DEATH0: a death the last hit set off took it */ const hp0 = c.hp;
           damageCardFlat(c, VOLCANO_EVERY, 'heat'); const dmg = Math.max(0, hp0 - c.hp); // weakness doubles inside damageCardFlat; 1 at every level (FX3)
           if(recordEvents && events) events.push({type:'fieldTick', field:f, side:sideOf(pid), uid:c.uid, defId:c.defId, dmg, mods:dnModsFor(c.uid)}); settleFalls(players, sideOf, stats, events); /* DEATH0 */ } }); // + mods (DN2, 2026-10-22)
       removeDeadCards(players, sideOf, {}, stats, events);
