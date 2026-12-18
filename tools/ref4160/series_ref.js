@@ -47,8 +47,8 @@ function curveFights(G, lo, hi) {
 }
 // One fight's setup for a deck and its leader, every copy and the leader at `level` (the leader levelled as FLY1's gauntlet does: dealt as a
 // copy of the deck, then taken out and handed to the seat as its leader, playReferenceGame's FIX6 path).
-function setup(G, f, deck, leader, level, seed0, node) {
-  const d = Object.assign({}, deck), no = LEVEL_AT; const sight = G.refPreparedSight(f.map, node || f.node, no, d); const dk = sight ? sight.deck : d; // ROAD52's prepared player in Absolute darkness
+function setup(G, f, deck, leader, level, seed0, node, levelAt) {
+  const d = Object.assign({}, deck), no = levelAt || LEVEL_AT; const sight = G.refPreparedSight(f.map, node || f.node, no, d); const dk = sight ? sight.deck : d; // ROAD52's prepared player in Absolute darkness
   const full = Object.assign({}, dk); if (leader) full[leader] = (full[leader] || 0) + 1;
   const ctx = G.referenceFightSetup(f.map, node || f.node, { deck: full, level, seed0, noLeader: true });
   if (leader) { const lid = Object.keys(ctx.mine).find(x => x === leader || x.indexOf(leader + '@p') === 0); if (lid) { if (--ctx.mine[lid] <= 0) delete ctx.mine[lid]; ctx.ref.leader = lid; } }
@@ -181,7 +181,7 @@ function cmdTally(files) {
 const SETS = {}; function loadSet(file) { const f = path.resolve(ROOT, file || OUT_SET); return SETS[f] || (SETS[f] = JSON.parse(fs.readFileSync(f, 'utf8'))); }
 function measureFight(G, f, node, games, seed0, file) {
   const S = loadSet(file), per = Math.max(1, Math.ceil(games / S.decks.length)), ff = { map: f.map, node }, mean = a => a.reduce((t, x) => t + x, 0) / a.length;
-  const res = S.decks.map(d => { const ctx = setup(G, ff, d.counts, S.leader, S.level, seed0, node); return { r: play(G, ctx, per), ctx }; }), c0 = res[0].ctx;
+  const res = S.decks.map(d => { const ctx = setup(G, ff, d.counts, S.leader, S.level, seed0, node, S.levelAt); return { r: play(G, ctx, per), ctx }; }), c0 = res[0].ctx;
   return { win: pc(mean(res.map(x => x.r.w / per))), loss: pc(mean(res.map(x => x.r.l / per))), rounds: res.some(x => x.r.w) ? Math.round(res.reduce((t, x) => t + x.r.wr, 0) / res.reduce((t, x) => t + x.r.w, 0) * 10) / 10 : null,
     hpLost: pc(mean(res.map(x => x.r.lost / per))), cpu: c0.cpu, stage: 'series ' + S.id.replace(/^series-/, ''), level: S.level, hp: c0.sc.hp, shield: c0.sc.shield, overridden: c0.sc.overridden, perDeck: per,
     series: S.decks.map((d, i) => ({ k: d.k, win: pc(res[i].r.w / per) })) };
