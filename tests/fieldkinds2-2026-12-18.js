@@ -9,7 +9,8 @@
 //      and the app's look table names it; the log keys too;
 //   6. the app: the Environment rows (fieldKindRows: one per kind, a `when` kind only where it can hold, known from the start), the card that
 //      lights (fieldTickRowKey on fieldTick field 'fieldKind' and on Lumber tagged with a kind), the log lines (fkLogText) and the look (fkVfx,
-//      kept out of the generic field tick).
+//      kept out of the generic field tick);
+//   7. the Expedition (its fights are road fights through fightRules): Maps 1-20 fights with kinds set up with them and play through.
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -103,6 +104,24 @@ ok(/\{ const fk = fkLogText\(ev, nm\); if\(fk\) return fk; \}/.test(app) && /fie
 ok(/function fieldRowState\(key\)\{ if\(key === 'boon' \|\| \/\^fk-\/\.test\(key\)\)/.test(app), '6. a field kind\'s row is known from the start (a deck can be built for it)');
 ok(/ev\.type === 'lumber' && ev\.rule && !ev\.fieldKind && r\.lumberEvery/.test(app), '6. a Beaver\'s Lumber does not teach the Timber Fair row (Maps 11 / 12 have both)');
 ok(/fieldConditionRows\(fr \|\| \{\}, matchFieldKindDefs\(m\)\)/.test(app) && /fieldKindDefsOf\(node\.deck, myDeckCounts\)/.test(app), '6. the fight and the preview pass the decks (a `when` a card can bring)');
+
+// ---- 7. the Expedition: its fights are road fights through fightRules (Maps 1-20), so the both-sides kinds play there too; a run's fight on one hands
+//         the engine its kinds and plays through, the weakened foe copies ('<id>~fo<k>') fitting as their cards do
+{ const Rg = require('../bramblewood-rogue.js'); globalThis.BramblewoodRogue = Rg; globalThis.BramblewoodGhosts = require('../bramblewood-ghosts.js');
+  const MAINS = G.CONQUEST_MAPS.filter(m=> !m.sub), POOLS = JSON.parse(R('canonical/map-pools.json')).maps, poolOf = id=> [...new Set([].concat((POOLS[id] || {}).cards || [], (POOLS[id] || {}).special || []))];
+  const run = Rg.newRun('fk2', 'skyward', 1000), lane = Rg.reachable(run).find(x=> x.kind === 'fight').lane; Rg.enter({defs: B.CARD_DEFS_BASELINE, road: Rg.roadFrom(MAINS, poolOf)}, run, lane, 1001);
+  const sideOf = id=> id === 1 ? 'A' : 'B', seen = {}; let played = 0, errs = [];
+  for(const f0 of fights.filter(f=> f.map >= 1 && f.map <= 20 && G.CONQUEST_MAPS.find(m=> m.id === f.mid && !m.sub))){
+    run.pending.foe = {id: f0.mid, node: f0.key}; G.resetOverlay(); let f = null; try{ f = G.expeditionFightSetup(run); }catch(e){ errs.push(f0.key + ' setup: ' + e.message); continue; }
+    if(!f || f.node !== f0.node || JSON.stringify(f.rules.fieldKinds) !== JSON.stringify(f0.list)){ errs.push(f0.key + ': not its kinds'); continue; }
+    try{ const e = E.makeSimEngine(G.getCardDefs(), E.mulberry32(77), {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), st = {}, ev = [], P = G.expeditionDeal(e, f, run, st, ev);
+      for(let r = 1; r <= 30; r++){ [1, 2].forEach(p=>{ P[p].playedThisTurn = false; P[p].discardUsedThisTurn = false; }); if(r > 1) e.roundStart(P, r, sideOf, st, ev);
+        e.aiTakeTurn(P, sideOf, 1, st, ev); e.aiTakeTurn(P, sideOf, 2, st, ev); if(e.resolveCombat(P, sideOf, st, ev, r % 2 ? 2 : 1)) break; e.draw(P[1], 1, 'A', st, ev); e.draw(P[2], 1, 'B', st, ev); }
+      played++; ev.filter(x=> (x.type === 'fieldTick' && x.field === 'fieldKind') || (x.type === 'lumber' && x.fieldKind)).forEach(x=>{ const k = x.fk || x.fieldKind; seen[k] = (seen[k] || 0) + 1; }); }
+    catch(e){ errs.push(f0.key + ' play: ' + e.message); } }
+  G.resetOverlay();
+  ok(!errs.length && played >= 60, `7. ${played} Expedition fights on Maps 1-20 field kinds set up with their kinds and play through${errs.length ? ': ' + errs.slice(0, 4).join('; ') : ''}`);
+  ok(['beaverLumber', 'tunnelers', 'stormFlyers', 'desertHardy'].every(k=> seen[k] > 0), `7. and the kinds act there (arrival and round) (${JSON.stringify(seen)})`); }
 
 console.log(fail ? `fieldkinds2: ${fail} of ${n} checks failed` : `fieldkinds2: all ${n} checks passed`);
 process.exit(fail ? 1 : 0);
