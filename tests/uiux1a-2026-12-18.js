@@ -38,6 +38,13 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       ok(ys[0] > ys[2] && ys[1] > ys[0], `${w}: Profile and Settings at the foot (${ys})`);
       await pg.close();
     }
+    { // the rail's Settings opens by mouse and by keyboard, and Esc gives focus back to it
+      const rp = await open(1366); const open2 = ()=> rp.evaluate(()=> { const p = document.getElementById('settingsPanel'); return !!p && !p.hidden; });
+      await rp.click('#nav3Tabs [data-n3="settings"]'); await rp.waitForTimeout(500); ok(await open2(), 'rail Settings opens by mouse');
+      await rp.keyboard.press('Escape'); await rp.waitForTimeout(400); ok(!(await open2()), 'Esc closes Settings');
+      ok(await rp.evaluate(()=> document.activeElement && document.activeElement.dataset.n3 === 'settings'), 'focus is back on the rail Settings button');
+      await rp.keyboard.press('Enter'); await rp.waitForTimeout(500); ok(await open2(), 'rail Settings opens by keyboard (Enter)');
+      await rp.keyboard.press('Escape'); await rp.close(); }
     const pg = await open(390);
     for(const k of ['home', 'road', 'camp', 'shop', 'more']) ok(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`)), 'phone bar has ' + k);
     for(const k of ['codex', 'arena', 'dungeons', 'profile', 'settings']) ok(!(await pg.evaluate(vis(`#nav3Tabs [data-n3="${k}"]`))), 'phone bar leaves out ' + k);
@@ -63,6 +70,8 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
     await pg.click('#nav3Tabs [data-n3="more"]'); await pg.waitForTimeout(200);
     await pg.evaluate(()=> switchTab('shop')); await pg.waitForTimeout(300);
     ok(!(await sheetOpen(pg)) && (await inertCount(pg)) === 0, 'switchTab closes it');
+    await pg.click('#nav3Tabs [data-n3="more"]'); await pg.waitForTimeout(200); await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+    ok(await pg.evaluate(()=> document.activeElement && document.activeElement.dataset.n3 === 'more'), 'closing the sheet returns focus to More');
     // an entry goes to its page and closes the sheet
     await pg.click('#nav3Tabs [data-n3="more"]'); await pg.waitForTimeout(200); await pg.click('.bw-sheet [data-n3m="codex"]'); await pg.waitForTimeout(900);
     ok(await pg.evaluate(()=> currentTab) === 'codex' && !(await sheetOpen(pg)), 'a More entry goes there and closes the sheet');

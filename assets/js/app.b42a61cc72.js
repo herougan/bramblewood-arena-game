@@ -2925,7 +2925,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '881db9c62dd8', BUILD_CARD_HASH = '34f90cda185a2fe40d3c01871336cd5e62ba551731c5cf7a131538df4452bd99';
+const BUILD_ID = '007da5d881cd', BUILD_CARD_HASH = '34f90cda185a2fe40d3c01871336cd5e62ba551731c5cf7a131538df4452bd99';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -45953,8 +45953,8 @@ function bwSheet({title, body, actions, onClose, onOpen}){
     <div class="bws-body"></div>${actions && actions.length ? `<div class="bws-actions">${actions.map((a, i)=> `<button type="button" class="btn ${a.primary ? 'primary' : a.ghost ? 'ghost' : ''}" data-a="${i}">${escapeHtml(a.label)}</button>`).join('')}</div>` : ''}</section>`;
   const bd = ov.querySelector('.bws-body'); if(body && body.nodeType) bd.appendChild(body); else bd.innerHTML = body || '';
   document.body.appendChild(ov);
-  const undo = bwInertOthers(ov); let closed = false;
-  const close = ()=>{ if(closed) return; closed = true; bwSheetCur = null; undo(); ov.remove(); try{ if(onClose) onClose(); }catch(e){} };
+  const undo = bwInertOthers(ov), opener = document.activeElement; let closed = false;
+  const close = ()=>{ if(closed) return; closed = true; bwSheetCur = null; undo(); ov.remove(); try{ if(opener && opener.isConnected && opener !== document.body) opener.focus(); }catch(e){} try{ if(onClose) onClose(); }catch(e){} };
   bwSheetCur = close;
   ov.addEventListener('click', e=>{ if(e.target === ov || e.target.closest('[data-x]')){ close(); return; } const b = e.target.closest('[data-a]'); if(!b) return; const a = actions[+b.dataset.a]; if(a.onClick) a.onClick(); if(!a.keepOpen) close(); });
   ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(); return; }
@@ -46397,14 +46397,14 @@ const NAV3_TABS = [
   {k: 'arena', ico: '🏟️', label: ()=> TX('ui.u4-arena'), cls: 'n3-rail', open: 'arena', go: ()=>{ exitConquestImmersive(); homeGo('play', 'arena'); if(currentTab === 'play') renderPlay(); }, here: nav3Is('arena'), root: true},
   {k: 'dungeons', ico: '🗝️', label: ()=> _t('Dungeons'), cls: 'n3-rail', ok: ()=> dailyDungeonsOpen() || tabOpen('raid'), go: ()=> openDungeonsFromKey(), here: nav3Is('dungeons')},
   {k: 'profile', ico: '👤', label: ()=> _t('Profile'), cls: 'n3-rail n3-foot', go: ()=> switchTab('profile'), here: nav3Is('profile')},
-  {k: 'settings', ico: '⚙️', label: ()=> _t('Settings'), cls: 'n3-rail', go: ()=> document.getElementById('settingsBtn').click(), here: ()=> !!(SETTINGS_OPEN && SETTINGS_OPEN.size)},
+  {k: 'settings', ico: '⚙️', label: ()=> _t('Settings'), cls: 'n3-rail', go: ()=> setTimeout(()=> document.getElementById('settingsBtn').click(), 0), here: ()=> !!(SETTINGS_OPEN && SETTINGS_OPEN.size)},
   {k: 'more', ico: '⋯', label: ()=> TX('ui.uiux1a-more'), cls: 'n3-more', go: ()=> nav3MoreSheet(), here: nav3Is('codex', 'arena', 'dungeons', 'profile')}];
 const nav3Locked = t=> t.ok ? !t.ok() : !!(t.open && !tabOpen(t.open));
 function nav3MoreSheet(){
   const rows = NAV3_TABS.filter(t=> t.cls && t.cls.includes('n3-rail'));
   bwSheet({title: TX('ui.uiux1a-more'), body: `<div class="n3-more-list">${rows.map(t=> `<button type="button" class="n3-more-it${nav3Locked(t) ? ' is-locked' : ''}" data-n3m="${t.k}"><span aria-hidden="true">${t.ico}</span>${escapeHtml(t.label())}</button>`).join('')}</div>`,
     onOpen: root=> root.addEventListener('click', e=>{ const b = e.target.closest('[data-n3m]'); if(!b) return; const t = NAV3_TABS.find(x=> x.k === b.dataset.n3m);
-      if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } bwSheetClose(); setTimeout(t.go, 0); })});
+      bwSheetClose(); if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } setTimeout(t.go, 0); })});
 }
 function nav3Coins(){ const c = document.getElementById('nav3Coins'); if(!c) return; const h = `${mapleLeafIconHTML()} ${(myCurrencies && myCurrencies.gold) || 0}`; if(c.innerHTML !== h) c.innerHTML = h; }
 function nav3Mount(){
