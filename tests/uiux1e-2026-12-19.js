@@ -45,7 +45,8 @@ async function browser(){
     const cid = await pg.evaluate("(()=>{ const c = [...document.querySelectorAll('#handStrip > .card-tile.playable')][0]; return c ? c.getAttribute('data-handuid') : null; })()");
     if(cid){ const card = pg.locator('#handStrip > .card-tile[data-handuid="' + cid + '"]'); await card.scrollIntoViewIfNeeded().catch(()=>{});
       const cb = await card.boundingBox(), rb = await pg.locator('#rowMine').boundingBox(); // a real mouse drag: down on the card's lower middle, move in steps, up over the row
-      if(cb && rb){ await pg.mouse.move(cb.x + cb.width / 2, cb.y + cb.height * .6); await pg.mouse.down(); await pg.mouse.move(cb.x + cb.width / 2 + 10, cb.y + 20, {steps: 4}); await pg.mouse.move(rb.x + rb.width / 2, rb.y + rb.height / 2, {steps: 12}); await pg.mouse.up(); } await pg.waitForTimeout(1500);
+      const pt = await pg.evaluate(`(()=>{ const c = document.querySelector('#handStrip > .card-tile[data-handuid="${cid}"]'), r = c.getBoundingClientRect(); for(const fy of [.6, .45, .75]) for(let fx = .5; fx > 0 && fx < 1; fx += (fx > .5 ? 0 : 0) , fx = fx === .5 ? .2 : fx === .2 ? .35 : fx === .35 ? .65 : fx === .65 ? .8 : 1){ const x = r.left + r.width * fx, y = r.top + r.height * fy, h = document.elementFromPoint(x, y); if(h && c.contains(h)) return [x, y]; } return [r.left + r.width / 2, r.top + r.height * .6]; })()`); // a point where this card is the one on top (the hand overlaps)
+      if(cb && rb){ await pg.mouse.move(pt[0], pt[1]); await pg.mouse.down(); await pg.mouse.move(pt[0] + 10, pt[1] - 40, {steps: 4}); await pg.mouse.move(rb.x + rb.width / 2, rb.y + rb.height / 2, {steps: 12}); await pg.mouse.up(); } await pg.waitForTimeout(1500);
       const after = await pg.evaluate("document.querySelectorAll('#handStrip > .card-tile[data-handuid]').length");
       ok(after < before || !(await pg.evaluate('!!document.querySelector(\'#handStrip [data-handuid="' + cid + '"]\')')), L + 'dragging a card onto the row plays it (' + before + ' -> ' + after + ')'); }
     else ok(false, L + 'a playable card to drag');
@@ -65,7 +66,7 @@ async function browser(){
     if(w >= 1366){
       const board = n=> `(async()=>{ adminModeEnabled = true; const m = matchState, e = m.engine; m.resolving = true; const lo = -Math.floor(${n} / 2), hi = lo + ${n} - 1;
         [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; for(let slot = lo; slot <= hi; slot++){ const c = e.makeBoardCard('dolphin-knight'); c.wait = 0; c.slot = slot; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); } });
-        m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1500)); for(let i = 0; i < 40 && document.querySelector('.board-card.is-entering, .board-card.is-attacking'); i++) await new Promise(r=> setTimeout(r, 250)); await new Promise(r=> setTimeout(r, 900));
+        m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1500)); for(let i = 0; i < 40 && document.querySelector('.board-card.is-entering, .board-card.is-attacking'); i++) await new Promise(r=> setTimeout(r, 250)); await new Promise(r=> setTimeout(r, 3200));
         const bf = document.getElementById('battlefieldEl').getBoundingClientRect(), cs = [...document.querySelectorAll('#rowMine > .board-card, #rowEnemy > .board-card')].filter(c=> c.querySelector('.card-tile')).map(c=> c.querySelector('.card-tile').getBoundingClientRect());
         const vis = cs.map(r=> Math.max(0, Math.min(r.right, bf.right) - Math.max(r.left, bf.left)) / r.width), rl = document.getElementById('fightRailL'), rr = document.getElementById('nav3FightBar');
         const lx = Math.min(...cs.map(r=> r.left)), rx = Math.max(...cs.map(r=> r.right));
