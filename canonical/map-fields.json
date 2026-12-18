@@ -3005,8 +3005,7 @@
    "pool": [
     "frozen",
     "longNight",
-    "consternation",
-    "slippery"
+    "consternation"
    ],
    "fights": {
     "16-1": {
@@ -3119,17 +3118,12 @@
     "16-7": {
      "fields": [
       "frozen",
-      "longNight",
-      "slippery"
+      "longNight"
      ],
-     "tuned": [
-      "frozen"
-     ],
+     "tuned": [],
      "rules": {
       "field": "frozen",
-      "frostCount": 2,
       "phase": "night",
-      "slippery": 30,
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4378,18 +4372,18 @@
    "map": 31,
    "name": "Bone Canyon",
    "pool": [
-    "gale",
+    "windy",
     "heatwave",
     "tremors"
    ],
    "fights": {
     "69-1": {
      "fields": [
-      "gale",
+      "windy",
       "heatwave"
      ],
      "rules": {
-      "wind": "gale",
+      "wind": "windy",
       "field": "heatwave",
       "heatLevel": 1,
       "misty": false,
@@ -4425,11 +4419,11 @@
     },
     "69-3": {
      "fields": [
-      "gale",
+      "windy",
       "tremors"
      ],
      "rules": {
-      "wind": "gale",
+      "wind": "windy",
       "haunted": true,
       "hauntedAs": "tremors",
       "misty": false,
@@ -4464,10 +4458,10 @@
     },
     "69-5": {
      "fields": [
-      "gale"
+      "windy"
      ],
      "rules": {
-      "wind": "gale",
+      "wind": "windy",
       "misty": false,
       "dark": false,
       "permaTide": false,
@@ -4497,13 +4491,13 @@
     },
     "69-7": {
      "fields": [
-      "gale",
+      "windy",
       "heatwave",
       "tremors"
      ],
      "tuned": [],
      "rules": {
-      "wind": "gale",
+      "wind": "windy",
       "field": "heatwave",
       "heatLevel": 1,
       "haunted": true,
