@@ -472,8 +472,8 @@
     "icon": "\ud83d\udc02",
     "cost": 3,
     "wait": 5,
-    "attack": 6,
-    "health": 24,
+    "attack": 7,
+    "health": 27,
     "dmgType": "cold",
     "resist": [
       "cold"
@@ -1086,7 +1086,7 @@
     "cost": 2,
     "wait": 3,
     "attack": 4,
-    "health": 12,
+    "health": 15,
     "effects": {
       "flying": true,
       "nocturnal": true,
@@ -3421,7 +3421,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 10,
+    "health": 8,
     "flavor": "Small, angry, and completely uninterested in which direction anyone else is running.",
     "locked": true,
     "archetypes": [
@@ -4179,7 +4179,7 @@
     "cost": 1,
     "wait": 0,
     "attack": 2,
-    "health": 10,
+    "health": 8,
     "dmgType": "heat",
     "effects": {
       "pounce": 1,
@@ -6834,7 +6834,7 @@
     "icon": "\ud83c\udf3f",
     "cost": 1,
     "wait": 2,
-    "attack": 4,
+    "attack": 3,
     "health": 11,
     "archetypes": [
       "Rainforest",
@@ -8590,7 +8590,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 10,
     "archetypes": [
       "Volcanic"
     ],
@@ -10983,7 +10983,7 @@
     "cost": 0,
     "wait": 0,
     "attack": 2,
-    "health": 10,
+    "health": 9,
     "archetypes": [
       "Duck"
     ],
@@ -11015,12 +11015,14 @@
       }
     },
     "levelBonus": {
+      "4": {
+        "health": 1
+      },
       "7": {
         "health": 2
       },
       "10": {
-        "attack": 1,
-        "health": 1
+        "attack": 1
       }
     }
   },
@@ -13090,7 +13092,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 10,
     "rarity": "rare",
     "species": [
       "Canid"
@@ -18217,7 +18219,7 @@
     "wait": 1,
     "attack": 2,
     "flavor": "Polished shell, simple orders, no complaints.",
-    "health": 6,
+    "health": 7,
     "locked": true,
     "rarity": "common",
     "resist": [],
@@ -26738,8 +26740,8 @@
     "id": "triumvirate",
     "name": "Triumphvirate",
     "icon": "\ud83e\udd81",
-    "attack": 6,
-    "health": 19,
+    "attack": 5,
+    "health": 18,
     "rarity": "epic",
     "species": [
       "Felid"
@@ -27506,7 +27508,7 @@
     "cost": 1,
     "wait": 2,
     "attack": 4,
-    "health": 10,
+    "health": 13,
     "archetypes": [
       "Chipmunk",
       "Village"
@@ -28490,7 +28492,7 @@
     "icon": "\ud83d\udc3f\ufe0f",
     "cost": 1,
     "wait": 1,
-    "attack": 3,
+    "attack": 4,
     "health": 11,
     "rarity": "common",
     "species": [
@@ -37032,9 +37034,9 @@
     "test": false,
     "uuid": "359a1cba-eca1-5608-af50-0fbc8626b4d5",
     "wait": 2,
-    "attack": 6,
+    "attack": 5,
     "flavor": "Shell up, head in, and let the arrows rain. It has been rained on before.",
-    "health": 18,
+    "health": 17,
     "locked": true,
     "rarity": "rare",
     "resist": [],
@@ -37407,7 +37409,7 @@
     "wait": 0,
     "attack": 2,
     "flavor": "Every hit comes with a receipt.",
-    "health": 8,
+    "health": 7,
     "locked": true,
     "rarity": "uncommon",
     "resist": [],
@@ -37469,7 +37471,7 @@
     "wait": 1,
     "attack": 4,
     "flavor": "It stands on one leg on the wall walk for hours, and then it does not miss.",
-    "health": 14,
+    "health": 11,
     "locked": true,
     "rarity": "rare",
     "resist": [],
@@ -50409,7 +50411,7 @@
     "cost": 1,
     "wait": 1,
     "attack": 4,
-    "health": 15,
+    "health": 12,
     "rarity": "uncommon",
     "locked": true,
     "test": false,
@@ -50590,7 +50592,7 @@
     "icon": "\ud83d\udc1b",
     "cost": 1,
     "wait": 1,
-    "attack": 5,
+    "attack": 4,
     "health": 15,
     "rarity": "rare",
     "locked": true,
@@ -50621,7 +50623,7 @@
     "art": "art/cards/caddisfly-casemaker.png",
     "levelBonus": {
       "3": {
-        "health": 2
+        "attack": 1
       },
       "4": {
         "skills": {
@@ -50629,7 +50631,7 @@
         }
       },
       "7": {
-        "attack": 1
+        "health": 2
       },
       "10": {
         "health": 2,
@@ -50922,7 +50924,7 @@
     "cost": 2,
     "wait": 1,
     "attack": 4,
-    "health": 16,
+    "health": 13,
     "rarity": "rare",
     "locked": true,
     "test": false,
@@ -56604,7 +56606,7 @@
     "cost": 0,
     "wait": 1,
     "attack": 2,
-    "health": 8,
+    "health": 7,
     "rarity": "common",
     "species": [
       "Bird"
