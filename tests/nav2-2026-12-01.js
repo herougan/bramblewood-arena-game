@@ -64,7 +64,7 @@ async function browser(){
         if(['codex', 'shop'].includes(name)) ok(r.title.length > 1 && r.plaque === 'none' || name === 'shop', `390 ${name}: the page name is in the bar ("${r.title}") and the plaque is off (${r.plaque})`);
         // 2026-12-04 (NAV3): every page shows its title in the bar now (the Camp too)
       }
-      const bgs = [...new Set(looks.map(x=> x.bg))], rads = [...new Set(looks.map(x=> x.rad))], acts = [...new Set(looks.filter(x=> x.act).map(x=> x.act))], idles = [...new Set(looks.filter(x=> x.idle).map(x=> x.idle))];
+      const tracks = looks.filter(x=> x.cls !== 'pb-shortcuts') /* 2026-12-18 (TESTFIX1218B): layout A's shortcut row is bare, part of the bar, no track */, bgs = [...new Set(tracks.map(x=> x.bg))], rads = [...new Set(tracks.map(x=> x.rad))], acts = [...new Set(looks.filter(x=> x.act).map(x=> x.act))], idles = [...new Set(looks.filter(x=> x.idle).map(x=> x.idle))];
       ok(looks.length >= 5 && new Set(looks.map(x=> x.cls)).size >= 3, /* 2026-12-06 (NAV4): the Road's bottom row and the Shop's tabs joined the bar's row: 3 looks left */  `390: the sub-navs seen (${[...new Set(looks.map(x=> x.cls))]})`);
       ok(bgs.length === 1 && rads.length === 1, `390: one sub-nav track look (backgrounds ${bgs}, radii ${rads})`);
       ok(acts.length === 1 && idles.length === 1 && idles[0] === 'rgba(0, 0, 0, 0)', `390: one active fill and clear idle buttons (active ${acts}, idle ${idles})`);
@@ -94,7 +94,7 @@ async function browser(){
       ok(r.nb <= h, `${w}x${h} Home: the small pages are above the fold (${Math.round(r.nb)} <= ${h})`);
       await pg.evaluate("homeGo('codex','browse'); 1"); await pg.waitForTimeout(900);
       const c = await pg.evaluate("(()=>{ const a = document.querySelector('#codexBody > .nav2-rail').getBoundingClientRect(), g = document.getElementById('codexGrid').getBoundingClientRect(); return {ar: a.right, gl: g.left, at: a.top, gt: g.top, gw: g.width, plaque: getComputedStyle(document.getElementById('view-codex'), '::after').content}; })()");
-      ok(c.gl >= c.ar && Math.abs(c.gt - c.at) < 60 && c.gw > 400, `${w}x${h} Codex Browse: the filter rail left of the grid (${JSON.stringify(c)})`);
+      ok(c.gl >= c.ar && Math.abs(c.gt - c.at) < 60 && c.gw > 380 /* 2026-12-18 (TESTFIX1218B): layout A's 92 px rail narrows the page at 820 */, `${w}x${h} Codex Browse: the filter rail left of the grid (${JSON.stringify(c)})`);
       ok(c.plaque !== 'none', `${w}x${h}: the Codex plaque shows on a wide screen`);
       await ctx.close();
     }
