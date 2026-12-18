@@ -1,0 +1,7 @@
+{"tx": {
+"ui.uiux1b-search": {"en":"Search","fr":"Rechercher","de":"Suchen","es":"Buscar","it":"Cerca","pt":"Buscar","tl":"Hanapin","ta":"தேடு","id":"Cari","zh-Hans":"搜索","zh-Hant":"搜尋","ja":"検索","ko":"검색"},
+"ui.uiux1b-sort": {"en":"Sort","fr":"Trier","de":"Sortieren","es":"Ordenar","it":"Ordina","pt":"Ordenar","tl":"Ayusin","ta":"வரிசை","id":"Urutkan","zh-Hans":"排序","zh-Hant":"排序","ja":"並べ替え","ko":"정렬"},
+"ui.uiux1b-filters": {"en":"Filters","fr":"Filtres","de":"Filter","es":"Filtros","it":"Filtri","pt":"Filtros","tl":"Mga filter","ta":"வடிகட்டிகள்","id":"Filter","zh-Hans":"筛选","zh-Hant":"篩選","ja":"絞り込み","ko":"필터"},
+"ui.uiux1b-show": {"en":"Show {n} cards","fr":"Voir {n} cartes","de":"{n} Karten zeigen","es":"Ver {n} cartas","it":"Mostra {n} carte","pt":"Ver {n} cartas","tl":"Ipakita ang {n} card","ta":"{n} அட்டைகளைக் காட்டு","id":"Tampilkan {n} kartu","zh-Hans":"显示 {n} 张卡","zh-Hant":"顯示 {n} 張卡","ja":"{n}枚を表示","ko":"카드 {n}장 보기"},
+"ui.uiux1b-clear": {"en":"Clear","fr":"Effacer","de":"Leeren","es":"Borrar","it":"Azzera","pt":"Limpar","tl":"Burahin","ta":"அழி","id":"Hapus","zh-Hans":"清除","zh-Hant":"清除","ja":"クリア","ko":"지우기"}
+}}

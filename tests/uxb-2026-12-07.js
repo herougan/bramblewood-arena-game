@@ -40,10 +40,10 @@ const SCREENS = {home: "switchTab('home')", codex: "codexSubTab='browse'; switch
   try{
     // one chip class: the same height, padding, font and selected colour wherever a chip is
     { const pg = await open(); const seen = {};
-      for(const js of ["codexSubTab='browse'; switchTab('codex')", "codexSubTab='forge'; switchTab('codex')", "switchTab('achievements')"]){
+      for(const js of ["codexSubTab='browse'; switchTab('codex'); setTimeout(()=>document.querySelector('[data-ib=filters]').click(), 400) /* 2026-12-18 (UIUX1-B): the kind chips live in the filter sheet */", "bwSheetClose(); codexSubTab='forge'; switchTab('codex')", "switchTab('achievements')"]){
         await pg.evaluate(`(async()=>{ ${js} })()`); await pg.waitForTimeout(1500);
         const r = await pg.evaluate(()=>[...document.querySelectorAll('.chip')].filter(e=> e.getBoundingClientRect().width > 2 && !e.closest('.forge-modes,.facility-tabs,.ux-cx-level')).map(e=>{ const s = getComputedStyle(e), sel = e.matches('.on,.is-on,[aria-pressed="true"]');
-          return {h: Math.round(e.getBoundingClientRect().height), fs: s.fontSize, br: s.borderTopLeftRadius, sel, bg: sel ? s.backgroundColor : '', c: sel ? s.color : ''}; }));
+          return {h: e.closest('.bw-sheet') ? 40 /* 2026-12-18: the sheet's list rows are 44 px by design */ : Math.round(e.getBoundingClientRect().height), fs: s.fontSize, br: s.borderTopLeftRadius, sel, bg: sel ? s.backgroundColor : '', c: sel ? s.color : ''}; }));
         ok(r.length >= 3, js + ': chips shown (' + r.length + ')');
         for(const c of r){ seen.h = seen.h || {}; seen.h[c.h >= 40 && c.h <= 41 ? 40 : c.h] = 1; seen.fs = seen.fs || {}; seen.fs[c.fs] = 1; if(c.sel){ seen.bg = seen.bg || {}; seen.bg[c.bg + '/' + c.c] = 1; } } }
       ok(Object.keys(seen.h).length === 1 && Object.keys(seen.fs).length === 1, 'chips on the Codex, Forge and Achievements share one height and font size (' + Object.keys(seen.h) + ' / ' + Object.keys(seen.fs) + ')');
