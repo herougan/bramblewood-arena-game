@@ -185,6 +185,7 @@ async def run_width(browser, w):
       if await page.query_selector('.gd-rw-overlay'): break
       await page.wait_for_timeout(2500)
     for _ in range(40):
+        if await page.query_selector('.fxv-chest'): await page.keyboard.press('Escape')  # 2026-12-19 (package CHEST3): the floor's chest opens first; Escape skips it, the next closes it
         rw = await page.evaluate("""()=>{ const ov = document.querySelector('.gd-rw-overlay'); if(!ov) return {open: false, phase: GD.phase};
           return {open: true, title: (ov.querySelector('.wl-title') || {}).textContent || '', counts: ov.querySelectorAll('.winloss-conquest-rewards .reward-count').length, rank: !!ov.querySelector('.rank-hex'),
             next: !!ov.querySelector('[data-gd-rw="next"]'), z: +getComputedStyle(ov).zIndex, panelUnder: !!document.querySelector('#gdOverlay .gd-panel')}; }""")
