@@ -6083,6 +6083,10 @@
  "{kind}: {name} arrives Wet.": "{kind}: {name} kommt Nass.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} kommt Schnell.",
  "Quick!": "Schnell!",
+ "Wooden Chest": "Holztruhe",
+ "Iron-Bound Chest": "Eisentruhe",
+ "Gilded Chest": "Goldtruhe",
+ "Bramble Chest": "Dornentruhe",
  "Maps": "Karten",
  "Choose a map (now: {name})": "Karte wählen (jetzt: {name})",
  "Clear {name} to reveal more": "Besiege {name}, um mehr zu enthüllen"

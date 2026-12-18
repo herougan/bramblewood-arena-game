@@ -6086,6 +6086,10 @@
  "{kind}: {name} arrives Wet.": "{kind}: {name} நனைந்து வருகிறது.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} விரைவாக வருகிறது.",
  "Quick!": "விரைவு!",
+ "Wooden Chest": "மரப் பெட்டி",
+ "Iron-Bound Chest": "இரும்புப் பெட்டி",
+ "Gilded Chest": "பொன் பெட்டி",
+ "Bramble Chest": "முட்புதர்ப் பெட்டி",
  "Maps": "வரைபடங்கள்",
  "Choose a map (now: {name})": "வரைபடத்தைத் தேர்ந்தெடு (இப்போது: {name})",
  "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்"

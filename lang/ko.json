@@ -6086,6 +6086,10 @@
  "{kind}: {name} arrives Wet.": "{kind}: {name}이(가) 젖은 채로 등장했어요.",
  "{kind}: {name} arrives Quick.": "{kind}: {name}이(가) 신속하게 등장했어요.",
  "Quick!": "신속!",
+ "Wooden Chest": "나무 상자",
+ "Iron-Bound Chest": "철제 상자",
+ "Gilded Chest": "황금 상자",
+ "Bramble Chest": "덤불 상자",
  "Maps": "지도",
  "Choose a map (now: {name})": "지도 선택 (현재: {name})",
  "Clear {name} to reveal more": "{name} 클리어로 더 보기"

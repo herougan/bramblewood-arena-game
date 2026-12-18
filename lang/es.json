@@ -6083,6 +6083,10 @@
  "{kind}: {name} arrives Wet.": "{kind}: {name} llega Mojado.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} llega Rápido.",
  "Quick!": "¡Rápido!",
+ "Wooden Chest": "Cofre de madera",
+ "Iron-Bound Chest": "Cofre de hierro",
+ "Gilded Chest": "Cofre dorado",
+ "Bramble Chest": "Cofre del zarzal",
  "Maps": "Mapas",
  "Choose a map (now: {name})": "Elegir un mapa (ahora: {name})",
  "Clear {name} to reveal more": "Vence a {name} para revelar más"

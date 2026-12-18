@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd6df1e3dcc04', BUILD_CARD_HASH = '47e8f0f310f3983c5dbe66dd70e6829196d4c0060d1355d47991e5a12a3e708e';
+const BUILD_ID = 'eac8a281457f', BUILD_CARD_HASH = '47e8f0f310f3983c5dbe66dd70e6829196d4c0060d1355d47991e5a12a3e708e';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -17980,9 +17980,9 @@ const CONQUEST_MAPS = [
   { id:"mt", mapField:{field:"frozen"}  , unlockAfter:"mpd", name:"The Pinewood Taiga", icon:"🌲", blurb:"Endless dark pines on the edge of the snow — lynx, elk and the first of the wolf packs.", sequential:true,
     nodes: [
       { key:"16-1", kind:"skirmish", name:"Snowshoe Tracks", icon:"🐇", shieldOverride:0, showcase:"snowshoe-hare"  , leaders:["icefletch-fox"], deck:{"snowshoe-hare":3,"dam-keeper-beaver":2,"icefletch-fox":4,"mallard-halberdier":3,"snow-bunting-archer":4}                                            , hqHp:37, flavor:"Tracks everywhere, and none of them lead anywhere.", requires:[] },
-      { key:"16-2", kind:"skirmish", name:"Pinecone Drop", icon:"🌰", shieldOverride:0, leaders:["cone-cutter-squirrel"], showcase:"cone-cutter-squirrel", deck:{"grizzly-vanguard":4,"snowshoe-hare":4,"puffin-diver":1,"cone-cutter-squirrel":4,"icefletch-fox":1,"dam-keeper-beaver":4}                                                              , hqHp:39, flavor:"The cones are falling. Some of them are ticking.", requires:["16-1"] },
+      { key:"16-2", kind:"skirmish", name:"Pinecone Drop", icon:"🌰", shieldOverride:0, leaders:["cone-cutter-squirrel"], showcase:"cone-cutter-squirrel", deck:{"snowshoe-hare":4,"puffin-diver":1,"cone-cutter-squirrel":4,"icefletch-fox":2,"dam-keeper-beaver":4,"mallard-halberdier":3}                                                                , hqHp:39, flavor:"The cones are falling. Some of them are ticking.", requires:["16-1"] },
       { key:"16-3", enemyLevel:4, kind:"skirmish", challenge:true, showcase:"woodland-caribou", name:"Elk Crossing", icon:"🦌", shieldOverride:11, leaders:["woodland-caribou"], deck:{"woodland-caribou":4,"cone-cutter-squirrel":4,"mallard-halberdier":3,"icefletch-fox":1,"snow-bunting-archer":4,"dam-keeper-beaver":4}                                            , rules:{"boon":"snowVeil"}, flavor:"The herd crosses here every winter. You are in the way.", requires:["16-2"]   },
-      { key:"16-4", kind:"skirmish", name:"Lynx Shadow", icon:"🐈", shieldOverride:0, showcase:"snowshoe-hare"  , leaders:["taiga-lynx"], deck:{"taiga-lynx":1,"puffin-diver":1,"mallard-halberdier":3,"snow-bunting-archer":4,"icefletch-fox":4,"snowshoe-hare":3}                                                      , flavor:"Tufted ears in every shadow.", requires:["16-3"]   },
+      { key:"16-4", kind:"skirmish", name:"Lynx Shadow", icon:"🐈", shieldOverride:0, showcase:"snowshoe-hare"  , leaders:["taiga-lynx"], deck:{"taiga-lynx":1,"snowshoe-hare":3,"icefletch-fox":4,"grizzly-vanguard":4,"raft-spider":1,"snow-bunting-archer":3}                                                        , flavor:"Tufted ears in every shadow.", requires:["16-3"]   },
       { key:"16-5", kind:"elite", name:"The Running Pack", icon:"🐺", showcase:"woodland-caribou"  , shieldOverride:0, leaders:["timber-wolf-pack"], deck:{"woodland-caribou":3,"grizzly-vanguard":3,"mallard-marauder":1,"mallard-halberdier":3,"dam-keeper-beaver":4,"timber-wolf-pack":4,"wolfsbane-harrier":1}                                          , flavor:"They run in a line, and the line never breaks.", requires:["16-4"] },
       { key:"16-6", kind:"elite", name:"Bear's Hollow"  , icon:"🐺", shieldOverride:32, showcase:"grizzly-vanguard"  , leaders:["grizzly-vanguard"], deck:{"grizzly-vanguard":3,"mallard-halberdier":3,"snowshoe-hare":5,"icefletch-fox":1,"snow-bunting-archer":3,"dam-keeper-beaver":3}                                                        , rules:{"consternation":true}, flavor:"Bones in the snow, and fresh ones.", requires:["16-5"]   },
       { key:"16-7", kind:"boss", name:"The Howling Alpha", icon:"🐺", leaders:["timber-wolf-pack"], shieldOverride:2, deck:{"woodland-caribou":4,"wolfsbane-harrier":1,"timber-wolf-pack":2,"snow-bunting-archer":4,"icefletch-fox":4,"dam-keeper-beaver":4,"puffin-diver":1}                                                  , showcase:"timber-wolf-pack"  , hqHp:87, rules:{"field":"frozen","frostCount":1,"frostResist":["Tundra","Frost","Taiga"]}, flavor:"Every wolf in the taiga answers to one voice.", requires:["16-6"]   },
@@ -18005,7 +18005,7 @@ const CONQUEST_MAPS = [
       { key:"62-4", kind:"skirmish", name:"Starfish Ledge", icon:"⭐", leaders:["rock-pool-starfish"], showcase:"rock-pool-starfish", deck:{"rock-pool-starfish":4,"cleaner-wrasse":3,"pincushion-urchin":4,"moon-jelly":2,"sea-hare":3}    , requires:["62-3"]   },
       { key:"62-5", kind:"elite", name:"Urchin Bed", icon:"🌀", leaders:["shingle-urchin"], showcase:"shingle-urchin", deck:{"shingle-urchin":4,"pincushion-urchin":4,"sea-cucumber":4,"sea-hare":3,"limpet-clinger":3}, requires:["62-4"]   },
       { key:"62-6", kind:"elite", name:"The Big Pool", icon:"🦀", leaders:["blue-ringed-octopus"], showcase:"giant-clam", deck:{"blue-ringed-octopus":2,"giant-clam":4,"moon-jelly":5,"tidepool-trapper-crab":5,"cleaner-wrasse":1,"limpet-clinger":1}  , requires:["62-5"]   },
-      { key:"62-7", kind:"miniboss", name:"The Pool Warden", icon:"👑", leaders:["blue-ringed-octopus"], showcase:"blue-ringed-octopus", deck:{"blue-ringed-octopus":3,"rock-pool-starfish":5,"sea-hare":5,"shingle-urchin":4,"sea-cucumber":3}  , requires:["62-6"]   },
+      { key:"62-7", kind:"miniboss", name:"The Pool Warden", icon:"👑", leaders:["blue-ringed-octopus"], showcase:"blue-ringed-octopus", deck:{"blue-ringed-octopus":3,"rock-pool-starfish":1,"sea-hare":5,"shingle-urchin":4,"sea-cucumber":3,"cleaner-wrasse":4}    , requires:["62-6"]   },
     ]},
   { id:"mif", sub:true, parent:"m6", entry:{x:70, y:58, after:"17-1", label:"The Ice Floes"}, mapField:{field:"frozen"}, name:"The Ice Floes", icon:"🦭", blurb:"Pack ice drifting on black water — walruses on the floes, narwhals in the leads and a bear that waits at every edge.", sequential:true,
     nodes: [
@@ -18039,7 +18039,7 @@ const CONQUEST_MAPS = [
       { key:"64-3", kind:"skirmish", name:"The Assay Office", icon:"⚖️", leaders:["magpie-collector"], showcase:"tithe-collector", deck:{"magpie-collector":4,"tithe-collector":4,"marmot-stonecutter":2,"gravel-mole":5,"badger-stonemason":1}  , requires:["64-2"]   },
       { key:"64-4", kind:"elite", name:"Pickaxe Row", icon:"⛏️", leaders:["quarry-troll"], showcase:"honey-badger-fury", deck:{"honey-badger-fury":4,"quarry-troll":4,"badger-stonemason":4,"magpie-collector":2,"marmot-stonecutter":4}    , requires:["64-3"]   },
       { key:"64-5", kind:"skirmish", name:"Flooded Shaft", icon:"💧", leaders:["gravel-mole"], showcase:"prospector-mole", deck:{"prospector-mole":4,"gravel-mole":3,"ore-smelter-mole":3,"magpie-collector":2,"honey-badger-fury":2,"marmot-stonecutter":2}  , requires:["64-4"]   },
-      { key:"64-6", kind:"elite", name:"The Smelter", icon:"🔥", leaders:["ore-smelter-mole"], showcase:"quarry-troll", deck:{"ore-smelter-mole":4,"quarry-troll":4,"badger-sapper":1,"pika-hoarder":5,"tithe-collector":4}  , requires:["64-5"]   },
+      { key:"64-6", kind:"elite", name:"The Smelter", icon:"🔥", leaders:["ore-smelter-mole"], showcase:"quarry-troll", deck:{"ore-smelter-mole":4,"quarry-troll":4,"badger-sapper":1,"pika-hoarder":1,"tithe-collector":4,"gravel-mole":4}    , requires:["64-5"]   },
       { key:"64-7", kind:"miniboss", name:"The Quarry Boss", icon:"👑", leaders:["badger-stonemason"], showcase:"quarry-troll", deck:{"badger-stonemason":4,"quarry-troll":4,"marmot-stonecutter":1,"prospector-mole":3,"tithe-collector":4,"honey-badger-fury":1,"badger-sapper":3}  , requires:["64-6"]   },
     ]},
   { id:"mbs", unlockAfter:"mcq", mapField:{slippery:30}, name:"The Border Skirmish", icon:"⚔️", blurb:"Two banners and no treaty — a muddy frontier where every scuffle is a small war.", sequential:true,
@@ -18048,7 +18048,7 @@ const CONQUEST_MAPS = [
       { key:"65-2", kind:"skirmish", name:"Mud Ford", icon:"🌾", leaders:["cape-buffalo-bulwark"], showcase:"golden-pheasant", deck:{"cape-buffalo-bulwark":2,"armored-mastiff":3,"meerkat-sentry":5,"golden-pheasant":3,"woodpecker-sapper":3}  , requires:["65-1"]   },
       { key:"65-3", kind:"skirmish", name:"Burnt Farmstead", icon:"🏚️", leaders:["war-hound"], showcase:"rockslide-ram", deck:{"war-hound":3,"goose-sentry":4,"rockslide-ram":3,"meerkat-sentry":5,"squires-mount":1}  , requires:["65-2"]   },
       { key:"65-4", kind:"elite", name:"Signal Hill", icon:"⛰️", leaders:["golden-pheasant"], showcase:"trebuchet-crew", deck:{"golden-pheasant":3,"squires-mount":3,"trebuchet-crew":3,"meerkat-sentry":4,"woodpecker-sapper":4,"war-hound":1}, requires:["65-3"]   },
-      { key:"65-5", kind:"skirmish", name:"Supply Wagons", icon:"🛒", leaders:["squires-mount"], showcase:"squires-mount", deck:{"squires-mount":3,"rockslide-ram":4,"goose-sentry":4,"armored-mastiff":2,"woodpecker-sapper":4}, requires:["65-4"]   },
+      { key:"65-5", kind:"skirmish", name:"Supply Wagons", icon:"🛒", leaders:["squires-mount"], showcase:"squires-mount", deck:{"squires-mount":3,"goose-sentry":4,"beetle-battering-ram":2,"rockslide-ram":4,"trebuchet-crew":4}  , requires:["65-4"]   },
       { key:"65-6", kind:"elite", name:"The Front", icon:"🛡️", leaders:["beetle-battering-ram"], showcase:"beetle-battering-ram", deck:{"beetle-battering-ram":2,"cape-buffalo-bulwark":3,"trebuchet-crew":3,"rockslide-ram":3,"ur-elk":2,"meerkat-sentry":2,"armored-mastiff":3}  , requires:["65-5"]   },
       { key:"65-7", kind:"miniboss", name:"The Border Marshal", icon:"👑", leaders:["cape-buffalo-bulwark"], showcase:"cape-buffalo-bulwark", deck:{"cape-buffalo-bulwark":3,"beetle-battering-ram":2,"squires-mount":3,"golden-pheasant":3,"rockslide-ram":4,"woodpecker-sapper":2,"war-hound":3}, requires:["65-6"]   },
     ]},
@@ -18066,7 +18066,7 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"67-1", kind:"skirmish", name:"Salt Flat", icon:"🧂", leaders:["ember-jackal"], showcase:"sandfish", deck:{"ember-jackal":2,"porcupine-roller":2,"fennec-fox":3,"caustic-scorpion":4,"bramblewood-macaque":3}  , requires:[]   },
       { key:"67-2", kind:"skirmish", name:"Cracked Clay", icon:"🏺", leaders:["thorny-devil"], showcase:"thorny-devil", deck:{"thorny-devil":4,"dromedary":4,"porcupine-roller":2,"bramblewood-macaque":1,"fennec-fox":4}    , requires:["67-1"]   },
-      { key:"67-3", kind:"elite", name:"Ghost Well", icon:"💀", leaders:["tarantula-hawk"], showcase:"moonlit-assassin-bug", shieldOverride:0, deck:{"moonlit-assassin-bug":3,"tarantula-hawk":4,"caustic-scorpion":1,"bramblewood-macaque":3,"fennec-fox":4,"porcupine-roller":2}      , requires:["67-2"]   },
+      { key:"67-3", kind:"elite", name:"Ghost Well", icon:"💀", leaders:["tarantula-hawk"], showcase:"moonlit-assassin-bug", shieldOverride:0, deck:{"tarantula-hawk":4,"moonlit-assassin-bug":3,"caustic-scorpion":1,"fennec-fox":4,"bramblewood-macaque":1,"thorny-devil":4}        , requires:["67-2"]   },
       { key:"67-4", kind:"elite", name:"Bleached Ribs", icon:"🦴", leaders:["ravenous-wolverine"], showcase:"ember-jackal", shieldOverride:0, deck:{"ravenous-wolverine":3,"ember-jackal":3,"porcupine-roller":1,"thorny-devil":4,"dromedary":3,"fennec-fox":3}      , requires:["67-3"]   },
       { key:"67-5", kind:"elite", name:"Mirage Road", icon:"🌅", leaders:["ashwing-ptarmigan"], showcase:"bramblewood-macaque", deck:{"ashwing-ptarmigan":3,"bramblewood-macaque":3,"moonlit-assassin-bug":2,"tarantula-hawk":5,"pale-oryx":1,"porcupine-roller":4}      , requires:["67-4"]   },
       { key:"67-6", kind:"miniboss", name:"Furnace Creek", icon:"🔥", leaders:["moonlit-assassin-bug"], showcase:"tarantula-hawk", deck:{"moonlit-assassin-bug":3,"ravenous-wolverine":3,"tarantula-hawk":4,"caustic-scorpion":4,"thorny-devil":3,"ashwing-ptarmigan":2}    , requires:["67-5"]   },
@@ -18074,13 +18074,13 @@ const CONQUEST_MAPS = [
     ]},
   { id:"mtr", unlockAfter:"mdv", mapField:{quicksand:true}, name:"The Tar Pits", icon:"⚫", blurb:"Black pools that never dry — old bones surface, and carrion birds circle the sticky ground.", sequential:true,
     nodes: [
-      { key:"68-1", kind:"skirmish", name:"The Black Seep", icon:"⚫", leaders:["carrion-crow"], showcase:"bison-bulldozer", deck:{"bison-bulldozer":3,"booming-bittern":4,"carrion-crow":4,"corpse-flower-beetle":3}  , requires:[]   },
+      { key:"68-1", kind:"skirmish", name:"The Black Seep", icon:"⚫", leaders:["carrion-crow"], showcase:"bison-bulldozer", deck:{"bison-bulldozer":3,"booming-bittern":4,"carrion-crow":4,"sabretooth-fossil":3}    , requires:[]   },
       { key:"68-2", kind:"skirmish", name:"Bubbling Pool", icon:"🫧", leaders:["grindstone-boar"], showcase:"grindstone-boar", deck:{"grindstone-boar":4,"raven-scout":3,"skull-vulture":4,"sabretooth-fossil":2,"carrion-crow":3}, requires:["68-1"]   },
       { key:"68-3", kind:"skirmish", name:"Mammoth Rib", icon:"🦴", leaders:["timber-wolf-pack"], showcase:"timber-wolf-pack", deck:{"timber-wolf-pack":4,"sabretooth-fossil":2,"corpse-flower-beetle":1,"basalt-boar":4,"dire-wolf-fossil":5}    , requires:["68-2"]   },
       { key:"68-4", kind:"skirmish", name:"Scavenger Ring", icon:"🦅", leaders:["booming-bittern"], showcase:"raven-scout", deck:{"raven-scout":3,"carrion-crow":5,"skull-vulture":4,"sandstorm-roc":1,"booming-bittern":4}    , requires:["68-3"]   },
       { key:"68-5", kind:"elite", name:"Sticky Ground", icon:"🕸️", leaders:["bison-bulldozer"], showcase:"grindstone-boar", deck:{"grindstone-boar":4,"basalt-boar":4,"bison-bulldozer":4,"sandstorm-roc":3,"corpse-flower-beetle":3}, requires:["68-4"]   },
-      { key:"68-6", kind:"elite", name:"Oil Slick", icon:"🛢️", leaders:["grindstone-boar"], showcase:"booming-bittern", deck:{"raven-scout":3,"grindstone-boar":4,"timber-wolf-pack":4,"dire-wolf-fossil":3,"booming-bittern":4}  , requires:["68-5"]   },
-      { key:"68-7", kind:"boss", name:"The Tar Monarch", icon:"👑", leaders:["flagellant-vulture"]  , showcase:"sandstorm-roc", deck:{"sandstorm-roc":4,"basalt-boar":4,"grindstone-boar":4,"raven-scout":3,"flagellant-vulture":4,"sabretooth-fossil":1}, requires:["68-6"]   },
+      { key:"68-6", kind:"elite", name:"Oil Slick", icon:"🛢️", leaders:["grindstone-boar"], showcase:"booming-bittern", deck:{"raven-scout":3,"grindstone-boar":4,"timber-wolf-pack":4,"dire-wolf-fossil":2,"booming-bittern":4,"skull-vulture":1}    , requires:["68-5"]   },
+      { key:"68-7", kind:"boss", name:"The Tar Monarch", icon:"👑", leaders:["flagellant-vulture"]  , showcase:"sandstorm-roc", deck:{"sandstorm-roc":4,"basalt-boar":3,"grindstone-boar":4,"raven-scout":3,"flagellant-vulture":4,"sabretooth-fossil":1,"skull-vulture":1}  , requires:["68-6"]   },
     ]},
   { id:"mbc", unlockAfter:"mtr", mapField:{misty:true, mistyAs:'burrowDust'}, name:"Bone Canyon", icon:"🦴", blurb:"A dry canyon whose walls are made of fossils — someone has been digging, and something has been waiting.", sequential:true,
     nodes: [
@@ -18098,8 +18098,8 @@ const CONQUEST_MAPS = [
       { key:"27-2", kind:"skirmish", name:"Gate Tower", icon:"🚧", leaders:["great-gate"], showcase:"great-gate", deck:{"great-gate":2,"shieldbearer-hound":3,"turtle-bastion":4,"war-hound":3,"armored-mastiff":4}, requires:["27-1"]   },
       { key:"27-3", kind:"skirmish", name:"Drum Tower", icon:"🥁", leaders:["goose-sentry"], showcase:"goose-sentry", deck:{"squires-mount":3,"war-hound":1,"beaver-builder":5,"ember-centipede":4,"marching-elephant":3}  , requires:["27-2"]   },
       { key:"27-4", kind:"elite", name:"The Signal Fire", icon:"🦴", leaders:["marching-elephant"], showcase:"marching-elephant", deck:{"marching-elephant":3,"turtle-bastion":3,"moat-snapper":3,"muskrat-lodgekeeper":3}, requires:["27-3"]   },
-      { key:"27-5", kind:"skirmish", name:"The Lookout Stair", icon:"🚪", leaders:["woodpecker-sapper"], showcase:"woodpecker-sapper", deck:{"woodpecker-sapper":4,"shieldbearer-hound":3,"beaver-builder":5,"armored-mastiff":1,"great-gate":2}    , requires:["27-4"]   },
-      { key:"27-6", kind:"elite", name:"The Wall Walk", icon:"🏹", leaders:["trebuchet-crew"], showcase:"trebuchet-crew", deck:{"trebuchet-crew":3,"woodpecker-sapper":5,"war-hound":3,"squires-mount":3,"snow-owl-sentinel":1}  , requires:["27-5"]   },
+      { key:"27-5", kind:"skirmish", name:"The Lookout Stair", icon:"🚪", leaders:["woodpecker-sapper"], showcase:"woodpecker-sapper", deck:{"woodpecker-sapper":4,"shieldbearer-hound":3,"beaver-builder":5,"great-gate":2,"snow-owl-sentinel":1}      , requires:["27-4"]   },
+      { key:"27-6", kind:"elite", name:"The Wall Walk", icon:"🏹", leaders:["trebuchet-crew"], showcase:"trebuchet-crew", deck:{"trebuchet-crew":3,"woodpecker-sapper":2,"war-hound":3,"squires-mount":3,"snow-owl-sentinel":1,"marching-elephant":3}    , requires:["27-5"]   },
       { key:"27-7", kind:"boss", name:"The Tower Warden", icon:"👑", leaders:["marching-elephant"], showcase:"shieldbearer-hound", deck:{"marching-elephant":3,"shieldbearer-hound":3,"moat-snapper":4,"turtle-bastion":4,"ember-centipede":4}    , requires:["27-6"]   },
     ]},
   { id:"mkf", unlockAfter:"mrf", mapField:{awash:true}, name:"Kelp Forest", icon:"🌿", blurb:"Tall kelp sways in green light — octopus, seals and things that copy whatever they see.", sequential:true,
@@ -18130,12 +18130,12 @@ const CONQUEST_MAPS = [
       { key:"29-4", kind:"elite", name:"The Sinkhole Edge", icon:"🍈", leaders:["gloom-gibbon"], showcase:"gloom-gibbon", deck:{"gloom-gibbon":3,"fruit-bat":2,"kinkajou-lurker":4,"paper-wasp":4,"hooded-pitohui":4}  , requires:["29-3"]   },
       { key:"29-5", kind:"skirmish", name:"Moonlit Boughs", icon:"🌙", leaders:["fruit-bat-familiar"], showcase:"fruit-bat-familiar", deck:{"fruit-bat-familiar":4,"mayfly-dancer":1,"fruit-bat":2,"slow-loris":5,"paper-wasp":4}      , requires:["29-4"]   },
       { key:"29-6", kind:"elite", name:"The Still Water", icon:"🌳", leaders:["strangler-fig-sapling"], showcase:"strangler-fig-sapling", deck:{"strangler-fig-sapling":4,"chained-binturong":3,"gloom-gibbon":3,"paper-wasp":4,"aye-aye-prowler":3}, requires:["29-5"]   },
-      { key:"29-7", kind:"miniboss", name:"The Cenote Warden", icon:"👑", leaders:["margay"], showcase:"margay", deck:{"margay":3,"gloom-gibbon":3,"chained-binturong":3,"kinkajou-lurker":3,"paper-wasp":3,"mayfly-dancer":2}, requires:["29-6"]   },
+      { key:"29-7", kind:"miniboss", name:"The Cenote Warden", icon:"👑", leaders:["margay"], showcase:"margay", deck:{"margay":3,"gloom-gibbon":3,"chained-binturong":3,"kinkajou-lurker":3,"mayfly-dancer":1,"night-monkey-lookout":4}  , requires:["29-6"]   },
     ]},
   { id:"mbk", unlockAfter:"msf", mapField:{sulphurFumes:true}, name:"The Broken Siege", icon:"🏚️", blurb:"A siege abandoned halfway — broken engines, scrap piles and acid pooling in the ditches.", sequential:true,
     nodes: [
       { key:"71-1", kind:"skirmish", name:"The Siege Road", icon:"🛤️", leaders:["hollow-belly-rat"], showcase:"marsh-gas-toad", deck:{"hollow-belly-rat":4,"marsh-gas-toad":4,"dynamite-packrat":3,"mouse-sapper":4}  , requires:[]   },
-      { key:"71-2", kind:"skirmish", name:"Toppled Tower", icon:"🗼", leaders:["stag-beetle"], showcase:"chilli-parrot", deck:{"stag-beetle":3,"chilli-parrot":4,"termite-mound":4,"hollow-belly-rat":4}, requires:["71-1"]   },
+      { key:"71-2", kind:"skirmish", name:"Toppled Tower", icon:"🗼", leaders:["stag-beetle"], showcase:"chilli-parrot", deck:{"stag-beetle":3,"chilli-parrot":4,"hollow-belly-rat":4,"cinder-hornet":4}  , requires:["71-1"]   },
       { key:"71-3", kind:"skirmish", name:"Scrap Yard", icon:"⚙️", leaders:["anvilwhisker-otter"], showcase:"woodpecker-finch", deck:{"anvilwhisker-otter":4,"woodpecker-finch":4,"badger-sapper":4,"stag-beetle":3}, requires:["71-2"]   },
       { key:"71-4", kind:"elite", name:"Acid Ditch", icon:"🧪", leaders:["whip-spider"], showcase:"whip-spider", deck:{"whip-spider":4,"termite-mound":2,"marsh-gas-toad":5,"dynamite-packrat":4,"mouse-sapper":3}  , requires:["71-3"]   },
       { key:"71-5", kind:"skirmish", name:"Dynamite Cache", icon:"🧨", leaders:["dynamite-packrat"], showcase:"dynamite-packrat", deck:{"dynamite-packrat":4,"mouse-sapper":4,"marsh-gas-toad":4,"hollow-belly-rat":4}, requires:["71-4"]   },
@@ -18146,23 +18146,23 @@ const CONQUEST_MAPS = [
     nodes: [
       { key:"8-A-1", kind:"skirmish", name:"Flowstone Stair", icon:"💎", showcase:"subterraneaner"  , shieldOverride:0, leaders:["glimmer-spider"]  , deck:{"gallery-orb-weaver":1,"spitting-spider":3,"stalactite-golem":5,"static-bat":1,"subterraneaner":4}                                            , hqHp:46  , requires:[] },
       { key:"8-A-2", kind:"skirmish", name:"The Echo Pool", icon:"💎", showcase:"spitting-spider"  , leaders:["echo-screecher"], shieldOverride:0, deck:{"barrow-leech-bat":1,"gallery-orb-weaver":4,"glimmer-spider":3,"spitting-spider":3,"sulfur-cinder-moth":4}                                                  , hqHp:16  , requires:["8-A-1"] },
-      { key:"8-A-3", kind:"skirmish", challenge:true, name:"Shard Gallery", icon:"💎", showcase:"static-bat"  , shieldOverride:0, leaders:["gallery-orb-weaver"], deck:{"cave-olm":1,"echo-screecher":2,"glimmer-spider":2,"static-bat":4,"sulfur-cinder-moth":4,"glow-worm":1}                                          , rules:{"boon":"skyAmbush"}    , requires:["8-A-2"] },
+      { key:"8-A-3", kind:"skirmish", challenge:true, name:"Shard Gallery", icon:"💎", showcase:"static-bat"  , shieldOverride:0, leaders:["gallery-orb-weaver"], deck:{"glimmer-spider":2,"static-bat":4,"barrow-leech-bat":1,"spitting-spider":4,"sulfur-cinder-moth":3}                                            , rules:{"boon":"skyAmbush"}    , requires:["8-A-2"] },
       { key:"8-A-4", kind:"boss", name:"The Gem Hoarder", icon:"👑", shieldOverride:10, showcase:"dune-packrat"  , leaders:["dune-packrat"], deck:{"cave-olm":1,"dune-packrat":3,"gallery-orb-weaver":1,"glow-worm":1,"spitting-spider":2,"stalactite-golem":1,"subterraneaner":2,"cave-flitter":2}                                                    , requires:["8-A-3"] },
     ]},
   { id:"mjd", sub:true, parent:"m4", shieldMap:36, entry:{x:62, y:82, after:"8-8", afterMapCleared:"mn", label:"The Deep Dark"}, name:"The Deep Dark", icon:"🦑", blurb:"Below the burrows the caves flood with black water. Blind fish and pale crickets hunt by touch, and past the last lantern something huge stirs."  , sequential:true,
     nodes: [
-      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:36, hqHp:16, deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"horseshoe-crab":1,"orca-vanguard":2,"reef-shark":1}             },
+      { key:"10-B-1", people:"deep", kind:"skirmish", name:"The Last Lantern", icon:"🏮", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["cave-centipede"], showcase:"cave-cricket", shieldOverride:36, hqHp:16, deck:{"blind-cave-fish":1,"cave-cricket":4,"cave-pseudoscorpion":5,"orca-vanguard":2,"giant-clam":1,"sea-turtle-elder":1}               },
       { key:"10-B-2", people:"deep", kind:"skirmish", name:"The Crushing Dark", icon:"🫧", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", tide:true}, leaders:["reef-shark"], showcase:"cave-centipede", shieldOverride:36, deck:{"cave-centipede":4,"cave-pseudoscorpion":5,"riptide-eel":1,"pincushion-urchin":1,"reef-shark":3}               },
       { key:"10-B-3", people:"deep", kind:"elite", name:"The Ink Wall", icon:"🌑", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["cuttlefish-illusionist"], showcase:"cuttlefish-illusionist", shieldOverride:54, deck:{"cave-cricket":3,"cave-pseudoscorpion":5,"coral-current-eel":1,"cuttlefish-illusionist":4,"blind-cave-fish":1,"crown-of-thorns-star":1,"electric-ray":1}             },
-      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:108, deck:{"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"orca-vanguard":2}                 },
+      { key:"10-B-4", people:"deep", kind:"boss", name:"The Goliath's Shadow", icon:"🐙", rules:{dark:"pitch", crushingDepths:true, crushingDepthsAs:"blackWater", highTide:true}, leaders:["goliath-tentacle"], showcase:"goliath-tentacle", shieldOverride:108, deck:{"cave-cricket":5,"cave-pseudoscorpion":5,"dolphin-knight":2,"goliath-tentacle":1,"mantis-shrimp":1,"pincushion-urchin":1,"giant-clam":1}                   },
     ]},
   { id:"mfj", unlockAfter:"mbk", mapField:{field:"frozen"}, name:"The Frozen Fjord", icon:"🏔️", blurb:"Cold water between black cliffs — ice that shatters at a glance and whales under the floes.", sequential:true,
     nodes: [
-      { key:"72-1", kind:"skirmish", name:"Ice Floe", icon:"🧊", leaders:["snow-ermine"], showcase:"ice-crawler", deck:{"ringed-seal":4,"ice-crawler":4,"snow-ermine":3,"frost-hare-sprinter":3}, requires:[]   },
+      { key:"72-1", kind:"skirmish", name:"Ice Floe", icon:"🧊", leaders:["snow-ermine"], showcase:"ice-crawler", deck:{"ice-crawler":4,"snow-ermine":3,"frost-hare-sprinter":4,"beluga":3}  , requires:[]   },
       { key:"72-2", kind:"skirmish", name:"Cliff Ledge", icon:"🪨", leaders:["arctic-fox-raider"], showcase:"glasswing-moth", deck:{"glasswing-moth":4,"frost-hare-sprinter":4,"ice-worm":4,"arctic-fox-raider":2}, requires:["72-1"]   },
       { key:"72-3", kind:"skirmish", name:"The Narrows", icon:"🌊", leaders:["greenland-shark"], showcase:"beluga", deck:{"greenland-shark":2,"ice-worm":4,"beluga":3,"ice-crawler":4,"mammoth-fossil":3}    , requires:["72-2"]   },
       { key:"72-4", kind:"skirmish", name:"Brittle Bay", icon:"❄️", leaders:["glacier-wolf-pack"], showcase:"glacier-wolf-pack", deck:{"glacier-wolf-pack":4,"ice-worm":4,"arctic-fox-raider":3,"glasswing-moth":4}, requires:["72-3"]   },
-      { key:"72-5", kind:"skirmish", name:"Whale Song", icon:"🐋", leaders:["bowhead-whale"], showcase:"bowhead-whale", deck:{"bowhead-whale":1,"beluga":3,"ringed-seal":4,"snow-ermine":4,"ice-crawler":4}, requires:["72-4"]   },
+      { key:"72-5", kind:"skirmish", name:"Whale Song", icon:"🐋", leaders:["bowhead-whale"], showcase:"bowhead-whale", deck:{"bowhead-whale":1,"beluga":3,"snow-ermine":4,"ice-crawler":4,"old-sturgeon":4}  , requires:["72-4"]   },
       { key:"72-6", kind:"elite", name:"Glacier Mouth", icon:"🏔️", leaders:["frostbitten-wolverine"], showcase:"frostbitten-wolverine", deck:{"frostbitten-wolverine":4,"glacier-wolf-pack":1,"walrus-icebreaker":2,"snow-ermine":1,"ice-worm":4,"frost-hare-sprinter":3,"mammoth-fossil":3}    , requires:["72-5"]   },
       { key:"72-7", kind:"miniboss", name:"The Fjord Lord", icon:"👑", leaders:["bowhead-whale"], showcase:"bowhead-whale", deck:{"bowhead-whale":2,"mammoth-fossil":3,"frostbitten-wolverine":4,"ringed-seal":1,"frost-hare-sprinter":5,"glasswing-moth":5}  , requires:["72-6"]   },
     ]},
@@ -21008,6 +21008,7 @@ function gdRewardsShow(){
   const fe = GD.floorEnd, S = GD.s; if(!fe || !S) return; gdRewardsClose();
   const p = fe.pay || {}, won = fe.result === 'won', total = gdPartCount(GD.typeId), nextIdx = (fe.idx | 0) + 1, more = won && nextIdx < total;
   if(!fe.chest1){ fe.chest1 = true; const loot = chest1Items({gold: p.gold, dust: p.dust, cards: p.card ? [p.card] : [], egg: p.egg}); loot.slots = true;
+    loot.moment = won && !more;
     if(loot.length){ chest1Play(loot).then(()=>{ if(GD.floorEnd === fe && GD.s) gdRewardsShow(); }); return; } }
   const title = won ? TX('ui.dungeon1-run-cleared', {name: gdThemedName(GD.typeId)}) : fe.reason === 'time' ? TX('ui.ar3-floor-time') : TX('ui.ar3-floor-lost');
   const rank = p.rank ? `<span class="rank-hex rw-mini gd-rank dg2-award rank-${escapeAttr(p.rank)}" aria-label="${escapeAttr(TX('ui.coop2-rank-aria', {rank: p.rank}))}"><i></i><b>${escapeHtml(p.rank)}</b></span>` : '';
@@ -21697,8 +21698,8 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, progre
   const fb = lay.querySelector('#mapDockFight'); if(fb) fb.addEventListener('click', ()=> startConquestMatch(map.id, key, {stage: true}));
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
   storyBossPrefetch(map.id, node);
-  if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) requestAnimationFrame(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el) return; const r = el.getBoundingClientRect(), mr = mainEl.getBoundingClientRect(), dockH = (lay.querySelector('#mapDock') || {}).offsetHeight || 300, room = mr.height - dockH;
-    mainEl.scrollBy({top: (r.top - mr.top) - Math.max(150, room * 0.5), behavior: reducedMotion() ? 'auto' : 'smooth'}); }); }
+  if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) setTimeout(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el || !el.isConnected) return; const r = el.getBoundingClientRect(), mr = mainEl.getBoundingClientRect(), dockH = (lay.querySelector('#mapDock') || {}).offsetHeight || 300, room = mr.height - dockH;
+    mainEl.scrollBy({top: (r.top - mr.top) - Math.max(150, room * 0.5), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
 }
 let conquestDockScrolled = null;
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
@@ -21786,7 +21787,7 @@ function renderConquestSubTab(body){
   const map = CONQUEST_MAPS.find(m=>m.id===conquestSelectedMap) || CONQUEST_MAPS[0];
   const layoutEl = document.getElementById('conquestLayout');
   if(layoutEl){ const art = MAP_ART_ALIAS[map.id]; layoutEl.className = `conquest-layout map-theme-${map.id}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || map.id) ? ' has-map-art' : ''}`; }
-  if(conquestWorldView){ if(layoutEl) layoutEl.className = 'conquest-layout is-world'; renderConquestWorld(mainEl, body, progress); return; }
+  if(conquestWorldView){ document.body.classList.remove('cq-trail-on'); if(layoutEl) layoutEl.className = 'conquest-layout is-world'; renderConquestWorld(mainEl, body, progress); return; }
   conquestParallaxMount(layoutEl, map);
   if(!isMapUnlocked(map, progress) && !(adminModeEnabled && map.endless) && !(adminModeEnabled && pl2ProNodeOn(map, conquestSelectedNodeKey))){
     const backTo = mainConquestMaps().filter(m=> isMapUnlocked(m, progress)).pop() || CONQUEST_MAPS[0];
@@ -21972,7 +21973,7 @@ ${fogHTML}
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
     if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = fxAtLeast('med') && !reducedMotion(); } } }catch(e){}
   if(fogLift){ const cvf = document.getElementById('conquestCanvas'); if(cvf) cvf.classList.add('fog-lift'); }
-  cqMapPillMount(mainEl, `🗺️ ${map.name}`); mainEl.classList.toggle('cq-trail', trailOn);
+  cqMapPillMount(mainEl, `🗺️ ${map.name}`); mainEl.classList.toggle('cq-trail', trailOn); document.body.classList.toggle('cq-trail-on', trailOn);
   try{ mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, progress, !sameMapRerender); }catch(e){ console.error('[dock]', e); }
   try{ if(!tutPhase && !conquestLayoutEdit) mapBossWire(map, body, !sameMapRerender); }catch(e){}
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){}
@@ -37721,20 +37722,23 @@ function chest1Items(r){
   return out;
 }
 function chest1Play(items){
-  const slots = !!(items && items.slots); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
+  const slots = !!(items && items.slots), moment = !!(items && items.moment); items = (items || []).filter(Boolean); const V = window.FX && window.FX.V;
   if(!items.length || !V || typeof V.chestOpen !== 'function' || fxLevel() === 'none') return Promise.resolve(false);
   const level = reducedMotion() ? 'reduced' : fxAtLeast('high') ? 'high' : fxAtLeast('med') ? 'med' : 'low';
   let unInert = null;
-  const play = slots && items.length >= 2 && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen;
-  return play(items, {level, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect')}, onMount: root=>{ unInert = bwInertOthers(root); }})
+  const play = slots && typeof V.chestSlots === 'function' ? V.chestSlots : V.chestOpen;
+  const kinds = {wood: TX('ui.chest3-wood'), iron: TX('ui.chest3-iron'), gilded: TX('ui.chest3-gilded'), bramble: TX('ui.chest3-bramble')};
+  return play(items, {level, moment, labels: {aria: TX('ui.ar3-chest'), skip: TX('results.tap-to-skip'), collect: TX('results.raid-claim-collect'), kinds}, onMount: root=>{ unInert = bwInertOthers(root); }})
     .then(r=> !!(r && r.shown), ()=> false).finally(()=>{ if(unInert) unInert(); });
 }
 function chest1Stop(){ try{ if(window.FX && FX.V && FX.V.chestStop) FX.V.chestStop(); }catch(e){} }
+function chest1NodeOf(m){ return m.conquestNode && ((findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId) || {}).node || m.conquestNode); }
 function chest1ForMatch(m){ if(!(m && m.mode === 'conquest')) return false; if(m.dungeonOutcome && m.dungeonOutcome.won) return true;
-  const n = m.conquestNode && ((findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId) || {}).node || m.conquestNode);
+  const n = chest1NodeOf(m);
   return !!(n && n.chest && !m.dungeonOutcome && !m.adminTest && chest1ItemsOfMatch(m).length >= 2); }
-function chest1ItemsOfMatch(m){ const r = m.conquestRewardEarned || {};
-  const out = chest1Items({gold: r.gold, dust: r.dust, gems: m.conquestGemsEarned, blossoms: m.conquestBlossomsEarned, metal: m.conquestMetalEarned, food: m.conquestFoodEarned, cards: [...new Set(m.rewardCardIds || m.conquestCardsEarned || [])], egg: m.conquestEggDrop}); out.slots = true; return out; }
+function chest1ItemsOfMatch(m){ const r = m.conquestRewardEarned || {}, n = chest1NodeOf(m);
+  const out = chest1Items({gold: r.gold, dust: r.dust, gems: m.conquestGemsEarned, blossoms: m.conquestBlossomsEarned, metal: m.conquestMetalEarned, food: m.conquestFoodEarned, cards: [...new Set(m.rewardCardIds || m.conquestCardsEarned || [])], egg: m.conquestEggDrop}); out.slots = true;
+  out.moment = !!(n && (/boss$/.test(n.kind || '') || n.kind === 'dungeon')); return out; }
 function creativityTip(n){ return TX('ui.creativity-tip', {n}); }
 function prayerTokenTip(n){ return TX('ui.prayer-token-tip', {n}); }
 function exposedTip(n){ return TX('ui.exposed-tip', {n, s: n === 1 ? '' : 's'}); }

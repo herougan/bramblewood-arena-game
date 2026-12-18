@@ -6084,6 +6084,10 @@
  "{kind}: {name} arrives Wet.": "{kind}：{name}が濡れた状態で登場。",
  "{kind}: {name} arrives Quick.": "{kind}：{name}が素早い状態で登場。",
  "Quick!": "素早い！",
+ "Wooden Chest": "木の宝箱",
+ "Iron-Bound Chest": "鉄の宝箱",
+ "Gilded Chest": "金の宝箱",
+ "Bramble Chest": "いばらの宝箱",
  "Maps": "マップ",
  "Choose a map (now: {name})": "マップを選ぶ(今:{name})",
  "Clear {name} to reveal more": "{name}をクリアしてもっと見る"

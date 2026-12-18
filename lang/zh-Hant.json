@@ -6084,6 +6084,10 @@
  "{kind}: {name} arrives Wet.": "{kind}：{name} 登場即潮溼。",
  "{kind}: {name} arrives Quick.": "{kind}：{name} 登場即獲得敏捷。",
  "Quick!": "敏捷！",
+ "Wooden Chest": "木寶箱",
+ "Iron-Bound Chest": "鐵箍寶箱",
+ "Gilded Chest": "鎏金寶箱",
+ "Bramble Chest": "荊棘寶箱",
  "Maps": "地圖",
  "Choose a map (now: {name})": "選擇地圖(目前:{name})",
  "Clear {name} to reveal more": "通關{name}以揭開更多"

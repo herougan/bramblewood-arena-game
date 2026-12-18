@@ -6085,6 +6085,10 @@
  "{kind}: {name} arrives Wet.": "{kind}: {name} datang Basah.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} datang Cepat.",
  "Quick!": "Cepat!",
+ "Wooden Chest": "Peti kayu",
+ "Iron-Bound Chest": "Peti besi",
+ "Gilded Chest": "Peti emas",
+ "Bramble Chest": "Peti semak",
  "Maps": "Peta",
  "Choose a map (now: {name})": "Pilih peta (sekarang: {name})",
  "Clear {name} to reveal more": "Kalahkan {name} untuk melihat lebih banyak"
