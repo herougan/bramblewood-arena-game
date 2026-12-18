@@ -27,6 +27,7 @@ try {
   git(R, 'init', '-q', '-b', 'main');
   put(R, 'tests/run.js', fs.readFileSync(path.join(ROOT, 'tests', 'run.js'), 'utf8'));
   put(R, 'tests/lib/built-page.js', fs.readFileSync(path.join(ROOT, 'tests', 'lib', 'built-page.js'), 'utf8')); // 2026-12-08 (TESTFIX39): since PERF1205d (12-05) the runner preloads it into every node test (--require)
+  put(R, 'tools/lib/gzfs.js', fs.readFileSync(path.join(ROOT, 'tools', 'lib', 'gzfs.js'), 'utf8')); // 2026-12-18 (TESTDEBT4): SHRINK2 (12-16) made the runner preload it too (tests/run.js NODE_OPTIONS)
   put(R, 'tests/run-all.sh', 'run node tests/t1.js   # trivial\nrun node tests/t2.js   # reads electron and .github files\n');
   put(R, 'tests/t1.js', "// t1\nprocess.exit(0);\n");
   put(R, 'tests/t2.js', "const fs=require('fs'),path=require('path');const r=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');\nr('electron/main.js'); r('.github/workflows/w.yml');\n");
@@ -153,6 +154,7 @@ try {
     put(M, 'tools/merge/prune_ui_lang.js', '');
     put(M, 'tools/merge/check_build_pair.sh', 'exit 0\n');
     put(M, 'tools/hooks/guard.py', 'import sys\nsys.exit(0)\n'); put(M, 'tools/agent/queue.py', 'import sys\nsys.exit(0)\n'); // 2026-12-16 (TESTDEBT2): HOOKS1 (12-14) and AGENT2 (12-15) run these before merging; passed through, as check_build_pair.sh
+    put(M, 'tools/card_art.py', 'import sys\nsys.exit(0)\n'); // 2026-12-18 (TESTDEBT4): SHRINK4 A (12-18) runs card_art --migrate in the merge; passed through, as guard.py
     put(M, 'tools/code_map.py', "import os\nopen('docs/code-map.md','w').write('REGENERATED map\\n')\nopen('docs/guides/arena-app-index.md','w').write('REGENERATED index\\n')\n");
     put(M, 'assemble_arena.py', "open('bramblewood-arena.html','w').write('<html></html>')\n");
     put(M, 'canonical/cards.json', '[]'); put(M, 'lang/x.json', '{}'); put(M, 'lang/ui/x.json', '{}');
@@ -181,11 +183,13 @@ try {
     const fm = t.match(/^---\n([\s\S]*?)\n---\n/);
     const meta = fm ? Object.fromEntries([...fm[1].matchAll(/^([\w-]+):\s*(.*)$/gm)].map(x => [x[1], x[2]])) : {};
     ok(fm && meta.name === d && /^[a-z0-9-]{1,64}$/.test(d), `5. ${d}: frontmatter name equals the folder name`);
-    ok(meta.description && meta.description.length <= 1024 && /^Use (only )?when/.test(meta.description), `5. ${d}: description says when to use it (${(meta.description || '').length} chars)`);
+    ok(meta.description && meta.description.length <= 1024 && /^Use (only )?(when|before|after)\b/.test(meta.description) /* 2026-12-18 (TESTDEBT4): interrogate's reads "Use before merging ...", which says when */, `5. ${d}: description says when to use it (${(meta.description || '').length} chars)`);
     ok(!/MASTER\.md|over 20k lines/.test(t), `5. ${d}: no retired MASTER.md or stale size`);
     const body = t.slice(fm ? fm[0].length : 0);
     const refs = [...body.matchAll(/`((?:tools|docs|tests|\.claude)\/[A-Za-z0-9_./-]+)`/g)].map(x => x[1]).filter(p => !/\/out\/|\.hub/.test(p));
-    const gone = [...new Set(refs)].filter(p => !fs.existsSync(path.join(ROOT, p)));
+    // 2026-12-18 (TESTDEBT4): a file the runner writes and git ignores (tests/.last-failures.txt, named by the retro skill) is not a missing file in a fresh checkout
+    const ignored = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n').map(l => l.trim()).filter(Boolean);
+    const gone = [...new Set(refs)].filter(p => !fs.existsSync(path.join(ROOT, p)) && !ignored.includes(p));
     ok(gone.length === 0, `5. ${d}: every file it names exists (missing: ${gone.join(', ') || 'none'})`);
   }
   const ig = (p) => sh('git', ['check-ignore', '-q', p], ROOT, process.env).code;

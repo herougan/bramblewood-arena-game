@@ -30,7 +30,10 @@ const cards = J('canonical/cards.json'), C = {}; cards.forEach(c => { C[c.id] = 
   ok(SK.pearl.value === W('pearl=1') && SK.pearlBed.value === W('pearlBed=1'), `Pearl ${SK.pearl.value} and Pearl Bed ${SK.pearlBed.value} from their measures (were 0.9 by the 4-round rule)`);
   ok(SK.majesty.scale === 'n' && Math.abs(SK.majesty.value - W('majesty=1')) < 0.02 && SK.majesty.pow > 0, `Majesty ${SK.majesty.value} x N^${SK.majesty.pow} through its N 1 / 2 measures`);
   ok(SK.glean.value === 0.3 && SK.lumberFeast.value === 0.7 && SK.dropRoll.value === 0.2, 'Glean, Lumber Feast, Stop Drop and Roll keep their logic prices (they read nothing on the vanilla carriers: no forager, no spare Lumber, no fire)');
-  ok(SK.remember && SK.remember.pow < 0 && Math.abs(SK.remember.value - (W('remember=1+T:onDeath>exileSelf') + 0.08)) < Math.max(0.02, SK.remember.measuredSE || 0) /* 2026-11-22 (TESTFIX9): the price is SKILL2's applied 4.63; the pipeline's later re-measure reads 4.34 (SE 0.62): within the measure's error is the pin now */, `Remember ${SK.remember.value} x N^${SK.remember.pow} from its once-a-card measures`);
+  // 2026-12-18 (TESTDEBT4): the 12-06 re-measure reads Remember 1 at 5.46 [4.15, 6.75] (400 fights); PRICE6 (decision PRICE6-1, tools/price6/plan_2026_12_15.js)
+  // moves a price only when it lies outside its reading's 95% interval, so 4.63 stays: inside the interval is the pin too
+  const RM = R['global|remember=1+T:onDeath>exileSelf'].test.worthRuler;
+  ok(SK.remember && SK.remember.pow < 0 && (Math.abs(SK.remember.value - (W('remember=1+T:onDeath>exileSelf') + 0.08)) < Math.max(0.02, SK.remember.measuredSE || 0) || (SK.remember.value >= RM.lo && SK.remember.value <= RM.hi)) /* 2026-11-22 (TESTFIX9): the price is SKILL2's applied 4.63; the pipeline's later re-measure reads 4.34 (SE 0.62): within the measure's error is the pin now */, `Remember ${SK.remember.value} x N^${SK.remember.pow} from its once-a-card measures (reading ${RM.m} [${RM.lo}, ${RM.hi}])`);
   ok(SK.bola.value === 2, 'Bola keeps its logic price 2 (an entry with plus: the measure holds the Arrow shot; BAL10)');
   const ap = fs.readFileSync(path.join(ROOT, 'tools', 'skill2_apply_2026_10_31.js'), 'utf8'); ok(/w: r\.nCards \|\| 1/.test(ap), 'the price tool weighs an ad hoc measure (a skill on no card) 1, not 0'); }
 

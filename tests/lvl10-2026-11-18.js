@@ -40,7 +40,10 @@ live.filter(c=> !LMP.isOutOfPlay(G, c)).forEach(c=>{ const b = GEN.baseLevel(c),
 // the 11-22 build; Leopard Slug (NOC7 added Nocturnal, stats kept at 1/11) is among them. A card not listed, or listed but over at a new level, still fails.
 const KNOWN_OVER = {'fungal-colossus': [5, 7, 10], 'clownfish-scout': [7, 8, 9, 10], 'rootworm-colony': [4, 5, 7, 8, 9, 10], 'rot-swollen-carcass': [8], 'stonedrop-vulture': [7, 8, 10], 'goliath-broodmother': [4, 7],
   'millipede-hauler': [4, 5, 7, 8, 10], 'meerkat-sentry': [7, 10], 'rimefire-salamander': [10], 'pincushion-urchin': [7, 8, 9, 10], 'leopard-slug': [4, 5, 7, 10], 'pumice-beetle': [8, 9, 10], 'praying-mantis-striker': [4, 5, 10]};
-const overNew = over.filter(s=> { const m = /^(\S+) L(\d+) /.exec(s); return !(KNOWN_OVER[m[1]] || []).includes(+m[2]); });
+// 2026-12-18 (TESTDEBT4): owner cards may sit outside the band (owner 12-06 11:30, refit.ownerCards: Bee Knight, Forager Ant ...), and road lifts / held-under cards are listed
+// with their decisions (BALROAD16-4, BUDGET11: tests/lib/known-out-of-band.js)
+const OWNC10 = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'pipeline', 'config.json'), 'utf8')).refit.ownerCards), KO10 = require('./lib/known-out-of-band.js');
+const overNew = over.filter(s=> { const m = /^(\S+) L(\d+) /.exec(s); return !(KNOWN_OVER[m[1]] || []).includes(+m[2]) && !OWNC10.has(m[1]) && !KO10.isKnown(m[1]); });
 ok(!overNew.length, '2. every level 2-10 inside both caps at N(L) (a card over at Level 1 no worse): ' + overNew.slice(0, 6).join('; '));
 ok(report.fillByLevel['10'].mean >= 0.85 && report.fillByLevel['10'].mean <= 1, `2. the Level 10 forms fill N(10) inside the band on average (${report.fillByLevel['10'].mean})`);
 
@@ -74,7 +77,7 @@ ok(moved.every(c=> Object.keys(c.levelSkills || {}).every(L=> +L >= 2 && +L <= 1
 const late3 = moved.filter(c=> Object.keys(c.levelSkills || {}).length >= 2 && Math.max(...Object.keys(c.levelSkills || {}).map(Number)) < 7).length, third = moved.filter(c=> Object.keys(c.levelSkills || {}).length >= 2).length;
 ok(third <= late3 + 3, `5. a third skill at Level 7+ is rare (${third - late3} of ${third})`);
 ok(moved.every(c=> !GEN.isOwner(Object.assign({}, c, {creatorNote: c.creatorNote.replace(/ 2026-11-18 LVL10.*$/, '')}))), '5. no owner-edited card had a skill moved');
-ok(moved.every(c=> T.budgetAt(c, 1, 1).ok || T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N <= 1.3), '5. the Level 1 re-fits stay in reach of N(1)');
+ok(moved.every(c=> T.budgetAt(c, 1, 1).ok || T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N <= 1.3), '5. the Level 1 re-fits stay in reach of N(1): ' + moved.filter(c=> !(T.budgetAt(c, 1, 1).ok || T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N <= 1.3)).map(c=> c.id + ' ' + (T.budgetAt(c, 1, 1).x1 / T.budgetAt(c, 1, 1).N).toFixed(2)).join(', '));
 
 // ---- 6. idempotent
 { const out = cp.execFileSync('node', [path.join(ROOT, 'tools', 'lvl10', 'gen_2026_11_18.js'), '--dry'], {encoding: 'utf8'}); // 2026-11-22 (TESTFIX4): FOLD8 (11-19) folded the owner's live Pika Hoarder row without a levelBonus; the generator would fill one, which is the

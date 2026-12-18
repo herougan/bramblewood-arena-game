@@ -16,7 +16,7 @@ const src = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), tpl = fs.r
 const {TEXT} = require(path.join(ROOT, 'bramblewood-texts.js'));
 let fail = 0, checks = 0; const ok = (c, m)=>{ checks++; if(!c){ fail++; console.log('  ✗', m); } };
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G;
-const skd = key=> new RegExp(`key:"${key.replace(/-/g, '\\-')}",.*\\(SKDESIGN1, `).test(src); // 2026-12-03 (TESTFIX24): a fight SKDESIGN1 re-carded
+const skd = key=> new RegExp(`key:"${key.replace(/-/g, '\\-')}",.*\\((SKDESIGN1, |SKMAP1-CARDS\\)|SKMAP2-CARDS, )`).test(src); // 2026-12-03 (TESTFIX24): a fight SKDESIGN1 re-carded; 2026-12-18 (TESTDEBT4): or SKMAP1-CARDS / SKMAP2-CARDS carded (owner 12-12 01:56, the owner's table 12-13: Maps 21-40's lists and fights)
 const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/balance/lead-2026-10-23.json'), 'utf8'));
 const PAIRS = plan.pairs;
 
@@ -28,7 +28,9 @@ const PAIRS = plan.pairs;
       if(m.id === 'mtut'){ ok(!L.length, `${n.key}: the Tutorial's lessons have no leader`); continue; }
       if(G.LEADER_KINDS.includes(bk)){ elites++;
         ok(L.length >= 1, `${n.key} (${n.kind}) on Map ${no} has a leader`);
-        if(PAIRS[n.key]) ok(L.length === 2 && L.join() === PAIRS[n.key].join(), `${n.key}: the paired boss leads with ${PAIRS[n.key].join(' + ')} (got ${L.join(' + ')})`);
+        // 2026-12-18 (TESTDEBT4): MAPS4060-3 (DONE 12-18): War Elephant and Lone Grey Wolf leave fights, and 23-8 / 11-5 take new second leaders (applied in MAPS4060-DATA1)
+        const m4060 = PAIRS[n.key] && PAIRS[n.key].some(id=> ['war-elephant', 'lone-grey-wolf'].includes(id)) && (JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'decisions.json'), 'utf8')).items.find(x=> x.id === 'MAPS4060-3') || {}).status === 'DONE';
+        if(PAIRS[n.key]) ok(L.length === 2 && (L.join() === PAIRS[n.key].join() || (m4060 && L[0] === PAIRS[n.key][0] && !L.some(id=> ['war-elephant', 'lone-grey-wolf'].includes(id)))), `${n.key}: the paired boss leads with ${PAIRS[n.key].join(' + ')} (got ${L.join(' + ')})`);
         else if(!Array.isArray(n.leaders)) ok(L[0] === G.nodeShowcaseId(n), `${n.key}: the leader is the showcase card`);
         const bossOf = k=> k === '7-5' && plan.boss[k] === 'hollow-oath-keeper' ? 'truffle-piglet' : plan.boss[k]; // 2026-10-26 (CONTENT3, G3): the Oath-Keeper left Map 7; 7-5's showcase is the card that took its place
         // 2026-11-06 TESTFIX2: BAL16 / BAL19 (BAL19-1 leaders lever) and CUT3 / CONTENT12 moved leaders and boss cards on purpose. A fight with an explicit `leaders` array is a tuning override (as in the elite branch above): its leaders must be cards of its deck.

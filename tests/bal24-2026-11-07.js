@@ -18,6 +18,7 @@ const J = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const B = require(path.join(ROOT, 'tools', 'lib_bramble.js')), G = B.G, D = B.CARD_DEFS_BASELINE;
 let fail = 0, pass = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
 const size = d => Object.values(d).reduce((t, k) => t + k, 0);
+const R5 = require(path.join(ROOT, 'tools', 'opt', 'ref5_prog.js')), L1 = require(path.join(ROOT, 'tools', 'bal13', 'lib_leader_2026_11_02.js')), g5 = R5.game(); // 2026-12-18 (TESTDEBT4): LEAD1's re-lead rule
 
 // ---- 1. the simulated ladder ----
 const pro = J('canonical/pro-skirmishes.json'), set = J('docs/balance/ref/ref-ladder.json');
@@ -38,7 +39,10 @@ for (const id of ids) {
   L.decks.forEach(d => { const s = seeds[d.player], own = new Set(s.pool);
     ok(size(d.counts) === 20, `${id} rank ${d.rank}: 20 cards`);
     ok(Object.keys(d.counts).every(c => own.has(c) && (s.copies[c] == null || d.counts[c] <= s.copies[c]) && d.counts[c] <= G.maxCopiesForRarity(D[c].rarity)), `${id} rank ${d.rank}: every card from player ${d.player}'s collection, within the owned copies and the rarity cap`);
-    ok(d.leader === s.leader && !d.counts[d.leader] && (d.leader === 'wandering-traveller' || D[d.leader]), `${id} rank ${d.rank}: the leader is the player's own and not in the deck`);
+    // 2026-12-18 (TESTDEBT4): LEAD1 (decision LEAD1-1, 12-17) took Natural Leader from eight cards; tools/lead1/relead_refs_2026_12_17.js gave a deck whose seed leader
+    // can no longer lead the strongest card in that player's collection that may lead (ref5_prog chooseLeader at the pool's arrival), else the Traveller, kept out of the deck
+    const lead1 = !L1.canLead(g5, g5.D[s.leader]) && d.leader === R5.chooseLeader(g5, s.pool.concat([s.leader]), P.arrival, d.counts);
+    ok((d.leader === s.leader || lead1) && !d.counts[d.leader] && (d.leader === 'wandering-traveller' || D[d.leader]), `${id} rank ${d.rank}: the leader is the player's own (or LEAD1's re-lead) and not in the deck`);
     ok((d.parts || []).reduce((t, p) => t + p[1], 0) === 20, `${id} rank ${d.rank}: parts hold 20 copies`); });
   if (P.arrival >= 1) { compared++; const a = Object.values(seeds).map(s => s.pool.join(',')); if (new Set(a).size > 1) differ++; }
 }

@@ -102,12 +102,16 @@ async def main():
         await pg.mouse.move(bx['x'] + 8, y); await pg.mouse.down()
         for i in range(1, 16): await pg.mouse.move(bx['x'] + 8 + i*bx['width']/14, y); await pg.wait_for_timeout(16)
         await pg.mouse.up(); await pg.wait_for_timeout(1700)
-        check(await pg.evaluate("document.querySelectorAll('.po2-card').length") == 3, 'tearing the pack should deal 3 face-down cards')
-        for _ in range(6):
+        # 2026-12-18 (TESTDEBT4): ECON1-2 (owner's call, DONE) made the basic packs 5 cards (the bronze pack is the Hedgerow Pouch now), and each card takes two taps
+        # (flip, then "Tap again for the next card" / "Tap to finish"): read the count from the game's pack and tap until the summary shows, not a fixed 6 taps
+        n_cards = await pg.evaluate("(getShopPacks().find(p=> p.id === 'bronze') || {}).cards || 0")
+        check(await pg.evaluate("document.querySelectorAll('.po2-card').length") == n_cards, f'tearing the pack should deal its {n_cards} face-down cards')
+        for _ in range(2 * n_cards + 2):
+            if await pg.evaluate("!!document.querySelector('.po2-summary')"): break
             await pg.evaluate("(()=>{ const c = document.querySelector('.po2-card.is-current'); if(c) c.click(); return 1; })()"); await pg.wait_for_timeout(900)
-        check(await pg.evaluate("document.querySelectorAll('.po-card.is-flipped').length") == 3, 'the Sprout Pouch should reveal 3 cards')
+        check(await pg.evaluate("document.querySelectorAll('.po-card.is-flipped').length") == n_cards, f'the bronze pack should reveal its {n_cards} cards')
         after = await pg.evaluate("Object.values(myCardCopies).reduce((t,c)=> t+c.length, 0)")
-        check(3 <= after - before <= 6, f'pack should add 3 copies, plus any Bonus! copies (added {after-before})')  # 2026-10-17: a pull can roll a bonus copy
+        check(n_cards <= after - before <= 2 * n_cards, f'pack should add {n_cards} copies, plus any Bonus! copies (added {after-before})')  # 2026-10-17: a pull can roll a bonus copy
         await pg.evaluate("document.querySelector('[data-poview]').click(); 1"); await pg.wait_for_timeout(400)
         check(await pg.evaluate("!!document.querySelector('.card-inspect')"), 'tapping a card in the pack summary should open it large')
         await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)

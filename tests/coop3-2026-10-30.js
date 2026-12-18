@@ -156,7 +156,8 @@ const cells = list=> list.map(x=> x.row + ':' + x.slot).join(' ');
     ok(/m\.coop \? ' coop-rows'/.test(app) && /\.board-row\.reserve-row\.coop-rows > \.board-card\{transform:none/.test(tpl), 'page: a group dungeon\'s rows are full size (.coop-rows, no scale)');
     ok(/coop-rows\.enemy\.is-empty\{display:none/.test(tpl) && /el\.classList\.toggle\('is-empty', pid === 2/.test(app), 'page: the vault\'s empty middle row hides');
     ok(/--mc-k:var\(--gd-k, 1\)/.test(tpl) && /setProperty\('--gd-k'/.test(app), 'page: --gd-k fits the group dungeon\'s match to the window');
-    ok(/const sig1 = rowSignature\(p1Rows, dancingSide===1\) \+ coopResSig/.test(app), 'page: the board\'s signature carries the middle row (a play there redraws it)');
+    // 2026-12-18 (TESTDEBT4): COUNTPIP1 (12-16) put the count pips' signature (cp1Sig) between the rows and coopResSig; the middle row is still in it
+    ok(/const sig1 = rowSignature\(p1Rows, dancingSide===1\) \+ (cp1Sig\(m, p1Rows, 1\) \+ )?coopResSig/.test(app), 'page: the board\'s signature carries the middle row (a play there redraws it)');
     ok(/CoopM\.rowLegalSlots\(m\.coop\.T, 0, m\.coop\.seat\)/.test(app) && /CoopM\.rowLegalSlots\(m\.coop\.T, r, m\.coop\.seat\)/.test(app), 'page: the "+" targets are the seat\'s own network (front and middle rows)');
     ok(/if\(m && m\.mode === 'coop' && m\.coop\) return true;/.test(app) && /if\(m\.coop\) return gdAutoStep\(m\)/.test(app), 'page: Auto in a group dungeon (gdAutoStep)');
     ok(/function gdRewardsShow\(\)/.test(app) && /rewardsPanelHTML\(\{conquestRewardEarned/.test(app) && /wireWinLossRewardAnim\(\)/.test(app) && /data-gd-rw="next"/.test(app), 'page: the floor\'s rewards window (the fight\'s rewards block, count-up, Go deeper)');

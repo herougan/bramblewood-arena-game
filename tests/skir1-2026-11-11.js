@@ -95,7 +95,10 @@ const byMap = {};
 for (const m of L.maps()) for (const n of L.fightsOf(m)) {
   const code = n.key, p = planBy[code], sk = skdOf(code), f = L.fight(m, n), d = n.deck, ids = Object.keys(d); (byMap[m.id] = byMap[m.id] || []).push({ f, n });
   // 2026-12-03 (TESTFIX23): a fight added after SKIR1 (the challenge fights m2-c1, mg-c1, mg-c2 MAPORDER1-A folded in) is in SKDESIGN1's record and carries its dated comment
-  ok(p || sk, code + ': in the SKIR1 build plan or SKDESIGN1\'s record'); if (!p && !sk) continue;
+  // 2026-12-18 (TESTDEBT4): SKMAP1-CARDS / SKMAP2-CARDS (owner 12-12 01:56, the owner's table 12-13) carded Maps 21-40's fights (25-x, Windfall Orchard), each with its dated comment:
+  // recorded there; SKIR1's per-plan checks below do not apply to them (their deck rules are bal7's K14, lead's SKLEAD1, road-rarity's)
+  const skm = !p && !sk && new RegExp(`key:"${code.replace(/-/g, '\\-')}",.*\\((SKMAP1-CARDS\\)|SKMAP2-CARDS, )`).test(src);
+  ok(p || sk || skm, code + ': in the SKIR1 build plan or SKDESIGN1\'s record (or SKMAP1 / SKMAP2-CARDS\' dated comment)'); if (!p && !sk) continue;
   // 2026-11-13 (SIDE2): a side-map fight re-carded on the LIST1 side lists carries a SIDE2 comment (re-card, SK anchor or SIDE2 fit) instead
   ok(p ? /\((SKIR1( fit)?\)|SIDE2[ )])/.test(lineOf(code)) || L.keyOf(p.old) === L.keyOf(d) || SIDE2_OPEN[code] : /\(SKDESIGN1, /.test(lineOf(code)), code + (p ? ': rebuilt by SKIR1 or re-carded by SIDE2 (dated comment)' : ': carded by SKDESIGN1 (dated comment)'));
   // 2026-12-02 (BIOAUDIT1): ROADFIX8-1 a (owner 12-01) lets the 9 too-easy fights grow toward 20 cards from their list (codes 19-7, 3-7, 6-6, 12-3, 3-6, 11-4, 6-5, 7-6, 3-3)

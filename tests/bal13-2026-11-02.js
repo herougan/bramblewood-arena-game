@@ -20,7 +20,11 @@ const tot = d => Object.values(d).reduce((t, k) => t + k, 0);
 const lateRows = (rows, G, root) => { const mp = JSON.parse(fs.readFileSync(path.join(root, 'canonical', 'map-pools.json'), 'utf8')), M = mp.maps || mp;
   return rows.filter(r => { const mm = G.CONQUEST_MAPS.find(x => x.id === r.loc), nd = mm && (mm.nodes || []).find(x => x.key === r.key), th = (nd && nd.theme) || r.loc, s = JSON.stringify(M[th] || {});
     return !r.moves.every(v => s.includes('"' + v.out + '"')); }); };
-const p = DK.plan(); p.rows = lateRows(p.rows, G, ROOT); ok(p.rows.length === 0, 'no deck holds a late-priced card before its map: ' + p.rows.map(r => r.where).join(', '));
+// 2026-12-18 (TESTDEBT4): PROLIST-1 (owner 11-22 09:56) lets a PRO deck use the map's list plus what a player holds by then (deck1Pools' rule), and BALROAD1
+// (12-14) applied DECK1's PRO decks under it: Siege Rhino is held by Maps 18-19 (The Canopy, The Singing Dunes), so a PRO row whose card the rule allows is dropped too
+const D1 = require(path.join(ROOT, 'tools', 'opt', 'deck1_2026_10_30.js')), heldRows = rows => rows.filter(r => { if (!r.pro || r.pro.kind !== 'pro') return true;
+  const m = G.CONQUEST_MAPS.find(x => x.id === r.loc), rule = m && D1.deck1Pools(gm, m).rule; return !(rule && r.moves.every(v => rule(v.out) == null)); });
+const p = DK.plan(); p.rows = heldRows(lateRows(p.rows, G, ROOT)); ok(p.rows.length === 0, 'no deck holds a late-priced card before its map: ' + p.rows.map(r => r.where).join(', '));
 ok(p.kept.every(k => /first-clear|leader/.test(k.why)), 'the only late copies left are a fight\'s own first-clear card or an explicit leader: ' + p.kept.map(k => k.where + ' ' + k.card).join(', '));
 const late = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'bal13', 'late-cards-2026-11-02.json'), 'utf8'));
 ok(late.rows.length >= 7, 'the applied plan lists the swapped decks (' + late.rows.length + ')');

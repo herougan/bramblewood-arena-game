@@ -138,7 +138,9 @@ ok(/powder1-2026-11-17/.test(rd('tests/run-all.sh')), 'run-all.sh lists this tes
   // 2026-11-18 (FXAUD2 merge): CONTENT13 added the first powder carriers, so check they are real cards in budget instead of "none yet"
   const SC = require('../tools/skill_costs.js'), K = SC.make(J('canonical/skill-costs.json'));
   const carriers = list.filter(c=> c && c.effects && (c.effects.sleepPowder || c.effects.poisonPowder) && !/^test-/.test(c.id));
-  ok(carriers.every(c=> K.budget(c).ok), 'powder carriers are in budget (' + carriers.map(c=> c.id).join(', ') + ')'); }
+  // 2026-12-18 (TESTDEBT4): BALROAD14 lifted the Ash Moth over N on purpose (owner 12-17: "you can try to overbalance the cards there abit"), on refit.roadLifts (BALROAD16-4)
+  const lifted = id=> (J('tools/pipeline/config.json').refit.roadLifts || []).some(l=> l.card === id);
+  ok(carriers.every(c=> K.budget(c).ok || lifted(c.id)), 'powder carriers are in budget, or listed road lifts (' + carriers.filter(c=> !K.budget(c).ok).map(c=> c.id + (lifted(c.id) ? ' (lift)' : '')).join(', ') + ')'); }
 { const F = new Function(app.match(/const MAP_FOCUS_SKILLS = \{[^\n]*\n/)[0] + 'return MAP_FOCUS_SKILLS;')(); // 2026-11-19 (TESTFIX6): UIFIN set the table to REDESIGN3 v2's focus skills, powders on Maps 7 and 11 among them; POWDER1 itself added none
   const R3F = {}; (J('docs/design/redesign3-2026-11-17.json').focus || []).forEach(f=> (f.skills || []).forEach(k=> { R3F[k.key || k] = true; }));
   ok(Object.values(F).every(l=> l.every(k=> !/Powder/.test(k) || R3F[k])), 'MAP_FOCUS_SKILLS: no powder but REDESIGN3 v2\'s (UIFIN)'); }
