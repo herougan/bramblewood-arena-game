@@ -21,7 +21,10 @@ const inExtras = id=> { try{ return !!(require('../tools/lib_bramble.js').G.pack
 spec.forEach(id=>{ const c = by[id];
   if(!c){ ok(false, id + ' is in cards.json'); return; }
   ok(!c.awaitingSource && c.uuid && c.numericId >= 9228 && ((a)=>/^art\/cards\/[\w-]+\.png$/.test(a||'')&&require('fs').existsSync(require('path').join(__dirname,'..',a)))(c.art) && c.flavor && c.icon && c.creatorNote, id + ': fields, art, no awaitingSource');
-  const b = K.budget(c); ok(outOfPlay(id) || (b.ok && !(b.missing || []).length), id + ': budget ok (or out of play)');
+  // 2026-12-18 (TESTDEBT4): BALROAD14 / BALROAD16 lifted road-map cards over N on purpose (owner 12-17: "you can try to overbalance the cards there abit"); they sit on
+  // their own list, tools/pipeline/config.json refit.roadLifts (BALROAD16-4), as tests/lib/known-out-of-band.js reads it
+  const lifted = (J('tools/pipeline/config.json').refit.roadLifts || []).some(l=> l.card === id);
+  const b = K.budget(c); ok(outOfPlay(id) || lifted || (b.ok && !(b.missing || []).length), id + ': budget ok (or out of play, or a listed road lift)');
   ok(!P0.needsRetire(c.effects), id + ': no retired key');
   ok(listed(id) || inExtras(id) || outOfPlay(id) || (c.source && c.source.kind === 'pack' && c.source.tier === 98) /* 2026-12-06 (PACKS4-A): the Osprey Plunger is a Hamper card */, id + ': on a map list, in a pack\'s extras, a Hamper card, or flagged out of play'); });
 const so = id=> id === 1 ? 'A' : 'B';

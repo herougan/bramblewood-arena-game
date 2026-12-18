@@ -1507,11 +1507,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/road4160.md",
    "log": "/home/claude/wt-road4160/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T17:21:06",
-   "updated": "2026-12-18T17:21:06",
+   "updated": "2026-12-18T19:44:15",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "TESTDEBT4",
@@ -1521,9 +1521,51 @@
    "agent": "",
    "brief": "/home/claude/briefs/testdebt4.md",
    "log": "/home/claude/wt-testdebt4/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-18T17:42:36",
-   "updated": "2026-12-18T17:42:36",
+   "updated": "2026-12-18T19:48:20",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "UIUX1-D",
+   "kind": "package",
+   "branch": "uiux1d",
+   "worktree": "/home/claude/wt-uiux1d",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1d.md",
+   "log": "/home/claude/wt-uiux1d/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T18:19:47",
+   "updated": "2026-12-18T18:19:47",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "FIELDKINDS2-M",
+   "kind": "package",
+   "branch": "fieldkinds2m",
+   "worktree": "/home/claude/wt-fieldkinds2m",
+   "agent": "",
+   "brief": "/home/claude/briefs/fieldkinds2m.md",
+   "log": "/home/claude/wt-fieldkinds2m/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T18:30:52",
+   "updated": "2026-12-18T18:30:52",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "TESTFIX1218D",
+   "kind": "package",
+   "branch": "testfix1218d",
+   "worktree": "/home/claude/wt-testfix1218d",
+   "agent": "",
+   "brief": "/home/claude/briefs/testfix1218d.md",
+   "log": "/home/claude/wt-testfix1218d/.agent.log",
+   "status": "running",
+   "started": "2026-12-18T19:01:16",
+   "updated": "2026-12-18T19:01:16",
    "last_log_line": "",
    "review": ""
   }

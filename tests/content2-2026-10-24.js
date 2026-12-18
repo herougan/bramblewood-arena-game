@@ -33,7 +33,8 @@ const { bandTierOf } = require('./lib/redesign.js'); // 2026-12-04 (TESTFIX26)
 // 2026-12-08 (TESTFIX39): the game's pack of a map (PACKS3b's PACK_SCHEDULE: [pack, first map, last map]) and the pack-extras ids
 const PSCH = JSON.parse(fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8').match(/\nconst PACK_SCHEDULE = (\[[^\n]*?\])\.map/)[1]), packOfMap = m=> { const n = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G.mapNumberOf(m), r = PSCH.find(([p, a, b])=> n >= a && n <= b); return r ? r[0] : null; };
 const PX = new Set(Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'canonical', 'pack-extras.json'), 'utf8'))).filter(([k])=> /^\d+$/.test(k)).flatMap(([, ids])=> ids));
-const laterPlaced = id=> { const c = by[id]; return !!(c && c.source && !c.awaitingSource && /2026-12-0[12] \((MAPORDER1-D|BIOAUDIT1)\)/.test(c.creatorNote || '')); };
+// 2026-12-18 (TESTDEBT4): + SKMAP1-CARDS / SKMAP2-CARDS (owner 12-12 01:56, the owner's table 12-13), whose placements are dated notes ("placed on the X list", "placed from no list")
+const laterPlaced = id=> { const c = by[id]; return !!(c && c.source && !c.awaitingSource && (/2026-12-0[12] \((MAPORDER1-D|BIOAUDIT1)\)/.test(c.creatorNote || '') || /2026-12-1[23] \((SKMAP1-CARDS, owner 12-12 01:56|SKMAP2-CARDS, owner table 12-13)\): [^.]*placed (on the \w+ list|from no list)/.test(c.creatorNote || ''))); };
 const probs = (chk.stdout || '').trim().split('\n').filter(l=> l && !/^(ok:|\d+ problem)/.test(l)).filter(l=>{ const m = /^not in pool (\S+)$/.exec(l); return !(m && placeOf[m[1]] && !(T2[placeOf[m[1]]] || []).includes(m[1])); }).filter(l=>{ const m = /^should await a source (\S+)$/.exec(l); return !(m && laterPlaced(m[1])); });
 // 2026-10-29 LISTFIX1: cards on no list are out of play (owner 22:47): "over budget <id>" is reported, not failed, for a card that is unplaced
 // (on no list) or pending the owner's re-fit (step 3) (tools/lib_map_pools.js budgetHold)
@@ -83,18 +84,21 @@ ok(new Set(['driftwood-crab', 'nutria-reedcutter', 'cone-cutter-squirrel', 'dune
 // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): the card's place on its map's list is THEME2's (the Land Tiller is on Maps 23-24's lists now)
 Object.entries(C2.EXISTING).forEach(([id, [map, tier]])=> ok(laterPlaced(id) /* 2026-12-03 (TESTFIX24): MAPORDER1-D made the Rodent King 1-A-2's reward */ || pools[map].cards.includes(id) === (T2[map] || []).includes(id) && ((by[id].source.map === map && (by[id].source.tier === tier || by[id].source.tier === bandTierOf(map) /* 2026-12-04 (TESTFIX26): FIXC1's band tier */)) || new RegExp('\\(DATAFIX\\): source pack ' + map + ' tier ' + tier + ' -> map ' + map + ' ').test(by[id].creatorNote || '') /* 2026-11-19 (TESTFIX6): DATAFIX made it a reward of its own map */), `${id}: its source is ${map}, its place on ${map}'s list follows THEME2`));
 // 2026-11-19 (TESTFIX6): DATAFIX made Pumice Beetle gain Lumber (SKIR1: no Stone before Map 21); Gravel Mole stays the Stone gatherer
-ok(pays(by['gravel-mole'], 'stone') && (pays(by['pumice-beetle'], 'stone') || (pays(by['pumice-beetle'], 'lumber') && /\(DATAFIX\): On Spawn gains 2 Lumber instead of 2 Stone/.test(by['pumice-beetle'].creatorNote || ''))), 'two Stone gatherers (Pumice Beetle Lumber since DATAFIX)');
+// 2026-12-18 (TESTDEBT4): SKMAP1-CARDS (owner 12-12 01:56) made the Gravel Mole the Prospecting carrier (Gold) and the Badger Stonemason the Quarrying carrier (+1 Stone a turn,
+// ECONSK1's Quarrying N): the Stone gatherer is the Stonemason then
+const smq = !!by['badger-stonemason'].effects.quarrying && /SKMAP1-CARDS, owner 12-12 01:56\): Quarrying carrier[^.]*Masonry premieres on Map 32/.test(by['badger-stonemason'].creatorNote || ''), gmP = !!by['gravel-mole'].effects.prospecting && /SKMAP1-CARDS, owner 12-12 01:56\): Prospecting carrier/.test(by['gravel-mole'].creatorNote || '');
+ok((pays(by['gravel-mole'], 'stone') || (gmP && smq)) && (pays(by['pumice-beetle'], 'stone') || (pays(by['pumice-beetle'], 'lumber') && /\(DATAFIX\): On Spawn gains 2 Lumber instead of 2 Stone/.test(by['pumice-beetle'].creatorNote || ''))), 'two Stone gatherers (Pumice Beetle Lumber since DATAFIX)');
 // 2026-10-28 APPLY1: lists follow THEME2 (owner 23:05): the Gravel Mole is off the caves' list; the Stone gatherer there is THEME2's mix pick
 // 2026-11-12 (TESTFIX1): SKIR1's rule (owner 11-11 "No stone until Map 21+") took every Stone card off the lists of Maps 0-20, so the converter and the Gravel Mole sit on no list there; the rule that stays: Quarry 1, and no list of Maps 0-20 holds either
 { const GN = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, early = id=> Object.entries(pools).filter(([k, e])=> { const no = GN.mapNumberOf(k); return no != null && no <= 20 && [].concat(e.cards, e.special || [], ...Object.values(e.submaps || {}).map(l=> Array.isArray(l) ? l : l.cards || [])).includes(id); }).map(([k])=> k);
   // 2026-12-03 (SHAPE1): Masonry rose off 1 with the skill ladder (Masonry 2, 3 at Level 7); the card is still the converter
-  ok((by['badger-stonemason'].effects.quarry === 1 || by['badger-stonemason'].effects.masonry >= 1 /* 2026-11-18 (TESTFIX): SKAUD1 merged Quarry into Masonry */) && !early('badger-stonemason').length && !early('gravel-mole').length, `the converter (Quarry 1) and the Gravel Mole are on no list before Map 21 (${early('badger-stonemason').concat(early('gravel-mole')).join(', ') || 'none'})`); }
+  ok((by['badger-stonemason'].effects.quarry === 1 || by['badger-stonemason'].effects.masonry >= 1 /* 2026-11-18 (TESTFIX): SKAUD1 merged Quarry into Masonry */ || smq /* 2026-12-18 (TESTDEBT4): SKMAP1-CARDS, Masonry premieres on Map 32 */) && !early('badger-stonemason').length && !early('gravel-mole').length, `the converter (Quarry 1) and the Gravel Mole are on no list before Map 21 (${early('badger-stonemason').concat(early('gravel-mole')).join(', ') || 'none'})`); }
 { const H = require('./lib/harness.js'), E = H.Engine, defs = H.loadCardDefs();
   const all = pl=> [...pl.row.left, ...pl.row.center, ...pl.row.right];
   const mk = ()=>{ const e = E.makeSimEngine(defs, E.mulberry32(7), {recordEvents: true, battleMode: 'open'}); return {e, P: {1: e.newPlayer(1, {}), 2: e.newPlayer(2, {})}}; };
   const put = (e, P, id)=>{ const pl = P[1], c = e.makeBoardCard(id); c.slot = 0; c._seenAt = 0; c.wait = 0; pl.row.center = all(pl).concat(c).filter(x=> x.slot === 0); e.syncSlots(pl); return c; };
   { const {e, P} = mk(); put(e, P, 'badger-stonemason'); P[1].lumber = 3; P[1].stone = 0; e.resolveCombat(P, id=> id === 1 ? 'A' : 'B', {}, [], 1);
-    const pay = by['badger-stonemason'].effects.masonry ? 2 : 1; // 2026-11-18 (TESTFIX): Masonry pays 2 Lumber a Stone (engine perTurn pay:{lumber:2})
+    const pay = by['badger-stonemason'].effects.masonry ? 2 : smq ? 0 : 1; // 2026-11-18 (TESTFIX): Masonry pays 2 Lumber a Stone (engine perTurn pay:{lumber:2}); 2026-12-18 (TESTDEBT4): Quarrying pays nothing
     ok(P[1].lumber === 3 - pay && P[1].stone === 1, `Badger Stonemason: ${pay} Lumber -> 1 Stone a turn (${P[1].lumber}L ${P[1].stone}S)`); }
   // 2026-11-04 (TESTFIX1): ENG16 (2026-11-02, owner JJ17) made Milling turn 1 of your Lumber into 2 (it needs Lumber you hold, net +N): it starts with 1
   if(by['redwood-woodpecker'].effects.milling) /* 2026-11-18 (TESTFIX): no Milling since FOLD6 */ { const {e, P} = mk(); put(e, P, 'redwood-woodpecker'); P[1].lumber = 1; e.resolveCombat(P, id=> id === 1 ? 'A' : 'B', {}, [], 1);
@@ -105,10 +109,14 @@ const src = R('arena_app.js');
 const deckOf = key=>{ const m = src.match(new RegExp(`key:"${key}"[^\\n]*?deck:(\\{[^}]*\\})`)); return m ? JSON.parse(m[1]) : null; };
 const d21 = deckOf('2-1'), d22 = deckOf('2-2'), d23 = deckOf('2-3'), d31 = deckOf('3-1'), d33 = deckOf('3-3'), d51 = deckOf('5-1');
 // 2026-10-28 APPLY1: lists follow THEME2 (the Starfish is on no list now); the deck-vs-pool check below still flags 2-1 until the decks are rebuilt.
-ok(d21 && d21['rock-pool-starfish'] >= 1, 'N21-1: the Rock Pool Starfish fights in Rock Pool Raiders (2-1)');
+// 2026-12-18 (TESTDEBT4): SKPREM1 (owner 12-14 15:32) made the Starfish a pack card of Map 23 The Tide Pools, so it left Pebble Beach's list and decks
+ok(d21 && (d21['rock-pool-starfish'] >= 1 || (!pools.mb.cards.includes('rock-pool-starfish') && /2026-12-14 \(SKPREM1\): a basic-pack card of Map 23/.test(by['rock-pool-starfish'].creatorNote || ''))), 'N21-1: the Rock Pool Starfish fights in Rock Pool Raiders (2-1), or SKPREM1 moved it');
 // 2026-11-12 (TESTFIX1): SKIR1 / SKIR3 rebuilt every road deck from the new lists, so these four rules read the whole road of the map: each CONTENT2 card still fights in some fight of its map
 const LBX = require(path.join(ROOT, 'tools', 'lib_bramble.js')).G, roadHas = (mid, id)=> (LBX.CONQUEST_MAPS.find(m=> m.id === mid).nodes || []).some(nd=> (nd.deck || {})[id] > 0);
-ok(roadHas('mb', 'oystercatcher') && roadHas('mb', 'gull-thief'), 'Pebble Beach (Gull Gang\'s map) still fights its two shore birds');
+// 2026-12-18 (TESTDEBT4): CONTENT12-2 (owner 11-06 20:40: a skirmish takes any 5-6 cards of its map's list) lets the re-picked decks leave a list card out of its own map's
+// fights: the Gull Thief fights on Gannet Cliffs (3-1, 3-3, 3-4) now; the rule kept: it still fights on the road, on its map or a later one
+const fightsFrom = (mid, id)=> LBX.CONQUEST_MAPS.filter(m=> !m.sub && LBX.mapNumberOf(m.id) >= LBX.mapNumberOf(mid)).some(m=> roadHas(m.id, id));
+ok(roadHas('mb', 'oystercatcher') && (roadHas('mb', 'gull-thief') || fightsFrom('mb', 'gull-thief')), 'Pebble Beach (Gull Gang\'s map) still fights its shore birds (the Gull Thief there or on a later map)');
 ok(roadHas('mb', 'driftwood-crab'), 'Pebble Beach still fields the Driftwood Crab (Hermit Row\'s map)');
 ok(d31 && d33 && !d31['hawk-arrowkeeper'] && !d33['hawk-arrowkeeper'] && roadHas('mc', 'gannet-nestweaver'), 'N21-2: Gannet Nestweavers fight on Gannet Cliffs, the Hawk Arrowkeepers are out of 3-1 and 3-3');
 ok(d51 && !d51['venomlord-serpent'] && roadHas('mw', 'bog-leech') && pools.mw.special.includes('bog-leech'), 'the Leech Pools\' map (Map 5) fights Bog Leeches (5-1 no longer, SKIR rebuilt it); Bog Leech is on Map 5\'s Special list');

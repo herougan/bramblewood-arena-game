@@ -18,7 +18,10 @@ const S3SLACK = (()=>{ try{ return J('docs/balance/skir3/slack-2026-11-12.json')
 const K14_OK = {'6-3': ['constrictor-coil x2'], '0-B-3': ['earthworm x4']}; // as skir1 (REFIT11-2 a; 2026-12-04 ROAD52: ROAD51-1 a, Root Gate only)
 const MIN = {cost1: 4, cost0: 3, wait1: 4, wait0: 3, lumber: 2, plain: 2, status: 2}; // skir1 3: each kind the map's decks show, up to what the pools hold
 let mapsCache = null; const fc = {}, mc = {};
-const mapOf = id=> (mapsCache = mapsCache || L.maps()).find(m=> m.id === id) || null;
+// 2026-12-18 (ROAD4160 review): anyMap() opts in to fights on any map (tools/road4160/chk41.js, Maps 41-49); off by default, so callers here
+// (skirmish_pass, road51-53) still see no break outside skir1's Maps 0-20
+let ANY = false; const anyMap = (on = true)=>{ ANY = !!on; };
+const mapOf = id=> ANY ? (G.CONQUEST_MAPS.find(m=> m.id === id) || null) : (mapsCache = mapsCache || L.maps()).find(m=> m.id === id) || null;
 const fightOf = (m, n)=> fc[m.id + ':' + n.key] || (fc[m.id + ':' + n.key] = L.fight(m, n)); // first read: the fight as it stands (its size, its kept cards)
 function mapInfo(m){ if(mc[m.id]) return mc[m.id]; const fl = L.fightsOf(m), fam = {}, avail = [...new Set([].concat(...fl.map(n=> fightOf(m, n).pool)))];
   avail.forEach(id=>{ fam[family(id)] = (fam[family(id)] || 0) + 1; }); return (mc[m.id] = {fl, fam, avail, ucap: L.ucapOf(m) + ((S3SLACK[m.id] || {}).extra || 0)}); }
@@ -34,7 +37,7 @@ function breaks(mapId, key, deck, decks){
   return out;
 }
 const ok = (mapId, key, trial, current)=>{ const was = new Set(breaks(mapId, key, current)); return breaks(mapId, key, trial).every(b=> was.has(b)); };
-module.exports = {breaks, ok};
+module.exports = {breaks, ok, anyMap};
 
 if(require.main === module){
   const argv = process.argv.slice(2), cmd = argv[0] || 'check', opt = (k, d)=>{ const a = argv.find(x=> x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };

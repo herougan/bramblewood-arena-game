@@ -153,7 +153,8 @@ const withTimeout = (p, ms, what)=> Promise.race([p, new Promise((_, rej)=> setT
       // 2026-12-04 (TESTFIX26): MAPORDER1-B (11-30) made Clovermead main Map 2 (no shieldMap): its fights count as its own map number
       ok(q1.t === .9 && !q1.ahead && G.fightMapNumber(B.byKey('mq', '1-A-1')) === (mqMap.shieldMap || G.mapNumberOf('mq')) &&G.skirmishTargetBand('mq', B.byKey('mq', '1-A-5')).role === 'boss', `Clovermead counts as Map ${mqMap.shieldMap || G.mapNumberOf('mq')} with that map's deck: the main curve (${q1.t})`);
       // 2026-12-03 (ROAD50): the Eye (Map 31, a main map) is no longer a map ahead: it sits on Map 31's line; the side step itself is tests/side-maps-2026-10-19.js's
-      ok(pd1.t === .9 && !pd1.ahead && !e1.ahead && e1.t === G.roadCurveLine(31).first && e1.t < SIDE90, `the Pale Desert keeps the main curve's 90% (${pd1.t}); the Eye of the Volcano reads Map 31's line (${e1.t})`); }
+      // 2026-12-18 (TESTDEBT4): MAPS3 (12-13) numbered the Eye Map 55: it reads its own map's line (was Map 31's)
+      ok(pd1.t === .9 && !pd1.ahead && !e1.ahead && e1.t === G.roadCurveLine(G.mapNumberOf('me')).first && e1.t < SIDE90, `the Pale Desert keeps the main curve's 90% (${pd1.t}); the Eye of the Volcano reads its map's line (Map ${G.mapNumberOf('me')}: ${e1.t})`); }
     const n1 = B.byKey('mc', '3-1'), nB = B.byKey('mc', '3-7'), cls = (mid, n, v)=>{ G.skirmishCurveCache[mid + ':' + n.key] = v; const h = G.skirmishCurveChipHTML(mid, n, ''); return (/se-curve-chip (\w*)/.exec(h) || [])[1]; };
     ok(cls('mc', n1, .90) === 'ok' && cls('mc', n1, .83) === 'ok' && cls('mc', n1, .80) === 'hard' && cls('mc', n1, .99) === 'easy', 'the first fight: 82-98% green, under red, over blue');
     ok(cls('mc', nB, .45) === 'ok' && cls('mc', nB, .30) === 'ok' && cls('mc', nB, .55) === 'easy' && cls('mc', nB, .25) === 'hard', 'the boss: 30-49% green, 50%+ blue, under 30% red');
