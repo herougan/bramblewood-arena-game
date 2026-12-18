@@ -494,26 +494,27 @@
   },
   {
    "id": "pvp1-19",
-   "name": "Arachnid Tempo: Chipmunk Skirmisher",
+   "name": "Arachnid Tempo: Cormorant",
    "leader": "caldera-wyrm",
    "cards": {
     "cormorant": 3,
     "whip-spider": 3,
     "obsidian-scorpion": 3,
     "land-tiller": 3,
-    "chipmunk-skirmisher": 3,
     "scree-goat": 3,
-    "cottontail": 2
+    "cottontail": 2,
+    "snowshoe-hare": 3
    },
    "seed": "pvp1-19",
-   "gauntletWin": 64.4,
+   "gauntletWin": 49,
    "fieldWin": 50.9,
    "tribe": "Arachnid",
    "shape": "Tempo",
    "anchor": "Arachnid",
    "avgCost": 0.45,
-   "code": "BWD1:eyJuIjoiQXJhY2huaWQgVGVtcG86IENoaXBtdW5rIFNraXJtaXNoZXIiLCJjIjoiY2FzdGxlIiwibCI6ImNhbGRlcmEtd3lybSIsImQiOnsiY29ybW9yYW50IjozLCJ3aGlwLXNwaWRlciI6Mywib2JzaWRpYW4tc2NvcnBpb24iOjMsImxhbmQtdGlsbGVyIjozLCJjaGlwbXVuay1za2lybWlzaGVyIjozLCJzY3JlZS1nb2F0IjozLCJjb3R0b250YWlsIjoyfX0=",
-   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> caldera-wyrm (Arachnid: no arachnid leader; Volcanic, as its Obsidian Scorpion); gauntletWin / fieldWin measured with the old leader"
+   "code": "BWD1:eyJuIjoiQXJhY2huaWQgVGVtcG86IENvcm1vcmFudCIsImMiOiJjYXN0bGUiLCJsIjoiY2FsZGVyYS13eXJtIiwiZCI6eyJjb3Jtb3JhbnQiOjMsIndoaXAtc3BpZGVyIjozLCJvYnNpZGlhbi1zY29ycGlvbiI6MywibGFuZC10aWxsZXIiOjMsInNjcmVlLWdvYXQiOjMsImNvdHRvbnRhaWwiOjIsInNub3dzaG9lLWhhcmUiOjN9fQ==",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> caldera-wyrm (Arachnid: no arachnid leader; Volcanic, as its Obsidian Scorpion); gauntletWin / fieldWin measured with the old leader",
+   "listfix3": "2026-11-11 (LISTFIX3): chipmunk-skirmisher x3 out of play since SKIR1's lists; the copies to snowshoe-hare (PVP1's fill measure); gauntletWin re-measured, fieldWin is the 11-06 round robin's"
   },
   {
    "id": "pvp1-20",

@@ -1,3 +1,6 @@
+## 2026-12-18 Package FIXB-TOOLS - six tooling bugs from the test triage (tools, data and docs; nothing a player sees)
+- **Players:** nothing visible. Admin's PRO marks read the gzipped ladder files (the newest, skwk4-after of 11-19, was skipped since 12-17); the pack plan is regenerated; the Effects Lab lists 9 entries it dropped; PvP test deck 19 fields the Snowshoe Hare in place of the out-of-play Chipmunk Skirmisher (re-baked); the unused `ui.nav3-cards` text is gone; the hub's search index is 2,196 KB (was 2,702, budget 2,500; history sections 400 -> 200 characters).
+
 ## 2026-12-18 Package TESTFIX1218D - the 5 CI failures after RELEASE1218F (tests and tools only; one reset line in the app)
 - **Players:** nothing visible. perf lab and 4 tests re-pointed after UIUX1-C's new Home (the bar's Map / Camp / Codex / Shop, no Next chip); `ui.u4-forge` text removed; the seen-skill split is reset after the rider hide so the fast path equals the scan.
 

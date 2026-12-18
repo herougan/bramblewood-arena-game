@@ -31984,7 +31984,6 @@ const TEXT =  {
   "ui.sk-huge-one": "On this board it takes 1 slot. It takes your next turn's play too.",
   "coach.tut1205-summon-your-leader": "👑 Drag your leader onto the field.",
   "ui.nav3-road": "Road",
-  "ui.nav3-cards": "Cards",
   "ui.nav3-layout-a": "Bottom tabs",
   "ui.nav3-layout-b": "Top bar",
   "ui.nav3-layout-c": "Home tiles",

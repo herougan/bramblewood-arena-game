@@ -115,7 +115,7 @@ def build(root, md_html, anchor, txt, elsewhere, search, dates=None, history=Non
             act = f'<a class="jump" href="#{sid}">Read</a>'
             h, secs = anchor(md_html(md), sid)
             for s_id, s_t, s_x in secs:
-                search.append([stype, s_t, title + (' (history)' if kind == 'history' else ''), s_x[:400 if kind == 'history' else 3000], {'tab': 'doclib', 'sub': sid, 'el': s_id}])  # 2026-11-05 (release 11-05a): history sections 1200 -> 400 chars, the page hit the 16MB publish cap
+                search.append([stype, s_t, title + (' (history)' if kind == 'history' else ''), s_x[:200 if kind == 'history' else 3000], {'tab': 'doclib', 'sub': sid, 'el': s_id}])  # 2026-12-18 (FIXB-TOOLS, TESTDEBT4-B18): history sections 400 -> 200 chars, the search index was 2,701 KB over its 2,500 KB budget (the title and the first sentences still find a dated doc). 2026-11-05 (release 11-05a): history sections 1200 -> 400 chars, the page hit the 16MB publish cap
             if not secs: search.append([stype, title, rel, txt(h)[:1200], {'tab': 'doclib', 'sub': sid}])
             body = f'<div class="doc">{h}</div>'
             if kind == 'history' and history is not None: history[sid] = body; body = f'<template class="lazy" data-src="{HISTORY_FILE}#{sid}--body"></template>'

@@ -82,6 +82,7 @@ supabase_src = open(SCRATCH + "supabase.umd.js", encoding="utf-8").read()
 # inside index.html (4.8 MB of a 7.8 MB page). They're now written to assets/ next to index.html
 # and referenced by URL with a ?v=<content hash> so browsers cache them and refetch only when they
 # change. BW_INLINE=1 restores the old fully self-contained single file (e.g. for an Artifact).
+import gzip
 import base64, hashlib, re as _re
 INLINE = os.environ.get("BW_INLINE") == "1"
 ASSETS = SCRATCH + "assets/"
@@ -606,8 +607,9 @@ app_src = sub_once(app_src, "__PRO_SKIRMISHES__", json.dumps(_pro_for_game(json.
 BAL24_RULE = {"band": [0.15, 0.30], "skEasy": 0.85, "wkStrong": 0.50}
 def _bal24_marks(pro):
     best = None
-    for f in _glob.glob(SCRATCH + "docs/balance/pro-ease-*.json"):
-        try: d = json.load(open(f, encoding="utf-8"))
+    # 2026-12-18 (FIXB-TOOLS, TESTDEBT4-B5): also read the gzipped files (65a99e958 gzipped the newest ladder file on 12-17)
+    for f in _glob.glob(SCRATCH + "docs/balance/pro-ease-*.json") + _glob.glob(SCRATCH + "docs/balance/pro-ease-*.json.gz"):
+        try: d = json.load(gzip.open(f, "rt", encoding="utf-8") if f.endswith(".gz") else open(f, encoding="utf-8"))
         except Exception: continue
         refs = (d.get("settings") or {}).get("refs") or []
         if "map" in refs and any(str(r).startswith("ladder-") for r in refs) and (best is None or (d.get("generated") or "") > (best[1].get("generated") or "")): best = (f, d)
