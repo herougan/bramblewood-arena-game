@@ -60,3 +60,4 @@ then decks rebuilt from the new lists under the skirmish choice rules. Not used:
   the proposal tree, failing lines identical.
 - Proposals: docs/design/ballist1-lists-2026-12-18.json; apply input docs/balance/ballist1-fixes.jsonl (skirmish_pass apply, 9 decks); decisions
   BALLIST1-1..3 in the proposals (to record on apply).
+- Apply dry run (scratch tree only): `node tools/skirmish_pass.js apply --fixes=ballist1-fixes` applied 9 fixes, decks read back 9 / 9 as measured.
