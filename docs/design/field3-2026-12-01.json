@@ -1777,7 +1777,6 @@
    "node": "16-7",
    "picks": [
     "frozen",
-    "longNight",
     "windy"
    ],
    "tuned": {
@@ -2252,8 +2251,7 @@
    "dark",
    "tide",
    "twilight",
-   "crushingDepths",
-   "tangledRoots"
+   "fog"
   ],
   "fights": {
    "70-1": [
@@ -2264,8 +2262,8 @@
     "twilight"
    ],
    "70-3": [
-    "crushingDepths",
-    "tangledRoots"
+    "tide",
+    "fog"
    ],
    "70-4": [
     "tide"
