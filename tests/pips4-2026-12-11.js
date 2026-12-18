@@ -78,6 +78,9 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       m.players[1].deck = []; m.players[2].deck = []; matchState = m; return m; };
     let cur = {uid: 7, defId: 'pond-trout', hp: 10, maxHp: 10, wait: 0}; const real = currentCardByUidSafe; window.currentCardByUidSafe = ()=> cur;
     let T = 1000, h = null; PIPS3.now = ()=> T;
+    // 2026-12-18 (TESTDEBT4): CODEXDISC1 (12-12, owner 01:24: "an undiscovered skill shows as (?) ... anywhere else") hides a skill nobody has met on a fresh profile,
+    // so no pip renders; these checks are about pips of known skills: every skill counts as met here
+    window.hiddenSkillsOf = ()=> [];
     const html = (eff, id)=>{ const t = document.createElement('div'); t.innerHTML = abilityBadges({id: id || 'x', name: 'X', attack: 1, health: 5, wait: 0, cost: 1, effects: eff}, {live: {uid: 7, pid: 1, wait: 0}}); return t; };
     const pip = (h, k)=> h.querySelector(`[data-p2="${k}"]`);
     // Dry: no dry field -> fades and leaves; Scorching arrives -> back
