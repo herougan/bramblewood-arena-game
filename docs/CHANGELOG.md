@@ -1,3 +1,7 @@
+## 2026-12-19 Package UIUX1-E2 - the castles ride the battle rails (owner's pick)
+- **Players:** from 900 px your castle (image + Health) sits above your left rail, the enemy castle above the right tools; the corner tiles and duplicate Health chips are gone; the Deck / environment row is smaller, so board cards grow (134 -> about 145 px at 1366x860). Phone and raid unchanged.
+- **Files:** `arena_app.js` (`fightRailSync` vars), `arena_template.html` (UIUX1E2 CSS), `tests/uiux1e-2026-12-19.js`. Shots: docs/screens/uiux1e2/.
+
 ## 2026-12-19 Package UIUX1-E - the battle screen: the hand like board 2 (owner 12-16 22:59)
 - **Players:** hand fans low with big cost-pip cards (tap lifts, drag plays); left rail shows both castles' Health, Lumber and Energy; one speed button (2x opens on Map 5); board cards grow with the window and the camera rests on the units; Pass no longer covers the last card.
 - **Files:** `arena_app.js`, `arena_template.html` (UIUX1E block), `tests/uiux1e-2026-12-19.js`. Shots: docs/screens/uiux1e/.

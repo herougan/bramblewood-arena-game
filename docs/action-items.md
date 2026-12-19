@@ -146,7 +146,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] DECIDE1 → BALROAD5-3: re-measure 17-7, 3-A-4 and 3-A-5 on the current road; cut bramble Health only where still out of band (12-15 sizes: 5 → 3, 12 → 3, 15 → 9), dated comments, road check.
 
 ## ✨ Content and polish: UI / UX, VFX, hub, personalisation
-- [ ] UIUX1-E2 (12-19, review of UIUX1-E): castle images into the rails (Castle Health shows twice now: board tile and rail); the top row limits card height at 1366x860.
+- [x] UIUX1-E2 (12-19, review of UIUX1-E): castle images into the rails (Castle Health shows twice now: board tile and rail); the top row limits card height at 1366x860.
 - [ ] STORYHOLD1 (MAPUI1 review, 12-17): under load, the map title hold can end about 0.2 s before the title card shows (seen at 820), so a STORY1 arrival line can start a beat early. Make the title card itself set the hold until it finishes (not a timer).
 - [ ] SLIPTXT1 (STORY1-GUIDES fact check, 12-17): Slippery's player text says attacks miss 1 in 2, but the Maps 21-40 Slippery fights run at 30% in the engine. The field row and tooltip should show each fight's real odds (a TX key with the number, all 12 packs). Player-visible: the text promises more misses than happen.
 - [ ] BRUNLOCK2 (from the BRUNLOCK1 review, 12-17): (1) a "New bramble: <name>" toast or reward tile when a map's ender opens its bramble (18 now open without a word); (2) the lock hint "Beat the boss of Map N to unlock" (arena_app.js ~18539, plain English) as a TX key in all 12 packs, worded "Beat Map N's last fight to unlock" (Map 0's ender is a skirmish).
