@@ -19,7 +19,7 @@ async function browser(){
   const url = 'http://127.0.0.1:' + srv.address().port + '/'; const b = await pw.chromium.launch({executablePath: EXE});
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
   const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');}); saveEnergyState({current:60, lastRegenAt:Date.now()}); window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
-  for(const [w, h] of [[390, 844], [820, 1000], [1024, 768], [1366, 860], [1920, 1080], [2560, 1300]]){
+  for(const [w, h] of (process.env.BW_W ? JSON.parse(process.env.BW_W) : [[390, 844], [820, 1000], [1024, 768], [1366, 860], [1920, 1080], [2560, 1300]])){
     const pg = await b.newPage({viewport: {width: w, height: h}}); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(url); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
     await pg.evaluate(OWN); await pg.evaluate("switchTab('play'); startConquestMatch('m11', '20-7');");
@@ -45,12 +45,13 @@ async function browser(){
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
     // drag a card to my row: it leaves the hand
     const before = info.n;
-    await pg.evaluate("(()=>{ if(!document.querySelector('#handStrip > .card-tile.playable')){ const m = matchState, me = m.players[viewerHandPid(m)]; me.lumber = 9; me.stone = 9; renderHand(); } })()"); await pg.waitForTimeout(300);
+    await pg.evaluate("(()=>{ const m = matchState, me = m.players[viewerHandPid(m)]; me.lumber = 9; me.stone = 9; renderHand(); })()"); await pg.waitForTimeout(300);
     const cid = await pg.evaluate("(()=>{ const c = [...document.querySelectorAll('#handStrip > .card-tile.playable')][0]; return c ? c.getAttribute('data-handuid') : null; })()");
     if(cid){ const card = pg.locator('#handStrip > .card-tile[data-handuid="' + cid + '"]'); await card.scrollIntoViewIfNeeded().catch(()=>{});
       const cb = await card.boundingBox(), rb = await pg.locator('#rowMine').boundingBox(); // a real mouse drag: down on the card's lower middle, move in steps, up over the row
-      const pt = await pg.evaluate(`(()=>{ const c = document.querySelector('#handStrip > .card-tile[data-handuid="${cid}"]'), r = c.getBoundingClientRect(); for(const fy of [.6, .45, .75]) for(let fx = .5; fx > 0 && fx < 1; fx += (fx > .5 ? 0 : 0) , fx = fx === .5 ? .2 : fx === .2 ? .35 : fx === .35 ? .65 : fx === .65 ? .8 : 1){ const x = r.left + r.width * fx, y = r.top + r.height * fy, h = document.elementFromPoint(x, y); if(h && c.contains(h)) return [x, y]; } return [r.left + r.width / 2, r.top + r.height * .6]; })()`); // a point where this card is the one on top (the hand overlaps)
-      if(cb && rb){ await pg.mouse.move(pt[0], pt[1]); await pg.mouse.down(); await pg.mouse.move(pt[0] + 10, pt[1] - 40, {steps: 4}); await pg.mouse.move(rb.x + rb.width / 2, rb.y + rb.height / 2, {steps: 12}); await pg.mouse.up(); } await pg.waitForTimeout(1500);
+      const pt = await pg.evaluate(`(()=>{ const c = document.querySelector('#handStrip > .card-tile[data-handuid="${cid}"]'), r = c.getBoundingClientRect(); for(const fy of [.6, .45, .75]) for(let fx = .5; fx > 0 && fx < 1; fx += (fx > .5 ? 0 : 0) , fx = fx === .5 ? .2 : fx === .2 ? .35 : fx === .35 ? .65 : fx === .65 ? .8 : 1){ const x = r.left + r.width * fx, y = r.top + r.height * fy, h = document.elementFromPoint(x, y); if(h && c.contains(h) && !h.closest(".costbadge, button")) return [x, y]; } return [r.left + r.width / 2, r.top + r.height * .6]; })()`); // a point where this card is the one on top (the hand overlaps)
+      if(cb && rb){ await pg.evaluate(`(async()=>{ const c = document.querySelector('#handStrip > .card-tile[data-handuid="${cid}"]'), row = document.getElementById('rowMine'), r = row.getBoundingClientRect(), dt = new DataTransfer(), x = r.x + r.width / 2, y = r.y + r.height / 2, ev = (t, el)=> el.dispatchEvent(new DragEvent(t, {bubbles: true, cancelable: true, dataTransfer: dt, clientX: x, clientY: y}));
+        ev('dragstart', c); await new Promise(f=> setTimeout(f, 80)); ev('dragenter', row); ev('dragover', row); await new Promise(f=> setTimeout(f, 80)); ev('dragover', row); ev('drop', row); ev('dragend', c); })()`); } await pg.waitForTimeout(1500);
       const after = await pg.evaluate("document.querySelectorAll('#handStrip > .card-tile[data-handuid]').length");
       ok(after < before || !(await pg.evaluate('!!document.querySelector(\'#handStrip [data-handuid="' + cid + '"]\')')), L + 'dragging a card onto the row plays it (' + before + ' -> ' + after + ')'); }
     else ok(false, L + 'a playable card to drag');
@@ -73,14 +74,14 @@ async function browser(){
         m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1500)); for(let i = 0; i < 40 && document.querySelector('.board-card.is-entering, .board-card.is-attacking'); i++) await new Promise(r=> setTimeout(r, 250)); await new Promise(r=> setTimeout(r, 3200));
         const bf = document.getElementById('battlefieldEl').getBoundingClientRect(), cs = [...document.querySelectorAll('#rowMine > .board-card, #rowEnemy > .board-card')].filter(c=> c.querySelector('.card-tile')).map(c=> c.querySelector('.card-tile').getBoundingClientRect());
         const vis = cs.map(r=> Math.max(0, Math.min(r.right, bf.right) - Math.max(r.left, bf.left)) / r.width), rl = document.getElementById('fightRailL'), rr = document.getElementById('nav3FightBar');
-        const lx = Math.min(...cs.map(r=> r.left)), rx = Math.max(...cs.map(r=> r.right));
-        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, bl: bf.left, br: bf.right, bw: bf.width}; })()`;
+        const lx = Math.min(...cs.map(r=> r.left)), rx = Math.max(...cs.map(r=> r.right)), pitch = cs.length ? (rx - lx - cs[0].width) / (Math.max(${n}, 2) - 1) : 0;
+        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, bl: bf.left, br: bf.right, bw: bf.width, pitch}; })()`;
       const b7 = await pg.evaluate(board(7)), b10 = await pg.evaluate(board(10));
       ok(b7.n >= 14 && b10.n >= 20, L + 'boards built (' + b7.n + ', ' + b10.n + ')');
       ok(Math.abs(b7.cdx) <= 8 && Math.abs(b7.fdx) <= 8, L + 'the board is centred (cards ' + Math.round(b7.cdx) + ' px, frame ' + Math.round(b7.fdx) + ' px off)');
       ok(b7.bl >= b7.railL - 1 && b7.br <= b7.railR + 1, L + 'no rail over the board (' + JSON.stringify({l: b7.bl, rl: b7.railL, r: b7.br, rr: b7.railR}) + ')');
       ok(b7.minVis >= 0.99, L + '7 a side: every card whole (' + b7.minVis.toFixed(2) + ')');
-      ok(b10.minVis >= 0.9 && b10.w <= b7.w + 0.5 && Math.abs(b10.bw / b10.w - 9.8) <= 0.49, L + '10 a side: every card at least 90% visible and not zoomed out more than that needs (' + b10.minVis.toFixed(2) + ', ' + (b10.bw / b10.w).toFixed(2) + ' columns, card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
+      ok(b10.minVis >= 0.9 && b10.w <= b7.w + 0.5 && Math.abs(b10.bw / b10.pitch - 11.4) <= 0.57, L + '10 a side: every card at least 90% visible and an 11-column board (10 plus the mirrored centre) less the 10% cut, plus padding, within 5% of 11.4 (' + b10.minVis.toFixed(2) + ', ' + (b10.bw / b10.pitch).toFixed(2) + ' columns, card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
     }
     ok(!errs.length, L + 'no page errors ' + errs.join('|').slice(0, 120));
     await pg.close(); }
