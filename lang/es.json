@@ -6086,6 +6086,10 @@
  "Iron-Bound Chest": "Cofre de hierro",
  "Gilded Chest": "Cofre dorado",
  "Bramble Chest": "Cofre del zarzal",
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "Cada turno, tras las flechas: Sueño {n} a los 3 enemigos de enfrente, si están despiertos. Sin daño.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "Cada turno, tras las flechas: {n} Veneno a los 3 enemigos de enfrente. Sin daño.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "Cada turno, tras las flechas: Aturdimiento {n} a los 3 enemigos de enfrente, si no lo están. Sin daño.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Todos los polvos cuentan juntos como una habilidad. A diferencia de una saeta, alcanzan a los 3 enemigos de enfrente (si no hay, al más cercano). Velocidad -1, tras las flechas. Evasión esquiva la mitad; Vuelo no.",
  "Maps": "Mapas",
  "Choose a map (now: {name})": "Elegir un mapa (ahora: {name})",
  "Clear {name} to reveal more": "Vence a {name} para revelar más"

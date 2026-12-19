@@ -1,0 +1,28 @@
+[
+ {"name": "D", "set": {
+  "9": {"8-6": ["dark", "fog"]},
+  "12": {"13-4": ["timberfall", "windy"]},
+  "21": {"boss": ["frozen", "longNight"], "bossTuned": {}},
+  "24": {"boss": ["thunderstorm", "prairieGrass", "rain"]},
+  "27": {"65-3": ["windy", "wolfHowl"]},
+  "28": {"66-1": ["heatwave", "midsummer"], "66-4": ["midsummer"]},
+  "33": {"70-3": ["tide", "twilight"], "70-5": ["slippery", "tide"]},
+  "35": {"29-3": ["midsummer", "jungleDusk"]},
+  "36": {"71-2": ["fog", "crushingDepths"]}}},
+ {"name": "E", "set": {
+  "9": {"8-6": ["fog"]},
+  "12": {"13-4": ["timberfall", "thunderstorm"]},
+  "21": {"boss": ["frozen", "longNight", "fog"]},
+  "24": {"boss": ["thunderstorm", "gale", "rain"]},
+  "27": {"65-6": ["windy", "wolfHowl"]},
+  "28": {"66-4": ["fog"]},
+  "33": {"70-3": ["crushingDepths", "twilight"], "70-5": ["crushingDepths"]},
+  "36": {"71-2": ["fog", "lavaSpout"]}}},
+ {"name": "F", "set": {
+  "9": {"8-6": ["stalactites"], "8-7": ["dark"]},
+  "27": {"boss": ["slippery", "rain", "wolfHowl"]},
+  "28": {"66-4": ["heatwave", "fog"]},
+  "33": {"70-3": ["slippery", "twilight"], "70-5": ["crushingDepths", "tide"]},
+  "30": {"68-2": ["fog", "crushingDepths"]},
+  "36": {"71-5": ["sulphurFumes", "lavaSpout"]}}}
+]

@@ -14,7 +14,8 @@
   "tiles1f20": "2026-12-14 (TILES1-FIELDS20, owner design session 12-13): Gator Channels (6), Stalactites (9, was Cave-in), Timberfall (12), Mud Flats (13), High Branches (18), Desert Chill (20); pools of Maps 1, 6, 8, 13-16, 18, 20 as his list; Scorching II on Map 20; tools/tiles1f20_fields_2026_12_14.py. The orchard trio (Map 11) waits for TILES1-8 / -9.",
   "balroad2": "2026-12-14 (BALROAD2): 29 fights of Maps 2, 5, 7, 9, 10, 12, 13, 15-18, 20 take other fields of their own map's pool toward the road curve (tools/balroad2_fields_2026_12_14.py); pools, field numbers and bosses unchanged.",
   "balroad3": "2026-12-14 (BALROAD3): fights of Maps 0, 3, 4, 7, 8, 9, 17, 18 take other fields of their own map's pool toward the road curve after the rebuilt Map reference decks (tools/balroad3_fields_2026_12_14.py); pools, field numbers and bosses unchanged.",
-  "rules2": "2026-12-15 (RULES2): 15-4 Riptide Channel takes awash+thunderstorm from its map's pool (tools/rules2_road_2026_12_15.py)."
+  "rules2": "2026-12-15 (RULES2): 15-4 Riptide Channel takes awash+thunderstorm from its map's pool (tools/rules2_road_2026_12_15.py).",
+  "fieldfix1": "2026-12-19 (FIELDFIX1, TESTDEBT4-B11, decision FIELDFIX1-1): every Maps 0-40 map and side map has a field of its own and no field names a skill before its premiere; renamed fields back on one map each; stand-ins (Restless Sky 1, Seasons 11, Sea Surge 23, Prairie Grass 24, Wolf Howl 27, Tunnel Wind 28, Monsoon 29, Geyser 30, Owl Calls 32, High Canopy 34, Lava Spout 36, Volcano 39) until the TILES1 fields are built; fights measured back in band (tools/fieldfix1/place.py)"
  },
  "_fields": {
   "misty": {
@@ -815,6 +816,11 @@
    },
    "slot": "-",
    "built": true
+  },
+  "seasons": {
+   "rules": {
+    "seasons": true
+   }
   }
  },
  "0": {
@@ -856,13 +862,13 @@
   "mapId": "mf",
   "name": "Thistlewood",
   "pool": [
-   "twilight",
+   "restless",
    "midsummer",
    "rain"
   ],
   "fights": {
    "1-1": [
-    "twilight"
+    "restless"
    ],
    "1-2": [
     "midsummer"
@@ -871,14 +877,14 @@
     "rain"
    ],
    "1-4": [
-    "twilight",
+    "restless",
     "rain"
    ]
   },
   "boss": {
    "node": "1-5",
    "picks": [
-    "twilight"
+    "restless"
    ],
    "tuned": {}
   }
@@ -1186,21 +1192,20 @@
   "pool": [
    "dark",
    "stalactites",
-   "sulphurFumes",
-   "echoes"
+   "echoes",
+   "fog"
   ],
   "fights": {
    "8-1": [
-    "echoes",
-    "sulphurFumes"
+    "echoes"
    ],
    "8-2": [
     "stalactites",
     "echoes"
    ],
    "8-3": [
-    "sulphurFumes",
-    "dark"
+    "dark",
+    "echoes"
    ],
    "8-4": [
     "dark",
@@ -1212,11 +1217,10 @@
    ],
    "8-6": [
     "dark",
-    "sulphurFumes"
+    "fog"
    ],
    "8-7": [
-    "stalactites",
-    "sulphurFumes"
+    "stalactites"
    ]
   },
   "boss": {
@@ -1242,7 +1246,7 @@
    "graspingBriars",
    "rookRow",
    "bishopPath",
-   "undergrowth"
+   "midsummer"
   ],
   "fights": {
    "12-1": [
@@ -1253,19 +1257,17 @@
    ],
    "12-3": [
     "bishopPath",
-    "undergrowth"
+    "midsummer"
    ],
    "12-4": [
     "graspingBriars",
     "bishopPath"
    ],
    "12-5": [
-    "bishopPath",
-    "undergrowth"
+    "bishopPath"
    ],
    "12-6": [
-    "graspingBriars",
-    "undergrowth"
+    "graspingBriars"
    ]
   },
   "boss": {
@@ -1287,7 +1289,8 @@
   "pool": [
    "rain",
    "windy",
-   "timberFair"
+   "timberFair",
+   "seasons"
   ],
   "fights": {
    "25-1": [
@@ -1295,7 +1298,8 @@
     "windy"
    ],
    "25-2": [
-    "timberFair"
+    "timberFair",
+    "seasons"
    ],
    "25-3": [
     "rain",
@@ -1305,7 +1309,8 @@
     "windy"
    ],
    "25-5": [
-    "rain"
+    "rain",
+    "seasons"
    ],
    "25-6": [
     "windy",
@@ -1327,14 +1332,14 @@
   "name": "Redwood Giants",
   "pool": [
    "timberfall",
-   "fernThicket",
    "fog",
    "rain",
-   "timberFair"
+   "timberFair",
+   "thunderstorm"
   ],
   "fights": {
    "13-1": [
-    "fernThicket"
+    "rain"
    ],
    "13-2": [
     "timberfall",
@@ -1345,16 +1350,16 @@
     "timberFair"
    ],
    "13-4": [
-    "timberfall",
-    "fernThicket"
+    "timberFair",
+    "thunderstorm"
    ],
    "13-5": [
     "timberfall",
     "fog"
    ],
    "13-6": [
-    "fernThicket",
-    "rain"
+    "timberfall",
+    "timberFair"
    ],
    "13-7": [
     "fog",
@@ -1748,8 +1753,8 @@
   "pool": [
    "frozen",
    "longNight",
-   "wolfHowl",
-   "consternation"
+   "consternation",
+   "fog"
   ],
   "fights": {
    "16-1": [
@@ -1757,12 +1762,11 @@
     "longNight"
    ],
    "16-2": [
-    "wolfHowl",
-    "consternation"
+    "consternation",
+    "fog"
    ],
    "16-3": [
-    "frozen",
-    "wolfHowl"
+    "frozen"
    ],
    "16-4": [
     "longNight",
@@ -1773,22 +1777,16 @@
     "consternation"
    ],
    "16-6": [
-    "longNight",
-    "wolfHowl"
+    "longNight"
    ]
   },
   "boss": {
    "node": "16-7",
    "picks": [
     "frozen",
-    "longNight",
-    "wolfHowl"
+    "longNight"
    ],
-   "tuned": {
-    "frozen": {
-     "frostCount": 2
-    }
-   }
+   "tuned": {}
   }
  },
  "22": {
@@ -1796,13 +1794,14 @@
   "name": "Frostbitten Shore",
   "pool": [
    "frozen",
-   "driftingFloes",
-   "hail"
+   "hail",
+   "slippery",
+   "longNight"
   ],
   "fights": {
    "61-1": [
     "frozen",
-    "driftingFloes"
+    "longNight"
    ],
    "61-2": [
     "hail"
@@ -1812,13 +1811,13 @@
     "hail"
    ],
    "61-4": [
-    "driftingFloes"
+    "slippery"
    ],
    "61-5": [
     "frozen"
    ],
    "61-6": [
-    "driftingFloes",
+    "slippery",
     "hail"
    ]
   },
@@ -1826,7 +1825,7 @@
    "node": "61-7",
    "picks": [
     "frozen",
-    "driftingFloes",
+    "longNight",
     "hail"
    ],
    "tuned": {}
@@ -1836,27 +1835,28 @@
   "mapId": "mtp",
   "name": "The Tide Pools",
   "pool": [
-   "coveTide",
+   "tide",
    "slippery",
-   "midsummer"
+   "midsummer",
+   "seaSurge"
   ],
   "fights": {
    "62-1": [
-    "coveTide",
+    "seaSurge",
     "slippery"
    ],
    "62-2": [
     "midsummer"
    ],
    "62-3": [
-    "coveTide",
+    "tide",
     "midsummer"
    ],
    "62-4": [
     "slippery"
    ],
    "62-5": [
-    "coveTide"
+    "tide"
    ],
    "62-6": [
     "slippery",
@@ -1866,7 +1866,7 @@
   "boss": {
    "node": "62-7",
    "picks": [
-    "coveTide",
+    "tide",
     "slippery",
     "midsummer"
    ],
@@ -1879,7 +1879,7 @@
   "pool": [
    "thunderstorm",
    "gale",
-   "icefall",
+   "prairieGrass",
    "rain"
   ],
   "fights": {
@@ -1888,20 +1888,20 @@
     "gale"
    ],
    "11-A-2": [
-    "icefall",
+    "prairieGrass",
     "rain"
    ],
    "11-A-3": [
     "thunderstorm",
-    "icefall"
+    "prairieGrass"
    ]
   },
   "boss": {
    "node": "11-A-4",
    "picks": [
     "thunderstorm",
-    "gale",
-    "icefall"
+    "prairieGrass",
+    "rain"
    ],
    "tuned": {
     "thunderstorm": {
@@ -1956,38 +1956,39 @@
   "name": "Copper Quarry",
   "pool": [
    "landslide",
-   "burrowDust",
-   "echoes"
+   "midsummer",
+   "fog",
+   "windy"
   ],
   "fights": {
    "64-1": [
     "landslide",
-    "burrowDust"
+    "midsummer"
    ],
    "64-2": [
-    "echoes"
+    "fog"
    ],
    "64-3": [
     "landslide",
-    "echoes"
+    "fog"
    ],
    "64-4": [
-    "burrowDust"
+    "midsummer"
    ],
    "64-5": [
     "landslide"
    ],
    "64-6": [
-    "burrowDust",
-    "echoes"
+    "landslide",
+    "midsummer"
    ]
   },
   "boss": {
    "node": "64-7",
    "picks": [
     "landslide",
-    "burrowDust",
-    "echoes"
+    "midsummer",
+    "windy"
    ],
    "tuned": {}
   }
@@ -1998,7 +1999,8 @@
   "pool": [
    "slippery",
    "rain",
-   "windy"
+   "windy",
+   "wolfHowl"
   ],
   "fights": {
    "65-1": [
@@ -2009,8 +2011,8 @@
     "windy"
    ],
    "65-3": [
-    "slippery",
-    "windy"
+    "windy",
+    "wolfHowl"
    ],
    "65-4": [
     "rain"
@@ -2038,13 +2040,14 @@
   "name": "Painted Canyon",
   "pool": [
    "heatwave",
-   "echoes",
-   "windy"
+   "windy",
+   "tunnelWind",
+   "midsummer"
   ],
   "fights": {
    "66-1": [
     "heatwave",
-    "echoes"
+    "windy"
    ],
    "66-2": [
     "windy"
@@ -2054,22 +2057,21 @@
     "windy"
    ],
    "66-4": [
-    "echoes"
+    "midsummer",
+    "tunnelWind"
    ],
    "66-5": [
     "heatwave"
    ],
    "66-6": [
-    "echoes",
-    "windy"
+    "tunnelWind"
    ]
   },
   "boss": {
    "node": "66-7",
    "picks": [
     "heatwave",
-    "echoes",
-    "windy"
+    "tunnelWind"
    ],
    "tuned": {}
   }
@@ -2080,7 +2082,8 @@
   "pool": [
    "heatwave",
    "sandstorm",
-   "mirage"
+   "mirage",
+   "monsoon"
   ],
   "fights": {
    "67-1": [
@@ -2088,7 +2091,8 @@
     "sandstorm"
    ],
    "67-2": [
-    "mirage"
+    "mirage",
+    "monsoon"
    ],
    "67-3": [
     "heatwave",
@@ -2121,7 +2125,8 @@
   "pool": [
    "quicksand",
    "sulphurFumes",
-   "fog"
+   "fog",
+   "geyser"
   ],
   "fights": {
    "68-1": [
@@ -2129,7 +2134,8 @@
     "sulphurFumes"
    ],
    "68-2": [
-    "fog"
+    "fog",
+    "geyser"
    ],
    "68-3": [
     "quicksand",
@@ -2139,7 +2145,8 @@
     "sulphurFumes"
    ],
    "68-5": [
-    "quicksand"
+    "quicksand",
+    "geyser"
    ],
    "68-6": [
     "sulphurFumes",
@@ -2160,27 +2167,27 @@
   "mapId": "mbc",
   "name": "Bone Canyon",
   "pool": [
-   "burrowDust",
+   "windy",
    "heatwave",
    "tremors"
   ],
   "fights": {
    "69-1": [
-    "burrowDust",
+    "windy",
     "heatwave"
    ],
    "69-2": [
     "tremors"
    ],
    "69-3": [
-    "burrowDust",
+    "windy",
     "tremors"
    ],
    "69-4": [
     "heatwave"
    ],
    "69-5": [
-    "burrowDust"
+    "windy"
    ],
    "69-6": [
     "heatwave",
@@ -2190,7 +2197,7 @@
   "boss": {
    "node": "69-7",
    "picks": [
-    "burrowDust",
+    "windy",
     "heatwave",
     "tremors"
    ],
@@ -2203,7 +2210,8 @@
   "pool": [
    "fog",
    "windy",
-   "longNight"
+   "longNight",
+   "owlCalls"
   ],
   "fights": {
    "27-1": [
@@ -2214,8 +2222,8 @@
     "longNight"
    ],
    "27-3": [
-    "fog",
-    "longNight"
+    "longNight",
+    "owlCalls"
    ],
    "27-4": [
     "windy"
@@ -2242,27 +2250,30 @@
   "mapId": "mkf",
   "name": "Kelp Forest",
   "pool": [
-   "awash",
    "tide",
-   "twilight"
+   "twilight",
+   "slippery",
+   "tangledRoots",
+   "crushingDepths"
   ],
   "fights": {
    "70-1": [
-    "awash",
+    "slippery",
     "tide"
    ],
    "70-2": [
     "twilight"
    ],
    "70-3": [
-    "awash",
-    "twilight"
+    "tangledRoots",
+    "slippery"
    ],
    "70-4": [
     "tide"
    ],
    "70-5": [
-    "awash"
+    "slippery",
+    "crushingDepths"
    ],
    "70-6": [
     "tide",
@@ -2272,7 +2283,7 @@
   "boss": {
    "node": "70-7",
    "picks": [
-    "awash",
+    "slippery",
     "tide",
     "twilight"
    ],
@@ -2284,38 +2295,36 @@
   "name": "The Jungle",
   "pool": [
    "rain",
-   "lianas",
-   "jungleDusk"
+   "tangledRoots",
+   "canopy"
   ],
   "fights": {
    "28-1": [
     "rain",
-    "lianas"
+    "tangledRoots"
    ],
    "28-2": [
-    "jungleDusk"
+    "canopy"
    ],
    "28-3": [
     "rain",
-    "jungleDusk"
+    "canopy"
    ],
    "28-4": [
-    "lianas"
+    "tangledRoots"
    ],
    "28-5": [
     "rain"
    ],
    "28-6": [
-    "lianas",
-    "jungleDusk"
+    "tangledRoots"
    ]
   },
   "boss": {
    "node": "28-7",
    "picks": [
     "rain",
-    "lianas",
-    "jungleDusk"
+    "tangledRoots"
    ],
    "tuned": {}
   }
@@ -2324,27 +2333,27 @@
   "mapId": "msf",
   "name": "The Cenote",
   "pool": [
-   "misty",
+   "midsummer",
    "stranglerFig",
    "jungleDusk"
   ],
   "fights": {
    "29-1": [
-    "misty",
+    "midsummer",
     "stranglerFig"
    ],
    "29-2": [
     "jungleDusk"
    ],
    "29-3": [
-    "misty",
+    "midsummer",
     "jungleDusk"
    ],
    "29-4": [
     "stranglerFig"
    ],
    "29-5": [
-    "misty"
+    "midsummer"
    ],
    "29-6": [
     "stranglerFig",
@@ -2354,7 +2363,7 @@
   "boss": {
    "node": "29-7",
    "picks": [
-    "misty",
+    "midsummer",
     "stranglerFig",
     "jungleDusk"
    ],
@@ -2367,7 +2376,8 @@
   "pool": [
    "sulphurFumes",
    "ashy",
-   "fog"
+   "fog",
+   "lavaSpout"
   ],
   "fights": {
    "71-1": [
@@ -2385,7 +2395,8 @@
     "ashy"
    ],
    "71-5": [
-    "sulphurFumes"
+    "sulphurFumes",
+    "lavaSpout"
    ],
    "71-6": [
     "ashy",
@@ -2489,7 +2500,8 @@
   "pool": [
    "heatwave",
    "windy",
-   "ashy"
+   "ashy",
+   "volcano"
   ],
   "fights": {
    "19-1": [
@@ -2497,7 +2509,8 @@
     "windy"
    ],
    "19-2": [
-    "ashy"
+    "ashy",
+    "volcano"
    ],
    "19-3": [
     "heatwave"

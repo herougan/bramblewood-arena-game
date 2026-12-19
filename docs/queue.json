@@ -1691,9 +1691,9 @@
    "log": "/home/claude/wt-fieldfix1/.agent.log",
    "status": "running",
    "started": "2026-12-19T02:11:29",
-   "updated": "2026-12-19T02:11:29",
+   "updated": "2026-12-19T08:05:55",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "UIUX1-D2",
@@ -1719,9 +1719,9 @@
    "log": "/home/claude/wt-powder2/.agent.log",
    "status": "running",
    "started": "2026-12-19T02:59:15",
-   "updated": "2026-12-19T02:59:15",
+   "updated": "2026-12-19T08:14:48",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "PIPS5",
@@ -1733,9 +1733,9 @@
    "log": "/home/claude/wt-pips5/.agent.log",
    "status": "running",
    "started": "2026-12-19T03:01:41",
-   "updated": "2026-12-19T03:01:41",
+   "updated": "2026-12-19T08:00:51",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "DEATH0",
@@ -1747,9 +1747,9 @@
    "log": "/home/claude/wt-death0/.agent.log",
    "status": "running",
    "started": "2026-12-19T03:04:01",
-   "updated": "2026-12-19T03:04:01",
+   "updated": "2026-12-19T08:10:23",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "CHEST3",

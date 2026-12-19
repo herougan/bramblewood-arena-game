@@ -1,0 +1,8 @@
+[
+ {"name": "M", "set": {
+  "21": {"boss": ["frozen", "longNight", "rain"]},
+  "33": {"70-3": ["tide", "tangledRoots"]}}},
+ {"name": "N", "set": {
+  "21": {"boss": ["frozen", "longNight", "slippery"]},
+  "33": {"70-3": ["tide", "midsummer"]}}}
+]

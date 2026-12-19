@@ -3,6 +3,8 @@
 // would be Speed -1 actions."): 1 speed order (after the arrows and the swings; Blitz 10), 2 the statuses (Sleep N, Poison N; Wakeful, Immune,
 // poison-proof, Venom Master; never on a sleeping unit; no damage; no puff on an empty board; Evasive dodges, Flying doesn't), 3 one skill as a
 // family, its price, delivery and counters, 4 determinism, 5 the CPU's slot, 6 texts, editor, effect, docs (no card carries it).
+// 2026-12-19 (POWDER2, owner 12-19 02:58: "(aka front 3)"): a puff now reaches the three enemies in front; the single-target cases below keep one
+// enemy in those lanes (or none: the nearest), so they read as before. The front-3 rule is tests/powder2-2026-12-19.js.
 'use strict';
 const H = require('./lib/harness.js');
 const E = H.Engine;
@@ -82,7 +84,7 @@ const puffOf = uid=> x=> x.type === 'powder' && x.uid === uid;
 { const {e, P} = mk(); const p = put(e, P, 1, 'pw-sleep', 0), q = put(e, P, 1, 'pw-poison', 1); const ev = fight(e, P);
   ok(!ev.some(x=> x.type === 'powder') && !ev.some(x=> x.type === 'hitHQ' && (x.attUid === p.uid || x.attUid === q.uid)) && P[2].hq.hp === 500, 'no enemy unit: no puff, the bramble untouched'); }
 { const {e, P} = mk(); const p = put(e, P, 1, 'pw-sleep', 0), t = put(e, P, 2, 'pw-hitter', 2); const ev = fight(e, P);
-  ok(ev.some(x=> puffOf(p.uid)(x) && x.targetUid === t.uid) && t.asleep === 1, 'nothing facing it: the nearest enemy'); }
+  ok(ev.some(x=> puffOf(p.uid)(x) && x.targetUid === t.uid) && t.asleep === 1, 'nothing in the three lanes in front: the nearest enemy (POWDER2)'); }
 { let dodged = 0, landed = 0; for(let s = 1; s <= 30; s++){ const {e, P} = mk(100 + s); put(e, P, 1, 'pw-poison', 0); const t = put(e, P, 2, 'pw-evasive', 0); const ev = fight(e, P);
     if(ev.some(x=> x.type === 'evaded' && x.targetUid === t.uid && x.ranged)) dodged++; if(t.poison > 0) landed++; }
   ok(dodged > 5 && landed > 5, `Evasive dodges a puff about 1 in 2 (${dodged} dodged, ${landed} landed of 30)`); }
@@ -97,9 +99,11 @@ ok(Array.isArray(BB.POWDER_FAMILY) && BB.POWDER_FAMILY.slice(0, 2).join() === 's
 { const SC = require('../tools/skill_costs.js'), T = SC.make(J('canonical/skill-costs.json')), S = e=> T.budget({id:'x', attack:1, health:3, effects:e, rarity:'common', level:1});
   const sp1 = S({sleepPowder:1}), sp2 = S({sleepPowder:2}), pp2 = S({poisonPowder:2}), pb2 = S({poisonBolt:2});
   // 2026-11-25 (TESTFIX11): SKMPRICE (SKM4-1 b / SKM2-1 a, 1,000 fights) re-measured both powders: Sleeping 4.42 x N^0.42 (was 2.5), Poison 4.22 x N^0.852 (was 3.2 half), now above Poison Bolt 2
-  ok(!sp1.missing.length && sp1.S === 4.42 && sp2.S > sp1.S && sp2.S < 2 * sp1.S, `Sleeping Powder priced: N 1 ${sp1.S}, N 2 ${sp2.S}`);
+  // 2026-12-19 (POWDER2): the puff reaches the three in front; the pipeline re-measured it: 8.69 x N^0.42 (was 4.42)
+  ok(!sp1.missing.length && sp1.S === 8.69 && sp2.S > sp1.S && sp2.S < 2 * sp1.S, `Sleeping Powder priced: N 1 ${sp1.S}, N 2 ${sp2.S}`);
   // 2026-12-15 (TESTFIX1215B): PRICE6 re-read Poison Powder 1 / 2 at 1,000 fights: 2.94 x N^1.242 (was 4.22 x N^0.852)
-  ok(!pp2.missing.length && Math.abs(pp2.S - Math.round(2.94 * Math.pow(2, 1.242) * 100) / 100) < 0.011, `Poison Powder 2 priced from its PRICE6 measure, 2.94 x 2^1.242 (${pp2.S}; Poison Bolt 2 ${pb2.S})`); }
+  // 2026-12-19 (POWDER2): re-measured on the three in front: 5.46 x N^1.037 (was PRICE6's 2.94 x N^1.242)
+  ok(!pp2.missing.length && Math.abs(pp2.S - Math.round(5.46 * Math.pow(2, 1.037) * 100) / 100) < 0.011, `Poison Powder 2 priced from its POWDER2 measure, 5.46 x 2^1.037 (${pp2.S}; Poison Bolt 2 ${pb2.S})`); }
 { const D = J('canonical/skill-delivery.json'), C = J('canonical/skill-counters.json');
   ok(D.delivery.sleepPowder === 'ranged' && D.delivery.poisonPowder === 'ranged', 'delivery: ranged, as Poison Bolt');
   ok(C.applies.sleepPowder === 'sleep' && C.applies.poisonPowder === 'venom' && C.counters.sleepPowder && C.counters.poisonPowder.counters.some(x=> x.skill === 'evasive'), 'counters: Sleep / Venom, Evasive and the shot counters'); }
@@ -125,7 +129,7 @@ KEYS.forEach(k=> ok(T[k] && app.includes(`'${k}'`), `${k}: a text, used`));
 ok(/\{key:'sleepPowder', category:'evergreen'/.test(app) && /\{key:'poisonPowder', category:'evergreen'/.test(app), 'both in PASSIVE_DEFS (the card editor\'s skill picker, the Codex)');
 ok(/sleepPowder:'😴', poisonPowder:'🍄'/.test(app), 'icons');
 ok(/B\.POWDER_FAMILY/.test(app.slice(app.indexOf('function skillFamilies('), app.indexOf('function skillFamilyId('))) && /'ui\.sk-powder-family-codex'/.test(app), 'the Codex filter groups the powders under one chip, with the family note');
-ok(/case 'powder':/.test(app) && /ev\.type==='powder'\) base = 620/.test(app), 'a log line and a beat for the powder event');
+ok(/case 'powder':/.test(app) && /ev\.type==='powder'\) base = [^;]*620/.test(app) /* 2026-12-19 (POWDER2): a front-3 set's first puffs get 0 ms, the last 620 */, 'a log line and a beat for the powder event');
 for(const L of ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko']){ const pk = J('lang/' + L + '.json'); ok(KEYS.every(k=> pk[T[k]]), `${L}: the POWDER1 texts are translated`); }
 const FXH = rd('bramblewood-fx-h.js');
 ok(/\nM\.powderPuff = function/.test(FXH) && /\n  sporePuff\(P, el\)\{/.test(FXH) && /powder1Event\(ev, env\)/.test(FXH), 'FX.H.powderPuff, its cue, wired from FX.H.onEvent (renderVfxForEvent → fxBatchVfx)');
