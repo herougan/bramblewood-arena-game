@@ -56,7 +56,7 @@ ok(/'status':'active'/.test(rd('tests/e2e/live_two_player.py')) && /__toasts/.te
         const d = document.createElement('div'); d.id = 'sw6'; d.innerHTML = '<button class="sw6-m">−</button><button id="sw6-long" style="position:fixed;left:10px;top:360px;width:60px;overflow:visible;white-space:nowrap">A very long label here</button>'
           + '<button id="sw6-c" style="position:fixed;left:200px;top:440px;width:80px;height:40px">Under</button><div class="cn-root" style="position:fixed;left:190px;top:430px;width:120px;height:60px;z-index:5000"></div>'; document.body.appendChild(d); });
       const r6 = await pg.evaluate(L.SCAN);
-      ok(!r6.some(x=> /sw6-m/.test(x.msg)) && r6.some(x=> x.kind === 'overflow' && /sw6-long/.test(x.msg)), '6. the scan: a tap ring is no overflow, a long label is: ' + JSON.stringify(r6.filter(x=> /sw6/.test(x.msg))));
+      ok(!r6.some(x=> x.kind === 'overflow' && /sw6-m/.test(x.msg)) && r6.some(x=> x.kind === 'overflow' && /sw6-long/.test(x.msg)), '6. the scan: a tap ring is no overflow, a long label is: ' + JSON.stringify(r6.filter(x=> /sw6/.test(x.msg))));
       ok(!r6.some(x=> x.kind === 'covered' && /sw6-c/.test(x.msg)), '6. the scan: a board cinematic over a button is no cover');
       // ... and in a fight the Pass and Quit it presses are the ones on screen (UIUX1-E parks the HUD's); Quit, tapped twice, leaves the fight
       await pg.evaluate(()=>{ document.getElementById('sw6').remove(); playSubTab = 'conquest'; switchTab('play'); startConquestMatch('m1', '0-1', {skipEnergyCost: true}); });
