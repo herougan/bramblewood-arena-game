@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '5d29b3c79ec0', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
+const BUILD_ID = 'b65aafa4ff61', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21150,7 +21150,7 @@ function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 function cqMapPillMount(mainEl, label){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
-  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; b.parentElement.style.top = (mainEl.offsetTop + 8) + 'px'; }
+  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; const bar = document.querySelector('.topbar-wrap'); b.parentElement.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 8) + 'px'; }
 }
 function cqMapListSheet(){
   const list = document.getElementById('conquestMapList'); if(!list) return;
