@@ -1,0 +1,112 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-19T02:21:44.323Z",
+ "finished": "2026-12-19T02:43:27.295Z",
+ "durationSec": 1303,
+ "args": [
+  "--only-file",
+  "docs/balance/reprice1219/remeasure-keys.json",
+  "--minutes",
+  "8"
+ ],
+ "head": "50e308dd0",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "dec7bb4da761",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "sleepPowder=1",
+   "poisonPowder=1",
+   "poisonPowder=2",
+   "paralysisPowder=1",
+   "paralysisPowder=2",
+   "sap",
+   "thorns=1",
+   "thorns=2",
+   "prepare=1",
+   "prepare=2",
+   "huge",
+   "tiny",
+   "fortify={\"armor\":1}",
+   "hype=2",
+   "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "arrow={\"v\":2,\"bramble\":true}",
+   "bludgeon",
+   "corrode=2",
+   "counterattack",
+   "daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "daunt=2",
+   "esprit={\"v\":0,\"hp\":1}",
+   "esprit={\"v\":1,\"hp\":1}",
+   "fencing",
+   "fletcher=1",
+   "momentum",
+   "pounce=4",
+   "regen=1",
+   "scavenge=1",
+   "strangle=2",
+   "sturdy",
+   "sweep=4",
+   "forestry=1",
+   "kinRally=1",
+   "T:onSpawn>magnet {\"on\":\"onSpawn\",\"do\":\"magnet\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"all\"}"
+  ]
+ },
+ "counts": {
+  "items": 37,
+  "measured": 2,
+  "reused": 8,
+  "stopped early": 1,
+  "fights saved": 600,
+  "left (--minutes)": 27
+ },
+ "changed": [
+  {
+   "id": "prepare=1",
+   "field": "worth",
+   "old": "0.4211",
+   "new": "0.4823 [0.3004, 1.2714] at 400 fights, price on carriers 2"
+  },
+  {
+   "id": "prepare=2",
+   "field": "worth",
+   "old": "0.5446",
+   "new": "0.6376 [0.4075, 1.3139] at 1000 fights, price on carriers 4"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "prepare=1",
+   "why": "over-priced: worth 0.4823 against 2 on the carriers"
+  },
+  {
+   "id": "prepare=2",
+   "why": "over-priced: worth 0.6376 against 4 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 8,
+  "played": 2
+ },
+ "notes": [
+  "27 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-19-1021.json"
+}

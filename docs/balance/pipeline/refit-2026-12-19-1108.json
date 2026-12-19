@@ -1,0 +1,77 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-19T03:08:39.499Z",
+ "finished": "2026-12-19T03:08:41.966Z",
+ "durationSec": 2.5,
+ "args": [
+  "--dry"
+ ],
+ "head": "ba56272c6",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "baa4ded2f9",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 798,
+  "pushed out": 3,
+  "rule-clean": 1,
+  "flagged": 2,
+  "out of play (not touched)": 0,
+  "outside before (left)": 126,
+  "applied": 0
+ },
+ "changed": [
+  {
+   "id": "shieldbearer-hound",
+   "field": "attack/health (dry)",
+   "old": "4/16",
+   "new": "4/14",
+   "kind": "trim"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "great-gate",
+   "why": "0/18 -> 0/15 proposed (trim): 3 stat points change (limit 2)",
+   "proposal": {
+    "from": "0/18",
+    "to": "0/15",
+    "kind": "trim",
+    "useBefore": 1,
+    "useNow": 1.07,
+    "useAfter": 0.96
+   }
+  },
+  {
+   "id": "shellwright-apprentice",
+   "why": "2/6 -> 2/4 proposed (trim): theme clash: the change moves the card to another body shape (hitter / balanced / wall: Attack / Health 0.4 and up / 0.2-0.4 / below) or takes its last point of Attack",
+   "proposal": {
+    "from": "2/6",
+    "to": "2/4",
+    "kind": "trim",
+    "useBefore": 0.96,
+    "useNow": 1.06,
+    "useAfter": 0.97
+   }
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-19-1108.json"
+}

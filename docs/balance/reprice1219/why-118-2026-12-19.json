@@ -1,0 +1,1041 @@
+{
+ "_about": "REPRICE1219 (2026-12-19): the 121 table entries the 03:27 price step (docs/balance/pipeline/price-2026-12-19-0327.json) moved, each against the readings on file and the batch re-measure (docs/balance/pipeline/measure-2026-12-19-1011 ... -1103.json), prices as on batch-1023e. tools/pipeline/price.js re-derives every entry with a global reading (458, back to 10-31) through the SKILL2-era price tool from its SKILL2-era base (skill2Was), so it undoes PRICE6 / BALDEC1 / RULES2 / ARROW1 prices; none of the 118 rested on a reading taken after 12-15.",
+ "counts": {
+  "no in-play carrier": 32,
+  "inside: every reading inside its 95% interval at the current price": 61,
+  "outside: re-measured on the batch": 28
+ },
+ "entries": [
+  {
+   "entry": "rend",
+   "step0327": "4.3^0.3 -> 2.78^0.125",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "enfeeble",
+   "step0327": "3.46 -> 3.46^-0.455",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "harden",
+   "step0327": "3.02 -> 3.02^-0.978",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "embolden",
+   "step0327": "4.7 -> 4.7^-0.617",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "warningColours",
+   "step0327": "0.9 -> 0.55",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "excavate",
+   "step0327": "4.32 -> 4.32^0.927",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "prepare",
+   "step0327": "2 -> 0.42^0.371",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "prepare=1 0.48 [0.3, 1.27] @400 vs 2 OUT",
+    "prepare=2 0.64 [0.41, 1.31] @1000 vs 4 OUT"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "entry": "huge",
+   "step0327": "-2.59 -> -1.29",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 3,
+   "batch": [
+    "huge -2.17 [-3.01, -1.63] @1000 vs -2.59 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "tiny",
+   "step0327": "4.17 -> 2.47",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "tiny 2.66 [1.68, 3.05] @400 vs 4.17 OUT"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "entry": "delivery",
+   "step0327": "2.5^0.26 -> 4.29^0.26",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 15,
+   "batch": [],
+   "outcome": "context-priced (owner 12-01)"
+  },
+  {
+   "entry": "fortify",
+   "step0327": "9.06 -> 11.91",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 3,
+   "batch": [
+    "fortify={\"armor\":1} 11.19 [9.74, 13.11] @200 vs 9.06 OUT"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "entry": "hype",
+   "step0327": "2.25 -> 2.96",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 1,
+   "batch": [
+    "hype=2 6.02 [4.84, 7.42] @200 vs 4.5 OUT"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "entry": "encore",
+   "step0327": "1.13 -> 1.98",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "undead",
+   "step0327": "2.27 -> 1.54",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "thanatosis",
+   "step0327": "2 -> 2.28",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "acidBolt",
+   "step0327": "4.15 -> 6.89^0.268",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "ambush",
+   "step0327": "0.59^1.268 -> 0.76^1.044",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 19,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "arrow",
+   "step0327": "2.89^0.886 -> 4.39",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 34,
+   "batch": [
+    "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"} 4.05 [3.53, 4.57] @1000 vs 3.39 OUT",
+    "arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"} 4.68 [3.89, 5.24] @200 vs 4.15 inside",
+    "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"} 10.94 [9.66, 12.41] @200 vs 9.69 inside",
+    "arrow={\"v\":2,\"bramble\":true} 7.1 [5.97, 8.37] @200 vs 7 inside"
+   ],
+   "outcome": "typed arrows: water bolt 4.05 [3.53, 4.57] vs 3.39 (logic price Arrow + 0.5); the price step lumps typed arrows into Arrow"
+  },
+  {
+   "entry": "avalanche",
+   "step0327": "9.25^0.091 -> 9",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "berserk",
+   "step0327": "2.34^0.655 -> 1.8",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "blind",
+   "step0327": "2.25^0.36 -> 2.25^0.364",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "bludgeon",
+   "step0327": "4.85 -> 4.63",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "bludgeon 4.87 [4.49, 5.98] @200 vs 4.85 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "boomerang",
+   "step0327": "2.25 -> 2.31",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "brittle",
+   "step0327": "6.33 -> 6.33^-1.088",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 4,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "brood",
+   "step0327": "4.41^0.949 -> 4.28^0.992",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "bulldoze",
+   "step0327": "3.97^0.243 -> 3.97",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 4,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "corrode",
+   "step0327": "0.04 -> 0.0407^6.412",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "corrode=2 0.13 [0.05, 0.45] @200 vs 0.08 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "counterattack",
+   "step0327": "-0.82 -> -3.63",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "counterattack -0.65 [-1.42, -0.33] @400 vs -0.82 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "darksight",
+   "step0327": "0.18 -> 0.52",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "daunt",
+   "step0327": "1.72^0.572 -> 2.31^0.47",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 3,
+   "batch": [
+    "daunt={\"v\":1,\"lasts\":\"lasting\"} 3.1 [2.76, 3.76] @200 vs 2.64 OUT",
+    "daunt=2 3.47 [2.93, 4.18] @200 vs 2.56 OUT"
+   ],
+   "outcome": "measured under-priced on the batch; the price step lumps Daunt (lasting) into Daunt and switches it to the half scale (4.78 at N 2 against 3.47): price-step fix first"
+  },
+  {
+   "entry": "decay",
+   "step0327": "5.77^0.254 -> 6.13",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "no Maps 0-40 carrier"
+  },
+  {
+   "entry": "electricity",
+   "step0327": "2.89^0.696 -> 2.89^0.315",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "esprit",
+   "step0327": "2.27^0.572 -> 1.9",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 6,
+   "batch": [
+    "esprit={\"v\":0,\"hp\":1} 0.24 [0, 0.5] @400 vs 0.88 OUT",
+    "esprit={\"v\":1,\"hp\":1} 3.06 [2.59, 3.76] @200 vs 2.7 inside"
+   ],
+   "outcome": "espritHp (the +Health part) 0.24 [0, 0.5] vs 0.88; the price step does not price paramOf entries"
+  },
+  {
+   "entry": "expose",
+   "step0327": "0.09 -> 0.19^-1.697",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "fastForward",
+   "step0327": "4.24^0.802 -> 3.02",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "fencing",
+   "step0327": "0 -> 0.09",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 1,
+   "batch": [
+    "fencing 0.09 [-0.09, 0.35] @200 vs 0 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "festering",
+   "step0327": "0 -> 0.01",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "fletcher",
+   "step0327": "3.19 -> 3.92",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 1,
+   "batch": [
+    "fletcher=1 0.11 [0.03, 0.36] @200 vs 3.19 OUT"
+   ],
+   "outcome": "reads nothing on vanilla carriers (needs arrows): kept by rule"
+  },
+  {
+   "entry": "flying",
+   "step0327": "0 -> 2.96",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "foraging",
+   "step0327": "1.42^0.993 -> 1.31^1.118",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 24,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "freeze",
+   "step0327": "2.88 -> 1.84",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "frenzy",
+   "step0327": "0.75 -> 0.4",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "gash",
+   "step0327": "0.46^1.622 -> 1.15",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "rampart",
+   "step0327": "0.49 -> 0.31",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "greaterPoison",
+   "step0327": "4.37^0.378 -> 3.69",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "breach",
+   "step0327": "4.6^0.626 -> 3.03",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "haste",
+   "step0327": "2.08 -> 2.32",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "helmet",
+   "step0327": "0.28 -> 0.15",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "no Maps 0-40 carrier"
+  },
+  {
+   "entry": "hoard",
+   "step0327": "1 -> 0.43",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "iceBolt",
+   "step0327": "10.01^0.26 -> 4.04",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "illuminate",
+   "step0327": "0.81 -> 0.29",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 8,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "inspiring",
+   "step0327": "3.96^0.576 -> 3.96^0.502",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 7,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "invisible",
+   "step0327": "1.05^0.645 -> 0.48",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "irradiated",
+   "step0327": "-2 -> -1.64",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "loneWolf",
+   "step0327": "3.68 -> 3.65",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 4,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "lumberjack",
+   "step0327": "4.85 -> 3.29",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "meiosis",
+   "step0327": "4.55 -> 4.57",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "momentum",
+   "step0327": "1.5 -> 0.56",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 4,
+   "batch": [
+    "momentum 0.22 [0.07, 0.73] @200 vs 1.5 OUT"
+   ],
+   "outcome": "0.22 [0.07, 0.73] vs 1.5; the price step keeps a positive skill that reads nothing on vanilla carriers (its rule)"
+  },
+  {
+   "entry": "nova",
+   "step0327": "1.25^1.017 -> 2.24",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "nursing",
+   "step0327": "2.91^0.65 -> 3.1^0.677",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 7,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pack",
+   "step0327": "4.36^0.576 -> 4.49^0.409",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 7,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "packLeader",
+   "step0327": "0 -> 0.08",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "perforate",
+   "step0327": "6.33^0.455 -> 3.94",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "sleepPowder",
+   "step0327": "4.42^0.42 -> 8.69^0.42",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "sleepPowder=1 8.44 [6.82, 9.9] @200 vs 8.69 inside"
+   ],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "poisonPowder",
+   "step0327": "2.94^1.242 -> 5.46^1.037",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 4,
+   "batch": [
+    "poisonPowder=2 10.86 [9.5, 12.45] @200 vs 11.2 inside",
+    "poisonPowder=1 5.24 [4.66, 6.69] @200 vs 5.46 inside"
+   ],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "paralysisPowder",
+   "step0327": "5.99^0.24 -> 10.18^0.192",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [
+    "paralysisPowder=1 10.1 [8.56, 11.71] @200 vs 10.18 inside",
+    "paralysisPowder=2 11.47 [10.01, 13.21] @200 vs 11.63 inside"
+   ],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pounce",
+   "step0327": "1.55^0.93 -> 1.58^0.9",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 11,
+   "batch": [
+    "pounce=4 6.52 [5.43, 7.72] @200 vs 5.63 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "puncture",
+   "step0327": "4.6^0.626 -> 4.66^0.626",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "recoil",
+   "step0327": "-1.78^0.738 -> null^0.738",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "regen",
+   "step0327": "2.3^0.333 -> 2.96^-0.03",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 3,
+   "batch": [
+    "regen=1 2.6 [2.07, 3.03] @200 vs 2.3 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "remember",
+   "step0327": "4.63^-1.033 -> 5.54^-0.944",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "renewal",
+   "step0327": "0.23 -> 0.05",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "repair",
+   "step0327": "2.93^0.02 -> 2.37^0.02",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "scar",
+   "step0327": "2.45^0.478 -> 1.69",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "scare",
+   "step0327": "3.02^0.577 -> 2.83^0.341",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "scavenge",
+   "step0327": "2.99^0.227 -> 2.27",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "scavenge=1 2.84 [2.31, 3.26] @200 vs 2.99 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "shell",
+   "step0327": "0.37^0.62 -> 0.81^-0.512",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "shield",
+   "step0327": "0 -> 2.95",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 5,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "siege",
+   "step0327": "0.99 -> 0.97",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "snipe",
+   "step0327": "1 -> 0.56",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "speed",
+   "step0327": "2.33^0.068 -> 4.66",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 23,
+   "batch": [],
+   "outcome": "Swift is a half-miss budget constant (--set-const)"
+  },
+  {
+   "entry": "stealth",
+   "step0327": "6.88 -> 7.59",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 11,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "strangle",
+   "step0327": "4.21^0.405 -> 3.13",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 9,
+   "batch": [
+    "strangle=2 5.34 [4.79, 6.56] @200 vs 5.57 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "stunOnHit",
+   "step0327": "2.51 -> 2.2",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 6,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "sturdy",
+   "step0327": "2.81 -> 3.45",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "sturdy 3.41 [2.9, 4.09] @200 vs 2.81 OUT"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "entry": "sweep",
+   "step0327": "3.59^0.501 -> 3.39^0.582",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 12,
+   "batch": [
+    "sweep=4 7.22 [6.04, 8.58] @200 vs 7.19 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "tangle",
+   "step0327": "2.48 -> 2.34",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "thorns",
+   "step0327": "2.7^0.838 -> 2.7^0.843",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 20,
+   "batch": [
+    "thorns=1 2.78 [2.65, 2.95] @1000 vs 2.7 inside",
+    "thorns=2 5.17 [4.92, 5.41] @1000 vs 4.83 OUT"
+   ],
+   "outcome": "applied"
+  },
+  {
+   "entry": "tornado",
+   "step0327": "1.17^0.589 -> 1.08",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "trap",
+   "step0327": "0.4^1.247 -> 1.82^0.265",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "trident",
+   "step0327": "2.28 -> 2.56",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "twinStrike",
+   "step0327": "7.75 -> 7.9",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 9,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "venomous",
+   "step0327": "2.72^0.805 -> 2.76^0.984",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "wave",
+   "step0327": "2.15 -> 2.56",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 8,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "weaken",
+   "step0327": "2.64^0.318 -> 3.39",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "Daunt (lasting) 3.10 [2.76, 3.76] vs 2.64; the price step reads only its 11-02 weaken=1 point: price-step fix first"
+  },
+  {
+   "entry": "wither",
+   "step0327": "3.57^0.578 -> 3.47",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "intimidate",
+   "step0327": "2.78^0.793 -> 2.78^0.474",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 6,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "offspring",
+   "step0327": "0 -> 0.12",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 4,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "forestry",
+   "step0327": "3 -> 6.65",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "forestry=1 6.65 [6.65, 6.65] @200 vs 3 OUT"
+   ],
+   "outcome": "context-priced resource maker (RESBENCH3); the ruler saturates at its top anchor"
+  },
+  {
+   "entry": "dart",
+   "step0327": "1.81 -> 1.99",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 10,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "iceDart",
+   "step0327": "2.11 -> 2.76^0.612",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "fireDart",
+   "step0327": "0.52 -> 0.56",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "blast",
+   "step0327": "10 -> 9.27",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 10,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "action grantShield.allies",
+   "step0327": "0.72 -> 0.74",
+   "class": "no in-play carrier",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "shorthand bounty",
+   "step0327": "1.37 -> 0.92",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "shorthand kinRally",
+   "step0327": "0.49 -> 0.91",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 2,
+   "batch": [
+    "kinRally=1 2.37 [1.36, 2.75] @200 vs 3.19 OUT"
+   ],
+   "outcome": "2.37 [1.36, 2.75] vs 3.19; the price step re-scales shorthands from SKILL2-era multipliers (it would raise it to about 4.8): price-step fix first"
+  },
+  {
+   "entry": "shorthand exploit",
+   "step0327": "undefined -> 0.4",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onAttack>buff",
+   "step0327": "1.22 -> 1.04",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onDeath>damage",
+   "step0327": "1.86 -> 0.88",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onKill>gain",
+   "step0327": "0.32 -> 0.42",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 6,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onReady>damage",
+   "step0327": "2.51 -> 0.8",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onSpawn>drawCard",
+   "step0327": "1.11 -> 0.89",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 6,
+   "batch": [],
+   "outcome": "one multiplier, two 1,000-fight readings either side (PRICE6 set it)"
+  },
+  {
+   "entry": "pair onSpawn>magnet",
+   "step0327": "1.98 -> 0.51",
+   "class": "outside: re-measured on the batch",
+   "carriersMaps0to40": 1,
+   "batch": [
+    "T:onSpawn>magnet {\"on\":\"onSpawn\",\"do\":\"magnet\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"all\"} 0.52 [0.31, 1.48] @400 vs 0.87 inside"
+   ],
+   "outcome": "inside on the batch: noise"
+  },
+  {
+   "entry": "pair onAction>damage",
+   "step0327": "3.1 -> 0.85",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onReady>missile",
+   "step0327": "3.86 -> 0.92",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onSpawn>rend",
+   "step0327": "0.44 -> 0.91",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onAttack>gain",
+   "step0327": "3.79 -> 1.03",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 1,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onAttacked>gain",
+   "step0327": "1.84 -> 1.7",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 2,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onAllyPlayed>grant",
+   "step0327": "- -> 0.56",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 3,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onAllyPlayed>weaken",
+   "step0327": "- -> 1.1",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 0,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  },
+  {
+   "entry": "pair onReady>buff",
+   "step0327": "- -> 1.12",
+   "class": "inside: every reading inside its 95% interval at the current price",
+   "carriersMaps0to40": 4,
+   "batch": [],
+   "outcome": "not applied: noise or no carrier"
+  }
+ ]
+}
