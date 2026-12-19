@@ -1,3 +1,6 @@
+## 2026-12-19 Package UIUX1-D3 - conquest map follow-ups
+- **Players:** on PC the map-name pill no longer covers the boss portrait (the trail starts under it and the first scroll stops short of it); the world map now draws its path on PC (the pane squeezed it to 0 wide and one screen tall: all stops stood in a column), the Map 20 -> 21 stretch reads in lighter blue; the level XP bar after a win sits under the pill, not over it.
+- **Files:** `arena_app.js` (mapDockMount, pl1XpOnMapShow), `arena_template.html` (.cq-trail, .world-atlas, tier-2 path), `tests/uiux1d2-2026-12-19.js`. Shots: docs/screens/uiux1d3/.
 ## 2026-12-19 Package UIUX1-E2 - the castles ride the battle rails (owner's pick)
 - **Players:** from 900 px your castle (image + Health) sits above your left rail, the enemy castle above the right tools; the corner tiles and duplicate Health chips are gone; the Deck / environment row is smaller, so board cards grow (134 -> about 145 px at 1366x860). Phone and raid unchanged.
 - **Files:** `arena_app.js` (`fightRailSync` vars), `arena_template.html` (UIUX1E2 CSS), `tests/uiux1e-2026-12-19.js`. Shots: docs/screens/uiux1e2/.

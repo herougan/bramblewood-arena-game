@@ -25314,6 +25314,7 @@ function pl1XpOnMapShow(){
   const spec = xpBarSpec(p.from, to), at = xpBarSpec(p.from, p.from); at.gainText = spec.gainText;
   const el = document.createElement('div'); el.className = 'pl1-xp-float'; el.setAttribute('role', 'status'); el.innerHTML = window.FX.F.xpBarHTML(at);
   document.body.appendChild(el);
+  { const pl = document.getElementById('cqMapPill'); if(pl && pl.getClientRects().length) el.style.top = Math.round(pl.getBoundingClientRect().bottom + 8) + 'px'; } // 2026-12-19 (UIUX1-D3): under the map-name pill, not over it
   const bar = el.querySelector('.fxf-xp'), calm = reducedMotion() || !fxAtLeast('med') || !hasGsap();
   const done = ()=>{ setTimeout(()=>{ el.classList.add('is-out'); setTimeout(()=>{ el.remove(); refreshLevelBadge(); }, 400); }, calm ? 1600 : 1100); };
   if(!calm) setTimeout(()=>{ try{ SoundKit.xpFill(); }catch(e){} }, 300); // 2026-12-07 (package SFX3): a soft rising run while the bar fills (it only fills when not calm)
@@ -32073,7 +32074,8 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh)
     // the current stop stays above the dock; the topmost stop still to fight sits ~70 px under the pill (the fog tag above the fog's edge stays clear of it)
     const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, bossKey = (mapBossNode(map) || {}).key, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].filter(e=> e.dataset.lkey !== bossKey).map(e=> e.getBoundingClientRect()); // the boss stop sits in the mist at the top and is not one of them
     const pill = document.getElementById('cqMapPill'), base = pill ? pill.getBoundingClientRect().bottom : mr.top + 40, topMost = Math.min(...rects.map(r=> r.top)), cur = el.getBoundingClientRect(), lo = (cur.bottom + 28) - (dockTop - 10);
-    mainEl.scrollBy({top: Math.max(topMost - (base + 70), lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
+    const bossEl = document.getElementById('mapBoss'), cap = bossEl ? bossEl.getBoundingClientRect().top - (base + 8) : 1e9; // 2026-12-19 (UIUX1-D3): the boss portrait above the trail never ends under the pill
+    mainEl.scrollBy({top: Math.max(Math.min(topMost - (base + 70), Math.max(cap, 0)), lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
 }
 let conquestDockScrolled = null;
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }

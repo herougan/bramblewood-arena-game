@@ -6577,7 +6577,7 @@
     radial-gradient(ellipse 120% 90% at 50% 40%, transparent 50%, rgba(0,0,0,.5) 100%),
     repeating-radial-gradient(circle at 30% 20%, rgba(255,255,255,.03) 0 1px, transparent 1px 10px),
     linear-gradient(180deg, #2c4a3a 0%, #24405a 35%, #3c2f52 65%, #4a2228 100%);}
-  .world-atlas{position:relative; margin:8px auto 24px; max-width:720px;}
+  .world-atlas{position:relative; margin:8px auto 24px; width:100%; max-width:720px; flex:none;} /* 2026-12-19 (UIUX1-D3): it shrank in the flex pane on PC (0 wide, and as tall as the screen), so the stops stood in one column and the path stopped after the first screen */
   .world-trail{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
   .world-trail path{fill:none; stroke:rgba(255,240,200,.5); stroke-width:3; stroke-dasharray:9 8; stroke-linecap:round; vector-effect:non-scaling-stroke;}
   .world-stop{position:absolute; width:0; height:0;}
@@ -6603,7 +6603,7 @@
   .wd-num{position:absolute; right:-4px; bottom:-4px; min-width:22px; padding:1px 5px; border-radius:999px; background:rgba(14,18,22,.88); border:1.5px solid var(--wm-gold); color:#fff8e6; font-size:12px; font-weight:800; text-align:center; line-height:1.3; z-index:2;}
   .world-stop.tier-2 .wd-num{border-color:var(--wm-blue); color:var(--page-ink);}
   .world-stop.tier-2 .world-card{border-color:rgba(111,179,224,.45);} .world-stop.tier-2 .wc-num{color:var(--wm-blue); opacity:1;}
-  .world-trail path.tier-2{stroke:rgba(150,200,235,.6);}
+  .world-trail path.tier-2{stroke:rgba(165,210,240,.85);}
   .world-band{position:absolute; left:0; right:0; z-index:1; pointer-events:none; text-align:center;}
   .world-band span{display:inline-block; max-width:92%; padding:4px 12px; border-radius:999px; background:rgba(14,18,22,.72); border:1px solid rgba(230,201,122,.55); color:#fff8e6; font-size:12px; font-weight:800;}
   .conquest-headline .world-band.tier-1{position:static; text-align:left; margin-top:6px;} /* in the heading, clear of the Home compass and Map 0's card */ .world-band.tier-2{text-align:right; padding-right:3%;} .world-band.tier-2 span{max-width:42%; border-color:var(--wm-blue); color:var(--page-ink);}
@@ -16671,6 +16671,7 @@ body.conquest-full .conquest-main > .conquest-map-canvas.trail-b1{flex:none !imp
 @media (max-width:899px){ body.cq-trail-on.conquest-full #conquestMapList.conquest-maps{display:none !important;} } /* the pill replaces the phone's map strip */
 body.cq-trail-on .world-edge, body.cq-trail-on .world-edge-here{display:none !important;} /* the pill's sheet lists the maps; the dock sits where the prev / next arrows were */
 .conquest-main.has-dock .conquest-map-canvas{margin-bottom:70vh;}
+.conquest-main.cq-trail{padding-top:52px;} /* 2026-12-19 (UIUX1-D3): the first thing (the boss) starts under the pill, not behind it */
 @media (max-width:767px){ .map-dock{bottom:calc(64px + env(safe-area-inset-bottom, 0px)); max-height:46%;} }
 @media (max-width:899px){ .conquest-main.cq-trail > .conquest-headline{display:none;} body.cq-trail-on .cq-pill-row{display:flex;} }
 /* the dialogue dock and toasts sit above the bar (the Traveller's dock covered the Forge's bottom) */
