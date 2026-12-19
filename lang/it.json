@@ -5709,7 +5709,6 @@
  "The Bramblewood": "Il Bosco di Rovi",
  "Beyond the Wood": "Oltre il Bosco",
  "Maps 0-20 · The Bramblewood": "Mappe 0-20 · Il Bosco di Rovi",
- "Maps 21-40 · Beyond the Wood": "Mappe 21-40 · Oltre il Bosco",
  "The match couldn't start: your opponent's deck breaks the rules.": "La partita non è potuta iniziare: il mazzo del tuo avversario viola le regole.",
  "Ideas, not on the premier sheet ({n})": "Idee, non nel foglio dei debutti ({n})",
  "The bramble mends {n}.": "Il rovo si ripara di {n}.",
@@ -6092,5 +6091,9 @@
  "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "Ogni turno, dopo le frecce: Sonno {n} sui 3 nemici di fronte, se svegli. Nessun danno.",
  "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "Ogni turno, dopo le frecce: {n} Veleno sui 3 nemici di fronte. Nessun danno.",
  "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "Ogni turno, dopo le frecce: Stordimento {n} sui 3 nemici di fronte, se non lo sono già. Nessun danno.",
- "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Tutte le polveri contano insieme come un’abilità. A differenza di un dardo, raggiungono i 3 nemici di fronte (se non ci sono, il più vicino). Velocità -1, dopo le frecce. Elusione ne schiva metà; Volo no."
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Tutte le polveri contano insieme come un’abilità. A differenza di un dardo, raggiungono i 3 nemici di fronte (se non ci sono, il più vicino). Velocità -1, dopo le frecce. Elusione ne schiva metà; Volo no.",
+ "Maps": "Mappe",
+ "Choose a map (now: {name})": "Scegli una mappa (ora: {name})",
+ "Clear {name} to reveal more": "Sconfiggi {name} per svelare di più",
+ "Fight {n} of {m}": "Scontro {n} di {m}"
 }

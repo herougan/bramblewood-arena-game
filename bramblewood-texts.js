@@ -4441,7 +4441,6 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.wm1-region1": "The Bramblewood",
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
-  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
   "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
   "ui.packfac1-only-n": "{n} faction-only",
   "ui.packfac1-leg-only": "Faction only",
@@ -4827,10 +4826,14 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.fk-log-wet": "{kind}: {name} arrives Wet.",
   "ui.fk-log-quick": "{kind}: {name} arrives Quick.",
   "ui.fk-float-quick": "Quick!",
+  "ui.uiux1d2-maps": "Maps",
+  "ui.uiux1d2-pick": "Choose a map (now: {name})",
+  "ui.uiux1d2-fog": "Clear {name} to reveal more",
   "ui.chest3-wood": "Wooden Chest",
   "ui.chest3-iron": "Iron-Bound Chest",
   "ui.chest3-gilded": "Gilded Chest",
-  "ui.chest3-bramble": "Bramble Chest"
+  "ui.chest3-bramble": "Bramble Chest",
+  "ui.uiux1d2-fightn": "Fight {n} of {m}"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

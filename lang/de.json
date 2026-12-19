@@ -5707,7 +5707,6 @@
  "The Bramblewood": "Der Brombeerwald",
  "Beyond the Wood": "Jenseits des Waldes",
  "Maps 0-20 · The Bramblewood": "Karten 0-20 · Der Brombeerwald",
- "Maps 21-40 · Beyond the Wood": "Karten 21-40 · Jenseits des Waldes",
  "The match couldn't start: your opponent's deck breaks the rules.": "Das Match konnte nicht starten: Das Deck deines Gegners verstößt gegen die Regeln.",
  "Ideas, not on the premier sheet ({n})": "Ideen, nicht auf dem Premierenblatt ({n})",
  "The bramble mends {n}.": "Der Dornbusch heilt {n}.",
@@ -6090,5 +6089,9 @@
  "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "Jede Runde nach den Pfeilen: Schlaf {n} auf die 3 Gegner davor, wenn wach. Kein Schaden.",
  "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "Jede Runde nach den Pfeilen: {n} Gift auf die 3 Gegner davor. Kein Schaden.",
  "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "Jede Runde nach den Pfeilen: Betäubung {n} auf die 3 Gegner davor, wenn nicht betäubt. Kein Schaden.",
- "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Alle Pulver zählen zusammen als eine Fähigkeit. Anders als ein Bolzen treffen sie die 3 Gegner davor (sonst den nächsten). Tempo -1, nach den Pfeilen. Ausweichend weicht der Hälfte aus, Fliegend nicht."
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Alle Pulver zählen zusammen als eine Fähigkeit. Anders als ein Bolzen treffen sie die 3 Gegner davor (sonst den nächsten). Tempo -1, nach den Pfeilen. Ausweichend weicht der Hälfte aus, Fliegend nicht.",
+ "Maps": "Karten",
+ "Choose a map (now: {name})": "Karte wählen (jetzt: {name})",
+ "Clear {name} to reveal more": "Besiege {name}, um mehr zu enthüllen",
+ "Fight {n} of {m}": "Kampf {n} von {m}"
 }

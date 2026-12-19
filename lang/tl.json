@@ -5708,7 +5708,6 @@
  "The Bramblewood": "Ang Bramblewood",
  "Beyond the Wood": "Lampas ng Kagubatan",
  "Maps 0-20 · The Bramblewood": "Mapa 0-20 · Ang Bramblewood",
- "Maps 21-40 · Beyond the Wood": "Mapa 21-40 · Lampas ng Kagubatan",
  "The match couldn't start: your opponent's deck breaks the rules.": "Hindi nakapagsimula ang laban: lumalabag sa patakaran ang deck ng kalaban mo.",
  "Ideas, not on the premier sheet ({n})": "Mga ideya, wala sa premier sheet ({n})",
  "The bramble mends {n}.": "Naayos ang bramble ng {n}.",
@@ -6091,5 +6090,9 @@
  "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "Bawat turn, pagkatapos ng mga palaso: Tulog {n} sa 3 kalaban sa harap, kung gising. Walang pinsala.",
  "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "Bawat turn, pagkatapos ng mga palaso: {n} Lason sa 3 kalaban sa harap. Walang pinsala.",
  "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "Bawat turn, pagkatapos ng mga palaso: Pagkahilo {n} sa 3 kalaban sa harap, kung hindi pa hilo. Walang pinsala.",
- "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Iisang skill lang ang bilang ng lahat ng pulbos. Hindi tulad ng bolt, inaabot nito ang 3 kalaban sa harap (kung wala, ang pinakamalapit). Speed -1, pagkatapos ng mga palaso. Kalahati ang naiiwasan ng Evasive; hindi ng Flying."
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Iisang skill lang ang bilang ng lahat ng pulbos. Hindi tulad ng bolt, inaabot nito ang 3 kalaban sa harap (kung wala, ang pinakamalapit). Speed -1, pagkatapos ng mga palaso. Kalahati ang naiiwasan ng Evasive; hindi ng Flying.",
+ "Maps": "Mga mapa",
+ "Choose a map (now: {name})": "Pumili ng mapa (ngayon: {name})",
+ "Clear {name} to reveal more": "Talunin si {name} para ibunyag pa",
+ "Fight {n} of {m}": "Laban {n} sa {m}"
 }

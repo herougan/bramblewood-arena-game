@@ -27794,7 +27794,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d3ca503a10", "es": "assets/lang/es.js?v=e010e9548d", "fr": "assets/lang/fr.js?v=e7e5a64d39", "id": "assets/lang/id.js?v=d6add32961", "it": "assets/lang/it.js?v=9e6cf4be74", "ja": "assets/lang/ja.js?v=db77c62992", "ko": "assets/lang/ko.js?v=22b93105f3", "pt": "assets/lang/pt.js?v=58b50b1a10", "ta": "assets/lang/ta.js?v=fe6cb4f2d9", "tl": "assets/lang/tl.js?v=12b560d1c4", "zh-Hans": "assets/lang/zh-Hans.js?v=6b5d04b621", "zh-Hant": "assets/lang/zh-Hant.js?v=57b6eaeefc"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5fc3993e66", "es": "assets/lang/es.js?v=2dc552592f", "fr": "assets/lang/fr.js?v=16d59f87ea", "id": "assets/lang/id.js?v=792f51f610", "it": "assets/lang/it.js?v=4ddd30453a", "ja": "assets/lang/ja.js?v=4aeb3e49f9", "ko": "assets/lang/ko.js?v=5a661bafa5", "pt": "assets/lang/pt.js?v=1f60a58fc9", "ta": "assets/lang/ta.js?v=690049f236", "tl": "assets/lang/tl.js?v=24ddc965cd", "zh-Hans": "assets/lang/zh-Hans.js?v=036c30c037", "zh-Hant": "assets/lang/zh-Hant.js?v=46e86de3d9"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32340,7 +32340,6 @@ const TEXT =  {
   "ui.wm1-region1": "The Bramblewood",
   "ui.wm1-region2": "Beyond the Wood",
   "ui.wm1-tier1": "Maps 0-20 · The Bramblewood",
-  "ui.wm1-tier2": "Maps 21-40 · Beyond the Wood",
   "toast.rankdeck1-refused": "The match couldn't start: your opponent's deck breaks the rules.",
   "ui.packfac1-only-n": "{n} faction-only",
   "ui.packfac1-leg-only": "Faction only",
@@ -32726,10 +32725,14 @@ const TEXT =  {
   "ui.fk-log-wet": "{kind}: {name} arrives Wet.",
   "ui.fk-log-quick": "{kind}: {name} arrives Quick.",
   "ui.fk-float-quick": "Quick!",
+  "ui.uiux1d2-maps": "Maps",
+  "ui.uiux1d2-pick": "Choose a map (now: {name})",
+  "ui.uiux1d2-fog": "Clear {name} to reveal more",
   "ui.chest3-wood": "Wooden Chest",
   "ui.chest3-iron": "Iron-Bound Chest",
   "ui.chest3-gilded": "Gilded Chest",
-  "ui.chest3-bramble": "Bramble Chest"
+  "ui.chest3-bramble": "Bramble Chest",
+  "ui.uiux1d2-fightn": "Fight {n} of {m}"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
