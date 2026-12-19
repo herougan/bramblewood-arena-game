@@ -339,7 +339,8 @@
   "2026-12-18 (MAPS4060-DATA1): docs/design/maps4060-lists-41-49-2026-12-18.json: mo +owl-sentinel,praying-mantis-striker,stag-beetle,strangler-fig-sapling,trapdoor-spider,tusked-vanguard -bramble-sprout,cricket-drummer,earthworm,farm-dog,stoat-cutthroat; mi +arctic-cod,chipmunk-hoarder,glow-worm,ice-crevasse-wolf -cormorant,giant-clam,limpet-clinger,rock-pool-starfish",
   "2026-12-18 (MAPS4060-DATA1) drop slow-worm off m22: Rimefire Springs gets its own cards; the Slow-worm stays on Map 1 (mf)",
   "2026-12-18 (MAPS4060-DATA1) drop rot-swollen-carcass off m22: off-biome on the springs; it stays on Map 7 (m8) and the Morel Hollow",
-  "2026-12-18 FIXB-DATA (TESTDEBT4-B22) mw (Map 6): -caiman-hatchling (the owner's 11-01 cut; TESTDEBT1-1 ruled it off Gatorback Swamp)"
+  "2026-12-18 FIXB-DATA (TESTDEBT4-B22) mw (Map 6): -caiman-hatchling (the owner's 11-01 cut; TESTDEBT1-1 ruled it off Gatorback Swamp)",
+  "2026-12-19 (FIELDFIX1) drop salamander-pyromancer off m3: it carries Fire Blast, which premieres on Map 40 (the owner's table, TESTDEBT4-B35); it stays on The Sundered Peak (m11, Map 40); BALROAD15 (12-17) had put it here for the Horned Lizard. Road deck 19-5 (Sky Scraper Sentinel) still holds one (action item FIELDFIX1-19-5)"
  ],
  "maps": {
   "m1": {
@@ -1239,7 +1240,6 @@
     "caldera-snow-leopard",
     "quillguard",
     "caustic-scorpion",
-    "salamander-pyromancer",
     "armadillo-guard",
     "pinecone-sapper",
     "ember-revenant",

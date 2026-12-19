@@ -43,7 +43,9 @@ ok(bossR('mq', '1-A-5').thunderstormCount === 2 && bossR('m7', '10-9').awashCoun
 ok(bossR('mpd', '18-A-9').heatLevel === 3 && bossR('mpd', '18-A-9').quicksand === 3, '3. the Pale Desert finale tunes two');
 // 2026-12-03 (FIELD4, owner 12-03 15:18): Icefall names Mountain Climbers, first on Map 26, so it moved from the Ice Hollow (Map 23, now Frigid) to the Aerie Vault (for Hail)
 ok(bossR('mi', '17-A-4').slippery === 50 && bossR('mi', '17-A-4').field === 'frozen' && !bossR('mi', '17-A-4').icefall && bossR('mi', '17-A-4').dark === 'dark', '3. the Hollow King: Slippery 50 + Frigid + Darkness');
-ok(bossR('mv', '11-A-4').icefall === 25 && bossR('mv', '11-A-4').thunderstorm === 2 && !bossR('mv', '11-A-4').hail, '3. the Roost Mother: Storm 2 a bolt + Gale + Icefall (FIELD4)');
+// 2026-12-19 (FIELDFIX1, TESTDEBT4-B11): Icefall names Mountain Climber (first on Map 28): Prairie Grass, the Scout Camp's own, takes its place,
+// and Spring Rain the Gale's (measured back in band)
+ok(bossR('mv', '11-A-4').undergrowthAs === 'prairieGrass' && !bossR('mv', '11-A-4').icefall && bossR('mv', '11-A-4').thunderstorm === 2 && bossR('mv', '11-A-4').field === 'rain', '3. the Roost Mother: Storm 2 a bolt + Prairie Grass + Spring Rain (FIELDFIX1; was Gale + Icefall)');
 // the table defaults the file turns off, the backdrops it keeps, the fallback
 { const r = bossR('mo', '0-B-4'); ok(!r.misty && r.tangledRootsCount === 2 && r.haunted && r.hauntedAs === 'owlCalls', '4. The Old Bramble boss: Roots ×2 and Owl Calls; Mist is Map 0\'s own (BIOME3, 2026-12-06; was Mist kept)'); }
 ok(G.fightRules('m4', MAPS.find(m=> m.id === 'm4').nodes.find(x=> x.key === '8-2')).dark === false, '4. Caves & Alcoves 8-2: no Darkness (Landslide + Fog of War)');
