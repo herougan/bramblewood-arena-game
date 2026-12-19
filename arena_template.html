@@ -16914,14 +16914,14 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
 #nav3FightBar button:not(.n3-pass):not(#n3fSpeed){width:44px; padding:0; font-size:18px;}
 #nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}
 #nav3FightBar #n3fQuit.is-armed{background:var(--attack); color:var(--accent-ink); border-color:var(--attack);}
-@media (min-width:900px){ #nav3FightBar .n3-pass{max-width:none;} #nav3FightBar button:not(.n3-pass){width:100%;} body.bw-in-match #fightRailL:not([hidden]){left:8px;} }
+@media (min-width:900px){ #nav3FightBar .n3-pass{max-width:none;} #nav3FightBar button:not(.n3-pass){width:100%;} }
 #ffBtn, #n3fSpeed{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1; white-space:nowrap;}
 #ffBtn .ff-arrows, #n3fSpeed .ff-arrows{display:block; margin:0 0 0 -.28em; font-size:11px; letter-spacing:-.28em; line-height:1;} #ffBtn .ff-n, #n3fSpeed .ff-n{display:block; font-size:13px; font-weight:800; line-height:1.1;}
 #nav3Sheet button{display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:10px; align-items:start; padding-top:10px; padding-bottom:10px;}
 #nav3Sheet button .n3-ic{width:36px; text-align:center; font-size:20px; line-height:24px;} #nav3Sheet button .n3-lbl{text-align:left; line-height:24px; overflow-wrap:anywhere;}
 @media (min-width:900px){ html[data-layout="A"] #appWrap.in-match, html[data-layout="C"] #appWrap.in-match{padding-left:92px !important;} } /* the board centred between the rails (they were reserved on the right only) */
 #handStrip .card-tile .costbadge{background:var(--gold) !important; color:var(--gold-ink) !important;}
-#nav3FightBar .n3-foe{display:none;} #fightRailL .fr-chip i{font-size:inherit;}
+#fightRailL .fr-chip i{font-size:inherit;}
 @media (min-width:561px){ /* the board's cards as large as the window allows (the cap was 149 px) */
   #appWrap.in-match:not(.mb2-raid){--mc-max:260px; --mc-div:4.8;}
 }
@@ -16933,24 +16933,27 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip > .card-tile + .card-tile{margin-left:clamp(calc(var(--match-card-w) * -.62), calc((100% - var(--hand-n, 1) * var(--match-card-w)) / max(1, var(--hand-n, 1) - 1)), -10px) !important;}
 }
 @media (min-width:900px){ /* the rails as in the pick: yours on the left, the enemy castle's Health then the tools on the right, Pass big at the bottom right */
-  body.bw-in-match #fightRailL:not([hidden]){left:10px; top:50% !important; transform:translateY(-50%);} #fightRailL .fr-foe{display:none;}
+  #fightRailL .fr-foe{display:none;}
   #fightRailL .fr-side{padding:6px; gap:6px; border-radius:14px;} #fightRailL .fr-chip{min-width:56px; height:56px; flex-direction:column; justify-content:center; gap:0; font-size:18px; line-height:1;} #fightRailL .fr-chip i{font-size:20px;}
-  #nav3FightBar .n3-foe{display:block; width:100%;} #nav3FightBar .n3-foe .fr-chip{display:flex; flex-direction:column; align-items:center; justify-content:center; height:56px; font:800 18px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink); border-bottom:1px solid var(--surface-border); margin-bottom:2px;}
   html:is([data-layout="A"],[data-layout="C"]) body.bw-in-match #nav3FightBar{width:72px; top:0; bottom:0; transform:none; height:fit-content; margin:auto 0;} /* no transform: Pass is fixed to the window, not to the rail */ #nav3FightBar button:not(.n3-pass){height:56px; min-height:56px;}
   html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .bottom-play-row{padding-right:170px;} /* 2026-12-19 (UIUX1-E): Pass (240 px, fixed bottom right) never sits on the last hand card */
   html[data-layout="B"] body.bw-in-match #fightRailL{display:none !important;} /* layout B reserves no room for the rail */
   #nav3FightBar .n3-pass{position:fixed; right:16px; bottom:16px; width:240px; height:64px; min-width:0; max-width:none; margin:0; font-size:20px; z-index:97;}
 }
 body.bw-in-match #fightRailL.fr-inline:not([hidden]){flex-direction:row; gap:6px;} #fightRailL.fr-inline .fr-chip{min-width:44px; font-size:15px;} #fightRailL.fr-inline .fr-chip i{font-size:14px;}
-/* UIUX1E2 2026-12-19 (package UIUX1-E2, owner's pick): from 900 px both castles ride the rails (image + Health tag, 64 px) above yours / the right tools; the corner tiles and the duplicate Health chips are gone */
+/* UIUX1E2 2026-12-19 (package UIUX1-E2, owner's pick): from 900 px (layouts A / C, which have the rails) both castles ride the rails, 64 px image + Health tag: yours below the left chips (the rail grows up from the middle), the enemy's above the right tools; the corner tiles and the duplicate Health chips are gone. --rail-l / --rail-r / --nb-top come from fightRailSync (the board's edges), so the rails hug the board on a wide screen */
 @media (min-width:900px){
-  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles){position:fixed !important; z-index:61; width:64px !important; height:80px !important; min-width:0; margin:0 !important; font-size:11px; --card-scale:.45;}
-  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles)[data-hq="A"]{left:14px; top:calc(var(--fr-top, 300px) - 92px);}
-  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles)[data-hq="B"]{right:4px; top:calc(var(--nb-top, 300px) - 92px);}
-  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) :is(.name-banner, .cardname, .name, .castle-side-label, .archmark, .atk){display:none !important;}
-  html:is([data-layout="A"],[data-layout="C"],[data-layout="B"]) #appWrap.in-match:not(.mb2-raid){--mc-top:178px;} #appWrap.in-match:not(.mb2-raid) .top-play-row{--mc-k:.72; --match-card-h:calc(clamp(var(--mc-min), min((100dvh - 214px) / var(--mc-div) * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * .72); --match-card-w:calc(var(--match-card-h) * .8);} /* the top row (Deck, environment) is smaller now the castle left it: the board's cards grow */
-  body.bw-in-match #fightRailL .fr-me .fr-hp, #nav3FightBar .n3-foe{display:none !important;}
-  body.bw-in-match #fightRailL:not([hidden]){top:var(--fr-top0, 50%) !important; transform:none;}
+  html:is([data-layout="A"],[data-layout="C"]) body.bw-in-match #fightRailL:not([hidden]){left:var(--rail-l, 10px); top:auto; bottom:50dvh; transform:none;}
+  html:is([data-layout="A"],[data-layout="C"]) body.bw-in-match #nav3FightBar{right:var(--rail-r, 10px);}
+  html:is([data-layout="A"],[data-layout="C"]) #fightRailL .fr-me .fr-hp{display:none;}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles){position:fixed !important; z-index:61; width:64px !important; height:80px !important; min-width:0; margin:0 !important; font-size:11px;}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles)[data-hq="A"]{left:calc(var(--rail-l, 10px) + 4px); top:calc(50dvh + 8px);}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles)[data-hq="B"]{right:calc(var(--rail-r, 10px) + 8px); top:calc(var(--nb-top, 300px) - 90px);}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) :is(.name-banner, .cardname, .name, .castle-side-label, .archmark, .atk){display:none !important;}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) .stats .hp{font-size:18px !important; line-height:1; padding:1px 3px;} html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) .nm{display:none;}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .top-play-row{--match-card-h:calc(clamp(var(--mc-min), min((100dvh - 214px) / var(--mc-div) * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * .72); --match-card-w:calc(var(--match-card-h) * .8);} /* the Deck / environment row shrinks now the castle left it: the board's cards grow */
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid){--mc-top:178px;}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .bottom-play-row.is-turn-played{filter:none;} html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .bottom-play-row.is-turn-played > :not(.match-castle-tile){filter:brightness(.95);} /* a filter on the row would make it the fixed castle's containing block */
 }
 /* UIUX1E:END */
 </style>
