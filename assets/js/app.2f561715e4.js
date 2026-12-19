@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '900b670d8777', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
+const BUILD_ID = '5d29b3c79ec0', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21148,9 +21148,9 @@ function worldDungeonStopsHTML(maps, pts, narrow, progress, firstLocked){
 }
 function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 function cqMapPillMount(mainEl, label){
-  if(!mainEl) return; mainEl.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
-  mainEl.insertAdjacentHTML('afterbegin', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
-  const b = mainEl.querySelector('#cqMapPill'); if(b) b.onclick = cqMapListSheet;
+  const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
+  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; b.parentElement.style.top = (mainEl.offsetTop + 8) + 'px'; }
 }
 function cqMapListSheet(){
   const list = document.getElementById('conquestMapList'); if(!list) return;
@@ -21706,7 +21706,7 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh)
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
   storyBossPrefetch(map.id, node);
   if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) setTimeout(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el || !el.isConnected) return;
-    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done):not(.kind-boss):not(.kind-finalboss)')].map(e=> e.getBoundingClientRect());
+    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, bossKey = (mapBossNode(map) || {}).key, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].filter(e=> e.dataset.lkey !== bossKey).map(e=> e.getBoundingClientRect());
     const topMost = Math.min(...rects.map(r=> r.top)) - mr.top, cur = el.getBoundingClientRect(), lo = (cur.bottom + 28) - (dockTop - 10);
     mainEl.scrollBy({top: Math.max(topMost - 120, lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
 }

@@ -31363,9 +31363,9 @@ function worldDungeonStopsHTML(maps, pts, narrow, progress, firstLocked){
 function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 // 2026-12-19 (UIUX1-D2, owner: "don't show the nav bar windows ... the mini-fied UI is preferred"): from 900 px the map list is not a window; the map's name sits as a pill at the top of the map and opens the same list (the chips, cloned) in a sheet
 function cqMapPillMount(mainEl, label){
-  if(!mainEl) return; mainEl.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
-  mainEl.insertAdjacentHTML('afterbegin', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
-  const b = mainEl.querySelector('#cqMapPill'); if(b) b.onclick = cqMapListSheet;
+  const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
+  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; b.parentElement.style.top = (mainEl.offsetTop + 8) + 'px'; } // the row stands still above the scrolling map, 8 px under the map's top edge
 }
 function cqMapListSheet(){
   const list = document.getElementById('conquestMapList'); if(!list) return;
