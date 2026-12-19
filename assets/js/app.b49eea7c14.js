@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '3622e6abba48', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
+const BUILD_ID = '35b56c357323', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -46648,7 +46648,7 @@ function nav3Mount(){
   const vp = document.getElementById('view-play'); if(vp) new MutationObserver(nav3FightSync).observe(vp, {childList: true});
 }
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'};
-function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && b.offsetParent && !b.hidden) ? b : document.getElementById('skipZone'); }
+function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
 function fightRailSync(){
   let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
   if(!on){ if(r) r.hidden = true; return; }
