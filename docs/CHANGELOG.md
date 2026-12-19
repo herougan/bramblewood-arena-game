@@ -1,3 +1,6 @@
+## 2026-12-19 Package LVLCAP1 - level tables of the cards over the caps
+- **Data:** 51 cards' Level 2-10 steps re-fit (Level 1 stats and skills unchanged; mostly one Health step moved or dropped); 9 with no table-only fit and 3 first listed on Maps 41+ stay over, listed in tests/lib/known-out-of-band.js (LVLCAP1-1).
+- **Tool:** `fit_2026_12_03.js --keep-printed` fits the level table only.
 ## 2026-12-19 Package UIUX1-E2 - the castles ride the battle rails (owner's pick)
 - **Players:** from 900 px your castle (image + Health) sits above your left rail, the enemy castle above the right tools; the corner tiles and duplicate Health chips are gone; the Deck / environment row is smaller, so board cards grow (134 -> about 145 px at 1366x860). Phone and raid unchanged.
 - **Files:** `arena_app.js` (`fightRailSync` vars), `arena_template.html` (UIUX1E2 CSS), `tests/uiux1e-2026-12-19.js`. Shots: docs/screens/uiux1e2/.
