@@ -66431,6 +66431,7 @@ function fightRailSync(){
     const fh = chip('fr-hp', '❤️', Math.max(0, hp(foe)), _t('Enemy') + ' ' + _t('Health')); if(f.dataset.h !== fh){ f.dataset.h = fh; f.innerHTML = fh; } } }
   const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; // 2026-12-19 (UIUX1-E): rects read first, then written
   r.hidden = false;
+  { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style; ds.setProperty('--fr-top', Math.round(innerHeight / 2 - 20) + 'px'); ds.setProperty('--fr-top0', Math.round(innerHeight / 2 - 20) + 'px'); if(fb && fb.getClientRects().length) ds.setProperty('--nb-top', Math.round(fb.getBoundingClientRect().top) + 'px'); }; mk(); requestAnimationFrame(mk); } // 2026-12-19 (UIUX1-E2): the castles ride the rails: yours above the left rail's chips, theirs above the right bar
   if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; } // 2026-12-19 (UIUX1-E): on a phone the rail sits in the gap beside your Deck, never over the board's cards
   r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
 }

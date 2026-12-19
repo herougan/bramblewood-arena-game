@@ -16905,6 +16905,16 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
   #nav3FightBar .n3-pass{position:fixed; right:16px; bottom:16px; width:240px; height:64px; min-width:0; max-width:none; margin:0; font-size:20px; z-index:97;}
 }
 body.bw-in-match #fightRailL.fr-inline:not([hidden]){flex-direction:row; gap:6px;} #fightRailL.fr-inline .fr-chip{min-width:44px; font-size:15px;} #fightRailL.fr-inline .fr-chip i{font-size:14px;}
+/* UIUX1E2 2026-12-19 (package UIUX1-E2, owner's pick): from 900 px both castles ride the rails (image + Health tag, 64 px) above yours / the right tools; the corner tiles and the duplicate Health chips are gone */
+@media (min-width:900px){
+  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles){position:fixed !important; z-index:61; width:64px !important; height:80px !important; min-width:0; margin:0 !important; font-size:11px; --card-scale:.45;}
+  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles)[data-hq="A"]{left:14px; top:calc(var(--fr-top, 300px) - 92px);}
+  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles)[data-hq="B"]{right:4px; top:calc(var(--nb-top, 300px) - 92px);}
+  #appWrap.in-match:not(.mb2-raid) .match-castle-tile:not(.raid-castles) :is(.name-banner, .cardname, .name, .castle-side-label, .archmark, .atk){display:none !important;}
+  html:is([data-layout="A"],[data-layout="C"],[data-layout="B"]) #appWrap.in-match:not(.mb2-raid){--mc-top:178px;} #appWrap.in-match:not(.mb2-raid) .top-play-row{--mc-k:.72; --match-card-h:calc(clamp(var(--mc-min), min((100dvh - 214px) / var(--mc-div) * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * .72); --match-card-w:calc(var(--match-card-h) * .8);} /* the top row (Deck, environment) is smaller now the castle left it: the board's cards grow */
+  body.bw-in-match #fightRailL .fr-me .fr-hp, #nav3FightBar .n3-foe{display:none !important;}
+  body.bw-in-match #fightRailL:not([hidden]){top:var(--fr-top0, 50%) !important; transform:none;}
+}
 /* UIUX1E:END */
 </style>
 

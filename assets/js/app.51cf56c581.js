@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '35b56c357323', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
+const BUILD_ID = '02ae464255fc', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -46662,6 +46662,7 @@ function fightRailSync(){
     const fh = chip('fr-hp', '❤️', Math.max(0, hp(foe)), _t('Enemy') + ' ' + _t('Health')); if(f.dataset.h !== fh){ f.dataset.h = fh; f.innerHTML = fh; } } }
   const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0;
   r.hidden = false;
+  { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style; ds.setProperty('--fr-top', Math.round(innerHeight / 2 - 20) + 'px'); ds.setProperty('--fr-top0', Math.round(innerHeight / 2 - 20) + 'px'); if(fb && fb.getClientRects().length) ds.setProperty('--nb-top', Math.round(fb.getBoundingClientRect().top) + 'px'); }; mk(); requestAnimationFrame(mk); }
   if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; }
   r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
 }
