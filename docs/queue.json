@@ -1764,6 +1764,48 @@
    "updated": "2026-12-19T05:08:55",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "REPRICE1219",
+   "kind": "package",
+   "branch": "reprice1219",
+   "worktree": "/home/claude/wt-reprice1219",
+   "agent": "",
+   "brief": "/home/claude/briefs/reprice1219.md",
+   "log": "/home/claude/wt-reprice1219/agent.log",
+   "status": "running",
+   "started": "2026-12-19T10:05:26",
+   "updated": "2026-12-19T10:05:26",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "TESTFIX1219",
+   "kind": "package",
+   "branch": "testfix1219",
+   "worktree": "/home/claude/wt-testfix1219",
+   "agent": "",
+   "brief": "/home/claude/briefs/testfix1219.md",
+   "log": "/home/claude/wt-testfix1219/agent.log",
+   "status": "running",
+   "started": "2026-12-19T10:05:26",
+   "updated": "2026-12-19T10:05:26",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "UIUX1-E2",
+   "kind": "package",
+   "branch": "uiux1e2",
+   "worktree": "/home/claude/wt-uiux1e2",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1e2.md",
+   "log": "/home/claude/wt-uiux1e2/agent.log",
+   "status": "running",
+   "started": "2026-12-19T10:05:27",
+   "updated": "2026-12-19T10:05:27",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
