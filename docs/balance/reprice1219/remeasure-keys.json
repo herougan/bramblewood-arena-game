@@ -1,0 +1,7 @@
+["sleepPowder=1", "poisonPowder=1", "poisonPowder=2", "paralysisPowder=1", "paralysisPowder=2",
+ "sap", "thorns=1", "thorns=2",
+ "prepare=1", "prepare=2", "huge", "tiny", "fortify={\"armor\":1}", "hype=2",
+ "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}", "arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}", "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}", "arrow={\"v\":2,\"bramble\":true}",
+ "bludgeon", "corrode=2", "counterattack", "daunt={\"v\":1,\"lasts\":\"lasting\"}", "daunt=2", "esprit={\"v\":0,\"hp\":1}", "esprit={\"v\":1,\"hp\":1}",
+ "fencing", "fletcher=1", "momentum", "pounce=4", "regen=1", "scavenge=1", "strangle=2", "sturdy", "sweep=4", "forestry=1", "kinRally=1",
+ "T:onSpawn>magnet {\"on\":\"onSpawn\",\"do\":\"magnet\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"all\"}"]

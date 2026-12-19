@@ -1,0 +1,806 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-19T03:07:59.783Z",
+ "finished": "2026-12-19T03:08:09.250Z",
+ "durationSec": 9.5,
+ "args": [],
+ "head": "ba56272c6",
+ "inputs": {
+  "measures": "docs/balance/pipeline/state/merged-measures.json",
+  "skill2Items": 231,
+  "pipelineItems": 458,
+  "mapRecordedOnly": 2330,
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": null,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": false,
+  "halfMiss": {
+   "evasive": {
+    "measured": 1.23,
+    "lo": 1.2,
+    "hi": 1.25,
+    "now": 1.18,
+    "statBase": 18.25,
+    "worth": 4.1506,
+    "from": "pipeline measures",
+    "fingerprint": "6713934e30a1"
+   },
+   "flying": {
+    "measured": 1.25,
+    "lo": 1.22,
+    "hi": 1.26,
+    "now": null,
+    "statBase": 18.25,
+    "worth": 4.5652,
+    "from": "pipeline measures",
+    "fingerprint": "6713934e30a1"
+   }
+  }
+ },
+ "counts": {
+  "skills set": 149,
+  "kept": 60,
+  "canon (curve kept)": 6,
+  "table entries changed": 121,
+  "trigger pairs": 19
+ },
+ "changed": [
+  {
+   "id": "rend",
+   "field": "value",
+   "old": "4.3^0.3",
+   "new": "2.78^0.125"
+  },
+  {
+   "id": "enfeeble",
+   "field": "value",
+   "old": "3.46",
+   "new": "3.46^-0.455"
+  },
+  {
+   "id": "harden",
+   "field": "value",
+   "old": "3.02",
+   "new": "3.02^-0.978"
+  },
+  {
+   "id": "embolden",
+   "field": "value",
+   "old": "4.7",
+   "new": "4.7^-0.617"
+  },
+  {
+   "id": "warningColours",
+   "field": "value",
+   "old": "0.9",
+   "new": "0.55"
+  },
+  {
+   "id": "excavate",
+   "field": "value",
+   "old": "4.32",
+   "new": "4.32^0.927"
+  },
+  {
+   "id": "prepare",
+   "field": "value",
+   "old": "2",
+   "new": "0.48^0.403"
+  },
+  {
+   "id": "huge",
+   "field": "value",
+   "old": "-2.59",
+   "new": "-2.27"
+  },
+  {
+   "id": "tiny",
+   "field": "value",
+   "old": "4.17",
+   "new": "2.59"
+  },
+  {
+   "id": "delivery",
+   "field": "value",
+   "old": "2.5^0.26",
+   "new": "4.29^0.26"
+  },
+  {
+   "id": "fortify",
+   "field": "value",
+   "old": "9.06",
+   "new": "11.19"
+  },
+  {
+   "id": "hype",
+   "field": "value",
+   "old": "2.25",
+   "new": "3.01"
+  },
+  {
+   "id": "encore",
+   "field": "value",
+   "old": "1.13",
+   "new": "1.98"
+  },
+  {
+   "id": "undead",
+   "field": "value",
+   "old": "2.27",
+   "new": "1.54"
+  },
+  {
+   "id": "thanatosis",
+   "field": "value",
+   "old": "2",
+   "new": "2.28"
+  },
+  {
+   "id": "acidBolt",
+   "field": "value",
+   "old": "4.15",
+   "new": "6.89^0.268"
+  },
+  {
+   "id": "ambush",
+   "field": "value",
+   "old": "0.59^1.268",
+   "new": "0.76^1.044"
+  },
+  {
+   "id": "arrow",
+   "field": "value",
+   "old": "2.89^0.886",
+   "new": "4.31"
+  },
+  {
+   "id": "avalanche",
+   "field": "value",
+   "old": "9.25^0.091",
+   "new": "9"
+  },
+  {
+   "id": "berserk",
+   "field": "value",
+   "old": "2.34^0.655",
+   "new": "1.8"
+  },
+  {
+   "id": "blind",
+   "field": "value",
+   "old": "2.25^0.36",
+   "new": "2.25^0.364"
+  },
+  {
+   "id": "bludgeon",
+   "field": "value",
+   "old": "4.85",
+   "new": "4.86"
+  },
+  {
+   "id": "boomerang",
+   "field": "value",
+   "old": "2.25",
+   "new": "2.31"
+  },
+  {
+   "id": "brittle",
+   "field": "value",
+   "old": "6.33",
+   "new": "6.33^-1.088"
+  },
+  {
+   "id": "brood",
+   "field": "value",
+   "old": "4.41^0.949",
+   "new": "4.28^0.992"
+  },
+  {
+   "id": "bulldoze",
+   "field": "value",
+   "old": "3.97^0.243",
+   "new": "3.97"
+  },
+  {
+   "id": "corrode",
+   "field": "value",
+   "old": "0.04",
+   "new": "0.0407^1.72"
+  },
+  {
+   "id": "counterattack",
+   "field": "value",
+   "old": "-0.82",
+   "new": "-0.71"
+  },
+  {
+   "id": "darksight",
+   "field": "value",
+   "old": "0.18",
+   "new": "0.52"
+  },
+  {
+   "id": "daunt",
+   "field": "value",
+   "old": "1.72^0.572",
+   "new": "2.39"
+  },
+  {
+   "id": "decay",
+   "field": "value",
+   "old": "5.77^0.254",
+   "new": "6.13"
+  },
+  {
+   "id": "electricity",
+   "field": "value",
+   "old": "2.89^0.696",
+   "new": "2.89^0.315"
+  },
+  {
+   "id": "esprit",
+   "field": "value",
+   "old": "2.27^0.572",
+   "new": "1.85"
+  },
+  {
+   "id": "expose",
+   "field": "value",
+   "old": "0.09",
+   "new": "0.19^-1.697"
+  },
+  {
+   "id": "fastForward",
+   "field": "value",
+   "old": "4.24^0.802",
+   "new": "3.02"
+  },
+  {
+   "id": "fencing",
+   "field": "value",
+   "old": "0",
+   "new": "0.09"
+  },
+  {
+   "id": "festering",
+   "field": "value",
+   "old": "0",
+   "new": "0.01"
+  },
+  {
+   "id": "fletcher",
+   "field": "value",
+   "old": "3.19",
+   "new": "3.92"
+  },
+  {
+   "id": "flying",
+   "field": "value",
+   "old": "0",
+   "new": "2.96"
+  },
+  {
+   "id": "foraging",
+   "field": "value",
+   "old": "1.42^0.993",
+   "new": "1.31^1.118"
+  },
+  {
+   "id": "freeze",
+   "field": "value",
+   "old": "2.88",
+   "new": "1.84"
+  },
+  {
+   "id": "frenzy",
+   "field": "value",
+   "old": "0.75",
+   "new": "0.4"
+  },
+  {
+   "id": "gash",
+   "field": "value",
+   "old": "0.46^1.622",
+   "new": "1.15"
+  },
+  {
+   "id": "rampart",
+   "field": "value",
+   "old": "0.49",
+   "new": "0.31"
+  },
+  {
+   "id": "greaterPoison",
+   "field": "value",
+   "old": "4.37^0.378",
+   "new": "3.69"
+  },
+  {
+   "id": "breach",
+   "field": "value",
+   "old": "4.6^0.626",
+   "new": "3.03"
+  },
+  {
+   "id": "haste",
+   "field": "value",
+   "old": "2.08",
+   "new": "2.32"
+  },
+  {
+   "id": "helmet",
+   "field": "value",
+   "old": "0.28",
+   "new": "0.15"
+  },
+  {
+   "id": "hoard",
+   "field": "value",
+   "old": "1",
+   "new": "0.43"
+  },
+  {
+   "id": "iceBolt",
+   "field": "value",
+   "old": "10.01^0.26",
+   "new": "4.04"
+  },
+  {
+   "id": "illuminate",
+   "field": "value",
+   "old": "0.81",
+   "new": "0.29"
+  },
+  {
+   "id": "inspiring",
+   "field": "value",
+   "old": "3.96^0.576",
+   "new": "3.96^0.502"
+  },
+  {
+   "id": "invisible",
+   "field": "value",
+   "old": "1.05^0.645",
+   "new": "0.48"
+  },
+  {
+   "id": "irradiated",
+   "field": "value",
+   "old": "-2",
+   "new": "-1.64"
+  },
+  {
+   "id": "loneWolf",
+   "field": "value",
+   "old": "3.68",
+   "new": "3.65"
+  },
+  {
+   "id": "lumberjack",
+   "field": "value",
+   "old": "4.85",
+   "new": "3.29"
+  },
+  {
+   "id": "meiosis",
+   "field": "value",
+   "old": "4.55",
+   "new": "4.57"
+  },
+  {
+   "id": "nova",
+   "field": "value",
+   "old": "1.25^1.017",
+   "new": "2.24"
+  },
+  {
+   "id": "nursing",
+   "field": "value",
+   "old": "2.91^0.65",
+   "new": "3.1^0.677"
+  },
+  {
+   "id": "pack",
+   "field": "value",
+   "old": "4.36^0.576",
+   "new": "4.49^0.409"
+  },
+  {
+   "id": "packLeader",
+   "field": "value",
+   "old": "0",
+   "new": "0.08"
+  },
+  {
+   "id": "perforate",
+   "field": "value",
+   "old": "6.33^0.455",
+   "new": "3.94"
+  },
+  {
+   "id": "sleepPowder",
+   "field": "value",
+   "old": "8.69^0.42",
+   "new": "8.44^0.42"
+  },
+  {
+   "id": "poisonPowder",
+   "field": "value",
+   "old": "5.46^1.037",
+   "new": "5.24^1.052"
+  },
+  {
+   "id": "paralysisPowder",
+   "field": "value",
+   "old": "10.18^0.192",
+   "new": "10.1^0.184"
+  },
+  {
+   "id": "pounce",
+   "field": "value",
+   "old": "1.55^0.93",
+   "new": "1.58^0.897"
+  },
+  {
+   "id": "puncture",
+   "field": "value",
+   "old": "4.6^0.626",
+   "new": "4.66^0.626"
+  },
+  {
+   "id": "recoil",
+   "field": "value",
+   "old": "-1.78^0.738",
+   "new": "null^0.738"
+  },
+  {
+   "id": "regen",
+   "field": "value",
+   "old": "2.3^0.333",
+   "new": "2.56^0.18"
+  },
+  {
+   "id": "remember",
+   "field": "value",
+   "old": "4.63^-1.033",
+   "new": "5.54^-0.944"
+  },
+  {
+   "id": "renewal",
+   "field": "value",
+   "old": "0.23",
+   "new": "0.05"
+  },
+  {
+   "id": "repair",
+   "field": "value",
+   "old": "2.93^0.02",
+   "new": "2.37^0.02"
+  },
+  {
+   "id": "sap",
+   "field": "value",
+   "old": "2.76",
+   "new": "2.91"
+  },
+  {
+   "id": "scar",
+   "field": "value",
+   "old": "2.45^0.478",
+   "new": "1.69"
+  },
+  {
+   "id": "scare",
+   "field": "value",
+   "old": "3.02^0.577",
+   "new": "2.83^0.341"
+  },
+  {
+   "id": "scavenge",
+   "field": "value",
+   "old": "2.99^0.227",
+   "new": "2.84"
+  },
+  {
+   "id": "shell",
+   "field": "value",
+   "old": "0.37^0.62",
+   "new": "0.81^-0.512"
+  },
+  {
+   "id": "shield",
+   "field": "value",
+   "old": "0",
+   "new": "2.95"
+  },
+  {
+   "id": "siege",
+   "field": "value",
+   "old": "0.99",
+   "new": "0.97"
+  },
+  {
+   "id": "snipe",
+   "field": "value",
+   "old": "1",
+   "new": "0.56"
+  },
+  {
+   "id": "speed",
+   "field": "value",
+   "old": "2.33^0.068",
+   "new": "4.66"
+  },
+  {
+   "id": "stealth",
+   "field": "value",
+   "old": "6.88",
+   "new": "7.59"
+  },
+  {
+   "id": "strangle",
+   "field": "value",
+   "old": "4.21^0.405",
+   "new": "2.93"
+  },
+  {
+   "id": "stunOnHit",
+   "field": "value",
+   "old": "2.51",
+   "new": "2.2"
+  },
+  {
+   "id": "sturdy",
+   "field": "value",
+   "old": "2.81",
+   "new": "3.41"
+  },
+  {
+   "id": "sweep",
+   "field": "value",
+   "old": "3.59^0.501",
+   "new": "3.45^0.56"
+  },
+  {
+   "id": "tangle",
+   "field": "value",
+   "old": "2.48",
+   "new": "2.34"
+  },
+  {
+   "id": "thorns",
+   "field": "value",
+   "old": "2.7^0.838",
+   "new": "2.78^0.879"
+  },
+  {
+   "id": "tornado",
+   "field": "value",
+   "old": "1.17^0.589",
+   "new": "1.08"
+  },
+  {
+   "id": "trap",
+   "field": "value",
+   "old": "0.4^1.247",
+   "new": "1.82^0.265"
+  },
+  {
+   "id": "trident",
+   "field": "value",
+   "old": "2.28",
+   "new": "2.56"
+  },
+  {
+   "id": "twinStrike",
+   "field": "value",
+   "old": "7.75",
+   "new": "7.9"
+  },
+  {
+   "id": "venomous",
+   "field": "value",
+   "old": "2.72^0.805",
+   "new": "2.76^0.984"
+  },
+  {
+   "id": "wave",
+   "field": "value",
+   "old": "2.15",
+   "new": "2.56"
+  },
+  {
+   "id": "weaken",
+   "field": "value",
+   "old": "2.64^0.318",
+   "new": "3.39"
+  },
+  {
+   "id": "wither",
+   "field": "value",
+   "old": "3.57^0.578",
+   "new": "3.47"
+  },
+  {
+   "id": "intimidate",
+   "field": "value",
+   "old": "2.78^0.793",
+   "new": "2.78^0.474"
+  },
+  {
+   "id": "offspring",
+   "field": "value",
+   "old": "0",
+   "new": "0.12"
+  },
+  {
+   "id": "forestry",
+   "field": "value",
+   "old": "3",
+   "new": "6.65"
+  },
+  {
+   "id": "dart",
+   "field": "value",
+   "old": "1.81",
+   "new": "1.99"
+  },
+  {
+   "id": "iceDart",
+   "field": "value",
+   "old": "2.11",
+   "new": "2.76^0.612"
+  },
+  {
+   "id": "fireDart",
+   "field": "value",
+   "old": "0.52",
+   "new": "0.56"
+  },
+  {
+   "id": "blast",
+   "field": "value",
+   "old": "10",
+   "new": "9.27"
+  },
+  {
+   "id": "action grantShield.allies",
+   "field": "value",
+   "old": 0.72,
+   "new": 0.74
+  },
+  {
+   "id": "shorthand bounty",
+   "field": "mult",
+   "old": 1.37,
+   "new": 0.92
+  },
+  {
+   "id": "shorthand kinRally",
+   "field": "mult",
+   "old": 0.49,
+   "new": 0.74
+  },
+  {
+   "id": "shorthand exploit",
+   "field": "mult",
+   "new": 0.4
+  },
+  {
+   "id": "pair onAttack>buff",
+   "field": "mult",
+   "old": 1.22,
+   "new": 1.04
+  },
+  {
+   "id": "pair onDeath>damage",
+   "field": "mult",
+   "old": 1.86,
+   "new": 0.88
+  },
+  {
+   "id": "pair onKill>gain",
+   "field": "mult",
+   "old": 0.32,
+   "new": 0.42
+  },
+  {
+   "id": "pair onReady>damage",
+   "field": "mult",
+   "old": 2.51,
+   "new": 0.8
+  },
+  {
+   "id": "pair onSpawn>drawCard",
+   "field": "mult",
+   "old": 1.11,
+   "new": 0.89
+  },
+  {
+   "id": "pair onSpawn>magnet",
+   "field": "mult",
+   "old": 1.98,
+   "new": 0.59
+  },
+  {
+   "id": "pair onAction>damage",
+   "field": "mult",
+   "old": 3.1,
+   "new": 0.85
+  },
+  {
+   "id": "pair onReady>missile",
+   "field": "mult",
+   "old": 3.86,
+   "new": 0.92
+  },
+  {
+   "id": "pair onSpawn>rend",
+   "field": "mult",
+   "old": 0.44,
+   "new": 0.91
+  },
+  {
+   "id": "pair onAttack>gain",
+   "field": "mult",
+   "old": 3.79,
+   "new": 1.03
+  },
+  {
+   "id": "pair onAttacked>gain",
+   "field": "mult",
+   "old": 1.84,
+   "new": 1.7
+  },
+  {
+   "id": "pair onAllyPlayed>grant",
+   "field": "mult",
+   "old": "-",
+   "new": 0.56
+  },
+  {
+   "id": "pair onAllyPlayed>weaken",
+   "field": "mult",
+   "old": "-",
+   "new": 1.1
+  },
+  {
+   "id": "pair onReady>buff",
+   "field": "mult",
+   "old": "-",
+   "new": 1.12
+  }
+ ],
+ "flagged": [
+  {
+   "id": "evasive multiplier",
+   "why": "measures imply x1.23 [1.2, 1.25] on stat terms of 18.25, the budget has x1.18 (an owner call: --set-const evasive=1.23)"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "record: armor=3: measured 6.5 [5.98, 7.14], the canon curve gives 4.85 (kept: two canon points fix the curve)",
+  "record: armor=4: measured 4.95 [4.64, 5.52], the canon curve gives 5.88 (kept: two canon points fix the curve)",
+  "record: armor=5: measured 5.01 [4.75, 5.58], the canon curve gives 6.83 (kept: two canon points fix the curve)",
+  "record: armor=2: measured 4.81 [4.58, 5.19], the canon curve gives 3.7 (kept: two canon points fix the curve)",
+  "record: bleed=3: measured 6.29 [5.54, 7.57], the canon curve gives 6.61 (kept: two canon points fix the curve)",
+  "record: poison=3: measured 6.26 [5.92, 7.61], the canon curve gives 6.59 (kept: two canon points fix the curve)"
+ ],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "docs/balance/pipeline/state/merged-measures.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2026-12-19-1107.json"
+}

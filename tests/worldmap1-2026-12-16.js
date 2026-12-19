@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
 ok(!/wc-mini|wc-dot/.test(app) && !fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8').includes('.wc-mini'), 'no skirmish-positions plot (wc-mini / wc-dot) in the world map code or CSS');
 ok(/body\.world-hidden \.world-edge-here/.test(fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8')), 'the here pill hides with the world');
-for(const k of ['ui.mapsk-map', 'ui.wm1-tier1', 'ui.wm1-tier2', 'ui.wm1-region1', 'ui.wm1-region2']) ok(app.includes("'" + k + "'"), k + ' used');
+for(const k of ['ui.mapsk-map', 'ui.wm1-tier1', 'ui.wm1-region1', 'ui.wm1-region2']) ok(app.includes("'" + k + "'"), k + ' used');
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
   const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
@@ -37,10 +37,11 @@ async function browser(){
         out.tierDiv = !!document.querySelector('#conquestMapList .cmi-tier'); out.tier2Chip = !!document.querySelector('#conquestMapList .conquest-map-item.tier-2'); const cn = document.querySelector('#conquestMapList .cmi-num'); out.numShown = !!cn && getComputedStyle(cn).display !== 'none';
         return out; });
       const t = `${w}px`;
-      ok(!r.plot, t + ': no plot element'); ok(r.num && r.cardNum, t + ': the number on the node and in its card'); ok(r.t1 && r.t2 && r.bands === 2 && r.paths === 2, t + ': tier classes, two band labels, two trail paths');
-      ok(r.gap2021 >= r.med * 3, `${t}: 20 -> 21 is ${r.gap2021}px vs median ${r.med}px`);
+      ok(!r.plot, t + ': no plot element'); ok(r.num && r.cardNum, t + ': the number on the node and in its card'); ok(r.t1 && r.t2 && r.bands === 1 && r.paths === 2, t + ': tier classes, no band label inside the atlas (UIUX1-D2), two trail paths');
+      ok(r.gap2021 >= r.med * 1.8 && r.gap2021 <= r.med * 2.4, // 2026-12-19 (UIUX1-D2, owner: "just separate their nodes physically by 2x & windy path")
+         `${t}: 20 -> 21 is ${r.gap2021}px vs median ${r.med}px`);
       ok(r.here && /21/.test(r.here) && r.hereTier, t + ': side nav shows Map 21 with the tier-2 cue (' + r.here + ')'); ok(r.edges.join() === '20,22', t + ': prev / next chips carry 20 and 22 (' + r.edges + ')');
-      ok(r.tierDiv && r.tier2Chip && r.numShown, t + ': map list has the 21+ divider, tier-2 chips and a visible number');
+      ok(!r.tierDiv && r.tier2Chip && r.numShown, t + ': map list has no 21+ divider, tier-2 chips and a visible number');
       ok(!errs.length, t + ': no page errors ' + errs.join('|')); await ctx.close();
     }
   } finally { await b.close(); }

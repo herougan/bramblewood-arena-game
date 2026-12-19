@@ -1,0 +1,71 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-19T03:03:29.056Z",
+ "finished": "2026-12-19T03:07:31.160Z",
+ "durationSec": 242.1,
+ "args": [
+  "--only-file",
+  "docs/balance/reprice1219/confirm-keys.json",
+  "--fights",
+  "1000",
+  "--force"
+ ],
+ "head": "ba56272c6",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "dec7bb4da761",
+  "stages": [
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "thorns=1",
+   "thorns=2",
+   "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}"
+  ]
+ },
+ "counts": {
+  "items": 3,
+  "measured": 3,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "thorns=1",
+   "field": "worth",
+   "old": "3.4698",
+   "new": "2.7757 [2.6512, 2.9546] at 1000 fights, price on carriers 2.7"
+  },
+  {
+   "id": "thorns=2",
+   "field": "worth",
+   "old": "5.6553",
+   "new": "5.1665 [4.9248, 5.4132] at 1000 fights, price on carriers 4.83"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "4.3173",
+   "new": "4.0512 [3.5289, 4.5688] at 1000 fights, price on carriers 3.39"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 3
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-19-1103.json"
+}

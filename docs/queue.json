@@ -1703,11 +1703,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/uiux1d2.md",
    "log": "/home/claude/wt-uiux1d2/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T02:43:40",
-   "updated": "2026-12-19T02:43:40",
+   "updated": "2026-12-19T12:09:21",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "POWDER2",
@@ -1773,11 +1773,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/reprice1219.md",
    "log": "/home/claude/wt-reprice1219/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T10:05:26",
-   "updated": "2026-12-19T10:05:26",
+   "updated": "2026-12-19T12:39:57",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "TESTFIX1219",
@@ -1818,6 +1818,34 @@
    "status": "running",
    "started": "2026-12-19T11:51:34",
    "updated": "2026-12-19T11:51:34",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "ROAD4160-B",
+   "kind": "package",
+   "branch": "road4160b",
+   "worktree": "/home/claude/wt-road4160b",
+   "agent": "",
+   "brief": "/home/claude/briefs/road4160b.md",
+   "log": "/home/claude/wt-road4160b/agent.log",
+   "status": "running",
+   "started": "2026-12-19T12:43:51",
+   "updated": "2026-12-19T12:43:51",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "REWARDS4160",
+   "kind": "package",
+   "branch": "rewards4160",
+   "worktree": "/home/claude/wt-rewards4160",
+   "agent": "",
+   "brief": "/home/claude/briefs/rewards4160.md",
+   "log": "/home/claude/wt-rewards4160/agent.log",
+   "status": "running",
+   "started": "2026-12-19T12:43:51",
+   "updated": "2026-12-19T12:43:51",
    "last_log_line": "",
    "review": ""
   }
