@@ -32068,7 +32068,7 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh)
   storyBossPrefetch(map.id, node);
   if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) setTimeout(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el || !el.isConnected) return;
     // the current stop stays above the dock; the topmost stop still to fight sits ~120 px under the top (the pill, and the fog tag above the fog's edge, stay clear of it)
-    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done):not(.kind-boss):not(.kind-finalboss)')].map(e=> e.getBoundingClientRect()); // the boss stop sits in the mist at the top and is not one of them
+    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, bossKey = (mapBossNode(map) || {}).key, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].filter(e=> e.dataset.lkey !== bossKey).map(e=> e.getBoundingClientRect()); // the boss stop sits in the mist at the top and is not one of them
     const topMost = Math.min(...rects.map(r=> r.top)) - mr.top, cur = el.getBoundingClientRect(), lo = (cur.bottom + 28) - (dockTop - 10);
     mainEl.scrollBy({top: Math.max(topMost - 120, lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
 }
