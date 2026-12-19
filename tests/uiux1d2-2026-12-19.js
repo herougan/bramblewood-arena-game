@@ -62,5 +62,22 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       return {band: document.querySelectorAll('.world-atlas .world-band, [role="separator"]').length, g: y(21) - y(20), n: y(20) - y(19), n2: y(19) - y(18)}; });
     ok(W.band === 0, `${w}: no separator on the world map`); ok(W.g > W.n * 1.8 && W.g < W.n * 2.3, `${w}: Map 20 -> 21 is about twice the gap (${W.g} vs ${W.n})`); }
     ok(!errs.length, `${w}: no page errors ${errs.join('|').slice(0, 200)}`); await ctx.close(); }
+  // 2026-12-19 (UIUX1-D3): at rest no stop (the boss too) sits under the pill, the bars or the dock; the XP bar and the pill never overlap
+  for(const [w, h] of [[390, 844], [1366, 860], [2560, 1300]]){
+    const ctx = await b.newContext({viewport: {width: w, height: h}, reducedMotion: 'reduce'}); await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
+    const pg = await ctx.newPage(); await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 90000});
+    await pg.waitForFunction("typeof switchTab === 'function' && typeof openMapSheet === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
+    await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); claimTutorialWin('otters'); window.deckSizeOkOrWarn = ()=> true; 1");
+    for(const id of ['m1', 'm5', 'm20', 'm36']){
+      const R = await pg.evaluate(async (id)=>{ const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.showCoachTip = ()=>{};
+        const m = CONQUEST_MAPS.find(x=> x.id === id); if(!m) return null; switchTab('play'); playSubTab = 'conquest'; conquestSelectedMap = id; conquestWorldView = false; conquestDockScrolled = null; renderPlay(); await sleep(3200);
+        const hit = (a, c)=> a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top, bars = ['.topbar-wrap', '#cqMapPill', '#mapDock', '#nav3Tabs'].map(q=> document.querySelector(q)).filter(e=> e && e.getClientRects().length).map(e=> [q => q, e.getBoundingClientRect()][1]);
+        const bad = [...document.querySelectorAll('#conquestCanvas .map-node:not(.map-node-hidden), #mapBoss')].filter(e=> e.getClientRects().length && e.getBoundingClientRect().width > 0).filter(e=> { const r = e.getBoundingClientRect(); return bars.some(b=> hit(r, b)); }).map(e=> e.dataset.lkey || e.id);
+        return {bad, trail: !!document.querySelector('.cq-trail'), boss: !!document.querySelector('#mapBoss')}; }, id);
+      ok(!R || R.trail, `${w}: ${id}: the trail shows`); if(R && R.trail) ok(!R.bad.length, `${w}: ${id}: no stop under the pill, bars or dock (${R.bad})`); }
+    const X = await pg.evaluate(async ()=>{ const sleep = ms=> new Promise(r=> setTimeout(r, ms)); conquestSelectedMap = 'm5'; renderPlay(); await sleep(1500);
+      const pl = document.getElementById('cqMapPill'); if(!pl || !pl.getClientRects().length) return {none: true}; localStorage.setItem('bramblewood_xp', JSON.stringify({xp: 50})); pl1XpPending = {from: -5, at: Date.now()}; window.xpBarReady = ()=> true; window.loadXp = ()=> ({xp: 50}); pl1XpOnMapShow(); const el = document.querySelector('.pl1-xp-float'); if(!el) return {noBar: true};
+      const q = el.getBoundingClientRect(), a = {left: q.left, right: q.right, top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight}, c = pl.getBoundingClientRect(); el.remove(); /* layout box: the entry animation shifts the painted one */ return {over: a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top}; });
+    ok(X.none || (!X.noBar && !X.over), `${w}: the XP bar and the pill do not overlap ${JSON.stringify(X)}`); await ctx.close(); }
   await b.close(); console.log(fail ? `uiux1d2: ${fail} failed of ${n}` : `uiux1d2: ${n} checks passed`); process.exit(fail ? 1 : 0);
 })();
