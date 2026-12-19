@@ -2825,11 +2825,11 @@
     ],
     "animal": "badger",
     "art": "art/cards/badger-berserker.png",
-    "creatorNote": "2026-10-17 (balance pass): 6/14 -> 5/14 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 5/14 -> 5/12 (above its band (52-75%); 90% -> 82.5% at 40 games). 2026-10-19 (card pass, package CB): 5/12 -> 3/12 (above its rare band (52-75%); 94.8% -> 68.3% at 400 games, band 52-75%); source: 22-3 Frozen Lava Flow (skirmish, The Rimefire Caldera) (it fights there; 7 fight(s) field it). 2026-10-19 retune (v5 L/10): was 3/12 (well under: 2A+H+S 46.6% -> 66.8% of N 39.68). 2026-10-19 halve (BF5): was 4/18. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/8. 2026-10-21 human pass I (owner's hub skill costs): 3/14 -> 3/12. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 3/12 -> 4/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/14 -> 4/16. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): On Attacked +0/+1 self (was {}); Health 16 -> 15 (SKILLVAR1-2 a); levelBonus re-fit (LVL10 generator). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): Health -1; 4/15 -> 4/14, 101.3% -> 97.7%; levelBonus re-fit. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/14 -> 4/14 (Level 10 5/20 -> 5/19); use L1 98% L3 91% L10 96%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/14 -> 4/13 (Level 10 5/19 -> 5/19); use L1 96% L3 89% L10 97%. 2026-12-06 (NAME1): first sighting of badger; was Badger Berserker. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Injured carrier of Rimefire Springs (the hurt come to heal) (effects {\"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]} -> {\"injured\": 1, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): it is on The Ice Hollow's list (Map 23), before Injured's map: no Injured (effects {\"injured\": 1, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]} -> {\"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]}).",
+    "creatorNote": "2026-10-17 (balance pass): 6/14 -> 5/14 (win-rate: above its band (52-75%)). 2026-10-18 (balance pass 2): 5/14 -> 5/12 (above its band (52-75%); 90% -> 82.5% at 40 games). 2026-10-19 (card pass, package CB): 5/12 -> 3/12 (above its rare band (52-75%); 94.8% -> 68.3% at 400 games, band 52-75%); source: 22-3 Frozen Lava Flow (skirmish, The Rimefire Caldera) (it fights there; 7 fight(s) field it). 2026-10-19 retune (v5 L/10): was 3/12 (well under: 2A+H+S 46.6% -> 66.8% of N 39.68). 2026-10-19 halve (BF5): was 4/18. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 2/8. 2026-10-21 human pass I (owner's hub skill costs): 3/14 -> 3/12. 2026-10-22 BF8 (Bounty off, Tide light bonus off, Blinding priced, Purblind x0.7): 3/12 -> 4/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 4/14 -> 4/16. 2026-12-01 (MAPORDER1-E): SKILLVAR1-1 a line (owner 12-01): On Attacked +0/+1 self (was {}); Health 16 -> 15 (SKILLVAR1-2 a); levelBonus re-fit (LVL10 generator). 2026-12-01 (MAPORDER1-E): re-fit to its map's budget (MAPORDER1-D pending list; design first: skills, then stats): Health -1; 4/15 -> 4/14, 101.3% -> 97.7%; levelBonus re-fit. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/14 -> 4/14 (Level 10 5/20 -> 5/19); use L1 98% L3 91% L10 96%. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/14 -> 4/13 (Level 10 5/19 -> 5/19); use L1 96% L3 89% L10 97%. 2026-12-06 (NAME1): first sighting of badger; was Badger Berserker. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Injured carrier of Rimefire Springs (the hurt come to heal) (effects {\"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]} -> {\"injured\": 1, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): it is on The Ice Hollow's list (Map 23), before Injured's map: no Injured (effects {\"injured\": 1, \"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]} -> {\"triggers\": [{\"amount2\": 1, \"do\": \"buff\", \"on\": \"onAttacked\", \"who\": \"self\"}]}). 2026-12-19 (REWARDS4160): source pack -> map mi 17-A-3: the skirmish-exclusive first-clear card of the map (a card of its list in the fight's deck).",
     "source": {
-      "kind": "pack",
-      "tier": 6,
-      "map": "mi"
+      "kind": "map",
+      "id": "mi",
+      "node": "17-A-3"
     },
     "levelBonus": {
       "4": {
@@ -8597,8 +8597,9 @@
     "uuid": "32b4e458-58dd-4fe4-9235-d162a1dc9a87",
     "dmgType": "heat",
     "source": {
-      "kind": "pack",
-      "tier": 1
+      "kind": "map",
+      "id": "m22",
+      "node": "22-5"
     },
     "rarity": "uncommon",
     "species": [
@@ -8606,7 +8607,7 @@
     ],
     "animal": "crab",
     "art": "art/cards/sulfur-vent-crab.png",
-    "creatorNote": "2026-10-17 (balance pass): 1/9 -> 1/8 (rework: above its band (45-68%); Crab Claws instead of Fork). 2026-10-18 (balance pass 2): 1/8 -> 1/7 (above its band (45-68%); 77.5% -> 72.5% at 40 games). 2026-10-19 retune (v5 L/10): was 1/7 (well under: 2A+H+S 53.5% -> 73.5% of N 29.97). 2026-10-21 (BF5, two skills at most): cut tide, molting; keeps thorns + crabClaws. 2026-10-19 halve (BF5): was 2/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/9 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 3/3. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 3/3 -> 4/4. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 4/4 (cap-1 use 0.94 of N under 2A + H, 1.05 under 3A + H, now 1). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m11:20-7 (was magma-wraith: on no list (cut by THEME4)); a new card of that map, picked at random (seeded) inside the fight's superrare cap 2026-11-18 (DATAFIX): source pack m7 tier 2 -> map m11 20-7 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-02 (NEWCARDS4): leaves m11 (Map 32) special for Fire-chaser Beetle (BIOAUDIT1 biome fit: a deep-sea vent crab (marine)). 2026-12-02 (NEWCARDS4): its reward m11 20-7 went to the card that took its place (BIOAUDIT1); on no built list: out of play, waits for a later run (source was {\"kind\":\"map\",\"id\":\"m11\",\"node\":\"20-7\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/3 -> 2/8 (Level 10 4/8 -> 3/11); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 100% L3 93% L10 107%!.",
+    "creatorNote": "2026-10-17 (balance pass): 1/9 -> 1/8 (rework: above its band (45-68%); Crab Claws instead of Fork). 2026-10-18 (balance pass 2): 1/8 -> 1/7 (above its band (45-68%); 77.5% -> 72.5% at 40 games). 2026-10-19 retune (v5 L/10): was 1/7 (well under: 2A+H+S 53.5% -> 73.5% of N 29.97). 2026-10-21 (BF5, two skills at most): cut tide, molting; keeps thorns + crabClaws. 2026-10-19 halve (BF5): was 2/11. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 1/6. 2026-10-21 (TR, owner HB2-1: Flying, Tide, Diurnal and Nocturnal don't count toward two skills): tide back (BF5 cut it only because one of these counted). 2026-10-21 TR (re-fit by formula): was 2/9 (flag: its skills leave no room; at the floor of its shape, skills kept). 2026-10-21 human pass I (owner's hub skill costs): 1/1 -> 3/3. 2026-10-23 BF11 (cap 2 = 2x(N/3)^2, Thorns 1.25, Bulwark 6): 3/3 -> 4/4. 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 4/4 (cap-1 use 0.94 of N under 2A + H, 1.05 under 3A + H, now 1). 2026-11-02 BAL9 rewards: the skirmish-exclusive reward of m11:20-7 (was magma-wraith: on no list (cut by THEME4)); a new card of that map, picked at random (seeded) inside the fight's superrare cap 2026-11-18 (DATAFIX): source pack m7 tier 2 -> map m11 20-7 (reward slots moved to cards new on their map, rarities at the list's cap; rewards-pass, bal9 JJ12). 2026-12-02 (NEWCARDS4): leaves m11 (Map 32) special for Fire-chaser Beetle (BIOAUDIT1 biome fit: a deep-sea vent crab (marine)). 2026-12-02 (NEWCARDS4): its reward m11 20-7 went to the card that took its place (BIOAUDIT1); on no built list: out of play, waits for a later run (source was {\"kind\":\"map\",\"id\":\"m11\",\"node\":\"20-7\"}). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 4/3 -> 2/8 (Level 10 4/8 -> 3/11); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 100% L3 93% L10 107%!. 2026-12-19 (REWARDS4160): source pack -> map m22 22-5: the skirmish-exclusive first-clear card of the map (a card of its list in the fight's deck).",
     "levelBonus": {
       "7": {
         "attack": 1,
@@ -27510,13 +27511,13 @@
     },
     "rarity": "common",
     "source": {
-      "kind": "pack",
-      "tier": 6,
-      "map": "mcm"
+      "kind": "map",
+      "id": "mcm",
+      "node": "26-5"
     },
     "flavor": "Third cup. Fourth? Who is counting. Not the chipmunk.",
     "art": "art/cards/buzzed-chipmunk.png",
-    "creatorNote": "2026-10-19 retune (v5 L/10): was 3/7 (well under: 2A+H+S 32.1% -> 65.6% of N 41.85). 2026-10-19 halve (BF5): was 6/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/7. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 3/15 -> 3/14. 2026-10-27 ENG11 (owner K2): Coffee 2 is the new Coffee (acts twice every 2nd turn it acts, then Stunned a round); re-fit by the formula: 3/14 holds (x1 20.75 of N 20.94). 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/14 (cap-1 use 0.99 of N under 2A + H, 1 under 3A + H, now 0.96). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/13 -> 4/10 (Level 10 4/18 -> 5/15); use L1 96% L3 89% L10 97%.",
+    "creatorNote": "2026-10-19 retune (v5 L/10): was 3/7 (well under: 2A+H+S 32.1% -> 65.6% of N 41.85). 2026-10-19 halve (BF5): was 6/15. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/7. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 3/15 -> 3/14. 2026-10-27 ENG11 (owner K2): Coffee 2 is the new Coffee (acts twice every 2nd turn it acts, then Stunned a round); re-fit by the formula: 3/14 holds (x1 20.75 of N 20.94). 2026-10-31 BUDGET2 re-fit (3A + H, N x 1.13; owner RECOST1-6): was 3/14 (cap-1 use 0.99 of N under 2A + H, 1 under 3A + H, now 0.96). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/13 -> 4/10 (Level 10 4/18 -> 5/15); use L1 96% L3 89% L10 97%. 2026-12-19 (REWARDS4160): source pack -> map mcm 26-5: the skirmish-exclusive first-clear card of the map (a card of its list in the fight's deck).",
     "levelBonus": {
       "4": {
         "health": 2
@@ -47230,11 +47231,11 @@
     "uuid": "57379f50-7d0e-5143-a80d-a19af2074967",
     "art": "art/cards/static-fennec.png",
     "source": {
-      "kind": "pack",
-      "tier": 7,
-      "map": "msn"
+      "kind": "map",
+      "id": "msn",
+      "node": "30-5"
     },
-    "creatorNote": "2026-10-26 (package CONTENT3) placed in Pack 3, md: The Glass Dunes (Map 18), the Sandstorm map: Storm (electricity-empowered) and Dry (it sees through the blinding Sandstorm) (C4). Fit: the formula line on its 3:8 shape, 3/9 (99% of N 20.99, S 5.8). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/9 (Level 10 3/13 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 107%! L3 100% L10 91%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Electric Blast carrier of Storm Night (static in its fur), placed from no list (effects {\"dry\": true, \"storm\": true} -> {\"dry\": true, \"shockBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msn list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 105%! L3 98% L10 87% -> L1 87% L3 81% L10 74%; 3/9 -> 2/7 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS): its own skills back (a thematic example card / the game's Storm card, pinned by the tests); it stays on its new list.",
+    "creatorNote": "2026-10-26 (package CONTENT3) placed in Pack 3, md: The Glass Dunes (Map 18), the Sandstorm map: Storm (electricity-empowered) and Dry (it sees through the blinding Sandstorm) (C4). Fit: the formula line on its 3:8 shape, 3/9 (99% of N 20.99, S 5.8). 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/9 -> 3/9 (Level 10 3/13 -> 3/12); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 107%! L3 100% L10 91%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Electric Blast carrier of Storm Night (static in its fur), placed from no list (effects {\"dry\": true, \"storm\": true} -> {\"dry\": true, \"shockBlast\": 1}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the msn list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 105%! L3 98% L10 87% -> L1 87% L3 81% L10 74%; 3/9 -> 2/7 (skills and their levels kept). 2026-12-12 (SKMAP1-CARDS): its own skills back (a thematic example card / the game's Storm card, pinned by the tests); it stays on its new list. 2026-12-19 (REWARDS4160): source pack -> map msn 30-5: the skirmish-exclusive first-clear card of the map (a card of its list in the fight's deck).",
     "levelBonus": {
       "4": {
         "health": 1
@@ -56625,11 +56626,11 @@
     },
     "art": "art/cards/common-eider.png",
     "source": {
-      "kind": "pack",
-      "tier": 6,
-      "map": "m6"
+      "kind": "map",
+      "id": "m6",
+      "node": "17-2"
     },
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3a, the plan's needed card for m6/mif): *Somateria mollissima*; Level 1 2/7, Level 10 from its table. 2026-12-18 (CARDFIXB): Level 7 step: Shield for 3 neighbours (a trigger number the table cannot grow) -> +1 Health."
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (BIOME2-C section 3a, the plan's needed card for m6/mif): *Somateria mollissima*; Level 1 2/7, Level 10 from its table. 2026-12-18 (CARDFIXB): Level 7 step: Shield for 3 neighbours (a trigger number the table cannot grow) -> +1 Health. 2026-12-19 (REWARDS4160): source pack -> map m6 17-2: the skirmish-exclusive first-clear card of the map (a card of its list in the fight's deck)."
   },
   {
     "id": "bowhead-whale",
@@ -56842,12 +56843,12 @@
         "attack": 1
       }
     },
-    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a barrel-shaped pelagic tunicate that buds long chains of clones: Swarm (the chain), Evasive learnt early (it is almost invisible in open water), Tide. Sized for Map 15 (Salpa / Thalia). 2026-12-06 (BIOME2-C): checked at the Pack-start map of its home (Pack 2 / 3 start): inside both caps, Level 1 70-86%, Level 10 89-98%. 2026-12-10 (RD2, owner 12-10 00:23 \"reassign ALL the cards\"): joins The Open Blue (mj), your 12-08 sheet's list; source: a basic-pack card as its neighbours there (pack tier 2). 2026-12-11 (TESTDEBT1): awaitingSource cleared (RD2 gave it its basic-pack source and left the flag on; Rainmaker Frog, Scree Goat and Chilli Parrot, placed the same way, carry none). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 58% L3 66% L10 74% -> L1 62% L3 70% L10 77%; 2/6 -> 2/7 (skills and their levels kept).",
+    "creatorNote": "2026-12-06 (BIOME2-C): new card (owner 12-06 02:53 \"Cards: Entoniscid Isopods / Salp / Myxozoa / Polypodium hydriforme / Echinoids / Dendrogaster\"; earlier \"You design all. But the 3 new cards are in general - may not necessarily be assigned now.\"): unplaced, on no map list, pack or reward; a barrel-shaped pelagic tunicate that buds long chains of clones: Swarm (the chain), Evasive learnt early (it is almost invisible in open water), Tide. Sized for Map 15 (Salpa / Thalia). 2026-12-06 (BIOME2-C): checked at the Pack-start map of its home (Pack 2 / 3 start): inside both caps, Level 1 70-86%, Level 10 89-98%. 2026-12-10 (RD2, owner 12-10 00:23 \"reassign ALL the cards\"): joins The Open Blue (mj), your 12-08 sheet's list; source: a basic-pack card as its neighbours there (pack tier 2). 2026-12-11 (TESTDEBT1): awaitingSource cleared (RD2 gave it its basic-pack source and left the flag on; Rainmaker Frog, Scree Goat and Chilli Parrot, placed the same way, carry none). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): under L1 58% L3 66% L10 74% -> L1 62% L3 70% L10 77%; 2/6 -> 2/7 (skills and their levels kept). 2026-12-19 (REWARDS4160): source pack -> map mj 10-A-2: the skirmish-exclusive first-clear card of the map (a card of its list in the fight's deck).",
     "art": "art/cards/salp.png",
     "source": {
-      "kind": "pack",
-      "tier": 3,
-      "map": "m2"
+      "kind": "map",
+      "id": "mj",
+      "node": "10-A-2"
     }
   },
   {
