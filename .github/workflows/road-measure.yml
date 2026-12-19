@@ -73,6 +73,7 @@ jobs:
           node tools/skirmish_pass.js measure "$GAMES" "${{ matrix.shard }}" "$NSHARDS" --maxmap="$MAXMAP" --tag="$TAG" \
             --seed=$SEED ${ONLY:+--only=$ONLY} $ARGS
           touch "docs/balance/skirmish-pass-$TAG.jsonl"
+          echo "BEGIN-SHARD-ROWS $TAG"; cat "docs/balance/skirmish-pass-$TAG.jsonl"; echo "END-SHARD-ROWS" # ROAD4160-B scratch only: rows in each shard's log (merge jobs queue behind other packages)
           mkdir -p part && mv "docs/balance/skirmish-pass-$TAG.jsonl" "part/${{ matrix.shard }}.jsonl"
       - uses: actions/upload-artifact@v4
         with:
