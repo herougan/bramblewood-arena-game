@@ -6060,6 +6060,16 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     paralysisPowder: {element:'paralysis', status:'stun'},
   };
   const POWDER_KEYS = Object.keys(POWDERS);
+  function powderFront3(players, pid, c){
+    const myCols = combatColumnsOf(players[pid]), enemyCols = ritualOut(combatColumnsOf(players[otherId(pid)]));
+    let myCol = null; Object.keys(myCols).forEach(k=>{ const e = myCols[k]; if(e.kind === 'card' && e.card.uid === c.uid) myCol = Number(k); });
+    if(myCol === null && slotMode && Number.isInteger(c.slot) && reserveRowOf(players[pid], c)) myCol = c.slot;
+    if(myCol === null) return [];
+    const L = prongLanes(myCols, enemyCols, myCol), out = [];
+    (L.integer ? [L.at(0), L.left, L.right] : [L.left, L.right]).forEach(col=>{ const en = col != null ? enemyCols[col] : null, u = en && en.kind === 'card' ? en.card : null;
+      if(u && u.hp > 0 && !u.gap && !u.cageOf && !out.includes(u)) out.push(u); });
+    return out;
+  }
   const SKNEW1_BLAST = {blast:'iceBolt', fireBlast:'fireBolt', waterBlast:'waterBolt', poisonBlast:'poisonBolt', shockBlast:'shockBolt'}, SKNEW1_BLAST_KEYS = Object.keys(SKNEW1_BLAST);
   function applyShotStatus(kind, n, c, src, side, tSide, events, aStat){
     if(!c || !(c.hp > 0)) return;
@@ -6141,8 +6151,9 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           shots.push(Object.assign({}, base, {at: aim})); besideOf(enemy, aim).filter(x=> x && x.hp > 0 && !x.cageOf).forEach(x=> shots.push(Object.assign({}, base, {at: x, noPull: true}))); });
         if(wantB && fx.spitfire){ const foes = liveFoesOf(enemy).filter(x=> !isInvisible(x, c)), n = w2N(def, 'spitfire');
           shots.push({amount:n, n, dmgType:'heat', bolt:'fire', boltKey:'spitfire', spitfire:true, at: foes.length ? foes[Math.floor(rnd()*foes.length)] : 'hq'}); }
-        if(wantP && liveFoesOf(enemy).length) POWDER_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return;
-          shots.push({amount: 0, n, dmgType: POWDERS[k].dmgType || 'poison', powder: POWDERS[k].element, powderKey: k, status: POWDERS[k].status}); });
+        if(wantP && liveFoesOf(enemy).length && POWDER_KEYS.some(k=> Number(fx[k]) > 0 || fx[k] === true)){ const f3 = powderFront3(players, pid, c); POWDER_KEYS.forEach(k=>{ const n = Number(fx[k]) || (fx[k] === true ? 1 : 0); if(!(n > 0)) return;
+          const puff = {amount: 0, n, dmgType: POWDERS[k].dmgType || 'poison', powder: POWDERS[k].element, powderKey: k, status: POWDERS[k].status};
+          if(f3.length) f3.forEach((u, i)=> shots.push(Object.assign({}, puff, {at: u, noPull: true, front3: i, front3n: f3.length}))); else shots.push(puff); }); }
         if(shots.length && c.invisible > 0){ c.invisible = 0; if(recordEvents && events) events.push({type:'statusEnd', status:'invisible', side:sideOf(pid), uid:c.uid, defId:c.defId, attacked:true}); }
         let hw2 = null; const hwTwice = ()=> hw2 == null ? (hw2 = headwindTwice(c, pid, sideOf(pid), events)) : hw2;
         if(wantA && fx.snipe){ const opp0 = opposingCardOf(players, pid, c); if(!(opp0 && opp0.card && opp0.card.hp>0)){
@@ -6155,7 +6166,7 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(shots.length && hwTwice()) shots.push(...shots.map(x=> Object.assign({}, x)));
         if(shots.length && fx.doubleTime && !quietStills(c, sideOf(pid), events, 'doubleTime')) shots.push(...shots.map(x=> Object.assign({}, x)));
         if(shots.length && fx.coffee && c._coffeeShot !== combatNo && coffeeRound(c, sideOf(pid), events)){ c._coffeeShot = combatNo; if(!coffeeStill(c, sideOf(pid), events)) shots.push(...shots.map(x=> Object.assign({}, x))); }
-        shots.forEach(shot=>{
+        shots.forEach((shot, si)=>{
           if(!(c.hp > 0)) return;
           let target;
           if(shot.at === 'hq') target = {kind:'hq'};
@@ -6166,8 +6177,10 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
           if(shot.powder && target.kind !== 'card') return;
           const pulled = (shot.volley || shot.noPull) ? null : lastShotPull; lastShotPull = null;
           const tEv = {side: sideOf(pid), defId: c.defId, uid: c.uid, targetSide: sideOf(otherId(pid)), targetUid: target.kind==='card' ? target.card.uid : null, targetDefId: target.kind==='card' ? target.card.defId : null, amount: (shot.bolt || shot.powder) ? shot.n : shot.amount, guardianRedirect: pulled === 'guardian' || undefined, taunted: pulled === 'taunt' || undefined};
-          if(recordEvents && events) events.push(shot.powder ? Object.assign({type:'powder', element: shot.powder, key: shot.powderKey}, tEv)   : shot.bolt ? Object.assign({type:'bolt', element: shot.bolt, key: shot.boltKey, blast: shot.blast || undefined  }, tEv)
+          if(recordEvents && events && !shot._evOut) events.push(shot.powder ? Object.assign({type:'powder', element: shot.powder, key: shot.powderKey, front3: shot.front3, front3n: shot.front3n  }, tEv)   : shot.bolt ? Object.assign({type:'bolt', element: shot.bolt, key: shot.boltKey, blast: shot.blast || undefined  }, tEv)
             : Object.assign({type:'arrow', fire: !!shot.fire, ice: shot.ice || undefined, twin: shot.twin || undefined, volley: shot.volley || undefined, bola: shot.bola || undefined  , lasso: shot.lasso || undefined  , serrated: shot.serrated || undefined, poison: shot.poisonArrow || undefined  }, tEv));
+          if(recordEvents && events && shot.powder && shot.front3 === 0) for(let j = si + 1; j < shots.length && shots[j].front3 > 0 && shots[j].powderKey === shot.powderKey; j++){ const sh = shots[j], u = sh.at; if(!(u && u.hp > 0)) continue; sh._evOut = true;
+            events.push(Object.assign({type:'powder', element: sh.powder, key: sh.powderKey, front3: sh.front3, front3n: sh.front3n}, tEv, {targetUid: u.uid, targetDefId: u.defId, amount: sh.n, guardianRedirect: undefined, taunted: undefined})); }
           fired = true;
           if(eng28DarkShotMiss(c, pid, target)){ if(recordEvents && events) events.push({type:'blindMiss', side:sideOf(pid), attDefId:c.defId, attUid:c.uid, targetKind:target.kind, targetUid: target.kind === 'card' && target.card ? target.card.uid : undefined, night:true, ranged:true, eng28:true}); return; }
           if(helmetDeflects(target, sideOf(otherId(pid)), events)) return;
@@ -25235,7 +25248,7 @@ const POWDER1 = new Map();
 M.powderPuff = function(from, to, o){
   o = o || {}; const g = G(), P = PWD[o.element] || PWD.sleep, sp = speedOf(o), total = Math.max(180, o.total == null ? Math.round(560/sp) : o.total), h = {missed:false};
   if(!g || !from || !to || RM()){ const p = wait(total); p.miss = ()=>{}; return p; }
-  if(o.uid != null){ POWDER1.set(String(o.uid), {h, t:Date.now()}); if(POWDER1.size > 24) POWDER1.delete(POWDER1.keys().next().value); }
+  if(o.uid != null){ POWDER1.set(String(o.uid) + '>' + o.targetUid, {h, t:Date.now()}); if(POWDER1.size > 24) POWDER1.delete(POWDER1.keys().next().value); }
   const p = new Promise(res=>{ if(!from.isConnected || !to.isConnected){ res(); return; }
     const A = centre(tileOf(from)), T = aimOf(to); let ux = T.x - A.x, uy = T.y - A.y; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
     const a = {x:A.x + ux*Math.min(A.w, A.h)*.3, y:A.y + uy*Math.min(A.w, A.h)*.3}, b = {x:T.x - ux*T.c.w*.08, y:T.y - uy*T.c.h*.08}, shake = Math.min(160, total*.3), fly = total - shake;
@@ -25248,7 +25261,7 @@ M.powderPuff = function(from, to, o){
         const c = {x:(a.x + end.x)/2 - uy*side, y:(a.y + end.y)/2 + ux*side - 10}, st = {t:0};
         g.to(st, {t:1, duration:fly/1000, delay:lag, ease:'sine.inOut', onUpdate:()=>{ const q = qb(a, c, end, st.t); g.set(e, {x:q.x, y:q.y + Math.sin(st.t*7 + i)*3}); },
           onComplete:()=> g.to(e, {opacity:0, scale:h.missed ? .3 : 1.8, duration:.22, onComplete:()=> kill(e)})}); }, shake); }
-    later(()=>{ if(h.missed || !to.isConnected){ res(); return; } snd('sporePuff', o.element);
+    later(()=>{ if(h.missed || !to.isConnected){ res(); return; } if(!o.quiet) snd('sporePuff', o.element);
       for(let i = 0; i < 3; i++){ const c = bit('fxh-cloud ' + P.cls, '', b.x + (i - 1)*14, b.y + rnd(-5, 5), {scale:.3, opacity:.95});
         g.to(c, {scale:rnd(1.4, 1.9), opacity:0, y:'-=' + rnd(6, 14), duration:.7, delay:i*.06, ease:'power1.out', onComplete:()=> kill(c)}); }
       if(P.glyph) for(let i = 0; i < 3; i++){ const z = bit('fxh-zz', P.glyph, b.x + 8 + i*7, b.y - 6, {scale:.5 + i*.15, opacity:0});
@@ -25275,12 +25288,12 @@ css('powder1', `
 M.powder1Event = (ev, env)=> powder1Event(ev, env);
 function powder1Event(ev, env){
   const T = ev.type;
-  if(T === 'evaded' && ev.ranged && ev.attUid != null){ const k = String(ev.attUid), b = POWDER1.get(k); if(b){ POWDER1.delete(k); if(Date.now() - b.t < 1500) b.h.missed = true; } return; }
+  if(T === 'evaded' && ev.ranged && ev.attUid != null){ const k = String(ev.attUid) + '>' + ev.targetUid, b = POWDER1.get(k); if(b){ POWDER1.delete(k); if(Date.now() - b.t < 1500) b.h.missed = true; } return; }
   if(T === 'powder' && (!env.fxAtLeast('low') || env.reduced)){
-    if(!(typeof document !== 'undefined' && document.hidden)) setTimeout(()=>{ try{ snd('sporePuff', ev.element); }catch(e){} }, Math.round(560/Math.max(1, (env.match && env.match.speedMult) || 1))); return; }
+    if(!(ev.front3 > 0)   && !(typeof document !== 'undefined' && document.hidden)) setTimeout(()=>{ try{ snd('sporePuff', ev.element); }catch(e){} }, Math.round(560/Math.max(1, (env.match && env.match.speedMult) || 1))); return; }
   if(T !== 'powder') return;
   const from = env.el(ev.uid), to = ev.targetUid != null ? env.el(ev.targetUid) : null; if(!from || !to) return;
-  M.powderPuff(from, to, {element: ev.element, uid: ev.uid, speed: Math.max(1, (env.match && env.match.speedMult) || 1)});
+  M.powderPuff(from, to, {element: ev.element, uid: ev.uid, targetUid: ev.targetUid, quiet: ev.front3 > 0  , speed: Math.max(1, (env.match && env.match.speedMult) || 1)});
 }
 const isMine = side=>{ try{ if(typeof trSideMine === 'function') return !!trSideMine(side); }catch(e){} return side === 'A'; };
 const pillOf = (res, side)=> document.getElementById('hud' + res + 'Pill' + (isMine(side) ? '' : 'Enemy')) || document.getElementById(isMine(side) ? 'fieldResMine' : 'fieldResEnemy') || hq(side);
@@ -27781,7 +27794,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=7280c0444d", "es": "assets/lang/es.js?v=daa1e6b167", "fr": "assets/lang/fr.js?v=b57f47cd68", "id": "assets/lang/id.js?v=1392e50011", "it": "assets/lang/it.js?v=e96e56947a", "ja": "assets/lang/ja.js?v=24aefe2c2a", "ko": "assets/lang/ko.js?v=a06935aa4e", "pt": "assets/lang/pt.js?v=78f82e349b", "ta": "assets/lang/ta.js?v=810ea19b65", "tl": "assets/lang/tl.js?v=7286afc173", "zh-Hans": "assets/lang/zh-Hans.js?v=cc6824afb7", "zh-Hant": "assets/lang/zh-Hant.js?v=d058691b21"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=d3ca503a10", "es": "assets/lang/es.js?v=e010e9548d", "fr": "assets/lang/fr.js?v=e7e5a64d39", "id": "assets/lang/id.js?v=d6add32961", "it": "assets/lang/it.js?v=9e6cf4be74", "ja": "assets/lang/ja.js?v=db77c62992", "ko": "assets/lang/ko.js?v=22b93105f3", "pt": "assets/lang/pt.js?v=58b50b1a10", "ta": "assets/lang/ta.js?v=fe6cb4f2d9", "tl": "assets/lang/tl.js?v=12b560d1c4", "zh-Hans": "assets/lang/zh-Hans.js?v=6b5d04b621", "zh-Hant": "assets/lang/zh-Hant.js?v=57b6eaeefc"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -31615,15 +31628,15 @@ const TEXT =  {
   "ui.skn-sleep-powder": "Sleeping Powder",
   "ui.skn-poison-powder": "Poison Powder",
   "ui.skn-powder": "Powder",
-  "ui.sk-sleep-powder": "Each turn, after the arrows: Sleep {n} on the enemy in front or nearest, if awake. No damage.",
-  "ui.sk-poison-powder": "Each turn, after the arrows: {n} Poison on the enemy in front or nearest. No damage.",
-  "ui.sk-powder-family-codex": "All powders together count as one skill. Powders puff at Speed -1, after the arrows. Evasive dodges half; Flying doesn't.",
+  "ui.sk-sleep-powder": "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.",
+  "ui.sk-poison-powder": "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.",
+  "ui.sk-powder-family-codex": "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.",
   "ui.powder-log-sleep": "{name} puffs Sleeping Powder at {target}. 💤",
   "ui.powder-log-poison": "{name} puffs Poison Powder at {target}. ☠️",
   "ui.nav1-dungeons-raids": "Dungeons & Raids",
   "ui.nav1-shop-tabs": "Shop sections",
   "ui.skn-paralysis-powder": "Paralysis Powder",
-  "ui.sk-paralysis-powder": "Each turn, after the arrows: Stun {n} on the enemy in front or nearest, if not stunned. No damage.",
+  "ui.sk-paralysis-powder": "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.",
   "ui.powder-log-paralysis": "{name} puffs Paralysis Powder at {target}. 💫",
   "ui.skn-rend": "Rend",
   "ui.sk-rend": "Its hits make the target Fragile (takes double) for {n} rounds.",
