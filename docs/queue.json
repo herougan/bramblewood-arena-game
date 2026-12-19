@@ -1848,6 +1848,34 @@
    "updated": "2026-12-19T13:30:40",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "LVLCAP1",
+   "kind": "package",
+   "branch": "lvlcap1",
+   "worktree": "/home/claude/wt-lvlcap1",
+   "agent": "",
+   "brief": "/home/claude/briefs/lvlcap1.md",
+   "log": "/home/claude/wt-lvlcap1/agent.log",
+   "status": "running",
+   "started": "2026-12-19T13:34:15",
+   "updated": "2026-12-19T13:34:15",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "UIUX1-D3",
+   "kind": "package",
+   "branch": "uiux1d3",
+   "worktree": "/home/claude/wt-uiux1d3",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1d3.md",
+   "log": "/home/claude/wt-uiux1d3/agent.log",
+   "status": "running",
+   "started": "2026-12-19T13:34:15",
+   "updated": "2026-12-19T13:34:15",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
