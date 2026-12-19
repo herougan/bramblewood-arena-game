@@ -66496,7 +66496,7 @@ function nav3Mount(){
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
 function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
-// 2026-12-19 (UIUX1-E): the left rail: both castles' Health, their Lumber and Energy, stacked at a glance (the board's own tiles stay as they are); read-only, so it never blocks a drag
+// 2026-12-19 (UIUX1-E, E2): the left rail: Lumber / Energy chips (a phone: both castles' Health too; from 900 px the castles are images in the rails, see the UIUX1E2 CSS) and the rails' board-edge offsets; read-only, so it never blocks a drag
 function fightRailSync(){
   let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
   if(!on){ if(r) r.hidden = true; return; }
@@ -66506,10 +66506,9 @@ function fightRailSync(){
   const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
     return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
   const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
-  { const fb = document.getElementById('nav3FightBar'); if(fb){ let f = fb.querySelector('.n3-foe'); if(!f){ f = document.createElement('div'); f.className = 'n3-foe'; fb.insertBefore(f, fb.firstChild); } // 2026-12-19 (UIUX1-E): on a wide screen the enemy castle's Health leads the right rail (the left rail is yours)
-    const fh = chip('fr-hp', '❤️', Math.max(0, hp(foe)), _t('Enemy') + ' ' + _t('Health')); if(f.dataset.h !== fh){ f.dataset.h = fh; f.innerHTML = fh; } } }
   const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0; // 2026-12-19 (UIUX1-E): rects read first, then written
   r.hidden = false;
+  { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style, bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const br = bf2.getBoundingClientRect(), tb = fb && fb.getClientRects().length ? Math.round(fb.getBoundingClientRect().top) : 0; ds.setProperty('--rail-l', Math.max(10, Math.round(br.left - 84)) + 'px'); ds.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - br.right - 82)) + 'px'); if(tb) ds.setProperty('--nb-top', tb + 'px'); }; mk(); requestAnimationFrame(mk); } // 2026-12-19 (UIUX1-E2): the rails and castles sit beside the board, never further than the window allows
   if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; } // 2026-12-19 (UIUX1-E): on a phone the rail sits in the gap beside your Deck, never over the board's cards
   r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
 }

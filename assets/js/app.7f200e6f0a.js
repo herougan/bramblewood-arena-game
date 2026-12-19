@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '1f64fadfd6f1', BUILD_CARD_HASH = '12c08135c251d7ed1e9caba35d600cf4a28858e404c66bd7abb6ea1defddc4cf';
+const BUILD_ID = '5f3f52fc17db', BUILD_CARD_HASH = '12c08135c251d7ed1e9caba35d600cf4a28858e404c66bd7abb6ea1defddc4cf';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -46730,10 +46730,9 @@ function fightRailSync(){
   const side = (pid, who)=>{ const p = m.players[pid], nm = _t(who === 'foe' ? 'Enemy' : 'You') + ' ';
     return `<div class="fr-side fr-${who}">${chip('fr-hp', '❤️', Math.max(0, hp(pid)), nm + _t('Health'))}${chip('fr-lumber', '🪵', p.lumber || 0, nm + _t('Lumber'))}${(p.elementalEnergy || 0) > 0 ? chip('fr-energy', '✨', p.elementalEnergy, nm + _t('Energy')) : ''}</div>`; };
   const h = side(foe, 'foe') + side(me, 'me'); if(r.dataset.h !== h){ r.dataset.h = h; r.innerHTML = h; }
-  { const fb = document.getElementById('nav3FightBar'); if(fb){ let f = fb.querySelector('.n3-foe'); if(!f){ f = document.createElement('div'); f.className = 'n3-foe'; fb.insertBefore(f, fb.firstChild); }
-    const fh = chip('fr-hp', '❤️', Math.max(0, hp(foe)), _t('Enemy') + ' ' + _t('Health')); if(f.dataset.h !== fh){ f.dataset.h = fh; f.innerHTML = fh; } } }
   const bf = document.getElementById('battlefieldEl'), dk = document.getElementById('deckWidgetBottom'), q = (innerWidth < 900 && dk) ? dk.getBoundingClientRect() : null, bt = bf ? Math.round(bf.getBoundingClientRect().top) + 8 : 0;
   r.hidden = false;
+  { const mk = ()=>{ const fb = document.getElementById('nav3FightBar'), ds = document.documentElement.style, bf2 = document.getElementById('battlefieldEl'); if(!bf2 || innerWidth < 900) return; const br = bf2.getBoundingClientRect(), tb = fb && fb.getClientRects().length ? Math.round(fb.getBoundingClientRect().top) : 0; ds.setProperty('--rail-l', Math.max(10, Math.round(br.left - 84)) + 'px'); ds.setProperty('--rail-r', Math.max(10, Math.round(innerWidth - br.right - 82)) + 'px'); if(tb) ds.setProperty('--nb-top', tb + 'px'); }; mk(); requestAnimationFrame(mk); }
   if(q && q.width){ r.classList.add('fr-inline'); r.style.top = Math.round(q.top + 4) + 'px'; r.style.left = Math.round(q.right + 8) + 'px'; return; }
   r.classList.remove('fr-inline'); r.style.left = ''; if(bt > 0) r.style.top = bt + 'px';
 }

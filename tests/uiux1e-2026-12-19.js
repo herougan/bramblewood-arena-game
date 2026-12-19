@@ -39,10 +39,20 @@ async function browser(){
     ok(info.pips === info.n, L + 'every hand card has a cost pip (' + info.pips + '/' + info.n + ')');
     ok(/-?\d/.test(info.fan) && info.fan.split('|')[0] !== info.fan.split('|')[1], L + 'the hand fans (' + info.fan + ')');
     ok(info.inView || w < 561, L + 'every hand card is on screen (a phone hand scrolls past 3 cards)'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
-    ok(info.rail && info.rail.chips >= 4 && info.rail.l >= 0 && info.rail.w <= 140 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
+    ok(info.rail && info.rail.chips >= (w >= 900 ? 1 : 4) && info.rail.l >= 0 && info.rail.w <= 140 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
     if(w === 1024 || w === 1366) ok(info.last <= info.passL + 1 || !info.passL, L + 'the last hand card ends left of Pass (' + info.last + ' vs ' + info.passL + ')');
     ok(info.tools.length >= 4 && info.tools.every(t=> t.w >= 44 && t.h >= 44 && t.a), L + 'the tools are 44 px icons with aria-labels ' + JSON.stringify(info.tools));
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
+    // UIUX1-E2: from 900 px both castles ride the rails (the left one above yours chips, the right one above the tools), Health shows once, the board's cards are taller, a hit lands on the rail castle
+    if(w >= 900){
+      const ce = await pg.evaluate(`(()=>{ const R = e=> e.getBoundingClientRect(), a = hqTileEl('A'), b = hqTileEl('B'), bar = document.getElementById('nav3FightBar'), rl = document.getElementById('fightRailL'); const ra = R(a), rb = R(b); flashHqDamage(b); const fl = document.querySelector('.hq-hit-flash');
+        return {a: [Math.round(ra.left), Math.round(ra.right), Math.round(ra.bottom)], aTop: Math.round(ra.top), railBot: Math.round(R(rl).bottom), a2: (()=>{ const row = document.querySelector('.bottom-play-row'); row.classList.add('is-turn-played'); const q = R(a); row.classList.remove('is-turn-played'); return [Math.round(q.left), Math.round(q.top)]; })(), b: [Math.round(rb.left), Math.round(rb.right), Math.round(rb.bottom)], vw: innerWidth, barTop: Math.round(R(bar).top), railTop: Math.round(R(rl).top), railL: R(rl).right,
+          hpChips: [...document.querySelectorAll('.fr-chip.fr-hp')].filter(x=> x.getClientRects().length).length, flashIsRail: !!fl && fl === b && R(fl).left > R(document.getElementById('battlefieldEl')).right, bfL: R(document.getElementById('battlefieldEl')).left, bfR: R(document.getElementById('battlefieldEl')).right, mcw: parseFloat(getComputedStyle(document.getElementById('battlefieldEl')).getPropertyValue('--match-card-w')) || 0, top: Math.round(R(document.querySelector('.top-play-row')).height) }; })()`);
+      ok(ce.b[0] > ce.bfR && ce.b[1] <= ce.vw - 6 && ce.a[1] <= ce.bfL && ce.aTop >= ce.railBot - 2 && ce.b[2] <= ce.barTop + 4 && ce.a2[0] === ce.a[0] && ce.a2[1] === ce.aTop, L + 'a castle in each rail, above the chips / tools ' + JSON.stringify(ce));
+      ok(ce.hpChips === 0, L + 'Castle Health shows once (on the castle image), no duplicate chips (' + ce.hpChips + ')');
+      ok(ce.flashIsRail, L + 'a castle hit flashes the rail castle');
+      if(w === 1366) ok(ce.mcw >= 140, L + 'the board cards are bigger than before (134 px) at 1366x860 (' + ce.mcw + ')');
+    }
     // drag a card to my row: it leaves the hand
     const before = info.n;
     await pg.evaluate("(()=>{ const m = matchState, me = m.players[viewerHandPid(m)]; me.lumber = 9; me.stone = 9; renderHand(); })()"); await pg.waitForTimeout(300);
