@@ -6598,7 +6598,7 @@
   .wc-name{font-weight:700; font-size:14px;}
   .wc-sub{font-size:12px; opacity:.85; margin-top:4px;}
   /* 2026-12-16 (package WORLDMAP1): map numbers, Maps 0-20 vs 21+ tiers (calm blue from the --wait token), the band labels, the number on the side-nav chips */
-  .world-atlas, .world-edge, .world-edge-here, .conquest-map-canvas.trail-b1, .map-fog{--wm-gold:#e8c15c; --wm-blue:#6fb3e0; --wm-ink:#2f2013; --wm-cream:#fff3d6;} /* the dark-theme --gold / --wait, pinned: these sit on dark chips in both themes */
+  .world-atlas, .world-edge, .world-edge-here, .conquest-map-canvas.trail-b1, .map-fog, .map-dock{--wm-gold:#e8c15c; --wm-blue:#6fb3e0; --wm-ink:#2f2013; --wm-cream:#fff3d6;} /* the dark-theme --gold / --wait, pinned: these sit on dark chips in both themes */
   .wc-num{font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; opacity:.8;}
   .wd-num{position:absolute; right:-4px; bottom:-4px; min-width:22px; padding:1px 5px; border-radius:999px; background:rgba(14,18,22,.88); border:1.5px solid var(--wm-gold); color:#fff8e6; font-size:12px; font-weight:800; text-align:center; line-height:1.3; z-index:2;}
   .world-stop.tier-2 .wd-num{border-color:var(--wm-blue); color:var(--page-ink);}
@@ -16668,7 +16668,7 @@ body.conquest-full .conquest-main > .conquest-map-canvas.trail-b1{flex:none !imp
 .trail-b1 .map-node:not(.done):not(.map-node-hidden) .map-node-tag{background:var(--wm-gold); color:var(--wm-ink);}
 /* 2026-12-19 (UIUX1-D2, board 1): the docked sheet at the bottom, the pill centred on a phone */
 .map-dock{position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:min(560px, 100%); z-index:9; box-sizing:border-box; max-height:52%; overflow:auto; background:var(--surface); color:var(--ink); border:1px solid var(--surface-border); border-bottom:0; border-radius:18px 18px 0 0; box-shadow:0 -6px 24px rgba(0,0,0,.35); padding:10px 14px 12px;}
-.map-dock .hv2-reward{display:none;} .map-dock .hv2-fight{background:var(--accent); color:var(--accent-ink); border-color:var(--accent-strong);} .map-dock .hv2-sheet{margin:0;} .map-dock-details{display:block; margin:6px auto 0;}
+.map-dock .hv2-reward{display:none;} .map-dock .hv2-fight{background:var(--wm-gold); color:var(--wm-ink); border-color:var(--wm-gold);} .map-dock .hv2-sheet{margin:0;} .map-dock-details{display:block; margin:6px auto 0;}
 @media (max-width:899px){ body.cq-trail-on.conquest-full #conquestMapList.conquest-maps{display:none !important;} } /* the pill replaces the phone's map strip */
 body.cq-trail-on .world-edge, body.cq-trail-on .world-edge-here{display:none !important;} /* the pill's sheet lists the maps; the dock sits where the prev / next arrows were */
 .conquest-main.has-dock .conquest-map-canvas{margin-bottom:70vh;}
