@@ -1890,6 +1890,48 @@
    "updated": "2026-12-19T14:12:47",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "UIUX1-F",
+   "kind": "package",
+   "branch": "uiux1f",
+   "worktree": "/home/claude/wt-uiux1f",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1f.md",
+   "log": "/home/claude/wt-uiux1f/agent.log",
+   "status": "running",
+   "started": "2026-12-19T14:23:33",
+   "updated": "2026-12-19T14:23:33",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "UIUX1-K",
+   "kind": "package",
+   "branch": "uiux1k",
+   "worktree": "/home/claude/wt-uiux1k",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1k.md",
+   "log": "/home/claude/wt-uiux1k/agent.log",
+   "status": "running",
+   "started": "2026-12-19T14:23:36",
+   "updated": "2026-12-19T14:23:36",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "UIUX1-J",
+   "kind": "package",
+   "branch": "uiux1j",
+   "worktree": "/home/claude/wt-uiux1j",
+   "agent": "",
+   "brief": "/home/claude/briefs/uiux1j.md",
+   "log": "/home/claude/wt-uiux1j/agent.log",
+   "status": "running",
+   "started": "2026-12-19T14:23:38",
+   "updated": "2026-12-19T14:23:38",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
