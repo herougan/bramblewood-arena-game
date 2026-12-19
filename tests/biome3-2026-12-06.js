@@ -144,7 +144,8 @@ Object.assign(defs, {'b3-fly': U('b3-fly', {flying:true}, {attack:3, health:200}
   ok(JSON.stringify(run(4).out) === JSON.stringify(t.out) && JSON.stringify(run(9).out) === JSON.stringify(run(9).out), '5. Tunnel Wind repeats on a seed (determinism)');
   const plain = board({}, 4, [[1, 'b3-fly', 0], [2, 'b3-fly', 0]]).rounds(5);
   ok(JSON.stringify(plain) !== JSON.stringify(t.out), '5. Tunnel Wind does something (their Flyer swings first)');
-  ok(JSON.stringify(users.tunnelWind) === '["mi"]', '5. Tunnel Wind is The Ice Hollow\'s own field: ' + JSON.stringify(users.tunnelWind));
+  // 2026-12-19 (FIELDFIX1, TESTDEBT4-B11): The Ice Hollow is Map 44 since MAPS3 (outside this read); Tunnel Wind is Painted Canyon's own (the canyon funnels the wind)
+  ok(JSON.stringify(users.tunnelWind) === '["mpc"]', '5. Tunnel Wind is Painted Canyon\'s own field: ' + JSON.stringify(users.tunnelWind));
   if(X){ const tr = X.fieldConditionRows({tunnelWind: true}); ok(tr.length === 1 && tr[0].key === 'tunnelWind' && tr[0].name === TX('ui.b3-tunnel-wind'), '5. its Environment row: ' + tr.map(r=> r.key + ' ' + r.name).join(', ')); }
 }
 

@@ -6085,5 +6085,13 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name}이(가) 대기 +{n}으로 등장했어요.",
  "{kind}: {name} arrives Wet.": "{kind}: {name}이(가) 젖은 채로 등장했어요.",
  "{kind}: {name} arrives Quick.": "{kind}: {name}이(가) 신속하게 등장했어요.",
- "Quick!": "신속!"
+ "Quick!": "신속!",
+ "Wooden Chest": "나무 상자",
+ "Iron-Bound Chest": "철제 상자",
+ "Gilded Chest": "황금 상자",
+ "Bramble Chest": "덤불 상자",
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "매 턴 화살 다음에: 앞의 3명의 깨어 있는 적에게 수면 {n}. 피해 없음.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "매 턴 화살 다음에: 앞의 적 3명에게 독 {n}. 피해 없음.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "매 턴 화살 다음에: 앞의 3명의 기절하지 않은 적에게 기절 {n}. 피해 없음.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "가루 스킬은 모두 합쳐 하나의 스킬로 센다. 볼트와 달리 가루는 앞의 적 3명(없으면 가장 가까운 적)에게 닿는다. 속도 -1, 화살 다음. 회피는 절반을 피하고 비행은 못 피한다."
 }

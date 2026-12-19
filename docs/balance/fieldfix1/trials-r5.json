@@ -1,0 +1,10 @@
+[
+ {"name": "J", "set": {
+  "21": {"boss": ["frozen", "longNight", "windy"]},
+  "33": {"70-3": ["crushingDepths", "tangledRoots"]}}},
+ {"name": "K", "set": {
+  "21": {"boss": ["frozen", "windy"]},
+  "33": {"70-3": ["tide", "fog"]}}},
+ {"name": "L", "set": {
+  "33": {"70-3": ["tide", "dark"]}}}
+]

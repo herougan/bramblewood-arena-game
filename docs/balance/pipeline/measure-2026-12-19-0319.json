@@ -1,0 +1,106 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-18T19:19:13.381Z",
+ "finished": "2026-12-18T19:26:27.916Z",
+ "durationSec": 434.5,
+ "args": [
+  "--skills",
+  "sleepPowder,poisonPowder,paralysisPowder"
+ ],
+ "head": "210e5a3a7",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "9db7b5e1703b",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "sleepPowder=1",
+   "poisonPowder=2",
+   "poisonPowder=1",
+   "paralysisPowder=1",
+   "paralysisPowder=2"
+  ]
+ },
+ "counts": {
+  "items": 5,
+  "measured": 5,
+  "reused": 0,
+  "stopped early": 5,
+  "fights saved": 4000,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "sleepPowder=1",
+   "field": "worth",
+   "old": "4.5233",
+   "new": "8.6887 [7.3109, 10.1248] at 200 fights, price on carriers 4.42"
+  },
+  {
+   "id": "poisonPowder=2",
+   "field": "worth",
+   "old": "6.9516",
+   "new": "11.2108 [9.7779, 12.8241] at 200 fights, price on carriers 6.95"
+  },
+  {
+   "id": "poisonPowder=1",
+   "field": "worth",
+   "old": "2.9384",
+   "new": "5.4633 [4.728, 6.9833] at 200 fights, price on carriers 2.94"
+  },
+  {
+   "id": "paralysisPowder=1",
+   "field": "worth",
+   "old": "5.9864",
+   "new": "10.181 [8.7207, 11.7282] at 200 fights, price on carriers 5.99"
+  },
+  {
+   "id": "paralysisPowder=2",
+   "field": "worth",
+   "old": "8.1938",
+   "new": "11.6312 [10.0946, 13.4421] at 200 fights, price on carriers 7.07"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "sleepPowder=1",
+   "why": "under-priced: worth 8.6887 against 4.42 on the carriers"
+  },
+  {
+   "id": "poisonPowder=2",
+   "why": "under-priced: worth 11.2108 against 6.95 on the carriers"
+  },
+  {
+   "id": "poisonPowder=1",
+   "why": "under-priced: worth 5.4633 against 2.94 on the carriers"
+  },
+  {
+   "id": "paralysisPowder=1",
+   "why": "under-priced: worth 10.181 against 5.99 on the carriers"
+  },
+  {
+   "id": "paralysisPowder=2",
+   "why": "under-priced: worth 11.6312 against 7.07 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 5
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-19-0319.json"
+}

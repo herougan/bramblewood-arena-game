@@ -6084,5 +6084,13 @@
  "{kind}: {name} arrives with +{n} Wait.": "{kind}: {name} datang dengan +{n} Tunggu.",
  "{kind}: {name} arrives Wet.": "{kind}: {name} datang Basah.",
  "{kind}: {name} arrives Quick.": "{kind}: {name} datang Cepat.",
- "Quick!": "Cepat!"
+ "Quick!": "Cepat!",
+ "Wooden Chest": "Peti kayu",
+ "Iron-Bound Chest": "Peti besi",
+ "Gilded Chest": "Peti emas",
+ "Bramble Chest": "Peti semak",
+ "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "Tiap giliran, setelah panah: Tidur {n} pada 3 musuh di depan, jika sedang bangun. Tanpa kerusakan.",
+ "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "Tiap giliran, setelah panah: {n} Racun pada 3 musuh di depan. Tanpa kerusakan.",
+ "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "Tiap giliran, setelah panah: Pingsan {n} pada 3 musuh di depan, jika belum pingsan. Tanpa kerusakan.",
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Semua serbuk dihitung bersama sebagai satu skill. Tak seperti bolt, serbuk mengenai 3 musuh di depan (jika tak ada, yang terdekat). Kecepatan -1, setelah panah. Mengelak menghindari separuh; Terbang tidak."
 }

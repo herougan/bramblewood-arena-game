@@ -13,4 +13,7 @@ KNOWN.push(...(require('../../tools/pipeline/config.json').refit.roadLifts || []
 KNOWN.push(...(require('../../tools/pipeline/config.json').refit.heldUnder || []).map(l=> l.card).filter(id=> !KNOWN.includes(id)));
 // 2026-12-18 (CARDFIXB-2): the Cave Pseudoscorpion (3/9, 145% of N) is a key card of the player's reference decks on Maps 22-40 and an enemy on Maps 8-9; the 1/5 fit and a 2/5 fit moved 10-15 points off 40+ road fights (GitHub road measure, seeds 7300 / 9100). Held over until the road is re-tuned around a card inside N.
 KNOWN.push('cave-pseudoscorpion');
+// 2026-12-19 (POWDER2-2): Map 10's two Paralysis Powder commons, held over from the road (Clouded Yellow 1/1 108% of N, Garden Tiger Moth 1/1 119%): their powder reaches
+// three enemies now; Wait 1 fitted the budget but put 10-4 / 10-5 / 10-7 out of band (GitHub road measure, seeds 7300 / 9100), 1/1 keeps Map 10 in band.
+KNOWN.push('clover-butterfly', 'garden-tiger-moth');
 module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };

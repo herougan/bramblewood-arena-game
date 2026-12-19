@@ -1,0 +1,20 @@
+[
+ {"name": "G", "set": {
+  "12": {"13-4": ["thunderstorm"]},
+  "21": {"boss": ["frozen", "longNight", "hail"], "bossTuned": {}},
+  "28": {"66-1": ["heatwave", "windy"], "66-4": ["midsummer", "windy"]},
+  "33": {"70-3": ["highTide", "twilight"], "70-5": ["highTide"]},
+  "36": {"71-5": ["sulphurFumes", "crushingDepths"]},
+  "39": {"19-2": ["ashy", "volcano"]}}},
+ {"name": "H", "set": {
+  "12": {"13-4": ["timberFair", "thunderstorm"]},
+  "21": {"boss": ["frozen", "longNight"], "bossTuned": {"frozen": {"frostbite": 1}}},
+  "28": {"66-4": ["midsummer", "tunnelWind"]},
+  "33": {"70-3": ["slippery", "crushingDepths"], "70-5": ["slippery", "crushingDepths"]},
+  "39": {"19-3": ["heatwave", "volcano"]}}},
+ {"name": "I", "set": {
+  "12": {"13-4": ["fog", "timberFair"]},
+  "21": {"boss": ["frozen", "longNight", "hail"]},
+  "28": {"66-4": ["heatwave", "midsummer"]},
+  "33": {"70-3": ["tangledRoots", "slippery"], "70-5": ["tangledRoots", "slippery"]}}}
+]

@@ -5,7 +5,10 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
+ok(!/setInterval\([^\n]*fightRailSync/.test(app) && !/\n  lean = null;/.test(app), 'no 400 ms rail timer; the camera rests on the units');
 ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:92px/.test(tpl), 'the phone hand is 92 px wide cards');
+{ const fb = new Function(app.match(/function speedFallback[^\n]*/)[0].replace(/\/\/.*$/, '') + '; return speedFallback;')(); // a kept 4x with 5x open falls back to 3x
+  ok(fb(4, [1, 1.5, 2, 3, 5, 0.5]) === 3 && fb(5, [1, 5]) === 5 && fb(6, [1, 1.5]) === 1.5, 'saved-speed fallback: 4x with 5x open gives 3x'); }
 ok(/function fightRailSync/.test(app) && /function fightPassEl/.test(app) && /anchor:\(\)=> fightPassEl\(\)/.test(app), 'the left rail and the Pass coach anchor are in the app');
 async function browser(){
   let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
@@ -16,7 +19,7 @@ async function browser(){
   const url = 'http://127.0.0.1:' + srv.address().port + '/'; const b = await pw.chromium.launch({executablePath: EXE});
   const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
   const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');}); saveEnergyState({current:60, lastRegenAt:Date.now()}); window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
-  for(const [w, h] of [[390, 844], [820, 1000], [1366, 860], [1920, 1080], [2560, 1300]]){
+  for(const [w, h] of [[390, 844], [820, 1000], [1024, 768], [1366, 860], [1920, 1080], [2560, 1300]]){
     const pg = await b.newPage({viewport: {width: w, height: h}}); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto(url); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
     await pg.evaluate(OWN); await pg.evaluate("switchTab('play'); startConquestMatch('m11', '20-7');");
@@ -27,7 +30,7 @@ async function browser(){
       const pass = document.getElementById('n3fPass'), pr = pass && R(pass), rr = rail && R(rail);
       return {n: cs.length, w: cs.length ? Math.round(R(cs[0]).width) : 0, pips: cs.filter(c=> c.querySelector(':scope > .costbadge')).length, fan: cs.length > 2 ? cs[0].style.getPropertyValue('--fan') + '|' + cs[cs.length-1].style.getPropertyValue('--fan') : '',
         tools: btns.filter(x=> x !== pass).map(x=> ({id: x.id || x.dataset.real, w: Math.round(R(x).width), h: Math.round(R(x).height), a: !!x.getAttribute('aria-label')})),
-        pass: pr ? {r: Math.round(pr.right), b: Math.round(pr.bottom), bg: getComputedStyle(pass).backgroundColor} : null, vw: innerWidth, vh: innerHeight,
+        last: cs.length ? R(cs[cs.length-1]).right : 0, passL: pr ? pr.left : 0, pass: pr ? {r: Math.round(pr.right), b: Math.round(pr.bottom), bg: getComputedStyle(pass).backgroundColor} : null, vw: innerWidth, vh: innerHeight,
         rail: rr ? {l: Math.round(rr.left), t: Math.round(rr.top), w: Math.round(rr.width), chips: rail.querySelectorAll('.fr-chip').length, pe: getComputedStyle(rail).pointerEvents, lbl: [...rail.querySelectorAll('.fr-chip')].every(c=> c.getAttribute('aria-label'))} : null,
         inView: cs.every(c=> { const r = R(c); return r.left >= -2 && r.right <= innerWidth + 3; }), ox: document.documentElement.scrollWidth - innerWidth }; })()`);
     const L = w + ': ';
@@ -37,6 +40,7 @@ async function browser(){
     ok(/-?\d/.test(info.fan) && info.fan.split('|')[0] !== info.fan.split('|')[1], L + 'the hand fans (' + info.fan + ')');
     ok(info.inView || w < 561, L + 'every hand card is on screen (a phone hand scrolls past 3 cards)'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
     ok(info.rail && info.rail.chips >= 4 && info.rail.l >= 0 && info.rail.w <= 140 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
+    if(w === 1024 || w === 1366) ok(info.last <= info.passL + 1 || !info.passL, L + 'the last hand card ends left of Pass (' + info.last + ' vs ' + info.passL + ')');
     ok(info.tools.length >= 4 && info.tools.every(t=> t.w >= 44 && t.h >= 44 && t.a), L + 'the tools are 44 px icons with aria-labels ' + JSON.stringify(info.tools));
     ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
     // drag a card to my row: it leaves the hand
@@ -70,13 +74,13 @@ async function browser(){
         const bf = document.getElementById('battlefieldEl').getBoundingClientRect(), cs = [...document.querySelectorAll('#rowMine > .board-card, #rowEnemy > .board-card')].filter(c=> c.querySelector('.card-tile')).map(c=> c.querySelector('.card-tile').getBoundingClientRect());
         const vis = cs.map(r=> Math.max(0, Math.min(r.right, bf.right) - Math.max(r.left, bf.left)) / r.width), rl = document.getElementById('fightRailL'), rr = document.getElementById('nav3FightBar');
         const lx = Math.min(...cs.map(r=> r.left)), rx = Math.max(...cs.map(r=> r.right));
-        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, bl: bf.left, br: bf.right}; })()`;
+        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, bl: bf.left, br: bf.right, bw: bf.width}; })()`;
       const b7 = await pg.evaluate(board(7)), b10 = await pg.evaluate(board(10));
       ok(b7.n >= 14 && b10.n >= 20, L + 'boards built (' + b7.n + ', ' + b10.n + ')');
       ok(Math.abs(b7.cdx) <= 8 && Math.abs(b7.fdx) <= 8, L + 'the board is centred (cards ' + Math.round(b7.cdx) + ' px, frame ' + Math.round(b7.fdx) + ' px off)');
       ok(b7.bl >= b7.railL - 1 && b7.br <= b7.railR + 1, L + 'no rail over the board (' + JSON.stringify({l: b7.bl, rl: b7.railL, r: b7.br, rr: b7.railR}) + ')');
       ok(b7.minVis >= 0.99, L + '7 a side: every card whole (' + b7.minVis.toFixed(2) + ')');
-      ok(b10.minVis >= 0.9 && b10.w <= b7.w + 0.5 && b10.w >= b7.w * 0.5, L + '10 a side: every card at least 90% visible and not zoomed out more than that needs (' + b10.minVis.toFixed(2) + ', card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
+      ok(b10.minVis >= 0.9 && b10.w <= b7.w + 0.5 && Math.abs(b10.bw / b10.w - 9.8) <= 0.49, L + '10 a side: every card at least 90% visible and not zoomed out more than that needs (' + b10.minVis.toFixed(2) + ', ' + (b10.bw / b10.w).toFixed(2) + ' columns, card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
     }
     ok(!errs.length, L + 'no page errors ' + errs.join('|').slice(0, 120));
     await pg.close(); }

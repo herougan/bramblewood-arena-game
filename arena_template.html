@@ -1802,6 +1802,17 @@
   .p2-pip.p2-off.p2-cnt{opacity:.8;}
   .p2-pip.p2-on > .ab-sk.zeit-live[data-sk]{background:none; box-shadow:none;}
   .p2-n{font:700 .8em/1 inherit; margin-left:.12em; font-variant-numeric:tabular-nums; color:inherit;}
+  /* PIPS5 (2026-12-19, owner 03:01): glyphs centred in their slot; the active pips share ONE gold pill (.badge-pill) so their own rings step down; a count rides UNDER the glyph at half its size (.p2-col); Swarm is never faded, only greyed (.p2-grey) while no other ally of its kind is out */
+  .p2-pip{justify-content:center; line-height:1;}
+  .p2-pip.p2-col{flex-direction:column; align-items:center; justify-content:center;}
+  .p2-pip.p2-col[data-p2n]::after{position:static; display:block; min-width:0; padding:0; margin-top:.05em; background:none; color:inherit; font-size:.5em; font-weight:800; line-height:1; border-radius:0;}
+  .p2-pip.p2-col > .p2-n{display:block; margin:.05em 0 0; font-size:.5em;}
+  .p2-pip.p2-grey{filter:grayscale(1); opacity:1;}
+  .badges .badge-pill{display:inline-flex; align-items:center; justify-content:center; gap:2px; padding:0 4px; border-radius:999px; background:rgba(240,190,70,.30); box-shadow:0 0 0 1.5px rgba(250,205,90,.95), 0 0 3px rgba(240,190,70,.65); box-sizing:border-box;} /* 2026-12-19 (PIPS5): glow 8px -> 3px so it stays inside the card's 2px ring (fxlayer1 is-blooming) */
+  .badges .badge-pill[data-n="1"]{min-width:1.7em; aspect-ratio:1; padding:0;}
+  .badge-pill .p2-pip.p2-on, .badge-pill .ab-tide.tide-live, .badge-pill .wind-live, .badge-pill .ab-cower.cower-live, .badge-pill .ab-sk.zeit-live{background:none !important; box-shadow:none !important;}
+  .badge-pill > .abadge{padding:0; margin:0 !important;}
+  .ab-sklead{display:inline-flex; align-items:center; justify-content:center; color:#f3e8ff; background:rgba(88,28,135,.88); border-radius:999px; box-shadow:0 0 0 1px #c084fc; padding:0 2px; cursor:help;}
   .p2-pip.p2-on[data-p2="nocturnal"]{background:rgba(90,110,220,.32); box-shadow:0 0 0 1.5px rgba(140,160,255,.9), 0 0 8px rgba(120,140,255,.6);}
   /* PIPS3 (2026-12-11, owner 13:15): a spent pip turns grey, holds, fades out; a pip the fight cannot use fades out after the card lands and back in when it matters. The pip only (opacity + grayscale), one CSS animation, cascade by animation-delay (--p3-dl); reduced motion never gets the class (the pip is just gone) */
   .p2-pip.p3-spent, .p2-pip.p3-away, .p2-pip.p3-back{animation-duration:var(--p3-d,1250ms); animation-delay:var(--p3-dl,0ms); animation-fill-mode:both; animation-timing-function:ease-in-out; pointer-events:none;}
@@ -2133,8 +2144,8 @@
        screen, a desktop window's --res3-fit, the tablet's 15% larger field) set only its parameters; the old copies of the formula are gone:
          h = clamp(min, min((100dvh - top) / 4.55 * fit, a row of 8.4 cards across (100vw - 110px)), max * fit) * k;  w = h * .8
        --match-card-w/h are registered lengths (@property, CS-D block), so the JS reads px (mb2FitPhoneBoard) and w can never come apart from h. */
-    #appWrap.in-match{--mc-min:104px; --mc-top:214px; --mc-max:149px; --mc-fit:1;}
-    #appWrap.in-match, #appWrap.in-match .battlefield{--match-card-h:calc(clamp(var(--mc-min), min((100dvh - var(--mc-top)) / 4.55 * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * var(--mc-k, 1)); --match-card-w:calc(var(--match-card-h) * .8);}
+    #appWrap.in-match{--mc-min:104px; --mc-top:214px; --mc-max:149px; --mc-fit:1; --mc-div:4.55;}
+    #appWrap.in-match, #appWrap.in-match .battlefield{--match-card-h:calc(clamp(var(--mc-min), min((100dvh - var(--mc-top)) / var(--mc-div) * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * var(--mc-k, 1)); --match-card-w:calc(var(--match-card-h) * .8);}
     #appWrap.in-match .board-row{min-height:calc(var(--match-card-h) + 36px); padding-top:18px; padding-bottom:18px;}
     #appWrap.in-match .battlefield{padding-top:10px; padding-bottom:10px;}
   }
@@ -10824,7 +10835,6 @@
   @keyframes wanderFresh{50%{box-shadow:0 0 0 4px rgba(255,213,110,.5), 0 0 24px rgba(255,213,110,.45);}}
   @media (max-width:560px){ .wander-card{flex-wrap:wrap;} .wander-card .btn{width:100%;} }
   @media (prefers-reduced-motion: reduce){ .map-wanderer, .wander-card.is-fresh{animation:none;} }
-  #ffBtn .ff-arrows{letter-spacing:-.28em; margin-right:.28em; font-size:.92em;} /* replaced by the UIUX1E column below */
 
   /* Sub-map exit (2026-10-10): daylight spilling out of the cave mouth, a slow breathing shine. */
   .map-subexit{width:72px; height:52px;}
@@ -13238,8 +13248,6 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   /* 2026-12-02 (LEADER1 / SKLEAD1): the leader's badge (a crown in a gold ring at the top-left corner, every effects level) and a non-natural CPU leader's purple "Skirmish Leader" line */
   .board-card .leader-mark{position:absolute; top:-9px; left:-9px; z-index:37; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1;
     background:radial-gradient(circle at 35% 30%, #5b3a8a, #2a1748); box-shadow:0 0 0 2px #ffd75e, 0 0 6px 1px rgba(255,200,80,.75); pointer-events:auto; cursor:help;}
-  .board-card .sklead-tag{position:absolute; left:50%; top:calc(var(--match-card-h, 149px) * .30); translate:-50% 0; z-index:36; width:max-content; max-width:94%; text-align:center; overflow-wrap:anywhere;
-    font-weight:800; font-size:max(8px, calc(var(--match-card-w, 118px) * .08)); line-height:1.1; padding:1px 5px; border-radius:6px; color:#f3e8ff; background:rgba(88,28,135,.88); border:1px solid #c084fc; pointer-events:auto; cursor:help;}
   @keyframes crownShine{0%{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 16px #ffd75a) brightness(1.6);} 100%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)) drop-shadow(0 0 5px rgba(255,214,90,.85));}}
   .board-card.is-crowned > .card-tile, .board-card.is-crowned .fly-body > .card-tile{box-shadow:0 0 0 2px rgba(255,214,90,.9);}
   .crown-fly{position:fixed; z-index:9000; font-size:24px; line-height:1; transform:translate(-50%, -50%); pointer-events:none; filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(255,214,90,.9));}
@@ -16739,14 +16747,20 @@ body:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:auto; bottom:10px;
 summary:focus-visible{outline:3px solid var(--focus-ring); outline-offset:2px;} /* 2026-12-08 (A11Y1208): the Shop info toggle and the Story toggle are <summary>: the browser's 1 px dark ring vanished on the dark theme */
 /* A11Y1208:END */
 /* CHEST2:BEGIN 2026-12-09 (package CHEST2): the loot slots of a chest (FX.V.chestSlots): face-down, tinted by tier, roll, flip */
-.fxv-chest2 .c2-grid{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; justify-content:center; gap:20px 12px; max-width:min(92vw, 560px);}
 .c2-slot{--bg:color-mix(in srgb, var(--c) 42%, #1b1410);} .c2-slot[data-tier="0"]{--bg:color-mix(in srgb, var(--c) 22%, #1b1410);}
 .c2-back,.c2-front{position:absolute; inset:0; border-radius:inherit; display:grid; place-items:center;} .c2-back{background:radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--bg) 70%, #fff), var(--bg) 78%); font-size:calc(var(--ts)*.46); line-height:1;} .c2-front{opacity:0;}
 .c2-reel{display:block;} .c2-glow{position:absolute; inset:-8px; border-radius:12px; opacity:0; pointer-events:none; box-shadow:0 0 14px 4px var(--c);}
 .c2-slot[data-tier="1"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 8px 2px var(--c);} .c2-slot[data-tier="2"]{box-shadow:0 0 0 2px var(--c), 0 0 0 4px #2b1709, 0 0 14px 4px var(--c);} .c2-slot[data-tier="3"]{box-shadow:0 0 0 3px var(--c), 0 0 0 5px #2b1709, 0 0 20px 6px var(--c);}
 .c2-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; margin:0;}
-@media (max-width:560px){ .fxv-chest2 .c2-grid{gap:18px 10px; max-width:94vw;} }
 /* CHEST2:END */
+/* CHEST3:BEGIN 2026-12-19 (package CHEST3): a dungeon chest's slot grid in its kind's colours (FX.V.chestSlots): every cell a socket, the loot fills the first ones */
+.fxv-chest2 .c3-grid{list-style:none; margin:0; padding:12px 12px 16px; display:grid; grid-template-columns:repeat(var(--cols), var(--ts)); gap:18px 12px; justify-content:center; max-width:none; border-radius:12px;
+  background:color-mix(in srgb, var(--c3-tray) 72%, transparent); box-shadow:0 0 0 3px var(--c3-rim), 0 0 0 5px var(--c3-n), 0 12px 28px rgba(0,0,0,.45);}
+.c3-cell{width:var(--ts); height:var(--ts); border-radius:6px; background:rgba(0,0,0,.34); box-shadow:inset 0 0 0 2px rgba(255,255,255,.07), inset 0 4px 8px rgba(0,0,0,.5);}
+.fxv-chest2 .fxv-chest-box{margin-bottom:20px;} .c3-name{position:absolute; left:50%; top:100%; translate:-50% 0; margin-top:6px; white-space:nowrap; font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--c3-ink); text-shadow:0 2px 0 var(--c3-n);}
+.c3-side .fxv-chest-col{display:grid; grid-template-areas:"box loot" "foot loot"; align-items:center; justify-content:center; column-gap:calc(var(--px)*6); row-gap:calc(var(--px)*2);}
+.c3-side .c3-grid{grid-area:loot;} .c3-side .fxv-chest-box{grid-area:box; align-self:end;} .c3-side .fxv-chest-foot{grid-area:foot; align-self:start;}
+/* CHEST3:END */
 /* CODEXSK1:BEGIN */
 .bk-fav{color:var(--accent-strong); font-size:15px;}
 .bk-planned{font-size:11px; padding:1px 6px; border-radius:8px; background:var(--surface-3); color:var(--ink-muted); border:1px dashed var(--surface-border);}
@@ -16862,7 +16876,7 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
 #nav3FightBar{gap:6px;}
 #nav3FightBar button:not(.n3-pass):not(#n3fSpeed){width:44px; padding:0; font-size:18px;}
 #nav3FightBar .n3-pass{flex:1 1 auto; min-width:72px; max-width:140px;}
-#nav3FightBar #n3fQuit.is-armed{background:var(--attack); color:#fff; border-color:var(--attack);}
+#nav3FightBar #n3fQuit.is-armed{background:var(--attack); color:var(--accent-ink); border-color:var(--attack);}
 @media (min-width:900px){ #nav3FightBar .n3-pass{max-width:none;} #nav3FightBar button:not(.n3-pass){width:100%;} body.bw-in-match #fightRailL:not([hidden]){left:8px;} }
 #ffBtn, #n3fSpeed{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:0; line-height:1; white-space:nowrap;}
 #ffBtn .ff-arrows, #n3fSpeed .ff-arrows{display:block; margin:0 0 0 -.28em; font-size:11px; letter-spacing:-.28em; line-height:1;} #ffBtn .ff-n, #n3fSpeed .ff-n{display:block; font-size:13px; font-weight:800; line-height:1.1;}
@@ -16872,8 +16886,7 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
 #handStrip .card-tile .costbadge{background:var(--gold) !important; color:var(--gold-ink) !important;}
 #nav3FightBar .n3-foe{display:none;} #fightRailL .fr-chip i{font-size:inherit;}
 @media (min-width:561px){ /* the board's cards as large as the window allows (the cap was 149 px) */
-  #appWrap.in-match:not(.mb2-raid){--mc-max:260px;}
-  #appWrap.in-match:not(.mb2-raid), #appWrap.in-match:not(.mb2-raid) .battlefield{--match-card-h:calc(clamp(var(--mc-min), min((100dvh - var(--mc-top)) / 4.8 * var(--mc-fit), (100vw - 110px) / 6.72), var(--mc-max) * var(--mc-fit)) * var(--mc-k, 1));}
+  #appWrap.in-match:not(.mb2-raid){--mc-max:260px; --mc-div:4.8;}
 }
 @media (min-width:1200px){ /* the hand: big cards that scale with the window, overlapping a little, fanned */
   #appWrap.in-match:not(.mb2-raid) .bottom-play-row > #handStrip{--match-card-w:clamp(110px, min(10.3vw, (100dvh - 200px) / 4.9), 260px); --match-card-h:calc(var(--match-card-w) * 1.25); gap:0 !important;}
@@ -16886,7 +16899,9 @@ body.bw-in-match #fightRailL:not([hidden]){display:flex; flex-direction:column; 
   body.bw-in-match #fightRailL:not([hidden]){left:10px; top:50% !important; transform:translateY(-50%);} #fightRailL .fr-foe{display:none;}
   #fightRailL .fr-side{padding:6px; gap:6px; border-radius:14px;} #fightRailL .fr-chip{min-width:56px; height:56px; flex-direction:column; justify-content:center; gap:0; font-size:18px; line-height:1;} #fightRailL .fr-chip i{font-size:20px;}
   #nav3FightBar .n3-foe{display:block; width:100%;} #nav3FightBar .n3-foe .fr-chip{display:flex; flex-direction:column; align-items:center; justify-content:center; height:56px; font:800 18px/1 'Baloo 2', system-ui, sans-serif; color:var(--ink); border-bottom:1px solid var(--surface-border); margin-bottom:2px;}
-  html[data-layout="A"] body.bw-in-match #nav3FightBar{width:72px; top:0; bottom:0; transform:none; height:fit-content; margin:auto 0;} /* no transform: Pass is fixed to the window, not to the rail */ #nav3FightBar button:not(.n3-pass){height:56px; min-height:56px;}
+  html:is([data-layout="A"],[data-layout="C"]) body.bw-in-match #nav3FightBar{width:72px; top:0; bottom:0; transform:none; height:fit-content; margin:auto 0;} /* no transform: Pass is fixed to the window, not to the rail */ #nav3FightBar button:not(.n3-pass){height:56px; min-height:56px;}
+  html:is([data-layout="A"],[data-layout="C"]) #appWrap.in-match:not(.mb2-raid) .bottom-play-row{padding-right:170px;} /* 2026-12-19 (UIUX1-E): Pass (240 px, fixed bottom right) never sits on the last hand card */
+  html[data-layout="B"] body.bw-in-match #fightRailL{display:none !important;} /* layout B reserves no room for the rail */
   #nav3FightBar .n3-pass{position:fixed; right:16px; bottom:16px; width:240px; height:64px; min-width:0; max-width:none; margin:0; font-size:20px; z-index:97;}
 }
 body.bw-in-match #fightRailL.fr-inline:not([hidden]){flex-direction:row; gap:6px;} #fightRailL.fr-inline .fr-chip{min-width:44px; font-size:15px;} #fightRailL.fr-inline .fr-chip i{font-size:14px;}

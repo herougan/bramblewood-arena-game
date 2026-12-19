@@ -3729,15 +3729,15 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.skn-sleep-powder": "Sleeping Powder",
   "ui.skn-poison-powder": "Poison Powder",
   "ui.skn-powder": "Powder",
-  "ui.sk-sleep-powder": "Each turn, after the arrows: Sleep {n} on the enemy in front or nearest, if awake. No damage.",
-  "ui.sk-poison-powder": "Each turn, after the arrows: {n} Poison on the enemy in front or nearest. No damage.",
-  "ui.sk-powder-family-codex": "All powders together count as one skill. Powders puff at Speed -1, after the arrows. Evasive dodges half; Flying doesn't.",
+  "ui.sk-sleep-powder": "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.",
+  "ui.sk-poison-powder": "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.",
+  "ui.sk-powder-family-codex": "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.",
   "ui.powder-log-sleep": "{name} puffs Sleeping Powder at {target}. 💤",
   "ui.powder-log-poison": "{name} puffs Poison Powder at {target}. ☠️",
   "ui.nav1-dungeons-raids": "Dungeons & Raids",
   "ui.nav1-shop-tabs": "Shop sections",
   "ui.skn-paralysis-powder": "Paralysis Powder",
-  "ui.sk-paralysis-powder": "Each turn, after the arrows: Stun {n} on the enemy in front or nearest, if not stunned. No damage.",
+  "ui.sk-paralysis-powder": "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.",
   "ui.powder-log-paralysis": "{name} puffs Paralysis Powder at {target}. 💫",
   "ui.skn-rend": "Rend",
   "ui.sk-rend": "Its hits make the target Fragile (takes double) for {n} rounds.",
@@ -4826,7 +4826,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.fk-log-wait": "{kind}: {name} arrives with +{n} Wait.",
   "ui.fk-log-wet": "{kind}: {name} arrives Wet.",
   "ui.fk-log-quick": "{kind}: {name} arrives Quick.",
-  "ui.fk-float-quick": "Quick!"
+  "ui.fk-float-quick": "Quick!",
+  "ui.chest3-wood": "Wooden Chest",
+  "ui.chest3-iron": "Iron-Bound Chest",
+  "ui.chest3-gilded": "Gilded Chest",
+  "ui.chest3-bramble": "Bramble Chest"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

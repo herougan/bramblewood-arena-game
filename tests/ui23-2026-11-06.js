@@ -65,7 +65,8 @@ ok(/\.winloss-achv\{position:fixed !important; top:12px/.test(tpl) && /\.po2-sum
   const S = o=> JSON.stringify(sp(o));
   ok(S({skirmWon: ()=> false, cleared: ()=> false}) === '[1]', '29: a Map 0 win alone opens nothing');
   ok(S({skirmWon: n=> n === 1, cleared: ()=> false}) === '[1,1.5]', '29: a Map 1 skirmish opens 1.5x');
-  ok(S({skirmWon: n=> n <= 5, cleared: ()=> false}) === '[1,1.5,2]', '29: a Map 5 skirmish opens 2x'); }
+  ok(S({skirmWon: n=> n <= 5, cleared: ()=> false}) === '[1,1.5]', '29: a Map 5 skirmish win alone does not open 2x');
+  ok(S({skirmWon: ()=> false, cleared: n=> n <= 5}) === '[1,1.5,2,0.5]', '29: clearing Map 5 opens 2x'); }
 
 // ---- 30, 31, 33, 35, 37, 39, ENG23
 ok(!/W - 46/.test(fnSrc('res3RankEmblemFlight')) && /rank === 'A'/.test(fnSrc('res3RankEmblemFlight')) && /ui23-rank-shine/.test(tpl), '30: the emblem pops from its node; A bounces, S+ shines');

@@ -1,0 +1,83 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "refit",
+ "status": "ok",
+ "started": "2026-12-18T19:27:55.900Z",
+ "finished": "2026-12-18T19:28:01.292Z",
+ "durationSec": 5.4,
+ "args": [
+  "--dry",
+  "--ids=nightshade-moth,plague-gnat-cloud,clover-butterfly,ash-moth,puffball-bombardier,amber-cicada,fungus-gnat-cloud,garden-tiger-moth,phoenix-mushrooms"
+ ],
+ "head": "8d9f87f18",
+ "inputs": {
+  "priceSnapshot": "docs/balance/pipeline/state/skill-costs.before-price.json",
+  "plan": "docs/balance/pipeline/state/refit-plan.json",
+  "cardsSha": "cfa46f2d57",
+  "dry": true,
+  "rule": "tools/skill2_refit_2026_10_31.js",
+  "limits": {
+   "maxStatPoints": 2
+  }
+ },
+ "counts": {
+  "in play checked": 798,
+  "pushed out": 9,
+  "rule-clean": 3,
+  "flagged": 3,
+  "out of play (not touched)": 0,
+  "outside before (left)": 119,
+  "applied": 0
+ },
+ "changed": [
+  {
+   "id": "amber-cicada",
+   "field": "attack/health (dry)",
+   "old": "4/13",
+   "new": "4/11",
+   "kind": "trim"
+  },
+  {
+   "id": "nightshade-moth",
+   "field": "attack/health (dry)",
+   "old": "1/5",
+   "new": "1/3",
+   "kind": "trim"
+  },
+  {
+   "id": "puffball-bombardier",
+   "field": "attack/health (dry)",
+   "old": "1/4",
+   "new": "1/3",
+   "kind": "trim"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "worker-ant",
+   "why": "held: RECOST1-5 (owner: hold them) (1/4, use 1.1)",
+   "proposal": null
+  },
+  {
+   "id": "clover-butterfly",
+   "why": "held: no stat change fits (its skills alone break a cap) (1/2, use 1.17)",
+   "proposal": null
+  },
+  {
+   "id": "garden-tiger-moth",
+   "why": "held: no stat change fits (its skills alone break a cap) (1/2, use 1.28)",
+   "proposal": null
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/state/refit-plan.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/refit-2026-12-19-0327.json"
+}
