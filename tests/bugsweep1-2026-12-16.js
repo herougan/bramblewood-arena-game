@@ -44,6 +44,7 @@ for(const [k, fx] of [['endurance', {endurance: true}], ['thanatosis', {thanatos
   const types = new Set([...src.matchAll(/type: ?'([A-Za-z0-9_]+)'/g)].map(m=> m[1]).filter(t=> !NOT_EVENTS.has(t)));
   const miss = [...types].filter(t=> !handled.has(t) && !QUIET.has(t)).sort();
   ok(types.size > 150 && !miss.length, `BUG-2: every engine event type (${types.size}) has a battle-log branch; missing: ${miss.join(', ')}`);
+  ok([...QUIET].every(t=> handled.has(t)), 'SWEEP1219: the fuzzer\'s own log-gap line (fuzz.js sum) counts the two quiet types too (its 100,000-game run named them as gaps)');
   const T = require('../bramblewood-texts.js').TEXT;
   ok(['mend', 'rally', 'dampened'].every(k=> T['ui.bugsweep1-log-' + k]), 'BUG-2: the new log lines are TX keys (12 packs: tools/i18n_2026_12_16_bugsweep1.json)'); }
 

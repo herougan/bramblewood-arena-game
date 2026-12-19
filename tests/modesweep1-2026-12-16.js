@@ -3,6 +3,8 @@
 // (tools/modesweep/sweep.js is the browser sweep; it runs on GitHub, .github/workflows/modesweep.yml).
 //   1. no browser confirm() / alert() / prompt() in a player's flow (log out, guild leave, market buy, Autobattler abandon, login, opponent left,
 //      saved async match, raid points, card snapshot): an on-page bwAsk / toast instead (style guide: confirmations are on the page)
+//   6. (SWEEP1219, 2026-12-19) the sweep's own false alarms: its scan (a ::before tap ring is no overflow, a board cinematic no cover) and the
+//      Pass / Quit it presses in a fight (the fight bar's, on screen; UIUX1-E parks the HUD's), Quit tapped twice leaving the fight
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -47,6 +49,26 @@ ok(/'status':'active'/.test(rd('tests/e2e/live_two_player.py')) && /__toasts/.te
       await pg.evaluate(()=>{ bwAsk('Logging in loads that account. Continue?'); }); await pg.waitForTimeout(200);
       const top = await pg.evaluate(()=>{ const d = document.querySelector('.bw-text-dialog .modal'), r = d.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return {z: +getComputedStyle(document.querySelector('.bw-text-dialog')).zIndex, on: !!(e && e.closest('.bw-text-dialog'))}; });
       ok(gate && top.z > 1100 && top.on, `4. over the sign-in window the question is on top (gate ${gate}, z ${top.z}, hit ${top.on})`);
+      // 6. SWEEP1219 (2026-12-19): the sweep's false alarms. The scan: a 22 px minus with a 40 px ::before tap ring (A11Y2) is no overflow, a
+      // button under a board cinematic (.cn-root, AV1-CINE) is not covered, a long label still overflows
+      await pg.evaluate(()=>{ document.querySelectorAll('.bw-text-dialog').forEach(e=> e.remove()); const g = document.getElementById('authGateOverlay'); if(g) g.hidden = true; switchTab('home');
+        const st = document.createElement('style'); st.textContent = '.sw6-m{position:fixed;left:40px;top:300px;width:22px;height:22px;padding:0;border-radius:50%}.sw6-m::before{content:"";position:absolute;inset:-9px}'; document.head.appendChild(st);
+        const d = document.createElement('div'); d.id = 'sw6'; d.innerHTML = '<button class="sw6-m">−</button><button id="sw6-long" style="position:fixed;left:10px;top:360px;width:60px;overflow:visible;white-space:nowrap">A very long label here</button>'
+          + '<button id="sw6-c" style="position:fixed;left:200px;top:440px;width:80px;height:40px">Under</button><div class="cn-root" style="position:fixed;left:190px;top:430px;width:120px;height:60px;z-index:5000"></div>'; document.body.appendChild(d); });
+      const r6 = await pg.evaluate(L.SCAN);
+      ok(!r6.some(x=> /sw6-m/.test(x.msg)) && r6.some(x=> x.kind === 'overflow' && /sw6-long/.test(x.msg)), '6. the scan: a tap ring is no overflow, a long label is: ' + JSON.stringify(r6.filter(x=> /sw6/.test(x.msg))));
+      ok(!r6.some(x=> x.kind === 'covered' && /sw6-c/.test(x.msg)), '6. the scan: a board cinematic over a button is no cover');
+      // ... and in a fight the Pass and Quit it presses are the ones on screen (UIUX1-E parks the HUD's); Quit, tapped twice, leaves the fight
+      await pg.evaluate(()=>{ document.getElementById('sw6').remove(); playSubTab = 'conquest'; switchTab('play'); startConquestMatch('m1', '0-1', {skipEnergyCost: true}); });
+      for(let i = 0; i < 30 && !(await pg.evaluate(()=> !!matchState)); i++) await pg.waitForTimeout(500);
+      for(let i = 0; i < 40; i++){ const v = await pg.evaluate(()=>{ const e = document.querySelector('.vs-screen, .vs-opener'); if(e){ e.click(); return 1; } return 0; }); if(!v) break; await pg.waitForTimeout(250); }
+      await pg.waitForTimeout(1500);
+      const onScreen = sel=> pg.evaluate(sel=>{ const e = document.querySelector(sel), r = e && e.getBoundingClientRect(); return !!r && r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight; }, sel);
+      const ps = await pg.evaluate(L.PASS_JS), qs = await pg.evaluate(L.QUIT_JS);
+      ok(await onScreen(ps) && await onScreen(qs), `6. in a fight the sweep's Pass (${ps}) and Quit (${qs}) are on screen`);
+      const qb = await pg.$(qs); if(qb){ await qb.click({timeout: 3000}).catch(()=>{}); if(qs === '#n3fQuit'){ await pg.waitForTimeout(300); await qb.click({timeout: 3000}).catch(()=>{}); } }
+      await pg.waitForTimeout(800); await pg.evaluate(()=>{ const b = document.querySelector('.bw-text-dialog [data-ok]'); if(b) b.click(); }); await pg.waitForTimeout(800);
+      ok(!(await pg.evaluate(()=> !!matchState)), '6. ... and that Quit, tapped twice, leaves the fight');
     }catch(e){ ok(false, 'browser part: ' + String(e).slice(0, 160)); }
     await b.close(); s.close();
   }

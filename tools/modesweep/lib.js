@@ -63,5 +63,9 @@ const SCAN = `(()=>{ const out = []; ${HELPERS}
     const x = Math.min(Math.max(r.left + r.width / 2, 1), W - 1), y = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1), t = document.elementFromPoint(x, y);
     if(t && t !== e && !e.contains(t) && !(t.closest('#nav3Tabs') && ![...(function*(){ for(let q = e; q && q !== document.body; q = q.parentElement) yield q; })()].some(q=> /fixed|sticky/.test(getComputedStyle(q).position))) && !t.contains(e) && getComputedStyle(t).pointerEvents !== 'none' && !t.closest('.pass-overlay, .winloss-overlay, .rr-dim, .rr-stage, .signin-banner, .toast, #toastHost, .toast-stack, .topbar, .level-up, .lvl-up, .cn-root' /* 2026-12-19 (SWEEP1219): a board cinematic (AV1-CINE) covers the board for its 2-6 s on purpose; a tap skips it */)) out.push({kind: 'covered', msg: id(e) + ' "' + e.textContent.trim().slice(0, 24) + '" under ' + id(t)}); }); // 2026-12-18 (UIUX1-A): scrolling content passes under the fixed bottom bar; it is not covered once scrolled
   return out.slice(0, 12); })()`;
+// 2026-12-19 (SWEEP1219): UIUX1-E parks the HUD's #skipZone / #quitMatchBtn off screen in layouts A / C; a player presses the fight bar's
+// Pass (fightPassEl) and its 🚪 #n3fQuit (tap twice). The sweep presses what the player sees (a click on the parked ones timed out: "Pass does nothing").
+const PASS_JS = `(()=>{ const e = typeof fightPassEl === 'function' ? fightPassEl() : document.getElementById('skipZone'); return e && e.id ? '#' + e.id : '#skipZone'; })()`;
+const QUIT_JS = `(()=>{ const q = document.getElementById('n3fQuit'), r = q && !q.hidden && q.getBoundingClientRect(); return r && r.width && r.right > 0 && r.left < innerWidth ? '#n3fQuit' : '#quitMatchBtn'; })()`;
 const PLAIN_SB = FAKE_SB.replace('{data:true, error:null}', '{data:false, error:null}'); // the signed-in tester is not an admin
-module.exports = {HELPERS, FAKE_SB: PLAIN_SB, ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP};
+module.exports = {HELPERS, FAKE_SB: PLAIN_SB, ROOT, pwLib, serve, open, SCAN, DECK, sleep, SKIP, PASS_JS, QUIT_JS};
