@@ -1,0 +1,139 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-19T02:11:26.983Z",
+ "finished": "2026-12-19T02:19:30.707Z",
+ "durationSec": 483.7,
+ "args": [
+  "--only-file",
+  "docs/balance/reprice1219/remeasure-keys.json",
+  "--minutes",
+  "8"
+ ],
+ "head": "50e308dd0",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "dec7bb4da761",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "sleepPowder=1",
+   "poisonPowder=1",
+   "poisonPowder=2",
+   "paralysisPowder=1",
+   "paralysisPowder=2",
+   "sap",
+   "thorns=1",
+   "thorns=2",
+   "prepare=1",
+   "prepare=2",
+   "huge",
+   "tiny",
+   "fortify={\"armor\":1}",
+   "hype=2",
+   "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "arrow={\"v\":2,\"bramble\":true}",
+   "bludgeon",
+   "corrode=2",
+   "counterattack",
+   "daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "daunt=2",
+   "esprit={\"v\":0,\"hp\":1}",
+   "esprit={\"v\":1,\"hp\":1}",
+   "fencing",
+   "fletcher=1",
+   "momentum",
+   "pounce=4",
+   "regen=1",
+   "scavenge=1",
+   "strangle=2",
+   "sturdy",
+   "sweep=4",
+   "forestry=1",
+   "kinRally=1",
+   "T:onSpawn>magnet {\"on\":\"onSpawn\",\"do\":\"magnet\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"all\"}"
+  ]
+ },
+ "counts": {
+  "items": 37,
+  "measured": 8,
+  "reused": 0,
+  "stopped early": 8,
+  "fights saved": 6400,
+  "left (--minutes)": 29
+ },
+ "changed": [
+  {
+   "id": "sleepPowder=1",
+   "field": "worth",
+   "old": "8.6887",
+   "new": "8.4356 [6.8243, 9.9013] at 200 fights, price on carriers 8.69"
+  },
+  {
+   "id": "poisonPowder=1",
+   "field": "worth",
+   "old": "5.4633",
+   "new": "5.2365 [4.661, 6.6931] at 200 fights, price on carriers 5.46"
+  },
+  {
+   "id": "poisonPowder=2",
+   "field": "worth",
+   "old": "11.2108",
+   "new": "10.8576 [9.5, 12.4534] at 200 fights, price on carriers 11.2"
+  },
+  {
+   "id": "paralysisPowder=1",
+   "field": "worth",
+   "old": "10.181",
+   "new": "10.0981 [8.555, 11.7134] at 200 fights, price on carriers 10.18"
+  },
+  {
+   "id": "paralysisPowder=2",
+   "field": "worth",
+   "old": "11.6312",
+   "new": "11.4733 [10.0099, 13.2117] at 200 fights, price on carriers 11.63"
+  },
+  {
+   "id": "sap",
+   "field": "worth",
+   "old": "2.7645",
+   "new": "2.9053 [2.33, 3.3051] at 200 fights, price on carriers 2.76"
+  },
+  {
+   "id": "thorns=1",
+   "field": "worth",
+   "old": "2.6983",
+   "new": "3.4698 [2.9907, 4.2842] at 200 fights, price on carriers 2.7"
+  },
+  {
+   "id": "thorns=2",
+   "field": "worth",
+   "old": "4.8247",
+   "new": "5.6553 [4.8395, 6.9993] at 200 fights, price on carriers 4.83"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 8
+ },
+ "notes": [
+  "29 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-19-1011.json"
+}

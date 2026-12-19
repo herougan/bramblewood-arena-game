@@ -1,0 +1,214 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-19T02:45:26.550Z",
+ "finished": "2026-12-19T02:53:33.361Z",
+ "durationSec": 486.8,
+ "args": [
+  "--only-file",
+  "docs/balance/reprice1219/remeasure-keys.json",
+  "--minutes",
+  "8"
+ ],
+ "head": "50e308dd0",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "dec7bb4da761",
+  "stages": [
+   200,
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "sleepPowder=1",
+   "poisonPowder=1",
+   "poisonPowder=2",
+   "paralysisPowder=1",
+   "paralysisPowder=2",
+   "sap",
+   "thorns=1",
+   "thorns=2",
+   "prepare=1",
+   "prepare=2",
+   "huge",
+   "tiny",
+   "fortify={\"armor\":1}",
+   "hype=2",
+   "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}",
+   "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "arrow={\"v\":2,\"bramble\":true}",
+   "bludgeon",
+   "corrode=2",
+   "counterattack",
+   "daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "daunt=2",
+   "esprit={\"v\":0,\"hp\":1}",
+   "esprit={\"v\":1,\"hp\":1}",
+   "fencing",
+   "fletcher=1",
+   "momentum",
+   "pounce=4",
+   "regen=1",
+   "scavenge=1",
+   "strangle=2",
+   "sturdy",
+   "sweep=4",
+   "forestry=1",
+   "kinRally=1",
+   "T:onSpawn>magnet {\"on\":\"onSpawn\",\"do\":\"magnet\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"all\"}"
+  ]
+ },
+ "counts": {
+  "items": 37,
+  "measured": 17,
+  "reused": 10,
+  "stopped early": 16,
+  "fights saved": 12200,
+  "left (--minutes)": 10
+ },
+ "changed": [
+  {
+   "id": "huge",
+   "field": "worth",
+   "old": "0",
+   "new": "-2.1692 [-3.0061, -1.6343] at 1000 fights, price on carriers -2.59"
+  },
+  {
+   "id": "tiny",
+   "field": "worth",
+   "old": "2.4867",
+   "new": "2.6611 [1.6755, 3.0501] at 400 fights, price on carriers 4.17"
+  },
+  {
+   "id": "fortify={\"armor\":1}",
+   "field": "worth",
+   "old": "11.906",
+   "new": "11.186 [9.7421, 13.11] at 200 fights, price on carriers 9.06"
+  },
+  {
+   "id": "hype=2",
+   "field": "worth",
+   "old": "5.9178",
+   "new": "6.0218 [4.8367, 7.4189] at 200 fights, price on carriers 4.5"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "4.39",
+   "new": "4.3173 [3.3937, 4.9482] at 200 fights, price on carriers 3.39"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"acid\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "7.5403",
+   "new": "4.6795 [3.8852, 5.2431] at 200 fights, price on carriers 4.15"
+  },
+  {
+   "id": "arrow={\"v\":1,\"type\":\"shock\",\"form\":\"bolt\"}",
+   "field": "worth",
+   "old": "11.1088",
+   "new": "10.9397 [9.6571, 12.409] at 200 fights, price on carriers 9.694"
+  },
+  {
+   "id": "arrow={\"v\":2,\"bramble\":true}",
+   "field": "worth",
+   "old": "8.2171",
+   "new": "7.1015 [5.9677, 8.373] at 200 fights, price on carriers 7"
+  },
+  {
+   "id": "bludgeon",
+   "field": "worth",
+   "old": "4.4067",
+   "new": "4.87 [4.4878, 5.9778] at 200 fights, price on carriers 4.85"
+  },
+  {
+   "id": "corrode=2",
+   "field": "worth",
+   "old": "3.4655",
+   "new": "0.1341 [0.0456, 0.45] at 200 fights, price on carriers 0.08"
+  },
+  {
+   "id": "counterattack",
+   "field": "worth",
+   "old": "-6.4305",
+   "new": "-0.6479 [-1.4169, -0.3263] at 400 fights, price on carriers -0.82"
+  },
+  {
+   "id": "daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "field": "worth",
+   "old": "3.1991",
+   "new": "3.1038 [2.7641, 3.76] at 200 fights, price on carriers 2.64"
+  },
+  {
+   "id": "daunt=2",
+   "field": "worth",
+   "old": "3.193",
+   "new": "3.4698 [2.9348, 4.1775] at 200 fights, price on carriers 2.56"
+  },
+  {
+   "id": "esprit={\"v\":0,\"hp\":1}",
+   "field": "worth",
+   "old": "0.5238",
+   "new": "0.2436 [0, 0.5016] at 400 fights, price on carriers 0.88"
+  },
+  {
+   "id": "esprit={\"v\":1,\"hp\":1}",
+   "field": "worth",
+   "old": "3.3091",
+   "new": "3.058 [2.59, 3.7618] at 200 fights, price on carriers 2.696"
+  },
+  {
+   "id": "fencing",
+   "field": "worth",
+   "old": "0.0852",
+   "new": "0.0894 [-0.0877, 0.35] at 200 fights, price on carriers 0"
+  },
+  {
+   "id": "fletcher=1",
+   "field": "worth",
+   "old": "0.0691",
+   "new": "0.1118 [0.0253, 0.3584] at 200 fights, price on carriers 3.19"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "huge",
+   "why": "interval still wide at 1000 fights (se 0.35); measure again with --fights 1000,2000"
+  },
+  {
+   "id": "tiny",
+   "why": "over-priced: worth 2.6611 against 4.17 on the carriers"
+  },
+  {
+   "id": "fortify={\"armor\":1}",
+   "why": "under-priced: worth 11.186 against 9.06 on the carriers"
+  },
+  {
+   "id": "hype=2",
+   "why": "under-priced: worth 6.0218 against 4.5 on the carriers"
+  },
+  {
+   "id": "fletcher=1",
+   "why": "over-priced: worth 0.1118 against 3.19 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 10,
+  "played": 17
+ },
+ "notes": [
+  "10 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-19-1045.json"
+}

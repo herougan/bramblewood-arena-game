@@ -20716,7 +20716,7 @@
     "cost": 2,
     "wait": 2,
     "attack": 4,
-    "health": 16,
+    "health": 14,
     "rarity": "rare",
     "flavor": "Carries a round shield on its back and drops it in front of whoever it decides is in trouble.",
     "species": [
@@ -20743,7 +20743,7 @@
     "tags": [],
     "locked": false,
     "art": "art/cards/shieldbearer-hound.png",
-    "creatorNote": "2026-10-19 retune (v5 L/10): was 2/5 (well under: 2A+H+S 18.3% -> 67% of N 49.29). 2026-10-19 halve (BF5): was 7/19. 2026-10-21 BF6: Shield Call -> Armor 1 (owner 15:15: \"Shield call -> Armor\"). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/9. 2026-10-21 human pass I (owner's hub skill costs): 5/13 -> 5/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 5/14 -> 5/15. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/15 -> 5/15 (Level 10 5/21 -> 5/20); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 107%! L3 103%! L10 97%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Fortify carrier of The River Fort, placed from no list (effects {\"armor\": 1} -> {\"fortify\": {\"armor\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mrf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 111%! L3 107%! L10 95% -> L1 100% L3 96% L10 87%; 5/15 -> 4/14 (skills and their levels kept). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 4/14 -> 4/14 (Level 10 4/19 -> 6/19); use L1 93% L3 90% L10 81% -> L1 93% L3 90% L10 93%. 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 4/14 -> 4/16 (Level 10 6/19 -> 6/21); use L1 93% L3 90% L10 93% -> L1 98% L3 100% L10 97%.",
+    "creatorNote": "2026-10-19 retune (v5 L/10): was 2/5 (well under: 2A+H+S 18.3% -> 67% of N 49.29). 2026-10-19 halve (BF5): was 7/19. 2026-10-21 BF6: Shield Call -> Armor 1 (owner 15:15: \"Shield call -> Armor\"). 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 3/9. 2026-10-21 human pass I (owner's hub skill costs): 5/13 -> 5/14. 2026-10-24 BAL2 re-fit (DF-1: Map term 0.2 a map, first main-line map): 5/14 -> 5/15. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 5/15 -> 5/15 (Level 10 5/21 -> 5/20); over before SHAPE1 (out of play): reshaped at its own use, still over; use L1 107%! L3 103%! L10 97%. 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Fortify carrier of The River Fort, placed from no list (effects {\"armor\": 1} -> {\"fortify\": {\"armor\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mrf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 111%! L3 107%! L10 95% -> L1 100% L3 96% L10 87%; 5/15 -> 4/14 (skills and their levels kept). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 4/14 -> 4/14 (Level 10 4/19 -> 6/19); use L1 93% L3 90% L10 81% -> L1 93% L3 90% L10 93%. 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 4/14 -> 4/16 (Level 10 6/19 -> 6/21); use L1 93% L3 90% L10 93% -> L1 98% L3 100% L10 97%. 2026-12-19 (REPRICE1219, decision REPRICE1219-2): Fortify 9.06 -> 11.19 put it over; 4/16 -> 4/14.",
     "levelBonus": {
       "3": {
         "attack": 1
@@ -37197,7 +37197,7 @@
     "wait": 0,
     "attack": 0,
     "flavor": "Oak, iron, gold leaf, and a doorbell nobody has ever dared ring.",
-    "health": 18,
+    "health": 15,
     "locked": true,
     "rarity": "common",
     "resist": [],
@@ -37218,7 +37218,7 @@
     "archetypes": [
       "Structure"
     ],
-    "creatorNote": "2026-10-17 (new maps 22-24): Map 23-7 and 24-1 (Breach the Gate). Enemy only: the gate the player has to break. A Structure, so Demolisher and Siege units shine. 2026-10-18 (balance pass 2): 0/45 -> 0/28 (budget v3 is a hard rule (owner 2026-10-18: \"Okay\" to fitting it); the Test Lab Fit value; the enemy gate of 23-7 and 24-1 breaks sooner). 2026-10-19 retune (v5 L/10): was 0/28 (over budget: 2A+H+S 117.3% -> 98.4% of N 31.72). 2026-10-19 halve (BF5): was 0/22. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 0/6; took armor: a gate's job is Guardian. 2026-11-02 BAL12 refit: budget fit 0/15 -> 0/16: it read under the budget band after BAL12's prices (cap-1 use 0.59 of N, S 0), now 0.63 (BUDGET2 fit; each stat within 2, shape kept; docs/balance/bal12/) 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Fortify carrier of The River Fort (the palisade gate), placed from no list (effects {\"guardian\": true} -> {\"fortify\": {\"armor\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mrf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 102%! L3 95% L10 95% -> L1 98% L3 91% L10 92%; 0/16 -> 0/15 (skills and their levels kept). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 0/15 -> 0/18 (Level 10 0/21 -> 0/26); use L1 89% L3 83% L10 84% -> L1 100% L3 97% L10 98% (as far as its caps allow).",
+    "creatorNote": "2026-10-17 (new maps 22-24): Map 23-7 and 24-1 (Breach the Gate). Enemy only: the gate the player has to break. A Structure, so Demolisher and Siege units shine. 2026-10-18 (balance pass 2): 0/45 -> 0/28 (budget v3 is a hard rule (owner 2026-10-18: \"Okay\" to fitting it); the Test Lab Fit value; the enemy gate of 23-7 and 24-1 breaks sooner). 2026-10-19 retune (v5 L/10): was 0/28 (over budget: 2A+H+S 117.3% -> 98.4% of N 31.72). 2026-10-19 halve (BF5): was 0/22. 2026-10-21 BF6 (the halved coefficients, cap 2 A\u00b7H+S\u00b7|S|, the new skill worths): was 0/6; took armor: a gate's job is Guardian. 2026-11-02 BAL12 refit: budget fit 0/15 -> 0/16: it read under the budget band after BAL12's prices (cap-1 use 0.59 of N, S 0), now 0.63 (BUDGET2 fit; each stat within 2, shape kept; docs/balance/bal12/) 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): Fortify carrier of The River Fort (the palisade gate), placed from no list (effects {\"guardian\": true} -> {\"fortify\": {\"armor\": 1}}). 2026-12-12 (SKMAP1-CARDS, owner 12-12 01:56): placed on the mrf list (a pack card of that map). 2026-12-03 (BUDGET3 re-fit, owner 12-03 00:56 \"Budget pass now\"): over L1 102%! L3 95% L10 95% -> L1 98% L3 91% L10 92%; 0/16 -> 0/15 (skills and their levels kept). 2026-12-17 (BALROAD12, BALROAD11-4 a: a Maps 21-40 list card under 85% of N lifted by BUFF1's rule): 0/15 -> 0/18 (Level 10 0/21 -> 0/26); use L1 89% L3 83% L10 84% -> L1 100% L3 97% L10 98% (as far as its caps allow). 2026-12-19 (REPRICE1219, decision REPRICE1219-2): Fortify 9.06 -> 11.19 put it over; 0/18 -> 0/15.",
     "devilryCost": 0,
     "mechanicLine": "none",
     "splashEffect": "none",
@@ -48276,7 +48276,7 @@
     "wait": 1,
     "attack": 2,
     "flavor": "One beat on the gourd drum and the whole war-band remembers what it came for.",
-    "health": 9,
+    "health": 8,
     "locked": true,
     "rarity": "uncommon",
     "resist": [],
@@ -48333,7 +48333,7 @@
     "mechanicLine": "none",
     "splashEffect": "none",
     "art": "art/cards/crimson-wing-drumcaller.png",
-    "creatorNote": "2026-11-06 (package ENG27, owner item 22: \"Don't create new creatures for any of these skills. Except Hype - create 1.\"): the one Hype card. A Crimson Wing drummer (lore bible: songs and blessings as buffs). Uncommon, 1 Lumber, Wait 1, 3/6, Flying + Hype 1: 96% of N (Hype priced 2.25, theoretical). In no pack, on no map; art to draw (docs/art-style-prompts.md). Placement: decision ENG27-9. 2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): Map 23 of the faction track; Level 1 3/6 -> 3/10. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/10 -> 3/8 (Level 10 3/14 -> 3/12); hype 1, L7 2 -> 2, L7 3; use L1 94% L3 87% L10 91%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/8 -> 2/9 by the refit rule's nearest fit that keeps the card's body shape (its proposal 3/6 was flagged) (cap-1 use 0.94 before, 1.06 with the new prices, now within the band).",
+    "creatorNote": "2026-11-06 (package ENG27, owner item 22: \"Don't create new creatures for any of these skills. Except Hype - create 1.\"): the one Hype card. A Crimson Wing drummer (lore bible: songs and blessings as buffs). Uncommon, 1 Lumber, Wait 1, 3/6, Flying + Hype 1: 96% of N (Hype priced 2.25, theoretical). In no pack, on no map; art to draw (docs/art-style-prompts.md). Placement: decision ENG27-9. 2026-12-01 (package FACTION2-build, owner 12-01 00:23; FACTION2-3 a): Map 23 of the faction track; Level 1 3/6 -> 3/10. 2026-12-03 (SHAPE1 reshape, owner 08:25: \"Increase our attack-health ratio for all current cards and rebalance again\"; skills not left at 1): 3/10 -> 3/8 (Level 10 3/14 -> 3/12); hype 1, L7 2 -> 2, L7 3; use L1 94% L3 87% L10 91%. 2026-12-13 (PRICE1 re-fit, SKMAP1-3 c: Flying x1.19 -> 1.38, measured on its home map): 3/8 -> 2/9 by the refit rule's nearest fit that keeps the card's body shape (its proposal 3/6 was flagged) (cap-1 use 0.94 before, 1.06 with the new prices, now within the band). 2026-12-19 (REPRICE1219, decision REPRICE1219-2): Hype 2.25 -> 3.01 put it over; 2/9 -> 2/8.",
     "levelBonus": {
       "4": {
         "health": 1

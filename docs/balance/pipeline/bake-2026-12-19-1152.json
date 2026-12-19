@@ -1,0 +1,277 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "bake",
+ "status": "ok",
+ "started": "2026-12-19T03:52:21.817Z",
+ "finished": "2026-12-19T03:52:25.534Z",
+ "durationSec": 3.7,
+ "args": [
+  "--dry"
+ ],
+ "head": "9cc0e577c",
+ "inputs": {
+  "rebake": "dry",
+  "bproMaps": 36,
+  "stale": [
+   "m1",
+   "mf",
+   "mq",
+   "mb",
+   "mg",
+   "mp",
+   "mc",
+   "m2",
+   "mw",
+   "ms",
+   "m8",
+   "mu",
+   "mz",
+   "m4",
+   "mn",
+   "mk",
+   "m7",
+   "mj",
+   "m10",
+   "mv",
+   "mh",
+   "mr",
+   "m5",
+   "my",
+   "ml",
+   "mt",
+   "m6",
+   "mi",
+   "md",
+   "mpd",
+   "m3",
+   "m9",
+   "m11",
+   "me",
+   "mx",
+   "mtg"
+  ],
+  "budgetGames": 6000,
+  "engine": "ebb987ea8c",
+  "cards": "8102fde50c"
+ },
+ "counts": {
+  "fields re-baked": 20,
+  "leaders re-baked": 13,
+  "BPRO maps": 36,
+  "BPRO maps stale": 36
+ },
+ "changed": [
+  {
+   "id": "mf",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, twilight, woods, terrain Old Woo",
+   "new": "aiGuardLethal, fieldKinds [\"meadowDash\"], phase cycle, phase"
+  },
+  {
+   "id": "mq",
+   "field": "field",
+   "old": "aiGuardLethal, cloudy, phase cycle, thunderstorm 1, terrain ",
+   "new": "aiGuardLethal, cloudy, fieldKinds [\"stormFlyers\"], phase cyc"
+  },
+  {
+   "id": "2-PRO-2",
+   "field": "leader",
+   "old": "lucky-hopper",
+   "new": "puddle-skimmer"
+  },
+  {
+   "id": "2-BPRO-1",
+   "field": "leader",
+   "old": "lucky-hopper",
+   "new": "puddle-skimmer"
+  },
+  {
+   "id": "2-BPRO-2",
+   "field": "leader",
+   "old": "lucky-hopper",
+   "new": "puddle-skimmer"
+  },
+  {
+   "id": "2-BPRO-3",
+   "field": "leader",
+   "old": "lucky-hopper",
+   "new": "puddle-skimmer"
+  },
+  {
+   "id": "2-BPRO-4",
+   "field": "leader",
+   "old": "lucky-hopper",
+   "new": "puddle-skimmer"
+  },
+  {
+   "id": "mb",
+   "field": "field",
+   "old": "aiGuardLethal, beachMap, phase cycle, saltMap, tide, wet, te",
+   "new": "aiGuardLethal, beachMap, fieldKinds [\"crabShell\"], phase cyc"
+  },
+  {
+   "id": "mp",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, wet, terrain Riverbank T2 (Inspi",
+   "new": "aiGuardLethal, fieldKinds [\"frogChorus\"], phase cycle, wet, "
+  },
+  {
+   "id": "m8",
+   "field": "field",
+   "old": "aiGuardLethal, haunted, hauntedAs eyesInWater, phase night, ",
+   "new": "aiGuardLethal, fieldKinds [\"nightFangs\"], haunted, hauntedAs"
+  },
+  {
+   "id": "mu",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, sporeCloud, woods, terrain Old W",
+   "new": "aiGuardLethal, fieldKinds [\"frogChorus\"], phase cycle, spore"
+  },
+  {
+   "id": "m4",
+   "field": "field",
+   "old": "aiGuardLethal, dark dark, phase off, terrain Deep Dark T1",
+   "new": "aiGuardLethal, dark dark, fieldKinds [\"caveArmor\"], phase of"
+  },
+  {
+   "id": "8-A-BPRO-3",
+   "field": "leader",
+   "old": "gallery-orb-weaver",
+   "new": "whip-spider"
+  },
+  {
+   "id": "mh",
+   "field": "field",
+   "old": "aiGuardLethal, bishopPath, graspingBriars, phase cycle, terr",
+   "new": "aiGuardLethal, bishopPath, fieldKinds [\"tunnelers\"], graspin"
+  },
+  {
+   "id": "mtg",
+   "field": "field",
+   "old": "aiGuardLethal, field rain, lumberEvery 3, phase cycle, wind ",
+   "new": "aiGuardLethal, field rain, fieldKinds [\"beaverLumber\"], lumb"
+  },
+  {
+   "id": "mr",
+   "field": "field",
+   "old": "aiGuardLethal, field fog, phase cycle, timberfall 25, woods,",
+   "new": "aiGuardLethal, field fog, fieldKinds [\"beaverLumber\"], phase"
+  },
+  {
+   "id": "mk",
+   "field": "field",
+   "old": "aiGuardLethal, phase cycle, saltMap, tangledRoots, tangledRo",
+   "new": "aiGuardLethal, fieldKinds [\"crabShell\"], phase cycle, saltMa"
+  },
+  {
+   "id": "13-PRO-1",
+   "field": "leader",
+   "old": "electric-catfish",
+   "new": "wolf-spider-mother"
+  },
+  {
+   "id": "m2",
+   "field": "field",
+   "old": "aiGuardLethal, dark dark, phase off, slippery 30, tide, wet,",
+   "new": "aiGuardLethal, dark dark, fieldKinds [\"kelpCover\"], phase of"
+  },
+  {
+   "id": "m7",
+   "field": "field",
+   "old": "aiGuardLethal, awash, phase cycle, saltMap, wet, terrain Cor",
+   "new": "aiGuardLethal, awash, fieldKinds [\"tideSwimmers\"], phase cyc"
+  },
+  {
+   "id": "ml",
+   "field": "field",
+   "old": "aiGuardLethal, phase day, tallGrass, terrain Open Meadow T2 ",
+   "new": "aiGuardLethal, fieldKinds [\"meadowDash\"], phase day, tallGra"
+  },
+  {
+   "id": "my",
+   "field": "field",
+   "old": "aiGuardLethal, highBranches 2, phase cycle, undergrowth, woo",
+   "new": "aiGuardLethal, fieldKinds [\"frogChorus\"], highBranches 2, ph"
+  },
+  {
+   "id": "mpd",
+   "field": "field",
+   "old": "aiGuardLethal, field heatwave, heatLevel 2, hotMap, phase cy",
+   "new": "aiGuardLethal, field heatwave, fieldKinds [\"desertHardy\"], h"
+  },
+  {
+   "id": "mt",
+   "field": "field",
+   "old": "aiGuardLethal, coldMap, field frozen, haunted, hauntedAs wol",
+   "new": "aiGuardLethal, coldMap, field frozen, phase night, terrain F"
+  },
+  {
+   "id": "21-PRO-4",
+   "field": "leader",
+   "old": "border-collie",
+   "new": "alpine-marmot"
+  },
+  {
+   "id": "mv",
+   "field": "field",
+   "old": "aiGuardLethal, icefall 25, phase cycle, thunderstorm 1, wind",
+   "new": "aiGuardLethal, field rain, fieldKinds [\"stormFlyers\"], phase"
+  },
+  {
+   "id": "38-BPRO-2",
+   "field": "leader",
+   "old": "smoke-raccoon",
+   "new": "alpine-marmot"
+  },
+  {
+   "id": "38-BPRO-4",
+   "field": "leader",
+   "old": "smoke-raccoon",
+   "new": "alpine-marmot"
+  },
+  {
+   "id": "m3",
+   "field": "field",
+   "old": "aiGuardLethal, ashy, crosswind 0.15, field heatwave, heatLev",
+   "new": "aiGuardLethal, ashy, crosswind 0.15, field heatwave, fieldKi"
+  },
+  {
+   "id": "m11",
+   "field": "field",
+   "old": "aiGuardLethal, ashRain, ashyAfterEruption, crosswind 0.15, e",
+   "new": "aiGuardLethal, ashRain, ashyAfterEruption, crosswind 0.15, e"
+  },
+  {
+   "id": "43-PRO-1",
+   "field": "leader",
+   "old": "alley-cat",
+   "new": "snow-ermine"
+  },
+  {
+   "id": "54-BPRO-2",
+   "field": "leader",
+   "old": "stoat-cutthroat",
+   "new": "obsidian-scorpion"
+  },
+  {
+   "id": "55-PRO-1",
+   "field": "leader",
+   "old": "stoat-cutthroat",
+   "new": "obsidian-scorpion"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "dry: would rebuild m1, mf, mq, mb, mg, mp, mc, m2, mw, ms, m8, mu, mz, m4, mn, mk, m7, mj, m10, mv, mh, mr, m5, my, ml, mt, m6, mi, md, mpd, m3, m9, m11, me, mx, mtg"
+ ],
+ "files": [
+  "canonical/pro-skirmishes.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/bake-2026-12-19-1152.json"
+}
