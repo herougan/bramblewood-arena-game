@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+// 2026-12-19 (package UIUX1-E, owner 12-16 22:59: "Existing battle board is good but, hand can be shown like 2."): the fight's hand fans low with bigger cards and a cost pip each,
+// a left rail of both castles' Health / Lumber, a right rail (bar on a phone) of 44 px icon tools with aria-labels, Pass at the bottom right; dragging a card still plays it.
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
+const tpl = fs.readFileSync(path.join(ROOT, 'arena_template.html'), 'utf8'), app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8');
+ok(!/setInterval\([^\n]*fightRailSync/.test(app) && !/\n  lean = null;/.test(app), 'no 400 ms rail timer; the camera rests on the units');
+ok(/UIUX1E:BEGIN/.test(tpl) && /--match-card-w:92px/.test(tpl), 'the phone hand is 92 px wide cards');
+{ const fb = new Function(app.match(/function speedFallback[^\n]*/)[0].replace(/\/\/.*$/, '') + '; return speedFallback;')(); // a kept 4x with 5x open falls back to 3x
+  ok(fb(4, [1, 1.5, 2, 3, 5, 0.5]) === 3 && fb(5, [1, 5]) === 5 && fb(6, [1, 1.5]) === 1.5, 'saved-speed fallback: 4x with 5x open gives 3x'); }
+ok(/function fightRailSync/.test(app) && /function fightPassEl/.test(app) && /anchor:\(\)=> fightPassEl\(\)/.test(app), 'the left rail and the Pass coach anchor are in the app');
+async function browser(){
+  let pw; try{ pw = require('playwright'); }catch(e){ try{ pw = require('/opt/npm-tools/node_modules/playwright'); }catch(e2){ console.log('  (browser part skipped: no playwright)'); return; } }
+  const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
+  if(!fs.existsSync(EXE) || !fs.existsSync(path.join(ROOT, 'index.html'))){ console.log('  (browser part skipped: no Chromium or index.html)'); return; }
+  const http = require('http'); const mime = {'.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png'};
+  const srv = http.createServer((q, r)=>{ const u = decodeURIComponent(q.url.split('?')[0]); fs.readFile(path.join(ROOT, u === '/' ? 'index.html' : u), (e, d)=>{ if(e){ r.writeHead(404); r.end(); } else { r.writeHead(200, {'content-type': mime[path.extname(u === '/' ? 'a.html' : u)] || 'application/octet-stream'}); r.end(d); } }); }).listen(0);
+  const url = 'http://127.0.0.1:' + srv.address().port + '/'; const b = await pw.chromium.launch({executablePath: EXE});
+  const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
+  const OWN = "FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); Object.entries(myDeckCounts).forEach(([id,n])=>{for(let i=0;i<n;i++) unlockCardForPlayer(id,'test');}); saveEnergyState({current:60, lastRegenAt:Date.now()}); window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};";
+  for(const [w, h] of (process.env.BW_W ? JSON.parse(process.env.BW_W) : [[390, 844], [820, 1000], [1024, 768], [1366, 860], [1920, 1080], [2560, 1300]])){
+    const pg = await b.newPage({viewport: {width: w, height: h}}); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
+    await pg.addInitScript(INIT); await pg.goto(url); await pg.waitForFunction("typeof startConquestMatch === 'function'", null, {timeout: 180000}); await pg.waitForTimeout(1300);
+    await pg.evaluate(OWN); await pg.evaluate("switchTab('play'); startConquestMatch('m11', '20-7');");
+    await pg.waitForFunction("document.querySelectorAll('#handStrip > .card-tile').length >= 3 && !document.querySelector('.vs-intro, .match-intro')", null, {timeout: 30000}).catch(()=>{});
+    await pg.waitForTimeout(2500);
+    const info = await pg.evaluate(`(()=>{ const cs = [...document.querySelectorAll('#handStrip > .card-tile[data-handuid]')], R = e=> e.getBoundingClientRect();
+      const bar = document.getElementById('nav3FightBar'), rail = document.getElementById('fightRailL'), btns = bar ? [...bar.querySelectorAll('button')].filter(x=> !x.hidden && x.offsetParent) : [];
+      const pass = document.getElementById('n3fPass'), pr = pass && R(pass), rr = rail && R(rail);
+      return {n: cs.length, w: cs.length ? Math.round(R(cs[0]).width) : 0, pips: cs.filter(c=> c.querySelector(':scope > .costbadge')).length, fan: cs.length > 2 ? cs[0].style.getPropertyValue('--fan') + '|' + cs[cs.length-1].style.getPropertyValue('--fan') : '',
+        tools: btns.filter(x=> x !== pass).map(x=> ({id: x.id || x.dataset.real, w: Math.round(R(x).width), h: Math.round(R(x).height), a: !!x.getAttribute('aria-label')})),
+        last: cs.length ? R(cs[cs.length-1]).right : 0, passL: pr ? pr.left : 0, pass: pr ? {r: Math.round(pr.right), b: Math.round(pr.bottom), bg: getComputedStyle(pass).backgroundColor} : null, vw: innerWidth, vh: innerHeight,
+        rail: rr ? {l: Math.round(rr.left), t: Math.round(rr.top), w: Math.round(rr.width), chips: rail.querySelectorAll('.fr-chip').length, pe: getComputedStyle(rail).pointerEvents, lbl: [...rail.querySelectorAll('.fr-chip')].every(c=> c.getAttribute('aria-label'))} : null,
+        inView: cs.every(c=> { const r = R(c); return r.left >= -2 && r.right <= innerWidth + 3; }), ox: document.documentElement.scrollWidth - innerWidth }; })()`);
+    const L = w + ': ';
+    ok(info.n >= 3, L + 'a full hand (' + info.n + ')');
+    ok(info.w >= (w < 561 ? 88 : 88), L + 'hand cards >= 88 px wide (' + info.w + ')');
+    ok(info.pips === info.n, L + 'every hand card has a cost pip (' + info.pips + '/' + info.n + ')');
+    ok(/-?\d/.test(info.fan) && info.fan.split('|')[0] !== info.fan.split('|')[1], L + 'the hand fans (' + info.fan + ')');
+    ok(info.inView || w < 561, L + 'every hand card is on screen (a phone hand scrolls past 3 cards)'); ok(info.ox <= 1, L + 'no sideways scroll (' + info.ox + ')');
+    ok(info.rail && info.rail.chips >= 4 && info.rail.l >= 0 && info.rail.w <= 140 && info.rail.pe === 'none' && info.rail.lbl, L + 'the left rail: both castles Health + Lumber, labelled, click-through ' + JSON.stringify(info.rail));
+    if(w === 1024 || w === 1366) ok(info.last <= info.passL + 1 || !info.passL, L + 'the last hand card ends left of Pass (' + info.last + ' vs ' + info.passL + ')');
+    ok(info.tools.length >= 4 && info.tools.every(t=> t.w >= 44 && t.h >= 44 && t.a), L + 'the tools are 44 px icons with aria-labels ' + JSON.stringify(info.tools));
+    ok(info.pass && info.pass.r > info.vw * .8 && (w >= 900 || info.pass.b > info.vh - 30) && info.pass.bg !== 'rgba(0, 0, 0, 0)', L + 'Pass at the bottom right ' + JSON.stringify(info.pass));
+    // drag a card to my row: it leaves the hand
+    const before = info.n;
+    await pg.evaluate("(()=>{ const m = matchState, me = m.players[viewerHandPid(m)]; me.lumber = 9; me.stone = 9; renderHand(); })()"); await pg.waitForTimeout(300);
+    const cid = await pg.evaluate("(()=>{ const c = [...document.querySelectorAll('#handStrip > .card-tile.playable')][0]; return c ? c.getAttribute('data-handuid') : null; })()");
+    if(cid){ const card = pg.locator('#handStrip > .card-tile[data-handuid="' + cid + '"]'); await card.scrollIntoViewIfNeeded().catch(()=>{});
+      const cb = await card.boundingBox(), rb = await pg.locator('#rowMine').boundingBox(); // a real mouse drag: down on the card's lower middle, move in steps, up over the row
+      const pt = await pg.evaluate(`(()=>{ const c = document.querySelector('#handStrip > .card-tile[data-handuid="${cid}"]'), r = c.getBoundingClientRect(); for(const fy of [.6, .45, .75]) for(let fx = .5; fx > 0 && fx < 1; fx += (fx > .5 ? 0 : 0) , fx = fx === .5 ? .2 : fx === .2 ? .35 : fx === .35 ? .65 : fx === .65 ? .8 : 1){ const x = r.left + r.width * fx, y = r.top + r.height * fy, h = document.elementFromPoint(x, y); if(h && c.contains(h) && !h.closest(".costbadge, button")) return [x, y]; } return [r.left + r.width / 2, r.top + r.height * .6]; })()`); // a point where this card is the one on top (the hand overlaps)
+      if(cb && rb){ await pg.evaluate(`(async()=>{ const c = document.querySelector('#handStrip > .card-tile[data-handuid="${cid}"]'), row = document.getElementById('rowMine'), r = row.getBoundingClientRect(), dt = new DataTransfer(), x = r.x + r.width / 2, y = r.y + r.height / 2, ev = (t, el)=> el.dispatchEvent(new DragEvent(t, {bubbles: true, cancelable: true, dataTransfer: dt, clientX: x, clientY: y}));
+        ev('dragstart', c); await new Promise(f=> setTimeout(f, 80)); ev('dragenter', row); ev('dragover', row); await new Promise(f=> setTimeout(f, 80)); ev('dragover', row); ev('drop', row); ev('dragend', c); })()`); } await pg.waitForTimeout(1500);
+      const after = await pg.evaluate("document.querySelectorAll('#handStrip > .card-tile[data-handuid]').length");
+      ok(after < before || !(await pg.evaluate('!!document.querySelector(\'#handStrip [data-handuid="' + cid + '"]\')')), L + 'dragging a card onto the row plays it (' + before + ' -> ' + after + ')'); }
+    else ok(false, L + 'a playable card to drag');
+
+    // ---- the speed button: every speed is one column (arrows on top, at most 3, then "N×")
+    const sp = await pg.evaluate(`(()=>{ const out = []; const b = document.getElementById('ffBtn'); const keep = b.innerHTML; for(const m of [0.5, 1, 1.5, 2, 3, 4, 5, 6]){ b.innerHTML = ffBtnLabel(m); const a = b.querySelector('.ff-arrows'), t = b.querySelector('.ff-n'), ra = a.getBoundingClientRect(), rt = t.getBoundingClientRect();
+      out.push({m, arrows: a.textContent.length, n: t.textContent, col: getComputedStyle(b).flexDirection, stacked: ra.bottom <= rt.top + 1, dx: Math.abs((ra.left + ra.right) / 2 - (rt.left + rt.right) / 2)}); } b.innerHTML = keep; return out; })()`);
+    const want = {0.5: 1, 1: 1, 1.5: 2, 2: 2, 3: 3, 4: 3, 5: 3, 6: 3};
+    ok(sp.every(x=> x.arrows === want[x.m] && x.n === x.m + '×' && x.col === 'column' && x.stacked && x.dx < 6), L + 'every speed is one column, arrows on top, 3 at most ' + JSON.stringify(sp.filter(x=> !(x.arrows === want[x.m] && x.stacked && x.col === 'column')).map(x=> x.m)));
+    // ---- the more menu: icons in one fixed column, every label starts at the same x
+    if(w >= 390 && (w === 390 || w === 1366)){
+      await pg.evaluate("document.getElementById('n3fMore').click()"); await pg.waitForTimeout(300);
+      const mm = await pg.evaluate("(()=>{ const bs = [...document.querySelectorAll('#nav3Sheet button')]; return bs.map(b=>{ const l = b.querySelector('.n3-lbl'), i = b.querySelector('.n3-ic'), rl = l.getBoundingClientRect(), ri = i.getBoundingClientRect(); return {l: rl.left, ic: (ri.left + ri.right) / 2, w: ri.width, a: !!b.getAttribute('aria-label'), t: i.textContent.length}; }); })()");
+      ok(mm.length >= 3 && mm.every(x=> Math.abs(x.l - mm[0].l) <= 1 && Math.abs(x.ic - mm[0].ic) <= 1 && x.a && x.t <= 3), L + 'the more menu: labels start at one x, icons centred in one column, each with an aria-label ' + JSON.stringify(mm.slice(0, 3)));
+    }
+    // ---- the board: centred between the rails, no rail overlap, the zoom rule (7 a side = today's size, 10 a side = every card >= 90% visible)
+    if(w >= 1366){
+      const board = n=> `(async()=>{ adminModeEnabled = true; const m = matchState, e = m.engine; m.resolving = true; const lo = -Math.floor(${n} / 2), hi = lo + ${n} - 1;
+        [1, 2].forEach(pid=>{ const pl = m.players[pid]; pl.row.left = []; pl.row.center = []; pl.row.right = []; for(let slot = lo; slot <= hi; slot++){ const c = e.makeBoardCard('dolphin-knight'); c.wait = 0; c.slot = slot; (slot === 0 ? pl.row.center : slot < 0 ? pl.row.left : pl.row.right).push(c); } });
+        m.replayCards = null; renderMatchUI(); await new Promise(r=> setTimeout(r, 1500)); for(let i = 0; i < 40 && document.querySelector('.board-card.is-entering, .board-card.is-attacking'); i++) await new Promise(r=> setTimeout(r, 250)); await new Promise(r=> setTimeout(r, 3200));
+        const bf = document.getElementById('battlefieldEl').getBoundingClientRect(), cs = [...document.querySelectorAll('#rowMine > .board-card, #rowEnemy > .board-card')].filter(c=> c.querySelector('.card-tile')).map(c=> c.querySelector('.card-tile').getBoundingClientRect());
+        const vis = cs.map(r=> Math.max(0, Math.min(r.right, bf.right) - Math.max(r.left, bf.left)) / r.width), rl = document.getElementById('fightRailL'), rr = document.getElementById('nav3FightBar');
+        const lx = Math.min(...cs.map(r=> r.left)), rx = Math.max(...cs.map(r=> r.right)), pitch = cs.length ? (rx - lx - cs[0].width) / (Math.max(${n}, 2) - 1) : 0;
+        return {n: cs.length, w: cs.length ? cs[0].width : 0, minVis: Math.min(...vis), cdx: (lx + rx) / 2 - (bf.left + bf.right) / 2, fdx: (bf.left + bf.right) / 2 - innerWidth / 2, railL: rl && !rl.hidden ? rl.getBoundingClientRect().right : 0, railR: rr ? rr.getBoundingClientRect().left : innerWidth, bl: bf.left, br: bf.right, bw: bf.width, pitch}; })()`;
+      const b7 = await pg.evaluate(board(7)), b10 = await pg.evaluate(board(10));
+      ok(b7.n >= 14 && b10.n >= 20, L + 'boards built (' + b7.n + ', ' + b10.n + ')');
+      ok(Math.abs(b7.cdx) <= 8 && Math.abs(b7.fdx) <= 8, L + 'the board is centred (cards ' + Math.round(b7.cdx) + ' px, frame ' + Math.round(b7.fdx) + ' px off)');
+      ok(b7.bl >= b7.railL - 1 && b7.br <= b7.railR + 1, L + 'no rail over the board (' + JSON.stringify({l: b7.bl, rl: b7.railL, r: b7.br, rr: b7.railR}) + ')');
+      ok(b7.minVis >= 0.99, L + '7 a side: every card whole (' + b7.minVis.toFixed(2) + ')');
+      ok(b10.minVis >= 0.9 && b10.w <= b7.w + 0.5 && Math.abs(b10.bw / b10.pitch - 11.4) <= 0.57, L + '10 a side: every card at least 90% visible and an 11-column board (10 plus the mirrored centre) less the 10% cut, plus padding, within 5% of 11.4 (' + b10.minVis.toFixed(2) + ', ' + (b10.bw / b10.pitch).toFixed(2) + ' columns, card ' + Math.round(b10.w) + ' vs ' + Math.round(b7.w) + ')');
+    }
+    ok(!errs.length, L + 'no page errors ' + errs.join('|').slice(0, 120));
+    await pg.close(); }
+  await b.close(); srv.close();
+}
+browser().then(()=>{ console.log(fail ? `uiux1e: ${fail} FAILED of ${n}` : `uiux1e: ${n} checks passed`); process.exit(fail ? 1 : 0); }, e=>{ console.log('  x browser part threw', e); process.exit(1); });

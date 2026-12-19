@@ -14,6 +14,7 @@ const FIRST = { // map: [new skills in its first fight, why]
   25: [0, 'Map 25: every premiere rides only on cards above the first fight\'s road rarity cap'],
   27: [3, 'Map 27: every card of its list carries a premiere; the first fight cannot reach 5 different cards on one skill (Haste: 2 cards)'],
   33: [0, 'Map 33: its premiere, Mimic, rides only on cards above the first fight\'s road rarity cap'],
+  40: [2, '2026-12-19 (TESTFIX1219): CARDFIXB (12-18, two-skill rule) took Loyal off the Snow Ibex, so Pack Mule is now Loyal\'s first carrier on any list and Loyal becomes a Map 40 premiere beside Huge; both carriers (Pack Mule, Rimeheart Colossus) sit in 20-1. A swap of 20-1\'s deck belongs to the road retune (BALWALL1), not to this test'],
   37: [0, 'Map 37: its premiere, Brittle, rides only on cards above the first fight\'s road rarity cap'],
 };
 let fail = 0, pass = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
