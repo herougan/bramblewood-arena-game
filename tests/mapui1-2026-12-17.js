@@ -53,12 +53,12 @@ async function browser(){
         for(let i = 0; i < 40; i++){ await sleep(250); const cv = document.getElementById('conquestCanvas'); if(cv && !document.querySelector('.map-veil') && !cv.classList.contains('tut-zoom') && getComputedStyle(cv).transform === 'none' || (cv && /matrix\(1, 0, 0, 1, 0, 0\)/.test(getComputedStyle(cv).transform) && !document.querySelector('.map-veil'))) break; }
         await sleep(2500);
         const vis = e=>{ const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 ? r : null; };
-        const bars = [...document.querySelectorAll('.topbar-wrap, .play-subtabs-row, .conquest-maps, .conquest-fs-btn, .conquest-world-btn, .conquest-admin-btn, .conquest-main > .conquest-headline')].map(e=> [e.className.toString().split(' ')[0], vis(e)]).filter(x=> x[1]);
-        const nodes = [...document.querySelectorAll('#conquestCanvas .map-node')].map(e=> [e.getAttribute('data-lkey') || e.dataset.nodeKey || 'node', vis(e)]).filter(x=> x[1]);
+        const bars = [...document.querySelectorAll('.topbar-wrap, .play-subtabs-row, .conquest-maps, .conquest-fs-btn, .conquest-world-btn, .conquest-admin-btn, .conquest-main > .conquest-headline, .cq-pill, .map-dock')].map(e=> [e.className.toString().split(' ')[0], vis(e)]).filter(x=> x[1]);
+        const trailOn = !!document.querySelector('.conquest-main.cq-trail'), bk = trailOn ? (mapBossNode(CONQUEST_MAPS.find(x=> x.id === conquestSelectedMap)) || {}).key : null, nodes = [...document.querySelectorAll(trailOn ? '#conquestCanvas .map-node:not(.done)' : '#conquestCanvas .map-node')].filter(e=> e.dataset.lkey !== bk).map(e=> [e.getAttribute('data-lkey') || e.dataset.nodeKey || 'node', vis(e)]).filter(x=> x[1]);
         const hit = (a, c)=> a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top;
-        out.nodes = nodes.length; out.bars = bars.map(x=> x[0]); out.clash = [];
+        out.nodes = [...document.querySelectorAll('#conquestCanvas .map-node')].filter(e=> vis(e)).length; out.bars = bars.map(x=> x[0]); out.clash = [];
         nodes.forEach(([k, a])=> bars.forEach(([bn, c])=>{ if(hit(a, c)) out.clash.push(k + ' under ' + bn); }));
-        const cvr = document.getElementById('conquestCanvas').getBoundingClientRect(); out.cvBottom = Math.round(cvr.bottom); out.vh = innerHeight; out.cvTop = Math.round(cvr.top);
+        const cvr = document.getElementById('conquestCanvas').getBoundingClientRect(); out.cvBottom = Math.round(cvr.bottom); out.vh = innerHeight; out.trail = !!document.querySelector('.conquest-main.cq-trail'); out.cvL = Math.round(cvr.left); out.cvR = Math.round(cvr.right); out.cvTop = Math.round(cvr.top);
         out.edgesOn = [...document.querySelectorAll('.world-edge')].map(e=> [e.getBoundingClientRect(), getComputedStyle(e).display]).filter(x=> x[1] !== 'none' && x[0].width).map(x=> x[0].bottom <= innerHeight && x[0].top >= 0 && x[0].right <= innerWidth && x[0].left >= 0).every(Boolean);
         out.adminBar = !!document.querySelector('.map-layout-bar'); out.adminBtn = !!document.querySelector('.conquest-admin-btn');
         adminModeEnabled = true; conquestAdminBarOpen = true; renderPlay(); await sleep(800); // the admin row, opened: in its own row, never over a node, not faded
@@ -79,10 +79,10 @@ async function browser(){
         out.clearN = document.querySelectorAll('.qn-note.is-clearable').length; const fl = notes.map(x=> x.classList.contains('is-clearable')); out.otherClear = fl.join().includes('false,true'); // all clearable ones come before any other
         return out; }, world);
       const t = w + 'px' + (world ? ' (world open)' : '');
-      ok(r.nodes >= 3, `${t}: nodes drawn (${r.nodes})`); ok(r.bars.includes('topbar-wrap'), `${t}: top bar found (${r.bars})`);
-      if(world) ok(r.bars.includes('conquest-maps') || w >= 900, `${t}: the map strip is counted as a bar (${r.bars})`);
-      ok(r.cvBottom <= r.vh && r.cvTop >= 100, `${t}: the canvas sits on screen (${r.cvTop}..${r.cvBottom} of ${r.vh})`); ok(r.edgesOn, `${t}: the < > arrows are on screen`);
-      ok(!r.clash.length, `${t}: no node under a bar: ${r.clash.join('; ')}`);
+      ok(r.nodes >= 2, /* 2026-12-19 (UIUX1-D2): the fog shows the current stop and the next */  `${t}: nodes drawn (${r.nodes})`); ok(r.bars.includes('topbar-wrap'), `${t}: top bar found (${r.bars})`);
+      if(world && !r.trail) ok(r.bars.includes('conquest-maps') || w >= 900, `${t}: the map strip is counted as a bar (${r.bars})`);
+      ok(r.trail /* 2026-12-19 (UIUX1-D2): a trail map is taller than the screen and scrolls: it must fit across */ ? (r.cvL >= -1 && r.cvR <= w + 1) : (r.cvBottom <= r.vh && r.cvTop >= 100), `${t}: the canvas sits on screen (${r.cvTop}..${r.cvBottom} of ${r.vh})`); ok(r.edgesOn, `${t}: the < > arrows are on screen`);
+      ok(!r.clash.length /* 2026-12-19 (UIUX1-D2): on a trail map only the stops still to fight count; the pill and the dock are bars */, `${t}: no node under a bar: ${r.clash.join('; ')}`);
       ok(!r.adminBar && !r.adminBtn, `${t}: no admin tools for a player`);
       ok(r.adminOpen && r.adminOpaque && r.adminClash === 0, `${t}: the admin row is not faded and covers no node (${r.adminOpen}, ${r.adminOpaque}, ${r.adminClash})`);
       ok(r.runs1 === 1 && r.ghost, `${t}: the travel pan ran once on the first arrival (${r.runs1})`); ok(r.skipped, `${t}: a tap skips the pan`); ok(r.runs2 === 1, `${t}: no second pan (${r.runs2})`);

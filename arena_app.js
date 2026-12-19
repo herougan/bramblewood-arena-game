@@ -29910,6 +29910,25 @@ function ambushRoadSpot(map, positions){
   }catch(e){ return null; }
 }
 function ambushOnRoad(map, pos){ const sp = ambushRoadSpot(map, pos); if(sp) pos[sp.index] = {x: sp.x, y: sp.y}; return pos; }
+// 2026-12-19 (UIUX1-D2, owner: "something like conquest map 2b type 1 w/ fog of war 7"): board 1's layout. A player's map is ONE winding trail climbing from the bottom (stops alternate left / right, 64 px portraits, a name tag under each);
+// fights that open on the same step (branches) stand as short spurs on the other side; the secret / ambush stops keep their own spots. Admin Mode and the layout editor keep the authored layout.
+function mapTrailOn(map){ return !conquestLayoutEdit && !adminModeEnabled && !(map.id === 'm1' && !loadTutorial2Done()) && !map.endless && !map.tower && !map.sub && map.id !== 'mtut' && !isDailyDungeonMap(map) && !!map.sequential; }
+const MAP_TRAIL_STEP = 124;
+function mapTrailHeight(map){ const d = mapTrailDepths(map); return Math.max(...d.filter(x=> x >= 0), 0) * MAP_TRAIL_STEP + 190; }
+function mapTrailDepths(map){
+  const idx = {}; map.nodes.forEach((n,i)=>{ idx[n.key] = i; }); const memo = {};
+  const dep = i=>{ if(memo[i] != null) return memo[i]; memo[i] = 0; const n = map.nodes[i], rq = (Array.isArray(n.requires) ? n.requires : (i > 0 ? [map.nodes[i-1].key] : [])).map(k=> idx[k]).filter(j=> j != null && j !== i && !map.nodes[j].ambush && !map.nodes[j].secret);
+    return memo[i] = rq.length ? 1 + Math.max(...rq.map(dep)) : 0; };
+  return map.nodes.map((n,i)=> (n.secret || n.jumper || n.ambush || n.kind === 'tutorial' || n.chance > 0) ? -1 : dep(i));
+}
+function mapTrailPositions(map, raw){
+  const dp = mapTrailDepths(map), H = mapTrailHeight(map), by = {}; dp.forEach((d,i)=>{ if(d >= 0) (by[d] = by[d] || []).push(i); });
+  const out = raw.slice();
+  Object.keys(by).forEach(k=>{ const d = +k, ids = by[k], y = 100 * (H - 80 - d * MAP_TRAIL_STEP) / H, lane = d % 2 ? 68 : 32;
+    const xs = ids.length === 1 ? [lane] : ids.length === 2 ? [lane, 100 - lane] : ids.map((_, j)=> 18 + j * 64 / (ids.length - 1));
+    ids.forEach((i, j)=>{ out[i] = Object.assign({}, raw[i], {x: xs[j], y: Math.max(4, y)}); }); });
+  return out;
+}
 function mapNodePositions(map){
   const pos = ambushOnRoad(map, mapNodePositionsRaw(map));
   // 2026-12-17 (package MAPUI1): the canvas sits between the bands, so keep every node a node-radius inside its edge (the layout editor shows the real spots)
@@ -31342,33 +31361,45 @@ function worldDungeonStopsHTML(maps, pts, narrow, progress, firstLocked){
 }
 // 2026-12-16 (WORLDMAP1): 1 = Maps 0-20, 2 = Maps 21-40, 3 = after Map 40 (no cue)
 function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
+// 2026-12-19 (UIUX1-D2, owner: "don't show the nav bar windows ... the mini-fied UI is preferred"): from 900 px the map list is not a window; the map's name sits as a pill at the top of the map and opens the same list (the chips, cloned) in a sheet
+function cqMapPillMount(mainEl, label){
+  const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
+  lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
+  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; const bar = document.querySelector('.topbar-wrap'); b.parentElement.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 8) + 'px'; } // the row stands still, 8 px under the top bars (the map scrolls beneath them)
+}
+function cqMapListSheet(){
+  const list = document.getElementById('conquestMapList'); if(!list) return;
+  const box = document.createElement('div'); box.className = 'cq-map-sheet';
+  list.querySelectorAll('.conquest-map-item').forEach(chip=>{ const c = chip.cloneNode(true); c.removeAttribute('id'); c.classList.add('in-sheet'); box.appendChild(c);
+    if(chip.classList.contains('locked')) return;
+    const go = ()=>{ bwSheetClose(); chip.click(); };
+    c.addEventListener('click', go); c.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }); });
+  bwSheet({title: TX('ui.uiux1d2-maps'), body: box});
+}
 function renderConquestWorld(mainEl, body, progress){
   const maps = mainConquestMaps();
   const narrow = (mainEl.clientWidth || innerWidth) < 600;
   const lanes = narrow ? [30, 70] : [50, 74, 50, 26];
   const ROW = narrow ? 132 : 168;
   const TOP = 200; // room for the chestnut Home at the top (2026-10-10)
-  // 2026-12-16 (package WORLDMAP1, owner: "lengthen the path from 20 - 21, and show a wandering line from 20"): Map 20 -> 21 is three rows longer
-  // and wanders (x kept left of the band label); every map from 21 on sits GAP lower. Maps 0-20 and 21+ get their own tier class (calm blue for 21+).
-  const WM_TIER = 21, GAP = ROW * 3, tierOf = i=> i > 40 ? 3 : i >= WM_TIER ? 2 : 1; // 3 = after Map 40: no band label, no tint
-  const pts = maps.map((m,i)=> ({x: lanes[i % lanes.length], y: TOP + i*ROW + (i >= WM_TIER ? GAP : 0)}));
-  const h = TOP + (maps.length-1)*ROW + (maps.length > WM_TIER ? GAP : 0) + 110;
+  // 2026-12-16 (package WORLDMAP1, owner: "lengthen the path from 20 - 21, and show a wandering line from 20"): the break wanders; Maps 0-20 and 21+ get their own tier class (calm blue for 21+).
+  // 2026-12-19 (UIUX1-D2, owner: "don't need a separator, just separate their nodes physically by 2x & windy path"): no band label; a band break (Map 20 -> 21, and 40 -> 41 if there is one) is twice the usual gap, with a windy path
+  const WM_BREAKS = [21, 41].filter(b=> maps.length > b), GAP = ROW, tierOf = i=> i > 40 ? 3 : i >= 21 ? 2 : 1, shift = i=> GAP * WM_BREAKS.filter(b=> i >= b).length;
+  const pts = maps.map((m,i)=> ({x: lanes[i % lanes.length], y: TOP + i*ROW + shift(i)}));
+  const h = TOP + (maps.length-1)*ROW + shift(maps.length - 1) + 110;
   // the trail between diamonds: a smooth curve through every stop (percent x, pixel y); tier 1 ends at Map 20, tier 2 starts there
   const seg = (q, p)=>{ const my = (q.y + p.y)/2; return ` C ${q.x} ${my}, ${p.x} ${my}, ${p.x} ${p.y}`; };
   let d = '', d2 = '';
-  pts.forEach((p,i)=>{ if(!i){ d = `M 50 110 C 50 ${(110 + p.y)/2}, ${p.x} ${(110 + p.y)/2}, ${p.x} ${p.y}`; return; } const q = pts[i-1];
-    if(i < WM_TIER) d += seg(q, p);
-    else if(i === WM_TIER){ const xs = narrow ? [14, 54, 16] : [16, 58, 20], via = xs.map((x, k)=> ({x, y: q.y + GAP * (k + 1) / (xs.length + 1)}));
-      d2 = `M ${q.x} ${q.y}`; let a = q; via.concat([p]).forEach(b=>{ d2 += seg(a, b); a = b; }); }
-    else d2 += seg(q, p); });
-  const bandY = pts.length > WM_TIER ? Math.round(pts[WM_TIER - 1].y + GAP * 0.62) : 0;
+  pts.forEach((p,i)=>{ if(!i){ d = `M 50 110 C 50 ${(110 + p.y)/2}, ${p.x} ${(110 + p.y)/2}, ${p.x} ${p.y}`; return; } const q = pts[i-1], brk = WM_BREAKS.includes(i), cur = i < WM_BREAKS[0] ? 'd' : 'd2';
+    if(!brk){ if(cur === 'd') d += seg(q, p); else d2 += seg(q, p); return; }
+    const xs = narrow ? [12, 56, 14, 52] : [12, 60, 16, 64, 22], via = xs.map((x, k)=> ({x, y: q.y + (p.y - q.y) * (k + 1) / (xs.length + 1)}));
+    if(i === WM_BREAKS[0]) d2 = `M ${q.x} ${q.y}`; let a = q; via.concat([p]).forEach(b=>{ d2 += seg(a, b); a = b; }); });
   const firstLocked = maps.findIndex(m=> !isMapUnlocked(m, progress));
   mainEl.className = 'conquest-main conquest-world';
   mainEl.innerHTML = `<button type="button" class="conquest-fs-btn" id="conquestFsBtn" aria-label="${document.body.classList.contains('conquest-immersive') ? 'Exit full screen' : 'Full-screen map'}">${document.body.classList.contains('conquest-immersive') ? '✕' : '⛶'}</button>
     <div class="conquest-scrim conquest-headline"><h3>🧭 The World</h3><p class="panel-sub">Every map at once. Pick a diamond to travel there.</p><div class="world-band tier-1"><span>${escapeHtml(TX('ui.wm1-tier1'))}</span></div></div>
     <div class="world-atlas" style="height:${h}px">
       <svg class="world-trail" viewBox="0 0 100 ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" />${d2 ? `<path class="tier-2" d="${d2}" />` : ''}</svg>
-${bandY ? `<div class="world-band tier-2" style="top:${bandY}px"><span>${escapeHtml(TX('ui.wm1-tier2'))}</span></div>` : ''}
       <button type="button" class="world-home" id="worldHomeBtn" style="left:50%; top:70px" title="Back to Home" aria-label="Back to Home"><svg class="wh-compass" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="rgba(20,14,8,.35)" stroke="#e9c46a" stroke-width="2"/><polygon points="50,4 57,43 96,50 57,57 50,96 43,57 4,50 43,43" fill="rgba(255,240,200,.25)" stroke="#e9c46a" stroke-width="1.5"/><polygon points="50,20 54,46 80,50 54,54 50,80 46,54 20,50 46,46" fill="rgba(233,196,106,.35)"/><text x="50" y="13" text-anchor="middle" font-size="9" font-weight="800" fill="#f3e3bf">N</text></svg><span class="wh-nut">🌰</span><span class="wh-label">Home</span></button>
       ${maps.map((m,i)=>{
         const open = isMapUnlocked(m, progress);
@@ -31414,6 +31445,7 @@ ${bandY ? `<div class="world-band tier-2" style="top:${bandY}px"><span>${escapeH
   // Start with the map you're on in view.
   const here = mainEl.querySelector('.world-stop.is-here');
   if(here) requestAnimationFrame(()=>{ const sc = mainEl.scrollHeight > mainEl.clientHeight ? mainEl : null; const top = here.offsetTop - 160; if(sc) sc.scrollTop = Math.max(0, top); else here.scrollIntoView({block:'center'}); });
+  cqMapPillMount(mainEl, '🧭 ' + _t('World')); // 2026-12-19 (UIUX1-D2)
   fxHook('mapWorldShown', mainEl); // fog peels off a newly reachable map (FX.E, 2026-10-15)
 }
 // 2026-10-25 (package FIX3, F2, owner #36: "If you rapidly go between maps while its still loading ... the skirmishes and controls do load,
@@ -31975,6 +32007,7 @@ function openSweepMenu(anchor, map, node, energyCost, body, how){
 }
 // 2026-12-18 (UIUX1-D, owner pick 12-16 22:59): the Conquest map. A stop shows the fight's leader card as a round portrait (the emoji badge when it has none or its deck is hidden), a cleared one a tick;
 // the node panel is a bwSheet (fightSheetHTML, as on Home) with the gold Fight in the thumb zone and Details for the rare flows (sweep, drops, admin); the boss sits at the top of the trail in mist, lit and centred once unlocked.
+const conquestFogSeen = {}, conquestFogLift = {}; // 2026-12-19 (UIUX1-D2): fogged stops per map at the last draw, to see a lift
 let conquestDetailsKey = null, mapBossRevealRuns = 0; const mapBossPad = {}; // 2026-12-18 (UIUX1-D fix 2): the centring pad for each map, drawn again by every render
 const MAP_BOSS_SEEN_KEY = 'bramblewood_boss_reveal_v1';
 function mapStopFaceHTML(map, node, progress, done){
@@ -32005,7 +32038,7 @@ function mapBossBusy(){ try{ return !!(s1lBusy() || document.querySelector('.fxf
 function mapBossMarkSeen(seen, id){ try{ seen[id] = 1; localStorage.setItem(MAP_BOSS_SEEN_KEY, JSON.stringify(seen)); }catch(e){} }
 function mapBossWire(map, body, fresh){
   const el = document.getElementById('mapBoss'); if(!el) return;
-  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); if(mapUsesSheet(map, bn)) openMapSheet(map, bn, body); } };
+  const open = ()=>{ const bn = mapBossNode(map); if(bn){ conquestSelectedNodeKey = bn.key; rememberLastMap(map.id, bn.key, true); renderConquestSubTab(body); if(mapUsesSheet(map, bn) && !mapTrailOn(map)) openMapSheet(map, bn, body); } };
   if(el.classList.contains('is-ready')){ el.addEventListener('click', open); el.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } }); }
   if(!el.classList.contains('is-ready') || el.classList.contains('is-won') || !fresh) return;
   let seen = {}; try{ seen = JSON.parse(localStorage.getItem(MAP_BOSS_SEEN_KEY) || '{}') || {}; }catch(e){}
@@ -32017,6 +32050,29 @@ function mapBossWire(map, body, fresh){
     if(first){ mapBossRevealRuns++; el.classList.add(calm ? 'reveal-fade' : 'reveal-mist'); mapBossMarkSeen(seen, map.id); } }; // 2026-12-18 (UIUX1-D): the seen-write is its own function (lagscan reviewed: once for each map)
   setTimeout(go, 700);
 }
+// 2026-12-19 (UIUX1-D2, board 1): on a trail map the chosen stop's sheet (fightSheetHTML, as UIUX1-D) is docked at the bottom at rest; tapping another stop swaps it; the trail scrolls up above it
+function mapDockNode(map, visibleFlags, fogShown){
+  const sel = map.nodes.find(n=> n.key === conquestSelectedNodeKey), ok = n=> n && mapUsesSheet(map, n);
+  const idx = n=> map.nodes.indexOf(n);
+  if(ok(sel) && visibleFlags[idx(sel)]) return sel;
+  const cur = fogShown.map(o=> o.n).find(n=> visibleFlags[idx(n)] && ok(n)); return cur || null;
+}
+function dockKicker(map, node){ const stops = map.nodes.filter(n=> n.kind !== 'tutorial' && !(n.chance > 0) && !n.secret && !n.ambush), i = stops.indexOf(node); return i < 0 ? '' : TX('ui.uiux1d2-fightn', {n: i + 1, m: stops.length}); }
+function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh){
+  const lay = mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .map-dock').forEach(d=> d.remove()); mainEl.classList.remove('has-dock');
+  if(!trailOn || matchState) return; const node = mapDockNode(map, visibleFlags, fogShown); if(!node) return;
+  const key = node.key; lay.insertAdjacentHTML('beforeend', `<div class="map-dock" id="mapDock">${fightSheetHTML(map, node, {id: 'mapDockFight', one: true, kicker: dockKicker(map, node)})}<button type="button" class="btn ghost map-dock-details" id="mapDockDetails">${escapeHtml(_t('Details'))}</button></div>`);
+  mainEl.classList.add('has-dock');
+  const fb = lay.querySelector('#mapDockFight'); if(fb) fb.addEventListener('click', ()=> startConquestMatch(map.id, key, {stage: true}));
+  const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
+  storyBossPrefetch(map.id, node);
+  if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) setTimeout(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el || !el.isConnected) return;
+    // the current stop stays above the dock; the topmost stop still to fight sits ~70 px under the pill (the fog tag above the fog's edge stays clear of it)
+    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, bossKey = (mapBossNode(map) || {}).key, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].filter(e=> e.dataset.lkey !== bossKey).map(e=> e.getBoundingClientRect()); // the boss stop sits in the mist at the top and is not one of them
+    const pill = document.getElementById('cqMapPill'), base = pill ? pill.getBoundingClientRect().bottom : mr.top + 40, topMost = Math.min(...rects.map(r=> r.top)), cur = el.getBoundingClientRect(), lo = (cur.bottom + 28) - (dockTop - 10);
+    mainEl.scrollBy({top: Math.max(topMost - (base + 70), lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
+}
+let conquestDockScrolled = null;
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
 function openMapSheet(map, node, body){
   const key = node.key; let fought = false, details = false;
@@ -32100,7 +32156,6 @@ function renderConquestSubTab(body){
   // take a third of the width. Each shows its progress so the tab doubles as a progress view.
   const firstLocked = mainConquestMaps().find(m=> !isMapUnlocked(m, progress));
   const selMain = (CONQUEST_MAPS.find(m=> m.id===conquestSelectedMap)||{}).sub ? CONQUEST_MAPS.find(m=> m.id===conquestSelectedMap).parent : conquestSelectedMap;
-  let lastTier = 1; // 2026-12-16 (WORLDMAP1): a divider before the first Maps 21-40 chip, tier-2 tint on its chips
   listEl.innerHTML = mainConquestMaps().filter(m=> isMapUnlocked(m, progress)).map(map=>{
     const fightable = map.nodes.filter(n=> n.kind!=='raidboss' && n.kind!=='tutorial');
     const doneN = fightable.filter(n=> progress.completed.includes(conquestNodeId(map.id, n.key))).length;
@@ -32109,8 +32164,8 @@ function renderConquestSubTab(body){
     // its number (.cmi-num) and emoji, and a small ✓ (.cmi-tick) once cleared (CSS hides the name block there); the name and progress
     // are in its title / aria-label, and a touch-and-hold shows them (u3ChipPeek). Desktop's side list keeps the full chip.
     const num = mapNumberOf(map.id), tip = cleared ? TX('ui.u3-map-chip-tip-cleared', {n: num, name: map.name}) : TX('ui.u3-map-chip-tip', {n: num, name: map.name, done: doneN, total: fightable.length});
-    const tn = tierNum(num), div = tn === 2 && lastTier === 1 ? `<div class="cmi-tier" role="separator" title="${escapeAttr(TX('ui.wm1-tier2'))}" aria-label="${escapeAttr(TX('ui.wm1-tier2'))}"><span>${escapeHtml(TX('ui.wm1-tier2'))}</span></div>` : ''; lastTier = tn;
-    return `${div}<div class="conquest-map-item tier-${tn} ${map.id===selMain?'selected':''}${cleared ? ' is-cleared' : ''}" data-mapid="${map.id}" role="button" tabindex="0" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" style="${mapBandStyle(num)}">
+    const tn = tierNum(num);
+    return `<div class="conquest-map-item tier-${tn} ${map.id===selMain?'selected':''}${cleared ? ' is-cleared' : ''}" data-mapid="${map.id}" role="button" tabindex="0" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}" style="${mapBandStyle(num)}">
       <div class="cmi-num" aria-hidden="true">${num == null ? '' : num}</div><div class="cmi-ico">${map.icon}</div>${cleared ? '<i class="cmi-tick" aria-hidden="true">✓</i>' : ''}
       <div class="cmi-body"><div class="cmi-name">${map.name}</div><div class="cmi-sub">${cleared ? '✓ Cleared' : `${doneN}/${fightable.length} cleared`}</div></div>
     </div>`;
@@ -32145,7 +32200,7 @@ function renderConquestSubTab(body){
   // surface so they stay legible sitting on top of the gradient.
   const layoutEl = document.getElementById('conquestLayout');
   if(layoutEl){ const art = MAP_ART_ALIAS[map.id]; layoutEl.className = `conquest-layout map-theme-${map.id}${art ? ' map-theme-' + art : ''}${MAP_ART_IDS.has(art || map.id) ? ' has-map-art' : ''}`; } // RAIDGATE: + the borrowed art's theme
-  if(conquestWorldView){ if(layoutEl) layoutEl.className = 'conquest-layout is-world'; renderConquestWorld(mainEl, body, progress); return; }
+  if(conquestWorldView){ document.body.classList.remove('cq-trail-on'); if(layoutEl) layoutEl.className = 'conquest-layout is-world'; renderConquestWorld(mainEl, body, progress); return; }
   conquestParallaxMount(layoutEl, map); // 2026-12-16 (package CONQ1): the drifting layers behind the map
   if(!isMapUnlocked(map, progress) && !(adminModeEnabled && map.endless) && !(adminModeEnabled && pl2ProNodeOn(map, conquestSelectedNodeKey))){ // admins may open a locked dungeon or the Tower (2026-10-16); or a map to look at its PRO fight (PL2, 2026-10-25)
     // 2026-10-23 (package PG, owner item 13): no way should land you here any more (signposts check first), but if one does, the notice
@@ -32153,11 +32208,18 @@ function renderConquestSubTab(body){
     const backTo = mainConquestMaps().filter(m=> isMapUnlocked(m, progress)).pop() || CONQUEST_MAPS[0];
     mainEl.innerHTML = `<div class="empty-hint pg-locked-map"><p>🔒 ${escapeHtml(mapLockReason(map, progress))}</p><button type="button" class="btn small" id="pgLockedBack">${escapeHtml(TX('ui.pg-lock-back', {map: backTo.name}))}</button></div>`;
     { const b = document.getElementById('pgLockedBack'); if(b) b.onclick = ()=>{ conquestSelectedMap = backTo.id; conquestSelectedNodeKey = null; renderConquestSubTab(body); }; }
+    cqMapPillMount(mainEl, `🗺️ ${map.name}`); // 2026-12-19 (UIUX1-D2)
     return;
   }
-  const positions = mapNodePositions(map);
+  const trailOn = mapTrailOn(map); // 2026-12-19 (UIUX1-D2)
+  const positions = trailOn ? mapTrailPositions(map, mapNodePositions(map)) : mapNodePositions(map);
   const genDecor = generatedMapDecor(map, positions);
   const visibleFlags = map.nodes.map((n,i)=> isNodeVisible(map, n, i, progress));
+  // 2026-12-19 (UIUX1-D2, owner pick: board 7, fog of war): only the stop(s) to fight now and the ones they open show; the rest of the trail is under fog (the boss keeps his own mist). Not in the layout editor, Admin Mode, the tutorial phase, or the endless / tower / daily / side maps.
+  const fogBoss = mapBossNode(map), isDone = n=> progress.completed.includes(conquestNodeId(map.id, n.key));
+  const fogAvail = new Set(trailOn ? map.nodes.filter((n,i)=> visibleFlags[i] && !isDone(n) && n.kind !== 'tutorial' && !n.secret && !(n.chance > 0)).map(n=> n.key) : []);
+  const fogged = map.nodes.map((n,i)=> trailOn && !visibleFlags[i] && !isDone(n) && n !== fogBoss && !n.secret && !n.ambush && !(n.chance > 0) && n.kind !== 'tutorial' && !(Array.isArray(n.requires) && n.requires.some(k=> fogAvail.has(k))));
+  const fogN = fogged.filter(Boolean).length;
   // Branch-aware trail (2026-09-24 redesign): a map can now converge/fork ("winding paths" per
   // the campaign redesign), so a single polyline through array order no longer draws the real
   // path. Instead draw one <line> per prerequisite edge straight from the `requires` graph —
@@ -32187,6 +32249,7 @@ function renderConquestSubTab(body){
     reqs.forEach(reqKey=>{
       const j = nodeIndexByKey[reqKey];
       if(j===undefined || map.nodes[j].ambush) return;
+      if(fogged[j] || fogged[i]) return; // 2026-12-19 (UIUX1-D2): no trail under the fog
       // 2026-10-08 (user: "the otter AND the scorpion are both linked to the raccoon"): a link that
       // would run straight behind another skirmish bows around it as a curve, so it never looks
       // like a chain through the skirmish in the middle.
@@ -32203,7 +32266,8 @@ function renderConquestSubTab(body){
         st = ` style="stroke:url(#${gid})"`; cls += ' is-half'; }
       if(hiddenPopNow.has(n.key) || hiddenPopNow.has(map.nodes[j].key)) cls += ' trail-pop'; // 2026-10-17: a hidden skirmish's trail draws in as it pops onto the map
       cls = cls.trim();
-      if(blocked){ const cx = geo.cx, cy = geo.cy;
+      if(trailOn){ const my = ((A.y + B.y) / 2).toFixed(2); edgeLines.push(`<path ${cls ? `class="${cls}" ` : ''}${st} data-a="${map.nodes[j].key}" data-b="${n.key}" d="M ${A.x} ${A.y} C ${A.x} ${my}, ${B.x} ${my}, ${B.x} ${B.y}" />`); }
+      else if(blocked){ const cx = geo.cx, cy = geo.cy;
         edgeLines.push(`<path class="${cls} is-curve"${st} data-a="${map.nodes[j].key}" data-b="${n.key}" d="M ${A.x} ${A.y} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${B.x} ${B.y}" />`); }
       else edgeLines.push(`<line ${cls ? `class="${cls}" ` : ''}${st} data-a="${map.nodes[j].key}" data-b="${n.key}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" />`);
     });
@@ -32222,10 +32286,17 @@ function renderConquestSubTab(body){
   mainEl.className = 'conquest-main' + (map.endless && map.axis === 'x' ? ' endless-x-main' : '') + (map.endless && map.axis !== 'x' ? ' endless-y-main' : ''); // a left-to-right dungeon scrolls sideways (2026-10-16)
   mainEl.dataset.mapId = map.id;
   { const lay = mainEl.parentElement; if(lay){ lay.querySelectorAll(':scope > .season-veil').forEach(v=> v.remove()); lay.insertAdjacentHTML('beforeend', `<div class="season-veil season-${currentSeason()}" aria-hidden="true"></div>`); if(getComputedStyle(lay).position==='static') lay.style.position = 'relative'; } }
+  // the fog sits over everything above the stops still to fight (their lowest edge = the least top among the shown, uncleared stops); a tag names the stop whose clearing lifts it
+  const fogShown = map.nodes.map((n,i)=> ({n, i})).filter(o=> !fogged[o.i] && !isDone(o.n) && o.n.kind !== 'tutorial' && !o.n.secret && !(o.n.chance > 0) && o.n !== fogBoss);
+  const fogEdge = fogN && fogShown.length ? Math.min(...fogShown.map(o=> positions[o.i].y)) - 5 : 0;
+  const fogNext = fogShown.find(o=> visibleFlags[o.i]) || fogShown[0];
+  if(conquestFogSeen[map.id] > fogN) conquestFogLift[map.id] = Date.now() + 900; conquestFogSeen[map.id] = fogN; // a win draws the map twice in one task (the fight's end, then the win screen's Back): the lift window covers both
+  const fogLift = (conquestFogLift[map.id] || 0) > Date.now(); // a stop was cleared: the fog moves up and the newly shown stops fade in
+  const fogHTML = fogEdge > 6 ? `<div class="map-fog${fogLift ? ' is-lifting' : ''}" id="mapFog" style="height:${fogEdge.toFixed(1)}%" aria-hidden="false"><span class="map-fog-tag">${escapeHtml(TX('ui.uiux1d2-fog', {name: fogNext ? fogNext.n.name : ''}))}</span></div>` : '';
   mainEl.innerHTML = `<button type="button" class="conquest-world-btn" id="conquestWorldBtn" aria-label="World map" title="World map — every map at once">🧭</button>${adminModeEnabled ? `<button type="button" class="conquest-admin-btn ${conquestAdminBarOpen ? 'is-on' : ''}" id="conquestAdminBtn" aria-pressed="${conquestAdminBarOpen}" title="Admin tools for this map">🚨</button>` : ''}${'' /* 2026-10-18 (package MB, owner on mobile: "there's no way to go 'home'. No home button in the conquest menu."): full-screen map hides the header and the Home / Settings row, so a 🏠 sits on the map's own button row (CSS shows it only while body.conquest-immersive) */}<button type="button" class="conquest-home-btn" id="conquestHomeBtn" aria-label="${escapeAttr(TX('ui.back-to-home'))}" title="${escapeAttr(TX('ui.back-to-home'))}"><span class="tab-emoji" aria-hidden="true">🌰</span></button>${'' /* 2026-10-19 (package U3): the acorn, as the cluster's Home */}<button type="button" class="conquest-fs-btn" id="conquestFsBtn" aria-label="${document.body.classList.contains('conquest-immersive') ? 'Exit full screen' : 'Full-screen map'}" title="${document.body.classList.contains('conquest-immersive') ? 'Exit full screen (Esc)' : 'Full-screen map'}">${document.body.classList.contains('conquest-immersive') ? '✕' : '⛶'}</button>${mapHeadlineHTML(map) /* 2026-11-03 (package ECON3, ECON2-10): the title panel folds to a chip after the first look */}
     ${adminModeEnabled && (conquestAdminBarOpen || conquestLayoutEdit || conquestLinkEdit) ? mapLayoutToolbarHTML(map) : ''}
     ${tutPhase || conquestLayoutEdit ? '' : mapBossHTML(map, progress, visibleFlags) /* 2026-12-18 (UIUX1-D): the boss at the top of the trail */}
-    <div class="conquest-map-canvas ${conquestLayoutEdit&&adminModeEnabled?'layout-editing'+(mapLayoutGrid?' ml-grid':''):''} ${tutPhase || tutZoomOut ? 'tut-zoom' : ''} ${map.endless ? 'endless-map' + (map.axis === 'x' ? ' endless-x' : '') : ''}" id="conquestCanvas" style="${map.endless ? (map.axis === 'x' ? `width:${map.nodes.length * 96}px;` : `min-height:${map.nodes.length * 86}px; --endless-h:${map.nodes.length * 86}px;`) : ''}${conquestLayoutEdit&&adminModeEnabled&&mapLayoutGrid?`--grid-step:${mapLayoutGrid}%;`:''}${zoomAt && (tutPhase || tutZoomOut) ? `--tut-x:${zoomAt.x}%; --tut-y:${zoomAt.y}%;` : ''}">
+    <div class="conquest-map-canvas${trailOn ? ' trail-b1' : ''} ${conquestLayoutEdit&&adminModeEnabled?'layout-editing'+(mapLayoutGrid?' ml-grid':''):''} ${tutPhase || tutZoomOut ? 'tut-zoom' : ''} ${map.endless ? 'endless-map' + (map.axis === 'x' ? ' endless-x' : '') : ''}" id="conquestCanvas" style="${trailOn ? `--trail-h:${mapTrailHeight(map)}px;` : ''}${map.endless ? (map.axis === 'x' ? `width:${map.nodes.length * 96}px;` : `min-height:${map.nodes.length * 86}px; --endless-h:${map.nodes.length * 86}px;`) : ''}${conquestLayoutEdit&&adminModeEnabled&&mapLayoutGrid?`--grid-step:${mapLayoutGrid}%;`:''}${zoomAt && (tutPhase || tutZoomOut) ? `--tut-x:${zoomAt.x}%; --tut-y:${zoomAt.y}%;` : ''}">
       <svg class="map-trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${trailGrads.length ? `<defs>${trailGrads.join('')}</defs>` : ''}${edgeLines.join('')}</svg>
       ${mapDecorHTML(map.id)}
       ${tutPhase ? '' : mapSpotsHTML(map, positions, progress)}
@@ -32242,6 +32313,7 @@ function renderConquestSubTab(body){
         // stand-ins for the real, separately-mandatory 6-stage tutorial series a player has
         // already had to finish before they could ever see this map at all — not a fightable
         // node, so no deck/hqHp, no click-to-fight, always shown already-cleared.
+        if(fogged[i]) return ''; // 2026-12-19 (UIUX1-D2)
         if(node.kind!=='tutorial' && tutPhase) return ''; // only the two tutorials until part 2 is won (admins too, outside the layout editor)
         if(tutSideNodeHidden(map, node)) return ''; // T-2…T-4 wait for the tutorials, then Maps 1 / 8 / 18 (2026-10-16)
         if(node.kind==='tutorial'){
@@ -32276,6 +32348,7 @@ function renderConquestSubTab(body){
           const gate = ambLock ? AMBUSH_AT : tutSideNodeGated(map, node) ? tutSideGateFightCode(node) : '', gateTxt = ambLock ? TX('ui.map-ambush-blocks') : gate ? `Defeat ${gate} to unlock this` : '';
           return `<div class="map-node map-node-hidden${ambLock ? ' is-ambush-locked' : ''}${node.secret ? ' is-secret' + (hiddenPopNow.has(node.key) ? ' secret-pop' : '') : ''}${gate ? ' is-gated' : ''}" data-lkey="${node.key}" role="img" aria-label="${escapeAttr(gateTxt || 'Locked skirmish')}" style="${style}" title="${escapeAttr(gateTxt || 'Locked — clear the previous skirmish on this trail first')}">
             <span class="map-node-ico map-node-ico-locked">${node.icon}</span><span class="map-node-lock">🔒</span>${gate ? `<span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span><span class="map-node-gate" aria-hidden="true">${escapeHtml(gateTxt)}</span>` : ''}
+            ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(node.name || '')}</span>` : ''}
           </div>`;
         }
         // Bugfix 2026-09-30 (same repeat report as the tutorial-node fix above — a cleared real
@@ -32286,8 +32359,10 @@ function renderConquestSubTab(body){
         // same spot/treatment as the locked 🔒 badge just above.
         return `<button type="button" data-lkey="${node.key}" aria-label="${escapeAttr(node.name+' — '+KIND_LABEL[node.kind]+(done?', cleared':''))}" class="map-node kind-${node.kind} kind-base-${baseKind(node.kind)} ${node.secret ? 'is-secret' + (hiddenPopNow.has(node.key) ? ' secret-pop' : '') : ''} ${node.ambush ? 'is-ambush is-floating foe-' + (node.faction === 'hummingbirds' ? 'humming' : 'otter') + (ambushState().justPopped ? ' ambush-pop' : '') : ''} ${node.jumper ? 'is-jumper jumper-' + (node.entrance || 'meteor') : ''} ${flairLairNode(map, node) ? 'is-lair-final' : ''} ${done?'done':''}${done && node.tower ? ' is-free-replay' : '' /* 2026-10-18 (package Z): a cleared Spire floor, blue-grey */} ${node.key===conquestSelectedNodeKey?'selected':''}" style="${style}" data-nodekey="${node.key}">
           ${mapStopFaceHTML(map, node, progress, done) /* 2026-12-18 (UIUX1-D) */}${vis3NodeFrameHTML(node) /* VIS3 (2026-10-26, V5): a boss's skull frame, an elite's mark */}${flairLairNode(map, node) ? flairLairNodeHTML() /* FLAIR1 (2026-10-28): the lair's last fight: a molten ring and a crown of flame */ : ''}${(()=>{ const sn = scaleNodeAt(map.id, node.key); if(!sn) return ''; const f = loadDialogueFlags(); if(f[scaleFlagKey(sn)]) return '<span class="map-node-scale is-found" title="You found the Dragon Scale here" aria-hidden="true">🐉</span>'; return scalesFound().length ? '<span class="map-node-scale" title="' + escapeAttr(TX('ui.rw-glint')) + '" aria-hidden="true"></span>' : ''; })()}${KIND_GLYPH[node.kind] ? `<span class="map-node-kind" title="${escapeAttr(KIND_LABEL[node.kind]||'')}" aria-hidden="true">${KIND_GLYPH[node.kind]}</span>` : ''}<span class="map-node-code" aria-hidden="true">${skirmishCode(map.id, node.key)}</span>${done && node.tower ? `<span class="map-node-free">${escapeHtml(TX('ui.tower-free-tag'))}</span>` : ''}${(()=>{ /* 2026-11-05 (package UI21, IDEA-EARLY-4): the fight's best rank (saved per fight in progress.ranks). 2026-11-05 22:24 (owner: "Do not put the rank beside the skirmish icon. ... make the background green the emblem instead ... but without the letters"): the cleared node's green fill takes the rank emblem's colours, no letter */ const br = done && !node.tower && progress.ranks && progress.ranks[conquestNodeId(map.id, node.key)]; return br ? `<span class="map-node-rankbg rank-${escapeAttr(br)}" title="${escapeAttr(br)}" aria-hidden="true"></span>` : ''; })()}
+          ${trailOn ? `<span class="map-node-tag" aria-hidden="true">${escapeHtml(node.name || '')}</span>` : ''}
         </button>`;
       }).join('')}
+${fogHTML}
     </div>
     <div class="conquest-node-panel conquest-scrim" id="conquestNodePanel" hidden></div>`;
   // 2026-10-17 (user: "Why does clicking a tower of babel fight flash then close the skirmish menu!"): this ran on every re-render,
@@ -32399,6 +32474,9 @@ function renderConquestSubTab(body){
   // swap screen"): while the map's title banner is due or playing, a waiting swap holds (maybeOfferDeckSwap reads mapTitleHold).
   try{ if(!tutPhase && !conquestLayoutEdit && !tutTitleWait){ let seenT = []; try{ seenT = JSON.parse(sessionStorage.getItem('bw_fxg_map_titles') || '[]'); }catch(e){}
     if(!seenT.includes(map.id)){ mapTitleHoldUntil = Date.now() + ((document.querySelector('.map-veil') || tutZoomOut) ? 2100 : 300) + 700; mapTitleDue = fxAtLeast('med') && !reducedMotion(); } } }catch(e){} // 2026-12-18 (STORYHOLD1): due only when FX.G will show the card (Medium and up, motion allowed); otherwise no card ever comes and every render would hold the lines for nothing
+  if(fogLift){ const cvf = document.getElementById('conquestCanvas'); if(cvf) cvf.classList.add('fog-lift'); }
+  cqMapPillMount(mainEl, `🗺️ ${map.name}`); mainEl.classList.toggle('cq-trail', trailOn); document.body.classList.toggle('cq-trail-on', trailOn); // 2026-12-19 (UIUX1-D2): board 1's pill, centred; the folded headline chip steps aside on a phone
+  try{ mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, !sameMapRerender); }catch(e){ console.error('[dock]', e); }
   try{ if(!tutPhase && !conquestLayoutEdit) mapBossWire(map, body, !sameMapRerender); }catch(e){} // 2026-12-18 (UIUX1-D): before the travel starts, so the reveal waits on it
   try{ if(mapTravel){ const t = mapTravel; mapTravel = null; if(t.to === map.id && !tutPhase && !conquestLayoutEdit) mapTravelPlay(t); } }catch(e){} // 2026-12-17 (MAPUI1)
   try{ if(armouryOpen() && pl1HeldPackCount() && !(typeof matchState !== 'undefined' && matchState)) releaseHeldPacks(); }catch(e){} // 2026-10-24 (package PL1, P24-19): packs held from an older save open now (after the banner)
@@ -32490,7 +32568,7 @@ function renderConquestSubTab(body){
       if(conquestLayoutEdit && adminModeEnabled) return; // layout editing: clicks are drags, never fights
       if(conquestSelectedNodeKey === node.key && !mapUsesSheet(map, node)){ startConquestMatch(map.id, node.key, {stage:true}); return; } // 2026-12-17 (STORY1-STAGE): a boss's first meeting on the stage
       conquestDetailsKey = null; conquestSelectedNodeKey = node.key; rememberLastMap(map.id, node.key, true); /* MOBFIX1 */ prefetchFightTicket('conquest', map.id + ':' + node.key); renderConquestSubTab(body);
-      if(mapUsesSheet(map, node)){ openMapSheet(map, node, body); return; } // 2026-12-18 (UIUX1-D): the sheet, not the panel
+      if(mapUsesSheet(map, node)){ if(!mapTrailOn(map)) openMapSheet(map, node, body); return; } // 2026-12-18 (UIUX1-D): the sheet, not the panel; 2026-12-19 (UIUX1-D2): a trail map docks it (mapDockMount, drawn by the re-render above)
       // Phones (2026-10-10): the fight panel covers the lower part of the screen, so scroll the chosen fight above it.
       // 2026-10-17: also on a tall map (the Babel Spire) on any screen, where the pinned panel covers the lower floors; after the
       // re-render has put the pane's scroll back (a 0 ms timer), so that doesn't cancel this scroll.
@@ -64552,9 +64630,10 @@ function fightSheetHTML(map, node, opts){
   opts = opts || {}; const defs = getCardDefs(), prog = loadConquestProgress(), sum = node.kind === 'tutorial' ? tutorialSummaryNode(node) : node;
   const shown = conquestDeckRevealed(map, node, prog), done = prog.completed.includes(conquestNodeId(map.id, node.key));
   const ids = Object.keys(sum.deck || {}).filter(id=> defs[id]).sort((a, b)=> (defs[b].cost || 0) - (defs[a].cost || 0) || ((defs[b].attack || 0) + (defs[b].health || 0)) - ((defs[a].attack || 0) + (defs[a].health || 0))).slice(0, 3);
-  const cards = shown ? ids.map(id=> `<span class="hv2-card" data-defid="${escapeAttr(id)}" data-shown-level="${edShownLevel(sum, id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(edEnemyShownDef(sum, id), {inPlay: true, size: 'compact'})}</span>`).join('') : '<span class="hv2-card hv2-back" aria-hidden="true">?</span>'.repeat(3) /* 2026-12-18 (UIUX1-C fix): hidden enemies are three face-down cards, not a padlock (Fight is open) */;
+  const lead1 = opts.one ? (()=>{ const L = skirmishLeadersOf(node, map.id)[0]; return (L && sum.deck && sum.deck[L] && defs[L]) ? L : ids[0]; })() : null; // 2026-12-19 (UIUX1-D2): the docked sheet shows the one enemy card
+  const cards = shown ? (opts.one ? [lead1].filter(Boolean) : ids).map(id=> `<span class="hv2-card" data-defid="${escapeAttr(id)}" data-shown-level="${edShownLevel(sum, id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(edEnemyShownDef(sum, id), {inPlay: true, size: 'compact'})}</span>`).join('') : '<span class="hv2-card hv2-back" aria-hidden="true">?</span>'.repeat(3) /* 2026-12-18 (UIUX1-C fix): hidden enemies are three face-down cards, not a padlock (Fight is open) */;
   const cost = (node.virtual || node.pro) ? 0 : fightEnergyCost(map, node), can = currentEnergy() >= cost;
-  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
+  return `<section class="hv2-sheet" aria-label="${escapeAttr(node.name || '')}"><p class="hv2-kicker">${escapeHtml(opts.kicker || TX(done ? 'ui.uiux1d-replay' : 'ui.uiux1c-next'))} · <b>${escapeHtml(node.icon || '')} ${escapeHtml(node.name || '')}</b></p>
     <div class="hv2-cards">${cards}</div>${node.flavor ? `<p class="hv2-flavor">${escapeHtml(node.flavor)}</p>` : ''}
     <div class="hv2-reward">${cnpRewardStripHTML(map.id, node, done, null)}</div>
     <button type="button" class="btn primary hv2-fight home-play home-tile" id="${escapeAttr(opts.id || 'homeFightBtn')}" data-energy-cost="${cost}"${can || opts.label ? '' : ' aria-disabled="true"'} aria-label="${escapeAttr((opts.label || _t(done ? 'Fight again' : 'Fight')) + ' · ' + (opts.sub || cost + '⚡'))}"><span>${escapeHtml(opts.label || _t(done ? 'Fight again' : 'Fight'))} ${opts.label ? '▶️' : '⚔️'}</span>${opts.sub ? `<small>${escapeHtml(opts.sub)}</small>` : ''}</button></section>`;
@@ -66442,7 +66521,7 @@ function nav3Sync(){
   try{ nav3Mount(); }catch(e){ console.error('[nav3]', e); }
   const L = nav3Layout(); document.documentElement.dataset.layout = L;
   const nav = document.getElementById('nav3Tabs'); if(nav) nav.querySelectorAll('[data-n3]').forEach(b=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n3), on = !!t.here(), lock = nav3Locked(t);
-    b.classList.toggle('is-here', on); b.classList.toggle('is-locked', !!lock); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.querySelector('.n3l').textContent = t.label(); });
+    b.classList.toggle('is-here', on); b.classList.toggle('is-locked', !!lock); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); b.querySelector('.n3l').textContent = t.label(); b.title = t.label(); });
   try{ nav3Coins(); nav3FightSync(); }catch(e){}
   document.body.classList.toggle('n3-root', currentTab === 'home' || NAV3_TABS.some(t=> t.root && t.here() && currentTab !== 'trail' && !(currentTab === 'play' && playSubTab === 'autobattle'))); // 2026-12-18 (UIUX1-A): the bar/rail tabs that are page roots show no back chevron in A
   document.querySelectorAll('.pb-shortcuts').forEach(n=>{ n.classList.toggle('n3-empty', L === 'A' && [...n.children].every(b=> ['arenaNavBtnPlay', 'forgeNavBtnPlay'].includes(b.id))); });

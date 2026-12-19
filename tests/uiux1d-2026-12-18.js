@@ -20,7 +20,7 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 90000});
     await pg.waitForFunction("typeof switchTab === 'function' && typeof openMapSheet === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
     const go = async(clearMap)=> pg.evaluate(async (clearMap)=>{
-      const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};
+      const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.mapTrailOn = ()=> false; /* 2026-12-19 (UIUX1-D2): a trail map docks its sheet (tests/uiux1d2); this file keeps the modal sheet of the other maps */ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{};
       const m = mainConquestMaps().find(x=> mapBossNode(x) && x.id === 'mc'), p = loadConquestProgress(), boss = mapBossNode(m); p.completed = p.completed.filter(id=> !id.startsWith(m.id + ':'));
       m.nodes.forEach(nd=>{ if(nd === boss) return; if(clearMap || nd === m.nodes[0]) p.completed.push(conquestNodeId(m.id, nd.key)); }); saveConquestProgress(p);
       try{ sessionStorage.setItem('bw_fxg_map_titles', JSON.stringify([m.id])); }catch(e){}
@@ -53,9 +53,9 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     await pg.reload(); await pg.waitForFunction("typeof switchTab === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
     ok(!(await pg.evaluate(()=> !!document.querySelector('.bw-sheet, .bw-sheet-ov'))), `${w}: no sheet after a reload`);
     // a restored selection (after a reload or a loss): one tap opens the sheet, never starts a fight
-    const R = await pg.evaluate(async ()=>{ const sleep = ms=> new Promise(r=> setTimeout(r, ms)); window.isMapUnlocked = ()=> true; const m = mainConquestMaps().find(x=> x.id === 'mc'); conquestSelectedMap = m.id; conquestWorldView = false; switchTab('play'); playSubTab = 'conquest'; renderPlay(); await sleep(1500);
+    const R = await pg.evaluate(async ()=>{ const sleep = ms=> new Promise(r=> setTimeout(r, ms)); window.isMapUnlocked = ()=> true; window.mapTrailOn = ()=> false; const m = mainConquestMaps().find(x=> x.id === 'mc'); conquestSelectedMap = m.id; conquestWorldView = false; switchTab('play'); playSubTab = 'conquest'; renderPlay(); await sleep(1500);
       const el = document.querySelector('#conquestCanvas button.map-node[data-nodekey]:not(.done)'); if(!el) return null; conquestSelectedNodeKey = el.getAttribute('data-nodekey'); renderConquestSubTab(document.getElementById('conquestMain') ? document.getElementById('conquestMain').parentElement : null); await sleep(300);
-      document.querySelector('#conquestCanvas button.map-node[data-nodekey="' + conquestSelectedNodeKey + '"]').click(); await sleep(600); return {sheet: !!document.querySelector('.bw-sheet'), match: !!(typeof matchState !== 'undefined' && matchState)}; });
+      document.querySelectorAll('.cq-pill-row').forEach(e=> e.remove()); /* 2026-12-19 (UIUX1-D2): this file tests the modal sheet of authored layouts; the pill is tests/uiux1d2's */ document.querySelector('#conquestCanvas button.map-node[data-nodekey="' + conquestSelectedNodeKey + '"]').click(); await sleep(600); return {sheet: !!document.querySelector('.bw-sheet'), match: !!(typeof matchState !== 'undefined' && matchState)}; });
     ok(R && R.sheet && !R.match, `${w}: a restored selection: one tap opens the sheet and starts no fight (${JSON.stringify(R)})`);
     ok(!errs.length, `${w}: no page errors ${errs.slice(0, 2)}`); await ctx.close(); }
   await b.close(); console.log(`uiux1d: ${n - fail}/${n} passed`); process.exit(fail ? 1 : 0);

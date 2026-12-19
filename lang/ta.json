@@ -5710,7 +5710,6 @@
  "The Bramblewood": "பிராம்பிள்வுட்",
  "Beyond the Wood": "காட்டுக்கு அப்பால்",
  "Maps 0-20 · The Bramblewood": "வரைபடங்கள் 0-20 · பிராம்பிள்வுட்",
- "Maps 21-40 · Beyond the Wood": "வரைபடங்கள் 21-40 · காட்டுக்கு அப்பால்",
  "The match couldn't start: your opponent's deck breaks the rules.": "போட்டி தொடங்கவில்லை: உங்கள் எதிராளியின் அடுக்கு விதிகளை மீறுகிறது.",
  "Ideas, not on the premier sheet ({n})": "யோசனைகள், முதல் தாளில் இல்லை ({n})",
  "The bramble mends {n}.": "முட்புதர் {n} சரிசெய்கிறது.",
@@ -6093,5 +6092,9 @@
  "Each turn, after the arrows: Sleep {n} on the 3 enemies in front, if awake. No damage.": "ஒவ்வொரு முறையும், அம்புகளுக்குப் பின்: முன்னுள்ள 3 விழித்திருக்கும் எதிரிகளுக்கு உறக்கம் {n}. சேதம் இல்லை.",
  "Each turn, after the arrows: {n} Poison on the 3 enemies in front. No damage.": "ஒவ்வொரு முறையும், அம்புகளுக்குப் பின்: முன்னுள்ள 3 எதிரிகளுக்கு {n} நஞ்சு. சேதம் இல்லை.",
  "Each turn, after the arrows: Stun {n} on the 3 enemies in front, unless stunned. No damage.": "ஒவ்வொரு முறையும், அம்புகளுக்குப் பின்: முன்னுள்ள 3 மயங்காத எதிரிகளுக்கு மயக்கம் {n}. சேதம் இல்லை.",
- "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "எல்லாப் பொடிகளும் சேர்ந்து ஒரே திறன். போல்ட் போலன்றி, முன்னுள்ள 3 எதிரிகளை (இல்லையேல் அருகிலுள்ளவரை) அடையும். வேகம் -1, அம்புகளுக்குப் பின். தப்பித்தல் பாதியைத் தவிர்க்கும்; பறத்தல் தவிர்க்காது."
+ "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "எல்லாப் பொடிகளும் சேர்ந்து ஒரே திறன். போல்ட் போலன்றி, முன்னுள்ள 3 எதிரிகளை (இல்லையேல் அருகிலுள்ளவரை) அடையும். வேகம் -1, அம்புகளுக்குப் பின். தப்பித்தல் பாதியைத் தவிர்க்கும்; பறத்தல் தவிர்க்காது.",
+ "Maps": "வரைபடங்கள்",
+ "Choose a map (now: {name})": "வரைபடத்தைத் தேர்ந்தெடு (இப்போது: {name})",
+ "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்",
+ "Fight {n} of {m}": "சண்டை {n} / {m}"
 }
