@@ -1,3 +1,7 @@
+## 2026-12-19 Package REWARDS4160 - Maps 41-56 first-clear rewards and one exclusive a map (TESTDEBT4-B30)
+- **Players:** Caravan Market (48) and Storm Night (53) now pay a card on every first clear; each of Maps 43, 44, 45, 48, 53, 56 has a skirmish-exclusive card (Icefletch Fox, Badger Berserker, Scree Goat, Magpie Collector, Static Fennec, Shoal Shark).
+- **Data:** the six cards' source pack -> map (canonical/cards.json), 6 rows in SKIRMISH_FIRST_PACK_CARDS, 5 replaced; tools/rewards4160_2026_12_19.py. content10 pin of Shoal Shark re-pointed. Decision REWARDS4160-1.
+
 ## 2026-12-19 Package REPRICE1219 - six skill prices from a re-measure on the batch; 19-5 and 20-1 decks
 - **Why the price step wanted 118 more:** `tools/pipeline/price.js` re-derives every entry with a global reading (458, back to 10-31) from its SKILL2-era base, undoing PRICE6 / BALDEC1 / RULES2 / ARROW1 prices: of its 121 moves 32 touch no in-play card, 61 sit inside their readings at today's price, 28 had a reading outside. Those 28 were re-measured on the batch (after DEATH0 / POWDER2 / FIELDKINDS2; Powders, Sap and Thorns too): `docs/balance/reprice1219/why-118-2026-12-19.json`.
 - **Prices (run.sh price, its other entries put back; decision REPRICE1219-1):** Prepare 2 -> 0.48^0.403, Tiny 4.17 -> 2.59, Fortify 9.06 -> 11.19, Hype 2.25 -> 3.01, Sturdy 2.81 -> 3.41, Thorns 2.7^0.838 -> 2.78^0.879 (Thorns 2 5.17 at 1,000 fights: DEATH0). The Powders hold (8.44 / 5.24 / 10.10 on the batch). Off but left for the step fix (PRICESTEP1): Daunt, Kin Rally, Esprit's Health, Water Bolt.
