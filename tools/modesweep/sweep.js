@@ -85,7 +85,11 @@ async function fightCases(b, url){
     for(const [k, v] of Object.entries(picks)) if(v && k !== 'raidDef') cases.push(['conquest-' + k, START_CONQ(v[0], v[1])]);
     cases.push(['quick-battle', `playSubTab='arena'; switchTab('play'); startMatch('ai')`], ['gauntlet', `playSubTab='arena'; switchTab('play'); startMatch('gauntlet')`], ['daily-dungeon-legacy', `playSubTab='dungeons'; switchTab('play'); startDungeonFight()`],
       ['async-ghost', `playSubTab='arena'; switchTab('play'); startMatch('async')`], ['pvp-ghost', `playSubTab='arena'; switchTab('play'); startMatch('pvp')`], ['offline-raid', `playSubTab='raid'; switchTab('play'); startOfflineRaidMatch()`],
-      ['tutorial-1', `localStorage.removeItem('bramblewood_arena_tutorial_done'); beginTutorialStage(1)`]);
+      ['tutorial-1', `localStorage.removeItem('bramblewood_arena_tutorial_done'); beginTutorialStage(1)`],
+      // 2026-12-19 (SWEEP1219): the modes the first sweep did not reach: the Caged fight, the Map 3 Ambush (its pop, then the fight), an Expedition run's first fight
+      ['caged', `playSubTab='practice'; switchTab('play'); startMatch('ai', {caged: true})`], ['conquest-ambush', `playSubTab='conquest'; switchTab('play'); runAmbush(ambushMap(), '3-2')`],
+      ['expedition', `(()=>{ const R = BramblewoodRogue, run = R.newRun('sweep', 'skyward', Date.now()), lane = R.reachable(run).find(s=> s.kind === 'fight').lane; R.enter(expeditionCtx(), run, lane, Date.now());
+        expeditionUpdate(s=>{ s.run = run; return true; }); playSubTab = 'expedition'; switchTab('play'); return startExpeditionFight(); })()`]);
     if(picks.raidDef) cases.push(['raid-part', `playSubTab='raid'; switchTab('play'); (()=>{ const d = allRaidDefs().find(x=> x.id === ${JSON.stringify(picks.raidDef[0])}); const f = d.parts && d.parts[0]; startRaidPartMatch(d, f && (f.id || f)); })()`]);
     for(const [id, js] of cases){ const c = id; if(!ONLY.test(c)) continue; say(`[${w}] ${c}`);
       const pg = await L.open(b, url, w, H(w)); try{
@@ -155,6 +159,7 @@ async function stressCases(b, url){
 // ---- screens: open, scan, press every button once (not the ones that spend or leave)
 const SCREENS = [['home', `switchTab('home')`], ['conquest', `playSubTab='conquest'; switchTab('play')`], ['arena', `playSubTab='arena'; switchTab('play')`], ['practice', `playSubTab='practice'; switchTab('play')`],
   ['dungeons', `playSubTab='dungeons'; switchTab('play')`], ['raid', `playSubTab='raid'; switchTab('play')`], ['autobattle', `playSubTab='autobattle'; switchTab('play')`],
+  ['expedition', `expView = 'front'; playSubTab='expedition'; switchTab('play')`], ['sandbox', `adminModeEnabled = true; playSubTab='sandbox'; switchTab('play')`], // 2026-12-19 (SWEEP1219)
   ['codex-brambles', `codexSubTab='brambles'; switchTab('codex')`], ['codex-skills', `codexSubTab='skills'; switchTab('codex')`], ['codex-maps', `codexSubTab='maps'; switchTab('codex')`], ['codex-reference', `codexSubTab='reference'; switchTab('codex')`],
   ['codex-halloffame', `codexSubTab='halloffame'; switchTab('codex')`], ['deck', `switchTab('deck')`], ['nest', `switchTab('nest')`], ['shop', `switchTab('shop')`], ['forge', `switchTab('forge')`], ['market', `switchTab('market')`],
   ['promotion', `switchTab('promotion')`], ['achievements', `switchTab('achievements')`], ['inventory', `switchTab('inventory')`], ['paths', `switchTab('paths')`], ['ranking', `switchTab('ranking')`], ['trail', `switchTab('trail')`], ['deck-editor', `deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck')`], ['profile', `switchTab('profile')`], ['guild', `switchTab('guild')`], ['friends', `switchTab('friends')`], ['settings', `switchTab('home'); (document.getElementById('settingsBtn') || document.getElementById('settingsBtnHud') || {click(){}}).click()`],
