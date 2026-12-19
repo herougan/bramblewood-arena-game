@@ -229,7 +229,8 @@ function playCase(c, o){
 
 // ---------- the log: event types logText has a line for ----------
 function logHandled(){
-  const src = lib().src; const names = Array.from(new Set((src.match(/^function ([A-Za-z0-9_]*[Ll]ogText)\(/gm) || []).map(s=> s.slice(9, -1))));
+  // 2026-12-19 (SWEEP1219): + the two gates before logText: pushLog drops triggerFired, renderLogLine drops waitTick (both by design, never a raw line)
+  const src = lib().src; const names = Array.from(new Set((src.match(/^function ([A-Za-z0-9_]*[Ll]ogText)\(/gm) || []).map(s=> s.slice(9, -1)).concat(['pushLog', 'renderLogLine'])));
   const set = new Set(); names.forEach(n=>{ let body; try{ body = L.grab(n); }catch(e){ return; } (body.match(/'([A-Za-z0-9_]+)'/g) || []).forEach(s=> set.add(s.slice(1, -1))); });
   return set;
 }

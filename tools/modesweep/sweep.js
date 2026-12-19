@@ -28,6 +28,7 @@ async function scan(pg, c, w, when){ try{ const r = await pg.evaluate(L.SCAN); r
 function add(c, w, kind, msg){ const f = {case: c, w, kind, msg}; if(!findings.some(x=> x.case === c && x.w === w && x.kind === kind && x.msg === msg)){ findings.push(f); say('  FINDING ' + JSON.stringify(f)); } }
 async function errs(pg, c, w, label){ pg.errs.splice(0).filter(e=> !(/-offline$/.test(c) && /script group did not load/.test(e))).forEach(e=> add(c, w, 'error', (label ? 'after pressing "' + label + '": ' : '') + e)); }
 const skipVs = async pg=>{ for(let i = 0; i < 40; i++){ const v = await pg.evaluate(()=>{ const e = document.querySelector('.vs-screen, .vs-opener'); if(e){ e.click(); return 1; } return 0; }); if(!v) break; await pg.waitForTimeout(250); } };
+const passSel = pg=> pg.evaluate(L.PASS_JS), quitSel = pg=> pg.evaluate(L.QUIT_JS); // 2026-12-19 (SWEEP1219): the Pass / Quit a player sees (lib.js)
 const dismiss = pg=> pg.evaluate(()=>{ let n = 0; document.querySelectorAll('.coach-ok, .dlg-repl, .splash-close, .toast-close').forEach(e=>{ if(e.offsetParent){ e.click(); n++; } }); return n; }).catch(()=> 0);
 
 // plays the fight in `pg` to its results with Auto-play; returns {over, results}
@@ -65,7 +66,7 @@ async function finish(pg, c, w){
       await pg.evaluate(()=>{ const b = document.getElementById('wlPrimaryBtn'); if(b) b.click(); }); await pg.waitForTimeout(1500); const s2 = await pg.evaluate(SNAP);
       const d = curDelta(s1, s2).cur; if(JSON.parse(s1).cur && JSON.stringify(JSON.parse(s1).cur) !== JSON.stringify(JSON.parse(s2).cur)) add(c, w, 'reward-twice', 'currencies moved after the claim was taken: ' + JSON.stringify(curDelta(JSON.stringify(JSON.parse(s1).cur), JSON.stringify(JSON.parse(s2).cur)))); }
     if(await pg.evaluate(()=> !!matchState && !matchState.over)){ // Claim Rewards chained into the next fight (Play again / Next): leave it through Quit, as a player does
-      await pg.waitForTimeout(1500); await skipVs(pg); const q = await pg.$('#quitMatchBtn'); if(!q) add(c, w, 'stuck', 'a chained next fight has no Quit button'); else { await q.click({timeout: 3000}).catch(()=>{}); await pg.waitForTimeout(500); await pg.evaluate(()=>{ const ok = document.querySelector('.bw-text-dialog [data-ok]'); if(ok) ok.click(); }); } }
+      await pg.waitForTimeout(1500); await skipVs(pg); const q = await pg.$(await quitSel(pg)); if(!q) add(c, w, 'stuck', 'a chained next fight has no Quit button'); else { await q.click({timeout: 3000}).catch(()=>{}); if(await quitSel(pg) === '#n3fQuit'){ await pg.waitForTimeout(300); await q.click({timeout: 3000}).catch(()=>{}); } await pg.waitForTimeout(500); await pg.evaluate(()=>{ const ok = document.querySelector('.bw-text-dialog [data-ok]'); if(ok) ok.click(); }); } }
     if(await pg.evaluate(()=> !!matchState)){ await pg.evaluate(()=>{ const b = document.getElementById('wlQuitBtn'); if(b){ b.click(); b.click(); } }); const q0 = Date.now(); while(Date.now() - q0 < 12000 && await pg.evaluate(()=> !!matchState)) await pg.waitForTimeout(250); if(Date.now() - q0 > 3500 && !(await pg.evaluate(()=> !!matchState))) add(c, w, 'slow', 'leaving the results took ' + Math.round((Date.now() - q0) / 1000) + ' s'); }
     if(await pg.evaluate(()=> !!matchState)) add(c, w, 'stuck', 'cannot leave the results (matchState still set 12 s after Quit)');
     const cur2 = await pg.evaluate(CUR); await pg.waitForTimeout(3000); const cur3 = await pg.evaluate(CUR); const d3 = curDelta(cur2, cur3); if(Object.keys(d3).length) add(c, w, 'reward-twice', 'currencies moved again after leaving: ' + JSON.stringify(d3)); }
@@ -85,7 +86,11 @@ async function fightCases(b, url){
     for(const [k, v] of Object.entries(picks)) if(v && k !== 'raidDef') cases.push(['conquest-' + k, START_CONQ(v[0], v[1])]);
     cases.push(['quick-battle', `playSubTab='arena'; switchTab('play'); startMatch('ai')`], ['gauntlet', `playSubTab='arena'; switchTab('play'); startMatch('gauntlet')`], ['daily-dungeon-legacy', `playSubTab='dungeons'; switchTab('play'); startDungeonFight()`],
       ['async-ghost', `playSubTab='arena'; switchTab('play'); startMatch('async')`], ['pvp-ghost', `playSubTab='arena'; switchTab('play'); startMatch('pvp')`], ['offline-raid', `playSubTab='raid'; switchTab('play'); startOfflineRaidMatch()`],
-      ['tutorial-1', `localStorage.removeItem('bramblewood_arena_tutorial_done'); beginTutorialStage(1)`]);
+      ['tutorial-1', `localStorage.removeItem('bramblewood_arena_tutorial_done'); beginTutorialStage(1)`],
+      // 2026-12-19 (SWEEP1219): the modes the first sweep did not reach: the Caged fight, the Map 3 Ambush (its pop, then the fight), an Expedition run's first fight
+      ['caged', `playSubTab='practice'; switchTab('play'); startMatch('ai', {caged: true})`], ['conquest-ambush', `playSubTab='conquest'; switchTab('play'); runAmbush(ambushMap(), '3-2')`],
+      ['expedition', `(()=>{ const R = BramblewoodRogue, run = R.newRun('sweep', 'skyward', Date.now()), lane = R.reachable(run).find(s=> s.kind === 'fight').lane; R.enter(expeditionCtx(), run, lane, Date.now());
+        expeditionUpdate(s=>{ s.run = run; return true; }); playSubTab = 'expedition'; switchTab('play'); return startExpeditionFight(); })()`]);
     if(picks.raidDef) cases.push(['raid-part', `playSubTab='raid'; switchTab('play'); (()=>{ const d = allRaidDefs().find(x=> x.id === ${JSON.stringify(picks.raidDef[0])}); const f = d.parts && d.parts[0]; startRaidPartMatch(d, f && (f.id || f)); })()`]);
     for(const [id, js] of cases){ const c = id; if(!ONLY.test(c)) continue; say(`[${w}] ${c}`);
       const pg = await L.open(b, url, w, H(w)); try{
@@ -116,7 +121,8 @@ async function humanPassWorks(pg, c, w, label){ // a human Pass must move the ro
   // the owner's 12-15 case: pitch a card and play one, then Pass (a stuck round ignored it)
   await pg.evaluate(async()=>{ const m = matchState, me = m && m.players[1]; if(!me || m.over) return; try{ if(me.hand.length && !me.discardUsedThisTurn) await discardCardByUid(me.hand[0].uid);
     const h = me.hand.find(x=> m.engine.canPlay(me, x.defId, x.uid)); if(h && !me.playedThisTurn) await playCardByUid(h.uid, 'left'); }catch(e){} }).catch(()=>{}); await pg.waitForTimeout(600);
-  const b = await pg.$('#skipZone'); if(!b){ add(c, w, 'dead', label + ': no Pass button; ' + await pg.evaluate(()=>{ const m = matchState; return m ? JSON.stringify({over: m.over, round: m.round, resolving: m.resolving, await: m.awaitingPass, auto: m.autoplay, cls: document.body.className.slice(0, 80), modal: [...document.querySelectorAll('.modal-overlay, .coach-tip')].map(e=> e.className).join(',')}) : 'no match'; })); return; }
+  const b = await pg.$(await passSel(pg)); if(!b && !(await pg.evaluate(()=> !!matchState && !matchState.over))) return; // 2026-12-19 (SWEEP1219): the card just played ended the fight (no Pass to look for)
+  if(!b){ add(c, w, 'dead', label + ': no Pass button; ' + await pg.evaluate(()=>{ const m = matchState; return m ? JSON.stringify({over: m.over, round: m.round, resolving: m.resolving, await: m.awaitingPass, auto: m.autoplay, cls: document.body.className.slice(0, 80), modal: [...document.querySelectorAll('.modal-overlay, .coach-tip')].map(e=> e.className).join(',')}) : 'no match'; })); return; }
   await b.click({timeout: 4000}).catch(()=>{}); let moved = false;
   for(let i = 0; i < 30; i++){ await pg.waitForTimeout(700); const st = await pg.evaluate(()=> matchState ? [matchState.round, matchState.over] : null); if(!st || st[1] || st[0] !== r0){ moved = true; break; } if(i === 12) await b.click({timeout: 2000}).catch(()=>{}); }
   if(!moved) add(c, w, 'dead', label + ': Pass does nothing (the round stays ' + r0 + ' for 20 s)');
@@ -136,7 +142,7 @@ async function stressCases(b, url){
       if(back){ await skipVs(pg); await pg.waitForTimeout(1500); await humanPassWorks(pg, c, w, 'after the refresh'); } });
     await run('double-taps', async(pg, c)=>{ await pg.waitForTimeout(2500); await dismiss(pg);
       await pg.evaluate(()=>{ const m = matchState, me = m.players[1], h = me.hand.find(x=> m.engine.canPlay(me, x.defId, x.uid)); if(h){ try{ playCardByUid(h.uid, 'left'); playCardByUid(h.uid, 'left'); }catch(e){} } });
-      await pg.waitForTimeout(800); const sk = await pg.$('#skipZone'); if(sk){ await sk.dblclick({timeout: 3000}).catch(()=>{}); await sk.dblclick({timeout: 3000}).catch(()=>{}); }
+      await pg.waitForTimeout(800); const sk = await pg.$(await passSel(pg)); if(sk){ await sk.dblclick({timeout: 3000}).catch(()=>{}); await sk.dblclick({timeout: 3000}).catch(()=>{}); }
       await pg.waitForTimeout(4000); await humanPassWorks(pg, c, w, 'after double taps');
       const cards = await pg.evaluate(()=> { const m = matchState; return m ? ['left','center','right'].reduce((n, s)=> n + m.players[1].row[s].length, 0) : 0; }); const dup = await pg.evaluate(()=>{ const m = matchState; if(!m) return 0; const ids = []; ['left','center','right'].forEach(s=> m.players[1].row[s].forEach(x=> ids.push(x.uid))); return ids.length - new Set(ids).size; }); if(dup) add(c, w, 'double-play', 'a double tap put the same card on the board twice'); });
     await run('slow-network', async(pg, c)=>{ await pg.ctx.route('**/*', async r=>{ await sleep(900); try{ await r.continue(); }catch(e){} }); await pg.ctx.setOffline(true); await pg.waitForTimeout(4000); await humanPassWorks(pg, c, w, 'offline'); await pg.ctx.setOffline(false);
@@ -155,6 +161,7 @@ async function stressCases(b, url){
 // ---- screens: open, scan, press every button once (not the ones that spend or leave)
 const SCREENS = [['home', `switchTab('home')`], ['conquest', `playSubTab='conquest'; switchTab('play')`], ['arena', `playSubTab='arena'; switchTab('play')`], ['practice', `playSubTab='practice'; switchTab('play')`],
   ['dungeons', `playSubTab='dungeons'; switchTab('play')`], ['raid', `playSubTab='raid'; switchTab('play')`], ['autobattle', `playSubTab='autobattle'; switchTab('play')`],
+  ['expedition', `expView = 'front'; playSubTab='expedition'; switchTab('play')`], ['sandbox', `adminModeEnabled = true; playSubTab='sandbox'; switchTab('play')`], // 2026-12-19 (SWEEP1219)
   ['codex-brambles', `codexSubTab='brambles'; switchTab('codex')`], ['codex-skills', `codexSubTab='skills'; switchTab('codex')`], ['codex-maps', `codexSubTab='maps'; switchTab('codex')`], ['codex-reference', `codexSubTab='reference'; switchTab('codex')`],
   ['codex-halloffame', `codexSubTab='halloffame'; switchTab('codex')`], ['deck', `switchTab('deck')`], ['nest', `switchTab('nest')`], ['shop', `switchTab('shop')`], ['forge', `switchTab('forge')`], ['market', `switchTab('market')`],
   ['promotion', `switchTab('promotion')`], ['achievements', `switchTab('achievements')`], ['inventory', `switchTab('inventory')`], ['paths', `switchTab('paths')`], ['ranking', `switchTab('ranking')`], ['trail', `switchTab('trail')`], ['deck-editor', `deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck')`], ['profile', `switchTab('profile')`], ['guild', `switchTab('guild')`], ['friends', `switchTab('friends')`], ['settings', `switchTab('home'); (document.getElementById('settingsBtn') || document.getElementById('settingsBtnHud') || {click(){}}).click()`],

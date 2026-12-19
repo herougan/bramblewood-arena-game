@@ -20,12 +20,12 @@ Benchmarks (sources at the end):
 ## A. Stability and bugs ("every mechanic, interaction and mode bug free")
 | ID | Objective | Measure | Target (benchmark) | Now | By | Package |
 |---|---|---|---|---|---|---|
-| A1 | No uncaught error in any mode | MODESWEEP1 sweep: console errors across every mode at 390 and 1366 | 0 | TBM | 12-18 | MODESWEEP1 |
+| A1 | No uncaught error in any mode | MODESWEEP1 sweep: console errors across every mode at 390 and 1366 | 0 | **0** (12-19, SWEEP1219: Modesweep runs 50440056893 / 50443603307, 19 fight modes incl. Caged, the Ambush, the Expedition, 35 screens online and offline; layout findings for UIUX1-E2 in action-items) | 12-18 | MODESWEEP1 |
 | A2 | Error-free sessions in the field | PERFTEL1 `error` events ÷ sessions | ≥ 99.95% (median), stretch 99.99% | no telemetry | 7 days after PERFTEL1-1 is applied | PERFTEL2 |
-| A3 | The engine keeps its invariants | BUGSWEEP1 fuzzer: seeded CPU-vs-CPU games, invariants checked after every action | 0 violations in 100,000 games | TBM | 12-18 | BUGSWEEP1 |
-| A4 | Skill and status pairs behave | BUGSWEEP1 pairwise boards | 100% of meeting pairs scripted, 0 failures | TBM | 12-19 | BUGSWEEP1, BUGSWEEP2 |
-| A5 | No stuck game | MODESWEEP1 stress cases: hidden tab, refresh mid-fight, pass after return, double taps, slow network | 0 states still for over 20 s | owner hit it 12-15 | 12-18 | MODESWEEP1 |
-| A6 | Replays are exact | same seed, same log, over 10,000 seeds | 100% | e5det passes | 12-18 | BUGSWEEP1 |
+| A3 | The engine keeps its invariants | BUGSWEEP1 fuzzer: seeded CPU-vs-CPU games, invariants checked after every action | 0 violations in 100,000 games | **0 in 200,000** (12-19, SWEEP1219: seeds sw1219-a / -b, runs 50440058998 / 50448463530, 100,000 each: the DEATH0 + POWDER2 engine, then with REPRICE1219 and UIUX1-E2 merged) | 12-18 | BUGSWEEP1 |
+| A4 | Skill and status pairs behave | BUGSWEEP1 pairwise boards | 100% of meeting pairs scripted, 0 failures | 319 items, 152,801 boards, 0 failures, twice (12-19, SWEEP1219, runs 50440087096 / 50448465419) | 12-19 | BUGSWEEP1, BUGSWEEP2 |
+| A5 | No stuck game | MODESWEEP1 stress cases: hidden tab, refresh mid-fight, pass after return, double taps, slow network | 0 states still for over 20 s | **0** (12-19, SWEEP1219: stress 390 + 1366 locally and run 50443603307 at 1366; every fight played to its results at both widths; the first run's stalls were the sweep pressing UIUX1-E's parked Pass / Quit) | 12-18 | MODESWEEP1 |
+| A6 | Replays are exact | same seed, same log, over 10,000 seeds | 100% | **100%** (12-19, SWEEP1219: e5det passed; the fuzzer replayed all 200,000 games, 0 nondet) | 12-18 | BUGSWEEP1 |
 | A7 | The full test suite is green | GitHub tests.yml failing tests | 0 known failures (−10 a day) | 71 (run 49675812845) | 12-23 | TESTDEBT3+ |
 | A8 | Every bug fix carries a test | reviewer check per package | 100% | review practice | ongoing | all |
 
