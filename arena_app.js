@@ -12904,6 +12904,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'm21:21-2': 'bar-headed-goose-leader', // 2026-12-01 (MAPORDER1-D): was soft-shell-crab-newmoult, off the map's CARDMAP1 list (GD-5: the nearest pack card of the list)
   'm22:22-1': 'cinder-gecko',
   'm22:22-3': 'glacier-wolf-pack', // 2026-11-02 (BAL9, JJ12): was spitfire-sawfly-grubs (first listed on mf (Map 1))
+  'm22:22-4': 'scree-goat', // 2026-11-02 (BAL9, JJ12): was ice-petrel (first listed on m6 (Map 22))
   'm23:23-1': 'badger-trench-digger',
   'm23:23-3': 'cape-buffalo-bulwark', // 2026-11-02 (BAL9, JJ12): was howdah-archers (first listed on m5 (Map 17))
   'm23:23-4': 'meerkat-burrower', // 2026-11-18 (DATAFIX, BAL9 JJ12): was siege-rhino (first listed on ml (Map 15))
@@ -12919,7 +12920,7 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'mo:0-B-2': 'firetail-trickster', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mo:0-B-3': 'carrion-fly-swarm', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list; 2026-12-18 (TESTFIX1218C): was stoat-cutthroat, off the Old Bramble list since MAPS4060-DATA1; now the fight's showcase, an own rare of the map (same rarity share)
   'm2:m2-c1': 'kraken-spawnling', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
-  'mj:10-A-2': 'coral-reef-shark', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
+  'mj:10-A-3': 'humpback-elder', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'my:14-A-1': 'camouflage-frog', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'my:14-A-2': 'silverback-brawler', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
   'mpd:18-A-3': 'pale-oryx', // 2026-12-01 (MAPORDER1-D): a promoted map's skirmish paid nothing (RW3 GD2-4): a pack card of its CARDMAP1 list
@@ -13002,13 +13003,13 @@ const SKIRMISH_FIRST_PACK_CARDS = {
   'ml:15-3': 'grass-tick', // 2026-12-13 (CONSIST1): Map 16 The Long Grass 15-3 Stoat Ambush: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'mb:2-1': 'fiddler-crab-swarm', // 2026-12-14 (SKPREM1): Map 3 Pebble Beach 2-1 Rock Pool Raiders: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
   'm8:6-2': 'trident-caiman', // 2026-12-14 (SKPREM1): Map 7 Sable Swampmire 6-2 Mire Ambush: a pack card new on the map's list (GD-5 house pattern of Maps 0-21)
-  'mcm:26-1': 'tithe-collector', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
+  'mcm:26-1': 'crown-pretender', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'mcm:26-2': 'elephant', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'mcm:26-3': 'alley-cat', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'msn:30-1': 'spectral-tarsier', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'msn:30-2': 'okapi', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
   'msn:30-3': 'voltwing-bat', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
-  'mi:17-A-1': 'snow-ermine', // 2026-12-19 (REWARDS4160): Maps 41-56 pay a first clear too: a pack card of the map's list in the fight's deck (GD-5)
+  'mi:17-A-1': 'arctic-cod', // 2026-12-19 (REWARDS4160): re-point: badger-berserker is 17-A-3's exclusive now
 };
 /* GD5-TABLE-END */
 // 2026-10-23 (package RW3, owner on GD2-4: "A Skirmish must always give either a pack of that 'season', a faction pack or a skirmish exclusive
