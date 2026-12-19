@@ -66416,7 +66416,7 @@ function nav3Mount(){
 }
 const NAV3_MORE_ICO = {fsBtn: '🖥️', settingsBtnHud: '⚙️', forfeitMatchBtn: '🏳️', adminWinBtn: '🏆', adminEditModeBtn: '✏️', autoplayBtn: '🤖', quitMatchBtn: '🚪'}; // 2026-12-19 (UIUX1-E): the ⋯ menu's icons (drawn from the Fluent set like every emoji), never two letters of the label
 // 2026-12-19 (UIUX1-E): the Pass a player sees (the bar's in layouts A / C, where the real one is parked off screen): the coach rings and docks it
-function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && b.offsetParent && !b.hidden) ? b : document.getElementById('skipZone'); }
+function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
 // 2026-12-19 (UIUX1-E): the left rail: both castles' Health, their Lumber and Energy, stacked at a glance (the board's own tiles stay as they are); read-only, so it never blocks a drag
 function fightRailSync(){
   let r = document.getElementById('fightRailL'); const m = (typeof matchState !== 'undefined') ? matchState : null, on = !!(m && m.players && document.body.classList.contains('bw-in-match') && !m.over && currentTab === 'play');
