@@ -13,5 +13,9 @@
 
   {"name":"On Spawn: swaps two enemy cards (Trickster Fox)", "rounds":1, "hqHp":{"A":60,"B":60},
    "A":[{"id":"ent","side":"left"}, {"id":"otter-centurion","side":"right"}], "B":[{"id":"trickster-fox"}],
-   "expect":[{"event":"swapPositions","min":1}]}
+   "expect":[{"event":"swapPositions","min":1}]},
+
+  {"name":"Powder reaches the three enemies in front (POWDER2, owner 12-19 02:58: \"(aka front 3)\")", "rounds":1, "hqHp":{"A":60,"B":60},
+   "A":[{"id":"plague-gnat-cloud","wait":0,"hp":200}], "B":[{"id":"bee-knight","side":"center","hp":200,"attack":0,"wait":0}, {"id":"bee-knight","side":"left","hp":200,"attack":0,"wait":0}, {"id":"bee-knight","side":"right","hp":200,"attack":0,"wait":0}],
+   "expect":[{"event":"powder","where":{"defId":"plague-gnat-cloud"},"min":3,"max":3}, {"event":"statusFx","where":{"kind":"poison","attDefId":"plague-gnat-cloud"},"min":3,"max":3}]}
 ]

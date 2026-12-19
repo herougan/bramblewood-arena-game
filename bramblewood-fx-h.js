@@ -753,7 +753,7 @@ const POWDER1 = new Map();
 M.powderPuff = function(from, to, o){
   o = o || {}; const g = G(), P = PWD[o.element] || PWD.sleep, sp = speedOf(o), total = Math.max(180, o.total == null ? Math.round(560/sp) : o.total), h = {missed:false};
   if(!g || !from || !to || RM()){ const p = wait(total); p.miss = ()=>{}; return p; }
-  if(o.uid != null){ POWDER1.set(String(o.uid), {h, t:Date.now()}); if(POWDER1.size > 24) POWDER1.delete(POWDER1.keys().next().value); }
+  if(o.uid != null){ POWDER1.set(String(o.uid) + '>' + o.targetUid, {h, t:Date.now()}); if(POWDER1.size > 24) POWDER1.delete(POWDER1.keys().next().value); } // POWDER2 (2026-12-19): one entry a target (a set puffs three at once)
   const p = new Promise(res=>{ if(!from.isConnected || !to.isConnected){ res(); return; }
     const A = centre(tileOf(from)), T = aimOf(to); let ux = T.x - A.x, uy = T.y - A.y; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
     const a = {x:A.x + ux*Math.min(A.w, A.h)*.3, y:A.y + uy*Math.min(A.w, A.h)*.3}, b = {x:T.x - ux*T.c.w*.08, y:T.y - uy*T.c.h*.08}, shake = Math.min(160, total*.3), fly = total - shake;
@@ -766,7 +766,7 @@ M.powderPuff = function(from, to, o){
         const c = {x:(a.x + end.x)/2 - uy*side, y:(a.y + end.y)/2 + ux*side - 10}, st = {t:0};
         g.to(st, {t:1, duration:fly/1000, delay:lag, ease:'sine.inOut', onUpdate:()=>{ const q = qb(a, c, end, st.t); g.set(e, {x:q.x, y:q.y + Math.sin(st.t*7 + i)*3}); },
           onComplete:()=> g.to(e, {opacity:0, scale:h.missed ? .3 : 1.8, duration:.22, onComplete:()=> kill(e)})}); }, shake); }
-    later(()=>{ if(h.missed || !to.isConnected){ res(); return; } snd('sporePuff', o.element);
+    later(()=>{ if(h.missed || !to.isConnected){ res(); return; } if(!o.quiet) snd('sporePuff', o.element); // POWDER2: one cue a front-3 set
       for(let i = 0; i < 3; i++){ const c = bit('fxh-cloud ' + P.cls, '', b.x + (i - 1)*14, b.y + rnd(-5, 5), {scale:.3, opacity:.95});
         g.to(c, {scale:rnd(1.4, 1.9), opacity:0, y:'-=' + rnd(6, 14), duration:.7, delay:i*.06, ease:'power1.out', onComplete:()=> kill(c)}); }
       if(P.glyph) for(let i = 0; i < 3; i++){ const z = bit('fxh-zz', P.glyph, b.x + 8 + i*7, b.y - 6, {scale:.5 + i*.15, opacity:0});
@@ -793,12 +793,12 @@ css('powder1', `
 M.powder1Event = (ev, env)=> powder1Event(ev, env); // 2026-11-18 (FXAUD2): fxBatchVfx calls it for the cue alone at Effects None / reduced motion
 function powder1Event(ev, env){
   const T = ev.type;
-  if(T === 'evaded' && ev.ranged && ev.attUid != null){ const k = String(ev.attUid), b = POWDER1.get(k); if(b){ POWDER1.delete(k); if(Date.now() - b.t < 1500) b.h.missed = true; } return; }
+  if(T === 'evaded' && ev.ranged && ev.attUid != null){ const k = String(ev.attUid) + '>' + ev.targetUid, b = POWDER1.get(k); if(b){ POWDER1.delete(k); if(Date.now() - b.t < 1500) b.h.missed = true; } return; }
   if(T === 'powder' && (!env.fxAtLeast('low') || env.reduced)){ // 2026-11-18 (package FXAUD2): Effects None drops the puff but keeps its cue (gameplay feedback; the Stun mark follows anyway)
-    if(!(typeof document !== 'undefined' && document.hidden)) setTimeout(()=>{ try{ snd('sporePuff', ev.element); }catch(e){} }, Math.round(560/Math.max(1, (env.match && env.match.speedMult) || 1))); return; }
+    if(!(ev.front3 > 0) /* POWDER2 (2026-12-19): one cue a front-3 set */ && !(typeof document !== 'undefined' && document.hidden)) setTimeout(()=>{ try{ snd('sporePuff', ev.element); }catch(e){} }, Math.round(560/Math.max(1, (env.match && env.match.speedMult) || 1))); return; }
   if(T !== 'powder') return;
   const from = env.el(ev.uid), to = ev.targetUid != null ? env.el(ev.targetUid) : null; if(!from || !to) return;
-  M.powderPuff(from, to, {element: ev.element, uid: ev.uid, speed: Math.max(1, (env.match && env.match.speedMult) || 1)});
+  M.powderPuff(from, to, {element: ev.element, uid: ev.uid, targetUid: ev.targetUid, quiet: ev.front3 > 0 /* POWDER2: one cue a set */, speed: Math.max(1, (env.match && env.match.speedMult) || 1)});
 }
 
 // ---- the game's side: events and hooks ----
