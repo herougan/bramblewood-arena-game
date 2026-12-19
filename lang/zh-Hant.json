@@ -6093,5 +6093,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "所有粉類技能合計只算一個技能。與弩箭不同，粉會波及前方3個敵人（沒有則最近的）。速度 -1，在箭之後。閃避能躲開一半；飛行不能。",
  "Maps": "地圖",
  "Choose a map (now: {name})": "選擇地圖(目前:{name})",
- "Clear {name} to reveal more": "通關{name}以揭開更多"
+ "Clear {name} to reveal more": "通關{name}以揭開更多",
+ "Fight {n} of {m}": "第 {n} 戰,共 {m} 戰"
 }

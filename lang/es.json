@@ -6092,5 +6092,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Todos los polvos cuentan juntos como una habilidad. A diferencia de una saeta, alcanzan a los 3 enemigos de enfrente (si no hay, al más cercano). Velocidad -1, tras las flechas. Evasión esquiva la mitad; Vuelo no.",
  "Maps": "Mapas",
  "Choose a map (now: {name})": "Elegir un mapa (ahora: {name})",
- "Clear {name} to reveal more": "Vence a {name} para revelar más"
+ "Clear {name} to reveal more": "Vence a {name} para revelar más",
+ "Fight {n} of {m}": "Combate {n} de {m}"
 }

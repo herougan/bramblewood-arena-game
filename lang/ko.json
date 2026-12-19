@@ -6095,5 +6095,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "가루 스킬은 모두 합쳐 하나의 스킬로 센다. 볼트와 달리 가루는 앞의 적 3명(없으면 가장 가까운 적)에게 닿는다. 속도 -1, 화살 다음. 회피는 절반을 피하고 비행은 못 피한다.",
  "Maps": "지도",
  "Choose a map (now: {name})": "지도 선택 (현재: {name})",
- "Clear {name} to reveal more": "{name} 클리어로 더 보기"
+ "Clear {name} to reveal more": "{name} 클리어로 더 보기",
+ "Fight {n} of {m}": "{m}전 중 {n}번째"
 }

@@ -6094,5 +6094,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Todos os pós contam juntos como uma habilidade. Ao contrário de um virote, atingem os 3 inimigos à frente (se não houver, o mais próximo). Velocidade -1, depois das flechas. Evasivo esquiva metade; Voo não.",
  "Maps": "Mapas",
  "Choose a map (now: {name})": "Escolher um mapa (agora: {name})",
- "Clear {name} to reveal more": "Vença {name} para revelar mais"
+ "Clear {name} to reveal more": "Vença {name} para revelar mais",
+ "Fight {n} of {m}": "Luta {n} de {m}"
 }

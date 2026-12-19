@@ -6095,5 +6095,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "எல்லாப் பொடிகளும் சேர்ந்து ஒரே திறன். போல்ட் போலன்றி, முன்னுள்ள 3 எதிரிகளை (இல்லையேல் அருகிலுள்ளவரை) அடையும். வேகம் -1, அம்புகளுக்குப் பின். தப்பித்தல் பாதியைத் தவிர்க்கும்; பறத்தல் தவிர்க்காது.",
  "Maps": "வரைபடங்கள்",
  "Choose a map (now: {name})": "வரைபடத்தைத் தேர்ந்தெடு (இப்போது: {name})",
- "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்"
+ "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்",
+ "Fight {n} of {m}": "சண்டை {n} / {m}"
 }

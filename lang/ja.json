@@ -6093,5 +6093,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "こなのスキルはすべて合わせて1つとして数える。ボルトと違い、こなは前方の敵3体（いなければ最も近い敵）に届く。速度-1、矢の後。回避は半分をかわし、飛行はかわせない。",
  "Maps": "マップ",
  "Choose a map (now: {name})": "マップを選ぶ(今:{name})",
- "Clear {name} to reveal more": "{name}をクリアしてもっと見る"
+ "Clear {name} to reveal more": "{name}をクリアしてもっと見る",
+ "Fight {n} of {m}": "{m}戦中の{n}戦目"
 }

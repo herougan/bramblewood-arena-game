@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// 2026-12-19 (package UIUX1-D2): Conquest: icon-only rail, map-name pill + list sheet, world map without separator (2x gap), fog of war on a map.
-// the fog tag, the boss shows through.
+// 2026-12-19 (package UIUX1-D2): Conquest at 390 / 1366 / 1920: the icon-only rail, the map-name pill (centred) and its list sheet, the world map with no separator and a 2x Map 20 -> 21 gap,
+// board 1's trail with the docked sheet (Fight n of m, one card, the trail above it), board 7's fog and tag, a real win (endMatch + Back) lifting the fog one stop, the boss silhouette, 4 texts in 12 packs.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
@@ -9,7 +9,7 @@ const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell
 const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessionStorage.setItem('bramblewood_seen_splash','1'); localStorage.setItem('bramblewood_fx_level','low'); localStorage.setItem('bramblewood_coach_seen', JSON.stringify(['wait','lumber','leader','handLimit','g-peek','skill-flying']));";
 (async()=>{
   const tx = fs.readFileSync(path.join(ROOT, 'bramblewood-texts.js'), 'utf8');
-  for(const k of ['maps', 'pick', 'fog']){ ok(tx.includes(`"ui.uiux1d2-${k}"`), 'key ' + k);
+  for(const k of ['maps', 'pick', 'fog', 'fightn']){ ok(tx.includes(`"ui.uiux1d2-${k}"`), 'key ' + k);
     const en = new RegExp(`"ui\\.uiux1d2-${k}": "([^"]+)"`).exec(tx)[1];
     const bad = ['fr', 'de', 'es', 'it', 'pt', 'tl', 'ta', 'id', 'zh-Hans', 'zh-Hant', 'ja', 'ko'].filter(c=> !JSON.parse(fs.readFileSync(path.join(ROOT, 'lang/' + c + '.json'), 'utf8'))[en]);
     ok(!bad.length, k + ' translated ' + bad); }
@@ -35,21 +35,26 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     ok(S.sheet && S.items > 2 && S.world, `${w}: the pill opens the list sheet (${S.items} rows)`); await pg.keyboard.press('Escape'); await pg.waitForTimeout(200); }
     // the pill is centred in the pane (board 1), the current stop's sheet is docked at rest and the trail stays above it
     const P = await pg.evaluate(()=>{ const pl = document.getElementById('cqMapPill').getBoundingClientRect(), mn = document.getElementById('conquestMain').getBoundingClientRect(), dk = document.getElementById('mapDock'), dr = dk && dk.getBoundingClientRect(), cur = document.querySelector('#conquestCanvas .map-node:not(.done):not(.map-node-hidden)'), cr = cur && cur.getBoundingClientRect();
-      return {off: Math.abs((pl.left + pl.width / 2) - (mn.left + mn.width / 2)), dock: !!dk, fight: !!document.getElementById('mapDockFight'), clear: !dr || !cr || cr.bottom <= dr.top + 2, shown: !!document.querySelector('.cq-trail'), ch: document.getElementById('conquestCanvas').offsetHeight, sh: parseInt(getComputedStyle(document.getElementById('conquestCanvas')).getPropertyValue('--trail-h'))}; });
+      return {off: Math.abs((pl.left + pl.width / 2) - (mn.left + mn.width / 2)), dock: !!dk, fight: !!document.getElementById('mapDockFight'), clear: !dr || !cr || cr.bottom <= dr.top + 2, shown: !!document.querySelector('.cq-trail'), kicker: (document.querySelector('#mapDock .hv2-kicker') || {}).textContent || '', cards: document.querySelectorAll('#mapDock .hv2-card').length, over: (()=>{ const hit = (a, b)=> a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top, rs = [...document.querySelectorAll('#conquestCanvas .map-node:not(.done)')].map(e=> e.getBoundingClientRect()), tg = document.querySelector('.map-fog-tag'), tr = tg && tg.getBoundingClientRect(); return [pl, dr].filter(Boolean).some(b=> rs.some(r=> hit(r, b)) || (tr && hit(tr, b))); })(), ch: document.getElementById('conquestCanvas').offsetHeight, sh: parseInt(getComputedStyle(document.getElementById('conquestCanvas')).getPropertyValue('--trail-h'))}; });
     ok(Math.abs(P.ch - +P.sh) < 4, `${w}: the trail canvas keeps its height (${P.ch} vs ${P.sh})`);
-    ok(P.off < 6, `${w}: the pill is centred (off ${P.off})`); ok(P.dock && P.fight, `${w}: the current stop's sheet is docked with a Fight button`); ok(P.clear, `${w}: the dock does not cover the current stop`);
+    ok(P.off < 6, `${w}: the pill is centred (off ${P.off})`); ok(P.dock && P.fight, `${w}: the current stop's sheet is docked with a Fight button`); ok(P.clear, `${w}: the dock does not cover the current stop`); ok(/^Fight \d+ of \d+/.test(P.kicker) && P.cards === 1, `${w}: the dock says Fight n of m with one enemy card (${P.kicker}, ${P.cards})`); ok(!P.over, `${w}: the pill and the dock cover no shown stop and not the fog tag`);
     // fog
     const F = await pg.evaluate(()=>{ const nodes = [...document.querySelectorAll('#conquestCanvas .map-node[data-nodekey]')], boss = document.getElementById('mapBoss'), fog = document.getElementById('mapFog');
       return {shown: nodes.filter(n=> !n.classList.contains('done')).length, fog: !!fog, tag: fog && fog.textContent, boss: !!boss && boss.classList.contains('is-locked') && !!boss.querySelector('.mb-eyes') && boss.getBoundingClientRect().width > 0}; });
     ok(F.fog && /Clear .+ to reveal more/.test(F.tag || ''), `${w}: the fog tag shows (${F.tag})`); ok(F.shown >= 1 && F.shown <= 4, `${w}: only the current and next stops show (${F.shown})`); ok(F.boss, `${w}: the locked boss shows through`);
-    await show(false, 2); const F2 = await pg.evaluate(()=> ({shown: document.querySelectorAll('#conquestCanvas .map-node[data-nodekey]:not(.done)').length, fogged: conquestFogSeen[conquestSelectedMap]}));
-    ok(F2.fogged < 99, `${w}: more cleared, fog count ${F2.fogged}`); 
     // a win lifts the fog one stop: the next stop shows, the boss silhouette stays
     const before = await pg.evaluate(()=> ({fog: conquestFogSeen[conquestSelectedMap], shown: document.querySelectorAll('#conquestCanvas .map-node[data-nodekey]:not(.done)').length}));
-    await pg.evaluate(async ()=>{ const m = CONQUEST_MAPS.find(x=> x.id === conquestSelectedMap), p = loadConquestProgress(), cur = [...document.querySelectorAll('#conquestCanvas .map-node[data-lkey]:not(.done):not(.map-node-hidden)')].map(e=> e.getAttribute('data-lkey'))[0];
-      p.completed.push(conquestNodeId(m.id, cur)); saveConquestProgress(p); renderPlay(); await new Promise(r=> setTimeout(r, 1200)); });
-    const after = await pg.evaluate(()=> ({fog: conquestFogSeen[conquestSelectedMap], lifting: !!document.querySelector('#mapFog.is-lifting') || !document.getElementById('mapFog'), cls: document.getElementById('conquestCanvas').className, boss: !!document.querySelector('#mapBoss .mb-eyes') && document.getElementById('mapBoss').getBoundingClientRect().width > 0}));
-    ok(after.fog < before.fog, `${w}: a win lifts the fog one stop (${before.fog} -> ${after.fog} fogged)`); ok(after.lifting && /fog-lift/.test(after.cls), `${w}: the lift animates (${after.cls})`); ok(after.boss, `${w}: the boss silhouette still shows`);
+    // a real win: the fight ends (endMatch draws the map), then the win screen's Back draws it again in the same task; the lift must survive both
+    const key = await pg.evaluate(()=> [...document.querySelectorAll('#conquestCanvas .map-node[data-lkey]:not(.done):not(.map-node-hidden)')].map(e=> e.getAttribute('data-lkey'))[0]);
+    await pg.evaluate(`startConquestMatch(conquestSelectedMap, '${key}', {skipEnergyCost:true, noAmbush:true})`);
+    for(let i = 0; i < 30; i++){ if(await pg.evaluate("(()=>{ const v = document.querySelector('.vs-screen'); if(v) v.click(); return !!(matchState && matchState.mode === 'conquest' && document.getElementById('rowMine')); })()")) break; await pg.waitForTimeout(300); }
+    await pg.waitForTimeout(1000); await pg.evaluate("window.__w = matchState; matchState.players[2].hq.shield = 0; matchState.players[2].hq.hp = 0; resolveRound(); 1");
+    for(let i = 0; i < 80; i++){ if(await pg.evaluate("!!(window.__w.rewardRecorded)")) break; await pg.waitForTimeout(250); }
+    for(let i = 0; i < 60; i++){ if(await pg.evaluate("(()=>{ const rr = document.querySelector('.rr-stage'); if(rr){ rr.dispatchEvent(new PointerEvent('pointerdown', {bubbles:true})); return false; } const q = document.getElementById('wlQuitBtn'); return !!(q && !q.disabled); })()")) break; await pg.waitForTimeout(250); }
+    await pg.click('#wlQuitBtn'); await pg.waitForTimeout(900);
+    const after = await pg.evaluate(()=> ({fog: conquestFogSeen[conquestSelectedMap], lifting: !!document.querySelector('#mapFog.is-lifting') || !document.getElementById('mapFog'), shown: document.querySelectorAll('#conquestCanvas .map-node[data-lkey]:not(.done)').length, cls: document.getElementById('conquestCanvas').className, boss: !!document.querySelector('#mapBoss .mb-eyes') && document.getElementById('mapBoss').getBoundingClientRect().width > 0}));
+    ok(after.fog < before.fog, `${w}: a win lifts the fog one stop (${before.fog} -> ${after.fog} fogged)`); ok(after.lifting && /fog-lift/.test(after.cls), `${w}: the lift animates (${after.cls})`); ok(after.shown >= 1, `${w}: the next stop shows after the win (${after.shown} to fight)`); ok(after.boss, `${w}: the boss silhouette still shows`);
+    if(pc){ const D = await pg.evaluate(async ()=>{ const m = CONQUEST_MAPS.find(x=> isDailyDungeonMap(x)); if(!m) return null; window.isMapUnlocked = ()=> true; conquestSelectedMap = m.id; conquestWorldView = false; renderPlay(); await new Promise(r=> setTimeout(r, 1500)); return {pill: !!document.getElementById('cqMapPill'), shown: !!document.getElementById('cqMapPill') && document.getElementById('cqMapPill').getClientRects().length > 0}; }); ok(!D || (D.pill && D.shown), `${w}: a daily dungeon keeps the pill (${JSON.stringify(D)})`); }
     // world
     if(pc){ await show(true, 1);
     const W = await pg.evaluate(()=>{ const y = i=> document.querySelector(`.world-stop[data-stop="${i}"]`).getBoundingClientRect().top;

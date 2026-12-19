@@ -6093,5 +6093,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Iisang skill lang ang bilang ng lahat ng pulbos. Hindi tulad ng bolt, inaabot nito ang 3 kalaban sa harap (kung wala, ang pinakamalapit). Speed -1, pagkatapos ng mga palaso. Kalahati ang naiiwasan ng Evasive; hindi ng Flying.",
  "Maps": "Mga mapa",
  "Choose a map (now: {name})": "Pumili ng mapa (ngayon: {name})",
- "Clear {name} to reveal more": "Talunin si {name} para ibunyag pa"
+ "Clear {name} to reveal more": "Talunin si {name} para ibunyag pa",
+ "Fight {n} of {m}": "Laban {n} sa {m}"
 }

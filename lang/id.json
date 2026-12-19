@@ -6094,5 +6094,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Semua serbuk dihitung bersama sebagai satu skill. Tak seperti bolt, serbuk mengenai 3 musuh di depan (jika tak ada, yang terdekat). Kecepatan -1, setelah panah. Mengelak menghindari separuh; Terbang tidak.",
  "Maps": "Peta",
  "Choose a map (now: {name})": "Pilih peta (sekarang: {name})",
- "Clear {name} to reveal more": "Kalahkan {name} untuk melihat lebih banyak"
+ "Clear {name} to reveal more": "Kalahkan {name} untuk melihat lebih banyak",
+ "Fight {n} of {m}": "Pertarungan {n} dari {m}"
 }

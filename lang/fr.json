@@ -6093,5 +6093,6 @@
  "All powders together count as one skill. Unlike a bolt, a puff reaches the 3 enemies in front (none there: the nearest). Speed -1, after the arrows. Evasive dodges half; Flying doesn't.": "Toutes les poudres comptent ensemble pour une seule compétence. Contrairement à un carreau, elles touchent les 3 ennemis en face (sinon le plus proche). Vitesse -1, après les flèches. Évasion en esquive la moitié ; Vol non.",
  "Maps": "Cartes",
  "Choose a map (now: {name})": "Choisir une carte (actuelle : {name})",
- "Clear {name} to reveal more": "Vainquez {name} pour en révéler plus"
+ "Clear {name} to reveal more": "Vainquez {name} pour en révéler plus",
+ "Fight {n} of {m}": "Combat {n} sur {m}"
 }
