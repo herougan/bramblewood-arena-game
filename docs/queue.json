@@ -1773,9 +1773,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/reprice1219.md",
    "log": "/home/claude/wt-reprice1219/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T10:05:26",
-   "updated": "2026-12-19T12:27:47",
+   "updated": "2026-12-19T12:39:57",
    "last_log_line": "",
    "review": "SHIP"
   },
