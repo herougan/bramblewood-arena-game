@@ -32067,10 +32067,10 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh)
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
   storyBossPrefetch(map.id, node);
   if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) setTimeout(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el || !el.isConnected) return;
-    // the current stop stays above the dock; the topmost stop still to fight sits ~150 px under the top (the pill, and the fog tag above the fog's edge, stay clear of it)
-    const mr = mainEl.getBoundingClientRect(), dockH = (lay.querySelector('#mapDock') || {}).offsetHeight || 300, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].map(e=> e.getBoundingClientRect());
-    const topMost = Math.min(...rects.map(r=> r.top)) - mr.top, cur = el.getBoundingClientRect(), lo = (cur.bottom - mr.top + 28) - (mr.height - dockH - 12);
-    mainEl.scrollBy({top: Math.max(topMost - 150, lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
+    // the current stop stays above the dock; the topmost stop still to fight sits ~120 px under the top (the pill, and the fog tag above the fog's edge, stay clear of it)
+    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].map(e=> e.getBoundingClientRect());
+    const topMost = Math.min(...rects.map(r=> r.top)) - mr.top, cur = el.getBoundingClientRect(), lo = (cur.bottom + 28) - (dockTop - 10);
+    mainEl.scrollBy({top: Math.max(topMost - 120, lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
 }
 let conquestDockScrolled = null;
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }

@@ -56,7 +56,7 @@ async function browser(){
         const bars = [...document.querySelectorAll('.topbar-wrap, .play-subtabs-row, .conquest-maps, .conquest-fs-btn, .conquest-world-btn, .conquest-admin-btn, .conquest-main > .conquest-headline, .cq-pill, .map-dock')].map(e=> [e.className.toString().split(' ')[0], vis(e)]).filter(x=> x[1]);
         const trailOn = !!document.querySelector('.conquest-main.cq-trail'), nodes = [...document.querySelectorAll(trailOn ? '#conquestCanvas .map-node:not(.done)' : '#conquestCanvas .map-node')].map(e=> [e.getAttribute('data-lkey') || e.dataset.nodeKey || 'node', vis(e)]).filter(x=> x[1]);
         const hit = (a, c)=> a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top;
-        out.nodes = nodes.length; out.bars = bars.map(x=> x[0]); out.clash = [];
+        out.nodes = [...document.querySelectorAll('#conquestCanvas .map-node')].filter(e=> vis(e)).length; out.bars = bars.map(x=> x[0]); out.clash = [];
         nodes.forEach(([k, a])=> bars.forEach(([bn, c])=>{ if(hit(a, c)) out.clash.push(k + ' under ' + bn); }));
         const cvr = document.getElementById('conquestCanvas').getBoundingClientRect(); out.cvBottom = Math.round(cvr.bottom); out.vh = innerHeight; out.trail = !!document.querySelector('.conquest-main.cq-trail'); out.cvL = Math.round(cvr.left); out.cvR = Math.round(cvr.right); out.cvTop = Math.round(cvr.top);
         out.edgesOn = [...document.querySelectorAll('.world-edge')].map(e=> [e.getBoundingClientRect(), getComputedStyle(e).display]).filter(x=> x[1] !== 'none' && x[0].width).map(x=> x[0].bottom <= innerHeight && x[0].top >= 0 && x[0].right <= innerWidth && x[0].left >= 0).every(Boolean);

@@ -19,6 +19,7 @@ const INIT = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e=> errs.push(String(e)));
     await pg.addInitScript(INIT); await pg.goto('file://' + path.join(ROOT, 'index.html'), {waitUntil: 'domcontentloaded', timeout: 90000});
     await pg.waitForFunction("typeof switchTab === 'function' && typeof openMapSheet === 'function'", null, {timeout: 90000}); await pg.waitForTimeout(1500);
+    await pg.evaluate("FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); claimTutorialWin('otters'); window.deckSizeOkOrWarn = ()=> true; 1"); // as tests/mk: the headless save's deck is not under test
     const show = async(world, clearN)=> pg.evaluate(async ([world, clearN])=>{
       const sleep = ms=> new Promise(r=> setTimeout(r, ms)); localStorage.setItem(TUTORIAL2_KEY, '1'); window.isMapUnlocked = ()=> true; window.releaseHeldPacks = ()=>{}; window.showCoachTip = ()=>{};
       const m = mainConquestMaps().find(x=> mapBossNode(x) && x.id === 'mc' && x.sequential), p = loadConquestProgress(); p.completed = p.completed.filter(id=> !id.startsWith(m.id + ':'));
