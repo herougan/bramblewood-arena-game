@@ -1,0 +1,2468 @@
+{
+ "_about": "tools/budget3/fit_2026_12_03.js --ids chipmunk-stockpiler,sand-widow,eagle-sharpshooter,howler-monkey,cave-bat-swarm,owl-nightwatch,sulfur-cinder-moth,plague-gnat-cloud,gold-throated-acolyte,sunthroat-courier,crimson-wing-duelist-cadet,cobalt-talon-skirmisher,dominion-nestguard,sunspire-envoy,night-watchman,upside-down-bat,snail-mail,reef-admiral,daily-post,lantern-bearer,hush-wing-spy,ruby-throat-duelist,sunspire-choirmother,riverside-peddler,truce-heron,hummingbird-needler,sunspire-sky-sovereign,lions-mane-jelly,field-crow,marula-elephant,hercules-beetle,electric-catfish,dust-devil-kestrel,fathom-leviathan,amber-cicada,razorbill,mosquito-cloud,anhinga-spearbird,greater-siren,glintsnatch-magpie,swordbill-challenger,gannet-nestweaver,cobalt-talon-honour-guard,andean-hillstar,sunspire-skyguide,cobalt-talon-captain,crimson-wing-duelmaster,sunfeather-gatewarden,long-billed-starthroat,sunfeather-nectar-steward,green-backed-firecrown,sunspire-chorister,sunfeather-viceroy,sunspire-high-cantor,sunfeather-matriarch,ford-dragonfly,ford-black-stork,truce-swan,royal-flush-sea-slug,burrowing-owl --owner-ok chipmunk-stockpiler,sand-widow,eagle-sharpshooter,howler-monkey,cave-bat-swarm,owl-nightwatch,sulfur-cinder-moth,plague-gnat-cloud,gold-throated-acolyte,sunthroat-courier,crimson-wing-duelist-cadet,cobalt-talon-skirmisher,dominion-nestguard,sunspire-envoy,night-watchman,upside-down-bat,snail-mail,reef-admiral,daily-post,lantern-bearer,hush-wing-spy,ruby-throat-duelist,sunspire-choirmother,riverside-peddler,truce-heron,hummingbird-needler,sunspire-sky-sovereign,lions-mane-jelly,field-crow,marula-elephant,hercules-beetle,electric-catfish,dust-devil-kestrel,fathom-leviathan,amber-cicada,razorbill,mosquito-cloud,anhinga-spearbird,greater-siren,glintsnatch-magpie,swordbill-challenger,gannet-nestweaver,cobalt-talon-honour-guard,andean-hillstar,sunspire-skyguide,cobalt-talon-captain,crimson-wing-duelmaster,sunfeather-gatewarden,long-billed-starthroat,sunfeather-nectar-steward,green-backed-firecrown,sunspire-chorister,sunfeather-viceroy,sunspire-high-cantor,sunfeather-matriarch,ford-dragonfly,ford-black-stork,truce-swan,royal-flush-sea-slug,burrowing-owl --tag LVLCAP1 --ratio --keep-printed; apply with tools/budget3/apply_2026_12_03.js",
+ "prices": [],
+ "cards": [
+  {
+   "id": "chipmunk-stockpiler",
+   "status": "over",
+   "map": 41,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "6": {
+      "attack": 1,
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "bounty": 2
+      }
+     },
+     "9": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "bounty": 2
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 91% L3 88% L10 98%",
+   "after": "L1 91% L3 88% L10 98%",
+   "note": "over L1 91% L3 88% L10 98% -> L1 91% L3 88% L10 98%; 3/9 -> 3/9; levelBonus 3:0/1 6:1/1 7:0/0 9:0/1 -> 3:0/1 6:0/1 7:0/0 9:0/1 10:1/0 (skills and their levels kept).",
+   "why": "L1 91% of N 23.66 (cap 2 31%), S 3.43: bounty 3.43",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sand-widow",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 4,
+    "health": 12,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 3,
+      "skills": {
+       "poison": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 3,
+      "skills": {
+       "poison": 3
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 100% L3 96% L10 95%",
+   "after": "L1 100% L3 93% L10 95%",
+   "note": "over L1 100% L3 96% L10 95% -> L1 100% L3 93% L10 95%; 4/12 -> 4/12; levelBonus 2:0/1 4:0/1 7:0/3 10:0/1 -> 4:0/1 7:0/3 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 100% of N 30.9 (cap 2 36%), S 6.83: poison 4.75, exploit 2.08",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "eagle-sharpshooter",
+   "status": "over",
+   "map": 5,
+   "from": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "skills": {
+       "arrow": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "arrow": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "arrow": 4
+      }
+     },
+     "10": {
+      "skills": {
+       "arrow": 5
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 102%! L10 109%!",
+   "after": "L1 98% L3 97% L10 92%",
+   "note": "over L1 98% L3 102%! L10 109%! -> L1 98% L3 97% L10 92%; 2/6 -> 2/6; levelBonus 3:0/2 7:0/0 10:1/0 -> 3:0/1 7:0/0 10:0/0 (skills and their levels kept).",
+   "why": "L3 102% of N 26.41 (cap 2 30%), S 7.65: arrow 7.65",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "howler-monkey",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 1,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "intimidate": 2
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "intimidate": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "intimidate": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "intimidate": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "intimidate": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "intimidate": 5
+      }
+     }
+    }
+   },
+   "before": "L1 84% L3 78% L10 107%!",
+   "after": "L1 84% L3 78% L10 98%",
+   "note": "over L1 84% L3 78% L10 107%! -> L1 84% L3 78% L10 98%; 1/7 -> 1/7; levelBonus 4:0/0 7:0/2 10:0/1 -> 4:0/0 7:0/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 107% of N 23 (cap 2 47%), S 11.57: intimidate 9.96, nocturnal 1.61",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "cave-bat-swarm",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 92% L3 93% L10 105%!",
+   "after": "L1 92% L3 86% L10 99%",
+   "note": "over L1 92% L3 93% L10 105%! -> L1 92% L3 86% L10 99%; 1/4 -> 1/4; levelBonus 3:0/1 7:1/0 10:0/2 -> 7:1/0 10:0/2 (skills and their levels kept).",
+   "why": "L10 105% of N 22.7 (cap 2 37%), S 5.89: swarm 3.13, sap 2.76",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "owl-nightwatch",
+   "status": "over",
+   "map": 12,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "skills": {
+       "nocturnal": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "nocturnal": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "nocturnal": 4
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "nocturnal": 5
+      }
+     }
+    }
+   },
+   "before": "L1 97% L3 96% L10 103%!",
+   "after": "L1 97% L3 90% L10 99%",
+   "note": "over L1 97% L3 96% L10 103%! -> L1 97% L3 90% L10 99%; 1/4 -> 1/4; levelBonus 3:0/1 4:0/0 10:1/0 -> 4:0/0 10:1/0 (skills and their levels kept).",
+   "why": "L10 103% of N 30.16 (cap 2 49%), S 15.9: nocturnal 9.02, stealth 6.88",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sulfur-cinder-moth",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 91% L3 89% L10 101%!",
+   "after": "L1 91% L3 89% L10 96%",
+   "note": "over L1 91% L3 89% L10 101%! -> L1 91% L3 89% L10 96%; 2/7 -> 2/7; levelBonus 4:0/1 7:0/2 10:1/0 -> 7:0/2 10:1/0 (skills and their levels kept).",
+   "why": "L10 101% of N 27.97 (cap 2 31%), S 2: onDeath → damage 1.19, illuminate 0.81",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "plague-gnat-cloud",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 99% L3 98% L10 78%",
+   "after": "L1 99% L3 98% L10 78%",
+   "note": "over L1 99% L3 98% L10 78% -> L1 99% L3 98% L10 78%; 1/4 -> 1/4; levelBonus 2:0/1 -> 3:0/1 (skills and their levels kept).",
+   "why": "L1 99% of N 18.35 (cap 2 60%), S 11.2: poisonPowder 11.2",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "gold-throated-acolyte",
+   "status": "over",
+   "map": 42,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "ambush": 3
+      }
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 96% L3 90% L10 102%!",
+   "after": "L1 96% L3 90% L10 90%",
+   "note": "over L1 96% L3 90% L10 102%! -> L1 96% L3 90% L10 90%; 3/9 -> 3/9; levelBonus 4:1/0 7:0/1 10:0/3 -> 7:0/1 10:0/3 (skills and their levels kept).",
+   "why": "L10 102% of N 42.29 (cap 2 28%), S 2.38: ambush 2.38",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunthroat-courier",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 96% L3 96% L10 101%!",
+   "after": "L1 96% L3 96% L10 95%",
+   "note": "over L1 96% L3 96% L10 101%! -> L1 96% L3 96% L10 95%; 2/5 -> 2/5; levelBonus 3:0/1 4:0/1 10:1/0 -> 3:0/1 10:1/0 (skills and their levels kept).",
+   "why": "L10 101% of N 22.92 (cap 2 32%), S 1.1: espritHp 1.1",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "crimson-wing-duelist-cadet",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "health": 2,
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 97% L3 91% L10 99%",
+   "after": "L1 97% L3 91% L10 99%",
+   "note": "over L1 97% L3 91% L10 99% -> L1 97% L3 91% L10 99%; 2/4 -> 2/4; levelBonus 7:0/2 10:0/1 -> 7:0/1 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 97% of N 15.86 (cap 2 27%), S 1.65: diurnal 1.65",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "cobalt-talon-skirmisher",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "health": 2,
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "diurnal": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 97% L3 91% L10 99%",
+   "after": "L1 97% L3 91% L10 99%",
+   "note": "over L1 97% L3 91% L10 99% -> L1 97% L3 91% L10 99%; 2/4 -> 2/4; levelBonus 7:0/2 10:0/1 -> 7:0/1 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 97% of N 15.86 (cap 2 27%), S 1.65: diurnal 1.65",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "dominion-nestguard",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 97% L3 90% L10 102%!",
+   "after": "L1 97% L3 90% L10 98%",
+   "note": "over L1 97% L3 90% L10 102%! -> L1 97% L3 90% L10 98%; 2/10 -> 2/10; levelBonus 4:0/1 7:1/0 10:0/3 -> 7:1/0 10:0/3 (skills and their levels kept).",
+   "why": "L10 102% of N 32.87 (cap 2 31%), S 1.86: espritHp 1.1, onSpawn → addWait 0.76",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunspire-envoy",
+   "status": "over",
+   "map": 16,
+   "from": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "esprit": 3
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "esprit": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "esprit": 3
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "esprit": 4
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 92% L10 99%",
+   "after": "L1 98% L3 92% L10 99%",
+   "note": "over L1 98% L3 92% L10 99% -> L1 98% L3 92% L10 99%; 2/10 -> 2/10; levelBonus 4:0/2 7:0/2 10:0/1 -> 4:0/1 7:0/2 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 98% of N 25.94 (cap 2 26%), S 3.37: esprit 3.37",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "night-watchman",
+   "status": "over",
+   "map": 21,
+   "from": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "5": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "5": {
+      "attack": 1
+     },
+     "8": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 83% L3 84% L10 94%",
+   "after": "L1 83% L3 84% L10 94%",
+   "note": "over L1 83% L3 84% L10 94% -> L1 83% L3 84% L10 94%; 1/5 -> 1/5; levelBonus 2:0/1 4:0/2 5:1/0 -> 2:0/1 5:1/0 8:0/2 (skills and their levels kept).",
+   "why": "L1 83% of N 18.99 (cap 2 20%), S 4.62: harbinger 4.62",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "upside-down-bat",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 4,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 96% L3 97% L10 108%!",
+   "after": "L1 96% L3 97% L10 96%",
+   "note": "over L1 96% L3 97% L10 108%! -> L1 96% L3 97% L10 96%; 2/4 -> 2/4; levelBonus 3:0/1 7:0/2 10:1/0 -> 3:0/1 10:1/0 (skills and their levels kept).",
+   "why": "L10 108% of N 23 (cap 2 33%), S 2.65: diurnal 1.65, reach 1",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "reef-admiral",
+   "status": "over",
+   "map": 15,
+   "from": {
+    "attack": 4,
+    "health": 13,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 13,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "5": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "10": {
+      "health": 2,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 97% L3 100% L10 96%",
+   "after": "L1 97% L3 100% L10 96%",
+   "note": "over L1 97% L3 100% L10 96% -> L1 97% L3 100% L10 96%; 4/13 -> 4/13; levelBonus 3:1/0 4:0/1 7:0/2 10:0/2 -> 3:1/0 4:0/0 5:0/1 7:0/2 10:0/2 (skills and their levels kept).",
+   "why": "L1 97% of N 31.25 (cap 2 35%), S 5.28: onSpawn → drawCard 4.78, tide 0.5",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "daily-post",
+   "status": "over",
+   "map": 5,
+   "from": {
+    "attack": 1,
+    "health": 2,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 2,
+    "levelBonus": {
+     "5": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 83% L3 77% L10 97%",
+   "after": "L1 83% L3 77% L10 97%",
+   "note": "over L1 83% L3 77% L10 97% -> L1 83% L3 77% L10 97%; 1/2 -> 1/2; levelBonus 4:1/0 7:0/1 10:0/1 -> 5:1/0 7:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 83% of N 14.09 (cap 2 25%), S 4.78: onSpawn → drawCard 4.78",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "lantern-bearer",
+   "status": "over",
+   "map": 11,
+   "from": {
+    "attack": 3,
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "health": 3
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 98% L3 92% L10 99%",
+   "after": "L1 98% L3 92% L10 99%",
+   "note": "over L1 98% L3 92% L10 99% -> L1 98% L3 92% L10 99%; 3/5 -> 3/5; levelBonus 4:0/1 7:0/3 10:0/1 -> 7:0/3 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 98% of N 20.45 (cap 2 29%), S 0.81: illuminate 0.81",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "hush-wing-spy",
+   "status": "over",
+   "map": 22,
+   "from": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 5,
+    "levelBonus": {
+     "7": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 97% L3 108%! L10 101%!",
+   "after": "L1 97% L3 91% L10 78%",
+   "note": "over L1 97% L3 108%! L10 101%! -> L1 97% L3 91% L10 78%; 1/5 -> 1/5; levelBonus 3:1/0 7:0/1 10:0/2 -> 7:0/1 (skills and their levels kept).",
+   "why": "L3 108% of N 23.43 (cap 2 41%), S 10.16: stealth 6.88, onDeath → drawCard 3.28",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "ruby-throat-duelist",
+   "status": "over",
+   "map": 18,
+   "from": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "8": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "9": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 96% L3 90% L10 95%",
+   "after": "L1 96% L3 90% L10 95%",
+   "note": "over L1 96% L3 90% L10 95% -> L1 96% L3 90% L10 95%; 2/7 -> 2/7; levelBonus 4:1/0 7:0/0 8:0/1 -> 7:0/0 8:0/1 9:1/0 (skills and their levels kept).",
+   "why": "L1 96% of N 23.26 (cap 2 30%), S 0.3: pierce 0.3",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunspire-choirmother",
+   "status": "over",
+   "map": 20,
+   "from": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "esprit": {
+        "v": 3,
+        "hp": 2
+       }
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "esprit": {
+        "v": 4,
+        "hp": 2
+       }
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "esprit": {
+        "v": 3,
+        "hp": 2
+       }
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "esprit": {
+        "v": 4,
+        "hp": 2
+       }
+      }
+     }
+    }
+   },
+   "before": "L1 99% L3 92% L10 101%!",
+   "after": "L1 99% L3 92% L10 98%",
+   "note": "over L1 99% L3 92% L10 101%! -> L1 99% L3 92% L10 98%; 2/10 -> 2/10; levelBonus 4:0/2 7:0/2 10:1/0 -> 4:0/1 7:0/2 10:1/0 (skills and their levels kept).",
+   "why": "L10 101% of N 42.74 (cap 2 29%), S 11.63: esprit 5.02, diurnal 4.41, espritHp 2.2",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "riverside-peddler",
+   "status": "over",
+   "map": 2,
+   "from": {
+    "attack": 2,
+    "health": 3,
+    "levelBonus": {
+     "7": {
+      "health": 1,
+      "skills": {
+       "bounty": 2
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 3,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "bounty": 2
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 93% L3 86% L10 98%",
+   "after": "L1 93% L3 86% L10 98%",
+   "note": "over L1 93% L3 86% L10 98% -> L1 93% L3 86% L10 98%; 2/3 -> 2/3; levelBonus 7:0/1 10:0/1 -> 7:0/0 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 93% of N 13.39 (cap 2 29%), S 3.43: bounty 3.43",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "truce-heron",
+   "status": "over",
+   "map": 14,
+   "from": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 97% L3 91% L10 101%!",
+   "after": "L1 97% L3 91% L10 91%",
+   "note": "over L1 97% L3 91% L10 101%! -> L1 97% L3 91% L10 91%; 3/12 -> 3/12; levelBonus 4:1/0 7:0/2 10:0/3 -> 7:0/2 10:0/3 (skills and their levels kept).",
+   "why": "L10 101% of N 39.42 (cap 2 35%), S 0: no skill",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "hummingbird-needler",
+   "status": "over",
+   "map": 9,
+   "from": {
+    "attack": 2,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "bleed": 2
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "bleed": 3
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 3,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "bleed": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "bleed": 3
+      }
+     }
+    }
+   },
+   "before": "L1 96% L3 90% L10 102%!",
+   "after": "L1 96% L3 90% L10 95%",
+   "note": "over L1 96% L3 90% L10 102%! -> L1 96% L3 90% L10 95%; 2/3 -> 2/3; levelBonus 4:0/0 7:0/1 10:0/1 -> 4:0/0 7:0/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 102% of N 21.8 (cap 2 31%), S 6.98: bleed 6.61, pierce 0.37",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunspire-sky-sovereign",
+   "status": "over",
+   "map": 40,
+   "from": {
+    "attack": 3,
+    "health": 14,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "esprit": {
+        "v": 2,
+        "hp": 1
+       }
+      }
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "esprit": {
+        "v": 3,
+        "hp": 1
+       }
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "esprit": {
+        "v": 4,
+        "hp": 1
+       }
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 14,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "esprit": {
+        "v": 2,
+        "hp": 1
+       }
+      }
+     },
+     "7": {
+      "health": 1,
+      "skills": {
+       "esprit": {
+        "v": 3,
+        "hp": 1
+       }
+      }
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "esprit": {
+        "v": 4,
+        "hp": 1
+       }
+      }
+     }
+    }
+   },
+   "before": "L1 97% L3 91% L10 100%!",
+   "after": "L1 97% L3 91% L10 97%",
+   "note": "over L1 97% L3 91% L10 100%! -> L1 97% L3 91% L10 97%; 3/14 -> 3/14; levelBonus 4:0/0 7:0/2 10:1/0 -> 4:0/0 7:0/1 10:1/0 (skills and their levels kept).",
+   "why": "L10 100% of N 47.64 (cap 2 28%), S 9.12: esprit 5.02, kinship 3, espritHp 1.1",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "lions-mane-jelly",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 3,
+    "health": 11,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "skills": {
+       "poisonBarbs": 3
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 11,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "skills": {
+       "poisonBarbs": 3
+      }
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 98% L3 95% L10 95%",
+   "after": "L1 98% L3 92% L10 95%",
+   "note": "over L1 98% L3 95% L10 95% -> L1 98% L3 92% L10 95%; 3/11 -> 3/11; levelBonus 2:0/1 7:1/0 10:0/1 -> 7:1/0 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 98% of N 28.45 (cap 2 35%), S 7.96: poisonBarbs 5.38, shock 2.58",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "electric-catfish",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "arrow": {
+        "v": 3,
+        "type": "shock",
+        "form": "bolt"
+       }
+      }
+     },
+     "7": {
+      "skills": {
+       "arrow": {
+        "v": 4,
+        "type": "shock",
+        "form": "bolt"
+       }
+      }
+     },
+     "8": {
+      "attack": 1
+     },
+     "10": {
+      "skills": {
+       "arrow": {
+        "v": 5,
+        "type": "shock",
+        "form": "bolt"
+       }
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 7,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "arrow": {
+        "v": 3,
+        "type": "shock",
+        "form": "bolt"
+       }
+      }
+     },
+     "7": {
+      "skills": {
+       "arrow": {
+        "v": 4,
+        "type": "shock",
+        "form": "bolt"
+       }
+      }
+     },
+     "10": {
+      "skills": {
+       "arrow": {
+        "v": 5,
+        "type": "shock",
+        "form": "bolt"
+       }
+      }
+     }
+    }
+   },
+   "before": "L1 98% L3 92% L10 104%!",
+   "after": "L1 98% L3 92% L10 94%",
+   "note": "over L1 98% L3 92% L10 104%! -> L1 98% L3 92% L10 94%; 2/7 -> 2/7; levelBonus 4:0/0 7:0/0 8:1/0 10:0/0 -> 4:0/0 7:0/0 10:0/0 (skills and their levels kept).",
+   "why": "L10 104% of N 33.47 (cap 2 57%), S 18.93: shockBolt 18.93",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "dust-devil-kestrel",
+   "status": "over",
+   "map": 19,
+   "from": {
+    "attack": 3,
+    "health": 7,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "8": {
+      "attack": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 7,
+    "levelBonus": {
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "skills": {
+       "pounce": 3
+      }
+     },
+     "8": {
+      "attack": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 99% L3 96% L10 104%!",
+   "after": "L1 99% L3 92% L10 97%",
+   "note": "over L1 99% L3 96% L10 104%! -> L1 99% L3 92% L10 97%; 3/7 -> 3/7; levelBonus 2:0/1 4:0/1 6:0/1 7:0/0 8:1/0 9:0/1 10:0/1 -> 6:0/1 7:0/0 8:1/0 9:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L10 104% of N 42.44 (cap 2 31%), S 10.99: fireBolt 6.68, pounce 4.31",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "fathom-leviathan",
+   "status": "over",
+   "map": 13,
+   "from": {
+    "attack": 7,
+    "health": 25,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1,
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 7,
+    "health": 25,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tide": 3
+      }
+     },
+     "8": {
+      "attack": 1
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 99% L3 94% L10 96%",
+   "after": "L1 99% L3 94% L10 96%",
+   "note": "over L1 99% L3 94% L10 96% -> L1 99% L3 94% L10 96%; 7/25 -> 7/25; levelBonus 2:0/1 4:1/1 6:0/1 7:0/2 9:0/1 10:0/1 -> 2:0/1 4:0/1 6:0/1 7:0/2 8:1/0 9:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 99% of N 59.4 (cap 2 35%), S 12.48: tsunami 11.98, tide 0.5",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "razorbill",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 96% L3 97% L10 102%!",
+   "after": "L1 96% L3 89% L10 96%",
+   "note": "over L1 96% L3 97% L10 102%! -> L1 96% L3 89% L10 96%; 2/6 -> 2/6; levelBonus 3:0/1 7:1/0 10:0/1 -> 7:1/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 102% of N 28.35 (cap 2 29%), S 0: no skill",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "anhinga-spearbird",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "tide": 3
+      }
+     },
+     "9": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "tide": 2
+      }
+     },
+     "7": {
+      "skills": {
+       "tide": 3
+      }
+     },
+     "9": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1,
+      "skills": {
+       "tide": 4
+      }
+     }
+    }
+   },
+   "before": "L1 100% L3 99% L10 109%!",
+   "after": "L1 100% L3 93% L10 99%",
+   "note": "over L1 100% L3 99% L10 109%! -> L1 100% L3 93% L10 99%; 2/8 -> 2/8; levelBonus 3:0/1 4:0/1 7:0/0 9:1/0 10:0/1 -> 4:0/0 7:0/0 9:1/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 109% of N 28.35 (cap 2 34%), S 3.16: tide 1.74, ambush 1.42",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "greater-siren",
+   "status": "over",
+   "map": 7,
+   "from": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "4": {
+      "skills": {
+       "regen": 4
+      }
+     },
+     "7": {
+      "skills": {
+       "intimidate": 3
+      }
+     },
+     "10": {
+      "skills": {
+       "intimidate": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "skills": {
+       "regen": 4
+      }
+     },
+     "7": {
+      "skills": {
+       "intimidate": 3
+      }
+     },
+     "8": {
+      "attack": 1
+     },
+     "10": {
+      "skills": {
+       "intimidate": 4
+      }
+     }
+    }
+   },
+   "before": "L1 94% L3 98% L10 98%",
+   "after": "L1 94% L3 88% L10 98%",
+   "note": "over L1 94% L3 98% L10 98% -> L1 94% L3 88% L10 98%; 3/12 -> 3/12; levelBonus 3:1/0 4:0/0 7:0/0 10:0/0 -> 4:0/0 7:0/0 8:1/0 10:0/0 (skills and their levels kept).",
+   "why": "L1 94% of N 28.22 (cap 2 32%), S 5.58: intimidate 2.78, regen 2.3, tide 0.5",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "glintsnatch-magpie",
+   "status": "over",
+   "map": 1,
+   "from": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "plunder": {
+        "v": 2,
+        "res": "lumber"
+       }
+      }
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 1,
+    "health": 4,
+    "levelBonus": {
+     "7": {
+      "skills": {
+       "plunder": {
+        "v": 2,
+        "res": "lumber"
+       }
+      }
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 92% L3 86% L10 110%!",
+   "after": "L1 92% L3 86% L10 96%",
+   "note": "over L1 92% L3 86% L10 110%! -> L1 92% L3 86% L10 96%; 1/4 -> 1/4; levelBonus 7:0/0 10:0/3 -> 7:0/0 10:0/1 (skills and their levels kept).",
+   "why": "L10 110% of N 23.45 (cap 2 36%), S 9.52: plunder 9.52",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "swordbill-challenger",
+   "status": "over",
+   "map": 24,
+   "from": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 96% L3 89% L10 102%!",
+   "after": "L1 96% L3 89% L10 97%",
+   "note": "over L1 96% L3 89% L10 102%! -> L1 96% L3 89% L10 97%; 2/10 -> 2/10; levelBonus 4:0/2 7:1/0 10:0/2 -> 4:0/1 7:1/0 10:0/2 (skills and their levels kept).",
+   "why": "L10 102% of N 32.72 (cap 2 37%), S 1.5: momentum 1.5",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "gannet-nestweaver",
+   "status": "over",
+   "map": 0,
+   "from": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "3": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 97% L3 98% L10 103%!",
+   "after": "L1 97% L3 98% L10 97%",
+   "note": "over L1 97% L3 98% L10 103%! -> L1 97% L3 98% L10 97%; 2/5 -> 2/5; levelBonus 3:0/1 7:0/1 10:1/0 -> 3:0/1 10:1/0 (skills and their levels kept).",
+   "why": "L10 103% of N 22.47 (cap 2 33%), S 1: onHealed → gain 1",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "cobalt-talon-honour-guard",
+   "status": "over",
+   "map": 8,
+   "from": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "3": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 6,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 88% L3 102%! L10 98%",
+   "after": "L1 88% L3 82% L10 98%",
+   "note": "over L1 88% L3 102%! L10 98% -> L1 88% L3 82% L10 98%; 2/6 -> 2/6; levelBonus 3:1/0 7:0/1 10:0/2 -> 4:1/0 7:0/1 10:0/2 (skills and their levels kept).",
+   "why": "L3 102% of N 21.19 (cap 2 32%), S 0.89: loyalGrant 0.89",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "andean-hillstar",
+   "status": "over",
+   "map": 26,
+   "from": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 2,
+    "health": 5,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "8": {
+      "health": 1
+     },
+     "10": {
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 96% L3 90% L10 97%",
+   "after": "L1 96% L3 90% L10 97%",
+   "note": "over L1 96% L3 90% L10 97% -> L1 96% L3 90% L10 97%; 2/5 -> 2/5; levelBonus 4:0/2 7:1/0 10:0/1 -> 4:0/1 7:1/0 8:0/1 10:0/1 (skills and their levels kept).",
+   "why": "L1 96% of N 25.12 (cap 2 36%), S 9.01: loneWolf 7.36, diurnal 1.65",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunspire-skyguide",
+   "status": "over",
+   "map": 28,
+   "from": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "3": {
+      "health": 2
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 97% L3 99% L10 101%!",
+   "after": "L1 97% L3 99% L10 98%",
+   "note": "over L1 97% L3 99% L10 101%! -> L1 97% L3 99% L10 98%; 3/12 -> 3/12; levelBonus 3:0/2 4:0/1 7:0/2 10:1/0 -> 3:0/2 7:0/2 10:1/0 (skills and their levels kept).",
+   "why": "L10 101% of N 39.5 (cap 2 35%), S 0: no skill",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "cobalt-talon-captain",
+   "status": "over",
+   "map": 30,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "7": {
+      "attack": 1,
+      "health": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 98% L3 92% L10 101%!",
+   "after": "L1 98% L3 92% L10 98%",
+   "note": "over L1 98% L3 92% L10 101%! -> L1 98% L3 92% L10 98%; 3/9 -> 3/9; levelBonus 4:0/1 7:1/1 10:0/3 -> 7:1/1 10:0/3 (skills and their levels kept).",
+   "why": "L10 101% of N 41.61 (cap 2 29%), S 6.12: onSpawn → grantShield 6.12",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "crimson-wing-duelmaster",
+   "status": "over",
+   "map": 32,
+   "from": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "pierce": 5
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "health": 2,
+      "skills": {
+       "pierce": 4
+      }
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "attack": 1,
+      "skills": {
+       "pierce": 5
+      }
+     }
+    }
+   },
+   "before": "L1 99% L3 96% L10 100%!",
+   "after": "L1 99% L3 92% L10 98%",
+   "note": "over L1 99% L3 96% L10 100%! -> L1 99% L3 92% L10 98%; 3/12 -> 3/12; levelBonus 2:0/1 4:0/2 7:1/0 10:1/0 -> 4:0/2 7:1/0 10:1/0 (skills and their levels kept).",
+   "why": "L10 100% of N 49.37 (cap 2 28%), S 8.19: twinStrike 7.75, pierce 0.44",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunfeather-gatewarden",
+   "status": "over",
+   "map": 41,
+   "from": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 9,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 96% L3 90% L10 100%!",
+   "after": "L1 96% L3 90% L10 96%",
+   "note": "over L1 96% L3 90% L10 100%! -> L1 96% L3 90% L10 96%; 3/9 -> 3/9; levelBonus 4:0/2 7:0/1 10:1/1 -> 4:0/1 7:0/1 10:1/1 (skills and their levels kept).",
+   "why": "L10 100% of N 34.83 (cap 2 34%), S 0.4: taunt 0.4",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "long-billed-starthroat",
+   "status": "over",
+   "map": 43,
+   "from": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "7": {
+      "health": 2
+     },
+     "8": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 98% L3 91% L10 99%",
+   "after": "L1 98% L3 91% L10 99%",
+   "note": "over L1 98% L3 91% L10 99% -> L1 98% L3 91% L10 99%; 3/10 -> 3/10; levelBonus 4:1/0 7:0/2 10:0/2 -> 7:0/2 8:1/0 10:0/2 (skills and their levels kept).",
+   "why": "L1 98% of N 29.09 (cap 2 34%), S 2.25: boomerang 2.25",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunfeather-nectar-steward",
+   "status": "over",
+   "map": 44,
+   "from": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "7": {
+      "health": 2,
+      "skills": {
+       "tribute": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "7": {
+      "health": 2,
+      "skills": {
+       "tribute": 3
+      }
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 97% L3 90% L10 100%!",
+   "after": "L1 97% L3 90% L10 89%",
+   "note": "over L1 97% L3 90% L10 100%! -> L1 97% L3 90% L10 89%; 3/10 -> 3/10; levelBonus 4:1/0 7:0/2 10:0/2 -> 7:0/2 10:0/2 (skills and their levels kept).",
+   "why": "L10 100% of N 37.24 (cap 2 32%), S 1.5: tribute 1.5",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "green-backed-firecrown",
+   "status": "over",
+   "map": 46,
+   "from": {
+    "attack": 3,
+    "health": 13,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 13,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 99% L3 92% L10 100%!",
+   "after": "L1 99% L3 92% L10 97%",
+   "note": "over L1 99% L3 92% L10 100%! -> L1 99% L3 92% L10 97%; 3/13 -> 3/13; levelBonus 4:0/2 7:1/0 10:0/3 -> 4:0/1 7:1/0 10:0/3 (skills and their levels kept).",
+   "why": "L10 100% of N 43.42 (cap 2 31%), S 2.18: onDeath → damage 1.19, siege 0.99",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunspire-chorister",
+   "status": "over",
+   "map": 48,
+   "from": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 12,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 97% L3 94% L10 101%!",
+   "after": "L1 97% L3 91% L10 98%",
+   "note": "over L1 97% L3 94% L10 101%! -> L1 97% L3 91% L10 98%; 3/12 -> 3/12; levelBonus 2:0/1 4:0/2 7:1/0 10:0/3 -> 4:0/2 7:1/0 10:0/3 (skills and their levels kept).",
+   "why": "L10 101% of N 45.53 (cap 2 29%), S 4.5: onReady → buffAll 4.5",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunfeather-viceroy",
+   "status": "over",
+   "map": 50,
+   "from": {
+    "attack": 3,
+    "health": 13,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 1,
+      "skills": {
+       "esprit": 3
+      }
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "esprit": 4
+      }
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 13,
+    "levelBonus": {
+     "4": {
+      "health": 1,
+      "skills": {
+       "esprit": 3
+      }
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3,
+      "skills": {
+       "esprit": 4
+      }
+     }
+    }
+   },
+   "before": "L1 99% L3 96% L10 102%!",
+   "after": "L1 99% L3 92% L10 99%",
+   "note": "over L1 99% L3 96% L10 102%! -> L1 99% L3 92% L10 99%; 3/13 -> 3/13; levelBonus 2:0/1 4:0/1 7:1/0 10:0/3 -> 4:0/1 7:1/0 10:0/3 (skills and their levels kept).",
+   "why": "L10 102% of N 47.64 (cap 2 28%), S 7.05: esprit 5.02, liege 2.03",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunspire-high-cantor",
+   "status": "over",
+   "map": 53,
+   "from": {
+    "attack": 4,
+    "health": 16,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 16,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 3
+     }
+    }
+   },
+   "before": "L1 100% L3 97% L10 101%!",
+   "after": "L1 100% L3 93% L10 99%",
+   "note": "over L1 100% L3 97% L10 101%! -> L1 100% L3 93% L10 99%; 4/16 -> 4/16; levelBonus 2:0/1 4:0/2 6:0/1 7:1/0 10:0/3 -> 4:0/2 6:0/1 7:1/0 10:0/3 (skills and their levels kept).",
+   "why": "L10 101% of N 54.72 (cap 2 31%), S 3: kinship 3",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "sunfeather-matriarch",
+   "status": "over",
+   "map": 60,
+   "from": {
+    "attack": 4,
+    "health": 18,
+    "levelBonus": {
+     "2": {
+      "health": 1
+     },
+     "4": {
+      "attack": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 4,
+    "health": 18,
+    "levelBonus": {
+     "4": {
+      "attack": 1
+     },
+     "6": {
+      "health": 1
+     },
+     "7": {
+      "health": 3
+     },
+     "9": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1
+     }
+    }
+   },
+   "before": "L1 100% L3 96% L10 101%!",
+   "after": "L1 100% L3 93% L10 99%",
+   "note": "over L1 100% L3 96% L10 101%! -> L1 100% L3 93% L10 99%; 4/18 -> 4/18; levelBonus 2:0/1 4:1/0 6:0/1 7:0/3 9:0/1 10:1/0 -> 4:1/0 6:0/1 7:0/3 9:0/1 10:1/0 (skills and their levels kept).",
+   "why": "L10 101% of N 65.49 (cap 2 29%), S 8.43: esprit 3.37, king 2.7, espritHp 2.2",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "ford-black-stork",
+   "status": "over",
+   "map": 29,
+   "from": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 8,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "attack": 1
+     },
+     "10": {
+      "health": 2
+     }
+    }
+   },
+   "before": "L1 98% L3 91% L10 102%!",
+   "after": "L1 98% L3 91% L10 98%",
+   "note": "over L1 98% L3 91% L10 102%! -> L1 98% L3 91% L10 98%; 3/8 -> 3/8; levelBonus 4:0/2 7:1/0 10:0/2 -> 4:0/1 7:1/0 10:0/2 (skills and their levels kept).",
+   "why": "L10 102% of N 34.23 (cap 2 39%), S 1.81: onReady → damage 1.81",
+   "pkg": "LVLCAP1"
+  },
+  {
+   "id": "truce-swan",
+   "status": "over",
+   "map": 41,
+   "from": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 2
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "to": {
+    "attack": 3,
+    "health": 10,
+    "levelBonus": {
+     "4": {
+      "health": 1
+     },
+     "7": {
+      "health": 1
+     },
+     "10": {
+      "attack": 1,
+      "health": 1
+     }
+    }
+   },
+   "before": "L1 100% L3 93% L10 103%!",
+   "after": "L1 100% L3 93% L10 99%",
+   "note": "over L1 100% L3 93% L10 103%! -> L1 100% L3 93% L10 99%; 3/10 -> 3/10; levelBonus 4:0/2 7:0/1 10:1/1 -> 4:0/1 7:0/1 10:1/1 (skills and their levels kept).",
+   "why": "L10 103% of N 34.83 (cap 2 37%), S 0: no skill",
+   "pkg": "LVLCAP1"
+  }
+ ],
+ "flags": [
+  {
+   "id": "snail-mail",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L1 97% of N 25.3 (cap 2 21%), S 9.56: onSpawn → drawCard 9.56"
+  },
+  {
+   "id": "field-crow",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L10 111% of N 19.69 (cap 2 46%), S 9.52: plunder 9.52"
+  },
+  {
+   "id": "marula-elephant",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L1 98% of N 32.07 (cap 2 36%), S 4.38: bulldoze 3.97, overwhelm 0.41"
+  },
+  {
+   "id": "hercules-beetle",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L10 102% of N 40.63 (cap 2 41%), S 16.27: pounce 8.2, mighty 5.74, armor 2.33"
+  },
+  {
+   "id": "amber-cicada",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L10 106% of N 42.51 (cap 2 42%), S 15.23: sleepPowder 13.79, onReady → shield 1.44"
+  },
+  {
+   "id": "mosquito-cloud",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L10 102% of N 19.69 (cap 2 29%), S 4.87: bleed 4.87"
+  },
+  {
+   "id": "ford-dragonfly",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L3 116% of N 14.67 (cap 2 36%), S 0: no skill"
+  },
+  {
+   "id": "royal-flush-sea-slug",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L1 99% of N 22.09 (cap 2 65%), S 12.86: spawner 12.36, tide 0.5"
+  },
+  {
+   "id": "burrowing-owl",
+   "status": "over",
+   "kind": "nofit",
+   "why": "no stat line fits: L10 105% of N 31.97 (cap 2 32%), S 3.07: diurnal 1.65, ambush 1.42"
+  }
+ ]
+}

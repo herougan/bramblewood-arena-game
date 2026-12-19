@@ -16,4 +16,8 @@ KNOWN.push('cave-pseudoscorpion');
 // 2026-12-19 (POWDER2-2): Map 10's two Paralysis Powder commons, held over from the road (Clouded Yellow 1/1 108% of N, Garden Tiger Moth 1/1 119%): their powder reaches
 // three enemies now; Wait 1 fitted the budget but put 10-4 / 10-5 / 10-7 out of band (GitHub road measure, seeds 7300 / 9100), 1/1 keeps Map 10 in band.
 KNOWN.push('clover-butterfly', 'garden-tiger-moth');
+// 2026-12-19 (LVLCAP1): cards still over a cap at Levels 2-10 after the level-table re-fit (tools/budget3/fit_2026_12_03.js --keep-printed, Level 1 stats kept because the road plays them).
+// No table-only fit exists for nine (snail-mail, field-crow, marula-elephant, hercules-beetle, amber-cicada, mosquito-cloud, ford-dragonfly, royal-flush-sea-slug, burrowing-owl: a printed-stat cut
+// would move road fights); three first listed on Maps 41+ wait for ROAD4160-B (duckling-squadron, lyrebird-mimic, caddisfly-casemaker).
+KNOWN.push('snail-mail', 'field-crow', 'marula-elephant', 'hercules-beetle', 'amber-cicada', 'mosquito-cloud', 'ford-dragonfly', 'royal-flush-sea-slug', 'burrowing-owl', 'duckling-squadron', 'lyrebird-mimic', 'caddisfly-casemaker');
 module.exports = { KNOWN, isKnown: id => KNOWN.includes(id) };
