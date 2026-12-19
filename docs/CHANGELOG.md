@@ -1,3 +1,9 @@
+## 2026-12-19 Package TESTFIX1219 - tests that pinned states changed on purpose
+- **Players:** none (tests and the lag baseline only; no game code changed).
+- **Re-pointed, each with a dated comment:** `cs-d` (UIUX1-E `--mc-div`), `eng26` (PIPS5 `cap5` pill), `rw5` (UIUX1-E speed gates: 2x Map 5, 0.5x Map 1), `uxf` (UIUX1-E Pass tip anchor), `vfx5` (FIELDFIX1: 13-1 is Rain, Undergrowth is 14-A-3), `skspread2` (Map 40's first fight shows Loyal + Huge: CARDFIXB took Loyal off the Snow Ibex; deck swap left to BALWALL1).
+- **Re-measured:** `pale-desert` stored measure (card numbers changed by CARDFIXB; the 9 fights read on the curve again). **Re-baselined:** `docs/perf/lagscan-baseline.json` +14 (FXLAYER1's three box-shadow pulses moved onto `.fx-under`, plus one-shot / 8 s / dialog-time reads).
+- **Files:** `tests/*`, `docs/balance/pale-desert-2026-10-19.json.gz`, `docs/perf/lagscan-baseline.json`.
+
 ## 2026-12-19 Package UIUX1-E - the battle screen: the hand like board 2 (owner 12-16 22:59)
 - **Players:** hand fans low with big cost-pip cards (tap lifts, drag plays); left rail shows both castles' Health, Lumber and Energy; one speed button (2x opens on Map 5); board cards grow with the window and the camera rests on the units; Pass no longer covers the last card.
 - **Files:** `arena_app.js`, `arena_template.html` (UIUX1E block), `tests/uiux1e-2026-12-19.js`. Shots: docs/screens/uiux1e/.

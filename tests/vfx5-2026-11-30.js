@@ -99,9 +99,10 @@ const EVENTS = [
     ok(await lit(pg, R(`{type:'fieldTick', field:'swampFever', side:'A', uid:${U('1:-1')}, defId:'quarry-mole', poison:1}`)) === '', 'an upkeep row does not light from renderVfxForEvent (the upkeep lights it once)');
     // other fights' rows, on this board: the node swapped, the stack redrawn
     const swap = (map, key)=> pg.evaluate(([map, key])=>{ matchState.conquestNode = {mapId:map, nodeId:key}; renderMatchUI(); }, [map, key]);
-    await swap('mr', '13-1'); await pg.waitForTimeout(300);
+    // 2026-12-19 (TESTFIX1219): FIELDFIX1 gave 13-1 Spring Rain (no pixel layer) and Undergrowth to 14-A-3 (The Canopy, map my); the checks below read 14-A-3
+    await swap('my', '14-A-3'); await pg.waitForTimeout(300);
     const dodge = R(`{type:'evaded', reason:'canopy', side:'A', attUid:${U('1:0')}, attDefId:'badger-sapper', targetSide:'B', targetUid:${U('2:0')}, targetDefId:'lone-grey-wolf'}`);
-    ok(await lit(pg, dodge) === 'undergrowth', 'a canopy dodge lights its card (13-1 is Undergrowth since FIELD4, 2026-12-03: High Canopy names Bounty, first past Map 40)');
+    ok(await lit(pg, dodge) === 'undergrowth', 'a canopy dodge lights its card (14-A-3 is Undergrowth since FIELDFIX1, 2026-12-19; was 13-1 since FIELD4, 2026-12-03: High Canopy names Bounty, first past Map 40)');
     ok(await lit(pg, dodge) === '', 'a second dodge within 600 ms does not restart it');
     await swap('m11', '20-9'); await pg.waitForTimeout(300);
     ok((await lit(pg, R(`{type:'statusFx', kind:'surge', side:'B', attUid:${U('2:0')}, attDefId:'lone-grey-wolf', targetUid:${U('2:0')}, targetDefId:'lone-grey-wolf', atk:2, hp:4}`))).includes('bossSurge'), 'the boss surging lights Boss surge');
@@ -117,7 +118,7 @@ const EVENTS = [
     // the ambient kinds by the fight's rules (Spore Cloud 7-1, Swamp Fever 5-1, Undergrowth 13-1 and 15-1, Thunderstorm keeps storm; 2026-12-03 FIELD4: Thistlewood 1-1 is Twilight now, The Redwood Deep 13-1 Undergrowth)
     // 2026-12-14 (TILES1-FIELDS20, owner 12-13: Swamp Fever is Map 7's own): Swamp Fever's fight is Sable Swampmire 6-3 (Gatorback 5-1 plays Gator Channels now)
     // 2026-11-30: pin dry weather first; matchIsRainy follows the day's weather, so the test failed on rainy days
-    const kinds = await pg.evaluate(()=> { try{ window.matchIsRainy = ()=> false; }catch(e){} return 0; }).then(()=> pg.evaluate(()=> [['mu', '7-1'], ['m8', '6-3'], ['mr', '13-1'], ['ml', '15-1'], ['m10', '11-5']].map(([m, k])=> FX.V.fieldKind({conquestNode:{mapId:m, nodeId:k}})).join()));
+    const kinds = await pg.evaluate(()=> { try{ window.matchIsRainy = ()=> false; }catch(e){} return 0; }).then(()=> pg.evaluate(()=> [['mu', '7-1'], ['m8', '6-3'], ['my', '14-A-3'], ['ml', '15-1'], ['m10', '11-5']].map(([m, k])=> FX.V.fieldKind({conquestNode:{mapId:m, nodeId:k}})).join()));
     ok(kinds === 'spore,spore,leaf,leaf,storm', 'fieldKind: Spore Cloud / Swamp Fever spore, Undergrowth leaf, Thunderstorm storm (' + kinds + ')');
     const shown = await pg.evaluate(l=>{ const bf = document.getElementById('battlefieldEl'), out = []; for(const lv of ['high', 'low']){ localStorage.setItem('bramblewood_fx_level', lv); applyFxLevel();
       ['spore', 'leaf'].forEach(k=>{ const layer = FX.V.fieldAmbient(bf, k); out.push(k + ':' + (layer && getComputedStyle(layer).display !== 'none' ? layer.children.length : 0)); }); } FX.V.fieldAmbient(bf, null); return out.join(' '); });

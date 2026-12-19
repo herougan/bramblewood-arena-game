@@ -39,12 +39,13 @@ function put(e, P, pid, id, slot){ const pl = P[pid]; e.debugSpawnCard(P, so, pi
 
 // ---- 1. context pips ----------------------------------------------------------------------------------------------------------------
 ok(/var BADGE_CYCLE_TICK = 0;/.test(app) && /BADGE_CYCLE_TICK\+\+;[^\n]*\}, 3000\);/.test(app) && !/is-shown', i === k\)\); \}\); \}, 2000\);/.test(app), '#1 one shared tick, every 3 s (was 2 s)');
+// 2026-12-19 (TESTFIX1219): PIPS5 (12-19) pages the unlit pips (cap5 slots = maxSlots less the lit pips' pill); with no lit pip cap5 is maxSlots, so the checks below read the same board.
 // 2026-12-03 (TESTFIX25): UI1203 (12-03, centred card pills) marks a slot empty on a short page is-gone, so the pips left stay centred
-ok(/const shown = BADGE_CYCLE_TICK % pages\.length;/.test(app) && /for\(let j = 0; j < maxSlots; j\+\+\) slots\.push\(`<span class="abadge badge-cycle(\$\{pages\[shown\]\[j\] == null \? ' is-gone' : ''\})?"/.test(app), '#1 every slot is a cycling slot showing the shared page');
+ok(/const shown = BADGE_CYCLE_TICK % pages\.length;/.test(app) && /for\(let j = 0; j < cap5; j\+\+\) slots\.push\(`<span class="abadge badge-cycle(\$\{pages\[shown\]\[j\] == null \? ' is-gone' : ''\})?"/.test(app), '#1 every slot is a cycling slot showing the shared page');
 { // the strip itself, evaluated: 7 pips on a 3-slot board card -> 3 slots, each with 3 pages; the page follows the tick
   const a = app.indexOf('\nfunction abilityBadges('), b = app.indexOf('\n// Badge cycling ticker', a);
   ok(a > 0 && b > a, '#1 abilityBadges is found');
-  const body = app.slice(a, b), m = body.match(/const maxSlots = [^\n]+\n(?:  \/\/[^\n]*\n)*  if\(out\.length > maxSlots\)\{[\s\S]*?\n  \}/);
+  const body = app.slice(a, b), m = body.match(/const maxSlots = [^\n]+\n(?:  \/\/[^\n]*\n)*  const pip5[^\n]*\n  const pill5[^\n]*\n  if\(out\.length > maxSlots\)\{[\s\S]*?\n  \}/);
   ok(!!m, '#1 the overflow block is found');
   if(m){ const f = new Function('BADGE_CYCLE_TICK', 'out', 'bopts', 'ui11IconOnly', m[0] + '\n return null;');
     const out = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map(x=> `<span class="p-${x}">${x}</span>`);
