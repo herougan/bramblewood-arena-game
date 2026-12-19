@@ -31365,7 +31365,7 @@ function tierNum(n){ return n > 40 ? 3 : n >= 21 ? 2 : 1; }
 function cqMapPillMount(mainEl, label){
   const lay = mainEl && mainEl.parentElement; if(!lay) return; lay.querySelectorAll(':scope > .cq-pill-row').forEach(r=> r.remove());
   lay.insertAdjacentHTML('beforeend', `<div class="cq-pill-row"><button type="button" class="cq-pill" id="cqMapPill" aria-haspopup="dialog" aria-label="${escapeAttr(TX('ui.uiux1d2-pick', {name: label}))}"><span>${escapeHtml(label)}</span> <i aria-hidden="true">▾</i></button></div>`);
-  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; b.parentElement.style.top = (mainEl.offsetTop + 8) + 'px'; } // the row stands still above the scrolling map, 8 px under the map's top edge
+  const b = lay.querySelector('#cqMapPill'); if(b){ b.onclick = cqMapListSheet; const bar = document.querySelector('.topbar-wrap'); b.parentElement.style.top = Math.max(8, Math.round((bar ? bar.getBoundingClientRect().bottom : 0) - lay.getBoundingClientRect().top) + 8) + 'px'; } // the row stands still, 8 px under the top bars (the map scrolls beneath them)
 }
 function cqMapListSheet(){
   const list = document.getElementById('conquestMapList'); if(!list) return;
