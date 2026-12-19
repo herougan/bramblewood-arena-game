@@ -11,7 +11,8 @@ const line = k=> (tx.match(new RegExp('"' + k.replace(/[.]/g, '\\.') + '": "([^"
 ok(line('tutorial.you-look-like-you-need-help').length < 130, 'Traveller line is short');
 ok(line('results.your-first-deck-is-waiting-part').length < 80, 'first-deck sub line is short');
 const lang = JSON.parse(R('lang/fr.json')); ok(lang['Good first fight. The road ahead is tougher, and safer walked by two. Call me onto the field when you need me.'], 'fr row for the Traveller line');
-ok(/\{id:'g-pass', stage:1, fadeMs:\d+[^\n]*skipZone/.test(app), 'a timed Pass tip follows the first card');
+// 2026-12-19 (TESTFIX1219): UIUX1-E (big Pass button) anchors the tip with fightPassEl() instead of the #skipZone lookup
+ok(/\{id:'g-pass', stage:1, fadeMs:\d+[^\n]*anchor:\(\)=> fightPassEl\(\)/.test(app), 'a timed Pass tip follows the first card');
 ok(/ni\.value = nm\[Math\.floor/.test(app), 'the name box starts with a woodland name');
 ok(/<details class="faction-story">/.test(app) && /ui\.uxf-side-hint/.test(app), 'side pick: one play line, lore behind a toggle');
 ok(/ui\.uxf-take-deck/.test(app) && /ui\.uxf-xp-note/.test(app), 'first deck: "Take my deck" and a line on what XP is');

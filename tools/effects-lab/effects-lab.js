@@ -165,6 +165,7 @@
 
   // ---- full list
   const ALL = [
+    ['Map', 'Fog of war lift (fog slides up, new stops fade in; a fade under reduced motion)', 'live', 'Conquest map after a won stop (UIUX1-D2)'],
     ['Cards', 'Holo foil (pearl, rainbow, cosmos)', 'live', 'Nest, card detail, pack reveals'], ['Cards', 'Pack card glint (rarity band, 0.26 s)', 'live', 'Pack reveal'], ['Cards', 'Gold-leaf rim with sliding streak', 'live', 'Legendary+ cards'], ['Cards', 'Parchment name scroll', 'live', 'Every card'],
     ['Cards', 'Enamel cost/Wait pills, dark stat chips', 'live', 'Every card'], ['Cards', 'Hero card ring and badge; level-up ring', 'live', 'Hero Hall'], ['Cards', 'Materia burst', 'live', 'Hero Hall, Forge bench'], ['Cards', 'Shine sweep', 'part', 'New cards, rewards'],
     ['Cards', 'Embossed gold lettering', 'idea', 'Legendary names'], ['Cards', 'Stained glass', 'idea', 'Grace cards'], ['Cards', 'Pixel shatter', 'idea', 'Token deaths, Exile'], ['Cards', 'Frost creep', 'idea', 'Frozen status'], ['Cards', 'Chromatic glitch', 'idea', 'Shock, Devilry'],

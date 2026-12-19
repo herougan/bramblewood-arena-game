@@ -1703,11 +1703,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/uiux1d2.md",
    "log": "/home/claude/wt-uiux1d2/.agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T02:43:40",
-   "updated": "2026-12-19T02:43:40",
+   "updated": "2026-12-19T12:09:21",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "POWDER2",
@@ -1787,11 +1787,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/testfix1219.md",
    "log": "/home/claude/wt-testfix1219/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T10:05:26",
-   "updated": "2026-12-19T10:05:26",
+   "updated": "2026-12-19T10:59:34",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "UIUX1-E2",
@@ -1804,6 +1804,20 @@
    "status": "running",
    "started": "2026-12-19T10:05:27",
    "updated": "2026-12-19T10:05:27",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "SWEEP1219",
+   "kind": "package",
+   "branch": "sweep1219",
+   "worktree": "/home/claude/wt-sweep1219",
+   "agent": "",
+   "brief": "/home/claude/briefs/sweep1219.md",
+   "log": "/home/claude/wt-sweep1219/agent.log",
+   "status": "running",
+   "started": "2026-12-19T11:51:34",
+   "updated": "2026-12-19T11:51:34",
    "last_log_line": "",
    "review": ""
   }

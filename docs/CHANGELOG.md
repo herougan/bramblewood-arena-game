@@ -1,6 +1,18 @@
+<<<<<<< HEAD
 ## 2026-12-19 Package UIUX1-E2 - the castles ride the battle rails (owner's pick)
 - **Players:** from 900 px your castle (image + Health) sits above your left rail, the enemy castle above the right tools; the corner tiles and duplicate Health chips are gone; the Deck / environment row is smaller, so board cards grow (134 -> about 145 px at 1366x860). Phone and raid unchanged.
 - **Files:** `arena_app.js` (`fightRailSync` vars), `arena_template.html` (UIUX1E2 CSS), `tests/uiux1e-2026-12-19.js`. Shots: docs/screens/uiux1e2/.
+=======
+## 2026-12-19 Package UIUX1-D2 - Conquest as board 1 + fog of war, mini shell, windy world map (owner 12-19)
+- **Players:** a map is one winding trail: 64 px leader portraits, a dotted cream path, a name tag under each stop, the stops to fight ringed in gold, later stops dim; branches are short spurs. The current stop's sheet is docked at the bottom ("Fight n of m", one enemy card, the flavour line, the gold Fight, Details); tapping another stop swaps it and the trail scrolls above it. Only the stops to fight and the ones they open show; the rest is under fog with a "Clear X to reveal more" tag, and a win lifts it (a fade under reduced motion). The map-name pill sits centred at the top and opens the map list as a sheet; on PC / tablet the rail is icons only and the list window is gone. The world map has no "Maps 21-40" label: Map 21 sits twice the usual gap below Map 20 on a windier path. The boss keeps his mist.
+- **Code:** arena_app.js (mapTrailOn / mapTrailPositions, mapDockMount, cqMapPillMount, fog in renderConquestSubTab, renderConquestWorld), arena_template.html, 4 texts x 12 packs (dropped the unused ui.wm1-tier2), Effects Lab row + effects-catalogue entry. Admin Mode, the layout editor and the tutorial phase keep the authored layout.
+- **Tests:** tests/uiux1d2-2026-12-19.js (~60 checks, incl. a real win through endMatch + Back lifting the fog); edited for the new layout: uiux1d (forces the modal sheet of non-trail maps), mapui1 (trail maps scroll; the pill and dock count as bars), worldmap1 (no band label, 2x gap, no list divider). Shots: docs/screens/uiux1d2/.
+## 2026-12-19 Package TESTFIX1219 - tests that pinned states changed on purpose
+- **Players:** none (tests and the lag baseline only; no game code changed).
+- **Re-pointed, each with a dated comment:** `cs-d` (UIUX1-E `--mc-div`), `eng26` (PIPS5 `cap5` pill), `rw5` (UIUX1-E speed gates: 2x Map 5, 0.5x Map 1), `uxf` (UIUX1-E Pass tip anchor), `vfx5` (FIELDFIX1: 13-1 is Rain, Undergrowth is 14-A-3), `skspread2` (Map 40's first fight shows Loyal + Huge: CARDFIXB took Loyal off the Snow Ibex; deck swap left to BALWALL1).
+- **Re-measured:** `pale-desert` stored measure (card numbers changed by CARDFIXB; the 9 fights read on the curve again). **Re-baselined:** `docs/perf/lagscan-baseline.json` +14 (FXLAYER1's three box-shadow pulses moved onto `.fx-under`, plus one-shot / 8 s / dialog-time reads).
+- **Files:** `tests/*`, `docs/balance/pale-desert-2026-10-19.json.gz`, `docs/perf/lagscan-baseline.json`.
+>>>>>>> batch-1023e
 
 ## 2026-12-19 Package UIUX1-E - the battle screen: the hand like board 2 (owner 12-16 22:59)
 - **Players:** hand fans low with big cost-pip cards (tap lifts, drag plays); left rail shows both castles' Health, Lumber and Energy; one speed button (2x opens on Map 5); board cards grow with the window and the camera rests on the units; Pass no longer covers the last card.
