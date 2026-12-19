@@ -1815,9 +1815,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/sweep1219.md",
    "log": "/home/claude/wt-sweep1219/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T11:51:34",
-   "updated": "2026-12-19T14:07:46",
+   "updated": "2026-12-19T14:12:43",
    "last_log_line": "",
    "review": "SHIP"
   },
@@ -1876,6 +1876,20 @@
    "updated": "2026-12-19T14:07:44",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "UIFIX1219",
+   "kind": "package",
+   "branch": "uifix1219",
+   "worktree": "/home/claude/wt-uifix1219",
+   "agent": "",
+   "brief": "/home/claude/briefs/uifix1219.md",
+   "log": "/home/claude/wt-uifix1219/agent.log",
+   "status": "running",
+   "started": "2026-12-19T14:12:47",
+   "updated": "2026-12-19T14:12:47",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
