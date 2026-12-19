@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '29489c587172', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
+const BUILD_ID = '6ba2b22608ec', BUILD_CARD_HASH = 'b851f601aa524e7c88e4fa11425469c5b3d731dfea73604cb9e464aac78cf374';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -21706,9 +21706,9 @@ function mapDockMount(map, body, mainEl, trailOn, fogShown, visibleFlags, fresh)
   const db = lay.querySelector('#mapDockDetails'); if(db) db.addEventListener('click', ()=>{ conquestDetailsKey = key; conquestSelectedNodeKey = key; renderConquestSubTab(body); });
   storyBossPrefetch(map.id, node);
   if(fresh || conquestDockScrolled !== key){ conquestDockScrolled = key; const bossBusy = document.getElementById('mapBoss') && document.getElementById('mapBoss').classList.contains('is-ready'); if(!bossBusy) setTimeout(()=>{ const el = mainEl.querySelector(`.map-node[data-lkey="${key}"]`); if(!el || !el.isConnected) return;
-    const mr = mainEl.getBoundingClientRect(), dockH = (lay.querySelector('#mapDock') || {}).offsetHeight || 300, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].map(e=> e.getBoundingClientRect());
-    const topMost = Math.min(...rects.map(r=> r.top)) - mr.top, cur = el.getBoundingClientRect(), lo = (cur.bottom - mr.top + 28) - (mr.height - dockH - 12);
-    mainEl.scrollBy({top: Math.max(topMost - 150, lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
+    const mr = mainEl.getBoundingClientRect(), dk = lay.querySelector('#mapDock'), dockTop = dk ? dk.getBoundingClientRect().top : mr.bottom - 300, rects = [...mainEl.querySelectorAll('#conquestCanvas .map-node:not(.done)')].map(e=> e.getBoundingClientRect());
+    const topMost = Math.min(...rects.map(r=> r.top)) - mr.top, cur = el.getBoundingClientRect(), lo = (cur.bottom + 28) - (dockTop - 10);
+    mainEl.scrollBy({top: Math.max(topMost - 120, lo), behavior: reducedMotion() ? 'auto' : 'smooth'}); }, 1400); }
 }
 let conquestDockScrolled = null;
 function mapUsesSheet(map, node){ return !!node && !adminModeEnabled && conquestDetailsKey !== node.key && !node.pro && !node.virtual && node.kind !== 'tutorial' && !map.endless && !map.tower && !isDailyDungeonMap(map) && !node.skirm && !c13NodeIsAdminTest(map.id); }
