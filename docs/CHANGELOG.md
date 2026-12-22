@@ -1,6 +1,11 @@
 ## 2026-12-19 Package UIUX1-D3 - conquest map follow-ups
 - **Players:** on PC the map-name pill no longer covers the boss portrait (the trail starts under it and the first scroll stops short of it); the world map now draws its path on PC (the pane squeezed it to 0 wide and one screen tall: all stops stood in a column), the Map 20 -> 21 stretch reads in lighter blue; the level XP bar after a win sits under the pill, not over it.
 - **Files:** `arena_app.js` (mapDockMount, pl1XpOnMapShow), `arena_template.html` (.cq-trail, .world-atlas, tier-2 path), `tests/uiux1d2-2026-12-19.js`. Shots: docs/screens/uiux1d3/.
+## 2026-12-23: Codex skills, brambles, maps, Hall of Fame (Package CODEX2)
+- Skills: one row each (letter, icon, name, kind, one line); a tap opens Skill details (bottom sheet on phone, side panel on PC): full text, values, counters, combos, cards, enhancers. Intro texts gone; unmet skills stay "?".
+- Brambles: unboxed grid, filters on top, sources as icons; flavour lines and the intro gone.
+- Maps: one map at a time, neighbours peeking (arrows, swipe, keys, number strip). Hall of Fame: newest Antique large, empty slots.
+
 ## 2026-12-19 Package SWEEP1219 - every mode and the engine re-swept after today's changes
 - **Players:** nothing changed in the game. Found for other packages (docs/action-items.md): PLAYRAIL1, the Arena, Practice, Raid, Dungeons and Test Lab pages slide 91 px under the left nav rail at 1366 (layout A, 768 px and up; a CSS line in the template, checked in the browser); at 390 a board card sits 3 px off the left edge in every fight, and the co-op e2e's hand / edge-tap checks (battle screen).
 - **Engine:** fuzzer 100,000 seeded CPU-vs-CPU games on the DEATH0 + POWDER2 engine, 0 invariant violations, every game replayed identically (run 50440058998); pairwise boards 319 items x 152,801 boards, 0 failures (run 50440087096); e5det passed.

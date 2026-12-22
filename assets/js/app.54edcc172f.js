@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f75bb26b856f', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
+const BUILD_ID = '5ceb13672ca9', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -7045,24 +7045,22 @@ document.addEventListener('keydown', e=>{
   const B = codexBookState; if(B && B.L && document.getElementById('bkBook') && (bookLayout().key !== B.L.key || Math.abs((window.innerWidth||0) - (B.vw||0)) > 40 || Math.abs((window.innerHeight||0) - (B.vh||0)) > 80)) bookBuild(true); }catch(e){} }, 180); }); }
 function hallOfFameTabHTML(){
   const defs = getCardDefs();
-  const all = Object.values(defs).filter(d=> isHofVariant(d) && (adminModeEnabled || !d.hallOfFame.draft) && (adminModeEnabled || !isCardHiddenForPlayer(d)));
-  const block = (variant, title, blurb)=>{
-    const list = all.filter(d=> d.hallOfFame.variant===variant).sort((a,b)=> a.name.localeCompare(b.name));
-    const tiles = list.map(d=>{
-      const base = defs[d.hallOfFame.baseId];
-      const chk = variant==='antique' ? antiqueCheck(d, defs) : {ok:true};
-      return `<div class="hof-entry">
-        <div class="hof-tile">${cardTileHTML(d, {extraClass:`hof-${variant}`, inPlay:true})}<span class="hof-ribbon hof-ribbon-${variant}">${variant==='classic'?'🏛 Classic':'🏺 Antique'}</span></div>
-        <div class="hof-meta">
-          ${base ? `<div>${variant==='classic'?'Classic of':'Revived from'} <b>${escapeHtml(base.name)}</b></div>` : ''}
-          ${variant==='antique' && d.hallOfFame.improvement ? `<div class="hof-improve">⬆ ${escapeHtml(d.hallOfFame.improvement)}</div>` : ''}
-          ${d.hallOfFame.draft ? `<div class="hof-draft">Draft — not live yet</div>` : ''}
-          ${adminModeEnabled && !chk.ok ? `<div class="hof-warn">⚠ ${escapeHtml(chk.reason)}</div>` : ''}
-        </div></div>`;
-    }).join('');
-    return `<div class="panel hof-panel"><h3>${title}</h3><p class="panel-sub">${blurb}</p><div class="hof-grid">${tiles || '<p class="panel-sub">None yet.</p>'}</div></div>`;
+  const every = Object.values(defs).filter(d=> isHofVariant(d) && d.hallOfFame.variant === 'antique' && (adminModeEnabled || !isCardHiddenForPlayer(d)));
+  const list = every.filter(d=> adminModeEnabled || !d.hallOfFame.draft).reverse();
+  const entry = d=>{
+    const base = defs[d.hallOfFame.baseId], chk = antiqueCheck(d, defs);
+    return `<div class="hof-entry">
+      <div class="hof-tile">${cardTileHTML(d, {extraClass: 'hof-antique', inPlay: true})}<span class="hof-ribbon hof-ribbon-antique">🏺 Antique</span></div>
+      <div class="hof-meta">
+        ${base ? `<div>Revived from <b>${escapeHtml(base.name)}</b></div>` : ''}
+        ${d.hallOfFame.improvement ? `<div class="hof-improve">⬆ ${escapeHtml(d.hallOfFame.improvement)}</div>` : ''}
+        ${d.hallOfFame.draft ? `<div class="hof-draft">Draft — not live yet</div>` : ''}
+        ${adminModeEnabled && !chk.ok ? `<div class="hof-warn">⚠ ${escapeHtml(chk.reason)}</div>` : ''}
+      </div></div>`;
   };
-  return block('antique', '🏺 Antique', 'Forgotten, humble cards brought back as they were, each with one small improvement. Never strong, never abusable, one copy per deck.');
+  const slot = `<div class="hof-slot" aria-hidden="true">?</div>`, waiting = Math.max(3, every.length - list.length);
+  return `<div class="panel hof-panel"><div class="hof-first">${list[0] ? entry(list[0]) : `<div class="hof-slot is-big" role="img" aria-label="${escapeAttr(TX('ui.codex2-hof-soon'))}">🏺</div>`}<p class="hof-soon">${escapeHtml(TX('ui.codex2-hof-soon'))}</p></div>
+    <div class="hof-grid">${list.slice(1).map(entry).join('') + slot.repeat(waiting)}</div></div>`;
 }
 const warmedArt = new Set();
 function artWarmAffordsAll(){
@@ -8072,11 +8070,83 @@ function bookFirstMapHTML(e){
   const n = skillFirstMaps()[e.key];
   return `<small class="bk-firstmap">🗺️ ${escapeHtml(n == null ? TX('ui.ui52-first-map-none') : TX('ui.pg-map-n', {n}))}</small>`;
 }
-function bookEntryHTML(e){
-  const show = e.ch === 'sk' && !e.hint ? `<button type="button" class="bk-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : '';
-  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}"><div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e)  }${e.fav ? ` <span class="bk-fav" role="img" title="${escapeAttr(TX('ui.codexsk1-fav'))}" aria-label="${escapeAttr(TX('ui.codexsk1-fav'))}">★</span>` : ''}${e.planned ? ` <b class="kw bk-planned">${escapeHtml(TX('ui.codexsk1-tag'))}</b>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p>${e.ans ? `<p class="bk-ans">${_t('Answered by')}: ${e.ans}</p>` : ''}${show}</div></article>`;
+function bookEntryHTML(e, letter){
+  const open = e.hint ? '' : ` role="button" tabindex="0" data-bkopen="${escapeAttr(e.key || '')}"`, kind = bookKindOf(e);
+  return `<article class="bk-entry${e.hint ? ' is-hint' : ''}${letter != null ? ' has-az' : ''}"${open}>${letter != null ? `<i class="bk-letter" aria-hidden="true">${escapeHtml(letter)}</i>` : ''}<div class="bk-ico" data-sk="${escapeAttr(e.key || '')}" aria-hidden="true">${e.icon || '?'}</div><div class="bk-txt"><h4>${escapeHtml(e.name)}${legendaryTagHTML(e)  }${e.planned ? `<span class="bk-planned">${e.fav ? `<span class="bk-fav" aria-hidden="true">★</span> ` : ''}${escapeHtml(TX('ui.codexsk1-tag'))}</span>` : ''}${kind ? `<small class="bk-kind">${kind.icon} ${escapeHtml(kind.label())}</small>` : ''}${bookFirstMapHTML(e)}</h4><p>${e.html}</p></div></article>`;
 }
-const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses'), sub:()=> TX('ui.codex-statuses-sub')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
+function bookKindOf(e){
+  if(e.ch !== 'sk' || e.hint) return null;
+  try{ const M = skillAggregateMembers(), keys = skillFamilyKeys(e.key);
+    return ['damage', 'heal', 'status', 'defense', 'summon', 'movement', 'cards', 'resources', 'daynight', 'tide'].map(skillAggregateOf).find(a=> a && keys.some(k=> M[a.id].skills.has(k))) || null; }catch(_){ return null; }
+}
+function skillDetails(key){
+  const all = skillBookEntries(), e = all.find(x=> x.key === key && !x.hint); if(!e) return null;
+  const out = {e, values: [], delivery: '', answers: [], beats: [], hidden: 0, combos: [], cards: [], givers: []};
+  if(e.ch !== 'sk' && e.ch !== 'st') return out;
+  const known = new Map(); all.forEach(x=>{ if(x.ch === 'sk' && !x.hint) skillFamilyKeys(x.key).forEach(k=> known.set(k, x)); });
+  const T = (typeof SKILL_COUNTER_TABLE !== 'undefined' && SKILL_COUNTER_TABLE) || {};
+  const hidden = new Set(), pick = (keys, into)=> keys.forEach(k=>{ if(ui34StatusId(k)) return; const x = known.get(k); if(!x){ if(ui34DefOk(k)) hidden.add(k); } else if(x.key !== key && !into.includes(x)) into.push(x); });
+  if(e.ch === 'st'){
+    const st = key.slice(3);
+    pick(((T.statuses || {})[st] || {counters: []}).counters.map(c=> c.skill), out.answers);
+    pick(Object.keys(T.applies || {}).filter(k=> T.applies[k] === st), out.combos);
+    out.hidden = hidden.size; return out;
+  }
+  const fam = skillFamilyKeys(key), counterKeys = k=> ui34CountersOf(k).map(c=> c.skill).concat(SKILL_COUNTERS[k] || []);
+  pick(fam.flatMap(counterKeys), out.answers);
+  pick(Object.keys(Object.assign({}, T.counters || {}, T.applies || {}, SKILL_COUNTERS)).filter(k=> counterKeys(k).some(c=> fam.includes(c))), out.beats);
+  out.hidden = hidden.size;
+  try{ const d = skillDeliveryOf(key); if(d === 'melee' || d === 'ranged') out.delivery = TX('ui.eng35-dl-' + d); }catch(_){}
+  const defs = getCardDefs(), grants = (o, deep)=> !!o && typeof o === 'object' && Object.keys(o).some(k=>{ const v = o[k], isGive = /Grant$|^gives$/.test(k);
+    return (deep && fam.includes(k)) || grants(v, deep || isGive); });
+  const together = new Map(), values = new Set();
+  Object.keys(defs).forEach(id=>{ const d = defs[id]; if(!d || d.test || d.token) return;
+    if(!adminModeEnabled){ if(isCardHiddenForPlayer(d) || !codexRevealedForPlayer(id, d)) return; const ra = cardRevealAfter(d); if(ra && !revealAfterMet(ra)) return; }
+    const m = maskHiddenSkills(d), fx = m.effects || {};
+    if(fam.some(k=> cardHasSkill(m, k))){ out.cards.push(id);
+      fam.forEach(k=>{ let v = fx[k]; if(v && typeof v === 'object' && !Array.isArray(v)) v = v.v; if(typeof v === 'number' && v > 0) values.add(v); });
+      new Set(Object.keys(fx).filter(k=> skillValOn(fx[k])).map(k=> known.get(k)).filter(x=> x && x.key !== key)).forEach(x=> together.set(x, (together.get(x) || 0) + 1)); }
+    if(grants(fx, false)) out.givers.push(id); });
+  out.values = [...values].sort((a, b)=> a - b);
+  const byName = (a, b)=> String(defs[a].name).localeCompare(String(defs[b].name)); out.cards.sort(byName); out.givers.sort(byName);
+  const nm = String(e.name).replace(/\s*[{(–].*$/, '').trim().toLowerCase(), named = nm.length > 3 ? all.filter(x=> x.ch === 'sk' && !x.hint && x.key !== key && String(x.html).replace(/<[^>]*>/g, '').toLowerCase().includes(nm)) : [];
+  out.combos = [...new Set([...together.entries()].filter(x=> x[1] > 1).sort((a, b)=> b[1] - a[1]).slice(0, 4).map(x=> x[0]).concat(named.slice(0, 4)))].sort((a, b)=> a.name.localeCompare(b.name));
+  return out;
+}
+const SKILL_DETAIL_CARDS = 12;
+function skillDetailsHTML(S){
+  const e = S.e, defs = getCardDefs(), kind = bookKindOf(e);
+  const chips = list=> list.map(x=> `<button type="button" class="chip sd-chip" data-bkopen="${escapeAttr(x.key)}">${x.icon} ${escapeHtml(x.name)}</button>`).join('');
+  const sec = (title, body)=> body ? `<section class="sd-sec"><h3>${escapeHtml(title)}</h3>${body}</section>` : '';
+  const tiles = ids=> ids.length ? `<div class="sd-cards">${ids.slice(0, SKILL_DETAIL_CARDS).map(id=> `<button type="button" class="sd-card" data-sdcard="${escapeAttr(id)}" aria-label="${escapeAttr(defs[id].name)}">${cardTileHTML(defs[id], {noDefid: true})}</button>`).join('')}</div>${ids.length > SKILL_DETAIL_CARDS ? `<small class="sd-more">+${ids.length - SKILL_DETAIL_CARDS}</small>` : ''}` : '';
+  const facts = [kind ? `${kind.icon} ${kind.label()}` : '', S.delivery, S.values.length ? TX('ui.codex2-values', {v: S.values.join(' · ')}) : ''].filter(Boolean);
+  const q = S.hidden ? `<span class="sd-q" title="${escapeAttr(TX('ui.codex2-unmet'))}" aria-label="${escapeAttr(TX('ui.codex2-unmet'))}">? ×${S.hidden}</span>` : '';
+  return `<div class="sd" data-sdkey="${escapeAttr(e.key)}">
+    <div class="sd-head"><span class="bk-ico" data-sk="${escapeAttr(e.key)}" aria-hidden="true">${e.icon}</span>${facts.length ? `<p class="sd-facts">${facts.map(f=> `<span>${escapeHtml(f)}</span>`).join('')}</p>` : ''}${legendaryTagHTML(e)}</div>
+    <p class="sd-text">${e.html}</p>
+    ${kind && kind.id === 'damage' ? `<details class="sd-key"><summary>${escapeHtml(TX('ui.codex-dmg-key-title'))}</summary><p>${escapeHtml(TX('ui.codex-dmg-key'))}</p></details>` : ''}
+    ${sec(TX('ui.codex2-answers'), S.answers.length || (e.ch === 'sk' && S.hidden) ? `<div class="sd-chips">${chips(S.answers)}${q}</div>` : '')}
+    ${sec(TX('ui.codex2-beats'), S.beats.length ? `<div class="sd-chips">${chips(S.beats)}</div>` : '')}
+    ${sec(e.ch === 'st' ? TX('ui.codex2-applied') : TX('ui.codex2-combos'), S.combos.length ? `<div class="sd-chips">${chips(S.combos)}</div>` : '')}
+    ${sec(TX('ui.ui54-cards'), tiles(S.cards))}
+    ${sec(TX('ui.codex2-givers'), tiles(S.givers))}
+    ${S.cards.length ? `<button type="button" class="btn small sd-show" data-bkskill="${escapeAttr(e.key)}">🔎 ${escapeHtml(TX('ui.book-show-cards'))}</button>` : ''}
+  </div>`;
+}
+function openSkillDetails(key){
+  const S = skillDetails(key); if(!S) return;
+  bwSheet({title: S.e.name, body: skillDetailsHTML(S), onOpen: ov=>{
+    ov.classList.add('sd-ov');
+    ov.addEventListener('click', ev=>{
+      const chip = ev.target.closest('[data-bkopen]'), card = ev.target.closest('[data-sdcard]'), show = ev.target.closest('[data-bkskill]');
+      if(chip) openSkillDetails(chip.dataset.bkopen);
+      else if(card){ bwSheetClose(); openCardDetail(card.dataset.sdcard); }
+      else if(show){ bwSheetClose(); codexShowCardsWithSkill(show.dataset.bkskill); }
+    });
+    try{ wireCardTileFlourish(ov); }catch(_){}
+  }});
+}
+const BOOK_CHAPTERS = [{ch:'sk', icon:'📘', title:()=> TX('ui.book-skills')}, {ch:'st', icon:'🌀', title:()=> TX('ui.codex-statuses')}, {ch:'fx', icon:'🗺️', title:()=> TX('ui.book-field-effects')}, {ch:'pl', icon:'🧭', planned:true, title:()=> TX('ui.codexsk1-title'), sub:()=> TX('ui.codexsk1-sub')}];
 function renderSkillBook(body){
   body.innerHTML = `<div class="bk${adminModeEnabled ? ' is-admin' : ''}${adminModeEnabled && skillMapsShown ? ' has-skm' : ''}" id="bkWrap">
     <div class="bk-bar">
@@ -8101,8 +8171,9 @@ function bookBuild(keepPage){
   const items = [], brk = [];
   BOOK_CHAPTERS.forEach(c=>{ const list = S.entries.filter(e=> e.ch === c.ch); if(!list.length) return;
     const seen = list.filter(e=> !e.hint).length;
-    items.push({ch:c.ch, head:true, html:`<div class="bk-chw"><h3 class="bk-ch"><span>${c.icon} ${escapeHtml(c.title())}</span><small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n: list.length}) : TX('ui.book-chapter-seen', {n: seen}))}</small></h3>${c.sub ? `<p class="bk-ch-sub">${escapeHtml(c.sub())}</p>` : ''}</div>`}); brk.push(true);
-    list.forEach(e=>{ items.push({ch:c.ch, e, html:bookEntryHTML(e)}); brk.push(false); }); });
+    items.push({ch:c.ch, head:true, html:`<div class="bk-chw"><h3 class="bk-ch"><span>${c.icon} ${escapeHtml(c.title())}</span><small>${escapeHtml(c.planned ? TX('ui.codexsk1-count', {n: list.length}) : TX('ui.book-chapter-seen', {n: seen}))}</small></h3></div>`}); brk.push(true);
+    let last = '';
+    list.forEach(e=>{ const L = c.ch === 'sk' && !e.hint ? (e.name[0] || '').toUpperCase() : ''; items.push({ch:c.ch, e, html:bookEntryHTML(e, c.ch === 'sk' ? (L !== last ? L : '') : null)}); if(L) last = L; brk.push(false); }); });
   S.items = items;
   book.innerHTML = bookSpreadHTML(S.L.pages === 2 ? [{blank:true}, {blank:true}] : [{blank:true}], 0, S.L.pages);
   const pageBody = book.querySelector('.bk-body'); let cap = 520, gap = 12, heights = items.map(()=> 120);
@@ -8130,9 +8201,7 @@ function bookTocHTML(S){
   const letters = Object.keys(S.az).sort();
   const words = skillCodexQuery.trim();
   return `<h3 class="bk-title">${escapeHtml(TX('ui.book-contents'))}</h3>
-    <p class="bk-intro">${escapeHtml(adminModeEnabled ? TX('ui.book-intro-admin') : TX('ui.book-intro'))}</p>
     ${chapters ? `<ol class="bk-toc">${chapters}</ol>` : `<p class="bk-intro">${escapeHtml(words ? TX('ui.book-no-match') : TX('ui.book-empty'))}</p>`}
-    <p class="bk-intro bk-dmg-key"><b>${escapeHtml(TX('ui.codex-dmg-key-title'))}</b><br>${escapeHtml(TX('ui.codex-dmg-key'))}</p>${''  }
     ${letters.length > 1 ? `<h4 class="bk-az-h">${escapeHtml(TX('ui.book-az'))}</h4><div class="bk-az">${letters.map(L=> `<button type="button" data-bkgo="${S.az[L]}" aria-label="${escapeAttr(TX('ui.book-go-page', {n: S.az[L] + 1}))}">${escapeHtml(L)}</button>`).join('')}</div>` : ''}`;
 }
 function bookSpreadHTML(pages, first, per, tabs){
@@ -8156,7 +8225,8 @@ function bookDraw(){
   const bar = document.getElementById('bkPager'); if(bar){ bar.innerHTML = codexPagerNavHTML('book', skillBookPage, per, total, null) + (per === 2 ? '' : codexEdgeTabsHTML(skillBookPage, per, total)); bar.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn))); }
   book.querySelectorAll('[data-bkgo]').forEach(b=> b.addEventListener('click', ()=> bookGo(+b.dataset.bkgo)));
   book.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> bookTurn(b.dataset.turn)));
-  book.querySelectorAll('[data-bkskill]').forEach(b=> b.addEventListener('click', ()=> codexShowCardsWithSkill(b.dataset.bkskill)));
+  book.querySelectorAll('[data-bkopen]').forEach(b=>{ const go = ()=>{ if(Date.now() - codexSwipedAt > 400) openSkillDetails(b.dataset.bkopen); };
+    b.addEventListener('click', go); b.addEventListener('keydown', ev=>{ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); } }); });
   codexTurnFn = bookTurn;
 }
 function bookTurn(dir){
@@ -8176,7 +8246,7 @@ const SKILL_CODEX_NOTE = {smokeBomb: ()=> TX('ui.skx-smoke-bomb'), rocket: ()=> 
   [[B.ARROW_FAMILY, 'ui.sk-arrow-family-codex'], [B.BOLT_FAMILY, 'ui.sk-bolt-family-codex'], [B.POWDER_FAMILY, 'ui.sk-powder-family-codex'  ]].forEach(([ks, tx])=> (ks || []).forEach(k=>{
     const own = SKILL_CODEX_NOTE[k]; SKILL_CODEX_NOTE[k] = own ? ()=> own() + ' ' + TX(tx) : ()=> TX(tx); })); }
 const MCX_LAST_W1 = 40;
-let mcxOpen = new Set(['w1']), mcxFirstMemo = null;
+let mcxOpen = new Set(), mcxFirstMemo = null;
 function mcxWorldOf(n){ return n != null && n > MCX_LAST_W1 ? 2 : 1; }
 function mcxFirstMaps(){
   if(mcxFirstMemo) return mcxFirstMemo; const out = new Map();
@@ -8215,24 +8285,48 @@ function mcxMapBody(m, S){
   if(subs.length) out.push(`<h4 class="mx-h">${escapeHtml(TX('ui.ui54-sides'))}</h4><div class="mx-subs">${subs.map(s=> mcxScrollHTML(s, S, mcxOpen.has('m:' + s.id))).join('')}</div>`);
   return out.join('');
 }
-function mcxWorldBody(n, S){ return S.mains.filter(m=> mcxWorldOf(mapNumberOf(m.id)) === n).map(m=> mcxScrollHTML(m, S, mcxOpen.has('m:' + m.id))).join(''); }
+let mcxAt = null;
+function mcxCurrent(S){
+  const ids = S.mains.map(m=> m.id); if(ids.includes(mcxAt)) return mcxAt;
+  const open = S.mains.find(m=>{ const f = mcxFights(m, S.pr); return f.done < f.n; });
+  return (mcxAt = adminModeEnabled && open ? open.id : ids[ids.length - 1] || null);
+}
+function mcxArtClass(id){ const a = MAP_ART_ALIAS[id]; return `map-theme-${id}${a ? ' map-theme-' + a : ''}`; }
+function mcxOneHTML(S){
+  const id = mcxCurrent(S), i = S.mains.findIndex(m=> m.id === id), m = S.mains[i]; if(!m) return '';
+  const num = mapNumberOf(m.id), f = mcxFights(m, S.pr), w = mcxWorldOf(num), here = i === S.mains.length - 1 && !adminModeEnabled;
+  const arrow = (d, key, ch)=>{ const x = S.mains[i + d];
+    return `<button type="button" class="mx-arrow ${x ? escapeAttr(mcxArtClass(x.id)) : ''}" data-mxstep="${d}" aria-label="${escapeAttr(TX(key))}" title="${escapeAttr(TX(key))}" ${x ? '' : 'disabled'}>${ch}</button>`; };
+  return `<div class="mx-stage">${arrow(-1, 'ui.ui37-prev', '‹')}<div class="mx-hero ${escapeAttr(mcxArtClass(m.id))}" data-mxmap="${escapeAttr(m.id)}"><span class="mx-hico" aria-hidden="true">${m.icon}</span></div>${arrow(1, 'ui.ui37-next', '›')}</div>
+    <div class="mx-title"><h3>${escapeHtml(m.name)}</h3>
+      <p>${escapeHtml(TX('ui.ui54-world', {n: w}))} · ${escapeHtml(TX('ui.pg-map-n', {n: num ?? '?'}))} · ${escapeHtml(TX('ui.ui54-cleared', {n: f.done, total: f.n}))}${here ? ` · <b>📍 ${escapeHtml(TX('ui.codex2-here'))}</b>` : ''}</p></div>
+    <nav class="mx-strip">${S.mains.map(x=>{ const n = mapNumberOf(x.id); return `<button type="button" class="mx-pip ${escapeAttr(mcxArtClass(x.id))}" data-mxgo="${escapeAttr(x.id)}" aria-label="${escapeAttr(x.name)}" title="${escapeAttr(x.name)}"${x.id === id ? ' aria-current="true"' : ''}>${n ?? x.icon}</button>`; }).join('')}</nav>
+    <div class="mx-page">${mcxMapBody(m, S)}</div>`;
+}
+function mcxShow(panel, id, dir){
+  const S = mcxMaps(); if(!S.mains.some(m=> m.id === id)) return;
+  mcxAt = id; const host = panel.querySelector('.mx-one'); host.innerHTML = mcxOneHTML(S);
+  const cur = host.querySelector('.mx-pip[aria-current]'), strip = host.querySelector('.mx-strip'); if(cur) strip.scrollLeft = cur.offsetLeft - strip.clientWidth / 2;
+  if(dir && panel.classList.contains('mx-anim')){ host.classList.remove('is-fwd', 'is-back'); void host.offsetWidth; host.classList.add(dir > 0 ? 'is-fwd' : 'is-back'); }
+  try{ if(dir && typeof SoundKit !== 'undefined' && SoundKit.mapUnroll) SoundKit.mapUnroll(); }catch(e){}
+}
+function mcxStep(panel, d){ const S = mcxMaps(), i = S.mains.findIndex(m=> m.id === mcxCurrent(S)), m = S.mains[i + d]; if(m) mcxShow(panel, m.id, d); }
 function mapCodexHTML(){
-  mcxFirstMemo = null; const S = mcxMaps(), worlds = [1, 2].filter(w=> S.total[w]);
-  const head = w=>{ const mains = S.mains.filter(m=> mcxWorldOf(mapNumberOf(m.id)) === w), open = mcxOpen.has('w' + w);
-    let done = 0, all = 0; mains.forEach(m=>{ const f = mcxFights(m, S.pr); done += f.done; all += f.n; });
-    return `<section class="mx-world${open ? ' is-open' : ''}" data-mxs="w${w}"><button type="button" class="mx-roll mx-wroll" aria-expanded="${open}"><span class="mx-thumb" aria-hidden="true">🌍</span>
-      <span class="mx-t"><b>${escapeHtml(TX('ui.ui54-world', {n: w}))}</b><small>${escapeHtml(w === 1 ? TX('ui.ui54-range', {a: 0, b: MCX_LAST_W1}) : TX('ui.ui54-range-open', {a: MCX_LAST_W1 + 1}))} · ${escapeHtml(TX('ui.ui54-reached', {n: mains.length, total: S.total[w]}))} · ${escapeHtml(TX('ui.ui54-cleared', {n: done, total: all}))}</small></span><i class="mx-rod" aria-hidden="true"></i></button>
-      <div class="mx-fold"><div class="mx-in mx-list">${open ? mcxWorldBody(w, S) : ''}</div></div></section>`; };
-  return `<div class="panel mx-panel${fxAtLeast('med') && !reducedMotion() ? ' mx-anim' : ''}"><h2>🗺️ Maps</h2><p class="panel-sub">${escapeHtml(TX('ui.ui54-intro'))}</p>${worlds.map(head).join('')}</div>`;
+  mcxFirstMemo = null; const S = mcxMaps();
+  return `<div class="panel mx-panel${fxAtLeast('med') && !reducedMotion() ? ' mx-anim' : ''}"><div class="mx-one">${mcxOneHTML(S)}</div></div>`;
 }
 function wireMapCodex(root){
   const panel = root.querySelector('.mx-panel'); if(!panel) return;
+  mcxShow(panel, mcxAt);
+  codexWireSwipe(panel.querySelector('.mx-one'));
+  codexTurnFn = d=>{ if(d === 'first' || d === 'last'){ const S = mcxMaps(), m = S.mains[d === 'first' ? 0 : S.mains.length - 1]; if(m) mcxShow(panel, m.id, d === 'first' ? -1 : 1); } else mcxStep(panel, d); };
   panel.addEventListener('click', ev=>{
     const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard')); }catch(e){} return; }
+    const step = ev.target.closest('[data-mxstep]'); if(step){ mcxStep(panel, +step.dataset.mxstep); return; }
+    const go = ev.target.closest('[data-mxgo]'); if(go){ mcxShow(panel, go.dataset.mxgo, 1); return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return;
     const el = btn.parentElement, id = el.getAttribute('data-mxs'), open = !el.classList.contains('is-open'), inner = el.querySelector(':scope > .mx-fold > .mx-in');
-    if(open){ mcxOpen.add(id); if(!inner.firstChild){ const S = mcxMaps();
-      if(id[0] === 'w') inner.innerHTML = mcxWorldBody(+id.slice(1), S); else { const m = mpMapById(id.slice(2)); if(m) inner.innerHTML = mcxMapBody(m, S); } } }
+    if(open){ mcxOpen.add(id); if(!inner.firstChild){ const m = mpMapById(id.slice(2)); if(m) inner.innerHTML = mcxMapBody(m, mcxMaps()); } }
     else mcxOpen.delete(id);
     el.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open);
     try{ if(typeof SoundKit !== 'undefined' && SoundKit.mapUnroll) SoundKit.mapUnroll(); }catch(e){}
@@ -12338,15 +12432,15 @@ let brambleFilter = Object.assign({q:'', origin:'', fx:'', own:'', sort:''}, uiS
 function bramblesTabHTML(){
   const all = brambleCodexEntries(), c = brambleCounts(all), f = brambleFilter;
   const opt = (v, cur, label)=> `<option value="${escapeAttr(v)}" ${cur === v ? 'selected' : ''}>${escapeHtml(label)}</option>`;
-  return `<div class="panel ux2-brambles"><h2>🌿 Brambles</h2><p class="panel-sub">A Bramble is the base you bring into battle — it sets your max HP and gives your whole team a passive for the match. Pick one from the Player tab, inside Build your deck.</p>
+  return `<div class="panel ux2-brambles">
     <div class="codex-toolbar ux2-br-bar">
       <input data-text-filter autocomplete="off" type="search" id="brSearch" placeholder="${escapeAttr(TX('ui.ux2-br-search'))}" aria-label="${escapeAttr(TX('ui.ux2-br-search'))}" value="${escapeAttr(f.q || '')}">
       <select id="brFx" aria-label="${escapeAttr(TX('ui.ux2-fx-label'))}">${opt('', f.fx, '✨ ' + TX('ui.ux2-fx-all'))}${BRAMBLE_FX.filter(x=> c.fx[x.key] || f.fx === x.key).map(x=> opt(x.key, f.fx, `${x.icon} ${x.label()} (${c.fx[x.key] || 0})`)).join('')}</select>
       <select id="brOwn" aria-label="${escapeAttr(TX('ui.ux2-own-label'))}">${opt('', f.own, TX('ui.ux2-own-any'))}${opt('owned', f.own, '✓ ' + TX('ui.ux2-own-yes'))}${opt('not', f.own, TX('ui.ux2-own-no'))}</select>
       <select id="brSort" aria-label="${escapeAttr(TX('ui.ux2-sort-label'))}">${opt('', f.sort, TX('ui.ux2-sort-game'))}${opt('hp-desc', f.sort, TX('ui.ux2-sort-hp-desc'))}${opt('hp-asc', f.sort, TX('ui.ux2-sort-hp-asc'))}${opt('name', f.sort, TX('ui.ux2-sort-name'))}</select>
     </div>
-    <div class="ux-cx-kinds"><div class="ux-kind-chips" role="group" aria-label="${escapeAttr(TX('ui.ux2-br-from'))}">${[{key:'', icon:'🗂️', label:()=> TX('ui.ux-kind-all')}].concat(BRAMBLE_ORIGINS).map(o=>{ const n = o.key ? (c.origins[o.key] || 0) : all.length, on = (f.origin || '') === o.key;
-      return `<button type="button" class="chip ux-kind ${on ? 'on' : ''} ${n ? '' : 'is-empty'}" data-brorigin="${o.key}" aria-pressed="${on}">${o.icon} ${escapeHtml(o.label())} <b class="ux-kind-n">${n}</b></button>`; }).join('')}</div></div>
+    <div class="ux-cx-kinds br2-from"><div class="ux-kind-chips" role="group" aria-label="${escapeAttr(TX('ui.ux2-br-from'))}">${[{key:'', icon:'🗂️', label:()=> TX('ui.ux-kind-all')}].concat(BRAMBLE_ORIGINS).map(o=>{ const n = o.key ? (c.origins[o.key] || 0) : all.length, on = (f.origin || '') === o.key;
+      return `<button type="button" class="chip ux-kind ${on ? 'on' : ''} ${n ? '' : 'is-empty'}" data-brorigin="${o.key}" aria-pressed="${on}" aria-label="${escapeAttr(o.label())}" title="${escapeAttr(o.label())}">${o.icon} <span class="br2-lbl">${escapeHtml(o.label())}</span> <b class="ux-kind-n">${n}</b></button>`; }).join('')}</div></div>
     <p class="ux2-br-count" id="brCount" aria-live="polite"></p>
     <div class="char-picker bramble-codex-grid" id="brGrid"></div>
   </div>`;
@@ -12357,8 +12451,7 @@ function brambleCardHTML(e){
   return `<div class="char-card bramble-codex-card ${e.owned ? 'is-owned' : ''}" data-brid="${escapeAttr(ch.id)}">
     ${e.owned ? `<span class="ux2-br-owned" title="${escapeAttr(TX('ui.ux2-own-yes'))}">✓</span>` : ''}${tags ? `<span class="ux2-br-tags">${tags}</span>` : ''}
     ${cardTileHTML(ch, {isCastle:true, magnetic:true, extraClass:'castle-picker-tile'})}
-    ${isRaid ? raidDesc : `<div class="desc">${characterDescHTML(ch)}</div>`}
-    <div class="flavor">${ch.flavor || ''}</div></div>`;
+    ${isRaid ? raidDesc : `<div class="desc">${characterDescHTML(ch)}</div>`}</div>`;
 }
 function renderBrambleGrid(){
   const grid = document.getElementById('brGrid'), cnt = document.getElementById('brCount'); if(!grid) return;

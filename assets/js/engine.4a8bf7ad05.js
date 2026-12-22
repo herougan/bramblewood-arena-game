@@ -27794,7 +27794,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5fc3993e66", "es": "assets/lang/es.js?v=2dc552592f", "fr": "assets/lang/fr.js?v=16d59f87ea", "id": "assets/lang/id.js?v=792f51f610", "it": "assets/lang/it.js?v=4ddd30453a", "ja": "assets/lang/ja.js?v=4aeb3e49f9", "ko": "assets/lang/ko.js?v=5a661bafa5", "pt": "assets/lang/pt.js?v=1f60a58fc9", "ta": "assets/lang/ta.js?v=690049f236", "tl": "assets/lang/tl.js?v=24ddc965cd", "zh-Hans": "assets/lang/zh-Hans.js?v=036c30c037", "zh-Hant": "assets/lang/zh-Hant.js?v=46e86de3d9"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=71e0f16864", "es": "assets/lang/es.js?v=c449258054", "fr": "assets/lang/fr.js?v=d523a7e7e3", "id": "assets/lang/id.js?v=4fc5f65795", "it": "assets/lang/it.js?v=4d415a5630", "ja": "assets/lang/ja.js?v=d6c2185c40", "ko": "assets/lang/ko.js?v=8238c7fc24", "pt": "assets/lang/pt.js?v=859fd22091", "ta": "assets/lang/ta.js?v=dc0f1a6200", "tl": "assets/lang/tl.js?v=dbb82e50c3", "zh-Hans": "assets/lang/zh-Hans.js?v=a42fa1d7fb", "zh-Hant": "assets/lang/zh-Hant.js?v=d52c3ce022"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -28258,8 +28258,6 @@ const TEXT =  {
   "ui.book-contents": "Contents",
   "ui.book-az": "A to Z",
   "ui.book-chapter-seen": "{n} seen",
-  "ui.book-intro": "Every skill and field effect you've seen: what it does, and what answers it. A basic skill shows as ? once you reach its map.",
-  "ui.book-intro-admin": "Admin: every skill and field effect.",
   "ui.book-filter": "Filter skills…",
   "ui.book-matches": "{n} of {total} match",
   "ui.book-no-match": "No skill matches that.",
@@ -29168,7 +29166,6 @@ const TEXT =  {
   "ui.ls-exposed": "no hiding for {n} more round{s}: Invisible, Evasive, Smoke and Shadow don’t protect it.",
   "ui.exposed-tip": "Exposed: no hiding or Evasive dodge for {n} round{s}.",
   "ui.codex-statuses": "Statuses",
-  "ui.codex-statuses-sub": "What each status does to the unit that has it.",
   "ui.codex-dmg-key-title": "Reading damage numbers",
   "ui.codex-dmg-key": "❄️14🦴: the damage type's symbol (none for a plain hit, 💥 first on a crit), the damage, then how the target took it: 🦴 Fragile (double), 💢 a weakness (more), ⛨ Armor, a resist or a shield took some, 🚫 immune.",
   "ui.fx-tide": "From round 2 the Tide floods and ebbs. Flood: Tide units +1 Attack; Ebb: +1 Armor.",
@@ -31564,11 +31561,7 @@ const TEXT =  {
   "ui.ui52-reset-all": "Reset all tutorials",
   "ui.ui52-reset-all-tip": "Replay every lesson and tip.",
   "ui.ui52-reset-done": "🎓 Tutorials reset: they play again in your next fights.",
-  "ui.ui54-intro": "Every map you've reached, by world. Tap a scroll to unroll it.",
   "ui.ui54-world": "World {n}",
-  "ui.ui54-range": "Maps {a}–{b}",
-  "ui.ui54-range-open": "Maps {a}+",
-  "ui.ui54-reached": "{n} of {total} reached",
   "ui.ui54-cleared": "{n}/{total} cleared",
   "ui.ui54-side": "Side map",
   "ui.ui54-sides": "Side maps",
@@ -32732,7 +32725,16 @@ const TEXT =  {
   "ui.chest3-iron": "Iron-Bound Chest",
   "ui.chest3-gilded": "Gilded Chest",
   "ui.chest3-bramble": "Bramble Chest",
-  "ui.uiux1d2-fightn": "Fight {n} of {m}"
+  "ui.uiux1d2-fightn": "Fight {n} of {m}",
+  "ui.codex2-values": "On cards: {v}",
+  "ui.codex2-answers": "Countered by",
+  "ui.codex2-beats": "Good against",
+  "ui.codex2-combos": "Combos",
+  "ui.codex2-applied": "Caused by",
+  "ui.codex2-givers": "Enhancers",
+  "ui.codex2-unmet": "Skills you haven't met yet",
+  "ui.codex2-here": "You are here",
+  "ui.codex2-hof-soon": "More Antiques are coming."
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
