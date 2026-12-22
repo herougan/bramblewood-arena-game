@@ -27794,7 +27794,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=5fc3993e66", "es": "assets/lang/es.js?v=2dc552592f", "fr": "assets/lang/fr.js?v=16d59f87ea", "id": "assets/lang/id.js?v=792f51f610", "it": "assets/lang/it.js?v=4ddd30453a", "ja": "assets/lang/ja.js?v=4aeb3e49f9", "ko": "assets/lang/ko.js?v=5a661bafa5", "pt": "assets/lang/pt.js?v=1f60a58fc9", "ta": "assets/lang/ta.js?v=690049f236", "tl": "assets/lang/tl.js?v=24ddc965cd", "zh-Hans": "assets/lang/zh-Hans.js?v=036c30c037", "zh-Hant": "assets/lang/zh-Hant.js?v=46e86de3d9"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=3c02b19bd9", "es": "assets/lang/es.js?v=b117dec6d7", "fr": "assets/lang/fr.js?v=d4d2ca39ee", "id": "assets/lang/id.js?v=8875192c2d", "it": "assets/lang/it.js?v=dcacd6c89a", "ja": "assets/lang/ja.js?v=0e9a02c698", "ko": "assets/lang/ko.js?v=d5c566e680", "pt": "assets/lang/pt.js?v=dd610f44cf", "ta": "assets/lang/ta.js?v=d79153a1b9", "tl": "assets/lang/tl.js?v=4a71b92f6b", "zh-Hans": "assets/lang/zh-Hans.js?v=ac619ba065", "zh-Hant": "assets/lang/zh-Hant.js?v=df7514ec45"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32732,7 +32732,11 @@ const TEXT =  {
   "ui.chest3-iron": "Iron-Bound Chest",
   "ui.chest3-gilded": "Gilded Chest",
   "ui.chest3-bramble": "Bramble Chest",
-  "ui.uiux1d2-fightn": "Fight {n} of {m}"
+  "ui.uiux1d2-fightn": "Fight {n} of {m}",
+  "ui.card2-levels": "Level",
+  "ui.card2-yours": "Your copy",
+  "ui.card2-theirs": "Opponent's card",
+  "ui.card2-generic": "See the base card"
 } ;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){

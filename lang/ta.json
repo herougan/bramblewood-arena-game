@@ -6096,5 +6096,8 @@
  "Maps": "வரைபடங்கள்",
  "Choose a map (now: {name})": "வரைபடத்தைத் தேர்ந்தெடு (இப்போது: {name})",
  "Clear {name} to reveal more": "மேலும் காண {name} ஐ வெல்லுங்கள்",
- "Fight {n} of {m}": "சண்டை {n} / {m}"
+ "Fight {n} of {m}": "சண்டை {n} / {m}",
+ "Your copy": "உங்கள் பிரதி",
+ "Opponent's card": "எதிராளியின் அட்டை",
+ "See the base card": "அடிப்படை அட்டையைக் காண்"
 }

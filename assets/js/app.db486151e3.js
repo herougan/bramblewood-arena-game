@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'f75bb26b856f', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
+const BUILD_ID = '345789b306ff', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -5747,7 +5747,7 @@ function castleHoverHTML(hqSide){
     holdX = e.clientX; holdY = e.clientY;
     document.body.classList.add('bw-holding');
     holdT = setTimeout(()=>{ holdT = null; if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } openPopFor(el); holdOpenedAt = Date.now(); holdFired = true;
-      stripHeld = !pop.hidden; if(stripHeld){ pop.classList.add('is-held'); pop.dataset.heldDefid = pop.querySelector('.fog-pop-visual') ? '' : (el.getAttribute('data-defid') || ''); }
+      stripHeld = !pop.hidden; if(stripHeld){ pop._c2 = card2UnitOpts(el); pop.classList.add('is-held'); pop.dataset.heldDefid = pop.querySelector('.fog-pop-visual') ? '' : (el.getAttribute('data-defid') || ''); }
       try{ if(navigator.vibrate) navigator.vibrate(8); }catch(_){} }, matchState ? TOUCH_HOLD_MS : STRIP_HOLD_MS);
   }, true);
   document.addEventListener('pointermove', e=>{ if(holdT && Math.hypot(e.clientX - holdX, e.clientY - holdY) > HOLD_SLOP_PX) cancelHold(); }, {passive:true, capture:true});
@@ -5846,7 +5846,7 @@ function castleHoverHTML(hqSide){
   document.addEventListener('click', e=>{
     if(Date.now() < swallowClickUntil || Date.now() - holdOpenedAt < 250){ swallowClickUntil = 0; holdOpenedAt = 0; e.preventDefault(); e.stopPropagation(); return; }
     if(stripHeld && !pop.hidden && pop.contains(e.target)){ e.preventDefault(); e.stopPropagation(); const id = pop.dataset.heldDefid; pop.hidden = true; pop.classList.remove('is-held'); stripHeld = false; popSrc = null;
-      if(id && getCardDefs()[id]) try{ openCardDetail(id); }catch(_){} return; }
+      const u = pop._c2; if(id && getCardDefs()[id]) try{ u ? openCardDetail(u.id, {unit: u.unit}) : openCardDetail(id); }catch(_){} return; }
     if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } pop.hidden = true; pop.classList.remove('is-held'); stripHeld = false; }, true);
   function positionPop(el){
     const r = el.getBoundingClientRect();
@@ -6174,7 +6174,7 @@ function renderCodex(){
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
-    body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'))));
+    body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
     return;
   }
   if(codexSubTab==='deleted' && adminModeEnabled){ renderDeletedTab(body); return; }
@@ -8228,7 +8228,7 @@ function mapCodexHTML(){
 function wireMapCodex(root){
   const panel = root.querySelector('.mx-panel'); if(!panel) return;
   panel.addEventListener('click', ev=>{
-    const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard')); }catch(e){} return; }
+    const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard'), {generic:true}); }catch(e){} return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return;
     const el = btn.parentElement, id = el.getAttribute('data-mxs'), open = !el.classList.contains('is-open'), inner = el.querySelector(':scope > .mx-fold > .mx-in');
     if(open){ mcxOpen.add(id); if(!inner.firstChild){ const S = mcxMaps();
@@ -8507,26 +8507,71 @@ function cardRecordHTML(defId){
   return `<div class="cd-record"><h3>Your record</h3><div class="cd-rec-grid">${tiles}</div></div>`;
 }
 let cardDetailOpenId = null;
-function cardSocketDetailHTML(defId, d){
+function cardSocketDetailHTML(defId, d, one){
   let ok = false; try{ ok = cardHasSocket(d); }catch(e){} if(!ok) return '';
-  const a = (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
-  if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
+  const a = one ? [] : (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
+  if(one && one.gem){ const k = socketKind(one.gem); parts.push(`<span class="h1-cd-gem mk-${escapeAttr(one.gem)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(one.gem))} <small>${escapeHtml(socketGemFx(one.gem))}</small></span>`); }
+  else if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
     parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
     if(empty) parts.push(`<span class="h1-cd-empty">${escapeHtml(a.length > 1 ? TX('ui.h1-detail-empty-n', {n: empty}) : TX('ui.h1-socket-empty'))}</span>`); }
   else parts.push(`<span class="h1-cd-empty">${escapeHtml(TX('ui.h1-socket-empty'))}</span>`);
-  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small></div>`;
+  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}${one ? '' : `<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small>`}</div>`;
 }
 let cardDetailCtl = null;
 let cardDetailUnbind = null;
+function card2MaxLevel(id){
+  const b = copyBaseDef(id); if(!b) return 0;
+  if(adminModeEnabled) return cardMaxLevel(b) === 10 ? LIMIT_BREAK_LEVEL : cardMaxLevel(b);
+  if(b.token) return cardBaseLevel(b);
+  return (myCardCopies[id] || []).filter(Boolean).reduce((m, c)=> Math.max(m, copyLevel(id, c)), getCardLevel(id));
+}
+function card2View(defId, opts){
+  const d0 = getCardDefs()[defId];
+  if(opts.unit){ const d = d0; return d && {kind:'unit', d, id: d.derivedFrom || defId, level: d.level != null ? Number(d.level) : cardBaseLevel(d)}; }
+  if(!d0) return null;
+  if(opts.shownLevel != null && isFinite(opts.shownLevel)) return {kind:'enemy', d: defAtShownLevel(defId, opts.shownLevel), id: defId, level: Number(opts.shownLevel)};
+  if(!opts.codex && !opts.generic){
+    try{ if(copyModelOn()) copyModelSync(defId); }catch(e){}
+    const a = (myCardCopies[defId] || []).filter(Boolean), c = (opts.copy && a.find(x=> x.uid === opts.copy)) || a[bestCopyIdx(defId)];
+    if(c){ const level = copyLevel(defId, c), gem = socketGemOfCopy(defId, c); return {kind:'copy', d: copyDefAt(defId, level, gem) || d0, id: defId, level, gem, copy: c}; }
+  }
+  const b = copyBaseDef(defId); if(!b) return {kind:'card', d: d0, id: defId};
+  const hi = card2MaxLevel(defId), lo = Math.min(cardBaseLevel(b), hi), pick = opts.level != null ? opts.level : codexLevelMode() === 'best' ? hi : lo, level = Math.max(lo, Math.min(hi, pick));
+  return {kind:'card', d: Object.assign({}, defAtShownLevel(defId, level), {locked: d0.locked}), id: defId, level, lo, hi};
+}
+function card2LevelsHTML(v){
+  if(v.kind !== 'card' || !(v.hi > v.lo)) return '';
+  let out = ''; for(let L = v.lo; L <= v.hi; L++) out += `<button type="button" data-cdlv="${L}" aria-pressed="${L === v.level}" aria-label="${escapeAttr(TX('ui.nf-copy-level', {n: L}))}">${L}</button>`;
+  return `<div class="c2-levels" role="group" aria-label="${escapeAttr(TX('ui.card2-levels'))}"><span aria-hidden="true">${escapeHtml(TX('ui.card2-levels'))}</span>${out}</div>`;
+}
+function card2UnitOpts(el){
+  const m = matchState; if(!m || !el) return null;
+  const bc = el.closest('.board-card[data-uid]'); if(!bc || bc.classList.contains('is-fogged')) return null;
+  const uid = Number(bc.getAttribute('data-uid')), mine = m.players[localPid(m)];
+  if(!liveCardFromHoverEl(bc) || (mine && ['left','center','right'].some(k=> (mine.row[k] || []).some(c=> c.uid === uid)))) return null;
+  const src = bc.matches('[data-defid]') ? bc : bc.querySelector('[data-defid]'); const id = src && src.getAttribute('data-defid'); if(!id || !getCardDefs()[id]) return null;
+  const tile = bc.querySelector('.card-tile');
+  return {id, unit: {shiny: !!(tile && tile.classList.contains('is-shiny')), skin: (tile && tile.classList.contains('has-skin') && tile.dataset.skin) || null}};
+}
+if(typeof document !== 'undefined') document.addEventListener('click', e=>{
+  const m = matchState; if(!m || m.selectedUid != null || e.defaultPrevented || !e.target.closest) return;
+  const u = card2UnitOpts(e.target.closest('.battlefield .board-card[data-uid]'));
+  if(u) openCardDetail(u.id, {unit: u.unit});
+});
 function openCardDetail(defId, opts){
-  const d0 = getCardDefs()[defId], fromCodex = !!(opts && opts.codex), shownLv = opts && opts.shownLevel != null && isFinite(opts.shownLevel) ? opts.shownLevel : null;
-  const d = shownLv != null ? defAtShownLevel(defId, shownLv)   : fromCodex ? codexShownDef(defId, d0) : d0;
-  const overlay = document.getElementById('cardDetailOverlay');
+  opts = opts || {};
+  const fromCodex = !!opts.codex, v = card2View(defId, opts), d0 = getCardDefs()[defId];
+  const d = v && v.d, overlay = document.getElementById('cardDetailOverlay');
   if(!d || !overlay) return;
   if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
   cardDetailOpenId = defId;
   const ownsFoil = (typeof myCardCopies !== 'undefined') && (myCardCopies[defId] || []).some(c=>c && c.foil);
-  const cdSt = {finish: (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0]   || (ownsFoil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: false};
+  const isUnit = v.kind === 'unit', c2 = v.copy, baseId = v.id;
+  const worn = isUnit ? '' : (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0];
+  const foil = c2 ? !!c2.foil : !isUnit && ownsFoil;
+  const cdSt = {finish: worn || (foil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: c2 ? !!c2.shiny : !!(isUnit && opts.unit.shiny), slow: true  };
+  if(c2) cdSt.skin = c2.skin || null;
+  if(isUnit){ cdSt.skin = opts.unit.skin; cdSt.skins = []; cdSt.theirs = true; }
   const lines = describeEffects(d, null, {terse:true});
   const mechLine = inferMechanicLine(d);
   const abilityHTML = lines.length
@@ -8534,7 +8579,7 @@ function openCardDetail(defId, opts){
         ? `<div class="mech-wrap mech-${mechLine}"><span class="mech-tag">${mechLine==='grace'?'🕊️ Ecclesia · Grace':mechLine==='exile'?'🌫 Scrapper · Exile':mechLine==='evolution'?'🧬 ' + escapeHtml(TX('ui.arch-evomax'))  :'😈 Devilry'}</span>${abilityListHTML(lines, ui33TriggerGloss(d.effects))}</div>`
         : `${abilityListHTML(lines, ui33TriggerGloss(d.effects))}`)
     : '<p class="panel-sub">No special abilities — a plain stat card.</p>';
-  const noteHTML = d.creatorNote
+  const noteHTML = d.creatorNote && (adminModeEnabled || !/\b20\d\d-\d\d-\d\d\b/.test(d.creatorNote))
     ? `<p class="creator-note">“${escapeHtml(d.creatorNote).replace(/\n/g,'<br>')}” <span class="creator-note-sig">— Jz</span></p>`
     : '';
   const rar = rarityLabelOf(d.rarity || 'common');
@@ -8543,7 +8588,8 @@ function openCardDetail(defId, opts){
     .concat(animalChipsHTML(d))
     .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
     .concat((()=>{ const mo = d.mimicOf && getCardDefs()[d.mimicOf]; return mo ? [`<span class="cd-chip">🪞 ${escapeHtml(TX('ui.mimic-copying', {name: mo.name}))}</span>`] : []; })())
-    .concat(fromCodex ? [codexDetailLevelChipHTML(defId, d0, d)] : []).join('');
+    .concat(v.kind === 'card' && v.hi > v.lo || v.level == null ? [] : [`<span class="cd-chip c2-lv">${escapeHtml(TX('ui.nf-copy-level', {n: v.level}))}</span>`])
+    .concat(c2 ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-yours'))} · ${escapeHtml(forgeCopyTreatment(c2))}</span>`] : isUnit ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-theirs'))}</span>`] : []).join('');
   const spawnIds = (()=>{ const defsAll = getCardDefs(), txt = JSON.stringify(d.effects||{}) + JSON.stringify(d.triggers||[]) + JSON.stringify(d.onDeath||'') + JSON.stringify(d.spawn||'');
     return [...new Set((txt.match(/"([a-z0-9][a-z0-9-]{2,60})"/g)||[]).map(x=> x.slice(1, -1)))].filter(x=> x !== d.id && defsAll[x] && !defsAll[x].test).slice(0, 2); })();
   const spawnHTML = spawnIds.length ? `<aside class="cd-spawns" aria-label="Cards it brings">${spawnIds.map(id=>{ const sd = getCardDefs()[id], sl = describeEffects(sd);
@@ -8559,26 +8605,26 @@ function openCardDetail(defId, opts){
       <div class="cd-grid">
       ${'' 
 }
-      <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${ownsFoil ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}</div>
+      <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${ownsFoil ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}${card2LevelsHTML(v)}</div>
       <div class="cd-info">
       ${''  }
       <h2 class="cd-name sr-only">${escapeHtml(d.name||'')}</h2>
       <div class="cd-chips">${chips}</div>
       ${creatureRankText(d) ? `<div class="cd-where cd-rank"><span class="cd-where-k">Rank</span> ${escapeHtml(creatureRankText(d))}</div>` : ''}
-      ${cardSocketDetailHTML(defId, d)  }
+      ${cardSocketDetailHTML(baseId, d, c2 ? {gem: v.gem} : isUnit ? {gem: d.socketGem || null} : null)  }
       <div class="cd-abilities"><h3>Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d)  }</div>
       ${fromCodex ? neCodexCopiesHTML(defId) : ''  }
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
-      <div class="cd-stats-block">${cardUsageStatsHTML(defId)}</div>
-      ${cardRecordHTML(defId)}
-      ${adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d)   : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
-      ${fromCodex ? lvl11SliderHTML(defId, d) : ''}
+      ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
+      ${isUnit ? '' : `<div class="cd-stats-block">${cardUsageStatsHTML(baseId)}</div>
+      ${cardRecordHTML(baseId)}`}
+      ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d)   : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
       </div>
       ${spawnHTML}
       </div>
       <div class="modal-actions">
-        ${adminModeEnabled ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
+        ${adminModeEnabled && !isUnit ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
         <button class="btn primary" id="cdCloseBtn" type="button">Close</button>
       </div>
     </div>`;
@@ -8598,17 +8644,13 @@ function openCardDetail(defId, opts){
   { const gb = document.getElementById('cdGetBtn'); if(gb) gb.addEventListener('click', ()=>{ try{ unlockCardForPlayer(defId, 'adminGrant'); grantCardCopy && myUnlockedCardIds.has(defId); }catch(e){} invalidateCardDefs(); try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){} showToast(TX('toast.is-in-your-nest', {v1: (getCardDefs()[defId]||{}).name || defId}), 'ok'); }); }
   cardDetailCtl = mountDetailView(overlay.querySelector('.cd-dc'), d, cdSt);
   try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){}
-  { const sl = overlay.querySelector('#lvl11Range'), rd = overlay.querySelector('#lvl11Read'); if(sl && rd) sl.addEventListener('input', ()=>{ rd.innerHTML = lvl11ReadHTML(defId, Number(sl.value)); }); }
-  if(adminModeEnabled) wireCodexPlacement(defId);
-  if(adminModeEnabled) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); });
+  overlay.querySelectorAll('[data-cdlv]').forEach(b=> b.addEventListener('click', ()=>{ const L = Number(b.dataset.cdlv); openCardDetail(defId, Object.assign({}, opts, {level: L})); const n = overlay.querySelector(`[data-cdlv="${L}"]`); if(n) n.focus({preventScroll:true}); }));
+  { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, generic: true}))); }
+  if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
+  if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); });
   const signInBtn = document.getElementById('cdSignInStatsBtn');
   if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
-  overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ const on = !b.classList.contains('is-shown');
-    overlay.querySelectorAll('[data-ne-cx-copy].is-shown').forEach(x=>{ x.classList.remove('is-shown'); x.setAttribute('aria-pressed', 'false'); });
-    if(on){ b.classList.add('is-shown'); b.setAttribute('aria-pressed', 'true'); try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} } }));
-  { const lc = document.getElementById('uxCdLevel'); if(lc) lc.addEventListener('click', ()=>{ setCodexLevelMode(codexLevelMode() === 'base' ? 'best' : 'base');
-      try{ const row = document.getElementById('cxKindRow'); if(row){ row.querySelectorAll('[data-cxlevel]').forEach(x=>{ const on = x.dataset.cxlevel === codexLevelMode(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); renderCodexGrid(true); } }catch(e){}
-      openCardDetail(defId, opts); try{ const n = document.getElementById('uxCdLevel'); if(n) n.focus(); }catch(e){} }); }
+  overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); }));
   if(isSignedIn() && matchHistoryList===null){
     loadMatchHistory().then(()=>{
       if(cardDetailOpenId===defId && !overlay.hidden){
@@ -8623,39 +8665,8 @@ function neCodexCopiesHTML(defId){
   const groups = new Map(); copyOrder(defId).forEach(i=>{ const c = (myCardCopies[defId] || [])[i]; if(!c) return; const t = forgeCopyTreatment(c); if(!groups.has(t)) groups.set(t, []); groups.get(t).push(c); });
   const plain = TX('ui.nf-copy-plain'), keys = [...groups.keys()].sort((x, y)=> (x === plain ? -1 : y === plain ? 1 : x.localeCompare(y)));
   const tile = c=>{ const L = copyLevel(defId, c), cls = [copyFinishClass(d, c), c.shiny ? 'is-shiny' : ''].filter(Boolean).join(' ');
-    return `<button type="button" class="ne-cx-copy" data-ne-cx-copy="${escapeAttr(c.uid || '')}" aria-pressed="false" aria-label="${escapeAttr(forgeCopyTreatment(c) + ': ' + TX('ui.ne-cx-tap-level'))}" style="${c.shiny ? lookStyle(defId, 'shiny') : ''}"><span class="ne-cx-tile">${cardTileHTML(d, {inPlay:true, extraClass: cls})}</span><b class="ne-cx-lv" aria-live="polite">${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b></button>`; };
-  return `<div class="ne-cx-copies"><h3>${escapeHtml(TX('ui.ne-cx-copies', {n: a.length}))} <small>${escapeHtml(TX('ui.ne-cx-tap-level'))}</small></h3>${keys.map(k=> `<div class="ne-cx-group"><small class="ne-cx-g">${escapeHtml(k)} ×${groups.get(k).length}</small><div class="ne-cx-row">${groups.get(k).map(tile).join('')}</div></div>`).join('')}</div>`;
-}
-function codexDetailLevelChipHTML(defId, d0, d){
-  let bl = null; try{ const b = copyBaseDef(defId); bl = b ? cardBaseLevel(b) : null; }catch(e){}
-  const lvOf = x=> x && x.level != null && Number.isFinite(Number(x.level)) ? Number(x.level) : bl;
-  const lv = lvOf(d), best = lvOf(d0), mode = codexLevelMode();
-  const lvTxt = lv != null ? ' · ' + escapeHtml(TX('ui.nf-copy-level', {n: lv})) : '';
-  const label = (mode === 'base' ? '🌱 ' + escapeHtml(TX('ui.ux-level-base')) : '⭐ ' + escapeHtml(TX('ui.ux-level-best'))) + lvTxt;
-  const differs = best != null && bl != null && best !== bl;
-  return differs ? `<button type="button" class="cd-chip ux-cd-lv" id="uxCdLevel" title="${escapeAttr(TX('ui.ux-level-tip'))}" aria-pressed="${mode === 'best'}">${label} ⇄</button>` : `<span class="cd-chip ux-cd-lv">${label}</span>`;
-}
-function lvl11SliderRange(id){
-  const b = copyBaseDef(id); if(!b || (b.attack == null && b.health == null)) return null;
-  const lo = cardBaseLevel(b), top = cardMaxLevel(b) === 10 ? LIMIT_BREAK_LEVEL : cardMaxLevel(b);
-  if(adminModeEnabled) return {lo, hi: top};
-  if(b.token || !(ownedCopiesOf(id) > 0)) return {lo, hi: lo, unowned: true};
-  const best = getCardLevel(id), cap = best >= LIMIT_BREAK_LEVEL ? LIMIT_BREAK_LEVEL : Math.min(10, top);
-  return {lo, hi: Math.max(lo, Math.min(cap, best + 1))};
-}
-function lvl11ReadHTML(id, L){
-  const d = defAtShownLevel(id, L); if(!d) return '';
-  const lines = describeEffects(d, null, {terse:true});
-  return `<div class="lvl11-stats"><b>${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b> <span class="atk-red">⚔ ${d.attack || 0}</span> <span class="hp-max">❤ ${d.health || 0}</span></div>`
-    + (lines.length ? abilityListHTML(lines) : '') + eng28LaterSkillsHTML(d);
-}
-function lvl11SliderHTML(id, d){
-  const r = lvl11SliderRange(id); if(!r) return '';
-  const cur = Math.max(r.lo, Math.min(r.hi, Number.isFinite(Number(d && d.level)) ? Number(d.level) : r.lo)), tip = TX(r.unowned ? 'ui.lvl11-own' : 'ui.lvl11-slider-tip');
-  return `<div class="lvl11-bar${r.unowned ? ' is-locked' : ''}"><label class="lvl11-lab" for="lvl11Range" title="${escapeAttr(tip)}">${escapeHtml(TX('ui.lvl11-slider'))}
-    <input type="range" id="lvl11Range" min="${r.lo}" max="${r.hi}" step="1" value="${cur}"${r.hi <= r.lo ? ' disabled' : ''} aria-describedby="lvl11Tip"></label>
-    <span class="lvl11-ends" aria-hidden="true"><i>${r.lo}</i><i>${r.hi}</i></span><small class="lvl11-tip" id="lvl11Tip">${escapeHtml(tip)}</small>
-    <div class="lvl11-read" id="lvl11Read" aria-live="polite">${lvl11ReadHTML(id, cur)}</div></div>`;
+    return `<button type="button" class="ne-cx-copy" data-ne-cx-copy="${escapeAttr(c.uid || '')}" aria-label="${escapeAttr(forgeCopyTreatment(c) + ': ' + TX('ui.nf-copy-level', {n: L}))}" style="${c.shiny ? lookStyle(defId, 'shiny') : ''}"><span class="ne-cx-tile">${cardTileHTML(d, {inPlay:true, extraClass: cls})}</span><b class="ne-cx-lv">${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b></button>`; };
+  return `<div class="ne-cx-copies"><h3>${escapeHtml(TX('ui.ne-cx-copies', {n: a.length}))} </h3>${keys.map(k=> `<div class="ne-cx-group"><small class="ne-cx-g">${escapeHtml(k)} ×${groups.get(k).length}</small><div class="ne-cx-row">${groups.get(k).map(tile).join('')}</div></div>`).join('')}</div>`;
 }
 function bwInertOthers(keep){
   const done = [];
@@ -8728,9 +8739,10 @@ function mountDetailCard(root, o){
       tile.style.setProperty('--hbx', (50 + (hx - 0.5) * 90).toFixed(1) + '%'); tile.style.setProperty('--hby', (50 + (hy - 0.5) * 90).toFixed(1) + '%');
       tile.classList.add('holo-active'); }
   };
-  const mode = m=>{ spin.classList.toggle('is-live', m === 'live'); spin.classList.toggle('is-long', m === 'long'); };
+  const mode = m=>{ spin.classList.toggle('is-live', m === 'live'); spin.classList.toggle('is-long', m === 'long'); spin.classList.toggle('is-slow', m === 'slow'); };
+  let slowUntil = 0;
   const settle = ()=>{ dc.dataset.face = faceOf(turn); stage && stage.setAttribute('aria-pressed', dc.dataset.face === 'back' ? 'true' : 'false'); if(o.onFace) try{ o.onFace(dc.dataset.face); }catch(e){} };
-  const flip = dir=>{ if(dead) return; mode(''); heat(650); turn += (dir < 0 ? -180 : 180); tx = ty = 0; paint(); settle(); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} };
+  const flip = dir=>{ if(dead) return; mode(o.slow ? 'slow' : ''); if(o.slow) slowUntil = Date.now() + 1300; heat(o.slow ? 1400 : 650); turn += (dir < 0 ? -180 : 180); tx = ty = 0; paint(); settle(); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} };
   const show = (face, instant)=>{ if(dead) return; if(faceOf(turn) !== face) turn += 180; if(instant){ spin.classList.add('no-anim'); } mode(''); paint(); settle(); if(instant){ void spin.offsetWidth; spin.classList.remove('no-anim'); } };
   const spinOnce = ()=>{ if(dead) return;
     if(still()){ try{ if(reducedMotion() || !stage || !stage.animate){ flip(1); return; } stage.animate([{transform:'rotateY(0deg)'}, {transform:'rotateY(360deg)'}], {duration:700, easing:'cubic-bezier(.3,.7,.2,1)'}); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} }catch(e){ flip(1); } return; }
@@ -8738,7 +8750,7 @@ function mountDetailCard(root, o){
   const tiltTo = (e)=>{ const r = stage.getBoundingClientRect(); if(!r.width) return;
     px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
     tx = -py * 10; ty = px * 12; hover = true; dc.classList.add('is-hot'); mode('live'); paint(); };
-  const untilt = ()=>{ px = py = tx = ty = 0; hover = false; dc.classList.remove('is-hot'); mode(''); paint(); };
+  const untilt = ()=>{ px = py = tx = ty = 0; hover = false; if(Date.now() >= slowUntil){ dc.classList.remove('is-hot'); mode(''); } paint(); };
   const onMove = e=>{
     if(drag && drag.id === e.pointerId){
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -8750,7 +8762,7 @@ function mountDetailCard(root, o){
       if(!still()){ turn = drag.turn0 + dx / w * 180; drag.v = (turn - drag.lastTurn) / Math.max(8, now - drag.lastT) * 1000; drag.lastTurn = turn; drag.lastT = now; paint(); }
       return;
     }
-    if((e.pointerType === 'mouse' || e.pointerType === 'pen') && can(o.tilt) && !still()) tiltTo(e);
+    if((e.pointerType === 'mouse' || e.pointerType === 'pen') && can(o.tilt) && !still() && Date.now() >= slowUntil) tiltTo(e);
   };
   const onDown = e=>{ if(e.button > 0) return; drag = {id: e.pointerId, x: e.clientX, y: e.clientY, turn0: turn, lastTurn: turn, lastT: performance.now(), v: 0, on: false}; };
   const onUp = e=>{
@@ -8785,10 +8797,10 @@ function detailBarHTML(d, st, o){
   const skins = st.skins || [];
   return `<div class="ci-bar dc-bar">
       ${o.name ? `<b class="ci-name">${escapeHtml(d.name || '')}</b>` : ''}
-      <div class="ci-actions"><button type="button" class="btn small ci-spinbtn" data-dc-spin><span aria-hidden="true">↻</span> <span>${escapeHtml(_t('Spin'))}</span></button><button type="button" class="btn small ci-spinbtn" data-dc-flip><span aria-hidden="true">⇋</span> <span>${escapeHtml(TX('ui.csc-flip'))}</span></button>${skins.length ? '<button type="button" class="btn small ci-spinbtn ci-fxbtn">▶ Attack</button>' : ''}</div>
+      <div class="ci-actions">${st.slow ? ''   : `<button type="button" class="btn small ci-spinbtn" data-dc-spin><span aria-hidden="true">↻</span> <span>${escapeHtml(_t('Spin'))}</span></button><button type="button" class="btn small ci-spinbtn" data-dc-flip><span aria-hidden="true">⇋</span> <span>${escapeHtml(TX('ui.csc-flip'))}</span></button>`}${skins.length ? '<button type="button" class="btn small ci-spinbtn ci-fxbtn">▶ Attack</button>' : ''}</div>
       ${finishes.length > 1 ? `<div class="ci-finishes" role="group" aria-label="${'Finish'}">${finishes.map(f=> `<button type="button" class="ci-fin${f === st.finish ? ' is-on' : ''}" data-fin="${f}">${escapeHtml(CI_FINISH_NAMES[f] || f)}</button>`).join('')}</div>` : ''}
       ${skins.length ? `<div class="ci-finishes ci-skins" role="group" aria-label="Skin"><button type="button" class="ci-fin ci-skin${!st.skin ? ' is-on' : ''}" data-skin="">Default</button>${skins.map(k=> `<button type="button" class="ci-fin ci-skin${k.id === st.skin ? ' is-on' : ''}" data-skin="${escapeAttr(k.id)}" title="${escapeAttr(k.blurb || '')}">${escapeHtml(k.icon || '')} ${escapeHtml(k.name)}${k.owned ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
-      <small class="ci-hint ci-skin-msg" aria-live="polite">${escapeHtml(TX('ui.csc-hint'))}</small>
+      <small class="ci-hint ci-skin-msg" aria-live="polite">${st.slow ? '' : escapeHtml(TX('ui.csc-hint'))}</small>
     </div>`;
 }
 function mountDetailView(host, d, st){
@@ -8796,9 +8808,9 @@ function mountDetailView(host, d, st){
   st.skins = st.skins || (window.UnitFX ? UnitFX.skinsFor(defId) : []);
   if(st.skin === undefined) st.skin = window.UnitFX ? UnitFX.equippedSkin(defId) : null;
   const faceHTML = ()=>{ const skinCls = st.skin && window.UnitFX && UnitFX.SKINS[st.skin] ? ' has-skin ' + (UnitFX.SKINS[st.skin].tileClass || '') : '';
-    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + p3TileCls(defId, 'detail')  }) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
+    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + (st.theirs ? '' : p3TileCls(defId, 'detail'))  }) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
   host.querySelector('.dc-slot').innerHTML = detailCardHTML(d, {tile: faceHTML(), shadow: true, cls: 'dc-main', alias: {stage: 'ci-stage-in', spin: 'ci-spin', face: 'ci-face', front: 'ci-front', back: 'ci-back'}});
-  const ctl = mountDetailCard(host.querySelector('.dc-slot'), {});
+  const ctl = mountDetailCard(host.querySelector('.dc-slot'), {slow: st.slow});
   const front = host.querySelector('.dc-front');
   const redraw = ()=>{ ctl.setFront(faceHTML()); if(st.finish) try{ decorateHolo(front); }catch(e){} };
   if(st.finish) try{ decorateHolo(front); }catch(e){}

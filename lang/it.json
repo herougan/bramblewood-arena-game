@@ -6095,5 +6095,8 @@
  "Maps": "Mappe",
  "Choose a map (now: {name})": "Scegli una mappa (ora: {name})",
  "Clear {name} to reveal more": "Sconfiggi {name} per svelare di più",
- "Fight {n} of {m}": "Scontro {n} di {m}"
+ "Fight {n} of {m}": "Scontro {n} di {m}",
+ "Your copy": "La tua copia",
+ "Opponent's card": "Carta avversaria",
+ "See the base card": "Vedi la carta base"
 }

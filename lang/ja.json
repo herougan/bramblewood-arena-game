@@ -6094,5 +6094,8 @@
  "Maps": "マップ",
  "Choose a map (now: {name})": "マップを選ぶ(今:{name})",
  "Clear {name} to reveal more": "{name}をクリアしてもっと見る",
- "Fight {n} of {m}": "{m}戦中の{n}戦目"
+ "Fight {n} of {m}": "{m}戦中の{n}戦目",
+ "Your copy": "あなたのカード",
+ "Opponent's card": "相手のカード",
+ "See the base card": "基本カードを見る"
 }

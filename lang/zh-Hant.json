@@ -6094,5 +6094,8 @@
  "Maps": "地圖",
  "Choose a map (now: {name})": "選擇地圖(目前:{name})",
  "Clear {name} to reveal more": "通關{name}以揭開更多",
- "Fight {n} of {m}": "第 {n} 戰,共 {m} 戰"
+ "Fight {n} of {m}": "第 {n} 戰,共 {m} 戰",
+ "Your copy": "你的卡",
+ "Opponent's card": "對手的卡牌",
+ "See the base card": "查看基礎卡牌"
 }

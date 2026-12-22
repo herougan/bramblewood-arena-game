@@ -4833,7 +4833,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.chest3-iron": "Iron-Bound Chest",
   "ui.chest3-gilded": "Gilded Chest",
   "ui.chest3-bramble": "Bramble Chest",
-  "ui.uiux1d2-fightn": "Fight {n} of {m}"
+  "ui.uiux1d2-fightn": "Fight {n} of {m}",
+  "ui.card2-levels": "Level",
+  "ui.card2-yours": "Your copy",
+  "ui.card2-theirs": "Opponent's card",
+  "ui.card2-generic": "See the base card"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : m) : s; }
 function TX(key, vars){
