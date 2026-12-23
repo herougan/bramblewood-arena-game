@@ -14,6 +14,7 @@ Open items only: one short line each, with its package id, under the roadmap mil
   - 1-2 done 12-23: lore bible + LORE0100-1 (Maleficia). 3: KEYWORD-DMG1 (his call, options a-d). 4: NAV5. 5-6: CARDSTAT2.
 - [ ] Owner 12-23 15:03 (verbatim): "After this series of balances (41-49) - no need to continue. Let's think together on what these maps will be first." -> ROAD4160-D is the last 41-49 round; no Maps 50+ balancing until the maps are designed together (MAPS50-DESIGN).
 - [x] NAV5 (owner 12-23 15:02 #4): done 12-23: no top strip (floating controls), Home is a central main menu (Exploration, Ascend, 8 places), one nav bar on every second-level page; the collapse was Conquest's 64 px rail. `tests/nav5-2026-12-23.js`.
+- [x] POLISH1223 (12-23): NAV5 and CARDSTAT2 review follow-ups (title lines up, Ascend lock, B / C "Home", one Armor text) and the daunt2 / ui2 CI failures (ui2: 7 units no longer shrink).
 - [x] CARDSTAT2 (owner 12-23 15:02 #5-6): done 12-23: Armor shields in the stat row, green higher / red lower everywhere (CARDSTAT2-1).
 - [x] ARMOR1 (CARDSTAT2 review): done 12-23: one Armor sum (`nominalArmorOf`) for swings, shots and the shields; Corrode's Tempered part in the replay; engine script ceiling 3.5 MB.
 - [ ] MAPS50-DESIGN (owner 12-23 15:03): think the Maps 50+ through together first (font of magic at 50, 50-60 civilisation and basic magic, fossils convert 60+, Maleficia 66, undead 70+, Ecclesia 77, cults 70+ / 80+).

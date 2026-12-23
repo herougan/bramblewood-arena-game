@@ -64,6 +64,42 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       ok(await pg.evaluate(()=> currentTab === 'shop'), tag + 'a menu button opens its page');
       await pg.close();
     }
+    // ---- 2026-12-23 (POLISH1223): on every page the title starts where the page's content does
+    const TITLE = ["homeGo('codex')", "homeGo('deck')", "switchTab('nest')", "homeGo('shop')", "switchTab('market')", "switchTab('trail')", "switchTab('profile')", "switchTab('achievements')", "switchTab('inventory')",
+      "switchTab('friends')", "switchTab('ranking')", "switchTab('guild')", "playSubTab='conquest'; switchTab('play')"].concat(['arena', 'practice', 'sandbox', 'raid', 'dungeons', 'expedition'].map(s=> `homeGo('play','${s}')`));
+    for(const [w, h] of [[900, 800], [1366, 768], [2560, 1300]]){
+      const pg = await b.newPage({viewport: {width: w, height: h}}); pg.on('pageerror', e=> errs.push(String(e)));
+      await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
+      await pg.waitForFunction(()=> typeof nav3Sync === 'function' && typeof switchTab === 'function', null, {timeout: 120000});
+      await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; adminModeEnabled = true; FEATURE_SPOTS.forEach(sp=> unlockFeature(sp.key)); });
+      const off = [];
+      for(const js of TITLE){
+        await pg.evaluate(js); await pg.waitForTimeout(900);
+        const r = await pg.evaluate(()=>{ const q = s=> document.querySelector(s), L = e=> e.getBoundingClientRect().left, P = e=> L(e) + parseFloat(getComputedStyle(e).paddingLeft);
+          const own = {codex: '#view-codex', achievements: '#view-achievements', friends: '#view-friends', trail: '.tr-page', inventory: '.inv-page', profile: '.pf'}[currentTab];
+          const x = currentTab === 'play' ? (playSubTab === 'expedition' ? L(q('.ex')) : playSubTab === 'conquest' ? L(q('#playSubBody')) + 18 /* the map's panels */ : P(q('#playSubBody')))
+            : own ? L(q(own)) : P(q('#appWrap .content-wrap'));
+          return {at: currentTab === 'play' ? playSubTab : currentTab, title: L(q('#pbTitle')), x}; });
+        if(!(Math.abs(r.title - r.x) <= 2)) off.push(r.at + ' ' + Math.round(r.title) + ' vs ' + Math.round(r.x));
+      }
+      ok(!off.length, `[${w}] the title lines up with the content on all ${TITLE.length} pages (${off.join(', ')})`);
+      await pg.close();
+    }
+    // ---- POLISH1223: the closed Ascend and locked places say so; "Main Menu" is layout A's word
+    { const pg = await b.newPage({viewport: {width: 1366, height: 768}}); pg.on('pageerror', e=> errs.push(String(e)));
+      await pg.addInitScript(SKIP); await pg.goto(`http://127.0.0.1:${port}/`);
+      await pg.waitForFunction(()=> typeof nav3Sync === 'function' && typeof switchTab === 'function', null, {timeout: 120000});
+      await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; const open = tabOpen; window.tabOpen = k=> k !== 'codex' && open(k); window.expeditionOpen = ()=> false; switchTab('home'); renderHome(); });
+      const lk = await pg.evaluate(()=>{ const a = document.getElementById('homeAscendBtn'), c = document.querySelector('#view-home [data-n5="codex"]');
+        return {cls: a.classList.contains('is-locked'), aria: a.getAttribute('aria-disabled'), cta: a.querySelector('.n5-cta').textContent + [...a.querySelectorAll('.n5-cta img')].map(i=> i.alt).join(''), codex: c.getAttribute('aria-disabled'), camp: document.querySelector('#view-home [data-n5="camp"]').hasAttribute('aria-disabled')}; });
+      ok(lk.cls && lk.aria === 'true' && !/Play/.test(lk.cta) && /🔒/.test(lk.cta), 'a closed Ascend shows a lock, not Play ' + JSON.stringify(lk));
+      ok(lk.codex === 'true' && !lk.camp, 'a locked place has aria-disabled, an open one not');
+      await pg.click('#homeAscendBtn', {force: true}); await pg.click('#view-home [data-n5="codex"]', {force: true}); await pg.waitForTimeout(600);
+      ok(await pg.evaluate(()=> currentTab === 'home'), 'tapping a locked button stays on the menu');
+      for(const [L, word] of [['B', 'Home'], ['C', 'Home'], ['A', 'Main Menu']]){
+        const got = await pg.evaluate(L=>{ nav3SetLayout(L); switchTab('nest'); nav3Sync(); return document.querySelector('#nav3Tabs [data-n3="home"] .n3l').textContent; }, L);
+        ok(got === word, `layout ${L}: the tab reads ${word} (${got})`); }
+      await pg.close(); }
   }catch(e){ ok(false, 'threw: ' + (e && e.stack || e)); }
   ok(!errs.length, 'no page errors ' + errs.slice(0, 3).join(' | '));
   await b.close(); srv.close();

@@ -122,7 +122,7 @@ ok(J('tools/emoji/used.json').some(x=> x.key === '1f47a'), '3. 👺 is in the bu
 ok(/e\.intimidate && d === 0/.test(eng) && /DAUNT2/.test(eng), '3. the engine: majestyCut at reach 0 for Intimidate');
 
 // ================= 4. poison colour =================
-{ const r = /\.card-tile \.atk\.atk-poison\{([^}]*)\}/.exec(tpl); ok(r && !/dcaaff|52,24,76|190,130,240/i.test(r[1]) && /#[0-9a-f]{6}/i.test(r[1]), '4. the poison attack label is no longer purple');
+{ const r = /\.card-tile \.atk\.atk-poison\{([^}]*)\}/.exec(tpl); ok(r && !/dcaaff|52,24,76|190,130,240/i.test(r[1]) && /rgba\(110,215,100/.test(r[1]), '4. the poison attack plate is green, not purple (its number is cream, CARDSTAT2)');
   ok(/DAUNT2[^\n]*purple[^\n]*reserved/i.test(tpl), '4. the purple plate is kept as a reserved note');
   ok(/\.ico-poisonpowder > \*[^{]*\{[^}]*hue-rotate/.test(tpl) && /data-ui19-skill="poisonPowder"\][^{]*\{|data-ui19-skill="poisonPowder"\] \.ui19-sk-ico/.test(tpl) && /\.bk-ico\[data-sk="poisonPowder"\]/.test(tpl), '4. Poison Powder\'s 🍄 is tinted in pips, skill tiles and the Codex');
   ok(/class="bk-ico" data-sk=/.test(app), '4. the Codex icon names its skill'); }
