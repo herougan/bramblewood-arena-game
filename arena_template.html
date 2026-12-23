@@ -10455,6 +10455,10 @@
   .ex-list{display:flex; flex-direction:column; gap:8px; width:100%; margin:6px 0;} .ex-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
   .ex-line{display:flex; align-items:center; gap:12px; width:100%; min-height:48px; padding:10px 14px; border-radius:12px; background:var(--surface-2); border:2px solid var(--surface-border); color:var(--ink); cursor:pointer; text-align:left; font:inherit;}
   .ex-line:hover:not(:disabled), .ex-line:focus-visible{border-color:var(--accent);} .ex-line:disabled{opacity:.5; cursor:not-allowed;} .ex-line i{font-style:normal; font-size:26px;} .ex-line > span{display:flex; flex-direction:column;} .ex-line .ex-s{color:var(--ink-muted); font-size:12px;}
+  /* ROGUE7 (2026-12-23, OWNER1223-ROGUE2): artefacts wear their rarity colour (a left edge, the rarity line), option tags, the kit headings */
+  .ex-art{border-left:6px solid var(--ex-rar, var(--surface-border));} .ex-line.ex-art .ex-rar{color:var(--ink); font-weight:700;} .ex-relic[style*="--ex-rar"]{border-color:var(--ex-rar); box-shadow:inset 3px 0 0 var(--ex-rar);}
+  .ex-line b .ex-tag{padding:0 8px; font-size:11px; margin-left:4px; vertical-align:middle;} .ex-kit-h{margin:4px 0; font:700 12px 'Baloo 2'; color:var(--ink-muted); text-align:left;}
+  .ex-offer.ex-art{border-left-width:6px;} .ex-offer .ex-s + .ex-s{line-height:1.25;}
   .ex-mapwrap{padding:10px;} .ex-board{position:relative; height:clamp(380px,62vh,520px); border-radius:12px; background:var(--surface-2);}
   .ex-board svg{position:absolute; inset:0; width:100%; height:100%;} .ex-board line{stroke:var(--ink-soft); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round; vector-effect:non-scaling-stroke;} .ex-board line.went{stroke:var(--accent); stroke-dasharray:none;}
   .ex-n{position:absolute; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; display:grid; place-items:center; font-size:25px; background:var(--surface); border:3px solid var(--surface-border); color:var(--ink); padding:0; font-family:inherit;}
