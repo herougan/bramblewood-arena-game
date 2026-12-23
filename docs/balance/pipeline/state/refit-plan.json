@@ -5,9 +5,9 @@
  "counts": {
   "inPlay": 798,
   "outOfPlay": 192,
-  "inPlayPushed": 6,
+  "inPlayPushed": 5,
   "outPushed": 0,
-  "outsideBefore": 128,
+  "outsideBefore": 126,
   "outsideBeforeIds": [
    "bee-drone",
    "forager-ant",
@@ -34,7 +34,6 @@
    "cinder-hornet",
    "bee-forager",
    "worker-ant",
-   "dominion-nestguard",
    "bramblewood-bonebreaker (out of play)",
    "pill-bug (out of play)",
    "echo-keeper (out of play)",
@@ -44,7 +43,6 @@
    "weredog (out of play)",
    "yeti-chieftain",
    "echo-matriarch",
-   "ford-kingfisher",
    "iron-shard (out of play)",
    "river-pearl (out of play)",
    "ember-core (out of play)",
@@ -140,43 +138,6 @@
   ]
  },
  "changes": [
-  {
-   "id": "fathom-leviathan",
-   "name": "Fathom Leviathan",
-   "rarity": "legendary",
-   "inPlay": true,
-   "stats": "7/25",
-   "old": {
-    "use": 0.98,
-    "N": 59.4,
-    "x1": 58.48,
-    "S": 12.48,
-    "verdict": "ok"
-   },
-   "new": {
-    "use": 1.15,
-    "N": 59.4,
-    "x1": 68.02,
-    "x2": 296.22,
-    "N2": 615.5,
-    "S": 22.02,
-    "verdict": "over"
-   },
-   "kind": "trim",
-   "dA": 0,
-   "dH": -9,
-   "attack": 7,
-   "health": 16,
-   "to": "7/16",
-   "plainOk": true,
-   "after": {
-    "use": 0.99,
-    "N": 59.4,
-    "x1": 59.02,
-    "x2": 233.22,
-    "cap2": 0.38
-   }
-  },
   {
    "id": "ice-fish",
    "name": "Ice Fish",
@@ -339,12 +300,12 @@
     "verdict": "ok"
    },
    "new": {
-    "use": 1.02,
+    "use": 1,
     "N": 21.56,
-    "x1": 22,
-    "x2": 26.39,
+    "x1": 21.62,
+    "x2": 25.38,
     "N2": 81.09,
-    "S": 5.48,
+    "S": 5.1,
     "verdict": "over"
    },
    "kind": "trim",
@@ -355,11 +316,11 @@
    "to": "2/7",
    "plainOk": true,
    "after": {
-    "use": 0.97,
+    "use": 0.95,
     "N": 21.56,
-    "x1": 20.82,
-    "x2": 24.03,
-    "cap2": 0.3
+    "x1": 20.44,
+    "x2": 23.02,
+    "cap2": 0.28
    }
   }
  ],

@@ -17,7 +17,7 @@ KNOWN.push('cave-pseudoscorpion');
 // three enemies now; Wait 1 fitted the budget but put 10-4 / 10-5 / 10-7 out of band (GitHub road measure, seeds 7300 / 9100), 1/1 keeps Map 10 in band.
 KNOWN.push('clover-butterfly', 'garden-tiger-moth');
 // 2026-12-23 (SKMEASURE2, decision SKMEASURE2-1: re-price only, no card changes in the package): out of band under the measured prices (Petrify,
-// Absolute Zero, Tsunami, Ice Dart, On Spawn add Wait, On Round Start +Health, Ambush); card-pass reads the same list; for the next refit package (run.sh refit)
-const SKMEASURE2 = ['dominion-nestguard', 'ford-kingfisher', 'malachite-golem', 'snow-ermine', 'sperm-whale-elder', 'ice-fish', 'fathom-leviathan', 'nightgrazer-tapir'];
+// Ice Dart, Tsunami 1, Absolute Zero, On Round Start +Health; 2026-12-24 review re-run); card-pass reads the same list; for SKMEASURE3's refit (run.sh refit)
+const SKMEASURE2 = ['malachite-golem', 'snow-ermine', 'sperm-whale-elder', 'ice-fish', 'nightgrazer-tapir'];
 KNOWN.push(...SKMEASURE2.filter(id=> !KNOWN.includes(id)));
 module.exports = { KNOWN, SKMEASURE2, isKnown: id => KNOWN.includes(id) };
