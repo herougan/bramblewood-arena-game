@@ -66803,8 +66803,9 @@ function handBox(){ // the hand's resting box in window px: offsets, so the pose
   const lw = document.getElementById('leaderWidgetWrap'), L = lw && lw.offsetWidth ? at(lw) : null, lead = L && L.t < s.b && L.b > s.t ? L : null, all = cs.concat(lead || []); if(!all.length) return null;
   const B = at(bf); return {l: Math.min(...all.map(q=> q.l)), r: Math.max(...all.map(q=> q.r)), t: Math.min(...all.map(q=> q.t)), h: Math.max(...all.map(q=> q.b - q.t)), lead, strip: s, bfC: (B.l + B.r) / 2, bfB: B.b, n: cs.length, cardsW};
 }
+let handBoxC = null; // 2026-12-23 (BATTLE2 lagscan): the hand's box, measured when the hand is laid out (handCentre), not on every pointer move
 function handCentre(again){
-  const root = document.documentElement, g = handBox(); if(!g) return;
+  const root = document.documentElement, g = handBox(); handBoxC = null; if(!g) return;
   const same = el=>{ if(!el || !el.getClientRects().length) return null; const q = el.getBoundingClientRect(); return q.top < g.strip.b && q.bottom > g.strip.t ? q : null; };
   const pass = same(document.getElementById('n3fPass')), limit = pass && pass.left > g.bfC ? pass.left - 6 : root.clientWidth - 4;
   let left = 4; document.querySelectorAll('.bottom-play-row > :is(.match-castle-tile, #deckWidgetBottom, .graveyard-pile)').forEach(el=>{ const q = same(el); if(q && q.right < g.bfC) left = Math.max(left, q.right + 6); });
@@ -66815,14 +66816,16 @@ function handCentre(again){
 }
 function handPose(v){ const d = document.documentElement.dataset; if((d.hand || '') !== v){ if(v) d.hand = v; else delete d.hand; } }
 function handPoseAt(x, y){
-  const g = handBox(); if(!g) return handPose('');
+  if(!document.body.classList.contains('bw-in-match')){ handBoxC = null; return handPose(''); }
+  const g = handBoxC || (handBoxC = handBox()); if(!g) return handPose('');
   const dx = parseFloat(document.documentElement.style.getPropertyValue('--hand-dx')) || 0, cur = document.documentElement.dataset.hand;
   const top = g.t + (cur === 'down' ? g.h * .32 : cur === 'up' ? -g.h * .1 - 14 : 0); // the edge the pointer sees now, so a moving hand doesn't flicker
   handPose(y >= top && x >= g.l + dx - 12 && x <= g.r + dx + 12 ? 'up' : y < g.bfB ? 'down' : '');
 }
 if(typeof document !== 'undefined'){
-  document.addEventListener('pointermove', e=>{ if(e.pointerType !== 'touch') handPoseAt(e.clientX, e.clientY); }, {passive: true});
-  document.addEventListener('dragover', e=>{ if(matchMedia('(hover: hover)').matches) handPoseAt(e.clientX, e.clientY); }, {passive: true});
+  let hpX = 0, hpY = 0, hpRaf = 0; const hpRun = ()=>{ hpRaf = 0; handPoseAt(hpX, hpY); }; // 2026-12-23 (BATTLE2 lagscan): the pose follows the pointer once a frame
+  document.addEventListener('pointermove', e=>{ if(e.pointerType === 'touch') return; hpX = e.clientX; hpY = e.clientY; if(!hpRaf) hpRaf = requestAnimationFrame(hpRun); }, {passive: true});
+  document.addEventListener('dragover', e=>{ hpX = e.clientX; hpY = e.clientY; if(!hpRaf && matchMedia('(hover: hover)').matches) hpRaf = requestAnimationFrame(hpRun); }, {passive: true});
   document.documentElement.addEventListener('pointerleave', e=>{ if(e.pointerType !== 'touch') handPose(''); });
   document.addEventListener('touchstart', e=>{ if(e.target.closest && e.target.closest('#handStrip > .card-tile, #leaderWidgetWrap')) handPose('up'); }, {passive: true, capture: true});
   ['touchend', 'touchcancel'].forEach(t=> document.addEventListener(t, ()=> handPose(''), {passive: true, capture: true}));

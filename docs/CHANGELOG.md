@@ -1,3 +1,6 @@
+## 2026-12-23 BATTLE2 follow-up (lagscan)
+- The hand's rise / retreat now follows the pointer once a frame and measures the hand when it is laid out, not on every pointer move (lagscan1 found the per-move layout reads after the merge). The remaining once-per-render hand measures are reviewed into docs/perf/lagscan-baseline.json.
+
 ## 2026-12-23 Package ROAD4160-C: Maps 41-49 third retune round (series line)
 - **Players:** 47 fights on Maps 41-49 changed, 46 of them their enemy deck (Goldfeather Siege and Keep, Wolfsbane Tundra and the Ice Floes, Ice Hollow, Rimefire Springs, Eyrie Heights, Bamboo Forest, Caravan Market, the Old Bramble): stronger cards of each map's own list; 20 fights a thicker Shield (1.5-2x the rule; Mist in the Stalks only that). Ashfall Cornice (22-6) no longer fields Sulfur Vent Crab, Glacier Herd and Alpha Howler's Den no longer field Common Eider (other fights' exclusives since REWARDS4160).
 - **Balance:** Maps 41-49, 72 fights, in band / within 10 / beyond 20: seed 7300 24/27/26 -> 55/58/7, seed 9100 27/28/28 -> 49/55/8; Maps 0-40 rows identical (decision ROAD4160-C-1; log `docs/design/road4160c-log-2026-12-23.md`).
