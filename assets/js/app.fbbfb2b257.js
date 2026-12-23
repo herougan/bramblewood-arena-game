@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = 'd0c895b2fa00', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
+const BUILD_ID = '808a4182aa7f', BUILD_CARD_HASH = '962b640a0ef369952cd2b44c8b19ee7e97c549999f5d0236ccbbc996a7889164';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -24881,11 +24881,11 @@ const EXP_ICON = {fight:'⚔️', elite:'💀', event:'❓', peddler:'🛒', cam
 function expBoonText(b){ return b === 'hearty' ? TX('ui.ex-b-hearty') : b === 'armor' ? TX('ui.ex-b-armor') : b === 'thorns' ? TX('ui.ex-b-thorns') : b === 'flying' ? TX('ui.ex-b-flying') : TX('ui.ex-b-poison'); }
 function expShapeText(k){ return k === 'lean' ? [TX('ui.ex-s-lean'), TX('ui.ex-s-lean-d')] : k === 'trim' ? [TX('ui.ex-s-trim'), TX('ui.ex-s-trim-d')] : k === 'twin' ? [TX('ui.ex-s-twin'), TX('ui.ex-s-twin-d')] : [TX('ui.ex-s-prime'), TX('ui.ex-s-prime-d')]; }
 function expRelicInfo(id){
-  const R = BramblewoodRogue, a = R.ARTS[id] || {t: 1, r: 'common', fx: {}}, out = {icon: a.i || '🏺', name: id, lines: [], r: a.r, t: a.t};
+  const R = BramblewoodRogue, a = Object.prototype.hasOwnProperty.call(R.ARTS, id) ? R.ARTS[id] : {t: 1, r: 'common', fx: {}}, out = {icon: a.i || '🏺', name: String(id), lines: [], r: a.r, t: a.t};
   const old = {oldMap: 'oldmap', satchel: 'satchel', mossyStone: 'moss', purse: 'purse'}[id];
   if(old){ out.name = TX('ui.ex-r-' + old); out.lines = [TX('ui.ex-r-' + old + '-d')]; }
-  else if(R.PERK_TOP[id]){ for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n){ out.icon = n.icon; out.name = n.name; out.lines = [n.desc]; } } }
-  else { out.name = TX('ui.ex-a-' + id); out.lines = expFxLines(a.fx); }
+  else if(Object.prototype.hasOwnProperty.call(R.PERK_TOP, id)){ for(const t of WILDPATH_TREES){ const n = t.nodes.find(x=> x.id === id); if(n){ out.icon = n.icon; out.name = n.name; out.lines = [n.desc]; } } }
+  else if(a.i){ out.name = TX('ui.ex-a-' + id); out.lines = expFxLines(a.fx); }
   out.desc = out.lines.join(' · ');
   return out;
 }
@@ -51861,8 +51861,8 @@ const pickOf = (a, r)=> a[Math.floor(r() * a.length)];
 const cardsOf = run=> Object.keys(run.army).sort();
 const above = run=> armySize(run) > run.floor;
 function fxList(run){ const out = [];
-  (run.relics || []).forEach(id=>{ if(ARTS[id]) out.push(ARTS[id].fx); });
-  (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(TEMPLE[id]) out.push(TEMPLE[id].fx); });
+  (run.relics || []).forEach(id=>{ if(own(ARTS, id)) out.push(ARTS[id].fx); });
+  (Array.isArray(run.field) ? run.field : []).forEach(id=>{ if(own(TEMPLE, id)) out.push(TEMPLE[id].fx); });
   (Array.isArray(run.fx) ? run.fx : []).forEach(f=>{ if(isObj(f)) out.push(f); });
   return out; }
 function fxSum(run, k){ return fxList(run).reduce((a, f)=> a + (Number(f[k]) || 0), 0); }
@@ -51879,7 +51879,7 @@ const relicOffers = (run, n, tag)=> artOffers(run, n, 'boss', tag);
 function artPrice(run, id){ return priceOf(run, EX.ART_PRICE[(ARTS[id] ? ARTS[id].t : 1) - 1]); }
 function priceOf(run, base){ return Math.max(1, Math.round(base * (1 - Math.min(EX.PRICE_CAP, fxSum(run, 'price')) / 100))); }
 function gainArt(ctx, run, id){
-  if(!ARTS[id] || has(run, id)) return false;
+  if(!own(ARTS, id) || has(run, id)) return false;
   run.relics.push(id); applyOnce(ctx, run, ARTS[id].fx, rngFor(run.seed, ...here(run), 'gain:' + id)); return true;
 }
 function applyOnce(ctx, run, f, r){
@@ -51892,14 +51892,14 @@ function applyOnce(ctx, run, f, r){
   for(let i = 0; i < (f.twin | 0); i++){ const ok = cardsOf(run).filter(k=> canAdd(ctx, run, k)); if(ok.length) run.army[pickOf(ok, r)]++; }
   for(let i = 0; i < (f.addCard | 0); i++){ const ok = cardPool(ctx, run.act).filter(k=> rk(ctx, k) <= 2 && canAdd(ctx, run, k)); if(ok.length) addCard(run, pickOf(ok, r)); }
 }
-function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, p.tech && TECH[p.tech] || {}); }
+function effOf(defs, run, id){ const d = defs[id] || {}, p = (run.patches || {})[id] || {}; return Object.assign({}, d.effects || {}, p.add || {}, p.enh || {}, own(TECH, p.tech) ? TECH[p.tech] : {}); }
 function fits(defs, run, id, f){ const d = defs[id] || {}, e = effOf(defs, run, id), cost = Number(d.cost) || 0;
   return f === 'all' || (f === 'fly' && !!e.flying) || (f === 'ground' && !e.flying) || (f === 'cheap' && cost <= 0) || (f === 'big' && cost >= 2) || (/^skill:/.test(f || '') && !!e[f.slice(6)]); }
 function cardMods(defs, run, id){
   const p = (run.patches || {})[id] || {}, out = {atk: 0, hp: 0, add: {}, trig: []};
   const put = add=> Object.keys(add || {}).forEach(k=>{ const v = add[k]; out.add[k] = typeof v === 'number' ? (Number(out.add[k]) || 0) + v : v; });
   fxList(run).forEach(f=>{ const m = f.army; if(!m || !fits(defs, run, id, m.f)) return; out.atk += m.atk || 0; out.hp += m.hp || 0; put(m.add); });
-  put(p.enh); if(p.tech && TECH[p.tech]) put(TECH[p.tech]);
+  put(isObj(p.enh) ? p.enh : null); if(own(TECH, p.tech)) put(TECH[p.tech]);
   if(Array.isArray(p.trig)) out.trig = p.trig.filter(isObj);
   return out;
 }
@@ -51989,7 +51989,7 @@ const OPT = {
 const POOLS = {lab:['mutate', 'transmute', 'clone', 'splice', 'distil', 'catalyst', 'stimulant', 'compress', 'culture', 'reagent', 'stabilise'],
   forge:['temper', 'hone', 'reinforce', 'sharpen', 'tech', 'refit', 'strip', 'enhance', 'anneal', 'plating', 'fletch', 'whet'],
   altar:['blessing', 'anoint', 'vigil', 'grace', 'bloodPrice', 'offering', 'tithe', 'vow', 'devour', 'drain', 'essence', 'meltdown'], camp:['train', 'cook', 'kindle'], temple: Object.keys(TEMPLE)};
-const optOk = (ctx, run, o)=> o.id in TEMPLE ? !(run.field || []).includes(o.id) : !!OPT[o.id] && (!OPT[o.id].ok || OPT[o.id].ok(ctx, run, o)) && (!OPT[o.id].need || cardsOf(run).some(id=> optCan(ctx, run, o, id, 0)));
+const optOk = (ctx, run, o)=> !isObj(o) ? false : own(TEMPLE, o.id) ? !(run.field || []).includes(o.id) : own(OPT, o.id) && (!OPT[o.id].ok || OPT[o.id].ok(ctx, run, o)) && (!OPT[o.id].need || cardsOf(run).some(id=> optCan(ctx, run, o, id, 0)));
 const optCan = (ctx, run, o, id, i)=> own(run.army, id) && (!OPT[o.id].can || OPT[o.id].can(ctx, run, o, id, i));
 function actOffers(ctx, run, kind){
   const r = rngFor(run.seed, ...here(run), 'act:' + kind), n = EX.ACT_N[kind] + (kind === 'camp' ? 0 : fxSum(run, 'options'));
@@ -52001,10 +52001,11 @@ function actOffers(ctx, run, kind){
   cand.forEach(o=>{ if(out.length < n && !out.includes(o)) out.push(o); });
   return out;
 }
-function optTargets(ctx, run, o, i){ return o && OPT[o.id] ? cardsOf(run).filter(id=> optCan(ctx, run, o, id, i | 0)) : []; }
+function optTargets(ctx, run, o, i){ return isObj(o) && own(OPT, o.id) ? cardsOf(run).filter(id=> optCan(ctx, run, o, id, i | 0)) : []; }
 function runOpt(ctx, run, o, c){
-  if(o.id in TEMPLE){ if((run.field = Array.isArray(run.field) ? run.field : []).includes(o.id)) return false; run.field.push(o.id); return true; }
-  const spec = OPT[o.id]; if(!spec || !optOk(ctx, run, o)) return false;
+  if(!isObj(o)) return false;
+  if(own(TEMPLE, o.id)){ if((run.field = Array.isArray(run.field) ? run.field : []).includes(o.id)) return false; run.field.push(o.id); return true; }
+  const spec = own(OPT, o.id) ? OPT[o.id] : null; if(!spec || !optOk(ctx, run, o)) return false;
   const ids = spec.need === 0 ? [] : spec.need === 1 ? [c.card] : Array.isArray(c.cards) ? c.cards.slice() : [];
   if(ids.length !== spec.need || new Set(ids).size !== ids.length || !ids.every((id, i)=> typeof id === 'string' && optCan(ctx, run, o, id, i))) return false;
   const before = JSON.stringify(run), ok = spec.go(ctx, run, o, ids);
@@ -52103,7 +52104,7 @@ function chooseStep(ctx, run, p, c){
 }
 function chooseCamp(ctx, run, p, c){
   if(c.pick === 'rest') run.hp = Math.min(run.maxHp, run.hp + Math.round(run.maxHp * EX.REST) + fxSum(run, 'rest'));
-  else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> x && x.id === c.pick);
+  else { const o = (Array.isArray(p.o) ? p.o : [{id:'train'}]).find(x=> isObj(x) && x.id === c.pick);
     if(!o) return false;
     if(o.id === 'train'){ const ids = [...new Set(Array.isArray(c.cards) ? c.cards : [])].filter(id=> own(run.army, id));
       if(ids.length !== Math.min(EX.TRAIN, Object.keys(run.army).length) || ids.length !== (c.cards || []).length) return false; ids.forEach(id=> run.levels[id]++); }
