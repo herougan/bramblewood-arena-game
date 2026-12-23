@@ -1,0 +1,142 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T13:40:48.159Z",
+ "finished": "2026-12-23T13:48:23.904Z",
+ "durationSec": 455.7,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard04.json",
+  "--fights",
+  "400",
+  "--minutes",
+  "9"
+ ],
+ "head": "d7014f9e8",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "8fc61856d5f7",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "embolden={\"v\":1,\"who\":\"ally\"}",
+   "endurance",
+   "enfeeble={\"v\":1,\"who\":\"foe\"}",
+   "harden={\"v\":1,\"who\":\"ally\"}",
+   "haste={\"v\":1,\"who\":\"ally\"}",
+   "injured=1",
+   "ink",
+   "liege",
+   "masonry=1",
+   "mining=1"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 10,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "embolden={\"v\":1,\"who\":\"ally\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "5.0945 [4.3481, 5.6338] at 400 fights, price on carriers 4.7"
+  },
+  {
+   "id": "endurance",
+   "field": "worth",
+   "old": "-",
+   "new": "2.745 [2.482, 3.0798] at 400 fights, price on carriers 2.79"
+  },
+  {
+   "id": "enfeeble={\"v\":1,\"who\":\"foe\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.83 [2.3153, 3.2244] at 400 fights, price on carriers 3.46"
+  },
+  {
+   "id": "harden={\"v\":1,\"who\":\"ally\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "3.18 [2.906, 4.1446] at 400 fights, price on carriers 3.02"
+  },
+  {
+   "id": "haste={\"v\":1,\"who\":\"ally\"}",
+   "field": "worth",
+   "old": "-",
+   "new": "1.4385 [0.38, 2.6124] at 400 fights, price on carriers 2.08"
+  },
+  {
+   "id": "injured=1",
+   "field": "worth",
+   "old": "-",
+   "new": "-0.3703 [-0.75, -0.2017] at 400 fights, price on carriers -1"
+  },
+  {
+   "id": "ink",
+   "field": "worth",
+   "old": "-",
+   "new": "2.5229 [1.2447, 2.9164] at 400 fights, price on carriers 2.38"
+  },
+  {
+   "id": "liege",
+   "field": "worth",
+   "old": "-",
+   "new": "0 [0, 0] at 400 fights, price on carriers 2.03"
+  },
+  {
+   "id": "masonry=1",
+   "field": "worth",
+   "old": "-",
+   "new": "-0.1851 [-0.3705, -0.0688] at 400 fights, price on carriers 1.2"
+  },
+  {
+   "id": "mining=1",
+   "field": "worth",
+   "old": "-",
+   "new": "0.0195 [0, 0.0748] at 400 fights, price on carriers 5.4"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "haste={\"v\":1,\"who\":\"ally\"}",
+   "why": "interval still wide at 400 fights (se 0.57); measure again with --fights 400,800"
+  },
+  {
+   "id": "ink",
+   "why": "interval still wide at 400 fights (se 0.43); measure again with --fights 400,800"
+  },
+  {
+   "id": "liege",
+   "why": "over-priced: worth 0 against 2.03 on the carriers"
+  },
+  {
+   "id": "masonry=1",
+   "why": "over-priced: worth -0.1851 against 1.2 on the carriers"
+  },
+  {
+   "id": "mining=1",
+   "why": "over-priced: worth 0.0195 against 5.4 on the carriers"
+  }
+ ],
+ "cached": {
+  "hits": 0,
+  "played": 10
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-2140.json"
+}
