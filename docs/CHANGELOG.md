@@ -1,5 +1,6 @@
 ## 2026-12-24 Package NAV6: the main menu and the conquest map (owner 02:25)
 - **Fixed (live bug):** a fight started on the main menu (the sheet's Fight) now shows the match; it was starting behind the menu. `startConquestMatch` switches to Play when the screen is elsewhere.
+- **Page chip:** the page-name chip over the pills ("Shoppes", "Map") is gone where the nav names the page: every section on PC (the rail), Map / Camp / Shop on a phone (Codex, Arena, Dungeons and Profile keep it, they sit under More).
 - **Tests:** `tests/nav6-2026-12-24.js` (new).
 ## 2026-12-24 Package FXMOVE1: the engine script back under 3.4 MB
 - **Players:** nothing changes.

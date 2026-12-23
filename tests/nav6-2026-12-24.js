@@ -40,6 +40,19 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
       ok(await pg.evaluate(()=> !!document.getElementById('homeRejoinBtn')), tag + 'a paused fight offers Continue on the menu');
       await pg.evaluate(()=> document.getElementById('homeRejoinBtn').click()); await pg.waitForTimeout(1500);
       ok(seen(await shows(pg)), tag + 'Continue shows the match ' + JSON.stringify(await shows(pg)));
+      // ---- 2: no page chip where the nav names the page; the pills stay clear of the floating controls
+      await pg.evaluate(()=>{ if(matchState) endMatch(); });
+      const PAGES = {map: "playSubTab='conquest'; switchTab('play')", camp: "homeGo('deck')", shop: "homeGo('shop')", codex: "homeGo('codex')", profile: "switchTab('profile')", arena: "homeGo('play','arena')"};
+      for(const [k, js] of Object.entries(PAGES)){
+        await go(js, 1200);
+        const r = await pg.evaluate(()=>{ const t = document.getElementById('pbTitle'), R = e=> e.getBoundingClientRect(), seenEl = e=> !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+          const pills = [...document.querySelectorAll('.topbar .pb-shortcuts, #view-play .play-subtabs')].filter(seenEl), ctl = [...document.querySelectorAll('#n5Ctrls > *')].filter(seenEl).map(R);
+          const hit = []; pills.forEach(p=>{ const a = R(p); ctl.forEach(c=>{ if(a.left < c.right - 1 && a.right > c.left + 1 && a.top < c.bottom - 4 /* the Energy pill has a clear 4 px tap border */ && a.bottom > c.top + 1) hit.push([p.className, a, c].map(x=> x.width !== undefined ? [x.left, x.top, x.right, x.bottom].map(Math.round) : x)); }); });
+          return {chip: seenEl(t), hit}; });
+        const want = w < 768 && !['map', 'camp', 'shop'].includes(k);
+        ok(r.chip === want, tag + k + ': page chip ' + (want ? 'kept (no nav names it)' : 'gone'));
+        ok(!r.hit.length, tag + k + ': the pills stay clear of the floating controls ' + JSON.stringify(r.hit[0]));
+      }
       await ctx.close();
     }
   } finally { await b.close(); srv.close(); }

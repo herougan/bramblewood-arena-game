@@ -16632,7 +16632,7 @@ html[data-layout="A"] #nav3Avatar::after{content:''; position:absolute; inset:-4
 }
 @media (min-width:768px){
   html[data-layout="A"]{--n3-rail:92px;}
-  /* 2026-12-23 (POLISH1223): the title starts where the page's content does, so the bar is as wide as that page's column (nav5 test checks each) */
+  /* 2026-12-23 (POLISH1223): the bar's pills start where the page's content does, so the bar is as wide as that page's column (nav5 test checks each) */
   html[data-layout="A"] .topbar{max-width:calc(80% - 20px);}
   html[data-layout="A"] body[data-tab="codex"] .topbar{max-width:min(1294px, calc(100% - 16px));}
   html[data-layout="A"] body[data-tab="achievements"] .topbar{max-width:min(880px, calc(80% - 20px));}
@@ -16835,6 +16835,9 @@ html[data-layout="A"] .nav4-tier1, html[data-layout="C"] .nav4-tier1{display:non
   html[data-layout="B"] #appWrap .topbar::after{content:''; display:block !important; order:12; flex:0 0 100%; height:0;} /* the line break between them (#appWrap: over the has-many break at order 8) */
 }
 html[data-layout="A"] .topbar .page-back-bar{display:contents;} html[data-layout="A"] .topbar .page-back-bar .pb-back, html[data-layout="A"] body[data-tab="home"] .topbar .pb-title{display:none !important;} /* layout A: the frame's own back and names; the bar's copies stay in the page for the code that clicks them */
+/* 2026-12-24 (package NAV6, owner 02:25): no page-name chip over the pills where the nav names the page (the rail names every section; the phone bar: Map, Camp, Shop) */
+html[data-layout="A"] body.n6-named .topbar .pb-title{visibility:hidden;} /* a phone keeps the row, so the pills stay clear of the floating controls */
+@media (min-width:768px){ html[data-layout="A"] #appWrap .topbar .pb-title{display:none !important;} }
 /* NAV4:END */
 /* NAV5:BEGIN 2026-12-23 (package NAV5): layout A's main menu: Exploration big, Ascend beside it, the places as big buttons; one column on a phone */
 #view-home .home-menu.is-hv2.is-n5{width:100%; align-items:stretch;} #view-home .home-menu.is-n5 .home-menu-title{text-align:center;}
