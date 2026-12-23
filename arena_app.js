@@ -8096,9 +8096,9 @@ function fullCardHTML(defId, liveCard, opts){
   const liveC = liveCard ? (currentCardByUid(liveCard.uid) || liveCard) : null;
   const effAtk = liveC ? ((liveC.atk||0) + (liveC.rallyBonus||0) + (liveC.worshipBonus||0) + (liveC.phaseAtk||0) + (liveC.sk1Atk||0) /* Formation / Isolation (SK1) */ + pl1AuraAtk(liveC) /* PL1 (2026-10-24, P24-12) */) : d.attack;
   const baseAtk = Number(d.attack)||0, atkBonus = effAtk - baseAtk;
-  // 2026-10-11 (user): "⚔ 5 (2 + 3)" — total and base in red, the bonus in blue.
+  // 2026-10-11 (user): "⚔ 5 (2 + 3)" — the total green or red against the print, the bonus green.
   // 2026-10-14 (user: "In the card details tooltip - it shows 5 (6+1 (blue) - 2(green)) for example"): the stat as it stands, then
-  // the printed value, the bonuses in blue and what Irradiation took in green. Without Irradiation it reads as before.
+  // the printed value, the bonuses in green and what Irradiation took in red. Without Irradiation it reads as before.
   const splitHTML = (total, base, plus, minus, cls)=> `<span class="${cls} ${amendCls(total, base)}">${total}</span> <span class="atk-split">(<span class="${cls}">${base}</span>${plus ? ` + <span class="atk-bonus" title="Bonus from skills and auras">${plus}</span>` : ''}${minus ? ` − <span class="stat-irr" title="Taken by Irradiation">${minus}</span>` : ''})</span>`;
   const atkIrr = liveC ? (liveC.irrAtk||0) : 0;
   let atkPlus = atkBonus + atkIrr, atkMinus = atkIrr; if(atkPlus < 0){ atkMinus -= atkPlus; atkPlus = 0; }
@@ -8149,7 +8149,7 @@ function fullCardHTML(defId, liveCard, opts){
   const statCostParts = costBadgeParts(d);
   // 2026-10-21 (package UI3, owner: "No need for name again, no need for cost, wait, stats"): the card art already says the name, cost,
   // Wait, Attack and Health, so the heading and the stat row are gone. Only a live unit whose numbers differ from the print keeps a short
-  // row (Attack = base + bonus in blue, Irradiation in green, a boss's bonus Health), since the card can't say that.
+  // row (Attack = base + bonus in green, Irradiation in red, a boss's bonus Health, Armor), since the card can't say that.
   const liveDiffRow = (()=>{ if(!liveC) return '';
     const parts = [];
     if(atkPlus || atkMinus) parts.push(`<span class="atk">${atkDisplay}</span>`);
@@ -47670,7 +47670,7 @@ function boardCardHTML(c, defs, opts){
   if(raging) effAtk *= 2;
   const atkLabel = atkLabelHTML(effAtk, d.attack, d);
   const printedAtk = Number(d.attack)||0;
-  // 2026-10-21 (package UI3, owner 18:52: "things with 0 attack should probably not display their attack anyway!"): no plate while its Attack is 0 and was printed 0 (a buff above 0 brings it back; an Attack cut to 0 still shows its pink 0)
+  // 2026-10-21 (package UI3, owner 18:52: "things with 0 attack should probably not display their attack anyway!"): no plate while its Attack is 0 and was printed 0 (a buff above 0 brings it back; an Attack cut to 0 still shows its red 0)
   const atkZero = printedAtk <= 0 && effAtk <= 0;
   // Live status stacks (poison/bleed/scar/etc currently affecting THIS unit right now).
   const badges = [];
