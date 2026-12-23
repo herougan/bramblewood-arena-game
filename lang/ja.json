@@ -6015,7 +6015,6 @@
  "An egg is ready to hatch": "卵がかえる準備ができました",
  "Mist hides the end of the trail.": "霧が道の終わりを隠している。",
  "{name} awaits.": "{name}が待っている。",
- "Scroll for the trail": "スクロールで道へ",
  "Replay": "再挑戦",
  "Beaver Dams": "ビーバーのダム",
  "Beavers get 1 Lumber on spawn.": "ビーバーは登場時に木材1を得る。",
@@ -6367,5 +6366,6 @@
  "Poison Gland": "毒腺",
  "Exploration": "探検",
  "Ascend": "昇頂",
- "New look: {name}": "新しい見た目：{name}"
+ "New look: {name}": "新しい見た目：{name}",
+ "Boss unlocked": "ボス解放"
 }

@@ -44,7 +44,7 @@ const vis = sel=> `(()=>{ const e = document.querySelector(${JSON.stringify(sel)
       await go(pg, "switchTab('home')");
       const home = {};
       const at = (n5, old)=> L === 'A' ? `[data-n5="${n5}"]` : old; // 2026-12-23 (NAV5): layout A's Home is the main menu
-      for(const [k, sel] of Object.entries({play: '#homeFightBtn', arena: at('arena', '#homeArenaBtn'), raid: at('dungeons', '#homeRaidBtn'), camp: at('camp', '[data-hometab="deck"]'), shop: at('shop', '[data-hometab="shop"]'), codex: at('codex', '[data-hometab="codex"]')})){ // 2026-12-18 (UIUX1-C): Play is the sheet's Fight; Profile and Achievements are in the More sheet
+      for(const [k, sel] of Object.entries({play: L === 'A' ? '#homeExploreBtn' : '#homeFightBtn' /* 2026-12-24 (NAV6): A's box is the button */, arena: at('arena', '#homeArenaBtn'), raid: at('dungeons', '#homeRaidBtn'), camp: at('camp', '[data-hometab="deck"]'), shop: at('shop', '[data-hometab="shop"]'), codex: at('codex', '[data-hometab="codex"]')})){ // 2026-12-18 (UIUX1-C): Play is the sheet's Fight; Profile and Achievements are in the More sheet
         // a tile below the fold is still reachable by scrolling: only its existence and display are asked
         home[k] = await pg.evaluate(`(()=>{ const e = document.querySelector(${JSON.stringify(sel)}); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 4; })()`); }
       ok(Object.values(home).every(Boolean), tag + 'Home reaches Fight, Arena, Raid, Camp, Shop, Codex ' + JSON.stringify(home));

@@ -6014,7 +6014,6 @@
  "An egg is ready to hatch": "Ein Ei ist schlupfbereit",
  "Mist hides the end of the trail.": "Nebel verbirgt das Ende des Pfads.",
  "{name} awaits.": "{name} wartet.",
- "Scroll for the trail": "Zum Pfad scrollen",
  "Replay": "Wiederholen",
  "Beaver Dams": "Biberdämme",
  "Beavers get 1 Lumber on spawn.": "Biber erhalten beim Erscheinen 1 Holz.",
@@ -6366,5 +6365,6 @@
  "Poison Gland": "Giftdrüse",
  "Exploration": "Erkundung",
  "Ascend": "Aufstieg",
- "New look: {name}": "Neuer Look: {name}"
+ "New look: {name}": "Neuer Look: {name}",
+ "Boss unlocked": "Boss freigeschaltet"
 }

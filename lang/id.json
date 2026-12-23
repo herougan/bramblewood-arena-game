@@ -6016,7 +6016,6 @@
  "An egg is ready to hatch": "Telur siap menetas",
  "Mist hides the end of the trail.": "Kabut menutupi ujung jalan.",
  "{name} awaits.": "{name} menunggu.",
- "Scroll for the trail": "Gulir ke jalan",
  "Replay": "Ulangi",
  "Beaver Dams": "Bendungan Beaver",
  "Beavers get 1 Lumber on spawn.": "Beaver memberi 1 Kayu saat muncul.",
@@ -6367,5 +6366,6 @@
  "Poison Gland": "Kelenjar Racun",
  "Exploration": "Penjelajahan",
  "Ascend": "Pendakian",
- "New look: {name}": "Tampilan baru: {name}"
+ "New look: {name}": "Tampilan baru: {name}",
+ "Boss unlocked": "Bos terbuka"
 }
