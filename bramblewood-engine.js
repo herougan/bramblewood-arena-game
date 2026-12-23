@@ -4078,8 +4078,8 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
     if(dmg > 0 && atheistHalves(card, dmgType, attDef)){ dmg = dmg / 2; mods.push('resist'); } // Atheist (2026-10-16): magic bolts, Devilry / Ecclesia skills
     if(card.shocked>0){ dmg = dmg * 1.5; mods.push('shocked'); } // Shock applies to ranged/flat hits too
     // ENG10 (2026-10-26, owner on ENG9-6: "Armor stops arrows and spits too."): an arrow (Arrow, Fire / Ice Arrow, Twin Shot, Volley, Snipe, an
-    // Archer's or the Arrow action's) or a spit (Ember / Acid / Venom / Ice / Spark, Spitfire) loses the target's Armor as a swing does: Armor,
-    // Shell, the tide's, Prayer Ward and Shieldwall, cut by the shooter's Pierce. Magic and true damage still pass it; Missiles, Fireballs and the
+    // Archer's or the Arrow action's) or a spit (Ember / Acid / Venom / Ice / Spark, Spitfire) loses the target's Armor as a swing does: nominalArmorOf (every
+    // Armor source, ARMOR1 2026-12-23), cut by the shooter's Pierce. Magic and true damage still pass it; Missiles, Fireballs and the
     // other damage skills still pass it too (they are not shots).
     if(fo && fo.armor && dmg > 0 && !isMagicDmg(dmgType) && dmgType !== 'true' && !crush){ const ae = (attDef && attDef.effects) || {};
       const pierceN = (ae.pierce === true || ae.supreme || ae.pulverise) ? Infinity : (Number(ae.pierce)||0) + (Number(ae.perforate)||0);
