@@ -2,6 +2,9 @@
 - **Deck list** (board 22.4): a tile grid, 2 across on a phone. Each tile shows 4 cards with the Bramble as one of them; a plain star marks or sets the main deck. Share and Delete (two taps) by swiping left, or the tile's ⋯ on PC.
 - **Deck editor:** 🔍 Add cards jumps to the search and filters; pool cards are big (2 across on a phone). A 📊 Stats toggle (off by default) holds the averages and charts above the deck's cards. The broken bottom "Stats" button is gone.
 - **Suggest swap:** for the whole deck, or for one card by its ⇄. No AI: the game's own "clearly better" rule; never a leader; Swap, Next, Undo.
+## 2026-12-23: LORE0100 + SUBDROP1 (design, docs only)
+- The owner's Maps 0-100 arc is in the lore bible and the Maps 40-60 plan; seven places where today's cards disagree are items LORE0100-F1 to F7.
+- Clan tokens and boosters designed (docs/design/subdrop1-2026-12-23.md); nothing in the game changed yet.
 
 ## 2026-12-23 Package OWNER1223-CARD2 - card detail, the original improved
 - **Players:** a tap on the big card flips it slowly (Spin and Flip buttons gone; a booster's viewer keeps them). The Codex shows the base card with a Level toggle up to your highest unlocked level; a card you own, or a tap on a copy, shows that copy (level, socket, look). In a fight a tap on an opponent's unit opens their card. No dated designer notes; fewer boxes; centred on a phone.
