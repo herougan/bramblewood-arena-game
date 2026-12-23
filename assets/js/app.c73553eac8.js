@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '95ecf1de3ec2', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = 'f431448dd347', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -16628,8 +16628,8 @@ let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = nu
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true});
 function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
 function dopaFree(kind, j){
-  if(kind === 'level' && j && document.querySelector('.fxf-lvlh')) j.star = 2;
   if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
+  if(kind === 'level' && j && document.querySelector('.fxf-lvlh')) j.star = 2;
   const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
   const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
@@ -16637,7 +16637,7 @@ function dopaFree(kind, j){
   const free = ok && ![...document.querySelectorAll(sel)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
   if(kind !== 'level' || !j) return free;
   let packs = 1; try{ packs = packRevealQueue.length; }catch(e){}
-  if(!free || pl1XpPending || packs){ j.freeAt = 0; return false; }
+  if(!free || (pl1XpPending && Date.now() - pl1XpPending.at < 15000) || packs){ j.freeAt = 0; return false; }
   const now = performance.now(); j.freeAt = j.freeAt || now;
   return j.star !== 1 || now - j.freeAt > 1500;
 }
@@ -16701,7 +16701,7 @@ function dopa2LevelGot(from, to, got){
   for(let n = from; n <= to; n++) UI16_LOOK_KINDS.forEach(kind=> UI16_LOOKS[kind].forEach(o=>{ if(o.level === n) opens.push({icon: DOPA2_LOOK_ICON[kind] || '🎨', name: TX('ui.dopa2-look', {name: ui16LookName(kind, o.id)})}); }));
   if(!gifts.length && !opens.length) return false;
   const level = dopaFxLevel(), star = performance.now() - dopaXpHookAt < 100 && fxAtLeast('med') ? 1 : 0;
-  return dopaQueue('level', ()=> FX.V.levelGift({level, n: to, gifts, opens, labels: {head: TX('ui.res3-lt-level', {n: to})}, onOpen: opens.length ? ()=> openCharacterEditor() : null}), {star});
+  return dopaQueue('level', ()=> FX.V.levelGift({level, n: to, gifts, opens, labels: {head: TX('ui.res3-lt-level', {n: to})}, onOpen: opens.length ? ()=>{ if(!document.body.classList.contains('bw-in-match')) openCharacterEditor(); } : null}), {star});
 }
 function dopa2AchvStamp(ids, rush, done){
   if(!dopa2On('achvStamp')) return false;

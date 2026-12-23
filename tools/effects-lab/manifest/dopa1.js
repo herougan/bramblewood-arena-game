@@ -1,7 +1,7 @@
 // Package DOPA1 (2026-12-23, owner 07:37: "we need to perfect dopamine cycles ... getting items ... achievements, and of course, ranking up"): the three
 // reward moments built after the audit (docs/design/dopa1-audit-2026-12-23.md), bramblewood-fx-v.js section 10b (window.FX.V), key DP (labels start "DOPA1 ·").
 // Each play closes itself (a short dwell for the big rank-up). Frame strips: tools/dopa1_frames_2026_12_23.js.
-// 2026-12-24 (DOPA2): the reduced-motion keys were DPr / DPa / DPi, which the Lab upper-cases onto DPR / DPA / DPI (registered twice, lab-errors): DPX / DPY / DPZ.
+// 2026-12-24 (DOPA2): variant keys must differ in capitals, since the Lab upper-cases them (lab-errors); the reduced-motion keys are DPX / DPY / DPZ.
 (function(){
 const R = FXLAB.register, V = ()=> window.FX.V;
 // 2026-12-23 (DOPA1 review): literal ranks, not a copy of the game's rankForRating that could drift

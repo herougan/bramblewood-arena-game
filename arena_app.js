@@ -25456,8 +25456,8 @@ let dopaQ = [], dopaQT = null, dopaTap = null, dopaResultsAt = 0, dopaItems = nu
 if(typeof document !== 'undefined') document.addEventListener('pointerdown', e=>{ dopaTap = {x: e.clientX, y: e.clientY, t: performance.now()}; }, {capture: true, passive: true}); // where a claim was tapped
 function dopaFxLevel(){ const f = fxLevel(); return f === 'none' ? 'none' : reducedMotion() ? 'reduced' : f; }
 function dopaFree(kind, j){ // 2026-12-23 (DOPA1 review): the cheap checks first, so a moment queued before a fight does not scan the page every 400 ms
-  if(kind === 'level' && j && document.querySelector('.fxf-lvlh')) j.star = 2; // 2026-12-24 (DOPA2): its "Level N!" is up; the gifts follow it
   if(document.hidden || (window.FX && FX.V && FX.V.dopaState && FX.V.dopaState().open) || rel3MomentOn()) return false;
+  if(kind === 'level' && j && document.querySelector('.fxf-lvlh')) j.star = 2; // 2026-12-24 (DOPA2): its "Level N!" is up; the gifts follow it
   const card = document.querySelector('.winloss-card'), up = !!(card && card.getClientRects().length), inMatch = document.body.classList.contains('bw-in-match');
   dopaResultsAt = up ? (dopaResultsAt || performance.now()) : 0;
   const ok = kind === 'rank' ? (up ? performance.now() - dopaResultsAt > 2200 : !inMatch) : (!up && !inMatch);
@@ -25465,14 +25465,14 @@ function dopaFree(kind, j){ // 2026-12-23 (DOPA1 review): the cheap checks first
   const free = ok && ![...document.querySelectorAll(sel)].some(e=> !e.hidden && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
   if(kind !== 'level' || !j) return free;
   let packs = 1; try{ packs = packRevealQueue.length; }catch(e){} // (declared further down the file)
-  if(!free || pl1XpPending || packs){ j.freeAt = 0; return false; } // 2026-12-24 (DOPA2): after the map's XP bar and the packs the level gave
+  if(!free || (pl1XpPending && Date.now() - pl1XpPending.at < 15000) || packs){ j.freeAt = 0; return false; } // 2026-12-24 (DOPA2): after the map's XP bar (15 s at most, as packRevealReady) and the packs the level gave
   const now = performance.now(); j.freeAt = j.freeAt || now;
   return j.star !== 1 || now - j.freeAt > 1500; // FX.F's star shows within ~0.9 s of a free page; past 1.5 s it is not coming
 }
 // rank: the results' 2.2 s counts from now, not from the last fight. 2026-12-24 (DOPA2): a claim (the player's own tap) goes first; a non-blocking
 // moment showing steps aside for it (and plays again after it when it can)
 function dopaQueue(kind, play, extra){
-  if(kind === 'rank') dopaResultsAt = 0; if(dopaQ.length >= 6) return false;
+  if(kind === 'rank') dopaResultsAt = 0; if(dopaQ.length >= 6) return false; // (a claim's cut moment may take it to 7)
   const j = Object.assign({kind, play}, extra);
   if(kind === 'claim'){ dopaQ.unshift(j); const st = window.FX && FX.V && FX.V.dopaState ? FX.V.dopaState() : null;
     if(st && st.open && !st.plan.modal){ const cut = dopaCurJob; if(cut && DOPA_AGAIN.has(cut.kind)) dopaQ.splice(1, 0, cut); FX.V.dopaStop(); } }
@@ -25540,7 +25540,7 @@ function dopa2LevelGot(from, to, got){
   for(let n = from; n <= to; n++) UI16_LOOK_KINDS.forEach(kind=> UI16_LOOKS[kind].forEach(o=>{ if(o.level === n) opens.push({icon: DOPA2_LOOK_ICON[kind] || '🎨', name: TX('ui.dopa2-look', {name: ui16LookName(kind, o.id)})}); }));
   if(!gifts.length && !opens.length) return false;
   const level = dopaFxLevel(), star = performance.now() - dopaXpHookAt < 100 && fxAtLeast('med') ? 1 : 0;
-  return dopaQueue('level', ()=> FX.V.levelGift({level, n: to, gifts, opens, labels: {head: TX('ui.res3-lt-level', {n: to})}, onOpen: opens.length ? ()=> openCharacterEditor() : null}), {star});
+  return dopaQueue('level', ()=> FX.V.levelGift({level, n: to, gifts, opens, labels: {head: TX('ui.res3-lt-level', {n: to})}, onOpen: opens.length ? ()=>{ if(!document.body.classList.contains('bw-in-match')) openCharacterEditor(); } : null}), {star});
 }
 // an achievement claim (one row, or Claim all): the medals stamp, then rush(); done() redraws the page. False: the caller does both at once
 function dopa2AchvStamp(ids, rush, done){
