@@ -39,7 +39,19 @@ live.filter(c=> !LMP.isOutOfPlay(G, c)).forEach(c=>{ const b = GEN.baseLevel(c),
 // 2026-11-22 (TESTFIX9): known over-budget cards (stats are the owner's; the generator's best fit leaves them past N(L) at the levels listed). Measured on
 // the 11-22 build; Leopard Slug (NOC7 added Nocturnal, stats kept at 1/11) is among them. A card not listed, or listed but over at a new level, still fails.
 const KNOWN_OVER = {'fungal-colossus': [5, 7, 10], 'clownfish-scout': [7, 8, 9, 10], 'rootworm-colony': [4, 5, 7, 8, 9, 10], 'rot-swollen-carcass': [8], 'stonedrop-vulture': [7, 8, 10], 'goliath-broodmother': [4, 7],
-  'millipede-hauler': [4, 5, 7, 8, 10], 'meerkat-sentry': [7, 10], 'rimefire-salamander': [10], 'pincushion-urchin': [7, 8, 9, 10], 'leopard-slug': [4, 5, 7, 10], 'pumice-beetle': [8, 9, 10], 'praying-mantis-striker': [4, 5, 10]};
+  'millipede-hauler': [4, 5, 7, 8, 10], 'meerkat-sentry': [7, 10], 'rimefire-salamander': [10], 'pincushion-urchin': [7, 8, 9, 10], 'leopard-slug': [4, 5, 7, 10], 'pumice-beetle': [8, 9, 10], 'praying-mantis-striker': [4, 5, 10],
+  // 2026-12-19 (LVLCAP1-1, moved here from tests/lib/known-out-of-band.js 12-23 so the Level 1 checks still hold them): cards still over a cap at Levels 2-10 after the level-table re-fit (tools/budget3/fit_2026_12_03.js --keep-printed, Level 1 stats kept because the road plays them).
+  // No table-only fit exists for nine (snail-mail, field-crow, marula-elephant, hercules-beetle, amber-cicada, mosquito-cloud, ford-dragonfly, royal-flush-sea-slug, burrowing-owl: a printed-stat cut
+  // would move road fights); three are first listed on Maps 41+, not tuned yet (duckling-squadron, lyrebird-mimic, caddisfly-casemaker).
+  // 2026-12-23 (LVLCAP1-1, landed by FINISH1223): 29 re-fits kept back, since the road decks play these cards at their levels: all 51 re-fits took Maps 0-40 from 277 to 265 fights in band on
+  // seed 7300 and 268 to 263 on 9100 (GitHub runs 50450403092 / 50450404977 against 50452482934 / 50452485590); the 22 kept left every row the same (50453777437 / 50453779391).
+  'snail-mail': [5], 'field-crow': [7, 8, 9, 10], 'marula-elephant': [8], 'hercules-beetle': [5, 8, 10], 'amber-cicada': [4, 5, 6, 7, 9, 10], 'mosquito-cloud': [10],
+  'ford-dragonfly': [3, 4, 5, 6, 7, 8, 9, 10], 'royal-flush-sea-slug': [4, 6, 7, 8, 9], 'burrowing-owl': [4, 7, 8, 9, 10], 'duckling-squadron': [10], 'lyrebird-mimic': [6], 'caddisfly-casemaker': [4],
+  'sand-widow': [7], 'eagle-sharpshooter': [3, 10], 'howler-monkey': [7, 8, 10], 'cave-bat-swarm': [7, 10], 'owl-nightwatch': [4, 10], 'sulfur-cinder-moth': [10], 'plague-gnat-cloud': [2],
+  'gold-throated-acolyte': [4, 10], 'sunthroat-courier': [4, 10], 'crimson-wing-duelist-cadet': [7], 'cobalt-talon-skirmisher': [7], 'dominion-nestguard': [10], 'sunspire-envoy': [7],
+  'night-watchman': [5, 6, 7], 'upside-down-bat': [10], 'reef-admiral': [4], 'daily-post': [4], 'lantern-bearer': [7], 'hush-wing-spy': [3, 4, 5, 7, 10], 'ruby-throat-duelist': [4, 5, 8],
+  'riverside-peddler': [7], 'hummingbird-needler': [10], 'lions-mane-jelly': [7], 'dust-devil-kestrel': [8, 9, 10], 'razorbill': [7, 8, 10], 'anhinga-spearbird': [4, 5, 9, 10],
+  'swordbill-challenger': [7, 10], 'gannet-nestweaver': [10], 'cobalt-talon-honour-guard': [3]};
 // 2026-12-18 (TESTDEBT4): owner cards may sit outside the band (owner 12-06 11:30, refit.ownerCards: Bee Knight, Forager Ant ...), and road lifts / held-under cards are listed
 // with their decisions (BALROAD16-4, BUDGET11: tests/lib/known-out-of-band.js)
 const OWNC10 = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'pipeline', 'config.json'), 'utf8')).refit.ownerCards), KO10 = require('./lib/known-out-of-band.js');
