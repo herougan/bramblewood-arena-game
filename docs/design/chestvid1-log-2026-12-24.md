@@ -1,0 +1,33 @@
+# CHESTVID1 log (2026-12-24): chest-opening prototype videos
+
+Owner 12-24 02:35: "Create >10 videos of chests openings, each with different art, rolling type and special effects ... also suggest a few additional types of improving dopamine (like superbonk) and create vfx and mp4 so i can see."
+Branch chestvid1, worktree /home/claude/wt-chestvid1 (from 062003ad8). Outputs (not committed): /home/claude/out/chestvid1/.
+Not touched: arena_app.js, the engine, assemble_arena.py (a standalone lab in tools/chest-lab/).
+
+## Moment (one line)
+Twelve ways a chest can open, each its own chest, roll and payoff, so the owner can point at the ones to build.
+
+## Plan
+- tools/chest-lab/index.html?clip=ID: one 1280x720 canvas; each clip is a pure function of time (draw(t)), so the renderer steps the clock and every frame is repeatable. lab.js holds the shared parts (the game's chest sprite rows from FX.V CHEST3 with new palettes, rarity colours from RARITY_DEFS, card art from art/cards, Fluent emoji from assets/emoji/fluent.js, Baloo 2 / Nunito, glow sprites at quarter size, a closed-form particle helper, the game's synth primitives for sound).
+- tools/chest-lab/render.js: Playwright steps each clip at 30 fps, JPEG frames via canvas.toDataURL, the clip's cues rendered to a WAV in the page (the SoundKit's tone / sweep / fnoise maths), one ffmpeg encode (H.264, yuv420p, 1280x720, 30 fps). --stills for review frames. Run under tools/pipeline/locked.sh --class ui.
+- Matrix (no two share a chest, roll or payoff):
+
+| # | Chest | Roll | Big win | Pull |
+|---|---|---|---|---|
+| 01 | Iron-Bound | CS:GO reel | slow-mo near-miss, then upgrade | Iron Badger (Epic) -> Dragonscale Mail (Legendary) |
+| 02 | Gilded | 3x4 grid, 6 slots: rarity, then item | god rays | Blue Dragon (Legendary) |
+| 03 | Bramble | rarity ladder climb (a vine) | petal storm | Old Willow of the Ford (Legendary) |
+| 04 | Mimic | 3-reel slot machine | coin fountain | Gold jackpot |
+| 05 | Bone | dice (knucklebones) | lightning | Black Dragon (Ancient) |
+| 06 | Frost | scratch-off | aurora | White Dragon (Divine) |
+| 07 | Ember | wheel | fireworks | Red Dragon (Mythic) |
+| 08 | Crystal | memory board | foil shimmer sweep | Cathedral Eagle (Legendary, foil) |
+| 09 | Celestial | constellation | starfall | Starfall Owl (Legendary) |
+| 10 | Mushroom | plinko | spore confetti | Terraumbra (Unique) |
+| 11 | Tide / Coral | gacha capsule | rarity tide (screen-edge glow) | Fathom Leviathan (Legendary) |
+| 12 | Wooden | card fan flip | shockwave + hit-stop | Unicorn (Mythic) |
+
+- Dopamine extras (6): superbonk crit, escalating combo counter, streak flame meter, XP overflow fountain, loot magnet vacuum, set-complete slam.
+
+## Steps
+- 02:40 read the brief, CHEST3 log, DOPA1 / DOPA2, capture.js, edit.py, code-quality, style guide; picked the matrix and pulls (card art viewed).
