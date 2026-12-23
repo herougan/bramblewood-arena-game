@@ -6342,5 +6342,21 @@
  "No achievement matches these filters.": "Ningún logro coincide con estos filtros.",
  "Your copy": "Tu copia",
  "Opponent's card": "Carta rival",
- "See the base card": "Ver la carta base"
+ "See the base card": "Ver la carta base",
+ "Share": "Compartir",
+ "Share or delete {name}": "Compartir o eliminar {name}",
+ "Suggest swap": "Sugerir cambio",
+ "Suggest a swap for {name}": "Sugerir un cambio para {name}",
+ "Out": "Sale",
+ "In": "Entra",
+ "Swap": "Cambiar",
+ "Swapped. Save deck to keep it.": "Cambiado. Guarda el mazo para conservarlo.",
+ "No clearly better card to swap in.": "No hay una carta claramente mejor.",
+ "No more suggestions.": "No hay más sugerencias.",
+ "The new card is clearly stronger.": "La carta nueva es claramente más fuerte.",
+ "Stronger and ready sooner.": "Más fuerte y lista antes.",
+ "Stronger and fits your leader.": "Más fuerte y encaja con tu líder.",
+ "Gives your deck an answer to Flyers.": "Da respuesta contra los Voladores.",
+ "More of your deck is ready early.": "Más cartas listas pronto.",
+ "Replaces a card far below your deck's level.": "Sustituye una carta muy por debajo del nivel."
 }

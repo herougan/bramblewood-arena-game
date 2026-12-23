@@ -6343,5 +6343,21 @@
  "No achievement matches these filters.": "この条件に合う実績はありません。",
  "Your copy": "あなたのカード",
  "Opponent's card": "相手のカード",
- "See the base card": "基本カードを見る"
+ "See the base card": "基本カードを見る",
+ "Share": "共有",
+ "Share or delete {name}": "{name} を共有または削除",
+ "Suggest swap": "入れ替え提案",
+ "Suggest a swap for {name}": "{name} の入れ替えを提案",
+ "Out": "外す",
+ "In": "入れる",
+ "Swap": "入れ替える",
+ "Swapped. Save deck to keep it.": "入れ替えました。保存すると確定します。",
+ "No clearly better card to swap in.": "明らかに強いカードはありません。",
+ "No more suggestions.": "ほかの提案はありません。",
+ "The new card is clearly stronger.": "新しいカードのほうが明らかに強いです。",
+ "Stronger and ready sooner.": "より強く、早く出られます。",
+ "Stronger and fits your leader.": "より強く、リーダーと好相性です。",
+ "Gives your deck an answer to Flyers.": "飛行への対策になります。",
+ "More of your deck is ready early.": "早く出せるカードが増えます。",
+ "Replaces a card far below your deck's level.": "レベルが大きく劣るカードを入れ替えます。"
 }

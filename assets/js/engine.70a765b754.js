@@ -27794,7 +27794,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=61a4a75734", "es": "assets/lang/es.js?v=519ec22a5a", "fr": "assets/lang/fr.js?v=330d234a26", "id": "assets/lang/id.js?v=3805bbfa71", "it": "assets/lang/it.js?v=407609482a", "ja": "assets/lang/ja.js?v=6f715e5dc4", "ko": "assets/lang/ko.js?v=cb6f692e72", "pt": "assets/lang/pt.js?v=1303814426", "ta": "assets/lang/ta.js?v=be248d0efc", "tl": "assets/lang/tl.js?v=ce73e9b5f3", "zh-Hans": "assets/lang/zh-Hans.js?v=bad01748ab", "zh-Hant": "assets/lang/zh-Hant.js?v=9c60c0f8cc"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=73b48a6181", "es": "assets/lang/es.js?v=01a76be44c", "fr": "assets/lang/fr.js?v=427933a728", "id": "assets/lang/id.js?v=99968e81bb", "it": "assets/lang/it.js?v=0e066bd504", "ja": "assets/lang/ja.js?v=862f0a6019", "ko": "assets/lang/ko.js?v=2ae9c38052", "pt": "assets/lang/pt.js?v=3cf2eae22c", "ta": "assets/lang/ta.js?v=0d7bad2fc7", "tl": "assets/lang/tl.js?v=142b258359", "zh-Hans": "assets/lang/zh-Hans.js?v=dedbe59f97", "zh-Hant": "assets/lang/zh-Hant.js?v=cabf8d31a4"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -32726,6 +32726,30 @@ const TEXT =  {
   "ui.chest3-gilded": "Gilded Chest",
   "ui.chest3-bramble": "Bramble Chest",
   "ui.uiux1d2-fightn": "Fight {n} of {m}",
+  "ui.deck2-share": "Share",
+  "ui.deck2-edit": "Edit",
+  "ui.deck2-more": "Share or delete {name}",
+  "ui.deck2-stats": "Stats",
+  "ui.deck2-add-cards": "Add cards",
+  "ui.deck2-suggest": "Suggest swap",
+  "ui.deck2-suggest-for": "Suggest a swap for {name}",
+  "ui.deck2-out": "Out",
+  "ui.deck2-in": "In",
+  "ui.deck2-swap": "Swap",
+  "ui.deck2-next": "Next",
+  "ui.deck2-undo": "Undo",
+  "ui.deck2-swapped": "Swapped. Save deck to keep it.",
+  "ui.deck2-none": "No clearly better card to swap in.",
+  "ui.deck2-no-more": "No more suggestions.",
+  "ui.deck2-why-stronger": "The new card is clearly stronger.",
+  "ui.deck2-why-faster": "Stronger and ready sooner.",
+  "ui.deck2-why-leader": "Stronger and fits your leader.",
+  "ui.deck2-why-fix-flying": "Gives your deck an answer to Flyers.",
+  "ui.deck2-why-fix-slow": "More of your deck is ready early.",
+  "ui.deck2-why-fix-level": "Replaces a card far below your deck's level.",
+  "ui.deck2-my-decks": "My Decks",
+  "ui.deck2-make-main": "Make main deck",
+  "ui.deck2-rating": "Battle rating",
   "ui.card2-levels": "Level",
   "ui.card2-yours": "Your copy",
   "ui.card2-theirs": "Opponent's card",

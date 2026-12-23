@@ -2961,7 +2961,7 @@ function cheat2Boot(){
   try{ const ls = cheat2Ls(), raw = ls && ls.getItem(CHEAT2_SEALED[0]); if(raw) cheat2Rebase(JSON.parse(raw)); }catch(e){}
   cheat2SealCheck(); cheat2Clock(null);
 }
-const BUILD_ID = '39b160187285', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
+const BUILD_ID = 'bda37570a006', BUILD_CARD_HASH = 'be3896fb8e41e7486067a95ac1e199b418d732ab7a0edbb5d48bf5d44e57873f';
 try{ cheat2Boot(); }catch(e){}
 const VERSION_SEEN_KEY = 'bramblewood_version_checked_at';
 const VERSION_CHECK_MS = 20 * 60e3;
@@ -12152,6 +12152,7 @@ function deckMiniChartsHTML(counts){
   return `<figure class="dt-chart"><figcaption><i class="sw cost"></i>Cost <i class="sw wait"></i>Wait <small>cards per value</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cards by cost and by wait">${axis}${line(cost, 'cost')}${line(wait, 'wait')}</svg></figure>
     <figure class="dt-chart"><figcaption><i class="sw atk"></i>Attack by Wait <small>average</small></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Average attack at each wait">${axis}${bars}</svg></figure>`;
 }
+let deckStatsOn = false;
 function deckHeroBannerHTML(){
   const defs = getCardDefs();
   const castle = CHARACTER_DEFS[myCharacterId] || Object.values(CHARACTER_DEFS)[0];
@@ -12171,14 +12172,15 @@ function deckHeroBannerHTML(){
     </div>
     <div class="dt-info">
       <h2 class="dt-name" tabindex="0" role="button" title="Rename this deck" aria-label="Deck name: ${escapeAttr(active.name || 'My deck')}. Click to rename" data-rename-deck="${escapeAttr(active.id || '')}">${escapeHtml(active.name || 'My deck')}<span class="dt-edit" aria-hidden="true">✎</span></h2>
-      <div class="dt-name-row"><button type="button" class="dt-info-tip" title="${info}" aria-label="Deck details: ${info}" data-deckinfo="${info}">ℹ️ Details</button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
+      <div class="dt-name-row"><button type="button" class="dt-info-tip dt-stats-btn" data-deck-stats aria-pressed="${deckStatsOn}">📊 ${escapeHtml(TX('ui.deck2-stats'))}</button>${total!==DECK_SIZE ? `<span class="dt-short">⚠ ${total}/${DECK_SIZE} cards</span>` : ''}</div>
+      ${deckStatsOn ? `<div class="dt-stats-sec"><div class="dt-name-row"><button type="button" class="dt-info-tip" title="${info}" aria-label="Deck details: ${info}" data-deckinfo="${info}">ℹ️ Details</button></div>
       <div class="ds-arch">${sig.archetypes.length ? sig.archetypes.map(a=> `<span class="ds-arch-chip">${escapeHtml(a)}</span>`).join('') : '<span class="ds-arch-chip is-mixed">Mixed</span>'}</div>
       <div class="dt-stats">
         <span><b>${sig.avgAtk}</b><small>⚔ avg attack</small></span>
         <span><b>${sig.avgHp}</b><small>❤ avg health</small></span>
         <span><b>${sig.avgCost}</b><small>🪵 avg cost</small></span>
       </div>
-      <details class="dt-charts-fold" ${window.innerWidth > 700 ? 'open' : ''}><summary>📊 ${escapeHtml(TX('ui.rel2-charts'))}</summary><div class="dt-charts">${deckMiniChartsHTML(d.counts)}</div></details>${''  }
+      <details class="dt-charts-fold" open><summary>📊 ${escapeHtml(TX('ui.rel2-charts'))}</summary><div class="dt-charts">${deckMiniChartsHTML(d.counts)}</div></details>${''  }</div>` : ''}
       ${hero ? `<div class="dt-hero">🦸 <b>${escapeHtml(hero.name)}</b> rides with this deck · Lv ${heroLevelOf(hero).level}</div>` : ''}
     </div>
   </div>`;
@@ -12201,6 +12203,7 @@ function startDeckRename(el, deckId, after){
   inp.addEventListener('click', e=> e.stopPropagation());
 }
 function wireDeckTop(){
+  { const st = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(st) st.onclick = ()=>{ deckStatsOn = !deckStatsOn; refreshDeckHeroBanner(); const n = document.querySelector('#deckHeroBanner [data-deck-stats]'); if(n) n.focus({preventScroll: true}); }; }
   document.querySelectorAll('#deckHeroBanner [data-loadout]').forEach(b=> b.addEventListener('click', ()=> openLoadoutPicker(b.dataset.loadout)));
   const nm = document.querySelector('#deckHeroBanner [data-rename-deck]');
   if(nm){ nm.addEventListener('click', ()=> startDeckRename(nm, nm.dataset.renameDeck));
@@ -12898,26 +12901,6 @@ function deckTypeEmojisHTML(d, sig){
     return best ? {a, icon: best.icon} : null; }).filter(Boolean);
   return icons.length ? `<div class="dmp-types" aria-hidden="true">${icons.map(x=> `<span class="dmp-type-emo" title="${escapeAttr(x.a)}">${escapeHtml(x.icon)}</span>`).join('')}</div>` : '';
 }
-function deckMediumPreviewHTML(d){
-  const defs = getCardDefs();
-  const castle = CHARACTER_DEFS[d.characterId] || CHARACTER_DEFS.castle;
-  const leader = d.leaderId && defs[d.leaderId];
-  const sig = deckSignature(d), total = deckTotal(d.counts||{});
-  const tot = Object.entries(d.counts||{}).reduce((a, [id, n])=>{ const c = defs[id]; if(c && n > 0){ a.atk += (c.attack||0) * n; a.hp += (c.health||0) * n; } return a; }, {atk:0, hp:0});
-  const leaderBg = leader && leader.art ? `background-image:url(${leader.art})` : '';
-  return `<div class="deck-medium-preview ${d.id===mainDeckId?'is-main':''}" data-deckid="${d.id}">
-    <div class="dmp-bg" aria-hidden="true">
-      <div class="dmp-castle ${castle && castle.art ? 'has-art' : ''}" title="${escapeAttr((castle ? castle.name : 'Bramble') + ' · Lv ' + castleLevelOf(castle && castle.id))}"${castle && castle.art ? ` style="background-image:url(${castle.art})"` : ''}>${castle && castle.art ? '' : `<span>${castle ? castle.icon || '🏰' : '🏰'}</span>`}</div>
-      <div class="dmp-leader ${leader && leader.art ? 'has-art' : ''}" title="${escapeAttr(leader ? 'Leader: ' + leader.name : 'No leader')}" style="${leaderBg}">${leader && !leader.art ? `<span>${leader.icon||'👑'}</span>` : ''}</div>
-    </div>
-    ${deckTypeEmojisHTML(d, sig)  }
-    ${d.id===mainDeckId ? `<div class="dmp-main-ribbon"><b>★ ${escapeHtml(TX('ui.ui4-main-deck'))}</b><small>${escapeHtml(TX('ui.ui4-main-deck-sub'))}</small></div>` : ''  }
-    <div class="dmp-top"><b class="dmp-name">${escapeHtml(d.name)}</b></div>
-    <div class="dmp-foot">
-      <span class="dmp-meta"><span class="dmp-rating" title="Battle rating: how strong this deck plays overall">⚔ ${mainDeckLevel(d.counts||{}, d.leaderId)}</span><span class="dmp-tot" title="Total Attack of the cards in this deck">🗡️ ${tot.atk}</span><span class="dmp-tot" title="Total Health of the cards in this deck">❤️ ${tot.hp}</span>${total===DECK_SIZE ? '' : `<span class="short" title="A deck needs exactly ${DECK_SIZE} cards to play">🃏 ${total}/${DECK_SIZE}</span>`}${sig.archetypes.slice(0, 2).map(a=> `<span>${escapeHtml(a)}</span>`).join('')}</span>
-    </div>
-  </div>`;
-}
 function deckShowcaseHTML(d, opts){
   opts = opts || {};
   const defs = getCardDefs();
@@ -13163,7 +13146,7 @@ function renderPlay(){
         </div>
       </div>
       <div id="playSubBody"></div>`;
-    root.querySelectorAll('[data-playtab]').forEach(b=> b.addEventListener('click', ()=>{ playSubTab = b.getAttribute('data-playtab'); playerStatsOpen = false; if(playSubTab!=='conquest') exitConquestImmersive(); renderPlay(); }));
+    root.querySelectorAll('[data-playtab]').forEach(b=> b.addEventListener('click', ()=>{ playSubTab = b.getAttribute('data-playtab'); if(playSubTab!=='conquest') exitConquestImmersive(); renderPlay(); }));
     root.querySelectorAll('.play-subtabs .tab-btn').forEach(b=> b.setAttribute('aria-selected', String(b.getAttribute('data-playtab')===playSubTab)));
     refreshPageBar('play');
     const conquestTabBtn = root.querySelector('[data-playtab="conquest"]');
@@ -13191,17 +13174,14 @@ function renderPlay(){
   }
   renderMatchUI();
 }
-let playerStatsOpen = false;
 let deckPoolFilters = {q:'', arch:'', kind:'', lvl:'', sort:'cost'};
 let battleLogOpen = (()=>{ try{ return localStorage.getItem('bramblewood_battlelog_open') === '1'; }catch(e){ return false; } })();
 function renderPlayerSubTab(body){
-  if(playerStatsOpen){ renderPlayerStatsSubpage(body); return; }
   const defs = getCardDefs();
   const archetypes = [...new Set(getDraftableIds().flatMap(id=>archetypesOf(defs[id])))].sort();
   body.innerHTML = `
     <div class="panel deckbuilder-panel">
       ${deckHeroBannerHTML()}
-      <h2>🃏 Your Loadout</h2><p class="panel-sub">${REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch')) : 'Click a card to add a copy; <b>Shift+click</b> (or right-click, or its − corner) takes one out. Press 💾 Save deck to keep your changes.'}</p>
       ${''  }
       <!-- 2026-09-20, per explicit request ("the 20/20 cards label and warning should be just
            above the deck preview"): this used to sit up in the panel-sub line right under the
@@ -13211,7 +13191,10 @@ function renderPlayerSubTab(body){
       ${'' 
 }
       <div class="deck-count-row"><p class="panel-sub deck-count-line"><span id="myDeckSizeBadge">${deckSizeBadgeHTML(myDeckCounts)}</span></p>${deckDraftOn ? deckSaveBarHTML() : ''}</div>
+      <div class="deck-do"><button type="button" class="btn small primary" id="deckFindBtn">🔍 ${escapeHtml(TX('ui.deck2-add-cards'))}</button><button type="button" class="btn small" id="deckSwapBtn">⇄ ${escapeHtml(TX('ui.deck2-suggest'))}</button></div>${''  }
       <div class="deck-list-mini" id="myDeckList"></div>
+      <h3 class="deck-add-head" id="deckAddHead">${escapeHtml(TX('ui.deck2-add-cards'))}</h3>
+      <p class="panel-sub deck-add-help">${REL2_TOUCH ? escapeHtml(TX('ui.rel2-deck-help-touch')) : 'Click a card to add a copy; <b>Shift+click</b> (or right-click, or its − corner) takes one out. Press 💾 Save deck to keep your changes.'}</p>
       <div class="codex-toolbar deck-toolbar">
         <input data-text-filter autocomplete="off" id="deckSearch" type="text" placeholder="🔍 Search card name…">
         ${cfBarHTML(deckCfState, 'dk', defs)  }
@@ -13222,9 +13205,7 @@ function renderPlayerSubTab(body){
       </div>
       <div class="pool-grid" id="myDeckPool"></div>
     </div>
-    <div class="panel player-stats-cta" style="text-align:center;">
-      <button class="btn primary" id="openPlayerStatsBtn">📊 Stats</button>
-    </div>`;
+`;
   stickyControls('camp', ['deckSearch', 'deckKindFilter', 'deckLevelFilter']);
   renderMyDeckPanels();
   wireCardTileFlourish(body);
@@ -13240,7 +13221,8 @@ function renderPlayerSubTab(body){
   document.getElementById('deckLevelFilter').addEventListener('change', renderMyDeckPanels);
   { const sh = document.getElementById('neShiftHint'); if(sh) sh.addEventListener('click', ()=>{ neShowLimits = !neShowLimits; sh.classList.toggle('is-on', neShowLimits); sh.setAttribute('aria-pressed', neShowLimits); const pool = document.getElementById('myDeckPool'); if(pool) pool.classList.toggle('ne-show-limits', neShowLimits); }); }
   { const sb = document.getElementById('deckStackFx'); if(sb) sb.addEventListener('click', ()=>{ deckStackTreatments = !deckStackTreatments; try{ localStorage.setItem('bramblewood_deck_stackfx', deckStackTreatments ? 'stacked' : 'apart'); }catch(e){} sb.textContent = deckStackTreatments ? '🗂 Finishes stacked' : '🗂 Finishes apart'; sb.setAttribute('aria-pressed', deckStackTreatments); renderMyDeckPanels(); }); }
-  document.getElementById('openPlayerStatsBtn').addEventListener('click', ()=>{ playerStatsOpen = true; renderPlay(); });
+  document.getElementById('deckFindBtn').addEventListener('click', ()=>{ const q = document.getElementById('deckSearch'); document.getElementById('deckAddHead').scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); q.focus({preventScroll: true}); });
+  document.getElementById('deckSwapBtn').addEventListener('click', ()=> openDeckSwapSheet(null));
   wireDeckTop();
   wireDeckListDrop();
 }
@@ -13266,56 +13248,6 @@ function wireDeckListDrop(){
     renderMyDeckPanels();
     try{ vis4CapTip(defId, myDeckCounts, '#myDeckList'); }catch(e){}
   });
-}
-function renderPlayerStatsSubpage(body){
-  const s = loadMatchStats();
-  const winPct = s.played ? Math.round((s.wins/s.played)*100) : 0;
-  const progress = ensureTutorialMarkersComplete(loadConquestProgress());
-  const allNodes = CONQUEST_MAPS.flatMap(m=>m.nodes).filter(n=>n.kind!=='tutorial');
-  const totalNodes = allNodes.length;
-  const tutorialIds = CONQUEST_MAPS.flatMap(m=> m.nodes.filter(n=>n.kind==='tutorial').map(n=> conquestNodeId(m.id, n.key)));
-  const clearedNodes = progress.completed.filter(id=> !tutorialIds.includes(id)).length;
-  const mapsFullyCleared = CONQUEST_MAPS.filter(m=> m.nodes.some(n=> n.kind!=='tutorial') && m.nodes.filter(n=>n.kind!=='tutorial').every(n=> progress.completed.includes(conquestNodeId(m.id, n.key)))).length;
-  const raidBossesTotal = allNodes.filter(n=>n.kind==='raidboss').length;
-  const raidBossesUnlocked = progress.raidUnlocked.length;
-  const bramble = CHARACTER_DEFS[myCharacterId] || CHARACTER_DEFS['castle'];
-  const streakLabel = s.curStreak>0 ? `${s.curStreak} ${s.curStreakType==='win'?'🔥 Win':'💧 Loss'} streak` : '—';
-  body.innerHTML = `
-    <div class="panel">
-      <h2>📊 Player Stats</h2><p class="panel-sub">Tracked locally in your browser, across all vs-AI matches.</p>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${s.played}</div><div class="stat-lbl">Matches</div></div>
-        <div class="stat-box"><div class="stat-num">${s.wins}</div><div class="stat-lbl">Wins</div></div>
-        <div class="stat-box"><div class="stat-num">${s.losses}</div><div class="stat-lbl">Losses</div></div>
-        <div class="stat-box"><div class="stat-num">${s.draws}</div><div class="stat-lbl">Draws</div></div>
-        <div class="stat-box"><div class="stat-num">${winPct}%</div><div class="stat-lbl">Win rate</div></div>
-      </div>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${streakLabel}</div><div class="stat-lbl">Current streak</div></div>
-        <div class="stat-box"><div class="stat-num">${s.bestWinStreak}</div><div class="stat-lbl">Best win streak</div></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>🗺️ Conquest Progress</h2>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${clearedNodes}/${totalNodes}</div><div class="stat-lbl">Nodes cleared</div></div>
-        <div class="stat-box"><div class="stat-num">${mapsFullyCleared}/${CONQUEST_MAPS.length}</div><div class="stat-lbl">Maps fully cleared</div></div>
-        <div class="stat-box"><div class="stat-num">${raidBossesUnlocked}/${raidBossesTotal}</div><div class="stat-lbl">Raid Bosses unlocked</div></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>🌿 Current Loadout</h2>
-      <div class="player-stats-row">
-        <div class="stat-box"><div class="stat-num">${bramble.icon} ${bramble.name}</div><div class="stat-lbl">Bramble</div></div>
-        <div class="stat-box"><div class="stat-num">${deckTotal(myDeckCounts)}/${DECK_SIZE}</div><div class="stat-lbl">Deck size</div></div>
-      </div>
-    </div>
-    <div class="panel" style="text-align:center; display:flex; gap:10px; justify-content:center;">
-      ${backBtnHTML('statsBackBtn', 'Back')}
-      <button class="btn ghost" id="statsExitBtn">Exit</button>
-    </div>`;
-  document.getElementById('statsBackBtn').addEventListener('click', ()=>{ playerStatsOpen = false; renderPlay(); });
-  document.getElementById('statsExitBtn').addEventListener('click', goHome);
 }
 const GAUNTLET_GOAL = 10;
 const GAUNTLET_STREAK_KEY = 'bramblewood_gauntlet_streak_v1';
@@ -20534,7 +20466,7 @@ function openDungeonsFromKey(){
   if(!dailyDungeonsOpen() && !tabOpen('raid')) return;
   if(nav4Of(currentTab) === 'dungeons') return;
   try{ SoundKit.woodKnock(); }catch(e){}
-  playSubTab = dailyDungeonsOpen() ? 'dungeons' : 'raid'; try{ playerStatsOpen = false; }catch(e){} try{ exitConquestImmersive(); }catch(e){}
+  playSubTab = dailyDungeonsOpen() ? 'dungeons' : 'raid'; try{ exitConquestImmersive(); }catch(e){}
   if(currentTab !== 'play') switchTab('play'); else renderPlay();
 }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('.dungeon-key-btn'); if(b){ e.preventDefault(); openDungeonsFromKey(); } });
@@ -21410,12 +21342,12 @@ function starterDeckCardIds(){
   ['starterShared', 'starterOtters', 'starterHummingbirds', 'starterBoth', 'starterFiller'].forEach(k=> Object.keys(cfg[k] || STARTER_CFG_DEFAULT[k] || {}).forEach(id=> out.add(id)));
   return out;
 }
-function swapOutAllowed(outId, newId){
+function swapOutAllowed(outId, newId, chosen){
   const defs = getCardDefs(), o = defs[outId], d = defs[newId]; if(!o || !d || outId === newId || o.isLeader || o.hero) return false;
   if(swapRarityIndex(o.rarity) > swapRarityIndex(d.rarity)) return false;
   { const after = Object.assign({}, myDeckCounts); after[outId] = (after[outId]||0) - 1; if(deckRankBlockFor(after, newId, defs, deckLeaderIds())) return false; }
   if((myDeckCounts[newId]||0) >= deckCopyLimit(newId, defs)) return false;
-  return starterDeckCardIds().has(outId) || (o.attack||0) + (o.health||0) <= 3 || o.rarity === 'starter' || o.rarity === 'basic' || !!o.tutorial;
+  return !!chosen || starterDeckCardIds().has(outId) || (o.attack||0) + (o.health||0) <= 3 || o.rarity === 'starter' || o.rarity === 'basic' || !!o.tutorial;
 }
 function weakestDeckCard(exceptId, opts){
   const defs = getCardDefs(), ids = Object.keys(myDeckCounts).filter(k=> myDeckCounts[k] > 0 && defs[k] && k !== exceptId && !defs[k].isLeader && (!exceptId || (swapOutAllowed(k, exceptId) && swapClearlyBetter(defs[exceptId], defs[k], opts))));
@@ -21452,6 +21384,37 @@ function swapClearlyBetter(d, o, opts){
   return strictlyDominates(d, o) || a - b >= Math.max(1, b * SWAP_CLEAR_MARGIN);
 }
 function swapOptsFor(item){ return item && item.teach === 'lumber' ? {anyCost: true, legacy: true} : item && item.forced ? {legacy: true} : null; }
+function deckSwapSuggestion(outId, skip){
+  const defs = getCardDefs();
+  const pool = getDraftableIds().filter(id=> defs[id] && !defs[id].locked && ownedForDeck(id) && (!(defs[id].cost > 0) || pitchingUnlocked()) && !pl1SwapNeverOffer(id, defs));
+  return window.BramblewoodDeckCheck.suggest(myDeckCounts, pool, {defs, swapClearlyBetter, swapOutAllowed: (o, i)=> swapOutAllowed(o, i, !!outId), strength: swapStrength,
+    eligible: swapEligibleDef, copyLimit: id=> deckCopyLimit(id, defs), costBracket: swapCostBracket, levelOf: getCardLevel, leaderId: myLeaderId, only: outId}, skip);
+}
+function deckSwapApply(s){
+  const was = [s.out, s.in].map(id=> ({id, n: myDeckCounts[id] | 0, picks: deckCopyPicks(id)}));
+  myDeckCounts[s.out]--; if(myDeckCounts[s.out] <= 0) delete myDeckCounts[s.out];
+  myDeckCounts[s.in] = (myDeckCounts[s.in] | 0) + 1;
+  setDeckCopyPicks(s.out, was[0].picks.slice(0, myDeckCounts[s.out] | 0));
+  saveMyDeck(); renderMyDeckPanels();
+  return ()=>{ was.forEach(w=>{ if(w.n) myDeckCounts[w.id] = w.n; else delete myDeckCounts[w.id]; setDeckCopyPicks(w.id, w.picks); }); saveMyDeck(); renderMyDeckPanels(); };
+}
+function openDeckSwapSheet(outId){
+  const el = document.createElement('div'); el.className = 'deck-swap'; const skip = [];
+  const card = (id, cls, label)=> `<figure class="ds2-card ${cls}"><figcaption>${escapeHtml(label)}</figcaption>${cardTileHTML(getCardDefs()[id], {inPlay:true, size:'full'})}</figure>`;
+  const pair = s=> `<div class="ds2-pair">${card(s.out, 'is-out', TX('ui.deck2-out'))}<span class="ds2-arrow" aria-hidden="true">→</span>${card(s.in, 'is-in', TX('ui.deck2-in'))}</div>`;
+  const btn = (act, key, cls)=> `<button type="button" class="btn ${cls}" data-ds="${act}">${escapeHtml(TX(key))}</button>`;
+  let cur = null, undo = null;
+  const draw = ()=>{ cur = deckSwapSuggestion(outId, skip);
+    el.innerHTML = cur.none ? `<p class="ds2-why">${escapeHtml(TX(skip.length ? 'ui.deck2-no-more' : 'ui.deck2-none'))}</p>`
+      : pair(cur) + `<p class="ds2-why">${escapeHtml(TX('ui.deck2-why-' + cur.reason))}</p><div class="ds2-acts">${btn('swap', 'ui.deck2-swap', 'primary')}${btn('next', 'ui.deck2-next', '')}</div>`; };
+  el.addEventListener('click', e=>{ const b = e.target.closest('[data-ds]'); if(!b) return; const act = b.dataset.ds;
+    if(act === 'next'){ skip.push(cur.key); draw(); }
+    else if(act === 'swap'){ undo = deckSwapApply(cur); el.innerHTML = pair(cur) + `<p class="ds2-why" role="status">✓ ${escapeHtml(TX('ui.deck2-swapped'))}</p><div class="ds2-acts">${btn('undo', 'ui.deck2-undo', '')}</div>`; }
+    else if(act === 'undo'){ undo(); draw(); }
+    const f = el.querySelector('[data-ds]'); if(f) f.focus(); });
+  draw();
+  return bwSheet({title: TX('ui.deck2-suggest'), body: el});
+}
 function swapEligibleDef(d){ return !!(d && !d.token && !d.test && !d.hero && !d.isLeader && !isEggRewardCard(d)   && (!d.cardType || d.cardType === 'unit') && d.id !== 'wandering-traveller' && typeof d.attack === 'number' && (d.health || 0) > 0); }
 function dominatedDeckCard(id){
   const defs = getCardDefs(), d = defs[id]; if(!swapEligibleDef(d)) return null;
@@ -28989,6 +28952,7 @@ function ui35PoolTileHTML(id, defs){
   const tip = d.name + (owned === Infinity ? '' : ' \u00b7 ' + TX('ui.ui35-pool-left', {left, owned})) + ' \u00b7 ' + TX('ui.ui35-pool-how');
   return `<button type="button" class="ui35-pool-tile${full ? ' is-spent ne-full' : ''}${(myDeckCounts[id] | 0) > 0 ? ' has-in' : ''}" draggable="true" data-defid="${escapeAttr(id)}" title="${escapeAttr(tip)}" aria-label="${escapeAttr(d.name + (owned === Infinity ? '' : ', ' + TX('ui.ui35-pool-left', {left, owned})))}">${cardChipHTML(d, {noDefid: true})}<b class="ui35-n">\u00d7${left === Infinity ? '\u221e' : left}</b></button>`;
 }
+function deckSwapCornerHTML(id, d){ return swapEligibleDef(d) && id !== myLeaderId ? `<button type="button" class="dchip-swap" data-swap="${id}" aria-label="${escapeAttr(TX('ui.deck2-suggest-for', {name: d.name}))}" title="${escapeAttr(TX('ui.deck2-suggest-for', {name: d.name}))}">⇄</button>` : ''; }
 function renderMyDeckPanels(){
   const defs = getCardDefs();
   const searchEl = document.getElementById('deckSearch');
@@ -29008,6 +28972,7 @@ function renderMyDeckPanels(){
     const looks = deckLooksFor(id), plainN = n - deckLookCount(looks);
     const chip = (look, k)=> compact ? ui35DeckChipHTML(id, defs[id], look, k) : `<span class="dchip deck-stack ${look ? 'is-look' : ''}" draggable="true" data-defid="${id}" ${look ? `data-look="${escapeAttr(look)}" style="${lookStyle(id, look)}"` : ''} title="${escapeAttr(defs[id].name + (look ? ' (' + lookLabel(id, look) + ')' : ''))} ×${k}: click to add one, Shift+click to take one out">${stackHTML(cardTileHTML(defs[id], {inPlay:true, extraClass: lookTileClass(id, look), size:'full'  }), k, '×' + k)}${look ? `<span class="look-tag" aria-hidden="true">${look === 'shiny' ? '✦' : '🎨'}</span>` : ''}<button type="button" class="dchip-minus" data-minus="${id}" ${look ? `data-minus-look="${escapeAttr(look)}"` : ''} aria-label="Take one ${escapeAttr(defs[id].name)} out" title="Take one out">−</button></span>`;
     return (plainN > 0 ? chip('', plainN) : '') + Object.keys(looks).map(k=> chip(k, looks[k])).join(''); }).join('') || '<span class="empty-hint">No cards yet — add some below.</span>';
+  listEl.querySelectorAll('.dchip:not(.is-look)').forEach(el=> el.insertAdjacentHTML('beforeend', deckSwapCornerHTML(el.dataset.defid, defs[el.dataset.defid])));
   const baseSort = cfSort;
   const sortFn = (a,b)=>{ if(lvlMode==='sort'){ const d = (myCardLevels[b]||0) - (myCardLevels[a]||0); if(d) return d; } return baseSort(a, b); };
   const allIds = (defs[HERO_ID] ? [HERO_ID] : []).concat(getDraftableIds())
@@ -29038,7 +29003,7 @@ function renderMyDeckPanels(){
       deckCardClick({}, id, myDeckCounts, '#myDeckPool', '#myDeckList', ()=>{ const p = deckCopyPicks(id).filter(u=> u !== uid); p.push(uid); setDeckCopyPicks(id, p.slice(-(myDeckCounts[id] | 0)));
         if(c.shiny){ const lk = deckLooksFor(id); if((lk.shiny | 0) < (myDeckCounts[id] | 0)) setDeckLook(id, 'shiny', +1); } after(); }, true); };
     document.querySelectorAll('#myDeckList .dchip').forEach(el=>{ const id = el.getAttribute('data-defid'), look = el.getAttribute('data-look');
-      el.addEventListener('click', e=>{ if(e.target.closest('.dchip-minus')){ e.stopPropagation(); if(look) lookClick({shiftKey:true}, id, look); else deckCardClick({shiftKey:true}, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); return; } if(look) lookClick(e, id, look); else deckCardClick(e, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); });
+      el.addEventListener('click', e=>{ if(e.target.closest('.dchip-swap')){ e.stopPropagation(); openDeckSwapSheet(id); return; } if(e.target.closest('.dchip-minus')){ e.stopPropagation(); if(look) lookClick({shiftKey:true}, id, look); else deckCardClick({shiftKey:true}, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); return; } if(look) lookClick(e, id, look); else deckCardClick(e, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); });
       el.addEventListener('contextmenu', e=>{ e.preventDefault(); if(look) lookClick({shiftKey:true}, id, look); else deckCardClick({shiftKey:true}, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true); }); });
     document.querySelectorAll('#myDeckPool .ui35-pool-tile').forEach(el=>{ const id = el.getAttribute('data-defid');
       el.addEventListener('click', e=> deckCardClick(e, id, myDeckCounts, '#myDeckPool', '#myDeckList', fast(id), true));
@@ -30061,7 +30026,7 @@ function renderMatchUI(){
          concretely, the actual thing poking off the bottom of the screen in every real match
          screenshot taken while investigating that report: a permanent, always-expanded panel of
          scrolling text below everything else a player actually interacts with each turn. Made it
-         collapsed by default (battleLogOpen, same toggle pattern playerStatsOpen already uses
+         collapsed by default (battleLogOpen, a module-level flag
          elsewhere in this file) — the header is now a real button that expands it back open on
          request, same information, just not claiming permanent screen space nobody asked for. The
          underlying #battleLog div and its content are untouched either way (renderLogLine still
@@ -46229,11 +46194,7 @@ function renderDeckSectionInner(){
     const mm = document.getElementById('deckMakeMainBtn');
     if(mm) mm.addEventListener('click', ()=>{ if(deckDirty) commitDeckDraft(); setMainDeck(deckEditingId); SoundKit.codeImport && SoundKit.codeImport(); renderDeckSection(); });
     document.getElementById('deckManageBtn').addEventListener('click', ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; renderDeckSection(); }));
-    { const del = document.getElementById('deckDeleteBtn');
-      del.addEventListener('click', ()=>{ if(myDecks.length <= 1){ showToast(TX('ui.ui51-deck-delete-only'), 'warn'); return; }
-        if(!del.dataset.armed){ del.dataset.armed = '1'; del.textContent = TX('ui.ui51-deck-delete-again'); setTimeout(()=>{ if(del.isConnected){ delete del.dataset.armed; del.textContent = '🗑 ' + TX('ui.ui51-deck-delete'); } }, 4000); return; }
-        const d = myDecks.find(x=> x.id === deckEditingId), name = d ? d.name : ''; discardDeckDraft(); endDeckDraft();
-        if(deleteDeck(deckEditingId)){ showToast(TX('ui.ui51-deck-deleted', {name}), 'ok'); deckEditingId = null; deckShowList = true; renderDeckSection(); } }); }
+    armDeckDelete(document.getElementById('deckDeleteBtn'), deckEditingId, ()=>{ deckEditingId = null; deckShowList = true; renderDeckSection(); }, ()=>{ discardDeckDraft(); endDeckDraft(); });
     pageBackOverride = ()=> deckLeaveGuard(()=>{ endDeckDraft(); deckEditingId = null; deckShowList = true; deckHeroView = false; renderDeckSection(); });
     renderPlayerSubTab(document.getElementById('deckBuilderBody'));
     { const sv = document.getElementById('deckSaveBtn'), dc = document.getElementById('deckDiscardBtn');
@@ -46265,12 +46226,61 @@ function renderDeckSectionInner(){
   if(deckSubTab==='sim'){ body.innerHTML = '<div id="view-sim"></div>'; renderSim(); return; }
   renderDeckListTab(body);
 }
-let deckListView = 'medium';
+function dlFourCards(d, defs){
+  const counts = d.counts || {}, lead = d.leaderId && defs[d.leaderId] ? d.leaderId : null;
+  const rest = Object.keys(counts).filter(id=> counts[id] > 0 && defs[id] && id !== lead).sort((a, b)=> counts[b] - counts[a] || swapStrength(defs[b]) - swapStrength(defs[a]) || a.localeCompare(b));
+  return (lead ? [lead] : []).concat(rest).slice(0, 3);
+}
+function dlTileHTML(d){
+  const defs = getCardDefs(), main = d.id === mainDeckId, total = deckTotal(d.counts||{}), leader = d.leaderId && defs[d.leaderId];
+  const ch = CHARACTER_DEFS[d.characterId] || CHARACTER_DEFS.castle, lc = castleLeveled(ch, castleLevelOf(ch.id));
+  const cards = [matchCastleTileHTML(lc, lc.health, lc.health, 'preview', '')].concat(dlFourCards(d, defs).map(id=> cardTileHTML(defs[id], {inPlay:true})));
+  const four = [0, 1, 2, 3].map(i=> `<span class="dl-c${i ? '' : ' is-bramble'}">${cards[i] || '<i class="dl-blank"></i>'}</span>`).join('');
+  const star = TX(main ? 'ui.ui4-main-deck' : 'ui.deck2-make-main');
+  return `<div class="dl-row ${main ? 'is-main' : ''}" data-deckrow="${escapeAttr(d.id)}">
+    <div class="dl-acts"><button type="button" data-dl-share>📤 ${escapeHtml(TX('ui.deck2-share'))}</button><button type="button" class="dl-del" data-dl-del>🗑 ${escapeHtml(TX('ui.ui51-deck-delete'))}</button></div>
+    <div class="dl-face">
+      <button type="button" class="dl-open" data-editdeck="${escapeAttr(d.id)}" aria-label="${escapeAttr((main ? TX('ui.ui4-main-deck') + ': ' : '') + TX('ui.deck2-edit') + ' ' + d.name)}">
+        <b class="dl-name">${escapeHtml(d.name)}</b>
+        <span class="dl-four" aria-hidden="true">${four}</span>
+        <span class="dl-meta">${total === DECK_SIZE ? `<span>🃏 ${total}/${DECK_SIZE}</span>` : `<em class="dl-short">🃏 ${total}/${DECK_SIZE}</em>`}<span title="${escapeAttr(TX('ui.deck2-rating'))}">⚔ ${mainDeckLevel(d.counts||{}, d.leaderId)}</span>${deckTypeEmojisHTML(d, deckSignature(d))}</span>
+        <span class="dl-lead">${leader ? '👑 ' + escapeHtml(leader.name) : '&nbsp;'}</span>
+      </button>
+      <button type="button" class="dl-star" data-dl-main aria-pressed="${main}" aria-label="${escapeAttr(star)}" title="${escapeAttr(star)}">${main ? '★' : '☆'}</button>
+      <button type="button" class="dl-more" data-dl-more aria-expanded="false" aria-label="${escapeAttr(TX('ui.deck2-more', {name: d.name}))}">⋯</button>
+    </div>
+  </div>`;
+}
+function armDeckDelete(btn, id, after, before){
+  const label = btn.innerHTML;
+  btn.addEventListener('click', ()=>{ if(myDecks.length <= 1){ showToast(TX('ui.ui51-deck-delete-only'), 'warn'); return; }
+    if(!btn.dataset.armed){ btn.dataset.armed = '1'; btn.textContent = TX('ui.ui51-deck-delete-again'); setTimeout(()=>{ if(btn.isConnected){ delete btn.dataset.armed; btn.innerHTML = label; } }, 4000); return; }
+    const d = myDecks.find(x=> x.id === id), name = d ? d.name : ''; if(before) before();
+    if(deleteDeck(id)){ showToast(TX('ui.ui51-deck-deleted', {name}), 'ok'); after(); } });
+}
+function wireDeckRows(grid){
+  const open = (row, on)=>{ grid.querySelectorAll('.dl-row.is-open').forEach(r=>{ if(r !== row) open(r, false); }); row.classList.toggle('is-open', on); row.querySelector('[data-dl-more]').setAttribute('aria-expanded', on); };
+  grid.querySelectorAll('[data-deckrow]').forEach(row=>{
+    const id = row.dataset.deckrow, face = row.querySelector('.dl-face'), deck = ()=> myDecks.find(d=> d.id === id);
+    let x0 = null, y0 = 0, swiped = false;
+    face.addEventListener('pointerdown', e=>{ swiped = false; if(e.pointerType !== 'mouse'){ x0 = e.clientX; y0 = e.clientY; } });
+    face.addEventListener('pointermove', e=>{ if(x0 == null) return; const dx = e.clientX - x0; if(Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(e.clientY - y0)) return; swiped = true; x0 = null; open(row, dx < 0); });
+    ['pointerup', 'pointercancel'].forEach(t=> face.addEventListener(t, ()=>{ x0 = null; }));
+    face.addEventListener('click', e=>{ const more = e.target.closest('[data-dl-more]');
+      if(swiped){ swiped = false; return; }
+      if(more){ open(row, !row.classList.contains('is-open')); return; }
+      if(e.target.closest('[data-dl-main]')){ if(id !== mainDeckId){ setMainDeck(id); renderDeckSection(); } return; }
+      if(row.classList.contains('is-open')){ open(row, false); return; }
+      deckHeroView = false; deckEditingId = id; deckShowList = false; renderDeckSection(); });
+    row.addEventListener('keydown', e=>{ if(e.key === 'Escape' && row.classList.contains('is-open')){ open(row, false); row.querySelector('[data-dl-more]').focus(); } });
+    row.querySelector('[data-dl-share]').addEventListener('click', e=>{ const d = deck(); if(d) exportDeckCode(d, e.currentTarget); });
+    armDeckDelete(row.querySelector('[data-dl-del]'), id, ()=> renderDeckSection());
+  });
+}
 function renderDeckListTab(body){
-  body.innerHTML = `<div class="panel"><div class="dl-head"><h2>🃏 My Decks</h2>
-</div>
-      <p class="panel-sub">Your ★ main deck is the one you play with. Decks can hold any number of cards while you build; only a ${DECK_SIZE}-card deck can be played.</p>
-      <div class="deck-menu-grid ${deckListView==='medium'?'is-medium':''}" id="deckMenuGrid"></div>
+  body.innerHTML = `<div class="dl-page">
+      <div class="dl-head"><h2>${escapeHtml(TX('ui.deck2-my-decks'))}</h2></div>
+      <div class="dl-list" id="deckMenuGrid"></div>
       <div class="deck-menu-bottom-actions">
         <button class="btn primary ${deckSlotFree() ? '' : 'is-slot-full'}" id="newDeckBtn" ${deckSlotFree() ? '' : 'aria-disabled="true"'}>${deckSlotFree() ? '➕' : '🔒'} New Deck</button>
         <button class="btn" id="importDeckCodeBtn">📥 Import Deck Code</button>
@@ -46279,15 +46289,12 @@ function renderDeckListTab(body){
     </div>`;
   wireDeckSlots(body, ()=> renderDeckSection());
   const grid = document.getElementById('deckMenuGrid');
-  if(deckListView==='medium'){
-    grid.innerHTML = myDecks.slice().sort((a, b)=> (b.id === mainDeckId) - (a.id === mainDeckId)).map(d=> `<button type="button" class="dmp-btn ${d.id === mainDeckId ? 'is-main' : 'is-other'}" data-editdeck="${d.id}" aria-label="${escapeAttr((d.id === mainDeckId ? TX('ui.ui4-main-deck') + ': ' : '') + 'Edit ' + d.name)}">${deckMediumPreviewHTML(d)}</button>`).join('')
-      + neEmptySlotsHTML();
-    grid.querySelectorAll('[data-ne-slot]').forEach(b=> b.addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); }));
-    grid.querySelectorAll('[data-editdeck]').forEach(b=> b.addEventListener('click', ()=>{ deckHeroView = false; deckEditingId = b.getAttribute('data-editdeck'); deckShowList = false; renderDeckSection(); }));
-    document.getElementById('newDeckBtn').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return;   deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); });
-    document.getElementById('importDeckCodeBtn').addEventListener('click', ()=> importDeckCodeFlow(document.getElementById('importDeckCodeBtn')));
-    return;
-  }
+  grid.innerHTML = myDecks.slice().sort((a, b)=> (b.id === mainDeckId) - (a.id === mainDeckId)).map(dlTileHTML).join('')
+    + neEmptySlotsHTML();
+  wireDeckRows(grid);
+  grid.querySelectorAll('[data-ne-slot]').forEach(b=> b.addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return; deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); }));
+  document.getElementById('newDeckBtn').addEventListener('click', e=>{ if(deckSlotDenied(e.currentTarget)) return;   deckHeroView = false; const d = createNewDeck(); deckEditingId = d.id; deckShowList = false; renderDeckSection(); });
+  document.getElementById('importDeckCodeBtn').addEventListener('click', ()=> importDeckCodeFlow(document.getElementById('importDeckCodeBtn')));
 }
 function bwAsk(text, okLabel){ const t = String(text), i = t.search(/[?.!]\s/); return bwConfirm({title: i < 0 ? t : t.slice(0, i + 1), body: i < 0 ? '' : t.slice(i + 2), okLabel, centre: true}); }
 function bwChoice({title, body, choices}){
@@ -46699,7 +46706,7 @@ function nav4Of(tab){
 }
 const NAV4_TITLE = {home: ()=> TX('ui.nav4-main-menu'), map: ()=> TX('ui.nav4-map'), arena: ()=> TX('ui.u4-arena'), dungeons: ()=> _t('Dungeons'), codex: ()=> _t('Codex'), camp: ()=> TX('ui.nav4-camp-grounds'), shops: ()=> TX('ui.nav4-shoppes'), profile: ()=> _t('Profile'), admin: ()=> 'Admin'};
 function nav4Title(tab){ const f = NAV4_TITLE[nav4Of(tab || currentTab)]; return f ? f() : ''; }
-function nav4PlayGo(sub){ return ()=>{ playSubTab = sub; try{ playerStatsOpen = false; }catch(e){} exitConquestImmersive(); if(currentTab === 'play') renderPlay(); else switchTab('play'); }; }
+function nav4PlayGo(sub){ return ()=>{ playSubTab = sub; exitConquestImmersive(); if(currentTab === 'play') renderPlay(); else switchTab('play'); }; }
 function nav4ShopGo(mode){ return ()=>{ const b = currentTab === 'shop' && document.querySelector('[data-nav1shop="' + mode + '"]'); if(b){ b.click(); return; } shopMode = mode; shopSelected = null; switchTab('shop'); }; }
 const nav4Page = (key, ico, name, tab, open)=> ({key, icon: ico, name, open: open || (()=> tabOpen(tab)), go: ()=> switchTab(tab), here: ()=> currentTab === tab});
 const NAV4_T2 = {
@@ -46770,7 +46777,7 @@ const nav3Is = (...secs)=> ()=> secs.includes(nav4Of(currentTab));
 const NAV3_TABS = [
   {k: 'home', ico: '🏠', label: ()=> _t('Home'), go: ()=> switchTab('home'), here: ()=> currentTab === 'home', root: true},
   {k: 'road', ico: '🗺️', label: ()=> TX('ui.nav4-map'), here: nav3Is('map'), root: true,
-    go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest' && !playerStatsOpen) return; ui14GoToMap(); }},
+    go: ()=>{ if(currentTab === 'play' && playSubTab === 'conquest') return; ui14GoToMap(); }},
   {k: 'codex', ico: '📖', label: ()=> _t('Codex'), cls: 'n3-rail', open: 'codex', go: ()=> homeGo('codex'), here: nav3Is('codex'), root: true},
   {k: 'camp', ico: '⛺', label: ()=> _t('Camp'), go: ()=> homeGo('deck'), here: nav3Is('camp'), root: true},
   {k: 'shop', ico: '🛒', label: ()=> _t('Shop'), open: 'shop', go: ()=> homeGo('shop'), here: nav3Is('shops'), root: true},
@@ -50013,8 +50020,8 @@ function ui14SyncMapNav(tab){
 function ui14GoToMap(){
   if(typeof matchState !== 'undefined' && matchState && !matchState.over) return;
   try{ SoundKit.woodKnock && SoundKit.woodKnock(); }catch(e){}
-  if(currentTab === 'play' && playSubTab === 'conquest' && !playerStatsOpen) return;
-  playSubTab = 'conquest'; try{ playerStatsOpen = false; }catch(e){} try{ conquestWorldView = false; }catch(e){}
+  if(currentTab === 'play' && playSubTab === 'conquest') return;
+  playSubTab = 'conquest'; try{ conquestWorldView = false; }catch(e){}
   if(currentTab !== 'play') switchTab('play'); else renderPlay();
 }
 document.getElementById('ui14MapNavBtn').addEventListener('click', ui14GoToMap);
@@ -50103,7 +50110,6 @@ try{ Feedback.wire(); }catch(e){}
 })();
 loadRaidBosses();
 function goHome(){
-  playerStatsOpen = false;
   playSubTab = 'conquest';
   switchTab('home');
 }
@@ -52266,7 +52272,7 @@ function checks(deck, pool, ctx){
 function suggest(deck, pool, ctx, skip){
   deck = deck || {}; const defs = ctx.defs, seen = skipSet(skip), S = strengthFn(ctx), ok = eligibleOf(ctx), t = tally(deck, ctx);
   const lead = ctx.leaderId && defs[ctx.leaderId], Tx = Tax(), share = d=> !!(lead && d && (Tx && Tx.shares ? Tx.shares(d, lead) : (d.archetypes || []).some(a=> (lead.archetypes || []).includes(a))));
-  const outs = t.ids.filter(id=> id !== ctx.leaderId && ok(defs[id]));
+  const outs = t.ids.filter(id=> id !== ctx.leaderId && ok(defs[id]) && (!ctx.only || id === ctx.only));
   if(!outs.length) return {none: true, reason: 'none-better', tried: 0};
   const wOf = id=> +defs[id].wait || 0, bOf = ctx.costBracket ? id=> ctx.costBracket(defs[id]) : ()=> 0, sOf = id=> S ? S(defs[id]) : 0;
   const maxWait = Math.max(...outs.map(wOf)), maxB = Math.max(...outs.map(bOf)), minS = Math.min(...outs.map(sOf));

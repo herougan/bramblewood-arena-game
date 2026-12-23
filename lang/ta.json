@@ -6345,5 +6345,20 @@
  "No achievement matches these filters.": "இந்த வடிகட்டிகளுக்கு பொருந்தும் சாதனை இல்லை.",
  "Your copy": "உங்கள் பிரதி",
  "Opponent's card": "எதிராளியின் அட்டை",
- "See the base card": "அடிப்படை அட்டையைக் காண்"
+ "See the base card": "அடிப்படை அட்டையைக் காண்",
+ "Share": "பகிர்",
+ "Share or delete {name}": "{name}: பகிர் அல்லது நீக்கு",
+ "Suggest swap": "மாற்றம் பரிந்துரை",
+ "Suggest a swap for {name}": "{name} அட்டைக்கு மாற்றம் பரிந்துரை",
+ "Out": "வெளியே",
+ "In": "உள்ளே",
+ "Swapped. Save deck to keep it.": "மாற்றப்பட்டது. வைத்திருக்க டெக்கைச் சேமி.",
+ "No clearly better card to swap in.": "தெளிவாகச் சிறந்த அட்டை இல்லை.",
+ "No more suggestions.": "மேலும் பரிந்துரைகள் இல்லை.",
+ "The new card is clearly stronger.": "புதிய அட்டை தெளிவாக வலிமையானது.",
+ "Stronger and ready sooner.": "வலிமையானது, விரைவில் தயார்.",
+ "Stronger and fits your leader.": "வலிமையானது, தலைவருக்குப் பொருந்தும்.",
+ "Gives your deck an answer to Flyers.": "பறப்பவர்களுக்கு எதிரான பதில் தரும்.",
+ "More of your deck is ready early.": "மேலும் அட்டைகள் விரைவில் தயார்.",
+ "Replaces a card far below your deck's level.": "நிலை மிகக் குறைந்த அட்டையை மாற்றும்."
 }
