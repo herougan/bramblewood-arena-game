@@ -4,10 +4,9 @@
 // 2026-12-23 (PRICESTEP1, REPRICE1219): prices only the table entries a new reading names, from the table as it is now (PRICE6's interval rule,
 // tools/price6/plan_2026_12_15.js). It no longer re-derives every entry from its SKILL2-era base (skill2Was) through every reading back to 10-31,
 // so a run with no new reading changes nothing.
-//   run.sh price [--dry] [--since=ISO] [--keys-file=F] [--include-map] [--pkg=NAME] [--set-const cap2SScale=0.5,flying=1.13,evasive=1.13]
-// (the new flags take their value after '=': tools/pipeline/run.js lists the valued flags)
+//   run.sh price [--dry] [--since ISO] [--keys-file F] [--include-map] [--pkg NAME] [--set-const cap2SScale=0.5,flying=1.13,evasive=1.13]
 // New readings (docs/balance/pipeline/measures.json, at config.json measure.bramble): the global ones measured at or after --since (default: the
-// start of the last price step that wrote, from its summary here); --keys-file F names them instead, a JSON list of store keys ('global|daunt=2',
+// start of the last price step that wrote and judged every new reading, i.e. not --dry and not --keys-file, from its summary here); --keys-file F names them instead, a JSON list of store keys ('global|daunt=2',
 // 'map5|flying'; a bare key is global; --map-keys-file is the same flag, PRICE1); home-map readings by --since only with --include-map.
 // Each reading names the entry tools/skill_costs.js prices it with (a typed arrow's own kind such as waterBolt, Daunt (lasting)'s weaken, a
 // parameter such as espritHp, a shorthand, a trigger's pair on>do) and is read against its price on the canon's carriers on today's table.
@@ -19,7 +18,7 @@
 // labelled with the date and --pkg). The table before is kept in docs/balance/pipeline/state/skill-costs.before-price.json for `refit`.
 const fs = require('fs'), path = require('path');
 const P = require('./lib.js'), K = require('./constants.js');
-const TABLE = process.env.PRICE_TABLE || path.join(P.ROOT, 'canonical', 'skill-costs.json'); // PRICE_TABLE: a test's own copy (PRICESTEP1)
+const TABLE = process.env.PRICE_TABLE || path.join(P.ROOT, 'canonical', 'skill-costs.json'); // 2026-12-23 (PRICESTEP1): PRICE_TABLE, a test's own copy
 const BEFORE = path.join(P.STATE, 'skill-costs.before-price.json'), PLAN = path.join(P.STATE, 'price-plan.json');
 const SKA = path.join(P.ROOT, 'tools', 'skill2_apply_2026_10_31.js'), NOTHING = 0.3;
 const CONTEXT = ['delivery', 'deliveryRes', 'deliveryEvery', 'stockpile', 'pearl', 'plunderRes', 'tribeDelivery', 'forestry' /* RESBENCH3 (REPRICE1219) */];
@@ -47,10 +46,11 @@ function halfMissReadings(R, table, now) {
     out[id] = { measured: P.r2(1 + W / stat), lo: P.r2(1 + (r.test.worthRuler.lo - z) / stat), hi: P.r2(1 + (r.test.worthRuler.hi - z) / stat), now: mNow, statBase: P.r2(stat), worth: W, from: r.ctx ? 'pipeline measures' : 'SKILL2 measures', fingerprint: r.fingerprint }; });
   return out;
 }
-// the start of the last price step that wrote (its summary in the pipeline folder): readings since then are new
+// the start of the last price step that wrote (its summary in the pipeline folder): readings since then are new. A --keys-file run judged only
+// its own keys, so it does not count (a later default run still sees the readings it did not name)
 function lastWrite() { let t = null;
   fs.readdirSync(P.OUTDIR).filter(f => /^price-\d{4}-\d\d-\d\d-\d{4}\.json$/.test(f)).forEach(f => { const s = P.readJson(path.join(P.OUTDIR, f), null);
-    if (s && s.status === 'ok' && !(s.args || []).includes('--dry') && (!t || s.started > t)) t = s.started; });
+    if (s && s.status === 'ok' && !(s.args || []).some(a => a === '--dry' || /^--(map-)?keys-file\b/.test(a)) && (!t || s.started > t)) t = s.started; });
   return t;
 }
 // a reading's price on the canon's carriers on today's table, as the measure took it (tools/skill_canon_2026_10_31.js run: the carriers' mean
@@ -68,7 +68,7 @@ function carrierPrice(r) {
 function planOf(table, readings, priceOf) {
   const T = require('../skill_costs.js').make(table), BB = require('../../bramblewood-budget.js'), A = require(SKA);
   const CONDITIONAL = new Function('return ' + /const CONDITIONAL = (\{[\s\S]*?\});/.exec(fs.readFileSync(SKA, 'utf8'))[1])(); // the price tool's list, not exported
-  const SK = {}, groups = {}, HALF = (table.halfMiss || []).concat(['speed']); table.skills.forEach(e => { SK[e.id] = e; });
+  const SK = {}, groups = {}, HALF = table.halfMiss || []; table.skills.forEach(e => { SK[e.id] = e; });
   readings.forEach(r => { const eff = r.test.effects || {}, w = r.test.worthRuler, c = T.cardS(eff, { attack: 3, health: 8 });
     const pt = { key: r.ctx + '|' + r.key, n: numN(r.n), W: w.m, lo: w.lo, hi: w.hi, p: priceOf(r), S: c.S, w: r.nCards || 1, fights: r.fights }; let id, kind = 'skill';
     if (eff.triggers) { const t = eff.triggers[0]; id = t.on + '>' + ((table.aliases || {})[t.do] || t.do); pt.own = c.S;
@@ -114,7 +114,7 @@ function write(text, rows, label) {
   rows.filter(r => r.set.skill).forEach(r => { const e0 = SK[r.id], e = Object.assign({}, e0, r.conf), n = r.set.new;
     e.priceWas = { value: e0.value, scale: e0.scale }; if (e0.pow != null) e.priceWas.pow = e0.pow;
     e.value = n.value; e.scale = n.scale; if (n.pow != null) e.pow = n.pow; else delete e.pow; e.measuredS = n.value; delete e.measuredWhy; if (e.theoretical) e.theoretical = false;
-    e.priced = `${label}: ${r.pts.join('; ')}${r.why ? '; ' + r.why : ''}`; out[r.id] = e; });
+    e.priced = `${label}: ${r.pts.join('; ')}${r.why ? '; ' + r.why : ''}`; e.appliedAt = label; out[r.id] = e; }); // appliedAt names this write, not the last SKILL2 one
   if (Object.keys(out).length) text = require(SKA).writeSkills(text, out);
   const lines = text.split('\n');
   [['pairs', 'pair'], ['shorthands', 'shorthand']].forEach(([sec, key]) => { const rs = rows.filter(r => r.set[key]); if (!rs.length) return;
@@ -127,7 +127,7 @@ function write(text, rows, label) {
 
 async function step(args, S) {
   const text = fs.readFileSync(TABLE, 'utf8'), t = JSON.parse(text), store = P.readJson(path.join(P.OUTDIR, 'measures.json'), { results: {} }).results;
-  ['since', 'keys-file', 'map-keys-file', 'pkg'].forEach(f => { if (args[f] === true) throw new Error(`--${f} needs a value: --${f}=...`); });
+  ['since', 'keys-file', 'map-keys-file', 'pkg'].forEach(f => { if (args[f] === true) throw new Error(`--${f} needs a value`); });
   const bramble = P.CONFIG.measure.bramble || 30, named = args['keys-file'] || args['map-keys-file'], day = P.stamp().slice(0, 10), pkg = args.pkg ? String(args.pkg) : 'pipeline price step';
   const keys = named ? JSON.parse(fs.readFileSync(String(named), 'utf8')).map(k => /^(global|map\d+)\|/.test(k) ? k : 'global|' + k) : null;
   const since = args.since ? String(args.since) : keys ? null : lastWrite(), ok = r => r && r.test && r.test.worthRuler && r.test.worthRuler.m != null && (r.bramble || 30) === bramble;
