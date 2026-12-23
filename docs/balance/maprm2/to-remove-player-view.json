@@ -1,0 +1,1847 @@
+{
+ "_about": "MAPRM2: the game's To remove tiles per main map (tools/maprm2_list_2026_12_24.js)",
+ "maps": [
+  {
+   "n": 0,
+   "id": "m1",
+   "name": "Bramblewood Outskirts",
+   "focus": [
+    "swarm",
+    "foraging"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "focus": [
+    "thorns",
+    "inspiring",
+    "diurnal",
+    "slow"
+   ],
+   "special": [
+    "Esprit"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 2,
+   "id": "mq",
+   "name": "Clovermead",
+   "focus": [
+    "guardian",
+    "swift",
+    "nursing"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 3,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "focus": [
+    "tide",
+    "armor",
+    "crabClaws"
+   ],
+   "special": [
+    "Loyal"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "focus": [
+    "delivery",
+    "waterBolt",
+    "wet",
+    "thanatosis"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "focus": [
+    "arrow",
+    "flying",
+    "dogfighter"
+   ],
+   "special": [
+    "Fencing"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "focus": [
+    "poison",
+    "ambush",
+    "strangle",
+    "cure"
+   ],
+   "special": [
+    "Bulwark"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "focus": [
+    "parasite",
+    "bleed",
+    "nocturnal"
+   ],
+   "special": [
+    "Smoke Bomb"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "focus": [
+    "poisonPowder",
+    "sleepPowder",
+    "bloomCopy"
+   ],
+   "special": [
+    "Broodmother"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "focus": [
+    "illuminate",
+    "sap",
+    "sonar"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "focus": [
+    "plunder",
+    "paralysisPowder",
+    "stealth"
+   ],
+   "special": [
+    "Dynamite"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "focus": [
+    "twinStrike",
+    "pounce",
+    "offspring"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "focus": [
+    "taunt",
+    "shield",
+    "keenSense"
+   ],
+   "special": [
+    "Carnage"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "focus": [
+    "shockBolt",
+    "pierce",
+    "sweep",
+    "sweepWide"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "focus": [
+    "wave",
+    "ink",
+    "stunOnHit",
+    "poisonBarbs"
+   ],
+   "special": [
+    "Trident",
+    "Octolash"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "focus": [
+    "evasive",
+    "poisonArrow",
+    "spawner"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "focus": [
+    "mighty",
+    "dart",
+    "fork",
+    "recoil"
+   ],
+   "special": [
+    "Fortify"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "focus": [
+    "bulldoze",
+    "carnage",
+    "overwhelm"
+   ],
+   "special": [
+    "Siege"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "focus": [
+    "intimidate",
+    "tangle",
+    "pickpocket"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "packLeader",
+     "name": "Pack Leader",
+     "cards": [
+      {
+       "id": "dhole-matriarch",
+       "yesOn": [],
+       "pool": [
+        18
+       ],
+       "submaps": [
+        "46:muc"
+       ],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "focus": [
+    "fireBolt",
+    "desperado",
+    "exploit",
+    "dry"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "focus": [
+    "rage",
+    "fireArrow",
+    "poisonBolt"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "focus": [
+    "forestry",
+    "pack",
+    "iceArrow"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "focus": [
+    "iceBolt",
+    "hibernate",
+    "expose",
+    "prepare"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "frostbite",
+     "name": "Frostbite",
+     "cards": [
+      {
+       "id": "ice-petrel",
+       "yesOn": [],
+       "pool": [
+        22,
+        44,
+        45
+       ],
+       "submaps": [
+        "43:mif"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-2"
+        },
+        {
+         "n2": 2,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-3"
+        },
+        {
+         "n2": 4,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-4"
+        },
+        {
+         "n2": 3,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-6"
+        },
+        {
+         "n2": 4,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-7"
+        },
+        {
+         "n2": 4,
+         "n": 43,
+         "map": "mif",
+         "node": "22-A-1"
+        },
+        {
+         "n2": 4,
+         "n": 43,
+         "map": "mif",
+         "node": "22-A-2"
+        },
+        {
+         "n2": 4,
+         "n": 43,
+         "map": "mif",
+         "node": "22-A-5"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-1"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-2"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-3"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-4"
+        },
+        {
+         "n2": 3,
+         "n": 45,
+         "map": "m22",
+         "node": "22-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 6,
+        "map": "m6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "focus": [
+    "regen",
+    "weaken"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "octolash",
+     "name": "Octolash",
+     "cards": [
+      {
+       "id": "blue-ringed-octopus",
+       "yesOn": [],
+       "pool": [
+        23,
+        56
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-6"
+        },
+        {
+         "n2": 3,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-7"
+        },
+        {
+         "n2": 3,
+         "n": 56,
+         "map": "mj",
+         "node": "10-A-5"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "mtp",
+        "node": "62-7"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "focus": [
+    "twinShot",
+    "serratedArrow",
+    "smokeBomb",
+    "bounty"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "fletcher",
+     "name": "Fletcher",
+     "cards": [
+      {
+       "id": "eagle-owl-quartermaster",
+       "yesOn": [],
+       "pool": [
+        24,
+        41
+       ],
+       "submaps": [],
+       "special": [
+        46
+       ],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-2"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-3"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-4"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-9"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "mv",
+        "node": "11-A-2"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "focus": [
+    "shockBlast",
+    "momentum",
+    "devour"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "focus": [
+    "mining",
+    "quarrying",
+    "prospecting",
+    "barter"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "focus": [
+    "haste",
+    "puncture",
+    "embolden",
+    "bludgeon"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "emboldenHit",
+     "name": "⚡ Embolden",
+     "cards": [
+      {
+       "id": "meerkat-sentry",
+       "yesOn": [],
+       "pool": [
+        27,
+        41
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-1"
+        },
+        {
+         "n2": 5,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-2"
+        },
+        {
+         "n2": 5,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-3"
+        },
+        {
+         "n2": 4,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-4"
+        },
+        {
+         "n2": 2,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-6"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "md"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "focus": [
+    "mountainClimber",
+    "enfeeble",
+    "masonry",
+    "daunt"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "focus": [
+    "fireDart",
+    "serratedDart",
+    "injured",
+    "wither"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "focus": [
+    "scavenge",
+    "corrode"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "enfeebleHit",
+     "name": "⚡ Enfeeble",
+     "cards": [
+      {
+       "id": "booming-bittern",
+       "yesOn": [],
+       "pool": [
+        30,
+        54
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-1"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-4"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mtr"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "focus": [
+    "excavate",
+    "harbinger",
+    "carrion"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "unearth",
+     "name": "⬆️ Unearth",
+     "cards": [
+      {
+       "id": "naked-mole-rat-digger",
+       "yesOn": [],
+       "pool": [
+        31
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 31,
+         "map": "mbc",
+         "node": "69-3"
+        },
+        {
+         "n2": 3,
+         "n": 31,
+         "map": "mbc",
+         "node": "69-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "mbc",
+        "node": "69-3"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "focus": [
+    "bulwark",
+    "fortify",
+    "sharpen",
+    "counterattack"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "focus": [
+    "mimic",
+    "waterBlast"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "focus": [
+    "poisonDart",
+    "web",
+    "gorge"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "focus": [
+    "tiny",
+    "blind",
+    "chained",
+    "inherentDarkness"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "focus": [
+    "salvage",
+    "dynamite",
+    "poisonBlast",
+    "acidBolt"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "focus": [
+    "iceDart",
+    "brittle",
+    "brittleHit"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "focus": [
+    "blast",
+    "endurance"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "archer",
+     "name": "Archer",
+     "cards": [
+      {
+       "id": "stonedrop-vulture",
+       "yesOn": [],
+       "pool": [
+        38
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 38,
+         "map": "m21",
+         "node": "21-1"
+        },
+        {
+         "n2": 2,
+         "n": 38,
+         "map": "m21",
+         "node": "21-3"
+        },
+        {
+         "n2": 4,
+         "n": 38,
+         "map": "m21",
+         "node": "21-4"
+        },
+        {
+         "n2": 4,
+         "n": 38,
+         "map": "m21",
+         "node": "21-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "md"
+       }
+      }
+     ]
+    },
+    {
+     "key": "herbalist",
+     "name": "Herbalist",
+     "cards": [
+      {
+       "id": "red-billed-chough",
+       "yesOn": [],
+       "pool": [
+        38,
+        46
+       ],
+       "submaps": [
+        "46:muc"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-10"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-30"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "m21",
+        "node": "21-6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "focus": [
+    "pulverise",
+    "petrify",
+    "harden",
+    "immolation"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "focus": [
+    "huge",
+    "fireBlast",
+    "refining"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "loyal",
+     "name": "Loyal",
+     "cards": [
+      {
+       "id": "pack-mule",
+       "yesOn": [],
+       "pool": [
+        40,
+        47,
+        48
+       ],
+       "submaps": [],
+       "special": [
+        41
+       ],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-1"
+        },
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-4"
+        },
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-8"
+        },
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-9"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-3"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-4"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-5"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-8"
+        },
+        {
+         "n2": 1,
+         "n": 47,
+         "map": "mbb",
+         "node": "35-1"
+        },
+        {
+         "n2": 1,
+         "n": 47,
+         "map": "mbb",
+         "node": "35-5"
+        },
+        {
+         "n2": 1,
+         "n": 47,
+         "map": "mbb",
+         "node": "35-7"
+        },
+        {
+         "n2": 1,
+         "n": 48,
+         "map": "mcm",
+         "node": "26-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 5,
+        "map": "m11"
+       }
+      }
+     ]
+    },
+    {
+     "key": "leader",
+     "name": "Natural Leader",
+     "cards": [
+      {
+       "id": "yeti-chieftain",
+       "yesOn": [],
+       "pool": [
+        40
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 40,
+         "map": "m11",
+         "node": "20-2"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-1"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-2"
+        },
+        {
+         "n2": 3,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-3"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-5"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-7"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-10"
+        }
+       ],
+       "rewards": [
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-1"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-2"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-3"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-5"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-7"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-10"
+        }
+       ],
+       "source": {
+        "kind": "pack",
+        "tier": 5,
+        "map": "m11"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "id": "m23",
+   "name": "The Goldfeather Siege",
+   "focus": [
+    "pitchfork"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "hardenHit",
+     "name": "⚡ Harden",
+     "cards": [
+      {
+       "id": "sworn-shieldbearer",
+       "yesOn": [],
+       "pool": [
+        41
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-3"
+        },
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-4"
+        },
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-5"
+        },
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-6"
+        },
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      }
+     ]
+    },
+    {
+     "key": "darksight",
+     "name": "Darksight",
+     "cards": [
+      {
+       "id": "meerkat-burrower",
+       "yesOn": [],
+       "pool": [
+        41
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-2"
+        },
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-4"
+        },
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "m5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "id": "m24",
+   "name": "Goldfeather Keep",
+   "focus": [
+    "hoard",
+    "stem",
+    "armourer"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 43,
+   "id": "m6",
+   "name": "Wolfsbane Tundra",
+   "focus": [
+    "packHowl",
+    "bola"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "keenEye",
+     "name": "True Sight",
+     "cards": [
+      {
+       "id": "yeti-tracker",
+       "yesOn": [],
+       "pool": [
+        43
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 43,
+         "map": "m6",
+         "node": "17-5"
+        },
+        {
+         "n2": 3,
+         "n": 43,
+         "map": "m6",
+         "node": "17-8"
+        },
+        {
+         "n2": 2,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-43"
+        },
+        {
+         "n2": 2,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-44"
+        },
+        {
+         "n2": 2,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-45"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 6,
+        "map": "m6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "id": "mi",
+   "name": "The Ice Hollow",
+   "focus": [
+    "electricity"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 45,
+   "id": "m22",
+   "name": "Rimefire Springs",
+   "focus": [
+    "heat"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 46,
+   "id": "m10",
+   "name": "Eyrie Heights",
+   "focus": [
+    "decay",
+    "backstab"
+   ],
+   "special": [
+    "Fletcher"
+   ],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 47,
+   "id": "mbb",
+   "name": "Bamboo Forest",
+   "focus": [
+    "rainmaker"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 48,
+   "id": "mcm",
+   "name": "The Caravan Market",
+   "focus": [
+    "usurper",
+    "coffee"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 49,
+   "id": "mo",
+   "name": "The Old Bramble",
+   "focus": [
+    "assault"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 50,
+   "id": "tw",
+   "name": "The Babel Spire",
+   "focus": [],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 51,
+   "id": "mwg",
+   "name": "Waterfall Gorge",
+   "focus": [
+    "acidBolt",
+    "masonry",
+    "waterBlast"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "shell",
+     "name": "Shell",
+     "cards": [
+      {
+       "id": "box-turtle",
+       "yesOn": [],
+       "pool": [
+        51
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-1"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-2"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-4"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-5"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mwg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "id": "mjr",
+   "name": "Jungle River",
+   "focus": [
+    "devour",
+    "weaken"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "helmet",
+     "name": "Helmet",
+     "cards": [
+      {
+       "id": "mad-hatterpillar",
+       "yesOn": [],
+       "pool": [
+        52
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mjr"
+       }
+      }
+     ]
+    },
+    {
+     "key": "molting",
+     "name": "Molting",
+     "cards": [
+      {
+       "id": "mad-hatterpillar",
+       "yesOn": [],
+       "pool": [
+        52
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mjr"
+       }
+      }
+     ]
+    },
+    {
+     "key": "bloodlust",
+     "name": "Bloodlust",
+     "cards": [
+      {
+       "id": "piranha-shoal",
+       "yesOn": [],
+       "pool": [
+        52
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-1"
+        },
+        {
+         "n2": 4,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-2"
+        },
+        {
+         "n2": 2,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-3"
+        },
+        {
+         "n2": 3,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-4"
+        },
+        {
+         "n2": 3,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-5"
+        },
+        {
+         "n2": 4,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-6"
+        },
+        {
+         "n2": 4,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mjr"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "id": "msn",
+   "name": "Storm Night",
+   "focus": [
+    "shockBlast",
+    "momentum"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": [
+    {
+     "key": "confuse",
+     "name": "Confuse",
+     "cards": [
+      {
+       "id": "okapi",
+       "yesOn": [],
+       "pool": [
+        53
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 53,
+         "map": "msn",
+         "node": "30-1"
+        },
+        {
+         "n2": 4,
+         "n": 53,
+         "map": "msn",
+         "node": "30-2"
+        },
+        {
+         "n2": 4,
+         "n": 53,
+         "map": "msn",
+         "node": "30-3"
+        },
+        {
+         "n2": 3,
+         "n": 53,
+         "map": "msn",
+         "node": "30-5"
+        },
+        {
+         "n2": 3,
+         "n": 53,
+         "map": "msn",
+         "node": "30-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "msn"
+       }
+      }
+     ]
+    },
+    {
+     "key": "earthquake",
+     "name": "Earthquake",
+     "cards": [
+      {
+       "id": "thunder-lizard",
+       "yesOn": [],
+       "pool": [
+        53,
+        55
+       ],
+       "submaps": [
+        "40:mx"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 55,
+         "map": "me",
+         "node": "20-A-1"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "me",
+        "node": "20-A-1"
+       }
+      }
+     ]
+    },
+    {
+     "key": "storm",
+     "name": "Storm",
+     "cards": [
+      {
+       "id": "static-fennec",
+       "yesOn": [],
+       "pool": [
+        53
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 53,
+         "map": "msn",
+         "node": "30-5"
+        },
+        {
+         "n2": 4,
+         "n": 53,
+         "map": "msn",
+         "node": "30-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "msn",
+        "node": "30-5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "id": "m9",
+   "name": "The Basalt Steps",
+   "focus": [
+    "harden",
+    "temper",
+    "sharpen",
+    "mining"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 55,
+   "id": "me",
+   "name": "Eye of the Volcano",
+   "focus": [
+    "pulverise",
+    "petrify",
+    "fireBlast",
+    "refining"
+   ],
+   "special": [],
+   "yes": null,
+   "remove": []
+  },
+  {
+   "n": 56,
+   "id": "mj",
+   "name": "The Open Blue",
+   "focus": [],
+   "special": [],
+   "yes": null,
+   "remove": []
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+[
+ {
+  "id": "dhole-matriarch",
+  "from": [
+   5,
+   18,
+   {
+    "packLeader": true,
+    "guardian": true
+   }
+  ],
+  "to": [
+   5,
+   15,
+   {
+    "guardian": true,
+    "intimidate": 1
+   }
+  ],
+  "use": [
+   0.959,
+   0.953
+  ],
+  "band": true,
+  "why": "Pack Leader is on no map row; her whistle now Intimidates (Map 18 row)"
+ },
+ {
+  "id": "ice-petrel",
+  "from": [
+   1,
+   6,
+   {
+    "arrow": {
+     "v": 2,
+     "type": "ice",
+     "form": "bolt"
+    },
+    "frostbite": 2
+   }
+  ],
+  "to": [
+   1,
+   6,
+   {
+    "arrow": {
+     "v": 2,
+     "type": "ice",
+     "form": "bolt"
+    }
+   }
+  ],
+  "use": [
+   0.822,
+   0.809
+  ],
+  "band": true,
+  "why": "Frostbite is on no map row; its Ice bolt (Map 22 row) stays"
+ },
+ {
+  "id": "frost-hare-sprinter",
+  "from": [
+   2,
+   5,
+   {
+    "evasive": true,
+    "frostbite": 1
+   }
+  ],
+  "to": [
+   1,
+   6,
+   {
+    "evasive": true,
+    "brittle": {
+     "v": 1,
+     "when": "hit"
+    }
+   }
+  ],
+  "use": [
+   0.646,
+   0.655
+  ],
+  "band": true,
+  "why": "Frostbite -> Embrittle on hit (Map 37 row)"
+ },
+ {
+  "id": "frostbitten-wolverine",
+  "from": [
+   2,
+   10,
+   {
+    "frostbite": 2,
+    "twinStrike": true
+   }
+  ],
+  "to": [
+   2,
+   7,
+   {
+    "twinStrike": true,
+    "brittle": {
+     "v": 1,
+     "when": "hit"
+    }
+   }
+  ],
+  "use": [
+   0.904,
+   0.882
+  ],
+  "band": true,
+  "why": "Frostbite -> Embrittle on hit (Map 37 row)"
+ },
+ {
+  "id": "musk-ox-calf",
+  "from": [
+   3,
+   10,
+   {
+    "armor": 1,
+    "frostbite": 1
+   }
+  ],
+  "to": [
+   3,
+   10,
+   {
+    "armor": 1
+   }
+  ],
+  "use": [
+   0.692,
+   0.686
+  ],
+  "band": true,
+  "why": "Frostbite is on no map row; Armor and Hatchling stay"
+ },
+ {
+  "id": "meerkat-sentry",
+  "from": [
+   2,
+   7,
+   {
+    "pack": 2,
+    "embolden": {
+     "v": 2,
+     "when": "hit"
+    }
+   }
+  ],
+  "to": [
+   1,
+   5,
+   {
+    "pack": 2,
+    "embolden": 1
+   }
+  ],
+  "use": [
+   0.908,
+   0.775
+  ],
+  "band": true,
+  "why": "On Hit Embolden is on no map row; plain Embolden (Map 27 row) instead"
+ },
+ {
+  "id": "naked-mole-rat-digger",
+  "from": [
+   2,
+   8,
+   {
+    "excavate": {
+     "v": 2,
+     "kind": "raise"
+    }
+   }
+  ],
+  "to": [
+   3,
+   9,
+   {
+    "excavate": 1
+   }
+  ],
+  "use": [
+   0.76,
+   0.758
+  ],
+  "band": true,
+  "why": "Unearth is on no map row; it Excavates Fossils (Map 31 row) instead"
+ },
+ {
+  "id": "stonedrop-vulture",
+  "from": [
+   8,
+   13,
+   {
+    "flying": true,
+    "arrow": {
+     "v": 3,
+     "swings": "never",
+     "style": "drop"
+    }
+   }
+  ],
+  "to": [
+   4,
+   6,
+   {
+    "flying": true,
+    "arrow": {
+     "v": 3,
+     "style": "drop"
+    }
+   }
+  ],
+  "use": [
+   0.982,
+   0.973
+  ],
+  "band": true,
+  "why": "Archer (never swings) is on no map row; a plain dropped-stone Arrow that also swings"
+ },
+ {
+  "id": "meerkat-burrower",
+  "from": [
+   3,
+   11,
+   {
+    "keenSense": {
+     "sees": "dark"
+    }
+   }
+  ],
+  "to": [
+   3,
+   11,
+   {
+    "keenSense": true
+   }
+  ],
+  "use": [
+   0.685,
+   0.689
+  ],
+  "band": true,
+  "why": "Darksight is on no map row; plain Keen Sense (Map 12 row) instead"
+ },
+ {
+  "id": "yeti-tracker",
+  "from": [
+   3,
+   8,
+   {
+    "keenEye": true,
+    "bola": 1
+   }
+  ],
+  "to": [
+   3,
+   6,
+   {
+    "bola": 2
+   }
+  ],
+  "use": [
+   0.756,
+   0.759
+  ],
+  "band": true,
+  "why": "True Sight is on no map row; the Bola (Map 43 row) grows instead"
+ },
+ {
+  "id": "piranha-shoal",
+  "from": [
+   3,
+   9,
+   {
+    "bloodlust": true,
+    "devour": {
+     "attack": 2,
+     "health": 2
+    }
+   }
+  ],
+  "to": [
+   3,
+   9,
+   {
+    "devour": {
+     "attack": 2,
+     "health": 2
+    }
+   }
+  ],
+  "use": [
+   0.681,
+   0.681
+  ],
+  "band": true,
+  "why": "Bloodlust is on no map row; Devour (Map 52 row) stays"
+ },
+ {
+  "id": "mad-hatterpillar",
+  "from": [
+   3,
+   11,
+   {
+    "helmet": true
+   }
+  ],
+  "to": [
+   2,
+   11,
+   {
+    "weaken": 1
+   }
+  ],
+  "use": [
+   0.634,
+   0.624
+  ],
+  "band": true,
+  "why": "Helmet and Molting are on no map row; its stinging hairs Weaken (Map 52 row)"
+ },
+ {
+  "id": "okapi",
+  "from": [
+   4,
+   16,
+   {
+    "keenSense": true,
+    "confuse": {
+     "chance": 50,
+     "duration": 2
+    }
+   }
+  ],
+  "to": [
+   4,
+   16,
+   {
+    "keenSense": true,
+    "momentum": 1
+   }
+  ],
+  "use": [
+   0.793,
+   0.788
+  ],
+  "band": true,
+  "why": "Confuse is on no map row; Momentum (Map 53 row) instead"
+ },
+ {
+  "id": "hazel-coppice",
+  "from": [
+   0,
+   14,
+   {
+    "coppice": 1
+   }
+  ],
+  "to": [
+   1,
+   6,
+   {
+    "regen": 1
+   }
+  ],
+  "use": [
+   0.94,
+   0.875
+  ],
+  "band": true,
+  "why": "the plant that takes Hedgehog Scout's place on Map 1: cut to the stump, it grows back (Regenerate); no longer a Structure (a Structure is never healed)"
+ }
+]

@@ -27,17 +27,19 @@
     "Diurnal"
    ],
    "added": [
-    "Slow"
+    "Slow",
+    "Regenerate"
    ],
    "featured": [
     "Thorns",
     "Inspire",
     "Diurnal",
-    "Slow"
+    "Slow",
+    "Regenerate"
    ],
    "ridesAlong": "",
    "placeholders": [],
-   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Slow (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it)",
+   "why": "the owner's Maps 0-40 table (SKMAP2, 12-13); + Slow (BALDEC1 2026-12-15, decision SKPREM1-1 a: the owner's card skill his table did not list, on the first map that shows it); + Regenerate (MAPRM2 2026-12-24, owner 02:28: a plant card with Regenerate takes Hedgehog Scout's place)",
    "thematicAdditions": []
   },
   "mq": {

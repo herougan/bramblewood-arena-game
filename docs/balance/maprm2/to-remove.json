@@ -1,0 +1,4534 @@
+{
+ "_about": "MAPRM2: the game's To remove tiles per main map (tools/maprm2_list_2026_12_24.js)",
+ "maps": [
+  {
+   "n": 0,
+   "id": "m1",
+   "name": "Bramblewood Outskirts",
+   "focus": [
+    "swarm",
+    "foraging"
+   ],
+   "special": [],
+   "yes": [
+    "ant-scout",
+    "duckling",
+    "duck-paddler",
+    "crossed-eyes",
+    "honey-bee",
+    "earthworm",
+    "silver-minnow",
+    "cottontail",
+    "rabbit-kit",
+    "chipmunk-forager",
+    "worker-ant",
+    "pond-trout",
+    "farm-dog",
+    "house-cat",
+    "hedgerow-shrew"
+   ],
+   "remove": []
+  },
+  {
+   "n": 1,
+   "id": "mf",
+   "name": "Thistlewood",
+   "focus": [
+    "thorns",
+    "inspiring",
+    "diurnal",
+    "slow"
+   ],
+   "special": [
+    "Esprit"
+   ],
+   "yes": [
+    "bramble-sprout",
+    "chipmunk-cavalry",
+    "cricket-drummer",
+    "dormouse",
+    "hedgehog-scout",
+    "hedgerow-shrew",
+    "slow-worm",
+    "terrier-pup",
+    "opossum-faker",
+    "robin-redbreast",
+    "spitfire-sawfly-grubs",
+    "bee-forager",
+    "bee-sentry",
+    "soldier-ant",
+    "mole-cricket-megaphone",
+    "honey-bee"
+   ],
+   "remove": [
+    {
+     "key": "flying",
+     "name": "Flying",
+     "cards": [
+      {
+       "id": "robin-redbreast",
+       "yesOn": [
+        1,
+        2,
+        3
+       ],
+       "pool": [
+        10
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 10,
+         "map": "mh",
+         "node": "12-2"
+        },
+        {
+         "n2": 1,
+         "n": 10,
+         "map": "mh",
+         "node": "12-3"
+        },
+        {
+         "n2": 1,
+         "n": 10,
+         "map": "mh",
+         "node": "12-4"
+        },
+        {
+         "n2": 4,
+         "n": 10,
+         "map": "mh",
+         "node": "12-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mf"
+       }
+      },
+      {
+       "id": "bee-forager",
+       "yesOn": [
+        1
+       ],
+       "pool": [
+        11
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": null
+      },
+      {
+       "id": "bee-sentry",
+       "yesOn": [
+        1
+       ],
+       "pool": [
+        11
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 11,
+         "map": "mtg",
+         "node": "25-1"
+        },
+        {
+         "n2": 3,
+         "n": 11,
+         "map": "mtg",
+         "node": "25-2"
+        },
+        {
+         "n2": 3,
+         "n": 11,
+         "map": "mtg",
+         "node": "25-3"
+        }
+       ],
+       "rewards": [],
+       "source": null
+      }
+     ]
+    },
+    {
+     "key": "guardian",
+     "name": "Guardian",
+     "cards": [
+      {
+       "id": "chipmunk-cavalry",
+       "yesOn": [
+        1,
+        2,
+        5
+       ],
+       "pool": [
+        2,
+        5
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 5,
+         "map": "mc",
+         "node": "3-3"
+        },
+        {
+         "n2": 1,
+         "n": 5,
+         "map": "mc",
+         "node": "3-5"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-4"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-5"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-6"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-49"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      },
+      {
+       "id": "terrier-pup",
+       "yesOn": [
+        1,
+        10
+       ],
+       "pool": [
+        2,
+        10
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 2,
+         "map": "mq",
+         "node": "1-A-4"
+        },
+        {
+         "n2": 2,
+         "n": 2,
+         "map": "mq",
+         "node": "1-A-5"
+        },
+        {
+         "n2": 1,
+         "n": 10,
+         "map": "mh",
+         "node": "12-3"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      }
+     ]
+    },
+    {
+     "key": "nocturnal",
+     "name": "Nocturnal",
+     "cards": [
+      {
+       "id": "dormouse",
+       "yesOn": [
+        1,
+        2,
+        44
+       ],
+       "pool": [
+        11,
+        44
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mf"
+       }
+      }
+     ]
+    },
+    {
+     "key": "nursing",
+     "name": "Nursing",
+     "cards": [
+      {
+       "id": "bee-forager",
+       "yesOn": [
+        1
+       ],
+       "pool": [
+        11
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "mq",
+   "name": "Clovermead",
+   "focus": [
+    "guardian",
+    "swift",
+    "nursing"
+   ],
+   "special": [],
+   "yes": [
+    "buck-brawler",
+    "courier-pigeon",
+    "field-mouse",
+    "land-tiller",
+    "red-backed-salamander",
+    "springtail-hopper",
+    "lucky-hopper",
+    "puddle-skimmer",
+    "rodent-king",
+    "chipmunk-cavalry",
+    "cottontail",
+    "robin-redbreast",
+    "dormouse",
+    "jay-pilferer",
+    "skylark"
+   ],
+   "remove": [
+    {
+     "key": "flying",
+     "name": "Flying",
+     "cards": [
+      {
+       "id": "robin-redbreast",
+       "yesOn": [
+        1,
+        2,
+        3
+       ],
+       "pool": [
+        10
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 10,
+         "map": "mh",
+         "node": "12-2"
+        },
+        {
+         "n2": 1,
+         "n": 10,
+         "map": "mh",
+         "node": "12-3"
+        },
+        {
+         "n2": 1,
+         "n": 10,
+         "map": "mh",
+         "node": "12-4"
+        },
+        {
+         "n2": 4,
+         "n": 10,
+         "map": "mh",
+         "node": "12-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mf"
+       }
+      }
+     ]
+    },
+    {
+     "key": "nocturnal",
+     "name": "Nocturnal",
+     "cards": [
+      {
+       "id": "dormouse",
+       "yesOn": [
+        1,
+        2,
+        44
+       ],
+       "pool": [
+        11,
+        44
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mf"
+       }
+      }
+     ]
+    },
+    {
+     "key": "plunder",
+     "name": "Plunder",
+     "cards": [
+      {
+       "id": "field-mouse",
+       "yesOn": [
+        2
+       ],
+       "pool": [
+        24
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-1"
+        },
+        {
+         "n2": 1,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-3"
+        },
+        {
+         "n2": 1,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mf"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "mb",
+   "name": "Pebble Beach",
+   "focus": [
+    "tide",
+    "armor",
+    "crabClaws"
+   ],
+   "special": [
+    "Loyal"
+   ],
+   "yes": [
+    "anvil-thrush",
+    "conch-crawler",
+    "driftwood-crab",
+    "gull-thief",
+    "limpet-clinger",
+    "open-ocean-hermit-crab",
+    "oystercatcher",
+    "rock-pool-starfish",
+    "sea-turtle-elder",
+    "tide-pool-crab",
+    "conch-herald",
+    "duck-paddler",
+    "hedgerow-shrew",
+    "robin-redbreast",
+    "collector-urchin",
+    "purple-sea-urchin",
+    "fiddler-crab-swarm"
+   ],
+   "remove": [
+    {
+     "key": "flying",
+     "name": "Flying",
+     "cards": [
+      {
+       "id": "gull-thief",
+       "yesOn": [
+        3,
+        5
+       ],
+       "pool": [
+        5
+       ],
+       "submaps": [
+        "0:mtut"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 5,
+         "map": "mc",
+         "node": "3-1"
+        },
+        {
+         "n2": 2,
+         "n": 5,
+         "map": "mc",
+         "node": "3-3"
+        },
+        {
+         "n2": 3,
+         "n": 5,
+         "map": "mc",
+         "node": "3-4"
+        },
+        {
+         "n2": 2,
+         "n": 0,
+         "map": "mtut",
+         "node": "T-2"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mb"
+       }
+      },
+      {
+       "id": "robin-redbreast",
+       "yesOn": [
+        1,
+        2,
+        3
+       ],
+       "pool": [
+        10
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 10,
+         "map": "mh",
+         "node": "12-2"
+        },
+        {
+         "n2": 1,
+         "n": 10,
+         "map": "mh",
+         "node": "12-3"
+        },
+        {
+         "n2": 1,
+         "n": 10,
+         "map": "mh",
+         "node": "12-4"
+        },
+        {
+         "n2": 4,
+         "n": 10,
+         "map": "mh",
+         "node": "12-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mf"
+       }
+      }
+     ]
+    },
+    {
+     "key": "regen",
+     "name": "Regenerate",
+     "cards": [
+      {
+       "id": "rock-pool-starfish",
+       "yesOn": [
+        3,
+        23,
+        44
+       ],
+       "pool": [
+        23
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-1"
+        },
+        {
+         "n2": 4,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-4"
+        },
+        {
+         "n2": 1,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mtp"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shield",
+     "name": "Shield",
+     "cards": [
+      {
+       "id": "tide-pool-crab",
+       "yesOn": [
+        3
+       ],
+       "pool": [
+        23
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mb"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "mp",
+   "name": "Lilypad Reach",
+   "focus": [
+    "delivery",
+    "waterBolt",
+    "wet",
+    "thanatosis"
+   ],
+   "special": [],
+   "yes": [
+    "beaver-builder",
+    "muskrat-reedgatherer",
+    "raft-spider",
+    "riverworks-bastion",
+    "water-shrew",
+    "grass-snake",
+    "lodge-engineer",
+    "old-sturgeon",
+    "beaver-lumberjack",
+    "duck-paddler",
+    "water-vole",
+    "lotus-frog"
+   ],
+   "remove": [
+    {
+     "key": "nocturnal",
+     "name": "Nocturnal",
+     "cards": [
+      {
+       "id": "water-shrew",
+       "yesOn": [
+        4
+       ],
+       "pool": [
+        12
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 12,
+         "map": "mr",
+         "node": "13-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "m2"
+       }
+      }
+     ]
+    },
+    {
+     "key": "pierce",
+     "name": "Pierce",
+     "cards": [
+      {
+       "id": "beaver-lumberjack",
+       "yesOn": [
+        4,
+        14,
+        46
+       ],
+       "pool": [
+        14
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 14,
+         "map": "m2",
+         "node": "4-4"
+        }
+       ],
+       "rewards": [],
+       "source": null
+      }
+     ]
+    },
+    {
+     "key": "overwhelm",
+     "name": "Stampede",
+     "cards": [
+      {
+       "id": "old-sturgeon",
+       "yesOn": [
+        4
+       ],
+       "pool": [
+        37
+       ],
+       "submaps": [
+        "46:muc"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 37,
+         "map": "mfj",
+         "node": "72-5"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mb"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "mc",
+   "name": "Gannet Cliffs",
+   "focus": [
+    "arrow",
+    "flying",
+    "dogfighter"
+   ],
+   "special": [
+    "Fencing"
+   ],
+   "yes": [
+    "beachcomber-sanderling",
+    "shell-drop-gull",
+    "cormorant",
+    "eagle-sharpshooter",
+    "gannet-nestweaver",
+    "kittiwake-flock",
+    "peak-condor",
+    "puffin-diver",
+    "razorbill",
+    "great-skua",
+    "peregrine-stooper",
+    "chipmunk-cavalry",
+    "limpet-clinger",
+    "conch-herald",
+    "gull-thief",
+    "grey-seal-bull",
+    "hawk-arrowkeeper"
+   ],
+   "remove": [
+    {
+     "key": "pounce",
+     "name": "Pounce",
+     "cards": [
+      {
+       "id": "peak-condor",
+       "yesOn": [
+        5,
+        24,
+        38,
+        46,
+        54
+       ],
+       "pool": [
+        38,
+        54
+       ],
+       "submaps": [
+        "46:muc"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 46,
+         "map": "m10",
+         "node": "11-9"
+        },
+        {
+         "n2": 1,
+         "n": 54,
+         "map": "m9",
+         "node": "19-A-8"
+        },
+        {
+         "n2": 1,
+         "n": 54,
+         "map": "m9",
+         "node": "19-A-9"
+        },
+        {
+         "n2": 1,
+         "n": 54,
+         "map": "m9",
+         "node": "19-A-10"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mc"
+       }
+      },
+      {
+       "id": "peregrine-stooper",
+       "yesOn": [
+        5,
+        24,
+        46
+       ],
+       "pool": [
+        46
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "m10",
+         "node": "11-5"
+        },
+        {
+         "n2": 4,
+         "n": 46,
+         "map": "m10",
+         "node": "11-8"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-28"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-29"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 6,
+        "map": "m10"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "id": "mw",
+   "name": "Gatorback Swamp",
+   "focus": [
+    "poison",
+    "ambush",
+    "strangle",
+    "cure"
+   ],
+   "special": [
+    "Bulwark"
+   ],
+   "yes": [
+    "cypress-root-lurker",
+    "crocodile-ambusher",
+    "marsh-mallow-hare",
+    "mudpuppy",
+    "nutria-reedcutter",
+    "swamp-alligator",
+    "fire-ant-raft",
+    "planarian-splitter",
+    "cottonmouth-matriarch",
+    "muskrat-reedgatherer",
+    "raft-spider",
+    "anhinga-spearbird",
+    "caiman-hatchling",
+    "constrictor-coil"
+   ],
+   "remove": [
+    {
+     "key": "bleed",
+     "name": "Bleed",
+     "cards": [
+      {
+       "id": "crocodile-ambusher",
+       "yesOn": [
+        6,
+        7,
+        17,
+        40
+       ],
+       "pool": [
+        7,
+        17,
+        40
+       ],
+       "submaps": [
+        "7:mm"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 7,
+         "map": "m8",
+         "node": "6-3"
+        },
+        {
+         "n2": 3,
+         "n": 7,
+         "map": "m8",
+         "node": "6-4"
+        },
+        {
+         "n2": 1,
+         "n": 7,
+         "map": "m8",
+         "node": "6-5"
+        },
+        {
+         "n2": 3,
+         "n": 7,
+         "map": "m8",
+         "node": "6-6"
+        },
+        {
+         "n2": 1,
+         "n": 17,
+         "map": "m5",
+         "node": "14-1"
+        },
+        {
+         "n2": 1,
+         "n": 17,
+         "map": "m5",
+         "node": "14-2"
+        },
+        {
+         "n2": 1,
+         "n": 17,
+         "map": "m5",
+         "node": "14-3"
+        },
+        {
+         "n2": 1,
+         "n": 17,
+         "map": "m5",
+         "node": "14-4"
+        },
+        {
+         "n2": 1,
+         "n": 17,
+         "map": "m5",
+         "node": "14-6"
+        },
+        {
+         "n2": 1,
+         "n": 17,
+         "map": "m5",
+         "node": "14-7"
+        },
+        {
+         "n2": 1,
+         "n": 40,
+         "map": "m11",
+         "node": "20-6"
+        },
+        {
+         "n2": 1,
+         "n": 40,
+         "map": "m11",
+         "node": "20-9"
+        },
+        {
+         "n2": 1,
+         "n": 7,
+         "map": "mm",
+         "node": "6-MM-10"
+        },
+        {
+         "n2": 1,
+         "n": 7,
+         "map": "mm",
+         "node": "6-MM-20"
+        },
+        {
+         "n2": 1,
+         "n": 7,
+         "map": "mm",
+         "node": "6-MM-30"
+        },
+        {
+         "n2": 1,
+         "n": 7,
+         "map": "mm",
+         "node": "6-MM-40"
+        },
+        {
+         "n2": 1,
+         "n": 7,
+         "map": "mm",
+         "node": "6-MM-50"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1,
+        "map": "mw"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "id": "m8",
+   "name": "Sable Swampmire",
+   "focus": [
+    "parasite",
+    "bleed",
+    "nocturnal"
+   ],
+   "special": [
+    "Smoke Bomb"
+   ],
+   "yes": [
+    "rot-swollen-carcass",
+    "lamprey",
+    "mosquito-cloud",
+    "peat-cutter-vole",
+    "booming-bittern",
+    "matamata",
+    "trident-caiman",
+    "alligator-gar",
+    "barrow-leech-bat",
+    "cypress-root-lurker",
+    "constrictor-coil",
+    "crocodile-ambusher",
+    "swamp-alligator",
+    "myxozoan"
+   ],
+   "remove": [
+    {
+     "key": "enfeebleHit",
+     "name": "⚡ Enfeeble",
+     "cards": [
+      {
+       "id": "booming-bittern",
+       "yesOn": [
+        7,
+        13,
+        54
+       ],
+       "pool": [
+        30,
+        54
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-1"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-4"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mtr"
+       }
+      }
+     ]
+    },
+    {
+     "key": "intimidate",
+     "name": "Intimidate",
+     "cards": [
+      {
+       "id": "booming-bittern",
+       "yesOn": [
+        7,
+        13,
+        54
+       ],
+       "pool": [
+        30,
+        54
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-1"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-4"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mtr"
+       }
+      }
+     ]
+    },
+    {
+     "key": "sap",
+     "name": "Leech",
+     "cards": [
+      {
+       "id": "lamprey",
+       "yesOn": [
+        7,
+        8
+       ],
+       "pool": [
+        14
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 14,
+         "map": "m2",
+         "node": "4-1"
+        },
+        {
+         "n2": 1,
+         "n": 14,
+         "map": "m2",
+         "node": "4-2"
+        },
+        {
+         "n2": 1,
+         "n": 14,
+         "map": "m2",
+         "node": "4-5"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "m2"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "id": "mu",
+   "name": "The Morel Hollow",
+   "focus": [
+    "poisonPowder",
+    "sleepPowder",
+    "bloomCopy"
+   ],
+   "special": [
+    "Broodmother"
+   ],
+   "yes": [
+    "compost-grub",
+    "baby-horned-capybara",
+    "bog-behemoth",
+    "fungus-gnat-cloud",
+    "hawthorn-shieldbug",
+    "leopard-slug",
+    "amber-cicada",
+    "millipede-hauler",
+    "puffball-bombardier",
+    "corpse-flower-beetle",
+    "cypress-root-lurker",
+    "earthworm",
+    "lamprey",
+    "phoenix-mushrooms",
+    "planarian-splitter",
+    "fire-salamander",
+    "pond-algae"
+   ],
+   "remove": [
+    {
+     "key": "sap",
+     "name": "Leech",
+     "cards": [
+      {
+       "id": "lamprey",
+       "yesOn": [
+        7,
+        8
+       ],
+       "pool": [
+        14
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 14,
+         "map": "m2",
+         "node": "4-1"
+        },
+        {
+         "n2": 1,
+         "n": 14,
+         "map": "m2",
+         "node": "4-2"
+        },
+        {
+         "n2": 1,
+         "n": 14,
+         "map": "m2",
+         "node": "4-5"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "m2"
+       }
+      }
+     ]
+    },
+    {
+     "key": "regen",
+     "name": "Regenerate",
+     "cards": [
+      {
+       "id": "earthworm",
+       "yesOn": [
+        0,
+        8,
+        49
+       ],
+       "pool": [
+        0
+       ],
+       "submaps": [
+        "0:mtut12",
+        "0:mtut",
+        "8:mz"
+       ],
+       "special": [
+        8
+       ],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 0,
+         "map": "m1",
+         "node": "0-1"
+        },
+        {
+         "n2": 4,
+         "n": 0,
+         "map": "m1",
+         "node": "0-4"
+        },
+        {
+         "n2": 1,
+         "n": 8,
+         "map": "mu",
+         "node": "7-2"
+        },
+        {
+         "n2": 1,
+         "n": 8,
+         "map": "mu",
+         "node": "7-4"
+        },
+        {
+         "n2": 4,
+         "n": 0,
+         "map": "mtut",
+         "node": "T-2"
+        },
+        {
+         "n2": 1,
+         "n": 8,
+         "map": "mz",
+         "node": "7-A-1"
+        }
+       ],
+       "rewards": [],
+       "source": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "m4",
+   "name": "Caves & Alcoves",
+   "focus": [
+    "illuminate",
+    "sap",
+    "sonar"
+   ],
+   "special": [],
+   "yes": [
+    "cave-olm",
+    "star-nosed-mole",
+    "cave-flitter",
+    "ghost-crayfish",
+    "echo-screecher",
+    "giant-cave-huntsman",
+    "stalactite-golem",
+    "gallery-orb-weaver",
+    "corpse-flower-beetle",
+    "wolf-spider-mother",
+    "hawthorn-shieldbug",
+    "driftwood-crab",
+    "glow-worm",
+    "cinder-gecko",
+    "cave-cricket",
+    "cave-pseudoscorpion",
+    "guano-beetle",
+    "glowworm-cluster",
+    "cave-bat-swarm",
+    "quarry-mole"
+   ],
+   "remove": []
+  },
+  {
+   "n": 10,
+   "id": "mh",
+   "name": "Briar Garden",
+   "focus": [
+    "plunder",
+    "paralysisPowder",
+    "stealth"
+   ],
+   "special": [
+    "Dynamite"
+   ],
+   "yes": [
+    "briarback-hedgehog",
+    "clover-butterfly",
+    "ladybird-guard",
+    "barkplate-beetle",
+    "bison-bulldozer",
+    "cunning-vixen",
+    "gallery-orb-weaver",
+    "fawn-scout",
+    "quillguard",
+    "anvil-thrush",
+    "barrow-leech-bat",
+    "hedgerow-shrew",
+    "roe-deer",
+    "terrier-pup",
+    "land-tiller",
+    "field-crow",
+    "garden-tiger-moth",
+    "quarry-mole"
+   ],
+   "remove": []
+  },
+  {
+   "n": 11,
+   "id": "mtg",
+   "name": "Windfall Orchard",
+   "focus": [
+    "twinStrike",
+    "pounce",
+    "offspring"
+   ],
+   "special": [],
+   "yes": [
+    "jackrabbit-sprinter",
+    "fox-kit",
+    "swamp-rabbit",
+    "antler-skirmisher",
+    "stag-knight",
+    "seed-cache-squirrel",
+    "talon-archer",
+    "roe-deer",
+    "lucky-hopper",
+    "buck-brawler",
+    "fawn-scout",
+    "hedgerow-shrew",
+    "cottontail",
+    "common-wasp",
+    "fruit-bat",
+    "nectar-vintner"
+   ],
+   "remove": []
+  },
+  {
+   "n": 12,
+   "id": "mr",
+   "name": "Redwood Giants",
+   "focus": [
+    "taunt",
+    "shield",
+    "keenSense"
+   ],
+   "special": [
+    "Carnage"
+   ],
+   "yes": [
+    "bear-cub",
+    "beaver-feller",
+    "grizzly-vanguard",
+    "badger-lumberjack",
+    "redwood-woodpecker",
+    "monarch-wingblade",
+    "pine-marten",
+    "grass-snake",
+    "amber-cicada",
+    "roosevelt-elk",
+    "banana-slug",
+    "green-shield-bug"
+   ],
+   "remove": []
+  },
+  {
+   "n": 13,
+   "id": "mk",
+   "name": "Mangrove Shallows",
+   "focus": [
+    "shockBolt",
+    "pierce",
+    "sweep",
+    "sweepWide"
+   ],
+   "special": [],
+   "yes": [
+    "horseshoe-crab",
+    "mangrove-monitor",
+    "banded-sea-krait",
+    "electric-ray",
+    "fishing-cat",
+    "ironclaw-fiddler",
+    "mangrove-manatee",
+    "leafy-sea-dragon",
+    "alligator-gar",
+    "booming-bittern",
+    "driftwood-crab",
+    "nutria-reedcutter",
+    "anhinga-spearbird",
+    "proboscis-monkey",
+    "archerfish",
+    "mangrove-mudskipper",
+    "mangrove-kingfisher",
+    "electric-catfish",
+    "sawfish",
+    "otter-netmender",
+    "otter-ferryman"
+   ],
+   "remove": [
+    {
+     "key": "enfeebleHit",
+     "name": "⚡ Enfeeble",
+     "cards": [
+      {
+       "id": "booming-bittern",
+       "yesOn": [
+        7,
+        13,
+        54
+       ],
+       "pool": [
+        30,
+        54
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-1"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-4"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mtr"
+       }
+      }
+     ]
+    },
+    {
+     "key": "intimidate",
+     "name": "Intimidate",
+     "cards": [
+      {
+       "id": "booming-bittern",
+       "yesOn": [
+        7,
+        13,
+        54
+       ],
+       "pool": [
+        30,
+        54
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-1"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-4"
+        },
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mtr"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "id": "m2",
+   "name": "The Sea Grotto",
+   "focus": [
+    "wave",
+    "ink",
+    "stunOnHit",
+    "poisonBarbs"
+   ],
+   "special": [
+    "Trident",
+    "Octolash"
+   ],
+   "yes": [
+    "kraken-spawnling",
+    "lions-mane-jelly",
+    "lionfish",
+    "conger-eel",
+    "dolphin-knight",
+    "pond-algae",
+    "grass-snake",
+    "planarian-splitter",
+    "beaver-lumberjack",
+    "kittiwake-flock",
+    "duck-paddler",
+    "conch-crawler",
+    "pika-hoarder",
+    "moray-ambusher",
+    "grotto-lobster",
+    "pistol-shrimp",
+    "snapgun-shrimp",
+    "nurse-shark",
+    "flashlight-fish",
+    "drowned-matriarch"
+   ],
+   "remove": []
+  },
+  {
+   "n": 15,
+   "id": "m7",
+   "name": "Coral Current",
+   "focus": [
+    "evasive",
+    "poisonArrow",
+    "spawner"
+   ],
+   "special": [],
+   "yes": [
+    "giant-clam",
+    "krill-swarm",
+    "moon-jelly",
+    "reef-shark",
+    "coral-polyp-colony",
+    "crown-of-thorns-star",
+    "riptide-eel",
+    "coral-current-eel",
+    "tidefolk-harpooner",
+    "dolphin-knight",
+    "ironclaw-fiddler",
+    "sea-turtle-elder",
+    "conch-crawler",
+    "leafy-sea-dragon",
+    "clownfish-scout",
+    "royal-flush-sea-slug",
+    "cone-snail"
+   ],
+   "remove": [
+    {
+     "key": "weaken",
+     "name": "Weaken",
+     "cards": [
+      {
+       "id": "moon-jelly",
+       "yesOn": [
+        15,
+        23,
+        44,
+        56
+       ],
+       "pool": [
+        23,
+        44,
+        56
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-4"
+        },
+        {
+         "n2": 5,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-6"
+        },
+        {
+         "n2": 1,
+         "n": 44,
+         "map": "mi",
+         "node": "17-A-2"
+        },
+        {
+         "n2": 1,
+         "n": 44,
+         "map": "mi",
+         "node": "17-A-3"
+        },
+        {
+         "n2": 1,
+         "n": 44,
+         "map": "mi",
+         "node": "17-A-6"
+        },
+        {
+         "n2": 1,
+         "n": 44,
+         "map": "mi",
+         "node": "17-A-7"
+        },
+        {
+         "n2": 1,
+         "n": 44,
+         "map": "mi",
+         "node": "17-A-4"
+        },
+        {
+         "n2": 1,
+         "n": 56,
+         "map": "mj",
+         "node": "10-A-1"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "m7"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "id": "ml",
+   "name": "The Long Grass",
+   "focus": [
+    "mighty",
+    "dart",
+    "fork",
+    "recoil"
+   ],
+   "special": [
+    "Fortify"
+   ],
+   "yes": [
+    "elderhorn-monarch",
+    "fox-warchief",
+    "gale-swift",
+    "cataphract-destrier",
+    "pronghorn-racer",
+    "quarry-mole",
+    "warhorse-charger",
+    "border-collie",
+    "grass-viper",
+    "plains-zebra",
+    "feral-tomcat",
+    "field-vole",
+    "grass-tick",
+    "burrowing-owl",
+    "mallard-marauder",
+    "tsetse-drainer"
+   ],
+   "remove": [
+    {
+     "key": "overwhelm",
+     "name": "Stampede",
+     "cards": [
+      {
+       "id": "plains-zebra",
+       "yesOn": [
+        16,
+        17
+       ],
+       "pool": [
+        17
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 17,
+         "map": "m5",
+         "node": "14-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "id": "m5",
+   "name": "Savanna Reaches",
+   "focus": [
+    "bulldoze",
+    "carnage",
+    "overwhelm"
+   ],
+   "special": [
+    "Siege"
+   ],
+   "yes": [
+    "acacia-giraffe",
+    "dust-hyena",
+    "marula-elephant",
+    "marula-monkey",
+    "howdah-archers",
+    "savanna-cheetah",
+    "siege-rhino",
+    "plains-zebra",
+    "stoat-cutthroat",
+    "grizzly-vanguard",
+    "badger-lumberjack",
+    "cunning-vixen",
+    "bramble-sprout",
+    "crocodile-ambusher",
+    "skull-vulture"
+   ],
+   "remove": []
+  },
+  {
+   "n": 18,
+   "id": "my",
+   "name": "The Canopy",
+   "focus": [
+    "intimidate",
+    "tangle",
+    "pickpocket"
+   ],
+   "special": [],
+   "yes": [
+    "camouflage-frog",
+    "dhole-runner",
+    "silverback-brawler",
+    "kinkajou-lurker",
+    "glasswing-butterfly",
+    "ironback-gorilla",
+    "jaguar-stalker",
+    "dhole-matriarch",
+    "proboscis-monkey",
+    "fishing-cat",
+    "amber-cicada",
+    "mosquito-cloud",
+    "bolas-spider",
+    "howler-monkey",
+    "velvet-worm",
+    "gloom-gibbon"
+   ],
+   "remove": [
+    {
+     "key": "packLeader",
+     "name": "Pack Leader",
+     "cards": [
+      {
+       "id": "dhole-matriarch",
+       "yesOn": [
+        18
+       ],
+       "pool": [
+        18
+       ],
+       "submaps": [
+        "46:muc"
+       ],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "id": "md",
+   "name": "The Singing Dunes",
+   "focus": [
+    "fireBolt",
+    "desperado",
+    "exploit",
+    "dry"
+   ],
+   "special": [],
+   "yes": [
+    "armadillo-guard",
+    "dune-jackal",
+    "roadrunner-courier",
+    "sand-widow",
+    "antlion-pit",
+    "caustic-scorpion",
+    "frillneck-duelist",
+    "dust-devil-kestrel",
+    "quillguard",
+    "barkplate-beetle",
+    "badger-lumberjack",
+    "gallery-orb-weaver",
+    "chipmunk-forager",
+    "worker-ant",
+    "ant-scout",
+    "savanna-cheetah",
+    "sand-cat",
+    "bombardier-beetle",
+    "chuckwalla-waterbearer",
+    "collared-lizard-firekeeper"
+   ],
+   "remove": []
+  },
+  {
+   "n": 20,
+   "id": "mpd",
+   "name": "The Pale Desert",
+   "focus": [
+    "rage",
+    "fireArrow",
+    "poisonBolt"
+   ],
+   "special": [],
+   "yes": [
+    "dune-jackal-scout",
+    "dromedary",
+    "fennec-fox",
+    "hollow-belly-rat",
+    "horned-lizard",
+    "pale-oryx",
+    "barrel-cactus",
+    "dune-packrat",
+    "dust-devil-kestrel",
+    "antlion-pit",
+    "dune-jackal",
+    "roadrunner-courier",
+    "caustic-scorpion",
+    "spitting-cobra",
+    "fire-hawk",
+    "pyroclast-wyrm"
+   ],
+   "remove": []
+  },
+  {
+   "n": 21,
+   "id": "mt",
+   "name": "The Pinewood Taiga",
+   "focus": [
+    "forestry",
+    "pack",
+    "iceArrow"
+   ],
+   "special": [],
+   "yes": [
+    "bear-cub",
+    "cone-cutter-squirrel",
+    "owl-sentinel",
+    "pinecone-crossbill",
+    "snowshoe-hare",
+    "timber-wolf-pack",
+    "woodland-caribou",
+    "mallard-halberdier",
+    "raft-spider",
+    "puffin-diver",
+    "grizzly-vanguard",
+    "mallard-marauder",
+    "dam-keeper-beaver",
+    "acorn-pelter-squirrel",
+    "carrion-crow",
+    "raven-scout",
+    "wolfsbane-harrier",
+    "icefletch-fox",
+    "snow-bunting-archer"
+   ],
+   "remove": [
+    {
+     "key": "serratedArrow",
+     "name": "Serrated Arrow",
+     "cards": [
+      {
+       "id": "pinecone-crossbill",
+       "yesOn": [
+        21,
+        24
+       ],
+       "pool": [
+        24
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-1"
+        },
+        {
+         "n2": 4,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-2"
+        },
+        {
+         "n2": 4,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mt"
+       }
+      },
+      {
+       "id": "acorn-pelter-squirrel",
+       "yesOn": [
+        21,
+        24
+       ],
+       "pool": [
+        24,
+        47
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-2"
+        },
+        {
+         "n2": 4,
+         "n": 24,
+         "map": "mv",
+         "node": "11-A-3"
+        },
+        {
+         "n2": 1,
+         "n": 47,
+         "map": "mbb",
+         "node": "35-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mt"
+       }
+      }
+     ]
+    },
+    {
+     "key": "prepare",
+     "name": "⬆️ Prepare",
+     "cards": [
+      {
+       "id": "owl-sentinel",
+       "yesOn": [
+        21
+       ],
+       "pool": [
+        22,
+        49
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-2"
+        },
+        {
+         "n2": 3,
+         "n": 38,
+         "map": "m21",
+         "node": "21-5"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      }
+     ]
+    },
+    {
+     "key": "expose",
+     "name": "Expose",
+     "cards": [
+      {
+       "id": "owl-sentinel",
+       "yesOn": [
+        21
+       ],
+       "pool": [
+        22,
+        49
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-2"
+        },
+        {
+         "n2": 3,
+         "n": 38,
+         "map": "m21",
+         "node": "21-5"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      }
+     ]
+    },
+    {
+     "key": "scavenge",
+     "name": "Scavenge",
+     "cards": [
+      {
+       "id": "carrion-crow",
+       "yesOn": [
+        21,
+        30
+       ],
+       "pool": [
+        30
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-1"
+        },
+        {
+         "n2": 3,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-2"
+        },
+        {
+         "n2": 5,
+         "n": 30,
+         "map": "mtr",
+         "node": "68-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mtr"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "id": "mfs",
+   "name": "Frostbitten Shore",
+   "focus": [
+    "iceBolt",
+    "hibernate",
+    "expose",
+    "prepare"
+   ],
+   "special": [],
+   "yes": [
+    "ice-petrel",
+    "beluga",
+    "polar-bear",
+    "cave-warlord",
+    "ringed-seal",
+    "harp-seal-pup",
+    "harbor-seal",
+    "bearded-seal",
+    "walrus-icebreaker",
+    "arctic-tern",
+    "greenland-shark",
+    "lemming-swarm",
+    "puffin-diver",
+    "grey-seal-bull"
+   ],
+   "remove": [
+    {
+     "key": "frostbite",
+     "name": "Frostbite",
+     "cards": [
+      {
+       "id": "ice-petrel",
+       "yesOn": [
+        22,
+        44,
+        45
+       ],
+       "pool": [
+        22,
+        44,
+        45
+       ],
+       "submaps": [
+        "43:mif"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-2"
+        },
+        {
+         "n2": 2,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-3"
+        },
+        {
+         "n2": 4,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-4"
+        },
+        {
+         "n2": 3,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-6"
+        },
+        {
+         "n2": 4,
+         "n": 22,
+         "map": "mfs",
+         "node": "61-7"
+        },
+        {
+         "n2": 4,
+         "n": 43,
+         "map": "mif",
+         "node": "22-A-1"
+        },
+        {
+         "n2": 4,
+         "n": 43,
+         "map": "mif",
+         "node": "22-A-2"
+        },
+        {
+         "n2": 4,
+         "n": 43,
+         "map": "mif",
+         "node": "22-A-5"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-1"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-2"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-3"
+        },
+        {
+         "n2": 4,
+         "n": 45,
+         "map": "m22",
+         "node": "22-4"
+        },
+        {
+         "n2": 3,
+         "n": 45,
+         "map": "m22",
+         "node": "22-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 6,
+        "map": "m6"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "id": "mtp",
+   "name": "The Tide Pools",
+   "focus": [
+    "regen",
+    "weaken"
+   ],
+   "special": [],
+   "yes": [
+    "rock-pool-starfish",
+    "sea-cucumber",
+    "moon-jelly",
+    "tidepool-trapper-crab",
+    "pincushion-urchin",
+    "sea-hare",
+    "cleaner-wrasse",
+    "blue-ringed-octopus",
+    "shingle-urchin",
+    "giant-clam",
+    "limpet-clinger"
+   ],
+   "remove": [
+    {
+     "key": "octolash",
+     "name": "Octolash",
+     "cards": [
+      {
+       "id": "blue-ringed-octopus",
+       "yesOn": [
+        23,
+        56
+       ],
+       "pool": [
+        23,
+        56
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-6"
+        },
+        {
+         "n2": 3,
+         "n": 23,
+         "map": "mtp",
+         "node": "62-7"
+        },
+        {
+         "n2": 3,
+         "n": 56,
+         "map": "mj",
+         "node": "10-A-5"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "mtp",
+        "node": "62-7"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "id": "mv",
+   "name": "The Scout Camp",
+   "focus": [
+    "twinShot",
+    "serratedArrow",
+    "smokeBomb",
+    "bounty"
+   ],
+   "special": [],
+   "yes": [
+    "chipmunk-hoarder",
+    "eyrie-warden",
+    "owl-fletcher",
+    "stonedrop-vulture",
+    "snow-leopard",
+    "apollo-butterfly",
+    "gale-swift",
+    "eagle-owl-quartermaster",
+    "golden-eagle-diver",
+    "anvil-thrush",
+    "peak-condor",
+    "peregrine-stooper",
+    "pika-hoarder",
+    "alpine-salamander",
+    "marmot-stonecutter",
+    "quill-flinger-porcupine",
+    "badger-stonemason",
+    "pinecone-crossbill",
+    "acorn-pelter-squirrel",
+    "smoke-raccoon",
+    "skunk-gasser",
+    "raccoon-bandit",
+    "raccoon-warlord"
+   ],
+   "remove": [
+    {
+     "key": "quarrying",
+     "name": "Quarrying",
+     "cards": [
+      {
+       "id": "marmot-stonecutter",
+       "yesOn": [
+        24,
+        26
+       ],
+       "pool": [
+        26,
+        45
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-1"
+        },
+        {
+         "n2": 2,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-3"
+        },
+        {
+         "n2": 4,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-4"
+        },
+        {
+         "n2": 2,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-5"
+        },
+        {
+         "n2": 1,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mcq"
+       }
+      },
+      {
+       "id": "badger-stonemason",
+       "yesOn": [
+        24,
+        26
+       ],
+       "pool": [
+        26
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-1"
+        },
+        {
+         "n2": 1,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-3"
+        },
+        {
+         "n2": 4,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-4"
+        },
+        {
+         "n2": 4,
+         "n": 26,
+         "map": "mcq",
+         "node": "64-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mv"
+       }
+      }
+     ]
+    },
+    {
+     "key": "archer",
+     "name": "Archer",
+     "cards": [
+      {
+       "id": "stonedrop-vulture",
+       "yesOn": [
+        24,
+        38
+       ],
+       "pool": [
+        38
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 38,
+         "map": "m21",
+         "node": "21-1"
+        },
+        {
+         "n2": 2,
+         "n": 38,
+         "map": "m21",
+         "node": "21-3"
+        },
+        {
+         "n2": 4,
+         "n": 38,
+         "map": "m21",
+         "node": "21-4"
+        },
+        {
+         "n2": 4,
+         "n": 38,
+         "map": "m21",
+         "node": "21-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "md"
+       }
+      }
+     ]
+    },
+    {
+     "key": "daunt",
+     "name": "Daunt",
+     "cards": [
+      {
+       "id": "golden-eagle-diver",
+       "yesOn": [
+        24,
+        28,
+        46
+       ],
+       "pool": [
+        28,
+        46
+       ],
+       "submaps": [
+        "0:mtut",
+        "46:muc"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 28,
+         "map": "mpc",
+         "node": "66-3"
+        },
+        {
+         "n2": 1,
+         "n": 28,
+         "map": "mpc",
+         "node": "66-5"
+        },
+        {
+         "n2": 4,
+         "n": 28,
+         "map": "mpc",
+         "node": "66-6"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "m10",
+         "node": "11-1"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "m10",
+         "node": "11-2"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "m10",
+         "node": "11-5"
+        },
+        {
+         "n2": 4,
+         "n": 46,
+         "map": "m10",
+         "node": "11-9"
+        },
+        {
+         "n2": 2,
+         "n": 0,
+         "map": "mtut",
+         "node": "T-4"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-28"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-29"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 4,
+        "map": "mpc"
+       }
+      }
+     ]
+    },
+    {
+     "key": "enfeeble",
+     "name": "Enfeeble",
+     "cards": [
+      {
+       "id": "apollo-butterfly",
+       "yesOn": [
+        24,
+        28,
+        38,
+        46
+       ],
+       "pool": [
+        28,
+        38,
+        46
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 28,
+         "map": "mpc",
+         "node": "66-2"
+        },
+        {
+         "n2": 4,
+         "n": 28,
+         "map": "mpc",
+         "node": "66-4"
+        },
+        {
+         "n2": 4,
+         "n": 28,
+         "map": "mpc",
+         "node": "66-5"
+        },
+        {
+         "n2": 4,
+         "n": 28,
+         "map": "mpc",
+         "node": "66-6"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "m10",
+         "node": "11-1"
+        },
+        {
+         "n2": 2,
+         "n": 46,
+         "map": "m10",
+         "node": "11-2"
+        },
+        {
+         "n2": 4,
+         "n": 46,
+         "map": "m10",
+         "node": "11-3"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "m10",
+         "node": "11-4"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "m10",
+         "node": "11-5"
+        },
+        {
+         "n2": 4,
+         "n": 46,
+         "map": "m10",
+         "node": "11-7"
+        },
+        {
+         "n2": 4,
+         "n": 46,
+         "map": "m10",
+         "node": "11-9"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-28"
+        },
+        {
+         "n2": 3,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-29"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 6,
+        "map": "m10"
+       }
+      }
+     ]
+    },
+    {
+     "key": "fletcher",
+     "name": "Fletcher",
+     "cards": [
+      {
+       "id": "eagle-owl-quartermaster",
+       "yesOn": [
+        24,
+        41
+       ],
+       "pool": [
+        24,
+        41
+       ],
+       "submaps": [],
+       "special": [
+        46
+       ],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-2"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-3"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-4"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-9"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "mv",
+        "node": "11-A-2"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "id": "msr",
+   "name": "Storm Reef",
+   "focus": [
+    "shockBlast",
+    "momentum",
+    "devour"
+   ],
+   "special": [],
+   "yes": [
+    "voltaic-eel",
+    "coral-current-eel",
+    "great-barracuda",
+    "coral-reef-shark",
+    "bloodscent-shark",
+    "goblin-shark",
+    "hammerhead-shark",
+    "reef-manta-glider",
+    "humpback-elder",
+    "whale-shark",
+    "sea-turtle-elder",
+    "electric-ray",
+    "reef-shark"
+   ],
+   "remove": []
+  },
+  {
+   "n": 26,
+   "id": "mcq",
+   "name": "Copper Quarry",
+   "focus": [
+    "mining",
+    "quarrying",
+    "prospecting",
+    "barter"
+   ],
+   "special": [],
+   "yes": [
+    "honey-badger-fury",
+    "quarry-troll",
+    "badger-stonemason",
+    "marmot-stonecutter",
+    "gravel-mole",
+    "prospector-mole",
+    "tithe-collector",
+    "magpie-collector",
+    "ore-smelter-mole",
+    "badger-sapper",
+    "pika-hoarder",
+    "quarry-mole"
+   ],
+   "remove": []
+  },
+  {
+   "n": 27,
+   "id": "mbs",
+   "name": "The Border Skirmish",
+   "focus": [
+    "haste",
+    "puncture",
+    "embolden",
+    "bludgeon"
+   ],
+   "special": [],
+   "yes": [
+    "squires-mount",
+    "goose-sentry",
+    "woodpecker-sapper",
+    "trebuchet-crew",
+    "beetle-battering-ram",
+    "meerkat-sentry",
+    "golden-pheasant",
+    "cape-buffalo-bulwark",
+    "rockslide-ram",
+    "war-hound",
+    "armored-mastiff",
+    "ur-elk"
+   ],
+   "remove": [
+    {
+     "key": "emboldenHit",
+     "name": "⚡ Embolden",
+     "cards": [
+      {
+       "id": "meerkat-sentry",
+       "yesOn": [
+        27,
+        41
+       ],
+       "pool": [
+        27,
+        41
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-1"
+        },
+        {
+         "n2": 5,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-2"
+        },
+        {
+         "n2": 5,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-3"
+        },
+        {
+         "n2": 4,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-4"
+        },
+        {
+         "n2": 2,
+         "n": 27,
+         "map": "mbs",
+         "node": "65-6"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "md"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "id": "mpc",
+   "name": "Painted Canyon",
+   "focus": [
+    "mountainClimber",
+    "enfeeble",
+    "masonry",
+    "daunt"
+   ],
+   "special": [],
+   "yes": [
+    "scree-goat",
+    "himalayan-jumping-spider",
+    "fumarole-ibex",
+    "nightshade-moth",
+    "apollo-butterfly",
+    "cliff-swallow",
+    "mud-dauber-wasp",
+    "golden-eagle-diver",
+    "horned-lizard",
+    "chamois-leaper",
+    "skull-vulture"
+   ],
+   "remove": []
+  },
+  {
+   "n": 29,
+   "id": "mdv",
+   "name": "Death Valley",
+   "focus": [
+    "fireDart",
+    "serratedDart",
+    "injured",
+    "wither"
+   ],
+   "special": [],
+   "yes": [
+    "bramblewood-macaque",
+    "ashwing-ptarmigan",
+    "quill-volley",
+    "porcupine-roller",
+    "ravenous-wolverine",
+    "ember-jackal",
+    "moonlit-assassin-bug",
+    "tarantula-hawk",
+    "thorny-devil",
+    "pale-oryx",
+    "caustic-scorpion",
+    "dromedary",
+    "fennec-fox"
+   ],
+   "remove": []
+  },
+  {
+   "n": 30,
+   "id": "mtr",
+   "name": "The Tar Pits",
+   "focus": [
+    "scavenge",
+    "corrode"
+   ],
+   "special": [],
+   "yes": [
+    "raven-scout",
+    "carrion-crow",
+    "basalt-boar",
+    "grindstone-boar",
+    "sabretooth-fossil",
+    "dire-wolf-fossil",
+    "flagellant-vulture",
+    "sandstorm-roc",
+    "timber-wolf-pack",
+    "skull-vulture",
+    "bison-bulldozer",
+    "corpse-flower-beetle"
+   ],
+   "remove": []
+  },
+  {
+   "n": 31,
+   "id": "mbc",
+   "name": "Bone Canyon",
+   "focus": [
+    "excavate",
+    "harbinger",
+    "carrion"
+   ],
+   "special": [],
+   "yes": [
+    "pangolin-roller",
+    "badger-trench-digger",
+    "trilobite-fossil",
+    "ammonite-fossil",
+    "raptor-fossil",
+    "ent",
+    "night-watchman",
+    "ossuary-lammergeier",
+    "naked-mole-rat-digger",
+    "flagellant-vulture",
+    "sabretooth-fossil",
+    "dire-wolf-fossil",
+    "ravenous-wolverine",
+    "skull-vulture"
+   ],
+   "remove": [
+    {
+     "key": "unearth",
+     "name": "⬆️ Unearth",
+     "cards": [
+      {
+       "id": "naked-mole-rat-digger",
+       "yesOn": [
+        31
+       ],
+       "pool": [
+        31
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 31,
+         "map": "mbc",
+         "node": "69-3"
+        },
+        {
+         "n2": 3,
+         "n": 31,
+         "map": "mbc",
+         "node": "69-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "mbc",
+        "node": "69-3"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "id": "mrf",
+   "name": "The Watchtowers",
+   "focus": [
+    "bulwark",
+    "fortify",
+    "sharpen",
+    "counterattack"
+   ],
+   "special": [],
+   "yes": [
+    "moat-snapper",
+    "turtle-bastion",
+    "great-gate",
+    "shieldbearer-hound",
+    "squires-mount",
+    "trebuchet-crew",
+    "woodpecker-sapper",
+    "marching-elephant",
+    "armored-mastiff",
+    "war-hound",
+    "muskrat-lodgekeeper",
+    "beaver-builder",
+    "otter-riverguard",
+    "thornwood-palisade",
+    "ember-centipede",
+    "kamchatka-bear"
+   ],
+   "remove": []
+  },
+  {
+   "n": 33,
+   "id": "mkf",
+   "name": "Kelp Forest",
+   "focus": [
+    "mimic",
+    "waterBlast"
+   ],
+   "special": [],
+   "yes": [
+    "cuttlefish-illusionist",
+    "glass-octopus",
+    "selkie-wavebinder",
+    "kelpborn-otter",
+    "octopus-tactician",
+    "leopard-seal",
+    "sea-bass",
+    "river-mink",
+    "megalodon-fossil",
+    "harbor-seal",
+    "purple-sea-urchin",
+    "moray-ambusher"
+   ],
+   "remove": []
+  },
+  {
+   "n": 34,
+   "id": "mdd",
+   "name": "The Jungle",
+   "focus": [
+    "poisonDart",
+    "web",
+    "gorge"
+   ],
+   "special": [],
+   "yes": [
+    "leaf-chameleon",
+    "mirrorhide-mutant",
+    "poison-dart-frog",
+    "goliath-birdeater",
+    "trapdoor-spider",
+    "webspire-sentinel",
+    "spectral-tarsier",
+    "night-monkey-lookout",
+    "nightgrazer-tapir",
+    "kakapo",
+    "hooded-pitohui",
+    "bullet-ant-sentry",
+    "inkcoat-jaguar",
+    "tapir",
+    "boar-rampager"
+   ],
+   "remove": []
+  },
+  {
+   "n": 35,
+   "id": "msf",
+   "name": "The Cenote",
+   "focus": [
+    "tiny",
+    "blind",
+    "chained",
+    "inherentDarkness"
+   ],
+   "special": [],
+   "yes": [
+    "paper-wasp",
+    "mayfly-dancer",
+    "margay",
+    "slow-loris",
+    "chained-binturong",
+    "aye-aye-prowler",
+    "fruit-bat-familiar",
+    "strangler-fig-sapling",
+    "fruit-bat",
+    "kinkajou-lurker",
+    "gloom-gibbon",
+    "hooded-pitohui",
+    "cave-swiftlet"
+   ],
+   "remove": []
+  },
+  {
+   "n": 36,
+   "id": "mbk",
+   "name": "The Broken Siege",
+   "focus": [
+    "salvage",
+    "dynamite",
+    "poisonBlast",
+    "acidBolt"
+   ],
+   "special": [],
+   "yes": [
+    "anvilwhisker-otter",
+    "woodpecker-finch",
+    "marsh-gas-toad",
+    "dynamite-packrat",
+    "mouse-sapper",
+    "cinder-hornet",
+    "chilli-parrot",
+    "termite-mound",
+    "whip-spider",
+    "stag-beetle",
+    "hollow-belly-rat",
+    "badger-sapper",
+    "beetle-battering-ram"
+   ],
+   "remove": []
+  },
+  {
+   "n": 37,
+   "id": "mfj",
+   "name": "The Frozen Fjord",
+   "focus": [
+    "iceDart",
+    "brittle",
+    "brittleHit"
+   ],
+   "special": [],
+   "yes": [
+    "snow-ermine",
+    "ice-crawler",
+    "ice-worm",
+    "glacier-wolf-pack",
+    "glasswing-moth",
+    "bowhead-whale",
+    "frost-hare-sprinter",
+    "frostbitten-wolverine",
+    "mammoth-fossil",
+    "arctic-fox-raider",
+    "beluga",
+    "ringed-seal",
+    "walrus-icebreaker",
+    "greenland-shark"
+   ],
+   "remove": []
+  },
+  {
+   "n": 38,
+   "id": "m21",
+   "name": "The Frozen Crown",
+   "focus": [
+    "blast",
+    "endurance"
+   ],
+   "special": [],
+   "yes": [
+    "alpine-swift",
+    "bar-headed-goose-leader",
+    "mountain-goat-climber",
+    "snow-leopard",
+    "apollo-butterfly",
+    "red-billed-chough",
+    "glacier-yak",
+    "peak-condor",
+    "pika-hoarder",
+    "eyrie-warden",
+    "alpine-marmot",
+    "marsh-mallow-hare",
+    "newt-doctor",
+    "stonedrop-vulture",
+    "snowcock",
+    "himalayan-jumping-spider",
+    "scree-goat",
+    "cave-warlord",
+    "permafrost-mammoth",
+    "alpine-avalanche"
+   ],
+   "remove": [
+    {
+     "key": "archer",
+     "name": "Archer",
+     "cards": [
+      {
+       "id": "stonedrop-vulture",
+       "yesOn": [
+        24,
+        38
+       ],
+       "pool": [
+        38
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 38,
+         "map": "m21",
+         "node": "21-1"
+        },
+        {
+         "n2": 2,
+         "n": 38,
+         "map": "m21",
+         "node": "21-3"
+        },
+        {
+         "n2": 4,
+         "n": 38,
+         "map": "m21",
+         "node": "21-4"
+        },
+        {
+         "n2": 4,
+         "n": 38,
+         "map": "m21",
+         "node": "21-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "md"
+       }
+      }
+     ]
+    },
+    {
+     "key": "herbalist",
+     "name": "Herbalist",
+     "cards": [
+      {
+       "id": "red-billed-chough",
+       "yesOn": [
+        38
+       ],
+       "pool": [
+        38,
+        46
+       ],
+       "submaps": [
+        "46:muc"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "m10",
+         "node": "11-10"
+        },
+        {
+         "n2": 1,
+         "n": 46,
+         "map": "muc",
+         "node": "11-UC-30"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "m21",
+        "node": "21-6"
+       }
+      },
+      {
+       "id": "newt-doctor",
+       "yesOn": [
+        38
+       ],
+       "pool": [],
+       "submaps": [
+        "6:ms"
+       ],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 6,
+         "map": "ms",
+         "node": "5-A-1"
+        },
+        {
+         "n2": 2,
+         "n": 6,
+         "map": "ms",
+         "node": "5-A-2"
+        },
+        {
+         "n2": 4,
+         "n": 6,
+         "map": "ms",
+         "node": "5-A-3"
+        },
+        {
+         "n2": 3,
+         "n": 6,
+         "map": "ms",
+         "node": "5-A-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "id": "m3",
+   "name": "Ashen Slopes",
+   "focus": [
+    "pulverise",
+    "petrify",
+    "harden",
+    "immolation"
+   ],
+   "special": [],
+   "yes": [
+    "basalt-boar",
+    "grindstone-boar",
+    "quillback-elder",
+    "woodpecker-finch",
+    "anvilwhisker-otter",
+    "obsidian-scorpion",
+    "cinder-hornet",
+    "caldera-snow-leopard",
+    "quillguard",
+    "caustic-scorpion",
+    "horned-lizard",
+    "armadillo-guard",
+    "pinecone-sapper",
+    "elderhorn-monarch",
+    "chilli-parrot",
+    "marsh-gas-toad",
+    "dynamite-packrat",
+    "bogfire-newt",
+    "deep-cave-troll",
+    "magma-titan",
+    "malachite-golem",
+    "geode-scorpion",
+    "pumice-beetle",
+    "land-iguana",
+    "ember-wisp",
+    "lava-lizard"
+   ],
+   "remove": []
+  },
+  {
+   "n": 40,
+   "id": "m11",
+   "name": "The Sundered Peak",
+   "focus": [
+    "huge",
+    "fireBlast",
+    "refining"
+   ],
+   "special": [],
+   "yes": [
+    "mountain-hare",
+    "pack-mule",
+    "rockslide-ram",
+    "ash-cloud-condor",
+    "deep-cave-troll",
+    "fumarole-ibex",
+    "pumice-beetle",
+    "ur-elk",
+    "obsidian-scorpion",
+    "basalt-boar",
+    "quillback-elder",
+    "sand-widow",
+    "stalactite-golem",
+    "cataphract-destrier",
+    "berserker-boar",
+    "eagle-sharpshooter",
+    "crocodile-ambusher",
+    "barrow-leech-bat",
+    "nightshade-moth",
+    "bombardier-beetle",
+    "glacial-ape-king",
+    "rimeheart-colossus",
+    "yeti-chieftain",
+    "alpha-howler",
+    "salamander-pyromancer",
+    "fire-chaser-beetle",
+    "carrion-beetle"
+   ],
+   "remove": [
+    {
+     "key": "loyal",
+     "name": "Loyal",
+     "cards": [
+      {
+       "id": "pack-mule",
+       "yesOn": [
+        40
+       ],
+       "pool": [
+        40,
+        47,
+        48
+       ],
+       "submaps": [],
+       "special": [
+        41
+       ],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-1"
+        },
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-4"
+        },
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-8"
+        },
+        {
+         "n2": 4,
+         "n": 40,
+         "map": "m11",
+         "node": "20-9"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-3"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-4"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-5"
+        },
+        {
+         "n2": 1,
+         "n": 41,
+         "map": "m23",
+         "node": "23-8"
+        },
+        {
+         "n2": 1,
+         "n": 47,
+         "map": "mbb",
+         "node": "35-1"
+        },
+        {
+         "n2": 1,
+         "n": 47,
+         "map": "mbb",
+         "node": "35-5"
+        },
+        {
+         "n2": 1,
+         "n": 47,
+         "map": "mbb",
+         "node": "35-7"
+        },
+        {
+         "n2": 1,
+         "n": 48,
+         "map": "mcm",
+         "node": "26-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 5,
+        "map": "m11"
+       }
+      }
+     ]
+    },
+    {
+     "key": "leader",
+     "name": "Natural Leader",
+     "cards": [
+      {
+       "id": "yeti-chieftain",
+       "yesOn": [
+        40
+       ],
+       "pool": [
+        40
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 40,
+         "map": "m11",
+         "node": "20-2"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-1"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-2"
+        },
+        {
+         "n2": 3,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-3"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-5"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-7"
+        },
+        {
+         "n2": 2,
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-10"
+        }
+       ],
+       "rewards": [
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-1"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-2"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-3"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-5"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-7"
+        },
+        {
+         "key": "cardLevels",
+         "n": 50,
+         "map": "tw",
+         "node": "20-TW-10"
+        }
+       ],
+       "source": {
+        "kind": "pack",
+        "tier": 5,
+        "map": "m11"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "id": "m23",
+   "name": "The Goldfeather Siege",
+   "focus": [
+    "pitchfork"
+   ],
+   "special": [],
+   "yes": [
+    "proboscis-monkey",
+    "meerkat-sentry",
+    "sworn-shieldbearer",
+    "village-miller",
+    "taiga-lynx",
+    "testudo-tortoise",
+    "war-elephant",
+    "badger-trench-digger",
+    "howdah-archers",
+    "beetle-battering-ram",
+    "siege-rhino",
+    "mouse-sapper",
+    "stoat-cutthroat",
+    "eagle-owl-quartermaster",
+    "alley-cat",
+    "border-collie",
+    "bison-bulldozer",
+    "meerkat-burrower",
+    "pangolin-roller",
+    "acacia-giraffe",
+    "hoopoe-herald",
+    "pronghorn-racer",
+    "raccoon-bandit",
+    "tsetse-drainer",
+    "drongo-mocker",
+    "cape-buffalo-bulwark",
+    "secretary-bird-stomper",
+    "rinkhals-spitter"
+   ],
+   "remove": [
+    {
+     "key": "hardenHit",
+     "name": "⚡ Harden",
+     "cards": [
+      {
+       "id": "sworn-shieldbearer",
+       "yesOn": [
+        41
+       ],
+       "pool": [
+        41
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-3"
+        },
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-4"
+        },
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-5"
+        },
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-6"
+        },
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 1
+       }
+      }
+     ]
+    },
+    {
+     "key": "darksight",
+     "name": "Darksight",
+     "cards": [
+      {
+       "id": "meerkat-burrower",
+       "yesOn": [
+        41
+       ],
+       "pool": [
+        41
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-2"
+        },
+        {
+         "n2": 4,
+         "n": 41,
+         "map": "m23",
+         "node": "23-4"
+        },
+        {
+         "n2": 3,
+         "n": 41,
+         "map": "m23",
+         "node": "23-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 3,
+        "map": "m5"
+       }
+      }
+     ]
+    },
+    {
+     "key": "reach",
+     "name": "Reach",
+     "cards": [
+      {
+       "id": "taiga-lynx",
+       "yesOn": [
+        41
+       ],
+       "pool": [],
+       "submaps": [
+        "46:muc"
+       ],
+       "special": [
+        21
+       ],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 21,
+         "map": "mt",
+         "node": "16-4"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "map",
+        "id": "mt",
+        "node": "16-4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "id": "m24",
+   "name": "Goldfeather Keep",
+   "focus": [
+    "hoard",
+    "stem",
+    "armourer"
+   ],
+   "special": [],
+   "yes": [],
+   "remove": []
+  },
+  {
+   "n": 43,
+   "id": "m6",
+   "name": "Wolfsbane Tundra",
+   "focus": [
+    "packHowl",
+    "bola"
+   ],
+   "special": [],
+   "yes": [
+    "ringed-seal",
+    "arctic-tern",
+    "polar-bear",
+    "walrus-icebreaker",
+    "woodland-caribou",
+    "cone-cutter-squirrel",
+    "snowshoe-hare",
+    "border-collie",
+    "warhorse-charger",
+    "elderhorn-monarch",
+    "cataphract-destrier",
+    "briarback-hedgehog",
+    "pinecone-sapper",
+    "ur-elk",
+    "timber-wolf-pack",
+    "wolfsbane-harrier",
+    "icefletch-fox",
+    "snow-bunting-archer"
+   ],
+   "remove": []
+  },
+  {
+   "n": 44,
+   "id": "mi",
+   "name": "The Ice Hollow",
+   "focus": [
+    "electricity"
+   ],
+   "special": [],
+   "yes": [
+    "glacier-yak",
+    "lemming-swarm",
+    "arc-bat",
+    "arctic-fox-raider",
+    "badger-berserker",
+    "greenland-shark",
+    "beluga",
+    "limpet-clinger",
+    "dormouse",
+    "cormorant",
+    "pincushion-urchin",
+    "rock-pool-starfish",
+    "shoal-shark",
+    "giant-clam",
+    "moon-jelly",
+    "riptide-eel",
+    "snow-ermine",
+    "ringed-seal",
+    "ice-crawler",
+    "ice-worm",
+    "ice-petrel"
+   ],
+   "remove": []
+  },
+  {
+   "n": 45,
+   "id": "m22",
+   "name": "Rimefire Springs",
+   "focus": [
+    "heat"
+   ],
+   "special": [],
+   "yes": [
+    "bramblewood-macaque",
+    "wolfsbane-harrier",
+    "grave-grin-hyena",
+    "cinder-gecko",
+    "ashwing-ptarmigan",
+    "scree-goat",
+    "ember-jackal",
+    "tardigrade",
+    "cinder-stoker",
+    "caldera-snow-leopard",
+    "ur-elk",
+    "ice-petrel",
+    "badger-berserker",
+    "glacier-wolf-pack",
+    "leafy-sea-dragon",
+    "opossum-faker",
+    "spitfire-sawfly-grubs",
+    "slow-worm",
+    "rot-swollen-carcass",
+    "dust-hyena",
+    "walrus-icebreaker",
+    "ravenous-wolverine"
+   ],
+   "remove": []
+  },
+  {
+   "n": 46,
+   "id": "m10",
+   "name": "Eyrie Heights",
+   "focus": [
+    "decay",
+    "backstab"
+   ],
+   "special": [
+    "Fletcher"
+   ],
+   "yes": [
+    "nightshade-moth",
+    "yeti",
+    "apollo-butterfly",
+    "chamois-leaper",
+    "golden-eagle-diver",
+    "caldera-snow-leopard",
+    "ibex-rockcaller",
+    "anvil-thrush",
+    "gannet-nestweaver",
+    "peregrine-stooper",
+    "pika-hoarder",
+    "peak-condor",
+    "beaver-lumberjack",
+    "eagle-sharpshooter",
+    "kittiwake-flock",
+    "ossuary-lammergeier",
+    "flagellant-vulture",
+    "glasswing-moth"
+   ],
+   "remove": []
+  },
+  {
+   "n": 47,
+   "id": "mbb",
+   "name": "Bamboo Forest",
+   "focus": [
+    "rainmaker"
+   ],
+   "special": [],
+   "yes": [
+    "badger-sapper",
+    "muntjac-barker",
+    "boar-rampager",
+    "porcupine-roller",
+    "tusked-vanguard",
+    "woodland-brawler",
+    "red-panda",
+    "bamboo-rat",
+    "golden-pheasant",
+    "bamboo-pit-viper",
+    "takin",
+    "rainmaker-frog",
+    "quill-volley"
+   ],
+   "remove": []
+  },
+  {
+   "n": 48,
+   "id": "mcm",
+   "name": "The Caravan Market",
+   "focus": [
+    "usurper",
+    "coffee"
+   ],
+   "special": [],
+   "yes": [],
+   "remove": []
+  },
+  {
+   "n": 49,
+   "id": "mo",
+   "name": "The Old Bramble",
+   "focus": [
+    "assault"
+   ],
+   "special": [],
+   "yes": [
+    "beetle-grunt",
+    "garden-tiger-moth",
+    "glow-worm",
+    "ent",
+    "carrion-fly-swarm",
+    "firetail-trickster",
+    "stoat-cutthroat",
+    "strangler-vine",
+    "hedgehog-herbalist",
+    "earthworm",
+    "bramble-sprout",
+    "cricket-drummer",
+    "grass-snake",
+    "phoenix-mushrooms",
+    "wolf-spider-mother",
+    "barkplate-beetle",
+    "farm-dog",
+    "moonlit-assassin-bug",
+    "night-watchman",
+    "smoke-raccoon",
+    "skunk-gasser"
+   ],
+   "remove": []
+  },
+  {
+   "n": 50,
+   "id": "tw",
+   "name": "The Babel Spire",
+   "focus": [],
+   "special": [],
+   "yes": [],
+   "remove": []
+  },
+  {
+   "n": 51,
+   "id": "mwg",
+   "name": "Waterfall Gorge",
+   "focus": [
+    "acidBolt",
+    "masonry",
+    "waterBlast"
+   ],
+   "special": [],
+   "yes": [
+    "platypus-spur",
+    "river-mink",
+    "signal-crayfish",
+    "box-turtle",
+    "snapstick-turtle",
+    "muskrat-lodgekeeper",
+    "pearl-mussel-anchorer",
+    "fruit-bat",
+    "whip-spider",
+    "oilbird",
+    "selkie-wavebinder",
+    "termite-mound"
+   ],
+   "remove": [
+    {
+     "key": "shell",
+     "name": "Shell",
+     "cards": [
+      {
+       "id": "box-turtle",
+       "yesOn": [
+        51
+       ],
+       "pool": [
+        51
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 1,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-1"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-2"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-4"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-5"
+        },
+        {
+         "n2": 2,
+         "n": 51,
+         "map": "mwg",
+         "node": "34-6"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mwg"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "id": "mjr",
+   "name": "Jungle River",
+   "focus": [
+    "devour",
+    "weaken"
+   ],
+   "special": [],
+   "yes": [
+    "hoatzin",
+    "piranha-shoal",
+    "anaconda-coil",
+    "tapir",
+    "voltaic-eel",
+    "cave-swiftlet",
+    "vampire-bat-nurse",
+    "glass-frog",
+    "giant-otter",
+    "river-dolphin",
+    "mad-hatterpillar",
+    "clinging-leech"
+   ],
+   "remove": [
+    {
+     "key": "helmet",
+     "name": "Helmet",
+     "cards": [
+      {
+       "id": "mad-hatterpillar",
+       "yesOn": [
+        52
+       ],
+       "pool": [
+        52
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mjr"
+       }
+      }
+     ]
+    },
+    {
+     "key": "molting",
+     "name": "Molting",
+     "cards": [
+      {
+       "id": "mad-hatterpillar",
+       "yesOn": [
+        52
+       ],
+       "pool": [
+        52
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mjr"
+       }
+      }
+     ]
+    },
+    {
+     "key": "bloodlust",
+     "name": "Bloodlust",
+     "cards": [
+      {
+       "id": "piranha-shoal",
+       "yesOn": [
+        52
+       ],
+       "pool": [
+        52
+       ],
+       "submaps": [],
+       "special": [],
+       "decks": [
+        {
+         "n2": 2,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-1"
+        },
+        {
+         "n2": 4,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-2"
+        },
+        {
+         "n2": 2,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-3"
+        },
+        {
+         "n2": 3,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-4"
+        },
+        {
+         "n2": 3,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-5"
+        },
+        {
+         "n2": 4,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-6"
+        },
+        {
+         "n2": 4,
+         "n": 52,
+         "map": "mjr",
+         "node": "36-7"
+        }
+       ],
+       "rewards": [],
+       "source": {
+        "kind": "pack",
+        "tier": 7,
+        "map": "mjr"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "id": "msn",
+   "name": "Storm Night",
+   "focus": [
+    "shockBlast",
+    "momentum"
+   ],
+   "special": [],
+   "yes": [],
+   "remove": []
+  },
+  {
+   "n": 54,
+   "id": "m9",
+   "name": "The Basalt Steps",
+   "focus": [
+    "harden",
+    "temper",
+    "sharpen",
+    "mining"
+   ],
+   "special": [],
+   "yes": [
+    "ember-centipede",
+    "honey-badger-fury",
+    "firefly-swarm",
+    "pumice-beetle",
+    "lava-lizard",
+    "land-iguana",
+    "kamchatka-bear",
+    "grindstone-boar",
+    "peak-condor",
+    "booming-bittern",
+    "stoat-cutthroat",
+    "obsidian-scorpion",
+    "cinder-hornet",
+    "cinder-gecko",
+    "anvilwhisker-otter",
+    "magma-salamander",
+    "quarry-troll"
+   ],
+   "remove": []
+  },
+  {
+   "n": 55,
+   "id": "me",
+   "name": "Eye of the Volcano",
+   "focus": [
+    "pulverise",
+    "petrify",
+    "fireBlast",
+    "refining"
+   ],
+   "special": [],
+   "yes": [
+    "berserker-boar",
+    "magma-titan",
+    "deep-cave-troll",
+    "nene-goose",
+    "carrion-beetle",
+    "thunder-lizard",
+    "basalt-boar",
+    "ur-elk",
+    "obsidian-scorpion",
+    "honey-badger-fury",
+    "fire-chaser-beetle",
+    "geode-scorpion",
+    "malachite-golem",
+    "salamander-pyromancer"
+   ],
+   "remove": []
+  },
+  {
+   "n": 56,
+   "id": "mj",
+   "name": "The Open Blue",
+   "focus": [],
+   "special": [],
+   "yes": [
+    "cuttlefish-illusionist",
+    "hammerhead-shark",
+    "humpback-elder",
+    "cleaner-wrasse",
+    "coral-reef-shark",
+    "blue-ringed-octopus",
+    "great-barracuda",
+    "mantis-shrimp",
+    "coral-polyp-colony",
+    "riptide-eel",
+    "coral-current-eel",
+    "reef-shark",
+    "moon-jelly",
+    "sea-turtle-elder",
+    "krill-swarm",
+    "giant-clam",
+    "shoal-shark",
+    "reef-manta-glider",
+    "salp"
+   ],
+   "remove": []
+  }
+ ]
+}
