@@ -8357,7 +8357,7 @@ function castleHoverHTML(hqSide){
     holdX = e.clientX; holdY = e.clientY;
     document.body.classList.add('bw-holding'); // no text selection or iOS callout while the finger rests (CSS)
     holdT = setTimeout(()=>{ holdT = null; if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } openPopFor(el); holdOpenedAt = Date.now(); holdFired = true;
-      stripHeld = !pop.hidden; if(stripHeld){ pop.classList.add('is-held'); pop.dataset.heldDefid = pop.querySelector('.fog-pop-visual') ? '' : (el.getAttribute('data-defid') || ''); } // a fogged unit has no detail sheet (2026-10-21, package FOG)
+      stripHeld = !pop.hidden; if(stripHeld){ pop._c2 = card2UnitOpts(el); pop.classList.add('is-held'); pop.dataset.heldDefid = pop.querySelector('.fog-pop-visual') ? '' : (el.getAttribute('data-defid') || ''); } // a fogged unit has no detail sheet (2026-10-21, package FOG)
       try{ if(navigator.vibrate) navigator.vibrate(8); }catch(_){} }, matchState ? TOUCH_HOLD_MS : STRIP_HOLD_MS);
   }, true);
   document.addEventListener('pointermove', e=>{ if(holdT && Math.hypot(e.clientX - holdX, e.clientY - holdY) > HOLD_SLOP_PX) cancelHold(); }, {passive:true, capture:true});
@@ -8487,7 +8487,7 @@ function castleHoverHTML(hqSide){
     // first the lift's own click (the details may have opened right under the finger), then a real tap on the details
     if(Date.now() < swallowClickUntil || Date.now() - holdOpenedAt < 250){ swallowClickUntil = 0; holdOpenedAt = 0; e.preventDefault(); e.stopPropagation(); return; }
     if(stripHeld && !pop.hidden && pop.contains(e.target)){ e.preventDefault(); e.stopPropagation(); const id = pop.dataset.heldDefid; pop.hidden = true; pop.classList.remove('is-held'); stripHeld = false; popSrc = null;
-      if(id && getCardDefs()[id]) try{ openCardDetail(id); }catch(_){} return; }
+      const u = pop._c2; if(id && getCardDefs()[id]) try{ u ? openCardDetail(u.id, {unit: u.unit}) : openCardDetail(id); }catch(_){} return; }
     if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } pop.hidden = true; pop.classList.remove('is-held'); stripHeld = false; }, true);
   function positionPop(el){
     const r = el.getBoundingClientRect();
@@ -8932,7 +8932,7 @@ function renderCodex(){
   if(codexSubTab==='reference'){ body.innerHTML = referenceHTML(); return; }
   if(codexSubTab==='halloffame'){
     body.innerHTML = hallOfFameTabHTML();
-    body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'))));
+    body.querySelectorAll('.hof-tile .card-tile').forEach(t=> t.addEventListener('click', ()=> openCardDetail(t.getAttribute('data-defid'), {generic:true})));
     return;
   }
   if(codexSubTab==='deleted' && adminModeEnabled){ renderDeletedTab(body); return; }
@@ -11800,7 +11800,7 @@ function mapCodexHTML(){
 function wireMapCodex(root){
   const panel = root.querySelector('.mx-panel'); if(!panel) return;
   panel.addEventListener('click', ev=>{
-    const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard')); }catch(e){} return; }
+    const chip = ev.target.closest('[data-mxcard]'); if(chip){ try{ openCardDetail(chip.getAttribute('data-mxcard'), {generic:true}); }catch(e){} return; }
     const btn = ev.target.closest('.mx-roll'); if(!btn) return;
     const el = btn.parentElement, id = el.getAttribute('data-mxs'), open = !el.classList.contains('is-open'), inner = el.querySelector(':scope > .mx-fold > .mx-in');
     if(open){ mcxOpen.add(id); if(!inner.firstChild){ const S = mcxMaps(); // built on the first unroll
@@ -12328,27 +12328,78 @@ let cardDetailOpenId = null;
 // of a paragraph telling you to go find one).
 // 2026-10-24 (package H1): the card detail's socket line: the gems in your copies' sockets (and how many are empty), or the empty socket
 // of a card you don't own yet. Nothing for a card without a socket.
-function cardSocketDetailHTML(defId, d){
+function cardSocketDetailHTML(defId, d, one){ // 2026-12-23 (CARD2): one = {gem}: the socket of the one card shown (your copy, an enemy unit)
   let ok = false; try{ ok = cardHasSocket(d); }catch(e){} if(!ok) return '';
-  const a = (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
-  if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
+  const a = one ? [] : (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
+  if(one && one.gem){ const k = socketKind(one.gem); parts.push(`<span class="h1-cd-gem mk-${escapeAttr(one.gem)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(one.gem))} <small>${escapeHtml(socketGemFx(one.gem))}</small></span>`); }
+  else if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
     parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${k ? k.icon : '💎'} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
     if(empty) parts.push(`<span class="h1-cd-empty">${escapeHtml(a.length > 1 ? TX('ui.h1-detail-empty-n', {n: empty}) : TX('ui.h1-socket-empty'))}</span>`); }
   else parts.push(`<span class="h1-cd-empty">${escapeHtml(TX('ui.h1-socket-empty'))}</span>`);
-  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small></div>`;
+  return `<div class="cd-where cd-socket"><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}${one ? '' : `<small class="h1-cd-how">${escapeHtml(TX('ui.h1-detail-how'))}</small>`}</div>`;
 }
 let cardDetailCtl = null; // 2026-10-30 (package CS-C): the open Card Detail overlay's Detail card
 let cardDetailUnbind = null; // 2026-11-13 (package AUDIT1): removes the open Card Detail's Escape and outside-click listeners
+// 2026-12-23 (CARD2, owner 07:37: "there's two card details - generic card detail, and specific card detail. One is of cards of that name, one is THAT
+// card specifically, that you own" and "Card detail (battle) - shows the original stats of that card by the opponent, including socket, levels, alt-art"):
+//  generic  (the Codex; {generic:true}; a card you hold no copy of): the card's own stats, with a Level toggle up to the highest level you ever unlocked;
+//  specific ({copy: uid}, or a card you own opened outside the Codex: your best copy): that copy's stats, level, socket and look;
+//  unit     ({unit}: an opponent's unit in a fight): its printed card at its level, with its socket and look.
+function card2MaxLevel(id){ // the highest level ever unlocked for the card (Admin Mode: every level)
+  const b = copyBaseDef(id); if(!b) return 0;
+  if(adminModeEnabled) return cardMaxLevel(b) === 10 ? LIMIT_BREAK_LEVEL : cardMaxLevel(b);
+  if(b.token) return cardBaseLevel(b);
+  return (myCardCopies[id] || []).filter(Boolean).reduce((m, c)=> Math.max(m, copyLevel(id, c)), getCardLevel(id));
+}
+function card2View(defId, opts){
+  const d0 = getCardDefs()[defId];
+  if(opts.unit){ const d = d0; return d && {kind:'unit', d, id: d.derivedFrom || defId, level: d.level != null ? Number(d.level) : cardBaseLevel(d)}; }
+  if(!d0) return null;
+  if(opts.shownLevel != null && isFinite(opts.shownLevel)) return {kind:'enemy', d: defAtShownLevel(defId, opts.shownLevel), id: defId, level: Number(opts.shownLevel)}; // 2026-10-21 (package ED): an enemy card at its fight's level
+  if(!opts.codex && !opts.generic){
+    try{ if(copyModelOn()) copyModelSync(defId); }catch(e){}
+    const a = (myCardCopies[defId] || []).filter(Boolean), c = (opts.copy && a.find(x=> x.uid === opts.copy)) || a[bestCopyIdx(defId)];
+    if(c){ const level = copyLevel(defId, c), gem = socketGemOfCopy(defId, c); return {kind:'copy', d: copyDefAt(defId, level, gem) || d0, id: defId, level, gem, copy: c}; }
+  }
+  const b = copyBaseDef(defId); if(!b) return {kind:'card', d: d0, id: defId};
+  const hi = card2MaxLevel(defId), lo = Math.min(cardBaseLevel(b), hi), pick = opts.level != null ? opts.level : codexLevelMode() === 'best' ? hi : lo, level = Math.max(lo, Math.min(hi, pick));
+  return {kind:'card', d: Object.assign({}, defAtShownLevel(defId, level), {locked: d0.locked}), id: defId, level, lo, hi};
+}
+function card2LevelsHTML(v){
+  if(v.kind !== 'card' || !(v.hi > v.lo)) return '';
+  let out = ''; for(let L = v.lo; L <= v.hi; L++) out += `<button type="button" data-cdlv="${L}" aria-pressed="${L === v.level}" aria-label="${escapeAttr(TX('ui.nf-copy-level', {n: L}))}">${L}</button>`;
+  return `<div class="c2-levels" role="group" aria-label="${escapeAttr(TX('ui.card2-levels'))}"><span aria-hidden="true">${escapeHtml(TX('ui.card2-levels'))}</span>${out}</div>`;
+}
+// What an opponent's unit on the board is: its card (a disguise stays a disguise), and the look its tile wears. null: yours, fogged or unknown.
+function card2UnitOpts(el){
+  const m = matchState; if(!m || !el) return null;
+  const bc = el.closest('.board-card[data-uid]'); if(!bc || bc.classList.contains('is-fogged')) return null;
+  const uid = Number(bc.getAttribute('data-uid')), mine = m.players[localPid(m)];
+  if(!liveCardFromHoverEl(bc) || (mine && ['left','center','right'].some(k=> (mine.row[k] || []).some(c=> c.uid === uid)))) return null;
+  const src = bc.matches('[data-defid]') ? bc : bc.querySelector('[data-defid]'); const id = src && src.getAttribute('data-defid'); if(!id || !getCardDefs()[id]) return null;
+  const tile = bc.querySelector('.card-tile');
+  return {id, unit: {shiny: !!(tile && tile.classList.contains('is-shiny')), skin: (tile && tile.classList.contains('has-skin') && tile.dataset.skin) || null}};
+}
+// A tap on an opponent's unit (no card of yours armed: then the tap is a play) opens its card.
+if(typeof document !== 'undefined') document.addEventListener('click', e=>{
+  const m = matchState; if(!m || m.selectedUid != null || e.defaultPrevented || !e.target.closest) return;
+  const u = card2UnitOpts(e.target.closest('.battlefield .board-card[data-uid]'));
+  if(u) openCardDetail(u.id, {unit: u.unit});
+});
 function openCardDetail(defId, opts){
-  // 2026-10-19 (package UX): opened from the Codex, the card shows at the Codex's level (codexShownDef: its base level unless "My best")
-  const d0 = getCardDefs()[defId], fromCodex = !!(opts && opts.codex), shownLv = opts && opts.shownLevel != null && isFinite(opts.shownLevel) ? opts.shownLevel : null;
-  const d = shownLv != null ? defAtShownLevel(defId, shownLv) /* 2026-10-21 (package ED): an enemy card at its fight's level */ : fromCodex ? codexShownDef(defId, d0) : d0;
-  const overlay = document.getElementById('cardDetailOverlay');
+  opts = opts || {};
+  const fromCodex = !!opts.codex, v = card2View(defId, opts), d0 = getCardDefs()[defId];
+  const d = v && v.d, overlay = document.getElementById('cardDetailOverlay');
   if(!d || !overlay) return;
   if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
   cardDetailOpenId = defId;
   const ownsFoil = (typeof myCardCopies !== 'undefined') && (myCardCopies[defId] || []).some(c=>c && c.foil);
-  const cdSt = {finish: (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0] /* 2026-12-02 (package PERSONAL3): the Wardrobe's finish */ || (ownsFoil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: false}; // CS-C: the look the Detail card wears
+  const isUnit = v.kind === 'unit', c2 = v.copy, baseId = v.id;
+  const worn = isUnit ? '' : (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0]; // 2026-12-02 (package PERSONAL3): the Wardrobe's finish
+  const foil = c2 ? !!c2.foil : !isUnit && ownsFoil;
+  const cdSt = {finish: worn || (foil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: c2 ? !!c2.shiny : !!(isUnit && opts.unit.shiny), slow: true /* CARD2: a tap flips it slowly; no Spin / Flip */}; // CS-C: the look the Detail card wears
+  if(c2) cdSt.skin = c2.skin || null;
+  if(isUnit){ cdSt.skin = opts.unit.skin; cdSt.skins = []; cdSt.theirs = true; }
   const lines = describeEffects(d, null, {terse:true}); // 2026-10-21 (package UI3): no species / Wait / damage-type lines
   const mechLine = inferMechanicLine(d);
   const abilityHTML = lines.length
@@ -12358,7 +12409,8 @@ function openCardDetail(defId, opts){
     : '<p class="panel-sub">No special abilities — a plain stat card.</p>';
   // "all the quotes should end with - Jz" — the creator's own signature, not shown at all when
   // there's no note yet (nothing useful to say with no heading to explain what the block is).
-  const noteHTML = d.creatorNote
+  // 2026-12-23 (CARD2, owner 07:37: "the comments like "2026-10-19 retune...." is not needed"): a dated designer note is for Admin Mode only
+  const noteHTML = d.creatorNote && (adminModeEnabled || !/\b20\d\d-\d\d-\d\d\b/.test(d.creatorNote))
     ? `<p class="creator-note">“${escapeHtml(d.creatorNote).replace(/\n/g,'<br>')}” <span class="creator-note-sig">— Jz</span></p>`
     : '';
   // 2026-10-05 (user: "the card view ... should be displayed as nicely" as the Hero editor): two
@@ -12370,7 +12422,8 @@ function openCardDetail(defId, opts){
     .concat(animalChipsHTML(d)) // 2026-10-19 (package UT): the animal, the subtype, the Base mark
     .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
     .concat((()=>{ const mo = d.mimicOf && getCardDefs()[d.mimicOf]; return mo ? [`<span class="cd-chip">🪞 ${escapeHtml(TX('ui.mimic-copying', {name: mo.name}))}</span>`] : []; })()) // Package MT (2026-10-21): a Mimic shows whom it copies.concat(d.hero ? ['<span class="cd-chip cd-hero">🦸 Your Hero</span>'] : [])
-    .concat(fromCodex ? [codexDetailLevelChipHTML(defId, d0, d)] : []).join(''); // 2026-10-19 (package UX): Base level / My best
+    .concat(v.kind === 'card' && v.hi > v.lo || v.level == null ? [] : [`<span class="cd-chip c2-lv">${escapeHtml(TX('ui.nf-copy-level', {n: v.level}))}</span>`])
+    .concat(c2 ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-yours'))} · ${escapeHtml(forgeCopyTreatment(c2))}</span>`] : isUnit ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-theirs'))}</span>`] : []).join('');
   // A card that brings another card (2026-10-13, user: "If a card spawns another card - show the other card's detail on the right
   // side"): every other card named in its skills or triggers, shown beside it with its abilities.
   const spawnIds = (()=>{ const defsAll = getCardDefs(), txt = JSON.stringify(d.effects||{}) + JSON.stringify(d.triggers||[]) + JSON.stringify(d.onDeath||'') + JSON.stringify(d.spawn||'');
@@ -12386,28 +12439,28 @@ function openCardDetail(defId, opts){
   overlay.innerHTML = `<div class="modal card-detail-card ${spawnIds.length ? 'has-spawns' : ''} ${mechLine === 'devilry' || mechLine === 'grace' ? 'cd-grp-' + mechLine : ''}">
       <button type="button" class="modal-close-btn cd-x-solo" id="cdCloseXBtn" title="Close" aria-label="Close">✕</button>
       <div class="cd-grid">
-      ${'' /* 2026-10-30 (package CS-C): the card is the Detail card (tilt, drag sideways to spin, tap to flip to its back) with the Inspector's
-           controls under it (Spin, Flip, an admin's finishes, skins, ▶ Attack); the 🔍 Inspect button and its second overlay are gone */}
-      <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${ownsFoil ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}</div>
+      ${'' /* 2026-10-30 (package CS-C): the card is the Detail card (tilt, drag sideways to turn, a tap flips it slowly, CARD2 2026-12-23) with
+           an admin's finishes, skins and ▶ Attack under it; the 🔍 Inspect button and its second overlay are gone */}
+      <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${foil /* 2026-12-23 (CARD2): the viewed card's own finish, not any foil copy you own */ ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}${card2LevelsHTML(v)}</div>
       <div class="cd-info">
       ${'' /* 2026-10-13 (user: "Don't repeat the name of the card in the card detail. Don't repeat its stats too!"): the card shows both */}
       <h2 class="cd-name sr-only">${escapeHtml(d.name||'')}</h2>
       <div class="cd-chips">${chips}</div>
       ${creatureRankText(d) ? `<div class="cd-where cd-rank"><span class="cd-where-k">Rank</span> ${escapeHtml(creatureRankText(d))}</div>` : ''}
-      ${cardSocketDetailHTML(defId, d) /* 2026-10-24 (package H1): the socket */}
+      ${cardSocketDetailHTML(baseId, d, c2 ? {gem: v.gem} : isUnit ? {gem: d.socketGem || null} : null) /* 2026-10-24 (package H1): the socket */}
       <div class="cd-abilities"><h3>Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d) /* LVL11 (2026-11-19): the skills it learns later, as "?" */}</div>
       ${fromCodex ? neCodexCopiesHTML(defId) : '' /* 2026-10-24 (package NE, owner 17:01 #12) */}
       ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
       ${noteHTML}
-      <div class="cd-stats-block">${cardUsageStatsHTML(defId)}</div>
-      ${cardRecordHTML(defId)}
-      ${adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
-      ${fromCodex ? lvl11SliderHTML(defId, d) : ''}
+      ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
+      ${isUnit ? '' : `<div class="cd-stats-block">${cardUsageStatsHTML(baseId)}</div>
+      ${cardRecordHTML(baseId)}`}
+      ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d) /* 2026-10-21 (package ED, #14): Art rejected */ : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
       </div>
       ${spawnHTML}
       </div>
       <div class="modal-actions">
-        ${adminModeEnabled ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
+        ${adminModeEnabled && !isUnit ? `<button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button>` : ''}
         <button class="btn primary" id="cdCloseBtn" type="button">Close</button>
       </div>
     </div>`;
@@ -12428,18 +12481,14 @@ function openCardDetail(defId, opts){
   // Admin (2026-10-12, user: "a 'get this card' button in the Codex card detail view").
   { const gb = document.getElementById('cdGetBtn'); if(gb) gb.addEventListener('click', ()=>{ try{ unlockCardForPlayer(defId, 'adminGrant'); grantCardCopy && myUnlockedCardIds.has(defId); }catch(e){} invalidateCardDefs(); try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){} showToast(TX('toast.is-in-your-nest', {v1: (getCardDefs()[defId]||{}).name || defId}), 'ok'); }); }
   cardDetailCtl = mountDetailView(overlay.querySelector('.cd-dc'), d, cdSt); // 2026-10-30 (package CS-C)
-  try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){} // 2026-12-07 (package VFXE): the holographic foil shader (Effects Medium and up, shaders on)
-  { const sl = overlay.querySelector('#lvl11Range'), rd = overlay.querySelector('#lvl11Read'); if(sl && rd) sl.addEventListener('input', ()=>{ rd.innerHTML = lvl11ReadHTML(defId, Number(sl.value)); }); } // LVL11 (2026-11-19)
-  if(adminModeEnabled) wireCodexPlacement(defId);
-  if(adminModeEnabled) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
+  try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (c2 || isUnit ? cdSt.shiny : typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){} // 2026-12-07 (package VFXE): the holographic foil shader (Effects Medium and up, shaders on)
+  overlay.querySelectorAll('[data-cdlv]').forEach(b=> b.addEventListener('click', ()=>{ const L = Number(b.dataset.cdlv); openCardDetail(defId, Object.assign({}, opts, {level: L})); const n = overlay.querySelector(`[data-cdlv="${L}"]`); if(n) n.focus({preventScroll:true}); })); // 2026-12-23 (CARD2)
+  { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
+  if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
+  if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }); // 2026-10-21 (package ED)
   const signInBtn = document.getElementById('cdSignInStatsBtn');
   if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
-  overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ const on = !b.classList.contains('is-shown'); // 2026-10-24 (package NE, #12): a copy shows its level
-    overlay.querySelectorAll('[data-ne-cx-copy].is-shown').forEach(x=>{ x.classList.remove('is-shown'); x.setAttribute('aria-pressed', 'false'); });
-    if(on){ b.classList.add('is-shown'); b.setAttribute('aria-pressed', 'true'); try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} } }));
-  { const lc = document.getElementById('uxCdLevel'); if(lc) lc.addEventListener('click', ()=>{ setCodexLevelMode(codexLevelMode() === 'base' ? 'best' : 'base'); // 2026-10-19 (package UX)
-      try{ const row = document.getElementById('cxKindRow'); if(row){ row.querySelectorAll('[data-cxlevel]').forEach(x=>{ const on = x.dataset.cxlevel === codexLevelMode(); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); renderCodexGrid(true); } }catch(e){}
-      openCardDetail(defId, opts); try{ const n = document.getElementById('uxCdLevel'); if(n) n.focus(); }catch(e){} }); }
+  overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); })); // 2026-12-23 (CARD2): a copy opens as THAT card (was: only its level, NE #12)
   // Signed-in players' match history loads lazily (see loadMatchHistory) — if it's still in
   // flight when this modal opens, refresh just the stats section once it resolves instead of
   // leaving "Loading…" stuck forever.
@@ -12461,46 +12510,8 @@ function neCodexCopiesHTML(defId){
   const groups = new Map(); copyOrder(defId).forEach(i=>{ const c = (myCardCopies[defId] || [])[i]; if(!c) return; const t = forgeCopyTreatment(c); if(!groups.has(t)) groups.set(t, []); groups.get(t).push(c); });
   const plain = TX('ui.nf-copy-plain'), keys = [...groups.keys()].sort((x, y)=> (x === plain ? -1 : y === plain ? 1 : x.localeCompare(y)));
   const tile = c=>{ const L = copyLevel(defId, c), cls = [copyFinishClass(d, c), c.shiny ? 'is-shiny' : ''].filter(Boolean).join(' ');
-    return `<button type="button" class="ne-cx-copy" data-ne-cx-copy="${escapeAttr(c.uid || '')}" aria-pressed="false" aria-label="${escapeAttr(forgeCopyTreatment(c) + ': ' + TX('ui.ne-cx-tap-level'))}" style="${c.shiny ? lookStyle(defId, 'shiny') : ''}"><span class="ne-cx-tile">${cardTileHTML(d, {inPlay:true, extraClass: cls})}</span><b class="ne-cx-lv" aria-live="polite">${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b></button>`; };
-  return `<div class="ne-cx-copies"><h3>${escapeHtml(TX('ui.ne-cx-copies', {n: a.length}))} <small>${escapeHtml(TX('ui.ne-cx-tap-level'))}</small></h3>${keys.map(k=> `<div class="ne-cx-group"><small class="ne-cx-g">${escapeHtml(k)} ×${groups.get(k).length}</small><div class="ne-cx-row">${groups.get(k).map(tile).join('')}</div></div>`).join('')}</div>`;
-}
-// The detail's level chip (2026-10-19, package UX): which level the Codex shows the card at; a button that flips Base level / My best
-// when you own it above its base level, a plain chip otherwise.
-function codexDetailLevelChipHTML(defId, d0, d){
-  let bl = null; try{ const b = copyBaseDef(defId); bl = b ? cardBaseLevel(b) : null; }catch(e){}
-  const lvOf = x=> x && x.level != null && Number.isFinite(Number(x.level)) ? Number(x.level) : bl; // a card at its base level may carry no level
-  const lv = lvOf(d), best = lvOf(d0), mode = codexLevelMode();
-  const lvTxt = lv != null ? ' · ' + escapeHtml(TX('ui.nf-copy-level', {n: lv})) : '';
-  const label = (mode === 'base' ? '🌱 ' + escapeHtml(TX('ui.ux-level-base')) : '⭐ ' + escapeHtml(TX('ui.ux-level-best'))) + lvTxt;
-  const differs = best != null && bl != null && best !== bl; // you own it above its base level: the two views differ
-  return differs ? `<button type="button" class="cd-chip ux-cd-lv" id="uxCdLevel" title="${escapeAttr(TX('ui.ux-level-tip'))}" aria-pressed="${mode === 'best'}">${label} ⇄</button>` : `<span class="cd-chip ux-cd-lv">${label}</span>`;
-}
-// LVL11 (2026-11-19, owner 11-18 21:29: "In the codex, let players move a small bar at the bottom to discover the stats at different levels. They can only
-// move at most to their highest unlocked level for that card + 1."): the Codex card view's level bar, from the card's base level to (your best copy's level
-// + 1), never past Level 10 (11 once that card is limit-broken). A card you don't own stays at its base level (the next level you could reach is that one),
-// the bar shown but locked. Admin Mode: every level to 11. Below it: Attack, Health and the skills at that level (defAtShownLevel), a skill still to come as
-// the gold "?" (ui.lvl11-grows). The big card keeps the Codex level.
-function lvl11SliderRange(id){
-  const b = copyBaseDef(id); if(!b || (b.attack == null && b.health == null)) return null;
-  const lo = cardBaseLevel(b), top = cardMaxLevel(b) === 10 ? LIMIT_BREAK_LEVEL : cardMaxLevel(b);
-  if(adminModeEnabled) return {lo, hi: top};
-  if(b.token || !(ownedCopiesOf(id) > 0)) return {lo, hi: lo, unowned: true};
-  const best = getCardLevel(id), cap = best >= LIMIT_BREAK_LEVEL ? LIMIT_BREAK_LEVEL : Math.min(10, top);
-  return {lo, hi: Math.max(lo, Math.min(cap, best + 1))};
-}
-function lvl11ReadHTML(id, L){
-  const d = defAtShownLevel(id, L); if(!d) return '';
-  const lines = describeEffects(d, null, {terse:true});
-  return `<div class="lvl11-stats"><b>${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b> <span class="atk-red">⚔ ${d.attack || 0}</span> <span class="hp-max">❤ ${d.health || 0}</span></div>`
-    + (lines.length ? abilityListHTML(lines) : '') + eng28LaterSkillsHTML(d);
-}
-function lvl11SliderHTML(id, d){
-  const r = lvl11SliderRange(id); if(!r) return '';
-  const cur = Math.max(r.lo, Math.min(r.hi, Number.isFinite(Number(d && d.level)) ? Number(d.level) : r.lo)), tip = TX(r.unowned ? 'ui.lvl11-own' : 'ui.lvl11-slider-tip');
-  return `<div class="lvl11-bar${r.unowned ? ' is-locked' : ''}"><label class="lvl11-lab" for="lvl11Range" title="${escapeAttr(tip)}">${escapeHtml(TX('ui.lvl11-slider'))}
-    <input type="range" id="lvl11Range" min="${r.lo}" max="${r.hi}" step="1" value="${cur}"${r.hi <= r.lo ? ' disabled' : ''} aria-describedby="lvl11Tip"></label>
-    <span class="lvl11-ends" aria-hidden="true"><i>${r.lo}</i><i>${r.hi}</i></span><small class="lvl11-tip" id="lvl11Tip">${escapeHtml(tip)}</small>
-    <div class="lvl11-read" id="lvl11Read" aria-live="polite">${lvl11ReadHTML(id, cur)}</div></div>`;
+    return `<button type="button" class="ne-cx-copy" data-ne-cx-copy="${escapeAttr(c.uid || '')}" aria-label="${escapeAttr(forgeCopyTreatment(c) + ': ' + TX('ui.nf-copy-level', {n: L}))}" style="${c.shiny ? lookStyle(defId, 'shiny') : ''}"><span class="ne-cx-tile">${cardTileHTML(d, {inPlay:true, extraClass: cls})}</span><b class="ne-cx-lv">${escapeHtml(TX('ui.nf-copy-level', {n: L}))}</b></button>`; };
+  return `<div class="ne-cx-copies"><h3>${escapeHtml(TX('ui.ne-cx-copies', {n: a.length}))} </h3>${keys.map(k=> `<div class="ne-cx-group"><small class="ne-cx-g">${escapeHtml(k)} ×${groups.get(k).length}</small><div class="ne-cx-row">${groups.get(k).map(tile).join('')}</div></div>`).join('')}</div>`;
 }
 // Card inspector (2026-10-08, user: "Cards should be displayed prominently and in large size, to
 // appreciate the card. In the codex, the player can somehow open the card in large and spin the
@@ -12607,9 +12618,10 @@ function mountDetailCard(root, o){
       tile.style.setProperty('--hbx', (50 + (hx - 0.5) * 90).toFixed(1) + '%'); tile.style.setProperty('--hby', (50 + (hy - 0.5) * 90).toFixed(1) + '%');
       tile.classList.add('holo-active'); }
   };
-  const mode = m=>{ spin.classList.toggle('is-live', m === 'live'); spin.classList.toggle('is-long', m === 'long'); };
+  const mode = m=>{ spin.classList.toggle('is-live', m === 'live'); spin.classList.toggle('is-long', m === 'long'); spin.classList.toggle('is-slow', m === 'slow'); };
+  let slowUntil = 0; // 2026-12-23 (CARD2): a slow flip (o.slow) isn't cut short by the pointer's tilt
   const settle = ()=>{ dc.dataset.face = faceOf(turn); stage && stage.setAttribute('aria-pressed', dc.dataset.face === 'back' ? 'true' : 'false'); if(o.onFace) try{ o.onFace(dc.dataset.face); }catch(e){} };
-  const flip = dir=>{ if(dead) return; mode(''); heat(650); turn += (dir < 0 ? -180 : 180); tx = ty = 0; paint(); settle(); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} };
+  const flip = dir=>{ if(dead) return; mode(o.slow ? 'slow' : ''); if(o.slow) slowUntil = Date.now() + 1300; heat(o.slow ? 1400 : 650); turn += (dir < 0 ? -180 : 180); tx = ty = 0; paint(); settle(); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} };
   const show = (face, instant)=>{ if(dead) return; if(faceOf(turn) !== face) turn += 180; if(instant){ spin.classList.add('no-anim'); } mode(''); paint(); settle(); if(instant){ void spin.offsetWidth; spin.classList.remove('no-anim'); } };
   // 2026-10-31 (package UI9, DD3; owner: "the card detail's Spin button does nothing"): at Effects Low / None or under reduced motion the card is "still"
   // (no 3D) and the button returned at once: nothing happened. Still now: reduced motion turns the card face over (no motion); Effects Low turns it
@@ -12620,7 +12632,7 @@ function mountDetailCard(root, o){
   const tiltTo = (e)=>{ const r = stage.getBoundingClientRect(); if(!r.width) return;
     px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
     tx = -py * 10; ty = px * 12; hover = true; dc.classList.add('is-hot'); mode('live'); paint(); };
-  const untilt = ()=>{ px = py = tx = ty = 0; hover = false; dc.classList.remove('is-hot'); mode(''); paint(); };
+  const untilt = ()=>{ px = py = tx = ty = 0; hover = false; if(Date.now() >= slowUntil){ dc.classList.remove('is-hot'); mode(''); } paint(); };
   const onMove = e=>{
     if(drag && drag.id === e.pointerId){
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -12633,7 +12645,7 @@ function mountDetailCard(root, o){
       if(!still()){ turn = drag.turn0 + dx / w * 180; drag.v = (turn - drag.lastTurn) / Math.max(8, now - drag.lastT) * 1000; drag.lastTurn = turn; drag.lastT = now; paint(); }
       return;
     }
-    if((e.pointerType === 'mouse' || e.pointerType === 'pen') && can(o.tilt) && !still()) tiltTo(e);
+    if((e.pointerType === 'mouse' || e.pointerType === 'pen') && can(o.tilt) && !still() && Date.now() >= slowUntil) tiltTo(e);
   };
   const onDown = e=>{ if(e.button > 0) return; drag = {id: e.pointerId, x: e.clientX, y: e.clientY, turn0: turn, lastTurn: turn, lastT: performance.now(), v: 0, on: false}; };
   const onUp = e=>{
@@ -12670,10 +12682,10 @@ function detailBarHTML(d, st, o){
   const skins = st.skins || [];
   return `<div class="ci-bar dc-bar">
       ${o.name ? `<b class="ci-name">${escapeHtml(d.name || '')}</b>` : ''}
-      <div class="ci-actions"><button type="button" class="btn small ci-spinbtn" data-dc-spin><span aria-hidden="true">↻</span> <span>${escapeHtml(_t('Spin'))}</span></button><button type="button" class="btn small ci-spinbtn" data-dc-flip><span aria-hidden="true">⇋</span> <span>${escapeHtml(TX('ui.csc-flip'))}</span></button>${skins.length ? '<button type="button" class="btn small ci-spinbtn ci-fxbtn">▶ Attack</button>' : ''}</div>
+      <div class="ci-actions">${st.slow ? '' /* 2026-12-23 (CARD2): the card detail: a tap flips it, no buttons */ : `<button type="button" class="btn small ci-spinbtn" data-dc-spin><span aria-hidden="true">↻</span> <span>${escapeHtml(_t('Spin'))}</span></button><button type="button" class="btn small ci-spinbtn" data-dc-flip><span aria-hidden="true">⇋</span> <span>${escapeHtml(TX('ui.csc-flip'))}</span></button>`}${skins.length ? '<button type="button" class="btn small ci-spinbtn ci-fxbtn">▶ Attack</button>' : ''}</div>
       ${finishes.length > 1 ? `<div class="ci-finishes" role="group" aria-label="${'Finish'}">${finishes.map(f=> `<button type="button" class="ci-fin${f === st.finish ? ' is-on' : ''}" data-fin="${f}">${escapeHtml(CI_FINISH_NAMES[f] || f)}</button>`).join('')}</div>` : ''}
       ${skins.length ? `<div class="ci-finishes ci-skins" role="group" aria-label="Skin"><button type="button" class="ci-fin ci-skin${!st.skin ? ' is-on' : ''}" data-skin="">Default</button>${skins.map(k=> `<button type="button" class="ci-fin ci-skin${k.id === st.skin ? ' is-on' : ''}" data-skin="${escapeAttr(k.id)}" title="${escapeAttr(k.blurb || '')}">${escapeHtml(k.icon || '')} ${escapeHtml(k.name)}${k.owned ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
-      <small class="ci-hint ci-skin-msg" aria-live="polite">${escapeHtml(TX('ui.csc-hint'))}</small>
+      <small class="ci-hint ci-skin-msg" aria-live="polite">${st.slow ? '' : escapeHtml(TX('ui.csc-hint'))}</small>
     </div>`;
 }
 // The Detail card with its look (finish, Shiny, skin) and its bar, wired. host holds both; returns the card's controller.
@@ -12682,9 +12694,9 @@ function mountDetailView(host, d, st){
   st.skins = st.skins || (window.UnitFX ? UnitFX.skinsFor(defId) : []);
   if(st.skin === undefined) st.skin = window.UnitFX ? UnitFX.equippedSkin(defId) : null;
   const faceHTML = ()=>{ const skinCls = st.skin && window.UnitFX && UnitFX.SKINS[st.skin] ? ' has-skin ' + (UnitFX.SKINS[st.skin].tileClass || '') : '';
-    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + p3TileCls(defId, 'detail') /* 2026-12-02 (package PERSONAL3): the worn skin */}) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
+    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + (st.theirs ? '' : p3TileCls(defId, 'detail')) /* 2026-12-02 (package PERSONAL3): the worn skin */}) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
   host.querySelector('.dc-slot').innerHTML = detailCardHTML(d, {tile: faceHTML(), shadow: true, cls: 'dc-main', alias: {stage: 'ci-stage-in', spin: 'ci-spin', face: 'ci-face', front: 'ci-front', back: 'ci-back'}});
-  const ctl = mountDetailCard(host.querySelector('.dc-slot'), {});
+  const ctl = mountDetailCard(host.querySelector('.dc-slot'), {slow: st.slow});
   const front = host.querySelector('.dc-front');
   const redraw = ()=>{ ctl.setFront(faceHTML()); if(st.finish) try{ decorateHolo(front); }catch(e){} };
   if(st.finish) try{ decorateHolo(front); }catch(e){}

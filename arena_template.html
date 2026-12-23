@@ -1781,16 +1781,6 @@
   .skill-q-line{display:inline-flex; align-items:center; gap:6px;} .uiq1-q-text{font-size:12px; font-weight:600; color:var(--ink-muted); line-height:1.3;} /* UIQ1 (2026-11-20): the "?" with its text */
   #cardPop .uiq1-q-text{color:var(--pn-ink-soft);}
   #cardPop .eng28-later-row, #cardPop .pitch-yield-preview{margin:8px 0;} /* UIQ2 (2026-11-21, owner 22:03 #2): the Discard box sits as far below the skills as the other blocks (8px, margins collapse) */
-  /* LVL11 (2026-11-19): the Codex card view's level bar (lvl11SliderHTML) */
-  .lvl11-bar{margin:10px 0 2px; padding:8px 10px; border-radius:10px; background:rgba(120,90,40,.08); box-shadow:inset 0 0 0 1px rgba(120,90,40,.22);}
-  .lvl11-lab{display:block; font-weight:700; font-size:.85rem;}
-  .lvl11-lab input[type=range]{display:block; width:100%; margin:4px 0 0; accent-color:#b07a08; height:22px;}
-  .lvl11-ends{display:flex; justify-content:space-between; font-size:.7rem; opacity:.7;}
-  .lvl11-ends i{font-style:normal;}
-  .lvl11-bar.is-locked .lvl11-ends{display:none;}
-  .lvl11-tip{display:block; font-size:.72rem; opacity:.75; margin-top:2px;}
-  .lvl11-read{margin-top:6px; font-size:.85rem;}
-  .lvl11-stats{display:flex; gap:10px; align-items:baseline; margin-bottom:4px;}
   .skill-q.eng28-later{background:rgba(232,176,40,.28); color:#b07a08; box-shadow:inset 0 0 0 1px rgba(214,150,20,.65); cursor:help;}  .ab-tide.tide-live, .wind-live{color:#2a7fc0; background:rgba(90,180,255,.28); border-radius:999px; box-shadow:0 0 0 1.5px rgba(108,200,255,.9), 0 0 8px rgba(108,200,255,.6); padding:0 2px;}
   /* 2026-10-30 (coordinator; owner 21:35): Diurnal lit by day, Nocturnal at night, the Tide's live ring in the sun's gold / the night's blue */
   /* PIPS2 (2026-12-11, owner 11:11: pips show state): a condition pip is faded until it holds and lit while it does (the zeit-live look); a count rides on the corner; opacity only, no filter on a board card */
@@ -12732,7 +12722,7 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .dc.is-dragging .dc-stage{cursor:grabbing;}
 .dc-stage:focus-visible{outline:3px solid #ffd98a; outline-offset:5px;}
 .dc-spin{position:relative; display:block; width:100%; aspect-ratio:4/5; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.8,.2,1);}
-.dc-spin.is-live{transition:transform .08s linear;} .dc-spin.is-long{transition:transform 1.1s cubic-bezier(.3,.7,.2,1);} .dc-spin.no-anim{transition:none !important;}
+.dc-spin.is-slow{transition:transform 1.25s cubic-bezier(.45,.05,.25,1);} .dc-spin.is-live{transition:transform .08s linear;} .dc-spin.is-long{transition:transform 1.1s cubic-bezier(.3,.7,.2,1);} .dc-spin.no-anim{transition:none !important;}
 .dc[data-face="back"] .dc-spin{transform:rotateY(180deg);}
 .dc-face{position:absolute; inset:0; display:block; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:7%;}
 .dc-front{transform:none;}
@@ -12769,6 +12759,20 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 .card-detail-card .cd-dc .ci-fin.is-on{background:linear-gradient(120deg, #f7d77a, #f2a8d8 50%, #9fd6f7); color:#2b1d10; border-color:transparent;}
 .card-detail-card .cd-dc .ci-finishes{gap:4px;} .card-detail-card .cd-dc .ci-fin{padding:3px 9px; font-size:11.5px;}
 @media (max-width:560px){ .card-detail-card .cd-dc{margin:0 auto;} }
+/* 2026-12-23 (CARD2, owner 07:37: "better centering for mobile view, and don't need to always surround elements with a box"): the card detail's text sits
+   on the sheet itself; a phone centres the card and its chips. */
+.card-detail-card .cd-abilities{padding:0; background:none; border:0;}
+.card-detail-card .cd-abilities li{background:none; border:0; border-left:3px solid var(--accent); border-radius:0; padding:2px 0 2px 10px;}
+.card-detail-card .cd-where{padding:0; background:none; border:0; margin:0;}
+.card-detail-card .cd-chips{gap:2px 10px;}
+.card-detail-card .cd-chips .cd-chip.cd-chip{background:none; border:0; border-radius:0; padding:0; color:var(--ink);} /* plain text, no pills (rarity and kind included) */
+.card-detail-card :is(.cd-stat, .cd-rec){background:none; border:0; padding:2px 0;}
+.c2-levels{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px; max-width:100%; font-size:12px; font-weight:800;}
+.c2-levels > span{margin-right:4px; color:var(--ink-muted);}
+.c2-levels button{min-width:32px; height:32px; padding:0 4px; border-radius:999px; border:1px solid var(--surface-border); background:none; color:var(--ink); font:800 13px 'Nunito',system-ui,sans-serif; cursor:pointer;}
+.c2-levels button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent-strong); color:var(--accent-ink);}
+.c2-generic{align-self:flex-start; padding:4px 0; border:0; background:none; color:var(--ink-muted); font:800 13px 'Nunito',system-ui,sans-serif; text-decoration:underline; cursor:pointer;}
+@media (max-width:560px){ .card-detail-card .cd-dc{margin-inline:auto !important; margin-top:40px !important; justify-self:center;} /* the card starts under the close X */ .card-detail-card .cd-x-solo{top:6px; right:6px;} .card-detail-card .c2-generic{align-self:center;} .card-detail-card .cd-where{text-align:center;} }
 /* the pack-results viewer (openCardInspector with a pull): the same Detail card; its old stage only holds it now */
 .card-inspect .ci-stage{touch-action:auto; cursor:auto; padding:10px; perspective:none;}
 /* the pack reveal: the Detail card inside each pack card's button, face down until it is revealed */
@@ -14805,7 +14809,6 @@ html[data-fx="none"] .fg-rv-float{animation:none;}
 .ux-kind:focus-visible, .ux-lv:focus-visible{outline:2px solid var(--accent-strong, #c77a1c); outline-offset:2px;}
 .ux-cx-level{display:inline-flex; border-radius:999px; overflow:hidden; border:1px solid var(--surface-border); flex:none;}
 .ux-cx-level .ux-lv{border:0; border-radius:0;} .ux-cx-level .ux-lv + .ux-lv{border-left:1px solid var(--surface-border);}
-.cd-chip.ux-cd-lv{font-family:inherit; color:inherit; cursor:default;} button.cd-chip.ux-cd-lv{cursor:pointer;} button.cd-chip.ux-cd-lv:hover{background:rgba(201,164,106,.35);}
 @media (max-width:560px){
   .ux-cx-kinds{gap:6px;}
   .ux-kind-chips{flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding-bottom:2px; -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); mask-image:linear-gradient(90deg, #000 88%, transparent);}
@@ -15009,9 +15012,7 @@ body.pg-pack-open #cardPop{z-index:9600 !important;} /* 2026-11-12 (package PERF
 .ne-cx-copy{position:relative; width:58px; padding:0; border:0; background:none; cursor:pointer; line-height:0; border-radius:8px; transition:transform .14s ease;}
 .ne-cx-row .ne-cx-copy + .ne-cx-copy{margin-left:-18px;} .ne-cx-copy:hover, .ne-cx-copy:focus-visible{transform:translateY(-5px); z-index:2; outline:none;}
 .ne-cx-tile .card-tile{width:100% !important; margin:0 !important; pointer-events:none; box-shadow:-2px 2px 4px rgba(0,0,0,.3);}
-.ne-cx-lv{position:absolute; left:50%; top:42%; transform:translate(-50%, -50%) scale(.6); opacity:0; padding:2px 8px; border-radius:999px; background:#2b1d10; color:#ffe9b8; font:800 12px/1.3 'Baloo 2',system-ui,sans-serif; white-space:nowrap; box-shadow:0 0 0 2px #e9c46a; transition:opacity .15s ease, transform .15s ease; pointer-events:none;}
-.ne-cx-copy.is-shown{transform:translateY(-6px); z-index:3;} .ne-cx-copy.is-shown .ne-cx-lv{opacity:1; transform:translate(-50%, -50%) scale(1);}
-@media (prefers-reduced-motion: reduce){ .ne-cx-copy, .ne-cx-lv{transition:none;} }
+.ne-cx-lv{position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); padding:1px 6px; border-radius:999px; background:var(--ink); color:var(--bg); font:800 10.5px/1.3 'Nunito',system-ui,sans-serif; white-space:nowrap; pointer-events:none;}
 /* #19: the deck card's type emojis, large, on its right; the editor's Main deck tag with its subtitle */
 .dmp-types{position:absolute; right:12px; top:44px; bottom:36px; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; pointer-events:none;}
 .dmp-type-emo{font-size:clamp(34px, 4.6vw, 46px); line-height:1.05; filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));}

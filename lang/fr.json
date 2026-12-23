@@ -6095,6 +6095,9 @@
  "Choose a map (now: {name})": "Choisir une carte (actuelle : {name})",
  "Clear {name} to reveal more": "Vainquez {name} pour en révéler plus",
  "Fight {n} of {m}": "Combat {n} sur {m}",
+ "Your copy": "Votre exemplaire",
+ "Opponent's card": "Carte adverse",
+ "See the base card": "Voir la carte de base",
  "Rank up!": "Promotion !",
  "New tier!": "Nouveau palier !",
  "Achievement unlocked": "Succès débloqué"

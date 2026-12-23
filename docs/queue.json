@@ -1969,11 +1969,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/card2.md",
    "log": "/home/claude/wt-card2/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T07:47:20",
-   "updated": "2026-12-23T07:47:20",
+   "updated": "2026-12-23T10:14:20",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "OWNER1223-DECK2",
