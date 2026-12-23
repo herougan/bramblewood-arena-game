@@ -1,0 +1,85 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "price",
+ "status": "ok",
+ "started": "2026-12-23T09:41:59.127Z",
+ "finished": "2026-12-23T09:42:01.481Z",
+ "durationSec": 2.4,
+ "args": [
+  "--keys-file=docs/balance/pipeline/state/skmeasure1/measured-keys.json",
+  "--pkg=SKMEASURE1"
+ ],
+ "head": "88d78b023",
+ "inputs": {
+  "table": "canonical/skill-costs.json",
+  "since": null,
+  "keys": [
+   "global|sweep=1",
+   "global|ambush=1",
+   "global|mimic",
+   "global|T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "global|T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}"
+  ],
+  "newReadings": [
+   "global|sweep=1",
+   "global|ambush=1",
+   "global|mimic",
+   "global|T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "global|T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}"
+  ],
+  "bramble": 15,
+  "pkg": "SKMEASURE1",
+  "constantsBefore": {
+   "cap2SScale": 0.5,
+   "flying": null,
+   "evasive": 1.18,
+   "shadow": 1.1
+  },
+  "setConst": {},
+  "dry": false,
+  "halfMiss": {}
+ },
+ "counts": {
+  "new readings": 5,
+  "entries named": 5,
+  "set": 3,
+  "kept": 2,
+  "listed": 0,
+  "table entries changed": 3
+ },
+ "changed": [
+  {
+   "id": "ambush",
+   "field": "value",
+   "old": "0.59^1.268",
+   "new": "0.3^1.268"
+  },
+  {
+   "id": "pair onAttacked>buff",
+   "field": "mult",
+   "old": "-",
+   "new": 2.64
+  },
+  {
+   "id": "pair onDeath>drawCard",
+   "field": "mult",
+   "old": "-",
+   "new": 0.63
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 0
+ },
+ "notes": [
+  "sweep kept: a canon anchor (sets the ruler): sweep=1 2.72 [2.28, 3.04] @400 vs 3.59"
+ ],
+ "files": [
+  "docs/balance/pipeline/state/price-plan.json",
+  "canonical/skill-costs.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/price-2026-12-23-1741.json"
+}

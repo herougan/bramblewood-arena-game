@@ -6,8 +6,8 @@
   "inPlay": 798,
   "outOfPlay": 192,
   "inPlayPushed": 0,
-  "outPushed": 0,
-  "outsideBefore": 126,
+  "outPushed": 1,
+  "outsideBefore": 125,
   "outsideBeforeIds": [
    "bee-drone",
    "forager-ant",
@@ -42,7 +42,6 @@
    "weredog (out of play)",
    "yeti-chieftain",
    "echo-matriarch",
-   "ford-kingfisher",
    "iron-shard (out of play)",
    "river-pearl (out of play)",
    "ember-core (out of play)",
@@ -137,6 +136,44 @@
    "mammoth-fossil"
   ]
  },
- "changes": [],
+ "changes": [
+  {
+   "id": "feral-tuskboar",
+   "name": "Feral Tuskboar",
+   "rarity": "rare",
+   "inPlay": false,
+   "stats": "3/9",
+   "old": {
+    "use": 0.99,
+    "N": 22.21,
+    "x1": 21.99,
+    "S": 3.99,
+    "verdict": "ok"
+   },
+   "new": {
+    "use": 1.28,
+    "N": 22.21,
+    "x1": 28.53,
+    "x2": 54.72,
+    "N2": 86.05,
+    "S": 10.53,
+    "verdict": "over"
+   },
+   "kind": "trim",
+   "dA": -2,
+   "dH": -1,
+   "attack": 1,
+   "health": 8,
+   "to": "1/8",
+   "plainOk": true,
+   "after": {
+    "use": 0.97,
+    "N": 22.21,
+    "x1": 21.53,
+    "x2": 35.72,
+    "cap2": 0.42
+   }
+  }
+ ],
  "held": []
 }

@@ -1,0 +1,12 @@
+[
+ "scavenge=2",
+ "shell=3",
+ "shield=1",
+ "strangle=3",
+ "swarm=[\"Fish\"]",
+ "sweep={\"v\":1,\"form\":\"wide\"}",
+ "sweep={\"v\":2,\"form\":\"wide\"}",
+ "tsunami=1",
+ "usurper=[3,0]",
+ "web=2"
+]

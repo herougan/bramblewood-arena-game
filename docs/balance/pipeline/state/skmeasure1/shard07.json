@@ -1,0 +1,12 @@
+[
+ "T:onRoundStart>debuff {\"on\":\"onRoundStart\",\"do\":\"debuff\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+ "T:onSpawn>addWait {\"on\":\"onSpawn\",\"do\":\"addWait\",\"amount\":1,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+ "T:onSpawn>damage {\"on\":\"onSpawn\",\"do\":\"damage\",\"amount\":3,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+ "T:onSpawn>gain {\"on\":\"onSpawn\",\"do\":\"gain\",\"amount\":2,\"resource\":\"lumber\"}",
+ "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"adjacent\":2}",
+ "T:onSpawn>grantShield {\"on\":\"onSpawn\",\"do\":\"grantShield\",\"allies\":2}",
+ "T:onSpawn>poison {\"on\":\"onSpawn\",\"do\":\"poison\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\"}",
+ "T:onSpawn>swapPositions",
+ "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+ "absoluteZero"
+]

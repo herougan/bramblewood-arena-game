@@ -1,0 +1,12 @@
+[
+ "sweep=1",
+ "ambush=1",
+ "mimic",
+ "T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+ "T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}",
+ "blast={\"v\":1,\"type\":\"water\"}",
+ "bulldoze=2",
+ "gorge",
+ "wet",
+ "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}"
+]

@@ -1,0 +1,6 @@
+{"about": "ROAD4160-D round 1 (seed 7300): decks grown toward 20 (ROADFIX8-1 a), Health back (43-4), Shield steps within ROAD4160-C's 2x; Trickster Fox in 43-2..43-4 (item 2)",
+ "gens": [
+  ["--base", "docs/balance/road4160d/skirmish-pass-r4160d-base-7300.jsonl", "--fights", "45-2,45-4,45-6,43-1,43-4,43-6,46-4,46-10,45-1,42-3,43-A-4,42-2,42-7", "--grow", "--top", "6", "--model", "docs/balance/road4160c/trials-r1-7300.jsonl,docs/balance/road4160c/trials-r2-7300.jsonl,docs/balance/road4160c/trials-r3-7300.jsonl,docs/balance/road4160c/trials-r4-7300.jsonl", "--hp", "--shield", "--tag", "g"],
+  ["--base", "docs/balance/road4160d/skirmish-pass-r4160d-base-7300.jsonl", "--fights", "43-2,43-3,43-4", "--grow", "--top", "8", "--need", "trickster-fox", "--hp", "--tag", "t"],
+  ["--base", "docs/balance/road4160d/skirmish-pass-r4160d-base-7300.jsonl", "--fights", "43-2,43-3,43-4", "--need", "trickster-fox", "--tag", "s"]
+ ]}

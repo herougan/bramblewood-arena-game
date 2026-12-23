@@ -2095,11 +2095,11 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T14:17:36",
-   "updated": "2026-12-23T14:17:36",
+   "updated": "2026-12-23T15:54:54",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "SKMEASURE1",
@@ -2109,11 +2109,11 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T14:50:43",
-   "updated": "2026-12-23T14:50:43",
+   "updated": "2026-12-23T18:13:38",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "FIXB-UI1",
@@ -2123,9 +2123,37 @@
    "agent": "",
    "brief": "",
    "log": "",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T14:50:43",
-   "updated": "2026-12-23T14:50:43",
+   "updated": "2026-12-23T18:13:38",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "NAV5",
+   "kind": "package",
+   "branch": "nav5",
+   "worktree": "/home/claude/wt-nav5",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T15:08:59",
+   "updated": "2026-12-23T15:08:59",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "CARDSTAT2",
+   "kind": "package",
+   "branch": "cardstat2",
+   "worktree": "/home/claude/wt-cardstat2",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T15:09:00",
+   "updated": "2026-12-23T15:09:00",
    "last_log_line": "",
    "review": ""
   }
