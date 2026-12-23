@@ -42,6 +42,7 @@ const pts = (a, h)=> 3 * Math.abs(a) + Math.abs(h);
 function candidates(c, dir, lockA){
   const out = [], A = c.attack, H = c.health, lb = c.levelBonus && typeof c.levelBonus === 'object' ? c.levelBonus : null;
   const das = lockA ? [0] : [-2, -1, 0, 1, 2].filter(d=> dir === 'over' ? d <= 0 : d >= 0), dhs = [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].filter(d=> dir === 'over' ? d <= 0 : d >= 0);
+  if(KEEP_PRINTED){ das.length = 0; das.push(0); dhs.length = 0; dhs.push(0); } // 2026-12-19 (LVLCAP1): --keep-printed fits the level table only, Level 1 stats stay
   const base = []; das.forEach(da=> dhs.forEach(dh=>{ const a = A + da, h = H + dh; if(h < 1 || (A >= 1 && a < 1) || (A === 0 && a !== 0)) return; base.push({da, dh}); }));
   const tables = [{edits: [], lb}];
   if(lb){ const lv = [2, 3, 4, 5, 6, 7, 8, 9, 10], step = (t, k, f, d)=>{ const o = clone(t || {}), e = o[k] = Object.assign({}, o[k] || {}); e[f] = (+e[f] || 0) + d; if(!e[f]) delete e[f]; if(!Object.keys(e).length) delete o[k]; return o; };
@@ -90,7 +91,7 @@ function why(c, r){ // the skill parts that weigh most at the level where it mis
 // kept), and a named card in band at Levels 1 / 3 / 10 but over a cap at another level (Forager Ant at Level 7) is fitted as over
 // --ratio (BUDGET3b, ATKHP1 in docs/project-state.md: existing cards keep their current shape): the shape is the card's own Attack : Health ratio, not
 // its class: Levels 1 and 10 stay within a factor of 1.5 of their old ratio (a 2/5 is not made 2/2 or 1/5; 1/3 is 0.33 against 0.4); then the same order
-const RATIO = args.includes('--ratio'), RATIO_TOL = Math.log(1.5) + 1e-9;
+const KEEP_PRINTED = args.includes('--keep-printed'), RATIO = args.includes('--ratio'), RATIO_TOL = Math.log(1.5) + 1e-9;
 const lrat = (a, h, a0, h0)=> a0 > 0 && h0 > 0 && a > 0 && h > 0 ? Math.abs(Math.log((a / h) / (a0 / h0))) : 0;
 const OWNER_OK = new Set(args.includes('--owner-ok') ? args[args.indexOf('--owner-ok') + 1].split(',') : []);
 const BUFF = args.includes('--buff'), FILL = args.includes('--fill'); // BUFF1 / LVLFILL1 (2026-12-03): the modes at the end of this file, on SHAPE1's helpers
