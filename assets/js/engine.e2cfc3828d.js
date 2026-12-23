@@ -12946,10 +12946,10 @@ function w2Css(){
 .w2-hazard-mark.scorch{background:rgba(120,30,8,.85); color:#ffd9a0; animation:sfxW2Smoulder 1.4s ease-in-out infinite;}
 @keyframes sfxW2Smoulder{0%,100%{box-shadow:0 0 4px rgba(255,120,30,.5);} 50%{box-shadow:0 0 12px rgba(255,140,40,.95);}}
 .w2-clouds{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:40; border-radius:inherit; mix-blend-mode:multiply;} /* 2026-12-23 (BATTLE2): a faint drift over the cards */
-.w2-clouds.is-under{z-index:3;}
+.w2-clouds.is-under{z-index:3; mix-blend-mode:normal;} /* 2026-12-23 (BATTLE2): one blended, blurred cloud layer only */
 .w2-clouds i{position:absolute; display:block; border-radius:50%; background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.14), rgba(30,34,52,.08) 45%, rgba(30,34,52,0) 70%);
   filter:blur(12px); animation:sfxW2Drift linear infinite; will-change:transform;}
-.w2-clouds.is-under i{background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.5), rgba(30,34,52,.3) 45%, rgba(30,34,52,0) 70%);}
+.w2-clouds.is-under i{background:radial-gradient(ellipse at 50% 50%, rgba(30,34,52,.5), rgba(30,34,52,.3) 45%, rgba(30,34,52,0) 70%); filter:none;}
 @keyframes sfxW2Drift{from{transform:translateX(-45vw);} to{transform:translateX(145vw);}}
 @media (prefers-reduced-motion: reduce){ .w2-clouds i{animation:none;} .board-card.is-invisible .card-tile, .board-card.is-invincible .card-tile, .w2-hazard-mark.scorch{animation:none;} }
 `;
