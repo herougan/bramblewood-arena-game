@@ -1,0 +1,76 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "partial",
+ "started": "2026-12-23T08:24:29.416Z",
+ "finished": "2026-12-23T08:34:31.369Z",
+ "durationSec": 602,
+ "args": [
+  "--only-file",
+  "docs/balance/pipeline/state/skmeasure1/shard01.json",
+  "--fights",
+  "400,700,1000",
+  "--minutes",
+  "9"
+ ],
+ "head": "5e89ad3b6",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "74eb6c260bbd",
+  "stages": [
+   400,
+   700,
+   1000
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 1000,
+  "items": [
+   "sweep=1",
+   "ambush=1",
+   "mimic",
+   "T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+   "T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}",
+   "blast={\"v\":1,\"type\":\"water\"}",
+   "bulldoze=2",
+   "gorge",
+   "wet",
+   "T:onAttacked>gain {\"on\":\"onAttacked\",\"do\":\"gain\",\"amount\":1,\"resource\":\"lumber\"}"
+  ]
+ },
+ "counts": {
+  "items": 10,
+  "measured": 1,
+  "reused": 4,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 5
+ },
+ "changed": [
+  {
+   "id": "T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}",
+   "field": "worth",
+   "old": "-",
+   "new": "2.0504 [1.1477, 2.5085] at 1000 fights, price on carriers 3.28"
+  }
+ ],
+ "flagged": [
+  {
+   "id": "T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}",
+   "why": "interval still wide at 1000 fights (se 0.35); measure again with --fights 1000,2000"
+  }
+ ],
+ "cached": {
+  "hits": 4,
+  "played": 1
+ },
+ "notes": [
+  "5 item(s) left: run the same command again"
+ ],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-1624.json"
+}

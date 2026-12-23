@@ -47,7 +47,7 @@ const relaid = e => !!e && (/BAL1[0-9]|ENG2\d/.test(e.appliedAt || '') || !!e.sk
   // pairs and shorthand mults
   // 2026-11-04 (TESTFIX1): BAL14 (2026-11-03) added On Spawn > Grant Shield (ENG19's action), so SKILL2's 13 plus later ones
   // 2026-12-11 (TESTDEBT1): SKMPRICE (SKM4-1 b, owner 11-22) and BUDGET3 (RES1-1 a / RES1-2 a, owner 12-03) added pairs, each with its dated record (skmprice / budget3): SKILL2's are the ones with a skill2 record
-  const laterPair = k => !table.pairs[k].skill2 && /^2026-1[12]-\d\d \(package (SKMPRICE|BUDGET3)/.test(table.pairs[k].skmprice || table.pairs[k].budget3 || '');
+  const laterPair = k => !table.pairs[k].skill2 && (/^2026-1[12]-\d\d \(package (SKMPRICE|BUDGET3)/.test(table.pairs[k].skmprice || table.pairs[k].budget3 || '') || /tools\/pipeline\/price\.js/.test(table.pairs[k].priced || '')); // 2026-12-23 (SKMEASURE1): pairs the price tool adds carry its dated `priced` record
   ok(Object.keys(table.pairs || {}).filter(k => k !== 'onSpawn>grantShield' && !laterPair(k)).length === 13 && Object.keys(table.pairs).every(k => table.pairs[k].skill2 || laterPair(k)), `2. 13 trigger pairs from SKILL2 (${Object.keys(table.pairs || {}).length} in all, the rest SKMPRICE / BUDGET3 with their records)`);
   const tc = T.triggerCost({ on: 'onReady', do: 'gain', amount: 1, resource: 'lumber' }); ok(near(tc.cost, 0.9 * 1 * table.pairs['onReady>gain'].mult, 0.02), '2. tools/skill_costs.js: a trigger costs weight x action x its pair mult');
   // 2026-12-11 (TESTDEBT1): SKMPRICE (SKM4-1 b, owner 11-22: "Re-price all 60") priced On Attack > Draw from its 1,000-fight measure; a held pair is priced only by such a record

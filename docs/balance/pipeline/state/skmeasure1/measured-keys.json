@@ -1,0 +1,7 @@
+[
+ "global|sweep=1",
+ "global|ambush=1",
+ "global|mimic",
+ "global|T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+ "global|T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}"
+]

@@ -3,6 +3,11 @@
 - Board cells with a living tile carry `.has-cd1`; the CSS no longer asks `:has()` on every card child. Forced style pass after a class and child change on 22 cards (medians of 5): 16.1 -> 2.9 ms at 390, 19.1 -> 4.1 ms at 1366 (4x CPU: 91 -> 33, 100 -> 30); a full board rematch is unchanged within noise.
 - Breakpoints: the dialogue portrait switches at 900 (was 820), the energy pill's tap rule at 560 (was 640); 768 / 767 is listed as kept (layout A's bottom bar / rail).
 - TESTDEBT4-B36 (resting effects over row-mates): already passes on this head, no change.
+## 2026-12-23 Package SKMEASURE1: the first unmeasured skills measured and priced
+- **Prices (measured, owner 12-06 "just update"; 400+ fights each, no 200-fight early stop):** Ambush 0.59 -> 0.30 (x N^1.268; Ambush 1 read 0.30 [0.17, 0.57] @400), On Attacked +1 Health pair x1 -> x2.64 (read 2.50 [1.67, 2.90] @700, priced 0.95), On Death draw pair x1 -> x0.63 (read 2.05 [1.15, 2.51] @1,000, priced 3.28); Mimic (5.04 vs 5) and Sweep 1 (a canon anchor) kept. No card left its budget band (refit dry). Decision SKMEASURE1-1.
+- **Left:** 105 of the 110 in-play skill items without a bramble-15 measure (TESTDEBT4-B3); the queue, most carriers first, is `docs/balance/pipeline/state/skmeasure1/shard01-11.json`. The pipeline lock was held by browser tests most of the afternoon.
+- **Data:** `canonical/skill-costs.json`; `docs/balance/pipeline/price-2026-12-23-1741.json`, measures `measure-2026-12-23-1500 / -1551 / -1624.json`, `refit-2026-12-23-1742.json` (dry).
+
 ## 2026-12-23 BATTLE2 follow-up (lagscan)
 - The hand's rise / retreat now follows the pointer once a frame and measures the hand when it is laid out, not on every pointer move (lagscan1 found the per-move layout reads after the merge). The remaining once-per-render hand measures are reviewed into docs/perf/lagscan-baseline.json.
 

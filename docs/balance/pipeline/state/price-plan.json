@@ -2,111 +2,84 @@
  "_about": "PRICESTEP1 price step: one row per table entry the new readings name (tools/pipeline/price.js)",
  "since": null,
  "keys": [
-  "global|daunt=2",
-  "global|daunt={\"v\":1,\"lasts\":\"lasting\"}",
-  "global|kinRally=1",
-  "global|esprit={\"v\":0,\"hp\":1}",
-  "global|arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"}"
+  "global|sweep=1",
+  "global|ambush=1",
+  "global|mimic",
+  "global|T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
+  "global|T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1}"
  ],
  "rows": [
   {
-   "id": "daunt",
+   "id": "ambush",
    "kind": "skill",
-   "k": 1.242,
+   "k": 0.512,
    "pts": [
-    "daunt=2 3.18 [2.9, 3.88] @400 vs 2.56"
+    "ambush=1 0.3 [0.17, 0.57] @400 vs 0.59"
    ],
    "conf": {
     "measuredConf": "high",
-    "measuredSE": 0.25
+    "measuredSE": 0.1
    },
    "set": {
-    "skill": "daunt",
+    "skill": "ambush",
     "old": {
-     "value": 1.72,
+     "value": 0.59,
      "scale": "n",
-     "pow": 0.572
+     "pow": 1.268
     },
     "new": {
-     "value": 2.14,
+     "value": 0.3,
      "scale": "n",
-     "pow": 0.572
+     "pow": 1.268
     }
    },
    "verdict": "set"
   },
   {
-   "id": "espritHp",
+   "id": "mimic",
    "kind": "skill",
-   "k": 0.277,
+   "k": 1.008,
    "pts": [
-    "esprit={\"v\":0,\"hp\":1} 0.24 [0, 0.5] @400 vs 0.88"
+    "mimic 5.04 [4.36, 5.63] @400 vs 5"
    ],
-   "verdict": "kept: reads nothing on the vanilla carriers (every reading <= 0.3)"
+   "verdict": "kept: every price inside its interval"
   },
   {
-   "id": "kinRally",
-   "kind": "shorthand",
-   "k": 0.814,
+   "id": "onAttacked>buff",
+   "kind": "pair",
+   "k": 2.636,
    "pts": [
-    "kinRally=1 2.6 [2.06, 2.92] @400 vs 3.19"
+    "T:onAttacked>buff {\"on\":\"onAttacked\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"} 2.5 [1.67, 2.9] @700 vs 0.95"
    ],
    "set": {
-    "shorthand": "kinRally",
-    "old": 0.49,
-    "mult": 0.4
+    "pair": "onAttacked>buff",
+    "old": 1,
+    "mult": 2.64
    },
    "verdict": "set"
   },
   {
-   "id": "waterBolt",
-   "kind": "skill",
-   "k": 2.322,
+   "id": "onDeath>drawCard",
+   "kind": "pair",
+   "k": 0.625,
    "pts": [
-    "arrow={\"v\":1,\"type\":\"water\",\"form\":\"bolt\"} 4.05 [3.53, 4.57] @1000 vs 3.39"
+    "T:onDeath>drawCard {\"on\":\"onDeath\",\"do\":\"drawCard\",\"count\":1} 2.05 [1.15, 2.51] @1000 vs 3.28"
    ],
-   "conf": {
-    "measuredConf": "high",
-    "measuredSE": 0.27
-   },
    "set": {
-    "skill": "waterBolt",
-    "old": {
-     "value": 0.5,
-     "scale": "fixed"
-    },
-    "new": {
-     "value": 1.16,
-     "scale": "fixed"
-    }
+    "pair": "onDeath>drawCard",
+    "old": 1,
+    "mult": 0.63
    },
    "verdict": "set"
   },
   {
-   "id": "weaken",
+   "id": "sweep",
    "kind": "skill",
-   "k": 1.127,
+   "k": 0.758,
    "pts": [
-    "daunt={\"v\":1,\"lasts\":\"lasting\"} 2.98 [2.79, 3.49] @400 vs 2.64"
+    "sweep=1 2.72 [2.28, 3.04] @400 vs 3.59"
    ],
-   "conf": {
-    "measuredConf": "high",
-    "measuredSE": 0.18
-   },
-   "set": {
-    "skill": "weaken",
-    "old": {
-     "value": 2.64,
-     "scale": "n",
-     "pow": 0.318
-    },
-    "new": {
-     "value": 2.97,
-     "scale": "n",
-     "pow": 0.318
-    }
-   },
-   "verdict": "set"
+   "verdict": "kept: a canon anchor (sets the ruler)"
   }
  ]
 }
