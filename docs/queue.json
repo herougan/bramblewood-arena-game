@@ -1955,11 +1955,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/codex2.md",
    "log": "/home/claude/wt-codex2/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T07:47:20",
-   "updated": "2026-12-23T07:47:20",
+   "updated": "2026-12-23T12:04:07",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "OWNER1223-CARD2",
