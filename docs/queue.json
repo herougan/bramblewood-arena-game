@@ -2268,6 +2268,20 @@
    "updated": "2026-12-24T02:30:47",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "EXPASYNC1",
+   "kind": "package",
+   "branch": "expasync1",
+   "worktree": "/home/claude/wt-expasync1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T02:32:26",
+   "updated": "2026-12-24T02:32:26",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
