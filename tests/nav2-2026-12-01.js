@@ -90,8 +90,8 @@ async function browser(){
     for(const [w, h] of [[820, 1180], [1180, 820]]){
       const {ctx, pg} = await open(w, h, true);
       await pg.evaluate("homeGo('home'); 1"); await pg.waitForTimeout(600);
-      const r = await pg.evaluate("(()=>{ const g = document.querySelector('.hv2-ribbon').getBoundingClientRect(), n = document.querySelector('.hv2-sheet').getBoundingClientRect(), t = document.querySelector('.n5-dest').getBoundingClientRect(); return {gr: g.right, nl: n.left, gt: g.top, nt: n.top, nb: t.bottom, cols: getComputedStyle(document.querySelector('#view-home .n5-play')).flexDirection === 'row' ? 2 : 1}; })()"); // 2026-12-23 (NAV5): the ribbon left of the sheet inside Exploration
-      ok(r.cols === 2 && r.nl >= r.gr && Math.abs(r.nt - r.gt) < 4, `${w}x${h} Home: two columns, the sheet beside the ribbon (${JSON.stringify(r)})`);
+      const r = await pg.evaluate("(()=>{ const g = document.getElementById('homeExploreBtn').getBoundingClientRect(), n = document.getElementById('homeAscendBtn').getBoundingClientRect(), t = document.querySelector('.n5-dest').getBoundingClientRect(); return {gr: g.right, nl: n.left, gt: g.top, nt: n.top, nb: t.bottom}; })()"); // 2026-12-24 (NAV6): the two boxes are the buttons
+      ok(w < 900 ? r.nt > r.gt : r.nl >= r.gr && Math.abs(r.nt - r.gt) < 4, `${w}x${h} Home: Ascend ${w < 900 ? 'under' : 'beside'} Exploration (${JSON.stringify(r)})`);
       ok(r.nb <= h, `${w}x${h} Home: the destinations are above the fold (${Math.round(r.nb)} <= ${h})`);
       await pg.evaluate("homeGo('codex','browse'); 1"); await pg.waitForTimeout(900);
       const c = await pg.evaluate("(()=>{ const a = document.querySelector('#codexBody > .nav2-rail').getBoundingClientRect(), g = document.getElementById('codexGrid').getBoundingClientRect(); return {ar: a.right, gl: g.left, at: a.top, gt: g.top, gw: g.width, plaque: getComputedStyle(document.getElementById('view-codex'), '::after').content}; })()");

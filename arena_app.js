@@ -65013,21 +65013,26 @@ function homeV2HTML(o){
 // NAV5:BEGIN 2026-12-23 (package NAV5, owner 15:02: "use a central main menu style"): layout A's Home: Exploration big, Ascend beside it (MENUFRAME-1 a), the Tier 1 places as big buttons; no nav bar here
 const homeLockHTML = ()=> `<p class="home-tutorial-lock">🔒 Finish the tutorial to open the map. Your deck, the Nest and the rest open as you win fights there.</p>`;
 function nav5MenuHTML(o){
-  const nf = o.locked ? null : homeNextFight(), btn = (attrs, label)=> `<section class="hv2-sheet"><button type="button" class="btn primary hv2-fight home-play home-tile" ${attrs}><span>${label}</span></button></section>`;
-  const play = o.locked ? `<section class="hv2-sheet">${homeLockHTML()}</section>`
-    : o.rejoin ? btn('id="homeRejoinBtn"', `${escapeHtml(_t('Continue'))} ▶️<small>${escapeHtml(o.rejoin)}</small>`)
-    : nf ? fightSheetHTML(nf.map, nf.node) : btn('data-hometab="play"', `${escapeHtml(_t('Play'))} ⚔️`);
+  // 2026-12-24 (package NAV6, owner 02:25): each box is the button (no buttons inside); Exploration previews the next stop over its map's art
+  const nf = o.locked ? null : homeNextFight(), id = nf && (MAP_ART_ALIAS[nf.map.id] || nf.map.id);
+  const sub = o.locked ? homeLockHTML() : o.rejoin ? `<span class="n5-sub">${escapeHtml(_t('Continue'))} ▶️</span><span>${escapeHtml(o.rejoin)}</span>`
+    : nf ? `<span class="n5-sub">${escapeHtml(nf.map.name || '')}</span><span>${escapeHtml(nf.node.icon || '⚔️')} ${escapeHtml(nf.node.name || '')}</span>` : '';
+  const explore = `<button type="button" class="n5-box n5-explore" id="homeExploreBtn"${id && MAP_ART_IDS.has(id) ? ` style="background-image:url('${escapeAttr(artUrl('maps/' + id))}')"` : ''}><span class="n5-h">${escapeHtml(TX('ui.nav5-explore'))}</span>${sub}</button>`;
   const art = artUrl('maps/msf'), shut = !expeditionOpen(), dest = NAV3_TABS.filter(t=> t.k !== 'home' && t.k !== 'more').map(t=> `<button type="button" class="n5-go${nav3Locked(t) ? ' is-locked" aria-disabled="true' : ''}" data-n5="${t.k}"><span aria-hidden="true">${t.ico}</span><b>${escapeHtml(t.label())}</b></button>`).join('');
   return `<div class="n5-menu">
-    <section class="n5-explore" aria-labelledby="n5ExploreH"><h2 class="n5-h" id="n5ExploreH">${escapeHtml(TX('ui.nav5-explore'))}</h2><div class="n5-play">${nf ? homeRibbonHTML(nf) : ''}${play}</div></section>
-    <button type="button" class="n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.nav5-ascend'))}</span><span>${escapeHtml(TX('ui.ex-title'))}</span><b class="n5-cta">${shut ? '🔒' : `${escapeHtml(_t('Play'))} ▶️`}</b></button>
+    ${explore}
+    <button type="button" class="n5-box n5-ascend${shut ? ' is-locked" aria-disabled="true' : ''}" id="homeAscendBtn" style="background-image:url('${escapeAttr(art)}')"><span class="n5-h">${escapeHtml(TX('ui.nav5-ascend'))}</span><span>${shut ? '🔒 ' : ''}${escapeHtml(TX('ui.ex-title'))}</span></button>
     <nav class="n5-dest" aria-label="${escapeAttr(TX('ui.nav4-main-menu'))}">${dest}</nav>
     <div class="n5-foot">${homeChipsHTML()}<button type="button" class="hv2-chip" id="homeMoreBtn"><span aria-hidden="true">⋯</span><b>${escapeHtml(TX('ui.uiux1a-more'))}</b></button></div>
   </div>`;
 }
 function nav5Wire(root){
   root.querySelectorAll('[data-n5]').forEach(b=> b.addEventListener('click', ()=>{ const t = NAV3_TABS.find(x=> x.k === b.dataset.n5); if(nav3Locked(t)){ showToast(TX('toast.that-opens-up-later-keep-pushing')); return; } t.go(); }));
-  const a = root.querySelector('#homeAscendBtn'); if(a) a.addEventListener('click', ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); else showToast(TX('toast.that-opens-up-later-keep-pushing')); });
+  const a = root.querySelector('#homeAscendBtn'); if(a) a.addEventListener('click', ()=>{ const p = homePlaces().find(x=> x.k === 'exp'); if(p) p.go(); else { denyShake(a); showToast(TX('toast.that-opens-up-later-keep-pushing')); } });
+  const x = root.querySelector('#homeExploreBtn'); if(x) x.addEventListener('click', ()=>{ // NAV6: the tutorial as at start-up, a paused fight, else the road at the previewed stop's map
+    if(!(loadTutorialDone() || adminModeEnabled || devModeEnabled)){ if(!loadFactionChoice()) showFactionScreen(); else beginTutorialStage(loadTutorialStage()); return; }
+    if(!matchState && loadTutorialDone() && loadResumeSnapshot()){ if(!resumeAbandonedMatchNow()) renderHome(); return; }
+    const nf = homeNextFight(); if(nf){ conquestSelectedMap = nf.map.id; conquestSelectedNodeKey = null; } homeGo('play'); });
 }
 // NAV5:END
 function renderHome(){

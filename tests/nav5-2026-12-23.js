@@ -27,10 +27,10 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       // ---- the main menu
       await go("switchTab('home')");
       const m = await pg.evaluate(()=>{ const box = s=>{ const e = document.querySelector(s); if(!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return {x: r.left, y: r.top, w: r.width, h: r.height, r: r.right}; };
-        return {nav: box('#nav3Tabs'), fight: box('#homeFightBtn'), explore: box('.n5-explore'), ascend: box('.n5-ascend'), ascendBtn: box('#homeAscendBtn'), menu: box('.n5-menu'),
+        return {nav: box('#nav3Tabs'), explore: box('#homeExploreBtn'), ascend: box('.n5-ascend'), ascendBtn: box('#homeAscendBtn'), menu: box('.n5-menu'),
           dest: [...document.querySelectorAll('#view-home [data-n5]')].map(e=> [e.dataset.n5, e.getBoundingClientRect().height]), side: document.documentElement.scrollWidth - innerWidth}; });
       ok(!m.nav, tag + 'no nav bar on the main menu');
-      ok(m.fight && m.explore && m.ascend && m.ascendBtn, tag + 'Exploration (with Fight) and Ascend are on the menu');
+      ok(m.explore && m.ascend && m.ascendBtn, tag + 'Exploration and Ascend are on the menu'); // 2026-12-24 (NAV6): the boxes are the buttons, no Fight inside
       ok(JSON.stringify(m.dest.map(d=> d[0])) === JSON.stringify(DEST), tag + 'the 8 destinations: ' + m.dest.map(d=> d[0]));
       ok(m.dest.every(d=> d[1] >= 44), tag + 'destination buttons are 44 px or more');
       ok(m.menu && Math.abs(m.menu.x - (w - m.menu.r)) <= 8, tag + 'the menu is centred (' + (m.menu && [m.menu.x, w - m.menu.r].map(Math.round)) + ')');
@@ -91,8 +91,8 @@ const DEST = ['road', 'codex', 'camp', 'shop', 'arena', 'dungeons', 'profile', '
       await pg.waitForFunction(()=> typeof nav3Sync === 'function' && typeof switchTab === 'function', null, {timeout: 120000});
       await pg.evaluate(()=>{ window.showCoachTip = ()=>{}; window.maybeShowCoachTip = ()=>{}; const open = tabOpen; window.tabOpen = k=> k !== 'codex' && open(k); window.expeditionOpen = ()=> false; switchTab('home'); renderHome(); });
       const lk = await pg.evaluate(()=>{ const a = document.getElementById('homeAscendBtn'), c = document.querySelector('#view-home [data-n5="codex"]');
-        return {cls: a.classList.contains('is-locked'), aria: a.getAttribute('aria-disabled'), cta: a.querySelector('.n5-cta').textContent + [...a.querySelectorAll('.n5-cta img')].map(i=> i.alt).join(''), codex: c.getAttribute('aria-disabled'), camp: document.querySelector('#view-home [data-n5="camp"]').hasAttribute('aria-disabled')}; });
-      ok(lk.cls && lk.aria === 'true' && !/Play/.test(lk.cta) && /🔒/.test(lk.cta), 'a closed Ascend shows a lock, not Play ' + JSON.stringify(lk));
+        return {cls: a.classList.contains('is-locked'), aria: a.getAttribute('aria-disabled'), cta: a.textContent + [...a.querySelectorAll('img')].map(i=> i.alt).join(''), codex: c.getAttribute('aria-disabled'), camp: document.querySelector('#view-home [data-n5="camp"]').hasAttribute('aria-disabled')}; });
+      ok(lk.cls && lk.aria === 'true' && /🔒/.test(lk.cta), 'a closed Ascend shows a lock ' + JSON.stringify(lk));
       ok(lk.codex === 'true' && !lk.camp, 'a locked place has aria-disabled, an open one not');
       await pg.click('#homeAscendBtn', {force: true}); await pg.click('#view-home [data-n5="codex"]', {force: true}); await pg.waitForTimeout(600);
       ok(await pg.evaluate(()=> currentTab === 'home'), 'tapping a locked button stays on the menu');

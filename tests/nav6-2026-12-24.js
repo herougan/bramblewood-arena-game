@@ -29,16 +29,26 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
     for(const [w, h] of [[390, 844], [1366, 860]]){
       const tag = `[${w}] `, {ctx, pg, go} = await open(w, h);
       // ---- 1: every way a fight starts from the main menu shows the match
-      await go("switchTab('home')"); await pg.evaluate(()=> (document.getElementById('homeFightBtn') || document.querySelector('.n5-explore')).click()); await pg.waitForTimeout(1500);
-      if(await pg.evaluate(()=> !matchState && currentTab === 'play')){ /* 3: the box opens the map; the fight starts from there */ }
-      else ok(seen(await shows(pg)), tag + 'a fight started on the menu is what shows ' + JSON.stringify(await shows(pg)));
+      // ---- 3: the boxes are the buttons
+      await go("switchTab('home')");
+      const box = await pg.evaluate(()=> ['#homeExploreBtn', '#homeAscendBtn'].map(q=>{ const e = document.querySelector(q), r = e && e.getBoundingClientRect(); return e && {tag: e.tagName, h: r.height, w: r.width, inner: e.querySelectorAll('button, a, [role=button]').length}; }));
+      ok(box.every(x=> x && x.tag === 'BUTTON' && x.h >= 44 && x.w >= 44 && !x.inner), tag + 'Exploration and Ascend are each one button ' + JSON.stringify(box));
+      ok(!(await pg.$('#view-home .n5-menu .hv2-fight')), tag + 'no Fight / Play button inside the menu boxes');
+      await pg.focus('#homeExploreBtn'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(1200);
+      ok(await pg.evaluate(()=> currentTab === 'play' && playSubTab === 'conquest' && !matchState), tag + 'Enter on Exploration opens the road');
+      await go("switchTab('home')"); await pg.focus('#homeAscendBtn'); await pg.keyboard.press('Space'); await pg.waitForTimeout(1200);
+      ok(await pg.evaluate(()=> currentTab === 'play' && playSubTab === 'expedition'), tag + 'Space on Ascend opens the Expedition');
+      await go("switchTab('home'); window._x = expeditionOpen; expeditionOpen = ()=> false; renderHome()");
+      await pg.evaluate(()=> document.getElementById('homeAscendBtn').click()); await pg.waitForTimeout(100);
+      ok(await pg.evaluate(()=> currentTab === 'home' && document.getElementById('homeAscendBtn').classList.contains('deny-shake') && !!document.querySelector('.toast')), tag + 'a locked Ascend shakes and says so');
+      await pg.evaluate(()=>{ expeditionOpen = window._x; });
       await go("if(matchState){ endMatch(); } switchTab('home'); startConquestMatch('m1','0-2', {skipEnergyCost: true, noOpener: true})", 1500);
       ok(seen(await shows(pg)), tag + 'startConquestMatch from Home shows the match ' + JSON.stringify(await shows(pg)));
       ok(await pg.evaluate(()=> playSubTab === 'conquest'), tag + 'and Play is on the road');
       // the paused fight's Continue (the box itself once item 3 is in)
       await go("matchState = null; playSubTab = 'arena'; switchTab('home')", 1200);
-      ok(await pg.evaluate(()=> !!document.getElementById('homeRejoinBtn')), tag + 'a paused fight offers Continue on the menu');
-      await pg.evaluate(()=> document.getElementById('homeRejoinBtn').click()); await pg.waitForTimeout(1500);
+      ok(await pg.evaluate(()=> /Continue/.test(document.getElementById('homeExploreBtn').textContent)), tag + 'a paused fight is named on Exploration');
+      await pg.evaluate(()=> document.getElementById('homeExploreBtn').click()); await pg.waitForTimeout(1500);
       ok(seen(await shows(pg)), tag + 'Continue shows the match ' + JSON.stringify(await shows(pg)));
       // ---- 2: no page chip where the nav names the page; the pills stay clear of the floating controls
       await pg.evaluate(()=>{ if(matchState) endMatch(); });
@@ -53,6 +63,9 @@ const SKIP = "localStorage.setItem('bramblewood_arena_tutorial_done','1'); sessi
         ok(r.chip === want, tag + k + ': page chip ' + (want ? 'kept (no nav names it)' : 'gone'));
         ok(!r.hit.length, tag + k + ': the pills stay clear of the floating controls ' + JSON.stringify(r.hit[0]));
       }
+      await pg.evaluate(()=>{ if(matchState) endMatch(); adminModeEnabled = false; devModeEnabled = false; localStorage.removeItem('bramblewood_arena_tutorial_done'); switchTab('home'); });
+      await pg.waitForTimeout(900); await pg.evaluate(()=> document.getElementById('homeExploreBtn').click()); await pg.waitForTimeout(1500);
+      ok(await pg.evaluate(()=> !document.getElementById('factionScreen').hidden || !!(matchState && matchState.mode === 'tutorial' && !document.getElementById('view-play').hidden)), tag + 'before the tutorial, Exploration starts it');
       await ctx.close();
     }
   } finally { await b.close(); srv.close(); }
