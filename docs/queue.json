@@ -2044,6 +2044,48 @@
    "updated": "2026-12-23T08:09:46",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "PRICESTEP1",
+   "kind": "package",
+   "branch": "pricestep1",
+   "worktree": "/home/claude/wt-pricestep1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T13:40:22",
+   "updated": "2026-12-23T13:40:22",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ROAD4160-C",
+   "kind": "package",
+   "branch": "road4160c",
+   "worktree": "/home/claude/wt-road4160c",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T13:40:22",
+   "updated": "2026-12-23T13:40:22",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "TESTFIX1223",
+   "kind": "package",
+   "branch": "testfix1223",
+   "worktree": "/home/claude/wt-testfix1223",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T13:40:22",
+   "updated": "2026-12-23T13:40:22",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
