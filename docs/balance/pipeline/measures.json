@@ -26832,41 +26832,41 @@
    "cards": [
     "great-horned-owl"
    ],
-   "fights": 1000,
+   "fights": 800,
    "converged": true,
    "stages": [
     {
-     "fights": 1000,
-     "m": 3.1869,
-     "lo": 2.9417,
-     "hi": 3.6843
+     "fights": 800,
+     "m": 3.6859,
+     "lo": 3.1798,
+     "hi": 4.2438
     }
    ],
-   "fingerprint": "b53829426b33",
+   "fingerprint": "806e3d313812",
    "canonRate": {
-    "m": 0.0315,
-    "lo": 0.029,
-    "hi": 0.0335
+    "m": 0.0204,
+    "lo": 0.0187,
+    "hi": 0.0233
    },
    "statRate": {
-    "m": 0.0334,
-    "lo": 0.0292,
-    "hi": 0.0371
+    "m": 0.0183,
+    "lo": 0.0146,
+    "hi": 0.0223
    },
    "kappa": {
-    "m": 1.0596,
-    "lo": 0.9535,
-    "hi": 1.1793
+    "m": 0.8974,
+    "lo": 0.7087,
+    "hi": 1.054
    },
    "placebo": {
     "effects": {
      "skill2Placebo": true
     },
-    "gain": 0.0052,
+    "gain": -0.0149,
     "worthStat": {
-     "m": 0.1549,
-     "lo": -0.1202,
-     "hi": 0.3679
+     "m": -0.8123,
+     "lo": -1.4308,
+     "hi": -0.34
     }
    },
    "test": {
@@ -26880,33 +26880,33 @@
       }
      ]
     },
-    "gain": 0.1027,
+    "gain": 0.0844,
     "worth": {
-     "m": 3.2615,
-     "lo": 3.0686,
-     "hi": 3.5404
+     "m": 4.1349,
+     "lo": 3.5925,
+     "hi": 4.5208
     },
     "worthRuler": {
-     "m": 3.1869,
-     "lo": 2.9417,
-     "hi": 3.6843
+     "m": 3.6859,
+     "lo": 3.1798,
+     "hi": 4.2438
     },
     "worthStat": {
-     "m": 3.0781,
-     "lo": 2.729,
-     "hi": 3.4652
+     "m": 4.6075,
+     "lo": 3.736,
+     "hi": 5.7831
     },
-    "price": 4.48,
-    "net": -1.2931,
-    "verdict": "over-priced",
+    "price": 3.61,
+    "net": 0.0759,
+    "verdict": "within its interval",
     "between": [
-     "rage (3.01)",
-     "armor 2 (3.7)"
+     "inspiring 1 (3.96)",
+     "poison 2 (4.75)"
     ]
    },
-   "statBase": 19,
-   "measuredAt": "2026-11-20T22:47:20.835Z",
-   "seconds": 70
+   "statBase": 16.8,
+   "measuredAt": "2026-12-23T19:54:24.403Z",
+   "seconds": 222
   },
   "global|T:onReady>missile {\"do\":\"missile\",\"on\":\"onReady\",\"amount\":3}": {
    "key": "T:onReady>missile {\"do\":\"missile\",\"on\":\"onReady\",\"amount\":3}",
