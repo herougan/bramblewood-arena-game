@@ -6,6 +6,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const R = require(path.join(ROOT, 'bramblewood-rogue.js')), Gh = require(path.join(ROOT, 'bramblewood-ghosts.js'));
 globalThis.BramblewoodRogue = R; globalThis.BramblewoodGhosts = Gh; // the page's globals, read by expeditionFightSetup inside lib_bramble
+if(typeof globalThis.TX !== 'function') globalThis.TX = require(path.join(ROOT, 'bramblewood-texts.js')).TX; // 2026-12-23 (OWNER1223-ROGUE2): a rival's node names itself with TX (expeditionFoeNode); lib_bramble has none
 const B = require(path.join(ROOT, 'tools/lib_bramble.js')), G = B.G, E = B.E;
 
 const EX0 = JSON.parse(JSON.stringify(R.EX));
@@ -95,6 +96,12 @@ function playRun(seed, starter){
     if(p.k === 'event'){ out.sec += SEC.event; if(!R.choose(ctx, run, answerEvent(run, p), 1)) R.choose(ctx, run, {pick: 1}, 1); continue; }
     if(p.k === 'shop'){ if(!p.sold.length){ out.sec += SEC.peddler; out.shops = (out.shops || 0) + 1; out.shellsAtShop = (out.shellsAtShop || 0) + run.shells; }
       const c = answerShop(run, p); if(c.leave) R.choose(ctx, run, c, 1); else if(R.choose(ctx, run, c, 1)){ out.bought++; const t = p.stock[c.buy].t; (out.buys = out.buys || {})[t] = (out.buys[t] || 0) + 1; } else R.choose(ctx, run, {leave: true}, 1); continue; }
+    // 2026-12-23 (OWNER1223-ROGUE2): an activity: the first option it can do, its cards the most copied ones it may take, else walk on
+    if(p.k === 'act'){ out.sec += SEC.event; out.acts = (out.acts || 0) + 1; let done = false;
+      for(let i = 0; i < p.o.length && !done; i++){ const o = p.o[i], need = R.OPT[o.id] ? R.OPT[o.id].need : 0, cards = [];
+        for(let j = 0; j < need; j++){ const t = R.optTargets(ctx, run, o, j).filter(x=> !cards.includes(x)).sort((a, b)=> (run.army[b] || 0) - (run.army[a] || 0)); if(t.length) cards.push(t[0]); }
+        done = R.choose(ctx, run, need === 1 ? {pick: i, card: cards[0]} : {pick: i, cards}, 1); }
+      if(!done) R.choose(ctx, run, {leave: true}, 1); continue; }
     throw new Error('unknown pending ' + p.k);
   }
   return Object.assign(out, {over: run.over, bosses: run.bosses, act: run.act, hp: run.hp, shells: run.shells, army: R.armySize(run), relics: run.relics.length, boons: run.boons.length, min: +(out.sec / 60).toFixed(2)});
