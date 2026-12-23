@@ -26,7 +26,9 @@
        dark-mode blocks below) so the on-card badges stay legible no matter which app theme is
        active -- --attack/--health themselves are untouched, still used everywhere else (HUD
        pills, the hover-popover stat row, etc.) that DOES sit on theme-aware backgrounds. */
-    --card-atk-color:#ff7a5e; --card-hp-color:#8de66d;
+    --card-atk-color:#f6ecd2; --card-hp-color:#f6ecd2;
+    /* 2026-12-23 (CARDSTAT2): the numbers are cream; these say higher / lower than the card's own, and draw the Armor shields */
+    --card-up:#6fe04f; --card-down:#ff5c4d; --card-armor:#e9dfc6; --card-armor-magic:#b9a7ff; --card-edge:#15100a;
     /* 2026-09-29, per explicit request ("the damage number is still not obvious... make the red
        brighter"): a dedicated, theme-independent bright red for the main damage-float number,
        same reasoning as --card-atk-color just above -- --attack itself swaps to a darker,
@@ -8203,7 +8205,6 @@
   /* Wait number sat a little high in the ring (Baloo's tall line box). */
   .waitbadge .wait-num{translate:0 .09em;}
   /* An attack cut to under a quarter of the printed value (or 0) turns pinkish. */
-  .card-tile .atk.is-atk-low{color:#ff9fd4 !important; text-shadow:0 0 6px rgba(255,90,170,.6);}
   /* Shop awning: a soft shadow under the scallops and a sheen across the cloth. */
   #view-shop.cart-scene{background:
       linear-gradient(180deg, rgba(0,0,0,0) 0 30px, rgba(0,0,0,.32) 36px, rgba(0,0,0,.12) 46px, rgba(0,0,0,0) 62px),
@@ -9606,33 +9607,23 @@
     line-height:1.02; box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.12);}
   .card-tile .atk{box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,122,94,.45);}
   /* Magic attackers (2026-10-14, user: "some units have a wand instead of a sword symbol on their bottom left, blue in colour"). */
-  .card-tile .atk.atk-magic{color:#8fd0ff; background:linear-gradient(180deg,rgba(16,38,82,.9),rgba(6,16,44,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,190,255,.7), 0 0 6px rgba(80,160,255,.45);}
-  .card-tile .atk.atk-magic .atk-buffed{color:#bfe6ff;}
+  .card-tile .atk.atk-magic{background:linear-gradient(180deg,rgba(16,38,82,.9),rgba(6,16,44,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,190,255,.7), 0 0 6px rgba(80,160,255,.45);}
   /* Fire attacks (2026-10-21, package BX): a swing that deals fire damage (dmgType heat) shows a flame on the attack label, on an ember plate */
-  .card-tile .atk.atk-fire{color:#ffb070; background:linear-gradient(180deg,rgba(92,26,8,.9),rgba(44,10,4,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,140,60,.7), 0 0 6px rgba(255,110,30,.45);}
-  .card-tile .atk.atk-fire .atk-buffed{color:#ffd0a0;}
+  .card-tile .atk.atk-fire{background:linear-gradient(180deg,rgba(92,26,8,.9),rgba(44,10,4,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,140,60,.7), 0 0 6px rgba(255,110,30,.45);}
   /* Element attack plates (2026-10-21, package EL): every non-physical swing shows its element's symbol on a tinted plate, like the BX ember plate */
-  .card-tile .atk.atk-cold{color:#c4ecff; background:linear-gradient(180deg,rgba(12,48,72,.9),rgba(5,22,38,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,210,255,.7), 0 0 6px rgba(90,190,255,.4);}
-  .card-tile .atk.atk-cold .atk-buffed{color:#e6f8ff;}
-  .card-tile .atk.atk-acid{color:#d4f76a; background:linear-gradient(180deg,rgba(38,64,8,.9),rgba(16,30,4,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(170,220,60,.7), 0 0 6px rgba(150,220,40,.4);}
-  .card-tile .atk.atk-acid .atk-buffed{color:#eaffa8;}
+  .card-tile .atk.atk-cold{background:linear-gradient(180deg,rgba(12,48,72,.9),rgba(5,22,38,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(120,210,255,.7), 0 0 6px rgba(90,190,255,.4);}
+  .card-tile .atk.atk-acid{background:linear-gradient(180deg,rgba(38,64,8,.9),rgba(16,30,4,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(170,220,60,.7), 0 0 6px rgba(150,220,40,.4);}
   /* 2026-11-24 (DAUNT2, owner 23:25: "Should turn the label green for now"): poison's plate is green. Its old purple plate is reserved for a later type, unused:
      color #dcaaff, buffed #f0d4ff, background rgba(52,24,76,.9) -> rgba(24,10,40,.94), rim rgba(190,130,240,.7), glow rgba(170,100,230,.4). */
-  .card-tile .atk.atk-poison{color:#a8f08a; background:linear-gradient(180deg,rgba(18,62,26,.9),rgba(6,30,12,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(110,215,100,.7), 0 0 6px rgba(80,200,80,.4);}
-  .card-tile .atk.atk-poison .atk-buffed{color:#d8ffc8;}
+  .card-tile .atk.atk-poison{background:linear-gradient(180deg,rgba(18,62,26,.9),rgba(6,30,12,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(110,215,100,.7), 0 0 6px rgba(80,200,80,.4);}
   /* 2026-11-24 (DAUNT2, owner 23:25): Poison Powder's red 🍄 is drawn green (skill pips, map skill tiles, the Codex); every other 🍄 keeps its colour. On the
      emoji picture (the bundled sets): .ico[data-ik] clears the glyph span's own filter. */
   .ico-poisonpowder > *, [data-ui19-skill="poisonPowder"] .ui19-sk-ico > *, [data-ui24-rec="poisonPowder"] .ui19-sk-ico > *, [data-ui34-pick="poisonPowder"] .ui19-sk-ico > *, .bk-ico[data-sk="poisonPowder"] > *{filter:hue-rotate(105deg) saturate(1.15);}
-  .card-tile .atk.atk-decay{color:#d9b27a; background:linear-gradient(180deg,rgba(62,44,20,.9),rgba(30,20,8,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(190,150,90,.7), 0 0 6px rgba(170,120,60,.4);}
-  .card-tile .atk.atk-decay .atk-buffed{color:#f0d6ae;}
-  .card-tile .atk.atk-water{color:#8fe6f0; background:linear-gradient(180deg,rgba(8,58,70,.9),rgba(4,26,34,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(80,200,220,.7), 0 0 6px rgba(60,190,220,.4);}
-  .card-tile .atk.atk-water .atk-buffed{color:#c4f4fa;}
-  .card-tile .atk.atk-stone{color:#ddd4c0; background:linear-gradient(180deg,rgba(66,58,46,.9),rgba(32,28,22,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(190,176,150,.7), 0 0 6px rgba(170,156,130,.4);}
-  .card-tile .atk.atk-stone .atk-buffed{color:#f2ecdc;}
-  .card-tile .atk.atk-metal{color:#d3dae3; background:linear-gradient(180deg,rgba(52,60,72,.9),rgba(24,28,36,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(170,184,204,.7), 0 0 6px rgba(150,170,200,.4);}
-  .card-tile .atk.atk-metal .atk-buffed{color:#eef2f7;}
-  .card-tile .atk.atk-shock{color:#ffe873; background:linear-gradient(180deg,rgba(72,60,6,.9),rgba(36,28,2,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,222,70,.7), 0 0 6px rgba(255,210,40,.4);}
-  .card-tile .atk.atk-shock .atk-buffed{color:#fff5b0;}
+  .card-tile .atk.atk-decay{background:linear-gradient(180deg,rgba(62,44,20,.9),rgba(30,20,8,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(190,150,90,.7), 0 0 6px rgba(170,120,60,.4);}
+  .card-tile .atk.atk-water{background:linear-gradient(180deg,rgba(8,58,70,.9),rgba(4,26,34,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(80,200,220,.7), 0 0 6px rgba(60,190,220,.4);}
+  .card-tile .atk.atk-stone{background:linear-gradient(180deg,rgba(66,58,46,.9),rgba(32,28,22,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(190,176,150,.7), 0 0 6px rgba(170,156,130,.4);}
+  .card-tile .atk.atk-metal{background:linear-gradient(180deg,rgba(52,60,72,.9),rgba(24,28,36,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(170,184,204,.7), 0 0 6px rgba(150,170,200,.4);}
+  .card-tile .atk.atk-shock{background:linear-gradient(180deg,rgba(72,60,6,.9),rgba(36,28,2,.94)); box-shadow:0 1px 3px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,222,70,.7), 0 0 6px rgba(255,210,40,.4);}
   /* Archer's drop look (2026-10-21, package BX): the stone it lets fall (bxDropStone) */
   .bx-stone{position:fixed; left:0; top:0; z-index:9000; pointer-events:none; line-height:1; filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));}
   .board-card.bx-dropping{pointer-events:none;}
@@ -10699,8 +10690,6 @@
   @keyframes shockJitter{0%{translate:1px 0;} 25%{translate:-1px 0;} 50%{translate:0 1px;} 75%{translate:-1px 0;} 100%{translate:0 0;}}
   @media (prefers-reduced-motion: reduce){ .card-tile .shock-arcs i{animation-duration:1ms;} .card-tile.shock-jitter{animation:none;} }
   /* Armour shields overlap like a stack (2026-10-10) */
-  .ab-shields{display:inline-flex; align-items:center;} .ab-shields i{font-style:normal; display:inline-block;} .ab-shields i + i{margin-left:-.48em;}
-  .ab-shields i:nth-child(2){filter:brightness(.92);} .ab-shields i:nth-child(3){filter:brightness(.84);} .ab-shields i:nth-child(4){filter:brightness(.78);} .ab-shields i:nth-child(5){filter:brightness(.72);}
   /* Castle hit tiers (2026-10-10): small (<5), medium (<10), large (<20), very large (20+) */
   .hq-hit-flash-small{animation:hqHitFlashSmall 420ms ease;}
   @keyframes hqHitFlashSmall{0%{box-shadow:0 0 0 0 transparent;}25%{box-shadow:0 0 0 4px var(--danger); filter:brightness(1.25) saturate(1.3);}100%{box-shadow:0 0 0 0 transparent; filter:none;}}
@@ -10765,11 +10754,9 @@
   .reward-count.is-counted{animation:countPop .32s cubic-bezier(.3,1.6,.5,1);}
   @keyframes countPop{0%{transform:scale(1);} 40%{transform:scale(1.25);} 100%{transform:scale(1);}}
   /* Attack = base + bonus (2026-10-10) */
-  .atk-buffed{color:#8fd0ff; text-shadow:0 0 6px rgba(80,170,255,.6);}
   /* 2026-10-23 (package UI4, owner 01:57 #11): a hand card's would-be Attack / Health if played now (applyHandPreviewStats), in blue */
-  .card-tile .stats .sim-stat{color:#7cc8ff; text-shadow:0 0 6px rgba(70,160,255,.75), 0 1px 0 rgba(0,20,60,.6);} .card-tile .stats .sim-stat.is-down{color:#a9b8ff;}
-  .atk-bonus{color:#2f74c8; font-weight:800;} .atk-bonus.is-neg{color:#b5372a;}
-  #cardPop .atk-bonus{color:#1f5fae;} #cardPop .atk-total{color:var(--pn-ink-soft); font-weight:700;}
+  .atk-bonus{color:var(--health); font-weight:800;} .atk-bonus.is-neg{color:var(--attack);}
+   #cardPop .atk-total{color:var(--pn-ink-soft); font-weight:700;}
   /* 2026-10-21 (package UI3, owner: "The card can be larger, but not at expense of the window but instead, the top of the card expands to
      hover over the top of the window's boundary"): the card is bigger and lifted out of the frame, its top standing above the sheet's
      top edge, so the sheet doesn't grow (it is shorter than before). positionPop() keeps the lifted part on screen. */
@@ -10782,7 +10769,6 @@
      the ability row tightens up, repeated shields overlap more, and two-glyph badges tuck the second glyph in. */
   .card-tile .badges, .card-tile .badges-2row .badges-row{gap:0 !important;}
   .card-tile .badges .abadge{padding:1px 1px;}
-  .ab-shields i + i{margin-left:-.66em !important;}
   /* 2026-10-17 (user: "Effects tied together context symbols should stack on top of each other. For the ebb x armour symbol - make them
      closer. make this consistent for all."): one stack for every combined symbol (skill chips' .ab-pair, the board's Flood / Ebb /
      High Tide chip and the High Tide pill's .sym-stack): each next glyph sits over the one before, lower-right, by the same amount. */
@@ -11257,21 +11243,6 @@
   /* Skill slots (2026-10-10): one row, a small gap between skills, repeats stacked tight, a cycling last slot. */
   .card-tile .badges.badge-slots{flex-wrap:nowrap !important; gap:3px !important; max-width:96% !important;}
   .card-tile .badges .abadge{white-space:nowrap;}
-  .ab-shields i{display:inline-block; width:.44em; overflow:visible; margin:0 !important;}
-  .ab-shields i:last-child{width:auto;}
-  /* 2026-10-24 (package BV, owner 13:16 #21: "Snail shields aren't centred; at 5+ show one shield with a number (like lumber)"): the
-     stack's glyphs overlap by half and stay inside their pip (the two older overlap rules above fought: a -.66em margin on top of a
-     .44em box pulled every next shield out past the pip's left edge), so the stack is centred under the card; Armor 5+ is one shield
-     with its number over it, white with a dark outline, as a 5+ Lumber cost is. */
-  .ab-shields.ab-stack{display:inline-flex; align-items:center; justify-content:center;}
-  .ab-shields.ab-stack > i{display:inline-block; width:.5em !important; margin:0 !important; overflow:visible; flex:none;}
-  .ab-shields.ab-stack > i:last-child{width:auto !important;}
-  .ab-shields.ab-stack > i + i{margin-left:0 !important;}
-  .ab-shields.is-num{position:relative; display:inline-grid; place-items:center;}
-  .ab-shields.is-num > i{font-style:normal; display:inline-block; font-size:1.18em; line-height:1; width:auto !important; margin:0 !important;}
-  .ab-shields.is-num > b{position:absolute; left:50%; top:52%; transform:translate(-50%, -50%); margin:0; color:#fff; font:900 .86em/1 'Baloo 2', system-ui, sans-serif;
-    letter-spacing:-.04em; pointer-events:none; -webkit-text-stroke:.6px #0d2a44; paint-order:stroke fill;
-    text-shadow:0 0 1px #0d2a44, 1px 1px 0 #0d2a44, -1px -1px 0 #0d2a44, 1px -1px 0 #0d2a44, -1px 1px 0 #0d2a44, 0 0 3px rgba(0,0,0,.85);}
   .badge-cycle{display:inline-grid !important; position:relative;}
   .badge-cycle .bc-item{grid-area:1 / 1; opacity:0; transition:opacity .4s ease, transform .4s ease; transform:translateY(3px);}
   .badge-cycle .bc-item.is-shown{opacity:1; transform:none;}
@@ -11782,7 +11753,7 @@ html:not([data-fx="low"]):not([data-fx="none"]) .board-card.is-desperado > .card
 html[data-fx="none"] .gd-rank.dg2-award, html[data-fx="none"] .gd-rank.dg2-award.rank-SSS{animation:none;} html[data-fx="none"] .gd-rank.dg2-award i::before{display:none;}
 /* Irradiation tokens (2026-10-14) and the card details' green "taken by Irradiation" number. */
 .abadge.irradiation{background:rgba(40,70,20,.88); color:#c8ff6a; box-shadow:0 0 6px rgba(160,255,60,.6);}
-.stat-irr{color:#3fbf4a; font-weight:800;}
+.stat-irr{color:var(--attack); font-weight:800;}
 .irr-skills{margin:6px 0 2px; font-size:13px;} .irr-skills b{color:#7fd14a;} .irr-skills ul{margin:3px 0 0 16px; padding:0;} .irr-skills s{opacity:.75;}
 /* Tide-spout (2026-10-14): the volcano's geyser, in water. */
 .lava-geyser.is-water .lg-col{background:linear-gradient(0deg, rgba(40,140,230,.95), rgba(120,210,255,.9) 60%, rgba(235,250,255,.85)); box-shadow:0 0 22px rgba(90,190,255,.85);}
@@ -13179,17 +13150,9 @@ body.pg-has-ds2 #cardPop{z-index:9100 !important;} /* 2026-11-12 (package PERF3)
   @container (max-width: 66px){ .board-card .card-tile .badges{display:flex !important; padding:0 3px !important;} .board-card .card-tile .badges .abadge{font-size:8px !important;} }
 
   /* Buffed Attack stays red and heats up (1.5×, 2×, 2.5×, 3× the printed value) */
-  .atk-buffed{color:inherit; text-shadow:inherit;}
-  .card-tile .atk .atk-amp-0_5{color:#ff8466;}
-  .card-tile .atk .atk-amp-1{color:#ff6448; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 6px rgba(255,80,40,.75);}
-  .card-tile .atk .atk-amp-2{color:#ff4426; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 9px rgba(255,60,20,.9), 0 0 16px rgba(255,90,30,.45);}
-  .card-tile .atk .atk-amp-3{color:#ff2a10; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 11px rgba(255,40,10,1), 0 0 22px rgba(255,120,40,.6); animation:atkHeat 1.6s ease-in-out infinite;}
-  .card-tile .atk .atk-amp-4{color:#ffe0c0; text-shadow:-1px -1px 0 #600, 1px -1px 0 #600, -1px 1px 0 #600, 1px 1px 0 #600, 0 0 10px #ff2000, 0 0 22px rgba(255,60,0,.95), 0 0 34px rgba(255,170,60,.7); animation:atkHeat 1.1s ease-in-out infinite;}
-  @keyframes atkHeat{50%{filter:brightness(1.25);}}
-  @media (prefers-reduced-motion: reduce){ .card-tile .atk .atk-amp-3, .card-tile .atk .atk-amp-4{animation:none;} }
-  .atk-red{color:#c8321e; font-weight:800;} #cardPop .atk-red{color:#c8321e;}
+  .atk-red{font-weight:800;}
   .atk-split{font-weight:700;}
-  .atk-split .atk-bonus{color:#2f74c8;} #cardPop .atk-split .atk-bonus{color:#1f5fae;} .atk-split .atk-bonus.is-neg{color:#b5372a;}
+  .atk-split .atk-bonus{color:var(--health);} .atk-split .atk-bonus.is-neg{color:var(--attack);}
 
   /* Play slots only show while you hold a card (user: "The slots only fade in when holding a card"), and fade in after
      the cards have settled, so a slot never appears in the wrong spot and jumps. */
@@ -16202,7 +16165,28 @@ html[data-fx="none"] .map-node.is-lair-final:not(.done), html[data-fx="none"] .f
 @media (max-width: 1100px){ #editorOverlay .ce-main > .field-row:has(> .ce-budget){grid-template-columns:repeat(2, minmax(0, 1fr));} #editorOverlay .ce-main > .field-row > .ce-budget{grid-column:1 / -1;} }
 @media (max-width:560px){ #editorOverlay .ce-body{align-items:stretch;} #editorOverlay .ce-body > .ce-main{width:100%; max-width:100%;} #editorOverlay .modal.has-ce-side{width:100%;} #editorOverlay .ce-body > .ce-side{width:auto;} #editorOverlay .ce-main > .field-row > .ce-budget{grid-column:1 / -1;} #editorOverlay .skill-row{flex-wrap:wrap;} }
 /* #2 an Undead unit's Health ("unhealth"): grey heart, grey number */
-.card-tile .stats .hp.is-unhealth{color:#b9bcc0 !important; text-shadow:0 1px 1px rgba(0,0,0,.6) !important;}
+/* CARDSTAT2 (2026-12-23, owner 15:02: green = higher than the card's own, red = lower; Armor as shields between Attack and Health). Card faces are
+     dark plates in both themes, so they keep their own shades; panels use the themed --health / --attack. Shapes (▲ ▼, + and crack) carry it too. */
+  .amend-up{color:var(--health);} .amend-down{color:var(--attack);}
+  .card-tile .amend-up{color:var(--card-up);} .card-tile .amend-down{color:var(--card-down);}
+  :is(.stats .atk, .stats .hp, .statrow) :is(.amend-up, .amend-down)::after{content:'▲'; font-size:max(8px, .5em); vertical-align:top; margin-left:.05em;}
+  :is(.stats .atk, .stats .hp, .statrow) .amend-down::after{content:'▼';}
+  .card-tile .armor-row{position:absolute; z-index:4; left:50%; bottom:calc(var(--cw, 120px) * .085); transform:translateX(-50%); display:flex; align-items:flex-end; gap:2px; line-height:1; white-space:nowrap;}
+  .card-tile .ar-run{display:inline-flex; align-items:center; position:relative;}
+  .card-tile .ar-run[data-n="4"]:not(.is-num) svg + svg{margin-left:min(-3px, calc(var(--cw, 120px) * -.035));} /* four still clear the two plates */
+  .card-tile.is-castle .armor-row{bottom:calc(var(--cw, 120px) * .25);} /* a narrow bramble: above its Health, not over it */
+  .card-tile .armor-row svg{width:max(10px, calc(var(--cw, 120px) * .092)); height:auto; aspect-ratio:20/22; margin:0 -.5px; fill:var(--card-armor); stroke:var(--card-edge); stroke-width:2;}
+  .card-tile .armor-row svg.amend-up{fill:var(--card-up);} .card-tile .armor-row svg.amend-down{fill:var(--card-down);}
+  .card-tile .armor-row .ar-magic svg{fill:var(--card-armor-magic);} .card-tile .armor-row .ar-magic svg.amend-up{fill:var(--card-up);} .card-tile .armor-row .ar-magic svg.amend-down{fill:var(--card-down);}
+  .card-tile .armor-row .mk{fill:none; stroke:var(--card-edge); stroke-width:3.6;} .card-tile .armor-row .mk.fill{fill:var(--card-edge); stroke:none;}
+  .card-tile .armor-row .is-num svg{width:max(12px, calc(var(--cw, 120px) * .12));}
+  .card-tile .armor-row .ar-n{font:800 max(10px, calc(var(--cw, 120px) * .12))/1 'Baloo 2', sans-serif; color:var(--card-atk-color); text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; margin-left:1px;}
+  .statrow .armor-row{display:inline-flex; gap:3px; align-items:center;} .statrow .armor-row svg{width:15px; height:auto; fill:var(--ink-muted); stroke:var(--ink); stroke-width:1;}
+  .statrow .armor-row svg.amend-up{fill:var(--health);} .statrow .armor-row svg.amend-down{fill:var(--attack);} .statrow .armor-row .mk{fill:none; stroke:var(--surface); stroke-width:2.6;}
+  .statrow .ar-run{display:inline-flex; align-items:center;} .statrow .ar-note{display:block; font:400 12px/1.3 'Nunito', sans-serif; color:var(--ink-muted);}
+  /* a Shield's blue and lethal Poison's green keep the whole number */
+  .board-card.has-shield .stats .hp [class^="amend-"], .board-card.pl1-lethal .stats .hp [class^="amend-"]{color:inherit;}
+  .card-tile .stats .hp.is-unhealth{color:#b9bcc0 !important; text-shadow:0 1px 1px rgba(0,0,0,.6) !important;}
 .card-tile .stats .hp.is-unhealth i.sg{filter:grayscale(1) brightness(1.15);}
 /* #1/#18 the heart counts the Shield and is blue while any is left */
 .board-card.has-shield .stats .hp i.sg{filter:hue-rotate(200deg) saturate(1.3) brightness(1.15);}

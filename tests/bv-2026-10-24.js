@@ -116,9 +116,8 @@ const between = (s, a, b)=>{ const i = s.indexOf(a); if(i < 0) return ''; const 
 { ok(/gsap\.killTweensOf\(tile, 'y,x,rotation,scale,scaleX,scaleY'\);/.test(fnSrc('animateAttacker') || src), 'animateAttacker cuts a squash off whole (scaleX/scaleY too)');
   const wd = fnSrc('playAnimWatchdog'); ok(/tileRestSeen/.test(wd) && /gsap\.to\(t, \{scaleX:1, scaleY:1, x:0, y:0, rotation:0, duration:\.18/.test(wd) && /if\(n < 2\) return;/.test(wd), 'the watchdog eases back a face left off its rest pose with nothing animating it (after two checks)'); }
 
-// ---- 13:16 #21 armor pips
-{ const ab = fnSrc('abilityBadges'); ok(/na >= 5 \? `<span class="ab-shields is-num" data-n="\$\{na\}"/.test(ab) && /`<span class="ab-shields ab-stack" data-n="\$\{na\}">\$\{'<i>🛡<\/i>'\.repeat\(na\)\}<\/span>`/.test(ab), 'Armor 1-4: a stack; 5+: one shield with its number');
-  ok(/\.ab-shields\.ab-stack > i\{display:inline-block; width:\.5em !important;/.test(tpl) && /\.ab-shields\.is-num > b\{position:absolute; left:50%;/.test(tpl), 'the stack overlaps evenly inside its pip; the number sits on the shield'); }
+// ---- 13:16 #21 armor pips: since CARDSTAT2 (2026-12-23) shields in the stat row, no chip
+{ ok(!/ab-shields/.test(fnSrc('abilityBadges')) && /now >= 5 \|\| now <= 0 \?/.test(fnSrc('shieldRunHTML')), 'Armor 1-4: shields; 5+: one shield with its number'); }
 
 // ---- 13:16 #23 Shield through a mid-round arrival
 { const g = fnSrc('replayGuardSnap'); ok(!!g && /shield:c\.shield\|\|0/.test(g), 'replayGuardSnap carries the Shield');

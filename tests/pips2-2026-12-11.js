@@ -13,6 +13,7 @@ let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  âœ
 const rd = f=> fs.readFileSync(path.join(ROOT, f), 'utf8');
 // skills with no context pip of their own, and why the label is enough
 const PIP_ALLOW = {
+  armor: 'shields in the stat row, no pip (CARDSTAT2, 2026-12-23)',
   // 2026-12-16 (TESTDEBT3): speed left: the keys are read through the loader's retireDef now (below), which turns it into Swift (its ðŸ¥¾ pip shows)
 };
 // ---- the Maps 0-40 skill keys (as /home/claude/rdtools's inventory: first map <= 40, every level)

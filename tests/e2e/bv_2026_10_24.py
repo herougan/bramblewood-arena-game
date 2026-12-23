@@ -107,16 +107,14 @@ async def run(b, url, w, labfile):
     ok(r[-1]['key'] == 'strong:south' and not r[-1]['n'], f"17:34 #1. it ends on the new layer, blowing south, the turning lines gone ({r[-1]})")
     ok(not pg._errs, f'17:34 #1. no page errors {pg._errs[:2]}')
     await pg.close()
-    # ---- 17:01 #4 one wind pip; 13:16 #21 armor pips
+    # ---- 17:01 #4 one wind pip
     pg = await fresh(b, url, w)
     r = await pg.evaluate("(async()=>{ " + fight(mine=('kittiwake-flock', 'garden-snail', 'stone-turtle-warden'), theirs=('peak-condor', 'barnacle-fortress', 'bee-drone')) + """
       m._windNow = {windy:true, mine:true}; syncWindBadges(); await new Promise(r=> setTimeout(r, 300));
       const pip = s=> [...document.querySelectorAll(s + ' .board-card[data-defid]')].filter(el=> el.querySelector('.ab-wing')).map(el=>{ const w = el.querySelector('.ab-wing'), a = w.closest('.abadge'); return {def: el.dataset.defid, pair: !!w.closest('.ab-windpair'), boot: !!(a && a.querySelector('.ab-quick')), x2: !!(a && a.querySelector('.wind-x2')), pills: el.querySelectorAll('.badges .abadge').length}; });
-      const arm = [...document.querySelectorAll('.board-card[data-defid] .ab-shields')].map(s=>{ const a = s.closest('.abadge').getBoundingClientRect(), g = [...s.querySelectorAll('i')].map(i=> i.getBoundingClientRect()); return {n: s.dataset.n, num: s.classList.contains('is-num'), inside: Math.min(...g.map(x=> x.left)) >= a.left - 1.5 && Math.max(...g.map(x=> x.right)) <= a.right + 1.5}; });
-      return {mine: pip('#rowMine'), theirs: pip('#rowEnemy'), arm}; })()""")
+      return {mine: pip('#rowMine'), theirs: pip('#rowEnemy')}; })()""")
     ok(r['mine'] and all(x['pair'] and x['boot'] for x in r['mine']), f"17:01 #4. Tailwind: wing + boot in one pip {r['mine']}")
     ok(r['theirs'] and all(x['pair'] and x['x2'] for x in r['theirs']), f"17:01 #4. Headwind: wing + ×2 in one pip {r['theirs']}")
-    ok(r['arm'] and all(x['inside'] for x in r['arm']) and all(x['num'] == (int(x['n']) >= 5) for x in r['arm']), f"13:16 #21. the shields sit inside their pip; 5+ is one numbered shield {r['arm']}")
     p = os.path.join(OUT, f'bv-pips-{w}.png'); await pg.screenshot(path=p); sheets.append(p)
     ok(not pg._errs, f'17:01 #4. no page errors {pg._errs[:2]}')
     await pg.close()
