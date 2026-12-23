@@ -22727,5 +22727,27 @@
   "trigger": "a notice or quest claimed on the Notices board",
   "current": "FX.V.sealCrack: a wax seal with the rank hex (or the quest's icon) stamps onto the paper (woodKnock), trembles, cracks in two (lockBreak); the ribbon and reward rush at the crack. A tap skips to it. Reduced motion: a fade; None: the ribbon at once",
   "inGameHook": "dopa2NoticeSeal from openQuestsModal's claim"
+ },
+ {
+  "quality": "good — UIUX1-D",
+  "variantsSuggested": false,
+  "future": false,
+  "sources": [
+   "arena_template.html",
+   "arena_app.js"
+  ],
+  "batch": "UIUX1-D",
+  "status": "live",
+  "lab": "uiux1d.js",
+  "added": "2026-12-18",
+  "updated": "2026-12-24",
+  "area": "map",
+  "priority": 2,
+  "themeNotes": "UIUX1-D (owner pick 12-16 22:59). 2026-12-24 (DOPA2): the row the Lab entry needed (lab-errors: not an inventory id).",
+  "id": "map-boss-reveal-uiux1d",
+  "name": "Boss reveal: the mist lifts",
+  "trigger": "the first time a map is opened with its boss unlocked (after the travel, title card and story beat)",
+  "current": "CSS (.map-boss): a locked boss sits in drifting fog with two red eyes at the top of the trail; on the first open with him unlocked the fog slides off both sides, the eyes light, the name lands. Reduced motion: a fade",
+  "inGameHook": "renderConquestSubTab → mapBossWire"
  }
 ]
