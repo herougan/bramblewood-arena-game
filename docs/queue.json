@@ -2296,6 +2296,20 @@
    "updated": "2026-12-24T05:15:41",
    "last_log_line": "",
    "review": "SHIP"
+  },
+  {
+   "id": "CSPENF1FIX",
+   "kind": "package",
+   "branch": "cspenf1fix",
+   "worktree": "/home/claude/wt-cspenf1fix",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-24T05:25:36",
+   "updated": "2026-12-24T05:25:36",
+   "last_log_line": "",
+   "review": "SHIP"
   }
  ]
 }
