@@ -134,12 +134,22 @@ const REC = "window.__bwAllowCloud = true; window.__cspv = window.__cspv || []; 
     await go('home (fx high)', "(()=>{ switchTab('home'); try{ BramblewoodPlaces.skip(); }catch(e){} return 1; })()", 2500);
     done.fight = await fight('conquest fight', "(()=>{ const m = CONQUEST_MAPS.find(m=> mapNumberOf(m.id)===5 && !m.sub); conquestSelectedMap = m.id; playSubTab='conquest'; switchTab('play'); startConquestMatch(m.id, m.nodes.find(n=> n.kind==='skirmish').key, {skipEnergyCost:true}); return 1; })()");
     // a shop pack, torn open by hand and flipped
+    // 2026-12-24 (CSPENF1-PACK, root cause): the seeded save queues reward packs in the reveal queue (two sets of three; the second is Gloomroot, 3 cards
+    // each); the first set opens at home and the fight above runs under it, packs() closes it, and the Gloomroot set opens whenever the reveal is ready
+    // (map veil, title banner gone). When its opener was up at the tap, buyPack refused (the overlay is modal, as for a player; gold stayed 5000), the
+    // test tore the reward pack instead and six taps finished its 3 cards onto its summary: 0 .po2-card (failed 3 of 4 runs; passed when it opened later).
+    // Now the queued packs are opened and closed first, the opener must be the pack bought (paid for, its name on top), the count is the cards dealt
+    // right after the tear, and the six taps must turn up 3 of them.
     await go('pack open', "(()=>{ Object.keys(CARD_DEFS_BASELINE).forEach(id=>{ delete CARD_DEFS_BASELINE[id].unattainable; if(liveCards[id]) delete liveCards[id].unattainable; }); try{ invalidateCardDefs(); }catch(e){} myCurrencies.gold = 5000; myCurrencies.gems = 500; switchTab('shop'); return 1; })()", 800);
+    step = 'pack open'; for(let i = 0; i < 40; i++){ const st = await pg.evaluate("(()=>{ const o = document.getElementById('packOpenOverlay'); if(o && !o.hidden){ const b = o.querySelector('#poOpenAll, #poSkip, #poDone'); if(b) b.click(); else document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); return 'open'; } return packRevealBusy() ? 'queued' : ''; })()").catch(()=> ''); if(!st) break; await pg.waitForTimeout(700); }
+    await drain(pg);
     // buyPack asks for an account (the shop's requireSignIn): the test stands in for one for this tap only, nothing is sent out (the Supabase host is answered here)
-    step = 'pack open'; try{ const id = await pg.evaluate("(()=>{ const p = shopPacksAll().find(p=> packOnSale(p) && packPoolReady(p) && !p.anytime && p.id !== MYSTERY_PACK_ID); if(!p) return null; const s = isSignedIn; isSignedIn = ()=> true; buyPack(p.id, null, 1); setTimeout(()=>{ isSignedIn = s; }, 2000); return p.id; })()"); await pg.waitForTimeout(2200);
+    step = 'pack open'; try{ const id = await pg.evaluate("(()=>{ const p = shopPacksAll().find(p=> packOnSale(p) && packPoolReady(p) && !p.anytime && p.id !== MYSTERY_PACK_ID); if(!p) return null; const s = isSignedIn; isSignedIn = ()=> true; const g = myCurrencies.gold; buyPack(p.id, null, 1); setTimeout(()=>{ isSignedIn = s; }, 2000); window.__cspPack = {name: p.name, paid: ()=> g - myCurrencies.gold === (p.cost.gold || 0)}; return p.id; })()"); await pg.waitForTimeout(2200);
+      done.packBought = id && await pg.evaluate("(()=>{ const t = document.querySelector('#packOpenOverlay:not([hidden]) .po2-count'); return __cspPack.paid() && !!t && t.textContent.trim() === __cspPack.name ? true : (t ? t.textContent.trim() : 'no opener') + ' / paid ' + __cspPack.paid(); })()");
       const bx = id && await pg.locator('#poStrip').boundingBox().catch(()=> null); if(bx){ const y = bx.y + bx.height / 2; await pg.mouse.move(bx.x + 8, y); await pg.mouse.down(); for(let i = 1; i < 16; i++){ await pg.mouse.move(bx.x + 8 + i * bx.width / 14, y); await pg.waitForTimeout(16); } await pg.mouse.up(); await pg.waitForTimeout(1700); }
-      for(let i = 0; i < 6; i++){ await pg.evaluate("(()=>{ const c = document.querySelector('.po2-card.is-current'); if(c) c.click(); return 1; })()"); await pg.waitForTimeout(700); }
-      done.pack = await pg.evaluate("document.querySelectorAll('#packOpenOverlay .po2-card').length"); await drain(pg); }catch(e){ errs.push('[pack open] ' + String(e).slice(0, 160)); }
+      done.pack = await pg.evaluate("document.querySelectorAll('#packOpenOverlay .po2-card').length"); done.packUp = 0;
+      for(let i = 0; i < 6; i++){ await pg.evaluate("(()=>{ const c = document.querySelector('.po2-card.is-current'); if(c) c.click(); return 1; })()"); await pg.waitForTimeout(700); done.packUp = Math.max(done.packUp, await pg.evaluate("document.querySelectorAll('#packOpenOverlay .po2-card.is-revealed').length")); }
+      await drain(pg); }catch(e){ errs.push('[pack open] ' + String(e).slice(0, 160)); }
     await packs(); await go('pack open', "(()=>{ const o = document.getElementById('packOpenOverlay'); if(o && !o.hidden){ const b = o.querySelector('#poDone, .po-close, [data-po-close]'); if(b) b.click(); } switchTab('home'); return 1; })()", 600); await packs();
     done.codex = await go('Codex', "(()=>{ homeGo('codex'); try{ BramblewoodPlaces.skip(); }catch(e){} return 1; })()", 1500);
     await go('Codex', "(()=>{ const c = document.querySelector('#view-codex .card, .codex-grid .card, [data-defid]'); if(c) c.click(); return !!c; })()", 1200);
@@ -185,7 +195,7 @@ const REC = "window.__bwAllowCloud = true; window.__cspv = window.__cspv || []; 
   ok(done.firstLoad === true && seen.signup >= 1, `2. first load: the Supabase client starts and asks once for a guest session (answered here: refused) (${done.firstLoad}, ${seen.signup})`);
   ok(done.tutorial === true, '2. the tutorial fight starts');
   ok(done.fight === true && done.raid === true, `2. a conquest fight and a raid fight ran (${done.fight}, ${done.raid})`);
-  ok(done.pack >= 3, `2. a shop pack bought, torn open by hand and its cards dealt (${done.pack})`);
+  ok(done.packBought === true && done.pack >= 3 && done.packUp >= 3, `2. a shop pack bought (its own opener: ${done.packBought}), torn open by hand and its cards dealt (${done.pack}), six taps turn 3 face up (${done.packUp})`);
   ok(done.codex === 1 && done.forge === 1 && done.deck === 1, '2. Codex, Forge, deck editor drawn');
   ok(done.worker === true, `2. the simulator ran its games in blob: workers (${done.worker})`);
   ok(done.expedition === true, `2. an Expedition fight started (${done.expedition})`);

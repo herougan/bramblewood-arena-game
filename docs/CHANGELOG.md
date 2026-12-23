@@ -1,3 +1,8 @@
+## 2026-12-24 Package CSPENF1-PACK: the flaky shop-pack check, and a won pack that could close a bought one
+- **Players:** a pack bought in the ~1.6 s while a won pack floats up out of the results is no longer closed under you by the won pack's opener (its cards were credited but never shown); the won pack now waits until you close the bought one.
+- **Code:** `schedulePackReveals`' `open` waits (300 ms steps) while `#packOpenOverlay` is showing, instead of `openPackAnimation` stopping the opener on screen.
+- **Tests:** `tests/cspenf1-2026-12-17.js` check 2 "a shop pack bought": root cause of the 12-24 flake (failed 3 of 4): the seeded save's queued reward packs (a set of 3 Gloomroot, 3 cards each) opened on the shop page just before the tap in some runs, so `buyPack` refused (modal overlay, gold unchanged), the test tore the reward pack and six taps finished it onto its summary (0 `.po2-card`). The test now opens and closes the queued packs first, checks the opener is the pack bought (paid, its name on top), counts the cards dealt right after the tear and the cards the six taps turn up (>= 3 each).
+
 ## 2026-12-24 Package FXMOVE1: the engine script back under 3.4 MB
 - **Players:** nothing changes.
 - **Code:** `bramblewood-cinematic.js` (FX8) rides at the end of the app script, not in the engine script (only the AV1CINE block in fights calls it, at run time). Engine 3,430,670 -> 3,380,048 bytes, app 8,500,762 -> 8,551,384, total unchanged. perf1205d's ceiling 3.5 -> 3.4 MB. (The other FX ideas files were already Lab only.)
