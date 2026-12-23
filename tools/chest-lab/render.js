@@ -70,7 +70,7 @@ const args = (()=>{ const a = process.argv.slice(2), o = {out: '/home/claude/out
     execFileSync(FFMPEG, ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(fdir, '%05d.jpg'), ...audio,
       '-vf', 'zscale=min=170m:rin=full:m=709:r=limited,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '5000k', '-bufsize', '10000k', '-profile:v', 'high', '-level', '4.1',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-r', String(FPS),
-      ...(audio.length ? ['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : ['-an']),
+      ...(audio.length ? ['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.84:level=false', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : ['-an']),
       '-t', meta.dur.toFixed(3), '-movflags', '+faststart', '-threads', '2', mp4]);
     const mb = fs.statSync(mp4).size / 1e6;
     // the clip list the contact sheet reads (tools/chest-lab/sheet.py)

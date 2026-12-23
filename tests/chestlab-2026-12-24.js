@@ -16,7 +16,7 @@ const ctx2d = new Proxy({}, {get:(o, k)=> k === 'createLinearGradient' || k === 
   (o[k] !== undefined ? o[k] : (...a)=>{ if(['fillRect', 'drawImage', 'arc', 'moveTo', 'lineTo', 'translate', 'ellipse', 'strokeText', 'fillText'].includes(k) && a.some(v=> typeof v === 'number' && !isFinite(v))) nan.push(k); }),
   set:(o, k, v)=>{ o[k] = v; return true; }});
 const canvas = ()=> ({width:0, height:0, getContext:()=> ctx2d, style:{}, addEventListener(){}, toDataURL:()=> 'data:,'});
-const G = {document:{getElementById:()=> canvas(), createElement:()=> canvas(), fonts:{add(){}}}, location:{search:''}, URLSearchParams, Image:function(){ this.naturalWidth = 0; },
+const G = {document:{getElementById:()=> canvas(), createElement:()=> canvas(), fonts:{add(){}}}, location:{search:''}, URLSearchParams, Image:function(){ this.naturalWidth = 0; this.addEventListener = ()=>{}; },
   FontFace:function(){ this.load = ()=> Promise.resolve(); }, btoa, performance, console, Math, setTimeout};
 G.window = G; vm.createContext(G);
 const html = fs.readFileSync(path.join(LAB, 'index.html'), 'utf8'), scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m=> m[1]).filter(s=> !s.startsWith('../'));
