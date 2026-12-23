@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- 2026-12-24 (package CHESTVID1): the chest lab, one clip per ?clip=ID (the list without it). Served from the repo root
+     (render.js routes it; for a look by hand: `python3 -m http.server` in the repo, then /tools/chest-lab/). Not part of the game bundle. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bramblewood chest lab</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0806; color: #f5ecd6; font: 16px/1.5 "Nunito", system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh; margin: 0 auto; cursor: pointer; }
+  #menu { max-width: 760px; margin: 32px auto; padding: 0 20px; }
+  #menu a { color: #e8c15c; }
+  #menu li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="menu" hidden></div>
+<script src="../../assets/emoji/fluent.js"></script>
+<script src="lab.js"></script>
+<script src="clips/01-iron-reel.js"></script>
+<script src="clips/02-gilded-grid.js"></script>
+<script src="clips/03-bramble-ladder.js"></script>
+<script src="clips/04-mimic-slots.js"></script>
+<script src="clips/05-bone-dice.js"></script>
+<script src="clips/06-frost-scratch.js"></script>
+<script src="clips/07-ember-wheel.js"></script>
+<script src="clips/08-crystal-memory.js"></script>
+<script src="clips/09-celestial-stars.js"></script>
+<script src="clips/10-mushroom-plinko.js"></script>
+<script src="clips/11-tide-gacha.js"></script>
+<script src="clips/12-wood-fan.js"></script>
+<script src="clips/d1-superbonk.js"></script>
+<script src="clips/d2-combo.js"></script>
+<script src="clips/d3-streak.js"></script>
+<script src="clips/d4-xp-overflow.js"></script>
+<script src="clips/d5-loot-magnet.js"></script>
+<script src="clips/d6-set-slam.js"></script>
+<script>L.boot();</script>
+</body>
+</html>
