@@ -19,12 +19,15 @@ Almost every animal in Bramblewood can talk, but talking doesn't make it civilis
 | 50 | a font of magic, stumbled upon in the desert | magic begins here |
 | 50-60 | more civilisation | very basic magic |
 | 60+ | | fossils can be converted |
-| 66 | | Devilry |
-| 70+ | | the undead and ghosts |
+| 66 | | **Maleficia** (the devils' side; owner 12-23 15:02) |
+| 70+ | a Maleficia cult appears | the undead and ghosts |
 | 77 | | Ecclesia |
+| 80+ | an Ecclesia cabal appears | |
 
 - "Death Valley" for 40-45 is the owner's phrase for the walk. Map 29 already carries that name; the two are not yet told apart.
-- The word for the devils' side (as "Ecclesia" is for the holy) is open: decision LORE0100-1.
+- **Maleficia** is the devils' side, the counterpart of Ecclesia (owner 12-23 15:02: "Considering Maleficia as the counterpart name to Ecclesia, instead of devilry"; LORE0100-1).
+- **Cults** (owner 12-23 15:02): a cult of each side, roughly Maps 70+ (Maleficia's, working name "Cult of Diablo") and 80+ (Ecclesia's, working name "Cabal"). Words to use for them: threnody, flagellant, hierophant. Note: "Diablo" is also the name of Blizzard's game series, so the final name may want another word (Diabolist Cult, Cult of the Diabolus).
+- Cards that break this arc today: LORE0100-F1..F7 in docs/action-items.md.
 
 ## The peoples
 
