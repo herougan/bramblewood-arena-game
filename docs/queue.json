@@ -1829,11 +1829,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/road4160b.md",
    "log": "/home/claude/wt-road4160b/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T12:43:51",
-   "updated": "2026-12-19T12:43:51",
+   "updated": "2026-12-23T09:03:14",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "REWARDS4160",
@@ -1857,11 +1857,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/lvlcap1.md",
    "log": "/home/claude/wt-lvlcap1/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-19T13:34:15",
-   "updated": "2026-12-19T13:34:15",
+   "updated": "2026-12-23T09:13:33",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "UIUX1-D3",
@@ -2011,9 +2011,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/achv2.md",
    "log": "/home/claude/wt-achv2/agent.log",
-   "status": "queued",
-   "started": "",
-   "updated": "2026-12-23T07:47:20",
+   "status": "running",
+   "started": "2026-12-23T08:09:46",
+   "updated": "2026-12-23T08:09:46",
    "last_log_line": "",
    "review": ""
   },
@@ -2025,9 +2025,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/dopa1.md",
    "log": "/home/claude/wt-dopa1/agent.log",
-   "status": "queued",
-   "started": "",
-   "updated": "2026-12-23T07:47:20",
+   "status": "running",
+   "started": "2026-12-23T08:37:23",
+   "updated": "2026-12-23T08:37:23",
    "last_log_line": "",
    "review": ""
   },
@@ -2039,9 +2039,9 @@
    "agent": "",
    "brief": "/home/claude/briefs/design2b.md",
    "log": "/home/claude/canvas/new/design2b.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T08:01:41",
-   "updated": "2026-12-23T08:01:41",
+   "updated": "2026-12-23T08:09:46",
    "last_log_line": "",
    "review": ""
   }
