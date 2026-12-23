@@ -18,12 +18,13 @@ ok(/^## 2026-12-03 Package UI1203/m.test(fs.readFileSync(path.join(ROOT, 'docs',
   const SHOT = process.env.UI1203_SHOTS ? path.join(ROOT, 'tests', 'out', 'screens', 'ui1203') : '';
   if(SHOT) fs.mkdirSync(SHOT, {recursive: true});
   const b = await pw.chromium.launch({executablePath: EXE}); const errs = [];
+  // 2026-12-23 (TESTFIX1223): PIPS5's .badge-pill (a live Diurnal) is a drawn pip too; a Wet unit's strip holds only its hidden chip
   const MEASURE = `(()=>{ const bc = [...document.querySelectorAll('#rowMine .board-card')].find(e=> e.querySelector('.card-tile')), t = bc.querySelector('.card-tile'), T = t.getBoundingClientRect();
     const cx = e=>{ const r = e.getBoundingClientRect(); return r.left + r.width / 2; };
     const strip = t.querySelector('.status-chips'), pills = t.querySelector('.badges');
     const kids = (el, sel)=> [...el.querySelectorAll(sel)].filter(k=> getComputedStyle(k).display !== 'none' && k.getBoundingClientRect().width && !k.classList.contains('is-empty'));
     const union = els=>{ if(!els.length) return null; const l = Math.min(...els.map(e=> e.getBoundingClientRect().left)), r = Math.max(...els.map(e=> e.getBoundingClientRect().right)); return (l + r) / 2; };
-    const shownPips = pills ? (pills.classList.contains('has-cycle') ? [...pills.querySelectorAll('.bc-item.is-shown:not(.is-empty)')] : [...pills.children]) : []; // the pips drawn, not the empty slots around them
+    const shownPips = pills ? (pills.classList.contains('has-cycle') ? [...pills.querySelectorAll('.bc-item.is-shown:not(.is-empty), :scope > .badge-pill')] : [...pills.children]) : []; // the pips drawn, not the empty slots around them
     const pipCx = shownPips.length ? union(shownPips) : null;
     const chipCx = strip ? union([...strip.children].filter(k=> getComputedStyle(k).display !== 'none')) : null;
     return {tile: T.left + T.width / 2, strip: strip ? cx(strip) : null, chips: chipCx, pills: pills ? cx(pills) : null, pips: pipCx, nPips: shownPips.length, cyc: pills ? pills.classList.contains('has-cycle') : false}; })()`;
@@ -45,7 +46,7 @@ ok(/^## 2026-12-03 Package UI1203/m.test(fs.readFileSync(path.join(ROOT, 'docs',
       // status chips on the top edge: 1..7 statuses, with and without the Wait clock
       for(const [wait, label] of [[0, 'no clock'], [2, 'Wait clock']]) for(const [name, js] of [['1', 'c.poison=1'], ['3', 'c.poison=3;c.bleed=1;c.asleep=2'], ['4', 'c.poison=3;c.bleed=2;c.asleep=2;c.frozen=1'], ['7', 'c.poison=12;c.bleed=3;c.asleep=2;c.frozen=1;c.scar=2;c.exposed=2;c.corrode=1'], ['0', 'c.poison=0;c.bleed=0;c.asleep=0;c.frozen=0;c.scar=0;c.exposed=0;c.corrode=0']]){
         await pg.evaluate(`(()=>{ const c = window.__c; c.wait = ${wait}; ${js}; renderBoard(); 1; })()`); await pg.waitForTimeout(700);
-        const r = await pg.evaluate(MEASURE); if(r.strip != null){ near(r.strip, r.tile, `status strip centred (${name} statuses, ${label})`); near(r.chips, r.tile, `status chips centred (${name} statuses, ${label})`); } }
+        const r = await pg.evaluate(MEASURE); if(r.strip != null){ near(r.strip, r.tile, `status strip centred (${name} statuses, ${label})`); if(r.chips != null) near(r.chips, r.tile, `status chips centred (${name} statuses, ${label})`); } }
       // the Wait clock with 2, 3 and 5 statuses: no chip within 2 px of the clock (a shot at 390 of the 3-chip case)
       for(const [nm, js] of [['2', 'c.poison=3;c.bleed=1'], ['3', 'c.poison=3;c.bleed=2;c.asleep=2'], ['5', 'c.poison=3;c.bleed=2;c.asleep=2;c.frozen=1;c.scar=2']]){
         await pg.evaluate(`(()=>{ const c = window.__c; c.poison = 0; c.bleed = 0; c.asleep = 0; c.frozen = 0; c.scar = 0; c.wait = 2; ${js}; renderBoard(); 1; })()`); await pg.waitForTimeout(700);

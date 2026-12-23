@@ -6169,7 +6169,6 @@
  "Briar Coil": "Dornenspirale",
  "Spyglass": "Fernrohr",
  "Glider Wings": "Gleitflügel",
- "Venom Needle": "Giftnadel",
  "Saw Edge": "Sägekante",
  "Clockwork Heart": "Uhrwerkherz",
  "Mirror Cloak": "Spiegelumhang",
@@ -6269,7 +6268,6 @@
  "Dewdrop Vial": "Tautropfen-Phiole",
  "Hornbeam Club": "Hainbuchenkeule",
  "Prickly Bur": "Stachelklette",
- "Venom Gland": "Giftdrüse",
  "Sling": "Schleuder",
  "Iron Shell": "Eisenschale",
  "Wax Seal": "Wachssiegel",
@@ -6363,5 +6361,7 @@
  "Enhancers": "Verstärker",
  "Skills you haven't met yet": "Noch unbekannte Fähigkeiten",
  "You are here": "Du bist hier",
- "More Antiques are coming.": "Weitere Antiquitäten folgen."
+ "More Antiques are coming.": "Weitere Antiquitäten folgen.",
+ "Poison Needle": "Giftnadel",
+ "Poison Gland": "Giftdrüse"
 }

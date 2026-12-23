@@ -6172,7 +6172,6 @@
  "Briar Coil": "முள் சுருள்",
  "Spyglass": "தொலைநோக்கி",
  "Glider Wings": "சறுக்கு இறக்கைகள்",
- "Venom Needle": "நஞ்சு ஊசி",
  "Saw Edge": "ரம்ப விளிம்பு",
  "Clockwork Heart": "இயந்திர இதயம்",
  "Mirror Cloak": "கண்ணாடி மேலங்கி",
@@ -6272,7 +6271,6 @@
  "Dewdrop Vial": "பனித்துளிக் குப்பி",
  "Hornbeam Club": "ஹார்ன்பீம் தடி",
  "Prickly Bur": "முள் விதை",
- "Venom Gland": "நஞ்சுச் சுரப்பி",
  "Sling": "கவண்",
  "Iron Shell": "இரும்புச் சிப்பி",
  "Wax Seal": "மெழுகு முத்திரை",
@@ -6365,5 +6363,7 @@
  "Enhancers": "வலுவூட்டிகள்",
  "Skills you haven't met yet": "இன்னும் சந்திக்காத திறன்கள்",
  "You are here": "நீங்கள் இங்கே",
- "More Antiques are coming.": "மேலும் பழங்கால அட்டைகள் வருகின்றன."
+ "More Antiques are coming.": "மேலும் பழங்கால அட்டைகள் வருகின்றன.",
+ "Poison Needle": "நச்சு ஊசி",
+ "Poison Gland": "நச்சுச் சுரப்பி"
 }

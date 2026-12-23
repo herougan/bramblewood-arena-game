@@ -27999,7 +27999,7 @@ if(location.protocol === 'app:' || /\bElectron\//.test(navigator.userAgent || ''
     if(l.tagName === 'LINK' && f && l.href.indexOf(f.web) < 0) l.href = f.web; }, true);
 }
 const KEY = 'bramblewood_lang_v1';
-const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=46f8d76f1d", "es": "assets/lang/es.js?v=6a184e607e", "fr": "assets/lang/fr.js?v=8ca17a6e8f", "id": "assets/lang/id.js?v=bc19bab56a", "it": "assets/lang/it.js?v=da937b1bea", "ja": "assets/lang/ja.js?v=db424d1e65", "ko": "assets/lang/ko.js?v=cefbeabbe3", "pt": "assets/lang/pt.js?v=41e3ab8840", "ta": "assets/lang/ta.js?v=72e5cd7467", "tl": "assets/lang/tl.js?v=4bb00b1e76", "zh-Hans": "assets/lang/zh-Hans.js?v=751bcf7cd8", "zh-Hant": "assets/lang/zh-Hant.js?v=4c2cea1950"}'); }catch(e){ return {}; } })();
+const PACK_URLS = (()=>{ try{ return JSON.parse('{"de": "assets/lang/de.js?v=a8562a0560", "es": "assets/lang/es.js?v=d7653d0d43", "fr": "assets/lang/fr.js?v=b97e81d420", "id": "assets/lang/id.js?v=a9e8598742", "it": "assets/lang/it.js?v=4f3f110400", "ja": "assets/lang/ja.js?v=7e31057fd2", "ko": "assets/lang/ko.js?v=b84b01006d", "pt": "assets/lang/pt.js?v=56411753ae", "ta": "assets/lang/ta.js?v=a15d920066", "tl": "assets/lang/tl.js?v=0a059bc0e4", "zh-Hans": "assets/lang/zh-Hans.js?v=81ed2c35ef", "zh-Hant": "assets/lang/zh-Hant.js?v=455fd0e87c"}'); }catch(e){ return {}; } })();
 window.BW_LANG_PACKS = window.BW_LANG_PACKS || {};
 let lang = 'en', pack = null;
 const misses = new Set();
@@ -33056,7 +33056,7 @@ const TEXT =  {
   "ui.ex-tech-briarCoil": "Briar Coil",
   "ui.ex-tech-spyglass": "Spyglass",
   "ui.ex-tech-gliderWings": "Glider Wings",
-  "ui.ex-tech-venomNeedle": "Venom Needle",
+  "ui.ex-tech-venomNeedle": "Poison Needle",
   "ui.ex-tech-sawEdge": "Saw Edge",
   "ui.ex-tech-clockHeart": "Clockwork Heart",
   "ui.ex-tech-mirrorCloak": "Mirror Cloak",
@@ -33175,7 +33175,7 @@ const TEXT =  {
   "ui.ex-a-dewdrop": "Dewdrop Vial",
   "ui.ex-a-hornbeam": "Hornbeam Club",
   "ui.ex-a-pricklyBur": "Prickly Bur",
-  "ui.ex-a-venomGland": "Venom Gland",
+  "ui.ex-a-venomGland": "Poison Gland",
   "ui.ex-a-sling": "Sling",
   "ui.ex-a-ironShell": "Iron Shell",
   "ui.ex-a-waxSeal": "Wax Seal",
