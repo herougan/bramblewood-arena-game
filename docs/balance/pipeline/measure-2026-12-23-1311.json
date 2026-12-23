@@ -1,0 +1,70 @@
+{
+ "schema": "bramblewood-pipeline/1",
+ "step": "measure",
+ "status": "ok",
+ "started": "2026-12-23T05:11:53.401Z",
+ "finished": "2026-12-23T05:22:53.369Z",
+ "durationSec": 660,
+ "args": [
+  "--only-file",
+  "/tmp/ps1-remeasure.json",
+  "--fights",
+  "400"
+ ],
+ "head": "5ffd5c3ae",
+ "inputs": {
+  "context": "global",
+  "bramble": 15,
+  "fingerprint": "2f71ab0b91dd",
+  "stages": [
+   400
+  ],
+  "cacheDir": "tests/out/skill2-cache",
+  "maxFights": 400,
+  "items": [
+   "daunt=2",
+   "daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "kinRally=1"
+  ]
+ },
+ "counts": {
+  "items": 3,
+  "measured": 3,
+  "reused": 0,
+  "stopped early": 0,
+  "fights saved": 0,
+  "left (--minutes)": 0
+ },
+ "changed": [
+  {
+   "id": "daunt=2",
+   "field": "worth",
+   "old": "3.4698",
+   "new": "3.18 [2.9016, 3.8805] at 400 fights, price on carriers 2.56"
+  },
+  {
+   "id": "daunt={\"v\":1,\"lasts\":\"lasting\"}",
+   "field": "worth",
+   "old": "3.1038",
+   "new": "2.975 [2.7896, 3.485] at 400 fights, price on carriers 2.64"
+  },
+  {
+   "id": "kinRally=1",
+   "field": "worth",
+   "old": "2.3733",
+   "new": "2.5969 [2.0583, 2.9171] at 400 fights, price on carriers 3.19"
+  }
+ ],
+ "flagged": [],
+ "cached": {
+  "hits": 0,
+  "played": 3
+ },
+ "notes": [],
+ "files": [
+  "docs/balance/pipeline/measures.json"
+ ],
+ "tests": null,
+ "stages": null,
+ "file": "docs/balance/pipeline/measure-2026-12-23-1311.json"
+}

@@ -1,6 +1,3 @@
-cards measured: 798 in play, 192 out of play; pushed out by the new prices: 3 in play, 0 out of play; outside before (left): 126
-changes: 3 in play (3 trims, 0 lifts, 0 named), 0 out of play; held 0
-  IN  trim   great-gate                   common       0/18 -> 0/15   use 1 -> 1.07 -> 0.96  S 9.06 -> 11.19
-  IN  trim   shellwright-apprentice       common        2/6 -> 2/4    use 0.96 -> 1.06 -> 0.97  S 9.06 -> 11.19
-  IN  trim   shieldbearer-hound           rare         4/16 -> 4/14   use 0.98 -> 1.04 -> 0.99  S 9.06 -> 11.19
+cards measured: 798 in play, 192 out of play; pushed out by the new prices: 0 in play, 0 out of play; outside before (left): 126
+changes: 0 in play (0 trims, 0 lifts, 0 named), 0 out of play; held 0
 wrote docs/balance/pipeline/state/refit-plan.json

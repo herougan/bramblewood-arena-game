@@ -1955,11 +1955,11 @@
    "agent": "",
    "brief": "/home/claude/briefs/codex2.md",
    "log": "/home/claude/wt-codex2/agent.log",
-   "status": "running",
+   "status": "done",
    "started": "2026-12-23T07:47:20",
-   "updated": "2026-12-23T07:47:20",
+   "updated": "2026-12-23T12:04:07",
    "last_log_line": "",
-   "review": ""
+   "review": "SHIP"
   },
   {
    "id": "OWNER1223-CARD2",
@@ -2042,6 +2042,48 @@
    "status": "done",
    "started": "2026-12-23T08:01:41",
    "updated": "2026-12-23T08:09:46",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "PRICESTEP1",
+   "kind": "package",
+   "branch": "pricestep1",
+   "worktree": "/home/claude/wt-pricestep1",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "done",
+   "started": "2026-12-23T13:40:22",
+   "updated": "2026-12-23T13:59:17",
+   "last_log_line": "",
+   "review": "SHIP"
+  },
+  {
+   "id": "ROAD4160-C",
+   "kind": "package",
+   "branch": "road4160c",
+   "worktree": "/home/claude/wt-road4160c",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T13:40:22",
+   "updated": "2026-12-23T13:40:22",
+   "last_log_line": "",
+   "review": ""
+  },
+  {
+   "id": "TESTFIX1223",
+   "kind": "package",
+   "branch": "testfix1223",
+   "worktree": "/home/claude/wt-testfix1223",
+   "agent": "",
+   "brief": "",
+   "log": "",
+   "status": "running",
+   "started": "2026-12-23T13:40:22",
+   "updated": "2026-12-23T13:40:22",
    "last_log_line": "",
    "review": ""
   }
