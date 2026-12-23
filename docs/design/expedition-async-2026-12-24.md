@@ -1,0 +1,185 @@
+# The Expedition as an async battle mode (plan, 2026-12-24)
+
+Package EXPASYNC1, plan only: no code, data or SQL changed.
+
+**Owner, 12-24 02:25, item 7 (verbatim):** "My mistake on the extra mode (expedition): It's not roguelite. It's async battle. But it plays like a roguelite I guess, it's not just super auto pets/auto-chess upgrades but it's combining and doing super combos like slay the spire. Btw use the "codex" context we pasted previously to understand what im expecting between 'rounds'. If you 'win', beat 20 rounds, you can go endless mode."
+
+**Inputs:**
+- "Codex" context: his "Roguelite — Basic System v0.2" (`owner-picks-2026-12-23.md` line 73).
+- Built today: `rogue2-system-2026-12-23.md`, `rogue2-spec-2026-12-16.md`, `bramblewood-rogue.js`, the `ROGUE2_FIGHT` and `ROGUE2_UI` blocks in `arena_app.js`.
+- Rules in force: ECON2B-1 and `smart-objectives.md` section E.
+
+The decisions below are Claude's, under the owner's 12-16 08:20 split ("modes, economy, UI are Claude's"). EXPASYNC2 records them in `decisions.json` as DONE (EXA-1 to EXA-9), and each can be reversed. Section 5 holds the owner's calls.
+
+## 1. The loop
+
+### 1a. A run
+| Step | What happens | Built from |
+|---|---|---|
+| Start | Pick a starter: 3, plus 3 to unlock. 16 cards at Level 1, a floor of 16, a Heart of 50 | `STARTERS`, `newRun` |
+| Round r = 1..20 | **Forecast**, then **Fight**, then **Payout**, then **Stop** (1b-1d) | |
+| Acts | 4 acts of 5 rounds (act = ceil(r / 5)). The act sets the card lists, the artefact odds row and the CPU level | `ACT_MAPS`, `TIER_ODDS` rows 1-4 |
+| Champion rounds | Rounds 5, 10, 15 and 20: the opponent is the pool's best record at that round | replaces elites and bosses |
+| Win | **The Heart is above 0 after round 20** (EXA-1; owner question Q1). The record ("20 rounds, 15-5") is kept | |
+| Loss | The Heart reaches 0 | |
+| Then | **Endless** or **Rest here** (1e) | |
+
+### 1b. A round, in order
+| # | Step | Rule (first numbers; EXPASYNC4's sim sets them) |
+|---|---|---|
+| 1 | **Forecast** (`feelings.md` F1: show the stakes) | The opponent's name, record (W-L), starter, artefacts and Temple fields, and **the stake**. Old Map also shows their deck |
+| 2 | **Fight** | You play your army. Their snapshot is played by the CPU at the act's road level (Maps 6 / 13 / 20 / 20). Both brambles start fresh at FIGHT_HP(r) = 14 + r (capped at 40), then each side's own Shield, Armour and the other side's "foe bramble weaker". The field is the act's road field plus both sides' Temple fields; a Day field against a Night field cancels out (EXA-3). Fast speed by default; Auto-play is allowed (`autoplayAllowed` gains `rogue`) |
+| 3 | **Payout** | A loss costs the Heart the stake; a draw costs half; a win costs nothing. Shells are paid the same on a win or a loss (12 + r), plus the "after each win" artefacts. Card pick 1 of 3 (or Skip +10) after **every** fight; a win draws from the next band up (EXA-4: matched pools pull everyone towards 50%, so a loss must not start a spiral) |
+| 4 | **Stop** | See 1c |
+
+**Stake by round** (the Heart is 50): rounds 1-5: 5 · 6-10: 8 · 11-15: 11 · 16-20: 14 · Endless: 14 + 2 per 5 rounds.
+
+**Why the Heart, not the fight's Health, carries over (EXA-2):**
+- A snapshot can't come in hurt, so both brambles must start fresh for the fight to be fair.
+- The Heart keeps every bramble effect that exists today working, unchanged: max Health, heals, Rest, Cook, Plating, Essence, Blood Price, Drain, Reagent and Grace all already act on `run.hp` / `run.maxHp`.
+- Shield, Armour and "hits deal 1 less" go on acting on the fight's bramble (`fightMods`).
+
+### 1c. Between rounds (the v0.2 activities)
+| After round | Stop | Options per visit (as built) |
+|---|---|---|
+| 1-4, 6-9, 11-14, 16-19 | **Pick 1 of 2 doors**, drawn by weight: Shop 3, Forge 2, Laboratory 2, Altar 2, Temple 1. The two doors are never the same activity, and the Temple comes at most once an act | Shop: 3 cards always, 3 more (40%), Destroy (Trim), Lean Army (35%), an artefact, a boon. Forge 3 of 12. Laboratory 2 of 11 (+ Graft, section 2). Altar 2 of 12, one from each of 2 ways. Temple 3 fields from different groups |
+| 5, 10, 15 | **Champion's prize**, then the **Campfire**. The army gains +1 level (whether the champion fight was won or lost) | Prize: artefact 1 of 3 (a win draws from the next act's row, a loss from this act's) plus a boon. Campfire: Rest always (30%) + 2 of Train / Cook / Kindle |
+| 20 | The win screen. Before Endless: a Campfire | |
+| Any stop | **Merge** (section 2, A) is always on the stop screen | |
+
+That makes 16 door stops, 3 Campfires and 4 champion prizes a run. "Activities show N more" artefacts still add options inside a visit.
+
+### 1d. Time (E2 changes)
+| Part | Estimate |
+|---|---|
+| A fight | about 6 rounds × 18 s at Fast (`tools/rogue/sim.js` SEC); short early (13 Health), longer late (34 Health) |
+| A pick + a stop | about 35 s |
+| A round | about 2.3 min. An act (5 rounds) is about 12 min, a phone sitting |
+| A run | about 45-50 min, saved after every step (the old 20-24 min target was for 7 fights) |
+
+### 1e. Endless
+| | Rule |
+|---|---|
+| Opens | After a won run (round 20 survived): "Keep walking" or "Rest here" |
+| What scales | The stake (+2 every 5 rounds); FIGHT_HP is capped at 40. Bot ghosts get FOE 1 + 0.03 × (r − 20), so every walk ends. Opponents are endless snapshots at that round. Champions come every 5th round, with act 4 artefact odds. Card picks are Rare+ from round 25, still from the Maps 1-20 lists (Maps 21-40 are not tuned, D1b) |
+| Stops | As in 1c; a Campfire every 5 rounds |
+| Hard stop | Round 100 (the autobattler's `HARD_STOP`; `ghost_decks.stage` ≤ 200) |
+| What is recorded | The best round, wins, the final army (a share code) and the date. Ledger cosmetics at rounds 30 / 50 / 75 / 100. A weekly board for signed-in players comes in EXPASYNC8 (its SQL waits for "apply it"). Nothing else crosses into the main game (ECON2B-1, E4) |
+
+**Daily run (EXA-5):** the same seed, starter, doors and **bot** opponents for everyone, so the daily scores compare fairly. Normal runs meet real snapshots. A share seed is played against bots and is unscored.
+
+## 2. Combining and super combos
+
+**What exists:**
+- **Copies:** Prime, the boss shape (2 copies become 1, +1 level), and Splice (2 copies become 1 at +2/+2).
+- **Fusion:** Devour (half of one card's stats feed another).
+- **Skills:** Mutate, Enhance, Tech, Vigil and Awakening.
+- **Artefacts:** army filters (`skill:<key>`, Flyers, ground units, free cards, costly cards).
+- **In-fight stacking:** Evolute (Evomax).
+- **Measured pairs** (`docs/skill-combos-2026-10-19.md`): freeze + rage +28.9, evasive + freeze +11.9, freeze + quick +10.2, arrow + supreme +7.0, flying + venomous +5.8, onDeathSpawn + revive +5.5, poison + proliferate +4.9, arrow + flying +4.0. Anti-pairs to avoid: guardian + thorns, guardian + rage.
+
+**Three mechanics, no new engine rule:**
+
+| | Mechanic | Player sees | Built on | New code |
+|---|---|---|---|---|
+| A | **Merge** (the auto-chess floor the owner wants to go beyond) | On any stop: drop a copy onto its twin. It leaves, and the card gains +1 level, which every copy shares. Higher levels open its own `levelSkills` | Prime (`applyShape`), `run.levels`, `effectsAtLevel` | Prime becomes an action at every stop, above the floor, up to Level 10. Model only |
+| B | **Graft** (fusing, the Slay the Spire "make the combo" step) | Laboratory, or the Altar's Consume way: card A takes card B's best skill family, and B leaves. Both must share a type (as Evolute does). One Graft per card. A Graft that completes a measured pair gets a **Combo** stamp | `patches[id].add` + `mergeEffects` (as Mutate), `TAXONOMY.typeSet` (`evoShares` reads it) | One `OPT` entry, and a short table of the measured pairs (≥ +4, high confidence). Model only |
+| C | **Bonds + catalyst artefacts** (the scaling engine) | The army's counts light up thresholds, auto-chess style: Venom 3 (Poison cards +1 Poison), Venom 6 (+ Proliferate); Sky 3 (Flyers +1 Attack), Sky 6 (Flyers with Arrow gain Supreme); Swarm 4 / 8 (free cards +1 Health / +1 Attack); a tribe 3 (+1/+1). **Catalyst artefacts** are weak alone and strong with a build: Plague Bell (Poison cards gain Proliferate), Hunter's Quiver (Arrow cards gain Flying), Gilded Wing (Flyers gain Venomous), Frost Ember (Freeze cards gain Rage, T5 only: +28.9) | The artefacts' `army:{f, add}` language (`cardMods`, baked into `expeditionArmyDeck`) | A `min` count on the `army` filter (model). The catalysts are 4 artefact rows |
+
+**Engine rules needed: none.**
+- Every skill above is in the engine already, and the CPU plays patched copies already (ROGUE7).
+- The clash of Temple fields (EXA-3) is a model rule in `fieldRules`.
+- Evolute starters (Hatchlings and Evolutes) are a later unlock: Evomax comes in at Map 20.
+
+## 3. Opponents
+
+### 3a. Where opponents come from
+| Source | When | How |
+|---|---|---|
+| **Player snapshots** | Online, with any session (anonymous ones too) | Your run state is uploaded as each fight starts, at stage = r: army, levels, patches, artefacts, fields, bramble stats, floor, starter, W-L, seed, the choice log, and `rv` (the model's rules version). Other clients rebuild the deck with `expeditionArmyDeck` |
+| **Bot ghosts** (fallback) | Offline, guests without a session, fewer than 12 valid snapshots, the daily, share seeds | A seeded bot walks the run model to round r at record w: seed hash(week, r, w, i), with sim.js's choice policy. The result is a snapshot of the same shape, so there is one code path. Names come from `GHOST_NAMES`, labelled honestly as "a Wanderer" (EXA-6) |
+
+### 3b. Matchmaking
+1. **Pool:** mode `expedition`, stage = r, the last 14 days, the same `rv`, not you, not faced this run, newest row per owner (`buildStagePool`).
+2. **Rank:** records within 0 wins of yours first, then within 1, then within 2. A seeded pick from the closest group (`pickOpponent`, seed hash(run.seed, r)).
+3. **Fill:** fewer than 12 within 2 wins: the pool is topped up with bot ghosts at (r, your wins).
+4. **Champion rounds:** the highest record in the pool (ties: the newest). A bot champion gets FOE 1.1.
+5. **Saved:** the picked snapshot is stored in `run.pending`, so a reload never picks again and the fight replays offline.
+
+### 3c. Anti-cheat
+**What exists:**
+- `fight_sessions` + `start_fight` (single-use server seeds) are live.
+- **No server replay yet, for raids or anything else:** the `verify-fight` Edge Function is proposed, not deployed (`REPLAY_READY = false`). The match loop still lives in `arena_app.js`; `bramblewood-match.js` (step S5) is not built.
+
+| Layer | Check | Package |
+|---|---|---|
+| Design | Shells and card picks are the same on a win or a loss, so a faked win buys almost no power (only the champion artefact tier, the "after a win" artefacts and the record) | EXPASYNC2 |
+| Every client, on read | Size ≤ 12 KB, `rv` matches, every id exists. **Replay the log** through the model from (seed, starter): every choice must be one the model offered (offers are seeded), and the end state must equal the snapshot. A forged row fails and is dropped. Card stats always come from the reader's own data | EXPASYNC3 |
+| Server, now | One row per owner per round (the unique key), payload < 20,000 bytes (existing check), writes only as yourself (RLS) | live |
+| Server, later | An Edge Function runs the same log replay on insert, needed for the board (Deno imports the DOM-free model). Fight replay waits for S5 | EXPASYNC9 (blocked) |
+
+### 3d. Schema (proposal only; waits for the owner's "apply it")
+Phase 1 reuses the live `ghost_decks` table (least code: `liveRefreshGhosts` / `livePushGhost` already read and write it). Read-only SQL confirms the constraint's name first.
+```sql
+-- supabase/proposed/expasync-<date>.sql (EXPASYNC7): allow the Expedition's snapshots in ghost_decks
+alter table public.ghost_decks drop constraint if exists ghost_decks_mode_check;
+alter table public.ghost_decks add constraint ghost_decks_mode_check check (mode in ('pvp','autobattle','async','expedition'));
+```
+- **Until it is applied:** the insert is refused, the client treats that as "unavailable" (as `liveTableMissing` does), and the mode runs on bot ghosts. The code can ship first.
+- **Calls:** 1 fetch a round (cached 3 min, up to 200 rows) + 1 upsert a fight, about 45 a run (B7: ≤ 60 per player-hour).
+- **Phase 3 (EXPASYNC8, proposal):** an `expedition_board` table (owner, week, best_round, wins, seed, log, status `claimed` or `checked`). Its rows are shown only after EXPASYNC9's check.
+
+## 4. What changes from today's build
+
+| Part (today) | Call | Becomes |
+|---|---|---|
+| 3 acts × 4 rows × 3 lanes map (`makeMap`, `expMapHTML`) | **Change** | A 20-round track: 4 acts of 5 rounds, champions at 5 / 10 / 15 / 20, 2 doors after each fight. A run saved on the old map finishes on it (as ROGUE7 kept v1) |
+| Fights against road nodes at an FOE share | **Change** | Against snapshots. The road gives only the field and the CPU level per act. FOE stays for bot ghosts |
+| Elites, bosses | **Drop / change** | Champions. The boss's +1 army level comes at each act's end |
+| Events (toll, rival, spring) | **Drop** | Rival is every fight now. They are not in his v0.2 list |
+| Run Health carried through fights | **Change** | The Heart, lost by the stake. Fights start fresh (EXA-2) |
+| The Peddler | **Change (name)** | **Shop** (his word); Old Cinder keeps the stall; services unchanged |
+| Campfire | **Keep** | Fixed after rounds 5 / 10 / 15 / 20 |
+| Laboratory, Forge, Altar, Temple | **Keep** | As doors. The Laboratory and the Altar gain Graft |
+| Card pick after a won fight | **Change** | After every fight; a win draws a band higher |
+| Shells by kind of stop | **Change** | 12 + r a round, win or lose |
+| 111 artefacts, Tech, boons | **Keep** | + 4 catalyst artefacts. Bramble effects act on the Heart (health) or the fight bramble (Shield, Armour); text only |
+| Prime (boss deck shape) | **Change** | Merge, at every stop |
+| Score (1,000 an act, 100 a stop) | **Change** | Rounds survived, wins, the Heart left; Endless: best round |
+| Daily, share seed, Ledger, weekly card pick (ECON2B-1), guest save + merge, resume | **Keep** | The daily and share seeds play bots. A "clear" = 20 rounds survived |
+| Tutorial (7 lines, ≤ 60 s) | **Change** | Lines 3-5 retold: the round track, the Heart and the stake, and opponents being other players' walks |
+| Home note ("Act 2, stop 3 · ❤ 27/40") | **Change** | "Round 7 · ❤ 31/50 · 5-1" |
+| `tools/rogue/sim.js` | **Change** | An async mode: a pool of bots that meet one another round by round |
+
+### Build order (one agent each)
+| Package | What | Files | Test | SMART |
+|---|---|---|---|---|
+| EXPASYNC2 | Model: rounds, acts of 5, doors, stake, Heart, champions, payouts, the choice log, Merge (Prime at every stop); an old run keeps its map; decisions EXA-1 to EXA-9; E2 and E3 rows retargeted, rows E6 and E7 added | `bramblewood-rogue.js`, `docs/smart-objectives.md`, `decisions.json` | `tests/expasync2-<date>.js`: same seed, same doors; no re-roll; a 20-round walk; the log replay rebuilds the run; a v2 save loads | E2, E3, A6 |
+| EXPASYNC3 | Snapshot format, validator (log replay), bot ghosts per (r, w, week), pool and pick on `buildStagePool` | `bramblewood-rogue.js` | `tests/expasync3-<date>.js`: a deterministic bot; forged army, wrong `rv` and oversized rows refused; the pool tops up to 12 | E7 (new), A6 |
+| EXPASYNC4 | The fight against a snapshot: ghost deck, fresh brambles, mirrored fields and `fightMods`, CPU level per act, payouts. sim.js async mode tunes HP, stake, FIGHT_HP and bot FOE | `arena_app.js` (`ROGUE2_FIGHT`), `tools/rogue/sim.js` | `tests/expasync4-<date>.js`: settles win / loss / draw; the stake shown = the stake taken; the ghost's field acts on its side; clashing phases cancel; 0 currency leaks | E3, E2, E4 |
+| EXPASYNC5 | Screens: round track, forecast, doors, Merge, champion prize, end and Endless prompt, Home note, tutorial lines; texts, then 12 packs | `arena_app.js` (`ROGUE2_UI`), `bramblewood-texts.js`, `lang/*.json` | `tests/expasync5-<date>.js`; rogue5 guest e2e updated; shots at 390 / 1366; `tools/ui/detect.py` | E1, C4, G1, G6, A1 |
+| EXPASYNC6 | Graft, Bonds (`min`), 4 catalyst artefacts, the Combo stamp | `bramblewood-rogue.js`, `arena_app.js` (offer lines), texts | `tests/expasync6-<date>.js`: each changes a fight against a dummy; Graft needs a shared type; thresholds hold; a catalyst does nothing without its build | E3, A4 |
+| EXPASYNC7 | Live snapshots: push at fight start, fetch per round, `rv` and record filter, fallback on refusal; the SQL in `supabase/proposed/` | `arena_app.js` (LiveData), `supabase/proposed/expasync-<date>.sql` | `tests/expasync7-<date>.js` (a fake client): push and fetch, refusal → bots, own rows left out | E6 (new), B7 |
+| EXPASYNC8 | Endless: rounds 21-100, scaling, best round, Ledger cosmetics, board SQL (proposal) | `bramblewood-rogue.js`, `arena_app.js`, `supabase/proposed/` | `tests/expasync8-<date>.js`: stake and FOE growth; the hard stop; ECON leak 0 | E3, E4 |
+| EXPASYNC9 (blocked) | Server log replay on insert; fight replay after S5 | Edge Function | replay parity with the client | H3 |
+
+- **Order:** EXPASYNC2 and 3 change only the model, but share `bramblewood-rogue.js`, so they run one after the other. 4 to 8 touch `arena_app.js`, so they run one after the other as well.
+- **Engine and CPU:** untouched by every package, so the road does not move.
+
+**New SMART rows (added by EXPASYNC2):**
+
+| Row | Target |
+|---|---|
+| E2 | A round median ≤ 2.5 min; a run ≤ 50 min, saved after every step |
+| E3 | First runs (sim): 20-30% survive 20 rounds; the per-round win rate against the matched pool 45-60% |
+| E6 | ≥ 70% of online fights meet real snapshots once a round has 12 active snapshots |
+| E7 | 0 forged snapshots accepted in the validator tests |
+
+## 5. Owner questions (his calls only)
+| # | Question (default if no answer) |
+|---|---|
+| Q1 | "Beat 20 rounds": I read it as "play all 20 rounds with Health left; losses allowed". The other reading is "win 20 fights". Which? (Default: the first.) |
+| Q2 | Names: the run-long Health that losses cost (working name "Heart"), and the round 5 / 10 / 15 / 20 opponents (working name "Champion"). Keep or rename? |
+| Q3 | The mode's name: "Expedition" inside the Ascend box, or call the mode itself Ascend? (Default: Expedition, unchanged.) |
+| Q4 | The USD 9.99 unlock (MENUFRAME-1): what stays free? Default: 20-round runs free for everyone (E1). The paid unlock adds Endless and the three extra starters. |
+| Q5 | Names and one-line wording for Merge, Graft, Bonds and the four catalyst artefacts (Plague Bell, Hunter's Quiver, Gilded Wing, Frost Ember). Keep the working names? |
