@@ -36,7 +36,7 @@ async def run(b, url, w):
     uids = await pg.evaluate(V.BOARD + "(%s, %s)" % (json.dumps([['otter-kit', -1, 9], ['otter-kit', 0, 9]]), json.dumps([['otter-kit', 0, 9], ['otter-kit', 1, 9, {}]])))
     await pg.evaluate("document.querySelectorAll('.coach-tip, .toast').forEach(x=> x.remove())")
     # #10: the pips, from the engine's state (a resumed fight) and from a replayed 'fortify' event
-    await pg.evaluate("(()=>{ matchState.players[1].eng27Fort = {armor:2, thorns:1}; matchState.eng27Fort = null; renderMatchUI(); })()"); await pg.wait_for_timeout(300)
+    await pg.evaluate("(()=>{ matchState.players[1].eng27Fort = {armor:2, thorns:1}; matchState.players[1].hqArmor = 2; /* Fortify adds to the bramble's Armor */ matchState.eng27Fort = null; renderMatchUI(); })()"); await pg.wait_for_timeout(300)
     p0 = await pg.evaluate(PIPS); ok(bool(p0) and p0['n'] == 1 and p0['sh'] == 2 and p0['inside'], f'[{w}] #10 Fortify on your bramble from the engine state: a Thorns pip, 2 shields ({p0})') # CARDSTAT2: Armor is shields
     await pg.evaluate("""(()=>{ renderVfxForEvent({type:'fortify', side:'A', uid:%d, defId:'otter-kit', parts:{armor:1}, fort:{armor:3, thorns:1, vulnerable:1}});
       renderVfxForEvent({type:'evaded', side:'B', attUid:%d, attDefId:'otter-kit', targetSide:'A', targetUid:%d, targetDefId:'otter-kit', reason:'mach'});
