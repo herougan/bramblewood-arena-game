@@ -277,5 +277,41 @@
  "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"amount2\":1,\"who\":\"self\"}",
  "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}",
  "T:onReady>buff {\"on\":\"onReady\",\"do\":\"buff\",\"who\":\"self\",\"amount2\":2}",
- "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}"
+ "T:perTurn>spawnCard {\"on\":\"perTurn\",\"do\":\"spawnCard\",\"defId\":\"laden-hummingbird\",\"count\":1,\"whenReady\":true}",
+ {
+  "key": "gash=3",
+  "id": "gash",
+  "class": "keyword",
+  "kind": "measure",
+  "n": 3,
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "gash": 3
+  },
+  "adhoc": true
+ },
+ {
+  "key": "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":2,\"dmgType\":\"physical\",\"who\":\"enemy\",\"sub\":\"random\"}",
+  "id": "onReady>damage",
+  "class": "trigger",
+  "kind": "measure",
+  "nCards": 0,
+  "cards": [],
+  "test": {
+   "triggers": [
+    {
+     "on": "onReady",
+     "do": "damage",
+     "amount": 2,
+     "dmgType": "physical",
+     "who": "enemy",
+     "sub": "random"
+    }
+   ]
+  },
+  "adhoc": true
+ },
+ "T:onReady>damage {\"on\":\"onReady\",\"do\":\"damage\",\"amount\":4,\"dmgType\":\"physical\"}",
+ "T:onDeath>damage {\"on\":\"onDeath\",\"do\":\"damage\",\"amount\":2,\"who\":\"enemy\",\"sub\":\"adjacent\",\"dmgType\":\"physical\"}"
 ]
