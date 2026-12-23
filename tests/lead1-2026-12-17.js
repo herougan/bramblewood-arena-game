@@ -19,7 +19,8 @@ const dropped = ['old-shell', 'old-snapjaw', 'heron-hag', 'echo-matriarch', 'dro
 ok(kept.every(id => natural(D[id])), 'the four kept natural leaders keep the passive');
 ok(dropped.every(id => D[id] && !natural(D[id])), 'the eight others lost it and are still cards');
 const by40 = Object.values(D).filter(d => natural(d) && !d.token && !d.test && !d.unattainable && (d.id === 'wandering-traveller' || (om[d.id] != null && om[d.id] <= 40))).map(d => d.id).sort();
-ok(JSON.stringify(by40) === JSON.stringify(kept.slice().sort()), 'natural leaders a player can get by Map 40: ' + by40.join(', '));
+// 2026-12-24 (MAPRM2): the Yeti Chieftain is parked (Natural Leader is on no map row), so three of them can be had
+ok(JSON.stringify(by40) === JSON.stringify(kept.filter(id => !require('./lib/maprm2.js').parked(D[id])).sort()), 'natural leaders a player can get by Map 40: ' + by40.join(', '));
 ok(natural(D['wandering-mage']), 'the Wandering Mage keeps it (story character, no source yet)');
 
 // 2. reference decks: a leader that may lead, out of the deck

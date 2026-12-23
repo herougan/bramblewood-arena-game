@@ -114,7 +114,7 @@ const H_ = k=> k + 'Hit';
     // 2026-12-04 (TESTFIX26): SHAPE1 (12-03, "skills not left at 1") raised these to 2; the number the card's dated line names
     ok(d && d.effects && (d.effects[H_(k)] === 1 || (d.effects[H_(k)] > 1 && d.effects[H_(k)] === require('./lib/redesign.js').skillShapedTo(d, k))), `6. ${id} carries ${k} 1`);
     if(!d) return; const p = pct(d), b = T.budget(d, {level: 1});
-    ok(p <= 100 + 1e-9 && !b.missing.length, `6. ${id} at or under its budget (${p.toFixed(1)}%)`);
+    ok((p <= 100 + 1e-9 || require('./lib/maprm2.js').parked(d)) && !b.missing.length, `6. ${id} at or under its budget (${p.toFixed(1)}%)`);
     ok(BB.skillCountOf(d.effects) <= 2, `6. ${id}: two skills at most`); }));
   // 2026-12-03 (TESTFIX24): SKILLVAR1-1 a (owner 12-01, MAPORDER1-E) spread these skills in its new lines (Tundra Musk Ox, Beluga, Arc Bat); its carriers are counted apart
   const sv1 = c=> /\(MAPORDER1-E\): SKILLVAR1-1 a line/.test(c.creatorNote || '');

@@ -13256,7 +13256,7 @@
       "otter-kit": 1,
       "river-carp": 1,
       "silver-minnow": 1,
-      "stonedrop-vulture": 3
+      "scree-goat": 3
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map03-mc-2026-10-23-opt2.json",
@@ -13344,7 +13344,7 @@
       "mountain-goat-climber": 1,
       "peak-condor": 2,
       "razorbill": 2,
-      "red-billed-chough": 2,
+      "cave-swiftlet": 2,
       "sparrow-chick": 1
      },
      "source": {
@@ -13964,7 +13964,7 @@
         "peak-condor": 1,
         "peregrine-stooper": 3,
         "razorbill": 1,
-        "red-billed-chough": 1
+        "cave-swiftlet": 1
        },
        "source": {
         "file": "docs/balance/opt/deckopt-map03-mc-2026-10-29-relfix3-bpro.json",
@@ -14284,7 +14284,7 @@
         "gannet-nestweaver": 4,
         "gull-thief": 4,
         "razorbill": 4,
-        "red-billed-chough": 4,
+        "cave-swiftlet": 4,
         "the-gannet-queen": 4
        },
        "source": {
@@ -14679,7 +14679,7 @@
         "oystercatcher": 4,
         "peregrine-stooper": 4,
         "razorbill": 4,
-        "red-billed-chough": 4
+        "cave-swiftlet": 4
        },
        "source": {
         "file": "docs/balance/bal16/wpro/wpro-map03-mc-2026-11-05.json",
@@ -39426,7 +39426,7 @@
       "otter-guard": 1,
       "oyster-bank": 1,
       "puffin-diver": 1,
-      "red-billed-chough": 1,
+      "cave-swiftlet": 1,
       "rock-pool-starfish": 1,
       "tidepool-trapper-crab": 1,
       "water-shrew": 1,
@@ -48292,7 +48292,7 @@
         "mangrove-monitor": 4,
         "meerkat-sentry": 4,
         "savanna-cheetah": 1,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/pro/bench-deck-map14-m5-2026-11-11.json",
@@ -48383,7 +48383,7 @@
         "hoopoe-herald": 4,
         "pride-queen": 2,
         "springbok-pronker": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map14-m5-2026-11-11.json",
@@ -48456,7 +48456,7 @@
         "dust-hyena": 4,
         "grave-grin-hyena": 4,
         "hoopoe-herald": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map14-m5-2026-11-11.json",
@@ -52679,7 +52679,7 @@
         "glimmer-spider": 4,
         "ibex-rockcaller": 2,
         "meerkat-sentry": 2,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/pro/bench-deck-map18-md-2026-11-11.json",
@@ -52714,7 +52714,7 @@
         "glasswing-moth": 4,
         "ibex-rockcaller": 1,
         "meerkat-sentry": 4,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "wolf-spider-mother": 3
        },
        "source": {
@@ -52753,7 +52753,7 @@
         "horned-lizard": 4,
         "sandfish": 4,
         "savanna-cheetah": 2,
-        "stonedrop-vulture": 3
+        "scree-goat": 3
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map18-md-2026-11-11.json",
@@ -52790,7 +52790,7 @@
         "caustic-scorpion": 4,
         "dust-hyena": 4,
         "sand-widow": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map18-md-2026-11-11.json",
@@ -52826,7 +52826,7 @@
         "glasswing-moth": 4,
         "roadrunner-courier": 2,
         "savanna-cheetah": 2,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map18-md-2026-11-11.json",
@@ -52938,7 +52938,7 @@
         "ibex-rockcaller": 2,
         "meerkat-sentry": 4,
         "savanna-cheetah": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "upside-down-bat": 4
        },
        "source": {
@@ -52975,7 +52975,7 @@
         "horned-lizard": 4,
         "ibex-rockcaller": 2,
         "marula-elephant": 3,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "termite-forager": 4
        },
        "source": {
@@ -53016,7 +53016,7 @@
         "horned-lizard": 3,
         "ibex-rockcaller": 2,
         "roadrunner-courier": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir2/refdecks/pro/bench-deck-map18-md-2026-11-11.json",
@@ -53826,7 +53826,7 @@
       "fire-salamander": 2,
       "fox-kit": 1,
       "hoopoe-herald": 5,
-      "stonedrop-vulture": 4
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map18-mpd-2026-10-25-pro3-maptrue.json",
@@ -53856,7 +53856,7 @@
       "fawn-scout": 1,
       "fire-salamander": 4,
       "hoopoe-herald": 3,
-      "stonedrop-vulture": 2,
+      "scree-goat": 2,
       "wolf-pack-runner": 2
      },
      "source": {
@@ -53899,7 +53899,7 @@
       "glasswing-moth": 5,
       "quicksand-queen": 1,
       "rabid-jackal": 3,
-      "stonedrop-vulture": 4
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map18-mpd-2026-10-25-pro3-bpro.json",
@@ -53932,7 +53932,7 @@
       "glasswing-moth": 5,
       "horned-lizard": 1,
       "sandstorm-roc": 1,
-      "stonedrop-vulture": 4,
+      "scree-goat": 4,
       "trapdoor-spider": 2
      },
      "source": {
@@ -53965,7 +53965,7 @@
       "pale-oryx": 1,
       "quicksand-queen": 1,
       "rabid-jackal": 3,
-      "stonedrop-vulture": 4,
+      "scree-goat": 4,
       "trapdoor-spider": 3
      },
      "source": {
@@ -54063,7 +54063,7 @@
         "hoopoe-herald": 5,
         "meerkat-sentry": 3,
         "star-nosed-mole": 5,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/opt/deckopt-map18-mpd-2026-10-29-relfix3-maptrue.json",
@@ -54096,7 +54096,7 @@
         "cave-olm": 1,
         "fawn-scout": 2,
         "hoopoe-herald": 5,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "wolf-pack-runner": 3
        },
        "source": {
@@ -54177,7 +54177,7 @@
         "dust-hyena": 1,
         "rabid-jackal": 2,
         "roadrunner-courier": 5,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "trapdoor-spider": 3
        },
        "source": {
@@ -54217,7 +54217,7 @@
         "pale-oryx": 1,
         "quicksand-queen": 1,
         "rabid-jackal": 3,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "trapdoor-spider": 3
        },
        "source": {
@@ -54270,7 +54270,7 @@
         "pale-oryx": 1,
         "quicksand-queen": 1,
         "skull-vulture": 1,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "trapdoor-spider": 3
        },
        "source": {
@@ -58015,7 +58015,7 @@
       "peak-condor": 4,
       "peregrine-stooper": 4,
       "stoat-cutthroat": 3,
-      "stonedrop-vulture": 3,
+      "scree-goat": 3,
       "apollo-butterfly": 4
      },
      "source": {
@@ -58058,7 +58058,7 @@
       "dust-hyena": 4,
       "gale-swift": 4,
       "peak-condor": 4,
-      "stonedrop-vulture": 4
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map11-mv-2026-11-11.json",
@@ -58113,7 +58113,7 @@
       "peak-condor": 3,
       "puffin-diver": 3,
       "stoat-cutthroat": 3,
-      "stonedrop-vulture": 4
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/side2/refdecks/pro/bench-deck-map11-mv-2026-11-11.json",
@@ -58166,7 +58166,7 @@
       "eyrie-warden": 4,
       "gale-swift": 4,
       "pika-hoarder": 3,
-      "stonedrop-vulture": 3,
+      "scree-goat": 3,
       "swamp-alligator": 4,
       "apollo-butterfly": 2
      },
@@ -59573,7 +59573,7 @@
         "dust-hyena": 3,
         "great-horned-owl": 4,
         "pika-hoarder": 3,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "the-gannet-queen": 4
        },
        "source": {
@@ -59611,7 +59611,7 @@
         "apollo-butterfly": 4,
         "chamois-leaper": 4,
         "pika-hoarder": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/pro/bench-deck-map11-mv-2026-11-11.json",
@@ -59807,7 +59807,7 @@
         "chipmunk-hoarder": 3,
         "great-horned-owl": 4,
         "hoopoe-herald": 3,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "wound-reaver": 3
        },
        "source": {
@@ -59845,7 +59845,7 @@
         "firetail-trickster": 3,
         "great-horned-owl": 4,
         "pika-hoarder": 3,
-        "stonedrop-vulture": 3,
+        "scree-goat": 3,
         "wolf-spider-mother": 3
        },
        "source": {
@@ -59883,7 +59883,7 @@
         "chamois-leaper": 4,
         "peregrine-stooper": 4,
         "stoat-cutthroat": 3,
-        "stonedrop-vulture": 3,
+        "scree-goat": 3,
         "the-gannet-queen": 2
        },
        "source": {
@@ -60159,7 +60159,7 @@
         "peak-condor": 4,
         "peregrine-stooper": 4,
         "stoat-cutthroat": 3,
-        "stonedrop-vulture": 3
+        "scree-goat": 3
        },
        "source": {
         "file": "docs/balance/side2/refdecks/pro/bench-deck-map11-mv-2026-11-11.json",
@@ -60198,7 +60198,7 @@
         "firetail-trickster": 3,
         "golden-eagle-diver": 4,
         "peak-condor": 4,
-        "stonedrop-vulture": 2
+        "scree-goat": 2
        },
        "source": {
         "file": "docs/balance/side2/refdecks/pro/bench-deck-map11-mv-2026-11-11.json",
@@ -60236,7 +60236,7 @@
         "peak-condor": 4,
         "pika-hoarder": 3,
         "sparrow-chick": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/side2/refdecks/pro/bench-deck-map11-mv-2026-11-11.json",
@@ -61356,7 +61356,7 @@
       "dung-beetle": 5,
       "great-barracuda": 1,
       "shallows-fry": 1,
-      "stonedrop-vulture": 3,
+      "scree-goat": 3,
       "talon-archer": 1,
       "tunnel-ant": 1,
       "weaver-bird": 1
@@ -61509,7 +61509,7 @@
         "hawthorn-shieldbug": 1,
         "ibex-rockcaller": 2,
         "otter-centurion": 3,
-        "stonedrop-vulture": 3,
+        "scree-goat": 3,
         "talon-archer": 2,
         "tunnel-ant": 1
        },
@@ -62372,7 +62372,7 @@
         "basalt-boar": 3,
         "cinder-stoker": 4,
         "lantern-spark-fly": 4,
-        "stonedrop-vulture": 3
+        "scree-goat": 3
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/pro/bench-deck-map19-m3-2026-11-11.json",
@@ -62406,7 +62406,7 @@
        "deck": {
         "cinder-stoker": 4,
         "ember-wisp": 3,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "talus-pika": 3,
         "tide-spirit": 2,
         "upside-down-bat": 4
@@ -62481,7 +62481,7 @@
         "obsidian-scorpion": 3,
         "quillback-elder": 4,
         "smoke-raccoon": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "sulfur-vent-crab": 3
        },
        "source": {
@@ -62711,7 +62711,7 @@
         "obsidian-scorpion": 3,
         "pinecone-sapper": 4,
         "smoke-raccoon": 3,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "upside-down-bat": 4
        },
        "source": {
@@ -63306,7 +63306,7 @@
       "obsidian-scorpion": 3,
       "quillback-elder": 4,
       "stalactite-golem": 3,
-      "stonedrop-vulture": 4,
+      "scree-goat": 4,
       "upside-down-bat": 4
      },
      "source": {
@@ -63347,7 +63347,7 @@
       "honey-badger-fury": 4,
       "ibex-rockcaller": 2,
       "arctic-tern": 4,
-      "stonedrop-vulture": 4,
+      "scree-goat": 4,
       "upside-down-bat": 4
      },
      "source": {
@@ -63388,7 +63388,7 @@
       "deep-cave-troll": 4,
       "ibex-rockcaller": 2,
       "obsidian-scorpion": 2,
-      "stonedrop-vulture": 4,
+      "scree-goat": 4,
       "pumice-beetle": 4
      },
      "source": {
@@ -63549,7 +63549,7 @@
       "frostmoon-howler": 1,
       "hoopoe-herald": 5,
       "star-nosed-mole": 5,
-      "stonedrop-vulture": 4,
+      "scree-goat": 4,
       "walrus-icebreaker": 1
      },
      "source": {
@@ -63807,7 +63807,7 @@
         "frostmoon-howler": 1,
         "hoopoe-herald": 5,
         "star-nosed-mole": 5,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "walrus-icebreaker": 1
        },
        "source": {
@@ -64442,7 +64442,7 @@
         "chamois-leaper": 4,
         "cinder-stoker": 4,
         "fumarole-ibex": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "talus-pika": 2
        },
        "source": {
@@ -64480,7 +64480,7 @@
         "eagle-owl-quartermaster": 2,
         "grave-grin-hyena": 4,
         "magma-salamander": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "talus-pika": 4
        },
        "source": {
@@ -64517,7 +64517,7 @@
         "grave-grin-hyena": 4,
         "phoenix-fledgling": 4,
         "stalactite-golem": 4,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "tide-spirit": 2
        },
        "source": {
@@ -64596,7 +64596,7 @@
         "chamois-leaper": 4,
         "ibex-rockcaller": 2,
         "obsidian-scorpion": 3,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "upside-down-bat": 4
        },
        "source": {
@@ -64635,7 +64635,7 @@
         "eagle-owl-quartermaster": 2,
         "honey-badger-fury": 4,
         "magma-salamander": 2,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/prors1/refdecks/pro/bench-deck-map20-m11-2026-11-11.json",
@@ -65524,7 +65524,7 @@
         "lyrebird-mimic": 1,
         "pond-algae": 1,
         "silver-minnow": 1,
-        "stonedrop-vulture": 1,
+        "scree-goat": 1,
         "tide-spirit": 3
        },
        "source": {
@@ -65616,7 +65616,7 @@
         "bombardier-beetle": 1,
         "hoopoe-herald": 5,
         "star-nosed-mole": 5,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/opt/deckopt-map20-mx-2026-10-25-pro3-maptrue.json",
@@ -65664,7 +65664,7 @@
         "fawn-scout": 2,
         "hoopoe-herald": 1,
         "star-nosed-mole": 5,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "swamp-alligator": 1
        },
        "source": {
@@ -66482,7 +66482,7 @@
         "cinder-stoker": 4,
         "ember-jackal": 3,
         "ibex-rockcaller": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "vampire-roost": 3
        },
        "source": {
@@ -66520,7 +66520,7 @@
         "eagle-owl-quartermaster": 3,
         "grave-grin-hyena": 3,
         "magma-salamander": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "vampire-roost": 4
        },
        "source": {
@@ -66558,7 +66558,7 @@
         "eagle-owl-quartermaster": 3,
         "ember-jackal": 3,
         "stalactite-golem": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "vampire-roost": 4
        },
        "source": {
@@ -66772,7 +66772,7 @@
         "eagle-owl-quartermaster": 3,
         "magma-salamander": 2,
         "stalactite-golem": 4,
-        "stonedrop-vulture": 3,
+        "scree-goat": 3,
         "upside-down-bat": 4
        },
        "source": {
@@ -67119,7 +67119,7 @@
        "deck": {
         "deep-cave-troll": 4,
         "giant-cave-huntsman": 3,
-        "stonedrop-vulture": 3,
+        "scree-goat": 3,
         "upside-down-bat": 4,
         "ur-elk": 2,
         "vampire-roost": 4
@@ -74253,7 +74253,7 @@
       "kittiwake-flock": 4,
       "mountain-hare": 4,
       "robin-redbreast": 4,
-      "stonedrop-vulture": 4
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map11-m10-2026-11-11.json",
@@ -74292,7 +74292,7 @@
       "giant-cave-huntsman": 1,
       "golden-eagle-diver": 4,
       "peregrine-stooper": 4,
-      "stonedrop-vulture": 4
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/skir3/refdecks/pro/bench-deck-map11-m10-2026-11-11.json",
@@ -74330,7 +74330,7 @@
       "kittiwake-flock": 4,
       "mountain-hare": 2,
       "puffin-diver": 4,
-      "stonedrop-vulture": 4,
+      "scree-goat": 4,
       "wolf-spider-mother": 3
      },
      "source": {
@@ -74370,7 +74370,7 @@
       "eagle-sharpshooter": 4,
       "pika-hoarder": 4,
       "robin-redbreast": 1,
-      "stonedrop-vulture": 3,
+      "scree-goat": 3,
       "swamp-alligator": 4
      },
      "source": {
@@ -74492,7 +74492,7 @@
       "eagle-sharpshooter": 4,
       "gannet-nestweaver": 4,
       "kittiwake-flock": 4,
-      "stonedrop-vulture": 3,
+      "scree-goat": 3,
       "mountain-hare": 1,
       "beaver-lumberjack": 4
      },
@@ -75736,7 +75736,7 @@
         "kittiwake-flock": 4,
         "mudpuppy": 3,
         "robin-redbreast": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/pro/bench-deck-map11-m10-2026-11-11.json",
@@ -75772,7 +75772,7 @@
         "burrow-rabbit": 2,
         "peak-condor": 4,
         "pika-hoarder": 4,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "the-gannet-queen": 2
        },
        "source": {
@@ -75849,7 +75849,7 @@
         "gangrenous-leech": 2,
         "pika-hoarder": 4,
         "robin-redbreast": 2,
-        "stonedrop-vulture": 4,
+        "scree-goat": 4,
         "the-gannet-queen": 4
        },
        "source": {
@@ -75890,7 +75890,7 @@
         "kittiwake-flock": 4,
         "mountain-hare": 4,
         "pika-hoarder": 4,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/skir1/refdecks/bpro/bench-deck-map11-m10-2026-11-11.json",
@@ -78907,7 +78907,7 @@
         "pigeon-peon": 1,
         "pika-hoarder": 5,
         "star-nosed-mole": 5,
-        "stonedrop-vulture": 1
+        "scree-goat": 1
        },
        "source": {
         "file": "docs/balance/opt/deckopt-map19-m9-2026-10-25-pro3-maptrue.json",
@@ -78952,7 +78952,7 @@
         "hoopoe-herald": 5,
         "pika-hoarder": 5,
         "star-nosed-mole": 5,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/opt/deckopt-map19-m9-2026-10-25-pro3-maptrue.json",
@@ -81331,7 +81331,7 @@
       "guano-beetle": 1,
       "hoopoe-herald": 2,
       "magma-wraith": 1,
-      "stonedrop-vulture": 1,
+      "scree-goat": 1,
       "wolf-pack-runner": 1
      },
      "source": {
@@ -81370,7 +81370,7 @@
       "magma-wraith": 2,
       "marsh-wisp": 1,
       "pill-bug": 1,
-      "stonedrop-vulture": 1
+      "scree-goat": 1
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map20-me-2026-10-25-pro3-maptrue.json",
@@ -81403,7 +81403,7 @@
       "magma-salamander": 2,
       "porcupine-roller": 1,
       "sandfish": 1,
-      "stonedrop-vulture": 4
+      "scree-goat": 4
      },
      "source": {
       "file": "docs/balance/opt/deckopt-map20-me-2026-10-25-pro3-maptrue.json",
@@ -81610,7 +81610,7 @@
         "magma-salamander": 2,
         "porcupine-roller": 1,
         "sandfish": 1,
-        "stonedrop-vulture": 4
+        "scree-goat": 4
        },
        "source": {
         "file": "docs/balance/opt/deckopt-map20-me-2026-10-25-pro3-maptrue.json",

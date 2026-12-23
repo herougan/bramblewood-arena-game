@@ -164,7 +164,7 @@ NEW.forEach(id=>{ const d = defs[id], b = d && T.budget(d);
   cleared.add('md'); ok(ctx.R.maskHiddenSkills(q) === q, '4. Map 18 cleared: she reads in full');
 }
 ['rabid-jackal', 'dust-devil-kestrel', 'meerkat-burrower', 'stonedrop-vulture', 'glowing-gecko', 'dust-hyena'].forEach(id=>
-  ok(((defs[id].source && defs[id].source.id === 'mpd') || rpMoved(defs[id]) || ownerListed(defs[id])) && T.budget(rpBudgetCard(defs[id])).ok, `4. ${id} (it had no source) is a Pale Desert reward now (or package RP moved it on), within budget`));
+  ok(require('./lib/maprm2.js').parked(defs[id]) || (((defs[id].source && defs[id].source.id === 'mpd') || rpMoved(defs[id]) || ownerListed(defs[id])) && T.budget(rpBudgetCard(defs[id])).ok), `4. ${id} (it had no source) is a Pale Desert reward now (or package RP moved it on), within budget`));
 
 // --- 5. win rates
 let stored = null; try{ stored = JSON.parse(fs.readFileSync(STORE, 'utf8')); }catch(e){}

@@ -12,7 +12,7 @@ const FIRST = { // map: [new skills in its first fight, why]
   22: [0, 'Map 22: its premiere, Hibernate, rides only on cards above the first fight\'s road rarity cap'],
   23: [0, 'Map 23: its premiere, Daunt, rides only on cards above the first fight\'s road rarity cap'],
   25: [0, 'Map 25: every premiere rides only on cards above the first fight\'s road rarity cap'],
-  27: [3, 'Map 27: every card of its list carries a premiere; the first fight cannot reach 5 different cards on one skill (Haste: 2 cards)'],
+  27: [2, 'Map 27: every card of its list carries a premiere; the first fight cannot reach 5 different cards on one skill (Haste: 2 cards); On Hit Embolden left with the Meerkat Sentry (MAPRM2 2026-12-24)'],
   33: [0, 'Map 33: its premiere, Mimic, rides only on cards above the first fight\'s road rarity cap'],
   // 40: back to 1 (2026-12-19, REPRICE1219): 20-1's Rimeheart Colossus (Huge) swapped for a Snow Owl Sentinel (no new skill), so Loyal (Pack Mule) is its one new skill
   37: [0, 'Map 37: its premiere, Brittle, rides only on cards above the first fight\'s road rarity cap'],

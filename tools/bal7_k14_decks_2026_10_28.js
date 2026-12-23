@@ -145,4 +145,4 @@ if(require.main !== module){ /* a library */ } else if(CMD === 'plan' || CMD ===
   const bad = fights().map(f=> [f, violations(f, f.n.deck).concat(more(f))]).filter(([, v])=> v.length);
   bad.forEach(([f, v])=> console.log(f.key, v.join(', '))); console.log(bad.length + ' fights break K14'); process.exit(bad.length ? 1 : 0);
 }
-module.exports = {uniqueOf, violations, fights};
+module.exports = {uniqueOf, violations, fights, fix}; // 2026-12-24 (MAPRM2): fix too, for a package that refills only the fights it touched

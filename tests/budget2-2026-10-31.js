@@ -39,7 +39,7 @@ JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'balance', 'bal14', 'refit-20
 const laterLine = c=> { const n = c.creatorNote || '', i = n.indexOf('BUDGET2 re-fit'); return (i >= 0 && /->|folded in/.test(n.slice(n.indexOf('now ', i) + 4))) || redesigned(c.id) /* 2026-11-18 (TESTFIX): FOLD6 / SKAUD1 re-set it (OWN-1117-3) */; };
 const { redesigned } = require('./lib/redesign.js');
 const KO = require('./lib/known-out-of-band.js'); // 2026-11-22 (TESTFIX9)
-const bad = plan.changes.filter(r=> !SK2.has(r.id) && !SPD.has(r.id) && !KO.isKnown(r.id)).filter(r=>{ const c = byId[r.id]; if(!c || (`${c.attack == null ? '-' : c.attack}/${c.health}` !== r.to && !laterLine(c))) return true;
+const bad = plan.changes.filter(r=> !require('./lib/maprm2.js').parked(byId[r.id]) && !SK2.has(r.id) && !SPD.has(r.id) && !KO.isKnown(r.id)).filter(r=>{ const c = byId[r.id]; if(!c || (`${c.attack == null ? '-' : c.attack}/${c.health}` !== r.to && !laterLine(c))) return true;
   const b = T.budget(c), b1 = T.budget(c, {level: 1}); if(!(b.ok && b1.ok && b.x1 > 0.6 * b.N)) return true;
   if(TUT12.has(r.id)){ const st = G.statsAtLevel(c, 0); if(!T.budget(Object.assign({}, c, {attack: st.attack, health: st.health, effects: {}}), {level: 0}).ok) return true; }
   return !/BUDGET2 re-fit/.test(c.creatorNote || ''); }).map(r=> r.id);

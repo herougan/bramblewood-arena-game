@@ -677,7 +677,7 @@
   {
    "id": "pvp1-27",
    "name": "Mammal Tempo: Armadillo Guard",
-   "leader": "yeti-chieftain",
+   "leader": "legate-of-rivergate",
    "cards": {
     "red-backed-salamander": 3,
     "tapir": 3,
@@ -694,8 +694,8 @@
    "shape": "Tempo",
    "anchor": "Mammal",
    "avgCost": 0.65,
-   "code": "BWD1:eyJuIjoiTWFtbWFsIFRlbXBvOiBBcm1hZGlsbG8gR3VhcmQiLCJjIjoiY2FzdGxlIiwibCI6InlldGktY2hpZWZ0YWluIiwiZCI6eyJyZWQtYmFja2VkLXNhbGFtYW5kZXIiOjMsInRhcGlyIjozLCJmZXJhbC10b21jYXQiOjMsImFybWFkaWxsby1ndWFyZCI6MywibGFudGVybi1iZWFyZXIiOjMsInBsYXR5cHVzLXNwdXIiOjMsImNhcGUtYnVmZmFsby1idWx3YXJrIjoyfX0=",
-   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> yeti-chieftain (Mammal: the mammal leader); gauntletWin / fieldWin measured with the old leader"
+   "code": "BWD1:eyJuIjoiTWFtbWFsIFRlbXBvOiBBcm1hZGlsbG8gR3VhcmQiLCJjIjoiY2FzdGxlIiwibCI6ImxlZ2F0ZS1vZi1yaXZlcmdhdGUiLCJkIjp7InJlZC1iYWNrZWQtc2FsYW1hbmRlciI6MywidGFwaXIiOjMsImZlcmFsLXRvbWNhdCI6MywiYXJtYWRpbGxvLWd1YXJkIjozLCJsYW50ZXJuLWJlYXJlciI6MywicGxhdHlwdXMtc3B1ciI6MywiY2FwZS1idWZmYWxvLWJ1bHdhcmsiOjJ9fQ==",
+   "lead1": "2026-12-17 (LEAD1-1): leader old-shell -> yeti-chieftain (Mammal: the mammal leader); 2026-12-24 (MAPRM2): leader yeti-chieftain (unplaced) -> legate-of-rivergate; gauntletWin / fieldWin measured with an older leader"
   },
   {
    "id": "pvp1-28",

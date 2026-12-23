@@ -35,10 +35,11 @@ const SPECIAL_OUT = { m10: ['eagle-owl-quartermaster'], m23: ['pack-mule'] };
 // card -> its source now (first-clear rewards move with the card or pass to a same-rarity card of the map; unplaced cards carry no fight)
 const SOURCE = {
   'eagle-owl-quartermaster': { kind: 'map', id: 'm10', node: '11-2' }, 'blue-ringed-octopus': { kind: 'map', id: 'm2', node: '4-4' },
-  'saiga': { kind: 'map', id: 'm21', node: '21-6' }, 'voltwing-bat': { kind: 'map', id: 'msn', node: '30-5' }, 'pangolin-roller': { kind: 'map', id: 'mbc', node: '69-3' },
+  'saiga': { kind: 'map', id: 'm21', node: '21-6' }, 'pangolin-roller': { kind: 'map', id: 'mbc', node: '69-3' },
   'red-billed-chough': { kind: 'pack', tier: 7, map: 'muc' }, 'thunder-lizard': { kind: 'pack', tier: 6, map: 'mx' },
   'static-fennec': { kind: 'pack', tier: 8 }, 'naked-mole-rat-digger': { kind: 'pack', tier: 5 } };
 const UNPLACED = ['booming-bittern', 'box-turtle', 'sworn-shieldbearer', 'yeti-chieftain', 'pack-mule', 'static-fennec', 'naked-mole-rat-digger', 'stonedrop-vulture', 'piranha-shoal', 'mad-hatterpillar', 'meerkat-sentry', 'red-billed-chough', 'frost-hare-sprinter'];
+const OFF = { 'red-billed-chough': 'cave-swiftlet', 'stonedrop-vulture': 'scree-goat' }; // reference decks of other maps
 const HEDGE = { out: 'hedgehog-scout', in: 'hazel-coppice', from: 'mf', to: 'mtg' };
 
 const ctx = L.load(), cards = J('canonical/cards.json'), by = Object.fromEntries(cards.map(c => [c.id, c])), log = [];
@@ -81,9 +82,9 @@ if (swap(HEDGE.from, HEDGE.out, [HEDGE.in])) { if (!pools[HEDGE.to].cards.includ
 P._changes = (P._changes || []).concat(ch);
 for (const [id, src] of Object.entries(SOURCE)) if (JSON.stringify(by[id].source) !== JSON.stringify(src)) {
   by[id].creatorNote = ((by[id].creatorNote || '') + ` 2026-12-24 (MAPRM2): source ${JSON.stringify(by[id].source)} -> ${JSON.stringify(src)}.`).trim(); by[id].source = src; }
-// moved to an earlier map: 2% over the cap at Level 1 there, one Health off
-for (const id of ['blue-ringed-octopus', 'thunder-lizard']) if (!/MAPRM2\): refit/.test(by[id].creatorNote || '')) { const c = by[id]; c.creatorNote = ((c.creatorNote || '') + ` 2026-12-24 (MAPRM2): refit for its new, earlier map: ${c.attack}/${c.health} -> ${c.attack}/${c.health - 1}.`).trim(); c.health--; }
-for (const id of UNPLACED) if (!by[id].unattainable) { by[id].unattainable = true; by[id].creatorNote = ((by[id].creatorNote || '') + ' 2026-12-24 (MAPRM2): off the map lists (a skill no map row takes there); unplaced until a map takes it (decision MAPRM2-HOME).').trim(); }
+// moved to an earlier map: 2% over the cap at Level 1 there, Health off until inside
+for (const id of ['blue-ringed-octopus', 'thunder-lizard']) if (!/MAPRM2\): refit/.test(by[id].creatorNote || '')) { const c = by[id], cut = id === 'thunder-lizard' ? 2 : 1; c.creatorNote = ((c.creatorNote || '') + ` 2026-12-24 (MAPRM2): refit for its new, earlier map: ${c.attack}/${c.health} -> ${c.attack}/${c.health - cut}.`).trim(); c.health -= cut; }
+for (const id of UNPLACED) if (!/\(MAPRM2\): off the map lists/.test(by[id].creatorNote || '')) { by[id].unattainable = true; by[id].creatorNote = ((by[id].creatorNote || '') + ' 2026-12-24 (MAPRM2): off the map lists (a skill no map row takes there); unplaced until a map takes it (decision MAPRM2-HOME).').trim(); }
 // picks: Yes = the list again on every map whose picks showed a To remove skill (the owner's window counts Yes, not the list)
 const picksTxt = read('canonical/map-picks.json'), K = JSON.parse(picksTxt), flagged = J('docs/balance/maprm2/to-remove.json').maps.filter(m => m.remove.length).map(m => m.id);
 const touched = new Set([...flagged, ...Object.keys(LIST), ...Object.values(NEWHOME), HEDGE.from, HEDGE.to]);
@@ -109,13 +110,21 @@ if (!DRY) {
 }
 log.forEach(x => console.log(x.id, x.from[0] + '/' + x.from[1], '->', x.to[0] + '/' + x.to[1], 'use', x.use.join(' -> '), x.band ? '' : 'OUT OF BAND', JSON.stringify(x.to[2])));
 console.log(ch.join('\n')); console.log('picks', synced.join('; '));
+// the Mammal PvP test deck led with the Yeti Chieftain: the Legate of Rivergate (a mammal leader in play) instead (gauntlet numbers measured with the old one)
+{ const f = at('canonical/pvp-test-decks.json'), t = read('canonical/pvp-test-decks.json'), a = t.indexOf('"id": "pvp1-27"'), b = t.indexOf('"id": "', a + 10);
+  let block = t.slice(a, b < 0 ? t.length : b);
+  if (block.includes('"leader": "yeti-chieftain"')) {
+    block = block.replace('"leader": "yeti-chieftain"', '"leader": "legate-of-rivergate"').replace(/"code": "BWD1:([^"]+)"/, (all, c) => { const o = JSON.parse(Buffer.from(c, 'base64').toString('utf8')); o.l = 'legate-of-rivergate'; return '"code": "BWD1:' + Buffer.from(JSON.stringify(o)).toString('base64') + '"'; })
+      .replace('(Mammal: the mammal leader); gauntletWin / fieldWin measured with the old leader', '(Mammal: the mammal leader); 2026-12-24 (MAPRM2): leader yeti-chieftain (unplaced) -> legate-of-rivergate; gauntletWin / fieldWin measured with an older leader');
+    if (!DRY) fs.writeFileSync(f, t.slice(0, a) + block + (b < 0 ? '' : t.slice(b))); } }
 // the reference decks (PRO / BPRO / WPRO) of a changed map play the replacement too: the old card is off the list
 { const f = at('canonical/pro-skirmishes.json'); let t = read('canonical/pro-skirmishes.json'); const before = t;
-  const maps = Object.assign({ mf: { [HEDGE.out]: HEDGE.in } }, LIST);
-  for (const [id, swaps] of Object.entries(maps)) {
+  // a map's own block takes its swaps; every block drops the unplaced cards (OFF)
+  const maps = Object.assign({ mf: { [HEDGE.out]: HEDGE.in } }, LIST), ids = [...t.matchAll(/\n  "(\w+)": \{/g)].map(x => x[1]);
+  for (const id of ids) { const swaps = maps[id] || {};
     const a = t.indexOf(`\n  "${id}": {`); if (a < 0) continue; const m = /\n  "\w+": \{/g; m.lastIndex = a + 5; const e = m.exec(t), b = e ? e.index : t.length;
     const block = t.slice(a, b).replace(/"deck": (\{[^}]*\})/g, (all, d) => { const deck = JSON.parse(d), out = {}; let hitIt = false;
-      for (const [k, n] of Object.entries(deck)) { const to = swaps[k]; if (to) hitIt = true; const key = to || k; out[key] = (out[key] || 0) + n; }
+      for (const [k, n] of Object.entries(deck)) { const to = swaps[k] || OFF[k]; if (to) hitIt = true; const key = to || k; out[key] = (out[key] || 0) + n; }
       if (!hitIt) return all; const ind = /\{\n(\s+)"/.exec(d), end = /\n(\s*)\}$/.exec(d), rows = Object.entries(out).map(([k, n]) => `${JSON.stringify(k)}: ${n}`);
       return '"deck": ' + (ind ? `{\n${ind[1]}${rows.join(',\n' + ind[1])}\n${end[1]}}` : `{${rows.join(', ')}}`); });
     t = t.slice(0, a) + block + t.slice(b); }
