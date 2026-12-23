@@ -2030,6 +2030,20 @@
    "updated": "2026-12-23T07:47:20",
    "last_log_line": "",
    "review": ""
+  },
+  {
+   "id": "OWNER1223-DESIGN2B",
+   "kind": "package",
+   "branch": "none",
+   "worktree": "/home/claude/canvas/new/design2b",
+   "agent": "",
+   "brief": "/home/claude/briefs/design2b.md",
+   "log": "/home/claude/canvas/new/design2b.log",
+   "status": "running",
+   "started": "2026-12-23T08:01:41",
+   "updated": "2026-12-23T08:01:41",
+   "last_log_line": "",
+   "review": ""
   }
  ]
 }
